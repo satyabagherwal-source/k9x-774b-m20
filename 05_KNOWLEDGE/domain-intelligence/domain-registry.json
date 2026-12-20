@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-20T18:24:53.409Z",
-  "total_records": 4533,
+  "last_updated": "2026-12-20T18:37:49.867Z",
+  "total_records": 4535,
   "domains": {
     "A": {
       "total": 53,
@@ -1829,7 +1829,7 @@
       ]
     },
     "G": {
-      "total": 687,
+      "total": 689,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2517,7 +2517,9 @@
         "domain_intelligence-architecture-intelligence-react-native-elements-react-native-elements-core-invar",
         "domain_intelligence-architecture-intelligence-react-native-elements-react-native-elements-learnings-",
         "domain_intelligence-architecture-intelligence-salvo-rs-salvo-core-invariants",
-        "domain_intelligence-architecture-intelligence-salvo-rs-salvo-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-salvo-rs-salvo-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-callstack-agent-device-core-invariants",
+        "domain_intelligence-architecture-intelligence-callstack-agent-device-learnings-core-invariants"
       ]
     },
     "H": {
@@ -20183,8 +20185,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "a1c9652cae7d9a0370566d6ca4728527e9ee3ac9e0cadf0d20214167b75ae40d",
-      "created_at": "2026-12-20T17:47:22.242Z"
+      "content_hash": "9542e5de8fb795ddc31929bdfecaaeb108ed5290350fc359999b11ab10a041f7",
+      "created_at": "2026-12-20T18:37:49.867Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -55322,8 +55324,8 @@
       "title": "Content & Information Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zvec-ai-zvec-grep-learnings-content-information-intelligence-zvec-ai-zvec-grep-l.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "0e93cb5050fd95ebbf64c3297aa90b37651889cd646de13ade985e0b4d25bc73",
-      "created_at": "2026-12-20T10:12:41.120Z"
+      "content_hash": "e2fdeae68c987360607173c626e87a22a4d0b0cf281a4246b20993e3b81057ac",
+      "created_at": "2026-12-20T18:37:46.044Z"
     },
     "DOM-H-918FF851": {
       "record_id": "DOM-H-918FF851",
@@ -81578,6 +81580,24 @@
       "repository": "chen9965-shift-learnings",
       "content_hash": "4012b2d54a3d0adbd3311f39f62f3ee6f211e3b1211cb44f3e9ade57c123a094",
       "created_at": "2026-12-20T18:24:47.672Z"
+    },
+    "domain_intelligence-architecture-intelligence-callstack-agent-device-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-callstack-agent-device-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: callstack/agent-device Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-callstack-agent-device-architecture-intelligence-callstack-agent-device-core-inv.md",
+      "repository": "callstack/agent-device",
+      "content_hash": "4c5dbb165357c530361dac022ba4e2f5c7366ba4e81305a828aefc07c66e6523",
+      "created_at": "2026-12-20T18:37:37.197Z"
+    },
+    "domain_intelligence-architecture-intelligence-callstack-agent-device-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-callstack-agent-device-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: callstack-agent-device-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-callstack-agent-device-learnings-architecture-intelligence-callstack-agent-devic.md",
+      "repository": "callstack-agent-device-learnings",
+      "content_hash": "c5e4b1a8bf32ea526899aa6d6a769d3d913693965622864a909eceb057fd5c3c",
+      "created_at": "2026-12-20T18:37:42.417Z"
     }
   }
 }

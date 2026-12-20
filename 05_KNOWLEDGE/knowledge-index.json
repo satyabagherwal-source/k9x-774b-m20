@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-20T18:24:53.974Z",
+  "last_updated": "2026-12-20T18:37:49.867Z",
   "total_verified_learnings": 9374,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38857,
+  "total_items": 38862,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "f82165710ac0c7ef64928ad257957b25b6fb32d3f49c54fe1a51667d3ca65ee8",
+      "content_hash": "000c583a1b7428f36774bbffa0d876d48db055698a42161d34215e5245d504b5",
       "domain_letter": "I",
-      "persisted_at": "2026-12-20T10:12:41.538Z"
+      "persisted_at": "2026-12-20T18:37:46.461Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "07fd38160d8d963b0c75289b4cea9638399f0e61cbdd6505ca65cddaf6cfd6f8",
+      "content_hash": "966a247ed09d154f72eddcaf97f7adef3736c9d3f1761c91a2dece27c0af1874",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T10:12:41.918Z"
+      "persisted_at": "2026-12-20T18:37:46.836Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -245848,8 +245848,8 @@
       "slug": "callstack-agent-device",
       "platform": "github",
       "source_url": "https://github.com/callstack/agent-device",
-      "source_version": "ca2c57c3",
-      "content_hash": "987dc00f0eb5b5398c13765d1705e5b1934bdad5a8e790092ff88e195cdab464",
+      "source_version": "48d8f580",
+      "content_hash": "ba85d85f8d843885d27c27fb544844ff1a5358338068cd7892df229d46faa6b4",
       "dossier_path": "07_PROJECT_LEARNING/callstack-agent-device-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/callstack-agent-device-learnings.md",
       "promoted_rules": [
@@ -245927,6 +245927,11 @@
           "number": 14550,
           "title": "bound the Windows startup birth probe by the startup budget",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15164,
+          "title": "report partial touch injection refusals without replay",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -245934,7 +245939,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T07:08:37.932Z",
+      "verified_at": "2026-12-20T18:37:35.806Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -245988,10 +245993,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/callstack-agent-device-agent-contract-callstack-agent-device-autonomous-speciali.md",
       "title": "Agent Contract: callstack/agent-device Autonomous Specialist Persona",
       "repository": "callstack/agent-device",
-      "source_version": "ca2c57c3",
-      "content_hash": "6d474274c87b2d27ac799e5824e442140573b6e0b16aad8f6b4424b158391558",
-      "domain_letter": "K",
-      "persisted_at": "2026-12-17T07:08:39.258Z"
+      "source_version": "48d8f580",
+      "content_hash": "f48ebfb44e92c9b21bb490c0c3f38da658332350bb459c8508d22fcf5451fdc6",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-20T18:37:37.708Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-callstack-agent-device": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-callstack-agent-device",
@@ -246000,10 +246005,10 @@
       "relative_path": "08_VERIFICATION/callstack-agent-device-verification-protocol-empirical-defect-shield-for-callsta.md",
       "title": "Verification Protocol: Empirical Defect Shield for callstack/agent-device",
       "repository": "callstack/agent-device",
-      "source_version": "ca2c57c3",
-      "content_hash": "ad83095ad0d6e7aea9a258c7fe2f5722e435c2308f5dad85f10ae3cdcc81add2",
+      "source_version": "48d8f580",
+      "content_hash": "bb1d343ce3f39b56a69817f41d6dc48218250478d04dc38cc0b8b363e644dc1d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T07:08:39.494Z"
+      "persisted_at": "2026-12-20T18:37:38.115Z"
     },
     "learn-github-apache-pinot": {
       "learning_id": "learn-github-apache-pinot",
@@ -246281,9 +246286,9 @@
       "title": "Agent Contract: callstack-agent-device-learnings Autonomous Specialist Persona",
       "repository": "callstack-agent-device-learnings",
       "source_version": "HEAD",
-      "content_hash": "0cdda68affbbc523f6d20894f2b6b5303e2e4f9dd0dada0f88be0daa35a39ba8",
-      "domain_letter": "K",
-      "persisted_at": "2026-12-17T07:08:44.282Z"
+      "content_hash": "e93e9eca5e92efaca564db3236e869f4bc26c4d9c216de84818fba0dc2d6ae2e",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-20T18:37:42.840Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-callstack-agent-device-learnin": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-callstack-agent-device-learnin",
@@ -246293,9 +246298,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for callstack-agent-device-learnings",
       "repository": "callstack-agent-device-learnings",
       "source_version": "HEAD",
-      "content_hash": "cd3a2fc936fb6d7bb269ec5424e404ab4a601377b16feb1af0782daa2b4904e0",
+      "content_hash": "a077ed0783151f4a77deb4e818885c209228dcbfe4b6b8f62139484f2e49812a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T07:08:44.519Z"
+      "persisted_at": "2026-12-20T18:37:43.238Z"
     },
     "learn-huggingface-canberkkkkkk-ema-lightning": {
       "learning_id": "learn-huggingface-canberkkkkkk-ema-lightning",
@@ -250245,9 +250250,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "a1c9652cae7d9a0370566d6ca4728527e9ee3ac9e0cadf0d20214167b75ae40d",
+      "content_hash": "9542e5de8fb795ddc31929bdfecaaeb108ed5290350fc359999b11ab10a041f7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T17:47:22.242Z"
+      "persisted_at": "2026-12-20T18:37:49.867Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -414782,9 +414787,9 @@
       "title": "Content & Information Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "0e93cb5050fd95ebbf64c3297aa90b37651889cd646de13ade985e0b4d25bc73",
+      "content_hash": "e2fdeae68c987360607173c626e87a22a4d0b0cf281a4246b20993e3b81057ac",
       "domain_letter": "I",
-      "persisted_at": "2026-12-20T10:12:41.120Z"
+      "persisted_at": "2026-12-20T18:37:46.044Z"
     },
     "rule-11712": {
       "learning_id": "rule-11712",
@@ -535128,13 +535133,13 @@
       "item_id": "candidate_directive-benchmarks-remove-aacr-from-retrieval-only-runs",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-TE1Z-benchmarks-remove-aacr-from-retrieval-only-runs.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-UXGZ-benchmarks-remove-aacr-from-retrieval-only-runs.md",
       "title": "benchmarks): remove AACR from retrieval-only runs",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "fdf071944a11e71dff3dd1eca93630859b7ed011ef7f74a5f99349ff737eb6c2",
+      "content_hash": "80a3f141eeff1116d788f61578fcb78eaa2a99012137dabb2352f2891f09bf34",
       "domain_letter": "I",
-      "persisted_at": "2026-12-20T10:12:40.680Z"
+      "persisted_at": "2026-12-20T18:37:45.588Z"
     },
     "candidate_directive-cli-propagate-shell-completion-generation-errors": {
       "item_id": "candidate_directive-cli-propagate-shell-completion-generation-errors",
@@ -545669,6 +545674,68 @@
       "content_hash": "2e9323a0a531ca7924276de568841b8d6454f55d36c8a2c3512f341627010aeb",
       "domain_letter": "H",
       "persisted_at": "2026-12-20T18:24:53.709Z"
+    },
+    "rule-15164": {
+      "learning_id": "rule-15164",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15164,
+      "title": "report partial touch injection refusals without replay",
+      "source_url": "https://github.com/callstack/agent-device",
+      "source_version": "48d8f580",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T18:37:35.806Z"
+    },
+    "candidate_directive-report-partial-touch-injection-refusals-without-replay": {
+      "item_id": "candidate_directive-report-partial-touch-injection-refusals-without-replay",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UQOA-report-partial-touch-injection-refusals-without-replay.md",
+      "title": "report partial touch injection refusals without replay",
+      "repository": "callstack/agent-device",
+      "source_version": "48d8f580",
+      "content_hash": "53c424256a394884b69069b83c97d18539cd9018b8a7a3d35ae712baa7bde101",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-20T18:37:36.780Z"
+    },
+    "domain_intelligence-architecture-intelligence-callstack-agent-device-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-callstack-agent-device-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-callstack-agent-device-architecture-intelligence-callstack-agent-device-core-inv.md",
+      "title": "Architecture Intelligence: callstack/agent-device Core Invariants",
+      "repository": "callstack/agent-device",
+      "source_version": "48d8f580",
+      "content_hash": "4c5dbb165357c530361dac022ba4e2f5c7366ba4e81305a828aefc07c66e6523",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-20T18:37:37.197Z"
+    },
+    "candidate_directive-android-report-partial-touch-injection-refusals-without-replay": {
+      "item_id": "candidate_directive-android-report-partial-touch-injection-refusals-without-replay",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UUPC-android-report-partial-touch-injection-refusals-without-replay.md",
+      "title": "android): report partial touch injection refusals without replay",
+      "repository": "callstack-agent-device-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5fe3776ca4c63041ae60b1b7cba4f5aac2baef8f42cc16e91dcf834b8451bd58",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-20T18:37:42.002Z"
+    },
+    "domain_intelligence-architecture-intelligence-callstack-agent-device-learnings-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-callstack-agent-device-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-callstack-agent-device-learnings-architecture-intelligence-callstack-agent-devic.md",
+      "title": "Architecture Intelligence: callstack-agent-device-learnings Core Invariants",
+      "repository": "callstack-agent-device-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c5e4b1a8bf32ea526899aa6d6a769d3d913693965622864a909eceb057fd5c3c",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-20T18:37:42.417Z"
     }
   },
   "ai-builder-brain": {

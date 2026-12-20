@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T18:24:53.086Z",
+  "last_updated": "2026-12-20T18:37:47.244Z",
   "directives": [
     {
       "id": "CD-001",
@@ -166096,11 +166096,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-TE1Z",
+      "id": "CD-UXGZ",
       "directive_title": "benchmarks): remove AACR from retrieval-only runs",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-TE1Z-benchmarks-remove-aacr-from-retrieval-only-runs.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-UXGZ-benchmarks-remove-aacr-from-retrieval-only-runs.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-20",
@@ -172449,6 +172449,46 @@
       "source_repo": "milvus-io-milvus",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-3C5CA8-propagate-op-ctx-cancellation-in-growing.md",
+      "staged_date": "2026-12-20"
+    },
+    {
+      "id": "CD-UQOA",
+      "directive_title": "report partial touch injection refusals without replay",
+      "source_repo": "callstack/agent-device",
+      "source_commit": "48d8f580",
+      "staged_file": "11_INBOX/candidate-directives/CD-UQOA-report-partial-touch-injection-refusals-without-replay.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-20",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-UUPC",
+      "directive_title": "android): report partial touch injection refusals without replay",
+      "source_repo": "callstack-agent-device-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-UUPC-android-report-partial-touch-injection-refusals-without-replay.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-20",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-E1C9C4",
+      "directive_title": "benchmarks): remove AACR from retrieval-only runs",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-E1C9C4-benchmarks-remove-aacr-from-retrieval-on.md",
+      "staged_date": "2026-12-20"
+    },
+    {
+      "id": "CD-REV-53CAEB",
+      "directive_title": "Forensic Learning Record (Deep Inspection): Zleap-AI/SAG",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zleap-ai-sag",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-53CAEB-forensic-learning-record-deep-inspection.md",
       "staged_date": "2026-12-20"
     }
   ]

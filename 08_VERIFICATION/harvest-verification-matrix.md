@@ -20620,3 +20620,4 @@
 | `CYCLE-20261220-DP37` | `2026-12-20T18:24:21.571Z` | `chen9965/shift` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15161` | Yes (`d62231a2...`) |
 | `CYCLE-20261220-DZZP` | `2026-12-20T18:24:35.701Z` | `aws/aws-cdk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15162` | Yes (`c4901681...`) |
 | `CYCLE-20261220-E3M0` | `2026-12-20T18:24:40.392Z` | `milvus-io/milvus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15163` | Yes (`fae993a6...`) |
+| `CYCLE-20261220-UQBP` | `2026-12-20T18:37:36.325Z` | `callstack/agent-device` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15164` | Yes (`ba85d85f...`) |

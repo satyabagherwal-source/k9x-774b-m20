@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-20T18:24:40.407Z",
+  "last_updated": "2026-12-20T18:37:36.342Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9276,14 +9276,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-callstack-agent-device",
-      "content_hash": "987dc00f0eb5b5398c13765d1705e5b1934bdad5a8e790092ff88e195cdab464",
-      "verified_at": "2026-12-17T07:08:38.284Z",
+      "content_hash": "ba85d85f8d843885d27c27fb544844ff1a5358338068cd7892df229d46faa6b4",
+      "verified_at": "2026-12-20T18:37:36.341Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T07:08:38.284Z"
+      "last_updated": "2026-12-20T18:37:36.341Z"
     },
     "open-policy-agent/opa": {
       "repository": "open-policy-agent/opa",

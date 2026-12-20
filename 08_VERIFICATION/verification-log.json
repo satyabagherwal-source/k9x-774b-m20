@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-HGWW",
-    "timestamp": "2026-12-18T16:31:58.688Z",
-    "repository": "argoproj/argo-workflows",
-    "learningId": "learn-github-argoproj-argo-workflows",
-    "contentHash": "21fdc01a7f3e39350fa149a486ceaf2ae6ae8feff7565c6aa12d1d11208cedf9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-HJ97",
     "timestamp": "2026-12-18T16:32:01.723Z",
     "repository": "rustls/rustls",
@@ -7490,6 +7475,21 @@
     "repository": "milvus-io/milvus",
     "learningId": "learn-github-milvus-io-milvus",
     "contentHash": "fae993a6c1b443974d3d229e1a91e4d393642687bfe55733bc78220fd08b1c8b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-UQBP",
+    "timestamp": "2026-12-20T18:37:36.325Z",
+    "repository": "callstack/agent-device",
+    "learningId": "learn-github-callstack-agent-device",
+    "contentHash": "ba85d85f8d843885d27c27fb544844ff1a5358338068cd7892df229d46faa6b4",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

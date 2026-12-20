@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T18:24:40.404Z",
-  "total_cycles_completed": 19367,
-  "total_learnings_persisted": 19367,
-  "total_rules_promoted": 16397,
+  "last_updated": "2026-12-20T18:37:36.337Z",
+  "total_cycles_completed": 19368,
+  "total_learnings_persisted": 19368,
+  "total_rules_promoted": 16398,
   "history": [
-    {
-      "timestamp": "2026-12-19T18:09:36.519Z",
-      "repository": "DNSControl/dnscontrol",
-      "learningId": "learn-github-dnscontrol-dnscontrol",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T18:09:40.515Z",
       "repository": "paradedb/paradedb",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-20T18:24:40.404Z",
       "repository": "milvus-io/milvus",
       "learningId": "learn-github-milvus-io-milvus",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T18:37:36.337Z",
+      "repository": "callstack/agent-device",
+      "learningId": "learn-github-callstack-agent-device",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -6103,10 +6103,10 @@
     "repository": "callstack/agent-device",
     "platform": "github",
     "sourceUrl": "https://github.com/callstack/agent-device",
-    "sourceVersion": "ca2c57c3",
+    "sourceVersion": "48d8f580",
     "license": "MIT",
-    "contentHash": "987dc00f0eb5b5398c13765d1705e5b1934bdad5a8e790092ff88e195cdab464",
-    "lastHarvestedAt": "2026-12-17T07:08:38.275Z",
+    "contentHash": "ba85d85f8d843885d27c27fb544844ff1a5358338068cd7892df229d46faa6b4",
+    "lastHarvestedAt": "2026-12-20T18:37:36.331Z",
     "learningId": "learn-github-callstack-agent-device"
   },
   "open-policy-agent-opa": {
