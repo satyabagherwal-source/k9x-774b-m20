@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-20T20:03:51.803Z",
-    "lastVerified": "2026-12-20T20:03:51.803Z",
+    "lastChecked": "2026-12-20T20:20:52.380Z",
+    "lastVerified": "2026-12-20T20:20:52.380Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -145,8 +145,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-20T19:23:22.448Z",
-    "lastVerified": "2026-12-20T19:23:22.448Z",
+    "lastChecked": "2026-12-20T20:20:52.366Z",
+    "lastVerified": "2026-12-20T20:20:52.366Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1131,9 +1131,9 @@
   "chroma-core-chroma": {
     "name": "chroma",
     "officialUrl": "https://github.com/chroma-core/chroma",
-    "lastChecked": "2026-12-19T13:38:02.851Z",
+    "lastChecked": "2026-12-20T20:20:49.973Z",
     "revisionIdentifier": "de23e663",
-    "lastVerified": "2026-12-19T13:38:02.851Z"
+    "lastVerified": "2026-12-20T20:20:49.973Z"
   },
   "sharkdp-fd": {
     "name": "fd",
@@ -1189,8 +1189,8 @@
     "officialUrl": "https://github.com/ProvableHQ/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-20T12:54:40.400Z",
-    "lastVerified": "2026-12-20T12:54:40.400Z",
+    "lastChecked": "2026-12-20T20:20:47.390Z",
+    "lastVerified": "2026-12-20T20:20:47.390Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
@@ -5707,9 +5707,9 @@
   "aquasecurity-tfsec": {
     "name": "tfsec",
     "officialUrl": "https://github.com/aquasecurity/tfsec",
-    "lastChecked": "2026-12-19T17:11:57.114Z",
+    "lastChecked": "2026-12-20T20:20:44.811Z",
     "revisionIdentifier": "b692c20b",
-    "lastVerified": "2026-12-19T17:11:57.114Z"
+    "lastVerified": "2026-12-20T20:20:44.811Z"
   },
   "rqlite-rqlite": {
     "name": "rqlite/rqlite",
@@ -6415,9 +6415,9 @@
   "hungps-flutter_pokedex": {
     "name": "flutter_pokedex",
     "officialUrl": "https://github.com/hungps/flutter_pokedex",
-    "lastChecked": "2026-12-17T09:15:34.040Z",
+    "lastChecked": "2026-12-20T20:20:42.227Z",
     "revisionIdentifier": "7e2b6d49",
-    "lastVerified": "2026-12-17T09:15:34.040Z"
+    "lastVerified": "2026-12-20T20:20:42.227Z"
   },
   "cycloidio-terracognita": {
     "name": "terracognita",
@@ -7572,9 +7572,9 @@
   "bgreenwell-doxx": {
     "name": "doxx",
     "officialUrl": "https://github.com/bgreenwell/doxx",
-    "lastChecked": "2026-12-19T02:30:06.524Z",
+    "lastChecked": "2026-12-20T20:20:37.233Z",
     "revisionIdentifier": "062819a1",
-    "lastVerified": "2026-12-19T02:30:06.524Z"
+    "lastVerified": "2026-12-20T20:20:37.233Z"
   },
   "hf-canberkkkkkk-ema-lightning": {
     "name": "canberkkkkkk/ema-lightning",
@@ -10169,9 +10169,9 @@
   "crawlcove-crawlcove-hreflang-checker": {
     "name": "crawlcove-hreflang-checker",
     "officialUrl": "https://github.com/CrawlCove/crawlcove-hreflang-checker",
-    "lastChecked": "2026-12-15T02:48:13.333Z",
+    "lastChecked": "2026-12-20T20:20:39.760Z",
     "revisionIdentifier": "a836b0c9",
-    "lastVerified": "2026-12-15T02:48:13.333Z"
+    "lastVerified": "2026-12-20T20:20:39.760Z"
   },
   "obytes-react-native-template-obytes": {
     "name": "react-native-template-obytes",
