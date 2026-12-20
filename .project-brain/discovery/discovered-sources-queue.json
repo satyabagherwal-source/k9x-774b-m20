@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-20T18:00:20.925Z",
+  "updated_at": "2026-12-20T18:24:50.922Z",
   "stats": {
-    "total_discovered": 20860,
-    "approved_pending_harvest": 19854,
+    "total_discovered": 20882,
+    "approved_pending_harvest": 19876,
     "harvested_count": 0,
     "rejected_count": 1006,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19812,
-      "OFFICIAL_DOCUMENTATION": 605,
+      "COMMUNITY_AND_EXPERT": 19832,
+      "OFFICIAL_DOCUMENTATION": 607,
       "STANDARDS_AND_SPECIFICATIONS": 247,
       "ENGINEERING_BLOGS": 12,
       "SECURITY_ADVISORIES": 162,
@@ -451908,6 +451908,490 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pulumi-pulumi-learnings.md",
         "fileName": "pulumi-pulumi-learnings.md"
+      }
+    },
+    "SRC-C8005DF6368A": {
+      "id": "SRC-C8005DF6368A",
+      "url": "https://github.com/chen9965/shift",
+      "title": "https://github.com/chen9965/shift",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T18:24:44.878Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chen9965-shift-learnings.md",
+        "fileName": "chen9965-shift-learnings.md"
+      }
+    },
+    "SRC-2BC6C929D024": {
+      "id": "SRC-2BC6C929D024",
+      "url": "https://github.com/chen9965/shift/releases/tag/v0.2.1",
+      "title": "https://github.com/chen9965/shift/releases/tag/v0.2.1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T18:24:45.054Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chen9965-shift-learnings.md",
+        "fileName": "chen9965-shift-learnings.md"
+      }
+    },
+    "SRC-3C7E5314B1C7": {
+      "id": "SRC-3C7E5314B1C7",
+      "url": "https://img.shields.io/badge/release-v0.2.1-365ABA?style=flat-square",
+      "title": "https://img.shields.io/badge/release-v0.2.1-365ABA?style=flat-square",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T18:24:45.242Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chen9965-shift-learnings.md",
+        "fileName": "chen9965-shift-learnings.md"
+      }
+    },
+    "SRC-1AD1BB5482E9": {
+      "id": "SRC-1AD1BB5482E9",
+      "url": "https://github.com/chen9965/shift/releases/tag/v0.3.0",
+      "title": "https://github.com/chen9965/shift/releases/tag/v0.3.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T18:24:45.416Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chen9965-shift-learnings.md",
+        "fileName": "chen9965-shift-learnings.md"
+      }
+    },
+    "SRC-96AAB48910F9": {
+      "id": "SRC-96AAB48910F9",
+      "url": "https://img.shields.io/badge/release-v0.3.0-365ABA?style=flat-square",
+      "title": "https://img.shields.io/badge/release-v0.3.0-365ABA?style=flat-square",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T18:24:45.598Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chen9965-shift-learnings.md",
+        "fileName": "chen9965-shift-learnings.md"
+      }
+    },
+    "SRC-6B4CE13B5DAE": {
+      "id": "SRC-6B4CE13B5DAE",
+      "url": "https://img.shields.io/badge/license-MIT-1F2937?style=flat-square",
+      "title": "https://img.shields.io/badge/license-MIT-1F2937?style=flat-square",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T18:24:45.784Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chen9965-shift-learnings.md",
+        "fileName": "chen9965-shift-learnings.md"
+      }
+    },
+    "SRC-965F94EECE1D": {
+      "id": "SRC-965F94EECE1D",
+      "url": "https://img.shields.io/badge/platforms-macOS%20%7C%20Linux%20%7C%20Windows-4B5563?style=flat-square",
+      "title": "https://img.shields.io/badge/platforms-macOS%20%7C%20Linux%20%7C%20Windows-4B5563?style=flat-square",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T18:24:45.972Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chen9965-shift-learnings.md",
+        "fileName": "chen9965-shift-learnings.md"
+      }
+    },
+    "SRC-530C5EB83341": {
+      "id": "SRC-530C5EB83341",
+      "url": "https://img.shields.io/badge/HARD--51-94.12%25%20%C2%B7%20%240.38%2Ftask-16A34A?style=flat-square",
+      "title": "https://img.shields.io/badge/HARD--51-94.12%25%20%C2%B7%20%240.38%2Ftask-16A34A?style=flat-square",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T18:24:46.157Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chen9965-shift-learnings.md",
+        "fileName": "chen9965-shift-learnings.md"
+      }
+    },
+    "SRC-959DF9FBA136": {
+      "id": "SRC-959DF9FBA136",
+      "url": "https://github.com/chen9965/shift/releases/download/v0.3.0/shift-run-cli-0.3.0.tgz",
+      "title": "https://github.com/chen9965/shift/releases/download/v0.3.0/shift-run-cli-0.3.0.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T18:24:46.339Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chen9965-shift-learnings.md",
+        "fileName": "chen9965-shift-learnings.md"
+      }
+    },
+    "SRC-B669F1D8D9B8": {
+      "id": "SRC-B669F1D8D9B8",
+      "url": "https://github.com/chen9965/shift/releases/download/v0.2.1/shift-run-cli-0.2.1.tgz",
+      "title": "https://github.com/chen9965/shift/releases/download/v0.2.1/shift-run-cli-0.2.1.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T18:24:46.520Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chen9965-shift-learnings.md",
+        "fileName": "chen9965-shift-learnings.md"
+      }
+    },
+    "SRC-18EDBD327FDF": {
+      "id": "SRC-18EDBD327FDF",
+      "url": "https://github.com/chen9965/shift/blob/main/AGENTS.md%EF%BC%8C%E4%B8%8B%E8%BD%BD%E6%9C%80%E6%96%B0",
+      "title": "https://github.com/chen9965/shift/blob/main/AGENTS.md%EF%BC%8C%E4%B8%8B%E8%BD%BD%E6%9C%80%E6%96%B0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T18:24:46.699Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chen9965-shift-learnings.md",
+        "fileName": "chen9965-shift-learnings.md"
+      }
+    },
+    "SRC-4A80917D3ADE": {
+      "id": "SRC-4A80917D3ADE",
+      "url": "https://github.com/chen9965/shift/releases",
+      "title": "https://github.com/chen9965/shift/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T18:24:46.871Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chen9965-shift-learnings.md",
+        "fileName": "chen9965-shift-learnings.md"
+      }
+    },
+    "SRC-8F541B462235": {
+      "id": "SRC-8F541B462235",
+      "url": "https://github.com/aws/aws-cdk/issues/23028",
+      "title": "https://github.com/aws/aws-cdk/issues/23028",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T18:24:49.141Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aws-aws-cdk-learnings.md",
+        "fileName": "aws-aws-cdk-learnings.md"
+      }
+    },
+    "SRC-CA67578D6126": {
+      "id": "SRC-CA67578D6126",
+      "url": "https://github.com/aws/aws-",
+      "title": "https://github.com/aws/aws-",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T18:24:49.323Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aws-aws-cdk-learnings.md",
+        "fileName": "aws-aws-cdk-learnings.md"
+      }
+    },
+    "SRC-2158D7F06521": {
+      "id": "SRC-2158D7F06521",
+      "url": "https://github.com/aws/aws-cdk/pull/40224",
+      "title": "https://github.com/aws/aws-cdk/pull/40224",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T18:24:49.504Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aws-aws-cdk-learnings.md",
+        "fileName": "aws-aws-cdk-learnings.md"
+      }
+    },
+    "SRC-0AEC9F939B1A": {
+      "id": "SRC-0AEC9F939B1A",
+      "url": "https://github.com/aws/aws-cdk/pull/40224/commits/6abf21415079ba71cd623eee2200b09400e0d5ef",
+      "title": "https://github.com/aws/aws-cdk/pull/40224/commits/6abf21415079ba71cd623eee2200b09400e0d5ef",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T18:24:49.687Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aws-aws-cdk-learnings.md",
+        "fileName": "aws-aws-cdk-learnings.md"
+      }
+    },
+    "SRC-D320885F5388": {
+      "id": "SRC-D320885F5388",
+      "url": "https://github.com/aws/aws-cdk/issues/31893",
+      "title": "https://github.com/aws/aws-cdk/issues/31893",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T18:24:49.861Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aws-aws-cdk-learnings.md",
+        "fileName": "aws-aws-cdk-learnings.md"
+      }
+    },
+    "SRC-1F812FD811AF": {
+      "id": "SRC-1F812FD811AF",
+      "url": "https://github.com/aws/aws-cdk/blob/main/packages/aws-cdk-lib/cx-api/FEATURE_FLAGS.md",
+      "title": "https://github.com/aws/aws-cdk/blob/main/packages/aws-cdk-lib/cx-api/FEATURE_FLAGS.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T18:24:50.057Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aws-aws-cdk-learnings.md",
+        "fileName": "aws-aws-cdk-learnings.md"
+      }
+    },
+    "SRC-16D2802A6F0A": {
+      "id": "SRC-16D2802A6F0A",
+      "url": "https://github.com/aws/aws-cdk/blob/main/packages/%40aws-cdk/cx-api/FEATURE_FLAGS.md",
+      "title": "https://github.com/aws/aws-cdk/blob/main/packages/%40aws-cdk/cx-api/FEATURE_FLAGS.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T18:24:50.400Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aws-aws-cdk-learnings.md",
+        "fileName": "aws-aws-cdk-learnings.md"
+      }
+    },
+    "SRC-954C006335F5": {
+      "id": "SRC-954C006335F5",
+      "url": "https://github.com/aws/aws-cdk/pull/31097",
+      "title": "https://github.com/aws/aws-cdk/pull/31097",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T18:24:50.571Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aws-aws-cdk-learnings.md",
+        "fileName": "aws-aws-cdk-learnings.md"
+      }
+    },
+    "SRC-34C95947942D": {
+      "id": "SRC-34C95947942D",
+      "url": "https://docs.aws.a/",
+      "title": "https://docs.aws.a/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T18:24:50.738Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aws-aws-cdk-learnings.md",
+        "fileName": "aws-aws-cdk-learnings.md"
+      }
+    },
+    "SRC-B0EF115373E4": {
+      "id": "SRC-B0EF115373E4",
+      "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/CloudWatch-Dashboard-Body-Structure.html",
+      "title": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/CloudWatch-Dashboard-Body-Structure.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T18:24:50.922Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aws-aws-cdk-learnings.md",
+        "fileName": "aws-aws-cdk-learnings.md"
       }
     }
   }

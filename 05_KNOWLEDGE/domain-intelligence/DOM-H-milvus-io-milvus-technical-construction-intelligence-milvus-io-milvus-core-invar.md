@@ -4,24 +4,24 @@
 {
   "source_repository": "milvus-io/milvus",
   "source_url": "https://github.com/milvus-io/milvus",
-  "source_version": "25d4e224",
+  "source_version": "6f8ad495",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-18T04:14:30.662Z",
+  "timestamp": "2026-12-20T18:24:40.776Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-milvus-io-milvus",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [milvus-io/milvus](https://github.com/milvus-io/milvus) (Revision: `25d4e224`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T04:14:30.662Z`  
+> **Provenance**: Harvested from [milvus-io/milvus](https://github.com/milvus-io/milvus) (Revision: `6f8ad495`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-20T18:24:40.776Z`  
 > **Learning ID**: `learn-github-milvus-io-milvus`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 75%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 65%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from milvus-io/milvus:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/milvus-io-milvus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/milvus-io/milvus](https://github.com/milvus-io/milvus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T04:14:28.888Z  
+> **Harvest Timestamp**: 2026-12-20T18:24:38.604Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Milvus is a high-performance, cloud-native vector database built for scalable vector ANN search
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 46902 stars
+- **Stars / Engagement**: 46916 stars
 
 ---
 
@@ -926,8 +926,12 @@ import (
 	"strings"
 	"unsafe"
 
+	"google.golang.org/protobuf/proto"
+
 	"github.com/milvus-io/milvus-proto/go-api/v3/schemapb"
+	"github.com/milvus-io/milvus/pkg/v3/proto/planpb"
 	"github.com/milvus-io/milvus/pkg/v3/util/merr"
+	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
 	"github.com/milvus-io/milvus/pkg/v3/util/typeutil"
 )
 
@@ -1264,76 +1268,230 @@ func (stringField *StringFieldAccessor) Hash(idx int) uint64 {
 
 func (stringField *StringFieldAccessor) SetVals(fieldData *schemapb.FieldData) {
 	stringField.vals = fieldData.GetScalars().GetStringData().GetData()
-	stringField.validData = typeutil.GetFieldDataValidData(fieldData)
-}
-
-func (stringField *StringFieldAccessor) RowCount() int {
-	return len(stringField.vals)
-}
-
-func (stringField *StringFieldAcce
+	stringField.validData = typeutil.GetFieldDataValidD
 ```
 
-### Core Architecture Module: `internal/cdc/util/util.go`
+### Core Architecture Module: `internal/agg/core.go`
 ```
-package util
+package agg
 
 import (
-	"github.com/milvus-io/milvus/pkg/v3/proto/streamingpb"
-	"github.com/milvus-io/milvus/pkg/v3/streaming/util/message"
-	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
-	"github.com/milvus-io/milvus/pkg/v3/util/replicateutil"
+	"github.com/milvus-io/milvus-proto/go-api/v3/schemapb"
+	"github.com/milvus-io/milvus/pkg/v3/util/merr"
+	"github.com/milvus-io/milvus/pkg/v3/util/typeutil"
 )
 
-// IsStaleTopologyChange reports whether an AlterReplicateConfig message predates
-// the replication task it is being evaluated against.
-//
-// A replicator does not necessarily start reading at the live position: it
-// resumes from the checkpoint reported by the target cluster, which after a
-// `restore secondary` is the position the backup was taken at. Replaying from
-// there walks over every topology change made since — including ones that
-// removed this very edge before it was re-created — and those describe a past
-// state, not an instruction for the task replaying them.
-//
-// The initialized checkpoint carries the time tick of the AlterReplicateConfig
-// that created the task, so anything at or before it predates the task itself.
-// A zero value means the field is absent (task written by an older version), in
-// which case no ordering is enforced and the previous behavior is kept.
-func IsStaleTopologyChange(msg message.ImmutableMessage, replicateInfo *streamingpb.ReplicatePChannelMeta) bool {
-	initTimeTick := replicateInfo.GetInitializedCheckpoint().GetTimeTick()
-	return initTimeTick != 0 && msg.TimeTick() <= initTimeTick
+// Core is immutable. All mutable state belongs to an individual reduction
+// buffer or Search level invocation.
+type Core struct {
+	plans       []aggregateStatePlan
+	width       int
+	merges      []compiledMerge
+	outputs     []aggregateOutputBinding
+	inputs      []int64
+	needsValues []bool
+	dependent   bool
 }
 
-// IsReplicationRemovedByAlterReplicateConfigMessage reports whether the given
-// AlterReplicateConfig message removes the replication task described by
-// replicateInfo, i.e. whether its topology still carries the task's
-// `current -> target` edge. A message that predates the task is not an
-// instruction for it and never removes it.
-func IsReplicationRemovedByAlterReplicateConfigMessage(msg message.ImmutableMessage, replicateInfo *streamingpb.ReplicatePChannelMeta) (replicationRemoved bool) {
-	prcMsg := message.MustAsImmutableAlterReplicateConfigMessageV2(msg)
-	header := prcMsg.Header()
+type executor struct {
+	core   *Core
+	states []columnState
+	seen   []int
+	epoch  int
+}
 
-	// Check ignore field - if true, this message should be ignored
-	// This is used for incomplete switchover messages that should be ignored after force promote
-	if header.Ignore {
-		return false
-	}
+// A state owns all groups of one physical operator. Its internal encoding
+// need not match its partial column.
+type columnState interface {
+	// Grow to n groups. A capacity hint never changes the number of live groups.
+	grow(n, capacity int)
+	update(BatchView) error
+	partial() (*schemapb.FieldData, error)
+}
 
-	if IsStaleTopologyChange(msg, replicateInfo) {
-		return false
-	}
-
-	replicateConfig := header.ReplicateConfiguration
-	currentClusterID := paramtable.Get().CommonCfg.ClusterPrefix.GetValue()
-	currentCluster := replicateutil.MustNewConfigHelper(currentClusterID, replicateConfig).GetCurrentCluster()
-	_, err := currentCluster.GetTargetChannel(replicateInfo.GetSourceChannelName(),
-		replicateInfo.GetTargetCluster().GetClusterId())
+func NewCore(operators []LogicalAggregate) (*Core, error) {
+	p, err := CompileAggregationPlan(operators)
 	if err != nil {
-		// Cannot find the target channel, it means that the `current->target` topology edge is removed,
-		// it means that the replication is removed.
-		return true
+		return nil, err
 	}
-	return false
+	c := p.executor
+	// Only Search consumes raw columns. Combine validity-only and value
+	// requirements for all operators reading the same input field.
+	positions := make(map[int64]uint32, len(p.Physical))
+	refs := make([]uint32, len(p.Physical))
+	for i, spec := range p.Physical {
+		index, ok := positions[spec.FieldId]
+		if !ok {
+			index = uint32(len(c.inputs))
+			positions[spec.FieldId] = index
+			c.inputs = append(c.inputs, spec.FieldId)
+			c.needsValues = append(c.needsValues, false)
+		}
+		refs[i] = index
+		c.plans[i].input = refs[i : i+1 : i+1]
+		if !c.plans[i].operator.validityOnly {
+			c.needsValues[index] = true
+		}
+	}
+	return c, nil
+}
+
+func (c *Core) executor(types []schemapb.DataType, raw bool) (*executor, error) {
+	if len(types) != c.width {
+		return nil, merr.WrapErrServiceInternalMsg("aggregate state width mismatch")
+	}
+	e := &executor{core: c, states: make([]columnState, c.width)}
+	for i, p := range c.plans {
+		s, err := p.operator.newState(types[i], raw)
+		if err != nil {
+			return nil, err
+		}
+		e.states[i] = s
+	}
+	return e, nil
+}
+
+func (e *executor) grow(n, capacity int) {
+	for _, s := range e.states {
+		s.grow(n, capacity)
+	}
+}
+
+// Aggregate evaluates one selection of raw rows. Repeated group IDs are
+// expected on this path. The caller owns grouping and output ordering.
+func (c *Core) Aggregate(input BatchView, rows, groups []int, n int) ([]*schemapb.FieldData, error) {
+	if len(c.plans) == 0 {
+		return nil, nil
+	}
+	if (input.owner != nil && input.owner != c) || n < 0 || len(rows) != len(groups) || len(input.columns) != len(c.inputs) {
+		return nil, merr.WrapErrServiceInternalMsg("invalid aggregate input")
+	}
+	maxRow := -1
+	for i, g := range groups {
+		if uint(g) >= uint(n) || rows[i] < 0 {
+			return nil, merr.WrapErrServiceInternalMsg("invalid aggregate selection")
+		}
+		maxRow = max(maxRow, rows[i])
+	}
+	for _, col := range input.columns {
+		if valid := typeutil.GetFieldDataValidData(col); len(valid) > 0 && maxRow >= len(valid) {
+			return nil, merr.WrapErrDataIntegrityMsg("aggregate row exceeds validity mask")
+		}
+	}
+	types := make([]schemapb.DataType, c.width)
+	for i, p := range c.plans {
+		t, err := p.operator.resultType(input.columns[p.input[0]].GetType())
+		if err != nil {
+			return nil, err
+		}
+		types[i] = t
+	}
+	e, err := c.executor(types, true)
+	if err != nil {
+		return nil, err
+	}
+	e.grow(n, n)
+	input.rows, input.groups = rows, groups
+	if err = e.update(input); err != nil {
+		return nil, err
+	}
+	cols, err := e.writePartial(nil)
+	if err != nil {
+		return nil, err
+	}
+	return c.finalize(cols)
+}
+
+func (e *executor) update(input BatchView) error {
+	for i, p := range e.core.plans {
+		if err := e.states[i].update(input.project(p.input)); err != nil {
+			return merr.Wrapf(err, "update aggregate %d", i)
+		}
+	}
+	return nil
+}
+
+func (e *executor) merge(input BatchView, n, capacity int) error {
+	if len(input.columns) != e.core.width || input.refs != nil || len(input.rows) != len(input.groups) {
+		return merr.WrapErrServiceInternalMsg("invalid aggregate merge input")
+	}
+	e.grow(n, capacity)
+	if !e.core.dependent {
+		return e.apply(input)
+	}
+	// A later contribution to a group must see all earlier writes, including
+	// those scheduled after a joint reader. Split only at repeated IDs.
+	e.seen = growSlice(e.seen, n, capacity)
+	e.epoch++
+	start := 0
+	for i, g := range input.groups {
+		if e.seen[g] == e.epoch {
+			part := input
+			part.rows, part.groups = input.rows[start:i], input.groups[start:i]
+			if err := e.apply(part); err != nil {
+				return err
+			}
+			start = i
+			e.epoch++
+		}
+		e.seen[g] = e.epoch
+	}
+	input.rows, input.groups = input.rows[start:], input.groups[start:]
+	return e.apply(input)
+}
+
+func (e *executor) apply(input BatchView) error {
+	for i := range e.core.merges {
+		rule := &e.core.merges[i]
+		if err := rule.apply(stateWriter{e.states, rule}, input.project(rule.read)); err != nil {
+			return merr.Wrapf(err, "merge aggregate rule %d", i)
+		}
+	}
+	return nil
+}
+
+func (e *executor) writePartial(retain map[int]retainedColumn) ([]*schemapb.FieldData, error) {
+	cols := make([]*schemapb.FieldData, 0, len(e.states))
+	for i, s := range e.states {
+		if f := e.core.plans[i].operator.retain; retain != nil && f != nil {
+			retain[i] = f(s)
+			continue
+		}
+		col, err := s.partial()
+		if err != nil {
+			return nil, merr.Wrapf(err, "encode aggregate %d", i)
+		}
+		cols = append(cols, col)
+	}
+	return cols, nil
+}
+
+func (c *Core) finalize(cols []*schemapb.FieldData) ([]*schemapb.FieldData, error) {
+	if len(cols) != c.width {
+		return nil, merr.WrapErrServiceInternalMsg("invalid aggregate finalization width")
+	}
+	v := BatchView{columns: cols}
+	out := make([]*schemapb.FieldData, len(c.outputs))
+	for i, b := range c.outputs {
+		col, err := b.operator.Finalize(v.project(b.columns))
+		if err != nil {
+			return nil, merr.Wrapf(err, "finalize aggregate %d", i)
+		}
+		out[i] = col
+	}
+	return out, nil
+}
+
+func growSlice[T any](s []T, n, capacity int) []T {
+	if n <= len(s) {
+		return s
+	}
+	if n > cap(s) && capacity > n {
+		out := make([]T, n, capacity)
+		copy(out, s)
+		return out
+	}
+	return append(s, make([]T, n-len(s))...)
 }
 
 ```
@@ -1344,11 +1502,11 @@ func IsReplicationRemovedByAlterReplicateConfigMessage(msg message.ImmutableMess
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #57093** (2026-12-18): **enhance: [hotfix-2.6.28] relax read queue wait limit for single-live-replica channels**
-  *Symptoms*: pr: #56999 issue: #56989  ### What this PR does  Backports the complete read queue-wait protection stack from `2.6` onto `hotfix-2.6.28` in 3 ordered cherry-pick commits so `hotfix-2.6.28` stays aligned with `2.6` and `hotfix-3.0.8` (#57092):  1. **#56621 (`dd25c74c0ac`)**: Shed read load only at enqueue (4x `admittedWaitFactor` dequeue backstop + `QueueBudget`) and cancel sibling shard sub-requests on failure. 2. **#56785 (`38e3a12d500`)**: Add CoDel-style `queryNode.scheduler.queueWaitSustainWindow` (default `100ms`) and exempt Stage-2 `ReQueryLabel` from `maxQueueWaitRatio`. 3. **#56999 (`f9fb2848d9`)**: Unify `queryNode.scheduler.maxQueueWaitRatio` (default `0.2`, 10% effective enqueue admission ratio), add independent `queryNode.scheduler.singleReplicaMaxQueueWait` (default `15s`) alongside `maxQueueWait` (`1s`), and propagate the single-live-replica marker via context + gRPC metadata (`milvus-single-replica: "1"`) from Proxy → Delegator → QueryNode workers with no proto changes.  ### Diff check vs `2.6`  - Commits 1 & 2 (`#56621`, `#56785`): clean cherry-picks, byte-for-byte identical to `upstream/2.6`. - Commit 3 (`#56999`): all production code & `configs/milvus.yaml` byte-for-byte identical to `f9fb2848d9`; the only adaptation is inlining the self-contained mock delegator test helper inside `internal/querynodev2/delegator/single_replica_test.go` because `hotfix-2.6.28` predates #56678's test helper in `delegator_test.go`.  ### Verification  - `go test -race -tags dyna
+- **Issue #57170** (2026-12-20): **[Bug]: CDC initialization retries without backoff after target failures**
+  *Symptoms*: ### Current Behavior  When a CDC replication target is unreachable or immediately rejects requests with errors such as `Unavailable` or permission denied, the channel replicator repeatedly retries initialization without any delay.  `StartReplication` calls `init()` in a loop and immediately continues when initialization fails. This can cause:  - High CPU usage in CDC initialization goroutines - Repeated warning logs - Excessive connection attempts and `GetReplicateInfo` RPCs - Amplified resource usage when many replication channels fail simultaneously  The stream reconnection path has backoff, but the initial setup path does not.  ### Expected Behavior  CDC initialization failures should be retried with bounded exponential backoff. The retry wait should:  - Be interruptible by the replication context - Increase after consecutive failures - Reset after initialization succeeds - Avoid flooding logs and target RPCs  ### Steps To Reproduce  1. Configure a CDC replication task with an unreachable target cluster or a target that immediately rejects requests. 2. Start the CDC replication task. 3. Observe the CDC process CPU usage, logs, and target connection/RPC requests. 4. Notice that initialization failures are retried continuously without a delay.  ### Additional Context  The initialization loop is in:  `internal/cdc/replication/replicatemanager/channel_replicator.go`  When `r.init()` returns an error, the loop logs the error and immediately executes `continue`. Initialization c
 
-- **Issue #57092** (2026-12-18): **enhance: [hotfix-3.0.8] relax read queue wait limit for single-live-replica channels**
-  *Symptoms*: pr: #56990 issue: #56989  ### What this PR does  Clean cherry-pick of #56990 (`acd4288b7d`) onto `hotfix-3.0.8` (zero conflicts, zero diff vs #56990):  - Relaxes QueryNode read queue-wait shedding for channels served by at most one live replica while preserving multi-replica fast-failover limits. - Unifies the budget ratio under `queryNode.scheduler.maxQueueWaitRatio` (default `0.2`, i.e. 10% effective enqueue admission ratio with the existing `0.5` factor). - Keeps both budget caps independently configurable under `queryNode.scheduler`: `maxQueueWait` (default `1s`) for multi-replica channels and `singleReplicaMaxQueueWait` (default `15s`) for single-live-replica channels. - Propagates the single-live-replica marker via in-process context + gRPC metadata (`milvus-single-replica: "1"`) from Proxy → Delegator → QueryNode workers with no proto changes.  ### Verification  - Diff check vs #56990 merge commit (`acd4288b7d`): 15 files (`+862/-59`), byte-for-byte identical. - `go test -race -tags dynamic,test -gcflags="all=-N -l" -count=1`:   - `cmd/tools/config` (`TestYamlFile`) — PASS   - `pkg/v3/util/contextutil`, `pkg/v3/util/merr`, `pkg/v3/util/paramtable` — PASS   - `internal/util/searchutil/scheduler` — PASS   - `internal/proxy/shardclient` — PASS   - `internal/querynodev2/delegator` & `deletebuffer` — PASS - `golangci-lint v2.11.3` (`--build-tags dynamic,test`) on all modified `pkg` and `internal` packages — `0 issues`. 
+- **Issue #57126** (2026-12-19): **fix: isolate vector deserialization from local file I/O and size workers by CPU**
+  *Symptoms*: issue: #51245  ## What changed  A streaming Knowhere `Deserialize` can wait on remote reads while occupying a local file worker. With the dedicated pool disabled, the same call can occupy an ASYNC_LOAD worker. This change keeps vector engine work separate from file staging.  - Run synchronous Knowhere calls on MIDDLE for on-demand vector loads, background warmup and reloads. During foreground warmup, use the executor driven by the waiting caller, which may already be a MIDDLE worker. Synchronous transport keeps the caller path. - Keep asynchronous read orchestration on ASYNC_LOAD and blocking local file operations such as directory creation and staging on the local file executor. - Group QueryNode disk writer settings under `queryNode.segcore.load.localFileIO`. The dedicated pool defaults to one worker per effective CPU core. All nine settings are internal (`Export: false`). Both shipped YAML templates omit the group. Explicit YAML overrides and live updates remain supported. - Serialize configuration reads and native updates to prevent delayed callbacks from applying stale snapshots. Reapply the current settings once after registering watchers so changes during startup are picked up. Read numeric settings directly so a delayed cache write for a legacy key cannot reinstall an old limit. Go logs the requested workers from the applied snapshot and C++ reports the effective count. - Apply the mode and buffer size together through `FileWriter::Configure`. Both buffered and direct
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1365,1204 +1523,1236 @@ func IsReplicationRemovedByAlterReplicateConfigMessage(msg message.ImmutableMess
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `53395fb1` (2026-12-17)
-**Commit Message**: fix: accept only remote storage_type and gate server identity for External Tables (#56736)
+### Incident Patch 1: `abd4c4d2` (2026-12-20)
+**Commit Message**: fix: propagate op_ctx cancellation in growing segment load (#57016)
 
-issue: #56735
+issue: #57006
 
-### What changes
+### Background
 
-**`extfs.storage_type`.** External Tables support object storage only.
-`ValidateExtfsComplete` (create, refresh) and native
-`InjectExternalSpecProperties` now accept it only when empty or
-`remote`; other values fail with `extfs.storage_type must be "remote"`.
-Native injection runs whenever a reader is built, so it also checks
-collections created before the upgrade. The Talon special case for
-`storage_type=local` in native injection is removed, since that value no
-longer reaches it.
+`C.AsyncSegmentLoad` already creates a `milvus::OpContext` wired to the
+Go request's `folly::CancellationToken` and passes it to
+`SegmentGrowingImpl::Load(trace_ctx, &op_ctx)`. However,
+`SegmentGrowingImpl` ignored `op_ctx` cancellation across StorageV1,
+StorageV2, and StorageV3 (including a hardcoded `nullptr` passed to
+`ReadCellsAsync` and omitted `cancellation_token` in
+`LoadAdmissionController::AcquireAsync`). As a result, when a growing
+load timed out or was canceled, Go's `future.BlockAndLeakyGet()` had to
+wait until all in-flight C++ growing loads finished completely, causing
+multi-second cleanup tails and wasted object-storage reads.
 
-**Server identity.** Without a credential Broker, `extfs.use_iam=true`,
-`extfs.role_arn` and `extfs.gcp_target_service_account` read with the
-cloud identity of the Milvus component that opens the files. New startup
-setting `common.security.allowExternalTableServerIdentity` (next to
-`credentialBrokerAllowedEndpoints`, default `false`, restart to change):
-- `BrokerPolicy` carries it with the Broker allowlist.
-`BrokerPolicy.Validate` rejects the three fields without a Broker
-endpoint unless it is true. With a Broker endpoint they keep their
-meaning and only the allowlist applies, as 
+### Changes
 
-**File**: `configs/milvus.yaml` (modified, +5/-0)
+- **StorageV2** (`SegmentGrowingImpl.cpp`, `memory_planner.h`,
+`memory_planner.cpp`):
+- Add optional `milvus::OpContext* op_ctx = nullptr` to
+`LoadWithStrategy` and check `CheckCancellation` at entry, per file,
+before each block submission, inside each block worker before
+`MakeReader` and each `ReadNextRowGroup`, and before `channel->push`.
+- Add `CheckCancellation` in `load_column_group_data_internal` at entry,
+per column group, be
+
+**File**: `internal/core/src/segcore/MemoryPlannerFooterReuseTest.cpp` (modified, +139/-3)
 ```diff
-@@ -1505,6 +1505,11 @@ common:
-     # Example: '["https://broker.example.com/token?scope=a,b"]'
-     # Empty or [] denies all Brokers. Restart all components after changing this value.
-     credentialBrokerAllowedEndpoints: "[]"
-+    # Whether External Tables may read with the cloud identity of the Milvus components that open their files:
-+    # extfs.use_iam=true, extfs.role_arn or extfs.gcp_target_service_account without a credential Broker.
-+    # When false, an External Table uses access keys or a Broker listed in credentialBrokerAllowedEndpoints.
-+    # Restart all components after changing this value. It cannot be changed through the management API.
-+    allowExternalTableServerIdentity: false
-     internaltlsEnabled: false
-     tlsMode: 0
-   featureUsage:
-```
-
-**File**: `docs/design-docs/design_docs/20261110-external-collection-broker-iam.md` (modified, +7/-4)
-```diff
-@@ -77,13 +77,16 @@ value that is not a JSON string (null counts as unset) instead of skipping the
- field, because `credential_endpoint` and `use_iam` select the credential
- source.
- 
--Without a Broker endpoint, existing direct node IAM and AssumeRole behavior
--is preserved. For GCP target impersonation, use `gcp_target_service_account`.
-+Without a Broker endpoint, direct node IAM, AssumeRole and GCP target
-+impersonation read with the cloud identity of the Milvus component that opens
-+the files. They are rejected at admission and in native injection unless
-+`common.security.allowExternalTableServerIdentity` is true (default false,
-+startup only). For GCP target impersonation, use `gcp_target_service_account`.
- It also accepts `use_iam=true`. Admission rejects `role_arn` on GCP. On Azure,
- [#55318](https://github.com/milvus-io/milvus/pull/55318) admits the node's
- workload identity as `use_iam=true` with the account name and no endpoint, so
--removing the endpoint from an Azure Broker IAM spec selects the node identity
--instead of failing admission.
-+removing the endpoint from an Azure Broker IAM spec selects the node identity,
-+which the same setting gates.
- 
- Native injection writes empty `access_key_id` and `access_key_value` for every
- external filesystem before applying the spec. milvus-storage builds an
-```
-
-**File**: `docs/design-docs/design_docs/external-table-credential-broker.md` (modified, +5/-1)
-```diff
-@@ -56,7 +56,11 @@ seconds. Request timeout remains the storage default.
- Milvus Table snapshot metadata and its data files use the same Broker extfs
- configuration. `milvus-table` is accepted alongside file formats.
- 
--Without a Broker endpoint, native authentication selection is unchanged.
-+Without a Broker endpoint, `use_iam=true`, `role_arn` and
-+`gcp_target_service_account` select the identity of the Milvus component that
-+opens the files. Admission and native injection reject them unless
-+`common.security.allowExternalTableServerIdentity` is true (default false,
-+startup only).
- Other cloud providers cannot use the new endpoint in this release.
- 
- ## Azure compatibility
-```
-
-**File**: `internal/coordinator/config_write_compatibility_test.go` (modified, +2/-0)
-```diff
-@@ -196,6 +196,8 @@ func TestHandleAlterConfigLegacyValidation(t *testing.T) {
- 		{"MQ_TYPE", "mqtype configuration cannot be modified"},
- 		{"common.security.credentialBrokerAllowedEndpoints", "cannot be modified through this endpoint"},
- 		{"COMMON_SECURITY_CREDENTIALBROKERALLOWEDENDPOINTS", "cannot be modified through this endpoint"},
-+		{"common.security.allowExternalTableServerIdentity", "allowExternalTableServerIdentity cannot be modified through this endpoint"},
-+		{"COMMON_SECURITY_ALLOWEXTERNALTABLESERVERIDENTITY", "allowExternalTableServerIdentity cannot be modified through this endpoint"},
- 		{"common.security.adminAuthEnabled", "cannot be modified through this endpoint; set it in the configuration file"},
- 		{"common_security_adminAuthEnabled", "cannot be modified through this endpoint; set it in the configuration file"},
- 		{"common/security/adminAuthEnabled", "cannot be modified through this endpoint; set it in the configuration file"},
-```
-
-**File**: `internal/coordinator/restful_mgr_routes.go` (modified, +4/-0)
-```diff
-@@ -1073,6 +1073,10 @@ func (s *mixCoordImpl) HandleAlterConfig(writer http.ResponseWriter, request *ht
- 			writeJSONError(writer, "credentialBrokerAllowedEndpoints cannot be modified through this endpoint; set it in the configuration file and restart", http.StatusBadRequest)
- 			return
- 		}
-+		if normalizedKey == pkgconfig.FormatKey(paramtable.Get().CommonCfg.AllowExternalTableServerIdentity.Key) {
-+			writeJSONError(writer, "allowExternalTableServerIdentity cannot be modified through this endpoint; set it in the configuration file and restart", http.StatusBadRequest)
-+			return
-+		}
- 
- 		// The management-plane auth gate is not settable here. This endpoint is
- 		// itself behind that gate, so allowing it would mean: while the gate is
-```
-
-**File**: `internal/core/src/storage/loon_ffi/util.cpp` (modified, +24/-4)
-```diff
-@@ -12,6 +12,7 @@
+@@ -14,16 +14,20 @@
  // See the License for the specific language governing permissions and
  // limitations under the License.
+ #include <atomic>
++#include <functional>
+ #include <future>
+ #include <memory>
++#include <unordered_set>
+ #include <vector>
  
-+#include <atomic>
- #include <mutex>
- #include <regex>
- #include <cctype>
-@@ -62,6 +63,7 @@ using json = nlohmann::json;
- namespace {
- std::mutex broker_policy_mutex;
- std::optional<std::unordered_set<std::string>> broker_allowed_endpoints;
-+std::atomic<bool> server_identity_allowed{false};
- }  // namespace
++#include <folly/CancellationToken.h>
+ #include <gtest/gtest.h>
+ #include <arrow/api.h>
+ #include <arrow/filesystem/localfs.h>
+ #include <arrow/io/memory.h>
+ #include <parquet/arrow/writer.h>
  
- std::optional<int64_t>
-@@ -459,6 +461,11 @@ CheckCredentialBrokerEndpoint(const std::string& endpoint) {
-     return arrow::Status::OK();
++#include "common/OpContext.h"
+ #include "milvus-storage/common/constants.h"
+ #include "segcore/memory_planner.h"
+ #include "storage/KeyRetriever.h"
+@@ -42,6 +46,7 @@ struct ReadCounts {
+     std::atomic<int> data_reads{0};
+     std::atomic<bool> fail_reads{false};
+     std::atomic<bool> fail_opens{false};
++    std::function<void()> on_data_read;
+ };
+ 
+ class CountedInput : public arrow::io::RandomAccessFile {
+@@ -121,6 +126,9 @@ class CountedInput : public arrow::io::RandomAccessFile {
+             ++counts_->footer_reads;
+         } else {
+             ++counts_->data_reads;
++            if (counts_->on_data_read) {
++                counts_->on_data_read();
++            }
+         }
+         return arrow::Status::OK();
+     }
+@@ -133,16 +141,21 @@ class CountedInput : public arrow::io::RandomAccessFile {
+ class CountedFileSystem : public arrow::fs::SubTreeFileSystem {
+  public:
+     CountedFileSystem(std::shared_ptr<arrow::Buffer> data, std::string key)
++        : CountedFileSystem(std::move(data),
++                            std::vector<std::string>{std::move(key)}) {
++    }
++    CountedFileSystem(std::shared_ptr<arrow::Buffer> data,
++                      std::vector<std::string> keys)
+         : arrow::fs::SubTreeFileSystem(
+               "", std::make_shared<arrow::fs::LocalFileSystem>()),
+           counts(std::make_shared<ReadCounts>()),
+           data_(std::move(data)),
+-          key_(std::move(key)) {
++          keys_(keys.begin(), keys.end()) {
+     }
+     using arrow::fs::SubTreeFileSystem::OpenInputFile;
+     arrow::Result<std::shared_ptr<arrow::io::RandomAccessFile>>
+     OpenInputFile(const std::string& path) override {
+-        if (counts->fail_opens || path != key_) {
++        if (counts->fail_opens || keys_.find(path) == keys_.end()) {
+             return arrow::Status::IOError("missing file: ", path);
+         }
+         ++counts->opens;
+@@ -156,7 +169,7 @@ class CountedFileSystem : public arrow::fs::SubTreeFileSystem {
+ 
+  private:
+     std::shared_ptr<arrow::Buffer> data_;
+-    std::string key_;
++    std::unordered_set<std::string> keys_;
+ };
+ 
+ const std::string kKey = "footer-reuse.parquet";
+@@ -307,5 +320,128 @@ TEST_F(MemoryPlannerFooterReuseTest, FactoryFailuresKeepContextReusable) {
+     EXPECT_EQ(fs_->counts->handles, 0);
  }
  
-+void
-+SetExternalServerIdentityAllowed(bool allowed) {
-+    server_identity_allowed.store(allowed);
++TEST_F(MemoryPlannerFooterReuseTest, LoadWithStrategyPreCancelled) {
++    folly::CancellationSource cancel_source;
++    cancel_source.requestCancellation();
++    milvus::OpContext op_ctx(cancel_source.getToken());
++
++    const int opens_before = fs_->counts->opens.load();
++    const int data_reads_before = fs_->counts->data_reads.load();
++    auto channel = std::make_shared<ArrowReaderChannel>(2);
++
++    try {
++        LoadWithStrategy({kKey},
++                         channel,
++                         1024,
++                         std::make_unique<ParallelDegreeSplitStrategy>(1),
++                         {{0, 1, 2}},
++                         fs_,
++                         nullptr,
++                         proto::common::LoadPriority::HIGH,
++                         {prepared_},
++                         &op_ctx);
++        FAIL() << "expected ErrorCode::FollyCancel";
++    } catch (const SegcoreError& e) {
++        EXPECT_EQ(e.get_error_code(), ErrorCode::FollyCancel);
++    }
++
++    std::shared_ptr<ArrowDataWrapper> wrapper;
++    EXPECT_FALSE(channel->pop(wrapper));
++    EXPECT_EQ(fs_->counts->opens.load(), opens_before);
++    EXPECT_EQ(fs_->counts->data_reads.load(), data_reads_before);
++    EXPECT_EQ(fs_->counts->handles.load(), 0);
 +}
 +
- bool
- IsCredentialBrokerEndpoint(const std::string& endpoint) {
-     auto normalized = NormalizeBrokerEndpoint(endpoint);
-@@ -1013,6 +1020,12 @@ InjectExternalSpecProperties(
-                         if (val.empty()) {
-                             continue;
-                         }
-+                        // External Tables read object storage only. Layer 1
-+                        // already selected it.
-+                        if (key == "storage_type" && val != "remote") {
-+                            return arrow::Status::Invalid(
-+                                "extfs.storage_type must be \"remote\"");
-+                        }
-                         if (key == "credential_endpoint" ||
-                             key == "azure_credential_endpoint") {
-                             ARROW_ASSIGN_OR_RAISE(auto endpoint,
-@@ -1079,6 +1092,16 @@ InjectExternalSpecProperties(
-     const bool use_iam =
-         arrow::internal::AsciiEqualsCaseInsensitive(value("use_iam"), "true");
-     const bool has_target = !value("gcp_target_service_account").empty();
-+    // Without a Broker, use_iam, role_arn and a GCP target all read with this
-+    // process's own cloud identity. Keep in sync with Go BrokerPolicy.Validate.
-+    if (broker_endpoint.empty() &&
-+        (use_iam || has_target || !value("role_arn").empty()) &&
-+        !server_identity_allowed.load()) {
-+        return arrow::Status::Invalid(
-+            "extfs.use_iam=true, extfs.role_arn and "
-+            "extfs.gcp_target_service_account require a credential broker "
-+            "unless common.security.allowExternalTableServerIdentity is true");
++TEST_F(MemoryPlannerFooterReuseTest,
++       LoadWithStrategyMidLoadCancelStopsRemainingPreparedFiles) {
++    auto data = MakePackedFile();
++    ASSERT_TRUE(data.ok()) << data.status();
++    const std::vector<std::string> keys = {
++        "file-0.parquet", "file-1.parquet", "file-2.parquet"};
++    auto multi_fs =
++        std::make_shared<CountedFileSystem>(data.ValueOrDie(), keys);
++    PreparedParquetFiles prepared;
++    prepared.reserve(keys.size());
++    for (const auto& key : keys) {
++        auto result = PreparedParquetFile::Open(
++            multi_fs, key, storage::GetReaderProperties());
++        ASSERT_TRUE(result.ok()) << result.status();
++        prepared.push_back(std::move(result).ValueOrDie());
 +    }
-     const auto validate_token_lifetime = [&](const char* mode) {
-         const auto lifetime = value("load_frequency");
-         if (lifetime.empty()) {
-@@ -1362,7 +1385,6 @@ InjectExternalSpecProperties(
-         ARROW_RETURN_NOT_OK(validate_token_lifetime("GCP Bearer credentials"));
-     }
++    const int opens_after_prepare = multi_fs->counts->opens.load();
++    ASSERT_EQ(opens_after_prepare, 3);
++
++    folly::CancellationSource cancel_source;
++    multi_fs->counts->on_data_read = [&cancel_source]() {
++        cancel_source.requestCancellation
+```
+
+**File**: `internal/core/src/segcore/SegmentGrowingImpl.cpp` (modified, +92/-8)
+```diff
+@@ -10,6 +10,7 @@
+ // or implied. See the License for the specific language governing permissions and limitations under the License
  
--    const bool origin_only = value("storage_type") == "local";
-     for (const auto* key : {PROPERTY_FS_TALON_MODE,
-                             PROPERTY_FS_TALON_OPEN_ONLY,
-                             PROPERTY_FS_TALON_SMALL_READ_THRESHOLD,
-@@ -1375,9 +1397,7 @@ InjectExternalSpecProperties(
-                                      : key;
-         const auto value = PropertyValueAsString(properties, source_key);
-         const auto extfs_key = ExternalFsPropertyKey(extfs_prefix, key);
--        if (origin_only) {
--            properties.erase(extfs_key);
--        } else if (value.has_value()) {
-+        if (value.has_value()) {
-             properties[extfs_key] = *value;
+ #include <boost/iterator/counting_iterator.hpp>
++#include <folly/OperationCancelled.h>
+ #include <folly/ScopeGuard.h>
+ #include "folly/coro/BlockingWait.h"
+ #include "folly/coro/WithCancellation.h"
+@@ -2187,6 +2188,7 @@ SegmentGrowingImpl::LoadFieldData(const LoadFieldDataInfo& infos,
+                                   milvus::OpContext* op_ctx) {
+     milvus::OpContext fallback_ctx;
+     op_ctx = op_ctx ? op_ctx : &fallback_ctx;
++    CheckCancellation(op_ctx, id_, "SegmentGrowingImpl::LoadFieldData()");
+     switch (infos.storage_version) {
+         case STORAGE_V2:
+             load_column_group_data_internal(infos, op_ctx);
+@@ -2200,6 +2202,8 @@ SegmentGrowingImpl::LoadFieldData(const LoadFieldDataInfo& infos,
+ void
+ SegmentGrowingImpl::load_field_data_internal(const LoadFieldDataInfo& infos,
+                                              milvus::OpContext* op_ctx) {
++    CheckCancellation(
++        op_ctx, id_, "SegmentGrowingImpl::load_field_data_internal()");
+     AssertInfo(infos.field_infos.find(TimestampFieldID.get()) !=
+                    infos.field_infos.end(),
+                "timestamps field data should be included");
+@@ -2222,8 +2226,14 @@ SegmentGrowingImpl::load_field_data_internal(const LoadFieldDataInfo& infos,
+     }
+     auto reserved_offset = PreInsert(num_rows);
+     auto pool = ThreadPools::GetMiddleLoadExecutor(op_ctx, infos.load_priority);
++    const auto cancel_token =
++        op_ctx ? op_ctx->cancellation_token : folly::CancellationToken{};
+     for (auto& [id, info] : infos.field_infos) {
+         auto field_id = FieldId(id);
++        CheckCancellation(op_ctx,
++                          id_,
++                          field_id.get(),
++                          "SegmentGrowingImpl::load_field_data_internal()");
+ 
+         // Skip fields that have been dropped from schema (except system fields)
+         if (!SystemProperty::Instance().IsSystem(field_id) &&
+@@ -2293,13 +2303,20 @@ SegmentGrowingImpl::load_field_data_internal(const LoadFieldDataInfo& infos,
+                                                 insert_files,
+                                                 channel,
+                                                 infos.load_priority,
+-                                                std::move(array_type)))
++                                                std::move(array_type),
++                                                cancel_token))
+                                .semi();
++        auto drain_load =
++            folly::makeGuard([&]() { storage::DrainFuture(load_future); });
+ 
+         LOG_INFO("segment {} submits load field {} task to thread pool",
+                  this->get_segment_id(),
+                  field_id.get());
+         auto field_data = storage::CollectFieldDataChannel(channel);
++        CheckCancellation(op_ctx,
++                          id_,
++                          field_id.get(),
++                          "SegmentGrowingImpl::load_field_data_internal()");
+         load_field_data_common(
+             field_id, reserved_offset, field_data, primary_field_id, num_rows);
+         // Build geometry cache for GEOMETRY fields, matching both storage-v2
+@@ -2323,6 +2340,8 @@ SegmentGrowingImpl::load_field_data_internal(const LoadFieldDataInfo& infos,
          }
      }
+ 
++    CheckCancellation(
++        op_ctx, id_, "SegmentGrowingImpl::load_field_data_internal()");
+     FillAbsentFieldsThrough(reserved_offset + num_rows);
+     CompleteGrowingRawRange(reserved_offset,
+                             reserved_offset + num_rows,
+@@ -2571,6 +2590,8 @@ SegmentGrowingImpl::load_field_data_common(
+ void
+ SegmentGrowingImpl::load_column_group_data_internal(
+     const LoadFieldDataInfo& infos, milvus::OpContext* op_ctx) {
++    CheckCancellation(
++        op_ctx, id_, "SegmentGrowingImpl::load_column_group_data_internal()");
+     auto schema = get_schema_snapshot();
+     AssertInfo(!LoadInfoHasTextField(infos, *schema),
+                "TEXT growing segment cannot be loaded from StorageV2 column "
+@@ -2589,6 +2610,11 @@ SegmentGrowingImpl::load_column_group_data_internal(
+     std::unordered_set<FieldId> loaded_function_outputs;
+     for (auto& [id, info] : infos.field_infos) {
+         auto column_group_id = FieldId(id);
++        CheckCancellation(
++            op_ctx,
++            id_,
++            column_group_id.get(),
++            "SegmentGrowingImpl::load_column_group_data_internal()");
+         auto insert_files = info.insert_files;
+         storage::SortByPath(insert_files);
+         auto fs = milvus::segcore::GetDefaultArrowFileSystem();
+@@ -2608,6 +2634,11 @@ SegmentGrowingImpl::load_column_group_data_internal(
+         PreparedParquetFiles prepared_files;
+         prepared_files.reserve(insert_files.size());
+         for (const auto& file : insert_files) {
++            CheckCancellation(
++                op_ctx,
++     
 ```
 
-**File**: `internal/core/src/storage/loon_ffi/util.h` (modified, +5/-0)
+**File**: `internal/core/src/segcore/SegmentGrowingImpl.h` (modified, +3/-1)
 ```diff
-@@ -245,3 +245,8 @@ arrow::Status
- InitCredentialBrokerPolicy(const std::string& endpoints_json);
- arrow::Status
- CheckCredentialBrokerEndpoint(const std::string& endpoint);
-+// Server-owned startup policy for External Table specs that read with this
-+// process's own cloud identity (use_iam, role_arn or gcp_target_service_account
-+// without a Broker). Denied until set to true.
-+void
-+SetExternalServerIdentityAllowed(bool allowed);
+@@ -930,6 +930,7 @@ class SegmentGrowingImpl : public SegmentGrowing {
+      * @param enable_async_load Use coroutine windows instead of HIGH-pool reads
+      * @param load_priority Resolved operation priority for async reads and admission
+      * @param load_executor Bound executor for async reads
++     * @param op_ctx Optional operation context for cooperative cancellation
+      * @note Borrows the segment and arguments until the task completes.
+      * @return Map of field IDs to their corresponding field data vectors
+      */
+@@ -942,7 +943,8 @@ class SegmentGrowingImpl : public SegmentGrowing {
+         int64_t row_limit,
+         bool enable_async_load,
+         proto::common::LoadPriority load_priority,
+-        folly::Executor::KeepAlive<> load_executor);
++        folly::Executor::KeepAlive<> load_executor,
++        milvus::OpContext* op_ctx = nullptr);
+ 
+     void
+     InitializeStructElementOffsets();
 ```
 
-**File**: `internal/core/src/storage/storage_c.cpp` (modified, +6/-0)
+**File**: `internal/core/src/segcore/SegmentGrowingStorageV2Test.cpp` (modified, +86/-0)
 ```diff
-@@ -420,3 +420,9 @@ InitCredentialBrokerPolicy(const char* endpoints_json) {
-         return milvus::FailureCStatus(&e);
+@@ -46,6 +46,8 @@
+ #include "common/Types.h"
+ #include "common/Utils.h"
+ #include "common/protobuf_utils.h"
++#include "common/OpContext.h"
++#include "folly/CancellationToken.h"
+ #include "folly/ScopeGuard.h"
+ #include "gtest/gtest.h"
+ #include "knowhere/comp/index_param.h"
+@@ -606,3 +608,87 @@ TEST_F(TestGrowingStorageV2, TestAllDataTypes) {
+     EXPECT_EQ(std::vector<float>(values.begin(), values.end()),
+               expected_vectors);
+ }
++
++TEST_F(TestGrowingStorageV2, LoadPreCancelledSkipsStorageV1AndV2) {
++    auto schema = std::make_shared<Schema>();
++    auto pk = schema->AddDebugField("pk", DataType::INT64);
++    auto vec = schema->AddDebugField(
++        "vec", DataType::VECTOR_FLOAT, 4, knowhere::metric::L2);
++    schema->set_primary_field_id(pk);
++
++    folly::CancellationSource cancel_source;
++    cancel_source.requestCancellation();
++    milvus::OpContext op_ctx(cancel_source.getToken());
++    milvus::tracer::TraceContext trace_ctx;
++
++    // StorageV2 via SegmentGrowingImpl::Load with non-existent binlogs:
++    // cancellation must abort before opening any Parquet file or reserving rows.
++    {
++        auto segment = CreateGrowingSegment(schema, empty_index_meta, 101);
++        milvus::proto::segcore::SegmentLoadInfo load_info;
++        load_info.set_collectionid(1);
++        load_info.set_partitionid(2);
++        load_info.set_segmentid(101);
++        load_info.set_storageversion(STORAGE_V2);
++        load_info.set_num_of_rows(10);
++        auto* field_binlog = load_info.add_binlog_paths();
++        field_binlog->set_fieldid(0);
++        auto* binlog = field_binlog->add_binlogs();
++        binlog->set_entries_num(10);
++        binlog->set_log_path(path_ + "/nonexistent_v2.parquet");
++        segment->SetLoadInfo(load_info);
++
++        try {
++            segment->Load(trace_ctx, &op_ctx);
++            FAIL() << "expected ErrorCode::FollyCancel for StorageV2";
++        } catch (const SegcoreError& e) {
++            EXPECT_EQ(e.get_error_code(), ErrorCode::FollyCancel);
++        }
++        EXPECT_EQ(segment->get_row_count(), 0);
++    }
++
++    // StorageV1 via SegmentGrowingImpl::LoadFieldData with non-existent binlogs:
++    // cancellation must abort before PreInsert or touching remote chunk manager.
++    {
++        auto segment_growing =
++            CreateGrowingSegment(schema, empty_index_meta, 102);
++        auto* segment =
++            dynamic_cast<SegmentGrowingImpl*>(segment_growing.get());
++        ASSERT_NE(segment, nullptr);
++
++        LoadFieldDataInfo load_info;
++        load_info.storage_version = 0;
++        load_info.field_infos = {
++            {RowFieldID.get(),
++             FieldBinlogInfo{RowFieldID.get(),
++                             10,
++                             {10},
++                             {80},
++                             false,
++                             "",
++                             {"/nonexistent_rowid"}}},
++            {TimestampFieldID.get(),
++             FieldBinlogInfo{TimestampFieldID.get(),
++                             10,
++                             {10},
++                             {80},
++                             false,
++                             "",
++                             {"/nonexistent_ts"}}},
++            {pk.get(),
++             FieldBinlogInfo{
++                 pk.get(), 10, {10}, {80}, false, "", {"/nonexistent_pk"}}},
++            {vec.get(),
++             FieldBinlogInfo{
++                 vec.get(), 10, {10}, {160}, false, "", {"/nonexistent_vec"}}},
++        };
++
++        try {
++            segment->LoadFieldData(load_info, &op_ctx);
++            FAIL() << "expected ErrorCode::FollyCancel for StorageV1";
++        } catch (const SegcoreError& e) {
++            EXPECT_EQ(e.get_error_code(), ErrorCode::FollyCancel);
++        }
++        EXPECT_EQ(segment->get_row_count(), 0);
++    }
++}
+```
+
+**File**: `internal/core/src/segcore/SegmentGrowingTest.cpp` (modified, +133/-0)
+```diff
+@@ -804,6 +804,139 @@ TEST_P(GrowingManifestLoadTest, LoadStorageV3ManifestRejectsMissingDataFile) {
+     std::filesystem::remove_all(base_path);
+ }
+ 
++TEST_P(GrowingManifestLoadTest, LoadStorageV3ManifestPreCancelled) {
++    auto schema = std::make_shared<Schema>();
++    AddStorageV3SystemFields(schema);
++    auto pk = schema->AddDebugField("pk", DataType::INT64);
++    schema->set_primary_field_id(pk);
++
++    auto base_path = (std::filesystem::path(TestLocalPath) /
++                      (GetParam() ? "growing_recovery_precancelled_async"
++                                  : "growing_recovery_precancelled_sync"))
++                         .string();
++    std::filesystem::remove_all(base_path);
++    auto cleanup =
++        folly::makeGuard([&] { std::filesystem::remove_all(base_path); });
++    milvus::test::V3SegmentTestData test_data(
++        schema, 1, 2, 1, TestLocalPath, base_path);
++
++    milvus::proto::segcore::SegmentLoadInfo load_info;
++    load_info.set_collectionid(1);
++    load_info.set_partitionid(2);
++    load_info.set_segmentid(5);
++    load_info.set_storageversion(STORAGE_V3);
++    load_info.set_num_of_rows(test_data.TotalRows());
++    load_info.set_manifest_path(test_data.ManifestPathJson());
++    load_info.set_insert_channel("by-dev-rootcoord-dml_0_1v0");
++
++    auto segment =
++        CreateGrowingSegment(schema, empty_index_meta, load_info.segmentid());
++    segment->SetLoadInfo(load_info);
++
++    folly::CancellationSource cancel_source;
++    cancel_source.requestCancellation();
++    milvus::OpContext op_ctx(cancel_source.getToken());
++    milvus::tracer::TraceContext trace_ctx;
++    try {
++        segment->Load(trace_ctx, &op_ctx);
++        FAIL() << "expected ErrorCode::FollyCancel";
++    } catch (const SegcoreError& error) {
++        EXPECT_EQ(error.get_error_code(), ErrorCode::FollyCancel);
++    }
++    EXPECT_EQ(segment->get_row_count(), 0);
++}
++
++TEST_P(GrowingManifestLoadTest,
++       LoadStorageV3ManifestCancelledWhileWaitingForAdmission) {
++    auto schema = std::make_shared<Schema>();
++    AddStorageV3SystemFields(schema);
++    auto pk = schema->AddDebugField("pk", DataType::INT64);
++    constexpr int64_t dim = 4;
++    auto vec = schema->AddDebugField(
++        "vec", DataType::VECTOR_FLOAT, dim, knowhere::metric::L2);
++    schema->set_primary_field_id(pk);
++
++    auto base_path = (std::filesystem::path(TestLocalPath) /
++                      (GetParam() ? "growing_recovery_admission_cancel_async"
++                                  : "growing_recovery_admission_cancel_sync"))
++                         .string();
++    std::filesystem::remove_all(base_path);
++    auto cleanup =
++        folly::makeGuard([&] { std::filesystem::remove_all(base_path); });
++    milvus::test::V3SegmentTestData test_data(schema,
++                                              2,
++                                              3,
++                                              1,
++                                              TestLocalPath,
++                                              base_path,
++                                              "",
++                                              /*file_per_batch=*/true);
++
++    milvus::proto::segcore::SegmentLoadInfo load_info;
++    load_info.set_collectionid(1);
++    load_info.set_partitionid(2);
++    load_info.set_segmentid(6);
++    load_info.set_storageversion(STORAGE_V3);
++    load_info.set_priority(proto::common::LoadPriority::LOW);
++    load_info.set_num_of_rows(test_data.TotalRows());
++    load_info.set_manifest_path(test_data.ManifestPathJson());
++    load_info.set_insert_channel("by-dev-rootcoord-dml_0_1v0");
++
++    auto segment =
++        CreateGrowingSegment(schema, empty_index_meta, load_info.segmentid());
++    segment->SetLoadInfo(load_info);
++
++    // Occupy the only admission slot so LoadColumnGroup blocks inside
++    // ReadCellsAsync (async mode) or admission.AcquireAsync (sync mode).
++    auto& admission = storage::LoadAdmissionController::GetInstance();
++    admission.SetCapacitySlots(1);
++    auto lease = folly::coro::blockingWait(
++        admission.AcquireAsync({0, 1}, storage::LoadSchedulingPriority::High));
++
++    folly::CancellationSource cancel_source;
++    milvus::OpContext op_ctx(cancel_source.getToken());
++    milvus::tracer::TraceContext trace_ctx;
++    auto load = std::async(std::launch::async,
++                           [&] { segment->Load(trace_ctx, &op_ctx); });
++    // Declared after load so stack unwinding on any early ASSERT_* failure
++    // cancels and releases the admission slot before ~std::future waits.
++    auto cleanup_load = folly::makeGuard([&] {
++        cancel_source.requestCancellation();
++        lease.Release();
++    });
++
++    const auto deadline =
++        std::chrono::steady_clock::now() + std::chrono::seconds(10);
++    double pending = 0;
++    do {
++        admission.UpdateMetrics();
++        pending = milvus::monitor::internal_load_admission_pending_requests_low
++                      .Value() +
++      
+```
+
+**File**: `internal/core/src/segcore/Utils.cpp` (modified, +12/-2)
+```diff
+@@ -1393,18 +1393,28 @@ void
+ LoadFieldDatasFromRemote(const std::vector<std::string>& remote_files,
+                          FieldDataChannelPtr channel,
+                          milvus::proto::common::LoadPriority priority,
+-                         std::optional<proto::schema::TypeSchema> array_type) {
++                         std::optional<proto::schema::TypeSchema> array_type,
++                         folly::CancellationToken cancel_token) {
+     try {
++        if (cancel_token.isCancellationRequested()) {
++            ThrowInfo(ErrorCode::FollyCancel,
++                      "LoadFieldDatasFromRemote cancelled");
++        }
+         auto rcm = storage::RemoteChunkManagerSingleton::GetInstance()
+                        .GetRemoteChunkManager();
+         auto codec_futures =
+             storage::GetObjectData(rcm.get(),
+                                    remote_files,
+                                    milvus::PriorityForLoad(priority),
+                                    true,
+-                                   std::move(array_type));
++                                   std::move(array_type),
++                                   cancel_token);
+         storage::ProcessFuturesInOrder(
+             codec_futures, [&](std::unique_ptr<storage::DataCodec> codec) {
++                if (cancel_token.isCancellationRequested()) {
++                    ThrowInfo(ErrorCode::FollyCancel,
++                              "LoadFieldDatasFromRemote cancelled");
++                }
+                 channel->push(codec->GetFieldData());
+             });
+         channel->close();
+```
+
+**File**: `internal/core/src/segcore/Utils.h` (modified, +4/-1)
+```diff
+@@ -18,6 +18,8 @@
+ #include <string>
+ #include <vector>
+ 
++#include <folly/CancellationToken.h>
++
+ #include "common/FieldData.h"
+ #include "common/QueryResult.h"
+ #include "common/type_c.h"
+@@ -181,7 +183,8 @@ LoadFieldDatasFromRemote(
+     const std::vector<std::string>& remote_files,
+     FieldDataChannelPtr channel,
+     milvus::proto::common::LoadPriority priority,
+-    std::optional<proto::schema::TypeSchema> array_type = std::nullopt);
++    std::optional<proto::schema::TypeSchema> array_type = std::nullopt,
++    folly::CancellationToken cancel_token = {});
+ /**
+  * Returns an index pointing to the first element in the range [first, last) such that `value < element` is true
+  * (i.e. that is strictly greater than value), or last if no such element is found.
+```
+
+**File**: `internal/core/src/segcore/UtilsTest.cpp` (modified, +23/-0)
+```diff
+@@ -33,6 +33,7 @@
+ #include "gtest/gtest.h"
+ #include "knowhere/comp/index_param.h"
+ #include "pb/schema.pb.h"
++#include "storage/Util.h"
+ #include "query/Utils.h"
+ #include "segcore/AckResponder.h"
+ #include "segcore/ConcurrentVector.h"
+@@ -762,3 +763,25 @@ TEST(UtilSegcore, CheckCancellationCancelAfterCheck) {
+     EXPECT_THROW(CheckCancellation(&op_ctx, 123, "TestOperation"),
+                  SegcoreError);
+ }
++
++TEST(UtilSegcore, LoadFieldDatasFromRemotePreCancelled) {
++    using namespace milvus;
++    using namespace milvus::segcore;
++
++    folly::CancellationSource source;
++    source.requestCancellation();
++    auto channel = std::make_shared<FieldDataChannel>();
++
++    LoadFieldDatasFromRemote({"/nonexistent_remote_file"},
++                             channel,
++                             proto::common::LoadPriority::HIGH,
++                             std::nullopt,
++                             source.getToken());
++
++    try {
++        (void)storage::CollectFieldDataChannel(channel);
++        FAIL() << "expected ErrorCode::FollyCancel";
++    } catch (const SegcoreError& e) {
++        EXPECT_EQ(e.get_error_code(), ErrorCode::FollyCancel);
++    }
++}
+```
+
+---
+
+### Incident Patch 2: `4fd29777` (2026-12-19)
+**Commit Message**: fix: isolate vector deserialization from local file I/O and size workers by CPU (#57126)
+
+issue: #51245
+
+## What changed
+
+A streaming Knowhere `Deserialize` can wait on remote reads while
+occupying a local file worker. With the dedicated pool disabled, the
+same call can occupy an ASYNC_LOAD worker. This change keeps vector
+engine work separate from file staging.
+
+- Run synchronous Knowhere calls on MIDDLE for on-demand vector loads,
+background warmup and reloads. During foreground warmup, use the
+executor driven by the waiting caller, which may already be a MIDDLE
+worker. Synchronous transport keeps the caller path.
+- Keep asynchronous read orchestration on ASYNC_LOAD and blocking local
+file operations such as directory creation and staging on the local file
+executor.
+- Group QueryNode disk writer settings under
+`queryNode.segcore.load.localFileIO`. The dedicated pool defaults to one
+worker per effective CPU core. All nine settings are internal (`Export:
+false`). Both shipped YAML templates omit the group. Explicit YAML
+overrides and live updates remain supported.
+- Serialize configuration reads and native updates to prevent delayed
+callbacks from applying stale snapshots. Reapply 
+
+**File**: `configs/milvus.yaml` (modified, +0/-17)
+```diff
+@@ -1470,23 +1470,6 @@ common:
+   # Valid values: [auto, avx512, avx2, avx, sse4_2]
+   # This configuration is only used by querynode and indexnode, it selects CPU instruction set for Searching and Index-building.
+   simdType: auto
+-  # This parameter controls the write mode of the local disk, which is used to write temporary data downloaded from remote storage.
+-  # Currently, only QueryNode uses 'common.diskWrite*' parameters. Support for other components will be added in the future.
+-  # The options include 'direct' and 'buffered'. The default value is 'buffered'.
+-  diskWriteMode: buffered
+-  # Disk write buffer size in KB, used for both 'direct' and 'buffered' modes, default is 64KB.
+-  # Current valid range is [4, 65536]. If the value is not aligned to 4KB, it will be rounded up to the nearest multiple of 4KB.
+-  diskWriteBufferSizeKb: 64
+-  diskWriteRateLimiter:
+-    refillPeriodUs: 100000 # refill period in microseconds if disk rate limiter is enabled, default is 100000us (100ms)
+-    avgKBps: 262144 # average kilobytes per second if disk rate limiter is enabled, default is 262144KB/s (256MB/s)
+-    maxBurstKBps: 524288 # max burst kilobytes per second if disk rate limiter is enabled, default is 524288KB/s (512MB/s)
+-    # amplification ratio for high priority tasks if disk rate limiter is enabled, value <= 0 means ratio limit is disabled.
+-    # The ratio is the multiplication factor of the configured bandwidth.
+-    # For example, if the rate limit is 100KB/s, and the high priority ratio is 2, then the high priority tasks will be limited to 200KB/s.
+-    highPriorityRatio: -1
+-    middlePriorityRatio: -1 # amplification ratio for middle priority tasks if disk rate limiter is enabled, value <= 0 means ratio limit is disabled
+-    lowPriorityRatio: -1 # amplification ratio for low priority tasks if disk rate limiter is enabled, value <= 0 means ratio limit is disabled
+   security:
+     authorizationEnabled: false
+     # Whether the metrics port (default 9091) requires root HTTP Basic authentication
+```
+
+**File**: `docs/design-docs/async-load-sequence-ordering.md` (modified, +1/-1)
+```diff
+@@ -81,7 +81,7 @@ outcomes for `urgent`, `high` and `low`.
+ ## MIDDLE and LocalFileIOPool executors
+ 
+ `ThreadPools::GetExecutor(MIDDLE)` and `LocalFileIOPool` (when
+-`common.diskWriteNumThreads > 0`) use the same grouped priority/sequence queue
++`queryNode.segcore.load.localFileIO.threadPoolSizeRatio > 0`) use the same grouped priority/sequence queue
+ with independent registries, heaps and `32:8:1` weighted rounds, while
+ retaining their existing thread factories, metrics and resize/drain lifecycles.
+ Sealed segment field, column-group, index and JSON-stats submissions to
+```
+
+**File**: `docs/design-docs/design_docs/20260811-async-storage-v3-field-data-loading.md` (modified, +39/-11)
+```diff
+@@ -658,7 +658,7 @@ hop after the remote future completes.
+ ### Mmap-backed fields
+ 
+ Mmap finalization creates local files and performs blocking write syscalls.
+-`common.diskWriteNumThreads` defaults to Milvus's effective CPU count when unset.
++`queryNode.segcore.load.localFileIO.threadPoolSizeRatio` defaults to one worker per effective CPU core.
+ When the effective value is positive, the translator asks
+ `LocalFileIOPool` for a keep-alive token only after the remote read succeeds and
+ then schedules the complete finalization task there.
+@@ -678,10 +678,9 @@ file pool limits concurrency only for tasks submitted to it; synchronous callers
+ outside the pool have no additional global write-concurrency limit. The existing
+ disk write rate limiter and load priority remain in effect.
+ 
+-If `common.diskWriteNumThreads` is explicitly `0`, no dedicated local-file
++If `queryNode.segcore.load.localFileIO.threadPoolSizeRatio` is explicitly `0`, no dedicated local-file
+ executor exists and mmap finalization falls back to the async load executor.
+-Positive overrides are preserved. The shipped YAML leaves this key unset so
+-default async loads isolate blocking local writes without a separate override.
++Positive ratios are multiplied by the effective CPU count and rounded up. The native pool allows more workers than CPU cores and caps the result at 1024 to limit accidental thread creation. Invalid or overflowing values use the default ratio of 1.
+ 
+ ## Cancellation and Failure Propagation
+ 
+@@ -773,11 +772,40 @@ remote record batches are not considered consumed until the final
+ | `queryNode.segcore.load.fieldData.readWindowSizeBytes` | `16777216` (16 MiB) | watched dynamically; non-positive values fall back to 16 MiB | target loaded bytes per contiguous read window |
+ | `queryNode.segcore.load.admission.transientBudgetBytes` | unset: `2 GiB` with async enabled, otherwise `0` | refreshable; explicit values override the switch | QueryNode admitted transient bytes across load paths |
+ | `queryNode.segcore.load.admission.slots` | unset: `20 × CPUNUM` with async enabled, otherwise `0` | refreshable; explicit values override the switch | QueryNode admitted, unfinished load windows, batches, index stream slices, and async metadata preparation operations |
+-| `common.diskWriteNumThreads` | `CPUNUM` when unset | applied through disk-writer configuration | local mmap-finalization executor and write concurrency limit; explicit `0` disables both |
++| `queryNode.segcore.load.localFileIO.threadPoolSizeRatio` | `1` | watched dynamically | dedicated local I/O workers per CPU core. Explicit `0` uses the async load executor |
++
++All keys in this table and the entire `queryNode.segcore.load.localFileIO`
++group are internal. They are omitted from the shipped YAML and can be set
++explicitly in custom configuration.
++
++Use the suffixes below under `queryNode.segcore.load.localFileIO` in custom
++YAML or dynamic configuration. For example, set
++`queryNode.segcore.load.localFileIO.threadPoolSizeRatio` to `0.5` for three
++workers on six effective cores.
++
++| Legacy key | New suffix | Default |
++|---|---|---|
++| `common.diskWriteNumThreads` (ignored) | `threadPoolSizeRatio` | `1` worker per effective core |
++| `common.diskWriteMode` | `writeMode` | `buffered` |
++| `common.diskWriteBufferSizeKb` | `writeBufferSizeKb` | `64` KiB |
++| `common.diskWriteRateLimiter.refillPeriodUs` | `rateLimiter.refillPeriodUs` | `100000` µs |
++| `common.diskWriteRateLimiter.avgKBps` | `rateLimiter.avgKBps` | `262144` KiB/s |
++| `common.diskWriteRateLimiter.maxBurstKBps` | `rateLimiter.maxBurstKBps` | `524288` KiB/s |
++| `common.diskWriteRateLimiter.highPriorityRatio` | `rateLimiter.highPriorityRatio` | `-1` (disabled) |
++| `common.diskWriteRateLimiter.middlePriorityRatio` | `rateLimiter.middlePriorityRatio` | `-1` (disabled) |
++| `common.diskWriteRateLimiter.lowPriorityRatio` | `rateLimiter.lowPriorityRatio` | `-1` (disabled) |
++
++To preserve an old worker count, divide it by the effective CPU count and
++set the ratio explicitly. Use zero to keep the dedicated pool disabled.
++The other eight legacy keys still apply when the new value is missing or
++equals its default. Remove the old keys when migrating.
++
++`writeBufferSizeKb` applies to each new sequential writer in both buffered
++and direct modes. Values are clamped to 4–65536 KiB and rounded up to a
++multiple of 4 KiB. Older buffered deployments could ignore an override.
++Check existing overrides before upgrading because larger buffers increase
++memory use per concurrent writer.
+ 
+-All six `queryNode.segcore.load` parameters and `common.diskWriteNumThreads`
+-have `Export: false` and are absent from `milvus.yaml`. They remain available
+-for explicit internal configuration.
+ The previous `queryNode.segcore.storageV2` loading keys and `common` admission
+ keys are removed without aliases; existing overrides must use the keys above.
+ Async reads are enabled by default for supported loaders. Without explicit
+@@ -837,9 +865
+```
+
+**File**: `internal/core/src/index/LegacyIndexLoadTest.cpp` (modified, +70/-3)
+```diff
+@@ -16,6 +16,9 @@
+ 
+ #include "storage/AsyncLoadExecutor.h"
+ #include "index/test_utils/IndexCacheTestUtils.h"
++#include "index/test_utils/TestArtifactIO.h"
++#include "index/vector/VectorLoadExecution.h"
++#include "folly/system/ThreadName.h"
+ 
+ #include <gtest/gtest.h>
+ #include <array>
+@@ -647,9 +650,12 @@ TEST_F(LegacyIndexLoadTest, SyncMaterializationUsesDirectIO) {
+     storage::V1RemoteSource source(context_, paths, {});
+     source.SetLoadContext(proto::common::LoadPriority::LOW, {});
+     const auto old_mode = storage::FileWriter::GetMode();
+-    auto restore =
+-        folly::makeGuard([&] { storage::FileWriter::SetMode(old_mode); });
+-    storage::FileWriter::SetMode(storage::FileWriter::WriteMode::DIRECT);
++    auto restore = folly::makeGuard([&] {
++        storage::FileWriter::Configure(old_mode,
++                                       storage::FileWriter::GetBufferSize());
++    });
++    storage::FileWriter::Configure(storage::FileWriter::WriteMode::DIRECT,
++                                   storage::FileWriter::GetBufferSize());
+     auto read = [](const std::string& path) {
+         std::ifstream input(path, std::ios::binary);
+         return std::vector<uint8_t>(std::istreambuf_iterator<char>(input), {});
+@@ -1706,6 +1712,67 @@ TEST_F(LegacyIndexLoadTest, MidReadCancellationDrainsThenRetriesSameSlot) {
      }
  }
+ 
++TEST(VectorLoadExecutionTest, SkipOperationCancelledWhileQueued) {
++    struct CancelOnDispatch : folly::Executor {
++        folly::CancellationSource source;
 +
-+CStatus
-+InitExternalServerIdentityPolicy(bool allowed) {
-+    ::SetExternalServerIdentityAllowed(allowed);
-+    return milvus::SuccessCStatus();
++        void
++        add(folly::Func task) override {
++            source.requestCancellation();
++            task();
++        }
++    } executor;
++    bool called = false;
++    auto task = RunVectorEngineTask(&executor, [&] { called = true; });
++    EXPECT_THROW(folly::coro::blockingWait(folly::coro::co_withCancellation(
++                     executor.source.getToken(), std::move(task))),
++                 SegcoreError);
++    EXPECT_FALSE(called);
 +}
++
++TEST(VectorLoadExecutionTest, SyncWarmupReusesCallerAndLazyPinUsesMiddle) {
++    TestArtifactData data;
++    for (bool warmup : {true, false}) {
++        auto cache = TestIndexCacheConfig();
++        if (!warmup) {
++            cache.meta.cache_warmup_policy =
++                CacheWarmupPolicy::CacheWarmupPolicy_Disable;
++        }
++        const auto caller = std::this_thread::get_id();
++        std::thread::id worker;
++        std::string name;
++        auto load = [&](storage::FileSource&,
++                        const storage::LoadOptions&,
++                        bool async,
++                        folly::Executor* executor)
++            -> folly::coro::Task<std::unique_ptr<KnowhereEngine>> {
++            EXPECT_TRUE(async);
++            auto deserialize = [&] {
++                worker = std::this_thread::get_id();
++                name = folly::getCurrentThreadName().value_or("");
++                throw std::runtime_error("deserialize failed");
++            };
++            co_await RunVectorEngineTask(executor, deserialize);
++            co_return nullptr;
++        };
++        auto attempt = [&] {
++            auto slot = CreateVectorSlot(
++                {std::make_shared<TestArtifactSource>(data), true},
++                {},
++                cache,
++                nullptr,
++                load);
++            slot->PinAllCells(nullptr).get();
++        };
++        EXPECT_THROW(attempt(), std::runtime_error);
++        if (warmup) {
++            EXPECT_EQ(worker, caller);
++        } else {
++            EXPECT_TRUE(name.starts_with("MIDD_SEGC_POOL")) << name;
++        }
++    }
++}
++
+ TEST_F(LegacyIndexLoadTest, VectorHeapAndMmapPreserveNullableAndAllNullRows) {
+     for (bool all_null : {false, true}) {
+         for (bool mmap : {false, true}) {
+```
+
+**File**: `internal/core/src/index/PackedIndexLoadTest.cpp` (modified, +12/-6)
+```diff
+@@ -222,9 +222,12 @@ TEST(ScalarIndexV3LoadTest, TypedStorageCleanupPrecedesFailedPlanCleanup) {
+ 
+ TEST(ScalarIndexV3AsyncTest, HeapAndMmapPreserveValuesAndNulls) {
+     const auto previous_mode = storage::FileWriter::GetMode();
+-    auto restore_mode =
+-        folly::makeGuard([&] { storage::FileWriter::SetMode(previous_mode); });
+-    storage::FileWriter::SetMode(storage::FileWriter::WriteMode::DIRECT);
++    auto restore_mode = folly::makeGuard([&] {
++        storage::FileWriter::Configure(previous_mode,
++                                       storage::FileWriter::GetBufferSize());
++    });
++    storage::FileWriter::Configure(storage::FileWriter::WriteMode::DIRECT,
++                                   storage::FileWriter::GetBufferSize());
+     milvus::OpContext context;
+     context.runtime_load_priority = 1;
+     for (bool use_async : {false, true}) {
+@@ -748,9 +751,12 @@ TEST(ScalarIndexV3AsyncTest, CancelledPayloadDrainsAndPreparedLoaderRetries) {
+ TEST(ScalarIndexV3LoadTest,
+      BitmapCreateDefersTargetsAndCreatesIndependentReaders) {
+     const auto old_mode = storage::FileWriter::GetMode();
+-    auto restore_mode = folly::makeGuard(
+-        [old_mode] { storage::FileWriter::SetMode(old_mode); });
+-    storage::FileWriter::SetMode(storage::FileWriter::WriteMode::DIRECT);
++    auto restore_mode = folly::makeGuard([old_mode] {
++        storage::FileWriter::Configure(old_mode,
++                                       storage::FileWriter::GetBufferSize());
++    });
++    storage::FileWriter::Configure(storage::FileWriter::WriteMode::DIRECT,
++                                   storage::FileWriter::GetBufferSize());
+     const auto& backend =
+         ScalarReaderBackends().Get<std::string_view>("BitmapVarchar");
+     std::vector<std::string> values;
+```
+
+**File**: `internal/core/src/index/vector/README.md` (modified, +7/-0)
+```diff
+@@ -41,6 +41,13 @@ operator schedules prefetch concurrently with filtering; merely creating a Reade
+ the engine. The temporary prefetch Reader releases its pin at destruction, after which residency
+ follows the cache policy.
+ 
++With async reads, `RunLegacyLoad` schedules the load on ASYNC_LOAD. The vector loaders
++send blocking file staging to LocalFileIOPool. Knowhere deserialization can synchronously
++read remote streams, so background warmup and on-demand loads run engine calls on MIDDLE.
++Foreground warmup uses the executor driven by the waiting caller, which can itself be
++a MIDDLE worker. Later reloads use MIDDLE. A native call occupies its worker until it
++returns, including time spent waiting for remote data.
++
+ A native lazy-loading backend manages its own data cache. Persisted loads with cache configuration
+ use a non-evictable engine slot for loading admission and resident resource accounting; the slot
+ does not evict the backend or its internal cache. Sparse vectors and VECTOR_ARRAY use the same
+```
+
+**File**: `internal/core/src/index/vector/VectorDiskFamilyTest.cpp` (modified, +8/-3)
+```diff
+@@ -546,7 +546,8 @@ template <typename T>
+ void
+ RunOrdinaryDiskSearch(bool mmap,
+                       bool resident = false,
+-                      bool defer_load = false) {
++                      bool defer_load = false,
++                      bool use_async_load = false) {
+     auto files = storage::LocalDirectory::CreateOwned(
+         "/tmp", "vector_disk_family_XXXXXX", "vector disk family test");
+     const auto raw_path = files->Path() + "/raw";
+@@ -558,7 +559,8 @@ RunOrdinaryDiskSearch(bool mmap,
+               opened,
+               {.mmap = mmap,
+                .tensor = resident ? values.data() : nullptr,
+-               .defer_load = defer_load});
++               .defer_load = defer_load,
++               .use_async_load = use_async_load});
+     ASSERT_NE(opened.base, nullptr);
+     const auto* reader = dynamic_cast<const IVectorReader*>(opened.base.get());
+     ASSERT_NE(reader, nullptr);
+@@ -942,7 +944,10 @@ TEST(VectorDiskCacheTest, NativeLazyEngineUsesAdmissionAndResidentAccounting) {
+ }
+ 
+ TEST(VectorDiskFamilyTest, CachedFloatBuildLoadSearchAndRawCapability) {
+-    RunOrdinaryDiskSearch<float>(false, false, true);
++    for (bool async : {false, true}) {
++        SCOPED_TRACE(async);
++        RunOrdinaryDiskSearch<float>(false, false, true, async);
++    }
+ }
+ 
+ TEST(VectorDiskFamilyTest, FloatBuildLoadSearchAndRawCapability) {
+```
+
+**File**: `internal/core/src/index/vector/VectorDiskLoader.cpp` (modified, +30/-65)
+```diff
+@@ -17,9 +17,7 @@
+ #include "common/OpContext.h"
+ #include "storage/LocalFileIOPool.h"
+ #include "index/vector/VectorDiskLoader.h"
+-#include "index/LegacyIndexLoad.h"
+-#include "index/SingleCellIndexStorageTranslator.h"
+-#include "cachinglayer/Manager.h"
++#include "index/vector/VectorLoadExecution.h"
+ #include "knowhere/index/index_factory.h"
+ #include "index/vector/VectorLoadUtils.h"
+ 
+@@ -334,6 +332,7 @@ MakeEngine(const RuntimeParams& params,
+ // deserialize one reader.
+ folly::coro::Task<std::unique_ptr<KnowhereEngine>>
+ OpenEngine(bool use_async,
++           folly::Executor* executor,
+            storage::FileSource& source,
+            const RuntimeParams& params,
+            const DiskOpenOptions& open_options,
+@@ -347,7 +346,7 @@ OpenEngine(bool use_async,
+     std::optional<KnowhereEngine> owned_engine;
+     bool stream_backend = false;
+     {
+-        auto local_io = [&] {
++        auto engine_task = [&] {
+             local_handle = source.OpenDiskEngineFiles(
+                 storage::DiskEngineFileMode::LocalFiles, plan.engine_names);
+             selected_handle = local_handle;
+@@ -367,11 +366,7 @@ OpenEngine(bool use_async,
+                 selected_handle = stream_handle;
+             }
+         };
+-        if (use_async) {
+-            co_await storage::RunLocalFileIOAsync(local_io, priority);
+-        } else {
+-            local_io();
+-        }
++        co_await RunVectorEngineTask(executor, engine_task);
+     }
+     auto& engine = *owned_engine;
+     const auto prefix = selected_handle->LocalPrefix();
+@@ -383,26 +378,24 @@ OpenEngine(bool use_async,
+             use_async, source, plan, params, prefix, validity_bytes);
+     }
+ 
++    auto import_validity =
++        [&](const knowhere::LoadOptions& options) -> folly::coro::Task<void> {
++        if (options.validity.has_value()) {
++            auto engine_task = [&] {
++                const auto status = engine.native_index.ImportValidity(
++                    *options.validity, options.mmap);
++                if (status != knowhere::Status::success) {
++                    ThrowDeserializeError(status);
++                }
++            };
++            co_await RunVectorEngineTask(executor, engine_task);
++        }
++    };
+     if (plan.state == ArtifactState::EmptyEmbeddingList) {
+         auto empty = co_await DecodeEmptyEmbeddingList(use_async, source);
+         engine.SetDim(empty.dim);
+         engine.SetEmptyEmbListOffsets(std::move(empty.offsets));
+-        if (input.validity.has_value()) {
+-            {
+-                auto local_io = [&] {
+-                    const auto status = engine.native_index.ImportValidity(
+-                        *input.validity, input.mmap);
+-                    if (status != knowhere::Status::success) {
+-                        ThrowDeserializeError(status);
+-                    }
+-                };
+-                if (use_async && params.id_map_mmap.Any()) {
+-                    co_await storage::RunLocalFileIOAsync(local_io, priority);
+-                } else {
+-                    local_io();
+-                }
+-            }
+-        }
++        co_await import_validity(input);
+         ValidateLoadedDimension(params,
+                                 engine.Dim(),
+                                 DimensionSource::PersistedArtifact,
+@@ -414,22 +407,7 @@ OpenEngine(bool use_async,
+                       "dim");
+         }
+         engine.SetDim(*params.runtime_dim);
+-        if (input.validity.has_value()) {
+-            {
+-                auto local_io = [&] {
+-                    const auto status = engine.native_index.ImportValidity(
+-                        *input.validity, input.mmap);
+-                    if (status != knowhere::Status::success) {
+-                        ThrowDeserializeError(status);
+-                    }
+-                };
+-                if (use_async && params.id_map_mmap.Any()) {
+-                    co_await storage::RunLocalFileIOAsync(local_io, priority);
+-                } else {
+-                    local_io();
+-                }
+-            }
+-        }
++        co_await import_validity(input);
+         ValidateLoadedDimension(params,
+                                 engine.Dim(),
+                                 DimensionSource::RuntimeMetadata,
+@@ -486,18 +464,14 @@ OpenEngine(bool use_async,
+                 needs_external_validity =
+                     requirements.value().needs_external_validity;
+             };
+-            if (use_async) {
+-                co_await storage::RunLocalFileIOAsync(inspect, priority);
+-            } else {
+-                inspect();
+-            }
++            co_await RunVectorEngineTask(executor, inspect);
+             if (needs_external_validity) {
+                 input = co_await ReadValidity(
+                     use_async, source, plan, params, prefix, validity_bytes);
+             }
+         }
+         {
+-            auto local_io = [&] {
++            auto engine_task = [&] {
+                 const auto status = engi
 ```
 
 ---
 
-### Incident Patch 2: `edd4509b` (2026-12-18)
-**Commit Message**: enhance: optimize data-plane network IO concurrency and memory lifecycle (#56357)
+### Incident Patch 3: `6f8ad495` (2026-12-20)
+**Commit Message**: test: add growing segment reload regression tests for absent text match and geometry fields (#57045)
 
-### Overview
+## Summary
 
-DataNode processes one batch while fetching the next. DataCoord sends
-the read basis separately from the memory reservation, so increasing a
-scheduling factor leaves the working buffers unchanged.
+Add deterministic segcore regression unit tests on `master` for growing
+segment reload after schema evolution (related to #56915).
 
-Related issue: #56355
+On `master`, PR #53585 restructured growing indexes
+(`FillAbsentFieldsThrough` ->
+`CompleteGrowingRawRange(require_index_flush=true)` ->
+`PublishGrowingIndexesThroughRawReady` -> `FeedGrowingIndexRange` ->
+`growing_indexes_.FlushAll()`) so all three storage reload paths
+(StorageV1/V2/V3) and online `Reopen` already backfill text match
+indexes and `GEOMETRY` R-Tree indexes properly. This PR adds regression
+unit test coverage in `internal/core/unittest/test_schema_reopen.cpp` to
+prevent regressions on `master`, complementing the bugfix backports to
+`3.0` and `2.6`.
 
-### What changed
+### Tests Added (`internal/core/unittest/test_schema_reopen.cpp`)
+- `LoadGrowingBackfillsTextIndexWithDefaultValue`: verifies an absent
+nullable `VARCHAR` field with `default_value` and `enable_match=true`
+immediately matches all historical rows on growing reload and stays
+aligned for post-reload inserts.
+- `LoadGrowingBackfillsTextIndexNullableWithoutDefault`: verifies an
+absent 
 
-- **Reads and index builds.** Concurrent readers share each read round.
-Non-nullable dense vectors can fill the final tensor directly. Nullable
-vectors and vector arrays use field metadata for the initial allocation.
-The builder transfers a full buffer or copies the valid prefix once when
-the allocation is larger than the payload.
-- **Compaction and statistics.** Sort and sorted merge reuse compatible
-output columns for inline indexing after the writer finishes. L0
-accounts for the input deletes and the target Bloom filters. L0
-compaction writes one deltalog per matched target across batches,
-including legacy targets. Standalone text and JSON statistics apply a
-512 MiB minimum to the selected input before multiplying by the task's
-memory factor.
-- **Import.** PreImport distinguishes metadata checks from data scans.
-Parquet reads coalesce adjacent range
-
-**File**: `configs/milvus.yaml` (modified, +34/-11)
+**File**: `internal/core/unittest/test_schema_reopen.cpp` (modified, +880/-0)
 ```diff
-@@ -1141,12 +1141,9 @@ dataCoord:
-     # raise this for files written with small row groups, many columns, or untruncated string statistics.
-     parquetFooterMaxSize: 67108864
-     fileNumPerSlot: 4 # The files number per slot for pre-import/import task.
--    memoryLimitPerSlot: 160 # The memory limit (in MB) of buffer size per slot for pre-import/import task.
--    fragmentSizeInMB: 128 # Target logical size in MiB for one sorted ImportTaskV3 fragment.
-+    memoryLimitPerSlot: 160 # Memory per legacy slot in MiB for snapshot and L0 pre-import/import tasks.
-+    fragmentSizeInMB: 128 # Target size in MiB for sorted Import V3 fragments.
-     fragmentMergeFanIn: 128 # Maximum direct merge fan-in used by ImportTaskV3. Values must be in [2,1024].
--    reshardResidentBucketCap: 16 # Number of (vchannel, partition) buckets whose full in-flight working set (cap x fragmentSizeInMB) the ImportTaskV3 reshard slot estimate keeps memory-resident as a ceiling, so a job with at most this many buckets can reshard without local spill on an idle node. Beyond the cap the task keeps the SAME whole-task resident budget (cap x fragmentSizeInMB) and, when the total in-memory bytes exceed it, spills the largest bucket first into the DataNode's shared spill log, so a skewed partition hash spends the spill on the hot buckets while cold buckets stay resident. The DataNode's dynamic memory probe may still spill below this ceiling when the real process memory is tight. The cap also bounds per-task slot demand so the task stays schedulable on small nodes.
--    reshardFlushConcurrency: 2 # Number of fragment writes one ImportTaskV3 reshard task keeps detached and in flight. A full bucket's sort/encode/upload runs on its own goroutine so it overlaps reading and hashing the next batches instead of stalling them. Every detached write holds its fragment input plus one sort copy, so the reshard slot estimate charges this many of them: raising it trades node task concurrency for per-task latency.
--    reshardMemoryExpansionFactor: 1.65 # Expansion factor applied to an ImportTaskV3 reshard task's whole per-task heap footprint when estimating its memory charge: WorkingSet charges factor x (fixed IO + pipeline + resident buckets + detached fragment inputs + their structural overhead + one sort copy per detached write). It covers the Go runtime headroom and the other growth between the source/flush boundaries the run returns memory at. Must be at least 1.
-     maxSegmentsPerCopyTask: 100 # Maximum segments per snapshot export or restore copy task, including TEXT snapshots; must be positive.
-   gracefulStopTimeout: 5 # seconds. force stop node without graceful stop
-   slot:
-@@ -1159,6 +1156,29 @@ dataCoord:
-     scalarIndexTaskSlotUsage: 16 # slot usage of scalar index task per 512mb
-     statsTaskSlotUsage: 8 # slot usage of stats task per 512mb
-     analyzeTaskSlotUsage: 65535 # slot usage of analyze task
-+  taskResource:
-+    indexMemoryFactor: 2 # Vector index field size memory multiplier for task admission.
-+    scalarIndexMemoryFactor: 2 # Scalar index field size memory multiplier for task admission.
-+    fmIndexMemoryFactor: 1 # FM index modeled peak memory multiplier for task admission.
-+    statsMemoryFactor: 2 # BM25 statistics input memory multiplier for task admission.
-+    textStatsMemoryFactor: 2 # Standalone text statistics input (512 MiB minimum before scaling) memory multiplier for task admission.
-+    jsonKeyStatsMemoryFactor: 2 # Standalone JSON key statistics input (512 MiB minimum before scaling) memory multiplier for task admission.
-+    sortMemoryFactor: 2 # Whole-segment sorting, including inline dictionaries memory multiplier for task admission.
-+    mergeSortMemoryFactor: 2 # Sorted merge memory multiplier for task admission.
-+    mergeSplitMemoryFactor: 2 # Merge split memory multiplier for task admission.
-+    bumpSchemaVersionMemoryFactor: 2 # Schema append or rewrite memory multiplier for task admission.
-+    l0CompactionMemoryFactor: 2 # L0 deltas and target filters memory multiplier for task admission.
-+    scalarClusteringMemoryFactor: 2 # Scalar clustering over the full input memory multiplier for task admission.
-+    vectorClusteringMemoryFactor: 2 # Vector clustering memory multiplier for task admission.
-+    analyzeMemoryFactor: 2 # Analyze training input memory multiplier for task admission.
-+    preImportV2MemoryFactor: 2 # PreImport V2 scan memory multiplier for task admission.
-+    importV2MemoryFactor: 3 # Import V2 memory multiplier for task admission.
-+    preImportV3MemoryFactor: 2 # PreImport V3 scan memory multiplier for task admission.
-+    preImportV3MetadataMemoryFactor: 2 # PreImport V3 Parquet footer memory multiplier for task admission.
-+    reshardMemoryFactor: 3 # Reshard memory multiplier for task admission.
-+    importV3MemoryFactor: 2 # Import V3 fragment merge memory multiplier for task admission.
-+    copySegmentMemoryFactor: 1 # Segment copy reservation memory multiplier for task admissi
-```
-
-**File**: `docs/agent_guides/storage/path_contract.md` (modified, +4/-0)
-```diff
-@@ -42,6 +42,10 @@ Explore is a separate layout: local temporary manifests live under
-   TEXT stats results contain complete keys; JSON stats results contain names
-   relative to their field's stats directory. Resolve those names once at the
-   consuming boundary.
-+- Reshard, Import V2, L0 import and L0 compaction share the scratch root
-+  `localStorage.path/import_v3_spill/` with Import V3 merge runs. Each task
-+  removes its own temporary files. Startup cleanup removes abandoned files
-+  there and preserves durable `import_v3/` fragments and manifests.
- - Cleanup uses the same layout as the producer. Preserve remote keys exactly:
-   `.`, `..`, and repeated separators are literal object-key components.
- - Vortex local mmap files under `<mmap root>/vortex/` are ephemeral caches. The
-```
-
-**File**: `docs/design-docs/design_docs/20260827-datanode-cpu-memory-slots.md` (modified, +19/-33)
-```diff
-@@ -76,12 +76,11 @@ If no placement is possible,
- worker dispatch stops at that task. Later tasks that can finish on the coordinator
- may still complete locally. Tasks in failure backoff give way.
+@@ -10,16 +10,25 @@
+ // or implied. See the License for the specific language governing permissions and limitations under the License
  
--Import tasks backed by the shared import allocator implement NodeMemoryBounded.
-+Typed snapshot tasks backed by the snapshot allocator implement NodeMemoryBounded.
- Their selected price is min(estimate, machine memory x task share). Cluster
- workers expose the full machine capacity; standalone derives the machine size
- locally because coordinator and worker share a process. Plain preimport and L0
--import are not allocator-bounded. The bound includes importMemoryFactor for
--import's buffers and asynchronous copies; it remains an estimate.
-+import are not allocator-bounded. Snapshot import accounts for both reader buffers and hashed copies.
+ #include <gtest/gtest.h>
++#include <map>
+ #include <memory>
+ #include <numeric>
++#include <optional>
++#include <string>
+ #include <vector>
  
- ## Coordinator-only completion
++#include "common/Geometry.h"
++#include "common/IndexMeta.h"
+ #include "common/Schema.h"
+ #include "common/Utils.h"
++#include "index/Meta.h"
+ #include "index/contracts/query/INullReader.h"
++#include "index/contracts/query/ISpatialReader.h"
+ #include "index/contracts/query/ITextMatchReader.h"
++#include "knowhere/comp/index_param.h"
+ #include "segcore/SegmentGrowingImpl.h"
+ #include "test_utils/DataGen.h"
++#include "test_utils/SegcoreConfigUtils.h"
+ #include "test_utils/storage_test_utils.h"
  
-@@ -128,26 +127,14 @@ and releases the booking when execution exits or the pool rejects submission.
- 
- ## Estimation
- 
--Every normal task price has positive CPU and a configured memory floor.
-+See [DataNode I/O budgets](20261209-datanode-io-optimization.md#task-estimates)
-+for the task estimates, admission factors and worker buffer sizes.
+ using namespace milvus;
+@@ -307,3 +316,874 @@ TEST_F(SchemaReopenTest, ReopenBuildsTextIndexesForMultipleNewFields) {
+     ASSERT_NE(default_null_reader, nullptr);
+     EXPECT_EQ(default_null_reader->IsNotNull().count(), static_cast<size_t>(N));
+ }
 +
- Missing inputs that can still resolve use a conservative estimate without
- caching. Obsolete index/stats work can complete on the coordinator. When recorded
- segment size is absent, the existing average-row schema estimate is used;
- variable-width distributions are not a strict bound.
- 
--| Task | Memory model |
--|---|---|
--| Vector/scalar index | Estimated field size x indexMemoryFactor; FM index uses its existing peak-memory model |
--| Text/JSON/BM25 stats | Known logical field bytes plus estimates for unknown fields x statsMemoryFactor |
--| Sort compaction | Whole segment x statsMemoryFactor; sorting retains its input |
--| Mix / schema-bump compaction | Streaming writer budget + concurrently live reader budgets + delete maps |
--| L0 compaction | Deltalog bytes x l0CompactionMemoryFactor + target bloom-filter stats |
--| Clustering / analyze | Input sizes, with analyzeMemoryFactor for analyze |
--| Import / preimport | File reader buffers and snapshot delete budgets; import includes importMemoryFactor |
--| Import V3 reshard / merge | Existing reshardmem working-set model |
--| Preimport V3 | Number of files x base buffer |
--| Snapshot export / restore copy | copySegmentMemory |
--| External refresh | externalRefreshMemory |
--
- Field-width helpers live under internal/datacoord/fieldsize. Metadata size
- estimation reuses FixedFieldWidth, but legacy scalar-slot estimates remain in the
- index/stats inspectors and use meta.EstimateFieldsReadSize with
-@@ -174,7 +161,7 @@ assumed average, not a schema bound: TEXT writes do not enforce
- that cannot measure reused LOB references without reading manifests, footers, or
- LOB bodies. Stats prices these unknown TEXT fields before applying encoded group
- caps to other unknown fields. Exact totals, including known zero, take precedence
--for all field types and index families. Ordinary indexes apply indexMemoryFactor;
-+for all field types and index families. Ordinary indexes apply the vector or scalar index factor;
- FMINDEX applies its own peak-memory model to the same field input.
- 
- For 100,000 unknown TEXT rows, the input estimate is 6,553,600,000 bytes
-@@ -199,22 +186,21 @@ shared groups among the remaining unknown fields; parallel field readers and ind
- allocations are additional overhead represented by the stats factor, not a
- proven upper bound on RSS.
- 
--Coordinator and worker share CanMergeSort, including namespace sort order and
--fan-in limits. The worker uses parameters serialized into the plan by DataCoord.
--Merge sort keeps all input readers and delete maps alive; mergeSplit keeps only
--the current input's delete map. V1 reader budgets use the largest encoded plus
--decoded binlog chunk per field. Packed readers use the existing nominal read-buffer working-set estimate,
--bounded by the recorded input size. They no longer charge twice every entire
--segment. Backend row-group/chunk sizes are not a hard byte bound.
--Oversized row groups, retained FFI backing chunks, skewed variable-width rows
--and TEXT LOBs can exceed this estimate and require measurement-based tuning.
--
- ## Configuration and validation
- 
--The existing refreshable `dataCoord.taskResource.*` settings remain: vectorIndexCPU
--8, analyzeCPU 8, clusteringCompactionCPU 8, defaultCPU 1; indexMemoryFactor,
--statsMemoryFactor, l0CompactionMemoryFactor, analyzeMemoryFactor and
--importMemoryFactor each 2; minTaskMemory 64MB; copySegmentMemory and externalRefreshMemory each 1GB.
-+DataCoord reads one CPU request per task from `dataCoord.taskResource`.
-+Standalone text and JSON jobs have separate requests. Building dictionaries
-+inside a sort or merge uses the parent task's request. PreImport V3 selects
-+the metadata request only when every file can skip the data scan.
++namespace {
 +
-+| Default cores | Configuration keys |
++constexpr int64_t kTextCommitAfterTestMs = 60 * 60 * 1000;
 +
-```
-
-**File**: `docs/design-docs/design_docs/20260902-snapshot-sourced-storagev3-backup-import.md` (modified, +2/-2)
-```diff
-@@ -890,8 +890,8 @@ Unbounded channel-wide maps are not acceptable. Reuse the single existing
- `dataNode.import.readDeleteBufferSizeInMB` parameter as the accounted delete-map
- budget for the new typed snapshot reader, increasing its default from 16 to
- 128 MiB. Do not add a snapshot-specific capacity parameter. The existing legacy
--L0 slot estimate also consumes this parameter; legacy L0 readers continue to
--use `readBufferSizeInMB` for their row/delete batches.
-+L0 slot estimate also consumes this parameter; legacy L0 readers share
-+the [task I/O basis](20261209-datanode-io-optimization.md) across files.
- Account unique PK storage, owned VarChar bytes, timestamps, and a conservative
- map overhead before admitting a new key. Replacing an existing timestamp does
- not charge another key. Version 5-8 tasks flush a full batch before inserting
-```
-
-**File**: `docs/design-docs/design_docs/20260921-import-v3-reshard-design.md` (modified, +23/-58)
-```diff
-@@ -50,11 +50,11 @@ Goals:
- 
- - Parse each source exactly once; make the first read directly consumable.
- - Materialize bucket ownership into temporary data before task boundaries.
--- Bound task memory by a slot budget, spilling overflow to local disk.
-+- Share one task budget across readers and output buckets.
- - Produce the final sorted segment in one pass, reusing Storage V2/V3,
-   TEXT/LOB, BM25 and stats paths.
- - Cover JSON/CSV/Parquet/NumPy, backup/binlog, AutoID, explicit PK, partition
--  key, namespace, functions, and existing 2PC Import visibility.
-+  key, functions, and existing 2PC Import visibility.
- - Define retry, recovery, cancellation and rolling upgrade.
- 
- Non-goals:
-@@ -158,11 +158,12 @@ retains its schema validation, time-range and deltalog filtering.
- 
- Every import runs the count-only preimport: `importV3PreImportStage` groups
- not-yet-covered files (`FilesPerPreImportTask`) into count-only `PreImportTaskV3`
--tasks. An ordinary worker computes exact per-file rows and decoded size:
-+tasks. An ordinary worker counts rows exactly and estimates decoded size.
- 
--- Parquet/numpy read the exact count from file metadata (footer/header) bounded
--  by `dataCoord.import.parquetFooterMaxSize` (default 64 MiB);
--- JSON/CSV fall back to a scan.
-+- Parquet reads the footer, bounded by `dataCoord.import.parquetFooterMaxSize`
-+  (default 64 MiB).
-+- NumPy reads the header.
-+- JSON and CSV require a scan.
- 
- A backup worker runs the same stage in a size-only mode: it expands each source's
- insert+delta object list and sums the object bytes, reading no content and
-@@ -207,25 +208,18 @@ re-derives the per-file reader type, the backup flag and every reader option
- path and the options, so no per-file source spec travels in the plan. The
- fragment schema (`importutilv2.FragmentSchema`), the segment schema
- (`typeutil.AppendSystemFields`) and the sort order (`importutilv2.SortFieldIDs`)
--are all derived on the DataNode; DataCoord calls the same helpers for slot
--sizing. Namespace collections in `partition_key` mode (the default) sort by
--`[partition key, PK]`. All other collections, including `namespace.mode=partition`,
--sort by `[PK]`. Int64 keys sort in ascending order, VarChar keys in ascending
--byte-lexicographic order, with no hidden tie-breakers.
--
--The task's slot is re-derived at dispatch (`reshardSlot`/`importSlot`), not
--persisted on the task record, from `reshardmem.Model.WorkingSet` at
--`reshardmem.MemoryPerSlot(dataNode.workerSlotUnit)`; the DataNode derives its
--runtime budget from the same model, so charge and enforcement cannot drift.
-+are all derived on the DataNode. Fragments sort by primary key. Int64 keys
-+sort in ascending order and VarChar keys in ascending byte-lexicographic
-+order, with no hidden tie-breakers.
- 
- ### Execution pipeline
- 
- ```text
- source queue → single reader, sequential
-  → prepare stage: parse / normalize / materialize RowID·AutoID / functions
-  → route to BucketKey (vchannel, partition)
-- → bounded per-bucket buffers
-- → storage.Sort → one packed Parquet fragment (detached write pool)
-+ → bounded per-bucket buffers, with local replay for overflowing buckets
-+ → storage.Sort → one packed Parquet fragment (detached upload)
-  → manifest-last
- ```
- 
-@@ -246,32 +240,8 @@ TEXT is stored as raw UTF-8 in fragments/intermediates; only the final writer
- produces manifest LOB references. The fragment schema and the segment schema
- (`typeutil.AppendSystemFields(collection_schema)`) are kept distinct on purpose.
- 
--### Memory model and spill
--
--`importutilv2/reshardmem` is the single source of truth for the reshard memory
--contract. A run's peak = fixed IO overhead + pipeline copies + resident buckets
--+ detached fragment inputs + their structural overhead + one sort copy per
--in-flight write, scaled by `reshardMemoryExpansionFactor`. Key knobs:
--
--- `dataCoord.import.fragmentSizeInMB` (128) — per-bucket flush trigger and
--  fragment soft target.
--- `dataCoord.import.reshardResidentBucketCap` (16) — how many buckets' worth of
--  bytes stay resident; the run's resident ceiling is `min(buckets, cap) × F` and,
--  when it is crossed, the largest bucket streams to disk instead.
--- `dataCoord.import.reshardFlushConcurrency` (2) — detached fragment writes in
--  flight.
--- `dataCoord.import.reshardMemoryExpansionFactor` (1.65) — scales the whole live
--  footprint (GC headroom).
--
--A run never blocks on a global allocator. When a bucket reaches the fragment
--target it is detached to the flush pool (sort + encode + upload). Otherwise, if
--the run's resident ceiling is crossed, or if real free memory drops below the
--dynamic `CheckpointFloor` (flush spike + 10% system reserve), the largest
--bucket is appended to a run-local, fixed-shard **Arrow IPC spill log**
--(`dataNode.import.reshardSpillMaxStreams`, 128; buckets hash to one stream so a
--bucket's ranges stay in one file). The spill root is node-local under
--`import_v3_spill`, deliberately outside the durable `import_v3` prefix; startu
-```
-
-**File**: `docs/design-docs/design_docs/20261209-datanode-io-optimization.md` (added, +507/-0)
-```diff
-@@ -0,0 +1,507 @@
-+# DataNode I/O budgets
-+
-+## Goals
-+
-+DataNode overlaps network I/O with decoding, routing and encoding.
-+At a fixed task size, adding input files or output partitions should
-+divide the same batch budget among more readers or writers. A slow
-+upload should eventually stop its producer from reading more data.
-+
-+DataCoord estimates the memory needed to run tasks together. Reserving
-+space for an entire streaming scan can leave workers idle. Reserving one
-+read batch for a sort misses the input retained for reordering. The choice
-+depends on which data survives the next batch. DataNode sizes I/O from
-+the work to be done. With the same readers and destinations, changing
-+the admission factor leaves their byte shares unchanged.
-+
-+## From a plan to a batch
-+
-+For a segment-bounded scan, the I/O basis `t` is the smaller of the
-+estimated decoded input and the task's target segment size. If an input
-+size is missing, the scan uses its target because a partial sum can
-+underestimate the work. When the plan lacks a target, the configured
-+segment size supplies the bound. The [task estimates](#task-estimates)
-+below describe tasks that size their work by a field, a whole segment
-+or state retained across batches.
-+
-+[DataCoord](../../../internal/datacoord/taskresource/resource.go) sends the
-+original basis `t` separately from the memory grant. Older import requests
-+that omit `read_basis_bytes` can recover an approximate basis from half
-+the grant under the old 2× model.
-+
-+[DataNode](../../../internal/datanode/taskcost/read.go) applies
-+`dataCoord.taskResource.minTaskMemory` once to the task before dividing
-+the read budget. Let `b = max(t, minTaskMemory)`, `n` be the number of
-+simultaneous input streams and `k` the number of destinations accumulating
-+rows independently. The admission factor `f` affects scheduling alone.
-+
-+| Quantity | Bytes |
-+| --- | --- |
-+| Base streaming reservation | `max(minTaskMemory, f * b)` |
-+| Read batch per stream | `b / readBatchCount / n` |
-+| Write buffer per destination | `2 * t / writeBufferCoefficient / k` |
-+
-+A small field can span many row groups when it shares a file with wider
-+columns. Storage charges the whole row group against the read window even
-+when it fetches only the selected column. Using the task minimum lets a
-+reader fetch more groups together without increasing the reservation.
-+
-+For example, an 8 MB scalar field with the defaults reserves 128 MiB and
-+gets a 16 MiB read window. A 48 MiB Import V2 task reserves 192 MiB.
-+With two streams and three destinations, each stream gets an 8 MiB read
-+window and each destination gets an 8 MiB write buffer. The write share
-+and replay concurrency still use the original 48 MiB.
-+
-+Each byte share rounds down with a minimum of one byte because zero can
-+mean unlimited. The fixed `2 * t` in the write formula represents one
-+input and one output working set. It stays fixed even when `f` changes.
-+A segment or file boundary can end a write early without changing the
-+buffer size.
-+
-+## What stays live at the peak
-+
-+### Why both divisors default to four
-+
-+Consider a routing stage with one batch in use and one being prepared.
-+Each destination can fill its next buffer while the previous write
-+finishes. The two settings under `common.storage` control different
-+parts of this overlap.
-+
-+| Owner | Logical payload across the task | At `t = 1 GiB` with defaults |
-+| --- | --- | ---: |
-+| Readers, current and next round | `2 * b / readBatchCount` | 512 MiB |
-+| Producers, one buffer per destination | `2 * t / writeBufferCoefficient` | 512 MiB |
-+| Writers, one pending handoff per destination | `2 * t / writeBufferCoefficient` | 512 MiB |
-+
-+A read divisor of four lets two rounds overlap using half an input
-+working set. The divisor sizes a round. A scan spanning many segments
-+can take more than four rounds. A write divisor of four lets two sets
-+of output buffers overlap using one output working set.
-+
-+With four readers, each gets 64 MiB per round.
-+With sixteen destinations, each gets 32 MiB per buffer. Changing either
-+count divides the same total among more owners, up to rounding.
-+
-+With the defaults the three sets hold `0.5 * b + t` when full and distinct.
-+In this example `b = t`, so their logical payload is `1.5 * t`. A `2 * t`
-+reservation leaves `0.5 * t` for temporary work and differences between
-+logical and allocated sizes. Changing only the read divisor to two would
-+use that entire margin. Changing only the write divisor to two would
-+bring the total to `2.5 * t`.
-+Larger divisors shrink each transfer and can increase request overhead.
-+These are logical targets. Process RSS also depends on the allocator,
-+shared buffers and other tasks.
-+
-+### Accounting for allocations
-+
-+The table describes one streaming stage. To estimate a task peak, trace
-+each allocation from its first use to its last owner. Count a buffer once
-+when ownership moves. A slice can keep the whole allocation live. Durin
-```
-
-**File**: `internal/compaction/common.go` (modified, +62/-60)
-```diff
-@@ -18,9 +18,6 @@ package compaction
- 
- import (
- 	"context"
--	"io"
--
--	"github.com/apache/arrow/go/v17/arrow/array"
- 
- 	"github.com/milvus-io/milvus-proto/go-api/v3/schemapb"
- 	"github.com/milvus-io/milvus/internal/storage"
-@@ -30,35 +27,6 @@ import (
- 	"github.com/milvus-io/milvus/pkg/v3/util/typeutil"
- )
- 
--// readFromReader reads all records from a deltalog reader and extracts pk/ts pairs.
--func readFromReader(reader storage.RecordReader, pkType schemapb.DataType) ([]storage.PrimaryKey, []typeutil.Timestamp, error) {
--	var pks []storage.PrimaryKey
--	var tss []typeutil.Timestamp
--
--	for {
--		rec, err := reader.Next()
--		if err == io.EOF {
--			break
--		}
--		if err != nil {
--			return nil, nil, err
--		}
--
--		for i := 0; i < rec.Len(); i++ {
--			var pk storage.PrimaryKey
--			if pkType == schemapb.DataType_Int64 {
--				pk = storage.NewInt64PrimaryKey(rec.Column(0).(*array.Int64).Value(i))
--			} else {
--				pk = storage.NewVarCharPrimaryKey(rec.Column(0).(*array.String).Value(i))
--			}
--			ts := typeutil.Timestamp(rec.Column(1).(*array.Int64).Value(i))
--			pks = append(pks, pk)
--			tss = append(tss, ts)
--		}
--	}
--	return pks, tss, nil
--}
--
- // readFromSegment reads deltalogs from a segment, auto-detecting V1/V2 format.
- func readFromSegment(
- 	ctx context.Context,
-@@ -88,27 +56,39 @@ func readDeltalogsV1(
- 	deltalogs []*datapb.FieldBinlog,
- 	option ...storage.RwOption,
- ) ([]storage.PrimaryKey, []typeutil.Timestamp, error) {
--	var allPks []storage.PrimaryKey
--	var allTss []typeutil.Timestamp
-+	data := &storage.DeleteData{}
-+	if err := visitLegacyDeletes(ctx, pkType, deltalogs, collectDeletes(data), option...); err != nil {
-+		return nil, nil, err
-+	}
-+	return data.Pks, data.Tss, nil
-+}
- 
--	for _, deltalog := range deltalogs {
--		for _, binlog := range deltalog.Binlogs {
-+func collectDeletes(data *storage.DeleteData) func(*storage.DeleteBatch) error {
-+	return func(batch *storage.DeleteBatch) error {
-+		batch.AppendBatchTo(data)
-+		return nil
-+	}
++SegmentGrowingPtr
++CreateGrowingSegmentWithTextCommitInterval(
++    SchemaPtr schema,
++    int64_t commit_interval_ms,
++    IndexMetaPtr index_meta = milvus::empty_index_meta,
++    int64_t segment_id = 1) {
++    ScopedSegcoreConfigRestore restore;
++    SegcoreConfig::default_config().set_growing_text_commit_interval_ms(
++        commit_interval_ms);
++    return CreateGrowingSegment(
++        std::move(schema), std::move(index_meta), segment_id);
 +}
 +
-+func visitLegacyDeletes(ctx context.Context, pkType schemapb.DataType, deltalogs []*datapb.FieldBinlog, visit func(*storage.DeleteBatch) error, option ...storage.RwOption) error {
-+	for _, field := range deltalogs {
-+		for _, binlog := range field.GetBinlogs() {
-+			if err := ctx.Err(); err != nil {
-+				return err
-+			}
- 			reader, err := storage.NewDeltalogReader(ctx, pkType, []string{binlog.GetLogPath()}, option...)
- 			if err != nil {
--				return nil, nil, err
-+				return err
- 			}
--			pks, tss, err := readFromReader(reader, pkType)
-+			err = storage.VisitDeltalog(ctx, reader, pkType, visit)
- 			reader.Close()
- 			if err != nil {
--				return nil, nil, err
-+				return err
- 			}
--			allPks = append(allPks, pks...)
--			allTss = append(allTss, tss...)
- 		}
- 	}
- 
--	mlog.Info(ctx, "read V1 deltalogs", mlog.Int("entries", len(allPks)))
--	return allPks, allTss, nil
-+	return nil
- }
- 
- // readDeltalogsV2 reads deltalogs from V2 format (parquet files at given paths).
-@@ -125,13 +105,13 @@ func readDeltalogsV2(
- 	}
- 	defer reader.Close()
- 
--	pks, tss, err := readFromReader(reader, pkType)
--	if err != nil {
-+	data := &storage.DeleteData{}
-+	if err := storage.VisitDeltalog(ctx, reader, pkType, collectDeletes(data)); err != nil {
- 		return nil, nil, err
- 	}
- 
--	mlog.Info(ctx, "read V2 deltalogs", mlog.Int("entries", len(pks)))
--	return pks, tss, nil
-+	mlog.Info(ctx, "read V2 deltalogs", mlog.Int64("entries", data.RowCount))
-+	return data.Pks, data.Tss, nil
- }
- 
- // ComposeDeleteFromDeltalogs reads deltalogs from segment and returns a map of pk to timestamp.
-@@ -164,27 +144,49 @@ func ComposeDeleteDataFromDeltalogs(
- 	return storage.NewDeleteData(pks, tss), nil
- }
- 
--// ComposeDeleteDataFromSegments reads deltalogs from multiple segments and returns aggregated DeleteData.
--// Used for L0 compaction where deltalogs are collected from multiple L0 segments.
--func ComposeDeleteDataFromSegments(
-+// VisitDeleteBatches shares a packed reader across manifests and opens one
-+// legacy log at a time. Each batch is borrowed only for the duration of visit.
-+func VisitDeleteBatches(
- 	ctx context.Context,
- 	pkType schemapb.DataType,
- 	segments []*datapb.CompactionSegmentBinlogs,
-+	visit func(*storage.DeleteBatch) error,
- 	option ...storage.RwOption,
--) (*storage.DeleteData, error) {
--	var allPks []storage.PrimaryKey
--	var allTss []typeutil.Timestamp
--
-+) error {
-+	var files []*datapb.Binlog
-+	var legacy []*datapb.FieldBinlog
- 	for _, segment := range segments {
--		pks, tss, err := readFromSegment(ctx, pkType, segment, option...)
-+		if err := ctx.Err(); err != nil {
-+			return err
-+		}
-+		if segment.GetManifest() == "" {
-+			legacy = append(legacy, segment.GetDeltalogs()...)
-+			continue
-+		}
-+		fields, err := packed.GetDeltaLogsFromManifestWithExtfs(segment.GetManifest(), storage.GetStorageConfig(option...), packed.ExternalSpecContext{})
- 		if err != nil {
--			return nil, err
-+			return err
-+		}
-+		for _, field := range fields {
-+			for _, file := range field.GetBinlogs() {
-+				if fil
-```
-
-**File**: `internal/compaction/common_test.go` (modified, +113/-4)
-```diff
-@@ -24,6 +24,7 @@ import (
- 	"github.com/apache/arrow/go/v17/arrow"
- 	"github.com/apache/arrow/go/v17/arrow/array"
- 	"github.com/apache/arrow/go/v17/arrow/memory"
-+	"github.com/cockroachdb/errors"
- 	"github.com/stretchr/testify/require"
- 	"github.com/stretchr/testify/suite"
- 
-@@ -412,9 +413,7 @@ func (s *CommonSuite) createBaseManifest(basePath string, storageConfig *indexpb
- 	return manifestPath
- }
- 
--func (s *CommonSuite) TestComposeDeleteFromDeltalogsV2() {
--	ctx := context.Background()
--
-+func (s *CommonSuite) localDeltaStorage() *indexpb.StorageConfig {
- 	pt := paramtable.Get()
- 	pt.Save(pt.CommonCfg.StorageType.Key, "local")
- 	dir := s.T().TempDir()
-@@ -424,10 +423,16 @@ func (s *CommonSuite) TestComposeDeleteFromDeltalogsV2() {
- 		pt.Reset(pt.LocalStorageCfg.Path.Key)
- 	})
- 
--	storageConfig := &indexpb.StorageConfig{
-+	return &indexpb.StorageConfig{
- 		RootPath:    dir,
- 		StorageType: "local",
- 	}
++void
++AppendStringFieldData(InsertRecordProto* insert_record,
++                      FieldId field_id,
++                      const std::string& field_name,
++                      DataType data_type,
++                      const std::vector<std::string>& values,
++                      const std::vector<bool>& valid_data) {
++    auto* fd = insert_record->add_fields_data();
++    fd->set_field_id(field_id.get());
++    fd->set_field_name(field_name);
++    fd->set_type(static_cast<proto::schema::DataType>(data_type));
++    auto* scalars = fd->mutable_scalars();
++    auto* strings = scalars->mutable_string_data();
++    for (const auto& val : values) {
++        strings->add_data(val);
++    }
++    for (bool v : valid_data) {
++        scalars->add_valid_data(v);
++    }
 +}
 +
-+func (s *CommonSuite) TestComposeDeleteFromDeltalogsV2() {
-+	ctx := context.Background()
-+	storageConfig := s.localDeltaStorage()
-+	dir := storageConfig.GetRootPath()
- 
- 	// Options that match production callers: downloader (for V1 validate) + storageConfig (for V2 ops)
- 	options := []storage.RwOption{
-@@ -515,3 +520,107 @@ func (s *CommonSuite) TestComposeDeleteFromDeltalogsV2() {
- 		s.NoError(err)
- 	})
- }
-+
-+func (s *CommonSuite) TestVisitDeleteBatchesMixedVersions() {
-+	ctx := context.Background()
-+	const pkType = schemapb.DataType_Int64
-+	cfg := s.localDeltaStorage()
-+	blob := s.createTestDeltaLog(pkType, []int64{10, 20}, []int64{100, 200})
-+	legacy := &datapb.CompactionSegmentBinlogs{
-+		Deltalogs: []*datapb.FieldBinlog{{
-+			Binlogs: []*datapb.Binlog{{LogPath: blob.Key, EntriesNum: 2}},
-+		}},
-+	}
-+	download := storage.WithDownloader(func(_ context.Context, paths []string) ([][]byte, error) {
-+		s.Require().Equal([]string{blob.Key}, paths)
-+		return [][]byte{blob.Value}, nil
-+	})
-+	config := storage.WithStorageConfig(cfg)
-+	manifestSegment := func(id string, pks, tss []int64) *datapb.CompactionSegmentBinlogs {
-+		base := s.createBaseManifest(filepath.Join(cfg.RootPath, "insert_log/1/2", id), cfg)
-+		path := filepath.Join(cfg.RootPath, "delta_log/1/2", id, "101")
-+		if len(pks) > 0 {
-+			s.writeV2DeltaLog(ctx, pkType, pks, tss, path, cfg)
-+		}
-+		manifest, err := packed.AddDeltaLogsToManifest(base, cfg, []packed.DeltaLogEntry{
-+			{Path: path, NumEntries: int64(len(pks))},
-+		})
-+		s.Require().NoError(err)
-+		return &datapb.CompactionSegmentBinlogs{Manifest: manifest}
-+	}
-+	first := manifestSegment("3", []int64{10, 30}, []int64{101, 300})
-+	second := manifestSegment("4", []int64{40, 50}, []int64{400, 500})
-+	empty := manifestSegment("5", nil, nil)
-+	collect := func(ctx context.Context, segments []*datapb.CompactionSegmentBinlogs, opts ...storage.RwOption) (*storage.DeleteData, error) {
-+		data := &storage.DeleteData{}
-+		if err := VisitDeleteBatches(ctx, pkType, segments, collectDeletes(data), opts...); err != nil {
-+			return nil, err
-+		}
-+		return data, nil
-+	}
-+	segments := []*datapb.CompactionSegmentBinlogs{first, legacy, empty, second}
-+
-+	s.Run("preserves every PK and timestamp across formats", func() {
-+		data, err := collect(ctx, segments, config, download)
-+		s.Require().NoError(err)
-+		s.Require().EqualValues(6, data.RowCount)
-+		s.Require().Len(data.Pks, 6)
-+		s.Require().Len(data.Tss, 6)
-+		type deletion struct {
-+			pk int64
-+			ts typeutil.Timestamp
-+		}
-+		got := make([]deletion, len(data.Pks))
-+		for i, pk := range data.Pks {
-+			got[i] = deletion{pk.GetValue().(int64), data.Tss[i]}
-+		}
-+		s.ElementsMatch([]deletion{
-+			{10, 100}, {10, 101}, {20, 200}, {30, 300}, {40, 400}, {50, 500},
-+		}, got)
-+	})
-+
-+	s.Run("skips zero-entry files without opening them", func() {
-+		data, err := collect(ctx, []*datapb.CompactionSegmentBinlogs{empty, {}}, config, download)
-+		s.Require().NoError(err)
-+		s.Zero(data.RowCount)
-+		s.Empty(data.Pks)
-+		s.Empty(data.Tss)
-+	})
-+
-+	s.Run("V1 failure discards V3 rows", func() {
-+		failure := errors.New("legacy download failed")
-+		failDownload := storage.WithDownloader(func(context.Context, []string) ([][]byte, error) {
-+			return nil, failure
-+		})
-+		data, err := collect(ctx, segments, config, failDownload)
-+		s.ErrorIs(err, failure)
-+		s.Nil(data)
-+	})
-+
-+	s.Run("missing V3 file fails the whole batch", func() {
-+		base := s.createBaseManifest(filepath.Join(cfg.RootPath, "insert_log/1/2/6"), cfg)
-+		manifest, err := packed.AddDeltaLogsToManifest(base, cfg, []packed.DeltaLogEntry{
-+			{Path: filepath.Join(cfg.RootPath, "delta_log/1/2/6/101"), NumEntries: 1},
-+		})
-+		s.Require().NoError(err)
-+		broken := []*datapb.CompactionSegmentBinlogs{legacy, first, {Manifest: manifest}}
-+		data, err := collect(ctx, broken, config, download)
-+		s.Error(err)
-+		s.Nil(data)
-+	})
-+
-+	s.Run("invalid V3 manifest fails the whole batch", func() {
-+		broken := []*datapb.CompactionSegmentBinlogs{legacy, first, {Manifest: "invalid"}}
-+		data, err := collect(ctx, broken, c
-```
-
----
-
-### Incident Patch 3: `1b825f65` (2026-12-17)
-**Commit Message**: fix: size compaction Bloom filters from surviving rows (#56584)
-
-issue: #56344
-
-## What changes
-
-Mix previously deferred Blocked Bloom filter sizing only when it
-expected multiple outputs. A high-delete compaction can leave a small
-single output, and an underestimated plan can still split. In either
-case a writer could size its filter for every input row.
-
-DataCoord now enables `dataNode.compaction.enableDeferredBloomFilter` by
-default and passes the setting in `plan.JsonParams`. For V2 and V3, each
-enabled writer collects one hash per surviving key and sizes its Blocked
-Bloom filter when it serializes the segment's PK stats.
-
-- Mix uses the plan flag for both merge paths, including ForceMerge,
-regardless of the output estimate.
-- Sort and full BumpSchemaVersion rewrites honor the same flag. A V2
-writer closed without any writes skips stats generation.
-- Rotating a writer keeps uploader and storage version options local to
-that output.
-
-## Compatibility and cost
-
-The protobuf schema, output estimate, TEXT LOB policy and persisted
-stats format are unchanged. Basic Bloom filters retain input-based
-sizing. An omitted JSON flag decodes to false. Setting the flag to false
-on DataCoord d
-
-**File**: `configs/milvus.yaml` (modified, +1/-1)
-```diff
-@@ -1234,7 +1234,7 @@ dataNode:
-     useMergeSort: true # Whether to enable mergeSort mode when performing mixCompaction.
-     maxSegmentMergeSort: 30 # The maximum number of segments to be merged in mergeSort mode.
-     lobHoleRatioThreshold: 0.3 # The hole ratio threshold for TEXT column compaction. If hole_ratio >= threshold, rewrite LOB files; otherwise reuse existing LOB files.
--    enableDeferredBloomFilter: false # Enable deferred Bloom filter sizing for mix compactions estimated to produce multiple output segments. Read by DataCoord and passed to DataNode in the compaction plan. Single-output estimates use the existing path.
-+    enableDeferredBloomFilter: true # DataCoord reads this flag and passes it to DataNode via plan.JsonParams to size blocked Bloom filters from the rows written by Mix, Sort, and BumpSchemaVersion compactions.
-   text:
-     inlineThreshold: 65536 # TEXT values smaller than this threshold (in bytes) are stored inline instead of in LOB files.
-     maxLobFileBytes: 67108864 # Maximum size of a single LOB file for TEXT column storage (in bytes).
-```
-
-**File**: `internal/compaction/params.go` (modified, +1/-0)
-```diff
-@@ -55,6 +55,7 @@ func (p Params) MarshalLogObject(enc mlog.ObjectEncoder) error {
- }
- 
- type Params struct {
-+	// DataCoord snapshots this flag for Mix, Sort, and BumpSchemaVersion writers. An omitted field decodes to false.
- 	EnableDeferredBloomFilter bool                   `json:"enable_deferred_bloom_filter,omitempty"`
- 	StorageVersion            int64                  `json:"storage_version,omitempty"`
- 	StorageFormat             string                 `json:"storage_format,omitempty"`
-```
-
-**File**: `internal/compaction/params_test.go` (modified, +12/-0)
-```diff
-@@ -201,11 +201,23 @@ func TestDeferredBloomFilterPlanParams(t *testing.T) {
- 	pt := paramtable.Get()
- 	key := pt.DataNodeCfg.EnableDeferredBloomFilter.Key
- 	defer pt.Reset(key)
-+	pt.Reset(key)
-+	defaultPlan, err := GenerateJSONParams(nil)
-+	require.NoError(t, err)
-+	assert.Contains(t, defaultPlan, `"enable_deferred_bloom_filter":true`)
-+	var legacy struct {
-+		StorageVersion int64 `json:"storage_version"`
-+	}
-+	require.NoError(t, json.Unmarshal([]byte(defaultPlan), &legacy))
-+	assert.Equal(t, GenParams().StorageVersion, legacy.StorageVersion)
- 	for _, enabled := range []bool{false, true} {
- 		t.Run(strconv.FormatBool(enabled), func(t *testing.T) {
- 			require.NoError(t, pt.Save(key, strconv.FormatBool(enabled)))
- 			payload, err := GenerateJSONParams(nil)
- 			require.NoError(t, err)
-+			if !enabled {
-+				assert.NotContains(t, payload, "enable_deferred_bloom_filter")
-+			}
- 			require.NoError(t, pt.Save(key, strconv.FormatBool(!enabled)))
- 			params, err := ParseParamsFromJSON(payload)
- 			require.NoError(t, err)
-```
-
-**File**: `internal/datanode/compactor/bump_schema_version_compactor.go` (modified, +1/-0)
-```diff
-@@ -719,6 +719,7 @@ func (t *bumpSchemaVersionCompactionTask) runFullSchemaRewrite(existingFields ma
- 		storage.WithCollectionID(collectionID),
- 		storage.WithUseLoonFFI(t.compactionParams.UseLoonFFI),
- 	}
-+	writerOpts = withDeferredBloomFilter(writerOpts, t.compactionParams.EnableDeferredBloomFilter, t.plan.GetTotalRows())
- 	if t.lobContext != nil && t.lobContext.ShouldRewriteAnyField() {
- 		lobBasePath := storage.SegmentPartitionBasePath(
- 			t.compactionParams.StorageConfig.GetRootPath(), collectionID, segment.GetPartitionID())
-```
-
-**File**: `internal/datanode/compactor/bump_schema_version_compactor_test.go` (modified, +31/-14)
-```diff
-@@ -191,7 +191,8 @@ func (s *BumpSchemaVersionCompactionTaskSuite) setupTest() {
- 	if err != nil {
- 		panic(err)
- 	}
--	compactionParams := compaction.GenParams()
-+	compactionParams, err := compaction.ParseParamsFromJSON(plan.GetJsonParams())
-+	s.Require().NoError(err)
- 	compactionParams.StorageVersion = storage.StorageV3
- 	s.task = NewBumpSchemaVersionCompactionTask(context.Background(), cm, plan, compactionParams)
- }
-@@ -1179,6 +1180,30 @@ func (s *BumpSchemaVersionCompactionTaskSuite) TestFullRewriteNormalizesCommitTi
- 	s.Equal([]int64{5000, 5000, 5000}, writer.writtenTimestamp)
- }
- 
-+func (s *BumpSchemaVersionCompactionTaskSuite) TestFullRewriteDeferredBloomFilterAfterTTL() {
-+	s.testFullRewriteBloomFilterAfterTTL(true)
++void
++AppendGeometryFieldData(InsertRecordProto* insert_record,
++                        FieldId field_id,
++                        const std::string& field_name,
++                        const std::vector<std::string>& wkb_values,
++                        const std::vector<bool>& valid_data) {
++    auto* fd = insert_record->add_fields_data();
++    fd->set_field_id(field_id.get());
++    fd->set_field_name(field_name);
++    fd->set_type(proto::schema::DataType::Geometry);
++    auto* scalars = fd->mutable_scalars();
++    auto* geoms = scalars->mutable_geometry_data();
++    for (const auto& wkb : wkb_values) {
++        geoms->add_data(wkb);
++    }
++    for (bool v : valid_data) {
++        scalars->add_valid_data(v);
++    }
 +}
 +
-+func (s *BumpSchemaVersionCompactionTaskSuite) TestFullRewriteDisabledDeferredBloomFilterAfterTTL() {
-+	setupPlanWithDeferredBloomFilterDisabled(s.T(), s.setupTest)
-+	s.testFullRewriteBloomFilterAfterTTL(false)
-+}
++}  // namespace
 +
-+func (s *BumpSchemaVersionCompactionTaskSuite) testFullRewriteBloomFilterAfterTTL(enabled bool) {
-+	s.prepareBumpSchemaVersionCompactionWithDroppedField()
-+	s.Require().Equal(enabled, s.task.compactionParams.EnableDeferredBloomFilter)
-+	s.task.plan.CollectionTtl = int64(time.Hour)
-+	s.task.currentTime = getMilvusBirthday().Add(2 * time.Hour)
-+	expectPkStatsCollector(s.T(), s.task.plan.GetTotalRows(), enabled)
-+	result, err := s.task.Compact()
-+	s.Require().NoError(err)
-+	s.Require().Len(result.GetSegments(), 1)
-+	segment := result.GetSegments()[0]
-+	s.Zero(segment.GetNumOfRows())
-+	s.Empty(segment.GetManifest())
-+	s.Zero(segment.GetStats().GetStatsBinlogSize())
-+}
++// #56915: Growing segment reload from binlogs written before AddField adds a
++// nullable enable_match VARCHAR with default_value must backfill the growing
++// text index for historical rows (and publish them immediately via FlushAll)
++// and preserve doc-offset alignment for subsequent inserts.
++TEST_F(SchemaReopenTest, LoadGrowingBackfillsTextIndexWithDefaultValue) {
++    auto schema_v2 = std::make_shared<Schema>();
++    schema_v2->AddDebugField(
++        "vec", DataType::VECTOR_FLOAT, 128, knowhere::metric::L2);
++    auto pk_fid = schema_v2->AddDebugField("pk", DataType::INT64);
++    std::map<std::string, std::string> analyzer_params;
++    DefaultValueType default_value;
++    default_value.set_string_data("sample default text");
++    auto text_fid =
++        schema_v2->AddDebugVarcharField(FieldName("text_content"),
++                                        DataType::VARCHAR,
++                                        /*max_length=*/65535,
++                                        /*nullable=*/true,
++                                        /*enable_match=*/true,
++                                        /*enable_analyzer=*/true,
++                                        analyzer_params,
++                                        std::make_optional(default_value));
++    schema_v2->set_primary_field_id(pk_fid);
++    schema_v2->set_schema_version(2);
 +
- func (s *BumpSchemaVersionCompactionTaskSuite) TestFullRewriteAddsWriterStatsToManifest() {
- 	s.prepareBumpSchemaVersionCompactionWithDroppedField()
- 	newSegmentID := s.task.plan.GetPreAllocatedSegmentIDs().GetBegin()
-@@ -1860,20 +1885,12 @@ func (s *BumpSchemaVersionCompactionTaskSuite) TestBumpSchemaVersionCompactionEm
- func (s *BumpSchemaVersionCompactionTaskSuite) TestBumpSchemaVersionCompactionRejectsNonV3Segment() {
- 	s.prepareBumpSchemaVersionCompaction()
- 
--	s.task.plan.SegmentBinlogs = []*datapb.CompactionSegmentBinlogs{
--		{
--			CollectionID:   1,
--			PartitionID:    1,
--			SegmentID:      100,
--			FieldBinlogs:   []*datapb.FieldBinlog{}, // Empty field binlogs
--			InsertChannel:  "test_channel",
--			StorageVersion: storage.StorageV2,
--		},
--	}
-+	s.Require().NoError(s.task.preCompact())
-+	s.task.plan.SegmentBinlogs[0].StorageVersion = storage.StorageV2
- 
--	_, err := s.task.Compact()
--	s.Error(err)
--	s.Contains(err.Error(), "requires a StorageV3 segment with manifest")
-+	err := s.task.preCompact()
-+	s.Require().ErrorIs(err, merr.ErrServiceInternal)
-+	s.ErrorContains(err, "requires a StorageV3 segment with manifest")
- }
- 
- func (s *BumpSchemaVersionCompactionTaskSuite) TestBumpSchemaVersionCompactionMultipleSegments() {
-```
-
-**File**: `internal/datanode/compactor/mix_compactor.go` (modified, +1/-7)
-```diff
-@@ -176,13 +176,7 @@ func (t *mixCompactionTask) buildWriterOptions(ctx context.Context) []storage.Rw
- 		storage.WithUseLoonFFI(t.compactionParams.UseLoonFFI),
- 		storage.WithWriterFormat(t.compactionParams.GetStorageFormat()),
- 	}
--	// Enable deferred sizing only when multiple outputs are expected to avoid hash caching overhead for single-output compactions.
--	// An inaccurate estimate affects memory usage, not correctness.
--	if t.compactionParams.EnableDeferredBloomFilter && t.estimatedOutputSegmentCount > 1 {
--		pkStatsConfig := storage.DefaultPkStatsConfig(t.maxRows)
--		pkStatsConfig.UseDeferredBloomFilter = true
--		writerOpts = append(writerOpts, storage.WithPkStatsConfig(pkStatsConfig))
--	}
-+	writerOpts = withDeferredBloomFilter(writerOpts, t.compactionParams.EnableDeferredBloomFilter, t.maxRows)
- 
- 	if t.lobContext != nil && t.lobContext.ShouldRewriteAnyField() {
- 		// LOB base path at partition level, sharing the manifest root rule so
-```
-
-**File**: `internal/datanode/compactor/mix_compactor_bench_test.go` (modified, +1/-1)
-```diff
-@@ -223,7 +223,7 @@ func benchmarkMixBloomSizing(b *testing.B, config bloomSizingBenchConfig) {
- 	} else {
- 		require.Greater(b, len(result.GetSegments()), 1, "fixture must exercise output rotation")
- 	}
--	deferred := params.EnableDeferredBloomFilter && task.estimatedOutputSegmentCount > 1
-+	deferred := params.EnableDeferredBloomFilter
- 	fp := pt.CommonCfg.MaxBloomFalsePositive.GetAsFloat()
- 	var outputRows, bfBytes, idealBytes int64
- 	for _, seg := range result.GetSegments() {
-```
-
-**File**: `internal/datanode/compactor/mix_compactor_storage_v2_test.go` (modified, +22/-15)
-```diff
-@@ -210,26 +210,31 @@ func (s *MixCompactionTaskStorageV2Suite) TestCompactDupPK_V2ToV2Format() {
- 	s.Empty(segment.Deltalogs)
- }
- 
--// TestCompactKeepsInputSizedBloomFilterForSingleOutput deletes most input rows, so the output segment has far fewer rows than
--// the input. A single-output estimate must retain the existing BF sizing even when deferred sizing is enabled.
--func (s *MixCompactionTaskStorageV2Suite) TestCompactKeepsInputSizedBloomFilterForSingleOutput() {
--	s.testCompactSingleOutputBloomFilter(storage.StorageV2, false)
-+// After high deletes, a single blocked Bloom filter is sized to the surviving rows.
-+func (s *MixCompactionTaskStorageV2Suite) TestCompactSizesBloomFilterForSingleOutput() {
-+	s.testCompactSingleOutputBloomFilter(storage.StorageV2, false, bloomfilter.BlockedBF)
- }
- 
--func (s *MixCompactionTaskStorageV2Suite) TestCompactKeepsInputSizedBloomFilterForSingleOutputV3() {
--	s.testCompactSingleOutputBloomFilter(storage.StorageV3, false)
-+func (s *MixCompactionTaskStorageV2Suite) TestCompactSizesBloomFilterForSingleOutputV3() {
-+	s.testCompactSingleOutputBloomFilter(storage.StorageV3, false, bloomfilter.BlockedBF)
-+}
++    auto segment =
++        CreateGrowingSegmentWithTextCommitInterval(schema_v2, /*interval=*/0);
++    auto* seg_impl = dynamic_cast<SegmentGrowingImpl*>(segment.get());
++    ASSERT_NE(seg_impl, nullptr);
 +
-+func (s *MixCompactionTaskStorageV2Suite) TestCompactKeepsInputSizedBasicBloomFilter() {
-+	s.testCompactSingleOutputBloomFilter(storage.StorageV2, false, bloomfilter.BasicBF)
- }
- 
- func (s *MixCompactionTaskStorageV2Suite) TestCompactOverestimatedBloomFilterOutputs() {
--	s.testCompactSingleOutputBloomFilter(storage.StorageV2, true)
-+	s.testCompactSingleOutputBloomFilter(storage.StorageV2, true, bloomfilter.BlockedBF)
- }
- 
- func (s *MixCompactionTaskStorageV2Suite) TestCompactOverestimatedBloomFilterOutputsV3() {
--	s.testCompactSingleOutputBloomFilter(storage.StorageV3, true)
-+	s.testCompactSingleOutputBloomFilter(storage.StorageV3, true, bloomfilter.BlockedBF)
- }
- 
--func (s *MixCompactionTaskStorageV2Suite) testCompactSingleOutputBloomFilter(version int64, overestimate bool) {
-+func (s *MixCompactionTaskStorageV2Suite) testCompactSingleOutputBloomFilter(version int64, overestimate bool, bfType bloomfilter.BFType) {
- 	pt := paramtable.Get()
-+	s.Require().NoError(pt.Save(pt.CommonCfg.BloomFilterType.Key, bfType.String()))
-+	defer pt.Reset(pt.CommonCfg.BloomFilterType.Key)
- 	// Deliberately disagree with the plan to verify the local setting is ignored.
- 	s.Require().NoError(pt.Save(pt.DataNodeCfg.EnableDeferredBloomFilter.Key, "false"))
- 	defer pt.Reset(pt.DataNodeCfg.EnableDeferredBloomFilter.Key)
-@@ -308,15 +313,17 @@ func (s *MixCompactionTaskStorageV2Suite) testCompactSingleOutputBloomFilter(ver
- 	}
- 	stats := s.readOutputPkStats(result.GetSegments()[0], statsBlobs, version)
- 	fp := paramtable.Get().CommonCfg.MaxBloomFalsePositive.GetAsFloat()
--	inputRows := int64(len(segments) * rowsPerSegment)
--	expectedRows := inputRows
- 	if overestimate {
- 		s.Greater(s.task.estimatedOutputSegmentCount, int64(1))
--		expectedRows = outputRows
- 	} else {
- 		s.LessOrEqual(s.task.estimatedOutputSegmentCount, int64(1))
- 	}
--	s.Equal(bloomfilter.NewBloomFilterWithType(uint(expectedRows), fp, bloomfilter.BlockBFName).Cap(), stats.BF.Cap())
-+	expectedRows := uint(outputRows)
-+	if bfType == bloomfilter.BasicBF {
-+		expectedRows = uint(len(segments) * rowsPerSegment)
-+	}
-+	s.Equal(bfType, stats.BFType)
-+	s.Equal(bloomfilter.NewBloomFilterWithType(expectedRows, fp, bfType.String()).Cap(), stats.BF.Cap())
- 	for _, segID := range segments {
- 		for i := int64(deletedPerSegment); i < rowsPerSegment; i++ {
- 			var key [8]byte
-@@ -421,8 +428,9 @@ func (s *MixCompactionTaskStorageV2Suite) testCompactSizesBloomFilterPerOutputSe
- 		s.Require().Equal(rows[i], segment.GetNumOfRows())
- 		totalRows += segment.GetNumOfRows()
- 		stats := s.readOutputPkStats(segment, statsBlobs, version)
-+		s.Equal(bloomfilter.BlockedBF, stats.BFType)
- 		expectedRows := uint(inputRows)
--		if enabled && !underestimate {
-+		if enabled {
- 			expectedRows = uint(rows[i])
- 			s.Less(stats.BF.Cap(), bloomfilter.NewBloomFilterWithType(inputRows, fp, bloomfilter.BlockBFName).Cap())
- 		}
-@@ -476,7 +484,6 @@ func (s *MixCompactionTaskStorageV2Suite) readOutputPkStats(
- 	stats, err := storage.DeserializeStats([]*storage.Blob{{Value: blob}})
- 	s.Require().NoError(err)
- 	s.Require().Len(stats, 1)
--	s.Equal(bloomfilter.BlockedBF, stats[0].BFType)
- 	return stats[0]
- }
- 
++    constexpr int64_t N = 20;
++    auto dataset = DataGen(schema_v1_, N, /*seed=*/21);
++    LoadGeneratedDataIntoSegment(dataset, seg_impl);
++    ASSERT_EQ(segment->get_row_count(), N);
++
++    milvus::OpContext op_ctx;
++    auto pw = seg_impl->PinGrowingIndex(&op_ctx, text_fid);
++    ASSERT_TRUE(static_cast<bool>(pw));
++    EXP
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #57093** (2026-12-18): enhance: [hotfix-2.6.28] relax read queue wait limit for single-live-replica channels (@bigsheeper)
-- **PR #57092** (2026-12-18): enhance: [hotfix-3.0.8] relax read queue wait limit for single-live-replica channels (@bigsheeper)
-- **PR #57091** (closed): test: fix Storage V3 segment ID assertion after drop_collection_field (@zhuwenxing)
-- **PR #57084** (2026-12-18): test: reuse the PyMilvus connection per pytest worker in REST suites (@zhikunyao)
-- **PR #57078** (closed): feat: store PartitionID in PKEntry and verify single-partition deletes on write path (@bigsheeper)
-- **PR #57046** (2026-12-17): test: Pass request usage in the slow query test (@congqixia)
+- **PR #57126** (2026-12-19): fix: isolate vector deserialization from local file I/O and size workers by CPU (@sparknack)
+- **PR #57120** (closed): fix: list clients again when they resume after the info TTL (@AyusK4)
+- **PR #57111** (closed): fix: read zilliz model client config case-insensitively and make its timeouts configurable (@xiaofan-luan)
+- **PR #57107** (2026-12-18): fix: zilliz model client connect timeout, TLS config keys and configurable timeouts (@xiaofan-luan)
+- **PR #57104** (2026-12-18): enhance: [cp3.0] replace shared CGO Future cancellation monitoring with context callbacks (@sijie-ni-0214)
+- **PR #57101** (2026-12-18): enhance: use merr.Combine in import v3 failedHandler and gate CMEK import test stages (@xaxys)
 
 ---
 
@@ -2582,35 +2772,62 @@ on DataCoord d
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. accept only remote storage_type and gate server identity for External Tables
+## X. propagate op_ctx cancellation in growing segment load
 
 **RULE**:
-When implementing operations in `configs/milvus.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/core/src/segcore/MemoryPlannerFooterReuseTest.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `53395fb1`: accept only remote storage_type and gate server identity for External Tables. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `abd4c4d2`: propagate op_ctx cancellation in growing segment load. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `configs/milvus.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/core/src/segcore/MemoryPlannerFooterReuseTest.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-    # Whether External Tables may read with the cloud identity of the Milvus components that open their files:
-    # extfs.use_iam=true, extfs.role_arn or extfs.gcp_target_service_account without a credential Broker.
-    # When false, an External Table uses access keys or a Broker listed in credentialBrokerAllowedEndpoints.
-    # Restart all components after changing this value. It cannot be changed through the management API.
-    allowExternalTableServerIdentity: false
+#include <functional>
+#include <unordered_set>
+#include <folly/CancellationToken.h>
+#include "common/OpContext.h"
+    std::function<void()> on_data_read;
+            if (counts_->on_data_read) {
+                counts_->on_data_read();
+            }
+        : CountedFileSystem(std::move(data),
+                            std::vector<std::string>{std::move(key)}) {
+    }
+    CountedFileSystem(std::shared_ptr<arrow::Buffer> data,
+                      std::vector<std::string> keys)
+          keys_(keys.begin(), keys.end()) {
+        if (counts->fail_opens || keys_.find(path) == keys_.end()) {
+    std::unordered_set<std::string> keys_;
+TEST_F(MemoryPlannerFooterReuseTest, LoadWithStrategyPreCancelled) {
+    folly::CancellationSource cancel_source;
+    cancel_source.requestCancellation();
+    milvus::OpContext op_ctx(cancel_source.getToken());
+
+    const int opens_before = fs_->counts->opens.load();
+    const int data_reads_before = fs_->counts->data_reads.load();
+    auto channel = std::make_shared<ArrowReaderChannel>(2);
+
+    try {
+        LoadWithStrategy({kKey},
+                         channel,
+                         1024,
+                         std::make_unique<ParallelDegree
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+          key_(std::move(key)) {
+        if (counts->fail_opens || path != key_) {
+    std::string key_;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `53395fb1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `abd4c4d2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

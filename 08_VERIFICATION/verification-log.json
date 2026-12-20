@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-YWCV",
-    "timestamp": "2026-12-18T16:17:32.239Z",
-    "repository": "Nanbeige/Nanbeige4.3-3B",
-    "learningId": "learn-huggingface-nanbeige-nanbeige4-3-3b",
-    "contentHash": "b37b58213afefda6c1a1ed3a5dc76922ec93745d3f383974946d5e9675426f7b",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-Z37X",
-    "timestamp": "2026-12-18T16:17:41.133Z",
-    "repository": "doobidoo/mcp-memory-service",
-    "learningId": "learn-github-doobidoo-mcp-memory-service",
-    "contentHash": "98fcf5bc576022ce450b60ca779836da523e5b9c7c91caafee99e5441c371218",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-H8Q5",
-    "timestamp": "2026-12-18T16:31:48.077Z",
-    "repository": "ideogram-ai/Ideogram-4.6-dev-Comfy",
-    "learningId": "learn-huggingface-ideogram-ai-ideogram-4-6-dev-comfy",
-    "contentHash": "5b793ce3929f4a768d6737584b0f08b4ced8536b6985e500f13018001adaf087",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-HGWW",
     "timestamp": "2026-12-18T16:31:58.688Z",
     "repository": "argoproj/argo-workflows",
@@ -7490,6 +7445,51 @@
     "repository": "restatedev/restate",
     "learningId": "learn-github-restatedev-restate",
     "contentHash": "694dbfca3be7e940d651904bc76a3f90fe6dbb41a93d6dfe74606b17cb13bea4",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-DP37",
+    "timestamp": "2026-12-20T18:24:21.571Z",
+    "repository": "chen9965/shift",
+    "learningId": "learn-github-chen9965-shift",
+    "contentHash": "d62231a20c611f8605381f744a07809a39cf7092b1ba38b536b2df785609e609",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-DZZP",
+    "timestamp": "2026-12-20T18:24:35.701Z",
+    "repository": "aws/aws-cdk",
+    "learningId": "learn-github-aws-aws-cdk",
+    "contentHash": "c49016816d0b77e188ee14c96a3329bf88e9bcdf3c17418e19594ed4f6ea9f78",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-E3M0",
+    "timestamp": "2026-12-20T18:24:40.392Z",
+    "repository": "milvus-io/milvus",
+    "learningId": "learn-github-milvus-io-milvus",
+    "contentHash": "fae993a6c1b443974d3d229e1a91e4d393642687bfe55733bc78220fd08b1c8b",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

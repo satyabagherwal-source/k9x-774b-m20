@@ -4,22 +4,22 @@
 {
   "source_repository": "milvus-io/milvus",
   "source_url": "https://github.com/milvus-io/milvus",
-  "source_version": "db05521d",
+  "source_version": "6f8ad495",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-19T11:08:18.080Z",
+  "timestamp": "2026-12-20T18:24:40.777Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-milvus-io-milvus",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [milvus-io/milvus](https://github.com/milvus-io/milvus) (Revision: `db05521d`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T11:08:18.080Z`  
+> **Provenance**: Harvested from [milvus-io/milvus](https://github.com/milvus-io/milvus) (Revision: `6f8ad495`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-20T18:24:40.777Z`  
 > **Learning ID**: `learn-github-milvus-io-milvus`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `milvus-io/milvus` (Commit: `db05521d`)
+- **Target Repository**: `milvus-io/milvus` (Commit: `6f8ad495`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/milvus-io-milvus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/milvus-io/milvus](https://github.com/milvus-io/milvus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T11:08:16.058Z  
+> **Harvest Timestamp**: 2026-12-20T18:24:38.604Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Milvus is a high-performance, cloud-native vector database built for scalable vector ANN search
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 46909 stars
+- **Stars / Engagement**: 46916 stars
 
 ---
 
@@ -1499,14 +1499,11 @@ func growSlice[T any](s []T, n, capacity int) []T {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #57120** (2026-12-18): **fix: list clients again when they resume after the info TTL**
-  *Symptoms*: issue: #57117  ## Why  A client that resumes requests on its original connection after being idle longer than `proxy.connectionClientInfoTTLSeconds` never reappears in `GET /api/v1/_cluster/clients`, even though its requests succeed.  `removeLongInactiveClients` deleted the entry from the proxy connection manager. `ClientInfo` is only sent in `Connect`, and `KeepActive` only refreshes entries that still exist, so nothing could restore it until the client reconnected.  ## What changed  - `connectionManager.List()` now skips clients that have been inactive longer than the TTL, and `removeLongInactiveClients` is removed. The entry is kept, so the next request from that client refreshes `lastActiveTime` and the client is listed again with its original identifier and info. - The descriptions of `proxy.connectionCheckIntervalSeconds` and `proxy.connectionClientInfoTTLSeconds` in paramtable and `configs/milvus.yaml` match the new behavior. Keys and defaults are unchanged. - Added `TestConnectionManager_ResumeAfterTTL`.  ## Behavior changes and tradeoffs  - Inactive entries now stay in memory past the TTL. They are bounded by `proxy.maxConnectionNum` (10000 by default), checked every `proxy.connectionCheckIntervalSeconds`. That purge already removes the least recently active clients first. - The TTL is applied when the list is read, so an inactive client disappears at the TTL instead of at the next check after it. - The `client deregister` log on TTL expiry is gone. - The access log 
-  **Post-Mortem & Fix Analysis**:
-  > [APPROVALNOTIFIER] This PR is **NOT APPROVED**  This pull-request has been approved by: To complete the [pull request process](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process), please assign **foxspy** after the PR has been reviewed. You can assign the PR to them by writing `/assign @foxspy` in a comment when ready.  The full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=milvus-io%2Fmilvus).  <details open> Needs approval from an approver in each of these files:  - **[configs/OWNERS](https://github.com/milvus-io/milvus/blob/master/configs/OWNERS)** - **[internal/proxy/OWNERS](https://github.com/milvus-io/milvus/blob/master/internal/proxy/OWNERS)** - **[pkg/util/OWNERS](https://github.com/milvus-io/milvus/blob/master/pkg/util/OWNERS)**  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"appr
-  > <!-- ci-author-gate-notice-v1 --> ### CI is waiting for authorization No merged PR by this author was found in milvus-io/milvus within the last 365 days.  No child CI was started by this run. A maintainer with repository **write / maintain / admin** access, other than the PR author, can review the changes and post one standalone command:  - `/ci-rerun-approve-pr-ci`: run CI now and authorize **all subsequent commits in this PR**. - `/ci-rerun-approve-commit-ci`: run CI for **the current head when the command is processed**, without authorizing future commits.  The bot records the exact SHA and approver. Ordinary `/approve`, `/lgtm`, copied comments or manually added labels do not grant this exemption. If GitHub verification is temporarily unavailable, retry after recovery; do not interpret an API failure as a trust judgment.
+- **Issue #57170** (2026-12-20): **[Bug]: CDC initialization retries without backoff after target failures**
+  *Symptoms*: ### Current Behavior  When a CDC replication target is unreachable or immediately rejects requests with errors such as `Unavailable` or permission denied, the channel replicator repeatedly retries initialization without any delay.  `StartReplication` calls `init()` in a loop and immediately continues when initialization fails. This can cause:  - High CPU usage in CDC initialization goroutines - Repeated warning logs - Excessive connection attempts and `GetReplicateInfo` RPCs - Amplified resource usage when many replication channels fail simultaneously  The stream reconnection path has backoff, but the initial setup path does not.  ### Expected Behavior  CDC initialization failures should be retried with bounded exponential backoff. The retry wait should:  - Be interruptible by the replication context - Increase after consecutive failures - Reset after initialization succeeds - Avoid flooding logs and target RPCs  ### Steps To Reproduce  1. Configure a CDC replication task with an unreachable target cluster or a target that immediately rejects requests. 2. Start the CDC replication task. 3. Observe the CDC process CPU usage, logs, and target connection/RPC requests. 4. Notice that initialization failures are retried continuously without a delay.  ### Additional Context  The initialization loop is in:  `internal/cdc/replication/replicatemanager/channel_replicator.go`  When `r.init()` returns an error, the loop logs the error and immediately executes `continue`. Initialization c
 
-- **Issue #57111** (2026-12-18): **fix: read zilliz model client config case-insensitively and make its timeouts configurable**
-  *Symptoms*: issue: #57110  Depends on #57107. This branch includes its two commits; review only the last commit, e1bea8c323. I will rebase once #57107 merges.  ### Problem  `loadConfig` reads the `function.models.zilliz.*` group, but the config manager stores keys in lower case for both the file source and the etcd source. The map therefore holds `enabletls`, `certfile` and `servernameoverride`, and the camelCase lookups never match. Setting `function.models.zilliz.enableTLS: true` had no effect, and `certFile` and `serverNameOverride` were ignored. `endpoint` worked only because it is already lower case. The existing tests missed this because they call `loadConfig` with a hand-written camelCase map.  ### Changes  1. `loadConfig` lowercases the keys before reading them. 2. Three optional duration keys in the same group, in Go duration syntax such as `3s` or `500ms`:  | Key | Default | |---|---| | `function.models.zilliz.connectTimeout` | 3s | | `function.models.zilliz.keepAliveTime` | 30s | | `function.models.zilliz.keepAliveTimeout` | 10s |     A missing key keeps the default. An invalid or non-positive value also keeps the default and logs a rate-limited warning. The warning does not include the value, because the group is marked sensitive. Falling back instead of failing means a typo in operator config does not break every embedding, rerank and highlight call.  3. `GetConn` rebuilds the shared connection when any setting changes, not only the endpoint, so TLS and timeout changes take 
+- **Issue #57126** (2026-12-19): **fix: isolate vector deserialization from local file I/O and size workers by CPU**
+  *Symptoms*: issue: #51245  ## What changed  A streaming Knowhere `Deserialize` can wait on remote reads while occupying a local file worker. With the dedicated pool disabled, the same call can occupy an ASYNC_LOAD worker. This change keeps vector engine work separate from file staging.  - Run synchronous Knowhere calls on MIDDLE for on-demand vector loads, background warmup and reloads. During foreground warmup, use the executor driven by the waiting caller, which may already be a MIDDLE worker. Synchronous transport keeps the caller path. - Keep asynchronous read orchestration on ASYNC_LOAD and blocking local file operations such as directory creation and staging on the local file executor. - Group QueryNode disk writer settings under `queryNode.segcore.load.localFileIO`. The dedicated pool defaults to one worker per effective CPU core. All nine settings are internal (`Export: false`). Both shipped YAML templates omit the group. Explicit YAML overrides and live updates remain supported. - Serialize configuration reads and native updates to prevent delayed callbacks from applying stale snapshots. Reapply the current settings once after registering watchers so changes during startup are picked up. Read numeric settings directly so a delayed cache write for a legacy key cannot reinstall an old limit. Go logs the requested workers from the applied snapshot and C++ reports the effective count. - Apply the mode and buffer size together through `FileWriter::Configure`. Both buffered and direct
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1523,772 +1520,1236 @@ func growSlice[T any](s []T, n, capacity int) []T {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d0bff87a` (2026-12-18)
-**Commit Message**: fix: zilliz model client connect timeout, TLS config keys and configurable timeouts (#57107)
+### Incident Patch 1: `abd4c4d2` (2026-12-20)
+**Commit Message**: fix: propagate op_ctx cancellation in growing segment load (#57016)
 
-issue: #57085
-issue: #57110
+issue: #57006
 
-Supersedes #57086. The first commit is @LawrenceTL92's fix and test from
-that PR, unchanged.
+### Background
 
-### Problems
+`C.AsyncSegmentLoad` already creates a `milvus::OpContext` wired to the
+Go request's `folly::CancellationToken` and passes it to
+`SegmentGrowingImpl::Load(trace_ctx, &op_ctx)`. However,
+`SegmentGrowingImpl` ignored `op_ctx` cancellation across StorageV1,
+StorageV2, and StorageV3 (including a hardcoded `nullptr` passed to
+`ReadCellsAsync` and omitted `cancellation_token` in
+`LoadAdmissionController::AcquireAsync`). As a result, when a growing
+load timed out or was canceled, Go's `future.BlockAndLeakyGet()` had to
+wait until all in-flight C++ growing loads finished completely, causing
+multi-second cleanup tails and wasted object-storage reads.
 
-1. **Cold-start connect failure (#57085).** `GetConn` set
-`MinConnectTimeout` to `10ms` with a `100ms` backoff base delay. grpc-go
-gives each connection attempt `max(MinConnectTimeout,
-Backoff(attempt))`, and the first attempt's backoff is exactly
-`BaseDelay`, so a cold connection had 100ms for DNS, TCP, TLS and the
-HTTP/2 preface. When that took longer, grpc closed the connection and
-the subchannel went to TRANSIENT_FAILURE. Embedding, Rerank and
-Highlight calls do not set `WaitForReady`, so the first call failed at
-once with `Unavailable: error reading server preface: ... use of closed
-network connection`, even though the request had a 30s deadline.
-2. **TLS settings never read (#57110).** The config manager stores keys
-in lower case for both the file and the etcd source, so the
-`function.models.zilliz.*` group reaches `loadConfig` as `enabletls`,
-`certfile` and `servernameoverride`. `loadConfig` looked them up in
-camelCase, so `enableTLS: true` had no 
+### Changes
 
-**File**: `internal/util/function/models/zilliz/zilliz_client.go` (modified, +67/-21)
+- **StorageV2** (`SegmentGrowingImpl.cpp`, `memory_planner.h`,
+`memory_planner.cpp`):
+- Add optional `milvus::OpContext* op_ctx = nullptr` to
+`LoadWithStrategy` and check `CheckCancellation` at entry, per file,
+before each block submission, inside each block worker before
+`MakeReader` and each `ReadNextRowGroup`, and before `channel->push`.
+- Add `CheckCancellation` in `load_column_group_data_internal` at entry,
+per column group, be
+
+**File**: `internal/core/src/segcore/MemoryPlannerFooterReuseTest.cpp` (modified, +139/-3)
 ```diff
-@@ -21,9 +21,11 @@ import (
- 	"context"
- 	"encoding/binary"
- 	"strconv"
-+	"strings"
- 	"sync"
- 	"time"
+@@ -14,16 +14,20 @@
+ // See the License for the specific language governing permissions and
+ // limitations under the License.
+ #include <atomic>
++#include <functional>
+ #include <future>
+ #include <memory>
++#include <unordered_set>
+ #include <vector>
  
-+	"golang.org/x/time/rate"
- 	"google.golang.org/grpc"
- 	"google.golang.org/grpc/backoff"
- 	"google.golang.org/grpc/connectivity"
-@@ -37,15 +39,32 @@ import (
- 	"github.com/milvus-io/milvus/pkg/v3/util/merr"
- )
++#include <folly/CancellationToken.h>
+ #include <gtest/gtest.h>
+ #include <arrow/api.h>
+ #include <arrow/filesystem/localfs.h>
+ #include <arrow/io/memory.h>
+ #include <parquet/arrow/writer.h>
  
-+const (
-+	// defaultConnectTimeout bounds one connection attempt: DNS, TCP, TLS and the
-+	// HTTP/2 preface exchange. The model service sits across the network behind
-+	// TLS, so this is far above the 200ms the internal gRPC clients use, and
-+	// matches the Go SDK.
-+	defaultConnectTimeout = 3 * time.Second
-+	// defaultKeepAliveTime is the idle interval between keepalive pings. It stays
-+	// well below cloud load balancer idle timeouts, which are minutes long.
-+	defaultKeepAliveTime = 30 * time.Second
-+	// defaultKeepAliveTimeout is how long to wait for a ping ack before the
-+	// connection is considered dead. It matches the Go SDK and the Milvus servers.
-+	defaultKeepAliveTimeout = 10 * time.Second
-+)
++#include "common/OpContext.h"
+ #include "milvus-storage/common/constants.h"
+ #include "segcore/memory_planner.h"
+ #include "storage/KeyRetriever.h"
+@@ -42,6 +46,7 @@ struct ReadCounts {
+     std::atomic<int> data_reads{0};
+     std::atomic<bool> fail_reads{false};
+     std::atomic<bool> fail_opens{false};
++    std::function<void()> on_data_read;
+ };
+ 
+ class CountedInput : public arrow::io::RandomAccessFile {
+@@ -121,6 +126,9 @@ class CountedInput : public arrow::io::RandomAccessFile {
+             ++counts_->footer_reads;
+         } else {
+             ++counts_->data_reads;
++            if (counts_->on_data_read) {
++                counts_->on_data_read();
++            }
+         }
+         return arrow::Status::OK();
+     }
+@@ -133,16 +141,21 @@ class CountedInput : public arrow::io::RandomAccessFile {
+ class CountedFileSystem : public arrow::fs::SubTreeFileSystem {
+  public:
+     CountedFileSystem(std::shared_ptr<arrow::Buffer> data, std::string key)
++        : CountedFileSystem(std::move(data),
++                            std::vector<std::string>{std::move(key)}) {
++    }
++    CountedFileSystem(std::shared_ptr<arrow::Buffer> data,
++                      std::vector<std::string> keys)
+         : arrow::fs::SubTreeFileSystem(
+               "", std::make_shared<arrow::fs::LocalFileSystem>()),
+           counts(std::make_shared<ReadCounts>()),
+           data_(std::move(data)),
+-          key_(std::move(key)) {
++          keys_(keys.begin(), keys.end()) {
+     }
+     using arrow::fs::SubTreeFileSystem::OpenInputFile;
+     arrow::Result<std::shared_ptr<arrow::io::RandomAccessFile>>
+     OpenInputFile(const std::string& path) override {
+-        if (counts->fail_opens || path != key_) {
++        if (counts->fail_opens || keys_.find(path) == keys_.end()) {
+             return arrow::Status::IOError("missing file: ", path);
+         }
+         ++counts->opens;
+@@ -156,7 +169,7 @@ class CountedFileSystem : public arrow::fs::SubTreeFileSystem {
+ 
+  private:
+     std::shared_ptr<arrow::Buffer> data_;
+-    std::string key_;
++    std::unordered_set<std::string> keys_;
+ };
+ 
+ const std::string kKey = "footer-reuse.parquet";
+@@ -307,5 +320,128 @@ TEST_F(MemoryPlannerFooterReuseTest, FactoryFailuresKeepContextReusable) {
+     EXPECT_EQ(fs_->counts->handles, 0);
+ }
+ 
++TEST_F(MemoryPlannerFooterReuseTest, LoadWithStrategyPreCancelled) {
++    folly::CancellationSource cancel_source;
++    cancel_source.requestCancellation();
++    milvus::OpContext op_ctx(cancel_source.getToken());
 +
- type clientConfig struct {
- 	endpoint           string
- 	enableTLS          bool
- 	caPemPath          string
- 	serverNameOverride string
- 	MaxRecvMsgSize     int
- 	MaxSendMsgSize     int
--	Timeout            time.Duration
--	KeepAliveTime      time.Duration
-+	// ConnectTimeout bounds each connection attempt of the shared connection. It
-+	// does not bound requests: each request keeps its own deadline.
-+	ConnectTimeout   time.Duration
-+	KeepAliveTime    time.Duration
-+	KeepAliveTimeout time.Duration
- }
- 
- func defaultClientConfig(endpoint string, enableTLS bool, caPemPath string, serverNameOverride string) *clientConfig {
-@@ -56,8 +75,9 @@ func defaultClientConfig(endpoint string, enableTLS bool, caPemPath string, serv
- 		serverNameOverride: serverNameOverride,
- 		MaxRecvMsgSize:     1024 * 1024 * 100, // 100MB
- 		MaxSendMsgSize:     1024 * 1024 * 100, // 100MB
--		Timeout:            10 * time.Second,
--		KeepAliveTime:      30 * time.Second,
-+		ConnectTimeout:     defaultConnectTimeout,
-+		KeepAliveTime:      defaultKeepAliveTime,
-+		KeepAliveTimeout:   defaultKeepAliveTimeout,
- 	}
- }
- 
-@@ -67,33 +87,63 @@ type clientManager struct {
- 	config *clientConfig
- }
- 
--func loadConfig(config map[string]string) (*clientConfig, error) {
-+// loadConfig builds the client config from the function.models.zilliz.* group.
-+// The config manager lowercases keys, so keys are matched case-insensitively.
-+func loadConfig(rawConfig map[string]string) (*clientConfig, error) {
-+	config := make(map[string]string, len(rawConfig))
-+	for k, v := range rawConfig {
-+		config[strings.ToLower(k)] = v
-+	}
- 	endpoint := config["endpoint"]
- 	if endpoint == "" {
- 		return nil, merr.WrapErrParameterInvalidMsg("zilliz client config error, lost endpoint config")
- 	}
--	enableTLSStr := config["enableTLS"]
-+	enableTLSStr := config["enabletls"]
- 	enableTLS := false
- 	if enableTLSStr != "" {
- 		var err error
- 		if enableTLS, err = strconv.ParseBool(enableTLSStr); err != nil {
- 			return nil, merr.Wrapf(err, "zilliz client config err: enableTLS:%s is not bool", enableTLSStr)
- 		}
- 	}
-+	var conf *clientConfig
- 	if enableTLS {
--		caPemPath := config["certFile"]
--		serverNameOverride := config["serverNameOverride"]
--		return defaultClientConfig(endpoint, enableTLS, caPemPath, serverNameOverride), nil
-+		conf = defaultClientConfig(endpoint, enableTLS, config["certfile"], config["servernameoverride"])
-+	} else {
-+		conf = defaultClientConfig(endpoint, enableTLS, "", "")
- 	}
--	return defaultClientConfig(endpoint, enableTLS, "", ""), nil
-+	conf.ConnectTimeout = parseDurationConfig(config, "connecttimeout", conf.ConnectTimeout)
-+	conf.KeepAliveTime = parseDurationConfig(config, "keepalivetime", conf.KeepAliveTime)
-+	conf.KeepAliveTimeout = parseDurationConfig(config, "keepalivetimeout", conf.KeepAliveTimeout)
-+	return conf, nil
++    const int opens_before = fs_->counts->opens.load();
++    const int data_reads_before = fs_->counts->data_reads.load();
++    auto channel = std::make_shared<ArrowReaderChannel>(2);
++
++    try {
++        LoadWithStrategy({kKey},
++                         channel,
++                         1024,
++                         std::make_unique<ParallelDegreeSplitStrategy>(1),
++                         {{0, 1, 2}},
++                         fs_,
++                         nullptr,
++                         proto::common::LoadPriority::HIGH,
++                         {prepared_},
++                         &op_ctx);
++        FAIL() << "expected ErrorCode::FollyCancel";
++    } catch (const SegcoreError& e) {
++        EXPECT_EQ(e.get_error_code(), ErrorCode::FollyCancel);
++    }
++
++    std::shared_ptr<ArrowDataWrapper> wrapper;
++    EXPECT_FALSE(channel->pop(wrapper));
++    EXPECT_EQ(fs_->counts->opens.load(), opens_before);
++    EXPECT_EQ(fs_->counts->data_reads.load(), data_reads_before);
++    EXPECT_EQ(fs_->counts->handles.load(), 0);
 +}
 +
-+// parseDurationConfig reads an optional duration such as "3s" or "500ms". A
-+// missing key keeps the default. An invalid or non-positive value also keeps
-+// the default and logs a warning, so a typo in the operator config does not
-+// fail every model call. The value is not logged: the whole group is sensitive.
-+func parseDurationConfig(config map[string]string, key string, defaultValue time.Duration) time.Duration {
-+	value := config[key]
-+	if value == "" {
-+		return defaultValue
-+	}
-+	d, err := time.ParseDuration(value)
-+	if err != nil || d <= 0 {
-+		mlog.RatedWarn(context.TODO(), rate.Every(time.Minute), "invalid zilliz model client duration config, using default",
-+			mlog.String("key", key), mlog.Duration("default", defaultValue))
-+		return defaultValue
-+	}
-+	return d
- }
- 
- func (m *clientManager) GetConn(clientConf *clientConfig) (*grpc.ClientConn, error) {
- 	m.mu.Lock()
- 	defer m.mu.Unlock()
- 
- 	if m.conn != nil {
--		if clientConf.endpoint != m.config.endpoint {
-+		// Rebuild on any config change, not only the endpoint, so that TLS and
-+		// timeout changes take effect. Requests still on the old connection 
++TEST_F(MemoryPlannerFooterReuseTest,
++       LoadWithStrategyMidLoadCancelStopsRemainingPreparedFiles) {
++    auto data = MakePackedFile();
++    ASSERT_TRUE(data.ok()) << data.status();
++    const std::vector<std::string> keys = {
++        "file-0.parquet", "file-1.parquet", "file-2.parquet"};
++    auto multi_fs =
++        std::make_shared<CountedFileSystem>(data.ValueOrDie(), keys);
++    PreparedParquetFiles prepared;
++    prepared.reserve(keys.size());
++    for (const auto& key : keys) {
++        auto result = PreparedParquetFile::Open(
++            multi_fs, key, storage::GetReaderProperties());
++        ASSERT_TRUE(result.ok()) << result.status();
++        prepared.push_back(std::move(result).ValueOrDie());
++    }
++    const int opens_after_prepare = multi_fs->counts->opens.load();
++    ASSERT_EQ(opens_after_prepare, 3);
++
++    folly::CancellationSource cancel_source;
++    multi_fs->counts->on_data_read = [&cancel_source]() {
++        cancel_source.requestCancellation
 ```
 
-**File**: `internal/util/function/models/zilliz/zilliz_client_test.go` (modified, +223/-4)
+**File**: `internal/core/src/segcore/SegmentGrowingImpl.cpp` (modified, +92/-8)
 ```diff
-@@ -21,16 +21,23 @@ import (
- 	"encoding/binary"
- 	"fmt"
- 	"net"
-+	"os"
-+	"path/filepath"
-+	"sync"
-+	"sync/atomic"
- 	"testing"
- 	"time"
+@@ -10,6 +10,7 @@
+ // or implied. See the License for the specific language governing permissions and limitations under the License
  
- 	"github.com/stretchr/testify/assert"
- 	"github.com/stretchr/testify/require"
- 	"google.golang.org/grpc"
-+	"google.golang.org/grpc/connectivity"
- 	"google.golang.org/grpc/credentials/insecure"
-+	_ "google.golang.org/grpc/encoding/gzip"
- 	"google.golang.org/grpc/metadata"
- 	"google.golang.org/grpc/test/bufconn"
+ #include <boost/iterator/counting_iterator.hpp>
++#include <folly/OperationCancelled.h>
+ #include <folly/ScopeGuard.h>
+ #include "folly/coro/BlockingWait.h"
+ #include "folly/coro/WithCancellation.h"
+@@ -2187,6 +2188,7 @@ SegmentGrowingImpl::LoadFieldData(const LoadFieldDataInfo& infos,
+                                   milvus::OpContext* op_ctx) {
+     milvus::OpContext fallback_ctx;
+     op_ctx = op_ctx ? op_ctx : &fallback_ctx;
++    CheckCancellation(op_ctx, id_, "SegmentGrowingImpl::LoadFieldData()");
+     switch (infos.storage_version) {
+         case STORAGE_V2:
+             load_column_group_data_internal(infos, op_ctx);
+@@ -2200,6 +2202,8 @@ SegmentGrowingImpl::LoadFieldData(const LoadFieldDataInfo& infos,
+ void
+ SegmentGrowingImpl::load_field_data_internal(const LoadFieldDataInfo& infos,
+                                              milvus::OpContext* op_ctx) {
++    CheckCancellation(
++        op_ctx, id_, "SegmentGrowingImpl::load_field_data_internal()");
+     AssertInfo(infos.field_infos.find(TimestampFieldID.get()) !=
+                    infos.field_infos.end(),
+                "timestamps field data should be included");
+@@ -2222,8 +2226,14 @@ SegmentGrowingImpl::load_field_data_internal(const LoadFieldDataInfo& infos,
+     }
+     auto reserved_offset = PreInsert(num_rows);
+     auto pool = ThreadPools::GetMiddleLoadExecutor(op_ctx, infos.load_priority);
++    const auto cancel_token =
++        op_ctx ? op_ctx->cancellation_token : folly::CancellationToken{};
+     for (auto& [id, info] : infos.field_infos) {
+         auto field_id = FieldId(id);
++        CheckCancellation(op_ctx,
++                          id_,
++                          field_id.get(),
++                          "SegmentGrowingImpl::load_field_data_internal()");
  
-+	"github.com/milvus-io/milvus/pkg/v3/config"
- 	"github.com/milvus-io/milvus/pkg/v3/proto/modelservicepb"
- 	"github.com/milvus-io/milvus/pkg/v3/util/merr"
- )
-@@ -97,8 +104,9 @@ func TestLoadConfig(t *testing.T) {
- 				serverNameOverride: "",
- 				MaxRecvMsgSize:     1024 * 1024 * 100,
- 				MaxSendMsgSize:     1024 * 1024 * 100,
--				Timeout:            10 * time.Second,
-+				ConnectTimeout:     3 * time.Second,
- 				KeepAliveTime:      30 * time.Second,
-+				KeepAliveTimeout:   10 * time.Second,
- 			},
- 		},
- 		{
-@@ -117,8 +125,9 @@ func TestLoadConfig(t *testing.T) {
- 				serverNameOverride: "example.com",
- 				MaxRecvMsgSize:     1024 * 1024 * 100,
- 				MaxSendMsgSize:     1024 * 1024 * 100,
--				Timeout:            10 * time.Second,
-+				ConnectTimeout:     3 * time.Second,
- 				KeepAliveTime:      30 * time.Second,
-+				KeepAliveTimeout:   10 * time.Second,
- 			},
- 		},
- 		{
-@@ -150,8 +159,67 @@ func TestLoadConfig(t *testing.T) {
- 				serverNameOverride: "",
- 				MaxRecvMsgSize:     1024 * 1024 * 100,
- 				MaxSendMsgSize:     1024 * 1024 * 100,
--				Timeout:            10 * time.Second,
-+				ConnectTimeout:     3 * time.Second,
- 				KeepAliveTime:      30 * time.Second,
-+				KeepAliveTimeout:   10 * time.Second,
-+			},
-+		},
-+		{
-+			// The config manager delivers keys in lower case.
-+			name: "lowercase keys",
-+			config: map[string]string{
-+				"endpoint":           "localhost:8080",
-+				"enabletls":          "true",
-+				"certfile":           "/path/to/cert.pem",
-+				"servernameoverride": "example.com",
-+			},
-+			expectError: false,
-+			expected: &clientConfig{
-+				endpoint:           "localhost:8080",
-+				enableTLS:          true,
-+				caPemPath:          "/path/to/cert.pem",
-+				serverNameOverride: "example.com",
-+				MaxRecvMsgSize:     1024 * 1024 * 100,
-+				MaxSendMsgSize:     1024 * 1024 * 100,
-+				ConnectTimeout:     3 * time.Second,
-+				KeepAliveTime:      30 * time.Second,
-+				KeepAliveTimeout:   10 * time.Second,
-+			},
-+		},
-+		{
-+			name: "custom timeouts",
-+			config: map[string]string{
-+				"endpoint":         "localhost:8080",
-+				"connectTimeout":   "500ms",
-+				"keepAliveTime":    "1m",
-+				"keepAliveTimeout": "5s",
-+			},
-+			expectError: false,
-+			expected: &clientConfig{
-+				endpoint:         "localhost:8080",
-+				MaxRecvMsgSize:   1024 * 1024 * 100,
-+				MaxSendMsgSize:   1024 * 1024 * 100,
-+				ConnectTimeout:   500 * time.Millisecond,
-+				KeepAliveTime:    time.Minute,
-+				KeepAliveTimeout: 5 * time.Second,
-+			},
-+		},
-+		{
-+			name: "invalid timeouts keep defaults",
-+			config: map[string]string{
-+				"endpoint":         "localhost:8080",
-+				"connectTimeout":   "abc",
-+				"keepAliveTime":    "-1s",
-+				"keepAliveTimeout": "0s",
-+			},
-+			expectError: false,
-+			expected: &clientConfig{
-+				endpoint:         "localhost:8080",
-+				MaxRecvMsgSize:   1024 * 1024 * 100,
-+				MaxSendMsgSize:   1024 * 1024 * 100,
-+				ConnectTimeout:   3 * time.Second,
-+				KeepAliveTime:    30 * time.Second,
-+				KeepAliveTimeout: 10 * time.Second,
- 			},
- 		},
- 	}
-@@ -169,6 +237,65 @@ func TestLoadConfig(t *testing.T) {
- 	}
+         // Skip fields that have been dropped from schema (except system fields)
+         if (!SystemProperty::Instance().IsSystem(field_id) &&
+@@ -2293,13 +2303,20 @@ SegmentGrowingImpl::load_field_data_internal(const LoadFieldDataInfo& infos,
+                                                 insert_files,
+                                                 channel,
+                                                 infos.load_priority,
+-                                                std::move(array_type)))
++                                                std::move(array_type),
++                                                cancel_token))
+                                .semi();
++        auto drain_load =
++            folly::makeGuard([&]() { storage::DrainFuture(load_future); });
+ 
+         LOG_INFO("segment {} submits load field {} task to thread pool",
+                  this->get_segment_id(),
+                  field_id.get());
+         auto field_data = storage::CollectFieldDataChannel(channel);
++        CheckCancellation(op_ctx,
++                          id_,
++                          field_id.get(),
++                          "SegmentGrowingImpl::load_field_data_internal()");
+         load_field_data_common(
+             field_id, reserved_offset, field_data, primary_field_id, num_rows);
+         // Build geometry cache for GEOMETRY fields, matching both storage-v2
+@@ -2323,6 +2340,8 @@ SegmentGrowingImpl::load_field_data_internal(const LoadFieldDataInfo& infos,
+         }
+     }
+ 
++    CheckCancellation(
++        op_ctx, id_, "SegmentGrowingImpl::load_field_data_internal()");
+     FillAbsentFieldsThrough(reserved_offset + num_rows);
+     CompleteGrowingRawRange(reserved_offset,
+                             reserved_offset + num_rows,
+@@ -2571,6 +2590,8 @@ SegmentGrowingImpl::load_field_data_common(
+ void
+ SegmentGrowingImpl::load_column_group_data_internal(
+     const LoadFieldDataInfo& infos, milvus::OpContext* op_ctx) {
++    CheckCancellation(
++        op_ctx, id_, "SegmentGrowingImpl::load_column_group_data_internal()");
+     auto schema = get_schema_snapshot();
+     AssertInfo(!LoadInfoHasTextField(infos, *schema),
+                "TEXT growing segment cannot be loaded from StorageV2 column "
+@@ -2589,6 +2610,11 @@ SegmentGrowingImpl::load_column_group_data_internal(
+     std::unordered_set<FieldId> loaded_function_outputs;
+     for (auto& [id, info] : infos.field_infos) {
+         auto column_group_id = FieldId(id);
++        CheckCancellation(
++            op_ctx,
++            id_,
++            column_group_id.get(),
++            "SegmentGrowingImpl::load_column_group_data_internal()");
+         auto insert_files = info.insert_files;
+         storage::SortByPath(insert_files);
+         auto fs = milvus::segcore::GetDefaultArrowFileSystem();
+@@ -2608,6 +2634,11 @@ SegmentGrowingImpl::load_column_group_data_internal(
+         PreparedParquetFiles prepared_files;
+         prepared_files.reserve(insert_files.size());
+         for (const auto& file : insert_files) {
++            CheckCancellation(
++                op_ctx,
++     
+```
+
+**File**: `internal/core/src/segcore/SegmentGrowingImpl.h` (modified, +3/-1)
+```diff
+@@ -930,6 +930,7 @@ class SegmentGrowingImpl : public SegmentGrowing {
+      * @param enable_async_load Use coroutine windows instead of HIGH-pool reads
+      * @param load_priority Resolved operation priority for async reads and admission
+      * @param load_executor Bound executor for async reads
++     * @param op_ctx Optional operation context for cooperative cancellation
+      * @note Borrows the segment and arguments until the task completes.
+      * @return Map of field IDs to their corresponding field data vectors
+      */
+@@ -942,7 +943,8 @@ class SegmentGrowingImpl : public SegmentGrowing {
+         int64_t row_limit,
+         bool enable_async_load,
+         proto::common::LoadPriority load_priority,
+-        folly::Executor::KeepAlive<> load_executor);
++        folly::Executor::KeepAlive<> load_executor,
++        milvus::OpContext* op_ctx = nullptr);
+ 
+     void
+     InitializeStructElementOffsets();
+```
+
+**File**: `internal/core/src/segcore/SegmentGrowingStorageV2Test.cpp` (modified, +86/-0)
+```diff
+@@ -46,6 +46,8 @@
+ #include "common/Types.h"
+ #include "common/Utils.h"
+ #include "common/protobuf_utils.h"
++#include "common/OpContext.h"
++#include "folly/CancellationToken.h"
+ #include "folly/ScopeGuard.h"
+ #include "gtest/gtest.h"
+ #include "knowhere/comp/index_param.h"
+@@ -606,3 +608,87 @@ TEST_F(TestGrowingStorageV2, TestAllDataTypes) {
+     EXPECT_EQ(std::vector<float>(values.begin(), values.end()),
+               expected_vectors);
+ }
++
++TEST_F(TestGrowingStorageV2, LoadPreCancelledSkipsStorageV1AndV2) {
++    auto schema = std::make_shared<Schema>();
++    auto pk = schema->AddDebugField("pk", DataType::INT64);
++    auto vec = schema->AddDebugField(
++        "vec", DataType::VECTOR_FLOAT, 4, knowhere::metric::L2);
++    schema->set_primary_field_id(pk);
++
++    folly::CancellationSource cancel_source;
++    cancel_source.requestCancellation();
++    milvus::OpContext op_ctx(cancel_source.getToken());
++    milvus::tracer::TraceContext trace_ctx;
++
++    // StorageV2 via SegmentGrowingImpl::Load with non-existent binlogs:
++    // cancellation must abort before opening any Parquet file or reserving rows.
++    {
++        auto segment = CreateGrowingSegment(schema, empty_index_meta, 101);
++        milvus::proto::segcore::SegmentLoadInfo load_info;
++        load_info.set_collectionid(1);
++        load_info.set_partitionid(2);
++        load_info.set_segmentid(101);
++        load_info.set_storageversion(STORAGE_V2);
++        load_info.set_num_of_rows(10);
++        auto* field_binlog = load_info.add_binlog_paths();
++        field_binlog->set_fieldid(0);
++        auto* binlog = field_binlog->add_binlogs();
++        binlog->set_entries_num(10);
++        binlog->set_log_path(path_ + "/nonexistent_v2.parquet");
++        segment->SetLoadInfo(load_info);
++
++        try {
++            segment->Load(trace_ctx, &op_ctx);
++            FAIL() << "expected ErrorCode::FollyCancel for StorageV2";
++        } catch (const SegcoreError& e) {
++            EXPECT_EQ(e.get_error_code(), ErrorCode::FollyCancel);
++        }
++        EXPECT_EQ(segment->get_row_count(), 0);
++    }
++
++    // StorageV1 via SegmentGrowingImpl::LoadFieldData with non-existent binlogs:
++    // cancellation must abort before PreInsert or touching remote chunk manager.
++    {
++        auto segment_growing =
++            CreateGrowingSegment(schema, empty_index_meta, 102);
++        auto* segment =
++            dynamic_cast<SegmentGrowingImpl*>(segment_growing.get());
++        ASSERT_NE(segment, nullptr);
++
++        LoadFieldDataInfo load_info;
++        load_info.storage_version = 0;
++        load_info.field_infos = {
++            {RowFieldID.get(),
++             FieldBinlogInfo{RowFieldID.get(),
++                             10,
++                             {10},
++                             {80},
++                             false,
++                             "",
++                             {"/nonexistent_rowid"}}},
++            {TimestampFieldID.get(),
++             FieldBinlogInfo{TimestampFieldID.get(),
++                             10,
++                             {10},
++                             {80},
++                             false,
++                             "",
++                             {"/nonexistent_ts"}}},
++            {pk.get(),
++             FieldBinlogInfo{
++                 pk.get(), 10, {10}, {80}, false, "", {"/nonexistent_pk"}}},
++            {vec.get(),
++             FieldBinlogInfo{
++                 vec.get(), 10, {10}, {160}, false, "", {"/nonexistent_vec"}}},
++        };
++
++        try {
++            segment->LoadFieldData(load_info, &op_ctx);
++            FAIL() << "expected ErrorCode::FollyCancel for StorageV1";
++        } catch (const SegcoreError& e) {
++            EXPECT_EQ(e.get_error_code(), ErrorCode::FollyCancel);
++        }
++        EXPECT_EQ(segment->get_row_count(), 0);
++    }
++}
+```
+
+**File**: `internal/core/src/segcore/SegmentGrowingTest.cpp` (modified, +133/-0)
+```diff
+@@ -804,6 +804,139 @@ TEST_P(GrowingManifestLoadTest, LoadStorageV3ManifestRejectsMissingDataFile) {
+     std::filesystem::remove_all(base_path);
  }
  
-+// TestLoadConfig_FromConfigFile reads a milvus.yaml the way the
-+// function.models.zilliz.* ParamGroup does. The config manager returns the
-+// keys lowercased, so camelCase lookups would miss them.
-+func TestLoadConfig_FromConfigFile(t *testing.T) {
-+	yamlPath := filepath.Join(t.TempDir(), "milvus.yaml")
-+	yaml := `function:
-+  models:
-+    zilliz:
-+      endpoint: localhost:8080
-+      enableTLS: true
-+      certFile: /path/to/cert.pem
-+      serverNameOverride: example.com
-+      connectTimeout: 5s
-+`
-+	require.NoError(t, os.WriteFile(yamlPath, []byte(yaml), 0o600))
-+	mgr := config.NewManager()
-+	require.NoError(t, mgr.AddSource(config.NewFileSource(&config.FileInfo{Files: []string{yamlPath}})))
++TEST_P(GrowingManifestLoadTest, LoadStorageV3ManifestPreCancelled) {
++    auto schema = std::make_shared<Schema>();
++    AddStorageV3SystemFields(schema);
++    auto pk = schema->AddDebugField("pk", DataType::INT64);
++    schema->set_primary_field_id(pk);
 +
-+	prefix := "function.models.zilliz."
-+	conf, err := loadConfig(mgr.GetEffectiveBy(config.WithPrefix(prefix), config.RemovePrefix(prefix)))
-+	require.NoError(t, err)
-+	assert.True(t, conf.enableTLS)
-+	assert.Equal(t, "/path/to/cert.pem", conf.caPemPath)
-+	assert.Equal(t, "example.com", conf.serverNameOverride)
-+	assert.Equal(t, 5*time.Second, conf.ConnectTimeout)
-+	assert.Equal(t, defaultKeepAliveTime, conf.KeepAliveTime)
-+	assert.Equal(t, defaultKeepAliveTimeout, conf.KeepAliveTimeout)
++    auto base_path = (std::filesystem::path(TestLocalPath) /
++                      (GetParam() ? "growing_recovery_precancelled_async"
++                                  : "growing_recovery_precancelled_sync"))
++                         .string();
++    std::filesystem::remove_all(base_path);
++    auto cleanup =
++        folly::makeGuard([&] { std::filesystem::remove_all(base_path); });
++    milvus::test::V3SegmentTestData test_data(
++        schema, 1, 2, 1, TestLocalPath, base_path);
++
++    milvus::proto::segcore::SegmentLoadInfo load_info;
++    load_info.set_collectionid(1);
++    load_info.set_partitionid(2);
++    load_info.set_segmentid(5);
++    load_info.set_storageversion(STORAGE_V3);
++    load_info.set_num_of_rows(test_data.TotalRows());
++    load_info.set_manifest_path(test_data.ManifestPathJson());
++    load_info.set_insert_channel("by-dev-rootcoord-dml_0_1v0");
++
++    auto segment =
++        CreateGrowingSegment(schema, empty_index_meta, load_info.segmentid());
++    segment->SetLoadInfo(load_info);
++
++    folly::CancellationSource cancel_source;
++    cancel_source.requestCancellation();
++    milvus::OpContext op_ctx(cancel_source.getToken());
++    milvus::tracer::TraceContext trace_ctx;
++    try {
++        segment->Load(trace_ctx, &op_ctx);
++        FAIL() << "expected ErrorCode::FollyCancel";
++    } catch (const SegcoreError& error) {
++        EXPECT_EQ(error.get_error_code(), ErrorCode::FollyCancel);
++    }
++    EXPECT_EQ(segment->get_row_count(), 0);
 +}
 +
-+func TestClientManager_GetConn_RebuildOnConfigChange(t *testing.T) {
-+	lis, err := net.Listen("tcp", "127.0.0.1:0")
-+	require.NoError(t, err)
-+	s := grpc.NewServer()
-+	defer s.Stop()
-+	go func() {
-+		_ = s.Serve(lis
++TEST_P(GrowingManifestLoadTest,
++       LoadStorageV3ManifestCancelledWhileWaitingForAdmission) {
++    auto schema = std::make_shared<Schema>();
++    AddStorageV3SystemFields(schema);
++    auto pk = schema->AddDebugField("pk", DataType::INT64);
++    constexpr int64_t dim = 4;
++    auto vec = schema->AddDebugField(
++        "vec", DataType::VECTOR_FLOAT, dim, knowhere::metric::L2);
++    schema->set_primary_field_id(pk);
++
++    auto base_path = (std::filesystem::path(TestLocalPath) /
++                      (GetParam() ? "growing_recovery_admission_cancel_async"
++                                  : "growing_recovery_admission_cancel_sync"))
++                         .string();
++    std::filesystem::remove_all(base_path);
++    auto cleanup =
++        folly::makeGuard([&] { std::filesystem::remove_all(base_path); });
++    milvus::test::V3SegmentTestData test_data(schema,
++                                              2,
++                                              3,
++                                              1,
++                                              TestLocalPath,
++                                              base_path,
++                                              "",
++                                              /*file_per_batch=*/true);
++
++    milvus::proto::segcore::SegmentLoadInfo load_info;
++    load_info.set_collectionid(1);
++    load_info.set_partitionid(2);
++    load_info.set_segmentid(6);
++    load_info.set_storageversion(STORAGE_V3);
++    load_info.set_priority(proto::common::LoadPriority::LOW);
++    load_info.set_num_of_rows(test_data.TotalRows());
++    load_info.set_manifest_path(test_data.ManifestPathJson());
++    load_info.set_insert_channel("by-dev-rootcoord-dml_0_1v0");
++
++    auto segment =
++        CreateGrowingSegment(schema, empty_index_meta, load_info.segmentid());
++    segment->SetLoadInfo(load_info);
++
++    // Occupy the only admission slot so LoadColumnGroup blocks inside
++    // ReadCellsAsync (async mode) or admission.AcquireAsync (sync mode).
++    auto& admission = storage::LoadAdmissionController::GetInstance();
++    admission.SetCapacitySlots(1);
++    auto lease = folly::coro::blockingWait(
++        admission.AcquireAsync({0, 1}, storage::LoadSchedulingPriority::High));
++
++    folly::CancellationSource cancel_source;
++    milvus::OpContext op_ctx(cancel_source.getToken());
++    milvus::tracer::TraceContext trace_ctx;
++    auto load = std::async(std::launch::async,
++                           [&] { segment->Load(trace_ctx, &op_ctx); });
++    // Declared after load so stack unwinding on any early ASSERT_* failure
++    // cancels and releases the admission slot before ~std::future waits.
++    auto cleanup_load = folly::makeGuard([&] {
++        cancel_source.requestCancellation();
++        lease.Release();
++    });
++
++    const auto deadline =
++        std::chrono::steady_clock::now() + std::chrono::seconds(10);
++    double pending = 0;
++    do {
++        admission.UpdateMetrics();
++        pending = milvus::monitor::internal_load_admission_pending_requests_low
++                      .Value() +
++      
+```
+
+**File**: `internal/core/src/segcore/Utils.cpp` (modified, +12/-2)
+```diff
+@@ -1393,18 +1393,28 @@ void
+ LoadFieldDatasFromRemote(const std::vector<std::string>& remote_files,
+                          FieldDataChannelPtr channel,
+                          milvus::proto::common::LoadPriority priority,
+-                         std::optional<proto::schema::TypeSchema> array_type) {
++                         std::optional<proto::schema::TypeSchema> array_type,
++                         folly::CancellationToken cancel_token) {
+     try {
++        if (cancel_token.isCancellationRequested()) {
++            ThrowInfo(ErrorCode::FollyCancel,
++                      "LoadFieldDatasFromRemote cancelled");
++        }
+         auto rcm = storage::RemoteChunkManagerSingleton::GetInstance()
+                        .GetRemoteChunkManager();
+         auto codec_futures =
+             storage::GetObjectData(rcm.get(),
+                                    remote_files,
+                                    milvus::PriorityForLoad(priority),
+                                    true,
+-                                   std::move(array_type));
++                                   std::move(array_type),
++                                   cancel_token);
+         storage::ProcessFuturesInOrder(
+             codec_futures, [&](std::unique_ptr<storage::DataCodec> codec) {
++                if (cancel_token.isCancellationRequested()) {
++                    ThrowInfo(ErrorCode::FollyCancel,
++                              "LoadFieldDatasFromRemote cancelled");
++                }
+                 channel->push(codec->GetFieldData());
+             });
+         channel->close();
+```
+
+**File**: `internal/core/src/segcore/Utils.h` (modified, +4/-1)
+```diff
+@@ -18,6 +18,8 @@
+ #include <string>
+ #include <vector>
+ 
++#include <folly/CancellationToken.h>
++
+ #include "common/FieldData.h"
+ #include "common/QueryResult.h"
+ #include "common/type_c.h"
+@@ -181,7 +183,8 @@ LoadFieldDatasFromRemote(
+     const std::vector<std::string>& remote_files,
+     FieldDataChannelPtr channel,
+     milvus::proto::common::LoadPriority priority,
+-    std::optional<proto::schema::TypeSchema> array_type = std::nullopt);
++    std::optional<proto::schema::TypeSchema> array_type = std::nullopt,
++    folly::CancellationToken cancel_token = {});
+ /**
+  * Returns an index pointing to the first element in the range [first, last) such that `value < element` is true
+  * (i.e. that is strictly greater than value), or last if no such element is found.
+```
+
+**File**: `internal/core/src/segcore/UtilsTest.cpp` (modified, +23/-0)
+```diff
+@@ -33,6 +33,7 @@
+ #include "gtest/gtest.h"
+ #include "knowhere/comp/index_param.h"
+ #include "pb/schema.pb.h"
++#include "storage/Util.h"
+ #include "query/Utils.h"
+ #include "segcore/AckResponder.h"
+ #include "segcore/ConcurrentVector.h"
+@@ -762,3 +763,25 @@ TEST(UtilSegcore, CheckCancellationCancelAfterCheck) {
+     EXPECT_THROW(CheckCancellation(&op_ctx, 123, "TestOperation"),
+                  SegcoreError);
+ }
++
++TEST(UtilSegcore, LoadFieldDatasFromRemotePreCancelled) {
++    using namespace milvus;
++    using namespace milvus::segcore;
++
++    folly::CancellationSource source;
++    source.requestCancellation();
++    auto channel = std::make_shared<FieldDataChannel>();
++
++    LoadFieldDatasFromRemote({"/nonexistent_remote_file"},
++                             channel,
++                             proto::common::LoadPriority::HIGH,
++                             std::nullopt,
++                             source.getToken());
++
++    try {
++        (void)storage::CollectFieldDataChannel(channel);
++        FAIL() << "expected ErrorCode::FollyCancel";
++    } catch (const SegcoreError& e) {
++        EXPECT_EQ(e.get_error_code(), ErrorCode::FollyCancel);
++    }
++}
 ```
 
 ---
 
-### Incident Patch 2: `a5d4b282` (2026-12-18)
-**Commit Message**: enhance: Use system OpenSSL libraries and FIPS provider in Linux builds (#56805)
+### Incident Patch 2: `4fd29777` (2026-12-19)
+**Commit Message**: fix: isolate vector deserialization from local file I/O and size workers by CPU (#57126)
 
-Related to #55082 and the [image builder request on
-#56110](https://github.com/milvus-io/milvus/pull/56110#issuecomment-7207476759).
+issue: #51245
 
-Linux image builders can select their distribution's OpenSSL 3 libraries
-with `WITH_SSL=system`. With `MILVUS_FIPS_ENABLED=ON`, they also supply
-the OpenSSL provider and integrity configuration. This builds on #57065
-and keeps its separate s2n backend for S3 CRT.
+## What changed
 
-| Build options | Native OpenSSL | FIPS provider | S3 CRT |
-| --- | --- | --- | --- |
-| Defaults | Conan 3.3.2 | Off | Standard s2n |
-| `MILVUS_FIPS_ENABLED=ON` | Conan 3.3.2 | Bundled 3.1.2 | s2n with
-private AWS-LC FIPS 4.0.0 |
-| `WITH_SSL=system` | System 3.x | Off | Standard s2n |
-| Both | System 3.x | System provider | Prebuilt s2n with private AWS-LC
-FIPS |
+A streaming Knowhere `Deserialize` can wait on remote reads while
+occupying a local file worker. With the dedicated pool disabled, the
+same call can occupy an ASYNC_LOAD worker. This change keeps vector
+engine work separate from file staging.
 
-## Building a system FIPS image
+- Run synchronous Knowhere calls on MIDDLE for on-demand vector loads,
+background warmup and reloads. During foreground warmup, use the
+executor driven by the waiting caller, which may already be a MIDDLE
+worker. Synchronous transport keeps the caller path.
+- Keep asynchronous read orchestration on ASYNC_LOAD and blocking local
+file operations such as directory creation and staging on the local file
+executor.
+- Group QueryNode disk writer settings under
+`queryNode.segcore.load.localFileIO`. The dedicated pool defaults to one
+worker per effective CPU core. All nine settings are internal (`Export:
+false`). Both shipped YAML templates omit the group. Explicit YAML
+overrides and live updates remain supported.
+- Serialize configuration reads and native updates to prevent delayed
+callbacks from applying stale snapshots. Reapply 
 
-Start with a clean Linux build tree, `pkg-config` and the OpenSSL 3
-development package. Install a compatible FIPS s2n library and headers
-under `/usr` or specify a prefix as shown below.
-
-```sh
-make install WITH_SSL=system MILVUS_FIPS_ENABLED=ON \
-    CONAN_EXTRA="-c:h user.s2n:prebuilt=/opt/s2n-fips"
+**File**: `configs/milvus.yaml` (modified, +0/-17)
+```diff
+@@ -1470,23 +1470,6 @@ common:
+   # Valid values: [auto, avx512, avx2, avx, sse4_2]
+   # This configuration is only used by querynode and indexnode, it selects CPU instruction set for Searching and Index-building.
+   simdType: auto
+-  # This parameter controls the write mode of the local disk, which is used to write temporary data downloaded from remote storage.
+-  # Currently, only QueryNode uses 'common.diskWrite*' parameters. Support for other components will be added in the future.
+-  # The options include 'direct' and 'buffered'. The default value is 'buffered'.
+-  diskWriteMode: buffered
+-  # Disk write buffer size in KB, used for both 'direct' and 'buffered' modes, default is 64KB.
+-  # Current valid range is [4, 65536]. If the value is not aligned to 4KB, it will be rounded up to the nearest multiple of 4KB.
+-  diskWriteBufferSizeKb: 64
+-  diskWriteRateLimiter:
+-    refillPeriodUs: 100000 # refill period in microseconds if disk rate limiter is enabled, default is 100000us (100ms)
+-    avgKBps: 262144 # average kilobytes per second if disk rate limiter is enabled, default is 262144KB/s (256MB/s)
+-    maxBurstKBps: 524288 # max burst kilobytes per second if disk rate limiter is enabled, default is 524288KB/s (512MB/s)
+-    # amplification ratio for high priority tasks if disk rate limiter is enabled, value <= 0 means ratio limit is disabled.
+-    # The ratio is the multiplication factor of the configured bandwidth.
+-    # For example, if the rate limit is 100KB/s, and the high priority ratio is 2, then the high priority tasks will be limited to 200KB/s.
+-    highPriorityRatio: -1
+-    middlePriorityRatio: -1 # amplification ratio for middle priority tasks if disk rate limiter is enabled, value <= 0 means ratio limit is disabled
+-    lowPriorityRatio: -1 # amplification ratio for low priority tasks if disk rate limiter is enabled, value <= 0 means ratio limit is disabled
+   security:
+     authorizationEnabled: false
+     # Whether the metrics port (default 9091) requires root HTTP Basic authentication
 ```
 
-The [publi
-
-**File**: `DEVELOPMENT.md` (modified, +6/-0)
+**File**: `docs/design-docs/async-load-sequence-ordering.md` (modified, +1/-1)
 ```diff
-@@ -44,6 +44,12 @@ make
+@@ -81,7 +81,7 @@ outcomes for `urgent`, `high` and `low`.
+ ## MIDDLE and LocalFileIOPool executors
  
- The compiled binary will be at `bin/milvus`.
+ `ThreadPools::GetExecutor(MIDDLE)` and `LocalFileIOPool` (when
+-`common.diskWriteNumThreads > 0`) use the same grouped priority/sequence queue
++`queryNode.segcore.load.localFileIO.threadPoolSizeRatio > 0`) use the same grouped priority/sequence queue
+ with independent registries, heaps and `32:8:1` weighted rounds, while
+ retaining their existing thread factories, metrics and resize/drain lifecycles.
+ Sealed segment field, column-group, index and JSON-stats submissions to
+```
+
+**File**: `docs/design-docs/design_docs/20260811-async-storage-v3-field-data-loading.md` (modified, +39/-11)
+```diff
+@@ -658,7 +658,7 @@ hop after the remote future completes.
+ ### Mmap-backed fields
  
-+On Linux, use `make install WITH_SSL=system` in a fresh build tree to use
-+the distribution's OpenSSL 3 development package and shared libraries.
-+If you also set `MILVUS_FIPS_ENABLED=ON`, supply a prebuilt s2n with private
-+AWS-LC FIPS and its headers on the build host, plus the OpenSSL FIPS provider
-+in the runtime image. See [System OpenSSL on Linux](docs/design-docs/design_docs/20261126-openssl-fips-provider.md#system-openssl-on-linux).
+ Mmap finalization creates local files and performs blocking write syscalls.
+-`common.diskWriteNumThreads` defaults to Milvus's effective CPU count when unset.
++`queryNode.segcore.load.localFileIO.threadPoolSizeRatio` defaults to one worker per effective CPU core.
+ When the effective value is positive, the translator asks
+ `LocalFileIOPool` for a keep-alive token only after the remote read succeeds and
+ then schedules the complete finalization task there.
+@@ -678,10 +678,9 @@ file pool limits concurrency only for tasks submitted to it; synchronous callers
+ outside the pool have no additional global write-concurrency limit. The existing
+ disk write rate limiter and load priority remain in effect.
+ 
+-If `common.diskWriteNumThreads` is explicitly `0`, no dedicated local-file
++If `queryNode.segcore.load.localFileIO.threadPoolSizeRatio` is explicitly `0`, no dedicated local-file
+ executor exists and mmap finalization falls back to the async load executor.
+-Positive overrides are preserved. The shipped YAML leaves this key unset so
+-default async loads isolate blocking local writes without a separate override.
++Positive ratios are multiplied by the effective CPU count and rounded up. The native pool allows more workers than CPU cores and caps the result at 1024 to limit accidental thread creation. Invalid or overflowing values use the default ratio of 1.
+ 
+ ## Cancellation and Failure Propagation
+ 
+@@ -773,11 +772,40 @@ remote record batches are not considered consumed until the final
+ | `queryNode.segcore.load.fieldData.readWindowSizeBytes` | `16777216` (16 MiB) | watched dynamically; non-positive values fall back to 16 MiB | target loaded bytes per contiguous read window |
+ | `queryNode.segcore.load.admission.transientBudgetBytes` | unset: `2 GiB` with async enabled, otherwise `0` | refreshable; explicit values override the switch | QueryNode admitted transient bytes across load paths |
+ | `queryNode.segcore.load.admission.slots` | unset: `20 × CPUNUM` with async enabled, otherwise `0` | refreshable; explicit values override the switch | QueryNode admitted, unfinished load windows, batches, index stream slices, and async metadata preparation operations |
+-| `common.diskWriteNumThreads` | `CPUNUM` when unset | applied through disk-writer configuration | local mmap-finalization executor and write concurrency limit; explicit `0` disables both |
++| `queryNode.segcore.load.localFileIO.threadPoolSizeRatio` | `1` | watched dynamically | dedicated local I/O workers per CPU core. Explicit `0` uses the async load executor |
 +
- ## Building Milvus with Docker
- 
- Our official Milvus versions are releases as Docker images. To build Milvus Docker on your own, please follow [these instructions](https://github.com/milvus-io/milvus/blob/master/build/README.md).
-```
-
-**File**: `Makefile` (modified, +35/-9)
-```diff
-@@ -179,24 +179,38 @@ ifneq ($(filter ON on TRUE True true 1,$(WITH_GPU)),)
-     endif
- endif
- 
-+ifneq ($(WITH_SSL),)
-+ifneq ($(WITH_SSL)/$(OS),system/Linux)
-+$(error WITH_SSL accepts system on Linux or can be left unset)
-+endif
-+# cgo uses the same OpenSSL prefix as the native dependency graph.
-+system_openssl_dir := $(PWD)/cmake_build/conan/system-openssl
-+override CGO_CPPFLAGS := -DMILVUS_SYSTEM_OPENSSL -I$(system_openssl_dir)/include $(CGO_CPPFLAGS)
-+override CGO_LDFLAGS := -L$(system_openssl_dir)/lib $(CGO_LDFLAGS)
-+export CGO_CPPFLAGS CGO_LDFLAGS
-+endif
++All keys in this table and the entire `queryNode.segcore.load.localFileIO`
++group are internal. They are omitted from the shipped YAML and can be set
++explicitly in custom configuration.
 +
- # All Go artifacts loaded into the same process must use the same snapshot.
- # Go 1.26.10 resolves v1.0.0 to the certified v1.0.0-c2097c7c (CMVP #5247).
- override GO_FIPS_SNAPSHOT := v1.0.0
-+override fips_build_tag := $(if $(filter ON,$(MILVUS_FIPS_ENABLED)),milvus_fips)
- ifeq ($(MILVUS_FIPS_ENABLED),ON)
- ifneq ($(filter rpm,$(MAKECMDGOALS)),)
- $(error MILVUS_FIPS_ENABLED=ON requires the Milvus container layout and is not supported by make rpm)
--endif
--ifneq ($(findstring ',$(MILVUS_GO_BUILD_TAGS))$(findstring ",$(MILVUS_GO_BUILD_TAGS)),)
--$(error FIPS build tags must not contain literal quote characters)
- endif
- 	override GOFIPS140 := $(GO_FIPS_SNAPSHOT)
- 	export GOFIPS140
--	# Normalize custom tags and use Conan's librdkafka in FIPS builds.
-+endif
-+ifneq ($(strip $(fips_build_tag) $(WITH_SSL)),)
-+ifneq ($(findstring ',$(MILVUS_GO_BUILD_TAGS))$(findstring ",$(MILVUS_GO_BUILD_TAGS)),)
-+$(error Go build tags must not contain literal quote characters)
-+endif
-+	# The static Kafka client embeds its own OpenSSL. Use the shared librdkafka.
- 	empty :=
- 	space := $(empty) $(empty)
- 	comma := ,
--	fips_go_tags := $(subst $(comma), ,$(MILVUS_GO_BUILD_TAGS)$(asan_go_tag)$(cuda_go_tag))
--	override MILVUS_GO_BUILD_TAGS := $(subst $(space),$(comma),$(strip dynamic $(filter-out dynamic milvus_fips,$(fips_go_tags)) milvus_fips))
-+	native_go_tags := $(subst $(comma), ,$(MILVUS_GO_BUILD_TAGS)$(asan_go_tag)$(cuda_go_tag))
-+	override MILVUS_GO_BUILD_TAGS := $(subst $(space),$(comma),$(strip dynamic $(filter-out dynamic $(fips_build_tag),$(native_go_tags)) $(fips_build_tag)))
- else
- 	MILVUS_GO_BUILD_TAGS := $(MILVUS_GO_BUILD_TAGS)$(asan_go_tag)$(cuda_go_tag)
- endif
-@@ -227,7 +241,10 @@ ifeq (${ENABLE_AZURE}, false)
- endif
++Use the suffixes below under `queryNode.segcore.load.localFileIO` in custom
++YAML or dynamic configuration. For example, set
++`queryNode.segcore.load.localFileIO.threadPoolSizeRatio` to `0.5` for three
++workers on six effective cores.
++
++| Legacy key | New suffix | Default |
++|---|---|---|
++| `common.diskWriteNumThreads` (ignored) | `threadPoolSizeRatio` | `1` worker per effective core |
++| `common.diskWriteMode` | `writeMode` | `buffered` |
++| `common.diskWriteBufferSizeKb` | `writeBufferSizeKb` | `64` KiB |
++| `common.diskWriteRateLimiter.refillPeriodUs` | `rateLimiter.refillPeriodUs` | `100000` µs |
++| `common.diskWriteRateLimiter.avgKBps` | `rateLimiter.avgKBps` | `262144` KiB/s |
++| `common.diskWriteRateLimiter.maxBurstKBps` | `rateLimiter.maxBurstKBps` | `524288` KiB/s |
++| `common.diskWriteRateLimiter.highPriorityRatio` | `rateLimiter.highPriorityRatio` | `-1` (disabled) |
++| `common.diskWriteRateLimiter.middlePriorityRatio` | `rateLimiter.middlePriorityRatio` | `-1` (disabled) |
++| `common.diskWriteRateLimiter.lowPriorityRatio` | `rateLimiter.lowPriorityRatio` | `-1` (disabled) |
++
++To preserve an old worker count, divide it by the effective CPU count and
++set the ratio explicitly. Use zero to keep the dedicated pool disabled.
++The other eight legacy keys still apply when the new value is missing or
++equals its default. Remove the old keys when migrating.
++
++`writeBufferSizeKb` applies to each new sequential writer in both buffered
++and direct modes. Values are clamped to 4–65536 KiB and rounded up to a
++multiple of 4 KiB. Older buffered deployments could ignore an override.
++Check existing overrides before upgrading because larger buffers increase
++memory use per concurrent writer.
  
- milvus: build-cpp print-build-info build-go build-pyudf-runtime-wheel
--ifeq ($(MILVUS_FIPS_ENABLED),ON)
-+ifneq ($(MAKECMDGOALS),build-go)
-+build-go: | $(if $(WITH_SSL),build-cpp)
-+endif
-+ifeq ($(MILVUS_FIPS_ENABLED)/$(WITH_SSL),ON/)
- milvus: build-fips-provider
- 
- .PHONY: build-fips-provider
-@@ -241,8 +258,12 @@ print-fips-go-module:
- 	@printf '%s\n' "$$GOFIPS140"
- 
- build-go:
-+ifeq ($(WITH_SSL),system)
-+	@test -f "$(system_openssl_dir)/lib/libssl.so" && test -f "$(system_openssl_dir)/lib/libcrypto.so" || \
-+		{ echo "Run make build-cpp WITH_SSL=system with the OpenSSL 3 development package installed" >&2; exit 1; }
-+endif
- 	@echo "Building Milvus ..."
--	@source $(PWD)/scripts/setenv.sh && \
-+	@source $(PWD)/scripts/setenv.sh --build && \
- 		mkdir -p $(INSTALL_PATH) && go env -w CGO_ENABLED="1" && \
- 		CGO_LDFLAGS="$(CGO_LDFLAGS)" CGO_CFLAGS="$(CGO_CFLAGS)" CGO_CXXFLAGS="$(CGO_CXXFLAGS)" GO111MODULE=on $(GO) build $(SERVER_COVERAGE_GO_FLAGS) -pgo=$(PGO_PATH)/default.pgo -ldflags="$(TSAN_GO_LDFLAGS) $(SONIC_PLUGIN_SYNC_LDFLAG) -r $${RPATH} -X '$(OBJPREFIX).BuildTags=$(BUILD_TAGS)' -X '$(OBJPREFIX).BuildTime=$(BUILD_TIME)' -X '$(OBJPREFIX).GitCommit=$(GIT_COMMIT)' -X '$(OBJPREFIX).GoVersion=$(GO_VERSION)' -X '$(OBJPREFIX).MilvusVersion=$(MILVUS_VERSION)'" \
- 		-tags "$(MILVUS_GO_BUILD_TAGS)" -o $(INSTALL_PATH)/milvus $(PWD)/cmd/main.go 1>/dev/null
-@@ -363,6 +384,11 @@ verifiers: build-cpp getdeps cppcheck rustcheck fmt static-check
- ifeq ($(OS),Linux)
- 	@echo "Compiling and linking the FIPS package tests"
- 	@cd pkg && CGO_ENABLED=1 GOFIPS140=$(GO_FIPS_SNAPSHOT) $(GO) test -tags=milvus_fips -c -o /dev/null ./util/fips
-+	@if pkg-config --exists 'libssl >= 3' 'libssl < 4'; then \
-+		bash "$(PWD)/scripts/test_system_openssl_build.sh" && \
-+		cd pkg && CGO_ENABLED=1 CGO_CPPFLAGS="-DMILVUS_SYSTEM_OPENSSL $(CGO_CPPFLAGS)" GOFIPS140=$(GO_FIPS_SNAPSHOT) \
-+			$(GO) test -tags=milvus_fips -count=1 ./util/fips; \
-+	else echo "Skipping system OpenSSL test: Linux OpenSSL 3 development package unavailable"; fi
- endif
- 
- # Build various components locally.
-@@ -707,7 +733,7 @@ rpm: install
- 	@cp -r lib ~/rpmbuild/BUILD/
- 	@cp -r configs ~/rpmbuild/BUILD/
- 	@cp -r build/rpm/services ~/rpmbuild/BUILD/
--	@QA_RPATHS="$$[ 0x001|0x0002|0x0020 ]" rpmbuild $(if $(wildcard $(LIBRARY_PATH)/libsvs_runtime.so),--with,--without) svs -ba ./build/rpm/milvus.spec
-+	@QA_RPATHS="$$[ 0x001|0x0002|0x0020 ]" rpmbuild $(if $(filter system,$(WITH_SSL)),--with system_openssl) $(if $(wildcard $(LIBRARY_PATH)/libsvs_runtime.so),--with,--without) svs -ba ./build/rpm/milvus.spec
- 
- generate-mockery-types: getdeps
- 	# MixCoord
+-All six `queryNode.segcore.load` parameters and `common.diskWriteNumThreads`
+-have `Export: false` and are absent from `milvus.yaml`. They remain available
+-for explicit internal configuration.
+ The previous `queryNode.segcore.storageV2` loading keys and `common` admission
+ keys are removed without aliases; existing overrides must use the keys above.
+ Async reads are enabled by default for supported loaders. Without explicit
+@@ -837,9 +865
 ```
 
-**File**: `build/deb/build_deb.sh` (modified, +1/-1)
+**File**: `internal/core/src/index/LegacyIndexLoadTest.cpp` (modified, +70/-3)
 ```diff
-@@ -1,6 +1,6 @@
- #!/bin/bash
+@@ -16,6 +16,9 @@
  
--if [[ -e /milvus/configs/ssl/fipsmodule-validated.cnf ]]; then
-+if [[ -e /milvus/configs/ssl/fipsmodule-validated.cnf || -e /milvus/lib/milvus-system-fips ]]; then
-     echo "FIPS requires the Milvus container layout and is unavailable for Debian packages" >&2
-     exit 1
- fi
+ #include "storage/AsyncLoadExecutor.h"
+ #include "index/test_utils/IndexCacheTestUtils.h"
++#include "index/test_utils/TestArtifactIO.h"
++#include "index/vector/VectorLoadExecution.h"
++#include "folly/system/ThreadName.h"
+ 
+ #include <gtest/gtest.h>
+ #include <array>
+@@ -647,9 +650,12 @@ TEST_F(LegacyIndexLoadTest, SyncMaterializationUsesDirectIO) {
+     storage::V1RemoteSource source(context_, paths, {});
+     source.SetLoadContext(proto::common::LoadPriority::LOW, {});
+     const auto old_mode = storage::FileWriter::GetMode();
+-    auto restore =
+-        folly::makeGuard([&] { storage::FileWriter::SetMode(old_mode); });
+-    storage::FileWriter::SetMode(storage::FileWriter::WriteMode::DIRECT);
++    auto restore = folly::makeGuard([&] {
++        storage::FileWriter::Configure(old_mode,
++                                       storage::FileWriter::GetBufferSize());
++    });
++    storage::FileWriter::Configure(storage::FileWriter::WriteMode::DIRECT,
++                                   storage::FileWriter::GetBufferSize());
+     auto read = [](const std::string& path) {
+         std::ifstream input(path, std::ios::binary);
+         return std::vector<uint8_t>(std::istreambuf_iterator<char>(input), {});
+@@ -1706,6 +1712,67 @@ TEST_F(LegacyIndexLoadTest, MidReadCancellationDrainsThenRetriesSameSlot) {
+     }
+ }
+ 
++TEST(VectorLoadExecutionTest, SkipOperationCancelledWhileQueued) {
++    struct CancelOnDispatch : folly::Executor {
++        folly::CancellationSource source;
++
++        void
++        add(folly::Func task) override {
++            source.requestCancellation();
++            task();
++        }
++    } executor;
++    bool called = false;
++    auto task = RunVectorEngineTask(&executor, [&] { called = true; });
++    EXPECT_THROW(folly::coro::blockingWait(folly::coro::co_withCancellation(
++                     executor.source.getToken(), std::move(task))),
++                 SegcoreError);
++    EXPECT_FALSE(called);
++}
++
++TEST(VectorLoadExecutionTest, SyncWarmupReusesCallerAndLazyPinUsesMiddle) {
++    TestArtifactData data;
++    for (bool warmup : {true, false}) {
++        auto cache = TestIndexCacheConfig();
++        if (!warmup) {
++            cache.meta.cache_warmup_policy =
++                CacheWarmupPolicy::CacheWarmupPolicy_Disable;
++        }
++        const auto caller = std::this_thread::get_id();
++        std::thread::id worker;
++        std::string name;
++        auto load = [&](storage::FileSource&,
++                        const storage::LoadOptions&,
++                        bool async,
++                        folly::Executor* executor)
++            -> folly::coro::Task<std::unique_ptr<KnowhereEngine>> {
++            EXPECT_TRUE(async);
++            auto deserialize = [&] {
++                worker = std::this_thread::get_id();
++                name = folly::getCurrentThreadName().value_or("");
++                throw std::runtime_error("deserialize failed");
++            };
++            co_await RunVectorEngineTask(executor, deserialize);
++            co_return nullptr;
++        };
++        auto attempt = [&] {
++            auto slot = CreateVectorSlot(
++                {std::make_shared<TestArtifactSource>(data), true},
++                {},
++                cache,
++                nullptr,
++                load);
++            slot->PinAllCells(nullptr).get();
++        };
++        EXPECT_THROW(attempt(), std::runtime_error);
++        if (warmup) {
++            EXPECT_EQ(worker, caller);
++        } else {
++            EXPECT_TRUE(name.starts_with("MIDD_SEGC_POOL")) << name;
++        }
++    }
++}
++
+ TEST_F(LegacyIndexLoadTest, VectorHeapAndMmapPreserveNullableAndAllNullRows) {
+     for (bool all_null : {false, true}) {
+         for (bool mmap : {false, true}) {
 ```
 
-**File**: `build/docker/builder/cpu/amazonlinux2023/Dockerfile` (modified, +1/-1)
+**File**: `internal/core/src/index/PackedIndexLoadTest.cpp` (modified, +12/-6)
 ```diff
-@@ -17,7 +17,7 @@ ARG TARGETARCH
+@@ -222,9 +222,12 @@ TEST(ScalarIndexV3LoadTest, TypedStorageCleanupPrecedesFailedPlanCleanup) {
  
- RUN dnf install -y wget g++ gcc gcc-gfortran gdb libatomic libstdc++-static ninja-build git make zip unzip tar which \
-     autoconf automake perl-FindBin texinfo \
--    pkg-config libuuid-devel libaio perl-IPC-Cmd perl-Digest-SHA libasan tzdata && \
-+    pkg-config openssl-devel libuuid-devel libaio perl-IPC-Cmd perl-Digest-SHA libasan tzdata && \
-     rm -rf /var/cache/yum/*
- 
- COPY --from=uv /uv /usr/local/bin/uv
+ TEST(ScalarIndexV3AsyncTest, HeapAndMmapPreserveValuesAndNulls) {
+     const auto previous_mode = storage::FileWriter::GetMode();
+-    auto restore_mode =
+-        folly::makeGuard([&] { storage::FileWriter::SetMode(previous_mode); });
+-    storage::FileWriter::SetMode(storage::FileWriter::WriteMode::DIRECT);
++    auto restore_mode = folly::makeGuard([&] {
++        storage::FileWriter::Configure(previous_mode,
++                                       storage::FileWriter::GetBufferSize());
++    });
++    storage::FileWriter::Configure(storage::FileWriter::WriteMode::DIRECT,
++                                   storage::FileWriter::GetBufferSize());
+     milvus::OpContext context;
+     context.runtime_load_priority = 1;
+     for (bool use_async : {false, true}) {
+@@ -748,9 +751,12 @@ TEST(ScalarIndexV3AsyncTest, CancelledPayloadDrainsAndPreparedLoaderRetries) {
+ TEST(ScalarIndexV3LoadTest,
+      BitmapCreateDefersTargetsAndCreatesIndependentReaders) {
+     const auto old_mode = storage::FileWriter::GetMode();
+-    auto restore_mode = folly::makeGuard(
+-        [old_mode] { storage::FileWriter::SetMode(old_mode); });
+-    storage::FileWriter::SetMode(storage::FileWriter::WriteMode::DIRECT);
++    auto restore_mode = folly::makeGuard([old_mode] {
++        storage::FileWriter::Configure(old_mode,
++                                       storage::FileWriter::GetBufferSize());
++    });
++    storage::FileWriter::Configure(storage::FileWriter::WriteMode::DIRECT,
++                                   storage::FileWriter::GetBufferSize());
+     const auto& backend =
+         ScalarReaderBackends().Get<std::string_view>("BitmapVarchar");
+     std::vector<std::string> values;
 ```
 
-**File**: `build/docker/builder/cpu/rockylinux9/Dockerfile` (modified, +1/-1)
+**File**: `internal/core/src/index/vector/README.md` (modified, +7/-0)
 ```diff
-@@ -22,7 +22,7 @@ RUN dnf install -y dnf-plugins-core epel-release && \
-     dnf install -y \
-         wget g++ gcc gcc-gfortran gdb libatomic libstdc++-static ninja-build git make zip unzip tar which \
-         autoconf automake perl-FindBin texinfo ccache \
--        pkg-config libuuid-devel libaio libaio-devel perl-IPC-Cmd perl-Digest-SHA \
-+        pkg-config openssl-devel libuuid-devel libaio libaio-devel perl-IPC-Cmd perl-Digest-SHA \
-         libasan tzdata libtool && \
-     rm -rf /var/cache/dnf/*
+@@ -41,6 +41,13 @@ operator schedules prefetch concurrently with filtering; merely creating a Reade
+ the engine. The temporary prefetch Reader releases its pin at destruction, after which residency
+ follows the cache policy.
  
++With async reads, `RunLegacyLoad` schedules the load on ASYNC_LOAD. The vector loaders
++send blocking file staging to LocalFileIOPool. Knowhere deserialization can synchronously
++read remote streams, so background warmup and on-demand loads run engine calls on MIDDLE.
++Foreground warmup uses the executor driven by the waiting caller, which can itself be
++a MIDDLE worker. Later reloads use MIDDLE. A native call occupies its worker until it
++returns, including time spent waiting for remote data.
++
+ A native lazy-loading backend manages its own data cache. Persisted loads with cache configuration
+ use a non-evictable engine slot for loading admission and resident resource accounting; the slot
+ does not evict the backend or its internal cache. Sparse vectors and VECTOR_ARRAY use the same
 ```
 
-**File**: `build/docker/milvus/amazonlinux2023/Dockerfile` (modified, +16/-8)
+**File**: `internal/core/src/index/vector/VectorDiskFamilyTest.cpp` (modified, +8/-3)
 ```diff
-@@ -25,8 +25,8 @@ ENV UV_PYTHON_INSTALL_DIR=/opt/uv/python
- ENV UV_PYTHON_BIN_DIR=/usr/local/bin
- ENV PYTHON=python3.12
+@@ -546,7 +546,8 @@ template <typename T>
+ void
+ RunOrdinaryDiskSearch(bool mmap,
+                       bool resident = false,
+-                      bool defer_load = false) {
++                      bool defer_load = false,
++                      bool use_async_load = false) {
+     auto files = storage::LocalDirectory::CreateOwned(
+         "/tmp", "vector_disk_family_XXXXXX", "vector disk family test");
+     const auto raw_path = files->Path() + "/raw";
+@@ -558,7 +559,8 @@ RunOrdinaryDiskSearch(bool mmap,
+               opened,
+               {.mmap = mmap,
+                .tensor = resident ? values.data() : nullptr,
+-               .defer_load = defer_load});
++               .defer_load = defer_load,
++               .use_async_load = use_async_load});
+     ASSERT_NE(opened.base, nullptr);
+     const auto* reader = dynamic_cast<const IVectorReader*>(opened.base.get());
+     ASSERT_NE(reader, nullptr);
+@@ -942,7 +944,10 @@ TEST(VectorDiskCacheTest, NativeLazyEngineUsesAdmissionAndResidentAccounting) {
+ }
  
--RUN yum install -y wget libgomp libaio libatomic tzdata && \
--    yum upgrade -y openssl openssl-libs curl tar zlib glibc && \
-+RUN yum install -y wget libgomp libaio libatomic tzdata openssl shadow-utils && \
-+    yum upgrade -y openssl-libs curl tar zlib glibc && \
-     rm -rf /var/cache/yum/*
+ TEST(VectorDiskFamilyTest, CachedFloatBuildLoadSearchAndRawCapability) {
+-    RunOrdinaryDiskSearch<float>(false, false, true);
++    for (bool async : {false, true}) {
++        SCOPED_TRACE(async);
++        RunOrdinaryDiskSearch<float>(false, false, true, async);
++    }
+ }
  
- RUN uv --no-cache python install 3.12.13 && \
-@@ -61,14 +61,22 @@ ENV MALLOC_CONF=background_thread:true
- ENV OPENBLAS_NUM_THREADS=1
- ENV OPENSSL_MODULES=/milvus/lib/ossl-modules
- 
--# FIPS builds ship a configuration generated by the matching OpenSSL tool.
--# Generate fipsmodule.cnf here for ordinary builds.
--# FIPS activation is handled programmatically at startup — no OPENSSL_CONF needed.
-+# Use the distribution's module directory with system OpenSSL. Only bundled
-+# builds ship providers, with a precomputed integrity file for FIPS builds.
- USER milvus:milvus
--RUN if [ -e /milvus/configs/ssl/fipsmodule-validated.cnf ]; then \
--        test -s /milvus/configs/ssl/fipsmodule-validated.cnf && test -s /milvus/lib/ossl-modules/fips.so; \
-+RUN if [ -e /milvus/lib/libcrypto.so.3 ]; then \
-+        test -e /milvus/lib/libssl.so.3 && test ! -e /milvus/lib/milvus-system-fips && \
-+        if [ -e /milvus/configs/ssl/fipsmodule-validated.cnf ]; then \
-+            test -s /milvus/configs/ssl/fipsmodule-validated.cnf && test -s /milvus/lib/ossl-modules/fips.so; \
-+        else \
-+            openssl fipsinstall -out /milvus/configs/ssl/fipsmodule.cnf -module /milvus/lib/ossl-modules/fips.so; \
-+        fi; \
-     else \
--        openssl fipsinstall -out /milvus/configs/ssl/fipsmodule.cnf -module /milvus/lib/ossl-modules/fips.so; \
-+        test ! -e /milvus/lib/libssl.so.3 && test ! -e /milvus/lib/ossl-modules && \
-+        deps=$(LC_ALL=C ldd /milvus/bin/milvus 2>&1) && \
-+        echo "$deps" | awk '/lib(ssl|crypto)\.so\.3 => \// {n++} /OPENSSL_.*not found/ {print; bad=1} END {exit n != 2 || bad}' && \
-+        { test ! -e /milvus/lib/milvus-system-fips || echo "$deps" | grep -F 'libs2n.so.1 => /milvus/lib/libs2n.so.1 '; } && \
-+        ln -s "$(openssl info -modulesdir)" /milvus/lib/ossl-modules; \
-     fi
- 
- # protobuf 5.x RepeatedField adds container annotations that trigger ASAN
+ TEST(VectorDiskFamilyTest, FloatBuildLoadSearchAndRawCapability) {
 ```
 
-**File**: `build/docker/milvus/gpu/ubuntu22.04/Dockerfile` (modified, +14/-6)
+**File**: `internal/core/src/index/vector/VectorDiskLoader.cpp` (modified, +30/-65)
 ```diff
-@@ -53,14 +53,22 @@ ENV MALLOC_CONF=background_thread:true
- ENV OPENBLAS_NUM_THREADS=1
- ENV OPENSSL_MODULES=/milvus/lib/ossl-modules
+@@ -17,9 +17,7 @@
+ #include "common/OpContext.h"
+ #include "storage/LocalFileIOPool.h"
+ #include "index/vector/VectorDiskLoader.h"
+-#include "index/LegacyIndexLoad.h"
+-#include "index/SingleCellIndexStorageTranslator.h"
+-#include "cachinglayer/Manager.h"
++#include "index/vector/VectorLoadExecution.h"
+ #include "knowhere/index/index_factory.h"
+ #include "index/vector/VectorLoadUtils.h"
  
--# FIPS builds ship a configuration generated by the matching OpenSSL tool.
--# Generate fipsmodule.cnf here for ordinary builds.
--# FIPS activation is handled programmatically at startup — no OPENSSL_CONF needed.
-+# Use the distribution's module directory with system OpenSSL. Only bundled
-+# builds ship providers, with a precomputed integrity file for FIPS builds.
- USER milvus:milvus
--RUN if [ -e /milvus/configs/ssl/fipsmodule-validated.cnf ]; then \
--        test -s /milvus/configs/ssl/fipsmodule-validated.cnf && test -s /milvus/lib/ossl-modules/fips.so; \
-+RUN if [ -e /milvus/lib/libcrypto.so.3 ]; then \
-+        test -e /milvus/lib/libssl.so.3 && test ! -e /milvus/lib/milvus-system-fips && \
-+        if [ -e /milvus/configs/ssl/fipsmodule-validated.cnf ]; then \
-+            test -s /milvus/configs/ssl/fipsmodule-validated.cnf && test -s /milvus/lib/ossl-modules/fips.so; \
-+        else \
-+            openssl fipsinstall -out /milvus/configs/ssl/fipsmodule.cnf -module /milvus/lib/ossl-modules/fips.so; \
-+        fi; \
-     else \
--        openssl fipsinstall -out /milvus/configs/ssl/fipsmodule.cnf -module /milvus/lib/ossl-modules/fips.so; \
-+        test ! -e /milvus/lib/libssl.so.3 && test ! -e /milvus/lib/ossl-modules && \
-+        deps=$(LC_ALL=C ldd /milvus/bin/milvus 2>&1) && \
-+        echo "$deps" | awk '/lib(ssl|crypto)\.so\.3 => \// {n++} /OPENSSL_.*not found/ {print; bad=1} END {exit n != 2 || bad}' && \
-+        { test ! -e /milvus/lib/milvus-system-fips || echo "$deps" | grep -F 'libs2n.so.1 => /milvus/lib/libs2n.so.1 '; } && \
-+        ln -s "$(openssl info -modulesdir)" /milvus/lib/ossl-modules; \
-     fi
+@@ -334,6 +332,7 @@ MakeEngine(const RuntimeParams& params,
+ // deserialize one reader.
+ folly::coro::Task<std::unique_ptr<KnowhereEngine>>
+ OpenEngine(bool use_async,
++           folly::Executor* executor,
+            storage::FileSource& source,
+            const RuntimeParams& params,
+            const DiskOpenOptions& open_options,
+@@ -347,7 +346,7 @@ OpenEngine(bool use_async,
+     std::optional<KnowhereEngine> owned_engine;
+     bool stream_backend = false;
+     {
+-        auto local_io = [&] {
++        auto engine_task = [&] {
+             local_handle = source.OpenDiskEngineFiles(
+                 storage::DiskEngineFileMode::LocalFiles, plan.engine_names);
+             selected_handle = local_handle;
+@@ -367,11 +366,7 @@ OpenEngine(bool use_async,
+                 selected_handle = stream_handle;
+             }
+         };
+-        if (use_async) {
+-            co_await storage::RunLocalFileIOAsync(local_io, priority);
+-        } else {
+-            local_io();
+-        }
++        co_await RunVectorEngineTask(executor, engine_task);
+     }
+     auto& engine = *owned_engine;
+     const auto prefix = selected_handle->LocalPrefix();
+@@ -383,26 +378,24 @@ OpenEngine(bool use_async,
+             use_async, source, plan, params, prefix, validity_bytes);
+     }
  
- # Run as milvus by default; downstream images may select another user at build time.
-```
-
-**File**: `build/docker/milvus/rockylinux9/Dockerfile` (modified, +14/-6)
-```diff
-@@ -63,14 +63,22 @@ ENV MALLOC_CONF=background_thread:true
- ENV OPENBLAS_NUM_THREADS=1
- ENV OPENSSL_MODULES=/milvus/lib/ossl-modules
- 
--# FIPS builds ship a configuration generated by the matching OpenSSL tool.
--# Generate fipsmodule.cnf here for ordinary builds.
--# FIPS activation is handled programmatically at startup — no OPENSSL_CONF needed.
-+# Use the distribution's module directory with system OpenSSL. Only bundled
-+# builds ship providers, with a precomputed integrity file for FIPS builds.
- USER milvus:milvus
--RUN if [ -e /milvus/configs/ssl/fipsmodule-validated.cnf ]; then \
--        test -s /milvus/configs/ssl/fipsmodule-validated.cnf && test -s /milvus/lib/ossl-modules/fips.so; \
-+RUN if [ -e /milvus/lib/libcrypto.so.3 ]; then \
-+        test -e /milvus/lib/libssl.so.3 && test ! -e /milvus/lib/milvus-system-fips && \
-+        if [ -e /milvus/configs/ssl/fipsmodule-validated.cnf ]; then \
-+            test -s /milvus/configs/ssl/fipsmodule-validated.cnf && test -s /milvus/lib/ossl-modules/fips.so; \
-+        else \
-+            openssl fipsinstall -out /milvus/configs/ssl/fipsmodule.cnf -module /milvus/lib/ossl-modules/fips.so; \
-+        fi; \
-     else \
--        openssl fipsinstall -out /milvus/configs/ssl/fipsmodule.cnf -module /milvus/lib/ossl-modules/fips.so; \
-+        test ! -e /milvus/lib/libssl.so.3 && test ! -e /milvus/lib/ossl-modules && \
-+        deps=$(LC_ALL=C ldd /milvus/bin/milvus 2>&1) && \
-+        echo "$deps" | awk '/lib(ssl|crypto)\.so\.3 => \// {n++} /OPENSSL_.*not found/ {print; bad=1} END {exit n != 2 || bad}' && \
-+        { test ! -e /milvus/lib/milvus-system-fips || echo "$deps" | grep -F 'libs2n.so.1 => /milvus/lib/libs2n.so.1 '; } && \
-+        ln -s "$(openssl info -modulesdir)" /milvus/lib/ossl-modules; \
-     fi
- 
- # protobuf 5.x RepeatedField adds container annotations that trigger ASAN
++    auto import_validity =
++        [&](const knowhere::LoadOptions& options) -> folly::coro::Task<void> {
++        if (options.validity.has_value()) {
++            auto engine_task = [&] {
++                const auto status = engine.native_index.ImportValidity(
++                    *options.validity, options.mmap);
++                if (status != knowhere::Status::success) {
++                    ThrowDeserializeError(status);
++                }
++            };
++            co_await RunVectorEngineTask(executor, engine_task);
++        }
++    };
+     if (plan.state == ArtifactState::EmptyEmbeddingList) {
+         auto empty = co_await DecodeEmptyEmbeddingList(use_async, source);
+         engine.SetDim(empty.dim);
+         engine.SetEmptyEmbListOffsets(std::move(empty.offsets));
+-        if (input.validity.has_value()) {
+-            {
+-                auto local_io = [&] {
+-                    const auto status = engine.native_index.ImportValidity(
+-                        *input.validity, input.mmap);
+-                    if (status != knowhere::Status::success) {
+-                        ThrowDeserializeError(status);
+-                    }
+-                };
+-                if (use_async && params.id_map_mmap.Any()) {
+-                    co_await storage::RunLocalFileIOAsync(local_io, priority);
+-                } else {
+-                    local_io();
+-                }
+-            }
+-        }
++        co_await import_validity(input);
+         ValidateLoadedDimension(params,
+                                 engine.Dim(),
+                                 DimensionSource::PersistedArtifact,
+@@ -414,22 +407,7 @@ OpenEngine(bool use_async,
+                       "dim");
+         }
+         engine.SetDim(*params.runtime_dim);
+-        if (input.validity.has_value()) {
+-            {
+-                auto local_io = [&] {
+-                    const auto status = engine.native_index.ImportValidity(
+-                        *input.validity, input.mmap);
+-                    if (status != knowhere::Status::success) {
+-                        ThrowDeserializeError(status);
+-                    }
+-                };
+-                if (use_async && params.id_map_mmap.Any()) {
+-                    co_await storage::RunLocalFileIOAsync(local_io, priority);
+-                } else {
+-                    local_io();
+-                }
+-            }
+-        }
++        co_await import_validity(input);
+         ValidateLoadedDimension(params,
+                                 engine.Dim(),
+                                 DimensionSource::RuntimeMetadata,
+@@ -486,18 +464,14 @@ OpenEngine(bool use_async,
+                 needs_external_validity =
+                     requirements.value().needs_external_validity;
+             };
+-            if (use_async) {
+-                co_await storage::RunLocalFileIOAsync(inspect, priority);
+-            } else {
+-                inspect();
+-            }
++            co_await RunVectorEngineTask(executor, inspect);
+             if (needs_external_validity) {
+                 input = co_await ReadValidity(
+                     use_async, source, plan, params, prefix, validity_bytes);
+             }
+         }
+         {
+-            auto local_io = [&] {
++            auto engine_task = [&] {
+                 const auto status = engi
 ```
 
 ---
 
-### Incident Patch 3: `28516b6a` (2026-12-18)
-**Commit Message**: fix: fail fast when Flush response misses the collection map entries (#56731)
-
-issue: #56730
+### Incident Patch 3: `6f8ad495` (2026-12-20)
+**Commit Message**: test: add growing segment reload regression tests for absent text match and geometry fields (#57045)
 
 ## Summary
 
-`Client.Flush` builds the `FlushTask` with plain Go map lookups over the
-response maps:
+Add deterministic segcore regression unit tests on `master` for growing
+segment reload after schema evolution (related to #56915).
 
-```go
-segmentIDs:   resp.GetCollSegIDs()[collectionName].GetData(),
-flusheSegIDs: resp.GetFlushCollSegIDs()[collectionName].GetData(),
-flushTs:      resp.GetCollFlushTs()[collectionName],
-```
+On `master`, PR #53585 restructured growing indexes
+(`FillAbsentFieldsThrough` ->
+`CompleteGrowingRawRange(require_index_flush=true)` ->
+`PublishGrowingIndexesThroughRawReady` -> `FeedGrowingIndexRange` ->
+`growing_indexes_.FlushAll()`) so all three storage reload paths
+(StorageV1/V2/V3) and online `Reopen` already backfill text match
+indexes and `GEOMETRY` R-Tree indexes properly. This PR adds regression
+unit test coverage in `internal/core/unittest/test_schema_reopen.cpp` to
+prevent regressions on `master`, complementing the bugfix backports to
+`3.0` and `2.6`.
 
-If a successful Flush response misses the requested collection in
-`CollSegIDs` / `FlushCollSegIDs` / `CollFlushTs`, the zero-value
-fallbacks silently produce empty segment IDs and `flushTs == 0`. `Await`
-then polls `GetFlushState` with nothing to watch; the server reports
-`flushed=true` immediately for empty segment IDs plus `flushTs 0`
-(`internal/datacoord/services.go` `GetFlushState`), so the caller
-receives a successful flush for data that was never flushed.
+### Tests Added (`internal/core/unittest/test_schema_reopen.cpp`)
+- `LoadGrowingBackfillsTextIndexWithDefaultValue`: verifies an absent
+nullable `VARCHAR` field with `default_value` and `enable_match=true`
+immediately matches all historical rows on growing reload and stays
+aligned for post-reload inserts.
+- `LoadGrowingBackfillsTextIndexNullableWithoutDefault`: verifies an
+absent 
 
-## Change
-
-Before constructing the `FlushTask`, verify each map contains an entry
-for the requested collection; otherwise return an error naming the
-missing entry (fail fast instead of a fabricated flush guarantee).
-
-## Test
-
-New suite case `TestFlush/response missing collection map entries`:
-- feeds a healthy `FlushResponse` with empty respon
-
-**File**: `client/internal/merr/merr.go` (modified, +12/-0)
+**File**: `internal/core/unittest/test_schema_reopen.cpp` (modified, +880/-0)
 ```diff
-@@ -312,6 +312,18 @@ func WrapErrServiceInternal(reason string, messages ...string) error {
- 	return cloneWithMessage(ErrServiceInternal, message)
- }
+@@ -10,16 +10,25 @@
+ // or implied. See the License for the specific language governing permissions and limitations under the License
  
-+// WrapErrServiceInternalMsg formats the reason with fmt.Sprintf, unlike
-+// WrapErrServiceInternal which appends the reason verbatim. With no args the
-+// format is used verbatim, so a '%' in dynamic content is not misinterpreted
-+// as a printf verb.
-+func WrapErrServiceInternalMsg(format string, args ...any) error {
-+	message := ErrServiceInternal.message + ": " + format
-+	if len(args) > 0 {
-+		message = fmt.Sprintf(message, args...)
-+	}
-+	return cloneWithMessage(ErrServiceInternal, message)
+ #include <gtest/gtest.h>
++#include <map>
+ #include <memory>
+ #include <numeric>
++#include <optional>
++#include <string>
+ #include <vector>
+ 
++#include "common/Geometry.h"
++#include "common/IndexMeta.h"
+ #include "common/Schema.h"
+ #include "common/Utils.h"
++#include "index/Meta.h"
+ #include "index/contracts/query/INullReader.h"
++#include "index/contracts/query/ISpatialReader.h"
+ #include "index/contracts/query/ITextMatchReader.h"
++#include "knowhere/comp/index_param.h"
+ #include "segcore/SegmentGrowingImpl.h"
+ #include "test_utils/DataGen.h"
++#include "test_utils/SegcoreConfigUtils.h"
+ #include "test_utils/storage_test_utils.h"
+ 
+ using namespace milvus;
+@@ -307,3 +316,874 @@ TEST_F(SchemaReopenTest, ReopenBuildsTextIndexesForMultipleNewFields) {
+     ASSERT_NE(default_null_reader, nullptr);
+     EXPECT_EQ(default_null_reader->IsNotNull().count(), static_cast<size_t>(N));
+ }
++
++namespace {
++
++constexpr int64_t kTextCommitAfterTestMs = 60 * 60 * 1000;
++
++SegmentGrowingPtr
++CreateGrowingSegmentWithTextCommitInterval(
++    SchemaPtr schema,
++    int64_t commit_interval_ms,
++    IndexMetaPtr index_meta = milvus::empty_index_meta,
++    int64_t segment_id = 1) {
++    ScopedSegcoreConfigRestore restore;
++    SegcoreConfig::default_config().set_growing_text_commit_interval_ms(
++        commit_interval_ms);
++    return CreateGrowingSegment(
++        std::move(schema), std::move(index_meta), segment_id);
 +}
 +
- func WrapErrServiceUnimplemented(reason string, messages ...string) error {
- 	return withDetails(ErrServiceUnimplemented, "reason", reason, messages...)
- }
-```
-
-**File**: `client/milvusclient/maintenance.go` (modified, +16/-0)
-```diff
-@@ -376,6 +376,22 @@ func (c *Client) Flush(ctx context.Context, option FlushOption, callOptions ...g
- 			return err
- 		}
- 
-+		// A successful Flush response must carry an entry per requested
-+		// collection. If the collection is missing, the zero-value fallbacks
-+		// (empty segment IDs, flushTs == 0) would make Await poll GetFlushState
-+		// with nothing to watch; the server then reports flushed immediately,
-+		// fabricating a flush guarantee for data that was never flushed. Fail
-+		// fast instead of silently degrading the wait.
-+		if _, ok := resp.GetCollSegIDs()[collectionName]; !ok {
-+			return merr.WrapErrServiceInternalMsg("flush response missing segment IDs entry for collection %s", collectionName)
-+		}
-+		if _, ok := resp.GetFlushCollSegIDs()[collectionName]; !ok {
-+			return merr.WrapErrServiceInternalMsg("flush response missing flushed segment IDs entry for collection %s", collectionName)
-+		}
-+		if _, ok := resp.GetCollFlushTs()[collectionName]; !ok {
-+			return merr.WrapErrServiceInternalMsg("flush response missing flush timestamp entry for collection %s", collectionName)
-+		}
++void
++AppendStringFieldData(InsertRecordProto* insert_record,
++                      FieldId field_id,
++                      const std::string& field_name,
++                      DataType data_type,
++                      const std::vector<std::string>& values,
++                      const std::vector<bool>& valid_data) {
++    auto* fd = insert_record->add_fields_data();
++    fd->set_field_id(field_id.get());
++    fd->set_field_name(field_name);
++    fd->set_type(static_cast<proto::schema::DataType>(data_type));
++    auto* scalars = fd->mutable_scalars();
++    auto* strings = scalars->mutable_string_data();
++    for (const auto& val : values) {
++        strings->add_data(val);
++    }
++    for (bool v : valid_data) {
++        scalars->add_valid_data(v);
++    }
++}
 +
- 		task = &FlushTask{
- 			client:             c,
- 			collectionName:     collectionName,
-```
-
-**File**: `client/milvusclient/maintenance_test.go` (modified, +42/-0)
-```diff
-@@ -265,6 +265,9 @@ func (s *MaintenanceSuite) TestFlush() {
- 				CollSegIDs: map[string]*schemapb.LongArray{
- 					collectionName: {Data: []int64{1, 2, 3}},
- 				},
-+				FlushCollSegIDs: map[string]*schemapb.LongArray{
-+					collectionName: {Data: []int64{1}},
-+				},
- 				CollFlushTs: map[string]uint64{collectionName: 321},
- 			}, nil
- 		}).Once()
-@@ -304,6 +307,45 @@ func (s *MaintenanceSuite) TestFlush() {
- 		}
- 	})
- 
-+	// A healthy Flush response that is missing the collection keys in
-+	// CollSegIDs/FlushCollSegIDs/CollFlushTs must not silently degrade to an
-+	// empty watch list (no segment IDs, flushTs == 0): that would make Await
-+	// poll GetFlushState with nothing to watch and the server would report
-+	// flushed immediately, fabricating a flush guarantee for data that was
-+	// never flushed. Flush must fail fast instead.
-+	s.Run("response missing collection map entries", func() {
-+		collectionName := fmt.Sprintf("coll_%s", s.randString(6))
++void
++AppendGeometryFieldData(InsertRecordProto* insert_record,
++                        FieldId field_id,
++                        const std::string& field_name,
++                        const std::vector<std::string>& wkb_values,
++                        const std::vector<bool>& valid_data) {
++    auto* fd = insert_record->add_fields_data();
++    fd->set_field_id(field_id.get());
++    fd->set_field_name(field_name);
++    fd->set_type(proto::schema::DataType::Geometry);
++    auto* scalars = fd->mutable_scalars();
++    auto* geoms = scalars->mutable_geometry_data();
++    for (const auto& wkb : wkb_values) {
++        geoms->add_data(wkb);
++    }
++    for (bool v : valid_data) {
++        scalars->add_valid_data(v);
++    }
++}
 +
-+		s.mock.EXPECT().Flush(mock.Anything, mock.Anything).RunAndReturn(func(ctx context.Context, fr *milvuspb.FlushRequest) (*milvuspb.FlushResponse, error) {
-+			return &milvuspb.FlushResponse{
-+				Status: merr.Success(),
-+				// healthy status, but maps do not contain the collection
-+				CollSegIDs:      map[string]*schemapb.LongArray{},
-+				FlushCollSegIDs: map[string]*schemapb.LongArray{},
-+				CollFlushTs:     map[string]uint64{},
-+			}, nil
-+		}).Once()
++}  // namespace
 +
-+		// GetFlushState must never be reached: register an expectation that
-+		// fails the test if Await polls it. The deferred Unset scopes the
-+		// expectation to this subtest — s.mock is shared across the suite, so
-+		// a lingering fail-if-invoked expectation would break later tests.
-+		// Save the call and defer Unset on the saved instance: a deferred
-+		// s.mock.EXPECT() chain would register a fresh bare expectation at
-+		// defer-statement evaluation time, relying on Unset's remove-all
-+		// matching semantics to clean it up.
-+		getFlushStateCall := s.mock.EXPECT().GetFlushState(mock.Anything, mock.Anything).
-+			RunAndReturn(func(ctx context.Context, gfsr *milvuspb.GetFlushStateRequest) (*milvuspb.GetFlushStateResponse, error) {
-+				s.FailNow("GetFlushState should not be called when Flush response misses the collection map entries")
-+				return nil, nil
-+			}).Maybe()
-+		defer getFlushStateCall.Unset()
++// #56915: Growing segment reload from binlogs written before AddField adds a
++// nullable enable_match VARCHAR with default_value must backfill the growing
++// text index for historical rows (and publish them immediately via FlushAll)
++// and preserve doc-offset alignment for subsequent inserts.
++TEST_F(SchemaReopenTest, LoadGrowingBackfillsTextIndexWithDefaultValue) {
++    auto schema_v2 = std::make_shared<Schema>();
++    schema_v2->AddDebugField(
++        "vec", DataType::VECTOR_FLOAT, 128, knowhere::metric::L2);
++    auto pk_fid = schema_v2->AddDebugField("pk", DataType::INT64);
++    std::map<std::string, std::string> analyzer_params;
++    DefaultValueType default_value;
++    default_value.set_string_data("sample default text");
++    auto text_fid =
++        schema_v2->AddDebugVarcharField(FieldName("text_content"),
++                                        DataType::VARCHAR,
++                                        /*max_length=*/65535,
++                                        /*nullable=*/true,
++                                        /*enable_match=*/true,
++                                        /*enable_analyzer=*/true,
++                                        analyzer_params,
++                                        std::make_optional(default_value));
++    schema_v2->set_primary_field_id(pk_fid);
++    schema_v2->set_schema_version(2);
 +
-+		_, err := s.client.Flush(ctx, NewFlushOption(collectionName))
-+		s.Error(err)
-+		s.ErrorContains(err, collectionName)
-+	})
++    auto segment =
++        CreateGrowingSegmentWithTextCommitInterval(schema_v2, /*interval=*/0);
++    auto* seg_impl = dynamic_cast<SegmentGrowingImpl*>(segment.get());
++    ASSERT_NE(seg_impl, nullptr);
 +
- 	s.Run("failure", func() {
- 		collectionName := fmt.Sprintf("coll_%s", s.randString(6))
- 
++    constexpr int64_t N = 20;
++    auto dataset = DataGen(schema_v1_, N, /*seed=*/21);
++    LoadGeneratedDataIntoSegment(dataset, seg_impl);
++    ASSERT_EQ(segment->get_row_count(), N);
++
++    milvus::OpContext op_ctx;
++    auto pw = seg_impl->PinGrowingIndex(&op_ctx, text_fid);
++    ASSERT_TRUE(static_cast<bool>(pw));
++    EXP
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #57126** (2026-12-19): fix: isolate vector deserialization from local file I/O and size workers by CPU (@sparknack)
 - **PR #57120** (closed): fix: list clients again when they resume after the info TTL (@AyusK4)
 - **PR #57111** (closed): fix: read zilliz model client config case-insensitively and make its timeouts configurable (@xiaofan-luan)
 - **PR #57107** (2026-12-18): fix: zilliz model client connect timeout, TLS config keys and configurable timeouts (@xiaofan-luan)
 - **PR #57104** (2026-12-18): enhance: [cp3.0] replace shared CGO Future cancellation monitoring with context callbacks (@sijie-ni-0214)
 - **PR #57101** (2026-12-18): enhance: use merr.Combine in import v3 failedHandler and gate CMEK import test stages (@xaxys)
-- **PR #57097** (2026-12-18): enhance: [3.0] parallelize import v3 checker and add event-driven dispatch (@xaxys)
 
 ---
 
@@ -2308,66 +2769,62 @@ New suite case `TestFlush/response missing collection map entries`:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. zilliz model client connect timeout, TLS config keys and configurable timeouts
+## X. propagate op_ctx cancellation in growing segment load
 
 **RULE**:
-When implementing operations in `internal/util/function/models/zilliz/zilliz_client.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/core/src/segcore/MemoryPlannerFooterReuseTest.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d0bff87a`: zilliz model client connect timeout, TLS config keys and configurable timeouts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `abd4c4d2`: propagate op_ctx cancellation in growing segment load. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/util/function/models/zilliz/zilliz_client.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/core/src/segcore/MemoryPlannerFooterReuseTest.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"strings"
-	"golang.org/x/time/rate"
-const (
-	// defaultConnectTimeout bounds one connection attempt: DNS, TCP, TLS and the
-	// HTTP/2 preface exchange. The model service sits across the network behind
-	// TLS, so this is far above the 200ms the internal gRPC clients use, and
-	// matches the Go SDK.
-	defaultConnectTimeout = 3 * time.Second
-	// defaultKeepAliveTime is the idle interval between keepalive pings. It stays
-	// well below cloud load balancer idle timeouts, which are minutes long.
-	defaultKeepAliveTime = 30 * time.Second
-	// defaultKeepAliveTimeout is how long to wait for a ping ack before the
-	// connection is considered dead. It matches the Go SDK and the Milvus servers.
-	defaultKeepAliveTimeout = 10 * time.Second
-)
+#include <functional>
+#include <unordered_set>
+#include <folly/CancellationToken.h>
+#include "common/OpContext.h"
+    std::function<void()> on_data_read;
+            if (counts_->on_data_read) {
+                counts_->on_data_read();
+            }
+        : CountedFileSystem(std::move(data),
+                            std::vector<std::string>{std::move(key)}) {
+    }
+    CountedFileSystem(std::shared_ptr<arrow::Buffer> data,
+                      std::vector<std::string> keys)
+          keys_(keys.begin(), keys.end()) {
+        if (counts->fail_opens || keys_.find(path) == keys_.end()) {
+    std::unordered_set<std::string> keys_;
+TEST_F(MemoryPlannerFooterReuseTest, LoadWithStrategyPreCancelled) {
+    folly::CancellationSource cancel_source;
+    cancel_source.requestCancellation();
+    milvus::OpContext op_ctx(cancel_source.getToken());
 
-	// ConnectTimeout bounds each connection attempt of the shared connection. It
-	// does not bound requests: each request keeps its own deadline.
-	ConnectTimeout   time.Duration
-	KeepAliveTime    time.Duration
-	KeepAliveTimeout time.Duration
-		ConnectTimeout:     defaultConnectTimeout,
-		KeepAliveTime:      defaultKeepAliveTime,
-		KeepAliveTimeout:   defaultKeepAliveTimeout,
-// loadConfig builds the client config from the function.models.zilliz.* group.
-// T
+    const int opens_before = fs_->counts->opens.load();
+    const int data_reads_before = fs_->counts->data_reads.load();
+    auto channel = std::make_shared<ArrowReaderChannel>(2);
+
+    try {
+        LoadWithStrategy({kKey},
+                         channel,
+                         1024,
+                         std::make_unique<ParallelDegree
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	Timeout            time.Duration
-	KeepAliveTime      time.Duration
-		Timeout:            10 * time.Second,
-		KeepAliveTime:      30 * time.Second,
-func loadConfig(config map[string]string) (*clientConfig, error) {
-	enableTLSStr := config["enableTLS"]
-		caPemPath := config["certFile"]
-		serverNameOverride := config["serverNameOverride"]
-		return defaultClientConfig(endpoint, enableTLS, caPemPath, serverNameOverride), nil
-	return defaultClientConfig(endpoint, enableTLS, "", ""), nil
-		if clientConf.endpoint != m.config.endpoint {
+          key_(std::move(key)) {
+        if (counts->fail_opens || path != key_) {
+    std::string key_;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d0bff87a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `abd4c4d2` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

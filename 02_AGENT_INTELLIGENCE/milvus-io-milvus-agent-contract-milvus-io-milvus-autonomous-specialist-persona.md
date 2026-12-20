@@ -1,21 +1,21 @@
-# Agent Contract: Agent Contract: milvus/io/milvus Autonomous Specialist Persona
+# Agent Contract: Agent Contract: milvus-io/milvus Autonomous Specialist Persona
 
 <!-- PROVENANCE_START
 {
-  "source_repository": "milvus/io/milvus",
-  "source_url": "https://github.com/milvus/io/milvus",
-  "source_version": "historical-head",
-  "license": "OPEN_HARVEST",
-  "timestamp": "2026-11-13T00:00:00.000Z",
-  "ai_provider": "universal-multi-artifact-distributor",
+  "source_repository": "milvus-io/milvus",
+  "source_url": "https://github.com/milvus-io/milvus",
+  "source_version": "6f8ad495",
+  "license": "Apache-2.0",
+  "timestamp": "2026-12-20T18:24:40.776Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
-  "learning_id": "unknown",
+  "learning_id": "learn-github-milvus-io-milvus",
   "canonical_classification": "agent_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [milvus/io/milvus](https://github.com/milvus/io/milvus) (Revision: `historical`).  
-> **License**: OPEN_HARVEST | **Timestamp**: `2026-11-13T00:00:00.000Z`  
-> **Learning ID**: `unknown`
+> **Provenance**: Harvested from [milvus-io/milvus](https://github.com/milvus-io/milvus) (Revision: `6f8ad495`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-20T18:24:40.776Z`  
+> **Learning ID**: `learn-github-milvus-io-milvus`
 
 
 ## 1. Agent Role & Persona Contract
@@ -24,26 +24,12 @@ PROVENANCE_END -->
 - **Trust Boundary**: Reads and modifies only authorized workspace resources.
 
 ## 2. Operational Capabilities
-> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/milvus-io-milvus-learnings.md`  
-> **Source**: github ([https://github.com/milvus-io/milvus](https://github.com/milvus-io/milvus))  
-> **Source Version**: `0ff3d233`  
-> **License**: Apache-2.0  
-> **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-12T12:32:49.353Z  
-> **Learning ID**: `learn-github-milvus-io-milvus`  
-> **Pipeline Version**: `2.0.0`  
-> **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
-> **Data Governance**: CLASSIFICATION: PUBLIC. Sanitized against PII/secrets.  
-> **Policy Invariant**: Strictly for engineering retrieval and architecture documentation. Distillation prohibited.  
-
----
-
 # Forensic Learning Record (Deep Inspection): milvus-io/milvus
 
 > **Canonical Artifact**: `07_PROJECT_LEARNING/milvus-io-milvus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/milvus-io/milvus](https://github.com/milvus-io/milvus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-12T12:32:49.342Z  
+> **Harvest Timestamp**: 2026-12-20T18:24:38.604Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -53,7 +39,7 @@ PROVENANCE_END -->
 - **Description**: Milvus is a high-performance, cloud-native vector database built for scalable vector ANN search
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 46649 stars
+- **Stars / Engagement**: 46916 stars
 
 ---
 
@@ -761,6 +747,91 @@ func CleanSession(metaPath string, etcdEndpoints []string, sessionSuffix []strin
 
 ```
 
+### Core Architecture Module: `cmd/tools/index-advisor/engine.go`
+```
+// Licensed to the LF AI & Data foundation under one
+// or more contributor license agreements. See the NOTICE file
+// distributed with this work for additional information
+// regarding copyright ownership. The ASF licenses this file
+// to you under the Apache License, Version 2.0 (the
+// "License"); you may not use this file except in compliance
+// with the License. You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package main
+
+// rule is one step of the recommendation chain. Each rule handles one concern
+// (the primary key, the AUTOINDEX baseline, BITMAP, ...): it reads the field
+// context, may add candidates or notes to the advice, and returns stop to end
+// the chain for the column.
+type rule interface {
+	apply(fc *fieldContext, adv *advice) verdict
+}
+
+// verdict tells the engine whether to pass the column to the next rule.
+type verdict int
+
+const (
+	proceed verdict = iota
+	stop
+)
+
+// ruleEngine runs its rules on each column in order, highest priority first,
+// until one returns stop, then decides the column's action.
+type ruleEngine struct {
+	rules []rule
+}
+
+// defaultRuleEngine returns the rules this tool applies, in priority order:
+// the rules that exclude a column or note a retired index, then the AUTOINDEX
+// baseline, then the evidence-gated alternatives, then the check against
+// existing indexes and the JSON shredding note.
+func defaultRuleEngine() *ruleEngine {
+	return &ruleEngine{rules: []rule{
+		primaryKeyRule{},
+		jsonFlatIndexRule{},
+		unfilteredColumnRule{},
+		jsonCastTypeRule{},
+		indexableOperatorRule{},
+		baselineAutoIndexRule{},
+		bitmapRule{},
+		ngramRule{},
+		jsonArrayRule{},
+		existingIndexRule{},
+		jsonShreddingRule{},
+	}}
+}
+
+// evaluate runs the chain on fc. A column with an existing index is always
+// reviewed, whatever the chain found, because its presence says nothing about
+// whether requests use it.
+func (e *ruleEngine) evaluate(fc *fieldContext) advice {
+	var adv advice
+	for _, r := range e.rules {
+		if r.apply(fc, &adv) == stop {
+			break
+		}
+	}
+	switch {
+	case len(fc.existing) > 0:
+		adv.action = actionReviewExisting
+	case len(adv.candidates) == 0:
+		adv.action = actionNoAction
+	default:
+		adv.action = actionValidate
+	}
+	return adv
+}
+
+```
+
 ### Core Architecture Module: `cmd/tools/migration/legacy/util.go`
 ```
 package legacy
@@ -850,10 +921,15 @@ import (
 	"hash"
 	"hash/fnv"
 	"math"
+	"strings"
 	"unsafe"
 
+	"google.golang.org/protobuf/proto"
+
 	"github.com/milvus-io/milvus-proto/go-api/v3/schemapb"
+	"github.com/milvus-io/milvus/pkg/v3/proto/planpb"
 	"github.com/milvus-io/milvus/pkg/v3/util/merr"
+	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
 	"github.com/milvus-io/milvus/pkg/v3/util/typeutil"
 )
 
@@ -1190,182 +1266,231 @@ func (stringField *StringFieldAccessor) Hash(idx int) uint64 {
 
 func (stringField *StringFieldAccessor) SetVals(fieldData *schemapb.FieldData) {
 	stringField.vals = fieldData.GetScalars().GetStringData().GetData()
-	stringField.validData = typeutil.GetFieldDataValidData(fieldData)
-}
-
-func (stringField *StringFieldAccessor) RowCount() int {
-	return len(stringField.vals)
-}
-
-func (stringField *StringFieldAccessor) ValAt
+	stringField.validData = typeutil.GetFieldDataValidD
 ```
 
-### Core Architecture Module: `internal/cdc/util/util.go`
+### Core Architecture Module: `internal/agg/core.go`
 ```
-package util
+package agg
 
 import (
-	"github.com/milvus-io/milvus/pkg/v3/proto/streamingpb"
-	"github.com/milvus-io/milvus/pkg/v3/streaming/util/message"
-	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
-	"github.com/milvus-io/milvus/pkg/v3/util/replicateutil"
+	"github.com/milvus-io/milvus-proto/go-api/v3/schemapb"
+	"github.com/milvus-io/milvus/pkg/v3/util/merr"
+	"github.com/milvus-io/milvus/pkg/v3/util/typeutil"
 )
 
-// IsStaleTopologyChange reports whether an AlterReplicateConfig message predates
-// the replication task it is being evaluated against.
-//
-// A replicator does not necessarily start reading at the live position: it
-// resumes from the checkpoint reported by the target cluster, which after a
-// `restore secondary` is the position the backup was taken at. Replaying from
-// there walks over every topology change made since — including ones that
-// removed this very edge before it was re-created — and those describe a past
-// state, not an instruction for the task replaying them.
-//
-// The initialized checkpoint carries the time tick of the AlterReplicateConfig
-// that created the task, so anything at or before it predates the task itself.
-// A zero value means the field is absent (task written by an older version), in
-// which case no ordering is enforced and the previous behavior is kept.
-func IsStaleTopologyChange(msg message.ImmutableMessage, replicateInfo *streamingpb.ReplicatePChannelMeta) bool {
-	initTimeTick := replicateInfo.GetInitializedCheckpoint().GetTimeTick()
-	return initTimeTick != 0 && msg.TimeTick() <= initTimeTick
+// Core is immutable. All mutable state belongs to an individual reduction
+// buffer or Search level invocation.
+type Core struct {
+	plans       []aggregateStatePlan
+	width       int
+	merges      []compiledMerge
+	outputs     []aggregateOutputBinding
+	inputs      []int64
+	needsValues []bool
+	dependent   bool
 }
 
-// IsReplicationRemovedByAlterReplicateConfigMessage reports whether the given
-// AlterReplicateConfig message removes the replication task described by
-// replicateInfo, i.e. whether its topology still carries the task's
-// `current -> target` edge. A message that predates the task is not an
-// instruction for it and never removes it.
-func IsReplicationRemovedByAlterReplicateConfigMessage(msg message.ImmutableMessage, replicateInfo *streamingpb.ReplicatePChannelMeta) (replicationRemoved bool) {
-	prcMsg := message.MustAsImmutableAlterReplicateConfigMessageV2(msg)
-	header := prcMsg.Header()
+type executor struct {
+	core   *Core
+	states []columnState
+	seen   []int
+	epoch  int
+}
 
-	// Check ignore field - if true, this message should be ignored
-	// This is used for incomplete switchover messages that should be ignored after force promote
-	if header.Ignore {
-		return false
-	}
+// A state owns all groups of one physical operator. Its internal encoding
+// need not match its partial column.
+type columnState interface {
+	// Grow to n groups. A capacity hint never changes the number of live groups.
+	grow(n, capacity int)
+	update(BatchView) error
+	partial() (*schemapb.FieldData, error)
+}
 
-	if IsStaleTopologyChange(msg, replicateInfo) {
-		return false
-	}
-
-	replicateConfig := header.ReplicateConfiguration
-	currentClusterID := paramtable.Get().CommonCfg.ClusterPrefix.GetValue()
-	currentCluster := replicateutil.MustNewConfigHelper(currentClusterID, replicateConfig).GetCurrentCluster()
-	_, err := currentCluster.GetTargetChannel(replicateInfo.GetSourceChannelName(),
-		replicateInfo.GetTargetCluster().GetClusterId())
+func NewCore(operators []LogicalAggregate) (*Core, error) {
+	p, err := CompileAggregationPlan(operators)
 	if err != nil {
-		// Cannot find the target channel, it means that the `current->target` topology edge is removed,
-		// it means that the replication is removed.
-		return true
+		return nil, err
 	}
-	return false
+	c := p.executor
+	// Only Search consumes raw columns. Combine validity-only and value
+	// requirements for all operators reading the same input field.
+	positions := make(map[int64]uint32, len(p.Physical))
+	refs := make([]uint32, len(p.Physical))
+	for i, spec := range p.Physical {
+		index, ok := positions[spec.FieldId]
+		if !ok {
+			index = uint32(len(c.inputs))
+			positions[spec.FieldId] = index
+			c.inputs = append(c.inputs, spec.FieldId)
+			c.needsValues = append(c.needsValues, false)
+		}
+		refs[i] = index
+		c.plans[i].input = refs[i : i+1 : i+1]
+		if !c.plans[i].operator.validityOnly {
+			c.needsValues[index] = true
+		}
+	}
+	return c, nil
 }
 
-```
-
-### Core Architecture Module: `internal/core/benchmark/BitmapRangeBenchmark.cpp`
-```
-// Licensed to the LF AI & Data foundation under one
-// or more contributor license agreements. See the NOTICE file
-// distributed with this work for additional information
-// regarding copyright ownership. The ASF licenses this file
-// to you under the Apache License, Version 2.0 (the
-// "License"); you may not use this file except in compliance
-// with the License. You may obtain a copy of the License at
-//
-//     http://www.apache.org/licenses/LICENSE-2.0
-//
-// Unless required by applicable law or agreed to in writing, software
-// distributed under the License is distributed on an "AS IS" BASIS,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-// See the License for the specific language governing permissions and
-// limitations under the License.
-
-// Times BitmapIndexReader::Range over heap Roaring postings. Built with the
-// unit tests; run before and after a change to compare.
-#include <algorithm>
-#include <cstddef>
-#include <cstdint>
-#include <memory>
-#include <random>
-#include <utility>
-#include <vector>
-
-#include <benchmark/benchmark.h>
-#include <roaring/roaring.hh>
-
-#include "common/Types.h"
-#include "index/contracts/query/IScalarPredicateReader.h"
-#include "index/scalar/bitmap/BitmapIndexReader.h"
-
-namespace milvus::index {
-namespace {
-
-constexpr size_t kRows = 1'000'000;
-constexpr size_t kNullEvery = 10;
-
-struct Fixture {
-    std::unique_ptr<BitmapIndexReader<int64_t>> reader;
-    // Values of the valid rows, sorted, for selectivity thresholds.
-    std::vector<int64_t> sorted;
-};
-
-// distribution 0: uniform keys. 1: rows concentrated on the high keys, so
-// `<` ranges start in sparse postings and reach the heavy ones only when broad.
-Fixture
-MakeFixture(int64_t keys, int64_t distribution) {
-    std::mt19937_64 rng(42);
-    std::uniform_real_distribution<double> unit(0.0, 1.0);
-    BitmapRoaringPostingMap<int64_t> postings;
-    TargetBitmap valid(kRows, true);
-    Fixture fixture;
-    fixture.sorted.reserve(kRows);
-    for (size_t row = 0; row < kRows; ++row) {
-        if (row % kNullEvery == 0) {
-            valid.reset(row);
-            continue;
-        }
-        const double u = unit(rng);
-        const auto bucket =
-            std::min(static_cast<int64_t>((distribution == 0 ? u : u * u) *
-                                          static_cast<double>(keys)),
-                     keys - 1);
-        const auto key = distribution == 0 ? bucket : keys - 1 - bucket;
-        postings[key].add(static_cast<uint32_t>(row));
-        fixture.sorted.push_back(key);
-    }
-    std::sort(fixture.sorted.begin(), fixture.sorted.end());
-    fixture.reader = CreateBitmapIndexReader<int64_t>(
-        std::move(postings),
-        BitmapStorageOptions{.valid_bitset = std::move(valid),
-                             .total_num_rows = kRows});
-    return fixture;
+func (c *Core) executor(types []schemapb.DataType, raw bool) (*executor, error) {
+	if len(types) != c.width {
+		return nil, merr.WrapErrServiceInternalMsg("aggregate state width mismatch")
+	}
+	e := &executor{core: c, states: make([]columnState, c.width)}
+	for i, p := range c.plans {
+		s, err := p.operator.newState(types[i], raw)
+		if err != nil {
+			return nil, err
+		}
+		e.states[i] = s
+	}
+	return e, nil
 }
 
-// Arguments: distinct keys, distribution, percent of valid rows matched.
-void
-RangeLessThan(benchmark::State& state) {
-    const auto fixture = MakeFixture(state.range(0), state.range(1));
-    const auto percent = static_cast<size_t>(state.range(2));
-    const auto threshold =
-        fixture.sorted[fixture.sorted.size() * percent / 100];
-    state.counters["matched"] = static_cast<double>(
-        fixture.reader->Range(threshold, CompareOp::LessThan).count());
-    for (auto _ : state) {
-        auto result = fixture.reader->Range(threshold, CompareOp::LessThan);
-        benchmark::DoNotOptimize(result);
-    }
+func (e *executor) grow(n, capacity int) {
+	for _, s := range e.states {
+		s.grow(n, capacity)
+	}
 }
 
-}  // namespace
-}  // namespace milvus::index
+// Aggregate evaluates one selection of raw rows. Repeated group IDs are
+// expected on this path. The caller owns grouping and output ordering.
+func (c *Core) Aggregate(input BatchView, rows, groups []int, n int) ([]*schemapb.FieldData, error) {
+	if len(c.plans) == 0 {
+		return nil, nil
+	}
+	if (input.owner != nil && input.owner != c) || n < 0 || len(rows) != len(groups) || len(input.columns) != len(c.inputs) {
+		return nil, merr.WrapErrServiceInternalMsg("invalid aggregate input")
+	}
+	maxRow := -1
+	for i, g := range groups {
+		if uint(g) >= uint(n) || rows[i] < 0 {
+			return nil, merr.WrapErrServiceInternalMsg("invalid aggregate selection")
+		}
+		maxRow = max(maxRow, rows[i])
+	}
+	for _, col := range input.columns {
+		if valid := typeutil.GetFieldDataValidData(col); len(valid) > 0 && maxRow >= len(valid) {
+			return nil, merr.WrapErrDataIntegrityMsg("aggregate row exceeds validity mask")
+		}
+	}
+	types := make([]schemapb.DataType, c.width)
+	for i, p := range c.plans {
+		t, err := p.operator.resultType(input.columns[p.input[0]].GetType())
+		if err != nil {
+			return nil, err
+		}
+		types[i] = t
+	}
+	e, err := c.executor(types, true)
+	if err != nil {
+		return nil, err
+	}
+	e.grow(n, n)
+	input.rows, input.groups = rows, groups
+	if err = e.update(input); err != nil {
+		return nil, err
+	}
+	cols, err := e.writePartial(nil)
+	if err != nil {
+		return nil, err
+	}
+	return c.finalize(cols)
+}
 
-BENCHMARK(milvus::index::RangeLessThan)
-    ->ArgsProduct({{1000, 10000, 100000}, {0, 1}, {1, 10, 50, 90, 99}})
-    ->Unit(benchmark::kMicrosecond);
+func (e *executor) update(input BatchView) error {
+	for i, p := range e.core.plans {
+		if err := e.states[i].update(input.project(p.input)); err != nil {
+			return merr.Wrapf(err, "update aggregate %d", i)
+		}
+	}
+	return nil
+}
 
-BENCHMARK_MAIN();
+func (e *executor) merge(input BatchView, n, capacity int) error {
+	if len(input.columns) != e.core.width || input.refs != nil || len(input.rows) != len(input.groups) {
+		return merr.WrapErrServiceInternalMsg("invalid aggregate merge input")
+	}
+	e.grow(n, capacity)
+	if !e.core.dependent {
+		return e.apply(input)
+	}
+	// A later contribution to a group must see all earlier writes, including
+	// those scheduled after a joint reader. Split only at repeated IDs.
+	e.seen = growSlice(e.seen, n, capacity)
+	e.epoch++
+	start := 0
+	for i, g := range input.groups {
+		if e.seen[g] == e.epoch {
+			part := input
+			part.rows, part.groups = input.rows[start:i], input.groups[start:i]
+			if err := e.apply(part); err != nil {
+				return err
+			}
+			start = i
+			e.epoch++
+		}
+		e.seen[g] = e.epoch
+	}
+	input.rows, input.groups = input.rows[start:], input.groups[start:]
+	return e.apply(input)
+}
+
+func (e *executor) apply(input BatchView) error {
+	for i := range e.core.merges {
+		rule := &e.core.merges[i]
+		if err := rule.apply(stateWriter{e.states, rule}, input.project(rule.read)); err != nil {
+			return merr.Wrapf(err, "merge aggregate rule %d", i)
+		}
+	}
+	return nil
+}
+
+func (e *executor) writePartial(retain map[int]retainedColumn) ([]*schemapb.FieldData, error) {
+	cols := make([]*schemapb.FieldData, 0, len(e.states))
+	for i, s := range e.states {
+		if f := e.core.plans[i].operator.retain; retain != nil && f != nil {
+			retain[i] = f(s)
+			continue
+		}
+		col, err := s.partial()
+		if err != nil {
+			return nil, merr.Wrapf(err, "encode aggregate %d", i)
+		}
+		cols = append(cols, col)
+	}
+	return cols, nil
+}
+
+func (c *Core) finalize(cols []*schemapb.FieldData) ([]*schemapb.FieldData, error) {
+	if len(cols) != c.width {
+		return nil, merr.WrapErrServiceInternalMsg("invalid aggregate finalization width")
+	}
+	v := BatchView{columns: cols}
+	out := make([]*schemapb.FieldData, len(c.outputs))
+	for i, b := range c.outputs {
+		col, err := b.operator.Finalize(v.project(b.columns))
+		if err != nil {
+			return nil, merr.Wrapf(err, "finalize aggregate %d", i)
+		}
+		out[i] = col
+	}
+	return out, nil
+}
+
+func growSlice[T any](s []T, n, capacity int) []T {
+	if n <= len(s) {
+		return s
+	}
+	if n > cap(s) && capacity > n {
+		out := make([]T, n, capacity)
+		copy(out, s)
+		return out
+	}
+	return append(s, make([]T, n-len(s))...)
+}
 
 ```
 
@@ -1375,11 +1500,11 @@ BENCHMARK_MAIN();
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #55464** (2026-11-12): **test: [cp 3.0] harden REST import correctness and completion polling**
-  *Symptoms*: ## Summary  Backport REST import testcase repairs to 3.0 for the release nightly. Use AutoID so repeated input files produce distinct rows, poll all distinct job IDs under one deadline, and verify exact query-visible row counts and source-value multiplicity.  Keep the 1,000-job / 20,000-row correctness case at L2 and the 4.8-million-row load scenario at L3. Add pytest timeouts and the REST query helpers needed by the repaired case. Missing rows remain hard failures.  Fix the ordinary import case's deadline handling without increasing its 360-second budget. A job finished at 356.5 seconds, but the old loop returned a stale pre-sleep state and failed. Observe the final state at a monotonic deadline and report terminal failures directly.  Align NumPy Struct Array import coverage with master: job admission succeeds, then asynchronous schema validation reports Failed. Verify the specific rejection reason and unchanged existing rows. Backup/snapshot rejection assertions remain unchanged.  Related to #55454; this changes regression coverage, not server behavior.  ## Validation  - Ruff 0.15.11 lint and formatting passed for all modified Python files; dependency and diff checks passed. - Three deterministic polling regressions passed; NumPy/backup/snapshot collection selects three cases. - Full regular-suite collection selected 960 instances using PyMilvus 3.0.4rc1. - The 1,000-job case passed in the unified six-worker full-suite run on server commit `10de5d3069`, including exactly 20
+- **Issue #57170** (2026-12-20): **[Bug]: CDC initialization retries without backoff after target failures**
+  *Symptoms*: ### Current Behavior  When a CDC replication target is unreachable or immediately rejects requests with errors such as `Unavailable` or permission denied, the channel replicator repeatedly retries initialization without any delay.  `StartReplication` calls `init()` in a loop and immediately continues when initialization fails. This can cause:  - High CPU usage in CDC initialization goroutines - Repeated warning logs - Excessive connection attempts and `GetReplicateInfo` RPCs - Amplified resource usage when many replication channels fail simultaneously  The stream reconnection path has backoff, but the initial setup path does not.  ### Expected Behavior  CDC initialization failures should be retried with bounded exponential backoff. The retry wait should:  - Be interruptible by the replication context - Increase after consecutive failures - Reset after initialization succeeds - Avoid flooding logs and target RPCs  ### Steps To Reproduce  1. Configure a CDC replication task with an unreachable target cluster or a target that immediately rejects requests. 2. Start the CDC replication task. 3. Observe the CDC process CPU usage, logs, and target connection/RPC requests. 4. Notice that initialization failures are retried continuously without a delay.  ### Additional Context  The initialization loop is in:  `internal/cdc/replication/replicatemanager/channel_replicator.go`  When `r.init()` returns an error, the loop logs the error and immediately executes `continue`. Initialization c
 
-- **Issue #55463** (2026-11-12): **test: harden REST import correctness and completion polling**
-  *Symptoms*: ## Summary  Concurrent REST import tests reused fixed primary keys across jobs, making their visible-row expectation unreliable. Generate primary keys with AutoID, verify distinct job IDs, poll all jobs on one deadline, and assert the exact query-visible row count and source-value multiplicity.  Keep the 1,000-job / 20,000-row correctness regression at L2 and classify the 48-job / 4.8-million-row load test as L3. Add bounded pytest timeouts. Missing rows remain hard failures.  Fix import polling at the deadline: a job that completed during the final sleep previously caused a false timeout. Use a monotonic deadline, read the final state, and retain the original 360-second budget in the ordinary import E2E case. Return immediately on a terminal failure and include the last response in assertion failures.  Related to #55454. This changes tests, not the server implementation.  ## Validation  - Ruff 0.15.11 lint and format checks passed for all modified Python files; dependency consistency and diff checks passed. - Three deterministic polling regressions passed: completion during the final interval, unfinished work at the deadline, and terminal failure. - Collection confirms the 1,000-job case is selected at L2 and the large-data case only at L3. - The repaired 1,000-job case passed with exactly 20,000 query-visible rows in the unified six-worker full-suite run on server commit `584004ae14` (642.57 seconds). - Full L0-L2 selection completed on the standard standalone profile: 1,14
+- **Issue #57126** (2026-12-19): **fix: isolate vector deserialization from local file I/O and size workers by CPU**
+  *Symptoms*: issue: #51245  ## What changed  A streaming Knowhere `Deserialize` can wait on remote reads while occupying a local file worker. With the dedicated pool disabled, the same call can occupy an ASYNC_LOAD worker. This change keeps vector engine work separate from file staging.  - Run synchronous Knowhere calls on MIDDLE for on-demand vector loads, background warmup and reloads. During foreground warmup, use the executor driven by the waiting caller, which may already be a MIDDLE worker. Synchronous transport keeps the caller path. - Keep asynchronous read orchestration on ASYNC_LOAD and blocking local file operations such as directory creation and staging on the local file executor. - Group QueryNode disk writer settings under `queryNode.segcore.load.localFileIO`. The dedicated pool defaults to one worker per effective CPU core. All nine settings are internal (`Export: false`). Both shipped YAML templates omit the group. Explicit YAML overrides and live updates remain supported. - Serialize configuration reads and native updates to prevent delayed callbacks from applying stale snapshots. Reapply the current settings once after registering watchers so changes during startup are picked up. Read numeric settings directly so a delayed cache write for a legacy key cannot reinstall an old limit. Go logs the requested workers from the applied snapshot and C++ reports the effective count. - Apply the mode and buffer size together through `FileWriter::Configure`. Both buffered and direct
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1396,1018 +1521,1236 @@ BENCHMARK_MAIN();
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `34e03edc` (2026-11-12)
-**Commit Message**: test: add PyUDF search, lifecycle and runtime regression coverage (#55386)
+### Incident Patch 1: `abd4c4d2` (2026-12-20)
+**Commit Message**: fix: propagate op_ctx cancellation in growing segment load (#57016)
 
-Add Python SDK and REST regression coverage for PyUDF search,
-resource/snapshot lifecycles, index combinations, admission,
-cancellation and worker pools. Preserve strict score and lifecycle
-assertions while sharing resource fixtures and independent workload
-oracles.
+issue: #57006
 
-System workloads run through pytest in
-`tests/python_client/system_tests/pyudf/`, with combined `L3` and
-`pyudf` tags. Fixtures retain live clients and prepared inputs through
-each scenario and own cleanup, including partial setup failures. STOP
-guards cover preparation, baseline queries, audits and load. Probe
-cleanup attempts every owned resource and preserves the original failure
-alongside cleanup errors. Tests and custom environment definitions
-belong in Milvus; test-jobs owns orchestration.
+### Background
 
-ABBA and batch measurements are independently selectable for
-HNSW/DISKANN, so rerunning the six-minute batch matrix no longer
-requires the preceding fifty-minute instrumentation/ABBA phase. Worker
-counters use an explicit UDF subclass and atomic PID-bound snapshots,
-without source-text rewriting or unused mmap files. SDK cases use
-standard index types 
+`C.AsyncSegmentLoad` already creates a `milvus::OpContext` wired to the
+Go request's `folly::CancellationToken` and passes it to
+`SegmentGrowingImpl::Load(trace_ctx, &op_ctx)`. However,
+`SegmentGrowingImpl` ignored `op_ctx` cancellation across StorageV1,
+StorageV2, and StorageV3 (including a hardcoded `nullptr` passed to
+`ReadCellsAsync` and omitted `cancellation_token` in
+`LoadAdmissionController::AcquireAsync`). As a result, when a growing
+load timed out or was canceled, Go's `future.BlockAndLeakyGet()` had to
+wait until all in-flight C++ growing loads finished completely, causing
+multi-second cleanup tails and wasted object-storage reads.
 
-**File**: `tests/python_client/base/client_v2_pyudf_base.py` (added, +344/-0)
+### Changes
+
+- **StorageV2** (`SegmentGrowingImpl.cpp`, `memory_planner.h`,
+`memory_planner.cpp`):
+- Add optional `milvus::OpContext* op_ctx = nullptr` to
+`LoadWithStrategy` and check `CheckCancellation` at entry, per file,
+before each block submission, inside each block worker before
+`MakeReader` and each `ReadNextRowGroup`, and before `channel->push`.
+- Add `CheckCancellation` in `load_column_group_data_internal` at entry,
+per column group, be
+
+**File**: `internal/core/src/segcore/MemoryPlannerFooterReuseTest.cpp` (modified, +139/-3)
 ```diff
-@@ -0,0 +1,344 @@
-+"""Owned wheel, collection and permission lifecycles for PyUDF SDK cases."""
-+
-+import io
-+import time
-+from contextlib import ExitStack, contextmanager
-+
-+import grpc
-+import pytest
-+from base.client_v2_base import TestMilvusClientV2Base
-+from common import common_func as cf
-+from common.common_type import CheckTasks
-+from common.pyudf_helpers import build_wheel
-+from pymilvus import DataType, FunctionChain, FunctionChainStage, MilvusClient
-+from pymilvus.function_chain import col
-+from pymilvus.function_chain.chain import FunctionChainExpr
-+
-+
-+class PyUDFClientBase(TestMilvusClientV2Base):
-+    """Share fixture ownership without importing or inheriting collected tests."""
-+
-+    dim = 2
-+    vector_field = "vector"
-+    scalar_field = "ts"
-+
-+    @staticmethod
-+    def _pyudf_management_config(request, key):
-+        import requests
-+
-+        endpoint = request.config.getoption("--pyudf-management-endpoint")
-+        assert endpoint, "requires --pyudf-management-endpoint pointing to the coordinator management service"
-+        response = requests.get(
-+            endpoint.rstrip("/") + "/management/config/get",
-+            params={"keys": key},
-+            timeout=10,
-+        )
-+        response.raise_for_status()
-+        entry = response.json()["configs"][0]
-+        assert entry["key"] == key and "value" in entry, entry
-+        return entry["value"]
-+
-+    @staticmethod
-+    def _build_wheel(tmp_path, package_name, module=None, entry_points=None):
-+        wheel_path = tmp_path / f"{package_name}-0.0.1-py3-none-any.whl"
-+        if module is None:
-+            module = """import pyarrow as pa
-+
-+
-+class UDF:
-+    def __init__(self, context):
-+        self.context = context
-+
-+    def transform_query(self, params, columns):
-+        factor = float(params.get("factor", 1.0))
-+        values = [float(value.as_py()) * factor for value in columns[1]]
-+        return [pa.array(values, type=pa.float32())]
-+
-+
-+def create_udf(context):
-+    return UDF(context)
-+"""
-+        wheel_path.write_bytes(build_wheel(package_name, module, entry_points=entry_points))
-+        return wheel_path
-+
-+    @staticmethod
-+    def _hit_field(hit, field):
-+        if field in hit:
-+            return hit[field]
-+        return hit.get("entity", {}).get(field)
-+
-+    @staticmethod
-+    def _remove_file_resource(client, resource_name, timeout=30):
-+        deadline = time.time() + timeout
-+        while time.time() < deadline:
-+            try:
-+                client.remove_file_resource(name=resource_name)
-+                return
-+            except Exception as exc:
-+                if "not found" in str(exc):
-+                    return
-+                time.sleep(1)
-+        client.remove_file_resource(name=resource_name)
-+
-+    def _search_with_synced_resource(
-+        self, client, collection_name, chain, timeout=30, data=None, limit=3, search_params=None, **kwargs
-+    ):
-+        deadline = time.time() + timeout
-+        queries = [[0.0, 0.0]] if data is None else data
-+        while True:
-+            try:
-+                return client.search(
-+                    collection_name=collection_name,
-+                    data=queries,
-+                    anns_field=self.vector_field,
-+                    search_params={"metric_type": "L2"} if search_params is None else search_params,
-+                    limit=limit,
-+                    output_fields=[self.scalar_field],
-+                    function_chains=chain,
-+                    **kwargs,
-+                )
-+            except Exception as exc:
-+                message = str(exc)
-+                transient = (
-+                    "file resource snapshot is not ready" in message
-+                    or "file resource" in message
-+                    and "not found" in message
-+                )
-+                if not transient or time.time() >= deadline:
-+                    raise
-+                time.sleep(1)
-+
-+    def _wait_for_removed_pyudf(self, client, collection_name, chain, resource_name, timeout=30):
-+        deadline = time.time() + timeout
-+        while True:
-+            try:
-+                client.search(
-+                    collection_name=collection_name,
-+                    data=[[0.0, 0.0]],
-+                    anns_field=self.vector_field,
-+                    search_params={"metric_type": "L2"},
-+                    limit=3,
-+                    output_fields=[self.scalar_field],
-+                    function_chains=chain,
-+                )
-+            except Exception as exc:
-+                message = str(exc)
-+                if "py_udf: file resource" in message and resource_name in message and "not found" in message:
-+                    return
-+                raise
-+            if time.time() >= deadline:
-+                raise AssertionError(f"removed PyUDF resource {resource_name!r} remains executable")
-+            time.sleep(1)
-+
-+    @contextmanager
-+    def _pyudf_test_environment(
-+        self,
-+ 
-```
-
-**File**: `tests/python_client/common/pyudf_helpers.py` (modified, +15/-20)
-```diff
-@@ -1,17 +1,17 @@
- """Small PyUDF fixtures shared by CI tests."""
+@@ -14,16 +14,20 @@
+ // See the License for the specific language governing permissions and
+ // limitations under the License.
+ #include <atomic>
++#include <functional>
+ #include <future>
+ #include <memory>
++#include <unordered_set>
+ #include <vector>
  
--import errno
- import io
--import socket
- import zipfile
++#include <folly/CancellationToken.h>
+ #include <gtest/gtest.h>
+ #include <arrow/api.h>
+ #include <arrow/filesystem/localfs.h>
+ #include <arrow/io/memory.h>
+ #include <parquet/arrow/writer.h>
  
++#include "common/OpContext.h"
+ #include "milvus-storage/common/constants.h"
+ #include "segcore/memory_planner.h"
+ #include "storage/KeyRetriever.h"
+@@ -42,6 +46,7 @@ struct ReadCounts {
+     std::atomic<int> data_reads{0};
+     std::atomic<bool> fail_reads{false};
+     std::atomic<bool> fail_opens{false};
++    std::function<void()> on_data_read;
+ };
  
--def build_wheel(package, module):
-+def build_wheel(package, module, *, entry_points=None):
-     """Build a wheel containing only the supplied UDF module and entry point."""
-     output = io.BytesIO()
-     files = {
-         f"{package}/__init__.py": module,
--        f"{package}-0.0.1.dist-info/entry_points.txt": f"[milvus.pyudf]\nmain = {package}:create_udf\n",
-+        f"{package}-0.0.1.dist-info/entry_points.txt": (
-+            f"[milvus.pyudf]\nmain = {package}:create_udf\n" if entry_points is None else entry_points
-+        ),
-         f"{package}-0.0.1.dist-info/METADATA": f"Metadata-Version: 2.1\nName: {package}\nVersion: 0.0.1\n",
+ class CountedInput : public arrow::io::RandomAccessFile {
+@@ -121,6 +126,9 @@ class CountedInput : public arrow::io::RandomAccessFile {
+             ++counts_->footer_reads;
+         } else {
+             ++counts_->data_reads;
++            if (counts_->on_data_read) {
++                counts_->on_data_read();
++            }
+         }
+         return arrow::Status::OK();
      }
-     with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_STORED) as wheel:
-@@ -20,19 +20,14 @@ def build_wheel(package, module):
-     return output.getvalue()
+@@ -133,16 +141,21 @@ class CountedInput : public arrow::io::RandomAccessFile {
+ class CountedFileSystem : public arrow::fs::SubTreeFileSystem {
+  public:
+     CountedFileSystem(std::shared_ptr<arrow::Buffer> data, std::string key)
++        : CountedFileSystem(std::move(data),
++                            std::vector<std::string>{std::move(key)}) {
++    }
++    CountedFileSystem(std::shared_ptr<arrow::Buffer> data,
++                      std::vector<std::string> keys)
+         : arrow::fs::SubTreeFileSystem(
+               "", std::make_shared<arrow::fs::LocalFileSystem>()),
+           counts(std::make_shared<ReadCounts>()),
+           data_(std::move(data)),
+-          key_(std::move(key)) {
++          keys_(keys.begin(), keys.end()) {
+     }
+     using arrow::fs::SubTreeFileSystem::OpenInputFile;
+     arrow::Result<std::shared_ptr<arrow::io::RandomAccessFile>>
+     OpenInputFile(const std::string& path) override {
+-        if (counts->fail_opens || path != key_) {
++        if (counts->fail_opens || keys_.find(path) == keys_.end()) {
+             return arrow::Status::IOError("missing file: ", path);
+         }
+         ++counts->opens;
+@@ -156,7 +169,7 @@ class CountedFileSystem : public arrow::fs::SubTreeFileSystem {
  
+  private:
+     std::shared_ptr<arrow::Buffer> data_;
+-    std::string key_;
++    std::unordered_set<std::string> keys_;
+ };
  
--def probe_endpoint(host, public_port=19530, worker_port=19090):
--    """Check only the supplied address; a Service address does not prove Pod isolation."""
--    observed = {}
--    for label, port in (("public_api", public_port), ("worker_rpc", worker_port)):
--        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as connection:
--            connection.settimeout(2)
--            observed[label] = {"port": port, "tcp_connect_code": connection.connect_ex((host, port))}
--    assert observed["public_api"]["tcp_connect_code"] == 0, observed
--    assert observed["worker_rpc"]["tcp_connect_code"] in {
--        errno.ECONNREFUSED,
--        errno.ETIMEDOUT,
--        errno.EHOSTUNREACH,
--        errno.ENETUNREACH,
--        errno.EAGAIN,
--    }, observed
--    return {"observation": observed}
-+def assert_pyudf_deadline(call):
-+    import grpc
-+    import pytest
-+    from pymilvus import MilvusException
+ const std::string kKey = "footer-reuse.parquet";
+@@ -307,5 +320,128 @@ TEST_F(MemoryPlannerFooterReuseTest, FactoryFailuresKeepContextReusable) {
+     EXPECT_EQ(fs_->counts->handles, 0);
+ }
+ 
++TEST_F(MemoryPlannerFooterReuseTest, LoadWithStrategyPreCancelled) {
++    folly::CancellationSource cancel_source;
++    cancel_source.requestCancellation();
++    milvus::OpContext op_ctx(cancel_source.getToken());
 +
-+    with pytest.raises((MilvusException, grpc.RpcError)) as caught:
-+        call()
-+    if isinstance(caught.value, grpc.RpcError):
-+        assert caught.value.code() == grpc.StatusCode.DEADLINE_EXCEEDED, caught.value
-+    else:
-+        assert caught.value.code == 10001, caught.value
++    const int opens_before = fs_->counts->opens.load();
++    const int data_reads_before = fs_->counts->data_reads.load();
++    auto channel = std::make_shared<ArrowReaderChannel>(2);
++
++    try {
++        LoadWithStrategy({kKey},
++                         channel,
++                         1024,
++                         std::make_unique<ParallelDegreeSplitStrategy>(1),
++                         {{0, 1, 2}},
++                         fs_,
++                         nullptr,
++                         proto::common::LoadPriority::HIGH,
++                         {prepared_},
++                         &op_ctx);
++        FAIL() << "expected ErrorCode::FollyCancel";
++    } catch (const SegcoreError& e) {
++        EXPECT_EQ(e.get_error_code(), ErrorCode::FollyCancel);
++    }
++
++    std::shared_ptr<ArrowDataWrapper> wrapper;
++    EXPECT_FALSE(channel->pop(wrapper));
++    EXPECT_EQ(fs_->counts->opens.load(), opens_before);
++    EXPECT_EQ(fs_->counts->data_reads.load(), data_reads_before);
++    EXPECT_EQ(fs_->counts->handles.load(), 0);
++}
++
++TEST_F(MemoryPlannerFooterReuseTest,
++       LoadWithStrategyMidLoadCancelStopsRemainingPreparedFiles) {
++    auto data = MakePackedFile();
++    ASSERT_TRUE(data.ok()) << data.status();
++    const std::vector<std::string> keys = {
++        "file-0.parquet", "file-1.parquet", "file-2.parquet"};
++    auto multi_fs =
++        std::make_shared<CountedFileSystem>(data.ValueOrDie(), keys);
++    PreparedParquetFiles prepared;
++    prepared.reserve(keys.size());
++    for (const auto& key : keys) {
++        auto result = PreparedParquetFile::Open(
++            multi_fs, key, storage::GetReaderProperties());
++        ASSERT_TRUE(result.ok()) << result.status();
++        prepared.push_back(std::move(result).ValueOrDie());
++    }
++    const int opens_after_prepare = multi_fs->counts->opens.load();
++    ASSERT_EQ(opens_after_prepare, 3);
++
++    folly::CancellationSource cancel_source;
++    multi_fs->counts->on_data_read = [&cancel_source]() {
++        cancel_source.requestCancellation
 ```
 
-**File**: `tests/python_client/conftest.py` (modified, +5/-0)
+**File**: `internal/core/src/segcore/SegmentGrowingImpl.cpp` (modified, +92/-8)
 ```diff
-@@ -43,6 +43,11 @@
+@@ -10,6 +10,7 @@
+ // or implied. See the License for the specific language governing permissions and limitations under the License
  
+ #include <boost/iterator/counting_iterator.hpp>
++#include <folly/OperationCancelled.h>
+ #include <folly/ScopeGuard.h>
+ #include "folly/coro/BlockingWait.h"
+ #include "folly/coro/WithCancellation.h"
+@@ -2187,6 +2188,7 @@ SegmentGrowingImpl::LoadFieldData(const LoadFieldDataInfo& infos,
+                                   milvus::OpContext* op_ctx) {
+     milvus::OpContext fallback_ctx;
+     op_ctx = op_ctx ? op_ctx : &fallback_ctx;
++    CheckCancellation(op_ctx, id_, "SegmentGrowingImpl::LoadFieldData()");
+     switch (infos.storage_version) {
+         case STORAGE_V2:
+             load_column_group_data_internal(infos, op_ctx);
+@@ -2200,6 +2202,8 @@ SegmentGrowingImpl::LoadFieldData(const LoadFieldDataInfo& infos,
+ void
+ SegmentGrowingImpl::load_field_data_internal(const LoadFieldDataInfo& infos,
+                                              milvus::OpContext* op_ctx) {
++    CheckCancellation(
++        op_ctx, id_, "SegmentGrowingImpl::load_field_data_internal()");
+     AssertInfo(infos.field_infos.find(TimestampFieldID.get()) !=
+                    infos.field_infos.end(),
+                "timestamps field data should be included");
+@@ -2222,8 +2226,14 @@ SegmentGrowingImpl::load_field_data_internal(const LoadFieldDataInfo& infos,
+     }
+     auto reserved_offset = PreInsert(num_rows);
+     auto pool = ThreadPools::GetMiddleLoadExecutor(op_ctx, infos.load_priority);
++    const auto cancel_token =
++        op_ctx ? op_ctx->cancellation_token : folly::CancellationToken{};
+     for (auto& [id, info] : infos.field_infos) {
+         auto field_id = FieldId(id);
++        CheckCancellation(op_ctx,
++                          id_,
++                          field_id.get(),
++                          "SegmentGrowingImpl::load_field_data_internal()");
  
- def pytest_addoption(parser):
-+    parser.addoption(
-+        "--pyudf-expected-commit",
-+        default=None,
-+        help="Optional deployed Git commit prefix for dedicated PyUDF profiles.",
-+    )
-     parser.addoption(
-         "--struct-max-array-capacity",
-         type=int,
+         // Skip fields that have been dropped from schema (except system fields)
+         if (!SystemProperty::Instance().IsSystem(field_id) &&
+@@ -2293,13 +2303,20 @@ SegmentGrowingImpl::load_field_data_internal(const LoadFieldDataInfo& infos,
+                                                 insert_files,
+                                                 channel,
+                                                 infos.load_priority,
+-                                                std::move(array_type)))
++                                                std::move(array_type),
++                                                cancel_token))
+                                .semi();
++        auto drain_load =
++            folly::makeGuard([&]() { storage::DrainFuture(load_future); });
+ 
+         LOG_INFO("segment {} submits load field {} task to thread pool",
+                  this->get_segment_id(),
+                  field_id.get());
+         auto field_data = storage::CollectFieldDataChannel(channel);
++        CheckCancellation(op_ctx,
++                          id_,
++                          field_id.get(),
++                          "SegmentGrowingImpl::load_field_data_internal()");
+         load_field_data_common(
+             field_id, reserved_offset, field_data, primary_field_id, num_rows);
+         // Build geometry cache for GEOMETRY fields, matching both storage-v2
+@@ -2323,6 +2340,8 @@ SegmentGrowingImpl::load_field_data_internal(const LoadFieldDataInfo& infos,
+         }
+     }
+ 
++    CheckCancellation(
++        op_ctx, id_, "SegmentGrowingImpl::load_field_data_internal()");
+     FillAbsentFieldsThrough(reserved_offset + num_rows);
+     CompleteGrowingRawRange(reserved_offset,
+                             reserved_offset + num_rows,
+@@ -2571,6 +2590,8 @@ SegmentGrowingImpl::load_field_data_common(
+ void
+ SegmentGrowingImpl::load_column_group_data_internal(
+     const LoadFieldDataInfo& infos, milvus::OpContext* op_ctx) {
++    CheckCancellation(
++        op_ctx, id_, "SegmentGrowingImpl::load_column_group_data_internal()");
+     auto schema = get_schema_snapshot();
+     AssertInfo(!LoadInfoHasTextField(infos, *schema),
+                "TEXT growing segment cannot be loaded from StorageV2 column "
+@@ -2589,6 +2610,11 @@ SegmentGrowingImpl::load_column_group_data_internal(
+     std::unordered_set<FieldId> loaded_function_outputs;
+     for (auto& [id, info] : infos.field_infos) {
+         auto column_group_id = FieldId(id);
++        CheckCancellation(
++            op_ctx,
++            id_,
++            column_group_id.get(),
++            "SegmentGrowingImpl::load_column_group_data_internal()");
+         auto insert_files = info.insert_files;
+         storage::SortByPath(insert_files);
+         auto fs = milvus::segcore::GetDefaultArrowFileSystem();
+@@ -2608,6 +2634,11 @@ SegmentGrowingImpl::load_column_group_data_internal(
+         PreparedParquetFiles prepared_files;
+         prepared_files.reserve(insert_files.size());
+         for (const auto& file : insert_files) {
++            CheckCancellation(
++                op_ctx,
++     
 ```
 
-**File**: `tests/python_client/milvus_client/test_milvus_client_pyudf.py` (modified, +37/-350)
+**File**: `internal/core/src/segcore/SegmentGrowingImpl.h` (modified, +3/-1)
 ```diff
-@@ -3,11 +3,11 @@
- import time
- import zipfile
- from concurrent.futures import ThreadPoolExecutor
--from contextlib import ExitStack, contextmanager
-+from contextlib import ExitStack
+@@ -930,6 +930,7 @@ class SegmentGrowingImpl : public SegmentGrowing {
+      * @param enable_async_load Use coroutine windows instead of HIGH-pool reads
+      * @param load_priority Resolved operation priority for async reads and admission
+      * @param load_executor Bound executor for async reads
++     * @param op_ctx Optional operation context for cooperative cancellation
+      * @note Borrows the segment and arguments until the task completes.
+      * @return Map of field IDs to their corresponding field data vectors
+      */
+@@ -942,7 +943,8 @@ class SegmentGrowingImpl : public SegmentGrowing {
+         int64_t row_limit,
+         bool enable_async_load,
+         proto::common::LoadPriority load_priority,
+-        folly::Executor::KeepAlive<> load_executor);
++        folly::Executor::KeepAlive<> load_executor,
++        milvus::OpContext* op_ctx = nullptr);
  
- import grpc
- import pytest
--from base.client_v2_base import TestMilvusClientV2Base
-+from base.client_v2_pyudf_base import PyUDFClientBase
- from common import common_func as cf
- from common.common_type import CaseLabel, CheckTasks
- from google.protobuf.message import DecodeError
-@@ -30,115 +30,19 @@
- prefix = "pyudf"
- 
- 
--class TestMilvusClientPyUDF(TestMilvusClientV2Base):
-+class TestMilvusClientPyUDF(PyUDFClientBase):
-     """End-to-end tests for PyUDF-backed FunctionChain reranking."""
- 
-     dim = 2
-     vector_field = "vector"
-     scalar_field = "ts"
- 
--    @staticmethod
--    def _pyudf_management_config(request, key):
--        import requests
--
--        endpoint = request.config.getoption("--pyudf-management-endpoint")
--        assert endpoint, "requires --pyudf-management-endpoint pointing to the coordinator management service"
--        response = requests.get(
--            endpoint.rstrip("/") + "/management/config/get",
--            params={"keys": key},
--            timeout=10,
--        )
--        response.raise_for_status()
--        entry = response.json()["configs"][0]
--        assert entry["key"] == key and "value" in entry, entry
--        return entry["value"]
--
--    @staticmethod
--    def _build_wheel(tmp_path, package_name, module=None, entry_points=None):
--        wheel_path = tmp_path / f"{package_name}-0.0.1-py3-none-any.whl"
--        if module is None:
--            module = """import pyarrow as pa
--
--
--class UDF:
--    def __init__(self, context):
--        self.context = context
--
--    def transform_query(self, params, columns):
--        factor = float(params.get("factor", 1.0))
--        values = [float(value.as_py()) * factor for value in columns[1]]
--        return [pa.array(values, type=pa.float32())]
--
--
--def create_udf(context):
--    return UDF(context)
--"""
--        dist_info = f"{package_name}-0.0.1.dist-info"
--        with zipfile.ZipFile(wheel_path, "w", compression=zipfile.ZIP_STORED) as wheel:
--            wheel.writestr(f"{package_name}/__init__.py", module)
--            wheel.writestr(
--                f"{dist_info}/entry_points.txt",
--                f"[milvus.pyudf]\nmain = {package_name}:create_udf\n" if entry_points is None else entry_points,
--            )
--            wheel.writestr(
--                f"{dist_info}/METADATA",
--                f"Metadata-Version: 2.1\nName: {package_name}\nVersion: 0.0.1\n",
--            )
--        return wheel_path
--
--    @staticmethod
--    def _hit_field(hit, field):
--        if field in hit:
--            return hit[field]
--        return hit.get("entity", {}).get(field)
--
-     @staticmethod
-     def _assert_intermediate_field_absent(hits, field):
-         for hit in hits:
-             assert field not in hit, hit
-             assert field not in hit.get("entity", {}), hit
- 
--    @staticmethod
--    def _remove_file_resource(client, resource_name, timeout=30):
--        deadline = time.time() + timeout
--        while time.time() < deadline:
--            try:
--                client.remove_file_resource(name=resource_name)
--                return
--            except Exception as exc:
--                if "not found" in str(exc):
--                    return
--                time.sleep(1)
--        client.remove_file_resource(name=resource_name)
--
--    def _search_with_synced_resource(
--        self, client, collection_name, chain, timeout=30, data=None, limit=3, search_params=None, **kwargs
--    ):
--        deadline = time.time() + timeout
--        queries = [[0.0, 0.0]] if data is None else data
--        while True:
--            try:
--                return client.search(
--                    collection_name=collection_name,
--                    data=queries,
--                    anns_field=self.vector_field,
--                    search_params={"metric_type": "L2"} if search_params is None else search_params,
--                    limit=limit,
--                    output_fields=[self.scalar_field],
--                    function_chains=chain,
--                    **kwargs,
--                )
--            except Exception as exc:
--                message = str(exc)
--                transient = (
--                    "file resource snapshot is not ready" in message
--                    or "file resource" in message
--                    and "not found" in message
--                )
--                if not transient or time.time() >= deadline:
--                    raise
--                time.sleep(1)
--
-     def _wait_for_file_resource_absent(self, client, resource_name, timeout=30):
-         deadline = time.time() + timeout
-         while True:
-@@ -150,192 +54,6 @@ def _wait_for_file_resource_absent(self, client, resource_name, timeout=30):
-                 raise AssertionError(f"file resource {resource_name!r} was not removed")
-             time.sleep(1)
- 
--    def
+     void
+     InitializeStructElementOffsets();
 ```
 
-**File**: `tests/python_client/milvus_client/test_milvus_client_pyudf_concurrency.py` (added, +655/-0)
+**File**: `internal/core/src/segcore/SegmentGrowingStorageV2Test.cpp` (modified, +86/-0)
 ```diff
-@@ -0,0 +1,655 @@
-+"""Search admission, cancellation and worker-pool concurrency on dedicated profiles."""
+@@ -46,6 +46,8 @@
+ #include "common/Types.h"
+ #include "common/Utils.h"
+ #include "common/protobuf_utils.h"
++#include "common/OpContext.h"
++#include "folly/CancellationToken.h"
+ #include "folly/ScopeGuard.h"
+ #include "gtest/gtest.h"
+ #include "knowhere/comp/index_param.h"
+@@ -606,3 +608,87 @@ TEST_F(TestGrowingStorageV2, TestAllDataTypes) {
+     EXPECT_EQ(std::vector<float>(values.begin(), values.end()),
+               expected_vectors);
+ }
 +
-+import io
-+import json
-+import statistics
-+import sys
-+import threading
-+import time
-+import uuid
-+from concurrent.futures import ThreadPoolExecutor, as_completed
-+from functools import partial
++TEST_F(TestGrowingStorageV2, LoadPreCancelledSkipsStorageV1AndV2) {
++    auto schema = std::make_shared<Schema>();
++    auto pk = schema->AddDebugField("pk", DataType::INT64);
++    auto vec = schema->AddDebugField(
++        "vec", DataType::VECTOR_FLOAT, 4, knowhere::metric::L2);
++    schema->set_primary_field_id(pk);
 +
-+import pyarrow as pa
-+import pytest
-+import requests
-+from common import common_func as cf
-+from common.pyudf_helpers import assert_pyudf_deadline, build_wheel
-+from minio import Minio
-+from pymilvus import FunctionChain, FunctionChainStage, MilvusClient, MilvusException
-+from pymilvus.function_chain import col
-+from pymilvus.function_chain.chain import FunctionChainExpr
-+from workloads.pyudf.probe import pyudf_probe
++    folly::CancellationSource cancel_source;
++    cancel_source.requestCancellation();
++    milvus::OpContext op_ctx(cancel_source.getToken());
++    milvus::tracer::TraceContext trace_ctx;
 +
++    // StorageV2 via SegmentGrowingImpl::Load with non-existent binlogs:
++    // cancellation must abort before opening any Parquet file or reserving rows.
++    {
++        auto segment = CreateGrowingSegment(schema, empty_index_meta, 101);
++        milvus::proto::segcore::SegmentLoadInfo load_info;
++        load_info.set_collectionid(1);
++        load_info.set_partitionid(2);
++        load_info.set_segmentid(101);
++        load_info.set_storageversion(STORAGE_V2);
++        load_info.set_num_of_rows(10);
++        auto* field_binlog = load_info.add_binlog_paths();
++        field_binlog->set_fieldid(0);
++        auto* binlog = field_binlog->add_binlogs();
++        binlog->set_entries_num(10);
++        binlog->set_log_path(path_ + "/nonexistent_v2.parquet");
++        segment->SetLoadInfo(load_info);
 +
-+@pytest.fixture
-+def runtime_connection(minio_host, minio_bucket):
-+    uri = cf.param_info.param_uri or f"http://{cf.param_info.param_host}:{cf.param_info.param_port}"
-+    token = cf.param_info.param_token or f"{cf.param_info.param_user}:{cf.param_info.param_password}"
-+    client = MilvusClient(uri, token=token)
-+    storage = Minio(f"{minio_host}:9000", access_key="minioadmin", secret_key="minioadmin", secure=False)
-+    try:
-+        yield client, storage, minio_bucket
-+    finally:
-+        client.close()
++        try {
++            segment->Load(trace_ctx, &op_ctx);
++            FAIL() << "expected ErrorCode::FollyCancel for StorageV2";
++        } catch (const SegcoreError& e) {
++            EXPECT_EQ(e.get_error_code(), ErrorCode::FollyCancel);
++        }
++        EXPECT_EQ(segment->get_row_count(), 0);
++    }
 +
++    // StorageV1 via SegmentGrowingImpl::LoadFieldData with non-existent binlogs:
++    // cancellation must abort before PreInsert or touching remote chunk manager.
++    {
++        auto segment_growing =
++            CreateGrowingSegment(schema, empty_index_meta, 102);
++        auto* segment =
++            dynamic_cast<SegmentGrowingImpl*>(segment_growing.get());
++        ASSERT_NE(segment, nullptr);
 +
-+def require_config(request, expected):
-+    endpoint = request.config.getoption("--pyudf-management-endpoint")
-+    assert endpoint, "This L3 selection requires its isolated runtime management endpoint"
-+    for key, value in expected.items():
-+        response = requests.get(endpoint.rstrip("/") + "/management/config/get", params={"keys": key}, timeout=10)
-+        response.raise_for_status()
-+        assert response.json()["configs"][0]["value"] == str(value), response.json()
++        LoadFieldDataInfo load_info;
++        load_info.storage_version = 0;
++        load_info.field_infos = {
++            {RowFieldID.get(),
++             FieldBinlogInfo{RowFieldID.get(),
++                             10,
++                             {10},
++                             {80},
++                             false,
++                             "",
++                             {"/nonexistent_rowid"}}},
++            {TimestampFieldID.get(),
++             FieldBinlogInfo{TimestampFieldID.get(),
++                             10,
++                             {10},
++                             {80},
++                             false,
++                             "",
++                             {"/nonexistent_ts"}}},
++            {pk.get(),
++             FieldBinlogInfo{
++                 pk.get(), 10, {10}, {80}, false, "", {"/nonexistent_pk"}}},
++            {vec.get(),
++             FieldBinlogInfo{
++                 vec.get(), 10, {10}, {160}, false, "", {"/nonexistent_vec"}}},
++        };
 +
-+
-+def cleanup_runtime_resources(runtime_connection, registered, uploaded, observer_cleanup=None):
-+    """Attempt every owned cleanup and retain any failure active in the caller's finally block."""
-+    failure = sys.exception()
-+    client, storage, bucket = runtime_connection
-+    operations = []
-+    if observer_cleanup is not None:
-+        operations.append(("remove cancellation marker", observer_cleanup))
-+    operations.extend(
-+        (f"remove resource {name}", partial(client.remove_file_resource, name, timeout=30)) for name in registered
-+    )
-+    operations.extend(
-+        (f"remove wheel object {path}", partial(storage.remove_object, bucket, path)) for path in uploaded
-+    )
-+    errors = []
-+    for operation, remove in operations:
-+        try:
-+            remove()
-+        except Exception as error:
-+            error.add_note(operation)
-+            errors.append(error)
-+    if errors:
-+        raise BaseExceptionGroup("PyUDF runtime cleanup failed", ([failure] if failure is not None else []) + errors)
-+
-+
-+def wait_for_full_admission(futures):
-+    """Observe a real capacity rejection without assuming which caller arrived first."""
-+    rejected = next(as_completed(futures, timeout=3))
-+    with pytest.raises(MilvusException) as error:
-+        rejected.result()
-+    assert error.value.code == 12, f"No full admission window observed: {error.value}"
-+    assert "Concurrent RPC limit exceeded" in str(error.value), error.value
-+    return [future for future in futures if future is not rejected]
-+
-+
-+@pytest.mark.tags("L3", "pyudf")
-+def test_pyudf_expired_active_call_retains_capacity_until_actual_completion(
-+    request, runtime_connection, record_property
-+):
-+    """target: late admission; method: wait past deadline; expected: executing Python retains capacity."""
-+    require_config(
-+        request,
-+        {
-+            "function.pyUDF.server.workerCount": 1,
-+            "function.pyUDF.server.grpcConcurrency": 1,
-+            "function.pyUDF.server.maxConcurrentRPCs": 2,
-+            "function.pyUDF.rpcTimeout": "5s",
-+        },
-+    )
-+    with pyudf_probe(*runtime_connection) as probe:
-+
-+        def invoke(mode, timeout):
-+            return probe.client.search(
-+                probe.name,
-+                data=[[0.0, 0.0]],
-+                anns_field="vector",
-+                limit=3,
-+                search_params={"metric_type": "L2"},
-+                function_chains=probe.chain(mode),
-+                timeout=timeout,
-+                retry_on_rate_limit=False,
-+            )
-+
-+        begin = time.monotonic()
-+        try:
-+            with ThreadPoolExecutor(max_workers=2) as pool:
-+                active = pool.submit(invoke, "server_timeout", 12)
-+                assert_pyudf_deadline(lambda: active.result(timeout=7))
-+                assert 4.5 < time.monotonic() - begin < 7, "Service deadline did not occur before Python completion"
-+                # Either contender may take the remaining slot. Its peer's
-+                # capacity rejection is the observable full-admission barrier.
-+                contenders = [pool.submit(invoke, "normal", 1) for _ in range(2)]
-+                pending = wait_for_full_admission(contenders)
-+                with p
++        try {
++            segment->LoadFieldData(load_info, &op_ctx);
++            FAIL() << "expected ErrorCode::FollyCancel for StorageV1";
++        } catch (const SegcoreError& e) {
++            EXPECT_EQ(e.get_error_code(), ErrorCode::FollyCancel);
++        }
++        EXPECT_EQ(segment->get_row_count(), 0);
++    }
++}
 ```
 
-**File**: `tests/python_client/milvus_client/test_milvus_client_pyudf_disabled.py` (modified, +1/-1)
+**File**: `internal/core/src/segcore/SegmentGrowingTest.cpp` (modified, +133/-0)
 ```diff
-@@ -19,7 +19,7 @@ def require_disabled_profile(self, request):
-         if not request.config.getoption("--run-pyudf-disabled"):
-             pytest.skip("requires --run-pyudf-disabled and a dedicated PyUDF-disabled deployment")
+@@ -804,6 +804,139 @@ TEST_P(GrowingManifestLoadTest, LoadStorageV3ManifestRejectsMissingDataFile) {
+     std::filesystem::remove_all(base_path);
+ }
  
--    @pytest.mark.tags(CaseLabel.L3)
-+    @pytest.mark.tags(CaseLabel.L3, "pyudf")
-     @pytest.mark.parametrize("nq", [1, 2])
-     def test_pyudf_disabled_rejects_nonempty_search_without_affecting_search(self, nq):
-         """
++TEST_P(GrowingManifestLoadTest, LoadStorageV3ManifestPreCancelled) {
++    auto schema = std::make_shared<Schema>();
++    AddStorageV3SystemFields(schema);
++    auto pk = schema->AddDebugField("pk", DataType::INT64);
++    schema->set_primary_field_id(pk);
++
++    auto base_path = (std::filesystem::path(TestLocalPath) /
++                      (GetParam() ? "growing_recovery_precancelled_async"
++                                  : "growing_recovery_precancelled_sync"))
++                         .string();
++    std::filesystem::remove_all(base_path);
++    auto cleanup =
++        folly::makeGuard([&] { std::filesystem::remove_all(base_path); });
++    milvus::test::V3SegmentTestData test_data(
++        schema, 1, 2, 1, TestLocalPath, base_path);
++
++    milvus::proto::segcore::SegmentLoadInfo load_info;
++    load_info.set_collectionid(1);
++    load_info.set_partitionid(2);
++    load_info.set_segmentid(5);
++    load_info.set_storageversion(STORAGE_V3);
++    load_info.set_num_of_rows(test_data.TotalRows());
++    load_info.set_manifest_path(test_data.ManifestPathJson());
++    load_info.set_insert_channel("by-dev-rootcoord-dml_0_1v0");
++
++    auto segment =
++        CreateGrowingSegment(schema, empty_index_meta, load_info.segmentid());
++    segment->SetLoadInfo(load_info);
++
++    folly::CancellationSource cancel_source;
++    cancel_source.requestCancellation();
++    milvus::OpContext op_ctx(cancel_source.getToken());
++    milvus::tracer::TraceContext trace_ctx;
++    try {
++        segment->Load(trace_ctx, &op_ctx);
++        FAIL() << "expected ErrorCode::FollyCancel";
++    } catch (const SegcoreError& error) {
++        EXPECT_EQ(error.get_error_code(), ErrorCode::FollyCancel);
++    }
++    EXPECT_EQ(segment->get_row_count(), 0);
++}
++
++TEST_P(GrowingManifestLoadTest,
++       LoadStorageV3ManifestCancelledWhileWaitingForAdmission) {
++    auto schema = std::make_shared<Schema>();
++    AddStorageV3SystemFields(schema);
++    auto pk = schema->AddDebugField("pk", DataType::INT64);
++    constexpr int64_t dim = 4;
++    auto vec = schema->AddDebugField(
++        "vec", DataType::VECTOR_FLOAT, dim, knowhere::metric::L2);
++    schema->set_primary_field_id(pk);
++
++    auto base_path = (std::filesystem::path(TestLocalPath) /
++                      (GetParam() ? "growing_recovery_admission_cancel_async"
++                                  : "growing_recovery_admission_cancel_sync"))
++                         .string();
++    std::filesystem::remove_all(base_path);
++    auto cleanup =
++        folly::makeGuard([&] { std::filesystem::remove_all(base_path); });
++    milvus::test::V3SegmentTestData test_data(schema,
++                                              2,
++                                              3,
++                                              1,
++                                              TestLocalPath,
++                                              base_path,
++                                              "",
++                                              /*file_per_batch=*/true);
++
++    milvus::proto::segcore::SegmentLoadInfo load_info;
++    load_info.set_collectionid(1);
++    load_info.set_partitionid(2);
++    load_info.set_segmentid(6);
++    load_info.set_storageversion(STORAGE_V3);
++    load_info.set_priority(proto::common::LoadPriority::LOW);
++    load_info.set_num_of_rows(test_data.TotalRows());
++    load_info.set_manifest_path(test_data.ManifestPathJson());
++    load_info.set_insert_channel("by-dev-rootcoord-dml_0_1v0");
++
++    auto segment =
++        CreateGrowingSegment(schema, empty_index_meta, load_info.segmentid());
++    segment->SetLoadInfo(load_info);
++
++    // Occupy the only admission slot so LoadColumnGroup blocks inside
++    // ReadCellsAsync (async mode) or admission.AcquireAsync (sync mode).
++    auto& admission = storage::LoadAdmissionController::GetInstance();
++    admission.SetCapacitySlots(1);
++    auto lease = folly::coro::blockingWait(
++        admission.AcquireAsync({0, 1}, storage::LoadSchedulingPriority::High));
++
++    folly::CancellationSource cancel_source;
++    milvus::OpContext op_ctx(cancel_source.getToken());
++    milvus::tracer::TraceContext trace_ctx;
++    auto load = std::async(std::launch::async,
++                           [&] { segment->Load(trace_ctx, &op_ctx); });
++    // Declared after load so stack unwinding on any early ASSERT_* failure
++    // cancels and releases the admission slot before ~std::future waits.
++    auto cleanup_load = folly::makeGuard([&] {
++        cancel_source.requestCancellation();
++        lease.Release();
++    });
++
++    const auto deadline =
++        std::chrono::steady_clock::now() + std::chrono::seconds(10);
++    double pending = 0;
++    do {
++        admission.UpdateMetrics();
++        pending = milvus::monitor::internal_load_admission_pending_requests_low
++                      .Value() +
++      
 ```
 
-**File**: `tests/python_client/milvus_client/test_milvus_client_pyudf_embedding_list.py` (modified, +1/-1)
+**File**: `internal/core/src/segcore/Utils.cpp` (modified, +12/-2)
 ```diff
-@@ -261,7 +261,7 @@ def test_pyudf_embedding_list_preserves_scores_and_fields(self, minio_host, mini
-             control = self._synced_search(client, self._request(name, nq, chain=self._chain(resource)))
-             self._assert_results(control, nq, [1, 2, 3], reranked=True)
+@@ -1393,18 +1393,28 @@ void
+ LoadFieldDatasFromRemote(const std::vector<std::string>& remote_files,
+                          FieldDataChannelPtr channel,
+                          milvus::proto::common::LoadPriority priority,
+-                         std::optional<proto::schema::TypeSchema> array_type) {
++                         std::optional<proto::schema::TypeSchema> array_type,
++                         folly::CancellationToken cancel_token) {
+     try {
++        if (cancel_token.isCancellationRequested()) {
++            ThrowInfo(ErrorCode::FollyCancel,
++                      "LoadFieldDatasFromRemote cancelled");
++        }
+         auto rcm = storage::RemoteChunkManagerSingleton::GetInstance()
+                        .GetRemoteChunkManager();
+         auto codec_futures =
+             storage::GetObjectData(rcm.get(),
+                                    remote_files,
+                                    milvus::PriorityForLoad(priority),
+                                    true,
+-                                   std::move(array_type));
++                                   std::move(array_type),
++                                   cancel_token);
+         storage::ProcessFuturesInOrder(
+             codec_futures, [&](std::unique_ptr<storage::DataCodec> codec) {
++                if (cancel_token.isCancellationRequested()) {
++                    ThrowInfo(ErrorCode::FollyCancel,
++                              "LoadFieldDatasFromRemote cancelled");
++                }
+                 channel->push(codec->GetFieldData());
+             });
+         channel->close();
+```
+
+**File**: `internal/core/src/segcore/Utils.h` (modified, +4/-1)
+```diff
+@@ -18,6 +18,8 @@
+ #include <string>
+ #include <vector>
  
--    @pytest.mark.tags(CaseLabel.L3)
-+    @pytest.mark.tags(CaseLabel.L3, "pyudf")
-     @pytest.mark.parametrize("element_level", [False, True], ids=["embedding_list", "element"])
-     def test_pyudf_indexed_array_search_preserves_scores_and_fields(
-         self, minio_host, minio_bucket, request, record_property, element_level
++#include <folly/CancellationToken.h>
++
+ #include "common/FieldData.h"
+ #include "common/QueryResult.h"
+ #include "common/type_c.h"
+@@ -181,7 +183,8 @@ LoadFieldDatasFromRemote(
+     const std::vector<std::string>& remote_files,
+     FieldDataChannelPtr channel,
+     milvus::proto::common::LoadPriority priority,
+-    std::optional<proto::schema::TypeSchema> array_type = std::nullopt);
++    std::optional<proto::schema::TypeSchema> array_type = std::nullopt,
++    folly::CancellationToken cancel_token = {});
+ /**
+  * Returns an index pointing to the first element in the range [first, last) such that `value < element` is true
+  * (i.e. that is strictly greater than value), or last if no such element is found.
 ```
 
-**File**: `tests/python_client/milvus_client/test_milvus_client_pyudf_runtime.py` (added, +203/-0)
+**File**: `internal/core/src/segcore/UtilsTest.cpp` (modified, +23/-0)
 ```diff
-@@ -0,0 +1,203 @@
-+"""Search-level runtime contracts on a single enabled PyUDF worker."""
+@@ -33,6 +33,7 @@
+ #include "gtest/gtest.h"
+ #include "knowhere/comp/index_param.h"
+ #include "pb/schema.pb.h"
++#include "storage/Util.h"
+ #include "query/Utils.h"
+ #include "segcore/AckResponder.h"
+ #include "segcore/ConcurrentVector.h"
+@@ -762,3 +763,25 @@ TEST(UtilSegcore, CheckCancellationCancelAfterCheck) {
+     EXPECT_THROW(CheckCancellation(&op_ctx, 123, "TestOperation"),
+                  SegcoreError);
+ }
 +
-+import time
++TEST(UtilSegcore, LoadFieldDatasFromRemotePreCancelled) {
++    using namespace milvus;
++    using namespace milvus::segcore;
 +
-+import grpc
-+import pytest
-+from common import common_func as cf
-+from minio import Minio
-+from pymilvus import DataType, FunctionChain, FunctionChainStage, MilvusClient, MilvusException
-+from pymilvus.function_chain import col, fn
-+from pymilvus.function_chain.chain import FunctionChainExpr
-+from workloads.pyudf.probe import pyudf_probe
++    folly::CancellationSource source;
++    source.requestCancellation();
++    auto channel = std::make_shared<FieldDataChannel>();
 +
++    LoadFieldDatasFromRemote({"/nonexistent_remote_file"},
++                             channel,
++                             proto::common::LoadPriority::HIGH,
++                             std::nullopt,
++                             source.getToken());
 +
-+@pytest.fixture
-+def probe_connection(minio_host, minio_bucket):
-+    uri = cf.param_info.param_uri or f"http://{cf.param_info.param_host}:{cf.param_info.param_port}"
-+    token = cf.param_info.param_token or f"{cf.param_info.param_user}:{cf.param_info.param_password}"
-+    client = MilvusClient(uri, token=token)
-+    storage = Minio(f"{minio_host}:9000", access_key="minioadmin", secret_key="minioadmin", secure=False)
-+    try:
-+        yield client, storage, minio_bucket
-+    finally:
-+        client.close()
-+
-+
-+@pytest.fixture
-+def owned_probe(probe_connection, request):
-+    with pyudf_probe(*probe_connection, string_pk=True, metric=getattr(request, "param", "L2")) as probe:
-+        yield probe
-+
-+
-+@pytest.mark.tags("L1")
-+def test_pyudf_unicode_primary_key_multiple_queries(owned_probe):
-+    """Unicode primary keys and scalar payloads stay aligned for every query."""
-+    owned_probe.check(with_udf=False, nq=4)
-+    owned_probe.check(nq=4)
-+
-+
-+@pytest.mark.tags("L1")
-+def test_pyudf_map_preserves_candidate_order_without_sort(owned_probe):
-+    chain = FunctionChain(FunctionChainStage.L2_RERANK).map(
-+        "$score", FunctionChainExpr("py_udf", args=(col("ts"),), params={"resource_name": owned_probe.resource})
-+    )
-+    results = owned_probe.client.search(
-+        owned_probe.name,
-+        data=[[0.0, 0.0]],
-+        anns_field="vector",
-+        limit=3,
-+        search_params={"metric_type": "L2"},
-+        function_chains=chain,
-+    )
-+    assert [hit["id"] for hit in results[0]] == owned_probe.ids
-+    assert [hit["distance"] for hit in results[0]] == [20, 40, 60]
-+    owned_probe.check()
-+
-+
-+@pytest.mark.tags("L2")
-+@pytest.mark.parametrize("owned_probe", ["L2", "IP"], indirect=True)
-+@pytest.mark.parametrize("order", [(0, 1, 2), (2, 0, 1), (1, 2, 0)])
-+def test_pyudf_composes_with_builtin_l0_l1_in_stage_order(owned_probe, order):
-+    l0 = FunctionChain(FunctionChainStage.L0_RERANK).map("$score", fn.num_combine(col("ts"), col("ts"), mode="sum"))
-+    l1 = FunctionChain(FunctionChainStage.L1_RERANK).map("$score", fn.num_combine(col("$score"), col("ts"), mode="sum"))
-+    l2 = (
-+        FunctionChain(FunctionChainStage.L2_RERANK)
-+        .map(
-+            "$score", FunctionChainExpr("py_udf", args=(col("$score"),), params={"resource_name": owned_probe.resource})
-+        )
-+        .sort(col("$score"), desc=True, tie_break_col=col("$id"))
-+    )
-+    stages = [l0, l1, l2]
-+    results = owned_probe.client.search(
-+        owned_probe.name,
-+        data=[[0.0, 0.0]] * 2,
-+        anns_field="vector",
-+        limit=3,
-+        search_params={"metric_type": owned_probe.metric},
-+        output_fields=["ts"],
-+        function_chains=[stages[index] for index in order],
-+    )
-+    assert len(results) == 2, results
-+    for hits in results:
-+        assert [hit["id"] for hit in hits] == list(reversed(owned_probe.ids))
-+        assert [hit["distance"] for hit in hits] == [180, 120, 60]
-+        assert [hit["entity"]["ts"] for hit in hits] == [30, 20, 10]
-+    owned_probe.check()
-+
-+
-+@pytest.mark.tags("L1")
-+@pytest.mark.parametrize("mode,code", [("system_exit", 5), ("os_error", 2400), ("memory_error", 3)])
-+def test_pyudf_exception_origin_and_recovery(owned_probe, mode, code):
-+    """User exception origins survive the entire worker-to-Search error path."""
-+    with pytest.raises(MilvusException) as caught:
-+        owned_probe.search(mode)
-+    assert caught.value.code == code, caught.value
-+    assert "qa_synthetic_" + mode in str(caught.value), caught.value
-+    owned_probe.check(with_udf=False)
-+    owned_probe.check()
-+
-+
-+@pytest.mark.tags("L2")
-+@pytest.mark.parametrize(
-+    "kind,metric",
-+    [
-+        *[
-+            (kind, metric)
-+            for kind in (DataType.FLOAT_VECTOR, DataType.FLOAT16_VECTOR, DataType.BFLOAT16_VECTOR, DataType.INT8_VECTOR)
-+            for metric in ("L2", "IP", "COSINE")
-+        ],
-+        (DataType.BINARY_VECTOR, "HAMMING"),
-+        (DataType.BINARY_VECTOR, "JACCARD"),
-+        (DataType.SPARSE_FLOAT_VECTOR, "IP"),
-+    ],
-+)
-+def test_pyudf_vector_recall_types_preserve_scalar_rerank(probe_connection, kind, metric, record_property):
-+    """All candidates are retained; vector encoding must not alter scalar/ID alignment."""
-+    with pyudf_probe(*probe_connection, vector_kind=kind, metric=metric) as probe:
-+        probe.check(with_udf=False, nq=2)
-+        probe.check(nq=2)
-+        probe.client.release_collection(probe.name)
-+        probe.client.load_collection(probe.name)
-+        probe.check(wi
++    try {
++        (void)storage::CollectFieldDataChannel(channel);
++        FAIL() << "expected ErrorCode::FollyCancel";
++    } catch (const SegcoreError& e) {
++        EXPECT_EQ(e.get_error_code(), ErrorCode::FollyCancel);
++    }
++}
 ```
 
 ---
 
-### Incident Patch 2: `6666a559` (2026-11-12)
-**Commit Message**: test: fix snapshot checker drain and query pagination assumptions (#55270)
+### Incident Patch 2: `4fd29777` (2026-12-19)
+**Commit Message**: fix: isolate vector deserialization from local file I/O and size workers by CPU (#57126)
 
-Two independent test assumptions caused nightly failures: snapshot
-restore may poll for 300 seconds while checker teardown waits only 180
-seconds, and pagination over repeated price values assumes a
-deterministic order among equal keys.
-
-Allow a shared, bounded 600-second checker drain deadline for in-flight
-restore and cleanup. Use the unique primary key for the pagination case
-and verify the exact complete ordered ID sequence across all 3,200 rows.
-Keep operation success thresholds and the stuck-thread failure intact.
-
-Validation:
-- Python SDK E2E: pagination, ascending order, and descending order all
-pass (3/3).
-- Controlled clock validation reproduces the old 180-second failure for
-a 253-second operation, verifies successful draining, and verifies that
-hung threads still fail under one shared deadline.
-- Ruff 0.15.11 lint and format checks, Python compilation/collection,
-and git diff checks pass.
-- The repository license configuration covers internal Go files; no
-matching files are changed.
-
-The full chaos scenario has not been rerun. The drain check verifies
-harness behavior, not snapshot correctness u
-
-**File**: `tests/python_client/chaos/chaos_commons.py` (modified, +3/-1)
-```diff
-@@ -9,7 +9,9 @@
- from utils.util_log import test_log as log
- from yaml import full_load
- 
--DEFAULT_MONITOR_JOIN_TIMEOUT_SECONDS = 180
-+# Snapshot restore can poll for 300 seconds before verification and cleanup.
-+# Keep a bounded shared drain deadline that covers an in-flight restore.
-+DEFAULT_MONITOR_JOIN_TIMEOUT_SECONDS = 600
- 
- 
- def check_config(chaos_config):
-```
-
-**File**: `tests/python_client/milvus_client/test_milvus_client_query_order.py` (modified, +9/-13)
-```diff
-@@ -464,9 +464,10 @@ def test_query_order_by_bool_field(self):
- 
-     @pytest.mark.tags(CaseLabel.L2)
-     def test_query_order_by_pagination(self):
--        """OB-020~023: Pagination with a single ORDER BY field."""
-+        """OB-020~023: Pagination with a unique ORDER BY field."""
-         client = self._client()
--        order_by = [{"field": "price", "order": "asc"}]
-+        # Equal prices have no stable order across independent page requests.
-+        order_by = [{"field": "id", "order": "asc"}]
- 
-         # --- OB-020: Page 1 and Page 2 consistency ---
-         page1 = self.query(
-@@ -494,14 +495,14 @@ def test_query_order_by_pagination(self):
-         ids1 = {r["id"] for r in page1}
-         ids2 = {r["id"] for r in page2}
-         assert ids1.isdisjoint(ids2), f"Overlap between pages: {ids1 & ids2}"
--        assert page1[-1]["price"] <= page2[0]["price"], (
--            f"Pages not contiguous: page1 last {page1[-1]['price']} > page2 first {page2[0]['price']}"
-+        assert page1[-1]["id"] <= page2[0]["id"], (
-+            f"Pages not contiguous: page1 last {page1[-1]['id']} > page2 first {page2[0]['id']}"
-         )
- 
-         # --- OB-021: Multi-page full traversal ---
-         page_size = 100
-         all_ids = set()
--        all_prices = []
-+        ordered_ids = []
-         offset = 0
-         while True:
-             page = self.query(
-@@ -519,15 +520,12 @@ def test_query_order_by_pagination(self):
-             page_ids = {r["id"] for r in page}
-             assert page_ids.isdisjoint(all_ids), f"Duplicate ids at offset {offset}"
-             all_ids.update(page_ids)
--            all_prices.extend([r["price"] for r in page])
-+            ordered_ids.extend([r["id"] for r in page])
-             offset += page_size
-             if offset > default_nb + 1000:
-                 break
-         assert len(all_ids) == default_nb, f"Expected {default_nb} total rows, got {len(all_ids)}"
--        for i in range(len(all_prices) - 1):
--            assert all_prices[i] <= all_prices[i + 1], (
--                f"Global sort broken at index {i}: {all_prices[i]} > {all_prices[i + 1]}"
--            )
-+        assert ordered_ids == list(range(default_nb)), "Pagination must return every ID exactly once in order"
- 
-         # --- OB-022: Offset exceeds total rows (but within topK cap 16384) ---
-         # Data has 3200 rows, offset=4000 is beyond data but offset+limit=4010 < 16384
-@@ -555,9 +553,7 @@ def test_query_order_by_pagination(self):
-             consistency_level="Strong",
-         )[0]
-         assert len(res) == default_nb
--        prices = [r["price"] for r in res]
--        for i in range(len(prices) - 1):
--            assert prices[i] <= prices[i + 1]
-+        assert [r["id"] for r in res] == list(range(default_nb))
-         log.info(f"OB-023: limit=16000, returned {len(res)} rows (total={default_nb})")
- 
-     # ==================== 5.5 L1: Nullable Field Handling ====================
-```
-
----
-
-### Incident Patch 3: `584004ae` (2026-11-12)
-**Commit Message**: fix: restore TSan compatibility and enforce native GCC checks (#55129)
+issue: #51245
 
 ## What changed
 
-Fix LLVM 20 TSan build and runtime compatibility after #53895.
+A streaming Knowhere `Deserialize` can wait on remote reads while
+occupying a local file worker. With the dedicated pool disabled, the
+same call can occupy an ASYNC_LOAD worker. This change keeps vector
+engine work separate from file staging.
 
-- Keep libomp and libarcher interceptor exclusions consistent to prevent
-false double-lock reports, while retaining Archer synchronization
-annotations.
-- Add distinct-lock and memcpy race controls to guard against missed
-application races.
-- Fix Clang list-initialization narrowing errors in bitmap and BSON
-index resource accounting.
-- Skip the shared precompiled header for VectorMemBuilder.cpp, whose
-source-specific definitions and SSE4.2 options differ from the PCH.
+- Run synchronous Knowhere calls on MIDDLE for on-demand vector loads,
+background warmup and reloads. During foreground warmup, use the
+executor driven by the waiting caller, which may already be a MIDDLE
+worker. Synchronous transport keeps the caller path.
+- Keep asynchronous read orchestration on ASYNC_LOAD and blocking local
+file operations such as directory creation and staging on the local file
+executor.
+- Group QueryNode disk writer settings under
+`queryNode.segcore.load.localFileIO`. The dedicated pool defaults to one
+worker per effective CPU core. All nine settings are internal (`Export:
+false`). Both shipped YAML templates omit the group. Explicit YAML
+overrides and live updates remain supported.
+- Serialize configuration reads and native updates to prevent delayed
+callbacks from applying stale snapshots. Reapply 
 
-- Treat narrowing conversions and invalid precompiled headers as errors
-for first-party Linux/GCC C++ targets, including unit tests and
-benchmarks. Exclude third-party targets and generated protobuf targets;
-keep TSan disabled in ordinary PR builds.
-- Run lightweight compiler regression fixtures through the existing
-cppcheck target, covering valid PCH use, both rejected error cases,
-nested targets, and C/generated/vendor exclusions.
-
-issue: #53763
-
-## Verification
-
-- GCC 12.3 compiler regression fixtures passed: six positive controls
-and two expected compilation failu
-
-**File**: `Makefile` (modified, +1/-0)
+**File**: `configs/milvus.yaml` (modified, +0/-17)
 ```diff
-@@ -229,6 +229,7 @@ tools/bin/revive: tools/check/go.mod
- cppcheck:
- 	@#(env bash ${PWD}/scripts/core_build.sh -l)
- 	@(env bash ${PWD}/scripts/check_cpp_fmt.sh)
-+	@cmake -DWORK_DIR=$(PWD)/cmake_build/compile-checks -P $(PWD)/internal/core/unittest/check_compile_options.cmake
- 
- rustfmt:
- 	@echo  "Running cargo format"
+@@ -1470,23 +1470,6 @@ common:
+   # Valid values: [auto, avx512, avx2, avx, sse4_2]
+   # This configuration is only used by querynode and indexnode, it selects CPU instruction set for Searching and Index-building.
+   simdType: auto
+-  # This parameter controls the write mode of the local disk, which is used to write temporary data downloaded from remote storage.
+-  # Currently, only QueryNode uses 'common.diskWrite*' parameters. Support for other components will be added in the future.
+-  # The options include 'direct' and 'buffered'. The default value is 'buffered'.
+-  diskWriteMode: buffered
+-  # Disk write buffer size in KB, used for both 'direct' and 'buffered' modes, default is 64KB.
+-  # Current valid range is [4, 65536]. If the value is not aligned to 4KB, it will be rounded up to the nearest multiple of 4KB.
+-  diskWriteBufferSizeKb: 64
+-  diskWriteRateLimiter:
+-    refillPeriodUs: 100000 # refill period in microseconds if disk rate limiter is enabled, default is 100000us (100ms)
+-    avgKBps: 262144 # average kilobytes per second if disk rate limiter is enabled, default is 262144KB/s (256MB/s)
+-    maxBurstKBps: 524288 # max burst kilobytes per second if disk rate limiter is enabled, default is 524288KB/s (512MB/s)
+-    # amplification ratio for high priority tasks if disk rate limiter is enabled, value <= 0 means ratio limit is disabled.
+-    # The ratio is the multiplication factor of the configured bandwidth.
+-    # For example, if the rate limit is 100KB/s, and the high priority ratio is 2, then the high priority tasks will be limited to 200KB/s.
+-    highPriorityRatio: -1
+-    middlePriorityRatio: -1 # amplification ratio for middle priority tasks if disk rate limiter is enabled, value <= 0 means ratio limit is disabled
+-    lowPriorityRatio: -1 # amplification ratio for low priority tasks if disk rate limiter is enabled, value <= 0 means ratio limit is disabled
+   security:
+     authorizationEnabled: false
+     # Whether the metrics port (default 9091) requires root HTTP Basic authentication
 ```
 
-**File**: `docs/design-docs/design_docs/20260928-native-thread-sanitizer.md` (modified, +9/-4)
+**File**: `docs/design-docs/async-load-sequence-ordering.md` (modified, +1/-1)
 ```diff
-@@ -124,10 +124,15 @@ CMake also installs `libomp.so.5`, `libarcher.so`, the shared compiler-rt and a
- `milvus-archer` marker. Launchers activate OMPT through `OMP_TOOL=enabled` and
- an absolute `OMP_TOOL_LIBRARIES` path.
+@@ -81,7 +81,7 @@ outcomes for `urgent`, `high` and `low`.
+ ## MIDDLE and LocalFileIOPool executors
  
--The installed `tsan.supp` suppresses reports originating in uninstrumented
--`libomp` internals by library name. Interceptor reports from Milvus and other
--libraries remain enabled. A memcpy race probe checks this along with the
--existing ordinary load/store and OpenMP probes.
-+The installed `tsan.supp` ignores interceptor calls originating in uninstrumented
-+`libomp` and `libarcher` internals by library name. Both libraries must be listed:
-+Archer's mutex unlock can be tail-called, leaving a return address in `libomp`,
-+while its matching lock has a return address in `libarcher`. Ignoring only one
-+side leaves TSan with an incomplete lock history. Archer's explicit
-+happens-before annotations remain active. Interceptor reports from Milvus and
-+other libraries remain enabled. The probes check ordinary load/store and memcpy
-+races, OpenMP synchronization, races under distinct OpenMP locks, and memcpy
-+races inside OpenMP regions.
- 
- External image builders must set `MILVUS_JEMALLOC_LIB` to an empty build
- argument, `MILVUS_ARCHER_LIB=/milvus/lib/libarcher.so`, and `MILVUS_TSAN_OPTIONS`
+ `ThreadPools::GetExecutor(MIDDLE)` and `LocalFileIOPool` (when
+-`common.diskWriteNumThreads > 0`) use the same grouped priority/sequence queue
++`queryNode.segcore.load.localFileIO.threadPoolSizeRatio > 0`) use the same grouped priority/sequence queue
+ with independent registries, heaps and `32:8:1` weighted rounds, while
+ retaining their existing thread factories, metrics and resize/drain lifecycles.
+ Sealed segment field, column-group, index and JSON-stats submissions to
 ```
 
-**File**: `internal/core/CMakeLists.txt` (modified, +9/-0)
+**File**: `docs/design-docs/design_docs/20260811-async-storage-v3-field-data-loading.md` (modified, +39/-11)
 ```diff
-@@ -425,6 +425,15 @@ if ( BUILD_UNIT_TEST STREQUAL "ON" )
-     add_subdirectory(benchmark)
- endif ()
+@@ -658,7 +658,7 @@ hop after the remote future completes.
+ ### Mmap-backed fields
  
-+# Use the same checks in normal, verifier and coverage builds. These operate
-+# on first-party targets only; no additional compiler or sanitizer build runs.
-+include(CompileChecks)
-+milvus_enable_cpp_compile_checks("${CMAKE_CURRENT_SOURCE_DIR}/src")
-+if ( BUILD_UNIT_TEST STREQUAL "ON" )
-+    milvus_enable_cpp_compile_checks("${CMAKE_CURRENT_SOURCE_DIR}/unittest")
-+    milvus_enable_cpp_compile_checks("${CMAKE_CURRENT_SOURCE_DIR}/benchmark")
-+endif ()
+ Mmap finalization creates local files and performs blocking write syscalls.
+-`common.diskWriteNumThreads` defaults to Milvus's effective CPU count when unset.
++`queryNode.segcore.load.localFileIO.threadPoolSizeRatio` defaults to one worker per effective CPU core.
+ When the effective value is positive, the translator asks
+ `LocalFileIOPool` for a keep-alive token only after the remote read succeeds and
+ then schedules the complete finalization task there.
+@@ -678,10 +678,9 @@ file pool limits concurrency only for tasks submitted to it; synchronous callers
+ outside the pool have no additional global write-concurrency limit. The existing
+ disk write rate limiter and load priority remain in effect.
+ 
+-If `common.diskWriteNumThreads` is explicitly `0`, no dedicated local-file
++If `queryNode.segcore.load.localFileIO.threadPoolSizeRatio` is explicitly `0`, no dedicated local-file
+ executor exists and mmap finalization falls back to the async load executor.
+-Positive overrides are preserved. The shipped YAML leaves this key unset so
+-default async loads isolate blocking local writes without a separate override.
++Positive ratios are multiplied by the effective CPU count and rounded up. The native pool allows more workers than CPU cores and caps the result at 1024 to limit accidental thread creation. Invalid or overflowing values use the default ratio of 1.
+ 
+ ## Cancellation and Failure Propagation
+ 
+@@ -773,11 +772,40 @@ remote record batches are not considered consumed until the final
+ | `queryNode.segcore.load.fieldData.readWindowSizeBytes` | `16777216` (16 MiB) | watched dynamically; non-positive values fall back to 16 MiB | target loaded bytes per contiguous read window |
+ | `queryNode.segcore.load.admission.transientBudgetBytes` | unset: `2 GiB` with async enabled, otherwise `0` | refreshable; explicit values override the switch | QueryNode admitted transient bytes across load paths |
+ | `queryNode.segcore.load.admission.slots` | unset: `20 × CPUNUM` with async enabled, otherwise `0` | refreshable; explicit values override the switch | QueryNode admitted, unfinished load windows, batches, index stream slices, and async metadata preparation operations |
+-| `common.diskWriteNumThreads` | `CPUNUM` when unset | applied through disk-writer configuration | local mmap-finalization executor and write concurrency limit; explicit `0` disables both |
++| `queryNode.segcore.load.localFileIO.threadPoolSizeRatio` | `1` | watched dynamically | dedicated local I/O workers per CPU core. Explicit `0` uses the async load executor |
 +
- add_custom_target( Clean-All COMMAND ${CMAKE_BUILD_TOOL} clean )
++All keys in this table and the entire `queryNode.segcore.load.localFileIO`
++group are internal. They are omitted from the shipped YAML and can be set
++explicitly in custom configuration.
++
++Use the suffixes below under `queryNode.segcore.load.localFileIO` in custom
++YAML or dynamic configuration. For example, set
++`queryNode.segcore.load.localFileIO.threadPoolSizeRatio` to `0.5` for three
++workers on six effective cores.
++
++| Legacy key | New suffix | Default |
++|---|---|---|
++| `common.diskWriteNumThreads` (ignored) | `threadPoolSizeRatio` | `1` worker per effective core |
++| `common.diskWriteMode` | `writeMode` | `buffered` |
++| `common.diskWriteBufferSizeKb` | `writeBufferSizeKb` | `64` KiB |
++| `common.diskWriteRateLimiter.refillPeriodUs` | `rateLimiter.refillPeriodUs` | `100000` µs |
++| `common.diskWriteRateLimiter.avgKBps` | `rateLimiter.avgKBps` | `262144` KiB/s |
++| `common.diskWriteRateLimiter.maxBurstKBps` | `rateLimiter.maxBurstKBps` | `524288` KiB/s |
++| `common.diskWriteRateLimiter.highPriorityRatio` | `rateLimiter.highPriorityRatio` | `-1` (disabled) |
++| `common.diskWriteRateLimiter.middlePriorityRatio` | `rateLimiter.middlePriorityRatio` | `-1` (disabled) |
++| `common.diskWriteRateLimiter.lowPriorityRatio` | `rateLimiter.lowPriorityRatio` | `-1` (disabled) |
++
++To preserve an old worker count, divide it by the effective CPU count and
++set the ratio explicitly. Use zero to keep the dedicated pool disabled.
++The other eight legacy keys still apply when the new value is missing or
++equals its default. Remove the old keys when migrating.
++
++`writeBufferSizeKb` applies to each new sequential writer in both buffered
++and direct modes. Values are clamped to 4–65536 KiB and rounded up to a
++multiple of 4 KiB. Older buffered deployments could ignore an override.
++Check existing overrides before upgrading because larger buffers increase
++memory use per concurrent writer.
  
- # **************************** Install ****************************
+-All six `queryNode.segcore.load` parameters and `common.diskWriteNumThreads`
+-have `Export: false` and are absent from `milvus.yaml`. They remain available
+-for explicit internal configuration.
+ The previous `queryNode.segcore.storageV2` loading keys and `common` admission
+ keys are removed without aliases; existing overrides must use the keys above.
+ Async reads are enabled by default for supported loaders. Without explicit
+@@ -837,9 +865
 ```
 
-**File**: `internal/core/cmake/CompileChecks.cmake` (added, +43/-0)
+**File**: `internal/core/src/index/LegacyIndexLoadTest.cpp` (modified, +70/-3)
 ```diff
-@@ -0,0 +1,43 @@
-+# Licensed to the LF AI & Data foundation under one
-+# or more contributor license agreements. See the NOTICE file
-+# distributed with this work for additional information
-+# regarding copyright ownership. The ASF licenses this file
-+# to you under the Apache License, Version 2.0 (the
-+# "License"); you may not use this file except in compliance
-+# with the License. You may obtain a copy of the License at
-+#
-+# http://www.apache.org/licenses/LICENSE-2.0
-+#
-+# Unless required by applicable law or agreed to in writing, software
-+# distributed under the License is distributed on an "AS IS" BASIS,
-+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+# See the License for the specific language governing permissions and
-+# limitations under the License.
-+
-+include_guard(GLOBAL)
-+
-+# Apply after target creation so new first-party targets inherit the checks
-+# without changing third-party build flags or generated protobuf sources.
-+function(milvus_enable_cpp_compile_checks directory)
-+    if(NOT CMAKE_SYSTEM_NAME STREQUAL "Linux" OR
-+       NOT CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
-+        return()
-+    endif()
-+    if(directory STREQUAL "${MILVUS_SOURCE_DIR}/src/pb")
-+        return()
-+    endif()
-+
-+    get_property(targets DIRECTORY "${directory}" PROPERTY BUILDSYSTEM_TARGETS)
-+    foreach(target IN LISTS targets)
-+        get_target_property(type "${target}" TYPE)
-+        if(type MATCHES "^(OBJECT_LIBRARY|STATIC_LIBRARY|SHARED_LIBRARY|MODULE_LIBRARY|EXECUTABLE)$")
-+            target_compile_options("${target}" PRIVATE
-+                "$<$<COMPILE_LANGUAGE:CXX>:-Werror=narrowing>"
-+                "$<$<COMPILE_LANGUAGE:CXX>:-Werror=invalid-pch>")
-+        endif()
-+    endforeach()
-+    get_property(children DIRECTORY "${directory}" PROPERTY SUBDIRECTORIES)
-+    foreach(child IN LISTS children)
-+        milvus_enable_cpp_compile_checks("${child}")
-+    endforeach()
-+endfunction()
-```
-
-**File**: `internal/core/src/index/CMakeLists.txt` (modified, +4/-1)
-```diff
-@@ -15,8 +15,11 @@ list(FILTER SOURCE_FILES EXCLUDE REGEX "^test_utils/")
+@@ -16,6 +16,9 @@
  
- # Match Knowhere's layout for the inline reservation release used by empty
- # embedding lists, without changing unrelated consumers' header definitions.
-+# Its source-specific definitions and target features differ from the target's
-+# PCH, so compile this translation unit without the shared precompiled header.
- set_source_files_properties(vector/VectorMemBuilder.cpp
--    PROPERTIES COMPILE_DEFINITIONS NOT_COMPILE_FOR_SWIG)
-+    PROPERTIES COMPILE_DEFINITIONS NOT_COMPILE_FOR_SWIG
-+               SKIP_PRECOMPILE_HEADERS ON)
- if (CMAKE_SYSTEM_PROCESSOR STREQUAL "x86_64")
-     set_property(SOURCE vector/VectorMemBuilder.cpp APPEND
-         PROPERTY COMPILE_OPTIONS -msse4.2)
-```
-
-**File**: `internal/core/src/index/LoadResource.cpp` (modified, +3/-2)
-```diff
-@@ -619,8 +619,9 @@ LegacyScalarIndexLoadResourceAsync(
-                 .value_or(false)) {
-             resident = SaturatingAdd(
-                 resident,
--                SaturatingMultiply(uint64_t{std::max<int64_t>(0, rows)},
--                                   sizeof(void*)));
-+                SaturatingMultiply(
-+                    static_cast<uint64_t>(std::max<int64_t>(0, rows)),
-+                    sizeof(void*)));
-         }
-         request.final_memory_cost =
-             std::max(request.final_memory_cost,
-```
-
-**File**: `internal/core/src/index/LoadResourceTest.cpp` (modified, +4/-4)
-```diff
-@@ -500,13 +500,13 @@ TEST(LegacyLoadResourceTest, SegmentMetadataPreservesFileAwareEstimates) {
-                 translator.EstimatedResources();
-             const auto transient = private_overhead + shared_overhead;
-             EXPECT_EQ(resident,
--                      (cachinglayer::ResourceUsage{expected.final_memory_cost,
--                                                   expected.final_disk_cost}));
-+                      (cachinglayer::ResourceUsage(expected.final_memory_cost,
-+                                                   expected.final_disk_cost)));
-             EXPECT_EQ(
-                 transient,
--                (cachinglayer::ResourceUsage{
-+                (cachinglayer::ResourceUsage(
-                     expected.max_memory_cost - expected.final_memory_cost,
--                    2 * expected.max_disk_cost - expected.final_disk_cost}));
-+                    2 * expected.max_disk_cost - expected.final_disk_cost)));
-         }
+ #include "storage/AsyncLoadExecutor.h"
+ #include "index/test_utils/IndexCacheTestUtils.h"
++#include "index/test_utils/TestArtifactIO.h"
++#include "index/vector/VectorLoadExecution.h"
++#include "folly/system/ThreadName.h"
+ 
+ #include <gtest/gtest.h>
+ #include <array>
+@@ -647,9 +650,12 @@ TEST_F(LegacyIndexLoadTest, SyncMaterializationUsesDirectIO) {
+     storage::V1RemoteSource source(context_, paths, {});
+     source.SetLoadContext(proto::common::LoadPriority::LOW, {});
+     const auto old_mode = storage::FileWriter::GetMode();
+-    auto restore =
+-        folly::makeGuard([&] { storage::FileWriter::SetMode(old_mode); });
+-    storage::FileWriter::SetMode(storage::FileWriter::WriteMode::DIRECT);
++    auto restore = folly::makeGuard([&] {
++        storage::FileWriter::Configure(old_mode,
++                                       storage::FileWriter::GetBufferSize());
++    });
++    storage::FileWriter::Configure(storage::FileWriter::WriteMode::DIRECT,
++                                   storage::FileWriter::GetBufferSize());
+     auto read = [](const std::string& path) {
+         std::ifstream input(path, std::ios::binary);
+         return std::vector<uint8_t>(std::istreambuf_iterator<char>(input), {});
+@@ -1706,6 +1712,67 @@ TEST_F(LegacyIndexLoadTest, MidReadCancellationDrainsThenRetriesSameSlot) {
      }
  }
+ 
++TEST(VectorLoadExecutionTest, SkipOperationCancelledWhileQueued) {
++    struct CancelOnDispatch : folly::Executor {
++        folly::CancellationSource source;
++
++        void
++        add(folly::Func task) override {
++            source.requestCancellation();
++            task();
++        }
++    } executor;
++    bool called = false;
++    auto task = RunVectorEngineTask(&executor, [&] { called = true; });
++    EXPECT_THROW(folly::coro::blockingWait(folly::coro::co_withCancellation(
++                     executor.source.getToken(), std::move(task))),
++                 SegcoreError);
++    EXPECT_FALSE(called);
++}
++
++TEST(VectorLoadExecutionTest, SyncWarmupReusesCallerAndLazyPinUsesMiddle) {
++    TestArtifactData data;
++    for (bool warmup : {true, false}) {
++        auto cache = TestIndexCacheConfig();
++        if (!warmup) {
++            cache.meta.cache_warmup_policy =
++                CacheWarmupPolicy::CacheWarmupPolicy_Disable;
++        }
++        const auto caller = std::this_thread::get_id();
++        std::thread::id worker;
++        std::string name;
++        auto load = [&](storage::FileSource&,
++                        const storage::LoadOptions&,
++                        bool async,
++                        folly::Executor* executor)
++            -> folly::coro::Task<std::unique_ptr<KnowhereEngine>> {
++            EXPECT_TRUE(async);
++            auto deserialize = [&] {
++                worker = std::this_thread::get_id();
++                name = folly::getCurrentThreadName().value_or("");
++                throw std::runtime_error("deserialize failed");
++            };
++            co_await RunVectorEngineTask(executor, deserialize);
++            co_return nullptr;
++        };
++        auto attempt = [&] {
++            auto slot = CreateVectorSlot(
++                {std::make_shared<TestArtifactSource>(data), true},
++                {},
++                cache,
++                nullptr,
++                load);
++            slot->PinAllCells(nullptr).get();
++        };
++        EXPECT_THROW(attempt(), std::runtime_error);
++        if (warmup) {
++            EXPECT_EQ(worker, caller);
++        } else {
++            EXPECT_TRUE(name.starts_with("MIDD_SEGC_POOL")) << name;
++        }
++    }
++}
++
+ TEST_F(LegacyIndexLoadTest, VectorHeapAndMmapPreserveNullableAndAllNullRows) {
+     for (bool all_null : {false, true}) {
+         for (bool mmap : {false, true}) {
 ```
 
-**File**: `internal/core/src/index/scalar/json/JsonProjectedHybridIndexBuilderTest.cpp` (modified, +12/-12)
+**File**: `internal/core/src/index/PackedIndexLoadTest.cpp` (modified, +12/-6)
 ```diff
-@@ -119,10 +119,10 @@ TEST(JsonProjectedHybridIndexBuilderTest, LowCardinalityStringsSelectBitmap) {
-     ASSERT_NO_FATAL_FAILURE(ExpectSelector(persisted, ScalarIndexType::BITMAP));
-     const auto& backend = ScalarReaderBackends().Get<std::string_view>(
-         "JsonProjectedHybridVarchar");
--    auto reader = OpenV3(backend,
--                         persisted,
--                         {.row_count = static_cast<int64_t>(raw.size()),
--                          .values = {{JSON_PATH, "/x"}}});
-+    auto reader =
-+        OpenV3(backend,
-+               persisted,
-+               {.row_count = raw.size(), .values = {{JSON_PATH, "/x"}}});
-     ASSERT_NE(reader, nullptr);
-     const auto* json = dynamic_cast<const IJsonIndexReader*>(reader.get());
-     ASSERT_NE(json, nullptr);
-@@ -151,10 +151,10 @@ TEST(JsonProjectedHybridIndexBuilderTest, HighCardinalityNumbersSelectSorted) {
-         ExpectSelector(persisted, ScalarIndexType::STLSORT));
+@@ -222,9 +222,12 @@ TEST(ScalarIndexV3LoadTest, TypedStorageCleanupPrecedesFailedPlanCleanup) {
+ 
+ TEST(ScalarIndexV3AsyncTest, HeapAndMmapPreserveValuesAndNulls) {
+     const auto previous_mode = storage::FileWriter::GetMode();
+-    auto restore_mode =
+-        folly::makeGuard([&] { storage::FileWriter::SetMode(previous_mode); });
+-    storage::FileWriter::SetMode(storage::FileWriter::WriteMode::DIRECT);
++    auto restore_mode = folly::makeGuard([&] {
++        storage::FileWriter::Configure(previous_mode,
++                                       storage::FileWriter::GetBufferSize());
++    });
++    storage::FileWriter::Configure(storage::FileWriter::WriteMode::DIRECT,
++                                   storage::FileWriter::GetBufferSize());
+     milvus::OpContext context;
+     context.runtime_load_priority = 1;
+     for (bool use_async : {false, true}) {
+@@ -748,9 +751,12 @@ TEST(ScalarIndexV3AsyncTest, CancelledPayloadDrainsAndPreparedLoaderRetries) {
+ TEST(ScalarIndexV3LoadTest,
+      BitmapCreateDefersTargetsAndCreatesIndependentReaders) {
+     const auto old_mode = storage::FileWriter::GetMode();
+-    auto restore_mode = folly::makeGuard(
+-        [old_mode] { storage::FileWriter::SetMode(old_mode); });
+-    storage::FileWriter::SetMode(storage::FileWriter::WriteMode::DIRECT);
++    auto restore_mode = folly::makeGuard([old_mode] {
++        storage::FileWriter::Configure(old_mode,
++                                       storage::FileWriter::GetBufferSize());
++    });
++    storage::FileWriter::Configure(storage::FileWriter::WriteMode::DIRECT,
++                                   storage::FileWriter::GetBufferSize());
      const auto& backend =
-         ScalarReaderBackends().Get<double>("JsonProjectedHybridDouble");
--    auto reader = OpenV3(backend,
--                         persisted,
--                         {.row_count = static_cast<int64_t>(raw.size()),
--                          .values = {{JSON_PATH, "/n"}}});
-+    auto reader =
-+        OpenV3(backend,
-+               persisted,
-+               {.row_count = raw.size(), .values = {{JSON_PATH, "/n"}}});
+         ScalarReaderBackends().Get<std::string_view>("BitmapVarchar");
+     std::vector<std::string> values;
+```
+
+**File**: `internal/core/src/index/vector/README.md` (modified, +7/-0)
+```diff
+@@ -41,6 +41,13 @@ operator schedules prefetch concurrently with filtering; merely creating a Reade
+ the engine. The temporary prefetch Reader releases its pin at destruction, after which residency
+ follows the cache policy.
+ 
++With async reads, `RunLegacyLoad` schedules the load on ASYNC_LOAD. The vector loaders
++send blocking file staging to LocalFileIOPool. Knowhere deserialization can synchronously
++read remote streams, so background warmup and on-demand loads run engine calls on MIDDLE.
++Foreground warmup uses the executor driven by the waiting caller, which can itself be
++a MIDDLE worker. Later reloads use MIDDLE. A native call occupies its worker until it
++returns, including time spent waiting for remote data.
++
+ A native lazy-loading backend manages its own data cache. Persisted loads with cache configuration
+ use a non-evictable engine slot for loading admission and resident resource accounting; the slot
+ does not evict the backend or its internal cache. Sparse vectors and VECTOR_ARRAY use the same
+```
+
+**File**: `internal/core/src/index/vector/VectorDiskFamilyTest.cpp` (modified, +8/-3)
+```diff
+@@ -546,7 +546,8 @@ template <typename T>
+ void
+ RunOrdinaryDiskSearch(bool mmap,
+                       bool resident = false,
+-                      bool defer_load = false) {
++                      bool defer_load = false,
++                      bool use_async_load = false) {
+     auto files = storage::LocalDirectory::CreateOwned(
+         "/tmp", "vector_disk_family_XXXXXX", "vector disk family test");
+     const auto raw_path = files->Path() + "/raw";
+@@ -558,7 +559,8 @@ RunOrdinaryDiskSearch(bool mmap,
+               opened,
+               {.mmap = mmap,
+                .tensor = resident ? values.data() : nullptr,
+-               .defer_load = defer_load});
++               .defer_load = defer_load,
++               .use_async_load = use_async_load});
+     ASSERT_NE(opened.base, nullptr);
+     const auto* reader = dynamic_cast<const IVectorReader*>(opened.base.get());
      ASSERT_NE(reader, nullptr);
-     const auto* json = dynamic_cast<const IJsonIndexReader*>(reader.get());
-     ASSERT_NE(json, nullptr);
-@@ -181,10 +181,10 @@ TEST(JsonProjectedHybridIndexBuilderTest,
-     ASSERT_NO_FATAL_FAILURE(ExpectSelector(persisted, ScalarIndexType::BITMAP));
-     const auto& backend =
-         ScalarReaderBackends().Get<double>("JsonProjectedHybridDouble");
--    auto reader = OpenV3(backend,
--                         persisted,
--                         {.row_count = static_cast<int64_t>(raw.size()),
--                          .values = {{JSON_PATH, "/v"}}});
-+    auto reader =
-+        OpenV3(backend,
-+               persisted,
-+               {.row_count = raw.size(), .values = {{JSON_PATH, "/v"}}});
-     ASSERT_NE(reader, nullptr);
-     const auto* json = dynamic_cast<const IJsonIndexReader*>(reader.get());
-     ASSERT_NE(json, nullptr);
+@@ -942,7 +944,10 @@ TEST(VectorDiskCacheTest, NativeLazyEngineUsesAdmissionAndResidentAccounting) {
+ }
+ 
+ TEST(VectorDiskFamilyTest, CachedFloatBuildLoadSearchAndRawCapability) {
+-    RunOrdinaryDiskSearch<float>(false, false, true);
++    for (bool async : {false, true}) {
++        SCOPED_TRACE(async);
++        RunOrdinaryDiskSearch<float>(false, false, true, async);
++    }
+ }
+ 
+ TEST(VectorDiskFamilyTest, FloatBuildLoadSearchAndRawCapability) {
+```
+
+**File**: `internal/core/src/index/vector/VectorDiskLoader.cpp` (modified, +30/-65)
+```diff
+@@ -17,9 +17,7 @@
+ #include "common/OpContext.h"
+ #include "storage/LocalFileIOPool.h"
+ #include "index/vector/VectorDiskLoader.h"
+-#include "index/LegacyIndexLoad.h"
+-#include "index/SingleCellIndexStorageTranslator.h"
+-#include "cachinglayer/Manager.h"
++#include "index/vector/VectorLoadExecution.h"
+ #include "knowhere/index/index_factory.h"
+ #include "index/vector/VectorLoadUtils.h"
+ 
+@@ -334,6 +332,7 @@ MakeEngine(const RuntimeParams& params,
+ // deserialize one reader.
+ folly::coro::Task<std::unique_ptr<KnowhereEngine>>
+ OpenEngine(bool use_async,
++           folly::Executor* executor,
+            storage::FileSource& source,
+            const RuntimeParams& params,
+            const DiskOpenOptions& open_options,
+@@ -347,7 +346,7 @@ OpenEngine(bool use_async,
+     std::optional<KnowhereEngine> owned_engine;
+     bool stream_backend = false;
+     {
+-        auto local_io = [&] {
++        auto engine_task = [&] {
+             local_handle = source.OpenDiskEngineFiles(
+                 storage::DiskEngineFileMode::LocalFiles, plan.engine_names);
+             selected_handle = local_handle;
+@@ -367,11 +366,7 @@ OpenEngine(bool use_async,
+                 selected_handle = stream_handle;
+             }
+         };
+-        if (use_async) {
+-            co_await storage::RunLocalFileIOAsync(local_io, priority);
+-        } else {
+-            local_io();
+-        }
++        co_await RunVectorEngineTask(executor, engine_task);
+     }
+     auto& engine = *owned_engine;
+     const auto prefix = selected_handle->LocalPrefix();
+@@ -383,26 +378,24 @@ OpenEngine(bool use_async,
+             use_async, source, plan, params, prefix, validity_bytes);
+     }
+ 
++    auto import_validity =
++        [&](const knowhere::LoadOptions& options) -> folly::coro::Task<void> {
++        if (options.validity.has_value()) {
++            auto engine_task = [&] {
++                const auto status = engine.native_index.ImportValidity(
++                    *options.validity, options.mmap);
++                if (status != knowhere::Status::success) {
++                    ThrowDeserializeError(status);
++                }
++            };
++            co_await RunVectorEngineTask(executor, engine_task);
++        }
++    };
+     if (plan.state == ArtifactState::EmptyEmbeddingList) {
+         auto empty = co_await DecodeEmptyEmbeddingList(use_async, source);
+         engine.SetDim(empty.dim);
+         engine.SetEmptyEmbListOffsets(std::move(empty.offsets));
+-        if (input.validity.has_value()) {
+-            {
+-                auto local_io = [&] {
+-                    const auto status = engine.native_index.ImportValidity(
+-                        *input.validity, input.mmap);
+-                    if (status != knowhere::Status::success) {
+-                        ThrowDeserializeError(status);
+-                    }
+-                };
+-                if (use_async && params.id_map_mmap.Any()) {
+-                    co_await storage::RunLocalFileIOAsync(local_io, priority);
+-                } else {
+-                    local_io();
+-                }
+-            }
+-        }
++        co_await import_validity(input);
+         ValidateLoadedDimension(params,
+                                 engine.Dim(),
+                                 DimensionSource::PersistedArtifact,
+@@ -414,22 +407,7 @@ OpenEngine(bool use_async,
+                       "dim");
+         }
+         engine.SetDim(*params.runtime_dim);
+-        if (input.validity.has_value()) {
+-            {
+-                auto local_io = [&] {
+-                    const auto status = engine.native_index.ImportValidity(
+-                        *input.validity, input.mmap);
+-                    if (status != knowhere::Status::success) {
+-                        ThrowDeserializeError(status);
+-                    }
+-                };
+-                if (use_async && params.id_map_mmap.Any()) {
+-                    co_await storage::RunLocalFileIOAsync(local_io, priority);
+-                } else {
+-                    local_io();
+-                }
+-            }
+-        }
++        co_await import_validity(input);
+         ValidateLoadedDimension(params,
+                                 engine.Dim(),
+                                 DimensionSource::RuntimeMetadata,
+@@ -486,18 +464,14 @@ OpenEngine(bool use_async,
+                 needs_external_validity =
+                     requirements.value().needs_external_validity;
+             };
+-            if (use_async) {
+-                co_await storage::RunLocalFileIOAsync(inspect, priority);
+-            } else {
+-                inspect();
+-            }
++            co_await RunVectorEngineTask(executor, inspect);
+             if (needs_external_validity) {
+                 input = co_await ReadValidity(
+                     use_async, source, plan, params, prefix, validity_bytes);
+             }
+         }
+         {
+-            auto local_io = [&] {
++            auto engine_task = [&] {
+                 const auto status = engi
+```
+
+---
+
+### Incident Patch 3: `6f8ad495` (2026-12-20)
+**Commit Message**: test: add growing segment reload regression tests for absent text match and geometry fields (#57045)
+
+## Summary
+
+Add deterministic segcore regression unit tests on `master` for growing
+segment reload after schema evolution (related to #56915).
+
+On `master`, PR #53585 restructured growing indexes
+(`FillAbsentFieldsThrough` ->
+`CompleteGrowingRawRange(require_index_flush=true)` ->
+`PublishGrowingIndexesThroughRawReady` -> `FeedGrowingIndexRange` ->
+`growing_indexes_.FlushAll()`) so all three storage reload paths
+(StorageV1/V2/V3) and online `Reopen` already backfill text match
+indexes and `GEOMETRY` R-Tree indexes properly. This PR adds regression
+unit test coverage in `internal/core/unittest/test_schema_reopen.cpp` to
+prevent regressions on `master`, complementing the bugfix backports to
+`3.0` and `2.6`.
+
+### Tests Added (`internal/core/unittest/test_schema_reopen.cpp`)
+- `LoadGrowingBackfillsTextIndexWithDefaultValue`: verifies an absent
+nullable `VARCHAR` field with `default_value` and `enable_match=true`
+immediately matches all historical rows on growing reload and stays
+aligned for post-reload inserts.
+- `LoadGrowingBackfillsTextIndexNullableWithoutDefault`: verifies an
+absent 
+
+**File**: `internal/core/unittest/test_schema_reopen.cpp` (modified, +880/-0)
+```diff
+@@ -10,16 +10,25 @@
+ // or implied. See the License for the specific language governing permissions and limitations under the License
+ 
+ #include <gtest/gtest.h>
++#include <map>
+ #include <memory>
+ #include <numeric>
++#include <optional>
++#include <string>
+ #include <vector>
+ 
++#include "common/Geometry.h"
++#include "common/IndexMeta.h"
+ #include "common/Schema.h"
+ #include "common/Utils.h"
++#include "index/Meta.h"
+ #include "index/contracts/query/INullReader.h"
++#include "index/contracts/query/ISpatialReader.h"
+ #include "index/contracts/query/ITextMatchReader.h"
++#include "knowhere/comp/index_param.h"
+ #include "segcore/SegmentGrowingImpl.h"
+ #include "test_utils/DataGen.h"
++#include "test_utils/SegcoreConfigUtils.h"
+ #include "test_utils/storage_test_utils.h"
+ 
+ using namespace milvus;
+@@ -307,3 +316,874 @@ TEST_F(SchemaReopenTest, ReopenBuildsTextIndexesForMultipleNewFields) {
+     ASSERT_NE(default_null_reader, nullptr);
+     EXPECT_EQ(default_null_reader->IsNotNull().count(), static_cast<size_t>(N));
+ }
++
++namespace {
++
++constexpr int64_t kTextCommitAfterTestMs = 60 * 60 * 1000;
++
++SegmentGrowingPtr
++CreateGrowingSegmentWithTextCommitInterval(
++    SchemaPtr schema,
++    int64_t commit_interval_ms,
++    IndexMetaPtr index_meta = milvus::empty_index_meta,
++    int64_t segment_id = 1) {
++    ScopedSegcoreConfigRestore restore;
++    SegcoreConfig::default_config().set_growing_text_commit_interval_ms(
++        commit_interval_ms);
++    return CreateGrowingSegment(
++        std::move(schema), std::move(index_meta), segment_id);
++}
++
++void
++AppendStringFieldData(InsertRecordProto* insert_record,
++                      FieldId field_id,
++                      const std::string& field_name,
++                      DataType data_type,
++                      const std::vector<std::string>& values,
++                      const std::vector<bool>& valid_data) {
++    auto* fd = insert_record->add_fields_data();
++    fd->set_field_id(field_id.get());
++    fd->set_field_name(field_name);
++    fd->set_type(static_cast<proto::schema::DataType>(data_type));
++    auto* scalars = fd->mutable_scalars();
++    auto* strings = scalars->mutable_string_data();
++    for (const auto& val : values) {
++        strings->add_data(val);
++    }
++    for (bool v : valid_data) {
++        scalars->add_valid_data(v);
++    }
++}
++
++void
++AppendGeometryFieldData(InsertRecordProto* insert_record,
++                        FieldId field_id,
++                        const std::string& field_name,
++                        const std::vector<std::string>& wkb_values,
++                        const std::vector<bool>& valid_data) {
++    auto* fd = insert_record->add_fields_data();
++    fd->set_field_id(field_id.get());
++    fd->set_field_name(field_name);
++    fd->set_type(proto::schema::DataType::Geometry);
++    auto* scalars = fd->mutable_scalars();
++    auto* geoms = scalars->mutable_geometry_data();
++    for (const auto& wkb : wkb_values) {
++        geoms->add_data(wkb);
++    }
++    for (bool v : valid_data) {
++        scalars->add_valid_data(v);
++    }
++}
++
++}  // namespace
++
++// #56915: Growing segment reload from binlogs written before AddField adds a
++// nullable enable_match VARCHAR with default_value must backfill the growing
++// text index for historical rows (and publish them immediately via FlushAll)
++// and preserve doc-offset alignment for subsequent inserts.
++TEST_F(SchemaReopenTest, LoadGrowingBackfillsTextIndexWithDefaultValue) {
++    auto schema_v2 = std::make_shared<Schema>();
++    schema_v2->AddDebugField(
++        "vec", DataType::VECTOR_FLOAT, 128, knowhere::metric::L2);
++    auto pk_fid = schema_v2->AddDebugField("pk", DataType::INT64);
++    std::map<std::string, std::string> analyzer_params;
++    DefaultValueType default_value;
++    default_value.set_string_data("sample default text");
++    auto text_fid =
++        schema_v2->AddDebugVarcharField(FieldName("text_content"),
++                                        DataType::VARCHAR,
++                                        /*max_length=*/65535,
++                                        /*nullable=*/true,
++                                        /*enable_match=*/true,
++                                        /*enable_analyzer=*/true,
++                                        analyzer_params,
++                                        std::make_optional(default_value));
++    schema_v2->set_primary_field_id(pk_fid);
++    schema_v2->set_schema_version(2);
++
++    auto segment =
++        CreateGrowingSegmentWithTextCommitInterval(schema_v2, /*interval=*/0);
++    auto* seg_impl = dynamic_cast<SegmentGrowingImpl*>(segment.get());
++    ASSERT_NE(seg_impl, nullptr);
++
++    constexpr int64_t N = 20;
++    auto dataset = DataGen(schema_v1_, N, /*seed=*/21);
++    LoadGeneratedDataIntoSegment(dataset, seg_impl);
++    ASSERT_EQ(segment->get_row_count(), N);
++
++    milvus::OpContext op_ctx;
++    auto pw = seg_impl->PinGrowingIndex(&op_ctx, text_fid);
++    ASSERT_TRUE(static_cast<bool>(pw));
++    EXP
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #55464** (2026-11-12): test: [cp 3.0] harden REST import correctness and completion polling (@zhuwenxing)
-- **PR #55463** (2026-11-12): test: harden REST import correctness and completion polling (@zhuwenxing)
-- **PR #55453** (2026-11-12): fix: align 3.0 mixed E2E test label gates with CI routing (@zhikunyao)
-- **PR #55444** (2026-11-12): enhance: [3.0] Avoid redundant sealed worker PK candidates (@weiliu1031)
-- **PR #55442** (2026-11-12): enhance: Enable Storage V3 by default (@jiaqizho)
-- **PR #55440** (2026-11-12): enhance: [cp3.0] decode struct string sub-field into one buffer per row (@xaxys)
+- **PR #57126** (2026-12-19): fix: isolate vector deserialization from local file I/O and size workers by CPU (@sparknack)
+- **PR #57120** (closed): fix: list clients again when they resume after the info TTL (@AyusK4)
+- **PR #57111** (closed): fix: read zilliz model client config case-insensitively and make its timeouts configurable (@xiaofan-luan)
+- **PR #57107** (2026-12-18): fix: zilliz model client connect timeout, TLS config keys and configurable timeouts (@xiaofan-luan)
+- **PR #57104** (2026-12-18): enhance: [cp3.0] replace shared CGO Future cancellation monitoring with context callbacks (@sijie-ni-0214)
+- **PR #57101** (2026-12-18): enhance: use merr.Combine in import v3 failedHandler and gate CMEK import test stages (@xaxys)
 
 ---
 
@@ -2427,66 +2770,62 @@ and two expected compilation failu
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test: add PyUDF search, lifecycle and runtime regression coverage (#55386)
+## X. propagate op_ctx cancellation in growing segment load
 
 **RULE**:
-When implementing operations in `tests/python_client/base/client_v2_pyudf_base.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/core/src/segcore/MemoryPlannerFooterReuseTest.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `34e03edc`: test: add PyUDF search, lifecycle and runtime regression coverage (#55386). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `abd4c4d2`: propagate op_ctx cancellation in growing segment load. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/python_client/base/client_v2_pyudf_base.py`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/core/src/segcore/MemoryPlannerFooterReuseTest.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-"""Owned wheel, collection and permission lifecycles for PyUDF SDK cases."""
+#include <functional>
+#include <unordered_set>
+#include <folly/CancellationToken.h>
+#include "common/OpContext.h"
+    std::function<void()> on_data_read;
+            if (counts_->on_data_read) {
+                counts_->on_data_read();
+            }
+        : CountedFileSystem(std::move(data),
+                            std::vector<std::string>{std::move(key)}) {
+    }
+    CountedFileSystem(std::shared_ptr<arrow::Buffer> data,
+                      std::vector<std::string> keys)
+          keys_(keys.begin(), keys.end()) {
+        if (counts->fail_opens || keys_.find(path) == keys_.end()) {
+    std::unordered_set<std::string> keys_;
+TEST_F(MemoryPlannerFooterReuseTest, LoadWithStrategyPreCancelled) {
+    folly::CancellationSource cancel_source;
+    cancel_source.requestCancellation();
+    milvus::OpContext op_ctx(cancel_source.getToken());
 
-import io
-import time
-from contextlib import ExitStack, contextmanager
+    const int opens_before = fs_->counts->opens.load();
+    const int data_reads_before = fs_->counts->data_reads.load();
+    auto channel = std::make_shared<ArrowReaderChannel>(2);
 
-import grpc
-import pytest
-from base.client_v2_base import TestMilvusClientV2Base
-from common import common_func as cf
-from common.common_type import CheckTasks
-from common.pyudf_helpers import build_wheel
-from pymilvus import DataType, FunctionChain, FunctionChainStage, MilvusClient
-from pymilvus.function_chain import col
-from pymilvus.function_chain.chain import FunctionChainExpr
-
-
-class PyUDFClientBase(TestMilvusClientV2Base):
-    """Share fixture ownership without importing or inheriting collected tests."""
-
-    dim = 2
-    vector_field = "vector"
-    scalar_field = "ts"
-
-    @staticmethod
-    def _pyudf_management_config(request, key):
-        import requests
-
-        endpoint = request.config.getoption("--pyudf-management-endpoint")
-        assert endpoint, "requires --pyudf-management-endpoint pointing to the coordinator management service"
-        response = requests.get(
-            endpoint.rstrip("/") + "/management/config/get",
-            params={"keys": key},
-            timeout=10,
-        )
-        response.raise_for_st
+    try {
+        LoadWithStrategy({kKey},
+                         channel,
+                         1024,
+                         std::make_unique<ParallelDegree
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
-// Anti-pattern to NEVER write (induced failure mode):
-// Defect-prone omission of boundary validation
+// Induced defect failure mode:
+          key_(std::move(key)) {
+        if (counts->fail_opens || path != key_) {
+    std::string key_;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `34e03edc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `abd4c4d2` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

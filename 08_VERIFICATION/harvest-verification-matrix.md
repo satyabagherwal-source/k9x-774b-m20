@@ -20617,3 +20617,6 @@
 | `CYCLE-20261220-1VEP` | `2026-12-20T17:47:10.273Z` | `topgrade-rs/topgrade` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15159` | Yes (`26589124...`) |
 | `CYCLE-20261220-IKSU` | `2026-12-20T18:00:09.678Z` | `pulumi/pulumi` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/pulumi-pulumi-learnings.md` | Yes (`b28a1bf8...`) |
 | `CYCLE-20261220-XXZB` | `2026-12-20T18:12:06.599Z` | `restatedev/restate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15160` | Yes (`694dbfca...`) |
+| `CYCLE-20261220-DP37` | `2026-12-20T18:24:21.571Z` | `chen9965/shift` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15161` | Yes (`d62231a2...`) |
+| `CYCLE-20261220-DZZP` | `2026-12-20T18:24:35.701Z` | `aws/aws-cdk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15162` | Yes (`c4901681...`) |
+| `CYCLE-20261220-E3M0` | `2026-12-20T18:24:40.392Z` | `milvus-io/milvus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15163` | Yes (`fae993a6...`) |

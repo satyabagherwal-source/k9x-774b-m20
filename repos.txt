@@ -6100,3 +6100,7 @@ https://github.com/kokonut-labs/kokonutui
 # --- Automatically Discovered by AI Scout Engine [2026-12-20T16:59:00.927Z] ---
 # [AI-AGENTS] doorlessai/explainer-video (2581 score) - Recreate the visual styles of 100+ viral YouTube 3D & animation channels (Vox, K
 https://github.com/doorlessai/explainer-video
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-20T18:24:14.777Z] ---
+# [AI-AGENTS] chen9965/shift (977 score) - Open-source coding agent harness. Run competing patches in parallel, design test
+https://github.com/chen9965/shift

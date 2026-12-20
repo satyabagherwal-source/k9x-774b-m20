@@ -20650,3 +20650,6 @@ Every entry in this ledger must capture:
 | `learn-github-topgrade-rs-topgrade` | `https://github.com/topgrade-rs/topgrade` | `8f08ff60` | Multi-dimensional audit evidence | 2026-12-20T17:47:10.279Z |
 | `learn-github-pulumi-pulumi` | `https://github.com/pulumi/pulumi` | `c3965b3f` | Multi-dimensional audit evidence | 2026-12-20T18:00:09.683Z |
 | `learn-github-restatedev-restate` | `https://github.com/restatedev/restate` | `c166b906` | Multi-dimensional audit evidence | 2026-12-20T18:12:06.603Z |
+| `learn-github-chen9965-shift` | `https://github.com/chen9965/shift` | `775136b4` | Multi-dimensional audit evidence | 2026-12-20T18:24:21.578Z |
+| `learn-github-aws-aws-cdk` | `https://github.com/aws/aws-cdk` | `247af66b` | Multi-dimensional audit evidence | 2026-12-20T18:24:35.707Z |
+| `learn-github-milvus-io-milvus` | `https://github.com/milvus-io/milvus` | `6f8ad495` | Multi-dimensional audit evidence | 2026-12-20T18:24:40.397Z |

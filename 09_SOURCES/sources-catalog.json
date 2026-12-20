@@ -4803,10 +4803,10 @@
     "repository": "aws/aws-cdk",
     "platform": "github",
     "sourceUrl": "https://github.com/aws/aws-cdk",
-    "sourceVersion": "c6986a83",
+    "sourceVersion": "247af66b",
     "license": "Apache-2.0",
-    "contentHash": "5b369bf05a4c62dfbe28824f1c9f0b0b1280eac07b52e8b9666b8b2606010aa7",
-    "lastHarvestedAt": "2026-12-19T14:36:42.121Z",
+    "contentHash": "c49016816d0b77e188ee14c96a3329bf88e9bcdf3c17418e19594ed4f6ea9f78",
+    "lastHarvestedAt": "2026-12-20T18:24:35.707Z",
     "learningId": "learn-github-aws-aws-cdk"
   },
   "cockroachdb-cockroach": {
@@ -6673,10 +6673,10 @@
     "repository": "milvus-io/milvus",
     "platform": "github",
     "sourceUrl": "https://github.com/milvus-io/milvus",
-    "sourceVersion": "db05521d",
+    "sourceVersion": "6f8ad495",
     "license": "Apache-2.0",
-    "contentHash": "d7ed2b28170d5afbe536874adf840ac187d7d15864e0fabb96f7dc2713f6aeea",
-    "lastHarvestedAt": "2026-12-19T11:08:17.714Z",
+    "contentHash": "fae993a6c1b443974d3d229e1a91e4d393642687bfe55733bc78220fd08b1c8b",
+    "lastHarvestedAt": "2026-12-20T18:24:40.397Z",
     "learningId": "learn-github-milvus-io-milvus"
   },
   "ynqa-jnv": {
@@ -15218,5 +15218,15 @@
     "contentHash": "c4c61b76f1803e013b7de735a0ba70e7118e3a9a5db72f75efaf521fcdf32912",
     "lastHarvestedAt": "2026-12-20T16:59:08.403Z",
     "learningId": "learn-github-doorlessai-explainer-video"
+  },
+  "chen9965-shift": {
+    "repository": "chen9965/shift",
+    "platform": "github",
+    "sourceUrl": "https://github.com/chen9965/shift",
+    "sourceVersion": "775136b4",
+    "license": "MIT",
+    "contentHash": "d62231a20c611f8605381f744a07809a39cf7092b1ba38b536b2df785609e609",
+    "lastHarvestedAt": "2026-12-20T18:24:21.578Z",
+    "learningId": "learn-github-chen9965-shift"
   }
 }

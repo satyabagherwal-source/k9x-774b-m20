@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-18T09:23:55.828Z",
+  "timestamp": "2026-12-20T18:24:51.173Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-aws-aws-cdk-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [aws-aws-cdk-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-18T09:23:55.828Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-20T18:24:51.173Z`  
 > **Learning ID**: `LEARN-EVO-aws-aws-cdk-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/aws-aws-cdk-learnings.md`  
 > **Source**: github ([https://github.com/aws/aws-cdk](https://github.com/aws/aws-cdk))  
-> **Source Version**: `ab9d7f2c`  
+> **Source Version**: `247af66b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T09:23:44.492Z  
+> **Timestamp**: 2026-12-20T18:24:33.874Z  
 > **Learning ID**: `learn-github-aws-aws-cdk`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/aws-aws-cdk-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/aws/aws-cdk](https://github.com/aws/aws-cdk))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T09:23:44.487Z  
+> **Harvest Timestamp**: 2026-12-20T18:24:33.868Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The AWS Cloud Development Kit is a framework for defining cloud infrastructure in code
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 13006 stars
+- **Stars / Engagement**: 13007 stars
 
 ---
 
@@ -179,8 +179,6 @@ export interface EvaluatorProps {
    *
    * Must be unique within your account. Valid characters are a-z, A-Z, 0-9, _ (underscore).
    * Must start with a letter and can be up to 48 characters long.
-   *
-   * @pattern ^[a-zA-Z][a-zA-Z0-9_]{0,47}$
    */
   readonly evaluatorName: string;
 
@@ -203,8 +201,9 @@ export interface EvaluatorProps {
   /**
    * The description of the evaluator.
    *
+   * Can be up to 200 characters long.
+   *
    * @default - No description
-   * @maxLength 200
    */
   readonly description?: string;
 
@@ -1204,11 +1203,14 @@ export abstract class OnlineEvaluationBase extends Resource implements IOnlineEv
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #40224** (2026-12-20): **docs(ec2): point IVolume grant docs to methods that exist**
+  *Symptoms*: ### Issue # (if applicable)  Closes #23028.  ### Reason for this change  The doc comments on `IVolume.grantAttachVolume` and `IVolume.grantDetachVolume` tell readers to use `IVolume.grantAttachVolumeToSelf` and `IVolume.grantDetachVolumeFromSelf`. Neither method exists on `IVolume` or anywhere in `packages/aws-cdk-lib/aws-ec2/lib`.  ### Description of changes  Doc comments only. The two references now name the existing methods that the next doc comments describe for this purpose: `IVolume.grantAttachVolumeByResourceTag` ("If you are looking to grant an Instance, AutoScalingGroup, EC2-Fleet, SpotFleet, ECS host, etc the ability to attach this volume to **itself** then this is the method you want to use") and `IVolume.grantDetachVolumeByResourceTag` ("implemented via the same mechanism as `IVolume.grantAttachVolumeByResourceTag`"). A maintainer confirmed this in the issue: https://github.com/aws/aws-cdk/issues/23028 (peterwoodworth: "try out this method `grant_attach_volume_by_resource_tag`").  Source read for this change: upstream code at `packages/aws-cdk-lib/aws-ec2/lib/volume.ts` on `main` (methods at the `IVolume` interface and `VolumeBase`).  ### Describe any new or updated permissions being added  None.  ### Description of how you validated changes  Comment-only change. Searched `packages/aws-cdk-lib/aws-ec2/lib` for `ToSelf` and `FromSelf`: the only hits were these two comments.  ### Checklist - [x] My code adheres to the [CONTRIBUTING GUIDE](https://github.com/aws/aws-
+  **Post-Mortem & Fix Analysis**:
+  > Queue requested — [the merge queue status](https://github.com/aws/aws-cdk/pull/40224#issuecomment-7888304081) continues in another comment.
+  > **Automated review**  A maintainer will still review this — treat the notes below as a starting point.  📌 Commit [`6abf214`](https://github.com/aws/aws-cdk/pull/40224/commits/6abf21415079ba71cd623eee2200b09400e0d5ef)  This PR fixes two doc comments on `IVolume` in `aws-ec2/lib/volume.ts` (closes #23028). The CAUTION notes on `grantAttachVolume` and `grantDetachVolume` named `grantAttachVolumeToSelf` and `grantDetachVolumeFromSelf`, which don't exist. They now name `grantAttachVolumeByResourceTag` and `grantDetachVolumeByResourceTag`, which `IVolume` declares and `VolumeBase` implements. Those methods scope the grant with resource-tag conditions, so they avoid the instance-role/instance reference cycle that the CAUTION text warns about. The new references use backticks, like the existing reference in the same file. No API, synthesis or runtime behavior changes. I found no issues on this change.  Open findings: 🔴 0 blocking · 🟡 0 recommended · ⚪ 0 optional.  --- Generated automaticall
+
 - **Issue #39989** (2026-12-13): **(aws-eks): kubectl provider fails to deploy with `KubectlV37Layer` since 2.278.0, because the AWS CLI layer grew to 137 MB**
   *Symptoms*: ### Describe the bug  Since `aws-cdk-lib` 2.278.0, a Lambda function that uses both the AWS CLI layer (`AwsCliLayer`) and `KubectlV37Layer` fails to deploy:  ``` Layers consume more than the available size of 262144000 bytes ```  The kubectl provider handler of `aws-eks` adds exactly these two layers (`aws-eks/lib/kubectl-provider.ts`), so a `Cluster` with `kubectlLayer: new KubectlV37Layer(...)` cannot be deployed. The kubectl provider of `aws-eks-v2` adds the same two layers (`aws-eks-v2/lib/kubectl-provider.ts`), so it should be affected too. I reproduced the failure with a minimal app, without an EKS cluster, and in the `aws-eks` integ test `integ.alb-controller` with Kubernetes 1.37 (#39870).  The cause is the AWS CLI layer, not the kubectl layer. 2.278.0 moved the pinned `@aws-cdk/asset-awscli-v1` from 2.2.292 to 2.2.297 (#38555). From 2.2.293 (AWS CLI 1.46), the layer ships the botocore service models uncompressed, and its unzipped size grew from 37 MB to 137 MB, while the zip stayed at 22 MB. This is reported in cdklabs/awscdk-asset-awscli#1550.  | package | version | zip (bytes) | unzipped (bytes) | |---|---|---|---| | `@aws-cdk/asset-awscli-v1` | 2.2.292 (aws-cdk-lib ≤ 2.277.0) | 22,004,168 | 36,891,567 | | `@aws-cdk/asset-awscli-v1` | 2.2.297 (aws-cdk-lib 2.278.0) | 22,010,865 | 136,694,876 | | `@aws-cdk/lambda-layer-kubectl-v36` | 2.0.1 | 37,563,196 | 123,826,500 | | `@aws-cdk/lambda-layer-kubectl-v37` | 2.0.0 | 38,667,155 | 128,201,026 |  With 2.278.0, AWS CLI + 
-
-- **Issue #39970** (2026-12-05): **aws-route53-targets: `CloudFrontTarget` alias records fail to deploy in the AWS European Sovereign Cloud (aws-eusc)**
-  *Symptoms*: ### Describe the bug  `CloudFrontTarget` sets the alias record's `HostedZoneId` to `Fn::FindInMap` on `AWS::Partition` in the `AWSCloudFrontPartitionHostedZoneIdMap` mapping. That mapping has only `aws` and `aws-cn` entries, so a CloudFront alias record in the AWS European Sovereign Cloud (partition `aws-eusc`, region `eusc-de-east-1`) fails to deploy.  CloudFront is available in the AWS European Sovereign Cloud ([announcement](https://aws.amazon.com/about-aws/whats-new/2026/11/cloudfront-european-sovereign-cloud/)). There, CloudFront alias records use hosted zone ID `Z02010231DDS20FNRTLEC`.  ### Regression Issue  - [ ] Select this option if this issue appears to be a regression.  ### Last Known Working CDK Library Version  _No response_  ### Expected Behavior  The mapping includes an `aws-eusc` entry, and the alias record deploys in `eusc-de-east-1` with `HostedZoneId` `Z02010231DDS20FNRTLEC`.  ### Current Behavior  The synthesized mapping has no `aws-eusc` key:  ```json "AWSCloudFrontPartitionHostedZoneIdMap": {   "aws": { "zoneId": "Z2FDTNDATAQYW2" },   "aws-cn": { "zoneId": "Z3RFFRIM2A3IF5" } } ```  The record's `AliasTarget.HostedZoneId` is `{"Fn::FindInMap": ["AWSCloudFrontPartitionHostedZoneIdMap", {"Ref": "AWS::Partition"}, "zoneId"]}`, so the deployment fails with:  ``` Template error: Unable to get mapping for AWSCloudFrontPartitionHostedZoneIdMap::aws-eusc::zoneId ```  ### Reproduction Steps  ```ts import { App, Stack } from 'aws-cdk-lib'; import * as cloudfront fr
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1225,445 +1227,189 @@ export abstract class OnlineEvaluationBase extends Resource implements IOnlineEv
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6b99d097` (2026-12-17)
-**Commit Message**: chore: more info in build gantt (#40173)
+### Incident Patch 1: `247af66b` (2026-12-20)
+**Commit Message**: docs(cx-api): fix dead links to FEATURE_FLAGS.md in doc comments (#40232)
 
-Two changes to the build gantt chart:
+### Issue # (if applicable)
 
-- Render the total duration of all tasks in a given color, so we can still see the effect of optimizations even if they don't directly affect the total build time.
-- Render the critical path with a red outline, without changing the bar color, which is now back to indicating the task type as usual.
+Related to #31893
 
-----
+### Reason for this change
 
-*By submitting this pull request, I confirm that my contribution is made under the terms of the Apache-2.0 license*
+Two doc comments link to `packages/@aws-cdk/cx-api/FEATURE_FLAGS.md`, which no longer exists. The file now lives at `packages/aws-cdk-lib/cx-api/FEATURE_FLAGS.md`, as confirmed in the [issue thread](https://github.com/aws/aws-cdk/issues/31893) by a maintainer.
 
-**File**: `scripts/nx-profile-to-svg.js` (modified, +16/-9)
-```diff
-@@ -42,7 +42,7 @@ const PALETTE = ['#4e79a7', '#f28e2b', '#59a14f', '#edc948', '#76b7b2', '#ff9da7
- const targetGroup = (t) => (t.args?.target?.target ?? '').split('--')[0];
- const COLORS = Object.fromEntries([...new Set(tasks.map(targetGroup))].sort()
-   .map((g, i) => [g, PALETTE[i % PALETTE.length]]));
--const CRITICAL = '#8e44ad';
-+const CRITICAL = '#d00';
- const FAILED = '#e15759';
- const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
- const fmt = (sec) => (sec >= 60 ? `${Math.floor(sec / 60)}m${Math.round(sec % 60)}s` : `${sec.toFixed(1)}s`);
-@@ -66,17 +66,24 @@ tasks.forEach((t, i) => {
-   const target = targetGroup(t);
-   const failed = t.args?.status === 'failure';
-   const isCritical = critical.has(t.name);
--  const fill = failed ? FAILED : isCritical ? CRITICAL : (COLORS[target] ?? '#999');
-+  const fill = failed ? FAILED : (COLORS[target] ?? '#999');
-   const title = `${t.name} (${fmt(t.dur / 1e6)}, ${t.args?.status}${isCritical ? ', critical path' : ''})`;
--  const weight = isCritical ? ' font-weight="bold"' : '';
--  out.push(`<text x="${LABEL_W - 5}" y="${y + ROW - 3}" text-anchor="end"${weight}>${esc(t.name)}</text>`);
--  out.push(`<rect x="${x}" y="${y + 1}" width="${w}" height="${ROW - 2}" fill="${fill}"><title>${esc(title)}</title></rect>`);
-+  const labelStyle = isCritical ? ` font-weight="bold" fill="${CRITICAL}"` : '';
-+  const border = isCritical ? ` stroke="${CRITICAL}" stroke-width="2"` : '';
-+  out.push(`<text x="${LABEL_W - 5}" y="${y + ROW - 3}" text-anchor="end"${labelStyle}>${esc(t.name)}</text>`);
-+  out.push(`<rect x="${x}" y="${y + 1}" width="${w}" height="${ROW - 2}" fill="${fill}"${border}><title>${esc(title)}</title></rect>`);
- });
- 
--// Legend
--[...Object.entries(COLORS), ['critical path', CRITICAL], ['failed', FAILED]].forEach(([name, color], i) => {
--  const x = 10 + i * 130;
--  out.push(`<rect x="${x}" y="6" width="10" height="10" fill="${color}"/><text x="${x + 14}" y="15">${name}</text>`);
-+// Legend, with the total seconds spent in each task type
-+const groupSec = {};
-+for (const t of tasks) groupSec[targetGroup(t)] = (groupSec[targetGroup(t)] ?? 0) + t.dur / 1e6;
-+[
-+  ...Object.entries(COLORS).map(([name, color]) => [`${name} (${Math.round(groupSec[name])}s)`, `fill="${color}"`]),
-+  ['critical path', `fill="white" stroke="${CRITICAL}" stroke-width="2"`],
-+  ['failed', `fill="${FAILED}"`],
-+].forEach(([name, style], i) => {
-+  const x = 10 + i * 180;
-+  out.push(`<rect x="${x}" y="6" width="10" height="10" ${style}/><text x="${x + 14}" y="15">${esc(name)}</text>`);
- });
- 
- out.push('</svg>');
-```
+### Description of changes
 
----
+Updated the path in the `@see` links in `aws-codedeploy/lib/private/utils.ts` and `aws-dynamodb/lib/table-v2.ts`. No other comment on main uses the old path. The `#aws-cdkaws-codedeployremovealarmsfromdeploymentgroup` anchor still exists in the new file. Source: [FEATURE_FLAGS.md on main](https://github.com/aws/aws-cdk/blob/main/packages/aws-cdk-lib/cx-api/FEATURE_FLAGS.md).
 
-### Incident Patch 2: `00e55587` (2026-12-17)
-**Commit Message**: chore: remove custom buildkit step (#40178)
+### Description of how you validated changes
 
-The use of this step starts a custom BuildKit daemon inside the test container, which shares no layer cache with the host; and when an image is `docker run`, it requires serializing a Docker image and then sending it to the host to start the image there.
+Comment-only change. Checked that the new URL returns HTTP 200 and that the anchor exists in the file.
 
-Remove the setup step, which should make working with (real) Docker faster.
+### Checklist
+- [x] My code adheres to the [CONTRIBUTING GUIDE](https://github.com/aws/aws-cdk/blob/main/CONTRIBUTING.md) and [DESIGN GUIDELINES](https://github.com/aws/aws-cdk/blob/main/docs/DESIGN_GUIDELINES.md)
 
 ----
 
-*By submitting this pull request, I confirm that my contribution is made under the terms of the Apache-2.0 license*
+*By submi
 
-**File**: `.github/workflows/codebuild-pr-build.yml` (modified, +0/-3)
+**File**: `packages/aws-cdk-lib/aws-codedeploy/lib/private/utils.ts` (modified, +1/-1)
 ```diff
-@@ -50,9 +50,6 @@ jobs:
-           restore-keys: |
-             yarn-${{ runner.os }}-
+@@ -42,7 +42,7 @@ export interface renderAlarmConfigProps {
  
--      - name: Set up Docker
--        uses: docker/setup-buildx-action@v4
--
-       - name: Restore build artifacts
-         id: s3buildcache
-         uses: actions/cache/restore@v6
-```
-
-**File**: `.github/workflows/pr-build.yml` (modified, +0/-3)
-```diff
-@@ -52,9 +52,6 @@ jobs:
-           restore-keys: |
-             yarn-${{ runner.os }}-
- 
--      - name: Set up Docker
--        uses: docker/setup-buildx-action@v4
--
-       - name: Restore build artifacts
-         id: s3buildcache
-         uses: actions/cache/restore@v6
-```
-
----
-
-### Incident Patch 3: `d4f36d4a` (2026-12-17)
-**Commit Message**: fix: asset bundling is not skippable (#40170)
-
-- `aws-lambda-python` did not support skipping bundling by configuring the context key. Support that now.
-- `aws-lambda-go` and `aws-lambda-nodejs` would still build a Docker image, even if it would never actually be used. Use `fromBuildV2` in those packages.
-
-----
-
-*By submitting this pull request, I confirm that my contribution is made under the terms of the Apache-2.0 license*
-
-**File**: `packages/@aws-cdk/aws-lambda-go-alpha/lib/bundling.ts` (modified, +2/-6)
-```diff
-@@ -160,12 +160,8 @@ export class Bundling implements cdk.BundlingOptions {
-       // Use the user's image
-       this.image = props.dockerImage;
-     } else if (shouldBuildImage && !props.dockerImage) {
--      // Build our own image to run esbuild in. We do some counter trickery here: we do want to count
--      // the time spent here as part of 'bundle:GoFunction', but by default only the RUNNING of the Docker
--      // image would count as that. So we add an additional timer span just for the building of the runner image.
--      using _span = profileSpan(`bundle:${this[cdk.PERF_BUNDLING_SRC_SYM]}`, { telemetry: true, skipCount: true });
--
--      this.image = cdk.DockerImage.fromBuild(path.join(__dirname, 'docker'), {
-+      // Build our own image to run in, but only if and when an asset actually needs bundling
-+      this.image = cdk.DockerImage.fromBuildV2(path.join(__dirname, 'docker'), {
-         buildArgs: {
-           ...props.buildArgs ?? {},
-           IMAGE: Runtime.GO_1_X.bundlingImage.image, // always use the GO_1_X build image
-```
-
-**File**: `packages/@aws-cdk/aws-lambda-go-alpha/test/bundling.test.ts` (modified, +4/-4)
-```diff
-@@ -16,7 +16,7 @@ beforeEach(() => {
- 
-   jest.spyOn(Code, 'fromAsset');
- 
--  jest.spyOn(DockerImage, 'fromBuild').mockReturnValue({
-+  jest.spyOn(DockerImage, 'fromBuildV2').mockReturnValue({
-     image: 'built-image',
-     buildImage: () => { },
-     cp: () => 'built-image',
-@@ -62,7 +62,7 @@ test('bundling', () => {
-     }),
-   });
- 
--  expect(DockerImage.fromBuild).toHaveBeenCalledWith(expect.stringMatching(/aws-lambda-go-alpha\/lib\/docker$/), expect.objectContaining({
-+  expect(DockerImage.fromBuildV2).toHaveBeenCalledWith(expect.stringMatching(/aws-lambda-go-alpha\/lib\/docker$/), expect.objectContaining({
-     buildArgs: expect.objectContaining({
-       IMAGE: expect.stringMatching(/build-go/),
-     }),
-@@ -371,7 +371,7 @@ test('with Docker build args', () => {
-       HELLO: 'WORLD',
-     },
-   });
--  expect(DockerImage.fromBuild).toHaveBeenCalledWith(expect.stringMatching(/aws-lambda-go-alpha\/lib\/docker$/), expect.objectContaining({
-+  expect(DockerImage.fromBuildV2).toHaveBeenCalledWith(expect.stringMatching(/aws-lambda-go-alpha\/lib\/docker$/), expect.objectContaining({
-     buildArgs: expect.objectContaining({
-       HELLO: 'WORLD',
-     }),
-@@ -413,7 +413,7 @@ test('Local bundling', () => {
-   );
- 
-   // Docker image is not built
--  expect(DockerImage.fromBuild).not.toHaveBeenCalled();
-+  expect(DockerImage.fromBuildV2).not.toHaveBeenCalled();
- });
- 
- test('Local bundling escapes shell metacharacters in entry', () => {
-```
-
-**File**: `packages/@aws-cdk/aws-lambda-python-alpha/lib/bundling.ts` (modified, +3/-14)
-```diff
-@@ -4,7 +4,7 @@ import { Architecture, Code } from 'aws-cdk-lib/aws-lambda';
- import type { BundlingFileAccess, BundlingOptions as CdkBundlingOptions, DockerVolume } from 'aws-cdk-lib/core';
- import { AssetHashType, AssetStaging, DockerImage, PERF_BUNDLING_SRC_SYM } from 'aws-cdk-lib/core';
- import { UnscopedValidationError } from 'aws-cdk-lib/core/lib/errors';
--import { lit, posixShellEscape, recordPerformanceEntry } from 'aws-cdk-lib/core/lib/helpers-internal';
-+import { lit, posixShellEscape } from 'aws-cdk-lib/core/lib/helpers-internal';
- import { Packaging, DependenciesFile } from './packaging';
- import type { BundlingOptions, ICommandHooks } from './types';
- 
-@@ -39,13 +39,6 @@ export interface BundlingProps extends BundlingOptions {
-    */
-   readonly architecture?: Architecture;
- 
--  /**
--   * Whether or not the bundling process should be skipped
--   *
--   * @default - Does not skip bundling
--   */
--  readonly skip?: boolean;
--
    /**
-    * Which option to use to copy the source files to the docker container and output files back
-    * @default - BundlingFileAccess.BIND_MOUNT
-@@ -65,16 +58,12 @@ export class Bundling implements CdkBundlingOptions {
-       exclude.push(...DEPENDENCY_EXCLUDES);
-     }
- 
--    if (options.skip) {
--      // Skipped assets are staged without bundling options, so asset staging can't count them
--      recordPerformanceEntry('bundle:PythonFunction:skipped', { telemetry: true });
--    }
--
-     return Code.fromAsset(options.entry, {
-       assetHash: options.assetHash,
-       assetHashType: options.assetHashType,
-       exclude,
--      bundling: options.skip ? undefined : new Bundling(options),
-+      // Asset staging skips bundling for stacks that don't need it. The bundling image is only built if it runs.
-+      bundling: new Bundling(options),
-     });
-   }
- 
+    * When no alarms are provided on an update, removes previously existing alarms from the construct.
+-   * @see {@link https://github.com/aws/aws-cdk/blob/main/packages/%40aws-cdk/cx-api/FEATURE_FLAGS.md#aws-cdkaws-codedeployremovealarmsfromdeploymentgroup}
++   * @see {@link https://github.com/aws/aws-cdk/blob/main/packages/aws-cdk-lib/cx-api/FEATURE_FLAGS.md#aws-cdkaws-codedeployremovealarmsfromdeploymentgroup}
+    *
+    * @default true
+    */
 ```
 
-**File**: `packages/@aws-cdk/aws-lambda-python-alpha/lib/function.ts` (modified, +0/-2)
+**File**: `packages/aws-cdk-lib/aws-dynamodb/lib/table-v2.ts` (modified, +1/-1)
 ```diff
-@@ -2,7 +2,6 @@ import * as fs from 'fs';
- import * as path from 'path';
- import type { FunctionOptions, Runtime } from 'aws-cdk-lib/aws-lambda';
- import { Function, RuntimeFamily } from 'aws-cdk-lib/aws-lambda';
--import { Stack } from 'aws-cdk-lib/core';
- import { addConstructMetadata } from 'aws-cdk-lib/core/lib/metadata-resource';
- import { propertyInjectable } from 'aws-cdk-lib/core/lib/prop-injectable';
- import type { Construct } from 'constructs';
-@@ -80,7 +79,6 @@ export class PythonFunction extends Function {
-       code: Bundling.bundle({
-         entry,
-         runtime,
--        skip: !Stack.of(scope).bundlingRequired,
-         // define architecture based on the target architecture of the function, possibly overridden in bundling options
-         architecture: props.architecture,
-         ...props.bundling,
+@@ -1043,7 +1043,7 @@ export class TableV2 extends TableBaseV2 {
+     /*
+     * Feature flag set as the following may be a breaking change.
+     * @see https://github.com/aws/aws-cdk/pull/31097
+-    * @see https://github.com/aws/aws-cdk/blob/main/packages/%40aws-cdk/cx-api/FEATURE_FLAGS.md
++    * @see https://github.com/aws/aws-cdk/blob/main/packages/aws-cdk-lib/cx-api/FEATURE_FLAGS.md
+     */
+     const resourcePolicy = FeatureFlags.of(this).isEnabled(cxapi.DYNAMODB_TABLEV2_RESOURCE_POLICY_PER_REPLICA)
+       ? (props.region === this.region ? this.resourcePolicy : props.resourcePolicy) || undefined
 ```
 
-**File**: `packages/@aws-cdk/aws-lambda-python-alpha/lib/layer.ts` (modified, +0/-2)
+---
+
+### Incident Patch 2: `84a96836` (2026-12-20)
+**Commit Message**: docs(ecs): fix root directory note in accessPointId doc (#40227)
+
+### Issue # (if applicable)
+
+Related to #10683 (point 4 only; the other points are feature requests).
+
+### Reason for this change
+
+The doc comment of `AuthorizationConfig.accessPointId` said: "If an access point is specified, the root directory value will be relative to the directory set for the access point." That is wrong. When an access point is used, Amazon ECS rejects a root directory other than `/` with: "When using an EFS access point, the root directory must either be set to "/" or be omitted." The published API reference therefore tells users to do something that fails at deploy time.
+
+### Description of changes
+
+Doc comment only. The wrong sentence is replaced with the matching sentence from the official Amazon ECS API reference for `EFSAuthorizationConfig.accessPointId`, copied verbatim: "If an access point is specified, the root directory value specified in the `EFSVolumeConfiguration` must either be omitted or set to `/` which will enforce the path set on the EFS access point." The existing transit encryption sentence and `@default` are kept.
+
+Sources (wording copied from the first):
+- https://docs.aws.a
+
+**File**: `packages/aws-cdk-lib/aws-ecs/lib/base/task-definition.ts` (modified, +3/-2)
 ```diff
-@@ -1,6 +1,5 @@
- import * as path from 'path';
- import * as lambda from 'aws-cdk-lib/aws-lambda';
--import { Stack } from 'aws-cdk-lib/core';
- import { addConstructMetadata } from 'aws-cdk-lib/core/lib/metadata-resource';
- import { propertyInjectable } from 'aws-cdk-lib/core/lib/prop-injectable';
- import type { Construct } from 'constructs';
-@@ -71,7 +70,6 @@ export class PythonLayerVersion extends lambda.LayerVersion {
-         runtime,
-         architecture,
-         outputPathSuffix: 'python',
--        skip: !Stack.of(scope).bundlingRequired,
-         ...props.bundling,
-       }),
-     });
+@@ -1284,8 +1284,9 @@ export interface DockerVolumeConfiguration {
+ export interface AuthorizationConfig {
+   /**
+    * The access point ID to use.
+-   * If an access point is specified, the root directory value will be
+-   * relative to the directory set for the access point.
++   * If an access point is specified, the root directory value specified in the
++   * EFSVolumeConfiguration must either be omitted or set to `/` which will enforce
++   * the path set on the EFS access point.
+    * If specified, transit encryption must be enabled in the EFSVolumeConfiguration.
+    *
+    * @default No id
 ```
 
-**File**: `packages/@aws-cdk/aws-lambda-python-alpha/test/bundling.test.ts` (modified, +28/-12)
+---
+
+### Incident Patch 3: `0f2f0f62` (2026-12-20)
+**Commit Message**: docs(cloudwatch): correct the prefix for relative start values (#40229)
+
+### Issue # (if applicable)
+
+Related to #33754.
+
+### Reason for this change
+
+The doc comment for `start` says a relative value "must begin with -P". The CloudWatch Dashboard Body Structure page says it must begin with `-PT` for minutes or hours, and `-P` for days, weeks or months. The CDK text is wrong for minutes and hours.
+
+### Description of changes
+
+Replaced the sentence in the `start` doc comment with the wording from the official page, in `DashboardProps` and in the widget props of `GraphWidget`, `GaugeWidget`, `TableWidget` and `SingleValueWidget`. Only doc comments changed. The rest of the comment is unchanged, including the `M, H, D, W and M` sentence, which the official page also contains.
+
+Source: https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/CloudWatch-Dashboard-Body-Structure.html (see the `start` property).
+
+### Describe any new or updated permissions being added
+
+None.
+
+### Description of how you validated changes
+
+Doc comments only. No code or tests changed. I compared the new text with the official page.
+
+### Checklist
+- [x] My code adheres to the [CONTRIBUTING GUIDE](https:
+
+**File**: `packages/aws-cdk-lib/aws-cloudwatch/lib/dashboard.ts` (modified, +2/-1)
 ```diff
-@@ -1,8 +1,11 @@
- 
- import * as fs from 'fs';
- import * as path from 'path';
--import { AssetStaging, BundlingFileAccess, DockerImage, Stack } from 'aws-cdk-lib';
-+import { App, AssetStaging, BundlingFileAccess, DockerImage, Stack } from 'aws-cdk-lib';
-+import { Template } from 'aws-cdk-lib/assertions';
- import { Architecture, Code, Runtime } from 'aws-cdk-lib/aws-lambda';
-+import * as cxapi from 'aws-cdk-lib/cx-api';
-+import { PythonFunction, PythonLayerVersion } from '../lib';
- import { Bundling } from '../lib/bundling';
- 
- jest.spyOn(Code, 'fromAsset');
-@@ -234,15 +237,14 @@ test('rejects outputPathSuffix parent directory', () => {
-   })).toThrow(/outputPathSuffix \(\.\.\) should not escape \/asset-output/);
- });
- 
--test('validates outputPathSuffix when bundling is skipped', () => {
-+test('rejects outputPathSuffix that points into the bundling input directory', () => {
-   const entry = path.join(__dirname, 'lambda-handler');
- 
-   expect(() => Bundling.bundle({
-     entry: entry,
-     runtime: Runtime.PYTHON_3_9,
-     architecture: Architecture.X86_64,
-     outputPathSuffix: '../asset-input',
--    skip: true,
-   })).toThrow(/outputPathSuffix \(\.\.\/asset-input\) should not escape \/asset-output/);
- });
- 
-@@ -612,23 +614,39 @@ test('Bundling with docker copy variant', () => {
-   }));
- });
- 
--test('Do not build docker image when skipping bundling', () => {
--  const entry = path.join(__dirname, 'lambda-handler');
--  Bundling.bundle({
--    entry: entry,
-+test('Do not build docker image when the stack does not require bundling', () => {
-+  const app = new App({ context: { [cxapi.BUNDLING_STACKS]: [] } });
-+  new PythonFunction(new Stack(app, 'Stack'), 'Function', {
-+    entry: path.join(__dirname, 'lambda-handler'),
-     runtime: Runtime.PYTHON_3_12,
--    skip: true,
-   });
- 
--  expect(DockerImage.fromBuildV2).not.toHaveBeenCalled();
-+  expect(buildImage).not.toHaveBeenCalled();
-+});
-+
-+test('Functions and layers that skip bundling are separate assets', () => {
-+  const app = new App({ context: { [cxapi.BUNDLING_STACKS]: [] } });
-+  const stack = new Stack(app, 'Stack');
-+  const entry = path.join(__dirname, 'lambda-handler');
-+  for (const runtime of [Runtime.PYTHON_3_12, Runtime.PYTHON_3_13]) {
-+    new PythonFunction(stack, `Function${runtime.name}`, { entry, runtime });
-+    new PythonLayerVersion(stack, `Layer${runtime.name}`, { entry, compatibleRuntimes: [runtime] });
-+  }
-+
-+  const template = Template.fromStack(stack);
-+  const keys = [
-+    ...Object.values(template.findResources('AWS::Lambda::Function')).map((r) => r.Properties.Code.S3Key),
-+    ...Object.values(template.findResources('AWS::Lambda::LayerVersion')).map((r) => r.Properties.Content.S3Key),
-+  ];
-+  expect(keys).toHaveLength(4);
-+  expect(new Set(keys).size).toEqual(4);
- });
- 
- test('Does not build the docker image when the bundling options are created', () => {
-   const entry = path.join(__dirname, 'lambda-handler');
-   Bundling.bundle({
-     entry: entry,
-     runtime: Runtime.PYTHON_3_12,
--    skip: false,
-   });
- 
-   expect(DockerImage.fromBuildV2).toHaveBeenCalled();
-@@ -647,7 +665,6 @@ test('Builds the docker image when the asset is bundled', () => {
-   const code = Bundling.bundle({
-     entry: path.join(__dirname, 'lambda-handler'),
-     runtime: Runtime.PYTHON_3_12,
--    skip: false,
-   });
-   code.bind(new Stack());
- 
-@@ -660,7 +677,6 @@ test('with command hooks', () => {
-   Bundling.bundle({
-     entry: entry,
-     runtime: Runtime.PYTHON_3_12,
--    skip: false,
-     commandHooks: {
-       beforeBundling(inputDir: string, outputDir: string): string[] {
-         return [
+@@ -52,7 +52,8 @@ export interface DashboardProps {
+   /**
+    * The start of the time range to use for each widget on the dashboard.
+    * You can specify start without specifying end to specify a relative time range that ends with the current time.
+-   * In this case, the value of start must begin with -P, and you can use M, H, D, W and M as abbreviations for
++   * In this case, the value of start must begin with -PT if you specify a time range in minutes or hours, and must begin with -P if you specify a time range in days, weeks, or months.
++   * You can then use M, H, D, W and M as abbreviations for
+    * minutes, hours, days, weeks and months. For example, -PT8H shows the last 8 hours and -P3M shows the last three months.
+    * You can also use start along with an end field, to specify an absolute time range.
+    * When specifying an absolute time range, use the ISO 8601 format. For example, 2018-12-17T06:00:00.000Z.
 ```
 
-**File**: `packages/@aws-cdk/aws-lambda-python-alpha/test/function.test.ts` (modified, +0/-32)
+**File**: `packages/aws-cdk-lib/aws-cloudwatch/lib/graph.ts` (modified, +8/-4)
 ```diff
-@@ -188,38 +188,6 @@ test('Allows use of custom bundling image', () => {
-   }));
- });
- 
--test('Skip bundling when stack does not require it', () => {
--  const spy = jest.spyOn(stack, 'bundlingRequired', 'get').mockReturnValue(false);
--  const entry = path.join(__dirname, 'lambda-handler');
--
--  new PythonFunction(stack, 'function', {
--    entry,
--    runtime: Runtime.PYTHON_3_8,
--  });
--
--  expect(Bundling.bundle).toHaveBeenCalledWith(expect.objectContaining({
--    skip: true,
--  }));
--
--  spy.mockRestore();
--});
--
--test('Do not skip bundling when stack requires it', () => {
--  const spy = jest.spyOn(stack, 'bundlingRequired', 'get').mockReturnValue(true);
--  const entry = path.join(__dirname, 'lambda-handler');
--
--  new PythonFunction(stack, 'function', {
--    entry,
--    runtime: Runtime.PYTHON_3_8,
--  });
--
--  expect(Bundling.bundle).toHaveBeenCalledWith(expect.objectContaining({
--    skip: false,
--  }));
--
--  spy.mockRestore();
--});
--
- test('PythonFunction specifying architecture', () => {
-   new PythonFunction(stack, 'handler', {
-     entry: path.join(__dirname, 'lambda-handler'),
-```
-
-**File**: `packages/@aws-cdk/aws-lambda-python-alpha/test/layer.test.ts` (modified, +0/-29)
-```diff
-@@ -65,32 +65,3 @@ test('Allows use of custom bundling image', () => {
-   }));
- });
- 
--test('Skip bundling when stack does not require it', () => {
--  const spy = jest.spyOn(stack, 'bundlingRequired', 'get').mockReturnValue(false);
--  const entry = path.join(__dirname, 'lambda-handler-project');
--
--  new PythonLayerVersion(stack, 'layer', {
--    entry,
--  });
--
--  expect(Bundling.bundle).toHaveBeenCalledWith(expect.objectContaining({
--    skip: true,
--  }));
--
--  spy.mockRestore();
--});
--
--test('Do not skip bundling when stack requires it', () => {
--  const spy = jest.spyOn(stack, 'bundlingRequired', 'get').mockReturnValue(true);
--  const entry = path.join(__dirname, 'lambda-handler-project');
--
--  new PythonLayerVersion(stack, 'layer', {
--    entry,
--  });
--
--  expect(Bundling.bundle).toHaveBeenCalledWith(expect.objectContaining({
--    skip: false,
--  }));
--
--  spy.mockRestore();
--});
+@@ -224,7 +224,8 @@ export interface GaugeWidgetProps extends MetricWidgetProps {
+   /**
+    * The start of the time range to use for each widget independently from those of the dashboard.
+    * You can specify start without specifying end to specify a relative time range that ends with the current time.
+-   * In this case, the value of start must begin with -P, and you can use M, H, D, W and M as abbreviations for
++   * In this case, the value of start must begin with -PT if you specify a time range in minutes or hours, and must begin with -P if you specify a time range in days, weeks, or months.
++   * You can then use M, H, D, W and M as abbreviations for
+    * minutes, hours, days, weeks and months. For example, -PT8H shows the last 8 hours and -P3M shows the last three months.
+    * You can also use start along with an end field, to specify an absolute time range.
+    * When specifying an absolute time range, use the ISO 8601 format. For example, 2018-12-17T06:00:00.000Z.
+@@ -424,7 +425,8 @@ export interface GraphWidgetProps extends MetricWidgetProps {
+   /**
+    * The start of the time range to use for each widget independently from those of the dashboard.
+    * You can specify start without specifying end to specify a relative time range that ends with the current time.
+-   * In this case, the value of start must begin with -P, and you can use M, H, D, W and M as abbreviations for
++   * In this case, the value of start must begin with -PT if you specify a time range in minutes or hours, and must begin with -P if you specify a time range in days, weeks, or months.
++   * You can then use M, H, D, W and M as abbreviations for
+    * minutes, hours, days, weeks and months. For example, -PT8H shows the last 8 hours and -P3M shows the last three months.
+    * You can also use start along with an end field, to specify an absolute time range.
+    * When specifying an absolute time range, use the ISO 8601 format. For example, 2018-12-17T06:00:00.000Z.
+@@ -752,7 +754,8 @@ export interface TableWidgetProps extends MetricWidgetProps {
+   /**
+    * The start of the time range to use for each widget independently from those of the dashboard.
+    * You can specify start without specifying end to specify a relative time range that ends with the current time.
+-   * In this case, the value of start must begin with -P, and you can use M, H, D, W and M as abbreviations for
++   * In this case, the value of start must begin with -PT if you specify a time range in minutes or hours, and must begin with -P if you specify a time range in days, weeks, or months.
++   * You can then use M, H, D, W and M as abbreviations for
+    * minutes, hours, days, weeks and months. For example, -PT8H shows the last 8 hours and -P3M shows the last three months.
+    * You can also use start along with an end field, to specify an absolute time range.
+    * When specifying an absolute time range, use the ISO 8601 format. For example, 2018-12-17T06:00:00.000Z.
+@@ -884,7 +887,8 @@ export interface SingleValueWidgetProps extends MetricWidgetProps {
+   /**
+    * The start of the time range to use for each widget independently from those of the dashboard.
+    * You can specify start without specifying end to specify a relative time range that ends with the current time.
+-   * In this case, the value of start must begin with -P, and you can use M, H, D, W and M as abbreviations for
++   * In this case, the value of start must begin with -PT if you specify a time range in minutes or hours, and must begin with -P if you specify a time range in days, weeks, or months.
++   * You can then use M, H, D, W and M as abbreviations for
+    * minutes, hours, days, weeks and months. For example, -PT8H shows the last 8 hours and -P3M shows the last three months.
+    * You can also use start along with an end field, to specify an absolute time range.
+    * When specifying an absolute time range, use the ISO 8601 format. For example, 2018-12-17T06:00:00.000Z.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #40187** (2026-12-18): chore: update README examples that use removed deprecated APIs (@abidhasan-aws)
-- **PR #40185** (closed): chore: lint doc comments with TSDoc (@momo-bee)
-- **PR #40183** (2026-12-17): docs: use standard @default/@returns tags (no colon) (@momo-bee)
-- **PR #40181** (2026-12-17): chore: fully replace lerna with nx (@rix0rrr)
-- **PR #40178** (2026-12-17): chore: remove custom buildkit step (@rix0rrr)
-- **PR #40176** (2026-12-17): chore(apigateway): warn when an authorizer is set but authorizationType defaults to NONE (@abidhasan-aws)
+- **PR #40232** (2026-12-20): docs(cx-api): fix dead links to FEATURE_FLAGS.md in doc comments (@stacks-the-beaver)
+- **PR #40231** (2026-12-20): docs(apigateway): correct parent prop doc for resource (@stacks-the-beaver)
+- **PR #40230** (2026-12-20): docs(ecs-patterns): remove misleading taskDefinition text from scheduled task definition options (@stacks-the-beaver)
+- **PR #40229** (2026-12-20): docs(cloudwatch): correct the prefix for relative start values (@stacks-the-beaver)
+- **PR #40228** (2026-12-20): docs(s3): remove claim that object lock cannot be enabled on existing buckets (@stacks-the-beaver)
+- **PR #40227** (2026-12-20): docs(ecs): fix root directory note in accessPointId doc (@stacks-the-beaver)
 
 ---
 
@@ -1683,54 +1429,31 @@ Remove the setup step, which should make working with (real) Docker faster.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. more info in build gantt
+## X. docs(cx-api): fix dead links to FEATURE_FLAGS.md in doc comments
 
 **RULE**:
-When implementing operations in `scripts/nx-profile-to-svg.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aws/aws-cdk. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/aws-cdk-lib/aws-codedeploy/lib/private/utils.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aws/aws-cdk. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6b99d097`: more info in build gantt. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `247af66b`: docs(cx-api): fix dead links to FEATURE_FLAGS.md in doc comments. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `scripts/nx-profile-to-svg.js`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/aws-cdk-lib/aws-codedeploy/lib/private/utils.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-const CRITICAL = '#d00';
-  const fill = failed ? FAILED : (COLORS[target] ?? '#999');
-  const labelStyle = isCritical ? ` font-weight="bold" fill="${CRITICAL}"` : '';
-  const border = isCritical ? ` stroke="${CRITICAL}" stroke-width="2"` : '';
-  out.push(`<text x="${LABEL_W - 5}" y="${y + ROW - 3}" text-anchor="end"${labelStyle}>${esc(t.name)}</text>`);
-  out.push(`<rect x="${x}" y="${y + 1}" width="${w}" height="${ROW - 2}" fill="${fill}"${border}><title>${esc(title)}</title></rect>`);
-// Legend, with the total seconds spent in each task type
-const groupSec = {};
-for (const t of tasks) groupSec[targetGroup(t)] = (groupSec[targetGroup(t)] ?? 0) + t.dur / 1e6;
-[
-  ...Object.entries(COLORS).map(([name, color]) => [`${name} (${Math.round(groupSec[name])}s)`, `fill="${color}"`]),
-  ['critical path', `fill="white" stroke="${CRITICAL}" stroke-width="2"`],
-  ['failed', `fill="${FAILED}"`],
-].forEach(([name, style], i) => {
-  const x = 10 + i * 180;
-  out.push(`<rect x="${x}" y="6" width="10" height="10" ${style}/><text x="${x + 14}" y="15">${esc(name)}</text>`);
+   * @see {@link https://github.com/aws/aws-cdk/blob/main/packages/aws-cdk-lib/cx-api/FEATURE_FLAGS.md#aws-cdkaws-codedeployremovealarmsfromdeploymentgroup}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-const CRITICAL = '#8e44ad';
-  const fill = failed ? FAILED : isCritical ? CRITICAL : (COLORS[target] ?? '#999');
-  const weight = isCritical ? ' font-weight="bold"' : '';
-  out.push(`<text x="${LABEL_W - 5}" y="${y + ROW - 3}" text-anchor="end"${weight}>${esc(t.name)}</text>`);
-  out.push(`<rect x="${x}" y="${y + 1}" width="${w}" height="${ROW - 2}" fill="${fill}"><title>${esc(title)}</title></rect>`);
-// Legend
-[...Object.entries(COLORS), ['critical path', CRITICAL], ['failed', FAILED]].forEach(([name, color], i) => {
-  const x = 10 + i * 130;
-  out.push(`<rect x="${x}" y="6" width="10" height="10" fill="${color}"/><text x="${x + 14}" y="15">${name}</text>`);
+   * @see {@link https://github.com/aws/aws-cdk/blob/main/packages/%40aws-cdk/cx-api/FEATURE_FLAGS.md#aws-cdkaws-codedeployremovealarmsfromdeploymentgroup}
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6b99d097` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `247af66b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

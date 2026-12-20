@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-20T18:12:20.195Z",
-  "total_records": 4531,
+  "last_updated": "2026-12-20T18:24:53.409Z",
+  "total_records": 4533,
   "domains": {
     "A": {
       "total": 53,
@@ -2521,7 +2521,7 @@
       ]
     },
     "H": {
-      "total": 1232,
+      "total": 1234,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3754,7 +3754,9 @@
         "domain_intelligence-technical-construction-intelligence-kokonut-labs-kokonutui-learnings-core-invari",
         "DOM-H-95BF1859",
         "domain_intelligence-technical-construction-intelligence-doorlessai-explainer-video-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-doorlessai-explainer-video-learnings-core-in"
+        "domain_intelligence-technical-construction-intelligence-doorlessai-explainer-video-learnings-core-in",
+        "domain_intelligence-technical-construction-intelligence-chen9965-shift-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-chen9965-shift-learnings-core-invariants"
       ]
     },
     "I": {
@@ -11558,8 +11560,8 @@
       "title": "Technical Construction Intelligence: milvus-io/milvus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-milvus-io-milvus-technical-construction-intelligence-milvus-io-milvus-core-invar.md",
       "repository": "milvus-io/milvus",
-      "content_hash": "c23cc8dfc659d56ba6a0235983dc57cae5fbff8a59181d1a456273c64a3ed796",
-      "created_at": "2026-12-18T04:14:31.057Z"
+      "content_hash": "bd36e7ef77bffc96cebfea9ac1a6946484e83adb26e9f73504de0264817ad366",
+      "created_at": "2026-12-20T18:24:41.107Z"
     },
     "DOM-D-E7346FF5": {
       "record_id": "DOM-D-E7346FF5",
@@ -11618,8 +11620,8 @@
       "title": "Technical Construction Intelligence: milvus-io-milvus-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-milvus-io-milvus-learnings-technical-construction-intelligence-milvus-io-milvus-.md",
       "repository": "milvus-io-milvus-learnings",
-      "content_hash": "014041c18e942dd6efbf7c58ff00bd962a23fc0a45748983b770a1784a9532cb",
-      "created_at": "2026-12-16T22:28:55.068Z"
+      "content_hash": "dee5f207974e106483164953e617fa8c4646608fb6b81807c8c6ab83778930fc",
+      "created_at": "2026-12-20T18:24:53.409Z"
     },
     "domain_intelligence-research-knowledge-intelligence-akatz-ai-minimax-h3-character-swap-lora-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-akatz-ai-minimax-h3-character-swap-lora-core-inv",
@@ -20043,8 +20045,8 @@
       "title": "Technical Construction Intelligence: aws/aws-cdk Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aws-aws-cdk-technical-construction-intelligence-aws-aws-cdk-core-invariants.md",
       "repository": "aws/aws-cdk",
-      "content_hash": "410f9551a8540706c7ce1229d6b01db5016b7a33b81a55d43a23e07c67a637ce",
-      "created_at": "2026-12-19T14:36:43.005Z"
+      "content_hash": "a0af98f7799e20ffff1fbf3a90118180ccd0c07d9989efa0aa6f698f42fe39c6",
+      "created_at": "2026-12-20T18:24:36.411Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-4b-core-invariants",
@@ -20112,8 +20114,8 @@
       "title": "Technical Construction Intelligence: aws-aws-cdk-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aws-aws-cdk-learnings-technical-construction-intelligence-aws-aws-cdk-learnings-.md",
       "repository": "aws-aws-cdk-learnings",
-      "content_hash": "e81d45b58524b822d3255ef5da6626e541f0b26cf5693cca32e5581a6fd43349",
-      "created_at": "2026-12-18T09:23:56.284Z"
+      "content_hash": "742a81320f8bb97beba0f47e2ccd4ed60a5b9d6ff3846894b623178b99375b90",
+      "created_at": "2026-12-20T18:24:51.691Z"
     },
     "domain_intelligence-research-knowledge-intelligence-conwayresearch-underdog-saluki-27b-1-0-core-inva": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-conwayresearch-underdog-saluki-27b-1-0-core-inva",
@@ -81558,6 +81560,24 @@
       "repository": "doorlessai-explainer-video-learnings",
       "content_hash": "8cc1ee31f73318d9da61643977ae94dcbd3cffc4595abfdc7e5d784778c5c4b2",
       "created_at": "2026-12-20T16:59:33.906Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-chen9965-shift-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-chen9965-shift-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: chen9965/shift Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-chen9965-shift-technical-construction-intelligence-chen9965-shift-core-invariant.md",
+      "repository": "chen9965/shift",
+      "content_hash": "2c1798e5f30f3c4c3bde62855fc6dff1c175b3a1088f3aec43bf251452f96d7f",
+      "created_at": "2026-12-20T18:24:22.286Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-chen9965-shift-learnings-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-chen9965-shift-learnings-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: chen9965-shift-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-chen9965-shift-learnings-technical-construction-intelligence-chen9965-shift-lear.md",
+      "repository": "chen9965-shift-learnings",
+      "content_hash": "4012b2d54a3d0adbd3311f39f62f3ee6f211e3b1211cb44f3e9ade57c123a094",
+      "created_at": "2026-12-20T18:24:47.672Z"
     }
   }
 }

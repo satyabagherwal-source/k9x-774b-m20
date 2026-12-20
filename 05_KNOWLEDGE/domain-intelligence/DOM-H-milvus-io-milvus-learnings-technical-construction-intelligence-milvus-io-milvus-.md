@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T22:28:54.631Z",
+  "timestamp": "2026-12-20T18:24:52.890Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-milvus-io-milvus-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [milvus-io-milvus-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T22:28:54.631Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-20T18:24:52.890Z`  
 > **Learning ID**: `LEARN-EVO-milvus-io-milvus-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 60%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 65%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from milvus-io-milvus-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/milvus-io-milvus-learnings.md`  
 > **Source**: github ([https://github.com/milvus-io/milvus](https://github.com/milvus-io/milvus))  
-> **Source Version**: `e361b9e9`  
+> **Source Version**: `6f8ad495`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T22:28:43.259Z  
+> **Timestamp**: 2026-12-20T18:24:38.610Z  
 > **Learning ID**: `learn-github-milvus-io-milvus`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/milvus-io-milvus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/milvus-io/milvus](https://github.com/milvus-io/milvus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T22:28:43.254Z  
+> **Harvest Timestamp**: 2026-12-20T18:24:38.604Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Milvus is a high-performance, cloud-native vector database built for scalable vector ANN search
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 46890 stars
+- **Stars / Engagement**: 46916 stars
 
 ---
 
@@ -940,8 +940,12 @@ import (
 	"strings"
 	"unsafe"
 
+	"google.golang.org/protobuf/proto"
+
 	"github.com/milvus-io/milvus-proto/go-api/v3/schemapb"
+	"github.com/milvus-io/milvus/pkg/v3/proto/planpb"
 	"github.com/milvus-io/milvus/pkg/v3/util/merr"
+	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
 	"github.com/milvus-io/milvus/pkg/v3/util/typeutil"
 )
 
@@ -1278,76 +1282,230 @@ func (stringField *StringFieldAccessor) Hash(idx int) uint64 {
 
 func (stringField *StringFieldAccessor) SetVals(fieldData *schemapb.FieldData) {
 	stringField.vals = fieldData.GetScalars().GetStringData().GetData()
-	stringField.validData = typeutil.GetFieldDataValidData(fieldData)
-}
-
-func (stringField *StringFieldAccessor) RowCount() int {
-	return len(stringField.vals)
-}
-
-func (stringField *StringFieldAcce
+	stringField.validData = typeutil.GetFieldDataValidD
 ```
 
-### Core Architecture Module: `internal/cdc/util/util.go`
+### Core Architecture Module: `internal/agg/core.go`
 ```
-package util
+package agg
 
 import (
-	"github.com/milvus-io/milvus/pkg/v3/proto/streamingpb"
-	"github.com/milvus-io/milvus/pkg/v3/streaming/util/message"
-	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
-	"github.com/milvus-io/milvus/pkg/v3/util/replicateutil"
+	"github.com/milvus-io/milvus-proto/go-api/v3/schemapb"
+	"github.com/milvus-io/milvus/pkg/v3/util/merr"
+	"github.com/milvus-io/milvus/pkg/v3/util/typeutil"
 )
 
-// IsStaleTopologyChange reports whether an AlterReplicateConfig message predates
-// the replication task it is being evaluated against.
-//
-// A replicator does not necessarily start reading at the live position: it
-// resumes from the checkpoint reported by the target cluster, which after a
-// `restore secondary` is the position the backup was taken at. Replaying from
-// there walks over every topology change made since — including ones that
-// removed this very edge before it was re-created — and those describe a past
-// state, not an instruction for the task replaying them.
-//
-// The initialized checkpoint carries the time tick of the AlterReplicateConfig
-// that created the task, so anything at or before it predates the task itself.
-// A zero value means the field is absent (task written by an older version), in
-// which case no ordering is enforced and the previous behavior is kept.
-func IsStaleTopologyChange(msg message.ImmutableMessage, replicateInfo *streamingpb.ReplicatePChannelMeta) bool {
-	initTimeTick := replicateInfo.GetInitializedCheckpoint().GetTimeTick()
-	return initTimeTick != 0 && msg.TimeTick() <= initTimeTick
+// Core is immutable. All mutable state belongs to an individual reduction
+// buffer or Search level invocation.
+type Core struct {
+	plans       []aggregateStatePlan
+	width       int
+	merges      []compiledMerge
+	outputs     []aggregateOutputBinding
+	inputs      []int64
+	needsValues []bool
+	dependent   bool
 }
 
-// IsReplicationRemovedByAlterReplicateConfigMessage reports whether the given
-// AlterReplicateConfig message removes the replication task described by
-// replicateInfo, i.e. whether its topology still carries the task's
-// `current -> target` edge. A message that predates the task is not an
-// instruction for it and never removes it.
-func IsReplicationRemovedByAlterReplicateConfigMessage(msg message.ImmutableMessage, replicateInfo *streamingpb.ReplicatePChannelMeta) (replicationRemoved bool) {
-	prcMsg := message.MustAsImmutableAlterReplicateConfigMessageV2(msg)
-	header := prcMsg.Header()
+type executor struct {
+	core   *Core
+	states []columnState
+	seen   []int
+	epoch  int
+}
 
-	// Check ignore field - if true, this message should be ignored
-	// This is used for incomplete switchover messages that should be ignored after force promote
-	if header.Ignore {
-		return false
-	}
+// A state owns all groups of one physical operator. Its internal encoding
+// need not match its partial column.
+type columnState interface {
+	// Grow to n groups. A capacity hint never changes the number of live groups.
+	grow(n, capacity int)
+	update(BatchView) error
+	partial() (*schemapb.FieldData, error)
+}
 
-	if IsStaleTopologyChange(msg, replicateInfo) {
-		return false
-	}
-
-	replicateConfig := header.ReplicateConfiguration
-	currentClusterID := paramtable.Get().CommonCfg.ClusterPrefix.GetValue()
-	currentCluster := replicateutil.MustNewConfigHelper(currentClusterID, replicateConfig).GetCurrentCluster()
-	_, err := currentCluster.GetTargetChannel(replicateInfo.GetSourceChannelName(),
-		replicateInfo.GetTargetCluster().GetClusterId())
+func NewCore(operators []LogicalAggregate) (*Core, error) {
+	p, err := CompileAggregationPlan(operators)
 	if err != nil {
-		// Cannot find the target channel, it means that the `current->target` topology edge is removed,
-		// it means that the replication is removed.
-		return true
+		return nil, err
 	}
-	return false
+	c := p.executor
+	// Only Search consumes raw columns. Combine validity-only and value
+	// requirements for all operators reading the same input field.
+	positions := make(map[int64]uint32, len(p.Physical))
+	refs := make([]uint32, len(p.Physical))
+	for i, spec := range p.Physical {
+		index, ok := positions[spec.FieldId]
+		if !ok {
+			index = uint32(len(c.inputs))
+			positions[spec.FieldId] = index
+			c.inputs = append(c.inputs, spec.FieldId)
+			c.needsValues = append(c.needsValues, false)
+		}
+		refs[i] = index
+		c.plans[i].input = refs[i : i+1 : i+1]
+		if !c.plans[i].operator.validityOnly {
+			c.needsValues[index] = true
+		}
+	}
+	return c, nil
+}
+
+func (c *Core) executor(types []schemapb.DataType, raw bool) (*executor, error) {
+	if len(types) != c.width {
+		return nil, merr.WrapErrServiceInternalMsg("aggregate state width mismatch")
+	}
+	e := &executor{core: c, states: make([]columnState, c.width)}
+	for i, p := range c.plans {
+		s, err := p.operator.newState(types[i], raw)
+		if err != nil {
+			return nil, err
+		}
+		e.states[i] = s
+	}
+	return e, nil
+}
+
+func (e *executor) grow(n, capacity int) {
+	for _, s := range e.states {
+		s.grow(n, capacity)
+	}
+}
+
+// Aggregate evaluates one selection of raw rows. Repeated group IDs are
+// expected on this path. The caller owns grouping and output ordering.
+func (c *Core) Aggregate(input BatchView, rows, groups []int, n int) ([]*schemapb.FieldData, error) {
+	if len(c.plans) == 0 {
+		return nil, nil
+	}
+	if (input.owner != nil && input.owner != c) || n < 0 || len(rows) != len(groups) || len(input.columns) != len(c.inputs) {
+		return nil, merr.WrapErrServiceInternalMsg("invalid aggregate input")
+	}
+	maxRow := -1
+	for i, g := range groups {
+		if uint(g) >= uint(n) || rows[i] < 0 {
+			return nil, merr.WrapErrServiceInternalMsg("invalid aggregate selection")
+		}
+		maxRow = max(maxRow, rows[i])
+	}
+	for _, col := range input.columns {
+		if valid := typeutil.GetFieldDataValidData(col); len(valid) > 0 && maxRow >= len(valid) {
+			return nil, merr.WrapErrDataIntegrityMsg("aggregate row exceeds validity mask")
+		}
+	}
+	types := make([]schemapb.DataType, c.width)
+	for i, p := range c.plans {
+		t, err := p.operator.resultType(input.columns[p.input[0]].GetType())
+		if err != nil {
+			return nil, err
+		}
+		types[i] = t
+	}
+	e, err := c.executor(types, true)
+	if err != nil {
+		return nil, err
+	}
+	e.grow(n, n)
+	input.rows, input.groups = rows, groups
+	if err = e.update(input); err != nil {
+		return nil, err
+	}
+	cols, err := e.writePartial(nil)
+	if err != nil {
+		return nil, err
+	}
+	return c.finalize(cols)
+}
+
+func (e *executor) update(input BatchView) error {
+	for i, p := range e.core.plans {
+		if err := e.states[i].update(input.project(p.input)); err != nil {
+			return merr.Wrapf(err, "update aggregate %d", i)
+		}
+	}
+	return nil
+}
+
+func (e *executor) merge(input BatchView, n, capacity int) error {
+	if len(input.columns) != e.core.width || input.refs != nil || len(input.rows) != len(input.groups) {
+		return merr.WrapErrServiceInternalMsg("invalid aggregate merge input")
+	}
+	e.grow(n, capacity)
+	if !e.core.dependent {
+		return e.apply(input)
+	}
+	// A later contribution to a group must see all earlier writes, including
+	// those scheduled after a joint reader. Split only at repeated IDs.
+	e.seen = growSlice(e.seen, n, capacity)
+	e.epoch++
+	start := 0
+	for i, g := range input.groups {
+		if e.seen[g] == e.epoch {
+			part := input
+			part.rows, part.groups = input.rows[start:i], input.groups[start:i]
+			if err := e.apply(part); err != nil {
+				return err
+			}
+			start = i
+			e.epoch++
+		}
+		e.seen[g] = e.epoch
+	}
+	input.rows, input.groups = input.rows[start:], input.groups[start:]
+	return e.apply(input)
+}
+
+func (e *executor) apply(input BatchView) error {
+	for i := range e.core.merges {
+		rule := &e.core.merges[i]
+		if err := rule.apply(stateWriter{e.states, rule}, input.project(rule.read)); err != nil {
+			return merr.Wrapf(err, "merge aggregate rule %d", i)
+		}
+	}
+	return nil
+}
+
+func (e *executor) writePartial(retain map[int]retainedColumn) ([]*schemapb.FieldData, error) {
+	cols := make([]*schemapb.FieldData, 0, len(e.states))
+	for i, s := range e.states {
+		if f := e.core.plans[i].operator.retain; retain != nil && f != nil {
+			retain[i] = f(s)
+			continue
+		}
+		col, err := s.partial()
+		if err != nil {
+			return nil, merr.Wrapf(err, "encode aggregate %d", i)
+		}
+		cols = append(cols, col)
+	}
+	return cols, nil
+}
+
+func (c *Core) finalize(cols []*schemapb.FieldData) ([]*schemapb.FieldData, error) {
+	if len(cols) != c.width {
+		return nil, merr.WrapErrServiceInternalMsg("invalid aggregate finalization width")
+	}
+	v := BatchView{columns: cols}
+	out := make([]*schemapb.FieldData, len(c.outputs))
+	for i, b := range c.outputs {
+		col, err := b.operator.Finalize(v.project(b.columns))
+		if err != nil {
+			return nil, merr.Wrapf(err, "finalize aggregate %d", i)
+		}
+		out[i] = col
+	}
+	return out, nil
+}
+
+func growSlice[T any](s []T, n, capacity int) []T {
+	if n <= len(s) {
+		return s
+	}
+	if n > cap(s) && capacity > n {
+		out := make([]T, n, capacity)
+		copy(out, s)
+		return out
+	}
+	return append(s, make([]T, n-len(s))...)
 }
 
 ```
@@ -1358,14 +1516,11 @@ func IsReplicationRemovedByAlterReplicateConfigMessage(msg message.ImmutableMess
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #57001** (2026-12-16): **test: fix datacoord test compile errors after GenericCatalog migration**
-  *Symptoms*: ## Summary  Fix two test compilation errors on `master` introduced when [#56279](https://github.com/milvus-io/milvus/pull/56279) (`GenericCatalog` migration) merged concurrently with [#56372](https://github.com/milvus-io/milvus/pull/56372) and [#56954](https://github.com/milvus-io/milvus/pull/56954):  - `internal/datacoord/meta/dataview_pkready_test.go`: remove the extra third argument from `datacoord.NewCatalog(NewMetaMemoryKV(), "")`. - `internal/datacoord/services_test.go`: replace removed `m.Catalog.ListSegments(ctx, 100)` with `metastore.ListSegments(ctx, m.Catalog, 100, "")`.  ## Validation  - Cloud `milvus-dev-cli go-ut` on `./internal/datacoord/meta` and `./internal/datacoord` passed with these two fixes applied.
+- **Issue #57170** (2026-12-20): **[Bug]: CDC initialization retries without backoff after target failures**
+  *Symptoms*: ### Current Behavior  When a CDC replication target is unreachable or immediately rejects requests with errors such as `Unavailable` or permission denied, the channel replicator repeatedly retries initialization without any delay.  `StartReplication` calls `init()` in a loop and immediately continues when initialization fails. This can cause:  - High CPU usage in CDC initialization goroutines - Repeated warning logs - Excessive connection attempts and `GetReplicateInfo` RPCs - Amplified resource usage when many replication channels fail simultaneously  The stream reconnection path has backoff, but the initial setup path does not.  ### Expected Behavior  CDC initialization failures should be retried with bounded exponential backoff. The retry wait should:  - Be interruptible by the replication context - Increase after consecutive failures - Reset after initialization succeeds - Avoid flooding logs and target RPCs  ### Steps To Reproduce  1. Configure a CDC replication task with an unreachable target cluster or a target that immediately rejects requests. 2. Start the CDC replication task. 3. Observe the CDC process CPU usage, logs, and target connection/RPC requests. 4. Notice that initialization failures are retried continuously without a delay.  ### Additional Context  The initialization loop is in:  `internal/cdc/replication/replicatemanager/channel_replicator.go`  When `r.init()` returns an error, the loop logs the error and immediately executes `continue`. Initialization c
 
-- **Issue #56970** (2026-12-16): **[automated] Bump milvus version to v3.0.8**
-  *Symptoms*: Bump milvus version to v3.0.8 on 3.0 Signed-off-by: sre-ci-robot <sre-ci-robot@users.noreply.github.com>  Validation: - exactly six release files changed - deployment and standalone embed CPU image tags validated - GPU image tag validated - git diff --check  pr: #56969 Merge the referenced master PR first.
-  **Post-Mortem & Fix Analysis**:
-  > [ci-v2-notice] Notice: ci-v2 system is enabled for this PR (3.0 branch).  To rerun ci-v2 checks, comment with: - /ci-rerun-code-check-macos  // for Code Checker MacOS (GitHub Actions) - /ci-rerun-build-ut-cov  // for ci-v2/build-ut-cov (build + unit tests) - /ci-rerun-e2e-amd  // for ci-v2/e2e-amd (e2e tests) - /ci-rerun-e2e-dist-wp  // for ci-v2/e2e-dist-wp (Tencent distributed woodpecker-service boundary) - /ci-rerun-gosdk  // for ci-v2/go-sdk (Go SDK E2E tests) - /ci-rerun-gosdk-std  // for ci-v2/go-sdk-std (Go SDK E2E, standalone) - /ci-rerun-gosdk-dist-wp // for ci-v2/go-sdk-dist-wp (distributed + Woodpecker service)  If you have any questions or requests, please contact @zhikunyao. 
-  > [INFO] PR Label Summary by Default [FAILED] PR #56969 not merged - Title: [automated] Bump milvus version to v3.0.8 - Status: OPEN - Link: https://github.com/milvus-io/milvus/pull/56969   [WARNING] Milestone not set - PR: #56970 - Title: [automated] Bump milvus version to v3.0.8 Please set a milestone for better release tracking  You can set milestone by commenting:   /set-milestone <milestone-name> Example:   /set-milestone 2.5.0  Use /refresh-label to update related check and label manually
+- **Issue #57126** (2026-12-19): **fix: isolate vector deserialization from local file I/O and size workers by CPU**
+  *Symptoms*: issue: #51245  ## What changed  A streaming Knowhere `Deserialize` can wait on remote reads while occupying a local file worker. With the dedicated pool disabled, the same call can occupy an ASYNC_LOAD worker. This change keeps vector engine work separate from file staging.  - Run synchronous Knowhere calls on MIDDLE for on-demand vector loads, background warmup and reloads. During foreground warmup, use the executor driven by the waiting caller, which may already be a MIDDLE worker. Synchronous transport keeps the caller path. - Keep asynchronous read orchestration on ASYNC_LOAD and blocking local file operations such as directory creation and staging on the local file executor. - Group QueryNode disk writer settings under `queryNode.segcore.load.localFileIO`. The dedicated pool defaults to one worker per effective CPU core. All nine settings are internal (`Export: false`). Both shipped YAML templates omit the group. Explicit YAML overrides and live updates remain supported. - Serialize configuration reads and native updates to prevent delayed callbacks from applying stale snapshots. Reapply the current settings once after registering watchers so changes during startup are picked up. Read numeric settings directly so a delayed cache write for a legacy key cannot reinstall an old limit. Go logs the requested workers from the applied snapshot and C++ reports the effective count. - Apply the mode and buffer size together through `FileWriter::Configure`. Both buffered and direct
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1382,655 +1537,1236 @@ func IsReplicationRemovedByAlterReplicateConfigMessage(msg message.ImmutableMess
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `925c1c14` (2026-12-16)
-**Commit Message**: fix: Drop stale counts on column replacement (#56954)
+### Incident Patch 1: `abd4c4d2` (2026-12-20)
+**Commit Message**: fix: propagate op_ctx cancellation in growing segment load (#57016)
 
-issue: #56863
+issue: #57006
 
-## Why
+### Background
 
-A Storage V3 delta can replace an all-null vector column without
-supplying `writeStats`. The manifest then points to new files, but
-DataCoord still subtracts the old null count from the segment row count.
-It can finish an index task locally with zero files even when the
-replacement contains enough vectors to build an index.
+`C.AsyncSegmentLoad` already creates a `milvus::OpContext` wired to the
+Go request's `folly::CancellationToken` and passes it to
+`SegmentGrowingImpl::Load(trace_ctx, &op_ctx)`. However,
+`SegmentGrowingImpl` ignored `op_ctx` cancellation across StorageV1,
+StorageV2, and StorageV3 (including a hardcoded `nullptr` passed to
+`ReadCellsAsync` and omitted `cancellation_token` in
+`LoadAdmissionController::AcquireAsync`). As a result, when a growing
+load timed out or was canceled, Go's `future.BlockAndLeakyGet()` had to
+wait until all in-flight C++ growing loads finished completely, causing
+multi-second cleanup tails and wasted object-storage reads.
+
+### Changes
+
+- **StorageV2** (`SegmentGrowingImpl.cpp`, `memory_planner.h`,
+`memory_planner.cpp`):
+- Add optional `milvus::OpContext* op_ctx = nullptr` to
+`LoadWithStrategy` and check `CheckCancellation` at entry, per file,
+before each block submission, inside each block worker before
+`MakeReader` and each `ReadNextRowGroup`, and before `channel->push`.
+- Add `CheckCancellation` in `load_column_group_data_internal` at entry,
+per column group, be
+
+**File**: `internal/core/src/segcore/MemoryPlannerFooterReuseTest.cpp` (modified, +139/-3)
+```diff
+@@ -14,16 +14,20 @@
+ // See the License for the specific language governing permissions and
+ // limitations under the License.
+ #include <atomic>
++#include <functional>
+ #include <future>
+ #include <memory>
++#include <unordered_set>
+ #include <vector>
+ 
++#include <folly/CancellationToken.h>
+ #include <gtest/gtest.h>
+ #include <arrow/api.h>
+ #include <arrow/filesystem/localfs.h>
+ #include <arrow/io/memory.h>
+ #include <parquet/arrow/writer.h>
+ 
++#include "common/OpContext.h"
+ #include "milvus-storage/common/constants.h"
+ #include "segcore/memory_planner.h"
+ #include "storage/KeyRetriever.h"
+@@ -42,6 +46,7 @@ struct ReadCounts {
+     std::atomic<int> data_reads{0};
+     std::atomic<bool> fail_reads{false};
+     std::atomic<bool> fail_opens{false};
++    std::function<void()> on_data_read;
+ };
+ 
+ class CountedInput : public arrow::io::RandomAccessFile {
+@@ -121,6 +126,9 @@ class CountedInput : public arrow::io::RandomAccessFile {
+             ++counts_->footer_reads;
+         } else {
+             ++counts_->data_reads;
++            if (counts_->on_data_read) {
++                counts_->on_data_read();
++            }
+         }
+         return arrow::Status::OK();
+     }
+@@ -133,16 +141,21 @@ class CountedInput : public arrow::io::RandomAccessFile {
+ class CountedFileSystem : public arrow::fs::SubTreeFileSystem {
+  public:
+     CountedFileSystem(std::shared_ptr<arrow::Buffer> data, std::string key)
++        : CountedFileSystem(std::move(data),
++                            std::vector<std::string>{std::move(key)}) {
++    }
++    CountedFileSystem(std::shared_ptr<arrow::Buffer> data,
++                      std::vector<std::string> keys)
+         : arrow::fs::SubTreeFileSystem(
+               "", std::make_shared<arrow::fs::LocalFileSystem>()),
+           counts(std::make_shared<ReadCounts>()),
+           data_(std::move(data)),
+-          key_(std::move(key)) {
++          keys_(keys.begin(), keys.end()) {
+     }
+     using arrow::fs::SubTreeFileSystem::OpenInputFile;
+     arrow::Result<std::shared_ptr<arrow::io::RandomAccessFile>>
+     OpenInputFile(const std::string& path) override {
+-        if (counts->fail_opens || path != key_) {
++        if (counts->fail_opens || keys_.find(path) == keys_.end()) {
+             return arrow::Status::IOError("missing file: ", path);
+         }
+         ++counts->opens;
+@@ -156,7 +169,7 @@ class CountedFileSystem : public arrow::fs::SubTreeFileSystem {
+ 
+  private:
+     std::shared_ptr<arrow::Buffer> data_;
+-    std::string key_;
++    std::unordered_set<std::string> keys_;
+ };
+ 
+ const std::string kKey = "footer-reuse.parquet";
+@@ -307,5 +320,128 @@ TEST_F(MemoryPlannerFooterReuseTest, FactoryFailuresKeepContextReusable) {
+     EXPECT_EQ(fs_->counts->handles, 0);
+ }
+ 
++TEST_F(MemoryPlannerFooterReuseTest, LoadWithStrategyPreCancelled) {
++    folly::CancellationSource cancel_source;
++    cancel_source.requestCancellation();
++    milvus::OpContext op_ctx(cancel_source.getToken());
++
++    const int opens_before = fs_->counts->opens.load();
++    const int data_reads_before = fs_->counts->data_reads.load();
++    auto channel = std::make_shared<ArrowReaderChannel>(2);
++
++    try {
++        LoadWithStrategy({kKey},
++                         channel,
++                         1024,
++                         std::make_unique<ParallelDegreeSplitStrategy>(1),
++                         {{0, 1, 2}},
++                         fs_,
++                         nullptr,
++                         proto::common::LoadPriority::HIGH,
++                         {prepared_},
++                         &op_ctx);
++        FAIL() << "expected ErrorCode::FollyCancel";
++    } catch (const SegcoreError& e) {
++        EXPECT_EQ(e.get_error_code(), ErrorCode::FollyCancel);
++    }
++
++    std::shared_ptr<ArrowDataWrapper> wrapper;
++    EXPECT_FALSE(channel->pop(wrapper));
++    EXPECT_EQ(fs_->counts->opens.load(), opens_before);
++    EXPECT_EQ(fs_->counts->data_reads.load(), data_reads_before);
++    EXPECT_EQ(fs_->counts->handles.load(), 0);
++}
++
++TEST_F(MemoryPlannerFooterReuseTest,
++       LoadWithStrategyMidLoadCancelStopsRemainingPreparedFiles) {
++    auto data = MakePackedFile();
++    ASSERT_TRUE(data.ok()) << data.status();
++    const std::vector<std::string> keys = {
++        "file-0.parquet", "file-1.parquet", "file-2.parquet"};
++    auto multi_fs =
++        std::make_shared<CountedFileSystem>(data.ValueOrDie(), keys);
++    PreparedParquetFiles prepared;
++    prepared.reserve(keys.size());
++    for (const auto& key : keys) {
++        auto result = PreparedParquetFile::Open(
++            multi_fs, key, storage::GetReaderProperties());
++        ASSERT_TRUE(result.ok()) << result.status();
++        prepared.push_back(std::move(result).ValueOrDie());
++    }
++    const int opens_after_prepare = multi_fs->counts->opens.load();
++    ASSERT_EQ(opens_after_prepare, 3);
++
++    folly::CancellationSource cancel_source;
++    multi_fs->counts->on_data_read = [&cancel_source]() {
++        cancel_source.requestCancellation
+```
+
+**File**: `internal/core/src/segcore/SegmentGrowingImpl.cpp` (modified, +92/-8)
+```diff
+@@ -10,6 +10,7 @@
+ // or implied. See the License for the specific language governing permissions and limitations under the License
+ 
+ #include <boost/iterator/counting_iterator.hpp>
++#include <folly/OperationCancelled.h>
+ #include <folly/ScopeGuard.h>
+ #include "folly/coro/BlockingWait.h"
+ #include "folly/coro/WithCancellation.h"
+@@ -2187,6 +2188,7 @@ SegmentGrowingImpl::LoadFieldData(const LoadFieldDataInfo& infos,
+                                   milvus::OpContext* op_ctx) {
+     milvus::OpContext fallback_ctx;
+     op_ctx = op_ctx ? op_ctx : &fallback_ctx;
++    CheckCancellation(op_ctx, id_, "SegmentGrowingImpl::LoadFieldData()");
+     switch (infos.storage_version) {
+         case STORAGE_V2:
+             load_column_group_data_internal(infos, op_ctx);
+@@ -2200,6 +2202,8 @@ SegmentGrowingImpl::LoadFieldData(const LoadFieldDataInfo& infos,
+ void
+ SegmentGrowingImpl::load_field_data_internal(const LoadFieldDataInfo& infos,
+                                              milvus::OpContext* op_ctx) {
++    CheckCancellation(
++        op_ctx, id_, "SegmentGrowingImpl::load_field_data_internal()");
+     AssertInfo(infos.field_infos.find(TimestampFieldID.get()) !=
+                    infos.field_infos.end(),
+                "timestamps field data should be included");
+@@ -2222,8 +2226,14 @@ SegmentGrowingImpl::load_field_data_internal(const LoadFieldDataInfo& infos,
+     }
+     auto reserved_offset = PreInsert(num_rows);
+     auto pool = ThreadPools::GetMiddleLoadExecutor(op_ctx, infos.load_priority);
++    const auto cancel_token =
++        op_ctx ? op_ctx->cancellation_token : folly::CancellationToken{};
+     for (auto& [id, info] : infos.field_infos) {
+         auto field_id = FieldId(id);
++        CheckCancellation(op_ctx,
++                          id_,
++                          field_id.get(),
++                          "SegmentGrowingImpl::load_field_data_internal()");
+ 
+         // Skip fields that have been dropped from schema (except system fields)
+         if (!SystemProperty::Instance().IsSystem(field_id) &&
+@@ -2293,13 +2303,20 @@ SegmentGrowingImpl::load_field_data_internal(const LoadFieldDataInfo& infos,
+                                                 insert_files,
+                                                 channel,
+                                                 infos.load_priority,
+-                                                std::move(array_type)))
++                                                std::move(array_type),
++                                                cancel_token))
+                                .semi();
++        auto drain_load =
++            folly::makeGuard([&]() { storage::DrainFuture(load_future); });
+ 
+         LOG_INFO("segment {} submits load field {} task to thread pool",
+                  this->get_segment_id(),
+                  field_id.get());
+         auto field_data = storage::CollectFieldDataChannel(channel);
++        CheckCancellation(op_ctx,
++                          id_,
++                          field_id.get(),
++                          "SegmentGrowingImpl::load_field_data_internal()");
+         load_field_data_common(
+             field_id, reserved_offset, field_data, primary_field_id, num_rows);
+         // Build geometry cache for GEOMETRY fields, matching both storage-v2
+@@ -2323,6 +2340,8 @@ SegmentGrowingImpl::load_field_data_internal(const LoadFieldDataInfo& infos,
+         }
+     }
+ 
++    CheckCancellation(
++        op_ctx, id_, "SegmentGrowingImpl::load_field_data_internal()");
+     FillAbsentFieldsThrough(reserved_offset + num_rows);
+     CompleteGrowingRawRange(reserved_offset,
+                             reserved_offset + num_rows,
+@@ -2571,6 +2590,8 @@ SegmentGrowingImpl::load_field_data_common(
+ void
+ SegmentGrowingImpl::load_column_group_data_internal(
+     const LoadFieldDataInfo& infos, milvus::OpContext* op_ctx) {
++    CheckCancellation(
++        op_ctx, id_, "SegmentGrowingImpl::load_column_group_data_internal()");
+     auto schema = get_schema_snapshot();
+     AssertInfo(!LoadInfoHasTextField(infos, *schema),
+                "TEXT growing segment cannot be loaded from StorageV2 column "
+@@ -2589,6 +2610,11 @@ SegmentGrowingImpl::load_column_group_data_internal(
+     std::unordered_set<FieldId> loaded_function_outputs;
+     for (auto& [id, info] : infos.field_infos) {
+         auto column_group_id = FieldId(id);
++        CheckCancellation(
++            op_ctx,
++            id_,
++            column_group_id.get(),
++            "SegmentGrowingImpl::load_column_group_data_internal()");
+         auto insert_files = info.insert_files;
+         storage::SortByPath(insert_files);
+         auto fs = milvus::segcore::GetDefaultArrowFileSystem();
+@@ -2608,6 +2634,11 @@ SegmentGrowingImpl::load_column_group_data_internal(
+         PreparedParquetFiles prepared_files;
+         prepared_files.reserve(insert_files.size());
+         for (const auto& file : insert_files) {
++            CheckCancellation(
++                op_ctx,
++     
+```
+
+**File**: `internal/core/src/segcore/SegmentGrowingImpl.h` (modified, +3/-1)
+```diff
+@@ -930,6 +930,7 @@ class SegmentGrowingImpl : public SegmentGrowing {
+      * @param enable_async_load Use coroutine windows instead of HIGH-pool reads
+      * @param load_priority Resolved operation priority for async reads and admission
+      * @param load_executor Bound executor for async reads
++     * @param op_ctx Optional operation context for cooperative cancellation
+      * @note Borrows the segment and arguments until the task completes.
+      * @return Map of field IDs to their corresponding field data vectors
+      */
+@@ -942,7 +943,8 @@ class SegmentGrowingImpl : public SegmentGrowing {
+         int64_t row_limit,
+         bool enable_async_load,
+         proto::common::LoadPriority load_priority,
+-        folly::Executor::KeepAlive<> load_executor);
++        folly::Executor::KeepAlive<> load_executor,
++        milvus::OpContext* op_ctx = nullptr);
+ 
+     void
+     InitializeStructElementOffsets();
+```
+
+**File**: `internal/core/src/segcore/SegmentGrowingStorageV2Test.cpp` (modified, +86/-0)
+```diff
+@@ -46,6 +46,8 @@
+ #include "common/Types.h"
+ #include "common/Utils.h"
+ #include "common/protobuf_utils.h"
++#include "common/OpContext.h"
++#include "folly/CancellationToken.h"
+ #include "folly/ScopeGuard.h"
+ #include "gtest/gtest.h"
+ #include "knowhere/comp/index_param.h"
+@@ -606,3 +608,87 @@ TEST_F(TestGrowingStorageV2, TestAllDataTypes) {
+     EXPECT_EQ(std::vector<float>(values.begin(), values.end()),
+               expected_vectors);
+ }
++
++TEST_F(TestGrowingStorageV2, LoadPreCancelledSkipsStorageV1AndV2) {
++    auto schema = std::make_shared<Schema>();
++    auto pk = schema->AddDebugField("pk", DataType::INT64);
++    auto vec = schema->AddDebugField(
++        "vec", DataType::VECTOR_FLOAT, 4, knowhere::metric::L2);
++    schema->set_primary_field_id(pk);
++
++    folly::CancellationSource cancel_source;
++    cancel_source.requestCancellation();
++    milvus::OpContext op_ctx(cancel_source.getToken());
++    milvus::tracer::TraceContext trace_ctx;
++
++    // StorageV2 via SegmentGrowingImpl::Load with non-existent binlogs:
++    // cancellation must abort before opening any Parquet file or reserving rows.
++    {
++        auto segment = CreateGrowingSegment(schema, empty_index_meta, 101);
++        milvus::proto::segcore::SegmentLoadInfo load_info;
++        load_info.set_collectionid(1);
++        load_info.set_partitionid(2);
++        load_info.set_segmentid(101);
++        load_info.set_storageversion(STORAGE_V2);
++        load_info.set_num_of_rows(10);
++        auto* field_binlog = load_info.add_binlog_paths();
++        field_binlog->set_fieldid(0);
++        auto* binlog = field_binlog->add_binlogs();
++        binlog->set_entries_num(10);
++        binlog->set_log_path(path_ + "/nonexistent_v2.parquet");
++        segment->SetLoadInfo(load_info);
++
++        try {
++            segment->Load(trace_ctx, &op_ctx);
++            FAIL() << "expected ErrorCode::FollyCancel for StorageV2";
++        } catch (const SegcoreError& e) {
++            EXPECT_EQ(e.get_error_code(), ErrorCode::FollyCancel);
++        }
++        EXPECT_EQ(segment->get_row_count(), 0);
++    }
++
++    // StorageV1 via SegmentGrowingImpl::LoadFieldData with non-existent binlogs:
++    // cancellation must abort before PreInsert or touching remote chunk manager.
++    {
++        auto segment_growing =
++            CreateGrowingSegment(schema, empty_index_meta, 102);
++        auto* segment =
++            dynamic_cast<SegmentGrowingImpl*>(segment_growing.get());
++        ASSERT_NE(segment, nullptr);
++
++        LoadFieldDataInfo load_info;
++        load_info.storage_version = 0;
++        load_info.field_infos = {
++            {RowFieldID.get(),
++             FieldBinlogInfo{RowFieldID.get(),
++                             10,
++                             {10},
++                             {80},
++                             false,
++                             "",
++                             {"/nonexistent_rowid"}}},
++            {TimestampFieldID.get(),
++             FieldBinlogInfo{TimestampFieldID.get(),
++                             10,
++                             {10},
++                             {80},
++                             false,
++                             "",
++                             {"/nonexistent_ts"}}},
++            {pk.get(),
++             FieldBinlogInfo{
++                 pk.get(), 10, {10}, {80}, false, "", {"/nonexistent_pk"}}},
++            {vec.get(),
++             FieldBinlogInfo{
++                 vec.get(), 10, {10}, {160}, false, "", {"/nonexistent_vec"}}},
++        };
++
++        try {
++            segment->LoadFieldData(load_info, &op_ctx);
++            FAIL() << "expected ErrorCode::FollyCancel for StorageV1";
++        } catch (const SegcoreError& e) {
++            EXPECT_EQ(e.get_error_code(), ErrorCode::FollyCancel);
++        }
++        EXPECT_EQ(segment->get_row_count(), 0);
++    }
++}
+```
+
+**File**: `internal/core/src/segcore/SegmentGrowingTest.cpp` (modified, +133/-0)
+```diff
+@@ -804,6 +804,139 @@ TEST_P(GrowingManifestLoadTest, LoadStorageV3ManifestRejectsMissingDataFile) {
+     std::filesystem::remove_all(base_path);
+ }
+ 
++TEST_P(GrowingManifestLoadTest, LoadStorageV3ManifestPreCancelled) {
++    auto schema = std::make_shared<Schema>();
++    AddStorageV3SystemFields(schema);
++    auto pk = schema->AddDebugField("pk", DataType::INT64);
++    schema->set_primary_field_id(pk);
++
++    auto base_path = (std::filesystem::path(TestLocalPath) /
++                      (GetParam() ? "growing_recovery_precancelled_async"
++                                  : "growing_recovery_precancelled_sync"))
++                         .string();
++    std::filesystem::remove_all(base_path);
++    auto cleanup =
++        folly::makeGuard([&] { std::filesystem::remove_all(base_path); });
++    milvus::test::V3SegmentTestData test_data(
++        schema, 1, 2, 1, TestLocalPath, base_path);
++
++    milvus::proto::segcore::SegmentLoadInfo load_info;
++    load_info.set_collectionid(1);
++    load_info.set_partitionid(2);
++    load_info.set_segmentid(5);
++    load_info.set_storageversion(STORAGE_V3);
++    load_info.set_num_of_rows(test_data.TotalRows());
++    load_info.set_manifest_path(test_data.ManifestPathJson());
++    load_info.set_insert_channel("by-dev-rootcoord-dml_0_1v0");
++
++    auto segment =
++        CreateGrowingSegment(schema, empty_index_meta, load_info.segmentid());
++    segment->SetLoadInfo(load_info);
++
++    folly::CancellationSource cancel_source;
++    cancel_source.requestCancellation();
++    milvus::OpContext op_ctx(cancel_source.getToken());
++    milvus::tracer::TraceContext trace_ctx;
++    try {
++        segment->Load(trace_ctx, &op_ctx);
++        FAIL() << "expected ErrorCode::FollyCancel";
++    } catch (const SegcoreError& error) {
++        EXPECT_EQ(error.get_error_code(), ErrorCode::FollyCancel);
++    }
++    EXPECT_EQ(segment->get_row_count(), 0);
++}
++
++TEST_P(GrowingManifestLoadTest,
++       LoadStorageV3ManifestCancelledWhileWaitingForAdmission) {
++    auto schema = std::make_shared<Schema>();
++    AddStorageV3SystemFields(schema);
++    auto pk = schema->AddDebugField("pk", DataType::INT64);
++    constexpr int64_t dim = 4;
++    auto vec = schema->AddDebugField(
++        "vec", DataType::VECTOR_FLOAT, dim, knowhere::metric::L2);
++    schema->set_primary_field_id(pk);
++
++    auto base_path = (std::filesystem::path(TestLocalPath) /
++                      (GetParam() ? "growing_recovery_admission_cancel_async"
++                                  : "growing_recovery_admission_cancel_sync"))
++                         .string();
++    std::filesystem::remove_all(base_path);
++    auto cleanup =
++        folly::makeGuard([&] { std::filesystem::remove_all(base_path); });
++    milvus::test::V3SegmentTestData test_data(schema,
++                                              2,
++                                              3,
++                                              1,
++                                              TestLocalPath,
++                                              base_path,
++                                              "",
++                                              /*file_per_batch=*/true);
++
++    milvus::proto::segcore::SegmentLoadInfo load_info;
++    load_info.set_collectionid(1);
++    load_info.set_partitionid(2);
++    load_info.set_segmentid(6);
++    load_info.set_storageversion(STORAGE_V3);
++    load_info.set_priority(proto::common::LoadPriority::LOW);
++    load_info.set_num_of_rows(test_data.TotalRows());
++    load_info.set_manifest_path(test_data.ManifestPathJson());
++    load_info.set_insert_channel("by-dev-rootcoord-dml_0_1v0");
++
++    auto segment =
++        CreateGrowingSegment(schema, empty_index_meta, load_info.segmentid());
++    segment->SetLoadInfo(load_info);
++
++    // Occupy the only admission slot so LoadColumnGroup blocks inside
++    // ReadCellsAsync (async mode) or admission.AcquireAsync (sync mode).
++    auto& admission = storage::LoadAdmissionController::GetInstance();
++    admission.SetCapacitySlots(1);
++    auto lease = folly::coro::blockingWait(
++        admission.AcquireAsync({0, 1}, storage::LoadSchedulingPriority::High));
++
++    folly::CancellationSource cancel_source;
++    milvus::OpContext op_ctx(cancel_source.getToken());
++    milvus::tracer::TraceContext trace_ctx;
++    auto load = std::async(std::launch::async,
++                           [&] { segment->Load(trace_ctx, &op_ctx); });
++    // Declared after load so stack unwinding on any early ASSERT_* failure
++    // cancels and releases the admission slot before ~std::future waits.
++    auto cleanup_load = folly::makeGuard([&] {
++        cancel_source.requestCancellation();
++        lease.Release();
++    });
++
++    const auto deadline =
++        std::chrono::steady_clock::now() + std::chrono::seconds(10);
++    double pending = 0;
++    do {
++        admission.UpdateMetrics();
++        pending = milvus::monitor::internal_load_admission_pending_requests_low
++                      .Value() +
++      
+```
+
+**File**: `internal/core/src/segcore/Utils.cpp` (modified, +12/-2)
+```diff
+@@ -1393,18 +1393,28 @@ void
+ LoadFieldDatasFromRemote(const std::vector<std::string>& remote_files,
+                          FieldDataChannelPtr channel,
+                          milvus::proto::common::LoadPriority priority,
+-                         std::optional<proto::schema::TypeSchema> array_type) {
++                         std::optional<proto::schema::TypeSchema> array_type,
++                         folly::CancellationToken cancel_token) {
+     try {
++        if (cancel_token.isCancellationRequested()) {
++            ThrowInfo(ErrorCode::FollyCancel,
++                      "LoadFieldDatasFromRemote cancelled");
++        }
+         auto rcm = storage::RemoteChunkManagerSingleton::GetInstance()
+                        .GetRemoteChunkManager();
+         auto codec_futures =
+             storage::GetObjectData(rcm.get(),
+                                    remote_files,
+                                    milvus::PriorityForLoad(priority),
+                                    true,
+-                                   std::move(array_type));
++                                   std::move(array_type),
++                                   cancel_token);
+         storage::ProcessFuturesInOrder(
+             codec_futures, [&](std::unique_ptr<storage::DataCodec> codec) {
++                if (cancel_token.isCancellationRequested()) {
++                    ThrowInfo(ErrorCode::FollyCancel,
++                              "LoadFieldDatasFromRemote cancelled");
++                }
+                 channel->push(codec->GetFieldData());
+             });
+         channel->close();
+```
+
+**File**: `internal/core/src/segcore/Utils.h` (modified, +4/-1)
+```diff
+@@ -18,6 +18,8 @@
+ #include <string>
+ #include <vector>
+ 
++#include <folly/CancellationToken.h>
++
+ #include "common/FieldData.h"
+ #include "common/QueryResult.h"
+ #include "common/type_c.h"
+@@ -181,7 +183,8 @@ LoadFieldDatasFromRemote(
+     const std::vector<std::string>& remote_files,
+     FieldDataChannelPtr channel,
+     milvus::proto::common::LoadPriority priority,
+-    std::optional<proto::schema::TypeSchema> array_type = std::nullopt);
++    std::optional<proto::schema::TypeSchema> array_type = std::nullopt,
++    folly::CancellationToken cancel_token = {});
+ /**
+  * Returns an index pointing to the first element in the range [first, last) such that `value < element` is true
+  * (i.e. that is strictly greater than value), or last if no such element is found.
+```
+
+**File**: `internal/core/src/segcore/UtilsTest.cpp` (modified, +23/-0)
+```diff
+@@ -33,6 +33,7 @@
+ #include "gtest/gtest.h"
+ #include "knowhere/comp/index_param.h"
+ #include "pb/schema.pb.h"
++#include "storage/Util.h"
+ #include "query/Utils.h"
+ #include "segcore/AckResponder.h"
+ #include "segcore/ConcurrentVector.h"
+@@ -762,3 +763,25 @@ TEST(UtilSegcore, CheckCancellationCancelAfterCheck) {
+     EXPECT_THROW(CheckCancellation(&op_ctx, 123, "TestOperation"),
+                  SegcoreError);
+ }
++
++TEST(UtilSegcore, LoadFieldDatasFromRemotePreCancelled) {
++    using namespace milvus;
++    using namespace milvus::segcore;
++
++    folly::CancellationSource source;
++    source.requestCancellation();
++    auto channel = std::make_shared<FieldDataChannel>();
++
++    LoadFieldDatasFromRemote({"/nonexistent_remote_file"},
++                             channel,
++                             proto::common::LoadPriority::HIGH,
++                             std::nullopt,
++                             source.getToken());
++
++    try {
++        (void)storage::CollectFieldDataChannel(channel);
++        FAIL() << "expected ErrorCode::FollyCancel";
++    } catch (const SegcoreError& e) {
++        EXPECT_EQ(e.get_error_code(), ErrorCode::FollyCancel);
++    }
++}
+```
+
+---
+
+### Incident Patch 2: `4fd29777` (2026-12-19)
+**Commit Message**: fix: isolate vector deserialization from local file I/O and size workers by CPU (#57126)
+
+issue: #51245
 
 ## What changed
 
-Add a catalog update operator that clears the old counts for the columns
-selected for replacement after replay checks. Publish the change with
-the manifest pointer only when the writer omitted measurements.
+A streaming Knowhere `Deserialize` can wait on remote reads while
+occupying a local file worker. With the dedicated pool disabled, the
+same call can occupy an ASYNC_LOAD worker. This change keeps vector
+engine work separate from file staging.
 
-- Remove the affected `NullCounts` and `ValidElementCounts` entries. A
-missing null count allows the existing worker check for ordinary
-nullable vectors on eligible segments.
-- Preserve counts for replayed and untouched columns. Keep explicit zero
-counts supplied by measured writes.
+- Run synchronous Knowhere calls on MIDDLE for on-demand vector loads,
+background warmup and reloads. During foreground warmup, use the
+executor driven by the waiting caller, which may already be a MIDDLE
+worker. Synchronous transport keeps the caller path.
+- Keep asynchronous read orchestration on ASYNC_LOAD and blocking local
+file operations such as directory creation and staging on the local file
+executor.
+- Group QueryNode disk writer settings under
+`queryNode.segcore.load.localFileIO`. The dedicated pool defaults to one
+worker per effective CPU core. All nine settings are internal (`Export:
+false`). Both shipped YAML templates omit the group. Explicit YAML
+overrides and live updates remain supported.
+- Serialize configuration reads and native updates to prevent delayed
+callbacks from applying stale snapshots. Reapply 
 
-This change applies to new replacements. It leaves previously published
-segments and unreported byte and file totals unchanged.
-
-## Verification
-
-- Passed focused Go tests in `internal/datacoord`,
-`internal/datacoord/index`, and `internal/datacoord/backfillstats` on
-master.
-- The new 
-
-**File**: `docs/design-docs/design_docs/20260915-backfill-delta-manifest-commit.md` (modified, +6/-0)
+**File**: `configs/milvus.yaml` (modified, +0/-17)
 ```diff
-@@ -422,6 +422,12 @@ existing shared group. A retry after publication must match the files and
- statistics already installed. Unversioned results use the legacy commit
- path. Writers producing V2 or prebuilt V3 results cannot opt into version 1.
- 
-+For a V3 delta without `writeStats`, DataCoord removes the old null and
-+valid-element counts for columns actually replaced when it publishes the new
-+manifest. Replayed operations keep their counts. An unknown null count lets
-+the index worker check ordinary nullable vectors if the segment is large
-+enough. This does not recompute the segment's byte or file totals.
-+
- A measured result may rebase after L0 deletes, index publication, or another
- change that leaves its target column groups identical to those in the source
- revision. DataCoord reads both manifests when needed and checks the complete
+@@ -1470,23 +1470,6 @@ common:
+   # Valid values: [auto, avx512, avx2, avx, sse4_2]
+   # This configuration is only used by querynode and indexnode, it selects CPU instruction set for Searching and Index-building.
+   simdType: auto
+-  # This parameter controls the write mode of the local disk, which is used to write temporary data downloaded from remote storage.
+-  # Currently, only QueryNode uses 'common.diskWrite*' parameters. Support for other components will be added in the future.
+-  # The options include 'direct' and 'buffered'. The default value is 'buffered'.
+-  diskWriteMode: buffered
+-  # Disk write buffer size in KB, used for both 'direct' and 'buffered' modes, default is 64KB.
+-  # Current valid range is [4, 65536]. If the value is not aligned to 4KB, it will be rounded up to the nearest multiple of 4KB.
+-  diskWriteBufferSizeKb: 64
+-  diskWriteRateLimiter:
+-    refillPeriodUs: 100000 # refill period in microseconds if disk rate limiter is enabled, default is 100000us (100ms)
+-    avgKBps: 262144 # average kilobytes per second if disk rate limiter is enabled, default is 262144KB/s (256MB/s)
+-    maxBurstKBps: 524288 # max burst kilobytes per second if disk rate limiter is enabled, default is 524288KB/s (512MB/s)
+-    # amplification ratio for high priority tasks if disk rate limiter is enabled, value <= 0 means ratio limit is disabled.
+-    # The ratio is the multiplication factor of the configured bandwidth.
+-    # For example, if the rate limit is 100KB/s, and the high priority ratio is 2, then the high priority tasks will be limited to 200KB/s.
+-    highPriorityRatio: -1
+-    middlePriorityRatio: -1 # amplification ratio for middle priority tasks if disk rate limiter is enabled, value <= 0 means ratio limit is disabled
+-    lowPriorityRatio: -1 # amplification ratio for low priority tasks if disk rate limiter is enabled, value <= 0 means ratio limit is disabled
+   security:
+     authorizationEnabled: false
+     # Whether the metrics port (default 9091) requires root HTTP Basic authentication
 ```
 
-**File**: `internal/datacoord/meta/segment_manifest_commit.go` (modified, +18/-0)
+**File**: `docs/design-docs/async-load-sequence-ordering.md` (modified, +1/-1)
 ```diff
-@@ -749,6 +749,24 @@ func droppedColumnFieldIDs(columns []string) []int64 {
- 	return out
+@@ -81,7 +81,7 @@ outcomes for `urgent`, `high` and `low`.
+ ## MIDDLE and LocalFileIOPool executors
+ 
+ `ThreadPools::GetExecutor(MIDDLE)` and `LocalFileIOPool` (when
+-`common.diskWriteNumThreads > 0`) use the same grouped priority/sequence queue
++`queryNode.segcore.load.localFileIO.threadPoolSizeRatio > 0`) use the same grouped priority/sequence queue
+ with independent registries, heaps and `32:8:1` weighted rounds, while
+ retaining their existing thread factories, metrics and resize/drain lifecycles.
+ Sealed segment field, column-group, index and JSON-stats submissions to
+```
+
+**File**: `docs/design-docs/design_docs/20260811-async-storage-v3-field-data-loading.md` (modified, +39/-11)
+```diff
+@@ -658,7 +658,7 @@ hop after the remote future completes.
+ ### Mmap-backed fields
+ 
+ Mmap finalization creates local files and performs blocking write syscalls.
+-`common.diskWriteNumThreads` defaults to Milvus's effective CPU count when unset.
++`queryNode.segcore.load.localFileIO.threadPoolSizeRatio` defaults to one worker per effective CPU core.
+ When the effective value is positive, the translator asks
+ `LocalFileIOPool` for a keep-alive token only after the remote read succeeds and
+ then schedules the complete finalization task there.
+@@ -678,10 +678,9 @@ file pool limits concurrency only for tasks submitted to it; synchronous callers
+ outside the pool have no additional global write-concurrency limit. The existing
+ disk write rate limiter and load priority remain in effect.
+ 
+-If `common.diskWriteNumThreads` is explicitly `0`, no dedicated local-file
++If `queryNode.segcore.load.localFileIO.threadPoolSizeRatio` is explicitly `0`, no dedicated local-file
+ executor exists and mmap finalization falls back to the async load executor.
+-Positive overrides are preserved. The shipped YAML leaves this key unset so
+-default async loads isolate blocking local writes without a separate override.
++Positive ratios are multiplied by the effective CPU count and rounded up. The native pool allows more workers than CPU cores and caps the result at 1024 to limit accidental thread creation. Invalid or overflowing values use the default ratio of 1.
+ 
+ ## Cancellation and Failure Propagation
+ 
+@@ -773,11 +772,40 @@ remote record batches are not considered consumed until the final
+ | `queryNode.segcore.load.fieldData.readWindowSizeBytes` | `16777216` (16 MiB) | watched dynamically; non-positive values fall back to 16 MiB | target loaded bytes per contiguous read window |
+ | `queryNode.segcore.load.admission.transientBudgetBytes` | unset: `2 GiB` with async enabled, otherwise `0` | refreshable; explicit values override the switch | QueryNode admitted transient bytes across load paths |
+ | `queryNode.segcore.load.admission.slots` | unset: `20 × CPUNUM` with async enabled, otherwise `0` | refreshable; explicit values override the switch | QueryNode admitted, unfinished load windows, batches, index stream slices, and async metadata preparation operations |
+-| `common.diskWriteNumThreads` | `CPUNUM` when unset | applied through disk-writer configuration | local mmap-finalization executor and write concurrency limit; explicit `0` disables both |
++| `queryNode.segcore.load.localFileIO.threadPoolSizeRatio` | `1` | watched dynamically | dedicated local I/O workers per CPU core. Explicit `0` uses the async load executor |
++
++All keys in this table and the entire `queryNode.segcore.load.localFileIO`
++group are internal. They are omitted from the shipped YAML and can be set
++explicitly in custom configuration.
++
++Use the suffixes below under `queryNode.segcore.load.localFileIO` in custom
++YAML or dynamic configuration. For example, set
++`queryNode.segcore.load.localFileIO.threadPoolSizeRatio` to `0.5` for three
++workers on six effective cores.
++
++| Legacy key | New suffix | Default |
++|---|---|---|
++| `common.diskWriteNumThreads` (ignored) | `threadPoolSizeRatio` | `1` worker per effective core |
++| `common.diskWriteMode` | `writeMode` | `buffered` |
++| `common.diskWriteBufferSizeKb` | `writeBufferSizeKb` | `64` KiB |
++| `common.diskWriteRateLimiter.refillPeriodUs` | `rateLimiter.refillPeriodUs` | `100000` µs |
++| `common.diskWriteRateLimiter.avgKBps` | `rateLimiter.avgKBps` | `262144` KiB/s |
++| `common.diskWriteRateLimiter.maxBurstKBps` | `rateLimiter.maxBurstKBps` | `524288` KiB/s |
++| `common.diskWriteRateLimiter.highPriorityRatio` | `rateLimiter.highPriorityRatio` | `-1` (disabled) |
++| `common.diskWriteRateLimiter.middlePriorityRatio` | `rateLimiter.middlePriorityRatio` | `-1` (disabled) |
++| `common.diskWriteRateLimiter.lowPriorityRatio` | `rateLimiter.lowPriorityRatio` | `-1` (disabled) |
++
++To preserve an old worker count, divide it by the effective CPU count and
++set the ratio explicitly. Use zero to keep the dedicated pool disabled.
++The other eight legacy keys still apply when the new value is missing or
++equals its default. Remove the old keys when migrating.
++
++`writeBufferSizeKb` applies to each new sequential writer in both buffered
++and direct modes. Values are clamped to 4–65536 KiB and rounded up to a
++multiple of 4 KiB. Older buffered deployments could ignore an override.
++Check existing overrides before upgrading because larger buffers increase
++memory use per concurrent writer.
+ 
+-All six `queryNode.segcore.load` parameters and `common.diskWriteNumThreads`
+-have `Export: false` and are absent from `milvus.yaml`. They remain available
+-for explicit internal configuration.
+ The previous `queryNode.segcore.storageV2` loading keys and `common` admission
+ keys are removed without aliases; existing overrides must use the keys above.
+ Async reads are enabled by default for supported loaders. Without explicit
+@@ -837,9 +865
+```
+
+**File**: `internal/core/src/index/LegacyIndexLoadTest.cpp` (modified, +70/-3)
+```diff
+@@ -16,6 +16,9 @@
+ 
+ #include "storage/AsyncLoadExecutor.h"
+ #include "index/test_utils/IndexCacheTestUtils.h"
++#include "index/test_utils/TestArtifactIO.h"
++#include "index/vector/VectorLoadExecution.h"
++#include "folly/system/ThreadName.h"
+ 
+ #include <gtest/gtest.h>
+ #include <array>
+@@ -647,9 +650,12 @@ TEST_F(LegacyIndexLoadTest, SyncMaterializationUsesDirectIO) {
+     storage::V1RemoteSource source(context_, paths, {});
+     source.SetLoadContext(proto::common::LoadPriority::LOW, {});
+     const auto old_mode = storage::FileWriter::GetMode();
+-    auto restore =
+-        folly::makeGuard([&] { storage::FileWriter::SetMode(old_mode); });
+-    storage::FileWriter::SetMode(storage::FileWriter::WriteMode::DIRECT);
++    auto restore = folly::makeGuard([&] {
++        storage::FileWriter::Configure(old_mode,
++                                       storage::FileWriter::GetBufferSize());
++    });
++    storage::FileWriter::Configure(storage::FileWriter::WriteMode::DIRECT,
++                                   storage::FileWriter::GetBufferSize());
+     auto read = [](const std::string& path) {
+         std::ifstream input(path, std::ios::binary);
+         return std::vector<uint8_t>(std::istreambuf_iterator<char>(input), {});
+@@ -1706,6 +1712,67 @@ TEST_F(LegacyIndexLoadTest, MidReadCancellationDrainsThenRetriesSameSlot) {
+     }
  }
  
-+// InvalidateReplacedFieldCounts removes counts from the old files when a
-+// backfill replaces columns without measurements. A missing null count lets
-+// the index worker check ordinary nullable vectors against the new files.
-+func InvalidateReplacedFieldCounts(segmentID int64, columns []string) UpdateOperator {
-+	ids := droppedColumnFieldIDs(columns)
-+	return func(pack *UpdateSegmentPack) bool {
-+		segment := pack.Get(segmentID)
-+		if segment == nil || segment.Stats == nil {
-+			return false
-+		}
-+		for _, id := range ids {
-+			delete(segment.Stats.NullCounts, id)
-+			delete(segment.Stats.ValidElementCounts, id)
-+		}
-+		return true
-+	}
++TEST(VectorLoadExecutionTest, SkipOperationCancelledWhileQueued) {
++    struct CancelOnDispatch : folly::Executor {
++        folly::CancellationSource source;
++
++        void
++        add(folly::Func task) override {
++            source.requestCancellation();
++            task();
++        }
++    } executor;
++    bool called = false;
++    auto task = RunVectorEngineTask(&executor, [&] { called = true; });
++    EXPECT_THROW(folly::coro::blockingWait(folly::coro::co_withCancellation(
++                     executor.source.getToken(), std::move(task))),
++                 SegcoreError);
++    EXPECT_FALSE(called);
 +}
 +
- // clearedStatsForDroppedColumns returns text-index and json-key stats removals
- // (field ID -> nil, the SegmentCatalogMutation retire convention) for every
- // column the commit drops that currently has a stats entry in the segment.
-```
-
-**File**: `internal/datacoord/services_commit_backfill.go` (modified, +3/-0)
-```diff
-@@ -683,6 +683,9 @@ func (s *Server) classifyOneBackfillSegment(ctx context.Context, bucket string,
- 					updates.DropColumns = append(updates.DropColumns, op.Columns...)
- 				}
- 			}
-+		} else if len(updates.DropColumns) > 0 {
-+			unit.commit.CatalogMutation.Operators = append(unit.commit.CatalogMutation.Operators,
-+				meta.InvalidateReplacedFieldCounts(segID, updates.DropColumns))
- 		}
- 		if omitted || projection != nil {
- 			unit.commit.InspectedManifest = segInfo.GetManifestPath()
-```
-
-**File**: `internal/datacoord/services_test.go` (modified, +77/-0)
-```diff
-@@ -5163,6 +5163,83 @@ func TestServer_CommitBackfillResult(t *testing.T) {
- 		require.Contains(t, resp.GetSegmentStatuses()[0].GetReason(), "non-nullable backfill field 105 reports null rows")
- 	})
- 
-+	t.Run("v3_replace_without_write_stats_invalidates_only_replaced_counts", func(t *testing.T) {
-+		ctx := t.Context()
-+		root := t.TempDir()
-+		setSegmentChangeTestParam(t, &Params.CommonCfg.StorageType, "local")
-+		setSegmentChangeTestParam(t, &Params.LocalStorageCfg.Path, root)
-+		base := path.Join(root, "seg805")
-+		data := path.Join(base, "_data")
-+		seed := &packed.ManifestUpdates{}
-+		for _, col := range []string{"103", "104", "105"} {
-+			seed.ColumnGroups = append(seed.ColumnGroups, packed.ColumnGroupEntry{
-+				Columns: []string{col}, Format: "parquet",
-+				Files: []packed.ColumnGroupFileEntry{{Path: path.Join(data, col+".parquet"), EndIndex: 250000}},
-+			})
-+		}
-+		manifest, err := packed.CommitManifestUpdates(packed.MarshalManifestPath(base, packed.ManifestEarliest), meta.CreateStorageConfig(), seed)
-+		require.NoError(t, err)
-+		m, _, err := index.NewMemoryMetaWithIndex(t)
-+		require.NoError(t, err)
-+		schema := &schemapb.CollectionSchema{Version: 7, Fields: []*schemapb.FieldSchema{
-+			{FieldID: 103, DataType: schemapb.DataType_FloatVector, Nullable: true},
-+			{FieldID: 104, DataType: schemapb.DataType_ArrayOfVector, ElementNullable: true},
-+			{FieldID: 105, DataType: schemapb.DataType_ArrayOfVector, ElementNullable: true},
-+		}}
-+		m.AddCollection(&meta.CollectionInfo{ID: 100, Schema: schema})
-+		require.NoError(t, m.AddSegment(ctx, &meta.SegmentInfo{SegmentInfo: &datapb.SegmentInfo{
-+			ID: 805, CollectionID: 100, State: commonpb.SegmentState_Flushed,
-+			StorageVersion: storage.StorageV3, NumOfRows: 250000, ManifestPath: manifest,
-+			Stats: &datapb.Statistics{
-+				NullCounts:         map[int64]int64{103: 250000, 104: 0, 105: 0},
-+				ValidElementCounts: map[int64]int64{104: 0, 105: 1234},
-+				InsertBinlogCount:  3, InsertBinlogSize: 6000000,
-+				LoadResource: &datapb.LoadResourceStatistics{ColumnGroups: []*datapb.ColumnGroupStatistics{
-+					{GroupId: 103, FieldIds: []int64{103}, MemorySize: 1000000},
-+					{GroupId: 104, FieldIds: []int64{104}, MemorySize: 2000000},
-+					{GroupId: 105, FieldIds: []int64{105}, MemorySize: 3000000},
-+				}},
-+			},
-+		}}))
-+		commit := func(result string) *datapb.SegmentInfo {
-+			t.Helper()
-+			server := newServerForCommit(t, m, nil, []byte(result))
-+			resp, err := server.CommitBackfillResult(ctx, &datapb.CommitBackfillResultRequest{ResultPath: "result.json"})
-+			require.NoError(t, err)
-+			require.EqualValues(t, 1, resp.GetCommittedSegments(), "%v", resp.GetSegmentStatuses())
-+			seg := m.GetSegment(ctx, 805)
-+			persisted, err := m.Catalog.ListSegments(ctx, 100)
-+			require.NoError(t, err)
-+			require.Len(t, persisted, 1)
-+			require.Equal(t, seg.GetManifestPath(), persisted[0].GetManifestPath())
-+			require.Equal(t, seg.EnsureStats().GetNullCounts(), persisted[0].GetStats().GetNullCounts())
-+			require.Equal(t, seg.EnsureStats().GetValidElementCounts(), persisted[0].GetStats().GetValidElementCounts())
-+			return persisted[0]
-+		}
-+
-+		// Field 105 already has the requested file. Its counts must survive this partial replay.
-+		before := m.GetSegment(ctx, 805)
-+		result := fmt.Sprintf(`{"success":true,"collectionId":100,"schemaVersion":7,"segments":{"805":{"rowCount":250000,"ops":[
-+			{"type":"replace","columns":["103"],"format":"parquet","files":[{"path":%q,"endIndex":250000}]},
-+			{"type":"replace","columns":["104"],"format":"parquet","files":[{"path":%q,"endIndex":250000}]},
-+			{"type":"replace","columns":["105"],"format":"parquet","files":[{"path":%q,"endIndex":250000}]}
-+		]}}}`, path.Join(data, "new103.parquet"), path.Join(data, "new104.parquet"), path.Join(data, "105.parquet"))
-+		updated := commit(result)
-+		require.NotEqual(t, manifest, updated.GetManifestPath())
-+		require.EqualValues(t, 250000, before.GetStats().GetNullCounts()[103])
-+		require.Equal(t, map[int64]int64{105: 0}, updated.Stats.NullCounts)
-+		require.Equal(t, map[int64]int64{105: 1234}, updated.Stats.ValidElementCounts)
-+		require.Equal(t, updated.GetManifestPath(), commit(result).GetManifestPath())
-+
-+		// A measured replacement installs its explicit zero instead of invalidating it.
-+		_, version, err := packed.UnmarshalManifestPath(updated.GetManifestPath())
-+		require.NoError(t, err)
-+		measured := fmt.Sprintf(`{"success":true,"collectionId":100,"schemaVersion":7,"statsContractVersion":1,"segments":{"805":{"rowCount":250000,
-+			"ops":[{"type":"replace","columns":["103"],"format":"parquet","files":[{"path":%[1]q,"endIndex":250000}]}],
-+			"writeStats":{"baseVersion":%[2]d,"groups":[{"fieldIds":[103],"format":"parquet","files":[{"path":%[1]q,"endIndex":250000,"memorySize":32000000,"fields":{"103":{"nullCount":0}}}]}]}}}}`, path.Join(data, "measured.parquet"), version)
-+		require.Equal(t, map[int64]int64{103: 0, 105: 0}, commit(measured).GetStats().GetNullCounts())
-+	})
-
-```
-
----
-
-### Incident Patch 2: `e361b9e9` (2026-12-16)
-**Commit Message**: fix: preserve empty strings in JSON stats (#55978)
-
-Related to #54022 (empty-string case only; does not close the whole
-issue).
-
-JSON stats previously wrote valid empty strings as Parquet NULLs.
-Preserve empty strings in newly built stats and add an optional metadata
-marker, keeping the Parquet layout and global format version unchanged.
-
-For legacy stats, retain the stats execution path for scalar
-comparisons, IN, LIKE, ranges and positive EXISTS. Existing false
-negatives are accepted until the stats are rebuilt, avoiding broad
-raw-JSON fallback and scalar validity rechecks.
-
-Only EXISTS under an odd number of NOTs rechecks unresolved rows when
-legacy shredded string columns on the path or its descendants may have
-lost empty strings. This includes nested boolean expressions and
-JSON-path IS NULL. Resolve scalar, array and shared-BSON hits first,
-then read unresolved raw rows in bounded batches, checking request
-cancellation before each raw batch. Double negation restores the
-positive behavior. New stats need no legacy recheck.
-
-Cache specialization is deferred: remove the additional EXISTS cache
-signature and adapter changes. Negated EXISTS on paths eligible for JSON
-stats tempora
-
-**File**: `internal/core/src/exec/expression/ExistsExpr.cpp` (modified, +62/-0)
-```diff
-@@ -19,6 +19,7 @@
- #include <set>
- 
- #include "bitset/bitset.h"
-+#include "common/Consts.h"
- #include "exec/expression/ExprCacheHelper.h"
- #include "common/EasyAssert.h"
- #include "common/Json.h"
-@@ -247,6 +248,62 @@ PhyExistsFilterExpr::EvalJsonExistsForDataSegment(EvalCtx& context) {
-     return res_vec;
- }
- 
-+// Legacy string NULLs may hide empty strings. Stats hits remain conclusive,
-+// including hits from other descendants and shared BSON. Only unresolved rows
-+// need raw JSON, and EXISTS stays two-valued even for a null JSON field.
-+void
-+PhyExistsFilterExpr::RecheckLegacyJsonStatsExists(TargetBitmapView result) {
-+    if (result.all()) {
-+        return;
-+    }
-+    // Keep a bounded default batch even when batch_size_ is the full segment.
-+    constexpr size_t kRecheckBatchSize = DEFAULT_EXEC_EVAL_EXPR_BATCH_SIZE;
-+    OffsetVector offsets;
-+    offsets.reserve(kRecheckBatchSize);
-+    const auto pointer = milvus::Json::pointer(nested_path_);
-+    auto evaluate = [&]<FilterType filter_type = FilterType::sequential>(
-+        const milvus::Json* data,
-+        ValidityView valid,
-+        const int32_t* local_offsets,
-+        int size,
-+        TargetBitmapView res,
-+        TargetBitmapView /*valid_res*/) {
-+        for (int i = 0; i < size; ++i) {
-+            const auto offset = local_offsets ? local_offsets[i] : i;
-+            res[i] = data != nullptr && (!valid || valid[offset]) &&
-+                     data[offset].exist(pointer);
++TEST(VectorLoadExecutionTest, SyncWarmupReusesCallerAndLazyPinUsesMiddle) {
++    TestArtifactData data;
++    for (bool warmup : {true, false}) {
++        auto cache = TestIndexCacheConfig();
++        if (!warmup) {
++            cache.meta.cache_warmup_policy =
++                CacheWarmupPolicy::CacheWarmupPolicy_Disable;
 +        }
-+    };
-+    auto recheck = [&] {
-+        if (op_ctx_ != nullptr &&
-+            op_ctx_->cancellation_token.isCancellationRequested()) {
-+            throw folly::FutureCancellation();
++        const auto caller = std::this_thread::get_id();
++        std::thread::id worker;
++        std::string name;
++        auto load = [&](storage::FileSource&,
++                        const storage::LoadOptions&,
++                        bool async,
++                        folly::Executor* executor)
++            -> folly::coro::Task<std::unique_ptr<KnowhereEngine>> {
++            EXPECT_TRUE(async);
++            auto deserialize = [&] {
++                worker = std::this_thread::get_id();
++                name = folly::getCurrentThreadName().value_or("");
++                throw std::runtime_error("deserialize failed");
++            };
++            co_await RunVectorEngineTask(executor, deserialize);
++            co_return nullptr;
++        };
++        auto attempt = [&] {
++            auto slot = CreateVectorSlot(
++                {std::make_shared<TestArtifactSource>(data), true},
++                {},
++                cache,
++                nullptr,
++                load);
++            slot->PinAllCells(nullptr).get();
++        };
++        EXPECT_THROW(attempt(), std::runtime_error);
++        if (warmup) {
++            EXPECT_EQ(worker, caller);
++        } else {
++            EXPECT_TRUE(name.starts_with("MIDD_SEGC_POOL")) << name;
 +        }
-+        TargetBitmap res(offsets.size(), false);
-+        TargetBitmap valid(offsets.size(), true);
-+        ProcessDataByOffsets<milvus::Json>(evaluate,
-+                                           nullptr,
-+                                           &offsets,
-+                                           TargetBitmapView(res),
-+                                           TargetBitmapView(valid));
-+        for (size_t i = 0; i < offsets.size(); ++i) {
-+            result[offsets[i]] = res[i];
-+        }
-+        offsets.clear();
-+    };
-+    for (int64_t row = 0; row < active_count_; ++row) {
-+        if (!result[row]) {
-+            offsets.push_back(static_cast<int32_t>(row));
-+            if (offsets.size() == kRecheckBatchSize) {
-+                recheck();
-+            }
-+        }
-+    }
-+    if (!offsets.empty()) {
-+        recheck();
 +    }
 +}
 +
- VectorPtr
- PhyExistsFilterExpr::EvalJsonExistsForDataSegmentByStats() {
-     auto real_batch_size = GetNextBatchSize();
-@@ -345,6 +402,11 @@ PhyExistsFilterExpr::EvalJsonExistsForDataSegmentByStats() {
-                         });
-                 }
- 
-+                if (filter_negated_ &&
-+                    !index->CanUseForPath(pointer,
-+                                          /*include_descendants=*/true)) {
-+                    RecheckLegacyJsonStatsExists(res_view);
-+                }
-                 TargetBitmap valid(active_count_, true);
-                 return {std::move(res), std::move(valid)};
-             },
+ TEST_F(LegacyIndexLoadTest, VectorHeapAndMmapPreserveNullableAndAllNullRows) {
+     for (bool all_null : {false, true}) {
+         for (bool mmap : {false, true}) {
 ```
 
-**File**: `internal/core/src/exec/expression/ExistsExpr.h` (modified, +13/-0)
+**File**: `internal/core/src/index/PackedIndexLoadTest.cpp` (modified, +12/-6)
 ```diff
-@@ -100,6 +100,15 @@ class PhyExistsFilterExpr : public SegmentExpr {
-         return true;
-     }
+@@ -222,9 +222,12 @@ TEST(ScalarIndexV3LoadTest, TypedStorageCleanupPrecedesFailedPlanCleanup) {
  
-+    void
-+    SetFilterNegated(bool negated) override {
-+        filter_negated_ = negated;
-+        // Negated EXISTS may repair legacy stats. Bypass result caching for
-+        // stats-capable paths rather than maintaining a separate cache key.
-+        SetResultCacheAllowed(expr_->IsResultCacheAllowed() &&
-+                              !(negated && CanUseJsonStatsAtInit()));
-+    }
-+
-     void
-     DetermineExecPath() override;
- 
-@@ -113,7 +122,11 @@ class PhyExistsFilterExpr : public SegmentExpr {
-     VectorPtr
-     EvalJsonExistsForDataSegmentByStats();
- 
-+    void
-+    RecheckLegacyJsonStatsExists(TargetBitmapView result);
-+
-  private:
-+    bool filter_negated_{false};
-     std::shared_ptr<const milvus::expr::ExistsExpr> expr_;
-     PinWrapper<index::BsonInvertedIndex*> bson_index_{nullptr};
- };
+ TEST(ScalarIndexV3AsyncTest, HeapAndMmapPreserveValuesAndNulls) {
+     const auto previous_mode = storage::FileWriter::GetMode();
+-    auto restore_mode =
+-        folly::makeGuard([&] { storage::FileWriter::SetMode(previous_mode); });
+-    storage::FileWriter::SetMode(storage::FileWriter::WriteMode::DIRECT);
++    auto restore_mode = folly::makeGuard([&] {
++        storage::FileWriter::Configure(previous_mode,
++                                       storage::FileWriter::GetBufferSize());
++    });
++    storage::FileWriter::Configure(storage::FileWriter::WriteMode::DIRECT,
++                                   storage::FileWriter::GetBufferSize());
+     milvus::OpContext context;
+     context.runtime_load_priority = 1;
+     for (bool use_async : {false, true}) {
+@@ -748,9 +751,12 @@ TEST(ScalarIndexV3AsyncTest, CancelledPayloadDrainsAndPreparedLoaderRetries) {
+ TEST(ScalarIndexV3LoadTest,
+      BitmapCreateDefersTargetsAndCreatesIndependentReaders) {
+     const auto old_mode = storage::FileWriter::GetMode();
+-    auto restore_mode = folly::makeGuard(
+-        [old_mode] { storage::FileWriter::SetMode(old_mode); });
+-    storage::FileWriter::SetMode(storage::FileWriter::WriteMode::DIRECT);
++    auto restore_mode = folly::makeGuard([old_mode] {
++        storage::FileWriter::Configure(old_mode,
++                                       storage::FileWriter::GetBufferSize());
++    });
++    storage::FileWriter::Configure(storage::FileWriter::WriteMode::DIRECT,
++                                   storage::FileWriter::GetBufferSize());
+     const auto& backend =
+         ScalarReaderBackends().Get<std::string_view>("BitmapVarchar");
+     std::vector<std::string> values;
 ```
 
-**File**: `internal/core/src/exec/expression/Expr.cpp` (modified, +6/-0)
+**File**: `internal/core/src/index/vector/README.md` (modified, +7/-0)
 ```diff
-@@ -269,6 +269,12 @@ CompileExpressions(const std::vector<expr::TypedExprPtr>& sources,
-         OptimizeCompiledExprs(context, exprs);
-     }
+@@ -41,6 +41,13 @@ operator schedules prefetch concurrently with filtering; merely creating a Reade
+ the engine. The temporary prefetch Reader releases its pin at destruction, after which residency
+ follows the cache policy.
  
-+    // Apply polarity to the final tree before execution so EXISTS knows
-+    // whether legacy stats need an exact recheck.
-+    for (const auto& expr : exprs) {
-+        expr->SetFilterNegated(false);
-+    }
++With async reads, `RunLegacyLoad` schedules the load on ASYNC_LOAD. The vector loaders
++send blocking file staging to LocalFileIOPool. Knowhere deserialization can synchronously
++read remote streams, so background warmup and on-demand loads run engine calls on MIDDLE.
++Foreground warmup uses the executor driven by the waiting caller, which can itself be
++a MIDDLE worker. Later reloads use MIDDLE. A native call occupies its worker until it
++returns, including time spent waiting for remote data.
 +
-     if (ExprResCacheManager::IsEnabled()) {
-         auto* query_context = context->get_query_context();
-         DecorateRawExprCache(exprs,
+ A native lazy-loading backend manages its own data cache. Persisted loads with cache configuration
+ use a non-evictable engine slot for loading admission and resident resource accounting; the slot
+ does not evict the backend or its internal cache. Sparse vectors and VECTOR_ARRAY use the same
 ```
 
-**File**: `internal/core/src/exec/expression/Expr.h` (modified, +9/-0)
+**File**: `internal/core/src/index/vector/VectorDiskFamilyTest.cpp` (modified, +8/-3)
 ```diff
-@@ -465,6 +465,15 @@ class Expr : public std::enable_shared_from_this<Expr> {
-         return signature_;
-     }
- 
-+    // Track boolean polarity before execution. AND/OR preserve polarity;
-+    // NOT reverses it. Legacy EXISTS may omit matches only in positive contexts.
-+    virtual void
-+    SetFilterNegated(bool negated) {
-+        for (auto& input : inputs_) {
-+            input->SetFilterNegated(negated);
-+        }
-+    }
-+
-     // check if this expression can be executed all at once without batch iteration.
-     virtual bool
-     CanExecuteAllAtOnce() const {
-```
-
-**File**: `internal/core/src/exec/expression/JsonContainsByStatsTest.cpp` (modified, +766/-5)
-```diff
-@@ -23,7 +23,6 @@
- #include <future>
- #include <filesystem>
- #include <thread>
--#include <folly/ScopeGuard.h>
- #include <memory>
- #include <string>
- #include <utility>
-@@ -905,7 +904,8 @@ EventStringEquals(FieldId field,
- }
- 
+@@ -546,7 +546,8 @@ template <typename T>
  void
--CheckStringPredicatePrefetch(StatsLoadFailure failure) {
-+CheckStringPredicatePrefetch(StatsLoadFailure failure,
-+                             bool explicit_wait = true) {
-     const auto segment_id = 3404 + static_cast<int>(failure);
-     auto schema = std::make_shared<Schema>();
-     auto field = schema->AddDebugField("json", DataType::JSON);
-@@ -931,7 +931,16 @@ CheckStringPredicatePrefetch(StatsLoadFailure failure) {
-     ASSERT_EQ(counted.translator->LoadCount(), 0);
-     counted.translator->FailLoads(failure != StatsLoadFailure::None);
-     predicate->PrefetchAsync(workers);
--    ASSERT_NO_THROW(predicate->WaitPrefetch());
-+    if (explicit_wait) {
-+        ASSERT_NO_THROW(predicate->WaitPrefetch());
-+        ASSERT_NO_THROW(predicate->WaitPrefetch());
-+    } else {
-+        // Finish the speculative read without consuming its future. Eval must
-+        // retry a failed stats read even when it joins that future itself.
-+        // A live Future keeps its executor alive, so joining the pool here
-+        // would wait for the very future Eval still needs to consume.
-+        folly::via(workers.get(), [] {}).get();
-+    }
-     EXPECT_EQ(counted.translator->LoadCount(), 1);
-     if (failure == StatsLoadFailure::None) {
-         auto stats = sealed->GetJsonStats(nullptr, field);
-@@ -954,6 +963,9 @@ CheckStringPredicatePrefetch(StatsLoadFailure failure) {
-     if (failure == StatsLoadFailure::Persistent) {
-         EXPECT_ANY_THROW(predicate->Eval(context, rows));
-         EXPECT_EQ(counted.translator->LoadCount(), 2);
-+        // Cleanup only joins prefetch; it does not retry a failed demand read.
-+        EXPECT_NO_THROW(predicate->WaitPrefetch());
-+        EXPECT_EQ(counted.translator->LoadCount(), 2);
-         return;
-     }
-     predicate->Eval(context, rows);
-@@ -1128,6 +1140,12 @@ TEST(JsonStatsLazyInitializationTest, DemandRetriesFailedSpeculativeStatsRead) {
-     CheckStringPredicatePrefetch(StatsLoadFailure::Transient);
- }
- 
-+TEST(JsonStatsLazyInitializationTest,
-+     DemandRetriesFailedStatsReadWithoutExplicitWait) {
-+    CheckStringPredicatePrefetch(StatsLoadFailure::Transient, false);
-+    CheckStringPredicatePrefetch(StatsLoadFailure::Persistent, false);
-+}
-+
- TEST(JsonStatsLazyInitializationTest, DemandReportsPersistentStatsReadFailure) {
-     CheckStringPredicatePrefetch(StatsLoadFailure::Persistent);
- }
-@@ -2171,7 +2189,7 @@ TEST(JsonContainsByStatsTest, GroupByScalarReadersSurviveBuildUploadLoad) {
-               -17);
- }
- 
--TEST(JsonContainsByStatsTest, GroupByReaderRetainsEmptyStringRawFallback) {
-+TEST(JsonContainsByStatsTest, GroupByReaderPreservesEmptyStrings) {
-     auto schema = std::make_shared<Schema>();
-     auto field = schema->AddDebugField("json", DataType::JSON);
-     const std::vector<std::string> documents{
-@@ -2187,7 +2205,8 @@ TEST(JsonContainsByStatsTest, GroupByReaderRetainsEmptyStringRawFallback) {
-                                           1);
-     auto reader = stats->CreateShreddingReader("/s", JSONType::STRING, 4);
+ RunOrdinaryDiskSearch(bool mmap,
+                       bool resident = false,
+-                      bool defer_load = false) {
++                      bool defer_load = false,
++                      bool use_async_load = false) {
+     auto files = storage::LocalDirectory::CreateOwned(
+         "/tmp", "vector_disk_family_XXXXXX", "vector disk family test");
+     const auto raw_path = files->Path() + "/raw";
+@@ -558,7 +559,8 @@ RunOrdinaryDiskSearch(bool mmap,
+               opened,
+               {.mmap = mmap,
+                .tensor = resident ? values.data() : nullptr,
+-               .defer_load = defer_load});
++               .defer_load = defer_load,
++               .use_async_load = use_async_load});
+     ASSERT_NE(opened.base, nullptr);
+     const auto* reader = dynamic_cast<const IVectorReader*>(opened.base.get());
      ASSERT_NE(reader, nullptr);
--    EXPECT_FALSE(reader->Get(0).has_value());
-+    ASSERT_TRUE(reader->Get(0).has_value());
-+    EXPECT_EQ(std::get<std::string>(*reader->Get(0)), "");
-     ASSERT_TRUE(reader->Get(1).has_value());
-     EXPECT_EQ(std::get<std::string>(*reader->Get(1)), "value");
-     EXPECT_FALSE(reader->Get(2).has_value());
-@@ -2896,6 +2915,748 @@ TEST(JsonStatsExistsTest, EmptyContainersMatchRawAfterReload) {
-     }
+@@ -942,7 +944,10 @@ TEST(VectorDiskCacheTest, NativeLazyEngineUsesAdmissionAndResidentAccounting) {
  }
  
-+TEST(JsonStatsEmptyStringTest, LegacyFiltersKeepStatsWithoutFalsePositives) {
-+    const std::vector<std::string> pattern = {R"({"k":"","n":1})",
-+                                              R"({"k":"x","n":2})",
-+                                              R"({"k":"","n":3})",
-+                                              R"({"k":null,"n":4})",
-+                                              R"({"n":5})",
-+                                              R"({"k":7,"n":6})",
-+                                              R"({"k":"y","n":7})",
-+                                              R"({"k":"","n":8})",
-+                                              R"({"k":"z","n":9})",
-+                                              R"({"k":"w","n":10})"};
-+    // More than one legacy raw-recheck batch, with a partial final batch.
-+    constexpr size_t row_count = 2 * DEFAULT_EXEC_EVAL_EXPR_BATCH_SIZE + 10;
-+    std::vector<std::string> raw;
-+    std::vector<uint8_t> valid((row_count + 7) / 8, 0);
-+    for (size_t i = 0; i < row_count; ++i) {
-+        raw.push_back(pattern[i % pattern.size()]);
-+        if (i % pattern.size() != 7) {
-+            valid[i / 8] |= 1 << (i % 8);
-+        }
+ TEST(VectorDiskFamilyTest, CachedFloatBuildLoadSearchAndRawCapability) {
+-    RunOrdinaryDiskSearch<float>(false, false, true);
++    for (bool async : {false, true}) {
++        SCOPED_TRACE(async);
++        RunOrdinaryDiskSearch<float>(false, false, true, async);
 +    }
-+    auto schema = std::make_shared<Schema>();
-+    auto fid = schema->AddDebugField("json", DataType::
-```
-
-**File**: `internal/core/src/exec/expression/LogicalUnaryExpr.h` (modified, +8/-0)
-```diff
-@@ -36,6 +36,14 @@ class PhyLogicalUnaryExpr : public Expr {
-         const std::string& name,
-         milvus::OpContext* op_ctx)
-         : Expr(DataType::BOOL, std::move(input), name, op_ctx), expr_(expr) {
-+        SetFilterNegated(false);
-+    }
-+
-+    void
-+    SetFilterNegated(bool negated) override {
-+        const bool is_not = expr_->op_type_ ==
-+                            milvus::expr::LogicalUnaryExpr::OpType::LogicalNot;
-+        Expr::SetFilterNegated(is_not ? !negated : negated);
-     }
- 
-     void
-```
-
-**File**: `internal/core/src/segcore/json_stats/JsonKeyStats.cpp` (modified, +7/-5)
-```diff
-@@ -1143,9 +1143,9 @@ JsonKeyStats::ParseJsonForBuildStats(
- 
- void
- JsonKeyStats::BuildKeyStatsForNullRow() {
--    // add empty value for column keys that not hit
-+    // Missing values are null; an empty string is a valid string value.
-     for (const auto& key : column_keys_) {
--        parquet_writer_->AppendValue(key.ToColumnName(), "");
-+        parquet_writer_->AppendValue(key.ToColumnName(), "", true);
-     }
- 
-     // add an empty BSON document to the shared column
-@@ -1190,10 +1190,10 @@ JsonKeyStats::BuildKeyStatsForRow(std::string_view json_str, uint32_t row_id) {
-         }
-         hit_keys.insert(key);
-     }
--    // add empty value for column keys that not hit
-+    // Append null for column keys that were not present in this row.
-     for (const auto& key : column_keys_) {
-         if (hit_keys.find(key) == hit_keys.end()) {
--            parquet_writer_->AppendValue(key.ToColumnName(), "");
-+            parquet_writer_->AppendValue(key.ToColumnName(), "", true);
-         }
-     }
- 
-@@ -1726,6 +1726,7 @@ JsonKeyStats::GetMetaFilePath() {
- 
- void
- JsonKeyStats::WriteMetaFile() {
-+    json_stats_meta_.SetInt64(META_KEY_PRESERVES_EMPTY_STRINGS, 1);
-     json_stats_meta_.SetLayoutTypeMap(key_types_);
-     json_stats_meta_.SetInt64(META_KEY_NUM_ROWS, num_rows_);
-     json_stats_meta_.SetInt64(META_KEY_NUM_SHREDDING_COLUMNS,
-@@ -1781,7 +1782,8 @@ JsonKeyStats::LoadMetaFile(const std::string& remote_path, OpContext* ctx) {
-     }
-     storage::ThrowIfCancelled(ctx->cancellation_token,
-                               "load JSON stats metadata");
--    key_field_map_ = JsonStatsMeta::DeserializeToKeyFieldMap(content);
-+    key_field_map_ = JsonStatsMeta::DeserializeToKeyFieldMap(
-+        content, &preserves_empty_strings_);
  }
  
- BinarySet
+ TEST(VectorDiskFamilyTest, FloatBuildLoadSearchAndRawCapability) {
 ```
 
-**File**: `internal/core/src/segcore/json_stats/JsonKeyStats.h` (modified, +27/-3)
+**File**: `internal/core/src/index/vector/VectorDiskLoader.cpp` (modified, +30/-65)
 ```diff
-@@ -432,11 +432,34 @@ class JsonKeyStats {
+@@ -17,9 +17,7 @@
+ #include "common/OpContext.h"
+ #include "storage/LocalFileIOPool.h"
+ #include "index/vector/VectorDiskLoader.h"
+-#include "index/LegacyIndexLoad.h"
+-#include "index/SingleCellIndexStorageTranslator.h"
+-#include "cachinglayer/Manager.h"
++#include "index/vector/VectorLoadExecution.h"
+ #include "knowhere/index/index_factory.h"
+ #include "index/vector/VectorLoadUtils.h"
+ 
+@@ -334,6 +332,7 @@ MakeEngine(const RuntimeParams& params,
+ // deserialize one reader.
+ folly::coro::Task<std::unique_ptr<KnowhereEngine>>
+ OpenEngine(bool use_async,
++           folly::Executor* executor,
+            storage::FileSource& source,
+            const RuntimeParams& params,
+            const DiskOpenOptions& open_options,
+@@ -347,7 +346,7 @@ OpenEngine(bool use_async,
+     std::optional<KnowhereEngine> owned_engine;
+     bool stream_backend = false;
+     {
+-        auto local_io = [&] {
++        auto engine_task = [&] {
+             local_handle = source.OpenDiskEngineFiles(
+                 storage::DiskEngineFileMode::LocalFiles, plan.engine_names);
+             selected_handle = local_handle;
+@@ -367,11 +366,7 @@ OpenEngine(bool use_async,
+                 selected_handle = stream_handle;
+             }
+         };
+-        if (use_async) {
+-            co_await storage::RunLocalFileIOAsync(local_io, priority);
+-        } else {
+-            local_io();
+-        }
++        co_await RunVectorEngineTask(executor, engine_task);
+     }
+     auto& engine = *owned_engine;
+     const auto prefix = selected_handle->LocalPrefix();
+@@ -383,26 +378,24 @@ OpenEngine(bool use_async,
+             use_async, source, plan, params, prefix, validity_bytes);
      }
  
-  public:
-+    // Legacy typed string columns cannot distinguish empty strings from null.
-+    // This reports whether a path is lossless. Filters accept legacy false
-+    // negatives, but EXISTS beneath an odd number of NOTs must recheck raw
-+    // JSON to avoid false positives. Shared BSON strings are lossless.
-+    bool
-+    CanUseForPath(const std::string& pointer, bool include_descendants) const {
-+        if (preserves_empty_strings_) {
-+            return true;
++    auto import_validity =
++        [&](const knowhere::LoadOptions& options) -> folly::coro::Task<void> {
++        if (options.validity.has_value()) {
++            auto engine_task = [&] {
++                const auto status = engine.native_index.ImportValidity(
++                    *options.validity, options.mmap);
++                if (status != knowhere::Status::success) {
++                    ThrowDeserializeError(status);
++                }
++            };
++            co_await RunVectorEngineTask(executor, engine_task);
 +        }
-+        // Scalar comparisons only read the exact path. EXISTS also depends
-+        // on descendants, whose lost empty strings can make a parent exist.
-+        const auto fields = include_descendants
-+                                ? GetShreddingFieldsWithPrefix(pointer)
-+                                : GetShreddingFields(pointer);
-+        for (const auto& field : fields) {
-+            if (shred_field_data_type_map_.at(field) == JSONType::STRING) {
-+                return false;
-+            }
-+        }
-+        return true;
-+    }
-+
-     std::set<std::string>
--    GetShreddingFields(const std::string& pointer) {
-+    GetShreddingFields(const std::string& pointer) const {
-         std::set<std::string> fields;
--        if (key_field_map_.find(pointer) != key_field_map_.end()) {
--            for (const auto& field : key_field_map_[pointer]) {
-+        const auto it = key_field_map_.find(pointer);
-+        if (it != key_field_map_.end()) {
-+            for (const auto& field : it->second) {
-                 if (shred_field_data_type_map_.find(field) !=
-                     shred_field_data_type_map_.end()) {
-                     fields.insert(field);
-@@ -812,6 +835,7 @@ class JsonKeyStats {
- 
-     // Meta file for storing layout type map and other metadata
-     JsonStatsMeta json_stats_meta_;
-+    bool preserves_empty_strings_{false};
-     int64_t meta_file_size_{0};
- 
-     // Friend accessor for unit tests to call private methods safely.
++    };
+     if (plan.state == ArtifactState::EmptyEmbeddingList) {
+         auto empty = co_await DecodeEmptyEmbeddingList(use_async, source);
+         engine.SetDim(empty.dim);
+         engine.SetEmptyEmbListOffsets(std::move(empty.offsets));
+-        if (input.validity.has_value()) {
+-            {
+-                auto local_io = [&] {
+-                    const auto status = engine.native_index.ImportValidity(
+-                        *input.validity, input.mmap);
+-                    if (status != knowhere::Status::success) {
+-                        ThrowDeserializeError(status);
+-                    }
+-                };
+-                if (use_async && params.id_map_mmap.Any()) {
+-                    co_await storage::RunLocalFileIOAsync(local_io, priority);
+-                } else {
+-                    local_io();
+-                }
+-            }
+-        }
++        co_await import_validity(input);
+         ValidateLoadedDimension(params,
+                                 engine.Dim(),
+                                 DimensionSource::PersistedArtifact,
+@@ -414,22 +407,7 @@ OpenEngine(bool use_async,
+                       "dim");
+         }
+         engine.SetDim(*params.runtime_dim);
+-        if (input.validity.has_value()) {
+-            {
+-                auto local_io = [&] {
+-                    const auto status = engine.native_index.ImportValidity(
+-                        *input.validity, input.mmap);
+-                    if (status != knowhere::Status::success) {
+-                        ThrowDeserializeError(status);
+-                    }
+-                };
+-                if (use_async && params.id_map_mmap.Any()) {
+-                    co_await storage::RunLocalFileIOAsync(local_io, priority);
+-                } else {
+-                    local_io();
+-                }
+-            }
+-        }
++        co_await import_validity(input);
+         ValidateLoadedDimension(params,
+                                 engine.Dim(),
+                                 DimensionSource::RuntimeMetadata,
+@@ -486,18 +464,14 @@ OpenEngine(bool use_async,
+                 needs_external_validity =
+                     requirements.value().needs_external_validity;
+             };
+-            if (use_async) {
+-                co_await storage::RunLocalFileIOAsync(inspect, priority);
+-            } else {
+-                inspect();
+-            }
++            co_await RunVectorEngineTask(executor, inspect);
+             if (needs_external_validity) {
+                 input = co_await ReadValidity(
+                     use_async, source, plan, params, prefix, validity_bytes);
+             }
+         }
+         {
+-            auto local_io = [&] {
++            auto engine_task = [&] {
+                 const auto status = engi
 ```
 
 ---
 
-### Incident Patch 3: `13e0b984` (2026-12-16)
-**Commit Message**: test: fix datacoord test compile errors after GenericCatalog migration (#57001)
+### Incident Patch 3: `6f8ad495` (2026-12-20)
+**Commit Message**: test: add growing segment reload regression tests for absent text match and geometry fields (#57045)
 
 ## Summary
 
-Fix two test compilation errors on `master` introduced when
-[#56279](https://github.com/milvus-io/milvus/pull/56279)
-(`GenericCatalog` migration) merged concurrently with
-[#56372](https://github.com/milvus-io/milvus/pull/56372) and
-[#56954](https://github.com/milvus-io/milvus/pull/56954):
+Add deterministic segcore regression unit tests on `master` for growing
+segment reload after schema evolution (related to #56915).
 
-- `internal/datacoord/meta/dataview_pkready_test.go`: remove the extra
-third argument from `datacoord.NewCatalog(NewMetaMemoryKV(), "")`.
-- `internal/datacoord/services_test.go`: replace removed
-`m.Catalog.ListSegments(ctx, 100)` with `metastore.ListSegments(ctx,
-m.Catalog, 100, "")`.
+On `master`, PR #53585 restructured growing indexes
+(`FillAbsentFieldsThrough` ->
+`CompleteGrowingRawRange(require_index_flush=true)` ->
+`PublishGrowingIndexesThroughRawReady` -> `FeedGrowingIndexRange` ->
+`growing_indexes_.FlushAll()`) so all three storage reload paths
+(StorageV1/V2/V3) and online `Reopen` already backfill text match
+indexes and `GEOMETRY` R-Tree indexes properly. This PR adds regression
+unit test coverage in `internal/core/unittest/test_schema_reopen.cpp` to
+prevent regressions on `master`, complementing the bugfix backports to
+`3.0` and `2.6`.
 
-## Validation
+### Tests Added (`internal/core/unittest/test_schema_reopen.cpp`)
+- `LoadGrowingBackfillsTextIndexWithDefaultValue`: verifies an absent
+nullable `VARCHAR` field with `default_value` and `enable_match=true`
+immediately matches all historical rows on growing reload and stays
+aligned for post-reload inserts.
+- `LoadGrowingBackfillsTextIndexNullableWithoutDefault`: verifies an
+absent 
 
-- Cloud `milvus-dev-cli go-ut` on `./internal/datacoord/meta` and
-`./internal/datacoord` passed with these two fixes applied.
-
-Signed-off-by: Wei Liu <[REDACTED_EMAIL]>
-
-**File**: `internal/datacoord/meta/dataview_pkready_test.go` (modified, +1/-1)
+**File**: `internal/core/unittest/test_schema_reopen.cpp` (modified, +880/-0)
 ```diff
-@@ -51,7 +51,7 @@ func TestLoadableProjectionHonorsPKReadyPolicy(t *testing.T) {
- 		},
- 	}
- 	newMeta := func(t *testing.T) *Meta {
--		catalog := datacoord.NewCatalog(NewMetaMemoryKV(), "", "")
-+		catalog := datacoord.NewCatalog(NewMetaMemoryKV(), "")
- 		metaStore := metacache.NewMetaStore(nil)
- 		metaStore.PutCollection(&CollectionInfo{ID: 100, Schema: schema})
- 		segments := NewSegmentsInfo(metaStore)
-```
-
-**File**: `internal/datacoord/services_test.go` (modified, +1/-1)
-```diff
-@@ -5206,7 +5206,7 @@ func TestServer_CommitBackfillResult(t *testing.T) {
- 			require.NoError(t, err)
- 			require.EqualValues(t, 1, resp.GetCommittedSegments(), "%v", resp.GetSegmentStatuses())
- 			seg := m.GetSegment(ctx, 805)
--			persisted, err := m.Catalog.ListSegments(ctx, 100)
-+			persisted, err := metastore.ListSegments(ctx, m.Catalog, 100, "")
- 			require.NoError(t, err)
- 			require.Len(t, persisted, 1)
- 			require.Equal(t, seg.GetManifestPath(), persisted[0].GetManifestPath())
+@@ -10,16 +10,25 @@
+ // or implied. See the License for the specific language governing permissions and limitations under the License
+ 
+ #include <gtest/gtest.h>
++#include <map>
+ #include <memory>
+ #include <numeric>
++#include <optional>
++#include <string>
+ #include <vector>
+ 
++#include "common/Geometry.h"
++#include "common/IndexMeta.h"
+ #include "common/Schema.h"
+ #include "common/Utils.h"
++#include "index/Meta.h"
+ #include "index/contracts/query/INullReader.h"
++#include "index/contracts/query/ISpatialReader.h"
+ #include "index/contracts/query/ITextMatchReader.h"
++#include "knowhere/comp/index_param.h"
+ #include "segcore/SegmentGrowingImpl.h"
+ #include "test_utils/DataGen.h"
++#include "test_utils/SegcoreConfigUtils.h"
+ #include "test_utils/storage_test_utils.h"
+ 
+ using namespace milvus;
+@@ -307,3 +316,874 @@ TEST_F(SchemaReopenTest, ReopenBuildsTextIndexesForMultipleNewFields) {
+     ASSERT_NE(default_null_reader, nullptr);
+     EXPECT_EQ(default_null_reader->IsNotNull().count(), static_cast<size_t>(N));
+ }
++
++namespace {
++
++constexpr int64_t kTextCommitAfterTestMs = 60 * 60 * 1000;
++
++SegmentGrowingPtr
++CreateGrowingSegmentWithTextCommitInterval(
++    SchemaPtr schema,
++    int64_t commit_interval_ms,
++    IndexMetaPtr index_meta = milvus::empty_index_meta,
++    int64_t segment_id = 1) {
++    ScopedSegcoreConfigRestore restore;
++    SegcoreConfig::default_config().set_growing_text_commit_interval_ms(
++        commit_interval_ms);
++    return CreateGrowingSegment(
++        std::move(schema), std::move(index_meta), segment_id);
++}
++
++void
++AppendStringFieldData(InsertRecordProto* insert_record,
++                      FieldId field_id,
++                      const std::string& field_name,
++                      DataType data_type,
++                      const std::vector<std::string>& values,
++                      const std::vector<bool>& valid_data) {
++    auto* fd = insert_record->add_fields_data();
++    fd->set_field_id(field_id.get());
++    fd->set_field_name(field_name);
++    fd->set_type(static_cast<proto::schema::DataType>(data_type));
++    auto* scalars = fd->mutable_scalars();
++    auto* strings = scalars->mutable_string_data();
++    for (const auto& val : values) {
++        strings->add_data(val);
++    }
++    for (bool v : valid_data) {
++        scalars->add_valid_data(v);
++    }
++}
++
++void
++AppendGeometryFieldData(InsertRecordProto* insert_record,
++                        FieldId field_id,
++                        const std::string& field_name,
++                        const std::vector<std::string>& wkb_values,
++                        const std::vector<bool>& valid_data) {
++    auto* fd = insert_record->add_fields_data();
++    fd->set_field_id(field_id.get());
++    fd->set_field_name(field_name);
++    fd->set_type(proto::schema::DataType::Geometry);
++    auto* scalars = fd->mutable_scalars();
++    auto* geoms = scalars->mutable_geometry_data();
++    for (const auto& wkb : wkb_values) {
++        geoms->add_data(wkb);
++    }
++    for (bool v : valid_data) {
++        scalars->add_valid_data(v);
++    }
++}
++
++}  // namespace
++
++// #56915: Growing segment reload from binlogs written before AddField adds a
++// nullable enable_match VARCHAR with default_value must backfill the growing
++// text index for historical rows (and publish them immediately via FlushAll)
++// and preserve doc-offset alignment for subsequent inserts.
++TEST_F(SchemaReopenTest, LoadGrowingBackfillsTextIndexWithDefaultValue) {
++    auto schema_v2 = std::make_shared<Schema>();
++    schema_v2->AddDebugField(
++        "vec", DataType::VECTOR_FLOAT, 128, knowhere::metric::L2);
++    auto pk_fid = schema_v2->AddDebugField("pk", DataType::INT64);
++    std::map<std::string, std::string> analyzer_params;
++    DefaultValueType default_value;
++    default_value.set_string_data("sample default text");
++    auto text_fid =
++        schema_v2->AddDebugVarcharField(FieldName("text_content"),
++                                        DataType::VARCHAR,
++                                        /*max_length=*/65535,
++                                        /*nullable=*/true,
++                                        /*enable_match=*/true,
++                                        /*enable_analyzer=*/true,
++                                        analyzer_params,
++                                        std::make_optional(default_value));
++    schema_v2->set_primary_field_id(pk_fid);
++    schema_v2->set_schema_version(2);
++
++    auto segment =
++        CreateGrowingSegmentWithTextCommitInterval(schema_v2, /*interval=*/0);
++    auto* seg_impl = dynamic_cast<SegmentGrowingImpl*>(segment.get());
++    ASSERT_NE(seg_impl, nullptr);
++
++    constexpr int64_t N = 20;
++    auto dataset = DataGen(schema_v1_, N, /*seed=*/21);
++    LoadGeneratedDataIntoSegment(dataset, seg_impl);
++    ASSERT_EQ(segment->get_row_count(), N);
++
++    milvus::OpContext op_ctx;
++    auto pw = seg_impl->PinGrowingIndex(&op_ctx, text_fid);
++    ASSERT_TRUE(static_cast<bool>(pw));
++    EXP
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #57001** (2026-12-16): test: fix datacoord test compile errors after GenericCatalog migration (@weiliu1031)
-- **PR #56970** (2026-12-16): [automated] Bump milvus version to v3.0.8 (@sre-ci-robot)
-- **PR #56969** (2026-12-16): [automated] Bump milvus version to v3.0.8 (@sre-ci-robot)
-- **PR #56957** (2026-12-16): fix: [3.0] align Go SDK struct sub-field and row writes with server (@weiliu1031)
-- **PR #56955** (2026-12-16): fix: [3.0] Drop stale counts on column replacement (@congqixia)
-- **PR #56954** (2026-12-16): fix: Drop stale counts on column replacement (@congqixia)
+- **PR #57126** (2026-12-19): fix: isolate vector deserialization from local file I/O and size workers by CPU (@sparknack)
+- **PR #57120** (closed): fix: list clients again when they resume after the info TTL (@AyusK4)
+- **PR #57111** (closed): fix: read zilliz model client config case-insensitively and make its timeouts configurable (@xiaofan-luan)
+- **PR #57107** (2026-12-18): fix: zilliz model client connect timeout, TLS config keys and configurable timeouts (@xiaofan-luan)
+- **PR #57104** (2026-12-18): enhance: [cp3.0] replace shared CGO Future cancellation monitoring with context callbacks (@sijie-ni-0214)
+- **PR #57101** (2026-12-18): enhance: use merr.Combine in import v3 failedHandler and gate CMEK import test stages (@xaxys)
 
 ---
 
@@ -2050,36 +2786,62 @@ Signed-off-by: Wei Liu <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Drop stale counts on column replacement
+## X. propagate op_ctx cancellation in growing segment load
 
 **RULE**:
-When implementing operations in `docs/design-docs/design_docs/20260915-backfill-delta-manifest-commit.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/core/src/segcore/MemoryPlannerFooterReuseTest.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `925c1c14`: Drop stale counts on column replacement. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `abd4c4d2`: propagate op_ctx cancellation in growing segment load. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/design-docs/design_docs/20260915-backfill-delta-manifest-commit.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/core/src/segcore/MemoryPlannerFooterReuseTest.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-For a V3 delta without `writeStats`, DataCoord removes the old null and
-valid-element counts for columns actually replaced when it publishes the new
-manifest. Replayed operations keep their counts. An unknown null count lets
-the index worker check ordinary nullable vectors if the segment is large
-enough. This does not recompute the segment's byte or file totals.
+#include <functional>
+#include <unordered_set>
+#include <folly/CancellationToken.h>
+#include "common/OpContext.h"
+    std::function<void()> on_data_read;
+            if (counts_->on_data_read) {
+                counts_->on_data_read();
+            }
+        : CountedFileSystem(std::move(data),
+                            std::vector<std::string>{std::move(key)}) {
+    }
+    CountedFileSystem(std::shared_ptr<arrow::Buffer> data,
+                      std::vector<std::string> keys)
+          keys_(keys.begin(), keys.end()) {
+        if (counts->fail_opens || keys_.find(path) == keys_.end()) {
+    std::unordered_set<std::string> keys_;
+TEST_F(MemoryPlannerFooterReuseTest, LoadWithStrategyPreCancelled) {
+    folly::CancellationSource cancel_source;
+    cancel_source.requestCancellation();
+    milvus::OpContext op_ctx(cancel_source.getToken());
 
+    const int opens_before = fs_->counts->opens.load();
+    const int data_reads_before = fs_->counts->data_reads.load();
+    auto channel = std::make_shared<ArrowReaderChannel>(2);
+
+    try {
+        LoadWithStrategy({kKey},
+                         channel,
+                         1024,
+                         std::make_unique<ParallelDegree
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+          key_(std::move(key)) {
+        if (counts->fail_opens || path != key_) {
+    std::string key_;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `925c1c14` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `abd4c4d2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

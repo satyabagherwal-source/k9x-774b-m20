@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-20T18:12:06.612Z",
+  "last_updated": "2026-12-20T18:24:40.407Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7326,14 +7326,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aws-aws-cdk",
-      "content_hash": "5b369bf05a4c62dfbe28824f1c9f0b0b1280eac07b52e8b9666b8b2606010aa7",
-      "verified_at": "2026-12-19T14:36:42.131Z",
+      "content_hash": "c49016816d0b77e188ee14c96a3329bf88e9bcdf3c17418e19594ed4f6ea9f78",
+      "verified_at": "2026-12-20T18:24:35.717Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T14:36:42.131Z"
+      "last_updated": "2026-12-20T18:24:35.717Z"
     },
     "cockroachdb/cockroach": {
       "repository": "cockroachdb/cockroach",
@@ -10071,14 +10071,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-milvus-io-milvus",
-      "content_hash": "d7ed2b28170d5afbe536874adf840ac187d7d15864e0fabb96f7dc2713f6aeea",
-      "verified_at": "2026-12-19T11:08:17.723Z",
+      "content_hash": "fae993a6c1b443974d3d229e1a91e4d393642687bfe55733bc78220fd08b1c8b",
+      "verified_at": "2026-12-20T18:24:40.407Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T11:08:17.723Z"
+      "last_updated": "2026-12-20T18:24:40.407Z"
     },
     "ynqa/jnv": {
       "repository": "ynqa/jnv",
@@ -23039,6 +23039,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-20T16:59:08.415Z"
+    },
+    "chen9965/shift": {
+      "repository": "chen9965/shift",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-chen9965-shift",
+      "content_hash": "d62231a20c611f8605381f744a07809a39cf7092b1ba38b536b2df785609e609",
+      "verified_at": "2026-12-20T18:24:21.589Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-20T18:24:21.589Z"
     }
   },
   "repos": {

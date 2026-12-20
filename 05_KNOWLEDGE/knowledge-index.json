@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-20T18:12:20.456Z",
-  "total_verified_learnings": 9373,
+  "last_updated": "2026-12-20T18:24:53.974Z",
+  "total_verified_learnings": 9374,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38839,
+  "total_items": 38857,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114182,10 +114182,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-milvus-io-milvus-technical-construction-intelligence-milvus-io-milvus-core-invar.md",
       "title": "Technical Construction Intelligence: milvus-io/milvus Core Invariants",
       "repository": "milvus-io/milvus",
-      "source_version": "25d4e224",
-      "content_hash": "c23cc8dfc659d56ba6a0235983dc57cae5fbff8a59181d1a456273c64a3ed796",
+      "source_version": "6f8ad495",
+      "content_hash": "bd36e7ef77bffc96cebfea9ac1a6946484e83adb26e9f73504de0264817ad366",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T04:14:31.057Z"
+      "persisted_at": "2026-12-20T18:24:41.107Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-milvus-io-milvus": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-milvus-io-milvus",
@@ -114194,10 +114194,10 @@
       "relative_path": "08_VERIFICATION/milvus-io-milvus-verification-protocol-empirical-defect-shield-for-milvus-io-mil.md",
       "title": "Verification Protocol: Empirical Defect Shield for milvus-io/milvus",
       "repository": "milvus-io/milvus",
-      "source_version": "db05521d",
-      "content_hash": "7c8445b335cc7f8e35e057e274f66aa343d8fad3f0ad909e65a80fbb8f1c919d",
+      "source_version": "6f8ad495",
+      "content_hash": "c863ead823da205218dbe8170341093a48d68b8b51a223a5dd5ce8ebc2676b8e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T11:08:18.947Z"
+      "persisted_at": "2026-12-20T18:24:41.714Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-efficient-large-model-open-h3-regenerate-2k-l": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-efficient-large-model-open-h3-regenerate-2k-l",
@@ -114219,9 +114219,9 @@
       "title": "Technical Construction Intelligence: milvus-io-milvus-learnings Core Invariants",
       "repository": "milvus-io-milvus-learnings",
       "source_version": "HEAD",
-      "content_hash": "014041c18e942dd6efbf7c58ff00bd962a23fc0a45748983b770a1784a9532cb",
+      "content_hash": "dee5f207974e106483164953e617fa8c4646608fb6b81807c8c6ab83778930fc",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T22:28:55.068Z"
+      "persisted_at": "2026-12-20T18:24:53.409Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-milvus-io-milvus-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-milvus-io-milvus-learnings",
@@ -114231,9 +114231,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for milvus-io-milvus-learnings",
       "repository": "milvus-io-milvus-learnings",
       "source_version": "HEAD",
-      "content_hash": "6de7a090757119374dd33a1f282d95fabae34719958dfb9fc4a77d1f0d6ce981",
+      "content_hash": "1d5c437765c13aa8e30a0d848e80f488341352a8cf9e9b3e14708d1d85376686",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T22:28:55.343Z"
+      "persisted_at": "2026-12-20T18:24:53.974Z"
     },
     "domain_intelligence-research-knowledge-intelligence-akatz-ai-minimax-h3-character-swap-lora-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-akatz-ai-minimax-h3-character-swap-lora-core-inv",
@@ -249874,8 +249874,8 @@
       "slug": "aws-aws-cdk",
       "platform": "github",
       "source_url": "https://github.com/aws/aws-cdk",
-      "source_version": "c6986a83",
-      "content_hash": "5b369bf05a4c62dfbe28824f1c9f0b0b1280eac07b52e8b9666b8b2606010aa7",
+      "source_version": "247af66b",
+      "content_hash": "c49016816d0b77e188ee14c96a3329bf88e9bcdf3c17418e19594ed4f6ea9f78",
       "dossier_path": "07_PROJECT_LEARNING/aws-aws-cdk-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/aws-aws-cdk-learnings.md",
       "promoted_rules": [
@@ -250028,6 +250028,11 @@
           "number": 14996,
           "title": "outputLocking.disabled() does not disable output locking",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15162,
+          "title": "docs(cx-api): fix dead links to FEATURE_FLAGS.md in doc comments",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -250035,7 +250040,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T14:36:41.614Z",
+      "verified_at": "2026-12-20T18:24:35.253Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -250077,10 +250082,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aws-aws-cdk-technical-construction-intelligence-aws-aws-cdk-core-invariants.md",
       "title": "Technical Construction Intelligence: aws/aws-cdk Core Invariants",
       "repository": "aws/aws-cdk",
-      "source_version": "c6986a83",
-      "content_hash": "410f9551a8540706c7ce1229d6b01db5016b7a33b81a55d43a23e07c67a637ce",
+      "source_version": "247af66b",
+      "content_hash": "a0af98f7799e20ffff1fbf3a90118180ccd0c07d9989efa0aa6f698f42fe39c6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T14:36:43.005Z"
+      "persisted_at": "2026-12-20T18:24:36.411Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aws-aws-cdk": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aws-aws-cdk",
@@ -250089,10 +250094,10 @@
       "relative_path": "08_VERIFICATION/aws-aws-cdk-verification-protocol-empirical-defect-shield-for-aws-aws-cdk.md",
       "title": "Verification Protocol: Empirical Defect Shield for aws/aws-cdk",
       "repository": "aws/aws-cdk",
-      "source_version": "c6986a83",
-      "content_hash": "74a2f8b62c4930b469a856874b340f39e5a79b60e1b5772fad9d67fc63d373c7",
+      "source_version": "247af66b",
+      "content_hash": "9e77ca2f7c5001d1f5cb7b754e8e5534bec40a167115c0c9e193547a725d1517",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T14:36:43.454Z"
+      "persisted_at": "2026-12-20T18:24:36.989Z"
     },
     "learn-huggingface-qwen-qwen3-4b": {
       "learning_id": "learn-huggingface-qwen-qwen3-4b",
@@ -250165,9 +250170,9 @@
       "title": "Technical Construction Intelligence: aws-aws-cdk-learnings Core Invariants",
       "repository": "aws-aws-cdk-learnings",
       "source_version": "HEAD",
-      "content_hash": "e81d45b58524b822d3255ef5da6626e541f0b26cf5693cca32e5581a6fd43349",
+      "content_hash": "742a81320f8bb97beba0f47e2ccd4ed60a5b9d6ff3846894b623178b99375b90",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T09:23:56.284Z"
+      "persisted_at": "2026-12-20T18:24:51.691Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aws-aws-cdk-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aws-aws-cdk-learnings",
@@ -250177,9 +250182,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for aws-aws-cdk-learnings",
       "repository": "aws-aws-cdk-learnings",
       "source_version": "HEAD",
-      "content_hash": "10ba727b688d3b40412554b99ca068288c5c0591fe5bc98b2b954f26c91b6bd7",
+      "content_hash": "98078f0cd78fc83abafc5a68a52505ff2a0b4b85f2c3bce1dd65cda301fbce0b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T09:23:56.536Z"
+      "persisted_at": "2026-12-20T18:24:52.243Z"
     },
     "learn-huggingface-conwayresearch-underdog-saluki-27b-1-0": {
       "learning_id": "learn-huggingface-conwayresearch-underdog-saluki-27b-1-0",
@@ -257161,8 +257166,8 @@
       "slug": "milvus-io-milvus",
       "platform": "github",
       "source_url": "https://github.com/milvus-io/milvus",
-      "source_version": "db05521d",
-      "content_hash": "d7ed2b28170d5afbe536874adf840ac187d7d15864e0fabb96f7dc2713f6aeea",
+      "source_version": "6f8ad495",
+      "content_hash": "fae993a6c1b443974d3d229e1a91e4d393642687bfe55733bc78220fd08b1c8b",
       "dossier_path": "07_PROJECT_LEARNING/milvus-io-milvus-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/milvus-io-milvus-learnings.md",
       "promoted_rules": [
@@ -257335,6 +257340,11 @@
           "number": 14972,
           "title": "zilliz model client connect timeout, TLS config keys and configurable timeouts",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15163,
+          "title": "propagate op_ctx cancellation in growing segment load",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -257342,7 +257352,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T11:08:17.357Z",
+      "verified_at": "2026-12-20T18:24:40.004Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -440091,10 +440101,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/aws-aws-cdk-agent-contract-aws-aws-cdk-autonomous-specialist-persona.md",
       "title": "Agent Contract: aws/aws-cdk Autonomous Specialist Persona",
       "repository": "aws/aws-cdk",
-      "source_version": "60c35278",
-      "content_hash": "d3a89a04b245d303f2ab2a82ac4644b013f8e4c3320fb9b87c0c63a6c20f7c54",
+      "source_version": "247af66b",
+      "content_hash": "de81265b66bd29f665cad7e08a45696122e8646725b3c0e659413c200fcabe14",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T08:13:11.090Z"
+      "persisted_at": "2026-12-20T18:24:36.723Z"
     },
     "learn-github-uzairansaruzi-hermex": {
       "learning_id": "learn-github-uzairansaruzi-hermex",
@@ -440298,9 +440308,9 @@
       "title": "Agent Contract: aws-aws-cdk-learnings Autonomous Specialist Persona",
       "repository": "aws-aws-cdk-learnings",
       "source_version": "HEAD",
-      "content_hash": "35a6d6882ff82324fb87ac2f569f5b206b338ab5618be1c888684eec6f00aef0",
+      "content_hash": "3e27e4eb4e98d5bafa1734f65f81bf64d826c9441add43f7a19638f5c05164d4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T08:13:59.215Z"
+      "persisted_at": "2026-12-20T18:24:51.985Z"
     },
     "rule-12385": {
       "learning_id": "rule-12385",
@@ -545416,6 +545426,249 @@
       "content_hash": "b0b931a736c87b8cda58a7c1e0f01aef543e95341b2037f8c17feee62d385cd5",
       "domain_letter": "G",
       "persisted_at": "2026-12-20T18:12:16.493Z"
+    },
+    "learn-github-chen9965-shift": {
+      "learning_id": "learn-github-chen9965-shift",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "chen9965/shift",
+      "repository": "chen9965/shift",
+      "slug": "chen9965-shift",
+      "platform": "github",
+      "source_url": "https://github.com/chen9965/shift",
+      "source_version": "775136b4",
+      "content_hash": "d62231a20c611f8605381f744a07809a39cf7092b1ba38b536b2df785609e609",
+      "dossier_path": "07_PROJECT_LEARNING/chen9965-shift-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/chen9965-shift-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 15161,
+          "title": "close SQLite Store before temp cleanup and de-flake Windows parallel-e",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-20T18:24:21.132Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-15161": {
+      "learning_id": "rule-15161",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15161,
+      "title": "close SQLite Store before temp cleanup and de-flake Windows parallel-e",
+      "source_url": "https://github.com/chen9965/shift",
+      "source_version": "775136b4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T18:24:21.132Z"
+    },
+    "candidate_directive-close-sqlite-store-before-temp-cleanup-and-de-flake-windows-parallel-e": {
+      "item_id": "candidate_directive-close-sqlite-store-before-temp-cleanup-and-de-flake-windows-parallel-e",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DPDN-close-sqlite-store-before-temp-cleanup-and-de-flake-windows-parallel-e.md",
+      "title": "close SQLite Store before temp cleanup and de-flake Windows parallel-e",
+      "repository": "chen9965/shift",
+      "source_version": "775136b4",
+      "content_hash": "9bbb245a60ef49bc418b310a5f4de31c6939fea24b8ec63a47ae2ccacf28047a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T18:24:21.948Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-chen9965-shift-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-chen9965-shift-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-chen9965-shift-technical-construction-intelligence-chen9965-shift-core-invariant.md",
+      "title": "Technical Construction Intelligence: chen9965/shift Core Invariants",
+      "repository": "chen9965/shift",
+      "source_version": "775136b4",
+      "content_hash": "2c1798e5f30f3c4c3bde62855fc6dff1c175b3a1088f3aec43bf251452f96d7f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T18:24:22.286Z"
+    },
+    "skill_playbook-skill-operational-integration-playbook-for-chen9965-shift": {
+      "item_id": "skill_playbook-skill-operational-integration-playbook-for-chen9965-shift",
+      "artifact_type": "skill_playbook",
+      "target_folder": "03_SKILLS",
+      "relative_path": "03_SKILLS/chen9965-shift-skill-operational-integration-playbook-for-chen9965-shift.md",
+      "title": "Skill: Operational & Integration Playbook for chen9965/shift",
+      "repository": "chen9965/shift",
+      "source_version": "775136b4",
+      "content_hash": "bb056f0b56ceed2076534e04ce828a57f99230b9f651fd4f91478d6167bca7a2",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T18:24:22.613Z"
+    },
+    "agent_contract-agent-contract-chen9965-shift-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-chen9965-shift-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/chen9965-shift-agent-contract-chen9965-shift-autonomous-specialist-persona.md",
+      "title": "Agent Contract: chen9965/shift Autonomous Specialist Persona",
+      "repository": "chen9965/shift",
+      "source_version": "775136b4",
+      "content_hash": "e011b2858b410102f2025ed231a8adc04ea2a355213aa8767fed7cc3ee48db16",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T18:24:22.901Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-chen9965-shift": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-chen9965-shift",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/chen9965-shift-verification-protocol-empirical-defect-shield-for-chen9965-shift.md",
+      "title": "Verification Protocol: Empirical Defect Shield for chen9965/shift",
+      "repository": "chen9965/shift",
+      "source_version": "775136b4",
+      "content_hash": "bc7becf83bd78f0f6b01aeaeb9ec9789e4a9da69d130bb4a2a779c0af9493d45",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-20T18:24:23.173Z"
+    },
+    "rule-15162": {
+      "learning_id": "rule-15162",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15162,
+      "title": "docs(cx-api): fix dead links to FEATURE_FLAGS.md in doc comments",
+      "source_url": "https://github.com/aws/aws-cdk",
+      "source_version": "247af66b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T18:24:35.253Z"
+    },
+    "candidate_directive-docs-cx-api-fix-dead-links-to-feature_flags-md-in-doc-comments": {
+      "item_id": "candidate_directive-docs-cx-api-fix-dead-links-to-feature_flags-md-in-doc-comments",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EC2M-docs-cx-api-fix-dead-links-to-feature_flags-md-in-doc-comments.md",
+      "title": "docs(cx-api): fix dead links to FEATURE_FLAGS.md in doc comments",
+      "repository": "aws-aws-cdk-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9b9e297c6d3b389933ee127f2d25d364cbe565cd85e9aebd3f7b83b7c26c876e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T18:24:51.359Z"
+    },
+    "rule-15163": {
+      "learning_id": "rule-15163",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15163,
+      "title": "propagate op_ctx cancellation in growing segment load",
+      "source_url": "https://github.com/milvus-io/milvus",
+      "source_version": "6f8ad495",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T18:24:40.004Z"
+    },
+    "candidate_directive-propagate-op_ctx-cancellation-in-growing-segment-load": {
+      "item_id": "candidate_directive-propagate-op_ctx-cancellation-in-growing-segment-load",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EDEL-propagate-op_ctx-cancellation-in-growing-segment-load.md",
+      "title": "propagate op_ctx cancellation in growing segment load",
+      "repository": "milvus-io-milvus-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0425c6a2a44e0de4878c12fc54d2c178e5c4bb33c0c42674482a9393b9c39534",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T18:24:53.086Z"
+    },
+    "agent_contract-agent-contract-milvus-io-milvus-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-milvus-io-milvus-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/milvus-io-milvus-agent-contract-milvus-io-milvus-autonomous-specialist-persona.md",
+      "title": "Agent Contract: milvus-io/milvus Autonomous Specialist Persona",
+      "repository": "milvus-io/milvus",
+      "source_version": "6f8ad495",
+      "content_hash": "90dc798743f1dade1c6967bfcecda7c34153184dd1d352c6426221fec491a3e0",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T18:24:41.453Z"
+    },
+    "candidate_directive-windows-close-sqlite-store-before-temp-cleanup-and-de-flake-windows-parallel-e": {
+      "item_id": "candidate_directive-windows-close-sqlite-store-before-temp-cleanup-and-de-flake-windows-parallel-e",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-E8YZ-windows-close-sqlite-store-before-temp-cleanup-and-de-flake-windows-parallel-e.md",
+      "title": "windows): close SQLite Store before temp cleanup and de-flake Windows parallel-e",
+      "repository": "chen9965-shift-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9133a1f8a4742a2f037eaa4bec24926b0f91e247df58b19ec921a916db56693c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T18:24:47.341Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-chen9965-shift-learnings-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-chen9965-shift-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-chen9965-shift-learnings-technical-construction-intelligence-chen9965-shift-lear.md",
+      "title": "Technical Construction Intelligence: chen9965-shift-learnings Core Invariants",
+      "repository": "chen9965-shift-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4012b2d54a3d0adbd3311f39f62f3ee6f211e3b1211cb44f3e9ade57c123a094",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T18:24:47.672Z"
+    },
+    "skill_playbook-skill-operational-integration-playbook-for-chen9965-shift-learnings": {
+      "item_id": "skill_playbook-skill-operational-integration-playbook-for-chen9965-shift-learnings",
+      "artifact_type": "skill_playbook",
+      "target_folder": "03_SKILLS",
+      "relative_path": "03_SKILLS/chen9965-shift-learnings-skill-operational-integration-playbook-for-chen9965-shi.md",
+      "title": "Skill: Operational & Integration Playbook for chen9965-shift-learnings",
+      "repository": "chen9965-shift-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9d44107440b80a07e8864bacead9599071362759a60d4dafdcd26ebfb56227f5",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T18:24:47.962Z"
+    },
+    "agent_contract-agent-contract-chen9965-shift-learnings-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-chen9965-shift-learnings-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/chen9965-shift-learnings-agent-contract-chen9965-shift-learnings-autonomous-spec.md",
+      "title": "Agent Contract: chen9965-shift-learnings Autonomous Specialist Persona",
+      "repository": "chen9965-shift-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c1c46af08050f50aa324fa62d89f5a8932c9ab1f74faec033152298991b092fe",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T18:24:48.218Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-chen9965-shift-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-chen9965-shift-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/chen9965-shift-learnings-verification-protocol-empirical-defect-shield-for-chen9.md",
+      "title": "Verification Protocol: Empirical Defect Shield for chen9965-shift-learnings",
+      "repository": "chen9965-shift-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d53b64b974600d574bd509096c6eaf776e58d061cbebe92cae8a832b24b3d03f",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-20T18:24:48.499Z"
+    },
+    "agent_contract-agent-contract-milvus-io-milvus-learnings-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-milvus-io-milvus-learnings-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/milvus-io-milvus-learnings-agent-contract-milvus-io-milvus-learnings-autonomous-.md",
+      "title": "Agent Contract: milvus-io-milvus-learnings Autonomous Specialist Persona",
+      "repository": "milvus-io-milvus-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2e9323a0a531ca7924276de568841b8d6454f55d36c8a2c3512f341627010aeb",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T18:24:53.709Z"
     }
   },
   "ai-builder-brain": {

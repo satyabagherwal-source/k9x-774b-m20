@@ -24634,5 +24634,20 @@
     "qualityScore": 2581,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-20T16:55:27.110Z"
+  },
+  {
+    "name": "shift",
+    "fullName": "chen9965/shift",
+    "url": "https://github.com/chen9965/shift",
+    "type": "github",
+    "domain": "ai-agents",
+    "description": "Open-source coding agent harness. Run competing patches in parallel, design tests independently, and compare diffs in Git worktrees. CLI, MCP server, web and desktop.",
+    "stars": 1385,
+    "forks": 96,
+    "openIssues": 3,
+    "language": "JavaScript",
+    "qualityScore": 977,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-20T18:20:59.300Z"
   }
 ]

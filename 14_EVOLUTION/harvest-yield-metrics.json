@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T18:12:06.609Z",
-  "total_cycles_completed": 19364,
-  "total_learnings_persisted": 19364,
-  "total_rules_promoted": 16394,
+  "last_updated": "2026-12-20T18:24:40.404Z",
+  "total_cycles_completed": 19367,
+  "total_learnings_persisted": 19367,
+  "total_rules_promoted": 16397,
   "history": [
-    {
-      "timestamp": "2026-12-19T17:54:43.396Z",
-      "repository": "databendlabs/databend",
-      "learningId": "learn-github-databendlabs-databend",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T18:09:25.347Z",
-      "repository": "Qwen/Qwen3-VL-8B-Instruct",
-      "learningId": "learn-huggingface-qwen-qwen3-vl-8b-instruct",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T18:09:28.871Z",
-      "repository": "sharkdp/bat",
-      "learningId": "learn-github-sharkdp-bat",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T18:09:36.519Z",
       "repository": "DNSControl/dnscontrol",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-20T18:12:06.609Z",
       "repository": "restatedev/restate",
       "learningId": "learn-github-restatedev-restate",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T18:24:21.586Z",
+      "repository": "chen9965/shift",
+      "learningId": "learn-github-chen9965-shift",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T18:24:35.714Z",
+      "repository": "aws/aws-cdk",
+      "learningId": "learn-github-aws-aws-cdk",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T18:24:40.404Z",
+      "repository": "milvus-io/milvus",
+      "learningId": "learn-github-milvus-io-milvus",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
