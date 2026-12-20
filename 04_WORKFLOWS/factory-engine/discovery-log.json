@@ -24664,5 +24664,17 @@
     "qualityScore": 1943,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-20T19:06:31.059Z"
+  },
+  {
+    "name": "jesdga/Mistral-5-Nano-Basalt",
+    "fullName": "jesdga/Mistral-5-Nano-Basalt",
+    "url": "https://huggingface.co/jesdga/Mistral-5-Nano-Basalt",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: jesdga/Mistral-5-Nano-Basalt (245 likes, 437163 downloads)",
+    "likes": 245,
+    "downloads": 437163,
+    "qualityScore": 4450,
+    "discoveredAt": "2026-12-20T20:01:20.915Z"
   }
 ]

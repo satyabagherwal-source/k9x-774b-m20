@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-20T19:50:20.178Z",
-  "total_records": 4537,
+  "last_updated": "2026-12-20T20:04:32.010Z",
+  "total_records": 4540,
   "domains": {
     "A": {
       "total": 53,
@@ -135,7 +135,7 @@
       ]
     },
     "D": {
-      "total": 1462,
+      "total": 1465,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1598,7 +1598,10 @@
         "domain_intelligence-research-knowledge-intelligence-atomicchat-muse-glimmer-1-5-30b-uncensored-gguf-",
         "domain_intelligence-research-knowledge-intelligence-hf-atomicchat-muse-glimmer-1-5-30b-uncensored-gg",
         "DOM-D-5E9A7962",
-        "DOM-D-F41366D0"
+        "DOM-D-F41366D0",
+        "domain_intelligence-research-knowledge-intelligence-jesdga-mistral-5-nano-basalt-core-invariants",
+        "DOM-D-B52E2B73",
+        "domain_intelligence-research-knowledge-intelligence-hf-jesdga-mistral-5-nano-basalt-learnings-core-i"
       ]
     },
     "E": {
@@ -10931,8 +10934,8 @@
       "title": "Technical Construction Intelligence: gocd/gocd Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gocd-gocd-technical-construction-intelligence-gocd-gocd-core-invariants.md",
       "repository": "gocd/gocd",
-      "content_hash": "6f215170b5a635e13495f302031872ea67ad2a33b2cd4e303c289069d58d109d",
-      "created_at": "2026-12-19T16:58:57.904Z"
+      "content_hash": "fb629cb4aa5ab13fbee2cb171ef11dd71521c91d9f95e58cc302aa837543dca5",
+      "created_at": "2026-12-20T20:03:48.691Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants",
@@ -11009,8 +11012,8 @@
       "title": "Technical Construction Intelligence: gocd-gocd-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gocd-gocd-learnings-technical-construction-intelligence-gocd-gocd-learnings-core.md",
       "repository": "gocd-gocd-learnings",
-      "content_hash": "032eb6443a813ebbd7520354b4eef2e9e011c0284cbc657fcac3b02c42ac2899",
-      "created_at": "2026-12-18T11:50:31.593Z"
+      "content_hash": "41a7b82b03a8026ad4662b004ac40c72459422046e6727ea165b90f3dc4dddf9",
+      "created_at": "2026-12-20T20:04:27.984Z"
     },
     "domain_intelligence-research-knowledge-intelligence-taichuai-zdtaichu5-0-9b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-taichuai-zdtaichu5-0-9b-core-invariants",
@@ -11270,8 +11273,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "e9d7806fafaf0cec520b23346f2ec0d1abd2f76fd3a8a0e4d7fa9e12478e31f3",
-      "created_at": "2026-12-20T19:37:54.889Z"
+      "content_hash": "3e9d7522a9f34fbafe4dfa87cdf2a8bcb0a767788db4ac8d0fbc68b3d944c67e",
+      "created_at": "2026-12-20T20:04:32.010Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -81618,6 +81621,66 @@
       "repository": "patrickdevivo-askgit-learnings",
       "content_hash": "ec1cd2d24f9db73ffa8e8b5254135885ca6a9fcc3c0ee47176ae83076420d21d",
       "created_at": "2026-12-20T19:09:16.382Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-jesdga-mistral-5-nano-basalt-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-jesdga-mistral-5-nano-basalt-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: jesdga/Mistral-5-Nano-Basalt Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-jesdga-mistral-5-nano-basalt-research-knowledge-intelligence-jesdga-mistral-5.md",
+      "repository": "jesdga/Mistral-5-Nano-Basalt",
+      "content_hash": "14e1aef1e2aa8e7699e5ad3804e67068bd900fb33cd2c3288931a82abe9162d8",
+      "created_at": "2026-12-20T20:03:35.916Z"
+    },
+    "DOM-D-B52E2B73": {
+      "record_id": "DOM-D-B52E2B73",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): jesdga/Mistral-5-Nano-Basalt",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-jesdga-mistral-5-nano-basalt-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/jesdga/Mistral-5-Nano-Basalt](https://huggingface.co/jesdga/Mistral-5-Nano-Basalt))  \n> **Source Version**: `hf-jesdga-mi`  \n> **License**: Open-",
+      "content_hash": "f6506046bdeddf9891924709d1e702cb6bc490dcbaf79c1d24df0b59e4f0f24d",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-jesdga-mistral-5-nano-basalt-learnings.md`  \n> **Source**: huggingface ([https:// -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-jesdga-mistral-5-nano-basalt-learnings.md`  \n> **Source**: huggingface ([https://",
+      "provenance": {
+        "source_uri": "project://hf-jesdga-mistral-5-nano-basalt/hf-jesdga-mistral-5-nano-basalt-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-20T20:03:51.976Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-jesdga-mistral-5-nano-basalt)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-jesdga-mistral-5-nano-basalt"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-20T20:04:24.868Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-jesdga-mistral-5-nano-basalt-learnings-core-i": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-jesdga-mistral-5-nano-basalt-learnings-core-i",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-jesdga-mistral-5-nano-basalt-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-jesdga-mistral-5-nano-basalt-learnings-research-knowledge-intelligence-hf-jes.md",
+      "repository": "hf-jesdga-mistral-5-nano-basalt-learnings",
+      "content_hash": "03a579b7381491dab824944a5ac9ce37b674cce3164685ca468e7362d4d7f6cb",
+      "created_at": "2026-12-20T20:04:25.646Z"
     }
   }
 }

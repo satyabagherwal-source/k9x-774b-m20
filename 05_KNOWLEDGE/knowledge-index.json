@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-20T19:50:20.178Z",
-  "total_verified_learnings": 9375,
+  "last_updated": "2026-12-20T20:04:32.428Z",
+  "total_verified_learnings": 9376,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38876,
+  "total_items": 38881,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113294,10 +113294,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gocd-gocd-technical-construction-intelligence-gocd-gocd-core-invariants.md",
       "title": "Technical Construction Intelligence: gocd/gocd Core Invariants",
       "repository": "gocd/gocd",
-      "source_version": "fa8e0798",
-      "content_hash": "6f215170b5a635e13495f302031872ea67ad2a33b2cd4e303c289069d58d109d",
+      "source_version": "76a1cc84",
+      "content_hash": "fb629cb4aa5ab13fbee2cb171ef11dd71521c91d9f95e58cc302aa837543dca5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T16:58:57.904Z"
+      "persisted_at": "2026-12-20T20:03:48.691Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd",
@@ -113306,10 +113306,10 @@
       "relative_path": "08_VERIFICATION/gocd-gocd-verification-protocol-empirical-defect-shield-for-gocd-gocd.md",
       "title": "Verification Protocol: Empirical Defect Shield for gocd/gocd",
       "repository": "gocd/gocd",
-      "source_version": "fa8e0798",
-      "content_hash": "4ea16dbf68be8469e243395b8eaa4376179326354b2932d55652ec9c4d5631bc",
+      "source_version": "76a1cc84",
+      "content_hash": "e8cd82a1316f25b9ffb793ee51666f1d0f8373ca415f45ddd04aae053fcb2a6f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T16:58:58.416Z"
+      "persisted_at": "2026-12-20T20:03:48.969Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants",
@@ -113367,9 +113367,9 @@
       "title": "Technical Construction Intelligence: gocd-gocd-learnings Core Invariants",
       "repository": "gocd-gocd-learnings",
       "source_version": "HEAD",
-      "content_hash": "032eb6443a813ebbd7520354b4eef2e9e011c0284cbc657fcac3b02c42ac2899",
+      "content_hash": "41a7b82b03a8026ad4662b004ac40c72459422046e6727ea165b90f3dc4dddf9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T11:50:31.593Z"
+      "persisted_at": "2026-12-20T20:04:27.984Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd-learnings",
@@ -113379,9 +113379,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for gocd-gocd-learnings",
       "repository": "gocd-gocd-learnings",
       "source_version": "HEAD",
-      "content_hash": "dafb9cb9026c68699f67685879a75e69dcb9db4d416e75abe0f260eb80f4c085",
+      "content_hash": "9186d680e02fd5ee4527c6ca0702b709433504fd5d13be35f8af0a9f95d7a5f1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T11:50:32.053Z"
+      "persisted_at": "2026-12-20T20:04:28.431Z"
     },
     "domain_intelligence-research-knowledge-intelligence-taichuai-zdtaichu5-0-9b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-taichuai-zdtaichu5-0-9b-core-invariants",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "e9d7806fafaf0cec520b23346f2ec0d1abd2f76fd3a8a0e4d7fa9e12478e31f3",
+      "content_hash": "3e9d7522a9f34fbafe4dfa87cdf2a8bcb0a767788db4ac8d0fbc68b3d944c67e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T19:37:54.889Z"
+      "persisted_at": "2026-12-20T20:04:32.010Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "9dfce4cb92767f70a4394f52d5eefb29d9630d124dcc3cb141b6be03efc62b50",
+      "content_hash": "381842c4ca0006cefd40249b65c0810a36e1ed27f9ce7a669c4d3649ca4ec71e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T19:37:55.157Z"
+      "persisted_at": "2026-12-20T20:04:32.428Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -252537,8 +252537,8 @@
       "slug": "gocd-gocd",
       "platform": "github",
       "source_url": "https://github.com/gocd/gocd",
-      "source_version": "fa8e0798",
-      "content_hash": "5d64450806904f9c1542d6fa703954834c67852fe85a65c92a6174ae77f55c9e",
+      "source_version": "76a1cc84",
+      "content_hash": "598728d883baf8d10b9cc5dc1c98bb006260417f47e381d932f7dddb78be47ff",
       "dossier_path": "07_PROJECT_LEARNING/gocd-gocd-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gocd-gocd-learnings.md",
       "promoted_rules": [
@@ -252706,6 +252706,11 @@
           "number": 15011,
           "title": "build(deps-ui-dev): bump @babel/core",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15168,
+          "title": "avoid Rails CSRF token race and render GoCD error pages for unhandled errors",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -252713,7 +252718,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T16:58:56.434Z",
+      "verified_at": "2026-12-20T20:03:47.500Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -542409,13 +542414,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-0A6A-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-YHBK-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "fe887a664ab70c9de27e3ed99095d76ef3bfc97f3f6dff954edf0329b5baa600",
+      "content_hash": "7efbdde7959fbcf5dd68413a2e57bc7202866382d14e923484f72f9b4bdb0d73",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T19:37:54.564Z"
+      "persisted_at": "2026-12-20T20:04:30.145Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -545941,6 +545946,83 @@
       "content_hash": "4b4f9fdaa0e5817103a56b6f58b75f46845564c361838980b3b1dbff1b7d3ce6",
       "domain_letter": "H",
       "persisted_at": "2026-12-20T19:50:17.156Z"
+    },
+    "learn-huggingface-jesdga-mistral-5-nano-basalt": {
+      "learning_id": "learn-huggingface-jesdga-mistral-5-nano-basalt",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "jesdga/Mistral-5-Nano-Basalt",
+      "repository": "jesdga/Mistral-5-Nano-Basalt",
+      "slug": "hf-jesdga-mistral-5-nano-basalt",
+      "platform": "huggingface",
+      "source_url": "https://huggingface.co/jesdga/Mistral-5-Nano-Basalt",
+      "source_version": "hf-jesdga-mistral-5-nano-basalt",
+      "content_hash": "101a5d50ba9e2a9b017826109ea5fe031a255d9761fed37b8467c3ad7a1864fc",
+      "dossier_path": "07_PROJECT_LEARNING/hf-jesdga-mistral-5-nano-basalt-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hf-jesdga-mistral-5-nano-basalt-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-20T20:03:35.143Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-research-knowledge-intelligence-jesdga-mistral-5-nano-basalt-core-invariants": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-jesdga-mistral-5-nano-basalt-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-jesdga-mistral-5-nano-basalt-research-knowledge-intelligence-jesdga-mistral-5.md",
+      "title": "Research & Knowledge Intelligence: jesdga/Mistral-5-Nano-Basalt Core Invariants",
+      "repository": "jesdga/Mistral-5-Nano-Basalt",
+      "source_version": "hf-jesdga-mistral-5-nano-basalt",
+      "content_hash": "14e1aef1e2aa8e7699e5ad3804e67068bd900fb33cd2c3288931a82abe9162d8",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-20T20:03:35.916Z"
+    },
+    "rule-15168": {
+      "learning_id": "rule-15168",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15168,
+      "title": "avoid Rails CSRF token race and render GoCD error pages for unhandled errors",
+      "source_url": "https://github.com/gocd/gocd",
+      "source_version": "76a1cc84",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T20:03:47.500Z"
+    },
+    "candidate_directive-avoid-rails-csrf-token-race-and-render-gocd-error-pages-for-unhandled-errors": {
+      "item_id": "candidate_directive-avoid-rails-csrf-token-race-and-render-gocd-error-pages-for-unhandled-errors",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YFC9-avoid-rails-csrf-token-race-and-render-gocd-error-pages-for-unhandled-errors.md",
+      "title": "avoid Rails CSRF token race and render GoCD error pages for unhandled errors",
+      "repository": "gocd-gocd-learnings",
+      "source_version": "HEAD",
+      "content_hash": "41c9a86931240f52c7b3af41b205ed67bfe39db916fec00cc0573e50c523b56f",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-20T20:04:27.561Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-jesdga-mistral-5-nano-basalt-learnings-core-i": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-hf-jesdga-mistral-5-nano-basalt-learnings-core-i",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-jesdga-mistral-5-nano-basalt-learnings-research-knowledge-intelligence-hf-jes.md",
+      "title": "Research & Knowledge Intelligence: hf-jesdga-mistral-5-nano-basalt-learnings Core Invariants",
+      "repository": "hf-jesdga-mistral-5-nano-basalt-learnings",
+      "source_version": "HEAD",
+      "content_hash": "03a579b7381491dab824944a5ac9ce37b674cce3164685ca468e7362d4d7f6cb",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-20T20:04:25.646Z"
     }
   },
   "ai-builder-brain": {

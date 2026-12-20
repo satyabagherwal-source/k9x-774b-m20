@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-20T16:31:35.757Z",
+  "updated_at": "2026-12-20T20:04:24.939Z",
   "statistics": {
-    "total_nodes": 1133,
+    "total_nodes": 1134,
     "total_edges": 391,
     "domain_distribution": {
-      "D": 542,
+      "D": 543,
       "M": 1,
       "H": 302,
       "J": 40,
@@ -25245,6 +25245,28 @@
       ],
       "created_at": "2026-12-20T16:31:35.757Z",
       "updated_at": "2026-12-20T16:31:35.757Z"
+    },
+    "DOM-D-B52E2B73": {
+      "id": "DOM-D-B52E2B73",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): jesdga/Mistral-5-Nano-Basalt",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-jesdga-mistral-5-nano-basalt-learnings.md`  \n> **Source**: huggingface ([https:// -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-jesdga-mistral-5-nano-basalt-learnings.md`  \n> **Source**: huggingface ([https://",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-jesdga-mistral-5-nano-basalt/hf-jesdga-mistral-5-nano-basalt-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-20T20:03:51.976Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-jesdga-mistral-5-nano-basalt)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-20T20:04:24.939Z",
+      "updated_at": "2026-12-20T20:04:24.939Z"
     }
   },
   "edges": [

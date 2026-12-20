@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-1I0T",
-    "timestamp": "2026-12-18T16:47:33.245Z",
-    "repository": "juicedata/juicefs",
-    "learningId": "learn-github-juicedata-juicefs",
-    "contentHash": "ec374bf8d23895b38fc004573a631b1fb543db4f700f26b54b3d217824ed0e93",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-NAA7",
-    "timestamp": "2026-12-18T17:04:29.647Z",
-    "repository": "facebook/universal-brain-base",
-    "learningId": "learn-huggingface-facebook-universal-brain-base",
-    "contentHash": "c65e1d934a5d4355ddff4981a7b6fc495f1c969ae53b0382ba46c304f1313bec",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-NCSJ",
     "timestamp": "2026-12-18T17:04:32.899Z",
     "repository": "salvo-rs/salvo",
@@ -7490,6 +7460,36 @@
     "repository": "rustls/rustls",
     "learningId": "learn-github-rustls-rustls",
     "contentHash": "a5cbeffca186aee7b28763a0e5661bffc83aeed41da66880b6da6e1ee631b883",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-XB74",
+    "timestamp": "2026-12-20T20:03:35.536Z",
+    "repository": "jesdga/Mistral-5-Nano-Basalt",
+    "learningId": "learn-huggingface-jesdga-mistral-5-nano-basalt",
+    "contentHash": "101a5d50ba9e2a9b017826109ea5fe031a255d9761fed37b8467c3ad7a1864fc",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-XKS5",
+    "timestamp": "2026-12-20T20:03:47.957Z",
+    "repository": "gocd/gocd",
+    "learningId": "learn-github-gocd-gocd",
+    "contentHash": "598728d883baf8d10b9cc5dc1c98bb006260417f47e381d932f7dddb78be47ff",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

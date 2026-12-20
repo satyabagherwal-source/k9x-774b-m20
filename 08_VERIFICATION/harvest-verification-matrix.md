@@ -20625,3 +20625,6 @@
 | `CYCLE-20261220-HJRP` | `2026-12-20T19:23:20.533Z` | `meshery/meshery` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15166` | Yes (`3f41fad1...`) |
 | `CYCLE-20261220-FS75` | `2026-12-20T19:49:57.761Z` | `ouch-org/ouch` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/ouch-org-ouch-learnings.md` | Yes (`d9296dd4...`) |
 | `CYCLE-20261220-G15O` | `2026-12-20T19:50:09.372Z` | `rustls/rustls` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15167` | Yes (`a5cbeffc...`) |
+| `CYCLE-20261220-XB74` | `2026-12-20T20:03:35.536Z` | `jesdga/Mistral-5-Nano-Basalt` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-jesdga-mistral-5-nano-basalt-learnings.md` | Yes (`101a5d50...`) |
+| `CYCLE-20261220-XKS5` | `2026-12-20T20:03:47.957Z` | `gocd/gocd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15168` | Yes (`598728d8...`) |
+| `CYCLE-2026-12-20-PROJ-EVOLVE` | `2026-12-20T20:04:24.943Z` | `hf-jesdga-mistral-5-nano-basalt` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-B52E2B73` [Domain D] | Yes (`f6506046...`) |

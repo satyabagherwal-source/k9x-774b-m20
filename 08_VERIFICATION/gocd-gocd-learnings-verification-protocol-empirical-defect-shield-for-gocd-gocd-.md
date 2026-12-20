@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-18T11:50:30.904Z",
+  "timestamp": "2026-12-20T20:04:27.411Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-gocd-gocd-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [gocd-gocd-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-18T11:50:30.904Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-20T20:04:27.411Z`  
 > **Learning ID**: `LEARN-EVO-gocd-gocd-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gocd-gocd-learnings.md`  
 > **Source**: github ([https://github.com/gocd/gocd](https://github.com/gocd/gocd))  
-> **Source Version**: `f1c99826`  
+> **Source Version**: `76a1cc84`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T11:50:20.459Z  
+> **Timestamp**: 2026-12-20T20:03:46.343Z  
 > **Learning ID**: `learn-github-gocd-gocd`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gocd-gocd-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gocd/gocd](https://github.com/gocd/gocd))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T11:50:20.452Z  
+> **Harvest Timestamp**: 2026-12-20T20:03:46.339Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -905,445 +905,264 @@ export class CommentRenderWidget extends MithrilViewComponent<Attrs> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f1c99826` (2026-12-18)
-**Commit Message**: chore: update default security response headers (#14837)
+### Incident Patch 1: `5f6e775b` (2026-12-20)
+**Commit Message**: fix: avoid Rails CSRF token race and render GoCD error pages for unhandled errors
 
-* fix: mark anonymous pipeline selection cookie as secure based on the request
+The session CSRF token was only created lazily when a form was first
+rendered. On the stage details page that happens only once the stage
+completes, so an auto-refresh and a page load rendering concurrently
+could each create a different token, with the last write winning and
+the page's form failing with 422. Rendering csrf_meta_tags in the shared
+head creates the token on the first full page load.
 
-When security is disabled, the dashboard's pipeline selections are tracked with
-a long-lived cookie. Its Secure flag was tied to the go.sessioncookie.secure
-property, so it was not marked secure for HTTPS requests by default, unlike
-the session cookie which Jetty marks secure for secure requests automatically.
+ActionRescue relied on the Rails 2 `rescue_action` hook which modern Rails
+never calls, so unhandled controller errors in production fell through to
+the static public/422.html and public/500.html pages. Use rescue_from so
+GoCD's error page is rendered, including for Java exceptions.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-* feat: update default security response headers
-
-- Remove X-XSS-Protection, which modern browsers no longer support and OWASP
-  now recommends against, and X-UA-Compatible, which targeted the long
-  discontinued Chrome Frame for Internet Explorer.
-- Add Referrer-Policy: strict-origin-when-cross-origin (the modern browser
-  default, made explicit) and Cross-Origin-Opener-Policy: same-origin.
-- Share the set between the web app filter and the server's loading page.
-- Remove the misleading deprecation of DefaultHeadersFilter. Moving header
-  handling to Spring Security is not intended.
-
-Cross-Origin-Resource-Policy is deliberately not added, as it blocks scripts
-loaded within sandboxed ifra
-
-**File**: `api/api-pipeline-selection-v1/src/main/java/com/thoughtworks/go/apiv1/pipelineselection/PipelineSelectionController.java` (modified, +4/-7)
+**File**: `server/src/main/webapp/WEB-INF/rails/app/views/shared/_head.html.erb` (modified, +1/-0)
 ```diff
-@@ -37,14 +37,14 @@
- import com.thoughtworks.go.spark.GlobalExceptionMapper;
- import com.thoughtworks.go.spark.Routes;
- import com.thoughtworks.go.spark.spring.SparkSpringController;
--import com.thoughtworks.go.util.SystemEnvironment;
- import org.apache.commons.codec.digest.DigestUtils;
- import org.springframework.beans.factory.annotation.Autowired;
- import org.springframework.stereotype.Component;
- import spark.Request;
- import spark.Response;
- 
- import java.net.HttpURLConnection;
-+import java.time.Duration;
- import java.util.HashMap;
- import java.util.List;
- import java.util.Map;
-@@ -58,26 +58,23 @@
- 
- @Component
- public class PipelineSelectionController extends ApiController implements SparkSpringController {
--    private static final int ONE_YEAR = 3600 * 24 * 365;
-     private static final String COOKIE_NAME = "selected_pipelines";
-+    private static final Duration COOKIE_MAX_AGE = Duration.ofDays(365);
- 
-     private static final String DATA_IS_OUT_OF_DATE = "Update failed because the view is out-of-date. Try refreshing the page.";
- 
-     private final ApiAuthorizationHelper apiAuthorizationHelper;
-     private final PipelineSelectionsService pipelineSelectionsService;
-     private final PipelineConfigService pipelineConfigService;
--    private final SystemEnvironment systemEnvironment;
- 
-     @Autowired
-     public PipelineSelectionController(ApiAuthorizationHelper apiAuthorizationHelper,
-                                        PipelineSelectionsService pipelineSelectionsService,
--                                       PipelineConfigService pipelineConfigService,
--                                       SystemEnvironment systemEnvironment) {
-+                                       PipelineConfigService pipelineConfigService) {
-         super(ApiVersion.v1);
-         this.apiAuthorizationHelper = apiAuthorizationHelper;
-         this.pipelineSelectionsService = pipelineSelectionsService;
-         this.pipelineConfigService = pipelineConfigService;
--        this.systemEnvironment = systemEnvironment;
-     }
- 
-     @Override
-@@ -147,7 +144,7 @@ public String update(Request request, Response response) {
-         Long recordId = pipelineSelectionsService.save(fromCookie, userId, filters);
- 
-         if (!apiAuthorizationHelper.securityEnabled()) {
--            response.cookie(WEBAPP_CONTEXT_PATH, COOKIE_NAME, String.valueOf(recordId), ONE_YEAR, systemEnvironment.isSessionCookieSecure(), true);
-+            response.cookie(WEBAPP_CONTEXT_PATH, COOKIE_NAME, String.valueOf(recordId), (int) COOKIE_MAX_AGE.getSeconds(), request.raw().isSecure(), true);
-         }
- 
-         response.status(HttpURLConnection.HTTP_OK);
+@@ -16,6 +16,7 @@
+ <title>
+     <%= @view_title %> - Go
+ </title>
++<%= csrf_meta_tags %>
+ <%= yield :before_stylesheets %>
+ <%= stylesheet_link_tag "application", {media: "all", debug: Rails.env.development? && params[:debug_assets]} %>
+ <%= stylesheet_link_tag "patterns/application", {media: "all", debug: Rails.env.development? && params[:debug_assets]} %>
 ```
 
-**File**: `api/api-pipeline-selection-v1/src/test/groovy/com/thoughtworks/go/apiv1/pipelineselection/PipelineSelectionControllerTest.groovy` (modified, +3/-6)
+**File**: `server/src/main/webapp/WEB-INF/rails/lib/action_rescue.rb` (modified, +19/-22)
 ```diff
-@@ -31,7 +31,6 @@ import com.thoughtworks.go.spark.Routes
- import com.thoughtworks.go.spark.SecurityServiceTrait
- import com.thoughtworks.go.spark.util.Random
- import com.thoughtworks.go.testhelpers.FiltersHelper
--import com.thoughtworks.go.util.SystemEnvironment
- import org.junit.jupiter.api.Nested
- import org.junit.jupiter.api.Test
+@@ -15,35 +15,32 @@
+ #
  
-@@ -45,7 +44,6 @@ import static org.mockito.Mockito.when
- class PipelineSelectionControllerTest implements SecurityServiceTrait, ControllerTrait<PipelineSelectionController> {
-   PipelineSelectionsService pipelineSelectionsService = mock(PipelineSelectionsService.class)
-   PipelineConfigService pipelineConfigService = mock(PipelineConfigService.class)
--  SystemEnvironment systemEnvironment = mock(SystemEnvironment.class)
- 
-   @Nested
-   class Show {
-@@ -222,7 +220,6 @@ class PipelineSelectionControllerTest implements SecurityServiceTrait, Controlle
- 
-         when(pipelineSelectionsService.load(cookie, currentUserLoginId())).thenReturn(initial, updated)
-         when(pipelineSelectionsService.save(cookie, currentUserLoginId(), filters)).thenReturn(recordId)
--        when(systemEnvironment.isSessionCookieSecure()).thenReturn(false)
- 
-         httpRequestBuilder.withCookies(new Cookie("selected_pipelines", cookie))
-         putWithApiHeader(controller.controllerBasePath(), ['If-Match': initial.etag()], payload)
-@@ -235,7 +232,7 @@ class PipelineSelectionControllerTest implements SecurityServiceTrait, Controlle
-       }
- 
-       @Test
--      void 'sets the secure flag of the cookie as per session cookie config'() {
-+      void 'sets the secure flag of the cookie for secure requests'() {
-         disableSecurity()
-         loginAsAnonymous()
- 
-@@ -254,8 +251,8 @@ class PipelineSelectionControllerTest implements SecurityServiceTrait, Controlle
- 
-         when(pipelineSelectionsService.load(cookie, currentUserLoginId())).thenReturn(initial, updated)
-         when(pipelineSelectionsService.save(cookie, currentUserLoginId(), filters)).thenReturn(recordId)
--        when(systemEnvironment.isSessionCookieSecure()).thenReturn(true)
- 
-+        httpRequestBuilder.build().setSecure(true)
-         httpRequestBuilder.withCookies(new Cookie("selected_pipelines", cookie))
-         putWithApiHeader(controller.controllerBasePath(), ['If-Match': initial.etag()], payload)
- 
-@@ -271,6 +268,6 @@ class PipelineSelectionControllerTest implements SecurityServiceTrait, Controlle
-   @Override
-   PipelineSelectionController createControllerInstance() {
-     return new PipelineSelectionController(new ApiAuthorizationHelper(securityService, goConfigService),
--      pipelineSelectionsService, pipelineConfigService, systemEnvironment)
-+      pipelineSelectionsService, pipelineConfigService)
-   }
- }
-```
-
-**File**: `base/src/main/java/com/thoughtworks/go/util/DefaultSecurityHeaders.java` (added, +35/-0)
-```diff
-@@ -0,0 +1,35 @@
-+/*
-+ * Copyright Thoughtworks, Inc.
-+ *
-+ * Licensed under the Apache License, Version 2.0 (the "License");
-+ * you may not use this file except in compliance with the License.
-+ * You may obtain a copy of the License at
-+ *
-+ *     http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
-+ */
-+package com.thoughtworks.go.util;
+ module ActionRescue
+-  def rescue_action(exception)
++  extend ActiveSupport::Concern
 +
-+import java.util.Map;
++  included do
++    rescue_from StandardError, java.lang.Exception, with: :render_server_error
++    rescue_from ActionController::InvalidAuthenticityToken, with: :render_invalid_authenticity_token
++  end
 +
-+/**
-+ * Security-related headers added to responses by default, both by the web app and the server while it is starting.
-+ */
-+public final class DefaultSecurityHeaders {
-+    // TODO: Add a Content-Security-Policy, including frame-ancestors to replace X-Frame-Options
-+    public static final Map<String, String> HEADERS = Map.of(
-+        "X-Content-Type-Options", "nosniff",
-+        "X-Frame-Options", "SAMEORIGIN",
-+        "Referrer-Policy", "strict-origin-when-cross-origin",
-+        "Cross-Origin-Opener-Policy", "same-origin"
-+        // Cross-Origin-Resource-Policy would block assets for sandboxed iframes (opaque origins), e.g. stage stats and analytics
-+    );
++  private
 +
-+    private DefaultSecurityHeaders() {
-+    }
-+}
++  def render_server_error(exception)
+     Rails.logger.error(format_exception(exception))
+-    if exception.is_a?(ActionController::InvalidAuthenticityToken)
+-      logger.error("REQUEST: #{request.inspect} SESSION: #{session.inspect} REQUEST_OBJECT_ID: #{request.object_id} SESSION_OBJECT_ID: #{session.object_id}") if ENV['LOG_REQUEST_AND_SESSION_FOR_INVALID_AUTH_TOKEN']
+-      redirect_to :root
+-      return
+-    end
+     render_error_template 'Server error occurred. Check log for details.', 500
+   end
+ 
+-  def format_exception(exception)
+-    "#{exception}\n#{stacktrace_for(exception)}"
++  def render_invalid_authenticity_token(exception)
++    Rails.logger.warn("#{exception.class}: #{exception.message} for #{request.method} #{request.path}")
++    render_error_template 'Your request could not be verified. Please reload the page and try again.', 422
+   end
+ 
+-  def stacktrace_for(exception)
+-    if exception.is_a?(org.jruby.NativeException)
+-      collect_stacktrace {|print_writer| exception.printBacktrace(print_writer) }
+-    elsif exception.is_a?(java.lang.Throwable)
+-      collect_stacktrace {|print_writer| exception.printStackTrace(print_writer) }
+-    elsif exception.respond_to?(:backtrace)
+-      exception.backtrace.join("\n")
++  def format_exception(exception)
++    if exception.is_a?(java.lang.Throwable)
++      writer = java.io.StringWriter.new
++      exception.printStackTrace(java.io.PrintWriter.new(writer))
++      writer.toString
+     else
+-      "could not extract stacktrace from exception: #{exception.class} (#{exception})"
++      "#{exception.class}: #{exception.message}\n#{Array(exception.backtrace).join("\n")}"
+     end
+   end
+-
+-  def collect_stacktrace
+-    java.io.StringWriter writer = java.io.StringWriter.new()
+-    yield print_writer
+-    return writer.getBuffer().toString()
+-  end
+ end
 ```
 
-**File**: `jetty/src/main/java/com/thoughtworks/go/server/GoServerLoadingIndicationHandler.java` (modified, +2/-4)
+**File**: `server/src/main/webapp/WEB-INF/rails/spec/controllers/application_controller_spec.rb` (modified, +30/-10)
 ```diff
-@@ -15,6 +15,7 @@
-  */
- package com.thoughtworks.go.server;
+@@ -24,21 +24,41 @@
+   end
  
-+import com.thoughtworks.go.util.DefaultSecurityHeaders;
- import com.thoughtworks.go.util.SystemEnvironment;
- import org.eclipse.jetty.http.HttpHeader;
- import org.eclipse.jetty.http.HttpStatus;
-@@ -96,10 +97,7 @@ private boolean isWebAppStarting() {
+   describe "error_handling" do
+-    before do
+-      class << controller
+-        include ActionRescue
++    controller(ApplicationController) do
++      include ActionRescue
++
++      def index
++        case params[:error]
++        when 'ruby' then raise 'ruby boom'
++        when 'java' then raise java.lang.IllegalStateException.new('java boom')
++        when 'csrf' then raise ActionController::InvalidAuthenticityToken
++        end
+       end
+     end
  
-         private void addHeaders(HttpServletResponse response) {
-             response.setHeader("Cache-Control", "no-cache, must-revalidate, no-store");
--            response.setHeader("X-XSS-Protection", "1; mode=block");
--            response.setHeader("X-Content-Type-Options", "nosniff");
--            response.setHeader("X-Frame-Options", "SAMEORIGIN");
--            response.setHeader("X-UA-Compatible", "chrome=1");
-+            DefaultSecurityHeaders.HEADERS.forEach(response::setHeader);
-         }
+-    it "should handle InvalidAuthenticityToken by redirecting to root_url" do
+-      exception = ActionController::InvalidAuthenticityToken.new
+-      expect(exception).to receive(:backtrace).and_return([])
+-      nil.bomb rescue exception
++    it "should render the error page for ruby exceptions" do
++      expect(Rails.logger).to receive(:error).with(/ruby boom/)
++      get :index, params: {error: 'ruby'}
++
++      expect(response.status).to eq(500)
++      expect(response).to render_template('shared/error')
++      expect(assigns[:message]).to eq('Server error occurred. Check log for details.')
++    end
++
++    it "should render the error page for java exceptions" do
++      expect(Rails.logger).to receive(:error).with(/java.lang.IllegalStateException: java boom/)
++      get :index, params: {error: 'java'}
++
++      expect(response.status).to eq(500)
++      expect(response).to render_template('shared/error')
++    end
  
-     }
+-      expect(Rails.logger).to receive(:error).with(anything)
+-      expect(controller).to receive(:redirect_to).with(:root)
++    it "should render the error page for invalid authenticity tokens" do
++      get :index, params: {error: 'csrf'}
+ 
+-      controller.rescue_action(exception)
++      expect(response.status).to eq(422)
++      expect(response).to render_template('shared/error')
++      expect(assigns[:message]).to eq('Your request could not be verified. Please reload the page and try again.')
+     end
+   end
+ 
 ```
 
-**File**: `jetty/src/test/java/com/thoughtworks/go/server/JettyServerTest.java` (modified, +4/-2)
+**File**: `server/src/main/webapp/WEB-INF/rails/spec/views/layouts/layout_html_examples.rb` (modified, +7/-0)
 ```diff
-@@ -168,10 +168,12 @@ public void shouldAddDefaultHeadersForRootContext() throws Exception {
-         rootPathHandler.start();
-         rootPathHandler.handle("/something", baseRequest, request, response);
+@@ -23,6 +23,13 @@
+     expect(response.body).to have_title("My Title - Go")
+   end
  
--        verify(response).setHeader("X-XSS-Protection", "1; mode=block");
-         verify(response).setHeader("X-Content-Type-Options", "nosniff");
-         verify(response).setHeader("X-Frame-Options", "SAMEORIGIN");
--        verify(response).setHeader("X-UA-Compatible", "chrome=1");
-+        verify(response).setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
-+        verify(response).setHeader("Cross-Origin-Opener-Policy", "same-origin");
-+        verify(response, never()).setHeader(eq("X-XSS-Protection"), anyString());
-+        verify(response, never()).setHeader(eq("X-UA-Compatible"), anyString());
-     }
- 
-     @Test
++  it "should render CSRF meta tags, so the session token is created before any concurrent requests" do
++    allow(view).to receive(:protect_against_forgery?).and_return(true)
++    render :inline => "<span>foo</span>", :layout => @layout_name
++
++    expect(response.body).to have_selector("meta[name='csrf-token']", visible: false)
++  end
++
+   it "should render page error" do
+     session[:notice] = FlashMessageModel.new("Some error message", "error")
+     render :inline => "<span>foo</span>", :layout => @layout_name
 ```
 
-**File**: `server-launcher/build.gradle` (modified, +1/-0)
+---
+
+### Incident Patch 2: `f3935050` (2026-12-20)
+**Commit Message**: fix: use Rails' exception status mapping for Rails error pages
+
+Keeps 4xx statuses (e.g. 422 for invalid CSRF tokens, 400 for bad
+params) as Rails would have rendered them, and only logs stack traces
+for server errors.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `server/src/main/webapp/WEB-INF/rails/lib/action_rescue.rb` (modified, +10/-10)
 ```diff
-@@ -111,6 +111,7 @@ tasks.register('mainJar', Jar) {
-     include "**/SystemEnvironment*.class"
-     include "**/UrlUtil.class"
-     include "**/ConfigDirProvider.class"
-+    include "**/DefaultSecurityHeaders.class"
-     include "**/util/validators/*.class"
-     include "**/SystemUtil.class"
+@@ -18,20 +18,20 @@ module ActionRescue
+   extend ActiveSupport::Concern
  
+   included do
+-    rescue_from StandardError, java.lang.Exception, with: :render_server_error
+-    rescue_from ActionController::InvalidAuthenticityToken, with: :render_invalid_authenticity_token
++    rescue_from StandardError, java.lang.Exception, with: :render_error_for_exception
+   end
+ 
+   private
+ 
+-  def render_server_error(exception)
+-    Rails.logger.error(format_exception(exception))
+-    render_error_template 'Server error occurred. Check log for details.', 500
+-  end
+-
+-  def render_invalid_authenticity_token(exception)
+-    Rails.logger.warn("#{exception.class}: #{exception.message} for #{request.method} #{request.path}")
+-    render_error_template 'Your request could not be verified. Please reload the page and try again.', 422
++  def render_error_for_exception(exception)
++    status = ActionDispatch::ExceptionWrapper.status_code_for_exception(exception.class.name)
++    if status >= 500
++      Rails.logger.error(format_exception(exception))
++      render_error_template 'Server error occurred. Check log for details.', status
++    else
++      Rails.logger.warn("#{exception.class}: #{exception.message} for #{request.method} #{request.path}")
++      render_error_template "#{Rack::Utils::HTTP_STATUS_CODES[status]}. Please reload the page and try again.", status
++    end
+   end
+ 
+   def format_exception(exception)
 ```
 
-**File**: `server/src/main/java/com/thoughtworks/go/server/web/DefaultHeadersFilter.java` (modified, +7/-6)
+**File**: `server/src/main/webapp/WEB-INF/rails/spec/controllers/application_controller_spec.rb` (modified, +11/-2)
 ```diff
-@@ -15,14 +15,18 @@
-  */
- package com.thoughtworks.go.server.web;
+@@ -32,6 +32,7 @@ def index
+         when 'ruby' then raise 'ruby boom'
+         when 'java' then raise java.lang.IllegalStateException.new('java boom')
+         when 'csrf' then raise ActionController::InvalidAuthenticityToken
++        when 'param' then raise ActionController::ParameterMissing.new(:missing)
+         end
+       end
+     end
+@@ -53,12 +54,20 @@ def index
+       expect(response).to render_template('shared/error')
+     end
  
-+import com.thoughtworks.go.util.DefaultSecurityHeaders;
- import com.thoughtworks.go.util.SystemEnvironment;
+-    it "should render the error page for invalid authenticity tokens" do
++    it "should render the error page with the Rails status for client errors" do
++      expect(Rails.logger).not_to receive(:error)
+       get :index, params: {error: 'csrf'}
  
- import javax.servlet.*;
- import javax.servlet.http.HttpServletResponse;
- import java.io.IOException;
- 
--@Deprecated
--//TODO: ketanpkr newer spring has this baked in.
-+/**
-+ * Adds GoCD's default (security) headers to all responses, unless already set.
-+ *
-+ * @see DefaultSecurityHeaders
-+ */
- public class DefaultHeadersFilter implements Filter {
- 
-     private SystemEnvironment systemEnvironment = new SystemEnvironment();
-@@ -37,10 +41,7 @@ public void doFilter(ServletRequest req, ServletResponse resp, FilterChain chain
-         HttpServletResponse response = (HttpServletResponse) resp;
- 
-         if (!response.isCommitted()) {
--            addSecureHeader(response, "X-XSS-Protection", "1; mode=block");
--            addSecureHeader(response, "X-Content-Type-Options", "nosniff");
--            addSecureHeader(response, "X-Frame-Options", "SAMEORIGIN");
--            addSecureHeader(response, "X-UA-Compatible", "chrome=1");
-+            DefaultSecurityHeaders.HEADERS.forEach((name, value) -> addSecureHeader(response, name, value));
-             HstsHeader.fromSystemEnvironment(systemEnvironment)
-                     .ifPresent(hstsHeader -> addSecureHeader(response, hstsHeader.headerName(), hstsHeader.headerValue()));
-         }
-```
-
-**File**: `server/src/test/java/com/thoughtworks/go/server/web/DefaultHeadersFilterTest.java` (modified, +8/-4)
-```diff
-@@ -61,10 +61,12 @@ public void shouldAddDefaultHeaders() throws Exception {
-         filter.doFilter(request, response, chain);
- 
-         verify(response).isCommitted();
--        verify(response).setHeader("X-XSS-Protection", "1; mode=block");
-         verify(response).setHeader("X-Content-Type-Options", "nosniff");
-         verify(response).setHeader("X-Frame-Options", "SAMEORIGIN");
--        verify(response).setHeader("X-UA-Compatible", "chrome=1");
-+        verify(response).setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
-+        verify(response).setHeader("Cross-Origin-Opener-Policy", "same-origin");
-+        verify(response, never()).setHeader(eq("X-XSS-Protection"), anyString());
-+        verify(response, never()).setHeader(eq("X-UA-Compatible"), anyString());
-         verify(response).setHeader("Strict-Transport-Security", "max-age=31536000");
-     }
- 
-@@ -74,10 +76,12 @@ public void shouldNotAddHstsHeaderWhenToggledOff() throws ServletException, IOEx
-         filter.doFilter(request, response, chain);
- 
-         verify(response).isCommitted();
--        verify(response).setHeader("X-XSS-Protection", "1; mode=block");
-         verify(response).setHeader("X-Content-Type-Options", "nosniff");
-         verify(response).setHeader("X-Frame-Options", "SAMEORIGIN");
--        verify(response).setHeader("X-UA-Compatible", "chrome=1");
-+        verify(response).setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
-+        verify(response).setHeader("Cross-Origin-Opener-Policy", "same-origin");
-+        verify(response, never()).setHeader(eq("X-XSS-Protection"), anyString());
-+        verify(response, never()).setHeader(eq("X-UA-Compatible"), anyString());
-         verify(response, never()).setHeader(eq("Strict-Transport-Security"), anyString());
-     }
+       expect(response.status).to eq(422)
+       expect(response).to render_template('shared/error')
+-      expect(assigns[:message]).to eq('Your request could not be verified. Please reload the page and try again.')
++      expect(assigns[:message]).to eq('Unprocessable Entity. Please reload the page and try again.')
++    end
++
++    it "should render the error page with bad request for missing params" do
++      get :index, params: {error: 'param'}
++
++      expect(response.status).to eq(400)
++      expect(response).to render_template('shared/error')
+     end
+   end
  
 ```
 
 ---
 
-### Incident Patch 2: `48d0e2bc` (2026-12-18)
-**Commit Message**: fix(ui): sort materials on the materials page predictably within each type (#14835)
+### Incident Patch 3: `76a1cc84` (2026-12-20)
+**Commit Message**: build(deps-ui): bump filesize in /server/src/main/webapp/WEB-INF/rails (#14856)
 
-The materials page grouped materials by type, but within each type kept the
-server's order, which comes from a HashMap and so looks random, reshuffling as
-materials are added or changed.
-
-Within each type, order by url-like attributes (e.g. url and branch), so all
-branches of a repository sit together, then by name with unnamed materials last.
-Comparisons ignore case and order numbers numerically.
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `server/src/main/webapp/WEB-INF/rails/webpack/models/materials/materials.ts` (modified, +21/-2)
-```diff
-@@ -465,8 +465,27 @@ export class Materials extends Array<MaterialWithModification> {
-     return new Materials(...data.map((a) => MaterialWithModification.fromJSON(a)));
-   }
- 
--  sortOnType() {
--    this.sort((m1, m2) => m1.type()!.localeCompare(m2.type()!));
-+  /**
-+   * Groups materials by type, then orders them by their url-like attributes (e.g. url and branch), so all branches of a
-+   * repository sit together. Ties are broken by name, with unnamed materials last.
-+   */
-+  sortForDisplay() {
-+    const sortKey = (m: MaterialWithModification) => [
-+      m.type() || "",
-+      m.config.attributesAsString() || "",
-+      m.config.name() ? "0" : "1",
-+      m.config.name()
-+    ];
-+    this.sort((m1, m2) => {
-+      const [key1, key2] = [sortKey(m1), sortKey(m2)];
-+      for (let i = 0; i < key1.length; i++) {
-+        const result = key1[i].localeCompare(key2[i], undefined, {sensitivity: "base", numeric: true});
-+        if (result !== 0) {
-+          return result;
-+        }
-+      }
-+      return 0;
-+    });
-   }
- }
- 
-```
-
-**File**: `server/src/main/webapp/WEB-INF/rails/webpack/models/materials/spec/materials_spec.ts` (modified, +37/-1)
-```diff
-@@ -408,7 +408,7 @@ describe('MaterialsSpec', () => {
-     materials.push(new MaterialWithModification(new MaterialWithFingerprint("package", "some", new PackageMaterialAttributes())));
-     materials.push(new MaterialWithModification(new MaterialWithFingerprint("plugin", "some", new PluggableScmMaterialAttributes(undefined, undefined, "", "scm_name"))));
- 
--    materials.sortOnType();
-+    materials.sortForDisplay();
- 
-     expect(materials[0].config.type()).toBe('git');
-     expect(materials[1].config.type()).toBe('hg');
-@@ -418,6 +418,42 @@ describe('MaterialsSpec', () => {
-     expect(materials[5].config.type()).toBe('svn');
-     expect(materials[6].config.type()).toBe('tfs');
-   });
-+
-+  it('should sort within a type by url-like attributes, case-insensitively and with numbers in numeric order', () => {
-+    const materials = Materials.fromJSON([]);
-+    ["https://example.com/repo10", "HTTPS://example.com/b-repo", "https://example.com/repo2", "https://example.com/a-repo"]
-+      .forEach((url) => materials.push(git(url, "main")));
-+    materials.push(git("https://example.com/repo2", "develop"));
-+
-+    materials.sortForDisplay();
-+
-+    expect(materials.map((m) => m.config.attributesAsString())).toEqual([
-+      "https://example.com/a-repo [ main ]",
-+      "HTTPS://example.com/b-repo [ main ]",
-+      "https://example.com/repo2 [ develop ]",
-+      "https://example.com/repo2 [ main ]",
-+      "https://example.com/repo10 [ main ]",
-+    ]);
-+  });
-+
-+  it('should break ties on url-like attributes by name, with unnamed materials last', () => {
-+    const materials = Materials.fromJSON([]);
-+    materials.push(svn("https://example.com/svn", undefined));
-+    materials.push(svn("https://example.com/svn", "zeta"));
-+    materials.push(svn("https://example.com/svn", "Alpha"));
-+
-+    materials.sortForDisplay();
-+
-+    expect(materials.map((m) => m.config.name())).toEqual(["Alpha", "zeta", ""]);
-+  });
-+
-+  function git(url: string, branch: string) {
-+    return new MaterialWithModification(new MaterialWithFingerprint("git", url + branch, new GitMaterialAttributes(undefined, false, url, branch)));
-+  }
-+
-+  function svn(url: string, name: string | undefined) {
-+    return new MaterialWithModification(new MaterialWithFingerprint("svn", `${url}${name}`, new SvnMaterialAttributes(name, false, url)));
-+  }
- });
- 
- describe('MaterialsWithModificationSpec', () => {
-```
-
-**File**: `server/src/main/webapp/WEB-INF/rails/webpack/views/pages/materials.tsx` (modified, +1/-1)
-```diff
-@@ -171,7 +171,7 @@ export class MaterialsPage extends Page<null, State> {
-     apiResult.do((successResponse) => {
-       this.pageState = PageState.OK;
-       vnode.state.materials(successResponse.body);
--      vnode.state.materials().sortOnType();
-+      vnode.state.materials().sortForDisplay();
-     }, (errorResponse: ErrorResponse) => {
-       this.flashMessage.alert(errorResponse.message);
-       if (errorResponse.body) {
-```
-
----
-
-### Incident Patch 3: `cda88a4a` (2026-12-18)
-**Commit Message**: build(deps-ui-dev): bump typescript-eslint (#14832)
-
-Bumps [typescript-eslint](https://github.com/typescript-eslint/typescript-eslint/tree/HEAD/packages/typescript-eslint) from 8.75.0 to 8.76.0.
-- [Release notes](https://github.com/typescript-eslint/typescript-eslint/releases)
-- [Changelog](https://github.com/typescript-eslint/typescript-eslint/blob/main/packages/typescript-eslint/CHANGELOG.md)
-- [Commits](https://github.com/typescript-eslint/typescript-eslint/commits/v8.76.0/packages/typescript-eslint)
+Bumps [filesize](https://github.com/avoidwork/filesize.js) from 11.0.36 to 11.0.37.
+- [Changelog](https://github.com/avoidwork/filesize.js/blob/master/CHANGELOG.md)
+- [Commits](https://github.com/avoidwork/filesize.js/compare/11.0.36...11.0.37)
 
 ---
 updated-dependencies:
-- dependency-name: typescript-eslint
-  dependency-version: 8.76.0
-  dependency-type: direct:development
-  update-type: version-update:semver-minor
+- dependency-name: filesize
+  dependency-version: 11.0.37
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
 ...
 
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
@@ -1351,147 +1170,52 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 **File**: `server/src/main/webapp/WEB-INF/rails/package.json` (modified, +1/-1)
 ```diff
-@@ -112,7 +112,7 @@
-     "ts-loader": "^9.6.2",
-     "ts-node": "^10.9.2",
-     "typescript": "^6.0.3",
--    "typescript-eslint": "^8.75.0",
-+    "typescript-eslint": "^8.76.0",
-     "upath": "^3.0.8",
-     "url-loader": "^4.1.1",
-     "webpack": "^5.113.0",
+@@ -36,7 +36,7 @@
+     "chartjs-plugin-zoom": "^2.2.0",
+     "classnames": "^2.5.1",
+     "core-js": "^3.51.0",
+-    "filesize": "^11.0.36",
++    "filesize": "^11.0.37",
+     "foundation-sites": "^6.9.0",
+     "hack-font": "^3.3.0",
+     "jquery": "^3.8.0",
 ```
 
-**File**: `server/src/main/webapp/WEB-INF/rails/yarn.lock` (modified, +124/-34)
+**File**: `server/src/main/webapp/WEB-INF/rails/yarn.lock` (modified, +5/-5)
 ```diff
-@@ -2217,39 +2217,39 @@ __metadata:
+@@ -4450,10 +4450,10 @@ __metadata:
    languageName: node
    linkType: hard
  
--"@typescript-eslint/eslint-plugin@npm:8.75.0":
--  version: 8.75.0
--  resolution: "@typescript-eslint/eslint-plugin@npm:8.75.0"
-+"@typescript-eslint/eslint-plugin@npm:8.76.0":
-+  version: 8.76.0
-+  resolution: "@typescript-eslint/eslint-plugin@npm:8.76.0"
-   dependencies:
-     "@eslint-community/regexpp": "npm:^4.12.2"
--    "@typescript-eslint/scope-manager": "npm:8.75.0"
--    "@typescript-eslint/type-utils": "npm:8.75.0"
--    "@typescript-eslint/utils": "npm:8.75.0"
--    "@typescript-eslint/visitor-keys": "npm:8.75.0"
-+    "@typescript-eslint/scope-manager": "npm:8.76.0"
-+    "@typescript-eslint/type-utils": "npm:8.76.0"
-+    "@typescript-eslint/utils": "npm:8.76.0"
-+    "@typescript-eslint/visitor-keys": "npm:8.76.0"
-     ignore: "npm:^7.0.5"
-     natural-compare: "npm:^1.4.0"
-     ts-api-utils: "npm:^2.5.0"
-   peerDependencies:
--    "@typescript-eslint/parser": ^8.75.0
-+    "@typescript-eslint/parser": ^8.76.0
-     eslint: ^8.57.0 || ^9.0.0 || ^10.0.0
-     typescript: ">=4.8.4 <6.1.0"
--  checksum: 10c0/8742ec29b0027773c5055bc4d22fb28eba664fff8d8a7b0955a2157a6ca90d9a18e5b1ba733980d997ba6fafdd17ffb0de2bf999335d1503edb4b8bc3b2cd94f
-+  checksum: 10c0/8161ed459aa5465eff67f6d6e2c1e5feadceb7e34f09cb7719c98c821f69f1fafff705726cce3cae612453cde0f447a4e52fe0f76030da69dfedd76a38694408
+-"filesize@npm:^11.0.36":
+-  version: 11.0.36
+-  resolution: "filesize@npm:11.0.36"
+-  checksum: 10c0/f259bf70e1ce8a0fc8786117e65689644ea38dfde0360246464857a9705e985c90eb011712efd65c8fa1558b49928fa9b752b8e196ddeaa13fc97753a58b9b1f
++"filesize@npm:^11.0.37":
++  version: 11.0.37
++  resolution: "filesize@npm:11.0.37"
++  checksum: 10c0/6149794959eff2e3d18abc557a86e45616f76fa37441e03aee4a121a50b77f855327d8f8ca78a3ddcf33b7425faa2a36ca8894f378e5f0da3e30dda0298ba0c9
    languageName: node
    linkType: hard
  
--"@typescript-eslint/parser@npm:8.75.0":
--  version: 8.75.0
--  resolution: "@typescript-eslint/parser@npm:8.75.0"
-+"@typescript-eslint/parser@npm:8.76.0":
-+  version: 8.76.0
-+  resolution: "@typescript-eslint/parser@npm:8.76.0"
-   dependencies:
--    "@typescript-eslint/scope-manager": "npm:8.75.0"
--    "@typescript-eslint/types": "npm:8.75.0"
--    "@typescript-eslint/typescript-estree": "npm:8.75.0"
--    "@typescript-eslint/visitor-keys": "npm:8.75.0"
-+    "@typescript-eslint/scope-manager": "npm:8.76.0"
-+    "@typescript-eslint/types": "npm:8.76.0"
-+    "@typescript-eslint/typescript-estree": "npm:8.76.0"
-+    "@typescript-eslint/visitor-keys": "npm:8.76.0"
-     debug: "npm:^4.4.3"
-   peerDependencies:
-     eslint: ^8.57.0 || ^9.0.0 || ^10.0.0
-     typescript: ">=4.8.4 <6.1.0"
--  checksum: 10c0/0780d82628444fa8e972976d39dfa7d532b7b2ef739c6d2bbd859410363e00737996b7f54157847f954ad2fd7aea4ff4dbfc7178419f68884c96eed082bb4d89
-+  checksum: 10c0/5f2e1dd6868617a2ddede96a622d9ef2a7ad0a750553811174518ba35bdfa93c4309d19cb090e1c8b48ea219e99a207cf41f1b1378b25704f690f35af4b5dd7f
-   languageName: node
-   linkType: hard
- 
-@@ -2266,6 +2266,19 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
-+"@typescript-eslint/project-service@npm:8.76.0":
-+  version: 8.76.0
-+  resolution: "@typescript-eslint/project-service@npm:8.76.0"
-+  dependencies:
-+    "@typescript-eslint/tsconfig-utils": "npm:^8.76.0"
-+    "@typescript-eslint/types": "npm:^8.76.0"
-+    debug: "npm:^4.4.3"
-+  peerDependencies:
-+    typescript: ">=4.8.4 <6.1.0"
-+  checksum: 10c0/5d7cd1a9a3e5286410298ede116b42984366ef36ccc1998ad99e83acd7f9f98e768b8602b2f6d3ca7c292c7efa2522a600b9f862ec5778ee5cad4a4436096e90
-+  languageName: node
-+  linkType: hard
-+
- "@typescript-eslint/scope-manager@npm:8.75.0, @typescript-eslint/scope-manager@npm:^8.75.0":
-   version: 8.75.0
-   resolution: "@typescript-eslint/scope-manager@npm:8.75.0"
-@@ -2276,6 +2289,16 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
-+"@typescript-eslint/scope-manager@npm:8.76.0":
-+  version: 8.76.0
-+  resolution: "@typescript-eslint/scope-manager@npm:8.76.0"
-+  dependencies:
-+    "@typescript-eslint/types": "npm:8.76.0"
-+    "@typescript-eslint/visitor-keys": "npm:8.76.0"
-+  checksum: 10c0/693b5d6e790b75dcee5eec8847264dab2bd647bc12e6ec3da2550c3ad2ede0a1217c2af0b360a87bcbd9a11006609644c24581af612d4185c00d156681986d08
-+  languageName: node
-+  linkType: hard
-+
- "@typescript-eslint/tsconfig-utils@npm:8.75.0, @typescript-eslint/tsconfig-utils@npm:^8.75.0":
-   version: 8.75.0
-   resolution: "@typescript-eslint/tsconfig-utils@npm:8.75.0"
-@@ -2285,19 +2308,28 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
--"@typescript-eslint/type-utils@npm:8.75.0":
--  version: 8.75.0
--  resolution: "@typescript-eslint/type-utils@npm:8.75.0"
-+"@typescript-eslint/tsconfig-utils@npm:8.76.0, @typescript-eslint/tsconfig-utils@npm:^8.76.0":
-+  version: 8.76.0
-+  resolution: "@typescript-eslint/tsconfig-utils@npm:8.76.0"
-+  peerDependencies:
-+    typescript: ">=4.8.4 <6.1.0"
-+  checksum: 10c0/f07d48c4a52c2023c6933efa5a53daf250934909baabeabe55a87fef03f0eca1c882125704bbdddce4630f68c879cbe6a9494333cc55e301055e01e59da18826
-+  languageName: node
-+  linkType: hard
-+
-+"@typescript-eslint/type-utils@npm:8.76.0":
-+  version: 8.76.0
-+  resolution: "@typescript-eslint/type-utils@npm:8.76.0"
-   dependencies:
--    "@typescript-eslint/types": "npm:8.75.0"
--    "@typescript-eslint/typescript-estree": "npm:8.75.0"
--    "@typescript-eslint/utils": "npm:8.75.0"
-+    "@typescript-eslint/types": "npm:8.76.0"
-+    "@typescript-eslint/typescript-estree"
+@@ -4814,7 +4814,7 @@ __metadata:
+     eslint-plugin-import-x: "npm:^4.20.3"
+     eslint-webpack-plugin: "npm:^6.0.0"
+     file-loader: "npm:^6.2.0"
+-    filesize: "npm:^11.0.36"
++    filesize: "npm:^11.0.37"
+     fork-ts-checker-webpack-plugin: "npm:^9.2.4"
+     foundation-sites: "npm:^6.9.0"
+     fs-extra: "npm:^11.4.1"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #14837** (2026-12-18): chore: tweak default security response headers (@chadlwilson)
-- **PR #14836** (2026-12-18): fix(api): send Content-Type for /api/version (@chadlwilson)
-- **PR #14835** (2026-12-18): fix(ui): sort materials on the materials page predictably within each type (@chadlwilson)
-- **PR #14834** (2026-12-18): fix(ui): keep the pipeline activity stage overview on screen at narrow widths (@chadlwilson)
-- **PR #14833** (2026-12-18): build(deps-ui-dev): bump crass from 1.0.9 to 1.0.10 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
-- **PR #14832** (2026-12-18): build(deps-ui-dev): bump typescript-eslint from 8.75.0 to 8.76.0 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
+- **PR #14856** (2026-12-20): build(deps-ui): bump filesize from 11.0.36 to 11.0.37 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
+- **PR #14855** (2026-12-20): chore(svn): improve expansion of subversion externals (@chadlwilson)
+- **PR #14854** (2026-12-20): chore(api): improve consistency of elastic profile create and update validation (@chadlwilson)
+- **PR #14853** (2026-12-20): chore: bind agent artifact and console uploads to their allocated job (@chadlwilson)
+- **PR #14852** (2026-12-20): fix(config-repos): reject renaming config repos via update API (@chadlwilson)
+- **PR #14851** (2026-12-20): refactor: permissions checking for consistency (@chadlwilson)
 
 ---
 
@@ -1511,40 +1235,31 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. update default security response headers
+## X. avoid Rails CSRF token race and render GoCD error pages for unhandled errors
 
 **RULE**:
-When implementing operations in `api/api-pipeline-selection-v1/src/main/java/com/thoughtworks/go/apiv1/pipelineselection/PipelineSelectionController.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gocd/gocd. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `server/src/main/webapp/WEB-INF/rails/app/views/shared/_head.html.erb`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gocd/gocd. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f1c99826`: update default security response headers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5f6e775b`: avoid Rails CSRF token race and render GoCD error pages for unhandled errors. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `api/api-pipeline-selection-v1/src/main/java/com/thoughtworks/go/apiv1/pipelineselection/PipelineSelectionController.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/src/main/webapp/WEB-INF/rails/app/views/shared/_head.html.erb`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-import java.time.Duration;
-    private static final Duration COOKIE_MAX_AGE = Duration.ofDays(365);
-                                       PipelineConfigService pipelineConfigService) {
-            response.cookie(WEBAPP_CONTEXT_PATH, COOKIE_NAME, String.valueOf(recordId), (int) COOKIE_MAX_AGE.getSeconds(), request.raw().isSecure(), true);
+<%= csrf_meta_tags %>
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-import com.thoughtworks.go.util.SystemEnvironment;
-    private static final int ONE_YEAR = 3600 * 24 * 365;
-    private final SystemEnvironment systemEnvironment;
-                                       PipelineConfigService pipelineConfigService,
-                                       SystemEnvironment systemEnvironment) {
-        this.systemEnvironment = systemEnvironment;
-            response.cookie(WEBAPP_CONTEXT_PATH, COOKIE_NAME, String.valueOf(recordId), ONE_YEAR, systemEnvironment.isSessionCookieSecure(), true);
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f1c99826` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5f6e775b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

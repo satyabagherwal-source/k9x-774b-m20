@@ -5163,10 +5163,10 @@
     "repository": "gocd/gocd",
     "platform": "github",
     "sourceUrl": "https://github.com/gocd/gocd",
-    "sourceVersion": "fa8e0798",
+    "sourceVersion": "76a1cc84",
     "license": "Apache-2.0",
-    "contentHash": "5d64450806904f9c1542d6fa703954834c67852fe85a65c92a6174ae77f55c9e",
-    "lastHarvestedAt": "2026-12-19T16:58:56.923Z",
+    "contentHash": "598728d883baf8d10b9cc5dc1c98bb006260417f47e381d932f7dddb78be47ff",
+    "lastHarvestedAt": "2026-12-20T20:03:47.962Z",
     "learningId": "learn-github-gocd-gocd"
   },
   "citusdata-citus": {
@@ -15238,5 +15238,15 @@
     "contentHash": "29f03106a11eb504f6b1d14a2539c6f273e3a35feebc28d0b8e18fb3c07737cc",
     "lastHarvestedAt": "2026-12-20T19:09:04.454Z",
     "learningId": "learn-github-patrickdevivo-askgit"
+  },
+  "hf-jesdga-mistral-5-nano-basalt": {
+    "repository": "jesdga/Mistral-5-Nano-Basalt",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/jesdga/Mistral-5-Nano-Basalt",
+    "sourceVersion": "hf-jesdga-mistral-5-nano-basalt",
+    "license": "Open-Source",
+    "contentHash": "101a5d50ba9e2a9b017826109ea5fe031a255d9761fed37b8467c3ad7a1864fc",
+    "lastHarvestedAt": "2026-12-20T20:03:35.541Z",
+    "learningId": "learn-huggingface-jesdga-mistral-5-nano-basalt"
   }
 }

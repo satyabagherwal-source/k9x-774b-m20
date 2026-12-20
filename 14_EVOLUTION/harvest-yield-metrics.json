@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T19:50:09.384Z",
-  "total_cycles_completed": 19372,
-  "total_learnings_persisted": 19372,
-  "total_rules_promoted": 16401,
+  "last_updated": "2026-12-20T20:03:47.968Z",
+  "total_cycles_completed": 19374,
+  "total_learnings_persisted": 19374,
+  "total_rules_promoted": 16402,
   "history": [
-    {
-      "timestamp": "2026-12-19T18:39:28.548Z",
-      "repository": "google/gemma-4-26B-A4B-it",
-      "learningId": "learn-huggingface-google-gemma-4-26b-a4b-it",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T18:39:35.107Z",
-      "repository": "alejandrobujan/tendedero",
-      "learningId": "learn-github-alejandrobujan-tendedero",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T18:39:43.157Z",
       "repository": "infiniflow/infinity",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-20T19:50:09.384Z",
       "repository": "rustls/rustls",
       "learningId": "learn-github-rustls-rustls",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T20:03:35.554Z",
+      "repository": "jesdga/Mistral-5-Nano-Basalt",
+      "learningId": "learn-huggingface-jesdga-mistral-5-nano-basalt",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T20:03:47.968Z",
+      "repository": "gocd/gocd",
+      "learningId": "learn-github-gocd-gocd",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

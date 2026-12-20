@@ -21,8 +21,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-20T19:09:13.001Z",
-    "lastVerified": "2026-12-20T19:09:13.001Z",
+    "lastChecked": "2026-12-20T20:03:49.758Z",
+    "lastVerified": "2026-12-20T20:03:49.758Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-20T19:50:13.136Z",
-    "lastVerified": "2026-12-20T19:50:13.136Z",
+    "lastChecked": "2026-12-20T20:03:51.803Z",
+    "lastVerified": "2026-12-20T20:03:51.803Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1048,9 +1048,9 @@
   "influxdata-influxdb": {
     "name": "influxdb",
     "officialUrl": "https://github.com/influxdata/influxdb",
-    "lastChecked": "2026-12-19T13:17:22.083Z",
+    "lastChecked": "2026-12-20T20:03:47.060Z",
     "revisionIdentifier": "185688a5",
-    "lastVerified": "2026-12-19T13:17:22.083Z"
+    "lastVerified": "2026-12-20T20:03:47.060Z"
   },
   "sharkdp-bat": {
     "name": "sharkdp/bat",
@@ -1124,9 +1124,9 @@
   "mimblewimble-grin": {
     "name": "grin",
     "officialUrl": "https://github.com/mimblewimble/grin",
-    "lastChecked": "2026-12-20T12:37:24.392Z",
+    "lastChecked": "2026-12-20T20:03:44.486Z",
     "revisionIdentifier": "dbaff34f",
-    "lastVerified": "2026-12-20T12:37:24.392Z"
+    "lastVerified": "2026-12-20T20:03:44.486Z"
   },
   "chroma-core-chroma": {
     "name": "chroma",
@@ -5644,12 +5644,12 @@
     "officialUrl": "https://github.com/gocd/gocd",
     "sourceType": "github",
     "technology": "Java",
-    "lastChecked": "2026-12-19T16:58:54.698Z",
-    "lastVerified": "2026-12-19T16:58:54.698Z",
+    "lastChecked": "2026-12-20T20:03:46.339Z",
+    "lastVerified": "2026-12-20T20:03:46.339Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-gocd-gocd",
-    "contentHash": "5d64450806904f9c1542d6fa703954834c67852fe85a65c92a6174ae77f55c9e",
+    "contentHash": "598728d883baf8d10b9cc5dc1c98bb006260417f47e381d932f7dddb78be47ff",
     "promotedRulesCount": 1,
     "recentFixesCount": 9,
     "closedIssuesCount": 2,
@@ -6370,9 +6370,9 @@
   "brianegan-flutter_architecture_samples": {
     "name": "flutter_architecture_samples",
     "officialUrl": "https://github.com/brianegan/flutter_architecture_samples",
-    "lastChecked": "2026-12-17T08:46:46.540Z",
+    "lastChecked": "2026-12-20T20:03:39.435Z",
     "revisionIdentifier": "d898d132",
-    "lastVerified": "2026-12-17T08:46:46.540Z"
+    "lastVerified": "2026-12-20T20:03:39.435Z"
   },
   "kcl-lang-kcl": {
     "name": "kcl",
@@ -10155,9 +10155,9 @@
   "a4csi-schema-org-validate": {
     "name": "schema-org-validate",
     "officialUrl": "https://github.com/a4csi/schema-org-validate",
-    "lastChecked": "2026-12-15T02:33:09.771Z",
+    "lastChecked": "2026-12-20T20:03:37.111Z",
     "revisionIdentifier": "79086e29",
-    "lastVerified": "2026-12-15T02:33:09.771Z"
+    "lastVerified": "2026-12-20T20:03:37.111Z"
   },
   "zoontek-react-native-permissions": {
     "name": "react-native-permissions",
@@ -17331,6 +17331,23 @@
     "promotedRulesCount": 1,
     "recentFixesCount": 8,
     "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-jesdga-mistral-5-nano-basalt": {
+    "name": "jesdga/Mistral-5-Nano-Basalt",
+    "officialUrl": "https://huggingface.co/jesdga/Mistral-5-Nano-Basalt",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-20T20:03:34.523Z",
+    "lastVerified": "2026-12-20T20:03:34.523Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-jesdga-mistral-5-nano-basalt",
+    "contentHash": "101a5d50ba9e2a9b017826109ea5fe031a255d9761fed37b8467c3ad7a1864fc",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
   }

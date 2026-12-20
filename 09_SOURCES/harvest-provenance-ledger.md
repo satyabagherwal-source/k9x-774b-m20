@@ -20658,3 +20658,6 @@ Every entry in this ledger must capture:
 | `learn-github-meshery-meshery` | `https://github.com/meshery/meshery` | `433eafa2` | Multi-dimensional audit evidence | 2026-12-20T19:23:20.540Z |
 | `learn-github-ouch-org-ouch` | `https://github.com/ouch-org/ouch` | `99ffbfc8` | Multi-dimensional audit evidence | 2026-12-20T19:49:57.767Z |
 | `learn-github-rustls-rustls` | `https://github.com/rustls/rustls` | `b99155a4` | Multi-dimensional audit evidence | 2026-12-20T19:50:09.378Z |
+| `learn-huggingface-jesdga-mistral-5-nano-basalt` | `https://huggingface.co/jesdga/Mistral-5-Nano-Basalt` | `hf-jesdga-` | Multi-dimensional audit evidence | 2026-12-20T20:03:35.541Z |
+| `learn-github-gocd-gocd` | `https://github.com/gocd/gocd` | `76a1cc84` | Multi-dimensional audit evidence | 2026-12-20T20:03:47.962Z |
+| `learn-dom-d-b52e2b73` | `project://hf-jesdga-mistral-5-nano-basalt` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-jesdga-mistral-5-nano-basalt-learnings.md` | 2026-12-20T20:04:24.943Z |

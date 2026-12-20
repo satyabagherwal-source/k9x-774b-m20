@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-20T19:50:09.387Z",
+  "last_updated": "2026-12-20T20:03:47.972Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7866,14 +7866,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gocd-gocd",
-      "content_hash": "5d64450806904f9c1542d6fa703954834c67852fe85a65c92a6174ae77f55c9e",
-      "verified_at": "2026-12-19T16:58:56.935Z",
+      "content_hash": "598728d883baf8d10b9cc5dc1c98bb006260417f47e381d932f7dddb78be47ff",
+      "verified_at": "2026-12-20T20:03:47.971Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T16:58:56.935Z"
+      "last_updated": "2026-12-20T20:03:47.971Z"
     },
     "citusdata/citus": {
       "repository": "citusdata/citus",
@@ -23069,6 +23069,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-20T19:09:04.469Z"
+    },
+    "jesdga/Mistral-5-Nano-Basalt": {
+      "repository": "jesdga/Mistral-5-Nano-Basalt",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-jesdga-mistral-5-nano-basalt",
+      "content_hash": "101a5d50ba9e2a9b017826109ea5fe031a255d9761fed37b8467c3ad7a1864fc",
+      "verified_at": "2026-12-20T20:03:35.557Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-20T20:03:35.557Z"
     }
   },
   "repos": {

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gocd-gocd-learnings.md`  
 > **Source**: github ([https://github.com/gocd/gocd](https://github.com/gocd/gocd))  
-> **Source Version**: `fa8e0798`  
+> **Source Version**: `76a1cc84`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T16:58:54.709Z  
+> **Timestamp**: 2026-12-20T20:03:46.343Z  
 > **Learning ID**: `learn-github-gocd-gocd`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gocd-gocd-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gocd/gocd](https://github.com/gocd/gocd))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T16:58:54.698Z  
+> **Harvest Timestamp**: 2026-12-20T20:03:46.339Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -880,24 +880,264 @@ export class CommentRenderWidget extends MithrilViewComponent<Attrs> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b8340b31` (2026-12-19)
-**Commit Message**: build(deps-ui-dev): bump @babel/core (#14841)
+### Incident Patch 1: `5f6e775b` (2026-12-20)
+**Commit Message**: fix: avoid Rails CSRF token race and render GoCD error pages for unhandled errors
 
-Bumps the babel group in /server/src/main/webapp/WEB-INF/rails with 1 update: [@babel/core](https://github.com/babel/babel/tree/HEAD/packages/babel-core).
+The session CSRF token was only created lazily when a form was first
+rendered. On the stage details page that happens only once the stage
+completes, so an auto-refresh and a page load rendering concurrently
+could each create a different token, with the last write winning and
+the page's form failing with 422. Rendering csrf_meta_tags in the shared
+head creates the token on the first full page load.
 
+ActionRescue relied on the Rails 2 `rescue_action` hook which modern Rails
+never calls, so unhandled controller errors in production fell through to
+the static public/422.html and public/500.html pages. Use rescue_from so
+GoCD's error page is rendered, including for Java exceptions.
 
-Updates `@babel/core` from 8.1.7 to 8.1.8
-- [Release notes](https://github.com/babel/babel/releases)
-- [Changelog](https://github.com/babel/babel/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/babel/babel/commits/v8.1.8/packages/babel-core)
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `server/src/main/webapp/WEB-INF/rails/app/views/shared/_head.html.erb` (modified, +1/-0)
+```diff
+@@ -16,6 +16,7 @@
+ <title>
+     <%= @view_title %> - Go
+ </title>
++<%= csrf_meta_tags %>
+ <%= yield :before_stylesheets %>
+ <%= stylesheet_link_tag "application", {media: "all", debug: Rails.env.development? && params[:debug_assets]} %>
+ <%= stylesheet_link_tag "patterns/application", {media: "all", debug: Rails.env.development? && params[:debug_assets]} %>
+```
+
+**File**: `server/src/main/webapp/WEB-INF/rails/lib/action_rescue.rb` (modified, +19/-22)
+```diff
+@@ -15,35 +15,32 @@
+ #
+ 
+ module ActionRescue
+-  def rescue_action(exception)
++  extend ActiveSupport::Concern
++
++  included do
++    rescue_from StandardError, java.lang.Exception, with: :render_server_error
++    rescue_from ActionController::InvalidAuthenticityToken, with: :render_invalid_authenticity_token
++  end
++
++  private
++
++  def render_server_error(exception)
+     Rails.logger.error(format_exception(exception))
+-    if exception.is_a?(ActionController::InvalidAuthenticityToken)
+-      logger.error("REQUEST: #{request.inspect} SESSION: #{session.inspect} REQUEST_OBJECT_ID: #{request.object_id} SESSION_OBJECT_ID: #{session.object_id}") if ENV['LOG_REQUEST_AND_SESSION_FOR_INVALID_AUTH_TOKEN']
+-      redirect_to :root
+-      return
+-    end
+     render_error_template 'Server error occurred. Check log for details.', 500
+   end
+ 
+-  def format_exception(exception)
+-    "#{exception}\n#{stacktrace_for(exception)}"
++  def render_invalid_authenticity_token(exception)
++    Rails.logger.warn("#{exception.class}: #{exception.message} for #{request.method} #{request.path}")
++    render_error_template 'Your request could not be verified. Please reload the page and try again.', 422
+   end
+ 
+-  def stacktrace_for(exception)
+-    if exception.is_a?(org.jruby.NativeException)
+-      collect_stacktrace {|print_writer| exception.printBacktrace(print_writer) }
+-    elsif exception.is_a?(java.lang.Throwable)
+-      collect_stacktrace {|print_writer| exception.printStackTrace(print_writer) }
+-    elsif exception.respond_to?(:backtrace)
+-      exception.backtrace.join("\n")
++  def format_exception(exception)
++    if exception.is_a?(java.lang.Throwable)
++      writer = java.io.StringWriter.new
++      exception.printStackTrace(java.io.PrintWriter.new(writer))
++      writer.toString
+     else
+-      "could not extract stacktrace from exception: #{exception.class} (#{exception})"
++      "#{exception.class}: #{exception.message}\n#{Array(exception.backtrace).join("\n")}"
+     end
+   end
+-
+-  def collect_stacktrace
+-    java.io.StringWriter writer = java.io.StringWriter.new()
+-    yield print_writer
+-    return writer.getBuffer().toString()
+-  end
+ end
+```
+
+**File**: `server/src/main/webapp/WEB-INF/rails/spec/controllers/application_controller_spec.rb` (modified, +30/-10)
+```diff
+@@ -24,21 +24,41 @@
+   end
+ 
+   describe "error_handling" do
+-    before do
+-      class << controller
+-        include ActionRescue
++    controller(ApplicationController) do
++      include ActionRescue
++
++      def index
++        case params[:error]
++        when 'ruby' then raise 'ruby boom'
++        when 'java' then raise java.lang.IllegalStateException.new('java boom')
++        when 'csrf' then raise ActionController::InvalidAuthenticityToken
++        end
+       end
+     end
+ 
+-    it "should handle InvalidAuthenticityToken by redirecting to root_url" do
+-      exception = ActionController::InvalidAuthenticityToken.new
+-      expect(exception).to receive(:backtrace).and_return([])
+-      nil.bomb rescue exception
++    it "should render the error page for ruby exceptions" do
++      expect(Rails.logger).to receive(:error).with(/ruby boom/)
++      get :index, params: {error: 'ruby'}
++
++      expect(response.status).to eq(500)
++      expect(response).to render_template('shared/error')
++      expect(assigns[:message]).to eq('Server error occurred. Check log for details.')
++    end
++
++    it "should render the error page for java exceptions" do
++      expect(Rails.logger).to receive(:error).with(/java.lang.IllegalStateException: java boom/)
++      get :index, params: {error: 'java'}
++
++      expect(response.status).to eq(500)
++      expect(response).to render_template('shared/error')
++    end
+ 
+-      expect(Rails.logger).to receive(:error).with(anything)
+-      expect(controller).to receive(:redirect_to).with(:root)
++    it "should render the error page for invalid authenticity tokens" do
++      get :index, params: {error: 'csrf'}
+ 
+-      controller.rescue_action(exception)
++      expect(response.status).to eq(422)
++      expect(response).to render_template('shared/error')
++      expect(assigns[:message]).to eq('Your request could not be verified. Please reload the page and try again.')
+     end
+   end
+ 
+```
+
+**File**: `server/src/main/webapp/WEB-INF/rails/spec/views/layouts/layout_html_examples.rb` (modified, +7/-0)
+```diff
+@@ -23,6 +23,13 @@
+     expect(response.body).to have_title("My Title - Go")
+   end
+ 
++  it "should render CSRF meta tags, so the session token is created before any concurrent requests" do
++    allow(view).to receive(:protect_against_forgery?).and_return(true)
++    render :inline => "<span>foo</span>", :layout => @layout_name
++
++    expect(response.body).to have_selector("meta[name='csrf-token']", visible: false)
++  end
++
+   it "should render page error" do
+     session[:notice] = FlashMessageModel.new("Some error message", "error")
+     render :inline => "<span>foo</span>", :layout => @layout_name
+```
+
+---
+
+### Incident Patch 2: `f3935050` (2026-12-20)
+**Commit Message**: fix: use Rails' exception status mapping for Rails error pages
+
+Keeps 4xx statuses (e.g. 422 for invalid CSRF tokens, 400 for bad
+params) as Rails would have rendered them, and only logs stack traces
+for server errors.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `server/src/main/webapp/WEB-INF/rails/lib/action_rescue.rb` (modified, +10/-10)
+```diff
+@@ -18,20 +18,20 @@ module ActionRescue
+   extend ActiveSupport::Concern
+ 
+   included do
+-    rescue_from StandardError, java.lang.Exception, with: :render_server_error
+-    rescue_from ActionController::InvalidAuthenticityToken, with: :render_invalid_authenticity_token
++    rescue_from StandardError, java.lang.Exception, with: :render_error_for_exception
+   end
+ 
+   private
+ 
+-  def render_server_error(exception)
+-    Rails.logger.error(format_exception(exception))
+-    render_error_template 'Server error occurred. Check log for details.', 500
+-  end
+-
+-  def render_invalid_authenticity_token(exception)
+-    Rails.logger.warn("#{exception.class}: #{exception.message} for #{request.method} #{request.path}")
+-    render_error_template 'Your request could not be verified. Please reload the page and try again.', 422
++  def render_error_for_exception(exception)
++    status = ActionDispatch::ExceptionWrapper.status_code_for_exception(exception.class.name)
++    if status >= 500
++      Rails.logger.error(format_exception(exception))
++      render_error_template 'Server error occurred. Check log for details.', status
++    else
++      Rails.logger.warn("#{exception.class}: #{exception.message} for #{request.method} #{request.path}")
++      render_error_template "#{Rack::Utils::HTTP_STATUS_CODES[status]}. Please reload the page and try again.", status
++    end
+   end
+ 
+   def format_exception(exception)
+```
+
+**File**: `server/src/main/webapp/WEB-INF/rails/spec/controllers/application_controller_spec.rb` (modified, +11/-2)
+```diff
+@@ -32,6 +32,7 @@ def index
+         when 'ruby' then raise 'ruby boom'
+         when 'java' then raise java.lang.IllegalStateException.new('java boom')
+         when 'csrf' then raise ActionController::InvalidAuthenticityToken
++        when 'param' then raise ActionController::ParameterMissing.new(:missing)
+         end
+       end
+     end
+@@ -53,12 +54,20 @@ def index
+       expect(response).to render_template('shared/error')
+     end
+ 
+-    it "should render the error page for invalid authenticity tokens" do
++    it "should render the error page with the Rails status for client errors" do
++      expect(Rails.logger).not_to receive(:error)
+       get :index, params: {error: 'csrf'}
+ 
+       expect(response.status).to eq(422)
+       expect(response).to render_template('shared/error')
+-      expect(assigns[:message]).to eq('Your request could not be verified. Please reload the page and try again.')
++      expect(assigns[:message]).to eq('Unprocessable Entity. Please reload the page and try again.')
++    end
++
++    it "should render the error page with bad request for missing params" do
++      get :index, params: {error: 'param'}
++
++      expect(response.status).to eq(400)
++      expect(response).to render_template('shared/error')
+     end
+   end
+ 
+```
+
+---
+
+### Incident Patch 3: `76a1cc84` (2026-12-20)
+**Commit Message**: build(deps-ui): bump filesize in /server/src/main/webapp/WEB-INF/rails (#14856)
+
+Bumps [filesize](https://github.com/avoidwork/filesize.js) from 11.0.36 to 11.0.37.
+- [Changelog](https://github.com/avoidwork/filesize.js/blob/master/CHANGELOG.md)
+- [Commits](https://github.com/avoidwork/filesize.js/compare/11.0.36...11.0.37)
 
 ---
 updated-dependencies:
-- dependency-name: "@babel/core"
-  dependency-version: 8.1.8
-  dependency-type: direct:development
+- dependency-name: filesize
+  dependency-version: 11.0.37
+  dependency-type: direct:production
   update-type: version-update:semver-patch
-  dependency-group: babel
 ...
 
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
@@ -905,275 +1145,52 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 **File**: `server/src/main/webapp/WEB-INF/rails/package.json` (modified, +1/-1)
 ```diff
-@@ -55,7 +55,7 @@
-     "uuid": "^14.0.3"
-   },
-   "devDependencies": {
--    "@babel/core": "^8.1.7",
-+    "@babel/core": "^8.1.8",
-     "@babel/preset-env": "^8.1.5",
-     "@babel/preset-react": "^8.1.5",
-     "@eslint-react/eslint-plugin": "^5.30.9",
-```
-
-**File**: `server/src/main/webapp/WEB-INF/rails/yarn.lock` (modified, +65/-41)
-```diff
-@@ -26,25 +26,35 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
-+"@babel/code-frame@npm:^8.1.8":
-+  version: 8.1.8
-+  resolution: "@babel/code-frame@npm:8.1.8"
-+  dependencies:
-+    "@babel/helper-validator-identifier": "npm:^8.1.8"
-+    js-tokens: "npm:^10.0.0"
-+  checksum: 10c0/ef1ece56fa1bed37cdc0634dc3a0b8ab0f923db7f4e6330d67da28b7445ce6de74ef08e63e236edd3cff85886dce3db993d8774cfee721b144996a3cb6e56313
-+  languageName: node
-+  linkType: hard
-+
- "@babel/compat-data@npm:^8.1.5":
-   version: 8.1.5
-   resolution: "@babel/compat-data@npm:8.1.5"
-   checksum: 10c0/65b43a5f3f21638d340c2f45699886d61bf9bc8c79c2ae1c4688b40e19d26f4344e461cce52caf35b29f7d811c8b5c237b581d87e9c5434565ebc359e5a4db19
-   languageName: node
-   linkType: hard
- 
--"@babel/core@npm:^8.1.7":
--  version: 8.1.7
--  resolution: "@babel/core@npm:8.1.7"
-+"@babel/core@npm:^8.1.8":
-+  version: 8.1.8
-+  resolution: "@babel/core@npm:8.1.8"
-   dependencies:
--    "@babel/code-frame": "npm:^8.1.5"
--    "@babel/generator": "npm:^8.1.7"
-+    "@babel/code-frame": "npm:^8.1.8"
-+    "@babel/generator": "npm:^8.1.8"
-     "@babel/helper-compilation-targets": "npm:^8.1.5"
--    "@babel/helpers": "npm:^8.1.7"
--    "@babel/parser": "npm:^8.1.7"
-+    "@babel/helpers": "npm:^8.1.8"
-+    "@babel/parser": "npm:^8.1.8"
-     "@babel/template": "npm:^8.1.5"
--    "@babel/traverse": "npm:^8.1.7"
--    "@babel/types": "npm:^8.1.6"
-+    "@babel/traverse": "npm:^8.1.8"
-+    "@babel/types": "npm:^8.1.8"
-     "@types/convert-source-map": "npm:^2.0.0"
-     "@types/gensync": "npm:^1.0.5"
-     convert-source-map: "npm:^2.0.0"
-@@ -54,7 +64,7 @@ __metadata:
-     json5: "npm:^2.2.3"
-     obug: "npm:^3.0.0"
-     verkit: "npm:^0.5.0"
--  checksum: 10c0/f032ed0084991eb0a819f7ace301a4701119970431c724488e88df2fe09cf380825fb3361e465ecb5a2608a2b6335c79b859d2b6e69dcebaa56262777a97df4a
-+  checksum: 10c0/c45cd974e77b2a95e7ff2a249d15293a7c8275dfd7a425d3d957bf141332b7bef63226200a403e9bf072eb2529a90da61ac908d626509424c6c566c2078d49c3
-   languageName: node
-   linkType: hard
- 
-@@ -72,17 +82,17 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
--"@babel/generator@npm:^8.1.7":
--  version: 8.1.7
--  resolution: "@babel/generator@npm:8.1.7"
-+"@babel/generator@npm:^8.1.8":
-+  version: 8.1.8
-+  resolution: "@babel/generator@npm:8.1.8"
-   dependencies:
--    "@babel/parser": "npm:^8.1.7"
--    "@babel/types": "npm:^8.1.6"
-+    "@babel/parser": "npm:^8.1.8"
-+    "@babel/types": "npm:^8.1.8"
-     "@jridgewell/gen-mapping": "npm:0.4.0-beta.0"
-     "@jridgewell/trace-mapping": "npm:^0.3.31"
-     "@types/jsesc": "npm:^3.0.3"
-     jsesc: "npm:^3.0.2"
--  checksum: 10c0/13be1eb3932eb467037f9e9b4c45ee7f0da8770a5f3011d84c3b89673b17ce7dd65df5f78f2aaaa45977aefa57ac82ac49573a93b07e7d285a6a482bbd62396e
-+  checksum: 10c0/6fe4d26efb0410f4098c4675e0a292b2d16ad7974b46c064f02381df153ee949530b4374b910fd01d6dfe84c234d4b5a2dc9315c19698134b7e763e523549c8b
-   languageName: node
-   linkType: hard
- 
-@@ -260,6 +270,13 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
-+"@babel/helper-string-parser@npm:^8.1.8":
-+  version: 8.1.8
-+  resolution: "@babel/helper-string-parser@npm:8.1.8"
-+  checksum: 10c0/e68c4b17f7af25b91b17036741ffc9d1b31242ddfe0a3f1fbefb8cd9779cc3f31e026f1a8b3c2f8f3a7ec99e9a11e91c23356716494b54bf3a543be40b1dafa6
-+  languageName: node
-+  linkType: hard
-+
- "@babel/helper-validator-identifier@npm:^7.29.17":
-   version: 7.29.17
-   resolution: "@babel/helper-validator-identifier@npm:7.29.17"
-@@ -274,6 +291,13 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
-+"@babel/helper-validator-identifier@npm:^8.1.8":
-+  version: 8.1.8
-+  resolution: "@babel/helper-validator-identifier@npm:8.1.8"
-+  checksum: 10c0/5096d6cac884fcaa4988e3ab5189e6226236ecb752a33af0249f129254696c07b7888408750b7ae2a1820378af9143fabfb2e0fa570e1a02f46a608da851b18c
-+  languageName: node
-+  linkType: hard
-+
- "@babel/helper-validator-option@npm:^8.1.5":
-   version: 8.1.5
-   resolution: "@babel/helper-validator-option@npm:8.1.5"
-@@ -292,13 +316,13 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
--"@babel/helpers@npm:^8.1.7":
--  version: 8.1.7
--  resolution: "@babel/helpers@npm:8.1.7"
-+"@babel/helpers@npm:^8.1.8":
-+  version: 8.1.8
-+  resolution: "@babel/helpers@npm:8.1.8"
-   dependencies:
-     "@babel/template": "npm:^8.1.5"
--    "@babel/types": "npm:^8.1.6"
--  checksum: 10c0/64c99107c1cbd9861da99ba7a5825c627a57f22ea16ae25b1f37642362b5e3d052744b3cdc757f5d2b5dc9c1462b962a022065b8ced1a7f1a5fd9f449946dd0c
-+    "@babel/types": "npm:^8.1.8"
-+  checksum: 10c0/efc38a630cb4e5bf8de9113bedb8dab3de2205a4577657f74c98462032bf0e1d25dc02cea5777bc1da8e749d79f833fc4f45b6fbfcfcd5c2bedf75c972b23e5a
-   languageName: node
-   linkType: hard
- 
-@@ -313,14 +337,14 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
--"@babel/parser@npm:^8.1.7":
--  version: 8.1.7
--  resolution: "@babel/parser@npm:8.1.7"
-+"@babel/parser@npm:^8.1.8":
-+  version: 8.1.8
-+  resolution: "@babel/parser@npm:8.1.8"
-   dependencies:
--    "@babel/types": "npm:^8.1.6"
-+    "@babel/t
-```
-
----
-
-### Incident Patch 2: `d1834a91` (2026-12-19)
-**Commit Message**: build(deps-ui-dev): bump eslint-plugin-import-x (#14842)
-
-Bumps the eslint group in /server/src/main/webapp/WEB-INF/rails with 1 update: [eslint-plugin-import-x](https://github.com/un-ts/eslint-plugin-import-x).
-
-
-Updates `eslint-plugin-import-x` from 4.20.2 to 4.20.3
-- [Release notes](https://github.com/un-ts/eslint-plugin-import-x/releases)
-- [Changelog](https://github.com/un-ts/eslint-plugin-import-x/blob/master/CHANGELOG.md)
-- [Commits](https://github.com/un-ts/eslint-plugin-import-x/compare/v4.20.2...v4.20.3)
-
----
-updated-dependencies:
-- dependency-name: eslint-plugin-import-x
-  dependency-version: 4.20.3
-  dependency-type: direct:development
-  update-type: version-update:semver-patch
-  dependency-group: eslint
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `server/src/main/webapp/WEB-INF/rails/package.json` (modified, +1/-1)
-```diff
-@@ -79,7 +79,7 @@
-     "cross-env": "^10.1.0",
-     "css-loader": "^7.1.5",
-     "eslint": "^10.17.0",
--    "eslint-plugin-import-x": "^4.20.2",
-+    "eslint-plugin-import-x": "^4.20.3",
-     "eslint-webpack-plugin": "^6.0.0",
-     "file-loader": "^6.2.0",
-     "fork-ts-checker-webpack-plugin": "^9.2.4",
+@@ -36,7 +36,7 @@
+     "chartjs-plugin-zoom": "^2.2.0",
+     "classnames": "^2.5.1",
+     "core-js": "^3.51.0",
+-    "filesize": "^11.0.36",
++    "filesize": "^11.0.37",
+     "foundation-sites": "^6.9.0",
+     "hack-font": "^3.3.0",
+     "jquery": "^3.8.0",
 ```
 
 **File**: `server/src/main/webapp/WEB-INF/rails/yarn.lock` (modified, +5/-5)
 ```diff
-@@ -4024,9 +4024,9 @@ __metadata:
+@@ -4450,10 +4450,10 @@ __metadata:
    languageName: node
    linkType: hard
  
--"eslint-plugin-import-x@npm:^4.20.2":
--  version: 4.20.2
--  resolution: "eslint-plugin-import-x@npm:4.20.2"
-+"eslint-plugin-import-x@npm:^4.20.3":
-+  version: 4.20.3
-+  resolution: "eslint-plugin-import-x@npm:4.20.3"
-   dependencies:
-     cjs-module-lexer: "npm:^2.2.1"
-     comment-parser: "npm:^1.4.1"
-@@ -4050,7 +4050,7 @@ __metadata:
-       optional: true
-     eslint-import-resolver-node:
-       optional: true
--  checksum: 10c0/da3f1ca652b0a4baed8d3c44e0cceca59eb9e6de07f34e46dec78d224197b0da48d1f777278e64e7227168afc980e59759259acf90bc84b0e97a1a67b90db552
-+  checksum: 10c0/14bf69cc1c79512bbe84a9d3d2e02a4c59c561c3559fceb339dfe04f739acbd21314158ca5f612dafc561b19235c32e2d4d4f0db2ca6ea3eee2abc3c4498c550
+-"filesize@npm:^11.0.36":
+-  version: 11.0.36
+-  resolution: "filesize@npm:11.0.36"
+-  checksum: 10c0/f259bf70e1ce8a0fc8786117e65689644ea38dfde0360246464857a9705e985c90eb011712efd65c8fa1558b49928fa9b752b8e196ddeaa13fc97753a58b9b1f
++"filesize@npm:^11.0.37":
++  version: 11.0.37
++  resolution: "filesize@npm:11.0.37"
++  checksum: 10c0/6149794959eff2e3d18abc557a86e45616f76fa37441e03aee4a121a50b77f855327d8f8ca78a3ddcf33b7425faa2a36ca8894f378e5f0da3e30dda0298ba0c9
    languageName: node
    linkType: hard
  
-@@ -4787,7 +4787,7 @@ __metadata:
-     cross-env: "npm:^10.1.0"
-     css-loader: "npm:^7.1.5"
-     eslint: "npm:^10.17.0"
--    eslint-plugin-import-x: "npm:^4.20.2"
-+    eslint-plugin-import-x: "npm:^4.20.3"
+@@ -4814,7 +4814,7 @@ __metadata:
+     eslint-plugin-import-x: "npm:^4.20.3"
      eslint-webpack-plugin: "npm:^6.0.0"
      file-loader: "npm:^6.2.0"
-     filesize: "npm:^11.0.36"
-```
-
----
-
-### Incident Patch 3: `37a1304c` (2026-12-18)
-**Commit Message**: fix: adapt to Jetty 12.1 API and packaging changes
-
-- ErrorHandler.writeErrorHtml no longer takes a showStacks parameter
-- org.eclipse.jetty:jetty-ee is replaced by org.eclipse.jetty.ee:jetty-ee-webapp
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `jetty/src/main/java/com/thoughtworks/go/server/JettyCustomErrorPageHandler.java` (modified, +1/-1)
-```diff
-@@ -52,7 +52,7 @@ protected void writeErrorPage(HttpServletRequest request, Writer writer, int cod
-      */
-     public static class ServerLevel extends ErrorHandler {
-         @Override
--        protected void writeErrorHtml(Request request, Writer writer, Charset charset, int code, String message, Throwable cause, boolean showStacks) throws IOException {
-+        protected void writeErrorHtml(Request request, Writer writer, Charset charset, int code, String message, Throwable cause) throws IOException {
-             writer.write(render(code));
-         }
-     }
-```
-
-**File**: `server-launcher/build.gradle` (modified, +1/-1)
-```diff
-@@ -182,7 +182,7 @@ tasks.register('verifyFatJar', VerifyJarTask) {
-     "lib"         : [
-       "go-plugin-activator.jar",
-       "jcl-over-slf4j-${rootProject.versions.slf4jBom}.jar",
--      "jetty-ee-${rootProject.versions.jetty}.jar",
-+      "jetty-ee-webapp-${rootProject.versions.jetty}.jar",
-       "jetty-ee8-nested-${rootProject.versions.jetty}.jar",
-       "jetty-ee8-security-${rootProject.versions.jetty}.jar",
-       "jetty-ee8-servlet-${rootProject.versions.jetty}.jar",
+-    filesize: "npm:^11.0.36"
++    filesize: "npm:^11.0.37"
+     fork-ts-checker-webpack-plugin: "npm:^9.2.4"
+     foundation-sites: "npm:^6.9.0"
+     fs-extra: "npm:^11.4.1"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #14842** (2026-12-19): build(deps-ui-dev): bump eslint-plugin-import-x from 4.20.2 to 4.20.3 in /server/src/main/webapp/WEB-INF/rails in the eslint group (@dependabot[bot])
-- **PR #14841** (2026-12-19): build(deps-ui-dev): bump @babel/core from 8.1.7 to 8.1.8 in /server/src/main/webapp/WEB-INF/rails in the babel group (@dependabot[bot])
-- **PR #14840** (2026-12-18): build(deps): bump JGit to 7.8.1, replacing JGit HTTP server usage (@chadlwilson)
-- **PR #14839** (2026-12-18): build(deps): bump org.eclipse.jetty:jetty-server from 12.0.42 to 12.1.16 (@dependabot[bot])
-- **PR #14837** (2026-12-18): chore: tweak default security response headers (@chadlwilson)
-- **PR #14836** (2026-12-18): fix(api): send Content-Type for /api/version (@chadlwilson)
+- **PR #14856** (2026-12-20): build(deps-ui): bump filesize from 11.0.36 to 11.0.37 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
+- **PR #14855** (2026-12-20): chore(svn): improve expansion of subversion externals (@chadlwilson)
+- **PR #14854** (2026-12-20): chore(api): improve consistency of elastic profile create and update validation (@chadlwilson)
+- **PR #14853** (2026-12-20): chore: bind agent artifact and console uploads to their allocated job (@chadlwilson)
+- **PR #14852** (2026-12-20): fix(config-repos): reject renaming config repos via update API (@chadlwilson)
+- **PR #14851** (2026-12-20): refactor: permissions checking for consistency (@chadlwilson)
 
 ---
 
@@ -1193,28 +1210,28 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps-ui-dev): bump @babel/core
+## X. avoid Rails CSRF token race and render GoCD error pages for unhandled errors
 
 **RULE**:
-When implementing operations in `server/src/main/webapp/WEB-INF/rails/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gocd/gocd. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `server/src/main/webapp/WEB-INF/rails/app/views/shared/_head.html.erb`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gocd/gocd. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b8340b31`: build(deps-ui-dev): bump @babel/core. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5f6e775b`: avoid Rails CSRF token race and render GoCD error pages for unhandled errors. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/src/main/webapp/WEB-INF/rails/package.json`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/src/main/webapp/WEB-INF/rails/app/views/shared/_head.html.erb`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-    "@babel/core": "^8.1.8",
+<%= csrf_meta_tags %>
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-    "@babel/core": "^8.1.7",
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b8340b31` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5f6e775b` are properly handled with clean fallback behavior.
