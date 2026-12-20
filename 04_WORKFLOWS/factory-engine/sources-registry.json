@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-20T18:37:41.002Z",
-    "lastVerified": "2026-12-20T18:37:41.002Z",
+    "lastChecked": "2026-12-20T18:51:02.196Z",
+    "lastVerified": "2026-12-20T18:51:02.196Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -338,8 +338,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-20T18:00:09.186Z",
-    "lastVerified": "2026-12-20T18:00:09.186Z",
+    "lastChecked": "2026-12-20T18:51:02.182Z",
+    "lastVerified": "2026-12-20T18:51:02.182Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -611,8 +611,8 @@
     "officialUrl": "https://github.com/VectifyAI/PageIndex",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-19T11:46:36.970Z",
-    "lastVerified": "2026-12-19T11:46:36.970Z",
+    "lastChecked": "2026-12-20T18:50:59.664Z",
+    "lastVerified": "2026-12-20T18:50:59.664Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-vectifyai-pageindex",
@@ -793,8 +793,8 @@
     "officialUrl": "https://github.com/DefGuard/defguard",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-20T11:12:34.901Z",
-    "lastVerified": "2026-12-20T11:12:34.901Z",
+    "lastChecked": "2026-12-20T18:50:57.192Z",
+    "lastVerified": "2026-12-20T18:50:57.192Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-defguard-defguard",
@@ -5297,12 +5297,12 @@
     "lastVerified": "2026-12-20T16:17:17.239Z"
   },
   "encoredev-encore": {
-    "name": "encoredev/encore",
+    "name": "encore",
     "officialUrl": "https://github.com/encoredev/encore",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-19T15:13:59.366Z",
-    "lastVerified": "2026-12-19T15:13:59.366Z",
+    "lastChecked": "2026-12-20T18:50:54.706Z",
+    "lastVerified": "2026-12-20T18:50:54.706Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-encoredev-encore",
@@ -5311,7 +5311,8 @@
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "4ce3ff11"
   },
   "skytable-skytable": {
     "name": "skytable",
@@ -6046,9 +6047,9 @@
   "xinthink-react-native-material-kit": {
     "name": "react-native-material-kit",
     "officialUrl": "https://github.com/xinthink/react-native-material-kit",
-    "lastChecked": "2026-12-17T07:20:32.896Z",
+    "lastChecked": "2026-12-20T18:50:52.191Z",
     "revisionIdentifier": "3a1c7a7e",
-    "lastVerified": "2026-12-17T07:20:32.896Z"
+    "lastVerified": "2026-12-20T18:50:52.191Z"
   },
   "octodns-octodns": {
     "name": "octodns",
@@ -7186,8 +7187,8 @@
     "officialUrl": "https://github.com/crate-ci/typos",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-19T01:37:31.653Z",
-    "lastVerified": "2026-12-19T01:37:31.653Z",
+    "lastChecked": "2026-12-20T18:50:47.238Z",
+    "lastVerified": "2026-12-20T18:50:47.238Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-crate-ci-typos",
@@ -10059,9 +10060,9 @@
   "melbahja-seo": {
     "name": "seo",
     "officialUrl": "https://github.com/melbahja/seo",
-    "lastChecked": "2026-12-15T01:34:44.663Z",
+    "lastChecked": "2026-12-20T18:50:49.671Z",
     "revisionIdentifier": "dbcb380b",
-    "lastVerified": "2026-12-15T01:34:44.663Z"
+    "lastVerified": "2026-12-20T18:50:49.671Z"
   },
   "dimillian-redditos": {
     "name": "RedditOS",
