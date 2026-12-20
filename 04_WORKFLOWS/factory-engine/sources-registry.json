@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-20T14:59:52.243Z",
-    "lastVerified": "2026-12-20T14:59:52.243Z",
+    "lastChecked": "2026-12-20T15:16:52.987Z",
+    "lastVerified": "2026-12-20T15:16:52.987Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -145,8 +145,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-20T14:03:45.370Z",
-    "lastVerified": "2026-12-20T14:03:45.370Z",
+    "lastChecked": "2026-12-20T15:16:52.975Z",
+    "lastVerified": "2026-12-20T15:16:52.975Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1894,8 +1894,8 @@
     "officialUrl": "https://github.com/sigstore/cosign",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-20T06:49:06.774Z",
-    "lastVerified": "2026-12-20T06:49:06.774Z",
+    "lastChecked": "2026-12-20T15:16:47.992Z",
+    "lastVerified": "2026-12-20T15:16:47.992Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-sigstore-cosign",
@@ -4417,9 +4417,9 @@
   "kubeshop-botkube": {
     "name": "botkube",
     "officialUrl": "https://github.com/kubeshop/botkube",
-    "lastChecked": "2026-12-19T10:48:00.251Z",
+    "lastChecked": "2026-12-20T15:16:45.444Z",
     "revisionIdentifier": "ee94e191",
-    "lastVerified": "2026-12-19T10:48:00.251Z"
+    "lastVerified": "2026-12-20T15:16:45.444Z"
   },
   "materializeinc-materialize": {
     "name": "MaterializeInc/materialize",
@@ -5124,9 +5124,9 @@
   "react-native-modal-react-native-modal": {
     "name": "react-native-modal",
     "officialUrl": "https://github.com/react-native-modal/react-native-modal",
-    "lastChecked": "2026-12-17T04:18:44.842Z",
+    "lastChecked": "2026-12-20T15:16:42.915Z",
     "revisionIdentifier": "3e413c4c",
-    "lastVerified": "2026-12-17T04:18:44.842Z"
+    "lastVerified": "2026-12-20T15:16:42.915Z"
   },
   "saltstack-salt": {
     "name": "salt",
@@ -6384,9 +6384,9 @@
   "graphprotocol-graph-node": {
     "name": "graph-node",
     "officialUrl": "https://github.com/graphprotocol/graph-node",
-    "lastChecked": "2026-12-18T22:17:09.388Z",
+    "lastChecked": "2026-12-20T15:16:37.992Z",
     "revisionIdentifier": "b87b4c0c",
-    "lastVerified": "2026-12-18T22:17:09.388Z"
+    "lastVerified": "2026-12-20T15:16:37.992Z"
   },
   "hf-google-gemma-4-26b-a4b-it": {
     "name": "google/gemma-4-26B-A4B-it",
@@ -7765,12 +7765,12 @@
     "lastVerified": "2026-12-17T15:42:05.341Z"
   },
   "apache-pinot": {
-    "name": "apache/pinot",
+    "name": "pinot",
     "officialUrl": "https://github.com/apache/pinot",
     "sourceType": "github",
     "technology": "Java",
-    "lastChecked": "2026-12-19T07:12:48.397Z",
-    "lastVerified": "2026-12-19T07:12:48.397Z",
+    "lastChecked": "2026-12-20T15:16:50.519Z",
+    "lastVerified": "2026-12-20T15:16:50.519Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-apache-pinot",
@@ -7779,7 +7779,8 @@
     "recentFixesCount": 6,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "cfc3152c"
   },
   "killercup-cargo-edit": {
     "name": "cargo-edit",
@@ -9807,9 +9808,9 @@
   "seobserver-crawlobserver": {
     "name": "crawlobserver",
     "officialUrl": "https://github.com/SEObserver/crawlobserver",
-    "lastChecked": "2026-12-14T22:41:36.462Z",
+    "lastChecked": "2026-12-20T15:16:40.421Z",
     "revisionIdentifier": "64b6a78344",
-    "lastVerified": "2026-12-14T22:41:36.462Z"
+    "lastVerified": "2026-12-20T15:16:40.421Z"
   },
   "bernaferrari-figmatocode": {
     "name": "bernaferrari/FigmaToCode",
