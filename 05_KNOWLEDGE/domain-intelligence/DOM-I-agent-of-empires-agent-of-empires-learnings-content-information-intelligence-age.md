@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-17T12:29:52.826Z",
+  "timestamp": "2026-12-20T21:43:18.534Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-agent-of-empires-agent-of-empires-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [agent-of-empires-agent-of-empires-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-17T12:29:52.826Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-20T21:43:18.534Z`  
 > **Learning ID**: `LEARN-EVO-agent-of-empires-agent-of-empires-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 65%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), E (Creative Intelligence)
+- **Confidence Rating**: 59%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from agent-of-empires-agent-of-empires-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md`  
 > **Source**: github ([https://github.com/agent-of-empires/agent-of-empires](https://github.com/agent-of-empires/agent-of-empires))  
-> **Source Version**: `9ff0e434`  
+> **Source Version**: `75582d9e`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T12:29:33.926Z  
+> **Timestamp**: 2026-12-20T21:43:07.777Z  
 > **Learning ID**: `learn-github-agent-of-empires-agent-of-empires`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/agent-of-empires/agent-of-empires](https://github.com/agent-of-empires/agent-of-empires))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T12:29:33.921Z  
+> **Harvest Timestamp**: 2026-12-20T21:43:07.541Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Manage multiple Claude Code, OpenCode agents from either TUI or Web for easy access on mobile. Also supports Mistral Vibe, Codex CLI, Gemini CLI, Pi.dev, Copilot CLI, Factory Droid Coding.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 5504 stars
+- **Stars / Engagement**: 5508 stars
 
 ---
 
@@ -465,6 +465,7 @@ export function elideOldToolOutput<T extends StoredMessage>(
       };
     }
     if (message.role === "assistant" && elideCallAssistants.has(index)) {
+      if (!Array.isArray(message.content)) return message;
       const parts = message.content as AssistantHistoryPart[];
       if (!parts.some((part) => part.type === "tool-call")) return message;
       return {
@@ -557,7 +558,7 @@ import {
   type StoppedBy,
 } from "ai";
 import { z } from "zod";
-import { appendTurn, createTranscript, loadTranscript } from "./transcript.ts";
+import { appendHistory, createTranscript, loadTranscript } from "./transcript.ts";
 import { toolCallMeta } from "./aoeMeta.ts";
 import { classifyKind } from "./toolKind.ts";
 import { acpFailure } from "./acpError.ts";
@@ -617,9 +618,30 @@ async function handlePrompt(
     .map((c) => c.text)
     .join("\n");
 
-  session.messages.push({ role: "user", content: userText });
+  const userMessage: StoredMessage = { role: "user", content: userText };
+  session.messages.push(userMessage as unknown as ModelMessage);
 
   const tools = buildTools(params.sessionId, client, session, abortSignal);
+  const committed: StoredMessage[] = [];
+  let turnPersisted = false;
+  const persistTurn = async () => {
+    if (turnPersisted) return;
+    turnPersisted = true;
+    const artifactDir = process.env.AOE_ARTIFACT_DIR;
+    if (!artifactDir) return;
+    try {
+      const records = committed.length
+        ? [userMessage, ...committed]
+        : [{ ...userMessage, complete: true }];
+      await appendHistory(
+        artifactDir,
+        params.sessionId,
+        records as unknown as ModelMessage[],
+      );
+    } catch (err) {
+      process.stderr.write(`[aoe-agent] transcript persist failed: ${err}\n`);
+    }
+  };
 
   try {
     const model = pickModel(session.modelId);
@@ -641,7 +663,6 @@ async function handlePrompt(
     const update = (update: Record<string, unknown>) =>
       client.notify("session/update", { sessionId: params.sessionId, update });
 
-    let assistantBuffer = "";
     let finishReason: FinishReason | undefined;
     let stoppedBy: StoppedBy | undefined;
     const turnEvents: TurnEvent[] = [];
@@ -660,6 +681,7 @@ async function handlePrompt(
       // calls are dropped.
       for (const message of turnMessages(turnEvents)) {
         session.messages.push(message as unknown as ModelMessage);
+        committed.push(message as unknown as StoredMessage);
       }
       session.messages = elideOldToolOutput(
         session.messages as unknown as StoredMessage[],
@@ -680,7 +702,6 @@ async function handlePrompt(
               (part as { textDelta?: string }).textDelta ??
               "";
             if (!delta) break;
-            assistantBuffer += delta;
             turnEvents.push({ kind: "text", step, text: delta });
             await update({
               sessionUpdate: "agent_message_chunk",
@@ -751,30 +772,15 @@ async function handlePrompt(
         }
       }
     } finally {
-      // A later stream error must not drop the tool calls that already ran.
+      // A later stream error must not drop the tool calls that already ran,
+      // and a failed or cancelled turn must reach the transcript before the
+      // next load, or a resume loses that turn's context.
       commitHistory();
+      await persistTurn();
     }
 
     if (abortSignal.aborted) {
       return { stopReason: "cancelled" };
-    }
-
-    // Persist only completed text exchanges, so the on-disk transcript stays
-    // strictly alternating and never carries a dangling user turn across a
-    // restart. Cancelled/errored and tool-only turns are skipped. Non-fatal:
-    // a failed write must not fail the turn.
-    const artifactDir = process.env.AOE_ARTIFACT_DIR;
-    if (artifactDir && assistantBuffer) {
-      try {
-        await appendTurn(
-          artifactDir,
-          params.sessionId,
-          userText,
-          assistantBuffer,
-        );
-      } catch (err) {
-        process.stderr.write(`[aoe-agent] transcript persist failed: ${err}\n`);
-      }
     }
 
     session.pendingPrompt = null;
@@ -791,6 +797,7 @@ async function handlePrompt(
     }
     return { stopReason: "end_turn" };
   } catch (err) {
+    await persistTurn();
     session.pendingPrompt = null;
     if (abortSignal.aborted) {
       return { stopReason: "cancelled" };
@@ -811,18 +818,7 @@ async function handlePrompt(
 
 /**
  * Issue one ACP request, naming the method and the daemon's reason on
- * failure. Throwing keeps the tool result an error the model can read.
- */
-async function call<T>(method: string, run: () => Promise<T>): Promise<T> {
-  try {
-    return await run();
-  } catch (err) {
-    throw acpFailure(method, err);
-  }
-}
-
-/**
- * Tool palette: Read, Write, Edit, Bash,
+ * failure. Throwing keeps the tool result an 
 ```
 
 ### Core Architecture Module: `acp-worker/aoe-agent/src/model.ts`
@@ -1368,13 +1364,13 @@ export function budgetExhausted(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7085** (2026-12-16): **Lib test binary can fail to link with GNU ld on aarch64 Linux**
-  *Symptoms*: Drafted with Claude Opus 5.5 via a conversation with klubrake.  ## Problem  On aarch64 Linux, the debug lib test binary (`cargo nextest run --lib`) can fail to link with the system GNU ld:  ``` relocation truncated to fit: R_AARCH64_CALL26 against `.text._RINv...hash_one...String...'   (from .text.unlikely.<hashbrown RawTable::reserve_rehash ...>, hashbrown-0.17.1/src/map.rs:241) ```  It is not a size threshold that a branch crosses. The binary's `.text` is already far past the 128 MiB range of an aarch64 `bl`, and GNU ld bridges that with range-extension stubs. The failure happens when a layout leaves a call where ld places no stub. Here that was two calls from `.text.unlikely.*` cold paths, which ld's default script puts at the start of `.text`. Whether a given commit hits it depends on layout, so any change can start or stop failing without touching the code involved.  CI is not affected. The cargo test jobs in `ci.yml` run on linux-x64, where Rust 1.90 made rust-lld the default linker, and the only aarch64 Linux job (`build-binaries.yml`) is a release build. Contributors and agents building tests on aarch64 Linux (Graviton, Ampere, ARM dev VMs, Asahi) are affected.  ## Evidence (aarch64 Ubuntu VM, GNU ld 2.46, Rust 1.100.1, `-j1`, debug test profile)  | Commit | Linker | Result | `.text` | | --- | --- | --- | --- | | main 1bb4ed3c1 | GNU ld | links | 196.61 MiB | | a feature branch (#6422 at 085574eb8) | GNU ld | fails, 2 x R_AARCH64_CALL26 | not kept | | the same branch 
-
-- **Issue #7069** (2026-12-16): **Resume deferred ACP prompts after a Clear refusal during reconnect**
-  *Symptoms*: ### What happened?  A dashboard tab can strand a saved ACP prompt that it skipped while another tab's Clear was in flight. If Clear is definitively refused while the first tab's ACP connection is closed, the storage listener misses the pause release. On reconnect the hook reuses its completed migration, so the draft remains visible and unsent. The same retry can be lost when another Clear pauses it again before the replay starts.  Reconcile skipped prompt IDs when ACP reconnects. Keep an ID eligible for retry if it is deferred again, and honor terminal Clear markers before posting. Cover a refusal during reconnect and a second overlapping pause with deterministic browser cases.  This follows the [review of #6813](https://github.com/agent-of-empires/agent-of-empires/pull/6813#discussion_r4935327877). #6722 concerns the Daemon's scope and deduplication contract. This issue concerns browser replay.  ### aoe version and OS  `main` at `332627ae5022`. Source-derived Web dashboard scenario.  ### AI usage  AI assisted with static verification, duplicate search and drafting. 
+- **Issue #7516** (2026-12-20): **Voice mode sends words the user had not finished after a suspend**
+  *Symptoms*: ### What happened?  In `VoiceMode.tsx`, `heard` keeps provisional words after a suspend. If recognition then ends without a new result, `onend` promotes them to final and auto-send, on by default, submits them. Expected: only words the engine finalized are sent.  Also: a queued command removed before its POST returns is lost, so the panel waits forever.  Add a test for each. Follow-up to #6874.  ### aoe version and OS  main, any. Found by source inspection.  _Note: this issue was drafted by Claude Opus 5.5 via back-and-forth with @njbrake. The reasoning and decisions are his; the prose is Claude's._
   **Post-Mortem & Fix Analysis**:
-  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated issue plan by CodeRabbit --> <details> <summary>🔗 Related PRs</summary> <dl> <dd> <br>  agent-of-empires/agent-of-empires#6813 - fix(acp): scope queue clears to selected prompt ids [closed] </dd> </dl> </details>  --- <details> <summary>📝 Issue Planner</summary> <dl> <dd> <br>  <sub>Check the box below or use the `@coderabbitai plan` command to generate an implementation plan and prompts that you can use with your favorite coding assistant.</sub>  - [ ] <!-- {"checkboxId":"8d4f2b9c-3e1a-4f7c-a9b2-d5e8f1c4a7b9"} --> Create Plan </dd> </dl> </details>   --- <details> <summary> 🧪 Issue enrichment is currently in open beta.</summary> <dl> <dd> <br>   You can configure auto-planning by selecting labels in the issue_enrichment configuration.  To disable automatic issue enrichment, add the following to your `.coderabbit.yaml`: ```yaml issue_enrichment:   auto_enrich:     enabled: false ``` </dd> </dl> </details>  💬 Have f
+  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated issue plan by CodeRabbit --> <details> <summary>🔗 Related PRs</summary> <dl> <dd> <br>  agent-of-empires/agent-of-empires#6874 - feat(web): add a hands-free voice mode to structured sessions [merged] </dd> </dl> </details>  --- <details> <summary>📝 Issue Planner</summary> <dl> <dd> <br>  <sub>Check the box below or use the `@coderabbitai plan` command to generate an implementation plan and prompts that you can use with your favorite coding assistant.</sub>  - [ ] <!-- {"checkboxId":"8d4f2b9c-3e1a-4f7c-a9b2-d5e8f1c4a7b9"} --> Create Plan </dd> </dl> </details>   --- <details> <summary> 🧪 Issue enrichment is currently in open beta.</summary> <dl> <dd> <br>   You can configure auto-planning by selecting labels in the issue_enrichment configuration.  To disable automatic issue enrichment, add the following to your `.coderabbit.yaml`: ```yaml issue_enrichment:   auto_enrich:     enabled: false ``` </dd> </dl> </details> 
+
+- **Issue #7503** (2026-12-20): **aoe worktree cleanup --force removes the checkouts of live multi-repo sessions**
+  *Symptoms*: ### What happened?  In a repository that a multi-repo session uses, `aoe worktree cleanup` lists that session's checkout under "Orphaned Worktrees (worktree exists but no session)". With `--force`, answering `y` removes it, uncommitted changes included. The session stays and has lost that repository. Commits and the branch remain.  Cause: a multi-repo session's `project_path` is the workspace directory, and its checkouts are one level below. `find_orphaned_worktrees` (`src/session/orphans.rs`) collects only `project_path`, and the recheck in `remove_confirmed_worktrees` (`src/cli/worktree.rs`) asks whether `project_path` is inside the checkout, not the reverse. Neither reads `workspace_info`.  Expected: every checkout in `workspace_info.repos` counts as used, in both places.  ### aoe version and OS  main, any OS. Found by source inspection, not reproduced.  ### AI usage  _Note: this issue was drafted by Claude Opus 5.5 via back-and-forth with @njbrake. The reasoning and decisions are his; the prose is Claude's._
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1391,238 +1387,356 @@ export function budgetExhausted(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3aa02c0d` (2026-12-17)
-**Commit Message**: fix(tui): open live send after a request error (#6535)
+### Incident Patch 1: `f682c35c` (2026-12-20)
+**Commit Message**: fix(session): recover restored tmux name collisions (#7459)
 
-* fix(tui): open live send after a request error
+* fix(session): recover restored tmux name collisions
 
-Allow a matching live pane after an error without weakening the pane identity or lifecycle checks.
+Refs #7458
 
-* fix(tui): confirm agent identity before resuming live input
+* fix(session): refuse busy or vanished restored shells
 
-Require foreground process evidence and the selected generation when preparing input after an error.
-Cover stale hooks and replaced generations, and exercise the real Live Send path in tmux.
+* fix(session): recover lost move-aside receipts
 
-* fix(tui): accept a daemon restart after an error
+Keep the planned tmux name visible and accept replay only for the
+same observed shell. Preserve existing overlays and shell-backed rows.
 
-Fence reuse of an existing agent without rejecting a restart performed by the same preparation request. Cover a new generation in Starting and Idle while keeping Error and stale existing receipts refused.
+* test: quote restored shell child cleanup on macOS
 
-* fix(tui): recheck the agent before resuming input
+* fix(recovery): verify restored-shell admission and fixtures
 
-After applying the daemon receipt, check the foreground process of the recovered tmux target before continuing with input. Keep the existing refusal and draft handling if only a shell is left.
+- Bind ready panes to their observed tmux server and refuse ambiguous row IDs.
+- Use a deterministic shell fixture and assert refusal against the exact session.
 
-* fix(tui): fence recovery generation at input handoff
+* fix(recovery): harden restored-shell receipts
 
-* fix(tui): deliver recovered input to the confirmed pane
+Reject ambiguous ownership and publish the refreshed pane projection before acknowledging a move.
 
-Carry the physical pane ID from Ensure through handoff and input delivery. Keep recovered sends under the selected life
+* fix(recovery): guard the restored-shell destination
 
-**File**: `aoe-daemon-client/src/wire.rs` (modified, +21/-0)
+* fix(recovery): account for live threads during shell admission
+
+* fix(recovery): expose required APIs across the core crate
+
+* fix(recovery): refuse shells with session jobs or command-error hooks
+
+* fix(session): resume automatically after preserving an idle restored shell
+
+* fix(tmux): inspect restored panes without firing display hooks
+
+* 
+
+**File**: `aoe-daemon-client/src/error.rs` (modified, +5/-0)
 ```diff
-@@ -1097,6 +1097,18 @@ pub enum TerminalTargetStatus {
-     Restarted,
- }
- 
-+/// Host-local foreground process observed in the agent pane.
-+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-+pub struct AgentPaneIdentity {
-+    pub pane_id: String,
-+    pub pane_pid: u32,
-+    pub foreground_pid: u32,
-+    pub foreground_birth: crate::ProcessBirthIdentity,
-+    #[serde(default, skip_serializing_if = "Option::is_none")]
-+    pub foreground_image: Option<String>,
-+    pub foreground_command: String,
-+}
-+
- #[derive(Debug, Serialize, Deserialize)]
- pub struct TerminalTarget {
-     pub tmux_session: String,
-@@ -1107,6 +1119,15 @@ pub struct TerminalTarget {
-     /// Source profile observed under the same lock.
-     #[serde(default)]
-     pub profile: String,
-+    /// The agent pane's foreground command did not indicate a leftover shell.
-+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
-+    pub agent_process_confirmed: bool,
-+    /// Exact tmux pane ID observed for an already-running, process-confirmed agent.
-+    #[serde(default, skip_serializing_if = "Option::is_none")]
-+    pub agent_pane_id: Option<String>,
-+    /// Foreground identity captured for an already-running, process-confirmed agent.
-+    #[serde(default, skip_serializing_if = "Option::is_none")]
-+    pub agent_pane_identity: Option<AgentPaneIdentity>,
- }
- 
- #[derive(Serialize, Deserialize)]
+@@ -48,6 +48,7 @@ pub enum ApiErrorCode {
+     /// A structured session's worker did not come up, or was lost.
+     WorkerNotReady,
+     LaunchIndeterminate,
++    RestoredShellCollision,
+     ManagedResumeRefused(ManagedResumeCause),
+     StartFailed,
+     SandboxLoginRequired,
+@@ -212,6 +213,7 @@ impl ApiErrorCode {
+             Self::ResumeFailed => "resume_failed",
+             Self::WorkerNotReady => "worker_not_ready",
+             Self::LaunchIndeterminate => "launch_indeterminate",
++            Self::RestoredShellCollision => "restored_shell_collision",
+             Self::ManagedResumeRefused(_) => "managed_resume_refused",
+             Self::SandboxLoginRequired => "sandbox_login_required",
+             Self::SandboxLoginUnsupported => "sandbox_login_unsupported",
+@@ -332,6 +334,7 @@ impl ApiErrorCode {
+             | Self::PinNamespaceBusy
+             | Self::ResumeFailed
+             | Self::LaunchIndeterminate
++            | Self::RestoredShellCollision
+             | Self::ManagedResumeRefused(_)
+             | Self::SandboxMigrationDeferred
+             | Self::PurgeFailed
+@@ -514,6 +517,7 @@ impl ApiErrorCode {
+             b"resume_failed" => Self::ResumeFailed,
+             b"worker_not_ready" => Self::WorkerNotReady,
+             b"launch_indeterminate" => Self::LaunchIndeterminate,
++            b"restored_shell_collision" => Self::RestoredShellCollision,
+             b"managed_resume_refused" => Self::ManagedResumeRefused(managed_resume_cause(headers)),
+             b"no_revive" => Self::NoRevive,
+             b"creation_trust_changed" => Self::CreationTrustChanged,
+@@ -949,6 +953,7 @@ mod tests {
+             WorkerNotReady,
+             ManagedResumeRefused(ManagedResumeCause::ExecutionContextUnattested),
+             LaunchIndeterminate,
++            RestoredShellCollision,
+             NoRevive,
+             CreationTrustChanged,
+             CreationCancelled,
 ```
 
-**File**: `docs/guides/live-mode.md` (modified, +5/-0)
+**File**: `aoe-daemon-client/src/lib.rs` (modified, +2/-0)
 ```diff
-@@ -20,6 +20,11 @@ and current canonical state is applied. Changing context or authority cancels
- the continuation. Other pending lifecycle changes still refuse preparation;
- failed or unknown writes are not retried.
+@@ -202,6 +202,8 @@ fn daemon_status_message(status: StatusCode, code: Option<ApiErrorCode>, body: &
+             "Agent hook paths have not been approved; run `aoe hooks approve` on the Daemon host before launching".into(),
+         Some(ApiErrorCode::LaunchIndeterminate) =>
+             "Launch or readiness could not be verified. Check canonical state before retrying.".into(),
++        Some(ApiErrorCode::RestoredShellCollision) =>
++            "AoE cannot safely move the existing tmux pane. Inspect it before choosing Restart, which can discard work.".into(),
+         Some(ApiErrorCode::SmartRenameSkipped) => {
+             "Auto-name is unavailable for this session; check its repository and tool configuration"
+                 .into()
+```
+
+**File**: `docs/api.md` (modified, +15/-0)
+```diff
+@@ -1466,6 +1466,7 @@ Before delivery, the HTTP endpoint removes bracketed-paste delimiters and remain
+ | `404` | `{"error": "not_found"}` | No session with that id |
+ | `409` | `{"error": "session_not_running"}` | Session exists but the tmux pane is gone |
+ | `409` | `{"error": "resume_failed", "message": "...", "resume_session_id": "..."}` | Auto-revive tried to resume a stored conversation, but the pane exited during the probe. The ID and failure marker are preserved in this call; the next default revival can start fresh. |
++| `409` | `{"error": "restored_shell_collision", "message": "..."}` | Automatic recovery could not safely free the managed tmux name. No input was sent. |
+ | `409` | `{"error": "session_transient", "status": "..."}` | Session is mid-lifecycle and cannot accept input yet |
+ | `409` | `{"error": "input_line_busy", "message": "..."}` | Claude Code's or Antigravity CLI's input box held text a person typed and had not sent for the whole 3 s wait, so nothing was typed. See below. |
+ | `409` | `{"error": "agent_blocked", "message": "..."}` | The agent's plugin integration declares a blocked marker and its screen matched one, so nothing was typed. Answer the dialog in the terminal, then send the prompt. |
+@@ -1510,6 +1511,20 @@ curl -sS -X POST \
+   "http://localhost:8080/api/sessions/abc123/send"
+ ```
  
-+If an agent reports a request error but is still running, Live Send can reopen
-+that same agent without restarting it. The status bar shows **Pinned**:
-+the preview and input stay on that one pane, even in a split window.
-+Agent clipboard writes are not forwarded until you leave pinned Live Send.
++### Restored shells on Start, Ensure Agent and Send
++
++With tmux 3.4 or later, the Daemon can rename a detached session whose only
++pane has a shell in the foreground, then continue normal conversation resume
++and readiness checks. The shell keeps its process, background jobs and scrollback.
++Send with `revive: false` does not request recovery.
++
++Sandboxed sessions are excluded. An idle host shell cannot prove that the
++agent inside a running container exited. Launching again could start a second
++agent in the same container.
++
++On `409` with `aoe-error-code: restored_shell_collision`, ask the user to
++inspect the pane before choosing Restart. Never restart automatically.
++
+ ## GET /api/sessions/{id}/output
+ 
+ Snapshot of the session's tmux pane. Use this after `send` to read
+```
+
+**File**: `docs/guides/live-mode.md` (modified, +9/-0)
+```diff
+@@ -37,6 +37,15 @@ that same agent without restarting it. The status bar shows **Pinned**:
+ the preview and input stay on that one pane, even in a split window.
+ Agent clipboard writes are not forwarded until you leave pinned Live Send.
+ 
++If tmux restores a shell in place of the agent, **Open**, **Start**, and
++**Send** can recover automatically on tmux 3.4 or later. When the shell owns
++the foreground of the only pane and no client is attached, AoE can rename
++the tmux session and resume the agent. Background helpers keep running.
++[Sandboxed sessions are excluded](../api.md#restored-shells-on-start-ensure-agent-and-send).
++Find the preserved shell with `tmux list-sessions` on the
++same socket under `restored-shell-<server-pid>-<shell-pid>`. If AoE refuses,
++inspect the pane before choosing **Restart**. Restart can discard work in it.
 +
  Mouse input is forwarded when the pane on screen is a full-screen app that asked for it, so clicks, drags, and the wheel reach tools like lazygit and yazi, and an agent that tracks the pointer receives hover motion. Hold `Shift` to bypass forwarding and use AoE's own selection and copy.
  
  Links in the preview are underlined, and a plain click opens one in your browser, ahead of that forwarding, whenever the preview is on screen. Both a marked-up hyperlink and a bare URL count. Only web links open unless you allow more with [`preview_link_prefixes`](configuration.md#session): with `vscode://file/` allowed, a marked-up hyperlink to `vscode://file/<absolute path>` (optionally `:line` or `:line:column`) opens that file in VS Code. Resting the pointer on one shows its target in the status bar, which is worth a glance: a link's visible text is chosen by whatever is running in the pane. AoE also passes the link to your terminal, so hovering highlights it and your terminal's own gesture still works (and emulators that claim shifted clicks, such as WezTerm and iTerm2, take those before AoE sees them).
 ```
 
-**File**: `src/process/linux.rs` (modified, +47/-0)
+**File**: `src/process/linux.rs` (modified, +34/-6)
 ```diff
-@@ -3266,6 +3266,37 @@ pub(super) fn boot_id() -> Option<String> {
+@@ -2575,8 +2575,7 @@ pub(super) fn runner_group_executing(group: u32) -> anyhow::Result<bool> {
+                 use std::os::unix::fs::MetadataExt as _;
+                 let owner = entry.metadata().ok().map(|metadata| metadata.uid());
+                 if foreign_process_permission_error(&error, owner, unsafe { libc::geteuid() }) {
+-                    // Unreadable stat (hidepid): getpgid needs no /proc access. State is
+-                    // unknown, so a member counts as executing.
++                    // With hidepid, conservatively count members whose state is unknown.
+                     if u32::try_from(unsafe { libc::getpgid(pid as i32) }).ok() == Some(group) {
+                         return Ok(true);
+                     }
+@@ -2585,16 +2584,28 @@ pub(super) fn runner_group_executing(group: u32) -> anyhow::Result<bool> {
+                 return Err(error).context("runner group census unavailable");
+             }
+         };
+-        let mut fields = stat_fields(&bytes[..size])?;
+-        let state = fields.next().context("missing process state")?;
+-        let process_group = parse_process_group(fields.nth(1).context("missing process group")?)?;
+-        if process_group == Some(group) && state != "Z" {
++        if stat_group_executing(&bytes[..size], group)? {
+             return Ok(true);
+         }
+     }
+     Ok(false)
+ }
+ 
++fn stat_group_executing(stat: &[u8], group: u32) -> anyhow::Result<bool> {
++    let mut fields = stat_fields(stat)?;
++    let state = fields.next().context("missing process state")?;
++    let pgid = fields.nth(1).context("missing process group")?;
++    if parse_process_group(pgid)? != Some(group) {
++        return Ok(false);
++    }
++    if state != "Z" {
++        return Ok(true);
++    }
++    // /proc lists thread-group leaders. The leader can exit before its threads.
++    let threads: u32 = fields.nth(14).context("missing thread count")?.parse()?;
++    Ok(threads > 1)
++}
++
+ pub(super) fn launched_process_matches(
+     pid: u32,
+     entry: &str,
+@@ -3136,6 +3147,12 @@ pub(super) fn boot_id() -> Option<String> {
          .filter(|s| !s.is_empty())
  }
  
-+pub(super) fn foreground_group_leader(pane_pid: u32) -> anyhow::Result<Option<u32>> {
-+    let stat = match fs::read(format!("/proc/{pane_pid}/stat")) {
-+        Ok(stat) => stat,
-+        Err(error) if process_disappeared(&error) => return Ok(None),
-+        Err(error) => return Err(error).context("reading pane process stat"),
-+    };
-+    stat_foreground_group(&stat)
++pub(super) fn shell_leads_foreground_session(pid: u32) -> anyhow::Result<bool> {
++    let stat = fs::read(format!("/proc/{pid}/stat"))?;
++    let sid = stat_fields(&stat)?.nth(3).context("missing session ID")?;
++    Ok(parse_process_group(sid)? == Some(pid) && stat_foreground_group(&stat)? == Some(pid))
 +}
 +
-+pub(super) fn foreground_image_identity(pid: u32) -> anyhow::Result<Option<String>> {
-+    let metadata = match fs::metadata(format!("/proc/{pid}/exe")) {
-+        Ok(metadata) => metadata,
-+        Err(error) if process_disappeared(&error) => return Ok(None),
-+        Err(error) => return Err(error).context("reading foreground executable identity"),
-+    };
-+    let (device, inode) = metadata_identity(&metadata);
-+    Ok(Some(format!("{device}:{inode}")))
-+}
-+
-+fn stat_foreground_group(stat: &[u8]) -> anyhow::Result<Option<u32>> {
-+    // stat_fields starts at state (field 3); tty_nr and tpgid are fields 7 and 8.
-+    let mut fields = stat_fields(stat)?;
-+    let tty = fields
-+        .nth(4)
-+        .context("missing controlling terminal")?
-+        .parse::<i32>()
-+        .context("invalid controlling terminal")?;
-+    let group = parse_process_group(fields.next().context("missing foreground process group")?)?;
-+    Ok(group.filter(|&pid| tty != 0 && pid > 0))
-+}
-+
- pub fn get_foreground_pid(shell_pid: u32) -> Option<u32> {
-     let stat_path = format!("/proc/{}/stat", shell_pid);
-     let stat_content = fs::read_to_string(&stat_path).ok()?;
-@@ -3456,6 +3487,22 @@ impl super::SleepInhibit for SystemdInhibitor {
- mod tests {
-     use super::*;
+ pub(super) fn foreground_group_leader(pane_pid: u32) -> anyhow::Result<Option<u32>> {
+     let stat = match fs::read(format!("/proc/{pane_pid}/stat")) {
+         Ok(stat) => stat,
+@@ -3396,6 +3413,17 @@ mod tests {
+         assert!(stat_executing(b"7 aoe").is_err());
+     }
  
 +    #[test]
-+    fn foreground_group_requires_a_terminal_and_positive_group() {
-+        assert_eq!(
-+            stat_foreground_group(b"20 (odd) \xff name) S 19 20 20 34819 42 0").unwrap(),
-+            Some(42)
-+        );
-+        for stat in [
-+            &b"20 (shell) S 19 20 20 0 42 0"[..],
-+            &b"20 (shell) S 19 20 20 34819 -1 0"[..],
-+            &b"20 (shell) S 19 20 20 34819 0 0"[..],
-+        ] {
-+            assert_eq!(stat_foreground_group(stat).unwrap(), None);
++    fn process_group_counts_threads_behind_a_zombie_leader() {
++        for (threads, executing) in [(1, false), (2, true)] {
++            let stat = format!("7 (leader) Z 1 7 6 0 -1 0 0 0 0 0 0 0 0 0 0 0 {threads}");
++            assert_eq!(stat_group_executing(stat.as_bytes(), 7).unwrap(), executing);
++            assert!(!stat_group_executing(stat.as_bytes(), 6).unwrap());
 +        }
-+        assert!(stat_foreground_group(b"20 (shell) S 19 20 20 34819").is_err());
++        assert!(stat_group_executing(b"7 (leader) Z 1 7 6", 7).is_err());
++        assert!(stat_group_executing(b"8 (job) T 7 8 7", 8).unwrap());
 +    }
 +
      #[test]
-     fn a_reaped_process_is_gone_not_unreadable() {
-         for (errno, gone) in [
+     fn process_group_field_tolerates_a_process_mid_exit() {
+         assert_eq!(parse_process_group("-1").unwrap(), None);
 ```
 
-**File**: `src/process/macos.rs` (modified, +9/-0)
+**File**: `src/process/macos.rs` (modified, +5/-0)
 ```diff
-@@ -2493,6 +2493,15 @@ pub(super) fn process_parent(pid: u32) -> anyhow::Result<Option<u32>> {
+@@ -2212,6 +2212,11 @@ pub(super) fn process_parent(pid: u32) -> anyhow::Result<Option<u32>> {
      Ok(process_membership(pid)?.map(|info| info.pbi_ppid))
  }
  
-+pub(super) fn foreground_group_leader(pane_pid: u32) -> anyhow::Result<Option<u32>> {
-+    let Some(info) = process_membership(pane_pid)? else {
-+        return Ok(None);
-+    };
-+    // e_tdev is NODEV (-1) without a controlling tty; e_tpgid stores a signed
-+    // process group ID in an unsigned field, including the no-group sentinel.
-+    Ok((info.e_tdev != u32::MAX && (info.e_tpgid as i32) > 0).then_some(info.e_tpgid))
++pub(super) fn shell_leads_foreground_session(pid: u32) -> anyhow::Result<bool> {
++    let shell = nix::unistd::Pid::from_raw(pid as i32);
++    Ok(foreground_group_leader(pid)? == Some(pid) && nix::unistd::getsid(Some(shell))? == shell)
 +}
 +
- fn process_membership(pid: u32) -> anyhow::Result<Option<libc::proc_bsdinfo>> {
-     let mut info = std::mem::MaybeUninit::<libc::proc_bsdinfo>::uninit();
-     let size = std::mem::size_of::<libc::proc_bsdinfo>() as i32;
+ pub(super) fn foreground_group_leader(pane_pid: u32) -> anyhow::Result<Option<u32>> {
+     let Some(info) = process_membership(pane_pid)? else {
+         return Ok(None);
 ```
 
-**File**: `src/process/mod.rs` (modified, +28/-0)
+**File**: `src/process/mod.rs` (modified, +14/-1)
 ```diff
-@@ -2611,6 +2611,34 @@ pub fn parent_and_argv0(pid: u32) -> Option<(u32, String)> {
+@@ -2860,7 +2860,7 @@ pub fn parent_and_argv0(pid: u32) -> Option<(u32, String)> {
+ 
+ /// Read the controlling terminal's foreground group ID, which is its leader's PID.
+ /// A group can outlive its leader; callers needing a live process must verify it.
+-pub(crate) fn foreground_group_leader(pane_pid: u32) -> anyhow::Result<Option<u32>> {
++pub fn foreground_group_leader(pane_pid: u32) -> anyhow::Result<Option<u32>> {
+     #[cfg(any(target_os = "linux", target_os = "macos"))]
+     {
+         platform::foreground_group_leader(pane_pid)
+@@ -2872,6 +2872,19 @@ pub(crate) fn foreground_group_leader(pane_pid: u32) -> anyhow::Result<Option<u3
      }
  }
  
-+/// Read the controlling terminal's foreground group ID, which is its leader's PID.
-+/// A group can outlive its leader; callers needing a live process must verify it.
-+pub(crate) fn foreground_group_leader(pane_pid: u32) -> anyhow::Result<Option<u32>> {
++/// Check that the shell leads both the session and the terminal's foreground group.
++pub fn shell_leads_foreground_session(pid: u32) -> anyhow::Result<bool> {
 +    #[cfg(any(target_os = "linux", target_os = "macos"))]
 +    {
-+        platform::foreground_group_leader(pane_pid)
++        platform::shell_leads_foreground_session(pid)
 +    }
 +    #[cfg(not(any(target_os = "linux", target_os = "macos")))]
 +    {
-+        let _ = pane_pid;
-+        Ok(None)
-+    }
-+}
-+
-+/// Read Linux's executable file identity, independent of the process's birth.
-+/// On macOS the birth identity already changes across exec.
-+pub(crate) fn foreground_image_identity(pid: u32) -> anyhow::Result<Option<String>> {
-+    #[cfg(target_os = "linux")]
-+    {
-+        linux::foreground_image_identity(pid)
-+    }
-+    #[cfg(not(target_os = "linux"))]
-+    {
 +        let _ = pid;
-+        Ok(None)
++        Ok(false)
 +    }
 +}
 +
- /// Get the foreground process group leader PID for a given shell PID
- /// This finds the actual process that has the terminal foreground
- pub fn get_foreground_pid(shell_pid: u32) -> Option<u32> {
+ /// Read Linux's executable file identity, independent of the process's birth.
+ /// On macOS the birth identity already changes across exec.
+ pub(crate) fn foreground_image_identity(pid: u32) -> anyhow::Result<Option<String>> {
 ```
 
-**File**: `src/server/api/sessions/ensure.rs` (modified, +131/-29)
+**File**: `src/server/api/sessions/ensure.rs` (modified, +95/-12)
 ```diff
-@@ -182,6 +182,9 @@ pub async fn ensure_tool(
-             },
-             lifecycle_generation,
-             profile,
-+            agent_process_confirmed: false,
-+            agent_pane_id: None,
-+            agent_pane_identity: None,
-         }),
+@@ -191,6 +191,56 @@ pub async fn ensure_tool(
      )
  }
-@@ -205,7 +208,7 @@ pub async fn ensure_session(
+ 
++#[derive(Debug, thiserror::Error)]
++#[error("AoE could not safely move the shell occupying the agent pane. Inspect it first. Use Restart only if you intend to replace it.")]
++pub(super) struct RestoredShellCollision;
++
++fn unique_shell_row_identity(state: &AppState, row: &Instance) -> anyhow::Result<bool> {
++    let short = crate::util::truncate_id(&row.id, 8);
++    let loaded = crate::server::reload::load_all_profiles(&state.file_watch)?;
++    let mut matches = loaded
++        .instances
++        .iter()
++        .filter(|peer| crate::util::truncate_id(&peer.id, 8) == short);
++    Ok(matches
++        .next()
++        .is_some_and(|peer| peer.id == row.id && peer.source_profile == row.source_profile)
++        && matches.next().is_none())
++}
++
++/// Called under the session title and lifecycle locks, before reserving a launch.
++pub(super) fn move_restored_shell_aside(
++    row: &Instance,
++    state: &AppState,
++    pane: &crate::daemon::LegacyToolObservation,
++) -> anyhow::Result<bool> {
++    if row.is_structured()
++        || row.is_sandboxed()
++        || row.terminal_handoff.is_some()
++        || row.unproven_native_birth_generation.is_some()
++        || !row.terminal_launch_resolves_command()
++        || row.expects_shell()
++        || !row.launches_agent_itself()
++    {
++        return Ok(false);
++    }
++    let name = crate::tmux::unique_agent_session_name(&row.id)?
++        .ok_or(crate::session::LaunchIndeterminateCause::OwnershipUnproven)?;
++    let Some(shell) =
++        crate::tmux::utils::RestoredShell::observe(&name).map_err(|_| RestoredShellCollision)?
++    else {
++        return Ok(false);
++    };
++    anyhow::ensure!(
++        shell.observation() == pane && unique_shell_row_identity(state, row)?,
++        RestoredShellCollision
++    );
++    shell
++        .move_aside(&name, &shell.destination())
++        .map_err(|_| RestoredShellCollision)?;
++    Ok(true)
++}
++
+ pub async fn ensure_session(
+     State(state): State<Arc<AppState>>,
+     Path(id): Path<String>,
+@@ -210,7 +260,7 @@ pub async fn ensure_session(
  }
  
  pub(crate) fn ready_agent_session(instance: &Instance) -> anyhow::Result<Option<String>> {
--    agent_session_in_pane(instance, true)
-+    agent_pane_in(instance, true, |name, _, _| name.to_owned())
+-    agent_pane_in(instance, true, |name, _, _| name.to_owned())
++    agent_pane_in(instance, None, true, |name, _, _| name.to_owned())
  }
  
  /// Like [`ready_agent_session`] but never trusts a hook status file: an agent
-@@ -214,29 +217,22 @@ pub(crate) fn ready_agent_session(instance: &Instance) -> anyhow::Result<Option<
+@@ -219,33 +269,57 @@ pub(crate) fn ready_agent_session(instance: &Instance) -> anyhow::Result<Option<
  pub(crate) fn ready_agent_session_for_automatic_input(
      instance: &Instance,
  ) -> anyhow::Result<Option<String>> {
--    agent_session_in_pane(instance, false)
-+    agent_pane_in(instance, false, |name, _, _| name.to_owned())
+-    agent_pane_in(instance, false, |name, _, _| name.to_owned())
++    agent_pane_in(instance, None, false, |name, _, _| name.to_owned())
  }
  
  /// [`ready_agent_session_for_automatic_input`], as the `#{pane_id}` the check
@@ -1630,560 +1744,720 @@ Carry the physical pane ID from Ensure through handoff and input delivery. Keep 
  pub(crate) fn ready_agent_pane_for_automatic_input(
      instance: &Instance,
  ) -> anyhow::Result<Option<String>> {
--    Ok(agent_pane_in(instance, false)?.map(|(_, pane_id)| pane_id))
-+    agent_pane_in(instance, false, |_, pane, _| pane.pane_id.clone())
+-    agent_pane_in(instance, false, |_, pane, _| pane.pane_id.clone())
++    agent_pane_in(instance, None, false, |_, pane, _| pane.pane_id.clone())
++}
++
++pub(super) fn captured_agent_ready(
++    instance: &Instance,
++    pane: &crate::daemon::LegacyToolObservation,
++    trust_hook_status: bool,
++) -> anyhow::Result<bool> {
++    Ok(agent_pane_in(instance, Some(pane), trust_hook_status, |_, _, _| ())?.is_some())
  }
  
--fn agent_session_in_pane(
-+fn agent_pane_in<T>(
+ fn agent_pane_in<T>(
      instance: &Instance,
++    expected: Option<&crate::daemon::LegacyToolObservation>,
      trust_hook_status: bool,
--) -> anyhow::Result<Option<String>> {
--    Ok(agent_pane_in(instance, trust_hook_status)?.map(|(name, _)| name))
--}
--
--/// The agent pane's session name and `#{pane_id}`.
--fn agent_pane_in(
--    instance: &Instance,
--    trust_hook_status: bool,
--) -> anyhow::Result<Option<(String, String)>> {
-+    ready: impl FnOnce(&str, &crate::tmux::PaneMetadata, bool) -> T,
-+) -> anyhow::Result<Option<T>> {
+     ready: impl FnOnce(&str, &crate::tmux::PaneMetadata, bool) -> T,
+ ) -> anyhow::Result<Option<T>> {
      anyhow::ensure!(
          instance.terminal_handoff.is_none(),
          crate::session::LaunchIndeterminateCause::OwnershipUnproven
-@@ -250,7 +246,14 @@ fn agent_pane_in(
-     if !instance.pane_is_ready(pane, trust_hook_status)? {
+     );
+-    let panes = crate::tmux::batch_pane_metadata()?;
+-    let Some((name, pane)) =
+-        crate::tmux::agent_pane_metadata_in(&panes, &instance.id, &instance.title)?
+-    else {
++    let Some(name) = crate::tmux::unique_agent_session_name(&instance.id)? else {
          return Ok(None);
-     }
--    Ok(Some((name.to_owned(), pane.pane_id.clone())))
-+    let agent_process_confirmed = !instance.expects_shell()
-+        && pane.pane_current_command.as_deref().is_some_and(|command| {
-+            !crate::tmux::utils::is_pane_running_shell_command(
-+                command,
-+                pane.pane_start_command_is_protected,
-+            )
-+        });
-+    Ok(Some(ready(name, pane, agent_process_confirmed)))
- }
- 
- #[derive(Debug, thiserror::Error)]
-@@ -276,6 +279,7 @@ pub(super) async fn agent_target_response(
-     outcome: Option<crate::session::StartOutcome>,
- ) -> axum::response::Response {
-     use crate::session::StartOutcome;
-+    let already_running = outcome.is_none();
-     let (resume_outcome, prior_session_id) = match outcome {
-         None => (None, None),
-         Some(StartOutcome::Resumed) => (Some("resumed"), None),
-@@ -331,7 +335,33 @@ pub(super) async fn agent_target_response(
-         );
-         anyhow::ensure!(!instance.is_structured(), AgentTargetUnavailable);
-         native.configuration(Some(&instance.source_profile))?;
--        let name = ready_agent_session(&instance)?.ok_or(AgentTargetUnavailable)?;
-+        let (name, agent_process_confirmed, agent_pane_id, agent_pane_identity) =
-+            agent_pane_in(&instance, true, |name, pane, confirmed| {
-+                let eligible = already_running && confirmed;
-+                let identity = if eligible && pane.pane_pid.is_some() {
-+                    crate::tmux::Session::from_name(name)
-+                        .agent_pane_identity(
-+                            &pane.pane_id,
-+                            &crate::tmux::TmuxCommandDeadline::new(),
-+                        )
-+                        .ok()
-+                        .flatten()
-+                        .filter(|identity| {
-+                            Some(identity.pane_pid) == pane.pane_pid
-+                                && Some(identity.foreground_command.as_str())
-+                                    == pane.pane_current_command.as_deref()
-+                        })
-+                } else {
-+                    None
-+                };
-+                (
-+                    name.to_owned(),
-+                    confirmed,
-+                    eligible.then(|| pane.pane_id.clone()),
-+                    identity,
-+                )
-+            })?
-+            .ok_or(AgentTargetUnavailable)?;
-         native.adopt_agent_observation(
-             &instance,
-             crate::session::PaneObservation {
-@@ -340,22 +370,38 @@ pub(super) async fn agent_target_response(
-                 legacy_tool: None,
-             },
-         )?;
--        Ok((instance, name, ownership))
-+        Ok((
-+            title,
-+            crate::daemon::TerminalTarget {
-+                tmux_session: name,
-+                status: if already_running {
-+                    crate::daemon::T
-```
-
-**File**: `src/server/api/sessions/lifecycle.rs` (modified, +3/-0)
-```diff
-@@ -4894,6 +4894,9 @@ async fn prepare_agent_session_inner(
-                 status: crate::daemon::TerminalTargetStatus::Restarted,
-                 lifecycle_generation: generation,
-                 profile: profile.clone(),
-+                agent_process_confirmed: false,
-+                agent_pane_id: None,
-+                agent_pane_identity: None,
-             })
-         };
-         drop(rows);
-```
-
-**File**: `src/server/api/sessions/tests.rs` (modified, +6/-1)
-```diff
-@@ -10718,7 +10718,12 @@ fn archive_persist_waits_for_an_in_flight_send() {
-         .unwrap();
-     let stored_archived = || storage.load().unwrap()[0].is_archived();
- 
--    let sending = inst.lock_for_input().unwrap();
-+    assert!(inst
-+        .lock_for_input(Some(inst.lifecycle_generation + 1))
-+        .is_err());
-+    let sending = inst
-+        .lock_for_input(Some(inst.lifecycle_generation))
-+        .unwrap();
-     let (contended_tx, contended_rx) = std::sync::mpsc::channel();
-     let archive = std::thread::spawn(move || {
-         let _observer = crate::session::observe_lock_contention_for_test(contended_tx);
-```
-
----
-
-### Incident Patch 2: `8498b751` (2026-12-17)
-**Commit Message**: fix(status): accept a status hook only from the pane's own agent (#7082)
-
-* fix(status): accept a status hook only from the pane's own agent
-
-Grok runs the installed Claude and Cursor hooks after its own, so a failed
-request showed Idle and a pending question showed Running. Status hooks now
-carry the same agent check as the session id hooks. Codex's hook text stays
-as it was, because Codex stops running an approved hook that changes.
-
-Fixes #7067
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* fix(status): let the Codex installer skip the owner check, and check path commands
-
-The shared hook generator exempted Codex by name. The Codex hook installer now
-asks for status commands without the owner check instead, because Codex stops
-running an approved hook whose text changes. Its installed text stays as it was.
-
-A status-only plugin may launch a path such as /opt/my-agent. The publisher
-filter dropped it because of the slash, which left its status hooks without the
-check. Status hooks now accept path characters that need no shell quoting.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* fix(hooks): check the pane's agent for a plugin launched from a path with any letter
-
-**File**: `src/agents.rs` (modified, +2/-3)
-```diff
-@@ -328,9 +328,8 @@ pub struct ResolvedHookEvent {
-     pub status: Option<HookStatus>,
-     pub identity_field: Option<HookIdentityField>,
-     pub waiting_tools: Vec<String>,
--    /// Binary of the agent whose config declares this event. The identity publisher carries it
--    /// so a nested agent of another kind cannot publish into the pane's sidecar, and Claude's
--    /// status writers use it to bind to the pane's `session_id`.
-+    /// Binary of the agent whose config declares this event. The hooks carry it so they write only
-+    /// in that agent's pane, and Claude's status writers also bind to the pane's `session_id`.
-     pub publisher: Option<String>,
- }
- 
-```
-
-**File**: `src/hooks/codex.rs` (modified, +3/-1)
-```diff
-@@ -12,6 +12,7 @@ use super::command::{hook_command, is_aoe_hook_command};
- use super::config_io::{
-     log_installed, log_removed, log_unchanged, with_config_lock_policy, SymlinkPolicy,
- };
-+use super::json_settings::install_hooks_without_owner_check;
- use super::HookInstallTarget;
- 
- pub(super) const CODEX_HOOK_EVENT_NAMES: &[&str] = &[
-@@ -80,7 +81,8 @@ pub(crate) fn install_codex_json_hooks(
-         super::install_hooks(hooks_path, &[], target)?;
-         return Ok(false);
-     }
--    super::install_hooks(hooks_path, events, target)?;
-+    // Codex stops running an approved hook whose text changes.
-+    install_hooks_without_owner_check(hooks_path, events, target)?;
-     Ok(true)
- }
- 
-```
-
-**File**: `src/hooks/command.rs` (modified, +174/-31)
-```diff
-@@ -53,13 +53,14 @@ pub(crate) fn hook_command(status: &str, target: HookInstallTarget) -> String {
- }
- 
- /// The status writer for one event. `waiting_tools` adds the tool gate when it can change the
--/// outcome (it only ever rewrites to `waiting`). `bound` drops events from another conversation,
--/// see [`session_binding_guard`].
-+/// outcome (it only ever rewrites to `waiting`). `publisher` is the agent whose config fires the
-+/// hook: events from another agent's pane are dropped ([`publisher_guard`]), and Claude's also
-+/// those from another conversation ([`session_binding_guard`]).
- pub(crate) fn status_command_for_event(
-     status: HookStatus,
-     waiting_tools: &[String],
-     target: HookInstallTarget,
--    bound: bool,
-+    publisher: Option<&str>,
- ) -> String {
-     let waiting_tools = if status == HookStatus::Waiting {
-         &[]
-@@ -69,7 +70,7 @@ pub(crate) fn status_command_for_event(
-     status_command_with_base(
-         status.as_str(),
-         waiting_tools,
--        bound,
-+        publisher,
-         &hook_base_for_target(target),
-         target,
-     )
-@@ -97,15 +98,46 @@ fn session_binding_guard(bound: bool) -> String {
-     read
- }
- 
-+/// Exits when the pane runs another agent than `publisher`: Grok runs Claude's and Cursor's hooks
-+/// after its own, and a nested agent inherits the pane's `AOE_*` environment. A pane an earlier
-+/// release launched under a retired name is the publisher's too, and one that names no agent keeps
-+/// the write.
-+fn publisher_guard(publisher: Option<&str>) -> String {
-+    publisher.map_or_else(String::new, |name| {
-+        let names = or_equals_any("$AOE_AGENT_BIN", &publisher_names(name));
-+        format!("[ -z \"${{AOE_AGENT_BIN:-}}\" ]{names} || exit 0; ")
-+    })
-+}
-+
-+/// The publisher's binary and the names earlier releases launched it as.
-+fn publisher_names(publisher: &str) -> Vec<&str> {
-+    std::iter::once(publisher)
-+        .chain(crate::agents::retired_binaries(publisher).iter().copied())
-+        .collect()
-+}
-+
-+/// Quotes only what is not a bare name, so the built-in agents' installed text stays the same.
-+fn or_equals_any(value: &str, names: &[&str]) -> String {
-+    names
-+        .iter()
-+        .map(|name| {
-+            let quote = installable_publisher(Some(name)).map_or("\"", |_| "");
-+            format!(" || [ \"{value}\" = {quote}{name}{quote} ]")
-+        })
-+        .collect()
-+}
-+
- /// Matches the compact `"tool_name":"X"` bytes, which an escaped mention inside a JSON string
- /// value cannot produce.
- fn status_command_with_base(
-     status: &str,
-     waiting_tools: &[String],
--    bound: bool,
-+    publisher: Option<&str>,
-     base: &str,
-     target: HookInstallTarget,
- ) -> String {
-+    let bound = publisher == Some("claude");
-+    let owner = publisher_guard(status_publisher(publisher));
-     let read_stdin = if bound || !waiting_tools.is_empty() {
-         "IN=$(cat 2>/dev/null); "
-     } else {
-@@ -139,14 +171,14 @@ fn status_command_with_base(
-         ""
      };
-     hook_command_with_write(
--        &format!("{read_stdin}{guard}{write}{qualified_write}"),
-+        &format!("{read_stdin}{owner}{guard}{write}{qualified_write}"),
-         base,
-         target,
-     )
- }
- 
- fn hook_command_with_base(status: &str, base: &str, target: HookInstallTarget) -> String {
--    status_command_with_base(status, &[], false, base, target)
-+    status_command_with_base(status, &[], None, base, target)
- }
- 
- /// Host commands check the base's mode and owner (the Rust `dir_guard` is the
-@@ -233,6 +265,17 @@ fn installable_publisher(publisher: Option<&str>) -> Option<&str> {
-     })
- }
- 
-+/// A status-only plugin's command may launch any path, which double quotes carry unless it holds a
-+/// character special to them or to the body's single quotes. `launch_prefix` accepts none of those.
-+fn status_publisher(publisher: Option<&str>) -> Option<&str> {
-+    publisher.filter(|name| {
-+        !name.is_empty()
-+            && !name
-+                .chars()
-+                .any(|c| c.is_control() || matches!(c, '\'' | '"' | '\\' | '$' | '`'))
-+    })
-+}
-+
- fn hook_command_session_id_host(field: HookIdentityField, publisher: Option<&str>) -> String {
-     let field = identity_field_name(field);
-     let agent = identity_publisher_arg(publisher);
-@@ -253,26 +296,11 @@ fn hook_command_session_id_sandbox(
-     field: HookIdentityField,
-     publisher: Option<&str>,
- ) -> String {
--    let family = publisher.map_or_else(Vec::new, |name| {
--        std::iter::once(name)
--            .chain(crate::agents::retired_binaries(name).iter().copied())
--            .collect()
--    });
--    let any_of = |value: &str| {
--        family
--            .iter()
--            .map(|name| format!(" || [ \"{value}\" = {name} ]"))
--            .collect::<String>()
--    };
--    let publisher_guard = if family.is_empty() {
--        String::new()
--    } else {
--        let names = any_of("$AOE_AGENT_BIN");
--        format!("[ -z \"${{AOE_AGENT_BIN:
-```
-
-**File**: `src/hooks/json_settings.rs` (modified, +36/-11)
-```diff
-@@ -16,24 +16,36 @@ use super::config_io::{
- use super::HookInstallTarget;
- 
- /// Commands for one event: the identity extractor first (it must see stdin
--/// first), then the status writer.
--fn event_commands(event: &ResolvedHookEvent, target: HookInstallTarget) -> Vec<String> {
-+/// first), then the status writer, which checks the pane's agent when `owner_checked`.
-+fn event_commands(
-+    event: &ResolvedHookEvent,
-+    target: HookInstallTarget,
-+    owner_checked: bool,
-+) -> Vec<String> {
-     let identity = event
-         .identity_field
-         .map(|field| hook_command_session_id(target, field, event.publisher.as_deref()));
-     let status = event.status.map(|status| {
--        let bound = event.publisher.as_deref() == Some("claude");
--        status_command_for_event(status, &event.waiting_tools, target, bound)
-+        status_command_for_event(
-+            status,
-+            &event.waiting_tools,
-+            target,
-+            event.publisher.as_deref().filter(|_| owner_checked),
-+        )
-     });
-     identity.into_iter().chain(status).collect()
- }
- 
- /// One matcher group per event, appended under the event name so events that
- /// share a name with different matchers coexist.
--fn build_aoe_hooks(events: &[ResolvedHookEvent], target: HookInstallTarget) -> Map<String, Value> {
-+fn build_aoe_hooks(
-+    events: &[ResolvedHookEvent],
-+    target: HookInstallTarget,
-+    owner_checked: bool,
-+) -> Map<String, Value> {
-     let mut hooks = Map::new();
-     for event in events {
--        let commands = event_commands(event, target);
-+        let commands = event_commands(event, target, owner_checked);
-         if commands.is_empty() {
-             continue;
-         }
-@@ -87,7 +99,16 @@ pub fn install_hooks(
-     events: impl AsRef<[ResolvedHookEvent]>,
-     target: HookInstallTarget,
- ) -> Result<()> {
--    install_hooks_with(settings_path, events, target, false)
-+    install_hooks_with(settings_path, events, target, false, true)
-+}
-+
-+/// As [`install_hooks`], with status writers that do not check which agent the pane runs.
-+pub(super) fn install_hooks_without_owner_check(
-+    settings_path: &Path,
-+    events: &[ResolvedHookEvent],
-+    target: HookInstallTarget,
-+) -> Result<()> {
-+    install_hooks_with(settings_path, events, target, false, false)
- }
- 
- /// As [`install_hooks`], for a plugin-declared file: content that is not a JSON
-@@ -98,14 +119,15 @@ pub fn install_declared_hooks(
-     events: impl AsRef<[ResolvedHookEvent]>,
-     target: HookInstallTarget,
- ) -> Result<()> {
--    install_hooks_with(settings_path, events, target, true)
-+    install_hooks_with(settings_path, events, target, true, true)
- }
- 
- fn install_hooks_with(
-     settings_path: &Path,
-     events: impl AsRef<[ResolvedHookEvent]>,
-     target: HookInstallTarget,
-     strict: bool,
-+    owner_checked: bool,
- ) -> Result<()> {
-     if events.as_ref().is_empty() && !settings_path.exists() {
-         return Ok(());
-@@ -152,7 +174,8 @@ fn install_hooks_with(
-                 remove_aoe_entries(groups);
-             }
-             remove_empty_events(settings_hooks);
--            for (event_name, aoe_groups) in build_aoe_hooks(events.as_ref(), target) {
-+            for (event_name, aoe_groups) in build_aoe_hooks(events.as_ref(), target, owner_checked)
-+            {
-                 match settings_hooks.get_mut(&event_name) {
-                     Some(Value::Array(existing)) => {
-                         existing.extend(aoe_groups.as_array().into_iter().flatten().cloned())
-@@ -282,7 +305,7 @@ pub fn install_cursor_hooks_with_events(
-                 .as_array_mut()
-                 .ok_or_else(|| anyhow::anyhow!("Cursor hook event is not an array"))?;
-             entries.extend(
--                event_commands(event, target)
-+                event_commands(event, target, true)
-                     .into_iter()
-                     .map(|command| serde_json::json!({ "command": command })),
-             );
-@@ -340,6 +363,7 @@ mod tests {
-         let hooks = Value::Object(build_aoe_hooks(
-             &agent_events("claude", &[]),
-             HookInstallTarget::Sandbox,
-+            true,
-         ));
-         for (event, fragments) in [
-             ("SessionStart", &["session_id"][..]),
-@@ -589,7 +613,8 @@ mod tests {
-         let events = agent_events("claude", &[]);
- 
-         for (mode, strict) in [("built-in", false), ("declared", true)] {
--            let install = || install_hooks_with(&path, &events, HookInstallTarget::Host, strict);
-+            let install =
-+                || install_hooks_with(&path, &events, HookInstallTarget::Host, strict, true);
-             for value in [r#""text""#, r#"{"matcher":"Bash"}"#, "7", "true", "null"] {
-                 std::fs::write(&path, format!(r#"{{"hooks":{{"PreToolUse":{value}}}}}"#)).unwrap();
-                 assert_not_rewritten(&path, || {
-```
-
-**File**: `src/migrations/v015_rewrite_hook_strings.rs` (modified, +2/-2)
-```diff
-@@ -219,7 +219,7 @@ mod tests {
-                                 status,
-                                 &waiting_tools,
-                                 HookInstallTarget::Host,
--                                true,
-+                                Some("claude"),
-                             ));
-                         }
-                     }
-@@ -371,7 +371,7 @@ mod tests {
-             crate::agents::HookStatus::Running,
-             &["AskUserQuestion".to_string()],
-             crate::hooks::HookInstallTarget::Host,
--            true,
-+            Some("claude"),
-         );
-         let found_hardened = pre_tool.iter().skip(1).any(|m| {
-             m["hooks"].as_array().is_some_and(|arr| {
-```
-
-**File**: `src/session/instance/resume.rs` (modified, +1/-1)
-```diff
-@@ -4054,7 +4054,7 @@ mod tests {
-             crate::agents::HookStatus::Running,
-             &[],
-             crate::hooks::HookInstallTarget::Host,
--            true,
-+            Some("claude"),
-         );
-         std::fs::write(&command, &status_command).unwrap();
-         let mode = root.path().join("producer-mode");
+-    if !instance.pane_is_ready(pane, trust_hook_status)? {
++    let deadline = crate::tmux::TmuxCommandDeadline::new();
++    let pane = match expected {
++        Some(target) => {
++            crate::tmux::agent_pane_metadata_on_server(&name, &target.server, &deadline)?
++        }
++        None => crate::tmux::agent_pane_metadata_by_name(&name, &deadline)?,
++    };
++    let Some(pane) = pane else {
++        return Ok(None);
++    };
++    if crate::tmux::SessionKind::of(&name, pane.session_kind.as_deref())
++        != Some(crate::tmux::SessionKind::Agent)
++        || expected.is_some_and(|target| {
++            pane.session_id != target.identity.session_id
++                || pane.pane_id != target.identity.pane_id
++                || pane.pane_pid != target.identity.pane_pid
++        })
++        || !instance.pan
 ```
 
 ---
 
-### Incident Patch 3: `283e91b1` (2026-12-16)
-**Commit Message**: ci: stop Linux test builds running out of memory on GitHub-hosted runners (#7142)
+### Incident Patch 2: `0221d23f` (2026-12-20)
+**Commit Message**: fix(plugins): let a plugin page's web links open the browser (#7557)
 
-The lib tests alone take about 16.5 GB in rustc on a 16 GB machine, and the
-lib compiled beside them. Add 8 GB of swap there and compile them in turn.
-RunsOn machines keep their builds as they are.
+* fix(plugins): let a plugin page's web links open the browser
+
+Safari does not carry a click over a MessagePort, so `openUrl` from a plugin
+page was blocked there and the dashboard showed a toast. A page whose plugin
+declares `browser_open` now gets `allow-popups` and
+`allow-popups-to-escape-sandbox`, in its frame and its policy, and
+`webLinks: true` in `context`, so a plain link is the user's own click.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `.github/workflows/tests.yml` (modified, +27/-2)
+* docs(plugin-api): open a session in a new tab with a page's own link
+
+Safari always blocks the tab `openSession` opens with `newTab`.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* fix(web): open a plugin page anew when its link permission changes
+
+An approved update can add or drop `browser_open` while the page is open,
+and a frame's sandbox applies only to its next document. The error bar test's
+mocked page gets the `capabilities` list the Daemon always sends.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* fix(web): close a plugin page's session menu when its frame goes
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* fix(web): let an
+
+**File**: `.github/workflows/tests.yml` (modified, +9/-7)
 ```diff
-@@ -155,6 +155,19 @@ jobs:
-         if: matrix.leg == 'core-rest'
-         working-directory: acp-worker/aoe-agent
-         run: npm ci
-+      # GitHub-hosted runners have 16 GB of memory and 3 GB of swap. rustc takes
-+      # about 15 GB for the lib tests alone, and a runner that runs out of memory
-+      # hangs until the job times out. /mnt is a separate disk on some runners and
-+      # on the root disk on the rest; both have room.
-+      - name: Add swap (GitHub-hosted)
-+        if: runner.environment == 'github-hosted'
-+        run: |
-+          sudo fallocate -l 8G /mnt/aoe-swapfile
-+          sudo chmod 600 /mnt/aoe-swapfile
-+          sudo mkswap /mnt/aoe-swapfile
-+          sudo swapon /mnt/aoe-swapfile
-+          free -m
-+          df -h / /mnt
-       # Built before the 10 minute suite so a bad download fails fast.
-       - name: Cache tmux 3.8
-         id: tmux-vt-cache
-@@ -186,7 +199,13 @@ jobs:
-       # trade wall time for flake risk on tests that wait on an ACP handshake.
-       - name: Build tests (web, e2e)
-         if: matrix.leg == 'web-e2e'
--        run: cargo test --features web,e2e-tests --test e2e --test integration --lib --no-run
-+        run: |
-+          # The lib and its tests do not fit in a GitHub-hosted runner's memory
-+          # together, so the tests compile first there.
-+          if [ "$RUNNER_ENVIRONMENT" = github-hosted ]; then
-+            cargo test --features web,e2e-tests --lib --no-run
-+          fi
-+          cargo test --features web,e2e-tests --test e2e --test integration --lib --no-run
-       - name: Cargo test (web, e2e only)
-         if: matrix.leg == 'web-e2e' && github.event_name != 'push'
+@@ -781,22 +781,24 @@ jobs:
+       - name: Validate coverage matrix
+         working-directory: web
+         run: node tests/validate-coverage-matrix.mjs
+-      # The Playwright browser cache (~150MB chromium) is keyed on the
+-      # web/package-lock.json hash so it invalidates when @playwright/test
+-      # bumps. --with-deps is omitted: the ubuntu-latest runner image
+-      # already ships the apt packages Chromium needs.
++      # Keyed on the web/package-lock.json hash so it invalidates when
++      # @playwright/test bumps. Firefox and WebKit run plugin-page-links.spec.ts
++      # only; their apt packages are not in the cache, Chromium's are in the image.
+       - name: Cache Playwright browsers
+         id: playwright-cache
+         uses: actions/cache@v6.1.0
+         with:
+           path: ~/.cache/ms-playwright
+-          key: playwright-${{ runner.os }}-${{ hashFiles('web/package-lock.json') }}
++          key: playwright-engines-${{ runner.os }}-${{ hashFiles('web/package-lock.json') }}
+           restore-keys: |
+-            playwright-${{ runner.os }}-
++            playwright-engines-${{ runner.os }}-
+       - name: Install Playwright browsers
+         if: steps.playwright-cache.outputs.cache-hit != 'true'
+         working-directory: web
+-        run: npx playwright install chromium
++        run: npx playwright install chromium firefox webkit
++      - name: Install Firefox and WebKit system packages
++        working-directory: web
++        run: npx playwright install-deps firefox webkit
+       - name: Run Playwright (mocked) with coverage
+         working-directory: web
          env:
-@@ -268,7 +287,13 @@ jobs:
-               > "$RUNNER_TEMP/no-node/$stub"
-             chmod +x "$RUNNER_TEMP/no-node/$stub"
-           done
--          PATH="$RUNNER_TEMP/no-node:$PATH" cargo nextest run --no-run
-+          export PATH="$RUNNER_TEMP/no-node:$PATH"
-+          # Lib tests first, as in the web-e2e build. It stays in this step so
-+          # build.rs never runs without the stubs.
-+          if [ "$RUNNER_ENVIRONMENT" = github-hosted ]; then
-+            cargo nextest run --lib --no-run
-+          fi
-+          cargo nextest run --no-run
-       - name: Cargo test (default features, everything except e2e)
-         if: matrix.leg == 'core-rest' && github.event_name != 'push'
-         # Echo the temp root so a silently-dropped TMPDIR is visible in the log
+```
+
+**File**: `docs/adr/0005-plugin-pages-for-the-session-board.md` (modified, +3/-2)
+```diff
+@@ -6,13 +6,14 @@ Issue #3446 settled on a plugin-first Board, and the read-only `kanban-lite` pro
+ 
+ ## Loading and confinement
+ 
+-- The frame is `sandbox="allow-scripts allow-downloads"` and nothing else: no `allow-same-origin`, so the document has an opaque origin with no access to the dashboard's storage, cookies or token; no `allow-forms`, `allow-popups` or `allow-top-navigation`, so it cannot submit, open windows or navigate the dashboard. `allow-downloads` lets the page save a `blob:` file with no host-enforced user gesture; only the browser's own download protections apply. A mandatory gesture would need a host-enforced export, not this token.
++- The frame is `sandbox="allow-scripts allow-downloads"`, with `browser_open` also the popup tokens below, and nothing else: no `allow-same-origin`, so the document has an opaque origin with no access to the dashboard's storage, cookies or token; no `allow-forms` or `allow-top-navigation`, so it cannot submit or navigate the dashboard. `allow-downloads` lets the page save a `blob:` file with no host-enforced user gesture; only the browser's own download protections apply. A mandatory gesture would need a host-enforced export, not this token.
+ - The bundle is not loaded through `srcdoc`: a `srcdoc` document inherits the dashboard policy, whose `script-src 'self'` would refuse the bundle's inline script, and a policy inside the frame cannot lift an inherited one. Instead the Daemon serves the bundle at a dedicated authenticated route and the iframe's `src` points there, so the response carries its own policy. The frame request is initiated by the dashboard and is same-site, so cookie authentication applies; with device binding on, the dashboard first mints a short-lived ticket through a bound request, delivered as an `HttpOnly` cookie scoped to the page URL and accepted in place of the binding only on that page's GET for the still-live session that minted it (#4460). With token sign-in and no passphrase the cookie is the frame's only credential and a browser can drop it, so that ticket goes in the frame's address instead: it works once, for 60 seconds, for that page's GET, and gives no API access. Whoever reads the address before the frame loads can fetch the bundle's HTML once, which holds no user data. A page frame's 401 is itself framable, so the dashboard can say that the page could not sign in.
+ - That route's policy is `sandbox allow-scripts allow-downloads; default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-ancestors 'self'`, with the frame-denying headers relaxed to same-origin on this route only. The `sandbox` directive is the isolation that holds on a direct visit: an authenticated user opening the bundle URL in a tab gets an opaque-origin document, not a dashboard-origin one, since `frame-ancestors` and the iframe attribute say nothing about top-level loads. As a second layer the route refuses any query string but that ticket and any request whose `Sec-Fetch-Dest` is present and not `iframe`; the header is absent outside secure contexts (plain HTTP by LAN IP), where the `sandbox` alone holds. `'unsafe-inline'` is deliberate: the bundle is the only content of an opaque-origin document that can load nothing else, so a nonce or hash would add serve-time work without narrowing anything. The policy blocks every other subresource load, fetch and connection, including the GitHub image hosts and `ws:`/`wss:` the dashboard policy permits. The host replaces a script tag whose src is `/plugin-page-bridge.js` with the script body, so the opaque document does not fetch it. The policy stays the one above.
+ - The bridge host accepts the page's handshake only from the iframe it created (`event.source`; the opaque origin serialises as `null`, so `event.origin` is useless) and only when it echoes that opening's nonce, which the host puts in the frame URL's fragment. It then talks to the page only over the `MessagePort` the handshake transfers, since a frame's window survives navigation and cannot identify a document. For each request it validates the envelope version and schema, resolves plugin identity from that frame, checks the declared capability, and only then acts. Messages from another window and malformed envelopes are dropped; a well-formed request that fails its params, capability or mode check gets a typed error.
+ - Sandbox and policy cover subresources, fetches, connections, forms, popups and navigation of other contexts. They do not fully cover the frame navigating itself: `navigate-to` was withdrawn from CSP; the dashboard's `frame-src 'self'` blocks cross-origin navigations the frame initiates in current Chromium and Firefox, but this ADR does not verify every engine or version, so a page leaving with bridge data in a URL stays a residual channel. It is accepted and bounded by the trust model: pages exist only for installed 
+```
+
+**File**: `docs/guides/web-dashboard.md` (modified, +1/-1)
+```diff
+@@ -275,7 +275,7 @@ The server also sets `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`,
+ 
+ A page that declares `split_view` starts at full size, and a session it opens shows in a pane below it. Close the pane to give the page its full size back. From 1024px wide, a button in the pane's header moves the session beside the page and back, and the browser remembers the choice for each page; from 768px to 1023px the session is always below. In a narrower window the page opens the session itself instead. Drag the divider, or focus it and use the arrow keys, to resize the panes.
+ 
+-A plugin page is framed with `sandbox="allow-scripts allow-downloads"` and served under its own policy (see [Pages](../plugin-api.md#pages)), so its script runs in an opaque origin: it cannot read the dashboard's token, binding secret, storage or cookies, call the API, or navigate the dashboard; it can save files to the downloads folder, subject to the browser's download protections. The host inlines `/plugin-page-bridge.js` for a page that names it, and the page loads no other subresource. Because a frame load cannot send the device-binding header or the token, the dashboard first mints a page ticket. It lasts 60 seconds and authenticates only that page. With a passphrase, the ticket rides an `HttpOnly` cookie scoped to that page's URL, works only for the still-signed-in session that minted it, and never appears in the frame URL or document. With the token alone, where the browser may have dropped the cookie, the ticket is in the frame URL and works once; the page can read it, but only after it is used. That route is the only one framable, and only by the dashboard.
++A plugin page is framed with `sandbox="allow-scripts allow-downloads"`, plus the tokens for [web links](../plugin-api.md#web-links) when its plugin declares `browser_open`, and served under its own policy (see [Pages](../plugin-api.md#pages)), so its script runs in an opaque origin: it cannot read the dashboard's token, binding secret, storage or cookies, call the API, or navigate the dashboard; it can save files to the downloads folder, subject to the browser's download protections. The host inlines `/plugin-page-bridge.js` for a page that names it, and the page loads no other subresource. Because a frame load cannot send the device-binding header or the token, the dashboard first mints a page ticket. It lasts 60 seconds and authenticates only that page. With a passphrase, the ticket rides an `HttpOnly` cookie scoped to that page's URL, works only for the still-signed-in session that minted it, and never appears in the frame URL or document. With the token alone, where the browser may have dropped the cookie, the ticket is in the frame URL and works once; the page can read it, but only after it is used. That route is the only one framable, and only by the dashboard.
+ 
+ ### DNS rebinding
+ 
+```
+
+**File**: `docs/plugin-api.md` (modified, +16/-6)
+```diff
+@@ -409,7 +409,7 @@ Capabilities gate plugin resource access and host interactions. They are prompte
+ | `clipboard.read` | Reading the clipboard. |
+ | `clipboard.write` | Writing the clipboard. |
+ | `notifications` | Showing messages in the dashboard and the TUI with `ui.notify`, and sending them to the user's devices as [push notifications](#phone-notifications). |
+-| `browser_open` | Opening a URL in the user's browser from a command `action`, the worker method [`ui.open_url`](#opening-a-url), a page's [`openUrl`](#page-bridge) (on a host with schema 45 or newer), or a row status link from the TUI session menu or command palette. |
++| `browser_open` | Opening a URL in the user's browser from a command `action`, the worker method [`ui.open_url`](#opening-a-url), a page's [web links](#web-links) and [`openUrl`](#page-bridge) (on a host with schema 45 or newer), or a row status link from the TUI session menu or command palette. |
+ | `composer.read` | Reading a click-scoped snapshot of the active ACP composer draft from a `composer-action`. |
+ | `composer.write` | Publishing a host-validated draft edit from a `composer-action` UI-state payload. |
+ | `acp.capabilities.read` | Discovering available agents and their advertised models/modes via `acp.capabilities.get` (`api_version >= 9`). |
+@@ -1142,9 +1142,9 @@ entry = "dist/board.html"
+ 
+ A page `id` uses only letters, digits, `-` and `_`, and is unique among the plugin's pages. `entry` follows the [screenshot path rules](#screenshots) with an `.html` extension and must resolve inside the plugin directory. A plugin may declare several pages.
+ 
+-The entry must be one self-contained file: inline every script and style, and embed images, video and audio as `data:` or `blob:` URLs. The host serves only that file, at `GET /api/plugins/{id}/pages/{page_id}` for an active plugin, uncached. Its policy sandboxes the document (`sandbox allow-scripts allow-downloads`), so it gets an opaque origin even when the URL is opened directly, runs the inline script and style and `data:`/`blob:` images, video and audio, and blocks every other resource load, connection and form submission. On a click, the page may show a video or any other element full screen; older hosts refuse it, so check `document.fullscreenEnabled`. A script tag whose src is `/plugin-page-bridge.js`, quoted or not, is replaced with the script when the page is served, so the opaque document does not fetch the host. Load it to forward touches, host shortcuts, and focus. Schema 44 adds those hints. Do not raise `api_version` only to load the script. Set it to 44 when the plugin requires a host that accepts them. As a second layer, the URL refuses any query string but the host's own one-time `ticket` and any request whose `Sec-Fetch-Dest` is present and not `iframe`, and only the dashboard may frame it. Browsers send `Sec-Fetch-Dest` only over HTTPS or to localhost, so a dashboard reached over plain HTTP by LAN IP relies on the sandbox alone.
++The entry must be one self-contained file: inline every script and style, and embed images, video and audio as `data:` or `blob:` URLs. The host serves only that file, at `GET /api/plugins/{id}/pages/{page_id}` for an active plugin, uncached. Its policy sandboxes the document (`sandbox allow-scripts allow-downloads`, plus the [link tokens](#web-links) with `browser_open`), so it gets an opaque origin even when the URL is opened directly, runs the inline script and style and `data:`/`blob:` images, video and audio, and blocks every other resource load, connection and form submission. On a click, the page may show a video or any other element full screen; older hosts refuse it, so check `document.fullscreenEnabled`. A script tag whose src is `/plugin-page-bridge.js`, quoted or not, is replaced with the script when the page is served, so the opaque document does not fetch the host. Load it to forward touches, host shortcuts, and focus. Schema 44 adds those hints. Do not raise `api_version` only to load the script. Set it to 44 when the plugin requires a host that accepts them. As a second layer, the URL refuses any query string but the host's own one-time `ticket` and any request whose `Sec-Fetch-Dest` is present and not `iframe`, and only the dashboard may frame it. Browsers send `Sec-Fetch-Dest` only over HTTPS or to localhost, so a dashboard reached over plain HTTP by LAN IP relies on the sandbox alone.
+ 
+-The dashboard opens a page at `/plugins/{id}/{page_id}`, from its TopBar button (with the `status-bar` badges, collapsed into a "+N" popover when the header is too narrow), its row under Search in the sidebar when `placement = "sidebar"` (in the TopBar instead while the sidebar is hidden), its row in the session drawer on a phone, or the command palette, in an iframe with `sandbox="allow-scripts allow-downloads"` and nothing else. A sidebar page opens inside the session layout with the sidebar and no Back button, and a header page takes the full width with Back. While an on
+```
+
+**File**: `src/server/api/plugins.rs` (modified, +37/-9)
+```diff
+@@ -5,6 +5,7 @@
+ //! requires read-write mode AND an elevated session when login is enabled,
+ //! mirroring the requires-elevation settings fields.
+ 
++use std::borrow::Cow;
+ use std::collections::HashMap;
+ use std::path::PathBuf;
+ use std::sync::Mutex;
+@@ -201,6 +202,23 @@ const PLUGIN_PAGE_CSP: &str = "sandbox allow-scripts allow-downloads; default-sr
+     media-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; \
+     frame-ancestors 'self'";
+ 
++/// Lets a link the user clicks open a normal tab. The dashboard gives its iframe the same tokens.
++const PLUGIN_PAGE_LINK_TOKENS: &str = "allow-popups allow-popups-to-escape-sandbox";
++
++fn plugin_page_csp(opens_links: bool) -> Cow<'static, str> {
++    if !opens_links {
++        return Cow::Borrowed(PLUGIN_PAGE_CSP);
++    }
++    Cow::Owned(PLUGIN_PAGE_CSP.replacen(';', &format!(" {PLUGIN_PAGE_LINK_TOKENS};"), 1))
++}
++
++fn declares_browser_open(manifest: &aoe_plugin_api::PluginManifest) -> bool {
++    manifest
++        .capabilities
++        .iter()
++        .any(|capability| capability.as_str() == "browser_open")
++}
++
+ const BRIDGE_SCRIPT_PATH: &str = "/plugin-page-bridge.js";
+ 
+ /// Chrome blocks an opaque frame from fetching the dashboard host, so a page that
+@@ -438,6 +456,7 @@ pub async fn serve_plugin_page(
+     ) else {
+         return StatusCode::NOT_FOUND.into_response();
+     };
++    let csp = plugin_page_csp(declares_browser_open(&plugin.manifest));
+     let resolved = tokio::task::spawn_blocking(move || {
+         resolve_plugin_file(&dir, &rel, aoe_plugin_api::page_entry_path_ok)
+     })
+@@ -448,7 +467,7 @@ pub async fn serve_plugin_page(
+     match tokio::fs::read(&path).await {
+         Ok(mut bytes) => {
+             inline_page_bridge(&mut bytes);
+-            plugin_page_response_with(bytes, PLUGIN_PAGE_CSP)
++            plugin_page_response_with(bytes, &csp)
+         }
+         Err(_) => StatusCode::NOT_FOUND.into_response(),
+     }
+@@ -685,13 +704,8 @@ fn annotate_entry_plugin_names(body: &mut serde_json::Value) {
+             .map(|p| p.manifest.name.as_str())
+             .filter(|name| !name.is_empty())
+             .unwrap_or(id);
+-        let links_openable = plugin.is_some_and(|p| {
+-            p.active()
+-                && p.manifest
+-                    .capabilities
+-                    .iter()
+-                    .any(|capability| capability.as_str() == "browser_open")
+-        });
++        let links_openable =
++            plugin.is_some_and(|p| p.active() && declares_browser_open(&p.manifest));
+         entry["plugin_name"] = json!(name);
+         entry["links_openable"] = json!(links_openable);
+     }
+@@ -2616,7 +2630,13 @@ mod tests {
+             .route(
+                 "/page",
+                 axum::routing::get(|| async {
+-                    plugin_page_response_with(b"<p>hi</p>".to_vec(), PLUGIN_PAGE_CSP)
++                    plugin_page_response_with(b"<p>hi</p>".to_vec(), &plugin_page_csp(false))
++                }),
++            )
++            .route(
++                "/page-with-links",
++                axum::routing::get(|| async {
++                    plugin_page_response_with(b"<p>hi</p>".to_vec(), &plugin_page_csp(true))
+                 }),
+             )
+             .route("/other", axum::routing::get(|| async { "ok" }))
+@@ -2631,6 +2651,14 @@ mod tests {
+                  connect-src 'none'; form-action 'none'; base-uri 'none'; frame-ancestors 'self'",
+                 "SAMEORIGIN",
+             ),
++            (
++                "/page-with-links",
++                "sandbox allow-scripts allow-downloads allow-popups allow-popups-to-escape-sandbox; \
++                 default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; \
++                 img-src data: blob:; media-src data: blob:; connect-src 'none'; form-action 'none'; \
++                 base-uri 'none'; frame-ancestors 'self'",
++                "SAMEORIGIN",
++            ),
+             ("/other", crate::server::access::CSP, "DENY"),
+         ];
+         for (path, csp, frame_options) in cases {
+```
+
+**File**: `web/playwright.config.ts` (modified, +8/-0)
+```diff
+@@ -30,5 +30,13 @@ export default defineConfig({
+       name: "chromium",
+       use: { browserName: "chromium" },
+     },
++    // Opening a tab from a sandboxed frame is up to the engine. Elsewhere, set PLAYWRIGHT_ALL_ENGINES=1.
++    ...(process.env.CI || process.env.PLAYWRIGHT_ALL_ENGINES
++      ? (["firefox", "webkit"] as const).map((browserName) => ({
++          name: browserName,
++          use: { browserName },
++          testMatch: "**/plugin-page-links.spec.ts",
++        }))
++      : []),
+   ],
+ });
+```
+
+**File**: `web/src/components/plugin/PluginPageView.tsx` (modified, +29/-13)
+```diff
+@@ -98,13 +98,20 @@ function navigateToSession(id: string) {
+   requestOpenSession(id, `/session/${encodeURIComponent(id)}`);
+ }
+ 
++const SANDBOX = "allow-scripts allow-downloads";
++
++/** Lets a link the user clicks open a normal tab; the Daemon's page policy repeats both lists. `openUrl` cannot do
++ *  that in WebKit, which does not carry a click over a MessagePort. */
++const LINK_TOKENS = "allow-popups allow-popups-to-escape-sandbox";
++
+ interface PageContext {
+   readOnly: boolean;
+   cityhall: boolean;
+   pageUpdated: boolean;
+   pluginId: string;
+   pageId: string;
+   link: string | null;
++  webLinks: boolean;
+ }
+ 
+ /** The `context` push: sent after `ready`, and again when `readOnly`, `cityhall` or `pageUpdated` changes. */
+@@ -207,6 +214,7 @@ export function PluginPageView({
+ }: Props) {
+   const pages = usePluginPages();
+   const page = pages?.find((p) => p.plugin_id === pluginId && p.id === pageId);
++  const opensLinks = page?.capabilities.includes("browser_open") ?? false;
+   const link = page?.deep_link && isDeepLinkValue(rawLink) ? rawLink : null;
+   const linkRef = useRef(link);
+   const [attempt, setAttempt] = useState(0);
+@@ -219,6 +227,8 @@ export function PluginPageView({
+     nonce: string;
+     /** The page's revision when the ticket was asked for; its frame shows this one or a newer one. */
+     revision?: string | null;
++    /** Whether its links open by themselves: a sandbox applies only to the next document. */
++    webLinks: boolean;
+     refused?: boolean;
+   } | null>(null);
+   const [lost, setLost] = useState(false);
+@@ -241,10 +251,14 @@ export function PluginPageView({
+   const [besidePref, toggleBeside] = usePersistedFlag(`aoe-plugin-page-split-beside:${pluginId}/${pageId}`, false);
+   const side: SplitSide = roomForBeside && besidePref ? "beside" : "below";
+   const ticket = page && minted?.url === page.url && minted.attempt === attempt ? minted : null;
++  const webLinks = ticket?.webLinks ?? false;
++  // A withdrawn permission ends with its document; a new one waits for the page's own reload.
++  if (webLinks && !opensLinks) setAttempt(attempt + 1);
+   const loaded = !!ticket && loadedNonce === ticket.nonce;
+   const revision = page?.revision;
+   // Without a revision the file could not be read, or the Daemon is an older one.
+-  const pageUpdated = !!ticket?.revision && !!revision && ticket.revision !== revision;
++  const newFile = !!ticket?.revision && !!revision && ticket.revision !== revision;
++  const pageUpdated = newFile || (!!ticket && opensLinks && !webLinks);
+   // The split lives inside the framed page; an error in its place takes the session pane with it.
+   const framed = !lost && !stalled && !(pages !== null && !page) && ticket?.src !== null && !ticket?.refused;
+   const framing = framed && !!ticket?.src;
+@@ -299,8 +313,9 @@ export function PluginPageView({
+         pluginId,
+         pageId,
+         link: linkRef.current,
++        webLinks,
+       }),
+-    [readOnly, cityhall, pageUpdated, pluginId, pageId],
++    [readOnly, cityhall, pageUpdated, pluginId, pageId, webLinks],
+   );
+   // A second link while the page is open arrives here instead of remounting it.
+   useEffect(() => {
+@@ -355,33 +370,33 @@ export function PluginPageView({
+     loads.current = 0;
+     closePort(port);
+     setTabs(null);
++    menuResolve.current?.(null);
++    setMenuRequest(null);
+   }, []);
+ 
+-  const revisionRef = useRef(revision);
++  const installed = useRef({ revision, webLinks: opensLinks });
+   useEffect(() => {
+-    revisionRef.current = revision;
+-  }, [revision]);
++    installed.current = { revision, webLinks: opensLinks };
++  }, [revision, opensLinks]);
+   const reloadRef = useRef<(channel: MessagePort) => Promise<void>>(() => Promise.resolve());
+   useEffect(() => {
+     reloadRef.current = async (channel) => {
+       const src = pageUrl && (await mintPluginPageTicket(pageUrl));
+       if (!src) throw new BridgeRefusal("failed", "The page could not be opened again.");
+       if (port.current !== channel) return;
+-      menuResolve.current?.(null);
+-      setMenuRequest(null);
+       nonce.current = newNonce();
+-      setMinted({ url: pageUrl, attempt, src, nonce: nonce.current, revision });
++      setMinted({ url: pageUrl, attempt, src, nonce: nonce.current, revision, webLinks: opensLinks });
+     };
+-  }, [pageUrl, attempt, revision]);
++  }, [pageUrl, attempt, revision, opensLinks]);
+   // The frame load authenticates with this ticket, so mint before rendering it.
+   useEffect(() => {
+     if (!pageUrl) return;
+     let cancelled = false;
+-    const revision = revisionRef.current;
++    const asked = installed.current;
+     void mintPluginPageTicket(pageUrl).then((src) => {
+       if (cancelled) return;
+       nonce.current = newNonce();
+-      setMinted({ url: pageUrl, attempt, src, nonce: nonce.current, revision });
++      setMinted({ url: pageUrl, attempt, src, nonce: nonce.current, ...asked });
+     });
+     return () => {
+       cancelled = true;
+@@ -474,13 +489,14 @
+```
+
+**File**: `web/src/components/plugin/__tests__/PluginPageView.test.tsx` (modified, +37/-0)
+```diff
+@@ -388,6 +388,7 @@ describe("PluginPageView", () => {
+         pageId: "board",
+         bridgeVersion: 1,
+         link: null,
++        webLinks: false,
+         inputBridge: true,
+         headerTabs: true,
+         inlineMedia: true,
+@@ -541,6 +542,42 @@ describe("PluginPageView", () => {
+     expect(pushes(channel.port, "context").map((c) => c.pageUpdated)).toEqual([false]);
+   });
+ 
++  it("opens the page anew when an update drops its link permission, and offers a new one for its next reload", async () => {
++    const granted = { ...board, capabilities: [...board.capabilities, "browser_open"] };
++    const frameNow = async () => (await screen.findByTestId("plugin-page-frame")) as HTMLIFrameElement;
++    const popups = (f: HTMLIFrameElement) => f.getAttribute("sandbox")!.includes("allow-popups");
++    h.sessions.mockResolvedValue({ sessions: [{ id: "s" }] });
++    h.renderSessionMenu.mockReturnValue(<div data-testid="host-menu" />);
++    h.pages = [board];
++    const { frame, port, request, rerender, unmount } = await readyFrame();
++    h.pages = [granted];
++    rerender(<Host />);
++    expect(await frameNow()).toBe(frame);
++    expect(popups(frame)).toBe(false);
++    expect(pushes(port, "context").map((c) => [c.pageUpdated, c.webLinks])).toEqual([
++      [false, false],
++      [true, false],
++    ]);
++    await request({ aoeBridge: 1, id: "n", method: "reload" });
++    expect(await frameNow()).not.toBe(frame);
++    expect(popups(await frameNow())).toBe(true);
++    unmount();
++
++    h.mint.mockClear();
++    const open = await readyFrame();
++    await open.request({ aoeBridge: 1, id: "m", method: "session.contextMenu", params: { id: "s", x: 0, y: 0 } });
++    await screen.findByTestId("host-menu");
++    h.pages = [board];
++    open.rerender(<Host />);
++    const next = await frameNow();
++    expect(next).not.toBe(open.frame);
++    expect(next.src).not.toBe(open.frame.src);
++    expect(popups(next)).toBe(false);
++    expect(h.mint).toHaveBeenCalledTimes(2);
++    expect(open.port.close).toHaveBeenCalled();
++    expect(screen.queryByTestId("host-menu")).toBeNull();
++  });
++
+   it("archives and trashes the target session, replying null or failed", async () => {
+     h.pages = [{ ...board, capabilities: ["session.read", "session.write"] }];
+     h.sessions.mockResolvedValue({ sessions: [{ id: "s" }] });
+```
+
+---
+
+### Incident Patch 3: `30bb94a5` (2026-12-20)
+**Commit Message**: fix(worktree): keep checkouts with uncommitted changes in worktree cleanup (#7556)
+
+* fix(worktree): keep checkouts with uncommitted changes in worktree cleanup
+
+`aoe worktree cleanup --force` deleted orphaned checkouts with uncommitted
+changes, and the list did not say so. The list now marks them, and after the
+prompt each checkout is read again and kept if it has changes or cannot be
+read.
+Cleanup prints the git command that removes it.
+
+Interrupted purges are still removed: a half-deleted checkout always looks
+changed.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* fix(worktree): never treat a session with an unfinished attach as orphaned
+
+Its row names the old path, where no checkout is left. The Attach
+reservation already protects it, so this only guards against a later
+change that loses the reservation.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* fix(worktree): keep a checkout that cleanup listed as kept
+
+If its changes were committed while the prompt waited, the second check found
+it clean and cleanup deleted it, though the confirmed count left it out.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: Claude Opus 5.5 <[REDACTE
+
+**File**: `docs/cli/reference.md` (modified, +1/-1)
+```diff
+@@ -1454,7 +1454,7 @@ Cleanup orphaned worktrees
+ 
+ ###### **Options:**
+ 
+-* `-f`, `--force` — Actually remove worktrees (default is dry-run)
++* `-f`, `--force` — Actually remove worktrees (default is dry-run), except those with uncommitted changes
+ 
+ 
+ 
+```
+
+**File**: `docs/guides/worktrees.md` (modified, +2/-0)
+```diff
+@@ -94,6 +94,8 @@ After `git worktree add`, a checkout with a `.gitmodules` file gets `git submodu
+ Deleting a session prompts to remove an AoE-managed worktree, or pass
+ `--delete-worktree`. Manual worktrees and non-worktree sessions are left alone.
+ 
++`aoe worktree cleanup --force` removes checkouts no session uses. It keeps one with uncommitted changes, or whose changes cannot be read, and prints the git command that removes it. Ignored files do not count as changes.
++
+ ### Trashing relocates the worktree
+ 
+ Trashing a managed worktree session moves its checkout into a sibling `.aoe-trash/<session-id>` holding directory via `git worktree move`. If relocation fails, the session remains in the trash and its recorded path is unchanged. The default branch checkout is protected as described below. A worktree that another session also uses stays where it is.
+```
+
+**File**: `src/cli/worktree.rs` (modified, +71/-17)
+```diff
+@@ -5,6 +5,7 @@ use clap::Subcommand;
+ use std::collections::HashSet;
+ use std::path::PathBuf;
+ 
++use crate::git::cleanup::may_have_uncommitted_changes;
+ use crate::git::{GitWorktree, WorktreeEntry};
+ use crate::session::deletion::{scan_paths_in_use, PathsInUse};
+ use crate::session::orphans::{
+@@ -26,7 +27,7 @@ pub enum WorktreeCommands {
+ 
+     /// Cleanup orphaned worktrees
+     Cleanup {
+-        /// Actually remove worktrees (default is dry-run)
++        /// Actually remove worktrees (default is dry-run), except those with uncommitted changes
+         #[arg(short = 'f', long = "force")]
+         force: bool,
+     },
+@@ -186,11 +187,14 @@ pub(crate) fn purging_paths(orphans: &[WorktreeEntry]) -> HashSet<PathBuf> {
+ 
+ /// Removes the listed orphaned worktrees and returns how many were removed. An abandoned purge is
+ /// removed only while it is still marked and its claim held: recovery may since have kept it for
+-/// a session to adopt.
++/// a session to adopt. Any other checkout with uncommitted changes, now or when listed (`changed`),
++/// is kept; an interrupted purge always looks changed, and its session was already deleted on
++/// request.
+ pub(crate) fn remove_orphaned_worktrees(
+     git_wt: &GitWorktree,
+     orphans: &[WorktreeEntry],
+     purging: &HashSet<PathBuf>,
++    changed: &HashSet<PathBuf>,
+ ) -> usize {
+     let mut removed = 0;
+     for wt in orphans {
+@@ -206,6 +210,15 @@ pub(crate) fn remove_orphaned_worktrees(
+         } else if GitWorktree::is_purging(&wt.path) {
+             eprintln!("✗ Skipped {}: its purge is in progress", wt.path.display());
+             continue;
++        } else if changed.contains(&wt.path) || may_have_uncommitted_changes(&wt.path) {
++            // Git needs the second --force because AoE locks its worktrees.
++            eprintln!(
++                "✗ Kept {}: it had uncommitted changes, or could not be read. To remove it anyway:\n    git -C {} worktree remove --force --force {}",
++                wt.path.display(),
++                shell_words::quote(&git_wt.repo_path.to_string_lossy()),
++                shell_words::quote(&wt.path.to_string_lossy()),
++            );
++            continue;
+         } else {
+             None
+         };
+@@ -235,6 +248,7 @@ pub(crate) fn remove_confirmed_worktrees(
+     git_wt: &GitWorktree,
+     orphans: &[WorktreeEntry],
+     purging: &HashSet<PathBuf>,
++    changed: &HashSet<PathBuf>,
+ ) -> Result<usize> {
+     let _transition = crate::session::StorageTransition::acquire()?;
+     let storages = crate::session::list_profiles()?
+@@ -257,7 +271,7 @@ pub(crate) fn remove_confirmed_worktrees(
+         for wt in &kept {
+             eprintln!("✗ Skipped {}: a session now uses it", wt.path.display());
+         }
+-        Ok(remove_orphaned_worktrees(git_wt, &free, purging))
++        Ok(remove_orphaned_worktrees(git_wt, &free, purging, changed))
+     })?
+ }
+ 
+@@ -296,6 +310,12 @@ async fn cleanup_orphaned(profile: &str, force: bool) -> Result<()> {
+         }
+     }
+     let purging = purging_paths(&orphaned_worktrees);
++    let changed: HashSet<PathBuf> = orphaned_worktrees
++        .iter()
++        .filter(|wt| !purging.contains(&wt.path) && may_have_uncommitted_changes(&wt.path))
++        .map(|wt| wt.path.clone())
++        .collect();
++    let removable = orphaned_worktrees.len() - changed.len();
+ 
+     if !protected_worktrees.is_empty() {
+         println!("Skipped (default-branch checkouts, never removed):\n");
+@@ -330,6 +350,9 @@ async fn cleanup_orphaned(profile: &str, force: bool) -> Result<()> {
+             let branch = wt.branch.as_ref().unwrap_or(&unknown);
+             println!("  • {}", wt.path.display());
+             println!("    Branch: {}", branch);
++            if changed.contains(&wt.path) {
++                println!("    Uncommitted changes: kept");
++            }
+         }
+         println!();
+     }
+@@ -339,18 +362,15 @@ async fn cleanup_orphaned(profile: &str, force: bool) -> Result<()> {
+         println!();
+         println!("What would be cleaned up:");
+         println!("  - {} orphaned sessions", orphaned_sessions.len());
+-        println!("  - {} orphaned worktrees", orphaned_worktrees.len());
++        println!("  - {removable} orphaned worktrees");
+         return checked;
+     }
+ 
+     use std::io::{self, Write};
+ 
+     print!("\nProceed with cleanup? This will:\n");
+     println!("  - Remove {} sessions from aoe", orphaned_sessions.len());
+-    println!(
+-        "  - Delete {} worktree directories",
+-        orphaned_worktrees.len()
+-    );
++    println!("  - Delete {removable} worktree directories");
+     print!("(y/N): ");
+     io::stdout().flush()?;
+ 
+@@ -376,7 +396,8 @@ async fn cleanup_orphaned(profile: &str, force: bool) -> Result<()> {
+         let main_repo = GitWorktree::find_main_repo(&current_dir)?;
+         let git_wt = GitWorktree::new(main_repo)?;
+ 
+-        removed_count += remove_confirmed_worktrees(&git_wt, &orphaned_worktrees, &purging)?;
++        removed_count +=
++       
+```
+
+**File**: `src/git/cleanup.rs` (modified, +14/-8)
+```diff
+@@ -196,26 +196,32 @@ pub fn is_not_a_worktree_error(error: &str) -> bool {
+ /// the caller treats this as "no list available" and falls back to the bare
+ /// stderr.
+ pub fn list_dirty_files(worktree_path: &Path) -> Vec<String> {
+-    let Ok(repo) = open_repo_at(worktree_path) else {
+-        return Vec::new();
+-    };
++    dirty_files(worktree_path).unwrap_or_default()
++}
++
++/// Whether `worktree_path` has modified, staged or untracked files. A checkout that cannot be read
++/// counts as changed.
++pub fn may_have_uncommitted_changes(worktree_path: &Path) -> bool {
++    dirty_files(worktree_path).map_or(true, |files| !files.is_empty())
++}
++
++fn dirty_files(worktree_path: &Path) -> Result<Vec<String>, git2::Error> {
++    let repo = open_repo_at(worktree_path)?;
+ 
+     let mut opts = git2::StatusOptions::new();
+     opts.include_untracked(true)
+         .recurse_untracked_dirs(true)
+         .include_ignored(false);
+ 
+-    let Ok(statuses) = repo.statuses(Some(&mut opts)) else {
+-        return Vec::new();
+-    };
++    let statuses = repo.statuses(Some(&mut opts))?;
+ 
+     let mut out = Vec::new();
+     for entry in statuses.iter() {
+         let path = entry.path().unwrap_or("<unreadable path>").to_string();
+         let label = describe_status(entry.status());
+         out.push(format!("{} {}", label, path));
+     }
+-    out
++    Ok(out)
+ }
+ 
+ fn describe_status(status: git2::Status) -> &'static str {
+@@ -334,7 +340,7 @@ pub fn is_submodule_blocker(error: &str) -> bool {
+ /// The target is resolved against the worktree, since aoe rewrites every
+ /// managed worktree's pointer to a relative path in `create_worktree` and git
+ /// itself writes one under `worktree.useRelativePaths`.
+-pub(crate) fn read_linked_worktree_gitdir(worktree_path: &Path) -> Option<PathBuf> {
++pub fn read_linked_worktree_gitdir(worktree_path: &Path) -> Option<PathBuf> {
+     let contents = std::fs::read_to_string(worktree_path.join(".git")).ok()?;
+     let raw = contents
+         .lines()
+```
+
+**File**: `src/session/orphans.rs` (modified, +4/-1)
+```diff
+@@ -35,7 +35,10 @@ pub(super) fn purge_aside_path(inst: &Instance) -> Option<PathBuf> {
+ /// A row is orphaned once its checkout is gone and no lifecycle operation, such as a purge that
+ /// may restore it, has it reserved.
+ pub fn is_orphaned_session(inst: &Instance, now: crate::time::Timestamp) -> bool {
+-    if inst.has_fresh_lifecycle_reservation(now) || inst.has_pending_trash() {
++    if inst.has_fresh_lifecycle_reservation(now)
++        || inst.has_pending_trash()
++        || inst.pending_attach_move.is_some()
++    {
+         return false;
+     }
+     if inst.worktree_info.is_some() {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7233** (2026-12-17): ci: don't report a lost runner as a failed Nix build (@njbrake)
-- **PR #7191** (2026-12-17): refactor: move Session work that needs the server's state into server (@njbrake)
-- **PR #7190** (2026-12-17): refactor: move what core uses of server into core (@njbrake)
-- **PR #7189** (2026-12-17): refactor: move the code for the Daemon's files from cli::serve to daemon (@njbrake)
-- **PR #7185** (2026-12-17): feat(plugin): let a plugin page show a video full screen (@njbrake)
-- **PR #7157** (2026-12-17): feat(plugin): let a plugin notification reach the user's phone (@njbrake)
+- **PR #7601** (2026-12-20): feat(plugins): let a plugin page write to the clipboard in Chrome (@njbrake)
+- **PR #7600** (2026-12-20): perf(plugins): let the browser keep a plugin page and ask before each use (@njbrake)
+- **PR #7578** (2026-12-20): fix(web): say connector instead of ACP adapter on the page (@njbrake)
+- **PR #7577** (2026-12-20): feat(serve): transcribe speech with ElevenLabs and xAI (@njbrake)
+- **PR #7576** (2026-12-20): docs(plugin-api): say when the host mints a preassigned session id (@klubrake)
+- **PR #7574** (2026-12-20): refactor(server): decouple cli session selection (@jerome-benoit)
 
 ---
 
@@ -2203,41 +2477,25 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. tui): open live send after a request error
+## X. session): recover restored tmux name collisions
 
 **RULE**:
-When implementing operations in `aoe-daemon-client/src/wire.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in agent-of-empires/agent-of-empires. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `aoe-daemon-client/src/error.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in agent-of-empires/agent-of-empires. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3aa02c0d`: tui): open live send after a request error. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f682c35c`: session): recover restored tmux name collisions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `aoe-daemon-client/src/wire.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `aoe-daemon-client/src/error.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-/// Host-local foreground process observed in the agent pane.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct AgentPaneIdentity {
-    pub pane_id: String,
-    pub pane_pid: u32,
-    pub foreground_pid: u32,
-    pub foreground_birth: crate::ProcessBirthIdentity,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub foreground_image: Option<String>,
-    pub foreground_command: String,
-}
-
-    /// The agent pane's foreground command did not indicate a leftover shell.
-    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
-    pub agent_process_confirmed: bool,
-    /// Exact tmux pane ID observed for an already-running, process-confirmed agent.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub agent_pane_id: Option<String>,
-    /// Foreground identity captured for an already-running, process-confirmed agent.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub agent_pane_identity: Option<AgentPaneIdentity>,
+    RestoredShellCollision,
+            Self::RestoredShellCollision => "restored_shell_collision",
+            | Self::RestoredShellCollision
+            b"restored_shell_collision" => Self::RestoredShellCollision,
+            RestoredShellCollision,
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2247,7 +2505,7 @@ pub struct AgentPaneIdentity {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3aa02c0d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f682c35c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

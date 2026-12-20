@@ -7443,10 +7443,10 @@
     "repository": "agent-of-empires/agent-of-empires",
     "platform": "github",
     "sourceUrl": "https://github.com/agent-of-empires/agent-of-empires",
-    "sourceVersion": "c53df8e8",
+    "sourceVersion": "75582d9e",
     "license": "MIT",
-    "contentHash": "03f7fa4d21eeed24e9914e064de02899519d2fe32be0453264200c5253e7154b",
-    "lastHarvestedAt": "2026-12-19T04:02:25.276Z",
+    "contentHash": "a3b904454e83c1aa0b76908d8fbf41acb1682132918a4af7767040e65cdb4462",
+    "lastHarvestedAt": "2026-12-20T21:43:09.961Z",
     "learningId": "learn-github-agent-of-empires-agent-of-empires"
   },
   "nativescript-nativescript": {

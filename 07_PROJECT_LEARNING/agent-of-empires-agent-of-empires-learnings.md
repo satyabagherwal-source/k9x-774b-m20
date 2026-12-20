@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md`  
 > **Source**: github ([https://github.com/agent-of-empires/agent-of-empires](https://github.com/agent-of-empires/agent-of-empires))  
-> **Source Version**: `c53df8e8`  
+> **Source Version**: `75582d9e`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T04:02:23.550Z  
+> **Timestamp**: 2026-12-20T21:43:07.777Z  
 > **Learning ID**: `learn-github-agent-of-empires-agent-of-empires`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/agent-of-empires/agent-of-empires](https://github.com/agent-of-empires/agent-of-empires))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T04:02:23.544Z  
+> **Harvest Timestamp**: 2026-12-20T21:43:07.541Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Manage multiple Claude Code, OpenCode agents from either TUI or Web for easy access on mobile. Also supports Mistral Vibe, Codex CLI, Gemini CLI, Pi.dev, Copilot CLI, Factory Droid Coding.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 5510 stars
+- **Stars / Engagement**: 5508 stars
 
 ---
 
@@ -1336,16 +1336,13 @@ export function budgetExhausted(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7405** (2026-12-18): **Daemon child still inherits AOE_DAEMON_TOKEN, AOE_DAEMON_PASSPHRASE and AOE_CITYHALL_BUNDLE_TOKEN into spawned agents**
-  *Symptoms*: Raised in review of #7343: these secrets are inherited by spawned agents the same way `AOE_SERVE_PASSPHRASE` was. Decide per variable whether to strip it before the runtime starts.  Follow-up to #6463 / PR #7343.
+- **Issue #7516** (2026-12-20): **Voice mode sends words the user had not finished after a suspend**
+  *Symptoms*: ### What happened?  In `VoiceMode.tsx`, `heard` keeps provisional words after a suspend. If recognition then ends without a new result, `onend` promotes them to final and auto-send, on by default, submits them. Expected: only words the engine finalized are sent.  Also: a queued command removed before its POST returns is lost, so the panel waits forever.  Add a test for each. Follow-up to #6874.  ### aoe version and OS  main, any. Found by source inspection.  _Note: this issue was drafted by Claude Opus 5.5 via back-and-forth with @njbrake. The reasoning and decisions are his; the prose is Claude's._
   **Post-Mortem & Fix Analysis**:
-  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated issue plan by CodeRabbit --> <details> <summary>🔗 Related PRs</summary> <dl> <dd> <br>  agent-of-empires/agent-of-empires#7343 - fix(serve): strip AOE_SERVE_PASSPHRASE from the daemon child environment (`#6463`) [open] </dd> </dl> </details>  --- <details> <summary>📝 Issue Planner</summary> <dl> <dd> <br>  <sub>Check the box below or use the `@coderabbitai plan` command to generate an implementation plan and prompts that you can use with your favorite coding assistant.</sub>  - [ ] <!-- {"checkboxId":"8d4f2b9c-3e1a-4f7c-a9b2-d5e8f1c4a7b9"} --> Create Plan </dd> </dl> </details>   --- <details> <summary> 🧪 Issue enrichment is currently in open beta.</summary> <dl> <dd> <br>   You can configure auto-planning by selecting labels in the issue_enrichment configuration.  To disable automatic issue enrichment, add the following to your `.coderabbit.yaml`: ```yaml issue_enrichment:   auto_enrich:     enabled: false ``` </dd
-  > Folded into #7403. All three variables get stripped: the Daemon needs `AOE_CITYHALL_BUNDLE_TOKEN` once at startup and never needs the other two.  _Note: this comment was drafted by Claude Opus 5.5 via back-and-forth with @njbrake. The reasoning and decisions are his; the prose is Claude's._
+  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated issue plan by CodeRabbit --> <details> <summary>🔗 Related PRs</summary> <dl> <dd> <br>  agent-of-empires/agent-of-empires#6874 - feat(web): add a hands-free voice mode to structured sessions [merged] </dd> </dl> </details>  --- <details> <summary>📝 Issue Planner</summary> <dl> <dd> <br>  <sub>Check the box below or use the `@coderabbitai plan` command to generate an implementation plan and prompts that you can use with your favorite coding assistant.</sub>  - [ ] <!-- {"checkboxId":"8d4f2b9c-3e1a-4f7c-a9b2-d5e8f1c4a7b9"} --> Create Plan </dd> </dl> </details>   --- <details> <summary> 🧪 Issue enrichment is currently in open beta.</summary> <dl> <dd> <br>   You can configure auto-planning by selecting labels in the issue_enrichment configuration.  To disable automatic issue enrichment, add the following to your `.coderabbit.yaml`: ```yaml issue_enrichment:   auto_enrich:     enabled: false ``` </dd> </dl> </details> 
 
-- **Issue #7404** (2026-12-18): **Old tmux server keeps AOE_SERVE_PASSPHRASE until it restarts**
-  *Symptoms*: A tmux server started by a daemon from before #7343 holds `AOE_SERVE_PASSPHRASE` in its global environment, and new panes inherit it until the server restarts. Consider unsetting it in the tmux global environment on daemon start.  Follow-up to #6463 / PR #7343.
-  **Post-Mortem & Fix Analysis**:
-  > Folded into #7403: one fix clears the Daemon's own environment and the tmux server's global environment for all four secrets.  _Note: this comment was drafted by Claude Opus 5.5 via back-and-forth with @njbrake. The reasoning and decisions are his; the prose is Claude's._
+- **Issue #7503** (2026-12-20): **aoe worktree cleanup --force removes the checkouts of live multi-repo sessions**
+  *Symptoms*: ### What happened?  In a repository that a multi-repo session uses, `aoe worktree cleanup` lists that session's checkout under "Orphaned Worktrees (worktree exists but no session)". With `--force`, answering `y` removes it, uncommitted changes included. The session stays and has lost that repository. Commits and the branch remain.  Cause: a multi-repo session's `project_path` is the workspace directory, and its checkouts are one level below. `find_orphaned_worktrees` (`src/session/orphans.rs`) collects only `project_path`, and the recheck in `remove_confirmed_worktrees` (`src/cli/worktree.rs`) asks whether `project_path` is inside the checkout, not the reverse. Neither reads `workspace_info`.  Expected: every checkout in `workspace_info.repos` counts as used, in both places.  ### aoe version and OS  main, any OS. Found by source inspection, not reproduced.  ### AI usage  _Note: this issue was drafted by Claude Opus 5.5 via back-and-forth with @njbrake. The reasoning and decisions are his; the prose is Claude's._
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1362,1644 +1359,1077 @@ export function budgetExhausted(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a65a96bb` (2026-12-18)
-**Commit Message**: fix(session): preserve terminal input ownership (#5083)
+### Incident Patch 1: `f682c35c` (2026-12-20)
+**Commit Message**: fix(session): recover restored tmux name collisions (#7459)
 
-* fix(acp): reconcile operation failures with retained control
+* fix(session): recover restored tmux name collisions
 
-- Preserve ordered completion publication and supervisor-owned live recovery.
-- Block queued prompts until retained callbacks resolve.
-- Retain verified launch ownership and current main diagnostics.
+Refs #7458
 
-* fix(session): reconcile evidence-bound native recovery
+* fix(session): refuse busy or vanished restored shells
 
-- Preserve physical input targeting and current-main lifecycle gates.
-- Keep same-server absence proofs and declared-agent permission responses fenced.
-- Migrate existing takeover, WebSocket and OMP fixtures to current contracts.
+* fix(session): recover lost move-aside receipts
 
-* fix(session): preserve revival across admission
+Keep the planned tmux name visible and accept replay only for the
+same observed shell. Preserve existing overlays and shell-backed rows.
 
-- Keep canonical executable tracking and upstream sandbox admission.
-- Resolve implicit revival hooks without replacing captured ownership.
-- Surface uncertain conversion restarts without discarding runtime state.
+* test: quote restored shell child cleanup on macOS
 
-* fix(session): reconcile terminal handoff ownership
+* fix(recovery): verify restored-shell admission and fixtures
 
-Preserve physical launch receipts while allowing a selector refusal
-to finish without adopting a pane.
+- Bind ready panes to their observed tmux server and refuse ambiguous row IDs.
+- Use a deterministic shell fixture and assert refusal against the exact session.
 
-* fix(acp): preserve failure evidence across close
+* fix(recovery): harden restored-shell receipts
 
-Preserve rejected prompt recovery and hand delivered runner outcomes
-to the terminal publisher before allowing EO
+Reject ambiguous ownership and publish the refreshed pane projection before acknowledging a move.
 
-**File**: `aoe-daemon-client/src/wire.rs` (modified, +3/-0)
+* fix(recovery): guard the restored-shell destination
+
+* fix(recovery): account for live threads during shell admission
+
+* fix(recovery): expose required APIs across the core crate
+
+* fix(recovery): refuse shells with session jobs or command-error hooks
+
+* fix(session): resume automatically after preserving an idle restored shell
+
+* fix(tmux): inspect restored panes without firing display hooks
+
+* 
+
+**File**: `aoe-daemon-client/src/error.rs` (modified, +5/-0)
 ```diff
-@@ -1155,6 +1155,9 @@ pub struct TerminalTarget {
-     /// Foreground identity captured for an already-running, process-confirmed agent.
-     #[serde(default, skip_serializing_if = "Option::is_none")]
-     pub agent_pane_identity: Option<AgentPaneIdentity>,
-+    /// Physical pane confirmed by Ensure, independent of foreground recovery.
-+    #[serde(default, skip_serializing_if = "Option::is_none")]
-+    pub input_pane: Option<crate::LegacyToolObservation>,
- }
- 
- #[derive(Serialize, Deserialize)]
+@@ -48,6 +48,7 @@ pub enum ApiErrorCode {
+     /// A structured session's worker did not come up, or was lost.
+     WorkerNotReady,
+     LaunchIndeterminate,
++    RestoredShellCollision,
+     ManagedResumeRefused(ManagedResumeCause),
+     StartFailed,
+     SandboxLoginRequired,
+@@ -212,6 +213,7 @@ impl ApiErrorCode {
+             Self::ResumeFailed => "resume_failed",
+             Self::WorkerNotReady => "worker_not_ready",
+             Self::LaunchIndeterminate => "launch_indeterminate",
++            Self::RestoredShellCollision => "restored_shell_collision",
+             Self::ManagedResumeRefused(_) => "managed_resume_refused",
+             Self::SandboxLoginRequired => "sandbox_login_required",
+             Self::SandboxLoginUnsupported => "sandbox_login_unsupported",
+@@ -332,6 +334,7 @@ impl ApiErrorCode {
+             | Self::PinNamespaceBusy
+             | Self::ResumeFailed
+             | Self::LaunchIndeterminate
++            | Self::RestoredShellCollision
+             | Self::ManagedResumeRefused(_)
+             | Self::SandboxMigrationDeferred
+             | Self::PurgeFailed
+@@ -514,6 +517,7 @@ impl ApiErrorCode {
+             b"resume_failed" => Self::ResumeFailed,
+             b"worker_not_ready" => Self::WorkerNotReady,
+             b"launch_indeterminate" => Self::LaunchIndeterminate,
++            b"restored_shell_collision" => Self::RestoredShellCollision,
+             b"managed_resume_refused" => Self::ManagedResumeRefused(managed_resume_cause(headers)),
+             b"no_revive" => Self::NoRevive,
+             b"creation_trust_changed" => Self::CreationTrustChanged,
+@@ -949,6 +953,7 @@ mod tests {
+             WorkerNotReady,
+             ManagedResumeRefused(ManagedResumeCause::ExecutionContextUnattested),
+             LaunchIndeterminate,
++            RestoredShellCollision,
+             NoRevive,
+             CreationTrustChanged,
+             CreationCancelled,
 ```
 
-**File**: `docs/guides/configuration.md` (modified, +1/-1)
+**File**: `aoe-daemon-client/src/lib.rs` (modified, +2/-0)
 ```diff
-@@ -496,7 +496,7 @@ vt_live = true
- 
- Detection for the per-option modes (`mouse`, `clipboard`) reads `~/.tmux.conf`, `$XDG_CONFIG_HOME/tmux/tmux.conf`, and `~/.config/tmux/tmux.conf`, looking for a `set` / `setw` of the option. It is deliberately conservative: an option reached via `source-file`, wrapped in `if-shell`, guarded by a false `%if`, or set from inside a key binding (`bind m set -g mouse`) is not detected, and aoe applies its own value. Set the mode to `"disabled"` if you keep yours in one of those places. `/etc/tmux.conf` is not consulted; it is not your file.
- | `socket_name` | unset | Private tmux server name (`tmux -L <name>`), separating AoE from hand-managed sessions. Leave unset to share the default server. Bare names only; `/` or `\` is ignored. Applied at the next AoE start. Global/profile only. |
--| `vt_live` | `true` | Render agent previews and the web dashboard's agent terminal from a persistent VT channel: `tmux pipe-pane` streams the pane into an in-process terminal grid, and on tmux 3.8 or newer keystrokes go back over the same socket (older tmux keeps `send-keys`). The paired host and container shells and every fallback keep tmux's rendered `capture-pane` snapshots to avoid prompt-paint races; there a raw observer retains OSC 52 clipboard forwarding and wakes the capture loop on pane output, without affecting rendering. A split window is composited from `capture-pane` snapshots, with the TUI preview keeping pane 0 on its VT grid. Disabling this setting puts every surface on the slower `capture-pane` / `send-keys` path. Applies in place on the next TUI capture cycle. |
-+| `vt_live` | `true` | Stream agent terminal output through a persistent [VT channel](live-mode.md#the-vt-live-transport). Disabling it switches rendering to `capture-pane` snapshots; it does not change managed input delivery. Applies on the next TUI capture cycle and when a web terminal reconnects. |
- 
- ## systemd
- 
+@@ -202,6 +202,8 @@ fn daemon_status_message(status: StatusCode, code: Option<ApiErrorCode>, body: &
+             "Agent hook paths have not been approved; run `aoe hooks approve` on the Daemon host before launching".into(),
+         Some(ApiErrorCode::LaunchIndeterminate) =>
+             "Launch or readiness could not be verified. Check canonical state before retrying.".into(),
++        Some(ApiErrorCode::RestoredShellCollision) =>
++            "AoE cannot safely move the existing tmux pane. Inspect it before choosing Restart, which can discard work.".into(),
+         Some(ApiErrorCode::SmartRenameSkipped) => {
+             "Auto-name is unavailable for this session; check its repository and tool configuration"
+                 .into()
 ```
 
-**File**: `docs/guides/live-mode.md` (modified, +1/-1)
+**File**: `docs/api.md` (modified, +15/-0)
 ```diff
-@@ -68,7 +68,7 @@ If the session's tmux window is split, by hand or by an agent that spawns a pane
+@@ -1466,6 +1466,7 @@ Before delivery, the HTTP endpoint removes bracketed-paste delimiters and remain
+ | `404` | `{"error": "not_found"}` | No session with that id |
+ | `409` | `{"error": "session_not_running"}` | Session exists but the tmux pane is gone |
+ | `409` | `{"error": "resume_failed", "message": "...", "resume_session_id": "..."}` | Auto-revive tried to resume a stored conversation, but the pane exited during the probe. The ID and failure marker are preserved in this call; the next default revival can start fresh. |
++| `409` | `{"error": "restored_shell_collision", "message": "..."}` | Automatic recovery could not safely free the managed tmux name. No input was sent. |
+ | `409` | `{"error": "session_transient", "status": "..."}` | Session is mid-lifecycle and cannot accept input yet |
+ | `409` | `{"error": "input_line_busy", "message": "..."}` | Claude Code's or Antigravity CLI's input box held text a person typed and had not sent for the whole 3 s wait, so nothing was typed. See below. |
+ | `409` | `{"error": "agent_blocked", "message": "..."}` | The agent's plugin integration declares a blocked marker and its screen matched one, so nothing was typed. Answer the dialog in the terminal, then send the prompt. |
+@@ -1510,6 +1511,20 @@ curl -sS -X POST \
+   "http://localhost:8080/api/sessions/abc123/send"
+ ```
  
- ## The VT live transport
- 
--The TUI's agent preview and the dashboard's agent terminal render through a persistent VT channel by default: `tmux pipe-pane` streams the agent's raw output into an in-process terminal grid, and on tmux 3.8 or newer your keystrokes travel back over the same socket (on older tmux that socket can crash the server when the agent has just exited, so keystrokes stay on `send-keys`). Compared to the polling path (`capture-pane` scrapes plus a `send-keys` fork per keystroke), echo and streaming output land with near-attach latency, agent clipboard writes (OSC 52) reach your clipboard, and a full-screen agent that brackets its repaints in synchronized output is shown only between brackets, never mid-redraw.
-+The TUI's agent preview and the dashboard's agent terminal render through a persistent VT channel by default. `tmux pipe-pane` streams the agent's raw output into an in-process terminal grid instead of polling `capture-pane`. Agent clipboard writes (OSC 52) reach your clipboard, and synchronized output keeps partial repaints off screen. Managed terminal input uses separate tmux commands that check the original pane identity before delivering keys or paste.
- 
- The channel needs tmux 3.4 or newer. A pane that cannot arm one, a grid that could not be seeded or is catching up with a resize, an older tmux, or a non-Unix host falls back to polling automatically: everything still works, with more latency and no synchronized-output hold. A split window is composited from `capture-pane` snapshots, with the TUI preview keeping pane 0 on its VT grid. The paired host and container shells always render from `capture-pane` snapshots, which avoids prompt-paint races. On Unix they arm a raw `pipe-pane` observer that wakes the capture loop on pane output and forwards OSC 52, so an idle shell is not captured repeatedly. If the observer cannot arm, dies, or the pane already has a `pipe-pane` of your own, or the window is split into several panes, they poll on a timer instead.
- 
-```
-
-**File**: `docs/guides/web/terminal.md` (modified, +3/-1)
-```diff
-@@ -8,7 +8,7 @@ For tmux-backed sessions the dashboard renders the agent's pane as a live termin
- 
- The agent pane is streamed the same way on desktop and on a phone. The server renders the pane and pushes its rows over a WebSocket; the dashboard draws them as real text, so scrolling, selection and zoom are the browser's own. There is no xterm.js and no PTY attach.
- 
--Where it can, the server renders from the [VT live transport](../live-mode.md#the-vt-live-transport): the pane's output streams through `tmux pipe-pane` into an in-process terminal grid, a frame is published the moment the grid changes, and on tmux 3.8 or newer keystrokes travel back over the same socket (older tmux keeps `send-keys`). Full-screen agents that bracket each repaint in synchronized output (Claude Code's fullscreen renderer, for example) are published only between brackets, so the page never paints a half-drawn screen. Only rows that changed are sent after the first frame. When the transport is unavailable (tmux older than 3.4, `[tmux] vt_live = false`, a split window, or a pane whose grid could not be seeded), the server falls back to `tmux capture-pane` snapshots on a 50 ms cadence (paired shells capture on pane output instead when their observer is armed) and delivers input with `tmux send-keys`. The fallback cannot withhold a half-drawn repaint. The terminal debug overlay shows which transport a session is using.
-+The server uses the [VT live transport](../live-mode.md#the-vt-live-transport) for output where available. It sends changed rows and withholds partial repaints from agents that use synchronized output. Otherwise it sends `tmux capture-pane` snapshots, which cannot withhold a partial repaint. In either mode, managed keystrokes and paste use tmux commands that check the pane identity. The terminal debug overlay shows which output transport is in use.
- 
- Scrolling up into history widens the window the server sends and surfaces a **Back to live** button; scrolling back to the bottom (or clicking it) returns to the live tail. The agent keeps running while you read.
- 
-@@ -51,6 +51,8 @@ For a sandboxed session, a **Host** / **Container** control on the dock's tab st
- 
- If the WebSocket drops (network blip, tunnel re-auth, daemon restart), the terminal reconnects on a fast-start retry ladder (200ms, 400ms, 800ms, 1.5s, 3s, 6s, 10s) so transient warm-up failures recover in well under five seconds. A **Reconnecting…** banner shows only once a drop outlasts two seconds, so a phone resuming from the background redials quietly, and not while the dashboard's Daemon unreachable banner already says so. Once the ladder is spent, **Connection lost** offers **Retry**; an exited agent shows **Agent exited** with **Restart** instead of looping.
- 
-+Keystrokes typed during a redial are not queued for the new pane.
++### Restored shells on Start, Ensure Agent and Send
 +
- ### Terminal WebSocket close codes
++With tmux 3.4 or later, the Daemon can rename a detached session whose only
++pane has a shell in the foreground, then continue normal conversation resume
++and readiness checks. The shell keeps its process, background jobs and scrollback.
++Send with `revive: false` does not request recovery.
++
++Sandboxed sessions are excluded. An idle host shell cannot prove that the
++agent inside a running container exited. Launching again could start a second
++agent in the same container.
++
++On `409` with `aoe-error-code: restored_shell_collision`, ask the user to
++inspect the pane before choosing Restart. Never restart automatically.
++
+ ## GET /api/sessions/{id}/output
  
- When the browser fails to reach a working terminal, the disconnect banner shows the close code returned by the server:
+ Snapshot of the session's tmux pane. Use this after `send` to read
 ```
 
-**File**: `src/daemon/live.rs` (modified, +3/-0)
+**File**: `docs/guides/live-mode.md` (modified, +9/-0)
 ```diff
-@@ -126,6 +126,9 @@ pub enum LiveServerMessage {
-         #[cfg_attr(feature = "typescript", ts(optional))]
-         owner: Option<LiveOwnerKind>,
-     },
-+    /// The Daemon could not confirm delivery of all bytes in an input frame.
-+    #[serde(rename = "input_unconfirmed")]
-+    InputUnconfirmed,
-     /// An OSC 52 copy from the pane, for the viewer's own clipboard.
-     #[serde(rename = "clipboard")]
-     Clipboard { text: String },
+@@ -37,6 +37,15 @@ that same agent without restarting it. The status bar shows **Pinned**:
+ the preview and input stay on that one pane, even in a split window.
+ Agent clipboard writes are not forwarded until you leave pinned Live Send.
+ 
++If tmux restores a shell in place of the agent, **Open**, **Start**, and
++**Send** can recover automatically on tmux 3.4 or later. When the shell owns
++the foreground of the only pane and no client is attached, AoE can rename
++the tmux session and resume the agent. Background helpers keep running.
++[Sandboxed sessions are excluded](../api.md#restored-shells-on-start-ensure-agent-and-send).
++Find the preserved shell with `tmux list-sessions` on the
++same socket under `restored-shell-<server-pid>-<shell-pid>`. If AoE refuses,
++inspect the pane before choosing **Restart**. Restart can discard work in it.
++
+ Mouse input is forwarded when the pane on screen is a full-screen app that asked for it, so clicks, drags, and the wheel reach tools like lazygit and yazi, and an agent that tracks the pointer receives hover motion. Hold `Shift` to bypass forwarding and use AoE's own selection and copy.
+ 
+ Links in the preview are underlined, and a plain click opens one in your browser, ahead of that forwarding, whenever the preview is on screen. Both a marked-up hyperlink and a bare URL count. Only web links open unless you allow more with [`preview_link_prefixes`](configuration.md#session): with `vscode://file/` allowed, a marked-up hyperlink to `vscode://file/<absolute path>` (optionally `:line` or `:line:column`) opens that file in VS Code. Resting the pointer on one shows its target in the status bar, which is worth a glance: a link's visible text is chosen by whatever is running in the pane. AoE also passes the link to your terminal, so hovering highlights it and your terminal's own gesture still works (and emulators that claim shifted clicks, such as WezTerm and iTerm2, take those before AoE sees them).
 ```
 
-**File**: `src/server/api/sessions/ensure.rs` (modified, +19/-6)
+**File**: `src/process/linux.rs` (modified, +34/-6)
 ```diff
-@@ -135,13 +135,14 @@ pub async fn ensure_tool(
-                 &state,
-                 instance,
-                 crate::session::AuxiliaryTarget::Tool { tool_name },
-+                tool.session_name().to_owned(),
-             )
-             .await
--            .map(|cursor| (tool, created, cursor, identity))
-+            .map(|(cursor, receipt)| (tool, created, cursor, identity, receipt))
-         }
-         Err(error) => Err(error),
-     };
--    let (tool, created, cursor, (lifecycle_generation, profile)) = match result {
-+    let (tool, created, cursor, (lifecycle_generation, profile), receipt) = match result {
-         Ok(tool) => tool,
-         Err(error) => {
-             if let Some(response) = lifecycle_rejection(&state, &error) {
-@@ -185,6 +186,7 @@ pub async fn ensure_tool(
-             agent_process_confirmed: false,
-             agent_pane_id: None,
-             agent_pane_identity: None,
-+            input_pane: Some(receipt),
-         }),
-     )
- }
-@@ -335,7 +337,7 @@ pub(super) async fn agent_target_response(
-         );
-         anyhow::ensure!(!instance.is_structured(), AgentTargetUnavailable);
-         native.configuration(Some(&instance.source_profile))?;
--        let (name, agent_process_confirmed, agent_pane_id, agent_pane_identity) =
-+        let (name, agent_process_confirmed, agent_pane_id, agent_pane_identity, input_pane) =
-             agent_pane_in(&instance, true, |name, pane, confirmed| {
-                 let eligible = already_running && confirmed;
-                 let identity = if eligible && pane.pane_pid.is_some() {
-@@ -354,11 +356,16 @@ pub(super) async fn agent_target_response(
-                 } else {
-                     None
-                 };
-+                let input_pane = crate::tmux::Session::from_name(name)
-+                    .observe_input_pane(&pane.pane_id)
-+                    .ok()
-+                    .filter(|receipt| receipt.identity.pane_pid == pane.pane_pid);
-                 (
-                     name.to_owned(),
-                     confirmed,
-                     eligible.then(|| pane.pane_id.clone()),
-                     identity,
-+                    input_pane,
-                 )
-             })?
-             .ok_or(AgentTargetUnavailable)?;
-@@ -384,6 +391,7 @@ pub(super) async fn agent_target_response(
-                 agent_process_confirmed,
-                 agent_pane_id,
-                 agent_pane_identity,
-+                input_pane,
-             },
-             ownership,
-         ))
-@@ -526,6 +534,7 @@ pub async fn ensure_terminal(
-             index,
-             body.size.map(|size| (size.cols.get(), size.rows.get())),
-             &native,
-+            None,
-         )?;
-         Ok((terminal, created, instance))
-     })
-@@ -544,13 +553,14 @@ pub async fn ensure_terminal(
-                 &state,
-                 instance,
-                 crate::session::AuxiliaryTarget::Host { index },
-+                terminal.name().to_owned(),
-             )
-             .await
--            .map(|cursor| (terminal, created, cursor, identity))
-+            .map(|(cursor, receipt)| (terminal, created, cursor, identity, receipt))
-         }
-         Err(error) => Err(error),
-     };
--    let (terminal, created, cursor, (lifecycle_generation, profile)) = match result {
-+    let (terminal, created, cursor, (lifecycle_generation, profile), receipt) = match result {
-         Ok(result) => result,
-         Err(error) => {
-             if let Some(response) = lifecycle_rejection(&state, &error) {
-@@ -583,6 +593,7 @@ pub async fn ensure_terminal(
-                 agent_process_confirmed: false,
-                 agent_pane_id: None,
-                 agent_pane_identity: None,
-+                input_pane: Some(receipt),
-             }),
-         ),
-     )
-@@ -626,7 +637,9 @@ pub async fn ensure_container_terminal(
-     let size = body.size.map(|size| (size.cols.get(), size.rows.get()));
-     drop(guard);
-     drop(namespace);
--    match crate::server::pane::ensure_native_container_terminal(&state, &id, q.index, size).await {
-+    match crate::server::pane::ensure_native_container_terminal(&state, &id, q.index, size, None)
-+        .await
-+    {
-         Ok((target, cursor)) => {
-             let status = if matches!(&target.status, crate::daemon::TerminalTargetStatus::Created) {
-                 StatusCode::CREATED
-```
-
-**File**: `src/server/api/sessions/lifecycle.rs` (modified, +99/-5)
-```diff
-@@ -2489,6 +2489,7 @@ pub async fn start_session(
-                     None,
-                     RestartOrigin::Explicit,
-                     None,
-+                    None,
-                 ))
-                 .await;
+@@ -2575,8 +2575,7 @@ pub(super) fn runner_group_executing(group: u32) -> anyhow::Result<bool> {
+                 use std::os::unix::fs::MetadataExt as _;
+                 let owner = entry.metadata().ok().map(|metadata| metadata.uid());
+                 if foreign_process_permission_error(&error, owner, unsafe { libc::geteuid() }) {
+-                    // Unreadable stat (hidepid): getpgid needs no /proc access. State is
+-                    // unknown, so a member counts as executing.
++                    // With hidepid, conservatively count members whose state is unknown.
+                     if u32::try_from(unsafe { libc::getpgid(pid as i32) }).ok() == Some(group) {
+                         return Ok(true);
+                     }
+@@ -2585,16 +2584,28 @@ pub(super) fn runner_group_executing(group: u32) -> anyhow::Result<bool> {
+                 return Err(error).context("runner group census unavailable");
              }
-@@ -2575,6 +2576,7 @@ async fn explicit_restart(
-         expected_generation,
-         RestartOrigin::Explicit,
-         swap.as_ref().map(|(_, claim)| claim.clone()),
-+        None,
-     ))
-     .await;
-     if response.status().is_success() {
-@@ -3853,6 +3855,27 @@ pub(super) async fn prepare_agent_session(
-         None,
-         RestartOrigin::Explicit,
-         None,
-+        None,
-+    ))
-+    .await
-+}
-+
-+pub(super) async fn prepare_agent_session_for_send(
-+    state: Arc<AppState>,
-+    id: String,
-+    admission: Arc<super::send::SendAdmission>,
-+) -> axum::response::Response {
-+    Box::pin(prepare_agent_session_inner(
-+        state,
-+        id,
-+        Ok(None),
-+        None,
-+        AgentPreparation::Ensure,
-+        None,
-+        None,
-+        RestartOrigin::Explicit,
-+        None,
-+        Some(admission),
-     ))
-     .await
- }
-@@ -3951,6 +3974,7 @@ pub(super) async fn failover_account_swap_with(
-             generation,
-         },
-         Some(claim.clone()),
-+        None,
-     )
-     .await;
-     after_restart.await;
-@@ -4091,6 +4115,7 @@ pub(crate) async fn recovery_restart(
-         Some(expected_generation),
-         RestartOrigin::StartupRecovery,
-         None,
-+        None,
-     )
-     .await
- }
-@@ -4155,6 +4180,7 @@ async fn prepare_agent_session_inner(
-     expected_generation: Option<u64>,
-     restart_origin: RestartOrigin,
-     failover_claim: Option<Arc<FailoverClaim>>,
-+    send_admission: Option<Arc<super::send::SendAdmission>>,
- ) -> axum::response::Response {
-     let report_start = guarded_start.is_some();
-     let local_start_owner = guarded_start
-@@ -4422,6 +4448,7 @@ async fn prepare_agent_session_inner(
-     let explicit_restart = matches!(restart_origin, RestartOrigin::Explicit);
-     let worker_state = state.clone();
-     let worker_claim = failover_claim.clone();
-+    let worker_send = send_admission.clone();
-     let result = tokio::task::spawn_blocking(move || -> anyhow::Result<_> {
-         use crate::session::SessionStore;
-         let profile = instance.source_profile.clone();
-@@ -4652,6 +4679,9 @@ async fn prepare_agent_session_inner(
-                     .into_iter()
-                     .find(|row| row.id == instance.id)
-                     .ok_or(LifecycleTargetError::Missing)?;
-+                if let Some(admission) = &worker_send {
-+                    admission.check(&native, &snapshot)?;
-+                }
-                 if expected_terminal_profile.is_some() {
-                     snapshot.ensure_startable()?;
-                     check_terminal_start_target(
-@@ -4694,6 +4724,13 @@ async fn prepare_agent_session_inner(
-                         Some(outcome)
-                     } else {
-                         Some(snapshot.capture_revival_target().and_then(|target| {
-+                            if let Some(admission) = &worker_send {
-+                                anyhow::ensure!(
-+                                    target.as_ref().map(|target| target.observation())
-+                                        == admission.pane.as_ref(),
-+                                    crate::session::LifecycleReservationError::Superseded
-+                                );
-+                            }
-                             if target.as_ref().is_some_and(|target| {
-                                 target.state != crate::tmux::utils::PaneProbe::Dead
-                             }) {
-@@ -4723,6 +4760,9 @@ async fn prepare_agent_session_inner(
-                 if worker_state.cityhall_mode && !row.is_structured() {
-                     return Err(LifecycleTargetError::CityHall.into());
-                 }
-+                if let Some(admission) = &worker_send {
-+                    admission.check(&native, row)?;
-+                }
-                 if let Some(body) = &worker_restart {
-                     restart_before = (!row.is_structured()).then(|| Box::new(row.clone()));
-                     row.source_profile.clone_from(&profile);
-@@ -4935,6 +4975,8 @@ async fn prepare_agent_session_inner(
-         .await;
-     let guard = lock.lock().await;
-     let mut restart_identity = None;
-+    let mut send_launch_pane = None;
-+    let final_send_admission = send_admission.clone();
-     let result = match hooked {
-         Ok(Ok(Some((reservation, mut started, native, hooks, conversation_carry)))) => {
-             tokio::task::spawn_blocking(move || -> anyhow::Result<_> {
-@@ -4956,12 +4998,26 @@ async fn prepare_agent_session_inner(
-                     conversation_carry: conversation_carry.1,
-                 };
-                 let mut prior_session_id = None;
--                let outcome = if report_start {
-+                let finalized = if let Some(admission) = &final_send_admission {
-+                   
-```
-
-**File**: `src/server/api/sessions/send.rs` (modified, +315/-47)
-```diff
-@@ -48,11 +48,73 @@ pub(crate) struct TerminalSendError {
- 
- /// Which pane a terminal send types into, and how long it waits there for a draft to clear.
- pub(crate) struct SendPane {
--    /// A pane the caller already checked (MCP's dialog check), addressed instead of the live one.
--    pub checked: Option<String>,
-+    pub checked: Option<CheckedSendPane>,
-     pub draft_wait: std::time::Duration,
- }
- 
-+#[derive(Debug)]
-+pub(crate) struct CheckedSendPane {
-+    id: String,
-+    created: crate::time::Timestamp,
-+    generation: u64,
-+    profile: String,
-+    profile_identity: Option<(u64, u64)>,
-+    physical: crate::session::LegacyToolObservation,
-+}
-+
-+impl CheckedSendPane {
-+    pub(crate) fn capture(
-+        instance: &Instance,
-+        session: &crate::tmux::Session,
-+        pane: &str,
-+    ) -> anyhow::Result<Self> {
-+        let profile_identity = crate::session::Storage::open_reference(&instance.source_profile)
-+            .and_then(|storage| storage.bound_profile_identity())
-+            .ok();
-+        Ok(Self {
-+            id: instance.id.clone(),
-+            created: instance.created_at,
-+            generation: instance.lifecycle_generation,
-+            profile: instance.source_profile.clone(),
-+            profile_identity,
-+            physical: session.observe_input_pane(pane)?,
-+        })
-+    }
-+
-+    #[cfg(test)]
-+    pub(crate) fn pane_id(&self) -> &str {
-+        &self.physical.identity.pane_id
-+    }
-+
-+    fn check(
-+        &self,
-+        native: &crate::server::session_store::NativeSessionStore,
-+        row: &Instance,
-+    ) -> anyhow::Result<()> {
-+        anyhow::ensure!(
-+            self.generation == row.lifecycle_generation,
-+            crate::session::LifecycleReservationError::Superseded
-+        );
-+        self.check_scope(native, row)
-+    }
-+
-+    fn check_scope(
-+        &self,
-+        native: &crate::server::session_store::NativeSessionStore,
-+        row: &Instance,
-+    ) -> anyhow::Result<()> {
-+        use crate::session::SessionStore;
-+        anyhow::ensure!(
-+            self.id == row.id
-+                && self.created == row.created_at
-+                && self.profile == row.source_profile
-+                && self.profile_identity == Some(native.storage().bound_profile_identity()?),
-+            crate::session::LifecycleReservationError::Superseded
-+        );
-+        Ok(())
-+    }
-+}
-+
- impl SendPane {
-     /// The session's live pane, with [`INPUT_LINE_WAIT`] for a draft.
-     pub(crate) const LIVE: SendPane = SendPane {
-@@ -88,6 +150,103 @@ pub(crate) async fn send_terminal_message(
-     })
- }
- 
-+pub(super) struct SendAdmission {
-+    row: Instance,
-+    profile_identity: (u64, u64),
-+    pub(super) pane: Option<crate::session::LegacyToolObservation>,
-+    pub(super) live_pane: Option<crate::session::LegacyToolObservation>,
-+}
-+
-+impl SendAdmission {
-+    fn capture(row: Instance) -> anyhow::Result<Self> {
-+        let storage = crate::session::Storage::open_reference(&row.source_profile)?;
-+        let pane = row.capture_revival_target()?;
-+        let live_pane = if pane
-+            .as_ref()
-+            .is_some_and(|target| target.state == crate::tmux::utils::PaneProbe::Alive)
-+        {
-+            let session = row.tmux_session()?;
-+            let target =
-+                session.live_pane_target_with_deadline(&crate::tmux::TmuxCommandDeadline::new())?;
-+            Some(session.observe_input_pane(&target)?)
-+        } else {
-+            None
-+        };
-+        Ok(Self {
-+            profile_identity: storage.bound_profile_identity()?,
-+            pane: pane.map(|target| target.observation().clone()),
-+            live_pane,
-+            row,
-+        })
-+    }
-+
-+    pub(super) fn check(
-+        &self,
-+        native: &crate::server::session_store::NativeSessionStore,
-+        row: &Instance,
-+    ) -> anyhow::Result<()> {
-+        self.check_identity(native, row, self.row.lifecycle_generation)?;
-+        anyhow::ensure!(
-+            self.row.conversation_state().matches(row),
-+            crate::session::LifecycleReservationError::Superseded
-+        );
-+        self.check_launch_fields(row)
-+    }
-+
-+    fn check_launch_fields(&self, row: &Instance) -> anyhow::Result<()> {
-+        anyhow::ensure!(
-+            self.row.tool == row.tool
-+                && self.row.detect_as == row.detect_as
-+                && self.row.command == row.command
-+                && self.row.extra_args == row.extra_args
-+                && self.row.agent_provider == row.agent_provider
-+                && self.row.project_path == row.project_path
-+                && self.row.is_sandboxed() == row.is_sandboxed(),
-+            crate::session::LifecycleReservationError::Superseded
-+        );
-+        Ok(())
-+    }
-+
-+    pub(super) fn check_after_hooks(
-+        &self,
-+        native: &crate::server::session_store::NativeSessionStore,
-+        row: &Instance,
-+        generation: u64,
-+    ) -> anyhow::Result<()> {
-+        self.check_identi
-```
-
----
-
-### Incident Patch 2: `fb45749c` (2026-12-18)
-**Commit Message**: fix(acp): stop setsid and group descendants on runner and terminal teardown (#7349)
-
-* fix(process): stop setsid descendants on supervisor teardown
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-* fix(acp): route supervisor stop through descendant-aware signalling
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-* fix(acp): kill the terminal child's process group on teardown
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-* fix(acp): disarm terminal group kill guard after the leader is reaped
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-* fix(process): give up on descendants that outlive SIGKILL
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-* fix(process): release unused descendant handle reservation after capture
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-* test(acp): bound runner waits and clean up failed escapee setup
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-* test(acp): observe group survival over a window and pass pid path as argument
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-* fix(acp): reap the terminal leader while draining its pipes
-
-Draining to EOF before wait() hangs when a pipe holder exits o
-
-**File**: `src/acp/runner_lifecycle.rs` (modified, +240/-15)
-```diff
-@@ -884,6 +884,8 @@ pub enum StopDecision {
- /// Runtime process-group signalling and exit proof.
- pub trait ProcessControl: Send + Sync + 'static {
-     fn is_alive(&self, identity: RunnerIdentity) -> bool;
-+    /// Snapshots the runner's descendants before anything can reparent them.
-+    fn capture_stop(&self, _identity: RunnerIdentity) {}
-     fn terminate_group(&self, identity: RunnerIdentity);
-     fn kill_group(&self, identity: RunnerIdentity);
-     fn forget(&self, identity: RunnerIdentity);
-@@ -902,7 +904,7 @@ pub trait ProcessControl: Send + Sync + 'static {
- 
- #[derive(Default)]
- pub struct SystemProcessControl {
--    guards: std::sync::Mutex<HashMap<RunnerIdentity, crate::process::RunnerProcessGuard>>,
-+    guards: std::sync::Mutex<HashMap<RunnerIdentity, Arc<crate::process::RunnerProcessGuard>>>,
- }
- 
- impl SystemProcessControl {
-@@ -911,17 +913,20 @@ impl SystemProcessControl {
-         identity: RunnerIdentity,
-         action: impl FnOnce(&crate::process::RunnerProcessGuard) -> anyhow::Result<T>,
-     ) -> anyhow::Result<T> {
--        let mut guards = self
--            .guards
--            .lock()
--            .map_err(|_| anyhow::anyhow!("runner guard lock poisoned"))?;
--        if let std::collections::hash_map::Entry::Vacant(entry) = guards.entry(identity) {
--            entry.insert(crate::process::RunnerProcessGuard::capture(
--                identity.pid,
--                identity.birth_fingerprint,
--            )?);
--        }
--        action(&guards[&identity])
-+        let guard = {
-+            let mut guards = self
-+                .guards
-+                .lock()
-+                .map_err(|_| anyhow::anyhow!("runner guard lock poisoned"))?;
-+            if let std::collections::hash_map::Entry::Vacant(entry) = guards.entry(identity) {
-+                entry.insert(Arc::new(crate::process::RunnerProcessGuard::capture(
-+                    identity.pid,
-+                    identity.birth_fingerprint,
-+                )?));
-+            }
-+            Arc::clone(&guards[&identity])
-+        };
-+        action(&guard)
-     }
- }
- 
-@@ -930,18 +935,28 @@ impl ProcessControl for SystemProcessControl {
-         if identity.pid == 0 {
-             return false;
-         }
--        self.with_guard(identity, |guard| guard.executing())
-+        self.with_guard(identity, |guard| guard.stop_executing())
-             .unwrap_or(true)
-     }
- 
-+    fn capture_stop(&self, identity: RunnerIdentity) {
-+        if identity.pid == 0 {
-+            return;
-+        }
-+        let _ = self.with_guard(identity, |guard| {
-+            guard.capture_stop();
-+            Ok(())
-+        });
-+    }
-+
-     fn terminate_group(&self, identity: RunnerIdentity) {
--        if let Err(error) = self.with_guard(identity, |guard| guard.signal(libc::SIGTERM)) {
-+        if let Err(error) = self.with_guard(identity, |guard| guard.signal_stop(libc::SIGTERM)) {
-             tracing::warn!(pid = identity.pid, %error, "runner termination unproven");
-         }
-     }
- 
-     fn kill_group(&self, identity: RunnerIdentity) {
--        if let Err(error) = self.with_guard(identity, |guard| guard.signal(libc::SIGKILL)) {
-+        if let Err(error) = self.with_guard(identity, |guard| guard.signal_stop(libc::SIGKILL)) {
-             tracing::warn!(pid = identity.pid, %error, "runner termination unproven");
-         }
-     }
-@@ -2070,6 +2085,216 @@ mod tests {
-         RunnerIdentity::unattested(pid, generation)
-     }
- 
-+    /// A runner shell with a `setsid` child running `setup` then blocking. Kills the child
-+    /// on drop only while its birth identity still matches.
-+    #[cfg(any(target_os = "linux", target_os = "macos"))]
-+    struct Escapee {
-+        runner: std::process::Child,
-+        child: u32,
-+        birth: crate::process::ProcessBirthIdentity,
-+        id: RunnerIdentity,
-+    }
-+
-+    /// Cleans up a half-started `Escapee` when setup panics before `Self` exists.
-+    #[cfg(any(target_os = "linux", target_os = "macos"))]
-+    struct SetupGuard {
-+        runner: Option<std::process::Child>,
-+        child: Option<u32>,
-+    }
-+
-+    #[cfg(any(target_os = "linux", target_os = "macos"))]
-+    impl Drop for SetupGuard {
-+        fn drop(&mut self) {
-+            if let Some(runner) = &mut self.runner {
-+                let _ = runner.kill();
-+                let _ = runner.wait();
-+            }
-+            if let Some(child) = self.child {
-+                unsafe { libc::kill(child as i32, libc::SIGKILL) };
-+            }
-+        }
-+    }
-+
-+    #[cfg(any(target_os = "linux", target_os = "macos"))]
-+    impl Escapee {
-+        fn spawn(setup: &str) -> Self {
-+            use std::io::{BufRead, BufReader};
-+            use std::os::unix::process::CommandExt;
-+            use std::process::{Command, Stdio};
-+            let mut guard = SetupGuard {
-+                runner: None,
-+                child: None,
-+            };
-+            let runner = Command::new("sh")
-+                .arg("-c")
-+                .a
-```
-
-**File**: `src/acp/supervisor/teardown.rs` (modified, +4/-0)
-```diff
-@@ -1077,6 +1077,9 @@ impl<S: BroadcastSink> Supervisor<S> {
-                 }
-                 drop(workers);
-                 worker_registry::clear_restart_marker(session_id);
-+                if let Some(identity) = identity {
-+                    self.process_control.capture_stop(identity);
-+                }
-                 retire_registered_clients(&self.lifecycle, &lease).await;
-                 let settlement = tear_down_lease(&*self.process_control, &lease, false).await;
-                 self.settle_sweeping_if_owed(&lease, settlement).await;
-@@ -1144,6 +1147,7 @@ impl<S: BroadcastSink> Supervisor<S> {
-                 drop(workers);
-                 worker_registry::clear_restart_marker(session_id);
-                 if let Some(lease) = lease {
-+                    self.process_control.capture_stop(identity);
-                     retire_registered_clients(&self.lifecycle, &lease).await;
-                     let settlement = tear_down_lease(&*self.process_control, &lease, false).await;
-                     self.settle_sweeping_if_owed(&lease, settlement).await;
-```
-
-**File**: `src/acp/terminal_handler.rs` (modified, +152/-16)
-```diff
-@@ -5,6 +5,7 @@ use std::process::Stdio;
- use std::sync::Arc;
- 
- use thiserror::Error;
-+use tokio::io::AsyncReadExt;
- use tokio::process::Command;
- use tokio::sync::Mutex;
- use tracing::info;
-@@ -101,7 +102,7 @@ impl TerminalManager {
-             "terminal/create"
-         );
- 
--        let child = match sandbox {
-+        let mut child = match sandbox {
-             Some(s) => {
-                 let runtime = crate::containers::get_container_runtime();
-                 let binary = runtime.base.binary;
-@@ -112,6 +113,8 @@ impl TerminalManager {
-                     .stdout(Stdio::piped())
-                     .stderr(Stdio::piped())
-                     .kill_on_drop(true);
-+                #[cfg(unix)]
-+                cmd.process_group(0);
-                 for (k, v) in &env.inherit {
-                     cmd.env(k, v);
-                 }
-@@ -120,24 +123,49 @@ impl TerminalManager {
-                 }
-                 cmd.spawn()?
-             }
--            None => Command::new(command)
--                .args(&args)
--                .current_dir(&cwd)
--                .stdin(Stdio::null())
--                .stdout(Stdio::piped())
--                .stderr(Stdio::piped())
--                // Kill the child if the prompt task is dropped on a
--                // force-stop / cancel-escalation worker teardown.
--                .kill_on_drop(true)
--                .spawn()?,
-+            None => {
-+                let mut cmd = Command::new(command);
-+                cmd.args(&args)
-+                    .current_dir(&cwd)
-+                    .stdin(Stdio::null())
-+                    .stdout(Stdio::piped())
-+                    .stderr(Stdio::piped())
-+                    .kill_on_drop(true);
-+                #[cfg(unix)]
-+                cmd.process_group(0);
-+                cmd.spawn()?
-+            }
          };
- 
--        // Drain stdout, stderr, and wait() concurrently; sequential reads deadlock on a full pipe.
--        let raw = child.wait_with_output().await?;
-+        // A dropped future (force-stop / cancel-escalation) must take the
-+        // child's descendants down too; `kill_on_drop` only reaches the child.
-+        let mut group = GroupKillGuard(child.id());
-+        let (mut stdout, mut stderr) = (Vec::new(), Vec::new());
-+        let (mut out_pipe, mut err_pipe) = (child.stdout.take(), child.stderr.take());
-+        // Drain both pipes concurrently; sequential reads deadlock on a full pipe.
-+        tokio::try_join!(
-+            async {
-+                match out_pipe.as_mut() {
-+                    Some(p) => p.read_to_end(&mut stdout).await.map(drop),
-+                    None => Ok(()),
-+                }
-+            },
-+            async {
-+                match err_pipe.as_mut() {
-+                    Some(p) => p.read_to_end(&mut stderr).await.map(drop),
-+                    None => Ok(()),
-+                }
-+            },
-+        )?;
-+        // An unreaped leader keeps its pgid reserved, so the guard stays safe until wait() returns.
-+        let status = child.wait().await;
-+        // Reaped: the pid may be recycled, so do not killpg it.
-+        group.disarm();
-+        let status = status?;
-         let output = TerminalOutput {
--            stdout: String::from_utf8_lossy(&raw.stdout).into_owned(),
--            stderr: String::from_utf8_lossy(&raw.stderr).into_owned(),
--            exit_code: raw.status.code(),
-+            stdout: String::from_utf8_lossy(&stdout).into_owned(),
-+            stderr: String::from_utf8_lossy(&stderr).into_owned(),
-+            exit_code: status.code(),
-         };
- 
-         self.inner.lock().await.outputs.insert(id.clone(), output);
-@@ -160,10 +188,118 @@ impl TerminalManager {
-     }
- }
- 
-+/// SIGKILLs the child's process group on drop unless disarmed.
-+struct GroupKillGuard(Option<u32>);
-+
-+impl GroupKillGuard {
-+    fn disarm(&mut self) {
-+        self.0 = None;
-+    }
-+}
-+
-+impl Drop for GroupKillGuard {
-+    fn drop(&mut self) {
-+        if let Some(pgid) = self.0 {
-+            crate::process::worker::kill_process_group(pgid);
-+        }
-+    }
-+}
-+
- #[cfg(test)]
- mod tests {
-     use super::*;
- 
-+    /// Dropping `create_and_run` must kill the command's descendants, not
-+    /// only the command itself.
-+    #[tokio::test]
-+    async fn dropped_run_kills_descendants() {
-+        let _env = crate::session::test_support::EnvGuard::read_lock();
-+        let dir = tempfile::tempdir().unwrap();
-+        let pidfile = dir.path().join("pid");
-+        let script = r#"sleep 600 & echo $! > "$1"; wait"#.to_string();
-+        let mgr = TerminalManager::new();
-+        let cwd = dir.path().to_path_buf();
-+        let path = pidfile.display().to_string();
-+        let task = tokio::spawn(async move {
-+            mgr.create_and_run(
-+                "s-orphan",
-+                "sh",
-+                vec!["-c".into(), script, "sh".into(), path],
-+                cwd,
-+                None,
-+            )
-+            .await
-+        });
-+        
-```
-
-**File**: `src/process/mod.rs` (modified, +206/-1)
-```diff
-@@ -1747,8 +1747,24 @@ pub(crate) struct RunnerProcessGuard {
-     members: parking_lot::Mutex<RunnerMembers>,
-     #[cfg(target_os = "linux")]
-     group_anchor: Option<platform::ProcessHandle>,
-+    /// Descendants captured by the first supervisor stop signal; `None` until then.
-+    #[cfg(any(target_os = "linux", target_os = "macos"))]
-+    stop: parking_lot::Mutex<Option<StopState>>,
- }
- 
-+/// Descendants held across the TERM and KILL calls of one supervisor teardown.
-+#[cfg(any(target_os = "linux", target_os = "macos"))]
-+struct StopState {
-+    descendants: Vec<Descendant>,
-+    reservation: Option<HandleReservation<'static>>,
-+    term_sent: bool,
-+    killed_at: Option<Instant>,
-+}
-+
-+/// How long a captured descendant may outlive SIGKILL before teardown gives up on it.
-+#[cfg(any(target_os = "linux", target_os = "macos"))]
-+const DESCENDANT_KILL_GRACE: Duration = Duration::from_secs(5);
-+
- /// Upper bound on handles kept for escaped descendants.
- #[cfg(any(target_os = "linux", target_os = "macos"))]
- const MAX_DESCENDANT_HANDLES: usize = 256;
-@@ -1787,6 +1803,14 @@ impl<'a> HandleReservation<'a> {
-         });
-         Self { granted, pool }
-     }
-+
-+    /// Gives everything above `keep` back to the pool.
-+    fn shrink_to(&mut self, keep: usize) {
-+        let excess = self.granted.saturating_sub(keep);
-+        self.pool
-+            .fetch_sub(excess, std::sync::atomic::Ordering::SeqCst);
-+        self.granted -= excess;
-+    }
- }
- 
- #[cfg(any(target_os = "linux", target_os = "macos"))]
-@@ -1870,6 +1894,7 @@ impl RunnerProcessGuard {
-                 members: parking_lot::Mutex::new(RunnerMembers::default()),
-                 #[cfg(target_os = "linux")]
-                 group_anchor,
-+                stop: parking_lot::Mutex::new(None),
-             };
-             if !obsolete {
-                 #[cfg(target_os = "linux")]
-@@ -2001,6 +2026,116 @@ impl RunnerProcessGuard {
-         runner_group_executing(self.pid)
-     }
- 
-+    /// Whether the runner or a descendant captured by `signal_stop` still executes.
-+    pub(crate) fn stop_executing(&self) -> anyhow::Result<bool> {
-+        if self.executing()? {
-+            return Ok(true);
-+        }
-+        #[cfg(any(target_os = "linux", target_os = "macos"))]
-+        if let Some(state) = self.stop.lock().as_mut() {
-+            let up = state
-+                .descendants
-+                .iter()
-+                .any(|descendant| !descendant.handle.physically_exited().unwrap_or(false));
-+            if up {
-+                if state
-+                    .killed_at
-+                    .is_none_or(|at| at.elapsed() < DESCENDANT_KILL_GRACE)
-+                {
-+                    return Ok(true);
-+                }
-+                let pids: Vec<u32> = state
-+                    .descendants
-+                    .iter()
-+                    .filter(|d| !d.handle.physically_exited().unwrap_or(false))
-+                    .map(|d| d.pid)
-+                    .collect();
-+                tracing::warn!(
-+                    target: "process.reap",
-+                    pid = self.pid,
-+                    descendants = ?pids,
-+                    "captured descendant outlived SIGKILL"
-+                );
-+            }
-+            // Keep the `Some` so a retry does not rescan.
-+            state.descendants.clear();
-+            state.reservation = None;
-+        }
-+        Ok(false)
-+    }
-+
-+    /// Snapshots the runner's descendants once; later calls and `signal_stop` reuse it.
-+    pub(crate) fn capture_stop(&self) {
-+        #[cfg(any(target_os = "linux", target_os = "macos"))]
-+        {
-+            let mut stop = self.stop.lock();
-+            if stop.is_some() {
-+                return;
-+            }
-+            let mut reservation = HandleReservation::take(
-+                &RESERVED_HANDLES,
-+                MAX_DESCENDANT_HANDLES,
-+                platform::descriptor_budget(),
-+            );
-+            let (descendants, unproven) =
-+                discovery_or_incomplete(self.pid, self.capture_descendants(reservation.granted));
-+            if unproven {
-+                tracing::warn!(
-+                    target: "process.reap",
-+                    pid = self.pid,
-+                    "some descendants could not be captured; a setsid child may survive"
-+                );
-+            }
-+            reservation.shrink_to(descendants.len());
-+            *stop = Some(StopState {
-+                reservation: (!descendants.is_empty()).then_some(reservation),
-+                descendants,
-+                term_sent: false,
-+                killed_at: None,
-+            });
-+        }
-+    }
-+
-+    /// Signals the runner group and the descendants captured before the first signal, so a
-+    /// `setsid` child dies with its runner. The group error is returned after both paths ran.
-+    pub(crate) fn signal_stop(&self, signal: i32) -> anyhow::Result<()> {
-+        #[cfg(any(target_os = "linux", target_os = "macos"))]
-+        {
-+      
-```
-
----
-
-### Incident Patch 3: `cd53e077` (2026-12-19)
-**Commit Message**: fix(daemon): replace serve.token and other secret files atomically as 0600 (#7342)
-
-* test(tui): pin the repo trust refusal for a skipped or unreviewable prompt
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-* test(e2e): assert passphrase login leaves no secret in debug.log
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-* test(runtime): pin owner-only creation, sandbox and diagnostics frames on the runtime stream
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-* test(push): pin subscribe endpoint validation, owner checks and 0600 key files
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-* test(login): pin the 429 lockout and 401 refusal of POST /api/login
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-* test(login): pin the IP and session lockouts of POST /api/login/elevate
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-* test(login): pin that an expired session or page ticket is not valid
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-* test(auth): pin that a locked IP is refused even with a valid bearer
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-* test(logging): pin owner-only mode on fresh and pre-existing log fil
-
-**File**: `src/daemon/access_token.rs` (modified, +45/-12)
-```diff
-@@ -119,7 +119,15 @@ impl TokenManager {
- 
-         // Persist to disk
-         if let Ok(app_dir) = crate::session::get_app_dir() {
--            write_secret_file(&app_dir.join("serve.token"), &new_token).await;
-+            let path = app_dir.join("serve.token");
-+            if let Err(error) = try_write_secret_file(&path, &new_token).await {
-+                tracing::warn!(target: "auth.token", path = %path.display(), %error, "failed to persist rotated token; removing the stale file");
-+                if let Err(error) = tokio::fs::remove_file(&path).await {
-+                    if error.kind() != std::io::ErrorKind::NotFound {
-+                        tracing::warn!(target: "auth.token", path = %path.display(), %error, "could not remove the stale token file");
-+                    }
-+                }
-+            }
-         }
- 
-         info!(
-@@ -201,17 +209,27 @@ pub(crate) async fn write_secret_file(path: &std::path::Path, contents: &str) {
- 
- #[cfg(unix)]
- async fn try_write_secret_file(path: &std::path::Path, contents: &str) -> std::io::Result<()> {
--    use tokio::io::AsyncWriteExt;
--    let mut file = tokio::fs::OpenOptions::new()
--        .write(true)
--        .create(true)
--        .truncate(true)
--        .mode(0o600)
--        .open(path)
--        .await?;
--    file.write_all(contents.as_bytes()).await?;
--    // write_all can return while the blocking write is still queued.
--    file.flush().await
-+    let (dir, name) = path
-+        .parent()
-+        .zip(path.file_name())
-+        .ok_or_else(|| std::io::Error::other("secret file path has no parent"))?;
-+    let (dir, name, bytes) = (
-+        dir.to_owned(),
-+        name.to_owned(),
-+        contents.as_bytes().to_vec(),
-+    );
-+    // A fresh 0600 inode keeps the new contents out of the old, looser file.
-+    tokio::task::spawn_blocking(move || {
-+        crate::session::replace_file_no_follow_as(
-+            &dir,
-+            std::path::Path::new(&name),
-+            &bytes,
-+            nix::sys::stat::Mode::from_bits_truncate(0o600),
-+        )
-+    })
-+    .await
-+    .map_err(std::io::Error::other)?
-+    .map_err(|error| std::io::Error::other(format!("{error:#}")))
- }
- 
- #[cfg(not(unix))]
-@@ -345,6 +363,12 @@ mod tests {
-         assert_eq!(mgr.validate(&current).await, (true, false));
-     }
- 
-+    #[cfg(unix)]
-+    fn mode(path: &std::path::Path) -> u32 {
-+        use std::os::unix::fs::PermissionsExt;
-+        std::fs::metadata(path).unwrap().permissions().mode() & 0o777
-+    }
-+
-     #[tokio::test]
-     async fn load_or_generate_token_is_stable_across_restarts_but_rotates_when_idle() {
-         let dir = tempfile::tempdir().unwrap();
-@@ -354,20 +378,29 @@ mod tests {
-         // First start generates and persists a token.
-         let first = load_or_generate_token_at(&path, day).await;
-         assert!(is_valid_token_format(&first));
-+        #[cfg(unix)]
-+        assert_eq!(mode(&path), 0o600);
- 
-         // Reuse refreshes last use, rather than retaining the creation timestamp.
-         let backdated = std::time::SystemTime::now() - std::time::Duration::from_secs(23 * 60 * 60);
-         std::fs::File::open(&path)
-             .unwrap()
-             .set_modified(backdated)
-             .unwrap();
-+        #[cfg(unix)]
-+        {
-+            use std::os::unix::fs::PermissionsExt;
-+            std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o644)).unwrap();
-+        }
-         let reused = load_or_generate_token_at(&path, day).await;
-         assert_eq!(
-             reused, first,
-             "a restart within the window must reuse the token"
-         );
-         let refreshed = std::fs::metadata(&path).unwrap().modified().unwrap();
-         assert!(refreshed > backdated, "reuse must refresh the mtime");
-+        #[cfg(unix)]
-+        assert_eq!(mode(&path), 0o600, "reuse must tighten a loosened file");
- 
-         // A zero window makes expiration independent of filesystem precision.
-         let rotated = load_or_generate_token_at(&path, std::time::Duration::ZERO).await;
-```
-
-**File**: `src/logging.rs` (modified, +22/-0)
-```diff
-@@ -1166,6 +1166,28 @@ mod tests {
+-        let mut fields = stat_fields(&bytes[..size])?;
+-        let state = fields.next().context("missing process state")?;
+-        let process_group = parse_process_group(fields.nth(1).context("missing process group")?)?;
+-        if process_group == Some(group) && state != "Z" {
++        if stat_group_executing(&bytes[..size], group)? {
+             return Ok(true);
          }
      }
+     Ok(false)
+ }
  
-+    #[cfg(unix)]
++fn stat_group_executing(stat: &[u8], group: u32) -> anyhow::Result<bool> {
++    let mut fields = stat_fields(stat)?;
++    let state = fields.next().context("missing process state")?;
++    let pgid = fields.nth(1).context("missing process group")?;
++    if parse_process_group(pgid)? != Some(group) {
++        return Ok(false);
++    }
++    if state != "Z" {
++        return Ok(true);
++    }
++    // /proc lists thread-group leaders. The leader can exit before its threads.
++    let threads: u32 = fields.nth(14).context("missing thread count")?.parse()?;
++    Ok(threads > 1)
++}
++
+ pub(super) fn launched_process_matches(
+     pid: u32,
+     entry: &str,
+@@ -3136,6 +3147,12 @@ pub(super) fn boot_id() -> Option<String> {
+         .filter(|s| !s.is_empty())
+ }
+ 
++pub(super) fn shell_leads_foreground_session(pid: u32) -> anyhow::Result<bool> {
++    let stat = fs::read(format!("/proc/{pid}/stat"))?;
++    let sid = stat_fields(&stat)?.nth(3).context("missing session ID")?;
++    Ok(parse_process_group(sid)? == Some(pid) && stat_foreground_group(&stat)? == Some(pid))
++}
++
+ pub(super) fn foreground_group_leader(pane_pid: u32) -> anyhow::Result<Option<u32>> {
+     let stat = match fs::read(format!("/proc/{pane_pid}/stat")) {
+         Ok(stat) => stat,
+@@ -3396,6 +3413,17 @@ mod tests {
+         assert!(stat_executing(b"7 aoe").is_err());
+     }
+ 
 +    #[test]
-+    fn log_file_is_owner_only_whether_fresh_or_pre_existing() {
-+        use std::os::unix::fs::PermissionsExt;
-+        let tmp = tempfile::tempdir().unwrap();
-+        let policy = RotationPolicy {
-+            kind: RotationKind::Size,
-+            max_size_bytes: 1 << 30,
-+            keep_count: 2,
-+        };
-+        let fresh = tmp.path().join("fresh.log");
-+        let existing = tmp.path().join("existing.log");
-+        std::fs::write(&existing, b"old").unwrap();
-+        std::fs::set_permissions(&existing, std::fs::Permissions::from_mode(0o644)).unwrap();
-+
-+        for path in [&fresh, &existing] {
-+            let _w = SizeRotatingWriter::new(path.clone(), policy).unwrap();
-+            let mode = std::fs::metadata(path).unwrap().permissions().mode() & 0o777;
-+            assert_eq!(mode, 0o600, "{}", path.display());
++    fn process_group_counts_threads_behind_a_zombie_leader() {
++        for (threads, executing) in [(1, false), (2, true)] {
++            let stat = format!("7 (leader) Z 1 7 6 0 -1 0 0 0 0 0 0 0 0 0 0 0 {threads}");
++            assert_eq!(stat_group_executing(stat.as_bytes(), 7).unwrap(), executing);
++            assert!(!stat_group_executing(stat.as_bytes(), 6).unwrap());
 +        }
++        assert!(stat_group_executing(b"7 (leader) Z 1 7 6", 7).is_err());
++        assert!(stat_group_executing(b"8 (job) T 7 8 7", 8).unwrap());
 +    }
 +
      #[test]
-     fn redact_strips_secret_values_and_keeps_keys() {
-         let cases = [
+     fn process_group_field_tolerates_a_process_mid_exit() {
+         assert_eq!(parse_process_group("-1").unwrap(), None);
 ```
 
-**File**: `src/server/api/system.rs` (modified, +42/-0)
+**File**: `src/process/macos.rs` (modified, +5/-0)
 ```diff
-@@ -4815,4 +4815,46 @@ mod tests {
-         assert_eq!(body["error"], "not_found");
-         assert!(!profiles.join("fresh").exists());
-     }
-+
-+    #[cfg(unix)]
-+    async fn browse(
-+        state: &Arc<AppState>,
-+        path: &std::path::Path,
-+        limit: Option<usize>,
-+        show_hidden: bool,
-+    ) -> (StatusCode, serde_json::Value) {
-+        let query = BrowseQuery {
-+            path: path.to_string_lossy().into_owned(),
-+            limit,
-+            filter: None,
-+            show_hidden,
-+        };
-+        let response = browse_filesystem(State(state.clone()), axum::extract::Query(query))
-+            .await
-+            .into_response();
-+        let status = response.status();
-+        let body = to_bytes(response.into_body(), 1 << 20).await.unwrap();
-+        (status, serde_json::from_slice(&body).unwrap())
-+    }
-+
-+    #[cfg(unix)]
-+    #[tokio::test]
-+    #[serial_test::serial]
-+    async fn browse_filesystem_refuses_paths_that_resolve_outside_home() {
-+        let tmp = tempfile::TempDir::new().unwrap();
-+        let root = tmp.path().canonicalize().unwrap();
-+        let (home, outside) = (root.join("home"), root.join("outside"));
-+        std::fs::create_dir(&home).unwrap();
-+        std::fs::create_dir(&outside).unwrap();
-+        std::os::unix::fs::symlink(&outside, home.join("escape")).unwrap();
-+        let _home = crate::session::test_support::isolate_home(&home);
-+        let state = crate::server::test_support::build_test_app_state(Vec::new());
-+        for path in [outside, home.join("escape")] {
-+            let (status, body) = browse(&state, &path, None, false).await;
-+            assert_eq!(status, StatusCode::BAD_REQUEST, "{}", path.display());
-+            assert_eq!(body["message"], "Path is outside the home directory");
-+        }
-+        let (status, _) = browse(&state, &home, None, false).await;
-+        assert_eq!(status, StatusCode::OK);
-+    }
+@@ -2212,6 +2212,11 @@ pub(super) fn process_parent(pid: u32) -> anyhow::Result<Option<u32>> {
+     Ok(process_membership(pid)?.map(|info| info.pbi_ppid))
  }
+ 
++pub(super) fn shell_leads_foreground_session(pid: u32) -> anyhow::Result<bool> {
++    let shell = nix::unistd::Pid::from_raw(pid as i32);
++    Ok(foreground_group_leader(pid)? == Some(pid) && nix::unistd::getsid(Some(shell))? == shell)
++}
++
+ pub(super) fn foreground_group_leader(pane_pid: u32) -> anyhow::Result<Option<u32>> {
+     let Some(info) = process_membership(pane_pid)? else {
+         return Ok(None);
 ```
 
-**File**: `src/server/auth.rs` (modified, +48/-0)
+**File**: `src/process/mod.rs` (modified, +14/-1)
 ```diff
-@@ -1314,6 +1314,54 @@ mod tests {
+@@ -2860,7 +2860,7 @@ pub fn parent_and_argv0(pid: u32) -> Option<(u32, String)> {
+ 
+ /// Read the controlling terminal's foreground group ID, which is its leader's PID.
+ /// A group can outlive its leader; callers needing a live process must verify it.
+-pub(crate) fn foreground_group_leader(pane_pid: u32) -> anyhow::Result<Option<u32>> {
++pub fn foreground_group_leader(pane_pid: u32) -> anyhow::Result<Option<u32>> {
+     #[cfg(any(target_os = "linux", target_os = "macos"))]
+     {
+         platform::foreground_group_leader(pane_pid)
+@@ -2872,6 +2872,19 @@ pub(crate) fn foreground_group_leader(pane_pid: u32) -> anyhow::Result<Option<u3
+     }
+ }
+ 
++/// Check that the shell leads both the session and the terminal's foreground group.
++pub fn shell_leads_foreground_session(pid: u32) -> anyhow::Result<bool> {
++    #[cfg(any(target_os = "linux", target_os = "macos"))]
++    {
++        platform::shell_leads_foreground_session(pid)
++    }
++    #[cfg(not(any(target_os = "linux", target_os = "macos")))]
++    {
++        let _ = pid;
++        Ok(false)
++    }
++}
++
+ /// Read Linux's executable file identity, independent of the process's birth.
+ /// On macOS the birth identity already changes across exec.
+ pub(crate) fn foreground_image_identity(pid: u32) -> anyhow::Result<Option<String>> {
+```
+
+**File**: `src/server/api/sessions/ensure.rs` (modified, +95/-12)
+```diff
+@@ -191,6 +191,56 @@ pub async fn ensure_tool(
+     )
+ }
+ 
++#[derive(Debug, thiserror::Error)]
++#[error("AoE could not safely move the shell occupying the agent pane. Inspect it first. Use Restart only if you intend to replace it.")]
++pub(super) struct RestoredShellCollision;
++
++fn unique_shell_row_identity(state: &AppState, row: &Instance) -> anyhow::Result<bool> {
++    let short = crate::util::truncate_id(&row.id, 8);
++    let loaded = crate::server::reload::load_all_profiles(&state.file_watch)?;
++    let mut matches = loaded
++        .instances
++        .iter()
++        .filter(|peer| crate::util::truncate_id(&peer.id, 8) == short);
++    Ok(matches
++        .next()
++        .is_some_and(|peer| peer.id == row.id && peer.source_profile == row.source_profile)
++        && matches.next().is_none())
++}
++
++/// Called under the session title and lifecycle locks, before reserving a launch.
++pub(super) fn move_restored_shell_aside(
++    row: &Instance,
++    state: &AppState,
++    pane: &crate::daemon::LegacyToolObservation,
++) -> anyhow::Result<bool> {
++    if row.is_structured()
++        || row.is_sandboxed()
++        || row.terminal_handoff.is_some()
++        || row.unproven_native_birth_generation.is_some()
++        || !row.terminal_launch_resolves_command()
++        || row.expects_shell()
++        || !row.launches_agent_itself()
++    {
++        return Ok(false);
++    }
++    let name = crate::tmux::unique_agent_session_name(&row.id)?
++        .ok_or(crate::session::LaunchIndeterminateCause::OwnershipUnproven)?;
++    let Some(shell) =
++        crate::tmux::utils::RestoredShell::observe(&name).map_err(|_| RestoredShellCollision)?
++    else {
++        return Ok(false);
++    };
++    anyhow::ensure!(
++        shell.observation() == pane && unique_shell_row_identity(state, row)?,
++        RestoredShellCollision
++    );
++    shell
++        .move_aside(&name, &shell.destination())
++        .map_err(|_| RestoredShellCollision)?;
++    Ok(true)
++}
++
+ pub async fn ensure_session(
+     State(state): State<Arc<AppState>>,
+     Path(id): Path<String>,
+@@ -210,7 +260,7 @@ pub async fn ensure_session(
+ }
+ 
+ pub(crate) fn ready_agent_session(instance: &Instance) -> anyhow::Result<Option<String>> {
+-    agent_pane_in(instance, true, |name, _, _| name.to_owned())
++    agent_pane_in(instance, None, true, |name, _, _| name.to_owned())
+ }
+ 
+ /// Like [`ready_agent_session`] but never trusts a hook status file: an agent
+@@ -219,33 +269,57 @@ pub(crate) fn ready_agent_session(instance: &Instance) -> anyhow::Result<Option<
+ pub(crate) fn ready_agent_session_for_automatic_input(
+     instance: &Instance,
+ ) -> anyhow::Result<Option<String>> {
+-    agent_pane_in(instance, false, |name, _, _| name.to_owned())
++    agent_pane_in(instance, None, false, |name, _, _| name.to_owned())
+ }
+ 
+ /// [`ready_agent_session_for_automatic_input`], as the `#{pane_id}` the check
+ /// saw, so a later capture and send address that pane and no other.
+ pub(crate) fn ready_agent_pane_for_automatic_input(
+     instance: &Instance,
+ ) -> anyhow::Result<Option<String>> {
+-    agent_pane_in(instance, false, |_, pane, _| pane.pane_id.clone())
++    agent_pane_in(instance, None, false, |_, pane, _| pane.pane_id.clone())
++}
++
++pub(super) fn captured_agent_ready(
++    instance: &Instance,
++    pane: &crate::daemon::LegacyToolObservation,
++    trust_hook_status: bool,
++) -> anyhow::Result<bool> {
++    Ok(agent_pane_in(instance, Some(pane), trust_hook_status, |_, _, _| ())?.is_some())
+ }
+ 
+ fn agent_pane_in<T>(
+     instance: &Instance,
++    expected: Option<&crate::daemon::LegacyToolObservation>,
+     trust_hook_status: bool,
+     ready: impl FnOnce(&str, &crate::tmux::PaneMetadata, bool) -> T,
+ ) -> anyhow::Result<Option<T>> {
+     anyhow::ensure!(
+         instance.terminal_handoff.is_none(),
+         crate::session::LaunchIndeterminateCause::OwnershipUnproven
+     );
+-    let panes = crate::tmux::batch_pane_metadata()?;
+-    let Some((name, pane)) =
+-        crate::tmux::agent_pane_metadata_in(&panes, &instance.id, &instance.title)?
+-    else {
++    let Some(name) = crate::tmux::unique_agent_session_name(&instance.id)? else {
+         return Ok(None);
+     };
+-    if !instance.pane_is_ready(pane, trust_hook_status)? {
++    let deadline = crate::tmux::TmuxCommandDeadline::new();
++    let pane = match expected {
++        Some(target) => {
++            crate::tmux::agent_pane_metadata_on_server(&name, &target.server, &deadline)?
++        }
++        None => crate::tmux::agent_pane_metadata_by_name(&name, &deadline)?,
++    };
++    let Some(pane) = pane else {
++        return Ok(None);
++    };
++    if crate::tmux::SessionKind::of(&name, pane.session_kind.as_deref())
++        != Some(crate::tmux::SessionKind::Agent)
++        || expected.is_some_and(|target| {
++            pane.session_id != target.identity.session_id
++                || pane.pane_id != target.identity.pane_id
++                || pane.pane_pid != target.identity.pane_pid
++        })
++        || !instance.pan
+```
+
+---
+
+### Incident Patch 2: `0221d23f` (2026-12-20)
+**Commit Message**: fix(plugins): let a plugin page's web links open the browser (#7557)
+
+* fix(plugins): let a plugin page's web links open the browser
+
+Safari does not carry a click over a MessagePort, so `openUrl` from a plugin
+page was blocked there and the dashboard showed a toast. A page whose plugin
+declares `browser_open` now gets `allow-popups` and
+`allow-popups-to-escape-sandbox`, in its frame and its policy, and
+`webLinks: true` in `context`, so a plain link is the user's own click.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* docs(plugin-api): open a session in a new tab with a page's own link
+
+Safari always blocks the tab `openSession` opens with `newTab`.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* fix(web): open a plugin page anew when its link permission changes
+
+An approved update can add or drop `browser_open` while the page is open,
+and a frame's sandbox applies only to its next document. The error bar test's
+mocked page gets the `capabilities` list the Daemon always sends.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* fix(web): close a plugin page's session menu when its frame goes
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* fix(web): let an
+
+**File**: `.github/workflows/tests.yml` (modified, +9/-7)
+```diff
+@@ -781,22 +781,24 @@ jobs:
+       - name: Validate coverage matrix
+         working-directory: web
+         run: node tests/validate-coverage-matrix.mjs
+-      # The Playwright browser cache (~150MB chromium) is keyed on the
+-      # web/package-lock.json hash so it invalidates when @playwright/test
+-      # bumps. --with-deps is omitted: the ubuntu-latest runner image
+-      # already ships the apt packages Chromium needs.
++      # Keyed on the web/package-lock.json hash so it invalidates when
++      # @playwright/test bumps. Firefox and WebKit run plugin-page-links.spec.ts
++      # only; their apt packages are not in the cache, Chromium's are in the image.
+       - name: Cache Playwright browsers
+         id: playwright-cache
+         uses: actions/cache@v6.1.0
+         with:
+           path: ~/.cache/ms-playwright
+-          key: playwright-${{ runner.os }}-${{ hashFiles('web/package-lock.json') }}
++          key: playwright-engines-${{ runner.os }}-${{ hashFiles('web/package-lock.json') }}
+           restore-keys: |
+-            playwright-${{ runner.os }}-
++            playwright-engines-${{ runner.os }}-
+       - name: Install Playwright browsers
+         if: steps.playwright-cache.outputs.cache-hit != 'true'
+         working-directory: web
+-        run: npx playwright install chromium
++        run: npx playwright install chromium firefox webkit
++      - name: Install Firefox and WebKit system packages
++        working-directory: web
++        run: npx playwright install-deps firefox webkit
+       - name: Run Playwright (mocked) with coverage
+         working-directory: web
+         env:
+```
+
+**File**: `docs/adr/0005-plugin-pages-for-the-session-board.md` (modified, +3/-2)
+```diff
+@@ -6,13 +6,14 @@ Issue #3446 settled on a plugin-first Board, and the read-only `kanban-lite` pro
+ 
+ ## Loading and confinement
+ 
+-- The frame is `sandbox="allow-scripts allow-downloads"` and nothing else: no `allow-same-origin`, so the document has an opaque origin with no access to the dashboard's storage, cookies or token; no `allow-forms`, `allow-popups` or `allow-top-navigation`, so it cannot submit, open windows or navigate the dashboard. `allow-downloads` lets the page save a `blob:` file with no host-enforced user gesture; only the browser's own download protections apply. A mandatory gesture would need a host-enforced export, not this token.
++- The frame is `sandbox="allow-scripts allow-downloads"`, with `browser_open` also the popup tokens below, and nothing else: no `allow-same-origin`, so the document has an opaque origin with no access to the dashboard's storage, cookies or token; no `allow-forms` or `allow-top-navigation`, so it cannot submit or navigate the dashboard. `allow-downloads` lets the page save a `blob:` file with no host-enforced user gesture; only the browser's own download protections apply. A mandatory gesture would need a host-enforced export, not this token.
+ - The bundle is not loaded through `srcdoc`: a `srcdoc` document inherits the dashboard policy, whose `script-src 'self'` would refuse the bundle's inline script, and a policy inside the frame cannot lift an inherited one. Instead the Daemon serves the bundle at a dedicated authenticated route and the iframe's `src` points there, so the response carries its own policy. The frame request is initiated by the dashboard and is same-site, so cookie authentication applies; with device binding on, the dashboard first mints a short-lived ticket through a bound request, delivered as an `HttpOnly` cookie scoped to the page URL and accepted in place of the binding only on that page's GET for the still-live session that minted it (#4460). With token sign-in and no passphrase the cookie is the frame's only credential and a browser can drop it, so that ticket goes in the frame's address instead: it works once, for 60 seconds, for that page's GET, and gives no API access. Whoever reads the address before the frame loads can fetch the bundle's HTML once, which holds no user data. A page frame's 401 is itself framable, so the dashboard can say that the page could not sign in.
+ - That route's policy is `sandbox allow-scripts allow-downloads; default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-ancestors 'self'`, with the frame-denying headers relaxed to same-origin on this route only. The `sandbox` directive is the isolation that holds on a direct visit: an authenticated user opening the bundle URL in a tab gets an opaque-origin document, not a dashboard-origin one, since `frame-ancestors` and the iframe attribute say nothing about top-level loads. As a second layer the route refuses any query string but that ticket and any request whose `Sec-Fetch-Dest` is present and not `iframe`; the header is absent outside secure contexts (plain HTTP by LAN IP), where the `sandbox` alone holds. `'unsafe-inline'` is deliberate: the bundle is the only content of an opaque-origin document that can load nothing else, so a nonce or hash would add serve-time work without narrowing anything. The policy blocks every other subresource load, fetch and connection, including the GitHub image hosts and `ws:`/`wss:` the dashboard policy permits. The host replaces a script tag whose src is `/plugin-page-bridge.js` with the script body, so the opaque document does not fetch it. The policy stays the one above.
+ - The bridge host accepts the page's handshake only from the iframe it created (`event.source`; the opaque origin serialises as `null`, so `event.origin` is useless) and only when it echoes that opening's nonce, which the host puts in the frame URL's fragment. It then talks to the page only over the `MessagePort` the handshake transfers, since a frame's window survives navigation and cannot identify a document. For each request it validates the envelope version and schema, resolves plugin identity from that frame, checks the declared capability, and only then acts. Messages from another window and malformed envelopes are dropped; a well-formed request that fails its params, capability or mode check gets a typed error.
+ - Sandbox and policy cover subresources, fetches, connections, forms, popups and navigation of other contexts. They do not fully cover the frame navigating itself: `navigate-to` was withdrawn from CSP; the dashboard's `frame-src 'self'` blocks cross-origin navigations the frame initiates in current Chromium and Firefox, but this ADR does not verify every engine or version, so a page leaving with bridge data in a URL stays a residual channel. It is accepted and bounded by the trust model: pages exist only for installed 
+```
+
+**File**: `docs/guides/web-dashboard.md` (modified, +1/-1)
+```diff
+@@ -275,7 +275,7 @@ The server also sets `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`,
+ 
+ A page that declares `split_view` starts at full size, and a session it opens shows in a pane below it. Close the pane to give the page its full size back. From 1024px wide, a button in the pane's header moves the session beside the page and back, and the browser remembers the choice for each page; from 768px to 1023px the session is always below. In a narrower window the page opens the session itself instead. Drag the divider, or focus it and use the arrow keys, to resize the panes.
+ 
+-A plugin page is framed with `sandbox="allow-scripts allow-downloads"` and served under its own policy (see [Pages](../plugin-api.md#pages)), so its script runs in an opaque origin: it cannot read the dashboard's token, binding secret, storage or cookies, call the API, or navigate the dashboard; it can save files to the downloads folder, subject to the browser's download protections. The host inlines `/plugin-page-bridge.js` for a page that names it, and the page loads no other subresource. Because a frame load cannot send the device-binding header or the token, the dashboard first mints a page ticket. It lasts 60 seconds and authenticates only that page. With a passphrase, the ticket rides an `HttpOnly` cookie scoped to that page's URL, works only for the still-signed-in session that minted it, and never appears in the frame URL or document. With the token alone, where the browser may have dropped the cookie, the ticket is in the frame URL and works once; the page can read it, but only after it is used. That route is the only one framable, and only by the dashboard.
++A plugin page is framed with `sandbox="allow-scripts allow-downloads"`, plus the tokens for [web links](../plugin-api.md#web-links) when its plugin declares `browser_open`, and served under its own policy (see [Pages](../plugin-api.md#pages)), so its script runs in an opaque origin: it cannot read the dashboard's token, binding secret, storage or cookies, call the API, or navigate the dashboard; it can save files to the downloads folder, subject to the browser's download protections. The host inlines `/plugin-page-bridge.js` for a page that names it, and the page loads no other subresource. Because a frame load cannot send the device-binding header or the token, the dashboard first mints a page ticket. It lasts 60 seconds and authenticates only that page. With a passphrase, the ticket rides an `HttpOnly` cookie scoped to that page's URL, works only for the still-signed-in session that minted it, and never appears in the frame URL or document. With the token alone, where the browser may have dropped the cookie, the ticket is in the frame URL and works once; the page can read it, but only after it is used. That route is the only one framable, and only by the dashboard.
+ 
+ ### DNS rebinding
+ 
+```
+
+**File**: `docs/plugin-api.md` (modified, +16/-6)
+```diff
+@@ -409,7 +409,7 @@ Capabilities gate plugin resource access and host interactions. They are prompte
+ | `clipboard.read` | Reading the clipboard. |
+ | `clipboard.write` | Writing the clipboard. |
+ | `notifications` | Showing messages in the dashboard and the TUI with `ui.notify`, and sending them to the user's devices as [push notifications](#phone-notifications). |
+-| `browser_open` | Opening a URL in the user's browser from a command `action`, the worker method [`ui.open_url`](#opening-a-url), a page's [`openUrl`](#page-bridge) (on a host with schema 45 or newer), or a row status link from the TUI session menu or command palette. |
++| `browser_open` | Opening a URL in the user's browser from a command `action`, the worker method [`ui.open_url`](#opening-a-url), a page's [web links](#web-links) and [`openUrl`](#page-bridge) (on a host with schema 45 or newer), or a row status link from the TUI session menu or command palette. |
+ | `composer.read` | Reading a click-scoped snapshot of the active ACP composer draft from a `composer-action`. |
+ | `composer.write` | Publishing a host-validated draft edit from a `composer-action` UI-state payload. |
+ | `acp.capabilities.read` | Discovering available agents and their advertised models/modes via `acp.capabilities.get` (`api_version >= 9`). |
+@@ -1142,9 +1142,9 @@ entry = "dist/board.html"
+ 
+ A page `id` uses only letters, digits, `-` and `_`, and is unique among the plugin's pages. `entry` follows the [screenshot path rules](#screenshots) with an `.html` extension and must resolve inside the plugin directory. A plugin may declare several pages.
+ 
+-The entry must be one self-contained file: inline every script and style, and embed images, video and audio as `data:` or `blob:` URLs. The host serves only that file, at `GET /api/plugins/{id}/pages/{page_id}` for an active plugin, uncached. Its policy sandboxes the document (`sandbox allow-scripts allow-downloads`), so it gets an opaque origin even when the URL is opened directly, runs the inline script and style and `data:`/`blob:` images, video and audio, and blocks every other resource load, connection and form submission. On a click, the page may show a video or any other element full screen; older hosts refuse it, so check `document.fullscreenEnabled`. A script tag whose src is `/plugin-page-bridge.js`, quoted or not, is replaced with the script when the page is served, so the opaque document does not fetch the host. Load it to forward touches, host shortcuts, and focus. Schema 44 adds those hints. Do not raise `api_version` only to load the script. Set it to 44 when the plugin requires a host that accepts them. As a second layer, the URL refuses any query string but the host's own one-time `ticket` and any request whose `Sec-Fetch-Dest` is present and not `iframe`, and only the dashboard may frame it. Browsers send `Sec-Fetch-Dest` only over HTTPS or to localhost, so a dashboard reached over plain HTTP by LAN IP relies on the sandbox alone.
++The entry must be one self-contained file: inline every script and style, and embed images, video and audio as `data:` or `blob:` URLs. The host serves only that file, at `GET /api/plugins/{id}/pages/{page_id}` for an active plugin, uncached. Its policy sandboxes the document (`sandbox allow-scripts allow-downloads`, plus the [link tokens](#web-links) with `browser_open`), so it gets an opaque origin even when the URL is opened directly, runs the inline script and style and `data:`/`blob:` images, video and audio, and blocks every other resource load, connection and form submission. On a click, the page may show a video or any other element full screen; older hosts refuse it, so check `document.fullscreenEnabled`. A script tag whose src is `/plugin-page-bridge.js`, quoted or not, is replaced with the script when the page is served, so the opaque document does not fetch the host. Load it to forward touches, host shortcuts, and focus. Schema 44 adds those hints. Do not raise `api_version` only to load the script. Set it to 44 when the plugin requires a host that accepts them. As a second layer, the URL refuses any query string but the host's own one-time `ticket` and any request whose `Sec-Fetch-Dest` is present and not `iframe`, and only the dashboard may frame it. Browsers send `Sec-Fetch-Dest` only over HTTPS or to localhost, so a dashboard reached over plain HTTP by LAN IP relies on the sandbox alone.
+ 
+-The dashboard opens a page at `/plugins/{id}/{page_id}`, from its TopBar button (with the `status-bar` badges, collapsed into a "+N" popover when the header is too narrow), its row under Search in the sidebar when `placement = "sidebar"` (in the TopBar instead while the sidebar is hidden), its row in the session drawer on a phone, or the command palette, in an iframe with `sandbox="allow-scripts allow-downloads"` and nothing else. A sidebar page opens inside the session layout with the sidebar and no Back button, and a header page takes the full width with Back. While an on
+```
+
+**File**: `src/server/api/plugins.rs` (modified, +37/-9)
+```diff
+@@ -5,6 +5,7 @@
+ //! requires read-write mode AND an elevated session when login is enabled,
+ //! mirroring the requires-elevation settings fields.
+ 
++use std::borrow::Cow;
+ use std::collections::HashMap;
+ use std::path::PathBuf;
+ use std::sync::Mutex;
+@@ -201,6 +202,23 @@ const PLUGIN_PAGE_CSP: &str = "sandbox allow-scripts allow-downloads; default-sr
+     media-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; \
+     frame-ancestors 'self'";
+ 
++/// Lets a link the user clicks open a normal tab. The dashboard gives its iframe the same tokens.
++const PLUGIN_PAGE_LINK_TOKENS: &str = "allow-popups allow-popups-to-escape-sandbox";
++
++fn plugin_page_csp(opens_links: bool) -> Cow<'static, str> {
++    if !opens_links {
++        return Cow::Borrowed(PLUGIN_PAGE_CSP);
++    }
++    Cow::Owned(PLUGIN_PAGE_CSP.replacen(';', &format!(" {PLUGIN_PAGE_LINK_TOKENS};"), 1))
++}
++
++fn declares_browser_open(manifest: &aoe_plugin_api::PluginManifest) -> bool {
++    manifest
++        .capabilities
++        .iter()
++        .any(|capability| capability.as_str() == "browser_open")
++}
++
+ const BRIDGE_SCRIPT_PATH: &str = "/plugin-page-bridge.js";
+ 
+ /// Chrome blocks an opaque frame from fetching the dashboard host, so a page that
+@@ -438,6 +456,7 @@ pub async fn serve_plugin_page(
+     ) else {
+         return StatusCode::NOT_FOUND.into_response();
+     };
++    let csp = plugin_page_csp(declares_browser_open(&plugin.manifest));
+     let resolved = tokio::task::spawn_blocking(move || {
+         resolve_plugin_file(&dir, &rel, aoe_plugin_api::page_entry_path_ok)
+     })
+@@ -448,7 +467,7 @@ pub async fn serve_plugin_page(
+     match tokio::fs::read(&path).await {
+         Ok(mut bytes) => {
+             inline_page_bridge(&mut bytes);
+-            plugin_page_response_with(bytes, PLUGIN_PAGE_CSP)
++            plugin_page_response_with(bytes, &csp)
+         }
+         Err(_) => StatusCode::NOT_FOUND.into_response(),
+     }
+@@ -685,13 +704,8 @@ fn annotate_entry_plugin_names(body: &mut serde_json::Value) {
+             .map(|p| p.manifest.name.as_str())
+             .filter(|name| !name.is_empty())
+             .unwrap_or(id);
+-        let links_openable = plugin.is_some_and(|p| {
+-            p.active()
+-                && p.manifest
+-                    .capabilities
+-                    .iter()
+-                    .any(|capability| capability.as_str() == "browser_open")
+-        });
++        let links_openable =
++            plugin.is_some_and(|p| p.active() && declares_browser_open(&p.manifest));
+         entry["plugin_name"] = json!(name);
+         entry["links_openable"] = json!(links_openable);
+     }
+@@ -2616,7 +2630,13 @@ mod tests {
+             .route(
+                 "/page",
+                 axum::routing::get(|| async {
+-                    plugin_page_response_with(b"<p>hi</p>".to_vec(), PLUGIN_PAGE_CSP)
++                    plugin_page_response_with(b"<p>hi</p>".to_vec(), &plugin_page_csp(false))
++                }),
++            )
++            .route(
++                "/page-with-links",
++                axum::routing::get(|| async {
++                    plugin_page_response_with(b"<p>hi</p>".to_vec(), &plugin_page_csp(true))
+                 }),
+             )
+             .route("/other", axum::routing::get(|| async { "ok" }))
+@@ -2631,6 +2651,14 @@ mod tests {
+                  connect-src 'none'; form-action 'none'; base-uri 'none'; frame-ancestors 'self'",
+                 "SAMEORIGIN",
+             ),
++            (
++                "/page-with-links",
++                "sandbox allow-scripts allow-downloads allow-popups allow-popups-to-escape-sandbox; \
++                 default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; \
++                 img-src data: blob:; media-src data: blob:; connect-src 'none'; form-action 'none'; \
++                 base-uri 'none'; frame-ancestors 'self'",
++                "SAMEORIGIN",
++            ),
+             ("/other", crate::server::access::CSP, "DENY"),
+         ];
+         for (path, csp, frame_options) in cases {
+```
+
+**File**: `web/playwright.config.ts` (modified, +8/-0)
+```diff
+@@ -30,5 +30,13 @@ export default defineConfig({
+       name: "chromium",
+       use: { browserName: "chromium" },
+     },
++    // Opening a tab from a sandboxed frame is up to the engine. Elsewhere, set PLAYWRIGHT_ALL_ENGINES=1.
++    ...(process.env.CI || process.env.PLAYWRIGHT_ALL_ENGINES
++      ? (["firefox", "webkit"] as const).map((browserName) => ({
++          name: browserName,
++          use: { browserName },
++          testMatch: "**/plugin-page-links.spec.ts",
++        }))
++      : []),
+   ],
+ });
+```
+
+**File**: `web/src/components/plugin/PluginPageView.tsx` (modified, +29/-13)
+```diff
+@@ -98,13 +98,20 @@ function navigateToSession(id: string) {
+   requestOpenSession(id, `/session/${encodeURIComponent(id)}`);
+ }
+ 
++const SANDBOX = "allow-scripts allow-downloads";
++
++/** Lets a link the user clicks open a normal tab; the Daemon's page policy repeats both lists. `openUrl` cannot do
++ *  that in WebKit, which does not carry a click over a MessagePort. */
++const LINK_TOKENS = "allow-popups allow-popups-to-escape-sandbox";
++
+ interface PageContext {
+   readOnly: boolean;
+   cityhall: boolean;
+   pageUpdated: boolean;
+   pluginId: string;
+   pageId: string;
+   link: string | null;
++  webLinks: boolean;
+ }
+ 
+ /** The `context` push: sent after `ready`, and again when `readOnly`, `cityhall` or `pageUpdated` changes. */
+@@ -207,6 +214,7 @@ export function PluginPageView({
+ }: Props) {
+   const pages = usePluginPages();
+   const page = pages?.find((p) => p.plugin_id === pluginId && p.id === pageId);
++  const opensLinks = page?.capabilities.includes("browser_open") ?? false;
+   const link = page?.deep_link && isDeepLinkValue(rawLink) ? rawLink : null;
+   const linkRef = useRef(link);
+   const [attempt, setAttempt] = useState(0);
+@@ -219,6 +227,8 @@ export function PluginPageView({
+     nonce: string;
+     /** The page's revision when the ticket was asked for; its frame shows this one or a newer one. */
+     revision?: string | null;
++    /** Whether its links open by themselves: a sandbox applies only to the next document. */
++    webLinks: boolean;
+     refused?: boolean;
+   } | null>(null);
+   const [lost, setLost] = useState(false);
+@@ -241,10 +251,14 @@ export function PluginPageView({
+   const [besidePref, toggleBeside] = usePersistedFlag(`aoe-plugin-page-split-beside:${pluginId}/${pageId}`, false);
+   const side: SplitSide = roomForBeside && besidePref ? "beside" : "below";
+   const ticket = page && minted?.url === page.url && minted.attempt === attempt ? minted : null;
++  const webLinks = ticket?.webLinks ?? false;
++  // A withdrawn permission ends with its document; a new one waits for the page's own reload.
++  if (webLinks && !opensLinks) setAttempt(attempt + 1);
+   const loaded = !!ticket && loadedNonce === ticket.nonce;
+   const revision = page?.revision;
+   // Without a revision the file could not be read, or the Daemon is an older one.
+-  const pageUpdated = !!ticket?.revision && !!revision && ticket.revision !== revision;
++  const newFile = !!ticket?.revision && !!revision && ticket.revision !== revision;
++  const pageUpdated = newFile || (!!ticket && opensLinks && !webLinks);
+   // The split lives inside the framed page; an error in its place takes the session pane with it.
+   const framed = !lost && !stalled && !(pages !== null && !page) && ticket?.src !== null && !ticket?.refused;
+   const framing = framed && !!ticket?.src;
+@@ -299,8 +313,9 @@ export function PluginPageView({
+         pluginId,
+         pageId,
+         link: linkRef.current,
++        webLinks,
+       }),
+-    [readOnly, cityhall, pageUpdated, pluginId, pageId],
++    [readOnly, cityhall, pageUpdated, pluginId, pageId, webLinks],
+   );
+   // A second link while the page is open arrives here instead of remounting it.
+   useEffect(() => {
+@@ -355,33 +370,33 @@ export function PluginPageView({
+     loads.current = 0;
+     closePort(port);
+     setTabs(null);
++    menuResolve.current?.(null);
++    setMenuRequest(null);
+   }, []);
+ 
+-  const revisionRef = useRef(revision);
++  const installed = useRef({ revision, webLinks: opensLinks });
+   useEffect(() => {
+-    revisionRef.current = revision;
+-  }, [revision]);
++    installed.current = { revision, webLinks: opensLinks };
++  }, [revision, opensLinks]);
+   const reloadRef = useRef<(channel: MessagePort) => Promise<void>>(() => Promise.resolve());
+   useEffect(() => {
+     reloadRef.current = async (channel) => {
+       const src = pageUrl && (await mintPluginPageTicket(pageUrl));
+       if (!src) throw new BridgeRefusal("failed", "The page could not be opened again.");
+       if (port.current !== channel) return;
+-      menuResolve.current?.(null);
+-      setMenuRequest(null);
+       nonce.current = newNonce();
+-      setMinted({ url: pageUrl, attempt, src, nonce: nonce.current, revision });
++      setMinted({ url: pageUrl, attempt, src, nonce: nonce.current, revision, webLinks: opensLinks });
+     };
+-  }, [pageUrl, attempt, revision]);
++  }, [pageUrl, attempt, revision, opensLinks]);
+   // The frame load authenticates with this ticket, so mint before rendering it.
+   useEffect(() => {
+     if (!pageUrl) return;
+     let cancelled = false;
+-    const revision = revisionRef.current;
++    const asked = installed.current;
+     void mintPluginPageTicket(pageUrl).then((src) => {
+       if (cancelled) return;
+       nonce.current = newNonce();
+-      setMinted({ url: pageUrl, attempt, src, nonce: nonce.current, revision });
++      setMinted({ url: pageUrl, attempt, src, nonce: nonce.current, ...asked });
+     });
+     return () => {
+       cancelled = true;
+@@ -474,13 +489,14 @
+```
+
+**File**: `web/src/components/plugin/__tests__/PluginPageView.test.tsx` (modified, +37/-0)
+```diff
+@@ -388,6 +388,7 @@ describe("PluginPageView", () => {
+         pageId: "board",
+         bridgeVersion: 1,
+         link: null,
++        webLinks: false,
+         inputBridge: true,
+         headerTabs: true,
+         inlineMedia: true,
+@@ -541,6 +542,42 @@ describe("PluginPageView", () => {
+     expect(pushes(channel.port, "context").map((c) => c.pageUpdated)).toEqual([false]);
+   });
+ 
++  it("opens the page anew when an update drops its link permission, and offers a new one for its next reload", async () => {
++    const granted = { ...board, capabilities: [...board.capabilities, "browser_open"] };
++    const frameNow = async () => (await screen.findByTestId("plugin-page-frame")) as HTMLIFrameElement;
++    const popups = (f: HTMLIFrameElement) => f.getAttribute("sandbox")!.includes("allow-popups");
++    h.sessions.mockResolvedValue({ sessions: [{ id: "s" }] });
++    h.renderSessionMenu.mockReturnValue(<div data-testid="host-menu" />);
++    h.pages = [board];
++    const { frame, port, request, rerender, unmount } = await readyFrame();
++    h.pages = [granted];
++    rerender(<Host />);
++    expect(await frameNow()).toBe(frame);
++    expect(popups(frame)).toBe(false);
++    expect(pushes(port, "context").map((c) => [c.pageUpdated, c.webLinks])).toEqual([
++      [false, false],
++      [true, false],
++    ]);
++    await request({ aoeBridge: 1, id: "n", method: "reload" });
++    expect(await frameNow()).not.toBe(frame);
++    expect(popups(await frameNow())).toBe(true);
++    unmount();
++
++    h.mint.mockClear();
++    const open = await readyFrame();
++    await open.request({ aoeBridge: 1, id: "m", method: "session.contextMenu", params: { id: "s", x: 0, y: 0 } });
++    await screen.findByTestId("host-menu");
++    h.pages = [board];
++    open.rerender(<Host />);
++    const next = await frameNow();
++    expect(next).not.toBe(open.frame);
++    expect(next.src).not.toBe(open.frame.src);
++    expect(popups(next)).toBe(false);
++    expect(h.mint).toHaveBeenCalledTimes(2);
++    expect(open.port.close).toHaveBeenCalled();
++    expect(screen.queryByTestId("host-menu")).toBeNull();
++  });
++
+   it("archives and trashes the target session, replying null or failed", async () => {
+     h.pages = [{ ...board, capabilities: ["session.read", "session.write"] }];
+     h.sessions.mockResolvedValue({ sessions: [{ id: "s" }] });
+```
+
+---
+
+### Incident Patch 3: `30bb94a5` (2026-12-20)
+**Commit Message**: fix(worktree): keep checkouts with uncommitted changes in worktree cleanup (#7556)
+
+* fix(worktree): keep checkouts with uncommitted changes in worktree cleanup
+
+`aoe worktree cleanup --force` deleted orphaned checkouts with uncommitted
+changes, and the list did not say so. The list now marks them, and after the
+prompt each checkout is read again and kept if it has changes or cannot be
+read.
+Cleanup prints the git command that removes it.
+
+Interrupted purges are still removed: a half-deleted checkout always looks
+changed.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* fix(worktree): never treat a session with an unfinished attach as orphaned
+
+Its row names the old path, where no checkout is left. The Attach
+reservation already protects it, so this only guards against a later
+change that loses the reservation.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* fix(worktree): keep a checkout that cleanup listed as kept
+
+If its changes were committed while the prompt waited, the second check found
+it clean and cleanup deleted it, though the confirmed count left it out.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: Claude Opus 5.5 <[REDACTE
+
+**File**: `docs/cli/reference.md` (modified, +1/-1)
+```diff
+@@ -1454,7 +1454,7 @@ Cleanup orphaned worktrees
+ 
+ ###### **Options:**
+ 
+-* `-f`, `--force` — Actually remove worktrees (default is dry-run)
++* `-f`, `--force` — Actually remove worktrees (default is dry-run), except those with uncommitted changes
+ 
+ 
+ 
+```
+
+**File**: `docs/guides/worktrees.md` (modified, +2/-0)
+```diff
+@@ -94,6 +94,8 @@ After `git worktree add`, a checkout with a `.gitmodules` file gets `git submodu
+ Deleting a session prompts to remove an AoE-managed worktree, or pass
+ `--delete-worktree`. Manual worktrees and non-worktree sessions are left alone.
+ 
++`aoe worktree cleanup --force` removes checkouts no session uses. It keeps one with uncommitted changes, or whose changes cannot be read, and prints the git command that removes it. Ignored files do not count as changes.
++
+ ### Trashing relocates the worktree
+ 
+ Trashing a managed worktree session moves its checkout into a sibling `.aoe-trash/<session-id>` holding directory via `git worktree move`. If relocation fails, the session remains in the trash and its recorded path is unchanged. The default branch checkout is protected as described below. A worktree that another session also uses stays where it is.
+```
+
+**File**: `src/cli/worktree.rs` (modified, +71/-17)
+```diff
+@@ -5,6 +5,7 @@ use clap::Subcommand;
+ use std::collections::HashSet;
+ use std::path::PathBuf;
+ 
++use crate::git::cleanup::may_have_uncommitted_changes;
+ use crate::git::{GitWorktree, WorktreeEntry};
+ use crate::session::deletion::{scan_paths_in_use, PathsInUse};
+ use crate::session::orphans::{
+@@ -26,7 +27,7 @@ pub enum WorktreeCommands {
+ 
+     /// Cleanup orphaned worktrees
+     Cleanup {
+-        /// Actually remove worktrees (default is dry-run)
++        /// Actually remove worktrees (default is dry-run), except those with uncommitted changes
+         #[arg(short = 'f', long = "force")]
+         force: bool,
+     },
+@@ -186,11 +187,14 @@ pub(crate) fn purging_paths(orphans: &[WorktreeEntry]) -> HashSet<PathBuf> {
+ 
+ /// Removes the listed orphaned worktrees and returns how many were removed. An abandoned purge is
+ /// removed only while it is still marked and its claim held: recovery may since have kept it for
+-/// a session to adopt.
++/// a session to adopt. Any other checkout with uncommitted changes, now or when listed (`changed`),
++/// is kept; an interrupted purge always looks changed, and its session was already deleted on
++/// request.
+ pub(crate) fn remove_orphaned_worktrees(
+     git_wt: &GitWorktree,
+     orphans: &[WorktreeEntry],
+     purging: &HashSet<PathBuf>,
++    changed: &HashSet<PathBuf>,
+ ) -> usize {
+     let mut removed = 0;
+     for wt in orphans {
+@@ -206,6 +210,15 @@ pub(crate) fn remove_orphaned_worktrees(
+         } else if GitWorktree::is_purging(&wt.path) {
+             eprintln!("✗ Skipped {}: its purge is in progress", wt.path.display());
+             continue;
++        } else if changed.contains(&wt.path) || may_have_uncommitted_changes(&wt.path) {
++            // Git needs the second --force because AoE locks its worktrees.
++            eprintln!(
++                "✗ Kept {}: it had uncommitted changes, or could not be read. To remove it anyway:\n    git -C {} worktree remove --force --force {}",
++                wt.path.display(),
++                shell_words::quote(&git_wt.repo_path.to_string_lossy()),
++                shell_words::quote(&wt.path.to_string_lossy()),
++            );
++            continue;
+         } else {
+             None
+         };
+@@ -235,6 +248,7 @@ pub(crate) fn remove_confirmed_worktrees(
+     git_wt: &GitWorktree,
+     orphans: &[WorktreeEntry],
+     purging: &HashSet<PathBuf>,
++    changed: &HashSet<PathBuf>,
+ ) -> Result<usize> {
+     let _transition = crate::session::StorageTransition::acquire()?;
+     let storages = crate::session::list_profiles()?
+@@ -257,7 +271,7 @@ pub(crate) fn remove_confirmed_worktrees(
+         for wt in &kept {
+             eprintln!("✗ Skipped {}: a session now uses it", wt.path.display());
+         }
+-        Ok(remove_orphaned_worktrees(git_wt, &free, purging))
++        Ok(remove_orphaned_worktrees(git_wt, &free, purging, changed))
+     })?
+ }
+ 
+@@ -296,6 +310,12 @@ async fn cleanup_orphaned(profile: &str, force: bool) -> Result<()> {
          }
      }
+     let purging = purging_paths(&orphaned_worktrees);
++    let changed: HashSet<PathBuf> = orphaned_worktrees
++        .iter()
++        .filter(|wt| !purging.contains(&wt.path) && may_have_uncommitted_changes(&wt.path))
++        .map(|wt| wt.path.clone())
++        .collect();
++    let removable = orphaned_worktrees.len() - changed.len();
  
-+    #[tokio::test]
-+    #[serial_test::serial]
-+    async fn a_locked_ip_is_refused_even_with_a_valid_bearer() {
-+        use tower::ServiceExt;
-+
-+        let home = tempfile::tempdir().unwrap();
-+        let _home = crate::session::test_support::isolate_app_dir_at(home.path());
-+        let state = crate::server::test_support::build_test_app_state_with_policy_configured(
-+            Vec::new(),
-+            vec!["localhost".into()],
-+            Vec::new(),
-+            Some("secret-token".to_string()),
-+            |_| {},
-+        );
-+        let app = axum::Router::new()
-+            .route("/api/probe", axum::routing::get(|| async { "ok" }))
-+            .layer(axum::middleware::from_fn_with_state(
-+                state.clone(),
-+                auth_middleware,
-+            ));
-+        let get =
-+            || {
-+                let mut request = Request::builder()
-+                    .uri("/api/probe")
-+                    .header("host", "localhost")
-+                    .header("authorization", "Bearer secret-token")
-+                    .body(axum::body::Body::empty())
-+                    .unwrap();
-+                request.extensions_mut().insert(ConnectInfo(
-+                    super::super::peer::ConnectionPeer::Tcp("127.0.0.1:1234".parse().unwrap()),
-+                ));
-+                app.clone().oneshot(request)
-+            };
-+
-+        assert_eq!(get().await.unwrap().status(), StatusCode::OK);
-+        let ip = "127.0.0.1".parse().unwrap();
-+        let budget = super::super::rate_limit::AuthBudget::Token;
-+        state.rate_limiter.lock_for_test(ip, budget).await;
-+        let res = get().await.unwrap();
-+        assert_eq!(res.status(), StatusCode::TOO_MANY_REQUESTS);
-+        let secs: u64 = res.headers()["retry-after"]
-+            .to_str()
-+            .unwrap()
-+            .parse()
-+            .unwrap();
-+        assert!(secs > 0);
-+    }
-+
-     #[tokio::test]
-     #[serial_test::serial]
-     async fn middleware_stamps_the_principal_of_each_credential() {
-```
-
-**File**: `src/server/login.rs` (modified, +154/-0)
-```diff
-@@ -1358,6 +1358,9 @@ pub fn extract_page_tickets(request: &axum::extract::Request) -> Vec<String> {
- #[cfg(test)]
- mod tests {
-     use super::*;
-+    use base64::engine::general_purpose::URL_SAFE_NO_PAD;
-+    use base64::Engine;
-+    use std::net::IpAddr;
- 
-     fn binding(byte: u8) -> Vec<u8> {
-         vec![byte; BINDING_SECRET_BYTES]
-@@ -1490,6 +1493,157 @@ mod tests {
-         assert!(!mgr.sessions.read().await.contains_key(&id));
-     }
- 
-+    const PEER_IP: [u8; 4] = [127, 0, 0, 1];
-+
-+    async fn post_json(
-+        state: &Arc<AppState>,
-+        path: &str,
-+        session: Option<(&str, &[u8])>,
-+        body: serde_json::Value,
-+    ) -> axum::response::Response {
-+        use tower::ServiceExt;
-+        let mut req = axum::http::Request::builder()
-+            .method("POST")
-+            .uri(path)
-+            .header("host", "localhost")
-+            .header("origin", "http://localhost")
-+            .header("content-type", "application/json");
-+        if let Some((id, secret)) = session {
-+            req = req
-+                .header("cookie", format!("aoe_session={id}"))
-+                .header("x-aoe-device-binding", URL_SAFE_NO_PAD.encode(secret));
-+        }
-+        let mut req = req.body(axum::body::Body::from(body.to_string())).unwrap();
-+        req.extensions_mut()
-+            .insert(ConnectInfo(crate::server::peer::ConnectionPeer::Tcp(
-+                SocketAddr::from((PEER_IP, 5555)),
-+            )));
-+        crate::server::test_support::build_router_for_test(state.clone())
-+            .oneshot(req)
-+            .await
-+            .unwrap()
-+    }
-+
-+    fn login_state() -> Arc<AppState> {
-+        crate::server::test_support::build_test_app_state_with_policy_configured(
-+            Vec::new(),
-+            vec!["localhost".to_string()],
-+            vec!["http://localhost".to_string()],
-+            None,
-+            |state| state.login_manager = Arc::new(LoginManager::new(Some("pw"))),
-+        )
-+    }
-+
-+    async fn error_code(res: axum::response::Response) -> String {
-+        let bytes = axum::body::to_bytes(res.into_body(), usize::MAX)
-+            .await
-+            .unwrap();
-+        let json: serde_json::Value = serde_json::from_slice(&bytes).unwrap();
-+        json["error"].as_str().unwrap().to_string()
-+    }
-+
-+    fn retry_after(res: &axum::response::Response) -> u64 {
-+        res.headers()["retry-after"]
-+            .to_str()
-+            .unwrap()
-+            .parse()
-+            .unwrap()
-+    }
-+
-+    #[tokio::test]
-+    #[serial_test::serial]
-+    async fn login_refuses_a_locked_ip_even_with_the_right_passphrase() {
-+        let _home = crate::session::test_support::isolate_app_dir();
-+        use crate::server::rate_limit::AuthBudget;
-+        let state = login_state();
-+        let body = |pw: &str| {
-+            serde_json::json!({
-+                "passphrase": pw,
-+                "device_binding_secret": URL_SAFE_NO_PAD.encode(binding(1)),
-+            })
-+        };
-+
-+        let res = post_json(&state, "/api/login", None, body("wrong")).await;
-+        assert_eq!(res.status(), StatusCode::UNAUTHORIZED);
-+        assert_eq!(error_code(res).await, "unauthorized");
-+
-+        let ip = IpAddr::from(PEER_IP);
-+        state
-+            .rate_limiter
-+            .lock_for_test(ip, AuthBudget::Passphrase)
-+            .await;
-+        let res = post_json(&state, "/api/login", None, body("pw")).await;
-+        assert_eq!(res.status(), StatusCode::TOO_MANY_REQUESTS);
-+        assert!(retry_after(&res) > 0);
-+        assert_eq!(error_code(res).await, "rate_limited");
-+    }
-+
-+    #[tokio::test]
-+    #[serial_test::serial]
-+    async fn elevate_refuses_a_locked_ip_or_session_even_with_the_right_passphrase() {
-+        let _home = crate::session::test_support::isolate_app_dir();
-+        use crate::server::rate_limit::AuthBudget;
-+        let secret = binding(2);
-+        let elevate = |state: Arc<AppState>, id: String, pw: &'static str| {
-+            let secret = secret.clone();
-+            async move {
-+                let body = serde_json::json!({ "passphrase": pw });
-+                post_json(&state, "/api/login/elevate", Some((&id, &secret)), body).await
+     if !protected_worktrees.is_empty() {
+         println!("Skipped (default-branch checkouts, never removed):\n");
+@@ -330,6 +350,9 @@ async fn cleanup_orphaned(profile: &str, force: bool) -> Result<()> {
+             let branch = wt.branch.as_ref().unwrap_or(&unknown);
+             println!("  • {}", wt.path.display());
+             println!("    Branch: {}", branch);
++            if changed.contains(&wt.path) {
++                println!("    Uncommitted changes: kept");
 +            }
-+        };
-+
-+        let state = login_state();
-+        let id = session(&state.login_manager, &secret).await;
-+        let res = elevate(state, id, "wrong").await;
-+        assert_eq!(res.status(), StatusCode::UNAUTHORIZED);
-+        assert_eq!(error_code(res).await, "unauthorized");
-+
-+        for session_lock in [false, true] {
-+            let state = login_state();
-+            let id = session(&state.login_manager, &secret).await;
-+            if session_lock {
-+                for _ in 0..MAX_ELEVATION_FAILURES {
-+                    state.login_manager.record_elevation_failure(&id).await;
-+                }
-+            } else {
-+                let ip = IpAddr::from(PEER_IP);
-+                state
-+                    .rate_limiter
-+                  
-```
-
-**File**: `src/server/push.rs` (modified, +102/-0)
-```diff
-@@ -2293,4 +2293,106 @@ mod tests {
-             &inst
-         ));
-     }
-+
-+    fn push_test_state(dir: &Path) -> Arc<AppState> {
-+        let push = Arc::new(PushState::init(dir).unwrap());
-+        crate::server::test_support::build_test_app_state_configured(Vec::new(), |state| {
-+            state.push = Some(push);
-+            state.read_only = false;
-+        })
-+    }
-+
-+    async fn subscribe_as_first_owner(state: &Arc<AppState>, endpoint: &str) -> StatusCode {
-+        let body = SubscribeBody {
-+            endpoint: endpoint.into(),
-+            keys: SubscribeKeys {
-+                p256dh: "key".into(),
-+                auth: "auth".into(),
-+            },
-+        };
-+        let result = subscribe(
-+            State(state.clone()),
-+            super::super::peer::ConnectionPeer::Tcp("127.0.0.1:9".parse().unwrap()),
-+            Some(Extension(AuthenticatedTokenHash([1; 32]))),
-+            None,
-+            HeaderMap::new(),
-+            Ok(Json(body)),
-+        )
-+        .await;
-+        result.unwrap_or_else(|response| response.status())
-+    }
-+
-+    #[tokio::test]
-+    #[serial_test::serial]
-+    async fn subscribe_refuses_endpoints_that_are_not_public_https() {
-+        let _home = crate::session::test_support::isolate_app_dir();
-+        let tmp = tempfile::tempdir().unwrap();
-+        let state = push_test_state(tmp.path());
-+        for endpoint in [
-+            "http://push.example/x",
-+            "https://127.0.0.1/x",
-+            "https://[::1]/x",
-+        ] {
-+            let status = subscribe_as_first_owner(&state, endpoint).await;
-+            assert_eq!(status, StatusCode::BAD_REQUEST, "{endpoint}");
-+        }
-+        let accepted =
-+            subscribe_as_first_owner(&state, "https://fcm.googleapis.com/fcm/send/x").await;
-+        assert_eq!(accepted, StatusCode::NO_CONTENT);
-+    }
-+
-+    #[tokio::test]
-+    #[serial_test::serial]
-+    async fn another_owner_cannot_test_a_subscription() {
-+        let _home = crate::session::test_support::isolate_app_dir();
-+        let tmp = tempfile::tempdir().unwrap();
-+        let state = push_test_state(tmp.path());
-+        let endpoint = "https://fcm.googleapis.com/fcm/send/x";
-+        assert_eq!(
-+            subscribe_as_first_owner(&state, endpoint).await,
-+            StatusCode::NO_CONTENT
-+        );
-+        let stranger = || Some(Extension(AuthenticatedTokenHash([2; 32])));
-+        let body = || {
-+            Ok(Json(EndpointBody {
-+                endpoint: endpoint.into(),
-+            }))
-+        };
-+        let tested = test(State(state.clone()), stranger(), body()).await;
-+        assert_eq!(tested.err().unwrap().status(), StatusCode::FORBIDDEN);
-+        let push = state.push.as_ref().unwrap();
-+        assert!(push.store.get(endpoint).await.is_some());
-+    }
-+
-+    #[cfg(unix)]
-+    #[tokio::test]
-+    async fn vapid_key_and_subscription_store_are_written_owner_only() {
-+        use std::os::unix::fs::PermissionsExt;
-+        let tmp = tempfile::tempdir().unwrap();
-+        let vapid = tmp.path().join("push.vapid.json");
-+        let subs = tmp.path().join("push.subscriptions.json");
-+        for stale in ["push.vapid.json.tmp", "push.subscriptions.json.tmp"] {
-+            let stale = tmp.path().join(stale);
-+            std::fs::write(&stale, "").unwrap();
-+            std::fs::set_permissions(&stale, std::fs::Permissions::from_mode(0o644)).unwrap();
-+        }
-+        VapidKeypair::load_or_generate(&vapid).unwrap();
-+        let store = SubscriptionStore::load_or_empty(subs.clone());
-+        let sub = Subscription {
-+            endpoint: "https://push.example/abc".into(),
-+            p256dh: "pk".into(),
-+            auth: "auth".into(),
-+            owner_token_hash: [1u8; 32],
-+            user_agent: "UA".into(),
-+            created_at: Timestamp::now(),
-+            generation: 0,
-+            origin: "http://localhost:8080".into(),
-+            client: None,
-+        };
-+        store.upsert(sub).await.unwrap();
-+        for path in [vapid, subs] {
-+            let mode = std::fs::metadata(&path).unwrap().permissions().mode();
-+            assert_eq!(mode & 0o777, 0o600, "{}", path.display());
-+        }
-+    }
- }
-```
-
-**File**: `src/server/runtime.rs` (modified, +136/-0)
-```diff
-@@ -1248,6 +1248,142 @@ mod tests {
          }
+         println!();
+     }
+@@ -339,18 +362,15 @@ async fn cleanup_orphaned(profile: &str, force: bool) -> Result<()> {
+         println!();
+         println!("What would be cleaned up:");
+         println!("  - {} orphaned sessions", orphaned_sessions.len());
+-        println!("  - {} orphaned worktrees", orphaned_worktrees.len());
++        println!("  - {removable} orphaned worktrees");
+         return checked;
      }
  
-+    #[cfg(unix)]
-+    async fn report_degraded(state: &Arc<AppState>, tag: &str) {
-+        *state.canonical_health.write().await = RuntimeHealth::Degraded {
-+            code: crate::daemon::ReloadFailureCode::ProfileData,
-+            profiles: vec![tag.into()],
-+        };
-+        *state.canonical_diagnostics.write().unwrap() = vec![crate::daemon::OwnerLoadDiagnostic {
-+            path: format!("/{tag}"),
-+            message: tag.into(),
-+        }];
-+        state
-+            .runtime
-+            .publish_creation_progress(vec![CreationProgress {
-+                session_id: "s".into(),
-+                request_key: None,
-+                title: tag.into(),
-+                profile: "test".into(),
-+                phase: crate::daemon::CreationPhase::CreateHooks,
-+                command: None,
-+                output: vec!["HOOK_SECRET".into()],
-+                cancelled: false,
-+            }]);
-+        state
-+            .runtime
-+            .sandbox_progress
-+            .send_replace(vec![crate::daemon::SandboxProgress {
-+                operation_id: tag.into(),
-+                session_id: "s".into(),
-+                profile: "test".into(),
-+                activity: tag.into(),
-+            }]);
-+        state.runtime.publish(state).await.unwrap();
-+    }
-+
-+    #[cfg(unix)]
-+    async fn next_runtime_frame(
-+        ws: &mut tokio_tungstenite::WebSocketStream<tokio::net::UnixStream>,
-+    ) -> RuntimeFrame {
-+        use futures_util::StreamExt;
-+        use tokio_tungstenite::tungstenite::Message as Wire;
-+        tokio::time::timeout(Duration::from_secs(10), async {
-+            loop {
-+                match ws.next().await {
-+                    Some(Ok(Wire::Text(text))) => {
-+                        return serde_json::from_str(text.as_str()).unwrap()
-+                    }
-+                    Some(Ok(_)) => {}
-+                    other => panic!("runtime stream ended: {other:?}"),
-+                }
-+            }
-+        })
-+        .await
-+        .expect("runtime frame before deadline")
-+    }
-+
-+    #[cfg(unix)]
-+    #[tokio::test]
-+    #[serial_test::serial]
-+    async fn runtime_ws_sends_progress_and_owner_diagnostics_only_to_the_local_owner() {
-+        let _home = crate::session::test_support::isolate_app_dir();
-+        let app = crate::session::get_app_dir()
-+            .unwrap()
-+            .canonicalize()
-+            .unwrap();
-+        for (n, owner) in [false, true].into_iter().enumerate() {
-+            let state = crate::server::test_support::build_test_app_state(Vec::new());
-+            report_degraded(&state, "initial").await;
-+            let mut router = axum::Router::new()
-+                .route("/api/runtime/ws", axum::routing::get(runtime_ws))
-+                .with_state(state.clone());
-+            if owner {
-+                router = router.layer(Extension(Principal::LocalPeer {
-+                    uid: nix::unistd::geteuid().as_raw(),
-+                }));
-+            }
-+            let socket = app.join(format!("daemon/rt{n}.sock"));
-+            let server =
-+                crate::server::test_support::serve_owner_router_for_test(&socket, router).await;
-+            let stream = tokio::net::UnixStream::connect(&socket).await.unwrap();
-+            let (mut ws, _) =
-+                tokio_tungstenite::client_async("ws://localhost/api/runtime/ws", stream)
-+                    .await
-+                    .unwrap();
-+            let mut seen = Vec::new();
-+            // Each round leaves a leaked watch frame ready beside the Snapshot, and select picks
-+            // at random, so a missing guard slips through all rounds with chance (1/4)^rounds.
-+            let tags = std::iter::once(None).chain(('a'..='h').map(|c| Some(c.to_string())));
-+            for tag in tags {
-+                if let Some(tag) = &tag {
-+                    report_degraded(&state, tag).await;
-+                }
-+                loop {
-+                    let frame = next_runtime_frame(&mut ws).await;
-+                    let barrier = matches!(frame, RuntimeFrame::Snapshot(_));
-+                    seen.push(frame);
-+                    if barrier {
-+                        break;
-+                    }
-+                }
-+            }
-+            // Initial owner frames carry "initial"; only a live update carries the last tag.
-+            let live = |seen: &[RuntimeFrame]| {
-+                let mut live = [false; 3];
-+                for frame in seen {
-+                    match frame {
-+                        RuntimeFrame::Creation(p) => live[0] |= p[0].title == "h",
-+                        RuntimeFrame::Sandbox { progress, .. } => {
-+                            live[1] |= progress[0].activity == "h"
-+                        }
-+                        RuntimeFrame::OwnerDiagnostics { diagnostics, .. } => {
-+                            live[2] |= diagnostics[0].message == "h"
-+                        }
-+
+     use std::io::{self, Write};
+ 
+     print!("\nProceed with cleanup? This will:\n");
+     println!("  - Remove {} sessions from aoe", orphaned_sessions.len());
+-    println!(
+-        "  - Delete {} worktree directories",
+-        orphaned_worktrees.len()
+-    );
++    println!("  - Delete {removable} worktree directories");
+     print!("(y/N): ");
+     io::stdout().flush()?;
+ 
+@@ -376,7 +396,8 @@ async fn cleanup_orphaned(profile: &str, force: bool) -> Result<()> {
+         let main_repo = GitWorktree::find_main_repo(&current_dir)?;
+         let git_wt = GitWorktree::new(main_repo)?;
+ 
+-        removed_count += remove_confirmed_worktrees(&git_wt, &orphaned_worktrees, &purging)?;
++        removed_count +=
++       
 ```
 
-**File**: `src/server/startup.rs` (modified, +6/-0)
+**File**: `src/git/cleanup.rs` (modified, +14/-8)
 ```diff
-@@ -2220,6 +2220,12 @@ mod tests {
+@@ -196,26 +196,32 @@ pub fn is_not_a_worktree_error(error: &str) -> bool {
+ /// the caller treats this as "no list available" and falls back to the bare
+ /// stderr.
+ pub fn list_dirty_files(worktree_path: &Path) -> Vec<String> {
+-    let Ok(repo) = open_repo_at(worktree_path) else {
+-        return Vec::new();
+-    };
++    dirty_files(worktree_path).unwrap_or_default()
++}
++
++/// Whether `worktree_path` has modified, staged or untracked files. A checkout that cannot be read
++/// counts as changed.
++pub fn may_have_uncommitted_changes(worktree_path: &Path) -> bool {
++    dirty_files(worktree_path).map_or(true, |files| !files.is_empty())
++}
++
++fn dirty_files(worktree_path: &Path) -> Result<Vec<String>, git2::Error> {
++    let repo = open_repo_at(worktree_path)?;
  
-         sync_passphrase_file(&path, Some("hunter2")).await;
-         assert_eq!(std::fs::read_to_string(&path).unwrap(), "hunter2");
-+        #[cfg(unix)]
-+        {
-+            use std::os::unix::fs::PermissionsExt;
-+            let mode = std::fs::metadata(&path).unwrap().permissions().mode() & 0o777;
-+            assert_eq!(mode, 0o600);
-+        }
+     let mut opts = git2::StatusOptions::new();
+     opts.include_untracked(true)
+         .recurse_untracked_dirs(true)
+         .include_ignored(false);
  
-         sync_passphrase_file(&path, None).await;
-         assert!(!path.exists());
+-    let Ok(statuses) = repo.statuses(Some(&mut opts)) else {
+-        return Vec::new();
+-    };
++    let statuses = repo.statuses(Some(&mut opts))?;
+ 
+     let mut out = Vec::new();
+     for entry in statuses.iter() {
+         let path = entry.path().unwrap_or("<unreadable path>").to_string();
+         let label = describe_status(entry.status());
+         out.push(format!("{} {}", label, path));
+     }
+-    out
++    Ok(out)
+ }
+ 
+ fn describe_status(status: git2::Status) -> &'static str {
+@@ -334,7 +340,7 @@ pub fn is_submodule_blocker(error: &str) -> bool {
+ /// The target is resolved against the worktree, since aoe rewrites every
+ /// managed worktree's pointer to a relative path in `create_worktree` and git
+ /// itself writes one under `worktree.useRelativePaths`.
+-pub(crate) fn read_linked_worktree_gitdir(worktree_path: &Path) -> Option<PathBuf> {
++pub fn read_linked_worktree_gitdir(worktree_path: &Path) -> Option<PathBuf> {
+     let contents = std::fs::read_to_string(worktree_path.join(".git")).ok()?;
+     let raw = contents
+         .lines()
+```
+
+**File**: `src/session/orphans.rs` (modified, +4/-1)
+```diff
+@@ -35,7 +35,10 @@ pub(super) fn purge_aside_path(inst: &Instance) -> Option<PathBuf> {
+ /// A row is orphaned once its checkout is gone and no lifecycle operation, such as a purge that
+ /// may restore it, has it reserved.
+ pub fn is_orphaned_session(inst: &Instance, now: crate::time::Timestamp) -> bool {
+-    if inst.has_fresh_lifecycle_reservation(now) || inst.has_pending_trash() {
++    if inst.has_fresh_lifecycle_reservation(now)
++        || inst.has_pending_trash()
++        || inst.pending_attach_move.is_some()
++    {
+         return false;
+     }
+     if inst.worktree_info.is_some() {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7444** (2026-12-19): ci: fetch Node and kache with curl (@njbrake)
-- **PR #7443** (2026-12-19): ci: leave checkout room for its own retry (@njbrake)
-- **PR #7442** (2026-12-19): ci: retry stalled git steps after 60 seconds (@njbrake)
-- **PR #7441** (2026-12-19): fix(status): match Claude's Bypass Permissions warning only while it is open (@njbrake)
-- **PR #7440** (2026-12-19): fix(status): report a dead pane as an error behind a viewer and in captures (@njbrake)
-- **PR #7437** (2026-12-19): fix(server): mark a session list that omits Sessions it couldn't read (@njbrake)
+- **PR #7601** (2026-12-20): feat(plugins): let a plugin page write to the clipboard in Chrome (@njbrake)
+- **PR #7600** (2026-12-20): perf(plugins): let the browser keep a plugin page and ask before each use (@njbrake)
+- **PR #7578** (2026-12-20): fix(web): say connector instead of ACP adapter on the page (@njbrake)
+- **PR #7577** (2026-12-20): feat(serve): transcribe speech with ElevenLabs and xAI (@njbrake)
+- **PR #7576** (2026-12-20): docs(plugin-api): say when the host mints a preassigned session id (@klubrake)
+- **PR #7574** (2026-12-20): refactor(server): decouple cli session selection (@jerome-benoit)
 
 ---
 
@@ -3019,23 +2449,25 @@ Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. session): preserve terminal input ownership
+## X. session): recover restored tmux name collisions
 
 **RULE**:
-When implementing operations in `aoe-daemon-client/src/wire.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in agent-of-empires/agent-of-empires. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `aoe-daemon-client/src/error.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in agent-of-empires/agent-of-empires. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a65a96bb`: session): preserve terminal input ownership. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f682c35c`: session): recover restored tmux name collisions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `aoe-daemon-client/src/wire.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `aoe-daemon-client/src/error.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    /// Physical pane confirmed by Ensure, independent of foreground recovery.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub input_pane: Option<crate::LegacyToolObservation>,
+    RestoredShellCollision,
+            Self::RestoredShellCollision => "restored_shell_collision",
+            | Self::RestoredShellCollision
+            b"restored_shell_collision" => Self::RestoredShellCollision,
+            RestoredShellCollision,
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -3045,4 +2477,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a65a96bb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f682c35c` are properly handled with clean fallback behavior.

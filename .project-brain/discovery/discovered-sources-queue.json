@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-20T21:14:16.768Z",
+  "updated_at": "2026-12-20T21:43:18.101Z",
   "stats": {
-    "total_discovered": 20904,
+    "total_discovered": 20905,
     "approved_pending_harvest": 19898,
     "harvested_count": 0,
-    "rejected_count": 1006,
+    "rejected_count": 1007,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19853,
+      "COMMUNITY_AND_EXPERT": 19854,
       "OFFICIAL_DOCUMENTATION": 608,
       "STANDARDS_AND_SPECIFICATIONS": 247,
       "ENGINEERING_BLOGS": 12,
@@ -452876,6 +452876,21 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/t8y2-dbx-learnings.md",
         "fileName": "t8y2-dbx-learnings.md"
+      }
+    },
+    "SRC-19579D3DFA76": {
+      "id": "SRC-19579D3DFA76",
+      "url": "http://localhost:8080/api/sessions/abc123/send",
+      "title": "http://localhost:8080/api/sessions/abc123/send",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-20T21:43:18.100Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md",
+        "fileName": "agent-of-empires-agent-of-empires-learnings.md"
       }
     }
   }

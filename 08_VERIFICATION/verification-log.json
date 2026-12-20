@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-TACJ",
-    "timestamp": "2026-12-18T18:05:08.899Z",
-    "repository": "thinkingmachines/Inkling-2-Mini-Base",
-    "learningId": "learn-huggingface-thinkingmachines-inkling-2-mini-base",
-    "contentHash": "dc18afa334c855f8375a3f81b1b612f8fa4b5b7b6429e9ea5cd506c6144388c1",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-TIQX",
     "timestamp": "2026-12-18T18:05:19.785Z",
     "repository": "kubeshark/kubeshark",
@@ -7490,6 +7475,21 @@
     "repository": "sqldelight/sqldelight",
     "learningId": "learn-github-sqldelight-sqldelight",
     "contentHash": "689c01efaf9fe76280128b47077b8f948652a55c5bc62cc37561d7dbab202b92",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-HD37",
+    "timestamp": "2026-12-20T21:43:09.955Z",
+    "repository": "agent-of-empires/agent-of-empires",
+    "learningId": "learn-github-agent-of-empires-agent-of-empires",
+    "contentHash": "a3b904454e83c1aa0b76908d8fbf41acb1682132918a4af7767040e65cdb4462",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

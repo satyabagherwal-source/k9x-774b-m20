@@ -20635,3 +20635,4 @@
 | `CYCLE-20261220-Z5WL` | `2026-12-20T21:01:01.221Z` | `zenbu-labs/terminal-browser` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15172` | Yes (`b64a3585...`) |
 | `CYCLE-20261220-G3XA` | `2026-12-20T21:14:11.806Z` | `t8y2/dbx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15173` | Yes (`9885480b...`) |
 | `CYCLE-20261220-YB7W` | `2026-12-20T21:28:21.068Z` | `sqldelight/sqldelight` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11843` | Yes (`689c01ef...`) |
+| `CYCLE-20261220-HD37` | `2026-12-20T21:43:09.955Z` | `agent-of-empires/agent-of-empires` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15174` | Yes (`a3b90445...`) |
