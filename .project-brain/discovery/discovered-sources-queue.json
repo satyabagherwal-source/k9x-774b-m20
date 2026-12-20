@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-20T18:37:41.440Z",
+  "updated_at": "2026-12-20T19:09:15.129Z",
   "stats": {
-    "total_discovered": 20883,
-    "approved_pending_harvest": 19877,
+    "total_discovered": 20890,
+    "approved_pending_harvest": 19884,
     "harvested_count": 0,
     "rejected_count": 1006,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19833,
+      "COMMUNITY_AND_EXPERT": 19840,
       "OFFICIAL_DOCUMENTATION": 607,
       "STANDARDS_AND_SPECIFICATIONS": 247,
       "ENGINEERING_BLOGS": 12,
@@ -452414,6 +452414,160 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/callstack-agent-device-learnings.md",
         "fileName": "callstack-agent-device-learnings.md"
+      }
+    },
+    "SRC-27B377E41856": {
+      "id": "SRC-27B377E41856",
+      "url": "https://github.com/patrickdevivo/askgit",
+      "title": "https://github.com/patrickdevivo/askgit",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T19:09:13.445Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/patrickdevivo-askgit-learnings.md",
+        "fileName": "patrickdevivo-askgit-learnings.md"
+      }
+    },
+    "SRC-094C671C335C": {
+      "id": "SRC-094C671C335C",
+      "url": "https://user-images.githubusercontent.com/17478576/222665987-f6873566-5008-42dc-974f-6002a43e9062.png",
+      "title": "https://user-images.githubusercontent.com/17478576/222665987-f6873566-5008-42dc-974f-6002a43e9062.png",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T19:09:13.714Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/patrickdevivo-askgit-learnings.md",
+        "fileName": "patrickdevivo-askgit-learnings.md"
+      }
+    },
+    "SRC-E5D64A45EDA8": {
+      "id": "SRC-E5D64A45EDA8",
+      "url": "https://www.sqlite.org/2023/sqlite-amalgamation-3420000.zip",
+      "title": "https://www.sqlite.org/2023/sqlite-amalgamation-3420000.zip",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T19:09:13.972Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/patrickdevivo-askgit-learnings.md",
+        "fileName": "patrickdevivo-askgit-learnings.md"
+      }
+    },
+    "SRC-E81FE36CD5C5": {
+      "id": "SRC-E81FE36CD5C5",
+      "url": "https://www.sqlite.org/c3ref/unlock_notify.html",
+      "title": "https://www.sqlite.org/c3ref/unlock_notify.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T19:09:14.269Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/patrickdevivo-askgit-learnings.md",
+        "fileName": "patrickdevivo-askgit-learnings.md"
+      }
+    },
+    "SRC-06FA20372F30": {
+      "id": "SRC-06FA20372F30",
+      "url": "https://codecov.io/gh/mergestat/mergestat-lite/pull/350?src=pr&el=h1",
+      "title": "https://codecov.io/gh/mergestat/mergestat-lite/pull/350?src=pr&el=h1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T19:09:14.559Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/patrickdevivo-askgit-learnings.md",
+        "fileName": "patrickdevivo-askgit-learnings.md"
+      }
+    },
+    "SRC-8D2C3188E893": {
+      "id": "SRC-8D2C3188E893",
+      "url": "https://codecov.io/gh/mergestat/mergestat-lite/pull/350?src=pr&el=desc",
+      "title": "https://codecov.io/gh/mergestat/mergestat-lite/pull/350?src=pr&el=desc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T19:09:14.846Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/patrickdevivo-askgit-learnings.md",
+        "fileName": "patrickdevivo-askgit-learnings.md"
+      }
+    },
+    "SRC-AB12C4387FA1": {
+      "id": "SRC-AB12C4387FA1",
+      "url": "https://codecov.io/gh/mergestat/mergestat-lite/commit/164bbdfc7f5b9e3f977ae00e99a9934b23a31a75?el=desc",
+      "title": "https://codecov.io/gh/mergestat/mergestat-lite/commit/164bbdfc7f5b9e3f977ae00e99a9934b23a31a75?el=desc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T19:09:15.129Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/patrickdevivo-askgit-learnings.md",
+        "fileName": "patrickdevivo-askgit-learnings.md"
       }
     }
   }

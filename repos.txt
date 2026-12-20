@@ -6104,3 +6104,7 @@ https://github.com/doorlessai/explainer-video
 # --- Automatically Discovered by AI Scout Engine [2026-12-20T18:24:14.777Z] ---
 # [AI-AGENTS] chen9965/shift (977 score) - Open-source coding agent harness. Run competing patches in parallel, design test
 https://github.com/chen9965/shift
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-20T19:08:52.363Z] ---
+# [HIGH-PERF-SYSTEMS] patrickdevivo/askgit (1943 score) - Query local Git history with SQL
+https://github.com/patrickdevivo/askgit

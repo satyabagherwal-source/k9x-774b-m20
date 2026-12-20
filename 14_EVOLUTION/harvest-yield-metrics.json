@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T18:37:36.337Z",
-  "total_cycles_completed": 19368,
-  "total_learnings_persisted": 19368,
-  "total_rules_promoted": 16398,
+  "last_updated": "2026-12-20T19:09:04.466Z",
+  "total_cycles_completed": 19369,
+  "total_learnings_persisted": 19369,
+  "total_rules_promoted": 16399,
   "history": [
-    {
-      "timestamp": "2026-12-19T18:09:40.515Z",
-      "repository": "paradedb/paradedb",
-      "learningId": "learn-github-paradedb-paradedb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T18:25:26.101Z",
       "repository": "nomic-ai/nomic-embed-text-v1.5",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-20T18:37:36.337Z",
       "repository": "callstack/agent-device",
       "learningId": "learn-github-callstack-agent-device",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T19:09:04.466Z",
+      "repository": "patrickdevivo/askgit",
+      "learningId": "learn-github-patrickdevivo-askgit",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

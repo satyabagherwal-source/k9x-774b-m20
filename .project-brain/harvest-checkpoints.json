@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-20T18:37:36.342Z",
+  "last_updated": "2026-12-20T19:09:04.470Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -23054,6 +23054,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-20T18:24:21.589Z"
+    },
+    "patrickdevivo/askgit": {
+      "repository": "patrickdevivo/askgit",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-patrickdevivo-askgit",
+      "content_hash": "29f03106a11eb504f6b1d14a2539c6f273e3a35feebc28d0b8e18fb3c07737cc",
+      "verified_at": "2026-12-20T19:09:04.469Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-20T19:09:04.469Z"
     }
   },
   "repos": {

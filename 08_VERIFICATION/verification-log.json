@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-HJ97",
-    "timestamp": "2026-12-18T16:32:01.723Z",
-    "repository": "rustls/rustls",
-    "learningId": "learn-github-rustls-rustls",
-    "contentHash": "61a5a678ac1e672c9c093abab965c4d8a8b808cad7aedcf122011c3de11dcf34",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-HN65",
     "timestamp": "2026-12-18T16:32:06.797Z",
     "repository": "NucleoidAI/Nucleoid",
@@ -7490,6 +7475,21 @@
     "repository": "callstack/agent-device",
     "learningId": "learn-github-callstack-agent-device",
     "contentHash": "ba85d85f8d843885d27c27fb544844ff1a5358338068cd7892df229d46faa6b4",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-Z77J",
+    "timestamp": "2026-12-20T19:09:04.447Z",
+    "repository": "patrickdevivo/askgit",
+    "learningId": "learn-github-patrickdevivo-askgit",
+    "contentHash": "29f03106a11eb504f6b1d14a2539c6f273e3a35feebc28d0b8e18fb3c07737cc",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

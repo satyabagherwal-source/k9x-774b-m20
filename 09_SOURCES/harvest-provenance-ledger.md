@@ -20654,3 +20654,4 @@ Every entry in this ledger must capture:
 | `learn-github-aws-aws-cdk` | `https://github.com/aws/aws-cdk` | `247af66b` | Multi-dimensional audit evidence | 2026-12-20T18:24:35.707Z |
 | `learn-github-milvus-io-milvus` | `https://github.com/milvus-io/milvus` | `6f8ad495` | Multi-dimensional audit evidence | 2026-12-20T18:24:40.397Z |
 | `learn-github-callstack-agent-device` | `https://github.com/callstack/agent-device` | `48d8f580` | Multi-dimensional audit evidence | 2026-12-20T18:37:36.331Z |
+| `learn-github-patrickdevivo-askgit` | `https://github.com/patrickdevivo/askgit` | `0e47026c` | Multi-dimensional audit evidence | 2026-12-20T19:09:04.454Z |

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-20T18:51:10.975Z",
-  "total_verified_learnings": 9374,
+  "last_updated": "2026-12-20T19:09:22.285Z",
+  "total_verified_learnings": 9375,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38862,
+  "total_items": 38870,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "fec84aae4dabadd9a26c0c007d8584f83fb1d9a51094e48049cc674261e8a2c8",
+      "content_hash": "ead91ede32ee6b7c6fca93261f3c2a31822edcc23591a5724fd56436aec5f3db",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T18:51:04.236Z"
+      "persisted_at": "2026-12-20T19:09:21.848Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "75cef1ce17e5cc6078042fe789e20ca340ca88646e81b98a56db7b3ccec67ca2",
+      "content_hash": "40dedf4ee4c8fd711e0c091246e1ae17f1233f0fa53547bf785cd6dacf4bede4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T18:51:04.662Z"
+      "persisted_at": "2026-12-20T19:09:22.285Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -542399,13 +542399,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-C1BN-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZK81-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "b1aebb988a9f0c25f9317e610d27cc179ff3e65899f9ce679b46aa6f9cbb5c43",
+      "content_hash": "567af974ea62844bfd55f53af20724ab7073e96d79171f5fc302c62b9de8a840",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T18:51:03.734Z"
+      "persisted_at": "2026-12-20T19:09:21.314Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -542415,9 +542415,9 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "fa83bf29566601f549cf9995e2dcd10a72bf5023b1e60600a8a4c3bc935b2fbc",
+      "content_hash": "5cad0446661f39c3c4064d81bc4832d0e5ab2c793c0a671a278bc660c76d260e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T18:12:20.195Z"
+      "persisted_at": "2026-12-20T19:09:19.092Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings",
@@ -542427,9 +542427,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-op-studio-learnings",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "8afb3d3ae921dc61404eef3063b0318a73d49d6114222e8341ab0767885336ca",
+      "content_hash": "e5759e92ff003afff1c2dd9a73486983bce2a42f3940ec23cf58bec68b198435",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T18:12:20.456Z"
+      "persisted_at": "2026-12-20T19:09:19.515Z"
     },
     "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups": {
       "item_id": "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups",
@@ -545736,6 +545736,125 @@
       "content_hash": "c5e4b1a8bf32ea526899aa6d6a769d3d913693965622864a909eceb057fd5c3c",
       "domain_letter": "G",
       "persisted_at": "2026-12-20T18:37:42.417Z"
+    },
+    "learn-github-patrickdevivo-askgit": {
+      "learning_id": "learn-github-patrickdevivo-askgit",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "patrickdevivo/askgit",
+      "repository": "patrickdevivo/askgit",
+      "slug": "patrickdevivo-askgit",
+      "platform": "github",
+      "source_url": "https://github.com/patrickdevivo/askgit",
+      "source_version": "0e47026c",
+      "content_hash": "29f03106a11eb504f6b1d14a2539c6f273e3a35feebc28d0b8e18fb3c07737cc",
+      "dossier_path": "07_PROJECT_LEARNING/patrickdevivo-askgit-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/patrickdevivo-askgit-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 15165,
+          "title": "update module github.com/go-git/go-git/v5 to v5.11.0 [security]",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-20T19:09:03.827Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-15165": {
+      "learning_id": "rule-15165",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15165,
+      "title": "update module github.com/go-git/go-git/v5 to v5.11.0 [security]",
+      "source_url": "https://github.com/patrickdevivo/askgit",
+      "source_version": "0e47026c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T19:09:03.827Z"
+    },
+    "candidate_directive-update-module-github-com-go-git-go-git-v5-to-v5-11-0-security": {
+      "item_id": "candidate_directive-update-module-github-com-go-git-go-git-v5-to-v5-11-0-security",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Z7L3-update-module-github-com-go-git-go-git-v5-to-v5-11-0-security.md",
+      "title": "update module github.com/go-git/go-git/v5 to v5.11.0 [security]",
+      "repository": "patrickdevivo/askgit",
+      "source_version": "0e47026c",
+      "content_hash": "51ab60095fd41c5fbeaaa8408b7115599866051b73aeead0c6f5253d1d739cd5",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-20T19:09:04.937Z"
+    },
+    "domain_intelligence-content-information-intelligence-patrickdevivo-askgit-core-invariants": {
+      "item_id": "domain_intelligence-content-information-intelligence-patrickdevivo-askgit-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-patrickdevivo-askgit-content-information-intelligence-patrickdevivo-askgit-core-.md",
+      "title": "Content & Information Intelligence: patrickdevivo/askgit Core Invariants",
+      "repository": "patrickdevivo/askgit",
+      "source_version": "0e47026c",
+      "content_hash": "803f613b6d2dd38087c11b45cf668158b43540ade1e09e06e70e0bdd7439a387",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-20T19:09:05.481Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-patrickdevivo-askgit": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-patrickdevivo-askgit",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/patrickdevivo-askgit-verification-protocol-empirical-defect-shield-for-patrickde.md",
+      "title": "Verification Protocol: Empirical Defect Shield for patrickdevivo/askgit",
+      "repository": "patrickdevivo/askgit",
+      "source_version": "0e47026c",
+      "content_hash": "7edcacc234105ca92777dd5346da8364c22b5e67fdd52aec3718b71e6d0aa2ce",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-20T19:09:06.054Z"
+    },
+    "candidate_directive-deps-update-module-github-com-go-git-go-git-v5-to-v5-11-0-security": {
+      "item_id": "candidate_directive-deps-update-module-github-com-go-git-go-git-v5-to-v5-11-0-security",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZG0I-deps-update-module-github-com-go-git-go-git-v5-to-v5-11-0-security.md",
+      "title": "deps): update module github.com/go-git/go-git/v5 to v5.11.0 [security]",
+      "repository": "patrickdevivo-askgit-learnings",
+      "source_version": "HEAD",
+      "content_hash": "dccde203d96ecf7852a86c02de670519ed612381002b8d3dfb5e05f3b1aac83d",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-20T19:09:15.861Z"
+    },
+    "domain_intelligence-content-information-intelligence-patrickdevivo-askgit-learnings-core-invariants": {
+      "item_id": "domain_intelligence-content-information-intelligence-patrickdevivo-askgit-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-patrickdevivo-askgit-learnings-content-information-intelligence-patrickdevivo-as.md",
+      "title": "Content & Information Intelligence: patrickdevivo-askgit-learnings Core Invariants",
+      "repository": "patrickdevivo-askgit-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ec1cd2d24f9db73ffa8e8b5254135885ca6a9fcc3c0ee47176ae83076420d21d",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-20T19:09:16.382Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-patrickdevivo-askgit-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-patrickdevivo-askgit-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/patrickdevivo-askgit-learnings-verification-protocol-empirical-defect-shield-for.md",
+      "title": "Verification Protocol: Empirical Defect Shield for patrickdevivo-askgit-learnings",
+      "repository": "patrickdevivo-askgit-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b51125602650a3ead427c1d13e9507ce7514a2b42b92c044a73eb04c6bddd53a",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-20T19:09:16.821Z"
     }
   },
   "ai-builder-brain": {

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-20T18:51:10.181Z",
-  "total_records": 4535,
+  "last_updated": "2026-12-20T19:09:21.848Z",
+  "total_records": 4537,
   "domains": {
     "A": {
       "total": 53,
@@ -3762,7 +3762,7 @@
       ]
     },
     "I": {
-      "total": 266,
+      "total": 268,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -4029,7 +4029,9 @@
         "domain_intelligence-content-information-intelligence-databendlabs-databend-learnings-core-invariants",
         "domain_intelligence-content-information-intelligence-pinecone-io-examples-core-invariants",
         "domain_intelligence-content-information-intelligence-pinecone-io-examples-learnings-core-invariants",
-        "DOM-I-D5C26812"
+        "DOM-I-D5C26812",
+        "domain_intelligence-content-information-intelligence-patrickdevivo-askgit-core-invariants",
+        "domain_intelligence-content-information-intelligence-patrickdevivo-askgit-learnings-core-invariants"
       ]
     },
     "J": {
@@ -11268,8 +11270,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "fec84aae4dabadd9a26c0c007d8584f83fb1d9a51094e48049cc674261e8a2c8",
-      "created_at": "2026-12-20T18:51:04.236Z"
+      "content_hash": "ead91ede32ee6b7c6fca93261f3c2a31822edcc23591a5724fd56436aec5f3db",
+      "created_at": "2026-12-20T19:09:21.848Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -80942,8 +80944,8 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-op-studio-learnings-technical-construction-intelligence-zseven-w-op-stu.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "fa83bf29566601f549cf9995e2dcd10a72bf5023b1e60600a8a4c3bc935b2fbc",
-      "created_at": "2026-12-20T18:12:20.195Z"
+      "content_hash": "5cad0446661f39c3c4064d81bc4832d0e5ab2c793c0a671a278bc660c76d260e",
+      "created_at": "2026-12-20T19:09:19.092Z"
     },
     "DOM-L-5596FB09": {
       "record_id": "DOM-L-5596FB09",
@@ -81598,6 +81600,24 @@
       "repository": "callstack-agent-device-learnings",
       "content_hash": "c5e4b1a8bf32ea526899aa6d6a769d3d913693965622864a909eceb057fd5c3c",
       "created_at": "2026-12-20T18:37:42.417Z"
+    },
+    "domain_intelligence-content-information-intelligence-patrickdevivo-askgit-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-patrickdevivo-askgit-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: patrickdevivo/askgit Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-patrickdevivo-askgit-content-information-intelligence-patrickdevivo-askgit-core-.md",
+      "repository": "patrickdevivo/askgit",
+      "content_hash": "803f613b6d2dd38087c11b45cf668158b43540ade1e09e06e70e0bdd7439a387",
+      "created_at": "2026-12-20T19:09:05.481Z"
+    },
+    "domain_intelligence-content-information-intelligence-patrickdevivo-askgit-learnings-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-patrickdevivo-askgit-learnings-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: patrickdevivo-askgit-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-patrickdevivo-askgit-learnings-content-information-intelligence-patrickdevivo-as.md",
+      "repository": "patrickdevivo-askgit-learnings",
+      "content_hash": "ec1cd2d24f9db73ffa8e8b5254135885ca6a9fcc3c0ee47176ae83076420d21d",
+      "created_at": "2026-12-20T19:09:16.382Z"
     }
   }
 }

@@ -15228,5 +15228,15 @@
     "contentHash": "d62231a20c611f8605381f744a07809a39cf7092b1ba38b536b2df785609e609",
     "lastHarvestedAt": "2026-12-20T18:24:21.578Z",
     "learningId": "learn-github-chen9965-shift"
+  },
+  "patrickdevivo-askgit": {
+    "repository": "patrickdevivo/askgit",
+    "platform": "github",
+    "sourceUrl": "https://github.com/patrickdevivo/askgit",
+    "sourceVersion": "0e47026c",
+    "license": "MIT",
+    "contentHash": "29f03106a11eb504f6b1d14a2539c6f273e3a35feebc28d0b8e18fb3c07737cc",
+    "lastHarvestedAt": "2026-12-20T19:09:04.454Z",
+    "learningId": "learn-github-patrickdevivo-askgit"
   }
 }

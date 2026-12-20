@@ -21,8 +21,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-20T18:12:15.386Z",
-    "lastVerified": "2026-12-20T18:12:15.386Z",
+    "lastChecked": "2026-12-20T19:09:13.001Z",
+    "lastVerified": "2026-12-20T19:09:13.001Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-20T18:51:02.196Z",
-    "lastVerified": "2026-12-20T18:51:02.196Z",
+    "lastChecked": "2026-12-20T19:09:13.014Z",
+    "lastVerified": "2026-12-20T19:09:13.014Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -110,8 +110,8 @@
     "officialUrl": "https://github.com/gravitl/netmaker",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-20T11:35:00.158Z",
-    "lastVerified": "2026-12-20T11:35:00.158Z",
+    "lastChecked": "2026-12-20T19:09:08.235Z",
+    "lastVerified": "2026-12-20T19:09:08.235Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-gravitl-netmaker",
@@ -706,8 +706,8 @@
     "officialUrl": "https://github.com/qdrant/qdrant",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-19T12:02:59.249Z",
-    "lastVerified": "2026-12-19T12:02:59.249Z",
+    "lastChecked": "2026-12-20T19:09:10.530Z",
+    "lastVerified": "2026-12-20T19:09:10.530Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-qdrant-qdrant",
@@ -5374,12 +5374,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "crossplane-crossplane": {
-    "name": "crossplane/crossplane",
+    "name": "crossplane",
     "officialUrl": "https://github.com/crossplane/crossplane",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-19T15:33:05.153Z",
-    "lastVerified": "2026-12-19T15:33:05.153Z",
+    "lastChecked": "2026-12-20T19:09:05.999Z",
+    "lastVerified": "2026-12-20T19:09:05.999Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-crossplane-crossplane",
@@ -5388,7 +5388,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "41fb8241"
   },
   "sfu-db-connector-x": {
     "name": "sfu-db/connector-x",
@@ -6124,9 +6125,9 @@
   "gitpoint-git-point": {
     "name": "git-point",
     "officialUrl": "https://github.com/gitpoint/git-point",
-    "lastChecked": "2026-12-17T07:34:20.107Z",
+    "lastChecked": "2026-12-20T19:09:03.036Z",
     "revisionIdentifier": "3f015344",
-    "lastVerified": "2026-12-17T07:34:20.107Z"
+    "lastVerified": "2026-12-20T19:09:03.036Z"
   },
   "checkmarx-kics": {
     "name": "kics",
@@ -10074,9 +10075,9 @@
   "alfa546-crawler": {
     "name": "Crawler",
     "officialUrl": "https://github.com/alfa546/Crawler",
-    "lastChecked": "2026-12-15T01:47:10.736Z",
+    "lastChecked": "2026-12-20T19:09:00.498Z",
     "revisionIdentifier": "8d10a017",
-    "lastVerified": "2026-12-15T01:47:10.736Z"
+    "lastVerified": "2026-12-20T19:09:00.498Z"
   },
   "ehpanda-team-ehpanda": {
     "name": "EhPanda",
@@ -17309,6 +17310,23 @@
     "promotedRulesCount": 1,
     "recentFixesCount": 4,
     "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "patrickdevivo-askgit": {
+    "name": "patrickdevivo/askgit",
+    "officialUrl": "https://github.com/patrickdevivo/askgit",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-20T19:09:01.972Z",
+    "lastVerified": "2026-12-20T19:09:01.972Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-patrickdevivo-askgit",
+    "contentHash": "29f03106a11eb504f6b1d14a2539c6f273e3a35feebc28d0b8e18fb3c07737cc",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 8,
+    "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
   }
