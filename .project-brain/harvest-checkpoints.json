@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-20T16:30:56.859Z",
+  "last_updated": "2026-12-20T16:59:25.730Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -22371,14 +22371,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-shayanabbas1-dbdelve",
-      "content_hash": "ddbe8d095fa583c7ca10555d881cdbd1139df6c811af3239ee5ef318349f474b",
-      "verified_at": "2026-12-19T08:56:46.813Z",
+      "content_hash": "4bb4e2f7973ebefc6a65ced8fc0b56111643b4537109ef3c21c3b9055aafd8ab",
+      "verified_at": "2026-12-20T16:59:25.729Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T08:56:46.813Z"
+      "last_updated": "2026-12-20T16:59:25.729Z"
     },
     "SteelmanLabs/Dexter-1-0.8B": {
       "repository": "SteelmanLabs/Dexter-1-0.8B",
@@ -23024,6 +23024,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-20T14:03:34.124Z"
+    },
+    "doorlessai/explainer-video": {
+      "repository": "doorlessai/explainer-video",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-doorlessai-explainer-video",
+      "content_hash": "c4c61b76f1803e013b7de735a0ba70e7118e3a9a5db72f75efaf521fcdf32912",
+      "verified_at": "2026-12-20T16:59:08.415Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-20T16:59:08.415Z"
     }
   },
   "repos": {

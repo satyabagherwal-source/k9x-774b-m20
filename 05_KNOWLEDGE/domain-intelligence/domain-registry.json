@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-20T16:45:54.526Z",
-  "total_records": 4529,
+  "last_updated": "2026-12-20T16:59:38.171Z",
+  "total_records": 4531,
   "domains": {
     "A": {
       "total": 53,
@@ -2521,7 +2521,7 @@
       ]
     },
     "H": {
-      "total": 1230,
+      "total": 1232,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3752,7 +3752,9 @@
         "DOM-H-515EF192",
         "domain_intelligence-technical-construction-intelligence-kokonut-labs-kokonutui-core-invariants",
         "domain_intelligence-technical-construction-intelligence-kokonut-labs-kokonutui-learnings-core-invari",
-        "DOM-H-95BF1859"
+        "DOM-H-95BF1859",
+        "domain_intelligence-technical-construction-intelligence-doorlessai-explainer-video-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-doorlessai-explainer-video-learnings-core-in"
       ]
     },
     "I": {
@@ -72109,8 +72111,8 @@
       "title": "Content & Information Intelligence: ShayanAbbas1/dbdelve Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-shayanabbas1-dbdelve-content-information-intelligence-shayanabbas1-dbdelve-core-.md",
       "repository": "ShayanAbbas1/dbdelve",
-      "content_hash": "ec0abe24fa266ab52c7d8136b0bb91007d16bd0ec431ad5a20eb746420a28f6e",
-      "created_at": "2026-12-18T02:55:27.368Z"
+      "content_hash": "fb94fae39e09c376c4715041dc316dd4b70a333c9f3a9c95e7ac0e5c7b61f472",
+      "created_at": "2026-12-20T16:59:26.576Z"
     },
     "domain_intelligence-content-information-intelligence-shayanabbas1-dbdelve-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-shayanabbas1-dbdelve-learnings-core-invariants",
@@ -72118,8 +72120,8 @@
       "title": "Content & Information Intelligence: shayanabbas1-dbdelve-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-shayanabbas1-dbdelve-learnings-content-information-intelligence-shayanabbas1-dbd.md",
       "repository": "shayanabbas1-dbdelve-learnings",
-      "content_hash": "03a111eb42bd3f12312de3391fadd89db30d13cdc7b4edf9b49a73693e4f4c05",
-      "created_at": "2026-12-18T02:56:16.089Z"
+      "content_hash": "4bc1b860b47dc36f08ef163e16d8dd18de663a90013f16497b19d088bb3243c5",
+      "created_at": "2026-12-20T16:59:35.777Z"
     },
     "DOM-H-77E79456": {
       "record_id": "DOM-H-77E79456",
@@ -80936,8 +80938,8 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-op-studio-learnings-technical-construction-intelligence-zseven-w-op-stu.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "c056f3d76f21dd0e18019d4fe8c90238856b48b5d4039f705c8ccd9869567f11",
-      "created_at": "2026-12-20T16:45:54.526Z"
+      "content_hash": "9b7155792bbdb3e625dd0ec4455b4d9cd7e7f40ce331fb139b3f9b2a07000f1e",
+      "created_at": "2026-12-20T16:59:38.171Z"
     },
     "DOM-L-5596FB09": {
       "record_id": "DOM-L-5596FB09",
@@ -81538,6 +81540,24 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-20T16:31:35.578Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-doorlessai-explainer-video-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-doorlessai-explainer-video-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: doorlessai/explainer-video Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-doorlessai-explainer-video-technical-construction-intelligence-doorlessai-explai.md",
+      "repository": "doorlessai/explainer-video",
+      "content_hash": "a2b1dc1575e2396cdd1425c37a9b57de88503d5ba5e7a33039ee68cac993d8b5",
+      "created_at": "2026-12-20T16:59:09.356Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-doorlessai-explainer-video-learnings-core-in": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-doorlessai-explainer-video-learnings-core-in",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: doorlessai-explainer-video-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-doorlessai-explainer-video-learnings-technical-construction-intelligence-doorles.md",
+      "repository": "doorlessai-explainer-video-learnings",
+      "content_hash": "8cc1ee31f73318d9da61643977ae94dcbd3cffc4595abfdc7e5d784778c5c4b2",
+      "created_at": "2026-12-20T16:59:33.906Z"
     }
   }
 }

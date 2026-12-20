@@ -24619,5 +24619,20 @@
     "qualityScore": 1555,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-20T14:00:21.268Z"
+  },
+  {
+    "name": "explainer-video",
+    "fullName": "doorlessai/explainer-video",
+    "url": "https://github.com/doorlessai/explainer-video",
+    "type": "github",
+    "domain": "ai-agents",
+    "description": "Recreate the visual styles of 100+ viral YouTube 3D & animation channels (Vox, Kurzgesagt, Fern, 3Blue1Brown & more) in pure Three.js & Canvas code — $0 AI video cost. Skill for Claude Code, Codex, Antigravity & Cursor.",
+    "stars": 4268,
+    "forks": 643,
+    "openIssues": 2,
+    "language": "HTML",
+    "qualityScore": 2581,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-20T16:55:27.110Z"
   }
 ]

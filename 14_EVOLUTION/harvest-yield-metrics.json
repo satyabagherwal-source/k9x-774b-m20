@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T16:30:56.813Z",
-  "total_cycles_completed": 19356,
-  "total_learnings_persisted": 19356,
-  "total_rules_promoted": 16387,
+  "last_updated": "2026-12-20T16:59:25.726Z",
+  "total_cycles_completed": 19358,
+  "total_learnings_persisted": 19358,
+  "total_rules_promoted": 16389,
   "history": [
-    {
-      "timestamp": "2026-12-19T17:12:08.356Z",
-      "repository": "lancedb/lancedb",
-      "learningId": "learn-github-lancedb-lancedb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T17:12:10.605Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T17:27:21.514Z",
       "repository": "jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-20T16:30:56.813Z",
       "repository": "dathere/qsv",
       "learningId": "learn-github-dathere-qsv",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T16:59:08.411Z",
+      "repository": "doorlessai/explainer-video",
+      "learningId": "learn-github-doorlessai-explainer-video",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T16:59:25.726Z",
+      "repository": "ShayanAbbas1/dbdelve",
+      "learningId": "learn-github-shayanabbas1-dbdelve",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

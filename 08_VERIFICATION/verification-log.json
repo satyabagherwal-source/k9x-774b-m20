@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-C8OB",
-    "timestamp": "2026-12-18T15:31:55.499Z",
-    "repository": "grpc/grpc-rust",
-    "learningId": "learn-github-grpc-grpc-rust",
-    "contentHash": "ccd149ed95dce7c3b1a1363f1430d3147460487a9697967305d0d7b58f52b03d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-CCAH",
-    "timestamp": "2026-12-18T15:32:00.185Z",
-    "repository": "JuulLabs/kable",
-    "learningId": "learn-github-juullabs-kable",
-    "contentHash": "527bf011034fee18251f36ef65f2e3714ddf4fda99b26772842c65725dbfc4ce",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-CIQP",
     "timestamp": "2026-12-18T15:32:08.545Z",
     "repository": "neuron-core/neuron-ai",
@@ -7490,6 +7460,36 @@
     "repository": "dathere/qsv",
     "learningId": "learn-github-dathere-qsv",
     "contentHash": "1f9b2e53fa7afd37fbf0c7ad0f03581ca15b9b97e37f4d1b9aa15399ae74315b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-C3QM",
+    "timestamp": "2026-12-20T16:59:08.398Z",
+    "repository": "doorlessai/explainer-video",
+    "learningId": "learn-github-doorlessai-explainer-video",
+    "contentHash": "c4c61b76f1803e013b7de735a0ba70e7118e3a9a5db72f75efaf521fcdf32912",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-CH3M",
+    "timestamp": "2026-12-20T16:59:25.714Z",
+    "repository": "ShayanAbbas1/dbdelve",
+    "learningId": "learn-github-shayanabbas1-dbdelve",
+    "contentHash": "4bb4e2f7973ebefc6a65ced8fc0b56111643b4537109ef3c21c3b9055aafd8ab",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

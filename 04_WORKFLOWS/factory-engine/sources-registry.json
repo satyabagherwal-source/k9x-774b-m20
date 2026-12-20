@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-20T16:45:49.493Z",
-    "lastVerified": "2026-12-20T16:45:49.493Z",
+    "lastChecked": "2026-12-20T16:59:29.991Z",
+    "lastVerified": "2026-12-20T16:59:29.991Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -333,12 +333,12 @@
     "lastVerified": "2026-12-19T10:25:39.027Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "NucleoidAI/Nucleoid",
+    "name": "Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-20T15:59:34.139Z",
-    "lastVerified": "2026-12-20T15:59:34.139Z",
+    "lastChecked": "2026-12-20T16:59:21.592Z",
+    "lastVerified": "2026-12-20T16:59:21.592Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -347,7 +347,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "6abb3a01"
   },
   "lapce-lapce": {
     "name": "lapce/lapce",
@@ -2404,8 +2405,8 @@
     "officialUrl": "https://github.com/aleo-labs-protocol/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-20T08:28:09.331Z",
-    "lastVerified": "2026-12-20T08:28:09.332Z",
+    "lastChecked": "2026-12-20T16:59:16.656Z",
+    "lastVerified": "2026-12-20T16:59:16.656Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
@@ -4824,9 +4825,9 @@
   "vinceanalytics-vince": {
     "name": "vince",
     "officialUrl": "https://github.com/vinceanalytics/vince",
-    "lastChecked": "2026-12-19T12:32:10.964Z",
+    "lastChecked": "2026-12-20T16:59:14.075Z",
     "revisionIdentifier": "fc06f7a2",
-    "lastVerified": "2026-12-19T12:32:10.964Z"
+    "lastVerified": "2026-12-20T16:59:14.075Z"
   },
   "skyzh-mini-lsm": {
     "name": "mini-lsm",
@@ -5496,9 +5497,9 @@
   "benoitvallon-react-native-nw-react-calculator": {
     "name": "react-native-nw-react-calculator",
     "officialUrl": "https://github.com/benoitvallon/react-native-nw-react-calculator",
-    "lastChecked": "2026-12-17T05:41:47.374Z",
+    "lastChecked": "2026-12-20T16:59:11.751Z",
     "revisionIdentifier": "4f9628fa",
-    "lastVerified": "2026-12-17T05:41:47.374Z"
+    "lastVerified": "2026-12-20T16:59:11.751Z"
   },
   "bridgecrewio-checkov": {
     "name": "checkov",
@@ -8111,14 +8112,14 @@
     "officialUrl": "https://github.com/ShayanAbbas1/dbdelve",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-19T08:55:29.565Z",
-    "lastVerified": "2026-12-19T08:55:29.565Z",
+    "lastChecked": "2026-12-20T16:59:23.827Z",
+    "lastVerified": "2026-12-20T16:59:23.827Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-shayanabbas1-dbdelve",
-    "contentHash": "ddbe8d095fa583c7ca10555d881cdbd1139df6c811af3239ee5ef318349f474b",
-    "promotedRulesCount": 3,
-    "recentFixesCount": 1,
+    "contentHash": "4bb4e2f7973ebefc6a65ced8fc0b56111643b4537109ef3c21c3b9055aafd8ab",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -9913,9 +9914,9 @@
   "logiover-website-seo-audit-crawler": {
     "name": "website-seo-audit-crawler",
     "officialUrl": "https://github.com/logiover/website-seo-audit-crawler",
-    "lastChecked": "2026-12-14T23:57:33.774Z",
+    "lastChecked": "2026-12-20T16:59:09.287Z",
     "revisionIdentifier": "9b22241e56",
-    "lastVerified": "2026-12-14T23:57:33.774Z"
+    "lastVerified": "2026-12-20T16:59:09.287Z"
   },
   "swiftwebui-swiftwebui": {
     "name": "SwiftWebUI",
@@ -17259,6 +17260,23 @@
     "contentHash": "509cd2999fb9b329f739d4e1cd4fb53ffda54556143cb6a99dd3e057697efe17",
     "promotedRulesCount": 1,
     "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "doorlessai-explainer-video": {
+    "name": "doorlessai/explainer-video",
+    "officialUrl": "https://github.com/doorlessai/explainer-video",
+    "sourceType": "github",
+    "technology": "HTML",
+    "lastChecked": "2026-12-20T16:59:06.194Z",
+    "lastVerified": "2026-12-20T16:59:06.194Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-doorlessai-explainer-video",
+    "contentHash": "c4c61b76f1803e013b7de735a0ba70e7118e3a9a5db72f75efaf521fcdf32912",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 6,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

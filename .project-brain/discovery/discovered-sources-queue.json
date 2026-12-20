@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-20T16:31:41.337Z",
+  "updated_at": "2026-12-20T16:59:32.971Z",
   "stats": {
-    "total_discovered": 20822,
-    "approved_pending_harvest": 19820,
+    "total_discovered": 20834,
+    "approved_pending_harvest": 19830,
     "harvested_count": 0,
-    "rejected_count": 1002,
+    "rejected_count": 1004,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19774,
+      "COMMUNITY_AND_EXPERT": 19786,
       "OFFICIAL_DOCUMENTATION": 605,
       "STANDARDS_AND_SPECIFICATIONS": 247,
       "ENGINEERING_BLOGS": 12,
@@ -451100,6 +451100,256 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dathere-qsv-learnings.md",
         "fileName": "dathere-qsv-learnings.md"
+      }
+    },
+    "SRC-C71624B1E9D9": {
+      "id": "SRC-C71624B1E9D9",
+      "url": "https://github.com/doorlessai/explainer-video",
+      "title": "https://github.com/doorlessai/explainer-video",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T16:59:30.389Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/doorlessai-explainer-video-learnings.md",
+        "fileName": "doorlessai-explainer-video-learnings.md"
+      }
+    },
+    "SRC-E5371457DDDA": {
+      "id": "SRC-E5371457DDDA",
+      "url": "https://openspeaker.ai/?r=403259&s=explainer",
+      "title": "https://openspeaker.ai/?r=403259&s=explainer",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T16:59:30.601Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/doorlessai-explainer-video-learnings.md",
+        "fileName": "doorlessai-explainer-video-learnings.md"
+      }
+    },
+    "SRC-D912D732487B": {
+      "id": "SRC-D912D732487B",
+      "url": "https://mcp.openspeaker.ai/mcp",
+      "title": "https://mcp.openspeaker.ai/mcp",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T16:59:30.817Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/doorlessai-explainer-video-learnings.md",
+        "fileName": "doorlessai-explainer-video-learnings.md"
+      }
+    },
+    "SRC-1286C2FB440D": {
+      "id": "SRC-1286C2FB440D",
+      "url": "https://api.openspeaker.ai/",
+      "title": "https://api.openspeaker.ai/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T16:59:31.025Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/doorlessai-explainer-video-learnings.md",
+        "fileName": "doorlessai-explainer-video-learnings.md"
+      }
+    },
+    "SRC-13D96F6971FF": {
+      "id": "SRC-13D96F6971FF",
+      "url": "https://github.com/anthropics/claude-code",
+      "title": "https://github.com/anthropics/claude-code",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T16:59:31.245Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/doorlessai-explainer-video-learnings.md",
+        "fileName": "doorlessai-explainer-video-learnings.md"
+      }
+    },
+    "SRC-D7606D02F5E0": {
+      "id": "SRC-D7606D02F5E0",
+      "url": "https://github.com/owner/repo",
+      "title": "https://github.com/owner/repo",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T16:59:31.459Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/doorlessai-explainer-video-learnings.md",
+        "fileName": "doorlessai-explainer-video-learnings.md"
+      }
+    },
+    "SRC-73699A0DEDD8": {
+      "id": "SRC-73699A0DEDD8",
+      "url": "https://skills.sh/",
+      "title": "https://skills.sh/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T16:59:31.808Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/doorlessai-explainer-video-learnings.md",
+        "fileName": "doorlessai-explainer-video-learnings.md"
+      }
+    },
+    "SRC-2AF3F66A25D8": {
+      "id": "SRC-2AF3F66A25D8",
+      "url": "https://github.com/doorlessai/explainer-video.git",
+      "title": "https://github.com/doorlessai/explainer-video.git",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T16:59:32.018Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/doorlessai-explainer-video-learnings.md",
+        "fileName": "doorlessai-explainer-video-learnings.md"
+      }
+    },
+    "SRC-23C73F27313C": {
+      "id": "SRC-23C73F27313C",
+      "url": "https://www.github.com/",
+      "title": "https://www.github.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T16:59:32.233Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/doorlessai-explainer-video-learnings.md",
+        "fileName": "doorlessai-explainer-video-learnings.md"
+      }
+    },
+    "SRC-1C04A0BBEEE0": {
+      "id": "SRC-1C04A0BBEEE0",
+      "url": "http://www.github.com/",
+      "title": "http://www.github.com/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-20T16:59:32.451Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/doorlessai-explainer-video-learnings.md",
+        "fileName": "doorlessai-explainer-video-learnings.md"
+      }
+    },
+    "SRC-793A92A45980": {
+      "id": "SRC-793A92A45980",
+      "url": "http://github.com/",
+      "title": "http://github.com/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-20T16:59:32.749Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/doorlessai-explainer-video-learnings.md",
+        "fileName": "doorlessai-explainer-video-learnings.md"
+      }
+    },
+    "SRC-6C0F74823570": {
+      "id": "SRC-6C0F74823570",
+      "url": "https://api.github.com/repos//$%7Bowner",
+      "title": "https://api.github.com/repos//$%7Bowner",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T16:59:32.971Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/doorlessai-explainer-video-learnings.md",
+        "fileName": "doorlessai-explainer-video-learnings.md"
       }
     }
   }

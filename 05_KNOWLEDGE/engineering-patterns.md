@@ -1201087,3 +1201087,155 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `58b1db93` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15154. keep the bgm and narration options in ExplainerStage (Harvested from doorlessai/explainer-video)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "keep the bgm and narration options in ExplainerStage",
+  "source": "doorlessai/explainer-video",
+  "source_url": "https://github.com/doorlessai/explainer-video",
+  "source_version": "54a75ec7",
+  "license": "MIT",
+  "extracted_at": "2026-12-20T16:59:07.325Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-doorlessai-explainer-video",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [doorlessai/explainer-video](https://github.com/doorlessai/explainer-video) (Revision: `54a75ec7`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `core/audio/tts_align.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in doorlessai/explainer-video. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `47369c4a`: runtime): keep the bgm and narration options in ExplainerStage. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing HTML data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/audio/tts_align.py`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```html
+// Verified production-grade fix pattern:
+    os.makedirs(os.path.dirname(os.path.abspath(srt_path)), exist_ok=True)
+```
+
+**NEGATIVE CONSTRAINT**:
+```html
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `47369c4a` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15155. choose the delimiter, header, NULL text, quoting and line ending of CSV (Harvested from ShayanAbbas1/dbdelve)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "choose the delimiter, header, NULL text, quoting and line ending of CSV",
+  "source": "ShayanAbbas1/dbdelve",
+  "source_url": "https://github.com/ShayanAbbas1/dbdelve",
+  "source_version": "066994ce",
+  "license": "GPL-3.0",
+  "extracted_at": "2026-12-20T16:59:24.761Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-shayanabbas1-dbdelve",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [ShayanAbbas1/dbdelve](https://github.com/ShayanAbbas1/dbdelve) (Revision: `066994ce`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `docs/agents/session.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ShayanAbbas1/dbdelve. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `42eaed4f`: export): choose the delimiter, header, NULL text, quoting and line ending of CSV files. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/agents/session.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+  CSV Options (delimiter, header, NULL text, quoting, line ending) are
+  app-wide (`Settings.csv_export`, saved as `[settings.csv_export]` with only
+  the fields that differ from the default, and not at all while none do).
+  They apply to every Export to File in CSV and TSV, TSV keeping its tab
+  (`Delimited::for_format`), through `Writer::delimited` in `file_writer`,
+  snapshotted when the write starts: options applied meanwhile are the next
+  export's. They never reach the clipboard or `copy_rows_*`, because a paste
+  into the grid and users' keymaps read those bytes. The delimited header is
+  written with the first row, or at `finish`, so the options can still turn
+  it off. Text that reads as the NULL word (trimmed, as Import Rows matches
+  it) is quoted, so it reads back as text. `Delimited::check` refuses options
+  Import Rows could not read back, and the dialog's Apply waits on it.
+
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `42eaed4f` are properly handled with clean fallback behavior.

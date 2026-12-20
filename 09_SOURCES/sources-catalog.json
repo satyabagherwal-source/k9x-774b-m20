@@ -14773,10 +14773,10 @@
     "repository": "ShayanAbbas1/dbdelve",
     "platform": "github",
     "sourceUrl": "https://github.com/ShayanAbbas1/dbdelve",
-    "sourceVersion": "ed6b6dee",
+    "sourceVersion": "066994ce",
     "license": "GPL-3.0",
-    "contentHash": "ddbe8d095fa583c7ca10555d881cdbd1139df6c811af3239ee5ef318349f474b",
-    "lastHarvestedAt": "2026-12-19T08:56:46.802Z",
+    "contentHash": "4bb4e2f7973ebefc6a65ced8fc0b56111643b4537109ef3c21c3b9055aafd8ab",
+    "lastHarvestedAt": "2026-12-20T16:59:25.719Z",
     "learningId": "learn-github-shayanabbas1-dbdelve"
   },
   "hf-steelmanlabs-dexter-1-0.8b": {
@@ -15208,5 +15208,15 @@
     "contentHash": "509cd2999fb9b329f739d4e1cd4fb53ffda54556143cb6a99dd3e057697efe17",
     "lastHarvestedAt": "2026-12-20T14:03:34.111Z",
     "learningId": "learn-github-kokonut-labs-kokonutui"
+  },
+  "doorlessai-explainer-video": {
+    "repository": "doorlessai/explainer-video",
+    "platform": "github",
+    "sourceUrl": "https://github.com/doorlessai/explainer-video",
+    "sourceVersion": "54a75ec7",
+    "license": "MIT",
+    "contentHash": "c4c61b76f1803e013b7de735a0ba70e7118e3a9a5db72f75efaf521fcdf32912",
+    "lastHarvestedAt": "2026-12-20T16:59:08.403Z",
+    "learningId": "learn-github-doorlessai-explainer-video"
   }
 }

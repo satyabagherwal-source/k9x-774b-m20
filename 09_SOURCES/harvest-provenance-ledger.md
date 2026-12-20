@@ -20642,3 +20642,5 @@ Every entry in this ledger must capture:
 | `learn-github-lingodotdev-lingo-dev` | `https://github.com/lingodotdev/lingo.dev` | `ea8d3ead` | Multi-dimensional audit evidence | 2026-12-20T16:30:46.382Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `58b1db93` | Multi-dimensional audit evidence | 2026-12-20T16:30:56.806Z |
 | `learn-dom-d-f41366d0` | `project://lingodotdev-lingo.dev` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lingodotdev-lingo.dev-learnings.md` | 2026-12-20T16:31:35.763Z |
+| `learn-github-doorlessai-explainer-video` | `https://github.com/doorlessai/explainer-video` | `54a75ec7` | Multi-dimensional audit evidence | 2026-12-20T16:59:08.403Z |
+| `learn-github-shayanabbas1-dbdelve` | `https://github.com/ShayanAbbas1/dbdelve` | `066994ce` | Multi-dimensional audit evidence | 2026-12-20T16:59:25.719Z |

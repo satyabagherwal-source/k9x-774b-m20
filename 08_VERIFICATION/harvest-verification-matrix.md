@@ -20609,3 +20609,5 @@
 | `CYCLE-20261220-BMG8` | `2026-12-20T16:30:46.376Z` | `lingodotdev/lingo.dev` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/lingodotdev-lingo.dev-learnings.md` | Yes (`eb24355d...`) |
 | `CYCLE-20261220-BUHT` | `2026-12-20T16:30:56.801Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15153` | Yes (`1f9b2e53...`) |
 | `CYCLE-2026-12-20-PROJ-EVOLVE` | `2026-12-20T16:31:35.763Z` | `lingodotdev-lingo.dev` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-F41366D0` [Domain D] | Yes (`eafa1213...`) |
+| `CYCLE-20261220-C3QM` | `2026-12-20T16:59:08.398Z` | `doorlessai/explainer-video` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15154` | Yes (`c4c61b76...`) |
+| `CYCLE-20261220-CH3M` | `2026-12-20T16:59:25.714Z` | `ShayanAbbas1/dbdelve` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15155` | Yes (`4bb4e2f7...`) |

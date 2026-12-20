@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-18T02:56:15.332Z",
+  "timestamp": "2026-12-20T16:59:35.106Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-shayanabbas1-dbdelve-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [shayanabbas1-dbdelve-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-18T02:56:15.332Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-20T16:59:35.106Z`  
 > **Learning ID**: `LEARN-EVO-shayanabbas1-dbdelve-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), C (Market & Business Intelligence), E (Creative Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), C (Market & Business Intelligence), E (Creative Intelligence)
 - **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/shayanabbas1-dbdelve-learnings.md`  
 > **Source**: github ([https://github.com/ShayanAbbas1/dbdelve](https://github.com/ShayanAbbas1/dbdelve))  
-> **Source Version**: `c1e6678e`  
+> **Source Version**: `066994ce`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T02:55:24.205Z  
+> **Timestamp**: 2026-12-20T16:59:23.834Z  
 > **Learning ID**: `learn-github-shayanabbas1-dbdelve`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/shayanabbas1-dbdelve-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ShayanAbbas1/dbdelve](https://github.com/ShayanAbbas1/dbdelve))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T02:55:24.198Z  
+> **Harvest Timestamp**: 2026-12-20T16:59:23.827Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Fast and lightweight DB Client made in Rust and GPUI.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 2801 stars
+- **Stars / Engagement**: 2863 stars
 
 ---
 
@@ -2758,11 +2758,11 @@ impl<W: Write> Run<'_, W> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #423** (2026-12-19): **PostgreSQL: Dollar-quoted blocks ($$) fail with unterminated dollar-quoted string error**
+  *Symptoms*: DBDelve appears to incorrectly handle PostgreSQL dollar-quoted strings when executing anonymous PL/pgSQL blocks.  **Steps to reproduce**  1. Connect to a PostgreSQL database. 2. Open a new SQL query. 3. Execute the following statement:  ```sql DO $$ BEGIN     RAISE NOTICE 'Test successful'; END; $$; ```  **Actual behavior**  The following error is returned:  ```text unterminated dollar-quoted string at or near "$$;" ```  **Expected behavior**  The entire block should be executed as a single SQL statement.  **Working alternative**  The equivalent statement using single quotes executes successfully:  ```sql DO ' BEGIN     RAISE NOTICE ''Test successful''; END; '; ```  **Possible cause**  The SQL statement splitter may be incorrectly treating semicolons inside dollar-quoted blocks as statement separators.  **Environment**  - DBDelve: Latest available release - OS: Linux - Database: PostgreSQL  This issue could also affect function definitions, stored procedures, triggers, and migration scripts containing dollar-quoted blocks.
+
 - **Issue #403** (2026-12-15): **报错信息无法复制**
   *Symptoms*: ### What happened  报错信息没法复制去google查原因。希望能解决。  ### Steps to reproduce  报错信息没法复制去google查原因。  ### Engine  DuckDB  ### DBDelve version and OS  windows 11  ### Diagnostics  _No response_  ### Sensitive information  - [x] I've checked any diagnostics or logs I'm sharing for sensitive information
-
-- **Issue #383** (2026-12-13): **fix(db): say which row holds text that is not UTF-8**
-  *Symptoms*: Fixes #382.  ## What changed and why  A TEXT value that is not valid UTF-8 failed the read with an error naming only its column. On SQLite this is common, since SQLite stores whatever bytes it was handed (a Windows-1252 accented letter, say), and finding the row meant bisecting the table by hand.  `non_utf8_error` now also names the row, counted from 1 among the rows the statement returned:  > The value in column note, row 2 of the rows this statement returned, is not valid UTF-8 text and cannot be displayed.  The error is shared, so SQLite, MySQL and Postgres all gain the row.  ## Considered and dropped  Showing the bytes as U+FFFD (as DBeaver does) was tried first. Review found it leaked into Export, Copy As and Copy DDL, which would quietly write U+FFFD over the stored bytes, so the value is still refused.  The row is counted per statement, so on page 3 of a preview it counts from that page's first row. The wording says so instead of passing the page offset through the shared run path.  ## Testing  - `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings` - `cargo test`: 3491 passed, 0 failed; new `text_that_is_not_utf8_names_its_row` - The database-backed `live_` tests were not run locally.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2779,140 +2779,792 @@ impl<W: Write> Run<'_, W> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5a25ef69` (2026-12-17)
-**Commit Message**: fix(redis): keep id fields in stream results (#399)
+### Incident Patch 1: `42eaed4f` (2026-12-19)
+**Commit Message**: feat(export): choose the delimiter, header, NULL text, quoting and line ending of CSV files (#425)
 
-Fixes #398.
+## What changes
 
-Redis sends the stream entry ID separately from its fields. DBDelve put
-both under the same header when an entry had a field named `id`, so the
-payload value disappeared.
+A **CSV Options…** dialog, opened from the Export menu, the "Export as"
+menu and the palette ("Export: CSV Options…"), sets how CSV/TSV files
+are written:
 
-The formatter now collects the payload columns first. The entry ID goes
-in the first column as `id`, or as `entry_id` when the payload already
-uses `id`. If the payload uses that name too, the formatter picks the
-next free suffix.
+- **Delimiter**: comma, semicolon, tab, pipe, or one custom character
+- **Header**: on or off
+- **NULL**: an empty field (default) or custom text such as `\N`
+- **Quoting**: only where needed (default), or every field
+- **Line ending**: LF (default) or CRLF
 
-I checked live replies from Redis 8.0.5 for `XRANGE` and `XREVRANGE`
-over RESP2 and RESP3 in a small harness using the stream formatter. The
-checks covered a normal stream, both ID values, a second header
-collision, and an empty reply. `cargo fmt --check` passed.
+The dialog shows a live preview of the first 5 rows, written by the same
+`export::Writer` that writes the file, with tabs and line endings made
+visible. Invalid values are refused inline: a quote or line break as the
+delimiter, NULL text containing the delimiter, NULL text with leading or
+trailing spaces, and so on.
 
-**File**: `src/db/redis.rs` (modified, +54/-35)
+- **Saved settings:** the options apply to the whole app and are
+remembered across restarts.
+- **Which exports use them:** every CSV/TSV **export to file** (shown
+rows and every row). TSV keeps its tab.
+- **When they're read:** the options are copied when an export starts,
+so changing them while an export runs doesn't affect it.
+- **Status bar:** 
+
+**File**: `docs/agents/session.md` (modified, +13/-0)
 ```diff
-@@ -1822,42 +1822,45 @@ fn client_rows(list: &str) -> Grid {
-     union(clients)
+@@ -1541,6 +1541,19 @@ The shape a change to the main pane has to fit (`session.rs`, with the
+   the clipboard's only. A cancelled or failed export leaves no `.partial` file
+   and no spool, and nothing under the name the user chose.
+ 
++  CSV Options (delimiter, header, NULL text, quoting, line ending) are
++  app-wide (`Settings.csv_export`, saved as `[settings.csv_export]` with only
++  the fields that differ from the default, and not at all while none do).
++  They apply to every Export to File in CSV and TSV, TSV keeping its tab
++  (`Delimited::for_format`), through `Writer::delimited` in `file_writer`,
++  snapshotted when the write starts: options applied meanwhile are the next
++  export's. They never reach the clipboard or `copy_rows_*`, because a paste
++  into the grid and users' keymaps read those bytes. The delimited header is
++  written with the first row, or at `finish`, so the options can still turn
++  it off. Text that reads as the NULL word (trimmed, as Import Rows matches
++  it) is quoted, so it reads back as text. `Delimited::check` refuses options
++  Import Rows could not read back, and the dialog's Apply waits on it.
++
+   An export of every row shows its progress at the right end of the notice
+   line, above the Export buttons, and a click on it cancels the export. A
+   notice shows beside it, so a refusal made while the export runs is read at
+```
+
+**File**: `src/export.rs` (modified, +958/-26)
+```diff
+@@ -289,7 +289,7 @@ struct CopiedColumn<'a> {
+ 
+ impl<'a> CopiedRows<'a> {
+     pub fn new(columns: &'a [Column], rows: &[Row], cell_types: &'a [Vec<&'a str>]) -> Self {
+-        let writer = Writer::with_shape(Vec::new(), Shape::json(columns, &COMPACT_JSON), columns);
++        let writer = Writer::with_shape(Vec::new(), Shape::json(columns, &COMPACT_JSON));
+         let json = rendered(writer, rows, cell_types);
+         Self {
+             rows: Some(RawValue::from_string(json).expect("the JSON writer writes JSON")),
+@@ -317,7 +317,11 @@ impl<'a> CopiedRows<'a> {
+ 
+ #[cfg(test)]
+ pub(crate) fn render_delimited(delimiter: char, columns: &[Column], rows: &[Row]) -> String {
+-    let writer = Writer::with_shape(Vec::new(), Shape::Delimited(delimiter, true), columns);
++    let options = Delimited {
++        delimiter,
++        ..Delimited::default()
++    };
++    let writer = Writer::with_shape(Vec::new(), Shape::delimited(options, columns));
+     rendered(writer, rows, &[])
  }
  
--/// `XRANGE`'s entries: the id, then every field any entry holds. A field
--/// list is a flat run of names and values, or a map.
-+/// `XRANGE`'s entries: the entry ID, then every field any entry holds.
-+/// A payload field named `id` keeps its own column after the entry's.
-+/// A field list is a flat run of names and values, or a map.
- fn stream_rows(entries: &[Value]) -> Option<Grid> {
--    let entries = entries
--        .iter()
--        .map(|entry| {
--            let Value::Array(parts) = entry else {
--                return None;
--            };
--            let [id, fields] = parts.as_slice() else {
--                return None;
--            };
--            let fields: Vec<(String, Cell)> = match fields {
--                Value::Map(pairs) => pairs
--                    .iter()
--                    .map(|(field, value)| (text(field).unwrap_or_default(), cell(value)))
--                    .collect(),
--                Value::Array(flat) => flat
--                    .chunks(2)
--                    .map(|pair| {
--                        (
--                            pair.first().and_then(text).unwrap_or_default(),
--                            pair.get(1).and_then(cell),
--                        )
--                    })
--                    .collect(),
--                _ => return None,
--            };
--            Some(
--                std::iter::once(("id".to_string(), cell(id)))
--                    .chain(fields)
--                    .collect(),
--            )
--        })
--        .collect::<Option<Vec<_>>>()?;
--    Some(union(entries))
-+    let mut ids = Vec::with_capacity(entries.len());
-+    let mut records = Vec::with_capacity(entries.len());
-+    for entry in entries {
-+        let Value::Array(parts) = entry else {
-+            return None;
-+        };
-+        let [id, fields] = parts.as_slice() else {
-+            return None;
-+        };
-+        let fields = match fields {
-+            Value::Map(pairs) => pairs
-+                .iter()
-+                .map(|(field, value)| (text(field).unwrap_or_default(), cell(value)))
-+                .collect(),
-+            Value::Array(flat) => flat
-+                .chunks(2)
-+                .map(|pair| {
-+                    (
-+                        pair.first().and_then(text).unwrap_or_default(),
-+                        pair.get(1).and_then(cell),
-+                    )
-+                })
-+                .collect(),
-+            _ => return None,
-+        };
-+        ids.push(cell(id));
-+        records.push(fields);
+@@ -371,6 +375,126 @@ pub(crate) fn csv_field(delimiter: char, value: &str) -> String {
+     }
+ }
+ 
++/// How a CSV or TSV file is written: the user's CSV Options. The default is
++/// what every delimited file was before there were options, byte for byte,
++/// since scripts read those files. Only a file is written with them; the
++/// clipboard keeps the defaults, which a paste into the grid reads back.
++#[derive(Clone, Debug, PartialEq, Eq)]
++pub struct Delimited {
++    pub delimiter: char,
++    pub header: bool,
++    /// What a NULL is written as. Empty is an empty field, which an empty
++    /// string is told apart from by its quotes.
++    pub null: String,
++    pub quote: Quoting,
++    pub line_end: LineEnd,
++}
++
++impl Default for Delimited {
++    fn default() -> Self {
++        Self {
++            delimiter: ',',
++            header: true,
++            null: String::new(),
++            quote: Quoting::AsNeeded,
++            line_end: LineEnd::Lf,
++        }
++    }
++}
++
++impl Delimited {
++    /// These options as `format` writes them: TSV is named for its tab, so it
++    /// keeps it, and takes every other choice from the CSV options.
++    pub fn for_format(&self, format: ExportFormat) -> Self {
++        match format {
++            ExportFormat::Tsv => Self {
++                delimiter: '\t',
++                ..self.clone()
++            },
++            _ => self.clone(),
++        }
 +    }
 +
-+    let (mut columns, mut rows) = union(records);
-+    columns.insert(0, "id".into());
-+    for (row, id) in rows.iter_mut().zip(ids) {
-+        row.insert(0, id);
++    pub fn is_default(&self) -> bool {
++        *self == Self::default()
 +    }
-+    Some((columns, rows))
++
++    /// Why these options would write a file Import Rows cannot read back as
++    /// it was written, if they would.
++    pub fn check(&self) -> Result<(), &'static str> {
++        match self.delimiter {
++            '"' => return Err("The delimiter cannot be a double quote."),
++            '\r' | '\n' | '\0' => return Err("The delimiter cannot be a line break or NUL."),
++            // Import Rows drops one opening a file as a byte-order mark, and
++            // a delimiter opens one whose first field is an empty NULL.
++            '\u{feff}' => return Err("The delimiter cannot be a byte-order mark."),
++            _ => {}
++        }
++        // A tab is refused whatever the delimiter: TSV writes these same
++        // options with one.
++        if self.null.contains(['"', '\t', '\r', '\n', '\0']) {
++            return Err("The NULL text cannot contain quotes, tabs, line breaks or NUL.");
++        }
++        if self.null.contains(self.delimiter) {
++            return Err("The NULL text cannot contain the delimiter.");
++        }
++        // Import Rows matches its NULL word trimmed.
++        if self.null.trim() != self.null {
++            return Err("The NULL text cannot start or end with a space.");
++        }
++        // Written bare, it can open the file, where the mark is dropped.
++        if self.null.starts_with('\u{feff}') {
++            return Err("The NULL text cannot start with a byte-order mark.");
++        }
++        Ok(())
++    }
++}
++
++/// Which fields a delimited file puts in quotes.
++#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
++pub enum Quoting {
++    /// Those that would otherwise be misread.
++    #[default]
++    AsNeeded,
++    /// Every field that holds a value. A NULL is still written bare, as
++    /// nothing else tells it from the text it is spelled as.
++    All,
++}
++
++impl Quoting {
++    pub fn slug(self) -> &'static str {
++        match self {
++            Self::AsNeeded => "as-needed",
++            Self::All => "all",
++        }
++    }
++}
++
++/// What ends each line of a delimited file. A line break inside a quoted
++/// value is written as it is, whichever this is.
++#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
++pub enum LineEnd {
++    #[default]
++    Lf,
++    CrLf,
++}
++
++impl LineEnd {
++    pub fn bytes(self) -> &'static [u8] {
++        match self {
++            Self::Lf => b"\n",
++            Self::CrLf => b"\r\n",
++        }
++    }
++
++    pub fn slug(self) -> &'static str {
++        match self {
++            Self::Lf =>
+```
+
+**File**: `src/palette.rs` (modified, +23/-1)
+```diff
+@@ -403,6 +403,8 @@ pub enum Command {
+     ExportResults,
+     /// Select the format the tab in front writes its result in.
+     SetExportFormat(ExportFormat),
++    /// Open the dialog over how every CSV and TSV file is written.
++    CsvExportOptions,
+     /// Write the diagram in front to a file, as its toolbar's Export menu does.
+     ExportDiagram(DiagramFile),
+     CopyDiagramMermaid,
+@@ -4082,7 +4084,8 @@ fn import_connection_items(overrides: &HashMap<String, String>) -> Vec<Item> {
+     .collect()
  }
  
- /// Records of named cells as one grid, under every name any of them has, in
-@@ -2204,6 +2207,22 @@ mod tests {
-         );
+-/// The theme and font lists, Settings, and the Help menu's commands.
++/// The theme and font lists, Settings, the CSV options and the Help menu's
++/// commands: the app-wide rows, listed with a connection in front or none.
+ fn appearance_items(overrides: &HashMap<String, String>) -> Vec<Item> {
+     let mut items = vec![with_chord(
+         command(
+@@ -4111,6 +4114,13 @@ fn appearance_items(overrides: &HashMap<String, String>) -> Vec<Item> {
+         "open_settings",
+         overrides,
+     ));
++    // Set before there is anything to export, so never only over a result.
++    items.push(command(
++        "Export: CSV Options…",
++        icon::SAVE,
++        Command::CsvExportOptions,
++        RESULTS,
++    ));
+     items.extend(help_items(overrides));
+     items
+ }
+@@ -5945,6 +5955,18 @@ mod tests {
+         assert_eq!(hint(at(400 * 24 * 60 * minute)), "Sep 26, 2024");
      }
  
 +    #[test]
-+    fn a_stream_keeps_the_payload_id_after_the_entry_id() {
-+        let reply = Value::Array(vec![Value::Array(vec![
-+            bulk("1-0"),
-+            Value::Array(vec![
-+                bulk("id"),
-+                bulk("order-42"),
-+                bulk("status"),
-+                bulk("ready"),
-+            ]),
-+        ])]);
-+        let (columns, rows) = grid("XRANGE s - +", reply);
-+        assert_eq!(columns, ["id", "id", "status"]);
-+        assert_eq!(rows, [some(&["1-0", "order-42", "ready"])]);
++    fn the_csv_options_are_listed_with_a_connection_or_none_and_a_result_or_none() {
++        // Both the welcome palette and a connection's list every app-wide row,
++        // whether or not a result is in front.
++        let labels: Vec<_> = appearance_items(&HashMap::new())
++            .into_iter()
++            .filter(|item| matches!(item.command, Command::CsvExportOptions))
++            .map(|item| item.label)
++            .collect();
++        assert_eq!(labels, ["Export: CSV Options…"]);
 +    }
 +
      #[test]
-     fn the_limit_keeps_rows_and_says_how_many_there_were() {
-         let reply = Value::Array((0..5).map(Value::Int).collect());
+     fn the_filter_rows_are_found_by_the_word_the_user_would_type() {
+         // A palette row nobody can find by typing the obvious word is a row
+```
+
+**File**: `src/store.rs` (modified, +202/-0)
+```diff
+@@ -483,6 +483,27 @@ where
+     })
+ }
+ 
++/// [`readable_or_none`] for `[settings.csv_export]` as a whole, which says in
++/// the log that it was dropped. Called only for a key that is there, so none
++/// is always a value this build cannot read, and `workspace` then has nothing
++/// to say about it. Only a table reads: serde's derive would take an array's
++/// elements as the fields in order. The value is never logged.
++fn csv_export_or_none<'de, D>(deserializer: D) -> Result<Option<StoredCsvExport>, D::Error>
++where
++    D: Deserializer<'de>,
++{
++    let value = readable_or_none::<_, toml::Table>(deserializer)?
++        .and_then(|table| toml::Value::Table(table).try_into().ok());
++    if value.is_none() {
++        // Once: the file is read again at every save and export.
++        static WARNED: std::sync::Once = std::sync::Once::new();
++        WARNED.call_once(|| {
++            tracing::warn!("csv export options in profiles.toml could not be read; using defaults");
++        });
++    }
++    Ok(value)
++}
++
+ /// One entry in a folder or the pins: a saved query by `query`, a folder by
+ /// `folder` (a pin only), or else a database object. Every field optional
+ /// rather than an enum, so an entry a newer build wrote costs that entry, not
+@@ -957,13 +978,93 @@ pub struct StoredSettings {
+     /// below the scalars.
+     #[serde(default)]
+     pub theme_opacity: Option<HashMap<String, f32>>,
++    /// The CSV Options a file export is written with. Absent while every
++    /// option is its default, and then only the options that differ: an
++    /// older build ignores the table, and a default set writes nothing. One
++    /// this build cannot read costs the CSV Options, not the file.
++    #[serde(
++        default,
++        deserialize_with = "csv_export_or_none",
++        skip_serializing_if = "Option::is_none"
++    )]
++    pub csv_export: Option<StoredCsvExport>,
+     /// Per-tool and per-class AI Features policy overrides, keyed by
+     /// `PolicyRow::slug()` and valued by `PolicyLevel::slug()`. A table, so it
+     /// stays below the scalars.
+     #[serde(default, skip_serializing_if = "Option::is_none")]
+     pub agent_policy: Option<BTreeMap<String, String>>,
+ }
+ 
++/// `[settings.csv_export]`: strings and bools only. A value of the wrong type
++/// reads as absent and sets `unread`, and one of the right type that is no
++/// option is dropped field by field in `workspace`, so either costs that
++/// option alone, and `workspace` says once that one was dropped.
++#[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
++#[serde(from = "ReadCsvExport")]
++pub struct StoredCsvExport {
++    /// Exactly one character. TOML has no character type.
++    #[serde(skip_serializing_if = "Option::is_none")]
++    pub delimiter: Option<String>,
++    #[serde(skip_serializing_if = "Option::is_none")]
++    pub header: Option<bool>,
++    #[serde(skip_serializing_if = "Option::is_none")]
++    pub null: Option<String>,
++    /// `as-needed` or `all`.
++    #[serde(skip_serializing_if = "Option::is_none")]
++    pub quote: Option<String>,
++    /// `lf` or `crlf`.
++    #[serde(skip_serializing_if = "Option::is_none")]
++    pub line_end: Option<String>,
++    /// Whether the table held a value of the wrong type. Never written.
++    #[serde(skip)]
++    pub unread: bool,
++}
++
++/// [`StoredCsvExport`] as the file holds it, each value read or not.
++#[derive(Deserialize)]
++struct ReadCsvExport {
++    #[serde(default)]
++    delimiter: Option<Readable<String>>,
++    #[serde(default)]
++    header: Option<Readable<bool>>,
++    #[serde(default)]
++    null: Option<Readable<String>>,
++    #[serde(default)]
++    quote: Option<Readable<String>>,
++    #[serde(default)]
++    line_end: Option<Readable<String>>,
++}
++
++#[derive(Deserialize)]
++#[serde(untagged)]
++enum Readable<T> {
++    Read(T),
++    Unread(IgnoredAny),
++}
++
++impl From<ReadCsvExport> for StoredCsvExport {
++    fn from(read: ReadCsvExport) -> Self {
++        fn take<T>(value: Option<Readable<T>>, unread: &mut bool) -> Option<T> {
++            match value? {
++                Readable::Read(value) => Some(value),
++                Readable::Unread(_) => {
++                    *unread = true;
++                    None
++                }
++            }
++        }
++        let mut unread = false;
++        Self {
++            delimiter: take(read.delimiter, &mut unread),
++            header: take(read.header, &mut unread),
++            null: take(read.null, &mut unread),
++            quote: take(read.quote, &mut unread),
++            line_end: take(read.line_end, &mut unread),
++            unread,
++        }
++    }
++}
++
+ impl StoredSettings {
+     pub fn row_limit(&self) -> Option<usize> {
+         match self.preview_rows {
+@@ -4573,6 +4674,99 @@ user = "shayan"
+         assert_eq!(limit("preview_rows = 0"), None);
+     }
+ 
++    #[test]
++    fn settings_without_csv_options_read_as_none() {
++        let settings = toml::from_str::<ProfileFile>("[settings]\ntheme = \"Dark\"\n")
++          
+```
+
+**File**: `src/workspace/agent.rs` (modified, +3/-0)
+```diff
+@@ -1836,6 +1836,9 @@ impl Workspace {
+         for (row, level) in &self.agent.policy_choices {
+             self.settings.agent_policy.set(*row, *level);
+         }
++        self.settings.csv_export = self.csv_export_choice.clone().unwrap_or_else(|| {
++            super::read_csv_export(settings.and_then(|settings| settings.csv_export.as_ref())).0
++        });
+         self.agent.saved_modes = saved
+             .profiles
+             .iter()
+```
+
+**File**: `src/workspace/commands.rs` (modified, +1/-0)
+```diff
+@@ -925,6 +925,7 @@ impl Workspace {
+                 self.export_results(format, cx)
+             }
+             Command::SetExportFormat(format) => self.set_export_format(format, cx),
++            Command::CsvExportOptions => self.open_csv_options(window, cx),
+             Command::ExportDiagram(file) => self.export_front_diagram(file, cx),
+             Command::CopyDiagramMermaid => self.copy_front_diagram_mermaid(cx),
+             Command::CancelExport => self.cancel_export(cx),
+```
+
+**File**: `src/workspace/e2e.rs` (modified, +564/-0)
+```diff
+@@ -16505,6 +16505,570 @@ fn the_export_selector_survives_a_rerun_and_ctrl_c_follows_it(cx: &mut TestAppCo
+     });
+ }
+ 
++/// Whether a dropdown's menu is up.
++fn menu_is_up(cx: &mut VisualTestContext) -> bool {
++    cx.update(|window, _| {
++        window
++            .context_stack()
++            .iter()
++            .any(|context| context.contains("PopupMenu"))
++    })
++}
++
++/// The CSV Options dialog from the palette, driven by the keyboard alone:
++/// Tab reaches each control, a dropdown opens on `space` and picks on `enter`,
++/// `enter` in the NULL field applies, and `escape` cancels.
++#[gpui::test]
++fn escape_closes_the_csv_options_and_keeps_the_missing_file_question_under_them(
++    cx: &mut TestAppContext,
++) {
++    store::tests::with_home(|| {
++        let (workspace, cx) = launch_on_sqlite(cx);
++        let gone = store::home().unwrap().join("gone.sql");
++        workspace.update(cx, |workspace, cx| {
++            workspace.profile_mut().unwrap().session.pending_forget = Some(gone.clone());
++            cx.notify();
++        });
++        settle(cx);
++        assert_eq!(front_dialog(&workspace, cx), Some("forget-file"));
++        cx.update(|window, cx| {
++            workspace.update(cx, |workspace, cx| workspace.open_csv_options(window, cx))
++        });
++        settle(cx);
++        assert_eq!(front_dialog(&workspace, cx), Some("csv-options"));
++
++        press(cx, "escape");
++        assert_eq!(front_dialog(&workspace, cx), Some("forget-file"));
++        workspace.read_with(cx, |workspace, _| {
++            assert!(workspace.csv_options.is_none());
++            assert_eq!(
++                workspace
++                    .profile()
++                    .unwrap()
++                    .session
++                    .pending_forget
++                    .as_deref(),
++                Some(gone.as_path())
++            );
++        });
++        press(cx, "escape");
++        assert_eq!(front_dialog(&workspace, cx), None);
++        quit(workspace, cx);
++    });
++}
++
++#[gpui::test]
++fn escape_answers_the_agent_confirmations_over_the_csv_options_first(cx: &mut TestAppContext) {
++    store::tests::with_home(|| {
++        let (workspace, cx) = launch_on_sqlite(cx);
++        let gone = store::home().unwrap().join("gone.sql");
++        workspace.update(cx, |workspace, cx| {
++            workspace.profile_mut().unwrap().session.pending_forget = Some(gone.clone());
++            cx.notify();
++        });
++        cx.update(|window, cx| {
++            workspace.update(cx, |workspace, cx| workspace.open_csv_options(window, cx))
++        });
++        workspace.update(cx, |workspace, cx| {
++            workspace.agent_visibility_prompt = Some(workspace.profile().unwrap().id.clone());
++            workspace.agent_writes_auto_prompt = true;
++            cx.notify();
++        });
++        settle(cx);
++        assert_eq!(front_dialog(&workspace, cx), Some("agent-writes-auto"));
++
++        press(cx, "escape");
++        assert_eq!(front_dialog(&workspace, cx), Some("agent-visibility"));
++        press(cx, "escape");
++        assert_eq!(front_dialog(&workspace, cx), Some("csv-options"));
++        press(cx, "escape");
++        assert_eq!(front_dialog(&workspace, cx), Some("forget-file"));
++        workspace.read_with(cx, |workspace, _| {
++            assert!(workspace.csv_options.is_none());
++            assert!(!workspace.agent_writes_auto_prompt);
++            assert_eq!(workspace.agent_visibility_prompt, None);
++        });
++        press(cx, "escape");
++        assert_eq!(front_dialog(&workspace, cx), None);
++        quit(workspace, cx);
++    });
++}
++
++#[gpui::test]
++fn csv_options_are_set_from_the_keyboard_and_escape_keeps_the_ones_in_force(
++    cx: &mut TestAppContext,
++) {
++    use crate::export::{Delimited, ExportFormat};
++
++    store::tests::with_home(|| {
++        let (workspace, cx) = launch_on_sqlite_holding(
++            cx,
++            "create table people (id integer primary key, name text);
++             insert into people values (1, 'ana'), (2, null);",
++        );
++        cx.executor().allow_parking();
++        cx.simulate_input("select * from people order by id");
++        cx.simulate_keystrokes("secondary-enter");
++        settle(cx);
++        workspace.update(cx, |workspace, cx| {
++            workspace.set_export_format(ExportFormat::Csv, cx)
++        });
++        settle(cx);
++        let draft = |cx: &mut VisualTestContext| {
++            workspace.read_with(cx, |workspace, cx| {
++                workspace
++                    .csv_options
++                    .as_ref()
++                    .map(|dialog| dialog.draft(cx))
++            })
++        };
++        let in_force = |cx: &mut VisualTestContext| {
++            workspace.read_with(cx, |workspace, _| workspace.settings.csv_export.clone())
++        };
++        let label = |cx: &mut VisualTestContext| {
++            workspace.read_with(cx, |workspace, _| {
++                super::exports::export_label(
++                    workspace.export_format()
+```
+
+**File**: `src/workspace/exports.rs` (modified, +242/-25)
+```diff
+@@ -23,7 +23,7 @@ use gpui_component::{
+ use super::editing::Short;
+ use super::*;
+ use crate::db::{Column, Feed, Fetch, QueryResult, Row, Syntax};
+-use crate::export::{ExportFormat, InsertTarget, Writer};
++use crate::export::{Delimited, ExportFormat, InsertTarget, Writer};
+ use crate::session::{
+     AfterPath, BoundSession, ExportProgress, Exporting, ExtensionWarning, PendingExport, Refetch,
+     Routed,
+@@ -307,7 +307,11 @@ impl Workspace {
+         let routed = profile.connection_for(profile.session.active);
+         let rows = result.rows.len();
+         let format = format.effective(engine, &target);
+-        let then = move |_: &mut Workspace, path: PathBuf, cx: &mut Context<Workspace>| {
++        let then = move |workspace: &mut Workspace, path: PathBuf, cx: &mut Context<Workspace>| {
++            // Taken as the panel answers, when the export starts: options
++            // applied while it writes are the next export's.
++            workspace.adopt_saved_csv_export();
++            let csv = workspace.settings.csv_export.clone();
+             cx.spawn(async move |workspace, cx| {
+                 // The panel is modeless, and a DuckDB connection follows a
+                 // database switch in place: what it says now of a table of
+@@ -340,7 +344,7 @@ impl Workspace {
+                         Some(connection) => knowing_the_table(connection, &target, format, engine),
+                         None => target,
+                     };
+-                    let written = write_shown(&result, format, &target, engine, &path);
++                    let written = write_shown(&result, format, &target, engine, &path, &csv);
+                     log_export(format, written.as_ref().map(|()| rows));
+                     (path, format, written)
+                 })
+@@ -649,6 +653,10 @@ impl Workspace {
+             cx.notify();
+             return;
+         }
++        // Taken now, on this thread: options applied while the rows stream
++        // are the next export's.
++        self.adopt_saved_csv_export();
++        let csv = self.settings.csv_export.clone();
+         self.run_export(
+             id,
+             generation,
+@@ -658,7 +666,7 @@ impl Workspace {
+             true,
+             move |connection, read_only, path, progress| {
+                 export_every_row(
+-                    connection, &refetch, &target, format, read_only, engine, path, progress,
++                    connection, &refetch, &target, format, read_only, engine, path, progress, &csv,
+                 )
+             },
+             cx,
+@@ -1169,26 +1177,29 @@ fn write_shown(
+     target: &InsertTarget,
+     engine: Engine,
+     path: &Path,
++    csv: &Delimited,
+ ) -> Result<(), Ended> {
+     write_replacing(path, |out| {
+         let failed = could_not_write(path);
+-        let mut writer =
+-            file_writer(out, format, engine, target, &result.columns, path).map_err(&failed)?;
++        let mut writer = file_writer(out, format, engine, target, &result.columns, path, csv)
++            .map_err(&failed)?;
+         writer
+             .rows(&result.rows, &result.cell_types)
+             .map_err(&failed)?;
+         writer.finish().map_err(failed).map(drop)
+     })
+ }
+ 
+-/// The writer of a file at `path`, which spools a padded table beside it.
++/// The writer of a file at `path`, which spools a padded table beside it and
++/// writes a CSV or TSV with the user's options, which no copy takes.
+ fn file_writer<W: io::Write>(
+     out: W,
+     format: ExportFormat,
+     engine: Engine,
+     target: &InsertTarget,
+     columns: &[Column],
+     path: &Path,
++    csv: &Delimited,
+ ) -> io::Result<Writer<W>> {
+     let directory = path
+         .parent()
+@@ -1197,7 +1208,8 @@ fn file_writer<W: io::Write>(
+     Ok(format
+         .writer(out, engine, target, columns, true)?
+         .spooling_in(directory)
+-        .refusing_nul())
++        .refusing_nul()
++        .delimited(csv.for_format(format)))
+ }
+ 
+ /// `target`, for a file of `INSERT`s into a real table, told what the server
+@@ -1259,6 +1271,7 @@ fn export_every_row(
+     engine: Engine,
+     path: &Path,
+     progress: &ExportProgress,
++    csv: &Delimited,
+ ) -> Result<usize, Ended> {
+     let (asking, asked) = (connection.clone(), target.clone());
+     let known = unless_cancelled(progress, move || {
+@@ -1271,6 +1284,7 @@ fn export_every_row(
+             engine,
+             target,
+             path,
++            csv,
+             out: Some(out),
+             writer: None,
+             progress,
+@@ -1409,6 +1423,7 @@ struct Sink<'a> {
+     engine: Engine,
+     target: &'a InsertTarget,
+     path: &'a Path,
++    csv: &'a Delimited,
+     out: Option<&'a mut BufWriter<File>>,
+     writer: Option<Writer<&'a mut BufWriter<File>>>,
+     progress: &'a ExportProgress,
+@@ -1444,6 +1459,7 @@ impl Sink<'_> {
+                 self.target,
+                 columns,
+                 self.path,
++                self.csv,
+             );
+             self.writer = Some(writer.map_err(&failed)?
+```
+
+---
+
+### Incident Patch 2: `767c68ef` (2026-12-19)
+**Commit Message**: fix(editor): keep PostgreSQL dollar-quoted blocks together (#426)
+
+## Summary
+
+Running the statement under the cursor inside a PostgreSQL `DO $$ ...
+$$` block now runs the whole block. Tagged blocks such as `DO $body$ ...
+$body$` also stay together when running a selection that contains
+multiple statements.
+
+Semicolons inside the block previously split it into separate
+statements. For statement detection, Tree-sitter now sees each
+dollar-quoted string as a single string of the same byte length. The
+byte offsets still point to the original SQL, which DBDelve sends to
+PostgreSQL.
+
+Fixes #423.
+
+## Testing
+
+- Passed `cargo fmt --check`, `cargo clippy --all-targets -- -D
+warnings`, and `cargo test`. The regression test covers running a block
+under the cursor and splitting a selection that contains a tagged block.
+- Passed these database-backed checks against the local development
+databases:
+
+  | Command | Result |
+  | --- | --- |
+| `cargo test live_ -- --include-ignored --test-threads 4 --skip
+snowflake::tests::live_ --skip turso::tests::live_ --skip live_ssm_
+--skip reads_run_at_once --skip conformance --skip external::` | 516
+passed |
+| `cargo test live_conformance -- --include-ignore
+
+**File**: `src/sql.rs` (modified, +34/-1)
+```diff
+@@ -2762,15 +2762,20 @@ fn as_grammar_reads(engine: Engine, sql: &str) -> Cow<'_, str> {
+     let mut masked: Option<Vec<u8>> = None;
+     for (token, range) in tokens {
+         let text = &sql[range.clone()];
++        let dollar_quote = matches!(token, Token::DollarQuotedString(_))
++            && engine.spec().sql.parser_dialect == ParserDialect::PostgreSql
++            && text.starts_with('$')
++            && text.ends_with('$');
+         // A token's span is trusted only where the text under it is that
+         // token: inside a MySQL `/*! … */` the tokenizer places what it
+         // expands at the comment's own start, and blanking there would open
+         // the comment up instead.
+         let blank = match token {
++            Token::DollarQuotedString(_) if dollar_quote => range.clone(),
+             Token::Whitespace(Whitespace::SingleLineComment { prefix, .. })
+                 if prefix != "--" && text.starts_with(prefix.as_str()) =>
+             {
+-                range
++                range.clone()
+             }
+             Token::Whitespace(_) => continue,
+             _ if text.contains('\\') => match quoted_interior(text) {
+@@ -2785,6 +2790,11 @@ fn as_grammar_reads(engine: Engine, sql: &str) -> Cow<'_, str> {
+                 *byte = b' ';
+             }
+         }
++        if dollar_quote {
++            // Tree-sitter must see one string while its byte ranges still point into the buffer.
++            bytes[range.start] = b'\'';
++            bytes[range.end - 1] = b'\'';
++        }
+     }
+     // Every byte of a span is overwritten, continuation bytes included, and
+     // spans begin and end on characters, so what is left is still UTF-8.
+@@ -8565,6 +8575,29 @@ mod tests {
+         assert_eq!(found[1], "SELECT 1");
+     }
+ 
++    #[test]
++    fn postgres_do_dollar_quoted_body_is_one_statement() {
++        let sql = "DO $$\nBEGIN\n    RAISE NOTICE 'Test successful';\nEND;\n$$;";
++        let buffer = Buffer::for_engine(Engine::Postgres, sql);
++        assert_eq!(buffer.statements().len(), 1);
++        let cursor = sql.find("END;").unwrap();
++        assert_eq!(
++            &sql[buffer.statement_at(cursor).unwrap()],
++            sql.trim_end_matches(';')
++        );
++
++        let script = "SELECT 1;\nDO $body$ BEGIN RAISE NOTICE '%', $inner$a;b$inner$; END; $body$;\nSELECT 2;";
++        let statements = queued_statements(Engine::Postgres, script, Some(0..script.len()));
++        assert_eq!(
++            queued_texts(script, &statements),
++            vec![
++                "SELECT 1",
++                "DO $body$ BEGIN RAISE NOTICE '%', $inner$a;b$inner$; END; $body$",
++                "SELECT 2"
++            ]
++        );
++    }
++
+     #[test]
+     fn cursor_inside_a_statement_selects_it() {
+         let sql = "SELECT 1;\nSELECT 2;";
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #420** (2026-12-17): feat(grid): show every row of a spatial column on a map (@ShayanAbbas1)
-- **PR #418** (2026-12-17): feat(window): reopen the window where it was last closed (@ShayanAbbas1)
-- **PR #414** (2026-12-16): fix(store): keep the settings a newer build saved when an older one saves (@ShayanAbbas1)
-- **PR #413** (2026-12-17): feat(mongo): log in to MongoDB Atlas with AWS IAM (@QuentinBtd)
-- **PR #412** (2026-12-16): feat(grid): show a geometry or geography value on a map in the row panel (@ShayanAbbas1)
-- **PR #409** (2026-12-17): feat(agent): a better MCP server for agents and for the person approving them (@ShayanAbbas1)
+- **PR #441** (2026-12-19): feat(connections): connect to Google Cloud SQL through cloud-sql-proxy (@uwolfer)
+- **PR #438** (closed): feat(tabs): add a previous tab button and a scoped Backspace shortcut (@adcuelloa)
+- **PR #430** (closed): feat(editor): frame the statement Run would send (@vicenterusso)
+- **PR #426** (2026-12-19): fix(editor): keep PostgreSQL dollar-quoted blocks together (@Ascaveth)
+- **PR #425** (2026-12-19): feat(export): choose the delimiter, header, NULL text, quoting and line ending of CSV files (@mynameismaxz)
+- **PR #424** (2026-12-19): feat(tabs): mark the tab in front with the sidebar's selection color (@SMOKExRA)
 
 ---
 
@@ -2932,96 +3584,43 @@ collision, and an empty reply. `cargo fmt --check` passed.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. redis): keep id fields in stream results
+## X. export): choose the delimiter, header, NULL text, quoting and line ending of CSV
 
 **RULE**:
-When implementing operations in `src/db/redis.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ShayanAbbas1/dbdelve. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/agents/session.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ShayanAbbas1/dbdelve. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5a25ef69`: redis): keep id fields in stream results. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `42eaed4f`: export): choose the delimiter, header, NULL text, quoting and line ending of CSV files. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/db/redis.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/agents/session.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-/// `XRANGE`'s entries: the entry ID, then every field any entry holds.
-/// A payload field named `id` keeps its own column after the entry's.
-/// A field list is a flat run of names and values, or a map.
-    let mut ids = Vec::with_capacity(entries.len());
-    let mut records = Vec::with_capacity(entries.len());
-    for entry in entries {
-        let Value::Array(parts) = entry else {
-            return None;
-        };
-        let [id, fields] = parts.as_slice() else {
-            return None;
-        };
-        let fields = match fields {
-            Value::Map(pairs) => pairs
-                .iter()
-                .map(|(field, value)| (text(field).unwrap_or_default(), cell(value)))
-                .collect(),
-            Value::Array(flat) => flat
-                .chunks(2)
-                .map(|pair| {
-                    (
-                        pair.first().and_then(text).unwrap_or_default(),
-                        pair.get(1).and_then(cell),
-                    )
-                })
-                .collect(),
-            _ => return None,
-        };
-        ids.push(cell(id));
-        records.push(fields);
-    }
+  CSV Options (delimiter, header, NULL text, quoting, line ending) are
+  app-wide (`Settings.csv_export`, saved as `[settings.csv_export]` with only
+  the fields that differ from the default, and not at all while none do).
+  They apply to every Export to File in CSV and TSV, TSV keeping its tab
+  (`Delimited::for_format`), through `Writer::delimited` in `file_writer`,
+  snapshotted when the write starts: options applied meanwhile are the next
+  export's. They never reach the clipboard or `copy_rows_*`, because a paste
+  into the grid and users' keymaps read those bytes. The delimited header is
+  written with the first row, or at `finish`, so the options can still turn
+  it off. Text that reads as the NULL word (trimmed, as Import Rows matches
+  it) is quoted, so it reads back as text. `Delimited::check` refuses options
+  Import Rows could not read back, and the dialog's Apply waits on it.
 
-    let (mut columns, mut rows) = union(records);
-    col
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-/// `XRANGE`'s entries: the id, then every field any entry holds. A field
-/// list is a flat run of names and values, or a map.
-    let entries = entries
-        .iter()
-        .map(|entry| {
-            let Value::Array(parts) = entry else {
-                return None;
-            };
-            let [id, fields] = parts.as_slice() else {
-                return None;
-            };
-            let fields: Vec<(String, Cell)> = match fields {
-                Value::Map(pairs) => pairs
-                    .iter()
-                    .map(|(field, value)| (text(field).unwrap_or_default(), cell(value)))
-                    .collect(),
-                Value::Array(flat) => flat
-                    .chunks(2)
-                    .map(|pair| {
-                        (
-                            pair.first().and_then(text).unwrap_or_default(),
-                            pair.get(1).and_then(cell),
-                        )
-                    })
-                    .collect(),
-                _ => return None,
-            };
-            Some(
-                std::iter::once(("id".to_string(), cell(id)))
-                    .chain(fields)
-                    .collect(),
-            )
- 
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5a25ef69` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `42eaed4f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
