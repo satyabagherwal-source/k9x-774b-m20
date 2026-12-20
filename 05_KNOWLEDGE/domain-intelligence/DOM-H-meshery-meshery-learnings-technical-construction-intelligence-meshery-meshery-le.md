@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T10:42:58.665Z",
+  "timestamp": "2026-12-20T19:23:25.264Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-meshery-meshery-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [meshery-meshery-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T10:42:58.665Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-20T19:23:25.264Z`  
 > **Learning ID**: `LEARN-EVO-meshery-meshery-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: L (Deployment & Operations Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 77%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 69%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from meshery-meshery-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/meshery-meshery-learnings.md`  
 > **Source**: github ([https://github.com/meshery/meshery](https://github.com/meshery/meshery))  
-> **Source Version**: `0ab94295`  
+> **Source Version**: `433eafa2`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T10:42:45.101Z  
+> **Timestamp**: 2026-12-20T19:23:18.769Z  
 > **Learning ID**: `learn-github-meshery-meshery`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/meshery-meshery-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/meshery/meshery](https://github.com/meshery/meshery))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T10:42:45.095Z  
+> **Harvest Timestamp**: 2026-12-20T19:23:18.672Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Meshery, the cloud native manager
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 12452 stars
+- **Stars / Engagement**: 12585 stars
 
 ---
 
@@ -832,11 +832,11 @@ if __name__ == "__main__":
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #25288** (2026-12-09): **[Docs] Fix grammar and typos in Network Service Mesh adapter guide**
-  *Symptoms*: **Description**  Fixes grammatical errors and typos in the Network Service Mesh adapter documentation (`docs/content/en/extensions/adapters/nsm/index.md`): - Remove duplicated phrasing `is to have is connecting` -> `is connecting` (2 occurrences). - Fix plural apostrophes and article agreement: `Client's and Endpoint's that use a [memif] high speed memory interfaces` -> `Clients and Endpoints that use [memif] high-speed memory interfaces`. - Fix `in-action` -> `in action`.  **[Signed commits](https://github.com/meshery/meshery/blob/master/CONTRIBUTING.md#signing-off-on-commits-developer-certificate-of-origin)** - [x] Yes, I signed my commits.  <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Documentation**   * Clarified and corrected descriptions for Hello NSM, VPP-ICMP, and ICMP Responder, including the VPP-ICMP kernel-interface example and memif interfaces.  <!-- end of auto-generated comment: release notes by coderabbit.ai -->
+- **Issue #26229** (2026-12-20): **[mesheryctl] Keep relationship sheet rows with an empty last column**
+  *Symptoms*: **Notes for Reviewers**  - This PR fixes #26224  Fixes #26224  **[Signed commits](https://docs.meshery.io/project/contributing#general-contribution-flow)** - [x] Yes, I signed my commits.  ## What Changed  - `mesheryctl relationship generate` no longer drops Google Spreadsheet rows whose last column (`VisualizationExample`) is empty. The Sheets API omits trailing empty cells, so these rows arrived one cell short and failed the minimum column check; `processSheetData` now pads them with an empty value. Rows missing more than one cell are still skipped. - Added a `TestProcessSheetData_MixedTypesAndEmpty` subtest checking that a 14-cell row is kept with an empty `VisualizationExample` alongside a full 15-cell row.  ✅ Low: The change is one length-guarded pad that keeps 14-cell sheet rows as the intent requires; shorter rows, empty-model rows and the CSV path behave as before, and the new test covers the reported failure.  ## Testing  - `go test --short -count=1 ./internal/cli/root/relationships/` passes. The new case `Row with an empty last column is kept` in `TestProcessSheetData_MixedTypesAndEmpty` fails without the change. - Not run against the live spreadsheet, I don't have credentials for it.  Related: #21218 rewrites this parsing for #19785 and would also remove the 15-cell check. This PR is only a small fix for the current code, so it is not needed if that one is merged first.  Updates from [git push no-mistakes](https://github.com/kunchenguid/no-mistakes)  <!-- no-mistak
 
-- **Issue #25284** (2026-12-09): **fix(server): avoid double-unescaping file query parameter in file handlers**
-  *Symptoms*: ## Intent  Fix issue #25283 where `/api/system/fileView` and `/api/system/fileDownload` double-unescape the `file` query parameter in `serveFile` (`server/handlers/common_handlers.go`), and address PR #25284 review feedback from @pontusringblom.  Requirements and design decisions: - Remove the redundant `url.QueryUnescape` call in `serveFile` and use `request.URL.Query().Get("file")` directly, because `url.Values.Get` already URL-unescapes the query parameter once (matching the single `encodeURIComponent` encoding in `ui/components/layout/NotificationCenter/metadata.tsx`). - Intentionally retain `ErrInvalidFileRequest` in `server/handlers/error.go` untouched to keep this bug-fix diff minimal and avoid error-registry churn (to be cleaned up separately if desired). - Add `TestServeFile_SpecialCharsInFilename` in `server/handlers/common_handlers_test.go` verifying both `ViewHandler` (`/api/system/fileView`) and `DownloadHandler` (`/api/system/fileDownload`) return `200 OK` with expected body and `Content-Disposition` for filenames containing `%` (`100%.log`), `+` (`app+1.log`), literal `%20` (`foo%20bar.log`), and spaces (`foo bar.log`). - Verify with `go test -v -count=1 ./server/handlers -run "TestLogoutHandler|TestServeFile|TestSafeOpenFile"` and `go vet ./server/handlers`.  ## What Changed  - Removed the redundant `url.QueryUnescape` call (and unused `net/url` import) in `serveFile` (`server/handlers/common_handlers.go`), reading `request.URL.Query().Get("file")` directly so
+- **Issue #26228** (2026-12-20): **test(mesheryctl): require name and description for every cmds.yml entry**
+  *Symptoms*: Regression test for #26198. The `exp` entry itself was filled in by #26216, which landed while this branch was being validated, so after the rebase only the test is left here. The commit message still describes the original data fix as well.  An empty top-level key in `cmds.yml` makes the reference page publish `Command "<name>" not found in data`. Nothing caught that before.  ## What Changed  - `TestCmdsYmlDocumentedFlags` in `mesheryctl/internal/cli/root/cmds_test.go` now fails for any `cmds.yml` command entry whose `name` or `description` is empty or whitespace-only, reporting the offending key. - The check guards against the docs shortcode publishing a "not found in data" row in the CLI reference table for an entry with no content.  ✅ Low: The change is a five-line test-only assertion over the typed YAML model that matches the shortcode's missing-entry condition, stays in scope, and holds for every current top-level entry in cmds.yml.  Updates from [git push no-mistakes](https://github.com/kunchenguid/no-mistakes)  <!-- no-mistakes-pipeline-attestation:v1 {"head_sha":"4e1a66a780cd6e168446aeec92aa9126b17b1717","steps":[{"step":"intent","status":"completed"},{"step":"rebase","status":"completed"},{"step":"review","status":"completed"},{"step":"test","status":"completed"},{"step":"document","status":"completed"},{"step":"lint","status":"completed"},{"step":"push","status":"completed"},{"step":"pr","status":"running"},{"step":"ci","status":"pending"}],"live_validation":{"verd
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -853,697 +853,187 @@ if __name__ == "__main__":
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8eb50bb0` (2026-12-09)
-**Commit Message**: [Server] Add literal %20 and space filename regression cases
+### Incident Patch 1: `a460cb88` (2026-12-20)
+**Commit Message**: Merge pull request #26151 from maescoder/bug/maescoder/docs-copy-indentation
 
-Signed-off-by: Arjun Krishna <[REDACTED_EMAIL]>
+[Docs] Preserve first-line indentation when copying code blocks
 
-**File**: `server/handlers/common_handlers_test.go` (modified, +2/-0)
+**File**: `docs/static/js/main.js` (modified, +5/-1)
 ```diff
-@@ -138,6 +138,8 @@ func TestServeFile_SpecialCharsInFilename(t *testing.T) {
- 	}{
- 		{name: "percent in filename", filename: "100%.log", content: "hello-percent"},
- 		{name: "plus in filename", filename: "app+1.log", content: "hello-plus"},
-+		{name: "literal percent20 in filename", filename: "foo%20bar.log", content: "hello-literal-percent20"},
-+		{name: "space in filename", filename: "foo bar.log", content: "hello-space"},
- 	}
+@@ -103,7 +103,11 @@ var clipboard = new Clipboard('.clipbtn', {
+         var container = trigger.closest('pre') || trigger.closest('.highlight') || trigger.closest('.rest-api-try-item__url-wrap');
+         var content = container ? container.querySelector('.clipboardjs') : null;
+         var text = content ? content.textContent : '';
+-        return text.trim().replace(/^[ \t]*\$[ \t]+/gm, '');
++        // Stop at the last leading newline to preserve the first content line's indentation.
++        var block = text.trimEnd().replace(/^\s*\n/, '');
++        // Keep the existing trim behavior for all single lines, including padded commands.
++        if (!block.includes('\n')) block = block.trimStart();
++        return block.replace(/^[ \t]*\$[ \t]+/gm, '');
+     }
+ });
  
- 	for _, tc := range cases {
+```
+
+**File**: `docs/tests/clipboard.test.js` (modified, +23/-0)
+```diff
+@@ -36,3 +36,26 @@ test('keeps a literal dollar sign on its own line inside a here-document', () =>
+ test('leaves shell variables and dollar signs in command arguments alone', () => {
+     assert.equal(copyCode('$ echo "$HOME" "$ 5"'), 'echo "$HOME" "$ 5"');
+ });
++
++test('keeps the first line aligned with the rest of an indented block', () => {
++    const tree = '    Group 1\n      Thing 1\n      Thing 2';
++    assert.equal(copyCode(tree + '\n'), tree);
++});
++
++test('removes surrounding blank lines without consuming the first tab', () => {
++    assert.equal(copyCode('\r\n  \r\n\tfirst\r\n\tsecond\r\n'), '\tfirst\r\n\tsecond');
++});
++
++test('still trims padding around a single command', () => {
++    assert.equal(copyCode('\n  mesheryctl version  \n'), 'mesheryctl version');
++});
++
++test('trims a lone indented tree entry like any other single line', () => {
++    assert.equal(copyCode('    Group 1\n'), 'Group 1');
++});
++
++test('ignores Unicode whitespace on blank lines before a command or tree', () => {
++    assert.equal(copyCode('\u00a0\n  mesheryctl version  \n'), 'mesheryctl version');
++    const tree = '    Group 1\n      Thing 1';
++    assert.equal(copyCode('\u00a0\n\t\u2003\r\n' + tree), tree);
++});
 ```
 
 ---
 
-### Incident Patch 2: `0db2d7e0` (2026-12-09)
-**Commit Message**: Merge pull request #25275 from ARJuice/fix/25274-perf-apply-sse-error
+### Incident Patch 2: `5a9e57df` (2026-12-20)
+**Commit Message**: Merge pull request #24600 from 0xmaster7/fix/api-error-ref-details-panic
 
-fix(mesheryctl): fail perf apply on SSE error or missing completion
+fix(mesheryctl): prevent panic when generating API error reference links
 
-**File**: `mesheryctl/internal/cli/root/perf/apply.go` (modified, +45/-0)
+**File**: `mesheryctl/internal/cli/pkg/api/meshery.go` (modified, +9/-1)
 ```diff
-@@ -377,11 +377,56 @@ mesheryctl perf apply meshery-profile-new --url "https://google.com" --load-gene
- 		}
- 		utils.Log.Debug(string(data))
- 
-+		hasSuccess, errMsgs := parseLoadTestEvents(data)
-+		if len(errMsgs) > 0 {
-+			return utils.ErrMesheryServerInternalError(fmt.Errorf("%s", strings.Join(errMsgs, "; ")))
-+		}
-+		if !hasSuccess {
-+			return utils.ErrMesheryServerInternalError(fmt.Errorf("load test ended without a completion status"))
-+		}
-+
- 		utils.Log.Info("Test Completed!")
- 		return nil
- 	},
+@@ -115,6 +115,14 @@ func makeRequest(urlPath string, httpMethod string, body io.Reader, headers map[
  }
  
-+type loadTestSSEEvent struct {
-+	Status  servermodels.LoadTestStatus `json:"status"`
-+	Message string                      `json:"message"`
-+}
-+
-+func parseLoadTestEvents(data []byte) (hasSuccess bool, errMsgs []string) {
-+	for _, rawLine := range strings.Split(string(data), "\n") {
-+		line := strings.TrimSpace(rawLine)
-+		payload, ok := strings.CutPrefix(line, "data:")
-+		if !ok {
-+			continue
-+		}
-+		payload = strings.TrimSpace(payload)
-+		if payload == "" {
-+			continue
-+		}
-+
-+		var event loadTestSSEEvent
-+		if err := json.Unmarshal([]byte(payload), &event); err != nil {
-+			errMsgs = append(errMsgs, fmt.Sprintf("malformed SSE event payload: %v", err))
-+			continue
-+		}
-+
-+		switch event.Status {
-+		case servermodels.LoadTestSuccess:
-+			hasSuccess = true
-+		case servermodels.LoadTestError:
-+			msg := strings.TrimSpace(event.Message)
-+			if msg == "" {
-+				msg = "load test failed"
-+			}
-+			errMsgs = append(errMsgs, msg)
+ func generateErrorReferenceDetails(referenceCodeName, code string) string {
+-	codeNumber := strings.Split(code, "-")[1]
++	codeNumber := code
++	if idx := strings.LastIndex(code, "-"); idx != -1 {
++		if suffix := code[idx+1:]; suffix != "" {
++			codeNumber = suffix
 +		}
 +	}
-+	return hasSuccess, errMsgs
-+}
-+
- func init() {
- 	applyCmd.Flags().StringVar(&testURL, "url", "", "(optional) Endpoint URL to test (required with --profile)")
- 	applyCmd.Flags().StringVar(&testName, "name", "", "(optional) Name of the Test")
++	if codeNumber == "" {
++		return fmt.Sprintf("\nFor additional details see https://docs.meshery.io/reference/error-codes#%s", referenceCodeName)
++	}
+ 	return fmt.Sprintf("\nFor additional details see https://docs.meshery.io/reference/error-codes#%s-%s", referenceCodeName, codeNumber)
+ }
 ```
 
-**File**: `mesheryctl/internal/cli/root/perf/apply_saved_profile_test.go` (modified, +1/-1)
+**File**: `mesheryctl/internal/cli/pkg/api/meshery_test.go` (modified, +49/-0)
 ```diff
-@@ -59,7 +59,7 @@ func TestApplySendsSavedRequestSettings(t *testing.T) {
- 	httpmock.RegisterResponder(http.MethodGet, testContext.BaseURL+"/api/user/performance/profiles/"+profileID+"/run",
- 		func(req *http.Request) (*http.Response, error) {
- 			query = req.URL.Query()
--			return httpmock.NewStringResponse(http.StatusOK, `{}`), nil
-+			return httpmock.NewStringResponse(http.StatusOK, "data: {\"status\":\"success\"}\n\n"), nil
+@@ -76,3 +76,52 @@ func TestMakeRequest_Failures(t *testing.T) {
  		})
- 
- 	resetVariables()
-```
-
-**File**: `mesheryctl/internal/cli/root/perf/apply_test.go` (modified, +113/-2)
-```diff
-@@ -1041,7 +1041,7 @@ func mockExistingProfile(t *testing.T, baseURL string, profileID string) *existi
- 	httpmock.RegisterResponder("GET", baseURL+"/api/user/performance/profiles/"+profileID+"/run",
- 		func(*http.Request) (*http.Response, error) {
- 			requests.order = append(requests.order, "run")
--			return httpmock.NewStringResponse(http.StatusOK, `{}`), nil
-+			return httpmock.NewStringResponse(http.StatusOK, "data: {\"status\":\"success\"}\n\n"), nil
- 		})
- 
- 	return requests
-@@ -1256,7 +1256,7 @@ func TestApplyCreatesProfileWhenOnlyNonExactMatchReturned(t *testing.T) {
- 	httpmock.RegisterResponder(http.MethodGet, testContext.BaseURL+"/api/user/performance/profiles/"+newCreatedID+"/run",
- 		func(req *http.Request) (*http.Response, error) {
- 			ranNewProfile = true
--			return httpmock.NewStringResponse(http.StatusOK, `{}`), nil
-+			return httpmock.NewStringResponse(http.StatusOK, "data: {\"status\":\"success\"}\n\n"), nil
- 		})
- 
- 	resetVariables()
-@@ -1280,3 +1280,114 @@ func TestApplyCreatesProfileWhenOnlyNonExactMatchReturned(t *testing.T) {
- 		t.Error("expected load test to run against the newly created profile ID")
  	}
  }
 +
-+// TestApplyRunStreamStatus verifies that perf apply inspects the SSE stream from /run:
-+// it prints "Test Completed!" only when a success event is received with no errors,
-+// and returns a MeshKit error surfacing the server message whenever any error event occurs.
-+func TestApplyRunStreamStatus(t *testing.T) {
-+	const profileID = "906f8876-33b5-4a97-906e-7a409d3b8ae9"
-+
++func TestGenerateErrorReferenceDetails(t *testing.T) {
 +	tests := []struct {
-+		name             string
-+		streamBody       string
-+		wantErr          bool
-+		wantErrSubstring string
-+		wantCompletedLog bool
++		name              string
++		referenceCodeName string
++		code              string
++		expected          string
 +	}{
 +		{
-+			name: "all success",
-+			streamBody: strings.Join([]string{
-+				`data: {"status":"info","message":"Initiating load test . . . "}`,
-+				`data: {"status":"info","message":"Load test completed for client 1 endpoint https://meshery.io, fetching metadata now"}`,
-+				`data: {"status":"info","message":"Done persisting the load test results."}`,
-+				`data: {"status":"success","result":{"testId":"1"}}`,
-+				"",
-+			}, "\n\n"),
-+			wantErr:          false,
-+			wantCompletedLog: true,
++			name:              "standard hyphenated error code",
++			referenceCodeName: "ErrFailRequestCode",
++			code:              "mesheryctl-1090",
++			expected:          "\nFor additional details see https://docs.meshery.io/reference/error-codes#ErrFailRequestCode-1090",
 +		},
 +		{
-+			name: "error event",
-+			streamBody: strings.Join([]string{
-+				`data: {"status":"info","message":"Initiating load test . . . "}`,
-+				`data: {"status":"error","message":"unable to perform load test for client 1 endpoint http://unreachable.invalid"}`,
-+				"",
-+			}, "\n\n"),
-+			wantErr:          true,
-+			wantErrSubstring: "unable to perform load test for client 1 endpoint http://unreachable.invalid",
-+			wantCompletedLog: false,
++			name:              "multi-segment prefix extracts final numeric suffix",
++			referenceCodeName: "ErrFailRequestCode",
++			code:              "meshkit-errors-1090",
++			expected:          "\nFor additional details see https://docs.meshery.io/reference/error-codes#ErrFailRequestCode-1090",
 +		},
 +		{
-+			name: "mixed endpoint error and success",
-+			streamBody: strings.Join([]string{
-+				`data: {"status":"info","message":"Initiating load test . . . "}`,
-+				`data: {"status":"error","message":"unable to perform load test for client 1 endpoint http://unreachable.invalid"}`,
-+				`data: {"status":"info","message":"Load test completed for client 2 endpoint https://meshery.io, fetching metadata now"}`,
-+				`data: {"status":"info","message":"Done persisting the load test results."}`,
-+				`data: {"status":"success","result":{"testId":"2"}}`,
-+				"",
-+			}, "\n\n"),
-+			wantErr:          true,
-+			wantErrSubstring: "unable to perform load test for client 1 endpoint http://unreachable.invalid",
-+			wantCompletedLog: false,
++			name:              "hyphenless error code does not panic",
++			referenceCodeName: "ErrFailRequestCode",
++			code:              "1090",
++			expected:          "\nFor additional details see https://docs.meshery.io/reference/error-codes#ErrFailRequestCode-1090",
 +		},
 +		{
-+			name: "truncated stream with no success or error",
-+			streamBody: strings.Join([]string{
-+				`data: {"status":"info","message":"Initiating load test . . . "}`,
-+				"",
-+			}, "\n\n"),
-+			wantErr:          true,
-+			wantErrSubstring: "load test ended without a completion status",
-+			wantCompletedLog: false,
++			name:              "empty error code omits trailing hyphen",
++			referenceCodeName: "ErrFailRequestCode",
++			code:              "",
++			expected:          "\nFor additional details see https://docs.meshery.io/reference/error-codes#ErrFailRequestCode",
 +		},
 +		{
-+			name: "malformed SSE payload",
-+			streamBody: strings.Join([]string{
-+				`data: {"status":"info","message":"Initiating load test . . . "}`,
-+				`data: {not-valid-json`,
-+				`data: {"status":"success","result":{"testId":"1"}}`,
-+				"",
-+			}, "\n\n"),
-+			wantErr:          true,
-+			wantErrSubstring: "malformed SSE event payload",
-+			wantCompletedLog: false,
++			name:              "trailing hyphen falls back to original code",
++			referenceCodeName: "ErrFailRequestCode",
++			code:              "mesheryctl-",
++			expected:          "\nFor additional details see https://docs.meshery.io/reference/error-codes#ErrFailRequestCode-mesheryctl-",
 +		},
 +	}
 +
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			testContext := utils.InitTestEnvironment(t)
-+			defer utils.StopMockery(t)
-+			logBuf := utils.SetupMeshkitLoggerTesting(t, false)
-+
-+			mockExistingProfile(t, testContext.BaseURL, profileID)
-+			httpmock.RegisterResponder(http.MethodGet, testContext.BaseURL+"/api/user/performance/profiles/"+profileID+"/run",
-+				httpmock.NewStringResponder(http.StatusOK, tt.streamBody))
-+
-+			resetVariables()
-+			defer resetVariables()
-+			testURL = "https://meshery.io"
-+
-+			err := applyCmd.RunE(applyCmd, []string{"existing"})
-+			if tt.wantErr {
-+				if err == nil {
-+					t.Fatalf("expected error, got nil")
-+				}
-+				if code := meshkiterrors.GetCode(err); code != utils.ErrMesheryServerInternalErrorCode {
-+					t.Errorf("expected error code %q, got %q (err=%v)", utils.ErrMesheryServerInternalErrorCode, code, err)
-+				}
-+				if !str
++	for _, tc := range tests {
++		t.Run(tc.name, func(t *testing.T) {
++			got := generateErrorReferenceDetails(tc.referenceCodeName, tc.code)
++			if got != tc.expected {
++				t.Fatalf("generateErrorReferenceDetails(%q, %q) = %q, want %q", tc.referenceCodeName, tc.code, got, tc.expected)
++			}
++		})
++	}
++}
 ```
 
 ---
 
-### Incident Patch 3: `26d72abc` (2026-12-09)
-**Commit Message**: Merge pull request #25269 from Jenil1905/fix/log-resume-after-capability-error
+### Incident Patch 3: `b1f55e76` (2026-12-20)
+**Commit Message**: [CI] Fail verify-dco on git errors and require author remediation commits
 
-fix(ui): restore pod log streaming after a failed capability lookup
+Signed-off-by: Barbie Rajput <[REDACTED_EMAIL]>
 
-**File**: `docs/content/en/guides/infrastructure-management/managing-existing-infrastructure.md` (modified, +14/-2)
+**File**: `Makefile` (modified, +12/-4)
 ```diff
-@@ -129,8 +129,11 @@ MeshSync's default watch list includes `secrets.v1.`, and Secret **values are pu
-   output. Switching between the default and its explicit name keeps the output
-   when both resolve to the same container. A new target keeps the pane’s log
-   options and requests the number of recent lines selected in **Tail**. Changing
--  Tail, Follow, timestamps, or the previous-instance option also starts a fresh
--  stream.
-+  Tail, Follow, timestamps, or the previous-instance option on a live stream
-+  also requests a fresh stream. If you turn **Follow** off while paused and
-+  Meshery is still checking the container, the displayed lines stay in place.
-+  If **Follow** is still off when Meshery confirms the container, the pane
-+  loads the selected tail once, replacing the old output.
- - **Pausing pod logs closes the stream.** If you pause before the first
-   `ready` frame for the selected log stream, Resume requests the selected
-   number of recent lines. After that first `ready`, every resume of the same
-@@ -139,6 +142,15 @@ MeshSync's default watch list includes `secrets.v1.`, and Secret **values are pu
-   initial tail can therefore miss earlier lines. Guaranteeing their recovery
-   while excluding output produced during the pause would require the server to
-   signal when it has finished delivering the initial tail.
-+- **A temporary lookup failure leaves a live log stream open.** If you pause
-+  the stream, select **Resume** to check log access again. If the check fails
-+  again, select **Resume** when you want to retry. If the console shows
-+  **Retry** before it can start a stream, use that button to repeat the check.
-+  A replacement stream waits for confirmed access. If your pinned container
-+  is gone, choose an available container to see its own recent lines. If the
-+  list is empty, check which containers the workload has. Once a container is
-+  available, reopen the Meshery console to check again. If an extension
-+  supplies the list, refresh it in the extension.
- - **Discovery is read-only, with one active-operation exception.** MeshSync itself never creates, updates, or deletes cluster resources. Separately from discovery, Meshery's pod-level troubleshooting features (interactive `exec` sessions and log streaming, available in operator mode via the Broker) are active operations inside your workloads - user-initiated and on demand. Log streaming needs `get` on `pods/log`, which the chart grants; `exec` needs `create` on `pods/exec`, which it does not - add it with the chart value `meshsync.rbac.extraRules` if you want Meshery's interactive terminal.
- - **Inventory freshness is best-effort between syncs.** MeshSync publishes over core NATS (at-most-once delivery). If Meshery Server is disconnected when an event fires, that event is not replayed; the snapshot is rebuilt on the next resync or re-list. Treat the inventory as an operational cache, not an audit log.
- - **Disconnecting is non-destructive; deleting flushes.** Disconnecting a cluster (or undeploying Meshery's components) leaves every workload untouched and retains the collected inventory - which then goes stale. Deleting the Connection removes the collected inventory from Meshery, though only when it is the last Connection referencing that cluster (several kubeconfig contexts can point at the same cluster). Either way, the cluster itself is unaffected.
-```
-
-**File**: `ui/components/console/ConsoleControls.tsx` (modified, +3/-1)
-```diff
-@@ -6,6 +6,7 @@ import { useConsoleHeaderSlot } from './header-slot';
- export interface ConsoleControlsProps {
-   /** Containers the console may switch between; from the capabilities endpoint. */
-   containers: string[];
-+  showSingleContainer?: boolean;
-   container: string;
-   onContainerChange: (container: string) => void;
-   query: string;
-@@ -34,6 +35,7 @@ export interface ConsoleControlsProps {
-  */
- const ConsoleControls: React.FC<ConsoleControlsProps> = ({
-   containers,
-+  showSingleContainer = false,
-   container,
-   onContainerChange,
-   query,
-@@ -49,7 +51,7 @@ const ConsoleControls: React.FC<ConsoleControlsProps> = ({
- 
-   const controls = (
-     <>
--      {containers.length > 1 && (
-+      {(containers.length > 1 || (showSingleContainer && containers.length === 1)) && (
-         <Tooltip title="Container">
-           <Select
-             size="small"
-```
-
-**File**: `ui/components/console/ConsolePanel.tsx` (modified, +4/-3)
-```diff
-@@ -13,7 +13,7 @@ import { describeConsoleError, isTransientCapabilityError } from 'lib/console/er
- import ConsoleErrorAlert from './ConsoleErrorAlert';
- import TerminalConsole from './TerminalConsole';
- import { LogConsolePane } from './LogConsole';
--import { useConsoleCapabilities } from './useConsoleCapabilities';
-+import { getLogContainers, useConsoleCapabilities } from './useConsoleCapabilities';
- import { ConsolePaneHost } from './console-styles';
- 
- export interface ConsolePanelProps {
-@@ -47,6 +47,7 @@ const ConsolePanel: React.FC<ConsolePanelProps> = ({
-     currentData: capabilities,
-     isFetching,
-     error,
-+    refetch,
-   } = useConsoleCapabilities(connectionId, target, active);
-   if (!active) return null;
- 
-@@ -116,10 +117,10 @@ const ConsolePanel: React.FC<ConsolePanelProps> = ({
-         connectionId={connectionId}
-         target={target}
-         defaultContainer={capabilities?.defaultContainer}
--        containers={capabilities?.containers ?? []}
-+        containers={getLogContainers(capabilities)}
-         toolbarEnd={fullScreenControl}
-         awaitingCapabilities={awaitingCapabilities}
--        lookupFailed={Boolean(error)}
-+        retryCapabilityLookup={error && !isFetching ? refetch : undefined}
-         focused={focused}
-       />
-     );
-```
-
-**File**: `ui/components/console/LogConsole.tsx` (modified, +88/-43)
-```diff
-@@ -1,6 +1,7 @@
- import React, { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
- import { ReactReduxContext } from 'react-redux';
- import {
-+  Alert,
-   Box,
-   Button,
-   CachedIcon,
-@@ -27,7 +28,7 @@ import ProviderStoreWrapper from '@/store/ProviderStoreWrapper';
- import ConsoleErrorAlert from './ConsoleErrorAlert';
- import { useXTerm } from './useXTerm';
- import { useConsoleContainer, type ConsoleContainerProps } from './useConsoleContainer';
--import { useConsoleCapabilities } from './useConsoleCapabilities';
-+import { getLogContainers, useConsoleCapabilities } from './useConsoleCapabilities';
- import ConsoleControls from './ConsoleControls';
- import {
-   ConsoleSurface,
-@@ -53,41 +54,52 @@ const RESET_TERMINAL = Uint8Array.of(0x1b, 0x63);
- /**
-  * A log tail for the target container.
-  *
-- * Changing any stream parameter — container, follow, tail depth, previous
-- * instance — rebuilds the URL, which tears down the old stream and opens a new
-- * one. That is not a shortcut: the Kubernetes API fixes these when the log
-- * stream is created and offers no way to renegotiate them on a live stream.
-+ * Changing the container, Follow, tail depth, timestamps, or previous-instance
-+ * option requires a new stream URL because Kubernetes fixes these parameters
-+ * when it opens the stream.
-  */
--export const LogConsolePane: React.FC<LogConsoleProps & { lookupFailed?: boolean }> = (props) => {
-+export const LogConsolePane: React.FC<
-+  LogConsoleProps & {
-+    retryCapabilityLookup?: (() => void) | undefined;
-+    unsupportedReason?: string | undefined;
-+  }
-+> = (props) => {
-   const {
-     connectionId,
-     target,
-     containers = [],
-     toolbarEnd,
-     active = true,
-     awaitingCapabilities = false,
--    lookupFailed = false,
-+    retryCapabilityLookup,
-+    unsupportedReason,
-     focused = true,
-   } = props;
-   const { resource, namespace, name } = target;
- 
-   const [container, setContainer] = useConsoleContainer('logs', props);
-+  const containerAvailable =
-+    !!container && (awaitingCapabilities || !props.containers || containers.includes(container));
-   const [follow, setFollow] = useState(true);
-   const [timestamps, setTimestamps] = useState(false);
-   const [previous, setPrevious] = useState(false);
-   const [tailLines, setTailLines] = useState(500);
-   const [query, setQuery] = useState('');
--  const [paused, setPaused] = useState(false);
-+  const [playback, setPlayback] = useState<'playing' | 'paused' | 'resuming'>('playing');
-+  const paused = playback === 'paused';
-+  if (!awaitingCapabilities && (playback === 'resuming' || (paused && !follow))) {
-+    setPlayback('playing');
-+  }
- 
--  // Pause/resume keeps the current buffer. A change to the target or log options
--  // starts a different stream, even if the host reuses this console.
-+  // Keep the paused stream's history if Follow is toggled off and back on
-+  // while its capability lookup is unresolved.
-   const streamKey = JSON.stringify([
-     connectionId,
-     resource,
-     namespace ?? '',
-     name,
-     container,
--    follow,
-+    follow || (awaitingCapabilities && playback !== 'playing'),
-     timestamps,
-     previous,
-     tailLines,
-@@ -98,7 +110,7 @@ export const LogConsolePane: React.FC<LogConsoleProps & { lookupFailed?: boolean
- 
-   const url = useMemo(
-     () =>
--      active && !paused && container
-+      active && !paused && containerAvailable
-         ? consoleSocketUrl(
-             connectionId,
-             'logs',
-@@ -114,6 +126,7 @@ export const LogConsolePane: React.FC<LogConsoleProps & { lookupFailed?: boolean
-       namespace,
-       name,
-       container,
-+      containerAvailable,
-       follow,
-       timestamps,
-       previous,
-@@ -155,13 +168,21 @@ export const LogConsolePane: React.FC<LogConsoleProps & { lookupFailed?: boolean
-   const failure = useMemo(() => describeConsoleClosed(closed, name), [closed, name]);
-   const opening =
-     active &&
-+    !unsupportedReason &&
-     !paused &&
--    ((!enabled && !lookupFailed && (!ready || awaitingCapabilities)) || status === 'connecting');
-+    ((!enabled && !retryCapabilityLookup && (!ready || awaitingCapabilities)) ||
-+      status === 'connecting');
- 
-+  const canResume = paused || (playback === 'resuming' && Boolean(retryCapabilityLookup));
-   const togglePaused = useCallback(() => {
--    if (!paused && hasReceivedReady()) setResumeStreamKey(streamKey);
--    setPaused(!paused);
--  }, [paused, hasReceivedReady, streamKey]);
-+    if (canResume) {
-+      retryCapabilityLookup?.();
-+      setPlayback(awaitingCapabilities ? 'resuming' : 'playing');
-+    } else {
-+      if (hasReceivedReady()) setResumeStreamKey(streamKey);
-+      setPlayback('paused');
-+    }
-+  }, [canResume, retryCapabilityLookup, awaitingCapabilities, hasReceivedReady, streamKey]);
- 
-   const activeToggles = useMemo(
-     () =>
-@@ -172,19 +193,23 @@ export const LogConsolePane: React.FC<LogConsoleProps & { lookupFailed?: boolean
-   );
- 
-   const handleT
-```
-
-**File**: `ui/components/console/__tests__/ConsolePanel.test.tsx` (modified, +140/-2)
-```diff
-@@ -218,7 +218,7 @@ describe('Console panel retargeting', () => {
-   it.each(['terminal', 'logs'] as const)(
-     'keeps the live %s pane after a transient capability error',
-     async (kind) => {
--      const { pending } = delayCapabilityLookup();
-+      const { pending, fetch } = delayCapabilityLookup();
-       const { rerender } = renderPanel(podPanel(kind, 'worker-pod'));
-       await screen.findByRole('combobox', { name: 'Container' });
-       if (kind === 'logs') {
-@@ -240,18 +240,156 @@ describe('Console panel retargeting', () => {
-         expect(original.send).toHaveBeenCalledWith(new TextEncoder().encode('pwd\n'));
-       } else {
-         expect(screen.getByRole('combobox', { name: 'Tail' })).toHaveTextContent('1000 lines');
-+        const retry = Promise.withResolvers<Response>();
-+        fetch.mockReturnValueOnce(retry.promise);
-         fireEvent.click(screen.getByRole('button', { name: 'Pause' }));
-+        const follow = screen.getByTitle('Follow the stream');
-+        fireEvent.click(follow);
-+        expect(screen.getByRole('button', { name: 'Resume' })).toBeDisabled();
-+        fireEvent.click(follow);
-+        expect(screen.getByRole('button', { name: 'Resume' })).toBeEnabled();
-+        expect(fetch).toHaveBeenCalledTimes(2);
-+        expect(await lines()).toEqual(['before lookup', 'after failure']);
-         fireEvent.click(screen.getByRole('button', { name: 'Resume' }));
-+        await waitFor(() => expect(fetch).toHaveBeenCalledTimes(3));
-         expect(sockets.at(-1)).toBe(original);
-         expect(original.close).toHaveBeenCalledOnce();
-+
-+        retry.resolve(Response.json({}, { status: 503 }));
-+        expect(await screen.findByText('Log stream unavailable')).toBeVisible();
-         expect(screen.getByTestId('console-error')).toBeVisible();
--        expect(screen.getByText('Log stream unavailable')).toBeVisible();
-         expect(screen.queryByRole('progressbar')).toBeNull();
-         expect(screen.queryAllByText('Opening the log stream…')).toHaveLength(0);
-+        fireEvent.click(follow);
-+        expect(screen.getByRole('button', { name: 'Resume' })).toBeDisabled();
-+        fireEvent.click(follow);
-+        expect(screen.getByRole('button', { name: 'Resume' })).toBeEnabled();
-+        expect(fetch).toHaveBeenCalledTimes(3);
-+        expect(sockets.at(-1)).toBe(original);
-+        fireEvent.click(screen.getByRole('button', { name: 'Resume' }));
-+        await waitFor(() => expect(sockets.at(-1)).not.toBe(original));
-+        expect(fetch).toHaveBeenCalledTimes(4);
-+        expect(Object.fromEntries(sockets.at(-1)!.url.searchParams)).toMatchObject({
-+          name: 'worker-pod',
-+          container: 'worker',
-+          tailLines: '0',
-+        });
-+        sendLog(' and recovery');
-+        expect(await lines()).toEqual(['before lookup', 'after failure and recovery']);
-       }
-     },
-   );
- 
-+  it('retries a blocked lookup after changing Tail before Pause', async () => {
-+    const { pending, fetch } = delayCapabilityLookup();
-+    const { rerender } = renderPanel(podPanel('logs', 'worker-pod'));
-+    await screen.findByRole('combobox', { name: 'Container' });
-+    const [original] = sockets;
-+    act(() => original.handlers.onReady?.(workerCapabilities));
-+    sendLog('old tail');
-+    rerender(podPanel('logs', 'worker-pod', 'worker'));
-+    pending.resolve(Response.json({}, { status: 503 }));
-+    await screen.findByTestId('console-error');
-+    expect(original.close).not.toHaveBeenCalled();
-+
-+    fireEvent.mouseDown(screen.getByRole('combobox', { name: 'Tail' }));
-+    fireEvent.click(await screen.findByRole('option', { name: '1000 lines' }));
-+    expect(original.close).toHaveBeenCalledOnce();
-+    expect(screen.getByRole('button', { name: 'Retry' })).toBeEnabled();
-+    fireEvent.click(screen.getByTitle('Follow the stream'));
-+    expect(fetch).toHaveBeenCalledTimes(2);
-+    expect(sockets).toHaveLength(1);
-+
-+    const retry = Promise.withResolvers<Response>();
-+    fetch.mockReturnValueOnce(retry.promise);
-+    fireEvent.click(screen.getByRole('button', { name: 'Retry' }));
-+    await waitFor(() => expect(fetch).toHaveBeenCalledTimes(3));
-+    expect(sockets).toHaveLength(1);
-+    retry.resolve(Response.json(workerCapabilities));
-+    await waitFor(() => expect(sockets).toHaveLength(2));
-+    expect(Object.fromEntries(sockets[1].url.searchParams)).toMatchObject({
-+      container: 'worker',
-+      follow: 'false',
-+      tailLines: '1000',
-+    });
-+    sendLog('new tail');
-+    expect(await lines()).toEqual(['new tail']);
-+  });
-+
-+  it('loads one fresh tail if Follow is turned off while the paused target is being confirmed', async () => {
-+    const { pending, fetch } = delayCapabilityLookup();
-+    const { rerender } = renderPanel(podPanel('logs', 'worker-pod'));
-+    await screen.findByRole('combobox', { name: 'Container' });
-+    const [original] = sockets;
-+    act(() => original.handlers.onReady?.(workerCapabilities));
-+    sendLog('old worker output')
-```
-
-**File**: `ui/components/console/__tests__/LogConsole.test.tsx` (modified, +67/-2)
-```diff
-@@ -103,7 +103,7 @@ describe('Pod log streams', () => {
-       render(<LogConsole connectionId="cluster" target={podAddress} />);
-       await waitFor(() => expect(fetch).toHaveBeenCalledOnce());
-       expect(sockets).toHaveLength(0);
--      lookup.resolve(Response.json({ ...workerCapabilities, containers: ['worker'] }));
-+      lookup.resolve(Response.json({ logs: true, defaultContainer: 'worker' }));
-       await waitFor(() => expect(sockets).toHaveLength(1));
-       const [original] = sockets;
-       expect(Object.fromEntries(original.url.searchParams)).toMatchObject({
-@@ -137,6 +137,57 @@ describe('Pod log streams', () => {
-     expect(sockets.map(({ url }) => url.searchParams.get('container'))).toEqual(['sidecar']);
-   });
- 
-+  it('clears host container choices when the lookup confirms none', async () => {
-+    vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(Response.json({ logs: true }));
-+    render(<LogConsole {...workerProps} target={podAddress} />);
-+    expect(await screen.findByText(/No containers are available for logs/)).toBeVisible();
-+    expect(screen.queryByRole('combobox', { name: 'Container' })).toBeNull();
-+    expect(sockets).toHaveLength(0);
-+  });
-+
-+  it('preserves log options across a deployment that no longer supports logs', async () => {
-+    const target = { ...podAddress, resource: 'deployment' };
-+    const reason = "The deployment 'example' has no pods to attach to.";
-+    const pending = Promise.withResolvers<Response>();
-+    vi.spyOn(globalThis, 'fetch').mockReturnValueOnce(pending.promise);
-+    const { rerender } = render(
-+      <LogConsole {...workerProps} target={{ ...target, container: 'worker' }} />,
-+    );
-+    fireEvent.click(screen.getByTitle('Follow the stream'));
-+    fireEvent.mouseDown(screen.getByRole('combobox', { name: 'Tail' }));
-+    fireEvent.click(await screen.findByRole('option', { name: '1000 lines' }));
-+    const original = sockets.at(-1)!;
-+    const streamCount = sockets.length;
-+    act(() => original.handlers.onReady?.(workerCapabilities));
-+    rerender(<LogConsole connectionId="cluster" target={target} toolbarEnd="Extension tools" />);
-+    expect(original.close).not.toHaveBeenCalled();
-+
-+    pending.resolve(Response.json({ logs: false, reason }));
-+    expect(await screen.findByText(reason)).toBeVisible();
-+    expect(screen.queryByText(/No containers are available for logs/)).toBeNull();
-+    expect(screen.getByText('Extension tools')).toBeVisible();
-+    expect(original.close).toHaveBeenCalledOnce();
-+    expect(sockets).toHaveLength(streamCount);
-+
-+    rerender(<LogConsole {...workerProps} />);
-+    expect(sockets).toHaveLength(streamCount + 1);
-+    expect(Object.fromEntries(sockets.at(-1)!.url.searchParams)).toMatchObject({
-+      resource: 'pod',
-+      follow: 'false',
-+      tailLines: '1000',
-+    });
-+  });
-+
-+  it('does not offer Resume after the first capability lookup fails', async () => {
-+    vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(Response.json({}, { status: 503 }));
-+    render(<LogConsole connectionId="cluster" target={podAddress} />);
-+    expect(await screen.findByTestId('console-error')).toBeVisible();
-+    expect(screen.getByText('Log stream unavailable')).toBeVisible();
-+    expect(screen.getByRole('button', { name: 'Retry' })).toBeEnabled();
-+    expect(screen.queryByRole('button', { name: 'Resume' })).toBeNull();
-+    expect(sockets).toHaveLength(0);
-+  });
-+
-   it('resolves standalone logs inside an extension with its own Redux store', async () => {
-     const host = configureStore({ reducer: () => ({ label: 'Extension tools' }) });
-     const HostToolbar = () => <span>{useSelector((state: { label: string }) => state.label)}</span>;
-@@ -155,7 +206,7 @@ describe('Pod log streams', () => {
-     'handles a %i lookup error on a live standalone log stream',
-     async (status) => {
-       const pending = Promise.withResolvers<Response>();
--      vi.spyOn(globalThis, 'fetch').mockReturnValueOnce(pending.promise);
-+      const fetch = vi.spyOn(globalThis, 'fetch').mockReturnValueOnce(pending.promise);
-       const { rerender } = openWorker();
-       const [original] = sockets;
-       act(() => original.handlers.onReady?.(workerCapabilities));
-@@ -174,6 +225,20 @@ describe('Pod log streams', () => {
-         expect(original.close).not.toHaveBeenCalled();
-         expect(screen.getByRole('button', { name: 'Pause' })).toBeVisible();
-         expect(await lines()).toEqual(['before lookup', 'later frame']);
-+        const retry = Promise.withResolvers<Response>();
-+        fetch.mockReturnValueOnce(retry.promise);
-+        fireEvent.click(screen.getByRole('button', { name: 'Pause' }));
-+        fireEvent.click(screen.getByRole('button', { name: 'Resume' }));
-+        await waitFor(() => expect(fetch).toHaveBeenCalledTimes(2));
-+        expect(sockets).toHaveLength(1);
-+        retry.resolve(Response.json({ logs: true, defaultContainer: 'api', containers: ['api'] }));
-+        await waitFor(() => expect(socke
-```
-
-**File**: `ui/components/console/useConsoleCapabilities.ts` (modified, +8/-1)
-```diff
-@@ -2,7 +2,14 @@ import { useMemo } from 'react';
- import { nanoid } from '@reduxjs/toolkit';
- import { skipToken } from '@reduxjs/toolkit/query';
- import { useGetConsoleCapabilitiesQuery } from '@meshery/schemas/mesheryApi';
--import type { ConsoleTarget } from 'lib/console/protocol';
-+import type { ConsoleCapabilities, ConsoleTarget } from 'lib/console/protocol';
-+
-+export function getLogContainers(capabilities: ConsoleCapabilities | undefined) {
-+  if (!capabilities) return undefined;
-+  if (!capabilities.logs) return [];
-+  const { containers, defaultContainer } = capabilities;
-+  return containers ?? (defaultContainer ? [defaultContainer] : []);
-+}
- 
- export function useConsoleCapabilities(
-   connectionId: string,
-```
-
-**File**: `ui/components/console/useConsoleContainer.ts` (modified, +1/-1)
-```diff
-@@ -5,7 +5,7 @@ export interface ConsoleContainerProps {
-   connectionId: string;
-   target: ConsoleTarget;
-   /** Containers the user may switch between; from the capabilities endpoint. */
--  containers?: string[];
-+  containers?: string[] | undefined;
-   defaultContainer?: string | undefined;
-   awaitingCapabilities?: boolean;
-   active?: boolean;
+@@ -317,13 +317,21 @@ verify-dco:
+ 	@echo "verify: DCO (commits ahead of $(VERIFY_BASE))"
+ 	@set -e; \
+ 	git rev-parse --verify --quiet '$(VERIFY_BASE)^{commit}' >/dev/null || { echo "unknown VERIFY_BASE: $(VERIFY_BASE)"; exit 1; }; \
++	commits=$$(git rev-list --no-merges $(VERIFY_BASE)..HEAD); \
+ 	bad=""; \
+-	for c in $$(git rev-list --no-merges $(VERIFY_BASE)..HEAD); do \
++	for c in $$commits; do \
+ 		signers=$$(git log -1 --format='%(trailers:key=Signed-off-by,valueonly)' $$c); \
+-		a=$$(git log -1 --format='%an <%ae>' $$c); m=$$(git log -1 --format='%cn <%ce>' $$c); \
++		a=$$(git log -1 --format='%an <%ae>' $$c); \
++		m=$$(git log -1 --format='%cn <%ce>' $$c); \
+ 		if printf '%s\n' "$$signers" | grep -qxF -e "$$a" -e "$$m"; then continue; fi; \
+-		fixed=$$(git log -F --grep="$$c" --format=%H $(VERIFY_BASE)..HEAD | grep -vc "^$$c$$" || true); \
+-		if [ "$$fixed" -gt 0 ]; then continue; fi; \
++		cands=$$(git log -F --grep="hereby add my Signed-off-by to this commit: $$c" --format=%H $(VERIFY_BASE)..HEAD); \
++		ok=0; \
++		for r in $$cands; do \
++			rsig=$$(git log -1 --format='%(trailers:key=Signed-off-by,valueonly)' $$r); \
++			rbody=$$(git log -1 --format=%B $$r); \
++			if printf '%s\n' "$$rbody" | grep -qxF "I, $$a, hereby add my Signed-off-by to this commit: $$c" && printf '%s\n' "$$rsig" | grep -qxF "$$a"; then ok=1; break; fi; \
++		done; \
++		if [ "$$ok" -eq 1 ]; then continue; fi; \
+ 		bad="$$bad$$(git log -1 --format='%h %s' $$c)\n"; \
+ 	done; \
+ 	if [ -n "$$bad" ]; then echo "commits without a valid Signed-off-by:"; printf '%b' "$$bad"; exit 1; fi
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #25288** (2026-12-09): [Docs] Fix grammar and typos in Network Service Mesh adapter guide (@PRIYANKA-NEGI-28)
-- **PR #25284** (2026-12-09): fix(server): avoid double-unescaping file query parameter in file handlers (@ARJuice)
-- **PR #25281** (2026-12-09): [Docs] Add alt text to Artifact Hub tutorial screenshots (@gokubasumatary-web)
-- **PR #25275** (2026-12-09): fix(mesheryctl): fail perf apply on SSE error or missing completion (@ARJuice)
-- **PR #25269** (2026-12-09): fix(ui): restore pod log streaming after a failed capability lookup (@Jenil1905)
-- **PR #25262** (2026-12-08): fix(ui): clear stale output when switching pod log streams (@Jenil1905)
+- **PR #26229** (2026-12-20): [mesheryctl] Keep relationship sheet rows with an empty last column (@tanishgodbole)
+- **PR #26228** (2026-12-20): test(mesheryctl): require name and description for every cmds.yml entry (@hiyach28)
+- **PR #26216** (2026-12-20): [Docs] Render mesheryctl exp in the CLI reference table (@ADITYADEV4145)
+- **PR #26202** (2026-12-20): fix(server): index performance profile result queries (@coder-tejas)
+- **PR #26200** (2026-12-20): [Docs] Remove angle brackets from URLs in model schema JSON example (@muskan-creates352)
+- **PR #26197** (2026-12-20): [Docs] Add visual example for non-semantic relationships (@muskan-creates352)
 
 ---
 
@@ -1563,32 +1053,35 @@ fix(ui): restore pod log streaming after a failed capability lookup
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [Server] Add literal %20 and space filename regression cases
+## X. Empirical Invariant Guard in main.js
 
 **RULE**:
-When implementing operations in `server/handlers/common_handlers_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/static/js/main.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8eb50bb0`: [Server] Add literal %20 and space filename regression cases. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a460cb88`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/handlers/common_handlers_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/static/js/main.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		{name: "literal percent20 in filename", filename: "foo%20bar.log", content: "hello-literal-percent20"},
-		{name: "space in filename", filename: "foo bar.log", content: "hello-space"},
+        // Stop at the last leading newline to preserve the first content line's indentation.
+        var block = text.trimEnd().replace(/^\s*\n/, '');
+        // Keep the existing trim behavior for all single lines, including padded commands.
+        if (!block.includes('\n')) block = block.trimStart();
+        return block.replace(/^[ \t]*\$[ \t]+/gm, '');
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        return text.trim().replace(/^[ \t]*\$[ \t]+/gm, '');
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8eb50bb0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a460cb88` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

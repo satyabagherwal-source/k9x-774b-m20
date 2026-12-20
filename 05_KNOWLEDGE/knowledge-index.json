@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-20T19:09:22.285Z",
+  "last_updated": "2026-12-20T19:23:29.522Z",
   "total_verified_learnings": 9375,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38870,
+  "total_items": 38872,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112887,9 +112887,9 @@
       "title": "Technical Construction Intelligence: meshery-meshery-learnings Core Invariants",
       "repository": "meshery-meshery-learnings",
       "source_version": "HEAD",
-      "content_hash": "252c7785a0f668b00865c6c67f6077a03689564b7e09ec75b6dbb18f5eb9a08d",
+      "content_hash": "b48aa7888a9768549a35b71dea4b8692dfe2ac275f91ed26066adabe964a0c85",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T10:42:59.155Z"
+      "persisted_at": "2026-12-20T19:23:25.831Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-meshery-meshery-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-meshery-meshery-learnings",
@@ -112899,9 +112899,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for meshery-meshery-learnings",
       "repository": "meshery-meshery-learnings",
       "source_version": "HEAD",
-      "content_hash": "83ad0599db0b4f534425f86a8d99a452bd586905cd3b6fb1fcc641727e4c2a42",
+      "content_hash": "df45fa7aebbad357b05c34b6955aafdf0873618a4aa1a858783ba9f36e8698a4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T10:39:36.744Z"
+      "persisted_at": "2026-12-20T19:23:26.137Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hemmingwayai-hemmingway-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hemmingwayai-hemmingway-1-core-invariants",
@@ -222830,9 +222830,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "46d7bfdc1f72d5fa4b764720b41c68800cdef702a5ae3c93a477083524cfe278",
+      "content_hash": "3475bd7ef8b846d211956949c817c62c6361c85ab8eaba05481c4ce2ba4d4879",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T18:12:18.449Z"
+      "persisted_at": "2026-12-20T19:23:29.226Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -222842,9 +222842,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "ea24411acc158b5ffd37f96540cfd0dba200a59cf4fee399b8f54e96b5d65d59",
+      "content_hash": "de461daea6194f6e451b7461f7549f4f4201d93269ce25a361b4272b3411176f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T18:12:18.705Z"
+      "persisted_at": "2026-12-20T19:23:29.522Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -237010,9 +237010,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "de18a872c25a98f1e9aae16081144ddba915e443331566d72415767f4418aba3",
+      "content_hash": "f63bdeb71f8ec84b7e8064113df92739712b1e9e2cb3e282489a624df3d571af",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T17:47:23.614Z"
+      "persisted_at": "2026-12-20T19:23:27.593Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -237022,9 +237022,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "1dc8115ee257f9a201e3a4577309457c5b4681277a4fdf5f705e49f5a9e83ea5",
+      "content_hash": "faf73a03271a7ef875a7629fbe4f529ff01b5ef9cdf6abe4750adb79be2aadd4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T17:47:23.882Z"
+      "persisted_at": "2026-12-20T19:23:27.890Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -251114,8 +251114,8 @@
       "slug": "meshery-meshery",
       "platform": "github",
       "source_url": "https://github.com/meshery/meshery",
-      "source_version": "9eaa195c",
-      "content_hash": "36720a714daa1b0231a66f393076ba24ea0af4d212accc0ec5d65b9e2888f46d",
+      "source_version": "433eafa2",
+      "content_hash": "3f41fad14294aa1a2840f627561507136a22446b10b414f273cc7f3b31e75ccf",
       "dossier_path": "07_PROJECT_LEARNING/meshery-meshery-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/meshery-meshery-learnings.md",
       "promoted_rules": [
@@ -251303,6 +251303,11 @@
           "number": 15004,
           "title": "[CI] Address UI bundle size review comments",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15166,
+          "title": "Empirical Invariant Guard in main.js",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -251310,7 +251315,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T16:11:47.541Z",
+      "verified_at": "2026-12-20T19:23:20.142Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -251352,10 +251357,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-meshery-meshery-technical-construction-intelligence-meshery-meshery-core-invaria.md",
       "title": "Technical Construction Intelligence: meshery/meshery Core Invariants",
       "repository": "meshery/meshery",
-      "source_version": "0ab94295",
-      "content_hash": "45ebe70f641b4813f6aec8f2a652291fb8fd37ae72cfbdb029bdb7b4dc1d59f8",
+      "source_version": "433eafa2",
+      "content_hash": "abe03f133543b47d25e0a654462f20324ea147048243946822de1fdc7080338b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T10:42:47.404Z"
+      "persisted_at": "2026-12-20T19:23:21.258Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-meshery-meshery": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-meshery-meshery",
@@ -251364,10 +251369,10 @@
       "relative_path": "08_VERIFICATION/meshery-meshery-verification-protocol-empirical-defect-shield-for-meshery-mesher.md",
       "title": "Verification Protocol: Empirical Defect Shield for meshery/meshery",
       "repository": "meshery/meshery",
-      "source_version": "9eaa195c",
-      "content_hash": "dc4c31e123016ce96fe7d10624082224956b06720576e0afb45f0aead9e60517",
+      "source_version": "433eafa2",
+      "content_hash": "1d3aaabd341a97e8c891f6d1e7383cee5b3cbb7ee05ca72837f24e0855dcdd09",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T16:11:48.858Z"
+      "persisted_at": "2026-12-20T19:23:21.571Z"
     },
     "candidate_directive-compose-supervise-vm-workers-from-their-log-stream-instead-of-polling-worker": {
       "item_id": "candidate_directive-compose-supervise-vm-workers-from-their-log-stream-instead-of-polling-worker",
@@ -460594,13 +460599,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-25GH-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-HOYK-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "a41f2cef9a6c4d35fc3f4caf4e76585f7584bddab9b11bfe4dfa4f5495333c94",
+      "content_hash": "56cb69b90dd581e60c9980272c0ec6b5a6edc2cbb12104fbbf789d9e02a6189b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-20T17:47:23.297Z"
+      "persisted_at": "2026-12-20T19:23:27.261Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -482245,13 +482250,13 @@
       "item_id": "candidate_directive-docs-fix-typos-in-readme",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-Y6VJ-docs-fix-typos-in-readme.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-HQ7U-docs-fix-typos-in-readme.md",
       "title": "docs: fix typos in README",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "807f0ec9b4732fbf0f6f3ce66b49b3473f42783924e39b34544f5e8802280e97",
+      "content_hash": "c9574d36293bbd8010a8a7d63a345664298ffdea2177d64e8e4c45834653fc6a",
       "domain_letter": "I",
-      "persisted_at": "2026-12-20T18:12:18.134Z"
+      "persisted_at": "2026-12-20T19:23:28.891Z"
     },
     "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5": {
       "item_id": "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5",
@@ -545855,6 +545860,32 @@
       "content_hash": "b51125602650a3ead427c1d13e9507ce7514a2b42b92c044a73eb04c6bddd53a",
       "domain_letter": "K",
       "persisted_at": "2026-12-20T19:09:16.821Z"
+    },
+    "rule-15166": {
+      "learning_id": "rule-15166",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15166,
+      "title": "Empirical Invariant Guard in main.js",
+      "source_url": "https://github.com/meshery/meshery",
+      "source_version": "433eafa2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T19:23:20.142Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-main-js": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-main-js",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HNKG-empirical-invariant-guard-in-main-js.md",
+      "title": "Empirical Invariant Guard in main.js",
+      "repository": "meshery-meshery-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1d05c892fd8c0a6e26fbcd68eb99d28e6c4ba514202afa72c0a5a22df494e0c9",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-20T19:23:25.458Z"
     }
   },
   "ai-builder-brain": {

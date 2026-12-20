@@ -5003,10 +5003,10 @@
     "repository": "meshery/meshery",
     "platform": "github",
     "sourceUrl": "https://github.com/meshery/meshery",
-    "sourceVersion": "9eaa195c",
+    "sourceVersion": "433eafa2",
     "license": "Apache-2.0",
-    "contentHash": "36720a714daa1b0231a66f393076ba24ea0af4d212accc0ec5d65b9e2888f46d",
-    "lastHarvestedAt": "2026-12-19T16:11:47.901Z",
+    "contentHash": "3f41fad14294aa1a2840f627561507136a22446b10b414f273cc7f3b31e75ccf",
+    "lastHarvestedAt": "2026-12-20T19:23:20.540Z",
     "learningId": "learn-github-meshery-meshery"
   },
   "arangodb-arangodb": {

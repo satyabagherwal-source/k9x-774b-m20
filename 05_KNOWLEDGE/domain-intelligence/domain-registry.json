@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-20T19:09:21.848Z",
+  "last_updated": "2026-12-20T19:23:29.226Z",
   "total_records": 4537,
   "domains": {
     "A": {
@@ -10634,8 +10634,8 @@
       "title": "Technical Construction Intelligence: meshery/meshery Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-meshery-meshery-technical-construction-intelligence-meshery-meshery-core-invaria.md",
       "repository": "meshery/meshery",
-      "content_hash": "45ebe70f641b4813f6aec8f2a652291fb8fd37ae72cfbdb029bdb7b4dc1d59f8",
-      "created_at": "2026-12-09T10:42:47.404Z"
+      "content_hash": "abe03f133543b47d25e0a654462f20324ea147048243946822de1fdc7080338b",
+      "created_at": "2026-12-20T19:23:21.258Z"
     },
     "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
@@ -10712,8 +10712,8 @@
       "title": "Technical Construction Intelligence: meshery-meshery-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-meshery-meshery-learnings-technical-construction-intelligence-meshery-meshery-le.md",
       "repository": "meshery-meshery-learnings",
-      "content_hash": "252c7785a0f668b00865c6c67f6077a03689564b7e09ec75b6dbb18f5eb9a08d",
-      "created_at": "2026-12-09T10:42:59.155Z"
+      "content_hash": "b48aa7888a9768549a35b71dea4b8692dfe2ac275f91ed26066adabe964a0c85",
+      "created_at": "2026-12-20T19:23:25.831Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hemmingwayai-hemmingway-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hemmingwayai-hemmingway-1-core-invariants",
@@ -13928,8 +13928,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "46d7bfdc1f72d5fa4b764720b41c68800cdef702a5ae3c93a477083524cfe278",
-      "created_at": "2026-12-20T18:12:18.449Z"
+      "content_hash": "3475bd7ef8b846d211956949c817c62c6361c85ab8eaba05481c4ce2ba4d4879",
+      "created_at": "2026-12-20T19:23:29.226Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -17328,8 +17328,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "de18a872c25a98f1e9aae16081144ddba915e443331566d72415767f4418aba3",
-      "created_at": "2026-12-20T17:47:23.614Z"
+      "content_hash": "f63bdeb71f8ec84b7e8064113df92739712b1e9e2cb3e282489a624df3d571af",
+      "created_at": "2026-12-20T19:23:27.593Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",

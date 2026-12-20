@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-HN65",
-    "timestamp": "2026-12-18T16:32:06.797Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "291e7820bcaecf25ea5612bee0a139c349006c84b23e1dfd28ccbb5a325b060e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-18W7",
     "timestamp": "2026-12-18T16:47:21.415Z",
     "repository": "google/magenta-realtime-3",
@@ -7490,6 +7475,21 @@
     "repository": "patrickdevivo/askgit",
     "learningId": "learn-github-patrickdevivo-askgit",
     "contentHash": "29f03106a11eb504f6b1d14a2539c6f273e3a35feebc28d0b8e18fb3c07737cc",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-HJRP",
+    "timestamp": "2026-12-20T19:23:20.533Z",
+    "repository": "meshery/meshery",
+    "learningId": "learn-github-meshery-meshery",
+    "contentHash": "3f41fad14294aa1a2840f627561507136a22446b10b414f273cc7f3b31e75ccf",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

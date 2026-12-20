@@ -4,22 +4,22 @@
 {
   "source_repository": "meshery/meshery",
   "source_url": "https://github.com/meshery/meshery",
-  "source_version": "9eaa195c",
+  "source_version": "433eafa2",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-19T16:11:48.242Z",
+  "timestamp": "2026-12-20T19:23:20.914Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-meshery-meshery",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [meshery/meshery](https://github.com/meshery/meshery) (Revision: `9eaa195c`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T16:11:48.242Z`  
+> **Provenance**: Harvested from [meshery/meshery](https://github.com/meshery/meshery) (Revision: `433eafa2`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-20T19:23:20.914Z`  
 > **Learning ID**: `learn-github-meshery-meshery`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `meshery/meshery` (Commit: `9eaa195c`)
+- **Target Repository**: `meshery/meshery` (Commit: `433eafa2`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/meshery-meshery-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/meshery/meshery](https://github.com/meshery/meshery))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T16:11:46.455Z  
+> **Harvest Timestamp**: 2026-12-20T19:23:18.672Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Meshery, the cloud native manager
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 12560 stars
+- **Stars / Engagement**: 12585 stars
 
 ---
 
@@ -815,11 +815,11 @@ if __name__ == "__main__":
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #26087** (2026-12-19): **Add initial meeting notes for Rajeshwar (RJ)**
-  *Symptoms*: **Notes for Reviewers**  - This PR fixes #  **[Signed commits](https://docs.meshery.io/project/contributing#general-contribution-flow)** - [Y] Yes, I signed my commits.  <!-- Thank you for contributing to Meshery!   Contributing Conventions:  1. Include descriptive PR titles with [<component-name>] prepended. 2. Build and test your changes before submitting a PR.  3. Sign your commits. 4. Include before and after screenshots/terminal output.  By following the community's contribution conventions upfront, the review process will  be accelerated and your PR merged more quickly. -->   <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Documentation**   * Added a brief greeting to the meeting notes.  <!-- end of auto-generated comment: release notes by coderabbit.ai -->
+- **Issue #26229** (2026-12-20): **[mesheryctl] Keep relationship sheet rows with an empty last column**
+  *Symptoms*: **Notes for Reviewers**  - This PR fixes #26224  Fixes #26224  **[Signed commits](https://docs.meshery.io/project/contributing#general-contribution-flow)** - [x] Yes, I signed my commits.  ## What Changed  - `mesheryctl relationship generate` no longer drops Google Spreadsheet rows whose last column (`VisualizationExample`) is empty. The Sheets API omits trailing empty cells, so these rows arrived one cell short and failed the minimum column check; `processSheetData` now pads them with an empty value. Rows missing more than one cell are still skipped. - Added a `TestProcessSheetData_MixedTypesAndEmpty` subtest checking that a 14-cell row is kept with an empty `VisualizationExample` alongside a full 15-cell row.  ✅ Low: The change is one length-guarded pad that keeps 14-cell sheet rows as the intent requires; shorter rows, empty-model rows and the CSV path behave as before, and the new test covers the reported failure.  ## Testing  - `go test --short -count=1 ./internal/cli/root/relationships/` passes. The new case `Row with an empty last column is kept` in `TestProcessSheetData_MixedTypesAndEmpty` fails without the change. - Not run against the live spreadsheet, I don't have credentials for it.  Related: #21218 rewrites this parsing for #19785 and would also remove the 15-cell check. This PR is only a small fix for the current code, so it is not needed if that one is merged first.  Updates from [git push no-mistakes](https://github.com/kunchenguid/no-mistakes)  <!-- no-mistak
 
-- **Issue #26081** (2026-12-19): **[CI] Add UI bundle size audit**
-  *Symptoms*: ## Intent  Add the UI bundle-size check requested in issue #26063 (Fixes #26063), so that a heavy import is caught in review instead of reaching users as a 15 MB chunk (#26052).  Goals: - Measure the JavaScript that the production UI build ships: largest chunk (raw and gzip), total raw size and chunk count. - Fail a pull request that touches `ui/` when a chunk, the total, or the total's growth over the base exceeds the limits in `ui/bundle-budget.json`. - Keep one auto-updating pull request comment with before/after sizes, including on fork pull requests. - Cover the script with tests in `npm run test:scripts` and document how to run it, read failures and raise limits.  Deliberate decisions: - The limits are interim: measured current master (largest chunk 15,132,015 bytes, total 24,259,060 bytes) plus about 10%, so the check starts green. #26070 is merged, but the bundle only shrinks once `@sistent/mui-datatables` and `@sistent/sistent` release their icon import fixes. The limits should be lowered in the pull request that bumps them. This is the fallback described in #26063. - Growth compares the pull request's merge commit with that commit's first parent, as a maintainer asked that unrelated base-branch drift not fail the check. The event's `base.sha` can be stale. - The check is a new workflow. `build-meshery-ui.yml` has no callers in this repository, and `ui-audits.yml` is informational. - The job that runs pull request code has a read-only token. A separate `workflow_run`
+- **Issue #26228** (2026-12-20): **test(mesheryctl): require name and description for every cmds.yml entry**
+  *Symptoms*: Regression test for #26198. The `exp` entry itself was filled in by #26216, which landed while this branch was being validated, so after the rebase only the test is left here. The commit message still describes the original data fix as well.  An empty top-level key in `cmds.yml` makes the reference page publish `Command "<name>" not found in data`. Nothing caught that before.  ## What Changed  - `TestCmdsYmlDocumentedFlags` in `mesheryctl/internal/cli/root/cmds_test.go` now fails for any `cmds.yml` command entry whose `name` or `description` is empty or whitespace-only, reporting the offending key. - The check guards against the docs shortcode publishing a "not found in data" row in the CLI reference table for an entry with no content.  ✅ Low: The change is a five-line test-only assertion over the typed YAML model that matches the shortcode's missing-entry condition, stays in scope, and holds for every current top-level entry in cmds.yml.  Updates from [git push no-mistakes](https://github.com/kunchenguid/no-mistakes)  <!-- no-mistakes-pipeline-attestation:v1 {"head_sha":"4e1a66a780cd6e168446aeec92aa9126b17b1717","steps":[{"step":"intent","status":"completed"},{"step":"rebase","status":"completed"},{"step":"review","status":"completed"},{"step":"test","status":"completed"},{"step":"document","status":"completed"},{"step":"lint","status":"completed"},{"step":"push","status":"completed"},{"step":"pr","status":"running"},{"step":"ci","status":"pending"}],"live_validation":{"verd
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -836,983 +836,187 @@ if __name__ == "__main__":
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `974bfc3f` (2026-12-19)
-**Commit Message**: [CI] Address UI bundle size review comments
+### Incident Patch 1: `a460cb88` (2026-12-20)
+**Commit Message**: Merge pull request #26151 from maescoder/bug/maescoder/docs-copy-indentation
 
-- Replace the pull request comment when a run stops before measuring, so it
-  never keeps showing an earlier commit's result.
-- Render the comment's status against the default branch's budget instead of
-  the one in the untrusted report, and list any limit the pull request changes.
-- Reject reports whose sizes contradict each other.
-- Document that the path-filtered check must not be made a required check.
+[Docs] Preserve first-line indentation when copying code blocks
 
-Signed-off-by: AdityaOP007 <[REDACTED_EMAIL]>
-
-**File**: `.github/workflows/ui-bundle-size-comment.yml` (modified, +26/-12)
+**File**: `docs/static/js/main.js` (modified, +5/-1)
 ```diff
-@@ -6,8 +6,9 @@ name: UI Bundle Size Comment
- # Security: this runs on workflow_run, from the default branch, so it can comment
- # on pull requests from forks, whose own runs get a read-only token. It never
- # checks out or runs pull request code. The report artifact is untrusted: the
--# default branch's audit-bundle.js validates it and renders only its numbers, and
--# the pull request is looked up from the triggering run, not read from the report.
-+# default branch's audit-bundle.js validates it, renders only its numbers and
-+# checks them against the default branch's budget. The pull request is looked up
-+# from the triggering run, not read from the report.
- 
- on:
-   workflow_run:
-@@ -29,6 +30,7 @@ jobs:
-       github.repository == 'meshery/meshery' &&
-       github.event.workflow_run.event == 'pull_request' &&
-       (github.event.workflow_run.conclusion == 'failure' ||
-+       github.event.workflow_run.conclusion == 'timed_out' ||
-        github.event.workflow_run.conclusion == 'success')
-     runs-on: ubuntu-24.04
-     steps:
-@@ -64,21 +66,21 @@ jobs:
-             const { data } = await github.rest.actions.listWorkflowRunArtifacts({
-               owner, repo, run_id: run.id, name: 'ui-bundle-report',
-             });
--            if (data.artifacts.length === 0) {
--              core.notice(`Run ${run.id} stopped before measuring the bundle; not commenting on #${pr.number}.`);
--              return;
--            }
-             core.setOutput('pr-number', pr.number);
-+            core.setOutput('measured', data.artifacts.length > 0);
- 
--      - name: Check out the audit script from the default branch
--        if: steps.find.outputs.pr-number != ''
-+      - name: Check out the audit script and budget from the default branch
-+        if: steps.find.outputs.measured == 'true'
-         uses: actions/checkout@v6
-         with:
--          sparse-checkout: ui/scripts
-+          sparse-checkout: |
-+            /ui/scripts/
-+            /ui/bundle-budget.json
-+          sparse-checkout-cone-mode: false
-           persist-credentials: false
- 
-       - name: Download the report
--        if: steps.find.outputs.pr-number != ''
-+        if: steps.find.outputs.measured == 'true'
-         uses: actions/download-artifact@v6
-         with:
-           name: ui-bundle-report
-@@ -89,16 +91,28 @@ jobs:
-       - name: Render the comment
-         if: steps.find.outputs.pr-number != ''
-         env:
-+          MEASURED: ${{ steps.find.outputs.measured }}
-           REPORT: ${{ runner.temp }}/ui-bundle-report/bundle-report.json
-           COMMENT: ${{ runner.temp }}/comment.md
-           HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
-+          CONCLUSION: ${{ github.event.workflow_run.conclusion }}
-           RUN_URL: ${{ github.event.workflow_run.html_url }}
-+        # A run that stopped before measuring (for example, a failed build) still
-+        # replaces the comment, so it never shows an earlier commit's result.
-         run: |
-           {
-             echo '<!-- meshery-ui-bundle-audit -->'
--            node ui/scripts/audit-bundle.js --render "$REPORT"
-+            if [ "$MEASURED" = 'true' ]; then
-+              node ui/scripts/audit-bundle.js --render "$REPORT" --budget ui/bundle-budget.json
-+            else
-+              echo '### UI Bundle Size Audit'
-+              echo
-+              echo 'Status: **NOT MEASURED**'
-+              echo
-+              echo 'The latest run stopped before it could measure the bundle, usually because a UI build failed.'
-+            fi
-             echo
--            echo "Measured at ${HEAD_SHA} ([workflow run](${RUN_URL})). [What to do when this fails](https://docs.meshery.io/project/contributing/ui/ui/#ui-bundle-size-audit)."
-+            echo "Commit ${HEAD_SHA}, [workflow run](${RUN_URL}): ${CONCLUSION}. [What to do when this fails](https://docs.meshery.io/project/contributing/ui/ui/#ui-bundle-size-audit)."
-           } > "$COMMENT"
- 
-       - name: Find existing bundle audit comment
-```
-
-**File**: `.github/workflows/ui-bundle-size.yml` (modified, +4/-0)
-```diff
-@@ -6,6 +6,10 @@ name: UI Bundle Size
- #
- # This job runs pull request code, so its token is read-only.
- # ui-bundle-size-comment.yml posts the result on the pull request.
-+#
-+# Do not make this a required status check: because of the path filter, pull
-+# requests that do not touch ui/ never report it and would stay blocked. Requiring
-+# it first needs a job that always runs and reports success for those.
- 
- on:
-   pull_request:
-```
-
-**File**: `docs/content/en/project/contributing/ui/ui/index.md` (modified, +3/-1)
-```diff
-@@ -127,7 +127,9 @@ For guidance on migrating `@mui/*` imports and color literals to `@sistent/siste
- 
- Limits apply to raw sizes. Gzip sizes are reported because they approximate what a browser downloads, but they are not enforced.
- 
--`.github/workflows/ui-bundle-size.yml` runs the audit on every pull request that changes `ui/`. It builds the pull request's merge commit and that commit's first parent, which is the `master` commit it was merged onto, so other changes landing on `master` never count as your growth. The result is in the workflow's job summary and in one pull request comment that is updated on each push.
-+`.github/workflows/ui-bundle-size.yml` runs the audit on every pull request that changes `ui/`. It builds the pull request's merge commit and that commit's first parent, which is the `master` commit it was merged onto, so other changes landing on `master` never count as your growth. The result is in the workflow's job summary and in one pull request comment that is updated on each push. The comment judges the sizes against the limits on `master` and points out any limit the pull request changes, while the check itself uses the pull request's limits.
-+
-+The check fails visibly, but it is not a required status check. It runs only when `ui/` changes, so requiring it would block every other pull request.
- 
- Run it locally from `ui/`:
- 
-```
-
-**File**: `ui/scripts/audit-bundle.js` (modified, +25/-6)
-```diff
-@@ -19,7 +19,8 @@
-  *   node scripts/audit-bundle.js --out-dir <dir>       # check a different build output
-  *   node scripts/audit-bundle.js --budget <file>       # use a different budget file
-  *   node scripts/audit-bundle.js --report <file>       # also write the measurements as JSON
-- *   node scripts/audit-bundle.js --render <file>       # print a --report file as Markdown and exit
-+ *   node scripts/audit-bundle.js --render <file>       # print a --report file as Markdown, checked
-+ *                                                      # against --budget, and exit
-  *
-  * Exit code: 0 within budget, 1 over budget, 2 when the audit could not run.
-  *
-@@ -227,7 +228,9 @@ function renderText({ current, base, budget }, result) {
-   return lines.join('\n') + '\n';
- }
- 
--function renderMarkdown({ current, base, budget }) {
-+// `budget` decides the status. `reportedBudget` is the one the audit used; when
-+// they differ, the report says so instead of trusting it.
-+function renderMarkdown({ current, base, budget, reportedBudget }) {
-   const result = evaluate({ current, base, budget });
-   const row = (label, pick, format) => {
-     const change = base ? pick(current) - pick(base) : 0;
-@@ -258,12 +261,24 @@ function renderMarkdown({ current, base, budget }) {
-   if (result.failures.length > 0) {
-     lines.push('', ...result.failures.map((message) => `- ${message}`));
-   }
-+
-+  const changedLimits = Object.keys(budget).filter((key) => budget[key] !== reportedBudget[key]);
-+  if (changedLimits.length > 0) {
-+    lines.push(
-+      '',
-+      '**This pull request was measured with different limits.** The status above uses the base ' +
-+        "limits; the check itself used the pull request's:",
-+      '',
-+      ...changedLimits.map((key) => `- \`${key}\`: ${budget[key]} → ${reportedBudget[key]}`),
-+    );
-+  }
-   return lines.join('\n') + '\n';
- }
- 
- // CI renders a pull request's report with write access to comments, so a report
- // is untrusted input: accept only the expected numbers, strip everything but
--// file-name characters from the chunk name, and drop all other fields.
-+// file-name characters from the chunk name, and drop all other fields. Its budget
-+// is returned only to be compared with a trusted one.
- function parseReport(report, source) {
-   function parseBundle(bundle, label) {
-     const sizes = [
-@@ -276,14 +291,17 @@ function parseReport(report, source) {
-       throw new Error(`${source}: "${label}" is not a valid bundle measurement.`);
+@@ -103,7 +103,11 @@ var clipboard = new Clipboard('.clipbtn', {
+         var container = trigger.closest('pre') || trigger.closest('.highlight') || trigger.closest('.rest-api-try-item__url-wrap');
+         var content = container ? container.querySelector('.clipboardjs') : null;
+         var text = content ? content.textContent : '';
+-        return text.trim().replace(/^[ \t]*\$[ \t]+/gm, '');
++        // Stop at the last leading newline to preserve the first content line's indentation.
++        var block = text.trimEnd().replace(/^\s*\n/, '');
++        // Keep the existing trim behavior for all single lines, including padded commands.
++        if (!block.includes('\n')) block = block.trimStart();
++        return block.replace(/^[ \t]*\$[ \t]+/gm, '');
      }
-     const [rawBytes, gzipBytes, totalBytes, chunkCount] = sizes;
-+    if (rawBytes > totalBytes || totalBytes > rawBytes * chunkCount) {
-+      throw new Error(`${source}: the "${label}" sizes contradict each other.`);
-+    }
-     const name = bundle.largest.name.replace(/[^\w.~/-]/g, '_').slice(0, 200);
-     return { largest: { name, rawBytes, gzipBytes }, totalBytes, chunkCount };
-   }
+ });
  
-   return {
-     current: parseBundle(report?.current, 'current'),
-     base: report.base === null ? null : parseBundle(report.base, 'base'),
--    budget: validateBudget(report.budget, source),
-+    reportedBudget: validateBudget(report.budget, source),
-   };
+```
+
+**File**: `docs/tests/clipboard.test.js` (modified, +23/-0)
+```diff
+@@ -36,3 +36,26 @@ test('keeps a literal dollar sign on its own line inside a here-document', () =>
+ test('leaves shell variables and dollar signs in command arguments alone', () => {
+     assert.equal(copyCode('$ echo "$HOME" "$ 5"'), 'echo "$HOME" "$ 5"');
+ });
++
++test('keeps the first line aligned with the rest of an indented block', () => {
++    const tree = '    Group 1\n      Thing 1\n      Thing 2';
++    assert.equal(copyCode(tree + '\n'), tree);
++});
++
++test('removes surrounding blank lines without consuming the first tab', () => {
++    assert.equal(copyCode('\r\n  \r\n\tfirst\r\n\tsecond\r\n'), '\tfirst\r\n\tsecond');
++});
++
++test('still trims padding around a single command', () => {
++    assert.equal(copyCode('\n  mesheryctl version  \n'), 'mesheryctl version');
++});
++
++test('trims a lone indented tree entry like any other single line', () => {
++    assert.equal(copyCode('    Group 1\n'), 'Group 1');
++});
++
++test('ignores Unicode whitespace on blank lines before a command or tree', () => {
++    assert.equal(copyCode('\u00a0\n  mesheryctl version  \n'), 'mesheryctl version');
++    const tree = '    Group 1\n      Thing 1';
++    assert.equal(copyCode('\u00a0\n\t\u2003\r\n' + tree), tree);
++});
+```
+
+---
+
+### Incident Patch 2: `5a9e57df` (2026-12-20)
+**Commit Message**: Merge pull request #24600 from 0xmaster7/fix/api-error-ref-details-panic
+
+fix(mesheryctl): prevent panic when generating API error reference links
+
+**File**: `mesheryctl/internal/cli/pkg/api/meshery.go` (modified, +9/-1)
+```diff
+@@ -115,6 +115,14 @@ func makeRequest(urlPath string, httpMethod string, body io.Reader, headers map[
  }
  
-@@ -299,14 +317,15 @@ function main(argv) {
-     },
-   });
- 
-+  const budget = validateBudget(readJson(options.budget, 'budget file'), options.budget);
-   if (options.render !== undefined) {
-     const report = parseReport(readJson(options.render, 'bundle report'), options.render);
--    process.stdout.write(renderMarkdown(report));
-+    process.stdout.write(renderMarkdown({ ...report, budget }));
-     return 0;
-   }
- 
-   const audit = {
--    budget: validateBudget(readJson(options.budget, 'budget file'), options.budget),
-+    budget,
-     current: measureBundle(options['out-dir']),
-     base: options.baseline === undefined ? null : measureBundle(options.baseline),
-   };
+ func generateErrorReferenceDetails(referenceCodeName, code string) string {
+-	codeNumber := strings.Split(code, "-")[1]
++	codeNumber := code
++	if idx := strings.LastIndex(code, "-"); idx != -1 {
++		if suffix := code[idx+1:]; suffix != "" {
++			codeNumber = suffix
++		}
++	}
++	if codeNumber == "" {
++		return fmt.Sprintf("\nFor additional details see https://docs.meshery.io/reference/error-codes#%s", referenceCodeName)
++	}
+ 	return fmt.Sprintf("\nFor additional details see https://docs.meshery.io/reference/error-codes#%s-%s", referenceCodeName, codeNumber)
+ }
 ```
 
-**File**: `ui/scripts/audit-bundle.test.js` (modified, +34/-7)
+**File**: `mesheryctl/internal/cli/pkg/api/meshery_test.go` (modified, +49/-0)
 ```diff
-@@ -133,9 +133,10 @@ test('fails when the total grows too much, whatever the chunks are called', (t)
-   const outDir = writeBuild(fixture, 'pr', { 'a-2222.js': 600, 'b-2222.js': 472 });
-   const report = path.join(fixture, 'report.json');
- 
-+  const budget = writeBudget(fixture);
-   const run = runAudit(
-     ...['--out-dir', outDir, '--baseline', baseline],
--    ...['--budget', writeBudget(fixture), '--report', report],
-+    ...['--budget', budget, '--report', report],
-   );
- 
-   assert.equal(run.status, 1, run.stderr);
-@@ -145,14 +146,15 @@ test('fails when the total grows too much, whatever the chunks are called', (t)
-   );
- 
-   // The report of a failed audit must still be there for CI to publish.
--  const rendered = runAudit('--render', report);
-+  const rendered = runAudit('--render', report, '--budget', budget);
-   assert.equal(rendered.status, 0, rendered.stderr);
-   assert.match(rendered.stdout, /Status: \*\*FAIL\*\*/);
-   assert.match(
-     rendered.stdout,
-     /\| Total JavaScript \(raw\) \| 1\.00 kB \| 1\.07 kB \| \+0\.07 kB \|/,
-   );
-   assert.match(rendered.stdout, /\| Total growth \| 7\.20% \| 5% \| FAIL \|/);
-+  assert.doesNotMatch(rendered.stdout, /different limits/);
- });
- 
- test('allows values exactly at each limit and rejects one byte more', () => {
-@@ -246,16 +248,14 @@ test('treats a report as untrusted input when rendering it', () => {
-   report.current.largest.name = 'a.js`\n\n@everyone [x](https://example.com) <img src=x>|';
-   report.status = 'pass';
- 
--  const markdown = renderMarkdown(parseReport(report, 'report'));
-+  const render = () => renderMarkdown({ ...parseReport(report, 'report'), budget: BUDGET });
-+  const markdown = render();
-   assert.match(markdown, /Status: \*\*FAIL\*\*/);
-   assert.doesNotMatch(markdown, /@everyone|\[x\]|<img/);
- 
-   // A bare host name would be autolinked outside a code span.
-   report.current.largest.name = 'www.example.com/login';
--  assert.match(
--    renderMarkdown(parseReport(report, 'report')),
--    /Chunk `www\.example\.com\/login` is/,
--  );
-+  assert.match(render(), /Chunk `www\.example\.com\/login` is/);
- 
-   for (const totalBytes of ['1500', 0, -5, '| injected |']) {
-     const invalid = { ...report, current: { ...report.current, totalBytes } };
-@@ -264,3 +264,30 @@ test('treats a report as untrusted input when rendering it', () => {
-   assert.throws(() => parseReport({}, 'report'), /not a valid bundle measurement/);
-   assert.throws(() => parseReport(null, 'report'), /not a valid bundle measurement/);
- });
+@@ -76,3 +76,52 @@ func TestMakeRequest_Failures(t *testing.T) {
+ 		})
+ 	}
+ }
 +
-+test('renders the status from the given budget, not the one in the report', (t) => {
-+  const fixture = createFixture(t);
-+  const report = path.join(fixture, 'report.json');
-+  const inflated = { ...BUDGET, maxChunkBytes: 999999 };
-+  fs.writeFileSync(
-+    report,
-+    JSON.stringify({ current: bundle(1500, 1200), base: null, budget: inflated }),
-+  );
++func TestGenerateErrorReferenceDetails(t *testing.T) {
++	tests := []struct {
++		name              string
++		referenceCodeName string
++		code              string
++		expected          string
++	}{
++		{
++			name:              "standard hyphenated error code",
++			referenceCodeName: "ErrFailRequestCode",
++			code:              "mesheryctl-1090",
++			expected:          "\nFor additional details see https://docs.meshery.io/reference/error-codes#ErrFailRequestCode-1090",
++		},
++		{
++			name:              "multi-segment prefix extracts final numeric suffix",
++			referenceCodeName: "ErrFailRequestCode",
++			code:              "meshkit-errors-1090",
++			expected:          "\nFor additional details see https://docs.meshery.io/reference/error-codes#ErrFailRequestCode-1090",
++		},
++		{
++			name:              "hyphenless error code does not panic",
++			referenceCodeName: "ErrFailRequestCode",
++			code:              "1090",
++			expected:          "\nFor additional details see https://docs.meshery.io/reference/error-codes#ErrFailRequestCode-1090",
++		},
++		{
++			name:              "empty error code omits trailing hyphen",
++			referenceCodeName: "ErrFailRequestCode",
++			code:              "",
++			expected:          "\nFor additional details see https://docs.meshery.io/reference/error-codes#ErrFailRequestCode",
++		},
++		{
++			name:              "trailing hyphen falls back to original code",
++			referenceCodeName: "ErrFailRequestCode",
++			code:              "mesheryctl-",
++			expected:          "\nFor additional details see https://docs.meshery.io/reference/error-codes#ErrFailRequestCode-mesheryctl-",
++		},
++	}
 +
-+  const run = runAudit('--render', report, '--budget', writeBudget(fixture));
-+
-+  assert.equal(run.status, 0, run.stderr);
-+  assert.match(run.stdout, /Status: \*\*FAIL\*\*/);
-+  assert.match(run.stdout, /measured with different limits/);
-+  assert.match(run.stdout, /- `maxChunkBytes`: 1000 → 999999/);
-+  assert.doesNotMatch(run.stdout, /`maxTotalBytes`/);
-+});
-+
-+test('rejects a report whose sizes contradict each other', () => {
-+  const parse = (current) => parseReport({ current, base: null, budget: BUDGET }, 'report');
-+
-+  assert.throws(() => parse(bundle(1000, 1001)), /sizes contradict each other/);
-+  // Two chunks of at most 400 bytes cannot add up to 1,000.
-+  assert.throws(() => parse(bundle(1000, 400)), /sizes contradict each other/);
-+  assert.equal(parse(bundle(1000, 500)).current.totalBytes, 1000);
-+});
++	for _, tc := range tests {
++		t.Run(tc.name, func(t *testing.T) {
++			got := generateErrorReferenceDetails(tc.referenceCodeName, tc.code)
++			if got != tc.expected {
++				t.Fatalf("generateErrorReferenceDetails(%q, %q) = %q, want %q", tc.referenceCodeName, tc.code, got, tc.expected)
++			}
++		})
++	}
++}
 ```
 
 ---
 
-### Incident Patch 2: `db4a8e1d` (2026-12-19)
-**Commit Message**: [CI] Harden the UI bundle size comment
+### Incident Patch 3: `b1f55e76` (2026-12-20)
+**Commit Message**: [CI] Fail verify-dco on git errors and require author remediation commits
 
-Render the chunk name from the untrusted report as code so it cannot become a link, and skip commenting when one head commit has several open pull requests.
+Signed-off-by: Barbie Rajput <[REDACTED_EMAIL]>
 
-Signed-off-by: AdityaOP007 <[REDACTED_EMAIL]>
-
-**File**: `.github/workflows/ui-bundle-size-comment.yml` (modified, +7/-1)
+**File**: `Makefile` (modified, +12/-4)
 ```diff
-@@ -50,7 +50,13 @@ jobs:
-             const { data: pulls } = await github.rest.pulls.list({
-               owner, repo, state: 'open', head: `${headOwner}:${run.head_branch}`, per_page: 10,
-             });
--            const pr = pulls.find((p) => p.head.sha === run.head_sha);
-+            const matches = pulls.filter((p) => p.head.sha === run.head_sha);
-+            if (matches.length > 1) {
-+              // The run does not say which of them it measured.
-+              core.notice(`${matches.length} open pull requests have head ${run.head_sha}; not commenting.`);
-+              return;
-+            }
-+            const [pr] = matches;
-             if (!pr) {
-               core.info(`No open pull request has head ${run.head_sha}; the run is stale or the PR closed.`);
-               return;
-```
-
-**File**: `ui/scripts/audit-bundle.js` (modified, +1/-1)
-```diff
-@@ -152,7 +152,7 @@ function evaluate({ current, base, budget }) {
-       current.largest.rawBytes,
-       base?.largest.rawBytes,
-       budget.maxChunkBytes,
--      `Chunk ${current.largest.name}`,
-+      `Chunk \`${current.largest.name}\``,
-     ),
-     sizeCheck(
-       'Total JavaScript',
-```
-
-**File**: `ui/scripts/audit-bundle.test.js` (modified, +8/-1)
-```diff
-@@ -109,7 +109,7 @@ test('fails when one chunk is over its limit and says by how much', (t) => {
-   assert.equal(run.status, 1, run.stderr);
-   assert.match(
-     run.stdout,
--    /Chunk huge\.js is 1,420 bytes, over the 1,000 bytes limit by 420 bytes\./,
-+    /Chunk `huge\.js` is 1,420 bytes, over the 1,000 bytes limit by 420 bytes\./,
-   );
-   assert.equal(lastLine(run.stdout), 'AUDIT bundle largest=1420 total=1430 status=fail');
- });
-@@ -250,6 +250,13 @@ test('treats a report as untrusted input when rendering it', () => {
-   assert.match(markdown, /Status: \*\*FAIL\*\*/);
-   assert.doesNotMatch(markdown, /@everyone|\[x\]|<img/);
- 
-+  // A bare host name would be autolinked outside a code span.
-+  report.current.largest.name = 'www.example.com/login';
-+  assert.match(
-+    renderMarkdown(parseReport(report, 'report')),
-+    /Chunk `www\.example\.com\/login` is/,
-+  );
-+
-   for (const totalBytes of ['1500', 0, -5, '| injected |']) {
-     const invalid = { ...report, current: { ...report.current, totalBytes } };
-     assert.throws(() => parseReport(invalid, 'report'), /not a valid bundle measurement/);
-```
-
----
-
-### Incident Patch 3: `90d02f8a` (2026-12-19)
-**Commit Message**: [CI] Add UI bundle size audit
-
-audit-size.js counts source lines, so nothing in CI noticed when one import
-pushed a UI chunk to 15 MB (#26052). Add audit-bundle.js, which measures the
-JavaScript in ui/out and enforces the limits in ui/bundle-budget.json.
-
-- Build each pull request's merge commit and its first parent, so growth
-  counts only the pull request's own changes, not base branch drift.
-- Post the result from a workflow_run workflow, so it reaches fork pull
-  requests without giving their code a write token.
-- Set the limits to current master (largest chunk 15,132,015 bytes, total
-  24,259,060 bytes) plus about 10%. Master still bundles every MUI icon
-  until the Sistent packages release their import fixes; lower the limits
-  when they are bumped.
-
-Fixes #26063
-
-Signed-off-by: AdityaOP007 <[REDACTED_EMAIL]>
-
-**File**: `.github/workflows/ui-bundle-size-comment.yml` (added, +114/-0)
-```diff
-@@ -0,0 +1,114 @@
-+name: UI Bundle Size Comment
-+
-+# Posts the result of "UI Bundle Size" on its pull request, in one comment that
-+# later runs update.
-+#
-+# Security: this runs on workflow_run, from the default branch, so it can comment
-+# on pull requests from forks, whose own runs get a read-only token. It never
-+# checks out or runs pull request code. The report artifact is untrusted: the
-+# default branch's audit-bundle.js validates it and renders only its numbers, and
-+# the pull request is looked up from the triggering run, not read from the report.
-+
-+on:
-+  workflow_run:
-+    workflows: ["UI Bundle Size"]
-+    types: [completed]
-+
-+permissions:
-+  actions: read
-+  contents: read
-+  pull-requests: write
-+
-+concurrency:
-+  group: ui-bundle-size-comment-${{ github.event.workflow_run.head_repository.full_name }}-${{ github.event.workflow_run.head_branch }}
-+  cancel-in-progress: false
-+
-+jobs:
-+  comment:
-+    if: >-
-+      github.repository == 'meshery/meshery' &&
-+      github.event.workflow_run.event == 'pull_request' &&
-+      (github.event.workflow_run.conclusion == 'failure' ||
-+       github.event.workflow_run.conclusion == 'success')
-+    runs-on: ubuntu-24.04
-+    steps:
-+      # workflow_run does not list fork pull requests, so look the pull request up
-+      # by head owner and branch. Requiring its current head to be the commit that
-+      # was measured keeps a stale run from overwriting a newer result.
-+      - name: Find the pull request and its report
-+        id: find
-+        uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7.0.1
-+        with:
-+          script: |
-+            const run = context.payload.workflow_run;
-+            const { owner, repo } = context.repo;
-+            const headOwner = run.head_repository?.owner?.login;
-+            if (!headOwner || !run.head_branch) {
-+              core.info('Run has no head repository or branch; nothing to do.');
-+              return;
-+            }
-+            const { data: pulls } = await github.rest.pulls.list({
-+              owner, repo, state: 'open', head: `${headOwner}:${run.head_branch}`, per_page: 10,
-+            });
-+            const pr = pulls.find((p) => p.head.sha === run.head_sha);
-+            if (!pr) {
-+              core.info(`No open pull request has head ${run.head_sha}; the run is stale or the PR closed.`);
-+              return;
-+            }
-+            const { data } = await github.rest.actions.listWorkflowRunArtifacts({
-+              owner, repo, run_id: run.id, name: 'ui-bundle-report',
-+            });
-+            if (data.artifacts.length === 0) {
-+              core.notice(`Run ${run.id} stopped before measuring the bundle; not commenting on #${pr.number}.`);
-+              return;
-+            }
-+            core.setOutput('pr-number', pr.number);
-+
-+      - name: Check out the audit script from the default branch
-+        if: steps.find.outputs.pr-number != ''
-+        uses: actions/checkout@v6
-+        with:
-+          sparse-checkout: ui/scripts
-+          persist-credentials: false
-+
-+      - name: Download the report
-+        if: steps.find.outputs.pr-number != ''
-+        uses: actions/download-artifact@v6
-+        with:
-+          name: ui-bundle-report
-+          path: ${{ runner.temp }}/ui-bundle-report
-+          run-id: ${{ github.event.workflow_run.id }}
-+          github-token: ${{ secrets.GITHUB_TOKEN }}
-+
-+      - name: Render the comment
-+        if: steps.find.outputs.pr-number != ''
-+        env:
-+          REPORT: ${{ runner.temp }}/ui-bundle-report/bundle-report.json
-+          COMMENT: ${{ runner.temp }}/comment.md
-+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
-+          RUN_URL: ${{ github.event.workflow_run.html_url }}
-+        run: |
-+          {
-+            echo '<!-- meshery-ui-bundle-audit -->'
-+            node ui/scripts/audit-bundle.js --render "$REPORT"
-+            echo
-+            echo "Measured at ${HEAD_SHA} ([workflow run](${RUN_URL})). [What to do when this fails](https://docs.meshery.io/project/contributing/ui/ui/#ui-bundle-size-audit)."
-+          } > "$COMMENT"
-+
-+      - name: Find existing bundle audit comment
-+        if: steps.find.outputs.pr-number != ''
-+        id: find-comment
-+        uses: peter-evans/find-comment@3eae4d37986fb5a8592848f6a574fdf654e61f9e # v3.1.0
-+        with:
-+          issue-number: ${{ steps.find.outputs.pr-number }}
-+          comment-author: 'github-actions[bot]'
-+          body-includes: '<!-- meshery-ui-bundle-audit -->'
-+
-+      - name: Post or update PR comment
-+        if: steps.find.outputs.pr-number != ''
-+        uses: peter-evans/create-or-update-comment@71345be0265236311c031f5c7866368bd1eff043 # v4.0.0
-+        with:
-+          comment-id: ${{ steps.find-comment.outputs.comment-id }}
-+          issue-number: ${{ steps.find.outputs.pr-number }}
-+          edit-mode: replace
-+          body-path: ${{ runner.temp }}/comment.md
-```
-
-**File**: `.github/workflows/ui-bundle-size.yml` (added, +94/-0)
-```diff
-@@ -0,0 +1,94 @@
-+name: UI Bundle Size
-+
-+# Builds the UI with and without the pull request's changes and fails when the
-+# JavaScript it ships exceeds ui/bundle-budget.json. See "UI Bundle Size Audit"
-+# in docs/content/en/project/contributing/ui/ui/index.md.
-+#
-+# This job runs pull request code, so its token is read-only.
-+# ui-bundle-size-comment.yml posts the result on the pull request.
-+
-+on:
-+  pull_request:
-+    paths:
-+      - 'ui/**'
-+      - '.github/workflows/ui-bundle-size.yml'
-+
-+permissions:
-+  contents: read
-+
-+concurrency:
-+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
-+  cancel-in-progress: true
-+
-+jobs:
-+  bundle-size:
-+    name: runner / ui-bundle-size
-+    runs-on: ubuntu-24.04
-+    timeout-minutes: 30
-+    steps:
-+      # The pull request's merge commit: what master would contain after merging.
-+      - name: Check out the pull request
-+        uses: actions/checkout@v6
-+        with:
-+          path: pr
-+          fetch-depth: 2
-+          persist-credentials: false
-+
-+      # The merge commit's first parent is the exact base commit it contains, so
-+      # the two builds differ only by this pull request. The base branch tip, or
-+      # the event's base.sha, could also differ by unrelated commits.
-+      - name: Resolve the base commit
-+        id: base
-+        env:
-+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-+        run: |
-+          if [ "$(git -C pr rev-parse HEAD^2)" != "$HEAD_SHA" ]; then
-+            echo "::error::The checked out merge commit does not contain the pull request head ${HEAD_SHA}. Re-run after pushing again."
-+            exit 1
-+          fi
-+          echo "sha=$(git -C pr rev-parse HEAD^1)" >> "$GITHUB_OUTPUT"
-+
-+      - name: Check out the base commit
-+        uses: actions/checkout@v6
-+        with:
-+          ref: ${{ steps.base.outputs.sha }}
-+          path: base
-+          persist-credentials: false
-+
-+      - name: Setup Node.js v22
-+        uses: actions/setup-node@v6
-+        with:
-+          node-version: '22'
-+          cache: 'npm'
-+          cache-dependency-path: |
-+            base/ui/package-lock.json
-+            pr/ui/package-lock.json
-+
-+      # The relationship engine (`make policy-engine`) is left out: it is a static
-+      # asset, not part of the JavaScript chunks.
-+      - name: Build the base UI
-+        working-directory: base/ui
-+        run: npm ci && npm run build
-+
-+      - name: Build the pull request UI
-+        working-directory: pr/ui
-+        run: npm ci && npm run build
-+
-+      - name: Audit the bundle size
-+        run: >-
-+          node pr/ui/scripts/audit-bundle.js
-+          --baseline base/ui/out
-+          --report bundle-report.json
-+
-+      # The audit writes its report before it fails, so publish it either way.
-+      - name: Write the job summary
-+        if: ${{ !cancelled() && hashFiles('bundle-report.json') != '' }}
-+        run: node pr/ui/scripts/audit-bundle.js --render bundle-report.json >> "$GITHUB_STEP_SUMMARY"
-+
-+      - name: Upload the report
-+        if: ${{ !cancelled() && hashFiles('bundle-report.json') != '' }}
-+        uses: actions/upload-artifact@v6
-+        with:
-+          name: ui-bundle-report
-+          path: bundle-report.json
-+          retention-days: 7
-```
-
-**File**: `docs/content/en/project/contributing/ui/ui/index.md` (modified, +34/-1)
-```diff
-@@ -105,7 +105,7 @@ When contributing to Meshery UI, it is advisable to:
- | ------- | ------------ | ---------------------- |
- | `npm run lint:ui-kit` | `eslint --cache --quiet --ext .js,.jsx,.ts,.tsx .` | Runs in `.github/workflows/ui-audits.yml`; `--quiet` suppresses ESLint warnings (including `max-lines` at 600 lines, `no-restricted-imports`, and `no-restricted-syntax`) and fails only on ESLint errors |
- | `npm run lint` | `eslint --cache --ext .js,.jsx,.ts,.tsx .` | Runs in `.github/workflows/eslint-gh.yml`; prints warnings and fails on ESLint errors |
--| `npm run test:scripts` | `node --test scripts/audit-size.test.js scripts/audit-mui.test.js scripts/audit-hex.test.js` | Runs unit tests for the audit scripts; executed via `npm test` in `.github/workflows/eslint-gh.yml` (`ui-unit-tests` job), where failures fail the build |
-+| `npm run test:scripts` | `node --test scripts/audit-size.test.js scripts/audit-mui.test.js scripts/audit-hex.test.js scripts/audit-bundle.test.js` | Runs unit tests for the audit scripts; executed via `npm test` in `.github/workflows/eslint-gh.yml` (`ui-unit-tests` job), where failures fail the build |
- 
- Run the audits and UI-kit lint check from `ui/`:
- 
-@@ -115,6 +115,39 @@ npm run lint:ui-kit` >}}
- 
- For guidance on migrating `@mui/*` imports and color literals to `@sistent/sistent`, see [Contributing to Meshery UI - Sistent]({{< ref "project/contributing/ui/sistent" >}}#design-system-and-theme-guardrails).
- 
-+#### UI Bundle Size Audit
-+
-+`audit:size` counts lines of source, so it cannot see a heavy import that inflates the built output. `npm run audit:bundle` (`ui/scripts/audit-bundle.js`) measures the JavaScript that `next build` writes to `ui/out/_next/static/chunks` and fails when it exceeds a limit in `ui/bundle-budget.json`:
-+
-+| Limit | What it caps |
-+| ----- | ------------ |
-+| `maxChunkBytes` | Raw size of the largest single chunk |
-+| `maxTotalBytes` | Raw size of all chunks together |
-+| `maxTotalGrowthPercent` | Growth of that total over a baseline build: `(new total - base total) / base total * 100` |
-+
-+Limits apply to raw sizes. Gzip sizes are reported because they approximate what a browser downloads, but they are not enforced.
-+
-+`.github/workflows/ui-bundle-size.yml` runs the audit on every pull request that changes `ui/`. It builds the pull request's merge commit and that commit's first parent, which is the `master` commit it was merged onto, so other changes landing on `master` never count as your growth. The result is in the workflow's job summary and in one pull request comment that is updated on each push.
-+
-+Run it locally from `ui/`:
-+
-+{{< code code=`cd ui
-+npm ci
-+npm run build
-+npm run audit:bundle` >}}
-+
-+Growth is checked only when you pass a baseline, the `out` directory of a UI build from another checkout:
-+
-+{{< code code=`npm run audit:bundle -- --baseline ../../meshery-master/ui/out` >}}
-+
-+When the audit fails, the message says which limit was exceeded and by how much:
-+
-+- **Largest chunk over the limit:** a single chunk grew too large, usually because an import pulled in a whole package. Import only what you use (for example `@mui/icons-material/Add`, not `@mui/icons-material`), or load the feature with `next/dynamic`.
-+- **Total JavaScript over the limit:** look for new or duplicated dependencies in `ui/package-lock.json`.
-+- **Total growth over the limit:** this pull request alone adds too much JavaScript, even if the total still fits. Check the dependencies and imports it adds.
-+
-+Raise a limit only when the added size is needed and cannot reasonably be avoided. Change it in `ui/bundle-budget.json`, in the same pull request, with the reason and the measured before and after sizes in the description so that reviewers can approve it explicitly. Base the new value on a real production build plus a margin of about 10%. When a change shrinks the bundle, lower the limits the same way.
-+
- ### Install UI dependencies
- 
- To install/update the UI dependencies:
-```
-
-**File**: `ui/bundle-budget.json` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+{
-+  "maxChunkBytes": 16650000,
-+  "maxTotalBytes": 26700000,
-+  "maxTotalGrowthPercent": 5
-+}
-```
-
-**File**: `ui/package.json` (modified, +2/-1)
-```diff
-@@ -31,8 +31,9 @@
-     "audit:mui": "node scripts/audit-mui.js",
-     "audit:hex": "node scripts/audit-hex.js",
-     "audit:size": "node scripts/audit-size.js",
-+    "audit:bundle": "node scripts/audit-bundle.js",
-     "audit:all": "node scripts/audit-mui.js && node scripts/audit-hex.js && node scripts/audit-size.js",
--    "test:scripts": "node --test scripts/audit-size.test.js scripts/audit-mui.test.js scripts/audit-hex.test.js"
-+    "test:scripts": "node --test scripts/audit-size.test.js scripts/audit-mui.test.js scripts/audit-hex.test.js scripts/audit-bundle.test.js"
-   },
-   "keywords": [],
-   "author": "Meshery Authors",
-```
-
-**File**: `ui/scripts/audit-bundle.js` (added, +331/-0)
-```diff
-@@ -0,0 +1,331 @@
-+#!/usr/bin/env node
-+/**
-+ * meshery-ui bundle-size audit
-+ *
-+ * Measures the JavaScript that `next build` emits to out/_next/static/chunks
-+ * and enforces the limits in ui/bundle-budget.json:
-+ *
-+ *   - maxChunkBytes:          raw size of the largest single chunk
-+ *   - maxTotalBytes:          raw size of all chunks together
-+ *   - maxTotalGrowthPercent:  growth of that total over a baseline build
-+ *
-+ * audit-size.js counts lines of source, so it cannot see a heavy import. This
-+ * audit measures what the browser downloads. Chunk file names carry content
-+ * hashes, so builds are compared by largest chunk and total, never by name.
-+ *
-+ * Usage (run a UI build first):
-+ *   node scripts/audit-bundle.js                       # check ui/out
-+ *   node scripts/audit-bundle.js --baseline <dir>      # also check growth over another build's out/
-+ *   node scripts/audit-bundle.js --out-dir <dir>       # check a different build output
-+ *   node scripts/audit-bundle.js --budget <file>       # use a different budget file
-+ *   node scripts/audit-bundle.js --report <file>       # also write the measurements as JSON
-+ *   node scripts/audit-bundle.js --render <file>       # print a --report file as Markdown and exit
-+ *
-+ * Exit code: 0 within budget, 1 over budget, 2 when the audit could not run.
-+ *
-+ * Final line of stdout, whenever the bundle was measured, is:
-+ *   AUDIT bundle largest=<bytes> total=<bytes> status=pass|fail
-+ */
-+
-+'use strict';
-+
-+const fs = require('fs');
-+const path = require('path');
-+const { parseArgs } = require('util');
-+const zlib = require('zlib');
-+
-+const UI_ROOT = path.resolve(__dirname, '..');
-+const DEFAULT_OUT_DIR = path.join(UI_ROOT, 'out');
-+const DEFAULT_BUDGET_FILE = path.join(UI_ROOT, 'bundle-budget.json');
-+const CHUNKS_SUBDIR = path.join('_next', 'static', 'chunks');
-+const TOP_CHUNKS = 10;
-+
-+function isPositiveInteger(value) {
-+  return Number.isSafeInteger(value) && value > 0;
-+}
-+
-+function readJson(file, label) {
-+  let text;
-+  try {
-+    text = fs.readFileSync(file, 'utf8');
-+  } catch (error) {
-+    throw new Error(`Cannot read the ${label} ${file}: ${error.message}`);
-+  }
-+  try {
-+    return JSON.parse(text);
-+  } catch (error) {
-+    throw new Error(`The ${label} ${file} is not valid JSON: ${error.message}`);
-+  }
-+}
-+
-+function validateBudget(budget, source) {
-+  if (budget === null || typeof budget !== 'object' || Array.isArray(budget)) {
-+    throw new Error(`${source}: the budget must be a JSON object.`);
-+  }
-+  for (const field of ['maxChunkBytes', 'maxTotalBytes']) {
-+    if (!isPositiveInteger(budget[field])) {
-+      throw new Error(`${source}: "${field}" must be a positive whole number of bytes.`);
-+    }
-+  }
-+  const growth = budget.maxTotalGrowthPercent;
-+  if (!Number.isFinite(growth) || growth < 0 || growth > 100) {
-+    throw new Error(`${source}: "maxTotalGrowthPercent" must be a number from 0 to 100.`);
-+  }
-+  return {
-+    maxChunkBytes: budget.maxChunkBytes,
-+    maxTotalBytes: budget.maxTotalBytes,
-+    maxTotalGrowthPercent: growth,
-+  };
-+}
-+
-+function listJsFiles(dir) {
-+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
-+    const full = path.join(dir, entry.name);
-+    if (entry.isDirectory()) return listJsFiles(full);
-+    return entry.isFile() && path.extname(entry.name) === '.js' ? [full] : [];
-+  });
-+}
-+
-+// Measure every .js chunk under <outDir>/_next/static/chunks, largest first.
-+function measureBundle(outDir) {
-+  const chunksDir = path.join(path.resolve(outDir), CHUNKS_SUBDIR);
-+  const buildHint = 'Build the UI first: run "npm run build" in ui/.';
-+
-+  if (!fs.existsSync(chunksDir)) {
-+    throw new Error(`UI build output not found: ${chunksDir} does not exist. ${buildHint}`);
-+  }
-+
-+  const chunks = listJsFiles(chunksDir)
-+    .map((file) => {
-+      const contents = fs.readFileSync(file);
-+      return {
-+        name: path.relative(chunksDir, file).replace(/\\/g, '/'),
-+        rawBytes: contents.length,
-+        gzipBytes: zlib.gzipSync(contents).length,
-+      };
-+    })
-+    .sort((a, b) => b.rawBytes - a.rawBytes || a.name.localeCompare(b.name));
-+
-+  const totalBytes = chunks.reduce((sum, chunk) => sum + chunk.rawBytes, 0);
-+  if (totalBytes === 0) {
-+    throw new Error(`No JavaScript to measure in ${chunksDir}. ${buildHint}`);
-+  }
-+  return { largest: chunks[0], totalBytes, chunkCount: chunks.length, chunks };
-+}
-+
-+function formatBytes(bytes) {
-+  return `${bytes.toLocaleString('en-US')} bytes`;
-+}
-+
-+// Decimal units: 1 MB = 1,000,000 bytes.
-+function formatSize(bytes) {
-+  return Math.abs(bytes) >= 1e6
-+    ? `${(bytes / 1e6).toFixed(2)} MB`
-+    : `${(bytes / 1e3).toFixed(2)} kB`;
-+}
-+
-+function formatPercent(percent) {
-+  return `${percent.toFixed(2)}%`;
-+}
-+
-+// Check a bundle against the budget. `base` is null when there is no baseline
-+// build, in which case growth is reported as not checked.
-+function evaluate({ current, base, budget }) {
-+  function si
-```
-
-**File**: `ui/scripts/audit-bundle.test.js` (added, +259/-0)
-```diff
-@@ -0,0 +1,259 @@
-+'use strict';
-+
-+const assert = require('node:assert/strict');
-+const { spawnSync } = require('node:child_process');
-+const crypto = require('node:crypto');
-+const fs = require('node:fs');
-+const os = require('node:os');
-+const path = require('node:path');
-+const { test } = require('node:test');
-+const zlib = require('node:zlib');
-+
-+const productionScript = path.join(__dirname, 'audit-bundle.js');
-+const { evaluate, measureBundle, parseReport, renderMarkdown, validateBudget } = require(
-+  productionScript,
-+);
-+
-+const BUDGET = { maxChunkBytes: 1000, maxTotalBytes: 2000, maxTotalGrowthPercent: 5 };
-+
-+function createFixture(t) {
-+  const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'audit-bundle-'));
-+  t.after(() => fs.rmSync(fixture, { recursive: true, force: true }));
-+  return fixture;
-+}
-+
-+// Write a fake build output whose chunks are { name: contents | byte size }.
-+function writeBuild(fixture, name, chunks) {
-+  const outDir = path.join(fixture, name);
-+  const chunksDir = path.join(outDir, '_next', 'static', 'chunks');
-+  fs.mkdirSync(chunksDir, { recursive: true });
-+  for (const [file, value] of Object.entries(chunks)) {
-+    const target = path.join(chunksDir, file);
-+    fs.mkdirSync(path.dirname(target), { recursive: true });
-+    fs.writeFileSync(target, typeof value === 'number' ? 'a'.repeat(value) : value);
-+  }
-+  return outDir;
-+}
-+
-+function writeBudget(fixture, budget = BUDGET) {
-+  const file = path.join(fixture, 'budget.json');
-+  fs.writeFileSync(file, typeof budget === 'string' ? budget : JSON.stringify(budget));
-+  return file;
-+}
-+
-+function runAudit(...args) {
-+  return spawnSync(process.execPath, [productionScript, ...args], { encoding: 'utf8' });
-+}
-+
-+function lastLine(stdout) {
-+  return stdout.trimEnd().split('\n').at(-1);
-+}
-+
-+function bundle(totalBytes, largestBytes = 1) {
-+  return {
-+    largest: { name: 'app.js', rawBytes: largestBytes, gzipBytes: 1 },
-+    totalBytes,
-+    chunkCount: 2,
-+  };
-+}
-+
-+test('passes a bundle under every limit and reports its measurements', (t) => {
-+  const fixture = createFixture(t);
-+  const app = crypto.randomBytes(300).toString('hex');
-+  const outDir = writeBuild(fixture, 'out', {
-+    'app.js': app,
-+    'nested/page.js': 200,
-+    'empty.js': 0,
-+    'styles.css': 5000,
-+    'app.js.map': 5000,
-+  });
-+
-+  const measured = measureBundle(outDir);
-+  assert.equal(measured.chunkCount, 3);
-+  assert.equal(measured.totalBytes, 800);
-+  assert.deepEqual(measured.largest, {
-+    name: 'app.js',
-+    rawBytes: 600,
-+    gzipBytes: zlib.gzipSync(app).length,
-+  });
-+  assert.deepEqual(
-+    measured.chunks.map((chunk) => chunk.name),
-+    ['app.js', 'nested/page.js', 'empty.js'],
-+  );
-+
-+  const run = runAudit('--out-dir', outDir, '--budget', writeBudget(fixture));
-+  assert.equal(run.status, 0, run.stderr);
-+  assert.match(run.stdout, /Chunk count: {3}3/);
-+  assert.match(run.stdout, /NOT CHECKED {2}Total growth: no baseline/);
-+  assert.equal(lastLine(run.stdout), 'AUDIT bundle largest=600 total=800 status=pass');
-+});
-+
-+test('reports the gzip size of the largest raw chunk, not the largest gzip size', (t) => {
-+  const outDir = writeBuild(createFixture(t), 'out', {
-+    'compressible.js': 900,
-+    'dense.js': crypto.randomBytes(400).toString('hex'),
-+  });
-+
-+  const { largest, chunks } = measureBundle(outDir);
-+
-+  assert.equal(largest.name, 'compressible.js');
-+  assert.ok(largest.gzipBytes < chunks[1].gzipBytes);
-+});
-+
-+test('fails when one chunk is over its limit and says by how much', (t) => {
-+  const fixture = createFixture(t);
-+  const outDir = writeBuild(fixture, 'out', { 'huge.js': 1420, 'small.js': 10 });
-+
-+  const run = runAudit('--out-dir', outDir, '--budget', writeBudget(fixture));
-+
-+  assert.equal(run.status, 1, run.stderr);
-+  assert.match(
-+    run.stdout,
-+    /Chunk huge\.js is 1,420 bytes, over the 1,000 bytes limit by 420 bytes\./,
-+  );
-+  assert.equal(lastLine(run.stdout), 'AUDIT bundle largest=1420 total=1430 status=fail');
-+});
-+
-+test('fails when the total is over its limit', (t) => {
-+  const fixture = createFixture(t);
-+  const outDir = writeBuild(fixture, 'out', { 'a.js': 900, 'b.js': 900, 'c.js': 300 });
-+
-+  const run = runAudit('--out-dir', outDir, '--budget', writeBudget(fixture));
-+
-+  assert.equal(run.status, 1, run.stderr);
-+  assert.match(
-+    run.stdout,
-+    /Total JavaScript is 2,100 bytes, over the 2,000 bytes limit by 100 bytes\./,
-+  );
-+});
-+
-+test('fails when the total grows too much, whatever the chunks are called', (t) => {
-+  const fixture = createFixture(t);
-+  const baseline = writeBuild(fixture, 'base', { 'a-1111.js': 600, 'b-1111.js': 400 });
-+  const outDir = writeBuild(fixture, 'pr', { 'a-2222.js': 600, 'b-2222.js': 472 });
-+  const report = path.join(fixture, 'report.json');
-+
-+  const run = runAudit(
-+    ...['--out-dir', outDir, '--baseline', baseline],
-+    ...['--budget', writeBudget(fixture), '--report', report],
-+  );
-+
-+  assert.equal(run.status, 
+@@ -317,13 +317,21 @@ verify-dco:
+ 	@echo "verify: DCO (commits ahead of $(VERIFY_BASE))"
+ 	@set -e; \
+ 	git rev-parse --verify --quiet '$(VERIFY_BASE)^{commit}' >/dev/null || { echo "unknown VERIFY_BASE: $(VERIFY_BASE)"; exit 1; }; \
++	commits=$$(git rev-list --no-merges $(VERIFY_BASE)..HEAD); \
+ 	bad=""; \
+-	for c in $$(git rev-list --no-merges $(VERIFY_BASE)..HEAD); do \
++	for c in $$commits; do \
+ 		signers=$$(git log -1 --format='%(trailers:key=Signed-off-by,valueonly)' $$c); \
+-		a=$$(git log -1 --format='%an <%ae>' $$c); m=$$(git log -1 --format='%cn <%ce>' $$c); \
++		a=$$(git log -1 --format='%an <%ae>' $$c); \
++		m=$$(git log -1 --format='%cn <%ce>' $$c); \
+ 		if printf '%s\n' "$$signers" | grep -qxF -e "$$a" -e "$$m"; then continue; fi; \
+-		fixed=$$(git log -F --grep="$$c" --format=%H $(VERIFY_BASE)..HEAD | grep -vc "^$$c$$" || true); \
+-		if [ "$$fixed" -gt 0 ]; then continue; fi; \
++		cands=$$(git log -F --grep="hereby add my Signed-off-by to this commit: $$c" --format=%H $(VERIFY_BASE)..HEAD); \
++		ok=0; \
++		for r in $$cands; do \
++			rsig=$$(git log -1 --format='%(trailers:key=Signed-off-by,valueonly)' $$r); \
++			rbody=$$(git log -1 --format=%B $$r); \
++			if printf '%s\n' "$$rbody" | grep -qxF "I, $$a, hereby add my Signed-off-by to this commit: $$c" && printf '%s\n' "$$rsig" | grep -qxF "$$a"; then ok=1; break; fi; \
++		done; \
++		if [ "$$ok" -eq 1 ]; then continue; fi; \
+ 		bad="$$bad$$(git log -1 --format='%h %s' $$c)\n"; \
+ 	done; \
+ 	if [ -n "$$bad" ]; then echo "commits without a valid Signed-off-by:"; printf '%b' "$$bad"; exit 1; fi
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #26087** (2026-12-19): Add initial meeting notes for Rajeshwar (RJ) (@r9au)
-- **PR #26081** (2026-12-19): [CI] Add UI bundle size audit (@AdityaOP007)
-- **PR #26080** (2026-12-19): [Server] Quote the file name in design download headers (@Darshanpawar7)
-- **PR #26079** (2026-12-19): fix(ui): match discovered Prometheus metrics by exact name (@Jenil1905)
-- **PR #26072** (2026-12-19): ci: run the K8s manifest fuzz target in the nightly fuzz workflow (@BarbieRajput)
-- **PR #26070** (2026-12-19): [UI] Narrow remote-component MUI icons entry to the icons Kanvas uses (@AdityaOP007)
+- **PR #26229** (2026-12-20): [mesheryctl] Keep relationship sheet rows with an empty last column (@tanishgodbole)
+- **PR #26228** (2026-12-20): test(mesheryctl): require name and description for every cmds.yml entry (@hiyach28)
+- **PR #26216** (2026-12-20): [Docs] Render mesheryctl exp in the CLI reference table (@ADITYADEV4145)
+- **PR #26202** (2026-12-20): fix(server): index performance profile result queries (@coder-tejas)
+- **PR #26200** (2026-12-20): [Docs] Remove angle brackets from URLs in model schema JSON example (@muskan-creates352)
+- **PR #26197** (2026-12-20): [Docs] Add visual example for non-semantic relationships (@muskan-creates352)
 
 ---
 
@@ -1832,64 +1036,35 @@ Signed-off-by: AdityaOP007 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [CI] Address UI bundle size review comments
+## X. Empirical Invariant Guard in main.js
 
 **RULE**:
-When implementing operations in `.github/workflows/ui-bundle-size-comment.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/static/js/main.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `974bfc3f`: [CI] Address UI bundle size review comments. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a460cb88`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ui-bundle-size-comment.yml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/static/js/main.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-# default branch's audit-bundle.js validates it, renders only its numbers and
-# checks them against the default branch's budget. The pull request is looked up
-# from the triggering run, not read from the report.
-       github.event.workflow_run.conclusion == 'timed_out' ||
-            core.setOutput('measured', data.artifacts.length > 0);
-      - name: Check out the audit script and budget from the default branch
-        if: steps.find.outputs.measured == 'true'
-          sparse-checkout: |
-            /ui/scripts/
-            /ui/bundle-budget.json
-          sparse-checkout-cone-mode: false
-        if: steps.find.outputs.measured == 'true'
-          MEASURED: ${{ steps.find.outputs.measured }}
-          CONCLUSION: ${{ github.event.workflow_run.conclusion }}
-        # A run that stopped before measuring (for example, a failed build) still
-        # replaces the comment, so it never shows an earlier commit's result.
-            if [ "$MEASURED" = 'true' ]; then
-              node ui/scripts/audit-bundle.js --render "$REPORT" --budget ui/bundle-budget.json
-            else
-              echo '### UI Bundle Size Audit'
-              echo
-              echo 'Status: **NOT MEASURED**'
-
+        // Stop at the last leading newline to preserve the first content line's indentation.
+        var block = text.trimEnd().replace(/^\s*\n/, '');
+        // Keep the existing trim behavior for all single lines, including padded commands.
+        if (!block.includes('\n')) block = block.trimStart();
+        return block.replace(/^[ \t]*\$[ \t]+/gm, '');
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-# default branch's audit-bundle.js validates it and renders only its numbers, and
-# the pull request is looked up from the triggering run, not read from the report.
-            if (data.artifacts.length === 0) {
-              core.notice(`Run ${run.id} stopped before measuring the bundle; not commenting on #${pr.number}.`);
-              return;
-            }
-      - name: Check out the audit script from the default branch
-        if: steps.find.outputs.pr-number != ''
-          sparse-checkout: ui/scripts
-        if: steps.find.outputs.pr-number != ''
-            node ui/scripts/audit-bundle.js --render "$REPORT"
-            echo "Measured at ${HEAD_SHA} ([workflow run](${RUN_URL})). [What to do when this fails](https://docs.meshery.io/project/contributing/ui/ui/#ui-bundle-size-audit)."
+        return text.trim().replace(/^[ \t]*\$[ \t]+/gm, '');
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `974bfc3f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a460cb88` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
