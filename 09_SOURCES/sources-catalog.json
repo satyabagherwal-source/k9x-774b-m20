@@ -1455,8 +1455,8 @@
     "sourceUrl": "https://huggingface.co/fishaudio/drama-3",
     "sourceVersion": "hf-fishaudio-drama-3",
     "license": "Open-Source",
-    "contentHash": "45b3171fa7d2b2b5ec4aff9a9ab69daa8790f550203415c133dc5e56fca57d90",
-    "lastHarvestedAt": "2026-12-14T12:41:43.831Z",
+    "contentHash": "93ff0b750cc1121462f3500c7fa3f122df8950166ef48f8afdfd88b6f55977de",
+    "lastHarvestedAt": "2026-12-20T04:30:49.940Z",
     "learningId": "learn-huggingface-fishaudio-drama-3"
   },
   "hf-dealignai-deepseek-v4.1-flash-uncensored-fp8": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-20T04:17:49.540Z",
+  "last_updated": "2026-12-20T04:30:49.961Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2257,14 +2257,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-fishaudio-drama-3",
-      "content_hash": "45b3171fa7d2b2b5ec4aff9a9ab69daa8790f550203415c133dc5e56fca57d90",
-      "verified_at": "2026-12-14T12:41:43.840Z",
+      "content_hash": "93ff0b750cc1121462f3500c7fa3f122df8950166ef48f8afdfd88b6f55977de",
+      "verified_at": "2026-12-20T04:30:49.961Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T12:41:43.840Z"
+      "last_updated": "2026-12-20T04:30:49.961Z"
     },
     "dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8": {
       "repository": "dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8",

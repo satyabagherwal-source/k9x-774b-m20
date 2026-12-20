@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-20T04:18:03.783Z",
+  "last_updated": "2026-12-20T04:31:05.939Z",
   "total_records": 4502,
   "domains": {
     "A": {
@@ -13893,8 +13893,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "333a9c095ab10235917422dfe8461ebb39f4d2f10d452e357f210b28adf60e86",
-      "created_at": "2026-12-20T03:56:30.048Z"
+      "content_hash": "8854e811f99fce380d5cbecbcfc9e580fe3bc2cff8f47621943e0e16573490b4",
+      "created_at": "2026-12-20T04:31:03.493Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -21413,8 +21413,8 @@
       "title": "Research & Knowledge Intelligence: fishaudio/drama-3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fishaudio-drama-3-research-knowledge-intelligence-fishaudio-drama-3-core-inva.md",
       "repository": "fishaudio/drama-3",
-      "content_hash": "d46a563cdec4170a2729d2c4faba96c8ad67672ba4b122af93c29e02b7acab1a",
-      "created_at": "2026-12-14T12:41:44.174Z"
+      "content_hash": "babf1b631ba6a40bef82106b038d1ab5c82f6eabb9b8a0e761618cc1e038521a",
+      "created_at": "2026-12-20T04:30:50.424Z"
     },
     "domain_intelligence-content-information-intelligence-kcl-lang-kcl-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-kcl-lang-kcl-core-invariants",
@@ -21473,8 +21473,8 @@
       "title": "Research & Knowledge Intelligence: hf-fishaudio-drama-3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fishaudio-drama-3-learnings-research-knowledge-intelligence-hf-fishaudio-dram.md",
       "repository": "hf-fishaudio-drama-3-learnings",
-      "content_hash": "fac810429f1170e2bdeffd686b287d3bef5ebd9838e0f88abdd2e72139fe484d",
-      "created_at": "2026-12-14T12:42:04.710Z"
+      "content_hash": "2b7b098731bcbfc312a7f09ce81a8536d9ca87b760d4d64673f8c1653c932e5c",
+      "created_at": "2026-12-20T04:31:01.713Z"
     },
     "domain_intelligence-content-information-intelligence-kcl-lang-kcl-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-kcl-lang-kcl-learnings-core-invariants",
@@ -80909,8 +80909,8 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-op-studio-learnings-technical-construction-intelligence-zseven-w-op-stu.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "906908c9cf1146589ab160c36226966c5f2ed6068efa2c98f3789160278f9cf5",
-      "created_at": "2026-12-20T02:05:31.683Z"
+      "content_hash": "0fbe9b54244bd7a847df871741a9f599ad1bbe1f29042560bd8a96b818284dae",
+      "created_at": "2026-12-20T04:31:05.939Z"
     }
   }
 }

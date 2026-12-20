@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-20T04:18:04.252Z",
+  "last_updated": "2026-12-20T04:31:06.340Z",
   "total_verified_learnings": 9370,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -222785,9 +222785,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "333a9c095ab10235917422dfe8461ebb39f4d2f10d452e357f210b28adf60e86",
+      "content_hash": "8854e811f99fce380d5cbecbcfc9e580fe3bc2cff8f47621943e0e16573490b4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T03:56:30.048Z"
+      "persisted_at": "2026-12-20T04:31:03.493Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -222797,9 +222797,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "8719f0070f2f1b0aaba3c56d1b461d95a8c9581fcfa86dbbc91fa31a4487b013",
+      "content_hash": "76fb5a8f048898c8d440270f1ed9429ec37458d63d4d6249317ff598a8071ffd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T03:56:30.343Z"
+      "persisted_at": "2026-12-20T04:31:03.841Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -256243,7 +256243,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/fishaudio/drama-3",
       "source_version": "hf-fishaudio-drama-3",
-      "content_hash": "45b3171fa7d2b2b5ec4aff9a9ab69daa8790f550203415c133dc5e56fca57d90",
+      "content_hash": "93ff0b750cc1121462f3500c7fa3f122df8950166ef48f8afdfd88b6f55977de",
       "dossier_path": "07_PROJECT_LEARNING/hf-fishaudio-drama-3-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-fishaudio-drama-3-learnings.md",
       "promoted_rules": [],
@@ -256252,7 +256252,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T12:41:43.464Z",
+      "verified_at": "2026-12-20T04:30:49.399Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -256269,9 +256269,9 @@
       "title": "Research & Knowledge Intelligence: fishaudio/drama-3 Core Invariants",
       "repository": "fishaudio/drama-3",
       "source_version": "hf-fishaudio-drama-3",
-      "content_hash": "d46a563cdec4170a2729d2c4faba96c8ad67672ba4b122af93c29e02b7acab1a",
+      "content_hash": "babf1b631ba6a40bef82106b038d1ab5c82f6eabb9b8a0e761618cc1e038521a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T12:41:44.174Z"
+      "persisted_at": "2026-12-20T04:30:50.424Z"
     },
     "learn-github-kcl-lang-kcl": {
       "learning_id": "learn-github-kcl-lang-kcl",
@@ -256389,9 +256389,9 @@
       "title": "Research & Knowledge Intelligence: hf-fishaudio-drama-3-learnings Core Invariants",
       "repository": "hf-fishaudio-drama-3-learnings",
       "source_version": "HEAD",
-      "content_hash": "fac810429f1170e2bdeffd686b287d3bef5ebd9838e0f88abdd2e72139fe484d",
+      "content_hash": "2b7b098731bcbfc312a7f09ce81a8536d9ca87b760d4d64673f8c1653c932e5c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T12:42:04.710Z"
+      "persisted_at": "2026-12-20T04:31:01.713Z"
     },
     "candidate_directive-evaluator-skip-the-assignment-copy-of-lambda-locals-when-it-is-unobservable": {
       "item_id": "candidate_directive-evaluator-skip-the-assignment-copy-of-lambda-locals-when-it-is-unobservable",
@@ -481900,13 +481900,13 @@
       "item_id": "candidate_directive-docs-fix-typos-in-readme",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-DM6Q-docs-fix-typos-in-readme.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-M1X2-docs-fix-typos-in-readme.md",
       "title": "docs: fix typos in README",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "6bcda76947349f4f680c32f410687077bcf1075e0611497cb2775cc4722e13f0",
+      "content_hash": "3eaae7df9bdd584c077572bf3541b5f41f6ec66b122fa5b2b0a63fbd9ac7ba0d",
       "domain_letter": "I",
-      "persisted_at": "2026-12-20T03:56:29.715Z"
+      "persisted_at": "2026-12-20T04:31:02.966Z"
     },
     "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5": {
       "item_id": "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5",
@@ -542044,13 +542044,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-EWKR-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-M3UV-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "6437e44f051089fefb962d5f53ee74d7324b3c96d2bcb57ef94e4fb07076f951",
+      "content_hash": "e54e6b334b00dccb55e10170cf8f560c6a2ce7677f2a9142c90155eac5cb6700",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T02:05:31.372Z"
+      "persisted_at": "2026-12-20T04:31:05.480Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -542060,9 +542060,9 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "906908c9cf1146589ab160c36226966c5f2ed6068efa2c98f3789160278f9cf5",
+      "content_hash": "0fbe9b54244bd7a847df871741a9f599ad1bbe1f29042560bd8a96b818284dae",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T02:05:31.683Z"
+      "persisted_at": "2026-12-20T04:31:05.939Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings",
@@ -542072,9 +542072,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-op-studio-learnings",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "f4533257c0b2a315089abb2a36475efacfc2142777e22dffc0a736b3f6fd0106",
+      "content_hash": "51413ec5bcb789b7ae3c42f1bc5324ed4f83eb92aa25fc2de05ca4e8778f1266",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T02:05:31.963Z"
+      "persisted_at": "2026-12-20T04:31:06.340Z"
     },
     "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups": {
       "item_id": "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups",

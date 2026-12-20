@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T04:17:49.535Z",
-  "total_cycles_completed": 19283,
-  "total_learnings_persisted": 19283,
+  "last_updated": "2026-12-20T04:30:49.957Z",
+  "total_cycles_completed": 19284,
+  "total_learnings_persisted": 19284,
   "total_rules_promoted": 16317,
   "history": [
-    {
-      "timestamp": "2026-12-19T09:36:47.144Z",
-      "repository": "Mintplex-Labs/anything-llm",
-      "learningId": "learn-github-mintplex-labs-anything-llm",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T09:37:52.907Z",
       "repository": "Qwen/Qwen3.8-Flash-Next",
@@ -1403,6 +1396,13 @@
       "repository": "LiquidAI/LFM2.5-24B-A2B",
       "learningId": "learn-huggingface-liquidai-lfm2-5-24b-a2b",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T04:30:49.957Z",
+      "repository": "fishaudio/drama-3",
+      "learningId": "learn-huggingface-fishaudio-drama-3",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]
