@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-K9B4",
-    "timestamp": "2026-12-18T18:54:06.880Z",
-    "repository": "BILGEM-AI/Bilge-9B-base",
-    "learningId": "learn-huggingface-bilgem-ai-bilge-9b-base",
-    "contentHash": "3565dd60f0d6ad3aadaade9f75af585f44a4b69ab4ca279686d73aaf1d503b1a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-89MK",
     "timestamp": "2026-12-18T19:12:47.036Z",
     "repository": "convaiinnovations/laya",
@@ -7490,6 +7475,21 @@
     "repository": "tailscale/tailscale",
     "learningId": "learn-github-tailscale-tailscale",
     "contentHash": "377e5f00ba6242003fb95eb508c2d25fe277943b81267e9eab2cc49e14a45059",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-SHHZ",
+    "timestamp": "2026-12-20T23:15:47.735Z",
+    "repository": "oxc-project/oxc",
+    "learningId": "learn-github-oxc-project-oxc",
+    "contentHash": "bcbb8ce6734465b9c43c4e8718aa9eb663f425fa51c1f4cf03f0a4030411fec4",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

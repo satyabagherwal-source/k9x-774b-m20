@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T23:03:34.052Z",
-  "total_cycles_completed": 19393,
-  "total_learnings_persisted": 19393,
-  "total_rules_promoted": 16420,
+  "last_updated": "2026-12-20T23:15:47.746Z",
+  "total_cycles_completed": 19394,
+  "total_learnings_persisted": 19394,
+  "total_rules_promoted": 16421,
   "history": [
-    {
-      "timestamp": "2026-12-19T20:01:01.435Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T20:15:08.321Z",
       "repository": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-20T23:03:34.052Z",
       "repository": "tailscale/tailscale",
       "learningId": "learn-github-tailscale-tailscale",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T23:15:47.746Z",
+      "repository": "oxc-project/oxc",
+      "learningId": "learn-github-oxc-project-oxc",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

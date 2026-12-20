@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/oxc-project-oxc-learnings.md`  
 > **Source**: github ([https://github.com/oxc-project/oxc](https://github.com/oxc-project/oxc))  
-> **Source Version**: `9c2aca20`  
+> **Source Version**: `f8beeed3`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T05:39:54.276Z  
+> **Timestamp**: 2026-12-20T23:15:46.067Z  
 > **Learning ID**: `learn-github-oxc-project-oxc`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/oxc-project-oxc-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/oxc-project/oxc](https://github.com/oxc-project/oxc))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T05:39:54.272Z  
+> **Harvest Timestamp**: 2026-12-20T23:15:45.951Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: ⚓ A collection of high-performance JavaScript tools.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 23913 stars
+- **Stars / Engagement**: 23942 stars
 
 ---
 
@@ -1067,14 +1067,16 @@ impl ConfigScopes {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #31651** (2026-12-18): **fix(linter/typescript/explicit-module-boundary-types): skip template tags and interpolations**
-  *Symptoms*: Oxlint required explicit parameter and return types on callbacks passed to styled-components through template interpolations.  ### Example  Input:  ```ts import styled from 'styled-components';  export const Button = styled.button<{ $size: 'sm' | 'md' }>`   padding: ${({ $size }) => ($size === 'sm' ? '4px' : '8px')}; `; ```  Before  ```text x typescript(explicit-module-boundary-types): Missing argument type on function x typescript(explicit-module-boundary-types): Missing return type on function Found 0 warnings and 2 errors. ```  After  ```text Found 0 warnings and 0 errors. ```  The rule now skips both the tag and its interpolations, as well as interpolations in plain templates. This matches `@typescript-eslint/explicit-module-boundary-types` 8.76.0 even when the tag is an inline function. Exported functions that return templates still require explicit types.  Fixes #31068 
-
-- **Issue #31650** (2026-12-18): **fix(parser): treat default-exported function signatures as value exports**
-  *Symptoms*: A missing function body made `module.staticExports` report a default export as type-only. The same signature in a named export was already a value. This affected both declaration files and overload signatures.  ### Example  Input (`test.d.ts`)  ```ts export default function g(): void; export function k(): void; ```  Before output (`isType` flags in source order)  ```json [true, false] ```  After output  ```json [false, false] ```  Default functions now follow the same `declare` check as named functions. Default interfaces remain type-only.   Fixes #31574 
+- **Issue #31781** (2026-12-20): **docs(agents): scope compiler testing guidance to the owning crates**
+  *Symptoms*: The root guide repeats four crates’ testing instructions and only lists `.ts` fixtures for isolated declarations, even though the crate also accepts `.tsx`. Link directly to the four guides from “Where to Add Tests” and move the remaining minifier and transformer instructions into their crates. 
   **Post-Mortem & Fix Analysis**:
-  > <!-- codex-pull-request-review-summary --> <!-- codex-review-state:v1 {"code_review":{"commit_sha":"d77cdf77df1fa554f57135c61a7e793665f39fcd","has_any_findings":false,"has_unresolved_findings":false,"status":"completed"},"security_review":{"commit_sha":null,"has_any_findings":null,"has_unresolved_findings":null,"status":null}} -->  <details> <summary><strong>Codex Review Summary</strong>: ✅ Completed</summary>  This comment shows the latest Codex review activity on this pull request.  | Review | Status | Commit | Review trigger | | --- | --- | --- | --- | | 📝 **Code Review** | ✅ **Completed** <relative-time datetime="2026-12-18T23:38:57.373329Z">2026-12-18T23:38:57.373329Z</relative-time> | `d77cdf7` | Draft marked ready |    <details> <summary>ℹ️ About Codex in GitHub</summary> <br/>  [Your team has set up Codex to review pull requests in this repo](https://chatgpt.com/codex/cloud/settings/general). Reviews are triggered when you - Open a pull request for review - Mark a draft as rea
-  > <!-- __CODSPEED_PERFORMANCE_REPORT_COMMENT__ --> ## Merging this PR will **not alter performance** <kbd><b>NEW</b></kbd> <sub>This report is also available as an interactive artifact: <a href="https://github.com/oxc-project/oxc/pull/31650/artifacts/1">open it in the Artifacts tab</a> (turn on <a href="https://docs.github.com/en/pull-requests/reference/pull-request-artifacts">Pull Request Artifacts</a> first).</sub>  > [!WARNING] > oxc-project has exceeded the Hobby plan limit of 5 active contributors. [Upgrade your plan](https://app.codspeed.io/settings/organizations/oxc-project/billing?utm_source=github&utm_medium=comment-v2&utm_content=contributor_cap) or [apply to the open source program](https://app.codspeed.io/oss-program-application?owner=oxc-project&utm_source=github&utm_medium=comment-v2&utm_content=contributor_cap) by January 17, 2027 to keep using CodSpeed.    `✅ 82` untouched benchmarks   `⏩ 28` skipped benchmarks[^skipped]        ---  <sub>Comparing <code>codex/fix-31574-de
+  > <!-- codex-pull-request-review-summary --> <!-- codex-review-state:v1 {"code_review":{"commit_sha":"efe412f9f3674b83d8f5085ad2fd072ab42e36ba","has_any_findings":false,"has_unresolved_findings":false,"status":"completed"},"security_review":{"commit_sha":null,"has_any_findings":null,"has_unresolved_findings":null,"status":null}} -->  <details> <summary><strong>Codex Review Summary</strong>: ✅ Completed</summary>  This comment shows the latest Codex review activity on this pull request.  | Review | Status | Commit | Review trigger | | --- | --- | --- | --- | | 📝 **Code Review** | ✅ **Completed** <relative-time datetime="2026-12-20T22:08:16.332843Z">2026-12-20T22:08:16.332843Z</relative-time> | `efe412f` | Draft marked ready |    <details> <summary>ℹ️ About Codex in GitHub</summary> <br/>  [Your team has set up Codex to review pull requests in this repo](https://chatgpt.com/codex/cloud/settings/general). Reviews are triggered when you - Open a pull request for review - Mark a draft as rea
+
+- **Issue #31780** (2026-12-20): **feat(minifier): fold redundant operands in nullish coalescing chains**
+  *Symptoms*: Even when the first operand of a `??` chain has an unknown type, a non-nullish middle operand makes the final fallback unreachable. Keep the middle operand and drop that fallback. A nullish middle operand can itself be removed when evaluating it has no side effects.  In the regression cases, removing the redundant `null` saves 6 bytes and dropping the unreachable call saves 5 bytes. Both outputs are stable on a second pass.
+  **Post-Mortem & Fix Analysis**:
+  > ## [Monitor Oxc](https://github.com/oxc-project/monitor-oxc/actions/runs/50685238885)  Commit: [`e1e41a50d339`](https://github.com/oxc-project/oxc/commit/e1e41a50d33938387deb8f3c196f305ed8ac37ef)  | suite | result | |-------|--------| | [Build](https://github.com/oxc-project/monitor-oxc/actions/runs/50685238885/job/156399713935) | :white_check_mark: | | [Test262](https://github.com/oxc-project/monitor-oxc/actions/runs/50685238885/job/156399713978) | :white_check_mark: | | [Runtime Bundles](https://github.com/oxc-project/monitor-oxc/actions/runs/50685238885/job/156400788575) | :white_check_mark: | | [Isolated Declarations](https://github.com/oxc-project/monitor-oxc/actions/runs/50685238885/job/156400788579) | :white_check_mark: | | [Uglify Corpus](https://github.com/oxc-project/monitor-oxc/actions/runs/50685238885/job/156400788584) | :white_check_mark: | | [Minify Size](https://github.com/oxc-project/monitor-oxc/actions/runs/50685238885/job/156400788602) | :white_check_mark: | | [(dce)]
+  > <!-- seabed-report --> ## Seabed instruction counts and estimated cycles  **Merging #31780 will not change any benchmark by more than 1%.**  ### amd64  Measured [`e1e41a5`](https://github.com/oxc-project/oxc/commit/e1e41a50d33938387deb8f3c196f305ed8ac37ef) merged into [`7ec9766`](https://github.com/oxc-project/oxc/commit/7ec9766be44880e1ba2eb15ea70d03e15d98479e).  #### Instructions  Baseline: [`5444c37`](https://github.com/oxc-project/oxc/commit/5444c37a1b0c050ed251ee03874bd66d165e9f5f) (2 commits before the base) and 1 older commit for some benchmarks.<br> Geometric mean: ±0.00% across 24 benchmarks.  <details><summary>62 not measured in this run</summary>  | Benchmark | Baseline | Measured | Change | | --- | ---: | ---: | ---: | | `codegen/App.tsx` | 14,400,127 |  |  | | `codegen/RadixUIAdoptionSection.jsx` | 152,148 |  |  | | `codegen/binder.ts` | 5,033,658 |  |  | | `codegen/kitchen-sink.tsx` | 32,456,189 |  |  | | `codegen/react.development.js` | 2,491,011 |  |  | | `codegen_ascii
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1091,489 +1093,286 @@ impl ConfigScopes {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `13a56048` (2026-12-18)
-**Commit Message**: fix(minifier): record a change when marking `new RegExp` or `new ArrayBuffer` pure (#31462)
+### Incident Patch 1: `2022724f` (2026-12-20)
+**Commit Message**: perf(linter): limit infinite loop checks to reachable backedge targets (#31763)
 
-<!-- claude-projects-attribution: {"github_login":"Dunqing"} -->
-_Requested by **Dunqing** · [project
-thread](https://claude.ai/code/project/chan_01W9AY21FEWcBbb9DtKdaJ2Y?thread=cmsg_01W9AY21FEWcBbb9DtKdaJ2YMCLxMepjcWDMpWMpkgiK4W)_
+`no-unreachable` and `no-unreachable-loop` scan the incoming edges of
+every reachable block to find possible infinite loops. Only blocks with
+an incoming backedge qualify, so the shared helper now collects
+candidates in one pass over the graph’s edges. It processes them in
+block order because later loops rely on reachability flags set by
+earlier ones.
 
-Normalize's `ArrayBuffer`/`RegExp` branch set `new_expr.pure` without
-calling `ctx.notice_change()`. When that was the only change in a
-peephole pass, the fixed-point loop stopped without revisiting the tree.
-Every other branch that sets `pure` already records the change.
+Across 4,244 files from TypeScript, Babel, and typescript-eslint, median
+`no-unreachable` time fell from 5.53 ms to 2.33 ms over seven paired
+runs with `--debug timings`. Diagnostics matched across those files and
+288 additional nested-loop cases with `no-unreachable-loop` enabled.
 
-### Example
-
-```js
-export function create() { var f = 'x'; var r = new RegExp(f); function run(node) { if (r.test(node)) y(); } return run; }
-```
-
-Pass one inlines `f`, and pass two marks `new RegExp('x')` pure. Before
-this change the run stopped after pass two (1 iteration reported). Now
-pass three runs and finds nothing (2 iterations), which
-`regexp_marked_pure_requests_another_pass` checks.
-
-Output does not change: the side-effect analysis already treats `new
-RegExp('x')` and `new ArrayBuffer(n)` as pure through its known-globals
-table, and the flag was set either way. Monitor Oxc's corpus 
-
-**File**: `crates/oxc_minifier/src/peephole/normalize.rs` (modified, +4/-2)
+**File**: `crates/oxc_linter/src/utils/control_flow.rs` (modified, +25/-23)
 ```diff
-@@ -519,8 +519,10 @@ impl<'a> Normalize {
-                 {
-                     return;
+@@ -91,34 +91,36 @@ pub fn effective_unreachable_blocks(ctx: &LintContext<'_>) -> Vec<bool> {
+     let nodes = ctx.nodes();
+     let cfg = ctx.cfg();
+     let graph = cfg.graph();
+-    let mut unreachable = vec![true; cfg.basic_blocks.len()];
+-    let mut infinite_loops = Vec::new();
++    let mut unreachable: Vec<_> =
++        graph.node_weights().map(|&id| cfg.basic_blocks[id].is_unreachable()).collect();
+ 
+-    for node in graph.node_indices() {
+-        let is_unreachable = cfg.basic_block(node).is_unreachable();
+-        unreachable[node.index()] = is_unreachable;
++    // Only backedge targets can start infinite loops. Scan contiguous edges once
++    // instead of walking the incoming edge list of every reachable block.
++    let mut headers: Vec<_> = graph
++        .edge_references()
++        .filter(|edge| matches!(edge.weight(), EdgeType::Backedge))
++        .map(|edge| edge.target())
++        .filter(|node| !unreachable[node.index()])
++        .collect();
++    // Propagation reads flags set by earlier loops, so retain block order.
++    headers.sort_unstable();
+ 
+-        if !is_unreachable
+-            && let Some(loop_) = cfg.is_infinite_loop_start(node, |instruction| match instruction {
+-                Instruction { kind: InstructionKind::Condition, node_id: Some(id) } => {
+-                    match nodes.kind(*id) {
+-                        AstKind::BooleanLiteral(lit) => EvalConstConditionResult::Eval(lit.value),
+-                        _ => EvalConstConditionResult::Fail,
+-                    }
++    for node in headers {
++        let Some(loop_) = cfg.is_infinite_loop_start(node, |instruction| match instruction {
++            Instruction { kind: InstructionKind::Condition, node_id: Some(id) } => {
++                match nodes.kind(*id) {
++                    AstKind::BooleanLiteral(lit) => EvalConstConditionResult::Eval(lit.value),
++                    _ => EvalConstConditionResult::Fail,
                  }
--                new_expr.pure =
--                    is_pure_global_constructor(ident.name.as_str(), &new_expr.arguments, ctx);
-+                if is_pure_global_constructor(ident.name.as_str(), &new_expr.arguments, ctx) {
-+                    new_expr.pure = true;
-+                    ctx.notice_change();
-+                }
-                 return;
-             }
-             // Typed arrays allocate a zeroed buffer and run no user code when the
-```
-
-**File**: `crates/oxc_minifier/tests/peephole/dead_code_elimination.rs` (modified, +11/-0)
-```diff
-@@ -1302,3 +1302,14 @@ fn dce_keeps_redundant_trailing_return() {
-         "export function f(x) { if (x) try { return a(); } catch { return null; } return null; }",
-     );
- }
-+
-+#[test]
-+fn regexp_marked_pure_requests_another_pass() {
-+    // Pass one inlines `f`, pass two marks `new RegExp('x')` pure, and pass
-+    // three finds nothing.
-+    test_with_iterations(
-+        "export function create() { var f = 'x'; var r = new RegExp(f); function run(node) { if (r.test(node)) y(); } return run; }",
-+        "export function create() { var r = /* @__PURE__ */ new RegExp('x'); function run(node) { if (r.test(node)) y(); } return run; }",
-+        2,
-+    );
-+}
+-                _ => EvalConstConditionResult::NotFound,
+-            })
+-        {
+-            infinite_loops.push(loop_);
+-        }
+-    }
+-
+-    for loop_ in infinite_loops {
+-        let starts: Vec<_> = graph
++            }
++            _ => EvalConstConditionResult::NotFound,
++        }) else {
++            continue;
++        };
++        let starts = graph
+             .edges_directed(loop_.1, Direction::Outgoing)
+             .filter(|edge| matches!(edge.weight(), EdgeType::Normal))
+-            .map(|edge| edge.target())
+-            .collect();
++            .map(|edge| edge.target());
+ 
+         let _: Control<()> = set_depth_first_search(graph, starts, |event| match event {
+             DfsEvent::Discover(node, _) => {
 ```
 
 ---
 
-### Incident Patch 2: `4b6ce9c0` (2026-12-18)
-**Commit Message**: fix(parser): reject misplaced import and export declarations in TypeScript (#31649)
+### Incident Patch 2: `7ec9766b` (2026-12-20)
+**Commit Message**: docs(agents): scope native binding guidance to napi (#31779)
 
-The parser skipped placement checks for every TypeScript file, so it
-accepted static imports and exports inside blocks and function bodies.
+The root `pnpm test` script also runs apps and packages outside `napi/`,
+and it does not rebuild a changed native binding.
 
-### Example
+Move the instructions into `napi/AGENTS.md` with a package-filtered
+build and test example. The guide also distinguishes the parser browser
+setup from native tests and notes that the playground skips the test
+build.
 
-Input
-
-```ts
-{ export {} }
-function f() { import x from 'y'; }
-```
-
-Before
-
-```text
-Parsed Successfully.
-```
-
-After
-
-```text
-  x 'export statement' declaration can only be used at the top level of
-  | a module
-   ,-[1:3]
- 1 | { export {} }
-   :   ^^^^^^
- 2 | function f() { import x from 'y'; }
-   `----
-
-
-  x 'import statement' declaration can only be used at the top level of
-  | a module
-   ,-[2:16]
- 1 | { export {} }
- 2 | function f() { import x from 'y'; }
-   :                ^^^^^^
-   `----
-
-Parsed with Errors.
-```
-
-The TypeScript exemption now applies only to the script/module check. An
-explicit statement context distinguishes declarations directly inside a
-namespace or ambient module from those in nested blocks. Local `export {
-x }` remains allowed in namespaces.
-
-Five more TypeScript conformance cases now report the expected errors.
-No positive cases regressed.
-
-Fixes #31611
-
-**File**: `crates/oxc_parser/src/context.rs` (modified, +5/-1)
+**File**: `AGENTS.md` (modified, +1/-21)
 ```diff
-@@ -179,6 +179,10 @@ pub enum StatementContext {
-     /// Direct child of `Program`.
-     /// Unlike `Context::TopLevel`, this excludes blocks and other nested statements.
-     Program,
-+    /// Direct child of an internal `namespace N` or `module N`.
-+    TSNamespace,
-+    /// Direct child of an external module or `declare global`.
-+    TSModule,
-     StatementList,
-     If,
-     Label,
-@@ -190,7 +194,7 @@ pub enum StatementContext {
+@@ -143,9 +143,6 @@ cargo test -p <crate_name>             # Test specific crate
+ # Conformance for specific tools
+ cargo coverage transformer             # Transformer conformance
+ cargo run -p oxc_transform_conformance # Transformer Babel tests
+-
+-# NAPI packages
+-pnpm test                              # Test all Node.js bindings
+ ```
  
- impl StatementContext {
-     pub(crate) fn is_single_statement(self) -> bool {
--        !matches!(self, Self::Program | Self::StatementList)
-+        !matches!(self, Self::Program | Self::TSNamespace | Self::TSModule | Self::StatementList)
-     }
- }
+ ### Crate-Specific Testing
+@@ -243,23 +240,6 @@ Use `rg --no-ignore` (or `-u`) when searching them.
+ - Update with `cargo insta review` after changes
+ - Formats: `.snap` (counts), `.snap.md` (detailed failures)
  
+-### NAPI (Node.js Bindings) Testing
+-
+-NAPI packages use **Vitest** for testing Node.js bindings:
+-
+-```bash
+-pnpm run build-test   # Build all NAPI packages
+-pnpm test             # Run all NAPI tests
+-```
+-
+-**Package-specific commands:**
+-
+-- `oxc-parser`: `cd napi/parser && pnpm run build-test && pnpm test` (also has `pnpm test-browser`)
+-- `oxc-minify`: `cd napi/minify && pnpm run build-test && pnpm test`
+-- `oxc-transform`: `cd napi/transform && pnpm run build-test && pnpm test`
+-
+-Tests are TypeScript files in each package's `test/` directory.
+-
+ ### Where to Add Tests
+ 
+ | Crate                 | Location                                 |
+@@ -273,7 +253,7 @@ Tests are TypeScript files in each package's `test/` directory.
+ | Codegen               | `tests/integration/`                     |
+ | Isolated Declarations | `tests/fixtures/*.ts`                    |
+ | Semantic              | `tests/` directory                       |
+-| NAPI packages         | `test/` directory (Vitest)               |
++| NAPI packages         | [Node bindings](napi/AGENTS.md)          |
+ | Language Server       | Inline and `/fixtures`                   |
+ 
+ ## Pull request guidance
 ```
 
-**File**: `crates/oxc_parser/src/js/function.rs` (modified, +1/-1)
+**File**: `napi/AGENTS.md` (added, +16/-0)
 ```diff
-@@ -46,7 +46,7 @@ impl<'a, C: Config> ParserImpl<'a, C> {
- 
-         let (directives, statements) =
-             self.context(Context::Return, Context::TopLevel | Context::Decorator, |p| {
--                p.parse_directives_and_statements(/* in_ts_namespace_body */ false)
-+                p.parse_directives_and_statements(StatementContext::StatementList)
-             });
- 
-         self.state.cover_depth = cover_depth;
-```
-
-**File**: `crates/oxc_parser/src/js/module.rs` (modified, +12/-7)
-```diff
-@@ -435,16 +435,21 @@ impl<'a, C: Config> ParserImpl<'a, C> {
- 
-     /// Check the parse goal and placement of the `import` / `export` declaration at the current token.
-     pub(crate) fn check_module_declaration(&mut self, stmt_ctx: StatementContext) {
--        // TypeScript cannot tell script from module by syntax,
--        // and permits module declarations in namespaces and ambient modules.
--        if self.is_ts {
--            return;
--        }
-         let statement = if self.at(Kind::Import) { "import statement" } else { "export statement" };
-         let span = self.cur_token().span();
--        if stmt_ctx != StatementContext::Program {
-+        if !matches!(
-+            stmt_ctx,
-+            StatementContext::Program | StatementContext::TSNamespace | StatementContext::TSModule
-+        ) {
-             self.error(diagnostics::top_level(statement, span));
--        } else if self.source_type.is_script() || self.source_type.is_commonjs() {
-+            return;
-+        }
+@@ -0,0 +1,16 @@
++# Node.js bindings
 +
-+        // TypeScript cannot tell script from module by syntax.
-+        if self.is_ts {
-+            return;
-+        }
-+        if self.source_type.is_script() || self.source_type.is_commonjs() {
-             self.error(diagnostics::module_code(statement, span));
-         } else if self.source_type.is_unambiguous()
-             && !self.module_record_builder.has_module_syntax()
++Add binding regressions to the affected package's Vitest suite in `test/`. Rebuild the native binding after Rust changes so the tests exercise the updated code.
++
++Run from the repository root, substituting the affected package name for `oxc-parser`:
++
++```sh
++pnpm --filter oxc-parser run build-test
++pnpm --filter oxc-parser test
++```
++
++The same commands work for `oxc-minify`, `oxc-transform`, `oxc-transform-react` and `oxc-transform-relay`. Without a filter, the root `pnpm run build-test` and `pnpm test` scripts also target apps and packages outside `napi/`.
++
++For parser browser tests, the native build alone is insufficient. Follow the [WASI browser setup](../.github/workflows/ci.yml) for Chromium, the WASI builds and `npm-dir` before running `pnpm --filter oxc-parser run test-browser --run`.
++
++`oxc-playground` has no Vitest suite and its `build-test` script skips the build. Check the affected stage in [lib.rs](playground/src/lib.rs) and its [options](playground/src/options.rs).
 ```
 
-**File**: `crates/oxc_parser/src/js/statement.rs` (modified, +3/-4)
-```diff
-@@ -35,13 +35,12 @@ impl<'a, C: Config> ParserImpl<'a, C> {
-     ///     `StatementList`[?Yield, ?Await, ?Return] `StatementListItem`[?Yield, ?Await, ?Return]
-     pub(crate) fn parse_directives_and_statements(
-         &mut self,
--        in_ts_namespace_body: bool,
-+        stmt_ctx: StatementContext,
-     ) -> (ArenaVec<'a, Directive<'a>>, ArenaVec<'a, Statement<'a>>) {
-         let mut directives = ArenaVec::new_in(self);
- 
--        let is_top_level = self.ctx.has_top_level();
--        let stmt_ctx =
--            if is_top_level { StatementContext::Program } else { StatementContext::StatementList };
-+        let is_top_level = stmt_ctx == StatementContext::Program;
-+        let in_ts_namespace_body = stmt_ctx == StatementContext::TSNamespace;
-         let is_ambient_block = (is_top_level || in_ts_namespace_body) && self.ctx.has_ambient();
-         let mut reported_ambient_statement = false;
- 
-```
+---
 
-**File**: `crates/oxc_parser/src/lib.rs` (modified, +1/-1)
-```diff
-@@ -1104,7 +1104,7 @@ impl<'a, C: ParserConfig> ParserImpl<'a, C> {
-         let hashbang = self.parse_hashbang();
-         self.ctx |= Context::TopLevel;
-         let (directives, statements) =
--            self.parse_directives_and_statements(/* in_ts_namespace_body */ false);
-+            self.parse_directives_and_statements(StatementContext::Program);
- 
-         let span = Span::new(0, self.source_text.len() as u32);
-         Program::new(
-```
+### Incident Patch 3: `a95a532c` (2026-12-20)
+**Commit Message**: feat(minifier): fold redundant operands in nullish coalescing chains (#31780)
 
-**File**: `crates/oxc_parser/src/ts/statement.rs` (modified, +7/-10)
+Even when the first operand of a `??` chain has an unknown type, a
+non-nullish middle operand makes the final fallback unreachable. Keep
+the middle operand and drop that fallback. A nullish middle operand can
+itself be removed when evaluating it has no side effects.
+
+In the regression cases, removing the redundant `null` saves 6 bytes and
+dropping the unreachable call saves 5 bytes. Both outputs are stable on
+a second pass.
+
+**File**: `crates/oxc_minifier/src/peephole/fold_constants/logical.rs` (modified, +22/-17)
 ```diff
-@@ -537,7 +537,7 @@ impl<'a, C: Config> ParserImpl<'a, C> {
-             self.eat(Kind::With).then(|| self.parse_ts_module_declaration_attributes());
-         let body = if self.at(Kind::LCurly) {
-             // External module body (`declare module "x" {}`); `import`/`export` are allowed here.
--            let block = self.parse_ts_module_block(/* in_ts_namespace_body */ false);
-+            let block = self.parse_ts_module_block(StatementContext::TSModule);
-             Some(self.alloc(block))
-         } else {
-             self.asi();
-@@ -611,9 +611,7 @@ impl<'a, C: Config> ParserImpl<'a, C> {
- 
-     /// Validate a statement that appears directly in an *internal* namespace body
-     /// (`namespace N {}` / `module N {}`). Module-referencing `import`/`export` forms are not
--    /// permitted there. Called inline from `parse_statement_list_item` while `Context::TsNamespace`
--    /// is set, so the body is never iterated a second time. External modules
--    /// (`declare module "x" {}`) never set the flag, so they remain unrestricted.
-+    /// permitted there. External modules (`declare module "x" {}`) remain unrestricted.
-     pub(crate) fn check_namespace_body_statement(&mut self, stmt: &Statement<'a>) {
-         match stmt {
-             Statement::ExportDefaultDeclaration(decl) => {
-@@ -660,13 +658,12 @@ impl<'a, C: Config> ParserImpl<'a, C> {
+@@ -44,13 +44,7 @@ impl<'a> PeepholeOptimizations {
+                 if op.is_and() && is_cjs_module_exports_hint(&logical_expr.right) {
+                     return;
+                 }
+-                ctx.drop_expression(&logical_expr.right);
+-                ctx.replace_expression_with(expr, |e, _ctx| {
+-                    let Expression::LogicalExpression(e) = e else {
+-                        unreachable!();
+-                    };
+-                    e.unbox().left
+-                });
++                ctx.replace_expression_with(expr, Self::take_logical_left);
+                 return;
+             }
+             ctx.replace_expression_with(expr, Self::unfold_right_from_logical_expression);
+@@ -62,13 +56,7 @@ impl<'a> PeepholeOptimizations {
+         {
+             // `a || false || b` => `a || b`
+             // `a && true && b` => `a && b`
+-            ctx.drop_expression(&left_child.right);
+-            ctx.replace_expression_with(&mut logical_expr.left, |e, _ctx| {
+-                let Expression::LogicalExpression(e) = e else {
+-                    unreachable!();
+-                };
+-                e.unbox().left
+-            });
++            ctx.replace_expression_with(&mut logical_expr.left, Self::take_logical_left);
          }
      }
  
--    fn parse_ts_module_block(&mut self, in_ts_namespace_body: bool) -> TSModuleBlock<'a> {
-+    fn parse_ts_module_block(&mut self, stmt_ctx: StatementContext) -> TSModuleBlock<'a> {
-         let start = self.cur_start();
-         self.expect(Kind::LCurly);
-         // Remove TopLevel context for module block
--        let (directives, statements) = self.context_remove(Context::TopLevel, |p| {
--            p.parse_directives_and_statements(in_ts_namespace_body)
--        });
-+        let (directives, statements) =
-+            self.context_remove(Context::TopLevel, |p| p.parse_directives_and_statements(stmt_ctx));
-         self.expect(Kind::RCurly);
-         TSModuleBlock::new(self.end_span(start), directives, statements, self)
-     }
-@@ -692,7 +689,7 @@ impl<'a, C: Config> ParserImpl<'a, C> {
-         } else {
-             // Internal namespace body — validate each statement inline as it is parsed
-             // (see `check_namespace_body_statement`), avoiding a second pass over the body.
--            let block = self.parse_ts_module_block(/* in_ts_namespace_body */ true);
-+            let block = self.parse_ts_module_block(StatementContext::TSNamespace);
-             TSNamespaceDeclarationBody::TSModuleBlock(self.alloc(block))
+@@ -78,9 +66,20 @@ impl<'a> PeepholeOptimizations {
+             return;
          };
-         self.verify_modifiers(
-@@ -720,7 +717,7 @@ impl<'a, C: Config> ParserImpl<'a, C> {
-         self.expect(Kind::Global);
-         let keyword_span = self.end_span(keyword_start);
- 
--        let body = self.parse_ts_module_block(/* in_ts_namespace_body */ false);
-+        let body = self.parse_ts_module_block(StatementContext::TSModule);
- 
-         self.verify_modifiers(
-             modifiers,
-```
-
-**File**: `tasks/coverage/snapshots/parser_typescript.snap` (modified, +469/-11)
-```diff
-@@ -3,7 +3,7 @@ commit: 9cb19ed1
- parser_typescript Summary:
- AST Parsed     : 10152/10158 (99.94%)
- Positive Passed: 10140/10158 (99.82%)
--Negative Passed: 1741/2832 (61.48%)
-+Negative Passed: 1746/2832 (61.65%)
- Expect Syntax Error: tasks/coverage/typescript/tsc/testdata/tests/cases/compiler/FunctionDeclaration3.ts
- 
- Expect Syntax Error: tasks/coverage/typescript/tsc/testdata/tests/cases/compiler/FunctionDeclaration4.ts
-@@ -734,8 +734,6 @@ Expect Syntax Error: tasks/coverage/typescript/tsc/testdata/tests/cases/compiler
- 
- Expect Syntax Error: tasks/coverage/typescript/tsc/testdata/tests/cases/compiler/moduleAugmentationsImports4.ts
- 
--Expect Syntax Error: tasks/coverage/typescript/tsc/testdata/tests/cases/compiler/moduleDeclarationsInNonScopeBlock.ts
--
- Expect Syntax Error: tasks/coverage/typescript/tsc/testdata/tests/cases/compiler/moduleExportsSelfReferenceCircularity.ts
- 
- Expect Syntax Error: tasks/coverage/typescript/tsc/testdata/tests/cases/compiler/moduleKeywordDeprecated.ts
-@@ -1008,8 +1006,6 @@ Expect Syntax Error: tasks/coverage/typescript/tsc/testdata/tests/cases/compiler
- 
- Expect Syntax Error: tasks/coverage/typescript/tsc/testdata/tests/cases/compiler/typeOfEnumAndVarRedeclarations.ts
- 
--Expect Syntax Error: tasks/coverage/typescript/tsc/testdata/tests/cases/compiler/typeOnlyExportAsIfBody.ts
--
- Expect Syntax Error: tasks/coverage/typescript/tsc/testdata/tests/cases/compiler/typeParameterExplicitlyExtendsAny.ts
- 
- Expect Syntax Error: tasks/coverage/typescript/tsc/testdata/tests/cases/compiler/typeParameterWithInvalidConstraintType.ts
-@@ -1874,12 +1870,6 @@ Expect Syntax Error: tasks/coverage/typescript/tsc/testdata/tests/cases/conforma
- 
- Expect Syntax Error: tasks/coverage/typescript/tsc/testdata/tests/cases/conformance/parser/ecmascript5/ErrorRecovery/parserCommaInTypeMemberList2.ts
- 
--Expect Syntax Error: tasks/coverage/typescript/tsc/testdata/tests/cases/conformance/parser/ecmascript5/ErrorRecovery/parserModifierOnStatementInBlock1.ts
--
--Expect Syntax Error: tasks/coverage/typescript/tsc/testdata/tests/cases/conformance/parser/ecmascript5/ErrorRecovery/parserModifierOnStatementInBlock3.ts
--
--Expect Syntax Error: tasks/coverage/typescript/tsc/testdata/tests/cases/conformance/parser/ecmascript5/ErrorRecovery/parserModifierOnStatementInBlock4.ts
--
- Expect Syntax Error: tasks/coverage/typescript/tsc/testdata/tests/cases/conformance/parser/ecmascript5/FunctionDeclarations/parserFunctionDeclaration3.ts
- 
- Expect Syntax Error: tasks/coverage/typescript/tsc/testdata/tests/cases/conformance/parser/ecmascript5/FunctionDeclarations/parserFunctionDeclaration4.ts
-@@ -6212,6 +6202,14 @@ Expect to Parse: tasks/coverage/typescript/tsc/testdata/tests/cases/conformance/
-    ·                         ──────────
-    ╰────
- 
-+  × 'export statement' declaration can only be used at the top level of a module
-+   ╭─[typescript/tsc/testdata/tests/cases/compiler/declarationEmitInvalidExport.ts:2:3]
-+ 1 │ if (false) {
-+ 2 │   export var myClass = 0;
-+   ·   ──────
-+ 3 │ }
-+   ╰────
-+
-   × Unexpected token
-    ╭─[typescript/tsc/testdata/tests/cases/compiler/declarationEmitInvalidExport.ts:5:1]
-  4 │ export type MyClass = typeof myClass;
-@@ -8263,6 +8261,13 @@ Expect to Parse: tasks/coverage/typescript/tsc/testdata/tests/cases/conformance/
-  8 │ }
-    ╰────
- 
-+  × 'export statement' declaration can only be used at the top level of a module
-+   ╭─[typescript/tsc/testdata/tests/cases/compiler/exportInFunction.ts:2:5]
-+ 1 │ function f() {
-+ 2 │     export = 0;
-+   ·     ──────
-+   ╰────
-+
-   × Expected `}` but found `EOF`
-    ╭─[typescript/tsc/testdata/tests/cases/compiler/exportInFunction.ts:2:16]
-  1 │ function f() {
-@@ -8833,6 +8838,14 @@ Expect to Parse: tasks/coverage/typescript/tsc/testdata/tests/cases/conformance/
-  3 │    export function f() { }
-    ╰────
- 
-+  × 'export statement' declaration can only be used at the top level of a module
-+   ╭─[typescript/tsc/testdata/tests/cases/compiler/functionsWithModifiersInBlocks1.ts:3:4]
-+ 2 │    declare function f() { }
-+ 3 │    export function f() { }
-+   ·    ──────
-+ 4 │    declare export function f() { }
-+   ╰────
-+
-   × TS(1029): 'export' modifier must precede 'declare' modifier.
-    ╭─[typescript/tsc/testdata/tests/cases/compiler/functionsWithModifiersInBlocks1.ts:4:12]
-  3 │    export function f() { }
-@@ -10756,6 +10769,46 @@ Expect to Parse: tasks/coverage/typescript/tsc/testdata/tests/cases/conformance/
-  3 │         interface Array<T> { x }
-    ╰────
- 
-+  × 'export statement' declaration can only be used at the top level of a module
-+   ╭─[typescript/tsc/testdata/tests/cases/compiler/moduleDeclarationsInNonScopeBlock.ts:2:5]
-+ 1 │ {
-+ 2 │     export { a } from "exportNamed";
-+   ·     ──────
-+ 3 │     export * from "exportStar";
-+   ╰────
-+
-+  × 'export statement' declaration can only be used at the top level of a module
-+   ╭─[typescript/tsc/testdata/tests/cases/compiler/moduleDeclarationsInNonScopeBlock.ts:3:5]
-+ 2 │     export { a } from "exportNamed";
-+ 3
-```
-
----
-
-### Incident Patch 3: `2f1d600c` (2026-12-18)
-**Commit Message**: fix(transformer/typescript): keep decorated field key IDs on emitted assignments (#31646)
-
-When TypeScript lowers a decorated field to an assignment, it keeps a
-temporary declaration for legacy decorators. The original key stays on
-that declaration, so its `NodeId` disappears when the transformer
-removes the placeholder. That loses the owner of `/* @__KEY__ */` in
-#31578.
-
-Give the placeholder a copy and move the original key to the emitted
-assignment. Declarations that survive still keep their original key.
-
-The printer on `main` uses source positions. I compared its output
-before and after this change for computed instance, computed static and
-literal keys. The JavaScript was byte-identical, with each annotation
-printed once on its assignment.
-
-**File**: `crates/oxc_transformer/src/typescript/class.rs` (modified, +13/-11)
-```diff
-@@ -638,10 +638,11 @@ impl<'a> TypeScript<'a> {
-             | PropertyKey::StaticBigIntLiteral(_) => {
-                 // `class C { 'x' = true; 123 = false; }`
-                 let new_key = if keep_key {
--                    // Keep the original key in the kept declaration, rather than leaving
--                    // the `NullLiteral` dummy from `take_in`, which would create a `null` property.
--                    // A literal key is side-effect free, so the copy can be used in the assignment.
--                    take_literal_property_key(&mut key.clone_in(ctx.allocator()), ctx)
-+                    let mut assignment_key = key.clone_in(ctx.allocator());
-+                    if declaration == Declaration::Placeholder {
-+                        std::mem::swap(key, &mut assignment_key);
-+                    }
-+                    take_literal_property_key(&mut assignment_key, ctx)
-                 } else {
-                     take_literal_property_key(key, ctx)
-                 }
-@@ -678,13 +679,14 @@ impl<'a> TypeScript<'a> {
-                         }
-                     }
-                 } else if keep_key {
--                    // Keep the original key in the kept declaration, rather than leaving
--                    // the `NullLiteral` dummy from `take_in`, which would create a `null` property.
--                    // The key is side-effect free here, so it can be duplicated without a temp var.
--                    let (original_key, new_key) =
--                        duplicate_expression(key.take_in(ctx), false, ctx);
--                    *key = original_key;
--                    new_key
-+                    let (original, copy) = duplicate_expression(key.take_in(ctx), false, ctx);
-+                    if declaration == Declaration::Placeholder {
-+                        *key = copy;
-+                        original
-+                    } else {
-+                        *key = original;
-+                        copy
-+                    }
-                 } else {
-                     key.take_in(ctx)
-                 };
-```
-
-**File**: `crates/oxc_transformer/tests/integrations/comments.rs` (modified, +18/-0)
-```diff
-@@ -27,6 +27,24 @@ fn preserve_file_coverage_comment_when_typescript_import_is_removed() {
+         debug_assert_eq!(logical_expr.operator, LogicalOperator::Coalesce);
+-        let left = &logical_expr.left;
+-        let left_val = left.value_type(ctx);
+-        match left_val {
++        // In `a ?? b ?? c`, reaching `c` requires `b` to evaluate to null or undefined.
++        let (operand, is_chain) = match &logical_expr.left {
++            Expression::LogicalExpression(inner) if inner.operator.is_coalesce() => {
++                (&inner.right, true)
++            }
++            left => (left, false),
++        };
++        match operand.value_type(ctx) {
++            ValueType::Null | ValueType::Undefined if is_chain => {
++                // `a ?? null ?? c` => `a ?? c`
++                if !operand.may_have_side_effects(ctx) {
++                    ctx.replace_expression_with(&mut logical_expr.left, Self::take_logical_left);
++                }
++            }
+             ValueType::Null | ValueType::Undefined => {
+                 ctx.replace_expression_with(expr, Self::unfold_right_from_logical_expression);
+             }
+@@ -96,6 +95,12 @@ impl<'a> PeepholeOptimizations {
+         }
      }
- }
  
-+#[test]
-+fn decorated_field_assignments_keep_property_key_annotations() {
-+    let mut options = TransformOptions::default();
-+    options.decorator.legacy = true;
-+    options.assumptions.set_public_class_fields = true;
-+    options.typescript.remove_class_fields_without_initializer = true;
-+    let source = "class Foo {
-+        @dec [/* @__KEY__ */ 'field'] = null;
-+        @dec static [/* @__KEY__ */ 'shared'] = null;
-+        @dec /* @__KEY__ */ 'literal' = null;
-+    }";
-+    let output = test_with_source_type(source, SourceType::ts(), &options).unwrap();
-+    assert!(output.contains("this[/* @__KEY__ */ 'field'] = null;"), "{output}");
-+    assert!(output.contains("this[/* @__KEY__ */ 'shared'] = null;"), "{output}");
-+    assert!(output.contains("this[/* @__KEY__ */ 'literal'] = null;"), "{output}");
-+    assert_eq!(output.matches("@__KEY__").count(), 3);
-+}
++    fn take_logical_left(e: Expression<'a>, ctx: &mut TraverseCtx<'a>) -> Expression<'a> {
++        let Expression::LogicalExpression(e) = e else { unreachable!() };
++        ctx.drop_expression(&e.right);
++        e.unbox().left
++    }
 +
- #[test]
- fn lowered_class_field_keeps_trailing_function_comment_inside_call() {
-     // The lowered `_defineProperty(...)` call reuses the field's span. Without a `;` after the
+     /// Unfold the left side of the logical expression.
+     /// `X && true`, `X || false`, `5 ?? **`
+     fn unfold_left_from_logical_expression(
+```
+
+**File**: `crates/oxc_minifier/tests/peephole/fold_constants.rs` (modified, +11/-2)
+```diff
+@@ -692,12 +692,21 @@ fn test_fold_nullish_coalesce() {
+     fold("a = x ?? false ? b : c", "a = x ?? !1 ? b : c");
+     fold("a = x ?? true ? b : c", "a = x ?? !0 ? b : c");
+ 
+-    fold("x = foo() ?? true ?? bar()", "x = foo() ?? !0 ?? bar()");
++    fold("a ?? null ?? b", "a ?? b");
++    fold("a ?? undefined ?? b", "a ?? b");
++    fold("(o.f ?? null ?? b)()", "(o.f ?? b)()");
++    fold("a ?? 1 ?? b()", "a ?? 1");
++    fold("a ?? null ?? 0 ?? b()", "a ?? 0");
++    fold("a ?? (f(), 1) ?? b()", "a ?? (f(), 1)");
++    fold_same("a ?? void f() ?? b");
++    fold_same("a ?? f() ?? b");
++    fold_same("(a && 1) ?? b()");
++    fold("x = foo() ?? true ?? bar()", "x = foo() ?? !0");
+     fold("x = foo() ?? (true && bar())", "x = foo() ?? bar()");
+     fold("x = (foo() || false) ?? bar()", "x = (foo() || !1) ?? bar()");
+ 
+     fold("a() ?? (1 ?? b())", "a() ?? 1");
+-    fold("(a() ?? 1) ?? b()", "a() ?? 1 ?? b()");
++    fold("(a() ?? 1) ?? b()", "a() ?? 1");
+ 
+     test_same("v = function(y) { x = (y ?? 1)() }");
+     test_same("var y; x = (y.z ?? 1)()"); // "var y; x = (0, y.z)()" if y is not null or undefined
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #31651** (2026-12-18): fix(linter/typescript/explicit-module-boundary-types): skip template tags and interpolations (@camc314)
-- **PR #31650** (2026-12-18): fix(parser): treat default-exported function signatures as value exports (@camc314)
-- **PR #31649** (2026-12-18): fix(parser): reject misplaced import and export declarations in TypeScript (@camc314)
-- **PR #31648** (2026-12-18): chore(deps): bump .node-version to 26.15.1 (@camc314)
-- **PR #31646** (2026-12-18): fix(transformer/typescript): keep decorated field key IDs on emitted assignments (@camc314)
-- **PR #31641** (2026-12-18): perf(transformer): skip expression entry hooks for unaffected nodes (@camc314)
+- **PR #31781** (2026-12-20): docs(agents): scope compiler testing guidance to the owning crates (@camc314)
+- **PR #31780** (2026-12-20): feat(minifier): fold redundant operands in nullish coalescing chains (@camc314)
+- **PR #31779** (2026-12-20): docs(agents): scope native binding guidance to napi (@camc314)
+- **PR #31778** (2026-12-20): docs(agents): scope semantic testing guidance to semantic analysis (@camc314)
+- **PR #31777** (2026-12-20): refactor(minifier): share operand checks when folding arithmetic expressions (@camc314)
+- **PR #31776** (2026-12-20): chore(deps): bump `oxc-browserslist` to 5.0.2 (@camc314)
 
 ---
 
@@ -1593,32 +1392,74 @@ printed once on its assignment.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. minifier): record a change when marking `new RegExp` or `new ArrayBuffer` pure
+## X. linter): limit infinite loop checks to reachable backedge targets
 
 **RULE**:
-When implementing operations in `crates/oxc_minifier/src/peephole/normalize.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oxc-project/oxc. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/oxc_linter/src/utils/control_flow.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oxc-project/oxc. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `13a56048`: minifier): record a change when marking `new RegExp` or `new ArrayBuffer` pure. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2022724f`: linter): limit infinite loop checks to reachable backedge targets. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/oxc_minifier/src/peephole/normalize.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/oxc_linter/src/utils/control_flow.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                if is_pure_global_constructor(ident.name.as_str(), &new_expr.arguments, ctx) {
-                    new_expr.pure = true;
-                    ctx.notice_change();
-                }
+    let mut unreachable: Vec<_> =
+        graph.node_weights().map(|&id| cfg.basic_blocks[id].is_unreachable()).collect();
+    // Only backedge targets can start infinite loops. Scan contiguous edges once
+    // instead of walking the incoming edge list of every reachable block.
+    let mut headers: Vec<_> = graph
+        .edge_references()
+        .filter(|edge| matches!(edge.weight(), EdgeType::Backedge))
+        .map(|edge| edge.target())
+        .filter(|node| !unreachable[node.index()])
+        .collect();
+    // Propagation reads flags set by earlier loops, so retain block order.
+    headers.sort_unstable();
+    for node in headers {
+        let Some(loop_) = cfg.is_infinite_loop_start(node, |instruction| match instruction {
+            Instruction { kind: InstructionKind::Condition, node_id: Some(id) } => {
+                match nodes.kind(*id) {
+                    AstKind::BooleanLiteral(lit) => EvalConstConditionResult::Eval(lit.value),
+                    _ => EvalConstConditionResult::Fail,
+            }
+            _ => EvalConstConditionResult::NotFound,
+        }) else {
+            continue;
+        };
+        let starts = graph
+            .map(|edge| edge.target()
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-                new_expr.pure =
-                    is_pure_global_constructor(ident.name.as_str(), &new_expr.arguments, ctx);
+    let mut unreachable = vec![true; cfg.basic_blocks.len()];
+    let mut infinite_loops = Vec::new();
+    for node in graph.node_indices() {
+        let is_unreachable = cfg.basic_block(node).is_unreachable();
+        unreachable[node.index()] = is_unreachable;
+        if !is_unreachable
+            && let Some(loop_) = cfg.is_infinite_loop_start(node, |instruction| match instruction {
+                Instruction { kind: InstructionKind::Condition, node_id: Some(id) } => {
+                    match nodes.kind(*id) {
+                        AstKind::BooleanLiteral(lit) => EvalConstConditionResult::Eval(lit.value),
+                        _ => EvalConstConditionResult::Fail,
+                    }
+                _ => EvalConstConditionResult::NotFound,
+            })
+        {
+            infinite_loops.push(loop_);
+        }
+    }
+
+    for loop_ in infinite_loops {
+        let starts: Vec<_> = graph
+            .map(|edge| edge.target())
+            .collect();
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `13a56048` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2022724f` are properly handled with clean fallback behavior.

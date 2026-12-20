@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-20T23:03:37.973Z",
-    "lastVerified": "2026-12-20T23:03:37.973Z",
+    "lastChecked": "2026-12-20T23:15:56.092Z",
+    "lastVerified": "2026-12-20T23:15:56.092Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -245,9 +245,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-20T22:22:04.929Z",
+    "lastChecked": "2026-12-20T23:15:56.082Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-20T22:22:04.929Z"
+    "lastVerified": "2026-12-20T23:15:56.082Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -2266,9 +2266,9 @@
   "oceanbase-oceanbase": {
     "name": "oceanbase",
     "officialUrl": "https://github.com/oceanbase/oceanbase",
-    "lastChecked": "2026-12-19T17:40:35.713Z",
+    "lastChecked": "2026-12-20T23:15:53.548Z",
     "revisionIdentifier": "d375c6d7",
-    "lastVerified": "2026-12-19T17:40:35.713Z"
+    "lastVerified": "2026-12-20T23:15:53.548Z"
   },
   "tach-org-tach": {
     "name": "tach",
@@ -2313,8 +2313,8 @@
     "officialUrl": "https://github.com/mitmproxy/mitmproxy",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-20T16:45:44.559Z",
-    "lastVerified": "2026-12-20T16:45:44.559Z",
+    "lastChecked": "2026-12-20T23:15:51.226Z",
+    "lastVerified": "2026-12-20T23:15:51.226Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-mitmproxy-mitmproxy",
@@ -6522,9 +6522,9 @@
   "camptocamp-terraboard": {
     "name": "terraboard",
     "officialUrl": "https://github.com/camptocamp/terraboard",
-    "lastChecked": "2026-12-19T20:15:12.034Z",
+    "lastChecked": "2026-12-20T23:15:49.075Z",
     "revisionIdentifier": "6f6b6b60",
-    "lastVerified": "2026-12-19T20:15:12.034Z"
+    "lastVerified": "2026-12-20T23:15:49.075Z"
   },
   "ytsaurus-ytsaurus": {
     "name": "ytsaurus/ytsaurus",
@@ -7302,9 +7302,9 @@
   "apollographql-apollo-kotlin": {
     "name": "apollo-kotlin",
     "officialUrl": "https://github.com/apollographql/apollo-kotlin",
-    "lastChecked": "2026-12-17T13:34:14.681Z",
+    "lastChecked": "2026-12-20T23:15:46.061Z",
     "revisionIdentifier": "ce7030fd",
-    "lastVerified": "2026-12-17T13:34:14.681Z"
+    "lastVerified": "2026-12-20T23:15:46.061Z"
   },
   "k3s-io-k3s": {
     "name": "k3s",
@@ -8325,14 +8325,14 @@
     "officialUrl": "https://github.com/oxc-project/oxc",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-19T05:39:54.272Z",
-    "lastVerified": "2026-12-19T05:39:54.272Z",
+    "lastChecked": "2026-12-20T23:15:45.951Z",
+    "lastVerified": "2026-12-20T23:15:45.951Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-oxc-project-oxc",
-    "contentHash": "9cf72dfdb4913f27071aa71eee73f12e509c7a0e432796aaa7492c4d3131144b",
+    "contentHash": "bcbb8ce6734465b9c43c4e8718aa9eb663f425fa51c1f4cf03f0a4030411fec4",
     "promotedRulesCount": 1,
-    "recentFixesCount": 8,
+    "recentFixesCount": 12,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -10405,9 +10405,9 @@
   "ugolbck-seofordev": {
     "name": "seofordev",
     "officialUrl": "https://github.com/ugolbck/seofordev",
-    "lastChecked": "2026-12-15T05:26:22.069Z",
+    "lastChecked": "2026-12-20T23:15:43.579Z",
     "revisionIdentifier": "d791e6dd",
-    "lastVerified": "2026-12-15T05:26:22.069Z"
+    "lastVerified": "2026-12-20T23:15:43.579Z"
   },
   "seabdulbasit-musicapp-kmp": {
     "name": "MusicApp-KMP",

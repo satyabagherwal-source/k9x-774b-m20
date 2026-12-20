@@ -20681,3 +20681,4 @@ Every entry in this ledger must capture:
 | `learn-github-lancedb-lancedb` | `https://github.com/lancedb/lancedb` | `29f39574` | Multi-dimensional audit evidence | 2026-12-20T22:52:31.667Z |
 | `learn-github-biomejs-biome` | `https://github.com/biomejs/biome` | `1309b6fd` | Multi-dimensional audit evidence | 2026-12-20T23:03:25.875Z |
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `9f221eac` | Multi-dimensional audit evidence | 2026-12-20T23:03:34.046Z |
+| `learn-github-oxc-project-oxc` | `https://github.com/oxc-project/oxc` | `f8beeed3` | Multi-dimensional audit evidence | 2026-12-20T23:15:47.740Z |

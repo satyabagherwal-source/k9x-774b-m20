@@ -7723,10 +7723,10 @@
     "repository": "oxc-project/oxc",
     "platform": "github",
     "sourceUrl": "https://github.com/oxc-project/oxc",
-    "sourceVersion": "9c2aca20",
+    "sourceVersion": "f8beeed3",
     "license": "MIT",
-    "contentHash": "9cf72dfdb4913f27071aa71eee73f12e509c7a0e432796aaa7492c4d3131144b",
-    "lastHarvestedAt": "2026-12-19T05:39:55.779Z",
+    "contentHash": "bcbb8ce6734465b9c43c4e8718aa9eb663f425fa51c1f4cf03f0a4030411fec4",
+    "lastHarvestedAt": "2026-12-20T23:15:47.740Z",
     "learningId": "learn-github-oxc-project-oxc"
   },
   "pointfreeco-swift-composable-architecture": {
