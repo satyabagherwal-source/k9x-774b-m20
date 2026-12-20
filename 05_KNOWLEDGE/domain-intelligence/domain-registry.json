@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-20T09:51:47.626Z",
+  "last_updated": "2026-12-20T10:12:41.120Z",
   "total_records": 4518,
   "domains": {
     "A": {
@@ -10333,8 +10333,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "5716fcda30a592f955f64642a5cdd8618dec6e237b8ebf3cb54dec0c3b58d285",
-      "created_at": "2026-12-20T09:08:11.289Z"
+      "content_hash": "d830e757d45cbc86bdc68afb0b61c58f4b204bc294754e3b6bcd74f869651588",
+      "created_at": "2026-12-20T10:12:37.857Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -55307,8 +55307,8 @@
       "title": "Content & Information Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zvec-ai-zvec-grep-learnings-content-information-intelligence-zvec-ai-zvec-grep-l.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "78b3442dd466bf7f457e61f5c274522ed261d23f61c5ba161719658b32479f73",
-      "created_at": "2026-12-20T09:08:14.695Z"
+      "content_hash": "0e93cb5050fd95ebbf64c3297aa90b37651889cd646de13ade985e0b4d25bc73",
+      "created_at": "2026-12-20T10:12:41.120Z"
     },
     "DOM-H-918FF851": {
       "record_id": "DOM-H-918FF851",
@@ -76302,8 +76302,8 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zseven-w-openpencil-learnings-architecture-intelligence-zseven-w-openpencil-lear.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "ac712a4e53708a9321245374d2f140eb71dc752e4502cf504e121fbdcd112f5e",
-      "created_at": "2026-12-20T09:51:47.626Z"
+      "content_hash": "4d01f263ab6495ece6373f078a316e6fca7fa332cff897a1227f88526cce5092",
+      "created_at": "2026-12-20T10:12:35.191Z"
     },
     "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core": {
       "record_id": "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core",
