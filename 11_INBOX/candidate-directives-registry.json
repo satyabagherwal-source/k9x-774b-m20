@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T01:23:28.773Z",
+  "last_updated": "2026-12-20T01:36:54.659Z",
   "directives": [
     {
       "id": "CD-001",
@@ -169910,6 +169910,46 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-20",
       "domain_letter": "A"
+    },
+    {
+      "id": "CD-E1NR",
+      "directive_title": "CouchDB replication pulled the design documents",
+      "source_repo": "pubkey-rxdb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-E1NR-couchdb-replication-pulled-the-design-documents.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-20",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-E3YA",
+      "directive_title": "NUC 240 Member Compound Assignment",
+      "source_repo": "nucleoidai-nucleoid-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-E3YA-nuc-240-member-compound-assignment.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-20",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-7B2B9A",
+      "directive_title": "CouchDB replication pulled the design documents",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "pubkey-rxdb",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-7B2B9A-couchdb-replication-pulled-the-design-do.md",
+      "staged_date": "2026-12-20"
+    },
+    {
+      "id": "CD-REV-241508",
+      "directive_title": "NUC 240 Member Compound Assignment",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "nucleoidai-nucleoid",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-241508-nuc-240-member-compound-assignment.md",
+      "staged_date": "2026-12-20"
     }
   ]
 }

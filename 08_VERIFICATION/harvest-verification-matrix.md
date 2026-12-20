@@ -20498,3 +20498,6 @@
 | `CYCLE-20261220-VT8J` | `2026-12-20T01:22:40.963Z` | `react-navigation/react-navigation` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15071` | Yes (`714abcbd...`) |
 | `CYCLE-20261220-VZ53` | `2026-12-20T01:22:48.615Z` | `MaterializeInc/materialize` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15072` | Yes (`2c6d2d00...`) |
 | `CYCLE-2026-12-20-PROJ-EVOLVE` | `2026-12-20T01:23:25.594Z` | `react-navigation-react-navigation` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-462007C9` [Domain H] | Yes (`1a3f1059...`) |
+| `CYCLE-20261220-DC4F` | `2026-12-20T01:36:18.591Z` | `microsoft/FrogNano-4B-2609` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-microsoft-frognano-4b-2609-learnings.md` | Yes (`0034e950...`) |
+| `CYCLE-20261220-DHYQ` | `2026-12-20T01:36:26.162Z` | `pubkey/rxdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15073` | Yes (`c073786e...`) |
+| `CYCLE-20261220-DOAS` | `2026-12-20T01:36:34.372Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`0e3b4e9f...`) |

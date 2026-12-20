@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-20T01:23:29.140Z",
+  "last_updated": "2026-12-20T01:36:55.078Z",
   "total_records": 4499,
   "domains": {
     "A": {
@@ -13089,8 +13089,8 @@
       "title": "Technical Construction Intelligence: pubkey/rxdb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-pubkey-rxdb-technical-construction-intelligence-pubkey-rxdb-core-invariants.md",
       "repository": "pubkey/rxdb",
-      "content_hash": "e8a68716fa2ddeec2b9fd86275dcd47b577ff17cfae2f97ec034c8943d2cfe80",
-      "created_at": "2026-12-16T16:54:01.354Z"
+      "content_hash": "5fd3870df14a21268e7cdc7a581acd0b69182722eca180b9a4dd2671223e0098",
+      "created_at": "2026-12-20T01:36:27.067Z"
     },
     "domain_intelligence-architecture-intelligence-k3s-io-k3s-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-k3s-io-k3s-core-invariants",
@@ -13200,8 +13200,8 @@
       "title": "Technical Construction Intelligence: pubkey-rxdb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-pubkey-rxdb-learnings-technical-construction-intelligence-pubkey-rxdb-learnings-.md",
       "repository": "pubkey-rxdb-learnings",
-      "content_hash": "7bfca0a15c8d7c359ce8db918450e7ca08e64d6d5a714290987269e282f6ba9e",
-      "created_at": "2026-12-16T16:54:17.846Z"
+      "content_hash": "c364c1cb3f44e57d654ff04061c630aa06be7d4a35d14aff153e8019fce255ac",
+      "created_at": "2026-12-20T01:36:52.073Z"
     },
     "domain_intelligence-architecture-intelligence-k3s-io-k3s-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-k3s-io-k3s-learnings-core-invariants",
@@ -18262,8 +18262,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "044724cc79ccd55f1acc1d5a9d489ce025c7baaa24b28c5ae2856b831f75c080",
-      "created_at": "2026-12-19T21:46:22.783Z"
+      "content_hash": "1870d8cd36911308f458e328e3a1e19908f1459a1709bf2dec52785c75449687",
+      "created_at": "2026-12-20T01:36:35.355Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18322,8 +18322,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "5f36aef5566f5e4581e3d4146c165ea2f3a1cd2da674e2067e080f357fa48bea",
-      "created_at": "2026-12-19T13:17:37.293Z"
+      "content_hash": "2d3d5a62b4f055efdd1596576179ddefdd5ddfef8b54a441d0e1bee41cc59b88",
+      "created_at": "2026-12-20T01:36:55.078Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -20447,8 +20447,8 @@
       "title": "Research & Knowledge Intelligence: microsoft/FrogNano-4B-2609 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-microsoft-frognano-4b-2609-research-knowledge-intelligence-microsoft-frognano.md",
       "repository": "microsoft/FrogNano-4B-2609",
-      "content_hash": "79ef5751322ecb59d7c5083f78838ba684dcc1af61bdf3347b032eaef085f1b8",
-      "created_at": "2026-12-12T13:44:50.663Z"
+      "content_hash": "a139fb64d352a32351e1207591b1101137d40066e35fdc6fd467ad0678907d01",
+      "created_at": "2026-12-20T01:36:19.051Z"
     },
     "domain_intelligence-research-knowledge-intelligence-max-sixty-worktrunk-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-max-sixty-worktrunk-core-invariants",
@@ -20516,8 +20516,8 @@
       "title": "Research & Knowledge Intelligence: hf-microsoft-frognano-4b-2609-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-microsoft-frognano-4b-2609-learnings-research-knowledge-intelligence-hf-micro.md",
       "repository": "hf-microsoft-frognano-4b-2609-learnings",
-      "content_hash": "c025db72226413859827bd9cbb4b1a1c50aa565060ae6f8743060331cb03265d",
-      "created_at": "2026-12-12T13:45:02.191Z"
+      "content_hash": "c599474d12cdb55364722a21cb7368b211df807f6d75e7f9186a9930bc4a10d2",
+      "created_at": "2026-12-20T01:36:39.788Z"
     },
     "domain_intelligence-research-knowledge-intelligence-francisring-prism-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-francisring-prism-core-invariants",

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-20T01:23:29.779Z",
+  "last_updated": "2026-12-20T01:36:55.873Z",
   "total_verified_learnings": 9369,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38593,
+  "total_items": 38597,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -218762,8 +218762,8 @@
       "slug": "pubkey-rxdb",
       "platform": "github",
       "source_url": "https://github.com/pubkey/rxdb",
-      "source_version": "f584e513",
-      "content_hash": "8f8a42c15cb1957b9cdb139ca492ca5b557bee30bd5dd64f0ceffa7b23c13466",
+      "source_version": "d9fec06a",
+      "content_hash": "c073786eb496507ac788767b688ba57e723df7375996b53d88ab0d459220b46d",
       "dossier_path": "07_PROJECT_LEARNING/pubkey-rxdb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/pubkey-rxdb-learnings.md",
       "promoted_rules": [
@@ -218836,6 +218836,11 @@
           "number": 14446,
           "title": "generated error messages file, unify SQLite trial messages and docs facts for de",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15073,
+          "title": "CouchDB replication pulled the design documents",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -218843,7 +218848,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T16:54:00.156Z",
+      "verified_at": "2026-12-20T01:36:25.695Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -218885,10 +218890,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-pubkey-rxdb-technical-construction-intelligence-pubkey-rxdb-core-invariants.md",
       "title": "Technical Construction Intelligence: pubkey/rxdb Core Invariants",
       "repository": "pubkey/rxdb",
-      "source_version": "f584e513",
-      "content_hash": "e8a68716fa2ddeec2b9fd86275dcd47b577ff17cfae2f97ec034c8943d2cfe80",
+      "source_version": "d9fec06a",
+      "content_hash": "5fd3870df14a21268e7cdc7a581acd0b69182722eca180b9a4dd2671223e0098",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T16:54:01.354Z"
+      "persisted_at": "2026-12-20T01:36:27.067Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-pubkey-rxdb": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-pubkey-rxdb",
@@ -218897,10 +218902,10 @@
       "relative_path": "12_DECISIONS/ADR-pubkey-rxdb-adr-subsystem-boundary-modular-decoupling-in-pubkey-rxdb.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in pubkey/rxdb",
       "repository": "pubkey/rxdb",
-      "source_version": "f584e513",
-      "content_hash": "95382dea2577cbc7f63aafa3a3a4ba420f1d28133fdf538821c0128e21da6d84",
+      "source_version": "d9fec06a",
+      "content_hash": "88d8ae22220c6295b0c20f687086bc2c6643eecade7e65854b99534ba1e97184",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T16:54:01.761Z"
+      "persisted_at": "2026-12-20T01:36:27.580Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pubkey-rxdb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pubkey-rxdb",
@@ -218909,10 +218914,10 @@
       "relative_path": "08_VERIFICATION/pubkey-rxdb-verification-protocol-empirical-defect-shield-for-pubkey-rxdb.md",
       "title": "Verification Protocol: Empirical Defect Shield for pubkey/rxdb",
       "repository": "pubkey/rxdb",
-      "source_version": "f584e513",
-      "content_hash": "a38675066a5ca9d2bf815c23e1a7a732d8f1e6ccb751438287e966911af42d1b",
+      "source_version": "d9fec06a",
+      "content_hash": "1db68780e165a505f3ee4a3483c34481fe9e239bad63208d68784fdd822a5071",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T16:54:02.058Z"
+      "persisted_at": "2026-12-20T01:36:27.957Z"
     },
     "learn-github-k3s-io-k3s": {
       "learning_id": "learn-github-k3s-io-k3s",
@@ -219094,9 +219099,9 @@
       "title": "Technical Construction Intelligence: pubkey-rxdb-learnings Core Invariants",
       "repository": "pubkey-rxdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "7bfca0a15c8d7c359ce8db918450e7ca08e64d6d5a714290987269e282f6ba9e",
+      "content_hash": "c364c1cb3f44e57d654ff04061c630aa06be7d4a35d14aff153e8019fce255ac",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T16:54:17.846Z"
+      "persisted_at": "2026-12-20T01:36:52.073Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-pubkey-rxdb-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-pubkey-rxdb-learnings",
@@ -219106,9 +219111,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in pubkey-rxdb-learnings",
       "repository": "pubkey-rxdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "0e7ab577368d7573f87aa742254833f5047d104eb43175bdf67e062e14fe869e",
+      "content_hash": "ef80b4a8eb1ecd58f047fb38c335e921751726217100d4431e3c13b761f26539",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T16:54:18.293Z"
+      "persisted_at": "2026-12-20T01:36:52.488Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pubkey-rxdb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pubkey-rxdb-learnings",
@@ -219118,9 +219123,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for pubkey-rxdb-learnings",
       "repository": "pubkey-rxdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "80db4af662336ec150fc4afa58b7e480c9e0953d30bc5f31ca63c0ddd7622d7c",
+      "content_hash": "1456961510c8248cfd2e3a11d73bac335ee57b4e90e22faede0a8083fbffc26c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T16:54:18.572Z"
+      "persisted_at": "2026-12-20T01:36:52.867Z"
     },
     "domain_intelligence-architecture-intelligence-k3s-io-k3s-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-k3s-io-k3s-learnings-core-invariants",
@@ -238201,8 +238206,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "7326a006",
-      "content_hash": "e00af35e13fd296b192b9c9451cd4f70d7cc769a607f6676b7b65cd3ce8a09c3",
+      "source_version": "214c2eac",
+      "content_hash": "0e3b4e9fc7923b538554ff82680c2ccb114982feb5eb6813da5aa1c3aed17b24",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -238932,7 +238937,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T21:46:21.471Z",
+      "verified_at": "2026-12-20T01:36:33.905Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238986,10 +238991,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "7326a006",
-      "content_hash": "e63c633b574c1f6d1f17900c0b3b44f190b9f8643eb1e494971a3d76bbf541cf",
+      "source_version": "214c2eac",
+      "content_hash": "406d8d602b8cca777592288019cf24afe66e74881aca3ef294ecfdedd02cec7f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T21:46:23.470Z"
+      "persisted_at": "2026-12-20T01:36:36.167Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -240579,9 +240584,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "30fe950174ddce698d2e8620481243e71b20b81b1449890587ecf8ac75f95fd2",
+      "content_hash": "57bed1a3b88f95e6229e5c272a85e68520684a68e16fac4e229f1c831cfedde8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T13:17:37.687Z"
+      "persisted_at": "2026-12-20T01:36:55.873Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -241150,10 +241155,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "7326a006",
-      "content_hash": "044724cc79ccd55f1acc1d5a9d489ce025c7baaa24b28c5ae2856b831f75c080",
+      "source_version": "214c2eac",
+      "content_hash": "1870d8cd36911308f458e328e3a1e19908f1459a1709bf2dec52785c75449687",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T21:46:22.783Z"
+      "persisted_at": "2026-12-20T01:36:35.355Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -241175,9 +241180,9 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "5f36aef5566f5e4581e3d4146c165ea2f3a1cd2da674e2067e080f357fa48bea",
+      "content_hash": "2d3d5a62b4f055efdd1596576179ddefdd5ddfef8b54a441d0e1bee41cc59b88",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T13:17:37.293Z"
+      "persisted_at": "2026-12-20T01:36:55.078Z"
     },
     "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
@@ -251837,7 +251842,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/microsoft/FrogNano-4B-2609",
       "source_version": "hf-microsoft-frognano-4b-2609",
-      "content_hash": "358570eb27b443503dac568666b357c9558aea4ffc5e9031a3bdde5b1f193442",
+      "content_hash": "0034e950f19c4d12a498d7f0450d26725dfd1e66202854a1092d51759bea69f2",
       "dossier_path": "07_PROJECT_LEARNING/hf-microsoft-frognano-4b-2609-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-microsoft-frognano-4b-2609-learnings.md",
       "promoted_rules": [
@@ -251862,7 +251867,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T09:04:09.955Z",
+      "verified_at": "2026-12-20T01:36:18.116Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -251879,9 +251884,9 @@
       "title": "Research & Knowledge Intelligence: microsoft/FrogNano-4B-2609 Core Invariants",
       "repository": "microsoft/FrogNano-4B-2609",
       "source_version": "hf-microsoft-frognano-4b-2609",
-      "content_hash": "79ef5751322ecb59d7c5083f78838ba684dcc1af61bdf3347b032eaef085f1b8",
+      "content_hash": "a139fb64d352a32351e1207591b1101137d40066e35fdc6fd467ad0678907d01",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T13:44:50.663Z"
+      "persisted_at": "2026-12-20T01:36:19.051Z"
     },
     "learn-github-max-sixty-worktrunk": {
       "learning_id": "learn-github-max-sixty-worktrunk",
@@ -252160,9 +252165,9 @@
       "title": "Research & Knowledge Intelligence: hf-microsoft-frognano-4b-2609-learnings Core Invariants",
       "repository": "hf-microsoft-frognano-4b-2609-learnings",
       "source_version": "HEAD",
-      "content_hash": "c025db72226413859827bd9cbb4b1a1c50aa565060ae6f8743060331cb03265d",
+      "content_hash": "c599474d12cdb55364722a21cb7368b211df807f6d75e7f9186a9930bc4a10d2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T13:45:02.191Z"
+      "persisted_at": "2026-12-20T01:36:39.788Z"
     },
     "learn-huggingface-francisring-prism": {
       "learning_id": "learn-huggingface-francisring-prism",
@@ -371861,10 +371866,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "7326a006",
-      "content_hash": "97d621cc3a14feed176baa3467e9405f762535c7cda3a6403b93a67bebc0fa67",
+      "source_version": "214c2eac",
+      "content_hash": "12cd41a44cf0ceccb3b3707aec8d0fa002bded7a5a7f91d8bd900103bc571192",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T21:46:23.182Z"
+      "persisted_at": "2026-12-20T01:36:35.791Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -541820,6 +541825,56 @@
       "content_hash": "1e591fe0c2af40e70ebd3efef885e81518abe0dae1b5ee592d179311dcb4ace1",
       "domain_letter": "A",
       "persisted_at": "2026-12-20T01:23:28.773Z"
+    },
+    "rule-15073": {
+      "learning_id": "rule-15073",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15073,
+      "title": "CouchDB replication pulled the design documents",
+      "source_url": "https://github.com/pubkey/rxdb",
+      "source_version": "d9fec06a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T01:36:25.696Z"
+    },
+    "candidate_directive-couchdb-replication-pulled-the-design-documents": {
+      "item_id": "candidate_directive-couchdb-replication-pulled-the-design-documents",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-E1NR-couchdb-replication-pulled-the-design-documents.md",
+      "title": "CouchDB replication pulled the design documents",
+      "repository": "pubkey-rxdb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ceebd01957ad063c2f6f44492f78d4a82c66e3d8dae4483519adcba6fc00cef3",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-20T01:36:51.688Z"
+    },
+    "candidate_directive-nuc-240-member-compound-assignment": {
+      "item_id": "candidate_directive-nuc-240-member-compound-assignment",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-E3YA-nuc-240-member-compound-assignment.md",
+      "title": "NUC 240 Member Compound Assignment",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "aa1db3169d6b966d94cb2627d9966376797d0eeca1d1316a8c8d0eba3f6ccf8c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T01:36:54.659Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucleoid-learnings": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucleoid-learnings",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-learnings-adr-subsystem-boundary-modular-decoupling-in-nucle.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in nucleoidai-nucleoid-learnings",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "96d043286ad547ae5303ecba6bad3a8e4e9e874172fa3f1101c920a2dd162428",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T01:36:55.497Z"
     }
   },
   "ai-builder-brain": {

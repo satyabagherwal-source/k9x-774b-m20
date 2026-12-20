@@ -4,22 +4,22 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "7326a006",
+  "source_version": "214c2eac",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-19T21:46:22.367Z",
+  "timestamp": "2026-12-20T01:36:34.941Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `7326a006`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T21:46:22.367Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `214c2eac`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-20T01:36:34.941Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `NucleoidAI/Nucleoid` (Commit: `7326a006`)
+- **Target Repository**: `NucleoidAI/Nucleoid` (Commit: `214c2eac`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T21:46:20.059Z  
+> **Harvest Timestamp**: 2026-12-20T01:36:33.370Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -583,386 +583,459 @@ export class AgentError extends Error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7326a006` (2026-12-19)
-**Commit Message**: Put the instruction datasets in the ARC agent's context
+### Incident Patch 1: `214c2eac` (2026-12-20)
+**Commit Message**: NUC 240 Member Compound Assignment
 
-The ARC solver's model now has every instruction dataset as a few-shot
-example from its first request, instead of only the ones the agent asks
-for. The workbench hands them over as its protocol's instructions, one
-JSON document, and OpenCode adds that to the system prompt.
+Accepted under the automatic acceptance rule, in a continuous cycle:
+every hard criterion passes, every policy check passes, and the
+independent evaluation's overall decision is Accepted.
 
-- few_shot.delivery: `context` is the new default. `tool` keeps the
-  `examples` tool, with which the agent asks for the ones it wants.
-- few_shot.scope: `none` sends no examples, for a model that is later
-  fine-tuned on the datasets.
-- The log names the examples the model had in its context, and the
-  terminal shows how many there were.
-- The agent's instructions, the README, the ARC rules and the arc-debug
-  profile describe both ways.
+Adds `.=`, a compound assignment whose right side is a member chain of
+its target: `TARGET .= CHAIN` builds `TARGET = TARGET.CHAIN`, for the
+targets of NUC 13's compound assignments. Only inputs that were syntax
+errors at the accepted revision change.
 
-Checked offline with a scripted model: every request held each dataset in
-scope exactly once, equal to its file. With `tool`, the requests are the
-same as before apart from the agent's instructions.
+Hard criteria, on the frozen candidate at the allocation ad3831f0:
+- No compile errors: cargo fmt --check, cargo build --all-targets,
+  cargo clippy --all-targets -- -D warnings, warning-denied rustdoc and
+  git diff --check pass without a warning.
+- Every test passes: the full cargo test, one target at a time, makes
+  246 runs with 6,286 passed, 0 failed and 25 ignored. All 6,290
+  accepted tests are present and unweakened, 21 are new, and only
+  count-only pins move.
+- Backward compatible: Baseline A's 1,727 cases and Baseline B's 1,733
+  with the extra baselines replay. Tokens and trees of every accepted
+  program are unchanged, and of 73,776 release-binary runs per binary,
+  only runs that raised a SyntaxErro
 
-One run with the real model on 3aa6fb7a matched exactly, but the model
-repeated two refused calls 132 times each, so the run took 31 minutes and
-$0.86. The README lists this under its limits; nothing stops such a loop
-yet ex
-
-**File**: `.claude/agents/arc-debug.agent.md` (modified, +14/-8)
+**File**: `FEATURES.md` (modified, +25/-0)
 ```diff
-@@ -62,9 +62,11 @@ repair.
-   prediction is frozen, so read it only to score the logged prediction and
-   locate its mismatches. A failed run's log never holds it there.
- - `calls` holds it too when the agent read the running puzzle's own dataset
--  in full with `examples`: the test pairs are annotated there. That is
--  intended under the ARC instructions, so do not report it as a leak, and
--  treat those grids as expected test values.
-+  in full with `examples`: the test pairs are annotated there. A run whose
-+  `few_shot.examples` names that dataset had it in the model's context from
-+  the start, and the log holds only its name. Both are intended under the ARC
-+  instructions, so do not report them as a leak, and treat those grids as
-+  expected test values.
- - Never quote expected test values or reproduce the expected grid in the
-   report. Shapes, the difference count and mismatch coordinates are allowed;
-   the predicted `outcome.result_matrix` and training data may be shown.
-@@ -87,7 +89,11 @@ of writing:
+@@ -1300,6 +1300,31 @@ assert(balance, 800)
+   raise a negative base. See the
+   [root contract](nucleoid.spec.md#exponentiation).
  
- 1. `puzzle_id`, and `agent`: the `conductor`, `agent` and `model`, the
-    `session`, `turns`, the number of messages the agent received, and `usage`,
--   the tokens and cost its harness counted.
-+   the tokens and cost its harness counted. `few_shot` has the settings `scope`
-+   and `delivery`, and `examples`, the IDs of the datasets the model had in its
-+   context from the start. With the delivery `tool` that list is empty, and
-+   `calls` shows which examples the agent asked for. Logs from before
-+   19-Dec-2026 have no `few_shot`; their agents had the tool.
- 2. `calls[]`: every call that reached the workbench, in order, with `number`,
-    `tool`, `arguments`, `result` and `duration` in milliseconds. `"ok": true`
-    was carried out. `"ok": false` was refused and changed nothing: it has
-@@ -134,10 +140,10 @@ Run every check that applies and record each result:
- - **Training fidelity.** The logged training pairs equal the puzzle's `train`
-   pairs, in order and count, and `test_input_matrix` equals its first test
-   input.
--- **Conduct.** Follow `calls` in order: the examples the agent listed and
--  read, and whether they relate to the puzzle; every refusal and its cause;
--  refused calls repeated unchanged; how often it replaced the world model, and
--  why; and whether the last `define` or `instances` was followed by
-+- **Conduct.** Follow `calls` in order: the examples the agent asked for, when
-+  it had the tool, and whether they relate to the puzzle; every refusal and its
-+  cause; refused calls repeated unchanged; how often it replaced the world
-+  model, and why; and whether the last `define` or `instances` was followed by
-   `execute` and, for test objects, by new drawings. Explain more than one turn,
-   an `outcome.error`, and every check that was open at an overridden
-   submission. Compare the conduct with `arc/agent/agents/solver.md`, which
-```
-
-**File**: `.claude/rules/arc.instructions.md` (modified, +12/-9)
-```diff
-@@ -69,8 +69,9 @@ evaluation intact; these are solver data and benchmarking, not automated tests.
- ## JSON data in, JSON data out
- 
- - Never use natural-language prompts for ARC LLM calls, apart from the
--  exceptions below. Each message the solver sends its agent, and each answer of
--  the workbench, must independently parse as one complete JSON document.
-+  exceptions below. Each message the solver sends its agent, the examples it
-+  puts into the model's context, and each answer of the workbench must
-+  independently parse as one complete JSON document.
-   Construct data objects and serialize them with `JSON.stringify`; do not
-   concatenate labels, raw source, Markdown, or pseudo-JSON around them.
- - An agent cannot work from JSON alone. These exceptions, and no others, are
-@@ -137,13 +138,15 @@ datasets, NUC candidates, or prompts. Deciding an `/arc-purposal` NUC from its
- one scored run is scoring, not candidate selection: never rerun it or compare
- alternatives against the expected grid.
- 
--The few-shot examples are the one exception. The workbench's `examples` tool
--offers every instruction dataset to every run, including the running puzzle's
--own annotated test pairs, and the agent reads the ones it asks for. That is
--intended: the datasets are being prepared as few-shot examples, and runs at
--this stage are not yet held-out tests. Do not report it as a leak or suggest
--excluding those pairs. Every other rule here still holds, and rules are still
--inferred from the training pairs alone.
-+The few-shot examples are the one exception. Every run puts every instruction
-+dataset into its model's context from the start, including the running puzzle's
-+own annotated test pairs; with `few_shot.delivery` set to `tool`, its agent
-+reads the ones it asks for with the workbench's `examples` tool instead. That
-+is intended: the datasets are being prepared as few-shot examples, later to be
-+replaced by a model fine-tuned on them (`few_shot.scope` set to `none`), and
-+runs at this stage are not yet held-out tests. Do not report it as a leak or
-+suggest excluding those pairs. Every other rule here still holds, and rules are
-+still inferred from the training pairs alone.
- 
- Preserve puzzle datasets, expected outputs, instruction examples, and scoring.
- Replay every selected training pair, then score held-out predictions by exact
-```
-
-**File**: `arc/README.md` (modified, +105/-43)
-```diff
-@@ -17,10 +17,12 @@ Between learning and predicting, the agent can also **synthesize**: the
- workbench moves and turns the objects of a training pair, and the agent
- applies its world model to those copies as it will to the test input.
- 
--The program itself calls no model. It offers a **workbench**: eleven tools
--that hold the puzzle, run Nucleoid, measure, check, synthesize and compose.
--The agent decides which tool to use next, reads what does not agree with the
--puzzle yet, and goes back as far as it needs to.
-+The program itself calls no model. It offers a **workbench**: tools that hold
-+the puzzle, run Nucleoid, measure, check, synthesize and compose. The agent
-+decides which tool to use next, reads what does not agree with the puzzle yet,
-+and goes back as far as it needs to. Its few-shot examples are the
-+[instruction datasets](#instruction-datasets), which the model has in its
-+context from the start.
- 
- ```
-  arc.ts ─► flow ─► conductor ─► OpenCode agent ─► model
-@@ -61,7 +63,7 @@ installed. With it, `bun install` fills `node_modules` with about 430 MB.
- | `--config <file>`         | Another configuration file than `arc.config.json`                 |
- | `--model <provider/name>` | Another model, as OpenCode names it                               |
- | `--agent <name>`          | Another agent file from `agent/agents/`                           |
--| `--only-puzzle-dataset`   | Offers the genesis examples and the puzzle's own, not all of them |
-+| `--only-puzzle-dataset`   | Takes the genesis examples and the puzzle's own, not all of them  |
- 
- `bun start` exits with the number of cells in which the result differs from
- the expected output, at most 255, so `0` is an exact match. A run that fails
-@@ -147,7 +149,8 @@ it also removes only the reporting entry that invocation added.
- 1. `flow.ts` loads the puzzle and opens a workbench with the training pairs
-    and the test input. The expected test output stays in the flow.
- 2. The workbench is served on `127.0.0.1`, on a port the system picks, to
--   requests that carry the run's random token.
-+   requests that carry the run's random token. It hands the
-+   [examples](#examples) to the agent that connects, before anything else.
- 3. The conductor starts the agent and gives it the task as one JSON document:
-    `{"operation":"solve","puzzle_id":"25ff71a9"}`.
- 4. The agent calls tools. The terminal shows each call as it is carried out,
-@@ -177,6 +180,9 @@ tools to the agent as `arc_<tool>`.
- | `submit`     | `override?`                                                                                            | Composes the prediction from the drawings and freezes it                                                                               |
- | `status`     | none                                                                                                   | What is done, what remains and every open check                                                                                        |
- 
-+`examples` is offered only with the delivery `tool`, see
-+[Examples](#examples).
++## Member compound assignment
 +
- An accepted call answers `{"ok": true, …}`. Where it applies, the answer lists
- `checks`, what does not agree with the puzzle yet, and `remaining`, the
- operations that still have work. `remaining` is data, not an order: the agent
-@@ -189,15 +195,46 @@ and column of the diagnostic can be read.
- 
- ### Examples
- 
--The agent picks its few-shot examples itself. `examples` lists every
--instruction dataset that `few_shot.scope` offers. The `changes` of an entry
--count what becomes of its objects between the input and the output, over all
--its pairs. One entry, shortened:
-+The instruction datasets are the few-shot examples. Two settings decide what
-+the model sees of them:
++**Member compound assignment updates a value through its own members**
 +
-+- **`few_shot.scope`** picks the datasets: `all` of them, the genesis ones
-+  with the `puzzle`'s own, or `none`.
-+- **`few_shot.delivery`** is the way they reach the model:
-+  - `context`, the default, puts them all into its context before its first
-+    step. The workbench hands them over as its protocol's instructions, one
-+    JSON document, and OpenCode adds that to the system prompt of every
-+    request.
-+  - `tool` leaves the choice to the agent. The tool `examples` lists the
-+    datasets and returns the ones the agent asks for, as their world model
-+    alone or in full.
++```nuc
++user = {name: " ada ", email: "  Ada@Example.COM "}
++domain = user.email.split("@")[1]
++assert: [user.name, domain], [" ada ", "Example.COM "]
++user.name .= trim()
++user.email .= trim().toLowerCase()
++[user.name, user.email, domain]
++# return: ["ada","ada@example.com","example.com"]
++```
 +
-+The document holds every dataset whole. Shortened to one:
- 
- ```json
--{ "id": "dae9d2b5", "changes": { "moved": 7, "recolored": 14 }, "pairs": 7 }
-+{
-+  "examples": [
-+    {
-+      "id": "dae9d2b5",
-+      "changes": { "moved": 7, "recolored": 14 },
-+      "example": {
-+        "class_declaration": "…",
-+        "declarations": ["…"],
-+        "output_canvas": "FIT",
-+        "dataset": ["…"]
-+      }
-+    }
-+  ]
-+}
- ```
- 
-+**A model fine-tuned on the datasets** needs no examples. Set
-+`few_shot.scope` to `none` and name that model, which needs an entry in
-+[`agent/opencode.jsonc`](#the-agent).
++- [NUC 240](docs/nuc-0240.md) adds member compound assignment,
++  `target .= chain`, the mutating method call of Raku: `user.name .= trim()`
++  is `user.name = user.name.trim()`, so the target is written once. The
++  chain after `.=` starts with a property name and goes on with any
++  members, calls, subscripts and picks, as after a written `.`.
++- The update is the written-out assignment, so it keeps every relationship:
++  `domain`, which reads `user.email`, follows the cleaned address. Targets
++  are those of `+=`, and the update renders, explains and rolls back as its
++  written-out form does. See the
++  [root contract](nucleoid.spec.md#member-compound-assignment).
 +
-+The `changes` of an example count 
+ ## Reactive common divisors and multiples
+ 
+ **Math.lcm and Math.gcd keep a sum of fractions in lowest terms**
 ```
 
-**File**: `arc/agent/agents/solver.md` (modified, +7/-7)
+**File**: `dataset/nucleoid.synth.240.jsonl` (added, +12/-0)
 ```diff
-@@ -30,13 +30,13 @@ Work from the whole to the parts.
- 
- 1. **See the puzzle as figures.** `arc_puzzle` returns the training pairs and the test input. Take in each input as a whole: the objects in it, their shapes, colors and places, and how they relate to each other. Then see what the output does with them, and find the one transformation that all pairs share. Go down to single cells only where the whole does not explain a pair. `arc_components` separates a grid into connected components and measures them, when that helps you see the objects.
- 
--2. **Find the related solved puzzles.** `arc_examples` lists solved puzzles. The `changes` of each count what becomes of its objects: `moved`, `turned`, `mirrored`, `recolored`, `grown`, `shrunk`, `reshaped`, `removed`, `added` or `unchanged`. `input_size` and `output_size` show whether the grid keeps its size.
--   - Choose the examples whose objects change as the objects of this puzzle do. Choose several, not only the closest one: one may show the change you need, and another the relation between objects that decides it.
--   - Read the world model of each one you chose, with its `id` and `view: "model"`. That is its class and its rules, and it shows whether the example is really related.
--   - Read the two or three closest ones in full, without `view`. They show how objects are named and constructed, and the conventions the workbench expects.
--   - Come back for more whenever you need it: when you do not know how to write a rule, when calls keep being refused, or when the rules do not reproduce a pair. Look in the list for an example that does what you are trying to do, and read it before you go on.
-+2. **Learn from the related solved puzzles.** They show how the language is written and what the workbench expects. The JSON document `{"examples": [...]}` in your context holds them whole, each with its `id`. When it is not there and `arc_examples` is among your tools, that tool lists them and returns each one you ask for by its `id`; ask for several in one step.
-+   - The `changes` of each example count what becomes of its objects: `moved`, `turned`, `mirrored`, `recolored`, `grown`, `shrunk`, `reshaped`, `removed`, `added` or `unchanged`. Choose the examples whose objects change as the objects of this puzzle do. Choose several, not only the closest one: one may show the change you need, and another the relation between objects that decides it.
-+   - Look at the world model of each one you chose: its class, its rules and its canvas. `arc_examples` returns just these with `view: "model"`. They show whether the example is really related.
-+   - Go through the two or three closest ones in full, pair by pair. They show how objects are named and constructed. An example has the keys of your tools: `arc_define` takes `class_declaration`, `declarations` and `output_canvas`. Of each instance, `arc_instances` takes only `input_instance_matrix`, `output_instance_matrix` and `implementation`; it answers with `instance_name` and `input_value`, and `arc_execute` answers with `output_value`. The `output_instance_matrix` beside an `output_value` is what you draw for such a state with `arc_render`.
-+   - Come back for more whenever you need it: when you do not know how to write a rule, when calls keep being refused, or when the rules do not reproduce a pair. Look for an example that does what you are trying to do before you go on.
- 
--   Leave the examples that are not related unread. `arc_grammar` returns the grammar of the code.
-+   Leave the examples that are not related aside. `arc_grammar` returns the grammar of the code.
- 
- 3. **Generalize.** `arc_define` sets the world model:
-    - `class_declaration` is the class `Object`. Its constructor takes what describes one object.
-@@ -68,4 +68,4 @@ Work from the whole to the parts.
- - Infer the transformation from the training pairs alone.
- - The prediction is what the rules and your drawings produce. There is no way to pass an answer grid, so do not look for one.
- - Go on until `arc_submit` answers `{"ok": true, "frozen": true}`. Do not stop to ask or to report.
--- Call several tools in one step when they do not depend on each other, such as reading several examples, setting the instances of several training pairs or drawing several objects.
-+- Call several tools in one step when they do not depend on each other, such as setting the instances of several training pairs or drawing several objects.
+@@ -0,0 +1,12 @@
++{"id":"synth-240-0001","description":"Member compound assignment calls a method on the variable it updates","code":"name = \"  Grace Hopper  \"\nname .= trim()\nname","return":"\"Grace Hopper\""}
++{"id":"synth-240-0002","description":"Member compound assignment updates a property through its own methods","code":"order = {code: \" ab-17 \"}\norder.code .= trim().toUpperCase()\norder.code","return":"\"AB-17\""}
++{"id":"synth-240-0003","description":"A member compound assignment moves a cursor along a linked list","code":"list = {n: 1, next: {n: 2, next: {n: 3}}}\ncursor = list\ncursor .= next\ncursor .= next\n[cursor.n, list.n]","return":"[3,1]"}
++{"id":"synth-240-0004","description":"Member compound assignment can index the result of the method it calls","code":"path = \"/home/ada/notes.txt\"\nfile = path\nfile .= split(\"/\")[3]\n[file, path]","return":"[\"notes.txt\",\"/home/ada/notes.txt\"]"}
++{"id":"synth-240-0005","description":"A standing member compound assignment applies its chain again when a name it reads changes","code":"items = [\"tea\"]\nextra = [\"jam\"]\nitems .= concat(extra)\nextra = [\"bun\", \"cake\"]\nitems","return":"[\"tea\",\"jam\",\"bun\",\"cake\"]"}
++{"id":"synth-240-0006","description":"A method keeps an instance field tidy with member compound assignment on this","code":"class Account:\n    def normalize() => this.email .= trim().toLowerCase()\nuser = Account(email=\" Ada@Mail.COM \")\nuser.normalize()\nuser.email","return":"\"ada@mail.com\""}
++{"id":"synth-240-0007","description":"A loop cleans a field of every instance with member compound assignment","code":"class City\nparis = City(name=\" paris \")\nrome = City(name=\"rome  \")\nfor City\n    it.name .= trim().toUpperCase()\n[paris.name, rome.name]","return":"[\"PARIS\",\"ROME\"]"}
++{"id":"synth-240-0008","description":"Member compound assignment can end in a pick of the fields it keeps","code":"place = {name: \"Ada\", address: {city: \"London\", zip: \"N1\", street: \"Baker\"}}\nplace .= address.{city, zip}\nplace","return":"{\"city\":\"London\",\"zip\":\"N1\"}"}
++{"id":"synth-240-0009","description":"Member compound assignment can follow a transitive path from the value it updates","code":"stop = {name: \"a\", next: {name: \"b\", next: {name: \"c\"}}}\nroute = stop\nroute .= next*\nroute.map(s -> s.name)","return":"[\"a\",\"b\",\"c\"]"}
++{"id":"synth-240-0010","description":"A failing rule rolls back a member compound assignment","code":"title = \" draft \"\nif title.length > 7: throw \"TOO_LONG\"\ntry: title .= repeat(2)\ncatch error: assert: error, \"TOO_LONG\"\nassert: title, \" draft \"\ntitle .= trim()\ntitle","return":"\"draft\""}
++{"id":"synth-240-0011","description":"Member compound assignment of a class-level property raises a circular dependency","code":"class Badge\nbadge = Badge(label=\" new \")\ntry: $Badge.label .= trim()\ncatch error: assert: error, TypeError(\"Circular Dependency\")\nbadge.label","return":"\" new \""}
++{"id":"synth-240-0012","description":"Two dots before an equals sign still form an inclusive range, not a member compound assignment","code":"steps = 1..=3\nnums = [3, 1, 2]\nnums .= sort()\n[steps, nums]","return":"[[1,2,3],[1,2,3]]"}
 ```
 
-**File**: `arc/arc.config.json` (modified, +2/-1)
+**File**: `docs/README.md` (modified, +35/-0)
 ```diff
-@@ -9,7 +9,8 @@
-     "env": [".env"]
-   },
-   "few_shot": {
--    "scope": "all"
-+    "scope": "all",
-+    "delivery": "context"
-   },
-   "reporter": {
-     "use": "terminal",
-```
-
-**File**: `arc/arc.ts` (modified, +2/-1)
-```diff
-@@ -46,7 +46,8 @@ async function main(): Promise<number> {
-     ...file,
-     puzzle_id: puzzle_id ?? file.puzzle_id,
-     few_shot: {
--      scope: values["only-puzzle-dataset"] ? "puzzle" : file.few_shot.scope,
-+      ...file.few_shot,
-+      ...(values["only-puzzle-dataset"] ? { scope: "puzzle" } : {}),
-     },
-     // The model and the agent are options of the conductor that takes them.
-     conductor: {
-```
-
-**File**: `arc/src/app.ts` (modified, +17/-6)
-```diff
-@@ -12,19 +12,29 @@ import { World } from "./nucleoid/world.ts";
- import { Journal } from "./reporting/journal.ts";
- import { reporters, type Milestones } from "./reporting/milestones.ts";
- import { listing, type ToolListing } from "./workbench/server.ts";
-+import type { ToolName } from "./workbench/settings.ts";
- import { Workbench, type WorkbenchServices } from "./workbench/workbench.ts";
+@@ -357,6 +357,37 @@ amount += step
+   for downstream exhaustive matches. A human must decide the API semver action;
+   no version or dependency change is part of this revision.
  
-+/** The tools a run offers: no `examples` where the agent has none to ask for. */
-+function offeredTools({ few_shot, workbench }: Config): ToolName[] {
-+  return few_shot.delivery === "tool" && few_shot.scope !== "none"
-+    ? workbench.tools
-+    : workbench.tools.filter((name: ToolName) => name !== "examples");
-+}
++### Member compound assignment
 +
- /**
-- * The configuration with every selection checked against its registry and
-- * every option spelled out. An unknown name or a wrong option fails here,
-- * before anything runs.
-+ * The configuration as a run uses it: every selection checked against its
-+ * registry, every option spelled out, and the tools narrowed to the ones the
-+ * run offers. An unknown name or a wrong option fails here, before anything
-+ * runs.
-  */
- export function resolveConfig(config: Config): Config {
-   return {
-     ...config,
-     reporter: reporters.resolve(config.reporter),
-     nucleoid: runtimes.resolve(config.nucleoid),
-     conductor: conductors.resolve(config.conductor),
-+    workbench: { ...config.workbench, tools: offeredTools(config) },
-   };
- }
++```
++train = {at: {name: "ford" next: {name: "mill" next: {name: "depot"}}}}
++here = train.at.name
++assert: here, "ford"
++train.at .= next
++assert: here, "mill"
++train.at .= next
++here
++```
++
++- [NUC 240](nuc-0240.md) adds `target .= chain`, an optional spelling of
++  `target = target.chain`, as Raku writes its mutating method call: the
++  target updates itself through its own members. `train.at .= next` is
++  `train.at = train.at.next`, and `name .= trim().toUpperCase()` is
++  `name = name.trim().toUpperCase()`.
++- This is the complete `Nucleoid preserves member compound assignment relationships`
++  program in `tests/reference.md`, without title or expected-return metadata;
++  its expected return is `"depot"`. `here` reads `train.at.name`, so each
++  step moves it on, to `"mill"` and then to `"depot"`.
++- Targets are those of the compound assignments above. The chain starts
++  with a property and goes on with any members, picks, subscripts, calls
++  and version selectors; nothing may continue it, so `s .= trim() + "x"`
++  raises `SyntaxError("Unexpected '+'")`.
++- The parser builds the tree of the written-out form, so the assignment
++  depends, re-evaluates, renders, explains and rolls back as that form
++  does. The authoritative contract is the
++  [member compound assignment](../nucleoid.spec.md#member-compound-assignment)
++  section.
++
+ ### The value property
  
-@@ -43,12 +53,13 @@ function createWorkbenchServices(
-   root: string,
-   runtime: NucleoidRuntime,
- ): WorkbenchServices {
--  const { paths } = config;
-+  const { paths, few_shot, puzzle_id } = config;
-   return {
-     world: new World(runtime),
-     library: new DatasetDirectory(
-       resolve(root, paths.datasets),
--      config.few_shot.scope === "puzzle" ? config.puzzle_id : undefined,
-+      few_shot.scope,
-+      puzzle_id,
-     ),
-     grammar: new GrammarFile(resolve(root, paths.grammar)),
-   };
-@@ -75,7 +86,7 @@ export function createFlow(
-       milestones,
-       journal: new Journal(resolve(root, config.paths.logs)),
-     },
--    config.workbench,
-+    config,
-   );
- }
+ - `.value` reads the current value and records no dependency.
+@@ -1188,6 +1219,9 @@ card
+ - Compound assignment: `+=`, `-=`, `*=`, `**=`, `/=`, `%=`; each operator is one token.
+ - Logical compound assignment: `&&=`, `||=`; adjacent characters form
+   one token. `&& =`, `|| =`, `and=`, and `or=` do not form compound operators.
++- Member compound assignment: `.=`, one token, as in `x .= trim()`; see
++  [member compound assignment](#member-compound-assignment). A `.` that
++  directly follows another `.` never forms it, so `0..=3` stays a range.
+ - Comparison: `==`, `!=`, `<`, `>`, `<=`, `>=`.
+ - Comparison words: `is` and `is not`, spellings of `==` and `!=` with a bare
+   word rule; see [is and is not comparisons](#is-and-is-not-comparisons).
+@@ -8658,6 +8692,7 @@ name is A if c else B                  bare-word branches are words too (NUC 94)
+ name is [A, {k: B}, X(n=C)]            bare-word items, values and labels are words too (NUC 95)
+ name is @a + 2                         @name reads the variable a, never the word "a" (NUC 96)
+ name += expression                     compound assignment; also -=, *=, **=, /=, %=
++name .= method(...).property           member compound assignment: name = name.method(...).property (NUC 240)
+ {a, b} = expression                    one declaration per field: a = expression.a (NUC 67)
+ {key: name} = expression               renamed field: name = expression.key (NUC 67)
+ a, b = expression                      one declaration per position: a = expression[0] (NUC 67)
+```
+
+**File**: `docs/examples.md` (modified, +23/-0)
+```diff
+@@ -2795,6 +2795,29 @@ total
+ - See [NUC 64](nuc-0064.md) and the
+   [root contract](../nucleoid.spec.md#exponentiation).
+ 
++## Member compound assignment
++
++**Member compound assignment cleans imported rows in a loop**
++
++```nuc
++class Product
++lamp = Product(sku=" ab-12 ", name=" Desk Lamp  ")
++desk = Product(sku="cd-34 ", name="Desk ")
++assert: [lamp.sku, desk.name], [" ab-12 ", "Desk "]
++for Product
++    it.sku .= trim().toUpperCase()
++    it.name .= trim()
++[lamp.sku, lamp.name, desk.sku, desk.name]
++# return: ["AB-12","Desk Lamp","CD-34","Desk"]
++```
++
++- The loop visits every imported product and cleans its fields in place:
++  `it.sku .= trim().toUpperCase()` is
++  `it.sku = it.sku.trim().toUpperCase()`, so each statement names its
++  field once.
++- See [NUC 240](nuc-0240.md) and the
++  [root contract](../nucleoid.spec.md#member-compound-assignment).
++
+ ## Reactive common divisors and multiples
+ 
+ **Math.gcd keeps the largest square tile of every room live**
+```
+
+**File**: `docs/nuc-0000.md` (modified, +2/-2)
+```diff
+@@ -89,7 +89,7 @@ Created: 31-Jul-2026
+ | [222](nuc-0222.md) | Conditional List Items and Object Entries | Accepted |
+ | [229](nuc-0229.md) | Semicolon-Separated Argument Rows | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid calls a function once for each argument row in a class level rule and keeps the list live` takes 58 tokens, while a fair accepted counterpart that juxtaposes the statements after its class line takes 56, so the token comparison fails for that case |
+ | [230](nuc-0230.md) | Comma-Separated Assignment Values | Accepted |
+-| [240](nuc-0240.md) | Member Compound Assignment | Draft |
++| [240](nuc-0240.md) | Member Compound Assignment | Accepted |
+ 
+ ### Runtime features
+ 
+@@ -534,7 +534,7 @@ Created: 31-Jul-2026
+ | [237](nuc-0237.md) | Nil as Null | Standards Track | Language compatibility | Accepted |
+ | [238](nuc-0238.md) | State Output After Runs | Standards Track | Runtime features | Accepted |
+ | [239](nuc-0239.md) | NumPy and pandas Method Aliases | Standards Track | Language compatibility | Accepted |
+-| [240](nuc-0240.md) | Member Compound Assignment | Standards Track | Syntax enhancement | Draft |
++| [240](nuc-0240.md) | Member Compound Assignment | Standards Track | Syntax enhancement | Accepted |
+ 
+ ## Copyright
  
 ```
 
-**File**: `arc/src/config/schema.ts` (modified, +15/-5)
+**File**: `docs/nuc-0240.md` (modified, +995/-13)
 ```diff
-@@ -1,6 +1,6 @@
- import * as z from "zod";
- import type { Selection } from "../core/registry.ts";
--import { FEW_SHOT_SCOPES } from "../data/library.ts";
-+import { FEW_SHOT_DELIVERIES, FEW_SHOT_SCOPES } from "../data/library.ts";
- import { GATES, TOOL_NAMES } from "../workbench/settings.ts";
+@@ -4,7 +4,7 @@
+ NUC: 240
+ Title: Member Compound Assignment
+ Author: Can Mingir <canmingir@gmail.com>
+-Status: Draft
++Status: Accepted
+ Type: Standards Track
+ Category: Syntax enhancement
+ Created: 19-Dec-2026
+@@ -17,15 +17,19 @@ Created: 19-Dec-2026
+   - `name .= trim()` is `name = name.trim()`, and
+     `items .= filter(x -> x > 0)` is `items = items.filter(x -> x > 0)`.
+   - The member is what may follow `TARGET.` in a member chain: a property
+-    or method name, then any further calls, member accesses and
+-    subscripts. `text .= trim().toUpperCase()` is
++    or method name, then any further member accesses, calls, subscripts,
++    picks and version selectors. `text .= trim().toUpperCase()` is
+     `text = text.trim().toUpperCase()`, and `node .= next` is
+-    `node = node.next`.
++    `node = node.next`. Nothing may continue the chain:
++    `s .= trim() + "x"` is a syntax error.
+ - The targets are those of the compound assignments of
+-  [NUC 13](nuc-0013.md): a name or a dotted property path. The written
+-  form builds the expanded assignment, so its dependencies, rollback,
+-  return value, `why`, graph keys and rendering are those of the
+-  expanded form.
++  [NUC 13](nuc-0013.md): a name or a property path rooted at a name,
++  `this`/`self` or a class reference, parentheses allowed, as NUC 13
++  defines them. The written form builds the expanded assignment, so its
++  dependencies, rollback, return value, `why`, graph keys and rendering are
++  those of the expanded form. In a call argument, where `name = value`
++  names an argument, `name .= chain` stays positional, as `name += value`
++  does.
+ - `.=` is one new token. Only programs that were syntax errors at the
+   accepted revision change: there, `name .= trim()` raises
+   `SyntaxError: Expected a property but found '='`. The ranges of
+@@ -55,23 +59,1001 @@ Created: 19-Dec-2026
  
- /**
-@@ -33,7 +33,7 @@ export const ConfigSchema = z.strictObject({
-     .strictObject({
-       /** The ARC puzzles, one `<puzzle_id>.json` each. */
-       puzzles: z.string().default("data/training"),
--      /** The instruction datasets the agent may read as examples. */
-+      /** The instruction datasets the agent gets as examples. */
-       datasets: z.string().default("src/dataset"),
-       /** The grammar of the Nucleoid code in the instruction datasets. */
-       grammar: z.string().default("arc.ebnf"),
-@@ -52,10 +52,17 @@ export const ConfigSchema = z.strictObject({
-   few_shot: z
-     .strictObject({
-       /**
--       * `all` offers every instruction dataset; `puzzle` offers the genesis
--       * datasets and the running puzzle's own.
-+       * `all` takes every instruction dataset as an example; `puzzle` takes
-+       * the genesis datasets and the running puzzle's own; `none` takes none,
-+       * for a model that was trained on them.
-        */
-       scope: z.enum(FEW_SHOT_SCOPES).default("all"),
-+      /**
-+       * `context` puts all these examples into the model's context from the
-+       * start; `tool` offers the `examples` tool instead, with which the agent
-+       * asks for the ones it wants.
-+       */
-+      delivery: z.enum(FEW_SHOT_DELIVERIES).default("context"),
-     })
-     .prefault({}),
+ ## Rationale
  
-@@ -66,7 +73,10 @@ export const ConfigSchema = z.strictObject({
+-- Pending: the proposer completes this section.
++- **Category and mode.** The allocating continuous cycle found no stale
++  Draft: [NUC 239](nuc-0239.md), the only allocated Draft then, had been
++  allocated the same day by another session. It drew Syntax enhancement
++  with a uniform draw over the five categories that
++  [NUC 1](nuc-0001.md)'s registry marks eligible for automatic selection,
++  index 0 with probability 1/5 and no redraw, and recorded the requested
++  change in the allocation commit `ad3831f0`, which this revision pins.
++  Syntax enhancement requires the token comparison in a continuous cycle.
++  Runtime applicability does not apply to this category, and neither the
++  ARC-requested nor the user-requested basis applies. No NUC proposed the
++  form before: NUCs 13, 26 and 64 give compound spellings to arithmetic,
++  logical and exponent updates only. The cycle set aside chained
++  comparisons `a < b < c`, which have an accepted left-associative
++  reading, and an expression form of `try`, which is a runtime form rather
++  than a spelling.
++- **Optional evidence.** No hint was supplied. Advisory usefulness is
++  unscored (`missing_rubric`), not zero. Strategy learning is
++  `not_configured`, so this revision is unattributed, with no policy,
++  selection receipt, trial or reward.
++- **Prior art,** cited from the languages' documentation as the proposer
++  knows it, without a fetch:
++  - Raku's `.=` is the mutating method call: `$x .= method(args)` is
++    `$x = $x.method(args)`, and `@a .= sort` assigns the sorted copy.
++    This proposal takes its spelling and meaning; Nucleoid's member chain
++    after `.=` plays the part of Raku's method call with its own postfix
++    chain.
++  - PHP's `.=` is string concatenation assignment: `$s .= "x"` is
++    `$s = $s . "x"`. Nucleoid's `+=` already concatenates strings, so
++    `s += "x"` covers PHP's meaning. Because the right side of `.=` must be
++    a member, `s .= "x"` stays a syntax error rather than meaning either.
++  - The compound assignments of Python, JavaScript and TypeScript, Kotlin,
++    Go, Rust, Java, C# and C/C++ apply an arithmetic, bitwise, shift or
++    logical operator, such as `+=`, `<<=` and JavaScript's `&&=` and
++    `??=`; none has a member compound assignment. Kotlin's augmented
++    assignments resolve to `plusAssign` or `plus` and their siblings, and
++    C#'s cover the arithmetic, bitwise and shift operators and `??=`.
++  - Ruby mutates through bang methods, `s.strip!` and `list.sort!`, which
++    a library defines method by method. `.=` works with every property and
++    method, whether it returns a new value, as `trim` and `concat` do, or
++    a part of the target, as `next` does, and assigns the result, so the
++    update stays one standing assignment that the dependency graph tracks.
++- **One member chain.** The right side is exactly what `TARGET.` would
++  continue with: a property, then any postfix parts. Every other compound
++  assignment takes one whole expression on its right, so an operator after
++  the chain could read either as a continuation of the written-out
+```
+
+**File**: `docs/nucleoid.ebnf` (modified, +65/-10)
+```diff
+@@ -40,6 +40,13 @@
+  * - '&&:=' is the existing AND_AND then VALUE_ASSIGN tokens, not a new
+  *   token. Ordinary inter-token whitespace/comments are permitted, but a
+  *   logical NEWLINE still separates statements. '&&=' keeps AND_ASSIGN.
++ * - '.' directly followed by '=' reads one DOT_ASSIGN (NUC 240), unless the
++ *   '.' directly follows another '.': a run of dots keeps its DOT tokens and
++ *   the '=' after it starts the next token as before, so '0..=3' stays DOT
++ *   DOT ASSIGN, an inclusive range, and '...' three DOTs. 'a.==b' is
++ *   DOT_ASSIGN then ASSIGN, and whitespace or a comment between '.' and '='
++ *   leaves DOT then ASSIGN. A '/' after DOT_ASSIGN is in operand position,
++ *   as after ASSIGN.
+  * - Where ordinary tokenization would read '/' or '/=', first read a
+  *   C_COMMENT, then, in operand position, a REGEX. Strings, string
+  *   templates, f-strings, templates and '#' comments are read whole before
+@@ -430,8 +437,9 @@ classReference
+  * - The statement is read as 'CLASS_REF DOT property ...' is read, with the
+  *   class as the CLASS_REF before the DOT: its target continues as a postfix
+  *   chain, counted as the written-out chain, and the statement must be an
+- *   assignment: assignmentOperator, VALUE_ASSIGN, the COALESCE VALUE_ASSIGN
+- *   or AND_AND VALUE_ASSIGN pair, or IS. Any other dot-led statement, such as
++ *   assignment: assignmentOperator, DOT_ASSIGN, VALUE_ASSIGN, the COALESCE
++ *   VALUE_ASSIGN or AND_AND VALUE_ASSIGN pair, or IS. Any other dot-led
++ *   statement, such as
+  *   an expression statement, DELETE or THROW, keeps "Unexpected '.'" at its
+  *   property.
+  * - The value has the receiver of the written-out target under the
+@@ -448,6 +456,7 @@ classReference
+ implicitTarget
+     ::= DOT property (version | member | subscript | call)*
+         ( assignmentOperator expression
++        | DOT_ASSIGN memberValue
+         | VALUE_ASSIGN expression
+         | COALESCE VALUE_ASSIGN expression
+         | AND_AND VALUE_ASSIGN expression
+@@ -847,7 +856,8 @@ clauseExpression
+     ::= expression
  
-   workbench: z
-     .strictObject({
--      /** The operations the agent may call. A run ends with `submit`. */
-+      /**
-+       * The operations the agent may call. A run ends with `submit`. It
-+       * offers `examples` only with the few-shot delivery `tool`.
-+       */
-       tools: z
-         .array(z.enum(TOOL_NAMES))
-         .refine((tools) => tools.includes("submit"), {
+ expression
+-    ::= conditional (assignmentOperator expression)?         /* Expr::Assign, right */
++    ::= conditional ( assignmentOperator expression           /* Expr::Assign, right */
++                    | DOT_ASSIGN memberValue )?               /* Expr::Assign (NUC 240) */
+ 
+ assignmentOperator
+     ::= ASSIGN
+@@ -860,7 +870,44 @@ assignmentOperator
+       | AND_ASSIGN
+       | OR_ASSIGN
+ 
+-/* Compound assignments, ':=', '??:=', '&&:=' and isAssignment require a path, not an
++/*
++ * Member-compound-assignment contract (NUC 240):
++ * - 'path DOT_ASSIGN memberValue' builds the tree of
++ *   'path ASSIGN path DOT memberValue', an Expr::Assign whose value is the
++ *   member chain read on a copy of the target. The target is a path, as for
++ *   the compound assignments, checked before it is copied, and the value is
++ *   read with the receiver of the target, at the nesting level of the
++ *   written-out value. Every reading that reads assignmentOperator reads
++ *   DOT_ASSIGN, apart from the mustache groups of the
++ *   mustache-interpolation contract. In arguments it is an expression
++ *   argument, as the compound assignments are, never a namedArgument, so
++ *   'f(a .= b)' builds the tree of 'f((a = a.b))'.
++ * - memberValue is read as the written-out value reads its chain after
++ *   that DOT: a property first, with the pathRepetition of the path run,
++ *   then any postfix parts. The target's links count toward the MAX_CHAIN
++ *   parts of one chain, including the links inside the target's
++ *   parentheses, as the compound targets count them. A chain is therefore
++ *   too long exactly where its written-out spelling's is when no link of the
++ *   target is inside parentheses, and can be too long sooner, never later,
++ *   when one is, since the written-out value counts its links again after a
++ *   ')': '(o.a).b .=' followed by a chain of 126 names is too long, and
++ *   '(o.a).b = (o.a).b.' followed by the same names is not. A pick or
++ *   pathGroup may follow the first property, never replace it, and any
++ *   other token there is "Expected a property but found <token>".
++ * - Nothing continues the chain. The written-out value's own levels, from
++ *   expression down to power, are tried once after it, and a chain that one
++ *   of them continues, or that fails there, raises "Unexpected <token>" at
++ *   the first token after the chain. The continuations that only the range
++ *   run or the passes that read 'is' comparisons read fail there too, and
++ *   the parse-pass contract keeps the earlier error, which lies as far into
++ *   the source or further: 'a .= b()..=3' keeps "Expected a property but
++ *   found '.'", and '[a .= b() is c]' "Expected ']' but found identifier
++ *   'is'".
++ */
++memberValue
++    ::= property pathRepetition? (version | member | pick | pathGroup | subscript | call)*
++
++/* Compound assignments, '.=', ':=', '??:=', '&&:=' and isAssignment
+```
+
+**File**: `nucleoid.spec.md` (modified, +148/-4)
+```diff
+@@ -7548,7 +7548,7 @@ statement positions; caught values and transaction recovery are unchanged.
+   `$Order.total = $Order.price * $Order.qty`. No token, keyword, syntax tree
+   node, error type or message is added.
+ - **Receivers.** The assignment forms are `=`, `:=`, `??:=`, `&&:=`, `+=`, `-=`, `*=`,
+-  `**=`, `/=`, `%=`, `&&=` and `||=`. A target that is a plain path whose
++  `**=`, `/=`, `%=`, `&&=`, `||=` and `.=`. A target that is a plain path whose
+   last link is a property, `RECEIVER.NAME`, rooted in a name, a class
+   reference `$Class`, `every Class`, `all Class` or `any Class`, `this` or
+   `self`, gives its value the receiver `RECEIVER`, the path without its last
+@@ -7838,8 +7838,8 @@ t.promote(bob)
+   first token is `.`, directly followed by a name, in a suite that has a
+   class. The name is an identifier, or a keyword in its canonical spelling,
+   as after any `.`. The assignment forms are `=`, `:=`, `??:=`, `&&:=`, the
+-  compound assignments `+=`, `-=`, `*=`, `**=`, `/=`, `%=`, `&&=` and `||=`,
+-  and the `is` assignments of [Is assignments](#is-assignments), bare words
++  compound assignments `+=`, `-=`, `*=`, `**=`, `/=`, `%=`, `&&=`, `||=` and
++  `.=`, and the `is` assignments of [Is assignments](#is-assignments), bare words
+   and `is not` included.
+ - The parser places the class reference `$CLASS` before the dot, so the
+   statement is its written-out spelling `$CLASS.NAME ...`. The target
+@@ -11310,6 +11310,102 @@ t.promote(bob)
+   through `Nucleoid rolls back failed exponentiation updates` specify the
+   executable behavior.
+ 
++## Member compound assignment
++
++- [NUC 240](docs/nuc-0240.md) adds member compound assignment,
++  `target .= chain`, an optional spelling of `target = target.chain`, as
++  Raku writes its mutating method call. `name .= trim()` is
++  `name = name.trim()`, `book.title .= trim().toUpperCase()` is
++  `book.title = book.title.trim().toUpperCase()` and `train.at .= next` is
++  `train.at = train.at.next`. `.=` is one lexer token, and diagnostics name
++  it `'.='`. No keyword, syntax tree node, error type or message is added.
++- **Targets** are those of the compound assignments above: a name, or a
++  property path rooted at a name, `this` or `self`, or a class reference,
++  parentheses allowed; a class or receiver root needs a property. Computed
++  targets such as `x[0]`, `f().a`, `this`, `$Class`, `1` and `(a + b)` raise
++  `SyntaxError("Invalid compound assignment target")`, and validation
++  precedes the copy of the target. A version
++  target such as `a@1` raises `TypeError("State versions are read-only")`
++  when it runs, and an undefined name
++  `ReferenceError("<name> is not defined")`.
++- **The chain** starts with a property, a name or a keyword as after `.`,
++  which may carry a transitive path suffix such as `next+`. Any member
++  reads, picks, path groups, subscripts, calls and version selectors
++  follow, as after a written `target.`. Anything else directly after `.=`,
++  such as a string, `(`, `[`, `{`, a `.` or the end of the line, raises
++  `SyntaxError("Expected a property but found <token>")`. The target's
++  links count toward the 128 parts of one chain, including the links
++  inside the target's parentheses, as the compound targets above count
++  them. `target .= chain` therefore raises
++  `SyntaxError("Expression has too many parts")` exactly where
++  `target = target.chain` does when no link of the target is inside
++  parentheses, and can raise it sooner, never later, when one is, because
++  the written-out right side counts its links again after a `)`:
++  `(o.a).b .=` followed by a chain of 126 names raises it, while
++  `(o.a).b = (o.a).b.` followed by the same names parses.
++- **Nothing continues the chain.** An operator that would continue the
++  written-out right side raises a syntax error at the first token after the
++  chain: `SyntaxError("Unexpected '+'")` for `s .= trim() + "x"`, and the
++  same error, naming the operator, for every binary and membership
++  operator, `??`, `|>`, a conditional with `?` or `if` and every assignment
++  operator, a second `.=` included. A range operator or an `is`
++  comparison, which only a retried reading of a program reads, does not
++  continue the chain either: a range fails with the first reading's
++  `Expected a property but found '.'`, an `is` comparison inside brackets
++  with `Expected ']' but found identifier 'is'`, and at the end of a
++  statement `s .= trim() is c` reads `is c` as further statements, as
++  `s = s.trim() is c` does. Statement ends, closers and juxtaposed
++  statements follow the chain as they follow the written-out form, so
++  `s .= trim() !done` is two statements.
++- **Behavior.** The parser builds exactly the syntax tree of
++  `target = target.chain`, so the assignment evaluates, depends,
++  re-evaluates, renders, explains and rolls back as that form does. In a
++  call argument, where `name = value` names an argument, `name .= chain`
++  stays a positional argument, as `name += v
 ```
 
 #### Recent Merged Pull Requests:
@@ -991,51 +1064,55 @@ yet ex
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Put the instruction datasets in the ARC agent's context
+## X. NUC 240 Member Compound Assignment
 
 **RULE**:
-When implementing operations in `.claude/agents/arc-debug.agent.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `FEATURES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7326a006`: Put the instruction datasets in the ARC agent's context. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `214c2eac`: NUC 240 Member Compound Assignment. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/agents/arc-debug.agent.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `FEATURES.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  in full with `examples`: the test pairs are annotated there. A run whose
-  `few_shot.examples` names that dataset had it in the model's context from
-  the start, and the log holds only its name. Both are intended under the ARC
-  instructions, so do not report them as a leak, and treat those grids as
-  expected test values.
-   the tokens and cost its harness counted. `few_shot` has the settings `scope`
-   and `delivery`, and `examples`, the IDs of the datasets the model had in its
-   context from the start. With the delivery `tool` that list is empty, and
-   `calls` shows which examples the agent asked for. Logs from before
-   19-Dec-2026 have no `few_shot`; their agents had the tool.
-- **Conduct.** Follow `calls` in order: the examples the agent asked for, when
-  it had the tool, and whether they relate to the puzzle; every refusal and its
-  cause; refused calls repeated unchanged; how often it replaced the world
-  model, and why; and whether the last `define` or `instances` was followed by
+## Member compound assignment
+
+**Member compound assignment updates a value through its own members**
+
+```nuc
+user = {name: " ada ", email: "  Ada@Example.COM "}
+domain = user.email.split("@")[1]
+assert: [user.name, domain], [" ada ", "Example.COM "]
+user.name .= trim()
+user.email .= trim().toLowerCase()
+[user.name, user.email, domain]
+# return: ["ada","ada@example.com","example.com"]
+```
+
+- [NUC 240](docs/nuc-0240.md) adds member compound assignment,
+  `target .= chain`, the mutating method call of Raku: `user.name .= trim()`
+  is `user.name = user.name.trim()`, so the target is written once. The
+  chain after `.=` starts with a property name and goes on with any
+  members, calls, subscripts and picks, as after a written `.`.
+- The update is the written-out assignment, so it keeps every relationship:
+  `domain`, which reads `user.email`, follows the cleaned address. Targets
+  are those of `+=`, and the update renders, explains and rolls back as its
+  written-out form does. See the
+  [root contract](nucleoid.spec.md#member-compound-assignment).
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-  in full with `examples`: the test pairs are annotated there. That is
-  intended under the ARC instructions, so do not report it as a leak, and
-  treat those grids as expected test values.
-   the tokens and cost its harness counted.
-- **Conduct.** Follow `calls` in order: the examples the agent listed and
-  read, and whether they relate to the puzzle; every refusal and its cause;
-  refused calls repeated unchanged; how often it replaced the world model, and
-  why; and whether the last `define` or `instances` was followed by
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7326a006` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `214c2eac` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

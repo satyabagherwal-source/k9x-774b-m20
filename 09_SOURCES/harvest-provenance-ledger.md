@@ -20531,3 +20531,6 @@ Every entry in this ledger must capture:
 | `learn-github-react-navigation-react-navigation` | `https://github.com/react-navigation/react-navigation` | `addc528e` | Multi-dimensional audit evidence | 2026-12-20T01:22:40.970Z |
 | `learn-github-materializeinc-materialize` | `https://github.com/MaterializeInc/materialize` | `b9d735e3` | Multi-dimensional audit evidence | 2026-12-20T01:22:48.622Z |
 | `learn-dom-h-462007c9` | `project://react-navigation-react-navigation` | `addc528e` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-navigation-react-navigation-learnings.md` | 2026-12-20T01:23:25.594Z |
+| `learn-huggingface-microsoft-frognano-4b-2609` | `https://huggingface.co/microsoft/FrogNano-4B-2609` | `hf-microso` | Multi-dimensional audit evidence | 2026-12-20T01:36:18.596Z |
+| `learn-github-pubkey-rxdb` | `https://github.com/pubkey/rxdb` | `d9fec06a` | Multi-dimensional audit evidence | 2026-12-20T01:36:26.167Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `214c2eac` | Multi-dimensional audit evidence | 2026-12-20T01:36:34.377Z |

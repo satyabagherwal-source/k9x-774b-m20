@@ -825,8 +825,8 @@
     "sourceUrl": "https://huggingface.co/microsoft/FrogNano-4B-2609",
     "sourceVersion": "hf-microsoft-frognano-4b-2609",
     "license": "Open-Source",
-    "contentHash": "358570eb27b443503dac568666b357c9558aea4ffc5e9031a3bdde5b1f193442",
-    "lastHarvestedAt": "2026-12-14T09:04:10.378Z",
+    "contentHash": "0034e950f19c4d12a498d7f0450d26725dfd1e66202854a1092d51759bea69f2",
+    "lastHarvestedAt": "2026-12-20T01:36:18.596Z",
     "learningId": "learn-huggingface-microsoft-frognano-4b-2609"
   },
   "hf-hexgrad-kokoro-82m": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "7326a006",
+    "sourceVersion": "214c2eac",
     "license": "Apache-2.0",
-    "contentHash": "e00af35e13fd296b192b9c9451cd4f70d7cc769a607f6676b7b65cd3ce8a09c3",
-    "lastHarvestedAt": "2026-12-19T21:46:21.936Z",
+    "contentHash": "0e3b4e9fc7923b538554ff82680c2ccb114982feb5eb6813da5aa1c3aed17b24",
+    "lastHarvestedAt": "2026-12-20T01:36:34.377Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -2793,10 +2793,10 @@
     "repository": "pubkey/rxdb",
     "platform": "github",
     "sourceUrl": "https://github.com/pubkey/rxdb",
-    "sourceVersion": "f584e513",
+    "sourceVersion": "d9fec06a",
     "license": "Apache-2.0",
-    "contentHash": "8f8a42c15cb1957b9cdb139ca492ca5b557bee30bd5dd64f0ceffa7b23c13466",
-    "lastHarvestedAt": "2026-12-16T16:54:00.554Z",
+    "contentHash": "c073786eb496507ac788767b688ba57e723df7375996b53d88ab0d459220b46d",
+    "lastHarvestedAt": "2026-12-20T01:36:26.167Z",
     "learningId": "learn-github-pubkey-rxdb"
   },
   "karmada-io-karmada": {

@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-MYB4",
-    "timestamp": "2026-12-18T04:28:24.496Z",
-    "repository": "Kuddev/pebrel",
-    "learningId": "learn-github-kuddev-pebrel",
-    "contentHash": "ae5b6cef71c2b30ad1784ceeefbdc976469687d142da2191f0c71ae03ae44c1a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-50UT",
-    "timestamp": "2026-12-18T04:42:27.605Z",
-    "repository": "Ashmotv/H3-Style-Transfer-LoRA",
-    "learningId": "learn-huggingface-ashmotv-h3-style-transfer-lora",
-    "contentHash": "61b55a0c8ecac73a5c50750160cc8d9a45de0e17301c893017dfdc1b08614d0e",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-52YW",
-    "timestamp": "2026-12-18T04:42:30.344Z",
-    "repository": "zeronsh/zeron",
-    "learningId": "learn-github-zeronsh-zeron",
-    "contentHash": "7cc369f13b709c6ae996561a4fd4859aa483e7c3c218e5b0b91e51dae1f20305",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-5AB8",
     "timestamp": "2026-12-18T04:42:39.860Z",
     "repository": "tailscale/tailscale",
@@ -7492,6 +7447,51 @@
     "contentHash": "2c6d2d0090f520b969dc0bcd7b292bfbac9ad9672b6ad25e77e21c17590673a1",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-DC4F",
+    "timestamp": "2026-12-20T01:36:18.591Z",
+    "repository": "microsoft/FrogNano-4B-2609",
+    "learningId": "learn-huggingface-microsoft-frognano-4b-2609",
+    "contentHash": "0034e950f19c4d12a498d7f0450d26725dfd1e66202854a1092d51759bea69f2",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-DHYQ",
+    "timestamp": "2026-12-20T01:36:26.162Z",
+    "repository": "pubkey/rxdb",
+    "learningId": "learn-github-pubkey-rxdb",
+    "contentHash": "c073786eb496507ac788767b688ba57e723df7375996b53d88ab0d459220b46d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-DOAS",
+    "timestamp": "2026-12-20T01:36:34.372Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "0e3b4e9fc7923b538554ff82680c2ccb114982feb5eb6813da5aa1c3aed17b24",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

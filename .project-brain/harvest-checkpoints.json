@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-20T01:22:48.632Z",
+  "last_updated": "2026-12-20T01:36:34.494Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1850,14 +1850,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-microsoft-frognano-4b-2609",
-      "content_hash": "358570eb27b443503dac568666b357c9558aea4ffc5e9031a3bdde5b1f193442",
-      "verified_at": "2026-12-14T09:04:10.387Z",
+      "content_hash": "0034e950f19c4d12a498d7f0450d26725dfd1e66202854a1092d51759bea69f2",
+      "verified_at": "2026-12-20T01:36:18.615Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T09:04:10.387Z"
+      "last_updated": "2026-12-20T01:36:18.615Z"
     },
     "FrancisRing/Prism": {
       "repository": "FrancisRing/Prism",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "e00af35e13fd296b192b9c9451cd4f70d7cc769a607f6676b7b65cd3ce8a09c3",
-      "verified_at": "2026-12-19T21:46:21.947Z",
+      "content_hash": "0e3b4e9fc7923b538554ff82680c2ccb114982feb5eb6813da5aa1c3aed17b24",
+      "verified_at": "2026-12-20T01:36:34.493Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T21:46:21.947Z"
+      "last_updated": "2026-12-20T01:36:34.493Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -4326,14 +4326,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pubkey-rxdb",
-      "content_hash": "8f8a42c15cb1957b9cdb139ca492ca5b557bee30bd5dd64f0ceffa7b23c13466",
-      "verified_at": "2026-12-16T16:54:00.565Z",
+      "content_hash": "c073786eb496507ac788767b688ba57e723df7375996b53d88ab0d459220b46d",
+      "verified_at": "2026-12-20T01:36:26.178Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T16:54:00.565Z"
+      "last_updated": "2026-12-20T01:36:26.178Z"
     },
     "karmada-io/karmada": {
       "repository": "karmada-io/karmada",
