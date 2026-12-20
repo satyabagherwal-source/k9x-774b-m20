@@ -20540,3 +20540,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-nerkyor-qwen3-8-27b-coder390-efficientthink-opus5-5-gpt6astra-grok4-7-dsv4pro-k3-sft-rloo-mtp-dflash2` | `https://huggingface.co/nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2` | `hf-nerkyor` | Multi-dimensional audit evidence | 2026-12-20T02:05:18.322Z |
 | `learn-github-zseven-w-op-studio` | `https://github.com/ZSeven-W/op-studio` | `a05cbad4` | Multi-dimensional audit evidence | 2026-12-20T02:05:20.297Z |
 | `learn-github-feathersjs-feathers` | `https://github.com/feathersjs/feathers` | `8cf71e01` | Multi-dimensional audit evidence | 2026-12-20T02:05:25.516Z |
+| `learn-huggingface-facebook-sam3` | `https://huggingface.co/facebook/sam3` | `hf-faceboo` | Multi-dimensional audit evidence | 2026-12-20T02:20:11.810Z |
+| `learn-github-streetwriters-notesnook` | `https://github.com/streetwriters/notesnook` | `193d9549` | Multi-dimensional audit evidence | 2026-12-20T02:20:19.866Z |

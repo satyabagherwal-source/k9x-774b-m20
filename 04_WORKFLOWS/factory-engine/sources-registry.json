@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-20T02:05:29.874Z",
-    "lastVerified": "2026-12-20T02:05:29.874Z",
+    "lastChecked": "2026-12-20T02:20:24.260Z",
+    "lastVerified": "2026-12-20T02:20:24.260Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -245,9 +245,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-20T01:22:44.246Z",
+    "lastChecked": "2026-12-20T02:20:23.088Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-20T01:22:44.246Z"
+    "lastVerified": "2026-12-20T02:20:23.088Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -313,8 +313,8 @@
     "officialUrl": "https://github.com/microsoft/agent-governance-toolkit",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-19T19:48:42.031Z",
-    "lastVerified": "2026-12-19T19:48:42.031Z",
+    "lastChecked": "2026-12-20T02:20:17.952Z",
+    "lastVerified": "2026-12-20T02:20:17.952Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-microsoft-agent-governance-toolkit",
@@ -1008,12 +1008,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "kong-kubernetes-ingress-controller": {
-    "name": "Kong/kubernetes-ingress-controller",
+    "name": "kubernetes-ingress-controller",
     "officialUrl": "https://github.com/Kong/kubernetes-ingress-controller",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-18T23:03:22.520Z",
-    "lastVerified": "2026-12-18T23:03:22.520Z",
+    "lastChecked": "2026-12-20T02:20:15.484Z",
+    "lastVerified": "2026-12-20T02:20:15.484Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kong-kubernetes-ingress-controller",
@@ -1022,7 +1022,8 @@
     "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "d543d21a"
   },
   "rustls-rustls": {
     "name": "rustls",
@@ -1960,14 +1961,14 @@
     "officialUrl": "https://github.com/streetwriters/notesnook",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-16T17:43:26.770Z",
-    "lastVerified": "2026-12-16T17:43:26.770Z",
+    "lastChecked": "2026-12-20T02:20:17.694Z",
+    "lastVerified": "2026-12-20T02:20:17.694Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-streetwriters-notesnook",
-    "contentHash": "a62793b688be41ef39450e0c3c1a09ebfa540a9361fd9887a4daddfe20083ff5",
+    "contentHash": "4f9ddce78133bc708409d7cdc70b64f7f6ea8bd554ef8e8533aa3be638f8fb67",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3527,9 +3528,9 @@
   "mfontanini-presenterm": {
     "name": "presenterm",
     "officialUrl": "https://github.com/mfontanini/presenterm",
-    "lastChecked": "2026-12-18T09:06:27.955Z",
+    "lastChecked": "2026-12-20T02:20:07.923Z",
     "revisionIdentifier": "aa667f91",
-    "lastVerified": "2026-12-18T09:06:27.955Z"
+    "lastVerified": "2026-12-20T02:20:07.923Z"
   },
   "hf-cloudflare-clef-flash": {
     "name": "Cloudflare/clef-flash",
@@ -4654,12 +4655,12 @@
     "revisionIdentifier": "d0c56578"
   },
   "typedb-typedb": {
-    "name": "typedb/typedb",
+    "name": "typedb",
     "officialUrl": "https://github.com/typedb/typedb",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-18T20:17:42.345Z",
-    "lastVerified": "2026-12-18T20:17:42.345Z",
+    "lastChecked": "2026-12-20T02:20:20.749Z",
+    "lastVerified": "2026-12-20T02:20:20.749Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-typedb-typedb",
@@ -4668,7 +4669,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "50123e71"
   },
   "grpc-grpc-rust": {
     "name": "grpc/grpc-rust",
@@ -8308,12 +8310,12 @@
     "officialUrl": "https://huggingface.co/facebook/sam3",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-14T10:04:25.899Z",
-    "lastVerified": "2026-12-14T10:04:25.899Z",
+    "lastChecked": "2026-12-20T02:20:10.571Z",
+    "lastVerified": "2026-12-20T02:20:10.571Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-facebook-sam3",
-    "contentHash": "2ad59d896d0017753fb5fd815e257321e5f9927d1030b11f85276fb95392b099",
+    "contentHash": "b8891a35b713dbc23d3bff5420d4d6fae772d55c3888a87d7cd5d9725b32a48c",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

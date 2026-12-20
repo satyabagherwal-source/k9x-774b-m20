@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T02:05:34.941Z",
+  "last_updated": "2026-12-20T02:20:30.952Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-20T00:52:25.724Z",
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-20T01:52:00.203Z",
+      "processed_at": "2026-12-20T02:20:28.283Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2198,7 +2198,7 @@
       "staged_for_review": 2
     },
     "streetwriters-notesnook-learnings.md": {
-      "processed_at": "2026-12-16T17:44:12.280Z",
+      "processed_at": "2026-12-20T02:20:25.605Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2778,7 +2778,7 @@
       "staged_for_review": 1
     },
     "hf-facebook-sam3-learnings.md": {
-      "processed_at": "2026-12-14T10:04:49.742Z",
+      "processed_at": "2026-12-20T02:20:24.501Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5118,7 +5118,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 12282,
+  "total_dossiers_evaluated": 12285,
   "total_canonical_promoted": 1104,
-  "total_staged_for_review": 9039
+  "total_staged_for_review": 9041
 }

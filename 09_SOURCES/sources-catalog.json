@@ -625,8 +625,8 @@
     "sourceUrl": "https://huggingface.co/facebook/sam3",
     "sourceVersion": "hf-facebook-sam3",
     "license": "Open-Source",
-    "contentHash": "2ad59d896d0017753fb5fd815e257321e5f9927d1030b11f85276fb95392b099",
-    "lastHarvestedAt": "2026-12-14T10:04:44.927Z",
+    "contentHash": "b8891a35b713dbc23d3bff5420d4d6fae772d55c3888a87d7cd5d9725b32a48c",
+    "lastHarvestedAt": "2026-12-20T02:20:11.810Z",
     "learningId": "learn-huggingface-facebook-sam3"
   },
   "hf-unsloth-qwen3.8-27b-gguf": {
@@ -2833,10 +2833,10 @@
     "repository": "streetwriters/notesnook",
     "platform": "github",
     "sourceUrl": "https://github.com/streetwriters/notesnook",
-    "sourceVersion": "3950391c",
+    "sourceVersion": "193d9549",
     "license": "GPL-3.0",
-    "contentHash": "a62793b688be41ef39450e0c3c1a09ebfa540a9361fd9887a4daddfe20083ff5",
-    "lastHarvestedAt": "2026-12-16T17:43:28.232Z",
+    "contentHash": "4f9ddce78133bc708409d7cdc70b64f7f6ea8bd554ef8e8533aa3be638f8fb67",
+    "lastHarvestedAt": "2026-12-20T02:20:19.866Z",
     "learningId": "learn-github-streetwriters-notesnook"
   },
   "kgateway-dev-kgateway": {

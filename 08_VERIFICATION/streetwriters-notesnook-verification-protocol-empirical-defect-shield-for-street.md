@@ -4,22 +4,22 @@
 {
   "source_repository": "streetwriters/notesnook",
   "source_url": "https://github.com/streetwriters/notesnook",
-  "source_version": "3950391c",
+  "source_version": "193d9549",
   "license": "GPL-3.0",
-  "timestamp": "2026-12-16T17:43:28.584Z",
+  "timestamp": "2026-12-20T02:20:20.397Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-streetwriters-notesnook",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [streetwriters/notesnook](https://github.com/streetwriters/notesnook) (Revision: `3950391c`).  
-> **License**: GPL-3.0 | **Timestamp**: `2026-12-16T17:43:28.584Z`  
+> **Provenance**: Harvested from [streetwriters/notesnook](https://github.com/streetwriters/notesnook) (Revision: `193d9549`).  
+> **License**: GPL-3.0 | **Timestamp**: `2026-12-20T02:20:20.397Z`  
 > **Learning ID**: `learn-github-streetwriters-notesnook`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `streetwriters/notesnook` (Commit: `3950391c`)
+- **Target Repository**: `streetwriters/notesnook` (Commit: `193d9549`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/streetwriters-notesnook-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/streetwriters/notesnook](https://github.com/streetwriters/notesnook))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T17:43:26.770Z  
+> **Harvest Timestamp**: 2026-12-20T02:20:17.694Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A fully open source & end-to-end encrypted note taking alternative to Evernote.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 15075 stars
+- **Stars / Engagement**: 15097 stars
 
 ---
 
@@ -764,11 +764,11 @@ export { JSONStorage };
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #10829** (2026-12-15): **web: reload synced sidebar, vault lock and toolbar settings after sync**
-  *Symptoms*: ## Description The hidden sidebar items (colors and routes) were synced but the app only read them once, in `init()`, which runs before the first sync. On a fresh install the sidebar showed every color until the app was restarted, so users had to hide them again on every reinstall.  `refresh()`, which runs on every completed sync, now also reloads: - the hidden sidebar colors and routes - the vault lock timeout (the vault itself already used the synced value; only the Vault settings screen was stale) - the editor toolbar preset (an editor that was already open kept the old toolbar until it was reopened)  ### QA steps Use a Pro account (hiding sidebar items is a Pro feature) on two clients, A and B, e.g. two browser profiles of the web app, or desktop + web. Run each case on `master` first to confirm it fails, then on this branch.  **1. Fresh install (the reported bug)** 1. On A, right-click a color in the sidebar and uncheck two colors, then right-click again and uncheck one route (e.g. Favorites). Wait for sync to finish. 2. On B, use a fresh profile/incognito window (or a fresh desktop install), log in and wait for the first sync to finish. Do not reload. 3. Expected: the hidden colors and route are not shown in B's sidebar.    On master: they are all visible until B is reloaded.  **2. Hidden sidebar items, live sync** 1. With A and B both logged in and open, hide or unhide a color on A. 2. Expected: B's sidebar updates after it syncs, without a reload.  **3. Vault lock tim
+- **Issue #10857** (2026-12-19): **web: wrap button text in a truncating label like the design**
+  *Symptoms*: ## Description Stacked on #10856. Every button now renders its text the way the design's button does, instead of each call site wrapping it by hand.  - **`Button` in `@notesnook/ui`** wraps plain text children in a new `ButtonLabel`: a span using `text.truncate` (1.2 line height with the `-0.1em` trim), like the design's `.nn-button-label`. Icons and other elements pass through unchanged, so `<Button><Plus /> New note</Button>` only labels the text. - **58 files in `apps/web`** import `Button` from `@notesnook/ui` instead of `@theme-ui/components`. Only the import lines change. - The hand-written label spans in `DialogButton` and the "New note" button are removed, since `Button` now adds the label. - **Type fixes** from the shared button's stricter props:   - Variants and style objects passed to buttons (`DialogButton`, confirm dialog, settings buttons, `Select`, 2FA recovery actions) use the shared button's types.   - Toast's `py: "7px"` becomes `spacing3` (also 7px).   - Off-scale spacing keeps its exact value through logical properties: inbox history copy button (`2px` padding), inbox API key buttons (`8px` padding, `-3.5px` margin), PDF preview page buttons (`-3.5px` margin).   - The table of contents indent moves from `pl` to `paddingInlineStart`. Same in left-to-right text; in right-to-left text it now indents from the right.   - The 2FA method buttons drop `color: "inherit"`; every child sets its own colour. - **Status bar** text-only items (word count, zoom) wrap thei
 
-- **Issue #10815** (2026-12-12): **web: bump version to 3.4.15**
-  *Symptoms*:  ## Description <!-- Add a detailed summary of what this feature/bugfix does -->  ## Type of Change - [ ] Bug fix - [ ] Feature  ## Visuals - [ ] Attached relevant screenshots / screen recording / GIF - [ ] N/A (not a feature or no UI changes)  ## Testing - [ ] Ran all E2E tests - [ ] Ran all integration tests - [ ] Added/updated tests for this change (if needed) - [ ] N/A (tests not needed — explanation provided below)  ### If tests were not added, explain why <!-- explanation -->  ## Platform <!-- Describe which platforms this PR is related to -->  - [ ] Web - [ ] Mobile - [ ] Desktop  ## Sign-off - [ ] QA passed - [ ] UI/UX passed 
+- **Issue #10856** (2026-12-19): **web: match the design's line heights and font sizes in remaining components**
+  *Symptoms*: ## Description Follow-up to #10855. Fixes the line height and font size differences that were still left between the web app and the design, matching each component's design CSS.  - **Group header title** ("Pinned", "Today"…) and **notebook header title** use `text.truncate` with `minWidth: 0`, as in the design. Long titles now end in "…" instead of overflowing. - **New note button**: the text sits in a truncating label span, like the design's button label. - **Tab titles** and the **tag chips under the note title** use the design's 11px (`3xs`) instead of 12px. - **Notebook header description** and **dialog descriptions** use the `text` line height (1.2). Dialog descriptions were 1.4. - **Field labels** and the **notebook header date** drop their own line heights (1.2 and 125%) and inherit 1, like the design.  The editor toolbar and the note content line height are left as they are. The note content difference comes from the editor's line height setting.  ## Type of Change - [ ] Bug fix - [x] Feature  ## Visuals - [ ] Attached relevant screenshots / screen recording / GIF - [ ] N/A (not a feature or no UI changes)  ## Testing - [ ] Ran all E2E tests - [ ] Ran all integration tests - [ ] Added/updated tests for this change (if needed) - [x] N/A (tests not needed — explanation provided below)  ### If tests were not added, explain why Styling-only change. Compared the editor, note context menu and notebook creation screens in the running app with the design: the only line heigh
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -785,215 +785,155 @@ export { JSONStorage };
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a73a2ca6` (2026-12-15)
-**Commit Message**: editor: fix crash on delete at the end of a list item followed by a paragraph (#10785)
+### Incident Patch 1: `cde37068` (2026-12-16)
+**Commit Message**: Merge pull request #10765 from streetwriters/fix/nested-transaction-error
 
-* editor: fix crash on delete at the end of a list item followed by a paragraph
+Fix "cannot start a transaction within a transaction" on web & mobile
 
-Signed-off-by: Kashaf Ansari <[REDACTED_EMAIL]>
-
-* editor: add test for backspace crash after a blockquote (#10630)
-
-Signed-off-by: Kashaf Ansari <[REDACTED_EMAIL]>
-
----------
-
-Signed-off-by: Kashaf Ansari <[REDACTED_EMAIL]>
-
-**File**: `packages/editor/package-lock.json` (modified, +6/-4)
+**File**: `apps/web/src/common/sqlite/wa-sqlite-kysely-driver.ts` (modified, +21/-0)
 ```diff
-@@ -53,6 +53,7 @@
-         "papaparse": "^5.5.3",
-         "prism-themes": "^1.9.0",
-         "prosemirror-codemark": "^0.4.2",
-+        "prosemirror-commands": "1.7.2",
-         "prosemirror-model": "1.25.11",
-         "prosemirror-state": "1.4.4",
-         "prosemirror-transform": "1.12.0",
-@@ -4813,13 +4814,14 @@
-       }
-     },
-     "node_modules/prosemirror-commands": {
--      "version": "1.5.2",
--      "resolved": "https://registry.npmjs.org/prosemirror-commands/-/prosemirror-commands-1.5.2.tgz",
--      "integrity": "sha512-hgLcPaakxH8tu6YvVAaILV2tXYsW3rAdDR8WNkeKGcgeMVQg3/TMhPdVoh7iAmfgVjZGtcOSjKiQaoeKjzd2mQ==",
-+      "version": "1.7.2",
-+      "resolved": "https://registry.npmjs.org/prosemirror-commands/-/prosemirror-commands-1.7.2.tgz",
-+      "integrity": "sha512-q6Q6szxqdu9Xd6EcdKsqXghu5nQdZTpB4Q9yd04WRc7/jt763e/rT60Owh0L1GYY+T46o5rD+9lEN36dZS43tw==",
-+      "license": "MIT",
-       "dependencies": {
-         "prosemirror-model": "^1.0.0",
-         "prosemirror-state": "^1.0.0",
--        "prosemirror-transform": "^1.0.0"
-+        "prosemirror-transform": "^1.10.2"
-       }
-     },
-     "node_modules/prosemirror-dropcursor": {
-```
-
-**File**: `packages/editor/package.json` (modified, +1/-0)
-```diff
-@@ -73,6 +73,7 @@
-     "papaparse": "^5.5.3",
-     "prism-themes": "^1.9.0",
-     "prosemirror-codemark": "^0.4.2",
-+    "prosemirror-commands": "1.7.2",
-     "prosemirror-model": "1.25.11",
-     "prosemirror-state": "1.4.4",
-     "prosemirror-transform": "1.12.0",
-```
-
-**File**: `packages/editor/src/extensions/blockquote/__tests__/blockquote.test.ts` (added, +49/-0)
-```diff
-@@ -0,0 +1,49 @@
-+/*
-+This file is part of the Notesnook project (https://notesnook.com/)
-+
-+Copyright (C) 2023 Streetwriters (Private) Limited
-+
-+This program is free software: you can redistribute it and/or modify
-+it under the terms of the GNU General Public License as published by
-+the Free Software Foundation, either version 3 of the License, or
-+(at your option) any later version.
-+
-+This program is distributed in the hope that it will be useful,
-+but WITHOUT ANY WARRANTY; without even the implied warranty of
-+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+GNU General Public License for more details.
-+
-+You should have received a copy of the GNU General Public License
-+along with this program.  If not, see <http://www.gnu.org/licenses/>.
-+*/
-+
-+import { expect, test } from "vitest";
-+import { createEditor, h } from "../../../../test-utils/index.js";
-+import { Paragraph } from "../../paragraph/paragraph.js";
-+import { Blockquote } from "../blockquote.js";
-+
-+test("hitting backspace at the start of a paragraph after a blockquote and before a horizontal rule", () => {
-+  const el = h("div", [
-+    h("blockquote", [h("p", ["foo"])]),
-+    h("p", ["bar"]),
-+    h("hr"),
-+    h("p", ["qux1"])
-+  ]);
-+  const { editor } = createEditor({
-+    initialContent: el.innerHTML,
-+    extensions: {
-+      paragraph: Paragraph,
-+      blockquote: Blockquote
-+    }
-+  });
-+  // start of "bar"
-+  editor.commands.setTextSelection(8);
-+
-+  editor.view.someProp("handleKeyDown", (f) =>
-+    f(editor.view, new KeyboardEvent("keydown", { key: "Backspace" }))
-+  );
-+
-+  expect(editor.state.doc.toString()).toBe(
-+    'doc(blockquote(paragraph("foo"), paragraph("bar")), horizontalRule, paragraph("qux1"))'
-+  );
-+});
-```
-
-**File**: `packages/editor/src/extensions/list-item/tests/list-item.test.ts` (modified, +35/-0)
-```diff
-@@ -120,3 +120,38 @@ test("inline image as first child in list item", async () => {
+@@ -48,10 +48,13 @@ export class WaSqliteWorkerMultipleTabDriver implements Driver {
+   private connectionMutex = new Mutex();
+   private initializationMutex = new Mutex();
+   private readonly serviceName;
++  private readonly connectionLockName;
++  private releaseConnectionLock?: () => void;
  
-   expect(editor.getHTML()).toMatchSnapshot();
- });
+   constructor(private readonly config: Config) {
+     console.log("multi tab driver", config.dbName);
+     this.serviceName = `${config.dbName}-service`;
++    this.connectionLockName = `${config.dbName}-connection`;
+   }
+ 
+   async init(): Promise<void> {
+@@ -172,16 +175,31 @@ export class WaSqliteWorkerMultipleTabDriver implements Driver {
+     await this.initializationMutex.waitForUnlock();
+     if (this.initializing) {
+       await this.initializationMutex.acquire();
++      await this.#acquireConnectionLock();
+       return this.connection;
+     }
+ 
+     // SQLite only has one single connection. We use a mutex here to wait
+     // until the single connection has been released.
+     await this.connectionMutex.waitForUnlock();
+     await this.connectionMutex.acquire();
++    await this.#acquireConnectionLock();
+     return this.connection;
+   }
+ 
++  #acquireConnectionLock() {
++    return new Promise<void>((resolve) => {
++      navigator.locks.request(
++        this.connectionLockName,
++        () =>
++          new Promise<void>((release) => {
++            this.releaseConnectionLock = release;
++            resolve();
++          })
++      );
++    });
++  }
 +
-+test("hitting delete at the end of the last list item followed by a paragraph and an empty paragraph", () => {
-+  const el = h("div", [
-+    h("ol", [h("li", [h("p", ["Outside"])])]),
-+    h("p", ["Match"]),
-+    h("p")
-+  ]);
-+  const { editor } = createEditor({
-+    initialContent: el.innerHTML,
-+    extensions: {
-+      paragraph: Paragraph,
-+      orderedList: OrderedList,
-+      bulletList: BulletList,
-+      listItem: ListItem,
-+      listKeymap: ListKeymap.configure({
-+        listTypes: [
-+          {
-+            itemName: ListItem.name,
-+            wrapperNames: [BulletList.name, OrderedList.name]
-+          }
-+        ]
-+      })
-+    }
-+  });
-+  // end of "Outside"
-+  editor.commands.setTextSelection(10);
-+
-+  editor.view.someProp("handleKeyDown", (f) =>
-+    f(editor.view, new KeyboardEvent("keydown", { key: "Delete" }))
-+  );
-+
-+  expect(editor.state.doc.toString()).toBe(
-+    'doc(orderedList(listItem(paragraph("Outside")), listItem(paragraph("Match"))), paragraph)'
-+  );
-+});
+   async beginTransaction(connection: DatabaseConnection): Promise<void> {
+     await connection.executeQuery(CompiledQuery.raw("begin"));
+   }
+@@ -195,6 +213,9 @@ export class WaSqliteWorkerMultipleTabDriver implements Driver {
+   }
+ 
+   async releaseConnection(): Promise<void> {
++    const releaseConnectionLock = this.releaseConnectionLock;
++    this.releaseConnectionLock = undefined;
++    releaseConnectionLock?.();
+     this.connectionMutex.release();
+   }
+ 
 ```
 
----
-
-### Incident Patch 2: `3950391c` (2026-12-15)
-**Commit Message**: core: fix crash when searching trash with untitled notes (#10799)
-
-Signed-off-by: Kashaf Ansari <[REDACTED_EMAIL]>
-
-**File**: `packages/core/__tests__/lookup.test.js` (modified, +16/-0)
+**File**: `packages/core/__tests__/db.test.js` (modified, +7/-1)
 ```diff
-@@ -168,6 +168,22 @@ test("search should return restored notes", () =>
-     expect(filtered).toHaveLength(1);
+@@ -19,10 +19,16 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ 
+ import Constants from "../src/utils/constants.ts";
+ import { test, expect } from "vitest";
+-import { databaseTest } from "./utils/index.ts";
++import { createTestDatabase, databaseTest } from "./utils/index.ts";
+ 
+ test("db.host should change HOST", () =>
+   databaseTest().then((db) => {
+     db.host({ API_HOST: "hello world" });
+     expect(Constants.API_HOST).toBe("hello world");
    }));
- 
-+test("search trash should not throw for a trashed note without a title", () =>
-+  databaseTest().then(async (db) => {
-+    const untitledId = await db.notes.add({ title: "will lose its title" });
-+    const titledId = await db.notes.add({ title: "world is a heavy tune" });
-+    await db.notes.moveToTrash(untitledId);
-+    await db.notes.moveToTrash(titledId);
-+    await db
-+      .sql()
-+      .updateTable("notes")
-+      .set({ title: null })
-+      .where("id", "=", untitledId)
-+      .execute();
 +
-+    expect(await db.lookup.trash("heavy tune").ids()).toStrictEqual([titledId]);
-+  }));
-+
- test("search reminders", () =>
-   databaseTest().then(async (db) => {
-     await db.reminders.add({
++test("concurrent db.init calls should initialize the database once", async () => {
++  const db = createTestDatabase();
++  await expect(Promise.all([db.init(), db.init()])).resolves.toBeDefined();
++  expect(db.isInitialized).toBe(true);
++});
 ```
 
-**File**: `packages/core/src/api/lookup.ts` (modified, +1/-1)
+**File**: `packages/core/__tests__/utils/index.ts` (modified, +7/-1)
 ```diff
-@@ -687,7 +687,7 @@ export default class Lookup {
-     for (const item of items) {
-       if (limit !== undefined && results.size === limit) break;
+@@ -54,7 +54,7 @@ const TEST_NOTEBOOK2: Partial<Notebook> = {
+   description: "Test Description 2"
+ };
  
--      const result = match(query, item.title);
-+      const result = match(query, item.title ?? "");
-       if (result.match) {
-         results.set(item.id, { rank: result.score, item });
-       }
+-function databaseTest(type: "memory" | "persistent" = "memory") {
++function createTestDatabase(type: "memory" | "persistent" = "memory") {
+   const dir = path.join(tmpdir(), "notesnook-tests-tmp");
+   if (!existsSync(dir)) mkdirSync(dir, { recursive: true });
+   const dbPath = path.join(dir, `notesnook-${getId()}.sql`);
+@@ -83,6 +83,11 @@ function databaseTest(type: "memory" | "persistent" = "memory") {
+   betterTrigram.load(betterSqliteDb);
+   fts5Html.load(betterSqliteDb);
+   betterSqliteDb.loadExtension(getLoadablePath());
++  return db;
++}
++
++function databaseTest(type: "memory" | "persistent" = "memory") {
++  const db = createTestDatabase(type);
+   return db.init().then(() => db);
+ }
+ 
+@@ -143,6 +148,7 @@ async function loginFakeUser(db) {
+ 
+ export {
+   databaseTest,
++  createTestDatabase,
+   notebookTest,
+   noteTest,
+   IMG_CONTENT,
+```
+
+**File**: `packages/core/src/api/index.ts` (modified, +10/-1)
+```diff
+@@ -372,7 +372,16 @@ class Database {
+     await changeDatabasePassword(this._sql, password);
+   }
+ 
+-  async init() {
++  private initPromise?: Promise<void>;
++  init() {
++    this.initPromise ||= this.initialize().catch((e) => {
++      this.initPromise = undefined;
++      throw e;
++    });
++    return this.initPromise;
++  }
++
++  private async initialize() {
+     if (!this.options)
+       throw new Error(
+         "options not specified. Did you forget to call db.setup()?"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #10829** (2026-12-15): web: reload synced sidebar, vault lock and toolbar settings after sync (@thecodrr)
-- **PR #10815** (2026-12-12): web: bump version to 3.4.15 (@01zulfi)
-- **PR #10814** (2026-12-11): web: update wa-sqlite to fix crash when SQL uses 'now' (@kashaf-ansari-dev)
-- **PR #10813** (2026-12-11): core: fix repeating reminders skipping their first occurrence (NN-1357) (@01zulfi)
-- **PR #10811** (2026-12-11): editor: block javascript: links and isolate tweet embeds (@thecodrr)
-- **PR #10810** (2026-12-11): web: remove redirect query param from auth & plans (@thecodrr)
+- **PR #10857** (2026-12-19): web: wrap button text in a truncating label like the design (@thecodrr)
+- **PR #10856** (2026-12-19): web: match the design's line heights and font sizes in remaining components (@thecodrr)
+- **PR #10855** (2026-12-19): web: match design line heights and keep truncated text from clipping (@thecodrr)
+- **PR #10844** (2026-12-18): web: fix e2e test suite (@01zulfi)
+- **PR #10839** (2026-12-18): web: add clear recents command to command palette (@01zulfi)
+- **PR #10833** (2026-12-16): editor: add option to wrap long lines in code blocks (@01zulfi)
 
 ---
 
@@ -1013,39 +953,51 @@ Signed-off-by: Kashaf Ansari <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. editor: fix crash on delete at the end of a list item followed by a paragraph
+## X. Empirical Invariant Guard in wa-sqlite-kysely-driver.ts
 
 **RULE**:
-When implementing operations in `packages/editor/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in streetwriters/notesnook. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/web/src/common/sqlite/wa-sqlite-kysely-driver.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in streetwriters/notesnook. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a73a2ca6`: editor: fix crash on delete at the end of a list item followed by a paragraph. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cde37068`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/editor/package-lock.json`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/web/src/common/sqlite/wa-sqlite-kysely-driver.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-        "prosemirror-commands": "1.7.2",
-      "version": "1.7.2",
-      "resolved": "https://registry.npmjs.org/prosemirror-commands/-/prosemirror-commands-1.7.2.tgz",
-      "integrity": "sha512-q6Q6szxqdu9Xd6EcdKsqXghu5nQdZTpB4Q9yd04WRc7/jt763e/rT60Owh0L1GYY+T46o5rD+9lEN36dZS43tw==",
-      "license": "MIT",
-        "prosemirror-transform": "^1.10.2"
+  private readonly connectionLockName;
+  private releaseConnectionLock?: () => void;
+    this.connectionLockName = `${config.dbName}-connection`;
+      await this.#acquireConnectionLock();
+    await this.#acquireConnectionLock();
+  #acquireConnectionLock() {
+    return new Promise<void>((resolve) => {
+      navigator.locks.request(
+        this.connectionLockName,
+        () =>
+          new Promise<void>((release) => {
+            this.releaseConnectionLock = release;
+            resolve();
+          })
+      );
+    });
+  }
+
+    const releaseConnectionLock = this.releaseConnectionLock;
+    this.releaseConnectionLock = undefined;
+    releaseConnectionLock?.();
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-      "version": "1.5.2",
-      "resolved": "https://registry.npmjs.org/prosemirror-commands/-/prosemirror-commands-1.5.2.tgz",
-      "integrity": "sha512-hgLcPaakxH8tu6YvVAaILV2tXYsW3rAdDR8WNkeKGcgeMVQg3/TMhPdVoh7iAmfgVjZGtcOSjKiQaoeKjzd2mQ==",
-        "prosemirror-transform": "^1.0.0"
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a73a2ca6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cde37068` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

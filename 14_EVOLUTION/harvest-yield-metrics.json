@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T02:05:25.522Z",
-  "total_cycles_completed": 19267,
-  "total_learnings_persisted": 19267,
-  "total_rules_promoted": 16307,
+  "last_updated": "2026-12-20T02:20:19.874Z",
+  "total_cycles_completed": 19269,
+  "total_learnings_persisted": 19269,
+  "total_rules_promoted": 16308,
   "history": [
-    {
-      "timestamp": "2026-12-19T07:40:05.470Z",
-      "repository": "google/tcmalloc",
-      "learningId": "learn-github-google-tcmalloc",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T07:40:11.778Z",
-      "repository": "TypeWhisper/typewhisper-mac",
-      "learningId": "learn-github-typewhisper-typewhisper-mac",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T07:50:29.234Z",
       "repository": "hexgrad/Kokoro-82M",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-20T02:05:25.522Z",
       "repository": "feathersjs/feathers",
       "learningId": "learn-github-feathersjs-feathers",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T02:20:11.827Z",
+      "repository": "facebook/sam3",
+      "learningId": "learn-huggingface-facebook-sam3",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T02:20:19.874Z",
+      "repository": "streetwriters/notesnook",
+      "learningId": "learn-github-streetwriters-notesnook",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

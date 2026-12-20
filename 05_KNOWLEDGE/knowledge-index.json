@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-20T02:05:34.705Z",
+  "last_updated": "2026-12-20T02:20:30.535Z",
   "total_verified_learnings": 9370,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38608,
+  "total_items": 38610,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "81cbf58b12cc1cc76d43d4724de94fbb076708b5c7cc7f8e3d475fa3e9cb794d",
+      "content_hash": "4e77d49cee9df4e0da12d41e82ab269566ad8ed8c23a925a60626c1b1be44e22",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T01:52:02.517Z"
+      "persisted_at": "2026-12-20T02:20:30.535Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -220138,8 +220138,8 @@
       "slug": "streetwriters-notesnook",
       "platform": "github",
       "source_url": "https://github.com/streetwriters/notesnook",
-      "source_version": "3950391c",
-      "content_hash": "a62793b688be41ef39450e0c3c1a09ebfa540a9361fd9887a4daddfe20083ff5",
+      "source_version": "193d9549",
+      "content_hash": "4f9ddce78133bc708409d7cdc70b64f7f6ea8bd554ef8e8533aa3be638f8fb67",
       "dossier_path": "07_PROJECT_LEARNING/streetwriters-notesnook-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/streetwriters-notesnook-learnings.md",
       "promoted_rules": [
@@ -220187,6 +220187,11 @@
           "number": 14455,
           "title": "fix crash on delete at the end of a list item followed by a paragraph",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15076,
+          "title": "Empirical Invariant Guard in wa-sqlite-kysely-driver.ts",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -220194,7 +220199,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T17:43:27.909Z",
+      "verified_at": "2026-12-20T02:20:19.329Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -220248,10 +220253,10 @@
       "relative_path": "08_VERIFICATION/streetwriters-notesnook-verification-protocol-empirical-defect-shield-for-street.md",
       "title": "Verification Protocol: Empirical Defect Shield for streetwriters/notesnook",
       "repository": "streetwriters/notesnook",
-      "source_version": "3950391c",
-      "content_hash": "753adbeeb1e01bb980ada29f167181ee909226cf702eed7701956f2c83c8ce44",
+      "source_version": "193d9549",
+      "content_hash": "6c457ba76d110c8d701d9708546f3267cde669e812b0fceb571e245340288eef",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T17:43:29.283Z"
+      "persisted_at": "2026-12-20T02:20:21.313Z"
     },
     "learn-github-microsoft-agent-governance-toolkit": {
       "learning_id": "learn-github-microsoft-agent-governance-toolkit",
@@ -220399,9 +220404,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for streetwriters-notesnook-learnings",
       "repository": "streetwriters-notesnook-learnings",
       "source_version": "HEAD",
-      "content_hash": "9ce46eb37e97b7fe740eadbb8ea9ad17b18020a14a460f5dc6bd75ba863c1f10",
+      "content_hash": "acb3463526966a5a92675c1de31d0f864b7276f124ea01867079ccc8c5e2327c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T17:44:14.097Z"
+      "persisted_at": "2026-12-20T02:20:27.783Z"
     },
     "learn-github-ntex-rs-ntex": {
       "learning_id": "learn-github-ntex-rs-ntex",
@@ -253330,7 +253335,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/facebook/sam3",
       "source_version": "hf-facebook-sam3",
-      "content_hash": "6a2ce8ff948011b58653fcdcafbda95c4bf1b6d763487aa1be42fceb1b1af590",
+      "content_hash": "b8891a35b713dbc23d3bff5420d4d6fae772d55c3888a87d7cd5d9725b32a48c",
       "dossier_path": "07_PROJECT_LEARNING/hf-facebook-sam3-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-facebook-sam3-learnings.md",
       "promoted_rules": [],
@@ -253339,7 +253344,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T14:26:05.262Z",
+      "verified_at": "2026-12-20T02:20:11.275Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -253356,9 +253361,9 @@
       "title": "Research & Knowledge Intelligence: facebook/sam3 Core Invariants",
       "repository": "facebook/sam3",
       "source_version": "hf-facebook-sam3",
-      "content_hash": "c54061a7fd51f06681b6dc88f56b321f2ecc9f33316eed39710d6736a350d884",
+      "content_hash": "a65aa4d81b351398bbcb817ed98e6884c4d2b26f03dcbbecd9ab17b4cf328c22",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T10:04:45.239Z"
+      "persisted_at": "2026-12-20T02:20:12.279Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-facebook-sam3-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-facebook-sam3-learnings-core-invariants",
@@ -253368,9 +253373,9 @@
       "title": "Research & Knowledge Intelligence: hf-facebook-sam3-learnings Core Invariants",
       "repository": "hf-facebook-sam3-learnings",
       "source_version": "HEAD",
-      "content_hash": "64405c6cb784c3ef08fdc706aba882bb534894a2a7d87364bce63a10959a8e0f",
+      "content_hash": "74e67907b5212f66f05743e2b2efbbde9bfa3ea5fd6cce09133479edf5129156",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T10:04:50.089Z"
+      "persisted_at": "2026-12-20T02:20:25.064Z"
     },
     "domain_intelligence-technical-construction-intelligence-clickhouse-clickhouse-learnings-core-invaria": {
       "item_id": "domain_intelligence-technical-construction-intelligence-clickhouse-clickhouse-learnings-core-invaria",
@@ -357377,10 +357382,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-streetwriters-notesnook-technical-construction-intelligence-streetwriters-notesn.md",
       "title": "Technical Construction Intelligence: streetwriters/notesnook Core Invariants",
       "repository": "streetwriters/notesnook",
-      "source_version": "dc211f0a",
-      "content_hash": "2425a70e8a0be4cd8a3d47a27fc4ca87a17b6ae8062728b7f41656e0cf82b91d",
+      "source_version": "193d9549",
+      "content_hash": "b7241ab4571d7e9faa9d039820a820de4591000ee90dfc441fcb7bcb8eba7f60",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T14:33:22.760Z"
+      "persisted_at": "2026-12-20T02:20:20.841Z"
     },
     "rule-10240": {
       "learning_id": "rule-10240",
@@ -357416,9 +357421,9 @@
       "title": "Technical Construction Intelligence: streetwriters-notesnook-learnings Core Invariants",
       "repository": "streetwriters-notesnook-learnings",
       "source_version": "HEAD",
-      "content_hash": "f64132ccc87485b7c335065ab9c8852459fba5c942756f8b3031a8bdba73f49b",
+      "content_hash": "dc85d55f69e88db2c191c6df112899468cc42a47386ca5559e61724f74f75c16",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T14:33:30.966Z"
+      "persisted_at": "2026-12-20T02:20:27.345Z"
     },
     "candidate_directive-ctmap-explicitly-set-lru-map-memory-flags": {
       "item_id": "candidate_directive-ctmap-explicitly-set-lru-map-memory-flags",
@@ -521262,13 +521267,13 @@
       "item_id": "candidate_directive-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-XJRG-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-Y5M1-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
       "title": "variables): keep overflowing variant columns reachable in the variables panel",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "0c5dc73ea665c3d84427ed14087cff44b64a236e6390135e921ed0d72583f451",
+      "content_hash": "dbc35d4793760c0c383eafc0e14e996e5e0658bbbc1a20dffd80756538ab9d43",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T01:52:01.613Z"
+      "persisted_at": "2026-12-20T02:20:29.552Z"
     },
     "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants",
@@ -521278,9 +521283,9 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "fba69605211ae6f38fc7201f98d7d5e1630729b681ebb199999035836beb62cd",
+      "content_hash": "2f480516555a4fe638a5e4d718de011d4347163631e302f3064ca7ebd9f9233b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T01:52:02.081Z"
+      "persisted_at": "2026-12-20T02:20:30.060Z"
     },
     "rule-14526": {
       "learning_id": "rule-14526",
@@ -542037,6 +542042,32 @@
       "content_hash": "9f15f73f0e49825f813145e9f4c141d21aa63920d58daa589bb603580abf0c18",
       "domain_letter": "H",
       "persisted_at": "2026-12-20T02:05:34.117Z"
+    },
+    "rule-15076": {
+      "learning_id": "rule-15076",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15076,
+      "title": "Empirical Invariant Guard in wa-sqlite-kysely-driver.ts",
+      "source_url": "https://github.com/streetwriters/notesnook",
+      "source_version": "193d9549",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T02:20:19.329Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-wa-sqlite-kysely-driver-ts": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-wa-sqlite-kysely-driver-ts",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Y3JB-empirical-invariant-guard-in-wa-sqlite-kysely-driver-ts.md",
+      "title": "Empirical Invariant Guard in wa-sqlite-kysely-driver.ts",
+      "repository": "streetwriters-notesnook-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c1d5df31f93e57140c3f7cd42df57620d4ec174cfd7f51dc3bb4b05a80965086",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-20T02:20:26.856Z"
     }
   },
   "ai-builder-brain": {

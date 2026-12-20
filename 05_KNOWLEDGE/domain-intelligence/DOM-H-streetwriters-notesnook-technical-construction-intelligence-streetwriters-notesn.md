@@ -4,24 +4,24 @@
 {
   "source_repository": "streetwriters/notesnook",
   "source_url": "https://github.com/streetwriters/notesnook",
-  "source_version": "dc211f0a",
+  "source_version": "193d9549",
   "license": "GPL-3.0",
-  "timestamp": "2026-12-09T14:33:22.379Z",
+  "timestamp": "2026-12-20T02:20:20.397Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-streetwriters-notesnook",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [streetwriters/notesnook](https://github.com/streetwriters/notesnook) (Revision: `dc211f0a`).  
-> **License**: GPL-3.0 | **Timestamp**: `2026-12-09T14:33:22.379Z`  
+> **Provenance**: Harvested from [streetwriters/notesnook](https://github.com/streetwriters/notesnook) (Revision: `193d9549`).  
+> **License**: GPL-3.0 | **Timestamp**: `2026-12-20T02:20:20.397Z`  
 > **Learning ID**: `learn-github-streetwriters-notesnook`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), B (Product Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 71%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), F (Design Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 59%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from streetwriters/notesnook:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/streetwriters-notesnook-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/streetwriters/notesnook](https://github.com/streetwriters/notesnook))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T14:33:20.406Z  
+> **Harvest Timestamp**: 2026-12-20T02:20:17.694Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A fully open source & end-to-end encrypted note taking alternative to Evernote.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 15027 stars
+- **Stars / Engagement**: 15097 stars
 
 ---
 
@@ -346,6 +346,110 @@ export function bringToFront() {
   globalThis.window.focus();
   globalThis.window.moveTop();
   globalThis.window.webContents.focus();
+}
+
+```
+
+### Core Architecture Module: `apps/desktop/src/utils/checkout.ts`
+```
+/*
+This file is part of the Notesnook project (https://notesnook.com/)
+
+Copyright (C) 2023 Streetwriters (Private) Limited
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+import { BrowserWindow, session } from "electron";
+import path from "path";
+import { config } from "./config";
+
+/**
+ * The app's https interception (see protocol.ts) strips headers Paddle's
+ * checkout relies on so the checkout is rendered in a <webview> with its own
+ * session where nothing is intercepted. Paddle only emits checkout events
+ * from inside an iframe whose parent matches the app's origin, so the
+ * <webview> loads an inline page (with the app's origin) that iframes the
+ * checkout.
+ */
+const CHECKOUT_PARTITION = "checkout";
+const PADDLE_ORIGINS = [
+  "https://buy.paddle.com",
+  "https://sandbox-buy.paddle.com"
+];
+
+function isPaddleURL(url: string) {
+  try {
+    return PADDLE_ORIGINS.includes(new URL(url).origin);
+  } catch {
+    return false;
+  }
+}
+
+function getCheckoutPage(checkoutURL: string) {
+  const src = checkoutURL.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+  return `data:text/html;charset=utf-8,${encodeURIComponent(
+    `<!doctype html><html><body style="margin:0;background:transparent"><iframe src="${src}" allow="payment" style="border:0;width:100%;height:100vh;display:block"></iframe></body></html>`
+  )}`;
+}
+
+export function setupCheckout(window: BrowserWindow) {
+  const checkoutSession = session.fromPartition(CHECKOUT_PARTITION);
+  checkoutSession.setProxy({ proxyRules: config.proxyRules });
+  checkoutSession.webRequest.onBeforeRequest((details, callback) =>
+    callback({
+      cancel:
+        details.resourceType === "mainFrame" &&
+        details.webContents?.getType() === "webview" &&
+        !details.url.startsWith("data:")
+    })
+  );
+
+  let checkoutURL: string | undefined;
+  window.webContents.on(
+    "will-attach-webview",
+    (event, webPreferences, params) => {
+      if (!isPaddleURL(params.src)) {
+        event.preventDefault();
+        return;
+      }
+      checkoutURL = params.src;
+      params.src = "";
+      params.partition = CHECKOUT_PARTITION;
+      webPreferences.partition = CHECKOUT_PARTITION;
+      webPreferences.preload = path.join(__dirname, "checkout-preload.js");
+      webPreferences.nodeIntegration = false;
+      webPreferences.nodeIntegrationInSubFrames = false;
+      webPreferences.contextIsolation = true;
+      webPreferences.sandbox = true;
+      webPreferences.webSecurity = true;
+    }
+  );
+
+  window.webContents.on("did-attach-webview", (_event, contents) => {
+    contents.setWindowOpenHandler(() => ({
+      action: "allow",
+      overrideBrowserWindowOptions: { parent: window, autoHideMenuBar: true }
+    }));
+    if (!checkoutURL) return;
+    contents
+      .loadURL(getCheckoutPage(checkoutURL), {
+        baseURLForDataURL: `${new URL(window.webContents.getURL()).origin}/`
+      })
+      .catch(console.error);
+    checkoutURL = undefined;
+  });
 }
 
 ```
@@ -657,122 +761,17 @@ export { JSONStorage };
 
 ```
 
-### Core Architecture Module: `apps/desktop/src/utils/jumplist.ts`
-```
-/*
-This file is part of the Notesnook project (https://notesnook.com/)
-
-Copyright (C) 2023 Streetwriters (Private) Limited
-
-This program is free software: you can redistribute it and/or modify
-it under the terms of the GNU General Public License as published by
-the Free Software Foundation, either version 3 of the License, or
-(at your option) any later version.
-
-This program is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU General Public License for more details.
-
-You should have received a copy of the GNU General Public License
-along with this program.  If not, see <http://www.gnu.org/licenses/>.
-*/
-
-import { app, Menu } from "electron";
-import { AssetManager } from "./asset-manager";
-import { bringToFront } from "./bring-to-front";
-import { bridge } from "../api/bridge";
-import { strings } from "@notesnook/intl";
-
-export function setupJumplist() {
-  if (process.platform === "win32") {
-    setJumplistOnWindows();
-  } else if (process.platform === "darwin") {
-    setDockMenuOnMacOs();
-  }
-}
-
-function setJumplistOnWindows() {
-  app.setJumpList([
-    {
-      type: "custom",
-      name: strings.quickActions(),
-      items: [
-        {
-          program: process.execPath,
-          iconIndex: 0,
-          iconPath: AssetManager.icon("note-add", { format: "ico" }),
-          args: "new note",
-          description: strings.createNewNote(),
-          title: strings.newNote(),
-          type: "task"
-        },
-        {
-          program: process.execPath,
-          iconIndex: 0,
-          iconPath: AssetManager.icon("notebook-add", { format: "ico" }),
-          args: "new notebook",
-          description: strings.createNewNotebook(),
-          title: strings.newNotebook(),
-          type: "task"
-        },
-        {
-          program: process.execPath,
-          iconIndex: 0,
-          iconPath: AssetManager.icon("reminder-add", { format: "ico" }),
-          args: "new reminder",
-          description: strings.addNewReminder(),
-          title: strings.newReminder(),
-          type: "task"
-        }
-      ]
-    }
-  ]);
-}
-
-function setDockMenuOnMacOs() {
-  const contextMenu = Menu.buildFromTemplate([
-    {
-      label: strings.newNote(),
-      type: "normal",
-      click: () => {
-        bringToFront();
-        bridge.onCreateItem("note");
-      }
-    },
-    {
-      label: strings.newNotebook(),
-      type: "normal",
-      click: () => {
-        bringToFront();
-        bridge.onCreateItem("notebook");
-      }
-    },
-    {
-      label: strings.newReminder(),
-      type: "normal",
-      click: () => {
-        bringToFront();
-        bridge.onCreateItem("reminder");
-      }
-    }
-  ]);
-  app.dock?.setMenu(contextMenu);
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #10777** (2026-12-07): **common: export audio attachments as <audio> in HTML exports**
-  *Symptoms*: ## Description <!-- Add a detailed summary of what this feature/bugfix does --> Makes audio files export as `<audio controls>` in HTML exports rather than `<a href>` links, meaning that audio can now be played in an exported note inline. This is more desirable than a bare attachment file link.  ## Type of Change - [x] Bug fix - [ ] Feature  ## Visuals - [ ] Attached relevant screenshots / screen recording / GIF - [x] N/A (not a feature or no UI changes)  ## Testing - [ ] Ran all E2E tests - [ ] Ran all integration tests - [ ] Added/updated tests for this change (if needed) - [x] N/A (tests not needed — explanation provided below)  ### If tests were not added, explain why <!-- explanation --> There are no pre-existing tests for exports.  ## Platform <!-- Describe which platforms this PR is related to -->  - [x] Web - [x] Mobile - [x] Desktop  ## Sign-off - [ ] QA passed - [ ] UI/UX passed 
+- **Issue #10857** (2026-12-19): **web: wrap button text in a truncating label like the design**
+  *Symptoms*: ## Description Stacked on #10856. Every button now renders its text the way the design's button does, instead of each call site wrapping it by hand.  - **`Button` in `@notesnook/ui`** wraps plain text children in a new `ButtonLabel`: a span using `text.truncate` (1.2 line height with the `-0.1em` trim), like the design's `.nn-button-label`. Icons and other elements pass through unchanged, so `<Button><Plus /> New note</Button>` only labels the text. - **58 files in `apps/web`** import `Button` from `@notesnook/ui` instead of `@theme-ui/components`. Only the import lines change. - The hand-written label spans in `DialogButton` and the "New note" button are removed, since `Button` now adds the label. - **Type fixes** from the shared button's stricter props:   - Variants and style objects passed to buttons (`DialogButton`, confirm dialog, settings buttons, `Select`, 2FA recovery actions) use the shared button's types.   - Toast's `py: "7px"` becomes `spacing3` (also 7px).   - Off-scale spacing keeps its exact value through logical properties: inbox history copy button (`2px` padding), inbox API key buttons (`8px` padding, `-3.5px` margin), PDF preview page buttons (`-3.5px` margin).   - The table of contents indent moves from `pl` to `paddingInlineStart`. Same in left-to-right text; in right-to-left text it now indents from the right.   - The 2FA method buttons drop `color: "inherit"`; every child sets its own colour. - **Status bar** text-only items (word count, zoom) wrap thei
 
-- **Issue #10769** (2026-12-09): **web: fix "Please unlock the key store" errors while app is locked**
-  *Symptoms*: ## Description Fixes #10751 (`Please unlock the key store to get values`).  When app lock relocks the app (after the idle timeout, or when the window loses focus with "Lock app after: Immediately"), only the UI is replaced by the lock screen. Sync, automatic backups etc. keep running and failed as soon as they read the user's encryption key from the locked key store:  - **Sync on focus:** coming back to the window starts a full sync while the lock screen is still up. It fails, and the error toast appears as soon as the user unlocks. - **Automatic backups (desktop):** a backup due while the app is locked (e.g. during sleep/hibernate, it runs on wake) failed. Background backups didn't catch errors, so this showed the full-screen crash page.  Changes: - Reading/writing a locked key store now waits until it's unlocked instead of throwing, so these tasks continue after unlock. - Failed background backups show the "Backup failed" toast instead of crashing the app. - Background tasks clear their status bar entry even when they fail (a failed backup left "Backing up…" stuck). - Scheduled tasks (automatic backups, reminders) are rescheduled when the system clock changes. Before, the timer for the next run was set once and ignored clock changes: moving the clock back to just before 8 AM didn't run the daily backup.  ## Type of Change - [x] Bug fix - [ ] Feature  ## Visuals - [ ] Attached relevant screenshots / screen recording / GIF - [x] N/A (not a feature or no UI changes)  ## Testin
+- **Issue #10856** (2026-12-19): **web: match the design's line heights and font sizes in remaining components**
+  *Symptoms*: ## Description Follow-up to #10855. Fixes the line height and font size differences that were still left between the web app and the design, matching each component's design CSS.  - **Group header title** ("Pinned", "Today"…) and **notebook header title** use `text.truncate` with `minWidth: 0`, as in the design. Long titles now end in "…" instead of overflowing. - **New note button**: the text sits in a truncating label span, like the design's button label. - **Tab titles** and the **tag chips under the note title** use the design's 11px (`3xs`) instead of 12px. - **Notebook header description** and **dialog descriptions** use the `text` line height (1.2). Dialog descriptions were 1.4. - **Field labels** and the **notebook header date** drop their own line heights (1.2 and 125%) and inherit 1, like the design.  The editor toolbar and the note content line height are left as they are. The note content difference comes from the editor's line height setting.  ## Type of Change - [ ] Bug fix - [x] Feature  ## Visuals - [ ] Attached relevant screenshots / screen recording / GIF - [ ] N/A (not a feature or no UI changes)  ## Testing - [ ] Ran all E2E tests - [ ] Ran all integration tests - [ ] Added/updated tests for this change (if needed) - [x] N/A (tests not needed — explanation provided below)  ### If tests were not added, explain why Styling-only change. Compared the editor, note context menu and notebook creation screens in the running app with the design: the only line heigh
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -789,609 +788,155 @@ function setDockMenuOnMacOs() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2406fd77` (2026-12-04)
-**Commit Message**: web: fix "Please unlock the key store" errors while app is locked
+### Incident Patch 1: `cde37068` (2026-12-16)
+**Commit Message**: Merge pull request #10765 from streetwriters/fix/nested-transaction-error
 
-When the app relocks (idle timeout or window losing focus), sync,
-automatic backups etc. keep running and failed as soon as they needed
-the user's encryption key. Reads & writes on a locked key store now
-wait until it is unlocked.
+Fix "cannot start a transaction within a transaction" on web & mobile
 
-Failed background backups also crashed the app because the error was
-never caught, and left the backup status stuck in the status bar.
-
-Signed-off-by: Abdullah Atta <[REDACTED_EMAIL]>
-
-**File**: `apps/web/__tests__/key-store.test.ts` (added, +43/-0)
+**File**: `apps/web/src/common/sqlite/wa-sqlite-kysely-driver.ts` (modified, +21/-0)
 ```diff
-@@ -0,0 +1,43 @@
-+/*
-+This file is part of the Notesnook project (https://notesnook.com/)
-+
-+Copyright (C) 2023 Streetwriters (Private) Limited
-+
-+This program is free software: you can redistribute it and/or modify
-+it under the terms of the GNU General Public License as published by
-+the Free Software Foundation, either version 3 of the License, or
-+(at your option) any later version.
-+
-+This program is distributed in the hope that it will be useful,
-+but WITHOUT ANY WARRANTY; without even the implied warranty of
-+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+GNU General Public License for more details.
-+
-+You should have received a copy of the GNU General Public License
-+along with this program.  If not, see <http://www.gnu.org/licenses/>.
-+*/
-+
-+import { test, expect, vi } from "vitest";
-+import { useKeyStore } from "../src/interfaces/key-store";
-+
-+vi.stubGlobal("IS_DESKTOP_APP", false);
-+
-+const credential = { type: "password" as const, id: "password" };
-+
-+test("reading a value while the key store is locked should wait for unlock", async () => {
-+  const keyStore = useKeyStore.getState();
-+  await keyStore.init({ persistence: "memory" });
-+  await keyStore.setValue("userEncryptionKey", "secret");
-+  await keyStore.register({
-+    ...credential,
-+    salt: crypto.getRandomValues(new Uint8Array(16)),
-+    iterations: 1000
-+  });
-+  await keyStore.activate({ ...credential, password: "password" });
-+  keyStore.relock();
-+
-+  const value = keyStore.getValue("userEncryptionKey");
-+  await keyStore.unlock({ ...credential, password: "password" });
-+
-+  await expect(value).resolves.toBe("secret");
-+});
-```
-
-**File**: `apps/web/src/common/index.ts` (modified, +1/-1)
-```diff
-@@ -158,7 +158,7 @@ export async function createBackup(
-         .pipeThrough(createZipStream())
-         .pipeTo(writeStream);
-     }
--  });
-+  }).catch((e) => e as Error);
-   if (error) {
-     showToast(
-       "error",
-```
-
-**File**: `apps/web/src/common/task-manager.ts` (modified, +15/-11)
-```diff
-@@ -64,19 +64,23 @@ export class TaskManager {
-           key: statusTask.id,
-           status: task.title
-         });
--        const result = await statusTask.action((progress) => {
--          let percentage: number | undefined = undefined;
--          if (progress.current && progress.total)
--            percentage = Math.round((progress.current / progress.total) * 100);
-+        try {
-+          return await statusTask.action((progress) => {
-+            let percentage: number | undefined = undefined;
-+            if (progress.current && progress.total)
-+              percentage = Math.round(
-+                (progress.current / progress.total) * 100
-+              );
+@@ -48,10 +48,13 @@ export class WaSqliteWorkerMultipleTabDriver implements Driver {
+   private connectionMutex = new Mutex();
+   private initializationMutex = new Mutex();
+   private readonly serviceName;
++  private readonly connectionLockName;
++  private releaseConnectionLock?: () => void;
  
--          updateStatus({
--            key: statusTask.id,
--            status: progress.text,
--            progress: percentage
-+            updateStatus({
-+              key: statusTask.id,
-+              status: progress.text,
-+              progress: percentage
-+            });
-           });
--        });
--        removeStatus(statusTask.id);
--        return result;
-+        } finally {
-+          removeStatus(statusTask.id);
-+        }
-       }
-       case "modal": {
-         return (await ProgressDialog.show({
-```
-
-**File**: `apps/web/src/interfaces/key-store.ts` (modified, +15/-5)
-```diff
-@@ -132,6 +132,7 @@ class KeyStore extends BaseStore<KeyStore> {
-   #keyId = "key";
-   #wrappingKeyId = "wrappingKey";
-   #key?: CryptoKey;
-+  #unlockListeners: (() => void)[] = [];
- 
-   credentials: SerializableCredential[] = [];
-   secrets: Record<string, EncryptedData> = {};
-@@ -145,6 +146,12 @@ class KeyStore extends BaseStore<KeyStore> {
-     super(setState, get);
+   constructor(private readonly config: Config) {
+     console.log("multi tab driver", config.dbName);
+     this.serviceName = `${config.dbName}-service`;
++    this.connectionLockName = `${config.dbName}-connection`;
    }
  
-+  set(...args: Parameters<BaseStore<KeyStore>["set"]>) {
-+    super.set(...args);
-+    if (this.get().isLocked) return;
-+    for (const resolve of this.#unlockListeners.splice(0)) resolve();
+   async init(): Promise<void> {
+@@ -172,16 +175,31 @@ export class WaSqliteWorkerMultipleTabDriver implements Driver {
+     await this.initializationMutex.waitForUnlock();
+     if (this.initializing) {
+       await this.initializationMutex.acquire();
++      await this.#acquireConnectionLock();
+       return this.connection;
+     }
+ 
+     // SQLite only has one single connection. We use a mutex here to wait
+     // until the single connection has been released.
+     await this.connectionMutex.waitForUnlock();
+     await this.connectionMutex.acquire();
++    await this.#acquireConnectionLock();
+     return this.connection;
+   }
+ 
++  #acquireConnectionLock() {
++    return new Promise<void>((resolve) => {
++      navigator.locks.request(
++        this.connectionLockName,
++        () =>
++          new Promise<void>((release) => {
++            this.releaseConnectionLock = release;
++            resolve();
++          })
++      );
++    });
 +  }
 +
-   activeCredentials = () => this.get().credentials.filter((c) => c.active);
- 
-   init = async (
-@@ -358,8 +365,7 @@ class KeyStore extends BaseStore<KeyStore> {
-   };
- 
-   setValue = async <T extends keyof Secrets>(name: T, value: Secrets[T]) => {
--    if (this.get().isLocked)
--      throw new Error("Please unlock the key store to set values.");
-+    await this.waitForUnlock();
- 
-     const encryptedValue = await encrypt(value, await this.getKey());
-     await this.#secretStore.set(name, encryptedValue).then(() =>
-@@ -372,9 +378,8 @@ class KeyStore extends BaseStore<KeyStore> {
-   getValue = async <T extends keyof Secrets>(
-     name: T
-   ): Promise<Secrets[T] | undefined> => {
--    const { isLocked, secrets } = this.get();
--    if (isLocked) throw new Error("Please unlock the key store to get values.");
--    const blob = secrets[name];
-+    await this.waitForUnlock();
-+    const blob = this.get().secrets[name];
-     if (!blob) return;
-     const decryptedBlob = await decrypt(blob, await this.getKey());
-     if (defaultSecrets[name] instanceof ArrayBuffer)
-@@ -408,6 +413,11 @@ class KeyStore extends BaseStore<KeyStore> {
-     this.set({ credentials: [] });
-   };
- 
-+  private waitForUnlock = async () => {
-+    while (this.get().isLocked)
-+      await new Promise<void>((resolve) => this.#unlockListeners.push(resolve));
-+  };
-+
-   private getKey = async () => {
-     if (this.#key) return this.#key;
-     if (this.get().isLocked) throw new Error("Key store is locked.");
-```
-
----
-
-### Incident Patch 2: `dc211f0a` (2026-12-09)
-**Commit Message**: Merge pull request #10769 from streetwriters/fix/key-store-locked-error
-
-web: fix "Please unlock the key store" errors while app is locked
-
-**File**: `apps/web/__tests__/key-store.test.ts` (added, +43/-0)
-```diff
-@@ -0,0 +1,43 @@
-+/*
-+This file is part of the Notesnook project (https://notesnook.com/)
-+
-+Copyright (C) 2023 Streetwriters (Private) Limited
-+
-+This program is free software: you can redistribute it and/or modify
-+it under the terms of the GNU General Public License as published by
-+the Free Software Foundation, either version 3 of the License, or
-+(at your option) any later version.
-+
-+This program is distributed in the hope that it will be useful,
-+but WITHOUT ANY WARRANTY; without even the implied warranty of
-+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+GNU General Public License for more details.
-+
-+You should have received a copy of the GNU General Public License
-+along with this program.  If not, see <http://www.gnu.org/licenses/>.
-+*/
-+
-+import { test, expect, vi } from "vitest";
-+import { useKeyStore } from "../src/interfaces/key-store";
-+
-+vi.stubGlobal("IS_DESKTOP_APP", false);
-+
-+const credential = { type: "password" as const, id: "password" };
-+
-+test("reading a value while the key store is locked should wait for unlock", async () => {
-+  const keyStore = useKeyStore.getState();
-+  await keyStore.init({ persistence: "memory" });
-+  await keyStore.setValue("userEncryptionKey", "secret");
-+  await keyStore.register({
-+    ...credential,
-+    salt: crypto.getRandomValues(new Uint8Array(16)),
-+    iterations: 1000
-+  });
-+  await keyStore.activate({ ...credential, password: "password" });
-+  keyStore.relock();
-+
-+  const value = keyStore.getValue("userEncryptionKey");
-+  await keyStore.unlock({ ...credential, password: "password" });
-+
-+  await expect(value).resolves.toBe("secret");
-+});
-```
-
-**File**: `apps/web/__tests__/task-scheduler.test.ts` (added, +68/-0)
-```diff
-@@ -0,0 +1,68 @@
-+/*
-+This file is part of the Notesnook project (https://notesnook.com/)
-+
-+Copyright (C) 2023 Streetwriters (Private) Limited
-+
-+This program is free software: you can redistribute it and/or modify
-+it under the terms of the GNU General Public License as published by
-+the Free Software Foundation, either version 3 of the License, or
-+(at your option) any later version.
-+
-+This program is distributed in the hope that it will be useful,
-+but WITHOUT ANY WARRANTY; without even the implied warranty of
-+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+GNU General Public License for more details.
-+
-+You should have received a copy of the GNU General Public License
-+along with this program.  If not, see <http://www.gnu.org/licenses/>.
-+*/
-+
-+import { test, expect, vi, beforeEach, afterEach } from "vitest";
-+import type { TaskScheduler } from "../src/utils/task-scheduler.worker";
-+
-+const DAILY_AT_8AM = "0 0 8 * * *";
-+
-+let scheduler: TaskScheduler;
-+const postMessage = vi.fn();
-+
-+beforeEach(async () => {
-+  vi.useFakeTimers();
-+  vi.resetModules();
-+  postMessage.mockReset();
-+  vi.stubGlobal("postMessage", postMessage);
-+  vi.doMock("comlink", () => ({
-+    expose: (module: TaskScheduler) => (scheduler = module)
-+  }));
-+});
-+
-+afterEach(() => {
-+  scheduler.stopAll();
-+  vi.useRealTimers();
-+  vi.unstubAllGlobals();
-+});
-+
-+function runs() {
-+  return postMessage.mock.calls.filter(([data]) => data.type === "task-run");
-+}
-+
-+test("task should run on time after the clock is moved back", async () => {
-+  vi.setSystemTime(new Date(2026, 0, 1, 10, 0));
-+  await import("../src/utils/task-scheduler.worker");
-+  scheduler.registerTask("backup", DAILY_AT_8AM);
-+
-+  vi.setSystemTime(new Date(2026, 0, 2, 7, 58));
-+  await vi.advanceTimersByTimeAsync(5 * 60 * 1000);
-+
-+  expect(runs()).toHaveLength(1);
-+});
-+
-+test("task due while the clock jumped forward should run once", async () => {
-+  vi.setSystemTime(new Date(2026, 0, 1, 7, 0));
-+  await import("../src/utils/task-scheduler.worker");
-+  scheduler.registerTask("backup", DAILY_AT_8AM);
-+
-+  vi.setSystemTime(new Date(2026, 0, 1, 9, 0));
-+  await vi.advanceTimersByTimeAsync(2 * 60 * 60 * 1000);
-+
-+  expect(runs()).toHaveLength(1);
-+});
-```
-
-**File**: `apps/web/src/common/index.ts` (modified, +1/-1)
-```diff
-@@ -158,7 +158,7 @@ export async function createBackup(
-         .pipeThrough(createZipStream())
-         .pipeTo(writeStream);
-     }
--  });
-+  }).catch((e) => e as Error);
-   if (error) {
-     showToast(
-       "error",
-```
-
-**File**: `apps/web/src/common/task-manager.ts` (modified, +15/-11)
-```diff
-@@ -64,19 +64,23 @@ export class TaskManager {
-           key: statusTask.id,
-           status: task.title
-         });
--        const result = await statusTask.action((progress) => {
--          let percentage: number | undefined = undefined;
--          if (progress.current && progress.total)
--            percentage = Math.round((progress.current / progress.total) * 100);
-+        try {
-+          return await statusTask.action((progress) => {
-+            let percentage: number | undefined = undefined;
-+            if (progress.current && progress.total)
-+              percentage = Math.round(
-+                (progress.current / progress.total) * 100
-+              );
- 
--          updateStatus({
--            key: statusTask.id,
--            status: progress.text,
--            progress: percentage
-+            updateStatus({
-+              key: statusTask.id,
-+              status: progress.text,
-+              progress: percentage
-+            });
-           });
--        });
--        removeStatus(statusTask.id);
--        return result;
-+        } finally {
-+          removeStatus(statusTask.id);
-+        }
-       }
-       case "modal": {
-         return (await ProgressDialog.show({
-```
-
-**File**: `apps/web/src/interfaces/key-store.ts` (modified, +15/-5)
-```diff
-@@ -132,6 +132,7 @@ class KeyStore extends BaseStore<KeyStore> {
-   #keyId = "key";
-   #wrappingKeyId = "wrappingKey";
-   #key?: CryptoKey;
-+  #unlockListeners: (() => void)[] = [];
- 
-   credentials: SerializableCredential[] = [];
-   secrets: Record<string, EncryptedData> = {};
-@@ -145,6 +146,12 @@ class KeyStore extends BaseStore<KeyStore> {
-     super(setState, get);
+   async beginTransaction(connection: DatabaseConnection): Promise<void> {
+     await connection.executeQuery(CompiledQuery.raw("begin"));
+   }
+@@ -195,6 +213,9 @@ export class WaSqliteWorkerMultipleTabDriver implements Driver {
    }
  
-+  set(...args: Parameters<BaseStore<KeyStore>["set"]>) {
-+    super.set(...args);
-+    if (this.get().isLocked) return;
-+    for (const resolve of this.#unlockListeners.splice(0)) resolve();
-+  }
-+
-   activeCredentials = () => this.get().credentials.filter((c) => c.active);
+   async releaseConnection(): Promise<void> {
++    const releaseConnectionLock = this.releaseConnectionLock;
++    this.releaseConnectionLock = undefined;
++    releaseConnectionLock?.();
+     this.connectionMutex.release();
+   }
  
-   init = async (
-@@ -358,8 +365,7 @@ class KeyStore extends BaseStore<KeyStore> {
-   };
- 
-   setValue = async <T extends keyof Secrets>(name: T, value: Secrets[T]) => {
--    if (this.get().isLocked)
--      throw new Error("Please unlock the key store to set values.");
-+    await this.waitForUnlock();
- 
-     const encryptedValue = await encrypt(value, await this.getKey());
-     await this.#secretStore.set(name, encryptedValue).then(() =>
-@@ -372,9 +378,8 @@ class KeyStore extends BaseStore<KeyStore> {
-   getValue = async <T extends keyof Secrets>(
-     name: T
-   ): Promise<Secrets[T] | undefined> => {
--    const { isLocked, secrets } = this.get();
--    if (isLocked) throw new Error("Please unlock the key store to get values.");
--    const blob = secrets[name];
-+    await this.waitForUnlock();
-+    const blob = this.get().secrets[name];
-     if (!blob) return;
-     const decryptedBlob = await decrypt(blob, await this.getKey());
-     if (defaultSecrets[name] instanceof ArrayBuffer)
-@@ -408,6 +413,11 @@ class KeyStore extends BaseStore<KeyStore> {
-     this.set({ credentials: [] });
-   };
- 
-+  private waitForUnlock = async () => {
-+    while (this.get().isLocked)
-+      await new Promise<void>((resolve) => this.#unlockListeners.push(resolve));
-+  };
-+
-   private getKey = async () => {
-     if (this.#key) return this.#key;
-     if (this.get().isLocked) throw new Error("Key store is locked.");
 ```
 
-**File**: `apps/web/src/utils/task-scheduler.worker.ts` (modified, +17/-1)
+**File**: `packages/core/__tests__/db.test.js` (modified, +7/-1)
 ```diff
-@@ -17,7 +17,7 @@ You should have received a copy of the GNU General Public License
- along with this program.  If not, see <http://www.gnu.org/licenses/>.
- */
+@@ -19,10 +19,16 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
  
--import { CronosTask, CronosExpression } from "cronosjs";
-+import { CronosTask, CronosExpression, refreshSchedulerTimer } from "cronosjs";
- import { expose } from "comlink";
+ import Constants from "../src/utils/constants.ts";
+ import { test, expect } from "vitest";
+-import { databaseTest } from "./utils/index.ts";
++import { createTestDatabase, databaseTest } from "./utils/index.ts";
  
- const RUNNING_TASKS: Record<string, CronosTask> = {};
-@@ -64,6 +64,22 @@ const module = {
-   }
+ test("db.host should change HOST", () =>
+   databaseTest().then((db) => {
+     db.host({ API_HOST: "hello world" });
+     expect(Constants.API_HOST).toBe("hello world");
+   }));
++
++test("concurrent db.init calls should initialize the database once", async () => {
++  const db = createTestDatabase();
++  await expect(Promise.all([db.init(), db.init()])).resolves.toBeDefined();
++  expect(db.isInitialized).toBe(true);
++});
+```
+
+**File**: `packages/core/__tests__/utils/index.ts` (modified, +7/-1)
+```diff
+@@ -54,7 +54,7 @@ const TEST_NOTEBOOK2: Partial<Notebook> = {
+   description: "Test Description 2"
  };
  
-+const CLOCK_CHECK_INTERVAL = 60 * 1000;
-+let lastClockCheck = Date.now();
-+setInterval(() => {
-+  const now = Date.now();
-+  const drift = Math.abs(now - lastClockCheck - CLOCK_CHECK_INTERVAL);
-+  lastClockCheck = now;
-+  if (drift < 5000) return;
+-function databaseTest(type: "memory" | "persistent" = "memory") {
++function createTestDatabase(type: "memory" | "persistent" = "memory") {
+   const dir = path.join(tmpdir(), "notesnook-tests-tmp");
+   if (!existsSync(dir)) mkdirSync(dir, { recursive: true });
+   const dbPath = path.join(dir, `notesnook-${getId()}.sql`);
+@@ -83,6 +83,11 @@ function databaseTest(type: "memory" | "persistent" = "memory") {
+   betterTrigram.load(betterSqliteDb);
+   fts5Html.load(betterSqliteDb);
+   betterSqliteDb.loadExtension(getLoadablePath());
++  return db;
++}
 +
-+  for (const id in RUNNING_TASKS) {
-+    const nextRun = RUNNING_TASKS[id].nextRun;
-+    if (nextRun && nextRun.getTime() <= now)
-+      globalThis.postMessage({ type: "task-run", id });
++function databaseTest(type: "memory" | "persistent" = "memory") {
++  const db = createTestDatabase(type);
+   return db.init().then(() => db);
+ }
+ 
+@@ -143,6 +148,7 @@ async function loginFakeUser(db) {
+ 
+ export {
+   databaseTest,
++  createTestDatabase,
+   notebookTest,
+   noteTest,
+   IMG_CONTENT,
+```
+
+**File**: `packages/core/src/api/index.ts` (modified, +10/-1)
+```diff
+@@ -372,7 +372,16 @@ class Database {
+     await changeDatabasePassword(this._sql, password);
+   }
+ 
+-  async init() {
++  private initPromise?: Promise<void>;
++  init() {
++    this.initPromise ||= this.initialize().catch((e) => {
++      this.initPromise = undefined;
++      throw e;
++    });
++    return this.initPromise;
 +  }
-+  refreshSchedulerTimer();
-+}, CLOCK_CHECK_INTERVAL);
 +
- expose(module);
- export type TaskScheduler = typeof module;
- export type TaskSchedulerEvent = {
-```
-
----
-
-### Incident Patch 3: `d3e0f079` (2026-12-07)
-**Commit Message**: web: fix crash in dynamic lists when items render empty (#10767)
-
-Items in dynamic lists (note properties, themes) render nothing until
-they are loaded, so they measured 0px. Each 0px measurement pulled the
-next batch of items into view, which mounted & measured 0px again,
-synchronously, until React threw "Maximum update depth exceeded".
-Empty items now keep their estimated size until they get a real one.
-
-Signed-off-by: Abdullah Atta <[REDACTED_EMAIL]>
-
-**File**: `apps/web/__tests__/virtualized-list.test.tsx` (added, +76/-0)
-```diff
-@@ -0,0 +1,76 @@
-+/*
-+This file is part of the Notesnook project (https://notesnook.com/)
-+
-+Copyright (C) 2023 Streetwriters (Private) Limited
-+
-+This program is free software: you can redistribute it and/or modify
-+it under the terms of the GNU General Public License as published by
-+the Free Software Foundation, either version 3 of the License, or
-+(at your option) any later version.
-+
-+This program is distributed in the hope that it will be useful,
-+but WITHOUT ANY WARRANTY; without even the implied warranty of
-+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+GNU General Public License for more details.
-+
-+You should have received a copy of the GNU General Public License
-+along with this program.  If not, see <http://www.gnu.org/licenses/>.
-+*/
-+
-+import { test, expect } from "vitest";
-+import { act } from "react";
-+import { createRoot } from "react-dom/client";
-+import { VirtualizedList } from "../src/components/virtualized-list";
-+import { VirtualizedGrid } from "../src/components/virtualized-grid";
-+
-+function createScrollElement() {
-+  const element = document.createElement("div");
-+  Object.defineProperty(element, "offsetHeight", { value: 500 });
-+  Object.defineProperty(element, "offsetWidth", { value: 300 });
-+  document.body.appendChild(element);
-+  return element;
-+}
-+
-+async function render(children: (scrollElement: Element) => JSX.Element) {
-+  (globalThis as any).IS_REACT_ACT_ENVIRONMENT = true;
-+  const scrollElement = createScrollElement();
-+  const container = document.createElement("div");
-+  scrollElement.appendChild(container);
-+  const root = createRoot(container);
-+  await act(async () => root.render(children(scrollElement)));
-+  const rows = container.querySelectorAll("[data-index]").length;
-+  root.unmount();
-+  scrollElement.remove();
-+  return rows;
-+}
-+
-+const items = Array.from({ length: 3000 }, (_, i) => i);
-+
-+test("dynamic list should not render every item when items are empty", async () => {
-+  const rows = await render((scrollElement) => (
-+    <VirtualizedList
-+      mode="dynamic"
-+      estimatedSize={25}
-+      items={items}
-+      getItemKey={(index) => `${index}`}
-+      scrollElement={scrollElement}
-+      renderItem={() => null}
-+    />
-+  ));
-+  expect(rows).toBeLessThan(50);
-+});
-+
-+test("dynamic grid should not render every item when items are empty", async () => {
-+  const rows = await render((scrollElement) => (
-+    <VirtualizedGrid
-+      mode="dynamic"
-+      columns={2}
-+      estimatedSize={25}
-+      items={items}
-+      getItemKey={(index) => `${index}`}
-+      scrollElement={scrollElement}
-+      renderItem={() => null}
-+    />
-+  ));
-+  expect(rows).toBeLessThan(100);
-+});
-```
-
-**File**: `apps/web/src/components/virtualized-grid/index.tsx` (modified, +8/-2)
-```diff
-@@ -17,7 +17,11 @@ You should have received a copy of the GNU General Public License
- along with this program.  If not, see <http://www.gnu.org/licenses/>.
- */
- 
--import { Virtualizer, useVirtualizer } from "@tanstack/react-virtual";
-+import {
-+  Virtualizer,
-+  measureElement,
-+  useVirtualizer
-+} from "@tanstack/react-virtual";
- import { Box } from "@theme-ui/components";
- import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
- 
-@@ -66,7 +70,9 @@ export function VirtualizedGrid<T>(props: VirtualizedGridProps<T>) {
-     getItemKey,
-     getScrollElement: () =>
-       scrollElement || containerRef.current?.closest(".ms-container") || null,
--    scrollMargin: scrollMargin ?? measuredOffset
-+    scrollMargin: scrollMargin ?? measuredOffset,
-+    measureElement: (element, entry, instance) =>
-+      measureElement(element, entry, instance) || estimatedSize
-   });
- 
-   useEffect(() => {
-```
-
-**File**: `apps/web/src/components/virtualized-list/index.tsx` (modified, +8/-1)
-```diff
-@@ -17,7 +17,11 @@ You should have received a copy of the GNU General Public License
- along with this program.  If not, see <http://www.gnu.org/licenses/>.
- */
- 
--import { Virtualizer, useVirtualizer } from "@tanstack/react-virtual";
-+import {
-+  Virtualizer,
-+  measureElement,
-+  useVirtualizer
-+} from "@tanstack/react-virtual";
- import { Box, BoxProps } from "@theme-ui/components";
- import React, { useLayoutEffect, useRef, useState } from "react";
- 
-@@ -77,6 +81,9 @@ export function VirtualizedList<T, C>(props: VirtualizedListProps<T, C>) {
-     getScrollElement: () =>
-       scrollElement || containerRef.current?.closest(".ms-container") || null,
-     scrollMargin: scrollMargin ?? measuredOffset,
-+    measureElement: (element, entry, instance) =>
-+      measureElement(element, entry, instance) ||
-+      estimatedSize + (itemGap || 0),
-     overscan
-   });
- 
++  private async initialize() {
+     if (!this.options)
+       throw new Error(
+         "options not specified. Did you forget to call db.setup()?"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #10777** (2026-12-07): common: export audio attachments as <audio> in HTML exports (@NeedsChloesure)
-- **PR #10769** (2026-12-09): web: fix "Please unlock the key store" errors while app is locked (@thecodrr)
-- **PR #10767** (2026-12-07): web: fix crash in dynamic lists when items render empty (@thecodrr)
-- **PR #10764** (2026-12-04): desktop: sign native .node and .dll files on Windows (@thecodrr)
-- **PR #10756** (closed): docs: enhance README with responsive product showcase banner (@GIRIDHAR-U-47)
-- **PR #10750** (closed): core: replace hardcoded vault encryption key with user master key (@arifsevban)
+- **PR #10857** (2026-12-19): web: wrap button text in a truncating label like the design (@thecodrr)
+- **PR #10856** (2026-12-19): web: match the design's line heights and font sizes in remaining components (@thecodrr)
+- **PR #10855** (2026-12-19): web: match design line heights and keep truncated text from clipping (@thecodrr)
+- **PR #10844** (2026-12-18): web: fix e2e test suite (@01zulfi)
+- **PR #10839** (2026-12-18): web: add clear recents command to command palette (@01zulfi)
+- **PR #10833** (2026-12-16): editor: add option to wrap long lines in code blocks (@01zulfi)
 
 ---
 
@@ -1411,51 +956,41 @@ Signed-off-by: Abdullah Atta <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. web: fix "Please unlock the key store" errors while app is locked
+## X. Empirical Invariant Guard in wa-sqlite-kysely-driver.ts
 
 **RULE**:
-When implementing operations in `apps/web/__tests__/key-store.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in streetwriters/notesnook. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/web/src/common/sqlite/wa-sqlite-kysely-driver.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in streetwriters/notesnook. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2406fd77`: web: fix "Please unlock the key store" errors while app is locked. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cde37068`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/web/__tests__/key-store.test.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/web/src/common/sqlite/wa-sqlite-kysely-driver.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-/*
-This file is part of the Notesnook project (https://notesnook.com/)
+  private readonly connectionLockName;
+  private releaseConnectionLock?: () => void;
+    this.connectionLockName = `${config.dbName}-connection`;
+      await this.#acquireConnectionLock();
+    await this.#acquireConnectionLock();
+  #acquireConnectionLock() {
+    return new Promise<void>((resolve) => {
+      navigator.locks.request(
+        this.connectionLockName,
+        () =>
+          new Promise<void>((release) => {
+            this.releaseConnectionLock = release;
+            resolve();
+          })
+      );
+    });
+  }
 
-Copyright (C) 2023 Streetwriters (Private) Limited
-
-This program is free software: you can redistribute it and/or modify
-it under the terms of the GNU General Public License as published by
-the Free Software Foundation, either version 3 of the License, or
-(at your option) any later version.
-
-This program is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU General Public License for more details.
-
-You should have received a copy of the GNU General Public License
-along with this program.  If not, see <http://www.gnu.org/licenses/>.
-*/
-
-import { test, expect, vi } from "vitest";
-import { useKeyStore } from "../src/interfaces/key-store";
-
-vi.stubGlobal("IS_DESKTOP_APP", false);
-
-const credential = { type: "password" as const, id: "password" };
-
-test("reading a value while the key store is locked should wait for unlock", async () => {
-  const keyStore = useKeyStore.getState();
-  await keyStore.init({ persistence: "memory" });
-  await keyStore.setValue("userEncryptionKey", "secret");
-  await
+    const releaseConnectionLock = this.releaseConnectionLock;
+    this.releaseConnectionLock = undefined;
+    releaseConnectionLock?.();
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1465,7 +1000,7 @@ test("reading a value while the key store is locked should wait for unlock", asy
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2406fd77` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cde37068` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
