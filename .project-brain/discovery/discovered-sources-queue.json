@@ -2,18 +2,18 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-20T03:43:36.090Z",
+  "updated_at": "2026-12-20T04:57:18.794Z",
   "stats": {
-    "total_discovered": 20668,
-    "approved_pending_harvest": 19670,
+    "total_discovered": 20686,
+    "approved_pending_harvest": 19688,
     "harvested_count": 0,
     "rejected_count": 998,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19625,
+      "COMMUNITY_AND_EXPERT": 19642,
       "OFFICIAL_DOCUMENTATION": 605,
       "STANDARDS_AND_SPECIFICATIONS": 245,
       "ENGINEERING_BLOGS": 12,
-      "SECURITY_ADVISORIES": 159,
+      "SECURITY_ADVISORIES": 160,
       "LEGAL_AND_REGULATORY": 5,
       "RESEARCH_AND_ACADEMIA": 17
     }
@@ -447740,6 +447740,402 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/openreplay-openreplay-learnings.md",
         "fileName": "openreplay-openreplay-learnings.md"
+      }
+    },
+    "SRC-6DF648B9EFD8": {
+      "id": "SRC-6DF648B9EFD8",
+      "url": "https://github.com/opencontainers/runc/compare/v1.6.0...v1.6.1",
+      "title": "https://github.com/opencontainers/runc/compare/v1.6.0...v1.6.1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T04:57:14.191Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/moby-buildkit-learnings.md",
+        "fileName": "moby-buildkit-learnings.md"
+      }
+    },
+    "SRC-DD6E1A7EAACB": {
+      "id": "SRC-DD6E1A7EAACB",
+      "url": "https://github.com/opencontainers/runc/releases/tag/v1.6.1",
+      "title": "https://github.com/opencontainers/runc/releases/tag/v1.6.1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T04:57:14.367Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/moby-buildkit-learnings.md",
+        "fileName": "moby-buildkit-learnings.md"
+      }
+    },
+    "SRC-212F34F9C267": {
+      "id": "SRC-212F34F9C267",
+      "url": "https://github.com/opencontainers/runc/security/advisories/GHSA-xvf6-j2xc-68w3",
+      "title": "https://github.com/opencontainers/runc/security/advisories/GHSA-xvf6-j2xc-68w3",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T04:57:14.538Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/moby-buildkit-learnings.md",
+        "fileName": "moby-buildkit-learnings.md"
+      }
+    },
+    "SRC-8979D369B4B3": {
+      "id": "SRC-8979D369B4B3",
+      "url": "https://silo.pgsty.com/",
+      "title": "https://silo.pgsty.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T04:57:14.715Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/moby-buildkit-learnings.md",
+        "fileName": "moby-buildkit-learnings.md"
+      }
+    },
+    "SRC-087EFE5DD8A9": {
+      "id": "SRC-087EFE5DD8A9",
+      "url": "https://redirect.github.com/pgsty/silo",
+      "title": "https://redirect.github.com/pgsty/silo",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T04:57:14.884Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/moby-buildkit-learnings.md",
+        "fileName": "moby-buildkit-learnings.md"
+      }
+    },
+    "SRC-A52CE0EA977E": {
+      "id": "SRC-A52CE0EA977E",
+      "url": "https://redirect.github.com/pgsty/silo/blob/HEAD/CHANGELOG.md",
+      "title": "https://redirect.github.com/pgsty/silo/blob/HEAD/CHANGELOG.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T04:57:15.057Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/moby-buildkit-learnings.md",
+        "fileName": "moby-buildkit-learnings.md"
+      }
+    },
+    "SRC-3CB8584E669F": {
+      "id": "SRC-3CB8584E669F",
+      "url": "https://redirect.github.com/pgsty/silo/compare/RELEASE.2026-11-12T00-00-00Z...RELEASE.2026-12-16T00-00-00Z",
+      "title": "https://redirect.github.com/pgsty/silo/compare/RELEASE.2026-11-12T00-00-00Z...RELEASE.2026-12-16T00-00-00Z",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T04:57:15.232Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/moby-buildkit-learnings.md",
+        "fileName": "moby-buildkit-learnings.md"
+      }
+    },
+    "SRC-42E828028FCB": {
+      "id": "SRC-42E828028FCB",
+      "url": "https://redirect.github.com/pgsty/silo/releases/tag/RELEASE.2026-12-07T07-00-00Z",
+      "title": "https://redirect.github.com/pgsty/silo/releases/tag/RELEASE.2026-12-07T07-00-00Z",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T04:57:15.401Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/moby-buildkit-learnings.md",
+        "fileName": "moby-buildkit-learnings.md"
+      }
+    },
+    "SRC-18E9F8B9FBA6": {
+      "id": "SRC-18E9F8B9FBA6",
+      "url": "https://redirect.github.com/pgsty/silo/releases",
+      "title": "https://redirect.github.com/pgsty/silo/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T04:57:15.571Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/moby-buildkit-learnings.md",
+        "fileName": "moby-buildkit-learnings.md"
+      }
+    },
+    "SRC-1C1B421BD2CE": {
+      "id": "SRC-1C1B421BD2CE",
+      "url": "https://redirect.github.com/pgsty/mc/releases",
+      "title": "https://redirect.github.com/pgsty/mc/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T04:57:15.740Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/moby-buildkit-learnings.md",
+        "fileName": "moby-buildkit-learnings.md"
+      }
+    },
+    "SRC-919618800417": {
+      "id": "SRC-919618800417",
+      "url": "https://redirect.github.com/pgsty/silo/commit/20261207070000",
+      "title": "https://redirect.github.com/pgsty/silo/commit/20261207070000",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T04:57:15.960Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/moby-buildkit-learnings.md",
+        "fileName": "moby-buildkit-learnings.md"
+      }
+    },
+    "SRC-3E7A21428D58": {
+      "id": "SRC-3E7A21428D58",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151720",
+      "title": "Vulnerability Advisory CVE-2026-151720",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "SECURITY_ADVISORIES",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.96,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T04:57:16.130Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/moby-buildkit-learnings.md",
+        "fileName": "moby-buildkit-learnings.md"
+      }
+    },
+    "SRC-1E5FDE5BD4BA": {
+      "id": "SRC-1E5FDE5BD4BA",
+      "url": "https://github.com/antivirak/redshift-iam-rs/releases",
+      "title": "https://github.com/antivirak/redshift-iam-rs/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T04:57:17.879Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sfu-db-connector-x-learnings.md",
+        "fileName": "sfu-db-connector-x-learnings.md"
+      }
+    },
+    "SRC-C136AA6B57C5": {
+      "id": "SRC-C136AA6B57C5",
+      "url": "https://github.com/antivirak/redshift-iam-rs/blob/master/CHANGELOG.md",
+      "title": "https://github.com/antivirak/redshift-iam-rs/blob/master/CHANGELOG.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T04:57:18.051Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sfu-db-connector-x-learnings.md",
+        "fileName": "sfu-db-connector-x-learnings.md"
+      }
+    },
+    "SRC-160BADB32C2D": {
+      "id": "SRC-160BADB32C2D",
+      "url": "https://github.com/antivirak/redshift-iam-rs/compare/0.3.2...0.3.3",
+      "title": "https://github.com/antivirak/redshift-iam-rs/compare/0.3.2...0.3.3",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T04:57:18.231Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sfu-db-connector-x-learnings.md",
+        "fileName": "sfu-db-connector-x-learnings.md"
+      }
+    },
+    "SRC-4BC16B5AB8BB": {
+      "id": "SRC-4BC16B5AB8BB",
+      "url": "https://github.com/rust-itertools/itertools",
+      "title": "https://github.com/rust-itertools/itertools",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T04:57:18.447Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sfu-db-connector-x-learnings.md",
+        "fileName": "sfu-db-connector-x-learnings.md"
+      }
+    },
+    "SRC-33F9DCEEE582": {
+      "id": "SRC-33F9DCEEE582",
+      "url": "https://github.com/rust-itertools/itertools/blob/master/CHANGELOG.md",
+      "title": "https://github.com/rust-itertools/itertools/blob/master/CHANGELOG.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T04:57:18.619Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sfu-db-connector-x-learnings.md",
+        "fileName": "sfu-db-connector-x-learnings.md"
+      }
+    },
+    "SRC-FC4507BA75F3": {
+      "id": "SRC-FC4507BA75F3",
+      "url": "https://github.com/rust-itertools/itertools/commits",
+      "title": "https://github.com/rust-itertools/itertools/commits",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T04:57:18.793Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sfu-db-connector-x-learnings.md",
+        "fileName": "sfu-db-connector-x-learnings.md"
       }
     }
   }

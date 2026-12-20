@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T04:44:04.033Z",
+  "last_updated": "2026-12-20T04:57:19.360Z",
   "directives": [
     {
       "id": "CD-001",
@@ -1808,14 +1808,14 @@
       "learning_id": "learn-github-kotlin-kmp-production-sample"
     },
     {
-      "id": "CD-ZRMF",
+      "id": "CD-JS4C",
       "directive_title": "Empirical Invariant Guard in Dockerfile",
       "source_repo": "moby-buildkit-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-ZRMF-empirical-invariant-guard-in-dockerfile.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-JS4C-empirical-invariant-guard-in-dockerfile.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-19",
+      "date_staged": "2026-12-20",
       "domain_letter": "D"
     },
     {
@@ -170343,6 +170343,35 @@
       "source_repo": "zulip-zulip",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-99F016-zilencer-fix-500-for-test-notifications-.md",
+      "staged_date": "2026-12-20"
+    },
+    {
+      "id": "CD-JU9R",
+      "directive_title": "build(rust): bump redshift-iam in /",
+      "source_repo": "sfu-db-connector-x-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-JU9R-build-rust-bump-redshift-iam-in.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-20",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-REV-99FA38",
+      "directive_title": "Empirical Invariant Guard in Dockerfile",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "moby-buildkit",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-99FA38-empirical-invariant-guard-in-dockerfile.md",
+      "staged_date": "2026-12-20"
+    },
+    {
+      "id": "CD-REV-BCEB50",
+      "directive_title": "build(rust): bump redshift-iam in /",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "sfu-db-connector-x",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-BCEB50-build-rust-bump-redshift-iam-in-.md",
       "staged_date": "2026-12-20"
     }
   ]

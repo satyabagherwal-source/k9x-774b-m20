@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-20T04:43:48.079Z",
+  "last_updated": "2026-12-20T04:57:09.138Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2272,14 +2272,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-dealignai-deepseek-v4-1-flash-uncensored-fp8",
-      "content_hash": "c7f6008f655ff75d54e94600593726ee2514852c5fc95609d141dd01d3078065",
-      "verified_at": "2026-12-14T12:59:05.112Z",
+      "content_hash": "109c401f3524abb2cb3a6dcbb62f7bc2af1dbcd086671b4e3561bfeec3cf35e1",
+      "verified_at": "2026-12-20T04:56:54.222Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T12:59:05.112Z"
+      "last_updated": "2026-12-20T04:56:54.222Z"
     },
     "amplifthq/opentag": {
       "repository": "amplifthq/opentag",
@@ -3306,14 +3306,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-moby-buildkit",
-      "content_hash": "cc4b270819b4c6f15e0aee77e3b923b795ea1101b1729ed5aaae794d842894df",
-      "verified_at": "2026-12-19T01:37:44.087Z",
+      "content_hash": "9c7d9f311781a8cd434705e8e82cbbe877847459f9d96df087b3fad13f0fb75a",
+      "verified_at": "2026-12-20T04:57:04.010Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T01:37:44.087Z"
+      "last_updated": "2026-12-20T04:57:04.010Z"
     },
     "microsoft/agent-governance-toolkit": {
       "repository": "microsoft/agent-governance-toolkit",
@@ -7131,14 +7131,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sfu-db-connector-x",
-      "content_hash": "ef5991db79722df990c0b1efe31fd19b56528fe8c7e124fc91f7d696880a2ca9",
-      "verified_at": "2026-12-17T16:31:56.435Z",
+      "content_hash": "bb8c45662922f3947776b2956dfefbc36af6b27fe152e63ce871b9df9beaf557",
+      "verified_at": "2026-12-20T04:57:09.137Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T16:31:56.435Z"
+      "last_updated": "2026-12-20T04:57:09.137Z"
     },
     "stenciljs/core": {
       "repository": "stenciljs/core",

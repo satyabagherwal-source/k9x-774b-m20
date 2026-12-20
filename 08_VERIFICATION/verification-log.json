@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-309V",
-    "timestamp": "2026-12-18T06:32:52.003Z",
-    "repository": "openbmb/MiniCPM5-15B-A2.5B",
-    "learningId": "learn-huggingface-openbmb-minicpm5-15b-a2-5b",
-    "contentHash": "37baf56e7606f6651a1252e2be562ae40f46e18362f994a5b4d3a2f4859da208",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-31ZQ",
-    "timestamp": "2026-12-18T06:32:54.230Z",
-    "repository": "ClementTsang/bottom",
-    "learningId": "learn-github-clementtsang-bottom",
-    "contentHash": "0aa8a375a7c8130921a9fc6305400996c693296150c7d6cba791cf9ffb85a55d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-GKY0",
-    "timestamp": "2026-12-18T06:43:25.320Z",
-    "repository": "OpenUncensored/Ergo-Uncensored",
-    "learningId": "learn-huggingface-openuncensored-ergo-uncensored",
-    "contentHash": "45823e098c78f9656a26991764aa7bd8e2d48b95d26237b2001cc0eb1ec98a6c",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-GTCZ",
     "timestamp": "2026-12-18T06:43:36.227Z",
     "repository": "zarf-dev/zarf",
@@ -7492,6 +7447,51 @@
     "contentHash": "ebe0d0aa0cfbc7855c052b22dfa783e6ca03007dad3802d2796819a4588796ae",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-JAUW",
+    "timestamp": "2026-12-20T04:56:54.200Z",
+    "repository": "dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8",
+    "learningId": "learn-huggingface-dealignai-deepseek-v4-1-flash-uncensored-fp8",
+    "contentHash": "109c401f3524abb2cb3a6dcbb62f7bc2af1dbcd086671b4e3561bfeec3cf35e1",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-JIF3",
+    "timestamp": "2026-12-20T04:57:03.999Z",
+    "repository": "moby/buildkit",
+    "learningId": "learn-github-moby-buildkit",
+    "contentHash": "9c7d9f311781a8cd434705e8e82cbbe877847459f9d96df087b3fad13f0fb75a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-JMDH",
+    "timestamp": "2026-12-20T04:57:09.125Z",
+    "repository": "sfu-db/connector-x",
+    "learningId": "learn-github-sfu-db-connector-x",
+    "contentHash": "bb8c45662922f3947776b2956dfefbc36af6b27fe152e63ce871b9df9beaf557",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

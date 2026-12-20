@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T04:43:48.075Z",
-  "total_cycles_completed": 19285,
-  "total_learnings_persisted": 19285,
-  "total_rules_promoted": 16317,
+  "last_updated": "2026-12-20T04:57:09.135Z",
+  "total_cycles_completed": 19288,
+  "total_learnings_persisted": 19288,
+  "total_rules_promoted": 16319,
   "history": [
-    {
-      "timestamp": "2026-12-19T09:59:48.060Z",
-      "repository": "callstack/react-native-builder-bob",
-      "learningId": "learn-github-callstack-react-native-builder-bob",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T09:59:52.005Z",
-      "repository": "tuist/tuist",
-      "learningId": "learn-github-tuist-tuist",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T09:59:55.903Z",
-      "repository": "Cloudflare/clef-2",
-      "learningId": "learn-huggingface-cloudflare-clef-2",
-      "promotedRulesCount": 2,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T10:25:27.947Z",
       "repository": "unsloth/Muse-Glimmer-1.5-30B-GGUF",
@@ -1403,6 +1382,27 @@
       "repository": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
       "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1214",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T04:56:54.219Z",
+      "repository": "dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8",
+      "learningId": "learn-huggingface-dealignai-deepseek-v4-1-flash-uncensored-fp8",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T04:57:04.008Z",
+      "repository": "moby/buildkit",
+      "learningId": "learn-github-moby-buildkit",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T04:57:09.135Z",
+      "repository": "sfu-db/connector-x",
+      "learningId": "learn-github-sfu-db-connector-x",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

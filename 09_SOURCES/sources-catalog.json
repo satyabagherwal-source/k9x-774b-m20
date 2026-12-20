@@ -1465,8 +1465,8 @@
     "sourceUrl": "https://huggingface.co/dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8",
     "sourceVersion": "hf-dealignai-deepseek-v4.1-flash-uncensored-fp8",
     "license": "Open-Source",
-    "contentHash": "c7f6008f655ff75d54e94600593726ee2514852c5fc95609d141dd01d3078065",
-    "lastHarvestedAt": "2026-12-14T12:59:05.101Z",
+    "contentHash": "109c401f3524abb2cb3a6dcbb62f7bc2af1dbcd086671b4e3561bfeec3cf35e1",
+    "lastHarvestedAt": "2026-12-20T04:56:54.205Z",
     "learningId": "learn-huggingface-dealignai-deepseek-v4-1-flash-uncensored-fp8"
   },
   "amplifthq-opentag": {
@@ -2113,10 +2113,10 @@
     "repository": "moby/buildkit",
     "platform": "github",
     "sourceUrl": "https://github.com/moby/buildkit",
-    "sourceVersion": "d437e7ed",
+    "sourceVersion": "be335871",
     "license": "Apache-2.0",
-    "contentHash": "cc4b270819b4c6f15e0aee77e3b923b795ea1101b1729ed5aaae794d842894df",
-    "lastHarvestedAt": "2026-12-19T01:37:44.078Z",
+    "contentHash": "9c7d9f311781a8cd434705e8e82cbbe877847459f9d96df087b3fad13f0fb75a",
+    "lastHarvestedAt": "2026-12-20T04:57:04.003Z",
     "learningId": "learn-github-moby-buildkit"
   },
   "microsoft-agent-governance-toolkit": {
@@ -4673,10 +4673,10 @@
     "repository": "sfu-db/connector-x",
     "platform": "github",
     "sourceUrl": "https://github.com/sfu-db/connector-x",
-    "sourceVersion": "9d670fad",
+    "sourceVersion": "82c4a4d5",
     "license": "MIT",
-    "contentHash": "ef5991db79722df990c0b1efe31fd19b56528fe8c7e124fc91f7d696880a2ca9",
-    "lastHarvestedAt": "2026-12-17T16:31:56.423Z",
+    "contentHash": "bb8c45662922f3947776b2956dfefbc36af6b27fe152e63ce871b9df9beaf557",
+    "lastHarvestedAt": "2026-12-20T04:57:09.129Z",
     "learningId": "learn-github-sfu-db-connector-x"
   },
   "stenciljs-core": {

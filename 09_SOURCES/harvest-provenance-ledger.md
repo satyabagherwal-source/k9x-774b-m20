@@ -20558,3 +20558,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-liquidai-lfm2-5-24b-a2b` | `https://huggingface.co/LiquidAI/LFM2.5-24B-A2B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-20T04:17:49.526Z |
 | `learn-huggingface-fishaudio-drama-3` | `https://huggingface.co/fishaudio/drama-3` | `hf-fishaud` | Multi-dimensional audit evidence | 2026-12-20T04:30:49.940Z |
 | `learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1214` | `https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-20T04:43:48.056Z |
+| `learn-huggingface-dealignai-deepseek-v4-1-flash-uncensored-fp8` | `https://huggingface.co/dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8` | `hf-dealign` | Multi-dimensional audit evidence | 2026-12-20T04:56:54.205Z |
+| `learn-github-moby-buildkit` | `https://github.com/moby/buildkit` | `be335871` | Multi-dimensional audit evidence | 2026-12-20T04:57:04.003Z |
+| `learn-github-sfu-db-connector-x` | `https://github.com/sfu-db/connector-x` | `82c4a4d5` | Multi-dimensional audit evidence | 2026-12-20T04:57:09.129Z |

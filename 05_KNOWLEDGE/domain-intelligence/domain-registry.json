@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-20T04:44:04.489Z",
+  "last_updated": "2026-12-20T04:57:19.716Z",
   "total_records": 4502,
   "domains": {
     "A": {
@@ -15347,8 +15347,8 @@
       "title": "Architecture Intelligence: moby/buildkit Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-moby-buildkit-architecture-intelligence-moby-buildkit-core-invariants.md",
       "repository": "moby/buildkit",
-      "content_hash": "ee736e78a059b4e805053b773f4dd63473be8abbfcaaecb2e7193bffa44b7811",
-      "created_at": "2026-12-19T01:37:44.774Z"
+      "content_hash": "4ea650187942388041875da3c11708f7d0455ab372b701004c9bfe832df95999",
+      "created_at": "2026-12-20T04:57:04.640Z"
     },
     "DOM-D-F2B017DF": {
       "record_id": "DOM-D-F2B017DF",
@@ -15407,8 +15407,8 @@
       "title": "Architecture Intelligence: moby-buildkit-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-moby-buildkit-learnings-architecture-intelligence-moby-buildkit-learnings-core-i.md",
       "repository": "moby-buildkit-learnings",
-      "content_hash": "c0ecd436ae039b15341bb11b26c3eb6e8cb40abd1995b182b2570f6a09b39e00",
-      "created_at": "2026-12-19T01:38:05.391Z"
+      "content_hash": "49afceaff030a0928610da4069ad6346db89cd0365924d88cdc899db777ed422",
+      "created_at": "2026-12-20T04:57:16.907Z"
     },
     "domain_intelligence-architecture-intelligence-tailscale-tailscale-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tailscale-tailscale-learnings-core-invariants",
@@ -21527,8 +21527,8 @@
       "title": "Research & Knowledge Intelligence: hf-dealignai-deepseek-v4.1-flash-uncensored-fp8-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-learnings-research-knowledge-int.md",
       "repository": "hf-dealignai-deepseek-v4.1-flash-uncensored-fp8-learnings",
-      "content_hash": "23cf00f37c7a1fe53e307e52842d8b95148f2466225ba7183f21a3a1544ff109",
-      "created_at": "2026-12-14T13:00:05.856Z"
+      "content_hash": "f9d869c3a673a28c8bb446b60ac4d93162018cdc71dac96bd1545d446c5b88e5",
+      "created_at": "2026-12-20T04:57:13.508Z"
     },
     "DOM-D-F32FC521": {
       "record_id": "DOM-D-F32FC521",
@@ -35896,8 +35896,8 @@
       "title": "Research & Knowledge Intelligence: dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-research-knowledge-intelligence-.md",
       "repository": "dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8",
-      "content_hash": "4434b1e35cda155a6c7387cc0af86166ecfa71279bbc9d18bd47dad306734488",
-      "created_at": "2026-12-14T12:59:05.560Z"
+      "content_hash": "725f4b317a19f9444b1c1390ad62f32373676b3a4da3c91d583340f2e64d5be7",
+      "created_at": "2026-12-20T04:56:54.576Z"
     },
     "domain_intelligence-architecture-intelligence-thaw-app-thaw-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-thaw-app-thaw-core-invariants",
@@ -39772,8 +39772,8 @@
       "title": "Research & Knowledge Intelligence: sfu-db/connector-x Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-sfu-db-connector-x-research-knowledge-intelligence-sfu-db-connector-x-core-invar.md",
       "repository": "sfu-db/connector-x",
-      "content_hash": "081211e1b2e6be511f9143b20b6dd692614a8baceec9421f64f279c353d9e64b",
-      "created_at": "2026-11-21T07:58:55.438Z"
+      "content_hash": "524b89b40ece91dc735ec4a03c3c13e75bb548c098c67bcf9e6e212c8fff6ae5",
+      "created_at": "2026-12-20T04:57:09.758Z"
     },
     "domain_intelligence-design-intelligence-openai-clip-vit-large-patch14-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-openai-clip-vit-large-patch14-core-invariants",
@@ -41738,8 +41738,8 @@
       "title": "Research & Knowledge Intelligence: sfu-db-connector-x-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-sfu-db-connector-x-learnings-research-knowledge-intelligence-sfu-db-connector-x-.md",
       "repository": "sfu-db-connector-x-learnings",
-      "content_hash": "e11d39380d7261f8a31ae0e9bd4faabd33a9ae0abd2023e9279f0a6597277710",
-      "created_at": "2026-11-22T11:35:19.008Z"
+      "content_hash": "9382b5883f3ed3071dcc735907e5cbad94c53c9d5d7eb8e040a416e2fd92d67c",
+      "created_at": "2026-12-20T04:57:19.716Z"
     },
     "domain_intelligence-human-need-intelligence-tw93-mole-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-tw93-mole-core-invariants",

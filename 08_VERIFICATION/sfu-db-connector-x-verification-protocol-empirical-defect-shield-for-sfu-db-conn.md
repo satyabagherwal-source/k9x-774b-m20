@@ -4,22 +4,22 @@
 {
   "source_repository": "sfu-db/connector-x",
   "source_url": "https://github.com/sfu-db/connector-x",
-  "source_version": "9d670fad",
+  "source_version": "82c4a4d5",
   "license": "MIT",
-  "timestamp": "2026-12-17T16:31:56.919Z",
+  "timestamp": "2026-12-20T04:57:09.476Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-sfu-db-connector-x",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [sfu-db/connector-x](https://github.com/sfu-db/connector-x) (Revision: `9d670fad`).  
-> **License**: MIT | **Timestamp**: `2026-12-17T16:31:56.919Z`  
+> **Provenance**: Harvested from [sfu-db/connector-x](https://github.com/sfu-db/connector-x) (Revision: `82c4a4d5`).  
+> **License**: MIT | **Timestamp**: `2026-12-20T04:57:09.476Z`  
 > **Learning ID**: `learn-github-sfu-db-connector-x`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `sfu-db/connector-x` (Commit: `9d670fad`)
+- **Target Repository**: `sfu-db/connector-x` (Commit: `82c4a4d5`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sfu-db-connector-x-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sfu-db/connector-x](https://github.com/sfu-db/connector-x))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T16:31:54.925Z  
+> **Harvest Timestamp**: 2026-12-20T04:57:07.465Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Fastest library to load data from DB to DataFrames in Rust and Python
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 2670 stars
+- **Stars / Engagement**: 2672 stars
 
 ---
 
@@ -934,63 +934,639 @@ if __name__ == "__main__":
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ace35097` (2026-12-17)
-**Commit Message**: build(rust): bump cookie from 0.18.2 to 0.18.4
+### Incident Patch 1: `9edecf98` (2026-12-20)
+**Commit Message**: build(rust): bump redshift-iam in /
 
-Bumps [cookie](https://github.com/SergioBenitez/cookie-rs) from 0.18.2 to 0.18.4.
-- [Changelog](https://github.com/rwf2/cookie-rs/blob/0.18.4/CHANGELOG.md)
-- [Commits](https://github.com/SergioBenitez/cookie-rs/compare/0.18.2...0.18.4)
+Bumps [redshift-iam](https://github.com/antivirak/redshift-iam-rs) in `/` from 0.3.2 to 0.3.3.
+
+
+Updates `redshift-iam` from 0.3.2 to 0.3.3
+- [Release notes](https://github.com/antivirak/redshift-iam-rs/releases)
+- [Changelog](https://github.com/antivirak/redshift-iam-rs/blob/master/CHANGELOG.md)
+- [Commits](https://github.com/antivirak/redshift-iam-rs/compare/0.3.2...0.3.3)
+
+Updates `redshift-iam` from 0.3.2 to 0.3.3
+- [Release notes](https://github.com/antivirak/redshift-iam-rs/releases)
+- [Changelog](https://github.com/antivirak/redshift-iam-rs/blob/master/CHANGELOG.md)
+- [Commits](https://github.com/antivirak/redshift-iam-rs/compare/0.3.2...0.3.3)
 
 ---
 updated-dependencies:
-- dependency-name: cookie
-  dependency-version: 0.18.4
-  dependency-type: indirect
+- dependency-name: redshift-iam
+  dependency-version: 0.3.3
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+  dependency-group: cargo
+- dependency-name: redshift-iam
+  dependency-version: 0.3.3
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+  dependency-group: cargo
 ...
 
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 
-**File**: `Cargo.lock` (modified, +4/-4)
+**File**: `Cargo.lock` (modified, +5/-210)
 ```diff
-@@ -1260,7 +1260,7 @@ dependencies = [
-  "regex",
-  "rustc-hash 2.1.4",
-  "shlex 2.0.1",
-- "syn 3.0.6",
-+ "syn 2.0.119",
- ]
- 
- [[package]]
-@@ -2026,9 +2026,9 @@ checksum = "6245d59a3e82a7fc217c5828a6692dbc6dfb63a0c8c90495621f7b9d79704a0e"
- 
- [[package]]
- name = "cookie"
--version = "0.18.2"
-+version = "0.18.4"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "1a373e3602691c3cdea496d2f0ee5935151e6168fe87739483c463db1b2f2f87"
-+checksum = "6d1051564d50bd034562c2205b1757823903e6bdf5f9cc4b0bb1d3d757889010"
- dependencies = [
+@@ -802,19 +802,15 @@ dependencies = [
+  "aws-smithy-runtime-api",
+  "aws-smithy-types",
+  "bytes",
+- "crypto-bigint",
+  "form_urlencoded",
+  "hex",
+- "hmac 0.13.0",
++ "hmac",
+  "http 0.2.12",
+  "http 1.5.0",
+- "p256",
   "percent-encoding",
+  "sha2 0.11.0",
+- "subtle",
   "time",
-@@ -2303,7 +2303,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "d045de693cb712d0b22c6a64be5b953f67b3ce00ab5ad3dd5d8b441886ab8e1a"
- dependencies = [
-  "quote",
-- "syn 3.0.6",
-+ "syn 2.0.119",
+  "tracing",
+- "zeroize",
  ]
  
  [[package]]
+@@ -858,18 +854,12 @@ dependencies = [
+  "aws-smithy-async",
+  "aws-smithy-runtime-api",
+  "aws-smithy-types",
+- "h2 0.3.27",
+  "h2 0.4.19",
+- "http 0.2.12",
+  "http 1.5.0",
+- "http-body 0.4.6",
+- "hyper 0.14.32",
+  "hyper 1.11.1",
+- "hyper-rustls 0.24.2",
+  "hyper-rustls 0.27.9",
+  "hyper-util",
+  "pin-project-lite",
+- "rustls 0.21.12",
+  "rustls 0.23.49",
+  "rustls-native-certs",
+  "rustls-pki-types",
+@@ -987,7 +977,6 @@ dependencies = [
+  "base64-simd",
+  "bytes",
+  "bytes-utils",
+- "futures-core",
+  "http 0.2.12",
+  "http 1.5.0",
+  "http-body 0.4.6",
+@@ -1000,8 +989,6 @@ dependencies = [
+  "ryu",
+  "serde",
+  "time",
+- "tokio",
+- "tokio-util 0.7.20",
+ ]
+ 
+ [[package]]
+@@ -1089,12 +1076,6 @@ dependencies = [
+  "windows-link 0.2.1",
+ ]
+ 
+-[[package]]
+-name = "base16ct"
+-version = "0.2.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4c7f02d4ea65f2c1853089ffd8d2787bdbc63de2f0d29dedbcf8ccdfa0ccd4cf"
+-
+ [[package]]
+ name = "base64"
+ version = "0.21.7"
+@@ -1123,12 +1104,6 @@ dependencies = [
+  "vsimd",
+ ]
+ 
+-[[package]]
+-name = "base64ct"
+-version = "1.8.3"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "2af50177e190e07a26ab74f8b1efbfe2ef87da2116221318cb1c2e82baf7de06"
+-
+ [[package]]
+ name = "bb8"
+ version = "0.7.1"
+@@ -2035,12 +2010,6 @@ dependencies = [
+  "openssl",
+ ]
+ 
+-[[package]]
+-name = "const-oid"
+-version = "0.9.6"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c2459377285ad874054d797f3ccebf984978aa39129f6eafde5cdc8315b612f8"
+-
+ [[package]]
+ name = "const-oid"
+ version = "0.10.2"
+@@ -2313,18 +2282,6 @@ version = "0.2.4"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "460fbee9c2c2f33933d720630a6a0bac33ba7053db5344fac858d4b8952d77d5"
+ 
+-[[package]]
+-name = "crypto-bigint"
+-version = "0.5.5"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "0dc92fb57ca44df6db8059111ab3af99a63d5d0f8375d9972e319a379c6bab76"
+-dependencies = [
+- "generic-array",
+- "rand_core 0.6.4",
+- "subtle",
+- "zeroize",
+-]
+-
+ [[package]]
+ name = "crypto-common"
+ version = "0.1.7"
+@@ -3257,17 +3214,6 @@ dependencies = [
+  "thiserror 2.0.21",
+ ]
+ 
+-[[package]]
+-name = "der"
+-version = "0.7.10"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e7c1832837b905bbfb5101e07cc24c8deddf52f93225eee6ead5f4d63d53ddcb"
+-dependencies = [
+- "const-oid 0.9.6",
+- "pem-rfc7468",
+- "zeroize",
+-]
+-
+ [[package]]
+ name = "der-parser"
+ version = "10.0.0"
+@@ -3343,7 +3289,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292"
+ dependencies = [
+  "block-buffer 0.10.4",
+- "const-oid 0.9.6",
+  "crypto-common 0.1.7",
+  "subtle",
+ ]
+@@ -3355,7 +3300,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "f1dd6dbb5841937940781866fa1281a1ff7bd3bf827091440879f9994983d5c2"
+ dependencies = [
+  "block-buffer 0.12.1",
+- "const-oid 0.10.2",
++ "const-oid",
+  "crypto-common 0.2.2",
+  "ctutils",
+ ]
+@@ -3439,20 +3384,6 @@ version = "1.0.20"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "d0881ea181b1df73ff77ffaaf9c7544ecc11e82fba9b5f27b262a3c73a332555"
+ 
+-[[package]]
+-name = "ecdsa"
+-version = "0.16.9"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ee27f32b5c5292967d2d4a9d7f1e0b0aed2c15daded5a60300e4abb9d8020bca"
+-dependencies = [
+- "der",
+- "digest 0.10.7",
+- "elliptic-curve",
+- "rfc6979",
+- "signature",
+- "spki",
+-]
+-
+ [[package]]
+ name = "ego-tree"
+ version = "0.11.0"
+@@ -3465,26 +3396,6 @@ version = "1.18.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "252afb9ae5eaa683babdc6a068b3f5726eb19e05070c731f9b2a23a7c3e8ed34"
+ 
+-[[package]]
+-name = "elliptic-curve"
+-version = "0.13.8"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b5e6043086bf7973472e0c7dff2142ea0b680d30e18d9cc40f267efbf222bd47"
+-dependencies = [
+- "base16ct",
+- "crypto-bigint",
+- "digest 0.10.7",
+- "ff",
+- "generic-array",
+- "group",
+- "pem-rfc7468",
+- "pkcs8",
+- "rand_core 0.6.4",
+- "sec1",
+- "subtle",
+- "zeroize",
+-]
+-
+ [[package]]
+ name = "encoding"
+ version = "0.2.33"
+@@ -3754,16 +3665,6 @@ dependencies = [
+  "web-time",
+ ]
+ 
+-[[package]]
+-name = "ff"
+-version = "0.13.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c0b50bfb653653f9ca9095b427bed08ab8d75a137839d9ad64eb11810d5b6393"
+-dependencies = [
+- "rand_core 0.6.4",
+- "subtle",
+-]
+-
+ [[package]]
+ name = "filetime"
+ version = "0.2.30"
+@@ -4086,7 +3987,6 @@ checksum = "85649ca51fd722
+```
+
+**File**: `connectorx-python/Cargo.lock` (modified, +14/-264)
+```diff
+@@ -121,7 +121,7 @@ version = "1.1.6"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "76a5cf9d05ffa9c878c447b33b069605e890ebcd36d2761f86367873c2ecaa7f"
+ dependencies = [
+- "windows-sys 0.61.2",
++ "windows-sys 0.59.0",
+ ]
+ 
+ [[package]]
+@@ -132,7 +132,7 @@ checksum = "2c2d00c1b2d84cef823d89d4da02ad8ff1e76c969e029da990b40f16dc834221"
+ dependencies = [
+  "anstyle",
+  "once_cell_polyfill",
+- "windows-sys 0.61.2",
++ "windows-sys 0.59.0",
+ ]
+ 
+ [[package]]
+@@ -734,19 +734,14 @@ dependencies = [
+  "aws-smithy-runtime-api",
+  "aws-smithy-types",
+  "bytes",
+- "crypto-bigint",
+- "ecdsa",
+  "form_urlencoded",
+  "hex",
+  "hmac",
+  "http 1.5.0",
+- "p256",
+  "percent-encoding",
+  "sha2 0.11.1",
+- "subtle",
+  "time",
+  "tracing",
+- "zeroize",
+ ]
+ 
+ [[package]]
+@@ -789,18 +784,12 @@ dependencies = [
+  "aws-smithy-async",
+  "aws-smithy-runtime-api",
+  "aws-smithy-types",
+- "h2 0.3.27",
+  "h2 0.4.20",
+- "http 0.2.12",
+  "http 1.5.0",
+- "http-body 0.4.6",
+- "hyper 0.14.32",
+  "hyper 1.12.0",
+- "hyper-rustls 0.24.2",
+  "hyper-rustls 0.27.10",
+  "hyper-util",
+  "pin-project-lite",
+- "rustls 0.21.12",
+  "rustls 0.23.46",
+  "rustls-native-certs",
+  "rustls-pki-types",
+@@ -878,7 +867,6 @@ dependencies = [
+  "aws-smithy-runtime-api-macros",
+  "aws-smithy-types",
+  "bytes",
+- "http 0.2.12",
+  "http 1.5.0",
+  "pin-project-lite",
+  "tokio",
+@@ -917,19 +905,14 @@ dependencies = [
+  "base64-simd",
+  "bytes",
+  "bytes-utils",
+- "futures-core",
+- "http 0.2.12",
+  "http 1.5.0",
+- "http-body 0.4.6",
+  "http-body 1.1.0",
+  "http-body-util",
+  "itoa",
+  "pin-project-lite",
+  "ryu",
+  "serde",
+  "time",
+- "tokio",
+- "tokio-util 0.7.20",
+ ]
+ 
+ [[package]]
+@@ -959,12 +942,6 @@ dependencies = [
+  "tracing",
+ ]
+ 
+-[[package]]
+-name = "base16ct"
+-version = "1.0.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "fd307490d624467aa6f74b0eabb77633d1f758a7b25f12bceb0b22e08d9726f6"
+-
+ [[package]]
+ name = "base64"
+ version = "0.21.7"
+@@ -993,12 +970,6 @@ dependencies = [
+  "vsimd",
+ ]
+ 
+-[[package]]
+-name = "base64ct"
+-version = "1.8.3"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "2af50177e190e07a26ab74f8b1efbfe2ef87da2116221318cb1c2e82baf7de06"
+-
+ [[package]]
+ name = "bb8"
+ version = "0.7.1"
+@@ -1823,12 +1794,6 @@ version = "1.0.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "7f8f80099a98041a3d1622845c271458a2d73e688351bf3cb999266764b81d48"
+ 
+-[[package]]
+-name = "cpubits"
+-version = "0.1.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "15b85f9c39137c3a891689859392b1bd49812121d0d61c9caf00d46ed5ce06ae"
+-
+ [[package]]
+ name = "cpufeatures"
+ version = "0.2.17"
+@@ -1963,22 +1928,6 @@ version = "0.2.4"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "460fbee9c2c2f33933d720630a6a0bac33ba7053db5344fac858d4b8952d77d5"
+ 
+-[[package]]
+-name = "crypto-bigint"
+-version = "0.7.11"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "914c195c4d7fbc5ed7f88d14cbf85914d5c664967658d43404b263913a477e82"
+-dependencies = [
+- "cpubits",
+- "ctutils",
+- "getrandom 0.4.3",
+- "hybrid-array",
+- "num-traits",
+- "rand_core 0.10.1",
+- "subtle",
+- "zeroize",
+-]
+-
+ [[package]]
+ name = "crypto-common"
+ version = "0.1.7"
+@@ -1995,9 +1944,7 @@ version = "0.2.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "ce6e4c961d6cd6c9a86db418387425e8bdeaf05b3c8bc1411e6dca4c252f1453"
+ dependencies = [
+- "getrandom 0.4.3",
+  "hybrid-array",
+- "rand_core 0.10.1",
+ ]
+ 
+ [[package]]
+@@ -2051,7 +1998,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "261af4dc7a06ea8a527a8717d8cbba3417530d6ea14e1edb3de6b67806be474f"
+ dependencies = [
+  "cmov",
+- "subtle",
+ ]
+ 
+ [[package]]
+@@ -2834,17 +2780,6 @@ version = "0.1.4"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "092966b41edc516079bdf31ec78a2e0588d1d0c08f78b91d8307215928642b2b"
+ 
+-[[package]]
+-name = "der"
+-version = "0.8.3"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "6a996a108feb8b427a6e12fcf6af4aa83409b79d72c15337d7741368131ee004"
+-dependencies = [
+- "const-oid",
+- "pem-rfc7468",
+- "zeroize",
+-]
+-
+ [[package]]
+ name = "der-parser"
+ version = "10.0.0"
+@@ -2995,21 +2930,6 @@ version = "1.0.20"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "d0881ea181b1df73ff77ffaaf9c7544ecc11e82fba9b5f27b262a3c73a332555"
+ 
+-[[package]]
+-name = "ecdsa"
+-version = "0.17.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c0681a4fc24c767085329728d8dfba959af91228aa4610cca4f8ce317ba46ae0"
+-dependencies = [
+- "der",
+- "digest 0.11.3",
+- "elliptic-curve",
+- "rfc6979",
+- "signature",
+- "spki",
+- "zeroize",
+-]
+-
+ [[package]]
+ name = "ego-tree"
+ version = "0.11.1"
+@@ -3022,27 +2942,6 @@ version = "1.19.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = 
+```
+
+---
+
+### Incident Patch 2: `19667ae3` (2026-12-19)
+**Commit Message**: build(rust): bump itertools from 0.15.0 to 0.16.0 in /connectorx-python
+
+Bumps [itertools](https://github.com/rust-itertools/itertools) from 0.15.0 to 0.16.0.
+- [Changelog](https://github.com/rust-itertools/itertools/blob/master/CHANGELOG.md)
+- [Commits](https://github.com/rust-itertools/itertools/commits)
+
+---
+updated-dependencies:
+- dependency-name: itertools
+  dependency-version: 0.16.0
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+
+**File**: `connectorx-python/Cargo.lock` (modified, +13/-4)
+```diff
+@@ -1645,7 +1645,7 @@ dependencies = [
+  "futures",
+  "gcp-bigquery-client",
+  "hex",
+- "itertools 0.15.0",
++ "itertools 0.16.0",
+  "j4rs",
+  "log",
+  "mssql-tds",
+@@ -1700,7 +1700,7 @@ dependencies = [
+  "env_logger 0.11.13",
+  "fehler",
+  "iai",
+- "itertools 0.15.0",
++ "itertools 0.16.0",
+  "lazy_static",
+  "libc",
+  "log",
+@@ -4200,6 +4200,15 @@ dependencies = [
+  "either",
+ ]
+ 
++[[package]]
++name = "itertools"
++version = "0.16.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "de7aab33a5f321dcd218eee5771b2b5fab21fcc09c39b40b7e2adb8fd882bfe8"
++dependencies = [
++ "either",
++]
++
+ [[package]]
+ name = "itoa"
+ version = "1.0.19"
+@@ -5753,7 +5762,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "b6e4d69d0fa3e7f6f9cf6b53a0e83e4fc99ba3586f65ce166cff30bd13bb4ad2"
+ dependencies = [
+  "heck",
+- "itertools 0.15.0",
++ "itertools 0.14.0",
+  "log",
+  "multimap",
+  "petgraph",
+@@ -5774,7 +5783,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "1ad9c5423459fa2f729b8d9235fab810aa29628b171467744fc86d21460ad70d"
+ dependencies = [
+  "anyhow",
+- "itertools 0.15.0",
++ "itertools 0.14.0",
+  "proc-macro2",
+  "quote",
+  "syn 2.0.119",
+```
+
+**File**: `connectorx-python/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -20,7 +20,7 @@ chrono = "0.4"
+ connectorx = {path = "../connectorx", default-features = false}
+ env_logger = "0.11"
+ fehler = "1"
+-itertools = "0.15"
++itertools = "0.16"
+ lazy_static = "1.4"
+ libc = "0.2"
+ log = "0.4"
+```
+
+**File**: `connectorx/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -12,7 +12,7 @@ version = "0.4.6"
+ [dependencies]
+ anyhow = "1"
+ fehler = "1"
+-itertools = "0.15"
++itertools = "0.16"
+ log = "0.4"
+ rayon = "1"
+ sqlparser = "0.64"
+```
+
+---
+
+### Incident Patch 3: `af19268c` (2026-12-19)
+**Commit Message**: build(rust): bump itertools from 0.15.0 to 0.16.0
+
+Bumps [itertools](https://github.com/rust-itertools/itertools) from 0.15.0 to 0.16.0.
+- [Changelog](https://github.com/rust-itertools/itertools/blob/master/CHANGELOG.md)
+- [Commits](https://github.com/rust-itertools/itertools/commits)
+
+---
+updated-dependencies:
+- dependency-name: itertools
+  dependency-version: 0.16.0
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+
+**File**: `Cargo.lock` (modified, +10/-1)
+```diff
+@@ -1981,7 +1981,7 @@ dependencies = [
+  "gcp-bigquery-client",
+  "hex",
+  "iai",
+- "itertools 0.15.0",
++ "itertools 0.16.0",
+  "j4rs",
+  "log",
+  "mssql-tds",
+@@ -4876,6 +4876,15 @@ dependencies = [
+  "either",
+ ]
+ 
++[[package]]
++name = "itertools"
++version = "0.16.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "de7aab33a5f321dcd218eee5771b2b5fab21fcc09c39b40b7e2adb8fd882bfe8"
++dependencies = [
++ "either",
++]
++
+ [[package]]
+ name = "itoa"
+ version = "1.0.18"
+```
+
+**File**: `connectorx/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -12,7 +12,7 @@ version = "0.4.6"
+ [dependencies]
+ anyhow = "1"
+ fehler = "1"
+-itertools = "0.15"
++itertools = "0.16"
+ log = "0.4"
+ rayon = "1"
+ sqlparser = "0.64"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1175** (2026-12-17): build(rust): bump cookie from 0.18.2 to 0.18.4 (@dependabot[bot])
-- **PR #1174** (2026-12-15): refactor: share Arrow builder and type definitions across destinations (@mvanhorn)
-- **PR #1173** (2026-12-12): build(rust): bump cookie from 0.18.2 to 0.18.4 in /connectorx-python (@dependabot[bot])
-- **PR #1172** (2026-12-12): build(deps): combine Dependabot bumps from 2026-12-12 (@tschm)
-- **PR #1171** (closed): chore(python): bump black from 26.10.1 to 26.12.0 in /connectorx-python (@dependabot[bot])
-- **PR #1170** (closed): build(rust): bump datafusion from 55.3.0 to 56.0.0 in /connectorx-python (@dependabot[bot])
+- **PR #1199** (2026-12-20): build(rust): bump redshift-iam in / (@dependabot[bot])
+- **PR #1198** (closed): build(rust): bump r2d2_mysql in / (@dependabot[bot])
+- **PR #1197** (closed): build(rust): bump mysql_common in / (@dependabot[bot])
+- **PR #1196** (closed): build(rust): bump bb8-tiberius in / (@dependabot[bot])
+- **PR #1195** (closed): build(rust): bump arrow in / (@dependabot[bot])
+- **PR #1194** (2026-12-20): build(rust): bump itertools to 0.16 in both workspaces; one Dependabot cargo entry (@tschm)
 
 ---
 
@@ -1010,13 +1586,13 @@ Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(rust): bump cookie from 0.18.2 to 0.18.4
+## X. build(rust): bump redshift-iam in /
 
 **RULE**:
 When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sfu-db/connector-x. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ace35097`: build(rust): bump cookie from 0.18.2 to 0.18.4. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9edecf98`: build(rust): bump redshift-iam in /. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
@@ -1024,23 +1600,66 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
- "syn 2.0.119",
-version = "0.18.4"
-checksum = "6d1051564d50bd034562c2205b1757823903e6bdf5f9cc4b0bb1d3d757889010"
- "syn 2.0.119",
+ "hmac",
+ "const-oid",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
- "syn 3.0.6",
-version = "0.18.2"
-checksum = "1a373e3602691c3cdea496d2f0ee5935151e6168fe87739483c463db1b2f2f87"
- "syn 3.0.6",
+ "crypto-bigint",
+ "hmac 0.13.0",
+ "p256",
+ "subtle",
+ "zeroize",
+ "h2 0.3.27",
+ "http 0.2.12",
+ "http-body 0.4.6",
+ "hyper 0.14.32",
+ "hyper-rustls 0.24.2",
+ "rustls 0.21.12",
+ "futures-core",
+ "tokio",
+ "tokio-util 0.7.20",
+[[package]]
+name = "base16ct"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4c7f02d4ea65f2c1853089ffd8d2787bdbc63de2f0d29dedbcf8ccdfa0ccd4cf"
+
+[[package]]
+name = "base64ct"
+version = "1.8.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2af50177e190e07a26ab74f8b1efbfe2ef87da2116221318cb1c2e82baf7de06"
+
+[[package]]
+name = "const-oid"
+version = "0.9.6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c2459377285ad874054d797f3ccebf984978aa39129f6eafde5cdc8315b612f8"
+
+[[package]]
+name = "crypto-bigint"
+version = "0.5.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0dc92fb57ca44df6db8059111ab3af99a63d5d0f8375d9972e319a379c6bab76"
+dependencies = [
+ "generic-array",
+ "rand_core 0.6.4",
+ "subtle",
+ "zeroize",
+]
+
+[[package]]
+name = "der"
+version = "0.7.10"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ace35097` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9edecf98` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

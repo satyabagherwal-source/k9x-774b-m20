@@ -20525,3 +20525,6 @@
 | `CYCLE-20261220-51OV` | `2026-12-20T04:17:49.519Z` | `LiquidAI/LFM2.5-24B-A2B` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15083, Rule 15084, Rule 15085` | Yes (`fe6a75b6...`) |
 | `CYCLE-20261220-LRV1` | `2026-12-20T04:30:49.933Z` | `fishaudio/drama-3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-fishaudio-drama-3-learnings.md` | Yes (`93ff0b75...`) |
 | `CYCLE-20261220-2G9C` | `2026-12-20T04:43:48.048Z` | `deepseek-ai/DeepSeek-V4.1-Flash-1214` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4.1-flash-1214-learnings.md` | Yes (`ebe0d0aa...`) |
+| `CYCLE-20261220-JAUW` | `2026-12-20T04:56:54.200Z` | `dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-dealignai-deepseek-v4.1-flash-uncensored-fp8-learnings.md` | Yes (`109c401f...`) |
+| `CYCLE-20261220-JIF3` | `2026-12-20T04:57:03.999Z` | `moby/buildkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 9125` | Yes (`9c7d9f31...`) |
+| `CYCLE-20261220-JMDH` | `2026-12-20T04:57:09.125Z` | `sfu-db/connector-x` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15086` | Yes (`bb8c4566...`) |

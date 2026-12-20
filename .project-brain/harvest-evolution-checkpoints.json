@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T04:44:05.329Z",
+  "last_updated": "2026-12-20T04:57:20.206Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-20T04:44:02.853Z",
@@ -493,7 +493,7 @@
       "staged_for_review": 1
     },
     "moby-buildkit-learnings.md": {
-      "processed_at": "2026-12-19T01:38:02.681Z",
+      "processed_at": "2026-12-20T04:57:13.949Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2838,7 +2838,7 @@
       "staged_for_review": 0
     },
     "hf-dealignai-deepseek-v4.1-flash-uncensored-fp8-learnings.md": {
-      "processed_at": "2026-12-14T13:00:03.709Z",
+      "processed_at": "2026-12-20T04:57:13.076Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -3088,7 +3088,7 @@
       "staged_for_review": 0
     },
     "sfu-db-connector-x-learnings.md": {
-      "processed_at": "2026-12-16T08:35:48.081Z",
+      "processed_at": "2026-12-20T04:57:17.473Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5118,7 +5118,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 12315,
+  "total_dossiers_evaluated": 12318,
   "total_canonical_promoted": 1104,
-  "total_staged_for_review": 9064
+  "total_staged_for_review": 9066
 }
