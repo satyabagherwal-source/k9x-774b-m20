@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-20T20:48:10.055Z",
+  "last_updated": "2026-12-20T21:01:01.239Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -11001,14 +11001,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zenbu-labs-terminal-browser",
-      "content_hash": "f00094139b032e34621fb9f2a72b065f3825c4b5c78bc8aab372b92df4284be1",
-      "verified_at": "2026-12-19T03:20:57.764Z",
+      "content_hash": "b64a358587588e5b0afff3b4b5e3440ad937ae1c32dbb80495d6207754756837",
+      "verified_at": "2026-12-20T21:01:01.238Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T03:20:57.764Z"
+      "last_updated": "2026-12-20T21:01:01.238Z"
     },
     "kosi-libs/Kodein": {
       "repository": "kosi-libs/Kodein",

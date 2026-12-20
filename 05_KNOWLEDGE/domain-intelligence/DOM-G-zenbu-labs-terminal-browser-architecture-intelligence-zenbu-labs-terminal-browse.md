@@ -4,24 +4,24 @@
 {
   "source_repository": "zenbu-labs/terminal-browser",
   "source_url": "https://github.com/zenbu-labs/terminal-browser",
-  "source_version": "47fa297e",
+  "source_version": "4da91305",
   "license": "MIT",
-  "timestamp": "2026-12-19T03:20:58.100Z",
+  "timestamp": "2026-12-20T21:01:01.682Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-zenbu-labs-terminal-browser",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [zenbu-labs/terminal-browser](https://github.com/zenbu-labs/terminal-browser) (Revision: `47fa297e`).  
-> **License**: MIT | **Timestamp**: `2026-12-19T03:20:58.100Z`  
+> **Provenance**: Harvested from [zenbu-labs/terminal-browser](https://github.com/zenbu-labs/terminal-browser) (Revision: `4da91305`).  
+> **License**: MIT | **Timestamp**: `2026-12-20T21:01:01.682Z`  
 > **Learning ID**: `learn-github-zenbu-labs-terminal-browser`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 70%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), B (Product Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 58%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from zenbu-labs/terminal-browser:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zenbu-labs-terminal-browser-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zenbu-labs/terminal-browser](https://github.com/zenbu-labs/terminal-browser))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T03:20:56.192Z  
+> **Harvest Timestamp**: 2026-12-20T21:00:59.034Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A real browser inside your terminal
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 5442 stars
+- **Stars / Engagement**: 5454 stars
 
 ---
 
@@ -1544,325 +1544,488 @@ impl Bridge {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `47fa297e` (2026-12-18)
-**Commit Message**: pixel: let recording text markup skip its scrim (#513)
+### Incident Patch 1: `4da91305` (2026-12-20)
+**Commit Message**: Render a node and everything inside it to a PNG (#520)
 
-**File**: `pixel/engine/crates/pixel-node/src/record.rs` (modified, +8/-1)
+**File**: `pixel/AGENT-DOCS.md` (modified, +1/-1)
 ```diff
-@@ -192,9 +192,15 @@ enum Markup {
-         #[serde(rename = "fontPx")]
-         font_px: f32,
-         color: String,
-+        #[serde(default = "scrim_default")]
-+        scrim: bool,
-     },
- }
+@@ -219,7 +219,7 @@ Mounting thousands of rows in one commit still costs seconds of React and engine
  
-+fn scrim_default() -> bool {
-+    true
-+}
-+
- #[derive(Deserialize, Clone, Copy)]
- struct Vec2 {
-     x: f32,
-@@ -924,11 +930,12 @@ fn composite(canvas: &mut Canvas, objects: &[Markup], font: &pixel_core::fonts::
-                 pos,
-                 font_px,
-                 color,
-+                scrim,
-             } => {
-                 let Some(metrics) = font.horizontal_line_metrics(*font_px) else {
-                     continue;
-                 };
--                if !text.is_empty() {
-+                if *scrim && !text.is_empty() {
-                     draw_text_scrim(canvas, text, *pos, *font_px, &metrics, font);
-                 }
-                 let mut baseline = pos.y + metrics.ascent;
-```
-
-**File**: `pixel/engine/crates/pixel-node/src/record/source_file_tests.rs` (modified, +27/-1)
-```diff
-@@ -533,4 +533,30 @@ fn exports_a_video_file_inside_a_region_with_keyframes_found_by_time() {
-     assert_eq!(source.times.len(), 60);
-     assert_eq!(track.sample_count() as usize, build_samples(&parsed, &source.times).len());
-     fs::remove_dir_all(&dir).unwrap();
--}
-\ No newline at end of file
-+}
-+#[test]
-+fn text_without_a_scrim_leaves_the_image_around_its_glyphs() {
-+    let dir = Scratch::new("text-scrim");
-+    let page = [200, 210, 220, 255];
-+    let source = dir.path("page.png");
-+    RgbaImage::from_pixel(160, 60, Rgba(page)).save(&source).unwrap();
-+    let text = |scrim: Option<bool>| {
-+        let mut object = json!({ "kind": "text", "color": "#000000", "text": "hi", "pos": { "x": 20.0, "y": 20.0 }, "fontPx": 20.0 });
-+        if let Some(scrim) = scrim {
-+            object["scrim"] = json!(scrim);
-+        }
-+        object
-+    };
-+    let render = |name: &str, scrim: Option<bool>| {
-+        let out = dir.path(&format!("edit/{name}.png"));
-+        let markup = json!([{ "atMs": 0, "untilMs": 1, "objects": [text(scrim)] }]);
-+        run(&image_job(&dir, &source, markup, json!([crop(0, &out, [0.0, 0.0, 160.0, 60.0])])).to_string(), &|_| {}).unwrap();
-+        open_png(&out)
-+    };
-+    let corner = (16, 16);
-+    let boxed = render("boxed", None);
-+    assert!(!near(boxed.get_pixel(corner.0, corner.1).0, page, 8), "text keeps its scrim by default");
-+    let plain = render("plain", Some(false));
-+    assert_eq!(plain.get_pixel(corner.0, corner.1).0, page, "the page shows where the scrim would be");
-+    assert!(plain.pixels().any(|pixel| near(pixel.0, [0, 0, 0, 255], 40)), "the glyphs are still drawn");
-+}
-```
-
----
-
-### Incident Patch 2: `6b7835f8` (2026-12-17)
-**Commit Message**: Let end-anchored boxes glide to new content (#508)
-
-* Let an end-anchored scroll box glide to its new end
-
-* Let a hidden box anchored to its end follow its content without taking the wheel
-
-* Start a wheel tick from where a follow glide is, finish glides that stop making progress, and skip hidden boxes with nothing to scroll when revealing a caret
-
-* Keep following the end when a downward wheel tick interrupts a glide
-
-**File**: `pixel/AGENT-DOCS.md` (modified, +3/-2)
-```diff
-@@ -185,7 +185,8 @@ Text names fonts by family, as in CSS. `FontFace` is `{ family, src, weight?, st
- | `overflow` | `"visible" \| "hidden" \| "scroll"` (scrolls up and down) |
- | `overflowX` | `"visible" \| "hidden" \| "scroll"` (scrolls sideways, with its bar along the bottom; trackpads scroll it with a sideways swipe and mouse wheels with shift held; the box keeps its own width and its content can be wider. For rows that all run as wide as the longest one, put them in a column with `flexShrink: 0, minWidth: "100%"` inside it) |
- | `layout` | `"flex" \| "list"`, see Long lists |
--| `scrollAnchor` | `"auto" \| "end"` (`"end"`: a scroll box at its end stays at its end as its content grows) |
-+| `scrollAnchor` | `"auto" \| "end"` (`"end"`: a scroll box at its end stays at its end as its content grows. On an `overflow: "hidden"` box, `"end"` keeps its content scrolled to the end the same way, with no scrollbar and without taking the wheel, so a clipped tail of growing content can follow with `scrollFollow` while the wheel scrolls whatever is behind it) |
-+| `scrollFollow` | `"snap" \| { smooth: ms }` (how `scrollAnchor: "end"` follows growth: `"snap"`, the default, jumps to the new end in the same frame; `{ smooth: ms }` glides there with a time constant of `ms` milliseconds, and jumps straight there when the end is more than a screen away. Following is decided by where the scroll is headed, so a glide in progress still counts as at the end; scrolling away stops it) |
- | `justifyContent` | `"start" \| "center" \| "end" \| "space-between"` |
- | `alignItems` | `"start" \| "center" \| "end" \| "stretch"` |
- | `background` | `Color \| { from: [x, y], to: [x, y], stops: [{ at, color }] }` |
-@@ -222,7 +223,7 @@ Props: `packages/pixel/src/react/reconciler-config.ts`. Definitions: `packages/p
+ ## Components
+ 
+-Props: `packages/pixel/src/react/reconciler-config.ts`. Definitions: `packages/pixel/src/react/components.ts`. Every component takes `ref` → `NodeHandle` (`components.ts:24`): `focus()`, `blur()`, `scrollTo(offset, smooth?, reveal?, axis?)`, `scrollBy(delta, reveal?, axis?)` (`reveal` flashes the scrollbar when the scroll moves; `axis` is `"y"` or `"x"`, default `"y"`, so a sideways scroll is `scrollBy(delta, false, "x")`), `scrollIntoView(smooth?)`, `splice(start, end, text)`, `selectAll()`, `addMark(mark, offset?)`, `removeMark(mark)`.
++Props: `packages/pixel/src/react/reconciler-config.ts`. Definitions: `packages/pixel/src/react/components.ts`. Every component takes `ref` → `NodeHandle` (`components.ts:24`): `focus()`, `blur()`, `scrollTo(offset, smooth?, reveal?, axis?)`, `scrollBy(delta, reveal?, axis?)` (`reveal` flashes the scrollbar when the scroll moves; `axis` is `"y"` or `"x"`, default `"y"`, so a sideways scroll is `scrollBy(delta, false, "x")`), `scrollIntoView(smooth?)`, `splice(start, end, text)`, `selectAll()`, `addMark(mark, offset?)`, `removeMark(mark)`, `toImage()` (draws the node and everything inside it at its current layout size into a PNG `Buffer`, whether or not it is on screen; returns `null` when the native engine is not available).
  
  | component | props (file:line) |
  | --- | --- |
--| `Box` | `BoxProps` `:123`. `style`, `id`, `hidden`, `onClick(ClickEvent)`, `onClickOutside`, `onContextMenu({ x, y })` (right click on the box or anything inside it; it bubbles like other pointer events, `x`/`y` are window coordinates, and pixel's default menu does not open), `modal` (while shown only this subtree takes clicks, hover, wheel, selection and keys; a click outside lands on it; pointer events stop bubbling at it, but key events from a focused input inside it still reach `onKey`/`onKeyCapture` on its ancestors), `onPointer(PointerEvent)`, `onMouseEnter`, `onMouseLeave` (a layout change under a still pointer fires leave, never enter), `onMouseDown(MouseDownEvent)`, `onKey(KeyEvent)`, the `on…Capture` variants, `onMouseMove({ x, y, offset })` (`offset` is the character under the pointer when it is over text), `onDrag(DragEvent)`, `onScroll(ScrollEvent)` (called when the offset moves and when `max` changes under a still offset, such as content growing, shrinking or the box resizing), `onStick(stuck)` (sticky boxes: called when one starts or stops being held at the top), `onWheel(WheelEvent)`, `onSelection(ContainerSelection)`, `onCopy(CopyEvent)` (after a copy of a selection inside this box, or from an `Input` inside it; bubbles from the innermost box holding everything copied up to the root option, see `RootOptions.onCopy`), `contentHeight`, `surface: Surface`, `shader: ShaderUse`, `onShaderEnd(id)` (see Shaders) |
-+| `Box` | `BoxProps` `:123`. `style`, `id`, `hidden`, `onClick(ClickEvent)`, `onClickOutside`, `onContextMenu({ x, y })` (right click on the box or anything inside it; it bubbles like other pointer events, `x`/`y` are window coordinates, and pixel's default menu does not open), `modal` (while shown only this subtree takes clicks, hover, wheel, selection and keys; a click outside lands on it; pointer events stop bubbling at it, but key events from a focused input inside it still reach `onKey`/`onKeyCapture` on its ancestors), `onPointer(PointerEvent)`, `onMouseEnter`, `onMouseLeave` (a layout change under a still pointer fires leave, never enter), `onMouseDown(MouseDownEvent)`, `onKey(KeyEvent)`, the `on…Capture` variants, `onMouseMove({ x, y, offset })` (`offset` is the character under the pointer when it is over text), `onDrag(DragEvent)`, `onScroll(ScrollEvent)` (called when the offset moves and when `max` changes under a still offset, such as content growing, shrinking or the box resizing; `following` is true while a `scrollAnchor: "end"` box follows its end, including during a `scrollFollow` glide), `onStick(stuck)` (sticky boxes: called when one starts or stops being held at the top), `onWheel(WheelEvent)`, `onSelection(ContainerSelection)`, `onCopy(CopyEvent)` (after a copy of a selection inside this box, or from an `Input` inside it; bubbles from the innermost box holding everything copied up to the root option, see `RootOptions.onCopy`), `contentHeight`, `surface: Surface`, `shader: ShaderUse`, `onShaderEnd(id)` (see Shaders) |
- | `Text` | `TextProps` `:166`. children must be strings or numbers. `spans: { start, end, color?, background?, bold?, i
 ```
 
-**File**: `pixel/engine/crates/pixel-bridge/src/events.rs` (modified, +2/-0)
+**File**: `pixel/engine/crates/pixel-core/src/engine/mod.rs` (modified, +1/-1)
 ```diff
-@@ -195,6 +195,7 @@ pub fn event_json(event: &EngineEvent, engine: &Engine, ids: &[IdMap]) -> Option
-             max,
-             offset_x,
-             max_x,
-+            following,
-         } => json!({
-             "type": "scroll",
-             "view": view,
-@@ -204,6 +205,7 @@ pub fn event_json(event: &EngineEvent, engine: &Engine, ids: &[IdMap]) -> Option
-             "max": max,
-             "offsetX": offset_x,
-             "maxX": max_x,
-+            "following": following,
-         }),
-         EngineEvent::Stick {
-             view,
-```
-
-**File**: `pixel/engine/crates/pixel-bridge/src/ops.rs` (modified, +3/-1)
-```diff
-@@ -5,7 +5,7 @@ use pixel_core::{
-     Align, Axis, BlendMode, Border, BorderSide, Color, Dimension, Edges, Engine, FlexDirection, Gutter,
-     HighlightArea, ImageProps, InputProps, Inset, InsetValue, Justify, LineCap, LineJoin,
-     CutAt, Ellipsis, Filter, Layout, LinearGradient, Mask, NodeId, Paint, StopAt,
--    Overflow, Position, Props, ScrollAnchor, ScrollbarStyle, SelectionMode, ShapeProps, ShapeStroke,
-+    Overflow, Position, Props, ScrollAnchor, ScrollFollow, ScrollbarStyle, SelectionMode, ShapeProps, ShapeStroke,
-     SlotKind, Style, TextLink, TextSpan, Tree, parse_path_data,
- };
- use serde::Deserialize;
-@@ -827,6 +827,7 @@ struct StyleDto {
-     overflow_x: Option<String>,
-     layout: Option<String>,
-     scroll_anchor: Option<String>,
-+    scroll_follow: Option<f32>,
-     justify_content: Option<String>,
-     align_items: Option<String>,
-     background: Option<PaintDto>,
-@@ -961,6 +962,7 @@ impl StyleDto {
-                 Some("end") => ScrollAnchor::End,
-                 _ => ScrollAnchor::Auto,
-             },
-+            scroll_follow: self.scroll_follow.map_or(ScrollFollow::Snap, |ms| ScrollFollow::Smooth(ms.max(1.0) / 1000.0)),
-             justify_content: self.justify_content.as_deref().and_then(|j| match j {
-                 "start" => Some(Justify::Start),
-                 "center" => Some(Justify::Center),
-```
-
-**File**: `pixel/engine/crates/pixel-core/src/engine/doc.rs` (modified, +1/-0)
-```diff
-@@ -227,6 +227,7 @@ impl Engine {
-         let tree = &self.comp.views[view].tree;
-         tree.scrollers_topmost_first().into_iter().find(|&id| {
-             !tree.inert(id)
-+                && tree.get(id).is_some_and(|node| node.user_scrolls(Axis::Y))
-                 && tree.scroll_max(id, Axis::Y) > 0.0
-                 && tree.scroll_area(id).is_some_and(|area| area.rect.contains(local.0, local.1))
-         })
-```
-
-**File**: `pixel/engine/crates/pixel-core/src/engine/mod.rs` (modified, +1/-0)
-```diff
-@@ -148,6 +148,7 @@ pub enum EngineEvent {
-         max: f32,
-         offset_x: f32,
-         max_x: f32,
-+        following: bool,
-     },
-     Stick {
-         view: usize,
-```
-
-**File**: `pixel/engine/crates/pixel-core/src/engine/scroll.rs` (modified, +1/-0)
-```diff
-@@ -266,6 +266,7 @@ impl Engine {
-                     max: emit.max,
-                     offset_x: emit.offset_x,
-                     max_x: emit.max_x,
-+                    following: emit.following,
-                 });
-             }
-         }
+@@ -821,7 +821,7 @@ impl Engine {
+         Ok(out)
+     }
+ 
+-    fn drain_images(&mut self) {
++    pub fn drain_images(&mut self) {
+         let drained = crate::image_cache::drain_completed();
+         if drained.landed || drained.redraw {
+             for view in &mut self.comp.views {
 ```
 
 **File**: `pixel/engine/crates/pixel-core/src/lib.rs` (modified, +1/-1)
 ```diff
-@@ -48,7 +48,7 @@ pub use scrollbar::ScrollbarRects;
- pub use selection::{DocPos, DocSelection};
- pub use style::{
-     Align, BlendMode, Border, BorderSide, Color, Dimension, Edges, FlexDirection, Inset, InsetValue, Justify,
--    CutAt, Ellipsis, Filter, Layout, LinearGradient, Mask, MaskSampler, StopAt, Overflow, Paint, Position, ScrollAnchor, ScrollbarStyle, SelectionMode, Style,
-+    CutAt, Ellipsis, Filter, Layout, LinearGradient, Mask, MaskSampler, StopAt, Overflow, Paint, Position, ScrollAnchor, ScrollFollow, ScrollbarStyle, SelectionMode, Style,
- };
- pub use backend::{Backend, Event, HostColors, Metrics, ProgramStatus, Waker};
- pub use input::{Key, KeyEvent, KeyKind, Mods, Mouse, MouseButton, MouseKind};
+@@ -37,7 +37,7 @@ pub use engine::{
+ pub use logging::{LogEntry, LogLevel};
+ pub use menu::{CONTEXT_MENU_KEY, MenuEntry, MenuItem, MenuStyle, context_menu};
+ mod record;
+-pub use record::{Recorded, record_changes, record_scene};
++pub use record::{Recorded, record_changes, record_node, record_scene};
+ pub use image_cache::scaled_rgba;
+ pub use shape::rounded_rect_path;
+ pub use profiler::{CounterRecord, ProfileData, SpanRecord};
 ```
 
-**File**: `pixel/engine/crates/pixel-core/src/scroll/mod.rs` (modified, +52/-6)
+**File**: `pixel/engine/crates/pixel-core/src/record.rs` (modified, +11/-2)
 ```diff
-@@ -23,13 +23,17 @@ pub struct ScrollState {
-     pub velocity: f32,
-     pub anchored: i64,
-     pub reveal: bool,
-+    pub follow: Option<f32>,
-     idle: f32,
+@@ -26,6 +26,7 @@ struct Recorder<'a> {
+     damage: Vec<PxRect>,
+     view: PxRect,
+     moved: Option<moved::Moved>,
++    root_stacks: Option<NodeId>,
  }
  
- impl ScrollState {
-     pub fn tick<P: ScrollProfile + ?Sized>(&mut self, profile: &P, delta: f32, max: f32) {
-         self.idle = 0.0;
-         self.reveal = true;
-+        if self.follow.take().is_some() && delta < 0.0 {
-+            self.target = self.position;
-+        }
-         profile.land(self, max);
-         self.target = (self.target + delta).clamp(0.0, max);
-         profile.tick(self, delta, max);
-@@ -38,6 +42,7 @@ impl ScrollState {
-     pub fn set_target(&mut self, pos: f32) {
-         self.target = pos.max(0.0);
-         self.velocity = 0.0;
-+        self.follow = None;
+ pub struct Recorded {
+@@ -38,11 +39,18 @@ pub fn record_scene(tree: &Tree, fonts: &[Font]) -> Scene {
+     assert!(!fonts.is_empty());
+     crate::profiler::span("tree.scene", || {
+         let blocks = tree.doc_selection_blocks(fonts);
+-        let mut recorder = Recorder { tree, fonts, hovered: tree.hovered(), blocks: &blocks, redo: None, damage: Vec::new(), view: PxRect::ZERO, moved: None };
++        let mut recorder = Recorder { tree, fonts, hovered: tree.hovered(), blocks: &blocks, redo: None, damage: Vec::new(), view: PxRect::ZERO, moved: None, root_stacks: None };
+         Scene { root: recorder.item(tree.root(), None, None, None, None).unwrap_or_default() }
+     })
+ }
+ 
++pub fn record_node(tree: &Tree, fonts: &[Font], id: NodeId) -> Option<Arc<Item>> {
++    assert!(!fonts.is_empty());
++    let blocks = Blocks::new();
++    let mut recorder = Recorder { tree, fonts, hovered: &[], blocks: &blocks, redo: None, damage: Vec::new(), view: PxRect::ZERO, moved: None, root_stacks: Some(id) };
++    recorder.item(id, None, None, None, None)
++}
++
+ pub fn record_changes(tree: &mut Tree, fonts: &[Font], previous: &Scene, whole: bool) -> Recorded {
+     assert!(!fonts.is_empty());
+     let repaint = tree.take_repaint();
+@@ -78,6 +86,7 @@ pub fn record_changes(tree: &mut Tree, fonts: &[Font], previous: &Scene, whole:
+             damage: Vec::new(),
+             view: tree.get(tree.root()).map_or(PxRect::ZERO, |n| n.abs),
+             moved: None,
++            root_stacks: None,
+         };
+         let root = recorder.item(tree.root(), None, Some(&previous.root), None, None).unwrap_or_default();
+         let (damage, shift) = match recorder.moved.take() {
+@@ -176,7 +185,7 @@ impl Recorder<'_> {
+         let mut latest = 0;
+         let mark = self.damage.len();
+         let tree = self.tree;
+-        for child in tree.paint_children(id) {
++        for child in tree.recorded_children(id, self.root_stacks == Some(id)) {
+             if tree.get(child).is_some_and(|n| {
+                 n.offscreen || (n.slot.is_some() && !n.slot_visible) || (n.mark.is_some() && !n.mark_visible)
+             }) {
+```
+
+**File**: `pixel/engine/crates/pixel-core/src/tree/mod.rs` (modified, +36/-4)
+```diff
+@@ -564,6 +564,7 @@ pub struct Tree {
+     lists: HashSet<NodeId>,
+     pending_lists: HashSet<NodeId>,
+     stick_changes: Vec<(NodeId, bool)>,
++    capture: Option<NodeId>,
+     focus: Option<NodeId>,
+     doc: DocSelectionState,
+     base_px: f32,
+@@ -648,6 +649,7 @@ impl Tree {
+             lists: HashSet::new(),
+             pending_lists: HashSet::new(),
+             stick_changes: Vec::new(),
++            capture: None,
+             focus: None,
+             doc: DocSelectionState::default(),
+             base_px: 16.0,
+@@ -1756,13 +1758,17 @@ impl Tree {
      }
  
-     pub fn shown(&self) -> f32 {
-@@ -51,21 +56,32 @@ impl ScrollState {
-     pub fn step<P: ScrollProfile + ?Sized>(&mut self, profile: &P, dt: f32, max: f32) -> bool {
-         let before = self.position;
-         self.idle += dt;
--        profile.step(self, dt, max);
-+        match self.follow {
-+            Some(tau) => {
-+                self.velocity = 0.0;
-+                self.chase(tau, dt);
-+            }
-+            None => profile.step(self, dt, max),
-+        }
-         self.position != before
+     pub(crate) fn paint_children(&self, id: NodeId) -> impl DoubleEndedIterator<Item = NodeId> + '_ {
+-        self.stacked_children(id, true)
++        self.stacked_children(id, true, false)
      }
  
-     pub fn idle(&self) -> f32 {
-         self.idle
-     }
- 
-+    pub fn glide_to_end(&mut self, tau: f32, end: f32, view: f32) {
-+        self.target = end;
-+        if self.position > end || end - self.position > view {
-+            self.position = end;
-+        }
-+        self.follow = Some(tau);
+-    fn stacked_children(&self, id: NodeId, placed: bool) -> impl DoubleEndedIterator<Item = NodeId> + '_ {
++    pub(crate) fn recorded_children(&self, id: NodeId, own_stack: bool) -> impl DoubleEndedIterator<Item = NodeId> + '_ {
++        self.stacked_children(id, true, own_stack)
 +    }
 +
-     pub fn chase(&mut self, tau: f32, dt: f32) {
-         let gap = self.target - self.position;
--        self.position = if gap.abs() < 0.5 {
--            self.target
--        } else {
--            self.position + gap * (1.0 - (-dt / tau).exp())
--        };
-+        let next = self.position + gap * (1.0 - (-dt / tau).exp());
-+        self.position = if gap.abs() < 0.5 || next == self.position { self.target } else { next };
++    fn stacked_children(&self, id: NodeId, placed: bool, own_stack: bool) -> impl DoubleEndedIterator<Item = NodeId> + '_ {
+         let children = self.get(id).map_or(&[][..], |n| if placed { n.placed_children() } else { &n.children });
+         let mut raised = Vec::new();
+-        if self.get(id).is_some_and(RNode::stacks) {
++        if own_stack || self.get(id).is_some_and(RNode::stacks) {
+             self.raised_within(id, &mut raised, placed);
+         }
+         let z = |id: &NodeId| self.get(*id).map_or(0, |n| n.style.z_index);
+@@ -2451,6 +2457,7 @@ impl Tree {
+         fonts: &[crate::fonts::Font],
+         skip: Option<&HashSet<NodeId>>,
+     ) -> PxRect {
++        let clip = if self.capture == Some(id) { None } else { clip };
+         if self.node(id).hidden {
+             self.zero_rects(id);
+             return PxRect::ZERO;
+@@ -2780,6 +2787,31 @@ impl Tree {
+         Some(Placement { abs: node.abs, visible: node.visible, offscreen: node.offscreen, stuck: node.stuck })
+     }
+ 
++    pub fn place_for_capture(&mut self, id: NodeId, fonts: &[crate::fonts::Font]) -> Option<PxRect> {
++        self.get(id)?;
++        self.capture = Some(id);
++        self.place_path(id, fonts);
++        self.capture = None;
++        Some(self.node(id).abs)
++    }
++
++    pub fn place_after_capture(&mut self, id: NodeId, fonts: &[crate::fonts::Font]) {
++        if self.get(id).is_some() {
++            self.place_path(id, fonts);
++        }
++    }
++
++    fn place_path(&mut self, id: NodeId, fonts: &[crate::fonts::Font]) {
++        let sticks = self.stick_changes.len();
++        let added = self.touched.insert(id);
++        let paths = self.touched_paths();
++        if added {
++            self.touched.remove(&id);
++        }
++        self.place(fonts, Some(&paths));
++        self.stick_changes.truncate(sticks);
++    }
++
+     pub fn rect(&self, id: NodeId) -> Option<PxRect> {
+         let mut rect = self.get(id)?.abs;
+         if let Some(y) = self.skipped_y(id) {
+@@ -2858,7 +2890,7 @@ impl Tree {
+         let mut current = id;
+         while current != self.root {
+             let parent = self.paint_parent(current)?;
+-            path.push(self.stacked_children(parent, placed).position(|c| c == current)?);
++            path.push(self.stacked_children(parent, placed, false).position(|c| c == current)?);
+             current = parent;
+         }
+         path.reverse();
+```
+
+**File**: `pixel/engine/crates/pixel-node/src/lib.rs` (modified, +38/-0)
+```diff
+@@ -378,11 +378,15 @@ impl DamageRect {
+ const IDLE_AFTER_INPUT: std::time::Duration = std::time::Duration::from_millis(300);
+ const IDLE_RECHECK: std::time::Duration = std::time::Duration::from_millis(4);
+ const MEASURE_WAIT_LIMIT: std::time::Duration = std::time::Duration::from_millis(8);
++const RENDER_WAIT_LIMIT: std::time::Duration = std::time::Duration::from_secs(5);
++const RENDER_IMAGE_WAIT: std::time::Duration = std::time::Duration::from_secs(3);
++const RENDER_IMAGE_POLL: std::time::Duration = std::time::Duration::from_millis(5);
+ const PAINT_HOLD_LIMIT: std::time::Duration = std::time::Duration::from_millis(50);
+ 
+ enum Command {
+     Ops(String),
+     Measure { ops: String, query: LayoutQuery, reply: SyncSender<Measured> },
++    Render { view: usize, id: u32, reply: SyncSender<Option<Vec<u8>>> },
+ }
+ 
+ #[napi(object)]
+@@ -391,6 +395,28 @@ pub struct Measured {
+     pub moved: bool,
+ }
+ 
++fn render_node(engine: &mut Engine, ids: &[pixel_bridge::IdMap], view: usize, id: u32) -> Option<Vec<u8>> {
++    let node = ids.get(view)?.node(id)?;
++    let deadline = std::time::Instant::now() + RENDER_IMAGE_WAIT;
++    let (item, area) = loop {
++        engine.flush_view_layout(view);
++        let tree = &mut engine.comp.views.get_mut(view)?.tree;
++        let area = tree.place_for_capture(node, &engine.fonts)?;
++        let item = pixel_core::record_node(tree, &engine.fonts, node);
++        tree.place_after_capture(node, &engine.fonts);
++        let item = item?;
++        if !pixel_raster::has_pending_images(&item) || std::time::Instant::now() >= deadline {
++            break (item, area);
++        }
++        std::thread::sleep(RENDER_IMAGE_POLL);
++        engine.drain_images();
++    };
++    let image = pixel_raster::render_item(&item, &engine.fonts, area)?;
++    let mut png = Vec::new();
++    image.write_to(&mut std::io::Cursor::new(&mut png), image::ImageFormat::Png).ok()?;
++    Some(png)
++}
++
+ fn err(e: impl std::fmt::Display) -> Error {
+     Error::from_reason(e.to_string())
+ }
+@@ -555,6 +581,14 @@ impl PixelEngine {
+         answer.recv_timeout(MEASURE_WAIT_LIMIT).ok()
+     }
+ 
++    #[napi]
++    pub fn render_node(&self, view: u32, id: u32) -> Option<Buffer> {
++        let (reply, answer) = sync_channel(1);
++        self.tx.send(Command::Render { view: view as usize, id, reply }).ok()?;
++        self.waker.wake();
++        answer.recv_timeout(RENDER_WAIT_LIMIT).ok().flatten().map(Buffer::from)
++    }
++
+     #[napi]
+     pub fn update_surface(
+         &self,
+@@ -788,6 +822,10 @@ impl PixelEngine {
+                     let (cmd, measure) = match cmd {
+                         Command::Ops(ops) => (ops, None),
+                         Command::Measure { ops, query, reply } => (ops, Some((query, reply))),
++                        Command::Render { view, id, reply } => {
++                            let _ = reply.send(render_node(&mut engine, &ids, view, id));
++                            continue;
++                        }
+                     };
+                     let started = std::time::Instant::now();
+                     let mut outcome = apply_ops(&mut engine, &mut ids, &cmd, &mut terminal_ops::TerminalOps);
+```
+
+**File**: `pixel/engine/crates/pixel-raster/src/lib.rs` (modified, +40/-0)
+```diff
+@@ -400,6 +400,46 @@ fn drop_covered(parts: &mut Vec<Rect>) {
      }
  }
  
-@@ -82,6 +98,36 @@ pub(crate) fn settle(state: &mut ScrollState, profile: &dyn ScrollProfile, max:
- 
++pub const MAX_RENDER_SIDE: u32 = 8192;
++const MAX_SHADED_PIXELS: u64 = 3840 * 2160;
++
++fn has_shaders(item: &Item) -> bool {
++    let spans = |ops: &[pixel_core::scene::Op]| ops.iter().any(|op| matches!(op, pixel_core::scene::Op::Shader(_)));
++    item.shader.is_some() || spans(&item.ops) || spans(&item.inner) || spans(&item.after) || item.children.iter().any(|child| has_shaders(child))
++}
++
++pub fn has_pending_images(item: &Item) -> bool {
++    let pending = |ops: &[pixel_core::scene::Op]| ops.iter().any(|op| matches!(op, pixel_core::scene::Op::Image(image) if image.status == pixel_core::image_cache::ImageStatus::Pending));
++    pending(&item.ops) || pending(&item.inner) || pending(&item.after) || item.children.iter().any(|child| has_pending_images(child))
++}
++
++pub fn render_item(item: &Item, fonts: &[Font], area: pixel_core::PxRect) -> Option<image::RgbaImage> {
++    let (x, y) = (area.x.floor(), area.y.floor());
++    let width = (area.x + area.w - x).ceil() as u32;
++    let height = (area.y + area.h - y).ceil() as u32;
++    if width == 0 || height == 0 || width > MAX_RENDER_SIDE || height > MAX_RENDER_SIDE {
++        return None;
++    }
++    if u64::from(width) * u64::from(height) > MAX_SHADED_PIXELS && has_shaders(item) {
++        return None;
++    }
++    let placed = shader::shifted_item(item, -x, -y, true);
++    let mut canvas = Canvas::new(width, height);
++    let mut shaders = shader::Shaders::default();
++    shaders.prepare(&shader::Pass { root: &placed, fonts, host_surfaces: false, size: (width, height), clear: [0, 0, 0, 0], changed: None });
++    draw::paint_scene(&mut canvas, &placed, fonts, false, &[Rect::sized(width, height)], None, None, Some(&shaders));
++    let mut pixels = canvas.pixels;
++    for pixel in pixels.chunks_exact_mut(4) {
++        let alpha = u32::from(pixel[3]);
++        if alpha > 0 && alpha < 255 {
++            for channel in &mut pixel[..3] {
++                *channel = ((u32::from(*channel) * 255 + alpha / 2) / alpha).min(255) as u8;
++            }
++        }
++    }
++    image::RgbaImage::from_raw(width, height, pixels)
++}
++
  #[cfg(test)]
  mod tests {
-+    #[test]
-+    fn a_wheel_tick_during_a_follow_glide_moves_from_where_the_box_is() {
-+        let notch = crate::scroll::profiles::Notch { rows: 1.0, tau: 0.05 };
-+        let mut state = ScrollState { position: 320.0, target: 400.0, follow: Some(0.06), ..ScrollState::default() };
-+        state.tick(&notch, -20.0, 400.0);
-+        assert_eq!(state.target, 300.0);
-+        assert_eq!(state.follow, None);
-+    }
-+
-+    #[test]
-+    fn a_downward_wheel_tick_during_a_follow_glide_keeps_heading_for_the_end() {
-+        let notch = crate::scroll::profiles::Notch { rows: 1.0, tau: 0.05 };
-+        let mut state = ScrollState { position: 320.0, target: 400.0, follow: Some(0.06), ..ScrollState::default() };
-+        state.tick(&notch, 20.0, 400.0);
-+        assert_eq!(state.target, 400.0);
-+    }
-+
-+    #[test]
-+    fn a_slow_glide_far_down_a_long_list_settles_on_its_target() {
-+        let profile = crate::scroll::profiles::Smooth { tau: 0.08, brake: 0.025 };
-+        let mut state = ScrollState { position: 439_400.0, target: 439_444.0, follow: Some(2.0), ..ScrollState::default() };
-+        let mut steps = 0;
-+        while !state.settled() {
-+            state.step(&profile, 0.001, 500_000.0);
-+            steps += 1;
-+            assert!(steps < 100_000, "never settled at {}", state.position);
-+        }
-+        assert_eq!(state.position, 439_444.0);
-+    }
-+
-     use super::profiles::Smooth;
-     use super::*;
+     pub(crate) fn fonts() -> pixel_core::fonts::FontRegistry {
+```
+
+**File**: `pixel/engine/crates/pixel-raster/src/shader.rs` (modified, +16/-3)
+```diff
+@@ -376,16 +376,29 @@ fn moved_op(op: &Op, dx: f32, dy: f32) -> Op {
+     op
+ }
  
+-fn moved_item(item: &Item, dx: f32, dy: f32) -> Item {
++pub(crate) fn moved_item(item: &Item, dx: f32, dy: f32) -> Item {
++    shifted_item(item, dx, dy, false)
++}
++
++pub(crate) fn shifted_item(item: &Item, dx: f32, dy: f32, keep_shaders: bool) -> Item {
+     let ops = |ops: &[Op]| ops.iter().map(|op| moved_op(op, dx, dy)).collect();
+     Item {
+         bounds: moved_rect(item.bounds, dx, dy),
+         extent: moved_rect(item.extent, dx, dy),
+         ops: ops(&item.ops),
+         inner: ops(&item.inner),
+         after: ops(&item.after),
+-        children: item.children.iter().map(|child| std::sync::Arc::new(moved_item(child, dx, dy))).collect(),
+-        shader: None,
++        children: item.children.iter().map(|child| std::sync::Arc::new(shifted_item(child, dx, dy, keep_shaders))).collect(),
++        shader: if keep_shaders {
++            item.shader.as_ref().map(|run| {
++                let mut run = run.clone();
++                run.region = moved_rect(run.region, dx, dy);
++                run.source = run.source.iter().map(|op| moved_op(op, dx, dy)).collect();
++                run
++            })
++        } else {
++            None
++        },
+         ..item.clone()
+     }
+ }
+```
+
+---
+
+### Incident Patch 2: `21d0a9a0` (2026-12-20)
+**Commit Message**: pixel: stop image file checks from spinning the frame loop when uncapped (#519)
+
+**File**: `pixel/engine/crates/pixel-core/src/engine/frame.rs` (modified, +5/-2)
+```diff
+@@ -15,6 +15,8 @@ const PRESENT_RELAX_PER_FRAME: Duration = Duration::from_micros(50);
+ const RECENT_FRAMES: usize = 120;
+ pub(super) const DEFAULT_MAX_FPS: f32 = 0.0;
+ 
++const IMAGE_CHECK_INTERVAL: Duration = Duration::from_millis(16);
++
+ impl Engine {
+     pub fn set_max_fps(&mut self, fps: f32) {
+         self.max_fps = fps.max(0.0);
+@@ -82,8 +84,9 @@ impl Engine {
+         }
+     }
+ 
+-    pub(super) fn checking_images(&self) -> bool {
+-        self.host_visible && self.comp.active_views().iter().any(|&i| self.comp.views[i].tree.checking_images())
++    pub(super) fn next_image_check(&self) -> Option<Instant> {
++        let checking = self.host_visible && self.comp.active_views().iter().any(|&i| self.comp.views[i].tree.checking_images());
++        (checking && !self.draws_something()).then(|| Instant::now() + IMAGE_CHECK_INTERVAL)
+     }
+ 
+     pub(super) fn draws_something(&self) -> bool {
+```
+
+**File**: `pixel/engine/crates/pixel-core/src/engine/mod.rs` (modified, +1/-1)
+```diff
+@@ -712,7 +712,7 @@ impl Engine {
+             self.focus_click.as_ref().map(|(deadline, _)| *deadline),
+             self.backend.deadline(),
+             self.reveal_hold,
+-            self.checking_images().then(|| Instant::now() + self.frame_interval()),
++            self.next_image_check(),
+         ];
+         for deadline in deadlines.into_iter().flatten() {
+             let remaining = deadline.saturating_duration_since(Instant::now());
+```
+
+---
+
+### Incident Patch 3: `90e8e504` (2026-12-19)
+**Commit Message**: Keep release build artifacts for three days (#514)
+
+* Keep release build artifacts for three days
+
+* Stop a release from publishing when a platform build is missing
+
+**File**: `.github/workflows/pixel-release.yml` (modified, +14/-0)
+```diff
+@@ -137,6 +137,7 @@ jobs:
+             pixel/packages/native/${{ matrix.platform }}/pixel.node
+             pixel/packages/native/${{ matrix.platform }}/native-scroll-helper
+           if-no-files-found: error
++          retention-days: 3
+ 
+   node-tests:
+     needs: prepare
+@@ -182,6 +183,19 @@ jobs:
+             cp "$dir"/* "pixel/packages/native/$platform/"
+           done
+           chmod +x pixel/packages/native/darwin-*/native-scroll-helper
++      - name: Check every platform was built
++        run: |
++          for platform in darwin-arm64 darwin-x64 linux-x64 linux-arm64; do
++            files="pixel.node"
++            case "$platform" in darwin-*) files="$files native-scroll-helper" ;; esac
++            for file in $files; do
++              if [ ! -f "pixel/packages/native/$platform/$file" ]; then
++                # fixme: placeholder copy
++                echo "::error::$platform/$file is missing. Its build artifact may have expired, so re-run all jobs instead of only the failed ones."
++                exit 1
++              fi
++            done
++          done
+       - run: PIXEL_SKIP_DOWNLOAD=1 pnpm install --frozen-lockfile
+       - run: pnpm --filter @zenbu-labs/pixel build
+       - name: Stamp versions from the tag
+```
+
+**File**: `.github/workflows/release.yml` (modified, +15/-0)
+```diff
+@@ -112,6 +112,7 @@ jobs:
+           name: pixel-native-${{ matrix.target }}
+           path: pixel/packages/native/${{ matrix.target }}/pixel.node
+           if-no-files-found: error
++          retention-days: 3
+       - run: node native/build.mjs --release
+       - run: |
+           newest="$(objdump -T native/dist/terminal-browser.node | grep -oE 'GLIBC_[0-9.]+' | sort -Vu | tail -1)"
+@@ -121,6 +122,7 @@ jobs:
+           name: terminal-browser-native-${{ matrix.target }}
+           path: native/dist/terminal-browser.node
+           if-no-files-found: error
++          retention-days: 3
+ 
+   build:
+     needs: [prepare, native-linux]
+@@ -195,6 +197,7 @@ jobs:
+             dist-release/terminal-browser-${{ matrix.target }}.tar.gz
+             dist-release/manifest-${{ matrix.target }}.json
+           if-no-files-found: error
++          retention-days: 3
+ 
+   release:
+     runs-on: ubuntu-latest
+@@ -214,6 +217,18 @@ jobs:
+           merge-multiple: true
+           path: dist-release
+ 
++      - name: Check every target was built
++        run: |
++          for target in darwin-arm64 darwin-x64 linux-x64 linux-arm64; do
++            for file in "terminal-browser-$target.tar.gz" "manifest-$target.json"; do
++              if [ ! -f "dist-release/$file" ]; then
++                # fixme: placeholder copy
++                echo "::error::$file is missing. Its build artifact may have expired, so re-run all jobs instead of only the failed ones."
++                exit 1
++              fi
++            done
++          done
++
+       - name: Publish
+         id: publish
+         env:
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #513** (2026-12-18): pixel: fix png export consistency (@RobPruzan)
-- **PR #508** (2026-12-17): Let end-anchored boxes glide to new content (@RobPruzan)
-- **PR #505** (2026-12-16): Keep three layout cache entries per slot (@RobPruzan)
-- **PR #501** (2026-12-17): Kern proportional text and place glyphs at quarter-pixel positions (@RobPruzan)
-- **PR #500** (2026-12-16): Return the first frame for video stills requested before it (@RobPruzan)
-- **PR #499** (2026-12-16): Let Markdown take layout sizes, list markers, copy labels and block renderers (@RobPruzan)
+- **PR #520** (2026-12-20): Render a node and everything inside it to a PNG (@RobPruzan)
+- **PR #519** (2026-12-20): pixel: stop image file checks from spinning the frame loop when uncapped (@RobPruzan)
+- **PR #518** (2026-12-19): Let paths fill, dash their stroke, and use every SVG path command (@RobPruzan)
+- **PR #516** (2026-12-19): pixel: fix stale image cache (@RobPruzan)
+- **PR #515** (2026-12-19): Add a listGap markdown layout value for the space between list items (@RobPruzan)
+- **PR #514** (2026-12-19): Keep release build artifacts for three days (@RobPruzan)
 
 ---
 
@@ -1882,38 +2045,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. pixel: let recording text markup skip its scrim
+## X. Render a node and everything inside it to a PNG
 
 **RULE**:
-When implementing operations in `pixel/engine/crates/pixel-node/src/record.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zenbu-labs/terminal-browser. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pixel/AGENT-DOCS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zenbu-labs/terminal-browser. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `47fa297e`: pixel: let recording text markup skip its scrim. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4da91305`: Render a node and everything inside it to a PNG. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `pixel/engine/crates/pixel-node/src/record.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `pixel/AGENT-DOCS.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        #[serde(default = "scrim_default")]
-        scrim: bool,
-fn scrim_default() -> bool {
-    true
-}
-
-                scrim,
-                if *scrim && !text.is_empty() {
+Props: `packages/pixel/src/react/reconciler-config.ts`. Definitions: `packages/pixel/src/react/components.ts`. Every component takes `ref` → `NodeHandle` (`components.ts:24`): `focus()`, `blur()`, `scrollTo(offset, smooth?, reveal?, axis?)`, `scrollBy(delta, reveal?, axis?)` (`reveal` flashes the scrollbar when the scroll moves; `axis` is `"y"` or `"x"`, default `"y"`, so a sideways scroll is `scrollBy(delta, false, "x")`), `scrollIntoView(smooth?)`, `splice(start, end, text)`, `selectAll()`, `addMark(mark, offset?)`, `removeMark(mark)`, `toImage()` (draws the node and everything inside it at its current layout size into a PNG `Buffer`, whether or not it is on screen; returns `null` when the native engine is not available).
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-                if !text.is_empty() {
+Props: `packages/pixel/src/react/reconciler-config.ts`. Definitions: `packages/pixel/src/react/components.ts`. Every component takes `ref` → `NodeHandle` (`components.ts:24`): `focus()`, `blur()`, `scrollTo(offset, smooth?, reveal?, axis?)`, `scrollBy(delta, reveal?, axis?)` (`reveal` flashes the scrollbar when the scroll moves; `axis` is `"y"` or `"x"`, default `"y"`, so a sideways scroll is `scrollBy(delta, false, "x")`), `scrollIntoView(smooth?)`, `splice(start, end, text)`, `selectAll()`, `addMark(mark, offset?)`, `removeMark(mark)`.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `47fa297e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4da91305` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

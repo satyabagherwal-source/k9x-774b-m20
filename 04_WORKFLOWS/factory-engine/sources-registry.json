@@ -21,8 +21,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-20T20:03:49.758Z",
-    "lastVerified": "2026-12-20T20:03:49.758Z",
+    "lastChecked": "2026-12-20T21:01:09.674Z",
+    "lastVerified": "2026-12-20T21:01:09.674Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-20T20:48:13.846Z",
-    "lastVerified": "2026-12-20T20:48:13.846Z",
+    "lastChecked": "2026-12-20T21:01:09.687Z",
+    "lastVerified": "2026-12-20T21:01:09.687Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1391,9 +1391,9 @@
   "neondatabase-neon": {
     "name": "neon",
     "officialUrl": "https://github.com/neondatabase/neon",
-    "lastChecked": "2026-12-19T14:36:39.999Z",
+    "lastChecked": "2026-12-20T21:01:07.229Z",
     "revisionIdentifier": "fa504217",
-    "lastVerified": "2026-12-19T14:36:39.999Z"
+    "lastVerified": "2026-12-20T21:01:07.229Z"
   },
   "googleworkspace-cli": {
     "name": "cli",
@@ -1470,8 +1470,8 @@
     "officialUrl": "https://github.com/RustCrypto/hashes",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-20T13:45:20.071Z",
-    "lastVerified": "2026-12-20T13:45:20.071Z",
+    "lastChecked": "2026-12-20T21:01:04.865Z",
+    "lastVerified": "2026-12-20T21:01:04.865Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustcrypto-hashes",
@@ -5916,9 +5916,9 @@
   "decodingai-magazine-llm-twin-course": {
     "name": "llm-twin-course",
     "officialUrl": "https://github.com/decodingai-magazine/llm-twin-course",
-    "lastChecked": "2026-12-19T17:54:32.419Z",
+    "lastChecked": "2026-12-20T21:01:02.602Z",
     "revisionIdentifier": "04e12f37",
-    "lastVerified": "2026-12-19T17:54:32.419Z"
+    "lastVerified": "2026-12-20T21:01:02.602Z"
   },
   "trinodb-trino": {
     "name": "trinodb/trino",
@@ -6571,9 +6571,9 @@
   "insertkoinio-koin": {
     "name": "koin",
     "officialUrl": "https://github.com/InsertKoinIO/koin",
-    "lastChecked": "2026-12-17T10:27:47.411Z",
+    "lastChecked": "2026-12-20T21:00:59.696Z",
     "revisionIdentifier": "3f7ae497",
-    "lastVerified": "2026-12-17T10:27:47.411Z"
+    "lastVerified": "2026-12-20T21:00:59.696Z"
   },
   "argoproj-argo-workflows": {
     "name": "argoproj/argo-workflows",
@@ -7748,14 +7748,14 @@
     "officialUrl": "https://github.com/zenbu-labs/terminal-browser",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-19T03:20:56.192Z",
-    "lastVerified": "2026-12-19T03:20:56.192Z",
+    "lastChecked": "2026-12-20T21:00:59.034Z",
+    "lastVerified": "2026-12-20T21:00:59.034Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zenbu-labs-terminal-browser",
-    "contentHash": "f00094139b032e34621fb9f2a72b065f3825c4b5c78bc8aab372b92df4284be1",
+    "contentHash": "b64a358587588e5b0afff3b4b5e3440ad937ae1c32dbb80495d6207754756837",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 3,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -10215,9 +10215,9 @@
   "raghav453-multilipi-hreflang-generator": {
     "name": "multilipi-hreflang-generator",
     "officialUrl": "https://github.com/raghav453/multilipi-hreflang-generator",
-    "lastChecked": "2026-12-15T03:13:03.389Z",
+    "lastChecked": "2026-12-20T21:00:57.193Z",
     "revisionIdentifier": "ca4d146c",
-    "lastVerified": "2026-12-15T03:13:03.389Z"
+    "lastVerified": "2026-12-20T21:00:57.193Z"
   },
   "zoontek-react-native-bootsplash": {
     "name": "react-native-bootsplash",

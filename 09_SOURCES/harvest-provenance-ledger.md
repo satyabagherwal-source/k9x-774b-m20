@@ -20665,3 +20665,4 @@ Every entry in this ledger must capture:
 | `learn-github-goss-org-goss` | `https://github.com/goss-org/goss` | `03024d2b` | Multi-dimensional audit evidence | 2026-12-20T20:35:36.735Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `ee9a953a` | Multi-dimensional audit evidence | 2026-12-20T20:35:39.817Z |
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `49f9fd02` | Multi-dimensional audit evidence | 2026-12-20T20:48:10.045Z |
+| `learn-github-zenbu-labs-terminal-browser` | `https://github.com/zenbu-labs/terminal-browser` | `4da91305` | Multi-dimensional audit evidence | 2026-12-20T21:01:01.227Z |

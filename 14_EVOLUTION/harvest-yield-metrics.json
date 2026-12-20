@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T20:48:10.052Z",
-  "total_cycles_completed": 19378,
-  "total_learnings_persisted": 19378,
-  "total_rules_promoted": 16405,
+  "last_updated": "2026-12-20T21:01:01.235Z",
+  "total_cycles_completed": 19379,
+  "total_learnings_persisted": 19379,
+  "total_rules_promoted": 16406,
   "history": [
-    {
-      "timestamp": "2026-12-19T19:06:37.222Z",
-      "repository": "argmaxinc/whisperkit-coreml",
-      "learningId": "learn-huggingface-argmaxinc-whisperkit-coreml",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T19:06:44.098Z",
       "repository": "GeoPortApp/geoport-desktop",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-20T20:48:10.052Z",
       "repository": "tursodatabase/turso",
       "learningId": "learn-github-tursodatabase-turso",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T21:01:01.235Z",
+      "repository": "zenbu-labs/terminal-browser",
+      "learningId": "learn-github-zenbu-labs-terminal-browser",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

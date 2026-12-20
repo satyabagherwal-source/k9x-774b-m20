@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-20T20:48:19.075Z",
+  "last_updated": "2026-12-20T21:01:17.100Z",
   "total_verified_learnings": 9376,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38888,
+  "total_items": 38890,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -237020,9 +237020,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "f63bdeb71f8ec84b7e8064113df92739712b1e9e2cb3e282489a624df3d571af",
+      "content_hash": "e0fed1ff1decbcb69dfab07483d27b06395db87a3853e5d2158b7713ab71930c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T19:23:27.593Z"
+      "persisted_at": "2026-12-20T21:01:16.775Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -237032,9 +237032,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "faf73a03271a7ef875a7629fbe4f529ff01b5ef9cdf6abe4750adb79be2aadd4",
+      "content_hash": "7e2d0018a64837f5e530b8c69be7c0a3f3b094bef32125eea38940f28f2c9ccb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T19:23:27.890Z"
+      "persisted_at": "2026-12-20T21:01:17.100Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -237852,8 +237852,8 @@
       "slug": "zenbu-labs-terminal-browser",
       "platform": "github",
       "source_url": "https://github.com/zenbu-labs/terminal-browser",
-      "source_version": "47fa297e",
-      "content_hash": "f00094139b032e34621fb9f2a72b065f3825c4b5c78bc8aab372b92df4284be1",
+      "source_version": "4da91305",
+      "content_hash": "b64a358587588e5b0afff3b4b5e3440ad937ae1c32dbb80495d6207754756837",
       "dossier_path": "07_PROJECT_LEARNING/zenbu-labs-terminal-browser-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zenbu-labs-terminal-browser-learnings.md",
       "promoted_rules": [
@@ -237966,6 +237966,11 @@
           "number": 14888,
           "title": "let recording text markup skip its scrim",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15172,
+          "title": "Render a node and everything inside it to a PNG",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -237973,7 +237978,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T03:20:57.422Z",
+      "verified_at": "2026-12-20T21:01:00.647Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238015,10 +238020,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zenbu-labs-terminal-browser-architecture-intelligence-zenbu-labs-terminal-browse.md",
       "title": "Architecture Intelligence: zenbu-labs/terminal-browser Core Invariants",
       "repository": "zenbu-labs/terminal-browser",
-      "source_version": "47fa297e",
-      "content_hash": "af3a6959c554ba59ef6877828a3dfdaad3a55f89b8b25d2ccb535a0184af031f",
+      "source_version": "4da91305",
+      "content_hash": "e7bc8e6bcb2e4944177f699951f1e91aa027fd0475673e7ae79427d98dd676d8",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T03:20:58.453Z"
+      "persisted_at": "2026-12-20T21:01:02.098Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zenbu-labs-terminal-browser": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zenbu-labs-terminal-browser",
@@ -238027,10 +238032,10 @@
       "relative_path": "08_VERIFICATION/zenbu-labs-terminal-browser-verification-protocol-empirical-defect-shield-for-ze.md",
       "title": "Verification Protocol: Empirical Defect Shield for zenbu-labs/terminal-browser",
       "repository": "zenbu-labs/terminal-browser",
-      "source_version": "47fa297e",
-      "content_hash": "587b571d278be8f20a9ff62cce72ad1e3a84bad75a380f238f68a8e25f61425e",
+      "source_version": "4da91305",
+      "content_hash": "cf85323a98b65d5bab417a9cda00c623015aeff1d673b7b29594a2dd0d2a342c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T03:20:58.811Z"
+      "persisted_at": "2026-12-20T21:01:02.465Z"
     },
     "learn-github-okteto-okteto": {
       "learning_id": "learn-github-okteto-okteto",
@@ -239229,9 +239234,9 @@
       "title": "Architecture Intelligence: zenbu-labs-terminal-browser-learnings Core Invariants",
       "repository": "zenbu-labs-terminal-browser-learnings",
       "source_version": "HEAD",
-      "content_hash": "cb8683f0edc125cb805d0b8097cc06c6cb37551e81cba4f9eb8a2a19cfbb171d",
+      "content_hash": "2d68dd1bf08f7312d8c5611bae6e7a0312e9f54b4e953f772c58290bba9b04e7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T03:21:08.337Z"
+      "persisted_at": "2026-12-20T21:01:11.368Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zenbu-labs-terminal-browser-le": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zenbu-labs-terminal-browser-le",
@@ -239241,9 +239246,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zenbu-labs-terminal-browser-learnings",
       "repository": "zenbu-labs-terminal-browser-learnings",
       "source_version": "HEAD",
-      "content_hash": "aafa6ca4db67f68e3e1f7e214fd2f8a6f4bd531aa5b4615ddee5212c20483414",
+      "content_hash": "f443e18bb9b46bec4d91bf244f54d306ca832d3505476ad1c60d0b74bc1df241",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T03:21:08.610Z"
+      "persisted_at": "2026-12-20T21:01:11.770Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen3-vl-8b-instruct-learnings-core-inva": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen3-vl-8b-instruct-learnings-core-inva",
@@ -250260,9 +250265,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "da13b5f6ebc9de153371e4bee56fad5d3f18c2be736eb7617a9f865df10f0f2e",
+      "content_hash": "21bfb90bd1ccd1373b4a87fde212af4e326cf0343068a73a240efb67e47c8973",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T19:50:20.178Z"
+      "persisted_at": "2026-12-20T21:01:14.877Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -460624,13 +460629,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-HOYK-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZHKL-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "56cb69b90dd581e60c9980272c0ec6b5a6edc2cbb12104fbbf789d9e02a6189b",
+      "content_hash": "ff6780206c15ebb08c919a00e872b123ebbcd2054db0c06a6b65aaf4a07a6732",
       "domain_letter": "D",
-      "persisted_at": "2026-12-20T19:23:27.261Z"
+      "persisted_at": "2026-12-20T21:01:16.342Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -546128,6 +546133,32 @@
       "content_hash": "c5afd98d801fe48778a220c41faead8ca2c1d15114fe0a231497c26ef48c2038",
       "domain_letter": "H",
       "persisted_at": "2026-12-20T20:48:14.669Z"
+    },
+    "rule-15172": {
+      "learning_id": "rule-15172",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15172,
+      "title": "Render a node and everything inside it to a PNG",
+      "source_url": "https://github.com/zenbu-labs/terminal-browser",
+      "source_version": "4da91305",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T21:01:00.647Z"
+    },
+    "candidate_directive-render-a-node-and-everything-inside-it-to-a-png": {
+      "item_id": "candidate_directive-render-a-node-and-everything-inside-it-to-a-png",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZDCL-render-a-node-and-everything-inside-it-to-a-png.md",
+      "title": "Render a node and everything inside it to a PNG",
+      "repository": "zenbu-labs-terminal-browser-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5e39b7e8ad08f975a16b2c4a29ad1bba064196e305c83079379ae6d22bbdfa7d",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-20T21:01:10.870Z"
     }
   },
   "ai-builder-brain": {

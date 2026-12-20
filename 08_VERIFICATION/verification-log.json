@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-9SX4",
-    "timestamp": "2026-12-18T17:22:00.232Z",
-    "repository": "joreilly/Confetti",
-    "learningId": "learn-github-joreilly-confetti",
-    "contentHash": "7a887a7f8c95b0d34825074902ade417742d5bf0aedf83c2ab0b1397b71f89d9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-XDX3",
     "timestamp": "2026-12-18T17:40:20.535Z",
     "repository": "open-policy-agent/opa",
@@ -7490,6 +7475,21 @@
     "repository": "tursodatabase/turso",
     "learningId": "learn-github-tursodatabase-turso",
     "contentHash": "552faf417500b63c4873936cbfd5865c67f83e595a8ddb106ba4ea2562d74d93",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-Z5WL",
+    "timestamp": "2026-12-20T21:01:01.221Z",
+    "repository": "zenbu-labs/terminal-browser",
+    "learningId": "learn-github-zenbu-labs-terminal-browser",
+    "contentHash": "b64a358587588e5b0afff3b4b5e3440ad937ae1c32dbb80495d6207754756837",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
