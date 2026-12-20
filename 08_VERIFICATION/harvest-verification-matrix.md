@@ -20646,3 +20646,5 @@
 | `CYCLE-2026-12-20-PROJ-EVOLVE` | `2026-12-20T22:35:55.408Z` | `tmolavi-siteprobe` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-J-3F2358F6` [Domain J] | Yes (`f02e3b8d...`) |
 | `CYCLE-20261220-YAUK` | `2026-12-20T22:52:19.436Z` | `codewhale-hq/Codewhale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15182` | Yes (`c5d2e59b...`) |
 | `CYCLE-20261220-YKA4` | `2026-12-20T22:52:31.660Z` | `lancedb/lancedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15183` | Yes (`957975a8...`) |
+| `CYCLE-20261220-CL2N` | `2026-12-20T23:03:25.871Z` | `biomejs/biome` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`08e703b3...`) |
+| `CYCLE-20261220-CRDM` | `2026-12-20T23:03:34.042Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15184` | Yes (`377e5f00...`) |

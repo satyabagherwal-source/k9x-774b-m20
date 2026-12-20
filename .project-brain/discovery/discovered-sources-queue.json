@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-20T22:52:40.027Z",
+  "updated_at": "2026-12-20T23:03:40.745Z",
   "stats": {
-    "total_discovered": 20910,
-    "approved_pending_harvest": 19902,
+    "total_discovered": 20914,
+    "approved_pending_harvest": 19906,
     "harvested_count": 0,
     "rejected_count": 1008,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19859,
+      "COMMUNITY_AND_EXPERT": 19863,
       "OFFICIAL_DOCUMENTATION": 608,
       "STANDARDS_AND_SPECIFICATIONS": 247,
       "ENGINEERING_BLOGS": 12,
@@ -452994,6 +452994,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lancedb-lancedb-learnings.md",
         "fileName": "lancedb-lancedb-learnings.md"
+      }
+    },
+    "SRC-53B1BCC2023F": {
+      "id": "SRC-53B1BCC2023F",
+      "url": "https://github.com/biomejs/biome/new/fix/wasm-build?filename=.changeset%2Fmoody-wings-refuse.md&value=---%0A%0A---%0A%0Afix%28wasm",
+      "title": "https://github.com/biomejs/biome/new/fix/wasm-build?filename=.changeset%2Fmoody-wings-refuse.md&value=---%0A%0A---%0A%0Afix%28wasm",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T23:03:38.724Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/biomejs-biome-learnings.md",
+        "fileName": "biomejs-biome-learnings.md"
+      }
+    },
+    "SRC-E5C3F11F2355": {
+      "id": "SRC-E5C3F11F2355",
+      "url": "https://app.coderabbit.ai/change-stack/biomejs/biome/pull/13799?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp%3Bcs_source=review_comment",
+      "title": "https://app.coderabbit.ai/change-stack/biomejs/biome/pull/13799?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp%3Bcs_source=review_comment",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T23:03:38.902Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/biomejs-biome-learnings.md",
+        "fileName": "biomejs-biome-learnings.md"
+      }
+    },
+    "SRC-25AFFDD9138A": {
+      "id": "SRC-25AFFDD9138A",
+      "url": "https://app.coderabbit.ai/change-stack/biomej",
+      "title": "https://app.coderabbit.ai/change-stack/biomej",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T23:03:39.221Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/biomejs-biome-learnings.md",
+        "fileName": "biomejs-biome-learnings.md"
+      }
+    },
+    "SRC-176D399B52EA": {
+      "id": "SRC-176D399B52EA",
+      "url": "https://pkgs.superlogical.com/rex/nix/preview.tar.gz",
+      "title": "https://pkgs.superlogical.com/rex/nix/preview.tar.gz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T23:03:40.745Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
+        "fileName": "tailscale-tailscale-learnings.md"
       }
     }
   }

@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-I25F",
-    "timestamp": "2026-12-18T18:52:24.291Z",
-    "repository": "temporalio/temporal",
-    "learningId": "learn-github-temporalio-temporal",
-    "contentHash": "8406dc0cc5bd38da14e65c3a4ff0103137da4f2b4365f32af85c75c3084271f6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-I7CD",
-    "timestamp": "2026-12-18T18:52:31.021Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "10696592d5d367a1f0353784c6557d77b9a09383f3eb06ccf024431a3ea23491",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-K9B4",
     "timestamp": "2026-12-18T18:54:06.880Z",
     "repository": "BILGEM-AI/Bilge-9B-base",
@@ -7490,6 +7460,36 @@
     "repository": "lancedb/lancedb",
     "learningId": "learn-github-lancedb-lancedb",
     "contentHash": "957975a80d4e501fdbc98a914d582a58ddcfe1879653ffe45056baef2ffed2c8",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-CL2N",
+    "timestamp": "2026-12-20T23:03:25.871Z",
+    "repository": "biomejs/biome",
+    "learningId": "learn-github-biomejs-biome",
+    "contentHash": "08e703b3692c6af5ad203b486d629ee58a13e60af994741133ec1807eb126b8a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-CRDM",
+    "timestamp": "2026-12-20T23:03:34.042Z",
+    "repository": "tailscale/tailscale",
+    "learningId": "learn-github-tailscale-tailscale",
+    "contentHash": "377e5f00ba6242003fb95eb508c2d25fe277943b81267e9eab2cc49e14a45059",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-20T22:52:45.901Z",
+  "last_updated": "2026-12-20T23:03:44.099Z",
   "total_verified_learnings": 9376,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38918,
+  "total_items": 38922,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112430,10 +112430,10 @@
       "relative_path": "08_VERIFICATION/tailscale-tailscale-verification-protocol-empirical-defect-shield-for-tailscale-.md",
       "title": "Verification Protocol: Empirical Defect Shield for tailscale/tailscale",
       "repository": "tailscale/tailscale",
-      "source_version": "6f3a7a0d",
-      "content_hash": "6f4e61fc8cb86ab75d5d54b5b2a636a7d677ac993c408a1fe178862d257069e1",
+      "source_version": "9f221eac",
+      "content_hash": "1148920a56da7e2ef65af1469d2519e16d0b0eaccbbeba1aec32830d4c946047",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T02:56:08.416Z"
+      "persisted_at": "2026-12-20T23:03:35.066Z"
     },
     "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768": {
       "item_id": "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768",
@@ -229736,8 +229736,8 @@
       "slug": "tailscale-tailscale",
       "platform": "github",
       "source_url": "https://github.com/tailscale/tailscale",
-      "source_version": "6f3a7a0d",
-      "content_hash": "809d19ea05a542aac152992d5fea3b3d5c922a4b78e7abf3f2186c784b1a7993",
+      "source_version": "9f221eac",
+      "content_hash": "377e5f00ba6242003fb95eb508c2d25fe277943b81267e9eab2cc49e14a45059",
       "dossier_path": "07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
       "promoted_rules": [
@@ -230195,6 +230195,11 @@
           "number": 14884,
           "title": "ipn/store, feature/tpm: only update in-memory cache after WriteState persists",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15184,
+          "title": "flake.nix: add meta attributes to tailscale package from our flake",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -230202,7 +230207,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T02:56:07.136Z",
+      "verified_at": "2026-12-20T23:03:33.624Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -230305,9 +230310,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tailscale-tailscale-learnings",
       "repository": "tailscale-tailscale-learnings",
       "source_version": "HEAD",
-      "content_hash": "13fc13aa04ffadf95d0cb1233784cef3acfbf747b861d97e6dbc415e2e15a247",
+      "content_hash": "3d027f4f6e0198fe6ea635726fcc99f562ae96c190fda1d1f7c6f109ecfd0f0c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T02:56:13.302Z"
+      "persisted_at": "2026-12-20T23:03:41.800Z"
     },
     "learn-huggingface-stabilityai-stable-diffusion-3-medium": {
       "learning_id": "learn-huggingface-stabilityai-stable-diffusion-3-medium",
@@ -242467,8 +242472,8 @@
       "slug": "biomejs-biome",
       "platform": "github",
       "source_url": "https://github.com/biomejs/biome",
-      "source_version": "7d3e4496",
-      "content_hash": "265c3615a5d884d33695b0e33cc9eefe1d1bb9bffe46625d38e5fcfbe9982ab5",
+      "source_version": "1309b6fd",
+      "content_hash": "08e703b3692c6af5ad203b486d629ee58a13e60af994741133ec1807eb126b8a",
       "dossier_path": "07_PROJECT_LEARNING/biomejs-biome-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/biomejs-biome-learnings.md",
       "promoted_rules": [
@@ -242616,6 +242621,11 @@
           "number": 14902,
           "title": "lint/css): check SCSS parent selector suffixes in noUnusedClasses",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": "EXISTING",
+          "title": "reduce size",
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -242623,7 +242633,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T05:29:17.142Z",
+      "verified_at": "2026-12-20T23:03:25.441Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242677,10 +242687,10 @@
       "relative_path": "08_VERIFICATION/biomejs-biome-verification-protocol-empirical-defect-shield-for-biomejs-biome.md",
       "title": "Verification Protocol: Empirical Defect Shield for biomejs/biome",
       "repository": "biomejs/biome",
-      "source_version": "7d3e4496",
-      "content_hash": "8fa536772b8a9443f4782d7258fe395512600b25965467162c11c2d0e76d4c10",
+      "source_version": "1309b6fd",
+      "content_hash": "efc1e54ff018e9f354e75d2f8c215e48067f396b4f7b070c7550cefaec1812bf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T05:29:18.977Z"
+      "persisted_at": "2026-12-20T23:03:27.020Z"
     },
     "rule-8497": {
       "learning_id": "rule-8497",
@@ -242938,9 +242948,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for biomejs-biome-learnings",
       "repository": "biomejs-biome-learnings",
       "source_version": "HEAD",
-      "content_hash": "2b65c4d3942fef6cf4f5de011da5a430a3fc51812375d36a782f051042e9c5d2",
+      "content_hash": "fbc2d470168492fa08b4eb0bd0fe80eae490dc2a888841d755357a2d035af351",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T05:29:38.571Z"
+      "persisted_at": "2026-12-20T23:03:40.266Z"
     },
     "candidate_directive-deps-bump-aiohttp": {
       "item_id": "candidate_directive-deps-bump-aiohttp",
@@ -250300,9 +250310,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "aad4077d66d549ddfd86d26fd585d9a4d5b5dc970d7d9e3aa64f1b504101bbe5",
+      "content_hash": "60ba054136c9998c583aa1cbbcf5c1eb31bb59c9d115641f5e1210a3cb9663ec",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T21:55:47.860Z"
+      "persisted_at": "2026-12-20T23:03:44.099Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -314687,10 +314697,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tailscale-tailscale-technical-construction-intelligence-tailscale-tailscale-core.md",
       "title": "Technical Construction Intelligence: tailscale/tailscale Core Invariants",
       "repository": "tailscale/tailscale",
-      "source_version": "6a54b4c4",
-      "content_hash": "841a6a33e7b79b6e68e63c7e8ba238c04a02d22bc5caf3e49bfe9dc5f4434202",
+      "source_version": "9f221eac",
+      "content_hash": "540573f492dd94bc25f9c515f68c7653fbd86abaa049dd303d31b46f46cee882",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T20:17:41.329Z"
+      "persisted_at": "2026-12-20T23:03:34.674Z"
     },
     "rule-9268": {
       "learning_id": "rule-9268",
@@ -314726,9 +314736,9 @@
       "title": "Technical Construction Intelligence: tailscale-tailscale-learnings Core Invariants",
       "repository": "tailscale-tailscale-learnings",
       "source_version": "HEAD",
-      "content_hash": "029d9b2606552ebcf5cd99a3a34be3fc549f2ed155981a3604c964d52bd17f51",
+      "content_hash": "02f222bee8865fa92826f94923341777e377f4062dc6b12332e20b88e26b704f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T21:47:19.971Z"
+      "persisted_at": "2026-12-20T23:03:41.528Z"
     },
     "rule-9269": {
       "learning_id": "rule-9269",
@@ -391293,9 +391303,9 @@
       "title": "Technical Construction Intelligence: biomejs-biome-learnings Core Invariants",
       "repository": "biomejs-biome-learnings",
       "source_version": "HEAD",
-      "content_hash": "4a64c7262dce9b412082c4d6474ec769437aa226d6dcfeffdd224a204aaeadf7",
+      "content_hash": "95e4f354f22aabe0c469ed52aebf1e9ff98b12351db38f5af3fd97973a05ce16",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T09:26:54.800Z"
+      "persisted_at": "2026-12-20T23:03:40.006Z"
     },
     "domain_intelligence-technical-construction-intelligence-tanstack-router-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-tanstack-router-learnings-core-invariants",
@@ -415839,10 +415849,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-biomejs-biome-technical-construction-intelligence-biomejs-biome-core-invariants.md",
       "title": "Technical Construction Intelligence: biomejs/biome Core Invariants",
       "repository": "biomejs/biome",
-      "source_version": "2dd7b02f",
-      "content_hash": "b8ef8f954cef7aee90e8729988b7879826b85a90c9b8f6cb9af2057270419bc3",
+      "source_version": "1309b6fd",
+      "content_hash": "0a9467cd4a57eb4568614fd0263522843f81446f21f62d42dd603ffe8ba49793",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T09:24:04.409Z"
+      "persisted_at": "2026-12-20T23:03:26.629Z"
     },
     "rule-11735": {
       "learning_id": "rule-11735",
@@ -546577,6 +546587,56 @@
       "content_hash": "8e3fd6dd0659a487fc9b70e624cb88bae600fa8705f131f92853a6d8cdb2640a",
       "domain_letter": "I",
       "persisted_at": "2026-12-20T22:52:40.741Z"
+    },
+    "candidate_directive-reduce-size": {
+      "item_id": "candidate_directive-reduce-size",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CLCH-reduce-size.md",
+      "title": "reduce size",
+      "repository": "biomejs/biome",
+      "source_version": "1309b6fd",
+      "content_hash": "f48697160b85ecb1f0c74d17dec4799708fce47accdb96d31fe33915d4761fc7",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T23:03:26.226Z"
+    },
+    "rule-15184": {
+      "learning_id": "rule-15184",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15184,
+      "title": "flake.nix: add meta attributes to tailscale package from our flake",
+      "source_url": "https://github.com/tailscale/tailscale",
+      "source_version": "9f221eac",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T23:03:33.624Z"
+    },
+    "candidate_directive-flake-nix-add-meta-attributes-to-tailscale-package-from-our-flake": {
+      "item_id": "candidate_directive-flake-nix-add-meta-attributes-to-tailscale-package-from-our-flake",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CWX7-flake-nix-add-meta-attributes-to-tailscale-package-from-our-flake.md",
+      "title": "flake.nix: add meta attributes to tailscale package from our flake",
+      "repository": "tailscale-tailscale-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1b623177aab43df8fa4031a95e7692d44b7db0374a0f09532f3b148df150a802",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-20T23:03:41.227Z"
+    },
+    "candidate_directive-wasm-reduce-size": {
+      "item_id": "candidate_directive-wasm-reduce-size",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CVQ0-wasm-reduce-size.md",
+      "title": "wasm): reduce size",
+      "repository": "biomejs-biome-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f270b3f51ff256dc4703a08596ebb3a845a4d5be1619d69cd4f5451e963d8b49",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T23:03:39.673Z"
     }
   },
   "ai-builder-brain": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-20T22:52:45.001Z",
+  "last_updated": "2026-12-20T23:03:44.099Z",
   "total_records": 4541,
   "domains": {
     "A": {
@@ -20191,8 +20191,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "aad4077d66d549ddfd86d26fd585d9a4d5b5dc970d7d9e3aa64f1b504101bbe5",
-      "created_at": "2026-12-20T21:55:47.860Z"
+      "content_hash": "60ba054136c9998c583aa1cbbcf5c1eb31bb59c9d115641f5e1210a3cb9663ec",
+      "created_at": "2026-12-20T23:03:44.099Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -34183,8 +34183,8 @@
       "title": "Technical Construction Intelligence: tailscale/tailscale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tailscale-tailscale-technical-construction-intelligence-tailscale-tailscale-core.md",
       "repository": "tailscale/tailscale",
-      "content_hash": "841a6a33e7b79b6e68e63c7e8ba238c04a02d22bc5caf3e49bfe9dc5f4434202",
-      "created_at": "2026-12-18T20:17:41.329Z"
+      "content_hash": "540573f492dd94bc25f9c515f68c7653fbd86abaa049dd303d31b46f46cee882",
+      "created_at": "2026-12-20T23:03:34.674Z"
     },
     "DOM-D-714854BB": {
       "record_id": "DOM-D-714854BB",
@@ -34234,8 +34234,8 @@
       "title": "Technical Construction Intelligence: tailscale-tailscale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tailscale-tailscale-learnings-technical-construction-intelligence-tailscale-tail.md",
       "repository": "tailscale-tailscale-learnings",
-      "content_hash": "029d9b2606552ebcf5cd99a3a34be3fc549f2ed155981a3604c964d52bd17f51",
-      "created_at": "2026-12-17T21:47:19.971Z"
+      "content_hash": "02f222bee8865fa92826f94923341777e377f4062dc6b12332e20b88e26b704f",
+      "created_at": "2026-12-20T23:03:41.528Z"
     },
     "domain_intelligence-research-knowledge-intelligence-compvis-stable-diffusion-v1-4-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-compvis-stable-diffusion-v1-4-core-invariants",
@@ -50775,8 +50775,8 @@
       "title": "Technical Construction Intelligence: biomejs/biome Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-biomejs-biome-technical-construction-intelligence-biomejs-biome-core-invariants.md",
       "repository": "biomejs/biome",
-      "content_hash": "b8ef8f954cef7aee90e8729988b7879826b85a90c9b8f6cb9af2057270419bc3",
-      "created_at": "2026-12-14T09:24:04.409Z"
+      "content_hash": "0a9467cd4a57eb4568614fd0263522843f81446f21f62d42dd603ffe8ba49793",
+      "created_at": "2026-12-20T23:03:26.629Z"
     },
     "domain_intelligence-technical-construction-intelligence-tanstack-router-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tanstack-router-core-invariants",
@@ -50827,8 +50827,8 @@
       "title": "Technical Construction Intelligence: biomejs-biome-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-biomejs-biome-learnings-technical-construction-intelligence-biomejs-biome-learni.md",
       "repository": "biomejs-biome-learnings",
-      "content_hash": "4a64c7262dce9b412082c4d6474ec769437aa226d6dcfeffdd224a204aaeadf7",
-      "created_at": "2026-12-14T09:26:54.800Z"
+      "content_hash": "95e4f354f22aabe0c469ed52aebf1e9ff98b12351db38f5af3fd97973a05ce16",
+      "created_at": "2026-12-20T23:03:40.006Z"
     },
     "domain_intelligence-technical-construction-intelligence-tanstack-router-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tanstack-router-learnings-core-invariants",

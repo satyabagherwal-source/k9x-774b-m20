@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T22:52:44.442Z",
+  "last_updated": "2026-12-20T23:03:42.085Z",
   "directives": [
     {
       "id": "CD-001",
@@ -173204,6 +173204,57 @@
       "source_repo": "zvec-ai-zvec-grep",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-F253F2-benchmarks-remove-aacr-from-retrieval-on.md",
+      "staged_date": "2026-12-20"
+    },
+    {
+      "id": "CD-CLCH",
+      "directive_title": "reduce size",
+      "source_repo": "biomejs/biome",
+      "source_commit": "1309b6fd",
+      "staged_file": "11_INBOX/candidate-directives/CD-CLCH-reduce-size.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-20",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-CWX7",
+      "directive_title": "flake.nix: add meta attributes to tailscale package from our flake",
+      "source_repo": "tailscale-tailscale-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-CWX7-flake-nix-add-meta-attributes-to-tailscale-package-from-our-flake.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-20",
+      "domain_letter": "J"
+    },
+    {
+      "id": "CD-CVQ0",
+      "directive_title": "wasm): reduce size",
+      "source_repo": "biomejs-biome-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-CVQ0-wasm-reduce-size.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-20",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-046462",
+      "directive_title": "flake.nix: add meta attributes to tailscale package from our flake",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "tailscale-tailscale",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-046462-flake-nix-add-meta-attributes-to-tailsca.md",
+      "staged_date": "2026-12-20"
+    },
+    {
+      "id": "CD-REV-1F79C3",
+      "directive_title": "Forensic Learning Record (Deep Inspection): Zleap-AI/SAG",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zleap-ai-sag",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-1F79C3-forensic-learning-record-deep-inspection.md",
       "staged_date": "2026-12-20"
     }
   ]

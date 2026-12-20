@@ -3583,10 +3583,10 @@
     "repository": "tailscale/tailscale",
     "platform": "github",
     "sourceUrl": "https://github.com/tailscale/tailscale",
-    "sourceVersion": "6f3a7a0d",
+    "sourceVersion": "9f221eac",
     "license": "BSD-3-Clause",
-    "contentHash": "809d19ea05a542aac152992d5fea3b3d5c922a4b78e7abf3f2186c784b1a7993",
-    "lastHarvestedAt": "2026-12-19T02:56:07.455Z",
+    "contentHash": "377e5f00ba6242003fb95eb508c2d25fe277943b81267e9eab2cc49e14a45059",
+    "lastHarvestedAt": "2026-12-20T23:03:34.046Z",
     "learningId": "learn-github-tailscale-tailscale"
   },
   "dingodb-dingo": {
@@ -7643,10 +7643,10 @@
     "repository": "biomejs/biome",
     "platform": "github",
     "sourceUrl": "https://github.com/biomejs/biome",
-    "sourceVersion": "7d3e4496",
+    "sourceVersion": "1309b6fd",
     "license": "Apache-2.0",
-    "contentHash": "265c3615a5d884d33695b0e33cc9eefe1d1bb9bffe46625d38e5fcfbe9982ab5",
-    "lastHarvestedAt": "2026-12-19T05:29:17.617Z",
+    "contentHash": "08e703b3692c6af5ad203b486d629ee58a13e60af994741133ec1807eb126b8a",
+    "lastHarvestedAt": "2026-12-20T23:03:25.875Z",
     "learningId": "learn-github-biomejs-biome"
   },
   "msasikanth-twine": {

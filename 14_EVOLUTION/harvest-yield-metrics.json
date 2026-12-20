@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T22:52:31.675Z",
-  "total_cycles_completed": 19391,
-  "total_learnings_persisted": 19391,
-  "total_rules_promoted": 16418,
+  "last_updated": "2026-12-20T23:03:34.052Z",
+  "total_cycles_completed": 19393,
+  "total_learnings_persisted": 19393,
+  "total_rules_promoted": 16420,
   "history": [
-    {
-      "timestamp": "2026-12-19T20:00:46.070Z",
-      "repository": "FalkorDB/FalkorDB",
-      "learningId": "learn-github-falkordb-falkordb",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T20:00:58.886Z",
-      "repository": "pinecone-io/examples",
-      "learningId": "learn-github-pinecone-io-examples",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T20:01:01.435Z",
       "repository": "NucleoidAI/Nucleoid",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-20T22:52:31.675Z",
       "repository": "lancedb/lancedb",
       "learningId": "learn-github-lancedb-lancedb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T23:03:25.880Z",
+      "repository": "biomejs/biome",
+      "learningId": "learn-github-biomejs-biome",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T23:03:34.052Z",
+      "repository": "tailscale/tailscale",
+      "learningId": "learn-github-tailscale-tailscale",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

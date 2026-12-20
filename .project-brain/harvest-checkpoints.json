@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-20T22:52:31.680Z",
+  "last_updated": "2026-12-20T23:03:34.055Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5496,14 +5496,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tailscale-tailscale",
-      "content_hash": "809d19ea05a542aac152992d5fea3b3d5c922a4b78e7abf3f2186c784b1a7993",
-      "verified_at": "2026-12-19T02:56:07.463Z",
+      "content_hash": "377e5f00ba6242003fb95eb508c2d25fe277943b81267e9eab2cc49e14a45059",
+      "verified_at": "2026-12-20T23:03:34.055Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T02:56:07.463Z"
+      "last_updated": "2026-12-20T23:03:34.055Z"
     },
     "dingodb/dingo": {
       "repository": "dingodb/dingo",
@@ -11511,14 +11511,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-biomejs-biome",
-      "content_hash": "265c3615a5d884d33695b0e33cc9eefe1d1bb9bffe46625d38e5fcfbe9982ab5",
-      "verified_at": "2026-12-19T05:29:17.628Z",
+      "content_hash": "08e703b3692c6af5ad203b486d629ee58a13e60af994741133ec1807eb126b8a",
+      "verified_at": "2026-12-20T23:03:25.883Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T05:29:17.628Z"
+      "last_updated": "2026-12-20T23:03:25.883Z"
     },
     "msasikanth/twine": {
       "repository": "msasikanth/twine",

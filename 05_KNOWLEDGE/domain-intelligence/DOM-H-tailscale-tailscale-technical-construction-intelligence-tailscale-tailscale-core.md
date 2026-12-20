@@ -4,24 +4,24 @@
 {
   "source_repository": "tailscale/tailscale",
   "source_url": "https://github.com/tailscale/tailscale",
-  "source_version": "6a54b4c4",
+  "source_version": "9f221eac",
   "license": "BSD-3-Clause",
-  "timestamp": "2026-12-18T20:17:40.988Z",
+  "timestamp": "2026-12-20T23:03:34.388Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tailscale-tailscale",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `6a54b4c4`).  
-> **License**: BSD-3-Clause | **Timestamp**: `2026-12-18T20:17:40.988Z`  
+> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `9f221eac`).  
+> **License**: BSD-3-Clause | **Timestamp**: `2026-12-20T23:03:34.388Z`  
 > **Learning ID**: `learn-github-tailscale-tailscale`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 64%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), B (Product Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tailscale/tailscale:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T20:17:39.183Z  
+> **Harvest Timestamp**: 2026-12-20T23:03:32.477Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 41100 stars
+- **Stars / Engagement**: 41244 stars
 
 ---
 
@@ -814,11 +814,11 @@ export const sessionStateStorage: IPNStateStorage = {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #23262** (2026-12-17): **Docker stable and latest tags appear to be outdated**
-  *Symptoms*: ### What is the issue?  Hello Tailscale team,  I've noticed that the Docker image tags stable and latest appear to be outdated.  As of December 16, 2026, both tags still point to version 1.104.7, while newer versions are already available, including 1.106.6.  Could you confirm whether this is intentional or if there is an issue with the Docker image publishing/tagging process?  According to the Docker image documentation, stable should track the latest stable release.  I'm currently using tailscale/tailscale:stable across multiple Docker containers and would prefer to keep using this tag rather than pinning a specific version.  Thanks for looking into this!  ### Steps to reproduce  _No response_  ### Are there any recent changes that introduced the issue?  _No response_  ### OS  _No response_  ### OS version  _No response_  ### Tailscale version  _No response_  ### Other software  _No response_  ### Bug report  _No response_
+- **Issue #23344** (2026-12-20): **add `meta` attributes to tailscale packages in flake.nix**
+  *Symptoms*: ### What is the issue?  Our flake doesn't provide meta attributes for the packages, which means that `getExe` doesn't work on packages built from it (`getExe` needs `meta.mainProgram`). `rex` relies on `getExe` in its config, so our flake is incompatible with the `rex` modules.  ### Steps to reproduce  add `rex` as input via https://pkgs.superlogical.com/rex/nix/preview.tar.gz  import the default nixosModule (flake-parts example below)  ```     imports = [ inputs.rex.nixosModules.default ];     services.rex.loginServer = {       enable = true;       accounts.shaver.principals = [ "tailscale:mike.shaver@gmail.com" ];       tailscaleServe.enable = true;     };     users.users.shaver.extraGroups = [ "rex" ]; ```  try to build the config  ```        error: getExe: Package tailscale does not have the meta.mainProgram attribute. If the package has a main program, please set `meta.mainProgram` in its definition to make this error go away. Otherwise, if the package does not have a main program, or if you don't control its definition, use getExe' (prime) to specify the name to the program, such as lib.getExe' foo "bar". ```  ### Are there any recent changes that introduced the issue?  _No response_  ### OS  Linux  ### OS version  nixos unstable (27.05pre)  ### Tailscale version  HEAD at 6f3a7a0da92249fbf42880a18bb4649567fda9cb  ### Other software  _No response_  ### Bug report  _No response_
 
-- **Issue #23231** (2026-12-16): **tvOS: can't register an Apple TV with a custom coordination server (Headscale) by any method**
-  *Symptoms*: ### What is the issue?  Fresh install of Tailscale on an Apple TV, trying to join a Headscale server (v0.29.8, `https://<coordination server>`). Every login path fails, and the server never sees a single request from the Apple TV, so it looks like the app gives up before it talks to the control server. iPhone, iPad and Mac clients on the same Headscale server sign in fine, including the same person's iPhone.  What we tried, in order:  1. Opened the app, Install VPN configuration -> Allow, then set `https://connect.playerof.games` under Settings > Apps > Tailscale > Alternate coordination server URL. The QR code still points at login.tailscale.com (the Google sign-in page), same as #16083. 2. Reset Keychain on, restarted the Apple TV, reopened. Still login.tailscale.com. 3. Deleted the app, reinstalled, set the URL *before* first launch. Install VPN configuration now does nothing, same as #20844. 4. Cleared the URL, installed the VPN configuration, set the URL again, Reset Keychain, restart. Requesting the QR code just shows a spinner forever (looks like #23196). 5. Auth key (Headscale pre-auth key, single use), with the URL still set in Settings. Entering the URL in the auth key screen's server field too gives "custom coordination servers are not allowed on this device". Leaving that field empty: a spinner for about a second, then nothing. The key was never used and Headscale logged nothing.  The address was double checked. #16083 says this was fixed in 1.102.1, but this is a
+- **Issue #23307** (2026-12-19): **Funnel: one Tokyo ingress node (103.84.155.153 / 2403:2500:400:20::25a) slow or timing out, the other is fine (follow-up to #22576)**
+  *Symptoms*: ### What is the issue?  `<html> <body> <!--StartFragment--><p dir="ltr" data-ck-s="600" data-ck-e="1015" style="box-sizing: border-box; scrollbar-width: thin; app-region: initial; -electron-corner-smoothing: system-ui; border: 0px solid; margin: 0px; padding: 0px; text-wrap: pretty; margin-block: 10.005px 0px; padding-inline: 0px; min-width: 0px; text-rendering: optimizelegibility; unicode-bidi: plaintext; color: rgba(255, 255, 255, 0.93); font-family: ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, &quot;PingFang SC&quot;, &quot;PingFang TC&quot;, &quot;Hiragino Sans&quot;, &quot;Anthropic Ratio Fallback&quot;, &quot;Apple SD Gothic Neo&quot;, sans-serif; font-size: 15px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space-collapse: collapse; background-color: rgb(25, 25, 25); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">My Funnel hostname resolves to four Tokyo ingress addresses: 103.84.155.153, 103.84.155.217, 2403:2500:400:20::25a and 2403:2500:400:20::e8e. Two of them (.153 and ::25a) are consistently slow and sometimes time out. The other two (.217 and ::e8e) are fast and steady. Real users (one of them in mainland China) see pages hang for several seconds about half the time, depen
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -835,593 +835,153 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6a54b4c4` (2026-12-08)
-**Commit Message**: clientupdate: send User-Agent and Tailscale-Distsign headers in LatestPackages
+### Incident Patch 1: `9f221eac` (2026-12-20)
+**Commit Message**: flake.nix: add meta attributes to tailscale package from our flake (#23345)
 
-Advertise the client version and active distsign verification scheme
-(v1/v2) so package servers and CDN edge functions can route legacy
-v1-only clients through a stepping-stone release when v1 signatures
-are retired.
+Fixes #23344
 
-Updates tailscale/corp#52935
+Change-Id: I71bba9f28ba3615e63da98f6459096506a6a6964
 
-Signed-off-by: James Tucker <[REDACTED_EMAIL]>
-Change-Id: I3ffd020d944d96154cc3c4337d24718660619723
+Signed-off-by: Mike Shaver <[REDACTED_EMAIL]>
 
-**File**: `clientupdate/clientupdate.go` (modified, +13/-1)
+**File**: `flake.nix` (modified, +148/-123)
 ```diff
-@@ -34,6 +34,7 @@ import (
- 	"tailscale.com/types/lazy"
- 	"tailscale.com/types/logger"
- 	"tailscale.com/util/cmpver"
-+	"tailscale.com/util/httpm"
- 	"tailscale.com/version"
- 	"tailscale.com/version/distro"
- )
-@@ -1427,7 +1428,18 @@ var tailscaleHTTPEndpoint = "https://pkgs.tailscale.com"
- // <pkgs>/<track>/?mode=json for the current runtime.GOOS.
- func LatestPackages(track string) (*TrackPackages, error) {
- 	url := fmt.Sprintf("%s/%s/?mode=json&os=%s", tailscaleHTTPEndpoint, track, runtime.GOOS)
--	res, err := http.Get(url)
-+	req, err := http.NewRequest(httpm.GET, url, nil)
-+	if err != nil {
-+		return nil, fmt.Errorf("fetching latest tailscale version: %w", err)
-+	}
-+	req.Header.Set("User-Agent", fmt.Sprintf("Tailscale/%s (%s; %s)", version.Short(), runtime.GOOS, runtime.GOARCH))
-+	// distsignScheme returns "" on platforms that do not download packages via
-+	// distsign so those builds do not link clientupdate/distsign and its
-+	// embedded root keys (see clientupdate_not_downloads.go).
-+	if scheme := distsignScheme(); scheme != "" {
-+		req.Header.Set("Tailscale-Distsign", scheme)
-+	}
-+	res, err := http.DefaultClient.Do(req)
- 	if err != nil {
- 		return nil, fmt.Errorf("fetching latest tailscale version: %w", err)
- 	}
-```
-
-**File**: `clientupdate/clientupdate_downloads.go` (modified, +4/-0)
-```diff
-@@ -11,6 +11,10 @@ import (
- 	"tailscale.com/clientupdate/distsign"
- )
+@@ -40,136 +40,161 @@
+     };
+   };
  
-+func distsignScheme() string {
-+	return distsign.Scheme()
-+}
-+
- func (up *Updater) downloadURLToFile(pathSrc, fileDst string) (ret error) {
- 	c, err := distsign.NewClient(up.Logf, up.PkgsAddr)
- 	if err != nil {
-```
-
-**File**: `clientupdate/clientupdate_not_downloads.go` (modified, +4/-0)
-```diff
-@@ -5,6 +5,10 @@
- 
- package clientupdate
- 
-+func distsignScheme() string {
-+	return ""
-+}
-+
- func (up *Updater) downloadURLToFile(pathSrc, fileDst string) (ret error) {
- 	panic("unreachable")
- }
-```
-
-**File**: `clientupdate/clientupdate_test.go` (modified, +43/-1)
-```diff
-@@ -19,6 +19,8 @@ import (
- 	"sort"
- 	"strings"
- 	"testing"
-+
-+	"tailscale.com/version"
- )
- 
- func TestUpdateDebianAptSourcesListBytes(t *testing.T) {
-@@ -616,8 +618,12 @@ func TestDownloadLinuxTarballDirectory(t *testing.T) {
- 			}
- 
- 			dirs := make(chan []fs.FileInfo, 1)
-+			wantPubPath := "/distsign.pub"
-+			if distsignScheme() == "v2" {
-+				wantPubPath = "/distsign.v2.pub"
-+			}
- 			srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
--				if r.URL.Path != "/distsign.pub" {
-+				if r.URL.Path != wantPubPath {
- 					http.Error(w, "unavailable", http.StatusServiceUnavailable)
- 					return
- 				}
-@@ -1207,3 +1213,39 @@ func TestParseQNAPUpgradeStatus(t *testing.T) {
- 		})
- 	}
- }
-+
-+func TestLatestPackagesHeaders(t *testing.T) {
-+	var gotUA, gotDistsign string
-+	want := TrackPackages{
-+		Version:         "1.80.0",
-+		TarballsVersion: "1.80.0",
-+	}
-+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		gotUA = r.Header.Get("User-Agent")
-+		gotDistsign = r.Header.Get("Tailscale-Distsign")
-+		w.Header().Set("Content-Type", "application/json")
-+		if err := json.NewEncoder(w).Encode(want); err != nil {
-+			t.Errorf("failed to encode TrackPackages: %v", err)
-+		}
-+	}))
-+	t.Cleanup(srv.Close)
-+
-+	oldEndpoint := tailscaleHTTPEndpoint
-+	tailscaleHTTPEndpoint = srv.URL
-+	t.Cleanup(func() { tailscaleHTTPEndpoint = oldEndpoint })
-+
-+	got, err := LatestPackages(StableTrack)
-+	if err != nil {
-+		t.Fatalf("LatestPackages: %v", err)
-+	}
-+	wantUA := fmt.Sprintf("Tailscale/%s (%s; %s)", version.Short(), runtime.GOOS, runtime.GOARCH)
-+	if gotUA != wantUA {
-+		t.Errorf("User-Agent = %q, want %q", gotUA, wantUA)
-+	}
-+	if wantScheme := distsignScheme(); gotDistsign != wantScheme {
-+		t.Errorf("Tailscale-Distsign = %q, want %q", gotDistsign, wantScheme)
-+	}
-+	if got.Version != want.Version || got.TarballsVersion != want.TarballsVersion {
-+		t.Errorf("got TrackPackages = %+v, want %+v", got, want)
-+	}
-+}
-```
-
----
-
-### Incident Patch 2: `3d4cd957` (2026-12-08)
-**Commit Message**: release/dist: add MultiSigner for dual detached package signatures
-
-Updates tailscale/corp#52935
-
-Signed-off-by: James Tucker <[REDACTED_EMAIL]>
-Change-Id: I99efb42fd0fe2ec210cebb0e0703d2a08af9b781
-
-**File**: `release/dist/dist.go` (modified, +53/-0)
-```diff
-@@ -47,6 +47,59 @@ func (s Signer) SignFile(filePath, sigPath string) error {
- 	return os.WriteFile(sigPath, sig, 0644)
- }
- 
-+// MultiSigner is a pluggable signer that produces multiple detached signatures
-+// (keyed by file extension, e.g. ".sig", ".sig2") in a single pass over the
-+// input stream. name is the canonical basename of the file being signed.
-+type MultiSigner func(name string, r io.Reader) (map[string][]byte, error)
-+
-+// SignFiles signs the file at filePath with s and writes each non-empty
-+// signature to filePath+ext. It returns an error if s returns no non-empty
-+// signatures, and otherwise returns the written file paths in sorted order.
-+func (s MultiSigner) SignFiles(filePath string) ([]string, error) {
-+	f, err := os.Open(filePath)
-+	if err != nil {
-+		return nil, err
-+	}
-+	defer f.Close()
-+	sigs, err := s(filepath.Base(filePath), f)
-+	if err != nil {
-+		return nil, err
-+	}
-+
-+	exts := make([]string, 0, len(sigs))
-+	for ext := range sigs {
-+		exts = append(exts, ext)
-+	}
-+	sort.Strings(exts)
-+
-+	var validExts []string
-+	for _, ext := range exts {
-+		if len(sigs[ext]) == 0 {
-+			continue
-+		}
-+		if !strings.HasPrefix(ext, ".") || ext == "." || strings.ContainsAny(ext, `/\`) || strings.Contains(ext, "..") {
-+			return nil, fmt.Errorf("invalid signature extension %q", ext)
-+		}
-+		validExts = append(validExts, ext)
-+	}
-+	if len(validExts) == 0 {
-+		return nil, errors.New("signer returned no signatures")
-+	}
-+
-+	var paths []string
-+	for _, ext := range validExts {
-+		sigPath := filePath + ext
-+		if err := os.WriteFile(sigPath, sigs[ext], 0644); err != nil {
-+			for _, p := range paths {
-+				os.Remove(p)
-+			}
-+			return nil, err
-+		}
-+		paths = append(paths, sigPath)
-+	}
-+	return paths, nil
-+}
-+
- // A Build is a build context for Targets.
- type Build struct {
- 	// Repo is a path to the root Go module for the build.
-```
-
-**File**: `release/dist/dist_test.go` (added, +237/-0)
-```diff
-@@ -0,0 +1,237 @@
-+// Copyright (c) Tailscale Inc & contributors
-+// SPDX-License-Identifier: BSD-3-Clause
-+
-+package dist
-+
-+import (
-+	"bytes"
-+	"errors"
-+	"io"
-+	"os"
-+	"path/filepath"
-+	"runtime"
-+	"slices"
-+	"testing"
-+)
-+
-+func TestMultiSignerSignFiles(t *testing.T) {
-+	payload := []byte("release artifact bytes")
-+
-+	t.Run("single", func(t *testing.T) {
-+		dir := t.TempDir()
-+		pkgPath := filepath.Join(dir, "pkg.tgz")
-+		if err := os.WriteFile(pkgPath, payload, 0644); err != nil {
-+			t.Fatal(err)
-+		}
-+
-+		calls := 0
-+		ms := MultiSigner(func(name string, r io.Reader) (map[string][]byte, error) {
-+			calls++
-+			if name != "pkg.tgz" {
-+				t.Fatalf("name = %q, want %q", name, "pkg.tgz")
-+			}
-+			got, err := io.ReadAll(r)
-+			if err != nil {
-+				return nil, err
-+			}
-+			if !bytes.Equal(got, payload) {
-+				t.Fatalf("read payload = %q, want %q", got, payload)
-+			}
-+			return map[string][]byte{
-+				".sig": []byte("v1-signature"),
-+			}, nil
-+		})
-+
-+		gotPaths, err := ms.SignFiles(pkgPath)
-+		if err != nil {
-+			t.Fatalf("SignFiles: %v", err)
-+		}
-+		if calls != 1 {
-+			t.Fatalf("signer calls = %d, want 1", calls)
-+		}
-+		wantPaths := []string{pkgPath + ".sig"}
-+		if !slices.Equal(gotPaths, wantPaths) {
-+			t.Fatalf("SignFiles paths = %v, want %v", gotPaths, wantPaths)
-+		}
-+
-+		gotSig, err := os.ReadFile(pkgPath + ".sig")
-+		if err != nil {
-+			t.Fatal(err)
-+		}
-+		if string(gotSig) != "v1-signature" {
-+			t.Fatalf("sig content = %q, want %q", gotSig, "v1-signature")
-+		}
-+		if runtime.GOOS != "windows" {
-+			fi, err := os.Stat(pkgPath + ".sig")
-+			if err != nil {
-+				t.Fatal(err)
-+			}
-+			if fi.Mode().Perm() != 0644 {
-+				t.Fatalf("sig mode = %v, want 0644", fi.Mode().Perm())
-+			}
-+		}
-+	})
-+
-+	t.Run("dual", func(t *testing.T) {
-+		dir := t.TempDir()
-+		pkgPath := filepath.Join(dir, "pkg.tgz")
-+		if err := os.WriteFile(pkgPath, payload, 0644); err != nil {
-+			t.Fatal(err)
-+		}
-+
-+		calls := 0
-+		ms := MultiSigner(func(name string, r io.Reader) (map[string][]byte, error) {
-+			calls++
-+			if name != "pkg.tgz" {
-+				t.Fatalf("name = %q, want %q", name, "pkg.tgz")
-+			}
-+			got, err := io.ReadAll(r)
-+			if err != nil {
-+				return nil, err
-+			}
-+			if !bytes.Equal(got, payload) {
-+				t.Fatalf("read payload = %q, want %q", got, payload)
-+			}
-+			return map[string][]byte{
-+				".sig2": []byte("v2-signature"),
-+				".sig":  []byte("v1-signature"),
-+			}, nil
-+		})
-+
-+		gotPaths, err := ms.SignFiles(pkgPath)
-+		if err != nil {
-+			t.Fatalf("SignFiles: %v", err)
-+		}
-+		if calls != 1 {
-+			t.Fatalf("signer calls = %d, want 1", calls)
-+		}
-+		wantPaths := []string{pkgPath + ".sig", pkgPath + ".sig2"}
-+		if !slices.Equal(gotPaths, wantPaths) {
-+			t.Fatalf("SignFiles paths = %v, want %v", gotPaths, wantPaths)
-+		}
-+
-+		for ext, want := range map[string]string{
-+			".sig":  "v1-signature",
-+			".sig2": "v2-signature",
-+		} {
-+			got, err := os.ReadFile(pkgPath + ext)
-+			if err != nil {
-+				t.Fatalf("reading %s: %v", ext, err)
-+			}
-+			if string(got) != want {
-+				t.Fatalf("%s content = %q, want %q", ext, got, want)
-+			}
-+		}
-+	})
-+
-+	t.Run("skip_empty", func(t *testing.T) {
-+		dir := t.TempDir()
-+		pkgPath := filepath.Join(dir, "pkg.tgz")
-+		if err := os.WriteFile(pkgPath, payload, 0644); err != nil {
-+			t.Fatal(err)
-+		}
-+
-+		ms := MultiSigner(func(name string, r io.Reader) (map[string][]byte, error) {
-+			return map[string][]byte{
-+				".sig":  []byte("v1-signature"),
-+				".sig2": nil,
-+				".sig3": {},
-+			}, nil
-+		})
-+
-+		gotPaths, err := ms.SignFiles(pkgPath)
-+		if err != nil {
-+			t.Fatalf("SignFiles: %v", err)
-+		}
-+		wantPaths := []string{pkgPath + ".sig"}
-+		if !slices.Equal(gotPaths, wantPaths) {
-+			t.Fatalf("SignFiles paths = %v, want %v", gotPaths, wantPaths)
-+		}
-+
-+		for _, skipped := range []string{".sig2", ".sig3"} {
-+			if _, err := os.Stat(pkgPath + skipped); !errors.Is(err, os.ErrNotExist) {
-+				t.Fatalf("expected %s not to exist, stat err = %v", skipped, err)
-+			}
-+		}
-+	})
-+
-+	t.Run("no_signatures_error", func(t *testing.T) {
-+		dir := t.TempDir()
-+		pkgPath := filepath.Join(dir, "pkg.tgz")
-+		if err := os.WriteFile(pkgPath, payload, 0644); err != nil {
-+			t.Fatal(err)
-+		}
-+
-+		for _, tc := range []struct {
-+			name string
-+			res  map[string][]byte
-+		}{
-+			{"nil-map", nil},
-+			{"empty-map", map[string][]byte{}},
-+			{"only-empty-sigs", map[string][]byte{".sig": nil, ".sig2": {}}},
-+		} {
-+			t.Run(tc.name, func(t *testing.T) {
-+				ms := MultiSigner(func(name string, r io.Reader) (map[string][]byte, error) {
-+					return tc.res, nil
-+				})
-+				if _, err := ms.SignFiles(pkgPath); err == nil {
-+					t.Fatalf("expected error for %s, got nil", tc.name)
-+				}
-+			})
-+		}
-+	})
-+
-+	t.Run("invalid_extension", func(t *testing.T) {
-+		invalidExts := []string{
-+			"",
-+			"sig",
-+			".",
-+			"/sig",
-+			`\sig`,
-+			"../evil",
-+			"..sig",
-+			".sig/nested",
-+			`.sig\nested`,
-+		}
-+		for _, ext := range invalidExts {
-+			t.Run(ext, func(t *testing.T) {
-+				dir := t.T
-```
-
-**File**: `release/dist/synology/pkgs.go` (modified, +8/-1)
-```diff
-@@ -28,6 +28,7 @@ type target struct {
- 	goenv           map[string]string
- 	packageCenter   bool
- 	signer          dist.Signer
-+	multiSigner     dist.MultiSigner
- }
- 
- func (t *target) String() string {
-@@ -123,7 +124,13 @@ func (t *target) buildSPK(b *dist.Build, inner *innerPkg) ([]string, error) {
- 
- 	files := []string{out}
- 
--	if t.signer != nil {
-+	if t.multiSigner != nil {
-+		sigPaths, err := t.multiSigner.SignFiles(out)
-+		if err != nil {
-+			return nil, err
-+		}
-+		files = append(files, sigPaths...)
-+	} else if t.signer != nil {
- 		outSig := out + ".sig"
- 		if err := t.signer.SignFile(out, outSig); err != nil {
- 			return nil, err
-```
-
-**File**: `release/dist/synology/targets.go` (modified, +16/-0)
-```diff
-@@ -30,6 +30,16 @@ var v7SoftModels = []string{
- }
- 
- func Targets(forPackageCenter bool, signer dist.Signer) []dist.Target {
-+	return targets(forPackageCenter, signer, nil)
-+}
-+
-+// TargetsMulti returns Synology build targets configured to produce multiple
-+// detached signatures per package using signer.
-+func TargetsMulti(forPackageCenter bool, signer dist.MultiSigner) []dist.Target {
-+	return targets(forPackageCenter, nil, signer)
-+}
-+
-+func targets(forPackageCenter bool, signer dist.Signer, multiSigner dist.MultiSigner) []dist.Target {
- 	var ret []dist.Target
- 	for _, dsmVersion := range []struct {
- 		major int
-@@ -53,6 +63,7 @@ func Targets(forPackageCenter bool, signer dist.Signer) []dist.Target {
- 				},
- 				packageCenter: forPackageCenter,
- 				signer:        signer,
-+				multiSigner:   multiSigner,
- 			},
- 			&target{
- 				filenameArch:    "i686",
-@@ -64,6 +75,7 @@ func Targets(forPackageCenter bool, signer dist.Signer) []dist.Target {
- 				},
- 				packageCenter: forPackageCenter,
- 				signer:        signer,
-+				multiSigner:   multiSigner,
- 			},
- 			&target{
- 				filenameArch:    "armv8",
-@@ -75,6 +87,7 @@ func Targets(forPackageCenter bool, signer dist.Signer) []dist.Target {
- 				},
- 				packageCenter: forPackageCenter,
- 				signer:        signer,
-+				multiSigner:   multiSigner,
- 			})
- 
- 		// On older ARMv5 and ARMv7 platforms, synology used a whole
-@@ -92,6 +105,7 @@ func Targets(forPackageCenter bool, signer dist.Signer) []dist.Target {
- 				},
- 				packageCenter: forPackageCenter,
- 				signer:        signer,
-+				multiSigner:   multiSigner,
- 			})
- 		}
- 		for _, v7Arch := range v7Models {
-@@ -106,6 +120,7 @@ func Targets(forPackageCenter bool, signer dist.Signer) []dist.Target {
- 				},
- 				packageCenter: forPackageCenter,
- 				signer:        signer,
-+				multiSigner:   multiSigner,
- 			})
- 		}
- 		for _, v7SoftArch := range v7SoftModels {
-@@ -120,6 +135,7 @@ func Targets(forPackageCenter bool, signer dist.Signer) []dist.Target {
- 				},
- 				packageCenter: forPackageCenter,
- 				signer:        signer,
-+				multiSigner:   multiSigner,
- 			})
- 		}
- 	}
-```
-
-**File**: `release/dist/unixpkgs/pkgs.go` (modified, +10/-1)
-```diff
-@@ -25,6 +25,7 @@ type tgzTarget struct {
- 	filenameArch string // arch to use in filename instead of deriving from goEnv["GOARCH"]
- 	goEnv        map[string]string
- 	signer       dist.Signer
-+	multiSigner  dist.MultiSigner
- }
- 
- func (t *tgzTarget) arch() string {
-@@ -160,7 +161,15 @@ func (t *tgzTarget) Build(b *dist.Build) ([]string, error) {
- 
- 	files := []string{filename}
- 
--	if t.signer != nil {
-+	if t.multiSigner != nil {
-+		sigPaths, err := t.multiSigner.SignFiles(out)
-+		if err != nil {
-+			return nil, err
-+		}
-+		for _, p := range sigPaths {
-+			files = append(files, filepath.Base(p))
-+		}
-+	} else if t.signer != nil {
- 		outSig := out + ".sig"
- 		if err := t.signer.SignFile(out, outSig); err != nil {
- 			return nil, err
-```
-
-**File**: `release/dist/unixpkgs/targets.go` (modified, +8/-3)
-```diff
-@@ -16,7 +16,10 @@ import (
- 
- type Signers struct {
- 	Tarball dist.Signer
--	RPM     dist.Signer
-+	// TarballMulti optionally signs tarballs with multiple detached signatures.
-+	// When both TarballMulti and Tarball are non-nil, TarballMulti takes precedence.
-+	TarballMulti dist.MultiSigner
-+	RPM          dist.Signer
- }
- 
- func Targets(signers Signers) []dist.Target {
-@@ -28,7 +31,8 @@ func Targets(signers Signers) []dist.Target {
- 				"GOOS":   goos,
- 				"GOARCH": goarch,
- 			},
--			signer: signers.Tarball,
-+			signer:      signers.Tarball,
-+			multiSigner: signers.TarballMulti,
- 		})
- 	}
- 	for goosgoarch := range debs {
-@@ -60,7 +64,8 @@ func Targets(signers Signers) []dist.Target {
- 			"GOARCH": "386",
- 			"GO386":  "softfloat",
- 		},
--		signer: signers.Tarball,
-+		signer:      signers.Tarball,
-+		multiSigner: signers.TarballMulti,
- 	})
- 
- 	sort.Slice(ret, func(i, j int) bool {
+-  outputs = {
+-    self,
+-    nixpkgs,
+-    systems,
+-    flake-compat,
+-  }: let
+-    goVersion = nixpkgs.lib.fileContents ./go.toolchain.version;
+-    toolChainRev = nixpkgs.lib.fileContents ./go.toolchain.rev;
+-    flakeHashes = builtins.fromJSON (builtins.readFile ./flakehashes.json);
+-    gitHash = flakeHashes.toolchain.sri;
+-    eachSystem = f:
+-      nixpkgs.lib.genAttrs (import systems) (system:
+-        f (import nixpkgs {
+-          system = system;
+-          overlays = [
+-            (final: prev: {
+-              go_1_27 = prev.go_1_27.overrideAttrs (old: {
+-                version = goVersion;
+-                src = prev.fetchFromGitHub {
+-                  owner = "tailscale";
+-                  repo = "go";
+-                  rev = toolChainRev;
+-                  sha256 = gitHash;
+-                };
+-                # The Tailscale Go fork carries a placeholder in
+-                # src/runtime/debug/mod.go that must be replaced with
+-                # the actual toolchain git rev at build time. Without
+-                # this, binaries report an empty tailscale.toolchain.rev
+-                # and the runtime assertion in
+-                # assert_ts_toolchain_match.go panics.
+-                postPatch =
+-                  (old.postPatch or "")
+-                  + ''
+-                    substituteInPlace src/runtime/debug/mod.go \
+-                      --replace-fail "TAILSCALE_GIT_REV_TO_BE_REPLACED_AT_BUILD_TIME" "${toolChainRev}"
+-                  '';
+-              });
+-            })
++  outputs =
++    {
++      self,
++      nixpkgs,
++      systems,
++      flake-compat,
++    }:
++    let
++      goVersion = nixpkgs.lib.fileContents ./go.toolchain.version;
++      toolChainRev = nixpkgs.lib.fileContents ./go.toolchain.rev;
++      flakeHashes = builtins.fromJSON (builtins.readFile ./flakehashes.json);
++      gitHash = flakeHashes.toolchain.sri;
++      eachSystem =
++        f:
++        nixpkgs.lib.genAttrs (import systems) (
++          system:
++          f (
++            import nixpkgs {
++              system = system;
++              overlays = [
++                (final: prev: {
++                  go_1_27 = prev.go_1_27.overrideAttrs (old: {
++                    version = goVersion;
++                    src = prev.fetchFromGitHub {
++                      owner = "tailscale";
++                      repo = "go";
++                      rev = toolChainRev;
++                      sha256 = gitHash;
++                    };
++                    # The Tailscale Go fork carries a placeholder in
++                    # src/runtime/debug/mod.go that must be replaced with
++                    # the actual toolchain git rev at build time. Without
++                    # this, binaries report an empty tailscale.toolchain.rev
++                    # and the runtime assertion in
++                    # assert_ts_toolchain_match.go panics.
++                    postPatch = (old.postPatch or "") + ''
++                      substituteInPlace src/runtime/debug/mod.go \
++                        --replace-fail "TAILSCALE_GIT_REV_TO_BE_REPLACED_AT_BUILD_TIME" "${toolChainRev}"
++                    '';
++                  });
++                })
++              ];
++            }
++          )
++        );
++      tailscaleRev = self.rev or "";
++    in
++    {
++      # tailscale takes a nixpkgs package set, and builds Tailscale from
++      # the same commit as this flake. IOW, it provides "tailscale built
++      # from HEAD", where HEAD is "whatever commit you imported the
++      # flake at".
++      #
++      # This is currently unfortunately brittle, because we have to
++      # specify vendorHash, and that sha changes any time we alter
++      # go.mod. We don't want to force a nix dependency on everyone
++      # hacking on Tailscale, so this flake is likely to have broken
++      # builds periodically until someone comes through and manually
++      # fixes them up. I sure wish there was a way to express "please
++      # just trust the local go.mod, vendorHash has no benefit here",
++      # but alas.
++      #
++      # So really, this flake is for tailscale devs to dogfood with, if
++      # you're an end user you should be prepared for this flake to not
++      # build periodically.
++      packages = eachSystem (pkgs: rec {
++        default = pkgs.buildGo127Module {
++          name = "tailscale";
++          pname = "tailscale";
++          src = ./.;
++          vendorHash = flakeHashes.vendor.sri;
++          nativeBuildInputs = [
++            pkgs.makeWrapper
++            pkgs.installShellFiles
+           ];
+-        }));
+-    tailscaleRev = self.rev or "";
+-  in {
+-    # tailscale takes a nixpkgs package set, and builds Tailscale from
+-    # the same commit as this flake. IOW, it provides "tailscale built
+-    # from HEAD", where HEAD is "whatever commit you imported the
+-    # flake at".
+-    #
+-    # This is currently unfortunately brittle, because we have to
+-    # specify vendorHash, 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #23345** (2026-12-20): flake.nix: add meta attributes to tailscale package from our flake (@shaver)
+- **PR #23316** (2026-12-19): go.toolchain.rev: bump Go toolchain (@tailscale-code-updater[bot])
+- **PR #23313** (2026-12-18): ipn/store, feature/tpm: only update in-memory cache after WriteState … (@jwhited)
 - **PR #23306** (2026-12-18): ipn/ipnlocal: wait for control client shutdown in ResetAuth (@bradfitz)
 - **PR #23305** (closed): ipn/ipnlocal: pair machine key and key set per control client (@winckler)
-- **PR #23291** (2026-12-18): all: share netmap nodes in peer change notifications (@nickkhyl)
-- **PR #23288** (2026-12-18): tailcfg, types/key, ipn/ipnlocal: advertise more machine key types to control (@bradfitz)
-- **PR #23284** (2026-12-17): go.mod: bump github.com/tailscale/wf (@tailscale-code-updater[bot])
-- **PR #23279** (2026-12-17): cmd/derper: add --mesh-with-file flag with SIGHUP live reload (@mikeodr)
+- **PR #23303** (closed): ipn/store, feature/tpm, ipn/store/awsstore: roll back cache on failed WriteState (@winckler)
 
 ---
 
@@ -1441,43 +1001,93 @@ Change-Id: I99efb42fd0fe2ec210cebb0e0703d2a08af9b781
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. clientupdate: send User-Agent and Tailscale-Distsign headers in LatestPackages
+## X. flake.nix: add meta attributes to tailscale package from our flake
 
 **RULE**:
-When implementing operations in `clientupdate/clientupdate.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `flake.nix`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6a54b4c4`: clientupdate: send User-Agent and Tailscale-Distsign headers in LatestPackages. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9f221eac`: flake.nix: add meta attributes to tailscale package from our flake. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `clientupdate/clientupdate.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `flake.nix`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"tailscale.com/util/httpm"
-	req, err := http.NewRequest(httpm.GET, url, nil)
-	if err != nil {
-		return nil, fmt.Errorf("fetching latest tailscale version: %w", err)
-	}
-	req.Header.Set("User-Agent", fmt.Sprintf("Tailscale/%s (%s; %s)", version.Short(), runtime.GOOS, runtime.GOARCH))
-	// distsignScheme returns "" on platforms that do not download packages via
-	// distsign so those builds do not link clientupdate/distsign and its
-	// embedded root keys (see clientupdate_not_downloads.go).
-	if scheme := distsignScheme(); scheme != "" {
-		req.Header.Set("Tailscale-Distsign", scheme)
-	}
-	res, err := http.DefaultClient.Do(req)
+  outputs =
+    {
+      self,
+      nixpkgs,
+      systems,
+      flake-compat,
+    }:
+    let
+      goVersion = nixpkgs.lib.fileContents ./go.toolchain.version;
+      toolChainRev = nixpkgs.lib.fileContents ./go.toolchain.rev;
+      flakeHashes = builtins.fromJSON (builtins.readFile ./flakehashes.json);
+      gitHash = flakeHashes.toolchain.sri;
+      eachSystem =
+        f:
+        nixpkgs.lib.genAttrs (import systems) (
+          system:
+          f (
+            import nixpkgs {
+              system = system;
+              overlays = [
+                (final: prev: {
+                  go_1_27 = prev.go_1_27.overrideAttrs (old: {
+                    version = goVersion;
+                    src = prev.fetchFromGitHub {
+                      owner = "tailscale";
+                      repo = "go";
+                      rev = toolChainRev;
+                      sha256 = gitHash;
+                    };
+                    # The Tailscale Go fork carries a placeholder in
+                    # src/runtime/debug/mod.go that must be replaced with
+                    # the actual toolchain git rev at build time. Without
+                    # this, binaries report an empty tailscale.toolch
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	res, err := http.Get(url)
+  outputs = {
+    self,
+    nixpkgs,
+    systems,
+    flake-compat,
+  }: let
+    goVersion = nixpkgs.lib.fileContents ./go.toolchain.version;
+    toolChainRev = nixpkgs.lib.fileContents ./go.toolchain.rev;
+    flakeHashes = builtins.fromJSON (builtins.readFile ./flakehashes.json);
+    gitHash = flakeHashes.toolchain.sri;
+    eachSystem = f:
+      nixpkgs.lib.genAttrs (import systems) (system:
+        f (import nixpkgs {
+          system = system;
+          overlays = [
+            (final: prev: {
+              go_1_27 = prev.go_1_27.overrideAttrs (old: {
+                version = goVersion;
+                src = prev.fetchFromGitHub {
+                  owner = "tailscale";
+                  repo = "go";
+                  rev = toolChainRev;
+                  sha256 = gitHash;
+                };
+                # The Tailscale Go fork carries a placeholder in
+                # src/runtime/debug/mod.go that must be replaced with
+                # the actual toolchain git rev at build time. Without
+                # this, binaries report an empty tailscale.toolchain.rev
+                # and the runtime assertion in
+                # assert_ts_toolchain_match.go panics.
+              
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6a54b4c4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9f221eac` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -20679,3 +20679,5 @@ Every entry in this ledger must capture:
 | `learn-dom-j-3f2358f6` | `project://tmolavi-siteprobe` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tmolavi-siteprobe-learnings.md` | 2026-12-20T22:35:55.408Z |
 | `learn-github-codewhale-hq-codewhale` | `https://github.com/codewhale-hq/Codewhale` | `22c83275` | Multi-dimensional audit evidence | 2026-12-20T22:52:19.442Z |
 | `learn-github-lancedb-lancedb` | `https://github.com/lancedb/lancedb` | `29f39574` | Multi-dimensional audit evidence | 2026-12-20T22:52:31.667Z |
+| `learn-github-biomejs-biome` | `https://github.com/biomejs/biome` | `1309b6fd` | Multi-dimensional audit evidence | 2026-12-20T23:03:25.875Z |
+| `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `9f221eac` | Multi-dimensional audit evidence | 2026-12-20T23:03:34.046Z |

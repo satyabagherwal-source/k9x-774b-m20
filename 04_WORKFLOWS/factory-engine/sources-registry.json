@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-20T22:52:36.064Z",
-    "lastVerified": "2026-12-20T22:52:36.064Z",
+    "lastChecked": "2026-12-20T23:03:37.973Z",
+    "lastVerified": "2026-12-20T23:03:37.973Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -145,8 +145,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-20T22:06:44.004Z",
-    "lastVerified": "2026-12-20T22:06:44.004Z",
+    "lastChecked": "2026-12-20T23:03:30.127Z",
+    "lastVerified": "2026-12-20T23:03:30.127Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -2184,9 +2184,9 @@
   "oramasearch-orama": {
     "name": "orama",
     "officialUrl": "https://github.com/oramasearch/orama",
-    "lastChecked": "2026-12-19T17:27:30.146Z",
+    "lastChecked": "2026-12-20T23:03:28.025Z",
     "revisionIdentifier": "b030e1bd",
-    "lastVerified": "2026-12-19T17:27:30.146Z"
+    "lastVerified": "2026-12-20T23:03:28.025Z"
   },
   "flox-flox": {
     "name": "flox/flox",
@@ -2247,22 +2247,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "tailscale-tailscale": {
-    "name": "tailscale",
+    "name": "tailscale/tailscale",
     "officialUrl": "https://github.com/tailscale/tailscale",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-20T16:30:45.705Z",
-    "lastVerified": "2026-12-20T16:30:45.705Z",
+    "lastChecked": "2026-12-20T23:03:32.477Z",
+    "lastVerified": "2026-12-20T23:03:32.477Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tailscale-tailscale",
-    "contentHash": "809d19ea05a542aac152992d5fea3b3d5c922a4b78e7abf3f2186c784b1a7993",
+    "contentHash": "377e5f00ba6242003fb95eb508c2d25fe277943b81267e9eab2cc49e14a45059",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "6f3a7a0d"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "oceanbase-oceanbase": {
     "name": "oceanbase",
@@ -6467,9 +6466,9 @@
   "someengineering-fixinventory": {
     "name": "fixinventory",
     "officialUrl": "https://github.com/someengineering/fixinventory",
-    "lastChecked": "2026-12-19T20:00:49.129Z",
+    "lastChecked": "2026-12-20T23:03:22.583Z",
     "revisionIdentifier": "298d940a",
-    "lastVerified": "2026-12-19T20:00:49.129Z"
+    "lastVerified": "2026-12-20T23:03:22.583Z"
   },
   "lindb-lindb": {
     "name": "lindb",
@@ -7228,8 +7227,8 @@
     "officialUrl": "https://github.com/mikepenz/AboutLibraries",
     "sourceType": "github",
     "technology": "Kotlin",
-    "lastChecked": "2026-12-17T13:13:24.971Z",
-    "lastVerified": "2026-12-17T13:13:24.971Z",
+    "lastChecked": "2026-12-20T23:03:20.087Z",
+    "lastVerified": "2026-12-20T23:03:20.087Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-mikepenz-aboutlibraries",
@@ -8285,14 +8284,14 @@
     "officialUrl": "https://github.com/biomejs/biome",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-19T05:29:15.494Z",
-    "lastVerified": "2026-12-19T05:29:15.494Z",
+    "lastChecked": "2026-12-20T23:03:24.534Z",
+    "lastVerified": "2026-12-20T23:03:24.534Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-biomejs-biome",
-    "contentHash": "265c3615a5d884d33695b0e33cc9eefe1d1bb9bffe46625d38e5fcfbe9982ab5",
+    "contentHash": "08e703b3692c6af5ad203b486d629ee58a13e60af994741133ec1807eb126b8a",
     "promotedRulesCount": 1,
-    "recentFixesCount": 4,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -10392,9 +10391,9 @@
   "giuucmp-seoaudit": {
     "name": "seoaudit",
     "officialUrl": "https://github.com/giuucmp/seoaudit",
-    "lastChecked": "2026-12-15T05:09:27.084Z",
+    "lastChecked": "2026-12-20T23:03:17.443Z",
     "revisionIdentifier": "9d5b0d4f",
-    "lastVerified": "2026-12-15T05:09:27.084Z"
+    "lastVerified": "2026-12-20T23:03:17.443Z"
   },
   "badoo-reaktive": {
     "name": "Reaktive",
