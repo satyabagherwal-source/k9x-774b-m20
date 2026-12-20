@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-20T10:57:00.598Z",
-  "total_records": 4520,
+  "last_updated": "2026-12-20T11:16:22.535Z",
+  "total_records": 4524,
   "domains": {
     "A": {
       "total": 53,
@@ -1609,7 +1609,7 @@
       ]
     },
     "F": {
-      "total": 210,
+      "total": 213,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1820,7 +1820,10 @@
         "DOM-F-F39F085E",
         "domain_intelligence-design-intelligence-mahmud0808-teledrive-core-invariants",
         "domain_intelligence-design-intelligence-tencent-hy-memory-30b-a3b-core-invariants",
-        "domain_intelligence-design-intelligence-hf-tencent-hy-memory-30b-a3b-learnings-core-invariants"
+        "domain_intelligence-design-intelligence-hf-tencent-hy-memory-30b-a3b-learnings-core-invariants",
+        "domain_intelligence-design-intelligence-meta-models-muse-glimmer-1-5-30b-gguf-core-invariants",
+        "DOM-F-60F32277",
+        "domain_intelligence-design-intelligence-hf-meta-models-muse-glimmer-1-5-30b-gguf-learnings-core-inva"
       ]
     },
     "G": {
@@ -4019,7 +4022,7 @@
       ]
     },
     "J": {
-      "total": 100,
+      "total": 101,
       "record_ids": [
         "DOM-J-C14FC2D6",
         "DOM-J-B305372A",
@@ -4120,7 +4123,8 @@
         "DOM-J-73C9EE62",
         "DOM-J-9DB94ED8",
         "DOM-J-885EA8AF",
-        "DOM-J-55E6E36F"
+        "DOM-J-55E6E36F",
+        "DOM-J-8CBF4474"
       ]
     },
     "K": {
@@ -18283,8 +18287,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "15cad4a8ade1e0f6fd3b4b3b24c86aa7ef6c712cb5b385a3c44d831c41b39606",
-      "created_at": "2026-12-20T09:50:16.210Z"
+      "content_hash": "b70993525f9c1e69a050e6373580040ca3045a6a17ef0a5e3922a79043ae259e",
+      "created_at": "2026-12-20T11:14:39.260Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18343,8 +18347,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "4882a29cf3eb8fb4bd46c71e8d692315ac5dd07fe5c98ff909fdc3bb99e8a7b9",
-      "created_at": "2026-12-20T09:51:43.718Z"
+      "content_hash": "392ba733e85aaec6e76220f9ae2fe079c92d1eecbf508f9d0ce4eaa6dbf69af2",
+      "created_at": "2026-12-20T11:16:16.380Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -76304,8 +76308,8 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zseven-w-openpencil-learnings-architecture-intelligence-zseven-w-openpencil-lear.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "f99ef5da2338627784221964b25f75c53cbebb6da76acbe06e37e49e716adc70",
-      "created_at": "2026-12-20T10:57:00.598Z"
+      "content_hash": "4abb4895b3cefb5f9ee19aef4f9741bb0b73fcbe89bbf3b5510ee632854a9920",
+      "created_at": "2026-12-20T11:16:22.535Z"
     },
     "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core": {
       "record_id": "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core",
@@ -81299,6 +81303,92 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-20T10:56:51.119Z"
+    },
+    "domain_intelligence-design-intelligence-meta-models-muse-glimmer-1-5-30b-gguf-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-meta-models-muse-glimmer-1-5-30b-gguf-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: meta-models/Muse-Glimmer-1.5-30B-GGUF Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-hf-meta-models-muse-glimmer-1-5-30b-gguf-design-intelligence-meta-models-muse-gl.md",
+      "repository": "meta-models/Muse-Glimmer-1.5-30B-GGUF",
+      "content_hash": "dfc04f583889d732688232e9510cc687f072977f67ff25e6331148e4b3893735",
+      "created_at": "2026-12-20T11:14:41.201Z"
+    },
+    "DOM-F-60F32277": {
+      "record_id": "DOM-F-60F32277",
+      "domain_letter": "F",
+      "domain_id": "design",
+      "domain_name": "Design Intelligence",
+      "secondary_domains": [],
+      "title": "Engineering Pattern: Text Prompt  Context 1M Tokens",
+      "content": "Text Prompt / Context (1M+ Tokens)",
+      "content_hash": "17f00167d4e04b28c7ea67c86c91df0eba84a84721e41aa454870e8b06a62695",
+      "summary": "Text Prompt / Context (1M+ Tokens) -> Text Prompt / Context (1M+ Tokens)",
+      "provenance": {
+        "source_uri": "project://hf-meta-models-muse-glimmer-1.5-30b-gguf/hf-meta-models-muse-glimmer-1.5-30b-gguf-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-20",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-meta-models-muse-glimmer-1.5-30b-gguf)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-meta-models-muse-glimmer-1.5-30b-gguf"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-20T11:15:23.681Z"
+    },
+    "DOM-J-8CBF4474": {
+      "record_id": "DOM-J-8CBF4474",
+      "domain_letter": "J",
+      "domain_id": "search_distribution",
+      "domain_name": "Search & Distribution Intelligence",
+      "secondary_domains": [],
+      "title": "Engineering Pattern: 1x Global Full-Attention Layer",
+      "content": "1x Global Full-Attention Layer",
+      "content_hash": "62ee262f3944d895a5fec280433537fa9dfa348a5ee529c6536bf8c917054485",
+      "summary": "1x Global Full-Attention Layer -> 1x Global Full-Attention Layer",
+      "provenance": {
+        "source_uri": "project://hf-meta-models-muse-glimmer-1.5-30b-gguf/hf-meta-models-muse-glimmer-1.5-30b-gguf-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-20",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-meta-models-muse-glimmer-1.5-30b-gguf)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-meta-models-muse-glimmer-1.5-30b-gguf"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-20T11:16:10.377Z"
+    },
+    "domain_intelligence-design-intelligence-hf-meta-models-muse-glimmer-1-5-30b-gguf-learnings-core-inva": {
+      "record_id": "domain_intelligence-design-intelligence-hf-meta-models-muse-glimmer-1-5-30b-gguf-learnings-core-inva",
+      "domain_letter": "F",
+      "title": "Design Intelligence: hf-meta-models-muse-glimmer-1.5-30b-gguf-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-hf-meta-models-muse-glimmer-1-5-30b-gguf-learnings-design-intelligence-hf-meta-m.md",
+      "repository": "hf-meta-models-muse-glimmer-1.5-30b-gguf-learnings",
+      "content_hash": "076bbf392c16a587f744a175869a7e20e76eeceec69361b8d74e448fc52de68b",
+      "created_at": "2026-12-20T11:16:12.812Z"
     }
   }
 }

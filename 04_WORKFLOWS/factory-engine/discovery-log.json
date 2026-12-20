@@ -24592,5 +24592,17 @@
     "downloads": 58407,
     "qualityScore": 5530,
     "discoveredAt": "2026-12-20T07:16:20.467Z"
+  },
+  {
+    "name": "meta-models/Muse-Glimmer-1.5-30B-GGUF",
+    "fullName": "meta-models/Muse-Glimmer-1.5-30B-GGUF",
+    "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: meta-models/Muse-Glimmer-1.5-30B-GGUF (228 likes, 600942 downloads)",
+    "likes": 228,
+    "downloads": 600942,
+    "qualityScore": 4280,
+    "discoveredAt": "2026-12-20T11:10:11.121Z"
   }
 ]

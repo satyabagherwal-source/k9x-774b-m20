@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T10:56:05.699Z",
-  "total_cycles_completed": 19327,
-  "total_learnings_persisted": 19327,
-  "total_rules_promoted": 16361,
+  "last_updated": "2026-12-20T11:14:40.136Z",
+  "total_cycles_completed": 19329,
+  "total_learnings_persisted": 19329,
+  "total_rules_promoted": 16367,
   "history": [
-    {
-      "timestamp": "2026-12-19T14:36:38.499Z",
-      "repository": "Jarvis322/macos-sysdata",
-      "learningId": "learn-github-jarvis322-macos-sysdata",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T14:36:42.128Z",
-      "repository": "aws/aws-cdk",
-      "learningId": "learn-github-aws-aws-cdk",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T14:53:13.677Z",
       "repository": "FermionResearch/Phonon-2",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-20T10:56:05.699Z",
       "repository": "ntex-rs/ntex",
       "learningId": "learn-github-ntex-rs-ntex",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T11:14:37.346Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T11:14:40.136Z",
+      "repository": "meta-models/Muse-Glimmer-1.5-30B-GGUF",
+      "learningId": "learn-huggingface-meta-models-muse-glimmer-1-5-30b-gguf",
       "promotedRulesCount": 3,
       "status": "PROMOTED"
     }

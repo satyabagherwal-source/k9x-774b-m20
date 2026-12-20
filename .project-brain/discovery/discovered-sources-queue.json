@@ -2,18 +2,18 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-20T10:56:51.437Z",
+  "updated_at": "2026-12-20T11:16:14.178Z",
   "stats": {
-    "total_discovered": 20735,
-    "approved_pending_harvest": 19734,
+    "total_discovered": 20738,
+    "approved_pending_harvest": 19736,
     "harvested_count": 0,
-    "rejected_count": 1001,
+    "rejected_count": 1002,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19688,
+      "COMMUNITY_AND_EXPERT": 19690,
       "OFFICIAL_DOCUMENTATION": 605,
       "STANDARDS_AND_SPECIFICATIONS": 247,
       "ENGINEERING_BLOGS": 12,
-      "SECURITY_ADVISORIES": 161,
+      "SECURITY_ADVISORIES": 162,
       "LEGAL_AND_REGULATORY": 5,
       "RESEARCH_AND_ACADEMIA": 17
     }
@@ -449193,6 +449193,65 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ntex-rs-ntex-learnings.md",
         "fileName": "ntex-rs-ntex-learnings.md"
+      }
+    },
+    "SRC-2857FD5ED11B": {
+      "id": "SRC-2857FD5ED11B",
+      "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF",
+      "title": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T11:16:10.598Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-meta-models-muse-glimmer-1.5-30b-gguf-learnings.md",
+        "fileName": "hf-meta-models-muse-glimmer-1.5-30b-gguf-learnings.md"
+      }
+    },
+    "SRC-88EBE56F2150": {
+      "id": "SRC-88EBE56F2150",
+      "url": "http://localhost:3000/api",
+      "title": "http://localhost:3000/api",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-20T11:16:13.878Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
+        "fileName": "nucleoidai-nucleoid-learnings.md"
+      }
+    },
+    "SRC-F761A99E8057": {
+      "id": "SRC-F761A99E8057",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-7660",
+      "title": "Vulnerability Advisory CVE-2020-7660",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "SECURITY_ADVISORIES",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.96,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T11:16:14.178Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
+        "fileName": "nucleoidai-nucleoid-learnings.md"
       }
     }
   }

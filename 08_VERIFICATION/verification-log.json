@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-SRZC",
-    "timestamp": "2026-12-18T11:04:50.856Z",
-    "repository": "cilium/cilium",
-    "learningId": "learn-github-cilium-cilium",
-    "contentHash": "9ef73e6796d36756a2dfbd20f22b3bdc461a849a03f166d32f1b9a0d4f6ec780",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-STJH",
-    "timestamp": "2026-12-18T11:04:52.877Z",
-    "repository": "crate/crate",
-    "learningId": "learn-github-crate-crate",
-    "contentHash": "2cd52cecad4425ece6f568d952407a281ed82ba74826fcce788f01cb1d74d5cd",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-Y596",
     "timestamp": "2026-12-18T11:09:01.338Z",
     "repository": "sliderforthewin/Looped-Qwen4-35B-A3B",
@@ -7490,6 +7460,36 @@
     "repository": "ntex-rs/ntex",
     "learningId": "learn-github-ntex-rs-ntex",
     "contentHash": "f4ae841617d88ffc2e2a871fd7b2217b3055d7438a8ca27bbad68e0661cf6185",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-11UB",
+    "timestamp": "2026-12-20T11:14:37.331Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "b494a376e2264fd796092b24665b49cfe82c219329b9163c0f437e38865e22b2",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-13ZU",
+    "timestamp": "2026-12-20T11:14:40.122Z",
+    "repository": "meta-models/Muse-Glimmer-1.5-30B-GGUF",
+    "learningId": "learn-huggingface-meta-models-muse-glimmer-1-5-30b-gguf",
+    "contentHash": "571da4b4716c52d719ac1cd5b0d5b5a492a0f896be887befb1bc55184d42396d",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
     "barriers": {

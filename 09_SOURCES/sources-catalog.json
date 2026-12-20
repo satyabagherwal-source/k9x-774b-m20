@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "f40e87d5",
+    "sourceVersion": "e29aad62",
     "license": "Apache-2.0",
-    "contentHash": "7120584d6ad6f454c20afad524c9709d29410cd4c4f02cada81ee23df76691f4",
-    "lastHarvestedAt": "2026-12-20T09:50:14.365Z",
+    "contentHash": "b494a376e2264fd796092b24665b49cfe82c219329b9163c0f437e38865e22b2",
+    "lastHarvestedAt": "2026-12-20T11:14:37.338Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -15188,5 +15188,15 @@
     "contentHash": "5164a2d6e14aa724f70ed1a026923430b46ac90dc7bc35105bf1ee3cb3e24c22",
     "lastHarvestedAt": "2026-12-20T07:18:35.300Z",
     "learningId": "learn-huggingface-atomicchat-muse-glimmer-1-5-30b-uncensored-gguf"
+  },
+  "hf-meta-models-muse-glimmer-1.5-30b-gguf": {
+    "repository": "meta-models/Muse-Glimmer-1.5-30B-GGUF",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF",
+    "sourceVersion": "hf-meta-models-muse-glimmer-1.5-30b-gguf",
+    "license": "Open-Source",
+    "contentHash": "571da4b4716c52d719ac1cd5b0d5b5a492a0f896be887befb1bc55184d42396d",
+    "lastHarvestedAt": "2026-12-20T11:14:40.128Z",
+    "learningId": "learn-huggingface-meta-models-muse-glimmer-1-5-30b-gguf"
   }
 }

@@ -20608,3 +20608,7 @@ Every entry in this ledger must capture:
 | `learn-github-skyhook-io-radar` | `https://github.com/skyhook-io/radar` | `7f505001` | Multi-dimensional audit evidence | 2026-12-20T10:55:14.095Z |
 | `learn-github-ntex-rs-ntex` | `https://github.com/ntex-rs/ntex` | `e43e5766` | Multi-dimensional audit evidence | 2026-12-20T10:56:05.691Z |
 | `learn-dom-h-515ef192` | `project://ntex-rs-ntex` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ntex-rs-ntex-learnings.md` | 2026-12-20T10:56:51.206Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `e29aad62` | Multi-dimensional audit evidence | 2026-12-20T11:14:37.338Z |
+| `learn-huggingface-meta-models-muse-glimmer-1-5-30b-gguf` | `https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF` | `hf-meta-mo` | Multi-dimensional audit evidence | 2026-12-20T11:14:40.128Z |
+| `learn-dom-f-60f32277` | `project://hf-meta-models-muse-glimmer-1.5-30b-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-meta-models-muse-glimmer-1.5-30b-gguf-learnings.md` | 2026-12-20T11:15:23.768Z |
+| `learn-dom-j-8cbf4474` | `project://hf-meta-models-muse-glimmer-1.5-30b-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-meta-models-muse-glimmer-1.5-30b-gguf-learnings.md` | 2026-12-20T11:16:10.460Z |

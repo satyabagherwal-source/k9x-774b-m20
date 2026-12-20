@@ -20575,3 +20575,7 @@
 | `CYCLE-20261220-C4A0` | `2026-12-20T10:55:14.088Z` | `skyhook-io/radar` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15126` | Yes (`5e855bc5...`) |
 | `CYCLE-20261220-D839` | `2026-12-20T10:56:05.685Z` | `ntex-rs/ntex` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15127, Rule 15128, Rule 15129` | Yes (`f4ae8416...`) |
 | `CYCLE-2026-12-20-PROJ-EVOLVE` | `2026-12-20T10:56:51.206Z` | `ntex-rs-ntex` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-515EF192` [Domain H] | Yes (`271bdb5d...`) |
+| `CYCLE-20261220-11UB` | `2026-12-20T11:14:37.331Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15130, Rule 15131, Rule 15132` | Yes (`b494a376...`) |
+| `CYCLE-20261220-13ZU` | `2026-12-20T11:14:40.122Z` | `meta-models/Muse-Glimmer-1.5-30B-GGUF` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15133, Rule 15134, Rule 15135` | Yes (`571da4b4...`) |
+| `CYCLE-2026-12-20-PROJ-EVOLVE` | `2026-12-20T11:15:23.768Z` | `hf-meta-models-muse-glimmer-1.5-30b-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-60F32277` [Domain F] | Yes (`17f00167...`) |
+| `CYCLE-2026-12-20-PROJ-EVOLVE` | `2026-12-20T11:16:10.460Z` | `hf-meta-models-muse-glimmer-1.5-30b-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-J-8CBF4474` [Domain J] | Yes (`62ee262f...`) |

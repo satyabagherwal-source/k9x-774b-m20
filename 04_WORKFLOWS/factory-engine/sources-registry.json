@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-20T10:56:10.832Z",
-    "lastVerified": "2026-12-20T10:56:10.832Z",
+    "lastChecked": "2026-12-20T11:14:45.112Z",
+    "lastVerified": "2026-12-20T11:14:45.112Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -338,12 +338,12 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-20T09:47:12.018Z",
-    "lastVerified": "2026-12-20T09:47:12.018Z",
+    "lastChecked": "2026-12-20T11:12:43.219Z",
+    "lastVerified": "2026-12-20T11:12:43.219Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "7120584d6ad6f454c20afad524c9709d29410cd4c4f02cada81ee23df76691f4",
+    "contentHash": "b494a376e2264fd796092b24665b49cfe82c219329b9163c0f437e38865e22b2",
     "promotedRulesCount": 3,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -792,8 +792,8 @@
     "officialUrl": "https://github.com/DefGuard/defguard",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-20T03:26:53.870Z",
-    "lastVerified": "2026-12-20T03:26:53.870Z",
+    "lastChecked": "2026-12-20T11:12:34.901Z",
+    "lastVerified": "2026-12-20T11:12:34.901Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-defguard-defguard",
@@ -3510,12 +3510,12 @@
     "lastVerified": "2026-12-20T07:33:00.419Z"
   },
   "okteto-okteto": {
-    "name": "okteto/okteto",
+    "name": "okteto",
     "officialUrl": "https://github.com/okteto/okteto",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-19T06:31:27.728Z",
-    "lastVerified": "2026-12-19T06:31:27.728Z",
+    "lastChecked": "2026-12-20T11:12:32.360Z",
+    "lastVerified": "2026-12-20T11:12:32.360Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-okteto-okteto",
@@ -3524,7 +3524,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "e64d1d4b"
   },
   "neuron-core-neuron-ai": {
     "name": "neuron-ai",
@@ -4210,9 +4211,9 @@
   "dylanvann-react-native-fast-image": {
     "name": "react-native-fast-image",
     "officialUrl": "https://github.com/DylanVann/react-native-fast-image",
-    "lastChecked": "2026-12-17T01:08:51.186Z",
+    "lastChecked": "2026-12-20T11:12:29.871Z",
     "revisionIdentifier": "93623d57",
-    "lastVerified": "2026-12-17T01:08:51.186Z"
+    "lastVerified": "2026-12-20T11:12:29.871Z"
   },
   "apptainer-singularity": {
     "name": "singularity",
@@ -6780,12 +6781,12 @@
     "lastVerified": "2026-12-19T21:08:58.544Z"
   },
   "mariadb-server": {
-    "name": "MariaDB/server",
+    "name": "server",
     "officialUrl": "https://github.com/MariaDB/server",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-19T04:02:35.530Z",
-    "lastVerified": "2026-12-19T04:02:35.530Z",
+    "lastChecked": "2026-12-20T11:12:37.386Z",
+    "lastVerified": "2026-12-20T11:12:37.386Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-mariadb-server",
@@ -6794,7 +6795,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "852f8fbf"
   },
   "domcyrus-rustnet": {
     "name": "domcyrus/rustnet",
@@ -9538,9 +9540,9 @@
   "serpapi-google-search-results-python": {
     "name": "google-search-results-python",
     "officialUrl": "https://github.com/serpapi/google-search-results-python",
-    "lastChecked": "2026-12-14T19:26:33.975Z",
+    "lastChecked": "2026-12-20T11:12:27.368Z",
     "revisionIdentifier": "cbd94525",
-    "lastVerified": "2026-12-14T19:26:33.975Z"
+    "lastVerified": "2026-12-20T11:12:27.368Z"
   },
   "lottie-react-native-lottie-react-native": {
     "name": "lottie-react-native",
@@ -17207,6 +17209,23 @@
     "learningId": "learn-huggingface-atomicchat-muse-glimmer-1-5-30b-uncensored-gguf",
     "contentHash": "5164a2d6e14aa724f70ed1a026923430b46ac90dc7bc35105bf1ee3cb3e24c22",
     "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-meta-models-muse-glimmer-1.5-30b-gguf": {
+    "name": "meta-models/Muse-Glimmer-1.5-30B-GGUF",
+    "officialUrl": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-20T11:12:24.905Z",
+    "lastVerified": "2026-12-20T11:12:24.905Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-meta-models-muse-glimmer-1-5-30b-gguf",
+    "contentHash": "571da4b4716c52d719ac1cd5b0d5b5a492a0f896be887befb1bc55184d42396d",
+    "promotedRulesCount": 3,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",

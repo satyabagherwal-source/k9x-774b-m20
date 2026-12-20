@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-20T10:57:01.035Z",
+  "last_updated": "2026-12-20T11:16:22.981Z",
   "total_verified_learnings": 9371,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38748,
+  "total_items": 38761,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "3297f0d093df5c1b87a626b9cfc557cf48e5eef27e4b14868b9e74546d41bd5c",
+      "content_hash": "d4bf1653571003a00222dea3d9e4acb51005676a40d1d89660a3b224d82815f5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T10:57:01.035Z"
+      "persisted_at": "2026-12-20T11:16:22.981Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -238336,8 +238336,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "f40e87d5",
-      "content_hash": "7120584d6ad6f454c20afad524c9709d29410cd4c4f02cada81ee23df76691f4",
+      "source_version": "e29aad62",
+      "content_hash": "b494a376e2264fd796092b24665b49cfe82c219329b9163c0f437e38865e22b2",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -239080,6 +239080,21 @@
           "number": 15122,
           "title": "Static Initialization Prototype Error Naming for V8 Stack Captures",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15130,
+          "title": "Sequential Promise Pipelining for In-Order External Side Effects",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15131,
+          "title": "State-Dependent Agent Refusal Circuit Breaker",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15132,
+          "title": "Argument-Trie WeakMap Isolation for Zero-Leak Method Memoization",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -239087,7 +239102,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T09:50:13.874Z",
+      "verified_at": "2026-12-20T11:14:36.849Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239141,10 +239156,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "f40e87d5",
-      "content_hash": "dad37416c44f2d9f035953173a2e5f81b8e788a29742be66f4079296cc8663ac",
+      "source_version": "e29aad62",
+      "content_hash": "e8ffdba6f6a0fdf2e9a48bc759d6e55ae9d033321ba1d18b804112f8c593b38b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T09:50:17.332Z"
+      "persisted_at": "2026-12-20T11:14:40.034Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -240734,9 +240749,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "738858c77913852c9c215f618ad0c8408f3b8bff70277b15fd2606ac84381506",
+      "content_hash": "d1a0a3f07485c728d5210d4c3ebaed8f158817596635a64fdf7f594feff69503",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T09:51:44.997Z"
+      "persisted_at": "2026-12-20T11:16:17.219Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -241305,10 +241320,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "f40e87d5",
-      "content_hash": "15cad4a8ade1e0f6fd3b4b3b24c86aa7ef6c712cb5b385a3c44d831c41b39606",
+      "source_version": "e29aad62",
+      "content_hash": "b70993525f9c1e69a050e6373580040ca3045a6a17ef0a5e3922a79043ae259e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T09:50:16.210Z"
+      "persisted_at": "2026-12-20T11:14:39.260Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -241330,9 +241345,9 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "4882a29cf3eb8fb4bd46c71e8d692315ac5dd07fe5c98ff909fdc3bb99e8a7b9",
+      "content_hash": "392ba733e85aaec6e76220f9ae2fe079c92d1eecbf508f9d0ce4eaa6dbf69af2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T09:51:43.718Z"
+      "persisted_at": "2026-12-20T11:16:16.380Z"
     },
     "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
@@ -341874,10 +341889,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/nucleoidai-nucleoid-agent-contract-nucleoidai-nucleoid-autonomous-specialist-per.md",
       "title": "Agent Contract: NucleoidAI/Nucleoid Autonomous Specialist Persona",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "f40e87d5",
-      "content_hash": "908f8fab28318ead3178b8e4de237ae565e834e2dbe1271c03f1e30651d49773",
+      "source_version": "e29aad62",
+      "content_hash": "c52bdaae6f726233704405fe9e3adfa033a03a27a85f9edce699e88726855d3b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T09:50:16.954Z"
+      "persisted_at": "2026-12-20T11:14:39.662Z"
     },
     "agent_contract-agent-contract-nucleoidai-nucleoid-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-nucleoidai-nucleoid-learnings-autonomous-specialist-persona",
@@ -341887,9 +341902,9 @@
       "title": "Agent Contract: nucleoidai-nucleoid-learnings Autonomous Specialist Persona",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "0c5af4b3c299e129a0413535eed60d51c5a604761bd3f1673b245a9520d4679d",
+      "content_hash": "f63cc7f81f610f64f6fe03b6537aa7c91191ec8df84072c7c998474b6132ec63",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T09:51:44.599Z"
+      "persisted_at": "2026-12-20T11:16:16.824Z"
     },
     "rule-9878": {
       "learning_id": "rule-9878",
@@ -521522,13 +521537,13 @@
       "item_id": "candidate_directive-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-EE3I-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-3AMR-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
       "title": "variables): keep overflowing variant columns reachable in the variables panel",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "fb22aa0df5fb54991bd488983b29f4bce6aefd3c4a631e309e634d3af124adc5",
+      "content_hash": "2f7cff7bde403bd5b86c0162a1136348b5d5ebd424dea45daccdc9483c106e66",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T10:57:00.127Z"
+      "persisted_at": "2026-12-20T11:16:22.036Z"
     },
     "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants",
@@ -521538,9 +521553,9 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "f99ef5da2338627784221964b25f75c53cbebb6da76acbe06e37e49e716adc70",
+      "content_hash": "4abb4895b3cefb5f9ee19aef4f9741bb0b73fcbe89bbf3b5510ee632854a9920",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T10:57:00.598Z"
+      "persisted_at": "2026-12-20T11:16:22.535Z"
     },
     "rule-14526": {
       "learning_id": "rule-14526",
@@ -544096,6 +544111,168 @@
       "content_hash": "bc8e26e031ade084cf41eb2efd42c7ac479b2630721fb5cb552170b0df3d3b2e",
       "domain_letter": "G",
       "persisted_at": "2026-12-20T10:56:57.351Z"
+    },
+    "rule-15130": {
+      "learning_id": "rule-15130",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15130,
+      "title": "Sequential Promise Pipelining for In-Order External Side Effects",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "e29aad62",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T11:14:36.849Z"
+    },
+    "rule-15131": {
+      "learning_id": "rule-15131",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15131,
+      "title": "State-Dependent Agent Refusal Circuit Breaker",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "e29aad62",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T11:14:36.849Z"
+    },
+    "rule-15132": {
+      "learning_id": "rule-15132",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15132,
+      "title": "Argument-Trie WeakMap Isolation for Zero-Leak Method Memoization",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "e29aad62",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T11:14:36.849Z"
+    },
+    "candidate_directive-sequential-promise-pipelining-for-in-order-external-side-effects": {
+      "item_id": "candidate_directive-sequential-promise-pipelining-for-in-order-external-side-effects",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-354O-sequential-promise-pipelining-for-in-order-external-side-effects.md",
+      "title": "Sequential Promise Pipelining for In-Order External Side Effects",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "55c8f9ba72129f4b61ca42a2556be79dacd598f91565663ffca08c988ee9033b",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T11:16:14.906Z"
+    },
+    "candidate_directive-state-dependent-agent-refusal-circuit-breaker": {
+      "item_id": "candidate_directive-state-dependent-agent-refusal-circuit-breaker",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-354P-state-dependent-agent-refusal-circuit-breaker.md",
+      "title": "State-Dependent Agent Refusal Circuit Breaker",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "79e734ce4b671ad9875ce1495ad2dc6ae9bd4a55ce56c2e7c35ea5c5fb7834fb",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T11:16:15.401Z"
+    },
+    "candidate_directive-argument-trie-weakmap-isolation-for-zero-leak-method-memoization": {
+      "item_id": "candidate_directive-argument-trie-weakmap-isolation-for-zero-leak-method-memoization",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-354Q-argument-trie-weakmap-isolation-for-zero-leak-method-memoization.md",
+      "title": "Argument-Trie WeakMap Isolation for Zero-Leak Method Memoization",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4a6e0ebd7a64430355468ee39734efbe76e87f45033f947331ac955bb0ccfa82",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T11:16:15.892Z"
+    },
+    "domain_intelligence-design-intelligence-meta-models-muse-glimmer-1-5-30b-gguf-core-invariants": {
+      "item_id": "domain_intelligence-design-intelligence-meta-models-muse-glimmer-1-5-30b-gguf-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-hf-meta-models-muse-glimmer-1-5-30b-gguf-design-intelligence-meta-models-muse-gl.md",
+      "title": "Design Intelligence: meta-models/Muse-Glimmer-1.5-30B-GGUF Core Invariants",
+      "repository": "meta-models/Muse-Glimmer-1.5-30B-GGUF",
+      "source_version": "hf-meta-models-muse-glimmer-1.5-30b-gguf",
+      "content_hash": "dfc04f583889d732688232e9510cc687f072977f67ff25e6331148e4b3893735",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-20T11:14:41.201Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-meta-models-muse-glimmer-1-5-3": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-meta-models-muse-glimmer-1-5-3",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-meta-models-muse-glimmer-1-5-30b-gguf-verification-protocol-empirical-defect-.md",
+      "title": "Verification Protocol: Empirical Defect Shield for meta-models/Muse-Glimmer-1.5-30B-GGUF",
+      "repository": "meta-models/Muse-Glimmer-1.5-30B-GGUF",
+      "source_version": "hf-meta-models-muse-glimmer-1.5-30b-gguf",
+      "content_hash": "4315c35f28230aa8b5b033c7d1bcf759df48b10fa7b04dc0418772019bd34362",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-20T11:14:41.654Z"
+    },
+    "candidate_directive-conditional-positional-encoding-dispatch-in-hybrid-attention-transformers": {
+      "item_id": "candidate_directive-conditional-positional-encoding-dispatch-in-hybrid-attention-transformers",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-32DS-conditional-positional-encoding-dispatch-in-hybrid-attention-transformers.md",
+      "title": "Conditional Positional Encoding Dispatch in Hybrid Attention Transformers",
+      "repository": "hf-meta-models-muse-glimmer-1.5-30b-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "102bd5b0db2c779e1d26efdd242dc4239bf5df9149b6015cfb0bab862a04cc5a",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-20T11:16:11.346Z"
+    },
+    "candidate_directive-strict-kv-cache-stride-invariant-for-extreme-grouped-query-attention-gqa": {
+      "item_id": "candidate_directive-strict-kv-cache-stride-invariant-for-extreme-grouped-query-attention-gqa",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-32DT-strict-kv-cache-stride-invariant-for-extreme-grouped-query-attention-gqa.md",
+      "title": "Strict KV-Cache Stride Invariant for Extreme Grouped-Query Attention (GQA)",
+      "repository": "hf-meta-models-muse-glimmer-1.5-30b-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4118a45736ff85384d3c1f626e4d266295bac98bdc6d9e830270ccf215b6a1d1",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-20T11:16:11.838Z"
+    },
+    "candidate_directive-modality-splice-mask-synchronization-for-high-resolution-projectors": {
+      "item_id": "candidate_directive-modality-splice-mask-synchronization-for-high-resolution-projectors",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-32DT-modality-splice-mask-synchronization-for-high-resolution-projectors.md",
+      "title": "Modality Splice Mask Synchronization for High-Resolution Projectors",
+      "repository": "hf-meta-models-muse-glimmer-1.5-30b-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f3223c7dd45cf82aff5b8800f3240482d918b21ddae4b1f618834f32141d7e4a",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-20T11:16:12.327Z"
+    },
+    "domain_intelligence-design-intelligence-hf-meta-models-muse-glimmer-1-5-30b-gguf-learnings-core-inva": {
+      "item_id": "domain_intelligence-design-intelligence-hf-meta-models-muse-glimmer-1-5-30b-gguf-learnings-core-inva",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-hf-meta-models-muse-glimmer-1-5-30b-gguf-learnings-design-intelligence-hf-meta-m.md",
+      "title": "Design Intelligence: hf-meta-models-muse-glimmer-1.5-30b-gguf-learnings Core Invariants",
+      "repository": "hf-meta-models-muse-glimmer-1.5-30b-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "076bbf392c16a587f744a175869a7e20e76eeceec69361b8d74e448fc52de68b",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-20T11:16:12.812Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-meta-models-muse-glimmer-1-": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-meta-models-muse-glimmer-1-",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-meta-models-muse-glimmer-1-5-30b-gguf-learnings-verification-protocol-empiric.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-meta-models-muse-glimmer-1.5-30b-gguf-learnings",
+      "repository": "hf-meta-models-muse-glimmer-1.5-30b-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d97d35531f9d4fddb39050967a5889a2edd6d2729eec93280d8a7401ef68050f",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-20T11:16:13.255Z"
     }
   },
   "ai-builder-brain": {
