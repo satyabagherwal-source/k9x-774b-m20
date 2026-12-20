@@ -1485,8 +1485,8 @@
     "sourceUrl": "https://huggingface.co/vllm-sr/d3",
     "sourceVersion": "hf-vllm-sr-d3",
     "license": "Open-Source",
-    "contentHash": "4e6b24bd1cb896fd5117de3c7245b66a092fa944e98d8a9109f18764ac61cd08",
-    "lastHarvestedAt": "2026-12-14T13:16:49.766Z",
+    "contentHash": "e39d78146c37487f228a9070de7bdbf8768cb9b4ef2105bc2350814de09493a6",
+    "lastHarvestedAt": "2026-12-20T05:10:55.581Z",
     "learningId": "learn-huggingface-vllm-sr-d3"
   },
   "nguyenphutrong-quotio": {
@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "3953b511",
+    "sourceVersion": "40459ab8",
     "license": "NOASSERTION",
-    "contentHash": "d7bb3e000f44931aec1ef61ea9293d291a139fd316dcb30e612df921bb27bdd4",
-    "lastHarvestedAt": "2026-12-19T22:29:23.498Z",
+    "contentHash": "36e9a23abd8183b7ccee58f77499ae7f757506449c9b96dcbdd8e428cfb3ea07",
+    "lastHarvestedAt": "2026-12-20T05:11:08.332Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {

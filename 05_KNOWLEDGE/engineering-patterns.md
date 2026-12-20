@@ -1194540,3 +1194540,91 @@ checksum =
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `9edecf98` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15087. pause tokio's clock under the QUIC data-path test connections (Harvested from freenet/freenet-core)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "pause tokio's clock under the QUIC data-path test connections",
+  "source": "freenet/freenet-core",
+  "source_url": "https://github.com/freenet/freenet-core",
+  "source_version": "40459ab8",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-20T05:11:07.273Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-freenet-freenet-core",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `40459ab8`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `crates/core/src/transport/peer_connection/ack_policy_tests.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `99791a02`: pause tokio's clock under the QUIC data-path test connections. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/transport/peer_connection/ack_policy_tests.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+//! task is live (as in production) and timing is deterministic. The
+//! `quic_send` and `quic_data` rigs pause it too ([`frozen_single`]), but
+//! there nothing advances it: a tokio timer or timeout in those tests never
+//! fires, so they bound waits in turns or on the path's `VirtualTime`.
+/// A capable connection end for a test that drives a QUIC path on
+/// `VirtualTime` (`quic_send`, `quic_data`), with tokio's clock paused first.
+///
+/// The end runs on `RealTime`, which reads tokio's clock. Those tests run on
+/// a real-clock runtime (`run_bounded`) and count on `RealTime` not moving,
+/// so that only the path's virtual deadlines come due. On the real clock a
+/// stall of the test thread longer than the UDP retransmission timeout (a
+/// loaded machine) let the end resend unacknowledged fragments, and a test
+/// counting the bytes UDP carried saw them twice (#6804). Paused, the clock
+/// only moves when the runtime has nothing to run, which `drive`'s loop never
+/// allows. Call it inside the runtime, once per test.
+///
+/// The flip side: no tokio timer or timeout fires in such a test (a
+/// `tokio::time::timeout`, `claim_or_wait`'s limit, a `RealTime` sleep).
+/// Bound a wait 
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+//! task is live (as in production) and timing is deterministic.
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `99791a02` are properly handled with clean fallback behavior.

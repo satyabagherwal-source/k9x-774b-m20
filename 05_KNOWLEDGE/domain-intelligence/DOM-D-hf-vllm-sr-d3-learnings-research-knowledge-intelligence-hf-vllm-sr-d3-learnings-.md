@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-14T13:17:01.678Z",
+  "timestamp": "2026-12-20T05:11:13.271Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hf-vllm-sr-d3-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hf-vllm-sr-d3-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-14T13:17:01.678Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-20T05:11:13.271Z`  
 > **Learning ID**: `LEARN-EVO-hf-vllm-sr-d3-learnings`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Source Version**: `hf-vllm-sr-d`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T13:16:48.866Z  
+> **Timestamp**: 2026-12-20T05:10:54.614Z  
 > **Learning ID**: `learn-huggingface-vllm-sr-d3`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-vllm-sr-d3-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/vllm-sr/d3](https://huggingface.co/vllm-sr/d3))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T13:16:48.711Z  
+> **Harvest Timestamp**: 2026-12-20T05:10:54.467Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: zero-shot-classification
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 3249 downloads | 284 likes
+- **Stars / Engagement**: 2714 downloads | 285 likes
 
 ---
 

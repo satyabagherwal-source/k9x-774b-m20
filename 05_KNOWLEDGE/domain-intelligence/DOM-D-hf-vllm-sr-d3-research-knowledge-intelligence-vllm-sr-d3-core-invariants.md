@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/vllm-sr/d3",
   "source_version": "hf-vllm-sr-d3",
   "license": "Open-Source",
-  "timestamp": "2026-12-14T13:16:50.205Z",
+  "timestamp": "2026-12-20T05:10:56.056Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-vllm-sr-d3",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [vllm-sr/d3](https://huggingface.co/vllm-sr/d3) (Revision: `hf-vllm-sr`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-14T13:16:50.205Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-20T05:10:56.056Z`  
 > **Learning ID**: `learn-huggingface-vllm-sr-d3`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-vllm-sr-d3-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/vllm-sr/d3](https://huggingface.co/vllm-sr/d3))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T13:16:48.711Z  
+> **Harvest Timestamp**: 2026-12-20T05:10:54.467Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: zero-shot-classification
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 3249 downloads | 284 likes
+- **Stars / Engagement**: 2714 downloads | 285 likes
 
 ---
 

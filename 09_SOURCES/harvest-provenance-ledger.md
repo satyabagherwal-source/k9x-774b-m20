@@ -20561,3 +20561,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-dealignai-deepseek-v4-1-flash-uncensored-fp8` | `https://huggingface.co/dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8` | `hf-dealign` | Multi-dimensional audit evidence | 2026-12-20T04:56:54.205Z |
 | `learn-github-moby-buildkit` | `https://github.com/moby/buildkit` | `be335871` | Multi-dimensional audit evidence | 2026-12-20T04:57:04.003Z |
 | `learn-github-sfu-db-connector-x` | `https://github.com/sfu-db/connector-x` | `82c4a4d5` | Multi-dimensional audit evidence | 2026-12-20T04:57:09.129Z |
+| `learn-huggingface-vllm-sr-d3` | `https://huggingface.co/vllm-sr/d3` | `hf-vllm-sr` | Multi-dimensional audit evidence | 2026-12-20T05:10:55.581Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `40459ab8` | Multi-dimensional audit evidence | 2026-12-20T05:11:08.332Z |

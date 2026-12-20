@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-20T04:57:19.716Z",
+  "last_updated": "2026-12-20T05:11:17.531Z",
   "total_records": 4502,
   "domains": {
     "A": {
@@ -11868,8 +11868,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "f126ddee4a3587b441047dcad48b564887292ec6fd81a29efc79176b04cc001a",
-      "created_at": "2026-12-19T22:29:24.437Z"
+      "content_hash": "4617d650b0304b82e5ee4ae3566cbbb7b11f85a1aa961847eb7981d8e2a76550",
+      "created_at": "2026-12-20T05:11:09.241Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -11946,8 +11946,8 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-learnings-technical-construction-intelligence-freenet-freen.md",
       "repository": "freenet-freenet-core-learnings",
-      "content_hash": "073a214d8e8f29377529704db21cd5066a00fbb338bb264d49ca20786aa57388",
-      "created_at": "2026-12-18T02:06:29.213Z"
+      "content_hash": "a237369957bcfb6b89962529dde3689239eec05122ee251efabe55850fcf2f7f",
+      "created_at": "2026-12-20T05:11:15.080Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -21578,8 +21578,8 @@
       "title": "Research & Knowledge Intelligence: vllm-sr/d3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-vllm-sr-d3-research-knowledge-intelligence-vllm-sr-d3-core-invariants.md",
       "repository": "vllm-sr/d3",
-      "content_hash": "01a7728434a39da56d967ffa4a726a2d1aa66b9eeb54dcf3b89f2b53b1ee45b1",
-      "created_at": "2026-12-14T13:16:50.206Z"
+      "content_hash": "139dbca353c08fd2d99f1f27d43cc9f73d15a5e71401a2c4b95176b4f8f0c02a",
+      "created_at": "2026-12-20T05:10:56.056Z"
     },
     "DOM-D-608927A6": {
       "record_id": "DOM-D-608927A6",
@@ -21629,8 +21629,8 @@
       "title": "Research & Knowledge Intelligence: hf-vllm-sr-d3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-vllm-sr-d3-learnings-research-knowledge-intelligence-hf-vllm-sr-d3-learnings-.md",
       "repository": "hf-vllm-sr-d3-learnings",
-      "content_hash": "25e9f4599481a1b7f737e16977d7b1e987fb46a44db538cc443657299d4e7189",
-      "created_at": "2026-12-14T13:17:01.836Z"
+      "content_hash": "91741d82592c74bb57632c4904a681468fc2be06e4bce010c45c0b5bd8bc523b",
+      "created_at": "2026-12-20T05:11:13.450Z"
     },
     "domain_intelligence-technical-construction-intelligence-fallow-rs-fallow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-fallow-rs-fallow-core-invariants",
@@ -76286,8 +76286,8 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zseven-w-openpencil-learnings-architecture-intelligence-zseven-w-openpencil-lear.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "84423931462e14f37a9af96faee1d63b338934820cdb05f7904b19265e281c21",
-      "created_at": "2026-12-20T04:44:01.900Z"
+      "content_hash": "bd6048225221a4aded72ec03de83cb8e6d6e05ddf409946551b4ae5d110aaac7",
+      "created_at": "2026-12-20T05:11:17.531Z"
     },
     "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core": {
       "record_id": "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core",

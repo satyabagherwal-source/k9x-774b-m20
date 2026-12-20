@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-18T02:06:28.574Z",
+  "timestamp": "2026-12-20T05:11:14.424Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-freenet-freenet-core-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [freenet-freenet-core-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-18T02:06:28.574Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-20T05:11:14.424Z`  
 > **Learning ID**: `LEARN-EVO-freenet-freenet-core-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 85%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 75%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from freenet-freenet-core-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source**: github ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
-> **Source Version**: `d7f2a405`  
+> **Source Version**: `40459ab8`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T02:06:20.138Z  
+> **Timestamp**: 2026-12-20T05:11:06.327Z  
 > **Learning ID**: `learn-github-freenet-freenet-core`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T02:06:20.131Z  
+> **Harvest Timestamp**: 2026-12-20T05:11:06.321Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Declare your digital independence
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3144 stars
+- **Stars / Engagement**: 3145 stars
 
 ---
 
@@ -1766,13 +1766,11 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6843** (2026-12-17): **feat: accept base58 gateway public keys alongside hex**
-  *Symptoms*: ## Problem  Gateway and transport X25519 public keys were hex-only at every place the node reads one: the `--gateway` flag, the compiled-in fallback gateway list, the cached index key check, the gateway index key fetch, and `NodeConfig` reading its key files. The node already displays public keys in base58, and base58 is shorter and easier to copy, but a base58 key passed anywhere was refused.  ## Solution  One shared decoder, `TransportPublicKey::from_text` (`transport/crypto.rs`), is now used at all five read sites.  - Text made only of hex digits is always read as hex, so every existing key keeps working with its old errors. This also means a truncated hex key (43 or 44 hex digits, which can happen to be valid base58 of 32 bytes) is refused instead of being silently read as a different key. - Other text is read as base58, but only if it is at most 44 characters (the longest base58 encoding of 32 bytes). Longer text is refused before decoding, because base58 decoding is quadratic in input length and the text can be a key body downloaded from the gateway index.  **Everything the node writes stays hex** (the `--gateway` and fallback key files, and the index key cache, which is now normalized to hex even if the index served base58). Releases before this one read only hex, and crash-loop rollback can reinstall one onto the same data directory, so writing base58 would not be downgrade-safe.  **The published gateway index and key files on freenet.org must stay hex** until no supp
+- **Issue #6871** (2026-12-20): **fix: a dual-stack companion port conflict no longer stops the node (#6842 regression)**
+  *Symptoms*: ## Problem  #6842 made a conflict on the client API's dual-stack companion address fatal. Take the default primary `[::1]:7509`, which is free, with its companion `127.0.0.1:7509` held by something else: an IPv4-only `ssh -L 7509:...`, a docker-proxy, or on Windows an exclusive holder or an excluded port range. A node in that state now exits 47, or 43 if the thing answering looks like Freenet, for example an `ssh -L` forward to a remote node.  Every supervisor treats 0, 43 and 47 as terminal and does not run `freenet update` after them. A node that hits this after updating to a release containing #6842 therefore never checks for updates again, so no later fix can reach it. On v0.2.178 the same node logged a warning and kept serving on the primary.  ## What #6842 made newly fatal (v0.2.178..main)  These are cases where the node could still serve, because the primary is free. All three are fixed here.  1. `serve_dual_stack` returned an error on companion `AddrInUse`, which exited 47, 43 or 1. On v0.2.178 this was a warning and the node kept serving on the primary. 2. The same happened on Windows for companion `PermissionDenied` (`WSAEACCES`). 3. The startup preflight (`check_for_existing_process`, via `ws_api_probe_addrs`) started probing the companion as well as the primary. Anything answering there gave exit 47 or 43. On v0.2.178 only the primary was probed.  Two more cases changed from exit 1 to exit 47, but in both the primary itself cannot be bound, so the node could not s
 
-- **Issue #6839** (2026-12-15): **build: sync main to 0.2.178 after release**
-  *Symptoms*: Syncs main's version files to the published release **v0.2.178** (freenet 0.2.178, fdev 0.3.340).  release.yml ships the soaked commit plus a version bump on `release/v0.2.178`, which never reaches main by itself. This PR is that bump regenerated on main by `.github/workflows/release-sync.yml`. It touches only version files and lockfiles. See docs/RELEASING.md, 'Merge-back'.
-  **Post-Mortem & Fix Analysis**:
-  > <!-- claude-rule-review --> ### Rule Review: No issues found  **Rules checked:** git-workflow.md, testing.md **Files reviewed:** 4  This is a post-release version sync (`build: sync main to 0.2.178 after release`). It bumps `freenet` to 0.2.178 and `fdev` to 0.3.340. It also updates the `fdev` binstall `pkg-url` entries, the `freenet` dependency in `fdev`, and both lockfiles. The `apps/freenet-ping/Cargo.lock` change also moves `freenet-stdlib` to 0.12.4 and `freenet-macros` to 0.3.2, both from crates.io. There are no `[patch.crates-io]` overrides or path dependencies, so the stdlib-first policy isn't violated.  - **Commit and PR title:** The commit subject uses a valid `build:` prefix and is under 72 characters. - **Code and tests:** The diff has no code changes, so the testing rules don't apply. It adds no `#[ignore]` tests. - **Stdlib bump:** The 0.12.1 to 0.12.4 bump appears only in the nested `apps/freenet-ping` lockfile. No match sites in core changed. - **PR description:** I cou
+- **Issue #6867** (2026-12-20): **fix: scrub user names in the report path forms #6781 missed**
+  *Symptoms*: ## Problem  `freenet service report` uploads node logs, the wrapper log, diagnostics and the redacted config. #6781 removed user names after `/home/`, `C:\Users\` and a `/Users/` that starts a path. The follow-up review in #6811 found forms that still carried a user name into an uploaded report:  - `/Users/` behind another root: `file:///Users/bob`, WSL `/mnt/c/Users/bob`, `/System/Volumes/Data/Users/bob` - removable media: `/media/bob`, `/run/media/bob` - pre-Vista `C:\Documents and Settings\bob` and its 8.3 name `C:\DOCUME~1\bob` - JSON with escaped slashes (`\/Users\/bob`) and percent-encoded paths (`%2Fhome%2Fbob`, `C%3A%5CUsers%5Cbob`) - `~bob/` - a real macOS account named Public or Default (exempted as if it were a shared profile) - the user's own name outside any path (`running as bob`)  Many launch-day users will send these reports, so these leaks matter.  ## Approach  Everything is in `crates/core/src/bin/commands/report.rs`, which is report collection only. No updater, rollback or service code is touched.  - **Prefix table.** The user-directory prefixes become a table. Each entry records how the name ends (login name vs profile name with spaces), where the prefix counts (anywhere, or only at a path start or after a known root such as `file://`, `/mnt/<drive>`, `/cygdrive/<drive>`, MSYS `/<drive>`, `/run`, `/System/Volumes/Data` or `/Volumes/<name>`), and which shared profiles the OS owns there.   - Windows owns Public, Default, Default User and All Users. An accoun
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1789,383 +1787,691 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d7f2a405` (2026-12-17)
-**Commit Message**: feat: accept base58 gateway public keys alongside hex (#6843)
+### Incident Patch 1: `99791a02` (2026-12-19)
+**Commit Message**: fix: pause tokio's clock under the QUIC data-path test connections (#6863)
 
-**File**: `crates/core/src/config.rs` (modified, +182/-54)
+**File**: `crates/core/src/transport/peer_connection/ack_policy_tests.rs` (modified, +25/-1)
 ```diff
-@@ -19,7 +19,9 @@ use crate::{
-     dev_tool::PeerId,
-     local_node::OperationMode,
-     tracing::tracer::get_log_dir,
--    transport::{CongestionControlAlgorithm, CongestionControlConfig, TransportKeypair},
-+    transport::{
-+        CongestionControlAlgorithm, CongestionControlConfig, TransportKeypair, TransportPublicKey,
-+    },
- };
+@@ -2,7 +2,10 @@
+ //! cancellation-safe `recv()` timers (#5795).
+ //!
+ //! All tests run on a paused tokio clock with `RealTime`, so the keepalive
+-//! task is live (as in production) and timing is deterministic.
++//! task is live (as in production) and timing is deterministic. The
++//! `quic_send` and `quic_data` rigs pause it too ([`frozen_single`]), but
++//! there nothing advances it: a tokio timer or timeout in those tests never
++//! fires, so they bound waits in turns or on the path's `VirtualTime`.
  
- pub(crate) mod kek;
-@@ -109,8 +111,8 @@ const APPLICATION: &str = "Freenet";
- 
- const FREENET_GATEWAYS_INDEX: &str = "https://freenet.org/keys/gateways.toml";
- 
--/// Official gateways compiled into the binary as `("host:port", hex X25519
--/// public key)`, mirroring [`FREENET_GATEWAYS_INDEX`]. The address is spelled
-+/// Official gateways compiled into the binary as `("host:port", X25519 public
-+/// key)` (hex or base58; the shipped entries are hex), mirroring [`FREENET_GATEWAYS_INDEX`]. The address is spelled
- /// exactly as the index spells it (`hostname = "..."`), because entries are
- /// deduplicated against the cached index by [`Address`] equality and
- /// `Address::Hostname` never equals the same gateway as `Address::Host`.
-@@ -4313,8 +4315,9 @@ pub struct NetworkArgs {
-     #[arg(long, hide = true)]
-     pub gateways: Option<Vec<String>>,
- 
--    /// Gateway peers to connect to, specified as "ip:port,hex-pubkey".
--    /// The hex-pubkey is a 64-character hex-encoded X25519 public key (32 bytes).
-+    /// Gateway peers to connect to, specified as "ip:port,pubkey".
-+    /// The pubkey is the gateway's 32-byte X25519 public key, as 64 hex
-+    /// characters or in base58.
-     /// Can be repeated: --gateway "1.2.3.4:31337,abcd..." --gateway "5.6.7.8:31337,ef01..."
-     #[arg(long)]
-     #[serde(rename = "gateway", skip_serializing_if = "Option::is_none")]
-@@ -4598,7 +4601,8 @@ pub struct InlineGwConfig {
-     /// Address of the gateway.
-     pub address: SocketAddr,
- 
--    /// Path to the public key of the gateway (hex-encoded X25519 key).
-+    /// Path to the public key of the gateway (an X25519 key as 64 hex
-+    /// characters or base58, see [`TransportPublicKey::from_text`]).
-     ///
-     /// Deliberately NO `public-key` alias, unlike [`GatewayConfig`]: this is
-     /// the hidden `--gateways` JSON flag, emitted only by test harnesses, so a
-@@ -4612,9 +4616,10 @@ pub struct InlineGwConfig {
-     pub location: Option<f64>,
+ use aes_gcm::KeyInit;
+ use bytes::Bytes;
+@@ -191,6 +194,27 @@ fn single(remote_version: Option<(u8, u8, u16)>) -> End {
+     end(addr(1), addr(2), random_key(), random_key(), remote_version)
  }
  
--/// Turn `("host:port", hex key)` entries (see [`FALLBACK_GATEWAYS`]) into
--/// gateway configs, writing each key to `secrets_dir` where `NodeConfig` reads
--/// gateway keys from.
-+/// Turn `("host:port", key)` entries (see [`FALLBACK_GATEWAYS`]; the key is hex
-+/// or base58, see [`TransportPublicKey::from_text`]) into gateway configs,
-+/// writing each key, as hex, to `secrets_dir` where `NodeConfig` reads gateway
-+/// keys from.
- ///
- /// Never fails: this is a last resort, so it must not turn a startup that
- /// worked without it into one that does not. An entry with a malformed key (a
-@@ -4624,18 +4629,22 @@ pub struct InlineGwConfig {
- /// bootstrap the node.
- fn compiled_fallback_gateways(entries: &[(&str, &str)], secrets_dir: &Path) -> Gateways {
-     let mut gateways = Vec::with_capacity(entries.len());
--    for &(hostname, key_hex) in entries {
--        if !matches!(hex::decode(key_hex), Ok(bytes) if bytes.len() == 32) {
--            tracing::error!(
--                hostname,
--                "Compiled-in fallback gateway has an invalid public key; skipping it"
--            );
--            continue;
--        }
-+    for &(hostname, key_text) in entries {
-+        let key = match TransportPublicKey::from_text(key_text) {
-+            Ok(key) => key,
-+            Err(error) => {
-+                tracing::error!(
-+                    hostname,
-+                    error = %error,
-+                    "Compiled-in fallback gateway has an invalid public key; skipping it"
-+                );
-+                continue;
-+            }
-+        };
-         // Hex-encode the address so the filename is safe on every platform.
-         let key_path = secrets_dir.join(format!("fallback_gw_{}.pub", hex::encode(hostname)));
--        if let Err(error) =
--            fs::create_dir_all(secrets_dir).and_then(|()| fs::write(&key_path, key_hex))
-+        if let Err(error) = fs::create_dir_all(secrets_dir)
-+            .and_then(|()| fs::write(&key_path, hex::encode(key.as_bytes())))
-         {
-             tracing::warn!(
-                 hostname,
-@@ -4655,34 +4664,29 @@ fn compiled_fallback_gateways(entries: &[(&str, &str)], secrets_dir: &Path) -> G
-     Gateways { gateways }
- }
- 
--/// Parse a `--gateway` value in the format "ip:port,hex-pubkey".
-+/// Parse a `--gateway` value in the format "ip:port,pubkey".
- ///
--/// Validates the socket address and the 32-byte X25519 public key (64 hex chars),
--/// writes the key to a file in `secrets_dir`, and returns a `GatewayConfig`.
-+/// Validates the socket address and the 32-byte X25519 public key (64 hex
-+/// characters or base58, see [`TransportPublicKey::from_text`]), writes the key
-+/// as hex to a fi
-```
-
-**File**: `crates/core/src/node.rs` (modified, +74/-18)
-```diff
-@@ -109,7 +109,7 @@ pub(crate) use network_bridge::p2p_protoc::tests::{collect_rs_files, strip_cfg_t
- pub use network_bridge::{EventLoopExitReason, NetworkStats, reset_channel_id_counter};
- 
- use crate::topology::rate::Rate;
--use crate::transport::{TransportKeypair, TransportPublicKey};
-+use crate::transport::{PublicKeyTextError, TransportKeypair, TransportPublicKey};
- pub(crate) use op_state_manager::OpManager;
- #[cfg(test)]
- pub(crate) use op_state_manager::test_support as op_state_manager_test_support;
-@@ -798,15 +798,15 @@ impl NodeConfig {
-                 native,
-             } = gw;
- 
--            // Wait for the public key file to be in X25519 hex format.
-+            // Wait for the public key file to hold an X25519 key (hex or base58).
-             // The gateway may still be initializing and converting from RSA PEM.
-             //
-             // A key that is missing, unreadable, or malformed skips THIS
-             // gateway with a warning rather than failing startup: the key files
-             // come from a remote index and a cache, so one bad entry (a key the
-             // index lists before it serves it, a truncated download) must not
-             // stop the node bootstrapping through the other gateways.
--            let mut key_bytes = None;
-+            let mut parsed_key = None;
-             for attempt in 0..10 {
-                 let buf = match std::fs::read_to_string(public_key_path) {
-                     Ok(buf) => buf,
-@@ -847,44 +847,41 @@ impl NodeConfig {
-                     }
-                 }
- 
--                match hex::decode(buf) {
--                    Ok(bytes) if bytes.len() == 32 => {
--                        key_bytes = Some(bytes);
-+                // Hex (what every release writes) or base58.
-+                match TransportPublicKey::from_text(buf) {
-+                    Ok(key) => {
-+                        parsed_key = Some(key);
-                     }
--                    Ok(bytes) => {
-+                    Err(PublicKeyTextError::Length(len)) => {
-                         tracing::warn!(
-                             public_key_path = ?public_key_path,
-                             address = ?address,
-                             "Skipping gateway with invalid public key length {} (expected 32)",
--                            bytes.len()
-+                            len
-                         );
-                         skipped_reasons.push(format!(
--                            "{address:?}: invalid gateway pubkey length {} (expected 32) from {public_key_path:?}",
--                            bytes.len()
-+                            "{address:?}: invalid gateway pubkey length {len} (expected 32) from {public_key_path:?}"
-                         ));
-                     }
-                     Err(e) => {
-                         tracing::warn!(
-                             public_key_path = ?public_key_path,
-                             address = ?address,
-                             error = %e,
--                            "Skipping gateway whose public key is not valid hex"
-+                            "Skipping gateway whose public key cannot be decoded"
-                         );
-                         skipped_reasons.push(format!(
--                            "{address:?}: failed to decode gateway pubkey hex from {public_key_path:?}: {e}"
-+                            "{address:?}: failed to decode gateway pubkey from {public_key_path:?}: {e}"
-                         ));
-                     }
-                 }
-                 break;
-             }
- 
--            let key_bytes = match key_bytes {
--                Some(bytes) => bytes,
-+            let transport_pub_key = match parsed_key {
-+                Some(key) => key,
-                 None => continue, // Skip this gateway
-             };
--            let mut key_arr = [0u8; 32];
--            key_arr.copy_from_slice(&key_bytes);
--            let transport_pub_key = TransportPublicKey::from_bytes(key_arr);
- 
-             // Skip if this gateway's public key matches our own
-             if &transport_pub_key == own_pub_key {
-@@ -8282,7 +8279,7 @@ mod tests {
-         for reason in [
-             "invalid gateway pubkey length 31",
-             "invalid gateway pubkey length 33",
--            "failed to decode gateway pubkey hex",
-+            "failed to decode gateway pubkey from",
-             "failed loading gateway pubkey",
-         ] {
-             assert!(msg.contains(reason), "missing {reason:?} in: {msg}");
-@@ -8294,6 +8291,65 @@ mod tests {
-         assert!(gateway.gateways.is_empty());
-     }
- 
-+    /// A gateway key file in base58 is used just like a hex one, and a hex
-+    /// file as older releases wrote it (here uppercase with a trailing
-+    /// newline) still loads, so a new node reads every existing key file.
-+    #[tokio::test]
-+    async fn gateway_key_file_in_base58_or_legacy_hex_is_used() {
-+        let dir = tempfile::tempdir().unwrap();
-+        let b58_key = TransportK
-```
-
-**File**: `crates/core/src/transport.rs` (modified, +1/-0)
-```diff
-@@ -408,6 +408,7 @@ pub(crate) use self::boundary::{
- pub use self::boundary::{IncomingChunks, IncomingStream, StreamIdentity};
- pub use self::connection_handler::create_connection_handler;
- pub(crate) use self::connection_handler::{UdpTransportConfig, open_udp_transport};
-+pub(crate) use self::crypto::PublicKeyTextError;
- pub use self::crypto::{TransportKeypair, TransportPublicKey};
- /// Returned (wrapped around the socket type) by [`create_connection_handler`].
- pub use self::demux::DemuxSocket;
-```
-
-**File**: `crates/core/src/transport/crypto.rs` (modified, +152/-0)
-```diff
-@@ -243,6 +243,67 @@ impl TransportPublicKey {
-     pub fn from_bytes(bytes: [u8; 32]) -> Self {
-         TransportPublicKey(PublicKey::from(bytes))
-     }
-+
-+    /// Decode a public key written as text, such as a gateway key file or a
-+    /// `--gateway` value: 64 hex characters, or the base58 (Bitcoin alphabet)
-+    /// encoding of the 32 bytes. Surrounding whitespace is ignored.
-+    ///
-+    /// Text made only of hex digits is always read as hex. A base58 key almost
-+    /// never is (about 1 in 10^19 for a random key, since base58 has 21 of
-+    /// hex's characters and a key is 43 or 44 of them), and reading it as hex
-+    /// means a truncated hex key is refused rather than misread as some other,
-+    /// valid base58 key.
-+    ///
-+    /// Releases before base58 support read ONLY hex. Anything the node writes
-+    /// for a key (key files, the index key cache) therefore stays hex, since
-+    /// crash-loop rollback can put such a release back on the same data, and
-+    /// the published gateway index and key files must stay hex until no
-+    /// supported release predates base58 support.
-+    ///
-+    /// # Errors
-+    ///
-+    /// [`PublicKeyTextError::Length`] when the text decodes to anything but 32
-+    /// bytes, [`PublicKeyTextError::TextLength`] for non-hex text too long to
-+    /// be base58 of 32 bytes, otherwise the hex or base58 decoding error.
-+    pub(crate) fn from_text(text: &str) -> Result<Self, PublicKeyTextError> {
-+        let text = text.trim();
-+        let bytes = if !text.is_empty() && text.bytes().all(|b| b.is_ascii_hexdigit()) {
-+            hex::decode(text)?
-+        } else if text.len() > MAX_BASE58_KEY_CHARS {
-+            // Base58 decoding is quadratic in the input length and the text
-+            // can be a downloaded index key, so text too long to be a key is
-+            // refused without decoding it.
-+            return Err(PublicKeyTextError::TextLength(text.len()));
-+        } else {
-+            bs58::decode(text)
-+                .into_vec()
-+                .map_err(PublicKeyTextError::Base58)?
-+        };
-+        let key: [u8; 32] = bytes
-+            .as_slice()
-+            .try_into()
-+            .map_err(|_| PublicKeyTextError::Length(bytes.len()))?;
-+        Ok(Self::from_bytes(key))
-+    }
++/// A capable connection end for a test that drives a QUIC path on
++/// `VirtualTime` (`quic_send`, `quic_data`), with tokio's clock paused first.
++///
++/// The end runs on `RealTime`, which reads tokio's clock. Those tests run on
++/// a real-clock runtime (`run_bounded`) and count on `RealTime` not moving,
++/// so that only the path's virtual deadlines come due. On the real clock a
++/// stall of the test thread longer than the UDP retransmission timeout (a
++/// loaded machine) let the end resend unacknowledged fragments, and a test
++/// counting the bytes UDP carried saw them twice (#6804). Paused, the clock
++/// only moves when the runtime has nothing to run, which `drive`'s loop never
++/// allows. Call it inside the runtime, once per test.
++///
++/// The flip side: no tokio timer or timeout fires in such a test (a
++/// `tokio::time::timeout`, `claim_or_wait`'s limit, a `RealTime` sleep).
++/// Bound a wait in turns or on the path's `VirtualTime` instead, or a
++/// regression hangs until `bounded`'s real-time watchdog.
++fn frozen_single() -> End {
++    tokio::time::pause();
++    single(CAPABLE)
 +}
 +
-+/// The longest base58 encoding of 32 bytes (`[0xff; 32]`); a key in base58 is
-+/// never longer.
-+const MAX_BASE58_KEY_CHARS: usize = 44;
-+
-+/// Why [`TransportPublicKey::from_text`] refused a key.
-+#[derive(Debug, thiserror::Error)]
-+pub(crate) enum PublicKeyTextError {
-+    #[error("invalid public key length {0} (expected 32 bytes)")]
-+    Length(usize),
-+    #[error(
-+        "public key text is {0} characters (expected 64 hex characters or at most 44 base58 characters)"
-+    )]
-+    TextLength(usize),
-+    #[error("public key is not valid hex: {0}")]
-+    Hex(#[from] hex::FromHexError),
-+    #[error("public key is neither 64 hex characters nor base58: {0}")]
-+    Base58(bs58::decode::Error),
- }
+ const CAPABLE: Option<(u8, u8, u16)> = Some(UNTRACKED_ACK_NOOP_MIN_VERSION);
+ const OLD: Option<(u8, u8, u16)> = Some((0, 2, 141));
  
- // Custom Serialize/Deserialize for TransportPublicKey
-@@ -679,6 +740,97 @@ mod crypto_tests {
-         let result = keypair.secret.decrypt(&encrypted);
-         assert_eq!(result.unwrap_err(), DecryptionError::DecryptionFailed);
-     }
-+
-+    /// Hex (what every release has written) and base58 decode to the same
-+    /// key, in either hex case and with surrounding whitespace, including a
-+    /// key whose base58 starts with `1` (a leading zero byte) and one whose
-+    /// hex is all letters.
-+    #[test]
-+    fn public_key_from_text_accepts_hex_and_base58() {
-+        for bytes in [
-+            {
-+                let mut leading_zero = [0xabu8; 32];
-+                leading_zero[0] = 0;
-+                leading_zero
-+            },
-+            [0xffu8; 32],
-+            *TransportKeypair::new().public().as_bytes(),
-+        ] {
-+            let key = TransportPublicKey::from_bytes(bytes);
-+            let b58 = bs58::encode(bytes).into_string();
-+            for text in [
-+                hex::encode(bytes),
-+                hex::encode_upper(bytes),
-+                format!("{}\n", hex::encode(bytes)),
-+                b58.clone(),
-+                format!("  {b58}\n"),
-+            ] {
-+                assert_eq!(TransportPublicKey::from_text(&text).unwrap(), key, "{text}");
-+            }
-+        }
-+    }
-+
-+    /// Every malformed key is refused, a wrong length with the decoded length
-+    /// whichever encoding it is in, and 64 characters is never read as base58.
-+    #[test]
-+    fn public_key_from_text_rejects_malformed_keys() {
-+        use PublicKeyTextError::{Base58, Hex, Length, TextLength};
-+        let decode = |text: &str| TransportPublicKey::from_text(text).unwrap_err();
-+        assert!(matches!(decode(""), Length(0)));
-+        assert!(matches!(decode("   \n"), Length(0)));
-+        assert!(matches!(decode(&hex::encode([7u8; 31])), Length(31)));
-+        assert!(matches!(decode(&hex::encode([7u8; 33])), Length(33)));
-+        assert!(ma
 ```
 
-**File**: `crates/netcheck/src/main.rs` (modified, +4/-2)
+**File**: `crates/core/src/transport/peer_connection/ack_policy_tests/quic_data.rs` (modified, +55/-11)
 ```diff
-@@ -108,7 +108,8 @@ pub struct GetArgs {
-     #[arg(long)]
-     pub ephemeral_dir: Option<PathBuf>,
+@@ -1,8 +1,9 @@
+ //! What a QUIC path delivers reaches the connection's `recv` as UDP's messages
+ //! do (#5940 e5b-4). A real path on `VirtualTime`, built on the connection's
+ //! budget and channels, with a raw test peer on the other end, so a test can send
+-//! what a node would not. The connection itself runs on `RealTime`, which barely moves
+-//! here, so its idle timers do not fire and an age limit is not reached.
++//! what a node would not. The connection itself runs on `RealTime` with tokio's clock
++//! paused ([`frozen_single`]), so it does not move: its idle timers do not fire and
++//! an age limit is not reached.
  
--    /// Gateway(s) the ephemeral node joins through, as "ip:port,hex-pubkey".
-+    /// Gateway(s) the ephemeral node joins through, as "ip:port,pubkey" (the
-+    /// key in hex, or base58 for a freenet release that accepts it).
-     /// May be repeated. When set, the node skips the remote gateway index and
-     /// uses only these.
-     ///
-@@ -210,7 +211,8 @@ pub struct LocalGatewayArgs {
-     #[arg(long)]
-     pub dir: Option<PathBuf>,
+ use std::time::Duration;
  
--    /// Other gateway(s) this one connects to, as "ip:port,hex-pubkey".
-+    /// Other gateway(s) this one connects to, as "ip:port,pubkey" (the key in
-+    /// hex, or base58 for a freenet release that accepts it).
-     /// Two linked local gateways reproduce the production topology on one
-     /// machine: PUT through the first, join the ephemeral peer through the
-     /// second, so the GETs are actually routed instead of being answered by
+@@ -92,14 +93,25 @@ impl DataPath {
+     }
+ }
+ 
++/// Claim a stream that is already registered. `claim_or_wait`'s own limit
++/// runs on tokio's clock, which is frozen under this rig ([`frozen_single`]),
++/// so the wait is bounded in turns instead, as [`Rig::recv_soon`] does.
+ async fn claim(
+     rig: (&Arc<OrphanStreamRegistry>, SocketAddr),
+     id: StreamId,
+ ) -> crate::transport::IncomingStream {
+-    rig.0
+-        .claim_or_wait(rig.1, id, Duration::from_secs(1))
+-        .await
+-        .expect("the stream was registered")
++    let turns = async {
++        for _ in 0..64 {
++            tokio::task::yield_now().await;
++        }
++    };
++    tokio::select! {
++        biased;
++        claimed = rig.0.claim_or_wait(rig.1, id, Duration::from_secs(1)) => {
++            claimed.expect("the stream was registered")
++        }
++        () = turns => panic!("the stream was not registered"),
++    }
+ }
+ 
+ fn run<F, Fut>(network: &'static str, limits: QuicPathLimits, test: F)
+@@ -108,7 +120,7 @@ where
+     Fut: Future<Output = ()> + Send + 'static,
+ {
+     run_bounded(move || async move {
+-        let mut e = single(CAPABLE);
++        let mut e = frozen_single();
+         let (data, inbox) = data_channels();
+         e.conn.attach_quic_inbox(inbox);
+         let registry = Arc::new(OrphanStreamRegistry::new());
+@@ -141,6 +153,10 @@ fn a_short_and_a_stream_on_a_path_arrive_as_the_udp_ones_do() {
+                 )
+             };
+             let before = clocks(&rig.e);
++            // Tokio's clock is paused under this rig, so move it: a delivery
++            // that stamped a UDP clock now would then change it.
++            tokio::time::advance(Duration::from_millis(1)).await;
++            assert!(rig.e.clock.now_nanos() > before.0.max(before.1));
+             rig.path.send_short(b"hello").await;
+             assert_eq!(rig.e.conn.recv().await.unwrap(), b"hello");
+             assert_eq!(rig.budget(), (0, 0), "released at once");
+@@ -692,14 +708,42 @@ fn quic_pre_announcement_budget_refusal_wakes_claim_waiter_with_refused() {
+                 1,
+                 "premise: QUIC path refused the stream on budget"
+             );
+-            let res = tokio::time::timeout(Duration::from_secs(1), waiter)
+-                .await
+-                .expect("waiter must wake immediately on QUIC budget refusal, not stall 60s")
+-                .expect("waiter task join");
++            // Bounded in turns: tokio's clock is frozen under this rig, so a
++            // tokio timeout here could never fire.
++            let turns = async {
++                for _ in 0..64 {
++                    tokio::task::yield_now().await;
++                }
++            };
++            let mut waiter = waiter;
++            let res = tokio::select! {
++                biased;
++                joined = &mut waiter => joined.expect("waiter task join"),
++                () = turns => {
++                    panic!("waiter must wake immediately on QUIC budget refusal, not stall 60s")
++                }
++            };
+             assert!(
+                 matches!(res, Err(OrphanStreamError::Refused)),
+                 "QUIC pre-announcement budget refusal must wake waiter with Refused, got {res:?}"
+             );
+         },
+     );
+ }
++
++/// The connection's `RealTime` does not move under this rig (#6804): a stall
++/// of the test thread, here a blocking sleep, passes no time on it, so none of
++/// its timers (retransmission, acks, idle) can come due because the machine
++/// is loaded.
++#[test]
++fn the_connections_clock_does_not_move_when_the_test_thread_stalls() {
++    run(
++        "quic-data-frozen-clock",
++        QuicPathLimits::DEFAULT,
++        |rig| async move {
++            let before = rig.e.clock.now_nanos();
++            std::thread::sleep(Duration::from_millis(20));
++            assert_eq!(rig.e.clock.now_nanos(), before);
++        },
++    );
++}
+```
+
+**File**: `crates/core/src/transport/peer_connection/ack_policy_tests/quic_send.rs` (modified, +24/-5)
+```diff
+@@ -1,8 +1,9 @@
+ //! A connection's data on a QUIC path, and what goes on UDP when the path cannot
+ //! take it (#5940 e5b-6). A real path on `VirtualTime` and a real connection, with
+ //! the route the session would hand it. The peer is a path of its own, read
+-//! directly, and UDP is the connection's wire. The connection runs on `RealTime`,
+-//! which barely moves here, so only the path's deadlines come due.
++//! directly, and UDP is the connection's wire. The connection runs on `RealTime`
++//! with tokio's clock paused ([`frozen_single`]), so it does not move and only the
++//! path's deadlines come due.
+ 
+ use std::sync::atomic::{AtomicUsize, Ordering};
+ use std::time::Duration;
+@@ -176,7 +177,7 @@ fn run_with<F, Fut>(
+     Fut: Future<Output = ()> + Send + 'static,
+ {
+     run_bounded(move || async move {
+-        let mut e = single(CAPABLE);
++        let mut e = frozen_single();
+         let (data, inbox) = data_channels();
+         e.conn.attach_quic_inbox(inbox);
+         let path = data_path_to(
+@@ -1512,7 +1513,7 @@ fn a_session_in_shadow_sends_everything_on_udp() {
+     use crate::transport::quic::upgrade::driver::tests::shadow_path;
+     crate::transport::quic::upgrade::driver::tests::run_bounded(|| async move {
+         let shadow = shadow_path("quic-send-inert").await;
+-        let mut e = single(CAPABLE);
++        let mut e = frozen_single();
+         let path = Arc::clone(&shadow.path);
+         let time = shadow.time.clone();
+         let test = async move {
+@@ -1537,7 +1538,8 @@ fn a_session_in_shadow_sends_everything_on_udp() {
+                     None,
+                 )
+                 .await;
+-            // The UDP stream tasks run on the connection's clock, which is real.
++            // The UDP stream tasks run on the connection's clock, which is
++            // paused here: they need turns, not time.
+             for _ in 0..200 {
+                 tokio::task::yield_now().await;
+             }
+@@ -2850,3 +2852,20 @@ fn stream_zstd_delivers_on_quic_and_falls_back_uncompressed_to_udp() {
+         },
+     );
+ }
++
++/// The connection's `RealTime` does not move under this rig (#6804): a stall
++/// of the test thread, here a blocking sleep, passes no time on it, so none of
++/// its timers (retransmission, acks, idle) can come due because the machine
++/// is loaded.
++#[test]
++fn the_connections_clock_does_not_move_when_the_test_thread_stalls() {
++    run(
++        "quic-send-frozen-clock",
++        QuicPathLimits::DEFAULT,
++        |rig| async move {
++            let before = rig.e.clock.now_nanos();
++            std::thread::sleep(Duration::from_millis(20));
++            assert_eq!(rig.e.clock.now_nanos(), before);
++        },
++    );
++}
+```
+
+---
+
+### Incident Patch 2: `5f4e1dc3` (2026-12-19)
+**Commit Message**: fix: run the priority_select timer-sender tests on a paused clock (#6858)
+
+**File**: `crates/core/src/node/network_bridge/priority_select/tests.rs` (modified, +120/-28)
+```diff
+@@ -1,10 +1,100 @@
++//! Nine tests here (those whose spawned task sends on a timer) run on a paused
++//! tokio clock (`start_paused = true`) and wait with [`woken_before`] rather
++//! than `timeout`.
++//!
++//! On the real clock, a stall of the test thread longer than the receive
++//! timeout (a loaded machine) let the timeout fire before the sender's next
++//! send and end the receive loop early (#6803). On the paused clock time only
++//! moves when every task is waiting, so load cannot fire a timeout.
++//!
++//! `woken_before` is what keeps the lost-wakeup check: see its doc.
++
+ use super::*;
+ use crate::config::GlobalExecutor;
+ use futures::stream::StreamExt;
+ use std::future::Future;
+ use tokio::sync::mpsc;
+ use tokio::time::{Duration, sleep, timeout};
+ 
++/// Raised by [`woken_before`] when the wait was not woken before its limit.
++#[derive(Debug)]
++struct NotWoken;
++
++/// `timeout`, except that a result found only when the limit fires counts as
++/// not woken. Use it on a paused clock.
++///
++/// `timeout` polls the inner future again when its deadline fires, before
++/// checking the deadline. A stream that lost its waker is therefore still
++/// polled once the deadline passes, finds the message the sender has queued
++/// by then, and `timeout` returns it as `Ok`: the lost wakeup goes unseen.
++/// On a paused clock a stream that keeps its waker returns at the virtual
++/// instant the message is sent, and one that lost it only at the limit, so
++/// comparing the virtual time elapsed against the limit tells them apart
++/// exactly.
++///
++/// A result found only at the limit is dropped, not returned: tests that
++/// tolerate a `NotWoken` and count what they received rely on that, since
++/// the dropped message is what makes their count fall short.
++async fn woken_before<F: Future>(limit: Duration, fut: F) -> Result<F::Output, NotWoken> {
++    let start = tokio::time::Instant::now();
++    let out = timeout(limit, fut).await.map_err(|_| NotWoken)?;
++    if start.elapsed() >= limit {
++        return Err(NotWoken);
++    }
++    Ok(out)
++}
++
++/// `woken_before` returns what a woken wait yields, and counts a result found
++/// only when the limit fires as not woken: the lost wakeup that plain
++/// `timeout` hands back as `Ok`.
++#[tokio::test(start_paused = true)]
++async fn woken_before_tells_a_wakeup_from_a_rescue_at_the_limit() {
++    use std::sync::Arc;
++    use std::sync::atomic::{AtomicBool, Ordering};
++    const LIMIT: Duration = Duration::from_millis(100);
++
++    // Woken: the send wakes the receiver at 50 ms.
++    let (tx, mut rx) = mpsc::channel::<u8>(1);
++    GlobalExecutor::spawn(async move {
++        sleep(Duration::from_millis(50)).await;
++        tx.send(1).await.unwrap();
++    });
++    assert_eq!(woken_before(LIMIT, rx.recv()).await.unwrap(), Some(1));
++
++    // Rescued: a value ready at 50 ms behind a future that never registers its
++    // waker, so only the limit's own timer polls it again.
++    let lost_waker = || {
++        let ready = Arc::new(AtomicBool::new(false));
++        GlobalExecutor::spawn({
++            let ready = ready.clone();
++            async move {
++                sleep(Duration::from_millis(50)).await;
++                ready.store(true, Ordering::SeqCst);
++            }
++        });
++        std::future::poll_fn(move |_cx| {
++            if ready.load(Ordering::SeqCst) {
++                Poll::Ready(7)
++            } else {
++                Poll::Pending
++            }
++        })
++    };
++    assert_eq!(
++        timeout(LIMIT, lost_waker()).await.ok(),
++        Some(7),
++        "premise: plain timeout returns the rescued value"
++    );
++    assert!(woken_before(LIMIT, lost_waker()).await.is_err());
++
++    // Nothing ever arrives.
++    assert!(
++        woken_before(LIMIT, std::future::pending::<()>())
++            .await
++            .is_err()
++    );
++}
++
+ /// Mock HandshakeStream for testing that pends forever
+ struct MockHandshakeStream;
+ 
+@@ -82,7 +172,7 @@ impl Stream for MockExecutorReceiverStream {
+ }
+ 
+ /// Test PrioritySelectStream with notification arriving after initial poll
+-#[tokio::test]
++#[tokio::test(start_paused = true)]
+ #[test_log::test]
+ async fn test_priority_select_future_wakeup() {
+     let (notif_tx, notif_rx) = mpsc::channel(10);
+@@ -115,7 +205,7 @@ async fn test_priority_select_future_wakeup() {
+     tokio::pin!(stream);
+ 
+     // Should complete when message arrives (notification has priority over handshake)
+-    let result = timeout(Duration::from_millis(200), stream.next()).await;
++    let result = woken_before(Duration::from_millis(200), stream.next()).await;
+ 
+     assert!(
+         result.is_ok(),
+@@ -352,7 +442,7 @@ async fn test_priority_select_future_rapid_cancellations() {
+ /// multiple .next().await calls, unlike the old approach that recreated futures each iteration.
+ ///
+ /// Enhanced version: sends MULTIPLE messages per channel to verify interleaving and priority.
+-#[tokio::test]
++#[tokio::test(start_paused = true)]
+ #[test_log::test]
+
+```
+
+---
+
+### Incident Patch 3: `40459ab8` (2026-12-20)
+**Commit Message**: fix: a dual-stack companion port conflict no longer stops the node (#6842 regression) (#6871)
+
+**File**: `crates/core/src/bin/freenet.rs` (modified, +89/-43)
+```diff
+@@ -45,7 +45,7 @@ use freenet::{
+     config::{Config, ConfigArgs, GlobalExecutor},
+     local_node::{Executor, NodeConfig, OperationMode},
+     run_local_node, run_network_node,
+-    server::{ClientApiPortInUse, companion_bind_addr, serve_client_api},
++    server::{ClientApiPortInUse, serve_client_api},
+ };
+ use std::sync::Arc;
+ 
+@@ -1787,8 +1787,9 @@ const EXIT_CODE_ALREADY_RUNNING: i32 = 43;
+ #[error("another freenet instance is already running")]
+ struct AlreadyRunningError;
+ 
+-/// Error returned when a non-Freenet process already occupies the WS API port
+-/// (on either the primary or dual-stack companion address).
++/// Error returned when a non-Freenet process already occupies the WS API
++/// port on the primary address. (A conflict on the dual-stack companion is
++/// never fatal; see `server::serve_dual_stack`.)
+ ///
+ /// Exits with [`commands::auto_update::EXIT_CODE_PORT_IN_USE`] (47) rather than
+ /// `EXIT_CODE_ALREADY_RUNNING` (43) or generic crash (1): interactive users get
+@@ -2014,12 +2015,16 @@ const EXISTING_PROCESS_PROBE_ATTEMPTS: u32 = 6;
+ ///   queue for them to synchronise on even in the multi-instance case.
+ const EXISTING_PROCESS_PROBE_INTERVAL: std::time::Duration = std::time::Duration::from_secs(1);
+ 
+-/// Build the loopback/interface socket addresses to probe before binding the
+-/// WS API. Mirrors `server::serve_dual_stack` via [`companion_bind_addr`] so a
+-/// process holding only the companion IP family (e.g. `127.0.0.1:7509` when
+-/// the primary default is `[::1]:7509`) is detected before startup. Wildcard
+-/// bind addresses (`0.0.0.0`, `::`) are mapped to their family's loopback so
+-/// `connect_timeout` works on Windows as well as Unix.
++/// Build the socket address to probe before binding the WS API: the PRIMARY
++/// address only. Wildcard bind addresses (`0.0.0.0`, `::`) are mapped to their
++/// family's loopback so `connect_timeout` works on Windows as well as Unix.
++///
++/// Deliberately not the dual-stack companion (`127.0.0.1:7509` when the
++/// primary default is `[::1]:7509`): `server::serve_dual_stack` treats the
++/// companion as best-effort, so anything answering there (an IPv4-only
++/// `ssh -L`, docker-proxy) must not stop startup. Probing it made such a node
++/// exit 43/47, which no supervisor follows with `freenet update`, so it could
++/// never be reached by a later fix (#6842 regression).
+ fn ws_api_probe_addrs(address: std::net::IpAddr, port: u16) -> Vec<std::net::SocketAddr> {
+     use std::net::{IpAddr, Ipv4Addr, Ipv6Addr, SocketAddr};
+ 
+@@ -2036,11 +2041,7 @@ fn ws_api_probe_addrs(address: std::net::IpAddr, port: u16) -> Vec<std::net::Soc
+         }),
+     };
+ 
+-    let mut addrs = vec![SocketAddr::from((connectable(address), port))];
+-    if let Some(companion) = companion_bind_addr(address) {
+-        addrs.push(SocketAddr::from((connectable(companion), port)));
+-    }
+-    addrs
++    vec![SocketAddr::from((connectable(address), port))]
+ }
+ 
+ fn probe_occupied_addr(addrs: &[std::net::SocketAddr]) -> Option<std::net::SocketAddr> {
+@@ -5028,16 +5029,65 @@ mod tests {
+         }
+     }
+ 
+-    /// Regression test: when `ws_api.address` is the local-mode default (`::1`)
+-    /// and a non-Freenet process holds `127.0.0.1:<port>` (companion family),
+-    /// `check_for_existing_process` must detect the conflict and return a
+-    /// non-`AlreadyRunningError` error telling the user the port is already in
+-    /// use and suggesting `--ws-api-port`.
++    /// Regression for #6842: with the local-mode default primary `[::1]:<port>`
++    /// free, a non-Freenet listener on the companion `127.0.0.1:<port>` (an
++    /// IPv4-only `ssh -L`, docker-proxy) must NOT fail the startup preflight.
++    /// It made the node exit 47, which no supervisor follows with
++    /// `freenet update`; v0.2.178 started and served on the primary.
+     #[tokio::test]
+-    async fn check_for_existing_process_detects_non_freenet_on_companion_ipv4() {
+-        use std::io::Write;
++    async fn check_for_existing_process_ignores_a_listener_on_the_companion_only() {
+         use std::net::{IpAddr, Ipv4Addr, Ipv6Addr, TcpListener};
+ 
++        if TcpListener::bind((Ipv6Addr::LOCALHOST, 0)).is_err() {
++            eprintln!("skipping: no IPv6 loopback on this host");
++            return;
++        }
++        let (listener, port) = (0..16)
++            .find_map(|_| {
++                let l = TcpListener::bind((Ipv4Addr::LOCALHOST, 0)).ok()?;
++                let p = l.local_addr().ok()?.port();
++                drop(TcpListener::bind((Ipv6Addr::LOCALHOST, p)).ok()?);
++                Some((l, p))
++            })
++            .expect("should find a port free on IPv6 loopback");
++
++        let tmp = tempfile::tempdir().unwrap();
++        let mut args = freenet::config::ConfigArgs {
++            mode: Some(super::OperationMode::Local),
++            ..Default::default()
++        };
++        args.ws_api.address = Some(IpAddr::V6(Ipv6Addr::LOCALHOST));
++        args.ws_api.ws_api_port = Some(port);
++ 
+```
+
+**File**: `crates/core/src/server.rs` (modified, +103/-119)
+```diff
+@@ -1117,13 +1117,16 @@ fn custom_domains_test_dns() -> Option<Arc<dyn custom_domains::DnsResolver>> {
+ ///
+ /// A caller-provided `pre_bound` listener is used as-is, with no companion: the
+ /// caller chose that exact socket. Binding the primary is always fatal.
+-/// For the companion socket, `AddrInUse` is also fatal (another process holds
+-/// this port on the other IP family, so continuing would silently break
+-/// `http://127.0.0.1:<port>/` or `http://[::1]:<port>/`); the primary listener
+-/// is dropped synchronously before returning the error. Other companion bind
+-/// errors (such as `EAFNOSUPPORT` or `EADDRNOTAVAIL` when IPv6 or IPv4 is
+-/// disabled on the host) remain best-effort so the node still serves on the
+-/// primary family.
++///
++/// The companion bind is best-effort for EVERY error, including `AddrInUse`
++/// (and Windows `WSAEACCES`): the node warns and keeps serving on the primary
++/// family, as it did up to v0.2.178. Do not make a companion conflict fatal.
++/// An IPv4-only `ssh -L 7509:...`, a docker-proxy or a Windows excluded port
++/// range on the other family is common, and a node that exits on it exits with
++/// a port-conflict code (43/47) that no supervisor follows with
++/// `freenet update`, so it could never be reached by a later fix (#6842
++/// regression). Losing `127.0.0.1` or `[::1]` reachability is a warning, not a
++/// reason to stop a node that can serve.
+ async fn serve_dual_stack(
+     primary: SocketAddr,
+     router: axum::Router,
+@@ -1142,15 +1145,12 @@ async fn serve_dual_stack(
+                 aborts.push(spawn_http_server(primary, primary_listener, router.clone()));
+                 aborts.push(spawn_http_server(companion, companion_listener, router));
+             }
+-            Err(e) if is_port_conflict_io_error(&e) => {
+-                drop(primary_listener);
+-                return Err(e);
+-            }
+             Err(e) => {
+                 tracing::warn!(
+                     %companion,
+                     primary = %primary,
+                     error = %e,
++                    port_conflict = is_port_conflict_io_error(&e),
+                     "Could not bind companion {} listener for the client API; \
+                      continuing with the primary listener only",
+                     if companion.is_ipv4() { "IPv4" } else { "IPv6" },
+@@ -1947,107 +1947,90 @@ mod tests {
+         }
+     }
+ 
+-    /// When a non-Freenet process already holds the companion loopback address
+-    /// (e.g. `127.0.0.1:7509` while the primary default is `[::1]:7509`),
+-    /// `serve_dual_stack` must fail fatally with `AddrInUse` instead of
+-    /// logging a warning and leaving the node running with a broken IPv4
+-    /// dashboard endpoint. It must also release the primary listener so the
+-    /// primary port is not leaked.
+-    #[tokio::test]
+-    async fn serve_dual_stack_fails_fatally_on_companion_addr_in_use() {
+-        use axum::{Router, routing::get};
+-
+-        // Hold an IPv4 loopback port with an unrelated listener whose port
+-        // number is free on IPv6 loopback, simulating another service occupying
+-        // 127.0.0.1:7509 while [::1]:7509 is free. Retry a few times in case a
+-        // parallel test happens to hold the same ephemeral port on [::1].
+-        let (ipv4_holder, port) = (0..16)
++    /// Bind a listener on `holder_ip` whose port is free on `primary_ip`, so a
++    /// test can occupy the companion address while the primary stays free.
++    fn companion_holder(holder_ip: IpAddr, primary_ip: IpAddr) -> (std::net::TcpListener, u16) {
++        (0..16)
+             .find_map(|_| {
+-                let holder = std::net::TcpListener::bind((Ipv4Addr::LOCALHOST, 0)).ok()?;
++                let holder = std::net::TcpListener::bind((holder_ip, 0)).ok()?;
+                 let p = holder.local_addr().ok()?.port();
+-                let v6_check = std::net::TcpListener::bind((Ipv6Addr::LOCALHOST, p)).ok()?;
+-                drop(v6_check);
++                let check = std::net::TcpListener::bind((primary_ip, p)).ok()?;
++                drop(check);
+                 Some((holder, p))
+             })
+-            .expect("should find an ephemeral port free on IPv6 loopback");
+-
+-        let primary = SocketAddr::from((Ipv6Addr::LOCALHOST, port));
+-        let router = Router::new().route("/", get(|| async { "ok" }));
+-        let mut aborts = crate::util::AbortOnDrop::new();
+-
+-        let err = serve_dual_stack(primary, router, None, &mut aborts)
+-            .await
+-            .expect_err("companion AddrInUse must fail serve_dual_stack fatally");
+-        assert_eq!(
+-            err.kind(),
+-            std::io::ErrorKind::AddrInUse,
+-            "expected AddrInUse, got: {err:?}"
+-        );
+-        let wrapped = anyhow::Error::from(err).context("failed to start HTTP/WebSocket client API");
+-        assert!(
+-            ClientApiPortInUse::is_in_chain(&wrapped),
+-            "companion AddrInUse must carry ClientApiPortInUse marker in e
+```
+
+**File**: `crates/core/tests/port_conflict_exit_code.rs` (modified, +77/-35)
+```diff
+@@ -1,9 +1,10 @@
+ //! End-to-end process exit-code tests for client API port conflicts (exit 47)
+ //! and post-stop `freenet update` exit-47 handling.
+ //!
+-//! Spawns the real `freenet` binary to verify that `main()` preserves the typed
+-//! `ClientApiPortInUse` error chain across `run_local` / `serve_dual_stack`,
+-//! classifies companion and wildcard bind conflicts accurately, emits exit 47
++//! Spawns the real `freenet` binary to verify that a conflict on the dual-stack
++//! companion address does not stop the node (it keeps serving on the primary),
++//! that `main()` preserves the typed `ClientApiPortInUse` error chain for a
++//! primary bind conflict, classifies wildcard bind conflicts accurately, emits exit 47
+ //! without `"already in use"` (for pre-PR macOS wrapper safety), and that
+ //! `FREENET_POST_STOP_EXIT_CODE=47 freenet update --quiet` bails out immediately
+ //! with `EXIT_CODE_ALREADY_UP_TO_DATE` (2) without touching the network.
+@@ -116,12 +117,18 @@ fn spawn_http_404_listener(
+     })
+ }
+ 
+-/// Companion IPv4 conflict in `local` mode (which skips startup preflight and
+-/// exercises `run_local` -> `serve_dual_stack` -> `ClientApiPortInUse` -> `main()`):
+-/// holding `127.0.0.1:P` while `[::1]:P` is free must cause `freenet local` to
+-/// exit 47 with `--ws-api-port` guidance and without `"already in use"`.
++/// Regression for #6842: a companion IPv4 conflict in `local` mode (which
++/// skips startup preflight and exercises `run_local` -> `serve_dual_stack`)
++/// must NOT stop the node. Holding `127.0.0.1:P` while `[::1]:P` is free, the
++/// node must keep running and serve the client API on `[::1]:P`, as v0.2.178
++/// did. Exiting 47 here left a node that no supervisor would ever update.
+ #[test]
+-fn local_mode_companion_ipv4_conflict_exits_47() {
++fn local_mode_companion_ipv4_conflict_keeps_serving_on_primary() {
++    if TcpListener::bind((Ipv6Addr::LOCALHOST, 0)).is_err() {
++        // No IPv6 loopback on this host: the primary family is unavailable.
++        eprintln!("skipping: no IPv6 loopback on this host");
++        return;
++    }
+     let (holder, port) = (0..16)
+         .find_map(|_| {
+             let l = TcpListener::bind((Ipv4Addr::LOCALHOST, 0)).ok()?;
+@@ -136,41 +143,76 @@ fn local_mode_companion_ipv4_conflict_exits_47() {
+     let srv = spawn_http_404_listener(holder, Arc::clone(&stop));
+ 
+     let tmp = tempfile::tempdir().unwrap();
+-    let mut cmd = Command::new(freenet_bin());
+-    cmd.args([
+-        "local",
+-        "--ws-api-port",
+-        &port.to_string(),
+-        "--config-dir",
+-        tmp.path().to_str().unwrap(),
+-        "--data-dir",
+-        tmp.path().to_str().unwrap(),
+-        "--log-dir",
+-        tmp.path().to_str().unwrap(),
+-    ])
+-    .env("HOME", tmp.path())
+-    .env("XDG_CONFIG_HOME", tmp.path())
+-    .env("XDG_DATA_HOME", tmp.path())
+-    .env_remove("STATE_DIRECTORY");
++    let mut child = Command::new(freenet_bin())
++        .args([
++            "local",
++            "--ws-api-port",
++            &port.to_string(),
++            "--config-dir",
++            tmp.path().to_str().unwrap(),
++            "--data-dir",
++            tmp.path().to_str().unwrap(),
++            "--log-dir",
++            tmp.path().to_str().unwrap(),
++        ])
++        .env("HOME", tmp.path())
++        .env("XDG_CONFIG_HOME", tmp.path())
++        .env("XDG_DATA_HOME", tmp.path())
++        .env_remove("STATE_DIRECTORY")
++        // stderr goes to a file, not a pipe: an unread pipe could fill and
++        // block the node before it serves, failing the test for the wrong reason.
++        .stdout(Stdio::null())
++        .stderr(std::fs::File::create(tmp.path().join("stderr.log")).unwrap())
++        .spawn()
++        .expect("failed to spawn freenet local");
+ 
+-    let out = run_with_timeout(&mut cmd, CHILD_EXIT_TIMEOUT, "freenet local");
++    // Wait until the primary answers HTTP, or the child exits.
++    let primary = std::net::SocketAddr::from((Ipv6Addr::LOCALHOST, port));
++    let deadline = Instant::now() + CHILD_EXIT_TIMEOUT;
++    let mut served = false;
++    let mut exited = None;
++    while Instant::now() < deadline {
++        if let Ok(Some(status)) = child.try_wait() {
++            exited = Some(status);
++            break;
++        }
++        if let Ok(mut s) =
++            std::net::TcpStream::connect_timeout(&primary, Duration::from_millis(500))
++        {
++            drop(s.set_read_timeout(Some(Duration::from_secs(5))));
++            drop(s.write_all(b"GET / HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n"));
++            let mut buf = Vec::new();
++            drop(s.read_to_end(&mut buf));
++            if buf.starts_with(b"HTTP/1.1") {
++                served = true;
++                break;
++            }
++        }
++        std::thread::sleep(Duration::from_millis(100));
++    }
++    // A fatal companion conflict exits within moments of binding: give it a
++    // little longer to show it would have died, then stop the node.
++    if served {
++
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6843** (2026-12-17): feat: accept base58 gateway public keys alongside hex (@sanity)
-- **PR #6839** (2026-12-15): build: sync main to 0.2.178 after release (@sanity)
-- **PR #6838** (2026-12-16): docs(releasing): read telemetry as an opted-in sample (@sanity)
-- **PR #6837** (2026-12-15): feat(telemetry): make telemetry opt-in over HTTPS with installer and dashboard controls (#6516) (@sanity)
-- **PR #6835** (2026-12-15): feat: client ContractRequest::Unsubscribe frees a subscription slot (@sanity)
-- **PR #6833** (2026-12-14): fix(transport): version-mismatch error text no longer tells everyone to cargo install (@sanity)
+- **PR #6871** (2026-12-20): fix: a dual-stack companion port conflict no longer stops the node (#6842 regression) (@sanity)
+- **PR #6867** (2026-12-20): fix: scrub user names in the report path forms #6781 missed (@sanity)
+- **PR #6863** (2026-12-19): fix: pause tokio's clock under the QUIC data-path test connections (@sanity)
+- **PR #6859** (2026-12-20): fix(broadcast): let small legs through a contract's budget debt (#6841) (@sanity)
+- **PR #6858** (2026-12-19): fix: run the priority_select timer-sender tests on a paused clock (@sanity)
+- **PR #6857** (2026-12-20): fix: apply a client UPDATE after fetching a contract the node lacks (@sanity)
 
 ---
 
@@ -2185,72 +2491,49 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. accept base58 gateway public keys alongside hex
+## X. pause tokio's clock under the QUIC data-path test connections
 
 **RULE**:
-When implementing operations in `crates/core/src/config.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/core/src/transport/peer_connection/ack_policy_tests.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d7f2a405`: accept base58 gateway public keys alongside hex. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `99791a02`: pause tokio's clock under the QUIC data-path test connections. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/config.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/transport/peer_connection/ack_policy_tests.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    transport::{
-        CongestionControlAlgorithm, CongestionControlConfig, TransportKeypair, TransportPublicKey,
-    },
-/// Official gateways compiled into the binary as `("host:port", X25519 public
-/// key)` (hex or base58; the shipped entries are hex), mirroring [`FREENET_GATEWAYS_INDEX`]. The address is spelled
-    /// Gateway peers to connect to, specified as "ip:port,pubkey".
-    /// The pubkey is the gateway's 32-byte X25519 public key, as 64 hex
-    /// characters or in base58.
-    /// Path to the public key of the gateway (an X25519 key as 64 hex
-    /// characters or base58, see [`TransportPublicKey::from_text`]).
-/// Turn `("host:port", key)` entries (see [`FALLBACK_GATEWAYS`]; the key is hex
-/// or base58, see [`TransportPublicKey::from_text`]) into gateway configs,
-/// writing each key, as hex, to `secrets_dir` where `NodeConfig` reads gateway
-/// keys from.
-    for &(hostname, key_text) in entries {
-        let key = match TransportPublicKey::from_text(key_text) {
-            Ok(key) => key,
-            Err(error) => {
-                tracing::error!(
-                    hostname,
-                    error = %error,
-                    "Compiled-in fallback gateway 
+//! task is live (as in production) and timing is deterministic. The
+//! `quic_send` and `quic_data` rigs pause it too ([`frozen_single`]), but
+//! there nothing advances it: a tokio timer or timeout in those tests never
+//! fires, so they bound waits in turns or on the path's `VirtualTime`.
+/// A capable connection end for a test that drives a QUIC path on
+/// `VirtualTime` (`quic_send`, `quic_data`), with tokio's clock paused first.
+///
+/// The end runs on `RealTime`, which reads tokio's clock. Those tests run on
+/// a real-clock runtime (`run_bounded`) and count on `RealTime` not moving,
+/// so that only the path's virtual deadlines come due. On the real clock a
+/// stall of the test thread longer than the UDP retransmission timeout (a
+/// loaded machine) let the end resend unacknowledged fragments, and a test
+/// counting the bytes UDP carried saw them twice (#6804). Paused, the clock
+/// only moves when the runtime has nothing to run, which `drive`'s loop never
+/// allows. Call it inside the runtime, once per test.
+///
+/// The flip side: no tokio timer or timeout fires in such a test (a
+/// `tokio::time::timeout`, `claim_or_wait`'s limit, a `RealTime` sleep).
+/// Bound a wait 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    transport::{CongestionControlAlgorithm, CongestionControlConfig, TransportKeypair},
-/// Official gateways compiled into the binary as `("host:port", hex X25519
-/// public key)`, mirroring [`FREENET_GATEWAYS_INDEX`]. The address is spelled
-    /// Gateway peers to connect to, specified as "ip:port,hex-pubkey".
-    /// The hex-pubkey is a 64-character hex-encoded X25519 public key (32 bytes).
-    /// Path to the public key of the gateway (hex-encoded X25519 key).
-/// Turn `("host:port", hex key)` entries (see [`FALLBACK_GATEWAYS`]) into
-/// gateway configs, writing each key to `secrets_dir` where `NodeConfig` reads
-/// gateway keys from.
-    for &(hostname, key_hex) in entries {
-        if !matches!(hex::decode(key_hex), Ok(bytes) if bytes.len() == 32) {
-            tracing::error!(
-                hostname,
-                "Compiled-in fallback gateway has an invalid public key; skipping it"
-            );
-            continue;
-        }
-        if let Err(error) =
-            fs::create_dir_all(secrets_dir).and_then(|()| fs::write(&key_path, key_hex))
-/// Parse a `--gateway` value in the format "ip:port,hex-pubkey".
-/// Validates the socket address and the 32-byte X25519 public
+//! task is live (as in production) and timing is deterministic.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d7f2a405` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `99791a02` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
