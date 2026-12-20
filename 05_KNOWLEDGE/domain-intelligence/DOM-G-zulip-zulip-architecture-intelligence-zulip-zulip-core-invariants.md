@@ -4,24 +4,24 @@
 {
   "source_repository": "zulip/zulip",
   "source_url": "https://github.com/zulip/zulip",
-  "source_version": "15c6f9ae",
+  "source_version": "195f9789",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-13T10:22:10.401Z",
+  "timestamp": "2026-12-20T00:52:21.352Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-zulip-zulip",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [zulip/zulip](https://github.com/zulip/zulip) (Revision: `15c6f9ae`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-13T10:22:10.401Z`  
+> **Provenance**: Harvested from [zulip/zulip](https://github.com/zulip/zulip) (Revision: `195f9789`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-20T00:52:21.352Z`  
 > **Learning ID**: `learn-github-zulip-zulip`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), B (Product Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: A (Human & Need Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from zulip/zulip:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zulip-zulip-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zulip/zulip](https://github.com/zulip/zulip))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T10:22:07.829Z  
+> **Harvest Timestamp**: 2026-12-20T00:52:19.382Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Zulip server and web application. Open-source team chat that helps teams stay productive and focused.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: package.json, pyproject.toml, README.md
-- **Stars / Engagement**: 26441 stars
+- **Stars / Engagement**: 26471 stars
 
 ---
 
@@ -1224,14 +1224,11 @@ def check_rabbitmq_queues() -> None:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #40964** (2026-12-11): **oidc: Fix extra_attrs dropping non-string claims.**
-  *Symptoms*: CZO: [#issues > OIDC extra_attrs drops non-string values @ 💬](https://chat.zulip.org/#narrow/channel/9-issues/topic/OIDC.20extra_attrs.20drops.20non-string.20values/near/2567585)  <details> <summary>Self-review checklist</summary>  <!-- Prior to submitting a PR, follow our step-by-step guide to review your own code: https://zulip.readthedocs.io/en/latest/contributing/code-reviewing.html#how-to-review-code -->  <!-- Once you create the PR, check off all the steps below that you have completed. If any of these steps are not relevant or not completed, leave them unchecked.-->  - [ ] [Self-reviewed](https://zulip.readthedocs.io/en/latest/contributing/code-reviewing.html#how-to-review-code) the changes for clarity and maintainability       (variable names, code reuse, readability, etc.). - [ ] Followed the [AI use policy](https://zulip.readthedocs.io/en/latest/contributing/contributing.html#ai-use-policy-and-guidelines).  Communicate decisions, questions, and potential concerns.  - [ ] Explains differences from previous plans (e.g., issue description). - [ ] Highlights technical choices and bugs encountered. - [ ] Calls out remaining decisions and concerns. - [ ] Automated tests verify logic where appropriate.  Individual commits are ready for review (see [commit discipline](https://zulip.readthedocs.io/en/latest/contributing/commit-discipline.html)).  - [ ] Each commit is a coherent idea. - [ ] Commit message(s) explain reasoning and motivation for changes.  Completed manual rev
-  **Post-Mortem & Fix Analysis**:
-  > Hello @zulip/server-authentication members, this pull request was labeled with the "area: authentication" label, so you may want to check it out!  <!-- areaLabelAddition --> 
-  > @mateuszmandera Can you take a  look?
+- **Issue #41056** (2026-12-19): **channel folders: Case-only rename fails and unarchiving causes 500 error / stale UI**
+  *Symptoms*: I ran into a bug when trying to change the capitalization of an existing channel folder (for example, renaming `Engineering` to `engineering` in **Organization settings -> Channel folders**). Instead of letting you rename it like channels do, it fails with `"Channel folder name already in use"`:  <img width="1165" height="911" alt="Zulip-01" src="https://github.com/user-attachments/assets/09efd9c9-681b-4b86-bf67-47a68a6c0777" />  <img width="1239" height="935" alt="zulip-02" src="https://github.com/user-attachments/assets/3acbefb6-ce5c-47d1-898d-e4f503aae1f0" />  While checking `PATCH /api/v1/channel_folders/<id>` for this, I also noticed two related issues when unarchiving a folder (`is_archived=false`): - If you archive a folder, create a new folder with the same name, and then try to unarchive the old one, it crashes with a `500 Internal Server Error` instead of returning a `400` error.  <img width="1919" height="613" alt="zulip-03" src="https://github.com/user-attachments/assets/e429bcfa-8b3a-4234-aa91-4a4022cfa2dc" />  - When unarchiving succeeds, the folder doesn't reappear in **Organization settings -> Channel folders** without refreshing the page (and the client doesn't add it back to active folders).  <img width="1243" height="948" alt="zulip-04" src="https://github.com/user-attachments/assets/e5a20bc1-dd2f-420f-b46e-747a6199a622" />  <img width="1229" height="936" alt="zulip-05" src="https://github.com/user-attachments/assets/63f599c0-b586-40e8-8783-6179a94c2087" />
 
-- **Issue #40963** (2026-12-11): **[ai] left sidebar: Add accessible name and expanded state to section toggle.**
-  *Symptoms*: Fixes: #40950  The section toggle in the left sidebar was an icon-only button: screen readers announced only the icon glyph, and nothing exposed whether the section was expanded or collapsed.  This gives the toggle a translated accessible name identifying its section ("Toggle CHANNELS section", "Toggle DIRECT MESSAGES section", and likewise for channel folders) and keeps `aria-expanded` in sync whenever the section is toggled and whenever the saved collapsed state is restored after a fresh render, so the announced state cannot drift from what the user sees. The `aria-label` value goes through the standard `{{t}}` helper, so it is translated and HTML-escaped like other interpolated labels.  **How changes were tested:**  - [x] `node web/tests/lib/index.cjs web/tests/stream_list.test.cjs` — all tests pass, including two new tests: one driving the real click handler through collapse, restore, and expand, and one rendering the section container template and asserting on the toggle's attributes. - [x] `node_modules/.bin/eslint --max-warnings=0` on the changed TypeScript and test files — clean. - [x] `tools/check-templates` on the changed template — clean. - [x] `tools/run-tsc` — no errors in the changed files (the 6 remaining errors are missing generated assets from an unprovisioned environment, unrelated to this change). - [x] Verified the new tests fail without the fix (negative control: stashed the source change, the toggle test fails with `aria-expanded` stuck at `"true"`).  **
+- **Issue #40988** (2026-12-14): **Messages show as a code block at first when the default code block language is math, quote or spoiler**
+  *Symptoms*: With the default code block language set to `math`, untagged code blocks first show as a plain code block and only change to the formula a few seconds later.  **Steps to reproduce**  1. In organization settings set "Default language for code blocks" to `math`. 2. In a channel send:         ```        \frac{9}{10}        ```  **Expected:**  The formula 9/10 is shown as soon as the message is sent.  **Actual:**  The message first shows a grey code block with `\frac{9}{10}`. A few seconds later it changes to 9/10.  The same happens with `quote` and `spoiler` and with the channel-level default. It also happens when editing a message and in the compose preview. In the Drafts list the draft stays as a code block and never shows the formula.  The server applies the default language to untagged code blocks, but the web app's own markdown renderer (`web/src/fenced_code.ts`) which shows the message before the server's version arrives, doesn't.  Right after sending:  <img width="814" height="158" alt="image" src="https://github.com/user-attachments/assets/0d772646-920e-4f39-8129-c4934132700a" />  15 seconds later:  <img width="814" height="168" alt="image" src="https://github.com/user-attachments/assets/d3ab2b14-01a6-4433-9c46-29af5d9d1c13" />  I'd like to work on this.   **Zulip Server and web app version:**  - [ ] Zulip Cloud (`*.zulipchat.com`) - [ ] Zulip Server 13.x - [ ] Zulip Server 12.x - [ ] Zulip Server 11.x - [ ] Zulip Server 10.x or older - [x] Other or not sure  Development
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1248,108 +1245,203 @@ def check_rabbitmq_queues() -> None:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `38eb25c5` (2026-12-12)
-**Commit Message**: stream_popover: Fix missing archive icon for archived channels.
+### Incident Patch 1: `08237228` (2026-12-17)
+**Commit Message**: zilencer: Fix 500 for test notifications with invalid base_payload.
 
-The channel actions menu showed a hashtag, lock, or globe icon next to
-an archived channel's name, rather than the archive icon shown in the
-channel card and elsewhere. The menu can be opened for archived
-channels from Inbox.
+The bouncer accepted any dict as a test notification's
+`base_payload`, then read the realm's name and URL from it. A remote
+server that sent `{}` got a 500 error.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Validate those fields with a Pydantic model, so a missing or
+non-string value gets a 400 error. Other fields still pass through
+to the device unchanged.
 
-**File**: `web/templates/popovers/left_sidebar/left_sidebar_stream_actions_popover.hbs` (modified, +2/-1)
+Signed-off-by: Prakhar Pratyush <[REDACTED_EMAIL]>
+
+**File**: `zerver/tests/test_push_notifications.py` (modified, +50/-0)
 ```diff
-@@ -4,7 +4,8 @@
-             <span class="stream-privacy-original-color-{{stream.stream_id}} stream-privacy filter-icon" style="color: {{stream.color}}">
-                 {{> ../../stream_privacy
-                   invite_only=stream.invite_only
--                  is_web_public=stream.is_web_public }}
-+                  is_web_public=stream.is_web_public
-+                  is_archived=stream.is_archived }}
-             </span>
-             <span class="popover-stream-name">{{stream.name}}</span>
-         </li>
+@@ -192,6 +192,56 @@ def test_send_test_push_notification_bouncer_without_legacy_fields(self) -> None
+             "This is a test notification from Zulip Dev (http://zulip.testserver).",
+         )
+ 
++    def test_send_test_push_notification_bouncer_invalid_base_payload(self) -> None:
++        user = self.example_user("cordelia")
++        remote_device = RemotePushDeviceToken.objects.create(
++            server=self.server,
++            user_uuid=str(user.uuid),
++            token="abcd",
++            kind=RemotePushDeviceToken.APNS,
++            ios_app_id="org.zulip.Zulip",
++        )
++        payload = {
++            "realm_uuid": str(user.realm.uuid),
++            "user_uuid": str(user.uuid),
++            "user_id": user.id,
++            "token": remote_device.token,
++            "token_kind": remote_device.kind,
++        }
++        base_payload = get_base_payload(user)
++        invalid_base_payloads_and_errors = [
++            ({}, 'request["base_payload"]["realm_name"] field is missing: Field required'),
++            (
++                {**base_payload, "realm_name": None},
++                'request["base_payload"]["realm_name"] is not a string',
++            ),
++            (
++                {**base_payload, "realm_url": 1},
++                'request["base_payload"]["realm_url"] is not a string',
++            ),
++            (
++                {
++                    key: value
++                    for key, value in base_payload.items()
++                    if key not in ["realm_url", "realm_uri"]
++                },
++                'Invalid request["base_payload"]: Value error, Missing realm_url',
++            ),
++        ]
++        with mock.patch(
++            "zerver.lib.push_notifications.send_apple_push_notification"
++        ) as mock_send_apple_push_notification:
++            for invalid_base_payload, expected_error in invalid_base_payloads_and_errors:
++                result = self.uuid_post(
++                    self.server_uuid,
++                    "/api/v1/remotes/push/test_notification",
++                    {**payload, "base_payload": invalid_base_payload},
++                    subdomain="",
++                    content_type="application/json",
++                )
++                self.assert_json_error(result, expected_error)
++        mock_send_apple_push_notification.assert_not_called()
++
+     def test_send_test_push_notification_api_no_bouncer_config(self) -> None:
+         """
+         Tests the endpoint on a server that doesn't use the bouncer, due to having its
+```
+
+**File**: `zilencer/views.py` (modified, +18/-2)
+```diff
+@@ -800,13 +800,29 @@ def delete_duplicate_registrations(
+     return deduplicated_registrations_to_return
+ 
+ 
++class TestNotificationBasePayload(BaseModel):
++    realm_name: str
++    realm_url: str | None = None
++    # TODO/compatibility: Servers older than 9.0 send only realm_uri, not realm_url.
++    realm_uri: str | None = None
++
++    # The bouncer sends the whole base payload on to the device.
++    model_config = ConfigDict(extra="allow")
++
++    @model_validator(mode="after")
++    def validate_terms(self) -> "TestNotificationBasePayload":
++        if self.realm_url is None and self.realm_uri is None:
++            raise ValueError("Missing realm_url")
++        return self
++
++
+ class TestNotificationPayload(BaseModel):
+     token: str
+     token_kind: int
+     user_id: int
+     user_uuid: str
+     realm_uuid: str | None = None
+-    base_payload: dict[str, Any]
++    base_payload: TestNotificationBasePayload
+ 
+     model_config = ConfigDict(extra="forbid")
+ 
+@@ -829,7 +845,7 @@ def remote_server_send_test_notification(
+     # and the actual format of the test notification is defined on the bouncer, as that
+     # gives us the flexibility to modify it freely, without relying on other servers
+     # upgrading.
+-    base_payload = payload.base_payload
++    base_payload = payload.base_payload.model_dump(exclude_unset=True)
+ 
+     # This is a new endpoint, so it can assume it will only be used by newer
+     # servers that will send user both UUID and ID.
 ```
 
 ---
 
-### Incident Patch 2: `0dd08cb0` (2026-12-13)
-**Commit Message**: message_view_header: Fix stale navbar after losing access to a channel.
+### Incident Patch 2: `bfb1cd17` (2026-12-03)
+**Commit Message**: event_types: Remove unused rendered_description from RealmUpdateEvent.
 
-Losing access to the channel being viewed, for example by being
-removed from a private channel, left the navbar showing the channel's
-name, description and settings link. Unsubscribing rerenders the
-navbar, but the stream delete event that follows didn't.
+Nothing sets this field. The realm/update event stopped carrying
+rendered_description at feature level 464; a description change is
+sent as a realm/update_dict event.
 
-Now the navbar shows "Unknown channel", as it does after a reload.
-This matters more once the channel name opens the channel actions
-menu, which can't be built for a channel the client doesn't know.
+Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `web/src/server_events_dispatch.js` (modified, +2/-0)
+**File**: `zerver/lib/event_types.py` (modified, +0/-1)
 ```diff
-@@ -37,6 +37,7 @@ import * as message_live_update from "./message_live_update.ts";
- import * as message_reminder from "./message_reminder.ts";
- import * as message_store from "./message_store.ts";
- import * as message_view from "./message_view.ts";
-+import * as message_view_header from "./message_view_header.ts";
- import * as muted_users_ui from "./muted_users_ui.ts";
- import * as narrow_title from "./narrow_title.ts";
- import * as navbar_alerts from "./navbar_alerts.ts";
-@@ -793,6 +794,7 @@ export function dispatch_normal_event(event) {
-                 case "delete":
-                     for (const stream_id of event.stream_ids) {
-                         stream_data.delete_sub(stream_id);
-+                        message_view_header.maybe_rerender_title_area_for_stream(stream_id);
-                         stream_settings_ui.remove_stream(stream_id);
-                         if (stream_id === compose_state.selected_recipient_id) {
-                             compose_state.set_selected_recipient_id("");
+@@ -645,7 +645,6 @@ class RealmUpdateEvent(BaseEvent):
+     op: Literal["update"] = "update"
+     property: str
+     value: bool | int | str | None
+-    rendered_description: str | None = None
+ 
+ 
+ class RealmUserCore(BaseEventModel):
 ```
 
-**File**: `web/tests/dispatch_subs.test.cjs` (modified, +10/-0)
+---
+
+### Incident Patch 3: `52a266c1` (2026-12-03)
+**Commit Message**: api-docs: Document that orig_rendered_content can be null.
+
+A message's rendered content is null in the database if a data
+import failed to render it. Editing such a message sends that null
+as orig_rendered_content in the update_message event, and stores it
+as prev_rendered_content in the message's edit_history.
+
+Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+
+**File**: `zerver/openapi/zulip.yaml` (modified, +8/-0)
 ```diff
-@@ -19,6 +19,9 @@ mock_esm("../src/inbox_ui", {
-     complete_rerender: noop,
- });
- const message_events = mock_esm("../src/message_events");
-+const message_view_header = mock_esm("../src/message_view_header", {
-+    maybe_rerender_title_area_for_stream: noop,
-+});
- const overlays = mock_esm("../src/overlays");
- const recent_view_ui = mock_esm("../src/recent_view_ui", {
-     complete_rerender: noop,
-@@ -250,6 +253,12 @@ test("stream delete (normal)", ({override, override_rewire}) => {
-         removed_stream_ids.push(stream_id);
-     });
+@@ -3070,12 +3070,16 @@ paths:
+                                     immediately prior to this edit, in the original [Zulip-flavored Markdown](/help/format-your-message-using-markdown) format.
+                                 orig_rendered_content:
+                                   type: string
++                                  nullable: true
+                                   description: |
+                                     Only present if this event changed the message content.
  
-+    const rerendered_title_stream_ids = [];
-+    override(message_view_header, "maybe_rerender_title_area_for_stream", (stream_id) => {
-+        assert.equal(sub_store.get(stream_id), undefined);
-+        rerendered_title_stream_ids.push(stream_id);
-+    });
+                                     The original content of the message with ID `message_id`
+                                     immediately prior to this edit, rendered as HTML.
+ 
++                                    Will be `null` if the server had not rendered that content,
++                                    which is possible for messages from a data import.
 +
-     override(stream_list, "update_subscribe_to_more_streams_link", noop);
+                                     See [Markdown message formatting](/api/message-formatting) for details on Zulip's HTML format.
+                                 content:
+                                   type: string
+@@ -29905,11 +29909,15 @@ components:
+                   edit event.
+               prev_rendered_content:
+                 type: string
++                nullable: true
+                 description: |
+                   Only present if message's content was edited.
  
-     // Recent view is redrawn before each channel's reads are processed,
-@@ -266,6 +275,7 @@ test("stream delete (normal)", ({override, override_rewire}) => {
-     dispatch(event);
+                   The rendered HTML representation of `prev_content`.
  
-     assert.deepEqual(removed_stream_ids, [event.stream_ids[0], event.stream_ids[1]]);
-+    assert.deepEqual(rerendered_title_stream_ids, event.stream_ids);
-     assert.deepEqual(recent_view_calls, [
-         "complete_rerender",
-         "process_read_messages_event",
++                  Will be `null` if the server had not rendered that content,
++                  which is possible for messages from a data import.
++
+                   See [Markdown message formatting](/api/message-formatting) for details on Zulip's HTML format.
+               prev_stream:
+                 type: integer
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #40994** (closed): [ai] narrow: Fix 500 for `id` operands that `int` can't convert. (@amanagr)
-- **PR #40975** (2026-12-11): dependencies: Record glob 13.0.6 deprecation in pnpm-lock.yaml. (@mateuszmandera)
-- **PR #40973** (closed): [ai] composebox_typeahead: Suggest topics when typing '#' without a channel. (@sujalzombie01)
-- **PR #40972** (2026-12-11): requirements: Replace orjson with meteorjson. (@mateuszmandera)
-- **PR #40964** (2026-12-11): oidc: Fix extra_attrs dropping non-string claims. (@PieterCK)
-- **PR #40963** (closed): [ai] left sidebar: Add accessible name and expanded state to section toggle. (@crick137)
+- **PR #41097** (closed): data_import: Handle deleted users' messages from Rocket.Chat. (@dharmeshsgupta)
+- **PR #41089** (closed): Optimize attachment list updates (@naynkalita)
+- **PR #41063** (closed): [ai] reminders: Fix text messages starting with /poll treated as polls. (@Rushikumar-06)
+- **PR #41061** (closed): github: Add option to omit repository name from discussion topics (@nirbhay67)
+- **PR #41060** (2026-12-17): docs: Add notes with link to blog post for GSoC 2027 participation. (@laurynmm)
+- **PR #41057** (closed): Channel folders rename unarchive (@0xshellghost)
 
 ---
 
@@ -1369,32 +1461,61 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. stream_popover: Fix missing archive icon for archived channels.
+## X. zilencer: Fix 500 for test notifications with invalid base_payload.
 
 **RULE**:
-When implementing operations in `web/templates/popovers/left_sidebar/left_sidebar_stream_actions_popover.hbs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zulip/zulip. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `zerver/tests/test_push_notifications.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zulip/zulip. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `38eb25c5`: stream_popover: Fix missing archive icon for archived channels.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `08237228`: zilencer: Fix 500 for test notifications with invalid base_payload.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `web/templates/popovers/left_sidebar/left_sidebar_stream_actions_popover.hbs`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `zerver/tests/test_push_notifications.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-                  is_web_public=stream.is_web_public
-                  is_archived=stream.is_archived }}
+    def test_send_test_push_notification_bouncer_invalid_base_payload(self) -> None:
+        user = self.example_user("cordelia")
+        remote_device = RemotePushDeviceToken.objects.create(
+            server=self.server,
+            user_uuid=str(user.uuid),
+            token="abcd",
+            kind=RemotePushDeviceToken.APNS,
+            ios_app_id="org.zulip.Zulip",
+        )
+        payload = {
+            "realm_uuid": str(user.realm.uuid),
+            "user_uuid": str(user.uuid),
+            "user_id": user.id,
+            "token": remote_device.token,
+            "token_kind": remote_device.kind,
+        }
+        base_payload = get_base_payload(user)
+        invalid_base_payloads_and_errors = [
+            ({}, 'request["base_payload"]["realm_name"] field is missing: Field required'),
+            (
+                {**base_payload, "realm_name": None},
+                'request["base_payload"]["realm_name"] is not a string',
+            ),
+            (
+                {**base_payload, "realm_url": 1},
+                'request["base_payload"]["realm_url"] is not a string',
+            ),
+            (
+                {
+                    key: value
+                    for
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-                  is_web_public=stream.is_web_public }}
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `38eb25c5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `08237228` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

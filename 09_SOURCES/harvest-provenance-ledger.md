@@ -20522,3 +20522,5 @@ Every entry in this ledger must capture:
 | `learn-github-gitoxidelabs-gitoxide` | `https://github.com/GitoxideLabs/gitoxide` | `3a268c29` | Multi-dimensional audit evidence | 2026-12-20T00:41:05.659Z |
 | `learn-github-maotoumao-musicfree` | `https://github.com/maotoumao/MusicFree` | `382e03f7` | Multi-dimensional audit evidence | 2026-12-20T00:41:10.316Z |
 | `learn-github-risingwavelabs-risingwave` | `https://github.com/risingwavelabs/risingwave` | `137abbed` | Multi-dimensional audit evidence | 2026-12-20T00:41:17.823Z |
+| `learn-huggingface-conwayresearch-underdog-saluki-27b-1-0` | `https://huggingface.co/ConwayResearch/Underdog-Saluki-27B-1.0` | `hf-conwayr` | Multi-dimensional audit evidence | 2026-12-20T00:52:11.305Z |
+| `learn-github-zulip-zulip` | `https://github.com/zulip/zulip` | `195f9789` | Multi-dimensional audit evidence | 2026-12-20T00:52:20.973Z |

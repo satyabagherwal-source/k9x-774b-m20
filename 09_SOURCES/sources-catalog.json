@@ -1175,8 +1175,8 @@
     "sourceUrl": "https://huggingface.co/ConwayResearch/Underdog-Saluki-27B-1.0",
     "sourceVersion": "hf-conwayresearch-underdog-saluki-27b-1.0",
     "license": "Open-Source",
-    "contentHash": "b6a8776505ed9740f96b36c9db89f2c536baf4ffa4dce436b441e8fec8994e61",
-    "lastHarvestedAt": "2026-12-14T07:57:24.753Z",
+    "contentHash": "2aaf91d1ec7179c33ad3e9587604cdfe831534df17e1a192b73bbf69c7c206f9",
+    "lastHarvestedAt": "2026-12-20T00:52:11.305Z",
     "learningId": "learn-huggingface-conwayresearch-underdog-saluki-27b-1-0"
   },
   "hf-google-gemma-4-26b-a4b-it": {
@@ -2613,10 +2613,10 @@
     "repository": "zulip/zulip",
     "platform": "github",
     "sourceUrl": "https://github.com/zulip/zulip",
-    "sourceVersion": "2f4bc597",
+    "sourceVersion": "195f9789",
     "license": "Apache-2.0",
-    "contentHash": "1dbebd7467b224fd056cadb12554a1ca33eb6d896b34fd9c60acd3ef46139145",
-    "lastHarvestedAt": "2026-12-16T16:08:39.993Z",
+    "contentHash": "9062c4d794ab0c9cd3a902319884b91e8afa3e49709c6714b2dd9c4a8fe3f769",
+    "lastHarvestedAt": "2026-12-20T00:52:20.973Z",
     "learningId": "learn-github-zulip-zulip"
   },
   "goodrain-rainbond": {

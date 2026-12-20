@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zulip-zulip-learnings.md`  
 > **Source**: github ([https://github.com/zulip/zulip](https://github.com/zulip/zulip))  
-> **Source Version**: `2f4bc597`  
+> **Source Version**: `195f9789`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T16:08:38.247Z  
+> **Timestamp**: 2026-12-20T00:52:19.386Z  
 > **Learning ID**: `learn-github-zulip-zulip`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zulip-zulip-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zulip/zulip](https://github.com/zulip/zulip))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T16:08:38.242Z  
+> **Harvest Timestamp**: 2026-12-20T00:52:19.382Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Zulip server and web application. Open-source team chat that helps teams stay productive and focused.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: package.json, pyproject.toml, README.md
-- **Stars / Engagement**: 26457 stars
+- **Stars / Engagement**: 26471 stars
 
 ---
 
@@ -1210,11 +1210,11 @@ def check_rabbitmq_queues() -> None:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #41056** (2026-12-19): **channel folders: Case-only rename fails and unarchiving causes 500 error / stale UI**
+  *Symptoms*: I ran into a bug when trying to change the capitalization of an existing channel folder (for example, renaming `Engineering` to `engineering` in **Organization settings -> Channel folders**). Instead of letting you rename it like channels do, it fails with `"Channel folder name already in use"`:  <img width="1165" height="911" alt="Zulip-01" src="https://github.com/user-attachments/assets/09efd9c9-681b-4b86-bf67-47a68a6c0777" />  <img width="1239" height="935" alt="zulip-02" src="https://github.com/user-attachments/assets/3acbefb6-ce5c-47d1-898d-e4f503aae1f0" />  While checking `PATCH /api/v1/channel_folders/<id>` for this, I also noticed two related issues when unarchiving a folder (`is_archived=false`): - If you archive a folder, create a new folder with the same name, and then try to unarchive the old one, it crashes with a `500 Internal Server Error` instead of returning a `400` error.  <img width="1919" height="613" alt="zulip-03" src="https://github.com/user-attachments/assets/e429bcfa-8b3a-4234-aa91-4a4022cfa2dc" />  - When unarchiving succeeds, the folder doesn't reappear in **Organization settings -> Channel folders** without refreshing the page (and the client doesn't add it back to active folders).  <img width="1243" height="948" alt="zulip-04" src="https://github.com/user-attachments/assets/e5a20bc1-dd2f-420f-b46e-747a6199a622" />  <img width="1229" height="936" alt="zulip-05" src="https://github.com/user-attachments/assets/63f599c0-b586-40e8-8783-6179a94c2087" />
+
 - **Issue #40988** (2026-12-14): **Messages show as a code block at first when the default code block language is math, quote or spoiler**
   *Symptoms*: With the default code block language set to `math`, untagged code blocks first show as a plain code block and only change to the formula a few seconds later.  **Steps to reproduce**  1. In organization settings set "Default language for code blocks" to `math`. 2. In a channel send:         ```        \frac{9}{10}        ```  **Expected:**  The formula 9/10 is shown as soon as the message is sent.  **Actual:**  The message first shows a grey code block with `\frac{9}{10}`. A few seconds later it changes to 9/10.  The same happens with `quote` and `spoiler` and with the channel-level default. It also happens when editing a message and in the compose preview. In the Drafts list the draft stays as a code block and never shows the formula.  The server applies the default language to untagged code blocks, but the web app's own markdown renderer (`web/src/fenced_code.ts`) which shows the message before the server's version arrives, doesn't.  Right after sending:  <img width="814" height="158" alt="image" src="https://github.com/user-attachments/assets/0d772646-920e-4f39-8129-c4934132700a" />  15 seconds later:  <img width="814" height="168" alt="image" src="https://github.com/user-attachments/assets/d3ab2b14-01a6-4433-9c46-29af5d9d1c13" />  I'd like to work on this.   **Zulip Server and web app version:**  - [ ] Zulip Cloud (`*.zulipchat.com`) - [ ] Zulip Server 13.x - [ ] Zulip Server 12.x - [ ] Zulip Server 11.x - [ ] Zulip Server 10.x or older - [x] Other or not sure  Development
-
-- **Issue #40976** (2026-12-14): **Re-subscribing to a channel before the deferred_work queue catches up marks new messages as read**
-  *Symptoms*: <p>When a user unsubscribes from a channel, <code>send_subscription_remove_events</code> (in <code>zerver/actions/streams.py</code>) queues a <code>mark_stream_messages_as_read</code> event on the <code>deferred_work</code> queue. When <code>DeferredWorker</code> later processes it, it calls <code>do_mark_stream_messages_as_read</code> for each channel without checking whether the user is still unsubscribed.</p>  <p>So if the user re-subscribes before the worker gets to the event, all their unread messages in that channel get marked as read, including messages that arrived after they re-subscribed. Nothing tells the user this happened; their unread count just drops.</p>  <p>The delay can be long: on a default install, realm exports and Slack imports run on the same <code>deferred_work</code> queue (unless <code>dedicated_deferred_work_high_latency_queue</code> is enabled), and those can take many minutes.</p>  <p><strong>Steps to reproduce:</strong></p> <ol>   <li>Stop the <code>deferred_work</code> worker (or start a realm export to keep it busy).</li>   <li>Unsubscribe from a channel, then subscribe to it again.</li>   <li>Have another user send some messages to that channel. They show as unread.</li>   <li>Start the worker again.</li> </ol>  <p><strong>Expected:</strong> The messages stay unread, since the user is subscribed to the channel.</p>  <p><strong>Actual:</strong> All unread messages in the channel are marked as read.</p>  <p><strong>Possible fix:</strong> In <cod
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1231,518 +1231,203 @@ def check_rabbitmq_queues() -> None:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0dfbaa3d` (2026-12-15)
-**Commit Message**: email_mirror: Fix the text of attached emails being dropped.
+### Incident Patch 1: `08237228` (2026-12-17)
+**Commit Message**: zilencer: Fix 500 for test notifications with invalid base_payload.
 
-When an email had a body of its own, the text of any email attached
-to it was dropped. So a note forwarding an email as an attachment was
-posted without the email, or as "(No email body)" if the note was
-blank or only a signature. A mailing list post that Mailman's DMARC
-mitigation wrapped with an explanation was posted as only the
-explanation.
+The bouncer accepted any dict as a test notification's
+`base_payload`, then read the realm's name and URL from it. A remote
+server that sent `{}` got a 500 error.
 
-Attached emails are now quoted after the body, starting with their
-From and Subject. That includes the posts in a mailing list's MIME
-digest, and an original email that an email client attaches to a
-reply, which can't be reliably told apart from a forwarded one.
+Validate those fields with a Pydantic model, so a missing or
+non-string value gets a 400 error. Other fields still pass through
+to the device unchanged.
 
-An email with no body of its own and a single inline attached email,
-like a post that Mailman wrapped without an explanation, is still
-posted as that email's text. A body of only blank lines or a footer
-now counts as no body for this. Other attached emails, like an email
-forwarded as an attachment with no note, are now quoted even then,
-so that their sender is shown.
+Signed-off-by: Prakhar Pratyush <[REDACTED_EMAIL]>
 
-Footers are removed from each email separately, so that one email's
-footer can't cut off the emails quoted after it. Code blocks that an
-email's text leave
-
-**File**: `starlight_help/src/content/docs/message-a-channel-by-email.mdx` (modified, +3/-2)
+**File**: `zerver/tests/test_push_notifications.py` (modified, +50/-0)
 ```diff
-@@ -58,8 +58,9 @@ API](/api/send-message).
- <ChannelSettingsNavbarTip />
- 
- The email subject will become the Zulip [topic](/help/introduction-to-topics),
--and the email body will become the Zulip message. Note that it may take up to
--one minute for the message to show up in Zulip.
-+and the email body will become the Zulip message. Any attached emails (e.g.,
-+an email forwarded as an attachment) will be quoted after the body. Note that it
-+may take up to one minute for the message to show up in Zulip.
- 
- When sending a test email, be aware that an email with nothing in the body
- and no attachments will not result in a Zulip message.
-```
-
-**File**: `zerver/lib/email_mirror.py` (modified, +135/-27)
-```diff
-@@ -33,7 +33,7 @@
- )
- from zerver.lib.exceptions import JsonableError, RateLimitedError
- from zerver.lib.markdown import get_markdown_link_for_url
--from zerver.lib.markdown.fenced_code import close_unclosed_fences
-+from zerver.lib.markdown.fenced_code import close_unclosed_fences, wrap_in_quote_block
- from zerver.lib.markdown.from_html import convert_html_to_markdown
- from zerver.lib.message import normalize_body, truncate_topic
- from zerver.lib.rate_limiter import RateLimitedObject
-@@ -181,14 +181,16 @@ def construct_zulip_body(
- ) -> str:
-     decode_attached_emails(message)
-     postamble = extract_and_upload_attachments(message, realm, sender)
--    body = extract_body(message, include_quotes, prefer_text, has_attachments=postamble != "")
--    # Remove null characters, since Zulip will reject
--    body = body.replace("\x00", "")
--    if not include_footer:
--        body = filter_footer(body)
--    # Close any code block that the body leaves open, so that the
--    # attachment links after it aren't posted inside it.
--    body = close_unclosed_fences(body, realm.default_code_block_language)
-+    body = extract_email_text(
-+        message,
-+        realm,
-+        include_quotes=include_quotes,
-+        prefer_text=prefer_text,
-+        include_footer=include_footer,
-+        # The attachments are still worth posting, with a placeholder
-+        # for the body.
-+        allow_empty_body=postamble != "",
-+    )
- 
-     if not body.rstrip():
-         body = "(No email body)"
-@@ -267,8 +269,7 @@ def iter_non_multipart_parts(part: MIMEPart) -> Iterator[MIMEPart]:
- 
- def iter_body_candidates(message: EmailMessage) -> Iterator[MIMEPart]:
-     for part in iter_non_multipart_parts(message):
--        # Parts with a filename are uploaded as attachments by
--        # extract_and_upload_attachments.
-+        # Parts with a filename are attachments, not this email's body.
-         if not part.get_filename():
-             yield part
- 
-@@ -349,30 +350,135 @@ def decode_attached_emails(message: EmailMessage) -> None:
+@@ -192,6 +192,56 @@ def test_send_test_push_notification_bouncer_without_legacy_fields(self) -> None
+             "This is a test notification from Zulip Dev (http://zulip.testserver).",
          )
  
- 
-+def is_inline(part: MIMEPart) -> bool:
-+    # Email clients attach an email as a file, such as when forwarding
-+    # it as an attachment, while Mailman wraps a mailing list post
-+    # inline.
-+    return part.get_content_disposition() != "attachment" and part.get_filename() is None
-+
-+
-+def extract_email_text(
-+    message: EmailMessage,
-+    realm: Realm,
-+    *,
-+    include_quotes: bool,
-+    prefer_text: bool,
-+    include_footer: bool,
-+    allow_empty_body: bool,
-+) -> str:
-+    """Returns the text of the email's body and of the emails attached
-+    to it. Like extract_body, rejects an email whose body and attached
-+    emails are all empty, unless allow_empty_body is set.
-+    """
-+    attached_emails = [
-+        (part, attached_email)
-+        for part in iter_non_multipart_parts(message)
-+        if (attached_email := get_attached_email(part)) is not None
-+    ]
-+    body = extract_body(
-+        message,
-+        include_quotes,
-+        prefer_text,
-+        allow_empty_body=allow_empty_body or len(attached_emails) > 0,
-+    )
-+    # Remove null characters, since Zulip will reject
-+    body = body.replace("\x00", "")
-+    if not include_footer:
-+        body = filter_footer(body)
-+
-+    # A mailing list post that Mailman wrapped for DMARC is an inline
-+    # attached email. It's posted unquoted, as the email's text, if the
-+    # email has no body of its own.
-+    if body.strip() == "" and len(attached_emails) == 1 and is_inline(attached_emails[0][0]):
-+        sections = [
-+            extract_email_text(
-+                attached_emails[0][1],
-+                realm,
-+                include_quotes=include_quotes,
-+                prefer_text=prefer_text,
-+                include_footer=include_footer,
-+                allow_empty_body=True,
-+            )
-+        ]
-+    else:
-+        sections = [
-+            body,
-+            *(
-+                quote_attached_email(
-+                    attached_email,
-+                    realm,
-+                    include_quotes=include_quotes,
-+                    prefer_text=prefer_text,
-+                    include_footer=include_footer,
-+                )
-+                for _, attached_email in attached_emails
++    def test_send_test_push_notification_bouncer_invalid_base_payload(self) -> None:
++        user = self.example_user("cordelia")
++        remote_device = RemotePushDeviceToken.objects.create(
++            server=self.server,
++            user_uuid=str(user.uuid),
++            token="abcd",
++            kind=RemotePushDeviceToken.APNS,
++            ios_app_id="org.zulip.Zulip",
++        )
++        payload = {
++            "realm_uuid": str(user.realm.uuid),
++            "user_uuid": str(user.uuid),
++            "user_id": user.id,
++            "token": remote_device.token,
++            "token_kind": remote_device.kind,
++        }
++        base_payload = get_base_payload(user)
++        invalid_base_payloads_and_errors = [
++            ({}, 'request["base_payload"]["realm_name"] field is missing: Field required'),
++            (
++                {**base_payload, "realm_name": None},
++                'request["base_payload"]["realm_name"] is not a string',
++            ),
++            (
++                {**base_payload, "realm_url": 1},
++                'request["base_payload"]["realm_url"] is not a string',
++            ),
++            (
++                {
++                    key: value
++                    for key, value in base_payload.items()
++                    if key not in ["realm_url", "realm_uri"]
++                },
++                'Invalid request["base_payload"]: Value error, Missing realm_url',
 +            ),
 +        ]
++        with mock.patch(
++            "zerver.lib.push_notifications.send_apple_push_notification"
++        ) as mock_send_apple_push_notification:
++            for invalid_base_payload, expected_error in invalid_base_payloads_and_errors:
++                result = self.uuid_post(
++                    self.server_uuid,
++                    "/api/v1/remotes/push/test_notification",
++                    {**payload, "base_payload": invalid_base_payload},
++                    subdomain="",
++                    content_type="application/json",
++                )
++                self.assert_json_error(result, expected_error)
++        mock_send_apple_push_notification.assert_not_called()
 +
-+    text = "\n\n".join(
-+        # Close any code block that a section leaves open, so that what
-+        # comes after it, like the next section or the attachment links,
-+        # isn't posted inside it.
-+        close_unclosed_fences(section.rstrip(), realm.default_code_block_language)
-+        for section in sections
-+        if section.strip()
-+    )
-+    if text == "" and len(attached_emails) > 0 and not allow_empty_body:
-+        # extract_body allowed an empty body only because of the
-+        # attached emails, which turned out to be empty too.
-+        raise ZulipEmailForwardUserError("Email has no nonempty body sections; ignoring.")
-+    return text
-+
-+
-+def get_header_text(message: Em
+     def test_send_test_push_notification_api_no_bouncer_config(self) -> None:
+         """
+         Tests the endpoint on a server that doesn't use the bouncer, due to having its
 ```
 
-**File**: `zerver/tests/test_email_mirror.py` (modified, +422/-3)
+**File**: `zilencer/views.py` (modified, +18/-2)
 ```diff
-@@ -1340,7 +1340,7 @@ def test_receive_only_html_with_attached_email(self) -> None:
-         )
+@@ -800,13 +800,29 @@ def delete_duplicate_registrations(
+     return deduplicated_registrations_to_return
  
-         attached_email = EmailMessage()
--        attached_email.set_content("Attached email text that should get skipped.")
-+        attached_email.set_content("Attached email text")
-         incoming_valid_message.add_attachment(attached_email)
  
-         incoming_valid_message["Subject"] = "TestStreamEmailMessages subject"
-@@ -1351,7 +1351,311 @@ def test_receive_only_html_with_attached_email(self) -> None:
-         process_message(incoming_valid_message)
-         message = most_recent_message(user_profile)
++class TestNotificationBasePayload(BaseModel):
++    realm_name: str
++    realm_url: str | None = None
++    # TODO/compatibility: Servers older than 9.0 send only realm_uri, not realm_url.
++    realm_uri: str | None = None
++
++    # The bouncer sends the whole base payload on to the device.
++    model_config = ConfigDict(extra="allow")
++
++    @model_validator(mode="after")
++    def validate_terms(self) -> "TestNotificationBasePayload":
++        if self.realm_url is None and self.realm_uri is None:
++            raise ValueError("Missing realm_url")
++        return self
++
++
+ class TestNotificationPayload(BaseModel):
+     token: str
+     token_kind: int
+     user_id: int
+     user_uuid: str
+     realm_uuid: str | None = None
+-    base_payload: dict[str, Any]
++    base_payload: TestNotificationBasePayload
  
--        self.assertEqual(message.content, "**Test html message**")
-+        self.assertEqual(
-+            message.content, "**Test html message**\n\n```quote\nAttached email text\n```"
-+        )
-+
-+    def test_receive_attached_email(self) -> None:
-+        """An email attached as a file, like a forwarded email, is quoted
-+        after the body, with its From and Subject headers."""
-+        user_profile = self.example_user("hamlet")
-+        self.login_user(user_profile)
-+        self.subscribe(user_profile, "Denmark")
-+        stream = get_stream("Denmark", user_profile.realm)
-+        email_token = get_channel_email_token(stream, creator=user_profile, sender=user_profile)
-+        stream_to_address = encode_email_address(stream.name, email_token)
-+
-+        attached_email = EmailMessage()
-+        attached_email["From"] = "alice@example.com"
-+        attached_email["Subject"] = "Attached email subject"
-+        attached_email.set_content("Attached email text")
-+        incoming_valid_message = EmailMessage()
-+        incoming_valid_message.set_content("Test body")
-+        incoming_valid_message.add_attachment(attached_email, filename="Attached email.eml")
-+
-+        incoming_valid_message["Subject"] = "TestStreamEmailMessages subject"
-+        incoming_valid_message["From"] = self.example_email("hamlet")
-+        incoming_valid_message["To"] = stream_to_address
-+        incoming_valid_message["Reply-to"] = self.example_email("othello")
-+
-+        with self.assertNoLogs(logger_name, level="WARNING"):
-+            process_message(incoming_valid_message)
-+        message = most_recent_message(user_profile)
-+
-+        self.assertEqual(
-+            message.content,
-+            "Test body\n\n"
-+            "```quote\n"
-+            "**From:** alice@example.com\n"
-+            "**Subject:** Attached email subject\n\n"
-+            "Attached email text\n"
-+            "```",
-+        )
-+
-+    def test_receive_nested_attached_emails(self) -> None:
-+        user_profile = self.example_user("hamlet")
-+        self.login_user(user_profile)
-+        self.subscribe(user_profile, "Denmark")
-+        stream = get_stream("Denmark", user_profile.realm)
-+        email_token = get_channel_email_token(stream, creator=user_profile, sender=user_profile)
-+        stream_to_address = encode_email_address(stream.name, email_token)
-+
-+        inner_email = EmailMessage()
-+        inner_email["Subject"] = "Inner email subject"
-+        inner_email.set_content("Inner email text")
-+        outer_email = EmailMessage()
-+        outer_email["Subject"] = "Outer email subject"
-+        outer_email.set_content("Outer email text")
-+        outer_email.add_attachment(inner_email)
-+        incoming_valid_message = EmailMessage()
-+        incoming_valid_message.set_content("Test body")
-+        incoming_valid_message.add_attachment(outer_email)
-+
-+        incoming_valid_message["Subject"] = "TestStreamEmailMessages subject"
-+        incoming_valid_message["From"] = self.example_email("hamlet")
-+        incoming_valid_message["To"] = stream_to_address
-+        incoming_valid_message["Reply-to"] = self.example_email("othello")
-+
-+        process_message(incoming_valid_message)
-+        message = most_recent_message(user_profile)
-+
-+        self.assertEqual(
-+            message.content,
-+            "Test body\n\n"
-+            "````quote\n"
-+            "**Subject:** Outer email subject\n\n"
-+            "Outer email text\n\n"
-+            "```quote\n"
-+            "**Subject:** Inner email subject\n\n"
-+            "Inner email text\n"
-+            "```\n"
-+            "````",
-+        )
-+
-+    def test_receive_attached_email_with_attachment(self) -> None:
-+        user_profile = self.example_user("hamlet")
-+        self.login_user(user_profile)
-+        self.subscribe(user_profile, "Denmark")
-+        stream = get_stream("Denmark", user_profile.realm)
-+        email_token = get_channel_email_token(stream, creator=user_profile, sender=user_profile)
-+        stream_to_address = encode_email_address(stream.name, email_token)
-+
-+        attached_email = EmailMessage()
-+        attached_email["Subject"] = "Attached email subject"
-+        attached_email.set_content("Attached email text")
-+        attached_email.add_attachment(
-+            b"Attachment text", maintype="text", subtype="plain", filename="attachment.txt"
-+        )
-+      
+     model_config = ConfigDict(extra="forbid")
+ 
+@@ -829,7 +845,7 @@ def remote_server_send_test_notification(
+     # and the actual format of the test notification is defined on the bouncer, as that
+     # gives us the flexibility to modify it freely, without relying on other servers
+     # upgrading.
+-    base_payload = payload.base_payload
++    base_payload = payload.base_payload.model_dump(exclude_unset=True)
+ 
+     # This is a new endpoint, so it can assume it will only be used by newer
+     # servers that will send user both UUID and ID.
 ```
 
 ---
 
-### Incident Patch 2: `161a4b3c` (2026-12-15)
-**Commit Message**: email_mirror: Fix attachment links posted in an unclosed code block.
+### Incident Patch 2: `bfb1cd17` (2026-12-03)
+**Commit Message**: event_types: Remove unused rendered_description from RealmUpdateEvent.
 
-When an email's text left a code block open, the attachment links
-after it were posted inside that code block, where they don't work.
-That also happened when truncating a long email cut it off inside a
-code block, such as one converted from a <pre> element in an HTML
-email, which put the truncation marker inside it too.
+Nothing sets this field. The realm/update event stopped carrying
+rendered_description at feature level 464; a description change is
+sent as a realm/update_dict event.
 
-Close the code blocks that the email's text leaves open, and truncate
-with truncate_quote_content, which closes the blocks that the cut
-leaves open. It now takes the realm's default code block language,
-which decides how a fence without a language is parsed.
+Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
-This also keeps the marker and links out of the quote blocks that a
-later commit uses for attached emails.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `zerver/lib/compose_reply.py` (modified, +6/-2)
+**File**: `zerver/lib/event_types.py` (modified, +0/-1)
 ```diff
-@@ -49,18 +49,22 @@ def get_measurements_for_quote_and_reply_content(
-     )
+@@ -645,7 +645,6 @@ class RealmUpdateEvent(BaseEvent):
+     op: Literal["update"] = "update"
+     property: str
+     value: bool | int | str | None
+-    rendered_description: str | None = None
  
  
--def truncate_quote_content(content: str, max_length: int) -> str:
-+def truncate_quote_content(
-+    content: str, max_length: int, *, default_language: str | None = None
-+) -> str:
-     """Truncates content like truncate_content does, but closes any fenced
-     block the cut leaves open, before the truncation message. The closing
-     fences need room too, and cutting shorter to make it can leave a
-     different set of blocks open, so this cuts until the result fits.
-+    default_language is the realm's default code block language, used
-+    for fences that don't name a language.
-     """
-     if len(content) <= max_length:
-         return content
- 
-     truncation_length = max_length - len(TRUNCATION_MESSAGE)
-     while truncation_length > 0:
--        truncated_content = close_unclosed_fences(content[:truncation_length])
-+        truncated_content = close_unclosed_fences(content[:truncation_length], default_language)
-         overflow = len(truncated_content) + len(TRUNCATION_MESSAGE) - max_length
-         if overflow <= 0:
-             return truncated_content + TRUNCATION_MESSAGE
-```
-
-**File**: `zerver/lib/email_mirror.py` (modified, +10/-4)
-```diff
-@@ -20,6 +20,7 @@
-     internal_send_private_message,
-     internal_send_stream_message,
- )
-+from zerver.lib.compose_reply import truncate_quote_content
- from zerver.lib.display_recipient import get_display_recipient
- from zerver.lib.email_mirror_helpers import (
-     ZulipEmailForwardError,
-@@ -29,8 +30,9 @@
- )
- from zerver.lib.exceptions import JsonableError, RateLimitedError
- from zerver.lib.markdown import get_markdown_link_for_url
-+from zerver.lib.markdown.fenced_code import close_unclosed_fences
- from zerver.lib.markdown.from_html import convert_html_to_markdown
--from zerver.lib.message import normalize_body, truncate_content, truncate_topic
-+from zerver.lib.message import normalize_body, truncate_topic
- from zerver.lib.rate_limiter import RateLimitedObject
- from zerver.lib.send_email import FromAddress
- from zerver.lib.streams import access_stream_for_send_message
-@@ -180,6 +182,9 @@ def construct_zulip_body(
-     body = body.replace("\x00", "")
-     if not include_footer:
-         body = filter_footer(body)
-+    # Close any code block that the body leaves open, so that the
-+    # attachment links after it aren't posted inside it.
-+    body = close_unclosed_fences(body, realm.default_code_block_language)
- 
-     if not body.rstrip():
-         body = "(No email body)"
-@@ -199,11 +204,12 @@ def construct_zulip_body(
-         postamble = "\n" + postamble
- 
-     # Truncate the content ourselves, to ensure that the attachments
--    # all make it into the body-as-posted
--    body = truncate_content(
-+    # all make it into the body-as-posted, outside of any code block
-+    # that the cut leaves open.
-+    body = truncate_quote_content(
-         body,
-         settings.MAX_MESSAGE_LENGTH - len(preamble) - len(postamble),
--        "\n[message truncated]",
-+        default_language=realm.default_code_block_language,
-     )
-     return preamble + body + postamble
- 
-```
-
-**File**: `zerver/tests/test_compose_reply.py` (modified, +7/-0)
-```diff
-@@ -122,6 +122,13 @@ def test_truncate_quote_content(self) -> None:
-             "```\n" + "c" * 16 + "\n```\n[message truncated]",
-         )
-         self.assertEqual(truncate_quote_content("a" * 50, 10), "\n[message truncated]")
-+        # With quote as the realm's default code block language, a fence
-+        # without a language opens a quote, so the code block in it needs
-+        # closing too.
-+        self.assertEqual(
-+            truncate_quote_content("```\n```python\n" + "c" * 100, 50, default_language="quote"),
-+            "```\n```python\n" + "c" * 8 + "\n```\n```\n[message truncated]",
-+        )
- 
-     def test_compose_quote_and_reply_for_channel_message_truncates_long_content(self) -> None:
-         max_message_length = 10000
-```
-
-**File**: `zerver/tests/test_email_mirror.py` (modified, +59/-0)
-```diff
-@@ -1014,6 +1014,65 @@ def test_message_with_attachment_long_body(self) -> None:
-             f"aaaaaa\n[message truncated]\n[image.png](/user_uploads/{attachment.path_id})"
-         )
- 
-+    def test_message_with_attachment_unclosed_code_block(self) -> None:
-+        user_profile = self.example_user("hamlet")
-+        self.login_user(user_profile)
-+        self.subscribe(user_profile, "Denmark")
-+        stream = get_stream("Denmark", user_profile.realm)
-+        email_token = get_channel_email_token(stream, creator=user_profile, sender=user_profile)
-+        stream_to_address = encode_email_address(stream.name, email_token)
-+
-+        incoming_valid_message = EmailMessage()
-+        incoming_valid_message.set_content("```\ncode")
-+        incoming_valid_message.add_attachment(
-+            b"Attachment text", maintype="text", subtype="plain", filename="attachment.txt"
-+        )
-+
-+        incoming_valid_message["Subject"] = "TestStreamEmailMessages subject"
-+        incoming_valid_message["From"] = self.example_email("hamlet")
-+        incoming_valid_message["To"] = stream_to_address
-+        incoming_valid_message["Reply-to"] = self.example_email("othello")
-+
-+        process_message(incoming_valid_message)
-+
-+        message = most_recent_message(user_profile)
-+        attachment = Attachment.objects.last()
-+        assert attachment is not None
-+        self.assertEqual(
-+            message.content,
-+            f"```\ncode\n```\n\n[attachment.txt](/user_uploads/{attachment.path_id})",
-+        )
-+
-+    def test_message_with_attachment_long_code_block(self) -> None:
-+        user_profile = self.example_user("hamlet")
-+        self.login_user(user_profile)
-+        self.subscribe(user_profile, "Denmark")
-+        stream = get_stream("Denmark", user_profile.realm)
-+        email_token = get_channel_email_token(stream, creator=user_profile, sender=user_profile)
-+        stream_to_address = encode_email_address(stream.name, email_token)
-+
-+        incoming_valid_message = EmailMessage()
-+        incoming_valid_message.set_content("```\n" + "a" * settings.MAX_MESSAGE_LENGTH + "\n```")
-+        incoming_valid_message.add_attachment(
-+            b"Attachment text", maintype="text", subtype="plain", filename="attachment.txt"
-+        )
-+
-+        incoming_valid_message["Subject"] = "TestStreamEmailMessages subject"
-+        incoming_valid_message["From"] = self.example_email("hamlet")
-+        incoming_valid_message["To"] = stream_to_address
-+        incoming_valid_message["Reply-to"] = self.example_email("othello")
-+
-+        process_message(incoming_valid_message)
-+
-+        message = most_recent_message(user_profile)
-+        attachment = Attachment.objects.last()
-+        assert attachment is not None
-+        self.assert_length(message.content, settings.MAX_MESSAGE_LENGTH)
-+        assert message.content.endswith(
-+            "aaaaaa\n```\n[message truncated]\n"
-+            f"[attachment.txt](/user_uploads/{attachment.path_id})"
-+        )
-+
-     def test_message_with_attachment_utf8_filename(self) -> None:
-         user_profile = self.example_user("hamlet")
-         self.login_user(user_profile)
+ class RealmUserCore(BaseEventModel):
 ```
 
 ---
 
-### Incident Patch 3: `06f73280` (2026-12-15)
-**Commit Message**: test_email_mirror: Fix nested attachment test attaching an email.
+### Incident Patch 3: `52a266c1` (2026-12-03)
+**Commit Message**: api-docs: Document that orig_rendered_content can be null.
 
-test_message_with_valid_nested_attachment was written to cover an
-attachment inside a nested multipart part. Since bff3dcadc8 migrated
-it to the new email API, add_attachment has attached that part as an
-email (message/rfc822) instead.
+A message's rendered content is null in the database if a data
+import failed to render it. Editing such a message sends that null
+as orig_rendered_content in the update_message event, and stores it
+as prev_rendered_content in the message's edit_history.
 
-The following commits change how attached emails are posted, which
-this test isn't meant to cover.
+Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `zerver/tests/test_email_mirror.py` (modified, +2/-1)
+**File**: `zerver/openapi/zulip.yaml` (modified, +8/-0)
 ```diff
-@@ -1082,7 +1082,8 @@ def test_message_with_valid_nested_attachment(self) -> None:
-             subtype="png",
-             filename="image.png",
-         )
--        incoming_valid_message.add_attachment(nested_multipart)
-+        incoming_valid_message.make_mixed()
-+        incoming_valid_message.attach(nested_multipart)
+@@ -3070,12 +3070,16 @@ paths:
+                                     immediately prior to this edit, in the original [Zulip-flavored Markdown](/help/format-your-message-using-markdown) format.
+                                 orig_rendered_content:
+                                   type: string
++                                  nullable: true
+                                   description: |
+                                     Only present if this event changed the message content.
  
-         incoming_valid_message["Subject"] = "Subject"
-         incoming_valid_message["From"] = self.example_email("hamlet")
+                                     The original content of the message with ID `message_id`
+                                     immediately prior to this edit, rendered as HTML.
+ 
++                                    Will be `null` if the server had not rendered that content,
++                                    which is possible for messages from a data import.
++
+                                     See [Markdown message formatting](/api/message-formatting) for details on Zulip's HTML format.
+                                 content:
+                                   type: string
+@@ -29905,11 +29909,15 @@ components:
+                   edit event.
+               prev_rendered_content:
+                 type: string
++                nullable: true
+                 description: |
+                   Only present if message's content was edited.
+ 
+                   The rendered HTML representation of `prev_content`.
+ 
++                  Will be `null` if the server had not rendered that content,
++                  which is possible for messages from a data import.
++
+                   See [Markdown message formatting](/api/message-formatting) for details on Zulip's HTML format.
+               prev_stream:
+                 type: integer
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #41035** (2026-12-16): [ai] Navbar popover tweaks (@pratik-pc)
-- **PR #41028** (closed): Add OpenHands PR review and test generation workflows (@kirthi28-gi)
-- **PR #41027** (2026-12-15): docker: Upgrade docker-postgresql to 18. (@maltokyo)
-- **PR #41025** (2026-12-15): Reject slack user token in favor of bot token (@PieterCK)
-- **PR #41022** (2026-12-15): [ai] email_mirror: Fix the text of attached emails being dropped. (@amanagr)
-- **PR #41019** (2026-12-16): composebox_typeahead: Fix missing topic typeahead in message edit. (@shubham-padia)
+- **PR #41097** (closed): data_import: Handle deleted users' messages from Rocket.Chat. (@dharmeshsgupta)
+- **PR #41089** (closed): Optimize attachment list updates (@naynkalita)
+- **PR #41063** (closed): [ai] reminders: Fix text messages starting with /poll treated as polls. (@Rushikumar-06)
+- **PR #41061** (closed): github: Add option to omit repository name from discussion topics (@nirbhay67)
+- **PR #41060** (2026-12-17): docs: Add notes with link to blog post for GSoC 2027 participation. (@laurynmm)
+- **PR #41057** (closed): Channel folders rename unarchive (@0xshellghost)
 
 ---
 
@@ -1762,31 +1447,58 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. email_mirror: Fix the text of attached emails being dropped.
+## X. zilencer: Fix 500 for test notifications with invalid base_payload.
 
 **RULE**:
-When implementing operations in `starlight_help/src/content/docs/message-a-channel-by-email.mdx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zulip/zulip. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `zerver/tests/test_push_notifications.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zulip/zulip. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0dfbaa3d`: email_mirror: Fix the text of attached emails being dropped.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `08237228`: zilencer: Fix 500 for test notifications with invalid base_payload.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `starlight_help/src/content/docs/message-a-channel-by-email.mdx`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `zerver/tests/test_push_notifications.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-and the email body will become the Zulip message. Any attached emails (e.g.,
-an email forwarded as an attachment) will be quoted after the body. Note that it
-may take up to one minute for the message to show up in Zulip.
+    def test_send_test_push_notification_bouncer_invalid_base_payload(self) -> None:
+        user = self.example_user("cordelia")
+        remote_device = RemotePushDeviceToken.objects.create(
+            server=self.server,
+            user_uuid=str(user.uuid),
+            token="abcd",
+            kind=RemotePushDeviceToken.APNS,
+            ios_app_id="org.zulip.Zulip",
+        )
+        payload = {
+            "realm_uuid": str(user.realm.uuid),
+            "user_uuid": str(user.uuid),
+            "user_id": user.id,
+            "token": remote_device.token,
+            "token_kind": remote_device.kind,
+        }
+        base_payload = get_base_payload(user)
+        invalid_base_payloads_and_errors = [
+            ({}, 'request["base_payload"]["realm_name"] field is missing: Field required'),
+            (
+                {**base_payload, "realm_name": None},
+                'request["base_payload"]["realm_name"] is not a string',
+            ),
+            (
+                {**base_payload, "realm_url": 1},
+                'request["base_payload"]["realm_url"] is not a string',
+            ),
+            (
+                {
+                    key: value
+                    for
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-and the email body will become the Zulip message. Note that it may take up to
-one minute for the message to show up in Zulip.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0dfbaa3d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `08237228` are properly handled with clean fallback behavior.

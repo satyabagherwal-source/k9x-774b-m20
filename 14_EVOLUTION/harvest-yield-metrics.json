@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T00:41:17.831Z",
-  "total_cycles_completed": 19252,
-  "total_learnings_persisted": 19252,
-  "total_rules_promoted": 16300,
+  "last_updated": "2026-12-20T00:52:20.979Z",
+  "total_cycles_completed": 19254,
+  "total_learnings_persisted": 19254,
+  "total_rules_promoted": 16301,
   "history": [
-    {
-      "timestamp": "2026-12-19T06:43:29.647Z",
-      "repository": "astral-sh/uv",
-      "learningId": "learn-github-astral-sh-uv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T06:43:35.701Z",
-      "repository": "rafsoh/dimeApp",
-      "learningId": "learn-github-rafsoh-dimeapp",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T06:43:39.751Z",
       "repository": "freenet/freenet-core",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-20T00:41:17.831Z",
       "repository": "risingwavelabs/risingwave",
       "learningId": "learn-github-risingwavelabs-risingwave",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T00:52:11.317Z",
+      "repository": "LoyalAI/Underdog-Saluki-27B-1.0",
+      "learningId": "learn-huggingface-conwayresearch-underdog-saluki-27b-1-0",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T00:52:20.979Z",
+      "repository": "zulip/zulip",
+      "learningId": "learn-github-zulip-zulip",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

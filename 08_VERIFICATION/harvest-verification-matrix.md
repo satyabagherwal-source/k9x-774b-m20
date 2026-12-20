@@ -20489,3 +20489,5 @@
 | `CYCLE-20261220-EBUD` | `2026-12-20T00:41:05.653Z` | `GitoxideLabs/gitoxide` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15066` | Yes (`cffd68c6...`) |
 | `CYCLE-20261220-EFFQ` | `2026-12-20T00:41:10.310Z` | `maotoumao/MusicFree` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15067` | Yes (`7a12cfd5...`) |
 | `CYCLE-20261220-EL89` | `2026-12-20T00:41:17.817Z` | `risingwavelabs/risingwave` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15068` | Yes (`8cea7fc7...`) |
+| `CYCLE-20261220-SLGL` | `2026-12-20T00:52:11.301Z` | `LoyalAI/Underdog-Saluki-27B-1.0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-conwayresearch-underdog-saluki-27b-1.0-learnings.md` | Yes (`2aaf91d1...`) |
+| `CYCLE-20261220-SSX5` | `2026-12-20T00:52:20.969Z` | `zulip/zulip` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15069` | Yes (`9062c4d7...`) |

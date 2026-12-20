@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-20T00:41:27.821Z",
+  "last_updated": "2026-12-20T00:52:29.181Z",
   "total_records": 4495,
   "domains": {
     "A": {
@@ -10310,8 +10310,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "afecee3fa4d63799f94cf4182bc80eacd0b5e697f1d8dd88df1d4fbae61da302",
-      "created_at": "2026-12-16T06:38:02.536Z"
+      "content_hash": "e96c5c8b1f9ebc688d19a493cc209e1e6abf0a391f90ad6bd3347b6cd0a0b4ef",
+      "created_at": "2026-12-20T00:52:27.517Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -12797,8 +12797,8 @@
       "title": "Architecture Intelligence: zulip/zulip Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-architecture-intelligence-zulip-zulip-core-invariants.md",
       "repository": "zulip/zulip",
-      "content_hash": "a4ee79c3ce07fb5c9a9ee7432af32f64c56a2083da105504abe6c75858b664ff",
-      "created_at": "2026-12-13T10:22:10.921Z"
+      "content_hash": "afdccf609ece10ec5c90135d25d74e5fefdfe0d35c613ca937b9f58b76e71ba4",
+      "created_at": "2026-12-20T00:52:21.670Z"
     },
     "domain_intelligence-architecture-intelligence-opentofu-opentofu-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-opentofu-opentofu-core-invariants",
@@ -17286,8 +17286,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "bf6897abf56b8152f47c6cc8ed82a0e6a08be02d21d4c210f2f1a2344658000a",
-      "created_at": "2026-12-19T19:48:51.895Z"
+      "content_hash": "0edf871afe4eab2d37b0bdf863bb92cac64e640a7b2d1ce0a49e91e0e9c87c3e",
+      "created_at": "2026-12-20T00:52:29.181Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -20136,8 +20136,8 @@
       "title": "Research & Knowledge Intelligence: hf-conwayresearch-underdog-saluki-27b-1.0-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-conwayresearch-underdog-saluki-27b-1-0-learnings-research-knowledge-intellige.md",
       "repository": "hf-conwayresearch-underdog-saluki-27b-1.0-learnings",
-      "content_hash": "c18d1b18b7e749110c13abfc2076240553af45b17f5dc5f1686d2eb2550c8ae8",
-      "created_at": "2026-12-14T07:57:43.714Z"
+      "content_hash": "6b67d96221446597c64b9de69738aeaad02f788bb23cd7df47f29576914dd717",
+      "created_at": "2026-12-20T00:52:25.327Z"
     },
     "domain_intelligence-technical-construction-intelligence-zleap-ai-sag-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zleap-ai-sag-learnings-core-invariants",
@@ -49033,8 +49033,8 @@
       "title": "Research & Knowledge Intelligence: LoyalAI/Underdog-Saluki-27B-1.0 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-conwayresearch-underdog-saluki-27b-1-0-research-knowledge-intelligence-loyala.md",
       "repository": "LoyalAI/Underdog-Saluki-27B-1.0",
-      "content_hash": "64ec490853b2e015cb7289dec4ae70cd39b82c851fc0ccfbb7191ed175f648d7",
-      "created_at": "2026-12-14T07:57:25.236Z"
+      "content_hash": "b392cf063fde41d40eb05b7b7db5c12f9680f8aa1f46220e4c104985cd14f2dd",
+      "created_at": "2026-12-20T00:52:11.649Z"
     },
     "domain_intelligence-quality-verification-intelligence-kividbio-kividb-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-kividbio-kividb-core-invariants",

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-20T00:41:26.785Z",
+  "updated_at": "2026-12-20T00:52:26.724Z",
   "stats": {
-    "total_discovered": 20570,
-    "approved_pending_harvest": 19574,
+    "total_discovered": 20576,
+    "approved_pending_harvest": 19579,
     "harvested_count": 0,
-    "rejected_count": 996,
+    "rejected_count": 997,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19536,
+      "COMMUNITY_AND_EXPERT": 19542,
       "OFFICIAL_DOCUMENTATION": 598,
       "STANDARDS_AND_SPECIFICATIONS": 245,
       "ENGINEERING_BLOGS": 12,
@@ -445598,6 +445598,131 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/maotoumao-musicfree-learnings.md",
         "fileName": "maotoumao-musicfree-learnings.md"
+      }
+    },
+    "SRC-39D5BABCF637": {
+      "id": "SRC-39D5BABCF637",
+      "url": "https://github.com/user-attachments/assets/09efd9c9-681b-4b86-bf67-47a68a6c0777",
+      "title": "https://github.com/user-attachments/assets/09efd9c9-681b-4b86-bf67-47a68a6c0777",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T00:52:25.870Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zulip-zulip-learnings.md",
+        "fileName": "zulip-zulip-learnings.md"
+      }
+    },
+    "SRC-33CB4D300AAA": {
+      "id": "SRC-33CB4D300AAA",
+      "url": "https://github.com/user-attachments/assets/3acbefb6-ce5c-47d1-898d-e4f503aae1f0",
+      "title": "https://github.com/user-attachments/assets/3acbefb6-ce5c-47d1-898d-e4f503aae1f0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T00:52:26.003Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zulip-zulip-learnings.md",
+        "fileName": "zulip-zulip-learnings.md"
+      }
+    },
+    "SRC-7E08A24101E7": {
+      "id": "SRC-7E08A24101E7",
+      "url": "https://github.com/user-attachments/assets/e429bcfa-8b3a-4234-aa91-4a4022cfa2dc",
+      "title": "https://github.com/user-attachments/assets/e429bcfa-8b3a-4234-aa91-4a4022cfa2dc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T00:52:26.157Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zulip-zulip-learnings.md",
+        "fileName": "zulip-zulip-learnings.md"
+      }
+    },
+    "SRC-B1C69EF464F4": {
+      "id": "SRC-B1C69EF464F4",
+      "url": "https://github.com/user-attachments/assets/e5a20bc1-dd2f-420f-b46e-747a6199a622",
+      "title": "https://github.com/user-attachments/assets/e5a20bc1-dd2f-420f-b46e-747a6199a622",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T00:52:26.309Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zulip-zulip-learnings.md",
+        "fileName": "zulip-zulip-learnings.md"
+      }
+    },
+    "SRC-27BAF6E76508": {
+      "id": "SRC-27BAF6E76508",
+      "url": "https://github.com/user-attachments/assets/63f599c0-b586-40e8-8783-6179a94c2087",
+      "title": "https://github.com/user-attachments/assets/63f599c0-b586-40e8-8783-6179a94c2087",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T00:52:26.444Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zulip-zulip-learnings.md",
+        "fileName": "zulip-zulip-learnings.md"
+      }
+    },
+    "SRC-F5D4ABC83A52": {
+      "id": "SRC-F5D4ABC83A52",
+      "url": "http://zulip.testserver/",
+      "title": "http://zulip.testserver/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-20T00:52:26.724Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zulip-zulip-learnings.md",
+        "fileName": "zulip-zulip-learnings.md"
       }
     }
   }
