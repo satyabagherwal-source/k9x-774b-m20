@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-20T21:55:41.341Z",
-    "lastVerified": "2026-12-20T21:55:41.341Z",
+    "lastChecked": "2026-12-20T22:06:51.460Z",
+    "lastVerified": "2026-12-20T22:06:51.460Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -145,8 +145,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-20T21:14:07.491Z",
-    "lastVerified": "2026-12-20T21:14:07.491Z",
+    "lastChecked": "2026-12-20T22:06:44.004Z",
+    "lastVerified": "2026-12-20T22:06:44.004Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1812,12 +1812,12 @@
     "officialUrl": "https://github.com/alibaba/zvec",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-19T16:25:28.661Z",
-    "lastVerified": "2026-12-19T16:25:28.661Z",
+    "lastChecked": "2026-12-20T22:06:45.678Z",
+    "lastVerified": "2026-12-20T22:06:45.678Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-alibaba-zvec",
-    "contentHash": "c69addf2523723c51d10fc8260a579dced03a46bd44064154f0c7fbc4b41bb0a",
+    "contentHash": "b4199a39c75ae270fdbb0dff990fbf6751c912efd75b9b3c846a527197691749",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -1898,8 +1898,8 @@
     "officialUrl": "https://github.com/sigstore/cosign",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-20T15:16:47.992Z",
-    "lastVerified": "2026-12-20T15:16:47.992Z",
+    "lastChecked": "2026-12-20T22:06:39.053Z",
+    "lastVerified": "2026-12-20T22:06:39.053Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-sigstore-cosign",
@@ -6257,9 +6257,9 @@
   "architect-architect": {
     "name": "architect",
     "officialUrl": "https://github.com/architect/architect",
-    "lastChecked": "2026-12-19T19:06:40.935Z",
+    "lastChecked": "2026-12-20T22:06:36.491Z",
     "revisionIdentifier": "9924cd0a",
-    "lastVerified": "2026-12-19T19:06:40.935Z"
+    "lastVerified": "2026-12-20T22:06:36.491Z"
   },
   "greptimeteam-greptimedb": {
     "name": "GreptimeTeam/greptimedb",
@@ -6933,9 +6933,9 @@
   "futurice-pepperoni-app-kit": {
     "name": "pepperoni-app-kit",
     "officialUrl": "https://github.com/futurice/pepperoni-app-kit",
-    "lastChecked": "2026-12-17T11:58:24.944Z",
+    "lastChecked": "2026-12-20T22:06:33.921Z",
     "revisionIdentifier": "f58c1410",
-    "lastVerified": "2026-12-17T11:58:24.944Z"
+    "lastVerified": "2026-12-20T22:06:33.921Z"
   },
   "kubeshark-kubeshark": {
     "name": "kubeshark/kubeshark",
@@ -8090,12 +8090,12 @@
     "revisionIdentifier": "7cfad537"
   },
   "atanunq-viu": {
-    "name": "atanunq/viu",
+    "name": "viu",
     "officialUrl": "https://github.com/atanunq/viu",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-19T04:31:24.775Z",
-    "lastVerified": "2026-12-19T04:31:24.775Z",
+    "lastChecked": "2026-12-20T22:06:28.941Z",
+    "lastVerified": "2026-12-20T22:06:28.941Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-atanunq-viu",
@@ -8104,7 +8104,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "c88a5bad"
   },
   "hf-conwayresearch-underdog-saluki-27b-1.0": {
     "name": "LoyalAI/Underdog-Saluki-27B-1.0",
@@ -10288,9 +10289,9 @@
   "berkaycubuk-kitsune": {
     "name": "kitsune",
     "officialUrl": "https://github.com/berkaycubuk/kitsune",
-    "lastChecked": "2026-12-15T04:14:17.624Z",
+    "lastChecked": "2026-12-20T22:06:31.454Z",
     "revisionIdentifier": "616da5b1",
-    "lastVerified": "2026-12-15T04:14:17.624Z"
+    "lastVerified": "2026-12-20T22:06:31.454Z"
   },
   "simonschubert-kai": {
     "name": "SimonSchubert/Kai",

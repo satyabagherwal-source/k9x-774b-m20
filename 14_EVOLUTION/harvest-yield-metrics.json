@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T21:55:37.408Z",
-  "total_cycles_completed": 19384,
-  "total_learnings_persisted": 19384,
-  "total_rules_promoted": 16411,
+  "last_updated": "2026-12-20T22:06:47.497Z",
+  "total_cycles_completed": 19385,
+  "total_learnings_persisted": 19385,
+  "total_rules_promoted": 16412,
   "history": [
-    {
-      "timestamp": "2026-12-19T19:20:04.618Z",
-      "repository": "Ontos-AI/knowhere",
-      "learningId": "learn-github-ontos-ai-knowhere",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T19:20:06.489Z",
       "repository": "Bitterbot-AI/bitterbot-desktop",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-20T21:55:37.408Z",
       "repository": "kotest/kotest",
       "learningId": "learn-github-kotest-kotest",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T22:06:47.497Z",
+      "repository": "alibaba/zvec",
+      "learningId": "learn-github-alibaba-zvec",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

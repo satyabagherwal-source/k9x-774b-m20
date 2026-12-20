@@ -20638,3 +20638,4 @@
 | `CYCLE-20261220-HD37` | `2026-12-20T21:43:09.955Z` | `agent-of-empires/agent-of-empires` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15174` | Yes (`a3b90445...`) |
 | `CYCLE-20261220-XA22` | `2026-12-20T21:55:32.522Z` | `pamburus/hl` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15175` | Yes (`c077dae0...`) |
 | `CYCLE-20261220-XDTG` | `2026-12-20T21:55:37.396Z` | `kotest/kotest` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15176` | Yes (`f0af3d1a...`) |
+| `CYCLE-20261220-BQV3` | `2026-12-20T22:06:47.487Z` | `alibaba/zvec` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15177` | Yes (`b4199a39...`) |

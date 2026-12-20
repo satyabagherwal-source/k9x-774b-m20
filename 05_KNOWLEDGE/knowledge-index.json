@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-20T21:55:47.860Z",
+  "last_updated": "2026-12-20T22:06:55.981Z",
   "total_verified_learnings": 9376,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38900,
+  "total_items": 38903,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -217553,8 +217553,8 @@
       "slug": "alibaba-zvec",
       "platform": "github",
       "source_url": "https://github.com/alibaba/zvec",
-      "source_version": "bb835928",
-      "content_hash": "c69addf2523723c51d10fc8260a579dced03a46bd44064154f0c7fbc4b41bb0a",
+      "source_version": "731f1199",
+      "content_hash": "b4199a39c75ae270fdbb0dff990fbf6751c912efd75b9b3c846a527197691749",
       "dossier_path": "07_PROJECT_LEARNING/alibaba-zvec-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/alibaba-zvec-learnings.md",
       "promoted_rules": [
@@ -217667,6 +217667,11 @@
           "number": 15007,
           "title": "budget KMeans and enable paged coarse training for BufferPool inputs",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15177,
+          "title": "allow cancelling an in-progress collection optimize",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -217674,7 +217679,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T16:25:29.743Z",
+      "verified_at": "2026-12-20T22:06:47.019Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -217728,10 +217733,10 @@
       "relative_path": "08_VERIFICATION/alibaba-zvec-verification-protocol-empirical-defect-shield-for-alibaba-zvec.md",
       "title": "Verification Protocol: Empirical Defect Shield for alibaba/zvec",
       "repository": "alibaba/zvec",
-      "source_version": "bb835928",
-      "content_hash": "037d85964c39247f26e31b9e9469463b159cb11a10477d47f8a8aa6fb6e15c40",
+      "source_version": "731f1199",
+      "content_hash": "b984b411414a21f0b6fdc47c135548ffb95e77e21a252f2bfc9602f6876fc29c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T16:25:31.079Z"
+      "persisted_at": "2026-12-20T22:06:48.613Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-paraphrase-multilingual": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-paraphrase-multilingual",
@@ -217801,9 +217806,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for alibaba-zvec-learnings",
       "repository": "alibaba-zvec-learnings",
       "source_version": "HEAD",
-      "content_hash": "b9eef8f6d29acd3ad447e907a554a2e628cd5384661aec61d3d42919e3b3be61",
+      "content_hash": "cc1cfade35f7e5de0cebb76a39e185758371c827a9500ce468055802f6870e90",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T07:34:32.834Z"
+      "persisted_at": "2026-12-20T22:06:52.875Z"
     },
     "learn-huggingface-google-electra-base-discriminator": {
       "learning_id": "learn-huggingface-google-electra-base-discriminator",
@@ -222840,9 +222845,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "3475bd7ef8b846d211956949c817c62c6361c85ab8eaba05481c4ce2ba4d4879",
+      "content_hash": "ab652a2d7d5de29e0a406d3950b49f7ef2bf37ffbb1b761ed3638eaf41f5b675",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T19:23:29.226Z"
+      "persisted_at": "2026-12-20T22:06:55.719Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -222852,9 +222857,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "de461daea6194f6e451b7461f7549f4f4201d93269ce25a361b4272b3411176f",
+      "content_hash": "db6b742972af5dbd1ba3399fd6f3aa968b8d1bdb7972c97a4a9262e0c0f70e63",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T19:23:29.522Z"
+      "persisted_at": "2026-12-20T22:06:55.981Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -237025,9 +237030,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "e0fed1ff1decbcb69dfab07483d27b06395db87a3853e5d2158b7713ab71930c",
+      "content_hash": "24f7ba47e58c491bb6992dac46395c60241e6424b62cf2bfee6a49740551d11b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T21:01:16.775Z"
+      "persisted_at": "2026-12-20T22:06:54.218Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -237037,9 +237042,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "7e2d0018a64837f5e530b8c69be7c0a3f3b094bef32125eea38940f28f2c9ccb",
+      "content_hash": "4744045286be4ee212e5d92cdb8621d017fe68639c64a40bf0110edabafe8694",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T21:01:17.100Z"
+      "persisted_at": "2026-12-20T22:06:54.476Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -280635,10 +280640,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-alibaba-zvec-technical-construction-intelligence-alibaba-zvec-core-invariants.md",
       "title": "Technical Construction Intelligence: alibaba/zvec Core Invariants",
       "repository": "alibaba/zvec",
-      "source_version": "bb835928",
-      "content_hash": "650e3fe217eb1f3ecf67061fb312729051c0b386e72a49408eea443ba94c3f98",
+      "source_version": "731f1199",
+      "content_hash": "38bb4c427b2c9d3dbb26c978ea4a66dc77157a09af76a7d5743e923dc967ba5c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T16:25:30.709Z"
+      "persisted_at": "2026-12-20T22:06:48.219Z"
     },
     "domain_intelligence-technical-construction-intelligence-fb55-htmlparser2-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-fb55-htmlparser2-learnings-core-invariants",
@@ -331833,9 +331838,9 @@
       "title": "Technical Construction Intelligence: alibaba-zvec-learnings Core Invariants",
       "repository": "alibaba-zvec-learnings",
       "source_version": "HEAD",
-      "content_hash": "62b912277a9e79c98cf8c587701c4da5ec6fd9dfcf347cac52cfdec18fa68bf2",
+      "content_hash": "3f46106b6c76ee7a1aedbf359b0df53a947a49983dd66c0f2c5e0b6b91deca4e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T02:05:08.065Z"
+      "persisted_at": "2026-12-20T22:06:52.612Z"
     },
     "rule-9637": {
       "learning_id": "rule-9637",
@@ -460649,13 +460654,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-ZHKL-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-BVTQ-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "ff6780206c15ebb08c919a00e872b123ebbcd2054db0c06a6b65aaf4a07a6732",
+      "content_hash": "d5b92839173df0e81a0c405cb79bc70a5743404a653c3e4ba6b1eaf96b9c30b9",
       "domain_letter": "D",
-      "persisted_at": "2026-12-20T21:01:16.342Z"
+      "persisted_at": "2026-12-20T22:06:53.923Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -482300,13 +482305,13 @@
       "item_id": "candidate_directive-docs-fix-typos-in-readme",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-HQ7U-docs-fix-typos-in-readme.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-BWYA-docs-fix-typos-in-readme.md",
       "title": "docs: fix typos in README",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "c9574d36293bbd8010a8a7d63a345664298ffdea2177d64e8e4c45834653fc6a",
+      "content_hash": "4f48370afc6b5f56045cabe236ceb49f94d03bdd39f65d4f306de5a1d396417a",
       "domain_letter": "I",
-      "persisted_at": "2026-12-20T19:23:28.891Z"
+      "persisted_at": "2026-12-20T22:06:55.378Z"
     },
     "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5": {
       "item_id": "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5",
@@ -546312,6 +546317,44 @@
       "content_hash": "4fc0ad54beb392ae7cb3d3969424dce2dab1caddcaeaa0c50e6578eba05a3c5d",
       "domain_letter": "G",
       "persisted_at": "2026-12-20T21:55:44.603Z"
+    },
+    "rule-15177": {
+      "learning_id": "rule-15177",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15177,
+      "title": "allow cancelling an in-progress collection optimize",
+      "source_url": "https://github.com/alibaba/zvec",
+      "source_version": "731f1199",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T22:06:47.019Z"
+    },
+    "candidate_directive-allow-cancelling-an-in-progress-collection-optimize": {
+      "item_id": "candidate_directive-allow-cancelling-an-in-progress-collection-optimize",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BR5D-allow-cancelling-an-in-progress-collection-optimize.md",
+      "title": "allow cancelling an in-progress collection optimize",
+      "repository": "alibaba/zvec",
+      "source_version": "731f1199",
+      "content_hash": "addf6cb53095854cc1e180a63400947536256c9b58a6ed4806d077a1786eb3d9",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T22:06:47.858Z"
+    },
+    "candidate_directive-db-allow-cancelling-an-in-progress-collection-optimize": {
+      "item_id": "candidate_directive-db-allow-cancelling-an-in-progress-collection-optimize",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BUIM-db-allow-cancelling-an-in-progress-collection-optimize.md",
+      "title": "db): allow cancelling an in-progress collection optimize",
+      "repository": "alibaba-zvec-learnings",
+      "source_version": "HEAD",
+      "content_hash": "cebd89ace0ed8e144393f87af8deed40f2ead4554e679e67a1870759db584fcd",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T22:06:52.222Z"
     }
   },
   "ai-builder-brain": {

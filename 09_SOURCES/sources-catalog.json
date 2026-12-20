@@ -7293,10 +7293,10 @@
     "repository": "alibaba/zvec",
     "platform": "github",
     "sourceUrl": "https://github.com/alibaba/zvec",
-    "sourceVersion": "bb835928",
+    "sourceVersion": "731f1199",
     "license": "Apache-2.0",
-    "contentHash": "c69addf2523723c51d10fc8260a579dced03a46bd44064154f0c7fbc4b41bb0a",
-    "lastHarvestedAt": "2026-12-19T16:25:30.110Z",
+    "contentHash": "b4199a39c75ae270fdbb0dff990fbf6751c912efd75b9b3c846a527197691749",
+    "lastHarvestedAt": "2026-12-20T22:06:47.492Z",
     "learningId": "learn-github-alibaba-zvec"
   },
   "zenbu-labs-terminal-browser": {

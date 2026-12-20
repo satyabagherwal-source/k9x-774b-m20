@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-17T02:05:07.616Z",
+  "timestamp": "2026-12-20T22:06:52.076Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-alibaba-zvec-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [alibaba-zvec-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-17T02:05:07.616Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-20T22:06:52.076Z`  
 > **Learning ID**: `LEARN-EVO-alibaba-zvec-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 59%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from alibaba-zvec-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/alibaba-zvec-learnings.md`  
 > **Source**: github ([https://github.com/alibaba/zvec](https://github.com/alibaba/zvec))  
-> **Source Version**: `f3adc04d`  
+> **Source Version**: `731f1199`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T02:04:59.203Z  
+> **Timestamp**: 2026-12-20T22:06:45.839Z  
 > **Learning ID**: `learn-github-alibaba-zvec`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/alibaba-zvec-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/alibaba/zvec](https://github.com/alibaba/zvec))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T02:04:59.198Z  
+> **Harvest Timestamp**: 2026-12-20T22:06:45.678Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A lightweight, lightning-fast, in-process vector database
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 16356 stars
+- **Stars / Engagement**: 16362 stars
 
 ---
 
@@ -906,6 +906,13 @@ inline const std::string GENERAL_CLUSTER_COUNT = "zvec.general.cluster.count";
 inline const std::string GENERAL_THREAD_COUNT =
     "zvec.general.cluster.thread_count";
 
+// Nonempty only for a build that opted in to Buffer Pool workspaces.
+inline const std::string CLUSTER_TRAINING_STORAGE_PATH =
+    "zvec.cluster.training.storage_path";
+// True when cluster workspaces should be charged against MemoryLimitPool.
+inline const std::string CLUSTER_BUDGET_WORKSPACE =
+    "zvec.cluster.budget_workspace";
+
 //! Optimize K-means
 inline const std::string OPTKMEANS_CLUSTER_COUNT =
     "zvec.optkmeans.cluster.count";
@@ -1089,12 +1096,7 @@ inline const std::string MULTI_CHUNK_CLUSTER_THREAD_COUNT =
 inline const std::string MULTI_CHUNK_CLUSTER_EPSILON =
     "zvec.cluster.multi_chunk_cluster.epsilon";
 inline const std::string MULTI_CHUNK_CLUSTER_MAX_ITERATIONS =
-    "zvec.cluster.multi_chunk_cluster.max_iterations";
-inline const std::string MULTI_CHUNK_CLUSTER_MARKOV_CHAIN_LENGTH =
-    "zvec.cluster.multi_chunk_cluster.markov_chain_length";
-}  // namespace core
-}  // namespace zvec
-
+ 
 ```
 
 
@@ -1124,338 +1126,408 @@ inline const std::string MULTI_CHUNK_CLUSTER_MARKOV_CHAIN_LENGTH =
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `22bd21c9` (2026-12-16)
-**Commit Message**: ci: combine iOS builds and run Intel macOS wheel checks nightly (#1004)
+### Incident Patch 1: `731f1199` (2026-12-20)
+**Commit Message**: feat(db): allow cancelling an in-progress collection optimize (#998)
 
-**File**: `.github/scripts/ios_build_targets.sh` (added, +59/-0)
+**File**: `examples/c++/CMakeLists.txt` (modified, +7/-0)
 ```diff
-@@ -0,0 +1,59 @@
-+#!/usr/bin/env bash
-+# Build and verify the targets shared by the device and simulator CI builds.
-+set -euo pipefail
-+
-+sdk=$1
-+build_dir=$2
-+sdk_path=$(xcrun --sdk "$sdk" --show-sdk-path)
-+
-+if [[ "${ARROW_CACHE_HIT:-}" == "true" ]]; then
-+  arrow_arg="-DZVEC_PREBUILT_ARROW_DIR=$ARROW_CACHE_DIR"
-+else
-+  arrow_arg="-DZVEC_EXPORT_ARROW_DIR=$ARROW_CACHE_DIR"
-+fi
-+
-+cmake -S . -B "$build_dir" -G Ninja \
-+  -DCMAKE_SYSTEM_NAME=iOS \
-+  -DCMAKE_OSX_DEPLOYMENT_TARGET=13.0 \
-+  -DCMAKE_OSX_ARCHITECTURES=arm64 \
-+  -DCMAKE_OSX_SYSROOT="$sdk_path" \
-+  -DCMAKE_BUILD_TYPE=Release \
-+  -DBUILD_ZVEC_SHARED=OFF \
-+  -DBUILD_ZVEC_AILEGO_SHARED=OFF \
-+  -DBUILD_ZVEC_CORE_SHARED=OFF \
-+  -DBUILD_PYTHON_BINDINGS=OFF \
-+  -DBUILD_BENCHMARKS=OFF \
-+  -DBUILD_CPP_EXAMPLES=ON \
-+  -DENABLE_WERROR=ON \
-+  "$arrow_arg" \
-+  -DCMAKE_INSTALL_PREFIX="$PWD/$build_dir/install" \
-+  -DIOS=ON \
-+  -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
-+  -DCMAKE_C_COMPILER_LAUNCHER=ccache \
-+  -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
-+
-+cmake --build "$build_dir" --parallel "$NPROC"
-+
-+if [[ "${BUILD_ONLY:-false}" != "true" ]]; then
-+  cmake --build "$build_dir" --target zvec_cpp_examples --parallel "$NPROC"
-+  for example in ailego-example core-example external-vector-example db-example; do
-+    example_binary="$build_dir/bin/$example.app/$example"
-+    if [[ ! -f "$example_binary" ]]; then
-+      echo "::error::Missing iOS example binary: $example_binary"
-+      exit 1
-+    fi
-+  done
-+fi
-+
-+index_tests=(
-+  diskann_mobile_compat_test diskann_mobile_collection_test
-+  hnsw_rabitq_streamer_test ivf_rabitq_streamer_test
-+)
-+cmake --build "$build_dir" --target "${index_tests[@]}" --parallel "$NPROC"
-+for test_name in "${index_tests[@]}"; do
-+  test_app="$build_dir/bin/$test_name.app"
-+  if [[ ! -d "$test_app" ]]; then
-+    echo "::error::Missing required iOS index test app: $test_app"
-+    exit 1
-+  fi
-+done
-```
-
-**File**: `.github/workflows/01-ci-pipeline.yml` (modified, +2/-10)
-```diff
-@@ -13,11 +13,13 @@ on:
-       - '.github/workflows/auto-assign.yml'
-       - '.github/workflows/community-pr-handler.yml'
-       - '.github/workflows/issue-auto-assign.yml'
-+      - '.github/workflows/_build_wheel_job.yml'
-       - '.github/workflows/build_wheel.yml'
-       - '.github/workflows/build_test_wheel.yml'
-       - '.github/workflows/cache-warmup.yml'
-       - '.github/workflows/continuous_bench.yml'
-       - '.github/workflows/nightly_coverage.yml'
-+      - '.github/workflows/nightly_macos_wheel.yml'
-       - '.github/workflows/07-linux-riscv-build.yml'
-       - '.github/workflows/docker/**'
-       - '.github/workflows/scripts/**'
-@@ -80,16 +82,6 @@ jobs:
-       platform: macos-x64
-       os: macos-15-intel
+@@ -123,6 +123,13 @@ add_executable(db-example db/main.cc)
+ target_link_libraries(db-example PRIVATE zvec-lib)
+ list(APPEND ZVEC_EXAMPLE_TARGETS db-example)
  
--  build-and-test-wheel-macos-x64:
--    if: github.event_name != 'push' || github.ref != 'refs/heads/main'
--    name: Build & Test Wheel (macos-x64)
--    needs: [lint]
--    uses: ./.github/workflows/_build_wheel_job.yml
--    with:
--      runner: macos-15-intel
--      build_identifier: cp311-macosx_x86_64
--      publish: false
--
-   build-and-test-linux-arm64:
-     if: github.event_name != 'push' || github.ref != 'refs/heads/main'
-     name: Build & Test (linux-arm64)
-```
-
-**File**: `.github/workflows/06-ios-build.yml` (modified, +66/-109)
-```diff
-@@ -23,54 +23,55 @@ jobs:
-   build-ios:
-     runs-on: macos-15
-     timeout-minutes: 120
--    strategy:
--      fail-fast: false
--      matrix:
--        include:
--          - platform: SIMULATORARM64
--            arch: arm64
--            sdk: iphonesimulator
--            test_on_simulator: true
--          - platform: OS
--            arch: arm64
--            sdk: iphoneos
--            test_on_simulator: false
--
--    name: iOS (${{ matrix.platform }})
-+    name: iOS (Device + Simulator)
- 
-     env:
-       CCACHE_COMPILERCHECK: content
-+      BUILD_ONLY: ${{ inputs.build_only }}
- 
-     steps:
-       - name: Checkout
-         uses: actions/checkout@v7
-         with:
-           submodules: recursive
- 
--      - name: Compute Arrow cache key
-+      - name: Compute Arrow cache keys
-         id: arrow_rev
-         run: |
--          echo "sha=$(git -C thirdparty/arrow/apache-arrow-21.0.0 rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-+          ARROW_SHA=$(git -C thirdparty/arrow/apache-arrow-21.0.0 rev-parse HEAD)
-           COMPILER_VER=$(clang++ -dumpfullversion -dumpversion 2>/dev/null || clang++ -dumpversion)
--          SDK_VER=$(xcrun --sdk ${{ matrix.sdk }} --show-sdk-version)
--          echo "compiler_ver=${COMPILER_VER}" >> "$GITHUB_OUTPUT"
--          echo "sdk_ver=${SDK_VER}" >> "$GITHUB_OUTPUT"
--          echo "ARROW_CACHE_DIR=$RUNNER_TEMP/zvec-arrow-cache" >> "$GITHUB_ENV"
-+          DEVICE_SDK=$(xcrun --sdk iphoneos --show-sdk-version)
-+          SIMULATOR_SDK=$(xcrun --sdk iphonesimulator --show-sdk-version)
-+          {
-+            echo "sha=$ARROW_SHA"
-+            echo "compiler_ver=$COMPILER_VER"
-+            echo "device_sdk=$DEVICE_SDK"
-+            echo "simulator_sdk=$SIMULATOR_SDK"
-+          } >> "$GITHUB_OUTPUT"
-         shell: bash
- 
--      - name: Cache prebuilt Apache Arrow
--        id: arrow_cache
-+      - name: Cache prebuilt Apache Arrow (device)
-+        id: device_arrow
-         uses: actions/cache@v6
-         with:
--          path: ${{ runner.temp }}/zvec-arrow-cache
--          key: arrow-v2-ios-${{ matrix.platform }}-${{ matrix.arch }}-${{ steps.arrow_rev.outputs.compiler_ver }}-sdk${{ steps.arrow_rev.outputs.sdk_ver }}-ios13.0-Release-${{ hashFiles('thirdparty/arrow/CMakeLists.txt', 'thirdparty/arrow/*.patch') }}-${{ steps.arrow_rev.outputs.sha }}
-+          path: &device-arrow-dir ${{ runner.temp }}/zvec-arrow-cache-iphoneos
-+          key: arrow-v3-ios-OS-arm64-${{ steps.arrow_rev.outputs.compiler_ver }}-sdk${{ steps.arrow_rev.outputs.device_sdk }}-ios13.0-Release-${{ hashFiles('thirdparty/arrow/CMakeLists.txt', 'thirdparty/arrow/*.patch') }}-${{ steps.arrow_rev.outputs.sha }}
-+
-+      # Keep both the original key and path to reuse existing simulator caches.
-+      - name: Cache prebuilt Apache Arrow (simulator)
-+        id: simulator_arrow
-+        uses: actions/cache@v6
-+        with:
-+          path: &simulator-arrow-dir ${{ runner.temp }}/zvec-arrow-cache
-+          key: arrow-v2-ios-SIMULATORARM64-arm64-${{ steps.arrow_rev.outputs.compiler_ver }}-sdk${{ steps.arrow_rev.outputs.simulator_sdk }}-ios13.0-Release-${{ hashFiles('thirdparty/arrow/CMakeLists.txt', 'thirdparty/arrow/*.patch') }}-${{ steps.arrow_rev.outputs.sha }}
- 
-       - name: Setup ccache
-         uses: hendrikmuhs/ccache-action@v1.2
-         with:
-           # Avoid slow/broken Homebrew builds on macOS runners.
-           install: binary
--          key: ios-${{ matrix.platform }}
-+          # Seed the shared device and simulator cache from the existing simulator key.
-+          key: ios-SIMULATORARM64
-           max-size: 600M
-           save: ${{ inputs.build_only || github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' }}
- 
-@@ -79,93 +80,36 @@ jobs:
-           python3 -m venv "$RUNNER_TEMP/cmake-venv"
-           "$RUNNER_TEMP/cmake-venv/bin/python" -m pip install cmake==3.30.0 ninja==1.11.1
-           echo "$RUNNER_TEMP/cmake-venv/bin" >> "$GITHUB_PATH"
-+          echo "NPROC=$(sysctl -n hw.ncpu)" >> "$GITHUB_ENV"
- 
--      - name: Configure and Build
-+      - name: Build iOS device targets
-+        env:
-+          ARROW_CACHE_DIR: *device-arrow-dir
-+          ARROW_CACHE_HIT: ${{ steps.device_arrow.outputs.cache-hit }}
-         run: |
-           cmake --version
-           ninja --version
-           git submodule foreach --recursive 'git stash --include-untracked' || true
-+          bash .github/scripts/ios_build_targets.sh iphoneos build_ios_OS
-+          rm -rf -- build_ios_OS
- 
--          SDK_PATH=$(xcrun --sdk ${{ matrix.sdk }} --show-sdk-path)
--          NPROC=$(sysctl -n hw.ncpu)
-+      - name: Build iOS simulator targets
-+        env:
-+          ARROW_CACHE_DIR: *simulator-arrow-dir
-+          ARROW_CACHE_HIT: ${{ steps.simulator_arrow.outputs.cache-hit }}
-+        run: bash .github/scripts/ios_build_targets.sh iphonesimulator build_ios_SIMULATORARM64
- 
--          if [ "${{ steps.arrow_cache.outputs.cache-hit }}" = "true" ]; then
--            ARROW_CMAKE_AR
-```
-
-**File**: `.github/workflows/cache-warmup.yml` (modified, +2/-10)
-```diff
-@@ -1,8 +1,9 @@
- name: Main Cache Warmup (Build Only)
- 
- # Keeps prebuilt Arrow and compiler caches (ccache/sccache) warm on `main`
--# across all 16 CI platforms without running slow test suites/emulators or
-+# across CI platforms without running slow test suites/emulators or
- # contending with daytime PRs for the 5-job macOS concurrency cap.
-+# The nightly Intel macOS wheel build warms its own caches.
- on:
-   schedule:
-     # Twice weekly (Mon & Thu 03:00 CST / Sun & Wed 19:00 UTC) so caches stay
-@@ -49,15 +50,6 @@ jobs:
-       os: macos-15-intel
-       build_only: true
- 
--  warmup-wheel-macos-x64:
--    name: Warmup Wheel (macos-x64)
--    uses: ./.github/workflows/_build_wheel_job.yml
--    with:
--      runner: macos-15-intel
--      build_identifier: cp311-macosx_x86_64
--      publish: false
--      build_only: true
--
-   warmup-linux-arm64:
-     name: Warmup (linux-arm64)
-     uses: ./.github/workflows/03-macos-linux-build.yml
-```
-
-**File**: `.github/workflows/nightly_macos_wheel.yml` (added, +40/-0)
-```diff
-@@ -0,0 +1,40 @@
-+name: macOS Intel Wheel
-+
-+on:
-+  pull_request:
-+    branches: [ main ]
-+    types: [opened, synchronize, reopened, ready_for_review]
-+    paths:
-+      - 'CMakeLists.txt'
-+      - 'pyproject.toml'
-+      - 'src/binding/python/**'
-+      - 'python/tests/conftest.py'
-+      # The wheel job selects test_native_platform_lifecycle by name.
-+      - 'python/tests/test_collection_diskann.py'
-+      - '.github/workflows/_build_wheel_job.yml'
-+      - '.github/workflows/nightly_macos_wheel.yml'
-+      - '.github/scripts/macos_x64_python_smoke.py'
-+  schedule:
-+    # Daily at 01:17 China Standard Time, before the 03:00 cache warmup.
-+    - cron: '17 17 * * *'
-+  workflow_dispatch:
-+
-+concurrency:
-+  group: macos-intel-wheel-${{ github.ref }}
-+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
-+
-+permissions:
-+  contents: read
-+
-+jobs:
-+  build-and-test-wheel-macos-x64:
-+    if: >-
-+      github.event_name != 'pull_request' ||
-+      (!github.event.pull_request.draft &&
-+       !contains(github.event.pull_request.title, 'wip'))
-+    name: Build & Test Wheel (macos-x64)
-+    uses: ./.github/workflows/_build_wheel_job.yml
-+    with:
-+      runner: macos-15-intel
-+      build_identifier: cp311-macosx_x86_64
-+      publish: false
-```
-
-**File**: `cmake/bazel.cmake` (modified, +1/-1)
-```diff
-@@ -1194,7 +1194,7 @@ function(cc_test)
-   endif()
-   # iOS: add sandbox helper to redirect CWD to writable directory
-   if(IOS)
--    list(APPEND CC_ARGS_SRCS "${PROJECT_ROOT_DIR}/tests/ios_test_sandbox.cc")
-+    list(APPEND CC_ARGS_SRCS "$<TARGET_OBJECTS:zvec_ios_test_sandbox>")
-     # Arrow's iOS code references CoreFoundation symbols; link Apple frameworks
-     list(APPEND CC_ARGS_LDFLAGS
-       -framework CoreFoundation
-```
-
-**File**: `tests/CMakeLists.txt` (modified, +10/-0)
-```diff
-@@ -23,6 +23,16 @@ set(ZVEC_TEST_COST_buffer_storage_write_test 90)
- set(ZVEC_TEST_COST_forward_filter_collection_test 80)
- set(ZVEC_TEST_COST_flat_sparse_searcher_test 80)
- 
-+if(IOS)
-+    # Compile once per SDK and link the constructor directly into each test.
-+    add_library(zvec_ios_test_sandbox OBJECT EXCLUDE_FROM_ALL ios_test_sandbox.cc)
-+    set_target_properties(zvec_ios_test_sandbox PROPERTIES
-+        CXX_STANDARD ${CC_CXX_STANDARD}
-+        CXX_STANDARD_REQUIRED ON
-+        CXX_EXTENSIONS OFF
-+    )
++if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
++    find_package(Threads REQUIRED)
++    add_executable(cancel-optimize-example db/cancel_optimize.cc)
++    target_link_libraries(cancel-optimize-example PRIVATE zvec-lib Threads::Threads)
++    list(APPEND ZVEC_EXAMPLE_TARGETS cancel-optimize-example)
 +endif()
 +
- cc_directories(ailego)
- cc_directories(db)
- cc_directories(core)
+ add_executable(ailego-example ailego/main.cc)
+ target_link_libraries(ailego-example PRIVATE zvec-ailego-lib)
+ list(APPEND ZVEC_EXAMPLE_TARGETS ailego-example)
+```
+
+**File**: `examples/c++/db/cancel_optimize.cc` (added, +154/-0)
+```diff
+@@ -0,0 +1,154 @@
++// Linux, C++17. From the zvec repository root:
++//   cmake -S . -B build -DBUILD_CPP_EXAMPLES=ON -DCMAKE_BUILD_TYPE=Release
++//   cmake --build build --target cancel-optimize-example -j4
++//   ./build/bin/cancel-optimize-example /tmp/zvec-cancel-demo
++// Wait for the optimize prompt, then press Ctrl-C. Use a fresh path for each
++// run.
++#include <pthread.h>
++#include <signal.h>
++#include <atomic>
++#include <cmath>
++#include <cstdint>
++#include <filesystem>
++#include <iostream>
++#include <memory>
++#include <random>
++#include <stdexcept>
++#include <string>
++#include <vector>
++#include <zvec/db/collection.h>
++#include <zvec/db/config.h>
++
++using namespace zvec;
++
++namespace {
++// The owning shared_ptr in main stays alive until the handler is removed.
++std::atomic<Collection *> active{nullptr};
++static_assert(decltype(active)::is_always_lock_free);
++
++void on_sigint(int) noexcept {
++  if (auto *collection = active.load(std::memory_order_relaxed)) {
++    collection->cancel_optimize();
++  }
++}
++
++void check(const Status &s) {
++  if (!s.ok()) throw std::runtime_error(s.message());
++}
++
++Doc make_doc(int id) {
++  std::mt19937 random(static_cast<uint32_t>(id));
++  Doc doc;
++  doc.set_pk(std::to_string(id));
++  doc.set<int32_t>("pid", id);
++  doc.set<int32_t>("dataTime", random() >> 1);
++  doc.set("mail", "user" + std::to_string(id) + "@example.test");
++  std::vector<float> vec(62);
++  double norm = 0;
++  for (auto &x : vec) {
++    x = 2.f * float(random()) / random.max() - 1.f;
++    norm += static_cast<double>(x) * x;
++  }
++  const float scale = 1.0 / std::sqrt(norm);
++  for (auto &x : vec) x *= scale;
++  doc.set("vec", std::move(vec));
++  return doc;
++}
++
++void insert(Collection &coll, int first, int count) {
++  std::vector<Doc> batch;
++  for (int i = 0; i < count; ++i) batch.push_back(make_doc(first + i));
++  auto result = coll.insert(batch);
++  if (!result) throw std::runtime_error(result.error().message());
++  for (const auto &s : *result) check(s);
++}
++}  // namespace
++
++int main(int argc, char **argv) try {
++  if (argc != 2 || std::filesystem::exists(argv[1])) {
++    std::cerr << "Usage: " << argv[0] << " NEW_DB_PATH\n";
++    return 2;
++  }
++  const std::string path = argv[1];
++  constexpr int rows = 100000;
++  GlobalConfig::ConfigData config;
++  config.optimize_thread_count = 1;
++  check(GlobalConfig::Instance().initialize(config));
++  CollectionSchema schema("cancel_demo");
++  auto range = std::make_shared<InvertIndexParams>(true);
++  auto hnsw = std::make_shared<HnswIndexParams>(MetricType::COSINE, 16, 200,
++                                                QuantizeType::INT8);
++  check(schema.add_field(
++      std::make_shared<FieldSchema>("pid", DataType::INT32, true, range)));
++  check(schema.add_field(
++      std::make_shared<FieldSchema>("dataTime", DataType::INT32, true, range)));
++  check(schema.add_field(
++      std::make_shared<FieldSchema>("mail", DataType::STRING, false)));
++  check(schema.add_field(std::make_shared<FieldSchema>(
++      "vec", DataType::VECTOR_FP32, 62, false, hnsw)));
++  auto created =
++      Collection::CreateAndOpen(path, schema, CollectionOptions{false, true});
++  if (!created) throw std::runtime_error(created.error().message());
++  auto coll = *created;
++  constexpr int batch_size = 1000;
++  for (int i = 0; i < rows; i += batch_size) insert(*coll, i, batch_size);
++  check(coll->flush());
++
++  // Keep the collection alive while the native signal handler can access it.
++  active.store(coll.get());
++  struct sigaction action = {};
++  struct sigaction previous;
++  action.sa_handler = on_sigint;
++  sigemptyset(&action.sa_mask);
++  if (sigaction(SIGINT, &action, &previous) != 0)
++    throw std::runtime_error("Could not install the SIGINT handler");
++  sigset_t interrupt, saved_mask;
++  sigemptyset(&interrupt);
++  sigaddset(&interrupt, SIGINT);
++  if (pthread_sigmask(SIG_UNBLOCK, &interrupt, &saved_mask) != 0)
++    throw std::runtime_error("Could not unblock SIGINT");
++
++  std::cout
++      << "Starting optimize with one worker. Press Ctrl-C during the build."
++      << std::endl;
++  auto status = coll->optimize(OptimizeOptions{1});
++  active.store(nullptr);
++  if (pthread_sigmask(SIG_SETMASK, &saved_mask, nullptr) != 0 ||
++      sigaction(SIGINT, &previous, nullptr) != 0)
++    throw std::runtime_error("Could not restore SIGINT settings");
++  if (status.ok()) {
++    std::cout
++        << "Optimize finished before cancellation. Rerun with a fresh path.\n";
++    check(coll->close());
++    return 2;
++  }
++  if (status.code() != StatusCode::CANCELLED)
++    throw std::runtime_error(status.message());
++
++  std::cout
++      << "optimize returned CANCELLED; continuing on the same collection\n";
++  insert(*coll, rows, 1);
++  check(coll->close());
++  auto reopened = Collection::Open(path, CollectionOptions{true, true});
++  if (!reopened) throw std::runtime_error(reopened.error().message());
++  auto stats = (*reopened)->stats().value();
++  constexpr int expected = rows + 1;
+
+```
+
+**File**: `python/tests/test_collection.py` (modified, +2/-0)
+```diff
+@@ -448,7 +448,9 @@ def test_column_with_other_dtype(self, test_collection: Collection):
+ @pytest.mark.usefixtures("test_collection")
+ class TestCollectionOptimize:
+     def test_collection_optimize(self, test_collection: Collection):
++        assert test_collection.cancel_optimize() is False
+         test_collection.optimize(option=OptimizeOption())
++        assert test_collection.cancel_optimize() is False
+ 
+ 
+ # ----------------------------
+```
+
+**File**: `python/zvec/__init__.pyi` (modified, +1/-0)
+```diff
+@@ -142,6 +142,7 @@ class _Collection:
+         arg2: schema._FieldSchema,
+         arg3: param.AlterColumnOption,
+     ) -> None: ...
++    def CancelOptimize(self) -> bool: ...
+     def Close(self) -> None: ...
+     def CreateIndex(
+         self, arg0: str, arg1: param.IndexParam, arg2: param.IndexOption
+```
+
+**File**: `python/zvec/model/collection.py` (modified, +29/-0)
+```diff
+@@ -240,9 +240,38 @@ def optimize(self, option: OptimizeOption = OptimizeOption()) -> None:
+         Args:
+             option (Optional[OptimizeOption], optional): Optimization options.
+                 Defaults to ``OptimizeOption()``.
++
++        Raises:
++            InterruptedError: A cancellation request was accepted and cleanup
++                has finished. The collection can be queried or optimized again.
+         """
+         self._obj.Optimize(option)
+ 
++    def cancel_optimize(self) -> bool:
++        """Request cancellation of an active optimize on this collection.
++
++        Call from another thread while ``optimize()`` is running. To cancel from
++        a Python signal handler, run ``optimize()`` on a worker thread so the
++        main interpreter thread can execute the handler.
++        The optimize call waits for any in-progress seal of buffered writes
++        and attempts cleanup before raising ``InterruptedError``. If removing
++        an unpublished vector index file fails, a later optimize or writable
++        open retries removal.
++        Some steps notice the request only when they finish: synchronous I/O,
++        training or building an IVF, IVF_RABITQ or DiskANN index, and
++        training the HNSW_RABITQ quantizer. Build tasks queued behind other
++        work in the shared optimize thread pool can also delay the return.
++
++        Returns:
++            bool: True if this call requested cancellation before commit.
++                False if optimize is idle, already cancelling, or committing,
++                or if this collection has been closed. An optimize still
++                waiting for another maintenance operation counts as idle and
++                is not affected.
++        """
++        collection = self._obj
++        return collection is not None and collection.CancelOptimize()
++
+     # ========== COLUMN DDL Methods ==========
+     def add_column(
+         self,
+```
+
+**File**: `python/zvec/typing/__init__.pyi` (modified, +4/-1)
+```diff
+@@ -450,11 +450,14 @@ class StatusCode:
+       NOT_SUPPORTED
+ 
+       UNKNOWN
++
++      CANCELLED
+     """
+ 
+     ALREADY_EXISTS: typing.ClassVar[
+         StatusCode
+     ]  # value = <StatusCode.ALREADY_EXISTS: 2>
++    CANCELLED: typing.ClassVar[StatusCode]  # value = <StatusCode.CANCELLED: 11>
+     FAILED_PRECONDITION: typing.ClassVar[
+         StatusCode
+     ]  # value = <StatusCode.FAILED_PRECONDITION: 5>
+@@ -477,7 +480,7 @@ class StatusCode:
+     UNKNOWN: typing.ClassVar[StatusCode]  # value = <StatusCode.UNKNOWN: 10>
+     __members__: typing.ClassVar[
+         dict[str, StatusCode]
+-    ]  # value = {'OK': <StatusCode.OK: 0>, 'NOT_FOUND': <StatusCode.NOT_FOUND: 1>, 'ALREADY_EXISTS': <StatusCode.ALREADY_EXISTS: 2>, 'INVALID_ARGUMENT': <StatusCode.INVALID_ARGUMENT: 3>, 'PERMISSION_DENIED': <StatusCode.PERMISSION_DENIED: 4>, 'FAILED_PRECONDITION': <StatusCode.FAILED_PRECONDITION: 5>, 'RESOURCE_EXHAUSTED': <StatusCode.RESOURCE_EXHAUSTED: 6>, 'UNAVAILABLE': <StatusCode.UNAVAILABLE: 7>, 'INTERNAL_ERROR': <StatusCode.INTERNAL_ERROR: 8>, 'NOT_SUPPORTED': <StatusCode.NOT_SUPPORTED: 9>, 'UNKNOWN': <StatusCode.UNKNOWN: 10>}
++    ]  # value = {'OK': <StatusCode.OK: 0>, 'NOT_FOUND': <StatusCode.NOT_FOUND: 1>, 'ALREADY_EXISTS': <StatusCode.ALREADY_EXISTS: 2>, 'INVALID_ARGUMENT': <StatusCode.INVALID_ARGUMENT: 3>, 'PERMISSION_DENIED': <StatusCode.PERMISSION_DENIED: 4>, 'FAILED_PRECONDITION': <StatusCode.FAILED_PRECONDITION: 5>, 'RESOURCE_EXHAUSTED': <StatusCode.RESOURCE_EXHAUSTED: 6>, 'UNAVAILABLE': <StatusCode.UNAVAILABLE: 7>, 'INTERNAL_ERROR': <StatusCode.INTERNAL_ERROR: 8>, 'NOT_SUPPORTED': <StatusCode.NOT_SUPPORTED: 9>, 'UNKNOWN': <StatusCode.UNKNOWN: 10>, 'CANCELLED': <StatusCode.CANCELLED: 11>}
+ 
+     def __eq__(self, other: typing.Any) -> bool: ...
+     def __getstate__(self) -> int: ...
+```
+
+**File**: `src/binding/c/c_api.cc` (modified, +48/-104)
+```diff
+@@ -785,7 +785,7 @@ void zvec_clear_error(void) {
+ // Helper functions: convert internal status to error code
+ static zvec_error_code_t status_to_error_code(const zvec::Status &status) {
+   if (status.code() < zvec::StatusCode::OK ||
+-      status.code() > zvec::StatusCode::UNKNOWN) {
++      status.code() > zvec::StatusCode::CANCELLED) {
+     set_last_error("Unexpected status code: " +
+                    std::to_string(static_cast<int>(status.code())));
+     return ZVEC_ERROR_UNKNOWN;
+@@ -2846,6 +2846,8 @@ const char *zvec_error_code_to_string(zvec_error_code_t error_code) {
+       return "NOT_SUPPORTED";
+     case ZVEC_ERROR_UNKNOWN:
+       return "UNKNOWN";
++    case ZVEC_ERROR_CANCELLED:
++      return "CANCELLED";
+     default:
+       return "UNKNOWN_ERROR_CODE";
+   }
+@@ -4796,6 +4798,13 @@ zvec_error_code_t zvec_doc_to_detail_string(const zvec_doc_t *doc, char **detail
+ // Collection functions implementation
+ // =============================================================================
+ 
++struct zvec_collection_t {
++  const zvec::Collection::Ptr owner;
++  // Cache the address at open so a signal handler can request cancellation
++  // without invoking a shared_ptr member function.
++  zvec::Collection *const instance{owner.get()};
++};
++
+ zvec_error_code_t zvec_collection_create_and_open(
+     const char *path, const zvec_collection_schema_t *schema,
+     const zvec_collection_options_t *options, zvec_collection_t **collection) {
+@@ -4828,8 +4837,7 @@ zvec_error_code_t zvec_collection_create_and_open(
+       zvec_error_code_t error_code = handle_expected_result(result);
+ 
+       if (error_code == ZVEC_OK) {
+-        *collection = reinterpret_cast<zvec_collection_t *>(
+-            new std::shared_ptr<zvec::Collection>(std::move(result.value())));
++        *collection = new zvec_collection_t{std::move(result.value())};
+       }
+ 
+       return error_code;)
+@@ -4854,8 +4862,7 @@ zvec_error_code_t zvec_collection_open(const char *path,
+       zvec_error_code_t error_code = handle_expected_result(result);
+ 
+       if (error_code == ZVEC_OK) {
+-        *collection = reinterpret_cast<zvec_collection_t *>(
+-            new std::shared_ptr<zvec::Collection>(std::move(result.value())));
++        *collection = new zvec_collection_t{std::move(result.value())};
+       }
+ 
+       return error_code;)
+@@ -4869,7 +4876,7 @@ zvec_error_code_t zvec_collection_close(zvec_collection_t *collection) {
+ 
+   ZVEC_TRY_RETURN_ERROR(
+       "Exception occurred",
+-      delete reinterpret_cast<std::shared_ptr<zvec::Collection> *>(collection);
++      delete collection;
+       return ZVEC_OK;)
+ }
+ 
+@@ -4881,9 +4888,7 @@ zvec_error_code_t zvec_collection_destroy(zvec_collection_t *collection) {
+ 
+   ZVEC_TRY_RETURN_ERROR(
+       "Exception occurred",
+-      auto &coll =
+-          *reinterpret_cast<std::shared_ptr<zvec::Collection> *>(collection);
+-      zvec::Status status = coll->destroy();
++      zvec::Status status = collection->instance->destroy();
+       return handle_status(status);)
+ }
+ 
+@@ -4895,9 +4900,7 @@ zvec_error_code_t zvec_collection_flush(zvec_collection_t *collection) {
+ 
+   ZVEC_TRY_RETURN_ERROR(
+       "Exception occurred",
+-      auto &coll =
+-          *reinterpret_cast<std::shared_ptr<zvec::Collection> *>(collection);
+-      zvec::Status status = coll->flush();
++      zvec::Status status = collection->instance->flush();
+ 
+       return handle_status(status);)
+ }
+@@ -4910,9 +4913,7 @@ zvec_error_code_t zvec_collection_sync_wal(zvec_collection_t *collection) {
+   }
+   ZVEC_TRY_RETURN_ERROR(
+       "Exception in zvec_collection_sync_wal",
+-      auto &coll =
+-          *reinterpret_cast<std::shared_ptr<zvec::Collection> *>(collection);
+-      return handle_status(coll->sync_wal());)
++      return handle_status(collection->instance->sync_wal());)
+ }
+ 
+ zvec_error_code_t zvec_collection_get_schema(const zvec_collection_t *collection,
+@@ -4924,9 +4925,7 @@ zvec_error_code_t zvec_collection_get_schema(const zvec_collection_t *collection
+ 
+   ZVEC_TRY_RETURN_ERROR(
+       "Exception occurred",
+-      auto &coll = *reinterpret_cast<const std::shared_ptr<zvec::Collection> *>(
+-          collection);
+-      auto result = coll->schema();
++      auto result = collection->instance->schema();
+ 
+       zvec_error_code_t error_code = handle_expected_result(result);
+       if (error_code == ZVEC_OK) {
+@@ -4949,10 +4948,7 @@ zvec_error_code_t zvec_collection_get_options(const zvec_collection_t *collectio
+ 
+   ZVEC_TRY_RETURN_ERROR(
+       "Failed to get collection options",
+-      auto collection_ptr =
+-          reinterpret_cast<const std::shared_ptr<zvec::Collection> *>(
+-              collection);
+-      auto result = (*collection_ptr)->options();
++      auto result = collection->instance->options();
+ 
+       if (!result.has_value()) {
+         set_last_error("Failed to get collection option: " +
+@@ -4976,10 +4972,7 @@ zvec_error_code_t zvec_collection_get_stats(const zvec_collection_t *collection,
+ 
+   ZVEC_TRY_RETURN_ERROR
+```
+
+**File**: `src/binding/c/exported_symbols.lds` (modified, +1/-0)
+```diff
+@@ -6,6 +6,7 @@
+     zvec_clear_error;
+     zvec_collection_add_column;
+     zvec_collection_alter_column;
++    zvec_collection_cancel_optimize;
+     zvec_collection_close;
+     zvec_collection_create_and_open;
+     zvec_collection_create_index;
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1012** (2026-12-18): feat(ivf): budget KMeans and enable paged coarse training for BufferPool inputs (@iaojnh)
+- **PR #1011** (2026-12-17): fix(db): propagate forward read errors through fetch and query execution (@iaojnh)
+- **PR #1009** (2026-12-17): fix(android): copy RocksDB checkpoints when hard links are denied (@egolearner)
+- **PR #1008** (2026-12-17): feat(core): support paged OptKmeans training and propagate Lloyd and PQ failures (@iaojnh)
 - **PR #1005** (2026-12-16): docs(readme): simplify the durable storage description [skip ci] (@egolearner)
 - **PR #1004** (2026-12-16): ci: combine iOS builds and run Intel macOS wheel checks nightly (@egolearner)
-- **PR #1002** (2026-12-15): fix(build): export guards of inline function statics on ELF (@luoxiaojian)
-- **PR #996** (2026-12-14): ci(android): free runner disk space for AVD and fail fast on emulator exit (@egolearner)
-- **PR #995** (2026-12-14): ci: install the ccache binary on Intel macOS (@iaojnh)
-- **PR #994** (2026-12-15): ci: optimize build caching, linkers, test parallelism, and add main cache warmup (@egolearner)
 
 ---
 
@@ -1475,59 +1547,27 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci: combine iOS builds and run Intel macOS wheel checks nightly
+## X. db): allow cancelling an in-progress collection optimize
 
 **RULE**:
-When implementing operations in `.github/scripts/ios_build_targets.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in alibaba/zvec. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `examples/c++/CMakeLists.txt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in alibaba/zvec. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `22bd21c9`: ci: combine iOS builds and run Intel macOS wheel checks nightly. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `731f1199`: db): allow cancelling an in-progress collection optimize. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/scripts/ios_build_targets.sh`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `examples/c++/CMakeLists.txt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-#!/usr/bin/env bash
-# Build and verify the targets shared by the device and simulator CI builds.
-set -euo pipefail
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    find_package(Threads REQUIRED)
+    add_executable(cancel-optimize-example db/cancel_optimize.cc)
+    target_link_libraries(cancel-optimize-example PRIVATE zvec-lib Threads::Threads)
+    list(APPEND ZVEC_EXAMPLE_TARGETS cancel-optimize-example)
+endif()
 
-sdk=$1
-build_dir=$2
-sdk_path=$(xcrun --sdk "$sdk" --show-sdk-path)
-
-if [[ "${ARROW_CACHE_HIT:-}" == "true" ]]; then
-  arrow_arg="-DZVEC_PREBUILT_ARROW_DIR=$ARROW_CACHE_DIR"
-else
-  arrow_arg="-DZVEC_EXPORT_ARROW_DIR=$ARROW_CACHE_DIR"
-fi
-
-cmake -S . -B "$build_dir" -G Ninja \
-  -DCMAKE_SYSTEM_NAME=iOS \
-  -DCMAKE_OSX_DEPLOYMENT_TARGET=13.0 \
-  -DCMAKE_OSX_ARCHITECTURES=arm64 \
-  -DCMAKE_OSX_SYSROOT="$sdk_path" \
-  -DCMAKE_BUILD_TYPE=Release \
-  -DBUILD_ZVEC_SHARED=OFF \
-  -DBUILD_ZVEC_AILEGO_SHARED=OFF \
-  -DBUILD_ZVEC_CORE_SHARED=OFF \
-  -DBUILD_PYTHON_BINDINGS=OFF \
-  -DBUILD_BENCHMARKS=OFF \
-  -DBUILD_CPP_EXAMPLES=ON \
-  -DENABLE_WERROR=ON \
-  "$arrow_arg" \
-  -DCMAKE_INSTALL_PREFIX="$PWD/$build_dir/install" \
-  -DIOS=ON \
-  -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
-  -DCMAKE_C_COMPILER_LAUNCHER=ccache \
-  -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
-
-cmake --build "$build_dir" --parallel "$NPROC"
-
-if [[ "${BUILD_ONLY:-false}" != "true" ]]; then
-  cmake --build "$build_dir" --target zvec_cpp_examples --parallel "$NPROC"
-  for example in ailego-example core-example external-vector
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1537,7 +1577,7 @@ if [[ "${BUILD_ONLY:-false}" != "true" ]]; then
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `22bd21c9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `731f1199` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

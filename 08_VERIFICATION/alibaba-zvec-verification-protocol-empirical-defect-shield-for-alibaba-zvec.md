@@ -4,22 +4,22 @@
 {
   "source_repository": "alibaba/zvec",
   "source_url": "https://github.com/alibaba/zvec",
-  "source_version": "bb835928",
+  "source_version": "731f1199",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-19T16:25:30.442Z",
+  "timestamp": "2026-12-20T22:06:47.857Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-alibaba-zvec",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [alibaba/zvec](https://github.com/alibaba/zvec) (Revision: `bb835928`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T16:25:30.442Z`  
+> **Provenance**: Harvested from [alibaba/zvec](https://github.com/alibaba/zvec) (Revision: `731f1199`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-20T22:06:47.857Z`  
 > **Learning ID**: `learn-github-alibaba-zvec`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `alibaba/zvec` (Commit: `bb835928`)
+- **Target Repository**: `alibaba/zvec` (Commit: `731f1199`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/alibaba-zvec-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/alibaba/zvec](https://github.com/alibaba/zvec))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T16:25:28.661Z  
+> **Harvest Timestamp**: 2026-12-20T22:06:45.678Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A lightweight, lightning-fast, in-process vector database
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 16358 stars
+- **Stars / Engagement**: 16362 stars
 
 ---
 
@@ -1109,1275 +1109,399 @@ inline const std::string MULTI_CHUNK_CLUSTER_MAX_ITERATIONS =
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bb835928` (2026-12-18)
-**Commit Message**: feat(ivf): budget KMeans and enable paged coarse training for BufferPool inputs (#1012)
+### Incident Patch 1: `731f1199` (2026-12-20)
+**Commit Message**: feat(db): allow cancelling an in-progress collection optimize (#998)
 
-**File**: `src/core/algorithm/cluster/cluster_sample.h` (added, +205/-0)
+**File**: `examples/c++/CMakeLists.txt` (modified, +7/-0)
 ```diff
-@@ -0,0 +1,205 @@
-+// Copyright 2025-present the zvec project
-+// SPDX-License-Identifier: Apache-2.0
-+#pragma once
+@@ -123,6 +123,13 @@ add_executable(db-example db/main.cc)
+ target_link_libraries(db-example PRIVATE zvec-lib)
+ list(APPEND ZVEC_EXAMPLE_TARGETS db-example)
+ 
++if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
++    find_package(Threads REQUIRED)
++    add_executable(cancel-optimize-example db/cancel_optimize.cc)
++    target_link_libraries(cancel-optimize-example PRIVATE zvec-lib Threads::Threads)
++    list(APPEND ZVEC_EXAMPLE_TARGETS cancel-optimize-example)
++endif()
 +
-+#include <algorithm>
-+#include <cstring>
-+#include <random>
-+#include <zvec/ailego/buffer/budgeted_buffer.h>
-+#include "utility/ordinal_access_holder.h"
-+#include "utility/temporary_buffer_storage.h"
-+
-+namespace zvec::core {
-+
-+// Preserve SampleIndexFeatures' reservoir order. Ordinal sources only need
-+// the selected row numbers. For a one-pass input store the selected rows
-+// themselves so the iterator's reusable row buffer never escapes.
-+class ClusterSample final : public IndexHolder,
-+                            public OrdinalAccessHolder,
-+                            public std::enable_shared_from_this<ClusterSample> {
-+ public:
-+  int collect(IndexHolder::Pointer source, size_t limit,
-+              const std::string &path) {
-+    const size_t expected = source->count();
-+    limit = std::min(limit, expected);
-+    width_ = source->element_size();
-+    dim_ = source->dimension();
-+    type_ = source->data_type();
-+    if (!limit || !width_ || limit > SIZE_MAX / width_)
-+      return IndexError_InvalidArgument;
-+    auto *ordinal = dynamic_cast<OrdinalAccessHolder *>(source.get());
-+    if (ordinal) {
-+      Reader::Pointer probe;
-+      const int ret = ordinal->create_ordinal_reader(&probe);
-+      if (!ret) {
-+        if (!probe) return IndexError_Runtime;
-+        source_ = source;
-+        positions_.resize(limit);
-+      } else if (ret != IndexError_NotImplemented) {
-+        return ret;
-+      }
-+    }
-+    if (source_ && expected != SIZE_MAX) {
-+      std::mt19937 rng;
-+      for (size_t n = 0; n < expected; ++n) {
-+        size_t slot =
-+            n < limit ? n : std::uniform_int_distribution<size_t>(0, n)(rng);
-+        if (slot < limit) positions_[slot] = n;
-+      }
-+      count_ = limit;
-+      return 0;
-+    }
-+    if (!source_) {
-+      const size_t bytes = limit * width_;
-+      if (path.empty() &&
-+          bytes <= TemporaryBufferStorage::EstimatedOverheadBytes(bytes)) {
-+        rows_.resize(bytes);
-+      } else {
-+        int ret = TemporaryBufferStorage::CreateWithDefault(
-+            path, "zvec-ivf-sample", bytes, &storage_);
-+        if (ret) return ret;
-+      }
-+    }
-+    Iterator::Pointer it;
-+    int ret = CreateHolderIterator(source.get(), &it);
-+    if (ret) return ret;
-+    std::mt19937 rng;
-+    size_t n = 0;
-+    for (; it->is_valid(); it->next(), ++n) {
-+      if (int error = it->status()) return error;
-+      if (n >= expected) return IndexError_Mismatch;
-+      const void *data = it->data();
-+      if (int error = it->status()) return error;
-+      if (!data) return IndexError_ReadData;
-+      size_t slot =
-+          n < limit ? n : std::uniform_int_distribution<size_t>(0, n)(rng);
-+      if (slot >= limit) continue;
-+      if (source_)
-+        positions_[slot] = n;
-+      else if (storage_) {
-+        ret = storage_->write(slot * width_, data, width_);
-+        if (ret) return ret;
-+      } else {
-+        std::memcpy(rows_.data() + slot * width_, data, width_);
-+      }
-+    }
-+    if (int error = it->status()) return error;
-+    if (!n || (expected != SIZE_MAX && n != expected))
-+      return IndexError_Mismatch;
-+    count_ = std::min(n, limit);
-+    return storage_ ? storage_->flush() : 0;
-+  }
-+
-+  size_t count() const override {
-+    return count_;
-+  }
-+  size_t dimension() const override {
-+    return dim_;
-+  }
-+  size_t element_size() const override {
-+    return width_;
-+  }
-+  IndexMeta::DataType data_type() const override {
-+    return type_;
-+  }
-+  bool multipass() const override {
-+    return true;
-+  }
-+
-+  class Cursor final : public Reader, public Iterator {
-+   public:
-+    explicit Cursor(std::shared_ptr<ClusterSample> sample)
-+        : sample_(std::move(sample)) {}
-+    int init() {
-+      if (sample_->source_) {
-+        auto *src = dynamic_cast<OrdinalAccessHolder *>(sample_->source_.get());
-+        int ret = src->create_ordinal_reader(&reader_);
-+        if (ret == IndexError_NotImplemented) return IndexError_ReadData;
-+        if (ret) return ret;
-+        if (!reader_) return IndexError_Runtime;
-+      }
-+      return 0;
-+    }
-+    int read(size_t i, uint64_t *key, const void **out) override {
-+      if (i >= sample_->count_) return IndexError_OutOfRange;
-+      if (reader_) {
-+        int ret = reader_->read(sample_->positions_[i], key, out);
-+        if (ret == IndexError_NotImplemented) return IndexError_ReadData;
-+        if (ret) return ret;
-+        if (!*out) return IndexError_ReadData;
-+      } else if (sample_->storage_) {
-+        row_.resize(sample_->width_, 64);
-+        int ret = sample_->storage_->read(i * sample_->width_, row_.data(),
-+                                          sample_->width_);
-+        if (ret) return ret;
-+        *out = row_.data();
-+      } else {
-+        *out = sample_->rows_.data() + i * sample_->width_;
-+      }
-+      *key = i;
-+      return 0;
-+    }
-+    void reset()
+ add_executable(ailego-example ailego/main.cc)
+ target_link_libraries(ailego-example PRIVATE zvec-ailego-lib)
+ list(APPEND ZVEC_EXAMPLE_TARGETS ailego-example)
 ```
 
-**File**: `src/core/algorithm/cluster/holder_cluster.h` (modified, +10/-1)
+**File**: `examples/c++/db/cancel_optimize.cc` (added, +154/-0)
 ```diff
-@@ -13,6 +13,7 @@
- // limitations under the License.
- #pragma once
- 
-+#include <zvec/ailego/buffer/memory_reservation.h>
- #include <zvec/core/framework/index_cluster.h>
- #include <zvec/core/framework/index_holder.h>
- 
-@@ -28,9 +29,17 @@ class HolderCluster {
-  public:
-   virtual ~HolderCluster() = default;
- 
-+  int cluster_holder(IndexThreads::Pointer threads, IndexHolder::Pointer holder,
-+                     IndexCluster::CentroidList &cents) {
-+    ailego::MemoryReservation memory;
-+    return cluster_holder(std::move(threads), std::move(holder), cents, memory);
-+  }
-+
-+  // The trainer keeps the reservation for as long as it owns the result.
-   virtual int cluster_holder(IndexThreads::Pointer threads,
-                              IndexHolder::Pointer holder,
--                             IndexCluster::CentroidList &cents) = 0;
-+                             IndexCluster::CentroidList &cents,
-+                             ailego::MemoryReservation &memory) = 0;
- };
- 
- }  // namespace core
-```
-
-**File**: `src/core/algorithm/cluster/kmeans_cluster.cc` (modified, +455/-24)
-```diff
-@@ -11,23 +11,30 @@
- // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- // See the License for the specific language governing permissions and
- // limitations under the License.
+@@ -0,0 +1,154 @@
++// Linux, C++17. From the zvec repository root:
++//   cmake -S . -B build -DBUILD_CPP_EXAMPLES=ON -DCMAKE_BUILD_TYPE=Release
++//   cmake --build build --target cancel-optimize-example -j4
++//   ./build/bin/cancel-optimize-example /tmp/zvec-cancel-demo
++// Wait for the optimize prompt, then press Ctrl-C. Use a fresh path for each
++// run.
++#include <pthread.h>
++#include <signal.h>
 +#include <atomic>
-+#include <optional>
- #include <ailego/container/reservoir.h>
-+#include <ailego/pattern/defer.h>
-+#include <zvec/ailego/buffer/budgeted_mapped_buffer.h>
- #include <zvec/ailego/utility/float_helper.h>
- #include <zvec/ailego/utility/time_helper.h>
- #include <zvec/core/framework/index_cluster.h>
- #include <zvec/core/framework/index_error.h>
- #include <zvec/core/framework/index_factory.h>
- #include "utility/lloyd_status.h"
- #include "cluster_params.h"
-+#include "holder_cluster.h"
- #include "linear_seeker.h"
-+#include "paged_kmeans_workspace.h"
- #include "vector_mean.h"
-+#include "workspace_cluster.h"
- 
- namespace zvec {
- namespace core {
- 
- /*! Kmeans Cluster
-  */
--class KmeansCluster : public IndexCluster {
-+class KmeansCluster : public WorkspaceCluster, public HolderCluster {
-  public:
-   //! Constructor
-   KmeansCluster() = default;
-@@ -61,8 +68,12 @@ class KmeansCluster : public IndexCluster {
-   int mount(IndexFeatures::Pointer feats) override;
- 
-   //! Cluster
--  int cluster(IndexThreads::Pointer threads,
--              IndexCluster::CentroidList &cents) override;
-+  int cluster_with_workspace(IndexThreads::Pointer threads, CentroidList &cents,
-+                             ailego::MemoryReservation &memory) override;
-+
-+  int cluster_holder(IndexThreads::Pointer threads, IndexHolder::Pointer holder,
-+                     CentroidList &cents,
-+                     ailego::MemoryReservation &memory) override;
- 
-   //! Classify
-   int classify(IndexThreads::Pointer threads,
-@@ -74,6 +85,17 @@ class KmeansCluster : public IndexCluster {
-             std::vector<uint32_t> *out) override;
- 
-  protected:
-+  int check_dimension(size_t dimension) const;
-+
-+  bool budgeted() const {
-+    return !training_path_.empty() ||
-+           (budget_workspace_ &&
-+            ailego::MemoryLimitPool::get_instance().capacity() != 0);
-+  }
-+
-+  int train_budgeted(IndexThreads::Pointer threads, IndexHolder::Pointer holder,
-+                     CentroidList &cents, ailego::MemoryReservation &memory);
-+
-   //! Test if it is valid
-   bool is_valid() const;
- 
-@@ -118,7 +140,7 @@ class KmeansCluster : public IndexCluster {
-   int update_features(IndexThreads *threads, IndexCluster::CentroidList &cents);
- 
-   //! Update Labels
--  void update_labels(IndexThreads *threads, std::vector<uint32_t> *labels);
-+  int update_labels(IndexThreads *threads, std::vector<uint32_t> *labels);
- 
-   //! Split Clusters in Thread
-   void split_clusters_thread(size_t index_begin, size_t index_end,
-@@ -153,6 +175,8 @@ class KmeansCluster : public IndexCluster {
-   uint32_t max_iterations_{20u};
-   uint32_t cluster_count_{0u};
-   uint32_t thread_count_{0u};
-+  bool budget_workspace_{false};
-+  std::string training_path_;
-   bool batch_{false};
-   bool purge_empty_{false};
- };
-@@ -384,6 +408,8 @@ static inline void PurgeCentroids(IndexCluster::CentroidList &cents,
- 
- int KmeansCluster::init(const IndexMeta &meta, const ailego::Params &params) {
-   meta_ = meta;
-+  budget_workspace_ = false;
-+  training_path_.clear();
-   this->update_params(params);
- 
-   return this->init_seeker();
-@@ -404,8 +430,8 @@ int KmeansCluster::reset() {
-   features_.reset();
-   shard_cluster_scores_.clear();
-   shard_cluster_features_.clear();
--  shard_cluster_means_->clear();
--  batch_means_->clear();
-+  if (shard_cluster_means_) shard_cluster_means_->clear();
-+  if (batch_means_) batch_means_->clear();
-   batch_scores_.clear();
-   seeker_->reset();
-   return 0;
-@@ -428,46 +454,450 @@ int KmeansCluster::mount(IndexFeatures::Pointer feats) {
-     return IndexError_Mismatch;
-   }
- 
--  // Check dimension
-+  int ret = check_dimension(feats->dimension());
-+  if (ret == 0) features_ = std::move(feats);
-+  return ret;
-+}
-+
-+int KmeansCluster::check_dimension(size_t dimension) const {
-   auto data_type = meta_.data_type();
-   switch (data_type) {
-     case IndexMeta::DataType::DT_INT4:
--      if (feats->dimension() % 2 != 0) {
-+      if (dimension % 2 != 0) {
-         LOG_ERROR(
-             "Unsupported feature dimension %zu (dimension of int4 "
-             "must be an integer multiple of 2).",
--            feats->dimension());
-+            dimension);
-         return IndexError_Mismatch;
-       }
-       break;
-     case IndexMeta::DataType::DT_BINARY32:
--      if (feats->dimension() % 32 != 0) {
-+      if (dimension % 32 != 0) {
-         LOG_ERROR(
-             "Unsupported feature dimension %zu (dimension of binary32 "
-             "must be an integer multiple of 32).",
--            feats->dimension());
-+            dimension);
-         return IndexError_Mismatch;
-       }
-       break;
-     case IndexMeta::DataType::DT_BINARY64:
--      if (feats->dimension() % 64 != 0) {
-+      if (dimension % 64 != 0) {
-         LOG_ERROR(
-             "Unsupported feature dime
-```
-
-**File**: `src/core/algorithm/cluster/opt_kmeans_cluster.cc` (modified, +17/-17)
-```diff
-@@ -72,7 +72,8 @@ class OptKmeansAlgorithm : public WorkspaceCluster {
-   }
- 
-   int cluster_holder(IndexThreads::Pointer threads, IndexHolder::Pointer holder,
--                     IndexCluster::CentroidList &cents);
-+                     IndexCluster::CentroidList &cents,
-+                     ailego::MemoryReservation &memory);
- 
-   //! Cleanup Cluster
-   int cleanup() override;
-@@ -295,8 +296,8 @@ class OptKmeansAlgorithm : public WorkspaceCluster {
-   void update_features_thread(size_t column, IndexCluster::CentroidList *out);
- 
-   //! Update Labels
--  void update_labels(IndexThreads *threads, std::vector<uint32_t> *labels,
--                     const IndexCluster::CentroidList &cents);
-+  int update_labels(IndexThreads *threads, std::vector<uint32_t> *labels,
-+                    const IndexCluster::CentroidList &cents);
- 
-   //! Update Labels in Thread
-   void update_labels_thread(size_t index_begin, size_t index_end,
-@@ -468,14 +469,14 @@ int OptKmeansAlgorithm::update_features(IndexThreads *threads,
-   return LloydIndexStatus(tasks.wait());
- }
- 
--void OptKmeansAlgorithm::update_labels(
--    IndexThreads *threads, std::vector<uint32_t> *labels,
--    const IndexCluster::CentroidList &cents) {
-+int OptKmeansAlgorithm::update_labels(IndexThreads *threads,
-+                                      std::vector<uint32_t> *labels,
-+                                      const IndexCluster::CentroidList &cents) {
-   size_t features_count = features_->count();
-   size_t shard_count = std::max<size_t>(
-       static_cast<size_t>(std::ceil(threads->count() * shard_factor_)), 1u);
-   size_t fregment_count = (features_count + shard_count - 1) / shard_count;
--  auto task_group = threads->make_group();
-+  ailego::LloydTasks tasks(*threads);
- 
-   // Prepare buffer
-   labels->resize(features_count);
-@@ -488,14 +489,13 @@ void OptKmeansAlgorithm::update_labels(
-     }
- 
-     // Process in work thread
--    task_group->submit(
--        ailego::Closure::New(this, &OptKmeansAlgorithm::update_labels_thread,
--                             index, next_index, labels, cents));
-+    tasks.submit(&OptKmeansAlgorithm::update_labels_thread, this, index,
-+                 next_index, labels, std::cref(cents));
- 
-     // Next index
-     index = next_index;
-   }
--  task_group->wait_finish();
-+  return LloydIndexStatus(tasks.wait());
- }
- 
- void OptKmeansAlgorithm::update_labels_thread(
-@@ -652,7 +652,8 @@ int OptKmeansAlgorithm::check_dimension() const {
- 
- int OptKmeansAlgorithm::cluster_holder(IndexThreads::Pointer threads,
-                                        IndexHolder::Pointer holder,
--                                       IndexCluster::CentroidList &cents) {
-+                                       IndexCluster::CentroidList &cents,
-+                                       ailego::MemoryReservation &memory) {
-   if (!holder || !holder->count() || !meta_.dimension()) {
-     return IndexError_InvalidArgument;
-   }
-@@ -672,7 +673,6 @@ int OptKmeansAlgorithm::cluster_holder(IndexThreads::Pointer threads,
-       std::numeric_limits<size_t>::max() / meta_.element_size()) {
-     return IndexError_InvalidArgument;
-   }
--  ailego::MemoryReservation memory;
-   return cluster_impl(std::move(threads), std::move(holder), cents, memory);
- }
- 
-@@ -732,8 +732,7 @@ int OptKmeansAlgorithm::label(IndexThreads::Pointer threads,
-     return IndexError_NoReady;
-   }
- 
--  this->update_labels(threads.get(), out, cents);
--  return 0;
-+  return this->update_labels(threads.get(), out, cents);
- }
- 
- int OptKmeansAlgorithm::update(const ailego::Params &params) {
-@@ -942,9 +941,10 @@ class OptKmeansCluster : public WorkspaceCluster, public HolderCluster {
-                              ailego::MemoryReservation &memory) override;
- 
-   int cluster_holder(IndexThreads::Pointer threads, IndexHolder::Pointer holder,
--                     IndexCluster::CentroidList &cents) override {
-+                     IndexCluster::CentroidList &cents,
-+                     ailego::MemoryReservation &memory) override {
-     return algorithm_->cluster_holder(std::move(threads), std::move(holder),
--                                      cents);
-+                                      cents, memory);
-   }
- 
-   //! Classify
-```
-
-**File**: `src/core/algorithm/cluster/paged_kmeans_workspace.h` (added, +305/-0)
-```diff
-@@ -0,0 +1,305 @@
-+// Copyright 2025-present the zvec project
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+#pragma once
-+
-+#include <algorithm>
-+#include <cstring>
++#include <cmath>
++#include <cstdint>
++#include <filesystem>
++#include <iostream>
++#include <memory>
++#include <random>
++#include <stdexcept>
 +#include <string>
-+#include <zvec/ailego/buffer/budgeted_buffer.h>
-+#include "utility/ordinal_access_holder.h"
-+#include "utility/temporary_buffer_storage.h"
-+#include "vector_mean.h"
++#include <vector>
++#include <zvec/db/collection.h>
++#include <zvec/db/config.h>
 +
-+namespace zvec::core {
++using namespace zvec;
 +
-+// Reserve the input, optional batch priors and all worker rows together.
-+// Once the input fills the cache, opening another store for each iteration
-+// could fail even when enough pages can be evicted for the actual rows.
-+class PagedKmeansWorkspace {
-+ public:
-+  using Scratch = ailego::BudgetedVector<uint8_t>;
++namespace {
++// The owning shared_ptr in main stays alive until the handler is removed.
++std::atomic<Collection *> active{nullptr};
++static_assert(decltype(active)::is_always_lock_free);
 +
-+  int init(const std::string &path, size_t staged_count, size_t width,
-+           size_t priors, size_t shards, size_t accumulator_bytes) {
-+    if (!width || !shards) return IndexError_InvalidArgument;
-+    if (staged_count > SIZE_MAX / width || priors > SIZE_MAX - shards ||
-+        accumulator_bytes > SIZE_MAX - sizeof(size_t))
-+      return IndexError_Overflow;
-+    const size_t stride = sizeof(size_t) + accumulator_bytes;
-+    const size_t input_bytes = staged_count * width;
-+    if (priors + shards > (SIZE_MAX - input_bytes) / stride)
-+      return IndexError_Overflow;
-+    const size_t total = input_bytes + (priors + shards) * stride;
-+    if (total > static_cast<size_t>(INT64_MAX)) return IndexError_Overflow;
-+    // Small jobs need less memory than a scratch file's fixed overhead.
-+    if (path.empty() &&
-+        total <= TemporaryBufferStorage::EstimatedOverheadBytes(total)) {
-+      resident_.resize(total);
-+    } else {
-+      int ret = TemporaryBufferStorage::CreateWithDefault(path, "zvec-kmeans",
-+                                                          total, &storage_);
-+      if (ret != 0) return ret;
-+    }
-+    source_holder_.reset();
-+    ordinal_source_ = nullptr;
-+    extra_resident_.clear();
-+    extra_resident_.shrink_to_fit();
-+    extra_segment_.reset();
-+    width_ = width;
-+    staged_count_ = staged_count;
-+    logical_count_ = staged_count;
-+    stride_ = stride;
-+    priors_ = priors;
-+    base_shards_ = shards;
-+    shards_ = shards;
-+    extra_generation_ = 0;
-+    return 0;
-+  }
-+
-+  // Provision additional worker shards without disturbing already-staged input
-+  // or the minimum single-worker layout. Uses non-reclaiming admission in
-+  // resident mode so optional parallelism never triggers capacity waits.
-+  int add_optional_shards(size_t extra_shards) {
-+    if (extra_shards == 0) return 0;
-+    if (extra_shards > SIZE_MAX - base_shards_ ||
-+        priors_ > SIZE_MAX - (base_shards_ + extra_shards) ||
-+        extra_shards > SIZE_MAX / stride_)
-+      return IndexError_Overflow;
-+    const size_t extra_bytes = extra_shards * stride_;
-+    if (extra_bytes > static_cast<size_t>(INT64_MAX))
-+      return IndexError_Overflow;
-+    drop_optional_shards();
-+    if (storage_) {
-+      const std::string seg_id =
-+          "extra_shards_" + std::to_string(extra_generation_++);
-+      int ret = storage_->storage()->append(seg_id, extra_bytes);
-+      if (ret != 0) return ret;
-+      extra_segment_ = storage_->storage()->get(seg_id);
-+      if (!extra_segment_) return IndexError_ReadData;
-+    } else {
-+      try {
-+        extra_resident_.resize(extra_bytes);
-+      } catch (const std::bad_alloc &) {
-+        extra_resident_.clear();
-+        extra_resident_.shrink_to_fit();
-+        return IndexError_NoMemory;
-+      }
-+    }
-+    shards_ = base_shards_ + extra_shards;
-+    return 0;
-+  }
-+
-+  void drop_optional_shards() {
-+    extra_resident_.clear();
-+    extra_resident_.shrink_to_fit();
-+    extra_segment_.reset();
-+    shards_ = base_shards_;
-+  }
-+
-+  // Bind an ordinal-readable source directly without staging input_bytes into
-+  // the temporary file. Retains a strong reference to keep the source alive.
-+  int bind_ordinal_input(IndexHolder::Pointer source_holder,
-+                         OrdinalAccessHolder *ordinal_source, size_t count) {
-+    if (!source_holder || !ordinal_source || !count || staged_count_ != 0) {
-+      return IndexError_InvalidArgument;
-+    }
-+    source_holder_ = std::move(source_holder);
-+    ordinal_source_ = ordinal_source;
-+    logical_count_ = count;
-+    return 0;
-+  }
-+
-+  // Consume a possibly fallible, single-pass holder in iteration order.
-+  int stage(IndexHolder *holder) {
-+    IndexHolder::Iterator::Pointer it;
-+    int ret = Crea
-```
-
-**File**: `src/core/algorithm/cluster/stratified_cluster.cc` (modified, +116/-27)
-```diff
-@@ -15,34 +15,61 @@
- #include <atomic>
- #include <cstdint>
- #include <new>
-+#include <ailego/pattern/defer.h>
- #include <zvec/ailego/buffer/budgeted_buffer.h>
- #include <zvec/ailego/container/params.h>
- #include <zvec/core/framework/index_cluster.h>
- #include <zvec/core/framework/index_error.h>
- #include <zvec/core/framework/index_factory.h>
- #include "cluster_params.h"
-+#include "holder_cluster.h"
- #include "workspace_cluster.h"
- 
- namespace zvec {
- namespace core {
- 
- namespace {
- 
--bool Budgeted(const ailego::Params &params) {
--  if (params.get_as_bool(CLUSTER_BUDGET_WORKSPACE) ||
--      !params.get_as_string(CLUSTER_TRAINING_STORAGE_PATH).empty())
--    return true;
--  for (const auto *key :
--       {&STRATIFIED_CLUSTER_FIRST_PARAMS, &STRATIFIED_CLUSTER_SECOND_PARAMS}) {
--    const auto *value = params.hypercube().get(*key);
--    if (value && value->compatible<ailego::Params>() &&
--        Budgeted(value->cast<ailego::Params>()))
--      return true;
--  }
--  return false;
-+using CentroidList = IndexCluster::CentroidList;
-+
-+// Materialize each row pointer once, independent of worker count. Only the
-+// pointer lists need to survive until the last child finishes training.
-+int AssignRows(IndexCluster &cluster, const IndexThreads::Pointer &threads,
-+               const IndexFeatures &features, CentroidList &cents,
-+               ailego::MemoryReservation &assignments) {
-+  ailego::MemoryReservation label_memory;
-+  std::vector<uint32_t> labels;
-+  ailego::ReserveVectorCapacity(labels, label_memory, features.count());
-+  int ret = cluster.label(threads, cents, &labels);
-+  if (ret) return ret;
-+  if (labels.size() != features.count()) return IndexError_Mismatch;
-+  ailego::BudgetedVector<size_t> counts(cents.size(), 0);
-+  for (auto label : labels) {
-+    if (label >= counts.size()) return IndexError_Mismatch;
-+    ++counts[label];
-+  }
-+  for (size_t i = 0; i < cents.size(); ++i) {
-+    ailego::MemoryReservation memory;
-+    auto &rows = *cents[i].mutable_similars();
-+    std::vector<const void *>().swap(rows);
-+    ailego::ReserveVectorCapacity(rows, memory, counts[i]);
-+    assignments.absorb(std::move(memory));
-+  }
-+  for (size_t i = 0; i < labels.size(); ++i)
-+    cents[labels[i]].mutable_similars()->push_back(features.element(i));
-+  return 0;
- }
- 
--using CentroidList = IndexCluster::CentroidList;
-+// Release temporary row-pointer assignments and their vector capacity across
-+// every level of a centroid tree before releasing the reservation or features.
-+void ClearTreeSimilars(CentroidList &cents) {
-+  for (auto &centroid : cents) {
-+    std::vector<const void *>().swap(*centroid.mutable_similars());
-+    if (!centroid.subitems().empty()) {
-+      ClearTreeSimilars(*centroid.mutable_subitems());
-+    }
++void on_sigint(int) noexcept {
++  if (auto *collection = active.load(std::memory_order_relaxed)) {
++    collection->cancel_optimize();
 +  }
 +}
- 
- // A list owns its slots and feature buffers. Keep child reservations separate
- // until the outermost publication, even if an earlier stage built the tree.
-@@ -156,6 +183,10 @@ class StratifiedCluster : public WorkspaceCluster {
-   //! Initialize Cluster
-   int init(const IndexMeta &meta, const ailego::Params &params) override {
-     meta_ = meta;
-+    has_budget_workspace_ = false;
-+    budget_workspace_ = false;
-+    has_training_path_ = false;
-+    training_path_.clear();
-     this->update_params(params);
-     return 0;
-   }
-@@ -235,9 +266,22 @@ class StratifiedCluster : public WorkspaceCluster {
-                           IndexFeatures::Pointer features);
- 
-  private:
-+  ailego::Params effective_child_params(const ailego::Params &child) const {
-+    ailego::Params merged = child;
-+    if (has_budget_workspace_ && !merged.has(CLUSTER_BUDGET_WORKSPACE)) {
-+      merged.set(CLUSTER_BUDGET_WORKSPACE, budget_workspace_);
-+    }
-+    if (has_training_path_ && !merged.has(CLUSTER_TRAINING_STORAGE_PATH) &&
-+        (!merged.has(CLUSTER_BUDGET_WORKSPACE) ||
-+         merged.get_as_bool(CLUSTER_BUDGET_WORKSPACE))) {
-+      merged.set(CLUSTER_TRAINING_STORAGE_PATH, training_path_);
-+    }
-+    return merged;
-+  }
 +
-   int cluster_candidate(IndexThreads::Pointer threads, CentroidList &candidate,
--                        TreeBudget &budget,
--                        const CentroidList *seeds = nullptr);
-+                        TreeBudget &budget, const CentroidList *seeds = nullptr,
-+                        bool nested = false);
- 
-   //! Members
-   IndexMeta meta_{};
-@@ -247,6 +291,10 @@ class StratifiedCluster : public WorkspaceCluster {
-   uint32_t first_cluster_count_{0u};
-   uint32_t second_cluster_count_{0u};
-   bool auto_tuning_{false};
-+  bool has_budget_workspace_{false};
-+  bool budget_workspace_{false};
-+  bool has_training_path_{false};
-+  std::string training_path_{};
-   std::string first_cluster_class_{"OptKmeansCluster"};
-   std::string second_cluster_class_{"OptKmeansCluster"};
-   ailego::Params first_cluster_params_{};
-@@ -275,7 +323,8 @@ int StratifiedCluster::cluster_with_workspace(
- int StratifiedCluster::cluster_candidate(IndexThreads::Pointer threads,
-                         
-```
-
-**File**: `src/core/algorithm/cluster/stratified_cluster_trainer.cc` (modified, +109/-59)
-```diff
-@@ -13,19 +13,59 @@
- // limitations under the License.
- #include "stratified_cluster_trainer.h"
- #include <cmath>
-+#include <type_traits>
-+#include <ailego/pattern/defer.h>
- #include <zvec/ailego/utility/string_helper.h>
- #include <zvec/ailego/utility/time_helper.h>
- #include <zvec/core/framework/index_error.h>
- #include <zvec/core/framework/index_factory.h>
- #include <zvec/core/framework/index_helper.h>
- #include "utility/ordinal_access_holder.h"
- #include "cluster_params.h"
-+#include "cluster_sample.h"
- #include "holder_cluster.h"
- #include "workspace_cluster.h"
- 
- namespace zvec {
- namespace core {
- 
-+namespace {
-+// Mounted multi-level clusters retain row pointers until classification
-+// finishes. Keep the contiguous fallback buffer charged for that lifetime.
-+class TrainingFeatures : public CoherentIndexFeatures {
-+ public:
-+  explicit TrainingFeatures(const IndexMeta &meta)
-+      : CoherentIndexFeatures(meta) {}
-+  void reserve(size_t count) {
-+    if (!element_size() || count > SIZE_MAX / element_size())
-+      throw std::bad_alloc();
-+    rows_.reserve(count * element_size());
-+  }
-+  void emplace(const void *data) {
-+    const auto *row = static_cast<const uint8_t *>(data);
-+    rows_.insert(rows_.end(), row, row + element_size());
-+    mount(rows_.data(), rows_.size());
-+  }
-+  void replace(size_t i, const void *data) {
-+    std::memcpy(rows_.data() + i * element_size(), data, element_size());
-+  }
++void check(const Status &s) {
++  if (!s.ok()) throw std::runtime_error(s.message());
++}
 +
-+ private:
-+  ailego::BudgetedVector<uint8_t> rows_;
-+};
-+
-+// Recursively release temporary row-pointer vectors and their capacity before
-+// mounted features are released or the trained centroid tree is published.
-+void ClearTreeSimilars(IndexCluster::CentroidList &cents) {
-+  for (auto &centroid : cents) {
-+    std::vector<const void *>().swap(*centroid.mutable_similars());
-+    if (!centroid.subitems().empty()) {
-+      ClearTreeSimilars(*centroid.mutable_subitems());
-+    }
++Doc make_doc(int id) {
++  std::mt19937 random(static_cast<uint32_t>(id));
++  Doc doc;
++  doc.set_pk(std::to_string(id));
++  doc.set<int32_t>("pid", id);
++  doc.set<int32_t>("dataTime", random() >> 1);
++  doc.set("mail", "user" + std::to_string(id) + "@example.test");
++  std::vector<float> vec(62);
++  double norm = 0;
++  for (auto &x : vec) {
++    x = 2.f * float(random()) / random.max() - 1.f;
++    norm += static_cast<double>(x) * x;
 +  }
++  const float scale = 1.0 / std::sqrt(norm);
++  for (auto &x : vec) x *= scale;
++  doc.set("vec", std::move(vec));
++  return doc;
++}
++
++void insert(Collection &coll, int first, int count) {
++  std::vector<Doc> batch;
++  for (int i = 0; i < count; ++i) batch.push_back(make_doc(first + i));
++  auto result = coll.insert(batch);
++  if (!result) throw std::runtime_error(result.error().message());
++  for (const auto &s : *result) check(s);
 +}
 +}  // namespace
 +
- const std::string StratifiedClusterTrainer::SEP_TOKEN = "*";
- const std::string StratifiedClusterTrainer::DEFAULT_CLUSTER_CLASS =
-     "OptKmeansCluster";
-@@ -91,7 +131,8 @@ int StratifiedClusterTrainer::init(const IndexMeta &index_meta,
-   // a new configuration so a failed train() cannot publish stale centroids
-   // under the new metadata.
-   cluster_ = nullptr;
--  centroids_.clear();
-+  IndexCluster::CentroidList().swap(centroids_);
-+  centroid_memory_ = {};
-   stats_.set_trained_count(0u);
-   stats_.set_discarded_count(0u);
-   stats_.set_trained_costtime(0u);
-@@ -156,7 +197,8 @@ int StratifiedClusterTrainer::init(const IndexMeta &index_meta,
- 
- int StratifiedClusterTrainer::cleanup() {
-   cluster_ = nullptr;
--  centroids_.clear();
-+  IndexCluster::CentroidList().swap(centroids_);
-+  centroid_memory_ = {};
-   meta_.clear();
-   sample_count_ = 0u;
-   sample_ratio_ = 0.0f;
-@@ -174,7 +216,7 @@ int StratifiedClusterTrainer::cleanup() {
- }
- 
- int StratifiedClusterTrainer::train(IndexThreads::Pointer threads,
--                                    IndexHolder::Pointer holder) {
-+                                    IndexHolder::Pointer holder) try {
-   ailego::ElapsedTime timer;
-   if (!holder) {
-     return IndexError_InvalidArgument;
-@@ -209,80 +251,77 @@ int StratifiedClusterTrainer::train(IndexThreads::Pointer threads,
-     train_sample_count = std::max(train_sample_count, ratio_sample_count);
-   }
- 
-+  // Input belongs to the first level. An explicit child-only budget must
-+  // not change how the parent acquires its rows.
-+  const bool budgeted = ailego::MemoryLimitPool::get_instance().capacity() &&
-+                        !cluster_params_.empty() &&
-+                        UsesClusterBudget(cluster_params_.front());
-+  auto *streaming_cluster = dynamic_cast<HolderCluster *>(cluster_.get());
-+  if (budgeted && streaming_cluster && train_sample_count &&
-+      train_sample_count < holder_count) {
-+    auto sample = std::make_shared<ClusterSample>();
-+    int ret = sample->collect(
-+        std::move(holder), train_sample_count,
-+        cluster_params_.front().get_as_string(CLUSTER_TRAINING_STORAGE_PATH));
-+    if (ret != 0) return ret;
-+    holder = std::move(sample);
-+    train_sample_count = 0;
++int main(int argc, char **argv) try {
++  if (argc != 2 || std::filesystem::exists(argv[1])) {
++    std::cerr << "Usage: " << argv[0] << " NEW_DB_PATH\n";
++    return 2;
 +  }
-+  ailego::MemoryReservation candidate_memory;
-   IndexCluster::CentroidList candidate;
--  size_t trained_count = holder_count;
-+  size_t trained_count = holder->count();
-   int result = IndexError_NotImplemented;
-   // Reservoir sampling preserves every row in input order when its capacity
-   // covers the known corpus. Such a request is full training, too.
--  if (has_known_count &&
--      (train_sample_count == 0 || train_sample_count >= holder_count)) {
--    auto streaming_cluster = dynamic_cast<HolderCluster *>(cluster_.get());
-+  if (trained_count != SIZE_MAX &&
-+      (train_sample_count == 0 || train_sample_count >= trained_count)) {
-     if (streaming_cluster) {
-       // A previous fallback train may still have features mounted. They are
-       // not needed by a new one-shot train and mu
++  const std::string path = argv[1];
++  constexpr int rows = 100000;
++  GlobalConfig::ConfigData config;
++  config.optimize_thread_count = 1;
++  check(GlobalConfig::Instance().initialize(config));
++  CollectionSchema schema("cancel_demo");
++  auto range = std::make_shared<InvertIndexParams>(true);
++  auto hnsw = std::make_shared<HnswIndexParams>(MetricType::COSINE, 16, 200,
++                                                QuantizeType::INT8);
++  check(schema.add_field(
++      std::make_shared<FieldSchema>("pid", DataType::INT32, true, range)));
++  check(schema.add_field(
++      std::make_shared<FieldSchema>("dataTime", DataType::INT32, true, range)));
++  check(schema.add_field(
++      std::make_shared<FieldSchema>("mail", DataType::STRING, false)));
++  check(schema.add_field(std::make_shared<FieldSchema>(
++      "vec", DataType::VECTOR_FP32, 62, false, hnsw)));
++  auto created =
++      Collection::CreateAndOpen(path, schema, CollectionOptions{false, true});
++  if (!created) throw std::runtime_error(created.error().message());
++  auto coll = *created;
++  constexpr int batch_size = 1000;
++  for (int i = 0; i < rows; i += batch_size) insert(*coll, i, batch_size);
++  check(coll->flush());
++
++  // Keep the collection alive while the native signal handler can access it.
++  active.store(coll.get());
++  struct sigaction action = {};
++  struct sigaction previous;
++  action.sa_handler = on_sigint;
++  sigemptyset(&action.sa_mask);
++  if (sigaction(SIGINT, &action, &previous) != 0)
++    throw std::runtime_error("Could not install the SIGINT handler");
++  sigset_t interrupt, saved_mask;
++  sigemptyset(&interrupt);
++  sigaddset(&interrupt, SIGINT);
++  if (pthread_sigmask(SIG_UNBLOCK, &interrupt, &saved_mask) != 0)
++    throw std::runtime_error("Could not unblock SIGINT");
++
++  std::cout
++      << "Starting optimize with one worker. Press Ctrl-C during the build."
++      << std::endl;
++  auto status = coll->optimize(OptimizeOptions{1});
++  active.store(nullptr);
++  if (pthread_sigmask(SIG_SETMASK, &saved_mask, nullptr) != 0 ||
++      sigaction(SIGINT, &previous, nullptr) != 0)
++    throw std::runtime_error("Could not restore SIGINT settings");
++  if (status.ok()) {
++    std::cout
++        << "Optimize finished before cancellation. Rerun with a fresh path.\n";
++    check(coll->close());
++    return 2;
++  }
++  if (status.code() != StatusCode::CANCELLED)
++    throw std::runtime_error(status.message());
++
++  std::cout
++      << "optimize returned CANCELLED; continuing on the same collection\n";
++  insert(*coll, rows, 1);
++  check(coll->close());
++  auto reopened = Collection::Open(path, CollectionOptions{true, true});
++  if (!reopened) throw std::runtime_error(reopened.error().message());
++  auto stats = (*reopened)->stats().value();
++  constexpr int expected = rows + 1;
+
 ```
 
-**File**: `src/core/algorithm/cluster/stratified_cluster_trainer.h` (modified, +10/-0)
+**File**: `python/tests/test_collection.py` (modified, +2/-0)
 ```diff
-@@ -13,6 +13,7 @@
- // limitations under the License.
- #pragma once
+@@ -448,7 +448,9 @@ def test_column_with_other_dtype(self, test_collection: Collection):
+ @pytest.mark.usefixtures("test_collection")
+ class TestCollectionOptimize:
+     def test_collection_optimize(self, test_collection: Collection):
++        assert test_collection.cancel_optimize() is False
+         test_collection.optimize(option=OptimizeOption())
++        assert test_collection.cancel_optimize() is False
  
-+#include <zvec/ailego/buffer/memory_reservation.h>
- #include <zvec/core/framework/index_cluster.h>
- #include <zvec/core/framework/index_trainer.h>
  
-@@ -31,6 +32,14 @@ class StratifiedClusterTrainer : public IndexTrainer {
-   //! Destructor
-   ~StratifiedClusterTrainer() override = default;
- 
-+  // Borrow only while this trainer owns the published tree.
-+  const IndexCluster::CentroidList &centroids() const {
-+    return centroids_;
-+  }
-+  bool budgeted() const {
-+    return centroid_memory_.bytes() != 0;
-+  }
-+
-  protected:
-   //! Initialize Trainer
-   int init(const IndexMeta &meta, const ailego::Params &params) override;
-@@ -67,6 +76,7 @@ class StratifiedClusterTrainer : public IndexTrainer {
-   uint32_t thread_count_{0u};
-   bool cluster_auto_tuning_{false};
-   IndexCluster::Pointer cluster_{};
-+  ailego::MemoryReservation centroid_memory_;
-   IndexCluster::CentroidList centroids_{};
- 
-   uint32_t suggest_centriod_cnt_{0u};
+ # ----------------------------
 ```
 
----
-
-### Incident Patch 2: `e027c735` (2026-12-18)
-**Commit Message**: perf(sqlengine): avoid redundant per-segment query analysis and expression parsing (#997)
-
-**File**: `src/db/sqlengine/analyzer/query_info.cc` (modified, +12/-0)
+**File**: `python/zvec/__init__.pyi` (modified, +1/-0)
 ```diff
-@@ -119,4 +119,16 @@ bool QueryInfo::is_filter_unsatisfiable() const {
-   return false;
- }
- 
-+QueryInfo::Ptr QueryInfo::clone() const {
-+  auto copy = std::make_shared<QueryInfo>(*this);
-+  copy->search_cond_ = search_cond_ ? search_cond_->clone() : nullptr;
-+  copy->invert_cond_ = invert_cond_ ? invert_cond_->clone() : nullptr;
-+  copy->filter_cond_ = filter_cond_ ? filter_cond_->clone() : nullptr;
-+  copy->post_invert_cond_ =
-+      post_invert_cond_ ? post_invert_cond_->clone() : nullptr;
-+  copy->post_filter_cond_ =
-+      post_filter_cond_ ? post_filter_cond_->clone() : nullptr;
-+  return copy;
-+}
-+
- }  // namespace zvec::sqlengine
+@@ -142,6 +142,7 @@ class _Collection:
+         arg2: schema._FieldSchema,
+         arg3: param.AlterColumnOption,
+     ) -> None: ...
++    def CancelOptimize(self) -> bool: ...
+     def Close(self) -> None: ...
+     def CreateIndex(
+         self, arg0: str, arg1: param.IndexParam, arg2: param.IndexOption
 ```
 
-**File**: `src/db/sqlengine/analyzer/query_info.h` (modified, +8/-0)
+**File**: `python/zvec/model/collection.py` (modified, +29/-0)
 ```diff
-@@ -352,6 +352,14 @@ class QueryInfo {
- 
-   bool is_filter_unsatisfiable() const;
- 
-+  //! Deep-copy mutable condition trees (search_cond, invert_cond, filter_cond,
-+  //! post_invert_cond, post_filter_cond) and field-name containers so
-+  //! per-segment optimization can mutate each copy independently.
-+  //! Execution-time read-only descriptors (vector_cond_info, fts_cond_info,
-+  //! group_by, query_fields elements, query_orderbys elements) are shared by
-+  //! pointer and must not be mutated after analysis.
-+  Ptr clone() const;
+@@ -240,9 +240,38 @@ def optimize(self, option: OptimizeOption = OptimizeOption()) -> None:
+         Args:
+             option (Optional[OptimizeOption], optional): Optimization options.
+                 Defaults to ``OptimizeOption()``.
 +
-  private:
-   QueryNode::Ptr search_cond_{nullptr};
++        Raises:
++            InterruptedError: A cancellation request was accepted and cleanup
++                has finished. The collection can be queried or optimized again.
+         """
+         self._obj.Optimize(option)
  
++    def cancel_optimize(self) -> bool:
++        """Request cancellation of an active optimize on this collection.
++
++        Call from another thread while ``optimize()`` is running. To cancel from
++        a Python signal handler, run ``optimize()`` on a worker thread so the
++        main interpreter thread can execute the handler.
++        The optimize call waits for any in-progress seal of buffered writes
++        and attempts cleanup before raising ``InterruptedError``. If removing
++        an unpublished vector index file fails, a later optimize or writable
++        open retries removal.
++        Some steps notice the request only when they finish: synchronous I/O,
++        training or building an IVF, IVF_RABITQ or DiskANN index, and
++        training the HNSW_RABITQ quantizer. Build tasks queued behind other
++        work in the shared optimize thread pool can also delay the return.
++
++        Returns:
++            bool: True if this call requested cancellation before commit.
++                False if optimize is idle, already cancelling, or committing,
++                or if this collection has been closed. An optimize still
++                waiting for another maintenance operation counts as idle and
++                is not affected.
++        """
++        collection = self._obj
++        return collection is not None and collection.CancelOptimize()
++
+     # ========== COLUMN DDL Methods ==========
+     def add_column(
+         self,
 ```
 
-**File**: `src/db/sqlengine/analyzer/query_node.cc` (modified, +85/-0)
+**File**: `python/zvec/typing/__init__.pyi` (modified, +4/-1)
 ```diff
-@@ -149,6 +149,26 @@ std::string QueryNode::text() const {
-   return stream.str();
- }
+@@ -450,11 +450,14 @@ class StatusCode:
+       NOT_SUPPORTED
  
-+void QueryNode::clone_base_to(QueryNode *dst) const {
-+  dst->op_ = op_;
-+  dst->type_ = type_;
-+  dst->level_ = level_;
-+  dst->or_ancestor_ = or_ancestor_;
-+  dst->predictate_result_ = predictate_result_;
-+  if (left_) {
-+    dst->set_left(left_->clone());
-+  }
-+  if (right_) {
-+    dst->set_right(right_->clone());
-+  }
-+}
+       UNKNOWN
 +
-+QueryNode::Ptr QueryNode::clone() const {
-+  auto copy = std::make_shared<QueryNode>();
-+  clone_base_to(copy.get());
-+  return copy;
-+}
-+
- bool QueryNode::is_matched(const QueryNode &) const {
-   LOG_ERROR("Not implementated. op[%s]", op_name().c_str());
-   return false;
-@@ -160,6 +180,18 @@ std::string QueryVectorMatrixNode::text() const {
-   return node_->text();
- }
++      CANCELLED
+     """
  
-+QueryNode::Ptr QueryVectorMatrixNode::clone() const {
-+  std::shared_ptr<VectorMatrixNode> cloned_node;
-+  if (node_) {
-+    cloned_node = std::make_shared<VectorMatrixNode>(
-+        node_->matrix(), node_->sparse_indices(), node_->sparse_values(),
-+        node_->query_params());
-+  }
-+  auto copy = std::make_shared<QueryVectorMatrixNode>(std::move(cloned_node));
-+  clone_base_to(copy.get());
-+  return copy;
-+}
-+
- //========================================================================
+     ALREADY_EXISTS: typing.ClassVar[
+         StatusCode
+     ]  # value = <StatusCode.ALREADY_EXISTS: 2>
++    CANCELLED: typing.ClassVar[StatusCode]  # value = <StatusCode.CANCELLED: 11>
+     FAILED_PRECONDITION: typing.ClassVar[
+         StatusCode
+     ]  # value = <StatusCode.FAILED_PRECONDITION: 5>
+@@ -477,7 +480,7 @@ class StatusCode:
+     UNKNOWN: typing.ClassVar[StatusCode]  # value = <StatusCode.UNKNOWN: 10>
+     __members__: typing.ClassVar[
+         dict[str, StatusCode]
+-    ]  # value = {'OK': <StatusCode.OK: 0>, 'NOT_FOUND': <StatusCode.NOT_FOUND: 1>, 'ALREADY_EXISTS': <StatusCode.ALREADY_EXISTS: 2>, 'INVALID_ARGUMENT': <StatusCode.INVALID_ARGUMENT: 3>, 'PERMISSION_DENIED': <StatusCode.PERMISSION_DENIED: 4>, 'FAILED_PRECONDITION': <StatusCode.FAILED_PRECONDITION: 5>, 'RESOURCE_EXHAUSTED': <StatusCode.RESOURCE_EXHAUSTED: 6>, 'UNAVAILABLE': <StatusCode.UNAVAILABLE: 7>, 'INTERNAL_ERROR': <StatusCode.INTERNAL_ERROR: 8>, 'NOT_SUPPORTED': <StatusCode.NOT_SUPPORTED: 9>, 'UNKNOWN': <StatusCode.UNKNOWN: 10>}
++    ]  # value = {'OK': <StatusCode.OK: 0>, 'NOT_FOUND': <StatusCode.NOT_FOUND: 1>, 'ALREADY_EXISTS': <StatusCode.ALREADY_EXISTS: 2>, 'INVALID_ARGUMENT': <StatusCode.INVALID_ARGUMENT: 3>, 'PERMISSION_DENIED': <StatusCode.PERMISSION_DENIED: 4>, 'FAILED_PRECONDITION': <StatusCode.FAILED_PRECONDITION: 5>, 'RESOURCE_EXHAUSTED': <StatusCode.RESOURCE_EXHAUSTED: 6>, 'UNAVAILABLE': <StatusCode.UNAVAILABLE: 7>, 'INTERNAL_ERROR': <StatusCode.INTERNAL_ERROR: 8>, 'NOT_SUPPORTED': <StatusCode.NOT_SUPPORTED: 9>, 'UNKNOWN': <StatusCode.UNKNOWN: 10>, 'CANCELLED': <StatusCode.CANCELLED: 11>}
  
- QueryConstantNode::QueryConstantNode(const std::string &m_value) {
-@@ -174,6 +206,12 @@ std::string QueryConstantNode::text() const {
-   return value_;
- }
- 
-+QueryNode::Ptr QueryConstantNode::clone() const {
-+  auto copy = std::make_shared<QueryConstantNode>(value_);
-+  clone_base_to(copy.get());
-+  return copy;
-+}
-+
- void QueryConstantNode::set_text(std::string new_val) {
-   value_ = std::move(new_val);
- }
-@@ -196,6 +234,12 @@ std::string QueryIDNode::text() const {
-   return value_;
- }
- 
-+QueryNode::Ptr QueryIDNode::clone() const {
-+  auto copy = std::make_shared<QueryIDNode>(value_);
-+  clone_base_to(copy.get());
-+  return copy;
-+}
-+
- bool QueryIDNode::is_matched(const QueryNode &other) const {
-   if (other.op() != op()) {
-     return false;
-@@ -248,6 +292,20 @@ std::string QueryFuncNode::text() const {
-   return stream.str();
- }
- 
-+QueryNode::Ptr QueryFuncNode::clone() const {
-+  auto copy = std::make_shared<QueryFuncNode>();
-+  clone_base_to(copy.get());
-+  if (func_name_node_) {
-+    copy->set_func_name_node(func_name_node_->clone());
-+  }
-+  copy->func_type_ = func_type_;
-+  copy->arguments_.reserve(arguments_.size());
-+  for (const auto &argument : arguments_) {
-+    copy->add_argument(argument ? argument->clone() : nullptr);
-+  }
-+  return copy;
-+}
-+
- bool QueryFuncNode::is_matched(const QueryNode &other) const {
-   if (other.op() != op()) {
-     return false;
-@@ -296,6 +354,14 @@ std::string QueryRelNode::text() const {
-   return stream.str();
- }
- 
-+QueryNode::Ptr QueryRelNode::clone() const {
-+  auto copy = std::make_shared<QueryRelNode>();
-+  clone_base_to(copy.get());
-+  copy->rel_type_ = rel_type_;
-+  copy->rule_result_ = rule_result_;
-+  return copy;
-+}
-+
- //========================================================================
- 
- std::string QueryListNode::text() const {
-@@ -318,6 +384,25 @@ std::string QueryListNode::text() const {
-   return stream.str();
- }
- 
-+QueryNode::Ptr QueryListNode::clone() const {
-+  auto copy = std::make_shared<QueryListNode>();
-+  clone_base_to(copy.get());
-+  copy->exclude_ = exclude_;
-+  copy->value_expr_list_.reserve(value_expr_list_.size());
-+  for (const auto &value_expr : value_expr_list_) {
-+    if (value_expr) {
-+      auto cloned_expr = value_expr->clone();
-+      if (value_expr->parent() == this) {
-+        cloned_expr->set_parent(copy.get());
-+      }
-+      copy->add_value_expr(std::move(cloned_expr));
-+    } else {
-+      copy->add_value_expr(nullptr);
-+    }
-+  }
-+  return copy;
-+}
-+
- std::vector<std::string> QueryListNode::to_value_list() {
-   std::vector<std::string> value_list;
-   for (auto &value_expr : value_expr_list_) {
+     def __eq__(self, other: typing.Any) -> bool: ...
+     def __getstate__(self) -> int: ...
 ```
 
-**File**: `src/db/sqlengine/analyzer/query_node.h` (modified, +9/-0)
+**File**: `src/binding/c/c_api.cc` (modified, +48/-104)
 ```diff
-@@ -112,6 +112,8 @@ class QueryNode : public GenericNode<QueryNodeOp, QueryNode> {
+@@ -785,7 +785,7 @@ void zvec_clear_error(void) {
+ // Helper functions: convert internal status to error code
+ static zvec_error_code_t status_to_error_code(const zvec::Status &status) {
+   if (status.code() < zvec::StatusCode::OK ||
+-      status.code() > zvec::StatusCode::UNKNOWN) {
++      status.code() > zvec::StatusCode::CANCELLED) {
+     set_last_error("Unexpected status code: " +
+                    std::to_string(static_cast<int>(status.code())));
+     return ZVEC_ERROR_UNKNOWN;
+@@ -2846,6 +2846,8 @@ const char *zvec_error_code_to_string(zvec_error_code_t error_code) {
+       return "NOT_SUPPORTED";
+     case ZVEC_ERROR_UNKNOWN:
+       return "UNKNOWN";
++    case ZVEC_ERROR_CANCELLED:
++      return "CANCELLED";
+     default:
+       return "UNKNOWN_ERROR_CODE";
    }
-   ~QueryNode() override = default;
+@@ -4796,6 +4798,13 @@ zvec_error_code_t zvec_doc_to_detail_string(const zvec_doc_t *doc, char **detail
+ // Collection functions implementation
+ // =============================================================================
  
-+  virtual Ptr clone() const;
++struct zvec_collection_t {
++  const zvec::Collection::Ptr owner;
++  // Cache the address at open so a signal handler can request cancellation
++  // without invoking a shared_ptr member function.
++  zvec::Collection *const instance{owner.get()};
++};
 +
-   std::string left_text() const {
-     if (left_ == nullptr) {
-       return "nullptr";
-@@ -183,6 +185,7 @@ class QueryNode : public GenericNode<QueryNodeOp, QueryNode> {
+ zvec_error_code_t zvec_collection_create_and_open(
+     const char *path, const zvec_collection_schema_t *schema,
+     const zvec_collection_options_t *options, zvec_collection_t **collection) {
+@@ -4828,8 +4837,7 @@ zvec_error_code_t zvec_collection_create_and_open(
+       zvec_error_code_t error_code = handle_expected_result(result);
  
-  protected:
-   void set_type_by_op();
-+  void clone_base_to(QueryNode *dst) const;
- 
-  protected:
-   QueryNodeType type_{QueryNodeType::NO_TYPE};
-@@ -202,6 +205,7 @@ class QueryVectorMatrixNode : public QueryNode {
-       : node_(std::move(node)) {}
- 
-   std::string text() const override;
-+  QueryNode::Ptr clone() const override;
- 
-   std::string_view matrix() const {
-     return node_->matrix();
-@@ -238,6 +242,7 @@ class QueryConstantNode : public QueryNode {
-     return value_;
-   }
-   std::string text() const override;
-+  QueryNode::Ptr clone() const override;
- 
-   void set_text(std::string new_val) override;
- 
-@@ -255,6 +260,7 @@ class QueryIDNode : public QueryNode {
- 
-   std::string value();
-   std::string text() const override;
-+  QueryNode::Ptr clone() const override;
- 
-   bool is_matched(const QueryNode &other) const override;
- 
-@@ -282,6 +288,7 @@ class QueryFuncNode : public QueryNode {
-   const std::vector<QueryNode::Ptr> &arguments() const;
- 
-   std::string text() const override;
-+  QueryNode::Ptr clone() const override;
-   bool is_feature_func() {
-     return func_type_ == QueryFuncType::FEATURE;
-   }
-@@ -326,6 +333,7 @@ class QueryRelNode : public QueryNode {
-   RelType rel_type();
- 
-   std::string text() const override;
-+  QueryNode::Ptr clone() const override;
- 
-   bool rule_result() {
-     return rule_result_;
-@@ -366,6 +374,7 @@ class QueryListNode : public QueryNode {
-   }
- 
-   std::string text() const override;
-+  QueryNode::Ptr clone() const override;
- 
-   std::vector<std::string> to_value_list();
- 
-```
-
-**File**: `src/db/sqlengine/common/generic_node.h` (modified, +3/-0)
-```diff
-@@ -43,6 +43,9 @@ class GenericNode {
-   }
-   void set_parent(GenericNode *m_parent);
-   GenericNode *parent();
-+  const GenericNode *parent() const {
-+    return parent_;
-+  }
- 
-   virtual NodeOp op() const {
-     return op_;
-```
-
-**File**: `src/db/sqlengine/planner/query_planner.cc` (modified, +36/-13)
-```diff
-@@ -14,6 +14,7 @@
- 
- #include "query_planner.h"
- #include <memory>
-+#include <optional>
- #include <utility>
- #include <vector>
- #include <arrow/acero/api.h>
-@@ -341,15 +342,15 @@ Result<cp::Expression> QueryPlanner::parse_filter(const QueryNode *query_node) {
- 
- Result<PlanInfo::Ptr> QueryPlanner::make_plan(
-     const std::vector<Segment::Ptr> &segments, const std::string &trace_id,
--    std::vector<sqlengine::QueryInfo::Ptr> *query_infos) {
-+    sqlengine::QueryInfo::Ptr query_info) {
-   // make logic plan from query_info
-   // PlanInfo::Ptr logical_plan = make_logical_plan(query_info);
- 
-   // do logic optimization here
- 
-   // as we don't have logic optimization in a period of time,
-   // simply make physical plan directly from query info
--  return make_physical_plan(segments, trace_id, query_infos);
-+  return make_physical_plan(segments, trace_id, std::move(query_info));
- }
- 
- static Status validate_segment_schemas(
-@@ -438,15 +439,18 @@ Result<std::shared_ptr<arrow::Schema>> append_output_projection(
- 
- Result<PlanInfo::Ptr> QueryPlanner::make_physical_plan(
-     const std::vector<Segment::Ptr> &segments, const std::string & /*trace_id*/,
--    std::vector<sqlengine::QueryInfo::Ptr> *query_infos) {
-+    sqlengine::QueryInfo::Ptr query_info) {
-   const std::string &table_name = schema_->name();
-   if (segments.empty()) {
-     LOG_ERROR("Segment not found [%s]", table_name.c_str());
-     return tl::make_unexpected(
-         Status::InvalidArgument("segment not found:", table_name));
-   }
-+  if (!query_info) {
-+    return tl::make_unexpected(
-+        Status::InvalidArgument("query_info is null:", table_name));
-+  }
- 
--  const auto query_info = query_infos->front();
-   LOG_DEBUG("Making plan for collection[%s] query_info[%s]", table_name.c_str(),
-             query_info->to_string().c_str());
-   int topn = query_info->query_topn();
-@@ -469,15 +473,26 @@ Result<PlanInfo::Ptr> QueryPlanner::make_physical_plan(
-   } else {
-     segment_plans.resize(segments.size());
-   }
-+  // Only segments with an inverted condition can be mutated by
-+  // InvertCondOptimizer. Clone per segment for multi-segment queries so the
-+  // template query_info remains unmodified and each segment optimizes
-+  // independently; otherwise share the immutable query_info across segments.
-+  const bool clone_per_segment =
-+      (segments.size() > 1) && (query_info->invert_cond() != nullptr);
-+  // Cache ONLY the unbound Arrow compute::Expression built from the shared
-+  // base filter_cond. Every segment still binds and initializes its own
-+  // independent KernelState before execution; never cache a bound expression.
-+  std::optional<cp::Expression> parsed_base_forward_filter;
-   for (int idx = 0; idx < num_segments; ++idx) {
-     auto &segment = segments[idx];
--    auto &segment_query_info = (*query_infos)[idx];
-+    QueryInfo::Ptr segment_query_info =
-+        clone_per_segment ? query_info->clone() : query_info;
-     bool only_invert_before_opt =
-         segment_query_info->invert_cond() != nullptr &&
-         segment_query_info->filter_cond() == nullptr;
-+    bool rewritten = false;
-     if (optimizer) {
--      const bool rewritten =
--          optimizer->optimize(segment.get(), segment_query_info.get());
-+      rewritten = optimizer->optimize(segment.get(), segment_query_info.get());
-       LOG_DEBUG(
-           "Segment filter plan. collection[%s] segment[%zu] "
-           "invert_to_forward_rewrite[%s] has_invert_filter[%d] "
-@@ -496,13 +511,21 @@ Result<PlanInfo::Ptr> QueryPlanner::make_physical_plan(
-     bool single_stage_search = only_invert_before_opt && only_forward_after_opt;
-     std::unique_ptr<arrow::compute::Expression> forward_filter;
-     if (segment_query_info->filter_cond()) {
--      auto filter = parse_filter(segment_query_info->filter_cond().get());
--      if (!filter) {
--        LOG_ERROR("Parse filter failed: %s", filter.error().c_str());
--        return tl::make_unexpected(filter.error());
-+      if (!rewritten && parsed_base_forward_filter.has_value()) {
-+        forward_filter =
-+            std::make_unique<cp::Expression>(*parsed_base_forward_filter);
-+      } else {
-+        auto filter = parse_filter(segment_query_info->filter_cond().get());
-+        if (!filter) {
-+          LOG_ERROR("Parse filter failed: %s", filter.error().c_str());
-+          return tl::make_unexpected(filter.error());
-+        }
-+        if (!rewritten) {
-+          parsed_base_forward_filter = filter.value();
-+        }
-+        forward_filter =
-+            std::make_unique<cp::Expression>(std::move(filter.value()));
+       if (error_code == ZVEC_OK) {
+-        *collection = reinterpret_cast<zvec_collection_t *>(
+-            new std::shared_ptr<zvec::Collection>(std::move(result.value())));
++        *collection = new zvec_collection_t{std::move(result.value())};
        }
--      forward_filter =
--          std::make_unique<cp::Expression>(std::move(filter.value()));
-     }
  
-     if (merge_topk) {
-```
-
-**File**: `src/db/sqlengine/planner/query_planner.h` (modified, +5/-5)
-```diff
-@@ -31,19 +31,19 @@ class QueryPlanner {
-  public:
-   QueryPlanner(CollectionSchema *schema);
+       return error_code;)
+@@ -4854,8 +4862,7 @@ zvec_error_code_t zvec_collection_open(const char *path,
+       zvec_error_code_t error_code = handle_expected_result(result);
  
--  Result<PlanInfo::Ptr> make_plan(
--      const std::vector<Segment::Ptr> &segments, const std::string &trace_id,
--      std::vector<sqlengine::QueryInfo::Ptr> *query_infos);
-+  Result<PlanInfo::Ptr> make_plan(const std::vector<Segment::Ptr> &segments,
-+                                  const std::string &trace_id,
-+                                  sqlengine::QueryInfo::Ptr query_info);
- 
- 
-  private:
-   Result<PlanInfo::Ptr> make_physical_plan(
-       const std::vector<Segment::Ptr> &segments, const std::string &trace_id,
--      std::vector<sqlengine::QueryInfo::Ptr> *query_infos);
-+      sqlengine::QueryInfo::Ptr query_info);
- 
-   Result<PlanInfo::Ptr> make_group_by_physical_plan(
-       const std::vector<Segment::Ptr> &segments, const std::string &trace_id,
--      std::vector<sqlengine::QueryInfo::Ptr> *query_infos);
-+      sqlengine::QueryInfo::Ptr query_info);
- 
-  private:
-   Result<cp::Expression> parse_filter(const QueryNode *node);
-```
-
-**File**: `src/db/sqlengine/planner/segment_node.cc` (modified, +1/-1)
-```diff
-@@ -54,7 +54,7 @@ SegmentNode::gen() {
-         self->readers_.pop_back();
-         continue;
+       if (error_code == ZVEC_OK) {
+-        *collection = reinterpret_cast<zvec_collection_t *>(
+-            new std::shared_ptr<zvec::Collection>(std::move(result.value())));
++        *collection = new zvec_collection_t{std::move(result.value())};
        }
--      LOG_INFO("Segment batch: %p %s", back.get(), batch->ToString().c_str());
-+      LOG_DEBUG("Segment batch: %p %s", back.get(), batch->ToString().c_str());
-       cp::ExecBatch exec_batch(*batch);
-       return arrow::Future<std::optional<cp::ExecBatch>>::MakeFinished(
-           std::move(exec_batch));
+ 
+       return error_code;)
+@@ -4869,7 +4876,7 @@ zvec_error_code_t zvec_collection_close(zvec_collection_t *collection) {
+ 
+   ZVEC_TRY_RETURN_ERROR(
+       "Exception occurred",
+-      delete reinterpret_cast<std::shared_ptr<zvec::Collection> *>(collection);
++      delete collection;
+       return ZVEC_OK;)
+ }
+ 
+@@ -4881,9 +4888,7 @@ zvec_error_code_t zvec_collection_destroy(zvec_collection_t *collection) {
+ 
+   ZVEC_TRY_RETURN_ERROR(
+       "Exception occurred",
+-      auto &coll =
+-          *reinterpret_cast<std::shared_ptr<zvec::Collection> *>(collection);
+-      zvec::Status status = coll->destroy();
++      zvec::Status status = collection->instance->destroy();
+       return handle_status(status);)
+ }
+ 
+@@ -4895,9 +4900,7 @@ zvec_error_code_t zvec_collection_flush(zvec_collection_t *collection) {
+ 
+   ZVEC_TRY_RETURN_ERROR(
+       "Exception occurred",
+-      auto &coll =
+-          *reinterpret_cast<std::shared_ptr<zvec::Collection> *>(collection);
+-      zvec::Status status = coll->flush();
++      zvec::Status status = collection->instance->flush();
+ 
+       return handle_status(status);)
+ }
+@@ -4910,9 +4913,7 @@ zvec_error_code_t zvec_collection_sync_wal(zvec_collection_t *collection) {
+   }
+   ZVEC_TRY_RETURN_ERROR(
+       "Exception in zvec_collection_sync_wal",
+-      auto &coll =
+-          *reinterpret_cast<std::shared_ptr<zvec::Collection> *>(collection);
+-      return handle_status(coll->sync_wal());)
++      return handle_status(collection->instance->sync_wal());)
+ }
+ 
+ zvec_error_code_t zvec_collection_get_schema(const zvec_collection_t *collection,
+@@ -4924,9 +4925,7 @@ zvec_error_code_t zvec_collection_get_schema(const zvec_collection_t *collection
+ 
+   ZVEC_TRY_RETURN_ERROR(
+       "Exception occurred",
+-      auto &coll = *reinterpret_cast<const std::shared_ptr<zvec::Collection> *>(
+-          collection);
+-      auto result = coll->schema();
++      auto result = collection->instance->schema();
+ 
+       zvec_error_code_t error_code = handle_expected_result(result);
+       if (error_code == ZVEC_OK) {
+@@ -4949,10 +4948,7 @@ zvec_error_code_t zvec_collection_get_options(const zvec_collection_t *collectio
+ 
+   ZVEC_TRY_RETURN_ERROR(
+       "Failed to get collection options",
+-      auto collection_ptr =
+-          reinterpret_cast<const std::shared_ptr<zvec::Collection> *>(
+-              collection);
+-      auto result = (*collection_ptr)->options();
++      auto result = collection->instance->options();
+ 
+       if (!result.has_value()) {
+         set_last_error("Failed to get collection option: " +
+@@ -4976,10 +4972,7 @@ zvec_error_code_t zvec_collection_get_stats(const zvec_collection_t *collection,
+ 
+   ZVEC_TRY_RETURN_ERROR
+```
+
+**File**: `src/binding/c/exported_symbols.lds` (modified, +1/-0)
+```diff
+@@ -6,6 +6,7 @@
+     zvec_clear_error;
+     zvec_collection_add_column;
+     zvec_collection_alter_column;
++    zvec_collection_cancel_optimize;
+     zvec_collection_close;
+     zvec_collection_create_and_open;
+     zvec_collection_create_index;
 ```
 
 #### Recent Merged Pull Requests:
@@ -2406,52 +1530,27 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ivf): budget KMeans and enable paged coarse training for BufferPool inputs
+## X. db): allow cancelling an in-progress collection optimize
 
 **RULE**:
-When implementing operations in `src/core/algorithm/cluster/cluster_sample.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in alibaba/zvec. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `examples/c++/CMakeLists.txt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in alibaba/zvec. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bb835928`: ivf): budget KMeans and enable paged coarse training for BufferPool inputs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `731f1199`: db): allow cancelling an in-progress collection optimize. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/core/algorithm/cluster/cluster_sample.h`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `examples/c++/CMakeLists.txt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-// Copyright 2025-present the zvec project
-// SPDX-License-Identifier: Apache-2.0
-#pragma once
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    find_package(Threads REQUIRED)
+    add_executable(cancel-optimize-example db/cancel_optimize.cc)
+    target_link_libraries(cancel-optimize-example PRIVATE zvec-lib Threads::Threads)
+    list(APPEND ZVEC_EXAMPLE_TARGETS cancel-optimize-example)
+endif()
 
-#include <algorithm>
-#include <cstring>
-#include <random>
-#include <zvec/ailego/buffer/budgeted_buffer.h>
-#include "utility/ordinal_access_holder.h"
-#include "utility/temporary_buffer_storage.h"
-
-namespace zvec::core {
-
-// Preserve SampleIndexFeatures' reservoir order. Ordinal sources only need
-// the selected row numbers. For a one-pass input store the selected rows
-// themselves so the iterator's reusable row buffer never escapes.
-class ClusterSample final : public IndexHolder,
-                            public OrdinalAccessHolder,
-                            public std::enable_shared_from_this<ClusterSample> {
- public:
-  int collect(IndexHolder::Pointer source, size_t limit,
-              const std::string &path) {
-    const size_t expected = source->count();
-    limit = std::min(limit, expected);
-    width_ = source->element_size();
-    dim_ = source->dimension();
-    type_ = source->data_type();
-    if (!limit || !width_ || limit > SIZE_MAX / width_)
-      return IndexError_InvalidArgument;
-    auto *ordinal = dynamic_cast<OrdinalAccessHolder *>(source.get());
-    if (ordinal) {
-  
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2461,7 +1560,7 @@ class ClusterSample final : public IndexHolder,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bb835928` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `731f1199` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

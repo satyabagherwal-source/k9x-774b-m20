@@ -20671,3 +20671,4 @@ Every entry in this ledger must capture:
 | `learn-github-agent-of-empires-agent-of-empires` | `https://github.com/agent-of-empires/agent-of-empires` | `75582d9e` | Multi-dimensional audit evidence | 2026-12-20T21:43:09.961Z |
 | `learn-github-pamburus-hl` | `https://github.com/pamburus/hl` | `4f3abc8e` | Multi-dimensional audit evidence | 2026-12-20T21:55:32.529Z |
 | `learn-github-kotest-kotest` | `https://github.com/kotest/kotest` | `791f7a2e` | Multi-dimensional audit evidence | 2026-12-20T21:55:37.402Z |
+| `learn-github-alibaba-zvec` | `https://github.com/alibaba/zvec` | `731f1199` | Multi-dimensional audit evidence | 2026-12-20T22:06:47.492Z |
