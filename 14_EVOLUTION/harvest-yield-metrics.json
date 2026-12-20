@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T03:26:47.708Z",
-  "total_cycles_completed": 19279,
-  "total_learnings_persisted": 19279,
-  "total_rules_promoted": 16313,
+  "last_updated": "2026-12-20T03:43:25.576Z",
+  "total_cycles_completed": 19281,
+  "total_learnings_persisted": 19281,
+  "total_rules_promoted": 16314,
   "history": [
-    {
-      "timestamp": "2026-12-19T09:16:12.674Z",
-      "repository": "StarRocks/starrocks",
-      "learningId": "learn-github-starrocks-starrocks",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T09:16:49.960Z",
-      "repository": "MiniMaxAI/MiniMax-H3",
-      "learningId": "learn-huggingface-minimaxai-minimax-h3",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T09:17:03.096Z",
       "repository": "projectdiscovery/nuclei",
@@ -1403,6 +1389,20 @@
       "repository": "openbmb/MiniCPM-V-4.7-35B-A3B",
       "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T03:43:18.116Z",
+      "repository": "openbmb/MiniCPM-V-4.7-1B",
+      "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-1b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T03:43:25.576Z",
+      "repository": "openreplay/openreplay",
+      "learningId": "learn-github-openreplay-openreplay",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

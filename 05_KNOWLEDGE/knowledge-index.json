@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-20T03:27:04.803Z",
+  "last_updated": "2026-12-20T03:43:40.604Z",
   "total_verified_learnings": 9370,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38623,
+  "total_items": 38628,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "e1649ecdf751b27255bfeae51594ffe8d10573c339b85bf4b3a7b305de3608ca",
+      "content_hash": "532c8f68ab16a282580ba2ff8c7d3775ccd23b235c7c12944005526a2e5dabf4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T03:27:02.137Z"
+      "persisted_at": "2026-12-20T03:43:40.604Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -222976,8 +222976,8 @@
       "slug": "openreplay-openreplay",
       "platform": "github",
       "source_url": "https://github.com/openreplay/openreplay",
-      "source_version": "81884078",
-      "content_hash": "2de1bd584f88224406fba9c3a87cb5f2c609b98140f4644762e6c4b157e6f1a2",
+      "source_version": "de09763d",
+      "content_hash": "82b1801aa30787a9339a47b6b8010fc4a3ef9e7adbe8fb18423d292dbab36c28",
       "dossier_path": "07_PROJECT_LEARNING/openreplay-openreplay-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/openreplay-openreplay-learnings.md",
       "promoted_rules": [
@@ -223025,6 +223025,11 @@
           "number": 13538,
           "title": "fixed get event's properties",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15082,
+          "title": "update deps to resolve high CVEs in go services, otel-collector and a",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -223032,7 +223037,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T18:13:33.801Z",
+      "verified_at": "2026-12-20T03:43:25.055Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -223074,10 +223079,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-openreplay-openreplay-technical-construction-intelligence-openreplay-openreplay-.md",
       "title": "Technical Construction Intelligence: openreplay/openreplay Core Invariants",
       "repository": "openreplay/openreplay",
-      "source_version": "81884078",
-      "content_hash": "af9896561a8e2cacd143f97b0111a8e98ac90ff59ba90f6e096a9bc07a88aa73",
+      "source_version": "de09763d",
+      "content_hash": "6c89241bf0ca9dfce02f33c5b95bd22b02fc0f97732efb90f34bd6cd53fbe4d9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T18:13:34.717Z"
+      "persisted_at": "2026-12-20T03:43:26.539Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-openreplay-openreplay": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-openreplay-openreplay",
@@ -223086,10 +223091,10 @@
       "relative_path": "08_VERIFICATION/openreplay-openreplay-verification-protocol-empirical-defect-shield-for-openrepl.md",
       "title": "Verification Protocol: Empirical Defect Shield for openreplay/openreplay",
       "repository": "openreplay/openreplay",
-      "source_version": "81884078",
-      "content_hash": "41c7ed4918edc85fc901fffea6882ffedd80ae4f03b2e5f3f01a0d70331a1786",
+      "source_version": "de09763d",
+      "content_hash": "e35c564b455cd55cd4514687bafa959af23302b47d3ffda1fc55321d9703f974",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T18:13:34.983Z"
+      "persisted_at": "2026-12-20T03:43:27.419Z"
     },
     "learn-github-crate-crate": {
       "learning_id": "learn-github-crate-crate",
@@ -223345,9 +223350,9 @@
       "title": "Technical Construction Intelligence: openreplay-openreplay-learnings Core Invariants",
       "repository": "openreplay-openreplay-learnings",
       "source_version": "HEAD",
-      "content_hash": "ba81ab70adc575ba8b8ff755aba7db88a1460af31ec116ece64eb6f52e763e03",
+      "content_hash": "1c66fbeeb07533f269b3f997efe4bb14629f9d953bec7e05c440efa481b937f9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T18:13:40.705Z"
+      "persisted_at": "2026-12-20T03:43:37.157Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-openreplay-openreplay-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-openreplay-openreplay-learning",
@@ -223357,9 +223362,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for openreplay-openreplay-learnings",
       "repository": "openreplay-openreplay-learnings",
       "source_version": "HEAD",
-      "content_hash": "23c932b099d58e1c124227806a8aee782703f8d27800d462f46c94c370dedb62",
+      "content_hash": "cdacb06c1f008f809e8f109f490d79a7b9ce0bfa7e85d8c060a2d57433de27cd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T18:13:40.967Z"
+      "persisted_at": "2026-12-20T03:43:37.903Z"
     },
     "learn-huggingface-meta-llama-meta-llama-3-8b": {
       "learning_id": "learn-huggingface-meta-llama-meta-llama-3-8b",
@@ -254882,7 +254887,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/openbmb/MiniCPM-V-4.7-1B",
       "source_version": "hf-openbmb-minicpm-v-4.7-1b",
-      "content_hash": "90d58579ad3b18e46b188777dad3165a33c2bc8959c81f6da61f26cf1b2d9222",
+      "content_hash": "0df7f284f809e19222865620efc64b124f090901dfa5b20e06ddd3c123e314f4",
       "dossier_path": "07_PROJECT_LEARNING/hf-openbmb-minicpm-v-4.7-1b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-openbmb-minicpm-v-4.7-1b-learnings.md",
       "promoted_rules": [],
@@ -254891,7 +254896,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T11:48:14.542Z",
+      "verified_at": "2026-12-20T03:43:17.578Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -254908,9 +254913,9 @@
       "title": "Research & Knowledge Intelligence: openbmb/MiniCPM-V-4.7-1B Core Invariants",
       "repository": "openbmb/MiniCPM-V-4.7-1B",
       "source_version": "hf-openbmb-minicpm-v-4.7-1b",
-      "content_hash": "e8b1aa4947a24422aa54db055592991256c557bdd87b701bb6cf1ae4e4275ade",
+      "content_hash": "d10f8d03a92ae579d036c39a99ce2360f27cf44582af4630ab0830e1e60cb944",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T11:48:15.214Z"
+      "persisted_at": "2026-12-20T03:43:18.647Z"
     },
     "learn-github-cachix-devenv": {
       "learning_id": "learn-github-cachix-devenv",
@@ -255428,9 +255433,9 @@
       "title": "Research & Knowledge Intelligence: hf-openbmb-minicpm-v-4.7-1b-learnings Core Invariants",
       "repository": "hf-openbmb-minicpm-v-4.7-1b-learnings",
       "source_version": "HEAD",
-      "content_hash": "c6ef6acfa53658f2ae7df0bc5dbdbb0c5d157bcd96e2e27f559e67fe4b5ba44e",
+      "content_hash": "da72b59031fbee6e384180d4cc56a9f22710ecd140b1dd838be84cd2b5764adc",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T11:48:35.437Z"
+      "persisted_at": "2026-12-20T03:43:31.296Z"
     },
     "domain_intelligence-technical-construction-intelligence-necolas-react-native-web-learnings-core-inva": {
       "item_id": "domain_intelligence-technical-construction-intelligence-necolas-react-native-web-learnings-core-inva",
@@ -521292,13 +521297,13 @@
       "item_id": "candidate_directive-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-BPMV-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-X42O-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
       "title": "variables): keep overflowing variant columns reachable in the variables panel",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "eebbbc4814ba056f201c9a9131cecd7a4fb5f74d84c947c286d68c10bd1faaec",
+      "content_hash": "7cd67cc2281ed86760bda198c8f92e802ba6e654aeffb0798787314e7fce4a07",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T03:27:01.256Z"
+      "persisted_at": "2026-12-20T03:43:39.745Z"
     },
     "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants",
@@ -521308,9 +521313,9 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "9f19e33d7173ffbbcc37e85a9f30bcf0c75cf4573700aea77652aee3a4b98fe0",
+      "content_hash": "06615c7a91cc54df6026c257502119aa5a8fd42ebf8d1e072bf64dbdf1fa3da8",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T03:27:01.696Z"
+      "persisted_at": "2026-12-20T03:43:40.195Z"
     },
     "rule-14526": {
       "learning_id": "rule-14526",
@@ -542259,6 +542264,68 @@
       "content_hash": "a692c2a85a8d8fb74704c16e3619249b2e1299bf0e8bce466c015f48e1566897",
       "domain_letter": "G",
       "persisted_at": "2026-12-20T03:10:40.834Z"
+    },
+    "rule-15082": {
+      "learning_id": "rule-15082",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15082,
+      "title": "update deps to resolve high CVEs in go services, otel-collector and a",
+      "source_url": "https://github.com/openreplay/openreplay",
+      "source_version": "de09763d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T03:43:25.055Z"
+    },
+    "candidate_directive-update-deps-to-resolve-high-cves-in-go-services-otel-collector-and-a": {
+      "item_id": "candidate_directive-update-deps-to-resolve-high-cves-in-go-services-otel-collector-and-a",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WTIX-update-deps-to-resolve-high-cves-in-go-services-otel-collector-and-a.md",
+      "title": "update deps to resolve high CVEs in go services, otel-collector and a",
+      "repository": "openreplay/openreplay",
+      "source_version": "de09763d",
+      "content_hash": "de425a9ffbebd37f0fd9343cd1a2f73625d8a6f081b618c70d99c01821da3e62",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T03:43:26.074Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-openreplay-openreplay": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-openreplay-openreplay",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-openreplay-openreplay-adr-subsystem-boundary-modular-decoupling-in-openreplay-op.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in openreplay/openreplay",
+      "repository": "openreplay/openreplay",
+      "source_version": "de09763d",
+      "content_hash": "07fcd852e381011752d8d93d25fcc90de306d371daa39b438113dbbe1801e932",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T03:43:27.054Z"
+    },
+    "candidate_directive-security-update-deps-to-resolve-high-cves-in-go-services-otel-collector-and-a": {
+      "item_id": "candidate_directive-security-update-deps-to-resolve-high-cves-in-go-services-otel-collector-and-a",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-X1QE-security-update-deps-to-resolve-high-cves-in-go-services-otel-collector-and-a.md",
+      "title": "security): update deps to resolve high CVEs in go services, otel-collector and a",
+      "repository": "openreplay-openreplay-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3780586a1dcf5c44c975266c95cdff9f7fea5a8a30646dfe4ede861991083929",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T03:43:36.718Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-openreplay-openreplay-learnings": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-openreplay-openreplay-learnings",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-openreplay-openreplay-learnings-adr-subsystem-boundary-modular-decoupling-in-ope.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in openreplay-openreplay-learnings",
+      "repository": "openreplay-openreplay-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c4a620d9ca803c703e598396dc5157d09355bb15c9eb9a965e85a43f0133d9b4",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T03:43:37.554Z"
     }
   },
   "ai-builder-brain": {

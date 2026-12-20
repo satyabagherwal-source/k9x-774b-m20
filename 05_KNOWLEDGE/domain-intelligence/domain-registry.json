@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-20T03:27:04.376Z",
+  "last_updated": "2026-12-20T03:43:40.195Z",
   "total_records": 4502,
   "domains": {
     "A": {
@@ -13920,8 +13920,8 @@
       "title": "Technical Construction Intelligence: openreplay/openreplay Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-openreplay-openreplay-technical-construction-intelligence-openreplay-openreplay-.md",
       "repository": "openreplay/openreplay",
-      "content_hash": "af9896561a8e2cacd143f97b0111a8e98ac90ff59ba90f6e096a9bc07a88aa73",
-      "created_at": "2026-12-11T18:13:34.717Z"
+      "content_hash": "6c89241bf0ca9dfce02f33c5b95bd22b02fc0f97732efb90f34bd6cd53fbe4d9",
+      "created_at": "2026-12-20T03:43:26.539Z"
     },
     "domain_intelligence-architecture-intelligence-crate-crate-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-crate-crate-core-invariants",
@@ -13998,8 +13998,8 @@
       "title": "Technical Construction Intelligence: openreplay-openreplay-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-openreplay-openreplay-learnings-technical-construction-intelligence-openreplay-o.md",
       "repository": "openreplay-openreplay-learnings",
-      "content_hash": "ba81ab70adc575ba8b8ff755aba7db88a1460af31ec116ece64eb6f52e763e03",
-      "created_at": "2026-12-11T18:13:40.705Z"
+      "content_hash": "1c66fbeeb07533f269b3f997efe4bb14629f9d953bec7e05c440efa481b937f9",
+      "created_at": "2026-12-20T03:43:37.157Z"
     },
     "domain_intelligence-research-knowledge-intelligence-meta-llama-meta-llama-3-8b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-meta-llama-meta-llama-3-8b-core-invariants",
@@ -21143,8 +21143,8 @@
       "title": "Research & Knowledge Intelligence: openbmb/MiniCPM-V-4.7-1B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openbmb-minicpm-v-4-7-1b-research-knowledge-intelligence-openbmb-minicpm-v-4-.md",
       "repository": "openbmb/MiniCPM-V-4.7-1B",
-      "content_hash": "e8b1aa4947a24422aa54db055592991256c557bdd87b701bb6cf1ae4e4275ade",
-      "created_at": "2026-12-14T11:48:15.214Z"
+      "content_hash": "d10f8d03a92ae579d036c39a99ce2360f27cf44582af4630ab0830e1e60cb944",
+      "created_at": "2026-12-20T03:43:18.647Z"
     },
     "domain_intelligence-architecture-intelligence-cachix-devenv-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-cachix-devenv-core-invariants",
@@ -21221,8 +21221,8 @@
       "title": "Research & Knowledge Intelligence: hf-openbmb-minicpm-v-4.7-1b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openbmb-minicpm-v-4-7-1b-learnings-research-knowledge-intelligence-hf-openbmb.md",
       "repository": "hf-openbmb-minicpm-v-4.7-1b-learnings",
-      "content_hash": "c6ef6acfa53658f2ae7df0bc5dbdbb0c5d157bcd96e2e27f559e67fe4b5ba44e",
-      "created_at": "2026-12-14T11:48:35.437Z"
+      "content_hash": "da72b59031fbee6e384180d4cc56a9f22710ecd140b1dd838be84cd2b5764adc",
+      "created_at": "2026-12-20T03:43:31.296Z"
     },
     "domain_intelligence-technical-construction-intelligence-necolas-react-native-web-learnings-core-inva": {
       "record_id": "domain_intelligence-technical-construction-intelligence-necolas-react-native-web-learnings-core-inva",
@@ -76286,8 +76286,8 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zseven-w-openpencil-learnings-architecture-intelligence-zseven-w-openpencil-lear.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "9f19e33d7173ffbbcc37e85a9f30bcf0c75cf4573700aea77652aee3a4b98fe0",
-      "created_at": "2026-12-20T03:27:01.696Z"
+      "content_hash": "06615c7a91cc54df6026c257502119aa5a8fd42ebf8d1e072bf64dbdf1fa3da8",
+      "created_at": "2026-12-20T03:43:40.195Z"
     },
     "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core": {
       "record_id": "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core",

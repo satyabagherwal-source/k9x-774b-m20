@@ -2,18 +2,18 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-20T02:56:15.435Z",
+  "updated_at": "2026-12-20T03:43:36.090Z",
   "stats": {
-    "total_discovered": 20653,
-    "approved_pending_harvest": 19655,
+    "total_discovered": 20668,
+    "approved_pending_harvest": 19670,
     "harvested_count": 0,
     "rejected_count": 998,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19612,
+      "COMMUNITY_AND_EXPERT": 19625,
       "OFFICIAL_DOCUMENTATION": 605,
       "STANDARDS_AND_SPECIFICATIONS": 245,
       "ENGINEERING_BLOGS": 12,
-      "SECURITY_ADVISORIES": 157,
+      "SECURITY_ADVISORIES": 159,
       "LEGAL_AND_REGULATORY": 5,
       "RESEARCH_AND_ACADEMIA": 17
     }
@@ -447410,6 +447410,336 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pingcap-tidb-learnings.md",
         "fileName": "pingcap-tidb-learnings.md"
+      }
+    },
+    "SRC-7A32953CB103": {
+      "id": "SRC-7A32953CB103",
+      "url": "https://schema.org/extensions",
+      "title": "https://schema.org/extensions",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T03:43:32.048Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/openreplay-openreplay-learnings.md",
+        "fileName": "openreplay-openreplay-learnings.md"
+      }
+    },
+    "SRC-232A8DA10E29": {
+      "id": "SRC-232A8DA10E29",
+      "url": "https://example.com/page?filters=",
+      "title": "https://example.com/page?filters=",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T03:43:32.391Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/openreplay-openreplay-learnings.md",
+        "fileName": "openreplay-openreplay-learnings.md"
+      }
+    },
+    "SRC-64708BB51CCC": {
+      "id": "SRC-64708BB51CCC",
+      "url": "https://github.com/user-attachments/assets/736d4f71-f46d-45f1-a105-ee541dfbacb7",
+      "title": "https://github.com/user-attachments/assets/736d4f71-f46d-45f1-a105-ee541dfbacb7",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T03:43:32.654Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/openreplay-openreplay-learnings.md",
+        "fileName": "openreplay-openreplay-learnings.md"
+      }
+    },
+    "SRC-AC63D56AA26F": {
+      "id": "SRC-AC63D56AA26F",
+      "url": "https://static.openreplay.com/geoip/dbip-city-lite.mmdb",
+      "title": "https://static.openreplay.com/geoip/dbip-city-lite.mmdb",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T03:43:32.926Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/openreplay-openreplay-learnings.md",
+        "fileName": "openreplay-openreplay-learnings.md"
+      }
+    },
+    "SRC-56CD0CDA29D7": {
+      "id": "SRC-56CD0CDA29D7",
+      "url": "https://registry.npmjs.org/engine.io/-/engine.io-6.6.11.tgz",
+      "title": "https://registry.npmjs.org/engine.io/-/engine.io-6.6.11.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T03:43:33.186Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/openreplay-openreplay-learnings.md",
+        "fileName": "openreplay-openreplay-learnings.md"
+      }
+    },
+    "SRC-E6B3C11E27A0": {
+      "id": "SRC-E6B3C11E27A0",
+      "url": "https://registry.npmjs.org/engine.io/-/engine.io-6.6.13.tgz",
+      "title": "https://registry.npmjs.org/engine.io/-/engine.io-6.6.13.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T03:43:33.470Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/openreplay-openreplay-learnings.md",
+        "fileName": "openreplay-openreplay-learnings.md"
+      }
+    },
+    "SRC-12B1744C70E9": {
+      "id": "SRC-12B1744C70E9",
+      "url": "https://registry.npmjs.org/socket.io-adapter/-/socket.io-adapter-2.5.8.tgz",
+      "title": "https://registry.npmjs.org/socket.io-adapter/-/socket.io-adapter-2.5.8.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T03:43:33.706Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/openreplay-openreplay-learnings.md",
+        "fileName": "openreplay-openreplay-learnings.md"
+      }
+    },
+    "SRC-F31536061074": {
+      "id": "SRC-F31536061074",
+      "url": "https://registry.npmjs.org/socket.io-adapter/-/socket.io-adapter-2.5.9.tgz",
+      "title": "https://registry.npmjs.org/socket.io-adapter/-/socket.io-adapter-2.5.9.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T03:43:33.967Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/openreplay-openreplay-learnings.md",
+        "fileName": "openreplay-openreplay-learnings.md"
+      }
+    },
+    "SRC-BD7B84ADC6A2": {
+      "id": "SRC-BD7B84ADC6A2",
+      "url": "https://registry.npmjs.org/ws/-/ws-8.21.3.tgz",
+      "title": "https://registry.npmjs.org/ws/-/ws-8.21.3.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T03:43:34.264Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/openreplay-openreplay-learnings.md",
+        "fileName": "openreplay-openreplay-learnings.md"
+      }
+    },
+    "SRC-46EF4DCEE218": {
+      "id": "SRC-46EF4DCEE218",
+      "url": "https://registry.npmjs.org/ws/-/ws-8.23.3.tgz",
+      "title": "https://registry.npmjs.org/ws/-/ws-8.23.3.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T03:43:34.498Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/openreplay-openreplay-learnings.md",
+        "fileName": "openreplay-openreplay-learnings.md"
+      }
+    },
+    "SRC-0F167ED7321E": {
+      "id": "SRC-0F167ED7321E",
+      "url": "https://dl-cdn.alpinelinux.org/alpine/edge/community",
+      "title": "https://dl-cdn.alpinelinux.org/alpine/edge/community",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T03:43:34.761Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/openreplay-openreplay-learnings.md",
+        "fileName": "openreplay-openreplay-learnings.md"
+      }
+    },
+    "SRC-B7DD82F7E368": {
+      "id": "SRC-B7DD82F7E368",
+      "url": "https://registry.npmjs.org/engine.io-client/-/engine.io-client-6.6.7.tgz",
+      "title": "https://registry.npmjs.org/engine.io-client/-/engine.io-client-6.6.7.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T03:43:35.158Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/openreplay-openreplay-learnings.md",
+        "fileName": "openreplay-openreplay-learnings.md"
+      }
+    },
+    "SRC-96FF0A8D2FCF": {
+      "id": "SRC-96FF0A8D2FCF",
+      "url": "https://registry.npmjs.org/engine.io-client/-/engine.io-client-6.6.9.tgz",
+      "title": "https://registry.npmjs.org/engine.io-client/-/engine.io-client-6.6.9.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T03:43:35.432Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/openreplay-openreplay-learnings.md",
+        "fileName": "openreplay-openreplay-learnings.md"
+      }
+    },
+    "SRC-CA161A512E35": {
+      "id": "SRC-CA161A512E35",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140044",
+      "title": "Vulnerability Advisory CVE-2026-140044",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "SECURITY_ADVISORIES",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.96,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T03:43:35.701Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/openreplay-openreplay-learnings.md",
+        "fileName": "openreplay-openreplay-learnings.md"
+      }
+    },
+    "SRC-AC98219B431B": {
+      "id": "SRC-AC98219B431B",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-119586",
+      "title": "Vulnerability Advisory CVE-2026-119586",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "SECURITY_ADVISORIES",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.96,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T03:43:36.090Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/openreplay-openreplay-learnings.md",
+        "fileName": "openreplay-openreplay-learnings.md"
       }
     }
   }

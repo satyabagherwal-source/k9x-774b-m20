@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-NW1B",
-    "timestamp": "2026-12-18T05:53:07.055Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "71aa7a2ec406ec6a9ef2ec094286f7f164070b009efc75f6310658b350d1cc9a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-3H4V",
-    "timestamp": "2026-12-18T06:05:14.239Z",
-    "repository": "caveman-so/caveling-2-mini",
-    "learningId": "learn-huggingface-caveman-so-caveling-2-mini",
-    "contentHash": "045636f2c4bc41fbe61cbba0467ada3112204bb894b56a491cae33526eb898c4",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-3SHE",
     "timestamp": "2026-12-18T06:05:28.946Z",
     "repository": "clockworklabs/SpacetimeDB",
@@ -7492,6 +7462,36 @@
     "contentHash": "909bc63301b266f2b7eddb67c79cc29ef103d0872976e1c0ed8a7b75a13ed2b8",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-WND4",
+    "timestamp": "2026-12-20T03:43:18.088Z",
+    "repository": "openbmb/MiniCPM-V-4.7-1B",
+    "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-1b",
+    "contentHash": "0df7f284f809e19222865620efc64b124f090901dfa5b20e06ddd3c123e314f4",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-WT4N",
+    "timestamp": "2026-12-20T03:43:25.559Z",
+    "repository": "openreplay/openreplay",
+    "learningId": "learn-github-openreplay-openreplay",
+    "contentHash": "82b1801aa30787a9339a47b6b8010fc4a3ef9e7adbe8fb18423d292dbab36c28",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

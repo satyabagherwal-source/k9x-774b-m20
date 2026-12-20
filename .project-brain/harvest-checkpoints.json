@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-20T03:26:47.713Z",
+  "last_updated": "2026-12-20T03:43:25.582Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2141,14 +2141,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-openbmb-minicpm-v-4-7-1b",
-      "content_hash": "90d58579ad3b18e46b188777dad3165a33c2bc8959c81f6da61f26cf1b2d9222",
-      "verified_at": "2026-12-14T11:48:14.894Z",
+      "content_hash": "0df7f284f809e19222865620efc64b124f090901dfa5b20e06ddd3c123e314f4",
+      "verified_at": "2026-12-20T03:43:18.121Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T11:48:14.894Z"
+      "last_updated": "2026-12-20T03:43:18.121Z"
     },
     "ccfos/nightingale": {
       "repository": "ccfos/nightingale",
@@ -5106,14 +5106,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-openreplay-openreplay",
-      "content_hash": "2de1bd584f88224406fba9c3a87cb5f2c609b98140f4644762e6c4b157e6f1a2",
-      "verified_at": "2026-12-11T18:13:34.136Z",
+      "content_hash": "82b1801aa30787a9339a47b6b8010fc4a3ef9e7adbe8fb18423d292dbab36c28",
+      "verified_at": "2026-12-20T03:43:25.581Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T18:13:34.136Z"
+      "last_updated": "2026-12-20T03:43:25.581Z"
     },
     "kumahq/kuma": {
       "repository": "kumahq/kuma",

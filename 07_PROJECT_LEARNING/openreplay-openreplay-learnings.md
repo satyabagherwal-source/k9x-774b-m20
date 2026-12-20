@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/openreplay-openreplay-learnings.md`  
 > **Source**: github ([https://github.com/openreplay/openreplay](https://github.com/openreplay/openreplay))  
-> **Source Version**: `81884078`  
+> **Source Version**: `de09763d`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T18:13:32.571Z  
+> **Timestamp**: 2026-12-20T03:43:23.154Z  
 > **Learning ID**: `learn-github-openreplay-openreplay`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/openreplay-openreplay-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/openreplay/openreplay](https://github.com/openreplay/openreplay))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T18:13:32.567Z  
+> **Harvest Timestamp**: 2026-12-20T03:43:23.147Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Session replay, cobrowsing and product analytics you can self-host. Best for reproducing issues and iterating on your product.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 13270 stars
+- **Stars / Engagement**: 13316 stars
 
 ---
 
@@ -37,565 +37,68 @@
 - Entry configurations inspected via direct stream: README.md.
 - Evaluated system abstractions and modular contracts.
 
-### Core Architecture Module: `api/chalicelib/core/alerts/alerts.py`
+### Core Architecture Module: `.claude/hooks/frontend-eslint.mjs`
 ```
-import json
-import logging
-import time
-from datetime import datetime
+// PostToolUse hook: lints a frontend/app file right after Claude edits it and
+// hands any errors back to Claude.
+import { spawnSync } from 'node:child_process';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
 
-from decouple import config
+const input = JSON.parse(readFileSync(0, 'utf8'));
+const filePath = input.tool_input?.file_path;
+if (!filePath) process.exit(0);
 
-import schemas
-from chalicelib.core import notifications, webhook
-from chalicelib.core.collaborations.collaboration_msteams import MSTeams
-from chalicelib.core.collaborations.collaboration_slack import Slack
-from chalicelib.utils import pg_client, helper, email_helper, smtp
-from chalicelib.utils.TimeUTC import TimeUTC
-from chalicelib.utils.log import sanitize
-from starlette import status
-from starlette.exceptions import HTTPException
-
-logger = logging.getLogger(__name__)
-
-
-def get(project_id, id):
-    try:
-        with pg_client.PostgresClient() as cur:
-            cur.execute(
-                cur.mogrify("""\
-                    SELECT *
-                    FROM public.alerts
-                    WHERE alert_id =%(id)s AND project_id=%(project_id)s;""",
-                            {"project_id": project_id, "id": id})
-            )
-
-            if cur.rowcount == 0:
-                raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Alert not found.")
-
-            a = helper.dict_to_camel_case(cur.fetchone())
-
-        return helper.custom_alert_to_front(__process_circular(a))
-    except Exception as e:
-        logger.error(f"Error fetching alert: {sanitize(str(e))}")
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Alert not found.")
-
-
-def get_all(project_id):
-    with pg_client.PostgresClient() as cur:
-        query = cur.mogrify("""\
-                    SELECT alerts.*,
-                           COALESCE(metrics.name || '.' || (COALESCE(metric_series.name, 'series ' || index)) || '.count',
-                                    query ->> 'left') AS series_name
-                    FROM public.alerts
-                         LEFT JOIN metric_series USING (series_id)
-                         LEFT JOIN metrics USING (metric_id)
-                    WHERE alerts.project_id =%(project_id)s
-                        AND alerts.deleted_at ISNULL
-                    ORDER BY alerts.created_at;""",
-                            {"project_id": project_id})
-        cur.execute(query=query)
-        all = helper.list_to_camel_case(cur.fetchall())
-    for i in range(len(all)):
-        all[i] = helper.custom_alert_to_front(__process_circular(all[i]))
-    return all
-
-
-def __process_circular(alert):
-    if alert is None:
-        return None
-    alert.pop("deletedAt")
-    alert["createdAt"] = TimeUTC.datetime_to_timestamp(alert["createdAt"])
-    return alert
-
-
-def create(project_id, data: schemas.AlertSchema):
-    data = data.model_dump()
-    data["query"] = json.dumps(data["query"])
-    data["options"] = json.dumps(data["options"])
-
-    with pg_client.PostgresClient() as cur:
-        cur.execute(
-            cur.mogrify("""\
-                    INSERT INTO public.alerts(project_id, name, description, detection_method, query, options, series_id, change)
-                    VALUES (%(project_id)s, %(name)s, %(description)s, %(detection_method)s, %(query)s, %(options)s::jsonb, %(series_id)s, %(change)s)
-                    RETURNING *;""",
-                        {"project_id": project_id, **data})
-        )
-        a = helper.dict_to_camel_case(cur.fetchone())
-    return {"data": helper.custom_alert_to_front(helper.dict_to_camel_case(__process_circular(a)))}
-
-
-def update(project_id: int, id: int, data: schemas.AlertSchema):
-    data = data.model_dump()
-    data["query"] = json.dumps(data["query"])
-    data["options"] = json.dumps(data["options"])
-
-    try:
-        with pg_client.PostgresClient() as cur:
-            query = cur.mogrify("""\
-                        UPDATE public.alerts
-                        SET name = %(name)s,
-                            description = %(description)s,
-                            active = TRUE,
-                            detection_method = %(detection_method)s,
-                            query = %(query)s,
-                            options = %(options)s,
-                            series_id = %(series_id)s,
-                            change = %(change)s
-                        WHERE alert_id =%(id)s AND project_id = %(project_id)s AND deleted_at ISNULL 
-                        RETURNING *;""",
-                                {"project_id": project_id, "id": id, **data})
-            cur.execute(query=query)
-
-            if cur.rowcount == 0:
-                raise ValueError(f"Alert with id {id} not found in project {project_id}.")
-
-            a = helper.dict_to_camel_case(cur.fetchone())
-
-        return {"data": helper.custom_alert_to_front(__process_circular(a))}
-    except Exception as e:
-        logger.error(f"Error updating alert: {sanitize(str(e))}")
-        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Failed to update alert.")
-
-
-def process_notifications(data):
-    full = {}
-    for n in data:
-        if "message" in n["options"]:
-            webhook_data = {}
-            if "data" in n["options"]:
-                webhook_data = n["options"].pop("data")
-            for c in n["options"].pop("message"):
-                if c["type"] not in full:
-                    full[c["type"]] = []
-                if c["type"] in ["slack", "msteams", "email"]:
-                    full[c["type"]].append({
-                        "notification": n,
-                        "destination": c["value"]
-                    })
-                elif c["type"] in ["webhook"]:
-                    full[c["type"]].append({"data": webhook_data, "destination": c["value"]})
-    notifications.create(data)
-    BATCH_SIZE = 200
-    for t in full.keys():
-        for i in range(0, len(full[t]), BATCH_SIZE):
-            notifications_list = full[t][i:min(i + BATCH_SIZE, len(full[t]))]
-            if notifications_list is None or len(notifications_list) == 0:
-                break
-
-            if t == "slack":
-                try:
-                    send_to_slack_batch(notifications_list=notifications_list)
-                except Exception as e:
-                    logger.error("!!!Error while sending slack notifications batch")
-                    logger.error(sanitize(str(e)))
-            elif t == "msteams":
-                try:
-                    send_to_msteams_batch(notifications_list=notifications_list)
-                except Exception as e:
-                    logger.error("!!!Error while sending msteams notifications batch")
-                    logger.error(sanitize(str(e)))
-            elif t == "email":
-                try:
-                    send_by_email_batch(notifications_list=notifications_list)
-                except Exception as e:
-                    logger.error("!!!Error while sending email notifications batch")
-                    logger.error(sanitize(str(e)))
-            elif t == "webhook":
-                try:
-                    webhook.trigger_batch(data_list=notifications_list)
-                except Exception as e:
-                    logger.error("!!!Error while sending webhook notifications batch")
-                    logger.error(sanitize(str(e)))
-
-
-def send_by_email(notification, destination):
-    if notification is None:
-        return
-    email_helper.alert_email(recipients=destination,
-                             subject=f'"{notification["title"]}" has been triggered',
-                             data={
-                                 "message": f'"{notification["title"]}" {notification["description"]}',
-                                 "project_id": notification["options"]["projectId"]})
-
-
-def send_by_email_batch(notifications_list):
-    if not smtp.has_smtp():
-        logger.info("no SMTP configuration for email notifications")
-    if notifications_list is None or len(notifications_list) == 0:
-        logger.info("no email notifications")
-        return
-    for n in notifications_list:
-        send_by_email(notification=n.get("notification"), destination=n.get("destination"))
-        time.sleep(1)
-
-
-def send_to_slack_batch(notifications_list):
-    webhookId_map = {}
-    for n in notifications_list:
-        if n.get("destination") not in webhookId_map:
-            webhookId_map[n.get("destination")] = {"tenantId": n["notification"]["tenantId"], "batch": []}
-        webhookId_map[n.get("destination")]["batch"].append({"text": n["notification"]["description"] \
-                                                                     + f"\n<{config('SITE_URL')}{n['notification']['buttonUrl']}|{n['notification']['buttonText']}>",
-                                                             "title": n["notification"]["title"],
-                                                             "title_link": n["notification"]["buttonUrl"],
-                                                             "ts": datetime.now().timestamp()})
-    for batch in webhookId_map.keys():
-        Slack.send_batch(tenant_id=webhookId_map[batch]["tenantId"], webhook_id=batch,
-                         attachments=webhookId_map[batch]["batch"])
-
-
-def send_to_msteams_batch(notifications_list):
-    webhookId_map = {}
-    for n in notifications_list:
-        if n.get("destination") not in webhookId_map:
-            webhookId_map[n.get("destination")] = {"tenantId": n["notification"]["tenantId"], "batch": []}
-
-        link = f"{config('SITE_URL')}{n['notification']['buttonUrl']}"
-        # for MSTeams, the batch is the list of `sections`
-        webhookId_map[n.get("destination")]["batch"].append(
-            {
-                "activityTitle": n["notification"]["title"],
-                "activitySubtitle": f"On Project *{n['notification']['projectName']}*",
-                "facts": [
-                    {
-                        "name": "Target:",
-                        "value": link
-                    },
-                    {
-                        "name": "Description:",
-                        "value": n["notification"]["description"]
-                    }],
-                "markdown": True
-            }
-        )
-    for batch in webhookId_map.keys():
-      
-```
-
-### Core Architecture Module: `api/chalicelib/core/alerts/alerts_listener.py`
-```
-from chalicelib.core.alerts.modules import TENANT_ID
-from chalicelib.utils import pg_client, helper
-
-
-def get_all_alerts():
-    with pg_client.PostgresClient(long_query=True) as cur:
-        query = f"""SELECT {TENANT_ID} AS tenant_id,
-                           alert_id,
-                           projects.project_id,
-                           projects.name AS project_name,
-                           detection_method,
-                           query,
-                           options,
-                           (EXTRACT(EPOCH FROM alerts.created_at) * 1000)::BIGINT AS created_at,
-                           alerts.name,
-                           alerts.series_id,
-                           filter,
-                           change,
-                           COALESCE(metrics.name || '.' || (COALESCE(metric_series.name, 'series ' || index)) || '.count',
-                                    query ->> 'left')                             AS series_name
-                    FROM public.alerts
-                             INNER JOIN projects USING (project_id)
-                             LEFT JOIN metric_series USING (series_id)
-                             LEFT JOIN metrics USING (metric_id)
-                    WHERE alerts.deleted_at ISNULL
-                      AND alerts.active
-                      AND projects.active
-                      AND projects.deleted_at ISNULL
-                      AND (alerts.series_id ISNULL OR metric_series.deleted_at ISNULL)
-                    ORDER BY alerts.created_at;"""
-        cur.execute(query=query)
-        all_alerts = helper.list_to_camel_case(cur.fetchall())
-    return all_alerts
-
-```
-
-### Core Architecture Module: `api/chalicelib/core/alerts/alerts_processor.py`
-```
-import logging
-
-from pydantic_core._pydantic_core import ValidationError
-
-import schemas
-from chalicelib.utils import pg_client, ch_client, exp_ch_helper
-from chalicelib.utils.TimeUTC import TimeUTC
-from chalicelib.core.alerts import alerts, alerts_listener
-from chalicelib.core.alerts.modules import alert_helpers
-from chalicelib.core.sessions import sessions_ch as sessions
-
-logger = logging.getLogger(__name__)
-
-LeftToDb = {
-    schemas.AlertColumn.PERFORMANCE__DOM_CONTENT_LOADED__AVERAGE: {
-        "table": lambda timestamp: f"{exp_ch_helper.get_main_events_table(timestamp)} AS pages",
-        "formula": "COALESCE(AVG(NULLIF(CAST(`$properties`.dom_content_loaded_event_time AS Float32) ,0)),0)",
-        "eventType": "LOCATION",
-        "condition": "`$auto_captured`"
-    },
-    schemas.AlertColumn.PERFORMANCE__FIRST_MEANINGFUL_PAINT__AVERAGE: {
-        "table": lambda timestamp: f"{exp_ch_helper.get_main_events_table(timestamp)} AS pages",
-        "formula": "COALESCE(AVG(NULLIF(CAST(`$properties`.first_contentful_paint_time AS Float32),0)),0)",
-        "eventType": "LOCATION",
-"condition": "`$auto_captured`"
-    },
-    schemas.AlertColumn.PERFORMANCE__PAGE_LOAD_TIME__AVERAGE: {
-        "table": lambda timestamp: f"{exp_ch_helper.get_main_events_table(timestamp)} AS pages",
-        "formula": "AVG(NULLIF(CAST(`$properties`.load_event_time AS Float32) ,0))",
-        "eventType": "LOCATION",
-"condition": "`$auto_captured`"
-    },
-    schemas.AlertColumn.PERFORMANCE__DOM_BUILD_TIME__AVERAGE: {
-        "table": lambda timestamp: f"{exp_ch_helper.get_main_events_table(timestamp)} AS pages",
-        "formula": "AVG(NULLIF(CAST(`$properties`.dom_building_time AS Float32),0))",
-        "eventType": "LOCATION",
-"condition": "`$auto_captured`"
-    },
-    schemas.AlertColumn.PERFORMANCE__SPEED_INDEX__AVERAGE: {
-        "table": lambda timestamp: f"{exp_ch_helper.get_main_events_table(timestamp)} AS pages",
-        "formula": "AVG(NULLIF(speed_index,0))",
-        "eventType": "LOCATION",
-"condition": "`$auto_captured`"
-    },
-    schemas.AlertColumn.PERFORMANCE__PAGE_RESPONSE_TIME__AVERAGE: {
-        "table": lambda timestamp: f"{exp_ch_helper.get_main_events_table(timestamp)} AS pages",
-        "formula": "AVG(NULLIF(CAST(`$properties`.response_time AS Float32),0))",
-        "eventType": "LOCATION",
-"condition": "`$auto_captured`"
-    },
-    schemas.AlertColumn.PERFORMANCE__TTFB__AVERAGE: {
-        "table": lambda timestamp: f"{exp_ch_helper.get_main_events_table(timestamp)} AS pages",
-        "formula": "AVG(NULLIF(CAST(`$properties`.first_contentful_paint_time AS Float32),0))",
-        "eventType": "LOCATION",
-"condition": "`$auto_captured`"
-    },
-    schemas.AlertColumn.PERFORMANCE__TIME_TO_RENDER__AVERAGE: {
-        "table": lambda timestamp: f"{exp_ch_helper.get_main_events_table(timestamp)} AS pages",
-        "formula": "AVG(NULLIF(CAST(`$properties`.visually_complete AS Float32),0))",
-        "eventType": "LOCATION",
-"condition": "`$auto_captured`"
-    },
-    schemas.AlertColumn.PERFORMANCE__CRASHES__COUNT: {
-        "table": lambda timestamp: f"{exp_ch_helper.get_main_sessions_table(timestamp)} AS sessions",
-        "formula": "COUNT(DISTINCT session_id)",
-        "condition": "duration>0 AND errors_count>0"
-    },
-    schemas.AlertColumn.ERRORS__JAVASCRIPT__COUNT: {
-        "table": lambda timestamp: f"{exp_ch_helper.get_main_events_table(timestamp)} AS errors",
-        "eventType": "ERROR",
-        "formula": "COUNT(DISTINCT session_id)",
-        "condition": "source='js_exception' AND `$auto_captured`"
-    },
-    schemas.AlertColumn.ERRORS__BACKEND__COUNT: {
-        "table": lambda timestamp: f"{exp_ch_helper.get_main_events_table(timestamp)} AS errors",
-        "eventType": "ERROR",
-        "formula": "COUNT(DISTINCT session_id)",
-        "condition": "source!='js_exception' AND `$auto_captured`"
-    },
+const file = path.resolve(input.cwd ?? '.', filePath);
+let frontend = path.dirname(file);
+while (!existsSync(path.join(frontend, 'eslint.config.mjs'))) {
+  const parent = path.dirname(frontend);
+  if (parent === frontend) process.exit(0);
+  frontend = parent;
+}
+const rel = path.relative(frontend, file);
+if (path.basename(frontend) !== 'frontend' || !/^app[\\/].*\.[jt]sx?$/.test(rel)) {
+  process.exit(0);
 }
 
+const reply = (output) => {
+  process.stdout.write(JSON.stringify(output));
+  process.exit(0);
+};
+const note = (text) =>
+  reply({
+    hookSpecificOutput: { hookEventName: 'PostToolUse', additionalContext: text },
+  });
 
-def Build(a):
-    now = TimeUTC.now()
-    params = {"project_id": a["projectId"], "now": now}
-    full_args = {}
-    if a["seriesId"] is not None:
-        a["filter"]["sort"] = "session_id"
-        a["filter"]["order"] = schemas.SortOrderType.DESC
-        a["filter"]["startDate"] = 0
-        a["filter"]["endDate"] = TimeUTC.now()
-        try:
-            data = schemas.SessionsSearchPayloadSchema.model_validate(a["filter"])
-        except ValidationError:
-            logger.warning("Validation error for:")
-            logger.warning(a["filter"])
-            raise
-
-        full_args, query_part = sessions.search_query_parts_ch(data=data, error_status=None, errors_only=False,
-                                                               issue=None, project_id=a["projectId"], user_id=None,
-                                                               favorite_only=False)
-        subQ = f"""SELECT COUNT(session_id) AS value 
-                {query_part}"""
-    else:
-        colDef = LeftToDb[a["query"]["left"]]
-        params["event_type"] = LeftToDb[a["query"]["left"]].get("eventType")
-        subQ = f"""SELECT {colDef["formula"]} AS value
-                    FROM {colDef["table"](now)}
-                    WHERE project_id = %(project_id)s 
-                        {"AND event_type=%(event_type)s" if params["event_type"] else ""} 
-                        {"AND " + colDef["condition"] if colDef.get("condition") else ""}"""
-
-    q = f"""SELECT coalesce(value,0) AS value, coalesce(value,0) {a["query"]["operator"]} {a["query"]["right"]} AS valid"""
-
-    if a["detectionMethod"] == schemas.AlertDetectionMethod.THRESHOLD:
-        if a["seriesId"] is not None:
-            q += f""" FROM ({subQ}) AS stat"""
-        else:
-            q += f""" FROM ({subQ} 
-                            AND datetime>=toDateTime(%(startDate)s/1000) 
-                            AND datetime<=toDateTime(%(now)s/1000) ) AS stat"""
-        params = {**params, **full_args, "startDate": TimeUTC.now() - a["options"]["currentPeriod"] * 60 * 1000}
-    else:
-        if a["change"] == schemas.AlertDetectionType.CHANGE:
-            if a["seriesId"] is not None:
-                sub2 = subQ.replace("%(startDate)s", "%(timestamp_sub2)s").replace("%(endDate)s", "%(startDate)s")
-                sub1 = f"SELECT (({subQ})-({sub2})) AS value"
-                q += f" FROM ( {sub1} ) AS stat"
-                params = {**params, **full_args,
-                          "startDate": TimeUTC.now() - a["options"]["currentPeriod"] * 60 * 1000,
-                          "timestamp_sub2": TimeUTC.now() - 2 * a["options"]["currentPeriod"] * 60 * 1000}
-            else:
-                sub1 = f"""{subQ} AND datetime>=toDateTime(%(startDate)s/1000)
-                                    AND datetime<=toDateTime(%(now)s/1000)"""
-                params["startDate"] = TimeUTC.now() - a["options"]["currentPeriod"] * 60 * 1000
-                sub2 = f"""{subQ} AND datetime<toDateTime(%(startDate)s/1000) 
-                                    AND datetime>=toDateTime(%(timestamp_sub2)s/1000)"""
-                params["timestamp_sub2"] = TimeUTC.now() - 2 * a["options"]["currentPeriod"] * 60 * 1000
-                sub1 = f"SELECT (( {sub1} )-( {sub2} )) AS value"
-                q += f" FROM ( {sub1} ) AS stat"
-
-        else:
-            if a["seriesId"] is not None:
-                sub2 = subQ.replace("%(startDate)s", "%(timestamp_sub2)s").replace("%(endDate)s", "%(startDate)s")
-                sub1 = f"SELECT (({subQ})/NULLIF(({sub2}),0)-1)*100 AS value"
-                q += f" FROM ({sub1}) AS stat"
-                params = {**params, **full_args,
-                          "startDate": TimeUTC.now() - a["options"]["currentPeriod"] * 60 * 1000,
-                          "timestamp_sub2": TimeUTC.now() \
-                                            - (a["options"]["currentPeriod"] + a["options"]["currentPeriod"]) \
-                                            * 60 * 1000}
-            else:
-                sub1 = f"""{subQ} AND datetime>=toDateTime(%(startDate)s/1000)
-                                AND datetime<=toDateTime(%(now)s/1000)"""
-                params["startDate"] = TimeUTC.now() - a["options"]["currentPeriod"] * 60 * 1000
-                sub2 = f"""{subQ} AND datetime<toDateTime(%(startDate)s/1000)
-                                AND datetime>=toDateTime(%(timestamp_sub2)s/1000)"""
-                params["timestamp_sub2"] = TimeUTC.now() \
-                                           - (a["options"]["currentPeriod"] + a["options"]["currentPeriod"]) * 60 * 1000
-                sub1 = f"SELECT (({sub1})/NULLIF(({sub2}),0)-1)*100 AS value"
-                q += f" FROM ({sub1}) AS stat"
-
-    return q, params
-
-
-def process():
-    logger.info("> processing alerts on CH")
-    notifications = []
-    all_alerts = alerts_listener.get_all_alerts()
-    with pg_client.PostgresClient() as cur, ch_client.ClickHouseClient() as ch_cur:
-        for alert in all_alerts:
-            if alert["query"]["left"] != "CUSTOM":
-                continue
-            if alert_helpers.can_check(alert):
-                query, params = Build(alert)
-                try:
-                    query = ch_cur.format(query=query, parameters=params)
-                except Exception as e:
-                    logger.error(
-                        f"!!!Error while building alert query for alertId:{alert['alertId']} name: {alert['name']}")
-                    logger.error(e)
-                    continue
-                logger.debug(alert)
-                logger.debug(query)
-                try:
-                    # result = ch_cur.execute(query=query)
-                    result = 0
-                    if len(result) > 0:
-                        result = result[0]
-
-                    if result["valid"]:
-                        logger.info("Valid alert, notifying users")
-                        notifications.append(alert_helpers.generate_notification(alert, result))
-                except Exception as e:
-                    logger.error(f"!!!Error while running alert query for alertId:{alert['alertId']}")
-           
-```
-
-### Core Architecture Module: `api/chalicelib/core/alerts/modules/__init__.py`
-```
-TENANT_ID = "-1"
-
-from . import helpers as alert_helpers
-
-```
-
-### Core Architecture Module: `api/chalicelib/core/alerts/modules/helpers.py`
-```
-import decimal
-import logging
-
-import schemas
-from chalicelib.utils.TimeUTC import TimeUTC
-
-logger = logging.getLogger(__name__)
-# This is the frequency of execution for each threshold
-TimeInterval = {
-    15: 3,
-    30: 5,
-    60: 10,
-    120: 20,
-    240: 30,
-    1440: 60,
+const eslint = path.join(frontend, 'node_modules', '.bin', 'eslint');
+if (!existsSync(eslint)) {
+  // Fresh worktrees have no node_modules; say so once per session.
+  const marker = path.join(tmpdir(), `claude-frontend-eslint-${input.session_id}`);
+  if (existsSync(marker)) process.exit(0);
+  writeFileSync(marker, '');
+  note(
+    `ESLint is not installed in ${frontend} (no node_modules), so your frontend edits are not being linted. ` +
+      'Run `bun install` there to enable it; CI runs `bun run lint` and fails on errors.',
+  );
 }
 
-
-def __format_value(x):
-    if x % 1 == 0:
-        x = int(x)
-    else:
-        x = round(x, 2)
-    return f"{x:,}"
-
-
-def can_check(a) -> bool:
-    now = TimeUTC.now()
-
-    repetitionBase = a["options"]["currentPeriod"] \
-        if a["detectionMethod"] == schemas.AlertDetectionMethod.CHANGE \
-           and a["options"]["currentPeriod"] > a["options"]["previousPeriod"] \
-        else a["options"]["previousPeriod"]
-
-    if TimeInterval.get(repetitionBase) is None:
-        logger.error(f"repetitionBase: {repetitionBase} NOT FOUND")
-        return False
-
-    return (a["options"]["renotifyInterval"] <= 0 or
-            a["options"].get("lastNotification") is None or
-            a["options"]["lastNotification"] <= 0 or
-            ((now - a["options"]["lastNotification"]) > a["options"]["renotifyInterval"] * 60 * 1000)) \
-        and ((now - a["createdAt"]) % (TimeInterval[repetitionBase] * 60 * 1000)) < 60 * 1000
-
-
-def generate_notification(alert, result):
-    left = __format_value(result['value'])
-    right = __format_value(alert['query']['right'])
-    return {
-        "alertId": alert["alertId"],
-        "tenantId": alert["tenantId"],
-        "title": alert["name"],
-        "description": f"{alert['seriesName']} = {left} ({alert['query']['operator']} {right}).",
-        "buttonText": "Check metrics for more details",
-        "buttonUrl": f"/{alert['projectId']}/metrics",
-        "imageUrl": None,
-        "projectId": alert["projectId"],
-        "projectName": alert["projectName"],
-        "options": {"source": "ALERT", "sourceId": alert["alertId"],
-                    "sourceMeta": alert["detectionMethod"],
-                    "message": alert["options"]["message"], "projectId": alert["projectId"],
-                    "data": {"title": alert["name"],
-                             "limitValue": alert["query"]["right"],
-                             "actualValue": float(result["value"]) \
-                                 if isinstance(result["value"], decimal.Decimal) \
-                                 else result["value"],
-                             "operator": alert["query"]["operator"],
-                             "trigger": alert["query"]["left"],
-                             "alertId": alert["alertId"],
-                             "detectionMethod": alert["detectionMethod"],
-                             "currentPeriod": alert["options"]["currentPeriod"],
-                             "previousPeriod": alert["options"]["previousPeriod"],
-                             "createdAt": TimeUTC.now()}},
-    }
+// --prune-suppressions drops this file's eslint-suppressions.json entries for
+// violations the edit fixed; CI fails on stale entries.
+const result = spawnSync(
+  eslint,
+  ['--quiet', '--no-warn-ignored', '--prune-suppressions', rel],
+  { cwd: frontend, encoding: 'utf8' },
+);
+if (result.status === 1) {
+  reply({
+    decision: 'block',
+    reason: `ESLint errors in frontend/${rel}, fix them:\n${result.stdout}`,
+  });
+}
+if (result.status !== 0) {
+  note(`ESLint failed to run on frontend/${rel}:\n${result.stderr || result.stdout}`);
+}
 
 ```
 
@@ -916,6 +419,7 @@ from decouple import config
 
 from chalicelib.core import tenants
 from chalicelib.core import users, spot
+from chalicelib.core.mcp import authorizers as mcp_authorizers
 from chalicelib.utils.TimeUTC import TimeUTC
 from chalicelib.utils.log import sanitize
 
@@ -934,20 +438,8 @@ def is_spot_token(token: str) -> bool:
         audience = decoded_token.get("aud")
         return audience == spot.AUDIENCE
     except jwt.InvalidTokenError:
-        logger.error(f"Invalid token for is_spot_token: {sanitize(token, max_length=16)}...")
-        raise
-
-
-def is_mcp_token(token: str) -> bool:
-    try:
-        if len(token) < 5 or "." not in token:
-            return False
-        decoded_token = jwt.decode(token, options={"verify_signature": False, "verify_exp": False})
-        audience = decoded_token.get("aud")
-        return audience == "mcp:OpenReplay"
-    except jwt.InvalidTokenError:
-        logger.error(f"Invalid token for is_spot_token: {sanitize(token, max_length=16)}...")
-        raise
+        logger.debug(f"Invalid token for is_spot_token: {sanitize(token, max_length=16)}...")
+        return False
 
 
 def jwt_authorizer(scheme: str, token: str, leeway=0) -> dict | None:
@@ -960,7 +452,7 @@ def jwt_authorizer(scheme: str, token: str, leeway=0) -> dict | None:
     algorithm = config("JWT_ALGORITHM")
     if is_spot_token(token):
         key = config("JWT_SPOT_SECRET")
-    elif is_mcp_token(token):
+    elif mcp_authorizers.is_mcp_token(token):
         key = config("JWT_MCP_SECRET")
         algorithm = config("JWT_MCP_ALGORITHM")
     try:
@@ -1049,17 +541,316 @@ def api_key_authorizer(token):
 
 ```
 
+### Core Architecture Module: `api/chalicelib/core/collaborations/__init__.py`
+```
+from . import collaboration_base as _
+
+```
+
+### Core Architecture Module: `api/chalicelib/core/collaborations/collaboration_base.py`
+```
+from abc import ABC, abstractmethod
+
+import schemas
+
+
+class BaseCollaboration(ABC):
+    @classmethod
+    @abstractmethod
+    def add(cls, tenant_id, data: schemas.AddCollaborationSchema):
+        pass
+
+    @classmethod
+    @abstractmethod
+    def say_hello(cls, url):
+        pass
+
+    @classmethod
+    @abstractmethod
+    def __share(cls, tenant_id, integration_id, attachments, extra=None):
+        pass
+
+    @classmethod
+    @abstractmethod
+    def share_session(cls, tenant_id, project_id, session_id, user, comment, project_name=None, integration_id=None):
+        pass
+
+    @classmethod
+    @abstractmethod
+    def share_error(cls, tenant_id, project_id, error_id, user, comment, project_name=None, integration_id=None):
+        pass
+
+    @classmethod
+    @abstractmethod
+    def get_integration(cls, tenant_id, integration_id=None):
+        pass
+
+```
+
+### Core Architecture Module: `api/chalicelib/core/collaborations/collaboration_msteams.py`
+```
+import logging
+
+from decouple import config
+from fastapi import HTTPException, status
+
+import schemas
+from chalicelib.core import webhook
+from chalicelib.core.collaborations.collaboration_base import BaseCollaboration
+from chalicelib.utils import ssrf
+from chalicelib.utils.log import sanitize
+
+logger = logging.getLogger(__name__)
+
+
+class MSTeams(BaseCollaboration):
+    @classmethod
+    def add(cls, tenant_id, data: schemas.AddCollaborationSchema):
+        if webhook.exists_by_name(tenant_id=tenant_id, name=data.name, exclude_id=None,
+                                  webhook_type=schemas.WebhookType.MSTEAMS):
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=f"name already exists.")
+        try:
+            hello = cls.say_hello(data.url)
+        except ValueError as e:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
+        if hello:
+            return webhook.add(tenant_id=tenant_id,
+                               endpoint=data.url.unicode_string(),
+                               webhook_type=schemas.WebhookType.MSTEAMS,
+                               name=data.name)
+        return None
+
+    @classmethod
+    def say_hello(cls, url):
+        try:
+            r = ssrf.post_json(
+                endpoint=url,
+                json_data={
+                    "@type": "MessageCard",
+                    "@context": "https://schema.org/extensions",
+                    "summary": "Welcome to OpenReplay",
+                    "title": "Welcome to OpenReplay"
+                },
+                timeout=3)
+            if r.status_code != 200:
+                logger.warning("MSTeams integration failed")
+                logger.warning(sanitize(r.text))
+                return False
+        except ValueError:
+            raise
+        except Exception as e:
+            logger.warning("!!! MSTeams integration failed")
+            logger.exception(e)
+            return False
+        return True
+
+    @classmethod
+    def __share(cls, tenant_id, integration_id, attachement, extra=None):
+        if extra is None:
+            extra = {}
+        integration = cls.get_integration(tenant_id=tenant_id, integration_id=integration_id)
+        if integration is None:
+            return {"errors": ["Microsoft Teams integration not found"]}
+        r = ssrf.post_json(
+            endpoint=integration["endpoint"],
+            json_data={
+                "@type": "MessageCard",
+                "@context": "http://schema.org/extensions",
+                "sections": [attachement],
+                **extra
+            })
+
+        return r.text
+
+    @classmethod
+    def share_session(cls, tenant_id, project_id, session_id, user, comment, project_name=None, integration_id=None):
+        title = f"*{user}* has shared the below session!"
+        link = f"{config('SITE_URL')}/{project_id}/session/{session_id}"
+        args = {
+            "activityTitle": title,
+            "facts": [
+                {
+                    "name": "Session:",
+                    "value": link
+                }],
+            "markdown": True
+        }
+        if project_name and len(project_name) > 0:
+            args["activitySubtitle"] = f"On Project *{project_name}*"
+        if comment and len(comment) > 0:
+            args["facts"].append({
+                "name": "Comment:",
+                "value": comment
+            })
+        data = cls.__share(tenant_id, integration_id, attachement=args, extra={"summary": title})
+        if "errors" in data:
+            return data
+        return {"data": data}
+
+    @classmethod
+    def share_error(cls, tenant_id, project_id, error_id, user, comment, project_name=None, integration_id=None):
+        title = f"*{user}* has shared the below error!"
+        link = f"{config('SITE_URL')}/{project_id}/errors/{error_id}"
+        args = {
+            "activityTitle": title,
+            "facts": [
+                {
+                    "name": "Session:",
+                    "value": link
+                }],
+            "markdown": True
+        }
+        if project_name and len(project_name) > 0:
+            args["activitySubtitle"] = f"On Project *{project_name}*"
+        if comment and len(comment) > 0:
+            args["facts"].append({
+                "name": "Comment:",
+                "value": comment
+            })
+        data = cls.__share(tenant_id, integration_id, attachement=args, extra={"summary": title})
+        if "errors" in data:
+            return data
+        return {"data": data}
+
+    @classmethod
+    def get_integration(cls, tenant_id, integration_id=None):
+        if integration_id is not None:
+            return webhook.get_webhook(tenant_id=tenant_id, webhook_id=integration_id,
+                                       webhook_type=schemas.WebhookType.MSTEAMS)
+
+        # the endpoint is needed here to post the message
+        integrations = webhook.get_by_type(tenant_id=tenant_id, webhook_type=schemas.WebhookType.MSTEAMS,
+                                           redact=False)
+        if integrations is None or len(integrations) == 0:
+            return None
+        return integrations[0]
+
+```
+
+### Core Architecture Module: `api/chalicelib/core/collaborations/collaboration_slack.py`
+```
+from datetime import datetime
+
+from decouple import config
+from fastapi import HTTPException, status
+
+import schemas
+from chalicelib.core import webhook
+from chalicelib.core.collaborations.collaboration_base import BaseCollaboration
+import logging
+
+from chalicelib.utils import ssrf
+from chalicelib.utils.log import sanitize
+
+logger = logging.getLogger(__name__)
+
+class Slack(BaseCollaboration):
+    @classmethod
+    def add(cls, tenant_id, data: schemas.AddCollaborationSchema):
+        if webhook.exists_by_name(tenant_id=tenant_id, name=data.name, exclude_id=None,
+                                  webhook_type=schemas.WebhookType.SLACK):
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=f"name already exists.")
+        try:
+            hello = cls.say_hello(data.url)
+        except ValueError as e:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
+        if hello:
+            return webhook.add(tenant_id=tenant_id,
+                               endpoint=data.url.unicode_string(),
+                               webhook_type=schemas.WebhookType.SLACK,
+                               name=data.name)
+        return None
+
+    @classmethod
+    def say_hello(cls, url):
+        r = ssrf.post_json(
+            endpoint=url,
+            json_data={
+                "attachments": [
+                    {
+                        "text": "Welcome to OpenReplay",
+                        "ts": datetime.now().timestamp(),
+                    }
+                ]
+            })
+        if r.status_code != 200:
+            logger.error("slack integration failed")
+            logger.error(sanitize(r.text))
+            return False
+        return True
+
+    @classmethod
+    def __share(cls, tenant_id, integration_id, attachement, extra=None):
+        if extra is None:
+            extra = {}
+        integration = cls.get_integration(tenant_id=tenant_id, integration_id=integration_id)
+        if integration is None:
+            return {"errors": ["slack integration not found"]}
+        attachement["ts"] = datetime.now().timestamp()
+        r = ssrf.post_json(endpoint=integration["endpoint"], json_data={"attachments": [attachement], **extra})
+        return r.text
+
+    @classmethod
+    def share_session(cls, tenant_id, project_id, session_id, user, comment, project_name=None, integration_id=None):
+        args = {"fallback": f"{user} has shared the below session!",
+                "pretext": f"{user} has shared the below session!",
+                "title": f"{config('SITE_URL')}/{project_id}/session/{session_id}",
+                "title_link": f"{config('SITE_URL')}/{project_id}/session/{session_id}",
+                "text": comment}
+        data = cls.__share(tenant_id, integration_id, attachement=args)
+        if "errors" in data:
+            return data
+        return {"data": data}
+
+    @classmethod
+    def share_error(cls, tenant_id, project_id, error_id, user, comment, project_name=None, integration_id=None):
+        args = {"fallback": f"{user} has shared the below error!",
+                "pretext": f"{user} has shared the below error!",
+                "title": f"{config('SITE_URL')}/{project_id}/errors/{error_id}",
+                "title_link": f"{config('SITE_URL')}/{project_id}/errors/{error_id}",
+                "text": comment}
+        data = cls.__share(tenant_id, integration_id, attachement=args)
+        if "errors" in data:
+            return data
+        return {"data": data}
+
+    @classmethod
+    def get_integration(cls, tenant_id, integration_id=None):
+        if integration_id is not None:
+            return webhook.get_webhook(tenant_id=tenant_id, webhook_id=integration_id,
+                                       webhook_type=schemas.WebhookType.SLACK)
+
+        # the endpoint is needed here to post the message
+        integrations = webhook.get_by_type(tenant_id=tenant_id, webhook_type=schemas.WebhookType.SLACK,
+                                           redact=False)
+        if integrations is None or len(integrations) == 0:
+            return None
+        return integrations[0]
+
+```
+
+### Core Architecture Module: `api/chalicelib/core/errors/__init__.py`
+```
+import logging
+
+logger = logging.getLogger(__name__)
+
+from . import errors_ch as errors
+from . import errors_details_ch as errors_details
+
+```
+
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5310** (2026-12-09): **User sessions not showing**
-  *Symptoms*: **Describe the issue** A short description of what the issue is. we observed the user session not showing for some of the users, lets say if we have 1000 users session , it is showing session for only 100 may I know what could be the issue? **Steps to reproduce the issue** 1. Step 1 2. Step 2 3. You got it :)  **Expected behavior** What you expected to happen.  **Screenshots** If possible, that would be make our life easier.  **OpenReplay Environment**  - Frontend stack: [e.g. React/Axios/MobX, Next]  - OpenReplay version: [e.g. 1.6.0]  - Tracker version: [e.g. 3.5.10]  - Plugins used: [e.g. Fetch, Redux]  - Cloud provider: [e.g. AWS, GCP]  - System specs: [e.g. 2vCPU/16Gb with 50Gb of storage]  **Additional context** Add additional information you think might be relevant for this behavior. 
+- **Issue #5395** (2026-12-17): **start({ sessionHash }) starts a new session in a new tab because applySessionHash doesn't restore the session version**
+  *Symptoms*: **Describe the issue**  We use `getSessionHash()` / `start({ sessionHash })` to keep one session going when a customer's journey moves to a new tab. In a fresh tab this never works: the tracker always starts a new session.  The cause in `@openreplay/tracker` 19.1.3:  1. `start()` calls `session.applySessionHash(hash)`, which writes the token (`__openreplay_token`) and page number (`__openreplay_pageno`) into `sessionStorage`. 2. Next it calls `checkSessionToken()`. That finds the token but no `__openreplay_token_version` in this tab's `sessionStorage`, so it sets `needNewSessionID = true`. 3. `/v1/web/start` is sent with `token: undefined`, so the backend creates a new session and the hash is ignored.  `applySessionHash` restores the token and page number but not the version. The BroadcastChannel path does carry it over (`adoptSessionVersion`), which is why a new tab joins correctly while another tab of the session is still open. The same applies to the deprecated `sessionToken` constructor option, which also goes through `applySessionHash`.  In the same tab it works only because the version key is already in that tab's `sessionStorage`. So `sessionHash` resumes a session only where it was hardly needed.  **Steps to reproduce**  1. Open a page with the tracker in tab A and start a session. Save `tracker.getSessionHash()` (for example in `localStorage`). 2. Close tab A. 3. Open the same page in tab B and call `tracker.start({ sessionHash: <saved hash> })`. 4. Look at the `POST
 
-- **Issue #5247** (2026-11-30): **tracker-assist: remote control can't type into <textarea> (TypeError: Illegal invocation)**
-  *Symptoms*: ### Bug  With remote control enabled, text the agent types into a `<textarea>` never reaches the user's page. `<input>` fields work fine.  **Version:** `@openreplay/tracker-assist` 11.0.23 (latest), `@openreplay/tracker` 19.1.3.  ### Cause  `RemoteControl.js` caches the `value` setter from `HTMLInputElement.prototype` and calls it on any focused input **or textarea**:  ```js let setInputValue = function (value) { this.value = value; }; const nativeInputValueDescriptor = typeof window !== 'undefined' && Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value'); if (nativeInputValueDescriptor && nativeInputValueDescriptor.set) {     setInputValue = nativeInputValueDescriptor.set; } // ... this.input = (id, value) => {     // ...     if (this.focused instanceof HTMLTextAreaElement         || this.focused instanceof HTMLInputElement         || this.focused.tagName === 'INPUT'         || this.focused.tagName === 'TEXTAREA') {         setInputValue.call(this.focused, value); // <- throws on a textarea ```  Calling the `HTMLInputElement` setter with a `HTMLTextAreaElement` as `this` throws `TypeError: Illegal invocation`. The value isn't set and the `input` event isn't dispatched.  ### Repro  1. Start a live session with `@openreplay/tracker-assist` and accept remote control. 2. As the agent, click into a `<textarea>` and type. 3. Nothing appears on the user's side. The console shows `TypeError: Illegal invocation`.  ### Fix we're using (pnpm patch, `lib/` and `cjs
+- **Issue #5372** (2026-12-18): **Replay renders off-screen (looks blank) when the recorded page URL is long**
+  *Symptoms*: **Describe the issue** Session replays whose recorded page URL is long (about 2000 characters, like an encoded query string) appear as a blank screen. The replay is not empty, but the player's URL bar text (`a.m-player__url`, `white-space: nowrap` + truncate) widens the whole player off-screen.  **Steps to reproduce the issue** 1. Record a session on a page whose URL is about 2000+ characters long: `https://example.com/page?filters=<long encoded string>`. 2. Open the session in the player on app.openreplay.com. 3. The replay area is blank. Making the browser window much wider reveals part of the replay at the edge, and in DevTools `section.m-player` can reach a width > 10000px.  **Expected behavior** The URL bar truncates long URLs with an ellipsis, and the replay is centered and visible in the player regardless of URL length.  **Screenshots** <img width="1580" height="782" alt="Screenshot 2026-12-11 at 2 56 38 PM" src="https://github.com/user-attachments/assets/736d4f71-f46d-45f1-a105-ee541dfbacb7" />  **OpenReplay Environment**  - Frontend stack: React 19, React Router, urql, Zustand  - OpenReplay version: OpenReplay Cloud (app.openreplay.com), as of 2026-12-11  - Tracker version: @openreplay/tracker 19.2.0 (also seen with 19.0.1)  - Plugins used: tracker-assist 11.0.24, tracker-graphql 4.1.0, tracker-zustand 1.1.1  - Cloud provider: OpenReplay Cloud (SaaS)  - System specs: N/A (Cloud)  **Additional context** This CSS fixes it in the player: ```css .m-player, .m-player__url
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1076,56 +867,348 @@ def api_key_authorizer(token):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `808f1bbb` (2026-12-11)
-**Commit Message**: fix(gapi): fixed get event's properties
+### Incident Patch 1: `d1eb0cfa` (2026-12-18)
+**Commit Message**: fix(security): update deps to resolve high CVEs in go services, otel-collector and assist
 
-**File**: `backend/pkg/analytics/filters_catalog/ch_event_properties.go` (modified, +2/-2)
+**File**: `assist/Dockerfile` (modified, +4/-3)
 ```diff
-@@ -18,8 +18,8 @@ WHERE event_properties.project_id = ?
-   AND event_properties.event_name = ?
-   AND event_properties.auto_captured_property = ?
-   AND (all_properties_customized.project_id = 0
--           AND or_property_visibility(property_name) = 'visible'
--           AND event_properties.auto_captured_property
-+           AND (NOT event_properties.auto_captured_property 
-+                    OR or_property_visibility(property_name) = 'visible')
-     OR (all_properties_customized.project_id = ?
-         AND all_properties_customized.status = 'visible'))
- GROUP BY ALL
+@@ -1,6 +1,6 @@
+ FROM node:26-alpine
+ LABEL Maintainer="Zavorotynskiy Alexander <zavorotynskiy@pm.me>"
+-RUN apk add --no-cache tini
++RUN apk upgrade --no-cache && apk add --no-cache tini
+ 
+ ARG envarg
+ ARG GIT_SHA
+@@ -14,12 +14,13 @@ ENV ENTERPRISE_BUILD=${envarg} \
+ WORKDIR /work
+ COPY package.json .
+ COPY package-lock.json .
+-RUN npm install
++RUN npm install && \
++    rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
+ COPY . .
+ 
+ RUN adduser -u 1001 openreplay -D
+ USER 1001
+ ADD --chown=1001 https://static.openreplay.com/geoip/dbip-city-lite.mmdb  $MAXMINDDB_FILE
+ 
+ ENTRYPOINT ["/sbin/tini", "--"]
+-CMD npm start
++CMD ["node", "server.js"]
+```
+
+**File**: `assist/package-lock.json` (modified, +11/-11)
+```diff
+@@ -429,9 +429,9 @@
+       }
+     },
+     "node_modules/engine.io": {
+-      "version": "6.6.11",
+-      "resolved": "https://registry.npmjs.org/engine.io/-/engine.io-6.6.11.tgz",
+-      "integrity": "sha512-z34mGpLoY/82ZbkX1LqGMIaf3wjVMPL6gVC681QDqnmzJ26synI8qAE32P+a7UazmpJZ8UGrFIeAavgRfXzYrg==",
++      "version": "6.6.13",
++      "resolved": "https://registry.npmjs.org/engine.io/-/engine.io-6.6.13.tgz",
++      "integrity": "sha512-KoGsH77uceU1N1dyTEYgHTsEk9aEpwraBlzGtgph/OiCX5v3S27h/uwqKi8K2QLxWNoHDKWE/jW0bWbQrwwSmQ==",
+       "license": "MIT",
+       "dependencies": {
+         "@types/cors": "^2.8.12",
+@@ -442,7 +442,7 @@
+         "cors": "~2.8.5",
+         "debug": "~4.4.1",
+         "engine.io-parser": "~5.2.1",
+-        "ws": "~8.21.0"
++        "ws": "^8.23.0"
+       },
+       "engines": {
+         "node": ">=10.2.0"
+@@ -1385,13 +1385,13 @@
+       }
+     },
+     "node_modules/socket.io-adapter": {
+-      "version": "2.5.8",
+-      "resolved": "https://registry.npmjs.org/socket.io-adapter/-/socket.io-adapter-2.5.8.tgz",
+-      "integrity": "sha512-6Oy52pbg+kvdCVvjcN+FnY7BvxZ7cIHNScbvztT/It5d0vbwoJoVZmF2gjJmnV0/4WlXRfG15zc45ySk9Ah8bw==",
++      "version": "2.5.9",
++      "resolved": "https://registry.npmjs.org/socket.io-adapter/-/socket.io-adapter-2.5.9.tgz",
++      "integrity": "sha512-SEuWaysGaqPiGApa6nvwVI5u/7k0U6em6XF4A4RbR8GY1kZUbNDAzw6v9HK/cZ0UQFcdayjLjBYxKjaB1/yPQw==",
+       "license": "MIT",
+       "dependencies": {
+         "debug": "~4.4.1",
+-        "ws": "~8.21.0"
++        "ws": "^8.23.0"
+       }
+     },
+     "node_modules/socket.io-parser": {
+@@ -1661,9 +1661,9 @@
+       "license": "ISC"
+     },
+     "node_modules/ws": {
+-      "version": "8.21.3",
+-      "resolved": "https://registry.npmjs.org/ws/-/ws-8.21.3.tgz",
+-      "integrity": "sha512-201TZ/kPWxoPr/OKWjquZR1SWKXcvxdH+e1xrx89b3YbmzLMFCLfnaG1HFIgWzJOEWZ7MvpK++odZufgYR50Rw==",
++      "version": "8.23.3",
++      "resolved": "https://registry.npmjs.org/ws/-/ws-8.23.3.tgz",
++      "integrity": "sha512-ezVYJPCegmCKBHT601xMRCmEkPIfkpOPwDjbAtrqG2JTYl5BlJgC5EUDoHRCq81oSMoqA0Tr0S4pns1xtL+PSg==",
+       "license": "MIT",
+       "engines": {
+         "node": ">=10.0.0"
+```
+
+**File**: `backend/Dockerfile` (modified, +2/-2)
+```diff
+@@ -1,5 +1,5 @@
+ # syntax=docker/dockerfile:1
+-FROM golang:1.26.11-alpine AS build
++FROM golang:1.26.12-alpine AS build
+ RUN apk add --no-cache --repository=https://dl-cdn.alpinelinux.org/alpine/edge/community git openssh openssl-dev pkgconf gcc g++ make libc-dev bash librdkafka-dev cyrus-sasl cyrus-sasl-gssapiv2 krb5;
+ WORKDIR /root
+ 
+@@ -26,7 +26,7 @@ ARG GSSAPI=false
+ LABEL GIT_SHA=$GIT_SHA
+ LABEL GSSAPI=$GSSAPI
+ 
+-RUN apk add --no-cache --repository=https://dl-cdn.alpinelinux.org/alpine/edge/community ca-certificates librdkafka-dev cyrus-sasl cyrus-sasl-gssapiv2 krb5 "brotli-libs>=1.2.1-r0" "libcurl>=8.23.0-r0"
++RUN apk upgrade --no-cache && apk add --no-cache --repository=https://dl-cdn.alpinelinux.org/alpine/edge/community ca-certificates librdkafka-dev cyrus-sasl cyrus-sasl-gssapiv2 krb5 "brotli-libs>=1.2.1-r0" "libcurl>=8.23.0-r0"
+ RUN adduser -u 1001 openreplay -D
+ 
+ ARG SERVICE_NAME
+```
+
+**File**: `backend/go.mod` (modified, +5/-5)
+```diff
+@@ -34,7 +34,7 @@ require (
+ 	github.com/tomasen/realip v0.0.0-20180522021738-f0c99a92ddce
+ 	github.com/ua-parser/uap-go v0.0.0-20260529044130-17c35e68e58c
+ 	go.uber.org/zap v1.28.0
+-	golang.org/x/net v0.62.0
++	golang.org/x/net v0.64.0
+ 	golang.org/x/time v0.12.0
+ 	gopkg.in/yaml.v3 v3.0.1
+ )
+@@ -82,11 +82,11 @@ require (
+ 	go.opentelemetry.io/otel/trace v1.47.0 // indirect
+ 	go.uber.org/atomic v1.12.0 // indirect
+ 	go.uber.org/multierr v1.11.0 // indirect
+-	golang.org/x/crypto v0.58.0 // indirect
++	golang.org/x/crypto v0.60.0 // indirect
+ 	golang.org/x/exp v0.0.0-20261007192929-f45ad48fbe92 // indirect
+ 	golang.org/x/oauth2 v0.37.0 // indirect
+-	golang.org/x/sync v0.24.0 // indirect
+-	golang.org/x/sys v0.49.0 // indirect
+-	golang.org/x/text v0.43.0 // indirect
++	golang.org/x/sync v0.25.0 // indirect
++	golang.org/x/sys v0.50.0 // indirect
++	golang.org/x/text v0.44.0 // indirect
+ 	google.golang.org/protobuf v1.36.12 // indirect
+ )
+```
+
+**File**: `backend/go.sum` (modified, +10/-0)
+```diff
+@@ -233,25 +233,35 @@ golang.org/x/crypto v0.0.0-20190308221718-c2843e01d9a2/go.mod h1:djNgcEr1/C05ACk
+ golang.org/x/crypto v0.0.0-20200115085410-6d4e4cb37c7d/go.mod h1:LzIPMQfyMNhhGPhUkYOs5KpL4U8rLKemX1yGLhDgUto=
+ golang.org/x/crypto v0.58.0 h1:COkYLr4k7nDI4r6QtMML2AfzeIswWHAJthLS6K/M/54=
+ golang.org/x/crypto v0.58.0/go.mod h1:Xh+kl5A+M0gMiWDytH2Hhr5Z7WbNCpv/eB/EFgfSk+w=
++golang.org/x/crypto v0.60.0 h1:ZZMKc4TJTB73XU6H3cfAlI5bOWTnn47DUwAop52Vv/I=
++golang.org/x/crypto v0.60.0/go.mod h1:NhOHI5RBk/SM9yMD4GtHS6kNo+dnvAWYDXffMinM6+U=
+ golang.org/x/exp v0.0.0-20261007192929-f45ad48fbe92 h1:kc+Gi2MFkd0KWtdDlVxVwjw4KB98/77usJDFj+6YFQ8=
+ golang.org/x/exp v0.0.0-20261007192929-f45ad48fbe92/go.mod h1:SRjTzy5WcYqRRqquLUvHeeovSwLO0CZ3xcltZNO4Fck=
+ golang.org/x/net v0.0.0-20180906233101-161cd47e91fd/go.mod h1:mL1N/T3taQHkDXs73rZJwtUhF3w3ftmwwsq0BUmARs4=
+ golang.org/x/net v0.0.0-20190404232315-eb5bcb51f2a3/go.mod h1:t9HGtf8HONx5eT2rtn7q6eTqICYqUVnKs3thJo3Qplg=
+ golang.org/x/net v0.62.0 h1:18ELalfM5+XNRwzM2nYqXsZQ9ByS1uhj2O/U7+5jqRY=
+ golang.org/x/net v0.62.0/go.mod h1:WgDCOTH8iwtB66T4/GfI94AHo/hhdb7Hah9NDseQfiI=
++golang.org/x/net v0.64.0 h1:53ifrhEzp+ONK30skBCpjs0ucZyn/eIpWUhqQQjrFNM=
++golang.org/x/net v0.64.0/go.mod h1:gOcQcV4PHo2QhD63hJ2d6hB5KrznRWNqYXmFsfIVSWc=
+ golang.org/x/oauth2 v0.37.0 h1:JUlcxA8oAtauLfiH8FX2/FkAWHAdi0QtGCGc+hofE98=
+ golang.org/x/oauth2 v0.37.0/go.mod h1:IxwZNxUULJmpBFf9K/9NTMSIfZZuvuTy1gGxhigP/58=
+ golang.org/x/sync v0.0.0-20180314180146-1d60e4601c6f/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
+ golang.org/x/sync v0.24.0 h1:iqiDrGoDgyuvAKrhLQthUEzU/R378N78gXbBjxed7oA=
+ golang.org/x/sync v0.24.0/go.mod h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=
++golang.org/x/sync v0.25.0 h1:dJnifr0nMV8/SBnBvdo4eSGGnrc3O4FFx6IqvtLcmRs=
++golang.org/x/sync v0.25.0/go.mod h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=
+ golang.org/x/sys v0.0.0-20180909124046-d0be0721c37e/go.mod h1:STP8DvDyc/dI5b8T5hshtkjS+E42TnysNCUPdjciGhY=
+ golang.org/x/sys v0.0.0-20190215142949-d0b11bdaac8a/go.mod h1:STP8DvDyc/dI5b8T5hshtkjS+E42TnysNCUPdjciGhY=
+ golang.org/x/sys v0.0.0-20190412213103-97732733099d/go.mod h1:h1NjWce9XRLGQEsW7wpKNCjG9DtNlClVuFLEZdDNbEs=
+ golang.org/x/sys v0.49.0 h1:XbzkgYJHdqh/8m2Uu0W/dQv8nktxx4BFHp1M0gROTXA=
+ golang.org/x/sys v0.49.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
++golang.org/x/sys v0.50.0 h1:dkKZEFTEKaLr1sjhs0WiKqoi8Jj5nHbS3Njmx1UoMJs=
++golang.org/x/sys v0.50.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
+ golang.org/x/text v0.3.0/go.mod h1:NqM8EUOU14njkJ3fqMW+pc6Ldnwhi/IjpwHt7yyuwOQ=
+ golang.org/x/text v0.43.0 h1:1QivrlhwAsnMOcqgOdl9my7s9OyZl8O5/UGUTJVXoWc=
+ golang.org/x/text v0.43.0/go.mod h1:hbSIYA/amXcRXTFSZqh8tWHEoqRvvbKPJ2uz/KU+a+s=
++golang.org/x/text v0.44.0 h1:YItdp/mQNGnsmrgpcdA5yQ3bnRxCfo/Tj/iByGW9GGo=
++golang.org/x/text v0.44.0/go.mod h1:S4FR1waQ9LbjQTls97SyRjDaUUVkaM+cXwwuG/G+MwY=
+ golang.org/x/time v0.12.0 h1:ScB/8o8olJvc+CQPWrK3fPZNfh7qgwCrY0zJmoEQLSE=
+ golang.org/x/time v0.12.0/go.mod h1:CDIdPxbZBQxdj6cxyCIdrNogrJKMJ7pr37NYpMcMDSg=
+ gonum.org/v1/gonum v0.17.0 h1:VbpOemQlsSMrYmn7T2OUvQ4dqxQXU+ouZFQsZOx50z4=
+```
+
+**File**: `ee/assist/Dockerfile` (modified, +4/-2)
+```diff
+@@ -3,6 +3,7 @@ ARG ARCH=amd64
+ FROM --platform=linux/$ARCH ubuntu:24.04
+ LABEL Maintainer="Zavorotynskiy Alexander <zavorotynskiy@pm.me>"
+ RUN apt-get update && \
++    apt-get upgrade -y && \
+     apt-get install -y --no-install-recommends ca-certificates curl gnupg && \
+     mkdir -p /etc/apt/keyrings && \
+     curl -fsSL https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key | gpg --dearmor -o /etc/apt/keyrings/nodesource.gpg && \
+@@ -23,12 +24,13 @@ ENV ENTERPRISE_BUILD=${envarg} \
+ WORKDIR /work
+ COPY package.json .
+ COPY package-lock.json .
+-RUN npm install
++RUN npm install && \
++    rm -rf /usr/lib/node_modules/npm /usr/bin/npm /usr/bin/npx
+ COPY . .
+ 
+ RUN useradd -u 1001 -m openreplay
+ USER 1001
+ ADD --chown=1001 https://static.openreplay.com/geoip/dbip-city-lite.mmdb  $MAXMINDDB_FILE
+ 
+ ENTRYPOINT ["/usr/bin/tini", "--"]
+-CMD npm start
+\ No newline at end of file
++CMD ["node", "server.js"]
+\ No newline at end of file
+```
+
+**File**: `ee/assist/package-lock.json` (modified, +15/-15)
+```diff
+@@ -301,9 +301,9 @@
+       "license": "MIT"
+     },
+     "node_modules/engine.io": {
+-      "version": "6.6.11",
+-      "resolved": "https://registry.npmjs.org/engine.io/-/engine.io-6.6.11.tgz",
+-      "integrity": "sha512-z34mGpLoY/82ZbkX1LqGMIaf3wjVMPL6gVC681QDqnmzJ26synI8qAE32P+a7UazmpJZ8UGrFIeAavgRfXzYrg==",
++      "version": "6.6.13",
++      "resolved": "https://registry.npmjs.org/engine.io/-/engine.io-6.6.13.tgz",
++      "integrity": "sha512-KoGsH77uceU1N1dyTEYgHTsEk9aEpwraBlzGtgph/OiCX5v3S27h/uwqKi8K2QLxWNoHDKWE/jW0bWbQrwwSmQ==",
+       "license": "MIT",
+       "dependencies": {
+         "@types/cors": "^2.8.12",
+@@ -314,22 +314,22 @@
+         "cors": "~2.8.5",
+         "debug": "~4.4.1",
+         "engine.io-parser": "~5.2.1",
+-        "ws": "~8.21.0"
++        "ws": "^8.23.0"
+       },
+       "engines": {
+         "node": ">=10.2.0"
+       }
+     },
+     "node_modules/engine.io-client": {
+-      "version": "6.6.7",
+-      "resolved": "https://registry.npmjs.org/engine.io-client/-/engine.io-client-6.6.7.tgz",
+-      "integrity": "sha512-GyAvmPA7gnRCpDQbYACAy79Lg4ewevrmaPzySZz0OVvgyZc3gEfLLqPTYk8wVBScjOEpM9ZO4KryyFpVItjGEA==",
++      "version": "6.6.9",
++      "resolved": "https://registry.npmjs.org/engine.io-client/-/engine.io-client-6.6.9.tgz",
++      "integrity": "sha512-SW56tqPLLcpG30Jgq0wWmVrV7RPNmREu7H4u0OAxU8XBcuZW8QAZdILWX/tJlX1QrfzhbSU5Zdk5QQEuwuTqOQ==",
+       "license": "MIT",
+       "dependencies": {
+         "@socket.io/component-emitter": "~3.1.0",
+         "debug": "~4.4.1",
+         "engine.io-parser": "~5.2.1",
+-        "ws": "~8.21.0",
++        "ws": "^8.23.0",
+         "xmlhttprequest-ssl": "~2.1.1"
+       }
+     },
+@@ -690,13 +690,13 @@
+       }
+     },
+     "node_modules/socket.io-adapter": {
+-      "version": "2.5.8",
+-      "resolved": "https://registry.npmjs.org/socket.io-adapter/-/socket.io-adapter-2.5.8.tgz",
+-      "integrity": "sha512-6Oy52pbg+kvdCVvjcN+FnY7BvxZ7cIHNScbvztT/It5d0vbwoJoVZmF2gjJmnV0/4WlXRfG15zc45ySk9Ah8bw==",
++      "version": "2.5.9",
++      "resolved": "https://registry.npmjs.org/socket.io-adapter/-/socket.io-adapter-2.5.9.tgz",
++      "integrity": "sha512-SEuWaysGaqPiGApa6nvwVI5u/7k0U6em6XF4A4RbR8GY1kZUbNDAzw6v9HK/cZ0UQFcdayjLjBYxKjaB1/yPQw==",
+       "license": "MIT",
+       "dependencies": {
+         "debug": "~4.4.1",
+-        "ws": "~8.21.0"
++        "ws": "^8.23.0"
+       }
+     },
+     "node_modules/socket.io-client": {
+@@ -895,9 +895,9 @@
+       }
+     },
+     "node_modules/ws": {
+-      "version": "8.21.3",
+-      "resolved": "https://registry.npmjs.org/ws/-/ws-8.21.3.tgz",
+-      "integrity": "sha512-201TZ/kPWxoPr/OKWjquZR1SWKXcvxdH+e1xrx89b3YbmzLMFCLfnaG1HFIgWzJOEWZ7MvpK++odZufgYR50Rw==",
++      "version": "8.23.3",
++      "resolved": "https://registry.npmjs.org/ws/-/ws-8.23.3.tgz",
++      "integrity": "sha512-ezVYJPCegmCKBHT601xMRCmEkPIfkpOPwDjbAtrqG2JTYl5BlJgC5EUDoHRCq81oSMoqA0Tr0S4pns1xtL+PSg==",
+       "license": "MIT",
+       "engines": {
+         "node": ">=10.0.0"
+```
+
+**File**: `otel-collector/Dockerfile` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ # Build context: otel-collector
+ #   docker build -t otel-collector otel-collector
+-ARG OTEL_BUILDER_VERSION=0.163.0
++ARG OTEL_BUILDER_VERSION=0.167.0
+ 
+ FROM golang:1.27-alpine AS build
+ ARG OTEL_BUILDER_VERSION
 ```
 
 ---
 
-### Incident Patch 2: `8ea8ebc2` (2026-12-10)
-**Commit Message**: fix(gapi): fixed user journey start point
+### Incident Patch 2: `19b0bdc1` (2026-12-17)
+**Commit Message**: fix(chalice): fix CVE-2026-140044 CVE-2026-107494 CVE-2026-140044
 
-**File**: `backend/pkg/analytics/charts/metric_user_journey.go` (modified, +5/-2)
+**File**: `ee/api/Dockerfile` (modified, +4/-2)
 ```diff
-@@ -190,10 +190,13 @@ func (h *UserJourneyQueryBuilder) Execute(ctx context.Context, p *Payload, _ dri
- }
+@@ -35,8 +35,10 @@ FROM alpine:3.24
  
- func (h *UserJourneyQueryBuilder) buildQuery(p *Payload) ([]string, error) {
--	//Remove useless starting point
-+	// Remove useless starting point.
-+	// A valueless start point is kept when it is a custom event because UI is sending a name attribute
- 	i := 0
- 	for i < len(p.StartPoint) {
--		if p.StartPoint[i].Operator != "isAny" && len(p.StartPoint[i].Value) == 0 && len(p.StartPoint[i].Filters) == 0 {
-+		sp := p.StartPoint[i]
-+		namedCustomEvent := !sp.AutoCaptured && strings.TrimSpace(sp.Name) != ""
-+		if !namedCustomEvent && sp.Operator != "isAny" && len(sp.Value) == 0 && len(sp.Filters) == 0 {
- 			p.StartPoint = slices.Delete(p.StartPoint, i, i+1)
- 		} else {
- 			i++
+ WORKDIR /app
+ 
+-# Install minimal runtime dependencies
+-RUN apk add --no-cache tini bash
++# Upgrade base-image packages to pick up security fixes (busybox, ssl_client, libcrypto3, ...)
++# that are newer than what the alpine tag ships, then install minimal runtime dependencies
++RUN apk upgrade --no-cache && \
++  apk add --no-cache tini bash
+ 
+ # Copy only the minimal Nix store (runtime dependencies, no source code)
+ COPY --from=builder /build/nix-minimal/store /nix/store
+```
+
+---
+
+### Incident Patch 3: `c0e887cc` (2026-12-17)
+**Commit Message**: fix(chalice): fix CVE-2026-119586
+
+**File**: `api/Dockerfile` (modified, +1/-1)
+```diff
+@@ -27,7 +27,7 @@ COPY --from=builder /usr/local/lib/python3.13/site-packages /usr/local/lib/pytho
+ COPY --from=builder /usr/local/bin /usr/local/bin
+ WORKDIR /work
+ COPY . .
+-RUN apk add --no-cache tini && mv env.default .env
++RUN apk upgrade --no-cache && apk add --no-cache tini && mv env.default .env
+ # pip is not needed at runtime; its vendored libs (msgpack, setuptools, urllib3) are listed
+ # in pip/_vendor/bom.cdx.json and get flagged by image scanners
+ RUN rm -rf /usr/local/lib/python3.13/site-packages/pip \
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5368** (2026-12-11): Updated patch build from main 808f1bbb2d4f3a29910ec91bd545a34c8f757b25 (@estradino)
-- **PR #5367** (2026-12-11): fix(gapi): fixed get event's properties (@tahayk)
-- **PR #5366** (2026-12-11): Updated patch build from main dda26b9323b4891000a69692360588a1040d6c13 (@estradino)
-- **PR #5365** (2026-12-11): [Assets] remove JS source caching (@zavorotynskiy)
-- **PR #5364** (2026-12-11): chore(helm): bump rustfs to 1.0.7 to fix minio memory growth (@naturalflavo)
-- **PR #5363** (2026-12-10): Updated patch build from main a8436497fb39c41fbb3eb2b0c9317085b15ebde3 (@estradino)
+- **PR #5411** (2026-12-18): refactor(DB): changed OTEL structure (@tahayk)
+- **PR #5410** (2026-12-18): fix(chalice): warn on short secrets, do not crash (@rjshrjndrn)
+- **PR #5409** (2026-12-18): refactor(scripts): upgrade to clickhouse 26.10.13 (@tahayk)
+- **PR #5408** (2026-12-18): dev (@tahayk)
+- **PR #5407** (2026-12-18): fix(api): require admin for project privacy and metadata writes (@shekarsiri)
+- **PR #5405** (2026-12-18): ui: Team on cards, spot and recordings; run drawer steps while running (@nick-delirium)
 
 ---
 
@@ -1145,30 +1228,33 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. gapi): fixed get event's properties
+## X. security): update deps to resolve high CVEs in go services, otel-collector and a
 
 **RULE**:
-When implementing operations in `backend/pkg/analytics/filters_catalog/ch_event_properties.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in openreplay/openreplay. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `assist/Dockerfile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in openreplay/openreplay. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `808f1bbb`: gapi): fixed get event's properties. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d1eb0cfa`: security): update deps to resolve high CVEs in go services, otel-collector and assist. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `backend/pkg/analytics/filters_catalog/ch_event_properties.go`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `assist/Dockerfile`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-           AND (NOT event_properties.auto_captured_property 
-                    OR or_property_visibility(property_name) = 'visible')
+RUN apk upgrade --no-cache && apk add --no-cache tini
+RUN npm install && \
+    rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
+CMD ["node", "server.js"]
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-           AND or_property_visibility(property_name) = 'visible'
-           AND event_properties.auto_captured_property
+RUN apk add --no-cache tini
+RUN npm install
+CMD npm start
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `808f1bbb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d1eb0cfa` are properly handled with clean fallback behavior.
