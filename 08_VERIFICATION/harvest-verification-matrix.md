@@ -20521,3 +20521,4 @@
 | `CYCLE-20261220-BF5X` | `2026-12-20T03:26:47.685Z` | `openbmb/MiniCPM-V-4.7-35B-A3B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openbmb-minicpm-v-4.7-35b-a3b-learnings.md` | Yes (`909bc633...`) |
 | `CYCLE-20261220-WND4` | `2026-12-20T03:43:18.088Z` | `openbmb/MiniCPM-V-4.7-1B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openbmb-minicpm-v-4.7-1b-learnings.md` | Yes (`0df7f284...`) |
 | `CYCLE-20261220-WT4N` | `2026-12-20T03:43:25.559Z` | `openreplay/openreplay` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15082` | Yes (`82b1801a...`) |
+| `CYCLE-20261220-DBEO` | `2026-12-20T03:56:15.744Z` | `autotrust/AutoTrust-Decider-Pro-35B-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-jev-35b-nvfp4-learnings.md` | Yes (`da1dc90e...`) |

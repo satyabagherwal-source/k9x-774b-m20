@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T03:43:25.576Z",
-  "total_cycles_completed": 19281,
-  "total_learnings_persisted": 19281,
+  "last_updated": "2026-12-20T03:56:15.763Z",
+  "total_cycles_completed": 19282,
+  "total_learnings_persisted": 19282,
   "total_rules_promoted": 16314,
   "history": [
-    {
-      "timestamp": "2026-12-19T09:17:03.096Z",
-      "repository": "projectdiscovery/nuclei",
-      "learningId": "learn-github-projectdiscovery-nuclei",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T09:36:38.504Z",
       "repository": "yyjeqhc/webcodex",
@@ -1403,6 +1396,13 @@
       "repository": "openreplay/openreplay",
       "learningId": "learn-github-openreplay-openreplay",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T03:56:15.763Z",
+      "repository": "autotrust/AutoTrust-Decider-Pro-35B-NVFP4",
+      "learningId": "learn-huggingface-autotrust-jev-35b-nvfp4",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]
