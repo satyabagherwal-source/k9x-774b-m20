@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-20T21:43:18.101Z",
+  "updated_at": "2026-12-20T22:36:02.475Z",
   "stats": {
-    "total_discovered": 20905,
-    "approved_pending_harvest": 19898,
+    "total_discovered": 20907,
+    "approved_pending_harvest": 19899,
     "harvested_count": 0,
-    "rejected_count": 1007,
+    "rejected_count": 1008,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19854,
+      "COMMUNITY_AND_EXPERT": 19856,
       "OFFICIAL_DOCUMENTATION": 608,
       "STANDARDS_AND_SPECIFICATIONS": 247,
       "ENGINEERING_BLOGS": 12,
@@ -452891,6 +452891,43 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md",
         "fileName": "agent-of-empires-agent-of-empires-learnings.md"
+      }
+    },
+    "SRC-166891A26A80": {
+      "id": "SRC-166891A26A80",
+      "url": "https://one.local/",
+      "title": "https://one.local/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T22:36:00.003Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/onejs-one-learnings.md",
+        "fileName": "onejs-one-learnings.md"
+      }
+    },
+    "SRC-28C151C233B0": {
+      "id": "SRC-28C151C233B0",
+      "url": "http://127.0.0.1/?a=1",
+      "title": "http://127.0.0.1/?a=1",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-20T22:36:02.475Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
+        "fileName": "projectdiscovery-nuclei-learnings.md"
       }
     }
   }

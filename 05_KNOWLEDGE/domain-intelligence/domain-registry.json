@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-20T22:22:14.300Z",
-  "total_records": 4540,
+  "last_updated": "2026-12-20T22:36:03.589Z",
+  "total_records": 4541,
   "domains": {
     "A": {
       "total": 53,
@@ -4038,7 +4038,7 @@
       ]
     },
     "J": {
-      "total": 101,
+      "total": 102,
       "record_ids": [
         "DOM-J-C14FC2D6",
         "DOM-J-B305372A",
@@ -4140,7 +4140,8 @@
         "DOM-J-9DB94ED8",
         "DOM-J-885EA8AF",
         "DOM-J-55E6E36F",
-        "DOM-J-8CBF4474"
+        "DOM-J-8CBF4474",
+        "DOM-J-3F2358F6"
       ]
     },
     "K": {
@@ -17889,8 +17890,8 @@
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "repository": "projectdiscovery/nuclei",
-      "content_hash": "299c8fb5b3538519589a1be1606907d9eaabca33ead80aca66ae0f5e521e9dbc",
-      "created_at": "2026-12-19T09:17:04.509Z"
+      "content_hash": "a6e5faedcda55068c0a67cd59a1b782c00adea60d7cec8fd7ffa861adc159436",
+      "created_at": "2026-12-20T22:35:07.361Z"
     },
     "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar",
@@ -18303,8 +18304,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "449968df473bffb72aa11c393bf68cf0d3e10f036e100345efe9c4b8a449e932",
-      "created_at": "2026-12-20T14:32:48.497Z"
+      "content_hash": "de0cabe3d175cf096e4b4d6d4a4c1d529e12fab2d0ad87d2dc69a49876a84f5a",
+      "created_at": "2026-12-20T22:35:12.817Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -22438,8 +22439,8 @@
       "title": "Architecture Intelligence: projectdiscovery-nuclei-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-learnings-architecture-intelligence-projectdiscovery-nuc.md",
       "repository": "projectdiscovery-nuclei-learnings",
-      "content_hash": "155c92aae67c2ef00a03b6861ab079d5075aafc7f6e580fbc32853a39122cc47",
-      "created_at": "2026-12-19T09:18:20.197Z"
+      "content_hash": "43659417144ce26a734557767ac2a9d3d0aebc5c7d2c9b0a544bcf346c42fef1",
+      "created_at": "2026-12-20T22:36:03.589Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-omni-2b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-omni-2b-core-invariants",
@@ -35229,8 +35230,8 @@
       "title": "Technical Construction Intelligence: onejs/one Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-onejs-one-technical-construction-intelligence-onejs-one-core-invariants.md",
       "repository": "onejs/one",
-      "content_hash": "41bf2cb7d23b7ee1a5ea13e663426dcdb18749b7221737af4453f28c9585df42",
-      "created_at": "2026-12-17T12:29:41.132Z"
+      "content_hash": "6ebf7a9dba844b3587fb91c3610418e3333e27818fcab4531d7a6d9ec88edf97",
+      "created_at": "2026-12-20T22:35:03.119Z"
     },
     "domain_intelligence-technical-construction-intelligence-onejs-one-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onejs-one-learnings-core-invariants",
@@ -35238,8 +35239,8 @@
       "title": "Technical Construction Intelligence: onejs-one-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-onejs-one-learnings-technical-construction-intelligence-onejs-one-learnings-core.md",
       "repository": "onejs-one-learnings",
-      "content_hash": "d1114c90cc1be48d8abdb9abb1e1d1329087aeb8a8a4581919f9b68becc5eb1f",
-      "created_at": "2026-12-17T12:30:23.863Z"
+      "content_hash": "cc68d9ff3f5baa5d4a3e7d469b8e6f8486d4dabce6b5a6b2b6d4a1b10ca72dc3",
+      "created_at": "2026-12-20T22:36:01.149Z"
     },
     "domain_intelligence-quality-verification-intelligence-duckdb-duckdb-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-duckdb-duckdb-core-invariants",
@@ -70693,8 +70694,8 @@
       "title": "Search & Distribution Intelligence: tmolavi/siteprobe Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-tmolavi-siteprobe-search-distribution-intelligence-tmolavi-siteprobe-core-invari.md",
       "repository": "tmolavi/siteprobe",
-      "content_hash": "7f00335eec172151ecf99273a5d872b8ecd0ccc24f5d3afc04932887f3551775",
-      "created_at": "2026-12-13T05:57:33.243Z"
+      "content_hash": "284c0d42cfcdbf66c56e1a8852a22ae5b82aab3c295a2f85feeb3fcf081e0851",
+      "created_at": "2026-12-20T22:34:59.533Z"
     },
     "domain_intelligence-technical-construction-intelligence-yshrsmz-buildkonfig-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-yshrsmz-buildkonfig-core-invariants",
@@ -70711,8 +70712,8 @@
       "title": "Search & Distribution Intelligence: tmolavi-siteprobe-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-tmolavi-siteprobe-learnings-search-distribution-intelligence-tmolavi-siteprobe-l.md",
       "repository": "tmolavi-siteprobe-learnings",
-      "content_hash": "a29dc673de094cc0056b24bee8d278ff440bef697e3d20e1c735bc5a46278e87",
-      "created_at": "2026-12-13T05:57:52.244Z"
+      "content_hash": "dd640fe1e193325be34ec527a426ce02a7246f10330df560a5f7c094a5485d39",
+      "created_at": "2026-12-20T22:35:56.839Z"
     },
     "DOM-H-254230BE": {
       "record_id": "DOM-H-254230BE",
@@ -81681,6 +81682,48 @@
       "repository": "hf-jesdga-mistral-5-nano-basalt-learnings",
       "content_hash": "03a579b7381491dab824944a5ac9ce37b674cce3164685ca468e7362d4d7f6cb",
       "created_at": "2026-12-20T20:04:25.646Z"
+    },
+    "DOM-J-3F2358F6": {
+      "record_id": "DOM-J-3F2358F6",
+      "domain_letter": "J",
+      "domain_id": "search_distribution",
+      "domain_name": "Search & Distribution Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "K",
+          "id": "quality_verification",
+          "name": "Quality & Verification Intelligence"
+        }
+      ],
+      "title": "Verified (Unit & Live): Polite queue adaptive backoff SQLite storage robots  sitemap parsing",
+      "content": "Polite queue, adaptive backoff, SQLite storage, robots & sitemap parsing.",
+      "content_hash": "f02e3b8d908ca0b4227ef5c2e5dbcc09ad73f970401cd624028c0df834062db1",
+      "summary": "Polite queue, adaptive backoff, SQLite storage, robots & sitemap parsing. -> Polite queue, adaptive backoff, SQLite storage, robots & sitemap parsing.",
+      "provenance": {
+        "source_uri": "project://tmolavi-siteprobe/tmolavi-siteprobe-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "**AsyncIO Crawler**",
+        "author_or_entity": "AI-Builder-Brain Project Learning (tmolavi-siteprobe)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of tmolavi-siteprobe"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "K"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-20T22:35:55.242Z"
     }
   }
 }

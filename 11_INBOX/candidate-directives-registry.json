@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T22:22:13.761Z",
+  "last_updated": "2026-12-20T22:36:03.152Z",
   "directives": [
     {
       "id": "CD-001",
@@ -173078,6 +173078,79 @@
       "source_repo": "zvec-ai-zvec-grep",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-D80D9D-benchmarks-remove-aacr-from-retrieval-on.md",
+      "staged_date": "2026-12-20"
+    },
+    {
+      "id": "CD-C00I",
+      "directive_title": "unwrap JSON-LD @graph & multi-type; feat(checks): add unsafe target=_bl",
+      "source_repo": "tmolavi/siteprobe",
+      "source_commit": "bea973d7",
+      "staged_file": "11_INBOX/candidate-directives/CD-C00I-unwrap-json-ld-graph-multi-type-feat-checks-add-unsafe-target-_bl.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-20",
+      "domain_letter": "J"
+    },
+    {
+      "id": "CD-DBLW",
+      "directive_title": "Empirical Invariant Guard in _layout.web.tsx",
+      "source_repo": "onejs-one-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-DBLW-empirical-invariant-guard-in-_layout-web-tsx.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-20",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-DDJJ",
+      "directive_title": "Quiet unresolved-variable skips and summarize at scan end",
+      "source_repo": "projectdiscovery-nuclei-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-DDJJ-quiet-unresolved-variable-skips-and-summarize-at-scan-end.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-20",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-CACR",
+      "directive_title": "Draft NUC 244 C# Interpolated Strings",
+      "source_repo": "NucleoidAI/Nucleoid",
+      "source_commit": "9747a7f7",
+      "staged_file": "11_INBOX/candidate-directives/CD-CACR-draft-nuc-244-c-interpolated-strings.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-20",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-D861",
+      "directive_title": "schema): unwrap JSON-LD @graph & multi-type; feat(checks): add unsafe target=_bl",
+      "source_repo": "tmolavi-siteprobe-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-D861-schema-unwrap-json-ld-graph-multi-type-feat-checks-add-unsafe-target-_bl.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-20",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-REV-DFE186",
+      "directive_title": "Empirical Invariant Guard in _layout.web.tsx",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "onejs-one",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-DFE186-empirical-invariant-guard-in-layout-web-.md",
+      "staged_date": "2026-12-20"
+    },
+    {
+      "id": "CD-REV-06D57B",
+      "directive_title": "Quiet unresolved-variable skips and summarize at scan end",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "projectdiscovery-nuclei",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-06D57B-quiet-unresolved-variable-skips-and-summ.md",
       "staged_date": "2026-12-20"
     }
   ]

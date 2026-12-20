@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-20T22:22:15.289Z",
+  "last_updated": "2026-12-20T22:36:04.056Z",
   "total_verified_learnings": 9376,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38903,
+  "total_items": 38912,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -238396,8 +238396,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "6abb3a01",
-      "content_hash": "18e8d7a2efe4bc7b9cd52b5a74394281b2e762d88f2257db7495f8b5bec953e4",
+      "source_version": "9747a7f7",
+      "content_hash": "9dac0651260534b27caa3cd810fc2973f6638afa409c87b4f257c2839e14f36a",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -239170,6 +239170,11 @@
           "number": 15152,
           "title": "Draft NUC 243 Parenthesized Operator Functions",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15181,
+          "title": "Draft NUC 244 C# Interpolated Strings",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -239177,7 +239182,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T15:59:35.560Z",
+      "verified_at": "2026-12-20T22:35:11.457Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239231,10 +239236,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "6abb3a01",
-      "content_hash": "a673b285890dc8482b59fbdd5829c68c9729d5211388dca5cc532e492cffe634",
+      "source_version": "9747a7f7",
+      "content_hash": "c333e4b67a4e7fe664c4319817bb51fc8c4274dd7dc8d53a0ce3ee1b4bc0c732",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T15:59:37.907Z"
+      "persisted_at": "2026-12-20T22:35:13.758Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -240320,8 +240325,8 @@
       "slug": "projectdiscovery-nuclei",
       "platform": "github",
       "source_url": "https://github.com/projectdiscovery/nuclei",
-      "source_version": "54543f75",
-      "content_hash": "7b8db2cb4827aaf86ace28efb047cd72964c25fae02fb735a77406faf9d651b3",
+      "source_version": "abb4c84c",
+      "content_hash": "9944113e76d979afdbf3b480dfd357a8f5786db8405fed65f245a0931a5ed3f3",
       "dossier_path": "07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
       "promoted_rules": [
@@ -240584,6 +240589,11 @@
           "number": 14957,
           "title": "Cross-Platform Atomicity Invariant for State Persistence",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15180,
+          "title": "Quiet unresolved-variable skips and summarize at scan end",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -240591,7 +240601,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T09:17:02.691Z",
+      "verified_at": "2026-12-20T22:35:05.980Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240633,10 +240643,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "repository": "projectdiscovery/nuclei",
-      "source_version": "54543f75",
-      "content_hash": "299c8fb5b3538519589a1be1606907d9eaabca33ead80aca66ae0f5e521e9dbc",
+      "source_version": "abb4c84c",
+      "content_hash": "a6e5faedcda55068c0a67cd59a1b782c00adea60d7cec8fd7ffa861adc159436",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T09:17:04.509Z"
+      "persisted_at": "2026-12-20T22:35:07.361Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei",
@@ -240645,10 +240655,10 @@
       "relative_path": "08_VERIFICATION/projectdiscovery-nuclei-verification-protocol-empirical-defect-shield-for-projec.md",
       "title": "Verification Protocol: Empirical Defect Shield for projectdiscovery/nuclei",
       "repository": "projectdiscovery/nuclei",
-      "source_version": "54543f75",
-      "content_hash": "85468d3f1db19d0f0d4f9826d624cf686f075ecd2796075b5e0eb303e681b2f4",
+      "source_version": "abb4c84c",
+      "content_hash": "78b90dce92298f8dc98710c32ed2095201957b74b111cfaa21a5724574de8e1c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T09:17:05.029Z"
+      "persisted_at": "2026-12-20T22:35:07.854Z"
     },
     "candidate_directive-tui-flash-deletion-cleanup-notes-instead-of-a-blocking-dialog": {
       "item_id": "candidate_directive-tui-flash-deletion-cleanup-notes-instead-of-a-blocking-dialog",
@@ -241405,10 +241415,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "66aa6d4b",
-      "content_hash": "449968df473bffb72aa11c393bf68cf0d3e10f036e100345efe9c4b8a449e932",
+      "source_version": "9747a7f7",
+      "content_hash": "de0cabe3d175cf096e4b4d6d4a4c1d529e12fab2d0ad87d2dc69a49876a84f5a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T14:32:48.497Z"
+      "persisted_at": "2026-12-20T22:35:12.817Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -253081,8 +253091,8 @@
       "slug": "onejs-one",
       "platform": "github",
       "source_url": "https://github.com/onejs/one",
-      "source_version": "bd49b77c",
-      "content_hash": "e29060b1e03f63bcad7e1004da37b4ba5ca48c9d6c83c2cf5f07f072ae3deae6",
+      "source_version": "8f0161a2",
+      "content_hash": "fc0753e2884e5c589c4c0d2799c40c769543cbcc758a39f389352f8952b099b1",
       "dossier_path": "07_PROJECT_LEARNING/onejs-one-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/onejs-one-learnings.md",
       "promoted_rules": [
@@ -253125,6 +253135,11 @@
           "number": 13916,
           "title": "Empirical Invariant Guard in index.tsx",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15179,
+          "title": "Empirical Invariant Guard in _layout.web.tsx",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -253132,7 +253147,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T12:29:40.377Z",
+      "verified_at": "2026-12-20T22:35:01.588Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -253186,10 +253201,10 @@
       "relative_path": "08_VERIFICATION/onejs-one-verification-protocol-empirical-defect-shield-for-onejs-one.md",
       "title": "Verification Protocol: Empirical Defect Shield for onejs/one",
       "repository": "onejs/one",
-      "source_version": "8134c661",
-      "content_hash": "32586b1de3e8d4bcef77ab379476b50fde6d7cc916ecd4ebee743aec5c5e92ab",
+      "source_version": "8f0161a2",
+      "content_hash": "3144af187da169b091951bd07818032d32376cc474b78fbdecaefb5fb9180a91",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T04:37:36.495Z"
+      "persisted_at": "2026-12-20T22:35:03.581Z"
     },
     "learn-github-duckdb-duckdb": {
       "learning_id": "learn-github-duckdb-duckdb",
@@ -253434,9 +253449,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for onejs-one-learnings",
       "repository": "onejs-one-learnings",
       "source_version": "HEAD",
-      "content_hash": "5a795f7c1ceaf634a67b96b5943ad8e836a7d769824e59b42744f9abe516de0e",
+      "content_hash": "de1a7eb6b0cce8c6104c245ed254d9983f1f2d2822d1771f3067662b247b5256",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T04:37:49.065Z"
+      "persisted_at": "2026-12-20T22:36:01.625Z"
     },
     "domain_intelligence-architecture-intelligence-duckdb-duckdb-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-duckdb-duckdb-learnings-core-invariants",
@@ -260591,9 +260606,9 @@
       "title": "Architecture Intelligence: projectdiscovery-nuclei-learnings Core Invariants",
       "repository": "projectdiscovery-nuclei-learnings",
       "source_version": "HEAD",
-      "content_hash": "155c92aae67c2ef00a03b6861ab079d5075aafc7f6e580fbc32853a39122cc47",
+      "content_hash": "43659417144ce26a734557767ac2a9d3d0aebc5c7d2c9b0a544bcf346c42fef1",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T09:18:20.197Z"
+      "persisted_at": "2026-12-20T22:36:03.589Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei-learni",
@@ -260603,9 +260618,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for projectdiscovery-nuclei-learnings",
       "repository": "projectdiscovery-nuclei-learnings",
       "source_version": "HEAD",
-      "content_hash": "e394eb623470c664261273c0af55cf24400e3bcdb37aeedf11a92c0637c13c10",
+      "content_hash": "63b8cdd166ca1a0fc189e462ec68a08ad990ae0d155f2e24f720c14a1334bc8e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T09:18:20.904Z"
+      "persisted_at": "2026-12-20T22:36:04.056Z"
     },
     "learn-huggingface-liquidai-lfm3-omni-2b": {
       "learning_id": "learn-huggingface-liquidai-lfm3-omni-2b",
@@ -317961,10 +317976,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-onejs-one-technical-construction-intelligence-onejs-one-core-invariants.md",
       "title": "Technical Construction Intelligence: onejs/one Core Invariants",
       "repository": "onejs/one",
-      "source_version": "bd49b77c",
-      "content_hash": "41bf2cb7d23b7ee1a5ea13e663426dcdb18749b7221737af4453f28c9585df42",
+      "source_version": "8f0161a2",
+      "content_hash": "6ebf7a9dba844b3587fb91c3610418e3333e27818fcab4531d7a6d9ec88edf97",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T12:29:41.132Z"
+      "persisted_at": "2026-12-20T22:35:03.119Z"
     },
     "rule-9335": {
       "learning_id": "rule-9335",
@@ -318038,9 +318053,9 @@
       "title": "Technical Construction Intelligence: onejs-one-learnings Core Invariants",
       "repository": "onejs-one-learnings",
       "source_version": "HEAD",
-      "content_hash": "d1114c90cc1be48d8abdb9abb1e1d1329087aeb8a8a4581919f9b68becc5eb1f",
+      "content_hash": "cc68d9ff3f5baa5d4a3e7d469b8e6f8486d4dabce6b5a6b2b6d4a1b10ca72dc3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T12:30:23.863Z"
+      "persisted_at": "2026-12-20T22:36:01.149Z"
     },
     "rule-9337": {
       "learning_id": "rule-9337",
@@ -326324,8 +326339,8 @@
       "slug": "tmolavi-siteprobe",
       "platform": "github",
       "source_url": "https://github.com/tmolavi/siteprobe",
-      "source_version": "788203cb",
-      "content_hash": "3951397437df864f00b66c41833ac5ab663a5e2d9c7a73234f672d4af275e407",
+      "source_version": "bea973d7",
+      "content_hash": "028e3a72c91863d49d0e8e1389121999ba58cc2551bd89f7190655796acb5630",
       "dossier_path": "07_PROJECT_LEARNING/tmolavi-siteprobe-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tmolavi-siteprobe-learnings.md",
       "promoted_rules": [
@@ -326343,6 +326358,11 @@
           "number": 9529,
           "title": "Mandatory SO_REUSEADDR Socket Reusability on Test Harness Fixtures",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15178,
+          "title": "unwrap JSON-LD @graph & multi-type; feat(checks): add unsafe target=_bl",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -326350,7 +326370,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T05:57:31.635Z",
+      "verified_at": "2026-12-20T22:34:57.846Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -326454,10 +326474,10 @@
       "relative_path": "08_VERIFICATION/tmolavi-siteprobe-verification-protocol-empirical-defect-shield-for-tmolavi-site.md",
       "title": "Verification Protocol: Empirical Defect Shield for tmolavi/siteprobe",
       "repository": "tmolavi/siteprobe",
-      "source_version": "4b116b3c",
-      "content_hash": "280e3ebf2baff6555560acfc51db73e8337331dcb19af42c0cdd1446ea42a3ed",
+      "source_version": "bea973d7",
+      "content_hash": "6c2fca616688ed671aed4fb02297a29286b7ad993e2e4a88bf7a10cbaefdb1c2",
       "domain_letter": "K",
-      "persisted_at": "2026-11-20T06:37:25.687Z"
+      "persisted_at": "2026-12-20T22:35:00.079Z"
     },
     "domain_intelligence-quality-verification-intelligence-tmolavi-siteprobe-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-tmolavi-siteprobe-learnings-core-invariants",
@@ -326491,9 +326511,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tmolavi-siteprobe-learnings",
       "repository": "tmolavi-siteprobe-learnings",
       "source_version": "HEAD",
-      "content_hash": "845da9e8eeacb810153b4cd370e09ad373d365dfaee4c17fc7646fa3f1e24ffe",
+      "content_hash": "ed80f5bde6f0e09e5bbb460a81b784892c46f40e17162cebeb6d9686209f26a3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T05:57:52.643Z"
+      "persisted_at": "2026-12-20T22:35:57.451Z"
     },
     "learn-huggingface-thejagstudio-tessera-small": {
       "learning_id": "learn-huggingface-thejagstudio-tessera-small",
@@ -372306,10 +372326,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "6abb3a01",
-      "content_hash": "f713b1ffdc2a38d2dad3dd1c9918fcfe99c9edb22a933afa448c9a75ecd9748f",
-      "domain_letter": "G",
-      "persisted_at": "2026-12-20T15:59:37.524Z"
+      "source_version": "9747a7f7",
+      "content_hash": "aa437cdeb38d325f1c7e3bceb9f6885950fe97646a537b68cd986986f49073f6",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T22:35:13.314Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -494923,10 +494943,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-tmolavi-siteprobe-search-distribution-intelligence-tmolavi-siteprobe-core-invari.md",
       "title": "Search & Distribution Intelligence: tmolavi/siteprobe Core Invariants",
       "repository": "tmolavi/siteprobe",
-      "source_version": "788203cb",
-      "content_hash": "7f00335eec172151ecf99273a5d872b8ecd0ccc24f5d3afc04932887f3551775",
+      "source_version": "bea973d7",
+      "content_hash": "284c0d42cfcdbf66c56e1a8852a22ae5b82aab3c295a2f85feeb3fcf081e0851",
       "domain_letter": "J",
-      "persisted_at": "2026-12-13T05:57:33.243Z"
+      "persisted_at": "2026-12-20T22:34:59.533Z"
     },
     "rule-13797": {
       "learning_id": "rule-13797",
@@ -494986,9 +495006,9 @@
       "title": "Search & Distribution Intelligence: tmolavi-siteprobe-learnings Core Invariants",
       "repository": "tmolavi-siteprobe-learnings",
       "source_version": "HEAD",
-      "content_hash": "a29dc673de094cc0056b24bee8d278ff440bef697e3d20e1c735bc5a46278e87",
+      "content_hash": "dd640fe1e193325be34ec527a426ce02a7246f10330df560a5f7c094a5485d39",
       "domain_letter": "J",
-      "persisted_at": "2026-12-13T05:57:52.244Z"
+      "persisted_at": "2026-12-20T22:35:56.839Z"
     },
     "candidate_directive-compiler-fail-the-build-when-writing-a-generated-file-fails": {
       "item_id": "candidate_directive-compiler-fail-the-build-when-writing-a-generated-file-fails",
@@ -546355,6 +546375,122 @@
       "content_hash": "cebd89ace0ed8e144393f87af8deed40f2ead4554e679e67a1870759db584fcd",
       "domain_letter": "H",
       "persisted_at": "2026-12-20T22:06:52.222Z"
+    },
+    "rule-15178": {
+      "learning_id": "rule-15178",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15178,
+      "title": "unwrap JSON-LD @graph & multi-type; feat(checks): add unsafe target=_bl",
+      "source_url": "https://github.com/tmolavi/siteprobe",
+      "source_version": "bea973d7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T22:34:57.846Z"
+    },
+    "candidate_directive-unwrap-json-ld-graph-multi-type-feat-checks-add-unsafe-target-_bl": {
+      "item_id": "candidate_directive-unwrap-json-ld-graph-multi-type-feat-checks-add-unsafe-target-_bl",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-C00I-unwrap-json-ld-graph-multi-type-feat-checks-add-unsafe-target-_bl.md",
+      "title": "unwrap JSON-LD @graph & multi-type; feat(checks): add unsafe target=_bl",
+      "repository": "tmolavi/siteprobe",
+      "source_version": "bea973d7",
+      "content_hash": "38b59adc5270362b57740d85d8b9e03bc0fc1f889d5cf815ae6d2a814ee7a114",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-20T22:34:58.963Z"
+    },
+    "rule-15179": {
+      "learning_id": "rule-15179",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15179,
+      "title": "Empirical Invariant Guard in _layout.web.tsx",
+      "source_url": "https://github.com/onejs/one",
+      "source_version": "8f0161a2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T22:35:01.588Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-_layout-web-tsx": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-_layout-web-tsx",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DBLW-empirical-invariant-guard-in-_layout-web-tsx.md",
+      "title": "Empirical Invariant Guard in _layout.web.tsx",
+      "repository": "onejs-one-learnings",
+      "source_version": "HEAD",
+      "content_hash": "90e10456d38332e545fad877e4004bc392fb12d885e7f48ebd53afabe83529c7",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-20T22:36:00.645Z"
+    },
+    "rule-15180": {
+      "learning_id": "rule-15180",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15180,
+      "title": "Quiet unresolved-variable skips and summarize at scan end",
+      "source_url": "https://github.com/projectdiscovery/nuclei",
+      "source_version": "abb4c84c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T22:35:05.980Z"
+    },
+    "candidate_directive-quiet-unresolved-variable-skips-and-summarize-at-scan-end": {
+      "item_id": "candidate_directive-quiet-unresolved-variable-skips-and-summarize-at-scan-end",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DDJJ-quiet-unresolved-variable-skips-and-summarize-at-scan-end.md",
+      "title": "Quiet unresolved-variable skips and summarize at scan end",
+      "repository": "projectdiscovery-nuclei-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b65ffb3c8e2d3f7133610641213cf92f269f6e25aee82896cc5451f7008a2981",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-20T22:36:03.152Z"
+    },
+    "rule-15181": {
+      "learning_id": "rule-15181",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15181,
+      "title": "Draft NUC 244 C# Interpolated Strings",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "9747a7f7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T22:35:11.457Z"
+    },
+    "candidate_directive-draft-nuc-244-c-interpolated-strings": {
+      "item_id": "candidate_directive-draft-nuc-244-c-interpolated-strings",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CACR-draft-nuc-244-c-interpolated-strings.md",
+      "title": "Draft NUC 244 C# Interpolated Strings",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "9747a7f7",
+      "content_hash": "608d503d0982ff25dd63d259f88d91e64878e9889a9f0938a1044ef556305bec",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T22:35:12.364Z"
+    },
+    "candidate_directive-schema-unwrap-json-ld-graph-multi-type-feat-checks-add-unsafe-target-_bl": {
+      "item_id": "candidate_directive-schema-unwrap-json-ld-graph-multi-type-feat-checks-add-unsafe-target-_bl",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-D861-schema-unwrap-json-ld-graph-multi-type-feat-checks-add-unsafe-target-_bl.md",
+      "title": "schema): unwrap JSON-LD @graph & multi-type; feat(checks): add unsafe target=_bl",
+      "repository": "tmolavi-siteprobe-learnings",
+      "source_version": "HEAD",
+      "content_hash": "808853bacf4b87dc87133f8551ff71e1994f7ea15fe5550f889b80ee11a1d28c",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-20T22:35:56.186Z"
     }
   },
   "ai-builder-brain": {

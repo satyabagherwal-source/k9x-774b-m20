@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-20T22:06:47.501Z",
+  "last_updated": "2026-12-20T22:35:11.929Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "18e8d7a2efe4bc7b9cd52b5a74394281b2e762d88f2257db7495f8b5bec953e4",
-      "verified_at": "2026-12-20T15:59:36.068Z",
+      "content_hash": "9dac0651260534b27caa3cd810fc2973f6638afa409c87b4f257c2839e14f36a",
+      "verified_at": "2026-12-20T22:35:11.928Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T15:59:36.068Z"
+      "last_updated": "2026-12-20T22:35:11.928Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -5301,14 +5301,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-projectdiscovery-nuclei",
-      "content_hash": "7b8db2cb4827aaf86ace28efb047cd72964c25fae02fb735a77406faf9d651b3",
-      "verified_at": "2026-12-19T09:17:03.099Z",
+      "content_hash": "9944113e76d979afdbf3b480dfd357a8f5786db8405fed65f245a0931a5ed3f3",
+      "verified_at": "2026-12-20T22:35:06.441Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T09:17:03.099Z"
+      "last_updated": "2026-12-20T22:35:06.441Z"
     },
     "okteto/okteto": {
       "repository": "okteto/okteto",
@@ -10446,14 +10446,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-onejs-one",
-      "content_hash": "e29060b1e03f63bcad7e1004da37b4ba5ca48c9d6c83c2cf5f07f072ae3deae6",
-      "verified_at": "2026-12-17T12:29:40.776Z",
+      "content_hash": "fc0753e2884e5c589c4c0d2799c40c769543cbcc758a39f389352f8952b099b1",
+      "verified_at": "2026-12-20T22:35:02.232Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T12:29:40.776Z"
+      "last_updated": "2026-12-20T22:35:02.232Z"
     },
     "influxdata/influxdb": {
       "repository": "influxdata/influxdb",
@@ -13221,14 +13221,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tmolavi-siteprobe",
-      "content_hash": "3951397437df864f00b66c41833ac5ab663a5e2d9c7a73234f672d4af275e407",
-      "verified_at": "2026-12-13T05:57:32.246Z",
+      "content_hash": "028e3a72c91863d49d0e8e1389121999ba58cc2551bd89f7190655796acb5630",
+      "verified_at": "2026-12-20T22:34:58.526Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T05:57:32.246Z"
+      "last_updated": "2026-12-20T22:34:58.526Z"
     },
     "realm/realm-kotlin": {
       "repository": "realm/realm-kotlin",

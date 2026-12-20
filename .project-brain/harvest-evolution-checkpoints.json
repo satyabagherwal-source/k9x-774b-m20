@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T22:22:15.693Z",
+  "last_updated": "2026-12-20T22:36:04.480Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-20T22:22:08.320Z",
@@ -88,8 +88,8 @@
       "staged_for_review": 0
     },
     "projectdiscovery-nuclei-learnings.md": {
-      "processed_at": "2026-12-19T09:18:18.308Z",
-      "promoted_canonical": 1,
+      "processed_at": "2026-12-20T22:36:02.129Z",
+      "promoted_canonical": 0,
       "staged_for_review": 1
     },
     "astral-sh-uv-learnings.md": {
@@ -238,9 +238,9 @@
       "staged_for_review": 1
     },
     "onejs-one-learnings.md": {
-      "processed_at": "2026-12-17T12:30:23.328Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-12-20T22:35:59.604Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "k3s-io-k3s-learnings.md": {
       "processed_at": "2026-12-18T19:29:01.913Z",
@@ -3538,8 +3538,8 @@
       "staged_for_review": 1
     },
     "tmolavi-siteprobe-learnings.md": {
-      "processed_at": "2026-12-13T05:57:46.636Z",
-      "promoted_canonical": 0,
+      "processed_at": "2026-12-20T22:35:55.408Z",
+      "promoted_canonical": 1,
       "staged_for_review": 1
     },
     "hf-thejagstudio-tessera-small-learnings.md": {
@@ -5153,7 +5153,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 12513,
-  "total_canonical_promoted": 1118,
-  "total_staged_for_review": 9239
+  "total_dossiers_evaluated": 12516,
+  "total_canonical_promoted": 1119,
+  "total_staged_for_review": 9242
 }

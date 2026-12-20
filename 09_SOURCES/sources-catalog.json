@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "6abb3a01",
+    "sourceVersion": "9747a7f7",
     "license": "Apache-2.0",
-    "contentHash": "18e8d7a2efe4bc7b9cd52b5a74394281b2e762d88f2257db7495f8b5bec953e4",
-    "lastHarvestedAt": "2026-12-20T15:59:36.058Z",
+    "contentHash": "9dac0651260534b27caa3cd810fc2973f6638afa409c87b4f257c2839e14f36a",
+    "lastHarvestedAt": "2026-12-20T22:35:11.917Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -3453,10 +3453,10 @@
     "repository": "projectdiscovery/nuclei",
     "platform": "github",
     "sourceUrl": "https://github.com/projectdiscovery/nuclei",
-    "sourceVersion": "54543f75",
+    "sourceVersion": "abb4c84c",
     "license": "MIT",
-    "contentHash": "7b8db2cb4827aaf86ace28efb047cd72964c25fae02fb735a77406faf9d651b3",
-    "lastHarvestedAt": "2026-12-19T09:17:03.091Z",
+    "contentHash": "9944113e76d979afdbf3b480dfd357a8f5786db8405fed65f245a0931a5ed3f3",
+    "lastHarvestedAt": "2026-12-20T22:35:06.430Z",
     "learningId": "learn-github-projectdiscovery-nuclei"
   },
   "okteto-okteto": {
@@ -6923,10 +6923,10 @@
     "repository": "onejs/one",
     "platform": "github",
     "sourceUrl": "https://github.com/onejs/one",
-    "sourceVersion": "bd49b77c",
+    "sourceVersion": "8f0161a2",
     "license": "MIT",
-    "contentHash": "e29060b1e03f63bcad7e1004da37b4ba5ca48c9d6c83c2cf5f07f072ae3deae6",
-    "lastHarvestedAt": "2026-12-17T12:29:40.763Z",
+    "contentHash": "fc0753e2884e5c589c4c0d2799c40c769543cbcc758a39f389352f8952b099b1",
+    "lastHarvestedAt": "2026-12-20T22:35:02.220Z",
     "learningId": "learn-github-onejs-one"
   },
   "influxdata-influxdb": {
@@ -8783,10 +8783,10 @@
     "repository": "tmolavi/siteprobe",
     "platform": "github",
     "sourceUrl": "https://github.com/tmolavi/siteprobe",
-    "sourceVersion": "788203cb",
+    "sourceVersion": "bea973d7",
     "license": "MIT",
-    "contentHash": "3951397437df864f00b66c41833ac5ab663a5e2d9c7a73234f672d4af275e407",
-    "lastHarvestedAt": "2026-12-13T05:57:32.128Z",
+    "contentHash": "028e3a72c91863d49d0e8e1389121999ba58cc2551bd89f7190655796acb5630",
+    "lastHarvestedAt": "2026-12-20T22:34:58.515Z",
     "learningId": "learn-github-tmolavi-siteprobe"
   },
   "realm-realm-kotlin": {

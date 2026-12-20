@@ -20672,3 +20672,8 @@ Every entry in this ledger must capture:
 | `learn-github-pamburus-hl` | `https://github.com/pamburus/hl` | `4f3abc8e` | Multi-dimensional audit evidence | 2026-12-20T21:55:32.529Z |
 | `learn-github-kotest-kotest` | `https://github.com/kotest/kotest` | `791f7a2e` | Multi-dimensional audit evidence | 2026-12-20T21:55:37.402Z |
 | `learn-github-alibaba-zvec` | `https://github.com/alibaba/zvec` | `731f1199` | Multi-dimensional audit evidence | 2026-12-20T22:06:47.492Z |
+| `learn-github-tmolavi-siteprobe` | `https://github.com/tmolavi/siteprobe` | `bea973d7` | Multi-dimensional audit evidence | 2026-12-20T22:34:58.515Z |
+| `learn-github-onejs-one` | `https://github.com/onejs/one` | `8f0161a2` | Multi-dimensional audit evidence | 2026-12-20T22:35:02.220Z |
+| `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `abb4c84c` | Multi-dimensional audit evidence | 2026-12-20T22:35:06.430Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `9747a7f7` | Multi-dimensional audit evidence | 2026-12-20T22:35:11.917Z |
+| `learn-dom-j-3f2358f6` | `project://tmolavi-siteprobe` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tmolavi-siteprobe-learnings.md` | 2026-12-20T22:35:55.408Z |

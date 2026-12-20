@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T22:06:47.497Z",
-  "total_cycles_completed": 19385,
-  "total_learnings_persisted": 19385,
-  "total_rules_promoted": 16412,
+  "last_updated": "2026-12-20T22:35:11.924Z",
+  "total_cycles_completed": 19389,
+  "total_learnings_persisted": 19389,
+  "total_rules_promoted": 16416,
   "history": [
-    {
-      "timestamp": "2026-12-19T19:20:06.489Z",
-      "repository": "Bitterbot-AI/bitterbot-desktop",
-      "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T19:34:59.829Z",
-      "repository": "google/vit-base-patch16-224",
-      "learningId": "learn-huggingface-google-vit-base-patch16-224",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T19:35:07.693Z",
-      "repository": "gee1k/uPic",
-      "learningId": "learn-github-gee1k-upic",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T19:48:35.832Z",
-      "repository": "BAAI/bge-base-en-v1.5",
-      "learningId": "learn-huggingface-baai-bge-base-en-v1-5",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T19:48:43.071Z",
       "repository": "uzairansaruzi/hermex",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-20T22:06:47.497Z",
       "repository": "alibaba/zvec",
       "learningId": "learn-github-alibaba-zvec",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T22:34:58.522Z",
+      "repository": "tmolavi/siteprobe",
+      "learningId": "learn-github-tmolavi-siteprobe",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T22:35:02.228Z",
+      "repository": "onejs/one",
+      "learningId": "learn-github-onejs-one",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T22:35:06.438Z",
+      "repository": "projectdiscovery/nuclei",
+      "learningId": "learn-github-projectdiscovery-nuclei",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T22:35:11.924Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

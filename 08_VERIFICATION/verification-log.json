@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-BT9Y",
-    "timestamp": "2026-12-18T18:19:33.238Z",
-    "repository": "NVIDIA/cuda-rust",
-    "learningId": "learn-github-nvidia-cuda-rust",
-    "contentHash": "47c7526a6c475448b68ef9d84d07dfb0d3790e9732cbf8c0d88cc92e1c7a569e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-C0QP",
-    "timestamp": "2026-12-18T18:19:42.913Z",
-    "repository": "linkerd/linkerd2",
-    "learningId": "learn-github-linkerd-linkerd2",
-    "contentHash": "9ad361ca02a87cd1254233d3233b041228ad7764ed9b490e19416a1d5ce03d4c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-C2O0",
-    "timestamp": "2026-12-18T18:19:45.408Z",
-    "repository": "pixeltable/pixeltable",
-    "learningId": "learn-github-pixeltable-pixeltable",
-    "contentHash": "0c8d15cd85dfab257c128e975854c26c7bf1d324546bbde2db4c1df282f31935",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-Z0D1",
-    "timestamp": "2026-12-18T18:37:35.509Z",
-    "repository": "facebook/grog3d",
-    "learningId": "learn-huggingface-facebook-grog3d",
-    "contentHash": "23f43af5f85bc668e6a7c7f0eacdba77df8046869987d61b93e8101b96507c54",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-Z6YY",
     "timestamp": "2026-12-18T18:37:44.074Z",
     "repository": "opentofu/opentofu",
@@ -7490,6 +7430,66 @@
     "repository": "alibaba/zvec",
     "learningId": "learn-github-alibaba-zvec",
     "contentHash": "b4199a39c75ae270fdbb0dff990fbf6751c912efd75b9b3c846a527197691749",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-BZNX",
+    "timestamp": "2026-12-20T22:34:58.509Z",
+    "repository": "tmolavi/siteprobe",
+    "learningId": "learn-github-tmolavi-siteprobe",
+    "contentHash": "028e3a72c91863d49d0e8e1389121999ba58cc2551bd89f7190655796acb5630",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-C2IU",
+    "timestamp": "2026-12-20T22:35:02.214Z",
+    "repository": "onejs/one",
+    "learningId": "learn-github-onejs-one",
+    "contentHash": "fc0753e2884e5c589c4c0d2799c40c769543cbcc758a39f389352f8952b099b1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-C5RS",
+    "timestamp": "2026-12-20T22:35:06.424Z",
+    "repository": "projectdiscovery/nuclei",
+    "learningId": "learn-github-projectdiscovery-nuclei",
+    "contentHash": "9944113e76d979afdbf3b480dfd357a8f5786db8405fed65f245a0931a5ed3f3",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-CA07",
+    "timestamp": "2026-12-20T22:35:11.911Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "9dac0651260534b27caa3cd810fc2973f6638afa409c87b4f257c2839e14f36a",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

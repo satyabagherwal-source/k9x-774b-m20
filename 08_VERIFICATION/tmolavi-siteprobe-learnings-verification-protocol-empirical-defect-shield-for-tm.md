@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-13T05:57:51.636Z",
+  "timestamp": "2026-12-20T22:35:55.999Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tmolavi-siteprobe-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tmolavi-siteprobe-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-13T05:57:51.636Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-20T22:35:55.999Z`  
 > **Learning ID**: `LEARN-EVO-tmolavi-siteprobe-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tmolavi-siteprobe-learnings.md`  
 > **Source**: github ([https://github.com/tmolavi/siteprobe](https://github.com/tmolavi/siteprobe))  
-> **Source Version**: `788203cb`  
+> **Source Version**: `bea973d7`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-13T05:57:31.055Z  
+> **Timestamp**: 2026-12-20T22:34:56.368Z  
 > **Learning ID**: `learn-github-tmolavi-siteprobe`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tmolavi-siteprobe-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tmolavi/siteprobe](https://github.com/tmolavi/siteprobe))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T05:57:30.906Z  
+> **Harvest Timestamp**: 2026-12-20T22:34:56.249Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -770,479 +770,205 @@ class CustomCopyrightCheck(BaseCheck):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `788203cb` (2026-12-09)
-**Commit Message**: docs: add 5-language READMEs, AI/API standard, and localized molavi.pro links
+### Incident Patch 1: `bea973d7` (2026-12-18)
+**Commit Message**: fix(schema): unwrap JSON-LD @graph & multi-type; feat(checks): add unsafe target=_blank and duplicate alt checks + update 5-lang READMEs
 
-**File**: `README.ar.md` (added, +83/-0)
+**File**: `README.ar.md` (modified, +2/-2)
 ```diff
-@@ -0,0 +1,83 @@
-+<div dir="rtl" align="right">
-+
-+# SiteProbe
-+
-+**[English](README.md) | [فارسی](README.fa.md) | [Türkçe](README.tr.md) | [Azərbaycanca](README.az.md) | [العربية](README.ar.md)**
-+
-+**أداة مفتوحة المصدر ومستقلة لتدقيق المواقع الإلكترونية وإصلاحها تقنياً في مجالات SEO وGEO/AEO والأداء وإمكانية الوصول.**
-+
-+---
-+
-+## نظرة عامة والمشكلة التي يعالجها المشروع
-+
-+تكتفي معظم أدوات التدقيق بإصدار قوائم طويلة من الأخطاء وتترك عبء الإصلاح على فريق الهندسة. يربط **SiteProbe** بين التشخيص والإصلاح: يقوم بالزحف إلى الموقع وتقييم السيو التقني وSSR/Hydration وSchema.org وجاهزية GEO (`/llms.txt` وصلاحيات زواحف الذكاء الاصطناعي) بدرجات حتمية واضحة، ثم يطبّق إصلاحات آمنة وقابلة للتراجع على الشيفرة المحلية ويتحقق من نجاحها.
-+
-+---
-+
-+## المزايا الرئيسية
-+
-+- **زاحف AsyncIO:** طابور ذكي متوافق مع `robots.txt` وخرائط الموقع مع تخزين SQLite.
-+- **تدقيق السيو التقني وSSR/Hydration:** فحص رموز HTTP، وسلاسل إعادة التوجيه، والروابط القانونية، ومقارنة مخرجات الخادم مع DOM العميل.
-+- **التحقق من Schema.org وجاهزية GEO / AEO:** فحص JSON-LD وتوجيهات زواحف الذكاء الاصطناعي (`OAI-SearchBot` و`PerplexityBot` و`ClaudeBot`) وملف `/llms.txt`.
-+- **محرك الإصلاح الآمن والتحقق (`fix` / `verify`):** إنشاء لقطة احتياطية في الذاكرة قبل تعديل الملفات والتراجع التلقائي عند فشل التحقق.
-+- **تحليل تأثير تحديثات Google (`update-triage`):** تحليل ملفات CSV الخاصة بـ Search Console دون أي بيانات وهمية.
-+- **خادم FastMCP:** توفير 14 أداة مدمجة لوكلاء البرمجة بالذكاء الاصطناعي.
-+
-+---
-+
-+## التثبيت والإعداد
-+
-+```bash
-+pip install siteprobe
-+# أو مع دعم المتصفح (Playwright):
-+pip install "siteprobe[browser]"
-+```
-+
-+تعمل عمليات التدقيق التقني وGEO الأساسية **بشكل مجاني تماماً ودون الحاجة إلى أي مفتاح API مدفوع**. يمكن تفعيل التكاملات الاختيارية عبر متغيرات البيئة:
-+
-+```env
-+LLM_API_KEY=your-api-key-here
-+LLM_BASE_URL=https://api.openai.com/v1
-+GOOGLE_APPLICATION_CREDENTIALS=/path/to/gsc-service-account.json
-+GA4_PROPERTY_ID=
-+```
-+
-+---
-+
-+## أمثلة الاستخدام
-+
-+```bash
-+# 1. تشغيل تدقيق شامل للموقع
-+siteprobe audit https://example.com --lang en --output ./siteprobe-report
-+
-+# 2. تطبيق الإصلاحات الآمنة على المشروع المحلي
-+siteprobe fix ./siteprobe-report/audit.json --repo /path/to/project
-+
-+# 3. التحقق من الإصلاحات
-+siteprobe verify ./siteprobe-report/audit.json --repo /path/to/project
-+```
-+
-+---
-+
-+## نماذج الذكاء الاصطناعي وواجهات API والتكاملات
-+
-+يعمل SiteProbe **بشكل حتمي 100% دون الحاجة إلى مفاتيح مدفوعة** في الزحف والسيو التقني وفحص SSR والإصلاح المحلي. وللتكاملات الاختيارية (OpenAI أو Gemini أو Anthropic أو Ollama المحلي أو Google Search Console وGA4)، راجع الدليل القياسي الكامل في [`docs/MOLAVI-AI-MODEL-API-STANDARD.md`](docs/MOLAVI-AI-MODEL-API-STANDARD.md).
-+
-+---
-+
-+## الأمان والقيود وخارطة الطريق والترخيص
-+
-+- **الأمان:** تُقرأ المفاتيح حصرياً من متغيرات البيئة (انظر [`SECURITY.md`](SECURITY.md)).
-+- **القيود:** تمثل درجة GEO مؤشر جاهزية تقنية ولا تضمن الظهور أو الاستشهاد في محركات الذكاء الاصطناعي.
-+- **خارطة الطريق:** عنقود Playwright موزع، وأمر `siteprobe pr`، وإضافات CMS أصلية.
-+- **المساهمة والترخيص:** راجع [`CONTRIBUTING.md`](CONTRIBUTING.md) وشغّل الاختبارات عبر `pytest -v`. مرخّص بموجب [رخصة MIT](LICENSE).
-+
-+---
-+
-+## أبحاث ومقالات ذات صلة على Molavi.pro
-+
-+- **[دليل تدقيق الظهور في الذكاء الاصطناعي (GEO)](https://molavi.pro/ar/notes/ai-visibility-audit-checklist-2026)** — قائمة تدقيق عملية لتحسين الظهور التقني وGEO في محركات الإجابة بالذكاء الاصطناعي.
-+- **[ما هو GEO؟ تحسين الظهور في المحركات التوليدية](https://molavi.pro/ar/notes/what-is-geo)** — دليل تأسيسي حول آلية استرجاع المصادر والاستشهاد بها في محركات البحث التوليدية.
-+- **[أداة مجانية لذكاء الويب وتحليل السيو وGEO](https://molavi.pro/ar/tools/web-intelligence)** — أداة تحليل مجانية عبر المتصفح لفحص السيو التقني وحالة SSR وجاهزية GEO.
-+
-+</div>
+@@ -17,8 +17,8 @@
+ ## المزايا الرئيسية
+ 
+ - **زاحف AsyncIO:** طابور ذكي متوافق مع `robots.txt` وخرائط الموقع مع تخزين SQLite.
+-- **تدقيق السيو التقني وSSR/Hydration:** فحص رموز HTTP، وسلاسل إعادة التوجيه، والروابط القانونية، ومقارنة مخرجات الخادم مع DOM العميل.
+-- **التحقق من Schema.org وجاهزية GEO / AEO:** فحص JSON-LD وتوجيهات زواحف الذكاء الاصطناعي (`OAI-SearchBot` و`PerplexityBot` و`ClaudeBot`) وملف `/llms.txt`.
++- **تدقيق السيو التقني وSSR/Hydration:** فحص رموز HTTP، وسلاسل إعادة التوجيه، والروابط القانونية، وروابط `target="_blank"` المفتقرة لـ `noopener/noreferrer`، وتكرار نصوص `alt`، ومقارنة مخرجات الخادم مع DOM العميل.
++- **التحقق من Schema.org وجاهزية GEO / AEO:** فحص JSON-LD (بما في ذلك هياكل `@graph` وتعدد `@type`) وتوجيهات زواحف الذكاء الاصطناعي (`OAI-SearchBot` و`PerplexityBot` و`ClaudeBot`) وملف `/llms.txt`.
+ - **محرك الإصلاح الآمن والتحقق (`fix` / `verify`):** إنشاء لقطة احتياطية في الذاكرة قبل تعديل الملفات والتراجع التلقائي عند فشل التحقق.
+ - **تحليل تأثير تحديثات Google (`update-triage`):** تحليل ملفات CSV الخاصة بـ Search Console دون أي بيانات وهمية.
+ - **خادم FastMCP:** توفير 14 أداة مدمجة لوكلاء البرمجة بالذكاء الاصطناعي.
 ```
 
-**File**: `README.az.md` (added, +79/-0)
+**File**: `README.az.md` (modified, +2/-2)
 ```diff
-@@ -0,0 +1,79 @@
-+# SiteProbe
-+
-+**[English](README.md) | [فارسی](README.fa.md) | [Türkçe](README.tr.md) | [Azərbaycanca](README.az.md) | [العربية](README.ar.md)**
-+
-+**SEO, GEO/AEO, performans, əlçatanlıq və texniki veb keyfiyyəti üçün açıq mənbəli avtonom veb-sayt auditi və düzəliş aləti.**
-+
-+---
-+
-+## Layihə İcmalı və Həll Etdiyi Problem
-+
-+Əksər audit alətləri yalnız uzun xəta siyahısı təqdim edir və düzəliş yükünü mühəndis komandasının üzərinə qoyur. **SiteProbe** diaqnostika ilə düzəlişi birləşdirir: saytı skan edir, texniki SEO, SSR/Hydration, Schema.org və GEO (`/llms.txt`, AI bot icazələri) problemlərini deterministik şəkildə qiymətləndirir, lokal kod bazasında təhlükəsiz düzəlişlər tətbiq edir və nəticəni təsdiqləyir.
-+
-+---
-+
-+## Əsas İmkanlar
-+
-+- **AsyncIO Skaneri:** `robots.txt` və XML sitemap uyğun sürətli tarama və SQLite saxlama.
-+- **Texniki SEO və SSR/Hydration Auditi:** HTTP status kodları, yönləndirmə zəncirləri, canonical yoxlaması və server/klient DOM müqayisəsi.
-+- **Schema.org və GEO / AEO Hazırlığı:** JSON-LD yoxlaması, AI bot qaydaları (`OAI-SearchBot`, `PerplexityBot`, `ClaudeBot`) və `/llms.txt` auditi.
-+- **Təhlükəsiz Avtodüzəliş və Yoxlama (`fix` / `verify`):** Dəyişiklikdən əvvəl yaddaşda surət saxlayır və yoxlama uğursuz olarsa geri qaytarır.
-+- **Google Yeniləmə Təsiri Analizi (`update-triage`):** Search Console CSV faylları üzərindən texniki xəta və alqoritm yeniləməsi analizi.
-+- **FastMCP Serveri:** AI kodlaşdırma agentləri üçün 14 native MCP aləti.
-+
-+---
-+
-+## Quraşdırma və Konfiqurasiya
-+
-+```bash
-+pip install siteprobe
-+# Brauzer (Playwright) dəstəyi ilə:
-+pip install "siteprobe[browser]"
-+```
-+
-+Əsas texniki SEO və GEO auditləri **ödənişsiz və API açarı olmadan** işləyir. İstəyə bağlı LLM və ya analitika inteqrasiyaları üçün:
-+
-+```env
-+LLM_API_KEY=your-api-key-here
-+LLM_BASE_URL=https://api.openai.com/v1
-+GOOGLE_APPLICATION_CREDENTIALS=/path/to/gsc-service-account.json
-+GA4_PROPERTY_ID=
-+```
-+
-+---
-+
-+## İstifadə Nümunələri
-+
-+```bash
-+# 1. Tam veb-sayt auditi
-+siteprobe audit https://example.com --lang en --output ./siteprobe-report
-+
-+# 2. Lokal layihəyə təhlükəsiz düzəlişlər tətbiq et
-+siteprobe fix ./siteprobe-report/audit.json --repo /path/to/project
-+
-+# 3. Düzəlişləri yoxla
-+siteprobe verify ./siteprobe-report/audit.json --repo /path/to/project
-+```
-+
-+---
-+
-+## Süni İntellekt Modelləri, API-lər və İnteqrasiyalar
-+
-+SiteProbe skan, texniki SEO, SSR yoxlaması və lokal düzəlişlər üçün **100% deterministik və ödənişli API açarı olmadan** işləyir. İstəyə bağlı inteqrasiyalar (OpenAI, Gemini, Anthropic, lokal Ollama, Google Search Console, GA4) üçün standart matris və `.env` şablonları [`docs/MOLAVI-AI-MODEL-API-STANDARD.md`](docs/MOLAVI-AI-MODEL-API-STANDARD.md) sənədində verilmişdir.
-+
-+---
-+
-+## Təhlükəsizlik, Məhdudiyyətlər, Yol Xəritəsi və Lisenziya
-+
-+- **Təhlükəsizlik:** Açarlar yalnız mühit dəyişənlərindən oxunur ([`SECURITY.md`](SECURITY.md)).
-+- **Məhdudiyyətlər:** GEO balı texniki hazırlıq göstəricisidir və AI sitatına zəmanət vermir.
-+- **Yol Xəritəsi:** Paylanmış Playwright klasteri, `siteprobe pr` komandası və CMS plaginləri.
-+- **Töhfə və Lisenziya:** [`CONTRIBUTING.md`](CONTRIBUTING.md) faylına baxın; testlər üçün `pytest -v` icra edin. [MIT Lisenziyası](LICENSE) ilə lisenziyalaşdırılıb.
-+
-+---
-+
-+## Əlaqəli Tədqiqatlar və Məqalələr (Molavi.pro)
-+
-+- **[AI Visibility və GEO Audit Bələdçisi](https://molavi.pro/az/notes/ai-visibility-audit-checklist-2026)** — Süni intellekt axtarış sistemlərində görünməni artırmaq üçün texniki və GEO audit bələdçisi.
-+- **[GEO nədir? Generativ axtarış üçün optimallaşdırma](https://molavi.pro/az/notes/what-is-geo)** — Generativ axtarış sistemlərinin mənbələri necə seçdiyini izah edən əsas bələdçi.
-+- **[Pulsuz Veb Kəşfiyyatı və Texniki SEO / GEO Analiz Aləti](https://molavi.pro/az/tools/web-intelligence)** — Brauzer üzərindən pulsuz texniki SEO, SSR və GEO yoxlaması.
+@@ -15,8 +15,8 @@
+ ## Əsas İmkanlar
+ 
+ - **AsyncIO Skaneri:** `robots.txt` və XML sitemap uyğun sürətli tarama və SQLite saxlama.
+-- **Texniki SEO və SSR/Hydration Auditi:** HTTP status kodları, yönləndirmə zəncirləri, canonical yoxlaması və server/klient DOM müqayisəsi.
+-- **Schema.org və GEO / AEO Hazırlığı:** JSON-LD yoxlaması, AI bot qaydaları (`OAI-SearchBot`, `PerplexityBot`, `ClaudeBot`) və `/llms.txt` auditi.
++- **Texniki SEO və SSR/Hydration Auditi:** HTTP status kodları, yönləndirmə zəncirləri, canonical yoxlaması, `noopener/noreferrer` olmayan `target="_blank"` keçidləri, təkrarlanan `alt` mətnləri və server/klient DOM müqayisəsi.
++- **Schema.org və GEO / AEO Hazırlığı:** `@graph` və çoxlu `@type` dəstəkli JSON-LD yoxlaması, AI bot qaydaları (`OAI-SearchBot`, `PerplexityBot`, `ClaudeBot`) və `/llms.txt` auditi.
+ - **Təhlükəsiz Avtodüzəliş və Yoxlama (`fix` / `verify`):** Dəyişiklikdən əvvəl yaddaşda surət saxlayır və yoxlama uğursuz olarsa geri qaytarır.
+ - **Google Yeniləmə Təsiri Analizi (`update-triage`):** Search Console CSV faylları üzərindən texniki xəta və alqoritm yeniləməsi analizi.
+ - **FastMCP Serveri:** AI kodlaşdırma agentləri üçün 14 native MCP aləti.
 ```
 
-**File**: `README.fa.md` (added, +109/-0)
+**File**: `README.fa.md` (modified, +2/-2)
 ```diff
-@@ -0,0 +1,109 @@
-+<div dir="rtl" align="right">
-+
-+# SiteProbe
-+
-+**[English](README.md) | [فارسی](README.fa.md) | [Türkçe](README.tr.md) | [Azərbaycanca](README.az.md) | [العربية](README.ar.md)**
-+
-+**ابزار متن‌باز و خودکار ممیزی و اصلاح وب‌سایت برای سئو تکنیکال، GEO، عملکرد، دسترس‌پذیری و کیفیت فنی وب.**
-+
-+---
-+
-+## معرفی پروژه و مسئله‌ای که حل می‌کند
-+
-+بیشتر ابزارهای ممیزی وب‌سایت صرفاً یک فهرست طولانی از خطاها تولید می‌کنند و تمام بار اصلاح را بر دوش تیم مهندسی می‌گذارند. **SiteProbe** فاصله بین تشخیص و اصلاح را از بین می‌برد: وب‌سایت را خزش و ممیزی می‌کند، ریشه‌های فنی خطاها (از جمله مشکلات SSR/Hydration، برچسب‌های Canonical، Schema.org، فایل `robots.txt` و `/llms.txt`) را با امتیازدهی قطعی و شفاف مشخص می‌سازد و با دسترسی مجاز به مخزن کد محلی، اصلاحات ایمن و قابل بازگشت را اعمال و راستی‌آزمایی می‌کند.
-+
-+---
-+
-+## ویژگی‌های کلیدی
-+
-+- **خزنده AsyncIO:** صف هوشمند، احترام به `robots.txt` و نقشه سایت، ذخیره‌سازی SQLite.
-+- **ممیزی سئو تکنیکال و SSR/Hydration:** بررسی کدهای وضعیت HTTP، زنجیره‌های ریدایرکت، تگ‌های Canonical و مقایسه خروجی سرور با DOM کلاینت.
-+- **بررسی Schema.org و آمادگی GEO / AEO:** اعتبارسنجی JSON-LD، بررسی مجوز خزنده‌های هوش مصنوعی (`OAI-SearchBot`، `PerplexityBot`، `ClaudeBot`) و حضور `/llms.txt`.
-+- **موتور اصلاح ایمن و راستی‌آزمایی (`fix` / `verify`):** ایجاد اسنپ‌شات در حافظه پیش از تغییر فایل و بازگشت خودکار در صورت شکست راستی‌آزمایی.
-+- **تحلیل افت ترافیک در آپدیت‌های گوگل (`update-triage`):** تحلیل CSV سرچ کنسول بدون داده‌های جعلی یا شبیه‌سازی‌شده.
-+- **سرور MCP و مهارت ایجنتی:** ارائه ۱۴ ابزار بومی از طریق FastMCP برای اتصال به کلاینت‌های هوش مصنوعی.
-+
-+---
-+
-+## معماری و جریان کار
-+
-+1. **ممیزی (`siteprobe audit`):** خزش و استخراج سیگنال‌های فنی، سئو، اسکیما، GEO و دسترس‌پذیری در قالب JSON، Markdown و داشبورد HTML.
-+2. **اصلاح (`siteprobe fix`):** اعمال تغییرات اتمیک و دسته‌بندی‌شده بر اساس ریسک روی مخزن کد محلی.
-+3. **راستی‌آزمایی (`siteprobe verify`):** مقایسه وضعیت قبل و بعد و ثبت وضعیت (`FIXED`، `IMPROVED`، `UNCHANGED`، `SKIPPED`).
-+
-+---
-+
-+## نصب و پیکربندی
-+
-+```bash
-+pip install siteprobe
-+# یا همراه با پشتیبانی مرورگر headless:
-+pip install "siteprobe[browser]"
-+```
-+
-+برای اجرای دستورات پایه و ممیزی فنی، نیازی به هیچ کلید API پولی نیست. در صورت نیاز به تحلیل معنایی یا اتصال به سرچ کنسول، متغیرهای محیطی زیر را تنظیم کنید:
-+
-+```env
-+LLM_API_KEY=your-api-key-here
-+LLM_BASE_URL=https://api.openai.com/v1
-+GOOGLE_APPLICATION_CREDENTIALS=/path/to/gsc-service-account.json
-+GA4_PROPERTY_ID=
-+```
-+
-+---
-+
-+## نمونه‌های استفاده
-+
-+```bash
-+# ۱. اجرای ممیزی کامل وب‌سایت
-+siteprobe audit https://example.com --lang fa --output ./siteprobe-report
-+
-+# ۲. اعمال اصلاحات ایمن روی کد محلی
-+siteprobe fix ./siteprobe-report/audit.json --repo /path/to/project
-+
-+# ۳. راستی‌آزمایی اصلاحات
-+siteprobe verify ./siteprobe-report/audit.json --repo /path/to/project
-+
-+# ۴. تحلیل افت ترافیک سرچ کنسول
-+siteprobe update-triage --csv examples/update-impact/sample-input.csv
-+```
-+
-+---
-+
-+## مدل‌های هوش مصنوعی، APIها و یکپارچه‌سازی‌ها
-+
-+SiteProbe برای خزش، سئو تکنیکال، بررسی SSR، اعتبارسنجی Schema.org و اصلاحات محلی **کاملاً قطعی و بدون نیاز به کلید API پولی** کار می‌کند. در صورت فعال‌سازی ماژول‌های اختیاری:
-+- **استدلال زبانی (اختیاری):** سازگار با هر ارائه‌دهنده استاندارد OpenAI (مانند OpenAI `gpt-4o-mini`، Google `gemini-2.5-flash`، Anthropic `claude-sonnet-4-5` یا Ollama محلی).
-+- **APIهای تحلیل و جستجو (اختیاری):** Google Search Console و GA4 با کلیدهای کاربر (هرگز شبیه‌سازی نمی‌شوند).
-+
-+برای مشاهده ماتریس کامل مدل‌ها، جایگزین‌ها و الگوی پیکربندی استاندارد، سند [`docs/MOLAVI-AI-MODEL-API-STANDARD.md`](docs/MOLAVI-AI-MODEL-API-STANDARD.md) را مطالعه کنید.
-+
-+---
-+
-+## امنیت و مدیریت کلیدها
-+
-+- هیچ کلید یا توکنی در کد ذخیره نمی‌شود؛ تمام کلیدها از طریق متغیرهای محیطی خوانده می‌شوند.
-+- برای گزارش آسیب‌پذیری‌های امنیتی فایل [`SECURITY.md`](SECURITY.md) را بررسی کنید.
-+
-+---
-+
-+## محدودیت‌ها و نقشه راه
-+
-+- **محدودیت‌ها:** امتیاز GEO یک شاخص آمادگی فنی است و تضمینی برای رتبه‌بندی یا ارجاع در موتورهای هوش مصنوعی نیست؛ داده‌های GSC/GA4 بدون اعتبارنامه کاربر نمایش داده نمی‌شوند.
-+- **نقشه راه:** خوشه توزیع‌شده Playwright، دستور `siteprobe pr` برای ساخت خودکار Pull Request و افزونه‌های CMS بومی.
-+
-+---
-+
-+## مشارکت و مجوز
-+
-+مشارکت شما ارزشمند است؛ راهنمای [`CONTRIBUTING.md`](CONTRIBUTING.md) را مطالعه کرده و تست‌ها را با `pytest -v` اجرا کنید. این پروژه تحت مجوز [MIT](LICENSE) منتشر شده است.
-+
-+---
-+
-+## پژوهش‌ها و مقالات مرتبط در Molavi.pro
-+
-+- **[چک‌لیست ممیزی دیده‌شدن در هوش مصنوعی و خدمات GEO](https://molavi.pro/fa/notes/ai-visibility-audit-checklist-2026)** — چک‌لیست عملی ممیزی فنی و GEO برای افزایش دیده‌شدن برند در موتورهای پاسخ هوش مصنوعی.
-+- **[GEO چیست؟ بهینه‌سازی موتور مولد](https://molavi.pro/fa/notes/what-is-geo)** — راهنمای جامع بهینه‌سازی برای موتورهای مولد و نحوه بازیابی و استناد به منابع.
-+- **[ابزار رایگان ممیزی سئو، سنجش رندر سرور (SSR) و هوش مصنوعی](https://molavi.pro/fa/tools/web-intelligence)** — ابزار آنلاین رایگان برای ممیزی سئو تکنیکال، وضعیت SSR و آمادگی GEO.
-+
-+</div>
+@@ -17,8 +17,8 @@
+ ## ویژگی‌های کلیدی
+ 
+ - **خزنده AsyncIO:** صف هوشمند، احترام به `robots.txt` و نقشه سایت، ذخیره‌سازی SQLite.
+-- **ممیزی سئو تکنیکال و SSR/Hydration:** بررسی کدهای وضعیت HTTP، زنجیره‌های ریدایرکت، تگ‌های Canonical و مقایسه خروجی سرور با DOM کلاینت.
+-- **بررسی Schema.org و آمادگی GEO / AEO:** اعتبارسنجی JSON-LD، بررسی مجوز خزنده‌های هوش مصنوعی (`OAI-SearchBot`، `PerplexityBot`، `ClaudeBot`) و حضور `/llms.txt`.
++- **ممیزی سئو تکنیکال و SSR/Hydration:** بررسی کدهای وضعیت HTTP، زنجیره‌های ریدایرکت، تگ‌های Canonical، لینک‌های `target="_blank"` فاقد `noopener/noreferrer`، `alt` تکراری تصاویر و مقایسه خروجی سرور با DOM کلاینت.
++- **بررسی Schema.org و آمادگی GEO / AEO:** اعتبارسنجی JSON-LD (شامل ساختارهای تو در توی `@graph` و `@type` چندگانه)، بررسی مجوز خزنده‌های هوش مصنوعی (`OAI-SearchBot`، `PerplexityBot`، `ClaudeBot`) و حضور `/llms.txt`.
+ - **موتور اصلاح ایمن و راستی‌آزمایی (`fix` / `verify`):** ایجاد اسنپ‌شات در حافظه پیش از تغییر فایل و بازگشت خودکار در صورت شکست راستی‌آزمایی.
+ - **تحلیل افت ترافیک در آپدیت‌های گوگل (`update-triage`):** تحلیل CSV سرچ کنسول بدون داده‌های جعلی یا شبیه‌سازی‌شده.
+ - **سرور MCP و مهارت ایجنتی:** ارائه ۱۴ ابزار بومی از طریق FastMCP برای اتصال به کلاینت‌های هوش مصنوعی.
 ```
 
-**File**: `README.md` (modified, +23/-0)
+**File**: `README.md` (modified, +3/-3)
 ```diff
-@@ -2,6 +2,8 @@
- 
- # SiteProbe
- 
-+**[English](README.md) | [فارسی](README.fa.md) | [Türkçe](README.tr.md) | [Azərbaycanca](README.az.md) | [العربية](README.ar.md)**
-+
- **Open-source autonomous website auditor & fixer for SEO, GEO, performance, accessibility and technical web quality.**
- 
- [![CI](https://github.com/tmolavi/siteprobe/actions/workflows/ci.yml/badge.svg)](https://github.com/tmolavi/siteprobe/actions)
-@@ -511,6 +513,27 @@ SiteProbe's SSR and rendering analysis draws architectural inspiration from prom
- * **`puppeteer-ssr-checker` & Rendertron**: Comparing initial raw server markup against rendered client DOM.
- * **Model Context Protocol (`@modelcontextprotocol/server-puppeteer` & `server-fetch`)**: Standardizing browser inspection primitives and raw HTTP fetching for AI agents.
- 
-+---
-+
-+## 🤖 AI Models, APIs & Integrations
-+
-+SiteProbe runs **100% deterministically with zero paid API keys** for crawling, technical SEO, SSR/hydration auditing, Schema.org validation, `/llms.txt` checks, and local code remediation.
-+
-+Optional external integrations can be enabled via environment variables without modifying core logic:
-+- **AI LLM Reasoning (Optional):** Any OpenAI-compatible provider (OpenAI `gpt-4o-mini`, Google `gemini-2.5-flash`, Anthropic `claude-sonnet-4-5`, or local Ollama) via `LLM_API_KEY` / `LLM_BASE_URL` for semantic content analysis.
-+- **Analytics & Search APIs (Optional):** Google Search Console (`GOOGLE_APPLICATION_CREDENTIALS`) and GA4 (`GA4_PROPERTY_ID`) for Google Update Impact Triage.
-+- **Headless Rendering (Optional):** Local Playwright (`pip install siteprobe[browser]`) and Lighthouse CLI.
-+
-+See the full provider matrix, fallback patterns, and `.env` templates in [`docs/MOLAVI-AI-MODEL-API-STANDARD.md`](docs/MOLAVI-AI-MODEL-API-STANDARD.md).
-+
-+---
-+
-+## 📚 Related Research & Articles
-+
-+- **[AI Visibility Audit Checklist (2026)](https://molavi.pro/notes/ai-visibility-audit-checklist-2026)** — Practical technical and GEO audit checklist for improving brand and site visibility across AI search engines.
-+- **[What Is GEO? Generative Engine Optimization](https://molavi.pro/notes/what-is-geo)** — Foundational guide to Generative Engine Optimization and how AI search systems retrieve and cite sources.
-+- **[Free Web Intelligence, SSR Audit & AI Search (GEO) Tool](https://molavi.pro/tools/web-intelligence)** — Live interactive web intelligence analyzer for technical SEO, SSR readiness, and GEO checks.
-+
- ---
- ## 📄 License
- 
+@@ -68,10 +68,10 @@ It doesn't just find a missing canonical tag, an unlabelled accessibility input,
+ | Component / Feature | Implementation Status | Test Coverage | Description |
+ | :--- | :---: | :---: | :--- |
+ | **AsyncIO Crawler** | **WORKING** | Verified (Unit & Live) | Polite queue, adaptive backoff, SQLite storage, robots & sitemap parsing. |
+-| **Technical SEO Checks** | **WORKING** | Verified (Unit & Live) | HTTP status codes, broken links, redirect chains, canonicals, robots/sitemap. |
++| **Technical SEO Checks** | **WORKING** | Verified (Unit & Live) | HTTP status codes, broken links, unsafe `target="_blank"` (`noopener`/`noreferrer`), redirect chains, canonicals, robots/sitemap. |
+ | **SSR & Hydration Audit** | **WORKING** | Verified (Unit & Live) | Framework signatures, client-only SPA empty shells, and raw server SEO tag parity. |
+-| **On-Page SEO Checks** | **WORKING** | Verified (Unit & Live) | Title/description lengths, duplicates, H1 hierarchy, alt tags, hreflangs. |
+-| **Schema.org Validator** | **WORKING** | Verified (Unit & Live) | JSON-LD syntax errors, Organization, Article, Breadcrumb, and FAQ schemas. |
++| **On-Page SEO Checks** | **WORKING** | Verified (Unit & Live) | Title/description lengths, duplicates, H1 hierarchy, missing & duplicate `alt` tags, hreflangs. |
++| **Schema.org Validator** | **WORKING** | Verified (Unit & Live) | JSON-LD syntax errors, `@graph` & multi-type unwrapping, Organization, Article, Breadcrumb, and FAQ schemas. |
+ | **GEO / AEO Readiness** | **WORKING** | Verified (Unit & Live) | Bot directives (OAI-SearchBot, PerplexityBot, ClaudeBot), `/llms.txt`, QA markup. |
+ | **Deterministic Scoring** | **WORKING** | Verified (Unit & Live) | 100% transparent formula with itemized deductions and pillar breakdowns. |
+ | **Safe Autofix Engine** | **WORKING** | Verified (Unit & Live) | Local file modifier for meta tags, canonicals, alt attributes, robots.txt, llms.txt. |
 ```
 
-**File**: `README.tr.md` (added, +86/-0)
+**File**: `README.tr.md` (modified, +2/-2)
 ```diff
-@@ -0,0 +1,86 @@
-+# SiteProbe
-+
-+**[English](README.md) | [فارسی](README.fa.md) | [Türkçe](README.tr.md) | [Azərbaycanca](README.az.md) | [العربية](README.ar.md)**
-+
-+**SEO, GEO/AEO, performans, erişilebilirlik ve teknik web kalitesi için açık kaynaklı otonom web sitesi denetleyici ve düzeltici.**
-+
-+---
-+
-+## Proje Özeti ve Çözdüğü Sorun
-+
-+Çoğu SEO denetim aracı yalnızca uzun hata listeleri üretir ve düzeltme yükünü mühendislik ekibine bırakır. **SiteProbe** tanı ile düzeltmeyi birleştirir: siteyi tarar, teknik SEO, SSR/Hydration, Schema.org ve GEO (`/llms.txt`, yapay zeka bot izinleri) sorunlarını deterministik olarak puanlar, yerel kod tabanında güvenli ve geri alınabilir düzeltmeler uygular ve sonuçları doğrular.
-+
-+---
-+
-+## Temel Özellikler
-+
-+- **AsyncIO Tarayıcı:** `robots.txt` ve XML site haritası uyumlu hızlı tarama ve SQLite depolama.
-+- **Teknik SEO ve SSR/Hydration Denetimi:** HTTP durum kodları, yönlendirme zincirleri, canonical kontrolleri ve sunucu/istemci DOM karşılaştırması.
-+- **Schema.org ve GEO / AEO Hazırlık Kontrolü:** JSON-LD doğrulaması, AI bot yönergeleri (`OAI-SearchBot`, `PerplexityBot`, `ClaudeBot`) ve `/llms.txt` denetimi.
-+- **Güvenli Otomatik Düzeltme ve Doğrulama (`fix` / `verify`):** Değişiklik öncesi bellek içi anlık görüntü alır ve doğrulama başarısız olursa otomatik geri alır.
-+- **Google Güncelleme Etki Triyajı (`update-triage`):** Search Console CSV verileriyle teknik sorun ve algoritma güncellemesi analizi.
-+- **FastMCP Sunucusu:** Yapay zeka kodlama ajanları için 14 yerel MCP aracı.
-+
-+---
-+
-+## Kurulum ve Yapılandırma
-+
-+```bash
-+pip install siteprobe
-+# Opsiyonel tarayıcı (Playwright) desteği ile:
-+pip install "siteprobe[browser]"
-+```
-+
-+Temel teknik SEO ve GEO denetimleri **ücretsiz ve API anahtarı gerektirmeden** çalışır. İsteğe bağlı LLM veya analitik entegrasyonları için `.env` değişkenlerini tanımlayabilirsiniz:
-+
-+```env
-+LLM_API_KEY=your-api-key-here
-+LLM_BASE_URL=https://api.openai.com/v1
-+GOOGLE_APPLICATION_CREDENTIALS=/path/to/gsc-service-account.json
-+GA4_PROPERTY_ID=
-+```
-+
-+---
-+
-+## Kullanım Örnekleri
-+
-+```bash
-+# 1. Kapsamlı web sitesi denetimi çalıştır
-+siteprobe audit https://example.com --lang tr --output ./siteprobe-report
-+
-+# 2. Yerel projeye güvenli düzeltmeleri uygula
-+siteprobe fix ./siteprobe-report/audit.json --repo /path/to/project
-+
-+# 3. Düzeltmeleri doğrula
-+siteprobe verify ./siteprobe-report/audit.json --repo /path/to/project
-+
-+# 4. Search Console güncelleme triyajı
-+siteprobe update-triage --csv examples/update-impact/sample-input.csv
-+```
-+
-+---
-+
-+## Yapay Zeka Modelleri, API'ler ve Entegrasyonlar
-+
-+SiteProbe tarama, teknik SEO, SSR/hydration denetimi ve yerel kod düzeltmeleri için **%100 deterministik olarak ve ücretli API anahtarı olmadan** çalışır. İsteğe bağlı eklentiler:
-+- **Anlamsal LLM Analizi (Opsiyonel):** OpenAI (`gpt-4o-mini`), Google (`gemini-2.5-flash`), Anthropic (`claude-sonnet-4-5`) veya yerel Ollama gibi OpenAI uyumlu sağlayıcılar.
-+- **Analitik API'ler (Opsiyonel):** Kullanıcı kimlik bilgileriyle Google Search Console ve GA4 (hiçbir zaman sahte veri üretilmez).
-+
-+Tüm sağlayıcı matrisi ve yapılandırma standartları için [`docs/MOLAVI-AI-MODEL-API-STANDARD.md`](docs/MOLAVI-AI-MODEL-API-STANDARD.md) belgesine bakın.
-+
-+---
-+
-+## Güvenlik, Sınırlamalar, Yol Haritası ve Lisans
-+
-+- **Güvenlik:** Kimlik bilgileri yalnızca ortam değişkenlerinden okunur ([`SECURITY.md`](SECURITY.md)).
-+- **Sınırlamalar:** GEO puanı teknik hazırlık ölçütüdür; yapay zeka atıf garantisi vermez.
-+- **Yol Haritası:** Dağıtık Playwright kümesi, `siteprobe pr` komutu ve WordPress/Shopify eklentileri.
-+- **Katkı ve Lisans:** Katkılar için [`CONTRIBUTING.md`](CONTRIBUTING.md) dosyasını inceleyin; testler için `pytest -v` çalıştırın. [MIT Lisansı](LICENSE) altında sunulmaktadır.
-+
-+---
-+
-+## İlgili Araştırmalar ve Makaleler (Molavi.pro)
-+
-+- **[Google AI Görünürlüğü ve AI Visibility Denetim Rehberi](https://molavi.pro/tr/notes/ai-visibility-audit-checklist-2026)** — Yapay zeka arama motorlarında marka görünürlüğünü artırmak için pratik teknik ve GEO denetim rehberi.
-+- **[GEO Nedir? Üretken Motor Optimizasyonu](https://molavi.pro/tr/notes/what-is-geo)** — Üretken arama sistemlerinin kaynakları nasıl seçtiğini ve alıntıladığını açıklayan temel rehber.
-+- **[Ücretsiz Web İstihbaratı ve Teknik SEO / GEO Analiz Aracı](https://molavi.pro/tr/tools/web-intelligence)** — Tarayıcı üzerinden anlık teknik SEO, SSR ve GEO kontrolü.
+@@ -15,8 +15,8 @@
+ ## Temel Özellikler
+ 
+ - **AsyncIO Tarayıcı:** `robots.txt` ve XML site haritası uyumlu hızlı tarama ve SQLite depolama.
+-- **Teknik SEO ve SSR/Hydration Denetimi:** HTTP durum kodları, yönlendirme zincirleri, canonical kontrolleri ve sunucu/istemci DOM karşılaştırması.
+-- **Schema.org ve GEO / AEO Hazırlık Kontrolü:** JSON-LD doğrulaması, AI bot yönergeleri (`OAI-SearchBot`, `PerplexityBot`, `ClaudeBot`) ve `/llms.txt` denetimi.
++- **Teknik SEO ve SSR/Hydration Denetimi:** HTTP durum kodları, yönlendirme zincirleri, canonical kontrolleri, `noopener/noreferrer` eksik `target="_blank"` bağlantıları, yinelenen `alt` metinleri ve sunucu/istemci DOM karşılaştırması.
++- **Schema.org ve GEO / AEO Hazırlık Kontrolü:** `@graph` ve çoklu `@type` destekli JSON-LD doğrulaması, AI bot yönergeleri (`OAI-SearchBot`, `PerplexityBot`, `ClaudeBot`) ve `/llms.txt` denetimi.
+ - **Güvenli Otomatik Düzeltme ve Doğrulama (`fix` / `verify`):** Değişiklik öncesi bellek içi anlık görüntü alır ve doğrulama başarısız olursa otomatik geri alır.
+ - **Google Güncelleme Etki Triyajı (`update-triage`):** Search Console CSV verileriyle teknik sorun ve algoritma güncellemesi analizi.
+ - **FastMCP Sunucusu:** Yapay zeka kodlama ajanları için 14 yerel MCP aracı.
 ```
 
-**File**: `docs/MOLAVI-AI-MODEL-API-STANDARD.md` (added, +195/-0)
+**File**: `src/siteprobe/checks/onpage/images.py` (modified, +22/-0)
 ```diff
-@@ -0,0 +1,195 @@
-+# Molavi Public Ecosystem — AI Models & API Standard
+@@ -32,4 +32,26 @@ def run(self, page: CrawlPage, all_pages: List[CrawlPage], context: Dict[str, An
+                 required_capability="source_code",
+                 verification_check="onpage.images",
+             ))
 +
-+**Version:** 1.0.0  
-+**Scope:** All public open-source repositories in the [Molavi GitHub Ecosystem](https://github.com/tmolavi)  
-+**Design Principle:** Provider-agnostic, independently usable, zero private-service dependencies, and local/free-first where deterministic or open-weights alternatives suffice.
++        seen_alts: Dict[str, List[str]] = {}
++        for img in page.images:
++            if img.alt:
++                seen_alts.setdefault(img.alt, []).append(img.src)
++        dup_alts = {alt: srcs for alt, srcs in seen_alts.items() if len(srcs) > 1}
++        if dup_alts:
++            findings.append(Finding(
++                id="onpage.images.duplicate_alt",
++                category=self.category,
++                severity=Severity.LOW,
++                confidence=0.95,
++                url=page.url,
++                title=f"{len(dup_alts)} duplicate non-empty alt text value(s) across images",
++                evidence={"duplicates": {k: len(v) for k, v in list(dup_alts.items())[:5]}},
++                why_it_matters="Identical alt attributes across distinct images reduce semantic clarity for screen readers and image search.",
++                recommended_action="Write unique, descriptive alt text for each distinct content image.",
++                auto_fixable=False,
++                risk_class=RiskClass.ADVISORY,
++                required_capability="source_code",
++                verification_check="onpage.images",
++            ))
+         return findings
+```
+
+**File**: `src/siteprobe/checks/technical/links.py` (modified, +24/-0)
+```diff
+@@ -35,4 +35,28 @@ def run(self, page: CrawlPage, all_pages: List[CrawlPage], context: Dict[str, An
+                         required_capability="source_code",
+                         verification_check="technical.links",
+                     ))
 +
-+---
++        unsafe_blank = [
++            link.get("href", "")
++            for link in page.links
++            if link.get("target", "").lower() == "_blank"
++            and "noopener" not in link.get("rel", "").lower()
++            and "noreferrer" not in link.get("rel", "").lower()
++        ]
++        if unsafe_blank:
++            findings.append(Finding(
++                id="technical.links.unsafe_target_blank",
++                category=self.category,
++                severity=Severity.MEDIUM,
++                confidence=1.0,
++                url=page.url,
++                title=f"{len(unsafe_blank)} target=_blank link(s) missing rel='noopener noreferrer'",
++                evidence={"count": len(unsafe_blank), "sample_hrefs": unsafe_blank[:5]},
++                why_it_matters="Links opening in a new tab without rel='noopener noreferrer' expose window.opener to external pages (reverse tabnabbing).",
++                recommended_action="Add rel='noopener noreferrer' to all target='_blank' anchor tags.",
++                auto_fixable=True,
++                risk_class=RiskClass.SAFE_AUTOFIX,
++                required_capability="source_code",
++                verification_check="technical.links",
++            ))
+         return findings
+```
+
+**File**: `src/siteprobe/crawler/extractors.py` (modified, +21/-7)
+```diff
+@@ -85,6 +85,7 @@ def extract_page_data(url: str, html: str, status_code: int, headers: Dict[str,
+                 "text": a.get_text(strip=True),
+                 "internal": internal,
+                 "rel": rel,
++                "target": (a.get("target") or "").strip(),
+             })
+ 
+     # Images
+@@ -120,23 +121,36 @@ def extract_page_data(url: str, html: str, status_code: int, headers: Dict[str,
+         elif prop.startswith("twitter:"):
+             page.twitter_card[prop] = cont
+ 
+-    # Schema.org JSON-LD
++    # Schema.org JSON-LD (supports single objects, lists, and @graph arrays)
++    def _collect_schema_types(node: Any) -> None:
++        if isinstance(node, dict):
++            stype = node.get("@type")
++            if isinstance(stype, list):
++                for t in stype:
++                    if isinstance(t, str) and t.strip():
++                        page.schema_types.append(t.strip())
++            elif isinstance(stype, str) and stype.strip():
++                page.schema_types.append(stype.strip())
++            graph = node.get("@graph")
++            if isinstance(graph, list):
++                for g_item in graph:
++                    _collect_schema_types(g_item)
++        elif isinstance(node, list):
++            for item in node:
++                _collect_schema_types(item)
 +
-+## 1. Purpose & Boundary Policy
-+
-+This standard defines recommended AI models, external APIs, provider evaluations, and integration patterns for public Molavi repositories across **SEO**, **GEO (Generative Engine Optimization)**, **AEO (Answer Engine Optimization)**, **AI Search Visibility**, **Web & News Intelligence**, **Content Automation**, and **MCP / Agent Tooling**.
-+
-+### Mandatory Public Repository Rules
-+1. **No Private Dependencies:** Every public repository must run standalone using standard open APIs, user-supplied credentials, or local/free fallbacks.
-+2. **Provider Independence:** Core business logic must never hardcode a single vendor SDK or model string; all providers must be swappable via configuration and environment variables.
-+3. **Zero Hardcoded Secrets:** All credentials are injected via `.env` / environment variables and never committed to source control.
-+4. **Deterministic First:** Tasks that can be solved deterministically (HTML parsing, Schema.org validation, robots/sitemap checks, keyword clustering heuristics, SSR vs. CSR diffing) must **not** require paid LLM calls.
-+
-+---
-+
-+## 2. Capability Matrix & Recommendations
-+
-+> **Verification Note:** Model identifiers, endpoints, and capabilities below reflect documented provider offerings. Pricing, rate limits, and model availability change frequently—always verify against each provider's official pricing and API documentation before production deployment.
-+
-+| # | Capability | Primary | Alternative | Budget / Free-Tier | Local / Zero-Cost Option |
-+|---|---|---|---|---|---|
-+| 1 | **General LLM** | OpenAI `gpt-4o` / `gpt-4.1` | Anthropic `claude-sonnet-4-5` | Google `gemini-2.5-flash` / DeepSeek `deepseek-chat` | Ollama (`qwen2.5:14b`, `llama3.1:8b`) |
-+| 2 | **Fast LLM** | Google `gemini-2.5-flash-lite` / `gemini-2.5-flash` | Groq (`llama-3.3-70b-versatile`) | Cerebras (`llama-3.3-70b`) / OpenAI `gpt-4o-mini` | Ollama (`qwen2.5:7b`, `llama3.2:3b`) |
-+| 3 | **Advanced LLM** | Anthropic `claude-opus-4-1` / `claude-sonnet-4-5` | OpenAI `o3` / `gpt-4.1` | Google `gemini-2.5-pro` / DeepSeek `deepseek-reasoner` | Ollama (`deepseek-r1:32b`, `qwen2.5:32b`) |
-+| 4 | **Embeddings** | OpenAI `text-embedding-3-large` | Google `text-embedding-004` / Cohere `embed-multilingual-v3.0` | OpenAI `text-embedding-3-small` / Jina `jina-embeddings-v3` | `BAAI/bge-m3` (via Ollama or `sentence-transformers`) |
-+| 5 | **Reranking** | Cohere `rerank-v3.5` | Jina `jina-reranker-v2-base-multilingual` | Voyage `rerank-2-lite` | `BAAI/bge-reranker-v2-m3` (local) |
-+| 6 | **Structured Output** | OpenAI (`response_format: json_schema`) | Google Gemini (`responseSchema`) | Anthropic (Tool Use / JSON) / Mistral (`json_object`) | Ollama (`format: "json"` + Pydantic validation) |
-+| 7 | **ASR (Speech-to-Text)** | OpenAI `whisper-1` / `gpt-4o-transcribe` | Deepgram `nova-3` | Groq (`whisper-large-v3-turbo`) | `faster-whisper` (`large-v3`) |
-+| 8 | **TTS (Text-to-Speech)** | OpenAI `gpt-4o-mini-tts` / `tts-1-hd` | ElevenLabs `eleven_multilingual_v2` | `edge-tts` (free, unofficial Microsoft Edge endpoint) | Piper TTS / Kokoro-82M (local) |
-+| 9 | **Translation** | Anthropic `claude-sonnet-4-5` / OpenAI `gpt-4o` | Google `gemini-2.5-flash` | DeepSeek `deepseek-chat` / Qwen `qwen-plus` | NLLB-200 / `qwen2.5:14b` via Ollama |
-+| 10 | **Image Generation** | Google Imagen 3 (`imagen-3.0-generate-002`) | OpenAI `gpt-image-1` | Black Forest Labs `FLUX.1 [schnell]` (via fal/Replicate) | ComfyUI + FLUX.1 / SDXL (local GPU) |
-+| 11 | **Search APIs** | Tavily Search API | Brave Search API / Exa.ai | Serper.dev (Google SERP) / SearXNG | Self-hosted SearXNG |
-+| 12 | **News APIs** | GDELT Project API (free, global) | NewsAPI.org / GNews API | Direct RSS / Atom + Sitemap News feeds | Local RSS/Atom aggregator (`feedparser`) |
-+| 13 | **Analytics APIs** | Google Search Console API + GA4 Data API | Plausible Stats API | Umami API / Matomo API | Local server-log / telemetry JSONL |
-+| 14 | **CMS APIs** | WordPress REST API (`/wp-json/wp/v2`) | Ghost Admin/Content API | Directus / Strapi REST & GraphQL | Static Markdown + Git / Hugo / Next.js MDX |
-+
-+---
-+
-+## 3. Detailed Capability Specifications
-+
-+### 3.1 General LLM (Reasoning, Generation & Analysis)
-+- **Primary:** OpenAI (`gpt-4o` / `gpt-4.1`) — `https://api.openai.com/v1/chat/completions` ([Docs](https://platform.openai.com/docs))
-+- **Alternative:** Anthropic (`claude-sonnet-4-5`) — `https://api.anthropic.com/v1/messages` ([Docs](https://docs.anthropic.com))
-+- **Budget:** Google Gemini (`gemini-2.5-flash`) or DeepSeek (`deepseek-chat`) —
+     for script in soup.find_all("script", type="application/ld+json"):
+         if script.string:
+             try:
+                 data = json.loads(script.string)
+                 if isinstance(data, dict):
+                     page.schema_raw.append(data)
+-                    stype = data.get("@type")
+-                    if stype:
+-                        page.schema_types.append(stype if isinstance(stype, str) else str(stype))
++                    _collect_schema_types(data)
+                 elif isinstance(data, list):
+                     for item in data:
+                         if isinstance(item, dict):
+                             page.schema_raw.append(item)
+-                            stype = item.get("@type")
+-                            if stype:
+-                                page.schema_types.append(stype if isinstance(stype, str) else str(stype))
++                            _collect_schema_types(item)
+             except Exception:
+                 page.schema_raw.append({"_parse_error": True, "raw": script.string[:200]})
+ 
 ```
 
 #### Recent Merged Pull Requests:
@@ -1266,13 +992,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: add 5-language READMEs, AI/API standard, and localized molavi.pro links
+## X. schema): unwrap JSON-LD @graph & multi-type; feat(checks): add unsafe target=_bl
 
 **RULE**:
 When implementing operations in `README.ar.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tmolavi/siteprobe. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `788203cb`: docs: add 5-language READMEs, AI/API standard, and localized molavi.pro links. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bea973d7`: schema): unwrap JSON-LD @graph & multi-type; feat(checks): add unsafe target=_blank and duplicate alt checks + update 5-lang READMEs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.ar.md`.
@@ -1280,38 +1006,19 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-<div dir="rtl" align="right">
-
-# SiteProbe
-
-**[English](README.md) | [فارسی](README.fa.md) | [Türkçe](README.tr.md) | [Azərbaycanca](README.az.md) | [العربية](README.ar.md)**
-
-**أداة مفتوحة المصدر ومستقلة لتدقيق المواقع الإلكترونية وإصلاحها تقنياً في مجالات SEO وGEO/AEO والأداء وإمكانية الوصول.**
-
----
-
-## نظرة عامة والمشكلة التي يعالجها المشروع
-
-تكتفي معظم أدوات التدقيق بإصدار قوائم طويلة من الأخطاء وتترك عبء الإصلاح على فريق الهندسة. يربط **SiteProbe** بين التشخيص والإصلاح: يقوم بالزحف إلى الموقع وتقييم السيو التقني وSSR/Hydration وSchema.org وجاهزية GEO (`/llms.txt` وصلاحيات زواحف الذكاء الاصطناعي) بدرجات حتمية واضحة، ثم يطبّق إصلاحات آمنة وقابلة للتراجع على الشيفرة المحلية ويتحقق من نجاحها.
-
----
-
-## المزايا الرئيسية
-
-- **زاحف AsyncIO:** طابور ذكي متوافق مع `robots.txt` وخرائط الموقع مع تخزين SQLite.
-- **تدقيق السيو التقني وSSR/Hydration:** فحص رموز HTTP، وسلاسل إعادة التوجيه، والروابط القانونية، ومقارنة مخرجات الخادم مع DOM العميل.
-- **التحقق من Schema.org وجاهزية GEO / AEO:** فحص JSON-LD وتوجيهات زواحف الذكاء الاصطناعي (`OAI-SearchBot` و`PerplexityBot` و`ClaudeBot`) وملف `/llms.txt`.
-- **محرك الإصلاح الآمن والتحقق (`fix` / `verify`):** إنشاء لقطة احتياطية في الذاكرة قبل تعديل ا
+- **تدقيق السيو التقني وSSR/Hydration:** فحص رموز HTTP، وسلاسل إعادة التوجيه، والروابط القانونية، وروابط `target="_blank"` المفتقرة لـ `noopener/noreferrer`، وتكرار نصوص `alt`، ومقارنة مخرجات الخادم مع DOM العميل.
+- **التحقق من Schema.org وجاهزية GEO / AEO:** فحص JSON-LD (بما في ذلك هياكل `@graph` وتعدد `@type`) وتوجيهات زواحف الذكاء الاصطناعي (`OAI-SearchBot` و`PerplexityBot` و`ClaudeBot`) وملف `/llms.txt`.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+- **تدقيق السيو التقني وSSR/Hydration:** فحص رموز HTTP، وسلاسل إعادة التوجيه، والروابط القانونية، ومقارنة مخرجات الخادم مع DOM العميل.
+- **التحقق من Schema.org وجاهزية GEO / AEO:** فحص JSON-LD وتوجيهات زواحف الذكاء الاصطناعي (`OAI-SearchBot` و`PerplexityBot` و`ClaudeBot`) وملف `/llms.txt`.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `788203cb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bea973d7` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

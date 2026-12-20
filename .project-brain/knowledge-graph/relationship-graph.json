@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-20T20:04:24.939Z",
+  "updated_at": "2026-12-20T22:35:55.402Z",
   "statistics": {
-    "total_nodes": 1134,
-    "total_edges": 391,
+    "total_nodes": 1135,
+    "total_edges": 392,
     "domain_distribution": {
       "D": 543,
       "M": 1,
       "H": 302,
-      "J": 40,
+      "J": 41,
       "K": 100,
       "L": 32,
       "G": 1,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 378,
+      "CONSTRAINED_BY_ARCHITECTURE": 379,
       "VERIFIED_BY_TEST": 9,
       "STYLED_BY_DESIGN": 4
     }
@@ -25267,6 +25267,29 @@
       ],
       "created_at": "2026-12-20T20:04:24.939Z",
       "updated_at": "2026-12-20T20:04:24.939Z"
+    },
+    "DOM-J-3F2358F6": {
+      "id": "DOM-J-3F2358F6",
+      "domain": "J",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Verified (Unit & Live): Polite queue adaptive backoff SQLite storage robots  sitemap parsing",
+      "summary": "Polite queue, adaptive backoff, SQLite storage, robots & sitemap parsing. -> Polite queue, adaptive backoff, SQLite storage, robots & sitemap parsing.",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://tmolavi-siteprobe/tmolavi-siteprobe-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "**AsyncIO Crawler**",
+        "author_or_entity": "AI-Builder-Brain Project Learning (tmolavi-siteprobe)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "J",
+        "Search & Distribution Intelligence",
+        "K"
+      ],
+      "created_at": "2026-12-20T22:35:55.402Z",
+      "updated_at": "2026-12-20T22:35:55.402Z"
     }
   },
   "edges": [
@@ -29179,6 +29202,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-L-5596FB09 [L] with Domain G",
       "created_at": "2026-12-20T06:23:01.584Z"
+    },
+    {
+      "id": "EDGE-E1A13C88C7B6",
+      "sourceId": "DOM-J-3F2358F6",
+      "targetId": "NODE-K-domain-bridge-k",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-J-3F2358F6 [J] with Domain K",
+      "created_at": "2026-12-20T22:35:55.402Z"
     }
   ]
 }

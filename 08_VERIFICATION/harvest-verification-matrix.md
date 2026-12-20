@@ -20639,3 +20639,8 @@
 | `CYCLE-20261220-XA22` | `2026-12-20T21:55:32.522Z` | `pamburus/hl` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15175` | Yes (`c077dae0...`) |
 | `CYCLE-20261220-XDTG` | `2026-12-20T21:55:37.396Z` | `kotest/kotest` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15176` | Yes (`f0af3d1a...`) |
 | `CYCLE-20261220-BQV3` | `2026-12-20T22:06:47.487Z` | `alibaba/zvec` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15177` | Yes (`b4199a39...`) |
+| `CYCLE-20261220-BZNX` | `2026-12-20T22:34:58.509Z` | `tmolavi/siteprobe` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15178` | Yes (`028e3a72...`) |
+| `CYCLE-20261220-C2IU` | `2026-12-20T22:35:02.214Z` | `onejs/one` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15179` | Yes (`fc0753e2...`) |
+| `CYCLE-20261220-C5RS` | `2026-12-20T22:35:06.424Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15180` | Yes (`9944113e...`) |
+| `CYCLE-20261220-CA07` | `2026-12-20T22:35:11.911Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15181` | Yes (`9dac0651...`) |
+| `CYCLE-2026-12-20-PROJ-EVOLVE` | `2026-12-20T22:35:55.408Z` | `tmolavi-siteprobe` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-J-3F2358F6` [Domain J] | Yes (`f02e3b8d...`) |
