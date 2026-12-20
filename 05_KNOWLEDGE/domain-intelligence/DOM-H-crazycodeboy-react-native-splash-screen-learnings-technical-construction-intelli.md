@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-17T04:08:48.463Z",
+  "timestamp": "2026-12-20T15:00:30.855Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-crazycodeboy-react-native-splash-screen-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [crazycodeboy-react-native-splash-screen-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-17T04:08:48.463Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-20T15:00:30.855Z`  
 > **Learning ID**: `LEARN-EVO-crazycodeboy-react-native-splash-screen-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 58%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from crazycodeboy-react-native-splash-screen-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/crazycodeboy-react-native-splash-screen-learnings.md`  
 > **Source**: github ([https://github.com/crazycodeboy/react-native-splash-screen](https://github.com/crazycodeboy/react-native-splash-screen))  
-> **Source Version**: `33306ccb`  
+> **Source Version**: `b616fdf9`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T04:08:31.719Z  
+> **Timestamp**: 2026-12-20T14:59:38.921Z  
 > **Learning ID**: `learn-github-crazycodeboy-react-native-splash-screen`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/crazycodeboy-react-native-splash-screen-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/crazycodeboy/react-native-splash-screen](https://github.com/crazycodeboy/react-native-splash-screen))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T04:08:31.715Z  
+> **Harvest Timestamp**: 2026-12-20T14:59:38.769Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -123,6 +123,12 @@ const templates = new Map([
     delegate: 'AppDelegate.swift',
     start: 'launchOptions: launchOptions',
   }],
+  ['0.84.0', {
+    sha256: '76f2fe1b53836843369d6e58844928dbad8697ccf22e049b324e141f1e5d2d77',
+    gradle: '8fad3d78296ca518113f3d29016617c7f9367dc005f932bd9d93bf45ba46072b',
+    delegate: 'AppDelegate.swift',
+    start: 'launchOptions: launchOptions',
+  }],
   ['0.89.0', {
     sha256: 'ab41cf00c663d7332bbc5d1bcdc799056afa80fbad6dab6e11cc78374b3d02c0',
     gradle: '2ab2958f2a1e51120c326cad6f385153bb11ee93b3c216c5fccebfdfbb7ec6cb',
@@ -134,7 +140,7 @@ const templates = new Map([
 const [output, version = '0.89.0'] = process.argv.slice(2);
 const template = templates.get(version);
 if (!output || !template) {
-  console.error('Usage: node examples/create.mjs <new-directory> [0.81.0|0.89.0]');
+  console.error('Usage: node examples/create.mjs <new-directory> [0.81.0|0.84.0|0.89.0]');
   process.exit(1);
 }
 const dest = resolve(output);
@@ -179,7 +185,7 @@ for (const name of Object.keys(pkg.devDependencies)) {
     delete pkg.devDependencies[name];
   }
 }
-// Exercise the files a user gets from npm on both React Native versions.
+// Exercise the files a user gets from npm on every React Native version.
 const args = ['pack', '--json', '--ignore-scripts', '--pack-destination', dest];
 const options = {cwd: fileURLToPath(new URL('../', import.meta.url)), encoding: 'utf8'};
 const npm = join(dirname(process.execPath), 'node_modules/npm/bin/npm-cli.js');
@@ -264,9 +270,15 @@ declare module "react-native-splash-screen" {
  */
 'use strict';
 
-import { NativeModules } from 'react-native';
-export default NativeModules.SplashScreen;
+import { NativeModules, TurboModuleRegistry } from 'react-native';
 
+// Keep the JS entry usable by hosts that predate TurboModuleRegistry.
+const nativeSplash =
+  TurboModuleRegistry && typeof TurboModuleRegistry.get === 'function'
+    ? TurboModuleRegistry.get('SplashScreen')
+    : null;
+
+export default nativeSplash || NativeModules.SplashScreen;
 
 ```
 
@@ -285,6 +297,8 @@ export default NativeModules.SplashScreen;
 
 @interface RNSplashScreen : NSObject<RCTBridgeModule>
 + (void)showSplash:(NSString*)splashScreen inRootView:(UIView*)rootView;
+/// Opt in to JS show() on this host while its window is active.
++ (void)showSplash:(NSString*)splashScreen inRootView:(UIView*)rootView allowRedisplay:(BOOL)allowRedisplay;
 + (void)show;
 + (void)hide;
 @end
@@ -297,11 +311,11 @@ export default NativeModules.SplashScreen;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #695** (2026-12-13): **docs: add an English and 简体中文 switch above the README badges**
-  *Symptoms*: The language links were easy to miss below the install command. Both READMEs now show **English · 简体中文** between the introduction and the badges. The current language is bold and the other language links to the matching file on the same branch.  The five badges keep their order. The quick-start links now focus on platform setup and the demo.  ## Preview  [English README](https://github.com/crazycodeboy/react-native-splash-screen/tree/docs/readme-language-switch#readme) · [简体中文 README](https://github.com/crazycodeboy/react-native-splash-screen/blob/docs/readme-language-switch/README.zh.md)  <h1 align="center"><img src="https://raw.githubusercontent.com/crazycodeboy/react-native-splash-screen/eb32285d5e3c23cb3ae3e34877fcf036ddd95180/screenshot/readme/sunrise.webp" width="60" align="middle" alt="">React Native Splash Screen</h1>  <p align="center">   Easily manage splash screens on Android and iOS and reduce white flashes at startup.<br>   <strong>English</strong>&ensp;·&ensp;<a href="https://github.com/crazycodeboy/react-native-splash-screen/blob/docs/readme-language-switch/README.zh.md" title="切换到简体中文">简体中文</a> </p>  <p align="center">   <a href="https://www.npmjs.com/package/react-native-splash-screen"><img src="https://img.shields.io/npm/v/react-native-splash-screen.svg?color=f48924" alt="npm version"></a>   <a href="https://github.com/crazycodeboy/react-native-splash-screen/actions/workflows/modern-examples.yml"><img src="https://img.shields.io/github/actions/workflow/statu
+- **Issue #697** (2026-12-19): **Integrate Android and iOS Codegen while preserving legacy startup**
+  *Symptoms*: ## 3.5.0 · Codegen with legacy support  This integrates the spec and native registration approach from @TomWq’s [#676](https://github.com/crazycodeboy/react-native-splash-screen/pull/676) with the existing Java dialog and iOS overlay lifecycle. The public JS API is unchanged. New Architecture users get generated modules. Legacy hosts retain a bridge implementation.  ### Migration  Both READMEs cover install, rebuild, manual Xcode references, troubleshooting and rollback. The standalone Xcode project references the new Objective-C++ source. The RN 0.84 template is available via `node examples/create.mjs ../Splash84 0.84.0`.  ### Release checks  - RN 0.75.4 Android legacy, RN 0.81.0 Android and iOS on both architectures, RN 0.84.0 and 0.89.0 Android and iOS TurboModules. - RN 0.84.0 uses the existing 3.4.0 app directory. Android runs the previous app before upgrading, then checks the generated class without the architecture flag. iOS installs the previous Pods, updates the same workspace and confirms the native JSI factory. - The legacy iOS job also compiles the packaged standalone static library. The [first 3.5.0 run](https://github.com/crazycodeboy/react-native-splash-screen/actions/runs/50521483059/job/155887620382) timed out waiting for the simulator to enter the background. The final test checks suspension and retries Home once only when the app is still in the foreground. Foreground, JS transition and tap assertions remain required. - 11 packaging checks, 6 module tests a
 
-- **Issue #694** (2026-12-13): **Clarify the startup benefit and group badges above the demo in both READMEs**
-  *Symptoms*: ## Preview  [English README](https://github.com/crazycodeboy/react-native-splash-screen/tree/docs/readme-intro-and-badges#readme) · [中文 README](https://github.com/crazycodeboy/react-native-splash-screen/blob/docs/readme-intro-and-badges/README.zh.md)  <h1 align="center"><img src="https://raw.githubusercontent.com/crazycodeboy/react-native-splash-screen/eb32285d5e3c23cb3ae3e34877fcf036ddd95180/screenshot/readme/sunrise.webp" width="60" align="middle" alt="">React Native Splash Screen</h1>  <p align="center">Easily manage splash screens on Android and iOS and reduce white flashes at startup.</p>  <p align="center">   <a href="https://www.npmjs.com/package/react-native-splash-screen"><img src="https://img.shields.io/npm/v/react-native-splash-screen.svg?color=f48924" alt="npm version"></a>   <a href="https://github.com/crazycodeboy/react-native-splash-screen/actions/workflows/modern-examples.yml"><img src="https://img.shields.io/github/actions/workflow/status/crazycodeboy/react-native-splash-screen/modern-examples.yml?event=pull_request&amp;label=examples" alt="Android and iOS example checks"></a>   <a href="https://github.com/crazycodeboy/react-native-splash-screen/blob/master/LICENSE"><picture><source media="(max-width: 370px)" srcset="https://img.shields.io/badge/MIT-1478da.svg"><img src="https://img.shields.io/badge/license-MIT-1478da.svg" alt="MIT license"></picture></a>   <a href="https://github.com/crazycodeboy/react-native-splash-screen" title="Click Star at the top of th
+- **Issue #696** (2026-12-19): **iOS: support launch storyboards and opt-in splash redisplay**
+  *Symptoms*: ## iOS launch resources and redisplay  Related to #502, #115 and #481. Thanks to @ajp8164 and @josei for the original proposals.  - Keep the XIB path first. A static launch storyboard now uses its initial controller without requiring a matching Storyboard ID. - Keep redisplay opt-in via `showSplash:inRootView:allowRedisplay:`. The existing selector remains launch-only. JS can restore the overlay on one active host, with duplicate shows cleared by one hide. - Let the host own the presentation. Guard delayed removal against a replacement, clear state on JS load failure and scene disconnection, and ignore redisplay on hidden or detached hosts. - Include English and Chinese instructions for Swift and Objective-C.  ## Verification  The simulator suite exercises the packaged XIB and a launch storyboard with no matching controller ID. It also checks repeated JS calls across background and foreground transitions, replacement during delayed dismissal, weak host ownership, missing resources, XIB priority and load failure cleanup. The legacy launch timeout is checked separately.  Local checks cover the 11 release tests, installation of the 22-file archive and an offline publish dry run. The version stays unchanged in this PR. The Android Codegen experiment is separate.  ### Results for `f9e12e2`  | Release build | RN 0.81.0 | RN 0.89.0 | | --- | --- | --- | | iOS simulator | [Passed](https://github.com/crazycodeboy/react-native-splash-screen/actions/runs/50514121596/job/155864701655) | 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -318,42 +332,37 @@ export default NativeModules.SplashScreen;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `33306ccb` (2026-12-14)
-**Commit Message**: docs: add cross-link to awesome-mobile-agent-skills
+### Incident Patch 1: `e36b94ca` (2026-12-19)
+**Commit Message**: fix(android): resolve the current activity through the React application context
 
-**File**: `README.md` (modified, +2/-0)
+**File**: `android/src/newarch/java/org/devio/rn/splashscreen/SplashScreenModule.java` (modified, +2/-2)
 ```diff
-@@ -25,6 +25,8 @@
-   <a href="https://github.com/crazycodeboy/react-native-splash-screen/blob/bfe67899bc1e1e7d9a0b3ecf817a7b77099341b5/docs/project-stats.md#npm-downloads"><img src="https://raw.githubusercontent.com/crazycodeboy/react-native-splash-screen/bfe67899bc1e1e7d9a0b3ecf817a7b77099341b5/screenshot/readme/badges/npm.svg" width="262" alt="Over 42 million npm downloads" title="42,964,906 downloads — see yearly totals"></a>
- </p>
+@@ -25,7 +25,7 @@ public SplashScreenModule(ReactApplicationContext reactContext) {
+     @Override
+     @ReactMethod
+     public void show() {
+-        SplashScreen.show(getCurrentActivity());
++        SplashScreen.show(getReactApplicationContext().getCurrentActivity());
+     }
  
-+> 🤖 **Using Claude Code, Codex, or Cursor with React Native?** Try our open-source **[awesome-mobile-agent-skills](https://github.com/crazycodeboy/awesome-mobile-agent-skills)** — New Architecture readiness checks, native bridge &amp; splash guardrails, bundle size diet, and App Store/Play preflight (`npx skills add crazycodeboy/awesome-mobile-agent-skills`).
-+
- <a name="getting-started"></a>
- <a name="installation"></a>
- 
-```
-
-**File**: `README.zh.md` (modified, +2/-0)
-```diff
-@@ -25,6 +25,8 @@
-   <a href="https://github.com/crazycodeboy/react-native-splash-screen/blob/bfe67899bc1e1e7d9a0b3ecf817a7b77099341b5/docs/project-stats.md#npm-下载量"><img src="https://raw.githubusercontent.com/crazycodeboy/react-native-splash-screen/bfe67899bc1e1e7d9a0b3ecf817a7b77099341b5/screenshot/readme/badges/npm.zh.svg" width="262" alt="npm 累计下载超过 4200 万次" title="42,964,906 次下载，查看每年数据"></a>
- </p>
- 
-+> 🤖 **用 Claude Code / Codex / Cursor 写 React Native？** 欢迎试用开源的 **[awesome-mobile-agent-skills](https://github.com/crazycodeboy/awesome-mobile-agent-skills)**（含新架构兼容性体检、原生桥接/启动屏防踩坑、包体积瘦身与双商店提审预检：`npx skills add crazycodeboy/awesome-mobile-agent-skills`）。
-+
- <a name="从这里开始"></a>
- <a name="安装说明"></a>
- 
+     /**
+@@ -34,6 +34,6 @@ public void show() {
+     @Override
+     @ReactMethod
+     public void hide() {
+-        SplashScreen.hide(getCurrentActivity());
++        SplashScreen.hide(getReactApplicationContext().getCurrentActivity());
+     }
+ }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #697** (2026-12-19): Integrate Android and iOS Codegen while preserving legacy startup (@crazycodeboy)
+- **PR #696** (2026-12-19): iOS: support launch storyboards and opt-in splash redisplay (@crazycodeboy)
 - **PR #695** (2026-12-13): docs: add an English and 简体中文 switch above the README badges (@crazycodeboy)
 - **PR #694** (2026-12-13): Clarify the startup benefit and group badges above the demo in both READMEs (@crazycodeboy)
 - **PR #693** (2026-12-13): Document GitHub topic rankings and npm downloads with bilingual README badges (@crazycodeboy)
 - **PR #692** (2026-12-13): docs: show the first tap and simplify setup in both READMEs (@crazycodeboy)
-- **PR #691** (2026-12-13): Ship starter layouts with npm and verify the first launch on Android and iOS (3.3.4) (@crazycodeboy)
-- **PR #690** (2026-12-13): Make the README setup work without missing Android artwork and correct iOS linking (@crazycodeboy)
 
 ---
 
@@ -373,32 +382,33 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: add cross-link to awesome-mobile-agent-skills
+## X. android): resolve the current activity through the React application context
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in crazycodeboy/react-native-splash-screen. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `android/src/newarch/java/org/devio/rn/splashscreen/SplashScreenModule.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in crazycodeboy/react-native-splash-screen. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `33306ccb`: docs: add cross-link to awesome-mobile-agent-skills. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e36b94ca`: android): resolve the current activity through the React application context. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `android/src/newarch/java/org/devio/rn/splashscreen/SplashScreenModule.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-> 🤖 **Using Claude Code, Codex, or Cursor with React Native?** Try our open-source **[awesome-mobile-agent-skills](https://github.com/crazycodeboy/awesome-mobile-agent-skills)** — New Architecture readiness checks, native bridge &amp; splash guardrails, bundle size diet, and App Store/Play preflight (`npx skills add crazycodeboy/awesome-mobile-agent-skills`).
-
+        SplashScreen.show(getReactApplicationContext().getCurrentActivity());
+        SplashScreen.hide(getReactApplicationContext().getCurrentActivity());
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        SplashScreen.show(getCurrentActivity());
+        SplashScreen.hide(getCurrentActivity());
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `33306ccb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e36b94ca` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-20T11:35:54.452Z",
+  "updated_at": "2026-12-20T15:00:29.185Z",
   "statistics": {
-    "total_nodes": 1131,
+    "total_nodes": 1132,
     "total_edges": 391,
     "domain_distribution": {
       "D": 541,
       "M": 1,
-      "H": 301,
+      "H": 302,
       "J": 40,
       "K": 100,
       "L": 32,
@@ -25201,6 +25201,28 @@
       ],
       "created_at": "2026-12-20T11:35:54.452Z",
       "updated_at": "2026-12-20T11:35:54.452Z"
+    },
+    "DOM-H-95BF1859": {
+      "id": "DOM-H-95BF1859",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "android): resolve the current activity through the React application context",
+      "summary": "Prevents defects observed in production commit `e36b94ca`: android): resolve the current activity through the React application context. Unv -> When implementing operations in `android/src/newarch/java/org/devio/rn/splashscreen/SplashScreenModule.java`, engineers MUST enforce rigorou",
+      "confidence": 0.81,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://crazycodeboy-react-native-splash-screen/crazycodeboy-react-native-splash-screen-learnings.md",
+        "source_version": "b616fdf9",
+        "observed_at": "2026-12-20T14:59:38.921Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (crazycodeboy-react-native-splash-screen)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-20T15:00:29.185Z",
+      "updated_at": "2026-12-20T15:00:29.185Z"
     }
   },
   "edges": [

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-20T14:04:11.566Z",
+  "updated_at": "2026-12-20T15:00:30.369Z",
   "stats": {
-    "total_discovered": 20797,
-    "approved_pending_harvest": 19795,
+    "total_discovered": 20800,
+    "approved_pending_harvest": 19798,
     "harvested_count": 0,
     "rejected_count": 1002,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19749,
+      "COMMUNITY_AND_EXPERT": 19752,
       "OFFICIAL_DOCUMENTATION": 605,
       "STANDARDS_AND_SPECIFICATIONS": 247,
       "ENGINEERING_BLOGS": 12,
@@ -450550,6 +450550,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md",
         "fileName": "open-source-legal-opencontracts-learnings.md"
+      }
+    },
+    "SRC-7DD8437B8C58": {
+      "id": "SRC-7DD8437B8C58",
+      "url": "https://github.com/crazycodeboy/react-native-splash-screen/pull/676",
+      "title": "https://github.com/crazycodeboy/react-native-splash-screen/pull/676",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T15:00:29.752Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crazycodeboy-react-native-splash-screen-learnings.md",
+        "fileName": "crazycodeboy-react-native-splash-screen-learnings.md"
+      }
+    },
+    "SRC-5DCC6CDA280F": {
+      "id": "SRC-5DCC6CDA280F",
+      "url": "https://github.com/crazycodeboy/react-native-splash-screen/actions/runs/50521483059/job/155887620382",
+      "title": "https://github.com/crazycodeboy/react-native-splash-screen/actions/runs/50521483059/job/155887620382",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T15:00:30.110Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crazycodeboy-react-native-splash-screen-learnings.md",
+        "fileName": "crazycodeboy-react-native-splash-screen-learnings.md"
+      }
+    },
+    "SRC-388A70D19741": {
+      "id": "SRC-388A70D19741",
+      "url": "https://github.com/crazycodeboy/react-native-splash-screen/actions/runs/50514121596/job/155864701655",
+      "title": "https://github.com/crazycodeboy/react-native-splash-screen/actions/runs/50514121596/job/155864701655",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T15:00:30.369Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crazycodeboy-react-native-splash-screen-learnings.md",
+        "fileName": "crazycodeboy-react-native-splash-screen-learnings.md"
       }
     }
   }

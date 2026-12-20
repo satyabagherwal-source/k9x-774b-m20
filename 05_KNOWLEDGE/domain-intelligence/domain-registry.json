@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-20T14:33:01.089Z",
-  "total_records": 4527,
+  "last_updated": "2026-12-20T15:00:36.479Z",
+  "total_records": 4528,
   "domains": {
     "A": {
       "total": 53,
@@ -2520,7 +2520,7 @@
       ]
     },
     "H": {
-      "total": 1229,
+      "total": 1230,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3750,7 +3750,8 @@
         "DOM-H-19329AA6",
         "DOM-H-515EF192",
         "domain_intelligence-technical-construction-intelligence-kokonut-labs-kokonutui-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-kokonut-labs-kokonutui-learnings-core-invari"
+        "domain_intelligence-technical-construction-intelligence-kokonut-labs-kokonutui-learnings-core-invari",
+        "DOM-H-95BF1859"
       ]
     },
     "I": {
@@ -11104,8 +11105,8 @@
       "title": "Technical Construction Intelligence: volcengine/OpenViking Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-volcengine-openviking-technical-construction-intelligence-volcengine-openviking-.md",
       "repository": "volcengine/OpenViking",
-      "content_hash": "325156bb837457e7cd8a8d7ce29a5e83426202ee1a90bf6ce4f14a1cc555ed89",
-      "created_at": "2026-12-19T06:58:22.604Z"
+      "content_hash": "eefc5069b0b89da9b35a39505a63973d4283bcd6055fb5784f727637b95c3d28",
+      "created_at": "2026-12-20T14:59:49.087Z"
     },
     "DOM-D-E243BB51": {
       "record_id": "DOM-D-E243BB51",
@@ -11173,8 +11174,8 @@
       "title": "Technical Construction Intelligence: volcengine-openviking-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-volcengine-openviking-learnings-technical-construction-intelligence-volcengine-o.md",
       "repository": "volcengine-openviking-learnings",
-      "content_hash": "cb3cbd56b542d2a96e0548571e67767d78414acbe948ff9e842154ba4887d9f9",
-      "created_at": "2026-12-18T00:50:38.301Z"
+      "content_hash": "d1b73c175443bb43acb1d900b24f99f38dc0a53ac7b0382625489718c0f11d53",
+      "created_at": "2026-12-20T15:00:33.733Z"
     },
     "domain_intelligence-research-knowledge-intelligence-akhilaaa3-jev-omni-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-akhilaaa3-jev-omni-core-invariants",
@@ -11260,8 +11261,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "c5fd327fa5b092a8749510e33af04c61466fd1ab31a65173f0116a1687d015e1",
-      "created_at": "2026-12-20T14:32:58.313Z"
+      "content_hash": "3cf0df7596c13722e70f851819bd2b548b4b0d4a64bbb985eacdabbc6747d6b0",
+      "created_at": "2026-12-20T15:00:36.479Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -76320,8 +76321,8 @@
       "title": "Technical Construction Intelligence: crazycodeboy/react-native-splash-screen Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-crazycodeboy-react-native-splash-screen-technical-construction-intelligence-craz.md",
       "repository": "crazycodeboy/react-native-splash-screen",
-      "content_hash": "29f9263d41bff5f0730b73a42eb10797fb21d7587d6b13ddee83b67032fd9c8c",
-      "created_at": "2026-12-17T04:08:34.124Z"
+      "content_hash": "321b22641f7389d4756e7f38da4cd9e5cf8d459e73afb2586a6e1fb19f40a8ff",
+      "created_at": "2026-12-20T14:59:41.931Z"
     },
     "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-lear": {
       "record_id": "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-lear",
@@ -76329,8 +76330,8 @@
       "title": "Technical Construction Intelligence: crazycodeboy-react-native-splash-screen-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-crazycodeboy-react-native-splash-screen-learnings-technical-construction-intelli.md",
       "repository": "crazycodeboy-react-native-splash-screen-learnings",
-      "content_hash": "fca050ff6f558a1bf0455b591f6e0be2e9d58cb55263726d06465718ff8314ba",
-      "created_at": "2026-12-17T04:08:48.971Z"
+      "content_hash": "65a2c5eda5c5d4899d06bad3b26be8543c1aceaead7aa160db27e09b6379c4f4",
+      "created_at": "2026-12-20T15:00:31.632Z"
     },
     "domain_intelligence-research-knowledge-intelligence-yvgude-lean-ctx-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-yvgude-lean-ctx-core-invariants",
@@ -81452,6 +81453,48 @@
       "repository": "kokonut-labs-kokonutui-learnings",
       "content_hash": "a51867a3d60466a3e1c2f0a742565efb1965874bd2d14bc5d433665e939f5ff1",
       "created_at": "2026-12-20T14:04:02.501Z"
+    },
+    "DOM-H-95BF1859": {
+      "record_id": "DOM-H-95BF1859",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "H",
+          "id": "technical_construction",
+          "name": "Technical Construction Intelligence"
+        }
+      ],
+      "title": "android): resolve the current activity through the React application context",
+      "content": "When implementing operations in `android/src/newarch/java/org/devio/rn/splashscreen/SplashScreenModule.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in crazycodeboy/react-native-splash-screen. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "3435388ced79754adef37088923f8eff7d2205608ae476b3a73f3494cc9bc6c4",
+      "summary": "Prevents defects observed in production commit `e36b94ca`: android): resolve the current activity through the React application context. Unv -> When implementing operations in `android/src/newarch/java/org/devio/rn/splashscreen/SplashScreenModule.java`, engineers MUST enforce rigorou",
+      "provenance": {
+        "source_uri": "project://crazycodeboy-react-native-splash-screen/crazycodeboy-react-native-splash-screen-learnings.md",
+        "source_version": "b616fdf9",
+        "observed_at": "2026-12-20T14:59:38.921Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (crazycodeboy-react-native-splash-screen)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of crazycodeboy-react-native-splash-screen"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "H"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.81,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-20T15:00:29.040Z"
     }
   }
 }

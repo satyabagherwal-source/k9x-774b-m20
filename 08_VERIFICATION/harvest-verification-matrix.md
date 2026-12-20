@@ -20600,3 +20600,6 @@
 | `CYCLE-20261220-2N13` | `2026-12-20T14:03:49.143Z` | `Open-Source-Legal/OpenContracts` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15147` | Yes (`589de96f...`) |
 | `CYCLE-20261220-KF9O` | `2026-12-20T14:17:38.892Z` | `czy0729/Bangumi` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/czy0729-bangumi-learnings.md` | Yes (`fe811c85...`) |
 | `CYCLE-20261220-3WBV` | `2026-12-20T14:32:47.467Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15148` | Yes (`49efd075...`) |
+| `CYCLE-20261220-2HBZ` | `2026-12-20T14:59:40.991Z` | `crazycodeboy/react-native-splash-screen` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15149` | Yes (`237859fa...`) |
+| `CYCLE-20261220-2MS3` | `2026-12-20T14:59:48.051Z` | `volcengine/OpenViking` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/volcengine-openviking-learnings.md` | Yes (`3fca1949...`) |
+| `CYCLE-2026-12-20-PROJ-EVOLVE` | `2026-12-20T15:00:29.191Z` | `crazycodeboy-react-native-splash-screen` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-95BF1859` [Domain H] | Yes (`3435388c...`) |

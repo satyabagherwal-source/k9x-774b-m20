@@ -21,8 +21,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-20T13:45:25.063Z",
-    "lastVerified": "2026-12-20T13:45:25.063Z",
+    "lastChecked": "2026-12-20T14:59:45.340Z",
+    "lastVerified": "2026-12-20T14:59:45.340Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-20T14:32:52.350Z",
-    "lastVerified": "2026-12-20T14:32:52.350Z",
+    "lastChecked": "2026-12-20T14:59:52.243Z",
+    "lastVerified": "2026-12-20T14:59:52.243Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1790,8 +1790,8 @@
     "officialUrl": "https://github.com/zama-ai/tfhe-rs",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-20T06:36:14.846Z",
-    "lastVerified": "2026-12-20T06:36:14.846Z",
+    "lastChecked": "2026-12-20T14:59:40.324Z",
+    "lastVerified": "2026-12-20T14:59:40.324Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zama-ai-tfhe-rs",
@@ -4361,9 +4361,9 @@
   "go-eagle-eagle": {
     "name": "eagle",
     "officialUrl": "https://github.com/go-eagle/eagle",
-    "lastChecked": "2026-12-19T10:25:34.297Z",
+    "lastChecked": "2026-12-20T14:59:37.810Z",
     "revisionIdentifier": "b1301b09",
-    "lastVerified": "2026-12-19T10:25:34.297Z"
+    "lastVerified": "2026-12-20T14:59:37.810Z"
   },
   "erikgrinaker-toydb": {
     "name": "toydb",
@@ -5040,14 +5040,14 @@
     "officialUrl": "https://github.com/crazycodeboy/react-native-splash-screen",
     "sourceType": "github",
     "technology": "Java",
-    "lastChecked": "2026-12-17T04:08:31.715Z",
-    "lastVerified": "2026-12-17T04:08:31.715Z",
+    "lastChecked": "2026-12-20T14:59:38.769Z",
+    "lastVerified": "2026-12-20T14:59:38.769Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-crazycodeboy-react-native-splash-screen",
-    "contentHash": "94cee57ed05e66cf81ea2027e804125e255716ade72a95e2276c73e446a4c8f3",
+    "contentHash": "237859fa55d0b5ae0c10423eec25e44dd0d66648188ae2c71abe958eda9b6cbb",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -6339,9 +6339,9 @@
   "silasmarvin-lsp-ai": {
     "name": "lsp-ai",
     "officialUrl": "https://github.com/SilasMarvin/lsp-ai",
-    "lastChecked": "2026-12-18T22:02:45.483Z",
+    "lastChecked": "2026-12-20T14:59:30.317Z",
     "revisionIdentifier": "1e910a8c",
-    "lastVerified": "2026-12-18T22:02:45.483Z"
+    "lastVerified": "2026-12-20T14:59:30.317Z"
   },
   "hf-nomic-ai-nomic-embed-text-v1.5": {
     "name": "nomic-ai/nomic-embed-text-v1.5",
@@ -7711,14 +7711,14 @@
     "officialUrl": "https://github.com/volcengine/OpenViking",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-19T06:58:19.366Z",
-    "lastVerified": "2026-12-19T06:58:19.366Z",
+    "lastChecked": "2026-12-20T14:59:47.114Z",
+    "lastVerified": "2026-12-20T14:59:47.114Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-volcengine-openviking",
-    "contentHash": "0188d135196cae4da6fdba4d7bcc4b077b4f4b7705534495d071cf1f5fefc8a7",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 7,
+    "contentHash": "3fca19492ce68bb3d227b92e0b2d8eaee1b74752a843eb0d85d6bca3fb33ef44",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -9765,9 +9765,9 @@
   "magnetoid-seo-crawler": {
     "name": "SEO-Crawler",
     "officialUrl": "https://github.com/magnetoid/SEO-Crawler",
-    "lastChecked": "2026-12-14T22:29:29.641Z",
+    "lastChecked": "2026-12-20T14:59:32.805Z",
     "revisionIdentifier": "ebce8aa942",
-    "lastVerified": "2026-12-14T22:29:29.641Z"
+    "lastVerified": "2026-12-20T14:59:32.805Z"
   },
   "infinitary-labs-infinitary-apps": {
     "name": "infinitary-labs/infinitary-apps",

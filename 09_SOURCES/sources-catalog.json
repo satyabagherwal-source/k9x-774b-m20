@@ -1603,10 +1603,10 @@
     "repository": "volcengine/OpenViking",
     "platform": "github",
     "sourceUrl": "https://github.com/volcengine/OpenViking",
-    "sourceVersion": "e93e6393",
+    "sourceVersion": "4a94e6f3",
     "license": "AGPL-3.0",
-    "contentHash": "0188d135196cae4da6fdba4d7bcc4b077b4f4b7705534495d071cf1f5fefc8a7",
-    "lastHarvestedAt": "2026-12-19T06:58:21.612Z",
+    "contentHash": "3fca19492ce68bb3d227b92e0b2d8eaee1b74752a843eb0d85d6bca3fb33ef44",
+    "lastHarvestedAt": "2026-12-20T14:59:48.057Z",
     "learningId": "learn-github-volcengine-openviking"
   },
   "saffsanity-sill": {
@@ -5403,10 +5403,10 @@
     "repository": "crazycodeboy/react-native-splash-screen",
     "platform": "github",
     "sourceUrl": "https://github.com/crazycodeboy/react-native-splash-screen",
-    "sourceVersion": "33306ccb",
+    "sourceVersion": "b616fdf9",
     "license": "MIT",
-    "contentHash": "94cee57ed05e66cf81ea2027e804125e255716ade72a95e2276c73e446a4c8f3",
-    "lastHarvestedAt": "2026-12-17T04:08:33.477Z",
+    "contentHash": "237859fa55d0b5ae0c10423eec25e44dd0d66648188ae2c71abe958eda9b6cbb",
+    "lastHarvestedAt": "2026-12-20T14:59:40.996Z",
     "learningId": "learn-github-crazycodeboy-react-native-splash-screen"
   },
   "dnscontrol-dnscontrol": {

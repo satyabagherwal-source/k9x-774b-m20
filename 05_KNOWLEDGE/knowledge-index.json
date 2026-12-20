@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-20T14:33:01.531Z",
+  "last_updated": "2026-12-20T15:00:36.883Z",
   "total_verified_learnings": 9372,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38802,
+  "total_items": 38807,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113546,10 +113546,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-volcengine-openviking-technical-construction-intelligence-volcengine-openviking-.md",
       "title": "Technical Construction Intelligence: volcengine/OpenViking Core Invariants",
       "repository": "volcengine/OpenViking",
-      "source_version": "e93e6393",
-      "content_hash": "325156bb837457e7cd8a8d7ce29a5e83426202ee1a90bf6ce4f14a1cc555ed89",
+      "source_version": "4a94e6f3",
+      "content_hash": "eefc5069b0b89da9b35a39505a63973d4283bcd6055fb5784f727637b95c3d28",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T06:58:22.604Z"
+      "persisted_at": "2026-12-20T14:59:49.087Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-volcengine-openviking": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-volcengine-openviking",
@@ -113558,10 +113558,10 @@
       "relative_path": "08_VERIFICATION/volcengine-openviking-verification-protocol-empirical-defect-shield-for-volcengi.md",
       "title": "Verification Protocol: Empirical Defect Shield for volcengine/OpenViking",
       "repository": "volcengine/OpenViking",
-      "source_version": "81c17f25",
-      "content_hash": "ff9e7232276ec5f2367183904cb364878f9d4ae999592b5f4496e82dab40bac6",
+      "source_version": "4a94e6f3",
+      "content_hash": "456d519aedfb96c87d0dbce9b3e684610a37355d48fd97c051deee305fa64d47",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T00:50:32.009Z"
+      "persisted_at": "2026-12-20T14:59:49.406Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-qwen-image-2-1-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-qwen-image-2-1-learnings-core-invar",
@@ -113607,9 +113607,9 @@
       "title": "Technical Construction Intelligence: volcengine-openviking-learnings Core Invariants",
       "repository": "volcengine-openviking-learnings",
       "source_version": "HEAD",
-      "content_hash": "cb3cbd56b542d2a96e0548571e67767d78414acbe948ff9e842154ba4887d9f9",
+      "content_hash": "d1b73c175443bb43acb1d900b24f99f38dc0a53ac7b0382625489718c0f11d53",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T00:50:38.301Z"
+      "persisted_at": "2026-12-20T15:00:33.733Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-volcengine-openviking-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-volcengine-openviking-learning",
@@ -113619,9 +113619,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for volcengine-openviking-learnings",
       "repository": "volcengine-openviking-learnings",
       "source_version": "HEAD",
-      "content_hash": "8677eb7c3379e4416817ecd1fc71cdc1ddd52419103f851c23656d0ab7cf5552",
+      "content_hash": "d5dd6c42a3196a15827ee026d0b6413189f47a0e7916494da62aa09a32957bb6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T00:50:38.592Z"
+      "persisted_at": "2026-12-20T15:00:34.143Z"
     },
     "domain_intelligence-research-knowledge-intelligence-akhilaaa3-jev-omni-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-akhilaaa3-jev-omni-core-invariants",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "c5fd327fa5b092a8749510e33af04c61466fd1ab31a65173f0116a1687d015e1",
+      "content_hash": "3cf0df7596c13722e70f851819bd2b548b4b0d4a64bbb985eacdabbc6747d6b0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T14:32:58.313Z"
+      "persisted_at": "2026-12-20T15:00:36.479Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "21a9faa26210541e7c30b649392203d65e99e026f945539790ceb87d929d15a3",
+      "content_hash": "b70b5c35e777e0959a8b633695eb0a89d19d07059ea4f58fe0c111ca62924e6d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T14:32:58.753Z"
+      "persisted_at": "2026-12-20T15:00:36.883Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -255426,8 +255426,8 @@
       "slug": "volcengine-openviking",
       "platform": "github",
       "source_url": "https://github.com/volcengine/OpenViking",
-      "source_version": "e93e6393",
-      "content_hash": "0188d135196cae4da6fdba4d7bcc4b077b4f4b7705534495d071cf1f5fefc8a7",
+      "source_version": "4a94e6f3",
+      "content_hash": "3fca19492ce68bb3d227b92e0b2d8eaee1b74752a843eb0d85d6bca3fb33ef44",
       "dossier_path": "07_PROJECT_LEARNING/volcengine-openviking-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/volcengine-openviking-learnings.md",
       "promoted_rules": [
@@ -255562,7 +255562,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T06:58:21.001Z",
+      "verified_at": "2026-12-20T14:59:47.620Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -498263,8 +498263,8 @@
       "slug": "crazycodeboy-react-native-splash-screen",
       "platform": "github",
       "source_url": "https://github.com/crazycodeboy/react-native-splash-screen",
-      "source_version": "33306ccb",
-      "content_hash": "94cee57ed05e66cf81ea2027e804125e255716ade72a95e2276c73e446a4c8f3",
+      "source_version": "b616fdf9",
+      "content_hash": "237859fa55d0b5ae0c10423eec25e44dd0d66648188ae2c71abe958eda9b6cbb",
       "dossier_path": "07_PROJECT_LEARNING/crazycodeboy-react-native-splash-screen-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/crazycodeboy-react-native-splash-screen-learnings.md",
       "promoted_rules": [
@@ -498277,6 +498277,11 @@
           "number": 14533,
           "title": "add cross-link to awesome-mobile-agent-skills",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15149,
+          "title": "resolve the current activity through the React application context",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -498284,7 +498289,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T04:08:33.098Z",
+      "verified_at": "2026-12-20T14:59:40.338Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -498339,9 +498344,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for crazycodeboy-react-native-splash-screen-learnings",
       "repository": "crazycodeboy-react-native-splash-screen-learnings",
       "source_version": "HEAD",
-      "content_hash": "476da3c8eb2f4d27b759cbe648bad25b10964e3d4a39ff8a5daa9e8703398563",
+      "content_hash": "bd000eb3d6be657710cc2e59f9aeab563fc7c1c60d9a3bfa42fb4bd0947c69e5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T04:08:49.258Z"
+      "persisted_at": "2026-12-20T15:00:32.123Z"
     },
     "domain_intelligence-content-information-intelligence-crazycodeboy-react-native-splash-screen-learnin": {
       "item_id": "domain_intelligence-content-information-intelligence-crazycodeboy-react-native-splash-screen-learnin",
@@ -521832,10 +521837,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-crazycodeboy-react-native-splash-screen-technical-construction-intelligence-craz.md",
       "title": "Technical Construction Intelligence: crazycodeboy/react-native-splash-screen Core Invariants",
       "repository": "crazycodeboy/react-native-splash-screen",
-      "source_version": "33306ccb",
-      "content_hash": "29f9263d41bff5f0730b73a42eb10797fb21d7587d6b13ddee83b67032fd9c8c",
+      "source_version": "b616fdf9",
+      "content_hash": "321b22641f7389d4756e7f38da4cd9e5cf8d459e73afb2586a6e1fb19f40a8ff",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T04:08:34.124Z"
+      "persisted_at": "2026-12-20T14:59:41.931Z"
     },
     "rule-14534": {
       "learning_id": "rule-14534",
@@ -521909,9 +521914,9 @@
       "title": "Technical Construction Intelligence: crazycodeboy-react-native-splash-screen-learnings Core Invariants",
       "repository": "crazycodeboy-react-native-splash-screen-learnings",
       "source_version": "HEAD",
-      "content_hash": "fca050ff6f558a1bf0455b591f6e0be2e9d58cb55263726d06465718ff8314ba",
+      "content_hash": "65a2c5eda5c5d4899d06bad3b26be8543c1aceaead7aa160db27e09b6379c4f4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T04:08:48.971Z"
+      "persisted_at": "2026-12-20T15:00:31.632Z"
     },
     "candidate_directive-crypto-format-actual-key-type-on-error": {
       "item_id": "candidate_directive-crypto-format-actual-key-type-on-error",
@@ -542329,13 +542334,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-44A8-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-3NQY-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "4e36ea3507de81c4d97c5bf4e375afb22fb27092e08af5d9f837a18a47c4cc09",
+      "content_hash": "e1c985d5bfc763ef1dbf29fcad404626a93f3643959fe84d6b100443dd5957a5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T14:32:57.777Z"
+      "persisted_at": "2026-12-20T15:00:35.963Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -544872,6 +544877,68 @@
       "content_hash": "0bb66f7b398c24a2a5568693d31737d548272e11aa80f653d1b611268bac8eb5",
       "domain_letter": "H",
       "persisted_at": "2026-12-20T14:32:54.627Z"
+    },
+    "rule-15149": {
+      "learning_id": "rule-15149",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15149,
+      "title": "resolve the current activity through the React application context",
+      "source_url": "https://github.com/crazycodeboy/react-native-splash-screen",
+      "source_version": "b616fdf9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T14:59:40.338Z"
+    },
+    "candidate_directive-resolve-the-current-activity-through-the-react-application-context": {
+      "item_id": "candidate_directive-resolve-the-current-activity-through-the-react-application-context",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2HOS-resolve-the-current-activity-through-the-react-application-context.md",
+      "title": "resolve the current activity through the React application context",
+      "repository": "crazycodeboy/react-native-splash-screen",
+      "source_version": "b616fdf9",
+      "content_hash": "15a5f3b0bfec3fcfc758c5c142d5e1d155a9b796638cde0a569c3a96a3182f3f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T14:59:41.453Z"
+    },
+    "candidate_directive-add-opt-in-instance-local-content-cache": {
+      "item_id": "candidate_directive-add-opt-in-instance-local-content-cache",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2N7V-add-opt-in-instance-local-content-cache.md",
+      "title": "add opt-in instance-local content cache",
+      "repository": "volcengine/OpenViking",
+      "source_version": "4a94e6f3",
+      "content_hash": "016d00fba700b52b1feeceec8c112edcafcf95409f8511ce0c0d680fb54e9486",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-20T14:59:48.620Z"
+    },
+    "candidate_directive-android-resolve-the-current-activity-through-the-react-application-context": {
+      "item_id": "candidate_directive-android-resolve-the-current-activity-through-the-react-application-context",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3JYD-android-resolve-the-current-activity-through-the-react-application-context.md",
+      "title": "android): resolve the current activity through the React application context",
+      "repository": "crazycodeboy-react-native-splash-screen-learnings",
+      "source_version": "HEAD",
+      "content_hash": "97f36ea9b1c89db9f8bf16c324aa1b720b8df252be132493fd2e2930d262fad9",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T15:00:31.046Z"
+    },
+    "candidate_directive-vikingfs-add-opt-in-instance-local-content-cache": {
+      "item_id": "candidate_directive-vikingfs-add-opt-in-instance-local-content-cache",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3LM2-vikingfs-add-opt-in-instance-local-content-cache.md",
+      "title": "vikingfs): add opt-in instance-local content cache",
+      "repository": "volcengine-openviking-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c892340918d8ebed40120a5f923adde754ca798731d5180bfc84cc44330416bd",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-20T15:00:33.194Z"
     }
   },
   "ai-builder-brain": {

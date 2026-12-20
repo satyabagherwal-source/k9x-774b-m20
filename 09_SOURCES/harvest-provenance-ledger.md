@@ -20633,3 +20633,6 @@ Every entry in this ledger must capture:
 | `learn-github-open-source-legal-opencontracts` | `https://github.com/Open-Source-Legal/OpenContracts` | `e9cedfc2` | Multi-dimensional audit evidence | 2026-12-20T14:03:49.149Z |
 | `learn-github-czy0729-bangumi` | `https://github.com/czy0729/Bangumi` | `d8772b36` | Multi-dimensional audit evidence | 2026-12-20T14:17:38.900Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `66aa6d4b` | Multi-dimensional audit evidence | 2026-12-20T14:32:47.474Z |
+| `learn-github-crazycodeboy-react-native-splash-screen` | `https://github.com/crazycodeboy/react-native-splash-screen` | `b616fdf9` | Multi-dimensional audit evidence | 2026-12-20T14:59:40.996Z |
+| `learn-github-volcengine-openviking` | `https://github.com/volcengine/OpenViking` | `4a94e6f3` | Multi-dimensional audit evidence | 2026-12-20T14:59:48.057Z |
+| `learn-dom-h-95bf1859` | `project://crazycodeboy-react-native-splash-screen` | `b616fdf9` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crazycodeboy-react-native-splash-screen-learnings.md` | 2026-12-20T15:00:29.191Z |

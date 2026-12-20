@@ -4,24 +4,24 @@
 {
   "source_repository": "volcengine/OpenViking",
   "source_url": "https://github.com/volcengine/OpenViking",
-  "source_version": "e93e6393",
+  "source_version": "4a94e6f3",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-19T06:58:22.099Z",
+  "timestamp": "2026-12-20T14:59:48.619Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-volcengine-openviking",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [volcengine/OpenViking](https://github.com/volcengine/OpenViking) (Revision: `e93e6393`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-19T06:58:22.099Z`  
+> **Provenance**: Harvested from [volcengine/OpenViking](https://github.com/volcengine/OpenViking) (Revision: `4a94e6f3`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-20T14:59:48.619Z`  
 > **Learning ID**: `learn-github-volcengine-openviking`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 77%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 84%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from volcengine/OpenViking:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/volcengine-openviking-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/volcengine/OpenViking](https://github.com/volcengine/OpenViking))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T06:58:19.366Z  
+> **Harvest Timestamp**: 2026-12-20T14:59:47.114Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Self-evolving Context Database for AI Agents. Unify Agent Memory, Knowledge RAG and Skills.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 43846 stars
+- **Stars / Engagement**: 43887 stars
 
 ---
 
@@ -1313,857 +1313,329 @@ async def run_cached_scenario(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2e3a9e7c` (2026-12-18)
-**Commit Message**: fix(compile): keep task and run statuses consistent on failure (#9545)
+### Incident Patch 1: `4a94e6f3` (2026-12-19)
+**Commit Message**: perf(vikingfs): add opt-in instance-local content cache (#7454)
 
-* fix(compile): finalize run history when external task cleanup fails
+* perf(storage): read first and only stat when the read came back empty
 
-* fix(compile): record failed runs without rolling back output during cleanup fallback
+Upstream refactored read_file into read_file_bytes/_read_bytes; move the
+read-first probe into _read_bytes so the not-found and directory contracts
+still hold for backends that return empty bytes or raise a plugin error.
 
-* fix(compile): keep task failure independent of run history writes
+* perf(viking_fs): cache memory file reads behind the read-first path
 
-**File**: `openviking/service/compile/targets.py` (modified, +14/-0)
+Hold decoded file text in a TTL/LRU cache keyed by account+uri, checked
+after ACL authorization and invalidated on write, append, rm, mv and cp.
+Served reads skip _uri_to_path and the AGFS read; slicing stays per call.
+
+* fix(vikingfs): make content cache opt-in and instance-safe
+
+* fix(vikingfs): close content cache review gaps
+
+* fix(vikingfs): address remaining content cache regressions
+
+* fix(vikingfs): preserve root agent namespace restore
+
+* perf(vikingfs): avoid scans on single-file cache invalidation
+
+Skip cache path work while disabled, use exact invalidation for single-file mutations, and keep the cache-hit path to a single lock acquisition without weakening in-flight read protection.
+
+* test(storage): add end-to-end content cache performance UT
+
+--
+
+**File**: `docs/en/operate/storage/storage-and-cache.md` (modified, +15/-0)
 ```diff
-@@ -1013,6 +1013,20 @@ async def get_run(
-         runs = await self._store.list_runs(account_id, owner_user_id, compile_name, task_id=task_id)
-         return runs[0] if runs else None
+@@ -148,6 +148,21 @@ Query results live in HASH buckets (`{<service_name>}:ov:cache:v1:<path_key>:<op
  
-+    async def record_run_failure(self, task: TaskRecord, message: str) -> None:
-+        """Save the sanitized error for a running named compile without restoring its output."""
-+        name = self._compile_name(task)
-+        if not name:
-+            return
-+        await self._store.update_run(
-+            task.account_id,
-+            self._owner_user_id(task),
-+            name,
-+            task.task_id,
-+            {"status": "failed", "finished_at": time.time(), "error": message},
-+            expected={"status": "running"},
-+        )
+ ---
+ 
++## VikingFS Content Body Cache
 +
-     async def cancel_queued_run(self, task: TaskRecord) -> None:
-         meta = (task.meta.get("request") or {}).get("compile") or {}
-         name, owner = meta.get("compile_name"), meta.get("owner_user_id")
-```
-
-**File**: `openviking/service/external_task/service.py` (modified, +18/-9)
-```diff
-@@ -470,24 +470,33 @@ def is_recoverable_delivery_error(error: BaseException) -> bool:
-     async def settle_failed(
-         self, task_id: str, account_id: str, user_id: str, failure: BaseException
-     ) -> bool:
--        """Persist a terminal compile failure so its delivery can be ACKed."""
-+        """Record an escaped Compile failure in history and Task without retrying cleanup."""
-         tracker = get_task_tracker()
-         try:
--            task = await tracker.get(task_id, account_id=account_id, user_id=user_id)
-+            task = await tracker.get_durable_task(task_id, account_id=account_id, user_id=user_id)
-             if task is None:
-                 return True
-             if task.task_type != "compile":
-                 return False  # keep connector deliveries on their existing path
-             if task.is_terminal() or task.result is not None or task.error is not None:
-                 return True
-+            # Cleanup can fail with a different error from the original submission.
-+            original = task.auth.get("external_cleanup_failure") or {}
-+            code = original.get("code") or getattr(failure, "code", None) or "INTERNAL"
-+            message = sanitize_error(
-+                original.get("message") or str(failure) or type(failure).__name__
-+            )
-+            lifecycle = getattr(self._providers.get("compile"), "lifecycle", None)
-+            if lifecycle is not None:
-+                try:
-+                    await lifecycle.record_run_failure(task, message)
-+                except Exception as exc:
-+                    logger.warning(
-+                        "Failed to update Compile run history",
-+                        extra={"task_id": task_id, "error_type": type(exc).__name__},
-+                    )
-             await tracker.fail(
--                task_id,
--                self._format_error(
--                    getattr(failure, "code", None) or "INTERNAL",
--                    sanitize_error(str(failure) or type(failure).__name__),
--                ),
--                account_id=account_id,
--                user_id=user_id,
-+                task_id, self._format_error(code, message), account_id=account_id, user_id=user_id
-             )
-             return True
-         except Exception:
-```
-
-**File**: `tests/service/test_compile_configuration_lifecycle.py` (modified, +11/-3)
-```diff
-@@ -1315,7 +1315,7 @@ async def test_unsuccessful_runs_preserve_baseline_and_redact_persisted_errors(
-         (None, "UNAUTHENTICATED"),
-     ],
- )
--@pytest.mark.parametrize("reentry", ["none", "before_cancel", "during_finish"])
-+@pytest.mark.parametrize("reentry", ["none", "before_cancel", "during_finish", "cleanup_failure"])
- async def test_runtime_auth_rejection_finishes_run_without_resubmission(
-     setup, registered, monkeypatch, tmp_path, http_status, code, reentry
- ):
-@@ -1361,7 +1361,7 @@ async def test_runtime_auth_rejection_finishes_run_without_resubmission(
-                 **owner,
-             )
-             failure = None
--        if reentry != "none":
-+        if reentry in {"before_cancel", "during_finish"}:
-             method = "on_cancel" if reentry == "before_cancel" else "on_finish"
-             with monkeypatch.context() as interruption:
-                 interruption.setattr(
-@@ -1388,14 +1388,22 @@ async def test_runtime_auth_rejection_finishes_run_without_resubmission(
-             provider = restarted
-             external.register(provider)
-             failure = None
--        await external.cancel_recovered(task.task_id, failure=failure, **owner)
-+        if reentry == "cleanup_failure":
-+            provider.on_cancel = AsyncMock(side_effect=ValueError("cleanup failed"))
-+            with pytest.raises(ValueError, match="cleanup failed") as cleanup:
-+                await external.cancel_recovered(task.task_id, failure=failure, **owner)
-+            assert await external.settle_failed(task.task_id, failure=cleanup.value, **owner)
-+            setup.fs.restore.assert_not_awaited()
-+        else:
-+            await external.cancel_recovered(task.task_id, failure=failure, **owner)
-         submit.assert_not_awaited()
-         cancel.assert_not_awaited()
-         assert request.await_count == 1
-         durable = await tracker.get(task.task_id, **owner)
-         run = await setup.store.get_run("acme", "alice", name, task.task_id)
-         assert durable is not None and run is not None
-         assert durable.status is TaskStatus.FAILED and run["status"] == "failed"
-+        assert durable.error == f"{code}: {message}"
-         assert run["error"] == message and run["finished_at"] is not None
-     finally:
-         await tracker.close()
-```
-
----
-
-### Incident Patch 2: `4bd1721d` (2026-12-18)
-**Commit Message**: fix(reindex): align inventory and summary handling with add_resource (#9499)
-
-* fix(reindex): avoid count-based inventory scans
-
-Read reindex inventories with the same updated-at pagination used by AddResource, remove executor-level retries, and retain SQL null-timestamp orphan recovery.
-
-Co-authored-by: TRAE CLI <[REDACTED_EMAIL]>
-Co-authored-by: TRAE CLI <[REDACTED_EMAIL]>
-
-* fix(resources): fall back to body embedding on summary model errors
-
-Co-authored-by: TRAE CLI <[REDACTED_EMAIL]>
-
-* refactor(resources): report summary fallback through warnings only
-
-Co-authored-by: TRAE CLI <[REDACTED_EMAIL]>
-
-* chore: remove documentation changes from reindex fix
-
-Co-authored-by: TRAE CLI <[REDACTED_EMAIL]>
-
-* chore: update reindex test imports after module move
-
-Co-authored-by: TRAE CLI <[REDACTED_EMAIL]>
-
-* fix(reindex): address inventory recovery and summary fallback regressions
-
-Co-authored-by: TRAE CLI <[REDACTED_EMAIL]>
-
-* perf(reindex): skip known-uri recovery before a full inventory page
-
-Co-authored-by: TRAE CLI <[REDACTED_EMAIL]>
-
-* refactor(reindex): 清理无依赖废弃代码并严格精简单测
-
-移除 reindex 去掉重试后已无生产调用方的 VikingDB retry 指标链路，以及历史遗留的零调用方方法 get_l2_diff_records_under_uri；同时按单测精简规范删除 PR #9499 新
-
-**File**: `openviking/metrics/collectors/vikingdb_operations.py` (modified, +17/-22)
-```diff
-@@ -1,7 +1,7 @@
- # Copyright (c) 2026 Beijing Volcano Engine Technology Co., Ltd.
- # SPDX-License-Identifier: AGPL-3.0
++`storage.agfs.content_cache` is an opt-in, process-local LRU+TTL cache for complete text bodies read through `VikingFS.read_file`. It runs only after URI resolution and ACL/namespace checks, so authorization and account results are never cached. Reads with `with_meta=True` or `max_bytes` always bypass it, and writes, deletes, copies, moves, snapshots, account cleanup, and direct AGFS mutations invalidate affected entries.
++
++| Field | Default | Meaning |
++| --- | --- | --- |
++| `enabled` | `false` | Enable the text-body cache for each `VikingFS` instance |
++| `ttl_seconds` | `600` | Cache entry lifetime in seconds (finite positive float) |
++| `max_entries` | `4096` | Maximum number of cached entries per instance |
++| `max_entry_bytes` | `262144` | Maximum UTF-8 body size eligible for caching |
++
++> **Single-process / single-writer only:** The cache lives in the current Python process and is never synchronized across processes or replicas. Enable it only for single-process, single-writer deployments without external writes that bypass OpenViking. Keep it disabled for multi-replica deployments or when writes must be immediately consistent everywhere.
++
++---
++
+ ## PostgreSQL QueueFS
  
--"""Event collector for VectorDB operation outcomes, latency, and retries."""
-+"""Event collector for VectorDB operation outcomes and latency."""
+ PostgreSQL QueueFS persists queues, messages, and consumer leases in PostgreSQL so multiple server/worker instances sharing a writable primary and `service_name` can compete to consume the same queue.
+```
+
+**File**: `docs/en/reference/config/server.md` (modified, +6/-1)
+```diff
+@@ -283,11 +283,16 @@ Single-host deployments use `local` file/vector storage with a unified `storage.
+       <td>Local data root directory</td>
+     </tr>
+     <tr>
+-      <td class="ov-group" rowspan="7"><code>storage.agfs</code></td>
++      <td class="ov-group" rowspan="8"><code>storage.agfs</code></td>
+       <td class="ov-key"><code>backend</code></td>
+       <td class="ov-def"><code>"local"</code></td>
+       <td><code>"local"</code>, <code>"local_to_nas"</code> (parallel NAS grep), <code>"s3"</code>, <code>"memory"</code></td>
+     </tr>
++    <tr>
++      <td class="ov-key"><code>content_cache</code></td>
++      <td class="ov-def"><code>enabled: false</code></td>
++      <td>Optional per-<code>VikingFS</code> text-body LRU+TTL cache (<code>ttl_seconds: 600</code>, <code>max_entries: 4096</code>, <code>max_entry_bytes: 262144</code>); single-process / single-writer only, never caches ACL/account checks, and <code>with_meta</code> / <code>max_bytes</code> bypass it</td>
++    </tr>
+     <tr>
+       <td class="ov-key"><code>s3.*</code></td>
+       <td class="ov-def">—</td>
+```
+
+**File**: `docs/zh/operate/storage/storage-and-cache.md` (modified, +15/-0)
+```diff
+@@ -148,6 +148,21 @@ OpenViking -> RAGFS / MountableFS
  
+ ---
+ 
++## VikingFS 正文缓存
++
++`storage.agfs.content_cache` 是面向 `VikingFS.read_file` 完整文本正文的可选进程内 LRU+TTL 缓存。每次读取仍先执行 URI 解析和 ACL/namespace 校验，再查询缓存，因此不会缓存鉴权或账号结果；`with_meta=True` 与 `max_bytes` 读取始终绕过缓存。写入、删除、复制、移动、快照恢复、账号清理以及底层 AGFS 直写都会使受影响条目失效。
++
++| 配置项 | 默认值 | 说明 |
++| --- | --- | --- |
++| `enabled` | `false` | 为每个 `VikingFS` 实例启用文本正文缓存 |
++| `ttl_seconds` | `600` | 缓存项存活时间（秒，有限正浮点数） |
++| `max_entries` | `4096` | 每个实例最多缓存的条目数 |
++| `max_entry_bytes` | `262144` | 单条正文可缓存的最大 UTF-8 字节数 |
++
++> **仅限单进程 / 单写者：** 该缓存只存在于当前 Python 进程内，不会跨进程或跨副本同步。仅建议在单进程、单写者且没有绕开 OpenViking 的外部直写时开启；多副本部署或要求写入后立即全局一致时应保持关闭。
++
++---
++
+ ## PostgreSQL QueueFS
+ 
+ PostgreSQL QueueFS 将队列、消息和消费者租约持久化到 PostgreSQL，支持连接同一可写主库且共享 `service_name` 的多实例竞争消费。
+```
+
+**File**: `docs/zh/reference/config/server.md` (modified, +6/-1)
+```diff
+@@ -283,11 +283,16 @@ openviking-server --config /path/to/ov.conf
+       <td>本地数据根目录</td>
+     </tr>
+     <tr>
+-      <td class="ov-group" rowspan="7"><code>storage.agfs</code></td>
++      <td class="ov-group" rowspan="8"><code>storage.agfs</code></td>
+       <td class="ov-key"><code>backend</code></td>
+       <td class="ov-def"><code>"local"</code></td>
+       <td><code>"local"</code>、<code>"local_to_nas"</code>（NAS 并行 grep）、<code>"s3"</code>、<code>"memory"</code></td>
+     </tr>
++    <tr>
++      <td class="ov-key"><code>content_cache</code></td>
++      <td class="ov-def"><code>enabled: false</code></td>
++      <td>可选的按 <code>VikingFS</code> 实例隔离的文本正文 LRU+TTL 缓存（<code>ttl_seconds: 600</code>、<code>max_entries: 4096</code>、<code>max_entry_bytes: 262144</code>）；仅限单进程/单写者，不缓存 ACL/账号校验结果，<code>with_meta</code> 与 <code>max_bytes</code> 始终绕过</td>
++    </tr>
+     <tr>
+       <td class="ov-key"><code>s3.*</code></td>
+       <td class="ov-def">—</td>
+```
+
+**File**: `openviking/eval/ragas/playback.py` (modified, +1/-0)
+```diff
+@@ -245,6 +245,7 @@ def _init_backends(self) -> None:
+                 agfs=agfs_client,
+                 vector_store=vector_store,
+                 vlm_resolver=ClusterVLMResolver(lambda: config),
++                content_cache_config=agfs_config.content_cache,
+             )
+         self._vector_store = vector_store
+ 
+```
+
+**File**: `openviking/pyagfs/async_client.py` (modified, +134/-37)
+```diff
+@@ -5,9 +5,11 @@
  from __future__ import annotations
  
-@@ -22,33 +22,28 @@ class VikingDBOperationCollector(EventMetricCollector):
-     OPERATION_DURATION_SECONDS: ClassVar[str] = MetricCollector.metric_name(DOMAIN, "operation_duration", unit="seconds")
-     RECORDS_TOTAL: ClassVar[str] = MetricCollector.metric_name(DOMAIN, "records", unit="total")
-     SEARCH_RESULTS_TOTAL: ClassVar[str] = MetricCollector.metric_name(DOMAIN, "search_results", unit="total")
--    RETRIES_TOTAL: ClassVar[str] = MetricCollector.metric_name(DOMAIN, "retries", unit="total")
--    RETRY_DELAY_SECONDS: ClassVar[str] = MetricCollector.metric_name(DOMAIN, "retry_delay", unit="seconds")
--    SUPPORTED_EVENTS: ClassVar[frozenset[str]] = frozenset({"vikingdb.operation", "vikingdb.retry"})
-+    SUPPORTED_EVENTS: ClassVar[frozenset[str]] = frozenset({"vikingdb.operation"})
+ import asyncio
++import logging
++import weakref
+ from collections.abc import Iterator
+ from threading import Lock
+-from typing import Any, BinaryIO, Dict, List, Union
++from typing import Any, BinaryIO, Callable, ClassVar, Dict, List, Tuple, Union
  
-     def collect(self, registry=None) -> None:
-         return None
- 
-     def receive_hook(self, event_name: str, payload: dict, registry) -> None:
--        if event_name == "vikingdb.operation":
--            operation_labels = {key: str(payload.get(key) or "unknown") for key in (
--                "backend", "access_mode", "operation", "outcome", "error_source", "error_code", "error_category", "retryable",
--            )}
--            registry.inc_counter(self.OPERATIONS_TOTAL, labels=operation_labels, label_names=tuple(operation_labels))
--            duration_labels = {key: operation_labels[key] for key in ("backend", "access_mode", "operation", "outcome")}
--            registry.observe_histogram(self.OPERATION_DURATION_SECONDS, float(payload.get("duration_seconds") or 0.0), labels=duration_labels, label_names=tuple(duration_labels))
--            records = int(payload.get("records") or 0)
--            if records > 0:
--                labels = {"backend": operation_labels["backend"], "operation": operation_labels["operation"], "direction": str(payload.get("record_direction") or "unknown")}
--                registry.inc_counter(self.RECORDS_TOTAL, amount=records, labels=labels, label_names=tuple(labels))
--            search_results = int(payload.get("search_results") or 0)
--            if search_results > 0:
--                labels = {"backend": operation_labels["backend"], "search_type": str(payload.get("search_type") or "unknown")}
--                registry.inc_counter(self.SEARCH_RESULTS_TOTAL, amount=search_results, labels=labels, label_names=tuple(labels))
-+        if event_name != "vikingdb.operation":
-             return
--        labels = {key: str(payload.get(key) or "unknown") for key in ("backend", "operation", "error_source", "error_code")}
--        registry.inc_counter(self.RETRIES_TOTAL, labels=labels, label_names=tuple(labels))
--        registry.observe_histogram(self.RETRY_DELAY_SECONDS, float(payload.get("delay_seconds") or 0.0), labels=labels, label_names=tuple(labels))
-+        operation_labels = {key: str(payload.get(key) or "unknown") for key in (
-+            "backend", "access_mode", "operation", "outcome", "error_source", "error_code", "error_category", "retryable",
-+        )}
-+        registry.inc_counter(self.OPERATIONS_TOTAL, labels=operation_labels, label_names=tuple(operation_labels))
-+        duration_labels = {key: operation_labels[key] for key in ("backend", "access_mode", "operation", "outcome")}
-+        registry.observe_histogram(self.OPERATION_DURATION_SECONDS, float(payload.get("duration_seconds") or 0.0), labels=duration_labels, label_names=tuple(duration_labels))
-+        records = int(payload.get("records") or 0)
-+        if records > 0:
-+            labels = {"backend": operation_labels["backend"], "operation": operation_labels["operation"], "direction": str(payload.get("record_direction") or "unknown")}
-+            registry.inc_counter(self.RECORDS_TOTAL, amount=records, labels=labels, label_names=tuple(labels))
-+        search_results = int(payload.get("search_results") or 0)
-+        if search_results > 0:
-+            labels = {"backend": operation_labels["backend"], "search_type": str(payload.get("search_type") or "unknown")}
-+            registry.inc_counter(self.SEARCH_RESULTS_TOTAL, amount=search_results, labels=labels, label_names=tuple(labels))
- 
- 
- __all__ = ["VikingDBOperationCollector"]
-```
-
-**File**: `openviking/metrics/datasources/vikingdb.py` (modified, +1/-21)
-```diff
-@@ -39,7 +39,7 @@ def _exception_fields(error: Exception) -> tuple[str, str, str, str]:
- 
- 
- class VikingDBEventDataSource(EventMetricDataSource):
--    """Publish operation and retry events without coupling VectorDB code to a registry."""
-+    """Publish operation events without coupling VectorDB code to a registry."""
- 
-     @classmethod
-     def enter_operation(cls) -> tuple[bool, object, object]:
-@@ -110,25 +110,5 @@ def record_operation(
-                 payload["search_type"] = operation.removeprefix("search_") or "vector"
-         cls._emit("vikingdb.operation", payload)
- 
--    @classmethod
--    def record_retry(
--        cls,
--        *,
--        backend: str,
--        operation: str,
--        delay_seconds: float,
--        error: Exception | None = None,
--        error_source: str | None = None,
--        error_code: str | None = None,
--    ) -> None:
--        """Emit one extra retry attempt; the initial request is intentionally excluded."""
--        if error is not None:
--            error_source, error_code, _, _ = _exception_fields(error)
--        cls._emit("vikingdb.retry", {
--            "backend": str(backend or "unknown"), "operation": str(operation),
--            "error_source": str(error_source or "unknown"), "error_code": str(error_code or "UNKNOWN"),
--            "delay_seconds": max(0.0, float(delay_seconds)),
--        })
--
- 
- __all__ = ["VikingDBEventDataSource"]
-```
-
-**File**: `openviking/metrics/global_api.py` (modified, +0/-1)
-```diff
-@@ -299,7 +299,6 @@ def _handle(payload):
-         ("task.terminal", task_outcome_collector),
-         ("pathlock.recovery_blocked", pathlock_recovery_collector),
-         ("vikingdb.operation", vikingdb_operation_collector),
--        ("vikingdb.retry", vikingdb_operation_collector),
-     ):
-         router.register(event_name, _receiver(collector, event_name))
-     return router
-```
-
-**File**: `openviking/service/search/reindex.py` (modified, +61/-54)
-```diff
-@@ -30,7 +30,6 @@
-     uri_parts,
- )
- from openviking.core.namespace_policy import namespace_policy_for_uri
--from openviking.metrics.datasources.vikingdb import VikingDBEventDataSource
- from openviking.server.dependencies import get_service
- from openviking.server.identity import RequestContext
- from openviking.service.task.domain import TaskPatch, task_failure_to_error
-@@ -78,6 +77,15 @@
-     ".relations.json",
-     ".ovgitignore",
- }
-+_REINDEX_INVENTORY_OUTPUT_FIELDS = [
-+    "abstract",
-+    "context_type",
-+    "owner_user_id",
-+    "name",
-+    "description",
-+    "tags",
-+    "search_tags",
-+]
- 
- 
- # Trailing markers VikingFS appends when a directory has no generated .abstract.md/.overview.md
-@@ -1758,6 +1766,28 @@ async def _reindex_memory_vectors(
-         else:
-             file_uris = [uri]
- 
-+        expected_levels: dict[str, set[int]] = {}
-+        if root_is_dir:
-+            if not recursive:
-+                expected_levels[uri] = {0, 1}
-+            else:
-+                expected_levels = {directory_uri: set() for directory_uri in directory_uris}
-+                for entry in entries:
-+                    entry_uri = str(entry.get("uri") or "")
-+                    if not entry_uri:
-+                        continue
-+                    name = entry_uri.rsplit("/", 1)[-1]
-+                    parent = entry_uri.rsplit("/", 1)[0] if "/" in entry_uri else entry_uri
-+                    if name == ".abstract.md" and parent in expected_levels:
-+                        expected_levels[parent].add(0)
-+                    elif name == ".overview.md" and parent in expected_levels:
-+                        expected_levels[parent].add(1)
-+                expected_levels = {key: levels for key, levels in expected_levels.items() if levels}
-+            for file_uri in file_uris:
-+                expected_levels[file_uri] = {2}
-+        else:
-+            expected_levels[uri] = {2}
-+
-         # Read the complete V inventory before mutating any directory or file so a
-         # rate-limited or failed vector read never leaves partial directory writes.
-         if vector_inventory is None:
-@@ -1769,9 +1799,26 @@ async def _reindex_memory_vectors(
-                 ctx=self._content_owner_ctx(uri, ctx),
-                 recursive=root_is_dir and recursive,
-                 include_virtual_chunks=not root_is_dir,
-+                expected_levels=expected_levels,
-             )
-         else:
-             inventory = dict(vector_inventory)
-+            if len(inventory) >= 100:
-+                service = get_service()
-+                recover = getattr(
-+                    getattr(service, "vikingdb_manager", None),
-+                    "recover_missing_inventory_uris",
-+                    None,
-+                )
-+                if callable(recover):
-+                    recovered = await recover(
-+                        inventory,
-+                        expected_levels,
-+                        ctx=self._content_owner_ctx(uri, ctx),
-+                        output_fields=_REINDEX_INVENTORY_OUTPUT_FIELDS,
-+                    )
-+                    for record_id, record in recovered.items():
-+                        inventory.setdefault(record_id, record)
- 
-         if not root_is_dir:
-             for chunk_uri in sorted(
-@@ -2002,60 +2049,20 @@ async def _read_reindex_inventory(
-         recursive: bool,
-         include_direct_children: bool = False,
-         include_virtual_chunks: bool = False,
-+        expected_levels: Optional[Mapping[str, set[int]]] = None,
-     ) -> dict[str, dict[str, Any]]:
--        retry_delays = (0.0, 0.25, 1.0)
--        for attempt, delay in enumerate(retry_delays, start=1):
--            if delay:
--                await asyncio.sleep(delay)
--            try:
--                kwargs = {"include_direct_children": True} if include_direct_children else {}
--                if include_virtual_chunks:
--                    kwargs["include_virtual_chunks"] = True
--                return await vikingdb.get_reindex_inventory_under_uri(
--                    uri,
--                    ctx=ctx,
--                    output_fields=[
--                        "abstract",
--                        "context_type",
--                        "owner_user_id",
--                        "name",
--                        "description",
--                        "tags",
--                        "search_tags",
--                    ],
--                    recursive=recursive,
--                    **kwargs,
--                )
--            except asyncio.CancelledError:
--                raise
--            except Exception as exc:
--                incomplete = isinstance(exc, RuntimeError) and any(
--                    marker in str(exc)
--                    for marker in (
--                        "cursor ended after",
--                        "ended after",
--                        "records but count was",
--                    )
--                )
--                if attempt == len(retry_delays) or not (
-- 
-```
-
-**File**: `openviking/service/task/domain.py` (modified, +11/-0)
-```diff
-@@ -577,6 +577,17 @@ def finalize_task(task: TaskRecord, works: Iterable[WorkRecord]) -> bool:
-             task.error = "Task operation interrupted before its result was persisted"
-             task.status = TaskStatus.FAILED
-     if isinstance(task.result, dict):
-+        degradations = task.meta.get("semantic_degradations") or {}
-+        if degradations:
-+            warnings = list(task.result.get("warnings") or [])
-+            for uri, reason in sorted(degradations.items()):
-+                warning = sanitize_error(
-+                    f"{uri}: summary generation failed; raw-content embedding was enqueued "
-+                    f"({reason})"
-+                )
-+                if warning not in warnings:
-+                    warnings.append(warning)
-+            task.result["warnings"] = warnings
-         if (
-             task.task_type in {"pack_import", "pack_restore"}
-             and task.status == TaskStatus.COMPLETED
-```
-
-**File**: `openviking/storage/queuefs/semantic_executor.py` (modified, +61/-3)
-```diff
-@@ -20,7 +20,7 @@
- )
- from openviking.server.error_mapping import map_upstream_model_error
- from openviking.server.identity import RequestContext
--from openviking.service.task.domain import make_work_error
-+from openviking.service.task.domain import TaskPatch, make_work_error
  from openviking.service.task.tracker_concurrency import run_to_completion
- from openviking.service.task.work_index import (
-     bind_task_context,
-@@ -1252,6 +1252,7 @@ async def _file_summary_task(self, parent_uri: str, file_path: str) -> None:
-         file_name = file_path.split("/")[-1]
-         need_vectorize = True
-         semantic_succeeded = True
-+        fallback_reason = None
-         file_content = None
-         try:
-             summary_dict = None
-@@ -1298,7 +1299,33 @@ async def _file_summary_task(self, parent_uri: str, file_path: str) -> None:
-                 safe_path_for_log(str(file_path)),
-                 type(e).__name__,
-             )
--            self._handle_node_failure(file_path, e)
-+            if self._context_type == "resource" and self._write_embedding is None:
-+                from openviking.utils.embedding_utils import (
-+                    _coerce_text_file_content,
-+                    _is_text_content,
-+                    _looks_like_binary_bytes,
-+                    _resolve_resource_content_type,
-+                )
+ from openviking.storage.errors import InvalidPathLockRequestError
+@@ -16,6 +18,13 @@
+ from .protocols import AGFSSyncClientProtocol, CacheRuntimeHandleProtocol
+ 
+ _SYSTEM_ACCOUNT_ID = "_system"
++_MutationObserver = Callable[[str, Tuple[str, ...]], None]
++_MutationObserverEntry = tuple[
++    weakref.ReferenceType[Any],
++    weakref.ReferenceType[Any] | None,
++    _MutationObserver,
++]
++_logger = logging.getLogger(__name__)
+ 
+ 
+ def fs_ctx_from_agfs_path(path: str) -> Dict[str, str]:
+@@ -91,11 +100,82 @@ class AsyncAGFSClient:
+     without occupying that shared executor.
+     """
+ 
++    _mutation_observers: ClassVar[dict[int, list[_MutationObserverEntry]]] = {}
++    _mutation_observers_lock: ClassVar[Lock] = Lock()
 +
-+                kind = model_error_kind(e)
-+                if kind is None:
-+                    raise
-+                can_fallback = False
-+                if file_content and not self._skip_vectorization:
-+                    content_type = await _resolve_resource_content_type(
-+                        file_path, file_name, self._viking_fs, self._ctx, file_content=file_content
-+                    )
-+                    can_fallback = (
-+                        _is_text_content(file_name, content_type)
-+                        and not _looks_like_binary_bytes(file_content)
-+                        and bool(_coerce_text_file_content(file_content).strip())
-+                    )
-+                if can_fallback:
-+                    fallback_reason = kind.value
+     def __init__(self, client: AGFSSyncClientProtocol):
+         self._client = client
+         self._cache_runtimes: dict[str, CacheRuntimeHandleProtocol] = {}
+         self._cache_runtime_lock = Lock()
+ 
++    def add_mutation_observer(self, observer: _MutationObserver) -> None:
++        """Observe mutations through wrappers sharing this underlying AGFS client.
++
++        Bound methods are stored as weak references to both the owner and this
++        adapter. The unbound function stays strongly referenced, so a temporary
++        bound-method object cannot be collected immediately after registration.
++        """
++        owner = getattr(observer, "__self__", None)
++        function = getattr(observer, "__func__", observer)
++        owner_ref = weakref.ref(owner) if owner is not None else None
++        wrapper_ref = weakref.ref(self)
++        client_id = id(self._client)
++        with self._mutation_observers_lock:
++            observers = self._mutation_observers.setdefault(client_id, [])
++            live: list[_MutationObserverEntry] = []
++            for entry in observers:
++                existing_wrapper = entry[0]()
++                existing_owner = entry[1]() if entry[1] is not None else None
++                if existing_wrapper is None or (entry[1] is not None and existing_owner is None):
++                    continue
++                live.append(entry)
++                if existing_wrapper._client is not self._client or entry[2] is not function:
++                    continue
++                if (owner is None and entry[1] is None) or (
++                    owner is not None and existing_owner is owner
++                ):
++                    self._mutation_observers[client_id] = live
++                    return
++            live.append((wrapper_ref, owner_ref, function))
++            self._mutation_observers[client_id] = live
++
++    @classmethod
++    def _notify_mutation(cls, client: AGFSSyncClientProtocol, operation: str, *paths: str) -> None:
++        """Notify cache observers without letting observer failures affect I/O."""
++        client_id = id(client)
++        with cls._mutation_observers_lock:
++            entries = list(cls._mutation_observers.get(client_id, ()))
++            if not entries:
++                return
++            live: list[_MutationObserverEntry] = []
++            callbacks: list[_MutationObserver] = []
++            changed = False
++            for entry in entries:
++                wrapper = entry[0]()
++                owner = entry[1]() if entry[1] is not None else None
++                if wrapper is None or wrapper._client is not client:
++                    changed = True
++                    continue
++                if entry[1] is not None and owner is None:
++                    changed = True
++                    continue
++                live.append(entry)
++                callback = entry[2].__get__(owner) if owner is not None else entry[2]
++                callbacks.append(callback)
++            # Keep the registry mutation and callback snapshot under one lock;
++            # otherwise a concurrent registration can be overwritten by this
++            # notification's stale list.
++            if changed:
++                if live:
++                    cls._mutation_observers[client_id] = live
 +                else:
-+                    self._handle_node_failure(file_path, e)
-+            else:
-+                self._handle_node_failure(file_path, e)
-             record_summary_degradation(e, summary_type="file", account_id=self._ctx.account_id)
-             summary_dict = {"name": file_name, "summary": ""}
-             semantic_succeeded = False
-@@ -1317,7 +1344,7 @@ async def _file_summary_task(self, parent_uri: str, file_path: str) -> None:
-         slot = entry.slot(2) if isinstance(entry, SemanticTreeEntry) else None
-         if isinstance(entry, SemanticTreeEntry):
-             need_vectorize = bool(
--                semantic_succeeded
-+                (semantic_succeeded or fallback_reason is not None)
-                 and slot is not None
-                 and slot.action in {IndexAction.UPSERT, IndexAction.MERGE}
-             )
-@@ -1344,6 +1371,11 @@ async def _file_summary_task(self, parent_uri: str, file_path: str) -> None:
-                     vectorize_kwargs["action"] = slot.action.value if slot is not None else "upsert"
-                 elif action := self._file_vector_actions.get(file_path.rstrip("/")):
-                     vectorize_kwargs["action"] = action
-+                if fallback_reason is not None:
-+                    vectorize_kwargs["use_content"] = True
-+                    # Only a summary of these same bytes is safe to retain.
-+                    if slot is not None and (slot.existing_fields or {}).get("md5") == file_md5:
-+                        summary_dict = {"name": file_name, "summary": slot.abstract}
-                 enqueued = await self._processor._vectorize_single_file(
-                     parent_uri=parent_uri,
-                     context_type=self._context_type,
-@@ -1359,6 +1391,13 @@ async def _file_summary_task(self, parent_uri: str, file_path: str) -> None:
-                     file_md5=file_md5,
-                     **vectorize_kwargs,
-                 )
-+                if fallback_reason is not None:
-+                    if not enqueued:
-+                        raise OpenVikingError(
-+                            f"Raw-content fallback did not enqueue embedding for {file_path}",
-+                            code="PROCESSING_ERROR",
-+                        )
-+                    await self._record_summary_fallback(file_path, fallback_reason)
-                 if enqueued and slot is not None:
-                     self._scheduled_vector_record_ids.add(slot.record_id)
-                     self._stats.indexed_records += 1
-@@ -1380,6 +1419,25 @@ async def _file_summary_task(self, parent_uri: str, file_path: str) -> None:
-             },
-         )
- 
-+    async def _record_summary_fallback(self, uri: str, reason: str) -> None:
-+        task = get_task_context()
-+        if task is not None:
-+            from openviking.service.task.tracker import get_task_tracker
-
-```
-
-**File**: `openviking/storage/queuefs/semantic_processor.py` (modified, +2/-0)
-```diff
-@@ -1671,6 +1671,7 @@ async def _vectorize_single_file(
-         action: str = "merge",
-         telemetry_id: str | None = None,
-         write_embedding: EmbeddingWriter | None = None,
-+        use_content: bool = False,
-     ) -> bool:
-         """Vectorize a single file using its content or summary."""
-         from openviking.utils.embedding_utils import vectorize_file
-@@ -1693,4 +1694,5 @@ async def _vectorize_single_file(
-             action=action,
-             write_embedding=write_embedding,
-             telemetry_id=telemetry_id,
-+            use_content=use_content,
-         )
-```
-
-**File**: `openviking/storage/resource_rfv.py` (modified, +21/-0)
-```diff
-@@ -205,6 +205,27 @@ async def read_vector_inventory() -> Mapping[str, Mapping[str, Any]]:
-         for level, name in ((0, ".abstract.md"), (1, ".overview.md")):
-             sidecars[("", level)] = f"{root}/{name}"
- 
-+    inventory = dict(inventory)
-+    expected_levels: dict[str, set[int]] = {}
-+    for path, (uri, is_dir) in nodes.items():
-+        if is_dir:
-+            levels = {level for level in (0, 1) if (path, level) in sidecars}
-+        else:
-+            levels = {2}
-+        if levels:
-+            expected_levels[uri] = levels
-+    recover = getattr(vikingdb, "recover_missing_inventory_uris", None)
-+    # Only full pages can lose same-timestamp ties across a page boundary.
-+    if request_intent.vectorize and expected_levels and len(inventory) >= 100 and callable(recover):
-+        recovered = await recover(
-+            inventory,
-+            expected_levels,
-+            ctx=ctx,
-+            output_fields=sorted(projection),
-+        )
-+        for record_id, record in recovered.items():
-+            inventory.setdefault(record_id, record)
++                    cls._mutation_observers.pop(client_id, None)
++        for callback in callbacks:
++            try:
++                callback(operation, tuple(paths))
++            except Exception as exc:
++                _logger.debug("AGFS mutation observer failed: %s", type(exc).__name__)
 +
-     records_by_uri_level: dict[tuple[str, int], Mapping[str, Any]] = {}
-     for record in inventory.values():
-         uri = str(record.get("uri") or "")
+     def cache_runtime(self, instance: str = "default") -> CacheRuntimeHandleProtocol:
+         """Return the configured cache Runtime selected by instance.
+ 
+@@ -225,9 +305,12 @@ async def write(
+         2. If automatic PathLock is disabled, the caller must assess the possi
 ```
 
----
-
-### Incident Patch 3: `f1b312b1` (2026-12-18)
-**Commit Message**: fix(react): copy to clipboard where the async clipboard API is unavailable (#9542)
-
-Plain-http origins (an intranet Studio address) are not secure contexts, so the
-browser exposes no `navigator.clipboard`: every copy control in the package wrote
-through it and reported failure, while the legacy Studio UI kept working through
-its own execCommand fallback.
-
-Route the eight call sites in the package through one shared helper. It uses the
-async API when present, then falls back to a hidden textarea and
-`document.execCommand('copy')`, which still runs inside the click's user
-activation. Selection and focus are restored afterwards, and the fallback is
-skipped when execCommand is not available at all instead of stealing focus for a
-path that cannot work.
-
-Fixes #9539
-
-**File**: `frontend/packages/react/src/components/agent-connect/use-agent-connect-copy.ts` (modified, +2/-1)
+**File**: `openviking/service/core.py` (modified, +2/-1)
 ```diff
-@@ -1,5 +1,6 @@
- import { useTrack } from '../../shared/analytics/use-track.js';
- import { useCallback, useEffect, useRef, useState } from 'react';
-+import { writeTextToClipboard } from '../../shared/clipboard.js';
- import { COPY_FEEDBACK_MS } from '../../shared/path-copy-button/use-copy-feedback.js';
- 
- /** 提交阶段切断过期结果；每个复制按钮拥有独立的反馈和请求状态。 */
-@@ -33,7 +34,7 @@ export function useAgentConnectCopy(
-     clearTimeout(timer.current);
-     setStatus('pending');
-     try {
--      await navigator.clipboard.writeText(text);
-+      await writeTextToClipboard(text);
-     } catch {
-       track(`agent_connect_${target}_copy_fail`);
-       if (mounted.current) showFeedback('failed');
+@@ -698,6 +698,7 @@ async def _initialize(self) -> None:
+             vlm_resolver=self._vlm_resolver,
+             embedding_provider=self._embedding_provider,
+             vector_config_resolver=self._vector_config_resolver,
++            content_cache_config=config.storage.agfs.content_cache,
+         )
+         if enable_recorder:
+             logger.info("VikingFS IO Recorder enabled")
+@@ -872,7 +873,7 @@ async def _initialize(self) -> None:
+             self.compile_config_cleanup = configured_compile_store.delete_config
+             compile_store = configured_compile_store
+         else:
+-            compile_store = CompileStateStore(self._agfs_client)
++            compile_store = CompileStateStore(self._viking_fs._async_agfs)
+             self.compile_config_cleanup = compile_store.delete_config
+         compile_lifecycle = CompileLifecycle(compile_store, self._viking_fs)
+         self._compile_service.configure_lifecycle(compile_lifecycle)
 ```
 
-**File**: `frontend/packages/react/src/components/command-console/command-console-text.ts` (modified, +3/-6)
+**File**: `openviking/service/deletion/service.py` (modified, +18/-10)
 ```diff
-@@ -1,4 +1,5 @@
- import { getResourceLinkHref as getCommandConsoleSafeHref } from '../../shared/resource-uri.js';
-+import { writeTextToClipboard } from '../../shared/clipboard.js';
+@@ -437,17 +437,25 @@ async def _delete_account_files(self, account_id: str) -> None:
+         agfs = self._service.viking_fs._async_agfs
+         path = f"/local/{account_id}"
+         try:
+-            await agfs.rm(path, recursive=True, auto_pathlock=False)
+-        except Exception as exc:
+-            if not is_not_found_error(exc):
++            try:
++                await agfs.rm(path, recursive=True, auto_pathlock=False)
++            except Exception as exc:
++                if not is_not_found_error(exc):
++                    raise
++            try:
++                await agfs.stat(path)
++            except Exception as exc:
++                if is_not_found_error(exc):
++                    return
+                 raise
+-        try:
+-            await agfs.stat(path)
+-        except Exception as exc:
+-            if is_not_found_error(exc):
+-                return
+-            raise
+-        raise RuntimeError("Account directory still exists after deletion")
++            raise RuntimeError("Account directory still exists after deletion")
++        finally:
++            # Account cleanup bypasses VikingFS mutation paths and may be
++            # partially applied before an error, so invalidate this account's
++            # subtree without evicting unrelated accounts from the instance.
++            read_cache = getattr(self._service.viking_fs, "_read_cache", None)
++            if read_cache is not None:
++                read_cache.invalidate_prefix(path)
  
- export { getCommandConsoleSafeHref };
- 
-@@ -23,15 +24,11 @@ export function readCommandConsoleProseUris(text: string): string[] {
- /** 复制文本到剪贴板；不可用时返回 `false`，不抛出。 */
- export async function copyCommandConsoleText(text: string): Promise<boolean> {
-   try {
--    if (navigator.clipboard?.writeText) {
--      await navigator.clipboard.writeText(text);
--      return true;
--    }
-+    await writeTextToClipboard(text);
-+    return true;
-   } catch {
-     return false;
-   }
--
--  return false;
- }
- 
- /** Validate JSON, then indent its original tokens without rewriting values. */
-```
-
-**File**: `frontend/packages/react/src/components/experience-dashboard/experience-copy-action.tsx` (modified, +2/-1)
-```diff
-@@ -1,4 +1,5 @@
- import { CheckIcon, CopyIcon } from '../../icons/index.js';
-+import { writeTextToClipboard } from '../../shared/clipboard.js';
- import { CopyFeedbackPopover } from '../../shared/path-copy-button/copy-feedback-popover.js';
- import { useCopyFeedback } from '../../shared/path-copy-button/use-copy-feedback.js';
- import type { ExperienceDashboardLabels } from './types.js';
-@@ -34,7 +35,7 @@ export function ExperienceCopyAction({
-       onClick={() =>
-         void copy(async () => {
-           if (!value) return false;
--          await navigator.clipboard.writeText(value);
-+          await writeTextToClipboard(value);
-           return true;
-         })
-       }
-```
-
-**File**: `frontend/packages/react/src/components/file-preview/use-file-preview-actions.ts` (modified, +2/-1)
-```diff
-@@ -1,5 +1,6 @@
- import { useAnalyticsRef } from '../../shared/analytics/context.js';
- import { useRef } from 'react';
-+import { writeTextToClipboard } from '../../shared/clipboard.js';
- import { formatVikingUriLabel } from '../../shared/path-label.js';
- 
- import type { FilePreviewFileTab, FilePreviewTab } from './types.js';
-@@ -17,7 +18,7 @@ async function copyText(
-   report?: (copied: boolean) => void,
- ): Promise<boolean> {
-   try {
--    await navigator.clipboard.writeText(value);
-+    await writeTextToClipboard(value);
-   } catch {
-     report?.(false);
-     return false;
-```
-
-**File**: `frontend/packages/react/src/components/viking-bot/copy-action.tsx` (modified, +4/-19)
-```diff
-@@ -2,36 +2,21 @@ import { Button } from '@arco-design/web-react';
- import type { ReactNode } from 'react';
- 
- import { CopyFeedbackPopover } from '../../shared/path-copy-button/copy-feedback-popover.js';
-+import { writeTextToClipboard } from '../../shared/clipboard.js';
- import { useCopyFeedback } from '../../shared/path-copy-button/use-copy-feedback.js';
- import { useI18nRevision } from '../../shared/locale-context.js';
- import { getBuiltInLabels } from './built-in-labels.js';
- import { getBuiltInLabels as getFeedbackLabels } from '../../shared/feedback/built-in-labels.js';
- import { CheckIcon, CopyIcon } from '../../icons/index.js';
- import type { VikingBotLabels } from './model.js';
- 
--/** 写入剪贴板；异步剪贴板不可用时降级为隐藏输入框。 */
-+/** 写入剪贴板；异步接口不可用时降级为隐藏输入框。 */
- export async function copyToClipboard(text: string) {
-   try {
--    await navigator.clipboard.writeText(text);
-+    await writeTextToClipboard(text);
-     return true;
-   } catch {
--    // Embedded pages may not have permission to use the async clipboard.
--    const field = document.createElement('textarea');
--    field.value = text;
--    field.readOnly = true;
--    field.style.cssText = 'position:fixed;inset:0 auto auto 0;opacity:0';
--    const focused = document.activeElement;
--    document.body.appendChild(field);
--    field.select();
--    try {
--      return document.execCommand('copy');
--    } catch {
--      return false;
--    } finally {
--      field.remove();
--      if (focused instanceof HTMLElement)
--        focused.focus({ preventScroll: true });
--    }
-+    return false;
-   }
- }
- 
-```
-
-**File**: `frontend/packages/react/src/modules/file-browser/file-browser-preview-action-source.tsx` (modified, +2/-1)
-```diff
-@@ -1,4 +1,5 @@
- import { markPreviewAction } from '../../shared/analytics/preview-actions.js';
-+import { writeTextToClipboard } from '../../shared/clipboard.js';
- import { CopyIcon } from '../../icons/index.js';
- import type {
-   FilePreviewAction,
-@@ -39,7 +40,7 @@ export function previewActionContext(
-             ]),
-           },
-           className: 'ov-file-browser__preview-action--copy-content',
--          onClick: () => navigator.clipboard.writeText(content),
-+          onClick: () => writeTextToClipboard(content),
-         },
-         'copyContent',
-       ),
-```
-
-**File**: `frontend/packages/react/src/modules/file-browser/preview-history-file.tsx` (modified, +3/-4)
-```diff
-@@ -1,4 +1,5 @@
- import { formatVikingUriLabel } from '../../shared/path-label.js';
-+import { writeTextToClipboard } from '../../shared/clipboard.js';
- import { PreviewQueryState } from './preview-query-state.js';
- import { IllustratedEmpty } from '../../shared/empty-state/illustrated-empty.js';
- 
-@@ -94,9 +95,7 @@ export function PreviewHistoryFile(props: PreviewHistoryProps) {
-                   path={props.uri}
-                   text={text}
-                   onCopy={async () => {
--                    await navigator.clipboard.writeText(
--                      formatVikingUriLabel(props.uri),
--                    );
-+                    await writeTextToClipboard(formatVikingUriLabel(props.uri));
-                     return true;
-                   }}
-                 />
-@@ -146,7 +145,7 @@ export function PreviewHistoryFile(props: PreviewHistoryProps) {
-               const body = history.content.data;
-               if (typeof body === 'string' && selected)
-                 void copy.copy(async () => {
--                  await navigator.clipboard.writeText(body);
-+                  await writeTextToClipboard(body);
-                   return true;
-                 });
-             }}
-```
-
-**File**: `frontend/packages/react/src/shared/clipboard.ts` (added, +60/-0)
-```diff
-@@ -0,0 +1,60 @@
-+/**
-+ * 剪贴板写入。安全上下文走异步接口；内网 http 地址上浏览器不暴露该接口，
-+ * 退回隐藏输入框加 execCommand，并在同一次点击手势内同步完成。
-+ *
-+ * Clipboard writes: the async API in secure contexts, and a hidden-field
-+ * execCommand fallback where the API is missing (plain-http intranet origins).
-+ * The fallback runs synchronously so the click's user activation still applies.
-+ */
-+export async function writeTextToClipboard(value: string): Promise<void> {
-+  if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
-+    try {
-+      await navigator.clipboard.writeText(value);
-+      return;
-+    } catch {
-+      // Permission denied or a non-secure origin: fall through to the legacy path.
-+    }
-+  }
-+  if (!writeWithHiddenField(value)) {
-+    throw new Error('Clipboard write failed');
-+  }
-+}
-+
-+/** 隐藏输入框写入，返回是否成功。Writes through a throwaway field. */
-+function writeWithHiddenField(value: string): boolean {
-+  if (typeof document === 'undefined') return false;
-+  // 没有遗留接口时不碰焦点，避免为一条走不通的路径打断当前交互。
-+  // Without execCommand there is nothing to fall back to, so leave focus alone.
-+  if (typeof document.execCommand !== 'function') return false;
-+  const focused = document.activeElement;
-+  const selection = document.getSelection();
-+  const ranges: Range[] = [];
-+  if (selection) {
-+    for (let index = 0; index < selection.rangeCount; index += 1) {
-+      ranges.push(selection.getRangeAt(index));
-+    }
-+  }
-+  const field = document.createElement('textarea');
-+  field.value = value;
-+  field.setAttribute('readonly', '');
-+  field.setAttribute('aria-hidden', 'true');
-+  field.style.cssText = 'position:fixed;top:0;left:-9999px;opacity:0';
-+  document.body.appendChild(field);
-+  let copied = false;
-+  try {
-+    field.focus();
-+    field.select();
-+    field.setSelectionRange(0, value.length);
-+    copied = document.execCommand('copy');
-+  } catch {
-+    copied = false;
-+  } finally {
-+    field.remove();
-+  }
-+  if (focused instanceof HTMLElement) focused.focus({ preventScroll: true });
-+  if (selection) {
-+    selection.removeAllRanges();
-+    for (const range of ranges) selection.addRange(range);
-+  }
-+  return copied;
-+}
+     async def _delete_account_snapshots(self, account_id: str) -> None:
+         """Drop the account's snapshot history; no ref or run outlives the account."""
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #9604** (2026-12-20): feat(superagent): discover qoder and agy models reliably on /runtime card (@nexw)
+- **PR #9596** (2026-12-20): fix(superagent): page long model catalogs on Lark settings cards (@nexw)
 - **PR #9584** (2026-12-19): fix(superagent): drop the DSH version upper bound and report a host plugin that did not load (@krsish)
 - **PR #9574** (2026-12-18): docs: add missing agent logos to the docs sidebar (@ZaynJarvis)
 - **PR #9571** (2026-12-18): fix(server): increase worker healthcheck timeout to 120 seconds (@runyunzhou)
 - **PR #9569** (2026-12-18): fix(parse): bind Understanding resource attribution to account context (@runyunzhou)
-- **PR #9568** (2026-12-18): fix(parse): bind Understanding resource attribution to account context (@runyunzhou)
-- **PR #9563** (2026-12-18): fix(superagent): normalize Lark event timestamps and repair stored card callbacks (@PapriKey)
 
 ---
 
@@ -2183,33 +1655,34 @@ Fixes #9539
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. compile): keep task and run statuses consistent on failure
+## X. vikingfs): add opt-in instance-local content cache
 
 **RULE**:
-When implementing operations in `openviking/service/compile/targets.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in volcengine/OpenViking. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/en/operate/storage/storage-and-cache.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in volcengine/OpenViking. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2e3a9e7c`: compile): keep task and run statuses consistent on failure. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4a94e6f3`: vikingfs): add opt-in instance-local content cache. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `openviking/service/compile/targets.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/en/operate/storage/storage-and-cache.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-    async def record_run_failure(self, task: TaskRecord, message: str) -> None:
-        """Save the sanitized error for a running named compile without restoring its output."""
-        name = self._compile_name(task)
-        if not name:
-            return
-        await self._store.update_run(
-            task.account_id,
-            self._owner_user_id(task),
-            name,
-            task.task_id,
-            {"status": "failed", "finished_at": time.time(), "error": message},
-            expected={"status": "running"},
-        )
+## VikingFS Content Body Cache
+
+`storage.agfs.content_cache` is an opt-in, process-local LRU+TTL cache for complete text bodies read through `VikingFS.read_file`. It runs only after URI resolution and ACL/namespace checks, so authorization and account results are never cached. Reads with `with_meta=True` or `max_bytes` always bypass it, and writes, deletes, copies, moves, snapshots, account cleanup, and direct AGFS mutations invalidate affected entries.
+
+| Field | Default | Meaning |
+| --- | --- | --- |
+| `enabled` | `false` | Enable the text-body cache for each `VikingFS` instance |
+| `ttl_seconds` | `600` | Cache entry lifetime in seconds (finite positive float) |
+| `max_entries` | `4096` | Maximum number of cached entries per instance |
+| `max_entry_bytes` | `262144` | Maximum UTF-8 body size eligible for caching |
+
+> **Single-process / single-writer only:** The cache lives in the current Python process and is never synchronized across processes or replicas. Enable it only for single-process, single-writer deployments without external writes that bypass OpenViking. Keep it disabled for multi-replica deployments or when writes must be immediately consistent everywhere.
+
+---
 
 ```
 
@@ -2220,7 +1693,7 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2e3a9e7c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4a94e6f3` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

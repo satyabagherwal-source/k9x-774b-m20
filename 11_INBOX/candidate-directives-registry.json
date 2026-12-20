@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T14:33:00.621Z",
+  "last_updated": "2026-12-20T15:00:35.963Z",
   "directives": [
     {
       "id": "CD-001",
@@ -169983,11 +169983,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-44A8",
+      "id": "CD-3NQY",
       "directive_title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-44A8-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-3NQY-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-20",
@@ -171872,6 +171872,59 @@
       "source_repo": "zulip-zulip",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-DEDA2C-zilencer-fix-500-for-test-notifications-.md",
+      "staged_date": "2026-12-20"
+    },
+    {
+      "id": "CD-2HOS",
+      "directive_title": "resolve the current activity through the React application context",
+      "source_repo": "crazycodeboy/react-native-splash-screen",
+      "source_commit": "b616fdf9",
+      "staged_file": "11_INBOX/candidate-directives/CD-2HOS-resolve-the-current-activity-through-the-react-application-context.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-20",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-2N7V",
+      "directive_title": "add opt-in instance-local content cache",
+      "source_repo": "volcengine/OpenViking",
+      "source_commit": "4a94e6f3",
+      "staged_file": "11_INBOX/candidate-directives/CD-2N7V-add-opt-in-instance-local-content-cache.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-20",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-3JYD",
+      "directive_title": "android): resolve the current activity through the React application context",
+      "source_repo": "crazycodeboy-react-native-splash-screen-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-3JYD-android-resolve-the-current-activity-through-the-react-application-context.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-20",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-3LM2",
+      "directive_title": "vikingfs): add opt-in instance-local content cache",
+      "source_repo": "volcengine-openviking-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-3LM2-vikingfs-add-opt-in-instance-local-content-cache.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-20",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-REV-3F3CB2",
+      "directive_title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-3F3CB2-agent-give-the-darwin-x64-plugin-smoke-a.md",
       "staged_date": "2026-12-20"
     }
   ]
