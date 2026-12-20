@@ -4,22 +4,22 @@
 {
   "source_repository": "lancedb/lancedb",
   "source_url": "https://github.com/lancedb/lancedb",
-  "source_version": "8a64fdd5",
+  "source_version": "29f39574",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-19T17:12:08.686Z",
+  "timestamp": "2026-12-20T22:52:32.138Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-lancedb-lancedb",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [lancedb/lancedb](https://github.com/lancedb/lancedb) (Revision: `8a64fdd5`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T17:12:08.686Z`  
+> **Provenance**: Harvested from [lancedb/lancedb](https://github.com/lancedb/lancedb) (Revision: `29f39574`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-20T22:52:32.138Z`  
 > **Learning ID**: `learn-github-lancedb-lancedb`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `lancedb/lancedb` (Commit: `8a64fdd5`)
+- **Target Repository**: `lancedb/lancedb` (Commit: `29f39574`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lancedb-lancedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lancedb/lancedb](https://github.com/lancedb/lancedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T17:12:06.937Z  
+> **Harvest Timestamp**: 2026-12-20T22:52:29.477Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Developer-friendly OSS embedded retrieval library for multimodal AI. Search More; Manage Less.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12106 stars
+- **Stars / Engagement**: 12115 stars
 
 ---
 
@@ -80,6 +80,8 @@ import {
   isFloat32Array,
   isUint8Array,
 } from "node:util/types";
+import { DataType, DateUnit, TimeUnit, type Vector } from "apache-arrow";
+import { isArrowVector, isLargeList } from "./arrow_type";
 
 export type IntoSql =
   | string
@@ -95,7 +97,22 @@ export type IntoSql =
 const INT64_MIN = -(1n << 63n);
 const INT64_MAX = (1n << 63n) - 1n;
 
-export function toSQL(value: IntoSql | bigint | Float32Array): string {
+/** Whether the update needs the destination type to serialize an extended date. */
+export function containsExtendedDate(value: unknown): boolean {
+  if (isDate(value)) {
+    const year = Date.prototype.getUTCFullYear.call(value);
+    return year < 0 || year > 9999;
+  }
+  return Array.isArray(value) && value.some(containsExtendedDate);
+}
+
+export function toSQL(
+  value: IntoSql | bigint | Float32Array | Vector,
+  type?: DataType,
+): string {
+  if (isArrowVector(value)) {
+    return arrowVectorToSql(value as Vector);
+  }
   if (typeof value === "bigint") {
     if (value < INT64_MIN || value > INT64_MAX) {
       throw new RangeError(
@@ -114,16 +131,115 @@ export function toSQL(value: IntoSql | bigint | Float32Array): string {
             "Float32Array update values must contain only finite numbers",
           );
         }
-        // A float literal for every element keeps SQL array inference independent of magnitude.
-        return Object.is(element, -0) ? "-0.0" : element.toExponential();
+        return toFloatLiteral(element);
       },
     );
     return `[${elements.join(", ")}]`;
   }
-  return toSqlLiteral(value);
+  return toSqlLiteral(value, type);
 }
 
-function toSqlLiteral(value: IntoSql): string {
+/** A float literal for every element keeps SQL array inference independent of magnitude. */
+function toFloatLiteral(value: number): string {
+  return Object.is(value, -0) ? "-0.0" : value.toExponential();
+}
+
+/**
+ * Whether a SQL literal would lose the type of a value, at any depth.  Arrow
+ * returns dates, times, timestamps and durations as numbers without their unit.
+ */
+function losesTypeInSql(type: DataType): boolean {
+  if (DataType.isDictionary(type)) {
+    return losesTypeInSql(type.dictionary);
+  }
+  return (
+    DataType.isDate(type) ||
+    DataType.isTime(type) ||
+    DataType.isTimestamp(type) ||
+    DataType.isDuration(type) ||
+    DataType.isInterval(type) ||
+    DataType.isDecimal(type) ||
+    DataType.isStruct(type) ||
+    DataType.isMap(type) ||
+    DataType.isUnion(type) ||
+    // The item type of a list.
+    (type.children ?? []).some((child) => losesTypeInSql(child.type))
+  );
+}
+
+/**
+ * Write a list value that a query returned, which is an Arrow vector.
+ *
+ * The type decides what is rejected, so that a list which is empty or holds only
+ * nulls is treated like any other list of the column.
+ */
+function arrowVectorToSql(vector: Vector): string {
+  const type = DataType.isDictionary(vector.type)
+    ? vector.type.dictionary
+    : vector.type;
+  const unsupported = () =>
+    new Error(
+      `Cannot update a column from an Arrow vector of ${type}. ` +
+        "Write the row with mergeInsert, or use valuesSql.",
+    );
+  if (losesTypeInSql(type)) {
+    throw unsupported();
+  }
+  // Lance only accepts literals inside brackets, see `toSqlLiteral`.
+  let hasExpression = false;
+  const elements = Array.from(vector as Iterable<unknown>, (item) => {
+    if (isArrowVector(item)) {
+      hasExpression = true;
+      return arrowVectorToSql(item as Vector);
+    }
+    if (typeof item === "bigint" && DataType.isInt(type)) {
+      hasExpression = true;
+      return `CAST('${item}' AS ${type.isSigned ? "BIGINT" : "BIGINT UNSIGNED"})`;
+    }
+    if (typeof item === "number" && DataType.isFloat(type)) {
+      if (Number.isFinite(item)) {
+        return toFloatLiteral(item);
+      }
+      hasExpression = true;
+      return toSqlLiteral(item);
+    }
+    if (
+      item === null ||
+      typeof item === "string" ||
+      typeof item === "boolean" ||
+      isUint8Array(item) ||
+      (typeof item === "number" && DataType.isInt(type))
+    ) {
+      return toSqlLiteral(item);
+    }
+    throw unsupported();
+  }).join(", ");
+  return hasExpression ? `make_array(${elements})` : `[${elements}]`;
+}
+
+function isTemporalColumn(type: DataType | undefined): boolean {
+  return (
+    type !== undefined && (DataType.isDate(type) || DataType.isTimestamp(type))
+  );
+}
+
+function temporalCastType(type: DataType | undefined): string | undefined {
+  if (type === undefined) return undefined;
+  if (DataType.isDate(type)) {
+    return type.unit === DateUnit.DAY ? "Date32" : "Date64";
+  }
+  if (DataType.isTimestamp(type)) {
+    const unit = ["Second", "Millisecond", "Microsecond", "Nanosecond"][
+      type.unit
+    ];
+    const zone =
+      type.timezone == null ? "None" : `Some(${JSON.stringify(type.timezone)})`;
+    return `Timestamp(${unit}, ${zone})`;
+  }
+  return undefined;
+}
+
+function toSqlLiteral(value: IntoSql, type?: DataType): string {
   if (typeof value === "string") {
     return `'${value.replace(/'/g, "''")}'`;
   } else if (typeof value === "number") {
@@ -135,22 +251,55 @@ function toSqlLiteral(value: IntoSql): string {
         ? "CAST('Infinity' AS DOUBLE)"
         : "CAST('-Infinity' AS DOUBLE)";
     }
-    return value.toString();
+    return Object.is(value, -0) ? "-0.0" : value.toString();
   } else if (typeof value === "boolean") {
     return value ? "TRUE" : "FALSE";
   } else if (value === null) {
     return "NULL";
   } else if (isDate(value)) {
-    return `'${Date.prototype.toISOString.call(value)}'`;
+    const iso = Date.prototype.toISOString.call(value);
+    if (isTemporalColumn(type)) {
+      // Use a typed epoch literal to bypass Arrow's four-digit year parser.
+      const millis = Date.prototype.getTime.call(value);
+      if (
+        type !== undefined &&
+        DataType.isTimestamp(type) &&
+        type.unit === TimeUnit.SECOND
+      ) {
+        // Ingestion floors fractional seconds, including before the epoch.
+        return `arrow_cast(${Math.floor(millis / 1000)}, 'Timestamp(Second, Some("UTC"))')`;
+      }
+      return `arrow_cast(${millis}, 'Timestamp(Millisecond, Some("UTC"))')`;
+    }
+    return `'${iso}'`;
   } else if (Array.isArray(value)) {
-    const elements = value.map(toSqlLiteral).join(", ");
+    const childType =
+      type !== undefined &&
+      (DataType.isList(type) ||
+        DataType.isFixedSizeList(type) ||
+        isLargeList(type))
+        ? type.children[0].type
+        : undefined;
+    const temporalType = temporalCastType(childType);
+    const elements = value
+      .map((item) => {
+        const literal = toSqlLiteral(item, childType);
+        // make_array needs a common type even when a date list mixes typed
+        // Date expressions, ISO strings, and nulls.
+        return temporalType === undefined
+          ? literal
+          : `arrow_cast(${literal}, ${toSqlLiteral(temporalType)})`;
+      })
+      .join(", ");
     // Lance only accepts literals inside brackets. Nested arrays and casts
     // for non-finite numbers are expressions.
-    const hasExpression = value.some(
-      (item) =>
-        Array.isArray(item) ||
-        (typeof item === "number" && !Number.isFinite(item)),
-    );
+    const hasExpression =
+      temporalType !== undefined ||
+      value.some(
+        (item) =>
+          Array.isArray(item) ||
+          (typeof item === "number" && !Number.isFinite(item)),
+      );
     return hasExpression ? `make_array(${elements})` : `[${elements}]`;
   } else if (Buffer.isBuffer(value)) {
     return `X'${value.toString("hex")}'`;
@@ -660,10 +809,28 @@ IMAGES = Union[
 AUDIO = Union[str, bytes, List[str], List[bytes], pa.Array, pa.ChunkedArray, np.ndarray]
 
 
+def _validated_embedding_rows(result: np.ndarray, count: int, provider: str) -> list:
+    if (
+        not isinstance(result, np.ndarray)
+        or result.ndim != 2
+        or result.shape[0] != count
+        or result.shape[1] == 0
+        or result.dtype.kind not in ("i", "u", "f")
+    ):
+        raise ValueError(
+            f"{provider} returned invalid embeddings for {count} "
+            "texts; "
+            "expected a numeric matrix with one non-empty row per text"
+        )
+    if not np.isfinite(result).all():
+        raise ValueError(f"{provider} returned non-finite embedding values")
+    return result.tolist()
+
+
 class RateLimiter:
     def __init__(self, max_calls: int = 1, period: float = 1.0):
-        if math.isnan(period):
-            raise ValueError("period must not be NaN")
+        if not math.isfinite(period):
+            raise ValueError("period must be finite, got NaN or infinity")
         self.period = period
         self.max_calls = max(1, min(sys.maxsize, math.floor(max_calls)))
 
@@ -672,8 +839,8 @@ class RateLimiter:
         self._lock = threading.RLock()
 
     def _check_sleep(self) -> float:
-        if math.isnan(self.period):
-            raise ValueError("period must not be NaN")
+        if not math.isfinite(self.period):
+            raise ValueError("period must be finite, got NaN or infinity")
         current_time = time.monotonic()
         period_remaining = (self._last_reset + self.period) - current_time
 
@@ -755,7 +922,13 @@ class FunctionWrapper:
         return self
 
     def batch_size(self, batch_size):
-        self._batch_size = batch_size
+        if batch_size is not None and (
+            isinstance(batch_size, bool)
+            or not isinstance(batch_size, (int, np.integer))
+            or batch_size <= 0
+        ):
+            raise ValueError("batch_size must be a positive integer")
+        self._batch_size = int(batch_size) if batch_size is not None else None
         return self
 
     def show_progress(self):
@@ -764,15 +937,18 @@ class FunctionWrapper:
 
     def to_batches(self, arr):
         length = len(arr)
+        if not length:
+            return
+        batch_size = self._batch_size or length
 
         def _chunker(arr):
-            for start_i in range(0, len(arr), self._batch_size):
-                yield arr[start_i : start_i + self._batch_size]
+            for start_i in range(0, len(arr), batch_size):
+                yield arr[start_i : start_i + batch_size]
 
         if self._progress:
             from tqdm.auto import tqdm
 
-            yield from tqdm(_chunker(arr), total=math.ceil(length / self._batch_size))
+            yield from tqdm(_chunker(arr), total=math.ceil(length / batch_size))
         else:
             yield from _chunker(arr)
 
@@ -873,44 +1049,7 @@ def weak_lru(maxsize=128):
                         break
                 else:
                     group = CacheGroup()
-                # A weakref callback may empty a bucket during lookup.
-                bucket = groups.setdefault(instance_hash, [])
-                if group not in bucket:
-                    bucket.append(group)
-                group.add(self, instance_hash)
-            return group.cache(InstanceKey(self), *args, **kwargs)
-
-        return inner
-
-    return wrapper
-
-
-class RetryStopped(Exception):
-    """Raised instead of retrying once the `stop` event of the retry loop is set."""
-
-
-def _wait_for_retry(delay: float, stop: threading.Event | None) -> None:
-    if stop is None:
-        time.sleep(delay)
-    else:
-        stop.wait(delay)
-
-
-def retry_with_exponential_backoff(
-    func,
-    initial_delay: float = 1,
-    exponential_base: float = 2,
-    jitter: bool = True,
-    max_retries: int = 7,
-    max_delay: float = 60,
-    *,
-    do_not_retry: Callable[[Exception], bool] | None = None,
-    stop: threading.Event | None = None,
-):
-    """Retry a function with exponential backoff.
-
-    Only errors that may succeed when repeated are retried. Errors that carry an
-    
+                # A weakref
 ```
 
 ### Core Architecture Module: `python/python/lancedb/namespace_utils.py`
@@ -1036,20 +1175,28 @@ import pathlib
 import re
 import sys
 import warnings
-from datetime import date, datetime, time, timedelta
+from collections.abc import Sequence
+from datetime import date, datetime, time, timedelta, timezone
 from decimal import Decimal
 from enum import Enum
 from functools import singledispatch
 from typing import Tuple, Union, Optional, Any, List
 from urllib.parse import urlparse
+from uuid import UUID
 
 import numpy as np
 import pyarrow as pa
+import pyarrow.compute as pc
 import pyarrow.fs as pa_fs
 import pydantic
 
 from ._lancedb import validate_table_name as native_validate_table_name
-from .dependencies import _check_for_pandas, pandas as pd
+from .dependencies import (
+    _check_for_pandas,
+    _check_for_polars,
+    pandas as pd,
+    polars as pl,
+)
 
 
 def safe_import_adlfs():
@@ -1340,11 +1487,7 @@ def _unwrap_rank1_tensor_type(dtype: pa.DataType) -> pa.DataType:
     return dtype
 
 
-def _validate_query_vector(query: Any) -> None:
-    """Reject empty vector inputs before vector-column inference or execution."""
-    if isinstance(query, (list, tuple)):
-        if not query:
-     
+_VECTOR_QUERY_TYPES = (list, tuple, np.ndarray
 ```
 
 ### Core Architecture Module: `python/python/lancedb/worker.py`
@@ -1491,11 +1634,11 @@ pub fn validate_function_error_classification(json: &str) -> pyo3::PyResult<()> 
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6487** (2026-12-19): **fix(python): exclude non-finite padding from GTE pooling**
-  *Symptoms*: Fixes #6486  Select zero for masked tokens before averaging. The regression covers both a partially padded sequence and a fully masked row.  311 tests passed locally. 
+- **Issue #6646** (2026-12-20): **fix(python): replace withdrawn default model in WatsonxReranker**
+  *Symptoms*: This PR fixes [issue #6645](https://github.com/lancedb/lancedb/issues/6645).  - Changes `WatsonxReranker`'s default model to the available `intfloat/multilingual-e5-large` reranker. - Stops advertising the two deprecated slate v2 embedding models for new tables while preserving their dimension lookups for existing tables. - Updates the Watsonx reranking and embedding documentation. - Adds regression coverage for the new reranker default and the deprecated embedding-model list.  ## Behavior notes  - Relevance scores now come from a different model, so their absolute values can differ from ms-marco's scores. - Anyone who passes `model_name` explicitly is unaffected. - The default Watsonx embedding `name` is unchanged so existing tables with stored metadata continue to reload with the same model.  IBM's model-lifecycle page and public model-list endpoint identify `intfloat/multilingual-e5-large` as an available reranker, but IBM's embedding and reranking task table still marks only ms-marco for reranking. This PR follows the public model-list endpoint because the task-table model was withdrawn in August 2026.  ## Validation  Local layout: `source/` is this branch, `pristine/` is base commit 0d9962ca, `venv/` has the `lancedb` 0.43.0b15 wheel, pytest and ruff 0.9.9. The wheel's native module was copied next to each checkout's Python sources, so the tests run the checked-out Python code without a Rust build.  From `source/python`:  ```bash PYTHONPATH=$PWD/python ../../venv/bin/pyt
 
-- **Issue #6485** (2026-12-19): **fix(python): skip masked scalar inputs in Jina source embeddings**
-  *Symptoms*: Fixes #6484  Use the same NumPy conversion for scalar and batched Jina inputs. A masked scalar now returns a null embedding without calling the encoder.  389 tests passed locally. 
+- **Issue #6643** (2026-12-20): **fix(python): accept Arrow list scalars as query vectors in search**
+  *Symptoms*: `Table.search()` and `AsyncTable.search()` don't accept a PyArrow list scalar as the query vector. Indexing a vector column of an Arrow table returns one (`FixedSizeListScalar` for a fixed-size vector column), so searching with a vector taken from an existing row fails:  ```python import lancedb  db = lancedb.connect("memory://") table = db.create_table("items", [{"id": i, "vector": [float(i), 0.0]} for i in range(3)]) table.search(table.to_arrow()["vector"][2]).limit(1).to_list() # TypeError: Unsupported query type: <class 'pyarrow.lib.FixedSizeListScalar'> ```  The async `search()` raises `Column 'vector' has no registered embedding function` for the same value, although `table.query().nearest_to(scalar)` already accepts it. This is the Arrow counterpart of #6587, which fixed the same thing for pandas and polars Series.  Both `search()` methods now unwrap a `ListScalar`, `LargeListScalar`, `FixedSizeListScalar` or list-view scalar to the Arrow array it holds, which the existing vector path already handles. A list scalar of vectors becomes a batch query. A null scalar raises `ValueError("Query vector must not be null")`. Without that check, `.values` would be `None` and the call would silently turn into an unfiltered scan. `MapScalar` (a `ListScalar` subclass) is left alone.  **Testing**  - New tests in `test_query.py` cover fixed-size, list and large-list scalars (sync and async, `auto` and `vector` query types), a vector read back from the table, a batch scalar, null and e
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1512,278 +1655,553 @@ pub fn validate_function_error_classification(json: &str) -> pyo3::PyResult<()> 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4f4b1a6f` (2026-12-19)
-**Commit Message**: fix(python): update Arrow timestamps outside the datetime range (#6452)
+### Incident Patch 1: `a253d160` (2026-12-20)
+**Commit Message**: fix(python): refresh and exclude cached AssetFeed client on copy and pickle (#6621)
 
-Updating a timestamp column with `pa.scalar(253402300800,
-pa.timestamp("s"))` raises `OverflowError` before LanceDB writes the
-row. Even the last microsecond of year 9999 in UTC can overflow when
-Arrow displays it in Europe/Paris.
+### Summary
+Refresh or exclude the cached `_client` on `AssetFeedEmbeddings` during
+`model_copy`, `copy.deepcopy`, and `pickle` (matching `#6483`, `#6597`,
+`#6602`, and `#6617`).
 
-Fall back to the stored ticks and unit only when Python cannot represent
-the date. Ordinary timestamps keep their existing rounding. For example,
-writing −1 ns to a seconds column still stores −1 second.
+### Root cause
+`AssetFeedEmbeddings._client` is a `@cached_property` holding an
+`openai.OpenAI` client (with an HTTP connection pool and locks), built
+from `self.api_key` (or `ASSETFEED_API_KEY` env fallback) against
+`ASSETFEED_BASE_URL` with `max_retries=0`.
+- `model_copy(update={"api_key": ...})` kept the original `_client`,
+silently sending requests with the previous API key.
+- `model_copy(deep=True)`, `copy.deepcopy(provider)`, and
+`pickle.dumps(provider)` crashed on the live client's locks (for
+example, `TypeError: cannot pickle '_thread.RLock' object`).
 
-The three overflow cases failed on main and v0.42.1. With the patch, all
-six regression cases passed on both revisions. On main, 140 related
-tests passed, including the nanosecond case without pandas. `make check`
-and `make format` passed with CI’s Ruff 0.9.9. The locked Ruff version
-reports the same repository-wide findings as on main.
+### Changes
+- `python/python/lancedb/embeddings/assetfeed.py`:
+- `model_copy`: strips `_client` from a shallow copy *before*
+`super(AssetFeedEmbeddings, source).model_copy(...)` when `deep=True` or
+when `update` includes `api_key` (leaving `self` untouched and reusing
+`_client` for unrelated updates such as `batch_size`, matching `#6602`
+and `#6606`).
+- `__deepcopy_
 
-**File**: `python/python/lancedb/util.py` (modified, +9/-1)
+**File**: `python/python/lancedb/embeddings/assetfeed.py` (modified, +29/-1)
 ```diff
-@@ -616,7 +616,15 @@ def _(value: pa.TimestampScalar):
-     if not value.is_valid:
-         return value_to_sql(None)
-     if value.type.unit != "ns":
--        return value_to_sql(value.as_py())
-+        try:
-+            timestamp = value.as_py()
-+        except OverflowError:
-+            # Only bypass Python for out-of-range dates. A numeric cast
-+            # truncates negative fractions toward zero at lower precision.
-+            unit = _ARROW_TIME_UNITS[value.type.unit]
-+            tz = 'Some("UTC")' if value.type.tz is not None else "None"
-+            return f"arrow_cast({value.value}, 'Timestamp({unit}, {tz})')"
-+        return value_to_sql(timestamp)
-     # Arrow can format nanoseconds directly, without a pandas Timestamp.
-     # Use UTC for zoned values so the literal preserves the instant.
-     timestamp = (
+@@ -5,7 +5,7 @@
+ import os
+ import threading
+ from functools import cached_property
+-from typing import List, Literal, Optional
++from typing import Any, List, Literal, Optional
+ 
+ from pydantic import Field
+ 
+@@ -154,6 +154,34 @@ def _request(self, batch: List[str], input_type: str):
+         )
+         return getattr(response, "data", None)
+ 
++    def model_copy(self, *, update=None, deep=False):
++        source = self
++        if deep or (update and not update.keys().isdisjoint({"api_key"})):
++            # Remove the live client before Pydantic copies its locks or reuses
++            # credentials from the original instance.
++            source = self.__copy__()
++            source.__dict__.pop("_client", None)
++        return super(AssetFeedEmbeddings, source).model_copy(update=update, deep=deep)
++
++    def __deepcopy__(self, memo=None):
++        # Deep-copy the configuration without copying the live HTTP pool.
++        if memo is None:
++            memo = {}
++        source = self.__copy__()
++        source.__dict__.pop("_client", None)
++        copied = super(AssetFeedEmbeddings, source).__deepcopy__(memo)
++        memo.pop(id(source), None)
++        memo[id(self)] = copied
++        return copied
++
++    def __getstate__(self) -> dict[str, Any]:
++        # The SDK client owns an HTTP connection pool and thread locks.
++        state = super().__getstate__()
++        state["__dict__"] = {
++            k: v for k, v in state["__dict__"].items() if k != "_client"
++        }
++        return state
++
+     @cached_property
+     def _client(self):
+         openai = attempt_import_or_raise("openai")
 ```
 
-**File**: `python/python/tests/test_util.py` (modified, +25/-0)
+**File**: `python/python/tests/test_assetfeed_embeddings.py` (modified, +105/-0)
 ```diff
-@@ -392,6 +392,31 @@ def test_update_long_pandas_timedelta(tmp_path):
-     assert table.to_arrow()["elapsed"][0].value == seconds
- 
- 
-+@pytest.mark.parametrize(
-+    "unit, tz, ticks",
-+    [
-+        ("s", None, 253_402_300_800),  # 10000-01-01
-+        ("ms", "UTC", -62_167_219_200_000),  # 0000-01-01
-+        ("us", "Europe/Paris", 253_402_300_799_999_999),  # 9999-12-31 in UTC
-+    ],
-+)
-+def test_update_arrow_timestamp_outside_datetime_range(unit, tz, ticks):
-+    db = lancedb.connect("memory://")
-+    dtype = pa.timestamp(unit, tz)
-+    table = db.create_table("timestamps", pa.table({"ts": pa.array([0], dtype)}))
-+    table.update(values={"ts": pa.scalar(ticks, dtype)})
-+    assert table.to_arrow()["ts"][0].value == ticks
+@@ -223,3 +223,108 @@ def test_no_retry_on_auth_error(assetfeed_api, monkeypatch):
+     with pytest.raises(Exception):
+         func.compute_source_embeddings_with_retry(["alpha"])
+     assert len(requests) == 1
 +
 +
-+@pytest.mark.parametrize("unit", ["ms", "us", "ns"])
-+def test_update_pre_epoch_timestamp_to_seconds(unit):
-+    db = lancedb.connect("memory://")
-+    data = pa.table({"ts": pa.array([0], pa.timestamp("s"))})
-+    table = db.create_table("timestamps", data)
-+    table.update(values={"ts": pa.scalar(-1, pa.timestamp(unit))})
-+    assert table.to_arrow()["ts"][0].value == -1
++def test_assetfeed_client_copy_deepcopy_pickle_with_fake_client(monkeypatch):
++    import copy
++    import pickle
++    import threading
++    from types import SimpleNamespace
++
++    class FakeOpenAI:
++        def __init__(self, *, base_url, api_key, max_retries):
++            self.base_url = base_url
++            self.api_key = api_key
++            self.max_retries = max_retries
++            self._lock = threading.Lock()
++
++    monkeypatch.setattr(
++        "lancedb.embeddings.assetfeed.attempt_import_or_raise",
++        lambda name: SimpleNamespace(OpenAI=FakeOpenAI),
++    )
++    registry = get_registry()
++    monkeypatch.setattr(registry, "_variables", {})
++    registry.set_var("k1", "secret-one")
++    registry.set_var("k2", "secret-two")
++
++    provider = AssetFeedEmbeddings.create(api_key="$var:k1")
++    orig_client = provider._client
++    assert orig_client.api_key == "secret-one"
++
++    # Unrelated copies reuse the existing client/pool.
++    assert provider.model_copy()._client is orig_client
++    assert provider.model_copy(update={})._client is orig_client
++    assert provider.model_copy(update={"batch_size": 2})._client is orig_client
++
++    # Changing api_key drops _client without leaking secrets into metadata.
++    rekeyed = provider.model_copy(update={"api_key": "$var:k2"})
++    assert "_client" not in rekeyed.__dict__
++    rekeyed_client = rekeyed._client
++    assert rekeyed_client is not orig_client
++    assert rekeyed_client.api_key == "secret-two"
++    assert provider._client is orig_client
++    assert "secret-two" not in str(rekeyed.safe_model_dump())
++
++    # deep=True strips _client before Pydantic deep-copies locks.
++    deep_copied = provider.model_copy(deep=True)
++    assert "_client" not in deep_copied.__dict__
++    assert provider._client is orig_client
++    deep_updated = provider.model_copy(deep=True, update={"batch_size": 4})
++    assert "_client" not in deep_updated.__dict__
++    assert deep_updated.batch_size == 4
++    assert provider._client is orig_client
++
++    # copy.deepcopy drops _client and preserves DAG memo identity.
++    pair = copy.deepcopy([provider, provider])
++    assert pair[0] is pair[1]
++    assert "_client" not in pair[0].__dict__
++    assert provider._client is orig_client
++    assert pair[0]._client is not orig_client
++
++    # pickle excludes _client without mutating provider.
++    restored = pickle.loads(pickle.dumps(provider))
++    assert provider._client is orig_client
++    assert "_client" not in restored.__dict__
++    assert restored.safe_model_dump() == provider.safe_model_dump()
++    restored_client = restored._client
++    assert restored_client is not orig_client
++    assert restored_client.api_key == "secret-one"
 +
 +
- def test_value_to_sql_keeps_nanoseconds(tmp_path):
-     # Arrow scalars and pandas.Timedelta values can hold nanoseconds, which a
-     # Python timedelta or time would round to microseconds.
++def test_assetfeed_api_client_copy_deepcopy_pickle(assetfeed_api, monkeypatch):
++    import copy
++    import pickle
++
++    requests, _ = assetfeed_api
++    registry = get_registry()
++    monkeypatch.setattr(registry, "_variables", {})
++    registry.set_var("rotated", "rotated-assetfeed-key")
++    provider = AssetFeedEmbeddings.create()
++    provider.compute_query_embeddings("alpha")
++    orig_client = provider._client
++
++    rekeyed = provider.model_copy(update={"api_key": "$var:rotated"})
++    rekeyed.compute_query_embeddings("alpha")
++    provider.compute_query_embeddings("alpha")
++
++    deep_copied = copy.deepcopy(provider)
++    assert "_client" not in deep_copied.__dict__
++    deep_copied.compute_query_embeddings("alpha")
++
++    model_deep_copied = provider.model_copy(deep=True)
++    assert "_client" not in model_deep_copied.__dict__
++    model_deep_copied.compute_query_embeddings("alpha")
++
++    restored = pickle.loads(pickle.dumps(provider))
++    assert "_client" not in restored.__dict__
++    restored.compute_query_embeddings("alpha")
++
++    assert provider._client is orig_client
++    assert [r.headers["authorization"] for r in requests] == [
++        "Bearer test-assetfeed-key",
++        "Bearer rotated-assetfeed-key",
++        "Bearer test-assetfeed-key",
++        "Bearer test-assetfeed-key",
++        "Bearer test-assetfeed-key",
++        "Bearer test-assetfeed-key",
++    ]
 ```
 
 ---
 
-### Incident Patch 2: `c184498e` (2026-12-19)
-**Commit Message**: fix(nodejs): make NapiScannable ThreadsafeFunction weak so Node exits cleanly (#6475)
+### Incident Patch 2: `4adf1484` (2026-12-20)
+**Commit Message**: fix(python): refresh and exclude cached Cohere v2 client on copy and pickle (#6617)
+
+### Summary
+Refresh or exclude the cached `_v2_client` on `CohereEmbeddingFunction`
+during `model_copy`, `copy.deepcopy`, and `pickle` (matching `#6483`,
+`#6597`, and `#6602`).
+
+### Root cause
+`CohereEmbeddingFunction._v2_client` is a `@cached_property` holding a
+`cohere.ClientV2` with an `httpx.Client` connection pool and locks,
+built from `self.base_url` and `self.api_key`.
+- `model_copy(update={"base_url": ...})` and
+`model_copy(update={"api_key": ...})` kept the original `_v2_client`,
+silently sending requests to the old endpoint or with the old key.
+- `model_copy(deep=True)`, `copy.deepcopy(provider)`, and
+`pickle.dumps(provider)` crashed on the live client's locks/queues (for
+example, `TypeError: cannot pickle '_queue.SimpleQueue' object` on
+`cohere 7.4.0`).
+
+### Changes
+- `python/python/lancedb/embeddings/cohere.py`:
+- `model_copy`: strips `_v2_client` from a shallow copy *before*
+`super(CohereEmbeddingFunction, source).model_copy(...)` when
+`deep=True` or when `update` includes `base_url` or `api_key` (leaving
+`self` untouched and reusing `_v2_client` for non-connection updates
+such as `bat
+
+**File**: `python/python/lancedb/embeddings/cohere.py` (modified, +31/-1)
+```diff
+@@ -7,7 +7,7 @@
+ import threading
+ from functools import cached_property, partial
+ from importlib.metadata import version
+-from typing import ClassVar, List, Literal, Optional, Union
++from typing import Any, ClassVar, List, Literal, Optional, Union
+ from urllib.parse import urlsplit
+ 
+ import numpy as np
+@@ -419,6 +419,36 @@ def embed_slice(start: int, stop: int) -> List[List[float]]:
+ 
+         return self._run_slices(bounds, embed_slice, failed)
+ 
++    def model_copy(self, *, update=None, deep=False):
++        source = self
++        if deep or (update and not update.keys().isdisjoint({"base_url", "api_key"})):
++            # Remove the live client before Pydantic copies its locks or reuses
++            # connection settings from the original instance.
++            source = self.__copy__()
++            source.__dict__.pop("_v2_client", None)
++        return super(CohereEmbeddingFunction, source).model_copy(
++            update=update, deep=deep
++        )
++
++    def __deepcopy__(self, memo=None):
++        # Deep-copy the configuration without copying the live HTTP pool.
++        if memo is None:
++            memo = {}
++        source = self.__copy__()
++        source.__dict__.pop("_v2_client", None)
++        copied = super(CohereEmbeddingFunction, source).__deepcopy__(memo)
++        memo.pop(id(source), None)
++        memo[id(self)] = copied
++        return copied
++
++    def __getstate__(self) -> dict[str, Any]:
++        # The SDK client owns an HTTP connection pool and thread locks.
++        state = super().__getstate__()
++        state["__dict__"] = {
++            k: v for k, v in state["__dict__"].items() if k != "_v2_client"
++        }
++        return state
++
+     @cached_property
+     def _v2_client(self):
+         cohere = attempt_import_or_raise(
+```
+
+**File**: `python/python/tests/test_cohere_embeddings.py` (modified, +132/-0)
+```diff
+@@ -577,3 +577,135 @@ def test_cohere_rejects_boolean_dimension():
+     with pytest.raises(ValueError, match="output_dimension"):
+         CohereEmbeddingFunction(**settings, output_dimension=True)
+     assert CohereEmbeddingFunction(**settings, output_dimension=1).ndims() == 1
++
++
++def test_cohere_v2_client_copy_deepcopy_pickle(monkeypatch):
++    import copy
++    import pickle
++    import threading
++    from lancedb.embeddings import cohere as cohere_mod
++
++    created = []
++
++    class FakeHttpClient:
++        def __init__(self, *, follow_redirects, timeout):
++            self.follow_redirects = follow_redirects
++            self.timeout = timeout
++            self._lock = threading.Lock()
++
++    class FakeClientV2:
++        def __init__(self, *, base_url, api_key, timeout, httpx_client):
++            self.base_url = base_url
++            self.api_key = api_key
++            self.timeout = timeout
++            self.httpx_client = httpx_client
++            created.append(self)
++
++    monkeypatch.setitem(sys.modules, "cohere", SimpleNamespace(ClientV2=FakeClientV2))
++    monkeypatch.setitem(sys.modules, "httpx", SimpleNamespace(Client=FakeHttpClient))
++    monkeypatch.setattr(cohere_mod, "version", lambda pkg: "5.15.0")
++
++    registry = get_registry()
++    monkeypatch.setattr(registry, "_variables", {})
++    registry.set_var("k1", "secret-one")
++    registry.set_var("k2", "secret-two")
++
++    first_url = "https://first.example/providers/cohere"
++    second_url = "https://second.example/providers/cohere"
++    provider = CohereEmbeddingFunction.create(
++        name="my-embed-v4-deployment",
++        base_url=first_url,
++        output_dimension=128,
++        api_key="$var:k1",
++    )
++    orig_client = provider._v2_client
++    assert orig_client.base_url == first_url
++    assert orig_client.api_key == "secret-one"
++    assert orig_client.httpx_client.follow_redirects is False
++
++    # Unrelated copies reuse the existing client/pool.
++    assert provider.model_copy()._v2_client is orig_client
++    assert provider.model_copy(update={})._v2_client is orig_client
++    assert provider.model_copy(update={"batch_size": 2})._v2_client is orig_client
++
++    # Changing base_url drops _v2_client and keeps the original intact.
++    moved = provider.model_copy(update={"base_url": second_url})
++    assert "_v2_client" not in moved.__dict__
++    moved_client = moved._v2_client
++    assert moved_client is not orig_client
++    assert moved_client.base_url == second_url
++    assert moved_client.api_key == "secret-one"
++    assert provider._v2_client is orig_client
++
++    # Changing api_key drops _v2_client without leaking secrets into metadata.
++    rekeyed = provider.model_copy(update={"api_key": "$var:k2"})
++    assert "_v2_client" not in rekeyed.__dict__
++    rekeyed_client = rekeyed._v2_client
++    assert rekeyed_client is not orig_client
++    assert rekeyed_client.api_key == "secret-two"
++    assert provider._v2_client is orig_client
++    assert "secret-two" not in str(rekeyed.safe_model_dump())
++
++    # deep=True strips _v2_client before Pydantic deep-copies locks.
++    deep_copied = provider.model_copy(deep=True)
++    assert "_v2_client" not in deep_copied.__dict__
++    assert provider._v2_client is orig_client
++    deep_updated = provider.model_copy(deep=True, update={"batch_size": 4})
++    assert "_v2_client" not in deep_updated.__dict__
++    assert deep_updated.batch_size == 4
++    assert provider._v2_client is orig_client
++
++    # copy.deepcopy drops _v2_client and preserves DAG memo identity.
++    pair = copy.deepcopy([provider, provider])
++    assert pair[0] is pair[1]
++    assert "_v2_client" not in pair[0].__dict__
++    assert provider._v2_client is orig_client
++    assert pair[0]._v2_client is not orig_client
++
++    # pickle excludes _v2_client without mutating provider.
++    restored = pickle.loads(pickle.dumps(provider))
++    assert provider._v2_client is orig_client
++    assert "_v2_client" not in restored.__dict__
++    assert restored.safe_model_dump() == provider.safe_model_dump()
++    restored_client = restored._v2_client
++    assert restored_client is not orig_client
++    assert restored_client.base_url == first_url
++    assert restored_client.api_key == "secret-one"
++
++
++def test_foundry_cohere_client_copy_deepcopy_pickle(foundry_cohere):
++    import copy
++    import pickle
++
++    options, requests, _ = foundry_cohere
++    registry = get_registry()
++    registry.set_var("rotated", "rotated-foundry-key")
++    provider = registry.get("cohere").create(**options)
++    provider.compute_query_embeddings("matching query")
++    orig_client = provider._v2_client
++
++    rekeyed = provider.model_copy(update={"api_key": "$var:rotated"})
++    rekeyed.compute_query_embeddings("matching query")
++    provider.compute_query_embeddings("matching query")
++
++    deep_copied = copy.deepcopy(provider)
++    assert "_v2_client" not in deep_copied.__dict__
++    deep_copied.compute_query_embeddings("matching query")
++
++    mode
+```
+
+---
+
+### Incident Patch 3: `4a45a241` (2026-12-20)
+**Commit Message**: fix(nodejs): make JsHeaderProvider ThreadsafeFunction weak so Node exits cleanly (#6618)
 
 ## Summary
-- Switch `NapiScannable`'s `GetNextBatchFn` `ThreadsafeFunction` to
-`weak = true` (`ThreadsafeFunction<bool, Promise<Option<Buffer>>, bool,
-Status, false, true>` built via `.weak::<true>()`), matching
-`nodejs/src/rerankers.rs`.
-- Add a subprocess exit regression test in
-`nodejs/__test__/scannable.test.ts` verifying that constructing a
-`Scannable` does not pin the Node.js event loop open.
+- Switch `JsHeaderProvider`'s `ThreadsafeFunction` (`GetHeadersFn`) to
+`Weak = true` (`.weak::<true>()`) in `nodejs/src/header.rs`, matching
+`nodejs/src/rerankers.rs` and `nodejs/src/scannable.rs`.
+- Previously, `JsHeaderProvider` created a strong `ThreadsafeFunction`
+whose libuv handle kept the Node.js event loop pinned indefinitely —
+causing scripts using `connect(..., headerProvider)` (even after
+`db.close()`), `connectCatalog(..., { headerProvider })`, or `new
+NativeJsHeaderProvider(...)` to hang instead of exiting cleanly.
+- Making the `ThreadsafeFunction` weak unrefs the idle libuv handle
+without changing callback lifetime while active async requests are in
+flight.
 
-## Why
-`NapiScannable::new` created a strong `ThreadsafeFunction` for its
-`get_next_batch` callback. While any `NapiScannable` instance remained
-uncollected, the strong TSFN held a ref on libuv's event loop,
-preventing Node.js scripts and CLI processes from exiting cleanly after
-constructing or using a `Scannable`. During an active scan, the pending
-JS Promise returned to the caller already keeps the event loop alive.
+## Test Plan
+- Verified before the fix that a Node script calling
+`connect("db://test-db", ..., headerProvider)` + `db.close()` hung until
+killed by timeout.
+- Added a subprocess exit test in `nodejs/__test__/remote.test.ts`
+covering `connect(..., headerProvider)` + `db.close()`,
+`connectCatalog(..., { headerProvider })`, and `new
+NativeJsHeaderProvider(...)`.
+- Ran `rustfmt --edition 2024 --check nodejs/src/header
 
-## Testing
-- Verified on `main` before the fix that a Node subprocess constructing
-a `Scannable` hangs past its watchdog timeout.
-- `rustfmt --edition 2024 --check nodejs/src/scannable.rs`
-- `pnpm build`, `npx biome check __test__/scannable.test.ts`, `npx tsc
---noEmit -p __test__`
-- `np
-
-**File**: `nodejs/__test__/scannable.test.ts` (modified, +69/-0)
+**File**: `nodejs/__test__/remote.test.ts` (modified, +79/-0)
 ```diff
-@@ -1,6 +1,8 @@
- // SPDX-License-Identifier: Apache-2.0
- // SPDX-FileCopyrightText: Copyright The LanceDB Authors
+@@ -3,6 +3,8 @@
  
+ import * as http from "http";
+ import { RequestListener } from "http";
 +import { spawn } from "node:child_process";
 +import * as path from "node:path";
+ import { tableFromArrays } from "apache-arrow";
+ import packageJson = require("../package.json");
  import {
-   Field,
-   Float16,
-@@ -570,4 +572,71 @@ describe("Scannable", () => {
-       expect(scannable.numRows).toBe(2);
+@@ -3368,6 +3370,83 @@ describe("remote connection", () => {
+         },
+       );
      });
-   });
 +
-+  test("does not keep the Node.js event loop alive after construction", async () => {
-+    const script = `
-+import { Scannable, makeArrowTable } from "./dist/index.js";
++    it("does not keep the Node.js event loop alive", async () => {
++      const script = `
++import { connect, connectCatalog, NativeJsHeaderProvider } from "./dist/index.js";
 +
-+const table = makeArrowTable([{ id: 1, name: "a" }], { vectorColumns: {} });
-+const scannable = await Scannable.fromTable(table);
-+if (scannable.numRows !== 1) {
-+  throw new Error(\`unexpected numRows: \${scannable.numRows}\`);
-+}
++const db = await connect(
++  "db://test-db",
++  { apiKey: "k", hostOverride: "http://127.0.0.1:1" },
++  () => ({ "x-test": "1" }),
++);
++db.close();
++
++const catalog = await connectCatalog("http://127.0.0.1:1", {
++  apiKey: "k",
++  headerProvider: () => ({ "x-test": "2" }),
++});
++void catalog;
++
++const provider = new NativeJsHeaderProvider(async () => ({ "x-test": "3" }));
++void provider;
 +`;
 +
-+    await new Promise<void>((resolve, reject) => {
-+      const child = spawn(
-+        process.execPath,
-+        ["--input-type=module", "-e", script],
-+        {
-+          cwd: path.resolve(__dirname, ".."),
-+          stdio: ["ignore", "pipe", "pipe"],
-+        },
-+      );
-+
-+      let stdout = "";
-+      let stderr = "";
-+      child.stdout.on("data", (chunk) => {
-+        stdout += chunk.toString();
-+      });
-+      child.stderr.on("data", (chunk) => {
-+        stderr += chunk.toString();
-+      });
-+
-+      const timeout = setTimeout(() => {
-+        child.kill();
-+        reject(
-+          new Error(
-+            `child process did not exit in time\nstdout:\n${stdout}\nstderr:\n${stderr}`,
-+          ),
++      await new Promise<void>((resolve, reject) => {
++        const child = spawn(
++          process.execPath,
++          ["--input-type=module", "-e", script],
++          {
++            cwd: path.resolve(__dirname, ".."),
++            stdio: ["ignore", "pipe", "pipe"],
++          },
 +        );
-+      }, 20_000);
 +
-+      child.on("error", (err) => {
-+        clearTimeout(timeout);
-+        reject(err);
-+      });
++        let stdout = "";
++        let stderr = "";
++        child.stdout.on("data", (chunk) => {
++          stdout += chunk.toString();
++        });
++        child.stderr.on("data", (chunk) => {
++          stderr += chunk.toString();
++        });
 +
-+      child.on("exit", (code, signal) => {
-+        clearTimeout(timeout);
-+        if (signal !== null) {
++        const timeout = setTimeout(() => {
++          child.kill();
 +          reject(
 +            new Error(
-+              `child process exited with signal ${signal}\nstdout:\n${stdout}\nstderr:\n${stderr}`,
++              `child process did not exit in time\nstdout:\n${stdout}\nstderr:\n${stderr}`,
 +            ),
 +          );
-+          return;
-+        }
-+        if (code !== 0) {
-+          reject(
-+            new Error(
-+              `child process exited with code ${code}\nstdout:\n${stdout}\nstderr:\n${stderr}`,
-+            ),
-+          );
-+          return;
-+        }
-+        resolve();
++        }, 20_000);
++
++        child.on("error", (err) => {
++          clearTimeout(timeout);
++          reject(err);
++        });
++
++        child.on("exit", (code, signal) => {
++          clearTimeout(timeout);
++          if (signal !== null) {
++            reject(
++              new Error(
++                `child process exited with signal ${signal}\nstdout:\n${stdout}\nstderr:\n${stderr}`,
++              ),
++            );
++            return;
++          }
++          if (code !== 0) {
++            reject(
++              new Error(
++                `child process exited with code ${code}\nstdout:\n${stdout}\nstderr:\n${stderr}`,
++              ),
++            );
++            return;
++          }
++          resolve();
++        });
 +      });
-+    });
-+  });
- });
++    }, 30_000);
+   });
+ 
+   describe("renameTable", () => {
 ```
 
-**File**: `nodejs/src/scannable.rs` (modified, +7/-2)
+**File**: `nodejs/src/header.rs` (modified, +3/-1)
 ```diff
-@@ -35,7 +35,7 @@ use napi_derive::napi;
- /// single boolean `isStart` (`true` on the first call of each new scan) and
- /// returns a Promise that resolves to a `Buffer` containing one IPC Stream
- /// message, or `null` at end-of-stream.
--type GetNextBatchFn = ThreadsafeFunction<bool, Promise<Option<Buffer>>, bool, Status, false>;
-+type GetNextBatchFn = ThreadsafeFunction<bool, Promise<Option<Buffer>>, bool, Status, false, true>;
+@@ -6,7 +6,8 @@ use napi_derive::napi;
+ use std::collections::HashMap;
+ use std::sync::Arc;
  
- /// A Rust-side view of a JS-constructed `Scannable`.
- ///
-@@ -83,7 +83,12 @@ impl NapiScannable {
-                     .map_err(|_| napi::Error::from_reason("num_rows must be non-negative"))
-             })
-             .transpose()?;
--        let get_next_batch = Arc::new(get_next_batch.build_threadsafe_function().build()?);
-+        let get_next_batch = Arc::new(
-+            get_next_batch
-+                .build_threadsafe_function()
-+                .weak::<true>()
-+                .build()?,
-+        );
-         Ok(Self {
-             schema,
-             num_rows,
-```
-
----
-
-### Incident Patch 3: `ad141f67` (2026-12-19)
-**Commit Message**: fix(python): accept mixed-case byte units in BlobReader responses (#6458)
-
-A server returning `Content-Range: Bytes 2-4/6` for `Range: bytes=2-4`
-now gets an invalid Content-Range error. [RFC 9110
-§14.1](https://www.rfc-editor.org/rfc/rfc9110.html#section-14.1) makes
-range unit names case-insensitive.
-
-Compare the unit in lowercase. The reader still checks the returned
-offsets, total size and payload length.
-
-The mixed-case response worked on v0.42.1 and v0.43.0-beta.15, then
-failed on main after #6241. All 22 related tests passed with this
-change. `make check` and `make format` passed with CI’s Ruff 0.9.9.
-Repository-wide findings with the locked Ruff version match main.
-
-**File**: `python/python/lancedb/_blob_reader.py` (modified, +3/-1)
-```diff
-@@ -73,7 +73,9 @@ def read_range(offset, length):
-                     unit, span = (response.headers.get("Content-Range") or "").split()
-                     bounds, total = span.split("/")
-                     start, end = bounds.split("-")
--                    if unit != "bytes" or tuple(map(int, (start, end, total))) != (
-+                    if unit.lower() != "bytes" or tuple(
-+                        map(int, (start, end, total))
-+                    ) != (
-                         offset,
-                         offset + length - 1,
-                         size,
-```
-
-**File**: `python/python/tests/test_blob_reader.py` (modified, +3/-1)
-```diff
-@@ -39,7 +39,9 @@ def log_message(self, *args):
-             thread.join()
+-type GetHeadersFn = ThreadsafeFunction<(), Promise<HashMap<String, String>>, (), Status, false>;
++type GetHeadersFn =
++    ThreadsafeFunction<(), Promise<HashMap<String, String>>, (), Status, false, true>;
  
- 
--@pytest.mark.parametrize("content_range", ["bytes 2-4/6", "bytes 02-04/06"])
-+@pytest.mark.parametrize(
-+    "content_range", ["bytes 2-4/6", "bytes 02-04/06", "Bytes 2-4/6"]
-+)
- def test_http_reader_checks_the_requested_range(blob_range_server, content_range):
-     uri, requests, response = blob_range_server
-     response["range"] = content_range
+ /// JavaScript HeaderProvider implementation that wraps a JavaScript callback.
+ /// This is the only native header provider - all header provider implementations
+@@ -33,6 +34,7 @@ impl JsHeaderProvider {
+     ) -> Result<Self> {
+         let get_headers_fn = get_headers_callback
+             .build_threadsafe_function()
++            .weak::<true>()
+             .build()
+             .map_err(|e| {
+                 Error::new(
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6488** (2026-12-19): test(nodejs): synchronize addQueryVector deadlines with query preparation (@Xuanwo)
-- **PR #6487** (2026-12-19): fix(python): exclude non-finite padding from GTE pooling (@biru-codeastromer)
-- **PR #6485** (2026-12-19): fix(python): skip masked scalar inputs in Jina source embeddings (@biru-codeastromer)
-- **PR #6483** (2026-12-19): fix(python): exclude the live OpenAI client from deep copies (@biru-codeastromer)
-- **PR #6480** (closed): fix(nodejs): take &self on Tags.create, delete, and update (@DevaanshKathuria)
-- **PR #6479** (2026-12-19): test(python): cover datetime literal precision far from the epoch (@Xuanwo)
+- **PR #6647** (2026-12-20): docs(python): point watsonx docs at IBM's live model list (@leninworld)
+- **PR #6646** (2026-12-20): fix(python): replace withdrawn default model in WatsonxReranker (@leninworld)
+- **PR #6643** (2026-12-20): fix(python): accept Arrow list scalars as query vectors in search (@falakahuja)
+- **PR #6641** (2026-12-20): fix(python): validate min_window_size <= window in Contextualizer (@Lucky-Lodhi2004)
+- **PR #6638** (2026-12-20): fix(python): replace stale relevance scores before hybrid rank fusion (@xixi-box)
+- **PR #6636** (2026-12-20): fix(python): raise ValueError on closed BlobReader readable() and seekable() (@Lucky-Lodhi2004)
 
 ---
 
@@ -1803,39 +2221,59 @@ Repository-wide findings with the locked Ruff version match main.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. python): update Arrow timestamps outside the datetime range
+## X. python): refresh and exclude cached AssetFeed client on copy and pickle
 
 **RULE**:
-When implementing operations in `python/python/lancedb/util.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lancedb/lancedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `python/python/lancedb/embeddings/assetfeed.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lancedb/lancedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4f4b1a6f`: python): update Arrow timestamps outside the datetime range. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a253d160`: python): refresh and exclude cached AssetFeed client on copy and pickle. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `python/python/lancedb/util.py`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `python/python/lancedb/embeddings/assetfeed.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        try:
-            timestamp = value.as_py()
-        except OverflowError:
-            # Only bypass Python for out-of-range dates. A numeric cast
-            # truncates negative fractions toward zero at lower precision.
-            unit = _ARROW_TIME_UNITS[value.type.unit]
-            tz = 'Some("UTC")' if value.type.tz is not None else "None"
-            return f"arrow_cast({value.value}, 'Timestamp({unit}, {tz})')"
-        return value_to_sql(timestamp)
+from typing import Any, List, Literal, Optional
+    def model_copy(self, *, update=None, deep=False):
+        source = self
+        if deep or (update and not update.keys().isdisjoint({"api_key"})):
+            # Remove the live client before Pydantic copies its locks or reuses
+            # credentials from the original instance.
+            source = self.__copy__()
+            source.__dict__.pop("_client", None)
+        return super(AssetFeedEmbeddings, source).model_copy(update=update, deep=deep)
+
+    def __deepcopy__(self, memo=None):
+        # Deep-copy the configuration without copying the live HTTP pool.
+        if memo is None:
+            memo = {}
+        source = self.__copy__()
+        source.__dict__.pop("_client", None)
+        copied = super(AssetFeedEmbeddings, source).__deepcopy__(memo)
+        memo.pop(id(source), None)
+        memo[id(self)] = copied
+        return copied
+
+    def __getstate__(self) -> dict[str, Any]:
+        # The SDK client owns an HTTP connection pool and thread locks.
+        state = super().__getstate__()
+        state["__dict__"] = {
+            k: v for k, v in state["__dict__"].items() if k != "_client"
+        }
+        return state
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        return value_to_sql(value.as_py())
+from typing import List, Literal, Optional
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4f4b1a6f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a253d160` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

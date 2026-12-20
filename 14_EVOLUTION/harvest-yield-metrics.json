@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T22:35:11.924Z",
-  "total_cycles_completed": 19389,
-  "total_learnings_persisted": 19389,
-  "total_rules_promoted": 16416,
+  "last_updated": "2026-12-20T22:52:31.675Z",
+  "total_cycles_completed": 19391,
+  "total_learnings_persisted": 19391,
+  "total_rules_promoted": 16418,
   "history": [
-    {
-      "timestamp": "2026-12-19T19:48:43.071Z",
-      "repository": "uzairansaruzi/hermex",
-      "learningId": "learn-github-uzairansaruzi-hermex",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T20:00:44.940Z",
-      "repository": "google/gemma-4-31B-it",
-      "learningId": "learn-huggingface-google-gemma-4-31b-it",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T20:00:46.070Z",
       "repository": "FalkorDB/FalkorDB",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-20T22:35:11.924Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T22:52:19.450Z",
+      "repository": "codewhale-hq/Codewhale",
+      "learningId": "learn-github-codewhale-hq-codewhale",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T22:52:31.675Z",
+      "repository": "lancedb/lancedb",
+      "learningId": "learn-github-lancedb-lancedb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

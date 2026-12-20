@@ -4,17 +4,17 @@
 {
   "source_repository": "codewhale-hq/Codewhale",
   "source_url": "https://github.com/codewhale-hq/Codewhale",
-  "source_version": "5d00df61",
+  "source_version": "22c83275",
   "license": "MIT",
-  "timestamp": "2026-12-19T05:15:11.460Z",
+  "timestamp": "2026-12-20T22:52:19.913Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-codewhale-hq-codewhale",
   "canonical_classification": "agent_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [codewhale-hq/Codewhale](https://github.com/codewhale-hq/Codewhale) (Revision: `5d00df61`).  
-> **License**: MIT | **Timestamp**: `2026-12-19T05:15:11.460Z`  
+> **Provenance**: Harvested from [codewhale-hq/Codewhale](https://github.com/codewhale-hq/Codewhale) (Revision: `22c83275`).  
+> **License**: MIT | **Timestamp**: `2026-12-20T22:52:19.913Z`  
 > **Learning ID**: `learn-github-codewhale-hq-codewhale`
 
 
@@ -29,7 +29,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/codewhale-hq/Codewhale](https://github.com/codewhale-hq/Codewhale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T05:15:08.552Z  
+> **Harvest Timestamp**: 2026-12-20T22:52:17.011Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -39,7 +39,7 @@ PROVENANCE_END -->
 - **Description**: Open-source Rust coding agent for terminal, web, and desktop. Any model, multi-agent fleets, MCP & plugins, OS sandboxing, and session receipts.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 41279 stars
+- **Stars / Engagement**: 41296 stars
 
 ---
 
@@ -1907,374 +1907,699 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `695df9f1` (2026-12-19)
-**Commit Message**: fix(skills): document the default catalog lift and repair its tests
+### Incident Patch 1: `687d2cdb` (2026-12-19)
+**Commit Message**: feat(tui): add workbar drag-to-dock grip and raise resize stretch ceilings
 
-The parent commit lifts the default skill listing budget so every skill
-keeps a shortened description (#7432), but it was pushed before it was
-compiled. On it, scripts/dev-test.sh skills ran 208 tests: 205 passed and
-3 failed, all because they still assumed the unlifted 2,400-character
-default:
+Raise work_surface_top_height max from 16 to 40 (60% of terminal height,
+still bounded by rail_budget) and work_surface_side_width max from 80 to
+120 (60% of host width, preserving SIDE_RAIL_MIN_CHAT_WIDTH). Share the
+side-width constants from codewhale-runtime so settings, schema, and TUI
+stay aligned.
 
-- render_available_skills_context_keeps_every_name_when_descriptions_overflow
-  and tier3_names_only_preserves_skill_paths_when_budget_allows cover the
-  names-only tiers, so they now set an explicit 0.002 fraction like the
-  other names-only fixtures.
-- render_skills_block_holds_budget_with_five_digit_omission_counts now
-  renders 15,000 skills and warnings twice: at the explicit 2,400 floor and
-  with the default lift, which must stop at the 40,000-character ceiling.
+Add a top-left dock grip handle (⠿ in Unicode, :: in ASCII-safe mode) on
+framed workbars >= 16 columns wide without shifting the resize divider
+or overlapping tab hitboxes. Dragging past a 2-cell threshold previews
+the target edge (Top/Bottom/Left/Right with narrow-terminal fallback)
+with a static contrast-safe outline; MouseUp commits and persists via
+Settings::transact, and Esc or clicking without dragging cancels.
 
-The explicit-budget fixtures now build their config through
-SkillListingConfig::from_config with listing_budget_fraction set, the path
-a user's config takes, so the test-only with_explicit_budget helper goes.
-default_budget_keeps_a_description_for_every_skill now measures each row's
-description without its "(file: ...)" suffix; the suffix alone was long
-eno
+Update stale doc comments in mod.rs/model.rs and keep grandfathered
+files within budget. Update dock_80x24 golden and ascii-safe border
+assertion for the new grip handle.
 
-**File**: `crates/skills/src/lib.rs` (modified, +2/-9)
-```diff
-@@ -81,8 +81,8 @@ const MIN_AVAILABLE_SKILLS_CHARS: usize = 2_400;
- /// Ceiling for the index budget: past this, `load_skill name="list"` is a
- /// better deal than the preview page even on a 1M window.
- const MAX_AVAILABLE_SKILLS_CHARS_CEILING: usize = 40_000;
--/// Share of the context window the catalog preview may take. Conservative on
--/// purpose — the index is routing metadata, not the work.
-+/// Default share of the context window for the catalog preview. Conservative
-+/// on purpose — the index is routing metadata, not the work.
- const SKILL_BUDGET_CONTEXT_PERCENT: f64 = 0.2;
- /// Chars-per-token estimate for the budget; matches the conservative
- /// estimator used by the context report.
-@@ -137,13 +137,6 @@ impl SkillListingConfig {
-         }
-     }
- 
--    #[cfg(any(test, feature = "test-support"))]
--    pub const fn with_explicit_budget(mut self, budget_fraction: f64) -> Self {
--        self.budget_fraction = budget_fraction;
--        self.keep_every_description = false;
--        self
--    }
--
-     pub const fn max_description_chars(self) -> usize {
-         self.max_description_chars
-     }
-```
+Checks:
+- scripts/dev-test.sh crates/tui/src/tui/work_surface/mod.rs work_surface: 174 passed, 2 failed initially (dock_80x24 golden & ascii border col 1); both updated and re-run: 1/1 and 1/1 passed
+- scripts/dev-test.sh cr
 
-**File**: `crates/skills/src/tests.rs` (modified, +47/-25)
-```diff
-@@ -763,10 +763,9 @@ fn render_available_skills_context_keeps_every_name_when_descriptions_overflow()
-         create_skill_dir(&tmpdir, &format!("skill-{i:03}"), &body);
-     }
- 
--    let rendered = crate::render_available_skills_context(&tmpdir.path().join("skills"))
--        .expect("skill context");
-+    let rendered = explicit_budget_index(&tmpdir.path().join("skills"));
- 
--    // 100 × 100 chars of description is ~10k, far over the default budget:
-+    // 100 × 100 chars of description is ~10k, far over the 2,400-char budget:
-     // tier 1 cannot fit, so descriptions shrink or names stand alone.
-     for i in 0..100 {
-         let name = format!("- skill-{i:03}");
-@@ -814,9 +813,16 @@ fn mixed_description_lengths_share_the_shortened_budget_without_losing_rows() {
-     }
- }
- 
-+fn explicit_budget_config() -> super::SkillListingConfig {
-+    super::SkillListingConfig::from_config(&codewhale_runtime::config::SkillsConfig {
-+        listing_budget_fraction: Some(0.002),
-+        ..Default::default()
-+    })
-+}
-+
- fn explicit_budget_index(root: &std::path::Path) -> String {
-     let registry = super::SkillRegistry::discover(root);
--    let config = super::SkillListingConfig::default().with_explicit_budget(0.002);
-+    let config = explicit_budget_config();
-     super::render_skills_block_with_configured_root(
-         &registry,
-         "en",
-@@ -848,6 +854,7 @@ fn default_budget_keeps_a_description_for_every_skill() {
-     assert_eq!(rows.len(), 65, "{rendered}");
-     for row in rows {
-         let (_, description) = row.split_once(": ").expect(row);
-+        let (description, _) = description.rsplit_once(" (file: ").expect(row);
-         assert!(
-             description.chars().count() >= super::MIN_SHORTENED_DESCRIPTION_CHARS - 1,
-             "{row}"
-@@ -1025,27 +1032,42 @@ fn render_skills_block_holds_budget_with_five_digit_omission_counts() {
-         registry.warnings.push(format!("warning {i:05}"));
-     }
- 
--    let rendered =
--        super::render_skills_block(&registry, "en", tmpdir.path()).expect("skill context");
--    let omitted_skills = rendered
--        .lines()
--        .find(|line| line.contains("additional skills omitted"))
--        .and_then(|line| line.split_whitespace().nth(2))
--        .and_then(|count| count.parse::<usize>().ok())
--        .expect("skill omission count");
--    let omitted_warnings = rendered
--        .lines()
--        .find(|line| line.contains("additional warnings omitted"))
--        .and_then(|line| line.split_whitespace().nth(2))
--        .and_then(|count| count.parse::<usize>().ok())
--        .expect("warning omission count");
-+    for (config, budget) in [
-+        (explicit_budget_config(), super::MIN_AVAILABLE_SKILLS_CHARS),
-+        (
-+            super::SkillListingConfig::default(),
-+            super::MAX_AVAILABLE_SKILLS_CHARS_CEILING,
-+        ),
-+    ] {
-+        let rendered = super::render_skills_block_with_configured_root(
-+            &registry,
-+            "en",
-+            tmpdir.path(),
-+            None,
-+            config,
-+            config.budget_chars(None),
-+        )
-+        .expect("skill context");
-+        let omitted_skills = rendered
-+            .lines()
-+            .find(|line| line.contains("additional skills omitted"))
-+            .and_then(|line| line.split_whitespace().nth(2))
-+            .and_then(|count| count.parse::<usize>().ok())
-+            .expect("skill omission count");
-+        let omitted_warnings = rendered
-+            .lines()
-+            .find(|line| line.contains("additional warnings omitted"))
-+            .and_then(|line| line.split_whitespace().nth(2))
-+            .and_then(|count| count.parse::<usize>().ok())
-+            .expect("warning omission count");
- 
--    assert!(omitted_skills > 9_999, "fixture must exercise five digits");
--    assert!(
--        omitted_warnings > 9_999,
--        "fixture must exercise five digits"
--    );
--    assert!(rendered.chars().count() <= super::MAX_AVAILABLE_SKILLS_CHARS);
-+        assert!(omitted_skills > 9_999, "fixture must exercise five digits");
-+        assert!(
-+            omitted_warnings > 9_999,
-+            "fixture must exercise five digits"
-+        );
-+        assert!(rendered.chars().count() <= budget, "{budget}");
-+    }
- }
- 
- #[test]
-@@ -3453,7 +3475,7 @@ fn tier3_names_only_preserves_skill_paths_when_budget_allows() {
-         "en",
-         tmpdir.path(),
-         None,
--        super::SkillListingConfig::default(),
-+        explicit_budget_config(),
-         3_000,
-     )
-     .expect("skill context");
-```
-
-**File**: `docs/CONFIGURATION.md` (modified, +1/-1)
-```diff
-@@ -3035,7 +3035,7 @@ deferred follow-up.
- - `[skills.bundled].install` (`"auto"` default, `"all"`, `"none"`): controls bundle writes independently of discovery. `auto` keeps deletion-as-opt-out and disables installation when `skills_dir` is set. `all` repairs enabled missing skills into `$CODEWHALE_HOME/skills/.system` (normally `~/.codewhale/skills/.system`) even with a discovery override. `none` writes nothing and leaves the marker untouched. Modified and managed bodies are preserved in every mode. The six starters share one content fingerprint.
- - `[skills.bundled].selected` / `disabled` / `explicit_only` (arrays of names, default `[]`): selection limits installation and discovery; empty selects the whole bundle. Disabled wins and reveals lower-root copies. Explicit-only retains user invocation while removing the shipped copy from the model index and model loading. Aliases share canonical policy. These settings affect recognized global bundle copies only and never delete files. Profile fields merge separately; `[]` clears an inherited list. `doctor` warns about unknown/ignored entries and `/skills inspect` reports per-path reasons. See [bundled skills](SKILLS.md#bundled-skills).
- - `[skills].listing_max_description_chars` (integer, default `120`, range `1..=40000`): description cap for the once-per-session `<codewhale:runtime_event kind="skills_context">` catalog (and `/context` / `doctor --context-json` preview), the description warning in `/skills inspect`, and the descriptions in the `load_skill` list. Unknown `[skills]` keys are rejected.
--- `[skills].listing_budget_fraction` (finite number, default `0.002`, greater than `0` and at most `1`): share of the route window for the bounded 3-tier `<codewhale:runtime_event kind="skills_context">` listing, estimated at four characters per token and clamped to `2400..=40000` characters. Installed skills (trusted project roots, `~/.codewhale/skills`, enabled plugins with descriptions, and compatible roots excluding Cursor/Claude vendor defaults under `/.cursor/` and `/.claude/`) are surfaced once per parent session in that history message — keeping the static system prompt cache-stable and re-injecting automatically after `/compact` — while sub-agents continue loading skills on demand through [`load_skill`](SKILLS.md#config-knobs). Explicit profile fields override inherited values independently.
-+- `[skills].listing_budget_fraction` (finite number, default `0.002`, greater than `0` and at most `1`): share of the route window for the bounded 3-tier `<codewhale:runtime_event kind="skills_context">` listing, estimated at four characters per token and clamped to `2400..=40000` characters. When the key is unset, the listing grows past that share, up to 40,000 characters, until every skill keeps at least 40 characters of its description (or all of a shorter one); a value you set, including `0.002`, is applied exactly. Installed skills (trusted project roots, `~/.codewhale/skills`, enabled plugins with descriptions, and compatible roots excluding Cursor/Claude vendor defaults under `/.cursor/` and `/.claude/`) are surfaced once per parent session in that history message — keeping the static system prompt cache-stable and re-injecting automatically after `/compact` — while sub-agents continue loading skills on demand through [`load_skill`](SKILLS.md#config-knobs). Explicit profile fields override inherited values independently.
- - `[skills].always_load` (array of skill names, default `[]`): preloads the full body of each named skill into the session's `skills_context` message at session start (mirroring `[tools] always_load`). An unavailable or model-ineligible skill produces a status warning and the turn continues. A user-owned override keeps its own invocation policy. Preloaded bodies are capped at 64 KiB per skill and 128 KiB total, with a warning on truncation.
- - Skill manifests may declare named tool and MCP dependencies in `agents/openai.yaml`. Explicit user mentions can activate enabled lazy servers already approved in MCP configuration, subject to the turn’s tool restrictions.
- - `[skills].scan_codewhale_only` (bool, default `false`): when `true`, session
-```
-
-**File**: `docs/SKILLS.md` (modified, +2/-2)
-```diff
-@@ -364,7 +364,7 @@ Installed skills from trusted project roots, `~/.codewhale/skills`, enabled plug
- 
- Bundled policy governs installed copies only: discovery applies `disabled` and `selected` to a shipped copy, identified by its path and a byte-for-byte body match, so a skill you wrote yourself survives them. `always_load` sees the result rather than re-deciding it — a name the registry carries is preloaded as-is, and only a name the registry does not carry is reported against the bundled list that excludes it. Naming your own skill in both `always_load` and `disabled` is therefore not a configuration error; the entry loads. Preloaded bodies are capped at 64 KiB per skill and 128 KiB total with a warning if truncated.
- 
--For a large catalog, tune both settings together. Raising only the description cap can still leave too little room for the full list. For example, a cap of `400` and a fraction of `0.05` allow up to 25,600 characters for the whole index on a 128,000-token route. Check the result with `codewhale doctor --context-json`. When the full list exceeds its budget, the renderer reserves up to 40 characters per description before sharing the remaining space. If even those previews cannot fit, it lists names. Automatic compaction retains the latest catalog or its withdrawal.
-+For a large catalog, tune both settings together. Raising only the description cap can still leave too little room for the full list. For example, a cap of `400` and a fraction of `0.05` allow up to 25,600 characters for the whole index on a 128,000-token route. Check the result with `codewhale doctor --context-json`. When the full list exceeds its budget, the renderer reserves up to 40 characters per description before sharing the remaining space. If `listing_budget_fraction` is unset, the budget first grows, up to 40,000 characters, until those previews fit; a fraction you set, including `0.002`, is applied exactly. If even those previews cannot fit, it lists names. Automatic compaction retains the latest catalog or its withdrawal.
- 
- The preview favors trigger clauses (`Use when:` and localized markers such as `Триггеры:` or `触发条件：`) and shortens descriptions before falling back to names; the names-only tier keeps a skill's path when it fits. When descriptions are shortened, the context report includes a count in the preview detail. Descriptions exceeding the configured cap without a recognized trigger produce a load warning. `/skills inspect` shows a localized note with the same effective cap.
- 
-@@ -386,7 +386,7 @@ skills_dir = "/path/to/skills"
- # Owned Codewhale roots and an explicit skills_dir override still apply.
- scan_codewhale_only = false
- listing_max_description_chars = 120
--listing_budget_fraction = 0.002
-+# listing_budget_fraction = 0.002
- always_load = []
- 
- # Optional registry / install size overrides used by --remote, sync, and install.
-```
-
----
-
-### Incident Patch 2: `777e9408` (2026-12-19)
-**Commit Message**: test(search): give managed-off fixture an API key so Engine::new builds the client
-
-a_managed_off_reaches_every_agent_whatever_the_person_saved loaded
-config.toml without an API key, leaving engine.codewhale_client as None
-and panicking when child_and_grandchild unwrapped it. Match
-SearchSession::with_config by calling with_legacy_root.
-
-Checks observed on this tree:
-- scripts/dev-test.sh crates/runtime/src/config/search.rs: 383 passed, 614 skipped
-- scripts/dev-test.sh crates/engine/src/core/engine/tests/third_party_search.rs a_managed_off_reaches_every_agent_whatever_the_person_saved: 1 passed, 8381 skipped
-- cargo fmt --check, compile-changelog.py --check, check-file-size-budget.py: pass
-
-Co-authored-by: Copilot <[REDACTED_EMAIL]>
-
-**File**: `crates/engine/src/core/engine/tests/third_party_search.rs` (modified, +3/-1)
-```diff
-@@ -960,7 +960,9 @@ async fn a_managed_off_reaches_every_agent_whatever_the_person_saved() {
-     for document in ["", "[search]\nthird_party = \"on\"\n"] {
-         let path = dir.path().join("config.toml");
-         fs::write(&path, document).expect("config");
--        let api = Config::load(Some(path), None).expect("load");
-+        let api = Config::load(Some(path), None)
-+            .expect("load")
-+            .with_legacy_root(Some("child-local-fixture".into()), None);
-         let session = SearchSession::open(dir.path(), api);
-         let (child, grandchild) = session.child_and_grandchild(session.context());
-         let agents = [
-```
-
----
-
-### Incident Patch 3: `896ea48a` (2026-12-19)
-**Commit Message**: fix(engine): bound blocking Gemini calls across SSE keepalives
-
-handle_gemini_message folds a streamGenerateContent SSE stream into one
-message, the same shape #7824 bounds for Responses. Keep-alive comments
-refresh the byte-level idle timer, so a compaction summary or translation
-on a Gemini route could wait indefinitely. Apply the non-streaming
-active-time envelope while opening and folding that stream; streaming
-callers keep their normal deadlines.
-
-Builds on the #7824 merge. Regression test
-gemini_keepalives_do_not_extend_the_non_streaming_envelope added; not yet
-run (local engine build was stopped before tests ran). Needs CI.
-
-Refs #6184
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `changes/gemini-blocking-call-envelope.md` (added, +5/-0)
+**File**: `changes/workbar-drag-dock-and-stretch.md` (added, +5/-0)
 ```diff
 @@ -0,0 +1,5 @@
 +---
-+section: Fixed
-+issues: #6184
++section: Added
 +---
-+A blocking Gemini request, such as a compaction summary, now stops at the non-streaming request limit even when the provider keeps sending SSE keep-alive comments without an answer. Streaming turns keep their existing deadlines.
-```
-
-**File**: `crates/engine/src/client/gemini.rs` (modified, +17/-0)
-```diff
-@@ -728,6 +728,23 @@ impl CodewhaleClient {
-     pub(super) async fn handle_gemini_message(
-         &self,
-         prepared: &super::PreparedOutboundRequest,
-+    ) -> Result<MessageResponse> {
-+        let budget = super::non_streaming_request_envelope();
-+        crate::llm_client::rate_limit::active_timeout_total(
-+            budget,
-+            self.fold_gemini_message(prepared),
-+        )
-+        .await
-+        .map_err(|_| {
-+            let error = LlmError::Timeout(budget);
-+            codewhale_runtime::retry_status::failed(error.to_string());
-+            error
-+        })?
-+    }
 +
-+    async fn fold_gemini_message(
-+        &self,
-+        prepared: &super::PreparedOutboundRequest,
-     ) -> Result<MessageResponse> {
-         use futures_util::StreamExt;
- 
++- Drag the workbar's top-left grip handle (`⠿` / `::`) to dock it to the Top, Bottom, Left, or Right edge with a static edge preview, and stretch Bottom/Top bars up to 40 rows (60% of terminal height) and Left/Right rails up to 120 columns (60% of terminal width).
 ```
 
-**File**: `crates/engine/src/client/test_cases_01.rs` (modified, +57/-0)
+**File**: `crates/runtime/src/config_keys.rs` (modified, +2/-1)
 ```diff
-@@ -715,6 +715,63 @@ async fn responses_keepalives_do_not_extend_the_non_streaming_envelope() {
-     panic!("a streaming caller must still receive the late completion");
+@@ -482,7 +482,8 @@ mod tests {
+         assert_eq!(properties["max_input_history"]["type"], "integer");
+         assert_eq!(properties["max_input_history"]["minimum"], 0);
+         assert_eq!(properties["work_surface_top_height"]["minimum"], 5);
+-        assert_eq!(properties["work_surface_side_width"]["maximum"], 80);
++        assert_eq!(properties["work_surface_top_height"]["maximum"], 40);
++        assert_eq!(properties["work_surface_side_width"]["maximum"], 120);
+         assert_eq!(properties["auto_compact_threshold_percent"]["maximum"], 100);
+         assert!(!properties.contains_key("max_history"));
+         assert!(!properties.contains_key("provider"));
+```
+
+**File**: `crates/runtime/src/settings.rs` (modified, +3/-3)
+```diff
+@@ -26,9 +26,9 @@ use codewhale_config::settings_schema::DEFAULT_TUI_THEME;
+ /// keyboard state. Older releases accepted two rows, which left only one
+ /// content row and could hide every actionable item behind the goal title.
+ pub const WORK_SURFACE_TOP_HEIGHT_MIN: u16 = 5;
+-pub const WORK_SURFACE_TOP_HEIGHT_MAX: u16 = 16;
+-pub(crate) const WORK_SURFACE_SIDE_WIDTH_MIN: u16 = 26;
+-pub(crate) const WORK_SURFACE_SIDE_WIDTH_MAX: u16 = 80;
++pub const WORK_SURFACE_TOP_HEIGHT_MAX: u16 = 40;
++pub const WORK_SURFACE_SIDE_WIDTH_MIN: u16 = 26;
++pub const WORK_SURFACE_SIDE_WIDTH_MAX: u16 = 120;
+ pub(crate) const THINKING_PREVIEW_LINES_MAX: usize = 40;
+ pub(crate) const COMPACT_THRESHOLD_MIN: u8 = 10;
+ pub(crate) const COMPACT_THRESHOLD_MAX: u8 = 100;
+```
+
+**File**: `crates/runtime/src/settings/tests.rs` (modified, +6/-1)
+```diff
+@@ -497,8 +497,13 @@ fn work_surface_drag_sizes_round_trip_with_bounded_values() {
+     let restored: Settings = toml::from_str(&body).expect("restore settings");
+     assert_eq!(restored.work_surface_top_height, 9);
+     assert_eq!(restored.work_surface_side_width, 54);
+-    assert!(settings.set("work_surface_top_height", "17").is_err());
++    settings.set("work_surface_top_height", "40").unwrap();
++    settings.set("work_surface_side_width", "120").unwrap();
++    assert_eq!(settings.work_surface_top_height, 40);
++    assert_eq!(settings.work_surface_side_width, 120);
++    assert!(settings.set("work_surface_top_height", "41").is_err());
+     assert!(settings.set("work_surface_top_height", "4").is_err());
++    assert!(settings.set("work_surface_side_width", "121").is_err());
+     assert!(settings.set("work_surface_side_width", "25").is_err());
  }
  
-+#[tokio::test]
-+async fn gemini_keepalives_do_not_extend_the_non_streaming_envelope() {
-+    use axum::response::sse::{Event, KeepAlive, Sse};
-+    use futures_util::StreamExt;
+```
+
+**File**: `crates/tui/src/tui/goldens/dock_80x24.txt` (modified, +1/-1)
+```diff
+@@ -1,4 +1,4 @@
+-╭─ Tasks 3 ── Fleet 1 ── Terminal ── Context ── Git ── Cost ──────────────── × ╮
++╭⠿ ─ Tasks 3 ── Fleet 1 ── Terminal ── Context ── Git ── Cost ────────────── × ╮
+ │ To-do · 0/3 · 3 left                                                         │
+ │ 1 · ▸ work item 0                                                in progress │
+ │ 2 · ○ work item 1                                                    pending │
+```
+
+**File**: `crates/tui/src/tui/ui/frame.rs` (modified, +1/-0)
+```diff
+@@ -2363,6 +2363,7 @@ pub(crate) fn render(f: &mut Frame, app: &mut App, _config: &Config) -> Option<(
+         app.effective_low_motion_for_status(),
+         &app.ui_theme,
+     );
++    crate::tui::work_surface::render_dock_preview(f, shell_area, app);
+     if !app.view_stack.is_empty() {
+         // The live transcript overlay snapshots the app's history + active
+         // cell on each render so streaming mutations propagate. Other views
+```
+
+**File**: `crates/tui/src/tui/work_surface/dock_drag.rs` (added, +508/-0)
+```diff
+@@ -0,0 +1,508 @@
++use ratatui::{
++    Frame,
++    layout::Rect,
++    style::{Modifier, Style},
++    widgets::{Block, BorderType, Borders, Widget},
++};
 +
-+    let _env_lock = crate::test_support::lock_test_env();
-+    let _envelope = NonStreamingEnvelopeGuard::millis(2000);
-+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
-+    let address = listener.local_addr().unwrap();
-+    let app = axum::Router::new().fallback(axum::routing::post(|| async {
-+        Sse::new(futures_util::stream::once(async {
-+            tokio::time::sleep(Duration::from_millis(2500)).await;
-+            Ok::<_, std::convert::Infallible>(Event::default().data(
-+                r#"{"responseId":"resp_late","candidates":[{"content":{"role":"model","parts":[{"text":"late"}]},"finishReason":"STOP"}]}"#,
-+            ))
-+        }))
-+        .keep_alive(KeepAlive::new().interval(Duration::from_millis(100)))
-+    }));
-+    let server = tokio::spawn(async move { axum::serve(listener, app).await.unwrap() });
-+    let model = "gemini-3.1-pro-preview";
-+    let mut config = Config::default();
-+    config.provider = Some("google".to_string());
-+    config.default_text_model = Some(model.to_string());
-+    config.providers = Some(ProvidersConfig {
-+        google: ProviderConfig {
-+            api_key: Some("AIzaTestKey123".to_string()),
-+            base_url: Some(format!("http://{address}/v1beta")),
-+            model: Some(model.to_string()),
-+            ..ProviderConfig::default()
-+        },
-+        ..ProvidersConfig::default()
-+    });
-+    let client = CodewhaleClient::new(&config).unwrap();
-+    let mut request = minimal_zen_request(model);
-+    request.model = model.to_string();
-+    let err = client
-+        .create_message(request.clone())
-+        .await
-+        .expect_err("SSE keepalives must not keep a blocking request alive");
-+    assert!(
-+        matches!(
-+            err.downcast_ref::<LlmError>(),
-+            Some(LlmError::Timeout(duration)) if *duration == Duration::from_secs(2)
-+        ),
-+        "{err:#}"
-+    );
++use crate::tui::app::{App, StatusToastLevel};
 +
-+    let mut stream = client.create_message_stream(request).await.unwrap();
-+    while let Some(event) = stream.next().await {
-+        if matches!(event.unwrap(), StreamEvent::MessageStop) {
-+            server.abort();
-+            return;
-+        }
-+    }
-+    panic!("a streaming caller must still receive the late completion");
++use super::model::{SIDE_WIDTH_MIN, TOP_HEIGHT_MIN, WorkSurfacePlacement};
++use super::render::layout::effective_placement;
++
++pub(super) const GRIP_WIDTH: u16 = 2;
++pub(super) const GRIP_MIN_BAR_WIDTH: u16 = 16;
++const DRAG_THRESHOLD_CELLS: u16 = 2;
++
++#[derive(Debug, Clone, Default)]
++pub(super) struct DockDragState {
++    pub(super) active: bool,
++    pub(super) hovered: bool,
++    pub(super) grip_area: Option<Rect>,
++    pub(super) viewport: Option<Rect>,
++    pub(super) start_column: u16,
++    pub(super) start_row: u16,
++    pub(super) target: Option<WorkSurfacePlacement>,
 +}
 +
- #[tokio::test]
- async fn retry_after_beyond_recovery_budget_returns_typed_refusal() {
-     let _env_lock = crate::test_support::lock_test_env();
++impl DockDragState {
++    pub(super) fn cancel(&mut self) {
++        self.active = false;
++        self.target = None;
++    }
++
++    pub(super) fn clear_all(&mut self) {
++        self.active = false;
++        self.hovered = false;
++        self.grip_area = None;
++        self.target = None;
++    }
++}
++
++pub(super) fn grip_rect(area: Rect, framed: bool) -> Option<Rect> {
++    if framed && area.width >= GRIP_MIN_BAR_WIDTH && area.height >= 3 {
++        Some(Rect::new(area.x.saturating_add(1), area.y, GRIP_WIDTH, 1))
++    } else {
++        None
++    }
++}
++
++pub(super) fn moved_past_threshold(drag: &DockDragState, column: u16, row: u16) -> bool {
++    let dx = column.abs_diff(drag.start_column);
++    let dy = row.abs_diff(drag.start_row);
++    dx.saturating_add(dy) >= DRAG_THRESHOLD_CELLS
++}
++
++pub(super) fn target_edge(viewport: Rect, column: u16, row: u16) -> WorkSurfacePlacement {
++    if viewport.width == 0 || viewport.height == 0 {
++        return WorkSurfacePlacement::Bottom;
++    }
++    let clamped_x = column.clamp(viewport.left(), viewport.right().saturating_sub(1));
++    let clamped_y = row.clamp(viewport.top(), viewport.bottom().saturating_sub(1));
++
++    let norm_x = f32::from(clamped_x.saturating_sub(viewport.left()))
++        / f32::from(viewport.width.saturating_sub(1).max(1));
++    let norm_y = f32::from(clamped_y.saturating_sub(viewport.top()))
++        / f32::from(viewport.height.saturating_sub(1).max(1));
++
++    let dist_left = norm_x;
++    let dist_right = 1.0 - norm_x;
++    let dist_top = norm_y;
++    let dist_bottom = 1.0 - norm_y;
++
++    let min_vertical = dist_top.min(dist_bottom);
++    let min_horizontal = dist_left.min(dist_right);
++
++    let candidate = if min_horizontal < min_vertical {
++        if dist_left <= dist_right {
++            WorkSurfacePlacement::Left
++        } else {
++            WorkSurfacePlacement::Right
++        }
++    } else if dist_top <= dist_bottom {
++        WorkSurfacePlacement::Top
++    } else {
++        WorkSurfacePlacement::Bottom
++    };
++
++    let resolved = effective_placement(candidate, viewport.width);
++    if resolved != candidate {
++        if dist_top <= dist_bottom {
++            WorkSurfacePlacement::Top
++        } else {
++            WorkSurfacePlacement::Bottom
++        }
++    } else {
++        candidate
++    }
++}
++
++pub(super) fn preview_rect(
++    viewport: Rect,
++    target: WorkSurfacePlacement,
++    top_height: u16,
++    side_width: u16,
++) -> Option<Rect> {
++    if viewport.width < 4 || viewport.height < 3 {
++        return None;
++    }
++    match target {
++        WorkSurfacePlacement::Top => {
++            let h = top_height
++                .max(TOP_HEIGHT_MIN)
++                .min(viewport.height.saturating_div(2).max(3))
++                .min(viewport.height);
++            Some(Rect::new(viewport.x, viewport.y, viewport.width, h))
++        }
++        WorkSurfacePlacement::Bottom => {
++            let h = top_height
++                .max(TOP_HEIGHT_MIN)
++                .min(viewport.height.saturating_div(2).max(3))
++                .min(viewport.height);
++            Some(Rect::new(
++                viewport.x,
++                viewport.bottom().saturating_sub(h),
++                viewport.width,
++                h,
++            ))
++        }
++        WorkSurfacePlacement::Left => {
++            let w = side_width
++                .max(SIDE_WIDTH_MIN)
++                .min(viewport.width.saturating_div(2).max(4))
++                .min(viewport.width);
++            Some(Rect::new(viewport.x, viewport.y, w, viewport.height))
++        }
++        WorkSurfacePlacement::Right => {
++            let w = side_width
++                .max(SIDE_WIDTH_MIN)
++                .min(viewport.width.saturating_div(2).max(4))
++                .min(viewport.width);
++            Some(Rect::new(
++                viewport.right().saturating_sub(w),
++                viewport.y,
++                w,
++                viewport.height,
++            ))
++        }
++        WorkSurfacePlacement::Off => None,
++    }
++}
++
++pub(super) fn render_grip(frame: &mut Frame, grip: Rect, app: &App, ascii: bool) {
++    let active = app.work_surface.dock_drag.active || app.work_surface.dock_drag.hovere
+```
+
+**File**: `crates/tui/src/tui/work_surface/input.rs` (modified, +87/-5)
+```diff
+@@ -102,6 +102,11 @@ pub fn handle_key(app: &mut App, key: KeyEvent) -> Option<Option<SidebarRowActio
+         }
+         return None;
+     }
++    if app.work_surface.dock_drag.active && key.code == KeyCode::Esc {
++        app.work_surface.dock_drag.cancel();
++        app.needs_redraw = true;
++        return Some(None);
++    }
+     if app.focus() == crate::tui::shell_key_routing::Focus::TerminalPanel {
+         return super::terminal::handle_key(app, key).then_some(None);
+     }
+@@ -235,7 +240,12 @@ pub fn handle_mouse(app: &mut App, mouse: MouseEvent) -> MouseOutcome {
+     };
+     let placement = app.work_surface.effective_placement;
+     let framed = area.width >= 4 && area.height >= 3;
+-    let on_divider = if framed {
++    let on_grip = app
++        .work_surface
++        .dock_drag
++        .grip_area
++        .is_some_and(|grip| grip.contains((mouse.column, mouse.row).into()));
++    let on_divider = if framed && !on_grip {
+         match placement {
+             WorkSurfacePlacement::Off => false,
+             WorkSurfacePlacement::Top => {
+@@ -263,13 +273,85 @@ pub fn handle_mouse(app: &mut App, mouse: MouseEvent) -> MouseOutcome {
+         false
+     };
+ 
+-    if matches!(mouse.kind, MouseEventKind::Moved) && app.work_surface.divider_hovered != on_divider
+-    {
+-        app.work_surface.divider_hovered = on_divider;
+-        app.needs_redraw = true;
++    if matches!(mouse.kind, MouseEventKind::Moved) {
++        let mut changed = false;
++        if app.work_surface.dock_drag.hovered != on_grip {
++            app.work_surface.dock_drag.hovered = on_grip;
++            changed = true;
++        }
++        if app.work_surface.divider_hovered != on_divider {
++            app.work_surface.divider_hovered = on_divider;
++            changed = true;
++        }
++        if changed {
++            app.needs_redraw = true;
++        }
+     }
+ 
+     match mouse.kind {
++        MouseEventKind::Moved if on_grip => {
++            if app.work_surface.hovered_tab.take().is_some()
++                || app.work_surface.hovered.take().is_some()
++            {
++                app.needs_redraw = true;
++            }
++            return MouseOutcome {
++                consumed: true,
++                action: None,
++            };
++        }
++        MouseEventKind::Down(MouseButton::Left) if on_grip => {
++            app.work_surface.hovered_tab = None;
++            app.work_surface.hovered = None;
++            app.work_surface.divider_hovered = false;
++            app.work_surface.dock_drag.active = true;
++            app.work_surface.dock_drag.hovered = true;
++            app.work_surface.dock_drag.start_column = mouse.column;
++            app.work_surface.dock_drag.start_row = mouse.row;
++            app.work_surface.dock_drag.target = None;
++            app.needs_redraw = true;
++            return MouseOutcome {
++                consumed: true,
++                action: None,
++            };
++        }
++        MouseEventKind::Drag(MouseButton::Left) if app.work_surface.dock_drag.active => {
++            let viewport = app.work_surface.dock_drag.viewport.unwrap_or(area);
++            let target = if super::dock_drag::moved_past_threshold(
++                &app.work_surface.dock_drag,
++                mouse.column,
++                mouse.row,
++            ) {
++                Some(super::dock_drag::target_edge(
++                    viewport,
++                    mouse.column,
++                    mouse.row,
++                ))
++            } else {
++                None
++            };
++            if app.work_surface.dock_drag.target != target {
++                app.work_surface.dock_drag.target = target;
++                app.needs_redraw = true;
++            }
++            return MouseOutcome {
++                consumed: true,
++                action: None,
++            };
++        }
++        MouseEventKind::Up(MouseButton::Left) if app.work_surface.dock_drag.active => {
++            let target = app.work_surface.dock_drag.target.take();
++            app.work_surface.dock_drag.active = false;
++            app.work_surface.dock_drag.hovered = on_grip;
++            if let Some(target) = target {
++                super::dock_drag::commit_placement(app, target);
++            }
++            app.needs_redraw = true;
++            return MouseOutcome {
++                consumed: true,
++                action: None,
++            };
++        }
+         MouseEventKind::Moved if on_divider => {
+             if app.work_surface.hovered_tab.take().is_some()
+                 || app.work_surface.hovered.take().is_some()
+```
+
+---
+
+### Incident Patch 2: `fd981977` (2026-12-19)
+**Commit Message**: perf(tui): eliminate redundant per-frame scans, redraws, and hover reallocations
+
+1. Short-circuit attached_image_paths when app.input lacks "[Attached "
+   (exact prefix checked by codewhale_core::media_attachment_references)
+   and reuse the computed slice via AttachmentPreviewWidget::for_paths
+   instead of scanning app.input up to three times per frame.
+2. In update_selection_drag, only mark app.needs_redraw = true when the
+   resolved selection head changes, selection_autoscroll is cleared, or
+   selection_autoscroll direction/column changes. Add a regression test
+   for same-cell vs different-cell drag redraw behavior.
+3. Add SidebarHoverState::clear() to clear sections in place and reuse
+   its heap capacity each frame instead of assigning default().
+
+Checks (observed on this commit):
+- cargo fmt --check: pass
+- python3 scripts/check-file-size-budget.py: pass (88 grandfathered, none grew)
+- python3 scripts/check-blocking-calls-budget.py: pass (692 sites across 187 files)
+- python3 scripts/release/compile-changelog.py --check: pass (31 pending, all valid)
+- scripts/dev-test.sh crates/tui/src/tui/widgets/attachment_preview.rs attachment_preview: 5 passed, 0 failed
+- scripts/de
+
+**File**: `crates/tui/src/tui/app.rs` (modified, +6/-0)
+```diff
+@@ -1315,6 +1315,12 @@ pub struct SidebarHoverState {
+     pub sections: Vec<SidebarHoverSection>,
+ }
+ 
++impl SidebarHoverState {
++    pub fn clear(&mut self) {
++        self.sections.clear();
++    }
++}
++
+ #[derive(Debug, Clone, Default)]
+ pub struct LiveFleetBoardState {
+     pub plan: Option<codewhale_engine::tools::subagent::FleetPlan>,
+```
+
+**File**: `crates/tui/src/tui/mouse_ui.rs` (modified, +39/-9)
+```diff
+@@ -1278,9 +1278,12 @@ const SELECTION_AUTOSCROLL_INTERVAL: Duration = Duration::from_millis(30);
+ /// fixed cadence; when the mouse returns inside, disarm it.
+ pub(crate) fn update_selection_drag(app: &mut App, mouse: MouseEvent) {
+     if let Some(point) = selection_point_from_mouse(app, mouse) {
++        let head_changed = app.viewport.transcript_selection.head != Some(point);
++        let autoscroll_cleared = app.viewport.selection_autoscroll.take().is_some();
+         app.viewport.transcript_selection.head = Some(point);
+-        app.viewport.selection_autoscroll = None;
+-        app.needs_redraw = true;
++        if head_changed || autoscroll_cleared {
++            app.needs_redraw = true;
++        }
+         return;
+     }
+ 
+@@ -1303,13 +1306,19 @@ pub(crate) fn update_selection_drag(app: &mut App, mouse: MouseEvent) {
+     let max_col = area.x.saturating_add(area.width.saturating_sub(1));
+     let column = mouse.column.clamp(area.x, max_col);
+ 
+-    // Fire on the next tick immediately by setting `next_tick` to now.
+-    app.viewport.selection_autoscroll = Some(SelectionAutoscroll {
+-        direction,
+-        column,
+-        next_tick: Instant::now(),
+-    });
+-    app.needs_redraw = true;
++    let unchanged = matches!(
++        app.viewport.selection_autoscroll,
++        Some(existing) if existing.direction == direction && existing.column == column
++    );
++    if !unchanged {
++        // Fire on the next tick immediately by setting `next_tick` to now.
++        app.viewport.selection_autoscroll = Some(SelectionAutoscroll {
++            direction,
++            column,
++            next_tick: Instant::now(),
++        });
++        app.needs_redraw = true;
++    }
+ }
+ 
+ /// Advance the drag-edge auto-scroll one step if its cadence has elapsed.
+@@ -4821,6 +4830,27 @@ mod tests {
+         assert!(entries[0].primary);
+         assert_eq!(entries[0].hint, "y");
+     }
++
++    #[test]
++    fn selection_drag_skips_redraw_on_same_cell() {
++        let root = tempdir().expect("tempdir");
++        let mut app = app_with_answer(root.path(), "alpha beta gamma");
++        let drag = |column, row| MouseEvent {
++            kind: MouseEventKind::Drag(MouseButton::Left),
++            column,
++            row,
++            modifiers: KeyModifiers::NONE,
++        };
++        let point = super::selection_point_from_mouse(&app, drag(2, 0)).expect("point");
++        app.viewport.transcript_selection.head = Some(point);
++        app.needs_redraw = false;
++
++        super::update_selection_drag(&mut app, drag(2, 0));
++        assert!(!app.needs_redraw);
++
++        super::update_selection_drag(&mut app, drag(5, 0));
++        assert!(app.needs_redraw);
++    }
+ }
+ 
+ #[cfg(test)]
+```
+
+**File**: `crates/tui/src/tui/ui/frame.rs` (modified, +11/-5)
+```diff
+@@ -1738,7 +1738,7 @@ pub(crate) fn render(f: &mut Frame, app: &mut App, _config: &Config) -> Option<(
+     app.view_stack
+         .set_focus_texture(app.focus_texture, app.ui_theme);
+     app.view_stack.set_locale(app.ui_locale);
+-    app.sidebar_hover = crate::tui::app::SidebarHoverState::default();
++    app.sidebar_hover.clear();
+     app.viewport.last_prompt_area = None;
+     app.viewport.interaction_targets.clear();
+     crate::tui::agent_view::sync_from_app(app);
+@@ -1940,9 +1940,12 @@ pub(crate) fn render(f: &mut Frame, app: &mut App, _config: &Config) -> Option<(
+     let desired_attachment_preview_height = if (mini && !mini_cfg.keep_input) || pet_main {
+         0
+     } else {
+-        crate::tui::widgets::attachment_preview::AttachmentPreviewWidget::for_app(app)
+-            .map(|widget| widget.desired_height(shell_area.width))
+-            .unwrap_or(0)
++        crate::tui::widgets::attachment_preview::AttachmentPreviewWidget::for_paths(
++            app,
++            &attached_images,
++        )
++        .map(|widget| widget.desired_height(shell_area.width))
++        .unwrap_or(0)
+     };
+     let attachment_preview_height = desired_attachment_preview_height
+         .min(body_height / 4)
+@@ -2173,7 +2176,10 @@ pub(crate) fn render(f: &mut Frame, app: &mut App, _config: &Config) -> Option<(
+     // picture is visible before the turn is sent.
+     if attachment_preview_height > 0
+         && let Some(widget) =
+-            crate::tui::widgets::attachment_preview::AttachmentPreviewWidget::for_app(app)
++            crate::tui::widgets::attachment_preview::AttachmentPreviewWidget::for_paths(
++                app,
++                &attached_images,
++            )
+     {
+         let area = body_chunks[attachment_preview_slot];
+         widget.render(area, f.buffer_mut());
+```
+
+**File**: `crates/tui/src/tui/widgets/attachment_preview.rs` (modified, +18/-3)
+```diff
+@@ -11,6 +11,7 @@
+ //! running, or when the terminal is in ASCII-safe mode, so the transcript
+ //! never loses rows to a preview that cannot be drawn.
+ 
++use std::borrow::Cow;
+ use std::path::PathBuf;
+ 
+ use ratatui::buffer::Buffer;
+@@ -32,6 +33,9 @@ const MIN_SLOT_COLS: u16 = 6;
+ /// The image files the draft currently attaches, in attachment order.
+ #[must_use]
+ pub fn attached_image_paths(app: &App) -> Vec<PathBuf> {
++    if !app.input.contains("[Attached ") {
++        return Vec::new();
++    }
+     codewhale_core::media_attachment_references(&app.input)
+         .into_iter()
+         .filter(|reference| reference.kind == "image")
+@@ -42,15 +46,26 @@ pub fn attached_image_paths(app: &App) -> Vec<PathBuf> {
+ /// Widget drawing every attached image as a row of cell thumbnails.
+ pub struct AttachmentPreviewWidget<'a> {
+     app: &'a App,
+-    paths: Vec<PathBuf>,
++    paths: Cow<'a, [PathBuf]>,
+ }
+ 
+ impl<'a> AttachmentPreviewWidget<'a> {
+     /// `None` when the draft has no image to preview.
+     #[must_use]
+     pub fn for_app(app: &'a App) -> Option<Self> {
+         let paths = attached_image_paths(app);
+-        (!paths.is_empty()).then_some(Self { app, paths })
++        (!paths.is_empty()).then_some(Self {
++            app,
++            paths: Cow::Owned(paths),
++        })
++    }
++
++    #[must_use]
++    pub fn for_paths(app: &'a App, paths: &'a [PathBuf]) -> Option<Self> {
++        (!paths.is_empty()).then_some(Self {
++            app,
++            paths: Cow::Borrowed(paths),
++        })
+     }
+ 
+     /// Width one thumbnail gets when `count` pictures share `width`.
+@@ -158,7 +173,7 @@ impl Renderable for AttachmentPreviewWidget<'_> {
+         }
+         let slot = Self::slot_width(width, self.paths.len());
+         let mut max_rows = 0u16;
+-        for path in &self.paths {
++        for path in self.paths.iter() {
+             let Some(thumbnail) = self.app.attachment_preview.get(path) else {
+                 continue;
+             };
+```
+
+---
+
+### Incident Patch 3: `e41f4c82` (2026-12-19)
+**Commit Message**: refactor(tui): drop unused AttachmentPreviewWidget::for_app and Cow
+
+AttachmentPreviewWidget::for_app became dead code in non-test builds after
+frame.rs switched to for_paths, failing RUSTFLAGS=-Dwarnings. Drop for_app
+and Cow so AttachmentPreviewWidget borrows &[PathBuf] directly and update
+its three unit tests.
+
+Observed:
+- RUSTFLAGS=-Dwarnings cargo check -p codewhale-tui --lib --locked: pass
+- scripts/dev-test.sh crates/tui/src/tui/widgets/attachment_preview.rs attachment_preview: 5/5 passed
+- cargo fmt --check: pass
+
+Co-authored-by: Copilot <[REDACTED_EMAIL]>
+
+**File**: `crates/tui/src/tui/widgets/attachment_preview.rs` (modified, +8/-18)
+```diff
+@@ -11,7 +11,6 @@
+ //! running, or when the terminal is in ASCII-safe mode, so the transcript
+ //! never loses rows to a preview that cannot be drawn.
+ 
+-use std::borrow::Cow;
+ use std::path::PathBuf;
+ 
+ use ratatui::buffer::Buffer;
+@@ -46,26 +45,14 @@ pub fn attached_image_paths(app: &App) -> Vec<PathBuf> {
+ /// Widget drawing every attached image as a row of cell thumbnails.
+ pub struct AttachmentPreviewWidget<'a> {
+     app: &'a App,
+-    paths: Cow<'a, [PathBuf]>,
++    paths: &'a [PathBuf],
+ }
+ 
+ impl<'a> AttachmentPreviewWidget<'a> {
+     /// `None` when the draft has no image to preview.
+-    #[must_use]
+-    pub fn for_app(app: &'a App) -> Option<Self> {
+-        let paths = attached_image_paths(app);
+-        (!paths.is_empty()).then_some(Self {
+-            app,
+-            paths: Cow::Owned(paths),
+-        })
+-    }
+-
+     #[must_use]
+     pub fn for_paths(app: &'a App, paths: &'a [PathBuf]) -> Option<Self> {
+-        (!paths.is_empty()).then_some(Self {
+-            app,
+-            paths: Cow::Borrowed(paths),
+-        })
++        (!paths.is_empty()).then_some(Self { app, paths })
+     }
+ 
+     /// Width one thumbnail gets when `count` pictures share `width`.
+@@ -227,13 +214,15 @@ mod tests {
+             test_tui_options("."),
+             &codewhale_runtime::config::Config::default(),
+         );
+-        assert!(AttachmentPreviewWidget::for_app(&app).is_none());
++        let paths = attached_image_paths(&app);
++        assert!(AttachmentPreviewWidget::for_paths(&app, &paths).is_none());
+     }
+ 
+     #[test]
+     fn an_undecoded_attachment_takes_no_rows() {
+         let app = app_with_attachments(&["/tmp/never-decoded.png"]);
+-        let widget = AttachmentPreviewWidget::for_app(&app).expect("widget");
++        let paths = attached_image_paths(&app);
++        let widget = AttachmentPreviewWidget::for_paths(&app, &paths).expect("widget");
+         assert_eq!(widget.desired_height(80), 0);
+     }
+ 
+@@ -247,7 +236,8 @@ mod tests {
+     #[test]
+     fn a_widget_keeps_every_attached_path() {
+         let app = app_with_attachments(&["/tmp/a.png", "/tmp/b.png", "/tmp/c.png"]);
+-        let widget = AttachmentPreviewWidget::for_app(&app).expect("widget");
++        let paths = attached_image_paths(&app);
++        let widget = AttachmentPreviewWidget::for_paths(&app, &paths).expect("widget");
+         assert_eq!(widget.paths.len(), 3);
+     }
+ }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #7867** (2026-12-19): fix(engine): keep isolated envelope timeouts out of foreground retry state (@Hmbown)
+- **PR #7863** (2026-12-20): fix(engine): bound untimed HTTP error-body reads before retry classification (@NieZhuZhu)
 - **PR #7859** (2026-12-19): fix(skills): keep a description for every skill under the default budget (@Hmbown)
 - **PR #7858** (2026-12-19): fix(engine): bound blocking Gemini calls across SSE keepalives (@Hmbown)
 - **PR #7856** (closed): Preserve an explicit search restriction across configuration refreshes (@Hmbown)
 - **PR #7855** (closed): Expect the app's own MCP path in the reload failure test (@Hmbown)
-- **PR #7854** (closed): Keep delegated configuration consistent across session changes (@Hmbown)
-- **PR #7853** (closed): Distinguish a saved search preference from effective access (@Hmbown)
 
 ---
 
@@ -2294,40 +2619,35 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. skills): document the default catalog lift and repair its tests
+## X. tui): add workbar drag-to-dock grip and raise resize stretch ceilings
 
 **RULE**:
-When implementing operations in `crates/skills/src/lib.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in codewhale-hq/Codewhale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changes/workbar-drag-dock-and-stretch.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in codewhale-hq/Codewhale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `695df9f1`: skills): document the default catalog lift and repair its tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `687d2cdb`: tui): add workbar drag-to-dock grip and raise resize stretch ceilings. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/skills/src/lib.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `changes/workbar-drag-dock-and-stretch.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-/// Default share of the context window for the catalog preview. Conservative
-/// on purpose — the index is routing metadata, not the work.
+---
+section: Added
+---
+
+- Drag the workbar's top-left grip handle (`⠿` / `::`) to dock it to the Top, Bottom, Left, or Right edge with a static edge preview, and stretch Bottom/Top bars up to 40 rows (60% of terminal height) and Left/Right rails up to 120 columns (60% of terminal width).
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-/// Share of the context window the catalog preview may take. Conservative on
-/// purpose — the index is routing metadata, not the work.
-    #[cfg(any(test, feature = "test-support"))]
-    pub const fn with_explicit_budget(mut self, budget_fraction: f64) -> Self {
-        self.budget_fraction = budget_fraction;
-        self.keep_every_description = false;
-        self
-    }
-
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `695df9f1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `687d2cdb` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

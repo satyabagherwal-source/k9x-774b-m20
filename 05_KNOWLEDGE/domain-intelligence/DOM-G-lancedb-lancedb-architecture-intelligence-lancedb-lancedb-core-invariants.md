@@ -4,24 +4,24 @@
 {
   "source_repository": "lancedb/lancedb",
   "source_url": "https://github.com/lancedb/lancedb",
-  "source_version": "58f356d9",
+  "source_version": "29f39574",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-06T04:17:39.750Z",
+  "timestamp": "2026-12-20T22:52:32.138Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-lancedb-lancedb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [lancedb/lancedb](https://github.com/lancedb/lancedb) (Revision: `58f356d9`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-06T04:17:39.750Z`  
+> **Provenance**: Harvested from [lancedb/lancedb](https://github.com/lancedb/lancedb) (Revision: `29f39574`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-20T22:52:32.138Z`  
 > **Learning ID**: `learn-github-lancedb-lancedb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 59%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence)
+- **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from lancedb/lancedb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lancedb-lancedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lancedb/lancedb](https://github.com/lancedb/lancedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T04:17:37.809Z  
+> **Harvest Timestamp**: 2026-12-20T22:52:29.477Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Developer-friendly OSS embedded retrieval library for multimodal AI. Search More; Manage Less.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12047 stars
+- **Stars / Engagement**: 12115 stars
 
 ---
 
@@ -77,7 +77,14 @@ export async function withTempDirectory(
 // SPDX-License-Identifier: Apache-2.0
 // SPDX-FileCopyrightText: Copyright The LanceDB Authors
 
-import { isAnyArrayBuffer, isFloat32Array } from "node:util/types";
+import {
+  isAnyArrayBuffer,
+  isDate,
+  isFloat32Array,
+  isUint8Array,
+} from "node:util/types";
+import { DataType, DateUnit, TimeUnit, type Vector } from "apache-arrow";
+import { isArrowVector, isLargeList } from "./arrow_type";
 
 export type IntoSql =
   | string
@@ -87,12 +94,28 @@ export type IntoSql =
   | Date
   | ArrayBufferLike
   | Buffer
+  | Uint8Array
   | IntoSql[];
 
 const INT64_MIN = -(1n << 63n);
 const INT64_MAX = (1n << 63n) - 1n;
 
-export function toSQL(value: IntoSql | bigint | Float32Array): string {
+/** Whether the update needs the destination type to serialize an extended date. */
+export function containsExtendedDate(value: unknown): boolean {
+  if (isDate(value)) {
+    const year = Date.prototype.getUTCFullYear.call(value);
+    return year < 0 || year > 9999;
+  }
+  return Array.isArray(value) && value.some(containsExtendedDate);
+}
+
+export function toSQL(
+  value: IntoSql | bigint | Float32Array | Vector,
+  type?: DataType,
+): string {
+  if (isArrowVector(value)) {
+    return arrowVectorToSql(value as Vector);
+  }
   if (typeof value === "bigint") {
     if (value < INT64_MIN || value > INT64_MAX) {
       throw new RangeError(
@@ -111,16 +134,115 @@ export function toSQL(value: IntoSql | bigint | Float32Array): string {
             "Float32Array update values must contain only finite numbers",
           );
         }
-        // A float literal for every element keeps SQL array inference independent of magnitude.
-        return Object.is(element, -0) ? "-0.0" : element.toExponential();
+        return toFloatLiteral(element);
       },
     );
     return `[${elements.join(", ")}]`;
   }
-  return toSqlLiteral(value);
+  return toSqlLiteral(value, type);
 }
 
-function toSqlLiteral(value: IntoSql): string {
+/** A float literal for every element keeps SQL array inference independent of magnitude. */
+function toFloatLiteral(value: number): string {
+  return Object.is(value, -0) ? "-0.0" : value.toExponential();
+}
+
+/**
+ * Whether a SQL literal would lose the type of a value, at any depth.  Arrow
+ * returns dates, times, timestamps and durations as numbers without their unit.
+ */
+function losesTypeInSql(type: DataType): boolean {
+  if (DataType.isDictionary(type)) {
+    return losesTypeInSql(type.dictionary);
+  }
+  return (
+    DataType.isDate(type) ||
+    DataType.isTime(type) ||
+    DataType.isTimestamp(type) ||
+    DataType.isDuration(type) ||
+    DataType.isInterval(type) ||
+    DataType.isDecimal(type) ||
+    DataType.isStruct(type) ||
+    DataType.isMap(type) ||
+    DataType.isUnion(type) ||
+    // The item type of a list.
+    (type.children ?? []).some((child) => losesTypeInSql(child.type))
+  );
+}
+
+/**
+ * Write a list value that a query returned, which is an Arrow vector.
+ *
+ * The type decides what is rejected, so that a list which is empty or holds only
+ * nulls is treated like any other list of the column.
+ */
+function arrowVectorToSql(vector: Vector): string {
+  const type = DataType.isDictionary(vector.type)
+    ? vector.type.dictionary
+    : vector.type;
+  const unsupported = () =>
+    new Error(
+      `Cannot update a column from an Arrow vector of ${type}. ` +
+        "Write the row with mergeInsert, or use valuesSql.",
+    );
+  if (losesTypeInSql(type)) {
+    throw unsupported();
+  }
+  // Lance only accepts literals inside brackets, see `toSqlLiteral`.
+  let hasExpression = false;
+  const elements = Array.from(vector as Iterable<unknown>, (item) => {
+    if (isArrowVector(item)) {
+      hasExpression = true;
+      return arrowVectorToSql(item as Vector);
+    }
+    if (typeof item === "bigint" && DataType.isInt(type)) {
+      hasExpression = true;
+      return `CAST('${item}' AS ${type.isSigned ? "BIGINT" : "BIGINT UNSIGNED"})`;
+    }
+    if (typeof item === "number" && DataType.isFloat(type)) {
+      if (Number.isFinite(item)) {
+        return toFloatLiteral(item);
+      }
+      hasExpression = true;
+      return toSqlLiteral(item);
+    }
+    if (
+      item === null ||
+      typeof item === "string" ||
+      typeof item === "boolean" ||
+      isUint8Array(item) ||
+      (typeof item === "number" && DataType.isInt(type))
+    ) {
+      return toSqlLiteral(item);
+    }
+    throw unsupported();
+  }).join(", ");
+  return hasExpression ? `make_array(${elements})` : `[${elements}]`;
+}
+
+function isTemporalColumn(type: DataType | undefined): boolean {
+  return (
+    type !== undefined && (DataType.isDate(type) || DataType.isTimestamp(type))
+  );
+}
+
+function temporalCastType(type: DataType | undefined): string | undefined {
+  if (type === undefined) return undefined;
+  if (DataType.isDate(type)) {
+    return type.unit === DateUnit.DAY ? "Date32" : "Date64";
+  }
+  if (DataType.isTimestamp(type)) {
+    const unit = ["Second", "Millisecond", "Microsecond", "Nanosecond"][
+      type.unit
+    ];
+    const zone =
+      type.timezone == null ? "None" : `Some(${JSON.stringify(type.timezone)})`;
+    return `Timestamp(${unit}, ${zone})`;
+  }
+  return undefined;
+}
+
+function toSqlLiteral(value: IntoSql, type?: DataType): string {
   if (typeof value === "string") {
     return `'${value.replace(/'/g, "''")}'`;
   } else if (typeof value === "number") {
@@ -132,18 +254,64 @@ function toSqlLiteral(value: IntoSql): string {
         ? "CAST('Infinity' AS DOUBLE)"
         : "CAST('-Infinity' AS DOUBLE)";
     }
-    return value.toString();
+    return Object.is(value, -0) ? "-0.0" : value.toString();
   } else if (typeof value === "boolean") {
     return value ? "TRUE" : "FALSE";
   } else if (value === null) {
     return "NULL";
-  } else if (value instanceof Date) {
-    return `'${value.toISOString()}'`;
+  } else if (isDate(value)) {
+    const iso = Date.prototype.toISOString.call(value);
+    if (isTemporalColumn(type)) {
+      // Use a typed epoch literal to bypass Arrow's four-digit year parser.
+      const millis = Date.prototype.getTime.call(value);
+      if (
+        type !== undefined &&
+        DataType.isTimestamp(type) &&
+        type.unit === TimeUnit.SECOND
+      ) {
+        // Ingestion floors fractional seconds, including before the epoch.
+        return `arrow_cast(${Math.floor(millis / 1000)}, 'Timestamp(Second, Some("UTC"))')`;
+      }
+      return `arrow_cast(${millis}, 'Timestamp(Millisecond, Some("UTC"))')`;
+    }
+    return `'${iso}'`;
   } else if (Array.isArray(value)) {
-    // Ordinary arrays still accept the existing SQL literal element types.
-    return `[${value.map(toSqlLiteral).join(", ")}]`;
+    const childType =
+      type !== undefined &&
+      (DataType.isList(type) ||
+        DataType.isFixedSizeList(type) ||
+        isLargeList(type))
+        ? type.children[0].type
+        : undefined;
+    const temporalType = temporalCastType(childType);
+    const elements = value
+      .map((item) => {
+        const literal = toSqlLiteral(item, childType);
+        // make_array needs a common type even when a date list mixes typed
+        // Date expressions, ISO strings, and nulls.
+        return temporalType === undefined
+          ? literal
+          : `arrow_cast(${literal}, ${toSqlLiteral(temporalType)})`;
+      })
+      .join(", ");
+    // Lance only accepts literals inside brackets. Nested arrays and casts
+    // for non-finite numbers are expressions.
+    const hasExpression =
+      temporalType !== undefined ||
+      value.some(
+        (item) =>
+          Array.isArray(item) ||
+          (typeof item === "number" && !Number.isFinite(item)),
+      );
+    return hasExpression ? `make_array(${elements})` : `[${elements}]`;
   } else if (Buffer.isBuffer(value)) {
     return `X'${value.toString("hex")}'`;
+  } else if (isUint8Array(value)) {
+    return `X'${Buffer.from(
+      value.buffer,
+      value.byteOffset,
+      value.byteLength,
+    ).toString("hex")}'`;
   } else if (isAnyArrayBuffer(value)) {
     return `X'${Buffer.from(value).toString("hex")}'`;
   } else {
@@ -209,7 +377,19 @@ export class TTLCache {
 use arrow_ipc::writer::FileWriter;
 use arrow_schema::Schema;
 use lancedb::DistanceType;
+use lancedb::ipc::ipc_file_to_schema;
+use lancedb::table::datafusion::cast::validate_schema_cast_extensions;
 use napi::bindgen_prelude::Buffer;
+use napi_derive::napi;
+
+use crate::error::NapiErrorExt;
+
+#[napi]
+pub fn validate_arrow_extension_schemas(source: Buffer, target: Buffer) -> napi::Result<()> {
+    let source = ipc_file_to_schema(source.to_vec()).default_error()?;
+    let target = ipc_file_to_schema(target.to_vec()).default_error()?;
+    validate_schema_cast_extensions(&source, &target).default_error()
+}
 
 pub fn parse_distance_type(distance_type: impl AsRef<str>) -> napi::Result<DistanceType> {
     match distance_type.as_ref().to_lowercase().as_str() {
@@ -236,6 +416,36 @@ pub fn schema_to_buffer(schema: &Schema) -> napi::Result<Buffer> {
     })?))
 }
 
+#[cfg(test)]
+mod tests {
+    use std::collections::HashMap;
+
+    use arrow_schema::{DataType, Field, Schema};
+
+    use super::{schema_to_buffer, validate_arrow_extension_schemas};
+
+    #[test]
+    fn validate_arrow_extension_schemas_checks_ipc_declarations() {
+        let schema = |extension: &str| {
+            let field = Field::new("payload", DataType::Binary, true).with_metadata(HashMap::from(
+                [("ARROW:extension:name".to_owned(), extension.to_owned())],
+            ));
+            schema_to_buffer(&Schema::new(vec![field])).unwrap()
+        };
+
+        validate_arrow_extension_schemas(schema("test.source"), schema("test.source")).unwrap();
+
+        let error = validate_arrow_extension_schemas(schema("test.source"), schema("test.target"))
+            .expect_err("conflicting extension declarations must be rejected");
+        assert!(
+            error
+                .reason
+                .contains("conflicting Arrow extension for field 'payload'"),
+            "{error}"
+        );
+    }
+}
+
 ```
 
 ### Core Architecture Module: `python/python/lancedb/background_loop.py`
@@ -245,9 +455,34 @@ pub fn schema_to_buffer(schema: &Schema) -> napi::Result<Buffer> {
 
 import asyncio
 import concurrent.futures
+import inspect
+import math
 import os
 import threading
+import time
 import warnings
+
+from . import _lancedb
+
+__all__ = ["reset_background_loop"]
+
+_MAX_TIMEOUT = min(float(threading.TIMEOUT_MAX), 1_000_000_000.0)
+
+
+def _validate_timeout(timeout: float) -> float:
+    if isinstance(timeout, bool) or not isinstance(timeout, (int, float)):
+        raise TypeError("timeout must be a real number")
+    value = float(timeout)
+    if not math.isfinite(value) or value < 0.0 or value > _MAX_TIMEOUT:
+        raise ValueError(
+            f"timeout must be a finite number between 0 and {_MAX_TIMEOUT}"
+        )
+    return value
+
+
+def _close_unscheduled(future: object) -> None:
+    if inspect.iscoroutine(future):
+        future.close()
 
 
 class BackgroundEventLoop:
@@ -264,29 +499,51 @@ class BackgroundEventLoop:
     def __init__(self):
         self.loop: asyncio.AbstractEventLoop | None = None
         self.thread: threading.Thread | None = None
+        self._stopping_thread: threading.Thread | None = None
         self._start_lock = threading.Lock()
+
+    def _run_loop(self, loop: asyncio.AbstractEventLoop) -> None:
+        try:
+            loop.run_forever()
+            pending = [task for task in asyncio.all_tasks(loop) if not task.done()]
+            for task in pending:
+                task.cancel()
+            if pending:
+                loop.run_until_complete(
+                    asyncio.gather(*pending, return_exceptions=True)
+                )
+            loop.run_until_complete(loop.shutdown_asyncgens())
+        finally:
+            loop.close()
+
+    def _start_locked(self) -> asyncio.AbstractEventLoop:
+        if self._stopping_thread is not None:
+            if self._stopping_thread.is_alive():
+                raise RuntimeError("Background event loop is still stopping")
+            self._stopping_thread = None
+        loop = self.loop
+        if loop is not None:
+            return loop
+        loop = asyncio.new_event_loop()
+        thread = threading.Thread(
+            target=self._run_loop,
+            args=(loop,),
+            name="LanceDBBackgroundEventLoop",
+            daemon=True,
+        )
+        thread.start()
+        # Publish the loop first and the thread last under _start_lock so
+        # callers cannot observe a half-initialized loop/thread pair.
+        self.loop = loop
+        self.thread = thread
+        return loop
 
     def _start(self) -> asyncio.AbstractEventLoop:
         loop = self.loop
         if loop is not None:
             return loop
         with self._start_lock:
-            loop = self.loop
-            if loop is not None:
-                return loop
-            loop = asyncio.new_event_loop()
-            thread = threading.Thread(
-                target=loop.run_forever,
-                name="LanceDBBackgroundEventLoop",
-                daemon=True,
-            )
-            thread.start()
-            # Publish the loop first and the thread last. Callers that reach
-            # _start while this is in progress wait on _start_lock, so they
-            # cannot observe a half-initialized loop/thread pair.
-            self.loop = loop
-            self.thread = thread
-            return loop
+            return self._start_locked()
 
     def _reset_after_fork(self):
         # Threads do not survive fork(). Reset to the unstarted state without
@@ -295,23 +552,104 @@ class BackgroundEventLoop:
         # lets the child start a new loop on its first run().
         self.loop = None
         self.thread = None
+        self._stopping_thread = None
         self._start_lock = threading.Lock()
 
+    def stop(self, timeout: float = 5.0) -> None:
+        """Stop the background event loop thread and close its event loop.
+
+        Parameters
+        ----------
+        timeout : float, default 5.0
+            Maximum time in seconds to wait for the background thread to exit.
+
+        Raises
+        ------
+        TypeError
+            If ``timeout`` is not a real number (including booleans or ``None``).
+        ValueError
+            If ``timeout`` is negative, NaN, infinite, or exceeds the platform
+            threading timeout limit.
+        RuntimeError
+            If called from inside the background event loop thread, or if the
+            background thread does not exit within ``timeout``.
+        """
+        timeout = _validate_timeout(timeout)
+        deadline = time.monotonic() + timeout
+        current = threading.current_thread()
+        if current is self.thread or current is self._stopping_thread:
+            raise RuntimeError(
+                "Cannot stop the background event loop from inside its own thread"
+            )
+        with self._start_lock:
+            if current is self.thread or current is self._stopping_thread:
+                raise RuntimeError(
+                    "Cannot stop the background event loop from inside its own thread"
+                )
+            if self.loop is not None or self.thread is not None:
+                loop = self.loop
+                thread = self.thread
+                self.loop = None
+                self.thread = None
+                if thread is not None:
+                    self._stopping_thread = thread
+                if loop is not None and not loop.is_closed():
+                    try:
+                        loop.call_soon_threadsafe(loop.stop)
+                    except RuntimeError:
+                        pass
+            stopping = self._stopping_thread
+
+        if stopping is None:
+            return
+        stopping.join(timeout=max(0.0, deadline - time.monotonic()))
+        if stopping.is_alive():
+            raise RuntimeError(
+                f"Background event loop thread did not exit within {timeout}s"
+            )
+        with self._start_lock:
+            if self._stopping_thread is stopping:
+                self._stopping_thread = None
+
     def run(self, future):
-        loop = self._start()
-        concurrent_future = asyncio.run_coroutine_threadsafe(future, loop)
+        with self._start_lock:
+            try:
+                if threading.current_thread() is self.thread:
+                    raise RuntimeError(
+                        "Cannot run a coroutine on the background event loop "
+                        "from inside its own thread"
+                    )
+                loop = self._start_locked()
+                concurrent_future = asyncio.run_coroutine_threadsafe(future, loop)
+            except BaseException:
+                _close_unscheduled(future)
+                raise
         try:
             return concurrent_future.result()
         except BaseException:
             concurrent_future.cancel()
             raise
+        finally:
+            # The raised exception's traceback holds this frame; dropping the
+            # future breaks the cycle that pins every caller frame until GC.
+            del concurrent_future
 
 
 LOOP = BackgroundEventLoop()
 
 
+_EMBEDDING_EXECUTOR_LOCAL = threading.local()
+
+
+def _init_embedding_worker() -> None:
+    _EMBEDDING_EXECUTOR_LOCAL.active = True
+
+
 def _new_embedding_executor() -> concurrent.futures.ThreadPoolExecutor:
-    return concurrent.futures.ThreadPoolExecutor(thread_name_prefix="lancedb-embedding")
+    return concurrent.futures.ThreadPoolExecutor(
+        thread_name_prefix="lancedb-embedding",
+        initializer=_init_embedding_worker,
+    )
 
 
 # Embedding functions can block for a long time -- a heavy local model or an
@@ -319,50 +657,71 @@ def _new_embedding_executor() -> concurrent.futures.ThreadPoolExecutor:
 # executor lets them starve the unrelated blocking I/O that shares that pool,
 # so they get a dedicated one. See
 # https://github.com/lancedb/lancedb/issues/3310.
-_EMBEDDING_EXECUTOR = _new_embedding_executor()
+_EXECUTOR_LOCK = threading.Lock()
+_EMBEDDING_EXECUTOR: concurrent.futures.ThreadPoolExecutor | None = None
 
 
 def embedding_executor() -> concurrent.futures.ThreadPoolExecutor:
     """Return the executor dedicated to running blocking embedding calls."""
-    return _EMBEDDING_EXECUTOR
-
-
-_FORK_WARNED = False
-
-
-def _reset_after_fork():
-    # Threads do not survive fork(), so the loop in LOOP.thread is dead in
-    # the child. Reset the singleton in place so existing
-    # `from .background_loop import LOOP` references in other modules see
-    # the unstarted state and create a fresh loop on their first run(). Do
-    # not restart it here: the child may never use LanceDB, and the at-fork
-    # handler must not touch the vanished thread or acquire inherited locks.
-    # The Rust-side tokio runtime is reset analogously by a pthread_atfork
-    # hook installed in the _lancedb extension.
-    LOOP._reset_after_fork()
-    # The embedding executor's worker threads are dead in the child as well.
-    # Replace it with a fresh pool (threads are spawned lazily, so this is
-    # cheap); we don't shut down the old one, since joining its dead workers
-    # could hang.
     global _EMBEDDING_EXECUTOR
-    _EMBEDDING_EXECUTOR = _new_embedding_executor()
-    global _FORK_WARNED
-    if not _FORK_WARNED:
-        _FORK_WARNED = True
+    executor = _EMBEDDING_EXECUTOR
+    if executor is not None:
+        return executor
+    with _EXECUTOR_LOCK:
+        if _EMBEDDING_EXECUTOR is None:
+            _EMBEDDING_EXECUTOR = _new_embedding_executor()
+        return _EMBEDDING_EXECUTOR
+
+
+def _join_embedding_executor(
+    executor: concurrent.futures.ThreadPoolExecutor,
+    deadline: float,
+) -> None:
+    workers = getattr(executor, "_threads", None)
+    if workers is not None:
+        current = threading.current_thread()
+        worker_list = [w for w in list(workers) if w is not current]
+        for worker in worker_list:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                break
+            worker.join(timeout=remaining)
+        timed_out = any(w.is_alive() for w in worker_list)
+    else:
+        joiner = threading.Thread(
+            target=executor.shutdown,
+            kwargs={"wait": True},
+            daemon=True,
+        )
+        joiner.start()
+        joiner.join(timeout=max(0.0, deadline - time.monotonic()))
+        timed_out = joiner.is_alive()
+    if timed_out:
         warnings.warn(
-            "lancedb fork support is experimental: the internal async "
-            "runtime has been reset in the forked child, but a small chance "
-            "of deadlock remains if other state was mid-operation at fork "
-            "time. The 'forkserver' or 'spawn' multiprocessing start method "
-            "is likely a safer alternative.",
+            "LanceDB embedding executor worker thread(s) did not exit within the "
+            "reset timeout; remaining workers will exit once their in-flight "
+            "embedding call finishes.",
             RuntimeWarning,
-            stacklevel=2,
+            stacklevel=3,
         )
 
 
-if hasattr(os, "register_at_fork"):
-    os.register_at_fork(after_in_child=_reset_after_fork)
+def reset_background_loop(timeout: float = 5.0) -> None:
+    """Release LanceDB background, embedding, and Tokio runtime threads.
 
+    Stops the shared background event loop thread used by synchronous APIs,
+    shuts down the dedicated embedding thread pool, and shuts down the shared
+    Rust Tokio runtime. Subsequent LanceDB calls lazily create fresh threads as
+    needed.
+
+    Works with both LanceDB Embedded and LanceDB Enterprise connections. Close
+    open connections and active operations before calling this function, and do
+    not call it from inside the background event loop thread, a Tokio runtime
+    worker thread, or an embedding executor worker thread. If a cancelled async
+    operation left a synchronous embedding call running past ``timeout``, the
+    embedding executor is detached and signalled to shut down, the Tokio
+    runtime still shuts down within the timeout budget, and a ``RuntimeWarning``
+    is emitted while the remaining worker exits once its call finishe
 ```
 
 ### Core Architecture Module: `python/python/lancedb/embeddings/utils.py`
@@ -373,19 +732,23 @@ if hasattr(os, "register_at_fork"):
 
 import functools
 import math
+import os
 import random
 import socket
+import ssl
 import sys
 import threading
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 import weakref
 import logging
 from functools import wraps
-from typing import Callable, List, Union
+from typing import Callable, List, Optional, Union
 import numpy as np
 import pyarrow as pa
+import pyarrow.compute as pc
 
 from ..dependencies import pandas as pd
 from ..util import attempt_import_or_raise
@@ -449,37 +812,61 @@ IMAGES = Union[
 AUDIO = Union[str, bytes, List[str], List[bytes], pa.Array, pa.ChunkedArray, np.ndarray]
 
 
+def _validated_embedding_rows(result: np.ndarray, count: int, provider: str) -> list:
+    if (
+        not isinstance(result, np.ndarray)
+        or result.ndim != 2
+        or result.shape[0] != count
+        or result.shape[1] == 0
+        or result.dtype.kind not in ("i", "u", "f")
+    ):
+        raise ValueError(
+            f"{provider} returned invalid embeddings for {count} "
+            "texts; "
+            "expected a numeric matrix with one non-empty row per text"
+        )
+    if not np.isfinite(result).all():
+        raise ValueError(f"{provider} returned non-finite embedding values")
+    return result.tolist()
+
+
 class RateLimiter:
     def __init__(self, max_calls: int = 1, period: float = 1.0):
+        if not math.isfinite(period):
+            raise ValueError("period must be finite, got NaN or infinity")
         self.period = period
         self.max_calls = max(1, min(sys.maxsize, math.floor(max_calls)))
 
-        self._last_reset = time.time()
+        self._last_reset = time.monotonic()
         self._num_calls = 0
         self._lock = threading.RLock()
 
     def _check_sleep(self) -> float:
-        current_time = time.time()
-        elapsed = current_time - self._last_reset
-        period_remaining = self.period - elapsed
+        if not math.isfinite(self.period):
+            raise ValueError("period must be finite, got NaN or infinity")
+        current_time = time.monotonic()
+        period_remaining = (self._last_reset + self.period) - current_time
 
         # If the time window has elapsed then reset.
         if period_remaining <= 0:
             self._num_calls = 0
             self._last_reset = current_time
 
-        self._num_calls += 1
-
-        if self._num_calls > self.max_calls:
+        if self._num_calls >= self.max_calls:
             return period_remaining
 
+        self._num_calls += 1
         return 0.0
 
     def __call__(self, func):
         @functools.wraps(func)
         def wrapper(*args, **kwargs):
             with self._lock:
-                time.sleep(self._check_sleep())
+                while True:
+                    sleep_time = self._check_sleep()
+                    if sleep_time <= 0:
+                        break
+                    time.sleep(sleep_time)
             return func(*args, **kwargs)
 
         return wrapper
@@ -538,7 +925,13 @@ class FunctionWrapper:
         return self
 
     def batch_size(self, batch_size):
-        self._batch_size = batch_size
+        if batch_size is not None and (
+            isinstance(batch_size, bool)
+            or not isinstance(batch_size, (int, np.integer))
+            or batch_size <= 0
+        ):
+            raise ValueError("batch_size must be a positive integer")
+        self._batch_size = int(batch_size) if batch_size is not None else None
         return self
 
     def show_progress(self):
@@ -547,28 +940,35 @@ class FunctionWrapper:
 
     def to_batches(self, arr):
         length = len(arr)
+        if not length:
+            return
+        batch_size = self._batch_size or length
 
         def _chunker(arr):
-            for start_i in range(0, len(arr), self._batch_size):
-                yield arr[start_i : start_i + self._batch_size]
+            for start_i in range(0, len(arr), batch_size):
+                yield arr[start_i : start_i + batch_size]
 
         if self._progress:
             from tqdm.auto import tqdm
 
-            yield from tqdm(_chunker(arr), total=math.ceil(length / self._batch_size))
+            yield from tqdm(_chunker(arr), total=math.ceil(length / batch_size))
         else:
             yield from _chunker(arr)
 
 
 def weak_lru(maxsize=128):
     """
-    LRU cache that keeps weak references to the objects it caches. Only caches the
-    latest instance of the objects to make sure memory usage is bounded.
+    LRU cache for methods that keeps only a weak reference to the instance.
+
+    Each live instance gets its own cache of up to ``maxsize`` results, so
+    different instances never evict each other's entries. Instances that compare
+    equal share one cache. A cache is dropped when the last instance sharing
+    it is garbage collected, so memory usage stays bounded.
 
     Parameters
     ----------
     maxsize : int, default 128
-        The maximum number of objects to cache.
+        The maximum number of results to cache for each instance.
 
     Returns
     -------
@@ -591,112 +991,68 @@ def weak_lru(maxsize=128):
     """
 
     def wrapper(func):
-        @functools.lru_cache(maxsize)
-        def _func(_self, *args, **kwargs):
-            return func(_self(), *args, **kwargs)
+        # Buckets keep unequal objects with colliding hashes in separate groups.
+        groups = {}
+        lock = threading.RLock()
+
+        class InstanceKey:
+            # Each group has a separate LRU. Its instance key must stay equal
+            # even after the caller that first populated an entry is collected.
+            def __init__(self, instance):
+                self.ref = weakref.ref(instance)
+
+            def __hash__(self):
+                return 0
+
+            def __eq__(self, other):
+                return isinstance(other, InstanceKey)
+
+        class CacheGroup:
+            def __init__(self):
+                self.members = {}
+
+                @functools.lru_cache(maxsize)
+                def cached(key, *a, **kw):
+                    return func(key.ref(), *a, **kw)
+
+                self.cache = cached
+
+            def matches(self, instance):
+                # Compare live members by value; weak references are tracked
+                # by identity so equal instances can have separate lifetimes.
+                return any(
+                    (other := ref()) is not None
+                    and (other is instance or other == instance)
+                    for ref in tuple(self.members.values())
+                )
+
+            def add(self, instance, instance_hash):
+                identity = id(instance)
+                if identity in self.members:
+                    return
+
+                def remove(ref):
+                    with lock:
+                        if self.members.get(identity) is ref:
+                            del self.members[identity]
+                            if not self.members:
+                                bucket = groups[instance_hash]
+                                bucket.remove(self)
+                                if not bucket:
+                                    del groups[instance_hash]
+
+                self.members[identity] = weakref.ref(instance, remove)
 
         @functools.wraps(func)
         def inner(self, *args, **kwargs):
-            return _func(weakref.ref(self), *args, **kwargs)
-
-        return inner
-
-    return wrapper
-
-
-def retry_with_exponential_backoff(
-    func,
-    initial_delay: float = 1,
-    exponential_base: float = 2,
-    jitter: bool = True,
-    max_retries: int = 7,
-    max_delay: float = 60,
-    *,
-    do_not_retry: Callable[[Exception], bool] | None = None,
-):
-    """Retry a function with exponential backoff.
-
-    Only errors that may succeed when repeated are retried. Errors that carry an
-    HTTP status code are retried when the status is 408, 409, 429 or >= 500; any
-    other 4xx status (for example 400, 401, 403, 404 or 422) is a permanent failure
-    that is raised immediately. Errors without a recognisable status code (for
-    example connection errors, timeouts, or exceptions raised by a custom embedding
-    function) are retried.
-
-    The delay before the n-th retry is ``initial_delay * exponential_base ** n``,
-    never more than ``max_delay``. With ``jitter`` enabled, a random amount of up to
-    half of that delay is removed ("equal jitter"), so the actual wait is always in
-    the range ``[delay / 2, delay]``.
-
-    Args:
-        func (function): The function to be retried.
-        initial_delay (float): Initial delay in seconds (default is 1).
-        exponential_base (float): The base for exponential backoff (default is 2).
-        jitter (bool): Whether to add jitter to the delay (default is True).
-        max_retries (int): Maximum number of retries (default is 7).
-        max_delay (float): Maximum delay between two attempts, in seconds
-            (default is 60).
-        do_not_retry: Optional predicate for additional permanent failures.
-
-    Returns:
-        function: The decorated function.
-    """
-
-    def wrapper(*args, **kwargs):
-        num_retries = 0
-        delay = initial_delay
-
-        # Loop until a successful response or max_retries is hit or an exception
-        # is raised
-        while True:
-            try:
-                return func(*args, **kwargs)
-
-            # Errors are retried unless they are known to be permanent (see
-            # `_is_non_retryable_error`). Custom embedding functions can raise
-            # arbitrary exceptions, so unknown errors are assumed to be transient.
-            except Exception as e:  # noqa: PERF203
-                # Don't retry permanent failures (e.g., OpenAI 401 or 404). They
-                # won't be fixed by retrying and would only delay the real error.
-                if _is_non_retryable_error(e) or (
-                    do_not_retry is not None and do_not_retry(e)
-                ):
-                    raise
-
-                num_retries += 1
-
-                if num_retries > max_retries:
-                    raise Exception(
-                        f"Maximum number of retries ({max_retries}) exceeded.", e
-                    ) from e
-
-                delay = min(delay * exponential_base, max_delay)
-                sleep_for = delay
-                if jitter:
-                    sleep_for = delay / 2 + random.random() * delay / 2
-                logging.warning(
-                    "Error occurred: %s \n Retrying in %s seconds (retry %s of %s) \n",
-                    e,
-                    sleep_for,
-                    num_retries,
-                    max_retries,
-                )
-                time.sleep(sleep_for)
-
-    return wrapper
-
-
-# HTTP statuses in the 4xx range that are worth retrying: request timeout,
-# conflict (the OpenAI SDK treats it as transient) and rate limiting.
-_RETRYABLE_CLIENT_STATUSES = (408, 409, 429)
-
-# AWS error codes that are reported with a 4xx status but are transient.
-_RETRYABLE_AWS_ERROR_CODES = (
-    "Throttl",
-    "TooManyRequests",
-    "RequestLimitExceeded",
-    "ProvisionedThroughputExceeded",
-
+            instance_hash = hash(self)
+            with lock:
+                for group in tuple(groups.get(instance_hash, ())):
+                    if group.matches(self):
+                        break
+                else:
+                    group = CacheGroup()
+                # A weakref
 ```
 
 ### Core Architecture Module: `python/python/lancedb/namespace_utils.py`
@@ -718,6 +1074,8 @@ def _normalize_create_namespace_mode(mode: Optional[str]) -> Optional[str]:
     """Normalize create namespace mode to lowercase (API expects lowercase)."""
     if mode is None:
         return None
+    if not isinstance(mode, str):
+        raise TypeError(f"mode must be a str or None, got {type(mode).__name__}")
     normalized = mode.lower()
     if normalized not in _CREATE_NAMESPACE_MODES:
         raise ValueError(
@@ -731,6 +1089,8 @@ def _normalize_drop_namespace_mode(mode: Optional[str]) -> Optional[str]:
     """Normalize drop namespace mode to uppercase (API expects uppercase)."""
     if mode is None:
         return None
+    if not isinstance(mode, str):
+        raise TypeError(f"mode must be a str or None, got {type(mode).__name__}")
     normalized = mode.upper()
     if normalized not in _DROP_NAMESPACE_MODES:
         raise ValueError(
@@ -743,6 +1103,10 @@ def _normalize_drop_namespace_behavior(behavior: Optional[str]) -> Optional[str]
     """Normalize drop namespace behavior to uppercase (API expects uppercase)."""
     if behavior is None:
         return None
+    if not isinstance(behavior, str):
+        raise TypeError(
+            f"behavior must be a str or None, got {type(behavior).__name__}"
+        )
     normalized = behavior.upper()
     if normalized not in _DROP_NAMESPACE_BEHAVIORS:
         raise ValueError(
@@ -758,6 +1122,8 @@ def _normalize_drop_namespace_behavior(behavior: Optional[str]) -> Optional[str]
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: Copyright The LanceDB Authors
 
+import math
+import struct
 
 import pyarrow as pa
 
@@ -776,6 +1142,24 @@ def check_reranker_result(result):
             "named `_relevance_score`"
         )
 
+
+def validate_document_indices(indices, num_documents: int) -> None:
+    """Check returned positions against the documents sent to the reranker."""
+    if any(type(i) is not int or not 0 <= i < num_documents for i in indices):
+        raise ValueError("Reranker returned an invalid document index")
+    if len(set(indices)) != len(indices):
+        raise ValueError("Reranker returned a duplicate document index")
+
+
+def is_valid_relevance_score(value: object) -> bool:
+    """Check that a reranker score is a number that fits in a finite float32."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return False
+    try:
+        return math.isfinite(struct.unpack("!f", struct.pack("!f", float(value)))[0])
+    except OverflowError:
+        return False
+
 ```
 
 ### Core Architecture Module: `python/python/lancedb/util.py`
@@ -791,21 +1175,31 @@ import json
 import math
 import os
 import pathlib
+import re
 import sys
 import warnings
-from datetime import date, datetime, time, timedelta
+from collections.abc import Sequence
+from datetime import date, datetime, time, timedelta, timezone
 from decimal import Decimal
 from enum import Enum
 from functools import singledispatch
 from typing import Tuple, Union, Optional, Any, List
 from urllib.parse import urlparse
+from uuid import UUID
 
 import numpy as np
 import pyarrow as pa
+import pyarrow.compute as pc
 import pyarrow.fs as pa_fs
+import pydantic
 
 from ._lancedb import validate_table_name as native_validate_table_name
-from .dependencies import _check_for_pandas, pandas as pd
+from .dependencies import (
+    _check_for_pandas,
+    _check_for_polars,
+    pandas as pd,
+    polars as pl,
+)
 
 
 def safe_import_adlfs():
@@ -942,8 +1336,13 @@ def attempt_import_or_raise(module: str, mitigation=None):
     """
     try:
         return importlib.import_module(module)
-    except ImportError:
-        raise ImportError(f"Please install {mitigation or module}")
+    except ModuleNotFoundError as exc:
+        missing = exc.name
+        if missing == module or (
+            missing is not None and module.startswith(f"{missing}.")
+        ):
+            raise ImportError(f"Please install {mitigation or module}") from None
+        raise
 
 
 def flatten_columns(tbl: pa.Table, flatten: Optional[Union[int, bool]] = None):
@@ -1063,20 +1462,24 @@ def is_vector_column(data_type: pa.DataType) -> bool:
     -------
     bool: True if the column is a vector column.
     """
+    data_type = _unwrap_rank1_tensor_type(data_type)
     if pa.types.is_fixed_size_list(data_type) and (
         pa.types.is_floating(data_type.value_type)
         or pa.types.is_uint8(data_type.value_type)
     ):
         return True
+    # LargeList can carry a discoverable vector dimension, but Lance does not
+    # currently accept it as a vector column for query execution.
     elif pa.types.is_list(data_type):
         return is_vector_column(data_type.value_type)
     return False
 
 
 def infer_vector_column_dim(data_type: pa.DataType) -> Optional[int]:
+    data_type = _unwrap_rank1_tensor_type(data_type)
     if pa.types.is_fixed_size_list(data_type):
         return data_type.list_size
-    if pa.types.is_list(data_type):
+    if pa.types.is_list(data_type) or pa.types.is_large_list(data_type):
         return infer_vector_column_dim(data_type.value_type)
     return None
 
@@ -1087,23 +1490,36 @@ def _unwrap_rank1_tensor_type(dtype: pa.DataType) -> pa.DataType:
     return dtype
 
 
-def _validate_query_vector(query: Any) -> None:
-    """Reject empty vector inputs before vector-column inference or execution."""
-    if isinstance(query, (list, tuple)):
-        if not query:
-            raise ValueError("Query vector must not be empty")
-        if isinstance(query[0], (list, tuple, np.ndarray, pa.Array, pa.ChunkedArray)):
-            for item in query:
-                _validate_query_vector(item)
-        return
-    if isinstance(query, np.ndarray):
-        if query.size == 0:
-            raise ValueError("Query vector must not be empty")
-        if (
-            query.dtype == object
-            and query.ndim == 1
-            and len(query) > 0
-            and isinst
+_VECTOR_QUERY_TYPES = (list, tuple, np.ndarray
+```
+
+### Core Architecture Module: `python/python/lancedb/worker.py`
+```
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: Copyright The LanceDB Authors
+
+"""Types available in a LanceDB Enterprise Python Function module.
+
+Use these imports with ``@lancedb.function(source="module")`` or
+``FunctionDefinition.from_module(..., worker_api=True)``. The worker provides
+Blob access during execution. ``Table[Row]`` annotates a generator that yields
+one row at a time for a SQL table-returning Function.
+"""
+
+from . import functions as _functions
+from ._blob_reader import BlobReader as BlobReader
+from ._blob_writer import BlobWriter as BlobWriter
+from .functions import Table as Table
+
+__all__ = ["BlobReader", "BlobWriter", "Table"]
+
+
+def _activate_worker(reader, writer):
+    global BlobReader, BlobWriter
+    BlobReader = reader
+    BlobWriter = writer
+    _functions._WORKER_MODULE_SOURCE = True
+
 ```
 
 ### Core Architecture Module: `python/src/util.rs`
@@ -1200,107 +1616,17 @@ pub fn validate_function_retry_policy(json: &str) -> pyo3::PyResult<()> {
         .map_err(|error| pyo3::exceptions::PyValueError::new_err(error.to_string()))
 }
 
-```
-
-### Core Architecture Module: `rust/lancedb/src/dataloader/permutation/util.rs`
-```
-// SPDX-License-Identifier: Apache-2.0
-// SPDX-FileCopyrightText: Copyright The LanceDB Authors
-
-use std::{path::PathBuf, sync::Arc};
-
-use arrow_array::RecordBatch;
-use arrow_schema::{Fields, Schema};
-use datafusion_execution::disk_manager::DiskManagerMode;
-use futures::TryStreamExt;
-use rand::{RngCore, SeedableRng, rngs::SmallRng};
-use tempfile::TempDir;
-
-use crate::{
-    Error, Result,
-    arrow::{SendableRecordBatchStream, SimpleRecordBatchStream},
-};
-
-/// Directory to use for temporary files
-#[derive(Debug, Clone, Default)]
-pub enum TemporaryDirectory {
-    /// Use the operating system's default temporary directory (e.g. /tmp)
-    #[default]
-    OsDefault,
-    /// Use the specified directory (must be an absolute path)
-    Specific(PathBuf),
-    /// If spilling is required, then error out
-    None,
-}
-
-impl TemporaryDirectory {
-    pub fn create_temp_dir(&self) -> Result<TempDir> {
-        match self {
-            Self::OsDefault => tempfile::tempdir(),
-            Self::Specific(path) => tempfile::Builder::default().tempdir_in(path),
-            Self::None => {
-                return Err(Error::Runtime {
-                    message: "No temporary directory was supplied and this operation requires spilling to disk".to_string(),
-                });
-            }
-        }
-        .map_err(|err| Error::Other {
-            message: "Failed to create temporary directory".to_string(),
-            source: Some(err.into()),
-        })
-    }
-
-    pub fn to_disk_manager_mode(&self) -> DiskManagerMode {
-        match self {
-            Self::OsDefault => DiskManagerMode::OsTmpDirectory,
-            Self::Specific(path) => DiskManagerMode::Directories(vec![path.clone()]),
-            Self::None => DiskManagerMode::Disabled,
-        }
-    }
-}
-
-pub fn non_crypto_rng(seed: &Option<u64>) -> Box<dyn RngCore + Send> {
-    Box::new(
-        seed.as_ref()
-            .map(|seed| SmallRng::seed_from_u64(*seed))
-            .unwrap_or_else(SmallRng::from_os_rng),
-    )
-}
-
-pub fn rename_column(
-    stream: SendableRecordBatchStream,
-    old_name: &str,
-    new_name: &str,
-) -> Result<SendableRecordBatchStream> {
-    let schema = stream.schema();
-    let field_index = schema.index_of(old_name)?;
-
-    let new_fields = schema
-        .fields
-        .iter()
-        .cloned()
-        .enumerate()
-        .map(|(idx, f)| {
-            if idx == field_index {
-                Arc::new(f.as_ref().clone().with_name(new_name))
-            } else {
-                f
-            }
-        })
-        .collect::<Fields>();
-    let new_schema = Arc::new(Schema::new(new_fields).with_metadata(schema.metadata().clone()));
-    let new_schema_clone = new_schema.clone();
-
-    let renamed_stream = stream.and_then(move |batch| {
-        let renamed_batch =
-            RecordBatch::try_new(new_schema.clone(), batch.columns().to_vec()).map_err(Error::from);
-        std::future::ready(renamed_batch)
-    });
-
-    Ok(Box::pin(SimpleRecordBatchStream::new(
-        renamed_stream,
-        new_schema_clone,
-    )))
+#[pyo3::pyfunction]
+pub fn validate_function_error_classification(json: &str) -> pyo3::PyResult<()> {
+    let classification: lancedb::function::FunctionErrorClassification = serde_json::from_str(json)
+        .map_err(|error| {
+            pyo3::exceptions::PyValueError::new_err(format!(
+                "invalid error_classification: {error}"
+            ))
+        })?;
+    classification
+        .validate_options(false)
+        .map_err(|error| pyo3::exceptions::PyValueError::new_err(error.to_string()))
 }
 
 ```
@@ -1311,11 +1637,11 @@ pub fn rename_column(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5444** (2026-12-05): **fix(rust): certify prepared fragments after the last live row is repaired**
-  *Symptoms*: A computed column refresh can fill the last live dirty rows of a fragment while the prepared freshness state still contains an `AllExcept` entry. The planner then treats that fragment as dirty and the publisher cannot certify its assignment coverage.  Resolve the remaining dirty offsets against the preparation snapshot's physical rows and deletion vector. Drop the row state when the last live dirty row is repaired. The existing freshness reader can then skip that fragment on the next refresh. Retain the row state while any live row still needs repair.  The regression uses a fragment with a deleted offset and two successive publications. It independently reopens each publication and verifies that only the second closes the fragment's freshness and that the other live fragment stays dirty. All 81 Rust freshness tests passed.  [ENT-5141](https://linear.app/lancedb/issue/ENT-5141/publish-computed-column-refresh-data-and-metadata-in-one-lance-version) 
+- **Issue #6646** (2026-12-20): **fix(python): replace withdrawn default model in WatsonxReranker**
+  *Symptoms*: This PR fixes [issue #6645](https://github.com/lancedb/lancedb/issues/6645).  - Changes `WatsonxReranker`'s default model to the available `intfloat/multilingual-e5-large` reranker. - Stops advertising the two deprecated slate v2 embedding models for new tables while preserving their dimension lookups for existing tables. - Updates the Watsonx reranking and embedding documentation. - Adds regression coverage for the new reranker default and the deprecated embedding-model list.  ## Behavior notes  - Relevance scores now come from a different model, so their absolute values can differ from ms-marco's scores. - Anyone who passes `model_name` explicitly is unaffected. - The default Watsonx embedding `name` is unchanged so existing tables with stored metadata continue to reload with the same model.  IBM's model-lifecycle page and public model-list endpoint identify `intfloat/multilingual-e5-large` as an available reranker, but IBM's embedding and reranking task table still marks only ms-marco for reranking. This PR follows the public model-list endpoint because the task-table model was withdrawn in August 2026.  ## Validation  Local layout: `source/` is this branch, `pristine/` is base commit 0d9962ca, `venv/` has the `lancedb` 0.43.0b15 wheel, pytest and ruff 0.9.9. The wheel's native module was copied next to each checkout's Python sources, so the tests run the checked-out Python code without a Rust build.  From `source/python`:  ```bash PYTHONPATH=$PWD/python ../../venv/bin/pyt
 
-- **Issue #5437** (2026-12-05): **fix(rust): allow disabling fast search per query**
-  *Symptoms*: ## Summary  Enterprise deployments can default to indexed-only search. Rust callers can override that default for one query by importing `lancedb::query::fast_search::FastSearchExt` and calling `with_fast_search(false)` on `Query` or `VectorQuery`. `true` enables indexed-only search. The last setting wins, including when mixed with `QueryBase::fast_search()`.  The extension uses the existing request setter. An Enterprise REST query with no setting inherits the deployment default. Searching otherwise eligible unindexed data can increase scan work.  Refs #5431.  ## Validation  - `cargo fmt --all --check` - `cargo test --profile ci --features remote -p lancedb --lib fast_search` - `cargo test --profile ci --features remote -p lancedb --doc fast_search::FastSearchExt` - Compiled an external Rust fixture exercising the public Boolean field, method and UFCS forms of `fast_search()`, a custom `QueryBase` implementation, and an existing downstream `with_fast_search` method. A separate scope exercised the explicit trait import. 
+- **Issue #6643** (2026-12-20): **fix(python): accept Arrow list scalars as query vectors in search**
+  *Symptoms*: `Table.search()` and `AsyncTable.search()` don't accept a PyArrow list scalar as the query vector. Indexing a vector column of an Arrow table returns one (`FixedSizeListScalar` for a fixed-size vector column), so searching with a vector taken from an existing row fails:  ```python import lancedb  db = lancedb.connect("memory://") table = db.create_table("items", [{"id": i, "vector": [float(i), 0.0]} for i in range(3)]) table.search(table.to_arrow()["vector"][2]).limit(1).to_list() # TypeError: Unsupported query type: <class 'pyarrow.lib.FixedSizeListScalar'> ```  The async `search()` raises `Column 'vector' has no registered embedding function` for the same value, although `table.query().nearest_to(scalar)` already accepts it. This is the Arrow counterpart of #6587, which fixed the same thing for pandas and polars Series.  Both `search()` methods now unwrap a `ListScalar`, `LargeListScalar`, `FixedSizeListScalar` or list-view scalar to the Arrow array it holds, which the existing vector path already handles. A list scalar of vectors becomes a batch query. A null scalar raises `ValueError("Query vector must not be null")`. Without that check, `.values` would be `None` and the call would silently turn into an unfiltered scan. `MapScalar` (a `ListScalar` subclass) is left alone.  **Testing**  - New tests in `test_query.py` cover fixed-size, list and large-list scalars (sync and async, `auto` and `vector` query types), a vector read back from the table, a batch scalar, null and e
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1332,317 +1658,553 @@ pub fn rename_column(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2c02b43f` (2026-12-05)
-**Commit Message**: fix(rust): certify prepared fragments after the last live row is repaired (#5444)
+### Incident Patch 1: `a253d160` (2026-12-20)
+**Commit Message**: fix(python): refresh and exclude cached AssetFeed client on copy and pickle (#6621)
 
-A computed column refresh can fill the last live dirty rows of a
-fragment while the prepared freshness state still contains an
-`AllExcept` entry. The planner then treats that fragment as dirty and
-the publisher cannot certify its assignment coverage.
+### Summary
+Refresh or exclude the cached `_client` on `AssetFeedEmbeddings` during
+`model_copy`, `copy.deepcopy`, and `pickle` (matching `#6483`, `#6597`,
+`#6602`, and `#6617`).
 
-Resolve the remaining dirty offsets against the preparation snapshot's
-physical rows and deletion vector. Drop the row state when the last live
-dirty row is repaired. The existing freshness reader can then skip that
-fragment on the next refresh. Retain the row state while any live row
-still needs repair.
+### Root cause
+`AssetFeedEmbeddings._client` is a `@cached_property` holding an
+`openai.OpenAI` client (with an HTTP connection pool and locks), built
+from `self.api_key` (or `ASSETFEED_API_KEY` env fallback) against
+`ASSETFEED_BASE_URL` with `max_retries=0`.
+- `model_copy(update={"api_key": ...})` kept the original `_client`,
+silently sending requests with the previous API key.
+- `model_copy(deep=True)`, `copy.deepcopy(provider)`, and
+`pickle.dumps(provider)` crashed on the live client's locks (for
+example, `TypeError: cannot pickle '_thread.RLock' object`).
 
-The regression uses a fragment with a deleted offset and two successive
-publications. It independently reopens each publication and verifies
-that only the second closes the fragment's freshness and that the other
-live fragment stays dirty. All 81 Rust freshness tests passed.
+### Changes
+- `python/python/lancedb/embeddings/assetfeed.py`:
+- `model_copy`: strips `_client` from a shallow copy *before*
+`super(AssetFeedEmbeddings, source).model_copy(...)` when `deep=True` or
+when `update` includes `api_key` (leaving `self` untouched and reusing
+`_client` for unrelated updates such as `batch_size`, matching `#6602`
+and `#6606`).
+- `__deepcopy_
 
-
-[ENT-5141](https://linear.app/lancedb/issue/ENT-5141/publish-computed-column-refresh-data-and-metadata-in-one-lance-version)
-
-**File**: `rust/lancedb/src/table/freshness.rs` (modified, +60/-0)
+**File**: `python/python/lancedb/embeddings/assetfeed.py` (modified, +29/-1)
 ```diff
-@@ -2577,6 +2577,26 @@ pub async fn prepare_row_repair_publication(
-     }
-     state.invalidate_failure_rows(&outcomes);
-     apply_row_repair(&mut state.row_state, &selected, filled, skipped)?;
-+    for id in outcomes.keys() {
-+        let Some(dirty) = state.row_state.get(id) else {
-+            continue;
-+        };
-+        let fragment = dataset
-+            .get_fragment(*id as usize)
-+            .ok_or_else(|| invalid(format!("row repair fragment {id} disappeared")))?;
-+        let physical_rows = u32::try_from(fragment.physical_rows().await?)
-+            .map_err(|_| invalid(format!("row repair fragment {id} has too many rows")))?;
-+        let mut live = RoaringBitmap::new();
-+        live.insert_range(0..physical_rows);
-+        if let Some(deleted) = fragment.get_deletion_vector().await? {
-+            live -= RoaringBitmap::from(deleted.as_ref());
-+        }
-+        // AllExcept remains symbolic after marking its last live row clean.
-+        // Remove that state so a fully repaired fragment can be certified.
-+        if dirty.live_dirty_rows(&live).is_empty() {
-+            state.row_state.remove(id);
-+        }
-+    }
-     let signatures = repairs
-         .iter()
-         .map(|(id, repair)| (*id, repair.signature.clone()))
-@@ -4440,6 +4460,46 @@ mod tests {
-         );
-     }
+@@ -5,7 +5,7 @@
+ import os
+ import threading
+ from functools import cached_property
+-from typing import List, Literal, Optional
++from typing import Any, List, Literal, Optional
  
-+    #[tokio::test]
-+    async fn prepared_row_repair_certifies_a_fragment_when_its_last_live_rows_are_filled() {
-+        let dir = tempfile::tempdir().unwrap();
-+        let uri = dir.path().to_str().unwrap();
-+        let mut dataset = table(uri).await;
-+        dataset.delete("id = 2").await.unwrap();
-+        let definition = definition_version(EXPRESSION);
-+        let first = RoaringBitmap::from_iter([0, 1]);
-+        let mut tail = RoaringBitmap::new();
-+        tail.insert_range(3..50);
-+        for (rows, complete) in [(first, false), (tail, true)] {
-+            let version = dataset.version().version;
-+            let prepared = prepare_row_repair_publication(
-+                &dataset,
-+                COLUMN,
-+                &definition,
-+                &inputs(&dataset),
-+                &RowRepairPublication {
-+                    repairs: &BTreeMap::from([(0, repair(&dataset, 0, rows.clone()))]),
-+                    filled: &BTreeMap::from([(0, rows)]),
-+                    skipped: &BTreeMap::new(),
-+                    failures: &FailureEvidence::default(),
-+                },
-+            )
-+            .await
-+            .unwrap();
-+            assert_eq!(prepared.clean_fragments.contains(&0), complete);
-+            dataset
-+                .update_field_metadata()
-+                .update(COLUMN, prepared.updates)
-+                .unwrap()
-+                .with_expected_latest_version(version)
-+                .await
-+                .unwrap();
-+            let reader = Dataset::open(uri).await.unwrap();
-+            assert_eq!(plan(&reader).await.needs_recompute(0), !complete);
-+            assert!(plan(&reader).await.needs_recompute(1));
-+        }
-+    }
+ from pydantic import Field
+ 
+@@ -154,6 +154,34 @@ def _request(self, batch: List[str], input_type: str):
+         )
+         return getattr(response, "data", None)
+ 
++    def model_copy(self, *, update=None, deep=False):
++        source = self
++        if deep or (update and not update.keys().isdisjoint({"api_key"})):
++            # Remove the live client before Pydantic copies its locks or reuses
++            # credentials from the original instance.
++            source = self.__copy__()
++            source.__dict__.pop("_client", None)
++        return super(AssetFeedEmbeddings, source).model_copy(update=update, deep=deep)
 +
-     #[tokio::test]
-     async fn a_row_repair_clears_filled_rows_and_retains_skipped_rows() {
-         let dir = tempfile::tempdir().unwrap();
++    def __deepcopy__(self, memo=None):
++        # Deep-copy the configuration without copying the live HTTP pool.
++        if memo is None:
++            memo = {}
++        source = self.__copy__()
++        source.__dict__.pop("_client", None)
++        copied = super(AssetFeedEmbeddings, source).__deepcopy__(memo)
++        memo.pop(id(source), None)
++        memo[id(self)] = copied
++        return copied
++
++    def __getstate__(self) -> dict[str, Any]:
++        # The SDK client owns an HTTP connection pool and thread locks.
++        state = super().__getstate__()
++        state["__dict__"] = {
++            k: v for k, v in state["__dict__"].items() if k != "_client"
++        }
++        return state
++
+     @cached_property
+     def _client(self):
+         openai = attempt_import_or_raise("openai")
+```
+
+**File**: `python/python/tests/test_assetfeed_embeddings.py` (modified, +105/-0)
+```diff
+@@ -223,3 +223,108 @@ def test_no_retry_on_auth_error(assetfeed_api, monkeypatch):
+     with pytest.raises(Exception):
+         func.compute_source_embeddings_with_retry(["alpha"])
+     assert len(requests) == 1
++
++
++def test_assetfeed_client_copy_deepcopy_pickle_with_fake_client(monkeypatch):
++    import copy
++    import pickle
++    import threading
++    from types import SimpleNamespace
++
++    class FakeOpenAI:
++        def __init__(self, *, base_url, api_key, max_retries):
++            self.base_url = base_url
++            self.api_key = api_key
++            self.max_retries = max_retries
++            self._lock = threading.Lock()
++
++    monkeypatch.setattr(
++        "lancedb.embeddings.assetfeed.attempt_import_or_raise",
++        lambda name: SimpleNamespace(OpenAI=FakeOpenAI),
++    )
++    registry = get_registry()
++    monkeypatch.setattr(registry, "_variables", {})
++    registry.set_var("k1", "secret-one")
++    registry.set_var("k2", "secret-two")
++
++    provider = AssetFeedEmbeddings.create(api_key="$var:k1")
++    orig_client = provider._client
++    assert orig_client.api_key == "secret-one"
++
++    # Unrelated copies reuse the existing client/pool.
++    assert provider.model_copy()._client is orig_client
++    assert provider.model_copy(update={})._client is orig_client
++    assert provider.model_copy(update={"batch_size": 2})._client is orig_client
++
++    # Changing api_key drops _client without leaking secrets into metadata.
++    rekeyed = provider.model_copy(update={"api_key": "$var:k2"})
++    assert "_client" not in rekeyed.__dict__
++    rekeyed_client = rekeyed._client
++    assert rekeyed_client is not orig_client
++    assert rekeyed_client.api_key == "secret-two"
++    assert provider._client is orig_client
++    assert "secret-two" not in str(rekeyed.safe_model_dump())
++
++    # deep=True strips _client before Pydantic deep-copies locks.
++    deep_copied = provider.model_copy(deep=True)
++    assert "_client" not in deep_copied.__dict__
++    assert provider._client is orig_client
++    deep_updated = provider.model_copy(deep=True, update={"batch_size": 4})
++    assert "_client" not in deep_updated.__dict__
++    assert deep_updated.batch_size == 4
++    assert provider._client is orig_client
++
++    # copy.deepcopy drops _client and preserves DAG memo identity.
++    pair = copy.deepcopy([provider, provider])
++    assert pair[0] is pair[1]
++    assert "_client" not in pair[0].__dict__
++    assert provider._client is orig_client
++    assert pair[0]._client is not orig_client
++
++    # pickle excludes _client without mutating provider.
++    restored = pickle.loads(pickle.dumps(provider))
++    assert provider._client is orig_client
++    assert "_client" not in restored.__dict__
++    assert restored.safe_model_dump() == provider.safe_model_dump()
++    restored_client = restored._client
++    assert restored_client is not orig_client
++    assert restored_client.api_key == "secret-one"
++
++
++def test_assetfeed_api_client_copy_deepcopy_pickle(assetfeed_api, monkeypatch):
++    import copy
++    import pickle
++
++    requests, _ = assetfeed_api
++    registry = get_registry()
++    monkeypatch.setattr(registry, "_variables", {})
++    registry.set_var("rotated", "rotated-assetfeed-key")
++    provider = AssetFeedEmbeddings.create()
++    provider.compute_query_embeddings("alpha")
++    orig_client = provider._client
++
++    rekeyed = provider.model_copy(update={"api_key": "$var:rotated"})
++    rekeyed.compute_query_embeddings("alpha")
++    provider.compute_query_embeddings("alpha")
++
++    deep_copied = copy.deepcopy(provider)
++    assert "_client" not in deep_copied.__dict__
++    deep_copied.compute_query_embeddings("alpha")
++
++    model_deep_copied = provider.model_copy(deep=True)
++    assert "_client" not in model_deep_copied.__dict__
++    model_deep_copied.compute_query_embeddings("alpha")
++
++    restored = pickle.loads(pickle.dumps(provider))
++    assert "_client" not in restored.__dict__
++    restored.compute_query_embeddings("alpha")
++
++    assert provider._client is orig_client
++    assert [r.headers["authorization"] for r in requests] == [
++        "Bearer test-assetfeed-key",
++        "Bearer rotated-assetfeed-key",
++        "Bearer test-assetfeed-key",
++        "Bearer test-assetfeed-key",
++        "Bearer test-assetfeed-key",
++        "Bearer test-assetfeed-key",
++    ]
 ```
 
 ---
 
-### Incident Patch 2: `3661ee3f` (2026-12-05)
-**Commit Message**: fix(remote): honor the checked-out version in table stats (#5335)
+### Incident Patch 2: `4adf1484` (2026-12-20)
+**Commit Message**: fix(python): refresh and exclude cached Cohere v2 client on copy and pickle (#6617)
 
-After `checkout(version)`, Enterprise `stats()` can report the latest
-version while `count_rows()` reads the checked-out snapshot.
+### Summary
+Refresh or exclude the cached `_v2_client` on `CohereEmbeddingFunction`
+during `model_copy`, `copy.deepcopy`, and `pickle` (matching `#6483`,
+`#6597`, and `#6602`).
 
-Send the selected version and branch with the stats request. Keep the
-existing request shapes for unpinned handles and use the snapshot's
-freshness settings. Historical stats require an updated SDK and an
-updated server. An older server still returns the latest statistics for
-the selected branch.
+### Root cause
+`CohereEmbeddingFunction._v2_client` is a `@cached_property` holding a
+`cohere.ClientV2` with an `httpx.Client` connection pool and locks,
+built from `self.base_url` and `self.api_key`.
+- `model_copy(update={"base_url": ...})` and
+`model_copy(update={"api_key": ...})` kept the original `_v2_client`,
+silently sending requests to the old endpoint or with the old key.
+- `model_copy(deep=True)`, `copy.deepcopy(provider)`, and
+`pickle.dumps(provider)` crashed on the live client's locks/queues (for
+example, `TypeError: cannot pickle '_queue.SimpleQueue' object` on
+`cohere 7.4.0`).
 
-On managed Linux, the regression cases for pinned main, a pinned named
-branch, and snapshot handles failed on main. All six targeted tests
-passed with the fix, including `checkout_latest()` and the previous
-response shape.
+### Changes
+- `python/python/lancedb/embeddings/cohere.py`:
+- `model_copy`: strips `_v2_client` from a shallow copy *before*
+`super(CohereEmbeddingFunction, source).model_copy(...)` when
+`deep=True` or when `update` includes `base_url` or `api_key` (leaving
+`self` untouched and reusing `_v2_client` for non-connection updates
+such as `bat
 
-Refs ENT-2832.
-
-**File**: `docs/src/js/classes/Table.md` (modified, +5/-1)
+**File**: `python/python/lancedb/embeddings/cohere.py` (modified, +31/-1)
 ```diff
-@@ -1867,7 +1867,11 @@ and the key cannot be changed once set.
- abstract stats(): Promise<TableStatistics>
- ```
+@@ -7,7 +7,7 @@
+ import threading
+ from functools import cached_property, partial
+ from importlib.metadata import version
+-from typing import ClassVar, List, Literal, Optional, Union
++from typing import Any, ClassVar, List, Literal, Optional, Union
+ from urllib.parse import urlsplit
  
--Returns table and fragment statistics
-+Returns table and fragment statistics.
+ import numpy as np
+@@ -419,6 +419,36 @@ def embed_slice(start: int, stop: int) -> List[List[float]]:
+ 
+         return self._run_slices(bounds, embed_slice, failed)
+ 
++    def model_copy(self, *, update=None, deep=False):
++        source = self
++        if deep or (update and not update.keys().isdisjoint({"base_url", "api_key"})):
++            # Remove the live client before Pydantic copies its locks or reuses
++            # connection settings from the original instance.
++            source = self.__copy__()
++            source.__dict__.pop("_v2_client", None)
++        return super(CohereEmbeddingFunction, source).model_copy(
++            update=update, deep=deep
++        )
 +
-+In LanceDB Enterprise, statistics for a checked-out version require
-+server support for versioned table statistics. Older servers return
-+statistics for the latest version of the selected branch.
- 
- #### Returns
- 
-```
-
-**File**: `nodejs/lancedb/table.ts` (modified, +5/-1)
-```diff
-@@ -1819,7 +1819,11 @@ export abstract class Table {
-    */
-   abstract indexStats(name: string): Promise<IndexStatistics | undefined>;
- 
--  /** Returns table and fragment statistics
-+  /** Returns table and fragment statistics.
-+   *
-+   * In LanceDB Enterprise, statistics for a checked-out version require
-+   * server support for versioned table statistics. Older servers return
-+   * statistics for the latest version of the selected branch.
-    *
-    * @returns {TableStatistics} The table and fragment statistics
-    *
-```
-
-**File**: `python/python/lancedb/table.py` (modified, +8/-0)
-```diff
-@@ -2634,6 +2634,10 @@ def wait_for_index(
-     def stats(self) -> TableStatistics:
-         """
-         Retrieve table and fragment statistics.
++    def __deepcopy__(self, memo=None):
++        # Deep-copy the configuration without copying the live HTTP pool.
++        if memo is None:
++            memo = {}
++        source = self.__copy__()
++        source.__dict__.pop("_v2_client", None)
++        copied = super(CohereEmbeddingFunction, source).__deepcopy__(memo)
++        memo.pop(id(source), None)
++        memo[id(self)] = copied
++        return copied
 +
-+        In LanceDB Enterprise, statistics for a checked-out version require
-+        server support for versioned table statistics. Older servers return
-+        statistics for the latest version of the selected branch.
-         """
-         raise NotImplementedError("stats is not supported for this table type")
- 
-@@ -8912,6 +8916,10 @@ async def wait_for_index(
-     async def stats(self) -> TableStatistics:
-         """
-         Retrieve table and fragment statistics.
++    def __getstate__(self) -> dict[str, Any]:
++        # The SDK client owns an HTTP connection pool and thread locks.
++        state = super().__getstate__()
++        state["__dict__"] = {
++            k: v for k, v in state["__dict__"].items() if k != "_v2_client"
++        }
++        return state
 +
-+        In LanceDB Enterprise, statistics for a checked-out version require
-+        server support for versioned table statistics. Older servers return
-+        statistics for the latest version of the selected branch.
-         """
-         return await self._inner.stats()
- 
+     @cached_property
+     def _v2_client(self):
+         cohere = attempt_import_or_raise(
 ```
 
-**File**: `rust/lancedb/src/remote/table.rs` (modified, +97/-22)
+**File**: `python/python/tests/test_cohere_embeddings.py` (modified, +132/-0)
 ```diff
-@@ -3266,6 +3266,7 @@ impl<S: HttpSend> BaseTable for RemoteTable<S> {
-         let schema = schema_from_description(schema)?;
-         let snapshot = self.with_branch(self.branch.clone());
-         *snapshot.version.write().await = Some(version);
-+        snapshot.reset_freshness(None, true);
-         *snapshot.location.write().await = location;
-         snapshot.schema_cache.seed(schema);
-         Ok(Arc::new(snapshot))
-@@ -3285,6 +3286,7 @@ impl<S: HttpSend> BaseTable for RemoteTable<S> {
-         let schema = schema_from_description(schema)?;
-         let snapshot = self.with_branch(self.branch.clone());
-         *snapshot.version.write().await = Some(version);
-+        snapshot.reset_freshness(None, true);
-         *snapshot.location.write().await = location;
-         snapshot.schema_cache.seed(schema);
-         Ok(Arc::new(snapshot))
-@@ -5476,13 +5478,20 @@ impl<S: HttpSend> BaseTable for RemoteTable<S> {
-     }
- 
-     async fn stats(&self) -> Result<TableStatistics> {
-+        let read_snapshot = self.snapshot_read_state().await;
-         let mut request = self
-             .client
-             .post(&format!("/v1/table/{}/stats/", self.identifier));
--        if let Some(branch) = &self.branch {
-+        if let Some(version) = read_snapshot.version {
-+            let mut body = serde_json::json!({ "version": version });
-+            self.apply_branch_body(&mut body);
-+            request = request.json(&body);
-+        } else if let Some(branch) = &self.branch {
-             request = request.json(&serde_json::json!({ "branch": branch }));
-         }
--        let (request_id, response) = self.send(request, true).await?;
-+        let (request_id, response) = self
-+            .send_with_freshness(request, true, read_snapshot.freshness)
-+            .await?;
-         let response = self.check_table_response(&request_id, response).await?;
-         let body = response.text().await.err_to_http(request_id.clone())?;
- 
-@@ -21189,38 +21198,104 @@ mod tests {
-         assert!(branch.index_stats("my_index").await.unwrap().is_some());
-     }
- 
--    #[tokio::test]
--    async fn test_branch_stats_attaches_body_while_main_omits_it() {
-+    #[rstest]
-+    #[case(false, false, None)]
-+    #[case(true, false, Some(serde_json::json!({"branch": "exp"})))]
-+    #[case(false, true, Some(serde_json::json!({"version": 2})))]
-+    #[case(true, true, Some(serde_json::json!({"branch": "exp", "version": 2})))]
-+    #[tokio::test]
-+    async fn test_stats_sends_branch_and_checkout_version(
-+        #[case] on_branch: bool,
-+        #[case] pinned: bool,
-+        #[case] expected_body: Option<serde_json::Value>,
-+    ) {
-         use lance::dataset::refs::Ref;
--        // stats has a bespoke conditional body: a main handle stays a bodyless
--        // POST, while a branch handle attaches {"branch": ...}.
-         let stats_body = r#"{"total_bytes":1,"num_rows":3,"num_indices":0,"fragment_stats":{"num_fragments":1,"num_small_fragments":0,"lengths":{"min":3,"max":3,"mean":3,"p25":3,"p50":3,"p75":3,"p99":3}}}"#;
--        let table =
--            Table::new_with_handler("my_table", move |request| match request.url().path() {
-+        let table = Table::new_with_handler_and_interval(
-+            "my_table",
-+            move |request| match request.url().path() {
-                 "/v1/table/my_table/branches/create/" => http::Response::builder()
-                     .status(200)
--                    .body(stats_body.to_string())
-+                    .body("{}".to_string())
-+                    .unwrap(),
-+                "/v1/table/my_table/describe/" => http::Response::builder()
-+                    .status(200)
-+                    .body(r#"{"version":2,"schema":{"fields":[]}}"#.to_string())
-                     .unwrap(),
-                 "/v1/table/my_table/stats/" => {
--                    match request.body() {
--                        // main handle: byte-identical to the pre-branch wire format.
--                        None => {}
--                        // branch handle: branch travels in the body.
--                        Some(_) => assert_eq!(request_body_json(&request)["branch"], "exp"),
--                    }
-+                    let body = request.body().map(|_| request_body_json(&request));
-+                    assert_eq!(body, expected_body);
-+                    assert_eq!(
-+                        request.headers().contains_key(MIN_TIMESTAMP_HEADER),
-+                        !pinned
-+                    );
-                     http::Response::builder()
-                         .status(200)
-                         .body(stats_body.to_string())
-                         .unwrap()
-                 }
-                 path => panic!("unexpected request path: {path}"),
--            });
--        table.stats().await.unwrap();
--        let branch = table
--            .create_branch("exp", Ref::Version(None, None))
--            .await
--            .unwrap();
--        branch.stats().await.unwrap();
-+            },
-+          
+@@ -577,3 +577,135 @@ def test_cohere_rejects_boolean_dimension():
+     with pytest.raises(ValueError, match="output_dimension"):
+         CohereEmbeddingFunction(**settings, output_dimension=True)
+     assert CohereEmbeddingFunction(**settings, output_dimension=1).ndims() == 1
++
++
++def test_cohere_v2_client_copy_deepcopy_pickle(monkeypatch):
++    import copy
++    import pickle
++    import threading
++    from lancedb.embeddings import cohere as cohere_mod
++
++    created = []
++
++    class FakeHttpClient:
++        def __init__(self, *, follow_redirects, timeout):
++            self.follow_redirects = follow_redirects
++            self.timeout = timeout
++            self._lock = threading.Lock()
++
++    class FakeClientV2:
++        def __init__(self, *, base_url, api_key, timeout, httpx_client):
++            self.base_url = base_url
++            self.api_key = api_key
++            self.timeout = timeout
++            self.httpx_client = httpx_client
++            created.append(self)
++
++    monkeypatch.setitem(sys.modules, "cohere", SimpleNamespace(ClientV2=FakeClientV2))
++    monkeypatch.setitem(sys.modules, "httpx", SimpleNamespace(Client=FakeHttpClient))
++    monkeypatch.setattr(cohere_mod, "version", lambda pkg: "5.15.0")
++
++    registry = get_registry()
++    monkeypatch.setattr(registry, "_variables", {})
++    registry.set_var("k1", "secret-one")
++    registry.set_var("k2", "secret-two")
++
++    first_url = "https://first.example/providers/cohere"
++    second_url = "https://second.example/providers/cohere"
++    provider = CohereEmbeddingFunction.create(
++        name="my-embed-v4-deployment",
++        base_url=first_url,
++        output_dimension=128,
++        api_key="$var:k1",
++    )
++    orig_client = provider._v2_client
++    assert orig_client.base_url == first_url
++    assert orig_client.api_key == "secret-one"
++    assert orig_client.httpx_client.follow_redirects is False
++
++    # Unrelated copies reuse the existing client/pool.
++    assert provider.model_copy()._v2_client is orig_client
++    assert provider.model_copy(update={})._v2_client is orig_client
++    assert provider.model_copy(update={"batch_size": 2})._v2_client is orig_client
++
++    # Changing base_url drops _v2_client and keeps the original intact.
++    moved = provider.model_copy(update={"base_url": second_url})
++    assert "_v2_client" not in moved.__dict__
++    moved_client = moved._v2_client
++    assert moved_client is not orig_client
++    assert moved_client.base_url == second_url
++    assert moved_client.api_key == "secret-one"
++    assert provider._v2_client is orig_client
++
++    # Changing api_key drops _v2_client without leaking secrets into metadata.
++    rekeyed = provider.model_copy(update={"api_key": "$var:k2"})
++    assert "_v2_client" not in rekeyed.__dict__
++    rekeyed_client = rekeyed._v2_client
++    assert rekeyed_client is not orig_client
++    assert rekeyed_client.api_key == "secret-two"
++    assert provider._v2_client is orig_client
++    assert "secret-two" not in str(rekeyed.safe_model_dump())
++
++    # deep=True strips _v2_client before Pydantic deep-copies locks.
++    deep_copied = provider.model_copy(deep=True)
++    assert "_v2_client" not in deep_copied.__dict__
++    assert provider._v2_client is orig_client
++    deep_updated = provider.model_copy(deep=True, update={"batch_size": 4})
++    assert "_v2_client" not in deep_updated.__dict__
++    assert deep_updated.batch_size == 4
++    assert provider._v2_client is orig_client
++
++    # copy.deepcopy drops _v2_client and preserves DAG memo identity.
++    pair = copy.deepcopy([provider, provider])
++    assert pair[0] is pair[1]
++    assert "_v2_client" not in pair[0].__dict__
++    assert provider._v2_client is orig_client
++    assert pair[0]._v2_client is not orig_client
++
++    # pickle excludes _v2_client without mutating provider.
++    restored = pickle.loads(pickle.dumps(provider))
++    assert provider._v2_client is orig_client
++    assert "_v2_client" not in restored.__dict__
++    assert restored.safe_model_dump() == provider.safe_model_dump()
++    restored_client = restored._v2_client
++    assert restored_client is not orig_client
++    assert restored_client.base_url == first_url
++    assert restored_client.api_key == "secret-one"
++
++
++def test_foundry_cohere_client_copy_deepcopy_pickle(foundry_cohere):
++    import copy
++    import pickle
++
++    options, requests, _ = foundry_cohere
++    registry = get_registry()
++    registry.set_var("rotated", "rotated-foundry-key")
++    provider = registry.get("cohere").create(**options)
++    provider.compute_query_embeddings("matching query")
++    orig_client = provider._v2_client
++
++    rekeyed = provider.model_copy(update={"api_key": "$var:rotated"})
++    rekeyed.compute_query_embeddings("matching query")
++    provider.compute_query_embeddings("matching query")
++
++    deep_copied = copy.deepcopy(provider)
++    assert "_v2_client" not in deep_copied.__dict__
++    deep_copied.compute_query_embeddings("matching query")
++
++    mode
 ```
 
-**File**: `rust/lancedb/src/table.rs` (modified, +5/-1)
+---
+
+### Incident Patch 3: `4a45a241` (2026-12-20)
+**Commit Message**: fix(nodejs): make JsHeaderProvider ThreadsafeFunction weak so Node exits cleanly (#6618)
+
+## Summary
+- Switch `JsHeaderProvider`'s `ThreadsafeFunction` (`GetHeadersFn`) to
+`Weak = true` (`.weak::<true>()`) in `nodejs/src/header.rs`, matching
+`nodejs/src/rerankers.rs` and `nodejs/src/scannable.rs`.
+- Previously, `JsHeaderProvider` created a strong `ThreadsafeFunction`
+whose libuv handle kept the Node.js event loop pinned indefinitely —
+causing scripts using `connect(..., headerProvider)` (even after
+`db.close()`), `connectCatalog(..., { headerProvider })`, or `new
+NativeJsHeaderProvider(...)` to hang instead of exiting cleanly.
+- Making the `ThreadsafeFunction` weak unrefs the idle libuv handle
+without changing callback lifetime while active async requests are in
+flight.
+
+## Test Plan
+- Verified before the fix that a Node script calling
+`connect("db://test-db", ..., headerProvider)` + `db.close()` hung until
+killed by timeout.
+- Added a subprocess exit test in `nodejs/__test__/remote.test.ts`
+covering `connect(..., headerProvider)` + `db.close()`,
+`connectCatalog(..., { headerProvider })`, and `new
+NativeJsHeaderProvider(...)`.
+- Ran `rustfmt --edition 2024 --check nodejs/src/header
+
+**File**: `nodejs/__test__/remote.test.ts` (modified, +79/-0)
 ```diff
-@@ -3718,7 +3718,11 @@ impl Table {
-         self.inner.current_branch()
-     }
+@@ -3,6 +3,8 @@
  
--    /// Retrieve statistics on the table
-+    /// Retrieve table and fragment statistics.
-+    ///
-+    /// In LanceDB Enterprise, statistics for a checked-out version require
-+    /// server support for versioned table statistics. Older servers return
-+    /// statistics for the latest version of the selected branch.
-     pub async fn stats(&self) -> Result<TableStatistics> {
-         self.inner.stats().await
-     }
+ import * as http from "http";
+ import { RequestListener } from "http";
++import { spawn } from "node:child_process";
++import * as path from "node:path";
+ import { tableFromArrays } from "apache-arrow";
+ import packageJson = require("../package.json");
+ import {
+@@ -3368,6 +3370,83 @@ describe("remote connection", () => {
+         },
+       );
+     });
++
++    it("does not keep the Node.js event loop alive", async () => {
++      const script = `
++import { connect, connectCatalog, NativeJsHeaderProvider } from "./dist/index.js";
++
++const db = await connect(
++  "db://test-db",
++  { apiKey: "k", hostOverride: "http://127.0.0.1:1" },
++  () => ({ "x-test": "1" }),
++);
++db.close();
++
++const catalog = await connectCatalog("http://127.0.0.1:1", {
++  apiKey: "k",
++  headerProvider: () => ({ "x-test": "2" }),
++});
++void catalog;
++
++const provider = new NativeJsHeaderProvider(async () => ({ "x-test": "3" }));
++void provider;
++`;
++
++      await new Promise<void>((resolve, reject) => {
++        const child = spawn(
++          process.execPath,
++          ["--input-type=module", "-e", script],
++          {
++            cwd: path.resolve(__dirname, ".."),
++            stdio: ["ignore", "pipe", "pipe"],
++          },
++        );
++
++        let stdout = "";
++        let stderr = "";
++        child.stdout.on("data", (chunk) => {
++          stdout += chunk.toString();
++        });
++        child.stderr.on("data", (chunk) => {
++          stderr += chunk.toString();
++        });
++
++        const timeout = setTimeout(() => {
++          child.kill();
++          reject(
++            new Error(
++              `child process did not exit in time\nstdout:\n${stdout}\nstderr:\n${stderr}`,
++            ),
++          );
++        }, 20_000);
++
++        child.on("error", (err) => {
++          clearTimeout(timeout);
++          reject(err);
++        });
++
++        child.on("exit", (code, signal) => {
++          clearTimeout(timeout);
++          if (signal !== null) {
++            reject(
++              new Error(
++                `child process exited with signal ${signal}\nstdout:\n${stdout}\nstderr:\n${stderr}`,
++              ),
++            );
++            return;
++          }
++          if (code !== 0) {
++            reject(
++              new Error(
++                `child process exited with code ${code}\nstdout:\n${stdout}\nstderr:\n${stderr}`,
++              ),
++            );
++            return;
++          }
++          resolve();
++        });
++      });
++    }, 30_000);
+   });
+ 
+   describe("renameTable", () => {
+```
+
+**File**: `nodejs/src/header.rs` (modified, +3/-1)
+```diff
+@@ -6,7 +6,8 @@ use napi_derive::napi;
+ use std::collections::HashMap;
+ use std::sync::Arc;
+ 
+-type GetHeadersFn = ThreadsafeFunction<(), Promise<HashMap<String, String>>, (), Status, false>;
++type GetHeadersFn =
++    ThreadsafeFunction<(), Promise<HashMap<String, String>>, (), Status, false, true>;
+ 
+ /// JavaScript HeaderProvider implementation that wraps a JavaScript callback.
+ /// This is the only native header provider - all header provider implementations
+@@ -33,6 +34,7 @@ impl JsHeaderProvider {
+     ) -> Result<Self> {
+         let get_headers_fn = get_headers_callback
+             .build_threadsafe_function()
++            .weak::<true>()
+             .build()
+             .map_err(|e| {
+                 Error::new(
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5448** (2026-12-06): feat(python): declare Function result stability (@Xuanwo)
-- **PR #5447** (2026-12-06): docs: use a current Gemini model in the Genkit retriever example (@leninworld)
-- **PR #5446** (2026-12-05): docs(python): use a current watsonx.ai model in the IBM embedding examples (@leninworld)
-- **PR #5445** (2026-12-05): docs(python): correct reranker model defaults in docstrings and docs (@leninworld)
-- **PR #5444** (2026-12-05): fix(rust): certify prepared fragments after the last live row is repaired (@Xuanwo)
-- **PR #5442** (2026-12-05): feat(rust): prepare computed column freshness for atomic publication (@Xuanwo)
+- **PR #6647** (2026-12-20): docs(python): point watsonx docs at IBM's live model list (@leninworld)
+- **PR #6646** (2026-12-20): fix(python): replace withdrawn default model in WatsonxReranker (@leninworld)
+- **PR #6643** (2026-12-20): fix(python): accept Arrow list scalars as query vectors in search (@falakahuja)
+- **PR #6641** (2026-12-20): fix(python): validate min_window_size <= window in Contextualizer (@Lucky-Lodhi2004)
+- **PR #6638** (2026-12-20): fix(python): replace stale relevance scores before hybrid rank fusion (@xixi-box)
+- **PR #6636** (2026-12-20): fix(python): raise ValueError on closed BlobReader readable() and seekable() (@Lucky-Lodhi2004)
 
 ---
 
@@ -1662,56 +2224,59 @@ Refs ENT-2832.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. rust): certify prepared fragments after the last live row is repaired
+## X. python): refresh and exclude cached AssetFeed client on copy and pickle
 
 **RULE**:
-When implementing operations in `rust/lancedb/src/table/freshness.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lancedb/lancedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `python/python/lancedb/embeddings/assetfeed.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lancedb/lancedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2c02b43f`: rust): certify prepared fragments after the last live row is repaired. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a253d160`: python): refresh and exclude cached AssetFeed client on copy and pickle. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust/lancedb/src/table/freshness.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `python/python/lancedb/embeddings/assetfeed.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    for id in outcomes.keys() {
-        let Some(dirty) = state.row_state.get(id) else {
-            continue;
-        };
-        let fragment = dataset
-            .get_fragment(*id as usize)
-            .ok_or_else(|| invalid(format!("row repair fragment {id} disappeared")))?;
-        let physical_rows = u32::try_from(fragment.physical_rows().await?)
-            .map_err(|_| invalid(format!("row repair fragment {id} has too many rows")))?;
-        let mut live = RoaringBitmap::new();
-        live.insert_range(0..physical_rows);
-        if let Some(deleted) = fragment.get_deletion_vector().await? {
-            live -= RoaringBitmap::from(deleted.as_ref());
+from typing import Any, List, Literal, Optional
+    def model_copy(self, *, update=None, deep=False):
+        source = self
+        if deep or (update and not update.keys().isdisjoint({"api_key"})):
+            # Remove the live client before Pydantic copies its locks or reuses
+            # credentials from the original instance.
+            source = self.__copy__()
+            source.__dict__.pop("_client", None)
+        return super(AssetFeedEmbeddings, source).model_copy(update=update, deep=deep)
+
+    def __deepcopy__(self, memo=None):
+        # Deep-copy the configuration without copying the live HTTP pool.
+        if memo is None:
+            memo = {}
+        source = self.__copy__()
+        source.__dict__.pop("_client", None)
+        copied = super(AssetFeedEmbeddings, source).__deepcopy__(memo)
+        memo.pop(id(source), None)
+        memo[id(self)] = copied
+        return copied
+
+    def __getstate__(self) -> dict[str, Any]:
+        # The SDK client owns an HTTP connection pool and thread locks.
+        state = super().__getstate__()
+        state["__dict__"] = {
+            k: v for k, v in state["__dict__"].items() if k != "_client"
         }
-        // AllExcept remains symbolic after marking its last live row clean.
-        // Remove that state so a fully repaired fragment can be certified.
-        if dirty.live_dirty_rows(&live).is_empty() {
-            state.row_state.remove(id);
-        }
-    }
-    #[tokio::test]
-    async fn prepared_row_repair_certifies_a_fragment_when_its_last_live_rows_are_filled() {
-        let dir = tempfile::tempdir().unwrap();
-        let uri = dir.path().to_str().unwrap();
-        let mut dataset = table(uri).await;
-        da
+        return state
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+from typing import List, Literal, Optional
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2c02b43f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a253d160` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

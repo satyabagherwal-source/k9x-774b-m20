@@ -20677,3 +20677,5 @@ Every entry in this ledger must capture:
 | `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `abb4c84c` | Multi-dimensional audit evidence | 2026-12-20T22:35:06.430Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `9747a7f7` | Multi-dimensional audit evidence | 2026-12-20T22:35:11.917Z |
 | `learn-dom-j-3f2358f6` | `project://tmolavi-siteprobe` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tmolavi-siteprobe-learnings.md` | 2026-12-20T22:35:55.408Z |
+| `learn-github-codewhale-hq-codewhale` | `https://github.com/codewhale-hq/Codewhale` | `22c83275` | Multi-dimensional audit evidence | 2026-12-20T22:52:19.442Z |
+| `learn-github-lancedb-lancedb` | `https://github.com/lancedb/lancedb` | `29f39574` | Multi-dimensional audit evidence | 2026-12-20T22:52:31.667Z |

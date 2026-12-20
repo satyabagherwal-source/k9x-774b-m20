@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-20T22:36:04.056Z",
+  "last_updated": "2026-12-20T22:52:45.901Z",
   "total_verified_learnings": 9376,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38912,
+  "total_items": 38918,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "51b45d5d9ed15138cc2dc35dc9fd10ba3003dcf949c744ce602565c80d088082",
+      "content_hash": "c04352de831451ea86df86fe55c36ec418212bbe92635f7e73ede63f0051a771",
       "domain_letter": "I",
-      "persisted_at": "2026-12-20T22:22:14.822Z"
+      "persisted_at": "2026-12-20T22:52:45.511Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "3c395ebf5901b9bb658009aefdfaeffe87f5f4cc6f0e846bc6d98093f2ca6496",
+      "content_hash": "b0d26f823572baa81a841eefd50323ae7af36f89d70bec571994ef5fc0a8fa61",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T22:22:15.289Z"
+      "persisted_at": "2026-12-20T22:52:45.901Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -219728,8 +219728,8 @@
       "slug": "lancedb-lancedb",
       "platform": "github",
       "source_url": "https://github.com/lancedb/lancedb",
-      "source_version": "8a64fdd5",
-      "content_hash": "e52eaeafc985d3d90f4c7c664f45c6946c9f2d5b34b67ce8642a1b494a02e1eb",
+      "source_version": "29f39574",
+      "content_hash": "957975a80d4e501fdbc98a914d582a58ddcfe1879653ffe45056baef2ffed2c8",
       "dossier_path": "07_PROJECT_LEARNING/lancedb-lancedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/lancedb-lancedb-learnings.md",
       "promoted_rules": [
@@ -219922,6 +219922,11 @@
           "number": 15013,
           "title": "update Arrow timestamps outside the datetime range",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15183,
+          "title": "refresh and exclude cached AssetFeed client on copy and pickle",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -219929,7 +219934,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T17:12:08.031Z",
+      "verified_at": "2026-12-20T22:52:31.134Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -219983,10 +219988,10 @@
       "relative_path": "08_VERIFICATION/lancedb-lancedb-verification-protocol-empirical-defect-shield-for-lancedb-lanced.md",
       "title": "Verification Protocol: Empirical Defect Shield for lancedb/lancedb",
       "repository": "lancedb/lancedb",
-      "source_version": "8a64fdd5",
-      "content_hash": "bf19fb7db0c15e3d0badd04d00b05a09aa4c3c5c0469b535a7ecfa01de20e36b",
+      "source_version": "29f39574",
+      "content_hash": "3b80bf9dbf2a92a952cecc3cf08811f3559353de2cc5d374a744b3d5963e13e8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T17:12:09.389Z"
+      "persisted_at": "2026-12-20T22:52:33.143Z"
     },
     "domain_intelligence-technical-construction-intelligence-nvidia-cuda-rust-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-nvidia-cuda-rust-learnings-core-invariants",
@@ -241499,13 +241504,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "codewhale-hq/Codewhale",
       "repository": "codewhale-hq/Codewhale",
-      "slug": "hmbown-codewhale",
+      "slug": "codewhale-hq-codewhale",
       "platform": "github",
-      "source_url": "https://github.com/Hmbown/Codewhale",
-      "source_version": "52214924",
-      "content_hash": "5d6b5374b59c271a1e29746338b77cb49fbe90755a94de1931cae3615f5cd5ce",
-      "dossier_path": "07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
+      "source_url": "https://github.com/codewhale-hq/Codewhale",
+      "source_version": "22c83275",
+      "content_hash": "c5d2e59b75130c514d388a88be85fb6a16c5c6e12e57abe75488a627d7186ea3",
+      "dossier_path": "07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md",
       "promoted_rules": [
         {
           "number": 8492,
@@ -241761,6 +241766,11 @@
           "number": 14901,
           "title": "document the default catalog lift and repair its tests",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 15182,
+          "title": "add workbar drag-to-dock grip and raise resize stretch ceilings",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -241768,7 +241778,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T18:51:43.807Z",
+      "verified_at": "2026-12-20T22:52:18.862Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241807,37 +241817,37 @@
       "item_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-invariant.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-codewhale-hq-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-inv.md",
       "title": "Architecture Intelligence: codewhale-hq/Codewhale Core Invariants",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "52214924",
-      "content_hash": "1fb927ba0a6c2748250a478c0060e19bb1c57d1a63e4379485b6e5cf505cea02",
+      "source_version": "22c83275",
+      "content_hash": "707c797459f3a1508a2f5532a8d93531f28e45125d22910340435b5b15bd69fb",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T18:51:44.921Z"
+      "persisted_at": "2026-12-20T22:52:20.477Z"
     },
     "agent_contract-agent-contract-codewhale-hq-codewhale-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-codewhale-hq-codewhale-autonomous-specialist-persona",
       "artifact_type": "agent_contract",
       "target_folder": "02_AGENT_INTELLIGENCE",
-      "relative_path": "02_AGENT_INTELLIGENCE/hmbown-codewhale-agent-contract-codewhale-hq-codewhale-autonomous-specialist-per.md",
+      "relative_path": "02_AGENT_INTELLIGENCE/codewhale-hq-codewhale-agent-contract-codewhale-hq-codewhale-autonomous-speciali.md",
       "title": "Agent Contract: codewhale-hq/Codewhale Autonomous Specialist Persona",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "52214924",
-      "content_hash": "661611b9dc61c961595654860ca88eba106bc744636784091fa2b67f9c6a5f29",
+      "source_version": "22c83275",
+      "content_hash": "6c474c1ef3806eec5b97cb594808e5605aa87e40bc6756da3b31c83f3b980834",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T18:51:45.325Z"
+      "persisted_at": "2026-12-20T22:52:20.953Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/hmbown-codewhale-verification-protocol-empirical-defect-shield-for-codewhale-hq-.md",
+      "relative_path": "08_VERIFICATION/codewhale-hq-codewhale-verification-protocol-empirical-defect-shield-for-codewha.md",
       "title": "Verification Protocol: Empirical Defect Shield for codewhale-hq/Codewhale",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "52214924",
-      "content_hash": "b0a2d261ea9bb9e22ecf68950d81cc297b8856544d6f5f4e3080c05db55bc68b",
+      "source_version": "22c83275",
+      "content_hash": "6790f1e97ee634dd130eb9b25e6f1fedc2f74c2b7f1470edb3d1b30adab26de2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T18:51:45.572Z"
+      "persisted_at": "2026-12-20T22:52:21.455Z"
     },
     "candidate_directive-extension-host-fill-the-dsh-broker-llm-arm-on-the-engine-s-own-auxiliary-model": {
       "item_id": "candidate_directive-extension-host-fill-the-dsh-broker-llm-arm-on-the-engine-s-own-auxiliary-model",
@@ -241859,9 +241869,9 @@
       "title": "Architecture Intelligence: codewhale-hq-codewhale-learnings Core Invariants",
       "repository": "codewhale-hq-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "48fd8594fe0759a45f473624c35d18eba065489d5daeda444950224d2a53c088",
+      "content_hash": "b00b4c8608aa36f34ddd264893ed48268f8ba834d62b33bd41686434ddadc7cd",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T05:15:20.413Z"
+      "persisted_at": "2026-12-20T22:52:37.706Z"
     },
     "agent_contract-agent-contract-codewhale-hq-codewhale-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-codewhale-hq-codewhale-learnings-autonomous-specialist-persona",
@@ -241871,9 +241881,9 @@
       "title": "Agent Contract: codewhale-hq-codewhale-learnings Autonomous Specialist Persona",
       "repository": "codewhale-hq-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "78027b35d8c745ae60688ebcf70153f5998f13f9685cbb19abb15f78c87de91d",
+      "content_hash": "9e934c754166ecc679e7e5aad4d53a41d4c066c11078415145c8090c0c494f85",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T05:15:20.807Z"
+      "persisted_at": "2026-12-20T22:52:38.194Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale-learnin": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale-learnin",
@@ -241883,9 +241893,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for codewhale-hq-codewhale-learnings",
       "repository": "codewhale-hq-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "5a20c7537a6f692b07e7ddcc529795b88b9c4e4a647b45aa403fb9c61c57595d",
+      "content_hash": "1b3b329b9ea9f2233a5b5ce7d52b730dd57ff23e6a7d9d7e945813566618f02e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T05:15:21.155Z"
+      "persisted_at": "2026-12-20T22:52:38.587Z"
     },
     "learn-huggingface-bingsu-adetailer": {
       "learning_id": "learn-huggingface-bingsu-adetailer",
@@ -263209,9 +263219,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for lancedb-lancedb-learnings",
       "repository": "lancedb-lancedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "647572dda50443f171d95ee3cd11fe1cdd1a33f7cbd24992237815cf1f26fc53",
+      "content_hash": "65c9f5a525fe63f047b291a1a723a2f35f5567e72d9a0050bbb1950886195ca5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T21:34:09.727Z"
+      "persisted_at": "2026-12-20T22:52:41.668Z"
     },
     "learn-github-thaw-app-thaw": {
       "learning_id": "learn-github-thaw-app-thaw",
@@ -332060,10 +332070,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-lancedb-lancedb-architecture-intelligence-lancedb-lancedb-core-invariants.md",
       "title": "Architecture Intelligence: lancedb/lancedb Core Invariants",
       "repository": "lancedb/lancedb",
-      "source_version": "58f356d9",
-      "content_hash": "12291536525c8cfe9270f0c5ddbb35524f79c704f83738f6b93d333db908a474",
+      "source_version": "29f39574",
+      "content_hash": "a5b29cdbe9f30ed92ceadc1d9137c4f254d00c3b6ba37f7c4bfb5fb6f2bc63aa",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T04:17:40.020Z"
+      "persisted_at": "2026-12-20T22:52:32.653Z"
     },
     "domain_intelligence-architecture-intelligence-lancedb-lancedb-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-lancedb-lancedb-learnings-core-invariants",
@@ -332073,9 +332083,9 @@
       "title": "Architecture Intelligence: lancedb-lancedb-learnings Core Invariants",
       "repository": "lancedb-lancedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "09bc1b8cc3ec89c5dac53bbcc20011c76089c0b7f03959d2a7ca6bc010c3a5cf",
+      "content_hash": "1a4fcfa902d3594496bbdeba2cef4f6617af0826949e2a32724df622aa4f3464",
       "domain_letter": "G",
-      "persisted_at": "2026-11-27T14:07:05.761Z"
+      "persisted_at": "2026-12-20T22:52:41.238Z"
     },
     "rule-9641": {
       "learning_id": "rule-9641",
@@ -414867,9 +414877,9 @@
       "title": "Content & Information Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "6bc98a174b843124926986d61efd80f645c9a091ddea9802660b7df7b6a0415c",
+      "content_hash": "497dcc43f196b8a7d681f34062f8327419d1d07af4f953f0434a18c1fcc8be62",
       "domain_letter": "I",
-      "persisted_at": "2026-12-20T22:22:14.300Z"
+      "persisted_at": "2026-12-20T22:52:45.001Z"
     },
     "rule-11712": {
       "learning_id": "rule-11712",
@@ -535218,13 +535228,13 @@
       "item_id": "candidate_directive-benchmarks-remove-aacr-from-retrieval-only-runs",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-VLKW-benchmarks-remove-aacr-from-retrieval-only-runs.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-YU54-benchmarks-remove-aacr-from-retrieval-only-runs.md",
       "title": "benchmarks): remove AACR from retrieval-only runs",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "0c620a5ee05e9541eb7ea83da77bad90fa888b09c4f50d2da32d1d232a36a740",
+      "content_hash": "d4ce54305655fc06ffd1918c94b130b9633c91d1a85d22a9b4a0e19a917f364e",
       "domain_letter": "I",
-      "persisted_at": "2026-12-20T22:22:13.761Z"
+      "persisted_at": "2026-12-20T22:52:44.442Z"
     },
     "candidate_directive-cli-propagate-shell-completion-generation-errors": {
       "item_id": "candidate_directive-cli-propagate-shell-completion-generation-errors",
@@ -546491,6 +546501,82 @@
       "content_hash": "808853bacf4b87dc87133f8551ff71e1994f7ea15fe5550f889b80ee11a1d28c",
       "domain_letter": "I",
       "persisted_at": "2026-12-20T22:35:56.186Z"
+    },
+    "rule-15182": {
+      "learning_id": "rule-15182",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15182,
+      "title": "add workbar drag-to-dock grip and raise resize stretch ceilings",
+      "source_url": "https://github.com/codewhale-hq/Codewhale",
+      "source_version": "22c83275",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T22:52:18.862Z"
+    },
+    "candidate_directive-add-workbar-drag-to-dock-grip-and-raise-resize-stretch-ceilings": {
+      "item_id": "candidate_directive-add-workbar-drag-to-dock-grip-and-raise-resize-stretch-ceilings",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YB7S-add-workbar-drag-to-dock-grip-and-raise-resize-stretch-ceilings.md",
+      "title": "add workbar drag-to-dock grip and raise resize stretch ceilings",
+      "repository": "codewhale-hq/Codewhale",
+      "source_version": "22c83275",
+      "content_hash": "9aa984d8f028df4e538cb2629e6dc95baf6c38535ca4f0fa8c96ac0d9bd77041",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-20T22:52:19.914Z"
+    },
+    "rule-15183": {
+      "learning_id": "rule-15183",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15183,
+      "title": "refresh and exclude cached AssetFeed client on copy and pickle",
+      "source_url": "https://github.com/lancedb/lancedb",
+      "source_version": "29f39574",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T22:52:31.134Z"
+    },
+    "candidate_directive-refresh-and-exclude-cached-assetfeed-client-on-copy-and-pickle": {
+      "item_id": "candidate_directive-refresh-and-exclude-cached-assetfeed-client-on-copy-and-pickle",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YKND-refresh-and-exclude-cached-assetfeed-client-on-copy-and-pickle.md",
+      "title": "refresh and exclude cached AssetFeed client on copy and pickle",
+      "repository": "lancedb/lancedb",
+      "source_version": "29f39574",
+      "content_hash": "94fb603261d39c65431d7f08498a6ff098d0c4eb1f87b1575dc7cc5aaff44a4c",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-20T22:52:32.139Z"
+    },
+    "candidate_directive-tui-add-workbar-drag-to-dock-grip-and-raise-resize-stretch-ceilings": {
+      "item_id": "candidate_directive-tui-add-workbar-drag-to-dock-grip-and-raise-resize-stretch-ceilings",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YOJA-tui-add-workbar-drag-to-dock-grip-and-raise-resize-stretch-ceilings.md",
+      "title": "tui): add workbar drag-to-dock grip and raise resize stretch ceilings",
+      "repository": "codewhale-hq-codewhale-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d3088de9c1c54e0a01a04086a40591f1e20580f6e4477b84d30897b068a9e6f8",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-20T22:52:37.176Z"
+    },
+    "candidate_directive-python-refresh-and-exclude-cached-assetfeed-client-on-copy-and-pickle": {
+      "item_id": "candidate_directive-python-refresh-and-exclude-cached-assetfeed-client-on-copy-and-pickle",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YRAC-python-refresh-and-exclude-cached-assetfeed-client-on-copy-and-pickle.md",
+      "title": "python): refresh and exclude cached AssetFeed client on copy and pickle",
+      "repository": "lancedb-lancedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8e3fd6dd0659a487fc9b70e624cb88bae600fa8705f131f92853a6d8cdb2640a",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-20T22:52:40.741Z"
     }
   },
   "ai-builder-brain": {

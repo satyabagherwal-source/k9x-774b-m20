@@ -20644,3 +20644,5 @@
 | `CYCLE-20261220-C5RS` | `2026-12-20T22:35:06.424Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15180` | Yes (`9944113e...`) |
 | `CYCLE-20261220-CA07` | `2026-12-20T22:35:11.911Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15181` | Yes (`9dac0651...`) |
 | `CYCLE-2026-12-20-PROJ-EVOLVE` | `2026-12-20T22:35:55.408Z` | `tmolavi-siteprobe` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-J-3F2358F6` [Domain J] | Yes (`f02e3b8d...`) |
+| `CYCLE-20261220-YAUK` | `2026-12-20T22:52:19.436Z` | `codewhale-hq/Codewhale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15182` | Yes (`c5d2e59b...`) |
+| `CYCLE-20261220-YKA4` | `2026-12-20T22:52:31.660Z` | `lancedb/lancedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15183` | Yes (`957975a8...`) |

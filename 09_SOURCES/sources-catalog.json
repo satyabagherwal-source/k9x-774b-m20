@@ -7433,10 +7433,10 @@
     "repository": "lancedb/lancedb",
     "platform": "github",
     "sourceUrl": "https://github.com/lancedb/lancedb",
-    "sourceVersion": "8a64fdd5",
+    "sourceVersion": "29f39574",
     "license": "Apache-2.0",
-    "contentHash": "e52eaeafc985d3d90f4c7c664f45c6946c9f2d5b34b67ce8642a1b494a02e1eb",
-    "lastHarvestedAt": "2026-12-19T17:12:08.351Z",
+    "contentHash": "957975a80d4e501fdbc98a914d582a58ddcfe1879653ffe45056baef2ffed2c8",
+    "lastHarvestedAt": "2026-12-20T22:52:31.667Z",
     "learningId": "learn-github-lancedb-lancedb"
   },
   "agent-of-empires-agent-of-empires": {
@@ -7803,10 +7803,10 @@
     "repository": "codewhale-hq/Codewhale",
     "platform": "github",
     "sourceUrl": "https://github.com/codewhale-hq/Codewhale",
-    "sourceVersion": "5d00df61",
+    "sourceVersion": "22c83275",
     "license": "MIT",
-    "contentHash": "81e03dc0dacaee269db31cf33914164ab771f662a0505766a078c82e2ba6d332",
-    "lastHarvestedAt": "2026-12-19T05:15:10.757Z",
+    "contentHash": "c5d2e59b75130c514d388a88be85fb6a16c5c6e12e57abe75488a627d7186ea3",
+    "lastHarvestedAt": "2026-12-20T22:52:19.442Z",
     "learningId": "learn-github-codewhale-hq-codewhale"
   },
   "meshtastic-meshtastic-android": {
