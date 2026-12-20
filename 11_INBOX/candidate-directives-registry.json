@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T12:17:54.576Z",
+  "last_updated": "2026-12-20T12:37:35.694Z",
   "directives": [
     {
       "id": "CD-001",
@@ -134382,11 +134382,11 @@
       "domain_letter": "I"
     },
     {
-      "id": "CD-9HBC",
+      "id": "CD-ZN90",
       "directive_title": "docs: fix typos in README",
       "source_repo": "zoontek-react-native-permissions-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-9HBC-docs-fix-typos-in-readme.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZN90-docs-fix-typos-in-readme.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-20",
@@ -158830,11 +158830,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-9L5V",
+      "id": "CD-ZR65",
       "directive_title": "variables): keep overflowing variant columns reachable in the variables panel",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-9L5V-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZR65-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-20",
@@ -169983,11 +169983,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-RUU9",
+      "id": "CD-ZP7N",
       "directive_title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "source_repo": "zseven-w-op-studio-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-RUU9-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZP7N-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-20",
@@ -171520,6 +171520,33 @@
       "source_repo": "redisearch-redisearch",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-BAB854--mod-22093-reduce-indexing-time-for-wide.md",
+      "staged_date": "2026-12-20"
+    },
+    {
+      "id": "CD-REV-9AB51F",
+      "directive_title": "docs: fix typos in README",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-permissions",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-9AB51F-docs-fix-typos-in-readme.md",
+      "staged_date": "2026-12-20"
+    },
+    {
+      "id": "CD-REV-1052AE",
+      "directive_title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-op-studio",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-1052AE-agent-give-the-darwin-x64-plugin-smoke-a.md",
+      "staged_date": "2026-12-20"
+    },
+    {
+      "id": "CD-REV-83CAB6",
+      "directive_title": "variables): keep overflowing variant columns reachable in the variables panel",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-83CAB6-variables-keep-overflowing-variant-colum.md",
       "staged_date": "2026-12-20"
     }
   ]
