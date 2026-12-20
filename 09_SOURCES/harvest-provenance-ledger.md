@@ -20632,3 +20632,4 @@ Every entry in this ledger must capture:
 | `learn-github-zseven-w-op-studio` | `https://github.com/ZSeven-W/openpencil` | `cc491efb` | Multi-dimensional audit evidence | 2026-12-20T14:03:42.441Z |
 | `learn-github-open-source-legal-opencontracts` | `https://github.com/Open-Source-Legal/OpenContracts` | `e9cedfc2` | Multi-dimensional audit evidence | 2026-12-20T14:03:49.149Z |
 | `learn-github-czy0729-bangumi` | `https://github.com/czy0729/Bangumi` | `d8772b36` | Multi-dimensional audit evidence | 2026-12-20T14:17:38.900Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `66aa6d4b` | Multi-dimensional audit evidence | 2026-12-20T14:32:47.474Z |

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T14:17:49.132Z",
+  "last_updated": "2026-12-20T14:33:00.621Z",
   "directives": [
     {
       "id": "CD-001",
@@ -169828,11 +169828,11 @@
       "domain_letter": "K"
     },
     {
-      "id": "CD-FAYA",
+      "id": "CD-46H9",
       "directive_title": "zilencer: Fix 500 for test notifications with invalid base_payload.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-FAYA-zilencer-fix-500-for-test-notifications-with-invalid-base_payload.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-46H9-zilencer-fix-500-for-test-notifications-with-invalid-base_payload.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-20",
@@ -169983,11 +169983,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-2Z97",
+      "id": "CD-44A8",
       "directive_title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-2Z97-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-44A8-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-20",
@@ -171834,6 +171834,44 @@
       "source_repo": "zoontek-react-native-bootsplash",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-E1965F-android-register-newarch-oldarch-as-kotl.md",
+      "staged_date": "2026-12-20"
+    },
+    {
+      "id": "CD-41UP",
+      "directive_title": "Let arc-coder commit its progress without pushing",
+      "source_repo": "nucleoidai-nucleoid-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-41UP-let-arc-coder-commit-its-progress-without-pushing.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-20",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-F1A266",
+      "directive_title": "Let arc-coder commit its progress without pushing",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "nucleoidai-nucleoid",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F1A266-let-arc-coder-commit-its-progress-withou.md",
+      "staged_date": "2026-12-20"
+    },
+    {
+      "id": "CD-REV-E7CEAD",
+      "directive_title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-E7CEAD-agent-give-the-darwin-x64-plugin-smoke-a.md",
+      "staged_date": "2026-12-20"
+    },
+    {
+      "id": "CD-REV-DEDA2C",
+      "directive_title": "zilencer: Fix 500 for test notifications with invalid base_payload.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-DEDA2C-zilencer-fix-500-for-test-notifications-.md",
       "staged_date": "2026-12-20"
     }
   ]

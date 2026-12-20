@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-20T14:17:39.010Z",
+  "last_updated": "2026-12-20T14:32:47.488Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "266afe8f15ef3ccbc284ea3137762908d4e1ba9d94ad84b0e139d6c6d0e19d05",
-      "verified_at": "2026-12-20T13:27:23.870Z",
+      "content_hash": "49efd075e1b06941d104bfd09f02bf20f1933a811f2f09d19cb0e2f2ae94bf6d",
+      "verified_at": "2026-12-20T14:32:47.487Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T13:27:23.870Z"
+      "last_updated": "2026-12-20T14:32:47.487Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",

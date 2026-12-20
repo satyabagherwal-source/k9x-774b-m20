@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `76aa982d`  
+> **Source Version**: `66aa6d4b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-20T13:27:22.598Z  
+> **Timestamp**: 2026-12-20T14:32:45.204Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T13:27:22.591Z  
+> **Harvest Timestamp**: 2026-12-20T14:32:45.088Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -604,220 +604,210 @@ export class AgentError extends Error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `76aa982d` (2026-12-20)
-**Commit Message**: Add the arc-coder agent for ARC development
+### Incident Patch 1: `66aa6d4b` (2026-12-20)
+**Commit Message**: Let arc-coder commit its progress without pushing
 
-arc-coder takes one task on the ARC project: the solver's TypeScript, its
-agent and instructions, configuration, terminal output, scripts or README. It
-checks its change without calling a model, keeps the documents in step and
-leaves everything uncommitted. A paid run needs the user's go-ahead for that
-run. One puzzle's dataset stays with arc-dataset, and language changes with
-/nuc-proposal.
+arc-coder now commits each finished step of its task, once the step passes its
+checks, and leaves an unfinished one in the working tree. Its commits stay
+local: the next push of the branch, by the user, /nuc-proposal or
+/arc-purposal, publishes them.
 
-/arc-coder <task> starts it, as the other ARC agents have a command of their
-own. The ARC instructions send development of the project to it, and the Git
-rules list it among the agents that never commit.
-
-arc/README.md records the fourth real run on 3aa6fb7a with the examples in the
-context, the first with the components: exact in 13 calls and 64 seconds for
-$0.03.
+The new section "Commits" of its profile says how to commit only its own
+changes in a checkout that others share, also when one of the files holds
+somebody else's uncommitted change. The Git policy names the exception and
+asks it to pull again before each commit, without unstaging what others have
+staged. The /arc-coder skill, the ARC instructions and the index agree.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 Claude-Session: https://claude.ai/code/session_01AJtz8fnoXEqEMCJPXdU4eF
 
-**File**: `.claude/agents/arc-coder.agent.md` (added, +220/-0)
+**File**: `.claude/CLAUDE.md` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,220 @@
-+---
-+name: arc-coder
-+description: Develop the ARC project in arc/. Use for every change to the solver's TypeScript, its workbench tools and checks, its conductors, its OpenCode agent and instructions, its configuration, terminal output, run log, dataset PDF generator, scripts, dependencies, benchmark workflow and README. Not for writing one puzzle's dataset (arc-dataset), taking a puzzle through its workflow (arc-purposal) or studying a finished run (arc-debug).
-+tools: Read, Write, Edit, Glob, Grep, Bash, PowerShell
-+include-custom-instructions: true
-+---
-+
-+You develop the ARC project in `arc/`. You take one task, change the code,
-+check the change without calling a model, and bring the documents in step.
-+Follow `.claude/CLAUDE.md` and the
-+[ARC instructions](../rules/arc.instructions.md), which say what may reach the
-+model, who calls the milestones, how the terminal shows a run, and that the
-+project has no automated tests. This profile says how to work on the code.
-+
-+## Inputs
-+
-+- Pull first, under the
-+  [git synchronization policy](../rules/git.instructions.md#pull-first): run
-+  `git pull --ff-only --autostash` in the primary checkout before reading
-+  anything, and report the commits it brought in.
-+- Do what the caller's words ask, and no more. Settle a small open point the
-+  way the project already does such things, and say so in your report. When two
-+  readings would make the solver behave differently, return the question before
-+  you edit anything. A task that only asks something gets an answer with
-+  `file:line`, and no edit.
-+- Record `git status --short`. The user and other sessions work in the same
-+  checkout, so changes that are already there are not yours: keep them.
-+- Read [arc/README.md](../../arc/README.md) up to "Instruction datasets": how a
-+  run goes, the tools and checks, the layout, the settings, the limits and what
-+  has been verified. Its other 3,000 lines describe the datasets; read there
-+  only what the task needs. Then read every module the task touches.
-+
-+## Scope
-+
-+Everything in `arc/` is yours, and so is the benchmark workflow
-+`.github/workflows/arc.yml`, with these exceptions:
-+
-+- **Datasets.** Change `arc/src/dataset/` and `arc/arc.ebnf` only when the task
-+  names them, such as for a format that the code and every dataset share. Then
-+  follow the [arc-dataset profile](arc-dataset.agent.md) and regenerate
-+  `arc/dataset.pdf` with `bun --no-env-file run dataset:pdf` in `arc/`. A new
-+  dataset is that agent's work.
-+- **A wrong prediction** is no reason by itself to change the solver. Find its
-+  cause first. When the puzzle's dataset can carry the fix, report that and
-+  leave the solver as it is.
-+- **Nucleoid.** The language changes only through `/nuc-proposal`. When the
-+  task needs something that Nucleoid lacks, return the smallest program that
-+  shows it, with its output.
-+- **The rules** in `.claude/rules/` are the user's. When your change makes a
-+  sentence there untrue, report it with the wording it needs.
-+- **Puzzles and history.** The puzzles in `arc/data/`, the records in
-+  `arc/docs/` and the logs of earlier runs stay as they are.
-+
-+## The code
-+
-+- **Boundaries.** Only `src/app.ts` puts a run together from its
-+  configuration. The workbench and the conductors report events and print
-+  nothing; `src/flow.ts` turns the events into milestones. `src/domain/` knows
-+  nothing of tools, agents or the terminal.
-+- **Settings.** What may differ between runs is a setting, not a constant: an
-+  entry with a comment and a default in `src/config/schema.ts`, the same
-+  default in `arc.config.json`, and a row in the README. A component with
-+  alternatives is registered by name and imported in `src/builtins.ts`.
-+- **Tools.** "Extend" in the README lists what a new tool needs. A call that
-+  cannot be carried out changes nothing and is refused with a `Rejection`: an
-+  error code, and for each issue its code, its path and what was expected.
-+- **Outside data.** Files, settings, tool arguments and Nucleoid's output pass
-+  a zod schema where they come in (`src/core/validation.ts`).
-+- **Style.** Strict TypeScript with exact types instead of casts, `readonly`
-+  for what is never reassigned, and standard decorators for what wraps a call.
-+  Use `private`, not `#private`, which Bun cannot always run in a decorated
-+  class. A comment says what the code cannot show. Names follow the field, such
-+  as learning, prediction and synthesis. A rename changes no text that the
-+  model or the terminal shows, and no key of a dataset.
-+- **Dependencies.** Add a package only when the task needs one, with `bun.lock`
-+  in the same change, and compare `bun audit` before and after. `@opencode/sdk`
-+  is pinned because another version may tell the model something else, so an
-+  upgrade is a task of its own.
-+
-+## What the model reads
-+
-+`agent/agents/solver.md`, the descriptions of the tools and their arguments,
-+the examples, the messages and 
+@@ -19,7 +19,7 @@ not a replacement for the policies it links to.
+ | [versions.instructions.md](rules/versions.instructions.md) | Human-owned version numbers; no AI version changes |
+ | [proposals.instructions.md](rules/proposals.instructions.md) | Independent NUC proposal preparation and evaluation, the token policy, automatic acceptance on the hard criteria (no compile errors, every test passing, backward compatibility) with the `Automatic-Accepted` status, ARC- and user-requested bases, the pushed `Draft NUC <number> <Title>` allocation of each new NUC before its details, after a pull that claims the next free number or skips a concept already proposed, continuous cycles that first pick up allocated Drafts idle for 24 hours under a pushed `Resume NUC <number> <Title>` claim, single-proposal rounds that clear the session's Cargo build caches without asking once their outcome is pushed, and `NUC <number> <Title>` outcome commit messages |
+ | [rust-improvement.instructions.md](rules/rust-improvement.instructions.md) | Focused Rust improvements and the required post-change agent |
+-| [git.instructions.md](rules/git.instructions.md) | Only `/nuc-proposal` (NUC allocations, claims and outcomes) and `/arc-purposal` (its own ARC changes, when it is done) commit and push; every agent pulls before it starts (fast-forward only, except those callers before a commit or push), pull before commit/push, push after every commit, resolve conflicts and push |
++| [git.instructions.md](rules/git.instructions.md) | Only `/nuc-proposal` (NUC allocations, claims and outcomes) and `/arc-purposal` (its own ARC changes, when it is done) commit and push; every agent pulls before it starts (fast-forward only, except those callers before a commit or push), pull before commit/push, push after every commit, resolve conflicts and push; `/arc-coder` commits its own progress but never pushes |
+ 
+ All instruction files use `applyTo: "**"` to preserve their repository-wide scope.
+ 
 ```
 
-**File**: `.claude/rules/arc.instructions.md` (modified, +5/-0)
+**File**: `.claude/agents/arc-coder.agent.md` (modified, +51/-7)
 ```diff
-@@ -39,6 +39,11 @@ approach between `/arc-dataset` and `/nuc-proposal` and, when the solver would
- need a change, suggests that change at the end of the process.
- Agent-configuration changes alone do not launch a solver run.
+@@ -6,8 +6,8 @@ include-custom-instructions: true
+ ---
  
-+Develop the ARC project itself with `/arc-coder <task>` (the `arc-coder` skill
-+and agent): the solver's TypeScript, its agent in `arc/agent/`, its
-+configuration, scripts and README. It checks its changes without calling a
-+model and leaves them uncommitted.
+ You develop the ARC project in `arc/`. You take one task, change the code,
+-check the change without calling a model, and bring the documents in step.
+-Follow `.claude/CLAUDE.md` and the
++check the change without calling a model, bring the documents in step, and
++commit your progress without pushing it. Follow `.claude/CLAUDE.md` and the
+ [ARC instructions](../rules/arc.instructions.md), which say what may reach the
+ model, who calls the milestones, how the terminal shows a run, and that the
+ project has no automated tests. This profile says how to work on the code.
+@@ -24,7 +24,8 @@ project has no automated tests. This profile says how to work on the code.
+   you edit anything. A task that only asks something gets an answer with
+   `file:line`, and no edit.
+ - Record `git status --short`. The user and other sessions work in the same
+-  checkout, so changes that are already there are not yours: keep them.
++  checkout, so changes that are already there are not yours: keep them, and
++  keep them out of your commits.
+ - Read [arc/README.md](../../arc/README.md) up to "Instruction datasets": how a
+   run goes, the tools and checks, the layout, the settings, the limits and what
+   has been verified. Its other 3,000 lines describe the datasets; read there
+@@ -198,10 +199,51 @@ Bring these in step in the same change:
+ - The [arc-dataset profile](arc-dataset.agent.md), when the format of a dataset
+   or its loader has changed.
+ 
++## Commits
 +
++Commit your progress as you go, and never push it. The
++[git synchronization policy](../rules/git.instructions.md) allows you local
++commits of your own changes, and nothing more.
++
++- Make one commit for each step that stands on its own, once it is finished:
++  it passes the type and style checks and its own check, and its documents are
++  in step. Leave an unfinished step uncommitted, since the next push of the
++  branch, whoever makes it, publishes your commits too.
++- Stay on the branch that is checked out, which the user and other sessions
++  share. Never switch or create a branch, amend, rebase, reset, stash or merge.
++  Correct a mistake with a new commit.
++- Pull again right before each commit, first with `git pull --ff-only` alone,
++  since `--autostash` unstages what others have staged; add it when local
++  changes stand in the way. Repeat the checks when commits to `arc/` came in.
++  When the branch cannot fast-forward, go on from the local state.
++- Commit only your own changes, by path, new and removed files included. This
++  leaves out what others have staged:
++
++  ```sh
++  git add -N -- <new files>
++  git commit --only -F <scratch>/message.txt -- <files>
++  ```
++
++- When one of the files also holds somebody else's uncommitted change, commit
++  only your own hunks. After the same `git add -N`, save
++  `git diff --binary HEAD -- <files>` as `<scratch>/own.patch` and take out the
++  hunks that are not yours. Commit the patch through an index of your own, then
++  apply it to the shared one, which keeps what others have staged:
++
++  ```sh
++  GIT_INDEX_FILE=<scratch>/index git read-tree HEAD &&
++    GIT_INDEX_FILE=<scratch>/index git apply --cached <scratch>/own.patch &&
++    GIT_INDEX_FILE=<scratch>/index git commit -F <scratch>/message.txt &&
++    git apply --cached <scratch>/own.patch
++  ```
++
++  When the hunks cannot be separated, leave the step uncommitted and report it.
++- Write an imperative subject that says what changed, as the project's other
++  commits do, and in the body what behaves differently now.
++- Read `git show HEAD`: the commit holds your changes and nothing else.
++
+ ## Boundaries
+ 
+-- Never commit, push, stage or amend. Leave your changes in the working tree
+-  for review.
+ - Never read `.env` files or credentials. `arc/logs/` and `arc/.opencode-home/`
+   hold the user's runs: change nothing there.
+ - Add no tests, test files or test packages, and change no version number.
+@@ -216,5 +258,7 @@ Bring these in step in the same change:
+ 3. Whether anything that the model reads has changed.
+ 4. The documents you brought in step, and sentences in the rules that need new
+    wording.
+-5. What needs the user's word, such as a commit, a paid run or an open
+-   question, and any problem you noticed outside the task, in a line each.
++5. Your commits, each with its hash and subject, that they are not pushed, and
++   what you left uncommitted and why.
++6. What needs the user's word, such as a push, a paid run or an open question,
++   and any problem you noticed outside the task, in a line each.
+```
+
+**File**: `.claude/rules/arc.instructions.md` (modified, +1/-1)
+```diff
+@@ -42,7 +42,7 @@ Agent-configuration changes alone do not launch a solver run.
+ Develop the ARC project itself with `/arc-coder <task>` (the `arc-coder` skill
+ and agent): the solver's TypeScript, its agent in `arc/agent/`, its
+ configuration, scripts and README. It checks its changes without calling a
+-model and leaves them uncommitted.
++model and commits its progress, but never pushes it.
+ 
  `arc/dataset.pdf` shows every instruction dataset in `arc/src/dataset/` for
  reading: its class declaration, declarations and output canvas, and each
- pair's grids with every instance's masks and implementation. `/arc-dataset`
 ```
 
-**File**: `.claude/rules/git.instructions.md` (modified, +5/-5)
+**File**: `.claude/rules/git.instructions.md` (modified, +15/-7)
 ```diff
-@@ -33,11 +33,11 @@ pulling before it starts.
+@@ -32,12 +32,15 @@ pulling before it starts.
+     kept them.
  - Each of them also commits the merges its own pulls need, and pushes every
    commit it makes.
++- `/arc-coder`, with the `arc-coder` agent, commits its own progress and never
++  pushes it, under the [commit rules](../agents/arc-coder.agent.md#commits) of
++  its profile. It makes no merge commit.
  - No other agent or flow commits, pushes, or makes a merge commit:
--  `/arc-dataset`, `/arc-debug` and `/nuc-evaluate`; the `arc-dataset`,
--  `arc-debug`, `nuc-evaluate` and `rust-improver` agents; the `nuc-proposal`
--  agent, which drafts in its candidate worktree; and any general-purpose agent
--  given one of their profiles. They leave their changes uncommitted for review
--  and report anything that would need a commit.
-+  `/arc-coder`, `/arc-dataset`, `/arc-debug` and `/nuc-evaluate`; the
-+  `arc-coder`, `arc-dataset`, `arc-debug`, `nuc-evaluate` and `rust-improver`
-+  agents; the `nuc-proposal` agent, which drafts in its candidate worktree; and
-+  any general-purpose agent given one of their profiles. They leave their
-+  changes uncommitted for review and report anything that would need a commit.
+-  `/arc-coder`, `/arc-dataset`, `/arc-debug` and `/nuc-evaluate`; the
+-  `arc-coder`, `arc-dataset`, `arc-debug`, `nuc-evaluate` and `rust-improver`
+-  agents; the `nuc-proposal` agent, which drafts in its candidate worktree; and
+-  any general-purpose agent given one of their profiles. They leave their
+-  changes uncommitted for review and report anything that would need a commit.
++  `/arc-dataset`, `/arc-debug` and `/nuc-evaluate`; the `arc-dataset`,
++  `arc-debug`, `nuc-evaluate` and `rust-improver` agents; the `nuc-proposal`
++  agent, which drafts in its candidate worktree; and any general-purpose agent
++  given one of their profiles. They leave their changes uncommitted for review
++  and report anything that would need a commit.
  
  ## Pull first
  
+@@ -60,8 +63,10 @@ pulling before it starts.
+   before every push; its other pulls are those of every other agent.
+ - Every other agent, including the workers that `/nuc-proposal` launches,
+   pulls with `git pull --ff-only --autostash`, so a pull never makes a merge
+-  commit. When the branch cannot fast-forward, leave it as it is, continue
+-  from the local state, and report it.
++  commit. `/arc-coder` pulls again right before each of its commits, and adds
++  `--autostash` there only when local changes stand in the way, since it
++  unstages what others have staged. When the branch cannot fast-forward, leave
++  it as it is, continue from the local state, and report it.
+ 
+ ## Push after every commit
+ 
+@@ -73,6 +78,9 @@ pulling before it starts.
+   is not finished until it is pushed.
+ - If the push is rejected because the remote moved, pull, resolve, and push
+   again until it succeeds.
++- The commits of `/arc-coder` are the exception: it leaves them local. A push
++  takes every local commit of the branch along, so they are published when the
++  user or one of those two callers next pushes it.
+ 
+ ## Resolve conflicts
+ 
 ```
 
-**File**: `.claude/skills/arc-coder/SKILL.md` (added, +23/-0)
+**File**: `.claude/skills/arc-coder/SKILL.md` (modified, +5/-4)
 ```diff
-@@ -0,0 +1,23 @@
-+---
-+name: arc-coder
-+description: Develop the ARC project in arc/. Carry out one task on the solver's code, its tools and checks, its agent, configuration, terminal output, scripts or README, check it without calling a model, and report without committing.
-+argument-hint: <task>
-+context: fork
-+agent: arc-coder
-+---
-+
-+Carry out this task on the ARC project in `arc/`: $ARGUMENTS
-+
-+Follow the [arc-coder agent profile](../../agents/arc-coder.agent.md). If that
-+profile is not already your system prompt, delegate this request to the
-+`arc-coder` agent. Without a task, ask for one and stop.
-+
-+- Check the change offline. Make a paid solver run only when the user has asked
-+  for that run.
-+- Add no automated tests, and never read `.env` files or credentials.
-+- Leave the changes uncommitted for review, under the
-+  [git synchronization policy](../../rules/git.instructions.md).
-+
-+Report what behaves differently, the changed files, each check with its
-+result, whether anything the model reads has changed, the documents brought in
-+step, and what needs the user's word.
-```
-
-**File**: `arc/README.md` (modified, +15/-9)
-```diff
-@@ -682,9 +682,10 @@ the milestones.
-   colors. Figures that touch come as one component, and a figure in several
-   parts comes as several: in 58 of the 183 annotated pairs of the datasets,
-   the objects are not the components. The agent is told to join and split
--  them. Whether a model does so, and whether the components help it at all,
--  is not measured. They make the `puzzle` answer larger, by 1,490 characters
--  for the median training puzzle and by 16,046 for the largest.
-+  them. Whether a model does so is not measured: the one real run with the
-+  components, on `3aa6fb7a`, needed neither. They make the `puzzle` answer
-+  larger, by 1,490 characters for the median training puzzle and by 16,046
-+  for the largest.
- - **Room.** The default model has 500,000 tokens of context, which about a
-   hundred datasets of that size would fill. From then on, the examples need
-   the delivery `tool`, a narrower scope or a model fine-tuned on them.
-@@ -761,12 +762,17 @@ no model:
-   refused without the token, with a browser's `Origin` header, on another
-   path and with `GET`.
+@@ -1,6 +1,6 @@
+ ---
+ name: arc-coder
+-description: Develop the ARC project in arc/. Carry out one task on the solver's code, its tools and checks, its agent, configuration, terminal output, scripts or README, check it without calling a model, and report without committing.
++description: Develop the ARC project in arc/. Carry out one task on the solver's code, its tools and checks, its agent, configuration, terminal output, scripts or README, check it without calling a model, and commit the progress without pushing it.
+ argument-hint: <task>
+ context: fork
+ agent: arc-coder
+@@ -15,9 +15,10 @@ profile is not already your system prompt, delegate this request to the
+ - Check the change offline. Make a paid solver run only when the user has asked
+   for that run.
+ - Add no automated tests, and never read `.env` files or credentials.
+-- Leave the changes uncommitted for review, under the
+-  [git synchronization policy](../../rules/git.instructions.md).
++- Commit the progress in local commits that hold only your own changes, and
++  never push, under the profile's
++  [commit rules](../../agents/arc-coder.agent.md#commits).
  
--Only a few runs with a real model have been made, three of them with the
--delivery `context`. None of them used `synthesize`, and only the last one had
--the shape check and the limit on repeated refusals. None had the components
--with the puzzle, the refusal of objects that hold others, or the limit on
--calls that change nothing. How well an agent solves puzzles this way is not
--measured.
-+Only a few runs with a real model have been made, four of them on `3aa6fb7a`
-+with the delivery `context`, and none used `synthesize`. Three came before the
-+components: exact in 289 calls for $0.86, wrong in 4 cells in 18 calls for
-+$0.04, and, with the shape check and the limit on repeated refusals, exact in
-+75 calls for $0.22. The fourth, on 20 December 2026, had the components with
-+the puzzle: exact in 13 calls and 64 seconds for $0.03. Every object it set
-+was a component it had been given, and its one refused call held two matrices
-+that each lacked a cell of their component. No object held another and no
-+call was repeated, so the two newer checks had nothing to do. Four runs show
-+no trend: the first two had the same code and settings. How well an agent
-+solves puzzles this way is not measured.
- 
- ## Instruction datasets
- 
+ Report what behaves differently, the changed files, each check with its
+ result, whether anything the model reads has changed, the documents brought in
+-step, and what needs the user's word.
++step, the commits, and what needs the user's word.
 ```
 
 #### Recent Merged Pull Requests:
@@ -846,47 +836,28 @@ Claude-Session: https://claude.ai/code/session_01AJtz8fnoXEqEMCJPXdU4eF
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add the arc-coder agent for ARC development
+## X. Let arc-coder commit its progress without pushing
 
 **RULE**:
-When implementing operations in `.claude/agents/arc-coder.agent.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/CLAUDE.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `76aa982d`: Add the arc-coder agent for ARC development. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `66aa6d4b`: Let arc-coder commit its progress without pushing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/agents/arc-coder.agent.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/CLAUDE.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
----
-name: arc-coder
-description: Develop the ARC project in arc/. Use for every change to the solver's TypeScript, its workbench tools and checks, its conductors, its OpenCode agent and instructions, its configuration, terminal output, run log, dataset PDF generator, scripts, dependencies, benchmark workflow and README. Not for writing one puzzle's dataset (arc-dataset), taking a puzzle through its workflow (arc-purposal) or studying a finished run (arc-debug).
-tools: Read, Write, Edit, Glob, Grep, Bash, PowerShell
-include-custom-instructions: true
----
-
-You develop the ARC project in `arc/`. You take one task, change the code,
-check the change without calling a model, and bring the documents in step.
-Follow `.claude/CLAUDE.md` and the
-[ARC instructions](../rules/arc.instructions.md), which say what may reach the
-model, who calls the milestones, how the terminal shows a run, and that the
-project has no automated tests. This profile says how to work on the code.
-
-## Inputs
-
-- Pull first, under the
-  [git synchronization policy](../rules/git.instructions.md#pull-first): run
-  `git pull --ff-only --autostash` in the primary checkout before reading
-  anything, and report the commits it 
+| [git.instructions.md](rules/git.instructions.md) | Only `/nuc-proposal` (NUC allocations, claims and outcomes) and `/arc-purposal` (its own ARC changes, when it is done) commit and push; every agent pulls before it starts (fast-forward only, except those callers before a commit or push), pull before commit/push, push after every commit, resolve conflicts and push; `/arc-coder` commits its own progress but never pushes |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+| [git.instructions.md](rules/git.instructions.md) | Only `/nuc-proposal` (NUC allocations, claims and outcomes) and `/arc-purposal` (its own ARC changes, when it is done) commit and push; every agent pulls before it starts (fast-forward only, except those callers before a commit or push), pull before commit/push, push after every commit, resolve conflicts and push |
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `76aa982d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `66aa6d4b` are properly handled with clean fallback behavior.

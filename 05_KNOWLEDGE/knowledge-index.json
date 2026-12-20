@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-20T14:17:49.952Z",
+  "last_updated": "2026-12-20T14:33:01.531Z",
   "total_verified_learnings": 9372,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38800,
+  "total_items": 38802,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "3589f6bf2f2dd801838c3f87f95d2e0fe7c18519ce2bf898092de74c20f46b24",
+      "content_hash": "c9873ef49b5db4d4c550ea565be2dcaf0c208f4bab929b8e7306f9c746c50d20",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T13:45:40.849Z"
+      "persisted_at": "2026-12-20T14:33:01.089Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "9e21b63ff8dfec579e121f7700789af4d8f6d11ac508895275ead1d5528e22d2",
+      "content_hash": "89af0a760b9ef5194b601c87e85d8d91082096631f73d0c0718c00cb86f68859",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T13:45:41.246Z"
+      "persisted_at": "2026-12-20T14:33:01.531Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "3c8e31defbbcb56bdc582cec5e95aa4903f7dca09a9786875c7ca62a7d28ccee",
+      "content_hash": "c5fd327fa5b092a8749510e33af04c61466fd1ab31a65173f0116a1687d015e1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T14:04:05.442Z"
+      "persisted_at": "2026-12-20T14:32:58.313Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "7e5f1df2afdea1d0c31ffeaadd7892ddd822f323a5df260be9026fe5dd6857e5",
+      "content_hash": "21a9faa26210541e7c30b649392203d65e99e026f945539790ceb87d929d15a3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T14:04:05.840Z"
+      "persisted_at": "2026-12-20T14:32:58.753Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -238356,8 +238356,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "76aa982d",
-      "content_hash": "266afe8f15ef3ccbc284ea3137762908d4e1ba9d94ad84b0e139d6c6d0e19d05",
+      "source_version": "66aa6d4b",
+      "content_hash": "49efd075e1b06941d104bfd09f02bf20f1933a811f2f09d19cb0e2f2ae94bf6d",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -239120,6 +239120,11 @@
           "number": 15140,
           "title": "Separate ARC inputs by code and stop calls that change nothing",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15148,
+          "title": "Let arc-coder commit its progress without pushing",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -239127,7 +239132,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T13:27:23.199Z",
+      "verified_at": "2026-12-20T14:32:46.869Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239181,10 +239186,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "76aa982d",
-      "content_hash": "da615bdb4117a7ee3673e5249da0c4aa0488de600354f4f8f70d1f6ff30a8a45",
+      "source_version": "66aa6d4b",
+      "content_hash": "ce162bcdee0799fe6e5ee505d15811e386c5b311e6253b3c9773fd12a54ebb95",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T13:27:25.567Z"
+      "persisted_at": "2026-12-20T14:32:49.349Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -240774,9 +240779,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "43a659f6f74ffb7dc796c632a5b9108eb89c51aeb51640161c7f7ed99b831d0b",
+      "content_hash": "2816cbc68e2aab306305468a2bed79426f57672dc7b0e0c11b23dd6aa65e38c9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T13:27:34.346Z"
+      "persisted_at": "2026-12-20T14:32:55.993Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -241345,10 +241350,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "76aa982d",
-      "content_hash": "624d9a4a4d39b53f57c60bdd8b7e6139b814a98803e6ab870cba785c9c3e6880",
+      "source_version": "66aa6d4b",
+      "content_hash": "449968df473bffb72aa11c393bf68cf0d3e10f036e100345efe9c4b8a449e932",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T13:27:24.802Z"
+      "persisted_at": "2026-12-20T14:32:48.497Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -241370,9 +241375,9 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "a9222cd8634ca66ff99e7b50b291ef6036f100f5633ce7e927d4e6f11b6bd584",
+      "content_hash": "d3cb7610add8d90146d840f551e3f7742e332bfb44f9a255771482ddd315959f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T13:27:33.616Z"
+      "persisted_at": "2026-12-20T14:32:55.163Z"
     },
     "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
@@ -372186,10 +372191,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "76aa982d",
-      "content_hash": "ef4bd10c4cdc43e94ee2ce598181056d701773d0b0f74d18016d43604b483432",
+      "source_version": "66aa6d4b",
+      "content_hash": "5fb92716ca82afbca8f9b5610e570f17de0ded5a97bc4d8274306c41b10ed50c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T13:27:25.221Z"
+      "persisted_at": "2026-12-20T14:32:48.940Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -541982,13 +541987,13 @@
       "item_id": "candidate_directive-zilencer-fix-500-for-test-notifications-with-invalid-base_payload",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-FAYA-zilencer-fix-500-for-test-notifications-with-invalid-base_payload.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-46H9-zilencer-fix-500-for-test-notifications-with-invalid-base_payload.md",
       "title": "zilencer: Fix 500 for test notifications with invalid base_payload.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "45affdd59877b1a7fcbd780453739961d7158c33563937aff9862bdade45b634",
+      "content_hash": "48fbfad2f6494b6f51aed15804b59ef07493eefb7680a217f3fa0b851d3a73ca",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T13:45:40.403Z"
+      "persisted_at": "2026-12-20T14:33:00.621Z"
     },
     "learn-github-react-native-elements-react-native-elements": {
       "learning_id": "learn-github-react-native-elements-react-native-elements",
@@ -542207,9 +542212,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "082565fbcf9b7873d49475808fd533b203fbc9e69e7204dc1dedb37287408570",
+      "content_hash": "978a0b6527c5524a5c8f4b1a2dea2dd641a88dbd57bf61713a49aef17a418283",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T13:27:34.000Z"
+      "persisted_at": "2026-12-20T14:32:55.613Z"
     },
     "learn-github-zseven-w-op-studio": {
       "learning_id": "learn-github-zseven-w-op-studio",
@@ -542324,13 +542329,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-2Z97-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-44A8-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "6df587c6685fadf685a648409e4fbd3b0a75609127bf85689fe7cbb479909281",
+      "content_hash": "4e36ea3507de81c4d97c5bf4e375afb22fb27092e08af5d9f837a18a47c4cc09",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T14:04:04.988Z"
+      "persisted_at": "2026-12-20T14:32:57.777Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -544841,6 +544846,32 @@
       "content_hash": "372fbc52e4d5565cf8493f978887fc9fe9051b3d3721b0b67b970ddefef3baf8",
       "domain_letter": "G",
       "persisted_at": "2026-12-20T14:17:44.103Z"
+    },
+    "rule-15148": {
+      "learning_id": "rule-15148",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15148,
+      "title": "Let arc-coder commit its progress without pushing",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "66aa6d4b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T14:32:46.869Z"
+    },
+    "candidate_directive-let-arc-coder-commit-its-progress-without-pushing": {
+      "item_id": "candidate_directive-let-arc-coder-commit-its-progress-without-pushing",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-41UP-let-arc-coder-commit-its-progress-without-pushing.md",
+      "title": "Let arc-coder commit its progress without pushing",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0bb66f7b398c24a2a5568693d31737d548272e11aa80f653d1b611268bac8eb5",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T14:32:54.627Z"
     }
   },
   "ai-builder-brain": {
