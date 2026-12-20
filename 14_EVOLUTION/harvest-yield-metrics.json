@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T14:03:49.157Z",
-  "total_cycles_completed": 19347,
-  "total_learnings_persisted": 19347,
+  "last_updated": "2026-12-20T14:17:39.006Z",
+  "total_cycles_completed": 19348,
+  "total_learnings_persisted": 19348,
   "total_rules_promoted": 16381,
   "history": [
-    {
-      "timestamp": "2026-12-19T16:42:59.926Z",
-      "repository": "jithin-sabu/purge-app",
-      "learningId": "learn-github-jithin-sabu-purge-app",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T16:43:07.169Z",
       "repository": "langchain4j/langchain4j",
@@ -1403,6 +1396,13 @@
       "repository": "Open-Source-Legal/OpenContracts",
       "learningId": "learn-github-open-source-legal-opencontracts",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T14:17:39.006Z",
+      "repository": "czy0729/Bangumi",
+      "learningId": "learn-github-czy0729-bangumi",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

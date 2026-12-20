@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-20T14:04:13.129Z",
+  "last_updated": "2026-12-20T14:17:49.952Z",
   "total_verified_learnings": 9372,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38799,
+  "total_items": 38800,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -236995,9 +236995,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "b1d2cb2542bbe1d0857734fa33145bc03eb750a73602c5b32cd3c46d6fef78da",
+      "content_hash": "ee20d6471f2816794f2071965a102d1a6776e82db7e3346a39bf74177b01fab4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T03:56:28.465Z"
+      "persisted_at": "2026-12-20T14:17:49.556Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -237007,9 +237007,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "34fd9f64925504da3e3bc04932059bb8f8067390c59376f65c64aa1a7847c9e2",
+      "content_hash": "e926b7014a989b2e78829a06c7008ef529b3929dfb626c0aee8c5b7f33655581",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T03:56:28.757Z"
+      "persisted_at": "2026-12-20T14:17:49.952Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -239435,8 +239435,8 @@
       "slug": "czy0729-bangumi",
       "platform": "github",
       "source_url": "https://github.com/czy0729/Bangumi",
-      "source_version": "b1a575ad",
-      "content_hash": "953e7cbc7f8a33bcd4a8b4cce264d31ee6196e78b125456b71823b517d5beb6c",
+      "source_version": "d8772b36",
+      "content_hash": "fe811c854e7d1934bca5d2b5692de1788e66e97121855010a0347c860bf5d2cd",
       "dossier_path": "07_PROJECT_LEARNING/czy0729-bangumi-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/czy0729-bangumi-learnings.md",
       "promoted_rules": [
@@ -239496,7 +239496,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T03:44:34.300Z",
+      "verified_at": "2026-12-20T14:17:38.305Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239550,10 +239550,10 @@
       "relative_path": "08_VERIFICATION/czy0729-bangumi-verification-protocol-empirical-defect-shield-for-czy0729-bangum.md",
       "title": "Verification Protocol: Empirical Defect Shield for czy0729/Bangumi",
       "repository": "czy0729/Bangumi",
-      "source_version": "b1a575ad",
-      "content_hash": "684a6a4cdcc5f2315ade8a5693ed25e70a5d1e167d4ae11f48602c68dc38976d",
+      "source_version": "d8772b36",
+      "content_hash": "bf6f871e399f19bd9454f834ffd9c303b2515748d12706c8ebffd356aff5f01e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T03:44:36.298Z"
+      "persisted_at": "2026-12-20T14:17:40.223Z"
     },
     "learn-github-peerdb-io-peerdb": {
       "learning_id": "learn-github-peerdb-io-peerdb",
@@ -239851,9 +239851,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for czy0729-bangumi-learnings",
       "repository": "czy0729-bangumi-learnings",
       "source_version": "HEAD",
-      "content_hash": "21be738e0fe2aae2d9fd8926504a890dcc6db584ada759c64d8ec2e078ac71bd",
+      "content_hash": "f4811590355a2444a9529cef85dd603f6c419238594bcf98588aa354e524a86f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T03:44:52.302Z"
+      "persisted_at": "2026-12-20T14:17:44.945Z"
     },
     "learn-huggingface-intfloat-multilingual-e5-small": {
       "learning_id": "learn-huggingface-intfloat-multilingual-e5-small",
@@ -250205,9 +250205,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "d42112e3c444f541a4b62bae18406c0abe0b8fe49f48a148cdf1f69c208ee336",
+      "content_hash": "60537965b2767a4bf99c7bfb61d7909c9c320a9ff1bde65764deec857159ec57",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T13:11:49.872Z"
+      "persisted_at": "2026-12-20T14:17:47.797Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -396188,10 +396188,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-czy0729-bangumi-architecture-intelligence-czy0729-bangumi-core-invariants.md",
       "title": "Architecture Intelligence: czy0729/Bangumi Core Invariants",
       "repository": "czy0729/Bangumi",
-      "source_version": "b1a575ad",
-      "content_hash": "f7a566635d6a247465596bace98f9ecb47965f1b2dec27e088fd095d5693986e",
+      "source_version": "d8772b36",
+      "content_hash": "cbc11867df103acbaac41c0c332e23d7045b552046f985efb16a679b5fb306de",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T03:44:35.785Z"
+      "persisted_at": "2026-12-20T14:17:39.793Z"
     },
     "domain_intelligence-architecture-intelligence-czy0729-bangumi-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-czy0729-bangumi-learnings-core-invariants",
@@ -396201,9 +396201,9 @@
       "title": "Architecture Intelligence: czy0729-bangumi-learnings Core Invariants",
       "repository": "czy0729-bangumi-learnings",
       "source_version": "HEAD",
-      "content_hash": "d7cb003c1a58cc99a491f5bad9826ad403afd54b1b7d961905b510697e91064e",
+      "content_hash": "5b313bd3457fc2cb5f65c7a50f91d72c13fc18bbf9e9ac9eefd1308af085ec74",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T03:44:51.870Z"
+      "persisted_at": "2026-12-20T14:17:44.528Z"
     },
     "rule-11217": {
       "learning_id": "rule-11217",
@@ -460529,13 +460529,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-DKZE-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-KN64-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "31ab87857291c119f35e5cb71becb8e7fda85ac8e4f90039fcb56e9e7c09475e",
+      "content_hash": "549341642bb19854aaf42cbe2debcf1585cdf5b1910653fbb72fb771e8d80d2d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-20T03:56:28.154Z"
+      "persisted_at": "2026-12-20T14:17:49.132Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -544829,6 +544829,18 @@
       "content_hash": "69ee60db30938d118a7538b7bd05a608d1476181745d45caf77503ae78e92c1a",
       "domain_letter": "I",
       "persisted_at": "2026-12-20T14:04:12.307Z"
+    },
+    "candidate_directive-throttle": {
+      "item_id": "candidate_directive-throttle",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KJAE-throttle.md",
+      "title": "- [条目] 引入节流与请求控制模块，页面接入冷却、配额与定时器集合，统一处理条目页数据冷却、锐评并发与定时器清理，新增 throttle 规范文档及相关类型引",
+      "repository": "czy0729-bangumi-learnings",
+      "source_version": "HEAD",
+      "content_hash": "372fbc52e4d5565cf8493f978887fc9fe9051b3d3721b0b67b970ddefef3baf8",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-20T14:17:44.103Z"
     }
   },
   "ai-builder-brain": {

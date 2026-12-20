@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-JHRF",
-    "timestamp": "2026-12-18T14:13:35.019Z",
-    "repository": "actix/actix-web",
-    "learningId": "learn-github-actix-actix-web",
-    "contentHash": "3f9ae5c150cc1e15b2c2b37c31f0933d1d619a2d0bc3b3a24e48d83f3c89b9b8",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-JL1B",
     "timestamp": "2026-12-18T14:13:39.263Z",
     "repository": "prof18/feed-flow",
@@ -7492,6 +7477,21 @@
     "contentHash": "589de96fe31aacef61cf9f7fe7ba80823a5a69236ea58f50e5ab41b164de8a03",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-KF9O",
+    "timestamp": "2026-12-20T14:17:38.892Z",
+    "repository": "czy0729/Bangumi",
+    "learningId": "learn-github-czy0729-bangumi",
+    "contentHash": "fe811c854e7d1934bca5d2b5692de1788e66e97121855010a0347c860bf5d2cd",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

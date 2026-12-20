@@ -5303,10 +5303,10 @@
     "repository": "czy0729/Bangumi",
     "platform": "github",
     "sourceUrl": "https://github.com/czy0729/Bangumi",
-    "sourceVersion": "b1a575ad",
+    "sourceVersion": "d8772b36",
     "license": "MIT",
-    "contentHash": "953e7cbc7f8a33bcd4a8b4cce264d31ee6196e78b125456b71823b517d5beb6c",
-    "lastHarvestedAt": "2026-12-17T03:44:34.845Z",
+    "contentHash": "fe811c854e7d1934bca5d2b5692de1788e66e97121855010a0347c860bf5d2cd",
+    "lastHarvestedAt": "2026-12-20T14:17:38.900Z",
     "learningId": "learn-github-czy0729-bangumi"
   },
   "aquasecurity-tfsec": {

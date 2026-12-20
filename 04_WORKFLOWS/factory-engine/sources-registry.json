@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-20T14:03:53.468Z",
-    "lastVerified": "2026-12-20T14:03:53.468Z",
+    "lastChecked": "2026-12-20T14:17:43.122Z",
+    "lastVerified": "2026-12-20T14:17:43.122Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -245,9 +245,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-20T13:11:34.015Z",
+    "lastChecked": "2026-12-20T14:17:42.410Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-20T13:11:34.015Z"
+    "lastVerified": "2026-12-20T14:17:42.410Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1642,9 +1642,9 @@
   "lunasec-io-lunasec": {
     "name": "lunasec",
     "officialUrl": "https://github.com/lunasec-io/lunasec",
-    "lastChecked": "2026-12-20T06:09:32.370Z",
+    "lastChecked": "2026-12-20T14:17:37.272Z",
     "revisionIdentifier": "c6bb0762",
-    "lastVerified": "2026-12-20T06:09:32.370Z"
+    "lastVerified": "2026-12-20T14:17:37.272Z"
   },
   "seaql-sea-orm": {
     "name": "sea-orm",
@@ -4218,9 +4218,9 @@
   "apptainer-singularity": {
     "name": "singularity",
     "officialUrl": "https://github.com/apptainer/singularity",
-    "lastChecked": "2026-12-19T09:36:32.620Z",
+    "lastChecked": "2026-12-20T14:17:34.784Z",
     "revisionIdentifier": "9dceb424",
-    "lastVerified": "2026-12-19T09:36:32.620Z"
+    "lastVerified": "2026-12-20T14:17:34.784Z"
   },
   "risingwavelabs-risingwave": {
     "name": "risingwavelabs/risingwave",
@@ -4930,13 +4930,13 @@
     "officialUrl": "https://github.com/czy0729/Bangumi",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-17T03:44:32.608Z",
-    "lastVerified": "2026-12-17T03:44:32.608Z",
+    "lastChecked": "2026-12-20T14:17:37.602Z",
+    "lastVerified": "2026-12-20T14:17:37.602Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-czy0729-bangumi",
-    "contentHash": "953e7cbc7f8a33bcd4a8b4cce264d31ee6196e78b125456b71823b517d5beb6c",
-    "promotedRulesCount": 1,
+    "contentHash": "fe811c854e7d1934bca5d2b5692de1788e66e97121855010a0347c860bf5d2cd",
+    "promotedRulesCount": 0,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
@@ -6208,9 +6208,9 @@
   "ataraxy-labs-sem": {
     "name": "sem",
     "officialUrl": "https://github.com/Ataraxy-Labs/sem",
-    "lastChecked": "2026-12-18T21:32:14.533Z",
+    "lastChecked": "2026-12-20T14:17:27.261Z",
     "revisionIdentifier": "099315b0",
-    "lastVerified": "2026-12-18T21:32:14.533Z"
+    "lastVerified": "2026-12-20T14:17:27.261Z"
   },
   "hf-openai-community-gpt2": {
     "name": "openai-community/gpt2",
@@ -7603,8 +7603,8 @@
     "officialUrl": "https://github.com/tickernelz/opencode-mem",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-19T06:31:28.118Z",
-    "lastVerified": "2026-12-19T06:31:28.118Z",
+    "lastChecked": "2026-12-20T14:17:39.942Z",
+    "lastVerified": "2026-12-20T14:17:39.942Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tickernelz-opencode-mem",
@@ -9737,9 +9737,9 @@
   "yuripinto-xseo": {
     "name": "xseo",
     "officialUrl": "https://github.com/yuripinto/xseo",
-    "lastChecked": "2026-12-14T22:03:07.143Z",
+    "lastChecked": "2026-12-20T14:17:29.736Z",
     "revisionIdentifier": "d335452f68",
-    "lastVerified": "2026-12-14T22:03:07.143Z"
+    "lastVerified": "2026-12-20T14:17:29.736Z"
   },
   "ivanvorobei-swiftui": {
     "name": "SwiftUI",

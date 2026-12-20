@@ -20598,3 +20598,4 @@
 | `CYCLE-20261220-2BFD` | `2026-12-20T14:03:34.105Z` | `kokonut-labs/kokonutui` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15146` | Yes (`509cd299...`) |
 | `CYCLE-20261220-2HUR` | `2026-12-20T14:03:42.435Z` | `ZSeven-W/op-studio` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15074` | Yes (`f8099857...`) |
 | `CYCLE-20261220-2N13` | `2026-12-20T14:03:49.143Z` | `Open-Source-Legal/OpenContracts` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15147` | Yes (`589de96f...`) |
+| `CYCLE-20261220-KF9O` | `2026-12-20T14:17:38.892Z` | `czy0729/Bangumi` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/czy0729-bangumi-learnings.md` | Yes (`fe811c85...`) |

@@ -4,24 +4,24 @@
 {
   "source_repository": "czy0729/Bangumi",
   "source_url": "https://github.com/czy0729/Bangumi",
-  "source_version": "b1a575ad",
+  "source_version": "d8772b36",
   "license": "MIT",
-  "timestamp": "2026-12-17T03:44:35.307Z",
+  "timestamp": "2026-12-20T14:17:39.396Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-czy0729-bangumi",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [czy0729/Bangumi](https://github.com/czy0729/Bangumi) (Revision: `b1a575ad`).  
-> **License**: MIT | **Timestamp**: `2026-12-17T03:44:35.307Z`  
+> **Provenance**: Harvested from [czy0729/Bangumi](https://github.com/czy0729/Bangumi) (Revision: `d8772b36`).  
+> **License**: MIT | **Timestamp**: `2026-12-20T14:17:39.396Z`  
 > **Learning ID**: `learn-github-czy0729-bangumi`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 61%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), B (Product Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from czy0729/Bangumi:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/czy0729-bangumi-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/czy0729/Bangumi](https://github.com/czy0729/Bangumi))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T03:44:32.608Z  
+> **Harvest Timestamp**: 2026-12-20T14:17:37.602Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: :electron: An unofficial https://bgm.tv ui first app client for Android and iOS, built with React Native. 一个无广告、以爱好为驱动、不以盈利为目的、专门做 ACG 的类似豆瓣的追番记录，bgm.tv 第三方客户端。为移动端重新设计，内置大量加强的网页端难以实现的功能，且提供了相当的自定义选项。 目前已适配 iOS / Android。
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json
-- **Stars / Engagement**: 6344 stars
+- **Stars / Engagement**: 6363 stars
 
 ---
 
@@ -1407,222 +1407,199 @@ export async function head(url: string) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `87368e90` (2026-12-14)
-**Commit Message**: - [开发] 新增 Render Trace 诊断文档并补充分组依赖就近规范，搜索页右上角菜单拆出独立订阅组件，TouchScroll 与横向列表改用显式样式键和 useMemo 稳定引用，条目回调改用 useStableFn，输入法收起组件插入 host View 规避 accessibilityState 新引用
+### Incident Patch 1: `a3c11a6a` (2026-12-18)
+**Commit Message**: - [条目] 引入节流与请求控制模块，页面接入冷却、配额与定时器集合，统一处理条目页数据冷却、锐评并发与定时器清理，新增 throttle 规范文档及相关类型引用迁移
 
-**File**: `.claude/docs/code-style.md` (modified, +1/-0)
+**File**: `.claude/docs/store.md` (modified, +4/-0)
 ```diff
-@@ -59,6 +59,7 @@
- - 性能优化推荐依赖 MobX observer() 自动追踪，默认不手写 React.memo / useMemo
-   - store 派生数据每次渲染直接计算即可，useMemo 缓存 store 派生值可能滞留旧数据（原因见 component.md「observer 组件内不要用 useMemo 缓存 store 派生数据」）
-   - **例外**：滚动密集页面的区块内容组件（见 screen.md「页面区块双组件模式」）使用项目封装的 `memo(props, DEFAULT_PROPS, COMPONENT_MAIN)` + props 驱动；此类组件内部的 useMemo 若服务于稳定引用可保留
-+  - **例外**：为传给 memo 组件而稳定组件内派生对象/样式引用时，用 `useMemo`（deps 写齐实际依赖项，不限原始值，引用稳定的样式对象亦可；不要为同样效果改用 `useStableValue`）
- - useCallback 用于稳定引用
- - **`use*` 函数禁止在条件提前返回之后调用**：`if (...) return null` 之后不要再调用任何 `use*` 函数（含纯函数），避免日后函数内引入真实 hook 时触发 Rules of Hooks 崩溃。提前返回应放在所有 `use*` 调用之后
- - **`memoStyles()` 不是 `use*`，不受上一条约束**：`_.memoStyles()` 返回的是普通函数，调用它只是取一份 `StyleSheet`；组件内有提前返回时应放在提前返回之后，避免无渲染的分支也生成样式（见 [component.md](./component.md)「样式规范」）。不要为了「与 `use*` 对齐」把它提到提前返回之前，审查时也不要按 `use*` 报此问题
+@@ -11,6 +11,10 @@ State → Computed → Fetch → Action
+ - **Fetch**（extends Computed）— API 请求 → setState() + save()
+ - **Action**（extends Fetch）— 业务逻辑
+ 
++## 节流句柄
++
++页面请求冷却、配额与定时器规范见 [throttle.md](throttle.md)。页面 store 基类 `state.ts` 持有一个集中在 `throttle.ts` 工厂中创建的 `throttle` 实例，继承链上的 fetch/action 通过 `this.throttle` 访问，不在子类中分散声明冷却字段或新增继承层。
++
+ ## Store 文件拆分
+ 
+ 每个 store 目录包含：`index.ts`、`state.ts`、`computed.ts`、`fetch.ts`、`action.ts`、`common.ts`（解析器）、`init.ts`（初始状态）、`types.ts`
 ```
 
-**File**: `.claude/docs/component.md` (modified, +2/-0)
+**File**: `.claude/docs/throttle.md` (added, +82/-0)
 ```diff
-@@ -108,6 +108,8 @@ hold-menu/
- - **模块级常量放该文件夹的 `ds.ts`**：非调试用途的常量（如 `GRADIENT_DIRECTION`）也放 `ds.ts`，避免散落在组件体内每次渲染新建对象
- - 跨组件引用优先 `@components/*` 别名，避免深层相对路径（`../../../`）
- - 共享常量/类型/工具仍放组件根目录（`ds.ts`/`types.ts`/`utils.ts`）
-+- **引入就近**：拆分出的子组件，其专属依赖（私有子组件、`ds.ts` 常量、`styles.ts`）要一起迁到与子组件同层或子组件目录内，不能留在上层再用 `../` 反向引入；依赖的层级只按复用范围定——只被单个子组件使用的放该子组件目录内，被同层多个子组件复用的放共同父层（与子组件同级）。读 store 的独立功能组件不属于某个子组件的私有依赖，按其功能归属放共同父层
-+  - 例：`header/right` 拆出后，其专属 `DATA` 从 `header/ds.ts` 迁到 `right/ds.ts`；`T2S` 作为读 store 的独立功能组件放 `header/t2s/`，由 `right` 用 `../t2s` 引入
- 
- ## 类型定义规范
- 
-```
-
-**File**: `.claude/docs/render-trace.md` (added, +39/-0)
-```diff
-@@ -0,0 +1,39 @@
-+# Render Trace 可避免更新处理
+@@ -0,0 +1,82 @@
++# 节流与请求控制规范
 +
-+## 采集口径
++页面请求冷却、第三方配额、延迟定时器统一走 `@utils/throttle`，页面只保留策略配置与请求时机判断。
 +
-+- 面板「可避免」= `hasAvoidableProps`：存在同值 props 渲染，或最后一条 props 变化的 `changes` 全部命中 `函数重建|内联函数|值相同`
-+- 原始数据在 umami `GET /api/trace/history` 的 `records[]`，按 `key` 聚合；`changes` 里的 `×N` 是全局累计次数，不是单次渲染的重叠数
-+- 先看命中组件数与来源字段，判定是否伴随真实数据变化；热/warn 里的挂载与父级带动不算可避免
++## 引擎能力
 +
-+## accessibilityState 新引用
++- `createCooldown(name, { ttl, persist })`
++  - 返回 `cooling(key?)` / `mark(key?, timestamp?)`
++  - `ttl` 单位为秒；`ttl <= 0` 时永不冷却
++  - `persist: true` 写入 storage 键 `throttle|<name>|<key>`（无 key 时为 `throttle|<name>`），跨启动生效
++  - `cooling()` 过期时自动清理存储键（经 `removeStorage` 走 storage 写队列），不要直接调用底层 `removeItem`
++  - 内存值与 storage 值并发时以内存新值优先；清理前若已被 `mark` 更新则按新值判断
++- `takeQuota(name, limit)`
++  - 进程生命周期内按 `name` 全局共享计数，返回 `false` 表示满额
++  - 计数只在放行时增加，请求失败不归还（与原全局计数语义一致）
++- `createTimerBag()` / `useTimerBag()`
++  - `after` / `every` 共用同一 key 空间，同 key 新定时器会取消旧定时器
++  - 提供 `has` / `cancel(key)` / `clear()`
++  - 组件内用 `useTimerBag()`，卸载自动 `clear()`；store 内实例由页面 `unmount` 调用 `clear()`
++  - 页面 store 会被 `GlobalStores` 缓存复用，`unmount` 只 `clear()`，不要永久 `dispose()`
 +
-+- 来源是 RN `TouchableWithoutFeedback`：每次渲染 `cloneElement` 直接子节点，注入新建的 `accessibilityState: {}`、responder handlers、`accessible`/`focusable`
-+- 给子节点传稳定 `accessibilityState` 无效，会被 `cloneElement` 覆盖
-+- 修复：TWF 与自定义（`observer`/`memo`）子节点之间插一层 host `View`/`Animated.View`，让注入落在 host 上；TWF 直接包 host View 的情况不用改
-+- 仓库内所有直接用 RN TWF 的地方按此检查
++## 页面接入方式
 +
-+## 函数 / 匿名函数重建
++以 `src/screens/home/subject` 为参考模板：
 +
-+- `useCallback(() => ..., deps)` 的匿名箭头被记为「匿名函数重建」，deps 变化就算一次。**不要改成具名函数骗过判定**，匿名写法保留
-+- 真正稳定引用的做法：
-+  - 回调读取会变的 getter（如 `$.url`）时，在回调体内实时读 `$.url`，deps 只留稳定的 `$`，不要闭包捕获 getter 值
-+  - 传给下层的渲染函数（如 `headerRight`）：内容拆成独立 `observer` 子组件，父级 `useCallback(() => <Child />, [])`，子组件自己读 store 响应变化
-+- 伴随真实变化的重建是误报（布局切换的 `isList`、搜索词变化导致 URL 真的变了），不要改业务代码
++1. 新建 `<screen>/throttle.ts`
++   - 导出 `THROTTLE` 策略表（`ttl` + `persist`，使用 `M5` / `D1` / `D7` 等常量）
++   - 导出 `QUOTA` 配额表
++   - 导出 `create<Page>Throttle()` 工厂，内部统一 `createCooldown`，对外只暴露：
++     - `cooling(name, key?)`
++     - `mark(name, key?, timestamp?)`
++     - `takeQuota(name)`
++2. 在页面 store 基类 `state.ts` 持有一个实例字段：
 +
-+## 数据引用抖动
++   ```ts
++   protected throttle = create<Page>Throttle()
++   ```
 +
-+- 优先在 mobx 层收窄 computed 依赖到原始值（见 [store.md](./store.md)）；依赖原始值的 computed 已按依赖缓存，引用稳定
-+- 组件内派生对象/样式需要稳定引用时，deps 能用原始值枚举（如 `[borderRadius]`）就用 `useMemo`，不用更复杂的 `useStableValue`
-+- `useStableValue` 仅用于 deps 不便枚举的场景（如多组 `stl(...)` 合并）；不能用来掩盖 computed 的引用抖动
++   整个 store 继承链通过 `this.throttle` 访问；不要在 `fetch.ts` / `extend.ts` / `game.ts` 等子类中各自声明冷却字段，也不要为此再增加一层继承类。
++3. 在 fetch 方法中使用：
 +
-+## 样式键 lint
++   ```ts
++   if (await this.throttle.cooling('rec', this.subjectId)) return false
 +
-+- `bangumi/no-unused-style-key` 只静态识别 `styles.key`；动态 `styles[\`container${...}\`]` 配合 `as keyof typeof styles` 会漏检，改成显式 `styles.containerXxx` 引用
-+- IDE 诊断可能是过期的；用 `npx eslint <file>` 直接验证
++   // 请求成功或确认无数据的空结果后
++   await this.throttle.mark('rec', this.subjectId)
++   ```
 +
-+## 其他
++   配额判断：
 +
-+- 不要为消除警告删除样式：定位样式被误删时先确认用途，恢复而不是删除（历史移除可能是回归）
-+- 抽公共表达式为局部变量（如重复的 `stl(...)`），不要在多处重写
-+- 内层 `Flex` 只用于套一层布局时去掉，用 `flexStyle()` / `flexStyle({ justify: 'center' })` 合并到外层 `View` 的 style
++   ```ts
++   if (!this.throttle.takeQuota('vib')) return false
++   ```
++
++4. 一次性并发锁（如 `_thumbsRefreshing`、`_chatRunning`）保留为实例布尔字段，不放入节流句柄。
++
++## 冷却写入时机
++
++- **禁止在请求发出前 `mark`**：请求失败、超时、解析异常都不应进入冷却，保留下次重试自愈机会
++- **成功判定以本次请求实际结果为基准**
++  - 普通接口：成功响应后 `mark(key)`；若数据层按 `_loaded` 更新（如 `subjectStore.fetchSubject`、`fetchSubjectFromHTML`），记录请求前 `startedAt`，确认状态 `_loaded >= startedAt` 后再 `mark`，避免响应无变化未写入 `_loaded` 时被误节流
++  - 404 表示条目确定无数据：可按空结果落盘并 `mark`
++  - 非 404 网络错误、超时、JSON 解析异常、配额不足：`return false`，不 `mark`、不覆盖已有状态
++- **快照 / 缓存命中按数据自身时间 `mark`**
++  - 例如 `anitabi` / `vib` 的云端快照命中：`mark('vib', key, Number(snapshot._loaded))`，且状态 `_loaded` 保持快照时间；不要用当前时间重新起算，否则旧快照可用窗口会被放大到接近 `2 × ttl`
++  - 快照缺字段需要后台补抓时，补抓成功后再用当前时间 `mark`
++- **页面 init 刷新**
++  - 读回本地状态后再判断是否刷新：持久化的 `_loaded` 仍在 `ttl` 内，且持久化冷却未过期，才跳过整页刷新
++  - `init` 冷却需要 `persist: true`
++- **unmount 解除等待**
++  - 主动 resolve `waitUntilScrolled` 等等待 Promise 时，后续 `queue` 任务必须全部由 `withFocus` 包裹，并在 `await` 后检查 `this.state.focused`，确保卸载后不再继续请求
++- **环境一致**
++  - 不为 `DEV` 单独放宽冷却或配额；开发与 release 使用同一套策略，避免漏测
++
++## 存储键与测试
++
++- 持久化冷却键统一前缀 `throttle|`，命名采用 `throttle|<scope>.<name>|<key>`，例如 `throttle|subject.rec|123`
++- 从旧的 `_loaded` + `optimize()` 迁移后，旧 storage 键不自动清理，接受一次性缓存失效
++- 单测位置：
++  - 引擎：`src/utils/throttle/__tests__/{cooldown,quota,timer}.test.ts`
++  - 底层存储删除与写队列：`src/utils/storage/__tests__/index.test.ts`
++- 新增或修改冷却策略时，同步补充对应边界用例：过期判断、失败不写冷却、指定时间戳、空值缓存、过期清理、TimerBag 同 key 互斥
 ```
 
 **File**: `AGENTS.md` (modified, +2/-0)
 ```diff
-@@ -61,6 +61,7 @@ bgm.tv (Bangumi) 第三方客户端，React Native (Expo SDK 58) 项目。作者
+@@ -62,6 +62,7 @@ bgm.tv (Bangumi) 第三方客户端，React Native (Expo SDK 58) 项目。作者
+ | 定义类型 / Props（含子组件、hook 参数）    | [.claude/docs/component.md](.claude/docs/component.md)       |
+ | 新建/修改 Popover（长按菜单、系统菜单）    | [.claude/docs/popover.md](.claude/docs/popover.md)           |
  | 新建/修改 MobX Store；computed 依赖收窄、引用稳定与无关重渲染                       | [.claude/docs/store.md](.claude/docs/store.md)               |
++| 新增/调整请求冷却、配额、延迟定时器、页面 init 刷新判断 | [.claude/docs/throttle.md](.claude/docs/throttle.md)         |
  | API 请求相关                               | [.claude/docs/api.md](.claude/docs/api.md)                   |
  | 测试规范                                   | [.claude/docs/testing.md](.claude/docs/testing.md)           |
-+| Render Trace 可避免更新诊断与处理          | [.claude/docs/render-trace.md](.claude/docs/render-trace.md) |
- | Token 预算规则                             | [.claude/docs/token-budget.md](.claude/docs/token-budget.md) |
- | 代码规范与风格                             | [.claude/docs/code-style.md](.claude/docs/code-style.md)     |
- 
-@@ -78,5 +79,6 @@ bgm.tv (Bangumi) 第三方客户端，React Native (Expo SDK 58) 项目。作者
+ | Render Trace 可避免更新诊断与处理          | [.claude/docs/render-trace.md](.claude/docs/render-trace.md) |
+@@ -77,6 +78,7 @@ bgm.tv (Bangumi) 第三方客户端，React Native (Expo SDK 58) 项目。作者
+ - 新增或重构了可复用组件模式 → 更新 `component.md`
+ - Popover 渲染链路或能力变化 → 更新 `popover.md`
+ - Store 继承链或文件结构变化 → 更新 `store.md`
++- 新增/调整节流、冷却、配额或定时器约定 → 更新 `throttle.md`
+ - API 请求方式或常量位置变化 → 更新 `api.md`
+ - 双端版本矩阵或兼容红线变化 → 更新 `compatibility.md`
  - 新增路径别名、导航结构变化、技术栈升级 → 更新 `architecture.md`
- - 发现代码风格约定与文档不符 → 更新 `code-style.md`
- - 测试规范变化 → 更新 `testing.md`
-+- Render Trace 诊断或可避免更新处理方式变化 → 更新 `render-trace.md`
- 
- 原则：改了什么就更新什么，不要等用户提醒。
 ```
 
-**File**: `src/components/horizontal-list/index.tsx` (modified, +9/-5)
+**File**: `src/components/carousel/hooks.ts` (modified, +2/-2)
 ```diff
-@@ -2,7 +2,7 @@
-  * @Author: czy0729
-  * @Date: 2021-01-24 19:41:10
-  * @Last Modified by: czy0729
-- * @Last Modified time: 2026-09-10 12:00:00
-+ * @Last Modified time: 2026-12-14 21:23:06
-  */
- import { Fragment, useCallback, useMemo, useRef } from 'react'
- import { FlatList } from 'react-native'
-@@ -11,7 +11,7 @@ import { FROZEN_FN, FROZEN_OBJECT } from '@constants'
- import { Component } from '../component'
- import { useHorizontalList } from './hooks'
- import Item from './item'
--import ScrollViewHorizontal from './scroll-view-horizontal'
-+import ScrollViewHorizontal, { EMPTY_STICKY_HEADER_INDICES } from './scroll-view-horizontal'
+@@ -10,8 +10,8 @@ import { runAfter } from '@utils'
+ import { useStableFn } from '@utils/hooks'
+ import { getInitialIndex, getNextOffset, getUpdatedIndex, getVisibleIndex } from './utils'
  
- export { ScrollViewHorizontal }
+-import type { NativeSyntheticEvent, ScrollViewInstance } from 'react-native'
+-import type { TimerRef } from '@types'
++import type { NativeSyntheticEvent } from 'react-native'
++import type { TimerRef, ScrollViewInstance } from '@types'
+ import type { CarouselEvent, UseCarouselOptions } from './types'
  
-@@ -91,15 +91,19 @@ export const HorizontalList = observer(
- 
-     /** 滚动容器: 复用项目的横向 ScrollView, 保留左右渐隐遮罩 */
-     const renderScrollComponent = useCallback(
--      // eslint-disable-next-line @typescript-eslint/no-explicit-any
--      (props: any) => (
-+      (props: ScrollViewHorizontalProps) => (
-         <ScrollViewHorizontal
--          {...(props as ScrollViewHorizontalProps)}
-+          {...props}
-           animated
-           // 固定节流, 与虚拟化组件要求的滚动回调频率一致 (原 ScrollViewHorizontal 的取值)
-           scrollEventThrottle={16}
-           showMask={showMask}
-           maskWidth={maskWidth}
-+          stickyHeaderIndices={
-+            props.stickyHeaderIndices?.length
-+              ? props.stickyHeaderIndices
-+              : EMPTY_STICKY_HEADER_INDICES
-+          }
-         />
-       ),
-       [maskWidth, showMask]
+ /** 轮播图滚动状态与自动播放逻辑 */
 ```
 
-**File**: `src/components/horizontal-list/scroll-view-horizontal/index.tsx` (modified, +2/-2)
+**File**: `src/components/hold-menu/hold-item/useItemAnimation.ts` (modified, +2/-1)
 ```diff
-@@ -2,7 +2,7 @@
-  * @Author: czy0729
-  * @Date: 2023-11-08 00:47:23
-  * @Last Modified by: czy0729
-- * @Last Modified time: 2026-09-10 12:00:00
-+ * @Last Modified time: 2026-12-14 21:23:07
-  */
- import React, { forwardRef, memo, useCallback } from 'react'
- import { ScrollView } from '../../scroll-view'
-@@ -12,7 +12,7 @@ import type { ScrollTo } from '../../scroll-view'
- import type { Props } from './types'
+@@ -25,8 +25,9 @@ import {
+ import { useHoldMenu } from '../context'
+ import { hapticFeedback } from '../utils'
  
- /** FlatList 每次渲染会新建一个空 stickyHeaderIndices, 复用它避免下层 observer 误重渲染 */
--const EMPTY_STICKY_HEADER_INDICES: number[] = []
-+export const EMPTY_STICKY_HEADER_INDICES: number[] = []
++import type { ViewProps } from 'react-native'
+ import type { TransformArrayItem } from 'react-native-reanimated'
+-import type { ViewInstance, ViewProps } from 'react-native'
++import type { ViewInstance } from '@types'
+ import type { ItemAnimationProps } from './types'
  
  /**
-  * 横向滚动容器
 ```
 
-**File**: `src/components/scroll-view/index.tsx` (modified, +10/-6)
+**File**: `src/components/horizontal-list/scroll-view-horizontal/index.tsx` (modified, +1/-1)
 ```diff
-@@ -2,9 +2,9 @@
-  * @Author: czy0729
-  * @Date: 2020-12-10 20:03:24
-  * @Last Modified by: czy0729
-- * @Last Modified time: 2026-08-27 20:39:17
-+ * @Last Modified time: 2026-12-14 21:23:07
-  */
--import { useCallback } from 'react'
-+import { useCallback, useMemo } from 'react'
- import { Animated, ScrollView as RNScrollView } from 'react-native'
- import { observer } from 'mobx-react'
- import { SCROLL_VIEW_RESET_PROPS } from '@constants'
-@@ -52,10 +52,14 @@ export const ScrollView = observer(
-     } = useHorizontalMask({ horizontal, showMask, maskColors, onContentSizeChange })
+@@ -7,7 +7,7 @@
+ import React, { forwardRef, memo, useCallback } from 'react'
+ import { ScrollView } from '../../scroll-view'
  
-     /** 外部附加样式与内部 opacity 动画样式合并 (动画始终生效) */
--    const leftMaskStyles = userLeftMaskStyle ? [leftMaskStyle, userLeftMaskStyle] : leftMaskStyle
--    const rightMaskStyles = userRightMaskStyle
--      ? [rightMaskStyle, userRightMaskStyle]
--      : rightMaskStyle
-+    const leftMaskStyles = useMemo(
-+      () => (userLeftMaskStyle ? [leftMaskStyle, userLeftMaskStyle] : leftMaskStyle),
-+      [leftMaskStyle, userLeftMaskStyle]
-+    )
-+    const rightMaskStyles = useMemo(
-+      () => (userRightMaskStyle ? [rightMaskStyle, userRightMaskStyle] : rightMaskStyle),
-+      [rightMaskStyle, userRightMaskStyle]
-+    )
- 
-     const { ref, scrollTo } = useScrollViewRef({ scrollToTop, forwardRef, connectRef })
+-import type { ScrollViewInstance } from 'react-native'
++import type { ScrollViewInstance } from '@types'
+ import type { ScrollTo } from '../../scroll-view'
+ import type { Props } from './types'
  
 ```
 
-**File**: `src/components/scroll-view/mask/types.ts` (modified, +5/-2)
+**File**: `src/components/horizontal-list/scroll-view-horizontal/index.web.tsx` (modified, +1/-1)
 ```diff
-@@ -2,7 +2,7 @@
-  * @Author: czy0729
-  * @Date: 2026-06-06 16:46:33
-  * @Last Modified by: czy0729
-- * @Last Modified time: 2026-08-27 20:47:49
-+ * @Last Modified time: 2026-12-14 20:53:55
-  */
- import type { PropsWithChildren } from 'react'
- import type { LayoutChangeEvent, ViewStyle as RNViewStyle } from 'react-native'
-@@ -12,7 +12,10 @@ import type { MaskColors, Props as ScrollViewProps } from '../types'
- import type { ViewStyle } from '@types'
+@@ -13,7 +13,7 @@ import { memoStyles } from './styles'
+ import './index.scss'
  
- /** 遮罩动画样式: 内部 opacity 动画样式, 或与外部附加样式的数组合并 */
--export type MaskStyle = AnimatedStyle<RNViewStyle> | ViewStyle
-+export type MaskStyle =
-+  | AnimatedStyle<RNViewStyle>
-+  | ViewStyle
-+  | (AnimatedStyle<RNViewStyle> | ViewStyle)[]
+ import type { Ref } from 'react'
+-import type { ScrollViewInstance } from 'react-native'
++import type { ScrollViewInstance } from '@types'
+ import type { Props } from './types'
  
- export type Props = PropsWithChildren<
-   Pick<ScrollViewProps, 'showMask' | 'maskWidth'> & {
+ const cls = 'scroll-view-horizontal'
+```
+
+**File**: `src/components/nested-scroll/tab-bar/scroll-bar/index.tsx` (modified, +2/-1)
+```diff
+@@ -10,7 +10,8 @@ import { observer } from 'mobx-react'
+ import { stl } from '@utils'
+ import { styles } from './styles'
+ 
+-import type { LayoutChangeEvent, ScrollViewInstance } from 'react-native'
++import type { LayoutChangeEvent } from 'react-native'
++import type { ScrollViewInstance } from '@types'
+ import type { Layout, ScrollBarProps } from './types'
+ 
+ function ScrollBar({ style, page, children, ...props }: ScrollBarProps) {
 ```
 
 #### Recent Merged Pull Requests:
@@ -1651,21 +1628,24 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. - [开发] 新增 Render Trace 诊断文档并补充分组依赖就近规范，搜索页右上角菜单拆出独立订阅组件，TouchScroll 与横向列表改用显式样式键
+## X. - [条目] 引入节流与请求控制模块，页面接入冷却、配额与定时器集合，统一处理条目页数据冷却、锐评并发与定时器清理，新增 throttle 规范文档及相关类型引
 
 **RULE**:
-When implementing operations in `.claude/docs/code-style.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in czy0729/Bangumi. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/docs/store.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in czy0729/Bangumi. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `87368e90`: - [开发] 新增 Render Trace 诊断文档并补充分组依赖就近规范，搜索页右上角菜单拆出独立订阅组件，TouchScroll 与横向列表改用显式样式键和 useMemo 稳定引用，条目回调改用 useStableFn，输入法收起组件插入 host View 规避 accessibilityState 新引用. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a3c11a6a`: - [条目] 引入节流与请求控制模块，页面接入冷却、配额与定时器集合，统一处理条目页数据冷却、锐评并发与定时器清理，新增 throttle 规范文档及相关类型引用迁移. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/docs/code-style.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/docs/store.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-  - **例外**：为传给 memo 组件而稳定组件内派生对象/样式引用时，用 `useMemo`（deps 写齐实际依赖项，不限原始值，引用稳定的样式对象亦可；不要为同样效果改用 `useStableValue`）
+## 节流句柄
+
+页面请求冷却、配额与定时器规范见 [throttle.md](throttle.md)。页面 store 基类 `state.ts` 持有一个集中在 `throttle.ts` 工厂中创建的 `throttle` 实例，继承链上的 fetch/action 通过 `this.throttle` 访问，不在子类中分散声明冷却字段或新增继承层。
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1675,7 +1655,7 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `87368e90` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a3c11a6a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

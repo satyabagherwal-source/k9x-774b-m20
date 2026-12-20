@@ -20631,3 +20631,4 @@ Every entry in this ledger must capture:
 | `learn-github-kokonut-labs-kokonutui` | `https://github.com/kokonut-labs/kokonutui` | `1c6d951a` | Multi-dimensional audit evidence | 2026-12-20T14:03:34.111Z |
 | `learn-github-zseven-w-op-studio` | `https://github.com/ZSeven-W/openpencil` | `cc491efb` | Multi-dimensional audit evidence | 2026-12-20T14:03:42.441Z |
 | `learn-github-open-source-legal-opencontracts` | `https://github.com/Open-Source-Legal/OpenContracts` | `e9cedfc2` | Multi-dimensional audit evidence | 2026-12-20T14:03:49.149Z |
+| `learn-github-czy0729-bangumi` | `https://github.com/czy0729/Bangumi` | `d8772b36` | Multi-dimensional audit evidence | 2026-12-20T14:17:38.900Z |
