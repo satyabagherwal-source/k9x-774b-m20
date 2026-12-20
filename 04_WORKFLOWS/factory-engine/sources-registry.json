@@ -17,30 +17,29 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "bitterbot-ai-bitterbot-desktop": {
-    "name": "bitterbot-desktop",
+    "name": "Bitterbot-AI/bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-20T01:51:13.586Z",
-    "lastVerified": "2026-12-20T01:51:13.586Z",
+    "lastChecked": "2026-12-20T02:45:07.499Z",
+    "lastVerified": "2026-12-20T02:45:07.499Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
-    "contentHash": "8f75b3f03744b27acc0b104454e5b1b26d643e17a919d7458361fa91d63dd8ed",
+    "contentHash": "ff22668dbfb2019bd5ef2e9462117f69f2479c002caf7e5ad5bd032a7f456138",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "becd0428"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-20T02:32:50.566Z",
-    "lastVerified": "2026-12-20T02:32:50.566Z",
+    "lastChecked": "2026-12-20T02:45:13.021Z",
+    "lastVerified": "2026-12-20T02:45:13.021Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -509,8 +508,8 @@
     "officialUrl": "https://github.com/smallstep/cli",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-19T20:15:14.614Z",
-    "lastVerified": "2026-12-19T20:15:14.614Z",
+    "lastChecked": "2026-12-20T02:44:57.451Z",
+    "lastVerified": "2026-12-20T02:44:57.451Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-smallstep-cli",
@@ -1178,9 +1177,9 @@
   "emberstack-kubernetes-reflector": {
     "name": "kubernetes-reflector",
     "officialUrl": "https://github.com/emberstack/kubernetes-reflector",
-    "lastChecked": "2026-12-18T23:30:12.295Z",
+    "lastChecked": "2026-12-20T02:44:54.926Z",
     "revisionIdentifier": "0bc04b2f",
-    "lastVerified": "2026-12-18T23:30:12.295Z"
+    "lastVerified": "2026-12-20T02:44:54.926Z"
   },
   "provablehq-snarkos": {
     "name": "snarkOS",
@@ -2136,9 +2135,9 @@
   "faridsafi-react-native-gifted-chat": {
     "name": "react-native-gifted-chat",
     "officialUrl": "https://github.com/FaridSafi/react-native-gifted-chat",
-    "lastChecked": "2026-12-16T18:14:05.632Z",
+    "lastChecked": "2026-12-20T02:44:52.581Z",
     "revisionIdentifier": "4aaa649c",
-    "lastVerified": "2026-12-16T18:14:05.632Z"
+    "lastVerified": "2026-12-20T02:44:52.581Z"
   },
   "fission-fission": {
     "name": "fission",
@@ -3660,9 +3659,9 @@
   "pemistahl-grex": {
     "name": "grex",
     "officialUrl": "https://github.com/pemistahl/grex",
-    "lastChecked": "2026-12-18T09:42:31.523Z",
+    "lastChecked": "2026-12-20T02:44:47.415Z",
     "revisionIdentifier": "99cc3477",
-    "lastVerified": "2026-12-18T09:42:31.523Z"
+    "lastVerified": "2026-12-20T02:44:47.415Z"
   },
   "hf-google-electra-base-discriminator": {
     "name": "google/electra-base-discriminator",
@@ -4790,9 +4789,9 @@
   "skyzh-mini-lsm": {
     "name": "mini-lsm",
     "officialUrl": "https://github.com/skyzh/mini-lsm",
-    "lastChecked": "2026-12-18T20:48:11.717Z",
+    "lastChecked": "2026-12-20T02:44:59.922Z",
     "revisionIdentifier": "4c10ba4b",
-    "lastVerified": "2026-12-18T20:48:11.717Z"
+    "lastVerified": "2026-12-20T02:44:59.922Z"
   },
   "telemt-telemt": {
     "name": "telemt",
@@ -8403,13 +8402,13 @@
     "officialUrl": "https://huggingface.co/speridlabs/iris-3b",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-14T10:44:21.089Z",
-    "lastVerified": "2026-12-14T10:44:21.089Z",
+    "lastChecked": "2026-12-20T02:44:50.307Z",
+    "lastVerified": "2026-12-20T02:44:50.307Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-speridlabs-iris-3b",
-    "contentHash": "d1696f713b88f9a88f27ddebb3c8359fa83e331388e44cc232d618fe44c812b5",
-    "promotedRulesCount": 2,
+    "contentHash": "c7b8fc19af00bcbf0ae4732b46983411f24e3fdc5f0d399a32ccea7c1f0e1f71",
+    "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",

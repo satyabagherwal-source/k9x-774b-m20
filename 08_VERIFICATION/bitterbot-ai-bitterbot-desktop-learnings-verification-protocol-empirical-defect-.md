@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-19T18:25:50.512Z",
+  "timestamp": "2026-12-20T02:45:14.517Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-bitterbot-ai-bitterbot-desktop-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [bitterbot-ai-bitterbot-desktop-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-19T18:25:50.512Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-20T02:45:14.517Z`  
 > **Learning ID**: `LEARN-EVO-bitterbot-ai-bitterbot-desktop-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source**: github ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
-> **Source Version**: `4d9003ad`  
+> **Source Version**: `e7cac06e`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T18:25:41.666Z  
+> **Timestamp**: 2026-12-20T02:45:07.505Z  
 > **Learning ID**: `learn-github-bitterbot-ai-bitterbot-desktop`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T18:25:41.659Z  
+> **Harvest Timestamp**: 2026-12-20T02:45:07.499Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1595,416 +1595,70 @@ def main():
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4d9003ad` (2026-12-19)
-**Commit Message**: fix(ui): open the Computer pane when the agent makes a preview (#466)
+### Incident Patch 1: `e7cac06e` (2026-12-20)
+**Commit Message**: fix(gateway): send the preview receipt to the UI so a new preview opens the pane (#468)
 
-Since 5fd9914e a create_artifact call only recorded the preview and nothing
-opened the pane, so the agent said the preview was visible and nothing showed.
-A reply loaded from history replaced the chip with an inert source card, which
-left no way to open the preview at all.
+The Control UI opens the Computer pane from the create_artifact result, which
+carries the saved version and revision hash. The gateway strips tool results
+unless the window holds an output lease, and the window holds one only while
+the pane is open. With the pane closed the result arrived empty and the preview
+the agent announced never appeared.
 
-- A successful create_artifact result, or an artifact event, opens the pane on
-  that preview. Other tool calls still leave it closed.
-- A history turn keeps its recorded source card and gains an Open preview chip.
-- Chips and the tool view use the id the gateway stores the preview under, and
-  register a preview the page never saw being made before opening it.
+A successful create_artifact result is a receipt (id, title, type, version,
+revision hash), not the preview's content, so it now stays on the event for
+every recipient of the run. Failed calls, partial results and every other
+tool's output are stripped as before.
 
 Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
-**File**: `desktop/renderer/src/components/chat/ArtifactChip.tsx` (modified, +31/-5)
+**File**: `desktop/renderer/src/components/chat/ChatView.events.test.tsx` (modified, +42/-0)
 ```diff
-@@ -1,10 +1,29 @@
- import { Code, Image, BarChart3, GitBranch, FileCode } from "lucide-react";
- import { useCallback } from "react";
--import { useArtifactStore, type Artifact } from "../../stores/artifact-store";
-+import { useArtifactStore, type ArtifactType } from "../../stores/artifact-store";
- import { useUIStore } from "../../stores/ui-store";
- 
- interface ArtifactChipProps {
-   artifactId: string;
-+  /**
-+   * What to show for a preview this page never saw being made, such as a turn
-+   * loaded from history. Without it the chip renders only for known previews.
-+   */
-+  fallback?: { type: ArtifactType; title: string };
-+  /** Text in place of the title, e.g. "Open preview". */
-+  label?: string;
-+}
-+
-+/** The id the gateway stores a preview under: the tool applies the same rule. */
-+export function artifactIdFor(identifier: string): string {
-+  return identifier.replace(/[^a-zA-Z0-9_-]/g, "_");
-+}
-+
-+const ARTIFACT_TYPES: readonly ArtifactType[] = ["react", "html", "svg", "mermaid", "javascript"];
-+
-+/** A recorded tool argument as an artifact type; anything else renders as html. */
-+export function artifactTypeOf(value: unknown): ArtifactType {
-+  return ARTIFACT_TYPES.find((type) => type === value) ?? "html";
- }
- 
- function getArtifactIcon(type: string) {
-@@ -26,15 +45,21 @@ function getArtifactIcon(type: string) {
-  * Inline chip displayed in chat messages when an artifact is created or updated.
-  * Clicking it opens the artifact in the right panel.
-  */
--export function ArtifactChip({ artifactId }: ArtifactChipProps) {
--  const artifact = useArtifactStore((s) => s.artifacts.get(artifactId));
-+export function ArtifactChip({ artifactId, fallback, label }: ArtifactChipProps) {
-+  const known = useArtifactStore((s) => s.artifacts.get(artifactId));
-+  const upsertArtifact = useArtifactStore((s) => s.upsertArtifact);
-   const openArtifact = useArtifactStore((s) => s.openArtifact);
-   const setToolPanelOpen = useUIStore((s) => s.setToolPanelOpen);
-+  const artifact = known ?? fallback;
- 
-   const handleClick = useCallback(() => {
-+    if (!known && fallback) {
-+      const now = Date.now();
-+      upsertArtifact({ id: artifactId, ...fallback, version: 1, createdAt: now, updatedAt: now });
-+    }
-     openArtifact(artifactId);
-     setToolPanelOpen(true);
--  }, [artifactId, openArtifact, setToolPanelOpen]);
-+  }, [artifactId, known, fallback, upsertArtifact, openArtifact, setToolPanelOpen]);
- 
-   if (!artifact) return null;
- 
-@@ -44,10 +69,11 @@ export function ArtifactChip({ artifactId }: ArtifactChipProps) {
-     <button
-       type="button"
-       onClick={handleClick}
-+      title={label ? `${label}: ${artifact.title}` : undefined}
-       className="inline-flex h-7 max-w-full items-center gap-1.5 rounded-md border border-line px-2 text-xs text-ink-secondary transition-colors hover:bg-hover hover:text-ink"
-     >
-       <Icon className="size-3.5 shrink-0" strokeWidth={1.75} />
--      <span className="max-w-[200px] truncate font-medium">{artifact.title}</span>
-+      <span className="max-w-[200px] truncate font-medium">{label ?? artifact.title}</span>
-       <span className="text-ink-muted">{artifact.type}</span>
-     </button>
-   );
-```
-
-**File**: `desktop/renderer/src/components/chat/ChatView.events.test.tsx` (modified, +70/-1)
-```diff
-@@ -35,7 +35,7 @@ beforeEach(() => {
-   });
-   useChatStore.setState({ sessionKey: "main", activeRun: null, toolCalls: [], messages: [] });
-   useCoworkStore.getState().clearTasks();
--  useArtifactStore.setState({ artifacts: new Map() });
-+  useArtifactStore.setState({ artifacts: new Map(), activeArtifactId: null, panelMode: "tools" });
-   useUIStore.setState({ toolPanelOpen: false });
- });
- afterEach(cleanup);
-@@ -101,3 +101,72 @@ it("does not let late history or events from the old chat overwrite the new sele
-   expect(useChatStore.getState().messages).toHaveLength(0);
-   expect(useCoworkStore.getState().tasks.size).toBe(0);
+@@ -170,3 +170,45 @@ it("does not open the pane when the preview tool failed", async () => {
+   expect(useArtifactStore.getState().artifacts.size).toBe(0);
+   expect(useUIStore.getState().toolPanelOpen).toBe(false);
  });
 +
-+it("opens the Computer pane on a preview the agent just made, and stays closed for other tools", async () => {
++it("opens the pane from the receipt the gateway sends, and not from a stripped result", async () => {
 +  render(<ChatView />);
 +  await act(async () => {});
 +  const own = { runId: "own", sessionKey: "agent:main:main", ts: 100, seq: 1 };
 +  emit("agent", { ...own, stream: "lifecycle", data: { phase: "start" } });
-+  emit("agent", {
-+    ...own,
-+    stream: "tool",
-+    data: { phase: "start", toolCallId: "t1", name: "exec" },
-+  });
-+  emit("agent", {
-+    ...own,
-+    stream: "tool",
-+    data: { phase: "result", toolCallId: "t1", name: "exec", result: "ok" },
-+  });
-+  expect(useUIStore.getState().toolPanelOpen).toBe(false);
++  const call = (toolCallId: string, result?: unknown) => {
++    emit("agent", {
++      ...own,
++      stream: "tool",
++      data: { phase: "start", toolCallId, name: "create_artifact", args: { identifier: "flow" } },
++    });
++    emit("agent", {
++      ...own,
++      stream: "tool",
++      data: { phase: "result", toolCallId, name: "create_artifact", isError: false, result },
++    });
++  };
 +
-+  emit("agent", {
-+    ...own,
-+    stream: "tool",
-+    data: { phase: "start", toolCallId: "t2", name: "create_artifact" },
-+  });
-+  expect(useUIStore.getState().toolPanelOpen).toBe(false);
-+  emit("agent", {
-+    ...own,
-+    stream: "tool",
-+    data: {
-+      phase: "result",
-+      toolCallId: "t2",
-+      name: "create_artifact",
-+      result: JSON.stringify({
-+        ok: true,
-+        artifactId: "galaxy",
-+        type: "html",
-+        title: "Spiral Galaxy",
-+      }),
-+    },
-+  });
-+  expect(useArtifactStore.getState().artifacts.get("galaxy")?.title).toBe("Spiral Galaxy");
-+  expect(useArtifactStore.getState().activeArtifactId).toBe("galaxy");
-+  expect(useArtifactStore.getState().panelMode).toBe("artifact");
-+  expect(useUIStore.getState().toolPanelOpen).toBe(true);
-+});
-+
-+it("does not open the pane when the preview tool failed", async () => {
-+  render(<ChatView />);
-+  await act(async () => {});
-+  const own = { runId: "own", sessionKey: "agent:main:main", ts: 100, seq: 1 };
-+  emit("agent", { ...own, stream: "lifecycle", data: { phase: "start" } });
-+  emit("agent", {
-+    ...own,
-+    stream: "tool",
-+    data: { phase: "start", toolCallId: "t1", name: "create_artifact" },
-+  });
-+  emit("agent", {
-+    ...own,
-+    stream: "tool",
-+    data: {
-+      phase: "result",
-+      toolCallId: "t1",
-+      name: "create_artifact",
-+      result: "boom",
-+      isError: true,
-+    },
-+  });
++  // A result with its output removed is no evidence that anything was saved.
++  call("t1");
 +  expect(useArtifactStore.getState().artifacts.size).toBe(0);
 +  expect(useUIStore.getState().toolPanelOpen).toBe(false);
-+});
-```
-
-**File**: `desktop/renderer/src/components/chat/ChatView.tsx` (modified, +11/-0)
-```diff
-@@ -28,6 +28,15 @@ import { MessageList } from "./MessageList";
- import { ReviewRequests } from "./ReviewRequests";
- 
- const ARTIFACT_TOOL_NAMES = new Set(["create_artifact", "create-artifact"]);
 +
-+/**
-+ * A preview the agent just made is the point of the turn, so it opens the
-+ * Computer pane on that preview. Other tool calls stay quiet.
-+ */
-+function showArtifact(artifactId: string) {
-+  useArtifactStore.getState().openArtifact(artifactId);
-+  useUIStore.getState().setToolPanelOpen(true);
-+}
- export function ChatView() {
-   const { acceptsEvent, canonical } = useChatScope();
-   const client = useGatewayStore((s) => s.client);
-@@ -234,6 +243,7 @@ export function ChatView() {
-                 createdAt: Date.now(),
-                 updatedAt: Date.now(),
-               });
-+              showArtifact(artifactId);
-             }
-           }
-           break;
-@@ -265,6 +275,7 @@ export function ChatView() {
-         createdAt: Date.now(),
-         updatedAt: Date.now(),
-       });
-+      showArtifact(artifactId);
-     },
-     [acceptsEvent, upsertArtifact],
-   );
-```
-
-**File**: `desktop/renderer/src/components/chat/MessageBubble.artifact.test.tsx` (added, +77/-0)
-```diff
-@@ -0,0 +1,77 @@
-+import { cleanup, render, screen } from "@testing-library/react";
-+import userEvent from "@testing-library/user-event";
-+import { afterEach, beforeEach, describe, expect, it } from "vitest";
-+import { useArtifactStore } from "../../stores/artifact-store";
-+import type { ChatMessage } from "../../stores/chat-store";
-+import { useUIStore } from "../../stores/ui-store";
-+import { MessageBubble } from "./MessageBubble";
-+
-+const galaxyCall = {
-+  id: "t1",
-+  name: "create_artifact",
-+  args: {
++  // The shape the gateway sends while the pane is closed: content blocks around the receipt.
++  const receipt = {
++    ok: true,
++    artifactId: "flow",
++    version: 1,
++    revision: "a".repeat(64),
++    updated: false,
 +    type: "html",
-+    title: "Spiral Galaxy",
-+    identifier: "galaxy",
-+    content: "<canvas></canvas>",
-+  },
-+  isSuccess: true,
-+};
-+
-+const reply = (id: string, toolCalls = [galaxyCall]): ChatMessage => ({
-+  id,
-+  role: "assistant",
-+  content: "Done. The spiral galaxy is in the preview.",
-+  timestamp: 0,
-+  toolCalls,
-+});
-+
-+beforeEach(() => {
-+  useArtifactStore.setState({ artifacts: new Map(), activeArtifactId: null, panelMode: "tools" });
-+  useUIStore.setState({ toolPanelOpen: false });
-+});
-+afterEach(cleanup);
-+
-+describe("preview tool call in a reply", () => {
-+  it("keeps the recorded source and offers the preview on a turn loaded from history", async () => {
-+    render(<MessageBubble message={reply("hist-3")} />);
-+
-+    expect(screen.getByText("Spiral Galaxy (source).txt")).toBeTruthy();
-+    await userEvent.setup().click(screen.getByRole("button", { name: /Open preview/ }));
-+
-+    const artifacts = useArtifactStore.getState();
-+    expect(artifacts.activeArtifactId).toBe("galaxy");
-+    expect(artifacts.panelMode).toBe("artifact");
-+    expect(artifacts.artifacts.get("galaxy")).toMatchObject({
-+      type: "html",
-+      title: "Spiral Galaxy",
-+    });
-+    expect(useUIStore.getState().toolPanelOpen).toBe(true);
++    title: "Neural Flow Field",
++  };
++  call("t2", {
++    content: [{ type: "text", text: JSON.stringify(receipt, null, 2) }],
++    details: receipt,
 +  });
-+
-+  it("offers no preview for a history turn whose preview call failed", () => {
-+    render(<MessageBubble message={reply("hist-3", [{ ...galaxyCall, isSuccess: false }])} />);
-+
-+    expect(screen.getByText("Spiral Galaxy (source).txt")).toBeTruthy();
-+    expect(screen.queryByRole("button", { name: /Open preview/ })).toBeNull();
-+  });
-+
-+  it("opens the preview from the chip on a live turn, under the id the gateway stored", async () => {
-+    const now = Date.now();
-+    useArtifactStore.getState().upsertArtifact({
-+      id: "my_galaxy",
-+      type: "html",
-+      title: "Spiral Galaxy",
-+      version: 1,
-+      createdAt: now,
-+      updatedAt: now,
-+    });
-+    const call = { ...galaxyCall, args: { ...galaxyCall.args, identifier: "my galaxy" } };
-+    render(<MessageBubble message={reply("m7", [call])} />);
-+
-+    await userEvent.setup().click(screen.getByRole("button", { name: /Spiral Galaxy/ }));
-+
-+    expect(useArtifactStore.getState().activeArtifactId).toBe("my_galaxy");
-+    expect(useUIStore.getState().toolPanelOpen).toBe(true);
-+  });
++  expect(useArtifactStore.getState().artifacts.get("flow")?.revision).toBe("a".repeat(64));
++  expect(useArtifactStore.getState().activeArtifactId).toBe("flow");
++  expect(useUIStore.getState().toolPanelOpen).toBe(true);
 +});
-```
-
-**File**: `desktop/renderer/src/components/chat/MessageBubble.tsx` (modified, +17/-9)
-```diff
-@@ -11,7 +11,7 @@ import {
-   Trophy,
-   Wrench,
- } from "lucide-react";
--import { memo, type ReactNode, useCallback, useEffect, useRef, useState } from "react";
-+import { Fragment, memo, type ReactNode, useCallback, useEffect, useRef, useState } from "react";
- import { splitDocuments } from "../../lib/documents";
- import { formatCost, formatTokens } from "../../lib/format";
- import { memorySources } from "../../lib/memory-sources";
-@@ -21,7 +21,7 @@ import { useUIStore } from "../../stores/ui-store";
- import { Dialog, DialogTitle, DialogDescription, DialogContent } from "../ui/dialog";
- import { Markdown } from "../ui/markdown";
- import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
--import { ArtifactChip } from "./ArtifactChip";
-+import { ArtifactChip, artifactIdFor, artifactTypeOf } from "./ArtifactChip";
- import { DocumentCard } from "./DocumentCard";
- import { MemorySources } from "./MemorySources";
- 
-@@ -255,23 +255,31 @@ export const MessageBubble = memo(function MessageBubble({
-             if (isArtifactTool) {
-               const args = tc.args as Record<string, unknown> | undefined;
-               const identifier = typeof args?.identifier === "string" ? args.identifier : "";
-+              const artifactId = artifactIdFor(identifier);
-               // A mutable live URL can point at a newer version. Show the
--              // recorded source as inert text for historical turns.
-+              // recorded source as inert text for historical turns, next to a
-+              // chip that opens the preview as it is now.
-               if (
-                 message.id.startsWith("hist-") &&
-                 typeof args?.content === "string" &&
-                 args.content
-               ) {
-                 const name = typeof args.title === "string" ? args.title : "Artifact";
-                 return (
--                  <DocumentCard
--                    key={tc.id ?? i}
--                    doc={{ name: name + " (source).txt", text: args.content }}
--                  />
-+                  <Fragment key={tc.id ?? i}>
-+                    <DocumentCard doc={{ name: name + " (source).txt", text: args.content }} />
-+                    {artifactId && tc.isSuccess !== false && (
-+                      <ArtifactChip
-+                        artifactId={artifactId}
-+                        label="Open preview"
-+                        fallback={{ type: artifactTypeOf(args.type), title: name }}
-+                      />
-+                    )}
-+                  </Fragment>
-                 );
-               }
--              if (identifier && !message.id.startsWith("hist-")) {
--                return <ArtifactChip key={tc.id ?? i} artifactId={identifier} />;
-+              if (artifactId && !message.id.startsWith("hist-")) {
-+                return <ArtifactChip key={tc.id ?? i} artifactId={artifactId} />;
-               }
-             }
- 
-```
-
-**File**: `desktop/renderer/src/components/chat/tool-views/ArtifactToolView.tsx` (modified, +17/-2)
-```diff
-@@ -2,6 +2,7 @@ import { Code, ExternalLink } from "lucide-react";
- import { useCallback } from "react";
- import { useArtifactStore } from "../../../stores/artifact-store";
- import { useUIStore } from "../../../stores/ui-store";
-+import { artifactIdFor, artifactTypeOf } from "../ArtifactChip";
- import type { ToolViewProps } from "./ToolViewRegistry";
- 
- /**
-@@ -15,16 +16,30 @@ export function ArtifactToolView({ toolCall }: ToolViewProps) {
-   const args = toolCall.args as Record<string, unknown> | undefined;
-   const title = typeof args?.title === "string" ? args.title : "Artifact";
-   const type = typeof args?.type === "string" ? args.type : "html";
--  const identifier = typeof args?.identifier === "string" ? args.identifier : "";
-+  const identifier = artifactIdFor(typeof args?.identifier === "string" ? args.identifier : "");
- 
-   const isRunning = toolCall.status === "running";
- 
-   const handleOpenArtifact = useCallback(() => {
-     if (identifier) {
-+      // A call loaded from history was never put in the store; the pane shows
-+      // nothing for an id it does not know.
-+      const store = useArtifactStore.getState();
-+      if (!store.artifacts.has(identifier)) {
-+        const now = Date.now();
-+        store.upsertArtifact({
-+          id: identifier,
-+          type: artifactTypeOf(type),
-+          title,
-+          version: 1,
-+          createdAt: now,
-+          updatedAt: now,
-+        });
-+      }
-       openArtifact(identifier);
-       setToolPanelOpen(true);
-     }
--  }, [identifier, openArtifact, setToolPanelOpen]);
-+  }, [identifier, type, title, openArtifact, setToolPanelOpen]);
- 
-   return (
-     <div className="flex flex-col h-full">
-```
-
-**File**: `docs/tools/index.md` (modified, +2/-0)
-```diff
-@@ -214,6 +214,8 @@ Every tool the agent can be given, with where it is documented. Which ones a giv
- 
- `create_artifact` replaces a preview when it is called again with the same identifier, and its result says `updated: true`. A new identifier adds another preview. The side panel changes only when the tool runs, so a reply that describes a new version without calling the tool has not changed what the person sees.
- 
-+In the Control UI a preview opens in the Computer pane as soon as the tool succeeds. A reply loaded from history shows the source that turn recorded, as plain text, with an **Open preview** chip beside it that opens the preview as it is now, which may be a later version.
-+
- ## Owner-only tools
- 
- These are given to the agent only when the owner is the one talking. A group member, an approved contact or any other non-owner sender never gets them, whatever the tool policy says:
 ```
 
 **File**: `docs/web/control-ui.md` (modified, +1/-1)
@@ -2013,20 +1667,107 @@ Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
  - Pending approvals (spend, posts, new contacts, connector changes, shell commands, browser handoffs) appear as cards just above the composer. If the gateway connection drops mid-conversation, a banner there says so; the draft stays editable and Send waits for the connection.
  - Models & Keys panel (Settings group): change the node default model (`models.setDefault`, applies next turn, no restart), see per-provider credential status including which source wins (profile vs env var vs config) and cooldown warnings (`models.auth.list`), test a key live before saving (`models.auth.test`), and add/rotate/delete keys (`models.auth.set`, `models.auth.delete`). Secrets are write-only: the UI never receives stored key material back.
  - Stream tool calls + live tool output cards in Chat (agent events)
--- Side panel ("Computer", opened from the chat header or automatically when a tool runs; drag its left edge to resize): a **Browser** tab with a live view of the agent's page and a **Take over** control (see [Live view and take over](/tools/browser#live-view-and-take-over)), and a terminal view for shell commands. While the panel is open the window holds a tool output lease (`tools.output.subscribe`, `operator.admin`), so command output and file contents are shown there. The lease applies to that one connection: other clients and chat channels still get tool events without output unless the session runs at verbose `full`.
-+- Side panel ("Computer", opened from the chat header, or automatically on the preview when the agent makes or updates one with `create_artifact`; other tool calls do not open it; drag its left edge to resize): a **Browser** tab with a live view of the agent's page and a **Take over** control (see [Live view and take over](/tools/browser#live-view-and-take-over)), and a terminal view for shell commands. While the panel is open the window holds a tool output lease (`tools.output.subscribe`, `operator.admin`), so command output and file contents are shown there. The lease applies to that one connection: other clients and chat channels still get tool events without output unless the session runs at verbose `full`.
+-- Side panel ("Computer", opened from the chat header, or automatically on the preview when the agent makes or updates one with `create_artifact`; other tool calls do not open it; drag its left edge to resize): a **Browser** tab with a live view of the agent's page and a **Take over** control (see [Live view and take over](/tools/browser#live-view-and-take-over)), and a terminal view for shell commands. While the panel is open the window holds a tool output lease (`tools.output.subscribe`, `operator.admin`), so command output and file contents are shown there. The lease applies to that one connection: other clients and chat channels still get tool events without output unless the session runs at verbose `full`.
++- Side panel ("Computer", opened from the chat header, or automatically on the preview when the agent makes or updates one with `create_artifact`; other tool calls do not open it; drag its left edge to resize): a **Browser** tab with a live view of the agent's page and a **Take over** control (see [Live view and take over](/tools/browser#live-view-and-take-over)), and a terminal view for shell commands. While the panel is open the window holds a tool output lease (`tools.output.subscribe`, `operator.admin`), so command output and file contents are shown there. The lease applies to that one connection: other clients and chat channels still get tool events without output unless the session runs at verbose `full`. One result is sent to every recipient of the run regardless: a successful `create_artifact` result, which holds the preview's id, title, type, version and revision hash and not its content. The panel opens from that receipt, so a new preview shows up while the panel is closed.
  - Channels: WhatsApp/Telegram/Discord/Slack/Signal status + QR login + per-channel config (`channels.status`, `web.login.*`, `config.patch`)
  - Channels on/off mid-session (`channels.update`): each account row has an enable/disable switch; the gateway flips the config flag and stops/starts just that account in-process - no gateway restart, other channels untouched. Channels the gateway host cannot run (wrong OS, missing binary like signal-cli) render greyed with the reason ("Requires a darwin gateway host...") via the `channelCapabilities` block in `channels.status`. Note the capability check reflects the GATEWAY host's OS, not the machine running the browser.
  - Bundled channels (Telegram, WhatsApp, Discord, Slack, Signal, Email, X) appear on the Channels tab out of the box, even on a fresh node with nothing configured - registration is boot-time only and nothing connects until credentials exist and the account is enabled. Set `plugins.entries.<id>.enabled=false` to hide one. Twitch is bundled but opt-in (`plugins.entries.twitch.enabled=true`).
 ```
 
+**File**: `src/gateway/server-chat.agent-events.test.ts` (modified, +37/-0)
+```diff
+@@ -254,6 +254,43 @@ describe("agent event handler", () => {
+     resetAgentRunContextForTest();
+   });
+ 
++  it("keeps a successful preview receipt when output is stripped, and nothing else", () => {
++    const { broadcastToConnIds, toolEventRecipients, handler } = createHarness({
++      resolveSessionKeyForRun: () => "session-1",
++    });
++    registerAgentRunContext("run-preview", { sessionKey: "session-1", verboseLevel: "off" });
++    toolEventRecipients.add("run-preview", "conn-1");
++    const receipt = { content: [{ type: "text", text: '{"ok":true,"artifactId":"demo"}' }] };
++    const send = (seq: number, data: Record<string, unknown>) =>
++      handler({ runId: "run-preview", seq, stream: "tool", ts: Date.now(), data });
++
++    send(1, { phase: "result", name: "create_artifact", toolCallId: "p1", result: receipt });
++    send(2, {
++      phase: "result",
++      name: "create_artifact",
++      toolCallId: "p2",
++      isError: true,
++      result: { content: [{ type: "text", text: "failure detail" }] },
++    });
++    send(3, {
++      phase: "update",
++      name: "create_artifact",
++      toolCallId: "p3",
++      partialResult: { content: [{ type: "text", text: "partial" }] },
++    });
++    send(4, { phase: "result", name: "exec", toolCallId: "p4", result: receipt });
++
++    const sent = broadcastToConnIds.mock.calls.map(
++      (call) => (call[1] as { data: Record<string, unknown> }).data,
++    );
++    expect(sent).toHaveLength(4);
++    expect(sent[0].result).toEqual(receipt);
++    expect(sent[1].result).toBeUndefined();
++    expect(sent[2].partialResult).toBeUndefined();
++    expect(sent[3].result).toBeUndefined();
++    resetAgentRunContextForTest();
++  });
++
+   describe("tool output leases", () => {
+     function harness(verboseLevel: "off" | "on" | "full") {
+       let now = 1_000_000;
+```
+
+**File**: `src/gateway/server-chat.ts` (modified, +20/-1)
+```diff
+@@ -222,6 +222,23 @@ export type AgentEventHandlerOptions = {
+   toolOutputLeases?: ToolOutputLeases;
+ };
+ 
++const PREVIEW_TOOL_NAMES = new Set(["create_artifact", "create-artifact"]);
++
++/**
++ * A successful create_artifact result is a receipt, not output: the preview's
++ * id, title, type, version and revision hash, never its content. The Control UI
++ * opens the Computer pane from that receipt, and it holds an output lease only
++ * while the pane is already open, so stripping it left a new preview unopened.
++ */
++function isPreviewReceipt(data: Record<string, unknown> | undefined): boolean {
++  return (
++    data?.phase === "result" &&
++    data.isError !== true &&
++    typeof data.name === "string" &&
++    PREVIEW_TOOL_NAMES.has(data.name)
++  );
++}
++
+ export function createAgentEventHandler({
+   broadcast,
+   broadcastToConnIds,
+@@ -410,7 +427,9 @@ export function createAgentEventHandler({
+       isToolEvent && toolVerbose !== "full"
+         ? (() => {
+             const data = evt.data ? { ...evt.data } : {};
+-            delete data.result;
++            if (!isPreviewReceipt(evt.data)) {
++              delete data.result;
++            }
+             delete data.partialResult;
+             return sessionKey ? { ...evt, sessionKey, data } : { ...evt, data };
+           })()
+```
+
 #### Recent Merged Pull Requests:
+- **PR #468** (2026-12-20): fix(gateway): send the preview receipt to the UI so a new preview opens the pane (@VGIL77)
+- **PR #467** (2026-12-19): feat(ui): make delegated work reviewable, recoverable and easier to resume (@VGIL77)
 - **PR #466** (2026-12-19): fix(ui): open the Computer pane when the agent makes a preview (@VGIL77)
 - **PR #461** (2026-12-19): fix(agents): report actions only after their tool call, and do not run fresh scripts unasked (@VGIL77)
 - **PR #460** (2026-12-18): fix(deps): patch tar, markdown-it, body-parser, form-data and vitest advisories (@VGIL77)
 - **PR #459** (2026-12-18): chore(deps): bump the native group across 1 directory with 3 updates (@dependabot[bot])
-- **PR #457** (2026-12-18): Separate P2P network health from compute jobs, access and batches (@VGIL77)
-- **PR #456** (2026-12-18): chore(deps): bump the npm-minor-patch group with 37 updates (@dependabot[bot])
 
 ---
 
@@ -2046,60 +1787,66 @@ Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ui): open the Computer pane when the agent makes a preview
+## X. gateway): send the preview receipt to the UI so a new preview opens the pane
 
 **RULE**:
-When implementing operations in `desktop/renderer/src/components/chat/ArtifactChip.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `desktop/renderer/src/components/chat/ChatView.events.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4d9003ad`: ui): open the Computer pane when the agent makes a preview. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e7cac06e`: gateway): send the preview receipt to the UI so a new preview opens the pane. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `desktop/renderer/src/components/chat/ArtifactChip.tsx`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `desktop/renderer/src/components/chat/ChatView.events.test.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-import { useArtifactStore, type ArtifactType } from "../../stores/artifact-store";
-  /**
-   * What to show for a preview this page never saw being made, such as a turn
-   * loaded from history. Without it the chip renders only for known previews.
-   */
-  fallback?: { type: ArtifactType; title: string };
-  /** Text in place of the title, e.g. "Open preview". */
-  label?: string;
-}
 
-/** The id the gateway stores a preview under: the tool applies the same rule. */
-export function artifactIdFor(identifier: string): string {
-  return identifier.replace(/[^a-zA-Z0-9_-]/g, "_");
-}
+it("opens the pane from the receipt the gateway sends, and not from a stripped result", async () => {
+  render(<ChatView />);
+  await act(async () => {});
+  const own = { runId: "own", sessionKey: "agent:main:main", ts: 100, seq: 1 };
+  emit("agent", { ...own, stream: "lifecycle", data: { phase: "start" } });
+  const call = (toolCallId: string, result?: unknown) => {
+    emit("agent", {
+      ...own,
+      stream: "tool",
+      data: { phase: "start", toolCallId, name: "create_artifact", args: { identifier: "flow" } },
+    });
+    emit("agent", {
+      ...own,
+      stream: "tool",
+      data: { phase: "result", toolCallId, name: "create_artifact", isError: false, result },
+    });
+  };
 
-const ARTIFACT_TYPES: readonly ArtifactType[] = ["react", "html", "svg", "mermaid", "javascript"];
+  // A result with its output removed is no evidence that anything was saved.
+  call("t1");
+  expect(useArtifactStore.getState().artifacts.size).toBe(0);
+  expect(useUIStore.getState().toolPanelOpen).toBe(false);
 
-/** A recorded tool argument as an artifact type; anything else renders as html. */
-export function artifactTypeOf(value: unknown): ArtifactType {
-  return ARTIFACT_TYPES.find((type) => type === value) ?? "html";
-export function ArtifactChip({ artifactId, fallback, label }: ArtifactChipProps) {
-  const known = useArtifactStore((s) => s.artifacts.get(artifactId));
-  const upsertArtifact = useArtifactStore((s) => s.upsertArtifact);
-  const artifact = known ?? fallback;
-    if (!known && fallback) {
-      const now 
+  // The shape the gateway sends while the pane is closed: content blocks around the receipt.
+  const receipt = {
+    ok: true,
+    artifactId: "flow",
+    version: 1,
+    revision: "a".repeat(64),
+    updated: false,
+    type: "html",
+    title: "Neural Flow Field",
+  };
+  call("t2", {
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-import { useArtifactStore, type Artifact } from "../../stores/artifact-store";
-export function ArtifactChip({ artifactId }: ArtifactChipProps) {
-  const artifact = useArtifactStore((s) => s.artifacts.get(artifactId));
-  }, [artifactId, openArtifact, setToolPanelOpen]);
-      <span className="max-w-[200px] truncate font-medium">{artifact.title}</span>
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4d9003ad` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e7cac06e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

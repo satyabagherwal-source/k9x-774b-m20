@@ -20512,3 +20512,5 @@
 | `CYCLE-20261220-DKLO` | `2026-12-20T02:32:28.812Z` | `AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf-learnings.md` | Yes (`9c0e1a98...`) |
 | `CYCLE-20261220-DQBC` | `2026-12-20T02:32:36.216Z` | `callstack/react-native-paper` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15077` | Yes (`51f0149b...`) |
 | `CYCLE-20261220-DY0D` | `2026-12-20T02:32:46.189Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15078` | Yes (`72b4c986...`) |
+| `CYCLE-20261220-THGN` | `2026-12-20T02:44:51.239Z` | `speridlabs/iris-3b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-speridlabs-iris-3b-learnings.md` | Yes (`c7b8fc19...`) |
+| `CYCLE-20261220-TVCH` | `2026-12-20T02:45:09.233Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15079` | Yes (`ff22668d...`) |

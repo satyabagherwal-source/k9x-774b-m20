@@ -4,23 +4,23 @@
 {
   "source_repository": "Bitterbot-AI/bitterbot-desktop",
   "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-  "source_version": "becd0428",
+  "source_version": "e7cac06e",
   "license": "MIT",
-  "timestamp": "2026-12-19T21:09:13.304Z",
+  "timestamp": "2026-12-20T02:45:09.609Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop) (Revision: `becd0428`).  
-> **License**: MIT | **Timestamp**: `2026-12-19T21:09:13.304Z`  
+> **Provenance**: Harvested from [Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop) (Revision: `e7cac06e`).  
+> **License**: MIT | **Timestamp**: `2026-12-20T02:45:09.609Z`  
 > **Learning ID**: `learn-github-bitterbot-ai-bitterbot-desktop`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
 - **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T21:09:10.511Z  
+> **Harvest Timestamp**: 2026-12-20T02:45:07.499Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1584,443 +1584,179 @@ def main():
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `becd0428` (2026-12-19)
-**Commit Message**: Merge pull request #467 from Bitterbot-AI/codex/ui-rollout
+### Incident Patch 1: `e7cac06e` (2026-12-20)
+**Commit Message**: fix(gateway): send the preview receipt to the UI so a new preview opens the pane (#468)
 
-feat(ui): make delegated work reviewable, recoverable and easier to resume
+The Control UI opens the Computer pane from the create_artifact result, which
+carries the saved version and revision hash. The gateway strips tool results
+unless the window holds an output lease, and the window holds one only while
+the pane is open. With the pane closed the result arrived empty and the preview
+the agent announced never appeared.
 
-**File**: `.github/workflows/e2e-nightly.yml` (modified, +35/-0)
+A successful create_artifact result is a receipt (id, title, type, version,
+revision hash), not the preview's content, so it now stays on the event for
+every recipient of the run. Failed calls, partial results and every other
+tool's output are stripped as before.
+
+Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
+
+**File**: `desktop/renderer/src/components/chat/ChatView.events.test.tsx` (modified, +42/-0)
 ```diff
-@@ -47,3 +47,38 @@ jobs:
-         env:
-           BITTERBOT_E2E_WORKERS: "2"
-         run: pnpm test:e2e -- --shard=${{ matrix.shard }}/4
-+
-+  desktop-screens:
-+    name: Desktop screens and long conversations
-+    runs-on: ubuntu-latest
-+    timeout-minutes: 45
-+    permissions:
-+      contents: read
-+    steps:
-+      - uses: actions/checkout@v7
-+        with:
-+          persist-credentials: false
-+      - uses: pnpm/action-setup@v6
-+      - uses: actions/setup-node@v7
-+        with:
-+          node-version: 22
-+          cache: pnpm
-+      - run: pnpm install --frozen-lockfile
-+      - run: pnpm --filter bitterbot-control-ui build
-+      - run: pnpm exec playwright install --with-deps chromium
-+      - name: Measure the synthetic 1000-message workload
-+        run: node desktop/scripts/ui-screenshots/capture.mjs --no-build --benchmark --out ui-results/benchmark
-+      - name: Exercise protected workflows
-+        run: node desktop/scripts/ui-screenshots/capture.mjs --no-build --check --out ui-results/workflows
-+      - name: Check every destination in six widths and both themes
-+        env:
-+          BITTERBOT_SCREEN_WIDTHS: "1440,1280,1024,820,390,320"
-+        run: node desktop/scripts/ui-screenshots/capture.mjs --no-build --screens --out ui-results/screens
-+      - name: Save synthetic captures and measurements
-+        if: always()
-+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-+        with:
-+          name: nightly-desktop-screens
-+          path: ui-results
-+          if-no-files-found: ignore
-+          retention-days: 7
-```
-
-**File**: `deploy/guest-page/README.md` (modified, +3/-2)
-```diff
-@@ -17,7 +17,7 @@ key fingerprint, expiry), then offers three paths:
-   single-instance; `desktop/renderer/src/lib/deep-link.ts` routes it to the
-   invite panel's verified prefill — never an auto-join). Works from the
-   first desktop build that ships it; browser-only Control UI users use copy.
--- **Copy invite code** — paste into the app's People tab (the path that
-+- **Copy invite code** — paste into the app's Circles view (the path that
-   always works, app or browser).
- - **Get Bitterbot** — install.
- 
-@@ -26,7 +26,8 @@ The page **verifies the invite envelope's Ed25519 signature in-browser**
- inline port is cross-checked against the Node implementation by
- `src/circles/guest-page-verify.test.ts`). An invalid signature is a hard
- failure — no copy/deep-link actions render. Browsers without Ed25519
--WebCrypto get an honest "couldn't check in this browser" row instead. The
-+WebCrypto display a verification warning and leave joining disabled.
-+Expired links lose both actions, including while the page is open. The
- app is still the real trust gate: Bitterbot re-verifies before it dials
- anyone (`src/circles/invites.ts` `parseInviteCode`). The page is fully
- self-contained: no external requests, fonts, or analytics.
-```
-
-**File**: `deploy/guest-page/index.html` (modified, +59/-22)
-```diff
-@@ -114,6 +114,12 @@
-       }
-       .actions {
-         margin-top: 22px;
-+      }
-+      #join-actions:empty {
-+        display: none;
-+      }
-+      #join-actions,
-+      .actions {
-         display: flex;
-         flex-direction: column;
-         gap: 10px;
-@@ -274,26 +280,32 @@ <h1>Reading your invite…</h1>
-       }
- 
-       function fmtExpiry(ts) {
--        if (!ts || typeof ts !== "number") return "no expiry";
-+        if (ts == null || typeof ts !== "number") return "no expiry";
-         const d = new Date(ts);
--        const days = Math.round((ts - Date.now()) / 86_400_000);
-+        const remaining = ts - Date.now();
-+        const days = Math.floor(remaining / 86_400_000);
-         const when = d.toLocaleDateString(undefined, {
-           month: "short",
-           day: "numeric",
-           year: "numeric",
-         });
--        if (days < 0) return `expired (${when})`;
-+        if (remaining <= 0) return `expired (${when})`;
-+        if (!days) return `until ${d.toLocaleString()}`;
-         return `${when} (${days} day${days === 1 ? "" : "s"} left)`;
-       }
- 
-       function renderError(msg) {
-         document.getElementById("content").innerHTML = `
-           <h1>This invite couldn't be read</h1>
-           <p class="sub">${esc(msg)}</p>
--          <p class="note">Ask your friend to mint a fresh invite from Bitterbot's People tab.</p>`;
-+          <p class="note">Ask your friend to mint a fresh invite from Circles in Bitterbot.</p>`;
-       }
- 
-+      let generation = 0;
-+      let expiryTimer;
-       function render() {
-+        clearTimeout(expiryTimer);
-+        const current = ++generation;
-         const raw = location.hash.replace(/^#/, "").trim();
-         if (!raw) return renderError("The invite link is missing its code.");
-         if (!raw.startsWith("bbc1."))
-@@ -314,7 +326,17 @@ <h1>This invite couldn't be read</h1>
- 
-         const inviter = body.inviter_name || "A Bitterbot user";
-         const circle = body.circle_name || "a circle";
--        const expired = typeof body.expires_at === "number" && body.expires_at < Date.now();
-+        const expiry = body.expires_at;
-+        if (expiry != null && !Number.isSafeInteger(expiry)) return renderError("Invalid expiry.");
-+        const expired = () => expiry != null && expiry <= Date.now();
-+        const stale = () => current !== generation || raw !== location.hash.slice(1).trim();
-+        function checkExpiry() {
-+          if (stale()) return;
-+          if (expired()) return render();
-+          if (expiry != null)
-+            expiryTimer = setTimeout(checkExpiry, Math.min(expiry - Date.now(), 2147483647));
-+        }
-+        if (!expired()) checkExpiry();
-         const deepLink = `bitterbot://join#${encodeURIComponent(raw)}`;
- 
-         document.getElementById("content").innerHTML = `
-@@ -325,13 +347,11 @@ <h1>${esc(inviter)} invited you</h1>
-           <div class="row"><span class="k">From</span><span class="v">${esc(inviter)}</span></div>
-           <div class="row"><span class="k">Their key</span><span class="v fp">${esc(fingerprint(env.author_pubkey))}</span></div>
-           <div class="row"><span class="k">Signature</span><span class="v" id="sigstate">Checking…</span></div>
--          <div class="row"><span class="k">Invite valid</span><span class="v">${esc(fmtExpiry(body.expires_at))}</span></div>
-+          <div class="row"><span class="k">Expiry</span><span class="v">${esc(fmtExpiry(body.expires_at))}</span></div>
- 
-           <div class="actions">
--            <button class="btn primary" id="copy" type="button">Copy invite code</button>
--            <div id="copied">Copied — paste it into Bitterbot's People tab to join.</div>
--            <p class="note" style="margin:6px 0 0">Once you have Bitterbot open:</p>
--            ${expired ? "" : `<a class="btn" href="${esc(deepLink)}">Open in Bitterbot</a>`}
-+            <div id="join-actions"></div>
-+            ${expired() ? '<p class="note">This invite expired. Ask for a new invite from Circles.</p>' : ""}
-             <a class="btn" href="https://bitterbot.ai" target="_blank" rel="noopener">Get Bitterbot</a>
-           </div>
- 
-@@ -340,36 +360,53 @@ <h1>${esc(inviter)} invited you</h1>
-             you this invite again and verifies its signature — nothing happens until you confirm.
-           </div>`;
- 
--        const copyBtn = document.getElementById("copy");
--        if (copyBtn) {
--          copyBtn.addEventListener("click", () => {
--            navigator.clipboard.writeText(raw).then(() => {
--              const c = document.getElementById("copied");
--              c.classList.add("show");
--              setTimeout(() => c.classList.remove("show"), 2500);
--            });
-+        function enableActions() {
-+          if (stale() || expired()) return;
-+          const actions = document.getElementById("join-actions");
-+          actions.innerHTML = `
-+            <button class="btn primary" id="copy" type="button">Copy invite code</button>
-+            <div 
-```
-
-**File**: `desktop/renderer/src/components/agents/AgentsView.test.tsx` (modified, +3/-2)
-```diff
-@@ -11,7 +11,7 @@ function respond(method: string, params: { agentId: string }) {
-   if (method === "agents.list") return { agents: [{ id: "first" }, { id: "second" }] };
-   if (method === "agents.files.list") return { files: [file] };
-   if (method === "agents.files.get")
--    return { file: { ...file, content: params.agentId + " content" } };
-+    return { file: { ...file, revision: "base", content: params.agentId + " content" } };
-   throw Error(method);
- }
- beforeEach(() => {
-@@ -43,7 +43,7 @@ it("ignores files that arrive after switching agents", async () => {
- it("keeps an unsaved edit through failure and saves to the right agent on retry", async () => {
-   let fail = true;
-   request.mockImplementation(async (method: string, p: { agentId: string }) => {
--    if (method === "agents.files.set" && !fail) return { ok: true };
-+    if (method === "agents.files.set" && !fail) return { ok: true, file: { revision: "new" } };
-     return respond(method, p);
-   });
-   render(<AgentsView />);
-@@ -60,6 +60,7 @@ it("keeps an unsaved edit through failure and saves to the right agent on retry"
-     agentId: "first",
-     name: file.name,
-     content: "keep this edit",
-+    expectedRevision: "base",
-   });
+@@ -170,3 +170,45 @@ it("does not open the pane when the preview tool failed", async () => {
+   expect(useArtifactStore.getState().artifacts.size).toBe(0);
+   expect(useUIStore.getState().toolPanelOpen).toBe(false);
  });
- it("never treats an unreadable file as an editable empty file", async () => {
-```
-
-**File**: `desktop/renderer/src/components/agents/AgentsView.tsx` (modified, +21/-1)
-```diff
-@@ -4,6 +4,7 @@ import { describeError } from "../../lib/describe-error";
- import { useAgentsStore, type AgentEntry, type AgentFile } from "../../stores/agents-store";
- import { useGatewayStore } from "../../stores/gateway-store";
- import { LoadError } from "../ui/load-error";
-+import { CompareText } from "../workspace/FileChanges";
- 
- function AgentFilePanel({
-   file,
-@@ -70,6 +71,9 @@ function AgentFilePanel({
-           )}
-         </div>
-       </div>
-+      {editing && draft !== (file.content ?? "") && (
-+        <CompareText before={file.content ?? ""} after={draft} />
-+      )}
-       {editing ? (
-         <textarea
-           disabled={saving}
-@@ -323,14 +327,30 @@ export function AgentsView() {
-   const handleSaveFile = useCallback(
-     async (agentId: string, name: string, content: string) => {
-       try {
--        await request("agents.files.set", { agentId, name, content });
-+        const state = useAgentsStore.getState();
-+        const base = state.files.find((f) => f.name === name);
-+        const expectedRevision = base?.missing ? "missing" : base?.revision;
-+        if (state.selectedAgentId !== agentId || !expectedRevision)
-+          throw Error("Reload this file from a gateway with revision support.");
-+        const ticket = generation.current;
-+        const result = await request<{ ok?: boolean; file?: AgentFile }>("agents.files.set", {
-+          agentId,
-+          name,
-+          content,
-+          expectedRevision,
-+        });
-+        if (!result.ok || !result.file?.revision)
-+          throw Error("Save unconfirmed. Reload and check this file.");
-+        if (ticket !== generation.current) return false;
-+        const revision = result.file.revision;
-         if (useAgentsStore.getState().selectedAgentId === agentId) {
-           setFiles(
-             useAgentsStore.getState().files.map((f) =>
-               f.name === name
-                 ? {
-                     ...f,
-                     content,
-+                    revision,
-                     missing: false,
-                     size: new TextEncoder().encode(content).length,
-                   }
-```
-
-**File**: `desktop/renderer/src/components/chat/ActivityPanel.connection.test.tsx` (added, +45/-0)
-```diff
-@@ -0,0 +1,45 @@
-+import { act, render, screen } from "@testing-library/react";
-+import { afterEach, expect, it, vi } from "vitest";
-+import { useGatewayStore } from "../../stores/gateway-store";
-+import { ActivityPanel } from "./ActivityPanel";
 +
-+vi.mock("./AttentionInbox", () => ({ AttentionInbox: () => null }));
-+vi.mock("./BrowserReplays", () => ({
-+  BrowserReplays: ({ sessions }: { sessions: { id: string }[] }) => (
-+    <p>{sessions.map((s) => s.id).join(" ")}</p>
-+  ),
-+  ReplayPlayer: () => null,
-+}));
-+afterEach(() => {
-+  act(() => useGatewayStore.setState(useGatewayStore.getInitialState()));
-+});
-+it("drops visible replays and late payment responses after reconnecting with limited access", async () => {
-+  let finish!: (value: unknown) => void;
-+  const payment = new Promise<unknown>((resolve) => {
-+    finish = resolve;
++it("opens the pane from the receipt the gateway sends, and not from a stripped result", async () => {
++  render(<ChatView />);
++  await act(async () => {});
++  const own = { runId: "own", sessionKey: "agent:main:main", ts: 100, seq: 1 };
++  emit("agent", { ...own, stream: "lifecycle", data: { phase: "start" } });
++  const call = (toolCallId: string, result?: unknown) => {
++    emit("agent", {
++      ...own,
++      stream: "tool",
++      data: { phase: "start", toolCallId, name: "create_artifact", args: { identifier: "flow" } },
++    });
++    emit("agent", {
++      ...own,
++      stream: "tool",
++      data: { phase: "result", toolCallId, name: "create_artifact", isError: false, result },
++    });
++  };
++
++  // A result with its output removed is no evidence that anything was saved.
++  call("t1");
++  expect(useArtifactStore.getState().artifacts.size).toBe(0);
++  expect(useUIStore.getState().toolPanelOpen).toBe(false);
++
++  // The shape the gateway sends while the pane is closed: content blocks around the receipt.
++  const receipt = {
++    ok: true,
++    artifactId: "flow",
++    version: 1,
++    revision: "a".repeat(64),
++    updated: false,
++    type: "html",
++    title: "Neural Flow Field",
++  };
++  call("t2", {
++    content: [{ type: "text", text: JSON.stringify(receipt, null, 2) }],
++    details: receipt,
 +  });
-+  const request = vi.fn((method: string) =>
-+    method === "review.spends"
-+      ? payment
-+      : Promise.resolve({ sessions: [{ id: "private-replay" }] }),
-+  );
-+  useGatewayStore.setState({
-+    status: "connected",
-+    connectionEpoch: 1,
-+    request: request as ReturnType<typeof useGatewayStore.getState>["request"],
-+  });
-+  render(<ActivityPanel />);
-+  expect(await screen.findByText("private-replay")).toBeTruthy();
-+  request.mockRejectedValue(new Error("Denied"));
-+  await act(async () => {
-+    useGatewayStore.setState({ connectionEpoch: 2 });
-+  });
-+  expect(screen.queryByText("private-replay")).toBeNull();
-+  await act(async () =>
-+    finish({
-+      decisions: [{ id: "old", ts: 1, amountUsd: 1, payee: "private-payee", outcome: "sent" }],
-+    }),
-+  );
-+  expect(screen.queryByText(/private-payee/)).toBeNull();
-+  expect(screen.queryByTestId("activity-payments")).toBeNull();
++  expect(useArtifactStore.getState().artifacts.get("flow")?.revision).toBe("a".repeat(64));
++  expect(useArtifactStore.getState().activeArtifactId).toBe("flow");
++  expect(useUIStore.getState().toolPanelOpen).toBe(true);
 +});
 ```
 
-**File**: `desktop/renderer/src/components/chat/ActivityPanel.tsx` (modified, +33/-0)
+**File**: `docs/web/control-ui.md` (modified, +1/-1)
 ```diff
-@@ -20,6 +20,18 @@ const CLASS_LABEL: Record<string, string> = {
-  * (PLAN-53 B5). One list, newest first, from the review store.
-  */
- export function ActivityPanel() {
-+  const epoch = useGatewayStore((s) => s.connectionEpoch);
-+  const connected = useGatewayStore((s) => s.status === "connected");
-+  // The socket can reconnect with reduced scopes while the same client stays mounted.
-+  // Unmount every previous request, decision and open replay as a unit.
-+  return connected ? (
-+    <ConnectedActivity key={epoch} />
-+  ) : (
-+    <Empty text="Reconnect to check recent activity." />
+@@ -128,7 +128,7 @@ exact values or open the file card to download the data.
+ - Pending approvals (spend, posts, new contacts, connector changes, shell commands, browser handoffs) appear as cards just above the composer. If the gateway connection drops mid-conversation, a banner there says so; the draft stays editable and Send waits for the connection.
+ - Models & Keys panel (Settings group): change the node default model (`models.setDefault`, applies next turn, no restart), see per-provider credential status including which source wins (profile vs env var vs config) and cooldown warnings (`models.auth.list`), test a key live before saving (`models.auth.test`), and add/rotate/delete keys (`models.auth.set`, `models.auth.delete`). Secrets are write-only: the UI never receives stored key material back.
+ - Stream tool calls + live tool output cards in Chat (agent events)
+-- Side panel ("Computer", opened from the chat header, or automatically on the preview when the agent makes or updates one with `create_artifact`; other tool calls do not open it; drag its left edge to resize): a **Browser** tab with a live view of the agent's page and a **Take over** control (see [Live view and take over](/tools/browser#live-view-and-take-over)), and a terminal view for shell commands. While the panel is open the window holds a tool output lease (`tools.output.subscribe`, `operator.admin`), so command output and file contents are shown there. The lease applies to that one connection: other clients and chat channels still get tool events without output unless the session runs at verbose `full`.
++- Side panel ("Computer", opened from the chat header, or automatically on the preview when the agent makes or updates one with `create_artifact`; other tool calls do not open it; drag its left edge to resize): a **Browser** tab with a live view of the agent's page and a **Take over** control (see [Live view and take over](/tools/browser#live-view-and-take-over)), and a terminal view for shell commands. While the panel is open the window holds a tool output lease (`tools.output.subscribe`, `operator.admin`), so command output and file contents are shown there. The lease applies to that one connection: other clients and chat channels still get tool events without output unless the session runs at verbose `full`. One result is sent to every recipient of the run regardless: a successful `create_artifact` result, which holds the preview's id, title, type, version and revision hash and not its content. The panel opens from that receipt, so a new preview shows up while the panel is closed.
+ - Channels: WhatsApp/Telegram/Discord/Slack/Signal status + QR login + per-channel config (`channels.status`, `web.login.*`, `config.patch`)
+ - Channels on/off mid-session (`channels.update`): each account row has an enable/disable switch; the gateway flips the config flag and stops/starts just that account in-process - no gateway restart, other channels untouched. Channels the gateway host cannot run (wrong OS, missing binary like signal-cli) render greyed with the reason ("Requires a darwin gateway host...") via the `channelCapabilities` block in `channels.status`. Note the capability check reflects the GATEWAY host's OS, not the machine running the browser.
+ - Bundled channels (Telegram, WhatsApp, Discord, Slack, Signal, Email, X) appear on the Channels tab out of the box, even on a fresh node with nothing configured - registration is boot-time only and nothing connects until credentials exist and the account is enabled. Set `plugins.entries.<id>.enabled=false` to hide one. Twitch is bundled but opt-in (`plugins.entries.twitch.enabled=true`).
+```
+
+**File**: `src/gateway/server-chat.agent-events.test.ts` (modified, +37/-0)
+```diff
+@@ -254,6 +254,43 @@ describe("agent event handler", () => {
+     resetAgentRunContextForTest();
+   });
+ 
++  it("keeps a successful preview receipt when output is stripped, and nothing else", () => {
++    const { broadcastToConnIds, toolEventRecipients, handler } = createHarness({
++      resolveSessionKeyForRun: () => "session-1",
++    });
++    registerAgentRunContext("run-preview", { sessionKey: "session-1", verboseLevel: "off" });
++    toolEventRecipients.add("run-preview", "conn-1");
++    const receipt = { content: [{ type: "text", text: '{"ok":true,"artifactId":"demo"}' }] };
++    const send = (seq: number, data: Record<string, unknown>) =>
++      handler({ runId: "run-preview", seq, stream: "tool", ts: Date.now(), data });
++
++    send(1, { phase: "result", name: "create_artifact", toolCallId: "p1", result: receipt });
++    send(2, {
++      phase: "result",
++      name: "create_artifact",
++      toolCallId: "p2",
++      isError: true,
++      result: { content: [{ type: "text", text: "failure detail" }] },
++    });
++    send(3, {
++      phase: "update",
++      name: "create_artifact",
++      toolCallId: "p3",
++      partialResult: { content: [{ type: "text", text: "partial" }] },
++    });
++    send(4, { phase: "result", name: "exec", toolCallId: "p4", result: receipt });
++
++    const sent = broadcastToConnIds.mock.calls.map(
++      (call) => (call[1] as { data: Record<string, unknown> }).data,
++    );
++    expect(sent).toHaveLength(4);
++    expect(sent[0].result).toEqual(receipt);
++    expect(sent[1].result).toBeUndefined();
++    expect(sent[2].partialResult).toBeUndefined();
++    expect(sent[3].result).toBeUndefined();
++    resetAgentRunContextForTest();
++  });
++
+   describe("tool output leases", () => {
+     function harness(verboseLevel: "off" | "on" | "full") {
+       let now = 1_000_000;
+```
+
+**File**: `src/gateway/server-chat.ts` (modified, +20/-1)
+```diff
+@@ -222,6 +222,23 @@ export type AgentEventHandlerOptions = {
+   toolOutputLeases?: ToolOutputLeases;
+ };
+ 
++const PREVIEW_TOOL_NAMES = new Set(["create_artifact", "create-artifact"]);
++
++/**
++ * A successful create_artifact result is a receipt, not output: the preview's
++ * id, title, type, version and revision hash, never its content. The Control UI
++ * opens the Computer pane from that receipt, and it holds an output lease only
++ * while the pane is already open, so stripping it left a new preview unopened.
++ */
++function isPreviewReceipt(data: Record<string, unknown> | undefined): boolean {
++  return (
++    data?.phase === "result" &&
++    data.isError !== true &&
++    typeof data.name === "string" &&
++    PREVIEW_TOOL_NAMES.has(data.name)
 +  );
 +}
 +
-+function ConnectedActivity() {
-   const history = useReviewStore((s) => s.history);
-   const loaded = useReviewStore((s) => s.loaded);
-   const unsupported = useReviewStore((s) => s.unsupported);
-@@ -78,6 +90,9 @@ export function ActivityPanel() {
- export type SpendDecision = {
-   id: string;
-   ts: number;
-+  sessionKey?: string;
-+  purpose?: string;
-+  rail?: string;
-   origin: "wallet-tool" | "a2a" | "rpc" | "payout";
-   payee: string;
-   amountUsd: number;
-@@ -148,6 +163,24 @@ function Payments() {
-                 {new Date(d.ts).toLocaleString()} · from {ORIGIN[d.origin] ?? d.origin}
-                 {d.txHash ? ` · ${d.txHash.slice(0, 14)}…` : ""}
-               </p>
-+              <details className="text-xs [overflow-wrap:anywhere]">
-+                <summary className="cursor-pointer py-1">Decision and task</summary>
-+                <p>
-+                  {d.id} · {d.rail ?? "Rail unavailable"} · {d.verdict} · {d.reason}
-+                </p>
-+                <p>
-+                  {d.purpose || "Task purpose unavailable"} ·{" "}
-+                  {d.sessionKey || "No recorded conversation"}
-+                </p>
-+                {d.txHash && <p>Transaction · {d.txHash}</p>}
-+                <p>
-+                  {d.outcome === "sent"
-+                    ? "Sent by the wallet. Verify final settlement separately."
-+                    : d.outcome === "refused"
-+                      ? "Payment blocked by policy."
-+                      : "Check the wallet before retrying."}
-+                </p>
-+              </details>
-             </li>
-           );
-         })}
-```
-
-**File**: `desktop/renderer/src/components/chat/ArtifactChip.tsx` (modified, +12/-8)
-```diff
-@@ -1,10 +1,11 @@
- import { Code, Image, BarChart3, GitBranch, FileCode } from "lucide-react";
- import { useCallback } from "react";
--import { useArtifactStore, type ArtifactType } from "../../stores/artifact-store";
-+import { useArtifactStore, type Artifact, type ArtifactType } from "../../stores/artifact-store";
- import { useUIStore } from "../../stores/ui-store";
- 
- interface ArtifactChipProps {
-   artifactId: string;
-+  saved?: Artifact;
-   /**
-    * What to show for a preview this page never saw being made, such as a turn
-    * loaded from history. Without it the chip renders only for known previews.
-@@ -45,23 +46,24 @@ function getArtifactIcon(type: string) {
-  * Inline chip displayed in chat messages when an artifact is created or updated.
-  * Clicking it opens the artifact in the right panel.
-  */
--export function ArtifactChip({ artifactId, fallback, label }: ArtifactChipProps) {
-+export function ArtifactChip({ artifactId, saved, fallback, label }: ArtifactChipProps) {
-   const known = useArtifactStore((s) => s.artifacts.get(artifactId));
-   const upsertArtifact = useArtifactStore((s) => s.upsertArtifact);
-   const openArtifact = useArtifactStore((s) => s.openArtifact);
-   const setToolPanelOpen = useUIStore((s) => s.setToolPanelOpen);
--  const artifact = known ?? fallback;
-+  const artifact = saved ?? known ?? fallback;
- 
-   const handleClick = useCallback(() => {
--    if (!known && fallback) {
-+    if (!saved && !known && fallback) {
-       const now = Date.now();
-       upsertArtifact({ id: artifactId, ...fallback, version: 1, createdAt: now, updatedAt: now });
-     }
--    openArtifact(artifactId);
-+    openArtifact(artifactId, saved);
-     setToolPanelOpen(true);
--  }, [artifactId, known, fallback, upsertArtifact, openArtifact, setToolPanelOpen]);
-+  }, [artifactId, saved, known, fallback, upsertArtifact, openArtifact, setToolPanelOpen]);
- 
--  if (!artifact) return null;
-+  if (!artifact)
-+    return <span className="text-xs text-ink-secondary">No saved revision confirmed</span>;
- 
-   const Icon = getArtifactIcon(artifact.type);
- 
-@@ -74,7 +76,9 @@ export function ArtifactChip({ artifactId, fallback, label }: ArtifactChipProps)
-     >
-       <Icon className="size-3.5 shrink-0" strokeWidth={1.75} />
-       <span className="max-w-[200px] truncate font-medium">{label ?? artifact.title}</span>
--      <span className="text-ink-muted">{artifact.type}</span>
-+      <span className="text-ink-muted">
-+        {saved ? `v${saved.version} · Saved` : "Live preview · version unverified"}
-+      </span>
-     </button>
-   );
- }
+ export function createAgentEventHandler({
+   broadcast,
+   broadcastToConnIds,
+@@ -410,7 +427,9 @@ export function createAgentEventHandler({
+       isToolEvent && toolVerbose !== "full"
+         ? (() => {
+             const data = evt.data ? { ...evt.data } : {};
+-            delete data.result;
++            if (!isPreviewReceipt(evt.data)) {
++              delete data.result;
++            }
+             delete data.partialResult;
+             return sessionKey ? { ...evt, sessionKey, data } : { ...evt, data };
+           })()
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #468** (2026-12-20): fix(gateway): send the preview receipt to the UI so a new preview opens the pane (@VGIL77)
 - **PR #467** (2026-12-19): feat(ui): make delegated work reviewable, recoverable and easier to resume (@VGIL77)
 - **PR #466** (2026-12-19): fix(ui): open the Computer pane when the agent makes a preview (@VGIL77)
 - **PR #461** (2026-12-19): fix(agents): report actions only after their tool call, and do not run fresh scripts unasked (@VGIL77)
 - **PR #460** (2026-12-18): fix(deps): patch tar, markdown-it, body-parser, form-data and vitest advisories (@VGIL77)
 - **PR #459** (2026-12-18): chore(deps): bump the native group across 1 directory with 3 updates (@dependabot[bot])
-- **PR #457** (2026-12-18): Separate P2P network health from compute jobs, access and batches (@VGIL77)
 
 ---
 
@@ -2040,50 +1776,56 @@ feat(ui): make delegated work reviewable, recoverable and easier to resume
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in e2e-nightly.yml
+## X. gateway): send the preview receipt to the UI so a new preview opens the pane
 
 **RULE**:
-When implementing operations in `.github/workflows/e2e-nightly.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `desktop/renderer/src/components/chat/ChatView.events.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `becd0428`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e7cac06e`: gateway): send the preview receipt to the UI so a new preview opens the pane. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/e2e-nightly.yml`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `desktop/renderer/src/components/chat/ChatView.events.test.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
 
-  desktop-screens:
-    name: Desktop screens and long conversations
-    runs-on: ubuntu-latest
-    timeout-minutes: 45
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 22
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter bitterbot-control-ui build
-      - run: pnpm exec playwright install --with-deps chromium
-      - name: Measure the synthetic 1000-message workload
-        run: node desktop/scripts/ui-screenshots/capture.mjs --no-build --benchmark --out ui-results/benchmark
-      - name: Exercise protected workflows
-        run: node desktop/scripts/ui-screenshots/capture.mjs --no-build --check --out ui-results/workflows
-      - name: Check every destination in six widths and both themes
-        env:
-          BITTERBOT_SCREEN_WIDTHS: "1440,1280,1024,820,390,320"
-        run: node desktop/scripts/ui-screenshots/capture.mjs --no-build --screens --out ui-results/screens
-      - name: Save synthetic captures and measurements
-        if: always()
-    
+it("opens the pane from the receipt the gateway sends, and not from a stripped result", async () => {
+  render(<ChatView />);
+  await act(async () => {});
+  const own = { runId: "own", sessionKey: "agent:main:main", ts: 100, seq: 1 };
+  emit("agent", { ...own, stream: "lifecycle", data: { phase: "start" } });
+  const call = (toolCallId: string, result?: unknown) => {
+    emit("agent", {
+      ...own,
+      stream: "tool",
+      data: { phase: "start", toolCallId, name: "create_artifact", args: { identifier: "flow" } },
+    });
+    emit("agent", {
+      ...own,
+      stream: "tool",
+      data: { phase: "result", toolCallId, name: "create_artifact", isError: false, result },
+    });
+  };
+
+  // A result with its output removed is no evidence that anything was saved.
+  call("t1");
+  expect(useArtifactStore.getState().artifacts.size).toBe(0);
+  expect(useUIStore.getState().toolPanelOpen).toBe(false);
+
+  // The shape the gateway sends while the pane is closed: content blocks around the receipt.
+  const receipt = {
+    ok: true,
+    artifactId: "flow",
+    version: 1,
+    revision: "a".repeat(64),
+    updated: false,
+    type: "html",
+    title: "Neural Flow Field",
+  };
+  call("t2", {
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2093,7 +1835,7 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `becd0428` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e7cac06e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

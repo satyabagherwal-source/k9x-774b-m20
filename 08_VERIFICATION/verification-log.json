@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-VKXR",
-    "timestamp": "2026-12-18T05:31:06.303Z",
-    "repository": "Ekam/Libra-TTS",
-    "learningId": "learn-huggingface-ekam-libra-tts",
-    "contentHash": "8006f1e8018274f99727cf8308597f6ca785533436024d017887f1cc66d3d413",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-VWGD",
-    "timestamp": "2026-12-18T05:31:21.229Z",
-    "repository": "weaviate/weaviate",
-    "learningId": "learn-github-weaviate-weaviate",
-    "contentHash": "df54205734cacd0753d8e7b74de83deb71ec6670d48a02b4938ed3b5bdf28f73",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-9EL0",
     "timestamp": "2026-12-18T05:41:51.252Z",
     "repository": "oracomputing/Inkling-2-Mini-Ora-GGUF",
@@ -7490,6 +7460,36 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "72b4c98606996e394b947d4311577b845cbe5c66628e2ce943d2f263eed88a90",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-THGN",
+    "timestamp": "2026-12-20T02:44:51.239Z",
+    "repository": "speridlabs/iris-3b",
+    "learningId": "learn-huggingface-speridlabs-iris-3b",
+    "contentHash": "c7b8fc19af00bcbf0ae4732b46983411f24e3fdc5f0d399a32ccea7c1f0e1f71",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-TVCH",
+    "timestamp": "2026-12-20T02:45:09.233Z",
+    "repository": "Bitterbot-AI/bitterbot-desktop",
+    "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
+    "contentHash": "ff22668dbfb2019bd5ef2e9462117f69f2479c002caf7e5ad5bd032a7f456138",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

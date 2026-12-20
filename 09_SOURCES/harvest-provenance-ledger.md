@@ -20545,3 +20545,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-atomicchat-qwen-image-2-1-turbo-uncensored-gguf` | `https://huggingface.co/AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2026-12-20T02:32:28.816Z |
 | `learn-github-callstack-react-native-paper` | `https://github.com/callstack/react-native-paper` | `0df5e655` | Multi-dimensional audit evidence | 2026-12-20T02:32:36.221Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `d4e345d8` | Multi-dimensional audit evidence | 2026-12-20T02:32:46.195Z |
+| `learn-huggingface-speridlabs-iris-3b` | `https://huggingface.co/speridlabs/iris-3b` | `hf-speridl` | Multi-dimensional audit evidence | 2026-12-20T02:44:51.245Z |
+| `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `e7cac06e` | Multi-dimensional audit evidence | 2026-12-20T02:45:09.240Z |

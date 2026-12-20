@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T02:32:46.202Z",
-  "total_cycles_completed": 19272,
-  "total_learnings_persisted": 19272,
-  "total_rules_promoted": 16310,
+  "last_updated": "2026-12-20T02:45:09.246Z",
+  "total_cycles_completed": 19274,
+  "total_learnings_persisted": 19274,
+  "total_rules_promoted": 16311,
   "history": [
-    {
-      "timestamp": "2026-12-19T08:10:51.697Z",
-      "repository": "meta-llama/Meta-Llama-3-8B",
-      "learningId": "learn-huggingface-meta-llama-meta-llama-3-8b",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T08:10:59.227Z",
-      "repository": "tw93/Pake",
-      "learningId": "learn-github-tw93-pake",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T08:33:31.484Z",
       "repository": "rerun-io/rerun",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-20T02:32:46.202Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T02:44:51.258Z",
+      "repository": "speridlabs/iris-3b",
+      "learningId": "learn-huggingface-speridlabs-iris-3b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T02:45:09.246Z",
+      "repository": "Bitterbot-AI/bitterbot-desktop",
+      "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

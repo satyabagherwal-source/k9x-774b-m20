@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-20T02:32:54.916Z",
+  "last_updated": "2026-12-20T02:45:16.890Z",
   "total_records": 4502,
   "domains": {
     "A": {
@@ -20780,8 +20780,8 @@
       "title": "Architecture Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-architecture-intelligence-bitterbot-ai-bitterbot-.md",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "content_hash": "6671a1f37e75f4ce2ac94ed06fa56b05317bbae6852cbb3def428f5fd8b72bd3",
-      "created_at": "2026-12-19T21:09:13.729Z"
+      "content_hash": "96c1ef7f5021a448309c35340a776b1810e0e23bb50291f905af28b506410a72",
+      "created_at": "2026-12-20T02:45:09.927Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -20816,8 +20816,8 @@
       "title": "Research & Knowledge Intelligence: speridlabs/iris-3b Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-speridlabs-iris-3b-research-knowledge-intelligence-speridlabs-iris-3b-core-in.md",
       "repository": "speridlabs/iris-3b",
-      "content_hash": "6df8b1cd77554e2f8d07ef854d5df9771f881b8dd6305f14d7bfb27d118fdd17",
-      "created_at": "2026-12-12T14:51:28.522Z"
+      "content_hash": "96a320002acce92eb789980ad22be73e5f31b06bcf7986f99a18d66a575807ef",
+      "created_at": "2026-12-20T02:44:51.621Z"
     },
     "domain_intelligence-technical-construction-intelligence-apollographql-apollo-kotlin-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-apollographql-apollo-kotlin-core-invariants",
@@ -20885,8 +20885,8 @@
       "title": "Research & Knowledge Intelligence: hf-speridlabs-iris-3b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-speridlabs-iris-3b-learnings-research-knowledge-intelligence-hf-speridlabs-ir.md",
       "repository": "hf-speridlabs-iris-3b-learnings",
-      "content_hash": "b271c141827a15ab29b090375aa359f89667f0558c96dabc8dbc7d1ee48ad799",
-      "created_at": "2026-12-12T14:51:42.505Z"
+      "content_hash": "664a6963b93c6d6c671a2eed95bb340df2f453db643464507017a0957144ac9c",
+      "created_at": "2026-12-20T02:45:13.674Z"
     },
     "domain_intelligence-technical-construction-intelligence-apollographql-apollo-kotlin-learnings-core-i": {
       "record_id": "domain_intelligence-technical-construction-intelligence-apollographql-apollo-kotlin-learnings-core-i",
@@ -30392,8 +30392,8 @@
       "title": "Architecture Intelligence: bitterbot-ai-bitterbot-desktop-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-learnings-architecture-intelligence-bitterbot-ai-.md",
       "repository": "bitterbot-ai-bitterbot-desktop-learnings",
-      "content_hash": "e82a5837f4f337cc8fa4df718e91e7188e9282a2aa40c7b4e898a8b54d68289b",
-      "created_at": "2026-12-19T18:25:51.259Z"
+      "content_hash": "524d427463dc9db536856f43c7c5893987412609a19f1bbc9b9ab02df7c361c2",
+      "created_at": "2026-12-20T02:45:15.042Z"
     },
     "domain_intelligence-research-knowledge-intelligence-lodestones-kromoss-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-lodestones-kromoss-core-invariants",
@@ -76286,8 +76286,8 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zseven-w-openpencil-learnings-architecture-intelligence-zseven-w-openpencil-lear.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "2f480516555a4fe638a5e4d718de011d4347163631e302f3064ca7ebd9f9233b",
-      "created_at": "2026-12-20T02:20:30.060Z"
+      "content_hash": "0ed41a714b3f6e30fc26183045edb3283f39e7d18759352b3ae5de1805b63212",
+      "created_at": "2026-12-20T02:45:16.890Z"
     },
     "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core": {
       "record_id": "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core",
