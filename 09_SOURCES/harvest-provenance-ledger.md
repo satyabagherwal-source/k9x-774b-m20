@@ -20649,3 +20649,4 @@ Every entry in this ledger must capture:
 | `learn-github-mintplex-labs-anything-llm` | `https://github.com/Mintplex-Labs/anything-llm` | `1fc082c0` | Multi-dimensional audit evidence | 2026-12-20T17:34:13.438Z |
 | `learn-github-topgrade-rs-topgrade` | `https://github.com/topgrade-rs/topgrade` | `8f08ff60` | Multi-dimensional audit evidence | 2026-12-20T17:47:10.279Z |
 | `learn-github-pulumi-pulumi` | `https://github.com/pulumi/pulumi` | `c3965b3f` | Multi-dimensional audit evidence | 2026-12-20T18:00:09.683Z |
+| `learn-github-restatedev-restate` | `https://github.com/restatedev/restate` | `c166b906` | Multi-dimensional audit evidence | 2026-12-20T18:12:06.603Z |

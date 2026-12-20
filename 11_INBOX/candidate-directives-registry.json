@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T18:00:26.353Z",
+  "last_updated": "2026-12-20T18:12:19.875Z",
   "directives": [
     {
       "id": "CD-001",
@@ -134382,11 +134382,11 @@
       "domain_letter": "I"
     },
     {
-      "id": "CD-V1FJ",
+      "id": "CD-Y6VJ",
       "directive_title": "docs: fix typos in README",
       "source_repo": "zoontek-react-native-permissions-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-V1FJ-docs-fix-typos-in-readme.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-Y6VJ-docs-fix-typos-in-readme.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-20",
@@ -169983,11 +169983,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-IVV9",
+      "id": "CD-Y882",
       "directive_title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
-      "source_repo": "zseven-w-openpencil-learnings",
+      "source_repo": "zseven-w-op-studio-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-IVV9-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-Y882-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-20",
@@ -172349,6 +172349,44 @@
       "source_repo": "zulip-zulip",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-3A72DD-zilencer-fix-500-for-test-notifications-.md",
+      "staged_date": "2026-12-20"
+    },
+    {
+      "id": "CD-Y5M4",
+      "directive_title": "[invoker] Measure how long input commands wait in the invoker's input queue",
+      "source_repo": "restatedev-restate-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-Y5M4-invoker-measure-how-long-input-commands-wait-in-the-invoker-s-input-queue.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-20",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-BB4C52",
+      "directive_title": "[invoker] Measure how long input commands wait in the invoker's input queue",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "restatedev-restate",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-BB4C52--invoker-measure-how-long-input-commands.md",
+      "staged_date": "2026-12-20"
+    },
+    {
+      "id": "CD-REV-D725C0",
+      "directive_title": "docs: fix typos in README",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-permissions",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-D725C0-docs-fix-typos-in-readme.md",
+      "staged_date": "2026-12-20"
+    },
+    {
+      "id": "CD-REV-4884CE",
+      "directive_title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-op-studio",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-4884CE-agent-give-the-darwin-x64-plugin-smoke-a.md",
       "staged_date": "2026-12-20"
     }
   ]

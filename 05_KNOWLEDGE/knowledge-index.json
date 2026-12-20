@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-20T18:00:27.097Z",
+  "last_updated": "2026-12-20T18:12:20.456Z",
   "total_verified_learnings": 9373,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38837,
+  "total_items": 38839,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -222830,9 +222830,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "52ded852e45cf154d0fefa536afbcb58b33a42e7ed9d9b4f60b3ce53743c78b5",
+      "content_hash": "46d7bfdc1f72d5fa4b764720b41c68800cdef702a5ae3c93a477083524cfe278",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T16:45:52.595Z"
+      "persisted_at": "2026-12-20T18:12:18.449Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -222842,9 +222842,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "d9f13f22deed8f638b2da4cba658a6d721a0dccd48fd5deaea8fb06f8a1287af",
+      "content_hash": "ea24411acc158b5ffd37f96540cfd0dba200a59cf4fee399b8f54e96b5d65d59",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T16:45:52.901Z"
+      "persisted_at": "2026-12-20T18:12:18.705Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -232513,8 +232513,8 @@
       "slug": "restatedev-restate",
       "platform": "github",
       "source_url": "https://github.com/restatedev/restate",
-      "source_version": "6b118f69",
-      "content_hash": "b6481d0564dde1642c6bc62fe8714786357c34963f72bead89b4b1c348127c3a",
+      "source_version": "c166b906",
+      "content_hash": "694dbfca3be7e940d651904bc76a3f90fe6dbb41a93d6dfe74606b17cb13bea4",
       "dossier_path": "07_PROJECT_LEARNING/restatedev-restate-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/restatedev-restate-learnings.md",
       "promoted_rules": [
@@ -232652,6 +232652,11 @@
           "number": 14868,
           "title": "[TaskCenter] Export runtime worker busy time in release builds",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15160,
+          "title": "[invoker] Measure how long input commands wait in the invoker's input queue",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -232659,7 +232664,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T00:55:37.610Z",
+      "verified_at": "2026-12-20T18:12:06.106Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -232753,10 +232758,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-restatedev-restate-architecture-intelligence-restatedev-restate-core-invariants.md",
       "title": "Architecture Intelligence: restatedev/restate Core Invariants",
       "repository": "restatedev/restate",
-      "source_version": "6b118f69",
-      "content_hash": "8c656d040889d0d63bd344626c71be9d6e099add6bb350f827765f71bae871e2",
+      "source_version": "c166b906",
+      "content_hash": "d2b27831631a55b0d7698c5e774377ace61892984285c82392863fc18c5010df",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T00:55:38.900Z"
+      "persisted_at": "2026-12-20T18:12:07.319Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-restatedev-restate": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-restatedev-restate",
@@ -232777,10 +232782,10 @@
       "relative_path": "08_VERIFICATION/restatedev-restate-verification-protocol-empirical-defect-shield-for-restatedev-.md",
       "title": "Verification Protocol: Empirical Defect Shield for restatedev/restate",
       "repository": "restatedev/restate",
-      "source_version": "6b118f69",
-      "content_hash": "9adcf6509b8c73464960c9acba6621e8022cdcc59baebebd30abed2f691ad001",
+      "source_version": "c166b906",
+      "content_hash": "d3990c419d560f9d4eaf79a082b58a8d32ff2cfde36f10d851d8e564e522d73f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T00:55:39.354Z"
+      "persisted_at": "2026-12-20T18:12:07.614Z"
     },
     "domain_intelligence-architecture-intelligence-restatedev-restate-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-restatedev-restate-learnings-core-invariants",
@@ -232790,9 +232795,9 @@
       "title": "Architecture Intelligence: restatedev-restate-learnings Core Invariants",
       "repository": "restatedev-restate-learnings",
       "source_version": "HEAD",
-      "content_hash": "0d5d2f06e07256b9c9a74c689b1e822777ecd124a28f7549995bd024a0a9ac4a",
+      "content_hash": "cf09c9a3c02974d968fe87ae7b707102f6a7c43728a1be3aabedd0f8cabb3e69",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T00:55:56.291Z"
+      "persisted_at": "2026-12-20T18:12:16.867Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-restatedev-restate-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-restatedev-restate-learnings",
@@ -232814,9 +232819,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for restatedev-restate-learnings",
       "repository": "restatedev-restate-learnings",
       "source_version": "HEAD",
-      "content_hash": "00ef1d5918a092e2ec047270cd581b0191f1f8645442bb39d7a7f15393328510",
+      "content_hash": "27fd35742b45e170a212719af31afdb37553a3499cd5fa4f756bde4bfbf2c1d1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T00:55:56.693Z"
+      "persisted_at": "2026-12-20T18:12:17.131Z"
     },
     "candidate_directive-dual-ar-state-decoupling-invariant": {
       "item_id": "candidate_directive-dual-ar-state-decoupling-invariant",
@@ -482225,13 +482230,13 @@
       "item_id": "candidate_directive-docs-fix-typos-in-readme",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-V1FJ-docs-fix-typos-in-readme.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-Y6VJ-docs-fix-typos-in-readme.md",
       "title": "docs: fix typos in README",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "9255fbcc4f66641fcf0739c7895c53e84cb53d97f29024a5d308a799c4d1871e",
+      "content_hash": "807f0ec9b4732fbf0f6f3ce66b49b3473f42783924e39b34544f5e8802280e97",
       "domain_letter": "I",
-      "persisted_at": "2026-12-20T16:45:52.255Z"
+      "persisted_at": "2026-12-20T18:12:18.134Z"
     },
     "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5": {
       "item_id": "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5",
@@ -542379,13 +542384,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-IVV9-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-Y882-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
-      "repository": "zseven-w-openpencil-learnings",
+      "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "b03eda6768b27570709562b4d118193aae86624f06966c1c6bc8ec765dafd6f4",
+      "content_hash": "04e7043dc71650a6d0646df0b9346b618fe6ddeab9920b0e68bafb7e54facce8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T18:00:24.022Z"
+      "persisted_at": "2026-12-20T18:12:19.875Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -542395,9 +542400,9 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "f9be940cac31dbb8683b3cd0c66b3ce9cd9d84b7c8ebc27011f13d66a1823031",
+      "content_hash": "fa83bf29566601f549cf9995e2dcd10a72bf5023b1e60600a8a4c3bc935b2fbc",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T17:34:26.401Z"
+      "persisted_at": "2026-12-20T18:12:20.195Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings",
@@ -542407,9 +542412,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-op-studio-learnings",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "641aa0c6ad2db3533635b4078b5de317b53bdba00dda63c7bd25ca0c24fc98ac",
+      "content_hash": "8afb3d3ae921dc61404eef3063b0318a73d49d6114222e8341ab0767885336ca",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T17:34:26.793Z"
+      "persisted_at": "2026-12-20T18:12:20.456Z"
     },
     "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups": {
       "item_id": "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups",
@@ -545385,6 +545390,32 @@
       "content_hash": "d94f05e8a6274ab9499da4405d272fe41a5a07e5e2a36847422999e7911abfae",
       "domain_letter": "G",
       "persisted_at": "2026-12-20T18:00:21.751Z"
+    },
+    "rule-15160": {
+      "learning_id": "rule-15160",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15160,
+      "title": "[invoker] Measure how long input commands wait in the invoker's input queue",
+      "source_url": "https://github.com/restatedev/restate",
+      "source_version": "c166b906",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T18:12:06.106Z"
+    },
+    "candidate_directive-invoker-measure-how-long-input-commands-wait-in-the-invoker-s-input-queue": {
+      "item_id": "candidate_directive-invoker-measure-how-long-input-commands-wait-in-the-invoker-s-input-queue",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Y5M4-invoker-measure-how-long-input-commands-wait-in-the-invoker-s-input-queue.md",
+      "title": "[invoker] Measure how long input commands wait in the invoker's input queue",
+      "repository": "restatedev-restate-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b0b931a736c87b8cda58a7c1e0f01aef543e95341b2037f8c17feee62d385cd5",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-20T18:12:16.493Z"
     }
   },
   "ai-builder-brain": {

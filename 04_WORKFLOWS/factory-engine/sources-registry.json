@@ -21,8 +21,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-20T17:18:38.350Z",
-    "lastVerified": "2026-12-20T17:18:38.350Z",
+    "lastChecked": "2026-12-20T18:12:15.386Z",
+    "lastVerified": "2026-12-20T18:12:15.386Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-20T18:00:13.946Z",
-    "lastVerified": "2026-12-20T18:00:13.946Z",
+    "lastChecked": "2026-12-20T18:12:15.397Z",
+    "lastVerified": "2026-12-20T18:12:15.397Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -433,8 +433,8 @@
     "officialUrl": "https://github.com/run-llama/llama_index",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-19T10:48:05.237Z",
-    "lastVerified": "2026-12-19T10:48:05.237Z",
+    "lastChecked": "2026-12-20T18:12:13.019Z",
+    "lastVerified": "2026-12-20T18:12:13.019Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-run-llama-llama_index",
@@ -510,8 +510,8 @@
     "officialUrl": "https://github.com/smallstep/cli",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-20T10:12:28.280Z",
-    "lastVerified": "2026-12-20T10:12:28.280Z",
+    "lastChecked": "2026-12-20T18:12:10.441Z",
+    "lastVerified": "2026-12-20T18:12:10.441Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-smallstep-cli",
@@ -5133,9 +5133,9 @@
   "saltstack-salt": {
     "name": "salt",
     "officialUrl": "https://github.com/saltstack/salt",
-    "lastChecked": "2026-12-19T14:18:05.606Z",
+    "lastChecked": "2026-12-20T18:12:08.507Z",
     "revisionIdentifier": "e25996f4",
-    "lastVerified": "2026-12-19T14:18:05.606Z"
+    "lastVerified": "2026-12-20T18:12:08.507Z"
   },
   "tako8ki-gobang": {
     "name": "gobang",
@@ -5838,9 +5838,9 @@
   "tiajinsha-jkvideo": {
     "name": "JKVideo",
     "officialUrl": "https://github.com/tiajinsha/JKVideo",
-    "lastChecked": "2026-12-17T06:43:39.413Z",
+    "lastChecked": "2026-12-20T18:12:05.372Z",
     "revisionIdentifier": "3592d036",
-    "lastVerified": "2026-12-17T06:43:39.413Z"
+    "lastVerified": "2026-12-20T18:12:05.372Z"
   },
   "diggerhq-digger": {
     "name": "digger",
@@ -7034,14 +7034,14 @@
     "officialUrl": "https://github.com/restatedev/restate",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-19T00:55:36.214Z",
-    "lastVerified": "2026-12-19T00:55:36.214Z",
+    "lastChecked": "2026-12-20T18:12:04.756Z",
+    "lastVerified": "2026-12-20T18:12:04.756Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-restatedev-restate",
-    "contentHash": "b6481d0564dde1642c6bc62fe8714786357c34963f72bead89b4b1c348127c3a",
+    "contentHash": "694dbfca3be7e940d651904bc76a3f90fe6dbb41a93d6dfe74606b17cb13bea4",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -10007,9 +10007,9 @@
   "kaimodev-trivium": {
     "name": "trivium",
     "officialUrl": "https://github.com/KaiMOdev/trivium",
-    "lastChecked": "2026-12-15T01:02:02.367Z",
+    "lastChecked": "2026-12-20T18:12:02.880Z",
     "revisionIdentifier": "6f50e34a69",
-    "lastVerified": "2026-12-15T01:02:02.367Z"
+    "lastVerified": "2026-12-20T18:12:02.880Z"
   },
   "sayaka-sh-spmp": {
     "name": "spmp",

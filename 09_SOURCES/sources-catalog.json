@@ -6983,10 +6983,10 @@
     "repository": "restatedev/restate",
     "platform": "github",
     "sourceUrl": "https://github.com/restatedev/restate",
-    "sourceVersion": "6b118f69",
+    "sourceVersion": "c166b906",
     "license": "NOASSERTION",
-    "contentHash": "b6481d0564dde1642c6bc62fe8714786357c34963f72bead89b4b1c348127c3a",
-    "lastHarvestedAt": "2026-12-19T00:55:38.119Z",
+    "contentHash": "694dbfca3be7e940d651904bc76a3f90fe6dbb41a93d6dfe74606b17cb13bea4",
+    "lastHarvestedAt": "2026-12-20T18:12:06.603Z",
     "learningId": "learn-github-restatedev-restate"
   },
   "kong-kubernetes-ingress-controller": {
