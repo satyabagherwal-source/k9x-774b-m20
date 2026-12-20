@@ -20623,3 +20623,5 @@ Every entry in this ledger must capture:
 | `learn-github-dosco-deeporg` | `https://github.com/dosco/graphjin` | `609d5f20` | Multi-dimensional audit evidence | 2026-12-20T12:17:45.910Z |
 | `learn-github-dicklesworthstone-destructive_command_guard` | `https://github.com/Dicklesworthstone/destructive_command_guard` | `6fe2e4df` | Multi-dimensional audit evidence | 2026-12-20T12:54:38.249Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `f10cd192` | Multi-dimensional audit evidence | 2026-12-20T12:54:50.942Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `3e5d06e8` | Multi-dimensional audit evidence | 2026-12-20T13:11:37.631Z |
+| `learn-github-clickhouse-clickhouse` | `https://github.com/ClickHouse/ClickHouse` | `8c91b92d` | Multi-dimensional audit evidence | 2026-12-20T13:11:40.803Z |

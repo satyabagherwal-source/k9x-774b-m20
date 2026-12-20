@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-20T12:54:54.764Z",
-    "lastVerified": "2026-12-20T12:54:54.764Z",
+    "lastChecked": "2026-12-20T13:11:44.579Z",
+    "lastVerified": "2026-12-20T13:11:44.579Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -244,9 +244,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-20T12:03:16.798Z",
+    "lastChecked": "2026-12-20T13:11:34.015Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-20T12:03:16.798Z"
+    "lastVerified": "2026-12-20T13:11:34.015Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1289,14 +1289,14 @@
     "officialUrl": "https://github.com/freenet/freenet-core",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-20T05:11:06.321Z",
-    "lastVerified": "2026-12-20T05:11:06.321Z",
+    "lastChecked": "2026-12-20T13:11:35.926Z",
+    "lastVerified": "2026-12-20T13:11:35.926Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "36e9a23abd8183b7ccee58f77499ae7f757506449c9b96dcbdd8e428cfb3ea07",
+    "contentHash": "cff62a7f64230d6bf823c7d5129e3e095ee026acfcf83399acbf6c1d15cb9f37",
     "promotedRulesCount": 1,
-    "recentFixesCount": 6,
+    "recentFixesCount": 5,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3984,9 +3984,9 @@
   "liftbridge-io-liftbridge": {
     "name": "liftbridge",
     "officialUrl": "https://github.com/liftbridge-io/liftbridge",
-    "lastChecked": "2026-12-19T08:08:40.972Z",
+    "lastChecked": "2026-12-20T13:11:26.537Z",
     "revisionIdentifier": "f11b4395",
-    "lastVerified": "2026-12-19T08:08:40.972Z"
+    "lastVerified": "2026-12-20T13:11:26.537Z"
   },
   "llphant-llphant": {
     "name": "LLPhant",
@@ -4659,12 +4659,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "software-mansion-react-native-gesture-handler": {
-    "name": "software-mansion/react-native-gesture-handler",
+    "name": "react-native-gesture-handler",
     "officialUrl": "https://github.com/software-mansion/react-native-gesture-handler",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-17T02:49:25.008Z",
-    "lastVerified": "2026-12-17T02:49:25.008Z",
+    "lastChecked": "2026-12-20T13:11:24.120Z",
+    "lastVerified": "2026-12-20T13:11:24.120Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-software-mansion-react-native-gesture-handler",
@@ -4673,7 +4673,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "9c70dd03"
   },
   "clastix-kamaji": {
     "name": "kamaji",
@@ -6017,9 +6018,9 @@
   "golutra-golutra": {
     "name": "golutra",
     "officialUrl": "https://github.com/golutra/golutra",
-    "lastChecked": "2026-12-18T20:47:59.307Z",
+    "lastChecked": "2026-12-20T13:11:18.975Z",
     "revisionIdentifier": "52dbff2b",
-    "lastVerified": "2026-12-18T20:47:59.307Z"
+    "lastVerified": "2026-12-20T13:11:18.975Z"
   },
   "hf-baai-bge-reranker-v2-m3": {
     "name": "BAAI/bge-reranker-v2-m3",
@@ -7307,14 +7308,14 @@
     "officialUrl": "https://github.com/ClickHouse/ClickHouse",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-19T05:40:07.084Z",
-    "lastVerified": "2026-12-19T05:40:07.084Z",
+    "lastChecked": "2026-12-20T13:11:39.360Z",
+    "lastVerified": "2026-12-20T13:11:39.360Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-clickhouse-clickhouse",
-    "contentHash": "2c0ec7f351a38935eb3f941f0effb55c814fff87baf0b4f3d358c665d72cdcac",
+    "contentHash": "7e4819c7878c2516f2ebd71d36b9923430a363c3226b3df441ab0f097670d722",
     "promotedRulesCount": 1,
-    "recentFixesCount": 17,
+    "recentFixesCount": 16,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -9668,9 +9669,9 @@
   "sarfrz-novacrawl": {
     "name": "NovaCrawl",
     "officialUrl": "https://github.com/SArfrz/NovaCrawl",
-    "lastChecked": "2026-12-14T21:08:21.112Z",
+    "lastChecked": "2026-12-20T13:11:21.516Z",
     "revisionIdentifier": "68c95079df",
-    "lastVerified": "2026-12-14T21:08:21.112Z"
+    "lastVerified": "2026-12-20T13:11:21.516Z"
   },
   "zacharee-bifrost": {
     "name": "Bifrost",

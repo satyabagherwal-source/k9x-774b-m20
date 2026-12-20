@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-20T12:55:01.586Z",
+  "last_updated": "2026-12-20T13:11:49.872Z",
   "total_verified_learnings": 9371,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38780,
+  "total_items": 38784,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112670,10 +112670,10 @@
       "relative_path": "08_VERIFICATION/clickhouse-clickhouse-verification-protocol-empirical-defect-shield-for-clickhou.md",
       "title": "Verification Protocol: Empirical Defect Shield for ClickHouse/ClickHouse",
       "repository": "ClickHouse/ClickHouse",
-      "source_version": "1f744884",
-      "content_hash": "a79848667926c5a1292a275058e16e722bfe5387b81c1cd3a2b59fc694fee4cd",
+      "source_version": "8c91b92d",
+      "content_hash": "f184b580dafc722f5bfb4a45da4fcdcba121254c302ee451e424568964d13878",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T05:40:09.474Z"
+      "persisted_at": "2026-12-20T13:11:41.811Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-apple-lensvlm-9b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-apple-lensvlm-9b-learnings-core-invariants",
@@ -114662,10 +114662,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "repository": "freenet/freenet-core",
-      "source_version": "40459ab8",
-      "content_hash": "4617d650b0304b82e5ee4ae3566cbbb7b11f85a1aa961847eb7981d8e2a76550",
+      "source_version": "3e5d06e8",
+      "content_hash": "e01fe6323b7e8cb0f2e6f5769a46563d8b0055d81754c7ca2ff7f76f43efbf86",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T05:11:09.241Z"
+      "persisted_at": "2026-12-20T13:11:38.385Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core",
@@ -114674,10 +114674,10 @@
       "relative_path": "08_VERIFICATION/freenet-freenet-core-verification-protocol-empirical-defect-shield-for-freenet-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "40459ab8",
-      "content_hash": "683f4465715859c842c2d7be41ac84a7286d1531742f0d15f4451f49f2e9de27",
+      "source_version": "3e5d06e8",
+      "content_hash": "5137cb821afacee1d9b2f5d3e14710bc24ec2c5bd85fe6f0c1c81b06e4e4ba00",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T05:11:09.694Z"
+      "persisted_at": "2026-12-20T13:11:38.767Z"
     },
     "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674": {
       "item_id": "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674",
@@ -114759,9 +114759,9 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "a237369957bcfb6b89962529dde3689239eec05122ee251efabe55850fcf2f7f",
+      "content_hash": "7d8280a5dc87dca52759da0a94e8f808bd5439e68a6b958f768c8e4010bb25ea",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T05:11:15.080Z"
+      "persisted_at": "2026-12-20T13:11:45.558Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings",
@@ -114771,9 +114771,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for freenet-freenet-core-learnings",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "f8e54cee549b50ced301350a61211e33e078763bc19c4399f47f67ef1c827bde",
+      "content_hash": "d6afbcf29aaf1a9d893e82b02441248dca7d92f2860a4519669310d771ee5755",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T05:11:15.502Z"
+      "persisted_at": "2026-12-20T13:11:45.810Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -225130,8 +225130,8 @@
       "slug": "freenet-freenet-core",
       "platform": "github",
       "source_url": "https://github.com/freenet/freenet-core",
-      "source_version": "40459ab8",
-      "content_hash": "36e9a23abd8183b7ccee58f77499ae7f757506449c9b96dcbdd8e428cfb3ea07",
+      "source_version": "3e5d06e8",
+      "content_hash": "cff62a7f64230d6bf823c7d5129e3e095ee026acfcf83399acbf6c1d15cb9f37",
       "dossier_path": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "promoted_rules": [
@@ -225684,6 +225684,11 @@
           "number": 15087,
           "title": "pause tokio's clock under the QUIC data-path test connections",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15143,
+          "title": "restore v0.2.178 update-reachability for primary client-API bind failures (#6842",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -225691,7 +225696,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T05:11:07.779Z",
+      "verified_at": "2026-12-20T13:11:37.220Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -250195,9 +250200,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "06ff4f1b30ef920d884540a48b6af652b6c839523f624147e7d13dee25750596",
+      "content_hash": "d42112e3c444f541a4b62bae18406c0abe0b8fe49f48a148cdf1f69c208ee336",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T06:09:52.623Z"
+      "persisted_at": "2026-12-20T13:11:49.872Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -253365,8 +253370,8 @@
       "slug": "clickhouse-clickhouse",
       "platform": "github",
       "source_url": "https://github.com/ClickHouse/ClickHouse",
-      "source_version": "1f744884",
-      "content_hash": "2c0ec7f351a38935eb3f941f0effb55c814fff87baf0b4f3d358c665d72cdcac",
+      "source_version": "8c91b92d",
+      "content_hash": "7e4819c7878c2516f2ebd71d36b9923430a363c3226b3df441ab0f097670d722",
       "dossier_path": "07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md",
       "promoted_rules": [
@@ -253514,6 +253519,11 @@
           "number": 14906,
           "title": "Empirical Invariant Guard in BackupCoordinationFileInfos.cpp",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15144,
+          "title": "Empirical Invariant Guard in Settings.cpp",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -253521,7 +253531,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T05:40:08.153Z",
+      "verified_at": "2026-12-20T13:11:40.437Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -253627,9 +253637,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for clickhouse-clickhouse-learnings",
       "repository": "clickhouse-clickhouse-learnings",
       "source_version": "HEAD",
-      "content_hash": "feaab1e0d442a5f0688f4ff9cc8302d7feea0257bc464014dae5b0f2461e9a42",
+      "content_hash": "711e172514604a23773d50b59321c194d893f8708646cc5df1a44153087141c8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T05:40:45.047Z"
+      "persisted_at": "2026-12-20T13:11:47.743Z"
     },
     "learn-huggingface-atomicchat-qwen-image-2-1-turbo-uncensored-gguf": {
       "learning_id": "learn-huggingface-atomicchat-qwen-image-2-1-turbo-uncensored-gguf",
@@ -352985,10 +352995,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clickhouse-clickhouse-architecture-intelligence-clickhouse-clickhouse-core-invar.md",
       "title": "Architecture Intelligence: ClickHouse/ClickHouse Core Invariants",
       "repository": "ClickHouse/ClickHouse",
-      "source_version": "1f744884",
-      "content_hash": "95fd1939d7fdfd2130c42c03a7cf569944bfab56fb7af4b57807a9866f0c211e",
+      "source_version": "8c91b92d",
+      "content_hash": "5b51178cf011189379503e2b94a2925ece5819954ef523122c00c5513a3c2fdb",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T05:40:09.153Z"
+      "persisted_at": "2026-12-20T13:11:41.489Z"
     },
     "candidate_directive-core-report-missing-split-zip-parts-clearly": {
       "item_id": "candidate_directive-core-report-missing-split-zip-parts-clearly",
@@ -444371,9 +444381,9 @@
       "title": "Architecture Intelligence: clickhouse-clickhouse-learnings Core Invariants",
       "repository": "clickhouse-clickhouse-learnings",
       "source_version": "HEAD",
-      "content_hash": "cf8fe801a5c42667709e909c390e43e76c53e35c53301ab330043fa6417d490a",
+      "content_hash": "1f7a211a1b0182b65ef7b564536d6750da3c8724dc1584e4be659cbc6ce19105",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T05:40:44.748Z"
+      "persisted_at": "2026-12-20T13:11:47.494Z"
     },
     "rule-12486": {
       "learning_id": "rule-12486",
@@ -544550,6 +544560,58 @@
       "content_hash": "2beb8c4ca9a1df2b5302e944854162f4c25244b4cd00606adf1f8765439815c8",
       "domain_letter": "G",
       "persisted_at": "2026-12-20T12:54:58.750Z"
+    },
+    "rule-15143": {
+      "learning_id": "rule-15143",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15143,
+      "title": "restore v0.2.178 update-reachability for primary client-API bind failures (#6842",
+      "source_url": "https://github.com/freenet/freenet-core",
+      "source_version": "3e5d06e8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T13:11:37.220Z"
+    },
+    "candidate_directive-restore-v0-2-178-update-reachability-for-primary-client-api-bind-failures-6842": {
+      "item_id": "candidate_directive-restore-v0-2-178-update-reachability-for-primary-client-api-bind-failures-6842",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7OLE-restore-v0-2-178-update-reachability-for-primary-client-api-bind-failures-6842.md",
+      "title": "restore v0.2.178 update-reachability for primary client-API bind failures (#6842",
+      "repository": "freenet-freenet-core-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1ae84bb40777bd18fcc8628168780bf9e874ae38c837c4bad8a76692e78ef509",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T13:11:45.219Z"
+    },
+    "rule-15144": {
+      "learning_id": "rule-15144",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15144,
+      "title": "Empirical Invariant Guard in Settings.cpp",
+      "source_url": "https://github.com/ClickHouse/ClickHouse",
+      "source_version": "8c91b92d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T13:11:40.437Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-settings-cpp": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-settings-cpp",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7Q13-empirical-invariant-guard-in-settings-cpp.md",
+      "title": "Empirical Invariant Guard in Settings.cpp",
+      "repository": "clickhouse-clickhouse-learnings",
+      "source_version": "HEAD",
+      "content_hash": "72f6f2f9fcd24f5122203c240eccbb47a85ac59f8a8b33db561103d8c2921613",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-20T13:11:47.079Z"
     }
   },
   "ai-builder-brain": {

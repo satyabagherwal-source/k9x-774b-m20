@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-ORMO",
-    "timestamp": "2026-12-18T13:21:41.856Z",
-    "repository": "CohereLabs/cohere-transcribe-2.0",
-    "learningId": "learn-huggingface-coherelabs-cohere-transcribe-2-0",
-    "contentHash": "277519308b2b8400812a421b31f57682f79966b1942514c28cfa0c679012f752",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-BOY8",
-    "timestamp": "2026-12-18T13:39:31.472Z",
-    "repository": "GensPI/Vidu-S3",
-    "learningId": "learn-huggingface-genspi-vidu-s3",
-    "contentHash": "574d308436172361c47f07c5054c4c1af19940f482ef10cfe062582153d12ac0",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-BTWA",
     "timestamp": "2026-12-18T13:39:37.882Z",
     "repository": "SimonSchubert/Kai",
@@ -7490,6 +7460,36 @@
     "repository": "dathere/qsv",
     "learningId": "learn-github-dathere-qsv",
     "contentHash": "2a78d6bc2e03d07e8c0e61a6b811df6b25ad0b5ee6ccfc985416736a25f32d8a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-7IQJ",
+    "timestamp": "2026-12-20T13:11:37.627Z",
+    "repository": "freenet/freenet-core",
+    "learningId": "learn-github-freenet-freenet-core",
+    "contentHash": "cff62a7f64230d6bf823c7d5129e3e095ee026acfcf83399acbf6c1d15cb9f37",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-7L6N",
+    "timestamp": "2026-12-20T13:11:40.799Z",
+    "repository": "ClickHouse/ClickHouse",
+    "learningId": "learn-github-clickhouse-clickhouse",
+    "contentHash": "7e4819c7878c2516f2ebd71d36b9923430a363c3226b3df441ab0f097670d722",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

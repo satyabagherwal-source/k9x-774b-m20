@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-20T12:54:56.559Z",
+  "updated_at": "2026-12-20T13:11:46.592Z",
   "stats": {
-    "total_discovered": 20747,
-    "approved_pending_harvest": 19745,
+    "total_discovered": 20748,
+    "approved_pending_harvest": 19746,
     "harvested_count": 0,
     "rejected_count": 1002,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19699,
+      "COMMUNITY_AND_EXPERT": 19700,
       "OFFICIAL_DOCUMENTATION": 605,
       "STANDARDS_AND_SPECIFICATIONS": 247,
       "ENGINEERING_BLOGS": 12,
@@ -449450,6 +449450,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dathere-qsv-learnings.md",
         "fileName": "dathere-qsv-learnings.md"
+      }
+    },
+    "SRC-D758EE931905": {
+      "id": "SRC-D758EE931905",
+      "url": "https://en.wikipedia.org/wiki/Fast_Fourier_transform",
+      "title": "https://en.wikipedia.org/wiki/Fast_Fourier_transform",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T13:11:46.591Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md",
+        "fileName": "clickhouse-clickhouse-learnings.md"
       }
     }
   }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-20T12:55:01.285Z",
+  "last_updated": "2026-12-20T13:11:49.872Z",
   "total_records": 4525,
   "domains": {
     "A": {
@@ -11891,8 +11891,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "4617d650b0304b82e5ee4ae3566cbbb7b11f85a1aa961847eb7981d8e2a76550",
-      "created_at": "2026-12-20T05:11:09.241Z"
+      "content_hash": "e01fe6323b7e8cb0f2e6f5769a46563d8b0055d81754c7ca2ff7f76f43efbf86",
+      "created_at": "2026-12-20T13:11:38.385Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -11969,8 +11969,8 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-learnings-technical-construction-intelligence-freenet-freen.md",
       "repository": "freenet-freenet-core-learnings",
-      "content_hash": "a237369957bcfb6b89962529dde3689239eec05122ee251efabe55850fcf2f7f",
-      "created_at": "2026-12-20T05:11:15.080Z"
+      "content_hash": "7d8280a5dc87dca52759da0a94e8f808bd5439e68a6b958f768c8e4010bb25ea",
+      "created_at": "2026-12-20T13:11:45.558Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -20175,8 +20175,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "06ff4f1b30ef920d884540a48b6af652b6c839523f624147e7d13dee25750596",
-      "created_at": "2026-12-20T06:09:52.623Z"
+      "content_hash": "d42112e3c444f541a4b62bae18406c0abe0b8fe49f48a148cdf1f69c208ee336",
+      "created_at": "2026-12-20T13:11:49.872Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -43200,8 +43200,8 @@
       "title": "Architecture Intelligence: ClickHouse/ClickHouse Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clickhouse-clickhouse-architecture-intelligence-clickhouse-clickhouse-core-invar.md",
       "repository": "ClickHouse/ClickHouse",
-      "content_hash": "95fd1939d7fdfd2130c42c03a7cf569944bfab56fb7af4b57807a9866f0c211e",
-      "created_at": "2026-12-19T05:40:09.153Z"
+      "content_hash": "5b51178cf011189379503e2b94a2925ece5819954ef523122c00c5513a3c2fdb",
+      "created_at": "2026-12-20T13:11:41.489Z"
     },
     "domain_intelligence-design-intelligence-zenbu-labs-terminal-browser-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-zenbu-labs-terminal-browser-core-invariants",
@@ -60861,8 +60861,8 @@
       "title": "Architecture Intelligence: clickhouse-clickhouse-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clickhouse-clickhouse-learnings-architecture-intelligence-clickhouse-clickhouse-.md",
       "repository": "clickhouse-clickhouse-learnings",
-      "content_hash": "cf8fe801a5c42667709e909c390e43e76c53e35c53301ab330043fa6417d490a",
-      "created_at": "2026-12-19T05:40:44.748Z"
+      "content_hash": "1f7a211a1b0182b65ef7b564536d6750da3c8724dc1584e4be659cbc6ce19105",
+      "created_at": "2026-12-20T13:11:47.494Z"
     },
     "DOM-D-78509536": {
       "record_id": "DOM-D-78509536",

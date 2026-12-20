@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T12:55:00.943Z",
+  "last_updated": "2026-12-20T13:11:48.011Z",
   "directives": [
     {
       "id": "CD-001",
@@ -171600,6 +171600,55 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-F365F5-variables-keep-overflowing-variant-colum.md",
+      "staged_date": "2026-12-20"
+    },
+    {
+      "id": "CD-7OLE",
+      "directive_title": "restore v0.2.178 update-reachability for primary client-API bind failures (#6842",
+      "source_repo": "freenet-freenet-core-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-7OLE-restore-v0-2-178-update-reachability-for-primary-client-api-bind-failures-6842.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-20",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-7Q13",
+      "directive_title": "Empirical Invariant Guard in Settings.cpp",
+      "source_repo": "clickhouse-clickhouse-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-7Q13-empirical-invariant-guard-in-settings-cpp.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-20",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-REV-56F14C",
+      "directive_title": "restore v0.2.178 update-reachability for primary client-API bind failures (#6842",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "freenet-freenet-core",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-56F14C-restore-v0-2-178-update-reachability-for.md",
+      "staged_date": "2026-12-20"
+    },
+    {
+      "id": "CD-REV-61AE71",
+      "directive_title": "Empirical Invariant Guard in Settings.cpp",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "clickhouse-clickhouse",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-61AE71-empirical-invariant-guard-in-settings-cp.md",
+      "staged_date": "2026-12-20"
+    },
+    {
+      "id": "CD-REV-E5A50A",
+      "directive_title": "Forensic Learning Record (Deep Inspection): Zleap-AI/SAG",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zleap-ai-sag",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-E5A50A-forensic-learning-record-deep-inspection.md",
       "staged_date": "2026-12-20"
     }
   ]

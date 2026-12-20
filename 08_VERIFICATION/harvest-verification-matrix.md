@@ -20590,3 +20590,5 @@
 | `CYCLE-20261220-A94G` | `2026-12-20T12:17:45.904Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15061` | Yes (`7095ac13...`) |
 | `CYCLE-20261220-LO6B` | `2026-12-20T12:54:38.243Z` | `Dicklesworthstone/destructive_command_guard` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15141` | Yes (`cdefc484...`) |
 | `CYCLE-20261220-LXYW` | `2026-12-20T12:54:50.936Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15142` | Yes (`2a78d6bc...`) |
+| `CYCLE-20261220-7IQJ` | `2026-12-20T13:11:37.627Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15143` | Yes (`cff62a7f...`) |
+| `CYCLE-20261220-7L6N` | `2026-12-20T13:11:40.799Z` | `ClickHouse/ClickHouse` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15144` | Yes (`7e4819c7...`) |

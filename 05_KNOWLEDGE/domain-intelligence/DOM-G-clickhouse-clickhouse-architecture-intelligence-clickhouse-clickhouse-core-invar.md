@@ -4,24 +4,24 @@
 {
   "source_repository": "ClickHouse/ClickHouse",
   "source_url": "https://github.com/ClickHouse/ClickHouse",
-  "source_version": "1f744884",
+  "source_version": "8c91b92d",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-19T05:40:08.879Z",
+  "timestamp": "2026-12-20T13:11:41.154Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-clickhouse-clickhouse",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse) (Revision: `1f744884`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T05:40:08.879Z`  
+> **Provenance**: Harvested from [ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse) (Revision: `8c91b92d`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-20T13:11:41.154Z`  
 > **Learning ID**: `learn-github-clickhouse-clickhouse`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 62%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from ClickHouse/ClickHouse:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T05:40:07.084Z  
+> **Harvest Timestamp**: 2026-12-20T13:11:39.360Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: ClickHouse® is a real-time analytics database management system
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 51599 stars
+- **Stars / Engagement**: 51623 stars
 
 ---
 
@@ -1566,8 +1566,8 @@ namespace Util
 - **Issue #143543** (2026-12-18): **`generateULID` can return duplicate values for independent calls on macOS**
   *Symptoms*: ### Describe what's wrong  Independent `generateULID` calls with different arguments can produce the same identifier on macOS. This also causes intermittent failures in existing stateless tests. The generator implementation is unchanged by the related CI proof PR and is present in its base revision, `ee1d1361137126b0176c2488c6023da5ebdad987`.  ### How to reproduce  On macOS, execute the following query repeatedly on a master build containing the replacement ULID implementation:  ```sql SELECT generateULID(1) != generateULID(2); ```  Expected: `1`. Observed intermittently: `0`.  The same failure occurs with string arguments:  ```sql SELECT generateULID('x') != generateULID('y'); ```  Expected: `1`. Observed intermittently: `0`.  ### Evidence  - [`Fast test (arm_darwin)` of `a392819c`](https://s3.amazonaws.com/clickhouse-test-reports/praktika.html?PR=143394&sha=a392819cadc58dbcac313ab1113ab48b12165f56&name_0=PR&name_1=Fast%20test%20%28arm_darwin%29): `02515_generate_ulid` returned `0` instead of `1` in the first column of its first output row. - [`Fast test (arm_darwin)` of `811a6ff1`](https://s3.amazonaws.com/clickhouse-test-reports/praktika.html?PR=143071&sha=811a6ff1c375cbfa39f75b518814c991fc7fba60&name_0=PR&name_1=Fast%20test%20%28arm_darwin%29): `05151_generate_ulid_constant_argument` returned `0` instead of `1` for the second query above.  These are existing CI executions, not local reproductions. The new 10,000-attempt proof test had not run on macOS when this issue was 
 
-- **Issue #142763** (2026-12-17): **`Protobuf` schema inference truncates `oneof` field tags to `Int8`**
-  *Symptoms*: ### Describe the unexpected behaviour  With `input_format_protobuf_oneof_presence = 1`, schema inference always stores `oneof` field tags in an `Enum8`. A valid tag of `128` becomes `-128`, and reading a message with the inferred structure raises `DATA_TYPE_INCOMPATIBLE_WITH_PROTOBUF_FIELD`. A tag of `256` becomes `0`, collides with the `omitted` marker, and prevents schema inference with `SYNTAX_ERROR`.  ### How to reproduce  ```sql DESCRIBE TABLE format(Protobuf, '') SETTINGS     format_schema_source = 'string',     format_schema_message_name = 'M',     describe_compact_output = 1,     input_format_protobuf_oneof_presence = 1,     format_schema = 'syntax = "proto3"; message M { oneof choice { int32 x = 128; } }';  SELECT * FROM format(ProtobufSingle, '\x80\x08\x01') SETTINGS     format_schema_source = 'string',     format_schema_message_name = 'M',     input_format_protobuf_oneof_presence = 1,     format_schema = 'syntax = "proto3"; message M { oneof choice { int32 x = 128; } }';  DESCRIBE TABLE format(Protobuf, '') SETTINGS     format_schema_source = 'string',     format_schema_message_name = 'M',     describe_compact_output = 1,     input_format_protobuf_oneof_presence = 1,     format_schema = 'syntax = "proto3"; message M { oneof choice { int32 x = 256; } }'; ```  Run the three queries individually, because the second and third raise exceptions.  Expected: inferred presence indicators preserve the tag numbers, and the second query reads `x = 1` with the `choice` indicato
+- **Issue #143228** (2026-12-20): **`Remote` accepts but ignores `sharding_key` stored in a named collection**
+  *Symptoms*: `Remote` and `RemoteSecure` accept a named collection containing `sharding_key`, but the key is not applied to the storage. Creating the table succeeds; a subsequent multi-shard `INSERT` fails with `STORAGE_REQUIRES_PARAMETER` because the storage has no effective sharding key.  The documentation PR linked below describes this existing limitation and tells users to place the expression in the engine definition. This issue tracks the underlying silent acceptance separately; the documentation PR introduces no executable change to the parser.  ### Reproduction  Run on a fresh server:  ```sql CREATE DATABASE shard_key_repro; CREATE TABLE shard_key_repro.source (id UInt64) ENGINE = Memory; CREATE NAMED COLLECTION shard_key_repro AS     host = '127.0.0.1,127.0.0.1',     database = 'shard_key_repro',     table = 'source',     sharding_key = 0; CREATE TABLE shard_key_repro.proxy (id UInt64) ENGINE = Remote(shard_key_repro); INSERT INTO shard_key_repro.proxy VALUES (1); SELECT count() FROM shard_key_repro.source; ```  Expected: an accepted `sharding_key` determines the destination shard, or an unsupported collection key is rejected at table creation.  Actual: table creation succeeds, then `INSERT` throws:  ```text Code: 55. DB::Exception: Method write is not supported by storage Distributed with more than one shard and no sharding key provided. (STORAGE_REQUIRES_PARAMETER) ```  ### Evidence and origin  Reproduced using the `Build (arm_release)` binary of `a640a9ba060442baf7c99830da88d1
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1584,719 +1584,578 @@ namespace Util
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `40e2002d` (2026-12-18)
-**Commit Message**: Merge pull request #142938 from ClickHouse/backup-check-memory-limit-while-collecting
+### Incident Patch 1: `c9641ee5` (2026-12-20)
+**Commit Message**: Merge pull request #125967 from groeneai/short-circuit-reorder-shared-argument
 
-Check the memory limit while a backup collects, assigns and writes its files, and remove the files of a backup that fails at it
+Do not move a shared heavy argument of short-circuit `and`/`or` behind the cheap one
 
-**File**: `src/Backups/BackupCoordinationFileInfos.cpp` (modified, +30/-1)
+**File**: `src/Core/Settings.cpp` (modified, +1/-1)
 ```diff
-@@ -1,6 +1,9 @@
- #include <Backups/BackupCoordinationFileInfos.h>
-+#include <Backups/BackupUtils.h>
- #include <Backups/getBackupDataFileName.h>
- #include <IO/PackedFilesWriter.h>
-+#include <Common/FailPoint.h>
-+#include <Common/LockMemoryExceptionInThread.h>
- #include <Common/quoteString.h>
- #include <Common/Exception.h>
+@@ -10490,7 +10490,7 @@ When the ratio of rows containing NULL values to the total number of rows exceed
+     DECLARE(Bool, short_circuit_function_evaluation_reorder_arguments, true, R"(
+ Allows changing the order in which the arguments of the [and](/reference/functions/regular-functions/logical-functions#and) and [or](/reference/functions/regular-functions/logical-functions#or) functions are evaluated with [short-circuit evaluation](#short_circuit_function_evaluation), when it does not change the result and does not introduce exceptions.
+ 
+-- If the first argument is computationally heavy and another argument is cheap, the cheap argument is evaluated first, and the heavy one is evaluated only on the rows where the result is not yet decided. For example, in `WHERE JSONExtractString(json, 'a') = 'x' AND id < 100` the JSON is parsed only for the rows with `id < 100`.
++- If the first argument is computationally heavy and another argument is cheap, the cheap argument is evaluated first, and the heavy one is evaluated only on the rows where the result is not yet decided. For example, in `WHERE JSONExtractString(json, 'a') = 'x' AND id < 100` the JSON is parsed only for the rows with `id < 100`. If the heavy argument, or a part of it, is also used elsewhere in the query, for example in several `countIf` conditions, the order is kept when that avoids evaluating it once per use.
+ - The arguments that are evaluated lazily and cannot throw an exception are evaluated in the order of increasing time per row they decide, as measured on the previous blocks. The arguments that can throw an exception keep all the arguments that precede them in front of them, so that, for example, `x != 0 AND intDiv(1, x) > 0` never divides by zero.
+ )", 0, \
+         {"26.10", false, true, "New setting."}) \
+```
+
+**File**: `src/Interpreters/ExpressionActions.cpp` (modified, +82/-15)
+```diff
+@@ -1,5 +1,6 @@
  #include <Common/VectorWithMemoryTracking.h>
-@@ -15,6 +18,12 @@ namespace ErrorCodes
- {
-     extern const int BACKUP_ENTRY_ALREADY_EXISTS;
-     extern const int LOGICAL_ERROR;
-+    extern const int MEMORY_LIMIT_EXCEEDED;
-+}
-+
-+namespace FailPoints
-+{
-+    extern const char backup_coordination_prepare_memory_limit_exceeded[];
- }
- 
- 
-@@ -59,6 +68,20 @@ void copyFileInfoToReference(const BackupFileInfo & target, BackupFileInfo & ref
-     reference.encrypted_by_disk = target.encrypted_by_disk;
- }
- 
-+/// The names of the data files that `prepare` makes grow with the number of files.
-+void checkMemoryLimitInPrepare(size_t num_processed_infos)
-+{
-+    /// Fails at the first file info, where the check below checks the limit too, and is suppressed where the memory tracker
-+    /// would not throw either.
-+    fiu_do_on(FailPoints::backup_coordination_prepare_memory_limit_exceeded,
-+    {
-+        if (!LockMemoryExceptionInThread::isBlocked(VariableContext::Global, true) && !std::uncaught_exceptions())
-+            throw Exception(ErrorCodes::MEMORY_LIMIT_EXCEEDED, "Injecting memory limit exceeded while preparing the file infos of a backup");
-+    });
-+
-+    BackupUtils::checkMemoryLimitPeriodically(num_processed_infos);
-+}
-+
- /// Sets `data_file_index` of every file of a non-plain backup that has data of its own (it is not a reference, not empty,
- /// and not taken from the base backup as a whole) to the position of the first such file with the same size and
- /// checksum in `file_infos_sorted_by_name`. The positions are sorted rather than mapped from the size and checksum, so it
-@@ -106,7 +129,8 @@ void BackupCoordinationFileInfos::prepare() const
-     if (prepared)
-         return;
- 
--    /// After a failed `prepare`, e.g. on the memory limit, the cleanup of the backup calls it again.
-+    /// After a failure `prepare` runs again: the cleanup of the backup lists the files to remove through it
-+    /// (see `BackupImpl::tryRemoveAllFiles`). So it starts from scratch, and every field of the infos it sets is set again.
-     file_infos_for_all_hosts.clear();
- 
-     /// Make a list of all file infos from all hosts.
-@@ -178,11 +202,14 @@ void BackupCoordinationFileInfos::prepare() const
-         /// For plain backup all file infos are stored as is, without checking for duplicates or skipping empty files.
-         for (size_t i = 0; i != file_infos_for_all_hosts.size(); ++i)
-         {
-+            checkMemoryLimitInPrepare(i);
-+
-             auto & info = *(file_infos_for_all_hosts[i]);
-             info.data_file_name = info.file_name;
-             info.data_file_index = i;
-             info.base_size = 0; /// Base backup must not be used while creating a plain backup.
-             info.base_checksum = 0;
-+            info.data_file_copies.clear(); /// `try_resolve_reference` fills it only after this iteration of the target.
- 
-             if (info.reference_target.empty())
-             {
-@@ -221,6 +248,8 @@ void BackupCoordinationFileInfos::prepare() const
- 
-         for (size_t i = 0; i != file_infos_for_all_hosts.size(); ++i)
-         {
-+            checkMemoryLimitInPrepare(i);
-+
-             auto & info = *(file_infos_for_all_hosts[i]);
- 
-             if (!info.reference_target.empty())
-```
-
-**File**: `src/Backups/BackupEntriesCollector.cpp` (modified, +13/-0)
-```diff
-@@ -1129,6 +1129,7 @@ void BackupEntriesCollector::addBackupEntryUnlocked(const String & file_name, Ba
-     if (current_stage == Stage::WRITING_BACKUP)
-         throw Exception(ErrorCodes::LOGICAL_ERROR, "Adding backup entries is not allowed");
-     backup_entries.emplace_back(file_name, backup_entry);
-+    BackupUtils::checkMemoryLimitPeriodically(backup_entries.size());
- }
- 
- void BackupEntriesCollector::addBackupEntry(const String & file_name, BackupEntryPtr backup_entry)
-@@ -1150,16 +1151,20 @@ void BackupEntriesCollector::addBackupEntries(const BackupEntries & backup_entri
-     std::lock_guard lock(mutex);
-     if (current_stage == Stage::WRITING_BACKUP)
-         throw Exception(ErrorCodes::LOGICAL_ERROR, "Adding of backup entries is not allowed");
-+    size_t num_entries_before = backup_entries.size();
-     backup_entries.insert(backup_entries.end(), backup_entries_.begin(), backup_entries_.end());
-+    BackupUtils::checkMemoryLimitPeriodically(num_entries_before, backup_entries.size());
- }
- 
- void BackupEntriesCollector::addBackupEntries(BackupEntries && backup_entries_)
- {
-     std::lock_guard lock(mutex);
-     if (current_stage == Stage::WRITING_BACKUP)
-         throw Exception(ErrorCodes::LOGICAL_ERROR, "Adding of backup entries is not allowed");
-+    size_t num_entries_before = backup_entries.size();
-     backup_entries.insert(
-         backup_entries.end(), std::make_move_iterator(backup_entries_.begin()), std::make_move_iterator(backup_entries_.end()));
-+    BackupUtils::checkMemoryLimitPeriodically(num_entries_before, backup_entries.size());
- }
- 
- void BackupEntriesCollector::addPostTask(std::function<void()> task)
-@@ -1170,6 +1175,14 @@ void BackupEntriesCollector::addPostTask(std::function<void()> task)
-     post_tasks.push(std::move(task));
- }
- 
-+void BackupEntriesCollector::countBackupEntriesHeldByPostTask(size_t num_entries)
-+{
-+    std::lock_guard lock(mutex);
-+    size_t num_entries_before = num_backup_entries_held_by_post_tasks;
-+    num_backup_entries_held_by_post_tasks += num_entries;
-+    BackupUtils::checkMemoryLimitPeriodically(num_entries_before, num_backup_entries_held_by_post_tasks);
-+}
-+
- /// Runs all the tasks added with addPostCollectingTask().
- void BackupEntriesCollector::runPostTasks()
- {
-```
-
-**File**: `src/Backups/BackupEntriesCollector.h` (modified, +5/-0)
-```diff
-@@ -74,6 +74,10 @@ class BackupEntriesCollector : private boost::noncopyable
-     /// 1) we need to join (in a backup) the data of replicated tables gathered on different hosts.
-     void addPostTask(std::function<void()> task);
- 
-+    /// Counts the backup entries that a table keeps until its post task adds them, so that the memory limit is checked
-+    /// while the tables are collected, as for the entries added right away.
-+    void countBackupEntriesHeldByPostTask(size_t num_entries);
-+
- private:
-     /// Returns true if the table's data is excluded via EXCEPT DATA FROM TABLE. Used internally
-     /// while gathering metadata, to decide whether a table's data entries should be collected.
-@@ -260,6 +264,7 @@ class BackupEntriesCollector : private boost::noncopyable
- 
-     BackupEntries backup_entries;
-     std::queue<std::function<void()>> post_tasks;
-+    size_t num_backup_entries_held_by_post_tasks = 0;
- 
-     ThreadPool & threadpool;
-     std::mutex mutex;
-```
-
-**File**: `src/Backups/BackupImpl.cpp` (modified, +10/-0)
-```diff
-@@ -3,6 +3,7 @@
- #include <Backups/BackupFactory.h>
- #include <Backups/BackupFileInfo.h>
- #include <Backups/BackupMetadataHandler.h>
-+#include <Backups/BackupUtils.h>
- #include <Backups/BackupIO.h>
- #include <Backups/IBackupEntry.h>
- #include <Backups/BackupIO_S3.h>
-@@ -18,6 +19,7 @@
- #include <Common/StackTrace.h>
- #include <Common/StringUtils.h>
- #include <Common/Hex.h>
-+#include <Common/LockMemoryExceptionInThread.h>
- #include <base/pathToString.h>
- #include <Common/logger_useful.h>
- #include <Common/quoteString.h>
-@@ -1124,6 +1126,10 @@ void BackupImpl::readBackupMetadata()
-             size_of_entries += info.size - info.base_size;
-         }
- 
-+        /// UNLOCK keeps no state per data part (see below) and releases the locks of a snapshot, so it is not refused at the memory limit.
-+        if (open_mode != OpenMode::UNLOCK)
-+            BackupUtils::checkMemoryLimitPeriodically(num_files);
-+
-         if (!info.object_key.empty())
-         {
-             if (original_endpoint.empty() || original_namespace.empty())
-@@ -2488,6 +2494,10 @@ bool BackupImpl::tryRemoveAllFiles() noexcept
- {
-     try
-     {
-+        /// The cleanup must not be interrupted by the memory limit: it runs after a failure, often on that limit,
-+        /// and an interrupted cleanup leaves the files of the backup behind, its lock file included.
-+        LockMemoryExceptionInThread lock_memory_tracker(VariableContext::Global);
-+
-         std::lock_guard lock{mutex};
-         if (!corrupted)
-         {
-```
-
-**File**: `src/Backups/BackupUtils.cpp` (modified, +15/-0)
-```diff
-@@ -24,6 +24,7 @@
- #include <Storages/StorageProxy.h>
- #include <Storages/StorageTimeSeries.h>
- #include <Storages/TimeSeries/normalizeTimeSeriesDefinition.h>
-+#include <Common/CurrentMemoryTracker.h>
+ #include <Interpreters/Set.h>
++#include <Common/StackWithMemoryTracking.h>
+ #include <Common/UnorderedMapWithMemoryTracking.h>
  #include <Common/UnorderedSetWithMemoryTracking.h>
- #include <Common/logger_useful.h>
- #include <Common/typeid_cast.h>
-@@ -459,4 +460,18 @@ void openBaseBackups(const IBackup & backup)
-     }
+ #include <Common/ProfileEvents.h>
+@@ -410,6 +411,49 @@ static size_t countConsumers(const ActionsDAG::Node * node, const ActionsDAGReve
+     return res;
  }
  
-+static constexpr size_t check_memory_limit_interval = 1000;
-+
-+void checkMemoryLimitPeriodically(size_t num_files)
++static bool isLazilyExecuted(const ActionsDAG::Node * node, const UnorderedSetWithMemoryTracking<const ActionsDAG::Node *> & lazy_executed_nodes)
 +{
-+    if (num_files % check_memory_limit_interval == 0)
-+        CurrentMemoryTracker::check();
++    while (node->type == ActionsDAG::ActionType::ALIAS)
++        node = node->children.front();
++    return lazy_executed_nodes.contains(node);
 +}
 +
-+void checkMemoryLimitPeriodically(size_t num_files_before, size_t num_files_after)
++static bool hasLazilyExecutedNodesUsedOutside(
++    const ActionsDAG::Node * argument,
++    const UnorderedSetWithMemoryTracking<const ActionsDAG::Node *> & lazy_executed_nodes,
++    const ActionsDAGReverseInfo & reverse_info)
 +{
-+    if (num_files_before / check_memory_limit_interval != num_files_after / check_memory_limit_interval)
-+        CurrentMemoryTracker::check();
-+}
-+
- }
-```
-
-**File**: `src/Backups/BackupUtils.h` (modified, +10/-0)
-```diff
-@@ -91,6 +91,16 @@ bool isCreatedOnBackupMetadataOnlyStoragePolicy(const ASTCreateQuery & create_qu
- /// checked for the user who opens it, before another context opens them without a user. Throws for a cycle.
- void openBaseBackups(const IBackup & backup);
- 
-+/// The state a backup keeps for each file (its backup entries and file info, the state of writing it) is allocated with `operator new`,
-+/// which the memory tracker counts but does not refuse at the memory limit, so the code adding this state checks the limit itself, once per
-+/// 1000 files: when `num_files`, the number of files with such state, is a multiple of 1000. A loop calling it before each file checks the
-+/// limit before the first one too.
-+void checkMemoryLimitPeriodically(size_t num_files);
-+
-+/// The same for files added in a batch: checks the limit when the number of files reaches or passes a multiple of 1000 on its way from
-+/// `num_files_before` to `num_files_after`.
-+void checkMemoryLimitPeriodically(size_t num_files_before, size_t num_files_after);
-+
- }
- 
- }
-```
-
-**File**: `src/Backups/BackupsWorker.cpp` (modified, +3/-0)
-```diff
-@@ -1082,6 +1082,9 @@ void BackupsWorker::writeBackupEntries(
-         if (failed)
-             break;
- 
-+        /// Writing keeps state for each file, for example the data files the coordination has started writing.
-+        BackupUtils::checkMemoryLimitPeriodically(i);
-+
-         size_t index = !writing_order.empty() ? writing_order[i] : i;
- 
-         auto & entry = backup_entries[index];
-```
-
-**File**: `src/Common/FailPoint.cpp` (modified, +1/-0)
-```diff
-@@ -377,6 +377,7 @@ namespace DB
-     ONCE(backup_fail_lock_file_write_after_open) \
-     ONCE(backup_fail_reading_archive_size) \
-     ONCE(backup_coordination_finish_zk_fail_before_op) \
-+    REGULAR(backup_coordination_prepare_memory_limit_exceeded) \
-     PAUSEABLE_ONCE(backup_pause_before_lock_file_creation) \
-     PAUSEABLE_ONCE(backup_pause_after_lock_file_creation) \
-     PAUSEABLE(backup_pause_before_reading_file_contents) \
-```
-
----
-
-### Incident Patch 2: `1f744884` (2026-12-18)
-**Commit Message**: Merge pull request #142111 from groeneai/fix-move-factor-overshoot-141333
-
-Fix background moves moving several times more data than `move_factor` asks for
-
-**File**: `src/Storages/MergeTree/MergeTreeData.cpp` (modified, +1/-0)
-```diff
-@@ -16166,6 +16166,7 @@ MergeTreeData::CurrentlyMovingPartsTaggerPtr MergeTreeData::checkPartsForMove(co
- 
-         parts_to_move.emplace_back(part, std::move(reservation));
-     }
-+    MergeTreePartsMover::countPartsMovingOffDisks(parts_to_move);
-     return std::make_shared<CurrentlyMovingPartsTagger>(std::move(parts_to_move), *this);
- }
- 
-```
-
-**File**: `src/Storages/MergeTree/MergeTreePartsMover.cpp` (modified, +59/-2)
-```diff
-@@ -6,6 +6,7 @@
- #include <Storages/MergeTree/MergeTreePartsMover.h>
- #include <Storages/MergeTree/MergeTreeSettings.h>
- #include <Common/FailPoint.h>
-+#include <Common/UnorderedMapWithMemoryTracking.h>
- #include <Common/formatReadable.h>
- #include <Common/logger_useful.h>
- 
-@@ -99,6 +100,53 @@ class LargestPartsWithRequiredSize
-     }
- };
- 
-+/// Bytes of the parts that any table is moving off each disk, by disk name.
-+struct PartsMovingOffDisks
-+{
-+    std::mutex mutex;
-+    UnorderedMapWithMemoryTracking<String, UInt64> bytes TSA_GUARDED_BY(mutex);
-+};
-+
-+PartsMovingOffDisks & partsMovingOffDisks()
-+{
-+    static PartsMovingOffDisks instance;
-+    return instance;
-+}
-+
-+void countPartsMovingOffDisksUnlocked(MergeTreeMovingParts & parts_to_move, size_t from, PartsMovingOffDisks & moving_off)
-+    TSA_REQUIRES(moving_off.mutex)
-+{
-+    for (size_t i = from; i < parts_to_move.size(); ++i)
++    auto get_parents = [&](const ActionsDAG::Node * node) -> const auto &
 +    {
-+        auto & entry = parts_to_move[i];
-+        String disk_name = entry.part->getDataPartStorage().getDiskName();
-+        UInt64 bytes = entry.part->getBytesOnDisk();
++        return reverse_info.nodes_info[reverse_info.reverse_index.at(node)].parents;
++    };
 +
-+        UInt64 & counted = moving_off.bytes[disk_name];
-+        scope_guard release = [disk_name, bytes]
-+        {
-+            auto & moving_off_disks = partsMovingOffDisks();
-+            std::lock_guard lock(moving_off_disks.mutex);
-+            auto it = moving_off_disks.bytes.find(disk_name);
-+            chassert(it != moving_off_disks.bytes.end() && it->second >= bytes);
-+            if (it == moving_off_disks.bytes.end())
-+                return;
-+            it->second -= std::min(it->second, bytes);
-+            if (it->second == 0)
-+                moving_off_disks.bytes.erase(it);
-+        };
-+        counted += bytes;
-+        entry.moving_off_disk = std::move(release);
-+    }
-+}
-+
-+}
-+
-+void MergeTreePartsMover::countPartsMovingOffDisks(MergeTreeMovingParts & parts_to_move)
-+{
-+    auto & moving_off = partsMovingOffDisks();
-+    std::lock_guard lock(moving_off.mutex);
-+    countPartsMovingOffDisksUnlocked(parts_to_move, 0, moving_off);
- }
- 
- bool MergeTreePartsMover::selectPartsForMove(
-@@ -109,12 +157,16 @@ bool MergeTreePartsMover::selectPartsForMove(
-     unsigned parts_to_move_by_policy_rules = 0;
-     unsigned parts_to_move_by_ttl_rules = 0;
-     double parts_to_move_total_size_bytes = 0.0;
-+    size_t first_new_entry = parts_to_move.size();
- 
-     MergeTreeData::DataPartsVector data_parts = data->getDataPartsVectorForInternalUsage();
- 
-     if (data_parts.empty())
-         return false;
- 
-+    auto & moving_off = partsMovingOffDisks();
-+    std::lock_guard moving_off_lock(moving_off.mutex);
-+
-     std::unordered_map<DiskPtr, LargestPartsWithRequiredSize> need_to_move;
-     const auto policy = data->getStoragePolicy();
-     const auto & volumes = policy->getVolumes();
-@@ -132,8 +184,11 @@ bool MergeTreePartsMover::selectPartsForMove(
-                 {
-                     UInt64 required_maximum_available_space = static_cast<UInt64>(static_cast<double>(*total_space) * policy->getMoveFactor());
- 
--                    if (*unreserved_space < required_maximum_available_space && !disk->isBroken())
--                        need_to_move.emplace(disk, required_maximum_available_space - *unreserved_space);
-+                    auto moving_off_it = moving_off.bytes.find(disk->getName());
-+                    UInt64 free_after_moves = *unreserved_space + (moving_off_it != moving_off.bytes.end() ? moving_off_it->second : 0);
-+
-+                    if (free_after_moves < required_maximum_available_space && !disk->isBroken())
-+                        need_to_move.emplace(disk, required_maximum_available_space - free_after_moves);
-                 }
-             }
-         }
-@@ -213,6 +268,8 @@ bool MergeTreePartsMover::selectPartsForMove(
-         }
-     }
- 
-+    countPartsMovingOffDisksUnlocked(parts_to_move, first_new_entry, moving_off);
-+
-     if (!parts_to_move.empty())
-     {
-         LOG_DEBUG(log, "Selected {} parts to move according to storage policy rules and {} parts according to TTL rules, {} total", parts_to_move_by_policy_rules, parts_to_move_by_ttl_rules, ReadableSize(parts_to_move_total_size_bytes));
-```
-
-**File**: `src/Storages/MergeTree/MergeTreePartsMover.h` (modified, +7/-0)
-```diff
-@@ -24,6 +24,9 @@ enum class MovePartsOutcome : uint8_t
- /// Active part from storage and destination reservation where it has to be moved
- struct MergeTreeMoveEntry
- {
-+    /// Counts the part as being moved off its disk while the entry lives. Declared first,
-+    /// so it is released after `part`, whose release frees the space.
-+    scope_guard moving_off_disk;
-     std::shared_ptr<const IMergeTreeDataPart> part;
-     ReservationPtr reserved_space;
- 
-@@ -59,12 +62,16 @@ class MergeTreePartsMover
-     };
- 
-     /// Select parts for background moves according to storage_policy configuration.
-+    /// The parts that any table is moving off a disk count as free space of that disk.
-     /// Returns true if at least one part was selected for move.
-     bool selectPartsForMove(
-         MergeTreeMovingParts & parts_to_move,
-         const AllowedMovingPredicate & can_move,
-         const std::lock_guard<std::mutex> & moving_parts_lock);
- 
-+    /// Counts the parts as moving off their disks while their entries live (for `ALTER TABLE ... MOVE`).
-+    static void countPartsMovingOffDisks(MergeTreeMovingParts & parts_to_move);
-+
-     /// Copies part to selected reservation in detached folder. Throws exception if part already exists.
-     [[nodiscard]] TemporaryClonedPart clonePart(const MergeTreeMoveEntry & moving_part, const ReadSettings & read_settings, const WriteSettings & write_settings) const;
- 
-```
-
-**File**: `tests/integration/test_multiple_disks/test.py` (modified, +82/-4)
-```diff
-@@ -744,7 +744,7 @@ def test_background_move(start_cluster, name, engine):
-         first_part = None
-         for i in range(5):
-             data = []  # 5MB in total
--            for _ in range(5):
-+            for _ in range(6 if i == 0 else 5):
-                 data.append(get_random_string(1024 * 1024))  # 1MB row
-             # small jbod size is 40MB, so lets insert 5MB batch 5 times
-             node1.query_with_retry(
-@@ -761,7 +761,7 @@ def test_background_move(start_cluster, name, engine):
- 
-         retry = 20
-         i = 0
--        # multiple moves can be assigned in parallel so we can move later parts before the oldest
-+        # the first part is the largest, so it is one of the parts moved to bring jbod1 back to move_factor
-         # we need to wait explicitly until the oldest part is moved
-         while get_disk_for_part(node1, name, first_part) != "external" and i < retry:
-             time.sleep(0.5)
-@@ -845,7 +845,7 @@ def test_start_stop_moves(start_cluster, name, engine):
-         first_part = None
-         for i in range(5):
-             data = []  # 5MB in total
--            for _ in range(5):
-+            for _ in range(6 if i == 0 else 5):
-                 data.append(get_random_string(1024 * 1024))  # 1MB row
-             # jbod size is 40MB, so lets insert 5MB batch 7 times
-             node1.query_with_retry(
-@@ -876,7 +876,7 @@ def test_start_stop_moves(start_cluster, name, engine):
- 
-         node1.query(f"SYSTEM START MOVES {name}")
- 
--        # multiple moves can be assigned in parallel so we can move later parts before the oldest
-+        # the first part is the largest, so it is one of the parts moved to bring jbod1 back to move_factor
-         # we need to wait explicitly until the oldest part is moved
-         retry = 60
-         i = 0
-@@ -892,6 +892,84 @@ def test_start_stop_moves(start_cluster, name, engine):
-         node1.query_with_retry(f"DROP TABLE IF EXISTS {name} SYNC")
- 
- 
-+def test_background_moves_stop_at_move_factor(start_cluster):
-+    tables = ["moves_up_to_factor_1", "moves_up_to_factor_2"]
-+    table_list = ", ".join(f"'{t}'" for t in tables)
-+    try:
-+        for table in tables:
-+            node1.query(
-+                f"""
-+                CREATE TABLE {table} (s String CODEC(NONE)) ENGINE = MergeTree ORDER BY tuple()
-+                SETTINGS storage_policy = 'moving_jbod_with_external'
-+            """
-+            )
-+            node1.query(f"SYSTEM STOP MERGES {table}")
-+            node1.query(f"SYSTEM STOP MOVES {table}")
-+
-+        def jbod1_unreserved():
-+            return int(
-+                node1.query(
-+                    "SELECT unreserved_space FROM system.disks WHERE name = 'jbod1'"
-+                )
-+            )
-+
-+        # move_factor of moving_jbod_with_external, computed as MergeTreePartsMover does.
-+        required = int(
-+            int(
-+                node1.query("SELECT total_space FROM system.disks WHERE name = 'jbod1'")
-+            )
-+            * 0.7
-+        )
-+        part_bytes = 1024 * 1024
-+        assert (
-+            jbod1_unreserved() > required
-+        ), "jbod1 must start above the move_factor threshold"
-+
-+        # Leave a deficit of about 4 parts, so that each table alone holds enough parts to cover it.
-+        i = 0
-+        while jbod1_unreserved() >= required - 4 * part_bytes:
-+            assert i < 40, "inserts do not fill jbod1"
-+            node1.query(
-+                f"INSERT INTO {tables[i % 2]} SELECT randomString(1024) FROM numbers(1024)"
-+            )
-+            i += 1
-+        deficit = required - jbod1_unreserved()
-+        assert (
-+            node1.query(
-+                f"SELECT count() FROM system.parts WHERE table IN ({table_list}) AND active AND disk_name != 'jbod1'"
-+            )
-+            == "0\n"
-+        )
-+
-+        for table in tables:
-+            node1.query(f"SYSTEM START MOVES {table}")
-+
-+        # Done when the deficit is closed and no move task is pending or running.
-+        assert_eq_with_retry(
-+            node1,
-+            f"SELECT (SELECT unreserved_space FROM system.disks WHERE name = 'jbod1') >= {required}"
-+            " AND (SELECT value FROM system.metrics WHERE metric = 'BackgroundMovePoolTask') = 0",
-+            "1",
-+            retry_count=300,
-+            sleep_time=0.1,
-+        )
-+
-+        moved, max_part = map(
-+            int,
-+            node1.query(
-+                f"SELECT sumIf(bytes_on_disk, disk_name = 'external'), max(bytes_on_disk) FROM system.parts"
-+                f" WHERE table IN ({table_list}) AND active"
-+            ).split(),
-+        )
-+        # One selection takes the fewest largest parts covering the deficit, so it exceeds it by less than one part.
-+        assert (
-+            moved < deficit + max_part
-+        ), f"moved {moved} bytes for a deficit of {deficit} bytes"
-+    finally:
-+        for table in tables:
-+            node1.query(f"DROP TABLE IF EXISTS {table} SYNC")
-+
-+
- def get_path_for_
-```
-
----
-
-### Incident Patch 3: `27894ba1` (2026-12-18)
-**Commit Message**: Merge pull request #142184 from groeneai/fix-intersect-except-negative-zero
-
-Treat `-0.` and `0.` as the same value in `INTERSECT` and `EXCEPT`
-
-**File**: `src/Processors/QueryPlan/Optimizations/filterPushDown.cpp` (modified, +16/-0)
-```diff
-@@ -1589,6 +1589,20 @@ static bool readsDynamicStorageLayout(const ActionsDAG & dag)
-     return false;
- }
- 
-+/// A set operation matches `-0.` with `0.`, but a predicate such as `1 / x < 0` tells them apart.
-+static bool predicateReadsFloatingPointValue(const FilterStep & filter)
-+{
-+    const auto * predicate = filter.getExpression().tryFindInOutputs(filter.getFilterColumnName());
-+    if (!predicate)
++    if (!isLazilyExecuted(argument, lazy_executed_nodes))
++        return false;
++    if (get_parents(argument).size() != 1)
 +        return true;
 +
-+    return anyReachableNode({predicate}, [](const ActionsDAG::Node * node)
++    UnorderedSetWithMemoryTracking<const ActionsDAG::Node *> part;
++    part.insert(argument);
++    StackWithMemoryTracking<const ActionsDAG::Node *> nodes;
++    nodes.push(argument);
++    while (!nodes.empty())
 +    {
-+        return node->type == ActionsDAG::ActionType::INPUT
-+            && anyInTypeTree(*node->result_type, [](const IDataType & type) { return isFloat(type); });
-+    });
++        const auto * node = nodes.top();
++        nodes.pop();
++        for (const auto * child : node->children)
++            if (isLazilyExecuted(child, lazy_executed_nodes) && part.insert(child).second)
++                nodes.push(child);
++    }
++
++    for (const auto * node : part)
++        if (node != argument)
++            for (const auto * parent : get_parents(node))
++                if (!part.contains(parent))
++                    return true;
++    return false;
 +}
 +
- static size_t tryPushDownOverIntersectOrExceptStep(QueryPlan::Node * parent_node, QueryPlan::Nodes & nodes, QueryPlan::Node * child_node)
- {
-     auto & parent = parent_node->step;
-@@ -1613,6 +1627,8 @@ static size_t tryPushDownOverIntersectOrExceptStep(QueryPlan::Node * parent_node
-         return 0;
-     if (readsDynamicStorageLayout(filter->getExpression()))
-         return 0;
-+    if (predicateReadsFloatingPointValue(*filter))
-+        return 0;
+ static UnorderedSetWithMemoryTracking<const ActionsDAG::Node *> processShortCircuitFunctions(
+     const ActionsDAG & actions_dag,
+     ShortCircuitFunctionEvaluation short_circuit_function_evaluation,
+@@ -475,24 +519,47 @@ static UnorderedSetWithMemoryTracking<const ActionsDAG::Node *> processShortCirc
  
-     /// A set operation matches NULL keys whatever lies under the null map, so the cloned filter must not read it.
-     if (dagReadsUnspecifiedValueUnderNull(filter->getExpression()))
-```
-
-**File**: `src/Processors/Transforms/IntersectOrExceptTransform.cpp` (modified, +9/-0)
-```diff
-@@ -1,3 +1,4 @@
-+#include <Columns/replaceNegativeZeros.h>
- #include <Processors/Port.h>
- #include <Processors/Transforms/IntersectOrExceptTransform.h>
+     auto reverse_info = getActionsDAGReverseInfo(nodes, actions_dag.getOutputs());
  
-@@ -275,6 +276,10 @@ void IntersectOrExceptTransform::accumulate(Chunk chunk)
-         column_ptrs.emplace_back(column.get());
-     }
- 
-+    /// Hash tables compare floating point keys bitwise, but `-0.` is equal to `0.`.
-+    Columns normalized_columns;
-+    replaceNegativeZeros(column_ptrs, normalized_columns);
+-    /// For each node we fill LazyExecutionInfo.
+-    std::unordered_map<const ActionsDAG::Node *, LazyExecutionInfo> lazy_execution_infos;
+-    for (const auto & node : nodes)
+-        setLazyExecutionInfo(&node, reverse_info, short_circuit_nodes, lazy_execution_infos);
++    auto find_lazy_executed_nodes = [&]
++    {
++        /// For each node we fill LazyExecutionInfo.
++        std::unordered_map<const ActionsDAG::Node *, LazyExecutionInfo> lazy_execution_infos;
++        for (const auto & node : nodes)
++            setLazyExecutionInfo(&node, reverse_info, short_circuit_nodes, lazy_execution_infos);
 +
-     if (isAllOperator())
++        UnorderedSetWithMemoryTracking<const ActionsDAG::Node *> lazy_executed_nodes;
++        for (const auto & [node, settings] : short_circuit_nodes)
++        {
++            /// `force_enable_lazy_execution` can differ between functions, so the nodes found not lazy executed are not shared.
++            UnorderedSetWithMemoryTracking<const ActionsDAG::Node *> not_lazy_executed_nodes;
++            /// Recursively find nodes that should be lazy executed.
++            findLazyExecutedNodes(
++                node->children,
++                lazy_execution_infos,
++                settings.force_enable_lazy_execution || short_circuit_function_evaluation == ShortCircuitFunctionEvaluation::FORCE_ENABLE,
++                lazy_executed_nodes,
++                not_lazy_executed_nodes);
++        }
++        return lazy_executed_nodes;
++    };
++
++    auto lazy_executed_nodes = find_lazy_executed_nodes();
+ 
+-    UnorderedSetWithMemoryTracking<const ActionsDAG::Node *> lazy_executed_nodes;
+-    for (const auto & [node, settings] : short_circuit_nodes)
++    /// A lazily executed node of a reordered argument that is also used outside it is executed again by each use, so such an argument
++    /// is executed first again. This only shrinks the lazy set.
++    /// A lazily executed function keeps its `short_circuit_eager_arguments` entry: its heavy argument is lazy in either order.
++    bool order_restored = false;
++    for (const auto & [node, _] : short_circuit_eager_arguments)
      {
-         /// For ALL variants, track right-side occurrence counts keyed on the real row value.
-@@ -317,6 +322,10 @@ void IntersectOrExceptTransform::filter(Chunk & chunk)
-         column_ptrs.emplace_back(column.get());
+-        /// `force_enable_lazy_execution` can differ between functions, so the nodes found not lazy executed are not shared.
+-        UnorderedSetWithMemoryTracking<const ActionsDAG::Node *> not_lazy_executed_nodes;
+-        /// Recursively find nodes that should be lazy executed.
+-        findLazyExecutedNodes(
+-            node->children,
+-            lazy_execution_infos,
+-            settings.force_enable_lazy_execution || short_circuit_function_evaluation == ShortCircuitFunctionEvaluation::FORCE_ENABLE,
+-            lazy_execute
+```
+
+**File**: `tests/performance/short_circuit_reorder_arguments.xml` (modified, +2/-0)
+```diff
+@@ -4,6 +4,8 @@
+     <query>SELECT count() FROM numbers_mt(100000000) WHERE isValidUTF8(repeat(toString(number), 10)) AND number % 100 = 0 FORMAT Null</query>
+     <query>SELECT count() FROM numbers_mt(100000000) WHERE NOT isValidUTF8(repeat(toString(number), 10)) OR number % 100 != 0 FORMAT Null</query>
+     <query>SELECT sum(isValidUTF8(repeat(toString(number), 10)) AND number % 100 = 0) FROM numbers_mt(100000000) FORMAT Null</query>
++    <!-- The heavy argument is shared by several `and`: it is evaluated once, on all rows. -->
++    <query>SELECT sum(isValidUTF8(repeat(toString(number), 10)) AND number % 10 != 1), sum(isValidUTF8(repeat(toString(number), 10)) AND number % 10 != 2), sum(isValidUTF8(repeat(toString(number), 10)) AND number % 10 != 3) FROM numbers_mt(100000000) FORMAT Null</query>
+ 
+     <!-- All arguments are lazy: the ones that cannot throw are ordered by the time per decided row,
+          the third argument decides almost all rows, the second one almost none. -->
+```
+
+**File**: `tests/queries/0_stateless/05401_short_circuit_reorder_arguments_shared_argument.reference` (added, +9/-0)
+```diff
+@@ -0,0 +1,9 @@
++05401_descendant	1	1	1	0
++05401_internal	1	1	1	1
++05401_internal_condition	1	1	1	1
++05401_internal_if	1	1	1	1
++05401_internal_or	1	1	1	1
++05401_internal_sibling	1	1	1	1
++05401_nested	1	1	1	1
++05401_output	1	1	1	1
++05401_shared	1	1	1	0
+```
+
+**File**: `tests/queries/0_stateless/05401_short_circuit_reorder_arguments_shared_argument.sql` (added, +131/-0)
+```diff
+@@ -0,0 +1,131 @@
++-- The heavy first argument of `and` is not moved behind the cheap one if its lazily executed part has other consumers,
++-- because each of them would execute it again. Each query runs without and with reordering; the number of function executions
++-- must be the same.
++
++-- The heavy argument is shared by several `and`.
++SELECT isValidUTF8(repeat(toString(number), 10)) AND number % 10 != 1, isValidUTF8(repeat(toString(number), 10)) AND number % 10 != 2,
++    isValidUTF8(repeat(toString(number), 10)) AND number % 10 != 3
++FROM numbers(1000)
++SETTINGS short_circuit_function_evaluation = 'enable', short_circuit_function_evaluation_reorder_arguments = 0, compile_expressions = 0,
++    max_threads = 1, max_block_size = 1000, log_comment = '05401_shared_0'
++FORMAT Null;
++SELECT isValidUTF8(repeat(toString(number), 10)) AND number % 10 != 1, isValidUTF8(repeat(toString(number), 10)) AND number % 10 != 2,
++    isValidUTF8(repeat(toString(number), 10)) AND number % 10 != 3
++FROM numbers(1000)
++SETTINGS short_circuit_function_evaluation = 'enable', short_circuit_function_evaluation_reorder_arguments = 1, compile_expressions = 0,
++    max_threads = 1, max_block_size = 1000, log_comment = '05401_shared_1'
++FORMAT Null;
++
++-- A part of the heavy argument is shared with a branch of `if`.
++SELECT isValidUTF8(repeat(toString(number), 10)) AND number % 10 != 1, if(number % 10 != 2, length(repeat(toString(number), 10)), 0)
++FROM numbers(1000)
++SETTINGS short_circuit_function_evaluation = 'enable', short_circuit_function_evaluation_reorder_arguments = 0, compile_expressions = 0,
++    max_threads = 1, max_block_size = 1000, log_comment = '05401_descendant_0'
++FORMAT Null;
++SELECT isValidUTF8(repeat(toString(number), 10)) AND number % 10 != 1, if(number % 10 != 2, length(repeat(toString(number), 10)), 0)
++FROM numbers(1000)
++SETTINGS short_circuit_function_evaluation = 'enable', short_circuit_function_evaluation_reorder_arguments = 1, compile_expressions = 0,
++    max_threads = 1, max_block_size = 1000, log_comment = '05401_descendant_1'
++FORMAT Null;
++
++-- The heavy argument is shared by two `and` that are executed lazily, in branches of `if`. It is executed by each of them
++-- in either order, so they still execute the cheap argument first.
++SELECT if(number % 2 = 0, isValidUTF8(repeat(toString(number), 10)) AND number % 10 != 1, 0),
++    if(number % 3 = 0, isValidUTF8(repeat(toString(number), 10)) AND number % 10 != 2, 0)
++FROM numbers(1000)
++SETTINGS short_circuit_function_evaluation = 'enable', short_circuit_function_evaluation_reorder_arguments = 0, compile_expressions = 0,
++    max_threads = 1, max_block_size = 1000, log_comment = '05401_nested_0'
++FORMAT Null;
++SELECT if(number % 2 = 0, isValidUTF8(repeat(toString(number), 10)) AND number % 10 != 1, 0),
++    if(number % 3 = 0, isValidUTF8(repeat(toString(number), 10)) AND number % 10 != 2, 0)
++FROM numbers(1000)
++SETTINGS short_circuit_function_evaluation = 'enable', short_circuit_function_evaluation_reorder_arguments = 1, compile_expressions = 0,
++    max_threads = 1, max_block_size = 1000, log_comment = '05401_nested_1'
++FORMAT Null;
++
++-- A part of the heavy argument used twice only inside it is executed once for both uses, so the heavy argument is still moved.
++SELECT length(repeat(toString(number), 10)) + position(repeat(toString(number), 10), '7') > 25 AND number % 10 != 1
++FROM numbers(1000)
++SETTINGS short_circuit_function_evaluation = 'enable', short_circuit_function_evaluation_reorder_arguments = 0, compile_expressions = 0,
++    max_threads = 1, max_block_size = 1000, log_comment = '05401_internal_0'
++FORMAT Null;
++SELECT length(repeat(toString(number), 10)) + position(repeat(toString(number), 10), '7') > 25 AND number % 10 != 1
++FROM numbers(1000)
++SETTINGS short_circuit_function_evaluation = 'enable', short_circuit_function_evaluation_reorder_arguments = 1, compile_expressions = 0,
++    max_threads = 1, max_block_size = 1000, log_comment = '05401_internal_1'
++FORMAT Null;
++
++-- The same with a short-circuit function inside the heavy argument whose arguments do not share it.
++SELECT length(repeat(toString(number), 10)) + position(repeat(toString(number), 10), '7') + if(number % 3 = 0, cityHash64(number) % 7, 0) > 25
++    AND number % 10 != 1
++FROM numbers(1000)
++SETTINGS short_circuit_function_evaluation = 'enable', short_circuit_function_evaluation_reorder_arguments = 0, compile_expressions = 0,
++    max_threads = 1, max_block_size = 1000, log_comment = '05401_internal_if_0'
++FORMAT Null;
++SELECT length(repeat(toString(number), 10)) + position(repeat(toString(number), 10), '7') + if(number % 3 = 0, cityHash64(number) % 7, 0) > 25
++    AND number % 10 != 1
++FROM numbers(1000)
++SETTINGS short_circuit_function_evaluation = 'enable', short_circuit_function_evaluation_reorder_arguments = 1, compile_expressions = 0,
++    max_threads = 1, max_block_size = 1000, log_comment = '05401_internal_if_1'
++FORMAT Null;
++
++-- A part shared by the condition
+```
+
+---
+
+### Incident Patch 2: `d45e69f4` (2026-12-20)
+**Commit Message**: Merge pull request #126664 from Dasmat13/fix-json-subscript-index-126640
+
+Fix JSON array subscript optimization to subcolumn when table has index
+
+**File**: `src/Analyzer/Passes/FunctionToSubcolumnsPass.cpp` (modified, +85/-1)
+```diff
+@@ -24,6 +24,10 @@
+ 
+ #include <Storages/IStorage.h>
+ 
++#include <Parsers/ASTFunction.h>
++#include <Parsers/ASTIdentifier.h>
++#include <Parsers/ASTLiteral.h>
++
+ #include <Functions/FunctionFactory.h>
+ 
+ #include <Interpreters/Context.h>
+@@ -978,6 +982,7 @@ void optimizeFunctionMapContainsLike(QueryTreeNodePtr & node, FunctionNode & fun
+ [[clang::no_destroy]] std::set<std::pair<TypeIndex, String>> transformers_safe_with_indexes =
+ {
+     {TypeIndex::Map, "arrayElement"},
++    {TypeIndex::Object, "arrayElement"},
+ };
+ 
+ /// Transformers that should mark their identifier for filter-only optimization
+@@ -1014,6 +1019,7 @@ void optimizeFunctionMapContainsLike(QueryTreeNodePtr & node, FunctionNode & fun
+     {TypeIndex::Nullable, "tupleElement"},
+     {TypeIndex::Variant, "variantElement"},
+     {TypeIndex::QBit, "tupleElement"},
++    {TypeIndex::Object, "arrayElement"},
+ };
+ 
+ /// Some filter-only rewrites are beneficial only in PREWHERE when the full
+@@ -1216,6 +1222,21 @@ void optimizeJSONArrayElementChain(
+     /// First element is back-quoted (required by tryGetPrefixedSubcolumn);
+     /// subsequent elements are plain dot-separated path components.
+     const auto & data_type_object = assert_cast<const DataTypeObject &>(*ctx.column.type);
++    const auto & typed_paths = data_type_object.getTypedPaths();
++
++    /// Don't flatten across typed subcolumn boundaries (e.g. JSON(a JSON) or JSON(a Map)).
++    if (!typed_paths.empty())
++    {
++        String prefix;
++        for (size_t i = 0; i + 1 < keys.size(); ++i)
++        {
++            if (i > 0)
++                prefix += ".";
++            prefix += keys[i];
++            if (typed_paths.contains(prefix))
++                return;
++        }
++    }
+ 
+     String subcolumn_name = DataTypeObject::getCombinedSubcolumnName(keys[0]);
+     for (size_t i = 1; i < keys.size(); ++i)
+@@ -1683,6 +1704,7 @@ class FunctionToSubcolumnsVisitorFirstPass : public InDepthQueryTreeVisitorWithC
+     std::vector<bool> in_prewhere_stack;
+ 
+     ColumnInSourceSet all_key_columns;
++    ColumnInSourceMap<std::unordered_set<String>> key_subscript_keys;
+     ColumnInSourceMap<UInt64> identifiers_count;
+     ColumnInSourceMap<UInt64> optimized_identifiers_count;
+     /// Counts only uses of transformers from `transformers_safe_with_indexes`.
+@@ -1708,6 +1730,34 @@ class FunctionToSubcolumnsVisitorFirstPass : public InDepthQueryTreeVisitorWithC
+     /// tupleElement(tupleElement(arrayElement(col, N), 'b'), 'c').
+     std::unordered_set<const IQueryTreeNode *> chained_pattern_inner_nodes;
+ 
++    static void collectKeySubscriptKeys(
++        const IAST * ast,
++        ColumnInSourceMap<std::unordered_set<String>> & subscript_keys,
++        const QueryTreeNodePtr & column_source)
++    {
++        if (!ast)
++            return;
++
++        if (const auto * func = ast->as<ASTFunction>())
++        {
++            if (func->name == "arrayElement" && func->arguments && func->arguments->children.size() == 2)
++            {
++                const auto & args = func->arguments->children;
++                if (const auto * ident = args[0]->as<ASTIdentifier>())
++                {
++                    if (const auto * lit = args[1]->as<ASTLiteral>())
++                    {
++                        if (lit->value.getType() == Field::Types::String)
++                            subscript_keys[makeColumnInSource(column_source, ident->name())].insert(lit->value.safeGet<String>());
++                    }
++                }
++            }
++        }
++
++        for (const auto & child : ast->children)
++            collectKeySubscriptKeys(child.get(), subscript_keys, column_source);
++    }
++
+     void enterColumnSource(const QueryTreeNodePtr & column_source)
+     {
+         auto storage_snapshot = getStorageSnapshotForColumnSource(column_source);
+@@ -1731,6 +1781,19 @@ class FunctionToSubcolumnsVisitorFirstPass : public InDepthQueryTreeVisitorWithC
+ 
+         for (const auto & index : metadata_snapshot->getSecondaryIndices())
+             add_key_columns(index.expression->getRequiredColumns());
++
++        collectKeySubscriptKeys(metadata_snapshot->getPrimaryKeyAST().get(), key_subscript_keys, column_source);
++        collectKeySubscriptKeys(metadata_snapshot->getSortingKeyAST().get(), key_subscript_keys, column_source);
++        collectKeySubscriptKeys(metadata_snapshot->getPartitionKeyAST().get(), key_subscript_keys, column_source);
++        collectKeySubscriptKeys(metadata_snapshot->getPrimaryKey().expression_list_ast.get(), key_subscript_keys, column_source);
++        collectKeySubscriptKeys(metadata_snapshot->getSortingKey().expression_list_ast.get(), key_subscript_keys, column_source);
++        collectKeySubscriptKeys(metadata_snapshot->getPartitionKey().expression_list_ast.get(), key_subscript_keys, column_source);
++
++        for (const auto & index : metadata_snapshot->getSecondaryIndices())
++        {
++            collectKeySubscriptKeys(index.definition_ast.get(), key_subscript_keys, column_source);
++     
+```
+
+**File**: `tests/queries/0_stateless/05372_json_subcolumn_function_with_index.reference` (added, +16/-0)
+```diff
+@@ -0,0 +1,16 @@
++1
++1
++1
++1
++1
++42
++42
++1
++1
++42
++42
++1
++1
++1
++1
++1
+```
+
+**File**: `tests/queries/0_stateless/05372_json_subcolumn_function_with_index.sql` (added, +101/-0)
+```diff
+@@ -0,0 +1,101 @@
++-- Tags: no-fasttest
++
++SET enable_analyzer = 1;
++SET optimize_functions_to_subcolumns = 1;
++
++DROP TABLE IF EXISTS t_json_idx;
++
++CREATE TABLE t_json_idx
++(
++    id UInt64,
++    j JSON,
++    INDEX idx_paths JSONAllPaths(j) TYPE text(tokenizer = array)
++)
++ENGINE = MergeTree ORDER BY id;
++
++INSERT INTO t_json_idx SELECT number, concat('{"k":"', toString(number), '","blob":"', repeat('x', 50), '"}')::JSON FROM numbers(100);
++
++-- With index on JSONAllPaths(j), j['k'] should rewrite to j.@k
++SELECT count() > 0 FROM (EXPLAIN QUERY TREE SELECT count() FROM t_json_idx WHERE j['k'] = '42') WHERE explain LIKE '%j.@`k`%' OR explain LIKE '%j.@k%';
++SELECT count() = 0 FROM (EXPLAIN QUERY TREE SELECT count() FROM t_json_idx WHERE j['k'] = '42') WHERE explain LIKE '%arrayElement%';
++
++-- Results must match dot notation
++SELECT count() FROM t_json_idx WHERE j['k'] = '42';
++SELECT count() FROM t_json_idx WHERE j.k = '42';
++
++-- Filter rewrite should still apply when full column is selected
++SELECT count() > 0 FROM (EXPLAIN QUERY TREE SELECT j FROM t_json_idx WHERE j['k'] = '42') WHERE explain LIKE '%j.@`k`%' OR explain LIKE '%j.@k%';
++
++DROP TABLE t_json_idx;
++
++-- Chained access over typed JSON / Map subcolumns on indexed JSON column
++DROP TABLE IF EXISTS t_json_chained;
++CREATE TABLE t_json_chained
++(
++    id UInt64,
++    j JSON(a JSON),
++    INDEX idx_paths JSONAllPaths(j) TYPE bloom_filter
++)
++ENGINE = MergeTree ORDER BY id;
++
++INSERT INTO t_json_chained VALUES (1, '{"a":{"b":42}}');
++
++SELECT j['a']['b'] FROM t_json_chained SETTINGS optimize_functions_to_subcolumns = 0;
++SELECT j['a']['b'] FROM t_json_chained SETTINGS optimize_functions_to_subcolumns = 1;
++SELECT count() FROM t_json_chained WHERE j['a']['b'] = 42 SETTINGS optimize_functions_to_subcolumns = 0;
++SELECT count() FROM t_json_chained WHERE j['a']['b'] = 42 SETTINGS optimize_functions_to_subcolumns = 1;
++
++DROP TABLE t_json_chained;
++
++DROP TABLE IF EXISTS t_json_map_chained;
++CREATE TABLE t_json_map_chained
++(
++    id UInt64,
++    j JSON(a Map(String, UInt64)),
++    INDEX idx_paths JSONAllPaths(j) TYPE bloom_filter
++)
++ENGINE = MergeTree ORDER BY id;
++
++INSERT INTO t_json_map_chained VALUES (1, '{"a":{"b":42}}');
++
++SELECT j['a']['b'] FROM t_json_map_chained SETTINGS optimize_functions_to_subcolumns = 0;
++SELECT j['a']['b'] FROM t_json_map_chained SETTINGS optimize_functions_to_subcolumns = 1;
++SELECT count() FROM t_json_map_chained WHERE j['a']['b'] = 42 SETTINGS optimize_functions_to_subcolumns = 0;
++SELECT count() FROM t_json_map_chained WHERE j['a']['b'] = 42 SETTINGS optimize_functions_to_subcolumns = 1;
++
++DROP TABLE t_json_map_chained;
++
++-- Secondary index pruning survives when j['k'] defines the index
++DROP TABLE IF EXISTS t_json_idx_pruning;
++CREATE TABLE t_json_idx_pruning
++(
++    id UInt64,
++    j JSON(k UInt64),
++    INDEX idx_k j['k'] TYPE minmax GRANULARITY 1
++)
++ENGINE = MergeTree ORDER BY id
++SETTINGS index_granularity = 1;
++
++INSERT INTO t_json_idx_pruning SELECT number, concat('{"k":', toString(number), '}')::JSON FROM numbers(100);
++
++SELECT count() > 0 FROM (EXPLAIN indexes = 1 SELECT count() FROM t_json_idx_pruning WHERE j['k'] = 42) WHERE explain LIKE '%idx_k%';
++SELECT count() > 0 FROM (EXPLAIN indexes = 1 SELECT count() FROM t_json_idx_pruning WHERE j['k'] = 42) WHERE explain LIKE '%1/100%';
++
++DROP TABLE t_json_idx_pruning;
++
++-- Primary key pruning survives when j['k'] defines the primary key
++DROP TABLE IF EXISTS t_json_pk_pruning;
++CREATE TABLE t_json_pk_pruning
++(
++    id UInt64,
++    j JSON(k UInt64)
++)
++ENGINE = MergeTree ORDER BY j['k']
++SETTINGS index_granularity = 1;
++
++INSERT INTO t_json_pk_pruning SELECT number, concat('{"k":', toString(number), '}')::JSON FROM numbers(100);
++
++SELECT count() > 0 FROM (EXPLAIN indexes = 1 SELECT count() FROM t_json_pk_pruning WHERE j['k'] = 42) WHERE explain LIKE '%Condition:%' AND NOT (explain LIKE '%Condition: true%');
++
++DROP TABLE t_json_pk_pruning;
++
+```
+
+---
+
+### Incident Patch 3: `cd6de338` (2026-12-20)
+**Commit Message**: Merge pull request #119831 from fallintoplace/fix/series-period-detect-fft-bin-frequency
+
+Fix(TimeSeries): seriesPeriodDetectFFT frequency calculation
+
+**File**: `src/Functions/seriesPeriodDetectFFT.cpp` (modified, +4/-7)
+```diff
+@@ -32,7 +32,7 @@ extern const int ILLEGAL_COLUMN;
+ /*Detect Period in time series data using FFT.
+  * FFT - Fast Fourier transform (https://en.wikipedia.org/wiki/Fast_Fourier_transform)
+  * 1. Convert time series data to frequency domain using FFT.
+- * 2. Remove the 0th(the Dc component) and n/2th the Nyquist frequency
++ * 2. Remove the 0th (the DC component)
+  * 3. Find the peak value (highest) for dominant frequency component.
+  * 4. Inverse of the dominant frequency component is the period.
+ */
+@@ -138,11 +138,11 @@ class FunctionSeriesPeriodDetectFFT final : public IFunction
+ 
+         pocketfft::r2c(shape, stride_src, stride_out, axes, pocketfft::FORWARD, src.data(), out.data(), static_cast<double>(1));
+ 
+-        size_t spec_len = (len - 1) / 2; //removing the nyquist element when len is even
++        size_t spec_end = len / 2 + 1;
+ 
+         double max_mag = 0;
+         size_t idx = 1;
+-        for (size_t i = 1; i < spec_len; ++i)
++        for (size_t i = 1; i < spec_end; ++i)
+         {
+             double magnitude = sqrt(out[i].real() * out[i].real() + out[i].imag() * out[i].imag());
+             if (magnitude > max_mag)
+@@ -160,10 +160,7 @@ class FunctionSeriesPeriodDetectFFT final : public IFunction
+             return true;
+         }
+ 
+-        double step = 0.5 / static_cast<double>(spec_len - 1);
+-        auto freq = static_cast<double>(idx) * step;
+-
+-        period = std::round(1 / freq);
++        period = std::round(static_cast<double>(len) / static_cast<double>(idx));
+         return true;
      }
- 
-+    /// Hash tables compare floating point keys bitwise, but `-0.` is equal to `0.`.
-+    Columns normalized_columns;
-+    replaceNegativeZeros(column_ptrs, normalized_columns);
-+
-     size_t new_rows_num = 0;
-     IColumn::Filter row_filter(num_rows);
- 
+ };
 ```
 
-**File**: `tests/queries/0_stateless/05565_negative_zero_keys.reference` (modified, +22/-0)
+**File**: `tests/queries/0_stateless/02813_series_period_detect.reference` (modified, +5/-2)
 ```diff
-@@ -31,6 +31,28 @@ JOIN
- 1
- 1
- 1
-+INTERSECT / EXCEPT
-+1
-+0
-+1
-+0
+@@ -1,11 +1,14 @@
+-14
++15
+ 3
+ 3
+ 3
+ 0
+-62
++63
+ 6
+ 6
++4
 +2
-+1
-+1
-+1
-+1
-+1
-+1
-+1
-+1
-+1
-+1
-+[-inf]
-+[1]
-+0
-+1
-+1
-+0
- SQLancer
- 1
- 1
++4
+ nan
+ 3
+ 0
 ```
 
-**File**: `tests/queries/0_stateless/05565_negative_zero_keys.sql` (modified, +33/-0)
+**File**: `tests/queries/0_stateless/02813_series_period_detect.sql` (modified, +4/-1)
 ```diff
-@@ -37,6 +37,39 @@ SELECT count() FROM (SELECT -0. AS x) AS a JOIN (SELECT 0. AS x) AS b USING (x)
- SELECT count() FROM (SELECT -0. AS x) AS a JOIN (SELECT 0. AS x) AS b USING (x) SETTINGS join_algorithm = 'full_sorting_merge';
- SELECT count() FROM (SELECT toNullable(-0.) AS x, 1 AS y) AS a JOIN (SELECT 0. AS x, 1 AS y) AS b USING (x, y) SETTINGS join_algorithm = 'hash';
- 
-+SELECT 'INTERSECT / EXCEPT';
-+SELECT count() FROM (SELECT 0. INTERSECT ALL SELECT -0.);
-+SELECT count() FROM (SELECT 0. EXCEPT ALL SELECT -0.);
-+SELECT count() FROM (SELECT 0. INTERSECT DISTINCT SELECT -0.) SETTINGS rewrite_intersect_except_distinct_to_join = 0;
-+SELECT count() FROM (SELECT 0. EXCEPT DISTINCT SELECT -0.) SETTINGS rewrite_intersect_except_distinct_to_join = 0;
-+SELECT count() FROM (SELECT arrayJoin([0., -0., 0.]) INTERSECT ALL SELECT arrayJoin([-0., -0.]));
-+SELECT count() FROM (SELECT arrayJoin([0., -0., 0.]) EXCEPT ALL SELECT arrayJoin([-0., -0.]));
-+SELECT count() FROM (SELECT materialize(0.) INTERSECT ALL SELECT if(number = 0, 1., -0.) FROM numbers(2)) SETTINGS max_block_size = 1;
-+SELECT count() FROM (SELECT toFloat32(0.) INTERSECT ALL SELECT toFloat32(-0.));
-+SELECT count() FROM (SELECT toBFloat16(0.) INTERSECT ALL SELECT toBFloat16(-0.));
-+SELECT count() FROM (SELECT toNullable(0.) INTERSECT ALL SELECT toNullable(-0.));
-+SELECT count() FROM (SELECT 0., 'a' INTERSECT ALL SELECT -0., 'a');
-+SELECT count() FROM (SELECT (0., 'a') INTERSECT ALL SELECT (-0., 'a'));
-+SELECT count() FROM (SELECT [0.] INTERSECT ALL SELECT [-0.]);
-+SELECT count() FROM (SELECT map('a', 0.) INTERSECT ALL SELECT map('a', -0.));
-+SELECT count() FROM (SELECT 0.::Variant(Float64, String) INTERSECT ALL SELECT (-0.)::Variant(Float64, String));
-+-- A row keeps its own value.
-+SELECT groupArray(1 / x) FROM (SELECT materialize(-0.) AS x INTERSECT ALL SELECT 0.);
-+SELECT groupArray(1 / x) FROM (SELECT arrayJoin([-0., 1.]) AS x EXCEPT ALL SELECT 0.);
-+DROP TABLE IF EXISTS t_negative_zero_set_l;
-+DROP TABLE IF EXISTS t_negative_zero_set_r;
-+CREATE TABLE t_negative_zero_set_l (a UInt8, x Float64) ENGINE = Memory;
-+CREATE TABLE t_negative_zero_set_r (a UInt8, x Float64) ENGINE = Memory;
-+INSERT INTO t_negative_zero_set_l VALUES (1, -0.);
-+INSERT INTO t_negative_zero_set_r VALUES (1, 0.);
-+-- A filter that tells the zeros apart is not pushed into the branches; a filter on another column still is.
-+SELECT count() FROM (SELECT a, x FROM (SELECT a, x FROM t_negative_zero_set_l EXCEPT ALL SELECT a, x FROM t_negative_zero_set_r) WHERE 1 / x < 0) SETTINGS query_plan_filter_push_down = 1;
-+SELECT count() FROM (SELECT a, x FROM (SELECT a, x FROM t_negative_zero_set_l INTERSECT ALL SELECT a, x FROM t_negative_zero_set_r) WHERE 1 / x < 0) SETTINGS query_plan_filter_push_down = 1;
-+SELECT countIf(explain LIKE 'Filter%') FROM (EXPLAIN SELECT a, x FROM (SELECT a, x FROM t_negative_zero_set_l EXCEPT ALL SELECT a, x FROM t_negative_zero_set_r) WHERE 1 / x < 0 SETTINGS query_plan_filter_push_down = 1);
-+SELECT countIf(explain LIKE 'Filter%') FROM (EXPLAIN SELECT a, x FROM (SELECT a, x FROM t_negative_zero_set_l EXCEPT ALL SELECT a, x FROM t_negative_zero_set_r) WHERE a = 1 SETTINGS query_plan_filter_push_down = 1);
-+DROP TABLE t_negative_zero_set_l;
-+DROP TABLE t_negative_zero_set_r;
-+
- -- The query found by SQLancer: the projection and the filter have to agree.
- SELECT 'SQLancer';
- DROP TABLE IF EXISTS t_negative_zero_keys;
+@@ -13,10 +13,13 @@ SELECT seriesPeriodDetectFFT([2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]);
+ SELECT seriesPeriodDetectFFT(arrayMap(x -> sin(x / 10), range(1000)));
+ SELECT seriesPeriodDetectFFT(arrayMap(x -> abs((x % 6) - 3), range(1000)));
+ SELECT seriesPeriodDetectFFT(arrayMap(x -> if((x % 6) < 3, 3, 0), range(1000)));
++SELECT seriesPeriodDetectFFT([1,2,3,4,1,2,3,4,1,2,3,4,1,2,3,4,1,2,3,4]);
++SELECT seriesPeriodDetectFFT([1,2,1,2]);
++SELECT seriesPeriodDetectFFT([1,2,3,4]);
+ SELECT seriesPeriodDetectFFT([1,2,3]);
+ SELECT seriesPeriodDetectFFT(a) FROM tb1;
+ DROP TABLE IF EXISTS tb1;
+ SELECT seriesPeriodDetectFFT(); --{ serverError NUMBER_OF_ARGUMENTS_DOESNT_MATCH}
+ SELECT seriesPeriodDetectFFT([]); -- { serverError ILLEGAL_COLUMN}
+ SELECT seriesPeriodDetectFFT([NULL, NULL, NULL]); -- { serverError ILLEGAL_COLUMN}
+-SELECT seriesPeriodDetectFFT([10, 20, 30, 10, 202, 30, NULL]); -- { serverError ILLEGAL_COLUMN }
+\ No newline at end of file
++SELECT seriesPeriodDetectFFT([10, 20, 30, 10, 202, 30, NULL]); -- { serverError ILLEGAL_COLUMN }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #144024** (closed): Web UI: controls of the chart of `FORMAT Chart`: full page, save as SVG and PNG (@alexey-milovidov)
-- **PR #144021** (closed): Web UI: draw the chart of `FORMAT Chart` again when the window is resized, instead of scaling it (@alexey-milovidov)
-- **PR #144018** (closed): Draw the lines of `Chart` in a terminal with box-drawing characters (@alexey-milovidov)
-- **PR #144004** (2026-12-19): Backport #141781 and #142618 to 26.8: fixes of the test `06168_create_table_as_table_function_argument_access` (@alexey-milovidov)
-- **PR #143989** (2026-12-19): Backport #142850 to 26.12: Docs: say in the 26.11 changelog that the upstream LZ4 decoder is opt-in (@robot-ch-test-poll)
-- **PR #143982** (2026-12-19): Backport #143288 to 26.11: Fix stack overflow in output formats on a deeply nested `Array` (@robot-clickhouse-ci-2)
+- **PR #144408** (2026-12-20): Backport #142789 to 26.3: Fix a crash in constant folding of a `group_by_use_nulls` key inside `indexHint` (@robot-clickhouse-ci-1)
+- **PR #144406** (2026-12-20): Backport #140623 to 26.12: Refuse recording input format errors into a file where there is no user (@robot-ch-test-poll4)
+- **PR #144397** (2026-12-20): Backport #144393 to 26.12: Add settings `enable_database_overlay` and `enable_database_cluster`, enabled by default (@alexey-milovidov)
+- **PR #144396** (2026-12-20): Backport #144393 to 26.11: Add settings `enable_database_overlay` and `enable_database_cluster`, enabled by default (@alexey-milovidov)
+- **PR #144382** (2026-12-20): 26.10: Pass `enable_database_cluster` again in test `06187` (@alexey-milovidov)
+- **PR #144381** (2026-12-20): 26.10: Pass `enable_database_cluster` in test `06187` again (@alexey-milovidov)
 
 ---
 
@@ -2316,55 +2175,31 @@ Treat `-0.` and `0.` as the same value in `INTERSECT` and `EXCEPT`
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in BackupCoordinationFileInfos.cpp
+## X. Empirical Invariant Guard in Settings.cpp
 
 **RULE**:
-When implementing operations in `src/Backups/BackupCoordinationFileInfos.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClickHouse/ClickHouse. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/Core/Settings.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClickHouse/ClickHouse. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `40e2002d`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c9641ee5`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/Backups/BackupCoordinationFileInfos.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/Core/Settings.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-#include <Backups/BackupUtils.h>
-#include <Common/FailPoint.h>
-#include <Common/LockMemoryExceptionInThread.h>
-    extern const int MEMORY_LIMIT_EXCEEDED;
-}
-
-namespace FailPoints
-{
-    extern const char backup_coordination_prepare_memory_limit_exceeded[];
-/// The names of the data files that `prepare` makes grow with the number of files.
-void checkMemoryLimitInPrepare(size_t num_processed_infos)
-{
-    /// Fails at the first file info, where the check below checks the limit too, and is suppressed where the memory tracker
-    /// would not throw either.
-    fiu_do_on(FailPoints::backup_coordination_prepare_memory_limit_exceeded,
-    {
-        if (!LockMemoryExceptionInThread::isBlocked(VariableContext::Global, true) && !std::uncaught_exceptions())
-            throw Exception(ErrorCodes::MEMORY_LIMIT_EXCEEDED, "Injecting memory limit exceeded while preparing the file infos of a backup");
-    });
-
-    BackupUtils::checkMemoryLimitPeriodically(num_processed_infos);
-}
-
-    /// After a failure `prepare` runs again: the cleanup of the backup lists the files to remove through it
-    /// (see `BackupImpl::tryRemoveAllFiles`). So it starts from scratch, and every field of the infos it sets is
+- If the first argument is computationally heavy and another argument is cheap, the cheap argument is evaluated first, and the heavy one is evaluated only on the rows where the result is not yet decided. For example, in `WHERE JSONExtractString(json, 'a') = 'x' AND id < 100` the JSON is parsed only for the rows with `id < 100`. If the heavy argument, or a part of it, is also used elsewhere in the query, for example in several `countIf` conditions, the order is kept when that avoids evaluating it once per use.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-    /// After a failed `prepare`, e.g. on the memory limit, the cleanup of the backup calls it again.
+- If the first argument is computationally heavy and another argument is cheap, the cheap argument is evaluated first, and the heavy one is evaluated only on the rows where the result is not yet decided. For example, in `WHERE JSONExtractString(json, 'a') = 'x' AND id < 100` the JSON is parsed only for the rows with `id < 100`.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `40e2002d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c9641ee5` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

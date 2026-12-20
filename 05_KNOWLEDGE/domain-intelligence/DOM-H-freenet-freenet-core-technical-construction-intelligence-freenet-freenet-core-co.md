@@ -4,24 +4,24 @@
 {
   "source_repository": "freenet/freenet-core",
   "source_url": "https://github.com/freenet/freenet-core",
-  "source_version": "40459ab8",
+  "source_version": "3e5d06e8",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-20T05:11:08.784Z",
+  "timestamp": "2026-12-20T13:11:37.976Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-freenet-freenet-core",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `40459ab8`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-20T05:11:08.784Z`  
+> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `3e5d06e8`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-20T13:11:37.976Z`  
 > **Learning ID**: `learn-github-freenet-freenet-core`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), G (Architecture Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence)
-- **Confidence Rating**: 76%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), G (Architecture Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), F (Design Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 66%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from freenet/freenet-core:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T05:11:06.321Z  
+> **Harvest Timestamp**: 2026-12-20T13:11:35.926Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1752,11 +1752,17 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6871** (2026-12-20): **fix: a dual-stack companion port conflict no longer stops the node (#6842 regression)**
-  *Symptoms*: ## Problem  #6842 made a conflict on the client API's dual-stack companion address fatal. Take the default primary `[::1]:7509`, which is free, with its companion `127.0.0.1:7509` held by something else: an IPv4-only `ssh -L 7509:...`, a docker-proxy, or on Windows an exclusive holder or an excluded port range. A node in that state now exits 47, or 43 if the thing answering looks like Freenet, for example an `ssh -L` forward to a remote node.  Every supervisor treats 0, 43 and 47 as terminal and does not run `freenet update` after them. A node that hits this after updating to a release containing #6842 therefore never checks for updates again, so no later fix can reach it. On v0.2.178 the same node logged a warning and kept serving on the primary.  ## What #6842 made newly fatal (v0.2.178..main)  These are cases where the node could still serve, because the primary is free. All three are fixed here.  1. `serve_dual_stack` returned an error on companion `AddrInUse`, which exited 47, 43 or 1. On v0.2.178 this was a warning and the node kept serving on the primary. 2. The same happened on Windows for companion `PermissionDenied` (`WSAEACCES`). 3. The startup preflight (`check_for_existing_process`, via `ws_api_probe_addrs`) started probing the companion as well as the primary. Anything answering there gave exit 47 or 43. On v0.2.178 only the primary was probed.  Two more cases changed from exit 1 to exit 47, but in both the primary itself cannot be bound, so the node could not s
+- **Issue #6878** (2026-12-20): **test: on-demand join-flood surge test through full gateways**
+  *Symptoms*: Adds an on-demand join-flood surge simulation test through full gateways so join-flood regressions can be reproduced safely in tests.  Refs #222 (spite backlog)  [AI-assisted - Gemini]
+  **Post-Mortem & Fix Analysis**:
+  > Review summary for HEAD `a88c9ea8f33ed24eddda9c5e801ad3013447335b` (risk tier: Full):  - **Blind lenses run:** `code-first-reviewer.md`, `testing-reviewer.md`, `skeptical-reviewer.md`, `big-picture-reviewer.md`, plus Gemini external-model pass (Codex CLI unavailable / account paused). - **Findings and fixes:**   - Round 1 (`6e381b03`, threads #3660-#3664): fixed misplaced doc comment, removed internal tracker numbers from public code, added CI coverage for probes, and strengthened pre/post-flood checks.   - Round 2 (`023aad39`, threads #3732-#3736): fixed probe-count check sensitivity to faster joins and deterministic tie-breaking between stop and record.   - Round 3 (`a88c9ea8`, thread #3738): delta review clean (`VERDICT: BLOCKING=0`). - **Local verification:** `cargo clippy -- -D warnings` (default features and `simulation_tests,testing`) and `cargo fmt --check` passed.
+  > <!-- claude-rule-review --> ### Rule Review: No blocking issues, 3 informational notes  **Rules checked:** git-workflow.md, code-style.md, testing.md **Files reviewed:** 3 (`crates/core/src/lib.rs`, `crates/core/src/node/testing_impl.rs`, `crates/core/tests/simulation_integration.rs`)  #### Warnings None.  - The PR is a `test:` PR, not `fix:`, so the regression-test requirement doesn't apply. - The new `with_connection_count_probes` harness feature has its own unit test. The test covers unsorted input, duplicate times, a node that hasn't started yet, a probe due after the run ends, a node with no Ring, and the no-probes case (asserted in the existing test). - The `.unwrap()` on `probe_record_client.lock()` is in simulation-harness code, which is test-only (`testing` / `simulation_tests` feature). It matches the neighbouring `join_record.lock().unwrap()`, so I did not treat it as production code. - Thresholds in the integration test are named constants with comments, or are derived from
 
-- **Issue #6867** (2026-12-20): **fix: scrub user names in the report path forms #6781 missed**
-  *Symptoms*: ## Problem  `freenet service report` uploads node logs, the wrapper log, diagnostics and the redacted config. #6781 removed user names after `/home/`, `C:\Users\` and a `/Users/` that starts a path. The follow-up review in #6811 found forms that still carried a user name into an uploaded report:  - `/Users/` behind another root: `file:///Users/bob`, WSL `/mnt/c/Users/bob`, `/System/Volumes/Data/Users/bob` - removable media: `/media/bob`, `/run/media/bob` - pre-Vista `C:\Documents and Settings\bob` and its 8.3 name `C:\DOCUME~1\bob` - JSON with escaped slashes (`\/Users\/bob`) and percent-encoded paths (`%2Fhome%2Fbob`, `C%3A%5CUsers%5Cbob`) - `~bob/` - a real macOS account named Public or Default (exempted as if it were a shared profile) - the user's own name outside any path (`running as bob`)  Many launch-day users will send these reports, so these leaks matter.  ## Approach  Everything is in `crates/core/src/bin/commands/report.rs`, which is report collection only. No updater, rollback or service code is touched.  - **Prefix table.** The user-directory prefixes become a table. Each entry records how the name ends (login name vs profile name with spaces), where the prefix counts (anywhere, or only at a path start or after a known root such as `file://`, `/mnt/<drive>`, `/cygdrive/<drive>`, MSYS `/<drive>`, `/run`, `/System/Volumes/Data` or `/Volumes/<name>`), and which shared profiles the OS owns there.   - Windows owns Public, Default, Default User and All Users. An accoun
+- **Issue #6876** (2026-12-20): **fix: correct installer and uninstaller sudo hints**
+  *Symptoms*: Fixes installer and uninstaller sudo hints from the Linux install survey (issues b-e): - System service closing text prints `sudo <full path> uninstall` instead of claiming not to prefix with sudo. - Root login with no `SUDO_USER` and `curl | sudo sh` refusals no longer suggest failing `sudo -u` or `service install` commands. - `uninstall.sh` prints the binary's full path when run as root and uses only `systemctl` commands when a system service unit is found. - Quotes paths in the unsupervised warning and removes trailing `# ...` comments that break in zsh.  Refs #5125  [AI-assisted - Gemini]
+  **Post-Mortem & Fix Analysis**:
+  > Consolidated blind review summary for HEAD `b05790ffb95556f1af81ea526e5a04c95f31b10e` (Full tier, backlog #319):  - Blind lenses: `code-first-reviewer` (thread #3643), `testing-reviewer` (thread #3644), `skeptical-reviewer` (thread #3645), `big-picture-reviewer` (thread #3646), and external Gemini pass (thread #3647) on `609ad54473b52bedc9aacd1c1dd6ae41ae623b6c` (all `VERDICT: BLOCKING=0`); delta review (thread #3652) on `609ad5447..b05790ffb` (`VERDICT: BLOCKING=0`). Codex CLI was unavailable (not installed / account paused), substituted by the external Gemini pass. - Round 1 (`12edfe3e7`) caught 1 blocking issue (the `uninstall.sh` hint naming a binary that the script deletes), fixed in `609ad5447`. - Local verification: `scripts/test-install-sh.sh` and `scripts/test-uninstall-sh.sh` pass under `dash`, `busybox sh`, and `bash --posix`; `shellcheck` is clean.
+  > <!-- claude-rule-review --> ### Rule Review: No issues found  **Rules checked:** git-workflow.md **Files reviewed:** 4  - **Title and commits:** The PR title `fix: correct installer and uninstaller sudo hints` follows conventional commits. The three commit subjects are `fix:` and under 72 characters. - **Scope:** This is a bug fix to `scripts/install.sh` and `scripts/uninstall.sh`, so it needs no prior issue. All four files change the same thing, the wrong or failing sudo hints. I see no unrelated changes riding along. - **Regression tests:** `scripts/test-install-sh.sh` and `scripts/test-uninstall-sh.sh` cover each change:   - closing hints after a system service   - recording the service mode   - the root-with-no-`SUDO_USER` path   - the exec and write guards   - path quoting   - the `HOME=/root` refusal   - the system-unit warning - **Edge cases:** The new tests include paths with spaces, a failed start, no start, and a sudo failure that falls back to a user service. - **Disabled te
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1773,691 +1779,720 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `99791a02` (2026-12-19)
-**Commit Message**: fix: pause tokio's clock under the QUIC data-path test connections (#6863)
+### Incident Patch 1: `5995493a` (2026-12-20)
+**Commit Message**: fix: restore v0.2.178 update-reachability for primary client-API bind failures (#6842 follow-up) (#6875)
 
-**File**: `crates/core/src/transport/peer_connection/ack_policy_tests.rs` (modified, +25/-1)
+**File**: `.github/workflows/ci.yml` (modified, +1/-1)
 ```diff
-@@ -2,7 +2,10 @@
- //! cancellation-safe `recv()` timers (#5795).
- //!
- //! All tests run on a paused tokio clock with `RealTime`, so the keepalive
--//! task is live (as in production) and timing is deterministic.
-+//! task is live (as in production) and timing is deterministic. The
-+//! `quic_send` and `quic_data` rigs pause it too ([`frozen_single`]), but
-+//! there nothing advances it: a tokio timer or timeout in those tests never
-+//! fires, so they bound waits in turns or on the path's `VirtualTime`.
+@@ -1516,7 +1516,7 @@ jobs:
+         run: bash scripts/check-no-testing-feature.sh --run target/debug/freenet.exe
  
- use aes_gcm::KeyInit;
- use bytes::Bytes;
-@@ -191,6 +194,27 @@ fn single(remote_version: Option<(u8, u8, u16)>) -> End {
-     end(addr(1), addr(2), random_key(), random_key(), remote_version)
- }
+       - name: Test service commands
+-        run: cargo nextest run -p freenet --bin freenet --profile ci --features quic-panic-injection -E 'test(commands::service) | test(commands::url_handler) | test(commands::open_link)'
++        run: cargo nextest run -p freenet --bin freenet --profile ci --features quic-panic-injection -E 'test(commands::service) | test(commands::url_handler) | test(commands::open_link) | test(ws_api_probe_addrs) | test(classify_bind_conflict_exit)'
  
-+/// A capable connection end for a test that drives a QUIC path on
-+/// `VirtualTime` (`quic_send`, `quic_data`), with tokio's clock paused first.
-+///
-+/// The end runs on `RealTime`, which reads tokio's clock. Those tests run on
-+/// a real-clock runtime (`run_bounded`) and count on `RealTime` not moving,
-+/// so that only the path's virtual deadlines come due. On the real clock a
-+/// stall of the test thread longer than the UDP retransmission timeout (a
-+/// loaded machine) let the end resend unacknowledged fragments, and a test
-+/// counting the bytes UDP carried saw them twice (#6804). Paused, the clock
-+/// only moves when the runtime has nothing to run, which `drive`'s loop never
-+/// allows. Call it inside the runtime, once per test.
-+///
-+/// The flip side: no tokio timer or timeout fires in such a test (a
-+/// `tokio::time::timeout`, `claim_or_wait`'s limit, a `RealTime` sleep).
-+/// Bound a wait in turns or on the path's `VirtualTime` instead, or a
-+/// regression hangs until `bounded`'s real-time watchdog.
-+fn frozen_single() -> End {
-+    tokio::time::pause();
-+    single(CAPABLE)
-+}
-+
- const CAPABLE: Option<(u8, u8, u16)> = Some(UNTRACKED_ACK_NOOP_MIN_VERSION);
- const OLD: Option<(u8, u8, u16)> = Some((0, 2, 141));
- 
+       # freenet:// scheme handler (#5726). Includes the argument-injection
+       # test: the command line registered in HKCU, with hostile links
 ```
 
-**File**: `crates/core/src/transport/peer_connection/ack_policy_tests/quic_data.rs` (modified, +55/-11)
+**File**: `crates/core/src/bin/freenet.rs` (modified, +212/-131)
 ```diff
-@@ -1,8 +1,9 @@
- //! What a QUIC path delivers reaches the connection's `recv` as UDP's messages
- //! do (#5940 e5b-4). A real path on `VirtualTime`, built on the connection's
- //! budget and channels, with a raw test peer on the other end, so a test can send
--//! what a node would not. The connection itself runs on `RealTime`, which barely moves
--//! here, so its idle timers do not fire and an age limit is not reached.
-+//! what a node would not. The connection itself runs on `RealTime` with tokio's clock
-+//! paused ([`frozen_single`]), so it does not move: its idle timers do not fire and
-+//! an age limit is not reached.
- 
- use std::time::Duration;
- 
-@@ -92,14 +93,25 @@ impl DataPath {
-     }
- }
- 
-+/// Claim a stream that is already registered. `claim_or_wait`'s own limit
-+/// runs on tokio's clock, which is frozen under this rig ([`frozen_single`]),
-+/// so the wait is bounded in turns instead, as [`Rig::recv_soon`] does.
- async fn claim(
-     rig: (&Arc<OrphanStreamRegistry>, SocketAddr),
-     id: StreamId,
- ) -> crate::transport::IncomingStream {
--    rig.0
--        .claim_or_wait(rig.1, id, Duration::from_secs(1))
--        .await
--        .expect("the stream was registered")
-+    let turns = async {
-+        for _ in 0..64 {
-+            tokio::task::yield_now().await;
-+        }
-+    };
-+    tokio::select! {
-+        biased;
-+        claimed = rig.0.claim_or_wait(rig.1, id, Duration::from_secs(1)) => {
-+            claimed.expect("the stream was registered")
-+        }
-+        () = turns => panic!("the stream was not registered"),
-+    }
- }
- 
- fn run<F, Fut>(network: &'static str, limits: QuicPathLimits, test: F)
-@@ -108,7 +120,7 @@ where
-     Fut: Future<Output = ()> + Send + 'static,
- {
-     run_bounded(move || async move {
--        let mut e = single(CAPABLE);
-+        let mut e = frozen_single();
-         let (data, inbox) = data_channels();
-         e.conn.attach_quic_inbox(inbox);
-         let registry = Arc::new(OrphanStreamRegistry::new());
-@@ -141,6 +153,10 @@ fn a_short_and_a_stream_on_a_path_arrive_as_the_udp_ones_do() {
-                 )
-             };
-             let before = clocks(&rig.e);
-+            // Tokio's clock is paused under this rig, so move it: a delivery
-+            // that stamped a UDP clock now would then change it.
-+            tokio::time::advance(Duration::from_millis(1)).await;
-+            assert!(rig.e.clock.now_nanos() > before.0.max(before.1));
-             rig.path.send_short(b"hello").await;
-             assert_eq!(rig.e.conn.recv().await.unwrap(), b"hello");
-             assert_eq!(rig.budget(), (0, 0), "released at once");
-@@ -692,14 +708,42 @@ fn quic_pre_announcement_budget_refusal_wakes_claim_waiter_with_refused() {
-                 1,
-                 "premise: QUIC path refused the stream on budget"
-             );
--            let res = tokio::time::timeout(Duration::from_secs(1), waiter)
--                .await
--                .expect("waiter must wake immediately on QUIC budget refusal, not stall 60s")
--                .expect("waiter task join");
-+            // Bounded in turns: tokio's clock is frozen under this rig, so a
-+            // tokio timeout here could never fire.
-+            let turns = async {
-+                for _ in 0..64 {
-+                    tokio::task::yield_now().await;
-+                }
-+            };
-+            let mut waiter = waiter;
-+            let res = tokio::select! {
-+                biased;
-+                joined = &mut waiter => joined.expect("waiter task join"),
-+                () = turns => {
-+                    panic!("waiter must wake immediately on QUIC budget refusal, not stall 60s")
-+                }
-+            };
-             assert!(
-                 matches!(res, Err(OrphanStreamError::Refused)),
-                 "QUIC pre-announcement budget refusal must wake waiter with Refused, got {res:?}"
-             );
-         },
-     );
- }
-+
-+/// The connection's `RealTime` does not move under this rig (#6804): a stall
-+/// of the test thread, here a blocking sleep, passes no time on it, so none of
-+/// its timers (retransmission, acks, idle) can come due because the machine
-+/// is loaded.
-+#[test]
-+fn the_connections_clock_does_not_move_when_the_test_thread_stalls() {
-+    run(
-+        "quic-data-frozen-clock",
-+        QuicPathLimits::DEFAULT,
-+        |rig| async move {
-+            let before = rig.e.clock.now_nanos();
-+            std::thread::sleep(Duration::from_millis(20));
-+            assert_eq!(rig.e.clock.now_nanos(), before);
-+        },
-+    );
-+}
-```
-
-**File**: `crates/core/src/transport/peer_connection/ack_policy_tests/quic_send.rs` (modified, +24/-5)
-```diff
-@@ -1,8 +1,9 @@
- //! A connection's data on a QUIC path, and what goes on UDP when the path cannot
- //! take it (#5940 e5b-6). A real path on `VirtualTime` and a real connection, with
- //! the route the session would hand it. The peer is a path of its own, read
--//! directly, and UDP is the connection's wire. The connection runs on `RealTime`,
--//! which barely moves here, so only the path's deadlines come due.
-+//! directly, and UDP is the connection's wire. The connection runs on `RealTime`
-+//! with tokio's clock paused ([`frozen_single`]), so it does not move and only the
-+//! path's deadlines come due.
- 
- use std::sync::atomic::{AtomicUsize, Ordering};
- use std::time::Duration;
-@@ -176,7 +177,7 @@ fn run_with<F, Fut>(
-     Fut: Future<Output = ()> + Send + 'static,
- {
-     run_bounded(move || async move {
--        let mut e = single(CAPABLE);
-+        let mut e = frozen_single();
-         let (data, inbox) = data_channels();
-         e.conn.attach_quic_inbox(inbox);
-         let path = data_path_to(
-@@ -1512,7 +1513,7 @@ fn a_session_in_shadow_sends_everything_on_udp() {
-     use crate::transport::quic::upgrade::driver::tests::shadow_path;
-     crate::transport::quic::upgrade::driver::tests::run_bounded(|| async move {
-         let shadow = shadow_path("quic-send-inert").await;
--        let mut e = single(CAPABLE);
-+        let mut e = frozen_single();
-         let path = Arc::clone(&shadow.path);
-         let time = shadow.time.clone();
-         let test = async move {
-@@ -1537,7 +1538,8 @@ fn a_session_in_shadow_sends_everything_on_udp() {
-                     None,
-                 )
-                 .await;
--            // The UDP stream tasks run on the connection's clock, which is real.
-+            // The UDP stream tasks run on the connection's clock, which is
-+            // paused here: they need turns, not time.
-             for _ in 0..200 {
-                 tokio::task::yield_now().await;
-             }
-@@ -2850,3 +2852,20 @@ fn stream_zstd_delivers_on_quic_and_falls_back_uncompressed_to_udp() {
-         },
-     );
- }
-+
-+/// The connection's `RealTime` does not move under this rig (#6804): a stall
-+/// of the test thread, here a blocking sleep, passes no time on it, so none of
-+/// its timers (retransmission, acks, idle) can come due because the machine
-+/// is loaded.
-+#[test]
-+fn the_connections_clock_does_not_move_when_the_test_thread_stalls() {
-+    run(
-+        "quic-send-frozen-clock",
-+        QuicPathLimits::DEFAULT,
-+        |rig| async move {
-+            let before = rig.e.clock.now_nanos();
-+            std::thread::sleep(Duration::from_millis(20));
-+            assert_eq!(rig.e.clock.now_nanos(), before);
-+        },
-+    );
-+}
-```
-
----
-
-### Incident Patch 2: `5f4e1dc3` (2026-12-19)
-**Commit Message**: fix: run the priority_select timer-sender tests on a paused clock (#6858)
-
-**File**: `crates/core/src/node/network_bridge/priority_select/tests.rs` (modified, +120/-28)
-```diff
-@@ -1,10 +1,100 @@
-+//! Nine tests here (those whose spawned task sends on a timer) run on a paused
-+//! tokio clock (`start_paused = true`) and wait with [`woken_before`] rather
-+//! than `timeout`.
-+//!
-+//! On the real clock, a stall of the test thread longer than the receive
-+//! timeout (a loaded machine) let the timeout fire before the sender's next
-+//! send and end the receive loop early (#6803). On the paused clock time only
-+//! moves when every task is waiting, so load cannot fire a timeout.
-+//!
-+//! `woken_before` is what keeps the lost-wakeup check: see its doc.
-+
- use super::*;
- use crate::config::GlobalExecutor;
- use futures::stream::StreamExt;
- use std::future::Future;
- use tokio::sync::mpsc;
- use tokio::time::{Duration, sleep, timeout};
- 
-+/// Raised by [`woken_before`] when the wait was not woken before its limit.
-+#[derive(Debug)]
-+struct NotWoken;
-+
-+/// `timeout`, except that a result found only when the limit fires counts as
-+/// not woken. Use it on a paused clock.
-+///
-+/// `timeout` polls the inner future again when its deadline fires, before
-+/// checking the deadline. A stream that lost its waker is therefore still
-+/// polled once the deadline passes, finds the message the sender has queued
-+/// by then, and `timeout` returns it as `Ok`: the lost wakeup goes unseen.
-+/// On a paused clock a stream that keeps its waker returns at the virtual
-+/// instant the message is sent, and one that lost it only at the limit, so
-+/// comparing the virtual time elapsed against the limit tells them apart
-+/// exactly.
-+///
-+/// A result found only at the limit is dropped, not returned: tests that
-+/// tolerate a `NotWoken` and count what they received rely on that, since
-+/// the dropped message is what makes their count fall short.
-+async fn woken_before<F: Future>(limit: Duration, fut: F) -> Result<F::Output, NotWoken> {
-+    let start = tokio::time::Instant::now();
-+    let out = timeout(limit, fut).await.map_err(|_| NotWoken)?;
-+    if start.elapsed() >= limit {
-+        return Err(NotWoken);
-+    }
-+    Ok(out)
-+}
-+
-+/// `woken_before` returns what a woken wait yields, and counts a result found
-+/// only when the limit fires as not woken: the lost wakeup that plain
-+/// `timeout` hands back as `Ok`.
-+#[tokio::test(start_paused = true)]
-+async fn woken_before_tells_a_wakeup_from_a_rescue_at_the_limit() {
-+    use std::sync::Arc;
-+    use std::sync::atomic::{AtomicBool, Ordering};
-+    const LIMIT: Duration = Duration::from_millis(100);
-+
-+    // Woken: the send wakes the receiver at 50 ms.
-+    let (tx, mut rx) = mpsc::channel::<u8>(1);
-+    GlobalExecutor::spawn(async move {
-+        sleep(Duration::from_millis(50)).await;
-+        tx.send(1).await.unwrap();
-+    });
-+    assert_eq!(woken_before(LIMIT, rx.recv()).await.unwrap(), Some(1));
-+
-+    // Rescued: a value ready at 50 ms behind a future that never registers its
-+    // waker, so only the limit's own timer polls it again.
-+    let lost_waker = || {
-+        let ready = Arc::new(AtomicBool::new(false));
-+        GlobalExecutor::spawn({
-+            let ready = ready.clone();
-+            async move {
-+                sleep(Duration::from_millis(50)).await;
-+                ready.store(true, Ordering::SeqCst);
-+            }
-+        });
-+        std::future::poll_fn(move |_cx| {
-+            if ready.load(Ordering::SeqCst) {
-+                Poll::Ready(7)
-+            } else {
-+                Poll::Pending
-+            }
-+        })
-+    };
-+    assert_eq!(
-+        timeout(LIMIT, lost_waker()).await.ok(),
-+        Some(7),
-+        "premise: plain timeout returns the rescued value"
-+    );
-+    assert!(woken_before(LIMIT, lost_waker()).await.is_err());
-+
-+    // Nothing ever arrives.
-+    assert!(
-+        woken_before(LIMIT, std::future::pending::<()>())
-+            .await
-+            .is_err()
-+    );
-+}
-+
- /// Mock HandshakeStream for testing that pends forever
- struct MockHandshakeStream;
- 
-@@ -82,7 +172,7 @@ impl Stream for MockExecutorReceiverStream {
- }
- 
- /// Test PrioritySelectStream with notification arriving after initial poll
--#[tokio::test]
-+#[tokio::test(start_paused = true)]
- #[test_log::test]
- async fn test_priority_select_future_wakeup() {
-     let (notif_tx, notif_rx) = mpsc::channel(10);
-@@ -115,7 +205,7 @@ async fn test_priority_select_future_wakeup() {
-     tokio::pin!(stream);
- 
-     // Should complete when message arrives (notification has priority over handshake)
--    let result = timeout(Duration::from_millis(200), stream.next()).await;
-+    let result = woken_before(Duration::from_millis(200), stream.next()).await;
- 
-     assert!(
-         result.is_ok(),
-@@ -352,7 +442,7 @@ async fn test_priority_select_future_rapid_cancellations() {
- /// multiple .next().await calls, unlike the old approach that recreated futures each iteration.
- ///
- /// Enhanced version: sends MULTIPLE messages per channel to verify interleaving and priority.
--#[tokio::test]
-+#[tokio::test(start_paused = true)]
- #[test_log::test]
-
-```
-
----
-
-### Incident Patch 3: `40459ab8` (2026-12-20)
-**Commit Message**: fix: a dual-stack companion port conflict no longer stops the node (#6842 regression) (#6871)
-
-**File**: `crates/core/src/bin/freenet.rs` (modified, +89/-43)
-```diff
-@@ -45,7 +45,7 @@ use freenet::{
-     config::{Config, ConfigArgs, GlobalExecutor},
-     local_node::{Executor, NodeConfig, OperationMode},
-     run_local_node, run_network_node,
--    server::{ClientApiPortInUse, companion_bind_addr, serve_client_api},
-+    server::{ClientApiPortInUse, serve_client_api},
- };
- use std::sync::Arc;
- 
-@@ -1787,8 +1787,9 @@ const EXIT_CODE_ALREADY_RUNNING: i32 = 43;
+@@ -1787,9 +1787,12 @@ const EXIT_CODE_ALREADY_RUNNING: i32 = 43;
  #[error("another freenet instance is already running")]
  struct AlreadyRunningError;
  
--/// Error returned when a non-Freenet process already occupies the WS API port
--/// (on either the primary or dual-stack companion address).
-+/// Error returned when a non-Freenet process already occupies the WS API
-+/// port on the primary address. (A conflict on the dual-stack companion is
-+/// never fatal; see `server::serve_dual_stack`.)
+-/// Error returned when a non-Freenet process already occupies the WS API
+-/// port on the primary address. (A conflict on the dual-stack companion is
+-/// never fatal; see `server::serve_dual_stack`.)
++/// Error returned by the startup preflight ([`check_for_existing_process`])
++/// when a non-Freenet process already occupies the WS API port on the primary
++/// address. (A conflict on the dual-stack companion is never fatal; see
++/// `server::serve_dual_stack`.) Never use it for a bind-time conflict: those
++/// exit 1 as on v0.2.178 (see [`classify_bind_conflict_exit`]), and only borrow
++/// its text as a hint.
  ///
  /// Exits with [`commands::auto_update::EXIT_CODE_PORT_IN_USE`] (47) rather than
  /// `EXIT_CODE_ALREADY_RUNNING` (43) or generic crash (1): interactive users get
-@@ -2014,12 +2015,16 @@ const EXISTING_PROCESS_PROBE_ATTEMPTS: u32 = 6;
- ///   queue for them to synchronise on even in the multi-instance case.
+@@ -2016,8 +2019,13 @@ const EXISTING_PROCESS_PROBE_ATTEMPTS: u32 = 6;
  const EXISTING_PROCESS_PROBE_INTERVAL: std::time::Duration = std::time::Duration::from_secs(1);
  
--/// Build the loopback/interface socket addresses to probe before binding the
--/// WS API. Mirrors `server::serve_dual_stack` via [`companion_bind_addr`] so a
--/// process holding only the companion IP family (e.g. `127.0.0.1:7509` when
--/// the primary default is `[::1]:7509`) is detected before startup. Wildcard
--/// bind addresses (`0.0.0.0`, `::`) are mapped to their family's loopback so
--/// `connect_timeout` works on Windows as well as Unix.
-+/// Build the socket address to probe before binding the WS API: the PRIMARY
-+/// address only. Wildcard bind addresses (`0.0.0.0`, `::`) are mapped to their
-+/// family's loopback so `connect_timeout` works on Windows as well as Unix.
-+///
-+/// Deliberately not the dual-stack companion (`127.0.0.1:7509` when the
-+/// primary default is `[::1]:7509`): `server::serve_dual_stack` treats the
-+/// companion as best-effort, so anything answering there (an IPv4-only
-+/// `ssh -L`, docker-proxy) must not stop startup. Probing it made such a node
-+/// exit 43/47, which no supervisor follows with `freenet update`, so it could
-+/// never be reached by a later fix (#6842 regression).
+ /// Build the socket address to probe before binding the WS API: the PRIMARY
+-/// address only. Wildcard bind addresses (`0.0.0.0`, `::`) are mapped to their
+-/// family's loopback so `connect_timeout` works on Windows as well as Unix.
++/// address only. On Unix a wildcard bind address (`0.0.0.0`, `::`) is mapped
++/// to its family's loopback, which is where a `connect` to the wildcard goes
++/// there anyway. On Windows a wildcard primary is NOT probed: v0.2.178 probed
++/// the literal wildcard, which never connects on Windows, so such a node went
++/// on to bind and, on a conflict, exited 1, which supervisors follow with
++/// `freenet update`. Probing loopback instead made it exit 43/47, which they
++/// never do (#6842 regression). See [`ws_api_probe_addrs_on`].
+ ///
+ /// Deliberately not the dual-stack companion (`127.0.0.1:7509` when the
+ /// primary default is `[::1]:7509`): `server::serve_dual_stack` treats the
+@@ -2026,8 +2034,22 @@ const EXISTING_PROCESS_PROBE_INTERVAL: std::time::Duration = std::time::Duration
+ /// exit 43/47, which no supervisor follows with `freenet update`, so it could
+ /// never be reached by a later fix (#6842 regression).
  fn ws_api_probe_addrs(address: std::net::IpAddr, port: u16) -> Vec<std::net::SocketAddr> {
++    ws_api_probe_addrs_on(address, port, cfg!(windows))
++}
++
++/// [`ws_api_probe_addrs`] with the platform passed in, so the Windows rule is
++/// tested on every host.
++fn ws_api_probe_addrs_on(
++    address: std::net::IpAddr,
++    port: u16,
++    windows: bool,
++) -> Vec<std::net::SocketAddr> {
      use std::net::{IpAddr, Ipv4Addr, Ipv6Addr, SocketAddr};
  
-@@ -2036,11 +2041,7 @@ fn ws_api_probe_addrs(address: std::net::IpAddr, port: u16) -> Vec<std::net::Soc
-         }),
-     };
- 
--    let mut addrs = vec![SocketAddr::from((connectable(address), port))];
--    if let Some(companion) = companion_bind_addr(address) {
--        addrs.push(SocketAddr::from((connectable(companion), port)));
--    }
--    addrs
-+    vec![SocketAddr::from((connectable(address), port))]
++    if windows && address.is_unspecified() {
++        return Vec::new();
++    }
++
+     let connectable = |ip: IpAddr| match ip {
+         IpAddr::V4(v4) => IpAddr::V4(if v4.is_unspecified() {
+             Ipv4Addr::LOCALHOST
+@@ -2330,47 +2352,51 @@ fn wildcard_to_loopback(addr: std::net::SocketAddr) -> std::net::SocketAddr {
  }
  
- fn probe_occupied_addr(addrs: &[std::net::SocketAddr]) -> Option<std::net::SocketAddr> {
-@@ -5028,16 +5029,65 @@ mod tests {
-         }
-     }
- 
--    /// Regression test: when `ws_api.address` is the local-mode default (`::1`)
--    /// and a non-Freenet process holds `127.0.0.1:<port>` (companion family),
--    /// `check_for_existing_process` must detect the conflict and return a
--    /// non-`AlreadyRunningError` error telling the user the port is already in
--    /// use and suggesting `--ws-api-port`.
-+    /// Regression for #6842: with the local-mode default primary `[::1]:<port>`
-+    /// free, a non-Freenet listener on the companion `127.0.0.1:<port>` (an
-+    /// IPv4-only `ssh -L`, docker-proxy) must NOT fail the startup preflight.
-+    /// It made the node exit 47, which no supervisor follows with
-+    /// `freenet update`; v0.2.178 started and served on the primary.
-     #[tokio::test]
--    async fn check_for_existing_process_detects_non_freenet_on_companion_ipv4() {
--        use std::io::Write;
-+    async fn check_for_existing_process_ignores_a_listener_on_the_companion_only() {
-         use std::net::{IpAddr, Ipv4Addr, Ipv6Addr, TcpListener};
- 
-+        if TcpListener::bind((Ipv6Addr::LOCALHOST, 0)).is_err() {
-+            eprintln!("skipping: no IPv6 loopback on this host");
-+            return;
-+        }
-+        let (listener, port) = (0..16)
-+            .find_map(|_| {
-+                let l = TcpListener::bind((Ipv4Addr::LOCALHOST, 0)).ok()?;
-+                let p = l.local_addr().ok()?.port();
-+                drop(TcpListener::bind((Ipv6Addr::LOCALHOST, p)).ok()?);
-+                Some((l, p))
-+            })
-+            .expect("should find a port free on IPv6 loopback");
-+
-+        let tmp = tempfile::tempdir().unwrap();
-+        let mut args = freenet::config::ConfigArgs {
-+            mode: Some(super::OperationMode::Local),
-+            ..Default::default()
-+        };
-+        args.ws_api.address = Some(IpAddr::V6(Ipv6Addr::LOCALHOST));
-+        args.ws_api.ws_api_port = Some(port);
-+ 
-```
-
-**File**: `crates/core/src/server.rs` (modified, +103/-119)
-```diff
-@@ -1117,13 +1117,16 @@ fn custom_domains_test_dns() -> Option<Arc<dyn custom_domains::DnsResolver>> {
- ///
- /// A caller-provided `pre_bound` listener is used as-is, with no companion: the
- /// caller chose that exact socket. Binding the primary is always fatal.
--/// For the companion socket, `AddrInUse` is also fatal (another process holds
--/// this port on the other IP family, so continuing would silently break
--/// `http://127.0.0.1:<port>/` or `http://[::1]:<port>/`); the primary listener
--/// is dropped synchronously before returning the error. Other companion bind
--/// errors (such as `EAFNOSUPPORT` or `EADDRNOTAVAIL` when IPv6 or IPv4 is
--/// disabled on the host) remain best-effort so the node still serves on the
--/// primary family.
+ /// Map a bind-time [`ClientApiPortInUse`] conflict and its live-occupant
+-/// classification to `(exit_code, stderr_message)`:
+-/// - `Freenet` -> `EXIT_CODE_ALREADY_RUNNING` (43), so a preflight/bind race
+-///   between two Freenet nodes stands down cleanly.
+-/// - `Other` -> `EXIT_CODE_PORT_IN_USE` (47), with non-Freenet guidance.
+-/// - `Unknown` -> `1`, preserving systemd probation/rollback (e.g. a buggy
+-///   release double-binding its own port) and wrapper stale-orphan recovery
+-///   (#3967) while still printing the `--ws-api-port` conflict message.
++/// classification to `(exit_code, stderr_message)`.
 +///
-+/// The companion bind is best-effort for EVERY error, including `AddrInUse`
-+/// (and Windows `WSAEACCES`): the node warns and keeps serving on the primary
-+/// family, as it did up to v0.2.178. Do not make a companion conflict fatal.
-+/// An IPv4-only `ssh -L 7509:...`, a docker-proxy or a Windows excluded port
-+/// range on the other family is common, and a node that exits on it exits with
-+/// a port-conflict code (43/47) that no supervisor follows with
-+/// `freenet update`, so it could never be reached by a later fix (#6842
-+/// regression). Losing `127.0.0.1` or `[::1]` reachability is a warning, not a
-+/// reason to stop a node that can serve.
- async fn serve_dual_stack(
-     primary: SocketAddr,
-     router: axum::Router,
-@@ -1142,15 +1145,12 @@ async fn serve_dual_stack(
-                 aborts.push(spawn_http_server(primary, primary_listener, router.clone()));
-                 aborts.push(spawn_http_server(companion, companion_listener, router));
-             }
--            Err(e) if is_port_conflict_io_error(&e) => {
--                drop(primary_listener);
--                return Err(e);
--            }
-             Err(e) => {
-                 tracing::warn!(
-                     %companion,
-                     primary = %primary,
-                     error = %e,
-+                    port_conflict = is_port_conflict_io_error(&e),
-                     "Could not bind companion {} listener for the client API; \
-                      continuing with the primary listener only",
-                     if companion.is_ipv4() { "IPv4" } else { "IPv6" },
-@@ -1947,107 +1947,90 @@ mod tests {
-         }
-     }
- 
--    /// When a non-Freenet process already holds the companion loopback address
--    /// (e.g. `127.0.0.1:7509` while the primary default is `[::1]:7509`),
--    /// `serve_dual_stack` must fail fatally with `AddrInUse` instead of
--    /// logging a warning and leaving the node running with a broken IPv4
--    /// dashboard endpoint. It must also release the primary listener so the
--    /// primary port is not leaked.
--    #[tokio::test]
--    async fn serve_dual_stack_fails_fatally_on_companion_addr_in_use() {
--        use axum::{Router, routing::get};
--
--        // Hold an IPv4 loopback port with an unrelated listener whose port
--        // number is free on IPv6 loopback, simulating another service occupying
--        // 127.0.0.1:7509 while [::1]:7509 is free. Retry a few times in case a
--        // parallel test happens to hold the same ephemeral port on [::1].
--        let (ipv4_holder, port) = (0..16)
-+    /// Bind a listener on `holder_ip` whose port is free on `primary_ip`, so a
-+    /// test can occupy the companion address while the primary stays free.
-+    fn companion_holder(holder_ip: IpAddr, primary_ip: IpAddr) -> (std::net::TcpListener, u16) {
-+        (0..16)
-             .find_map(|_| {
--                let holder = std::net::TcpListener::bind((Ipv4Addr::LOCALHOST, 0)).ok()?;
-+                let holder = std::net::TcpListener::bind((holder_ip, 0)).ok()?;
-                 let p = holder.local_addr().ok()?.port();
--                let v6_check = std::net::TcpListener::bind((Ipv6Addr::LOCALHOST, p)).ok()?;
--                drop(v6_check);
-+                let check = std::net::TcpListener::bind((primary_ip, p)).ok()?;
-+                drop(check);
-                 Some((holder, p))
-             })
--            .expect("should find an ephemeral port free on IPv6 loopback");
--
--        let primary = SocketAddr::from((Ipv6Addr::LOCALHOST, port));
--        let router = Router::new().route("/", get(|| async { "ok" }));
--        let mut aborts = crate::util::AbortOnDrop::new();
--
--        let err = serve_dual_stack(primary, router, None, &mut aborts)
--            .await
--            .expect_err("companion AddrInUse must fail serve_dual_stack fatally");
--        assert_eq!(
--            err.kind(),
--            std::io::ErrorKind::AddrInUse,
--            "expected AddrInUse, got: {err:?}"
--        );
--        let wrapped = anyhow::Error::from(err).context("failed to start HTTP/WebSocket client API");
--        assert!(
--            ClientApiPortInUse::is_in_chain(&wrapped),
--            "companion AddrInUse must carry ClientApiPortInUse marker in e
++/// The exit code is always `1`, whatever the occupant, and stderr is what
++/// v0.2.178 printed for every bind-time failure, so every supervisor handles
++/// it exactly as it did then. Under systemd `ExecStopPost`, nix and docker,
++/// exit 1 runs `freenet update`; the Windows wrapper does too for a
++/// `PermissionDenied` (excluded port range). #6842 mapped a bind-time
++/// `Freenet` occupant to 43 and `Other` / `PermissionDenied` to 47, which no
++/// supervisor follows with an update, so a node that hit one could never be
++/// reached by a later fix. Rule: no condition that was update-reachable on
++/// v0.2.178 may become non-update-reachable.
++///
++/// The message always starts with the full error chain, as on v0.2.178. For
++/// an `AddrInUse` conflict that contains "already in use", which the macOS and
++/// Windows wrappers read as a port conflict: they kill a stale `freenet
++/// network` and retry (without an update) instead of counting a probation
++/// crash, which could roll back and pin a good release. Dropping the phrase
++/// would change both. A `PermissionDenied` message must NOT contain it, as on
++/// v0.2.178, or the Windows wrapper would kill-and-retry an excluded port range
++/// instead of updating. An occupant-specific hint follows on its own line.
++///
++/// Exits 
 ```
 
-**File**: `crates/core/tests/port_conflict_exit_code.rs` (modified, +77/-35)
+**File**: `crates/core/src/server.rs` (modified, +3/-2)
 ```diff
-@@ -1,9 +1,10 @@
- //! End-to-end process exit-code tests for client API port conflicts (exit 47)
- //! and post-stop `freenet update` exit-47 handling.
+@@ -208,8 +208,9 @@ impl std::fmt::Debug for HostCallbackResult {
+ ///
+ /// `bin/freenet.rs` inspects `anyhow::Error::chain()` for this marker so a
+ /// bind conflict can classify the live occupant on [`ClientApiPortInUse::addr`]
+-/// and choose the matching exit code (`EXIT_CODE_ALREADY_RUNNING`,
+-/// `EXIT_CODE_PORT_IN_USE`, or generic exit 1).
++/// and name it in the error message. The exit code is always 1 and the
++/// message keeps v0.2.178's wording, so supervisors handle it as they did then
++/// (see `classify_bind_conflict_exit`, #6842).
+ #[derive(Debug, thiserror::Error)]
+ #[error("{message}")]
+ pub struct ClientApiPortInUse {
+```
+
+**File**: `crates/core/tests/port_conflict_exit_code.rs` (modified, +97/-18)
+```diff
+@@ -1,11 +1,12 @@
+-//! End-to-end process exit-code tests for client API port conflicts (exit 47)
+-//! and post-stop `freenet update` exit-47 handling.
++//! End-to-end process exit-code tests for client API port conflicts and
++//! post-stop `freenet update` exit-47 handling.
  //!
--//! Spawns the real `freenet` binary to verify that `main()` preserves the typed
--//! `ClientApiPortInUse` error chain across `run_local` / `serve_dual_stack`,
--//! classifies companion and wildcard bind conflicts accurately, emits exit 47
-+//! Spawns the real `freenet` binary to verify that a conflict on the dual-stack
-+//! companion address does not stop the node (it keeps serving on the primary),
-+//! that `main()` preserves the typed `ClientApiPortInUse` error chain for a
-+//! primary bind conflict, classifies wildcard bind conflicts accurately, emits exit 47
- //! without `"already in use"` (for pre-PR macOS wrapper safety), and that
+ //! Spawns the real `freenet` binary to verify that a conflict on the dual-stack
+-//! companion address does not stop the node (it keeps serving on the primary),
+-//! that `main()` preserves the typed `ClientApiPortInUse` error chain for a
+-//! primary bind conflict, classifies wildcard bind conflicts accurately, emits exit 47
+-//! without `"already in use"` (for pre-PR macOS wrapper safety), and that
++//! companion address does not stop the node (it keeps serving on the primary);
++//! that a bind-time conflict on the primary exits 1 as on v0.2.178, whatever
++//! holds the port, with "already in use" on stderr (the wrappers' port-conflict
++//! signal) and an occupant hint, including a wildcard bind whose conflicting
++//! socket must be found in `/proc/net/tcp`; and that
  //! `FREENET_POST_STOP_EXIT_CODE=47 freenet update --quiet` bails out immediately
  //! with `EXIT_CODE_ALREADY_UP_TO_DATE` (2) without touching the network.
-@@ -116,12 +117,18 @@ fn spawn_http_404_listener(
-     })
+ 
+@@ -89,11 +90,26 @@ fn run_with_timeout(cmd: &mut Command, timeout: Duration, label: &str) -> Output
+     }
  }
  
--/// Companion IPv4 conflict in `local` mode (which skips startup preflight and
--/// exercises `run_local` -> `serve_dual_stack` -> `ClientApiPortInUse` -> `main()`):
--/// holding `127.0.0.1:P` while `[::1]:P` is free must cause `freenet local` to
--/// exit 47 with `--ws-api-port` guidance and without `"already in use"`.
-+/// Regression for #6842: a companion IPv4 conflict in `local` mode (which
-+/// skips startup preflight and exercises `run_local` -> `serve_dual_stack`)
-+/// must NOT stop the node. Holding `127.0.0.1:P` while `[::1]:P` is free, the
-+/// node must keep running and serve the client API on `[::1]:P`, as v0.2.178
-+/// did. Exiting 47 here left a node that no supervisor would ever update.
++const HTTP_404: &[u8] =
++    b"HTTP/1.1 404 Not Found\r\nContent-Length: 9\r\nConnection: close\r\n\r\nnot found";
++/// What a live Freenet node answers on `/v1/version`.
++const HTTP_FREENET_VERSION: &[u8] = b"HTTP/1.1 200 OK\r\nx-freenet-node: true\r\nContent-Type: application/json\r\nContent-Length: 21\r\nConnection: close\r\n\r\n{\"version\":\"0.2.178\"}";
++
+ /// Spawn a minimal HTTP 404 responder on `listener` that accepts connections
+ /// until `stop` is set.
+ fn spawn_http_404_listener(
+     listener: TcpListener,
+     stop: Arc<AtomicBool>,
++) -> std::thread::JoinHandle<()> {
++    spawn_http_listener(listener, stop, HTTP_404)
++}
++
++/// Spawn a minimal HTTP responder on `listener` that answers every request
++/// with `response` until `stop` is set.
++fn spawn_http_listener(
++    listener: TcpListener,
++    stop: Arc<AtomicBool>,
++    response: &'static [u8],
+ ) -> std::thread::JoinHandle<()> {
+     listener.set_nonblocking(true).unwrap();
+     std::thread::spawn(move || {
+@@ -103,9 +119,7 @@ fn spawn_http_404_listener(
+                     drop(stream.set_read_timeout(Some(Duration::from_millis(500))));
+                     let mut buf = [0u8; 512];
+                     drop(stream.read(&mut buf));
+-                    drop(stream.write_all(
+-                        b"HTTP/1.1 404 Not Found\r\nContent-Length: 9\r\nConnection: close\r\n\r\nnot found",
+-                    ));
++                    drop(stream.write_all(response));
+                     drop(stream.flush());
+                 }
+                 Err(e) if e.kind() == std::io::ErrorKind::WouldBlock => {
+@@ -220,10 +234,11 @@ fn local_mode_companion_ipv4_conflict_keeps_serving_on_primary() {
+ /// (`127.0.0.2:P` vs `--ws-api-address 0.0.0.0`): probing `127.0.0.1:P` gets
+ /// `ConnectionRefused`, so `main()` must probe the actual conflicting socket
+ /// address from `/proc/net/tcp` (and never let loopback refusal discard the
+-/// resolved PID) and exit 47 rather than falling back to exit 1.
++/// resolved PID) to name the occupant, and exit 1 as on v0.2.178 (#6842 made
++/// it 47, which no supervisor follows with `freenet update`).
  #[test]
--fn local_mode_companion_ipv4_conflict_exits_47() {
-+fn local_mode_companion_ipv4_conflict_keeps_serving_on_primary() {
-+    if TcpListener::bind((Ipv6Addr::LOCALHOST, 0)).is_err() {
-+        // No IPv6 loopback on this host: the primary family is unavailable.
-+        eprintln!("skipping: no IPv6 loopback on this host");
-+        return;
-+    }
+ #[cfg(target_os = "linux")]
+-fn wildcard_bind_conflict_against_specific_ip_exits_47() {
++fn wildcard_bind_conflict_against_specific_ip_exits_1_update_reachable() {
      let (holder, port) = (0..16)
          .find_map(|_| {
-             let l = TcpListener::bind((Ipv4Addr::LOCALHOST, 0)).ok()?;
-@@ -136,41 +143,76 @@ fn local_mode_companion_ipv4_conflict_exits_47() {
-     let srv = spawn_http_404_listener(holder, Arc::clone(&stop));
+             let l = TcpListener::bind((Ipv4Addr::new(127, 0, 0, 2), 0)).ok()?;
+@@ -268,21 +283,85 @@ fn wildcard_bind_conflict_against_specific_ip_exits_47() {
+     srv.join().unwrap();
  
-     let tmp = tempfile::tempdir().unwrap();
--    let mut cmd = Command::new(freenet_bin());
--    cmd.args([
--        "local",
--        "--ws-api-port",
--        &port.to_string(),
--        "--config-dir",
--        tmp.path().to_str().unwrap(),
--        "--data-dir",
--        tmp.path().to_str().unwrap(),
--        "--log-dir",
--        tmp.path().to_str().unwrap(),
--    ])
--    .env("HOME", tmp.path())
--    .env("XDG_CONFIG_HOME", tmp.path())
--    .env("XDG_DATA_HOME", tmp.path())
--    .env_remove("STATE_DIRECTORY");
-+    let mut child = Command::new(freenet_bin())
-+        .args([
-+            "local",
-+            "--ws-api-port",
-+            &port.to_string(),
-+            "--config-dir",
-+            tmp.path().to_str().unwrap(),
-+            "--data-dir",
-+            tmp.path().to_str().unwrap(),
-+            "--log-dir",
-+            tmp.path().to_str().unwrap(),
-+        ])
-+        .env("HOME", tmp.path())
-+        .env("XDG_CONFIG_HOME", tmp.path())
-+        .env("XDG_DATA_HOME", tmp.path())
-+        .env_remove("STATE_DIRECTORY")
-+        // stderr goes to a file, not a pipe: an unread pipe could fill and
-+        // block the node before it serves, failing the test for the wrong reason.
-+        .stdout(Stdio::null())
-+        .stderr(std::fs::File::create(tmp.path().join("stderr.log")).unwrap())
-+        .spawn()
-+        .expect("failed to spawn freenet local");
- 
--    let out = run_with_timeout(&mut cmd, CHILD_EXIT_TIMEOUT, "freenet local");
-+    // Wait until the primary answers HTTP, or the child exits.
-+    let primary = std::net::SocketAddr::from((Ipv6Addr::LOCALHOST, port));
-+    let deadline = Instant::now() + CHILD_EXIT_TIMEOUT;
-+    let mut served = false;
-+    let mut exited = None;
-+    while Instant::now() < deadline {
-+        if let Ok(Some(status)) = child.try_wait() {
-+            exited = Some(status);
-+            break;
-+        }
-+        if let Ok(mut s) =
-+            std::net::TcpStream::connect_timeout(&primary, Duration::from_millis(500))
-+        {
-+            drop(s.set_read_timeout(Some(Duration::from_secs(5))));
-+            drop(s.write_all(b"GET / HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n"));
-+            let mut buf = Vec::new();
-+            drop(s.read_to_end(&mut buf));
-+            if buf.starts_with(b"HTTP/1.1") {
-+                served = true;
-+                break;
-+            }
-+        }
-+        std::thread::sleep(Duration::from_millis(100));
-+    }
-+    // A fatal companion conflict exits within moments of binding: give it a
-+    // little longer to show it would have died, then stop the node.
-+    if served {
+     let stderr = String::from_utf8_lossy(&out.stderr);
+-    assert_eq!(
++    assert_v0178_bind_conflict_exit(out.status.code(), &stderr, "occupied by another process");
++}
 +
++/// Run `freenet local` with its primary `127.0.0.1:P` held by an HTTP
++/// responder answering `response`, and return `(exit code, stderr)`. `local`
++/// mode skips the startup preflight, so this exercises the bind-time path.
++fn local_mode_primary_conflict(response: &'static [u8], label: &str) -> (Option<i32>, String) {
++    let holder = TcpListener::bind((Ipv4Addr::LOCALHOST, 0)).unwrap();
++    let port = holder.local_addr().unwrap().port();
++    let stop = Arc::new(AtomicBool::new(false));
++    let srv = spawn_http_listener(holder, Arc::clone(&stop), response);
++
++    let tmp = tempfile::tempdir().unwrap();
++    let mut cmd = Command::new(freenet_bin());
++    cmd.args([
++        "local",
++        "--ws-api-address",
++        "127.0.0.1",
++        "--ws-api-port",
++        &port.to_string(),
++        "--config-dir",
++        tmp.path().to_str().unwrap(),
++        "--data-dir",
++        tmp.path().to_str().unwrap(),
++  
 ```
 
+---
+
+### Incident Patch 2: `3e5d06e8` (2026-12-20)
+**Commit Message**: feat(service): add runit support for non-systemd Linux (#5125) (#6865)
+
+**File**: `.claude/rules/deployment.md` (modified, +5/-0)
+```diff
+@@ -31,6 +31,11 @@ Example (systemd):
+ 
+ WHY: systemd counts unknown exit codes as failures. After N rapid restarts
+ (e.g., intentional "update needed" exit), systemd permanently stops the service.
++
++The other supervisors carry the same exit-code contract in shell and must be
++updated with the unit: the runit `finish` script
++(crates/core/src/bin/commands/service/runit.rs), the macOS launchd wrapper
++(service/macos.rs), and nix/freenet-node.sh.
+ ```
+ 
+ ### WHEN implementing auto-update
+```
+
+**File**: `crates/core/src/bin/commands/service.rs` (modified, +5/-1)
+```diff
+@@ -1,7 +1,8 @@
+ //! System service management for Freenet.
+ //!
+ //! Supports:
+-//! - Linux: systemd user service (default) or system-wide service (--system)
++//! - Linux: systemd user service (default) or system-wide service (--system),
++//!   or a runit service where runit, not systemd, runs the host (#5125)
+ //! - macOS: launchd user agent
+ //!
+ //! # Module layout
+@@ -15,6 +16,7 @@
+ //! - `wrapper` – process wrapper loop, state machine, log events
+ //! - `purge` – data purge, doctor, process-reaping
+ //! - `linux` – Linux/systemd service management
++//! - `runit` – Linux/runit service management (Void Linux and others)
+ //! - `macos` – macOS/launchd service management
+ //! - `windows` – Windows registry/task service management
+ 
+@@ -24,6 +26,8 @@ mod linux;
+ mod log_utils;
+ mod macos;
+ mod purge;
++#[cfg(target_os = "linux")]
++mod runit;
+ mod single_instance;
+ mod windows;
+ pub mod wrapper;
+```
+
+**File**: `crates/core/src/bin/commands/service/linux.rs` (modified, +103/-12)
+```diff
+@@ -997,12 +997,30 @@ pub(super) fn home_dir_for_user(username: &str) -> std::path::PathBuf {
+ }
+ 
+ /// Resolve whether to use system or user mode.
+-/// If `--system` is passed, use system mode. Otherwise auto-detect based on
+-/// which service file exists, defaulting to user mode.
++/// If `--system` is passed, use system mode. An installed runit service is
++/// always system-wide (#5125). Otherwise auto-detect based on which service
++/// file exists, defaulting to user mode.
+ #[cfg(target_os = "linux")]
+ pub(crate) fn use_system_mode(system_flag: bool) -> bool {
++    system_mode_from(
++        system_flag,
++        runit_host().is_some_and(|layout| layout.installed()),
++        has_system_service(),
++        has_user_service(),
++    )
++}
++
++/// [`use_system_mode`]'s decision. Only an installed runit service counts: a
++/// runit host without one (a node run by hand) keeps the per-user cleanup.
++#[cfg(target_os = "linux")]
++fn system_mode_from(
++    system_flag: bool,
++    runit_service: bool,
++    has_system_unit: bool,
++    has_user_unit: bool,
++) -> bool {
+     // Auto-detect: if only system service exists, use system mode
+-    system_flag || (has_system_service() && !has_user_service())
++    system_flag || runit_service || (has_system_unit && !has_user_unit)
+ }
+ 
+ /// Run a systemctl command, using --user or not based on system mode.
+@@ -1057,8 +1075,20 @@ fn systemctl_with_hint(system_mode: bool, args: &[&str], action: &str) -> Result
+     anyhow::bail!("Failed to {action}{hint}");
+ }
+ 
++/// The runit layout when runit, not systemd, runs this host (#5125). Every
++/// service command checks this first; on a systemd host it is `None` and
++/// nothing below changes.
++#[cfg(target_os = "linux")]
++fn runit_host() -> Option<super::runit::RunitLayout> {
++    super::runit::host_layout(Path::new("/"))
++}
++
+ #[cfg(target_os = "linux")]
+ pub(super) fn install_service(system: bool, no_linger: bool) -> Result<()> {
++    if let Some(layout) = runit_host() {
++        // runit has only system-wide services, so `--system` is implied.
++        return super::runit::install(&layout);
++    }
+     if system {
+         // A system service runs at boot independent of any login session, so
+         // lingering does not apply to it; `no_linger` is ignored here.
+@@ -1300,10 +1330,13 @@ pub(super) fn system_service_start_command(exe_path: &Path) -> String {
+     system_service_command(exe_path, "start")
+ }
+ 
++/// The non-root account a system-wide service runs as, resolved for
++/// `freenet service install --system`: `SUDO_USER` (the user who ran sudo),
++/// else `USER` / `LOGNAME`. Returns `(username, uid, gid, home_dir)` and fails
++/// closed if the account does not exist or is UID 0. Shared by the systemd unit
++/// and the runit service (#5125) so both run the node as the same account.
+ #[cfg(target_os = "linux")]
+-fn install_system_service() -> Result<()> {
+-    let exe_path = std::env::current_exe().context("Failed to get current executable path")?;
+-
++pub(super) fn resolve_system_service_account() -> Result<(String, u32, u32, std::path::PathBuf)> {
+     // Get the user to run the service as.
+     // When running with sudo, SUDO_USER has the original (non-root) user.
+     let username = std::env::var("SUDO_USER")
+@@ -1331,16 +1364,31 @@ fn install_system_service() -> Result<()> {
+              Use a non-root service account."
+         );
+     }
++    Ok((username, uid, gid, home_dir))
++}
+ 
++/// Create the service user's log directory and hand it to that user, via
++/// fd-relative syscalls: the installer runs as root (via sudo), but the service
++/// runs as `uid`/`gid`.
++#[cfg(target_os = "linux")]
++pub(super) fn prepare_system_log_dir(
++    home_dir: &Path,
++    uid: u32,
++    gid: u32,
++) -> Result<std::path::PathBuf> {
+     // SAFETY: `geteuid(2)` is always safe and touches no memory.
+     let current_euid = unsafe { libc::geteuid() };
++    ensure_system_log_dir_with(home_dir, 0, current_euid, |dir_fd, _path, recursive| {
++        fchown_dir_tree(dir_fd, uid, gid, 0, recursive)
++    })
++}
+ 
+-    // Create log directory and fix ownership via fd-relative syscalls (we're
+-    // running as root via sudo, but the service will run as the target user).
+-    let log_dir =
+-        ensure_system_log_dir_with(&home_dir, 0, current_euid, |dir_fd, _path, recursive| {
+-            fchown_dir_tree(dir_fd, uid, gid, 0, recursive)
+-        })?;
++#[cfg(target_os = "linux")]
++fn install_system_service() -> Result<()> {
++    let exe_path = std::env::current_exe().context("Failed to get current executable path")?;
++
++    let (username, uid, gid, home_dir) = resolve_system_service_account()?;
++    let log_dir = prepare_system_log_dir(&home_dir, uid, gid)?;
+ 
+     let service_content = generate_system_service_file(&exe_path, &log_dir, &username, &home_dir);
+ 
+@@ -2013,6 +2061,10 @@ WantedBy=multi-user.target
+ fn stop_and_remove_service(system: bool) -> Result<bool> {
+     use std::fs;
+ 
++    if let Some(layout) = runit_host() {
++        return 
+```
+
+**File**: `crates/core/src/bin/commands/service/runit.rs` (added, +1990/-0)
+```diff
+@@ -0,0 +1,1990 @@
++//! runit service for Linux hosts that systemd did not boot (Void Linux,
++//! Artix with runit, Debian with runit-init), #5125.
++//!
++//! `freenet service install --system` on such a host writes a runit service
++//! directory instead of a systemd unit:
++//!
++//! * `run` starts `freenet network` as the service account (`chpst -u`), with
++//!   `FREENET_SUPERVISED=1` so the node knows a supervisor applies its update
++//!   exit (#4580). runsv restarts it whenever it exits, like `Restart=always`.
++//! * `finish` runs after every exit, before runsv restarts `run`. It is the
++//!   counterpart of the unit's `ExecStopPost`: every exit except 0, 43, 47 and
++//!   a stop signal runs `freenet update` with the stop status in
++//!   `FREENET_POST_STOP_EXIT_CODE`, so the 42 update exit is applied and
++//!   crash-loop rollback (#4073) still counts crashes. Like the unit, and
++//!   unlike the macOS and Windows run wrapper's `crash_update_due` schedule,
++//!   it runs the updater after every such exit. It also carries the restart
++//!   backoff and the give-up cap that systemd's `RestartSec` /
++//!   `RestartMaxDelaySec` and `StartLimit*` provide, following the macOS
++//!   launchd wrapper (`generate_wrapper_script`, service/macos.rs).
++//! * `log/run` sends the node's stdout/stderr and `finish`'s messages to
++//!   `svlogd` in `/var/log/freenet`.
++//!
++//! The service is enabled by a symlink in runsvdir's scan directory
++//! (`/var/service` on Void), which also starts it within about five seconds.
++//!
++//! Known divergences from the systemd unit, each deliberate:
++//!
++//! * No orphan pre-flight (`ORPHAN_REAP_PREFLIGHT`, #3967). runsv `exec`s the
++//!   node as its direct child, so a restart cannot leave a node behind the way a
++//!   shell wrapper can. A node started outside the service still makes the
++//!   service node exit 43, and the service then stands down, as the unit's
++//!   `RestartPreventExitStatus=43` does.
++//! * No `MemoryMax` / `CPUQuota`: runit has no cgroup limits, and `chpst -m`
++//!   limits address space, which a Rust node with large virtual mappings would
++//!   trip long before it used real memory. Only the open-file limit is set,
++//!   to the unit's `LimitNOFILE=65536`.
++//! * `freenet update` does not rewrite these files the way it refreshes the
++//!   systemd unit (#4287). Re-running `freenet service install --system`
++//!   rewrites them.
++//! * An exit while a stop is pending (`sv down`) skips the updater, so a crash
++//!   racing an operator's stop is not counted. The unit's `ExecStopPost` still
++//!   runs then; here it would hold up the stop for as long as the update takes.
++//! * `chpst -u` drops the account's supplementary groups; systemd's `User=`
++//!   keeps them.
++//! * No `INVOCATION_ID`, so the #6700 record of which version stopped is not
++//!   written, and a crash after a manual update counts against the new
++//!   version, as under the macOS and Windows wrappers.
++//! * Void's shutdown (`sv force-stop` with a 7s wait) kills the node before
++//!   its 30s drain ends; `finish` sees the stop and counts nothing.
++//! * A failed update after exit 42 from a healthy node backs off but never
++//!   counts toward the give-up cap, as 42 never trips systemd's start limit.
++//! * `freenet uninstall --purge` finds the service user from the `run`
++//!   script's `SERVICE_USER=` before removing it, falling back to `SUDO_USER`.
++//!
++//! Tested on Void Linux (runsvdir with `/var/service`). The Artix
++//! (`/run/runit/service`, `/etc/runit/sv`) and Debian (`/etc/service`) layouts
++//! follow their distributions' documentation but have not been run.
++
++use anyhow::{Context, Result, bail};
++use std::path::{Path, PathBuf};
++
++const SERVICE_NAME: &str = "freenet";
++
++/// Where runit distributions keep service definitions, relative to `/`, in
++/// order of preference: Void and Debian use `/etc/sv`, Artix `/etc/runit/sv`.
++const SERVICE_BASE_DIRS: &[&str] = &["etc/sv", "etc/runit/sv"];
++
++/// The directory runsvdir scans for enabled services, relative to `/`: Void
++/// uses `/var/service`, Artix `/run/runit/service`, Debian's runit-init
++/// `/etc/service`, and the original runit layout `/service`.
++const SCAN_DIRS: &[&str] = &["var/service", "run/runit/service", "etc/service", "service"];
++
++/// Restart bookkeeping shared by `run` and `finish` (start time, consecutive
++/// failures, current backoff). Under `/run` so a reboot starts it fresh.
++pub(crate) const STATE_DIR: &str = "/run/freenet-runit";
++
++/// runit's runtime directory, a tmpfs, where runsv keeps service state.
++const RUNIT_RUN_DIR: &str = "/run/runit";
++
++/// Where `log/run` keeps the svlogd log of the node's stdout and stderr.
++const SVLOGD_DIR: &str = "/var/log/freenet";
++
++/// Where the runit service lives on this host.
++#[derive(Debug, Clone, PartialEq, Eq)]
++pub(crate) struct RunitLayout {
++    /// The service definition directory, e.g. `/etc/sv/freenet`.
++    pub(crate) service_dir: PathBuf,
++    /// runsvdi
+```
+
+**File**: `crates/core/src/bin/freenet.rs` (modified, +2/-1)
+```diff
+@@ -78,7 +78,8 @@ enum Command {
+     /// ask for an update, and something else has to apply it. That something is
+     /// a supervisor which catches exit code 42, runs `freenet update`, and
+     /// restarts the node. `freenet service install` sets one up: a systemd unit
+-    /// on Linux, a launchd wrapper on macOS, the tray wrapper on Windows.
++    /// on Linux (a runit service where runit runs the host), a launchd wrapper
++    /// on macOS, the tray wrapper on Windows.
+     ///
+     /// A bare `freenet network` run has no supervisor, so it spots an update,
+     /// exits, and is never restarted, leaving it on its current version. To keep
+```
+
+**File**: `scripts/install.sh` (modified, +47/-11)
+```diff
+@@ -16,9 +16,10 @@
+ # otherwise installs a user service WITH lingering enabled (so it still runs
+ # when nobody is logged in). It only leaves a node unsupervised when you
+ # explicitly opt out, or on a Linux system that does not run systemd (Void,
+-# Alpine, Devuan and others). The service setup supports only systemd there,
+-# so the installer skips the service, names the init system it detected, and
+-# prints how to run the node by hand (#5125).
++# Alpine, Devuan and others). There the installer skips the service and names
++# the init system it detected. On runit (Void) it prints the one command that
++# installs a runit service; elsewhere it prints how to run the node by hand
++# (#5125).
+ #
+ # Options (via environment variables):
+ #   FREENET_INSTALL_DIR  - Installation directory (default: ~/.local/bin)
+@@ -977,8 +978,9 @@ warn_unsupervised() {
+ # `/run/systemd/system` is the marker sd_booted(3) checks: it exists only when
+ # systemd booted the machine. systemctl alone is not enough - a container, or a
+ # Devuan box with the package installed, can have it without systemd as PID 1.
+-# `freenet service install` supports only systemd on Linux (#5125), so
+-# without both of these it can only fail.
++# Without both of these the installer does not run `freenet service install`:
++# on Linux it supports systemd, and runit through a separate root-only path
++# that warn_no_systemd points to (#5125).
+ systemd_running() {
+     has_cmd systemctl && [ -d "${1:-}/run/systemd/system" ]
+ }
+@@ -1011,8 +1013,19 @@ detect_init_system() {
+     fi
+ }
+ 
++# True if `freenet service install --system` already wrote a runit service
++# (Void and Debian keep it in /etc/sv, Artix in /etc/runit/sv).
++#   $1 = filesystem root (optional; tests pass a fake tree)
++has_runit_service() {
++    [ -f "${1:-}/etc/sv/freenet/run" ] || [ -f "${1:-}/etc/runit/sv/freenet/run" ]
++}
++
+ # Explain, on a Linux host without systemd, why no service was set up and how
+-# to keep the node running and updating by hand (#5125).
++# to keep the node running and updating (#5125). On runit that is
++# `sudo freenet service install --system`, which writes a runit service; the
++# installer does not run it itself because it needs root and must run the node
++# as the invoking user. The full binary path is printed because sudo's PATH
++# usually lacks ~/.local/bin. Every other init system gets the loop below.
+ #   $1 = installed binary, $2 = detected init system (detect_init_system)
+ # The printed loop follows the same contract as the systemd unit and
+ # nix/freenet-node.sh: FREENET_SUPERVISED=1 tells the node a supervisor will
+@@ -1023,8 +1036,8 @@ detect_init_system() {
+ # a signal the node does not catch (KILL gives 137), runs `freenet update` with the stop status in FREENET_POST_STOP_EXIT_CODE so
+ # crash-loop rollback still works. Ctrl-C at the terminal ends the whole loop.
+ # Unlike the unit it has no growing restart delay or start limit: it is a
+-# stopgap until #5125 adds real service support. It is meant for a terminal
+-# multiplexer, not a runit/s6/OpenRC service: those signal the shell running
++# stopgap for OpenRC, s6, dinit, sysvinit and the rest until #5125 adds
++# service support for them. It is meant for a terminal multiplexer, not a runit/s6/OpenRC service: those signal the shell running
+ # the loop, not the node, so stopping the service would orphan the node.
+ # printf, not echo, for lines carrying the path: dash's echo expands
+ # backslashes.
+@@ -1042,6 +1055,28 @@ warn_no_systemd() {
+             warn "manager. A node started by hand exits when a new release is out"
+             warn "and does not restart on its own."
+             ;;
++        runit)
++            if has_runit_service ""; then
++                # An upgrade: the service already runs the binary just
++                # replaced, but the running node is still the old version.
++                # The service is system-wide, so the closing hints must say
++                # uninstalling needs sudo (print_closing_hints).
++                installed_service_mode=system
++                echo "The Freenet runit service is installed. To run the new version now:"
++                printf '  sudo %s service restart\n' "$(shell_word "$1")"
++                echo ""
++                return 0
++            fi
++            warn "This system uses runit, not systemd, so the installer did not set up"
++            warn "a service. Freenet is installed but NOT running under a service"
++            warn "manager. A node started by hand exits when a new release is out"
++            warn "and does not restart on its own."
++            echo ""
++            echo "To run Freenet as a runit service that restarts and updates it, run:"
++            printf '  sudo %s service install --system\n' "$(shell_word "$1")"
++            echo ""
++            return 0
++            ;;
+         unknown)
+             warn "This system does not use systemd, and the installer could not tell"
+             warn "which init system it uses."
+@@ 
+```
+
+**File**: `scripts/test-install-sh.sh` (modified, +88/-6)
+```diff
+@@ -2234,16 +2234,16 @@ check_eq "systemd_running: booted systemd with systemctl" "yes" "$(systemd_runni
+ check_eq "systemd_running: systemctl present but systemd not booted" "no" "$(systemd_running_in "$NOSD_ROOT" 1)"
+ check_eq "systemd_running: booted marker but no systemctl" "no" "$(systemd_running_in "$SD_ROOT" 0)"
+ 
+-# setup_service on a runit host: never calls `service install` (which can only
+-# fail there), and prints the detected init system plus how to run by hand.
++# setup_service on an OpenRC host: never calls `service install` (which can
++# only fail there), and prints the detected init system plus how to run by hand.
+ NOSD_LOG="$TEST_TMP/nosd-calls.log"
+ : > "$NOSD_LOG"
+ # shellcheck disable=SC2016
+ nosd_out=$(FREENET_INSTALL_SH_LIB=1 INSTALL="$INSTALL" SVC_LOG="$NOSD_LOG" FAKE_SVC_BIN="$FAKE_SVC_BIN" sh -eu -c '
+     . "$INSTALL"
+     os="linux"
+     systemd_running() { return 1; }
+-    detect_init_system() { echo runit; }
++    detect_init_system() { echo openrc; }
+     is_root() { return 1; }
+     sudo_noninteractive_ok() { return 0; }
+     has_system_unit() { return 1; }
+@@ -2259,7 +2259,7 @@ case "$nosd_out" in
+     *) fail "setup_service (no systemd): returns success under set -eu" "got: $nosd_out" ;;
+ esac
+ case "$nosd_out" in
+-    *"does not use systemd (init system looks like: runit)"*) pass "setup_service (no systemd): names the detected init system" ;;
++    *"does not use systemd (init system looks like: openrc)"*) pass "setup_service (no systemd): names the detected init system" ;;
+     *) fail "setup_service (no systemd): names the detected init system" "got: $nosd_out" ;;
+ esac
+ case "$nosd_out" in
+@@ -2271,6 +2271,88 @@ case "$nosd_out" in
+     *) fail "setup_service (no systemd): links the tracking issue" "got: $nosd_out" ;;
+ esac
+ 
++# On runit (Void), `freenet service install --system` writes a runit service
++# that restarts and updates the node, so the installer points there instead of
++# the hand-run loop. It still runs nothing itself (the install needs root), and
++# prints the full path because sudo's PATH usually lacks ~/.local/bin.
++: > "$NOSD_LOG"
++# shellcheck disable=SC2016
++runit_out=$(FREENET_INSTALL_SH_LIB=1 INSTALL="$INSTALL" SVC_LOG="$NOSD_LOG" FAKE_SVC_BIN="$FAKE_SVC_BIN" sh -eu -c '
++    . "$INSTALL"
++    os="linux"
++    systemd_running() { return 1; }
++    detect_init_system() { echo runit; }
++    has_runit_service() { return 1; }
++    is_root() { return 1; }
++    sudo_noninteractive_ok() { return 0; }
++    has_system_unit() { return 1; }
++    has_user_unit() { return 1; }
++    has_cmd() { case "$1" in sudo) return 0 ;; *) return 1 ;; esac; }
++    sudo() { printf "SUDO:%s\n" "$*" >> "$SVC_LOG"; }
++    setup_service "$FAKE_SVC_BIN" 0 0 0
++    echo "RC:$?"
++' 2>&1)
++check_eq "setup_service (runit): runs no service or sudo command" "" "$(cat "$NOSD_LOG")"
++case "$runit_out" in
++    *"RC:0"*) pass "setup_service (runit): returns success under set -eu" ;;
++    *) fail "setup_service (runit): returns success under set -eu" "got: $runit_out" ;;
++esac
++case "$runit_out" in
++    *"uses runit, not systemd"*"sudo $FAKE_SVC_BIN service install --system"*) pass "setup_service (runit): prints the runit service install command" ;;
++    *) fail "setup_service (runit): prints the runit service install command" "got: $runit_out" ;;
++esac
++case "$runit_out" in
++    *"while :; do"*|*"issues/5125"*) fail "setup_service (runit): no hand-run loop or tracking issue" "got: $runit_out" ;;
++    *) pass "setup_service (runit): no hand-run loop or tracking issue" ;;
++esac
++
++# Re-running the installer on a runit host whose service is already installed
++# (an upgrade) must not claim the node is unsupervised; it says how to restart
++# onto the new version instead.
++# shellcheck disable=SC2016
++runit_up_out=$(FREENET_INSTALL_SH_LIB=1 INSTALL="$INSTALL" sh -c '
++    . "$INSTALL"
++    has_runit_service() { return 0; }
++    warn_no_systemd /opt/fn/freenet runit
++' 2>&1)
++case "$runit_up_out" in
++    *"NOT running"*|*"service install"*) fail "warn_no_systemd (runit, installed): no install advice" "got: $runit_up_out" ;;
++    *"sudo /opt/fn/freenet service restart"*) pass "warn_no_systemd (runit, installed): says how to restart" ;;
++    *) fail "warn_no_systemd (runit, installed): says how to restart" "got: $runit_up_out" ;;
++esac
++# The runit service is system-wide, so the closing hints must say uninstalling
++# needs sudo (print_closing_hints "system"), not "Do NOT prefix with sudo".
++# shellcheck disable=SC2016
++runit_mode=$(FREENET_INSTALL_SH_LIB=1 INSTALL="$INSTALL" sh -c '
++    . "$INSTALL"
++    has_runit_service() { return 0; }
++    installed_service_mode=""
++    warn_no_systemd /opt/fn/freenet runit >/dev/null 2>&1
++    echo "$installed_service_mode"
++')
++check_eq "warn_no_systemd (runit, installed): records a system service for the closing hints" "system" "$runit_mode"
++# Both runit sudo hints quote a path with spaces, like every other sudo hint.
++# shellcheck disable=SC2016
++runit_sp_out=$
+```
+
+---
+
+### Incident Patch 3: `a4a81800` (2026-12-20)
+**Commit Message**: fix: correct installer and uninstaller sudo hints (#6876)
+
+
+
 #### Recent Merged Pull Requests:
+- **PR #6878** (2026-12-20): test: on-demand join-flood surge test through full gateways (@sanity)
+- **PR #6876** (2026-12-20): fix: correct installer and uninstaller sudo hints (@sanity)
+- **PR #6875** (2026-12-20): fix: restore v0.2.178 update-reachability for primary client-API bind failures (#6842 follow-up) (@sanity)
+- **PR #6874** (2026-12-20): fix: installer and uninstaller sudo hints (@sanity)
+- **PR #6873** (2026-12-20): fix: free Cranelift compiler scratch after each WASM compile (@sanity)
 - **PR #6871** (2026-12-20): fix: a dual-stack companion port conflict no longer stops the node (#6842 regression) (@sanity)
-- **PR #6867** (2026-12-20): fix: scrub user names in the report path forms #6781 missed (@sanity)
-- **PR #6863** (2026-12-19): fix: pause tokio's clock under the QUIC data-path test connections (@sanity)
-- **PR #6859** (2026-12-20): fix(broadcast): let small legs through a contract's budget debt (#6841) (@sanity)
-- **PR #6858** (2026-12-19): fix: run the priority_select timer-sender tests on a paused clock (@sanity)
-- **PR #6857** (2026-12-20): fix: apply a client UPDATE after fetching a contract the node lacks (@sanity)
 
 ---
 
@@ -2477,49 +2512,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. pause tokio's clock under the QUIC data-path test connections
+## X. restore v0.2.178 update-reachability for primary client-API bind failures (#6842
 
 **RULE**:
-When implementing operations in `crates/core/src/transport/peer_connection/ack_policy_tests.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `99791a02`: pause tokio's clock under the QUIC data-path test connections. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5995493a`: restore v0.2.178 update-reachability for primary client-API bind failures (#6842 follow-up). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/transport/peer_connection/ack_policy_tests.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-//! task is live (as in production) and timing is deterministic. The
-//! `quic_send` and `quic_data` rigs pause it too ([`frozen_single`]), but
-//! there nothing advances it: a tokio timer or timeout in those tests never
-//! fires, so they bound waits in turns or on the path's `VirtualTime`.
-/// A capable connection end for a test that drives a QUIC path on
-/// `VirtualTime` (`quic_send`, `quic_data`), with tokio's clock paused first.
-///
-/// The end runs on `RealTime`, which reads tokio's clock. Those tests run on
-/// a real-clock runtime (`run_bounded`) and count on `RealTime` not moving,
-/// so that only the path's virtual deadlines come due. On the real clock a
-/// stall of the test thread longer than the UDP retransmission timeout (a
-/// loaded machine) let the end resend unacknowledged fragments, and a test
-/// counting the bytes UDP carried saw them twice (#6804). Paused, the clock
-/// only moves when the runtime has nothing to run, which `drive`'s loop never
-/// allows. Call it inside the runtime, once per test.
-///
-/// The flip side: no tokio timer or timeout fires in such a test (a
-/// `tokio::time::timeout`, `claim_or_wait`'s limit, a `RealTime` sleep).
-/// Bound a wait 
+        run: cargo nextest run -p freenet --bin freenet --profile ci --features quic-panic-injection -E 'test(commands::service) | test(commands::url_handler) | test(commands::open_link) | test(ws_api_probe_addrs) | test(classify_bind_conflict_exit)'
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-//! task is live (as in production) and timing is deterministic.
+        run: cargo nextest run -p freenet --bin freenet --profile ci --features quic-panic-injection -E 'test(commands::service) | test(commands::url_handler) | test(commands::open_link)'
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `99791a02` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5995493a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

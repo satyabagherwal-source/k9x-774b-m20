@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "40459ab8",
+    "sourceVersion": "3e5d06e8",
     "license": "NOASSERTION",
-    "contentHash": "36e9a23abd8183b7ccee58f77499ae7f757506449c9b96dcbdd8e428cfb3ea07",
-    "lastHarvestedAt": "2026-12-20T05:11:08.332Z",
+    "contentHash": "cff62a7f64230d6bf823c7d5129e3e095ee026acfcf83399acbf6c1d15cb9f37",
+    "lastHarvestedAt": "2026-12-20T13:11:37.631Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -6073,10 +6073,10 @@
     "repository": "ClickHouse/ClickHouse",
     "platform": "github",
     "sourceUrl": "https://github.com/ClickHouse/ClickHouse",
-    "sourceVersion": "1f744884",
+    "sourceVersion": "8c91b92d",
     "license": "Apache-2.0",
-    "contentHash": "2c0ec7f351a38935eb3f941f0effb55c814fff87baf0b4f3d358c665d72cdcac",
-    "lastHarvestedAt": "2026-12-19T05:40:08.545Z",
+    "contentHash": "7e4819c7878c2516f2ebd71d36b9923430a363c3226b3df441ab0f097670d722",
+    "lastHarvestedAt": "2026-12-20T13:11:40.803Z",
     "learningId": "learn-github-clickhouse-clickhouse"
   },
   "dockview-dockview": {
