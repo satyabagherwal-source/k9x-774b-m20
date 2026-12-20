@@ -20647,3 +20647,4 @@ Every entry in this ledger must capture:
 | `learn-github-starrocks-starrocks` | `https://github.com/StarRocks/starrocks` | `5a4848be` | Multi-dimensional audit evidence | 2026-12-20T17:18:43.307Z |
 | `learn-github-domcyrus-rustnet` | `https://github.com/domcyrus/rustnet` | `e2da3d96` | Multi-dimensional audit evidence | 2026-12-20T17:34:01.095Z |
 | `learn-github-mintplex-labs-anything-llm` | `https://github.com/Mintplex-Labs/anything-llm` | `1fc082c0` | Multi-dimensional audit evidence | 2026-12-20T17:34:13.438Z |
+| `learn-github-topgrade-rs-topgrade` | `https://github.com/topgrade-rs/topgrade` | `8f08ff60` | Multi-dimensional audit evidence | 2026-12-20T17:47:10.279Z |

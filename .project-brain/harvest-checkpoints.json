@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-20T17:34:13.451Z",
+  "last_updated": "2026-12-20T17:47:10.289Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -10356,14 +10356,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-topgrade-rs-topgrade",
-      "content_hash": "0c0fea4afc9ee1f06a2d709f1ef105c5b8134d655648aa1c75b38d23ece3e60a",
-      "verified_at": "2026-12-08T19:51:23.253Z",
+      "content_hash": "26589124e9cdf58ddafc64ee1e21736871ba264145a996cf37a8df47cbb7331b",
+      "verified_at": "2026-12-20T17:47:10.288Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T19:51:23.253Z"
+      "last_updated": "2026-12-20T17:47:10.288Z"
     },
     "lucide-icons/lucide": {
       "repository": "lucide-icons/lucide",

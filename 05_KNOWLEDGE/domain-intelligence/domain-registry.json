@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-20T17:34:26.401Z",
+  "last_updated": "2026-12-20T17:47:23.614Z",
   "total_records": 4531,
   "domains": {
     "A": {
@@ -17322,8 +17322,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "1232d851b36c8ba8f9d14008bcfcf8a709028c083a6e5f2d7559f8ccc9f70a5d",
-      "created_at": "2026-12-20T16:45:50.913Z"
+      "content_hash": "de18a872c25a98f1e9aae16081144ddba915e443331566d72415767f4418aba3",
+      "created_at": "2026-12-20T17:47:23.614Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -20181,8 +20181,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "60537965b2767a4bf99c7bfb61d7909c9c320a9ff1bde65764deec857159ec57",
-      "created_at": "2026-12-20T14:17:47.797Z"
+      "content_hash": "a1c9652cae7d9a0370566d6ca4728527e9ee3ac9e0cadf0d20214167b75ae40d",
+      "created_at": "2026-12-20T17:47:22.242Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -25498,8 +25498,8 @@
       "title": "Architecture Intelligence: topgrade-rs/topgrade Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-topgrade-rs-topgrade-architecture-intelligence-topgrade-rs-topgrade-core-invaria.md",
       "repository": "topgrade-rs/topgrade",
-      "content_hash": "eb83b11bf62b8219b9dddb0180589405892632778fe62d7fd03537c3aa029b03",
-      "created_at": "2026-12-08T19:51:23.807Z"
+      "content_hash": "d9d9f8a2b04d6bdc590fd607b95906b1756fb61fd90eb18032b5ed0746d20135",
+      "created_at": "2026-12-20T17:47:10.992Z"
     },
     "domain_intelligence-architecture-intelligence-topgrade-rs-topgrade-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-topgrade-rs-topgrade-learnings-core-invariants",
@@ -25507,8 +25507,8 @@
       "title": "Architecture Intelligence: topgrade-rs-topgrade-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-topgrade-rs-topgrade-learnings-architecture-intelligence-topgrade-rs-topgrade-le.md",
       "repository": "topgrade-rs-topgrade-learnings",
-      "content_hash": "782b406d37f444566314e6c81146692a324e39c9f6f3403e39eb48e876e8588e",
-      "created_at": "2026-12-08T19:51:34.406Z"
+      "content_hash": "18278906f6590c99abe1da23002996b14bcb61f51ab78dedbfcfb325b9165d9f",
+      "created_at": "2026-12-20T17:47:19.550Z"
     },
     "domain_intelligence-research-knowledge-intelligence-comfy-org-relayvsr-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-relayvsr-core-invariants",

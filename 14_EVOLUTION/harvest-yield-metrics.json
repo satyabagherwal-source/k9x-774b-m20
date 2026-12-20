@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T17:34:13.446Z",
-  "total_cycles_completed": 19361,
-  "total_learnings_persisted": 19361,
-  "total_rules_promoted": 16392,
+  "last_updated": "2026-12-20T17:47:10.285Z",
+  "total_cycles_completed": 19362,
+  "total_learnings_persisted": 19362,
+  "total_rules_promoted": 16393,
   "history": [
-    {
-      "timestamp": "2026-12-19T17:40:34.772Z",
-      "repository": "Kianuni/Erosion-CN",
-      "learningId": "learn-github-kianuni-erosion-cn",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T17:54:28.697Z",
       "repository": "openai-community/gpt2",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-20T17:34:13.446Z",
       "repository": "Mintplex-Labs/anything-llm",
       "learningId": "learn-github-mintplex-labs-anything-llm",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T17:47:10.285Z",
+      "repository": "topgrade-rs/topgrade",
+      "learningId": "learn-github-topgrade-rs-topgrade",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

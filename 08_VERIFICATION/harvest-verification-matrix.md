@@ -20614,3 +20614,4 @@
 | `CYCLE-20261220-1AAS` | `2026-12-20T17:18:43.300Z` | `StarRocks/starrocks` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15156` | Yes (`2e72f8df...`) |
 | `CYCLE-20261220-KYGX` | `2026-12-20T17:34:01.089Z` | `domcyrus/rustnet` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15157` | Yes (`8a81d703...`) |
 | `CYCLE-20261220-L7ZS` | `2026-12-20T17:34:13.432Z` | `Mintplex-Labs/anything-llm` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15158` | Yes (`1bfeb326...`) |
+| `CYCLE-20261220-1VEP` | `2026-12-20T17:47:10.273Z` | `topgrade-rs/topgrade` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15159` | Yes (`26589124...`) |
