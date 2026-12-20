@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-20T19:37:59.724Z",
+  "last_updated": "2026-12-20T19:50:20.178Z",
   "total_verified_learnings": 9375,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38872,
+  "total_items": 38876,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -250250,9 +250250,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "9542e5de8fb795ddc31929bdfecaaeb108ed5290350fc359999b11ab10a041f7",
+      "content_hash": "da13b5f6ebc9de153371e4bee56fad5d3f18c2be736eb7617a9f865df10f0f2e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T18:37:49.867Z"
+      "persisted_at": "2026-12-20T19:50:20.178Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -279484,8 +279484,8 @@
       "slug": "rustls-rustls",
       "platform": "github",
       "source_url": "https://github.com/rustls/rustls",
-      "source_version": "f200f5bc",
-      "content_hash": "6c9bb6a413634ca7be5c131c4f6419eff69595e187d87e461bc468dce0de9137",
+      "source_version": "b99155a4",
+      "content_hash": "a5cbeffca186aee7b28763a0e5661bffc83aeed41da66880b6da6e1ee631b883",
       "dossier_path": "07_PROJECT_LEARNING/rustls-rustls-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rustls-rustls-learnings.md",
       "promoted_rules": [
@@ -279648,6 +279648,11 @@
           "number": 15138,
           "title": "Reenable tests needing test provider hashing",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15167,
+          "title": "resolve links to dependencies with `-Zrustdoc-map`",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -279655,7 +279660,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T12:16:48.223Z",
+      "verified_at": "2026-12-20T19:50:08.979Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -279697,10 +279702,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rustls-rustls-technical-construction-intelligence-rustls-rustls-core-invariants.md",
       "title": "Technical Construction Intelligence: rustls/rustls Core Invariants",
       "repository": "rustls/rustls",
-      "source_version": "f200f5bc",
-      "content_hash": "2b32edd3a12396c546b8f2aa34f378822272a68cd40acaa500e2b105c3497482",
+      "source_version": "b99155a4",
+      "content_hash": "c5a996e02dabf0a7aa5d1c76f80e87d6d1ee8d5decae9b5898f68c0ef7dcfc83",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T12:16:49.308Z"
+      "persisted_at": "2026-12-20T19:50:10.052Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls",
@@ -279709,10 +279714,10 @@
       "relative_path": "08_VERIFICATION/rustls-rustls-verification-protocol-empirical-defect-shield-for-rustls-rustls.md",
       "title": "Verification Protocol: Empirical Defect Shield for rustls/rustls",
       "repository": "rustls/rustls",
-      "source_version": "f200f5bc",
-      "content_hash": "53c91754ea0937fca2b3e08d3a7cf4d4e14fe49405082254e8ff4baed8d4c8e6",
+      "source_version": "b99155a4",
+      "content_hash": "5596a07b3b2706d4710709f21e8aae44e0f26d04b0dc478a8427a807370a5713",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T12:16:49.660Z"
+      "persisted_at": "2026-12-20T19:50:10.348Z"
     },
     "rule-8768": {
       "learning_id": "rule-8768",
@@ -279772,9 +279777,9 @@
       "title": "Technical Construction Intelligence: rustls-rustls-learnings Core Invariants",
       "repository": "rustls-rustls-learnings",
       "source_version": "HEAD",
-      "content_hash": "0da5acb2573630b4df57e8d678ed7e2298d131a56fd3294dc15ac65b7505700c",
+      "content_hash": "ea47c1d48380737f34a5d3afa7abdc830c07d4fad3b506c12872c312f5b2bebf",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T12:17:53.449Z"
+      "persisted_at": "2026-12-20T19:50:17.457Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls-learnings",
@@ -279784,9 +279789,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rustls-rustls-learnings",
       "repository": "rustls-rustls-learnings",
       "source_version": "HEAD",
-      "content_hash": "4b0bacb6b6f6a3784002320f379f35a7790e94f0761511a09dd7dcd73671a1cd",
+      "content_hash": "c2f315d06f2f2674cf155c9e71eb7c2e3edb91d4e970dae21e9cc2aa8ff187ef",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T12:17:53.727Z"
+      "persisted_at": "2026-12-20T19:50:17.737Z"
     },
     "candidate_directive-sql-respect-query-block-scope-in-sql-completion": {
       "item_id": "candidate_directive-sql-respect-query-block-scope-in-sql-completion",
@@ -523964,8 +523969,8 @@
       "slug": "ouch-org-ouch",
       "platform": "github",
       "source_url": "https://github.com/ouch-org/ouch",
-      "source_version": "a6ebcf48",
-      "content_hash": "90a59307edb086228ac755b7d310fe10f45fd6457991d13bf36a2f7f93b94acd",
+      "source_version": "99ffbfc8",
+      "content_hash": "d9296dd4b66b4b9aa75fe0851d30ea0a34bce5df39f7112887dfc6dddb427401",
       "dossier_path": "07_PROJECT_LEARNING/ouch-org-ouch-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ouch-org-ouch-learnings.md",
       "promoted_rules": [
@@ -523985,7 +523990,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T02:17:55.322Z",
+      "verified_at": "2026-12-20T19:49:57.355Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -524027,10 +524032,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-ouch-org-ouch-quality-verification-intelligence-ouch-org-ouch-core-invariants.md",
       "title": "Quality & Verification Intelligence: ouch-org/ouch Core Invariants",
       "repository": "ouch-org/ouch",
-      "source_version": "a6ebcf48",
-      "content_hash": "a9df96072d7316b93e1cd98623bc4d411109d91f3bc0f2f7695c99a9eae3be0d",
+      "source_version": "99ffbfc8",
+      "content_hash": "2e912dbabd15395e585ceb71efcef974abdd8da757bb4c40d682964fad74cdf2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T02:17:56.836Z"
+      "persisted_at": "2026-12-20T19:49:58.525Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ouch-org-ouch": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ouch-org-ouch",
@@ -524039,10 +524044,10 @@
       "relative_path": "08_VERIFICATION/ouch-org-ouch-verification-protocol-empirical-defect-shield-for-ouch-org-ouch.md",
       "title": "Verification Protocol: Empirical Defect Shield for ouch-org/ouch",
       "repository": "ouch-org/ouch",
-      "source_version": "a6ebcf48",
-      "content_hash": "1b16e788276ba69cef2cf79dacf9d2b4cffddc015772c994503a934e59a0b97a",
+      "source_version": "99ffbfc8",
+      "content_hash": "f34b002da6fcaa3e577e6ad098a9cec0fb391d48b4bb23d59f71165ea43c39c1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T02:17:57.351Z"
+      "persisted_at": "2026-12-20T19:49:58.840Z"
     },
     "domain_intelligence-quality-verification-intelligence-ouch-org-ouch-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-ouch-org-ouch-learnings-core-invariants",
@@ -524052,9 +524057,9 @@
       "title": "Quality & Verification Intelligence: ouch-org-ouch-learnings Core Invariants",
       "repository": "ouch-org-ouch-learnings",
       "source_version": "HEAD",
-      "content_hash": "742cb29afad8c157b1a179b5c6d3775f097e3ec5716f6ab4b03621477d312b29",
+      "content_hash": "050a12c39dcb8efd71740a0dbaa8cbfc4f7740aa6963a2b67aa5f60517f184a2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T02:18:15.957Z"
+      "persisted_at": "2026-12-20T19:50:14.463Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ouch-org-ouch-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ouch-org-ouch-learnings",
@@ -524064,9 +524069,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ouch-org-ouch-learnings",
       "repository": "ouch-org-ouch-learnings",
       "source_version": "HEAD",
-      "content_hash": "e077957ec514b659dbd625d99493a214215b9a9c9f89ecc193f3eda0a218aca6",
+      "content_hash": "5bdeb9600cbac8a334ac2be8b4fe5a2cb1cbfc5e7c12bb4d89d0595d457a289a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T02:18:16.354Z"
+      "persisted_at": "2026-12-20T19:50:14.742Z"
     },
     "learn-github-lysine-dev-okio": {
       "learning_id": "learn-github-lysine-dev-okio",
@@ -545886,6 +545891,56 @@
       "content_hash": "1d05c892fd8c0a6e26fbcd68eb99d28e6c4ba514202afa72c0a5a22df494e0c9",
       "domain_letter": "D",
       "persisted_at": "2026-12-20T19:23:25.458Z"
+    },
+    "candidate_directive-add-a-security-policy": {
+      "item_id": "candidate_directive-add-a-security-policy",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-G4UJ-add-a-security-policy.md",
+      "title": "Add a security policy",
+      "repository": "ouch-org-ouch-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2ad6ecee8e624b8f120da6b6b177d65b827e12f4fb4c2d15e476dfe17b081305",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-20T19:50:14.157Z"
+    },
+    "rule-15167": {
+      "learning_id": "rule-15167",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15167,
+      "title": "resolve links to dependencies with `-Zrustdoc-map`",
+      "source_url": "https://github.com/rustls/rustls",
+      "source_version": "b99155a4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T19:50:08.979Z"
+    },
+    "candidate_directive-resolve-links-to-dependencies-with-zrustdoc-map": {
+      "item_id": "candidate_directive-resolve-links-to-dependencies-with-zrustdoc-map",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-G1FY-resolve-links-to-dependencies-with-zrustdoc-map.md",
+      "title": "resolve links to dependencies with `-Zrustdoc-map`",
+      "repository": "rustls/rustls",
+      "source_version": "b99155a4",
+      "content_hash": "b30f4e37fe28e9d1a4fe7bfa3b29407666192a0bb1b2e6becdb570e28cb5c57e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T19:50:09.743Z"
+    },
+    "candidate_directive-docs-resolve-links-to-dependencies-with-zrustdoc-map": {
+      "item_id": "candidate_directive-docs-resolve-links-to-dependencies-with-zrustdoc-map",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-G75V-docs-resolve-links-to-dependencies-with-zrustdoc-map.md",
+      "title": "docs: resolve links to dependencies with `-Zrustdoc-map`",
+      "repository": "rustls-rustls-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4b4f9fdaa0e5817103a56b6f58b75f46845564c361838980b3b1dbff1b7d3ce6",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T19:50:17.156Z"
     }
   },
   "ai-builder-brain": {

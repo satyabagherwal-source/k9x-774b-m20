@@ -20656,3 +20656,5 @@ Every entry in this ledger must capture:
 | `learn-github-callstack-agent-device` | `https://github.com/callstack/agent-device` | `48d8f580` | Multi-dimensional audit evidence | 2026-12-20T18:37:36.331Z |
 | `learn-github-patrickdevivo-askgit` | `https://github.com/patrickdevivo/askgit` | `0e47026c` | Multi-dimensional audit evidence | 2026-12-20T19:09:04.454Z |
 | `learn-github-meshery-meshery` | `https://github.com/meshery/meshery` | `433eafa2` | Multi-dimensional audit evidence | 2026-12-20T19:23:20.540Z |
+| `learn-github-ouch-org-ouch` | `https://github.com/ouch-org/ouch` | `99ffbfc8` | Multi-dimensional audit evidence | 2026-12-20T19:49:57.767Z |
+| `learn-github-rustls-rustls` | `https://github.com/rustls/rustls` | `b99155a4` | Multi-dimensional audit evidence | 2026-12-20T19:50:09.378Z |

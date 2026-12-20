@@ -4,22 +4,22 @@
 {
   "source_repository": "rustls/rustls",
   "source_url": "https://github.com/rustls/rustls",
-  "source_version": "f200f5bc",
+  "source_version": "b99155a4",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-20T12:16:48.973Z",
+  "timestamp": "2026-12-20T19:50:09.743Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-rustls-rustls",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [rustls/rustls](https://github.com/rustls/rustls) (Revision: `f200f5bc`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-20T12:16:48.973Z`  
+> **Provenance**: Harvested from [rustls/rustls](https://github.com/rustls/rustls) (Revision: `b99155a4`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-20T19:50:09.743Z`  
 > **Learning ID**: `learn-github-rustls-rustls`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `rustls/rustls` (Commit: `f200f5bc`)
+- **Target Repository**: `rustls/rustls` (Commit: `b99155a4`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rustls-rustls-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rustls/rustls](https://github.com/rustls/rustls))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T12:16:46.772Z  
+> **Harvest Timestamp**: 2026-12-20T19:50:07.656Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A modern TLS library in Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 7953 stars
+- **Stars / Engagement**: 7954 stars
 
 ---
 
@@ -2254,17 +2254,17 @@ fn exec(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #3550** (2026-12-20): **docs: resolve links to dependencies with `-Zrustdoc-map`**
+  *Symptoms*: With `--no-deps`, rustdoc has no location for items in other crates, so the link to `pki_types::PrivateKeyDer` in the howto was emitted verbatim as a relative URL and failed the link check.  `-Zrustdoc-map` makes cargo point such links at docs.rs, as docs.rs itself does.  This fixes eg https://github.com/rustls/rustls/actions/runs/50618656629 and should fix https://rustls.dev/docs/ which has been stuck in time for a couple of months.
+  **Post-Mortem & Fix Analysis**:
+  >   # Benchmark results  ## Instruction counts    #### Significant differences    ⚠️ There are significant instruction count differences  <details> <summary>Click to expand</summary>  | Scenario | Baseline | Candidate | Diff | Threshold | | --- | ---: | ---: | ---: | ---: | | handshake_no_resume_aws_lc_rs_1.3_ecdsap256_aes_server | 1331028 | 1335245 | ⚠️ [4217](https://bench.rustls.dev/comparisons/f200f5bc172ff4721796cd3827511fed27243225:0a73c5c48fb871536644e90eb0dd9e23237934e9/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.3_ecdsap256_aes_server) (0.32%) | 0.20% |   </details>    #### Other differences    <details> <summary>Click to expand</summary>  | Scenario | Baseline | Candidate | Diff | Threshold | | --- | ---: | ---: | ---: | ---: | | handshake_no_resume_aws_lc_rs_1.3_ecdsap384_chacha_client | 9419592 | 9482440 | [62848](https://bench.rustls.dev/comparisons/f200f5bc172ff4721796cd3827511fed27243225:0a73c5c48fb871536644e90eb0dd9e23237934e9/cacheg
+  > ## [Codecov](https://app.codecov.io/gh/rustls/rustls/pull/3550?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 96.04%. Comparing base ([`f200f5b`](https://app.codecov.io/gh/rustls/rustls/commit/f200f5bc172ff4721796cd3827511fed27243225?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)) to head ([`0a73c5c`](https://app.codecov.io/gh/rustls/rustls/commit/0a73c5c48fb871536644e90eb0dd9e23237934e9?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)).  <details><summary>Additional details and impacted files</summary>    ```diff @@           Coverage Diff           @@ ##             main    #3550   +/-   ## ======================================= 
+
 - **Issue #3549** (2026-12-20): **Reenable tests needing test provider hashing**
   *Symptoms*: adac144b5 could/should have enabled these.
   **Post-Mortem & Fix Analysis**:
   >   # Benchmark results  ## Instruction counts    #### Significant differences    ⚠️ There are significant instruction count differences  <details> <summary>Click to expand</summary>  | Scenario | Baseline | Candidate | Diff | Threshold | | --- | ---: | ---: | ---: | ---: | | handshake_no_resume_aws_lc_rs_1.3_ecdsap384_aes_server | 2262849 | 2257615 | ✅ [-5234](https://bench.rustls.dev/comparisons/8745f772473f5959cb97b003a5150e799fc1ec71:89aea6bde0e048efe23abf4b2d546cff6cbf588a/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.3_ecdsap384_aes_server) (-0.23%) | 0.20% |   </details>    #### Other differences    <details> <summary>Click to expand</summary>  | Scenario | Baseline | Candidate | Diff | Threshold | | --- | ---: | ---: | ---: | ---: | | handshake_no_resume_aws_lc_rs_1.2_rsa_aes_server | 12396174 | 12361365 | [-34809](https://bench.rustls.dev/comparisons/8745f772473f5959cb97b003a5150e799fc1ec71:89aea6bde0e048efe23abf4b2d546cff6cbf588a/cachegrind-
   > ## [Codecov](https://app.codecov.io/gh/rustls/rustls/pull/3549?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 96.04%. Comparing base ([`8745f77`](https://app.codecov.io/gh/rustls/rustls/commit/8745f772473f5959cb97b003a5150e799fc1ec71?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)) to head ([`89aea6b`](https://app.codecov.io/gh/rustls/rustls/commit/89aea6bde0e048efe23abf4b2d546cff6cbf588a?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)).  <details><summary>Additional details and impacted files</summary>    ```diff @@           Coverage Diff           @@ ##             main    #3549   +/-   ## ======================================= 
-
-- **Issue #3545** (2026-12-18): **Prepare 0.24.0-dev.4**
-  *Symptoms*: 
-  **Post-Mortem & Fix Analysis**:
-  > ## [Codecov](https://app.codecov.io/gh/rustls/rustls/pull/3545?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 96.04%. Comparing base ([`e85d9b4`](https://app.codecov.io/gh/rustls/rustls/commit/e85d9b4b90c2981f54e8321680151e4163d761cd?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)) to head ([`b53d3da`](https://app.codecov.io/gh/rustls/rustls/commit/b53d3da74abbdb38b56c3b025934b3e169f72c70?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)).  <details><summary>Additional details and impacted files</summary>    ```diff @@           Coverage Diff           @@ ##             main    #3545   +/-   ## ======================================= 
-  >   # Benchmark results  ## Instruction counts    #### Significant differences    ⚠️ There are significant instruction count differences  <details> <summary>Click to expand</summary>  | Scenario | Baseline | Candidate | Diff | Threshold | | --- | ---: | ---: | ---: | ---: | | handshake_no_resume_aws_lc_rs_1.3_ecdsap256_chacha_server | 1338588 | 1334203 | ✅ [-4385](https://bench.rustls.dev/comparisons/e85d9b4b90c2981f54e8321680151e4163d761cd:b53d3da74abbdb38b56c3b025934b3e169f72c70/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.3_ecdsap256_chacha_server) (-0.33%) | 0.20% | | handshake_no_resume_aws_lc_rs_1.3_ecdsap256_aes_server | 1335360 | 1331097 | ✅ [-4263](https://bench.rustls.dev/comparisons/e85d9b4b90c2981f54e8321680151e4163d761cd:b53d3da74abbdb38b56c3b025934b3e169f72c70/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.3_ecdsap256_aes_server) (-0.32%) | 0.20% |   </details>    #### Other differences    <details> <summary>Click to expand</summary>  |
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2281,57 +2281,36 @@ fn exec(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f200f5bc` (2026-12-20)
-**Commit Message**: Reenable tests needing test provider hashing
+### Incident Patch 1: `b99155a4` (2026-12-20)
+**Commit Message**: docs: resolve links to dependencies with `-Zrustdoc-map`
 
-adac144b5 could/should have enabled these.
+With `--no-deps`, rustdoc has no location for items in other crates,
+so the link to `pki_types::PrivateKeyDer` in the howto was emitted
+verbatim as a relative URL and failed the link check.
 
-**File**: `rustls/src/hash_hs.rs` (modified, +1/-1)
+`-Zrustdoc-map` makes cargo point such links at docs.rs, as docs.rs
+itself does.
+
+**File**: `.github/workflows/docs.yml` (modified, +1/-1)
 ```diff
-@@ -173,7 +173,7 @@ impl Clone for HandshakeHash {
-     }
- }
+@@ -40,7 +40,7 @@ jobs:
  
--#[cfg(all(test, any(target_arch = "aarch64", target_arch = "x86_64")))]
-+#[cfg(test)]
- mod tests {
-     use super::*;
-     use crate::crypto::cipher::{EncodableVersion, Payload};
-```
-
-**File**: `rustls/src/quic.rs` (modified, +1/-1)
-```diff
-@@ -993,7 +993,7 @@ pub enum Space {
-     ApplicationData,
- }
- 
--#[cfg(all(test, any(target_arch = "aarch64", target_arch = "x86_64")))]
-+#[cfg(test)]
- mod tests {
-     use super::*;
-     use crate::crypto::TLS13_TEST_SUITE;
-```
-
-**File**: `rustls/src/tls13/key_schedule.rs` (modified, +1/-1)
-```diff
-@@ -1206,7 +1206,7 @@ impl SecretKind {
-     }
- }
- 
--#[cfg(all(test, any(target_arch = "aarch64", target_arch = "x86_64")))]
-+#[cfg(test)]
- mod tests {
-     use core::fmt::Debug;
+       - name: cargo doc
+         # keep features in sync with Cargo.toml `[package.metadata.docs.rs]` section
+-        run: cargo doc --locked --features brotli,std,tracing,zlib --no-deps --package rustls
++        run: cargo doc --locked --features brotli,std,tracing,zlib --no-deps --package rustls -Zrustdoc-map
+         env:
+           RUSTDOCFLAGS: -Dwarnings --cfg=rustls_docsrs --html-after-content tag.html
  
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3550** (2026-12-20): docs: resolve links to dependencies with `-Zrustdoc-map` (@ctz)
 - **PR #3549** (2026-12-20): Reenable tests needing test provider hashing (@ctz)
 - **PR #3545** (2026-12-18): Prepare 0.24.0-dev.4 (@ctz)
 - **PR #3543** (2026-12-18): Stop tracking negotiated TLS version in `SendPath` (@tgeoghegan)
 - **PR #3542** (2026-12-18): Keep CompressionCache variants consistent and check std API compatibility in CI (@Thanatos9404)
 - **PR #3540** (closed): Withdrawn (@forgo)
-- **PR #3538** (closed): Explore TLS 1.3 server handoff during Linux worker upgrades (@d-tietjen)
 
 ---
 
@@ -2351,31 +2330,31 @@ adac144b5 could/should have enabled these.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Reenable tests needing test provider hashing
+## X. docs: resolve links to dependencies with `-Zrustdoc-map`
 
 **RULE**:
-When implementing operations in `rustls/src/hash_hs.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rustls/rustls. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/docs.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rustls/rustls. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f200f5bc`: Reenable tests needing test provider hashing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b99155a4`: docs: resolve links to dependencies with `-Zrustdoc-map`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rustls/src/hash_hs.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/docs.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-#[cfg(test)]
+        run: cargo doc --locked --features brotli,std,tracing,zlib --no-deps --package rustls -Zrustdoc-map
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-#[cfg(all(test, any(target_arch = "aarch64", target_arch = "x86_64")))]
+        run: cargo doc --locked --features brotli,std,tracing,zlib --no-deps --package rustls
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f200f5bc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b99155a4` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -2693,10 +2693,10 @@
     "repository": "rustls/rustls",
     "platform": "github",
     "sourceUrl": "https://github.com/rustls/rustls",
-    "sourceVersion": "f200f5bc",
+    "sourceVersion": "b99155a4",
     "license": "NOASSERTION",
-    "contentHash": "6c9bb6a413634ca7be5c131c4f6419eff69595e187d87e461bc468dce0de9137",
-    "lastHarvestedAt": "2026-12-20T12:16:48.599Z",
+    "contentHash": "a5cbeffca186aee7b28763a0e5661bffc83aeed41da66880b6da6e1ee631b883",
+    "lastHarvestedAt": "2026-12-20T19:50:09.378Z",
     "learningId": "learn-github-rustls-rustls"
   },
   "liyupi-yu-ai-agent": {
@@ -7173,10 +7173,10 @@
     "repository": "ouch-org/ouch",
     "platform": "github",
     "sourceUrl": "https://github.com/ouch-org/ouch",
-    "sourceVersion": "a6ebcf48",
+    "sourceVersion": "99ffbfc8",
     "license": "NOASSERTION",
-    "contentHash": "90a59307edb086228ac755b7d310fe10f45fd6457991d13bf36a2f7f93b94acd",
-    "lastHarvestedAt": "2026-12-19T02:17:55.816Z",
+    "contentHash": "d9296dd4b66b4b9aa75fe0851d30ea0a34bce5df39f7112887dfc6dddb427401",
+    "lastHarvestedAt": "2026-12-20T19:49:57.767Z",
     "learningId": "learn-github-ouch-org-ouch"
   },
   "goharbor-harbor": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-20T19:23:20.550Z",
+  "last_updated": "2026-12-20T19:50:09.387Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4176,14 +4176,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rustls-rustls",
-      "content_hash": "6c9bb6a413634ca7be5c131c4f6419eff69595e187d87e461bc468dce0de9137",
-      "verified_at": "2026-12-20T12:16:48.608Z",
+      "content_hash": "a5cbeffca186aee7b28763a0e5661bffc83aeed41da66880b6da6e1ee631b883",
+      "verified_at": "2026-12-20T19:50:09.386Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T12:16:48.608Z"
+      "last_updated": "2026-12-20T19:50:09.386Z"
     },
     "liyupi/yu-ai-agent": {
       "repository": "liyupi/yu-ai-agent",
@@ -10806,14 +10806,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ouch-org-ouch",
-      "content_hash": "90a59307edb086228ac755b7d310fe10f45fd6457991d13bf36a2f7f93b94acd",
-      "verified_at": "2026-12-19T02:17:55.829Z",
+      "content_hash": "d9296dd4b66b4b9aa75fe0851d30ea0a34bce5df39f7112887dfc6dddb427401",
+      "verified_at": "2026-12-20T19:49:57.868Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T02:17:55.829Z"
+      "last_updated": "2026-12-20T19:49:57.868Z"
     },
     "goharbor/harbor": {
       "repository": "goharbor/harbor",

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-20T19:37:59.215Z",
+  "last_updated": "2026-12-20T19:50:20.178Z",
   "total_records": 4537,
   "domains": {
     "A": {
@@ -20187,8 +20187,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "9542e5de8fb795ddc31929bdfecaaeb108ed5290350fc359999b11ab10a041f7",
-      "created_at": "2026-12-20T18:37:49.867Z"
+      "content_hash": "da13b5f6ebc9de153371e4bee56fad5d3f18c2be736eb7617a9f865df10f0f2e",
+      "created_at": "2026-12-20T19:50:20.178Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -26795,8 +26795,8 @@
       "title": "Technical Construction Intelligence: rustls/rustls Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rustls-rustls-technical-construction-intelligence-rustls-rustls-core-invariants.md",
       "repository": "rustls/rustls",
-      "content_hash": "2b32edd3a12396c546b8f2aa34f378822272a68cd40acaa500e2b105c3497482",
-      "created_at": "2026-12-20T12:16:49.308Z"
+      "content_hash": "c5a996e02dabf0a7aa5d1c76f80e87d6d1ee8d5decae9b5898f68c0ef7dcfc83",
+      "created_at": "2026-12-20T19:50:10.052Z"
     },
     "domain_intelligence-architecture-intelligence-nginx-kubernetes-ingress-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nginx-kubernetes-ingress-learnings-core-invariants",
@@ -26813,8 +26813,8 @@
       "title": "Technical Construction Intelligence: rustls-rustls-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rustls-rustls-learnings-technical-construction-intelligence-rustls-rustls-learni.md",
       "repository": "rustls-rustls-learnings",
-      "content_hash": "0da5acb2573630b4df57e8d678ed7e2298d131a56fd3294dc15ac65b7505700c",
-      "created_at": "2026-12-20T12:17:53.449Z"
+      "content_hash": "ea47c1d48380737f34a5d3afa7abdc830c07d4fad3b506c12872c312f5b2bebf",
+      "created_at": "2026-12-20T19:50:17.457Z"
     },
     "domain_intelligence-quality-verification-intelligence-lxml-lxml-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-lxml-lxml-core-invariants",
@@ -77024,8 +77024,8 @@
       "title": "Quality & Verification Intelligence: ouch-org/ouch Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-ouch-org-ouch-quality-verification-intelligence-ouch-org-ouch-core-invariants.md",
       "repository": "ouch-org/ouch",
-      "content_hash": "a9df96072d7316b93e1cd98623bc4d411109d91f3bc0f2f7695c99a9eae3be0d",
-      "created_at": "2026-12-19T02:17:56.836Z"
+      "content_hash": "2e912dbabd15395e585ceb71efcef974abdd8da757bb4c40d682964fad74cdf2",
+      "created_at": "2026-12-20T19:49:58.525Z"
     },
     "domain_intelligence-quality-verification-intelligence-ouch-org-ouch-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-ouch-org-ouch-learnings-core-invariants",
@@ -77033,8 +77033,8 @@
       "title": "Quality & Verification Intelligence: ouch-org-ouch-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-ouch-org-ouch-learnings-quality-verification-intelligence-ouch-org-ouch-learning.md",
       "repository": "ouch-org-ouch-learnings",
-      "content_hash": "742cb29afad8c157b1a179b5c6d3775f097e3ec5716f6ab4b03621477d312b29",
-      "created_at": "2026-12-19T02:18:15.957Z"
+      "content_hash": "050a12c39dcb8efd71740a0dbaa8cbfc4f7740aa6963a2b67aa5f60517f184a2",
+      "created_at": "2026-12-20T19:50:14.463Z"
     },
     "domain_intelligence-content-information-intelligence-lysine-dev-okio-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-lysine-dev-okio-core-invariants",

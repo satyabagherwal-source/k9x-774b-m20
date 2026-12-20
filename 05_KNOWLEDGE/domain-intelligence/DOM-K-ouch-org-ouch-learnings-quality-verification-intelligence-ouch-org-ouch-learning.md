@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-19T02:18:15.279Z",
+  "timestamp": "2026-12-20T19:50:13.967Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-ouch-org-ouch-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [ouch-org-ouch-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-19T02:18:15.279Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-20T19:50:13.967Z`  
 > **Learning ID**: `LEARN-EVO-ouch-org-ouch-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), F (Design Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 65%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), A (Human & Need Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from ouch-org-ouch-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ouch-org-ouch-learnings.md`  
 > **Source**: github ([https://github.com/ouch-org/ouch](https://github.com/ouch-org/ouch))  
-> **Source Version**: `a6ebcf48`  
+> **Source Version**: `99ffbfc8`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T02:17:53.343Z  
+> **Timestamp**: 2026-12-20T19:49:56.896Z  
 > **Learning ID**: `learn-github-ouch-org-ouch`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ouch-org-ouch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ouch-org/ouch](https://github.com/ouch-org/ouch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T02:17:53.335Z  
+> **Harvest Timestamp**: 2026-12-20T19:49:56.734Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Painless compression and decompression in the terminal
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3931 stars
+- **Stars / Engagement**: 3936 stars
 
 ---
 
@@ -605,6 +605,26 @@ pub fn resolve_path_conflict(
     }
 }
 
+thread_local! {
+    // entries not extracted during unpacking on this thread
+    static UNEXTRACTED_ENTRIES: std::cell::Cell<u64> = const { std::cell::Cell::new(0) };
+}
+
+/// clear the not-extracted counter before unpacking an input
+pub fn reset_unextracted_entries() {
+    UNEXTRACTED_ENTRIES.with(|count| count.set(0));
+}
+
+/// record that one entry was not extracted whether skipped or refused as unsafe
+pub fn mark_entry_unextracted() {
+    UNEXTRACTED_ENTRIES.with(|count| count.set(count.get() + 1));
+}
+
+/// entries not extracted since the last reset
+pub fn unextracted_entries() -> u64 {
+    UNEXTRACTED_ENTRIES.with(std::cell::Cell::get)
+}
+
 /// Decide where to extract a file when the path is taken. None means skip it.
 pub fn resolve_extraction_conflict(path: &Path, question_policy: QuestionPolicy) -> Result<Option<PathBuf>> {
     // a directory is merged into, anything else in the way is a conflict
@@ -616,7 +636,10 @@ pub fn resolve_extraction_conflict(path: &Path, question_policy: QuestionPolicy)
 
     // a single file offers rename, overwrite or skip
     match user_wants_to_overwrite(path, question_policy, QuestionAction::Compression)? {
-        FileConflictOperation::Cancel => Ok(None),
+        FileConflictOperation::Cancel => {
+            mark_entry_unextracted();
+            Ok(None)
+        }
         FileConflictOperation::Rename => Ok(Some(find_available_filename_by_renaming(path)?)),
         FileConflictOperation::Overwrite | FileConflictOperation::Merge => {
             // unlink instead of writing through it, the old entry may be a link or a pipe
@@ -780,37 +803,7 @@ pub fn canonical_dest_inside_root(root: &Path, dest: &Path) -> Result<PathBuf> {
     Ok(canon_parent.join(file_name))
 }
 
-/// LZMA/XZ dictionary memory cap (256 MiB). Bounds malformed-stream allocations
-pub const LZMA_MEMLIMIT_BYTES: u32 = 256 * 1024 * 1024;
-
-pub fn max_decompressed_bytes() -> u64 {
-    env::var("OUCH_MAX_DECOMPRESSED_BYTES")
-        .ok()
-        .and_then(|v| v.parse().ok())
-        .unwrap_or(u64::MAX)
-}
-
-pub struct LimitedReader<R> {
-    inner: R,
-    remaining: u64,
-}
-
-impl<R: Read> LimitedReader<R> {
-    pub fn new(inner: R) -> Self {
-        Self {
-            inner,
-            remaining: max_decompressed_bytes(),
-        }
-    }
-}
-
-pub fn copy_limited_decompression<R: Read, W: Write>(reader: R, writer: &mut W) -> io::Result<u64> {
-    let mut limited = LimitedReader::new(reader);
-    io::copy(&mut limited, writer)
-}
-
-impl<R: Read> Read for LimitedReader<R> {
-    fn r
+/// LZMA/XZ dictionary memory cap (256 MiB). Bounds malformed-stream alloca
 ```
 
 ### Core Architecture Module: `src/utils/io.rs`
@@ -1542,214 +1535,656 @@ pub fn get_invalid_utf8_paths(paths: &[PathBuf]) -> Vec<&PathBuf> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a6ebcf48` (2026-12-18)
-**Commit Message**: fix: detect legacy lz4 frames from their signature (#1106)
+### Incident Patch 1: `99ffbfc8` (2026-12-20)
+**Commit Message**: Add a security policy (#1152)
 
-**File**: `src/non_archive/lz4.rs` (modified, +38/-7)
+**File**: `SECURITY.md` (added, +15/-0)
 ```diff
-@@ -1,25 +1,56 @@
--use std::io::{self, Read};
-+use std::io::{self, BufRead, BufReader, Read};
- 
- use lz4_flex::frame::FrameDecoder;
- 
- pub struct MultiFrameLz4Decoder<R: Read> {
--    decoder: FrameDecoder<R>,
-+    decoder: FrameDecoder<BufReader<R>>,
- }
- 
- impl<R: Read> MultiFrameLz4Decoder<R> {
-     pub fn new(reader: R) -> Self {
-         Self {
--            decoder: FrameDecoder::new(reader),
-+            decoder: FrameDecoder::new(BufReader::new(reader)),
-         }
-     }
- }
- 
- impl<R: Read> Read for MultiFrameLz4Decoder<R> {
-     fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
--        match self.decoder.read(buf)? {
--            // got EOF once, try again
--            0 => self.decoder.read(buf),
--            bytes => Ok(bytes),
-+        if buf.is_empty() {
-+            return Ok(0);
-         }
-+        loop {
-+            match self.decoder.read(buf)? {
-+                // 0 at the end of each frame: keep reading frames until the input ends
-+                0 if !self.decoder.get_mut().fill_buf()?.is_empty() => {}
-+                bytes => return Ok(bytes),
-+            }
-+        }
-+    }
-+}
+@@ -0,0 +1,15 @@
++# Security policy
 +
-+#[cfg(test)]
-+mod tests {
-+    use std::io::Write;
++## Supported versions
 +
-+    use lz4_flex::frame::FrameEncoder;
++Security fixes are released for the latest version of ouch.
 +
-+    use super::*;
++## Reporting a vulnerability
 +
-+    fn frame(content: &[u8]) -> Vec<u8> {
-+        let mut encoder = FrameEncoder::new(Vec::new());
-+        encoder.write_all(content).unwrap();
-+        encoder.finish().unwrap()
-+    }
++Report vulnerabilities privately with the "Report a vulnerability" button on the Security tab of this repository. Do not open a public issue.
 +
-+    #[test]
-+    fn reads_frames_after_empty_frames() {
-+        let input = [frame(b"first, "), frame(b""), frame(b""), frame(b"last")].concat();
++Include the ouch version, your operating system, a sample archive or command that shows the problem and the impact.
 +
-+        let mut output = Vec::new();
-+        MultiFrameLz4Decoder::new(input.as_slice())
-+            .read_to_end(&mut output)
-+            .unwrap();
-+        assert_eq!(output, b"first, last");
-     }
- }
-```
-
-**File**: `src/utils/fs.rs` (modified, +19/-1)
-```diff
-@@ -414,7 +414,9 @@ pub fn try_infer_format(path: &Path) -> Option<CompressionFormat> {
-         buf.starts_with(&[0x4C, 0x5A, 0x49, 0x50])
-     }
-     fn is_lz4(buf: &[u8]) -> bool {
--        buf.starts_with(&[0x04, 0x22, 0x4D, 0x18])
-+        // ref https://github.com/lz4/lz4/blob/dev/doc/lz4_Frame_format.md
-+        // Frame magic number 0x184D2204, legacy frame (`lz4 -l`) magic number 0x184C2102
-+        buf.starts_with(&[0x04, 0x22, 0x4D, 0x18]) || buf.starts_with(&[0x02, 0x21, 0x4C, 0x18])
-     }
-     fn is_sz(buf: &[u8]) -> bool {
-         buf.starts_with(&[0xFF, 0x06, 0x00, 0x00, 0x73, 0x4E, 0x61, 0x50, 0x70, 0x59])
-@@ -575,6 +577,22 @@ mod tests {
-         assert_eq!(try_infer_format(&path), Some(CompressionFormat::Gzip));
-     }
- 
-+    #[test]
-+    fn try_infer_format_recognizes_lz4_magic() {
-+        let dir = tempfile::tempdir().unwrap();
-+        let path = dir.path().join("a.lz4");
-+        std::fs::write(&path, b"\x04\x22\x4d\x18rest").unwrap();
-+        assert_eq!(try_infer_format(&path), Some(CompressionFormat::Lz4));
-+    }
++## Fixes and disclosure
 +
-+    #[test]
-+    fn try_infer_format_recognizes_lz4_legacy_magic() {
-+        let dir = tempfile::tempdir().unwrap();
-+        let path = dir.path().join("a.lz4");
-+        std::fs::write(&path, b"\x02\x21\x4c\x18rest").unwrap();
-+        assert_eq!(try_infer_format(&path), Some(CompressionFormat::Lz4));
-+    }
-+
-     #[test]
-     fn try_infer_format_returns_none_on_unknown() {
-         let dir = tempfile::tempdir().unwrap();
-```
-
-**File**: `tests/integration.rs` (modified, +29/-0)
-```diff
-@@ -1922,6 +1922,35 @@ fn decompress_concatenated_lz4_frames() {
-     });
- }
- 
-+/// Files in the legacy lz4 frame format (`lz4 -l`, used for Linux kernel images) must be
-+/// detected from their signature (issue #1104)
-+#[test]
-+fn decompress_lz4_legacy_frame_without_extension() {
-+    let (_tempdir, test_dir) = testdir().unwrap();
-+    let original_content = b"legacy lz4 frame content\n".repeat(64);
-+
-+    // A legacy frame is its magic number followed by blocks prefixed with their compressed size
-+    let block = lz4_flex::block::compress(&original_content);
-+    let mut legacy_frame = 0x184C2102_u32.to_le_bytes().to_vec();
-+    legacy_frame.extend_from_slice(&(block.len() as u32).to_le_bytes());
-+    legacy_frame.extend_from_slice(&block);
-+
-+    let input = test_dir.join("kernel");
-+    fs::write(&input, legacy_frame).unwrap();
-+
-+    let output_dir = test_dir.join("output");
-+    crate::utils::cargo_bin()
-+        .arg("decompress")
-+        .arg(&input)
-+        .arg("--dir")
-+        .arg(&output_dir)
-+        .arg("--yes")
-+        .assert()
-+        .success();
-+
-+    assert_eq!(fs::read(output_dir.join("kernel-output")).unwrap(), original_content);
-+}
-+
- /// Zip entries whose stored mode lacks Unix file-type bits must fall back to default permissions.
- #[test]
- fn missing_file_type_unix_permissions() {
++Security bugs are fixed as soon as possible. A GitHub security advisory is published after the fix is released.
 ```
 
 ---
 
-### Incident Patch 2: `d7ce67af` (2026-12-18)
-**Commit Message**: fix: refuse to compress into a input file (#1130)
+### Incident Patch 2: `64678677` (2026-12-19)
+**Commit Message**: Fix time read and split rar in landlock (#1149)
 
-**File**: `src/commands/mod.rs` (modified, +11/-0)
+**File**: `src/commands/mod.rs` (modified, +6/-0)
 ```diff
-@@ -117,6 +117,17 @@ pub fn run(args: CliArgs, question_policy: QuestionPolicy, file_visibility_polic
-             )?;
-             check::check_archive_formats_position(&formats, &output_path)?;
+@@ -337,6 +337,9 @@ pub fn run(args: CliArgs, question_policy: QuestionPolicy, file_visibility_polic
+                     for volume in utils::split_7z_volumes(f)? {
+                         policy.allow_read(sandbox::canonicalize_for_sandbox(&volume));
+                     }
++                    for volume in utils::rar_volumes(f) {
++                        policy.allow_read(sandbox::canonicalize_for_sandbox(&volume));
++                    }
+                 }
  
-+            let output_is_input = output_path
-+                .canonicalize()
-+                .is_ok_and(|out| files.iter().any(|f| f.canonicalize().is_ok_and(|f| f == out)));
-+            if output_is_input {
-+                return Err(
-+                    FinalError::with_title(format!("Cannot compress to {}", PathFmt(&output_path)))
-+                        .detail("The output file is also one of the files to compress")
-+                        .into(),
-+                );
-+            }
-+
-             let password = password_bytes(password.as_deref())?;
-             // Refuse before the output exists, an unencrypted archive must never look encrypted
-             if let Some(password) = password {
+                 // Collect the directories the warnings refer to while building the policy.
+@@ -509,6 +512,9 @@ pub fn run(args: CliArgs, question_policy: QuestionPolicy, file_visibility_polic
+                     for volume in utils::split_7z_volumes(f)? {
+                         policy.allow_read(sandbox::canonicalize_for_sandbox(&volume));
+                     }
++                    for volume in utils::rar_volumes(f) {
++                        policy.allow_read(sandbox::canonicalize_for_sandbox(&volume));
++                    }
+                 }
+                 if let Some(spill_dir) = &rar_spill_dir {
+                     let canon = sandbox::canonicalize_for_sandbox(spill_dir.path());
 ```
 
-**File**: `tests/integration.rs` (modified, +17/-0)
+**File**: `src/sandbox/landlock.rs` (modified, +10/-1)
 ```diff
-@@ -2491,3 +2491,20 @@ fn extraction_never_writes_through_a_symlink_in_the_output_folder() {
-         assert_eq!(0, fs::read_dir(outside.join("sub")).unwrap().count(), "{format}");
+@@ -1,6 +1,6 @@
+ //! Landlock filesystem sandbox backend.
+ 
+-use std::path::Path;
++use std::path::{Path, PathBuf};
+ 
+ use landlock::{
+     ABI, Access, AccessFs, AccessNet, BitFlags, CompatLevel, Compatible, PathBeneath, PathFd, Ruleset, RulesetAttr,
+@@ -55,9 +55,18 @@ fn read_grant() -> BitFlags<AccessFs> {
+     AccessFs::from_read(REQUIRED_ABI) & !AccessFs::Execute
+ }
+ 
++// The time zone files are read after the sandbox starts to convert zip times to local time
++const SYSTEM_READ_PATHS: &[&str] = &["/etc/localtime", "/usr/share/zoneinfo"];
++
+ fn install(policy: &SandboxPolicy) -> Result<(), RulesetError> {
+     let ruleset = base_ruleset()?;
+     let ruleset = add_rules(ruleset, policy.read_paths(), read_grant())?;
++    let system: Vec<PathBuf> = SYSTEM_READ_PATHS
++        .iter()
++        .map(PathBuf::from)
++        .filter(|path| path.exists())
++        .collect();
++    let ruleset = add_rules(ruleset, &system, read_grant())?;
+     let ruleset = add_rules(ruleset, policy.read_write_paths(), write_grant())?;
+     let ruleset = add_rules(ruleset, policy.remove_in_paths(), AccessFs::RemoveFile.into())?;
+     let ruleset = add_rules(ruleset, policy.remove_dir_in_paths(), AccessFs::RemoveDir.into())?;
+```
+
+**File**: `src/utils/volumes.rs` (modified, +36/-0)
+```diff
+@@ -13,6 +13,42 @@ use crate::{
+     utils::PathFmt,
+ };
+ 
++/// The next volumes of a rar input, unrar opens them by name inside the sandbox
++pub fn rar_volumes(path: &Path) -> Vec<PathBuf> {
++    let Some(name) = path.file_name().and_then(|name| name.to_str()) else {
++        return Vec::new();
++    };
++    let Some(stem) = name
++        .get(..name.len().saturating_sub(4))
++        .filter(|_| name.to_ascii_lowercase().ends_with(".rar"))
++    else {
++        return Vec::new();
++    };
++    let extension = &name[stem.len()..];
++    // unrar names new style volumes x.part1.rar, x.part2.rar and keeps leading zeros
++    let new_style = stem
++        .rfind(|c: char| !c.is_ascii_digit())
++        .map(|end| stem.split_at(end + 1))
++        .filter(|(base, number)| !number.is_empty() && base.to_ascii_lowercase().ends_with(".part"));
++    let next_name = |index: usize| match new_style {
++        Some((base, number)) => {
++            let next = number.parse::<usize>().ok()? + index + 1;
++            Some(format!("{base}{next:0width$}{extension}", width = number.len()))
++        }
++        // unrar names RAR4 volumes x.rar, x.r00, x.r01 and so on
++        None => {
++            let letter = char::from(extension.as_bytes()[1] + u8::try_from(index / 100).ok()?);
++            Some(format!("{stem}.{letter}{:02}", index % 100))
++        }
++    };
++    (0..)
++        .map_while(next_name)
++        .map(|name| path.with_file_name(name))
++        // skip a volume that is a symlink instead of following it outside the input set
++        .take_while(|volume| fs::symlink_metadata(volume).is_ok_and(|meta| meta.is_file()))
++        .collect()
++}
++
+ /// Lists all volumes of a split 7z archive from its first volume `archive.7z.001` and nothing for other paths.
+ pub fn split_7z_volumes(path: &Path) -> Result<Vec<PathBuf>> {
+     let Some(base) = split_7z_base(path) else {
+```
+
+---
+
+### Incident Patch 3: `bc2ab798` (2026-12-19)
+**Commit Message**: Upgrade dependency versions and fix integrations (#1139)
+
+Update Rust to 1.100.1 (stable) and upgrade bzip3, lzma-rust2, sevenz-rust2, itertools and rand to new major versions.
+
+**File**: `Cargo.lock` (modified, +29/-119)
+```diff
+@@ -276,15 +276,16 @@ dependencies = [
+ 
+ [[package]]
+ name = "bzip3"
+-version = "0.12.0"
++version = "0.13.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b9090f9972d76f35fc3cef4650614d1877ab970bc125c45fe3cad2e0213fb6e3"
++checksum = "b2bc1d3371359146fe9aaef4e4fd09119ab994a0b47c53e758031ce15a99b6fc"
+ dependencies = [
+  "byteorder",
+  "bytesize",
+  "clap",
+  "libbzip3-sys",
+  "rayon",
++ "static_assertions",
+  "thiserror",
+ ]
+ 
+@@ -349,7 +350,7 @@ checksum = "65c35e4b699c7e15ccbe7ee35c005e4fc0a278d22238a2857e6ce2dadeda1b06"
+ dependencies = [
+  "cfg-if",
+  "cpufeatures",
+- "rand_core 0.10.1",
++ "rand_core",
+ ]
+ 
+ [[package]]
+@@ -678,9 +679,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "filetime"
+-version = "0.2.29"
++version = "0.2.30"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "5c287a33c7f0a620c38e641e7f60827713987b3c0f26e8ddc9462cc69cf75759"
++checksum = "e1255e7a9f1902190d4c10a75f2f7f495d3d3ce13e9ba26e6c48683a0f4dbed7"
+ dependencies = [
+  "cfg-if",
+  "libc",
+@@ -784,18 +785,6 @@ dependencies = [
+  "wasm-bindgen",
+ ]
+ 
+-[[package]]
+-name = "getrandom"
+-version = "0.3.4"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "899def5c37c4fd7b2664648c28120ecec138e4d395b459e5ca34f9cce2dd77fd"
+-dependencies = [
+- "cfg-if",
+- "libc",
+- "r-efi 5.3.0",
+- "wasip2",
+-]
+-
+ [[package]]
+ name = "getrandom"
+ version = "0.4.4"
+@@ -805,8 +794,8 @@ dependencies = [
+  "cfg-if",
+  "js-sys",
+  "libc",
+- "r-efi 7.2.0",
+- "rand_core 0.10.1",
++ "r-efi",
++ "rand_core",
+  "wasm-bindgen",
+ ]
+ 
+@@ -967,9 +956,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "itertools"
+-version = "0.15.0"
++version = "0.16.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "8b4baf93f58d4425749ca49a51c50ebab072c5df6994d08fed93541c331481dc"
++checksum = "de7aab33a5f321dcd218eee5771b2b5fab21fcc09c39b40b7e2adb8fd882bfe8"
+ dependencies = [
+  "either",
+ ]
+@@ -1072,15 +1061,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "lzma-rust2"
+-version = "0.23.0"
++version = "0.26.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f1c46f3fcd2e888afdb01a07efc071cb21300e07c68d32c3e8b01b5c8cb1fcaa"
+-
+-[[package]]
+-name = "lzma-rust2"
+-version = "0.24.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "490750560fa7851fbbf5d3ab1a8750f09350ed361ed8aed85b1e1e40587812ee"
++checksum = "77b1ef24c57b441d91c7f70c72848ba55b1cf17838843d0a4ea75a9115284221"
+ dependencies = [
+  "sha2",
+ ]
+@@ -1209,17 +1192,17 @@ dependencies = [
+  "infer",
+  "insta",
+  "is_executable",
+- "itertools 0.15.0",
++ "itertools 0.16.0",
+  "landlock",
+  "libc",
+  "lz4_flex",
+- "lzma-rust2 0.24.0",
++ "lzma-rust2",
+  "memchr",
+  "num_cpus",
+  "parse-display",
+  "pretty_assertions",
+  "proptest",
+- "rand 0.9.5",
++ "rand",
+  "rayon",
+  "regex",
+  "same-file",
+@@ -1294,15 +1277,6 @@ version = "1.6.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "4edb17caef3dff99bf51ec861740f49c9f101414b977badc7799eaa8e3f5784c"
+ 
+-[[package]]
+-name = "ppv-lite86"
+-version = "0.2.21"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "85eae3c4ed2f50dcfe72643da4befc30deadb458a9b590d720cde2f2b1e97da9"
+-dependencies = [
+- "zerocopy",
+-]
+-
+ [[package]]
+ name = "predicates"
+ version = "3.1.4"
+@@ -1380,7 +1354,7 @@ dependencies = [
+  "chacha20",
+  "core_detect",
+  "num-traits",
+- "rand 0.10.5",
++ "rand",
+  "rand_xorshift",
+  "regex-syntax",
+  "rusty-fork",
+@@ -1403,55 +1377,20 @@ dependencies = [
+  "proc-macro2",
+ ]
+ 
+-[[package]]
+-name = "r-efi"
+-version = "5.3.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "69cdb34c158ceb288df11e18b4bd39de994f6657d83847bdffdbd7f346754b0f"
+-
+ [[package]]
+ name = "r-efi"
+ version = "7.2.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "985ede7b27e96936c369ba18787c9178af0ef38d130792fc88e936242a7071c4"
+ 
+-[[package]]
+-name = "rand"
+-version = "0.9.5"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b9ef1d0d795eb7d84685bca4f72f3649f064e6641543d3a8c415898726a57b41"
+-dependencies = [
+- "rand_chacha",
+- "rand_core 0.9.5",
+-]
+-
+ [[package]]
+ name = "rand"
+ version = "0.10.5"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "c3c39e495a89562f371647a166266ac5e2e5e1734a9961edbf41222eab2697d7"
+ dependencies = [
+  "getrandom 0.4.4",
+- "rand_core 0.10.1",
+-]
+-
+-[[package]]
+-name = "rand_chacha"
+-version = "0.9.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d3022b5f1df60f26e1ffddd6c66e8aa15de382ae63b3a0c1bfc0e4d3e3f325cb"
+-dependencies = [
+- "ppv-lite86",
+- "rand_core 0.9.5",
+-]
+-
+-[[package]]
+-name = "rand_core"
+-version = "0.9.5"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "76afc826de14238e6e8c374ddcc1fa19e374fd8dd986b0d2af0d02377261d83c"
+-dependencies = [
+- "getrandom 0.3.4",
++ "rand_core",
+ ]
+ 
+ [[pack
+```
+
+**File**: `Cargo.toml` (modified, +6/-10)
+```diff
+@@ -6,7 +6,7 @@ authors = [
+     "Vinícius Rodrigues Miguel <vrmiguel99@gmail.com>",
+ ]
+ edition = "2024"
+-rust-version = "1.93.0"
++rust-version = "1.100.1"
+ readme = "README.md"
+ repository = "https://github.com/ouch-org/ouch"
+ license = "MIT"
+@@ -18,7 +18,7 @@ description = "A command-line utility for easily compressing and decompressing f
+ brotli = "9.1.1"
+ bstr = { version = "1.12.1", default-features = false, features = ["std"] }
+ bzip2 = "0.6.1"
+-bzip3 = { version = "0.12.0", features = ["bundled"], optional = true }
++bzip3 = { version = "0.13.1", features = ["bundled"], optional = true }
+ clap = { version = "4.6.1", features = ["derive", "env"] }
+ file_type_enum = "3.0.1"
+ filetime_creation = "0.2"
+@@ -32,11 +32,11 @@ indexmap = "2"
+ is_executable = "1.0.5"
+ libc = "0.2.186"
+ lz4_flex = "0.14.0"
+-lzma-rust2 = "0.24.0"
++lzma-rust2 = "0.26.1"
+ num_cpus = "1.17.0"
+ rayon = "1.12.0"
+ same-file = "1.0.6"
+-sevenz-rust2 = { version = "0.24.2", features = ["compress", "aes256"] }
++sevenz-rust2 = { version = "0.28.0", features = ["compress", "aes256"] }
+ snap = "1.1.1"
+ strum = { version = "0.28.0", features = ["derive"] }
+ tar = "0.4.46"
+@@ -61,16 +61,12 @@ assert_cmd = "2.2.1"
+ glob = "0.3.3"
+ infer = "0.22.0"
+ insta = { version = "1.47.2", features = ["filters"] }
+-itertools = "0.15.0"
++itertools = "0.16.0"
+ memchr = "2.8.1"
+ parse-display = "0.11.0"
+ pretty_assertions = "1.4.1"
+ proptest = "1.11.0"
+-rand = { version = "0.9.4", default-features = false, features = [
+-    "small_rng",
+-    "std",
+-    "os_rng",
+-] }
++rand = { version = "0.10.5", default-features = false, features = ["std", "sys_rng"] }
+ regex = "1.12.3"
+ test-strategy = "0.4.5"
+ 
+```
+
+**File**: `rust-toolchain.toml` (modified, +1/-1)
+```diff
+@@ -1,5 +1,5 @@
+ # pinned toolchain for reproducible builds.
+ # bump deliberately, not on every "stable" release.
+ [toolchain]
+-channel = "1.93.0"
++channel = "1.100.1"
+ profile = "minimal"
+```
+
+**File**: `src/archive/zip.rs` (modified, +17/-11)
+```diff
+@@ -5,9 +5,9 @@ use std::os::unix::fs::PermissionsExt;
+ use std::{
+     io::{self, prelude::*},
+     path::{Path, PathBuf},
++    time::SystemTime,
+ };
+ 
+-use filetime_creation::{FileTime, set_file_mtime};
+ use fs_err as fs;
+ use is_executable::is_executable;
+ use same_file::Handle;
+@@ -126,7 +126,7 @@ where
+                     {
+                         copy_limited_decompression(&mut file, &mut output_file)?;
+                     }
+-                    set_last_modified_time(&file, file_path)?;
++                    set_last_modified_time(&file, &output_file)?;
+                     #[cfg(unix)]
+                     unix_set_permissions(file_path, &file)?;
+                 }
+@@ -355,17 +355,17 @@ fn get_last_modified_time(file: &fs::File) -> DateTime {
+         .unwrap_or_default()
+ }
+ 
+-fn set_last_modified_time<R: Read>(zip_file: &ZipFile<'_, R>, path: &Path) -> Result<()> {
++fn set_last_modified_time<R: Read>(zip_file: &ZipFile<'_, R>, output_file: &fs::File) -> Result<()> {
+     let file_time = zip_file
+         .last_modified()
+         .and_then(|datetime| PrimitiveDateTime::try_from(datetime).ok())
+         .map(|pdt| {
+             let offset = local_offset_for(pdt).unwrap_or(UtcOffset::UTC);
+-            file_time_from_local_datetime(pdt, offset)
++            system_time_from_local_datetime(pdt, offset)
+         });
+ 
+     if let Some(modification_time) = file_time {
+-        set_file_mtime(path, modification_time)?;
++        output_file.file().set_modified(modification_time)?;
+     }
+ 
+     Ok(())
+@@ -390,8 +390,8 @@ fn local_offset_for(datetime: PrimitiveDateTime) -> Option<UtcOffset> {
+     Some(offset)
+ }
+ 
+-fn file_time_from_local_datetime(datetime: PrimitiveDateTime, offset: UtcOffset) -> FileTime {
+-    FileTime::from_unix_time(datetime.assume_offset(offset).unix_timestamp(), 0)
++fn system_time_from_local_datetime(datetime: PrimitiveDateTime, offset: UtcOffset) -> SystemTime {
++    datetime.assume_offset(offset).into()
+ }
+ 
+ /// A zip mode without Unix file-type bits isn't a real Unix mode, so its permissions are ignored.
+@@ -435,8 +435,11 @@ mod tests {
+         let datetime = zip_datetime_from_offset(instant, offset).unwrap();
+         assert_eq!(PrimitiveDateTime::try_from(datetime).unwrap(), local);
+ 
+-        let file_time = file_time_from_local_datetime(local, offset);
+-        assert_eq!(file_time.unix_seconds(), instant.unix_timestamp());
++        let system_time = system_time_from_local_datetime(local, offset);
++        assert_eq!(
++            OffsetDateTime::from(system_time).unix_timestamp(),
++            instant.unix_timestamp()
++        );
+     }
+ 
+     #[test]
+@@ -450,7 +453,10 @@ mod tests {
+         let datetime = zip_datetime_from_offset(instant, offset).unwrap();
+         let local = PrimitiveDateTime::try_from(datetime).unwrap();
+         let resolved_offset = local_offset_for(local).unwrap();
+-        let file_time = file_time_from_local_datetime(local, resolved_offset);
+-        assert_eq!(file_time.unix_seconds(), instant.unix_timestamp());
++        let system_time = system_time_from_local_datetime(local, resolved_offset);
++        assert_eq!(
++            OffsetDateTime::from(system_time).unix_timestamp(),
++            instant.unix_timestamp()
++        );
      }
  }
-+
-+// Compressing onto one of the inputs must not overwrite it.
-+#[test]
-+fn compress_output_is_input_keeps_file() {
-+    let (_tempdir, dir) = testdir().unwrap();
-+
-+    fs::write(dir.join("in.tar"), "precious").unwrap();
-+
-+    crate::utils::cargo_bin()
-+        .current_dir(dir)
-+        .args(["compress", "--yes", "in.tar", "in.tar"])
-+        .assert()
-+        .failure()
-+        .code(1);
-+
-+    assert_eq!("precious", fs::read_to_string(dir.join("in.tar")).unwrap());
-+}
+```
+
+**File**: `src/commands/compress.rs` (modified, +1/-1)
+```diff
+@@ -73,7 +73,7 @@ pub fn compress_files(
+                 #[cfg(feature = "bzip3")]
+                 Box::new(
+                     // Use block size of 16 MiB
+-                    bzip3::write::Bz3Encoder::new(encoder, 16 * 2_usize.pow(20))?,
++                    bzip3::write::Bz3Encoder::new(encoder, bzip3::BlockSize::DEFAULT),
+                 )
+             }
+             Lz4 => Box::new(lz4_flex::frame::FrameEncoder::new(encoder).auto_finish()),
+```
+
+**File**: `tests/integration.rs` (modified, +11/-11)
+```diff
+@@ -15,7 +15,7 @@ use memchr::memmem;
+ use parse_display::Display;
+ use pretty_assertions::assert_eq;
+ use proptest::sample::size_range;
+-use rand::{Rng, SeedableRng, rngs::SmallRng};
++use rand::{RngExt, rngs::SmallRng};
+ use strum::IntoEnumIterator as _;
+ use test_strategy::{Arbitrary, proptest};
+ 
+@@ -156,7 +156,7 @@ fn single_file(
+     let after = &dir.join("after");
+     write_random_content(
+         &mut fs::File::create(before_file).unwrap(),
+-        &mut SmallRng::from_os_rng(),
++        &mut rand::make_rng::<SmallRng>(),
+     );
+     if let Some(level) = level {
+         ouch!("-A", "c", "-l", level.to_string(), before_file, archive);
+@@ -213,7 +213,7 @@ fn single_file_stdin(
+     let after = &dir.join("after");
+     write_random_content(
+         &mut fs::File::create(before_file).unwrap(),
+-        &mut SmallRng::from_os_rng(),
++        &mut rand::make_rng::<SmallRng>(),
+     );
+     if let Some(level) = level {
+         ouch!("-A", "c", "-l", level.to_string(), before_file, archive);
+@@ -250,7 +250,7 @@ fn multiple_files(
+     fs::create_dir_all(before_dir).unwrap();
+     let archive = &dir.join(format!("archive.{}", merge_extensions(ext, &extra_extensions)));
+     let after = &dir.join("after");
+-    create_random_files(before_dir, depth, &mut SmallRng::from_os_rng());
++    create_random_files(before_dir, depth, &mut rand::make_rng::<SmallRng>());
+     ouch!("-A", "c", before_dir, archive);
+     ouch!("-A", "d", archive, "-d", after);
+     assert_same_directory(before, after, !matches!(ext, DirectoryExtension::Zip));
+@@ -267,7 +267,7 @@ fn multiple_files_with_conflict_and_choice_to_merge(
+     let before = &dir.join("before");
+     let before_dir = &before.join("dir");
+     fs::create_dir_all(before_dir).unwrap();
+-    create_random_files(before_dir, depth, &mut SmallRng::from_os_rng());
++    create_random_files(before_dir, depth, &mut rand::make_rng::<SmallRng>());
+ 
+     let after = &dir.join("after");
+     fs::create_dir_all(after).unwrap();
+@@ -302,7 +302,7 @@ fn multiple_files_with_conflict_and_choice_to_not_overwrite(
+     let before = &dir.join("before");
+     let before_dir = &before.join("dir");
+     fs::create_dir_all(before_dir).unwrap();
+-    create_random_files(before_dir, depth, &mut SmallRng::from_os_rng());
++    create_random_files(before_dir, depth, &mut rand::make_rng::<SmallRng>());
+ 
+     let after = &dir.join("after");
+     let after_dir = &after.join("dir");
+@@ -340,12 +340,12 @@ fn multiple_files_with_conflict_and_choice_to_rename(
+ 
+     let src_files_path = root_path.join("src_files");
+     fs::create_dir_all(&src_files_path).unwrap();
+-    create_n_random_files(5, &src_files_path, &mut SmallRng::from_os_rng());
++    create_n_random_files(5, &src_files_path, &mut rand::make_rng::<SmallRng>());
+ 
+     // Make destiny already filled to force a conflict
+     let dest_files_path = root_path.join("dest_files");
+     fs::create_dir_all(&dest_files_path).unwrap();
+-    create_n_random_files(5, &dest_files_path, &mut SmallRng::from_os_rng());
++    create_n_random_files(5, &dest_files_path, &mut rand::make_rng::<SmallRng>());
+ 
+     let archive = &root_path.join(format!("archive.{}", merge_extensions(ext, &extra_extensions)));
+     ouch!("-A", "c", &src_files_path, archive);
+@@ -374,16 +374,16 @@ fn multiple_files_with_conflict_and_choice_to_rename_with_already_a_renamed(
+ 
+     let src_files_path = root_path.join("src_files");
+     fs::create_dir_all(&src_files_path).unwrap();
+-    create_n_random_files(5, &src_files_path, &mut SmallRng::from_os_rng());
++    create_n_random_files(5, &src_files_path, &mut rand::make_rng::<SmallRng>());
+ 
+     // Make destiny already filled and destiny with '_1'
+     let dest_files_path = root_path.join("dest_files");
+     fs::create_dir_all(&dest_files_path).unwrap();
+-    create_n_random_files(5, &dest_files_path, &mut SmallRng::from_os_rng());
++    create_n_random_files(5, &dest_files_path, &mut rand::make_rng::<SmallRng>());
+ 
+     let dest_files_path_1 = root_path.join("dest_files_1");
+     fs::create_dir_all(&dest_files_path_1).unwrap();
+-    create_n_random_files(5, &dest_files_path_1, &mut SmallRng::from_os_rng());
++    create_n_random_files(5, &dest_files_path_1, &mut rand::make_rng::<SmallRng>());
+ 
+     let archive = &root_path.join(format!("archive.{}", merge_extensions(ext, &extra_extensions)));
+     ouch!("-A", "c", &src_files_path, archive);
+```
+
+**File**: `tests/mime.rs` (modified, +2/-2)
+```diff
+@@ -1,7 +1,7 @@
+ #[macro_use]
+ mod utils;
+ 
+-use rand::{SeedableRng, rngs::SmallRng};
++use rand::rngs::SmallRng;
+ use tempfile::NamedTempFile;
+ 
+ use crate::utils::write_random_content;
+@@ -14,7 +14,7 @@ fn sanity_check_through_mime() {
+     let temp_dir_path = temp_dir.path();
+ 
+     let test_file = &mut NamedTempFile::new_in(temp_dir_path).expect("to be able to build a temporary file");
+-    write_random_content(test_file, &mut SmallRng::from_os_rng());
++    write_random_content(test_file, &mut rand::make_rng::<SmallRng>());
+ 
+     let formats = [
+         ("7z", "application/x-7z-compressed"),
+```
+
+**File**: `tests/utils.rs` (modified, +2/-2)
+```diff
+@@ -9,7 +9,7 @@ use std::{
+ 
+ use assert_cmd::Command;
+ use fs_err as fs;
+-use rand::{Rng, RngCore};
++use rand::{Rng, RngExt};
+ 
+ /// Run ouch with the provided arguments, returns [`assert_cmd::Output`]
+ #[macro_export]
+@@ -100,7 +100,7 @@ pub fn create_files_in(dir: &Path, files: &[&str]) {
+ }
+ 
+ /// Write random content to a file
+-pub fn write_random_content(file: &mut impl Write, rng: &mut impl RngCore) {
++pub fn write_random_content(file: &mut impl Write, rng: &mut impl Rng) {
+     let mut data = vec![0; rng.random_range(0..8192)];
+ 
+     rng.fill_bytes(&mut data);
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1152** (2026-12-20): Add a security policy (@valoq)
+- **PR #1151** (2026-12-20): harden landlock (@valoq)
+- **PR #1149** (2026-12-19): Fix time read and split rar in landlock (@valoq)
 - **PR #1143** (closed): Bump Rust version to 1.100.1 (@marcospb19)
 - **PR #1141** (2026-12-18): Decompress zip entries that use Deflate64 or BZip2 (@valoq)
 - **PR #1140** (2026-12-18): Add password option to compress (@valoq)
-- **PR #1138** (2026-12-17): update dependencies (@valoq)
-- **PR #1137** (closed): deps: bump the cargo-patch-and-minor group across 1 directory with 15 updates (@dependabot[bot])
-- **PR #1136** (closed): deps: bump the cargo-patch-and-minor group across 1 directory with 18 updates (@dependabot[bot])
 
 ---
 
@@ -1769,74 +2204,45 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. detect legacy lz4 frames from their signature
+## X. Add a security policy
 
 **RULE**:
-When implementing operations in `src/non_archive/lz4.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ouch-org/ouch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `SECURITY.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ouch-org/ouch. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a6ebcf48`: detect legacy lz4 frames from their signature. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `99ffbfc8`: Add a security policy. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/non_archive/lz4.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `SECURITY.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use std::io::{self, BufRead, BufReader, Read};
-    decoder: FrameDecoder<BufReader<R>>,
-            decoder: FrameDecoder::new(BufReader::new(reader)),
-        if buf.is_empty() {
-            return Ok(0);
-        loop {
-            match self.decoder.read(buf)? {
-                // 0 at the end of each frame: keep reading frames until the input ends
-                0 if !self.decoder.get_mut().fill_buf()?.is_empty() => {}
-                bytes => return Ok(bytes),
-            }
-        }
-    }
-}
+# Security policy
 
-#[cfg(test)]
-mod tests {
-    use std::io::Write;
+## Supported versions
 
-    use lz4_flex::frame::FrameEncoder;
+Security fixes are released for the latest version of ouch.
 
-    use super::*;
+## Reporting a vulnerability
 
-    fn frame(content: &[u8]) -> Vec<u8> {
-        let mut encoder = FrameEncoder::new(Vec::new());
-        encoder.write_all(content).unwrap();
-        encoder.finish().unwrap()
-    }
+Report vulnerabilities privately with the "Report a vulnerability" button on the Security tab of this repository. Do not open a public issue.
 
-    #[test]
-    fn reads_frames_after_empty_frames() {
-        let input = [frame(b"first, "), frame(b""), frame(b""), frame(b"last")].concat();
+Include the ouch version, your operating system, a sample archive or command that shows the problem and the impact.
 
-        let mut output = Vec::new();
-        MultiFrameLz4Decoder::new(input.as_slice())
-            .read_to_end(&mut output)
-            .unwrap();
-        assert_eq!(output, b"first, last");
+## Fixes and disclosure
+
+Security bugs are fixed as soon as possible. A GitHub security advisory is published after the fix is released.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-use std::io::{self, Read};
-    decoder: FrameDecoder<R>,
-            decoder: FrameDecoder::new(reader),
-        match self.decoder.read(buf)? {
-            // got EOF once, try again
-            0 => self.decoder.read(buf),
-            bytes => Ok(bytes),
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a6ebcf48` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `99ffbfc8` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

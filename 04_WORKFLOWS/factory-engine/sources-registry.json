@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-20T19:37:53.431Z",
-    "lastVerified": "2026-12-20T19:37:53.431Z",
+    "lastChecked": "2026-12-20T19:50:13.136Z",
+    "lastVerified": "2026-12-20T19:50:13.136Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -338,8 +338,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-20T18:51:02.182Z",
-    "lastVerified": "2026-12-20T18:51:02.182Z",
+    "lastChecked": "2026-12-20T19:50:06.949Z",
+    "lastVerified": "2026-12-20T19:50:06.949Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -952,12 +952,12 @@
     "lastVerified": "2026-12-20T19:37:48.411Z"
   },
   "weaviate-weaviate": {
-    "name": "weaviate/weaviate",
+    "name": "weaviate",
     "officialUrl": "https://github.com/weaviate/weaviate",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-19T12:51:36.793Z",
-    "lastVerified": "2026-12-19T12:51:36.793Z",
+    "lastChecked": "2026-12-20T19:50:04.446Z",
+    "lastVerified": "2026-12-20T19:50:04.446Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-weaviate-weaviate",
@@ -966,7 +966,8 @@
     "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "9ad68ee6"
   },
   "burntsushi-ripgrep": {
     "name": "ripgrep",
@@ -1032,12 +1033,12 @@
     "officialUrl": "https://github.com/rustls/rustls",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-20T12:16:46.772Z",
-    "lastVerified": "2026-12-20T12:16:46.772Z",
+    "lastChecked": "2026-12-20T19:50:07.656Z",
+    "lastVerified": "2026-12-20T19:50:07.656Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustls-rustls",
-    "contentHash": "6c9bb6a413634ca7be5c131c4f6419eff69595e187d87e461bc468dce0de9137",
+    "contentHash": "a5cbeffca186aee7b28763a0e5661bffc83aeed41da66880b6da6e1ee631b883",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -5586,9 +5587,9 @@
   "orange-cyberdefense-goad": {
     "name": "GOAD",
     "officialUrl": "https://github.com/Orange-Cyberdefense/GOAD",
-    "lastChecked": "2026-12-19T16:42:56.719Z",
+    "lastChecked": "2026-12-20T19:49:59.719Z",
     "revisionIdentifier": "74af01eb",
-    "lastVerified": "2026-12-19T16:42:56.719Z"
+    "lastVerified": "2026-12-20T19:49:59.719Z"
   },
   "cockroachdb-cockroach": {
     "name": "cockroach",
@@ -6301,12 +6302,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "komi-store-komi-store": {
-    "name": "komi-store/komi-store",
+    "name": "komi-store",
     "officialUrl": "https://github.com/komi-store/komi-store",
     "sourceType": "github",
     "technology": "Kotlin",
-    "lastChecked": "2026-12-17T08:31:24.982Z",
-    "lastVerified": "2026-12-17T08:31:24.982Z",
+    "lastChecked": "2026-12-20T19:49:56.890Z",
+    "lastVerified": "2026-12-20T19:49:56.890Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-komi-store-komi-store",
@@ -6315,7 +6316,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "efda5302"
   },
   "pytest-dev-pytest-testinfra": {
     "name": "pytest-testinfra",
@@ -7497,14 +7499,14 @@
     "officialUrl": "https://github.com/ouch-org/ouch",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-19T02:17:53.335Z",
-    "lastVerified": "2026-12-19T02:17:53.335Z",
+    "lastChecked": "2026-12-20T19:49:56.734Z",
+    "lastVerified": "2026-12-20T19:49:56.734Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-ouch-org-ouch",
-    "contentHash": "90a59307edb086228ac755b7d310fe10f45fd6457991d13bf36a2f7f93b94acd",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "contentHash": "d9296dd4b66b4b9aa75fe0851d30ea0a34bce5df39f7112887dfc6dddb427401",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -10129,9 +10131,9 @@
   "matthews-wong-structured-data-validator": {
     "name": "structured-data-validator",
     "officialUrl": "https://github.com/matthews-wong/structured-data-validator",
-    "lastChecked": "2026-12-15T02:21:29.634Z",
+    "lastChecked": "2026-12-20T19:49:54.369Z",
     "revisionIdentifier": "e85df7a4",
-    "lastVerified": "2026-12-15T02:21:29.634Z"
+    "lastVerified": "2026-12-20T19:49:54.369Z"
   },
   "rainbow-me-rainbow": {
     "name": "rainbow-me/rainbow",

@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-18W7",
-    "timestamp": "2026-12-18T16:47:21.415Z",
-    "repository": "google/magenta-realtime-3",
-    "learningId": "learn-huggingface-google-magenta-realtime-3",
-    "contentHash": "20020ab4ae7a88226513b7c0e9e6aee411c94daf15952e3edc8b5e41f022d1c6",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-1FNR",
-    "timestamp": "2026-12-18T16:47:30.183Z",
-    "repository": "chrisbanes/skills",
-    "learningId": "learn-github-chrisbanes-skills",
-    "contentHash": "129a5566dc60deb6dbbce345ad599eea5df56a3d5d37942ebee940558402e283",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-1I0T",
     "timestamp": "2026-12-18T16:47:33.245Z",
     "repository": "juicedata/juicefs",
@@ -7490,6 +7460,36 @@
     "repository": "meshery/meshery",
     "learningId": "learn-github-meshery-meshery",
     "contentHash": "3f41fad14294aa1a2840f627561507136a22446b10b414f273cc7f3b31e75ccf",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-FS75",
+    "timestamp": "2026-12-20T19:49:57.761Z",
+    "repository": "ouch-org/ouch",
+    "learningId": "learn-github-ouch-org-ouch",
+    "contentHash": "d9296dd4b66b4b9aa75fe0851d30ea0a34bce5df39f7112887dfc6dddb427401",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-G15O",
+    "timestamp": "2026-12-20T19:50:09.372Z",
+    "repository": "rustls/rustls",
+    "learningId": "learn-github-rustls-rustls",
+    "contentHash": "a5cbeffca186aee7b28763a0e5661bffc83aeed41da66880b6da6e1ee631b883",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
