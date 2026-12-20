@@ -20612,3 +20612,5 @@
 | `CYCLE-20261220-C3QM` | `2026-12-20T16:59:08.398Z` | `doorlessai/explainer-video` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15154` | Yes (`c4c61b76...`) |
 | `CYCLE-20261220-CH3M` | `2026-12-20T16:59:25.714Z` | `ShayanAbbas1/dbdelve` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15155` | Yes (`4bb4e2f7...`) |
 | `CYCLE-20261220-1AAS` | `2026-12-20T17:18:43.300Z` | `StarRocks/starrocks` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15156` | Yes (`2e72f8df...`) |
+| `CYCLE-20261220-KYGX` | `2026-12-20T17:34:01.089Z` | `domcyrus/rustnet` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15157` | Yes (`8a81d703...`) |
+| `CYCLE-20261220-L7ZS` | `2026-12-20T17:34:13.432Z` | `Mintplex-Labs/anything-llm` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15158` | Yes (`1bfeb326...`) |

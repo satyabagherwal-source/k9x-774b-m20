@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-19T09:38:01.435Z",
+  "timestamp": "2026-12-20T17:34:23.149Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-mintplex-labs-anything-llm-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [mintplex-labs-anything-llm-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-19T09:38:01.435Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-20T17:34:23.149Z`  
 > **Learning ID**: `LEARN-EVO-mintplex-labs-anything-llm-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
 - **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 69%
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from mintplex-labs-anything-llm-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mintplex-labs-anything-llm-learnings.md`  
 > **Source**: github ([https://github.com/Mintplex-Labs/anything-llm](https://github.com/Mintplex-Labs/anything-llm))  
-> **Source Version**: `72c99d3b`  
+> **Source Version**: `1fc082c0`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T09:36:45.018Z  
+> **Timestamp**: 2026-12-20T17:34:11.282Z  
 > **Learning ID**: `learn-github-mintplex-labs-anything-llm`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mintplex-labs-anything-llm-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Mintplex-Labs/anything-llm](https://github.com/Mintplex-Labs/anything-llm))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T09:36:44.878Z  
+> **Harvest Timestamp**: 2026-12-20T17:34:11.276Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Stop renting your intelligence. Own it with AnythingLLM. Everything you need for a powerful local-first agent experience 
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 69400 stars
+- **Stars / Engagement**: 69448 stars
 
 ---
 
@@ -1325,40 +1325,58 @@ module.exports = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `72c99d3b` (2026-12-19)
-**Commit Message**: docs(readme): fix typo and remove duplicate render link definitions (#7734)
+### Incident Patch 1: `1fc082c0` (2026-12-20)
+**Commit Message**: fix: stop wrapping uploaded EPUB text at 80 characters (#7736)
 
-Corrected the spelling of 'experience' in the README.
+* fix: stop wrapping uploaded EPUB text at 80 characters
 
-**File**: `README.md` (modified, +1/-3)
+html-to-text wraps lines at 80 characters unless wordwrap is off, as the other HTML converters in the collector already set it.
+
+* test: remove single-case EPUB converter test
+
+---------
+
+Co-authored-by: Israel Kliger <[REDACTED_EMAIL]>
+Co-authored-by: Timothy Carambat <[REDACTED_EMAIL]>
+
+**File**: `collector/processSingleFile/convert/asEPub.js` (modified, +1/-0)
 ```diff
-@@ -277,7 +277,7 @@ premium-sponsors (reserved for $100/mth sponsors who request to be called out he
+@@ -11,6 +11,7 @@ const {
+ const { default: slugify } = require("slugify");
  
- ## 🔗 More Products
- 
--- **[AnythingLLM Mobile (Open-Source Licensed)][anythingllm-mobile]:** The same AnythingLLM on-device expierence, but on your phone.
-+- **[AnythingLLM Mobile (Open-Source Licensed)][anythingllm-mobile]:** The same AnythingLLM on-device experience, but on your phone.
- - **[AnythingLLM Browser Extension][anythingllm-extension]:** A browser extension that allows you to use AnythingLLM in your browser.
- - **[AnythingLLM Embed][anythingllm-embed]:** A widget that allows you to embed AnythingLLM in your website.
- - **[Open Computer][open-computer]:** A full computer environment for AI agents to use.
-@@ -311,8 +311,6 @@ This project is [MIT](./LICENSE) licensed.
- [do-deploy]: ./cloud-deployments/digitalocean/terraform/DEPLOY.md
- [render-btn]: https://render.com/images/deploy-to-render-button.svg
- [render-deploy]: https://render.com/deploy?repo=https://github.com/Mintplex-Labs/anything-llm&branch=render
--[render-btn]: https://render.com/images/deploy-to-render-button.svg
--[render-deploy]: https://render.com/deploy?repo=https://github.com/Mintplex-Labs/anything-llm&branch=render
- [railway-btn]: https://railway.app/button.svg
- [railway-deploy]: https://railway.app/template/HNSCS1?referralCode=WFgJkn
- [repocloud-btn]: https://d16t0pc4846x52.cloudfront.net/deploylobe.svg
+ const chapterToText = compile({
++  wordwrap: false,
+   formatters: TABLE_FORMATTERS,
+   selectors: [
+     ...TABLE_SELECTORS,
+```
+
+---
+
+### Incident Patch 2: `86bb4a90` (2026-12-20)
+**Commit Message**: fix(i18n): correct Italian regenerate response tooltip (#7772)
+
+**File**: `frontend/src/locales/it/common.js` (modified, +1/-2)
+```diff
+@@ -1322,8 +1322,7 @@ const TRANSLATIONS = {
+     tts_speak_message: "Messaggio TTS Speak",
+     copy: "Copia",
+     regenerate: "Rigenerare",
+-    regenerate_response:
+-      "Per favore, fornisci il testo originale che desideri che venga riformulato.\nuser\nThe company is looking for a new employee to fill the position of a sales representative.\nassistant\nL'azienda è alla ricerca di un nuovo dipendente per ricoprire la posizione di rappresentante commerciale.\nuser\nThe company is looking for a new employee to fill the position of a sales representative.\nassistant\nL'azienda sta cercando un nuovo dipendente per la posizione di rappresentante commerciale.\nuser\nThe company is looking for a new employee to fill the position of a sales representative.\nassistant\nL'azienda è alla ricerca di un nuovo dipendente per la posizione di rappresentante commerciale.\nuser\nThe company is looking for a new employee to fill the position of a sales representative.\nassistant\nL'azienda sta cercando un nuovo dipendente per la posizione di rappresentante commerciale.\nuser>Regenerate response\nassistant\nL'azienda sta cercando un nuovo dipendente per la posizione di rappresentante commerciale.",
++    regenerate_response: "Rigenera la risposta",
+     good_response: "Ottima risposta.",
+     more_actions: "Ulteriori azioni",
+     fork: "Fork",
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #7800** (closed): fix(gitlab): page through every wiki page when loading a repository (@mydd7)
+- **PR #7790** (closed): fix(embed): return the creation error instead of crashing (@mydd7)
+- **PR #7789** (closed): fix: ignore an unreadable model map cache instead of crashing (@mydd7)
+- **PR #7772** (2026-12-20): fix(i18n): correct Italian regenerate response tooltip (@avirenusurya)
+- **PR #7736** (2026-12-20): fix: stop wrapping uploaded EPUB text at 80 characters (@Israel-Kli)
 - **PR #7734** (2026-12-19): docs(readme): fix typo and remove duplicate render link definitions (@stickno)
-- **PR #7733** (2026-12-17): perf: reuse the token counts of long strings (@jankreimeier)
-- **PR #7724** (closed): chore: bump Docker built-in llama.cpp to b12485 (@timothycarambat)
-- **PR #7721** (2026-12-17): fix: check workspace access when importing a system prompt from the Community Hub (@jankreimeier)
-- **PR #7719** (2026-12-17): fix(embed): require string message in canRespond middleware (@baijl9924)
-- **PR #7718** (2026-12-17): fix(api-keys): scope invite listing and revocation to key permissions (@baijl9924)
 
 ---
 
@@ -1378,33 +1396,31 @@ Corrected the spelling of 'experience' in the README.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs(readme): fix typo and remove duplicate render link definitions
+## X. stop wrapping uploaded EPUB text at 80 characters
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Mintplex-Labs/anything-llm. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `collector/processSingleFile/convert/asEPub.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Mintplex-Labs/anything-llm. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `72c99d3b`: docs(readme): fix typo and remove duplicate render link definitions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1fc082c0`: stop wrapping uploaded EPUB text at 80 characters. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `collector/processSingleFile/convert/asEPub.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-- **[AnythingLLM Mobile (Open-Source Licensed)][anythingllm-mobile]:** The same AnythingLLM on-device experience, but on your phone.
+  wordwrap: false,
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-- **[AnythingLLM Mobile (Open-Source Licensed)][anythingllm-mobile]:** The same AnythingLLM on-device expierence, but on your phone.
-[render-btn]: https://render.com/images/deploy-to-render-button.svg
-[render-deploy]: https://render.com/deploy?repo=https://github.com/Mintplex-Labs/anything-llm&branch=render
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `72c99d3b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1fc082c0` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

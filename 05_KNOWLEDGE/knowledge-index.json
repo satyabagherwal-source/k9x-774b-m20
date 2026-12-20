@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-20T17:18:53.102Z",
+  "last_updated": "2026-12-20T17:34:26.793Z",
   "total_verified_learnings": 9373,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38829,
+  "total_items": 38833,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113654,10 +113654,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-mintplex-labs-anything-llm-technical-construction-intelligence-mintplex-labs-any.md",
       "title": "Technical Construction Intelligence: Mintplex-Labs/anything-llm Core Invariants",
       "repository": "Mintplex-Labs/anything-llm",
-      "source_version": "72c99d3b",
-      "content_hash": "b908a77cae6cb927f9f8e0338678df299188b37067e6f928d04cb7fd1d85c649",
+      "source_version": "1fc082c0",
+      "content_hash": "3de37045d10025453488441cc39293f5463737e6ef0c7218fcc9b0b0ee25deb0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T09:36:48.076Z"
+      "persisted_at": "2026-12-20T17:34:14.400Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-mintplex-labs-anything-llm": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mintplex-labs-anything-llm",
@@ -113666,10 +113666,10 @@
       "relative_path": "08_VERIFICATION/mintplex-labs-anything-llm-verification-protocol-empirical-defect-shield-for-min.md",
       "title": "Verification Protocol: Empirical Defect Shield for Mintplex-Labs/anything-llm",
       "repository": "Mintplex-Labs/anything-llm",
-      "source_version": "72c99d3b",
-      "content_hash": "59a70694229b9caab67fd60a80d9274e93c46571da003f755a3de56e997d3b43",
+      "source_version": "1fc082c0",
+      "content_hash": "5596c3abcb7ee81d0ccd952a8f02ce11f8044b71f861e8a669a7b60aee8ca9ea",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T09:36:48.543Z"
+      "persisted_at": "2026-12-20T17:34:14.881Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-akhilaaa3-jev-omni-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-akhilaaa3-jev-omni-learnings-core-invariants",
@@ -113691,9 +113691,9 @@
       "title": "Technical Construction Intelligence: mintplex-labs-anything-llm-learnings Core Invariants",
       "repository": "mintplex-labs-anything-llm-learnings",
       "source_version": "HEAD",
-      "content_hash": "8093fd2f9b67bf4b47f51c55696a59e9aa59faabe07367994f34cea101c70c46",
+      "content_hash": "e4a4151115894a90d9359f4f312fd72d38624b9069e33cba3cf289ad479dbaf0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T09:38:02.156Z"
+      "persisted_at": "2026-12-20T17:34:23.805Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-mintplex-labs-anything-llm-lea": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mintplex-labs-anything-llm-lea",
@@ -113703,9 +113703,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for mintplex-labs-anything-llm-learnings",
       "repository": "mintplex-labs-anything-llm-learnings",
       "source_version": "HEAD",
-      "content_hash": "d21a5c49562b22a6e148df70d846e6524806830833ba652a2497d85c7387d0fa",
+      "content_hash": "d6b03f43d9fa043524884b953e0274aacd98f3dbc1295a1064cf1d193ebc20eb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T09:38:02.588Z"
+      "persisted_at": "2026-12-20T17:34:24.203Z"
     },
     "candidate_directive-editor-add-scoped-ios-account-deletion": {
       "item_id": "candidate_directive-editor-add-scoped-ios-account-deletion",
@@ -231226,8 +231226,8 @@
       "slug": "domcyrus-rustnet",
       "platform": "github",
       "source_url": "https://github.com/domcyrus/rustnet",
-      "source_version": "c74003d6",
-      "content_hash": "36916bc5367e047c2809fb2a12315cd68363a05bd0c6e201b135025e256fc514",
+      "source_version": "e2da3d96",
+      "content_hash": "8a81d7031b8bf3ddd4371e0434ff3d5844f114e6097ae76a7af1da6c31a02611",
       "dossier_path": "07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md",
       "promoted_rules": [
@@ -231320,6 +231320,11 @@
           "number": 14861,
           "title": "thank SignPath in the READMEs",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15157,
+          "title": "Sign Windows executables and MSI installers with SignPath",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -231327,7 +231332,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T00:13:48.880Z",
+      "verified_at": "2026-12-20T17:34:00.619Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -231369,10 +231374,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-domcyrus-rustnet-product-intelligence-domcyrus-rustnet-core-invariants.md",
       "title": "Product Intelligence: domcyrus/rustnet Core Invariants",
       "repository": "domcyrus/rustnet",
-      "source_version": "c74003d6",
-      "content_hash": "e9e771804bc1a372e14c6aadb7f41ca16206ad57e5ffc67ed1ff7d4bc72e5799",
+      "source_version": "e2da3d96",
+      "content_hash": "fad90b55866c1efd8daa74537f3188848cae9c3f4cd644d74f50abac73f1a3fc",
       "domain_letter": "B",
-      "persisted_at": "2026-12-19T00:13:49.997Z"
+      "persisted_at": "2026-12-20T17:34:02.046Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-domcyrus-rustnet": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-domcyrus-rustnet",
@@ -231381,10 +231386,10 @@
       "relative_path": "08_VERIFICATION/domcyrus-rustnet-verification-protocol-empirical-defect-shield-for-domcyrus-rust.md",
       "title": "Verification Protocol: Empirical Defect Shield for domcyrus/rustnet",
       "repository": "domcyrus/rustnet",
-      "source_version": "c74003d6",
-      "content_hash": "26d21f04ad0e1ab2cd215c308875ca9a080d91ff4b39294811081145220b5377",
+      "source_version": "e2da3d96",
+      "content_hash": "795797e964b4306c4837e4e206df71a802e125c44353401fc1cf5cfe1b455ffd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T00:13:50.281Z"
+      "persisted_at": "2026-12-20T17:34:02.521Z"
     },
     "learn-github-aws-amplify-amplify-js": {
       "learning_id": "learn-github-aws-amplify-amplify-js",
@@ -231512,9 +231517,9 @@
       "title": "Product Intelligence: domcyrus-rustnet-learnings Core Invariants",
       "repository": "domcyrus-rustnet-learnings",
       "source_version": "HEAD",
-      "content_hash": "dd412180c498915e92d8493e5bf3e401a13d8c4bd1c7a5f006821b48ced8e426",
+      "content_hash": "1de2c43e7f9696f61eb3afd27ae35a70c6bf4fc8e7176fb615286e86a898bbac",
       "domain_letter": "B",
-      "persisted_at": "2026-12-19T00:14:10.177Z"
+      "persisted_at": "2026-12-20T17:34:21.306Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-domcyrus-rustnet-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-domcyrus-rustnet-learnings",
@@ -231524,9 +231529,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for domcyrus-rustnet-learnings",
       "repository": "domcyrus-rustnet-learnings",
       "source_version": "HEAD",
-      "content_hash": "714820c828e0fe5e37c0612641bd5d6b06e8ea16f93b38ad58552a81fda170a0",
+      "content_hash": "50f7812a30eb37ed93087951a23ff0165161c03484e75ff2aae794b07372ef2a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T00:14:10.502Z"
+      "persisted_at": "2026-12-20T17:34:21.706Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-mistralai-mixtral-8x7b-instruct-v0-1-learning": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-mistralai-mixtral-8x7b-instruct-v0-1-learning",
@@ -255836,8 +255841,8 @@
       "slug": "mintplex-labs-anything-llm",
       "platform": "github",
       "source_url": "https://github.com/Mintplex-Labs/anything-llm",
-      "source_version": "72c99d3b",
-      "content_hash": "bf4e0f5388205ba23c784ee13e17fe1803db9bfc450dd81d095630096bec62a5",
+      "source_version": "1fc082c0",
+      "content_hash": "1bfeb3266ff5978232a609b9d5c331617da1b0fb5f7b8341b2f70996653d599c",
       "dossier_path": "07_PROJECT_LEARNING/mintplex-labs-anything-llm-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/mintplex-labs-anything-llm-learnings.md",
       "promoted_rules": [
@@ -255940,6 +255945,11 @@
           "number": 14959,
           "title": "docs(readme): fix typo and remove duplicate render link definitions",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15158,
+          "title": "stop wrapping uploaded EPUB text at 80 characters",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -255947,7 +255957,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T09:36:46.555Z",
+      "verified_at": "2026-12-20T17:34:12.955Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -542364,13 +542374,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-1FWQ-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-LHNZ-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
-      "repository": "zseven-w-openpencil-learnings",
+      "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "5bb45f4d1f489121c2421df7941466e76c1b4ae0e1087d4144b27ff50552ef97",
+      "content_hash": "f48d830e6516d4af8c3da5103dbbec75368480a6f90271309df2b44e1713b366",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T17:18:50.571Z"
+      "persisted_at": "2026-12-20T17:34:25.968Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -542380,9 +542390,9 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "9b7155792bbdb3e625dd0ec4455b4d9cd7e7f40ce331fb139b3f9b2a07000f1e",
+      "content_hash": "f9be940cac31dbb8683b3cd0c66b3ce9cd9d84b7c8ebc27011f13d66a1823031",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T16:59:38.171Z"
+      "persisted_at": "2026-12-20T17:34:26.401Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings",
@@ -542392,9 +542402,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-op-studio-learnings",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "61c849ac119444857289c6eabc9ef940635e7d98c4560ece4393a268d9c07502",
+      "content_hash": "641aa0c6ad2db3533635b4078b5de317b53bdba00dda63c7bd25ca0c24fc98ac",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T16:59:38.582Z"
+      "persisted_at": "2026-12-20T17:34:26.793Z"
     },
     "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups": {
       "item_id": "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups",
@@ -545268,6 +545278,58 @@
       "content_hash": "fb2c014cb677ab1d3ac2a9c9d1c159f11d5b2eafe8691c4f0946fadf378c82b3",
       "domain_letter": "H",
       "persisted_at": "2026-12-20T17:18:48.702Z"
+    },
+    "rule-15157": {
+      "learning_id": "rule-15157",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15157,
+      "title": "Sign Windows executables and MSI installers with SignPath",
+      "source_url": "https://github.com/domcyrus/rustnet",
+      "source_version": "e2da3d96",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T17:34:00.619Z"
+    },
+    "candidate_directive-sign-windows-executables-and-msi-installers-with-signpath": {
+      "item_id": "candidate_directive-sign-windows-executables-and-msi-installers-with-signpath",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LDPY-sign-windows-executables-and-msi-installers-with-signpath.md",
+      "title": "Sign Windows executables and MSI installers with SignPath",
+      "repository": "domcyrus-rustnet-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8e77edde39446bf831ef8acee852900a38e579731d0d60352cfec1438f1afb07",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-20T17:34:20.855Z"
+    },
+    "rule-15158": {
+      "learning_id": "rule-15158",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15158,
+      "title": "stop wrapping uploaded EPUB text at 80 characters",
+      "source_url": "https://github.com/Mintplex-Labs/anything-llm",
+      "source_version": "1fc082c0",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T17:34:12.955Z"
+    },
+    "candidate_directive-stop-wrapping-uploaded-epub-text-at-80-characters": {
+      "item_id": "candidate_directive-stop-wrapping-uploaded-epub-text-at-80-characters",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LFNT-stop-wrapping-uploaded-epub-text-at-80-characters.md",
+      "title": "stop wrapping uploaded EPUB text at 80 characters",
+      "repository": "mintplex-labs-anything-llm-learnings",
+      "source_version": "HEAD",
+      "content_hash": "52d98ba5a0d09e6587f5d7766fe592ac271c502e6cd1ae6d38f4264512aef476",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T17:34:23.369Z"
     }
   },
   "ai-builder-brain": {

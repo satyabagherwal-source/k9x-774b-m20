@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-20T17:18:43.317Z",
+  "last_updated": "2026-12-20T17:34:13.451Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9801,14 +9801,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mintplex-labs-anything-llm",
-      "content_hash": "bf4e0f5388205ba23c784ee13e17fe1803db9bfc450dd81d095630096bec62a5",
-      "verified_at": "2026-12-19T09:36:47.147Z",
+      "content_hash": "1bfeb3266ff5978232a609b9d5c331617da1b0fb5f7b8341b2f70996653d599c",
+      "verified_at": "2026-12-20T17:34:13.449Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T09:36:47.147Z"
+      "last_updated": "2026-12-20T17:34:13.449Z"
     },
     "shadcn-ui/taxonomy": {
       "repository": "shadcn-ui/taxonomy",
@@ -10296,14 +10296,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-domcyrus-rustnet",
-      "content_hash": "36916bc5367e047c2809fb2a12315cd68363a05bd0c6e201b135025e256fc514",
-      "verified_at": "2026-12-19T00:13:49.282Z",
+      "content_hash": "8a81d7031b8bf3ddd4371e0434ff3d5844f114e6097ae76a7af1da6c31a02611",
+      "verified_at": "2026-12-20T17:34:01.107Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T00:13:49.282Z"
+      "last_updated": "2026-12-20T17:34:01.107Z"
     },
     "futurice/pepperoni-app-kit": {
       "repository": "futurice/pepperoni-app-kit",

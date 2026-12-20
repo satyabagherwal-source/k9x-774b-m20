@@ -6473,10 +6473,10 @@
     "repository": "Mintplex-Labs/anything-llm",
     "platform": "github",
     "sourceUrl": "https://github.com/Mintplex-Labs/anything-llm",
-    "sourceVersion": "72c99d3b",
+    "sourceVersion": "1fc082c0",
     "license": "MIT",
-    "contentHash": "bf4e0f5388205ba23c784ee13e17fe1803db9bfc450dd81d095630096bec62a5",
-    "lastHarvestedAt": "2026-12-19T09:36:47.136Z",
+    "contentHash": "1bfeb3266ff5978232a609b9d5c331617da1b0fb5f7b8341b2f70996653d599c",
+    "lastHarvestedAt": "2026-12-20T17:34:13.438Z",
     "learningId": "learn-github-mintplex-labs-anything-llm"
   },
   "shadcn-ui-taxonomy": {
@@ -6823,10 +6823,10 @@
     "repository": "domcyrus/rustnet",
     "platform": "github",
     "sourceUrl": "https://github.com/domcyrus/rustnet",
-    "sourceVersion": "c74003d6",
+    "sourceVersion": "e2da3d96",
     "license": "Apache-2.0",
-    "contentHash": "36916bc5367e047c2809fb2a12315cd68363a05bd0c6e201b135025e256fc514",
-    "lastHarvestedAt": "2026-12-19T00:13:49.273Z",
+    "contentHash": "8a81d7031b8bf3ddd4371e0434ff3d5844f114e6097ae76a7af1da6c31a02611",
+    "lastHarvestedAt": "2026-12-20T17:34:01.095Z",
     "learningId": "learn-github-domcyrus-rustnet"
   },
   "futurice-pepperoni-app-kit": {

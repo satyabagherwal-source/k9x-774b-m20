@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T17:18:43.313Z",
-  "total_cycles_completed": 19359,
-  "total_learnings_persisted": 19359,
-  "total_rules_promoted": 16390,
+  "last_updated": "2026-12-20T17:34:13.446Z",
+  "total_cycles_completed": 19361,
+  "total_learnings_persisted": 19361,
+  "total_rules_promoted": 16392,
   "history": [
-    {
-      "timestamp": "2026-12-19T17:27:23.301Z",
-      "repository": "max-sixty/worktrunk",
-      "learningId": "learn-github-max-sixty-worktrunk",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T17:40:26.993Z",
-      "repository": "FacebookAI/xlm-roberta-base",
-      "learningId": "learn-huggingface-facebookai-xlm-roberta-base",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T17:40:34.772Z",
       "repository": "Kianuni/Erosion-CN",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-20T17:18:43.313Z",
       "repository": "StarRocks/starrocks",
       "learningId": "learn-github-starrocks-starrocks",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T17:34:01.103Z",
+      "repository": "domcyrus/rustnet",
+      "learningId": "learn-github-domcyrus-rustnet",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T17:34:13.446Z",
+      "repository": "Mintplex-Labs/anything-llm",
+      "learningId": "learn-github-mintplex-labs-anything-llm",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

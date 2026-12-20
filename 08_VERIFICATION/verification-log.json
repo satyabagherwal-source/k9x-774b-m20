@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-T27G",
-    "timestamp": "2026-12-18T15:45:00.268Z",
-    "repository": "weightspacelabs/theta-3B",
-    "learningId": "learn-huggingface-weightspacelabs-theta-3b",
-    "contentHash": "3c5b3f7a524ea679eae8d38a2df26fbf17a5b3c42d3bea06ee5bc91d5abdfd4a",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-T4HK",
-    "timestamp": "2026-12-18T15:45:03.224Z",
-    "repository": "embassy-rs/embassy",
-    "learningId": "learn-github-embassy-rs-embassy",
-    "contentHash": "f3aaa346b8e5eff727d5fd253dfd0e0c6e78d14c860229f047e260356d1edba6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-TC2D",
     "timestamp": "2026-12-18T15:45:13.045Z",
     "repository": "gravitl/netmaker",
@@ -7490,6 +7460,36 @@
     "repository": "StarRocks/starrocks",
     "learningId": "learn-github-starrocks-starrocks",
     "contentHash": "2e72f8df380a429689a89d1ba06dccdaef544605393d8ca1486c3b6e55491d17",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-KYGX",
+    "timestamp": "2026-12-20T17:34:01.089Z",
+    "repository": "domcyrus/rustnet",
+    "learningId": "learn-github-domcyrus-rustnet",
+    "contentHash": "8a81d7031b8bf3ddd4371e0434ff3d5844f114e6097ae76a7af1da6c31a02611",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-L7ZS",
+    "timestamp": "2026-12-20T17:34:13.432Z",
+    "repository": "Mintplex-Labs/anything-llm",
+    "learningId": "learn-github-mintplex-labs-anything-llm",
+    "contentHash": "1bfeb3266ff5978232a609b9d5c331617da1b0fb5f7b8341b2f70996653d599c",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

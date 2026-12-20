@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-20T17:18:47.107Z",
-    "lastVerified": "2026-12-20T17:18:47.107Z",
+    "lastChecked": "2026-12-20T17:34:17.776Z",
+    "lastVerified": "2026-12-20T17:34:17.776Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -128,25 +128,25 @@
     "officialUrl": "https://github.com/Mintplex-Labs/anything-llm",
     "sourceType": "github",
     "technology": "JavaScript",
-    "lastChecked": "2026-12-19T09:36:44.878Z",
-    "lastVerified": "2026-12-19T09:36:44.878Z",
+    "lastChecked": "2026-12-20T17:34:11.276Z",
+    "lastVerified": "2026-12-20T17:34:11.276Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-mintplex-labs-anything-llm",
-    "contentHash": "bf4e0f5388205ba23c784ee13e17fe1803db9bfc450dd81d095630096bec62a5",
+    "contentHash": "1bfeb3266ff5978232a609b9d5c331617da1b0fb5f7b8341b2f70996653d599c",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "dathere-qsv": {
-    "name": "dathere/qsv",
+    "name": "qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-20T16:30:54.705Z",
-    "lastVerified": "2026-12-20T16:30:54.705Z",
+    "lastChecked": "2026-12-20T17:34:10.760Z",
+    "lastVerified": "2026-12-20T17:34:10.760Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -155,7 +155,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "58b1db93"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -210,8 +211,8 @@
     "officialUrl": "https://github.com/microsoft/Security-101",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-20T09:08:01.505Z",
-    "lastVerified": "2026-12-20T09:08:01.505Z",
+    "lastChecked": "2026-12-20T17:34:05.752Z",
+    "lastVerified": "2026-12-20T17:34:05.752Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-microsoft-security-101",
@@ -4945,9 +4946,9 @@
   "hashicorp-terraform": {
     "name": "terraform",
     "officialUrl": "https://github.com/hashicorp/terraform",
-    "lastChecked": "2026-12-19T13:17:17.129Z",
+    "lastChecked": "2026-12-20T17:34:03.504Z",
     "revisionIdentifier": "ff79b3b4",
-    "lastVerified": "2026-12-19T13:17:17.129Z"
+    "lastVerified": "2026-12-20T17:34:03.504Z"
   },
   "vlcn-io-cr-sqlite": {
     "name": "cr-sqlite",
@@ -5629,9 +5630,9 @@
   "itinance-react-native-fs": {
     "name": "react-native-fs",
     "officialUrl": "https://github.com/itinance/react-native-fs",
-    "lastChecked": "2026-12-17T06:07:03.985Z",
+    "lastChecked": "2026-12-20T17:34:00.753Z",
     "revisionIdentifier": "64aa755c",
-    "lastVerified": "2026-12-17T06:07:03.985Z"
+    "lastVerified": "2026-12-20T17:34:00.753Z"
   },
   "gocd-gocd": {
     "name": "gocd/gocd",
@@ -6805,12 +6806,12 @@
     "officialUrl": "https://github.com/domcyrus/rustnet",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-19T00:13:47.714Z",
-    "lastVerified": "2026-12-19T00:13:47.714Z",
+    "lastChecked": "2026-12-20T17:33:58.826Z",
+    "lastVerified": "2026-12-20T17:33:58.826Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-domcyrus-rustnet",
-    "contentHash": "36916bc5367e047c2809fb2a12315cd68363a05bd0c6e201b135025e256fc514",
+    "contentHash": "8a81d7031b8bf3ddd4371e0434ff3d5844f114e6097ae76a7af1da6c31a02611",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -9942,9 +9943,9 @@
   "stangirard-seo-audits-toolkit": {
     "name": "seo-audits-toolkit",
     "officialUrl": "https://github.com/StanGirard/seo-audits-toolkit",
-    "lastChecked": "2026-12-15T00:21:32.086Z",
+    "lastChecked": "2026-12-20T17:33:58.268Z",
     "revisionIdentifier": "c3e95fc4bf",
-    "lastVerified": "2026-12-15T00:21:32.086Z"
+    "lastVerified": "2026-12-20T17:33:58.268Z"
   },
   "jellyfin-swiftfin": {
     "name": "jellyfin/Swiftfin",

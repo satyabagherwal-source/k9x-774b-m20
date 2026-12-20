@@ -20645,3 +20645,5 @@ Every entry in this ledger must capture:
 | `learn-github-doorlessai-explainer-video` | `https://github.com/doorlessai/explainer-video` | `54a75ec7` | Multi-dimensional audit evidence | 2026-12-20T16:59:08.403Z |
 | `learn-github-shayanabbas1-dbdelve` | `https://github.com/ShayanAbbas1/dbdelve` | `066994ce` | Multi-dimensional audit evidence | 2026-12-20T16:59:25.719Z |
 | `learn-github-starrocks-starrocks` | `https://github.com/StarRocks/starrocks` | `5a4848be` | Multi-dimensional audit evidence | 2026-12-20T17:18:43.307Z |
+| `learn-github-domcyrus-rustnet` | `https://github.com/domcyrus/rustnet` | `e2da3d96` | Multi-dimensional audit evidence | 2026-12-20T17:34:01.095Z |
+| `learn-github-mintplex-labs-anything-llm` | `https://github.com/Mintplex-Labs/anything-llm` | `1fc082c0` | Multi-dimensional audit evidence | 2026-12-20T17:34:13.438Z |
