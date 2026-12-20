@@ -4713,10 +4713,10 @@
     "repository": "pulumi/pulumi",
     "platform": "github",
     "sourceUrl": "https://github.com/pulumi/pulumi",
-    "sourceVersion": "a430c03c",
+    "sourceVersion": "c3965b3f",
     "license": "Apache-2.0",
-    "contentHash": "a16aba326cbe6c668dae747aff84bd09be646ca91c1f225c5b2b0e66e13fb9f1",
-    "lastHarvestedAt": "2026-12-19T13:58:45.615Z",
+    "contentHash": "b28a1bf8e0b51bdea36744f782d7eb74e7f52ffd28ca484af16bcebcc85a8e17",
+    "lastHarvestedAt": "2026-12-20T18:00:09.683Z",
     "learningId": "learn-github-pulumi-pulumi"
   },
   "sqlpage-sqlpage": {

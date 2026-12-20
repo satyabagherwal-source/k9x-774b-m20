@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T17:47:10.285Z",
-  "total_cycles_completed": 19362,
-  "total_learnings_persisted": 19362,
+  "last_updated": "2026-12-20T18:00:09.797Z",
+  "total_cycles_completed": 19363,
+  "total_learnings_persisted": 19363,
   "total_rules_promoted": 16393,
   "history": [
-    {
-      "timestamp": "2026-12-19T17:54:28.697Z",
-      "repository": "openai-community/gpt2",
-      "learningId": "learn-huggingface-openai-community-gpt2",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T17:54:35.283Z",
       "repository": "abue-ammar/tinycast",
@@ -1403,6 +1396,13 @@
       "repository": "topgrade-rs/topgrade",
       "learningId": "learn-github-topgrade-rs-topgrade",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T18:00:09.797Z",
+      "repository": "pulumi/pulumi",
+      "learningId": "learn-github-pulumi-pulumi",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

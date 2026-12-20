@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-TEVS",
-    "timestamp": "2026-12-18T15:45:16.696Z",
-    "repository": "matrixorigin/matrixone",
-    "learningId": "learn-github-matrixorigin-matrixone",
-    "contentHash": "028095c5b596310098e117f1f600136aafdd292549628369e2dad8ab2af90a3d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-DTUQ",
     "timestamp": "2026-12-18T16:01:09.218Z",
     "repository": "ideogram-ai/Ideogram-4.6-dev",
@@ -7492,6 +7477,21 @@
     "contentHash": "26589124e9cdf58ddafc64ee1e21736871ba264145a996cf37a8df47cbb7331b",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-IKSU",
+    "timestamp": "2026-12-20T18:00:09.678Z",
+    "repository": "pulumi/pulumi",
+    "learningId": "learn-github-pulumi-pulumi",
+    "contentHash": "b28a1bf8e0b51bdea36744f782d7eb74e7f52ffd28ca484af16bcebcc85a8e17",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

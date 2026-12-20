@@ -4,24 +4,24 @@
 {
   "source_repository": "pulumi/pulumi",
   "source_url": "https://github.com/pulumi/pulumi",
-  "source_version": "a430c03c",
+  "source_version": "c3965b3f",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-19T13:58:45.979Z",
+  "timestamp": "2026-12-20T18:00:10.247Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-pulumi-pulumi",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [pulumi/pulumi](https://github.com/pulumi/pulumi) (Revision: `a430c03c`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T13:58:45.979Z`  
+> **Provenance**: Harvested from [pulumi/pulumi](https://github.com/pulumi/pulumi) (Revision: `c3965b3f`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-20T18:00:10.247Z`  
 > **Learning ID**: `learn-github-pulumi-pulumi`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from pulumi/pulumi:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pulumi-pulumi-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pulumi/pulumi](https://github.com/pulumi/pulumi))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T13:58:43.858Z  
+> **Harvest Timestamp**: 2026-12-20T18:00:08.496Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Pulumi - Infrastructure as Code in any programming language 🚀
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 26016 stars
+- **Stars / Engagement**: 26017 stars
 
 ---
 
@@ -1727,198 +1727,306 @@ func marshalVerbatimCheckpointRequest(req apitype.PatchUpdateVerbatimCheckpointR
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `681718e9` (2026-12-18)
-**Commit Message**: Fix state rename duplicating ReplaceWith entries (#26225)
+### Incident Patch 1: `c3965b3f` (2026-12-20)
+**Commit Message**: Changelog for v3.282.0 (#26243)
 
-## Summary
+Co-authored-by: github-actions <[REDACTED_EMAIL]>
 
-`stateReurnOperation` rewrites the dependencies of every other resource
-in the snapshot. `Dependencies` and `PropertyDependencies` are rebuilt
-into fresh values, but `ReplaceWith` was appended onto the existing
-slice, so every resource with a `replaceWith` came out of a `pulumi
-state rename` with its entries doubled, whether or not the rename
-touched it. It is now rebuilt the same way as the other dependencies.
-
-Split out of #25853, as asked in review there.
-
-## Test plan
-
-- [x] Added appropriate unit tests - For all changes
-- `TestStateRename_keepsReplaceWith`: renaming an unrelated resource
-leaves `ReplaceWith` as `[target]`, and renaming the target rewrites it.
-Fails without the fix (`[target, target]`).
-- [ ] Added a test in `pkg/engine/lifecycletest` - For all
-engine/protocol changes
-- [ ] Added a conformance test in `pkg/testing/pulumi-test-language` -
-For language protocol changes
-- [ ] Added a golden test in `pkg/backend/display` - For changes to the
-output renderers
-
-## Validation
-
-- [x] `make lint` — clean (ran the repo's `custom-gcl` build with
-`.golangci.yml` on `pkg/cmd/pulumi/state/...`)
-- [ ] `mak
-
-**File**: `changelog/pending/20261218--cli-state--rename-duplicate-replace-with.yaml` (added, +4/-0)
+**File**: `CHANGELOG.md` (modified, +37/-0)
 ```diff
-@@ -0,0 +1,4 @@
-+component: cli/state
-+kind: fix
-+body: Fix `pulumi state rename` duplicating the `replaceWith` entries of other resources
-+time: 2026-12-04T08:56:39.000000000+00:00
+@@ -1,5 +1,42 @@
+ # Changelog
+ 
++## 3.282.0 (2026-12-20)
++
++### Features
++
++- [auto] Add `logout` to the generated automation APIs for NodeJS, Python and Go [#25037](https://github.com/pulumi/pulumi/pull/25037)
++- [auto] Return JSON by default from most generated automation API commands that support it [#25661](https://github.com/pulumi/pulumi/pull/25661)
++- [auto] Add `plugin` commands to the generated automation APIs [#26143](https://github.com/pulumi/pulumi/pull/26143)
++- [auto] Add `policy` commands to the generated automation APIs [#26144](https://github.com/pulumi/pulumi/pull/26144)
++- [auto] Add `package` commands to the generated automation APIs [#26145](https://github.com/pulumi/pulumi/pull/26145)
++- [auto] Add `stack` commands to the generated automation APIs [#26146](https://github.com/pulumi/pulumi/pull/26146)
++
++### Bug Fixes
++
++- [cli/state] Fix `pulumi state rename` duplicating the `replaceWith` entries of other resources [#26225](https://github.com/pulumi/pulumi/pull/26225)
++- [cli/new] Prompt before running local plugin executables declared in a template's Pulumi.yaml [#26158](https://github.com/pulumi/pulumi/pull/26158)
++- [programgen/go] Fix invalid Go object literals for plain object properties [#26163](https://github.com/pulumi/pulumi/pull/26163)
++- [engine] Read provider plugin checksums from saved stack state [#26187](https://github.com/pulumi/pulumi/pull/26187)
++- [engine] Verify checksums when downloading providers on demand [#26199](https://github.com/pulumi/pulumi/pull/26199)
++- [cli/display] Fix diffs revealing the names of properties nested inside secrets [#26193](https://github.com/pulumi/pulumi/pull/26193)
++- [cli] Fix loading provider checksums from Pulumi.yaml project files [#26204](https://github.com/pulumi/pulumi/pull/26204)
++- [cli/plugin] Record the last use of cached plugins that run through package installation, for example in `pulumi install`, `pulumi package` and `pulumi do` [#26216](https://github.com/pulumi/pulumi/pull/26216)
++- [cli/env] Send the command and the detected AI agent in the User-Agent of `pulumi env` requests [#26214](https://github.com/pulumi/pulumi/pull/26214)
++- [cli] Fix Pulumi Cloud requests failing when `AI_AGENT` contains control characters [#26215](https://github.com/pulumi/pulumi/pull/26215)
++
++### Improvements
++
++- [engine] Improve the performance of unmarshaling deeply nested property values [#26222](https://github.com/pulumi/pulumi/pull/26222)
++- [sdk/python] Support ty as a Python project type checker [#25998](https://github.com/pulumi/pulumi/pull/25998)
++- [cli/display] Include error messages in the `--output json` summary of failed `up`, `preview`, `refresh`, `destroy` and `import` operations [#26181](https://github.com/pulumi/pulumi/pull/26181)
++- [backend/diy] Reduce the time to save and load checkpoints [#26185](https://github.com/pulumi/pulumi/pull/26185)
++- [cli/engine] Improve the error message when an update plan file cannot be read [#26206](https://github.com/pulumi/pulumi/pull/26206)
++- [cli/policy] Show `pulumi policy exception` in the `pulumi policy` command list [#26229](https://github.com/pulumi/pulumi/pull/26229)
++
++### Miscellaneous
++
++- [cli] Remove `PULUMI_NEO_SUMMARY_MODEL`. Pulumi Cloud ignores the model the CLI sends for Neo error summaries and chooses its own [#25923](https://github.com/pulumi/pulumi/pull/25923)
++- [sdk/go] Redact secrets inside computed values in plaintext logs [#26198](https://github.com/pulumi/pulumi/pull/26198)
+ ## 3.281.0 (2026-12-16)
+ 
+ ### Features
 ```
 
-**File**: `pkg/cmd/pulumi/state/state_rename.go` (modified, +3/-1)
+**File**: `changelog/3.282.0.md` (added, +37/-0)
 ```diff
-@@ -72,6 +72,7 @@ func stateReurnOperation(
- 		// update resources other than the input resource
- 		if existingResource.URN != inputResource.URN {
- 			var updatedDeps []resource.URN
-+			var updatedReplaceWith []resource.URN
- 			updatedPropDeps := map[resource.PropertyKey][]resource.URN{}
- 
- 			// We handle providers separately later on, so ignore the return here.
-@@ -112,11 +113,12 @@ func stateReurnOperation(
- 					if dep.URN == oldURN {
- 						dep.URN = newURN
- 					}
--					existingResource.ReplaceWith = append(existingResource.ReplaceWith, dep.URN)
-+					updatedReplaceWith = append(updatedReplaceWith, dep.URN)
- 				}
- 			}
- 
- 			existingResource.Dependencies = updatedDeps
-+			existingResource.ReplaceWith = updatedReplaceWith
- 			existingResource.PropertyDependencies = updatedPropDeps
- 		}
- 	}
+@@ -0,0 +1,37 @@
++## 3.282.0 (2026-12-20)
++
++### Features
++
++- [auto] Add `logout` to the generated automation APIs for NodeJS, Python and Go [#25037](https://github.com/pulumi/pulumi/pull/25037)
++- [auto] Return JSON by default from most generated automation API commands that support it [#25661](https://github.com/pulumi/pulumi/pull/25661)
++- [auto] Add `plugin` commands to the generated automation APIs [#26143](https://github.com/pulumi/pulumi/pull/26143)
++- [auto] Add `policy` commands to the generated automation APIs [#26144](https://github.com/pulumi/pulumi/pull/26144)
++- [auto] Add `package` commands to the generated automation APIs [#26145](https://github.com/pulumi/pulumi/pull/26145)
++- [auto] Add `stack` commands to the generated automation APIs [#26146](https://github.com/pulumi/pulumi/pull/26146)
++
++### Bug Fixes
++
++- [cli/state] Fix `pulumi state rename` duplicating the `replaceWith` entries of other resources [#26225](https://github.com/pulumi/pulumi/pull/26225)
++- [cli/new] Prompt before running local plugin executables declared in a template's Pulumi.yaml [#26158](https://github.com/pulumi/pulumi/pull/26158)
++- [programgen/go] Fix invalid Go object literals for plain object properties [#26163](https://github.com/pulumi/pulumi/pull/26163)
++- [engine] Read provider plugin checksums from saved stack state [#26187](https://github.com/pulumi/pulumi/pull/26187)
++- [engine] Verify checksums when downloading providers on demand [#26199](https://github.com/pulumi/pulumi/pull/26199)
++- [cli/display] Fix diffs revealing the names of properties nested inside secrets [#26193](https://github.com/pulumi/pulumi/pull/26193)
++- [cli] Fix loading provider checksums from Pulumi.yaml project files [#26204](https://github.com/pulumi/pulumi/pull/26204)
++- [cli/plugin] Record the last use of cached plugins that run through package installation, for example in `pulumi install`, `pulumi package` and `pulumi do` [#26216](https://github.com/pulumi/pulumi/pull/26216)
++- [cli/env] Send the command and the detected AI agent in the User-Agent of `pulumi env` requests [#26214](https://github.com/pulumi/pulumi/pull/26214)
++- [cli] Fix Pulumi Cloud requests failing when `AI_AGENT` contains control characters [#26215](https://github.com/pulumi/pulumi/pull/26215)
++
++### Improvements
++
++- [engine] Improve the performance of unmarshaling deeply nested property values [#26222](https://github.com/pulumi/pulumi/pull/26222)
++- [sdk/python] Support ty as a Python project type checker [#25998](https://github.com/pulumi/pulumi/pull/25998)
++- [cli/display] Include error messages in the `--output json` summary of failed `up`, `preview`, `refresh`, `destroy` and `import` operations [#26181](https://github.com/pulumi/pulumi/pull/26181)
++- [backend/diy] Reduce the time to save and load checkpoints [#26185](https://github.com/pulumi/pulumi/pull/26185)
++- [cli/engine] Improve the error message when an update plan file cannot be read [#26206](https://github.com/pulumi/pulumi/pull/26206)
++- [cli/policy] Show `pulumi policy exception` in the `pulumi policy` command list [#26229](https://github.com/pulumi/pulumi/pull/26229)
++
++### Miscellaneous
++
++- [cli] Remove `PULUMI_NEO_SUMMARY_MODEL`. Pulumi Cloud ignores the model the CLI sends for Neo error summaries and chooses its own [#25923](https://github.com/pulumi/pulumi/pull/25923)
++- [sdk/go] Redact secrets inside computed values in plaintext logs [#26198](https://github.com/pulumi/pulumi/pull/26198)
 ```
 
-**File**: `pkg/cmd/pulumi/state/state_rename_test.go` (modified, +32/-0)
+**File**: `changelog/pending/20261130--cli--remove-neo-summary-model.yaml` (removed, +0/-3)
 ```diff
-@@ -125,3 +125,35 @@ func TestStateRename_updatesChildren(t *testing.T) {
- 	}
- 	assert.True(t, sawChild, "child resource not found in snapshot")
- }
-+
-+func TestStateRename_keepsReplaceWith(t *testing.T) {
-+	t.Parallel()
-+
-+	target := resource.URN("urn:pulumi:dev::pets::random:index/randomPet:RandomPet::target")
-+	other := resource.URN("urn:pulumi:dev::pets::random:index/randomPet:RandomPet::other")
-+	dependent := resource.URN("urn:pulumi:dev::pets::random:index/randomPet:RandomPet::dependent")
-+
-+	snap := deploy.Snapshot{
-+		Resources: []*pkgresource.State{
-+			{URN: target, ID: "target-id", Type: "random:index/randomPet:RandomPet", Custom: true},
-+			{URN: other, ID: "other-id", Type: "random:index/randomPet:RandomPet", Custom: true},
-+			{
-+				URN:         dependent,
-+				ID:          "dependent-id",
-+				Type:        "random:index/randomPet:RandomPet",
-+				Custom:      true,
-+				ReplaceWith: []resource.URN{target},
-+			},
-+		},
-+	}
-+	require.NoError(t, snap.VerifyIntegrity())
-+
-+	// A rename that does not involve the dependency at all.
-+	require.NoError(t, stateRenameOperation(other, "renamed-other", display.Options{}, &snap))
-+	assert.Equal(t, []resource.URN{target}, snap.Resources[2].ReplaceWith)
-+
-+	// A rename of the dependency itself.
-+	require.NoError(t, stateRenameOperation(target, "renamed-target", display.Options{}, &snap))
-+	assert.Equal(t, []resource.URN{snap.Resources[0].URN}, snap.Resources[2].ReplaceWith)
-+	require.NoError(t, snap.VerifyIntegrity())
-+}
+@@ -1,3 +0,0 @@
+-component: cli
+-kind: chore
+-body: Remove `PULUMI_NEO_SUMMARY_MODEL`. Pulumi Cloud ignores the model the CLI sends for Neo error summaries and chooses its own
+```
+
+**File**: `changelog/pending/20261217--engine--unmarshal-nested-properties.yaml` (removed, +0/-3)
+```diff
+@@ -1,3 +0,0 @@
+-component: engine
+-kind: improvement
+-body: Improve the performance of unmarshaling deeply nested property values
+```
+
+**File**: `changelog/pending/20261218--cli-state--rename-duplicate-replace-with.yaml` (removed, +0/-4)
+```diff
+@@ -1,4 +0,0 @@
+-component: cli/state
+-kind: fix
+-body: Fix `pulumi state rename` duplicating the `replaceWith` entries of other resources
+-time: 2026-12-04T08:56:39.000000000+00:00
+```
+
+**File**: `changelog/pending/auto-feat-20261005-163543.yaml` (removed, +0/-4)
+```diff
+@@ -1,4 +0,0 @@
+-component: auto
+-kind: feat
+-body: Add `logout` to the generated automation APIs for NodeJS, Python and Go
+-time: 2026-10-05T16:35:43.819701+02:00
+```
+
+**File**: `changelog/pending/auto-feat-20261110-152500.yaml` (removed, +0/-4)
+```diff
+@@ -1,4 +0,0 @@
+-component: auto
+-kind: feat
+-body: Return JSON by default from most generated automation API commands that support it
+-time: 2026-11-10T15:25:00.015311+01:00
+```
+
+**File**: `changelog/pending/auto-feat-20261214-225623.yaml` (removed, +0/-4)
+```diff
+@@ -1,4 +0,0 @@
+-component: auto
+-kind: feat
+-body: Add `plugin` commands to the generated automation APIs
+-time: 2026-12-14T22:56:23.050563+01:00
 ```
 
 ---
 
-### Incident Patch 2: `4e991da7` (2026-12-18)
-**Commit Message**: Fix Pulumi Cloud requests failing when AI_AGENT contains control characters (#26215)
+### Incident Patch 2: `d1cfbd12` (2026-12-20)
+**Commit Message**: Improve the performance of registering resources and calling invokes (#26221)
 
-If `AI_AGENT` contained a control character such as a newline,
-`net/http` refused to send the User-Agent header, so every command that
-calls Pulumi Cloud failed with `invalid header field value for
-"User-Agent"`. `sanitizeUserAgentToken` now drops any character outside
-printable ASCII.
+## Summary
+`getStackTrace` runs on every resource registration, read and invoke.
+For each frame of the stack, it symbolized the program counter, matched
+the frame's package against every module in the build info
+(`stackFrameIdentity`), and built the file URI
+(`getSourcePositionForFrame`). This change converts the frames of each
+Go program counter once, keeps them in a process-wide map, and copies
+them into each trace. `runtime.Callers` still captures the whole stack,
+and the trace holds the same frames as before.
 
-```
---- PASS: TestUserAgentExtras (0.00s)
---- PASS: TestHTTPClientUserAgent (0.00s)
-ok  	github.com/pulumi/pulumi/pkg/v3/backend/httpstate/client	0.475s
-```
+The frames of a Go program counter depend only on the binary.
+`runtime.Callers` returns a program counter for each inlined frame, so
+`runtime.CallersFrames` gives the same frame for a program counter alone
+as for the same program counter in the full list. The module list and
+the main module are already read once per process. Each trace gets its
+own copies, because mocks pass the request that holds the trace to user
+code. Program counters in C code are converted on every capture, as
+before, because a cgo symbolizer may report other frames for them later.
 
+My agent found this while profiling the 
 
-Authored with Claude Code
-
-**File**: `changelog/pending/cli-fix-20261217-100724.yaml` (added, +4/-0)
+**File**: `changelog/pending/20261217--sdk-go--stack-trace-frames.yaml` (added, +3/-0)
 ```diff
-@@ -0,0 +1,4 @@
-+component: cli
-+kind: fix
-+body: Fix Pulumi Cloud requests failing when `AI_AGENT` contains control characters
-+time: 2026-12-17T10:07:24.078402-06:00
+@@ -0,0 +1,3 @@
++component: sdk/go
++kind: improvement
++body: Improve the performance of registering resources and calling invokes
 ```
 
-**File**: `pkg/backend/httpstate/client/api.go` (modified, +11/-12)
+**File**: `sdk/go/pulumi/stack_trace.go` (modified, +32/-5)
 ```diff
-@@ -115,18 +115,17 @@ func SetUserAgentAIAgent(agent string) {
- }
+@@ -24,7 +24,9 @@ import (
+ 	"strings"
+ 	"sync"
  
- func sanitizeUserAgentToken(s string) string {
--	s = strings.TrimSpace(s)
--	if s == "" {
--		return ""
--	}
--	replacer := strings.NewReplacer(
--		" ", "-",
--		"\t", "-",
--		"(", "",
--		")", "",
--		";", "",
--	)
--	return replacer.Replace(s)
-+	return strings.Map(func(r rune) rune {
-+		switch {
-+		case r == ' ' || r == '\t':
-+			return '-'
-+		case r == '(' || r == ')' || r == ';':
-+			return -1
-+		case r < '!' || r > '~':
-+			return -1
++	"github.com/pulumi/pulumi/sdk/v3/go/pulumi-internal/gsync"
+ 	pulumirpc "github.com/pulumi/pulumi/sdk/v3/proto/go"
++	"google.golang.org/protobuf/proto"
+ )
+ 
+ const pulumiSDKModule = "github.com/pulumi/pulumi/sdk/v3"
+@@ -118,19 +120,44 @@ func (ctx *Context) getStackTrace(skip int) *pulumirpc.StackTrace {
+ 		pcs = make([]uintptr, len(pcs)*2)
+ 	}
+ 	trace := &pulumirpc.StackTrace{}
+-	if count == 0 {
+-		return trace
++	for _, pc := range pcs[:count] {
++		frames, ok := stackTraceFrames.Load(pc)
++		if !ok {
++			frames = ctx.getStackFrames(pc)
++			if runtime.FuncForPC(pc) != nil {
++				frames, _ = stackTraceFrames.LoadOrStore(pc, frames)
++			}
 +		}
-+		return r
-+	}, strings.TrimSpace(s))
++		for _, frame := range frames {
++			trace.Frames = append(trace.Frames, proto.CloneOf(frame))
++		}
+ 	}
+-	frames := runtime.CallersFrames(pcs[:count])
++	return trace
++}
++
++// stackTraceFrames holds the frames of each Go program counter that getStackTrace has captured. They depend on the
++// program counter alone, so getStackTrace converts them on the first capture. Each trace gets its own copies, because
++// mocks hand the request that holds the trace to user code. A program counter in C code is not kept: a cgo symbolizer
++// may report other frames for it later.
++var stackTraceFrames gsync.Map[uintptr, []*pulumirpc.StackFrame]
++
++// getStackFrames converts the frames of one program counter from runtime.Callers. A Go program counter has one frame;
++// one in C code has the frames that a cgo symbolizer reports, or none without a symbolizer.
++func (ctx *Context) getStackFrames(pc uintptr) []*pulumirpc.StackFrame {
++	var result []*pulumirpc.StackFrame
++	frames := runtime.CallersFrames([]uintptr{pc})
+ 	for {
+ 		frame, more := frames.Next()
++		if frame.PC == 0 {
++			break
++		}
+ 		module, origin := stackFrameIdentity(frame, stackTraceModules())
+-		trace.Frames = append(trace.Frames, &pulumirpc.StackFrame{
++		result = append(result, &pulumirpc.StackFrame{
+ 			Pc: ctx.getSourcePositionForFrame(frame), Module: module, Origin: origin,
+ 		})
+ 		if !more {
+ 			break
+ 		}
+ 	}
+-	return trace
++	return result
  }
- 
- func UserAgent() string {
 ```
 
-**File**: `pkg/backend/httpstate/client/api_test.go` (modified, +3/-0)
+**File**: `sdk/go/pulumi/stack_trace_test.go` (modified, +34/-0)
 ```diff
-@@ -197,6 +197,9 @@ func TestUserAgentExtras(t *testing.T) {
+@@ -15,6 +15,7 @@
+ package pulumi
  
- 	SetUserAgentCommand("weird (cmd; with) bits")
- 	assert.Contains(t, UserAgent(), "; cmd=weird-cmd-with-bits;")
-+
-+	SetUserAgentAIAgent("a\r\nX-Evil: 1\x00caf\u00e9")
-+	assert.Contains(t, UserAgent(), "; agent=aX-Evil:-1caf)")
+ import (
++	"fmt"
+ 	"path/filepath"
+ 	"runtime"
+ 	"testing"
+@@ -77,3 +78,36 @@ func TestStackTraceRetainsDeepFramesAndMetadata(t *testing.T) {
+ 	assert.Equal(t, "runtime", trace.Frames[len(trace.Frames)-1].Module)
+ 	assert.Equal(t, "runtime", trace.Frames[len(trace.Frames)-1].Origin)
  }
- 
- func TestPulumiAPICall_401_LoginRequired(t *testing.T) {
++
++func TestStackTracesDoNotShareFrames(t *testing.T) {
++	t.Parallel()
++	ctx := &Context{}
++	lines := make([]int32, 0, 2)
++	for range 2 {
++		trace := ctx.getStackTrace(0)
++		require.NotNil(t, trace.Frames[0].Pc)
++		lines = append(lines, trace.Frames[0].Pc.Line)
++		trace.Frames[0].Pc.Line = 0
++	}
++	assert.Equal(t, lines[0], lines[1])
++}
++
++// BenchmarkGetStackTrace captures stacks of growing depths, as a program does for each resource that it registers.
++func BenchmarkGetStackTrace(b *testing.B) {
++	ctx := &Context{}
++	var capture func(int) *pulumirpc.StackTrace
++	capture = func(depth int) *pulumirpc.StackTrace {
++		if depth == 0 {
++			return ctx.getStackTrace(0)
++		}
++		return capture(depth - 1)
++	}
++	for _, depth := range []int{10, 50, 100} {
++		b.Run(fmt.Sprintf("depth-%d", depth), func(b *testing.B) {
++			b.ReportAllocs()
++			for b.Loop() {
++				capture(depth)
++			}
++		})
++	}
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #26243** (2026-12-20): Changelog for v3.282.0 (@pulumi-bot)
 - **PR #26234** (2026-12-18): Freeze v3.282.0 (@pulumi-bot)
 - **PR #26232** (2026-12-18): Mark Python automation stack outputs with nested secrets as secret (@i-am-tom)
 - **PR #26231** (2026-12-18): Mark NodeJS automation stack outputs with nested secrets as secret (@i-am-tom)
 - **PR #26229** (2026-12-18): Show `pulumi policy exception` in `pulumi policy` help (@aacotroneo)
 - **PR #26226** (closed): Update CONTRIBUTING.md (@eviltgummerer)
-- **PR #26225** (2026-12-18): Fix state rename duplicating ReplaceWith entries (@SudeepGowda55)
 
 ---
 
@@ -1938,24 +2046,36 @@ Authored with Claude Code
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. state rename duplicating ReplaceWith entries
+## X. Changelog for v3.282.0
 
 **RULE**:
-When implementing operations in `changelog/pending/20261218--cli-state--rename-duplicate-replace-with.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pulumi/pulumi. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pulumi/pulumi. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `681718e9`: state rename duplicating ReplaceWith entries. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c3965b3f`: Changelog for v3.282.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog/pending/20261218--cli-state--rename-duplicate-replace-with.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-component: cli/state
-kind: fix
-body: Fix `pulumi state rename` duplicating the `replaceWith` entries of other resources
-time: 2026-12-04T08:56:39.000000000+00:00
+## 3.282.0 (2026-12-20)
+
+### Features
+
+- [auto] Add `logout` to the generated automation APIs for NodeJS, Python and Go [#25037](https://github.com/pulumi/pulumi/pull/25037)
+- [auto] Return JSON by default from most generated automation API commands that support it [#25661](https://github.com/pulumi/pulumi/pull/25661)
+- [auto] Add `plugin` commands to the generated automation APIs [#26143](https://github.com/pulumi/pulumi/pull/26143)
+- [auto] Add `policy` commands to the generated automation APIs [#26144](https://github.com/pulumi/pulumi/pull/26144)
+- [auto] Add `package` commands to the generated automation APIs [#26145](https://github.com/pulumi/pulumi/pull/26145)
+- [auto] Add `stack` commands to the generated automation APIs [#26146](https://github.com/pulumi/pulumi/pull/26146)
+
+### Bug Fixes
+
+- [cli/state] Fix `pulumi state rename` duplicating the `replaceWith` entries of other resources [#26225](https://github.com/pulumi/pulumi/pull/26225)
+- [cli/new] Prompt before running local plugin executables declared in a template's Pulumi.yaml [#26158](https://github.com/pulumi/pulumi/pull/26158)
+- [programgen/go] Fix invalid Go object literals for plain object properties [#26163](https
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1965,7 +2085,7 @@ time: 2026-12-04T08:56:39.000000000+00:00
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `681718e9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c3965b3f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-20T17:47:23.882Z",
+  "last_updated": "2026-12-20T18:00:27.097Z",
   "total_verified_learnings": 9373,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38836,
+  "total_items": 38837,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "5e3cd0c65673b1bd8f99d2e6821bd1d79f0d87ee9bf828981245d0dd43e95aa2",
+      "content_hash": "2148e20c30a5509a0f97ed41b61826e8e2ad96d25da62c996ad2ff5dfadc28f5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T17:18:52.820Z"
+      "persisted_at": "2026-12-20T18:00:26.770Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "be07c5f119fbd8c41220690c048728e6dd4663ad22d29ff921c7bf29962dc226",
+      "content_hash": "61da2bb200ae8255d9bd15f8e98e35df911250649e326197aa25405774d7d3dc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T17:18:53.102Z"
+      "persisted_at": "2026-12-20T18:00:27.097Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "800821a8ca3e9da01a1031f31bdb83fee331e90a1aac915cde42faebe086fc7d",
+      "content_hash": "0121e98e4c586ff880880627ac2ae7a9ada0b6f9ef1f5a629caa7a84a94ef557",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T17:18:50.893Z"
+      "persisted_at": "2026-12-20T18:00:24.440Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "dbfa13b29377a335bdf33d98a1b326c4beead1324fcf469e369d38fedccefe6f",
+      "content_hash": "fd7a12be5d534540f0a67db1316904c5296d5ad11d3a8fa5299bef1f8e57243d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T17:18:51.181Z"
+      "persisted_at": "2026-12-20T18:00:24.791Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -249281,8 +249281,8 @@
       "slug": "pulumi-pulumi",
       "platform": "github",
       "source_url": "https://github.com/pulumi/pulumi",
-      "source_version": "a430c03c",
-      "content_hash": "a16aba326cbe6c668dae747aff84bd09be646ca91c1f225c5b2b0e66e13fb9f1",
+      "source_version": "c3965b3f",
+      "content_hash": "b28a1bf8e0b51bdea36744f782d7eb74e7f52ffd28ca484af16bcebcc85a8e17",
       "dossier_path": "07_PROJECT_LEARNING/pulumi-pulumi-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/pulumi-pulumi-learnings.md",
       "promoted_rules": [
@@ -249437,7 +249437,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T13:58:45.228Z",
+      "verified_at": "2026-12-20T18:00:09.172Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -249491,10 +249491,10 @@
       "relative_path": "08_VERIFICATION/pulumi-pulumi-verification-protocol-empirical-defect-shield-for-pulumi-pulumi.md",
       "title": "Verification Protocol: Empirical Defect Shield for pulumi/pulumi",
       "repository": "pulumi/pulumi",
-      "source_version": "a430c03c",
-      "content_hash": "d4a4efbd42a4dc8fc782b2d3ec8ba90f5b50d97fad5c05492e9fca5180742368",
+      "source_version": "c3965b3f",
+      "content_hash": "0310b6e5e36710eea03e8862086d7c87c0b371bcfc22b36e4cd88a658d3732a9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T13:58:46.596Z"
+      "persisted_at": "2026-12-20T18:00:11.104Z"
     },
     "learn-github-ytsaurus-ytsaurus": {
       "learning_id": "learn-github-ytsaurus-ytsaurus",
@@ -249771,9 +249771,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for pulumi-pulumi-learnings",
       "repository": "pulumi-pulumi-learnings",
       "source_version": "HEAD",
-      "content_hash": "8731e884d400b35ba72f072e090dee6c42da62157ddc381187df77f2d7474063",
+      "content_hash": "dc8471659d70792f365b2d9895cc1dd4a7f743b3fa9939a31304e2abe3a1101d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T13:58:58.942Z"
+      "persisted_at": "2026-12-20T18:00:22.503Z"
     },
     "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-learnings-core-invariants",
@@ -293896,9 +293896,9 @@
       "title": "Architecture Intelligence: pulumi-pulumi-learnings Core Invariants",
       "repository": "pulumi-pulumi-learnings",
       "source_version": "HEAD",
-      "content_hash": "778e14f028cfebb0637cdb4ec2ef2c18049bf100d7d2e4758f76f53a782a4d88",
+      "content_hash": "5d58f07c129e993c75cd734e2b3072fc9ca85e25ff3d18807d73fe5a11bedc15",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T13:58:58.654Z"
+      "persisted_at": "2026-12-20T18:00:22.118Z"
     },
     "candidate_directive-release-1-2-1": {
       "item_id": "candidate_directive-release-1-2-1",
@@ -315761,10 +315761,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pulumi-pulumi-architecture-intelligence-pulumi-pulumi-core-invariants.md",
       "title": "Architecture Intelligence: pulumi/pulumi Core Invariants",
       "repository": "pulumi/pulumi",
-      "source_version": "a430c03c",
-      "content_hash": "6ad2d38095b05858ee455d329c3b4c468468e6cce99fea16e77503af4c2a9184",
+      "source_version": "c3965b3f",
+      "content_hash": "fcc37dd45197eeafb008bd660aba9e082b1116a7779a08b1d502a67896145053",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T13:58:46.296Z"
+      "persisted_at": "2026-12-20T18:00:10.672Z"
     },
     "candidate_directive-grpc-make-workdata-a-struct-instead-of-a-boxed-trait-object": {
       "item_id": "candidate_directive-grpc-make-workdata-a-struct-instead-of-a-boxed-trait-object",
@@ -542037,13 +542037,13 @@
       "item_id": "candidate_directive-zilencer-fix-500-for-test-notifications-with-invalid-base_payload",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-1HEA-zilencer-fix-500-for-test-notifications-with-invalid-base_payload.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-IXO0-zilencer-fix-500-for-test-notifications-with-invalid-base_payload.md",
       "title": "zilencer: Fix 500 for test notifications with invalid base_payload.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "0ff22179844a69c4c3b0134e00b45d2cd8e5d3c9b3d1518268a2c523f5debb97",
+      "content_hash": "caa611a5a5d0d2de8add532ccd423a7d368e0414aaf54143c50613e11fe7369f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T17:18:52.499Z"
+      "persisted_at": "2026-12-20T18:00:26.353Z"
     },
     "learn-github-react-native-elements-react-native-elements": {
       "learning_id": "learn-github-react-native-elements-react-native-elements",
@@ -542379,13 +542379,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-LHNZ-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-IVV9-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
-      "repository": "zseven-w-op-studio-learnings",
+      "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "f48d830e6516d4af8c3da5103dbbec75368480a6f90271309df2b44e1713b366",
+      "content_hash": "b03eda6768b27570709562b4d118193aae86624f06966c1c6bc8ec765dafd6f4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T17:34:25.968Z"
+      "persisted_at": "2026-12-20T18:00:24.022Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -545373,6 +545373,18 @@
       "content_hash": "b3a63b79f50717dbbb7b0aa607c60f12a8198b1450459189c125aa230fbca2b8",
       "domain_letter": "G",
       "persisted_at": "2026-12-20T17:47:19.247Z"
+    },
+    "candidate_directive-changelog-for-v3-282-0": {
+      "item_id": "candidate_directive-changelog-for-v3-282-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IU46-changelog-for-v3-282-0.md",
+      "title": "Changelog for v3.282.0",
+      "repository": "pulumi-pulumi-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d94f05e8a6274ab9499da4405d272fe41a5a07e5e2a36847422999e7911abfae",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-20T18:00:21.751Z"
     }
   },
   "ai-builder-brain": {

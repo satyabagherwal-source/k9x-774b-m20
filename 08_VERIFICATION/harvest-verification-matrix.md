@@ -20615,3 +20615,4 @@
 | `CYCLE-20261220-KYGX` | `2026-12-20T17:34:01.089Z` | `domcyrus/rustnet` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15157` | Yes (`8a81d703...`) |
 | `CYCLE-20261220-L7ZS` | `2026-12-20T17:34:13.432Z` | `Mintplex-Labs/anything-llm` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15158` | Yes (`1bfeb326...`) |
 | `CYCLE-20261220-1VEP` | `2026-12-20T17:47:10.273Z` | `topgrade-rs/topgrade` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15159` | Yes (`26589124...`) |
+| `CYCLE-20261220-IKSU` | `2026-12-20T18:00:09.678Z` | `pulumi/pulumi` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/pulumi-pulumi-learnings.md` | Yes (`b28a1bf8...`) |
