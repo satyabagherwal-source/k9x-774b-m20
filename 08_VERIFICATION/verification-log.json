@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-9N98",
-    "timestamp": "2026-12-18T17:21:52.892Z",
-    "repository": "ACE-Music/ACE-Music-V1-Flash",
-    "learningId": "learn-huggingface-ace-music-ace-music-v1-flash",
-    "contentHash": "ff463254584bcbd0640dacc06fb9ea8556f2e6431f00a0ad5c33471d970b4361",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-9SX4",
     "timestamp": "2026-12-18T17:22:00.232Z",
     "repository": "joreilly/Confetti",
@@ -7490,6 +7475,21 @@
     "repository": "freenet/freenet-core",
     "learningId": "learn-github-freenet-freenet-core",
     "contentHash": "e7482346a3c69ee4383aca7fcd5aac5b61de0ad1fa274c964286b49c328c25c1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-IMUV",
+    "timestamp": "2026-12-20T20:48:10.039Z",
+    "repository": "tursodatabase/turso",
+    "learningId": "learn-github-tursodatabase-turso",
+    "contentHash": "552faf417500b63c4873936cbfd5865c67f83e595a8ddb106ba4ea2562d74d93",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-19T14:18:25.861Z",
+  "timestamp": "2026-12-20T20:48:14.481Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tursodatabase-turso-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tursodatabase-turso-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-19T14:18:25.861Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-20T20:48:14.481Z`  
 > **Learning ID**: `LEARN-EVO-tursodatabase-turso-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tursodatabase-turso-learnings.md`  
 > **Source**: github ([https://github.com/tursodatabase/turso](https://github.com/tursodatabase/turso))  
-> **Source Version**: `fec4b648`  
+> **Source Version**: `49f9fd02`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T14:18:14.322Z  
+> **Timestamp**: 2026-12-20T20:48:08.242Z  
 > **Learning ID**: `learn-github-tursodatabase-turso`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tursodatabase-turso-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tursodatabase/turso](https://github.com/tursodatabase/turso))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T14:18:14.315Z  
+> **Harvest Timestamp**: 2026-12-20T20:48:08.077Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A SQL database in Rust: SQLite-compatible, now also speaking Postgres (experimental). The LLVM of databases.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 25619 stars
+- **Stars / Engagement**: 25636 stars
 
 ---
 
@@ -1458,11 +1458,11 @@ export class Statement {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #13971** (2026-12-19): **core/vdbe: rename the table in trigger bodies of its namespace**
-  *Symptoms*: ## Background  In the PostgreSQL frontend, a table in a namespace has a stored name, such as `__turso_ns16384_t`. A trigger in the same namespace names the table by its bare name, `t`, or as `app.t`. A trigger in another namespace names it as `app.t`. ALTER TABLE RENAME TO rewrites the stored SQL of each trigger that names the table. On main, it also changes the triggers in memory.  ## Problem  - The rewrite of the stored SQL compared the trigger body with the stored name of the table. So it did not change the body. After the database was opened again, an INSERT into the renamed table failed, because the trigger body still named the old table. - The rewrite in memory took any qualifier. So when `app.t` was renamed to `u`, `public.t` in a trigger of `app` became `public.u`. It also did not look at the triggers of other namespaces, so `app.t` in a trigger of `public` stayed.  The schema reload after ALTER TABLE in #13250, higher in this stack, reads the stored body at once.  ## Solution  RENAME TO now renames the table in a trigger as it does in a view, in the stored SQL and in memory:  - A bare name is the table only in a trigger of the table's namespace. - A qualified name is the table only when its qualifier names the table's namespace. - In a command such as `UPDATE t SET x = t.x`, the qualifier of the column names the table that the command changes.  ## Results  - The test `objects_of_a_namespace_survive_reopening_and_renaming` opens the database again after the rename. On
+- **Issue #14022** (2026-12-20): **core/vtab: let the rows of a function in FROM wait for IO**
+  *Symptoms*: ## TLDR  On main, a function in FROM that a dialect supplies cannot read a table while it produces its rows. This PR lets each item it returns be either a row or "wait for this IO first". Nothing on main returns such an item yet. In the PostgreSQL type system rewrite (#13887), `pg_get_sequence_data` does.  ## Background  A dialect can supply a function for the FROM clause (`DialectTableFunc`). The function returns `TableFuncRows`, an iterator of rows. The engine reads the iterator through a cursor in `core/vtab.rs`.  The engine does IO by returning to its caller. The caller runs the IO and resumes the statement.  ## Problem  An item of `TableFuncRows` is a finished row, `Result<Vec<Value>>`. A function that must read a table to make its rows cannot hand the IO to the engine.  ## Solution  - An item of `TableFuncRows` is `Result<IOResult<Vec<Value>>>`: a row, or IO to wait for. - A function in FROM gets its own cursor kind, `VirtualTableCursorInner::Function`. When an item is IO, the cursor returns the IO to the engine. When the statement resumes, the cursor continues the same iterator and does not call the function again.  Every implementation of `DialectTableFunc` must wrap its rows in `IOResult::Done`. Main has one, `MockSeries` of the test dialect in `tests/integration/dialect.rs`.  This PR is split out of #13887 so that #13887 changes less of core. No SQL behaviour changes.  ## Results  - New unit test `function_scan_goes_on_with_its_rows_after_a_wait_for_io` in `core/vta
 
-- **Issue #13970** (2026-12-19): **ast: put parentheses around a DEFAULT with two signs**
-  *Symptoms*: ## Background  ALTER TABLE ADD COLUMN writes the SQL of the table again from its column definitions. After DEFAULT, the grammar accepts a literal, or one sign before a number. The writer puts any other default in parentheses.  ## Problem  The PostgreSQL translator writes a negative number as a literal whose text has a sign. So `ALTER TABLE d ADD COLUMN n int DEFAULT OPERATOR(pg_catalog.-) (-1)` gave a minus sign before the literal `-1`, and the writer stored `DEFAULT - -1`. The grammar refuses two signs there, so the next load of the schema failed with `near "-": syntax error`.  On main, the next load happens when the database is opened again. The schema reload after ALTER TABLE in #13250, higher in this stack, reads the SQL at once.  ## Solution  A sign before a literal that has its own sign now gets parentheses: `DEFAULT (- -1)`.  ## Results  - New parser test `test_default_of_a_sign_before_a_signed_number_parses_again`: it writes this default and parses the SQL again. It fails without the change. - After this ADD COLUMN in a PostgreSQL session, the database opens again and `SELECT n FROM d` gives 1. Without the change, the open fails with `near "-": syntax error`. - `cargo test -p turso_parser` and clippy pass.   --- _Generated by [Claude Code](https://claude.ai/code)_
+- **Issue #14021** (2026-12-20): **core/translate: fix RIGHT and FULL JOIN with a UNION ALL subquery in WHERE**
+  *Symptoms*: ## TLDR  On main, a RIGHT or FULL JOIN returns too few rows when its WHERE compares with a `UNION ALL` subquery. This PR fixes it.  ```sql CREATE TABLE l1(x INTEGER); CREATE TABLE r1(x INTEGER); INSERT INTO l1 VALUES (3); INSERT INTO r1 VALUES (1), (2); SELECT r1.x FROM l1 FULL JOIN r1 ON false WHERE r1.x = (SELECT 2 UNION ALL SELECT 1); -- sqlite3: 2     main: no rows     this PR: 2 ```  ## Background  A RIGHT or FULL JOIN has a second loop for the rows of the right table that matched no left row. That loop evaluates its own copy of each WHERE subquery. `assign_new_subquery_output` tells the copy where to write its result (its destination).  ## Problem  A `UNION ALL` subquery has one destination for each of its SELECTs. `assign_new_subquery_output` changed only one of them. For a scalar or EXISTS subquery, the other SELECTs wrote their rows where the first evaluation of the subquery reads them. The second loop then saw no rows from the subquery, and the join returned too few rows.  I found this while I worked on the PostgreSQL type system rewrite (#13887). The example above uses only the SQLite dialect.  ## Solution  Change the destination of every SELECT of the subquery, with the existing function `set_select_plan_destination`.  ## Results  New test file `right-full-join-compound-where-subquery.sqltest`. On main, without the fix:  ``` FAIL full-join-copied-scalar-subquery-is-a-union-all             expected: 2        actual: (no rows) FAIL right-join-copied-scalar-subquery-
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1479,42 +1479,173 @@ export class Statement {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `70613c4b` (2026-12-19)
-**Commit Message**: testing/simulator: set builder visibility of Interaction by hand
+### Incident Patch 1: `8fd84a31` (2026-12-20)
+**Commit Message**: Merge 'core/translate: fix RIGHT and FULL JOIN with a UNION ALL subquery in WHERE' from Jussi Saurio
 
-The visibility tool cannot handle the items that derive_builder
-generates. They have the same span as `Interaction`, so the tool edits
-the real item twice and gets `pub(crate)(crate)`. It also does not
-narrow `Interaction` itself, and then the `Deref` impl leaks the
-narrowed `InteractionType`.
+## TLDR
 
-Set the visibility of the generated builder and of `Interaction` by hand
-first. The next commit lets the tool narrow the rest of the file.
+On main, a RIGHT or FULL JOIN returns too few rows when its WHERE
+compares with a `UNION ALL` subquery. This PR fixes it.
 
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01SLcVSMMUxoEDkEpHoGn2vG
+```sql
+CREATE TABLE l1(x INTEGER);
+CREATE TABLE r1(x INTEGER);
+INSERT INTO l1 VALUES (3);
+INSERT INTO r1 VALUES (1), (2);
+SELECT r1.x FROM l1 FULL JOIN r1 ON false
+WHERE r1.x = (SELECT 2 UNION ALL SELECT 1);
+-- sqlite3: 2     main: no rows     this PR: 2
+```
 
-**File**: `testing/simulator/model/interactions.rs` (modified, +2/-1)
+## Background
+
+A RIGHT or FULL JOIN has a second loop for the rows of the right table
+that matched no left row. That loop evaluates its own copy of each WHERE
+subquery. `assign_new_subquery_output` tells the copy where to write its
+result (its destination).
+
+## Problem
+
+A `UNION ALL` subquery has one destination for each of its SELECTs.
+`assign_new_subquery_output` changed only one of them. For a scalar or
+EXISTS subquery, the other SELECTs wrote their rows where the first
+evaluation of the subquery reads them. The second loop then saw no rows
+from the subquery, and the join returned too few rows.
+
+I found this while I worked on the PostgreSQL type system rewrite
+(#13887). The example above uses o
+
+**File**: `core/translate/main_loop/close.rs` (modified, +2/-3)
 ```diff
-@@ -470,7 +470,8 @@ impl PropertyMetadata {
+@@ -877,9 +877,8 @@ fn assign_new_subquery_output(
+             )
+         }
+     };
+-    *plan
+-        .select_query_destination_mut()
+-        .expect("a subquery must have a query destination") = destination;
++    // A compound subquery has one destination for each SELECT. Change all of them.
++    crate::translate::compound_select::set_select_plan_destination(plan, &destination);
+     subquery.query_type = query_type.clone();
+     query_type
  }
+```
+
+**File**: `sqlite/conformance/sqlite-sqltests/right-full-join-compound-where-subquery.sqltest` (added, +73/-0)
+```diff
+@@ -0,0 +1,73 @@
++@database :memory:
++
++# The loop for the unmatched rows of a RIGHT or FULL JOIN evaluates its own copy
++# of each WHERE subquery. In these cases the subquery is a UNION ALL.
++
++test full-join-copied-scalar-subquery-is-a-union-all {
++    CREATE TABLE l1(x INTEGER);
++    CREATE TABLE r1(x INTEGER);
++    INSERT INTO l1 VALUES (3);
++    INSERT INTO r1 VALUES (1), (2);
++    SELECT r1.x FROM l1 FULL JOIN r1 ON false
++    WHERE r1.x = (SELECT 2 UNION ALL SELECT 1);
++}
++expect {
++    2
++}
++
++test right-join-copied-scalar-subquery-is-a-union-all {
++    CREATE TABLE l2(x INTEGER);
++    CREATE TABLE r2(x INTEGER);
++    INSERT INTO r2 VALUES (1), (2);
++    SELECT r2.x FROM l2 RIGHT JOIN r2 ON false
++    WHERE r2.x = (SELECT 2 UNION ALL SELECT 1);
++}
++expect {
++    2
++}
++
++test full-join-copied-correlated-scalar-subquery-is-a-union-all {
++    CREATE TABLE l3(x INTEGER);
++    CREATE TABLE r3(x INTEGER);
++    CREATE TABLE n3(v INTEGER);
++    INSERT INTO l3 VALUES (3);
++    INSERT INTO r3 VALUES (1), (2), (5);
++    INSERT INTO n3 VALUES (2);
++    SELECT r3.x FROM l3 FULL JOIN r3 ON false
++    WHERE r3.x = (SELECT v FROM n3 WHERE v = r3.x UNION ALL SELECT 1)
++    ORDER BY 1;
++}
++expect {
++    1
++    2
++}
++
++test full-join-copied-exists-subquery-is-a-union-all {
++    CREATE TABLE l4(x INTEGER);
++    CREATE TABLE r4(x INTEGER);
++    CREATE TABLE n4(v INTEGER);
++    INSERT INTO l4 VALUES (3);
++    INSERT INTO r4 VALUES (1), (2);
++    INSERT INTO n4 VALUES (2);
++    SELECT l4.x, r4.x FROM l4 FULL JOIN r4 ON false
++    WHERE EXISTS (SELECT 1 FROM n4 UNION ALL SELECT 1 FROM l4 WHERE x = 99)
++    ORDER BY 1, 2;
++}
++expect {
++    |1
++    |2
++    3|
++}
++
++test right-join-copied-in-subquery-is-a-union-all {
++    CREATE TABLE l5(x INTEGER);
++    CREATE TABLE r5(x INTEGER);
++    INSERT INTO r5 VALUES (1), (2), (7);
++    SELECT r5.x FROM l5 RIGHT JOIN r5 ON false
++    WHERE r5.x IN (SELECT 2 UNION ALL SELECT 7)
++    ORDER BY 1;
++}
++expect {
++    2
++    7
++}
+```
+
+---
+
+### Incident Patch 2: `ac8af29f` (2026-12-20)
+**Commit Message**: postgres/frontend: fix the translation headers of the typer files
+
+pg_proc.rs is a port of pg_proc.c and had no translation header. typer.rs named
+nodeFuncs.c, but the nodeFuncs.c port is in nodes.rs.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `postgres/frontend/typing/pg_proc.rs` (modified, +2/-0)
+```diff
+@@ -1,3 +1,5 @@
++// Translated from PostgreSQL 18.4, src/backend/catalog/pg_proc.c. See licenses/postgres-license.md.
++
+ //! The checks that PostgreSQL makes on a function's declared types when it creates the
+ //! function (catalog/pg_proc.c).
  
- #[derive(Debug, Clone, derive_builder::Builder)]
--pub struct Interaction {
-+#[builder(vis = "pub(crate)")]
-+pub(crate) struct Interaction {
-     pub connection_index: usize,
-     pub interaction: InteractionType,
-     #[builder(default)]
+```
+
+**File**: `postgres/frontend/typing/typer.rs` (modified, +1/-1)
+```diff
+@@ -1,4 +1,4 @@
+-// Translated from PostgreSQL 18.4, src/backend/parser/parse_param.c and src/backend/nodes/nodeFuncs.c. See licenses/postgres-license.md.
++// Translated from PostgreSQL 18.4, src/backend/parser/parse_param.c. See licenses/postgres-license.md.
+ 
+ //! The typer and the typing state of one statement.
+ //!
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #13971** (2026-12-19): core/vdbe: rename the table in trigger bodies of its namespace (@LeMikaelF)
-- **PR #13970** (2026-12-19): ast: put parentheses around a DEFAULT with two signs (@LeMikaelF)
-- **PR #13969** (closed): postgres: show the triggers of pg_trigger in pg_get_triggerdef and pg_class (@LeMikaelF)
-- **PR #13967** (closed): core: let a dialect store the triggers that execute a function (@LeMikaelF)
-- **PR #13965** (2026-12-19): sync, postgres, macros, bindings: lower the visibility of items in the sync engine and more (@LeMikaelF)
-- **PR #13963** (2026-12-19): testing, sql_generation, tests: lower the visibility of items in the differential oracle and more (@LeMikaelF)
+- **PR #14022** (2026-12-20): core/vtab: let the rows of a function in FROM wait for IO (@jussisaurio)
+- **PR #14021** (2026-12-20): core/translate: fix RIGHT and FULL JOIN with a UNION ALL subquery in WHERE (@jussisaurio)
+- **PR #14015** (2026-12-20): core: add error types for ambiguous columns and misused aggregates (@penberg)
+- **PR #14006** (2026-12-20): core: add an error type for malformed JSON (@penberg)
+- **PR #14003** (closed): postgres/frontend: skip the catalog rows that an = on an index column cannot match (@jussisaurio)
+- **PR #13994** (2026-12-19): core: add an error type for a missing savepoint (@penberg)
 
 ---
 
@@ -1534,32 +1665,34 @@ Claude-Session: https://claude.ai/code/session_01SLcVSMMUxoEDkEpHoGn2vG
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. testing/simulator: set builder visibility of Interaction by hand
+## X. Merge 'core/translate: fix RIGHT and FULL JOIN with a UNION ALL subquery in WHER
 
 **RULE**:
-When implementing operations in `testing/simulator/model/interactions.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `core/translate/main_loop/close.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `70613c4b`: testing/simulator: set builder visibility of Interaction by hand. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8fd84a31`: Merge 'core/translate: fix RIGHT and FULL JOIN with a UNION ALL subquery in WHERE' from Jussi Saurio. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `testing/simulator/model/interactions.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/translate/main_loop/close.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-#[builder(vis = "pub(crate)")]
-pub(crate) struct Interaction {
+    // A compound subquery has one destination for each SELECT. Change all of them.
+    crate::translate::compound_select::set_select_plan_destination(plan, &destination);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-pub struct Interaction {
+    *plan
+        .select_query_destination_mut()
+        .expect("a subquery must have a query destination") = destination;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `70613c4b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8fd84a31` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

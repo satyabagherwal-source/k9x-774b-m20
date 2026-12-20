@@ -7033,10 +7033,10 @@
     "repository": "tursodatabase/turso",
     "platform": "github",
     "sourceUrl": "https://github.com/tursodatabase/turso",
-    "sourceVersion": "fec4b648",
+    "sourceVersion": "49f9fd02",
     "license": "MIT",
-    "contentHash": "dd550c7e91f07d2564d23ea77246439d402c0f309bd4d5ab1cfc4500f55450cd",
-    "lastHarvestedAt": "2026-12-19T14:18:15.936Z",
+    "contentHash": "552faf417500b63c4873936cbfd5865c67f83e595a8ddb106ba4ea2562d74d93",
+    "lastHarvestedAt": "2026-12-20T20:48:10.045Z",
     "learningId": "learn-github-tursodatabase-turso"
   },
   "flux-iac-tofu-controller": {

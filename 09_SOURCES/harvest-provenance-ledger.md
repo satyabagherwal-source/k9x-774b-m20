@@ -20664,3 +20664,4 @@ Every entry in this ledger must capture:
 | `learn-huggingface-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3-5-10-6gb` | `https://huggingface.co/shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB` | `hf-shinmeg` | Multi-dimensional audit evidence | 2026-12-20T20:35:26.970Z |
 | `learn-github-goss-org-goss` | `https://github.com/goss-org/goss` | `03024d2b` | Multi-dimensional audit evidence | 2026-12-20T20:35:36.735Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `ee9a953a` | Multi-dimensional audit evidence | 2026-12-20T20:35:39.817Z |
+| `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `49f9fd02` | Multi-dimensional audit evidence | 2026-12-20T20:48:10.045Z |

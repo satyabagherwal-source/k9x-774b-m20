@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T20:35:39.825Z",
-  "total_cycles_completed": 19377,
-  "total_learnings_persisted": 19377,
-  "total_rules_promoted": 16404,
+  "last_updated": "2026-12-20T20:48:10.052Z",
+  "total_cycles_completed": 19378,
+  "total_learnings_persisted": 19378,
+  "total_rules_promoted": 16405,
   "history": [
-    {
-      "timestamp": "2026-12-19T18:51:48.565Z",
-      "repository": "oshai/kotlin-logging",
-      "learningId": "learn-github-oshai-kotlin-logging",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T19:06:37.222Z",
       "repository": "argmaxinc/whisperkit-coreml",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-20T20:35:39.825Z",
       "repository": "freenet/freenet-core",
       "learningId": "learn-github-freenet-freenet-core",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T20:48:10.052Z",
+      "repository": "tursodatabase/turso",
+      "learningId": "learn-github-tursodatabase-turso",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
