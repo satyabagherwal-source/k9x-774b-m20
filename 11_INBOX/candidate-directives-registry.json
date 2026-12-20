@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T07:18:52.898Z",
+  "last_updated": "2026-12-20T07:33:14.481Z",
   "directives": [
     {
       "id": "CD-001",
@@ -169983,11 +169983,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-LVXE",
+      "id": "CD-4CQ8",
       "directive_title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "source_repo": "zseven-w-op-studio-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-LVXE-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-4CQ8-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-20",
@@ -170663,6 +170663,37 @@
       "source_repo": "zseven-w-op-studio",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-9F3038-agent-give-the-darwin-x64-plugin-smoke-a.md",
+      "staged_date": "2026-12-20"
+    },
+    {
+      "id": "CD-42Z8",
+      "directive_title": "send the closing packets before releasing TURN allocations",
+      "source_repo": "webrtc-rs/webrtc",
+      "source_commit": "a8973d7c",
+      "staged_file": "11_INBOX/candidate-directives/CD-42Z8-send-the-closing-packets-before-releasing-turn-allocations.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-20",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-49YK",
+      "directive_title": "driver): send the closing packets before releasing TURN allocations",
+      "source_repo": "webrtc-rs-webrtc-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-49YK-driver-send-the-closing-packets-before-releasing-turn-allocations.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-20",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-19434A",
+      "directive_title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-op-studio",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-19434A-agent-give-the-darwin-x64-plugin-smoke-a.md",
       "staged_date": "2026-12-20"
     }
   ]

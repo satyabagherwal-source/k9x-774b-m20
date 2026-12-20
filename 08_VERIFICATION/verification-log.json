@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-OUM1",
-    "timestamp": "2026-12-18T09:09:49.177Z",
-    "repository": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
-    "learningId": "learn-huggingface-atomicchat-qwen4-35b-a3b-uncensored-gguf",
-    "contentHash": "b92249005018107e32af39941f638e0d16f524a1033b44277927592f57808494",
-    "status": "VERIFIED",
-    "promotedRulesCount": 2,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-6M0O",
-    "timestamp": "2026-12-18T09:23:37.848Z",
-    "repository": "PaddlePaddle/PaddleOCR-VL-1.8",
-    "learningId": "learn-huggingface-paddlepaddle-paddleocr-vl-1-8",
-    "contentHash": "2389f6575312ee16823e8f0bbca778efbad5412dc775938b18019fe43737f74a",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-6SE1",
     "timestamp": "2026-12-18T09:23:46.105Z",
     "repository": "aws/aws-cdk",
@@ -7492,6 +7462,36 @@
     "contentHash": "0ca2e54482f364b686bbbc23fe5f1accbe36cedb21ee9d8165d195fa5758a627",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-40I6",
+    "timestamp": "2026-12-20T07:32:58.638Z",
+    "repository": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1017",
+    "contentHash": "67e95e181137d0302224b3ae1389804fa04a88fd445c1a52dc2288c9f70fa07c",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-42K4",
+    "timestamp": "2026-12-20T07:33:01.300Z",
+    "repository": "webrtc-rs/webrtc",
+    "learningId": "learn-github-webrtc-rs-webrtc",
+    "contentHash": "c85c4069d7fcc653efecc71035378799e10d963addf0a3b21562e3fad52ed29c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

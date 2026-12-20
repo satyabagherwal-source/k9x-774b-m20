@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-20T07:18:53.874Z",
+  "last_updated": "2026-12-20T07:33:15.293Z",
   "total_verified_learnings": 9371,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38667,
+  "total_items": 38670,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -260159,7 +260159,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
       "source_version": "hf-deepseek-ai-deepseek-v4.1-flash-1017",
-      "content_hash": "765aaeef0b2b59545f3a93498993d5d0672d99f42eddcd6f356f3ee552d75fc4",
+      "content_hash": "67e95e181137d0302224b3ae1389804fa04a88fd445c1a52dc2288c9f70fa07c",
       "dossier_path": "07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4.1-flash-1017-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4.1-flash-1017-learnings.md",
       "promoted_rules": [
@@ -260184,7 +260184,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T16:19:57.975Z",
+      "verified_at": "2026-12-20T07:32:58.147Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -260201,9 +260201,9 @@
       "title": "Research & Knowledge Intelligence: deepseek-ai/DeepSeek-V4.1-Flash-1017 Core Invariants",
       "repository": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
       "source_version": "hf-deepseek-ai-deepseek-v4.1-flash-1017",
-      "content_hash": "11782c6c57d4de180968d5849189ec0c5197e7157deef14a7cacfb899df0cd60",
+      "content_hash": "bebf3a7ffce4f6aa01419b49c6444f22bbf81240029aa75725302decddc860b6",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T16:19:58.670Z"
+      "persisted_at": "2026-12-20T07:32:59.212Z"
     },
     "rule-8581": {
       "learning_id": "rule-8581",
@@ -260277,9 +260277,9 @@
       "title": "Research & Knowledge Intelligence: hf-deepseek-ai-deepseek-v4.1-flash-1017-learnings Core Invariants",
       "repository": "hf-deepseek-ai-deepseek-v4.1-flash-1017-learnings",
       "source_version": "HEAD",
-      "content_hash": "b44258b4921c7bb39235356c1559a083763c56bbedfcb571c0bd3ef259ecd51f",
+      "content_hash": "377d69d810af89e6ee1c790e70a6e5490da1e3977026da86e5c0dcc873e5852e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T16:20:26.314Z"
+      "persisted_at": "2026-12-20T07:33:12.704Z"
     },
     "domain_intelligence-architecture-intelligence-temporalio-temporal-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-temporalio-temporal-learnings-core-invariants",
@@ -401720,8 +401720,8 @@
       "slug": "webrtc-rs-webrtc",
       "platform": "github",
       "source_url": "https://github.com/webrtc-rs/webrtc",
-      "source_version": "cb0c6dcf",
-      "content_hash": "20ab3c15447bf2e48d8ca573aac6f03caf05feb860714d82bb04660388269fce",
+      "source_version": "a8973d7c",
+      "content_hash": "c85c4069d7fcc653efecc71035378799e10d963addf0a3b21562e3fad52ed29c",
       "dossier_path": "07_PROJECT_LEARNING/webrtc-rs-webrtc-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/webrtc-rs-webrtc-learnings.md",
       "promoted_rules": [
@@ -401759,6 +401759,11 @@
           "number": 14135,
           "title": "Generational Session Ownership for Multiplexed Transports",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15098,
+          "title": "send the closing packets before releasing TURN allocations",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -401766,7 +401771,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T08:19:06.500Z",
+      "verified_at": "2026-12-20T07:33:00.814Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -401808,10 +401813,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-webrtc-rs-webrtc-technical-construction-intelligence-webrtc-rs-webrtc-core-invar.md",
       "title": "Technical Construction Intelligence: webrtc-rs/webrtc Core Invariants",
       "repository": "webrtc-rs/webrtc",
-      "source_version": "cb0c6dcf",
-      "content_hash": "cea5e00ed3d5b1e2f00f5e2ec2ed51c3226595f66d080341ca790be3cc25294d",
+      "source_version": "a8973d7c",
+      "content_hash": "a50eeafc222a6b07ec8d61ad4096354cf17a717d2a16a6e1a0352c13d6be5f7a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T08:19:08.120Z"
+      "persisted_at": "2026-12-20T07:33:02.436Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-webrtc-rs-webrtc": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-webrtc-rs-webrtc",
@@ -401820,10 +401825,10 @@
       "relative_path": "08_VERIFICATION/webrtc-rs-webrtc-verification-protocol-empirical-defect-shield-for-webrtc-rs-web.md",
       "title": "Verification Protocol: Empirical Defect Shield for webrtc-rs/webrtc",
       "repository": "webrtc-rs/webrtc",
-      "source_version": "cb0c6dcf",
-      "content_hash": "46f19c3dd4177b5d8a24a078725bde53a512c2700e4ff4920b76a97f47156d4e",
+      "source_version": "a8973d7c",
+      "content_hash": "a459df78a3946e0ab8a60cf0cb5295d5ac9a540b74d4b7c51bc1207ded589a41",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T08:19:08.439Z"
+      "persisted_at": "2026-12-20T07:33:02.930Z"
     },
     "rule-11369": {
       "learning_id": "rule-11369",
@@ -401897,9 +401902,9 @@
       "title": "Technical Construction Intelligence: webrtc-rs-webrtc-learnings Core Invariants",
       "repository": "webrtc-rs-webrtc-learnings",
       "source_version": "HEAD",
-      "content_hash": "b8ef996d94b7d7e07032bfe74a8d2859f0be27cbcd381544b37a1d0cf929fdac",
+      "content_hash": "6bae4ad588c5516e760698ac2752fbe096b982abe811de36ba7bbf9a9e313942",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T08:20:44.111Z"
+      "persisted_at": "2026-12-20T07:33:11.335Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-webrtc-rs-webrtc-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-webrtc-rs-webrtc-learnings",
@@ -401909,9 +401914,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for webrtc-rs-webrtc-learnings",
       "repository": "webrtc-rs-webrtc-learnings",
       "source_version": "HEAD",
-      "content_hash": "1a915351f4d1e21363fb3e2db3f0d6d9425e858e071f1ff5aa62cbac5955353a",
+      "content_hash": "4c02f4217c3e2ffb495fcf98c7639776fd4f393dbff26f589b45e46bf55b4b39",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T08:20:44.450Z"
+      "persisted_at": "2026-12-20T07:33:11.730Z"
     },
     "rule-11371": {
       "learning_id": "rule-11371",
@@ -542104,13 +542109,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-LVXE-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-4CQ8-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "d92769fca54d6d520aa0b3d3bdd31b619ca063d58d48be71f7b9e96a32fb1a34",
+      "content_hash": "f5fd0a1383f212600b8927f9299dc775183e0b1922f5a9f3432866715162ce6c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T07:18:52.898Z"
+      "persisted_at": "2026-12-20T07:33:14.481Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -542120,9 +542125,9 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "7d2d91ba4de4a5d18842ea67b0e44adf9730ea51bd74c607365fec1838ce499e",
+      "content_hash": "b041010204ddff9e3239c205b9982c236cbd71273a5a7e961e2a6c12eddf601a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T07:18:53.409Z"
+      "persisted_at": "2026-12-20T07:33:14.909Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings",
@@ -542132,9 +542137,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-op-studio-learnings",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "573cf61b9c12845eecfa2b48e7a8c4bbe2b7d2199e0969640526e8c6db964773",
+      "content_hash": "187df077c57ae8979e145c7427d50b20958ca6a089b61f465e06c5d67ae53d2c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T07:18:53.874Z"
+      "persisted_at": "2026-12-20T07:33:15.293Z"
     },
     "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups": {
       "item_id": "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups",
@@ -542914,6 +542919,44 @@
       "content_hash": "de368694fd9b57558254dd54aac9c3acc2dc9c48db8119108c3b8170b5cf7497",
       "domain_letter": "D",
       "persisted_at": "2026-12-20T07:18:49.986Z"
+    },
+    "rule-15098": {
+      "learning_id": "rule-15098",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15098,
+      "title": "send the closing packets before releasing TURN allocations",
+      "source_url": "https://github.com/webrtc-rs/webrtc",
+      "source_version": "a8973d7c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T07:33:00.814Z"
+    },
+    "candidate_directive-send-the-closing-packets-before-releasing-turn-allocations": {
+      "item_id": "candidate_directive-send-the-closing-packets-before-releasing-turn-allocations",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-42Z8-send-the-closing-packets-before-releasing-turn-allocations.md",
+      "title": "send the closing packets before releasing TURN allocations",
+      "repository": "webrtc-rs/webrtc",
+      "source_version": "a8973d7c",
+      "content_hash": "b44d9201a2f2bca24dd9f229ecd2ca0befdfa0f71337c74536bb5ed7b2fa0a00",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T07:33:01.845Z"
+    },
+    "candidate_directive-driver-send-the-closing-packets-before-releasing-turn-allocations": {
+      "item_id": "candidate_directive-driver-send-the-closing-packets-before-releasing-turn-allocations",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-49YK-driver-send-the-closing-packets-before-releasing-turn-allocations.md",
+      "title": "driver): send the closing packets before releasing TURN allocations",
+      "repository": "webrtc-rs-webrtc-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d834347779daa8c9363149147f6b9b1987eadd29a9da1f26d0a124653342721f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T07:33:10.894Z"
     }
   },
   "ai-builder-brain": {

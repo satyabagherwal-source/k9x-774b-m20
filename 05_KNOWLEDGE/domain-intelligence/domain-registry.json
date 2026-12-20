@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-20T07:18:53.409Z",
+  "last_updated": "2026-12-20T07:33:14.909Z",
   "total_records": 4505,
   "domains": {
     "A": {
@@ -22325,8 +22325,8 @@
       "title": "Research & Knowledge Intelligence: deepseek-ai/DeepSeek-V4.1-Flash-1017 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-v4-1-flash-1017-research-knowledge-intelligence-deepseek.md",
       "repository": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
-      "content_hash": "11782c6c57d4de180968d5849189ec0c5197e7157deef14a7cacfb899df0cd60",
-      "created_at": "2026-12-14T16:19:58.670Z"
+      "content_hash": "bebf3a7ffce4f6aa01419b49c6444f22bbf81240029aa75725302decddc860b6",
+      "created_at": "2026-12-20T07:32:59.212Z"
     },
     "domain_intelligence-architecture-intelligence-temporalio-temporal-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-temporalio-temporal-core-invariants",
@@ -22385,8 +22385,8 @@
       "title": "Research & Knowledge Intelligence: hf-deepseek-ai-deepseek-v4.1-flash-1017-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-v4-1-flash-1017-learnings-research-knowledge-intelligenc.md",
       "repository": "hf-deepseek-ai-deepseek-v4.1-flash-1017-learnings",
-      "content_hash": "b44258b4921c7bb39235356c1559a083763c56bbedfcb571c0bd3ef259ecd51f",
-      "created_at": "2026-12-14T16:20:26.314Z"
+      "content_hash": "377d69d810af89e6ee1c790e70a6e5490da1e3977026da86e5c0dcc873e5852e",
+      "created_at": "2026-12-20T07:33:12.704Z"
     },
     "domain_intelligence-architecture-intelligence-temporalio-temporal-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-temporalio-temporal-learnings-core-invariants",
@@ -52858,8 +52858,8 @@
       "title": "Technical Construction Intelligence: webrtc-rs/webrtc Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-webrtc-rs-webrtc-technical-construction-intelligence-webrtc-rs-webrtc-core-invar.md",
       "repository": "webrtc-rs/webrtc",
-      "content_hash": "cea5e00ed3d5b1e2f00f5e2ec2ed51c3226595f66d080341ca790be3cc25294d",
-      "created_at": "2026-12-15T08:19:08.120Z"
+      "content_hash": "a50eeafc222a6b07ec8d61ad4096354cf17a717d2a16a6e1a0352c13d6be5f7a",
+      "created_at": "2026-12-20T07:33:02.436Z"
     },
     "domain_intelligence-technical-construction-intelligence-webrtc-rs-webrtc-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-webrtc-rs-webrtc-learnings-core-invariants",
@@ -52867,8 +52867,8 @@
       "title": "Technical Construction Intelligence: webrtc-rs-webrtc-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-webrtc-rs-webrtc-learnings-technical-construction-intelligence-webrtc-rs-webrtc-.md",
       "repository": "webrtc-rs-webrtc-learnings",
-      "content_hash": "b8ef996d94b7d7e07032bfe74a8d2859f0be27cbcd381544b37a1d0cf929fdac",
-      "created_at": "2026-12-15T08:20:44.111Z"
+      "content_hash": "6bae4ad588c5516e760698ac2752fbe096b982abe811de36ba7bbf9a9e313942",
+      "created_at": "2026-12-20T07:33:11.335Z"
     },
     "DOM-D-D07C6E5F": {
       "record_id": "DOM-D-D07C6E5F",
@@ -80912,8 +80912,8 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-op-studio-learnings-technical-construction-intelligence-zseven-w-op-stu.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "7d2d91ba4de4a5d18842ea67b0e44adf9730ea51bd74c607365fec1838ce499e",
-      "created_at": "2026-12-20T07:18:53.409Z"
+      "content_hash": "b041010204ddff9e3239c205b9982c236cbd71273a5a7e961e2a6c12eddf601a",
+      "created_at": "2026-12-20T07:33:14.909Z"
     },
     "DOM-L-5596FB09": {
       "record_id": "DOM-L-5596FB09",

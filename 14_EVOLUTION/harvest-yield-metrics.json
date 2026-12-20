@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T07:18:38.114Z",
-  "total_cycles_completed": 19311,
-  "total_learnings_persisted": 19311,
-  "total_rules_promoted": 16331,
+  "last_updated": "2026-12-20T07:33:01.314Z",
+  "total_cycles_completed": 19313,
+  "total_learnings_persisted": 19313,
+  "total_rules_promoted": 16332,
   "history": [
-    {
-      "timestamp": "2026-12-19T12:51:26.379Z",
-      "repository": "NeuralNomadsAI/CodeNomad",
-      "learningId": "learn-github-neuralnomadsai-codenomad",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T12:51:32.184Z",
-      "repository": "makecindy/cindy",
-      "learningId": "learn-github-makecindy-cindy",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T12:51:38.139Z",
       "repository": "weaviate/weaviate",
@@ -1403,6 +1389,20 @@
       "repository": "OpenMOSS-Team/MOSS-Image-SFT",
       "learningId": "learn-huggingface-openmoss-team-moss-image-sft",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T07:32:58.662Z",
+      "repository": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1017",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T07:33:01.314Z",
+      "repository": "webrtc-rs/webrtc",
+      "learningId": "learn-github-webrtc-rs-webrtc",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

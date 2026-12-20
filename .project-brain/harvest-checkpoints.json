@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-20T07:18:38.119Z",
+  "last_updated": "2026-12-20T07:33:01.319Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2676,14 +2676,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1017",
-      "content_hash": "765aaeef0b2b59545f3a93498993d5d0672d99f42eddcd6f356f3ee552d75fc4",
-      "verified_at": "2026-12-14T16:19:58.342Z",
+      "content_hash": "67e95e181137d0302224b3ae1389804fa04a88fd445c1a52dc2288c9f70fa07c",
+      "verified_at": "2026-12-20T07:32:58.666Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T16:19:58.342Z"
+      "last_updated": "2026-12-20T07:32:58.666Z"
     },
     "tw93/Pake": {
       "repository": "tw93/Pake",
@@ -7686,14 +7686,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-webrtc-rs-webrtc",
-      "content_hash": "20ab3c15447bf2e48d8ca573aac6f03caf05feb860714d82bb04660388269fce",
-      "verified_at": "2026-12-15T08:19:06.874Z",
+      "content_hash": "c85c4069d7fcc653efecc71035378799e10d963addf0a3b21562e3fad52ed29c",
+      "verified_at": "2026-12-20T07:33:01.318Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T08:19:06.874Z"
+      "last_updated": "2026-12-20T07:33:01.318Z"
     },
     "midudev/preguntas-entrevista-react": {
       "repository": "midudev/preguntas-entrevista-react",

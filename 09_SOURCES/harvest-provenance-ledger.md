@@ -20585,3 +20585,5 @@ Every entry in this ledger must capture:
 | `learn-github-i18next-react-i18next` | `https://github.com/i18next/react-i18next` | `2b3bc3be` | Multi-dimensional audit evidence | 2026-12-20T07:03:47.637Z |
 | `learn-huggingface-atomicchat-muse-glimmer-1-5-30b-uncensored-gguf` | `https://huggingface.co/AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2026-12-20T07:18:35.300Z |
 | `learn-huggingface-openmoss-team-moss-image-sft` | `https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT` | `hf-openmos` | Multi-dimensional audit evidence | 2026-12-20T07:18:38.095Z |
+| `learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1017` | `https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-20T07:32:58.644Z |
+| `learn-github-webrtc-rs-webrtc` | `https://github.com/webrtc-rs/webrtc` | `a8973d7c` | Multi-dimensional audit evidence | 2026-12-20T07:33:01.306Z |

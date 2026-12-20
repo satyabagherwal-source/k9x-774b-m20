@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T07:18:54.288Z",
+  "last_updated": "2026-12-20T07:33:15.636Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-20T06:36:23.304Z",
@@ -2893,7 +2893,7 @@
       "staged_for_review": 0
     },
     "hf-deepseek-ai-deepseek-v4.1-flash-1017-learnings.md": {
-      "processed_at": "2026-12-14T16:20:25.920Z",
+      "processed_at": "2026-12-20T07:33:12.113Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4123,9 +4123,9 @@
       "staged_for_review": 1
     },
     "webrtc-rs-webrtc-learnings.md": {
-      "processed_at": "2026-12-15T08:20:41.407Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-12-20T07:33:10.084Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "goss-org-goss-learnings.md": {
       "processed_at": "2026-12-15T02:21:51.003Z",
@@ -5113,7 +5113,7 @@
       "staged_for_review": 0
     },
     "zseven-w-op-studio-learnings.md": {
-      "processed_at": "2026-12-20T07:18:51.570Z",
+      "processed_at": "2026-12-20T07:33:13.203Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5123,7 +5123,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 12348,
+  "total_dossiers_evaluated": 12351,
   "total_canonical_promoted": 1105,
-  "total_staged_for_review": 9084
+  "total_staged_for_review": 9086
 }

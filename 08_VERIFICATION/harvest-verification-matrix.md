@@ -20552,3 +20552,5 @@
 | `CYCLE-20261220-2HF3` | `2026-12-20T07:03:47.631Z` | `i18next/react-i18next` | Commit diff / Patch analysis | `VERIFIED` | `Rule 9848` | Yes (`d380092c...`) |
 | `CYCLE-20261220-LICC` | `2026-12-20T07:18:35.292Z` | `AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-atomicchat-muse-glimmer-1.5-30b-uncensored-gguf-learnings.md` | Yes (`5164a2d6...`) |
 | `CYCLE-20261220-LKI0` | `2026-12-20T07:18:38.088Z` | `OpenMOSS-Team/MOSS-Image-SFT` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openmoss-team-moss-image-sft-learnings.md` | Yes (`0ca2e544...`) |
+| `CYCLE-20261220-40I6` | `2026-12-20T07:32:58.638Z` | `deepseek-ai/DeepSeek-V4.1-Flash-1017` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4.1-flash-1017-learnings.md` | Yes (`67e95e18...`) |
+| `CYCLE-20261220-42K4` | `2026-12-20T07:33:01.300Z` | `webrtc-rs/webrtc` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15098` | Yes (`c85c4069...`) |
