@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-20T02:45:17.173Z",
+  "last_updated": "2026-12-20T02:56:18.319Z",
   "total_verified_learnings": 9370,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38618,
+  "total_items": 38620,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "267f0be884d38afb978b3cacaf740c4fc82e155fed7ed5b5d1431407cd731713",
+      "content_hash": "d4d7d3e7e08548736edd243294659c1f6e9c221413ac56840ef0a3b9fc29579c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T02:45:17.173Z"
+      "persisted_at": "2026-12-20T02:56:18.319Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -226114,8 +226114,8 @@
       "slug": "pingcap-tidb",
       "platform": "github",
       "source_url": "https://github.com/pingcap/tidb",
-      "source_version": "e237fccc",
-      "content_hash": "66942ec1d19ba3cc5a8e3cd7fc1a145466a66fae8223f0bb6987ced13eab1693",
+      "source_version": "41476dd4",
+      "content_hash": "3b37b96197f9600ed2cf690ec97e50b4e3601c1575d17acb2f3bfba9da2e64c9",
       "dossier_path": "07_PROJECT_LEARNING/pingcap-tidb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/pingcap-tidb-learnings.md",
       "promoted_rules": [
@@ -226273,6 +226273,11 @@
           "number": 14656,
           "title": "reconcile PD affinity groups in owner background loop",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15080,
+          "title": "statistics, dxf: run auto-analyze statements as DXF tasks",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -226280,7 +226285,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T19:58:25.766Z",
+      "verified_at": "2026-12-20T02:56:09.633Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226322,10 +226327,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pingcap-tidb-content-information-intelligence-pingcap-tidb-core-invariants.md",
       "title": "Content & Information Intelligence: pingcap/tidb Core Invariants",
       "repository": "pingcap/tidb",
-      "source_version": "e237fccc",
-      "content_hash": "bb51055b985daacff244b8175ef9f45bace07174097880110125dc66da778181",
+      "source_version": "41476dd4",
+      "content_hash": "72561ee300d1259bfb48fb67735cd6077a230bc118c087376a9ac951d475f617",
       "domain_letter": "I",
-      "persisted_at": "2026-12-17T19:58:26.813Z"
+      "persisted_at": "2026-12-20T02:56:10.740Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pingcap-tidb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pingcap-tidb",
@@ -226334,10 +226339,10 @@
       "relative_path": "08_VERIFICATION/pingcap-tidb-verification-protocol-empirical-defect-shield-for-pingcap-tidb.md",
       "title": "Verification Protocol: Empirical Defect Shield for pingcap/tidb",
       "repository": "pingcap/tidb",
-      "source_version": "e237fccc",
-      "content_hash": "f07ad97fc7270f7da79ffeeaa886fffacf5a00e7a039f468f5f7ac6bfcd26b41",
+      "source_version": "41476dd4",
+      "content_hash": "9d0e3da686d6beda001f614068ea5b3da4cff04da9c347db34de7f52cfb0d1ae",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T19:58:27.156Z"
+      "persisted_at": "2026-12-20T02:56:11.152Z"
     },
     "rule-8415": {
       "learning_id": "rule-8415",
@@ -226409,9 +226414,9 @@
       "title": "Content & Information Intelligence: pingcap-tidb-learnings Core Invariants",
       "repository": "pingcap-tidb-learnings",
       "source_version": "HEAD",
-      "content_hash": "f5bdd4dfa1d4dbf3cc2d3d19636c0bc36f9d71e44add50c75cd23d621fbf1ae3",
+      "content_hash": "ab7e50a36aad7fc2a9d46d16416987a9345a846441256bc5a92fe3660cc3bfa0",
       "domain_letter": "I",
-      "persisted_at": "2026-12-15T13:00:34.669Z"
+      "persisted_at": "2026-12-20T02:56:16.217Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pingcap-tidb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pingcap-tidb-learnings",
@@ -226421,9 +226426,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for pingcap-tidb-learnings",
       "repository": "pingcap-tidb-learnings",
       "source_version": "HEAD",
-      "content_hash": "f0f4d8f69823d2507c7f09d5918b5d48981d08453a0a9c1ad543a7bf6a763884",
+      "content_hash": "c4c09bc3a6b3d3a315410824a64484754e018c75749f3fffde4c04a68fd92b20",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T17:10:33.158Z"
+      "persisted_at": "2026-12-20T02:56:16.481Z"
     },
     "candidate_directive-deps-bump-lock-file": {
       "item_id": "candidate_directive-deps-bump-lock-file",
@@ -254095,7 +254100,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/abenzerps/Qwen-Image-2.1-Uncensored-Quantized",
       "source_version": "hf-abenzerps-qwen-image-2.1-uncensored-quantized",
-      "content_hash": "30261e3012398e013a8834cdfff6f946e0a4cee9f80ed0e23d9711ff8cf34f1d",
+      "content_hash": "f0581b03e8622ac12af0ca7c38c626a2d13a657b9d637ab0144ace17c1738758",
       "dossier_path": "07_PROJECT_LEARNING/hf-abenzerps-qwen-image-2.1-uncensored-quantized-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-abenzerps-qwen-image-2.1-uncensored-quantized-learnings.md",
       "promoted_rules": [],
@@ -254104,7 +254109,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T15:07:11.864Z",
+      "verified_at": "2026-12-20T02:55:59.899Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -254117,13 +254122,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-abenzerps-qwen-image-2-1-turbo-quantized-core-in",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-uncensored-gguf-research-knowledge-intelligence-aben.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-uncensored-quantized-research-knowledge-intelligence.md",
       "title": "Research & Knowledge Intelligence: abenzerps/Qwen-Image-2.1-Turbo-Quantized Core Invariants",
       "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
-      "source_version": "hf-abenzerps-qwen-image-2.1-uncensored-gguf",
-      "content_hash": "16727eae3a150a825e994d809f1f2737b2396c8eb58bc4f293dce42f16eae36d",
+      "source_version": "hf-abenzerps-qwen-image-2.1-uncensored-quantized",
+      "content_hash": "33ff3aa0433a89c9c33c7efc3e6e2b3f6ef81a2138da64001fdf98ac6e3bbea3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T19:41:23.971Z"
+      "persisted_at": "2026-12-20T02:56:00.691Z"
     },
     "learn-github-dnscontrol-dnscontrol": {
       "learning_id": "learn-github-dnscontrol-dnscontrol",
@@ -254311,9 +254316,9 @@
       "title": "Research & Knowledge Intelligence: hf-abenzerps-qwen-image-2.1-uncensored-quantized-learnings Core Invariants",
       "repository": "hf-abenzerps-qwen-image-2.1-uncensored-quantized-learnings",
       "source_version": "HEAD",
-      "content_hash": "b4195b15eb4555f20e1b507670d2a86bcf5233c4fd8e27a7166a6c0924f22057",
+      "content_hash": "87fdcfc3483d9dc4c7576abd0b919b483ba487c98b33fbf572090329748e5c14",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T11:06:04.907Z"
+      "persisted_at": "2026-12-20T02:56:14.555Z"
     },
     "candidate_directive-normalize-move-caa-and-openpgpkey-checks-to-their-makers": {
       "item_id": "candidate_directive-normalize-move-caa-and-openpgpkey-checks-to-their-makers",
@@ -521282,13 +521287,13 @@
       "item_id": "candidate_directive-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-U10J-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-874T-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
       "title": "variables): keep overflowing variant columns reachable in the variables panel",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "8215681144db114e56fe3c070b2551b68437ed0ec101c581e5e9a5ccf434547f",
+      "content_hash": "0911707cce85835a22d18134ad891b5a08c2dc471c9c81fa5196e83fd6c30a20",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T02:45:16.580Z"
+      "persisted_at": "2026-12-20T02:56:17.698Z"
     },
     "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants",
@@ -521298,9 +521303,9 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "0ed41a714b3f6e30fc26183045edb3283f39e7d18759352b3ae5de1805b63212",
+      "content_hash": "039c9d650f537f7b420e26ff45ba82779681fc1a21d8668354245403cee62fb4",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T02:45:16.890Z"
+      "persisted_at": "2026-12-20T02:56:18.045Z"
     },
     "rule-14526": {
       "learning_id": "rule-14526",
@@ -542185,6 +542190,32 @@
       "content_hash": "cbc5c4f9f43e4af0e418d09f60754036d339c1d50c687b616cbdb38644f43370",
       "domain_letter": "G",
       "persisted_at": "2026-12-20T02:45:14.706Z"
+    },
+    "rule-15080": {
+      "learning_id": "rule-15080",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15080,
+      "title": "statistics, dxf: run auto-analyze statements as DXF tasks",
+      "source_url": "https://github.com/pingcap/tidb",
+      "source_version": "41476dd4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T02:56:09.633Z"
+    },
+    "candidate_directive-statistics-dxf-run-auto-analyze-statements-as-dxf-tasks": {
+      "item_id": "candidate_directive-statistics-dxf-run-auto-analyze-statements-as-dxf-tasks",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-85QB-statistics-dxf-run-auto-analyze-statements-as-dxf-tasks.md",
+      "title": "statistics, dxf: run auto-analyze statements as DXF tasks",
+      "repository": "pingcap-tidb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "11d3ed15327a69d9e9ac79ad290da14c4c92192849d491f932d81cac76709b03",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-20T02:56:15.876Z"
     }
   },
   "ai-builder-brain": {

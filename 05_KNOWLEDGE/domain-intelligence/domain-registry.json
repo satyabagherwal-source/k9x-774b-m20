@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-20T02:45:16.890Z",
+  "last_updated": "2026-12-20T02:56:18.045Z",
   "total_records": 4502,
   "domains": {
     "A": {
@@ -14550,8 +14550,8 @@
       "title": "Content & Information Intelligence: pingcap/tidb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pingcap-tidb-content-information-intelligence-pingcap-tidb-core-invariants.md",
       "repository": "pingcap/tidb",
-      "content_hash": "bb51055b985daacff244b8175ef9f45bace07174097880110125dc66da778181",
-      "created_at": "2026-12-17T19:58:26.813Z"
+      "content_hash": "72561ee300d1259bfb48fb67735cd6077a230bc118c087376a9ac951d475f617",
+      "created_at": "2026-12-20T02:56:10.740Z"
     },
     "domain_intelligence-architecture-intelligence-dathere-qsv-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dathere-qsv-core-invariants",
@@ -14619,8 +14619,8 @@
       "title": "Content & Information Intelligence: pingcap-tidb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pingcap-tidb-learnings-content-information-intelligence-pingcap-tidb-learnings-c.md",
       "repository": "pingcap-tidb-learnings",
-      "content_hash": "f5bdd4dfa1d4dbf3cc2d3d19636c0bc36f9d71e44add50c75cd23d621fbf1ae3",
-      "created_at": "2026-12-15T13:00:34.669Z"
+      "content_hash": "ab7e50a36aad7fc2a9d46d16416987a9345a846441256bc5a92fe3660cc3bfa0",
+      "created_at": "2026-12-20T02:56:16.217Z"
     },
     "domain_intelligence-architecture-intelligence-dathere-qsv-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dathere-qsv-learnings-core-invariants",
@@ -20901,10 +20901,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-abenzerps-qwen-image-2-1-turbo-quantized-core-in",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: abenzerps/Qwen-Image-2.1-Turbo-Quantized Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-uncensored-gguf-research-knowledge-intelligence-aben.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-uncensored-quantized-research-knowledge-intelligence.md",
       "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
-      "content_hash": "16727eae3a150a825e994d809f1f2737b2396c8eb58bc4f293dce42f16eae36d",
-      "created_at": "2026-12-18T19:41:23.971Z"
+      "content_hash": "33ff3aa0433a89c9c33c7efc3e6e2b3f6ef81a2138da64001fdf98ac6e3bbea3",
+      "created_at": "2026-12-20T02:56:00.691Z"
     },
     "domain_intelligence-architecture-intelligence-dnscontrol-dnscontrol-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dnscontrol-dnscontrol-core-invariants",
@@ -20921,8 +20921,8 @@
       "title": "Research & Knowledge Intelligence: hf-abenzerps-qwen-image-2.1-uncensored-quantized-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-uncensored-quantized-learnings-research-knowledge-in.md",
       "repository": "hf-abenzerps-qwen-image-2.1-uncensored-quantized-learnings",
-      "content_hash": "b4195b15eb4555f20e1b507670d2a86bcf5233c4fd8e27a7166a6c0924f22057",
-      "created_at": "2026-12-14T11:06:04.907Z"
+      "content_hash": "87fdcfc3483d9dc4c7576abd0b919b483ba487c98b33fbf572090329748e5c14",
+      "created_at": "2026-12-20T02:56:14.555Z"
     },
     "domain_intelligence-architecture-intelligence-dnscontrol-dnscontrol-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dnscontrol-dnscontrol-learnings-core-invariants",
@@ -76286,8 +76286,8 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zseven-w-openpencil-learnings-architecture-intelligence-zseven-w-openpencil-lear.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "0ed41a714b3f6e30fc26183045edb3283f39e7d18759352b3ae5de1805b63212",
-      "created_at": "2026-12-20T02:45:16.890Z"
+      "content_hash": "039c9d650f537f7b420e26ff45ba82779681fc1a21d8668354245403cee62fb4",
+      "created_at": "2026-12-20T02:56:18.045Z"
     },
     "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core": {
       "record_id": "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core",

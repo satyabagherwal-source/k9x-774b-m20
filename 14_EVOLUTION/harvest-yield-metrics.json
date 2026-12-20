@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T02:45:09.246Z",
-  "total_cycles_completed": 19274,
-  "total_learnings_persisted": 19274,
-  "total_rules_promoted": 16311,
+  "last_updated": "2026-12-20T02:56:10.090Z",
+  "total_cycles_completed": 19276,
+  "total_learnings_persisted": 19276,
+  "total_rules_promoted": 16312,
   "history": [
-    {
-      "timestamp": "2026-12-19T08:33:31.484Z",
-      "repository": "rerun-io/rerun",
-      "learningId": "learn-github-rerun-io-rerun",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T08:34:03.032Z",
-      "repository": "openai/whisper-large-v3",
-      "learningId": "learn-huggingface-openai-whisper-large-v3",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T08:56:46.810Z",
       "repository": "ShayanAbbas1/dbdelve",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-20T02:45:09.246Z",
       "repository": "Bitterbot-AI/bitterbot-desktop",
       "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T02:56:00.319Z",
+      "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
+      "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-quantized",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T02:56:10.090Z",
+      "repository": "pingcap/tidb",
+      "learningId": "learn-github-pingcap-tidb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

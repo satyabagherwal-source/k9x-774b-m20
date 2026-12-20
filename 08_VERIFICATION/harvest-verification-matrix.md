@@ -20514,3 +20514,5 @@
 | `CYCLE-20261220-DY0D` | `2026-12-20T02:32:46.189Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15078` | Yes (`72b4c986...`) |
 | `CYCLE-20261220-THGN` | `2026-12-20T02:44:51.239Z` | `speridlabs/iris-3b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-speridlabs-iris-3b-learnings.md` | Yes (`c7b8fc19...`) |
 | `CYCLE-20261220-TVCH` | `2026-12-20T02:45:09.233Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15079` | Yes (`ff22668d...`) |
+| `CYCLE-20261220-7TPO` | `2026-12-20T02:56:00.300Z` | `abenzerps/Qwen-Image-2.1-Turbo-Quantized` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-abenzerps-qwen-image-2.1-uncensored-quantized-learnings.md` | Yes (`f0581b03...`) |
+| `CYCLE-20261220-819C` | `2026-12-20T02:56:10.080Z` | `pingcap/tidb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15080` | Yes (`3b37b961...`) |

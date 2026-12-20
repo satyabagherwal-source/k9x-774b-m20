@@ -4,24 +4,24 @@
 {
   "source_repository": "pingcap/tidb",
   "source_url": "https://github.com/pingcap/tidb",
-  "source_version": "e237fccc",
+  "source_version": "41476dd4",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-17T19:58:26.491Z",
+  "timestamp": "2026-12-20T02:56:10.445Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-pingcap-tidb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [pingcap/tidb](https://github.com/pingcap/tidb) (Revision: `e237fccc`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T19:58:26.491Z`  
+> **Provenance**: Harvested from [pingcap/tidb](https://github.com/pingcap/tidb) (Revision: `41476dd4`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-20T02:56:10.445Z`  
 > **Learning ID**: `learn-github-pingcap-tidb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), J (Search & Distribution Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence)
-- **Confidence Rating**: 67%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from pingcap/tidb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pingcap-tidb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pingcap/tidb](https://github.com/pingcap/tidb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T19:58:24.423Z  
+> **Harvest Timestamp**: 2026-12-20T02:56:08.474Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: TiDB is built for agentic workloads that grow unpredictably, with ACID guarantees and native support for transactions, analytics, and vector search. No data silos. No noisy neighbors. No infrastructure ceiling.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40843 stars
+- **Stars / Engagement**: 40845 stars
 
 ---
 
@@ -1940,11 +1940,11 @@ func SearchPlacementRule(tableID int64, placementRules []pdtypes.Rule, role pdty
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #74903** (2026-12-17): **planner, executor, statistics: resolve the analyze options once in the planner**
-  *Symptoms*: <!--  Thank you for contributing to TiDB!  PR Title Format: 1. pkg [, pkg2, pkg3]: what's changed 2. *: what's changed  -->  ### What problem does this PR solve? <!--  Please create an issue first to describe the problem.  There MUST be one line starting with "Issue Number:  " and linking the relevant issues via the "close" or "ref".  For more info, check https://pingcap.github.io/tidb-dev-guide/contribute-to-tidb/contribute-code.html#referring-to-an-issue.  -->  Issue Number: ref #73953  Problem Summary: `ANALYZE` reads its default values from process globals in many places. These values are incorrect when a DXF service node analyzes a table of a different keyspace (#74132). `SET GLOBAL` can also change them during a statement.  ### What changed and how does it work?  - The planner reads the default values one time and merges them with the saved options and the statement options. The executor, the histogram builder, and the global stats merge use the result. - The queries for the saved options and the row count use the session pool of the analyze handle. Their warnings do not show in the user's session now. - Bug fix: the `ANALYZE` tasks of multi-valued indexes and some global indexes use the saved options, not the default values. All other statistics stay the same. - Small refactors: `infoschema.BuildForTables` comes from the importer, the stats delta flush does not use the `ANALYZE` plan, and the analyze version check can return an error.  ### Check List  Tests <!-- At lea
+- **Issue #74999** (2026-12-19): **planner: nested IN query fails to resolve _tidb_rowid with Index Merge enabled on v8.5.9**
+  *Symptoms*: ## Bug Report  On v8.5.9, a nested `IN` query against an integer clustered-primary-key table fails with Error 1105 when Index Merge is enabled. `EXPLAIN` itself also fails. Disabling Index Merge in the same session makes both planning and execution succeed.  Possibly related to #71480 and #66298. #71480 contains the earlier `tab2` SQL seen in our SQLLogicTest run; this report supplies another reproducible nested-subquery case and confirms the symptom on the v8.5.9 build below. The exact common root cause has not been confirmed.  ### 1. Minimal reproduce step (Required)  The following self-contained reproduction was extracted from SQLLogicTest `test/index/commute/10/slt_good_10.test:23295`. It retains the original table setup and ten rows; it has not been reduced to a minimal SQL expression. Use a fresh database name if the database already exists.  ```sql CREATE DATABASE codex_sqllogic_20261219_8286322; USE codex_sqllogic_20261219_8286322; SET SESSION tidb_enable_clustered_index = ON; SET SESSION tidb_enable_index_merge = ON; CREATE TABLE tab0(pk INTEGER PRIMARY KEY, col0 INTEGER, col1 FLOAT, col2 TEXT, col3 INTEGER, col4 FLOAT, col5 TEXT); INSERT INTO tab0 VALUES(0,70,18.57,'adbci',21,67.60,'zlhlo'); INSERT INTO tab0 VALUES(1,51,91.5,'hcebu',64,78.39,'dorps'); INSERT INTO tab0 VALUES(2,46,75.3,'afket',40,77.42,'mxobb'); INSERT INTO tab0 VALUES(3,19,96.26,'jydjf',84,79.81,'czfbr'); INSERT INTO tab0 VALUES(4,65,87.35,'yfiwm',41,56.78,'qnama'); INSERT INTO tab0 VALUES(5,72,95.3
 
-- **Issue #74874** (2026-12-17): **planner, tiflash: legacy three-stage multi-DISTINCT Expand fails with ERROR 1105 on NOT NULL columns**
-  *Symptoms*: ## Bug Report  Please answer these questions before submitting your issue. Thanks!  ### 1. Minimal reproduce step (Required)  ```sql -- Requires TiFlash replicas (verified on 2-TiFlash-node cluster). CREATE DATABASE mpp_multi_distinct_repro; USE mpp_multi_distinct_repro;  CREATE TABLE cl(a INT NOT NULL, b INT NOT NULL); CREATE TABLE cr(c INT NOT NULL, d INT NOT NULL);  INSERT INTO cl VALUES   (1,1),(1,2),(1,3),(1,4),(1,5),(1,6),(1,7),(1,8),   (2,1),(2,2),(2,3),(2,4),(2,5),(2,6),(2,7),(2,8),   (3,1),(3,2),(3,3),(3,4),(3,5),(3,6),(3,7),(3,8),   (4,1),(4,2),(4,3),(4,4),(4,5),(4,6),(4,7),(4,8),   (5,1),(5,2),(5,3),(5,4),(5,5),(5,6),(5,7),(5,8),   (6,1),(6,2),(6,3),(6,4),(6,5),(6,6),(6,7),(6,8),   (7,1),(7,2),(7,3),(7,4),(7,5),(7,6),(7,7),(7,8),   (8,1),(8,2),(8,3),(8,4),(8,5),(8,6),(8,7),(8,8); INSERT INTO cr SELECT * FROM cl;  ALTER TABLE cl SET TIFLASH REPLICA 2; ALTER TABLE cr SET TIFLASH REPLICA 2; ANALYZE TABLE cl, cr;  -- Wait until cl and cr show AVAILABLE = 1 and PROGRESS = 1 in information_schema.tiflash_replica.  SET SESSION tidb_allow_mpp = ON,             tidb_enforce_mpp = ON,             tidb_isolation_read_engines = 'tiflash',             tidb_broadcast_join_threshold_size = 0,             tidb_broadcast_join_threshold_count = 0,             tidb_opt_three_stage_distinct_agg = ON;  -- Control with three-stage multi-distinct disabled (returns 8, 8): SET SESSION tidb_opt_enable_three_stage_multi_distinct_agg = OFF; SELECT COUNT(DISTINCT l.a), COUNT(DISTINCT r.c) FROM
+- **Issue #74998** (2026-12-19): **executor: root Sort panics when reordering FTS scores from a derived table with LIMIT**
+  *Symptoms*: ## Bug Report  ### 1. Minimal reproduce step (Required)  On a Next Generation cluster with Columnar FTS enabled, run the following in an empty test database. The inner TopN succeeds by itself. Sorting its projected score again in TiDB triggers a recovered panic.  ```sql USE test; CREATE TABLE fts_sort (id INT PRIMARY KEY, body TEXT, FULLTEXT INDEX ft(body)); INSERT INTO fts_sort VALUES (1,'needle needle'),(2,'needle filler'); ALTER TABLE fts_sort SET TIFLASH REPLICA 1; -- Wait for AVAILABLE = 1 before running the query. SELECT AVAILABLE FROM information_schema.tiflash_replica WHERE table_schema = 'test' AND table_name = 'fts_sort'; SET SESSION tidb_isolation_read_engines = 'tiflash'; SELECT id, s FROM (     SELECT id, fts_match_word('needle', body) AS s     FROM fts_sort     WHERE fts_match_word('needle', body)     ORDER BY s ASC LIMIT 2 ) AS hits ORDER BY s DESC; ```  ### 2. What did you expect to see? (Required)  The query should return both hits in descending score order. On this fixture the inner query returns IDs 2 and 1, so the outer query should return IDs 1 and 2.  ### 3. What did you see instead (Required)  All five runs of the two-row query failed on master.  ```text ERROR 1105 (HY000): runtime error: index out of range [8] with length 8 ```  The same error occurs if the outer query computes `ROW_NUMBER() OVER (ORDER BY s DESC)` instead. The original three-hit window query failed in 3/3 runs with `index out of range [16] with length 12`. Running the inner query alon
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1961,205 +1961,196 @@ func SearchPlacementRule(tableID int64, placementRules []pdtypes.Rule, role pdty
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `780ee75f` (2026-12-17)
-**Commit Message**: ddl: reconcile PD affinity groups in owner background loop (#73928)
+### Incident Patch 1: `41476dd4` (2026-12-19)
+**Commit Message**: statistics, dxf: run auto-analyze statements as DXF tasks (#74131)
 
-close pingcap/tidb#72061
+ref pingcap/tidb#73953
 
-**File**: `docs/agents/ddl/01-execution-flow.md` (modified, +1/-0)
+**File**: `pkg/domain/BUILD.bazel` (modified, +1/-0)
 ```diff
-@@ -57,6 +57,7 @@ Entry: `pkg/ddl/job_scheduler.go:OnBecomeOwner`
- - DDL uses an owner manager (`owner.Manager`, etcd-backed) to elect exactly one owner.
- - When a node becomes owner, it starts `jobScheduler` and worker pools.
- - The owner also runs background loops for storage class: the transition poller (next-gen only) and the interval recalculation (`storage_class_interval_recalc.go`). Recalculation submits `ActionRecalculateStorageClassInterval` jobs (handled by `onModifyTableEngineAttribute`, with no `Query`) straight into `limitJobCh`; no session waits for them, so they skip the `DoDDLJobWrapper` wait loop above.
-+- The owner also runs the stateless PD affinity reconciler (`affinity_reconcile.go`) on a 5-minute interval to reclaim orphaned PD affinity groups and recreate missing active ones without submitting DDL jobs.
- - When it retires, scheduler/workers are stopped; another node will take over.
- 
- This is why DDL execution must be resumable and driven by persistent job state.
+@@ -85,6 +85,7 @@ go_library(
+         "//pkg/statistics/handle",
+         "//pkg/statistics/handle/analyze",
+         "//pkg/statistics/handle/autoanalyze",
++        "//pkg/statistics/handle/autoanalyze/exec",
+         "//pkg/statistics/handle/logutil",
+         "//pkg/statistics/handle/util",
+         "//pkg/statistics/util",
 ```
 
-**File**: `docs/agents/ddl/02-job-lifecycle.md` (modified, +6/-3)
+**File**: `pkg/domain/diagnostic.go` (modified, +1/-1)
 ```diff
-@@ -104,8 +104,10 @@ Affinity groups follow two rules:
-   the groups for GC so `RECOVER` and `FLASHBACK` retain the groups and their
-   PD balance policies; if an older GC leader consumes `mysql.gc_delete_range`
-   rows first (for example after handover to an older DDL owner, an unknown
--  topology, or a timed-out fallback cleanup), unused retired groups may remain
--  in PD.
-+  topology, or a timed-out fallback cleanup), any unused retired groups left
-+  behind in PD (as well as active groups missing in PD) are later reconciled by
-+  the DDL owner's background affinity reconciler (`pkg/ddl/affinity_reconcile.go`).
-+  Groups that this reconciler creates use the default balance policy.
- - When a CREATE TABLE, materialized view shadow creation, batch create,
-   TRUNCATE TABLE, TRUNCATE PARTITION, or ALTER TABLE ... AFFINITY job ends
-   cancelled, `deleteAffinityGroupsOfCancelledJob` runs before cancellation commits. It
-@@ -129,7 +131,8 @@ Affinity groups follow two rules:
-   error count limit.
-   PD deletion is best effort and uses a 10-second timeout from the DDL owner's
-   context. If deletion fails or times out, the worker logs the failure and
--  continues cancellation, so unused groups may remain in PD.
-+  continues cancellation; any leftover orphan groups in PD are later reclaimed
-+  by the DDL owner's background affinity reconciler (`pkg/ddl/affinity_reconcile.go`).
- 
- ## Schema version + diff and cluster-wide synchronization
- 
+@@ -41,7 +41,7 @@ func (do *Domain) StartDiagnostic() error {
+ // statistics GC, or usage/history persistence is started.
+ func (do *Domain) LoadStatsDiagnostic(ctx context.Context, concurrency int) error {
+ 	statsHandle, err := handle.NewHandle(ctx, do.statsLease, do.advancedSysSessionPool,
+-		&do.sysProcesses, nil, do.NextConnID, do.ReleaseConnID)
++		&do.sysProcesses, nil, do.NextConnID, do.ReleaseConnID, nil)
+ 	if err != nil {
+ 		return err
+ 	}
 ```
 
-**File**: `pkg/ddl/BUILD.bazel` (modified, +3/-0)
+**File**: `pkg/domain/domain.go` (modified, +19/-0)
 ```diff
-@@ -14,6 +14,7 @@ go_library(
-         "action_spec.go",
-         "add_column.go",
-         "affinity.go",
-+        "affinity_reconcile.go",
-         "backfill_metrics.go",
-         "backfilling.go",
-         "backfilling_clean_s3.go",
-@@ -264,6 +265,7 @@ go_test(
-     srcs = [
-         "action_spec_test.go",
-         "affinity_internal_test.go",
-+        "affinity_reconcile_test.go",
-         "affinity_test.go",
-         "attributes_sql_test.go",
-         "backfill_metrics_test.go",
-@@ -405,6 +407,7 @@ go_test(
-         "//pkg/expression",
-         "//pkg/expression/exprstatic",
-         "//pkg/infoschema",
-+        "//pkg/infoschema/context",
-         "//pkg/infoschema/validatorapi",
-         "//pkg/ingestor/errdef",
-         "//pkg/ingestor/globalsort",
-```
-
-**File**: `pkg/ddl/affinity_internal_test.go` (modified, +289/-0)
-```diff
-@@ -18,18 +18,24 @@ import (
- 	"context"
- 	"fmt"
- 	"net/http"
-+	"sync/atomic"
- 	"testing"
- 	"time"
- 
-+	"github.com/ngaut/pools"
- 	"github.com/pingcap/errors"
- 	"github.com/pingcap/kvproto/pkg/keyspacepb"
-+	sess "github.com/pingcap/tidb/pkg/ddl/session"
- 	"github.com/pingcap/tidb/pkg/domain/affinity"
-+	"github.com/pingcap/tidb/pkg/infoschema"
-+	infoschemacontext "github.com/pingcap/tidb/pkg/infoschema/context"
- 	"github.com/pingcap/tidb/pkg/kv"
- 	"github.com/pingcap/tidb/pkg/meta"
- 	"github.com/pingcap/tidb/pkg/meta/model"
- 	"github.com/pingcap/tidb/pkg/parser/ast"
- 	"github.com/pingcap/tidb/pkg/parser/mysql"
- 	"github.com/pingcap/tidb/pkg/planner/core/resolve"
-+	"github.com/pingcap/tidb/pkg/sessionctx"
- 	"github.com/pingcap/tidb/pkg/testkit/testfailpoint"
- 	"github.com/pingcap/tidb/pkg/types"
- 	"github.com/pingcap/tidb/pkg/util/chunk"
-@@ -307,6 +313,289 @@ func TestCheckGCAffinityTopology(t *testing.T) {
- 	require.Equal(t, gcAffinityTopologyAllSupported, topo)
+@@ -92,6 +92,7 @@ import (
+ 	"github.com/pingcap/tidb/pkg/sessionctx/variable"
+ 	"github.com/pingcap/tidb/pkg/statistics/handle"
+ 	"github.com/pingcap/tidb/pkg/statistics/handle/autoanalyze"
++	"github.com/pingcap/tidb/pkg/statistics/handle/autoanalyze/exec"
+ 	statslogutil "github.com/pingcap/tidb/pkg/statistics/handle/logutil"
+ 	handleutil "github.com/pingcap/tidb/pkg/statistics/handle/util"
+ 	kvstore "github.com/pingcap/tidb/pkg/store"
+@@ -249,6 +250,10 @@ type Domain struct {
+ 	// extWorkloadMgr coordinates background workloads such as TTL with the
+ 	// external workload controller in Starter deployments.
+ 	extWorkloadMgr extworkload.Manager
++
++	// newAutoAnalyzeDispatcher creates the dispatcher that the stats handle uses to run
++	// auto-analyze statements as DXF tasks. It is nil when the statements run on this node only.
++	newAutoAnalyzeDispatcher exec.NewDispatcherFunc
  }
  
-+func TestAffinityApplyInFlightJobRow(t *testing.T) {
-+	t.Run("flashback cluster skips entire round", func(t *testing.T) {
-+		prot := newInFlightAffinityProtection()
-+		require.NoError(t, applyInFlightJobRow(model.ActionFlashbackCluster, "0", "0", prot))
-+		require.True(t, prot.skipRound)
-+	})
-+
-+	t.Run("comma-separated table_ids protect all objects and suppress repair", func(t *testing.T) {
-+		prot := newInFlightAffinityProtection()
-+		require.NoError(t, applyInFlightJobRow(model.ActionTruncateTable, "10", "300,301", prot))
-+		require.False(t, prot.skipRound)
-+		require.False(t, prot.skipDeletion)
-+		require.Contains(t, prot.activeTableIDs, int64(300))
-+		require.Contains(t, prot.activeTableIDs, int64(301))
-+		require.True(t, prot.isOwnerMutating(expectedGroupOwner{schemaID: 10, tableID: 300}))
-+		require.True(t, prot.isOwnerMutating(expectedGroupOwner{schemaID: 10, tableID: 301}))
-+		require.False(t, prot.isOwnerMutating(expectedGroupOwner{schemaID: 10, tableID: 302}))
-+	})
-+
-+	t.Run("multi-table actions without table_ids skip deletion and mark schema mutating", func(t *testing.T) {
-+		for _, tc := range []struct {
-+			name            string
-+			tp              model.ActionType
-+			schemaIDs       string
-+			tableIDs        string
-+			expectMutSchema bool
-+		}{
-+			{name: "drop_schema_zero", tp: model.ActionDropSchema, schemaIDs: "60", tableIDs: "0", expectMutSchema: true},
-+			{name: "create_tables_empty", tp: model.ActionCreateTables, schemaIDs: "60,61", tableIDs: "", expectMutSchema: true},
-+			{name: "recover_schema_zero", tp: model.ActionRecoverSchema, schemaIDs: "0", tableIDs: "0", expectMutSchema: false},
-+		} {
-+			t.Run(tc.name, func(t *testing.T) {
-+				prot := newInFlightAffinityProtection()
-+				require.NoError(t, applyInFlightJobRow(tc.tp, tc.schemaIDs, tc.tableIDs, prot))
-+				require.True(t, prot.skipDeletion)
-+				if tc.expectMutSchema {
-+					require.Contains(t, prot.mutatingSchemaIDs, int64(60))
-+					require.True(t, prot.isOwnerMutating(expectedGroupOwner{schemaID: 60, tableID: 999}))
-+				}
-+			})
-+		}
-+	})
-+
-+	t.Run("unrelated zero-table-id and partitioning reorg actions do not skip global deletion", func(t *testing.T) {
-+		for _, tc := range []struct {
-+			name      string
-+			tp        model.ActionType
-+			schemaIDs string
-+			tableIDs  string
-+			wantTID   int64
-+		}{
-+			{name: "create_schema", tp: model.ActionCreateSchema, schemaIDs: "70", tableIDs: "0"},
-+			{name: "create_resource_group", tp: model.ActionCreateResourceGroup, schemaIDs: "0", tableIDs: "0"},
-+			{name: "create_placement_policy", tp: model.ActionCreatePlacementPolicy, schemaIDs: "0", tableIDs: "0"},
-+			{name: "modify_schema_charset", tp: model.ActionModifySchemaCharsetAndCollate, schemaIDs: "70", tableIDs: "0"},
-+			{name: "alter_table_partitioning", tp: model.ActionAlterTablePartitioning, schemaIDs: "70", tableIDs: "700", wantTID: 700},
-+			{name: "remove_partitioning", tp: model.ActionRemovePartitioning, schemaIDs: "70", tableIDs: "700", wantTID: 700},
-+		} {
-+			t.Run(tc.name, func(t *testing.T) {
-+				prot := newInFlightAffinityProtection()
-+				require.NoError(t, applyInFlightJobRow(tc.tp, tc.schemaIDs, tc.tableIDs, prot))
-+				require.False(t, prot.skipDeletion)
-+				require.Empty(t, prot.mutatingSchemaIDs)
-+				if tc.wantTID > 0 {
-+					require.Contains(t, prot.activeTableIDs, tc.wantTID)
-+				}
-+			})
-+		}
-+	})
-+
-+	t.Run("malformed schema_ids or table_ids fails closed", func(t *testing.T) {
-+		for _, tc := range []struct {
-+			schemaIDs string
-+			tableIDs  string
-+		}{
-+			{schemaIDs: "1", tableIDs: "abc"},
-+			{schemaIDs: "1", tableIDs: "100,"},
-+			{schemaIDs: "bad", tableIDs: "100"},
-+		} {
-+			prot := newInFlightAffinityProtection()
-+			require.Error(t, applyInFlightJobRow(model.ActionCreateTable, tc.schemaIDs, tc.tableIDs, prot))
-+		}
-+	})
+ var _ sqlsvrapi.Server = (*Domain)(nil)
+@@ -1087,6 +1092,12 @@ func (do *Domain) SetExternalWorkloadManager(manager extworkload.Manager) {
+ 	do.extWorkloadMgr = manager
+ }
+ 
++// SetAutoAnalyzeDispatcher installs the function that creates the dispatcher of the auto-analyze
++// statements. Call it before the stats handle is created.
++func (do *Domain) SetAutoAnalyzeDispatcher(newDispatcher exec.NewDispatcherFunc) {
++	do.newAutoAnalyzeDispatcher = newDispatcher
 +}
 +
-+// AffinityReconcilerConfigForTest configures an affinityReconciler in tests.
-+type AffinityReconcilerConfigForTest struct {
-+	Codec    tikv.Codec
-+	IsOwner  func() bool
-+	MinJobID func() int64
+ // ExternalWorkloadManager returns the external workload manager for this domain.
+ func (do *Domain) ExternalWorkloadManager() extworkload.Manager {
+ 	return do.extWorkloadMgr
+@@ -2064,6 +2075,7 @@ func (do *Domain) CreateStatsHandle(ctx context.Context) error {
+ 		do.ddlNotifier,
+ 		do.NextConnID,
+ 		do.ReleaseConnID,
++		do.newAutoAnalyzeDispatcher,
+ 	)
+ 	if err != nil {
+ 		return err
+@@ -2108,6 +2120,7 @@ func (do *Domain) UpdateTableStatsLoop() error {
+ 		do.ddlNotifier,
+ 		do.NextConnID,
+ 		do.ReleaseConnID,
++		do.newAutoAnalyzeDispatcher,
+ 	)
+ 	if err != nil {
+ 		return err
+@@ -3099,6 +3112,12 @@ func (do *Domain) StopAutoAnalyze() {
+ 	do.stopAutoAnalyze.Store(true)
+ }
+ 
++// AutoAnalyzeStopped reports whether StopAutoAnalyze was called. A graceful shutdown calls
++// StopAutoAnalyze before it kills the sys processes, so a killed process can see the shutdown.
++func (do *Domain) AutoAnalyzeStopped() bool {
++	return do.stopAutoAnalyze.Load()
 +}
++
+ // InitInstancePlanCache initializes the instance level plan cache for this Domain.
+ func (do *Domain) InitInstancePlanCache() {
+ 	hardLimit := vardef.InstancePlanCacheMaxMemSize.Load()
 ```
 
-**File**: `pkg/ddl/affinity_reconcile.go` (added, +869/-0)
+**File**: `pkg/dxf/autoanalyze/BUILD.bazel` (added, +69/-0)
 ```diff
-@@ -0,0 +1,869 @@
+@@ -0,0 +1,69 @@
++load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
++
++go_library(
++    name = "autoanalyze",
++    srcs = [
++        "dispatch.go",
++        "proto.go",
++        "scheduler.go",
++        "task_executor.go",
++    ],
++    importpath = "github.com/pingcap/tidb/pkg/dxf/autoanalyze",
++    visibility = ["//visibility:public"],
++    deps = [
++        "//pkg/domain",
++        "//pkg/dxf/framework/handle",
++        "//pkg/dxf/framework/proto",
++        "//pkg/dxf/framework/scheduler",
++        "//pkg/dxf/framework/storage",
++        "//pkg/dxf/framework/taskexecutor",
++        "//pkg/dxf/framework/taskexecutor/execute",
++        "//pkg/infoschema",
++        "//pkg/kv",
++        "//pkg/meta/model",
++        "//pkg/sessionctx",
++        "//pkg/sessionctx/sysproctrack",
++        "//pkg/statistics",
++        "//pkg/statistics/handle/autoanalyze/exec",
++        "//pkg/statistics/handle/logutil",
++        "//pkg/statistics/handle/types",
++        "//pkg/statistics/handle/util",
++        "//pkg/util/intest",
++        "//pkg/util/logutil",
++        "//pkg/util/sqlescape",
++        "@com_github_google_uuid//:uuid",
++        "@com_github_pingcap_errors//:errors",
++        "@com_github_pingcap_failpoint//:failpoint",
++        "@org_uber_go_zap//:zap",
++    ],
++)
++
++go_test(
++    name = "autoanalyze_test",
++    timeout = "short",
++    srcs = [
++        "dispatch_test.go",
++        "export_test.go",
++    ],
++    embed = [":autoanalyze"],
++    flaky = True,
++    shard_count = 2,
++    deps = [
++        "//pkg/config/kerneltype",
++        "//pkg/dxf/framework/handle",
++        "//pkg/dxf/framework/proto",
++        "//pkg/dxf/framework/taskexecutor",
++        "//pkg/kv",
++        "//pkg/parser/ast",
++        "//pkg/resourcegroup/runaway",
++        "//pkg/sessionctx",
++        "//pkg/sessionctx/vardef",
++        "//pkg/statistics",
++        "//pkg/statistics/handle/autoanalyze/exec",
++        "//pkg/statistics/handle/ddl/testutil",
++        "//pkg/statistics/handle/util",
++        "//pkg/testkit",
++        "//pkg/testkit/testfailpoint",
++        "@com_github_stretchr_testify//require",
++    ],
++)
+```
+
+**File**: `pkg/dxf/autoanalyze/OWNERS` (added, +13/-0)
+```diff
+@@ -0,0 +1,13 @@
++# See the OWNERS docs at https://go.k8s.io/owners
++options:
++  no_parent_owners: true
++filters:
++  "(^|/)BUILD\\.bazel$":
++    approvers:
++      - sig-community-approvers
++  ".*":
++    approvers:
++      - sig-approvers-stats
++    labels:
++      - sig/planner
++      - component/statistics
+```
+
+**File**: `pkg/dxf/autoanalyze/dispatch.go` (added, +346/-0)
+```diff
+@@ -0,0 +1,346 @@
 +// Copyright 2026 PingCAP, Inc.
 +//
 +// Licensed under the Apache License, Version 2.0 (the "License");
@@ -2174,182 +2165,136 @@ close pingcap/tidb#72061
 +// See the License for the specific language governing permissions and
 +// limitations under the License.
 +
-+package ddl
++package autoanalyze
 +
 +import (
 +	"context"
-+	"encoding/hex"
-+	stderrors "errors"
++	"encoding/json"
 +	"fmt"
-+	"net/http"
-+	"slices"
-+	"strconv"
-+	"strings"
-+	"sync"
 +	"time"
 +
++	"github.com/google/uuid"
 +	"github.com/pingcap/errors"
 +	"github.com/pingcap/failpoint"
-+	"github.com/pingcap/tidb/pkg/ddl/label"
-+	"github.com/pingcap/tidb/pkg/ddl/logutil"
-+	sess "github.com/pingcap/tidb/pkg/ddl/session"
-+	"github.com/pingcap/tidb/pkg/domain/affinity"
++	"github.com/pingcap/tidb/pkg/dxf/framework/handle"
++	"github.com/pingcap/tidb/pkg/dxf/framework/proto"
++	"github.com/pingcap/tidb/pkg/dxf/framework/scheduler"
++	"github.com/pingcap/tidb/pkg/dxf/framework/storage"
++	"github.com/pingcap/tidb/pkg/dxf/framework/taskexecutor"
 +	"github.com/pingcap/tidb/pkg/infoschema"
-+	infoschemacontext "github.com/pingcap/tidb/pkg/infoschema/context"
 +	"github.com/pingcap/tidb/pkg/kv"
-+	"github.com/pingcap/tidb/pkg/meta"
 +	"github.com/pingcap/tidb/pkg/meta/model"
-+	"github.com/pingcap/tidb/pkg/metrics"
 +	"github.com/pingcap/tidb/pkg/sessionctx"
-+	"github.com/pingcap/tidb/pkg/tablecodec"
-+	"github.com/pingcap/tidb/pkg/util"
-+	tikv "github.com/tikv/client-go/v2/tikv"
-+	pdhttp "github.com/tikv/pd/client/http"
++	"github.com/pingcap/tidb/pkg/sessionctx/sysproctrack"
++	statslogutil "github.com/pingcap/tidb/pkg/statistics/handle/logutil"
++	statstypes "github.com/pingcap/tidb/pkg/statistics/handle/types"
++	statsutil "github.com/pingcap/tidb/pkg/statistics/handle/util"
++	"github.com/pingcap/tidb/pkg/util/intest"
++	"github.com/pingcap/tidb/pkg/util/sqlescape"
 +	"go.uber.org/zap"
 +)
 +
 +const (
-+	affinityReconcileInterval  = 5 * time.Minute
-+	affinityReconcileTimeout   = 30 * time.Second
-+	affinityReconcileBatchSize = 100
-+	loadAllGCDeleteRangeQuery  = "SELECT HIGH_PRIORITY start_key, end_key FROM mysql.gc_delete_range"
++	// cancelRetryInterval is how long to wait before trying to cancel a task again.
++	cancelRetryInterval = time.Second
++	// cancelWaitTimeout is how long a killed statement waits for the end of its task. DXF stops a
++	// cancelled task within seconds; the limit ends the wait if this node cannot read the task.
++	cancelWaitTimeout = 10 * time.Second
 +)
 +
-+type parsedPDGroup struct {
-+	id          string
-+	tableID     int64
-+	partitionID int64
-+	isPartition bool
-+	rangeCount  int
++// waitingProcess is implemented by the sessions that can show a statement while they only wait
++// for the task that runs it.
++type waitingProcess interface {
++	ForgetLastStatement()
++	ShowAsRunning(sql string) (done func())
 +}
 +
-+type expectedGroupOwner struct {
-+	schemaID int64
-+	tableID  int64
++// Register registers the auto-analyze task type to DXF.
++func Register() {
++	scheduler.RegisterSchedulerFactory(proto.AutoAnalyze,
++		func(ctx context.Context, task *proto.Task, param scheduler.Param) scheduler.Scheduler {
++			return newScheduler(ctx, task, param)
++		},
++	)
++	taskexecutor.RegisterTaskType(proto.AutoAnalyze,
++		func(ctx context.Context, task *proto.Task, param taskexecutor.Param) taskexecutor.TaskExecutor {
++			return newTaskExecutor(ctx, task, param)
++		},
++	)
 +}
 +
-+type inFlightAffinityProtection struct {
-+	skipRound         bool
-+	skipDeletion      bool
-+	activeTableIDs    map[int64]struct{}
-+	mutatingSchemaIDs map[int64]struct{}
++// Dispatcher runs the auto-analyze statements of a stats handle as DXF tasks.
++type Dispatcher struct {
++	statsCache       statstypes.StatsCacheLoader
++	procIDs          statsutil.AutoAnalyzeProcIDGenerator
++	sysProcTracker   sysproctrack.Tracker
++	killedByShutdown func() bool
 +}
 +
-+func newInFlightAffinityProtection() *inFlightAffinityProtection {
-+	return &inFlightAffinityProtection{
-+		activeTableIDs:    make(map[int64]struct{}),
-+		mutatingSchemaIDs: make(map[int64]struct{}),
++// NewDispatcher creates a Dispatcher. The dispatcher tracks each wait in sysProcTracker under an ID
++// from procIDs, and loads the new stats into statsCache after a task succeeds. After a kill for
++// which killedByShutdown reports true, it leaves the task running.
++func NewDispatcher(
++	statsCache statstypes.StatsCacheLoader,
++	procIDs statsutil.AutoAnalyzeProcIDGenerator,
++	sysProcTracker sysproctrack.Tracker,
++	killedByShutdown func() bool,
++) *Dispatcher {
++	return &Dispatcher{
++		statsCache:       statsCache,
++		procIDs:          procIDs,
++		sysProcTracker:   sysProcTracker,
++		killedByShutdown: killedByShutdown,
 +	}
 +}
 +
-+func (p *inFlightAffinityProtection) isOwnerMutating(owner expectedGroupOwner) bool {
-+	if _, ok := p.activeTableIDs[owner.tableID]; ok {
-+		return true
++// Dispatch implements exec.Dispatcher.
++func (d *Dispatcher) Dispatch(
++	sctx sessionctx.Context,
++	tableID int64,
++	sql string,
++	params ...any,
++) error {
++	tblInfo, ok := sctx.GetLatestInfoSchema().TableInfoByID(tableID)
++	if !ok {
++		return errors.Errorf("table %d does not exist", tableID)
 +	}
-+	if owner.schemaID > 0 {
-+		_, ok := p.mutatingSchemaIDs[owner.schemaID]
-+		return ok
++	taskMeta, err := newTaskMeta(tblInfo, sql, params)
++	if err != nil {
++		return err
 +	}
-+	return false
++	return runAsTask(sctx, d.statsCache, d.procIDs, d.sysProcTracker, d.killedByShutdown, taskMeta)
 +}
 +
-+type reconcileSnapshot struct {
-+	schemaSynced   bool
-+	schemaVersion  int64
-+	inFlight       *inFlightAffinityProtection
-+	expectedGroups map[string][]pdhttp.AffinityGroupKeyRange
-+	expectedOwners map[string]expectedGroupOwner
-+	pendingGC      map[int64]struct{}
-+}
-+
-+func isGroupProtectedFromDeletion(
-+	info parsedPDGroup,
-+	expected map[string][]pdhttp.AffinityGroupKeyRange,
-+	inFlight *inFlightAffinityProtection,
-+	pendingGC map[int64]struct{},
-+) bool {
-+	if _, ok := expected[info.id]; ok {
-+		return true
++// runAsTask runs the statement as a DXF task and waits for it as an auto-analyze process,
++// so that the slot of tidb_auto_analyze_concurrency stays taken and a kill reaches the task.
++func runAsTask(
++	sctx sessionctx.Context,
++	statsCache statstypes.StatsCacheLoader,
++	procIDs statsutil.AutoAnalyzeProcIDGenerator,
++	sysProcTracker sysproctrack.Tracker,
++	killedByShutdown func() bool,
++	taskMeta *TaskMeta,
++) error {
++	taskMgr, err := storage.GetDXFSvcTaskMgr()
++	if err != nil {
++		// DXF is not ready on this node yet. The priority queue analyzes the table again later.
++		return errors.Trace(err)
 +	}
-+	if _, ok := inFlight.activeTableIDs[info.tableID]; ok {
-+		return true
++	meta, err := json.Marshal(taskMeta)
++	if err != nil {
++		return errors.Trace(err)
 +	}
-+	if _, ok := pendingGC[info.tableID]; ok {
-+		return true
-+	}
-+	if info.isPartition {
-+		if _, ok := pendingGC[info.partitionID]; ok {
-+			return true
-+		}
-+	}
-+	return false
-+}
 +
-+func hasUnmatchedPDGroups(
-+	pdGroups map[string]parsedPDGroup,
-+	expectedGroups map[string][]pdhttp.AffinityGroupKeyRange,
-+	inFlight *inFlightAffinityProtection,
-+) bool {
-+	for _, info := range pdGroups {
-+		if !isGroupProtectedFromDeletion(info, expectedGroups, inFlight, nil) {
-+			return true
-+		}
-+	}
-+	return false
-+}
-+
-+func hasAffinityTables(is infoschema.InfoSchema) bool {
-+	if is == nil {
-+		return false
-+	}
-+	for _, res := range is.ListTablesWithSpecialAttribute(infoschemacontext.AffinityAttribute) {
-+		if len(res.TableInfos) > 0 {
-+			return true
-+		}
-+	}
-+	return false
-+}
-+
-+type contextSnapshot struct {
-+	kv.Snapshot
-+	ctx context.Context
-+}
-+
-+func (s contextSnapshot) Get(_ context.Context, k kv.Key, options ...kv.GetOption) (kv.ValueEntry, error) {
-+	return s.Snapshot.Get(s.ctx, k, options...)
-+}
-+
-+func (s contextSnapshot) BatchGet(_ context.Context, keys []kv.Key, options ...kv.BatchGetOption) (map[string]kv.ValueEntry, error) {
-+	return s.Snapshot.BatchGet(s.ctx, keys, options...)
-+}
-+
-+// affinityReconciler periodically reconciles PD affinity groups against TiDB
-+// schema metadata on the DDL owner.
-+type affinityReconciler struct {
-+	store     kv.Storage
-+	infoCache *infoschema.InfoCache
-+	isOwner   func() bool
-+	minJobID  func() int64
-+	interval  time.Duration
-+	roundGate chan struct{}
-+
-+	bgMu       sync.Mutex
-+	bgDisabled bool
-+}
-+
-+func newAffinityReconciler(d *ddl) *affinityReconciler {
-+	var isOwner func() bool
-+	if d.ownerManager != nil {
-+		isOwner = d.ownerManager.IsOwner
-+	}
-+	return &affinityReconciler{
-+		store:     d.store,
-+		infoCache
++	sessVars := sctx.GetSessionVars()
++	procID := procIDs.AutoAnalyzeProcID()
++	defer procIDs.ReleaseAutoAnalyzeProcID(procID)
++	// The session still holds the runaway checker of its last sta
 ```
 
-**File**: `pkg/ddl/affinity_reconcile_test.go` (added, +1810/-0)
+**File**: `pkg/dxf/autoanalyze/dispatch_test.go` (added, +387/-0)
 ```diff
-@@ -0,0 +1,1810 @@
+@@ -0,0 +1,387 @@
 +// Copyright 2026 PingCAP, Inc.
 +//
 +// Licensed under the Apache License, Version 2.0 (the "License");
@@ -2364,458 +2309,146 @@ close pingcap/tidb#72061
 +// See the License for the specific language governing permissions and
 +// limitations under the License.
 +
-+package ddl_test
++package autoanalyze_test
 +
 +import (
-+	"bytes"
 +	"context"
-+	"encoding/hex"
++	"encoding/json"
 +	"fmt"
-+	"net/http"
 +	"slices"
-+	"strings"
-+	"sync"
 +	"sync/atomic"
 +	"testing"
 +	"time"
 +
-+	"github.com/pingcap/kvproto/pkg/keyspacepb"
 +	"github.com/pingcap/tidb/pkg/config/kerneltype"
-+	"github.com/pingcap/tidb/pkg/ddl"
-+	ddlutil "github.com/pingcap/tidb/pkg/ddl/util"
-+	"github.com/pingcap/tidb/pkg/domain"
-+	"github.com/pingcap/tidb/pkg/domain/affinity"
-+	"github.com/pingcap/tidb/pkg/infoschema"
-+	infoschemacontext "github.com/pingcap/tidb/pkg/infoschema/context"
++	"github.com/pingcap/tidb/pkg/dxf/autoanalyze"
++	"github.com/pingcap/tidb/pkg/dxf/framework/handle"
++	"github.com/pingcap/tidb/pkg/dxf/framework/proto"
++	"github.com/pingcap/tidb/pkg/dxf/framework/taskexecutor"
 +	"github.com/pingcap/tidb/pkg/kv"
-+	"github.com/pingcap/tidb/pkg/meta"
-+	"github.com/pingcap/tidb/pkg/meta/model"
 +	"github.com/pingcap/tidb/pkg/parser/ast"
++	"github.com/pingcap/tidb/pkg/resourcegroup/runaway"
 +	"github.com/pingcap/tidb/pkg/sessionctx"
-+	"github.com/pingcap/tidb/pkg/tablecodec"
++	"github.com/pingcap/tidb/pkg/sessionctx/vardef"
++	"github.com/pingcap/tidb/pkg/statistics"
++	"github.com/pingcap/tidb/pkg/statistics/handle/autoanalyze/exec"
++	statstestutil "github.com/pingcap/tidb/pkg/statistics/handle/ddl/testutil"
++	statsutil "github.com/pingcap/tidb/pkg/statistics/handle/util"
 +	"github.com/pingcap/tidb/pkg/testkit"
 +	"github.com/pingcap/tidb/pkg/testkit/testfailpoint"
-+	"github.com/pingcap/tidb/pkg/types"
 +	"github.com/stretchr/testify/require"
-+	"github.com/tikv/client-go/v2/oracle"
-+	tikv "github.com/tikv/client-go/v2/tikv"
-+	pdhttp "github.com/tikv/pd/client/http"
 +)
 +
-+type reconcilePDClient struct {
-+	pdhttp.Client
-+	mu              sync.Mutex
-+	groups          map[string]*pdhttp.AffinityGroupState
-+	ranges          map[string][]pdhttp.AffinityGroupKeyRange
-+	getAllErr       error
-+	getAllCalls     int
-+	createErr       error
-+	createCalls     [][]string
-+	deleteErr       error
-+	deleteErrOnceOn string
-+	deleteBatches   [][]string
-+	onAfterCreate   func(ids []string)
-+	onBeforeCreate  func(ids []string)
-+	onBeforeDelete  func(ids []string)
-+}
-+
-+func newReconcilePDClient() *reconcilePDClient {
-+	return &reconcilePDClient{
-+		groups: make(map[string]*pdhttp.AffinityGroupState),
-+		ranges: make(map[string][]pdhttp.AffinityGroupKeyRange),
++func TestAutoAnalyzeThroughDXF(t *testing.T) {
++	if kerneltype.IsNextGen() {
++		t.Skip("the next-gen kernel does not run auto-analyze statements as DXF tasks yet")
 +	}
-+}
-+
-+func (c *reconcilePDClient) seedGroupWithRanges(id string, ranges []pdhttp.AffinityGroupKeyRange) {
-+	c.mu.Lock()
-+	defer c.mu.Unlock()
-+	c.groups[id] = &pdhttp.AffinityGroupState{
-+		AffinityGroup: pdhttp.AffinityGroup{ID: id},
-+		RangeCount:    len(ranges),
-+	}
-+	c.ranges[id] = slices.Clone(ranges)
-+}
-+
-+func rangesOverlap(a, b pdhttp.AffinityGroupKeyRange) bool {
-+	return bytes.Compare(a.StartKey, b.EndKey) < 0 && bytes.Compare(b.StartKey, a.EndKey) < 0
-+}
-+
-+func (c *reconcilePDClient) seedGroup(ids ...string) {
-+	c.mu.Lock()
-+	defer c.mu.Unlock()
-+	for _, id := range ids {
-+		c.groups[id] = &pdhttp.AffinityGroupState{
-+			AffinityGroup: pdhttp.AffinityGroup{ID: id},
-+			RangeCount:    1,
-+		}
-+	}
-+}
-+
-+func (c *reconcilePDClient) seedGroupWithRangeCount(id string, rangeCount int) {
-+	c.mu.Lock()
-+	defer c.mu.Unlock()
-+	c.groups[id] = &pdhttp.AffinityGroupState{
-+		AffinityGroup: pdhttp.AffinityGroup{ID: id},
-+		RangeCount:    rangeCount,
-+	}
-+}
-+
-+func (c *reconcilePDClient) seedNilGroup(id string) {
-+	c.mu.Lock()
-+	defer c.mu.Unlock()
-+	c.groups[id] = nil
-+}
-+
-+func (c *reconcilePDClient) hasGroup(id string) bool {
-+	c.mu.Lock()
-+	defer c.mu.Unlock()
-+	st, ok := c.groups[id]
-+	return ok && st != nil
-+}
-+
-+func (c *reconcilePDClient) groupPolicy(id string) string {
-+	c.mu.Lock()
-+	defer c.mu.Unlock()
-+	if st, ok := c.groups[id]; ok && st != nil {
-+		return st.BalancePolicy
-+	}
-+	return ""
-+}
-+
-+func (c *reconcilePDClient) deleteGroupDirect(ids ...string) {
-+	c.mu.Lock()
-+	defer c.mu.Unlock()
-+	for _, id := range ids {
-+		delete(c.groups, id)
-+		delete(c.ranges, id)
-+	}
-+}
-+
-+func (c *reconcilePDClient) snapshotCalls() (getAllCalls int, createCalls, deleteBatches [][]string) {
-+	c.mu.Lock()
-+	defer c.mu.Unlock()
-+	getAllCalls = c.getAllCalls
-+	createCalls = make([][]string, len(c.createCalls))
-+	for i, batch := range c.createCalls {
-+		createCalls[i] = slices.Clone(batch)
-+	}
-+	deleteBatches = make([][]string, len(c.deleteBatches))
-+	for i, batch := range c.deleteBatches {
-+		deleteBatches[i] = slices.Clone(batch)
-+	}
-+	return getAllCalls, createCalls, deleteBatches
-+}
-+
-+func (c *reconcilePDClient) resetCalls() {
-+	c.mu.Lock()
-+	defer c.mu.Unlock()
-+	c.getAllCalls = 0
-+	c.createCalls = nil
-+	c.deleteBatches = nil
-+}
-+
-+func (c *reconcilePDClient) CreateAffinityGroups(_ context.Context, groups map[string][]pdhttp.AffinityGroupKeyRange, _ ...pdhttp.CreateAffinityGroupsOption) (map[string]*pdhttp.AffinityGroupState, error) {
-+	ids := make([]string, 0, len(groups))
-+	for id := range groups {
-+		ids = append(ids, id)
-+	}
-+	slices.Sort(ids)
-+
-+	c.mu.Lo
-```
-
-**File**: `pkg/ddl/affinity_test.go` (modified, +8/-1)
-```diff
-@@ -2451,8 +2451,12 @@ func (c *affinity404PDClient) BatchDeleteAffinityGroups(context.Context, []strin
- 	return c.notFoundErr()
- }
- 
-+func (c *affinity404PDClient) GetAffinityGroupsByPrefix(context.Context, string) (map[string]*pdhttp.AffinityGroupState, error) {
-+	return nil, c.notFoundErr()
-+}
-+
- func TestShowAffinityAndDDLOnOldPDWithoutAffinityAPI(t *testing.T) {
--	store := testkit.CreateMockStore(t)
 +	store, dom := testkit.CreateMockStoreAndDomain(t)
- 	tk := testkit.NewTestKit(t, store)
- 	tk.MustExec("use test")
- 	tk.MustExec("create table t_existing_aff(a int) affinity='table'")
-@@ -2471,6 +2475,9 @@ func TestShowAffinityAndDDLOnOldPDWithoutAffinityAPI(t *testing.T) {
- 	tk.MustContainErrMsg("create table t_new_aff(a int) affinity='table'", "404 page not found")
- 	tk.MustQuery("show tables like 't_new_aff'").Check(testkit.Rows())
- 	tk.MustContainErrMsg("alter table t_plain affinity='table'", "404 page not found")
++	tk := testkit.NewTestKit(t, store)
++	tk.MustExec("use test")
++	tk.MustExec("create table t (a int, index idx(a))")
++	tk.MustExec("insert into t values (1), (2), (3)")
++	exec.EnableDistTaskAutoAnalyze.Store(true)
++	defer exec.EnableDistTaskAutoAnalyze.Store(false)
++	// The stats owner has a service scope of its own, which the tasks must not follow.
++	vardef.ServiceScope.Store("stats-owner")
++	defer vardef.ServiceScope.Store("")
++	targetScope := ""
 +
-+	// Reconciler recognizes unsupported PD and skips silently without error.
-+	require.NoError(t, ddl.ReconcileAffinityOnceForTest(context.Background(), dom.DDL(), tk.Session()))
- }
- 
- func TestParseAffinityGroupID(t *testing.T) {
-```
-
-**File**: `pkg/ddl/ddl.go` (modified, +2/-0)
-```diff
-@@ -277,6 +277,7 @@ type ddl struct {
- 	minJobIDRefresher             *systable.MinJobIDRefresher
- 	eventPublishStore             notifier.Store
- 	storageClassTransitionManager *storageClassTransitionManager
-+	affinityReconciler            *affinityReconciler
- 
- 	executor     *executor
- 	jobSubmitter *JobSubmitter
-@@ -738,6 +739,7 @@ func newDDL(ctx context.Context, options ...Option) (*ddl, *executor) {
- 		eventPublishStore: opt.EventPublishStore,
- 	}
- 	d.storageClassTransitionManager = newStorageClassTransitionManager(d)
-+	d.affinityReconciler = newAffinityReconciler(d)
- 
- 	taskexecutor.RegisterTaskType(proto.Backfill,
- 		func(ctx context.Context, task *proto.Task, param taskexecutor.Param) taskexecutor.TaskExecutor {
-```
-
----
-
-### Incident Patch 2: `36e8a30e` (2026-12-17)
-**Commit Message**: planner, executor: avoid the sort for ORDER BY col IS NULL, col and CASE WHEN col IS NULL with an index (#72700)
-
-ref pingcap/tidb#72473
-
-**File**: `pkg/distsql/select_result.go` (modified, +4/-0)
-```diff
-@@ -208,6 +208,10 @@ func (ssr *sortedSelectResults) lessRow(rowI, rowJ chunk.Row) bool {
- 	for i, colIdx := range ssr.keyColumns {
- 		cmpFunc := ssr.compareFuncs[i]
- 		cmp := cmpFunc(rowI, colIdx, rowJ, colIdx)
-+		if ssr.byItems[i].NullsHigh && rowI.IsNull(colIdx) != rowJ.IsNull(colIdx) {
-+			// The compare function sorts NULL as the smallest value.
-+			cmp = -cmp
-+		}
- 		if ssr.byItems[i].Desc {
- 			cmp = -cmp
- 		}
-```
-
-**File**: `pkg/executor/builder.go` (modified, +2/-2)
-```diff
-@@ -1127,9 +1127,9 @@ func adaptiveLimitIndexLookupMayNeedMergeSort(indexLookup *IndexLookUpExecutor)
- 	if len(indexLookup.idxPlans) == 0 {
- 		return true
- 	}
--	// Correlated access can rebuild groupedRanges from GroupByColIdxs in Open.
-+	// Correlated access can rebuild groupedRanges from GroupByColIdxs and NullsHighColIdxs in Open.
- 	indexScan, ok := indexLookup.idxPlans[0].(*physicalop.PhysicalIndexScan)
--	return !ok || len(indexScan.GroupByColIdxs) > 0
-+	return !ok || len(indexScan.GroupByColIdxs) > 0 || len(indexScan.NullsHighColIdxs) > 0
- }
- 
- func (b *executorBuilder) buildPrepare(v *plannercore.Prepare) exec.Executor {
-```
-
-**File**: `pkg/executor/distsql.go` (modified, +12/-6)
-```diff
-@@ -326,8 +326,8 @@ func (e *IndexReaderExecutor) Open(ctx context.Context) error {
- 			return err
- 		}
- 		// Rebuild groupedRanges if it was originally set
--		if len(is.GroupByColIdxs) != 0 {
--			e.groupedRanges, err = plannercore.GroupRangesByCols(e.ranges, is.GroupByColIdxs)
-+		if len(is.GroupByColIdxs) != 0 || len(is.NullsHighColIdxs) != 0 {
-+			e.groupedRanges, err = plannercore.GroupRangesByCols(e.ranges, is.GroupByColIdxs, is.NullsHighColIdxs)
- 			if err != nil {
- 				return err
- 			}
-@@ -460,6 +460,10 @@ func (e *IndexReaderExecutor) open(ctx context.Context, kvRanges []kv.KeyRange)
- 		for _, kvReq := range kvReqs {
- 			result, err := e.SelectResult(ctx, e.dctx, kvReq, exec.RetTypes(e), getPhysicalPlanIDs(e.plans), e.ID())
- 			if err != nil {
-+				// e.result is not set yet, so Close cannot release these.
-+				for _, r := range results {
-+					_ = r.Close()
-+				}
- 				return err
- 			}
- 			results = append(results, result)
-@@ -631,8 +635,8 @@ func (e *IndexLookUpExecutor) Open(ctx context.Context) error {
- 			return err
- 		}
- 		// Rebuild groupedRanges if it was originally set
--		if len(is.GroupByColIdxs) != 0 {
--			e.groupedRanges, err = plannercore.GroupRangesByCols(e.ranges, is.GroupByColIdxs)
-+		if len(is.GroupByColIdxs) != 0 || len(is.NullsHighColIdxs) != 0 {
-+			e.groupedRanges, err = plannercore.GroupRangesByCols(e.ranges, is.GroupByColIdxs, is.NullsHighColIdxs)
- 			if err != nil {
- 				return err
- 			}
-@@ -877,8 +881,10 @@ func (e *IndexLookUpExecutor) startIndexWorker(ctx context.Context, initBatchSiz
- 	}
- 
- 	// When len(kvrange) = 1, no sorting is required,
--	// so remove byItems and non-necessary output columns
--	if len(kvRanges) == 1 {
-+	// so remove byItems and non-necessary output columns.
-+	// Keep them when the ranges depend on correlated columns: Apply reopens this executor
-+	// and the rebuilt ranges may form several groups that need the merge sort.
-+	if len(kvRanges) == 1 && !e.corColInAccess {
- 		e.dagPB.OutputOffsets = e.dagPB.OutputOffsets[len(e.byItems):]
- 		e.byItems = nil
- 	}
-```
-
-**File**: `pkg/executor/index_merge_reader.go` (modified, +2/-2)
-```diff
-@@ -213,7 +213,7 @@ func (e *IndexMergeReaderExecutor) rebuildRangeForCorCol() (err error) {
- 					return err
- 				}
- 				if len(x.GroupByColIdxs) > 0 {
--					x.GroupedRanges, err = plannercore.GroupRangesByCols(e.ranges[i], x.GroupByColIdxs)
-+					x.GroupedRanges, err = plannercore.GroupRangesByCols(e.ranges[i], x.GroupByColIdxs, nil)
- 					if err != nil {
- 						return err
- 					}
-@@ -224,7 +224,7 @@ func (e *IndexMergeReaderExecutor) rebuildRangeForCorCol() (err error) {
- 					return err
- 				}
- 				if len(x.GroupByColIdxs) > 0 {
--					x.GroupedRanges, err = plannercore.GroupRangesByCols(e.ranges[i], x.GroupByColIdxs)
-+					x.GroupedRanges, err = plannercore.GroupRangesByCols(e.ranges[i], x.GroupByColIdxs, nil)
- 					if err != nil {
- 						return err
- 					}
-```
-
-**File**: `pkg/executor/pkg_test.go` (modified, +3/-3)
-```diff
-@@ -391,7 +391,7 @@ func TestIndexReaderCorrelatedRangesReleaseOuterBuffer(t *testing.T) {
- 		require.NoError(t, err)
- 		require.Len(t, ranges, 1)
- 		require.Same(t, &outer.Column(0).GetBytes(0)[0], &ranges[0].LowVal[0].GetBytes()[0])
--		groupedRanges, err := plannercore.GroupRangesByCols(ranges, scan.GroupByColIdxs)
-+		groupedRanges, err := plannercore.GroupRangesByCols(ranges, scan.GroupByColIdxs, scan.NullsHighColIdxs)
- 		require.NoError(t, err)
- 		require.Same(t, ranges[0], groupedRanges[0][0])
- 		return &IndexReaderExecutor{
-@@ -437,7 +437,7 @@ func TestIndexLookUpCorrelatedRangesReleaseOuterBuffer(t *testing.T) {
- 				require.NoError(t, err)
- 				require.Len(t, ranges, 1)
- 				require.Same(t, &outer.Column(0).GetBytes(0)[0], &ranges[0].LowVal[0].GetBytes()[0])
--				groupedRanges, err := plannercore.GroupRangesByCols(ranges, scan.GroupByColIdxs)
-+				groupedRanges, err := plannercore.GroupRangesByCols(ranges, scan.GroupByColIdxs, scan.NullsHighColIdxs)
- 				require.NoError(t, err)
- 				return &IndexLookUpExecutor{
- 					BaseExecutorV2: exec.NewBaseExecutorV2(sctx.GetSessionVars(), nil, 0),
-@@ -516,7 +516,7 @@ func TestTableReaderCorrelatedRangesReleaseOuterBuffer(t *testing.T) {
- 		require.Len(t, ranges, 1)
- 		require.Same(t, &outer.Column(0).GetBytes(0)[0], &ranges[0].LowVal[0].GetBytes()[0])
- 		require.Same(t, ranges[0], scan.Ranges[0])
--		groupedRanges, err := plannercore.GroupRangesByCols(ranges, []int{0})
-+		groupedRanges, err := plannercore.GroupRangesByCols(ranges, []int{0}, nil)
- 		require.NoError(t, err)
- 		return &TableReaderExecutor{
- 			BaseExecutorV2: exec.NewBaseExecutorV2(sctx.GetSessionVars(), nil, 0),
-```
-
-**File**: `pkg/executor/table_reader.go` (modified, +1/-1)
-```diff
-@@ -275,7 +275,7 @@ func (e *TableReaderExecutor) Open(ctx context.Context) error {
- 		}
- 		// Rebuild groupedRanges if it was originally set
- 		if len(e.groupByColIdxs) != 0 {
--			e.groupedRanges, err = plannercore.GroupRangesByCols(e.ranges, e.groupByColIdxs)
-+			e.groupedRanges, err = plannercore.GroupRangesByCols(e.ranges, e.groupByColIdxs, nil)
- 			if err != nil {
- 				return err
- 			}
-```
-
-**File**: `pkg/executor/table_readers_required_rows_test.go` (modified, +39/-0)
-```diff
-@@ -31,6 +31,7 @@ import (
- 	"github.com/pingcap/tidb/pkg/parser/mysql"
- 	"github.com/pingcap/tidb/pkg/planner/core/base"
- 	"github.com/pingcap/tidb/pkg/planner/core/operator/physicalop"
-+	plannerutil "github.com/pingcap/tidb/pkg/planner/util"
- 	"github.com/pingcap/tidb/pkg/sessionctx"
- 	"github.com/pingcap/tidb/pkg/table/tables"
- 	"github.com/pingcap/tidb/pkg/types"
-@@ -222,6 +223,44 @@ func buildIndexReader(sctx sessionctx.Context) exec.Executor {
- 	return e
- }
- 
-+// closeTrackingSelectResult records whether it was closed.
-+type closeTrackingSelectResult struct {
-+	requiredRowsSelectResult
-+	closed bool
-+}
-+
-+func (r *closeTrackingSelectResult) Close() error {
-+	r.closed = true
-+	return nil
-+}
-+
-+// TestIndexReaderClosesResultsWhenMergeSortOpenFails checks that when the index
-+// reader opens one result per range group for the merge sort and a later
-+// request fails, the results opened so far are closed.
-+func TestIndexReaderClosesResultsWhenMergeSortOpenFails(t *testing.T) {
-+	sctx := defaultCtx()
-+	e := buildIndexReader(sctx).(*IndexReaderExecutor)
-+	var opened []*closeTrackingSelectResult
-+	e.selectResultHook = selectResultHook{func(context.Context, *distsqlctx.DistSQLContext, *kv.Request,
-+		[]*types.FieldType, []int) (distsql.SelectResult, error) {
-+		if len(opened) == 1 {
-+			return nil, errors.New("mock select error")
-+		}
-+		result := &closeTrackingSelectResult{}
-+		opened = append(opened, result)
-+		return result, nil
-+	}}
-+	e.byItems = []*plannerutil.ByItems{{Expr: &expression.Column{Index: 0, RetType: types.NewFieldType(mysql.TypeLonglong)}}}
-+	kvRanges := []kv.KeyRange{
-+		{StartKey: kv.Key("a"), EndKey: kv.Key("b")},
-+		{StartKey: kv.Key("c"), EndKey: kv.Key("d")},
++	ctx := context.Background()
++	h := dom.StatsHandle()
++	require.NoError(t, statstestutil.HandleNextDDLEventWithTxn(h))
++	tk.MustExec("flush stats_delta *.*")
++	require.NoError(t, h.Cache().Update(ctx, dom.InfoSchema()))
++	tbl, err := dom.InfoSchema().TableByName(ctx, ast.NewCIStr("test"), ast.NewCIStr("t"))
++	require.NoError(t, err)
++	tblInfo := tbl.Meta()
++	// autoAnalyze runs the statement the way the priority queue does.
++	runner := exec.NewRunner(h.ProcIDs(), dom.SysProcTracker(), autoanalyze.NewDispatcher(h.Cache(), h.ProcIDs(), dom.SysProcTracker(), dom.AutoAnalyzeStopped))
++	autoAnalyze := func(tableID int64, sql string, params ...any) bool {
++		var ok bool
++		require.NoError(t, statsutil.CallWithSCtx(h.Pool().SPool(), func(sctx sessionctx.Context) error {
++			ok = runner.AutoAnalyze(sctx, statistics.Version2, false, tableID, sql, params...)
++			return nil
++		}))
++		return ok
 +	}
-+	require.ErrorContains(t, e.open(context.Background(), kvRanges), "mock select error")
-+	require.Len(t, opened, 1)
-+	require.True(t, opened[0].closed)
-+	require.NoError(t, e.Close())
-+}
++	const allTasks = "select type, state, concurrency, target_scope, json_extract(extra_params, '$.non_preemptible') from mysql.tidb_global_task union all " +
++		"select type, state, concurrency, target_scope, json_extract(extra_params, '$.non_preemptible') from mysql.tidb_global_task_history"
++	const finishedJobs = "select count(*) from mysql.analyze_jobs " +
++		"where table_name = 't' and job_info like 'auto analyze%' and state = 'finished'"
++	succeededTask := fmt.Sprintf("AutoAnalyze succeed 1 %s true", targetScope)
++	statistics.AutoAnalyzeMinCnt = 0
++	defer func() {
++		statistics.AutoAnalyzeMinCnt = 1000
++	}()
++	// The scheduler has placed the task when it is about to create the subtask.
++	var placedBeforeSubtask atomic.Int64
++	testfailpoint.EnableCall(t, "github.com/pingcap/tidb/pkg/dxf/framework/scheduler/cancelBeforeUpdateTask", func(int64) {
++		placedBeforeSubtask.Store(int64(autoanalyze.PlacedTasks()))
++	})
 +
- func TestIndexReaderRequiredRows(t *testing.T) {
- 	maxChunkSize := defaultCtx().GetSessionVars().MaxChunkSize
- 	testCases := []struct {
++	// The statement can run on another node, which does not update the cache of the stats
++	// owner. The test has one node, so it drops the cache after the subtask to get that state.
++	const afterSubtask = "github.com/pingcap/tidb/pkg/dxf/framework/taskexecutor/afterRunSubtask"
++	testfailpoint.EnableCall(t, afterSubtask, func(taskexecutor.TaskExecutor, *error, context.Context) {
++		h.ClearForTest()
++	})
++
++	require.True(t, h.AutoAnalyze().HandleAutoAnalyze())
++	testfailpoint.Disable(t, afterSubtask)
++
++	// The statement went through DXF and succeeded there, as a non-preemptible task
++	// with one slot and outside the scope of the stats owner.
++	tk.MustQuery(allTasks).Check(testkit.Rows(succeededTask))
++	// The scheduler held a place for the task, and has released it.
++	require.EqualValues(t, 1, placedBeforeSubtask.Load())
++	require.Zero(t, autoanalyze.Pl
 ```
 
-**File**: `pkg/planner/cascades/old/implementation_rules.go` (modified, +5/-3)
+**File**: `pkg/dxf/autoanalyze/export_test.go` (added, +31/-0)
 ```diff
-@@ -300,7 +300,8 @@ func (*ImplSort) Match(expr *memo.GroupExpr, prop *property.PhysicalProperty) (m
- // generate a PhysicalSort.
- func (*ImplSort) OnImplement(expr *memo.GroupExpr, reqProp *property.PhysicalProperty) ([]memo.Implementation, error) {
- 	ls := expr.ExprNode.(*logicalop.LogicalSort)
--	if newProp, canUseNominal := physicalop.GetPropByOrderByItems(ls.ByItems); canUseNominal {
-+	// A pair of ISNULL(col), col items maps to one sort item, which this planner does not support.
-+	if newProp, canUseNominal := physicalop.GetPropByOrderByItems(ls.ByItems); canUseNominal && len(newProp.SortItems) == len(ls.ByItems) {
- 		newProp.ExpectedCnt = reqProp.ExpectedCnt
- 		ns := physicalop.NominalSort{}.Init(
- 			ls.SCtx(), expr.Group.Prop.Stats.ScaleByExpectCnt(ls.SCtx().GetSessionVars(), reqProp.ExpectedCnt), ls.QueryBlockOffset(), newProp)
-@@ -408,8 +409,9 @@ type ImplTopNAsLimit struct {
- // Match implements ImplementationRule Match interface.
- func (*ImplTopNAsLimit) Match(expr *memo.GroupExpr, prop *property.PhysicalProperty) (matched bool) {
- 	topN := expr.ExprNode.(*logicalop.LogicalTopN)
--	_, canUseLimit := physicalop.GetPropByOrderByItems(topN.ByItems)
--	return canUseLimit && physicalop.MatchItems(prop, topN.ByItems)
-+	// A pair of ISNULL(col), col items maps to one sort item, which this planner does not support.
-+	p, canUseLimit := physicalop.GetPropByOrderByItems(topN.ByItems)
-+	return canUseLimit && len(p.SortItems) == len(topN.ByItems) && physicalop.MatchItems(prop, topN.ByItems)
- }
- 
- // OnImplement implements ImplementationRule OnImplement interface.
+@@ -0,0 +1,31 @@
++// Copyright 2026 PingCAP, Inc.
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package autoanalyze
++
++var (
++	// OrderByUsedSlots exports orderByUsedSlots for test.
++	OrderByUsedSlots = orderByUsedSlots
++	// PlaceTask places a task the way the schedulers of this process do, for test.
++	PlaceTask = placed.place
++	// ReleaseTask releases the place of a task for test.
++	ReleaseTask = placed.release
++)
++
++// PlacedTasks returns the number of tasks that hold a place, for test.
++func PlacedTasks() int {
++	placed.mu.Lock()
++	defer placed.mu.Unlock()
++	return len(placed.nodes)
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #74903** (2026-12-17): planner, executor, statistics: resolve the analyze options once in the planner (@0xPoe)
-- **PR #74838** (2026-12-17): [release-8.5] planner: count each TiFlash late materialization filter column once (@AilinKid)
-- **PR #74837** (2026-12-17): ingestor: isolate local engine writer and simplify synchronization (@D3Hunter)
-- **PR #74831** (2026-12-17): executor, ddl: cast MV refresh results to target column types and require strict mode for SUM (@windtalker)
-- **PR #74826** (2026-12-17): mvservice: move a test that needs the intest tag into an intest file (@dveeden)
-- **PR #74814** (closed): [release-8.5] planner: reuse table revisions for plan cache snapshots without session overrides (@ti-chi-bot[bot])
+- **PR #74913** (closed): session, executor, stmtsummary, privilege, execdetails: reduce per-statement observation, summary, and privilege overhead (@dbsid)
+- **PR #74911** (closed): session, kv, domain, infoschema: reduce per-statement transaction lifecycle, ActiveStartTs, and MDL overhead (@dbsid)
+- **PR #74909** (closed): sessionctx, executor, variable, memory, chunk: pool and reset StmtContext, OOM actions, and chunk allocators across statements (@dbsid)
+- **PR #74908** (closed): executor, server: fast-path PointGet/HashAgg/Sort execution and pre-encoded binary result metadata (@dbsid)
+- **PR #74907** (closed): planner, stats, bindinfo: fast-path plan cache probe, stats version lookup, and empty binding skip (@dbsid)
+- **PR #74904** (closed): goruntime: pack RawMutex waiter count and fast-path single-runtime enter/leave (@dbsid)
 
 ---
 
@@ -2835,21 +2468,21 @@ ref pingcap/tidb#72473
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ddl: reconcile PD affinity groups in owner background loop
+## X. statistics, dxf: run auto-analyze statements as DXF tasks
 
 **RULE**:
-When implementing operations in `docs/agents/ddl/01-execution-flow.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/tidb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/domain/BUILD.bazel`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/tidb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `780ee75f`: ddl: reconcile PD affinity groups in owner background loop. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `41476dd4`: statistics, dxf: run auto-analyze statements as DXF tasks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/agents/ddl/01-execution-flow.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/domain/BUILD.bazel`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-- The owner also runs the stateless PD affinity reconciler (`affinity_reconcile.go`) on a 5-minute interval to reclaim orphaned PD affinity groups and recreate missing active ones without submitting DDL jobs.
+        "//pkg/statistics/handle/autoanalyze/exec",
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2859,7 +2492,7 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `780ee75f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `41476dd4` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

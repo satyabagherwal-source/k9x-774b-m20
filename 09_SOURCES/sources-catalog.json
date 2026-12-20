@@ -1295,8 +1295,8 @@
     "sourceUrl": "https://huggingface.co/abenzerps/Qwen-Image-2.1-Uncensored-Quantized",
     "sourceVersion": "hf-abenzerps-qwen-image-2.1-uncensored-quantized",
     "license": "Open-Source",
-    "contentHash": "34d03fe4c0e8a928d479a750c03025dee5c79716a61d569a5d5003e72cb4b09c",
-    "lastHarvestedAt": "2026-12-14T11:05:55.121Z",
+    "contentHash": "f0581b03e8622ac12af0ca7c38c626a2d13a657b9d637ab0144ace17c1738758",
+    "lastHarvestedAt": "2026-12-20T02:56:00.305Z",
     "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-quantized"
   },
   "iliyami-macsai": {
@@ -7103,10 +7103,10 @@
     "repository": "pingcap/tidb",
     "platform": "github",
     "sourceUrl": "https://github.com/pingcap/tidb",
-    "sourceVersion": "e237fccc",
+    "sourceVersion": "41476dd4",
     "license": "Apache-2.0",
-    "contentHash": "66942ec1d19ba3cc5a8e3cd7fc1a145466a66fae8223f0bb6987ced13eab1693",
-    "lastHarvestedAt": "2026-12-17T19:58:26.131Z",
+    "contentHash": "3b37b96197f9600ed2cf690ec97e50b4e3601c1575d17acb2f3bfba9da2e64c9",
+    "lastHarvestedAt": "2026-12-20T02:56:10.084Z",
     "learningId": "learn-github-pingcap-tidb"
   },
   "neondatabase-neon": {

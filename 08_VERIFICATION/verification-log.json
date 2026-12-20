@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-9EL0",
-    "timestamp": "2026-12-18T05:41:51.252Z",
-    "repository": "oracomputing/Inkling-2-Mini-Ora-GGUF",
-    "learningId": "learn-huggingface-oracomputing-inkling-2-mini-ora-gguf",
-    "contentHash": "5aae56126a88f5c8e1fe8a266d37362bbf76c9acfadd9ef79e1ba7fbac0f1bad",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-9GT7",
-    "timestamp": "2026-12-18T05:41:54.139Z",
-    "repository": "Orange-OpenSource/hurl",
-    "learningId": "learn-github-orange-opensource-hurl",
-    "contentHash": "fbc51f801a381a0423444d77b9592963c8931beb4211fe48e467a96384c22a9b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-9KRM",
     "timestamp": "2026-12-18T05:41:59.266Z",
     "repository": "bernaferrari/FigmaToCode",
@@ -7490,6 +7460,36 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
     "contentHash": "ff22668dbfb2019bd5ef2e9462117f69f2479c002caf7e5ad5bd032a7f456138",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-7TPO",
+    "timestamp": "2026-12-20T02:56:00.300Z",
+    "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
+    "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-quantized",
+    "contentHash": "f0581b03e8622ac12af0ca7c38c626a2d13a657b9d637ab0144ace17c1738758",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-819C",
+    "timestamp": "2026-12-20T02:56:10.080Z",
+    "repository": "pingcap/tidb",
+    "learningId": "learn-github-pingcap-tidb",
+    "contentHash": "3b37b96197f9600ed2cf690ec97e50b4e3601c1575d17acb2f3bfba9da2e64c9",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

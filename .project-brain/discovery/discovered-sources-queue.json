@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-20T02:05:33.665Z",
+  "updated_at": "2026-12-20T02:56:15.435Z",
   "stats": {
-    "total_discovered": 20652,
-    "approved_pending_harvest": 19654,
+    "total_discovered": 20653,
+    "approved_pending_harvest": 19655,
     "harvested_count": 0,
     "rejected_count": 998,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19611,
+      "COMMUNITY_AND_EXPERT": 19612,
       "OFFICIAL_DOCUMENTATION": 605,
       "STANDARDS_AND_SPECIFICATIONS": 245,
       "ENGINEERING_BLOGS": 12,
@@ -447388,6 +447388,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/feathersjs-feathers-learnings.md",
         "fileName": "feathersjs-feathers-learnings.md"
+      }
+    },
+    "SRC-98DBD7B965CB": {
+      "id": "SRC-98DBD7B965CB",
+      "url": "https://go.k8s.io/owners",
+      "title": "https://go.k8s.io/owners",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T02:56:15.434Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pingcap-tidb-learnings.md",
+        "fileName": "pingcap-tidb-learnings.md"
       }
     }
   }
