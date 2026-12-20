@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-20T09:51:41.435Z",
+  "updated_at": "2026-12-20T10:35:55.297Z",
   "statistics": {
-    "total_nodes": 1126,
+    "total_nodes": 1127,
     "total_edges": 391,
     "domain_distribution": {
       "D": 540,
       "M": 1,
-      "H": 299,
+      "H": 300,
       "J": 39,
       "K": 100,
       "L": 32,
@@ -25091,6 +25091,28 @@
       ],
       "created_at": "2026-12-20T09:51:41.435Z",
       "updated_at": "2026-12-20T09:51:41.435Z"
+    },
+    "DOM-H-19329AA6": {
+      "id": "DOM-H-19329AA6",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Host SIGSEGV on Null Pointer Dereference in `SkImage` Wrapper (BUG-SKIA-02)",
+      "summary": "The C++ JSI host object `JsiSkImage` held a null `sk_sp<SkImage>` pointer. Member method bindings like `width()` invoked `fImage->width()` d -> JSI C++ host wrappers must never assume the backing native reference (`sk_sp<T>`) is non-null. Null checks must guard every JSI property get",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://shopify-react-native-skia/shopify-react-native-skia-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-20T10:35:22.202Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (shopify-react-native-skia)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-20T10:35:55.297Z",
+      "updated_at": "2026-12-20T10:35:55.297Z"
     }
   },
   "edges": [

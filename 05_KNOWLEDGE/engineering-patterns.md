@@ -1198082,3 +1198082,360 @@ export class BadError extends Error {
 Instantiate the custom error: `const err = new NucleoidError("test")`. Assert that `err.stack?.startsWith("NucleoidError: test")` evaluates to `true` across V8/Node.js runtimes.
 
 ---
+
+
+---
+
+## 15123. Bounded Cross-Thread Wait with Cascading Timeout Bypass (Harvested from wcandillon/react-native-skia)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Bounded Cross-Thread Wait with Cascading Timeout Bypass",
+  "source": "wcandillon/react-native-skia",
+  "source_url": "https://github.com/Shopify/react-native-skia",
+  "source_version": "8fae13fa",
+  "license": "MIT",
+  "extracted_at": "2026-12-20T10:35:13.272Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-wcandillon-react-native-skia",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [wcandillon/react-native-skia](https://github.com/Shopify/react-native-skia) (Revision: `8fae13fa`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When a thread running critical platform lifecycle callbacks (such as UI threads or OS-mediated surface destruction hooks) must synchronize synchronously with a GPU/presentation worker thread, it **MUST NOT** use an unbounded `wait()`, and **MUST NOT** execute redundant waits once a timeout occurs. The caller **MUST** execute a bounded wait (`postAndWait(bound)`) that flags an atomic state variable (`_heldUp`) on timeout. Subsequent sync requests **MUST** bypass waiting immediately and queue asynchronously until the worker catches up and resets the flag.
+
+**WHY**:
+On platforms like Android, `surfaceDestroyed()` runs on the main thread and demands surface destruction. However, GPU pipeline compilation (e.g., Vulkan pipeline creation in Dawn/Graphite) can take hundreds of milliseconds. If multiple canvases unmount concurrently while the render thread is compiling shaders, executing individual 50ms waits for each canvas cascades into an aggregate delay exceeding 5000ms, triggering an Android ANR crash.
+
+**WHEN TO APPLY**:
+Any cross-thread synchronization pattern where an operating-system UI thread must block on an asynchronous graphics or I/O worker thread.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```cpp
+// Pattern derived from packages/skia/cpp/rnsurface/RenderThread.h
+#include <atomic>
+#include <chrono>
+#include <condition_variable>
+#include <functional>
+#include <memory>
+#include <mutex>
+
+class SafeRenderSync {
+public:
+  bool postAndWait(std::function<void()> task, std::chrono::nanoseconds bound) {
+    if (isCurrent()) {
+      post(std::move(task));
+      return false; // Prevent self-deadlock
+    }
+    // Fast-path bypass: if already held up, drop synchronous wait immediately
+    if (_heldUp.load(std::memory_order_acquire)) {
+      post(std::move(task));
+      return false;
+    }
+
+    struct WaitState {
+      std::mutex mtx;
+      std::condition_variable cv;
+      bool done{false};
+      std::atomic<bool> settled{false};
+    };
+
+    auto wait = std::make_shared<WaitState>();
+    post([this, wait, task = std::move(task)]() {
+      // If caller already timed out and settled, this task clears the held-up mark
+      if (wait->settled.exchange(true, std::memory_order_acq_rel)) {
+        _heldUp.store(false, std::memory_order_release);
+      }
+      task();
+      {
+        std::lock_guard<std::mutex> lock(wait->mtx);
+        wait->done = true;
+      }
+      wait->cv.notify_all();
+    });
+
+    std::unique_lock<std::mutex> lock(wait->mtx);
+    const bool ran = wait->cv.wait_for(lock, bound, [&]() { return wait->done; });
+    if (ran) {
+      return true;
+    }
+
+    // Mark held-up to shield following canvases from ANR
+    _heldUp.store(true, std::memory_order_release);
+    if (wait->settled.exchange(true, std::memory_order_acq_rel)) {
+      // Race check: task completed during timeout handling
+      _heldUp.store(false, std::memory_order_release);
+    }
+    return false;
+  }
+
+  void post(std::function<void()> task);
+  bool isCurrent() const;
+
+private:
+  std::atomic<bool> _heldUp{false};
+};
+```
+
+**NEGATIVE CONSTRAINT**:
+```cpp
+// CRITICAL DEFECT: Unbounded or naive linear waiting on GPU thread
+void onSurfaceDestroyedBad(std::function<void()> cleanupTask) {
+  // ANTI-PATTERN: If GPU worker is locked compiling shaders, main thread
+  // hangs forever -> OS kills app via Watchdog / ANR.
+  std::mutex m;
+  std::condition_variable cv;
+  bool done = false;
+  
+  worker.post([&]() {
+    cleanupTask();
+    std::lock_guard<std::mutex> lock(m);
+    done = true;
+    cv.notify_one();
+  });
+  
+  std::unique_lock<std::mutex> lock(m);
+  cv.wait(lock, [&]() { return done; }); // FATAL DEADLOCK RISK
+}
+```
+
+**VERIFICATION METHOD**:
+Run unit tests simulating a slow worker (e.g., sleep 200ms) with multiple concurrent calls to `postAndWait(..., 50ms)`. Assert that the first invocation times out after 50ms, while subsequent calls return immediately (`false`), resulting in an aggregate blocking time strictly under 60ms across all callers.
+
+---
+
+
+---
+
+## 15124. High-Bit-Depth Display Buffer Quantization Prevention (Harvested from wcandillon/react-native-skia)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "High-Bit-Depth Display Buffer Quantization Prevention",
+  "source": "wcandillon/react-native-skia",
+  "source_url": "https://github.com/Shopify/react-native-skia",
+  "source_version": "8fae13fa",
+  "license": "MIT",
+  "extracted_at": "2026-12-20T10:35:14.309Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-wcandillon-react-native-skia",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [wcandillon/react-native-skia](https://github.com/Shopify/react-native-skia) (Revision: `8fae13fa`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When rendering high bit-depth Wide Gamut SDR or HDR graphics across hybrid mobile platforms, you **MUST NOT** use a 16-bit floating-point buffer (`RGBA16Float`) on Android. You **MUST** branch texture formats by OS: use `RGBA16Float` with extended sRGB color spaces on Apple platforms, and use packed 10-bit integer format `RGB10A2Unorm` (`kRGBA_1010102_SkColorType`) on Android.
+
+**WHY**:
+Android's system compositor (`SurfaceFlinger`) quantizes SDR `float16` buffers during display composition passes, destroying gradients and introducing visible banding artifacts. In contrast, `RGBA_1010102` hardware buffers retain full 10-bit precision throughout composition and enable direct scanout to 10-bit display panels without quantization.
+
+**WHEN TO APPLY**:
+Any native graphics engine targeting Android and iOS rendering high-dynamic-range, smooth gradients, or P3 Wide Gamut color profiles via Dawn, Vulkan, or Metal.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```cpp
+// Pattern derived from packages/skia/cpp/rnskia/RNDawnUtils.h
+#include "include/core/SkColorType.h"
+#include "webgpu/webgpu_cpp.h"
+
+#ifdef __APPLE__
+static const SkColorType HighBitDepthColorType = kRGBA_F16_SkColorType;
+static const wgpu::TextureFormat HighBitDepthTextureFormat = wgpu::TextureFormat::RGBA16Float;
+#else
+// Android SurfaceFlinger preserves 10-bit unorm without quantizing
+static const SkColorType HighBitDepthColorType = kRGBA_1010102_SkColorType;
+static const wgpu::TextureFormat HighBitDepthTextureFormat = wgpu::TextureFormat::RGB10A2Unorm;
+#endif
+
+inline wgpu::TextureFormat resolveTextureFormat(SkColorType colorType) {
+  switch (colorType) {
+    case kBGRA_8888_SkColorType:
+      return wgpu::TextureFormat::BGRA8Unorm;
+    case kRGBA_8888_SkColorType:
+      return wgpu::TextureFormat::RGBA8Unorm;
+    case kRGBA_F16_SkColorType:
+      return wgpu::TextureFormat::RGBA16Float;
+    case kRGBA_1010102_SkColorType:
+      return wgpu::TextureFormat::RGB10A2Unorm;
+    default:
+#ifdef __APPLE__
+      return wgpu::TextureFormat::BGRA8Unorm;
+#else
+      return wgpu::TextureFormat::RGBA8Unorm;
+#endif
+  }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```cpp
+// ANTI-PATTERN: Uniformly selecting RGBA16Float across all mobile targets
+static const wgpu::TextureFormat HighBitDepthFormat = wgpu::TextureFormat::RGBA16Float;
+// Result on Android: SurfaceFlinger drops color precision during composition,
+// causing extreme banding in low-contrast gradients.
+```
+
+**VERIFICATION METHOD**:
+Automated GPU pipeline inspector test verifying `VkFormat` on Android devices: assert that the swapchain surface format is `VK_FORMAT_A2R10G10B10_UNORM_PACK32` when high bit depth is requested.
+
+---
+
+
+---
+
+## 15125. Static Worker / Logging Process-Lifetime Leakage (Harvested from wcandillon/react-native-skia)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Static Worker / Logging Process-Lifetime Leakage",
+  "source": "wcandillon/react-native-skia",
+  "source_url": "https://github.com/Shopify/react-native-skia",
+  "source_version": "8fae13fa",
+  "license": "MIT",
+  "extracted_at": "2026-12-20T10:35:15.380Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-wcandillon-react-native-skia",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [wcandillon/react-native-skia](https://github.com/Shopify/react-native-skia) (Revision: `8fae13fa`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+Background worker loops and native logging aggregators that run continuously for the entire application lifecycle **MUST** be allocated on the heap via `new` and explicitly detached or leaked. They **MUST NOT** rely on C++ standard static destruction (`static RNSkWorker instance;`).
+
+**WHY**:
+During application termination on POSIX/Android/Darwin, the runtime executes static destructors in arbitrary order. If a static background worker tries to join its thread in its destructor, but other interdependent subsystems (allocators, condition variables, logging primitives) have already been torn down, the process deadlocks on exit or crashes with a segmentation violation (`SEGV_MAPERR`).
+
+**WHEN TO APPLY**:
+C++ singleton background worker threads, thread pools, and crash/warning ring buffers across shared dynamic libraries (`.so` / `.dylib`).
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```cpp
+// Pattern derived from packages/skia/cpp/rnskia/RNSkWorker.h and RNDawnUtils.h
+class RNSkWorker {
+public:
+  static RNSkWorker &getInstance() {
+    // Intentionally leaked: process termination reclaims memory cleanly,
+    // avoiding static destructor join hangs on app exit.
+    static auto *instance = new RNSkWorker();
+    return *instance;
+  }
+
+  RNSkWorker(const RNSkWorker &) = delete;
+  RNSkWorker &operator=(const RNSkWorker &) = delete;
+
+private:
+  RNSkWorker() {
+    std::thread([this]() { run(); }).detach();
+  }
+
+  void run() {
+    // Thread loop
+  }
+};
+```
+
+**NEGATIVE CONSTRAINT**:
+```cpp
+// ANTI-PATTERN: Automatic static destruction joining background thread
+class BadWorker {
+public:
+  static BadWorker &getInstance() {
+    static BadWorker instance; // Invokes ~BadWorker() at exit
+    return instance;
+  }
+  ~BadWorker() {
+    _running = false;
+    _cv.notify_all();
+    if (_thread.joinable()) {
+      _thread.join(); // FATAL: Deadlocks on OS shutdown if dependencies are dead
+    }
+  }
+};
+```
+
+**VERIFICATION METHOD**:
+Run address sanitizer / thread sanitizer regression tests with rapid `exit(0)` calls immediately after dispatching tasks to `RNSkWorker`. Confirm no aborts or deadlock timeouts during process shutdown.
+
+---

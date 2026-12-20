@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-20T09:50:14.376Z",
+  "last_updated": "2026-12-20T10:35:16.467Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7251,14 +7251,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-wcandillon-react-native-skia",
-      "content_hash": "b3d22b6df059ab37ea20afe9138e7c683c225a69468916233971221e0c6c00ff",
-      "verified_at": "2026-12-16T00:50:39.953Z",
+      "content_hash": "91510eb5fe1ade86404b0e31db5cb30ee83f6425458fb6489d4237bb9f4c4415",
+      "verified_at": "2026-12-20T10:35:16.467Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T00:50:39.953Z"
+      "last_updated": "2026-12-20T10:35:16.467Z"
     },
     "saltstack/salt": {
       "repository": "saltstack/salt",

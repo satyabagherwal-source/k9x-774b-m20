@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-20T10:12:33.275Z",
-    "lastVerified": "2026-12-20T10:12:33.275Z",
+    "lastChecked": "2026-12-20T10:35:21.958Z",
+    "lastVerified": "2026-12-20T10:35:21.958Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -145,8 +145,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-20T09:08:06.608Z",
-    "lastVerified": "2026-12-20T09:08:06.608Z",
+    "lastChecked": "2026-12-20T10:33:55.379Z",
+    "lastVerified": "2026-12-20T10:33:55.379Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -592,8 +592,8 @@
     "officialUrl": "https://github.com/nolabs-ai/nono",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-20T02:56:06.248Z",
-    "lastVerified": "2026-12-20T02:56:06.248Z",
+    "lastChecked": "2026-12-20T10:33:50.378Z",
+    "lastVerified": "2026-12-20T10:33:50.378Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nolabs-ai-nono",
@@ -3388,12 +3388,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "kumahq-kuma": {
-    "name": "kumahq/kuma",
+    "name": "kuma",
     "officialUrl": "https://github.com/kumahq/kuma",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-19T06:04:41.324Z",
-    "lastVerified": "2026-12-19T06:04:41.324Z",
+    "lastChecked": "2026-12-20T10:33:47.896Z",
+    "lastVerified": "2026-12-20T10:33:47.896Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kumahq-kuma",
@@ -3402,7 +3402,8 @@
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "e40278b7"
   },
   "vasu-devs-justhireme": {
     "name": "JustHireMe",
@@ -4065,22 +4066,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "shopify-react-native-skia": {
-    "name": "react-native-skia",
+    "name": "wcandillon/react-native-skia",
     "officialUrl": "https://github.com/Shopify/react-native-skia",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-17T00:38:58.902Z",
-    "lastVerified": "2026-12-17T00:38:58.902Z",
+    "lastChecked": "2026-12-20T10:33:49.954Z",
+    "lastVerified": "2026-12-20T10:33:49.954Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-wcandillon-react-native-skia",
-    "contentHash": "a5968b8d66085752279e0f3f0ceeca007d442910441bc6d56176b99437355510",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "contentHash": "91510eb5fe1ade86404b0e31db5cb30ee83f6425458fb6489d4237bb9f4c4415",
+    "promotedRulesCount": 3,
+    "recentFixesCount": 14,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "f0f9029c"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "argoproj-argo-events": {
     "name": "argoproj/argo-events",
@@ -5470,9 +5470,9 @@
   "cloudwego-volo": {
     "name": "volo",
     "officialUrl": "https://github.com/cloudwego/volo",
-    "lastChecked": "2026-12-18T18:52:09.432Z",
+    "lastChecked": "2026-12-20T10:33:40.383Z",
     "revisionIdentifier": "aaa298e5",
-    "lastVerified": "2026-12-18T18:52:09.432Z"
+    "lastVerified": "2026-12-20T10:33:40.383Z"
   },
   "hf-aleph-alpha-kolibri-1": {
     "name": "Aleph-Alpha/Bienenelfe-1",
@@ -6663,8 +6663,8 @@
     "officialUrl": "https://github.com/StarTrail-org/LEANN",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-19T03:34:45.302Z",
-    "lastVerified": "2026-12-19T03:34:45.302Z",
+    "lastChecked": "2026-12-20T10:33:52.837Z",
+    "lastVerified": "2026-12-20T10:33:52.837Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-startrail-org-leann",
@@ -9510,9 +9510,9 @@
   "davo20019-seo-analysis": {
     "name": "seo-analysis",
     "officialUrl": "https://github.com/davo20019/seo-analysis",
-    "lastChecked": "2026-12-14T19:02:08.007Z",
+    "lastChecked": "2026-12-20T10:33:42.869Z",
     "revisionIdentifier": "298cf381",
-    "lastVerified": "2026-12-14T19:02:08.007Z"
+    "lastVerified": "2026-12-20T10:33:42.869Z"
   },
   "amosgyamfi-open-swiftui-animations": {
     "name": "open-swiftui-animations",

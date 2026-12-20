@@ -4753,10 +4753,10 @@
     "repository": "wcandillon/react-native-skia",
     "platform": "github",
     "sourceUrl": "https://github.com/Shopify/react-native-skia",
-    "sourceVersion": "f0f9029c",
+    "sourceVersion": "8fae13fa",
     "license": "MIT",
-    "contentHash": "a5968b8d66085752279e0f3f0ceeca007d442910441bc6d56176b99437355510",
-    "lastHarvestedAt": "2026-12-13T19:18:22.580Z",
+    "contentHash": "91510eb5fe1ade86404b0e31db5cb30ee83f6425458fb6489d4237bb9f4c4415",
+    "lastHarvestedAt": "2026-12-20T10:35:16.457Z",
     "learningId": "learn-github-wcandillon-react-native-skia"
   },
   "saltstack-salt": {

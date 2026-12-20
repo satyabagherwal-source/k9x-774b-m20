@@ -20603,3 +20603,5 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `f40e87d5` | Multi-dimensional audit evidence | 2026-12-20T09:50:14.365Z |
 | `learn-dom-k-43c38d58` | `project://ytsaurus-ytsaurus` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md` | 2026-12-20T09:50:54.576Z |
 | `learn-dom-h-3328bc47` | `project://nucleoidai-nucleoid` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | 2026-12-20T09:51:41.440Z |
+| `learn-github-wcandillon-react-native-skia` | `https://github.com/Shopify/react-native-skia` | `8fae13fa` | Multi-dimensional audit evidence | 2026-12-20T10:35:16.457Z |
+| `learn-dom-h-19329aa6` | `project://shopify-react-native-skia` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/shopify-react-native-skia-learnings.md` | 2026-12-20T10:35:55.303Z |

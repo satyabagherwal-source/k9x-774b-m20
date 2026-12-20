@@ -20570,3 +20570,5 @@
 | `CYCLE-20261220-0J87` | `2026-12-20T09:50:14.359Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15120, Rule 15121, Rule 15122` | Yes (`7120584d...`) |
 | `CYCLE-2026-12-20-PROJ-EVOLVE` | `2026-12-20T09:50:54.576Z` | `ytsaurus-ytsaurus` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-43C38D58` [Domain K] | Yes (`71bf0a5a...`) |
 | `CYCLE-2026-12-20-PROJ-EVOLVE` | `2026-12-20T09:51:41.440Z` | `nucleoidai-nucleoid` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-3328BC47` [Domain H] | Yes (`5e6c446a...`) |
+| `CYCLE-20261220-MG69` | `2026-12-20T10:35:16.449Z` | `wcandillon/react-native-skia` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15123, Rule 15124, Rule 15125` | Yes (`91510eb5...`) |
+| `CYCLE-2026-12-20-PROJ-EVOLVE` | `2026-12-20T10:35:55.303Z` | `shopify-react-native-skia` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-19329AA6` [Domain H] | Yes (`ab77b87d...`) |

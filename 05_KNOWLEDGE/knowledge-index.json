@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-20T10:12:41.918Z",
+  "last_updated": "2026-12-20T10:36:04.711Z",
   "total_verified_learnings": 9371,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38731,
+  "total_items": 38739,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "d830e757d45cbc86bdc68afb0b61c58f4b204bc294754e3b6bcd74f869651588",
+      "content_hash": "bd388223ac4370961d55b4775d903df82da2d05ad4c37b33945e76a2fd31f3b0",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T10:12:37.857Z"
+      "persisted_at": "2026-12-20T10:36:04.259Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "0bbd52c1fb4211af930eb62947c443d552dd4af8bddafb1dd3320a739aa3433f",
+      "content_hash": "f44f9b76ee97164b210f8264530cb864c274cf6060a69656788f50baa5f740a3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T10:12:38.274Z"
+      "persisted_at": "2026-12-20T10:36:04.711Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "c12a1a77b739e105722a81a2fcb571839ce939047b2e0ada7a57a7dfed73ac91",
+      "content_hash": "6ca4aa412a98024cddeecb44b106c90b790fb242e5e37676f37ef2b62e420881",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T10:12:35.615Z"
+      "persisted_at": "2026-12-20T10:36:01.941Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -234288,8 +234288,8 @@
       "slug": "shopify-react-native-skia",
       "platform": "github",
       "source_url": "https://github.com/Shopify/react-native-skia",
-      "source_version": "f0f9029c",
-      "content_hash": "a5968b8d66085752279e0f3f0ceeca007d442910441bc6d56176b99437355510",
+      "source_version": "8fae13fa",
+      "content_hash": "91510eb5fe1ade86404b0e31db5cb30ee83f6425458fb6489d4237bb9f4c4415",
       "dossier_path": "07_PROJECT_LEARNING/shopify-react-native-skia-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/shopify-react-native-skia-learnings.md",
       "promoted_rules": [
@@ -234342,6 +234342,21 @@
           "number": 13880,
           "title": "🔭): bound GPU error storage and distinguish truncated messages",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15123,
+          "title": "Bounded Cross-Thread Wait with Cascading Timeout Bypass",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15124,
+          "title": "High-Bit-Depth Display Buffer Quantization Prevention",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15125,
+          "title": "Static Worker / Logging Process-Lifetime Leakage",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -234349,7 +234364,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T19:18:22.189Z",
+      "verified_at": "2026-12-20T10:35:15.932Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -234388,25 +234403,25 @@
       "item_id": "domain_intelligence-technical-construction-intelligence-wcandillon-react-native-skia-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-wcandillon-react-native-skia-technical-construction-intelligence-wcandillon-reac.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-shopify-react-native-skia-technical-construction-intelligence-wcandillon-react-n.md",
       "title": "Technical Construction Intelligence: wcandillon/react-native-skia Core Invariants",
       "repository": "wcandillon/react-native-skia",
-      "source_version": "f0f9029c",
-      "content_hash": "96e0bdcb2e89495cd718c4eb9593542597939fc5f0f862d4c3d4e02120b22344",
+      "source_version": "8fae13fa",
+      "content_hash": "87bd1dfcc5e1de6203503f4768e1b9d107301a07e6f938fb472c5d8e6bac5e14",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T00:50:40.586Z"
+      "persisted_at": "2026-12-20T10:35:18.306Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-wcandillon-react-native-skia": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-wcandillon-react-native-skia",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/wcandillon-react-native-skia-verification-protocol-empirical-defect-shield-for-w.md",
+      "relative_path": "08_VERIFICATION/shopify-react-native-skia-verification-protocol-empirical-defect-shield-for-wcan.md",
       "title": "Verification Protocol: Empirical Defect Shield for wcandillon/react-native-skia",
       "repository": "wcandillon/react-native-skia",
-      "source_version": "f0f9029c",
-      "content_hash": "29a71c5afecb963ab679b29d6d340d9e5d555fa8ff3ffa298d1a6d5a2ba06db1",
+      "source_version": "8fae13fa",
+      "content_hash": "7ec3f1fa0235caca33fb23eca625b817bea0633ad3f64ce3e8b88882c2346dca",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T00:50:40.878Z"
+      "persisted_at": "2026-12-20T10:35:19.064Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-edge0-edge0-145b-nvfp4-learnings-core-invaria": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-edge0-edge0-145b-nvfp4-learnings-core-invaria",
@@ -234440,9 +234455,9 @@
       "title": "Technical Construction Intelligence: shopify-react-native-skia-learnings Core Invariants",
       "repository": "shopify-react-native-skia-learnings",
       "source_version": "HEAD",
-      "content_hash": "6c7a92e82ac5949f85c764be111e0fbe605c6b2f35050f4a11b1f8a40c772053",
+      "content_hash": "0162ee1e41419a9a07f61e64c45276078775ac568da253d590e4100e0a2ba762",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T19:18:28.551Z"
+      "persisted_at": "2026-12-20T10:35:57.858Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-shopify-react-native-skia-lear": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-shopify-react-native-skia-lear",
@@ -234452,9 +234467,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for shopify-react-native-skia-learnings",
       "repository": "shopify-react-native-skia-learnings",
       "source_version": "HEAD",
-      "content_hash": "9767d13cdcac2c471dfe43820ac58dfe055873c1b0c17eff2f35c68301f49826",
+      "content_hash": "36896d1f6716f43240cbbea5cbef1b12dd99bb276ac383a8e829bc762b7879bd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T19:18:28.849Z"
+      "persisted_at": "2026-12-20T10:35:59.230Z"
     },
     "learn-huggingface-pablodawson-minimax-h3-360-orbit-lora": {
       "learning_id": "learn-huggingface-pablodawson-minimax-h3-360-orbit-lora",
@@ -521487,13 +521502,13 @@
       "item_id": "candidate_directive-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-T9FQ-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-NEJQ-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
       "title": "variables): keep overflowing variant columns reachable in the variables panel",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "9b9244f4bdc1b001ad5dc5a6dc349427356016d6ade12fa6a65932ae9ad059b1",
+      "content_hash": "9bc57adff7d8806dc0b6fec3e1a4ec85a082c033802a358c6d518eac85220ed2",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T10:12:34.695Z"
+      "persisted_at": "2026-12-20T10:36:00.999Z"
     },
     "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants",
@@ -521503,9 +521518,9 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "4d01f263ab6495ece6373f078a316e6fca7fa332cff897a1227f88526cce5092",
+      "content_hash": "d3737fff23d88e1b589589985b43cbcf8638dc23c4d42bdb8c2516ee8d3c5280",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T10:12:35.191Z"
+      "persisted_at": "2026-12-20T10:36:01.486Z"
     },
     "rule-14526": {
       "learning_id": "rule-14526",
@@ -541877,13 +541892,13 @@
       "item_id": "candidate_directive-zilencer-fix-500-for-test-notifications-with-invalid-base_payload",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-TBHZ-zilencer-fix-500-for-test-notifications-with-invalid-base_payload.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-NGOU-zilencer-fix-500-for-test-notifications-with-invalid-base_payload.md",
       "title": "zilencer: Fix 500 for test notifications with invalid base_payload.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "3ffa930c0b3f3a645e0aade0aa0b813e68b6cb9ce111f649490afe7f13c5f741",
+      "content_hash": "053c8e94746985d0431b50381221fa21449782ca67e6bbba63924a36315e90a5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T10:12:37.368Z"
+      "persisted_at": "2026-12-20T10:36:03.775Z"
     },
     "learn-github-react-native-elements-react-native-elements": {
       "learning_id": "learn-github-react-native-elements-react-native-elements",
@@ -543843,6 +543858,108 @@
       "content_hash": "e5f4a9a7a42acffd201e4b2a12a20257f67d41e21107bc7b03b7f716a0c581c0",
       "domain_letter": "H",
       "persisted_at": "2026-12-20T09:50:58.692Z"
+    },
+    "rule-15123": {
+      "learning_id": "rule-15123",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15123,
+      "title": "Bounded Cross-Thread Wait with Cascading Timeout Bypass",
+      "source_url": "https://github.com/Shopify/react-native-skia",
+      "source_version": "8fae13fa",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T10:35:15.932Z"
+    },
+    "rule-15124": {
+      "learning_id": "rule-15124",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15124,
+      "title": "High-Bit-Depth Display Buffer Quantization Prevention",
+      "source_url": "https://github.com/Shopify/react-native-skia",
+      "source_version": "8fae13fa",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T10:35:15.932Z"
+    },
+    "rule-15125": {
+      "learning_id": "rule-15125",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15125,
+      "title": "Static Worker / Logging Process-Lifetime Leakage",
+      "source_url": "https://github.com/Shopify/react-native-skia",
+      "source_version": "8fae13fa",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T10:35:15.932Z"
+    },
+    "candidate_directive-bounded-cross-thread-wait-with-cascading-timeout-bypass": {
+      "item_id": "candidate_directive-bounded-cross-thread-wait-with-cascading-timeout-bypass",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NAL4-bounded-cross-thread-wait-with-cascading-timeout-bypass.md",
+      "title": "Bounded Cross-Thread Wait with Cascading Timeout Bypass",
+      "repository": "shopify-react-native-skia-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d4a020bf46dbef362a67296874c8e8e9924e4a030dd885390c89d8c3295312b4",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T10:35:55.866Z"
+    },
+    "candidate_directive-high-bit-depth-display-buffer-quantization-prevention": {
+      "item_id": "candidate_directive-high-bit-depth-display-buffer-quantization-prevention",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NAL4-high-bit-depth-display-buffer-quantization-prevention.md",
+      "title": "High-Bit-Depth Display Buffer Quantization Prevention",
+      "repository": "shopify-react-native-skia-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1f2ab9420323f9f8e839d592be5def6880bc16afa02070cf6448da899256c7a7",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T10:35:56.373Z"
+    },
+    "candidate_directive-static-worker-logging-process-lifetime-leakage": {
+      "item_id": "candidate_directive-static-worker-logging-process-lifetime-leakage",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NAL5-static-worker-logging-process-lifetime-leakage.md",
+      "title": "Static Worker / Logging Process-Lifetime Leakage",
+      "repository": "shopify-react-native-skia-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6a91cdfdebc98d4539ac6e33f1b10070a1ce94c1f4205256213105fa1e1fcfed",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-20T10:35:56.790Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-wcandillon-react-native-skia": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-wcandillon-react-native-skia",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-shopify-react-native-skia-adr-subsystem-boundary-modular-decoupling-in-wcandillo.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in wcandillon/react-native-skia",
+      "repository": "wcandillon/react-native-skia",
+      "source_version": "8fae13fa",
+      "content_hash": "883844bd9bd27201c79bc3f859385c2308c539cd45419f108ceef5b683074688",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T10:35:18.675Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-shopify-react-native-skia-learnings": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-shopify-react-native-skia-learnings",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-shopify-react-native-skia-learnings-adr-subsystem-boundary-modular-decoupling-in.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in shopify-react-native-skia-learnings",
+      "repository": "shopify-react-native-skia-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ce333f084ce557f03a6036ddbc5b64572fc376e2a700d00fbb5cb77af225f51a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T10:35:58.820Z"
     }
   },
   "ai-builder-brain": {
