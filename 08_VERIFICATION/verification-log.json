@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-4PS2",
-    "timestamp": "2026-12-18T04:14:13.634Z",
-    "repository": "harness-hub/Inkling-2-Mini-pi-adapted",
-    "learningId": "learn-huggingface-harness-hub-inkling-2-mini-pi-adapted",
-    "contentHash": "5a28371e100f522df7f8cee6d9080a0d2dd3158ec667c795790b9a14ac5d280d",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-50GW",
-    "timestamp": "2026-12-18T04:14:27.488Z",
-    "repository": "dosco/deeporg",
-    "learningId": "learn-github-dosco-deeporg",
-    "contentHash": "569290dfa609cc75eb88c94f939c31b4faeab36a9de950469e941709fea14ff5",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-525L",
     "timestamp": "2026-12-18T04:14:29.673Z",
     "repository": "projectdiscovery/nuclei",
@@ -7490,6 +7460,36 @@
     "repository": "zulip/zulip",
     "learningId": "learn-github-zulip-zulip",
     "contentHash": "9062c4d794ab0c9cd3a902319884b91e8afa3e49709c6714b2dd9c4a8fe3f769",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-EL5R",
+    "timestamp": "2026-12-20T01:09:17.343Z",
+    "repository": "Qwen/Qwen-Image-2.1-Turbo",
+    "learningId": "learn-huggingface-qwen-qwen-image-2-1-turbo",
+    "contentHash": "545c06dd5f0b6701e791a23014abcfd512ad62a6bc5416e806c367091079ae45",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-EREZ",
+    "timestamp": "2026-12-20T01:09:25.451Z",
+    "repository": "react-native-elements/react-native-elements",
+    "learningId": "learn-github-react-native-elements-react-native-elements",
+    "contentHash": "2e21f952265956864a5e703b4fe08e27c4f896a342383242d8047e37a0b60f84",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

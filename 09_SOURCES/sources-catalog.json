@@ -375,8 +375,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo",
     "sourceVersion": "hf-qwen-qwen-image-2.1-turbo",
     "license": "Open-Source",
-    "contentHash": "cae9075d256c4a0df190b01e4148aaf5bcd6036ef9e6ba9deec9512155e8f418",
-    "lastHarvestedAt": "2026-12-14T08:20:06.824Z",
+    "contentHash": "545c06dd5f0b6701e791a23014abcfd512ad62a6bc5416e806c367091079ae45",
+    "lastHarvestedAt": "2026-12-20T01:09:17.349Z",
     "learningId": "learn-huggingface-qwen-qwen-image-2-1-turbo"
   },
   "hf-xingchen-agi-xing4.0-29b-a4b": {
@@ -2673,10 +2673,10 @@
     "repository": "react-native-elements/react-native-elements",
     "platform": "github",
     "sourceUrl": "https://github.com/react-native-elements/react-native-elements",
-    "sourceVersion": "32ae0eda",
+    "sourceVersion": "4c0188e7",
     "license": "MIT",
-    "contentHash": "7bdca67a3aae98c34f151d852d2c095c2712e4b3cf445eb4ace199453e5aca21",
-    "lastHarvestedAt": "2026-10-18T21:58:13.264Z",
+    "contentHash": "2e21f952265956864a5e703b4fe08e27c4f896a342383242d8047e37a0b60f84",
+    "lastHarvestedAt": "2026-12-20T01:09:25.458Z",
     "learningId": "learn-github-react-native-elements-react-native-elements"
   },
   "permify-permify": {

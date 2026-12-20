@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-20T00:52:24.757Z",
-    "lastVerified": "2026-12-20T00:52:24.757Z",
+    "lastChecked": "2026-12-20T01:09:29.670Z",
+    "lastVerified": "2026-12-20T01:09:29.670Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -145,8 +145,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-20T00:13:27.796Z",
-    "lastVerified": "2026-12-20T00:13:27.796Z",
+    "lastChecked": "2026-12-20T01:09:28.326Z",
+    "lastVerified": "2026-12-20T01:09:28.326Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -584,9 +584,9 @@
   "open-policy-agent-gatekeeper": {
     "name": "gatekeeper",
     "officialUrl": "https://github.com/open-policy-agent/gatekeeper",
-    "lastChecked": "2026-12-18T21:46:49.062Z",
+    "lastChecked": "2026-12-20T01:09:20.830Z",
     "revisionIdentifier": "134f98ca",
-    "lastVerified": "2026-12-18T21:46:49.062Z"
+    "lastVerified": "2026-12-20T01:09:20.830Z"
   },
   "nolabs-ai-nono": {
     "name": "nono",
@@ -1531,11 +1531,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "react-native-elements-react-native-elements": {
-    "name": "react-native-elements",
+    "name": "react-native-elements/react-native-elements",
     "officialUrl": "https://github.com/react-native-elements/react-native-elements",
-    "lastChecked": "2026-12-16T16:23:21.948Z",
-    "revisionIdentifier": "32ae0eda",
-    "lastVerified": "2026-12-16T16:23:21.948Z"
+    "sourceType": "github",
+    "technology": "MDX",
+    "lastChecked": "2026-12-20T01:09:23.013Z",
+    "lastVerified": "2026-12-20T01:09:23.013Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-react-native-elements-react-native-elements",
+    "contentHash": "2e21f952265956864a5e703b4fe08e27c4f896a342383242d8047e37a0b60f84",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "go-kratos-kratos": {
     "name": "kratos",
@@ -2234,8 +2244,8 @@
     "officialUrl": "https://github.com/tailscale/tailscale",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-19T18:39:35.055Z",
-    "lastVerified": "2026-12-19T18:39:35.055Z",
+    "lastChecked": "2026-12-20T01:09:23.133Z",
+    "lastVerified": "2026-12-20T01:09:23.133Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tailscale-tailscale",
@@ -3274,9 +3284,9 @@
   "ekzhang-bore": {
     "name": "bore",
     "officialUrl": "https://github.com/ekzhang/bore",
-    "lastChecked": "2026-12-18T07:48:15.092Z",
+    "lastChecked": "2026-12-20T01:09:13.048Z",
     "revisionIdentifier": "00a735a8",
-    "lastVerified": "2026-12-18T07:48:15.092Z"
+    "lastVerified": "2026-12-20T01:09:13.048Z"
   },
   "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf": {
     "name": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
@@ -4317,9 +4327,9 @@
   "erikgrinaker-toydb": {
     "name": "toydb",
     "officialUrl": "https://github.com/erikgrinaker/toydb",
-    "lastChecked": "2026-12-18T19:12:55.551Z",
+    "lastChecked": "2026-12-20T01:09:25.505Z",
     "revisionIdentifier": "2d7cd32e",
-    "lastVerified": "2026-12-18T19:12:55.551Z"
+    "lastVerified": "2026-12-20T01:09:25.505Z"
   },
   "kucherenko-jscpd": {
     "name": "kucherenko/jscpd",
@@ -8062,13 +8072,13 @@
     "officialUrl": "https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-14T08:18:21.750Z",
-    "lastVerified": "2026-12-14T08:18:21.750Z",
+    "lastChecked": "2026-12-20T01:09:16.042Z",
+    "lastVerified": "2026-12-20T01:09:16.042Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-qwen-qwen-image-2-1-turbo",
-    "contentHash": "cae9075d256c4a0df190b01e4148aaf5bcd6036ef9e6ba9deec9512155e8f418",
-    "promotedRulesCount": 2,
+    "contentHash": "545c06dd5f0b6701e791a23014abcfd512ad62a6bc5416e806c367091079ae45",
+    "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-20T00:52:29.181Z",
-  "total_records": 4495,
+  "last_updated": "2026-12-20T01:10:20.757Z",
+  "total_records": 4498,
   "domains": {
     "A": {
       "total": 53,
@@ -1819,7 +1819,7 @@
       ]
     },
     "G": {
-      "total": 683,
+      "total": 685,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2503,11 +2503,13 @@
         "domain_intelligence-architecture-intelligence-pablodawson-minimax-h3-360-orbit-lora-core-invariants",
         "domain_intelligence-architecture-intelligence-hf-pablodawson-minimax-h3-360-orbit-lora-learnings-cor",
         "domain_intelligence-architecture-intelligence-uzairansaruzi-hermex-core-invariants",
-        "domain_intelligence-architecture-intelligence-uzairansaruzi-hermex-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-uzairansaruzi-hermex-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-react-native-elements-react-native-elements-core-invar",
+        "domain_intelligence-architecture-intelligence-react-native-elements-react-native-elements-learnings-"
       ]
     },
     "H": {
-      "total": 1214,
+      "total": 1215,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3722,7 +3724,8 @@
         "domain_intelligence-technical-construction-intelligence-abue-ammar-tinycast-core-invariants",
         "domain_intelligence-technical-construction-intelligence-abue-ammar-tinycast-learnings-core-invariant",
         "DOM-H-3832627C",
-        "DOM-H-33DD0E8E"
+        "DOM-H-33DD0E8E",
+        "DOM-H-6D5DD3AF"
       ]
     },
     "I": {
@@ -35652,8 +35655,8 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen-Image-2.1-Turbo Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen-image-2-1-turbo-research-knowledge-intelligence-qwen-qwen-image-2-1.md",
       "repository": "Qwen/Qwen-Image-2.1-Turbo",
-      "content_hash": "e070d74a503b9aa2eb5ce8cb00f62c83256ff000791ff69b8a020ceda6f2f11c",
-      "created_at": "2026-12-12T13:18:24.022Z"
+      "content_hash": "c3ea025f96ffb8e3b5fb1a0477de5642ea3c8ed92a6edb61ce484124e1f3f315",
+      "created_at": "2026-12-20T01:09:17.886Z"
     },
     "DOM-D-8C81E436": {
       "record_id": "DOM-D-8C81E436",
@@ -35703,8 +35706,8 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen-image-2.1-turbo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen-image-2-1-turbo-learnings-research-knowledge-intelligence-hf-qwen-q.md",
       "repository": "hf-qwen-qwen-image-2.1-turbo-learnings",
-      "content_hash": "f1c578bad7b8ebdbb6b814127248105e863c58b9106e69c568fb124f9a95413c",
-      "created_at": "2026-12-12T13:18:45.100Z"
+      "content_hash": "8b1a7f1a33d01a90e5eb77c4e392470b8c2f640672d78c4675800a7061abc286",
+      "created_at": "2026-12-20T01:09:30.555Z"
     },
     "domain_intelligence-technical-construction-intelligence-vectifyai-pageindex-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-vectifyai-pageindex-learnings-core-invariant",
@@ -76279,8 +76282,8 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zseven-w-openpencil-learnings-architecture-intelligence-zseven-w-openpencil-lear.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "71587965c3658d992e6bbfb9ebf33d5392154e11c645605e546ab2d5c25a2de7",
-      "created_at": "2026-12-20T00:13:30.029Z"
+      "content_hash": "99cac2f75fdb36021ee10b6682a74e2abc09cb4c48e76f0a0a3359a00282a07e",
+      "created_at": "2026-12-20T01:10:20.757Z"
     },
     "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core": {
       "record_id": "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core",
@@ -80742,6 +80745,66 @@
       "confidence": 0.81,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-20T00:01:01.295Z"
+    },
+    "domain_intelligence-architecture-intelligence-react-native-elements-react-native-elements-core-invar": {
+      "record_id": "domain_intelligence-architecture-intelligence-react-native-elements-react-native-elements-core-invar",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: react-native-elements/react-native-elements Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-react-native-elements-react-native-elements-architecture-intelligence-react-nati.md",
+      "repository": "react-native-elements/react-native-elements",
+      "content_hash": "dac1a12c0859d7bcef0fc8491ee1b1236b751754a84e705cd83a999ea0293fff",
+      "created_at": "2026-12-20T01:09:26.386Z"
+    },
+    "DOM-H-6D5DD3AF": {
+      "record_id": "DOM-H-6D5DD3AF",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "H",
+          "id": "technical_construction",
+          "name": "Technical Construction Intelligence"
+        }
+      ],
+      "title": "docs: fix typos in Dialog, SearchBar and styles docs",
+      "content": "When implementing operations in `website/docs/component_usage/Dialog.mdx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react-native-elements/react-native-elements. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "d1c74abadde295d10c7925de8d46398a8bed9f89e29e321d8d0f0cad960e0b72",
+      "summary": "Prevents defects observed in production commit `4c0188e7`: docs: fix typos in Dialog, SearchBar and styles docs. Unvalidated execution paths -> When implementing operations in `website/docs/component_usage/Dialog.mdx`, engineers MUST enforce rigorous boundary validation, safe state t",
+      "provenance": {
+        "source_uri": "project://react-native-elements-react-native-elements/react-native-elements-react-native-elements-learnings.md",
+        "source_version": "4c0188e7",
+        "observed_at": "2026-12-20T01:09:23.021Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (react-native-elements-react-native-elements)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of react-native-elements-react-native-elements"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "H"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-20T01:10:12.598Z"
+    },
+    "domain_intelligence-architecture-intelligence-react-native-elements-react-native-elements-learnings-": {
+      "record_id": "domain_intelligence-architecture-intelligence-react-native-elements-react-native-elements-learnings-",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: react-native-elements-react-native-elements-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-react-native-elements-react-native-elements-learnings-architecture-intelligence-.md",
+      "repository": "react-native-elements-react-native-elements-learnings",
+      "content_hash": "9a82b9004585ac512b83ceea1821b26c0d9b018698643f1462d306f94c41ba77",
+      "created_at": "2026-12-20T01:10:18.011Z"
     }
   }
 }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-20T00:52:20.982Z",
+  "last_updated": "2026-12-20T01:09:25.472Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1820,14 +1820,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-qwen-qwen-image-2-1-turbo",
-      "content_hash": "cae9075d256c4a0df190b01e4148aaf5bcd6036ef9e6ba9deec9512155e8f418",
-      "verified_at": "2026-12-14T08:20:06.836Z",
+      "content_hash": "545c06dd5f0b6701e791a23014abcfd512ad62a6bc5416e806c367091079ae45",
+      "verified_at": "2026-12-20T01:09:17.372Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T08:20:06.836Z"
+      "last_updated": "2026-12-20T01:09:17.372Z"
     },
     "Phocinae/Phocinae-Largha-150M-v1": {
       "repository": "Phocinae/Phocinae-Largha-150M-v1",
@@ -4146,14 +4146,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-react-native-elements-react-native-elements",
-      "content_hash": "7bdca67a3aae98c34f151d852d2c095c2712e4b3cf445eb4ace199453e5aca21",
-      "verified_at": "2026-10-18T21:58:13.270Z",
+      "content_hash": "2e21f952265956864a5e703b4fe08e27c4f896a342383242d8047e37a0b60f84",
+      "verified_at": "2026-12-20T01:09:25.471Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-10-18T21:58:13.270Z"
+      "last_updated": "2026-12-20T01:09:25.471Z"
     },
     "Permify/permify": {
       "repository": "Permify/permify",

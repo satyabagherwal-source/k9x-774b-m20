@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T00:52:29.663Z",
+  "last_updated": "2026-12-20T01:10:21.554Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-20T00:52:25.724Z",
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-20T00:13:28.814Z",
+      "processed_at": "2026-12-20T01:10:18.902Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2743,8 +2743,8 @@
       "staged_for_review": 1
     },
     "hf-qwen-qwen-image-2.1-turbo-learnings.md": {
-      "processed_at": "2026-12-14T08:22:19.305Z",
-      "promoted_canonical": 2,
+      "processed_at": "2026-12-20T01:09:29.980Z",
+      "promoted_canonical": 0,
       "staged_for_review": 0
     },
     "hf-autotrust-qwen3.8-flash-next-e384-fp4-v2-learnings.md": {
@@ -5106,9 +5106,14 @@
       "processed_at": "2026-12-19T18:40:15.784Z",
       "promoted_canonical": 1,
       "staged_for_review": 0
+    },
+    "react-native-elements-react-native-elements-learnings.md": {
+      "processed_at": "2026-12-20T01:10:12.690Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 12267,
-  "total_canonical_promoted": 1101,
-  "total_staged_for_review": 9031
+  "total_dossiers_evaluated": 12270,
+  "total_canonical_promoted": 1102,
+  "total_staged_for_review": 9032
 }

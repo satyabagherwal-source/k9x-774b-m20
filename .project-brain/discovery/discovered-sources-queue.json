@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-20T00:52:26.724Z",
+  "updated_at": "2026-12-20T01:10:16.877Z",
   "stats": {
-    "total_discovered": 20576,
-    "approved_pending_harvest": 19579,
+    "total_discovered": 20586,
+    "approved_pending_harvest": 19589,
     "harvested_count": 0,
     "rejected_count": 997,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19542,
-      "OFFICIAL_DOCUMENTATION": 598,
+      "COMMUNITY_AND_EXPERT": 19551,
+      "OFFICIAL_DOCUMENTATION": 599,
       "STANDARDS_AND_SPECIFICATIONS": 245,
       "ENGINEERING_BLOGS": 12,
       "SECURITY_ADVISORIES": 157,
@@ -445723,6 +445723,226 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zulip-zulip-learnings.md",
         "fileName": "zulip-zulip-learnings.md"
+      }
+    },
+    "SRC-36C47517C793": {
+      "id": "SRC-36C47517C793",
+      "url": "https://github.com/react-native-elements/react-native-elements",
+      "title": "https://github.com/react-native-elements/react-native-elements",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T01:10:12.819Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-native-elements-react-native-elements-learnings.md",
+        "fileName": "react-native-elements-react-native-elements-learnings.md"
+      }
+    },
+    "SRC-D4C6512E45AA": {
+      "id": "SRC-D4C6512E45AA",
+      "url": "https://reactnative.dev/docs/text",
+      "title": "https://reactnative.dev/docs/text",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T01:10:13.074Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-native-elements-react-native-elements-learnings.md",
+        "fileName": "react-native-elements-react-native-elements-learnings.md"
+      }
+    },
+    "SRC-150933128335": {
+      "id": "SRC-150933128335",
+      "url": "https://reactnative.dev/docs/image",
+      "title": "https://reactnative.dev/docs/image",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T01:10:13.416Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-native-elements-react-native-elements-learnings.md",
+        "fileName": "react-native-elements-react-native-elements-learnings.md"
+      }
+    },
+    "SRC-378FCFBED9B4": {
+      "id": "SRC-378FCFBED9B4",
+      "url": "https://reactnative.dev/docs/touchableopacity",
+      "title": "https://reactnative.dev/docs/touchableopacity",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T01:10:13.666Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-native-elements-react-native-elements-learnings.md",
+        "fileName": "react-native-elements-react-native-elements-learnings.md"
+      }
+    },
+    "SRC-D85F60222DE4": {
+      "id": "SRC-D85F60222DE4",
+      "url": "https://reactnative.dev/docs/textinput",
+      "title": "https://reactnative.dev/docs/textinput",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T01:10:13.919Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-native-elements-react-native-elements-learnings.md",
+        "fileName": "react-native-elements-react-native-elements-learnings.md"
+      }
+    },
+    "SRC-23FF3436517E": {
+      "id": "SRC-23FF3436517E",
+      "url": "https://reactnative.dev/docs/switch.html",
+      "title": "https://reactnative.dev/docs/switch.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T01:10:14.152Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-native-elements-react-native-elements-learnings.md",
+        "fileName": "react-native-elements-react-native-elements-learnings.md"
+      }
+    },
+    "SRC-0842DFC385F5": {
+      "id": "SRC-0842DFC385F5",
+      "url": "https://docs.expo.dev/guides/using-eslint",
+      "title": "https://docs.expo.dev/guides/using-eslint",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T01:10:14.837Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-native-elements-react-native-elements-learnings.md",
+        "fileName": "react-native-elements-react-native-elements-learnings.md"
+      }
+    },
+    "SRC-01BB06BB0A4F": {
+      "id": "SRC-01BB06BB0A4F",
+      "url": "https://app.codecov.io/gh/react-native-elements/react-native-elements/pull/4046?dropdown=coverage&src=pr&el=h1",
+      "title": "https://app.codecov.io/gh/react-native-elements/react-native-elements/pull/4046?dropdown=coverage&src=pr&el=h1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T01:10:16.397Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-native-elements-react-native-elements-learnings.md",
+        "fileName": "react-native-elements-react-native-elements-learnings.md"
+      }
+    },
+    "SRC-AAEE2E32FDB5": {
+      "id": "SRC-AAEE2E32FDB5",
+      "url": "https://app.codecov.io/gh/react-native-elements/react-native-elements/commit/e774673cf391813fef69154b394105764877dc32?dropdown=coverage&el=desc",
+      "title": "https://app.codecov.io/gh/react-native-elements/react-native-elements/commit/e774673cf391813fef69154b394105764877dc32?dropdown=coverage&el=desc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T01:10:16.631Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-native-elements-react-native-elements-learnings.md",
+        "fileName": "react-native-elements-react-native-elements-learnings.md"
+      }
+    },
+    "SRC-00E765A6878F": {
+      "id": "SRC-00E765A6878F",
+      "url": "https://app.codecov.io/gh/react-native-elements/react-native-elements/commit/cdf12765b3075409b0de05f8da65249f89fbf078?dropdown=coverage&el=desc",
+      "title": "https://app.codecov.io/gh/react-native-elements/react-native-elements/commit/cdf12765b3075409b0de05f8da65249f89fbf078?dropdown=coverage&el=desc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T01:10:16.877Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-native-elements-react-native-elements-learnings.md",
+        "fileName": "react-native-elements-react-native-elements-learnings.md"
       }
     }
   }

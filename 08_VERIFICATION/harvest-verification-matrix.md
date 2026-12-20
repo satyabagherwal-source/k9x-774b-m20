@@ -20491,3 +20491,6 @@
 | `CYCLE-20261220-EL89` | `2026-12-20T00:41:17.817Z` | `risingwavelabs/risingwave` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15068` | Yes (`8cea7fc7...`) |
 | `CYCLE-20261220-SLGL` | `2026-12-20T00:52:11.301Z` | `LoyalAI/Underdog-Saluki-27B-1.0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-conwayresearch-underdog-saluki-27b-1.0-learnings.md` | Yes (`2aaf91d1...`) |
 | `CYCLE-20261220-SSX5` | `2026-12-20T00:52:20.969Z` | `zulip/zulip` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15069` | Yes (`9062c4d7...`) |
+| `CYCLE-20261220-EL5R` | `2026-12-20T01:09:17.343Z` | `Qwen/Qwen-Image-2.1-Turbo` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen-image-2.1-turbo-learnings.md` | Yes (`545c06dd...`) |
+| `CYCLE-20261220-EREZ` | `2026-12-20T01:09:25.451Z` | `react-native-elements/react-native-elements` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15070` | Yes (`2e21f952...`) |
+| `CYCLE-2026-12-20-PROJ-EVOLVE` | `2026-12-20T01:10:12.690Z` | `react-native-elements-react-native-elements` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-6D5DD3AF` [Domain H] | Yes (`d1c74aba...`) |

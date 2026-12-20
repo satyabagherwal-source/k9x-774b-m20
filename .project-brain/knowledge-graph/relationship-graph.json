@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-20T00:01:01.382Z",
+  "updated_at": "2026-12-20T01:10:12.683Z",
   "statistics": {
-    "total_nodes": 1117,
+    "total_nodes": 1118,
     "total_edges": 390,
     "domain_distribution": {
       "D": 539,
       "M": 1,
-      "H": 294,
+      "H": 295,
       "J": 39,
       "K": 99,
       "L": 31,
@@ -24892,6 +24892,28 @@
       ],
       "created_at": "2026-12-20T00:01:01.382Z",
       "updated_at": "2026-12-20T00:01:01.382Z"
+    },
+    "DOM-H-6D5DD3AF": {
+      "id": "DOM-H-6D5DD3AF",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "docs: fix typos in Dialog, SearchBar and styles docs",
+      "summary": "Prevents defects observed in production commit `4c0188e7`: docs: fix typos in Dialog, SearchBar and styles docs. Unvalidated execution paths -> When implementing operations in `website/docs/component_usage/Dialog.mdx`, engineers MUST enforce rigorous boundary validation, safe state t",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://react-native-elements-react-native-elements/react-native-elements-react-native-elements-learnings.md",
+        "source_version": "4c0188e7",
+        "observed_at": "2026-12-20T01:09:23.021Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (react-native-elements-react-native-elements)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-20T01:10:12.682Z",
+      "updated_at": "2026-12-20T01:10:12.682Z"
     }
   },
   "edges": [

@@ -20524,3 +20524,6 @@ Every entry in this ledger must capture:
 | `learn-github-risingwavelabs-risingwave` | `https://github.com/risingwavelabs/risingwave` | `137abbed` | Multi-dimensional audit evidence | 2026-12-20T00:41:17.823Z |
 | `learn-huggingface-conwayresearch-underdog-saluki-27b-1-0` | `https://huggingface.co/ConwayResearch/Underdog-Saluki-27B-1.0` | `hf-conwayr` | Multi-dimensional audit evidence | 2026-12-20T00:52:11.305Z |
 | `learn-github-zulip-zulip` | `https://github.com/zulip/zulip` | `195f9789` | Multi-dimensional audit evidence | 2026-12-20T00:52:20.973Z |
+| `learn-huggingface-qwen-qwen-image-2-1-turbo` | `https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-20T01:09:17.349Z |
+| `learn-github-react-native-elements-react-native-elements` | `https://github.com/react-native-elements/react-native-elements` | `4c0188e7` | Multi-dimensional audit evidence | 2026-12-20T01:09:25.458Z |
+| `learn-dom-h-6d5dd3af` | `project://react-native-elements-react-native-elements` | `4c0188e7` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-native-elements-react-native-elements-learnings.md` | 2026-12-20T01:10:12.690Z |
