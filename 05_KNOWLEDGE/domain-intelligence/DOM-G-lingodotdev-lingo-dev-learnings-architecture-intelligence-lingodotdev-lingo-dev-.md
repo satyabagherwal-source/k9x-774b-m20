@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-17T05:11:57.122Z",
+  "timestamp": "2026-12-20T16:31:39.119Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-lingodotdev-lingo.dev-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [lingodotdev-lingo.dev-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-17T05:11:57.122Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-20T16:31:39.119Z`  
 > **Learning ID**: `LEARN-EVO-lingodotdev-lingo.dev-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from lingodotdev-lingo.dev-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/lingodotdev-lingo.dev-learnings.md`  
 > **Source**: github ([https://github.com/lingodotdev/lingo.dev](https://github.com/lingodotdev/lingo.dev))  
-> **Source Version**: `51e7c218`  
+> **Source Version**: `ea8d3ead`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T05:11:13.972Z  
+> **Timestamp**: 2026-12-20T16:30:45.326Z  
 > **Learning ID**: `learn-github-lingodotdev-lingo-dev`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lingodotdev-lingo.dev-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lingodotdev/lingo.dev](https://github.com/lingodotdev/lingo.dev))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T05:11:13.967Z  
+> **Harvest Timestamp**: 2026-12-20T16:30:45.114Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1237,34 +1237,33 @@ function _getConfigFilePath() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `51e7c218` (2026-12-16)
-**Commit Message**: chore: bump package version (#2285)
+### Incident Patch 1: `ea8d3ead` (2026-12-17)
+**Commit Message**: chore: bump package version (#2287)
 
 Co-authored-by: Max Prilutskiy <[REDACTED_EMAIL]>
 
-**File**: `.changeset/deprecate-legacy-sdk.md` (removed, +0/-5)
+**File**: `.changeset/deprecate-legacy-cli.md` (removed, +0/-5)
 ```diff
 @@ -1,5 +0,0 @@
 ----
--"@lingo.dev/_sdk": patch
+-"lingo.dev": patch
 ----
 -
--The README marks the package as deprecated, says the V1 API stops on 29 January 2027, and links the migration guides.
+-The README marks the package as deprecated in favor of @lingo.dev/cli, says support ends on 29 January 2027, and links the migration guide.
 ```
 
-**File**: `packages/cli/CHANGELOG.md` (modified, +7/-0)
+**File**: `packages/cli/CHANGELOG.md` (modified, +6/-0)
 ```diff
-@@ -1,5 +1,12 @@
+@@ -1,5 +1,11 @@
  # lingo.dev
  
-+## 0.138.16
++## 0.138.17
 +
 +### Patch Changes
 +
-+- Updated dependencies [[`fbda583`](https://github.com/lingodotdev/lingo.dev/commit/fbda5837e6c5e9031fdcc4f9add351f329c8e109)]:
-+  - @lingo.dev/_sdk@0.17.5
++- [#2286](https://github.com/lingodotdev/lingo.dev/pull/2286) [`6f3adf7`](https://github.com/lingodotdev/lingo.dev/commit/6f3adf7a66dec013e9f820bf295877a4f4d01332) Thanks [@qtrgq](https://github.com/qtrgq)! - The README marks the package as deprecated in favor of @lingo.dev/cli, says support ends on 29 January 2027, and links the migration guide.
 +
- ## 0.138.15
+ ## 0.138.16
  
  ### Patch Changes
 ```
@@ -1274,133 +1273,161 @@ Co-authored-by: Max Prilutskiy <[REDACTED_EMAIL]>
 @@ -1,6 +1,6 @@
  {
    "name": "lingo.dev",
--  "version": "0.138.15",
-+  "version": "0.138.16",
+-  "version": "0.138.16",
++  "version": "0.138.17",
    "description": "Lingo.dev CLI",
-   "private": false,
-   "repository": {
-```
-
-**File**: `packages/compiler/CHANGELOG.md` (modified, +7/-0)
-```diff
-@@ -1,5 +1,12 @@
- # @lingo.dev/\_compiler
- 
-+## 0.12.19
-+
-+### Patch Changes
-+
-+- Updated dependencies [[`fbda583`](https://github.com/lingodotdev/lingo.dev/commit/fbda5837e6c5e9031fdcc4f9add351f329c8e109)]:
-+  - @lingo.dev/_sdk@0.17.5
-+
- ## 0.12.18
- 
- ### Patch Changes
-```
-
-**File**: `packages/compiler/package.json` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "@lingo.dev/_compiler",
--  "version": "0.12.18",
-+  "version": "0.12.19",
-   "description": "Lingo.dev Compiler",
-   "private": false,
-   "repository": {
-```
-
-**File**: `packages/sdk/CHANGELOG.md` (modified, +6/-0)
-```diff
-@@ -1,5 +1,11 @@
- # @lingo.dev/\_sdk
- 
-+## 0.17.5
-+
-+### Patch Changes
-+
-+- [#2284](https://github.com/lingodotdev/lingo.dev/pull/2284) [`fbda583`](https://github.com/lingodotdev/lingo.dev/commit/fbda5837e6c5e9031fdcc4f9add351f329c8e109) Thanks [@qtrgq](https://github.com/qtrgq)! - The README marks the package as deprecated, says the V1 API stops on 29 January 2027, and links the migration guides.
-+
- ## 0.17.4
- 
- ### Patch Changes
-```
-
-**File**: `packages/sdk/package.json` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "@lingo.dev/_sdk",
--  "version": "0.17.4",
-+  "version": "0.17.5",
-   "description": "Lingo.dev JS SDK",
    "private": false,
    "repository": {
 ```
 
 ---
 
-### Incident Patch 2: `fbda5837` (2026-12-16)
-**Commit Message**: docs(sdk): mark @lingo.dev/_sdk as deprecated (#2284)
+### Incident Patch 2: `6f3adf7a` (2026-12-17)
+**Commit Message**: docs(cli): mark the lingo.dev CLI as deprecated (#2286)
 
-* docs(sdk): mark @lingo.dev/_sdk as deprecated
+* docs(cli): mark the lingo.dev CLI as deprecated
 
 Co-authored-by: capy-ai[bot] <230910855+capy-ai[bot]@users.noreply.github.com>
 
-* docs(sdk): drop the version from the replacement SDK name
+* docs(cli): keep only the migration guide link in the notice
+
+Co-authored-by: capy-ai[bot] <230910855+capy-ai[bot]@users.noreply.github.com>
+
+* feat: Lingo.dev translations
+
+Lingo-Run: isr_csb_vOk61LloQDR6s46QlE1p_pr:2286:1574b25b706655b64e24832b397015a23c07a653
+
+* docs(readme): make the migration link clickable in ja and zh-Hans, and say deprecated in ko
 
 Co-authored-by: capy-ai[bot] <230910855+capy-ai[bot]@users.noreply.github.com>
 
 ---------
 
 Co-authored-by: capy-ai[bot] <230910855+capy-ai[bot]@users.noreply.github.com>
+Co-authored-by: Lingo.dev <[REDACTED_EMAIL]>
 
-**File**: `.changeset/deprecate-legacy-sdk.md` (added, +5/-0)
+**File**: `.changeset/deprecate-legacy-cli.md` (added, +5/-0)
 ```diff
 @@ -0,0 +1,5 @@
 +---
-+"@lingo.dev/_sdk": patch
++"lingo.dev": patch
 +---
 +
-+The README marks the package as deprecated, says the V1 API stops on 29 January 2027, and links the migration guides.
++The README marks the package as deprecated in favor of @lingo.dev/cli, says support ends on 29 January 2027, and links the migration guide.
 ```
 
-**File**: `packages/sdk/README.md` (modified, +5/-18)
+**File**: `packages/cli/README.md` (modified, +4/-0)
 ```diff
-@@ -1,19 +1,6 @@
--# Lingo.dev SDK
-+# Lingo.dev SDK (Legacy)
+@@ -20,6 +20,10 @@
+   <a href="https://github.com/lingodotdev/lingo.dev/commits/main"><img src="https://img.shields.io/github/last-commit/lingodotdev/lingo.dev" alt="Last commit" /></a>
+ </p>
  
--Official SDK for Lingo.dev.
--
--### Installation
--
--```bash
--npm i lingo.dev
--```
--
--### Usage
--
--```
--import {} from 'lingo.dev/sdk';
--```
--
--### Documentation
--
--[Documentation](https://lingo.dev/go/docs)
 +> [!WARNING]
-+> `@lingo.dev/_sdk` is deprecated and no longer maintained. It calls the V1 API, which stops on 29 January 2027.
-+> Most projects get this package through the `lingo.dev` CLI or a Lingo.dev compiler. In that case, follow the migration guide: https://lingo.dev/en/docs/legacy/migrate-from-v1
-+> If your code imports `@lingo.dev/_sdk` directly, switch to `@lingo.dev/sdk`: https://lingo.dev/en/docs/sdk/migrate-from-v0
++> The `lingo.dev` npm package is deprecated and replaced by `@lingo.dev/cli`. Support for it ends on 29 January 2027, when the V1 API it calls stops.
++> Follow the migration guide: https://lingo.dev/en/docs/cli/migrate-from-v0
++
+ ---
+ 
+ ## Teams build localization engines on Lingo.dev
+```
+
+**File**: `readme/ar.md` (modified, +4/-0)
+```diff
+@@ -20,6 +20,10 @@
+   <a href="https://github.com/lingodotdev/lingo.dev/commits/main"><img src="https://img.shields.io/github/last-commit/lingodotdev/lingo.dev" alt="آخر commit" /></a>
+ </p>
+ 
++> [!WARNING]
++> لم تعد حزمة npm ‏`lingo.dev` موصى بها، وقد حلّت محلّها `@lingo.dev/cli`. سينتهي دعمها في ٢٩ يناير ٢٠٢٧، بالتزامن مع إيقاف الإصدار V1 من API الذي تستدعيه.
++> اتبع دليل الانتقال: https://lingo.dev/en/docs/cli/migrate-from-v0
++
+ ---
+ 
+ ## الفرق تبني محركات توطين على Lingo.dev
+```
+
+**File**: `readme/as-IN.md` (modified, +4/-0)
+```diff
+@@ -20,6 +20,10 @@
+   <a href="https://github.com/lingodotdev/lingo.dev/commits/main"><img src="https://img.shields.io/github/last-commit/lingodotdev/lingo.dev" alt="শেহতীয়া commit" /></a>
+ </p>
+ 
++> [!WARNING]
++> `lingo.dev` npm পেকেজটো এতিয়া আৰু ব্যৱহাৰৰ পৰামৰ্শ দিয়া নহয়; ইয়াৰ ঠাইত `@lingo.dev/cli` ব্যৱহাৰ কৰক। ইয়াৰ বাবে সহায়-সমৰ্থন ২৯ জানুৱাৰী ২০২৭ তাৰিখে শেষ হ’ব, যেতিয়া ই ব্যৱহাৰ কৰা V1 API বন্ধ কৰা হ’ব।
++> স্থানান্তৰৰ নিৰ্দেশিকা অনুসৰণ কৰক: https://lingo.dev/en/docs/cli/migrate-from-v0
++
+ ---
+ 
+ ## দলসমূহে Lingo.dev-ত স্থানীয়কৰণ ইঞ্জিন তৈয়াৰ কৰে
+```
+
+**File**: `readme/bho.md` (modified, +4/-0)
+```diff
+@@ -20,6 +20,10 @@
+   <a href="https://github.com/lingodotdev/lingo.dev/commits/main"><img src="https://img.shields.io/github/last-commit/lingodotdev/lingo.dev" alt="आखिरी कमिट" /></a>
+ </p>
+ 
++> [!WARNING]
++> `lingo.dev` एनपीएम पैकेज के इस्तेमाल अब सुझावल नइखे जात आ एकरा जगह `@lingo.dev/cli` ले लेले बा। एकरा खातिर सहायता 29 जनवरी 2027 के बंद हो जाई, जब ई जवना V1 API के इस्तेमाल करेला, ओकरा के बंद कर दिहल जाई।
++> नया संस्करण पर जाए खातिर एह मार्गदर्शिका के पालन करीं: https://lingo.dev/en/docs/cli/migrate-from-v0
++
+ ---
+ 
+ ## टीम सभ Lingo.dev पर लोकलाइजेशन इंजन बनावेले
+```
+
+**File**: `readme/bn.md` (modified, +4/-0)
+```diff
+@@ -20,6 +20,10 @@
+   <a href="https://github.com/lingodotdev/lingo.dev/commits/main"><img src="https://img.shields.io/github/last-commit/lingodotdev/lingo.dev" alt="সর্বশেষ কমিট" /></a>
+ </p>
+ 
++> [!WARNING]
++> `lingo.dev` এনপিএম প্যাকেজটি আর ব্যবহারের জন্য সুপারিশ করা হচ্ছে না; এর পরিবর্তে এসেছে `@lingo.dev/cli`। ২৯ জানুয়ারি ২০২৭ তারিখে এটির সহায়তা শেষ হবে। একই দিনে এটি যে V1 API ব্যবহার করে, সেটিও বন্ধ হয়ে যাবে।
++> স্থানান্তরের নির্দেশিকা অনুসরণ করুন: https://lingo.dev/en/docs/cli/migrate-from-v0
++
+ ---
+ 
+ ## টিমগুলো Lingo.dev-এ লোকালাইজেশন ইঞ্জিন তৈরি করে
+```
+
+**File**: `readme/de.md` (modified, +4/-0)
+```diff
+@@ -20,6 +20,10 @@
+   <a href="https://github.com/lingodotdev/lingo.dev/commits/main"><img src="https://img.shields.io/github/last-commit/lingodotdev/lingo.dev" alt="Letzter Commit" /></a>
+ </p>
+ 
++> [!WARNING]
++> Das `lingo.dev`-npm-Paket ist veraltet und wurde durch `@lingo.dev/cli` ersetzt. Der Support dafür endet am 29. Januar 2027, wenn die von ihm aufgerufene V1-API eingestellt wird.
++> Folgen Sie dem Migrationsleitfaden: https://lingo.dev/en/docs/cli/migrate-from-v0
++
+ ---
+ 
+ ## Teams entwickeln Lokalisierungs-Engines auf Lingo.dev
+```
+
+**File**: `readme/es.md` (modified, +4/-0)
+```diff
+@@ -20,6 +20,10 @@
+   <a href="https://github.com/lingodotdev/lingo.dev/commits/main"><img src="https://img.shields.io/github/last-commit/lingodotdev/lingo.dev" alt="Último commit" /></a>
+ </p>
+ 
++> [!WARNING]
++> El paquete npm `lingo.dev` está obsoleto y se ha sustituido por `@lingo.dev/cli`. Dejará de recibir soporte el 29 de enero de 2027, cuando se retire la API V1 a la que realiza llamadas.
++> Sigue la guía de migración: https://lingo.dev/en/docs/cli/migrate-from-v0
++
+ ---
+ 
+ ## Los equipos crean motores de localización en Lingo.dev
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2287** (2026-12-17): chore: bump package versions (@github-actions[bot])
+- **PR #2286** (2026-12-17): docs(cli): mark the lingo.dev CLI as deprecated (@qtrgq)
 - **PR #2285** (2026-12-16): chore: bump package versions (@github-actions[bot])
 - **PR #2284** (2026-12-16): docs(sdk): mark @lingo.dev/_sdk as deprecated (@qtrgq)
 - **PR #2283** (2026-12-16): chore: bump package versions (@github-actions[bot])
 - **PR #2282** (2026-12-16): docs(cli): call an engine through @lingo.dev/sdk (@qtrgq)
-- **PR #2281** (closed): docs: mark _compiler and the Directus integration as deprecated (@qtrgq)
-- **PR #2280** (2026-12-16): feat: announce the 29 January 2027 cutoff (@qtrgq)
 
 ---
 

@@ -20606,3 +20606,6 @@
 | `CYCLE-20261220-B0UZ` | `2026-12-20T15:34:19.163Z` | `react/metro` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15150` | Yes (`1a543ebd...`) |
 | `CYCLE-20261220-7BAZ` | `2026-12-20T15:59:25.691Z` | `crawlseo/crawlseo` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15151` | Yes (`6455b791...`) |
 | `CYCLE-20261220-7JAS` | `2026-12-20T15:59:36.052Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15152` | Yes (`18e8d7a2...`) |
+| `CYCLE-20261220-BMG8` | `2026-12-20T16:30:46.376Z` | `lingodotdev/lingo.dev` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/lingodotdev-lingo.dev-learnings.md` | Yes (`eb24355d...`) |
+| `CYCLE-20261220-BUHT` | `2026-12-20T16:30:56.801Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15153` | Yes (`1f9b2e53...`) |
+| `CYCLE-2026-12-20-PROJ-EVOLVE` | `2026-12-20T16:31:35.763Z` | `lingodotdev-lingo.dev` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-F41366D0` [Domain D] | Yes (`eafa1213...`) |

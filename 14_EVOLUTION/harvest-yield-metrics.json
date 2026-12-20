@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T15:59:36.065Z",
-  "total_cycles_completed": 19354,
-  "total_learnings_persisted": 19354,
-  "total_rules_promoted": 16386,
+  "last_updated": "2026-12-20T16:30:56.813Z",
+  "total_cycles_completed": 19356,
+  "total_learnings_persisted": 19356,
+  "total_rules_promoted": 16387,
   "history": [
-    {
-      "timestamp": "2026-12-19T17:11:53.077Z",
-      "repository": "BAAI/bge-reranker-v2-m3",
-      "learningId": "learn-huggingface-baai-bge-reranker-v2-m3",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T17:12:00.988Z",
-      "repository": "MetrolistGroup/Metrolist",
-      "learningId": "learn-github-metrolistgroup-metrolist",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T17:12:08.356Z",
       "repository": "lancedb/lancedb",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-20T15:59:36.065Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T16:30:46.398Z",
+      "repository": "lingodotdev/lingo.dev",
+      "learningId": "learn-github-lingodotdev-lingo-dev",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T16:30:56.813Z",
+      "repository": "dathere/qsv",
+      "learningId": "learn-github-dathere-qsv",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

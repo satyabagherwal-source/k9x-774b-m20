@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "f10cd192",
+    "sourceVersion": "58b1db93",
     "license": "NOASSERTION",
-    "contentHash": "2a78d6bc2e03d07e8c0e61a6b811df6b25ad0b5ee6ccfc985416736a25f32d8a",
-    "lastHarvestedAt": "2026-12-20T12:54:50.942Z",
+    "contentHash": "1f9b2e53fa7afd37fbf0c7ad0f03581ca15b9b97e37f4d1b9aa15399ae74315b",
+    "lastHarvestedAt": "2026-12-20T16:30:56.806Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -5663,10 +5663,10 @@
     "repository": "lingodotdev/lingo.dev",
     "platform": "github",
     "sourceUrl": "https://github.com/lingodotdev/lingo.dev",
-    "sourceVersion": "51e7c218",
+    "sourceVersion": "ea8d3ead",
     "license": "Apache-2.0",
-    "contentHash": "20b2e3d8e57aa85ba0dec7bdb199d09a3bbc5eb7c28ced72f0d4803e9470999a",
-    "lastHarvestedAt": "2026-12-17T05:11:14.813Z",
+    "contentHash": "eb24355de2c222cf844765dd64f0b90f65e3bd635611c478ab0e63feb848d3d1",
+    "lastHarvestedAt": "2026-12-20T16:30:46.382Z",
     "learningId": "learn-github-lingodotdev-lingo-dev"
   },
   "startrail-org-leann": {

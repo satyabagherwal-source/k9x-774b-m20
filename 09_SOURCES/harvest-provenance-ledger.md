@@ -20639,3 +20639,6 @@ Every entry in this ledger must capture:
 | `learn-github-react-metro` | `https://github.com/react/metro` | `2505e40c` | Multi-dimensional audit evidence | 2026-12-20T15:34:19.171Z |
 | `learn-github-crawlseo-crawlseo` | `https://github.com/crawlseo/crawlseo` | `7f069489` | Multi-dimensional audit evidence | 2026-12-20T15:59:25.697Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `6abb3a01` | Multi-dimensional audit evidence | 2026-12-20T15:59:36.058Z |
+| `learn-github-lingodotdev-lingo-dev` | `https://github.com/lingodotdev/lingo.dev` | `ea8d3ead` | Multi-dimensional audit evidence | 2026-12-20T16:30:46.382Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `58b1db93` | Multi-dimensional audit evidence | 2026-12-20T16:30:56.806Z |
+| `learn-dom-d-f41366d0` | `project://lingodotdev-lingo.dev` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lingodotdev-lingo.dev-learnings.md` | 2026-12-20T16:31:35.763Z |

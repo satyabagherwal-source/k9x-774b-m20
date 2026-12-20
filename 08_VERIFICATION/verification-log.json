@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-RFFI",
-    "timestamp": "2026-12-18T15:15:44.478Z",
-    "repository": "transact-rs/sqlx",
-    "learningId": "learn-github-transact-rs-sqlx",
-    "contentHash": "5ab4ef85b8618bbf1ec951a91b86dfaa574947368c7d72a4359745ba1f88938d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-C66O",
-    "timestamp": "2026-12-18T15:31:52.272Z",
-    "repository": "SyzygyResearch/Majorana-1",
-    "learningId": "learn-huggingface-syzygyresearch-majorana-1",
-    "contentHash": "2f3e921cd051228047f8c64d7e5333a3f9a4902bc1f53030d533a32ca0eee750",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-C8OB",
     "timestamp": "2026-12-18T15:31:55.499Z",
     "repository": "grpc/grpc-rust",
@@ -7490,6 +7460,36 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "18e8d7a2efe4bc7b9cd52b5a74394281b2e762d88f2257db7495f8b5bec953e4",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-BMG8",
+    "timestamp": "2026-12-20T16:30:46.376Z",
+    "repository": "lingodotdev/lingo.dev",
+    "learningId": "learn-github-lingodotdev-lingo-dev",
+    "contentHash": "eb24355de2c222cf844765dd64f0b90f65e3bd635611c478ab0e63feb848d3d1",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-BUHT",
+    "timestamp": "2026-12-20T16:30:56.801Z",
+    "repository": "dathere/qsv",
+    "learningId": "learn-github-dathere-qsv",
+    "contentHash": "1f9b2e53fa7afd37fbf0c7ad0f03581ca15b9b97e37f4d1b9aa15399ae74315b",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

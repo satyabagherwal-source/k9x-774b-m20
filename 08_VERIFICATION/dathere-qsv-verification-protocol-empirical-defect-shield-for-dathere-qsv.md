@@ -4,22 +4,22 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "f10cd192",
+  "source_version": "58b1db93",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-20T12:54:51.309Z",
+  "timestamp": "2026-12-20T16:30:57.289Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `f10cd192`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-20T12:54:51.309Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `58b1db93`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-20T16:30:57.289Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `dathere/qsv` (Commit: `f10cd192`)
+- **Target Repository**: `dathere/qsv` (Commit: `58b1db93`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T12:54:49.138Z  
+> **Harvest Timestamp**: 2026-12-20T16:30:54.705Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2215,11 +2215,11 @@ mod tests;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #5214** (2026-12-20): **stats fails on inputs in read-only directories at the default cache threshold**
+  *Symptoms*: ## Summary  `qsv stats` fails when the input CSV is in a directory it can't write to. This happens even with `--cache-threshold 0`, which the help describes as "0 to suppress caching". `stats` always copies its result next to the input as `<stem>.stats.csv` first. With `0`, it then deletes that file.  ## Reproduce  ```console $ mkdir ro && printf 'a,b\n1,x\n2,y\n' > ro/t.csv && chmod 555 ro $ qsv stats --cache-threshold 0 ro/t.csv Could not create a temp file for ro/t.stats.csv in ro: Permission denied (os error 13) $ echo $? 1 ```  - The default threshold (`5000`) fails the same way, even though a run this short would never be cached. - Reading the same file from stdin works (`cat ro/t.csv | qsv stats -c 0`). - Reproduced with released 30.0.0 and with master 6b9099318.  ## Cause  In `run()` (`src/cmd/stats.rs`, master 6b9099318): 1. After every fresh computation, `stats` installs the result from its temp file as `<stem>.stats.csv` next to the input (`DerivedFile::create(&path, &stats_pathbuf, "statscache")`, line 2731). This happens whatever `--cache-threshold` is set to. 2. Only after that does it check `flag_cache_threshold == 0` (or a negative value ending in 5). In that case it removes the file it just installed (`remove_stats_cache_pair`, line 2790).  So "suppress caching" really means "write the cache, then delete it". The time threshold also only decides whether the `.stats.csv.json` sidecar gets written (`create_cache`, line 2816 onward). The stats CSV itself is inst
+
 - **Issue #5126** (2026-11-28): **sqlp/joinp read a positional .jsonl input as CSV (first line becomes the header)**
   *Symptoms*: Since the `polars` feature, qsv can read `.jsonl`/`.ndjson` inputs, and `count`, `slice` and other commands convert them correctly. `sqlp` and `joinp`, though, give a positional `.jsonl` input straight to Polars' **CSV** reader. Nothing warns that the result is garbage: line 1 becomes the header, and each comma inside a JSON object splits it into fields.  Seen on 29.0.0 (polars `2d9938d`) and on the #5125 pin (`4ba28fb`); this isn't caused by #5125.  ``` $ printf '{"id": 1, "v": "a"}\n{"id": 2, "v": "b"}\n{"id": 3, "v": "c"}\n' > s.jsonl $ qsv count s.jsonl 3 $ qsv sqlp s.jsonl "SELECT COUNT(*) AS n FROM s" n 2                                   # one record short: line 1 was taken as the header $ qsv sqlp s.jsonl "SELECT * FROM s LIMIT 1" "{""id"": 1"," ""v"": ""a""}"       # the header row: JSON split at the comma $ printf 'id,w\n1,x\n2,y\n3,z\n' > k.csv $ qsv joinp id s.jsonl id k.csv Polars error: ... ColumnNotFound("unable to find column \"id\"; valid columns: [\"{\\\"id\\\": 1\", \" \\\"v\\\": \\\"a\\\"}\"]") ... ```  The plans show `Csv SCAN [s.jsonl]`. The sqlp USAGE only documents `read_ndjson('file.jsonl')` for JSONL, but a positional `.jsonl` doesn't fail; it silently produces wrong counts and results.  Possible fixes: 1. Register positional `.jsonl`/`.ndjson` inputs with Polars' NDJSON scan, like `read_ndjson()` does. Infer from the whole file: since pola-rs/polars#31139, a key that first appears after the inferred rows fails the read. 2. Or refuse them with an err
-
-- **Issue #5123** (2026-11-27): **pivotp: default --values can produce an output name that collides with an --index column ("Duplicate: column with name ... has more than one occurrence")**
-  *Symptoms*: ## Problem  Without `--values`, every remaining column is a value column, and Polars names the outputs `<value col>_<pivot value>`. If one of those names equals an `--index` column name, the pivot fails:  ```console $ qsv readstat --sentinels-as value resources/test/readstat_sentinels.sav -o survey.csv $ cat survey.csv id,income,income_null,rating,rating_null,name,name_null,plain 1.0,1500.5,,3.0,,Ana,,1.0 2.0,,99,,8,,NA,2.0 3.0,,950,4.0,,Cy,,3.0 4.0,,,,9,,,4.0 $ qsv pivotp rating_null --index name_null survey.csv Polars error: Duplicate(ErrString("column with name 'name_null' has more than one occurrence")) ```  The value column `name` with the pivot value `null` (the empty `rating_null` cells) produces `name_null`, the name of the `--index` column. `readstat --sentinels-as` creates `<col>_null` columns next to `<col>`, so this layout is common for files converted from SPSS/Stata/SAS.  With explicit `--values`, it works:  ```console $ qsv pivotp rating_null --index name_null --values income survey.csv name_null,null,8,9 ... ```  ## Expected  The output column names never collide with the index columns. For example, qsv could detect the collision and add a suffix to the generated names, or stop with a qsv error that names the colliding column and suggests `--values`.  Found while writing the wiki page "qsv for SAS / Stata / SPSS Users". qsv 29.0.0, master `5feb8f1ec`.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2236,126 +2236,287 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f10cd192` (2026-12-20)
-**Commit Message**: fix(stats): skip installing a stats CSV that will be discarded (#5217)
+### Incident Patch 1: `58b1db93` (2026-12-20)
+**Commit Message**: fix(stats): don't fail when the stats cache can't be written to a read-only directory (#5218)
 
-* fix(stats): skip installing a stats CSV that will be discarded
+* fix(stats): don't fail when the stats cache can't be written to a read-only directory
 
-Keep a fresh result in its tempfile for -c 0 and deprecated negative
-thresholds ending in 5. Retain cache-hit cleanup and the persistent
-CSV used by moarstats for other thresholds.
+`stats` installed `<FILESTEM>.stats.csv` beside the input after every fresh
+computation and failed the run if that write failed, so inputs in read-only
+directories or on read-only mounts could not be summarized at the default
+cache threshold.
 
-Refs #5214
+- stats: a permission-denied or read-only-filesystem failure to install the
+  stats CSV no longer fails the run. The stats are returned without a cache,
+  and no sidecar or JSONL is written. It warns on stderr only when a cache
+  was asked for or earned. Any other write failure is still an error.
+- stats: the cache-hit `--stats-jsonl` write is tolerated the same way.
+- util: `get_stats_records_flexible` falls back to the stats child's output
+  when it may not write the JSONL beside the input, so `frequency` and
+  `schema --stdout` work in read-only directories.
+- moarstats, pragmastat: both read the stats CSV from disk, so after a
+  baseline rerun they now fail if its directory is not writable instead of
+  building on a stale file that could not be replaced.
 
-OpenAI Codex (GPT-6.3 Astra) assisted with diagnosis, code, tests and review.
-
-* docs(changelog): cite #5217 for the stats --cache-threshold 0 entry
-
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
----------
-
-Co-authored-by: Joel Natividad <[REDACTED_EMAIL]>
-Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
+Fi
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -62,6 +62,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- 
+@@ -63,6 +63,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  ### Fixed
  
-+- `stats --cache-threshold 0` now works in read-only input directories. It no longer writes a stats CSV beside the input just to delete it. The same applies to deprecated negative thresholds ending in 5 ([#5217](https://github.com/dathere/qsv/pull/5217), refs [#5214](https://github.com/dathere/qsv/issues/5214)).
+ - `stats --cache-threshold 0` now works in read-only input directories. It no longer writes a stats CSV beside the input just to delete it. The same applies to deprecated negative thresholds ending in 5 ([#5217](https://github.com/dathere/qsv/pull/5217), refs [#5214](https://github.com/dathere/qsv/issues/5214)).
++- `stats` no longer fails when it isn't permitted to write its cache: the input is in a read-only directory or on a read-only mount. Other write failures, such as a full disk, are still errors. It returns the stats without a cache, and warns only if a cache was asked for (`--stats-jsonl`, `--cache-threshold 1`) or the run was slow enough to earn one. `frequency` and `schema --stdout`, which run `stats` internally, work there too. `moarstats` and `pragmastat` still need a writable directory when they have to recompute the stats, because they read `<FILESTEM>.stats.csv` from disk. `scoresql` warns that its score may be inaccurate when it can't refresh a stale stats cache there. Options that write a file beside the input still need one too (`schema` without `--stdout`, `--frequency-jsonl`, `--cache-schema`) ([#5218](https://github.com/dathere/qsv/pull/5218), fixes [#5214](https://github.com/dathere/qsv/issues/5214)).
  - `geoconvert` GeoJSON → GeoJSONL output is valid JSON again: every feature after the first had a stray comma before its geometry (`"geometry": ,{…}`). geozero's GeoJSON reader passes each feature's index as its geometry's, and the GeoJSONL writer took that as a cue for a separator ([#5202](https://github.com/dathere/qsv/pull/5202), fixes [#5201](https://github.com/dathere/qsv/issues/5201)).
  - `validate`'s `.valid`, `.invalid` and `.validation-errors.tsv` files are no longer readable by anyone the input CSV doesn't admit. They hold the input's rows and values, but were created at the umask default, so a 0600 CSV gave 0644 outputs. They now get the same protection as the stats and frequency caches ([#4619](https://github.com/dathere/qsv/issues/4619)): the existing output's mode, or the umask default for a new one, intersected with the input's, so an existing output wider than the input is narrowed. `--split-ragged`'s `.valid`, which was always 0600, follows the same rule. For a `.sz` or zip input the mode comes from that file, for a `dc:` reference from the cached file, and piped stdin has none. `.valid` and `.invalid` are also written to a temp file and renamed into place, like the error report, so a run that aborts leaves earlier ones as they were. `--valid-output` and `--sarif` are unchanged ([#5199](https://github.com/dathere/qsv/pull/5199)).
  - `validate` and `datefmt` no longer hold `rows ÷ jobs` rows in memory at once when `--batch` is left at its default. The automatic batch size is now capped at 50,000 rows, so the batch buffer no longer grows with the file. With `--jobs 1` the old size was the whole file: `validate` on 1M rows peaked at 1.2 GiB instead of 100 MiB, and `datefmt` on an indexed file at 2.5 GiB instead of 143 MiB. Both are also 5–12% faster at low job counts. An explicit `--batch` value is unaffected ([#5197](https://github.com/dathere/qsv/pull/5197)).
 ```
 
-**File**: `src/cmd/stats.rs` (modified, +10/-10)
+**File**: `docs/ENVIRONMENT_VARIABLES.md` (modified, +1/-0)
 ```diff
-@@ -2727,18 +2727,20 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-         } else {
-             stats_pathbuf.set_extension("stats.csv");
-         }
--        // <FILESTEM>.stats.csv is installed unconditionally, by design: the usage text
--        // documents `qsv stats nyc311.csv` as CREATING nyc311.stats.csv, and `moarstats`
--        // reads that file directly rather than through the sidecar. --cache-threshold
--        // governs the SIDECAR (the validity metadata), not this artifact.
-+        let discard_cache = args.flag_cache_threshold == 0
-+            || (args.flag_cache_threshold.is_negative() && args.flag_cache_threshold % 10 == -5);
-+
-+        // When the cache will be discarded, a fresh result can stay in its tempfile.
-+        // Otherwise install the CSV even below the time threshold: `moarstats` reads
-+        // it directly, without requiring a sidecar.
-         //
-         // Installing it without a sidecar is safe only because every path that reaches
-         // here with a fresh recompute has already removed any stale sidecar via
-         // remove_stats_cache_pair() - so a fresh stats.csv can never end up standing
-         // behind a PREVIOUS run's sidecar. Do not install without preserving that.
-         //
-         // safety: we know the path is a valid PathBuf, so we can use unwrap
--        if currstats_filename != stats_pathbuf.to_str().unwrap() {
-+        if !discard_cache && currstats_filename != stats_pathbuf.to_str().unwrap() {
-             // Installed as a derived artifact, not `fs::copy`: the stats CSV holds data values
-             // (a string column's min/max, its mode/antimode), so it must never be readable by
-             // anyone the input is not readable by. `fs::copy` also stamps the SOURCE's mode
-@@ -2752,9 +2754,7 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-             installed.install()?;
-         }
- 
--        if args.flag_cache_threshold == 0
--            || (args.flag_cache_threshold.is_negative() && args.flag_cache_threshold % 10 == -5)
--        {
-+        if discard_cache {
-             // if the cache threshold zero or is a negative number ending in 5,
-             // delete both the index file and the stats cache file
-             if autoindex_set {
-@@ -2858,8 +2858,8 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-                 }
-             }
-         } else if compute_stats {
--            // We just recomputed and installed a stats.csv but are NOT writing a sidecar
--            // for it. Any sidecar still on disk describes a DIFFERENT run's args, and the
-+            // If we installed a new stats.csv without writing a sidecar
-+            // for it, any sidecar still on disk describes a DIFFERENT run's args, and the
-             // next run would validate against it and trust it - serving these stats as if
-             // they had been computed with those args.
-             //
+@@ -5,6 +5,7 @@
+ | `QSV_DOTENV_PATH` | The full pathname of the dotenv file to load, OVERRIDING existing environment variables. This takes precedence over any other dotenv files in the filesystem. Set to "<NONE>" to disable dotenv processing. |
+ | `QSV_DEFAULT_DELIMITER` | single ascii character to use as delimiter when reading stdin or a file without a recognized extension. Files ending in `.csv`, `.tsv`/`.tab` or `.ssv` (or their `.sz` snappy variants) are always read with comma, tab or semicolon respectively, and the `--delimiter` option overrides this variable. Defaults to "," (comma) when not set. Note that this will also set the delimiter for qsv's output to stdout.<br>However, using the `--output` option, regardless of this environment variable, will automatically change the delimiter used in the generated file based on the file extension - i.e. comma for `.csv`; tab for `.tsv` & `.tab` ; and semicolon for `.ssv` files.<br>Exception: `joinp`, `sqlp`, `scoresql` and `readstat` always use tab for a `.tsv`/`.tab` path and semicolon for an `.ssv` path, whether reading it or writing it with `--output`, even when `--delimiter` is given. |
+ | `QSV_STDIN_SPOOL` | Set by qsv itself, not by users: when qsv copies piped stdin to a temp `stdin.csv` and then runs qsv subprocesses on it (e.g. `describegpt`, `moarstats`, `profile`), it passes the temp file's path in this variable so the subprocesses also read it with stdin's delimiter (`QSV_DEFAULT_DELIMITER`) rather than the comma its `.csv` name implies. |
++| `QSV_STATS_CACHE_REQUIRED` | Set by qsv itself, not by users: `moarstats` and `pragmastat` read `<FILESTEM>.stats.csv` from disk, so they set this on the `stats` subprocess they run. With it, `stats` fails when it is not permitted to write its cache (e.g. a read-only directory) instead of returning its results without one. |
+ | `QSV_SNIFF_DELIMITER` | if set, the delimiter is automatically detected. Overrides `QSV_DEFAULT_DELIMITER` and the file extension; the `--delimiter` option still takes precedence. Note that this does not work with stdin. Only inputs are sniffed: an existing output file being replaced doesn't set the delimiter qsv writes with. |
+ | `QSV_SNIFF_PREAMBLE` | if set, qsv sniffs the preamble rows above the header (a title or a "generated on" line, say) and skips them, so the header is the first row read. It also sniffs the delimiter, as `QSV_SNIFF_DELIMITER` does. Only files are sniffed, not stdin. The Polars-based commands (`sqlp`, `joinp`, `pivotp`, `to parquet`, …) and the DuckDB queries of `scoresql` and `describegpt` skip the rows too, but Polars SQL's `read_csv()` table function reads the file as stored. A file with a preamble is never read through its index, and `qsv index` still indexes the file as stored. Stats caches and Polars schemas are kept apart for the two modes: a schema of the rows past an N-line preamble is `<file>.skip<N>.pschema.json`. |
+ | `QSV_NO_HEADERS` | if set, the first row will **NOT** be interpreted as headers. Supersedes `QSV_TOGGLE_HEADERS`. |
 ```
 
-**File**: `tests/test_stats.rs` (modified, +16/-0)
+**File**: `docs/help/stats.md` (modified, +2/-0)
 ```diff
-@@ -4162,6 +4162,22 @@ fn stats_parallel_vs_sequential_equivalence() {
-     );
+@@ -101,6 +101,8 @@ These cached stats are also used by other qsv commands (currently `describegpt`,
+ `joinp`, `pivotp`, `schema`, `sqlp` & `tojsonl`) to work smarter & faster.
+ If the cached stats are not current (i.e., the input file is newer than the cached stats),
+ the cached stats will be ignored and recomputed.
++If stats is not permitted to write the cache (e.g., the input is in a read-only directory),
++it still returns its results, without a cache. It warns only when a cache was asked for or due.
+ 
+ 
+ <a name="examples"></a>
+```
+
+**File**: `src/cmd/moarstats.rs` (modified, +2/-2)
+```diff
+@@ -5299,8 +5299,8 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+                 lower_percentile.zip(upper_percentile),
+             );
+             let stats_args_refs: Vec<&str> = stats_args_vec.iter().map(String::as_str).collect();
+-            let _ = util::run_qsv_cmd(
+-                "stats",
++            // the baseline is read back from disk below, so it has to be written (#5214)
++            util::run_qsv_stats_requiring_cache(
+                 &stats_args_refs,
+                 &input_path_str,
+                 "Ran stats command to generate baseline stats...",
+```
+
+**File**: `src/cmd/pragmastat.rs` (modified, +2/-2)
+```diff
+@@ -463,8 +463,8 @@ fn run_cache_append(args: &Args) -> CliResult<()> {
+         if args.flag_no_headers {
+             stats_args_vec.push("--no-headers");
+         }
+-        let _ = util::run_qsv_cmd(
+-            "stats",
++        // the baseline is read back from disk below, so it has to be written (#5214)
++        util::run_qsv_stats_requiring_cache(
+             &stats_args_vec,
+             input_path_str,
+             "Ran stats command to generate baseline stats...",
+```
+
+**File**: `src/cmd/scoresql.rs` (modified, +17/-5)
+```diff
+@@ -929,27 +929,39 @@ fn load_or_generate_caches(
+     // Check for stats cache
+     let stats_path = canonical.with_extension("stats.csv.data.jsonl");
+     // a fresh cache parsed otherwise than scoresql reads the input describes other columns (#5105)
+-    let stats = if stats_path.exists()
++    let stats_cache_usable = |given_path: &Path| {
++        stats_path.exists()
+         && is_cache_fresh(&stats_path, &canonical)
+         // a later stats run's sidecar doesn't describe this JSONL
+-        && !util::stats_jsonl_predates_stats_cache(&stats_path, [input_path, &canonical])
++        && !util::stats_jsonl_predates_stats_cache(&stats_path, [given_path, &canonical])
+         && !util::stats_cache_parsing_opts_conflict(
+-            input_path,
++            given_path,
+             &canonical,
+             false,
+             Some(Delimiter(delim)),
+             None,
+             false,
+-        ) {
++        )
++    };
++    let stats = if stats_cache_usable(input_path) {
+         load_stats_cache(&stats_path)?
+     } else {
+         if !quiet {
+             winfo!("Generating stats cache for {table_name}...");
+         }
+         generate_stats_cache(&canonical, delim)?;
+-        if stats_path.exists() {
++        // `stats` exits 0 without a cache when it is not permitted to write one (#5214), so a
++        // JSONL that is still here may be the very one rejected above. Regeneration ran on the
++        // canonical path, so metadata beside a symlink that was not rewritten can't veto it.
++        if stats_cache_usable(&canonical) {
+             load_stats_cache(&stats_path)?
+         } else {
++            if stats_path.exists() {
++                wwarn!(
++                    "Stats cache for {p} could not be regenerated - scoring may be inaccurate",
++                    p = input_path.display()
++                );
++            }
+             Vec::new()
+         }
+     };
+```
+
+**File**: `src/cmd/stats.rs` (modified, +47/-6)
+```diff
+@@ -87,6 +87,8 @@ These cached stats are also used by other qsv commands (currently `describegpt`,
+ `joinp`, `pivotp`, `schema`, `sqlp` & `tojsonl`) to work smarter & faster.
+ If the cached stats are not current (i.e., the input file is newer than the cached stats),
+ the cached stats will be ignored and recomputed.
++If stats is not permitted to write the cache (e.g., the input is in a read-only directory),
++it still returns its results, without a cache. It warns only when a cache was asked for or due.
+ 
+ Examples:
+ 
+@@ -2749,9 +2751,38 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+             // The rules are on `util::DerivedFile`. Its "keep the replaced file's mode" rule
+             // never applies here: every recompute path removes the old pair first (see
+             // remove_stats_cache_pair above), so the result is always `umask default & input`.
+-            let mut installed = util::DerivedFile::create(&path, &stats_pathbuf, "statscache")?;
+-            io::copy(&mut fs::File::open(&currstats_filename)?, &mut installed)?;
+-            installed.install()?;
++            let install_stats_csv = || -> CliResult<()> {
++                let mut installed = util::DerivedFile::create(&path, &stats_pathbuf, "statscache")?;
++                io::copy(&mut fs::File::open(&currstats_filename)?, &mut installed)?;
++                installed.install()
++            };
++            // The stats are already computed and sitting in the tempfile the output stage
++            // reads, so a cache this process is not allowed to write (a read-only directory
++            // or mount) must not fail the run (#5214). Any other failure - a full disk, a
++            // quota - still does. Without the CSV there is nothing for a sidecar or a JSONL
++            // to describe, so neither is written. Only say so on stderr when a cache was
++            // asked for or earned; otherwise every short run on a read-only input would nag.
++            if let Err(e) = install_stats_csv() {
++                // a caller that reads the stats CSV from disk needs it written, or it would
++                // pick up whatever stale one is still there
++                if util::get_envvar_flag(util::STATS_CACHE_REQUIRED_ENV)
++                    || !util::is_write_denied(&e, &stats_pathbuf)
++                {
++                    return Err(e);
++                }
++                if create_cache {
++                    wwarn!(
++                        "Could not write the stats cache {}: {e}. Continuing without it.",
++                        stats_pathbuf.display()
++                    );
++                } else {
++                    log::warn!(
++                        "Could not write the stats cache {}: {e}. Continuing without it.",
++                        stats_pathbuf.display()
++                    );
++                }
++                create_cache = false;
++            }
+         }
+ 
+         if discard_cache {
+@@ -2921,14 +2952,24 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+                     // no sidecar provenance - decline to judge, preserve (moarstats)
+                     (Some(_), None) => false,
+                 };
+-            if regenerate_jsonl {
+-                util::csv_to_jsonl(
++            // best-effort: a valid cache in a directory that can no longer be written to
++            // still answers this run (#5214)
++            if regenerate_jsonl
++                && let Err(e) = util::csv_to_jsonl(
+                     &currstats_filename,
+                     &STATSDATA_TYPES_MAP,
+                     &stats_jsonl_pathbuf,
+                     b',', // cache is always CSV (comma-delimited)
+                     &path,
+-                )?;
++                )
++            {
++                if !util::is_write_denied(&e, &stats_jsonl_pathbuf) {
++                    return Err(e);
++                }
++                wwarn!(
++                    "Could not write {}: {e}. Continuing without it.",
++                    stats_jsonl_pathbuf.display()
++                );
+             }
+             // a cache hit through a symlink must prewarm the canonical JSONL too (#4697)
+             if args.flag_weight.is_none() {
+```
+
+**File**: `src/util/derived_file.rs` (modified, +40/-0)
+```diff
+@@ -77,6 +77,46 @@ pub fn new_file_mode_in(dir: &Path) -> Option<u32> {
+     None
  }
  
-+#[test]
-+fn stats_discarded_cache_needs_no_writable_destination() {
-+    let wrk = Workdir::new("stats_discarded_cache_needs_no_writable_destination");
-+    wrk.create("data.csv", vec![svec!["v"], svec!["1"], svec!["2"]]);
-+    // Block installation even when running as root or on Windows.
-+    std::fs::create_dir(wrk.path("data.stats.csv")).unwrap();
++/// Did writing the derived file `dest` fail because this process is not ALLOWED to write
++/// there - a permission-denied or read-only-filesystem error - as opposed to a failure the user
++/// has to hear about (a full disk, a quota, an I/O error)?
++///
++/// Callers that treat a cache as optional use this to decide whether to carry on without it
++/// (#5214). `DerivedFile::create` reports its temp-creation failure as text, so when `err` does
++/// not carry an OS error kind the directory is probed again with an empty file.
++pub fn is_write_denied(err: &crate::CliError, dest: &Path) -> bool {
++    use std::io::ErrorKind;
 +
-+    for threshold in ["0", "-105"] {
-+        let mut cmd = wrk.command("stats");
-+        cmd.args(["--typesonly", "--cache-threshold", threshold, "data.csv"]);
-+        let rows: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
-+        assert_eq!(rows, vec![svec!["field", "type"], svec!["v", "Integer"]]);
-+        assert!(wrk.path("data.stats.csv").is_dir());
++    let denied = |kind: ErrorKind| {
++        matches!(
++            kind,
++            ErrorKind::PermissionDenied | ErrorKind::ReadOnlyFilesystem
++        )
++    };
++    if let crate::CliError::Io(io_err) = err {
++        return denied(io_err.kind());
++    }
++    let dir = dest
++        .parent()
++        .filter(|p| !p.as_os_str().is_empty())
++        .unwrap_or_else(|| Path::new("."));
++    static PROBE_SEQ: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
++    let seq = PROBE_SEQ.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
++    let probe_path = dir.join(format!(".qsv-writeprobe-{}-{seq}.tmp", std::process::id()));
++    match std::fs::OpenOptions::new()
++        .write(true)
++        .create_new(true)
++        .open(&probe_path)
++    {
++        Ok(probe) => {
++            drop(probe);
++            let _ = std::fs::remove_file(&probe_path);
++            false
++        },
++        Err(e) => denied(e.kind()),
 +    }
 +}
 +
- #[test]
- fn stats_cache_threshold_zero_removes_stats_cache() {
-     // With --cache-threshold 0, `run` deletes both the stats CSV and the JSON
+ /// A `<FILESTEM>.*` artifact derived from a source file - a stats or frequency cache - that
+ /// must never be readable by anyone the source itself does not admit (#4619).
+ ///
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5218** (2026-12-20): fix(stats): don't fail when the stats cache can't be written to a read-only directory (@jqnatividad)
 - **PR #5217** (2026-12-20): fix(stats): skip installing a stats CSV that will be discarded (@Boulea7)
 - **PR #5216** (2026-12-19): deps: bump polars to 4d5208a (49 commits past 8aad316); pinned nightly to 2026-12-16 (@jqnatividad)
 - **PR #5215** (2026-12-19): deps: bump qsv-stats from 0.58 to 0.59 (@jqnatividad)
 - **PR #5213** (2026-12-18): perf(stats): column-parallel batches for unindexed stats; deprecate negative --cache-threshold (@jqnatividad)
 - **PR #5212** (2026-12-19): perf(explode, pseudo): write each output row without building a new record (@felipe1fan)
-- **PR #5211** (2026-12-17): perf(stats): write modes/antimodes into one preallocated String; drop itertools (@jqnatividad)
 
 ---
 
@@ -2375,13 +2536,13 @@ Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. stats): skip installing a stats CSV that will be discarded
+## X. stats): don't fail when the stats cache can't be written to a read-only director
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f10cd192`: stats): skip installing a stats CSV that will be discarded. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `58b1db93`: stats): don't fail when the stats cache can't be written to a read-only directory. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2389,7 +2550,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- `stats --cache-threshold 0` now works in read-only input directories. It no longer writes a stats CSV beside the input just to delete it. The same applies to deprecated negative thresholds ending in 5 ([#5217](https://github.com/dathere/qsv/pull/5217), refs [#5214](https://github.com/dathere/qsv/issues/5214)).
+- `stats` no longer fails when it isn't permitted to write its cache: the input is in a read-only directory or on a read-only mount. Other write failures, such as a full disk, are still errors. It returns the stats without a cache, and warns only if a cache was asked for (`--stats-jsonl`, `--cache-threshold 1`) or the run was slow enough to earn one. `frequency` and `schema --stdout`, which run `stats` internally, work there too. `moarstats` and `pragmastat` still need a writable directory when they have to recompute the stats, because they read `<FILESTEM>.stats.csv` from disk. `scoresql` warns that its score may be inaccurate when it can't refresh a stale stats cache there. Options that write a file beside the input still need one too (`schema` without `--stdout`, `--frequency-jsonl`, `--cache-schema`) ([#5218](https://github.com/dathere/qsv/pull/5218), fixes [#5214](https://github.com/dathere/qsv/issues/5214)).
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2399,7 +2560,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f10cd192` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `58b1db93` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

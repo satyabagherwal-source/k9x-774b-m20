@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-20T16:17:32.099Z",
-  "total_records": 4528,
+  "last_updated": "2026-12-20T16:31:45.753Z",
+  "total_records": 4529,
   "domains": {
     "A": {
       "total": 53,
@@ -135,7 +135,7 @@
       ]
     },
     "D": {
-      "total": 1461,
+      "total": 1462,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1597,7 +1597,8 @@
         "DOM-D-777BE266",
         "domain_intelligence-research-knowledge-intelligence-atomicchat-muse-glimmer-1-5-30b-uncensored-gguf-",
         "domain_intelligence-research-knowledge-intelligence-hf-atomicchat-muse-glimmer-1-5-30b-uncensored-gg",
-        "DOM-D-5E9A7962"
+        "DOM-D-5E9A7962",
+        "DOM-D-F41366D0"
       ]
     },
     "E": {
@@ -11261,8 +11262,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "b59305f78bee25cb6a1362d6c0f472a5d0af49546ea8ede2d48f64f2a0dd52da",
-      "created_at": "2026-12-20T16:17:32.099Z"
+      "content_hash": "bd8a0b5eabbe213194dfd4e8325da8d10f524a91649011580b3548167dfe8239",
+      "created_at": "2026-12-20T16:31:45.753Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -14585,8 +14586,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "76174bd53fb77802b96a7cb581bf420490a60e12567aa5b4496cbc9108329cc8",
-      "created_at": "2026-12-20T12:54:51.636Z"
+      "content_hash": "ed14f7b972c9c88c3b0fa123bb4cd56133da3792d913361b3da04a6a717bc617",
+      "created_at": "2026-12-20T16:30:57.731Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -14654,8 +14655,8 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-learnings-architecture-intelligence-dathere-qsv-learnings-core-invar.md",
       "repository": "dathere-qsv-learnings",
-      "content_hash": "e4628ea7a949548f6a44f6bd477fd5988dcd87744bfebc8da53849cf145e40ec",
-      "created_at": "2026-12-20T12:54:57.610Z"
+      "content_hash": "c2a98883e67140cf7b71826f4a6759c925e01a7ff9610e666579aefbbb8898aa",
+      "created_at": "2026-12-20T16:31:43.034Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants",
@@ -54945,8 +54946,8 @@
       "title": "Architecture Intelligence: lingodotdev/lingo.dev Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-lingodotdev-lingo-dev-architecture-intelligence-lingodotdev-lingo-dev-core-invar.md",
       "repository": "lingodotdev/lingo.dev",
-      "content_hash": "c7c2133ea591e4741ed2ed53215d64f23cbd0c2462c696b18d5bf22f6d602d03",
-      "created_at": "2026-12-17T05:11:15.183Z"
+      "content_hash": "a971425eed927281940be63f9c1912c094679a8f046fb8320f95648bf3cc5f3e",
+      "created_at": "2026-12-20T16:30:46.832Z"
     },
     "DOM-D-58DF545F": {
       "record_id": "DOM-D-58DF545F",
@@ -54996,8 +54997,8 @@
       "title": "Architecture Intelligence: lingodotdev-lingo.dev-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-lingodotdev-lingo-dev-learnings-architecture-intelligence-lingodotdev-lingo-dev-.md",
       "repository": "lingodotdev-lingo.dev-learnings",
-      "content_hash": "4efabaaa7a39069ab8a782d624592fa399d22510e58308cc04d7a85cfc0df88c",
-      "created_at": "2026-12-17T05:11:57.304Z"
+      "content_hash": "fd3a21ce1a457fd3ae6e1c3c8dc5428dbbcd41001912c444ef8536745cb3d23e",
+      "created_at": "2026-12-20T16:31:39.306Z"
     },
     "domain_intelligence-research-knowledge-intelligence-google-cellgemma-e4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-google-cellgemma-e4b-core-invariants",
@@ -81495,6 +81496,48 @@
       "confidence": 0.81,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-20T15:00:29.040Z"
+    },
+    "DOM-D-F41366D0": {
+      "record_id": "DOM-D-F41366D0",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): lingodotdev/lingo.dev",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/lingodotdev-lingo.dev-learnings.md`  \n> **Source**: github ([https://github.com/lingodotdev/lingo.dev](https://github.com/lingodotdev/lingo.dev))  \n> **Source Version**: `ea8d3ead`  \n> **License**: Apache-2.0  \n> **Synthesized By**: zero-clone-",
+      "content_hash": "eafa1213e03276446487b2c20ed76290cc15c2a00bed9a35a2abff2dd7864e7c",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/lingodotdev-lingo.dev-learnings.md`  \n> **Source**: github ([https://github.com/ling -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/lingodotdev-lingo.dev-learnings.md`  \n> **Source**: github ([https://github.com/ling",
+      "provenance": {
+        "source_uri": "project://lingodotdev-lingo.dev/lingodotdev-lingo.dev-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-20T16:31:01.360Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (lingodotdev-lingo.dev)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of lingodotdev-lingo.dev"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-20T16:31:35.578Z"
     }
   }
 }
