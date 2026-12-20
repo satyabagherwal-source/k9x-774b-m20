@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T08:51:39.380Z",
+  "last_updated": "2026-12-20T09:08:14.268Z",
   "directives": [
     {
       "id": "CD-001",
@@ -158830,11 +158830,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-X71W",
+      "id": "CD-IE1I",
       "directive_title": "variables): keep overflowing variant columns reachable in the variables panel",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-X71W-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-IE1I-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-20",
@@ -166096,11 +166096,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-K0Q4",
+      "id": "CD-IIPN",
       "directive_title": "benchmarks): remove AACR from retrieval-only runs",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-K0Q4-benchmarks-remove-aacr-from-retrieval-only-runs.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-IIPN-benchmarks-remove-aacr-from-retrieval-only-runs.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-20",
@@ -169828,11 +169828,11 @@
       "domain_letter": "K"
     },
     {
-      "id": "CD-39KB",
+      "id": "CD-IG33",
       "directive_title": "zilencer: Fix 500 for test notifications with invalid base_payload.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-39KB-zilencer-fix-500-for-test-notifications-with-invalid-base_payload.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-IG33-zilencer-fix-500-for-test-notifications-with-invalid-base_payload.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-20",
@@ -170938,6 +170938,33 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-6D344D-variables-keep-overflowing-variant-colum.md",
+      "staged_date": "2026-12-20"
+    },
+    {
+      "id": "CD-REV-AF0B66",
+      "directive_title": "variables): keep overflowing variant columns reachable in the variables panel",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-AF0B66-variables-keep-overflowing-variant-colum.md",
+      "staged_date": "2026-12-20"
+    },
+    {
+      "id": "CD-REV-CE9E66",
+      "directive_title": "zilencer: Fix 500 for test notifications with invalid base_payload.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-CE9E66-zilencer-fix-500-for-test-notifications-.md",
+      "staged_date": "2026-12-20"
+    },
+    {
+      "id": "CD-REV-3AE0D9",
+      "directive_title": "benchmarks): remove AACR from retrieval-only runs",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-3AE0D9-benchmarks-remove-aacr-from-retrieval-on.md",
       "staged_date": "2026-12-20"
     }
   ]
