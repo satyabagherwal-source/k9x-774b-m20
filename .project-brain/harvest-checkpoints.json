@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-20T03:10:33.681Z",
+  "last_updated": "2026-12-20T03:26:47.713Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2126,14 +2126,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b",
-      "content_hash": "c0f74bd15677368ef1ef0e496c4ac8dd67d1c7b42ad288c35569b4240cbe4903",
-      "verified_at": "2026-12-14T11:32:58.118Z",
+      "content_hash": "909bc63301b266f2b7eddb67c79cc29ef103d0872976e1c0ed8a7b75a13ed2b8",
+      "verified_at": "2026-12-20T03:26:47.712Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T11:32:58.118Z"
+      "last_updated": "2026-12-20T03:26:47.712Z"
     },
     "openbmb/MiniCPM-V-4.7-1B": {
       "repository": "openbmb/MiniCPM-V-4.7-1B",

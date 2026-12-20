@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T03:10:33.676Z",
-  "total_cycles_completed": 19278,
-  "total_learnings_persisted": 19278,
+  "last_updated": "2026-12-20T03:26:47.708Z",
+  "total_cycles_completed": 19279,
+  "total_learnings_persisted": 19279,
   "total_rules_promoted": 16313,
   "history": [
-    {
-      "timestamp": "2026-12-19T08:59:03.136Z",
-      "repository": "black-forest-labs/FLUX.1-schnell",
-      "learningId": "learn-huggingface-black-forest-labs-flux-1-schnell",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T09:16:12.674Z",
       "repository": "StarRocks/starrocks",
@@ -1403,6 +1396,13 @@
       "repository": "zeromicro/go-zero",
       "learningId": "learn-github-zeromicro-go-zero",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T03:26:47.708Z",
+      "repository": "openbmb/MiniCPM-V-4.7-35B-A3B",
+      "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

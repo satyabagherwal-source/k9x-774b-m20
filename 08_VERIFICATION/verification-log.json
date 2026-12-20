@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-NPQV",
-    "timestamp": "2026-12-18T05:52:58.903Z",
-    "repository": "Agent-Field/agentfield",
-    "learningId": "learn-github-agent-field-agentfield",
-    "contentHash": "fef07ad52d4a61acc72b331f0d5ef9ca5379a28e4f148cd12c99017ab3bbf931",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-NW1B",
     "timestamp": "2026-12-18T05:53:07.055Z",
     "repository": "NucleoidAI/Nucleoid",
@@ -7492,6 +7477,21 @@
     "contentHash": "d8d0c4e981339310d957945d5ad415be38055e3fe2bbcdf6bcb05c97ad61d08d",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-BF5X",
+    "timestamp": "2026-12-20T03:26:47.685Z",
+    "repository": "openbmb/MiniCPM-V-4.7-35B-A3B",
+    "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b",
+    "contentHash": "909bc63301b266f2b7eddb67c79cc29ef103d0872976e1c0ed8a7b75a13ed2b8",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

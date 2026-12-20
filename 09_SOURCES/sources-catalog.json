@@ -1365,8 +1365,8 @@
     "sourceUrl": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B",
     "sourceVersion": "hf-openbmb-minicpm-v-4.7-35b-a3b",
     "license": "Open-Source",
-    "contentHash": "c0f74bd15677368ef1ef0e496c4ac8dd67d1c7b42ad288c35569b4240cbe4903",
-    "lastHarvestedAt": "2026-12-14T11:32:58.110Z",
+    "contentHash": "909bc63301b266f2b7eddb67c79cc29ef103d0872976e1c0ed8a7b75a13ed2b8",
+    "lastHarvestedAt": "2026-12-20T03:26:47.691Z",
     "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b"
   },
   "hf-openbmb-minicpm-v-4.7-1b": {
