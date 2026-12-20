@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-20T21:01:01.239Z",
+  "last_updated": "2026-12-20T21:14:11.824Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -10791,14 +10791,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-t8y2-dbx",
-      "content_hash": "c2412abb90e4ae05607184fd66274ce9bd0407ea5f5de438a1cfae7d85d4eb44",
-      "verified_at": "2026-12-19T14:53:29.570Z",
+      "content_hash": "9885480be65937874568f27210afc856e5a685775b99a4958fc2aeba76b67466",
+      "verified_at": "2026-12-20T21:14:11.823Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T14:53:29.570Z"
+      "last_updated": "2026-12-20T21:14:11.823Z"
     },
     "ouch-org/ouch": {
       "repository": "ouch-org/ouch",

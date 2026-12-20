@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-20T21:01:09.687Z",
-    "lastVerified": "2026-12-20T21:01:09.687Z",
+    "lastChecked": "2026-12-20T21:14:16.144Z",
+    "lastVerified": "2026-12-20T21:14:16.144Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -145,8 +145,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-20T20:20:52.366Z",
-    "lastVerified": "2026-12-20T20:20:52.366Z",
+    "lastChecked": "2026-12-20T21:14:07.491Z",
+    "lastVerified": "2026-12-20T21:14:07.491Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1488,14 +1488,14 @@
     "officialUrl": "https://github.com/t8y2/dbx",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-19T14:53:27.346Z",
-    "lastVerified": "2026-12-19T14:53:27.346Z",
+    "lastChecked": "2026-12-20T21:14:09.658Z",
+    "lastVerified": "2026-12-20T21:14:09.658Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-t8y2-dbx",
-    "contentHash": "c2412abb90e4ae05607184fd66274ce9bd0407ea5f5de438a1cfae7d85d4eb44",
+    "contentHash": "9885480be65937874568f27210afc856e5a685775b99a4958fc2aeba76b67466",
     "promotedRulesCount": 1,
-    "recentFixesCount": 14,
+    "recentFixesCount": 26,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1562,9 +1562,9 @@
   "build-trust-ockam": {
     "name": "ockam",
     "officialUrl": "https://github.com/build-trust/ockam",
-    "lastChecked": "2026-12-20T14:03:40.144Z",
+    "lastChecked": "2026-12-20T21:14:02.479Z",
     "revisionIdentifier": "0435d8d7",
-    "lastVerified": "2026-12-20T14:03:40.144Z"
+    "lastVerified": "2026-12-20T21:14:02.479Z"
   },
   "valeriansaliou-sonic": {
     "name": "sonic",
@@ -5989,12 +5989,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "dnscontrol-dnscontrol": {
-    "name": "DNSControl/dnscontrol",
+    "name": "dnscontrol",
     "officialUrl": "https://github.com/DNSControl/dnscontrol",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-19T18:09:34.529Z",
-    "lastVerified": "2026-12-19T18:09:34.529Z",
+    "lastChecked": "2026-12-20T21:13:59.960Z",
+    "lastVerified": "2026-12-20T21:13:59.960Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dnscontrol-dnscontrol",
@@ -6003,7 +6003,8 @@
     "recentFixesCount": 5,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "45b087fe"
   },
   "apache-zookeeper": {
     "name": "zookeeper",
@@ -6635,12 +6636,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "lysine-dev-okio": {
-    "name": "lysine-dev/okio",
+    "name": "okio",
     "officialUrl": "https://github.com/lysine-dev/okio",
     "sourceType": "github",
     "technology": "Kotlin",
-    "lastChecked": "2026-12-17T10:48:06.728Z",
-    "lastVerified": "2026-12-17T10:48:06.728Z",
+    "lastChecked": "2026-12-20T21:13:57.418Z",
+    "lastVerified": "2026-12-20T21:13:57.418Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-lysine-dev-okio",
@@ -6649,7 +6650,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "73e3bffa"
   },
   "juicedata-juicefs": {
     "name": "juicefs",
@@ -7805,9 +7807,9 @@
   "killercup-cargo-edit": {
     "name": "cargo-edit",
     "officialUrl": "https://github.com/killercup/cargo-edit",
-    "lastChecked": "2026-12-19T03:34:32.582Z",
+    "lastChecked": "2026-12-20T21:13:52.415Z",
     "revisionIdentifier": "5cf6c0ba",
-    "lastVerified": "2026-12-19T03:34:32.582Z"
+    "lastVerified": "2026-12-20T21:13:52.415Z"
   },
   "hf-cactus-compute-whistle": {
     "name": "Cactus-Compute/whistle",
@@ -10229,9 +10231,9 @@
   "aliarifsoydas-sitemap-checker": {
     "name": "sitemap-checker",
     "officialUrl": "https://github.com/aliarifsoydas/sitemap-checker",
-    "lastChecked": "2026-12-15T03:24:26.788Z",
+    "lastChecked": "2026-12-20T21:13:54.963Z",
     "revisionIdentifier": "8eef8767",
-    "lastVerified": "2026-12-15T03:24:26.788Z"
+    "lastVerified": "2026-12-20T21:13:54.963Z"
   },
   "rickclephas-kmp-nativecoroutines": {
     "name": "KMP-NativeCoroutines",

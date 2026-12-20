@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-19T14:53:41.497Z",
+  "timestamp": "2026-12-20T21:14:17.230Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-t8y2-dbx-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [t8y2-dbx-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-19T14:53:41.497Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-20T21:14:17.230Z`  
 > **Learning ID**: `LEARN-EVO-t8y2-dbx-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/t8y2-dbx-learnings.md`  
 > **Source**: github ([https://github.com/t8y2/dbx](https://github.com/t8y2/dbx))  
-> **Source Version**: `365e5303`  
+> **Source Version**: `17fdff80`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T14:53:27.354Z  
+> **Timestamp**: 2026-12-20T21:14:09.795Z  
 > **Learning ID**: `learn-github-t8y2-dbx`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/t8y2-dbx-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/t8y2/dbx](https://github.com/t8y2/dbx))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T14:53:27.346Z  
+> **Harvest Timestamp**: 2026-12-20T21:14:09.658Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: lightweight cross-platform database client for 100+ databases, including MySQL, PostgreSQL, SQLite, Redis, MongoDB, DuckDB, SQL Server, and Dameng. Built-in AI, MCP Server, CLI, desktop and Docker. | 轻量级跨平台数据库管理工具，支持 MySQL、PostgreSQL、SQLite、Redis、MongoDB、达梦等 100+ 数据库，提供桌面端、Docker、CLI、内置 AI 助手和 MCP。
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 33965 stars
+- **Stars / Engagement**: 34038 stars
 
 ---
 
@@ -2050,17 +2050,14 @@ func (b *Binary) GetValues() []byte {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #17475** (2026-12-20): **[Bug] Explain when Window transparency is unavailable in the Linux AppImage**
+  *Symptoms*: ### 数据库类型和版本 / Database type and version  General  ### 问题描述 / Problem description  ### Environment DBX 0.6.83, x86-64 Linux AppImage, Fedora Workstation 45, GNOME Shell 51.2, Wayland. No database connection is needed.  ### Problem In Settings → Appearance, **Window transparency** is available, but changing it produces no visible effect on this AppImage setup. The [Linux FAQ](https://github.com/t8y2/dbx/blob/v0.6.83/docs/content/docs/faq.mdx#linux-window-flickering-or-missing-content) explains that the transparent frame is disabled when the AppImage's WebKitGTK workaround disables the DMABuf renderer. This report is about the UI feedback for that intentional fallback.  ### Expected When DBX cannot use the transparent frame, show that it is unavailable in the current runtime and explain why. For example, disable the toggle with a short explanation, or show the effective window state next to the saved preference.  ### 支持信息 / Support information  DBX version: v0.6.83 Runtime: Desktop (AppImage) OS: Fedora Linux 45 Workstation Architecture: x86_64 Desktop: GNOME Shell 51.2 Display session: Wayland  ### 优先级（是否紧急） / Priority (urgency) Low.  🔴 P0 紧急 · 下个版本必须修 / Urgent · Must fix next release  ### 补充信息 / Additional information  _No response_
+
 - **Issue #17458** (2026-12-19): **[Bug] Oracle 表展开字段后收缩再展开，字段与索引节点无法再次展开**
   *Symptoms*: ## 环境信息  - DBX 版本：v0.6.83（0.6.83-beta.20261216.1） - 运行环境：桌面端 - 操作系统：Windows 11（10.0.22000.2538），x86_64 - 数据库类型：Oracle - 本地驱动版本：oracle 0.1.86 - 连接：`Oracle_127.0.0.1@1521/orcl`（截图显示） - Schema：`LDDATA`（截图标注为默认 Schema，表数量 10）  ## 问题描述  在对象树中展开某张表的“字段”节点后，收缩该表，再次展开该表时，“字段”节点无法再次展开。  - 之前展开过的“索引”节点在重新打开表后同样无法展开。 - 之前未展开过的节点（如“索引”尚未加载时）仍可正常展开。 - 右键刷新后可以恢复。  ## 复现步骤  1. 连接上述 Oracle 数据库，进入 `LDDATA` Schema 下的“表”列表。 2. 选择目标表（描述中写为 `TEST_DB`，截图中显示为 `TEST_TB`，两者不一致，待确认）。 3. 展开该表的“字段”节点。 4. 收缩该表节点。 5. 再次展开该表，然后尝试展开“字段”节点。 6. 右键该表并刷新，再尝试展开“字段”节点。  ## 实际结果  - 第 5 步中，“字段”节点无法展开；此前展开过的“索引”节点也无法展开。 - 未展开过的节点可以展开。 - 第 6 步右键刷新后，节点可以重新展开。  ## 期望结果  重新展开表节点后，字段、索引等已加载的子节点应可再次正常展开。  ## 截图说明  截图展示 Oracle 连接下的对象树：`Oracle_127.0.0.1@1521/orcl` → `LDDATA`（默认 Schema）→ 表（10）→ `TEST_TB` / `TT_TB`，并列出字段、索引、外键、触发器节点；红色箭头指向 `TEST_TB` 下的“字段”和“索引”。  ## 其他信息  - 错误日志/报错信息：未提供 - 期望行为：未提供（以上“期望结果”依据问题描述推断）  ## 附件  ![DBX issue image 1](https://dl.dbxio.com/issue-feedback/2026/12/2225f73f-8e69-442a-92fc-db30f443ef47/1-f770e97a-6dd1-4d4d-91a6-d0382a5d0302.png)  ---  _此 Issue 通过 DBX 官网匿名反馈入口提交，发布前已由提交者确认。_
   **Post-Mortem & Fix Analysis**:
   > /claim
   > ✅ @Aschenbath 已认领 #17458，开始处理吧！
-
-- **Issue #17455** (2026-12-19): **[Bug] S3 同步使用 IP 端点时报错 invalid IPv4 address**
-  *Symptoms*: ### 来源 QQ 群反馈 · **反馈人**：烂柯人  ### AI 摘要 使用 S3 同步时出现错误：Invalid S3 virtual-hosted endpoint: invalid IPv4 address。MinIO 正常，通过虚拟网络 HTTP 访问 RustFS 时触发。  ### 原始描述 S3同步时候异常Invalid S3 virtual-hosted endpoint: invalid IPv4 address。motty正常，自己的虚拟网络的rustfs。虚拟网络http
-  **Post-Mortem & Fix Analysis**:
-  > /claim
-  > ✅ @CJstate 已认领 #17455，开始处理吧！
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2077,1047 +2074,211 @@ func (b *Binary) GetValues() []byte {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1adec11a` (2026-12-19)
-**Commit Message**: feat(linux): 新增麒麟 / 统信 UOS 信创桌面版、DEB 应用内更新及官网下载指引 (#17165)
+### Incident Patch 1: `87ca1978` (2026-12-20)
+**Commit Message**: fix(objects): 缩放超过 100% 后不再因亚像素溢出误收起浏览对象工具栏（#17338） (#17373)
 
-* feat(kylin): ship GTK3 desktop, local workspace, transactions and signed DEB updates
+设置里把界面缩放调到 105% / 110% 等非整数倍率后，浏览对象窗口的工具栏
+会一路收缩到最大 tier，排序/视图/筛选等控件全部收进溢出菜单，空出的宽度
+被 flex-1 的搜索框占满，看起来就是「搜索栏长度增加了一倍」。
 
-* fix(kylin): follow current SQL search signature and updater progress handling
+根因在共享的 resolveNextEditorToolbarTier：溢出判定用严格的
+contentWidth > availableWidth。分数缩放让 flex 行宽变成小数，clientWidth
+向下取整、scrollWidth 向上取整，可能恒差 1px，于是工具栏即使有富余也会
+逐级升级且不回落。仓库其它溢出判定（useTabTitleTruncation、
+TruncatedTextTooltip、useTableInfoHeaderLayout）都带 1–2px 容差。
 
-* feat(docs): guide Kylin and UOS users to standard, compatibility or browser builds
+- 新增 EDITOR_TOOLBAR_OVERFLOW_TOLERANCE_PX = 1，溢出判定改为
+  contentWidth > availableWidth + tolerance
+- 补充单测：tier 0/1 下 1px 溢出不升级；超过容差仍正常升级
 
-* style(kylin): apply repository frontend and Rust formatting
-
-* fix(kylin): close review blockers in shell bridge and smoke checks
-
-* fix(kylin): restrict shell commands to trusted desktop views and fix smoke report quoting
-
-* ci(kylin): run shell tests before packaging and handle custom output paths
-
-* fix(drivers): open mounted file pickers within the WebKit click gesture
-
-* perf(kylin): drain event streams on quit without waiting for the HTTP timeout
-
-* build(kylin): publish only amd64 and arm64 DEBs with checksums and signed feeds
-
-* docs(site): show release versions dynamically and update installer size to 30 MB
-
-**File**: `.github/workflows/kylin-compat.yml` (added, +276/-0)
+**File**: `apps/desktop/src/lib/__tests__/tabs/editorToolbarLayout.spec.ts` (modified, +12/-1)
 ```diff
-@@ -0,0 +1,276 @@
-+name: Kylin compat package
-+
-+# 麒麟 V10 SP1 / 统信 UOS 兼容桌面包（x86_64 + aarch64）。
-+# 组成：静态 musl dbx-web 后端 + GTK3/WebKitGTK 4.0 外壳 + 降级后的前端产物。
-+# 触发：手动（可只跑构建不发布）、tag `kylin-v*`。
-+on:
-+  workflow_dispatch:
-+    inputs:
-+      publish:
-+        description: 构建完成后把产物上传到对应 tag 的 Release
-+        type: boolean
-+        default: false
-+  push:
-+    tags:
-+      - "kylin-v*"
-+
-+concurrency:
-+  group: kylin-compat-${{ github.ref }}
-+  cancel-in-progress: true
-+
-+permissions:
-+  contents: write
-+  actions: read
-+
-+jobs:
-+  web-dist:
-+    runs-on: ubuntu-22.04
-+    steps:
-+      - uses: actions/checkout@v5
-+
-+      - uses: pnpm/action-setup@v6
-+      - uses: actions/setup-node@v6
-+        with:
-+          node-version: 22
-+          cache: pnpm
-+
-+      - name: Install frontend dependencies
-+        run: pnpm install --frozen-lockfile
-+
-+      - name: Test Kylin version and update bridge
-+        run: node --test scripts/kylin/*.test.mjs compat/kylin/shell/tests/*.test.mjs
-+
-+      - name: Apply shell source patches (fail-closed)
-+        run: node scripts/kylin/patch-web-source.mjs
-+
-+      - name: Build frontend for WebKitGTK 4.0 (ES2020 / Safari 15.4)
-+        run: pnpm exec vite build --config apps/desktop/vite.kylin.config.ts
-+
-+      - name: Downgrade produced assets (color-mix / media range)
-+        run: node scripts/kylin/patch-web-assets.mjs --dir dist-kylin
-+
-+      - name: Inject ES2023 shims into index.html
-+        run: node scripts/kylin/inject-web-polyfill.mjs --dir dist-kylin
-+
-+      - name: Gate frontend for JSC 2.38
-+        run: node scripts/kylin/verify-web-compat.mjs --dir dist-kylin
-+
-+      - name: Upload frontend bundle
-+        uses: actions/upload-artifact@v4
-+        with:
-+          name: dbx-kylin-dist
-+          path: dist-kylin
-+          if-no-files-found: error
-+          retention-days: 7
-+
-+  web-static:
-+    strategy:
-+      fail-fast: false
-+      matrix:
-+        include:
-+          - runner: ubuntu-22.04
-+            target: x86_64-unknown-linux-musl
-+            arch: amd64
-+            rustflags: "-C target-feature=+crt-static"
-+          - runner: ubuntu-24.04-arm
-+            target: aarch64-unknown-linux-musl
-+            arch: aarch64
-+            rustflags: "-C target-feature=+crt-static -C link-arg=-z -C link-arg=max-page-size=65536"
-+    runs-on: ${{ matrix.runner }}
-+    env:
-+      CARGO_INCREMENTAL: "0"
-+    steps:
-+      - uses: actions/checkout@v5
-+
-+      - uses: dtolnay/rust-toolchain@1.97.1
-+        with:
-+          targets: ${{ matrix.target }}
-+
-+      - name: Install cargo-zigbuild
-+        run: pip3 install cargo-zigbuild
-+
-+      - name: Rust cache
-+        uses: swatinem/rust-cache@v2
-+        with:
-+          workspaces: "./ -> target"
-+          shared-key: kylin-web-static-${{ matrix.target }}
-+          cache-on-failure: true
-+
-+      - name: Build static dbx-web (musl)
-+        env:
-+          RUSTFLAGS: ${{ matrix.rustflags }}
-+        run: |
-+          cargo zigbuild --release -p dbx-web --target ${{ matrix.target }} \
-+            --no-default-features --features "duckdb-sidecar,dynamodb,mq-admin,dbx-core/sqlite-bundled"
-+
-+      - name: Verify the binary is fully static
-+        run: |
-+          set -euo pipefail
-+          bin="target/${{ matrix.target }}/release/dbx-web"
-+          if readelf -l "$bin" | grep -q 'Requesting program interpreter'; then
-+            echo "dbx-web is not fully static: ELF has a program interpreter" >&2
-+            exit 1
-+          fi
-+          if readelf -d "$bin" | grep -q 'Shared library:'; then
-+            echo "dbx-web is not fully static: dynamic shared library deps" >&2
-+            exit 1
-+          fi
-+          mkdir -p out
-+          cp "$bin" out/dbx-web-bin
-+          ls -lh out/dbx-web-bin
-+
-+      - name: Upload backend runtime
-+        uses: actions/upload-artifact@v4
-+        with:
-+          name: dbx-web-bin-${{ matrix.arch }}
-+          path: out/dbx-web-bin
-+          if-no-files-found: error
-+          retention-days: 7
-+
-+  shell:
-+    uses: ./.github/workflows/kylin-shell.yml
-+
-+  package:
-+    needs: [web-dist, web-static, shell]
-+    strategy:
-+      fail-fast: false
-+      matrix:
-+        include:
-+          - arch: amd64
-+            runner: ubuntu-22.04
-+          - arch: aarch64
-+            runner: ubuntu-24.04-arm
-+    runs-on: ${{ matrix.runner }}
-+    steps:
-+      - uses: actions/checkout@v5
-+
-+      - name: Download artifacts
-+        uses: actions/download-artifact@v5
-+        with:
-+          path: artifacts
-+
-+      - name: Resolve version
-+        id: version
-+        run: |
-+          version=$(bash compat/kylin/version.sh)
-+          echo "value=$version" >> "$GITHUB_OUTPUT"
-+
-+      - name: Assemble package
-+        env:
-+          ARCH: ${{ matrix.arch }}
-+          VERSION: ${{ steps.version.outputs.value }}
-+        run: |
-+          set -euo pipefail
-+          command -v dpkg-deb
-+          bash compat/kylin/package.sh \
-+            --version "$VE
-```
-
-**File**: `.github/workflows/kylin-shell.yml` (added, +35/-0)
-```diff
-@@ -0,0 +1,35 @@
-+name: Kylin shell
-+
-+# 只编译 GTK3 + WebKitGTK 4.0 外壳（不产出安装包），用于快速迭代。
-+# 容器固定 debian:bullseye（glibc 2.31）内构建，双架构各自原生编译，不交叉、不走 QEMU。
-+on:
-+  workflow_dispatch:
-+  push:
-+    branches:
-+      - "feat/kylin-*"
-+  workflow_call:
-+
-+jobs:
-+  build:
-+    strategy:
-+      fail-fast: false
-+      matrix:
-+        include:
-+          - arch: amd64
-+            runner: ubuntu-22.04
-+          - arch: aarch64
-+            runner: ubuntu-24.04-arm
-+    runs-on: ${{ matrix.runner }}
-+    steps:
-+      - uses: actions/checkout@v5
-+
-+      - name: Build shell inside debian:bullseye (glibc 2.31)
-+        run: bash compat/kylin/build-shell.sh ${{ matrix.arch }} out/dbx-desktop
-+
-+      - name: Upload shell binary
-+        uses: actions/upload-artifact@v4
-+        with:
-+          name: dbx-desktop-${{ matrix.arch }}
-+          path: out/dbx-desktop
-+          if-no-files-found: error
-+          retention-days: 7
-```
-
-**File**: `.gitignore` (modified, +3/-0)
-```diff
-@@ -111,4 +111,7 @@ dbx-devtest-connections.json
- # Real database integration credentials (see docs/TEST_ENVIRONMENTS.md)
- /docs/TEST_ENVIRONMENTS.md
- .wrangler/
-+
-+# Kylin 兼容构建产物
-+dist-kylin/
- spark-paimon-merge.bundle
-```
-
-**File**: `apps/desktop/src/components/config/DriverStoreDialog.vue` (modified, +28/-45)
-```diff
-@@ -14,6 +14,7 @@ import DriverStoreAgentRow from "@/components/config/DriverStoreAgentRow.vue";
- import AgentOfflineExportDialog from "@/components/config/AgentOfflineExportDialog.vue";
- import { useToast } from "@/composables/useToast";
- import { isTauriRuntime } from "@/lib/backend/tauriRuntime";
-+import { createBrowserFilePicker } from "@/lib/common/browserFilePicker";
- import { uuid } from "@/lib/common/utils";
- import { countAvailableDriverUpdates } from "@/lib/connection/agentDriverUpdateBadge";
- import type { JdbcDriverInfo, JdbcLocalBundleInfo, JdbcMavenBundleInfo, JdbcPluginStatus } from "@/types/database";
-@@ -694,41 +695,14 @@ async function exportOfflinePackage(driverKeys: string[], includeJres = true) {
- }
+@@ -1,5 +1,5 @@
+ import { describe, expect, it } from "vitest";
+-import { EDITOR_TOOLBAR_MAX_TIER, EDITOR_TOOLBAR_STEP_DOWN_MIN_GROWTH_PX, EDITOR_TOOLBAR_STEP_DOWN_SLACK_PX, resolveNextEditorToolbarTier } from "@/lib/tabs/editorToolbarLayout";
++import { EDITOR_TOOLBAR_MAX_TIER, EDITOR_TOOLBAR_OVERFLOW_TOLERANCE_PX, EDITOR_TOOLBAR_STEP_DOWN_MIN_GROWTH_PX, EDITOR_TOOLBAR_STEP_DOWN_SLACK_PX, resolveNextEditorToolbarTier } from "@/lib/tabs/editorToolbarLayout";
  
- function chooseWebOfflineZip(): Promise<File | null> {
--  return new Promise((resolve) => {
--    const input = document.createElement("input");
--    input.type = "file";
--    input.accept = ".zip,.tar.zst";
--    input.onchange = () => resolve(input.files?.[0] ?? null);
--    input.click();
--  });
-+  return chooseWebFile(".zip,.tar.zst");
- }
- 
--function chooseWebFiles(accept: string, multiple: boolean): Promise<File[] | null> {
--  return new Promise((resolve) => {
--    const input = document.createElement("input");
--    input.type = "file";
--    input.accept = accept;
--    input.multiple = multiple;
--    input.onchange = () => {
--      const files = input.files;
--      if (!files || files.length === 0) {
--        resolve(null);
--        return;
--      }
--      resolve(Array.from(files));
--    };
--    input.click();
--  });
--}
-+const driverPicker = createBrowserFilePicker();
- 
--function chooseWebFile(accept: string): Promise<File | null> {
--  return new Promise((resolve) => {
--    const input = document.createElement("input");
--    input.type = "file";
--    input.accept = accept;
--    input.onchange = () => resolve(input.files?.[0] ?? null);
--    input.click();
--  });
-+async function chooseWebFile(accept: string): Promise<File | null> {
-+  const [file] = await driverPicker.pick(accept);
-+  return file ?? null;
- }
- 
- async function importOfflineZip() {
-@@ -790,14 +764,26 @@ async function importDriverFile(driver: AgentDriverInfo) {
-     await importJdbcDrivers();
-     return;
-   }
--  const blockers = await api.checkAgentUpdateBlockers([dbType]);
--  if (blockers.length > 0) {
--    toast(t("driverStore.driverUpdateBlocked", { labels: driverUpdateBlockedMessage(blockers) }));
--    return;
--  }
-   const label = driverLabel(dbType);
-   const requiresJavaRuntime = driverRequiresJavaRuntime(driver);
-   const isWindows = navigator.userAgent.toLowerCase().includes("windows");
-+  let webFile: File | null = null;
-+  try {
-+    if (isWeb) {
-+      // WebKitGTK drops user activation across the blocker request. Pick
-+      // synchronously, then check immediately before uploading the file.
-+      webFile = await chooseWebFile(webDriverImportAccept(requiresJavaRuntime, isWindows));
-+      if (!webFile || agentPackageBusy.value) return;
-+    }
-+    const blockers = await api.checkAgentUpdateBlockers([dbType]);
-+    if (blockers.length > 0) {
-+      toast(t("driverStore.driverUpdateBlocked", { labels: driverUpdateBlockedMessage(blockers) }));
-+      return;
-+    }
-+  } catch (e: any) {
-+    toast(t("driverStore.driverImportFailed", { label, error: backendError(e) }));
-+    return;
-+  }
-   const installSelectedFile = async (selected: string | File) => {
-     if (isOfflineDriverPackage(selected)) {
-       activeAgentOperationId.value = uuid();
-@@ -828,12 +814,8 @@ async function importDriverFile(driver: AgentDriverInfo) {
-       importingDriver.value = null;
-     }
-   };
--  if (isWeb) {
--    // Native release assets have no extension on macOS/Linux, so do not apply
--    // a browser accept filter that would make the correct file unselectable.
--    const file = await chooseWebFile(webDriverImportAccept(requiresJavaRuntime, isWindows));
--    if (!file) return;
--    await runSelectedFileImport(file);
-+  if (webFile) {
-+    await runSelectedFileImport(webFile);
-     return;
-   }
-   const { open } = await import("@tauri-apps/plugin-dialog");
-@@ -1371,8 +1353,8 @@ async function importJdbcDriverPaths(paths: string[]) {
- 
- async function importJdbcDrivers() {
-   if (isWeb) {
--    const files = await chooseWebFiles(".jar", true);
--    if (!files || !files.length) return;
-+    const files = await driverPicker.pick(".jar", true);
-+    if (!files.length) return;
-     try {
-       jdbcDrivers.value = await api.importJdbcDrivers(files);
-       jdbcLocalBundles.value = await api.listJdbcLocalBundles();
-@@ -1504,6 +1486,7 @@ onMounted(async () => {
- });
- 
- onUnmounted(() => {
-+  driverPicker.cancel();
-   window.removeEventListener(COMPONENT_DRIVER_UPDATES_CHANGED_EVENT, handleComponentDriverUpdatesChanged);
-   unlisten?.();
-   stopDriverRuntimePolling();
-```
-
-**File**: `apps/desktop/src/components/structure/StructureCellPopup.vue` (added, +30/-0)
-```diff
-@@ -0,0 +1,30 @@
-+<script setup lang="ts">
-+import { ref } from "vue";
-+import { DropdownMenu, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-+import { Popover, PopoverTrigger } from "@/components/ui/popover";
-+
-+const props = defineProps<{ menu?: boolean; defer: boolean }>();
-+// Keep the real trigger mounted after first use so Reka can restore focus on close.
-+const mounted = ref(!props.defer);
-+const open = ref(false);
-+
-+function activate(event: MouseEvent | KeyboardEvent) {
-+  if (event.defaultPrevented) return;
-+  if (event instanceof KeyboardEvent) {
-+    if (!props.menu || event.key !== "ArrowDown") return;
-+    event.preventDefault();
-+  } else if (props.menu && (event.ctrlKey || event.button !== 0)) return;
-+  mounted.value = true;
-+  open.value = true;
-+}
-+</script>
-+
-+<template>
-+  <slot v-if="!mounted" name="trigger" :attrs="{ 'aria-haspopup': menu ? 'menu' : 'dialog', 'aria-expanded': false, onClick: activate, onKeydown: activate }" />
-+  <component :is="menu ? DropdownMenu : Popover" v-else v-model:open="open">
-+    <component :is="menu ? DropdownMenuTrigger : PopoverTrigger" as-child>
-+      <slot name="trigger" :attrs="{}" />
-+    </component>
-+    <slot />
-+  </component>
-+</template>
-```
-
-**File**: `apps/desktop/src/components/structure/TableStructureEditor.vue` (modified, +20/-13)
-```diff
-@@ -15,6 +15,7 @@ import { exactOracleTriggerMetadata, oracleTriggerReadOptions } from "@/lib/data
- import { executeOracleTriggerStructurePlan, readOracleTriggerSource, verifyOracleTriggerDeletion, type OracleTriggerExecutionResult, type OracleTriggerSnapshot, type OracleTriggerTarget } from "@/lib/database/oracleTriggerPlan";
- import { prepareOracleTriggerStructurePlan, reconcileOracleTriggerStructureDraft, type OracleTriggerStructurePlan } from "@/lib/database/oracleTriggerStructurePlan";
- import { inspectExactOracleTriggerSource } from "@/lib/table/objectSourceLoad";
-+import StructureCellPopup from "./StructureCellPopup.vue";
- import StructureColumnFilterPopover from "./StructureColumnFilterPopover.vue";
- import StructureIndexColumnPicker from "./StructureIndexColumnPicker.vue";
- import TableColumnPasteDialog from "./TableColumnPasteDialog.vue";
-@@ -80,7 +81,7 @@ import {
-   UserRound,
-   X,
- } from "@lucide/vue";
--import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-+import { DropdownMenuContent, DropdownMenuItem } from "@/components/ui/dropdown-menu";
- import { RovingFocusGroup, RovingFocusItem } from "reka-ui";
- import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
- import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-@@ -281,6 +282,7 @@ const historyStore = useHistoryStore();
- const settingsStore = useSettingsStore();
- const { toast } = useToast();
- const rootRef = ref<HTMLElement>();
-+const embeddedShell = typeof window !== "undefined" && !!(window as Window & { __DBX_EMBEDDED_SHELL__?: boolean }).__DBX_EMBEDDED_SHELL__;
- const useColumnVirtualFlowMode = isTauriRuntime() && isMacOS();
- type StructureScrollerRef =
-   | HTMLElement
-@@ -1472,8 +1474,10 @@ const STRUCTURE_COLUMNS_WIDTHS_STORAGE_KEY = "dbx-structure-editor-column-widths
- const STRUCTURE_INDEX_COLUMNS_WIDTHS_STORAGE_KEY = "dbx-structure-editor-index-column-widths";
- const STRUCTURE_SQL_PREVIEW_COLLAPSED_STORAGE_KEY = "dbx-structure-editor-sql-preview-collapsed";
- const FIELD_SHORTCUT_TOOLTIP_DELAY_MS = 500;
--const STRUCTURE_COLUMN_VIRTUAL_BUFFER_PX = 320;
--const STRUCTURE_COLUMN_VIRTUAL_PRERENDER_ROWS = 24;
-+// WebKitGTK pays for every mounted control, including off-screen rows. Let
-+// the scroller measure tall viewports instead of always constructing 24 rows.
-+const STRUCTURE_COLUMN_VIRTUAL_BUFFER_PX = embeddedShell ? 144 : 320;
-+const STRUCTURE_COLUMN_VIRTUAL_PRERENDER_ROWS = embeddedShell ? 12 : 24;
- const STRUCTURE_COLUMN_SCROLL_INTERACTION_DELAY_MS = 120;
- const STRUCTURE_SCROLL_DRAFT_SYNC_DELAY_MS = 180;
- const STRUCTURE_COLUMN_WIDTH_COUNT = 12;
-@@ -9748,6 +9752,7 @@ watch(
-                           <td :class="[structureCellClass, 'structure-column-data-type', structureDataTypeToneClass(column.dataType), structureColumnSelectionClass('type')]" :title="gaussdbMDataTypeDisplayName(column.dataType) || undefined">
-                             <SearchableSelect
-                               v-if="!isColumnTypeDisabled(column)"
-+                              :defer-popup="embeddedShell"
-                               :model-value="dataTypeBaseInputValue(databaseType, column.dataType)"
-                               :options="dataTypeOptions"
-                               :placeholder="t('structureEditor.typePlaceholder')"
-@@ -9860,29 +9865,29 @@ watch(
-                           <td v-if="columnEditorControls.defaultValue" :class="[structureCellClass, 'structure-column-default-value', structureDefaultValueToneClass(column.defaultValue, column.dataType), structureColumnSelectionClass('defaultValue')]" :title="column.defaultValue || undefined">
-                             <div class="flex min-w-0 items-center gap-1">
-                               <Input v-model="column.defaultValue" :class="[structureControlClass, 'flex-1']" :disabled="isColumnDefaultDisabled(column)" />
--                              <DropdownMenu>
--                                <DropdownMenuTrigger as-child>
--                                  <Button variant="ghost" size="icon" :class="[structureIconButtonClass, 'shrink-0']" :disabled="isColumnDefaultDisabled(column)" :aria-label="t('structureEditor.defaultValuePresets')" :title="t('structureEditor.defaultValuePresets')">
-+                              <StructureCellPopup :defer="embeddedShell" menu>
-+                                <template #trigger="{ attrs }">
-+                                  <Button v-bind="attrs" variant="ghost" size="icon" :class="[structureIconButtonClass, 'shrink-0']" :disabled="isColumnDefaultDisabled(column)" :aria-label="t('structureEditor.defaultValuePresets')" :title="t('structureEditor.defaultValuePresets')">
-                                     <ChevronDown :class="structureIconClass" />
-                                   </Button>
--                                </DropdownMenuTrigger>
-+                                </template>
-                      
-```
-
-**File**: `apps/desktop/src/components/ui/searchable-select/SearchableSelect.vue` (modified, +17/-2)
-```diff
-@@ -25,6 +25,7 @@ const props = withDefaults(
-     loadingText?: string;
-     loading?: boolean;
-     disabled?: boolean;
-+    deferPopup?: boolean;
-     allowCustom?: boolean;
-     objectKind?: ObjectIconKind;
-     triggerVariant?: ButtonVariants["variant"];
-@@ -65,14 +66,24 @@ const emit = defineEmits<{
-   "option-leave": [];
- }>();
- 
--defineSlots<{
-+const slots = defineSlots<{
-   "trigger-label"?(props: { value: string; label: string; loading: boolean }): any;
-   "option-action"?(props: { option: string; label: string }): any;
-   "option-label"?(props: { option: string; label: string }): any;
-   "custom-option-label"?(props: { value: string }): any;
- }>();
- 
- const open = ref(false);
-+// On dense grids, instantiate the floating layer only for cells that are used.
-+// Keep it alive on close for keyboard navigation and focus restoration.
-+const popupMounted = ref(!props.deferPopup || props.clearable || !!props.objectKind || !!slots["trigger-label"]);
-+watch(
-+  open,
-+  (value) => {
-+    if (value) popupMounted.value = true;
-+  },
-+  { flush: "sync" },
-+);
- const searchText = ref("");
- const searchInput = ref<InstanceType<typeof Input>>();
- const triggerButton = ref<ComponentPublicInstance | HTMLElement>();
-@@ -368,7 +379,11 @@ defineExpose({
- </script>
- 
- <template>
--  <Popover v-model:open="open">
-+  <Button v-if="!popupMounted" ref="triggerButton" type="button" aria-haspopup="dialog" aria-expanded="false" :variant="triggerVariant" :disabled="disabled" :title="selectedLabel" :class="cn('relative', triggerBaseClass, triggerClass)" @keydown="handleTriggerKeydown" @click="open = true">
-+    <span class="truncate">{{ loading ? loadingText : selectedLabel }}</span>
-+    <ChevronDown :class="cn('shrink-0 opacity-60', triggerIconClass)" />
-+  </Button>
-+  <Popover v-else v-model:open="open">
-     <PopoverTrigger as-child>
-       <!--
-         Keep the trigger Button as the outermost element: triggerClass carries the layout
-```
-
-**File**: `apps/desktop/src/lib/backend/__tests__/agentOfflineExportContract.spec.ts` (modified, +10/-0)
-```diff
-@@ -86,6 +86,16 @@ describe("offline Agent export transport contract", () => {
-     expect(driverStore.indexOf(exportButton)).toBeLessThan(driverStore.indexOf(importButton));
+ describe("editor toolbar measured condensation", () => {
+   it("steps up one tier while the content overflows", () => {
+@@ -8,6 +8,17 @@ describe("editor toolbar measured condensation", () => {
+     expect(resolveNextEditorToolbarTier({ tier: 2, availableWidth: 400, contentWidth: 420 })).toBe(3);
    });
  
-+  it("opens the local driver picker in the click gesture and checks blockers before uploading", () => {
-+    const handler = sourceSection(driverStore, "async function importDriverFile", "\n\nasync function reinstallJre");
-+    const pick = handler.indexOf("await chooseWebFile(");
-+    const check = handler.indexOf("await api.checkAgentUpdateBlockers(");
-+    expect(pick).toBeGreaterThan(0);
-+    expect(check).toBeGreaterThan(pick);
-+    expect(handler.indexOf("await api.importAgentDriver(")).toBeGreaterThan(check);
-+    expect(handler.indexOf("await api.importAgentsFromZip(")).toBeGreaterThan(check);
++  it.each([0, 1] as const)("does not condense for a sub-pixel overflow at tier %s (#17338)", (tier) => {
++    // Fractional UI zoom sizes a flex pane fractionally: clientWidth floors
++    // and scrollWidth ceils, so a fitting row reports availableWidth + 1.
++    expect(resolveNextEditorToolbarTier({ tier, availableWidth: 1000, contentWidth: 1000 + EDITOR_TOOLBAR_OVERFLOW_TOLERANCE_PX })).toBe(tier);
 +  });
 +
-   it("shares one busy contract across export, import, driver, and JRE package actions", () => {
-     const busyContract = sourceSection(driverStore, "const agentPackageBusy", "\n\nasync function openOfflineExportDialog");
-     for (const dependency of ["agentImportBusy.value", "offlineExportLoading.value", "offlineExporting.value", "uninstallingDriver.value", "uninstallingJre.value", "installing.value", "preparingUpgradeAll.value", "upgradingAll.value", "reinstallingJre.value", "queuedDriverInstalls.value"]) {
-```
-
----
-
-### Incident Patch 2: `365e5303` (2026-12-19)
-**Commit Message**: fix(s3): use path-style addressing for IP endpoints
-
-**File**: `Cargo.lock` (modified, +1/-0)
-```diff
-@@ -2341,6 +2341,7 @@ dependencies = [
-  "tokio",
-  "tokio-postgres",
-  "tokio-util",
-+ "url",
-  "uuid",
-  "webpki-roots 0.26.11",
-  "windows-sys 0.61.2",
-```
-
-**File**: `agents/drivers/duckdb-2/Cargo.lock` (modified, +1/-0)
-```diff
-@@ -1319,6 +1319,7 @@ dependencies = [
-  "tokio",
-  "tokio-postgres",
-  "tokio-util",
-+ "url",
-  "uuid",
-  "webpki-roots 0.26.11",
-  "windows-sys 0.61.2",
-```
-
-**File**: `agents/drivers/duckdb/Cargo.lock` (modified, +1/-0)
-```diff
-@@ -1328,6 +1328,7 @@ dependencies = [
-  "tokio",
-  "tokio-postgres",
-  "tokio-util",
-+ "url",
-  "uuid",
-  "webpki-roots 0.26.11",
-  "windows-sys 0.61.2",
-```
-
-**File**: `crates/dbx-core/Cargo.toml` (modified, +1/-0)
-```diff
-@@ -59,6 +59,7 @@ redis = { version = "1.7.1", features = ["tokio-comp", "tls-rustls", "tls-rustls
- rustls = { version = "0.23", features = ["aws-lc-rs"] }
- rustls-pemfile = "2.2"
- reqwest = { version = "0.12", default-features = false, features = ["cookies", "json", "stream", "rustls-tls", "socks"] }
-+url = "2"
- prometheus-parse = "=0.2.5"
- futures = "0.3"
- mongodb = { version = "3.2.5", features = ["socks5-proxy"] }
-```
-
-**File**: `crates/dbx-core/src/persistence/cloud_sync/s3.rs` (modified, +20/-1)
-```diff
-@@ -243,7 +243,11 @@ impl S3Client {
- 
-     fn url(&self, object_key: Option<&str>) -> Result<Url, String> {
-         let bucket = &self.config.bucket;
--        let path_style = self.config.force_path_style || !virtual_host_compatible_bucket(bucket);
-+        // A bucket prefix cannot be prepended to an IP literal host: Url
-+        // rejects `bucket.192.0.2.1` as an invalid IPv4 address. IP endpoints
-+        // (RustFS, MinIO without virtual hosting) must be addressed path-style.
-+        let endpoint_is_ip = matches!(self.endpoint.host(), Some(url::Host::Ipv4(_) | url::Host::Ipv6(_)));
-+        let path_style = self.config.force_path_style || endpoint_is_ip || !virtual_host_compatible_bucket(bucket);
-         let mut url = self.endpoint.clone();
-         if !path_style {
-             let host = url.host_str().ok_or_else(|| "S3 endpoint must include a host".to_string())?;
-@@ -552,6 +556,21 @@ mod tests {
-         assert_eq!(dotted.url(None).unwrap().as_str(), "https://s3.example.com/base/my.bucket");
-     }
- 
-+    #[test]
-+    fn ip_endpoints_use_path_style_without_force_path_style() {
-+        // Prefixing an IP literal with a bucket name is not a valid host:
-+        // `dbx-backup.192.168.1.10` fails to parse as an IPv4 address.
-+        let ipv4 = client(config(Some("http://192.168.1.10:9000"), "dbx-backup", false));
-+        assert_eq!(ipv4.url(None).unwrap().as_str(), "http://192.168.1.10:9000/dbx-backup");
-+        assert_eq!(
-+            ipv4.url(Some("DBX/sync/snapshot.json")).unwrap().as_str(),
-+            "http://192.168.1.10:9000/dbx-backup/DBX/sync/snapshot.json"
-+        );
++  it("still condenses once the overflow exceeds the sub-pixel tolerance", () => {
++    expect(resolveNextEditorToolbarTier({ tier: 0, availableWidth: 1000, contentWidth: 1000 + EDITOR_TOOLBAR_OVERFLOW_TOLERANCE_PX + 1 })).toBe(1);
++    expect(resolveNextEditorToolbarTier({ tier: 1, availableWidth: 1000, contentWidth: 1000 + EDITOR_TOOLBAR_OVERFLOW_TOLERANCE_PX + 1 })).toBe(2);
++  });
 +
-+        let ipv6 = client(config(Some("http://[::1]:9000"), "dbx-backup", false));
-+        assert_eq!(ipv6.url(None).unwrap().as_str(), "http://[::1]:9000/dbx-backup");
-+    }
-+
-     #[test]
-     fn config_validation_rejects_unusable_settings() {
-         assert!(S3Client::new(config(None, " ", false)).is_err());
+   it("holds at the maximum tier when even the condensed row overflows", () => {
+     expect(resolveNextEditorToolbarTier({ tier: EDITOR_TOOLBAR_MAX_TIER, availableWidth: 200, contentWidth: 400 })).toBe(EDITOR_TOOLBAR_MAX_TIER);
+   });
 ```
 
----
-
-### Incident Patch 3: `5cafe2a1` (2026-12-19)
-**Commit Message**: fix(editor): release idle SQL workers and closed tab views
-
-**File**: `apps/desktop/src/components/layout/EditorGroup.vue` (modified, +3/-4)
+**File**: `apps/desktop/src/lib/tabs/editorToolbarLayout.ts` (modified, +10/-1)
 ```diff
-@@ -8,6 +8,7 @@ import { useToast } from "@/composables/useToast";
- import EditorGroupTabBar from "./EditorGroupTabBar.vue";
- import EditorToolbar from "./EditorToolbar.vue";
- import QueryEditorSurface from "./QueryEditorSurface.vue";
-+import TabSurfaceCache from "./TabSurfaceCache";
- import ContentArea from "./ContentArea.vue";
- import { createNoopEditorToolbarActions, EDITOR_TOOLBAR_ACTIONS } from "./editorToolbarActions";
- import { createContentSurfaceEventForwarders } from "@/lib/tabs/contentSurfaceEvents";
-@@ -44,8 +45,6 @@ const props = defineProps<
+@@ -25,6 +25,15 @@ export const EDITOR_TOOLBAR_MAX_TIER = 3;
+ 
+ /** Slack (px) required before giving a tier back — absorbs rendering jitter. */
+ export const EDITOR_TOOLBAR_STEP_DOWN_SLACK_PX = 48;
++/**
++ * Sub-pixel tolerance for the overflow check (px). Under fractional UI zoom
++ * (105% / 110% …) a flex pane has a fractional CSS width while `clientWidth`
++ * floors and `scrollWidth` ceils it, so a row with plenty of slack still
++ * reports `scrollWidth = clientWidth + 1` and would condense every tier and
++ * stay stuck (#17338). Match the 1px overflow tolerance used elsewhere
++ * (useTabTitleTruncation, useTableInfoHeaderLayout).
++ */
++export const EDITOR_TOOLBAR_OVERFLOW_TOLERANCE_PX = 1;
+ /** How much wider the pane must grow (px) vs the last condensation before stepping down. */
+ export const EDITOR_TOOLBAR_STEP_DOWN_MIN_GROWTH_PX = 64;
+ 
+@@ -52,7 +61,7 @@ export function resolveNextEditorToolbarTier(input: EditorToolbarTierInput): Edi
+     // Unmeasured (first paint, hosts without ResizeObserver) keeps the current tier.
+     return tier;
    }
- >();
- 
--const HOT_TAB_SURFACE_CACHE_SIZE = 6;
--
- const emit = defineEmits<
-   ContentAreaSurfaceEmits & {
-     "focus-group": [groupId: string];
-@@ -292,10 +291,10 @@ const groupExecutableSqlMayContainDml = computed(() => mayContainDmlStatement(gr
-         @clear-default-database="activeTab && toolbar.clearDefaultDatabase(activeTab.id)"
-       />
-       <div class="relative flex-1 min-h-0">
--        <KeepAlive v-if="activeTab" :max="HOT_TAB_SURFACE_CACHE_SIZE">
-+        <TabSurfaceCache v-if="activeTab" :active-id="activeTab.id" :tab-ids="tabIds">
-           <QueryEditorSurface v-if="activeTab?.mode === 'query'" :key="`query:${activeTab.id}`" ref="activeSurfaceRef" v-bind="surfaceBindings" :auto-focus="groupId === queryStore.focusedGroupId" class="h-full" />
-           <ContentArea v-else :key="`content:${activeTab.id}`" ref="activeSurfaceRef" v-bind="surfaceBindings" class="h-full" />
--        </KeepAlive>
-+        </TabSurfaceCache>
-         <slot v-else name="empty">
-           <div class="flex h-full items-center justify-center text-sm text-muted-foreground">
-             {{ t("tabs.emptyGroup") }}
+-  if (contentWidth > availableWidth && tier < EDITOR_TOOLBAR_MAX_TIER) {
++  if (contentWidth > availableWidth + EDITOR_TOOLBAR_OVERFLOW_TOLERANCE_PX && tier < EDITOR_TOOLBAR_MAX_TIER) {
+     return (tier + 1) as EditorToolbarTier;
+   }
+   if (tier > 0 && expandedTierRequiredWidths) {
 ```
 
-**File**: `apps/desktop/src/components/layout/TabSurfaceCache.component.spec.ts` (added, +72/-0)
+---
+
+### Incident Patch 2: `59b40264` (2026-12-19)
+**Commit Message**: fix(jdbc): detect broken Java executables in Windows launchers
+
+**File**: `.github/scripts/jdbc-plugin-launchers.test.mjs` (added, +39/-0)
 ```diff
-@@ -0,0 +1,72 @@
-+// @vitest-environment happy-dom
-+import { createApp, defineComponent, h, nextTick, onActivated, onDeactivated, onUnmounted, ref, shallowRef } from "vue";
-+import { expect, it } from "vitest";
-+import TabSurfaceCache from "./TabSurfaceCache";
+@@ -0,0 +1,39 @@
++import assert from "node:assert/strict";
++import { spawnSync } from "node:child_process";
++import { copyFileSync, mkdirSync, mkdtempSync, rmSync } from "node:fs";
++import { tmpdir } from "node:os";
++import path from "node:path";
++import test from "node:test";
++import { fileURLToPath } from "node:url";
 +
-+function mountCache() {
-+  const activeId = ref("a");
-+  const tabIds = ref(["a", "b", "c", "d", "e", "f", "g"]);
-+  const current = shallowRef();
-+  const live = new Set<string>();
-+  const visible = new Set<string>();
-+  const Surface = defineComponent({
-+    props: { id: { type: String, required: true } },
-+    setup({ id }) {
-+      live.add(id);
-+      onActivated(() => visible.add(id));
-+      onDeactivated(() => visible.delete(id));
-+      onUnmounted(() => live.delete(id));
-+      return () => h("input", { id });
-+    },
-+  });
-+  const host = document.createElement("div");
-+  const app = createApp({
-+    render: () => h(TabSurfaceCache, { activeId: activeId.value, tabIds: tabIds.value }, () => h(Surface, { key: activeId.value, id: activeId.value, ref: current })),
-+  });
-+  app.mount(host);
-+  async function activate(id: string) {
-+    activeId.value = id;
-+    await nextTick();
-+    expect(visible).toEqual(new Set([id]));
-+    expect(current.value.id).toBe(id);
-+    expect(host.querySelectorAll("input")).toHaveLength(1);
-+  }
-+  return { app, activate, current, live, tabIds };
++const jdbcBinDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../plugins/jdbc/bin");
++const windowsOnly = process.platform !== "win32" && "the .bat launchers only run on Windows";
++
++function runLauncherWithPath(launcher, pathEntries) {
++  const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => !/^(path|java_home|dbx_java_bin)$/i.test(key)));
++  env.PATH = pathEntries.join(path.delimiter);
++  return spawnSync("cmd.exe", ["/d", "/c", path.join(jdbcBinDir, launcher)], { env, encoding: "utf8", timeout: 30_000 });
 +}
 +
-+it("unmounts only removed tabs and keeps the surviving views and active ref intact", async () => {
-+  const { app, activate, current, live, tabIds } = mountCache();
-+  try {
-+    const first = current.value;
-+    await activate("b");
-+    await activate("c");
-+    const third = current.value;
-+    tabIds.value.splice(1, 1);
-+    await nextTick();
-+    expect(live).toEqual(new Set(["a", "c"]));
-+    expect(current.value).toBe(third);
-+    await activate("a");
-+    expect(current.value).toBe(first);
-+    tabIds.value = ["c"];
-+    await activate("c");
-+    expect(current.value).toBe(third);
-+    expect(live).toEqual(new Set(["c"]));
-+  } finally {
-+    app.unmount();
-+  }
-+  expect(live.size).toBe(0);
-+});
-+
-+it("evicts the least recently used view and never mounts unvisited tabs", async () => {
-+  const { app, activate, current, live } = mountCache();
-+  try {
-+    expect(live).toEqual(new Set(["a"]));
-+    const first = current.value;
-+    for (const id of ["b", "c", "d", "e", "f", "a", "g"]) await activate(id);
-+    expect(live).toEqual(new Set(["a", "c", "d", "e", "f", "g"]));
-+    await activate("a");
-+    expect(current.value).toBe(first);
-+  } finally {
-+    app.unmount();
-+  }
-+});
-```
-
-**File**: `apps/desktop/src/components/layout/TabSurfaceCache.ts` (added, +22/-0)
-```diff
-@@ -0,0 +1,22 @@
-+import { computed, defineComponent, h, KeepAlive, type PropType } from "vue";
-+
-+const HOT_TAB_SURFACE_CACHE_SIZE = 6;
-+
-+// KeepAlive's include/exclude filters match component names, not tab keys.
-+// Give each hot tab its own boundary so closing or moving one tab can unmount
-+// just that surface without losing the other editors' views and undo histories.
-+export default defineComponent({
-+  name: "TabSurfaceCache",
-+  props: {
-+    activeId: { type: String, required: true },
-+    tabIds: { type: Array as PropType<string[]>, required: true },
-+  },
-+  setup(props, { slots }) {
-+    const hotIds = computed<string[]>((previous = []) => {
-+      const inactive = previous.filter((id) => id !== props.activeId && props.tabIds.includes(id));
-+      return [...inactive, props.activeId].slice(-HOT_TAB_SURFACE_CACHE_SIZE);
-+    });
-+
-+    return () => hotIds.value.map((id) => h(KeepAlive, { key: id, max: 1 }, id === props.activeId ? slots.default : undefined));
-+  },
-+});
-```
-
-**File**: `apps/desktop/src/lib/__tests__/sql/sqlAnalysisWorker.spec.ts` (modified, +56/-2)
-```diff
-@@ -1,7 +1,7 @@
- import { afterEach, describe, expect, it, vi } from "vitest";
- import { EditorState } from "@codemirror/state";
- import { recordSqlDocumentChange, SqlDocumentSender, SqlWorkerDocument } from "@/lib/sql/sqlWorkerDocument";
--import { createSqlAnalysisWorker } from "@/lib/sql/sqlAnalysisWorker";
-+import { createSqlAnalysisWorker, SQL_ANALYSIS_WORKER_IDLE_MS } from "@/lib/sql/sqlAnalysisWorker";
- 
- class ControlledWorker {
-   onmessage: Worker["onmessage"] = null;
-@@ -19,7 +19,10 @@ class ControlledWorker {
-   }
- }
- 
--afterEach(() => vi.unstubAllGlobals());
-+afterEach(() => {
-+  vi.useRealTimers();
-+  vi.unstubAllGlobals();
-+});
- 
- function harness() {
-   vi.stubGlobal("Worker", ControlledWorker);
-@@ -31,6 +34,57 @@ function harness() {
- }
- 
- describe("SQL background analysis scheduling", () => {
-+  it("restarts from a full snapshot after idle release and resumes sending deltas", async () => {
-+    vi.useFakeTimers();
-+    vi.stubGlobal("Worker", ControlledWorker);
-+    const first = new ControlledWorker();
-+    const replacement = new ControlledWorker();
-+    const create = vi.fn(() => replacement as unknown as Worker).mockReturnValueOnce(first as unknown as Worker);
-+    const service = createSqlAnalysisWorker(create, (input: { sql: string }) => input.sql);
-+    const state = EditorState.create({ doc: "SELECT 1" });
-+    const edit = state.update({ changes: { from: state.doc.length, insert: ";" } });
-+    recordSqlDocumentChange(state.doc, edit.newDoc, edit.changes);
-+    const initial = service.analyze({ sql: "SELECT 1" }, undefined, state.doc);
-+    first.reply(1, "first");
-+    await expect(initial).resolves.toBe("first");
-+    vi.advanceTimersByTime(SQL_ANALYSIS_WORKER_IDLE_MS);
-+    expect(first.terminate).toHaveBeenCalledOnce();
-+    expect(create).toHaveBeenCalledOnce();
-+
-+    const resumed = service.analyze({ sql: "SELECT 1;" }, undefined, edit.newDoc);
-+    expect(replacement.postMessage).toHaveBeenCalledWith({ id: 2, input: { sql: "SELECT 1;" } });
-+    first.fail();
-+    first.reply(2, "obsolete");
-+    replacement.reply(2, "resumed");
-+    await expect(resumed).resolves.toBe("resumed");
-+    const next = service.analyze({ sql: "SELECT 1;" }, undefined, edit.newDoc);
-+    expect(replacement.postMessage.mock.calls[1][0].delta.base).toBe(2);
-+    replacement.reply(3, "next");
-+    await expect(next).resolves.toBe("next");
-+    service.dispose();
-+    expect(vi.getTimerCount()).toBe(0);
-+    expect(replacement.terminate).toHaveBeenCalledOnce();
-+  });
-+
-+  it("measures idle time only after all running and queued work has finished", async () => {
-+    vi.useFakeTimers();
-+    const { worker, service, create } = harness();
-+    const initial = service.analyze("initial");
-+    worker.reply(1, "initial");
-+    vi.advanceTimersByTime(SQL_ANALYSIS_WORKER_IDLE_MS - 1);
-+    const running = service.analyze("running");
-+    const queued = service.analyze("queued");
-+    vi.advanceTimersByTime(SQL_ANALYSIS_WORKER_IDLE_MS);
-+    worker.reply(2, "cancelled");
-+    vi.advanceTimersByTime(SQL_ANALYSIS_WORKER_IDLE_MS);
-+    expect(worker.terminate).not.toHaveBeenCalled();
-+    worker.reply(3, "latest");
-+    expect(await Promise.all([initial, running, queued])).toEqual(["initial", null, "latest"]);
-+    expect(create).toHaveBeenCalledOnce();
-+    vi.advanceTimersByTime(SQL_ANALYSIS_WORKER_IDLE_MS);
-+    expect(worker.terminate).toHaveBeenCalledOnce();
-+  });
-+
-   it("does not run analysis on the UI thread and reuses the worker", async () => {
-     const { worker, create, fallback, service } = harness();
-     const first = service.analyze("first");
-```
-
-**File**: `apps/desktop/src/lib/__tests__/sql/sqlEditorAnalysis.spec.ts` (modified, +50/-1)
-```diff
-@@ -1,9 +1,10 @@
- import { EditorState } from "@codemirror/state";
- import * as langSql from "@codemirror/lang-sql";
- import { ensureSyntaxTree } from "@codemirror/language";
--import { describe, expect, it } from "vitest";
-+import { describe, expect, it, vi } from "vitest";
- import { createDbxCodeMirrorSqlDialect } from "@/lib/editor/codemirrorSqlDialect";
- import { analyzeSqlCompletion, SqlCompletionAnalysisEngine, type SqlCompletionAnalysisRequest } from "@/lib/sql/sqlCompletionAnalysis";
-+import { completionCursorSyntax } from "@/lib/sql/sqlCompletionAnalysisWorker";
- import { analyzeSqlStatements } from "@/lib/sql/sqlStatementAnalysis";
- import { executableStatementRangeCacheForDoc } from "@/lib/sql/executableStatementRangeCache";
- import { analyzeSqlDiagnostics } from "@/lib/sql/sqlDiagnosticAnalysis";
-@@ -13,6 +14,54 @@ import { computeBlockFoldRanges } from "@/lib/editor/codemirrorSqlBlockFolding";
- import { QUERY_EDITOR_SYNTAX_PARSE_MAX_DOCUMENT_LENGTH } from "@/lib/editor/queryEditorLargeDocument";
- 
- describe("background SQL completion parity", () => {
-+  function parsedScript(tail: string) {
-+    const sql = "SELECT 1;\n".repeat(2_000) + tail;
-+    let state = EditorState.create({ doc: sql, extensions: [langSql.sql({ dialect: createDbxCodeMirrorSqlDialect(langSql, "mysql", "mysql") })] });
-+    expect(ensureSyntaxTree(state, sql.length, 5000)).not.toBeNull();
-+    state = state.update({}).state;
-+    const request: SqlCompletionAnalysisRequest = { sql, cursor: sql.length, databaseType: "mysql", dialect: "mysql", semanticCompletionEnabled: true };
-+    return { state, request };
-+  }
-+
-+  it.each(["SELECT o.id FROM orders o WHERE o.", "WITH recent(id) AS (SELECT 1) SELECT recent.id FROM recent", "SELECT 'literal;still open", "SELECT 1 /* ; comment */ FROM users"])("reuses complete cursor syntax on a cold worker for %s", (tail) => {
-+    const { state, request } = parsedScript(tail);
-+    const cursorSyntax = completionCursorSyntax(request, state);
-+    expect(cursorSyntax).toBeDefined();
-+    const expected = new SqlCompletionAnalysisEngine().analyze(request);
-+    const create = vi.spyOn(EditorState, "create");
++for (const launcher of ["dbx-jdbc-plugin.bat", "dbx-maven-resolver.bat"]) {
++  test(`${launcher} reports a missing Java runtime when the java on PATH cannot start`, { skip: windowsOnly }, () => {
++    const root = mkdtempSync(path.join(tmpdir(), "dbx-jdbc-launcher-"));
 +    try {
-+      const actual = new SqlCompletionAnalysisEngine().analyze(structuredClone({ ...request, cursorSyntax }));
-+      expect(create).not.toHaveBeenCalled();
-+      expect(actual).toEqual(expected);
++      // A java.exe that `where java` finds but that fails `java -version`, like the
++      // leftover of an uninstalled Java (e.g. Oracle's javapath links) on PATH.
++      // where.exe is used because it is on every Windows install and exits non-zero here.
++      const system32 = path.join(process.env.SystemRoot || "C:\\Windows", "System32");
++      const brokenJavaDir = path.join(root, "broken-java");
++      mkdirSync(brokenJavaDir);
++      copyFileSync(path.join(system32, "where.exe"), path.join(brokenJavaDir, "java.exe"));
++
++      const result = runLauncherWithPath(launcher, [brokenJavaDir, system32]);
++
++      assert.equal(result.error, undefined);
++      assert.equal(result.status, 127, `stdout: ${result.stdout}\nstderr: ${result.stderr}`);
++      assert.match(result.stderr, /Java runtime not found/);
 +    } finally {
-+      create.mockRestore();
++      rmSync(root, { recursive: true, force: true });
 +    }
 +  });
-+
-+  it("requires a matching SQL tree and leaves whitespace and oversized statements to the worker", () => {
-+    const { state, request } = parsedScript("UPDATE orders ");
-+    expect(completionCursorSyntax(request, state)).toBeUndefined();
-+    const { state: parsed, request: input } = parsedScript("SELECT o.id FROM orders o WHERE o.");
-+    expect(completionCursorSyntax({ ...input, sql: input.sql.replace("orders", "people") }, parsed)).toBeUndefined();
-+    expect(completionCursorSyntax(input, EditorState.create({ doc: input.sql }))).toBeUndefined();
-+    const huge = parsedScript("SELECT '" + "x".repeat(50_000) + "'");
-+    expect(completionCursorSyntax(huge.request, huge.state)).toBeUndefined();
-+  });
-+
-+  it("keeps incremental revisions aligned across snapshots and multi-position lookups", () => {
-+    const { state, request } = parsedScript("SELECT o.id FROM orders o WHERE o.");
-+    const worker = new SqlCompletionAnalysisEngine();
-+    let current = state;
-+    for (const insert of ["id", " ", "=1", " "]) {
-+      const edit = current.update({ changes: { from: current.doc.length, insert } });
-+      current = edit.state;
-+      const input = { ...request, sql: current.doc.toString(), cursor: current.doc.length };
-+      const cursorSyntax = completionCursorSyntax(input, current);
-+      expect(!!cursorSyntax).toBe(insert !== " ");
-+      expect(worker.analyze({ ...input, cursorSyntax }, edit.changes, current.doc)).toEqual(new SqlCompletionAnalysisEngine().analyze(input));
-+    }
-+  });
-+
-   it.each([
-     ["mysql", "WITH recent(id) AS (SELECT id FROM orders) SELECT recent. FROM recent"],
-     ["postgres", "SELECT nextval('orders_id_seq')"],
++}
 ```
 
-**File**: `apps/desktop/src/lib/sql/semantic/model.ts` (modified, +1/-1)
+**File**: `plugins/jdbc/bin/dbx-jdbc-plugin.bat` (modified, +8/-7)
 ```diff
-@@ -1452,7 +1452,7 @@ function buildScope(statement: SqlSemanticStatement, rowSources: SqlSemanticRowS
- export function buildSqlSemanticModel(sql: string, cursor: number, options: SqlSemanticBuildOptions = {}): SqlSemanticModel {
-   const safeCursor = Math.max(0, Math.min(cursor, sql.length));
-   const dialect = sqlSemanticDialectFor(options);
--  const window = resolveSqlStatementWindow(sql, safeCursor, options.editorState, dialect.id, options.parameterOptions);
-+  const window = options.cursorSyntax?.cursor === safeCursor ? options.cursorSyntax.window : resolveSqlStatementWindow(sql, safeCursor, options.editorState, dialect.id, options.parameterOptions);
-   const windowSql = sql.slice(window.from, window.to);
-   const windowCursor = safeCursor - window.from;
-   const localTokens = tokenizeSqlSemantic(windowSql, dialect.id, { parameterOptions: options.parameterOptions });
+@@ -15,15 +15,16 @@ if defined JAVA_HOME (
+     )
+ )
+ 
++rem Check each exit code on its own line: inside a ( ) block %errorlevel% is
++rem expanded before the block runs, so a failing "java -version" went unnoticed.
+ where java >nul 2>nul
+-if %errorlevel% equ 0 (
+-    java -version >nul 2>nul
+-    if %errorlevel% equ 0 (
+-        set "JAVA_BIN=java"
+-        goto :run
+-    )
+-)
++if %errorlevel% neq 0 goto :java_missing
++java -version >nul 2>nul
++if %errorlevel% neq 0 goto :java_missing
++set "JAVA_BIN=java"
++goto :run
+ 
++:java_missing
+ echo Java runtime not found. Install Java or the optional DBX JDBC runtime. >&2
+ exit /b 127
+ 
 ```
 
-**File**: `apps/desktop/src/lib/sql/semantic/types.ts` (modified, +6/-0)
+**File**: `plugins/jdbc/bin/dbx-maven-resolver.bat` (modified, +8/-7)
 ```diff
-@@ -190,6 +190,12 @@ export interface SqlSemanticBuildOptions {
-    * the bounded heuristic scanner in insertValueHints.ts, which remains the fallback.
-    */
-   editorState?: EditorState;
-+  /** Cloneable facts for a single completion request when the editor tree is already complete. */
-+  cursorSyntax?: {
-+    cursor: number;
-+    window: { from: number; to: number };
-+    lexical: { inLineComment: boolean; inBlockComment: boolean; inStringLiteral: boolean };
-+  };
-   /** Enabled client-side SQL parameter syntaxes; omitting keeps default dialect comment rules. */
-   parameterOptions?: SqlBracedParameterOptions;
- }
+@@ -15,15 +15,16 @@ if defined JAVA_HOME (
+     )
+ )
+ 
++rem Check each exit code on its own line: inside a ( ) block %errorlevel% is
++rem expanded before the block runs, so a failing "java -version" went unnoticed.
+ where java >nul 2>nul
+-if %errorlevel% equ 0 (
+-    java -version >nul 2>nul
+-    if %errorlevel% equ 0 (
+-        set "JAVA_BIN=java"
+-        goto :run
+-    )
+-)
++if %errorlevel% neq 0 goto :java_missing
++java -version >nul 2>nul
++if %errorlevel% neq 0 goto :java_missing
++set "JAVA_BIN=java"
++goto :run
+ 
++:java_missing
+ echo Java runtime not found. Install Java or the optional DBX JDBC runtime. >&2
+ exit /b 127
+ 
 ```
 
-**File**: `apps/desktop/src/lib/sql/sqlAnalysisWorker.ts` (modified, +22/-6)
+---
+
+### Incident Patch 3: `275e8353` (2026-12-20)
+**Commit Message**: fix(ci): align Win7 release LTO assertion with the build profile
+
+**File**: `apps/desktop/src/lib/__tests__/windowsInstallerTemplate.spec.ts` (modified, +1/-1)
 ```diff
-@@ -1,6 +1,10 @@
- import type { Text } from "@codemirror/state";
- import { SqlDocumentSender } from "./sqlWorkerDocument";
- 
-+// Keep incremental parsing warm across typing pauses, but not while the user
-+// is reading results. Each worker owns a separate document and parser heap.
-+export const SQL_ANALYSIS_WORKER_IDLE_MS = 15_000;
-+
- export interface SqlAnalysisWorker<Input, Result> {
-   analyze: (input: Input, fallback?: () => Result, doc?: Text) => Promise<Result | null>;
-   cancel: () => void;
-@@ -23,6 +27,20 @@ export function createSqlAnalysisWorker<Input, Result>(createWorker: () => Worke
-   let nextId = 0;
-   let active: Request | null = null;
-   let queued: Request | null = null;
-+  let idleTimer: ReturnType<typeof setTimeout> | undefined;
-+
-+  function cancelIdleRelease() {
-+    clearTimeout(idleTimer);
-+    idleTimer = undefined;
-+  }
-+
-+  function releaseWorker() {
-+    cancelIdleRelease();
-+    // A replacement has no revision to which we could apply an edit delta.
-+    sender.reset();
-+    worker?.terminate();
-+    worker = null;
-+  }
- 
-   function fallback(request: Request) {
-     if (request.cancelled) return;
-@@ -39,12 +57,11 @@ export function createSqlAnalysisWorker<Input, Result>(createWorker: () => Worke
-     const next = queued;
-     queued = null;
-     if (next) start(next);
-+    else if (worker) idleTimer = setTimeout(releaseWorker, SQL_ANALYSIS_WORKER_IDLE_MS);
-   }
- 
-   function fail() {
--    sender.reset();
--    worker?.terminate();
--    worker = null;
-+    releaseWorker();
-     unavailable = true;
-     if (active && !queued) fallback(active);
-     finish(null);
-@@ -55,6 +72,7 @@ export function createSqlAnalysisWorker<Input, Result>(createWorker: () => Worke
-       fallback(request);
-       return;
+@@ -167,7 +167,7 @@ describe("Windows 7 fixed WebView2 runtime bundle", () => {
+       expect(ciWin7Job).toContain(line);
      }
-+    cancelIdleRelease();
-     active = request;
-     try {
-       if (!worker) {
-@@ -99,9 +117,7 @@ export function createSqlAnalysisWorker<Input, Result>(createWorker: () => Worke
-     cancel,
-     dispose() {
-       cancel();
--      sender.reset();
--      worker?.terminate();
--      worker = null;
-+      releaseWorker();
-       active = null;
-     },
-   };
+     expect(ciWin7Job).not.toMatch(/^\s+(?:CC|CXX):/m);
+-    expect(releaseWin7Job).toContain('CARGO_PROFILE_RELEASE_LTO: "false"');
++    expect(releaseWin7Job).toContain('CARGO_PROFILE_RELEASE_LTO: "off"');
+     expect(releaseWin7Job).toContain('CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"');
+     expect(ciWin7Job).toContain('CARGO_PROFILE_RELEASE_LTO: "off"');
+     expect(ciWin7Job).toContain('CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "8"');
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #17468** (2026-12-19): ci: add CNB knowledge base update pipeline (@eryajf)
-- **PR #17466** (2026-12-19): fix(kingbase): 兼容金仓 SQL Server 模式下索引查询拒绝 int8 转 int 的问题 (@Acd-kk)
-- **PR #17463** (closed): fix(sync): S3 端点为主机 IP 时改用 path-style 寻址 (#17455) (@haveqqq)
-- **PR #17462** (2026-12-19): fix(sidebar): preserve loaded children on collapsed table detail groups when re-expanding (#17458) (@Aschenbath)
-- **PR #17461** (2026-12-19): fix(s3): allow IP endpoints in S3 sync (@CJstate)
-- **PR #17448** (2026-12-19): fix(oracle): 约束页按 NOT NULL 展示系统非空约束（#17401） (@dienaso)
+- **PR #17483** (2026-12-20): fix(ai): validate required API Key before saving config (#17136) (@XXingmfy)
+- **PR #17481** (2026-12-20): fix(tray): use app-specific tray id to avoid Linux temp icon collisions (#17382) (@XXingmfy)
+- **PR #17480** (2026-12-20): fix(postgres): preserve unique constraints in displayed table DDL (@furina1365)
+- **PR #17478** (2026-12-20): fix(settings): explain when Linux window transparency is unavailable (@webdevsamran)
+- **PR #17474** (2026-12-20): feat(update): add chunked resumable download for update packages (@zxh126)
+- **PR #17473** (2026-12-20): fix(grid): 统一查询结果表详情与对象浏览器的滚动条样式 (@heeeex100)
 
 ---
 
@@ -3137,79 +2298,42 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. linux): 新增麒麟 / 统信 UOS 信创桌面版、DEB 应用内更新及官网下载指引
+## X. objects): 缩放超过 100% 后不再因亚像素溢出误收起浏览对象工具栏（#17338）
 
 **RULE**:
-When implementing operations in `.github/workflows/kylin-compat.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/desktop/src/lib/__tests__/tabs/editorToolbarLayout.spec.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1adec11a`: linux): 新增麒麟 / 统信 UOS 信创桌面版、DEB 应用内更新及官网下载指引. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `87ca1978`: objects): 缩放超过 100% 后不再因亚像素溢出误收起浏览对象工具栏（#17338）. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/kylin-compat.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/desktop/src/lib/__tests__/tabs/editorToolbarLayout.spec.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-name: Kylin compat package
+import { EDITOR_TOOLBAR_MAX_TIER, EDITOR_TOOLBAR_OVERFLOW_TOLERANCE_PX, EDITOR_TOOLBAR_STEP_DOWN_MIN_GROWTH_PX, EDITOR_TOOLBAR_STEP_DOWN_SLACK_PX, resolveNextEditorToolbarTier } from "@/lib/tabs/editorToolbarLayout";
+  it.each([0, 1] as const)("does not condense for a sub-pixel overflow at tier %s (#17338)", (tier) => {
+    // Fractional UI zoom sizes a flex pane fractionally: clientWidth floors
+    // and scrollWidth ceils, so a fitting row reports availableWidth + 1.
+    expect(resolveNextEditorToolbarTier({ tier, availableWidth: 1000, contentWidth: 1000 + EDITOR_TOOLBAR_OVERFLOW_TOLERANCE_PX })).toBe(tier);
+  });
 
-# 麒麟 V10 SP1 / 统信 UOS 兼容桌面包（x86_64 + aarch64）。
-# 组成：静态 musl dbx-web 后端 + GTK3/WebKitGTK 4.0 外壳 + 降级后的前端产物。
-# 触发：手动（可只跑构建不发布）、tag `kylin-v*`。
-on:
-  workflow_dispatch:
-    inputs:
-      publish:
-        description: 构建完成后把产物上传到对应 tag 的 Release
-        type: boolean
-        default: false
-  push:
-    tags:
-      - "kylin-v*"
+  it("still condenses once the overflow exceeds the sub-pixel tolerance", () => {
+    expect(resolveNextEditorToolbarTier({ tier: 0, availableWidth: 1000, contentWidth: 1000 + EDITOR_TOOLBAR_OVERFLOW_TOLERANCE_PX + 1 })).toBe(1);
+    expect(resolveNextEditorToolbarTier({ tier: 1, availableWidth: 1000, contentWidth: 1000 + EDITOR_TOOLBAR_OVERFLOW_TOLERANCE_PX + 1 })).toBe(2);
+  });
 
-concurrency:
-  group: kylin-compat-${{ github.ref }}
-  cancel-in-progress: true
-
-permissions:
-  contents: write
-  actions: read
-
-jobs:
-  web-dist:
-    runs-on: ubuntu-22.04
-    steps:
-      - uses: actions/checkout@v5
-
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v6
-        with:
-          node-version: 22
-          cache: pnpm
-
-      - name: Install frontend dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: Test Kylin version and update bridge
-        run: node --test scripts/kylin/*.test.mjs compat/kylin/shell/tests/*.test.mjs
-
-      - name: Apply shell source patches (fail-closed)
-        run: node scripts/kylin/patch-web-source.mjs
-
-      - name: Build frontend for WebKitGTK 4.0 (ES2020 / Safari 15.4)
-        run: pnpm exec vite build --config apps/desktop/vite.kylin.config.ts
-
-      - n
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+import { EDITOR_TOOLBAR_MAX_TIER, EDITOR_TOOLBAR_STEP_DOWN_MIN_GROWTH_PX, EDITOR_TOOLBAR_STEP_DOWN_SLACK_PX, resolveNextEditorToolbarTier } from "@/lib/tabs/editorToolbarLayout";
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1adec11a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `87ca1978` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

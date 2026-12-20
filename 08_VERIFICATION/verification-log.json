@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-XDX3",
-    "timestamp": "2026-12-18T17:40:20.535Z",
-    "repository": "open-policy-agent/opa",
-    "learningId": "learn-github-open-policy-agent-opa",
-    "contentHash": "a73da356e5a48567cf22fa8b5b7d63c8ad640364b00560b03f44cfa725121876",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-1BM3",
     "timestamp": "2026-12-18T17:43:24.171Z",
     "repository": "ukisai/Swift-Qwen4-35B-A3B",
@@ -7490,6 +7475,21 @@
     "repository": "zenbu-labs/terminal-browser",
     "learningId": "learn-github-zenbu-labs-terminal-browser",
     "contentHash": "b64a358587588e5b0afff3b4b5e3440ad937ae1c32dbb80495d6207754756837",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-G3XA",
+    "timestamp": "2026-12-20T21:14:11.806Z",
+    "repository": "t8y2/dbx",
+    "learningId": "learn-github-t8y2-dbx",
+    "contentHash": "9885480be65937874568f27210afc856e5a685775b99a4958fc2aeba76b67466",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

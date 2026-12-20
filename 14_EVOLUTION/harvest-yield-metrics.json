@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T21:01:01.235Z",
-  "total_cycles_completed": 19379,
-  "total_learnings_persisted": 19379,
-  "total_rules_promoted": 16406,
+  "last_updated": "2026-12-20T21:14:11.820Z",
+  "total_cycles_completed": 19380,
+  "total_learnings_persisted": 19380,
+  "total_rules_promoted": 16407,
   "history": [
-    {
-      "timestamp": "2026-12-19T19:06:44.098Z",
-      "repository": "GeoPortApp/geoport-desktop",
-      "learningId": "learn-github-geoportapp-geoport-desktop",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T19:06:52.612Z",
       "repository": "crate/crate",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-20T21:01:01.235Z",
       "repository": "zenbu-labs/terminal-browser",
       "learningId": "learn-github-zenbu-labs-terminal-browser",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T21:14:11.820Z",
+      "repository": "t8y2/dbx",
+      "learningId": "learn-github-t8y2-dbx",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

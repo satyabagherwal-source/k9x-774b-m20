@@ -4,24 +4,24 @@
 {
   "source_repository": "t8y2/dbx",
   "source_url": "https://github.com/t8y2/dbx",
-  "source_version": "66b089cb",
+  "source_version": "17fdff80",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-18T06:43:40.669Z",
+  "timestamp": "2026-12-20T21:14:12.259Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-t8y2-dbx",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [t8y2/dbx](https://github.com/t8y2/dbx) (Revision: `66b089cb`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T06:43:40.669Z`  
+> **Provenance**: Harvested from [t8y2/dbx](https://github.com/t8y2/dbx) (Revision: `17fdff80`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-20T21:14:12.259Z`  
 > **Learning ID**: `learn-github-t8y2-dbx`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 74%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from t8y2/dbx:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/t8y2-dbx-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/t8y2/dbx](https://github.com/t8y2/dbx))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T06:43:38.873Z  
+> **Harvest Timestamp**: 2026-12-20T21:14:09.658Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: lightweight cross-platform database client for 100+ databases, including MySQL, PostgreSQL, SQLite, Redis, MongoDB, DuckDB, SQL Server, and Dameng. Built-in AI, MCP Server, CLI, desktop and Docker. | 轻量级跨平台数据库管理工具，支持 MySQL、PostgreSQL、SQLite、Redis、MongoDB、达梦等 100+ 数据库，提供桌面端、Docker、CLI、内置 AI 助手和 MCP。
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 33846 stars
+- **Stars / Engagement**: 34038 stars
 
 ---
 
@@ -2039,13 +2039,14 @@ func (b *Binary) GetValues() []byte {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #17394** (2026-12-18): **[Bug] SQL 编辑器查找后点击行号左侧运行按钮只执行了搜索词**
-  *Symptoms*: ## 复现步骤 1. 在 SQL 编辑器中输入以下示例，光标放在开头。 ```sql SELECT 0; SELECT * FROM (SELECT 1 AS data_key) AS demo_log WHERE data_key = 1 LIMIT 100; SELECT 2; ``` 2. 按 Ctrl/Cmd + F 搜索 `demo_log`，保留自动选中的匹配项。 3. 点击第二条 SELECT 左侧的绿色运行按钮。  ## 实际结果 仅提交了搜索命中的标识符，数据库在该标识符附近报语法错误。  ## 预期结果 执行中间完整的 SELECT，保留 WHERE 和 LIMIT，不执行前后两条语句。手动选中片段时，仍按原有规则执行选区。  ## 环境 用户未提供 DBX、系统及数据库的具体版本。已在 main 的 63aa3e156f 上通过 CodeMirror 查找命令和行侧执行判断复现，示例已脱敏。 
+- **Issue #17475** (2026-12-20): **[Bug] Explain when Window transparency is unavailable in the Linux AppImage**
+  *Symptoms*: ### 数据库类型和版本 / Database type and version  General  ### 问题描述 / Problem description  ### Environment DBX 0.6.83, x86-64 Linux AppImage, Fedora Workstation 45, GNOME Shell 51.2, Wayland. No database connection is needed.  ### Problem In Settings → Appearance, **Window transparency** is available, but changing it produces no visible effect on this AppImage setup. The [Linux FAQ](https://github.com/t8y2/dbx/blob/v0.6.83/docs/content/docs/faq.mdx#linux-window-flickering-or-missing-content) explains that the transparent frame is disabled when the AppImage's WebKitGTK workaround disables the DMABuf renderer. This report is about the UI feedback for that intentional fallback.  ### Expected When DBX cannot use the transparent frame, show that it is unavailable in the current runtime and explain why. For example, disable the toggle with a short explanation, or show the effective window state next to the saved preference.  ### 支持信息 / Support information  DBX version: v0.6.83 Runtime: Desktop (AppImage) OS: Fedora Linux 45 Workstation Architecture: x86_64 Desktop: GNOME Shell 51.2 Display session: Wayland  ### 优先级（是否紧急） / Priority (urgency) Low.  🔴 P0 紧急 · 下个版本必须修 / Urgent · Must fix next release  ### 补充信息 / Additional information  _No response_
 
-- **Issue #17299** (2026-12-17): **[Compatibility] 升级 duckdb到2.0 或 提供支持切换不同版本的功能**
-  *Symptoms*: ### 数据库类型和版本 / Database type and version  duckdb 2.0  ### 问题描述 / Description / Problem description  当前dbx**已经长时间**将duckdb驱动锁死在1.55版本上，官方已经正式推出了2.0和后续更新版本，从复杂查询速度和功能上有了巨大的提升，请跟进将驱动更新到2.0.1版本。或者提供一个功能可用户选择不同的版本驱动下载。  ### 错误信息 / Error message  ```shell 无错误，希望获得2.0新能力。 ```  ### 支持信息 / Support information  DBX 版本: v0.6.82 (0.6.82-beta.20261215.1) 运行环境: 桌面端 操作系统: Windows 11 (10.0.26200.9974) 系统架构: x86_64 User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0 数据库类型: clickhouse, duckdb, mysql/starrocks, plugin, postgres, sqlserver 本地驱动版本: duckdb 0.1.46 AI 供应商: OpenAI Compatible  ### 补充信息 / Additional information  _No response_
+- **Issue #17458** (2026-12-19): **[Bug] Oracle 表展开字段后收缩再展开，字段与索引节点无法再次展开**
+  *Symptoms*: ## 环境信息  - DBX 版本：v0.6.83（0.6.83-beta.20261216.1） - 运行环境：桌面端 - 操作系统：Windows 11（10.0.22000.2538），x86_64 - 数据库类型：Oracle - 本地驱动版本：oracle 0.1.86 - 连接：`Oracle_127.0.0.1@1521/orcl`（截图显示） - Schema：`LDDATA`（截图标注为默认 Schema，表数量 10）  ## 问题描述  在对象树中展开某张表的“字段”节点后，收缩该表，再次展开该表时，“字段”节点无法再次展开。  - 之前展开过的“索引”节点在重新打开表后同样无法展开。 - 之前未展开过的节点（如“索引”尚未加载时）仍可正常展开。 - 右键刷新后可以恢复。  ## 复现步骤  1. 连接上述 Oracle 数据库，进入 `LDDATA` Schema 下的“表”列表。 2. 选择目标表（描述中写为 `TEST_DB`，截图中显示为 `TEST_TB`，两者不一致，待确认）。 3. 展开该表的“字段”节点。 4. 收缩该表节点。 5. 再次展开该表，然后尝试展开“字段”节点。 6. 右键该表并刷新，再尝试展开“字段”节点。  ## 实际结果  - 第 5 步中，“字段”节点无法展开；此前展开过的“索引”节点也无法展开。 - 未展开过的节点可以展开。 - 第 6 步右键刷新后，节点可以重新展开。  ## 期望结果  重新展开表节点后，字段、索引等已加载的子节点应可再次正常展开。  ## 截图说明  截图展示 Oracle 连接下的对象树：`Oracle_127.0.0.1@1521/orcl` → `LDDATA`（默认 Schema）→ 表（10）→ `TEST_TB` / `TT_TB`，并列出字段、索引、外键、触发器节点；红色箭头指向 `TEST_TB` 下的“字段”和“索引”。  ## 其他信息  - 错误日志/报错信息：未提供 - 期望行为：未提供（以上“期望结果”依据问题描述推断）  ## 附件  ![DBX issue image 1](https://dl.dbxio.com/issue-feedback/2026/12/2225f73f-8e69-442a-92fc-db30f443ef47/1-f770e97a-6dd1-4d4d-91a6-d0382a5d0302.png)  ---  _此 Issue 通过 DBX 官网匿名反馈入口提交，发布前已由提交者确认。_
   **Post-Mortem & Fix Analysis**:
-  > 已在 9713543 中实现，将包含在 v0.6.84 中，本 Issue 将关闭。  实现方式：没有把默认引擎直接升到 2.0，而是把 DuckDB 2.0.1 作为可选驱动保留下来。默认仍是 1.5.5，已有连接的行为完全不变；需要 2.0 的连接在编辑框里主动切换。  - Driver Manager 新增独立的 `DuckDB 2.0.1 (Preview)` 驱动包，可以和 1.5.5 同时安装，两者互不覆盖。因为它是单独的驱动 key，不会被自动更新规则当成"新版本"静默升级。 - 连接对话框的 DuckDB 表单新增「引擎版本」分段按钮：`DuckDB 1.5.5` / `DuckDB 2.0.1`，默认 1.5.5。选 2.0.1 时会提示该引擎新建的数据库文件使用 2.0 存储格式（1.x 无法打开），以及部分 SQL 语法和默认值与 1.5.5 不同；已有数据库文件仍可正常读取。 - 驱动侧按连接的 driver profile 解析 sidecar 路径，不再写死 `duckdb` 这个 key；活动连接的驱动占用检查也按 profile 归类，卸载/升级提示不会漏掉 2.0 连接。 - 两个驱动包编译同一份驱动源码，只有 DuckDB 依赖不同（1.20001.0 + bundled-icu）。时区相关测试已改为对"ICU 内置/非内置"两种引擎都成立，1.5.5 与 2.0.1 两套测试均为 78/78 通过。  请在 v0.6.84 发布并升级后再次验证。如果问题仍然存在，请新建 Issue，不要在本 Issue 继续留言。新 Issue 中请注明当前版本号、复现步骤和相关日志，并引用本 Issue。 
+  > /claim
+  > ✅ @Aschenbath 已认领 #17458，开始处理吧！
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2062,706 +2063,211 @@ func (b *Binary) GetValues() []byte {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2c89da67` (2026-12-17)
-**Commit Message**: revert(duckdb): roll back the default DuckDB 2.0.1 upgrade
+### Incident Patch 1: `87ca1978` (2026-12-20)
+**Commit Message**: fix(objects): 缩放超过 100% 后不再因亚像素溢出误收起浏览对象工具栏（#17338） (#17373)
 
-This reverts commit 8efecb54964f09539a513db4572e13bc6dac684b.
+设置里把界面缩放调到 105% / 110% 等非整数倍率后，浏览对象窗口的工具栏
+会一路收缩到最大 tier，排序/视图/筛选等控件全部收进溢出菜单，空出的宽度
+被 flex-1 的搜索框占满，看起来就是「搜索栏长度增加了一倍」。
 
-DuckDB 2.0 defaults new databases to storage version 69 and brings several
-behavior changes; do not force it onto existing users until driver versions
-can be selected opt-in.
+根因在共享的 resolveNextEditorToolbarTier：溢出判定用严格的
+contentWidth > availableWidth。分数缩放让 flex 行宽变成小数，clientWidth
+向下取整、scrollWidth 向上取整，可能恒差 1px，于是工具栏即使有富余也会
+逐级升级且不回落。仓库其它溢出判定（useTabTitleTruncation、
+TruncatedTextTooltip、useTableInfoHeaderLayout）都带 1–2px 容差。
 
-Refs: #17299
+- 新增 EDITOR_TOOLBAR_OVERFLOW_TOLERANCE_PX = 1，溢出判定改为
+  contentWidth > availableWidth + tolerance
+- 补充单测：tier 0/1 下 1px 溢出不升级；超过容差仍正常升级
 
-**File**: `agents/drivers/duckdb/Cargo.lock` (modified, +108/-56)
+**File**: `apps/desktop/src/lib/__tests__/tabs/editorToolbarLayout.spec.ts` (modified, +12/-1)
 ```diff
-@@ -186,9 +186,9 @@ checksum = "d3fb67a6e08acf24fdeccbac2cb6ac4305825bd1f117462e0e6f2f193345ad56"
+@@ -1,5 +1,5 @@
+ import { describe, expect, it } from "vitest";
+-import { EDITOR_TOOLBAR_MAX_TIER, EDITOR_TOOLBAR_STEP_DOWN_MIN_GROWTH_PX, EDITOR_TOOLBAR_STEP_DOWN_SLACK_PX, resolveNextEditorToolbarTier } from "@/lib/tabs/editorToolbarLayout";
++import { EDITOR_TOOLBAR_MAX_TIER, EDITOR_TOOLBAR_OVERFLOW_TOLERANCE_PX, EDITOR_TOOLBAR_STEP_DOWN_MIN_GROWTH_PX, EDITOR_TOOLBAR_STEP_DOWN_SLACK_PX, resolveNextEditorToolbarTier } from "@/lib/tabs/editorToolbarLayout";
  
- [[package]]
- name = "arrow"
--version = "60.2.0"
-+version = "58.4.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "c5ae4998cf4c111d52898382fbe81f37213b1a420677f480c55925eddfd46217"
-+checksum = "6cfdd0833e32a9874d2b55089333ad310c0be208aafa277385ce2461dec90be3"
- dependencies = [
-  "arrow-arith",
-  "arrow-array",
-@@ -204,9 +204,9 @@ dependencies = [
+ describe("editor toolbar measured condensation", () => {
+   it("steps up one tier while the content overflows", () => {
+@@ -8,6 +8,17 @@ describe("editor toolbar measured condensation", () => {
+     expect(resolveNextEditorToolbarTier({ tier: 2, availableWidth: 400, contentWidth: 420 })).toBe(3);
+   });
  
- [[package]]
- name = "arrow-arith"
--version = "60.2.0"
-+version = "58.4.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "e5a50de298a7c0069ad475c66db65e731df547e85a9e1e7b6e7e0bf8f0c53725"
-+checksum = "0a41203398f0eaa6f7ec8e62c0da742a21abf282c148fc157f6c35c90e29981a"
- dependencies = [
-  "arrow-array",
-  "arrow-buffer",
-@@ -218,9 +218,9 @@ dependencies = [
- 
- [[package]]
- name = "arrow-array"
--version = "60.2.0"
-+version = "58.4.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "a7a75080e8066219ed2d1e3b8fd2eb0b1a4b35d03b6fa87fb1035e93bd8dac95"
-+checksum = "ae33dad492b7df00a217563a7b0ef2874df68a0deea1b1a3acf628152f7f7a69"
- dependencies = [
-  "ahash 0.8.12",
-  "arrow-buffer",
-@@ -229,29 +229,28 @@ dependencies = [
-  "chrono",
-  "half",
-  "hashbrown 0.17.1",
-- "libc",
-  "num-complex",
-  "num-integer",
-  "num-traits",
- ]
- 
- [[package]]
- name = "arrow-buffer"
--version = "60.2.0"
-+version = "58.4.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "6c6bf2edf52662586214410c6030204215453eb86b8715037e8951326e173b19"
-+checksum = "b9552f96391c005e6ab449fa941420935e7e062489b12b8b1b08879b2163f5b5"
- dependencies = [
-  "bytes",
-  "half",
-- "num-bigint 0.5.1",
-+ "num-bigint 0.4.8",
-  "num-traits",
- ]
- 
- [[package]]
- name = "arrow-cast"
--version = "60.2.0"
-+version = "58.4.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "fcad6713dda348c245cd6ef36a578b4362c143c3a9dd829aa19e89f407c3e48b"
-+checksum = "3a8a327c9649f30d8406995f27642b68df354713cca3baaaf100f076f18d5f34"
- dependencies = [
-  "arrow-array",
-  "arrow-buffer",
-@@ -260,7 +259,7 @@ dependencies = [
-  "arrow-schema",
-  "arrow-select",
-  "atoi",
-- "base64 0.23.0",
-+ "base64 0.22.1",
-  "chrono",
-  "comfy-table",
-  "half",
-@@ -269,22 +268,11 @@ dependencies = [
-  "ryu",
- ]
- 
--[[package]]
--name = "arrow-cmp"
--version = "60.2.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "c7e23e1092a61d7addfe57a69bf5cde7628b7b6685adea11731c19acdfd86695"
--dependencies = [
-- "arrow-array",
-- "arrow-buffer",
-- "arrow-schema",
--]
--
- [[package]]
- name = "arrow-data"
--version = "60.2.0"
-+version = "58.4.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "d0a7becabdb9bf3fa058b55845c52e0f792bedc88fd0e28d6580c9730a902b60"
-+checksum = "2b24852db04738907e06c04ea61e42fe7fda962a34513022dc0d0e754fb7976b"
- dependencies = [
-  "arrow-buffer",
-  "arrow-schema",
-@@ -295,23 +283,22 @@ dependencies = [
- 
- [[package]]
- name = "arrow-ord"
--version = "60.2.0"
-+version = "58.4.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "a3935eb956aeb858ab67685e167e230facd7bf4b294cf003a72d85a80edac1d2"
-+checksum = "63a083ec750f5c043f02946b4baf05fcdbb55f4560a3277055caca5cc99f3eb0"
- dependencies = [
-  "arrow-array",
-  "arrow-buffer",
-- "arrow-cmp",
-  "arrow-data",
-  "arrow-schema",
-  "arrow-select",
- ]
- 
- [[package]]
- name = "arrow-row"
--version = "60.2.0"
-+version = "58.4.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "79af8292302d7c3a1b64469a91afd33b34e7567365030098fdf4faa8130d43c3"
-+checksum = "514ba0ef0d4c5896202dae736251ce415abb43a950bed570fb7981b8716c0e4c"
- dependencies = [
-  "arrow-array",
-  "arrow-buffer",
-@@ -322,33 +309,32 @@ dependencies = [
- 
- [[package]]
- name = "arrow-schema"
--version = "60.2.0"
-+version = "58.4.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "3e7574c4175cc731e0d26a8384bc25d455c5e220250988a772c1af843592444b"
-+checksum = "21ca356ad6425cecb6eb7b28e4f659f1ee7880fbb1a16127de7dd62901efee9e"
- dependencies = [
-  "bitflags 2.13.1",
- ]
- 
- [[package]]
- name = "arrow-select"
--version = "60.2.0"
-+version = "58.4.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "8d6a571e56e54b485b9f2d1dac4c3c34edcaffaa2668a23a7204108b66ef163d"
-+checksum = "c58da39eb3d8350ad4a549e5c2bc49284dac554016c69829310350f1731b0aad"
- dependencies = [
-  "ahash 0.8.12",
-  "arrow-array",
-  "arrow-buffer",
-- "arrow-cmp",
-  "arrow-data",
-  "arrow-schema",
-  "num-traits",
- ]
- 
- [[package]]
- name = "arrow-string"
--version = "60.2.0"
-+version = "58.4.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "d9eb6c979ef0582fd29189b66fa252e717ee32b41fd03158e801ac61005aefb9"
-+checksum = "b6789b388467525e3271326b6b4915666ecfdf5142aef09779445c954b67543c"
- dependencies = [
-  "arrow-array",
-  "arrow-buffer",
-@@ -398,9 +384,9 @@ dependencies = [
- 
++  it.each([0, 1] as const)("does not condense for a sub-pixel overflow at tier %s (#17338)", (tier) => {
++    // Fractional UI zoom sizes a flex pane fractionally: clientWidth floors
++    // and scrollWidth ceils, so a fitting row reports availableWidth + 1.
++    expect(resolveNextEditorToolbarTier({ tier, availableWidth: 1000, contentWidth: 1000 + EDITOR_TOOLBAR_OVERFLOW_TOLERANCE_PX })).toBe(tier);
++  });
++
++  it("still condenses once the overflow exceeds the sub-pixel tolerance", () => {
++    expect(resolveNextEditorToolbarTier({ tier: 0, availableWidth: 1000, contentWidth: 1000 + EDITOR_TOOLBAR_OVERFLOW_TOLERANCE_PX + 1 })).toBe(1);
++    expect(resolveNextEditorToolbarTier({ tier: 1, availableWidth: 1000, contentWidth: 1000 + EDITOR_TOOLBAR_OVERFLOW_TOLERANCE_PX + 1 })).toBe(2);
++  });
++
+   it("holds at the maximum tier when even the condensed row overflows", () => {
+     expect(resolveNextEditorToolbarTier({ tier: EDITOR_TOOLBAR_MAX_TIER, availableWidth: 200, contentWidth: 400 })).toBe(EDITOR_TOOLBAR_MAX_TIER);
+   });
 ```
 
-**File**: `agents/drivers/duckdb/Cargo.toml` (modified, +1/-1)
+**File**: `apps/desktop/src/lib/tabs/editorToolbarLayout.ts` (modified, +10/-1)
 ```diff
-@@ -25,7 +25,7 @@ test = false
- [dependencies]
- chrono = "0.4"
- chrono-tz = "0.10"
--duckdb = { version = "1.20001.0", features = ["bundled", "bundled-icu", "parquet"] }
-+duckdb = { version = "1.3.2", features = ["bundled", "parquet"] }
- log = "0.4"
- serde = { version = "1", features = ["derive"] }
- serde_json = "1"
-```
-
-**File**: `agents/drivers/duckdb/src/query_timezone_tests.rs` (modified, +6/-7)
-```diff
-@@ -72,18 +72,18 @@ impl Drop for ExtensionRepository {
- }
+@@ -25,6 +25,15 @@ export const EDITOR_TOOLBAR_MAX_TIER = 3;
  
- #[test]
--fn bundled_icu_registers_session_timezone_without_extension_requests() {
-+fn session_timezone_does_not_request_unregistered_icu() {
-     let repository = ExtensionRepository::new();
-     let con = duckdb::Connection::open_in_memory().unwrap();
-     repository.configure(&con);
+ /** Slack (px) required before giving a tier back — absorbs rendering jitter. */
+ export const EDITOR_TOOLBAR_STEP_DOWN_SLACK_PX = 48;
++/**
++ * Sub-pixel tolerance for the overflow check (px). Under fractional UI zoom
++ * (105% / 110% …) a flex pane has a fractional CSS width while `clientWidth`
++ * floors and `scrollWidth` ceils it, so a row with plenty of slack still
++ * reports `scrollWidth = clientWidth + 1` and would condense every tier and
++ * stay stuck (#17338). Match the 1px overflow tolerance used elsewhere
++ * (useTabTitleTruncation, useTableInfoHeaderLayout).
++ */
++export const EDITOR_TOOLBAR_OVERFLOW_TOLERANCE_PX = 1;
+ /** How much wider the pane must grow (px) vs the last condensation before stepping down. */
+ export const EDITOR_TOOLBAR_STEP_DOWN_MIN_GROWTH_PX = 64;
  
-     for _ in 0..3 {
--        assert!(duckdb_session_timezone(&con).unwrap().is_some());
-+        assert!(duckdb_session_timezone(&con).unwrap().is_none());
-     }
-     assert_eq!(repository.request_count(), 0);
- 
--    assert!(con.query_row::<String, _, _>("SELECT current_setting('TimeZone')", [], |row| row.get(0)).is_ok());
--    assert_eq!(repository.request_count(), 0);
-+    assert!(con.query_row::<String, _, _>("SELECT current_setting('TimeZone')", [], |row| row.get(0)).is_err());
-+    assert!(repository.request_count() > 0);
- }
- 
- #[test]
-@@ -97,7 +97,6 @@ fn ordinary_queries_preserve_extension_settings_and_connection_reuse() {
-                 duckdb::Connection::open_in_memory().unwrap()
-             };
-             repository.configure(&con);
--            con.execute_batch("SET TimeZone = 'UTC'").unwrap();
-             con.execute_batch(&format!("SET autoinstall_known_extensions = {autoinstall}")).unwrap();
-             duckdb_execute(&con, "CREATE TABLE sample AS SELECT 7 AS id").unwrap();
-             for _ in 0..3 {
-@@ -170,9 +169,9 @@ fn session_timezone_tracks_set_and_connection_local_state() {
- }
- 
- #[test]
--fn session_timezone_uses_bundled_icu_during_prepare() {
-+fn session_timezone_observes_icu_loaded_during_prepare() {
-     let con = duckdb::Connection::open_in_memory().unwrap();
--    assert!(duckdb_session_timezone(&con).unwrap().is_some());
-+    assert!(duckdb_session_timezone(&con).unwrap().is_none());
-     let result = duckdb_execute(
-         &con,
-         "SELECT current_setting('TimeZone'), TIMESTAMPTZ '2025-01-15 12:00:00+00' AS instant, \
+@@ -52,7 +61,7 @@ export function resolveNextEditorToolbarTier(input: EditorToolbarTierInput): Edi
+     // Unmeasured (first paint, hosts without ResizeObserver) keeps the current tier.
+     return tier;
+   }
+-  if (contentWidth > availableWidth && tier < EDITOR_TOOLBAR_MAX_TIER) {
++  if (contentWidth > availableWidth + EDITOR_TOOLBAR_OVERFLOW_TOLERANCE_PX && tier < EDITOR_TOOLBAR_MAX_TIER) {
+     return (tier + 1) as EditorToolbarTier;
+   }
+   if (tier > 0 && expandedTierRequiredWidths) {
 ```
 
 ---
 
-### Incident Patch 2: `66b089cb` (2026-12-18)
-**Commit Message**: fix(editor): ignore automatic search selections when executing SQL (#17397)
+### Incident Patch 2: `59b40264` (2026-12-19)
+**Commit Message**: fix(jdbc): detect broken Java executables in Windows launchers
 
-Closes #17394
-
-**File**: `apps/desktop/src/components/editor/EditorSearchPanel.vue` (modified, +3/-0)
+**File**: `.github/scripts/jdbc-plugin-launchers.test.mjs` (added, +39/-0)
 ```diff
-@@ -186,6 +186,7 @@ function findInScope(direction: "next" | "prev"): boolean {
- 
-   if (target) {
-     v.dispatch({
-+      userEvent: "select.search",
-       selection: EditorSelection.range(target.from, target.to),
-       // Center the match instead of the default "nearest" alignment, which
-       // often lands the match flush against the viewport edge and makes an
-@@ -444,12 +445,14 @@ function doReplace() {
-         const nextTarget = findSearchMatch(iterateAllMatches(v), nextCursor, "next");
-         if (nextTarget) {
-           v.dispatch({
-+            userEvent: "select.search",
-             selection: EditorSelection.range(nextTarget.from, nextTarget.to),
-             effects: EditorView.scrollIntoView(nextTarget.from, { y: "center" }),
-           });
-         }
-       } else {
-         v.dispatch({
-+          userEvent: "select.search",
-           selection: EditorSelection.range(target.from, target.to),
-           effects: EditorView.scrollIntoView(target.from, { y: "center" }),
-         });
-```
-
-**File**: `apps/desktop/src/components/editor/QueryEditor.vue` (modified, +2/-1)
-```diff
-@@ -85,7 +85,7 @@ import { detectAndFormatStructured } from "@/lib/sql/autoFormat";
- import { restoreSqlFromSourcePaste } from "@/lib/sql/sqlSourcePaste";
- import { enabledSqlParameterSyntaxes, resolveSqlVariableSyntaxToggles } from "@/lib/sql/sqlVariableSyntax";
- 
--import { createQueryEditorExecutionViewportOwnership, isQueryEditorPositionVisible, locateCursorForGutterExecution } from "@/lib/editor/queryEditorExecutionViewport";
-+import { createQueryEditorExecutionViewportOwnership, isQueryEditorPositionVisible, locateCursorForGutterExecution, searchMatchSelection } from "@/lib/editor/queryEditorExecutionViewport";
- import { mapQueryEditorFormatSelection } from "@/lib/editor/queryEditorFormatSelection";
- import { mapDataGripSelectionUsingWorker } from "@/lib/sql/sqlFormatterWorker";
- import { joinQueryEditorLines } from "@/lib/editor/queryEditorJoinLines";
-@@ -2554,6 +2554,7 @@ const codeMirrorLifecycle = useQueryEditorCodeMirror({
-           if (props.hideExecutionControls || settingsStore.editorSettings.executeMode !== "current" || queryEditorSelectionLanguage() !== "sql" || !supportsExecutionTargetPicker(props.databaseType)) return transaction;
-           return keepQueryEditorPasteCaretOnLastContentLine(transaction);
-         }),
-+        searchMatchSelection,
-         cmSearch({
-           top: true,
-           createPanel: () => {
-```
-
-**File**: `apps/desktop/src/components/editor/useQueryEditorExecution.ts` (modified, +3/-2)
-```diff
-@@ -3,7 +3,7 @@ import { useI18n } from "vue-i18n";
- import type { EditorView as EditorViewType } from "@codemirror/view";
- import { useToast } from "@/composables/useToast";
- import type { useSettingsStore } from "@/stores/settingsStore";
--import type { createQueryEditorExecutionViewportOwnership } from "@/lib/editor/queryEditorExecutionViewport";
-+import { isAutomaticSearchSelection, type createQueryEditorExecutionViewportOwnership } from "@/lib/editor/queryEditorExecutionViewport";
- import { executionCandidateForMode, type SqlExecutionSnapshot, type SqlExecutionOverride, type SqlExecutionCandidate } from "@/lib/sql/sqlExecutionTarget";
- import { buildExecutionCandidates, hasMultipleExecutionTargets, supportsExecutionTargetPicker } from "@/lib/sql/sqlStatementRanges";
- import type { QueryEditorProps } from "./queryEditorTypes";
-@@ -91,7 +91,7 @@ export function useQueryEditorExecution(options: QueryEditorExecutionOptions) {
-             from: 0,
-             to: currentView.state.doc.length,
-           })
--        : sqlExecutionSnapshotFromView(currentView);
-+        : sqlExecutionSnapshotForRange(currentView, { sql: "", from: cursorPos, to: cursorPos });
-       emitExecutionRequest(snapshot, options.openInNewResultTab, options.noClientTimeout);
-       return true;
-     }
-@@ -187,6 +187,7 @@ export function useQueryEditorExecution(options: QueryEditorExecutionOptions) {
- 
-   function hasManualExecutionSelection(currentView: EditorViewType) {
-     const { selection } = currentView.state;
-+    if (isAutomaticSearchSelection(currentView)) return false;
-     return supportsMultiRangeExecution() ? selection.ranges.some((range) => !range.empty) : !selection.main.empty;
-   }
- 
-```
-
-**File**: `apps/desktop/src/lib/editor/__tests__/queryEditorGutterSearch.spec.ts` (added, +89/-0)
-```diff
-@@ -0,0 +1,89 @@
-+// @vitest-environment happy-dom
-+import { findNext, findPrevious, replaceNext, search, SearchQuery, setSearchQuery } from "@codemirror/search";
-+import { EditorView } from "@codemirror/view";
-+import { afterEach, describe, expect, it, vi } from "vitest";
-+import { addNextQueryEditorSelectionOccurrence } from "../queryEditorOccurrenceSelection";
-+import { locateCursorForGutterExecution, searchMatchSelection } from "../queryEditorExecutionViewport";
-+import { executableStatementRangeCacheForDoc, executableStatementRangeStartingAt } from "@/lib/sql/executableStatementRangeCache";
+@@ -0,0 +1,39 @@
++import assert from "node:assert/strict";
++import { spawnSync } from "node:child_process";
++import { copyFileSync, mkdirSync, mkdtempSync, rmSync } from "node:fs";
++import { tmpdir } from "node:os";
++import path from "node:path";
++import test from "node:test";
++import { fileURLToPath } from "node:url";
 +
-+import { shallowRef } from "vue";
-+import { useQueryEditorExecution } from "@/components/editor/useQueryEditorExecution";
++const jdbcBinDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../plugins/jdbc/bin");
++const windowsOnly = process.platform !== "win32" && "the .bat launchers only run on Windows";
 +
-+vi.mock("vue-i18n", () => ({ useI18n: () => ({ t: (key: string) => key }) }));
-+vi.mock("@/composables/useToast", () => ({ useToast: () => ({ toast: vi.fn() }) }));
-+
-+const table = "party_sync_error_log";
-+const statement = `SELECT *\nFROM ${table} psel where psel.data_key = '1'\nLIMIT 100;`;
-+const doc = `SELECT 0;\n${statement}\nSELECT 2;`;
-+let view: EditorView;
-+
-+function findTable() {
-+  view = new EditorView({ doc, parent: document.body, extensions: [search(), searchMatchSelection] });
-+  view.dispatch({ effects: setSearchQuery.of(new SearchQuery({ search: table })) });
-+  expect(findNext(view)).toBe(true);
-+  expect(view.state.sliceDoc(view.state.selection.main.from, view.state.selection.main.to)).toBe(table);
-+  const cache = executableStatementRangeCacheForDoc(null, view.state.doc, "postgres");
-+  return executableStatementRangeStartingAt(cache, doc.indexOf(statement))!;
++function runLauncherWithPath(launcher, pathEntries) {
++  const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => !/^(path|java_home|dbx_java_bin)$/i.test(key)));
++  env.PATH = pathEntries.join(path.delimiter);
++  return spawnSync("cmd.exe", ["/d", "/c", path.join(jdbcBinDir, launcher)], { env, encoding: "utf8", timeout: 30_000 });
 +}
 +
-+afterEach(() => view.destroy());
++for (const launcher of ["dbx-jdbc-plugin.bat", "dbx-maven-resolver.bat"]) {
++  test(`${launcher} reports a missing Java runtime when the java on PATH cannot start`, { skip: windowsOnly }, () => {
++    const root = mkdtempSync(path.join(tmpdir(), "dbx-jdbc-launcher-"));
++    try {
++      // A java.exe that `where java` finds but that fails `java -version`, like the
++      // leftover of an uninstalled Java (e.g. Oracle's javapath links) on PATH.
++      // where.exe is used because it is on every Windows install and exits non-zero here.
++      const system32 = path.join(process.env.SystemRoot || "C:\\Windows", "System32");
++      const brokenJavaDir = path.join(root, "broken-java");
++      mkdirSync(brokenJavaDir);
++      copyFileSync(path.join(system32, "where.exe"), path.join(brokenJavaDir, "java.exe"));
 +
-+describe("gutter execution after Find", () => {
-+  it.each([true, false])("uses the clicked statement with cursor relocation %s", (relocate) => {
-+    const range = findTable();
-+    expect(range.sql).toContain("LIMIT 100");
-+    expect(range.sql).not.toContain("SELECT 2");
-+    view.dispatch({ scrollIntoView: true });
-+    expect(locateCursorForGutterExecution(view, range, relocate)).toEqual({ selectionOverlapsStatement: false, cursorRelocated: relocate });
-+  });
++      const result = runLauncherWithPath(launcher, [brokenJavaDir, system32]);
 +
-+  it("keeps explicit word selection via the occurrence shortcut", () => {
-+    const range = findTable();
-+    view.dispatch({ selection: { anchor: doc.indexOf(table) + 1 } });
-+    addNextQueryEditorSelectionOccurrence(view);
-+    expect(locateCursorForGutterExecution(view, range, true).selectionOverlapsStatement).toBe(true);
++      assert.equal(result.error, undefined);
++      assert.equal(result.status, 127, `stdout: ${result.stdout}\nstderr: ${result.stderr}`);
++      assert.match(result.stderr, /Java runtime not found/);
++    } finally {
++      rmSync(root, { recursive: true, force: true });
++    }
 +  });
-+
-+  it("honors manual reselection of the same text until the next search", () => {
-+    const range = findTable();
-+    view.dispatch({ selection: view.state.selection, userEvent: "select.pointer" });
-+    expect(locateCursorForGutterExecution(view, range, true).selectionOverlapsStatement).toBe(true);
-+    expect(findPrevious(view)).toBe(true);
-+    expect(locateCursorForGutterExecution(view, range, false).selectionOverlapsStatement).toBe(false);
-+  });
-+});
-+
-+describe("execution requests after Find", () => {
-+  it.each(["postgres", "mongodb", undefined] as const)("ignores navigation but honors explicit selection for %s", (databaseType) => {
-+    const range = findTable();
-+    const emitExecutionRequest = vi.fn();
-+    const execution = useQueryEditorExecution({
-+      props: { databaseType },
-+      view: shallowRef(view),
-+      settingsStore: { editorSettings: { executeMode: "current" } },
-+      executionViewportOwnership: { cancelPendingRequest: vi.fn() },
-+      sqlStatementParameterOptions: () => undefined,
-+      supportsMultiRangeExecution: () => true,
-+      emitExecutionRequest,
-+    } as unknown as Parameters<typeof useQueryEditorExecution>[0]);
-+    expect(execution.captureExecutionSnapshot()).toBeUndefined();
-+    const cursorPos = view.state.selection.main.head;
-+    execution.requestExecute();
-+    const expected = databaseType === "postgres" ? { selectedSql: range.sql } : { selectedSql: "", selectionFrom: cursorPos, selectionTo: cursorPos };
-+    expect(emitExecutionRequest.mock.calls[0][0]).toMatchObject(expected);
-+    view.dispatch({ selection: view.state.selection, userEvent: "select.pointer" });
-+    expect(execution.captureExecutionSnapshot()?.selectedSql).toBe(table);
-+    execution.requestExecute();
-+    expect(emitExecutionRequest.mock.calls[1][0].selectedSql).toBe(table);
-+  });
-+
-+  it("ignores the next match selected by Replace", () => {
-+    view = new EditorView({ doc: "SELECT a, a FROM t;", parent: document.body, extensions: [search(), searchMatchSelection] });
-+    view.dispatch({ effects: setSearchQuery.of(new SearchQuery({ search: "a", replace: "b" })) });
-+    expect(findNext(view)).toBe(true);
-+    expect(replaceNext(view)).toBe(true);
-+    expect(view.state.doc.toString()).toBe("SELECT b, a FROM t;");
-+    expect(view.state.selection.main.from).toBe(10);
-+    expect(locateCursorForGutterExecution(view, { from: 0, to: view.state.doc.length }, false).selectionOverlapsStatement).toBe(false);
-+  });
-+});
-```
-
-**File**: `apps/desktop/src/lib/editor/queryEditorExecutionViewport.ts` (modified, +16/-1)
-```diff
-@@ -1,3 +1,4 @@
-+import { StateField, Transaction } from "@codemirror/state";
- import type { EditorView } from "@codemirror/view";
- 
- export interface QueryEditorViewportRange {
-@@ -74,14 +75,28 @@ export function createQueryEditorExecutionViewportOwnership() {
-   };
- }
- 
-+// Find selects its match for navigation. Only an explicit selection should
-+// override the configured execution target.
-+export function isAutomaticSearchSelection(view: EditorView): boolean {
-+  return view.state.field(searchMatchSelection, false) ?? false;
 +}
-+
-+export const searchMatchSelection = StateField.define<boolean>({
-+  create: () => false,
-+  update(active, tr) {
-+    if (tr.selection) return ["select.search", "input.replace", "input.replace.all"].includes(tr.annotation(Transaction.userEvent) ?? "");
-+    return active && !tr.docChanged;
-+  },
-+});
-+
- export interface GutterExecutionCursorResult {
-   selectionOverlapsStatement: boolean;
-   cursorRelocated: boolean;
- }
- 
- export function locateCursorForGutterExecution(view: EditorView, statementRange: { from: number; to: number }, locateCursorOnGutterExecute: boolean): GutterExecutionCursorResult {
-   const selection = view.state.selection.main;
--  const hasSelectedSql = !selection.empty && view.state.sliceDoc(selection.from, selection.to).trim().length > 0;
-+  const hasSelectedSql = !selection.empty && !isAutomaticSearchSelection(view) && view.state.sliceDoc(selection.from, selection.to).trim().length > 0;
-   const selectionOverlapsStatement = hasSelectedSql && selection.from < statementRange.to && statementRange.from < selection.to;
- 
-   // When an overlapping selection already exists within the statement, preserve the
 ```
 
-**File**: `apps/desktop/src/lib/editor/queryEditorOccurrenceSelection.ts` (modified, +1/-1)
+**File**: `plugins/jdbc/bin/dbx-jdbc-plugin.bat` (modified, +8/-7)
 ```diff
-@@ -104,6 +104,6 @@ function selectCurrentWord(view: EditorView): boolean {
-   const word = view.state.wordAt(selection.main.head);
-   if (!word || word.from === word.to) return false;
+@@ -15,15 +15,16 @@ if defined JAVA_HOME (
+     )
+ )
  
--  view.dispatch({ selection: EditorSelection.single(word.from, word.to), scrollIntoView: true, userEvent: "select.search" });
-+  view.dispatch({ selection: EditorSelection.single(word.from, word.to), scrollIntoView: true, userEvent: "select.keyboard" });
-   return true;
- }
++rem Check each exit code on its own line: inside a ( ) block %errorlevel% is
++rem expanded before the block runs, so a failing "java -version" went unnoticed.
+ where java >nul 2>nul
+-if %errorlevel% equ 0 (
+-    java -version >nul 2>nul
+-    if %errorlevel% equ 0 (
+-        set "JAVA_BIN=java"
+-        goto :run
+-    )
+-)
++if %errorlevel% neq 0 goto :java_missing
++java -version >nul 2>nul
++if %errorlevel% neq 0 goto :java_missing
++set "JAVA_BIN=java"
++goto :run
+ 
++:java_missing
+ echo Java runtime not found. Install Java or the optional DBX JDBC runtime. >&2
+ exit /b 127
+ 
+```
+
+**File**: `plugins/jdbc/bin/dbx-maven-resolver.bat` (modified, +8/-7)
+```diff
+@@ -15,15 +15,16 @@ if defined JAVA_HOME (
+     )
+ )
+ 
++rem Check each exit code on its own line: inside a ( ) block %errorlevel% is
++rem expanded before the block runs, so a failing "java -version" went unnoticed.
+ where java >nul 2>nul
+-if %errorlevel% equ 0 (
+-    java -version >nul 2>nul
+-    if %errorlevel% equ 0 (
+-        set "JAVA_BIN=java"
+-        goto :run
+-    )
+-)
++if %errorlevel% neq 0 goto :java_missing
++java -version >nul 2>nul
++if %errorlevel% neq 0 goto :java_missing
++set "JAVA_BIN=java"
++goto :run
+ 
++:java_missing
+ echo Java runtime not found. Install Java or the optional DBX JDBC runtime. >&2
+ exit /b 127
+ 
 ```
 
 ---
 
-### Incident Patch 3: `7ab2ecfb` (2026-12-18)
-**Commit Message**: fix：修复 Oracle BLOB 文件导入 (#17404)
+### Incident Patch 3: `275e8353` (2026-12-20)
+**Commit Message**: fix(ci): align Win7 release LTO assertion with the build profile
 
-* fix(grid): support Oracle BLOB file import
-
-* fix(grid): 在 Oracle 网格保存时分块写入 BLOB 并校验原值
-
-**File**: `apps/desktop/src/components/grid/DataGrid.vue` (modified, +2/-2)
+**File**: `apps/desktop/src/lib/__tests__/windowsInstallerTemplate.spec.ts` (modified, +1/-1)
 ```diff
-@@ -13662,9 +13662,9 @@ async function importDetailBinaryValue(detail: DataGridCellDetail | null) {
-   if (!detail || !canImportDetailBinaryValue(detail)) return;
-   try {
-     const bytes = await openBinaryCellFile();
--    if (!bytes) return;
-+    if (!bytes || !(await hydrateLargeValueCell(detail.rowId, detail.colIndex))) return;
-     const value = binaryCellBytesToHexValue(bytes);
--    applyCellValue(detail.rowId, detail.colIndex, value);
-+    applyCellValue(detail.rowId, detail.colIndex, value, { binaryFileImport: true });
-     if (activeCellDetail.value?.rowId === detail.rowId && activeCellDetail.value.colIndex === detail.colIndex) {
-       detailEditValue.value = value;
-       detailEditOriginalValue.value = value;
-```
-
-**File**: `apps/desktop/src/composables/useDataGridEditor.ts` (modified, +3/-1)
-```diff
-@@ -949,13 +949,15 @@ export function useDataGridEditor(options: UseDataGridEditorOptions) {
- 
-   // --- Cell value coercion ---
-   interface ApplyCellValueOptions {
-+    binaryFileImport?: boolean;
-     preserveEmptyString?: boolean;
-     emptyStringAsNull?: boolean;
-   }
- 
-   function coerceCellValue(value: string, oldValue: CellValue | undefined, columnIndex: number, options: ApplyCellValueOptions = {}): CellValue {
-     return coerceDataGridCellValue({
--      value: normalizeEditorInput?.(value, columnIndex) ?? value,
-+      binaryFileImport: options.binaryFileImport,
-+      value: options.binaryFileImport ? value : (normalizeEditorInput?.(value, columnIndex) ?? value),
-       oldValue,
-       databaseType: resolvedDatabaseType.value,
-       columnInfo: tableColumnForGridColumn(columnIndex),
-```
-
-**File**: `apps/desktop/src/lib/dataGrid/__tests__/binaryCellFileImport.spec.ts` (modified, +3/-0)
-```diff
-@@ -21,6 +21,9 @@ describe("binary cell file import", () => {
-     expect(canImportBinaryCellFile("postgres", "bytea")).toBe(true);
-     expect(canImportBinaryCellFile("mysql", "longblob")).toBe(true);
-     expect(canImportBinaryCellFile("mysql", "varbinary(255)")).toBe(true);
-+    expect(canImportBinaryCellFile("oracle", "BLOB")).toBe(true);
-+    for (const type of ["RAW(16)", "CLOB", "BFILE", "BLOB[]"]) expect(canImportBinaryCellFile("oracle", type)).toBe(false);
-+    expect(canImportBinaryCellFile("oceanbase-oracle", "BLOB")).toBe(true);
-     expect(canImportBinaryCellFile("postgres", "text")).toBe(false);
-     expect(canImportBinaryCellFile("sqlserver", "varbinary(max)")).toBe(false);
-     expect(canImportBinaryCellFile("sqlite", "blob")).toBe(false);
-```
-
-**File**: `apps/desktop/src/lib/dataGrid/binaryCellDownload.ts` (modified, +1/-0)
-```diff
-@@ -275,6 +275,7 @@ export function canImportBinaryCellFile(databaseType?: DatabaseType, columnType?
-   const type = (columnType ?? "").trim();
-   if (databaseType === "postgres") return isByteaCellColumnType(type);
-   if (databaseType === "mysql") return MYSQL_FILE_IMPORT_TYPE_RE.test(type);
-+  if (databaseType === "oracle" || databaseType === "oceanbase-oracle") return type.toUpperCase() === "BLOB";
-   return false;
- }
- 
-```
-
-**File**: `apps/desktop/src/lib/dataGrid/dataGridCellCoercion.ts` (modified, +3/-0)
-```diff
-@@ -5,6 +5,7 @@ import { isNumericColumnType, isUuidColumnType, resolveDataGridTypeVisualKind }
- import { isBooleanColumnType } from "@/lib/dataGrid/dataGridBooleanColumn";
- 
- export interface CoerceDataGridCellValueOptions {
-+  binaryFileImport?: boolean;
-   value: string;
-   oldValue: GridCellValue | undefined;
-   databaseType: DatabaseType | undefined;
-@@ -24,6 +25,8 @@ let cachedRuntimeNumberFormat: NumericInputNumberFormat | undefined;
- 
- export function coerceDataGridCellValue(options: CoerceDataGridCellValueOptions): GridCellValue {
-   const { value, oldValue } = options;
-+  // A file is already encoded as hex even when the previous BLOB displayed as UTF-8.
-+  if (options.binaryFileImport) return value;
-   if (value === "" && options.emptyStringAsNull) return null;
-   if (value === "" && oldValue === null && !keepsEmptyStringInColumn(options)) return null;
-   const uuidValue = coerceUuidTextValue(options);
-```
-
-**File**: `crates/dbx-sql-data/src/data_grid_sql.rs` (modified, +92/-35)
-```diff
-@@ -569,8 +569,8 @@ pub fn build_data_grid_copy_update_statements(options: DataGridCopyUpdateStateme
+@@ -167,7 +167,7 @@ describe("Windows 7 fixed WebView2 runtime bundle", () => {
+       expect(ciWin7Job).toContain(line);
      }
-     if options.rows.iter().any(|row| {
-         writable_indexes.iter().any(|(_, index, info)| {
--            is_oceanbase_blob_column(options.database_type, *info)
--                && row.get(*index).is_some_and(|value| !value.is_null() && oceanbase_blob_hex(value).is_none())
-+            is_oracle_blob_column(options.database_type, *info)
-+                && row.get(*index).is_some_and(|value| !value.is_null() && oracle_blob_hex(value).is_none())
-         })
-     }) {
-         return Vec::new();
-@@ -746,8 +746,8 @@ pub(crate) fn build_data_grid_copy_insert_statements_with_formatters(
-     }
-     if options.rows.iter().any(|row| {
-         insert_columns.iter().any(|(_, index, info)| {
--            is_oceanbase_blob_column(options.database_type, info.as_ref())
--                && row.get(*index).is_some_and(|value| !value.is_null() && oceanbase_blob_hex(value).is_none())
-+            is_oracle_blob_column(options.database_type, info.as_ref())
-+                && row.get(*index).is_some_and(|value| !value.is_null() && oracle_blob_hex(value).is_none())
-         })
-     }) {
-         return None;
-@@ -863,7 +863,7 @@ pub(crate) fn build_data_grid_copy_insert_statements_with_formatters(
-             .iter()
-             .map(|values| {
-                 let sql = format!("{insert_keyword} INTO {table} ({columns}){overriding} VALUES {values}");
--                if options.database_type == Some(DatabaseType::OceanbaseOracle) {
-+                if is_oracle_family(options.database_type) {
-                     data_grid_statement(options.database_type, sql)
-                 } else {
-                     format!("{sql};")
-@@ -1532,7 +1532,7 @@ fn allows_before_insert_trigger_populated_not_null(database_type: Option<Databas
- }
- 
- fn validate_data_grid_save(options: &DataGridSaveStatementOptions) -> Option<String> {
--    if let Some(error) = validate_oceanbase_blob_save(options) {
-+    if let Some(error) = validate_oracle_blob_save(options) {
-         return Some(error);
-     }
-     if let Some(error) = validate_opaque_aggregate_state_write(options) {
-@@ -2051,7 +2051,7 @@ fn build_data_grid_save_statements(
-             column_info,
-             options.identifier_quote.as_deref(),
-         );
--        let guarded_lob = append_oceanbase_lob_save_guards(
-+        let guarded_lob = append_oracle_lob_save_guards(
-             options,
-             &save_columns,
-             row,
-@@ -2102,7 +2102,7 @@ fn build_data_grid_save_statements(
-             options.identifier_quote.as_deref(),
-         );
-         let guarded_lob =
--            append_oceanbase_lob_save_guards(options, &save_columns, row, 0..save_columns.len(), &mut predicate.sql);
-+            append_oracle_lob_save_guards(options, &save_columns, row, 0..save_columns.len(), &mut predicate.sql);
-         if guarded_lob {
-             predicate.plain = None;
-         }
-@@ -2929,7 +2929,7 @@ pub(crate) fn format_grid_copy_insert_sql_literal_with_spatial(
-     identifier_quote: Option<&str>,
-     spatial_srid: Option<u32>,
- ) -> String {
--    if is_oracle_temporal_literal_database(database_type) {
-+    if is_oracle_family(database_type) {
-         if let Some(text) = value.as_str() {
-             if let Some(literal) =
-                 format_oracle_temporal_literal(text, column_info.map(|column| column.data_type.as_str()))
-@@ -2957,11 +2957,11 @@ fn format_grid_assignment_sql_literal_with_spatial(
-     identifier_quote: Option<&str>,
-     spatial_srid: Option<u32>,
- ) -> String {
--    if is_oceanbase_blob_column(database_type, column_info) {
-+    if is_oracle_blob_column(database_type, column_info) {
-         if value.is_null() {
-             return "NULL".to_string();
-         }
--        if let Some(hex) = oceanbase_blob_hex(value) {
-+        if let Some(hex) = oracle_blob_hex(value) {
-             return if hex.is_empty() { "EMPTY_BLOB()".to_string() } else { format!("TO_BLOB(HEXTORAW('{hex}'))") };
-         }
-         // Invalid input must fail in SQL rather than storing the display text as bytes.
-@@ -3204,7 +3204,7 @@ pub fn format_grid_sql_literal_with_spatial(
-             return format!("{spatial_type}::STGeomFromText('{escaped}', {srid})");
-         }
-     }
--    if is_oracle_temporal_literal_database(database_type) {
-+    if is_oracle_family(database_type) {
-         if let Some(literal) =
-             format_oracle_temporal_literal(&text, column_info.map(|column| column.data_type.as_str()))
-         {
-@@ -3441,7 +3441,7 @@ enum OracleTemporalKind {
-     TimestampWithTimeZone,
- }
- 
--fn is_oracle_temporal_literal_database(database_type: Option<DatabaseType>) -> bool {
-+fn is_oracle_family(database_type: Option<DatabaseType>) -> bool {
-     matches!(database_type, Some(DatabaseType::Oracle | DatabaseType::OceanbaseOracle))
- }
- 
-@@ -3738,7 +3738,7 @@ fn format_postgres_binary_literal_text(text: &str) -> Option<String> {
- }
- 
- fn is_oracle_raw_literal_
-```
-
-**File**: `packages/app-tests/dataGridCellCoercion.test.ts` (modified, +2/-0)
-```diff
-@@ -217,6 +217,8 @@ test("Oracle and OceanBase-Oracle text BLOB editor decodes UTF-8 and writes edit
- 
-   for (const databaseType of ["oracle", "oceanbase-oracle"] as const) {
-     assert.equal(dataGridCellEditorText({ value: oldValue, databaseType, columnInfo }), "#2005805");
-+    assert.equal(coerceDataGridCellValue({ value: "0x00ff", oldValue, databaseType, columnInfo, binaryFileImport: true }), "0x00ff");
-+    assert.equal(coerceDataGridCellValue({ value: "0x00ff", oldValue, databaseType, columnInfo }), "0x307830306666");
-     assert.strictEqual(coerceDataGridCellValue({ value: "#2005805", oldValue, databaseType, columnInfo }), oldValue);
-     assert.equal(coerceDataGridCellValue({ value: "新表达式", oldValue, databaseType, columnInfo }), "0xe696b0e8a1a8e8bebee5bc8f");
-     assert.equal(coerceDataGridCellValue({ value: "", oldValue, databaseType, columnInfo }), "0x");
+     expect(ciWin7Job).not.toMatch(/^\s+(?:CC|CXX):/m);
+-    expect(releaseWin7Job).toContain('CARGO_PROFILE_RELEASE_LTO: "false"');
++    expect(releaseWin7Job).toContain('CARGO_PROFILE_RELEASE_LTO: "off"');
+     expect(releaseWin7Job).toContain('CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"');
+     expect(ciWin7Job).toContain('CARGO_PROFILE_RELEASE_LTO: "off"');
+     expect(ciWin7Job).toContain('CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "8"');
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #17408** (2026-12-18): fix(kingbase): 修复金仓 V9 使用 SM3 密码认证时无法连接的问题 (@zipg)
-- **PR #17405** (2026-12-18): fix(macos): 让原生文件选择器按系统语言偏好显示 (@zipg)
-- **PR #17404** (2026-12-18): fix：修复 Oracle BLOB 文件导入 (@zipg)
-- **PR #17397** (2026-12-18): fix(editor): 查找后点击行侧运行按钮执行完整 SQL (@zipg)
-- **PR #17396** (2026-12-18): fix(sql-library): 修复 macOS 点击「应用数据」无法打开 Finder 的问题 (@zipg)
-- **PR #17395** (2026-12-18): feat(editor): 在 JOIN 表名后提示关联条件，UPDATE 时复用上一条同表查询的 WHERE (@zipg)
+- **PR #17483** (2026-12-20): fix(ai): validate required API Key before saving config (#17136) (@XXingmfy)
+- **PR #17481** (2026-12-20): fix(tray): use app-specific tray id to avoid Linux temp icon collisions (#17382) (@XXingmfy)
+- **PR #17480** (2026-12-20): fix(postgres): preserve unique constraints in displayed table DDL (@furina1365)
+- **PR #17478** (2026-12-20): fix(settings): explain when Linux window transparency is unavailable (@webdevsamran)
+- **PR #17474** (2026-12-20): feat(update): add chunked resumable download for update packages (@zxh126)
+- **PR #17473** (2026-12-20): fix(grid): 统一查询结果表详情与对象浏览器的滚动条样式 (@heeeex100)
 
 ---
 
@@ -2781,87 +2287,42 @@ Closes #17394
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. revert(duckdb): roll back the default DuckDB 2.0.1 upgrade
+## X. objects): 缩放超过 100% 后不再因亚像素溢出误收起浏览对象工具栏（#17338）
 
 **RULE**:
-When implementing operations in `agents/drivers/duckdb/Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/desktop/src/lib/__tests__/tabs/editorToolbarLayout.spec.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2c89da67`: revert(duckdb): roll back the default DuckDB 2.0.1 upgrade. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `87ca1978`: objects): 缩放超过 100% 后不再因亚像素溢出误收起浏览对象工具栏（#17338）. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `agents/drivers/duckdb/Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/desktop/src/lib/__tests__/tabs/editorToolbarLayout.spec.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "58.4.0"
-checksum = "6cfdd0833e32a9874d2b55089333ad310c0be208aafa277385ce2461dec90be3"
-version = "58.4.0"
-checksum = "0a41203398f0eaa6f7ec8e62c0da742a21abf282c148fc157f6c35c90e29981a"
-version = "58.4.0"
-checksum = "ae33dad492b7df00a217563a7b0ef2874df68a0deea1b1a3acf628152f7f7a69"
-version = "58.4.0"
-checksum = "b9552f96391c005e6ab449fa941420935e7e062489b12b8b1b08879b2163f5b5"
- "num-bigint 0.4.8",
-version = "58.4.0"
-checksum = "3a8a327c9649f30d8406995f27642b68df354713cca3baaaf100f076f18d5f34"
- "base64 0.22.1",
-version = "58.4.0"
-checksum = "2b24852db04738907e06c04ea61e42fe7fda962a34513022dc0d0e754fb7976b"
-version = "58.4.0"
-checksum = "63a083ec750f5c043f02946b4baf05fcdbb55f4560a3277055caca5cc99f3eb0"
-version = "58.4.0"
-checksum = "514ba0ef0d4c5896202dae736251ce415abb43a950bed570fb7981b8716c0e4c"
-version = "58.4.0"
-checksum = "21ca356ad6425cecb6eb7b28e4f659f1ee7880fbb1a16127de7dd62901efee9e"
-version = "58.4.0"
-checksum = "c58da39eb3d8350ad4a549e5c2bc49284dac554016c69829310350f1731b0aad"
-version = "58.4.0"
-checksum = "b6789b388467525e3271326b6b4915666ecfdf5142aef09779445c954b67543c"
+import { EDITOR_TOOLBAR_MAX_TIER, EDITOR_TOOLBAR_OVERFLOW_TOLERANCE_PX, EDITOR_TOOLBAR_STEP_DOWN_MIN_GROWTH_PX, EDITOR_TOOLBAR_STEP_DOWN_SLACK_PX, resolveNextEditorToolbarTier } from "@/lib/tabs/editorToolbarLayout";
+  it.each([0, 1] as const)("does not condense for a sub-pixel overflow at tier %s (#17338)", (tier) => {
+    // Fractional UI zoom sizes a flex pane fractionally: clientWidth floors
+    // and scrollWidth ceils, so a fitting row reports availableWidth + 1.
+    expect(resolveNextEditorToolbarTier({ tier, availableWidth: 1000, contentWidth: 1000 + EDITOR_TOOLBAR_OVERFLOW_TOLERANCE_PX })).toBe(tier);
+  });
+
+  it("still condenses once the overflow exceeds the sub-pixel tolerance", () => {
+    expect(resolveNextEditorToolbarTier({ tier: 0, availableWidth: 1000, contentWidth: 1000 + EDITOR_TOOLBAR_OVERFLOW_TOLERANCE_PX + 1 })).toBe(1);
+    expect(resolveNextEditorToolbarTier({ tier: 1, availableWidth: 1000, contentWidth: 1000 + EDITOR_TOOLBAR_OVERFLOW_TOLERANCE_PX + 1 })).toBe(2);
+  });
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "60.2.0"
-checksum = "c5ae4998cf4c111d52898382fbe81f37213b1a420677f480c55925eddfd46217"
-version = "60.2.0"
-checksum = "e5a50de298a7c0069ad475c66db65e731df547e85a9e1e7b6e7e0bf8f0c53725"
-version = "60.2.0"
-checksum = "a7a75080e8066219ed2d1e3b8fd2eb0b1a4b35d03b6fa87fb1035e93bd8dac95"
- "libc",
-version = "60.2.0"
-checksum = "6c6bf2edf52662586214410c6030204215453eb86b8715037e8951326e173b19"
- "num-bigint 0.5.1",
-version = "60.2.0"
-checksum = "fcad6713dda348c245cd6ef36a578b4362c143c3a9dd829aa19e89f407c3e48b"
- "base64 0.23.0",
-[[package]]
-name = "arrow-cmp"
-version = "60.2.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c7e23e1092a61d7addfe57a69bf5cde7628b7b6685adea11731c19acdfd86695"
-dependencies = [
- "arrow-array",
- "arrow-buffer",
- "arrow-schema",
-]
-
-version = "60.2.0"
-checksum = "d0a7becabdb9bf3fa058b55845c52e0f792bedc88fd0e28d6580c9730a902b60"
-version = "60.2.0"
-checksum = "a3935eb956aeb858ab67685e167e230facd7bf4b294cf003a72d85a80edac1d2"
- "arrow-cmp",
-version = "60.2.0"
-checksum = "79af8292302d7c3a1b64469a91afd33b34e7567365030098fdf4faa8130d43c3"
-version = "60.2.0"
-checksum = "3e7574c4175cc731e0d26a8384bc25d455c5e220250988a772c1af843592444b"
-ve
+import { EDITOR_TOOLBAR_MAX_TIER, EDITOR_TOOLBAR_STEP_DOWN_MIN_GROWTH_PX, EDITOR_TOOLBAR_STEP_DOWN_SLACK_PX, resolveNextEditorToolbarTier } from "@/lib/tabs/editorToolbarLayout";
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2c89da67` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `87ca1978` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

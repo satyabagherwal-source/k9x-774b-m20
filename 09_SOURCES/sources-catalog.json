@@ -7163,10 +7163,10 @@
     "repository": "t8y2/dbx",
     "platform": "github",
     "sourceUrl": "https://github.com/t8y2/dbx",
-    "sourceVersion": "365e5303",
+    "sourceVersion": "17fdff80",
     "license": "Apache-2.0",
-    "contentHash": "c2412abb90e4ae05607184fd66274ce9bd0407ea5f5de438a1cfae7d85d4eb44",
-    "lastHarvestedAt": "2026-12-19T14:53:29.558Z",
+    "contentHash": "9885480be65937874568f27210afc856e5a685775b99a4958fc2aeba76b67466",
+    "lastHarvestedAt": "2026-12-20T21:14:11.812Z",
     "learningId": "learn-github-t8y2-dbx"
   },
   "ouch-org-ouch": {

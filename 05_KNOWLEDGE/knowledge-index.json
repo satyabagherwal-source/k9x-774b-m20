@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-20T21:01:17.100Z",
+  "last_updated": "2026-12-20T21:14:23.278Z",
   "total_verified_learnings": 9376,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38890,
+  "total_items": 38893,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "63fcfd55790479617e1cf8288d594233dcf9126b19a91b8f351f55e70f0d7741",
+      "content_hash": "433f8598c95b63c79cd890467e5ae23eb304d7b3f98620041c39f3ca268f0589",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T20:48:18.785Z"
+      "persisted_at": "2026-12-20T21:14:22.851Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "1eab591b14267cf80c114f89b1488c0f506a9dab7ae467e62ab8a5b6b739e753",
+      "content_hash": "4a1cdf5b09b52386ba5c79c80428aebe1dbb5f71a61093be42e7c10757bd88e0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T20:48:19.075Z"
+      "persisted_at": "2026-12-20T21:14:23.278Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -215898,8 +215898,8 @@
       "slug": "t8y2-dbx",
       "platform": "github",
       "source_url": "https://github.com/t8y2/dbx",
-      "source_version": "365e5303",
-      "content_hash": "c2412abb90e4ae05607184fd66274ce9bd0407ea5f5de438a1cfae7d85d4eb44",
+      "source_version": "17fdff80",
+      "content_hash": "9885480be65937874568f27210afc856e5a685775b99a4958fc2aeba76b67466",
       "dossier_path": "07_PROJECT_LEARNING/t8y2-dbx-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/t8y2-dbx-learnings.md",
       "promoted_rules": [
@@ -216087,6 +216087,11 @@
           "number": 14998,
           "title": "新增麒麟 / 统信 UOS 信创桌面版、DEB 应用内更新及官网下载指引",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15173,
+          "title": "缩放超过 100% 后不再因亚像素溢出误收起浏览对象工具栏（#17338）",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -216094,7 +216099,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T14:53:29.042Z",
+      "verified_at": "2026-12-20T21:14:11.220Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -216136,10 +216141,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-t8y2-dbx-technical-construction-intelligence-t8y2-dbx-core-invariants.md",
       "title": "Technical Construction Intelligence: t8y2/dbx Core Invariants",
       "repository": "t8y2/dbx",
-      "source_version": "66b089cb",
-      "content_hash": "f8dbccd5e4eaf134f419c5b281e64d4a14a673894a834cf358662f2fadfa9bbc",
+      "source_version": "17fdff80",
+      "content_hash": "d2c4137dce28fa4eef7917206c2d5dca30816bde03532977d1e6560d755b773a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T06:43:40.997Z"
+      "persisted_at": "2026-12-20T21:14:12.746Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx",
@@ -216148,10 +216153,10 @@
       "relative_path": "08_VERIFICATION/t8y2-dbx-verification-protocol-empirical-defect-shield-for-t8y2-dbx.md",
       "title": "Verification Protocol: Empirical Defect Shield for t8y2/dbx",
       "repository": "t8y2/dbx",
-      "source_version": "365e5303",
-      "content_hash": "dfc96cd3a98cc4951b88a5863c4cc5f505880e2676df6b5e9db1f7ed0a8e434c",
+      "source_version": "17fdff80",
+      "content_hash": "8a5bed684f3711f1cc70ae0a050e743245ec03ef4f1b53f121926d634cb9a9c5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T14:53:31.052Z"
+      "persisted_at": "2026-12-20T21:14:13.188Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-unsloth-qwen3-8-27b-gguf-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-unsloth-qwen3-8-27b-gguf-learnings-core-invar",
@@ -260963,9 +260968,9 @@
       "title": "Technical Construction Intelligence: t8y2-dbx-learnings Core Invariants",
       "repository": "t8y2-dbx-learnings",
       "source_version": "HEAD",
-      "content_hash": "2127047bb0c8fd0c5695ad6ccba2d234297519d3d591499e81eb3cfd2e2ae5f6",
+      "content_hash": "da67b3b6b9ff79c6f9a8e4879eaa4326dbc87bdf648d813619256f1eed65541c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T06:43:48.150Z"
+      "persisted_at": "2026-12-20T21:14:17.916Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx-learnings",
@@ -260975,9 +260980,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for t8y2-dbx-learnings",
       "repository": "t8y2-dbx-learnings",
       "source_version": "HEAD",
-      "content_hash": "96a34aad1ef18a7bbda753dccc9f63fcda6447ef49a532f86c8dcc9e3207fe82",
+      "content_hash": "455ac6fe9f9410abb6ba86aceecb481e9e8e60583f20cdb0b925604768667898",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T14:53:42.670Z"
+      "persisted_at": "2026-12-20T21:14:18.345Z"
     },
     "learn-huggingface-tencent-hy-memory-30b-a3b": {
       "learning_id": "learn-huggingface-tencent-hy-memory-30b-a3b",
@@ -542434,13 +542439,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-ITCY-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-GC4S-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "845affc561ed67aeee159c6177db1c4664e1671b24edf013f643b959c414dea6",
+      "content_hash": "a3c09a6c2ec101d715920b53b2b8ab09cd146436ce420289f274d4c63efc8c45",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T20:48:18.467Z"
+      "persisted_at": "2026-12-20T21:14:22.444Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -542450,9 +542455,9 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "9c98a4d80dd7143a84202b878cb226b6af3249670255ca52dd7874a59dd16370",
+      "content_hash": "21719fe1e081c3557a107bbf75b8abe28e1c124f6f16b0a85fd5b0db7bd6e4ba",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T20:48:16.890Z"
+      "persisted_at": "2026-12-20T21:14:20.410Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings",
@@ -542462,9 +542467,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-op-studio-learnings",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "e6c71423434e9b2c9b9aa41659836dbb0176117e6a063dfd2ba13bbae25494fc",
+      "content_hash": "3deade18741beec97c723ae5037fee75c060ecae2c834631848d42851cd4a9fc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T20:48:17.178Z"
+      "persisted_at": "2026-12-20T21:14:20.833Z"
     },
     "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups": {
       "item_id": "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups",
@@ -546159,6 +546164,44 @@
       "content_hash": "5e39b7e8ad08f975a16b2c4a29ad1bba064196e305c83079379ae6d22bbdfa7d",
       "domain_letter": "G",
       "persisted_at": "2026-12-20T21:01:10.870Z"
+    },
+    "rule-15173": {
+      "learning_id": "rule-15173",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15173,
+      "title": "缩放超过 100% 后不再因亚像素溢出误收起浏览对象工具栏（#17338）",
+      "source_url": "https://github.com/t8y2/dbx",
+      "source_version": "17fdff80",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T21:14:11.220Z"
+    },
+    "candidate_directive-100-17338": {
+      "item_id": "candidate_directive-100-17338",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-G49U-100-17338.md",
+      "title": "缩放超过 100% 后不再因亚像素溢出误收起浏览对象工具栏（#17338）",
+      "repository": "t8y2/dbx",
+      "source_version": "17fdff80",
+      "content_hash": "d68f715568213149b60bf7f17d59b3b0a39506316e077f42f88e5aac4046ba0f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T21:14:12.260Z"
+    },
+    "candidate_directive-objects-100-17338": {
+      "item_id": "candidate_directive-objects-100-17338",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-G890-objects-100-17338.md",
+      "title": "objects): 缩放超过 100% 后不再因亚像素溢出误收起浏览对象工具栏（#17338）",
+      "repository": "t8y2-dbx-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ac65d9e15bfe14722f12a14a4f80be5b81e7a2d258bbdea6e7a73022e9259061",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T21:14:17.414Z"
     }
   },
   "ai-builder-brain": {
