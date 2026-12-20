@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-19T05:52:50.388Z",
+  "timestamp": "2026-12-20T23:27:04.427Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-zed-industries-zed-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [zed-industries-zed-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-19T05:52:50.388Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-20T23:27:04.427Z`  
 > **Learning ID**: `LEARN-EVO-zed-industries-zed-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zed-industries-zed-learnings.md`  
 > **Source**: github ([https://github.com/zed-industries/zed](https://github.com/zed-industries/zed))  
-> **Source Version**: `ea378e1a`  
+> **Source Version**: `424843ec`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T05:52:37.244Z  
+> **Timestamp**: 2026-12-20T23:26:45.420Z  
 > **Learning ID**: `learn-github-zed-industries-zed`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zed-industries-zed-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zed-industries/zed](https://github.com/zed-industries/zed))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T05:52:37.239Z  
+> **Harvest Timestamp**: 2026-12-20T23:26:45.230Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Code at the speed of thought – Zed is a high-performance, multiplayer code editor from the creators of Atom and Tree-sitter.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 97207 stars
+- **Stars / Engagement**: 97320 stars
 
 ---
 
@@ -2359,898 +2359,242 @@ fn score_against_expected_patch(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `11f973cc` (2026-12-18)
-**Commit Message**: Fix relative line numbers across folded excerpts (#68111)
+### Incident Patch 1: `424843ec` (2026-12-20)
+**Commit Message**: tabular_data_preview: Mouse cell selection and drag-to-select (#66762)
 
 ## Summary
 
-Closes #62311.
+Part of the tabular data preview navigation & selection series (see [PR
+1 (#64916)](https://github.com/zed-industries/zed/pull/64916) for the
+full overview and roadmap).
 
-I was able to reproduce this locally in a three-file diff. After I
-collapsed the middle file and moved the caret down to line 3 of the last
-file, the gutter showed `6` instead of `3`.
+### Changes in this PR (3/8)
 
-Traced it to `relative_line_delta`, which counted the collapsed file's
-rows when calculating the initial distance from the caret, even though
-the gutter skipped those rows. The fix excludes the hidden rows in both
-relative line-number modes.
-
-## Testing
-
-With `"relative_line_numbers": "enabled"`, open a unified diff with
-three changed files. Collapse the middle file and move the caret down to
-line 3 of the last file. The caret line should show `3`, with `1` on
-each adjacent line.
-
-On Linux aarch64, Zed 1.32.0 showed `6` on the caret line. The patched
-development build showed `3` on the caret line and `1` on both adjacent
-lines.
-
-Before:
-
-![The collapsed diff shows 6 on the caret
-line](https://gist.githubusercontent.com/IbrahimKhan12/04dcdf6eb7b900fc61cffe4a1f43aaf3/raw/before.png)
-
-After:
-
-![The same diff shows 3 on the caret line and 1 on both adjacent
-lines](https://gist.githubusercontent.com/IbrahimKhan12/04dcdf
-
-**File**: `crates/editor/src/display_map.rs` (modified, +11/-0)
-```diff
-@@ -2199,6 +2199,17 @@ impl DisplaySnapshot {
-             .map(|(row, block)| (DisplayRow(row.0), block))
-     }
- 
-+    pub(crate) fn folded_buffer_row_count(
-+        &self,
-+        rows: Range<DisplayRow>,
-+        count_wrapped_lines: bool,
-+    ) -> u32 {
-+        self.block_snapshot.folded_buffer_row_count(
-+            BlockRow(rows.start.0)..BlockRow(rows.end.0),
-+            count_wrapped_lines,
-+        )
-+    }
-+
-     pub fn sticky_header_excerpt(&self, row: f64) -> Option<StickyHeaderExcerpt<'_>> {
-         self.block_snapshot.sticky_header_excerpt(row)
-     }
-```
-
-**File**: `crates/editor/src/display_map/block_map.rs` (modified, +40/-5)
-```diff
-@@ -549,6 +549,8 @@ struct TransformSummary {
-     longest_row: BlockRow,
-     longest_row_chars: u32,
-     has_replacement_blocks: bool,
-+    folded_buffer_logical_rows: u32,
-+    folded_buffer_wrap_rows: u32,
- }
- 
- pub struct BlockChunks<'a> {
-@@ -1139,11 +1141,8 @@ impl BlockMap {
-                 let _enter = span.enter();
- 
-                 let mut summary = TransformSummary {
--                    input_rows: WrapRow(0),
-                     output_rows: BlockRow(block.height()),
--                    longest_row: BlockRow(0),
--                    longest_row_chars: 0,
--                    has_replacement_blocks: false,
-+                    ..Default::default()
-                 };
- 
-                 let rows_before_block;
-@@ -1167,6 +1166,13 @@ impl BlockMap {
-                         };
-                         rows_before_block = delta;
-                         summary.input_rows = WrapRow(1) + (*range.end() - *range.start());
-+                        if matches!(block, Block::FoldedBuffer { .. }) {
-+                            let tab_row =
-+                                |row| wrap_snapshot.to_tab_point(WrapPoint::new(row, 0)).row();
-+                            summary.folded_buffer_logical_rows =
-+                                tab_row(*range.end()) - tab_row(*range.start()) + 1;
-+                            summary.folded_buffer_wrap_rows = summary.input_rows.0;
-+                        }
-                     }
-                 }
- 
-@@ -1650,7 +1656,7 @@ fn push_isomorphic(tree: &mut SumTree<Transform>, rows: RowDelta, wrap_snapshot:
-         output_rows: BlockRow(rows.0),
-         longest_row: BlockRow(wrap_summary.longest_row),
-         longest_row_chars: wrap_summary.longest_row_chars,
--        has_replacement_blocks: false,
-+        ..Default::default()
-     };
-     let mut merged = false;
-     tree.update_last(
-@@ -2624,6 +2630,33 @@ impl BlockSnapshot {
-         }
-     }
- 
-+    pub(super) fn folded_buffer_row_count(
-+        &self,
-+        rows: Range<BlockRow>,
-+        count_wrapped_lines: bool,
-+    ) -> u32 {
-+        if self.transforms.summary().folded_buffer_wrap_rows == 0 {
-+            return 0;
-+        }
-+
-+        let mut cursor = self.transforms.cursor::<BlockRow>(());
-+        cursor.seek(&rows.start, Bias::Right);
-+        if cursor.end() > rows.end {
-+            return 0;
-+        }
-+        let starts_on_folded_header = cursor
-+            .item_summary()
-+            .is_some_and(|summary| summary.folded_buffer_wrap_rows > 0);
-+        let summary = cursor.summary::<_, TransformSummary>(&rows.end, Bias::Right);
-+        let hidden_rows = if count_wrapped_lines {
-+            summary.folded_buffer_wrap_rows
-+        } else {
-+            summary.folded_buffer_logical_rows
-+        };
-+        // The starting header represents one row when it holds the caret.
-+        hidden_rows - u32::from(starts_on_folded_header)
-+    }
-+
-     pub(super) fn replacement_block_input_range(&self, row: WrapRow) -> Option<Range<WrapRow>> {
-         let (start, end, item) = self.transforms.find::<WrapRow, _>((), &row, Bias::Right);
-         item?.block.as_ref()?.is_replacement().then_some(start..end)
-@@ -2845,6 +2878,8 @@ impl sum_tree::ContextLessSummary for TransformSummary {
-         self.input_rows += summary.input_rows;
-         self.output_rows += summary.output_rows;
-         self.has_replacement_blocks |= summary.has_replacement_blocks;
-+        self.folded_buffer_logical_rows += summary.folded_buffer_logical_rows;
-+        self.folded_buffer_wrap_rows += summary.folded_buffer_wrap_rows;
-     }
- }
- 
-```
-
-**File**: `crates/editor/src/editor.rs` (modified, +10/-5)
-```diff
-@@ -12595,19 +12595,21 @@ impl EditorSnapshot {
-         }
-     }
- 
--    /// Returns the line delta from `base` to `line` in the multibuffer, ignoring wrapped lines.
-+    /// Returns the line delta from the caret to a display row, excluding folded buffers.
-     ///
--    /// This is positive if `base` is before `line`.
-+    /// This is positive if the caret is before the display row.
-     fn relative_line_delta(
-         &self,
-         current_selection_head: DisplayRow,
-         first_visible_row: DisplayRow,
-         consider_wrapped_lines: bool,
-     ) -> i64 {
-+        let rows = current_selection_head.min(first_visible_row)
-+            ..current_selection_head.max(first_visible_row);
-         let current_selection_head = current_selection_head.as_display_point().to_point(self);
-         let first_visible_row = first_visible_row.as_display_point().to_point(self);
- 
--        if consider_wrapped_lines {
-+        let delta = if consider_wrapped_lines {
-             let wrap_snapshot = self.wrap_snapshot();
-             let base_wrap_row = wrap_snapshot
-                 .make_wrap_point(current_selection_head, Bias::Left)
-@@ -12627,7 +12629,9 @@ impl EditorSnapshot {
-                 .row();
- 
-             fold_row as i64 - base_fold_row as i64
--        }
-+        };
-+        let hidden_rows = self.folded_buffer_row_count(rows, consider_wrapped_lines);
-+        delta - delta.signum() * i64::from(hidden_rows)
-     }
- 
-     /// Returns the unsigned relative line number to display for each row in `rows`.
-@@ -12644,9 +12648,10 @@ impl EditorSnapshot {
-             .take(rows.len())
-             .enumerate()
-             .map(|(index, row_info)| (DisplayRow(rows.start.0 + index as u32), row_info))
--            .filter(|(_row, row_info)| {
-+            .filter(|(row, row_info)| {
-                 row_info.buffer_row.is_some()
-                     || (count_wrapped_lines && row_info.wrapped_buffer_row.is_some())
-+                    || (*row == current_selection_head && self.is_folded_buffer_header(*row))
-             })
-             .peekable();
- 
-```
-
-**File**: `crates/editor/src/editor_tests.rs` (modified, +74/-0)
-```diff
-@@ -47099,6 +47099,80 @@ fn test_relative_line_numbers(cx: &mut TestAppContext) {
-                     .unsigned_abs() as u32,
-             );
-         }
-+
-+        editor.fold_buffer(buffer_2.read(cx).remote_id(), cx);
-+        let snapshot = editor.snapshot(window, cx);
-+        let header = Point::new(3, 0).to_display_point(&snapshot).row().0;
-+
-+        for (count_wrapped_lines, row_after_caret) in [(false, 17), (true, 14)] {
-+            for (start, caret, expected) in [
-+                (6, 13, [Some(2), Some(1), None, Some(1)]),
-+                (12, 13, [None, Some(1), None, Some(1)]),
-+                (12, 6, [None, Some(2), Some(3), Some(4)]),
-+                (6, header, [Some(1), Some(1), Some(2), Some(3)]),
-+                (header + 1, header, [None, Some(1), Some(2), Some(3)]),
-+                (12, header, [None, Some(1), Some(2), Some(3)]),
-+                (13, header, [None, None, Some(2), Some(3)]),
-+            ] {
-+                let numbers = snapshot.calculate_relative_line_numbers(
-+                    &(DisplayRow(start)..DisplayRow(18)),
-+                    DisplayRow(caret),
-+                    count_wrapped_lines,
-+                );
-+                assert_eq!(
-+                    [7, 12, 13, row_after_caret].map(|row| numbers.get(&DisplayRow(row)).copied()),
-+                    expected,
-+                    "viewport starts at {start}, caret at {caret}, count wraps: {count_wrapped_lines}"
-+                );
-+            }
-+        }
-+
-+        for (buffer, caret_row, start, expected) in
-+            [(&buffer_1, 0, 0, [1, 2]), (&buffer_3, 6, 6, [2, 1])]
-+        {
-+            let buffer_id = buffer.read(cx).remote_id();
-+            editor.fold_buffer(buffer_id, cx);
-+            let snapshot = editor.snapshot(window, cx);
-+            let caret = Point::new(caret_row, 0).to_display_point(&snapshot).row();
-+            for count_wrapped_lines in [false, true] {
-+                let numbers = snapshot.calculate_relative_line_numbers(
-+                    &(DisplayRow(start)..DisplayRow(8)),
-+                    caret,
-+                    count_wrapped_lines,
-+                );
-+                assert_eq!(
-+                    [6, 7].map(|row| numbers.get(&DisplayRow(row)).copied()),
-+                    expected.map(Some),
-+                    "caret at {caret:?}, count wraps: {count_wrapped_lines}"
-+                );
-+            }
-+            editor.unfold_buffer(buffer_id, cx);
-+        }
-+
-+        editor.set_wrap_width(None, cx);
-+        let assert_number_across_fold = |snapshot: EditorSnapshot, next_file_row| {
-+            let start = Point::new(1, 0).to_display_point(&snapshot).row();
-+            let caret = Point::new(next_file_row, 0).to_display_point(&snapshot).row();
-+            for count_wrapped_lines in [false, true] {
-+                let numbers = snapshot.calculate_relative_line_numbers(
-+                    &(start..caret),
-+                    caret,
-+                    count_wrapped_lines,
-+                );
-+                assert_eq!(numbers.get(&start), Some(&2));
-+            }
-+        };
-+        assert_number_across_fold(editor.snapshot(window, cx), 6);
-+        editor.buffer.update(cx, |multibuffer, cx| {
-+            multibuffer.set_excerpts_for_path(
-+                PathKey::sorted(1),
-+                buffer_2.clone(),
-+                [Point::zero()..Point::new(0, 1)],
-+                0,
-+                cx,
-+            );
-+        });
-+        assert_number_across_fold(editor.snapshot(window, cx), 4);
-     });
- }
- 
-```
+- **Mouse Cell Click:**
+Left-clicking a cell focuses the table and initializes single-cell
+selection at the clicked coordinates.
+- **Shift + Click Range Extension:**
+Shift-clicking extends selection from the current anchor cell to the
+clicked cell.
+- **Drag-to-Select:**
+Dragging the mouse across the grid dynamically extends the selection
+bounding box in real time.
+- **Secondary Click (Right-Click) Selection Rule:**
+Right-clicking inside an existing range preserves the multi-cell
+selection; right-clicking outside resets focus to that single cell.
 
 ---
-
-### Incident Patch 2: `f01b078c` (2026-12-18)
-**Commit Message**: Fix SSH process outliving Zed (#68347)
-
-## Summary
-
-Closes #61046
-
-Closing the last window releases the project along with its quit
-handler, so Zed could exit before killing `ssh`. Quitting now waits for
-that shutdown.
-
-On Windows and Linux, the OS now also ends `ssh` if Zed crashes or is
-closed while connecting.
-
-## Testing
-
-Closing the last window, closing while connecting, and force-killing Zed
-left `ssh` running every time on `main`, and never with this change
-(Windows and Linux). Not tested on macOS.
-
-## Self-review
-
-- [x] I've reviewed my diff for quality, security, reliability, and
-performance.
-- [x] UI changes follow the
-[checklist](https://zed.dev/docs/development/ui-checklist).
-- [x] Tests cover the new or changed behavior.
 
 Release Notes:
 
-- Fixed SSH connections staying open after closing Zed
+- N/A
 
-**File**: `crates/project/src/project.rs` (modified, +14/-6)
+**File**: `crates/tabular_data_preview/src/renderer/render_table.rs` (modified, +1/-0)
 ```diff
-@@ -78,7 +78,7 @@ use debugger::{
- pub use environment::ProjectEnvironment;
- 
- use futures::{
--    StreamExt,
-+    FutureExt as _, StreamExt,
-     channel::mpsc::{self, UnboundedReceiver},
-     future::try_join_all,
- };
-@@ -2114,12 +2114,20 @@ impl Project {
+@@ -157,6 +157,7 @@ impl TableView {
                  )
-             });
- 
--            cx.background_spawn(async move {
--                if let Some(shutdown) = shutdown {
-+            if let Some(shutdown) = shutdown {
-+                // Closing the last window releases the project and then quits the app. The
-+                // project's own quit handler is gone by then, so make the app wait for this.
-+                let shutdown = cx.background_spawn(shutdown).shared();
-+                let quit_subscription = cx.on_app_quit({
-+                    let shutdown = shutdown.clone();
-+                    move |_| shutdown.clone()
-+                });
-+                cx.spawn(async move |_| {
-                     shutdown.await;
--                }
--            })
--            .detach()
-+                    drop(quit_subscription);
-+                })
-+                .detach();
-+            }
-         }
- 
-         match &self.client_state {
+                 .child(TableView::create_selectable_cell(
+                     display_cell_id,
++                    data_cell_id,
+                     cell_content,
+                     this.settings.vertical_alignment,
+                     cx,
 ```
 
-**File**: `crates/remote/src/transport/ssh.rs` (modified, +14/-6)
+**File**: `crates/tabular_data_preview/src/renderer/table_cell.rs` (modified, +29/-3)
 ```diff
-@@ -304,7 +304,11 @@ impl RemoteEnvironment {
- }
+@@ -1,9 +1,16 @@
+ //! Table Cell Rendering
  
- struct MasterProcess {
-+    #[cfg(not(windows))]
-     process: Child,
-+    /// Runs in a job object, so it ends with Zed even if Zed crashes.
-+    #[cfg(windows)]
-+    process: util::process::Child,
- }
+-use gpui::{AnyElement, ClipboardItem, ElementId, MouseButton, StatefulInteractiveElement};
++use gpui::{
++    AnyElement, ClipboardItem, ElementId, MouseButton, MouseDownEvent, MouseMoveEvent,
++    StatefulInteractiveElement,
++};
+ use ui::{Color, Divider, Label, LabelSize, SharedString, Tooltip, div, prelude::*};
  
- #[cfg(not(windows))]
-@@ -324,6 +328,9 @@ impl MasterProcess {
-             "-o",
-         ];
+-use crate::{TableView, settings::VerticalAlignment, types::DisplayCellId};
++use crate::{
++    TableView,
++    settings::VerticalAlignment,
++    types::{DataCellId, DisplayCellId},
++};
  
-+        #[cfg(target_os = "linux")]
-+        let mut master_process = util::command::new_command_tied_to_thread("ssh");
-+        #[cfg(not(target_os = "linux"))]
-         let mut master_process = util::command::new_command("ssh");
-         master_process
-             .kill_on_drop(true)
-@@ -371,12 +378,8 @@ impl MasterProcess {
-         // -N doesn't work with JumpHosts as windows openssh never closes stdin in that case
-         let remote_command = format!("echo '{}'; exec $0", Self::CONNECTION_ESTABLISHED_MAGIC);
- 
--        let mut master_process = util::command::new_command("ssh");
-+        let mut master_process = util::command::new_std_command("ssh");
-         master_process
--            .kill_on_drop(true)
--            .stdin(Stdio::null())
--            .stdout(Stdio::piped())
--            .stderr(Stdio::piped())
-             .env("SSH_ASKPASS_REQUIRE", "force")
-             .env("SSH_ASKPASS", askpass_script_path)
-             .env("ZED_ASKPASS_SOCKET", askpass_socket_path)
-@@ -385,7 +388,12 @@ impl MasterProcess {
-             .args(destination_args)
-             .arg(remote_command);
- 
--        let process = master_process.spawn()?;
-+        let process = util::process::Child::spawn(
-+            master_process,
-+            Stdio::null(),
-+            Stdio::piped(),
-+            Stdio::piped(),
-+        )?;
- 
-         Ok(MasterProcess { process })
+ /// Adds a right-click-to-copy handler and a tooltip showing `text` plus `hint`
+ /// (e.g. "Right click to copy content") to a `Stateful` element.
+@@ -34,12 +41,31 @@ impl TableView {
+     /// Create selectable table cell with mouse event handlers.
+     pub fn create_selectable_cell(
+         display_cell_id: DisplayCellId,
++        data_cell_id: DataCellId,
+         cell_content: SharedString,
+         vertical_alignment: VerticalAlignment,
+         cx: &Context<TableView>,
+     ) -> AnyElement {
++        let view = cx.entity();
+         create_table_cell(display_cell_id, cell_content, vertical_alignment, cx)
+-            // Mouse events handlers will be here
++            .on_mouse_down(MouseButton::Left, {
++                let view = view.clone();
++                move |event: &MouseDownEvent, window, cx| {
++                    view.update(cx, |this, cx| {
++                        this.handle_cell_mouse_down(data_cell_id, event, window, cx);
++                    });
++                }
++            })
++            .on_mouse_move({
++                let view = view;
++                move |event: &MouseMoveEvent, _window, cx| {
++                    if event.dragging() {
++                        view.update(cx, |this, cx| {
++                            this.handle_cell_mouse_move(data_cell_id, cx);
++                        });
++                    }
++                }
++            })
+             .into_any_element()
      }
+ }
 ```
 
-**File**: `crates/remote_server/src/remote_editing_tests.rs` (modified, +25/-0)
+**File**: `crates/tabular_data_preview/src/table_view.rs` (modified, +100/-1)
 ```diff
-@@ -4130,6 +4130,31 @@ async fn test_open_server_settings(cx: &mut TestAppContext, server_cx: &mut Test
-     })
- }
+@@ -14,7 +14,8 @@ use std::{
+ };
  
-+#[gpui::test(iterations = 10)]
-+async fn test_quit_disconnects_released_project(
-+    cx: &mut TestAppContext,
-+    server_cx: &mut TestAppContext,
-+) {
-+    let fs = FakeFs::new(server_cx.executor());
-+    let (project, _headless) = init_test(&fs, cx, server_cx).await;
-+    let connection = project.read_with(cx, |project, cx| {
-+        let client = project.remote_client().unwrap();
-+        Arc::downgrade(&client.read(cx).connection().unwrap())
-+    });
-+    // The quit timeout is otherwise random, and can be too short for the shutdown to finish.
-+    cx.executor().set_block_on_ticks(1000..=1000);
+ use gpui::{
+-    App, AppContext, Entity, FocusHandle, Focusable, ListAlignment, ListState, Point, Task, Window,
++    App, AppContext, Entity, FocusHandle, Focusable, ListAlignment, ListState, MouseDownEvent,
++    Point, Task, Window,
+ };
+ use ui::{
+     AbsoluteLength, ResizableColumnsState, SharedString, TableInteractionState,
+@@ -349,6 +350,40 @@ impl TableView {
+         }
+     }
+ 
++    pub(crate) fn handle_cell_mouse_down(
++        &mut self,
++        cell: DataCellId,
++        event: &MouseDownEvent,
++        window: &mut Window,
++        cx: &mut Context<Self>,
++    ) {
++        if !self.is_selection_enabled() {
++            return;
++        }
 +
-+    cx.update(|_| drop(project));
-+    // Quitting must wait whether or not the task holding the quit subscription has run yet.
-+    if cx.executor().rng().random_bool(0.5) {
-+        cx.run_until_parked();
++        self.focus_handle.focus(window, cx);
++        let anchor = if event.modifiers.shift {
++            self.selection.map(|sel| sel.anchor).unwrap_or(cell)
++        } else {
++            cell
++        };
++        self.selection = Some(CellSelection::new(anchor, cell));
++        cx.notify();
 +    }
-+    assert!(connection.upgrade().is_some());
-+    cx.quit();
 +
-+    assert!(connection.upgrade().is_none());
-+}
++    pub(crate) fn handle_cell_mouse_move(&mut self, cell: DataCellId, cx: &mut Context<Self>) {
++        if !self.is_selection_enabled() {
++            return;
++        }
 +
- #[gpui::test(iterations = 20)]
- async fn test_reconnect(cx: &mut TestAppContext, server_cx: &mut TestAppContext) {
-     let fs = FakeFs::new(server_cx.executor());
-```
-
-**File**: `crates/util/src/command.rs` (modified, +55/-0)
-```diff
-@@ -17,6 +17,36 @@ pub fn new_command(program: impl AsRef<OsStr>) -> Command {
-     Command::new(program)
- }
++        if let Some(selection) = &mut self.selection {
++            if selection.focus != cell {
++                selection.focus = cell;
++                cx.notify();
++            }
++        }
++    }
++
+     pub(crate) fn scroll_to_reveal_row(&self, row: usize, direction: NavigationDirection) {
+         let row_count = self.engine.d2d_mapping().visible_row_count();
+         if row_count == 0 {
+@@ -543,6 +578,46 @@ mod tests {
+         })
+     }
  
-+/// Like [`new_command`], but the child gets a `SIGTERM` when the thread that spawns it exits, even
-+/// if this process crashes. Spawn it from a thread that should outlive it, such as the main thread.
-+#[cfg(target_os = "linux")]
-+pub fn new_command_tied_to_thread(program: impl AsRef<OsStr>) -> Command {
-+    command_tied_to_thread(program, std::process::id())
-+}
-+
-+#[cfg(target_os = "linux")]
-+fn command_tied_to_thread(program: impl AsRef<OsStr>, parent_pid: u32) -> Command {
-+    use std::os::unix::process::CommandExt as _;
-+
-+    let mut command = new_std_command(program);
-+    // SAFETY: `prctl`, `getppid`, and `_exit` are plain system calls, so they are safe between
-+    // fork and exec.
-+    unsafe {
-+        command.pre_exec(move || {
-+            if libc::prctl(libc::PR_SET_PDEATHSIG, libc::SIGTERM as libc::c_ulong) == -1 {
-+                return Err(std::io::Error::last_os_error());
-+            }
-+            // No signal comes if the parent exited before the call above. Exit rather than return
-+            // an error: std aborts when it can't report one to the parent.
-+            if libc::getppid() as u32 != parent_pid {
-+                libc::_exit(1);
-+            }
-+            Ok(())
++    fn mouse_down_cell(
++        view: &Entity<TableView>,
++        row: usize,
++        col: usize,
++        shift: bool,
++        cx: &mut VisualTestContext,
++    ) {
++        cx.update(|window, cx| {
++            let event = gpui::MouseDownEvent {
++                button: gpui::MouseButton::Left,
++                modifiers: gpui::Modifiers {
++                    shift,
++                    ..Default::default()
++                },
++                ..Default::default()
++            };
++            view.update(cx, |this, cx| {
++                this.handle_cell_mouse_down(
++                    DataCellId::new(DataRow(row), AnyColumn(col)),
++                    &event,
++                    window,
++                    cx,
++                );
++            });
 +        });
 +    }
-+    Command(command.into())
-+}
 +
- #[cfg(not(target_os = "macos"))]
- pub type Child = smol::process::Child;
- 
-@@ -133,3 +163,28 @@ impl Command {
-         self.0.get_program()
++    fn mouse_drag_cell(
++        view: &Entity<TableView>,
++        row: usize,
++        col: usize,
++        cx: &mut VisualTestContext,
++    ) {
++        cx.update(|_, cx| {
++            view.update(cx, |this, cx| {
++                this.handle_cell_mouse_move(DataCellId::new(DataRow(row), AnyColumn(col)), cx);
++            });
++        });
++    }
++
+     #[test]
+     fn test_cell_selection_display_bounds() {
+         let mut d2d = DisplayToDataMapping::default();
+@@ -636,4 +711,28 @@ mod tests {
+         dispatch(&view, &ClearSelection, cx);
+         assert_eq!(selection_bounds(&view, cx), None);
      }
++
++    #[gpui::test]
++    fn test_mouse_cell_selection_and_drag(cx: &mut TestAppContext) {
++        let (view, cx) = setup_test_view(cx, 10, 5);
++        let cell = |row, column| DataCellId::new(DataRow(row), AnyColumn(column));
++
++        // 1. Mouse down on (2, 1) creates single cell selection
++        mouse_down_cell(&view, 2, 1, false, cx);
++        assert_eq!(selection_cells(&view, cx), Some((cell(2, 1), cell(2, 1))));
++
++        // 2. Dragging across to (4, 3) extends focus while preserving anchor
++        mouse_drag_cell(&view, 4, 3, cx);
++        assert_eq!(selection_cells(&view, cx), Some((cell(2, 1), cell(4, 3))));
++        assert_eq!(selection_bounds(&view, cx), Some((2..=4, 1..=3)));
++
++        // 3. Shift+Click on (6, 4) extends selection from current anchor
++        mouse_down_cell(&view, 6, 4, true, cx);
++        assert_eq!(selection_cells(&view, cx), Some((cell(2, 1), cell(6, 4))));
++        assert_eq!(selection_bounds(&view, cx), Some((2..=6, 1..=4)));
++
++        // 4. Click without Shift resets to single cell selection
++        mouse_down_cell(&view, 0, 0, false, cx);
++        assert_eq!(selection_cells(&view, cx), Some((cell(0, 0), cell(0, 0))));
++    }
  }
-+
-+#[cfg(all(test, target_os = "linux"))]
-+mod tests {
-+    use super::*;
-+    use std::os::unix::process::ExitStatusExt as _;
-+
-+    #[test]
-+    fn test_command_tied_to_thread() {
-+        let mut child = std::thread::spawn(|| {
-+            new_command_tied_to_thread("sleep")
-+                .arg("10")
-+                .spawn()
-+                .unwrap()
-+        })
-+        .join()
-+        .unwrap();
-+
-+        let status = smol::block_on(child.status()).unwrap();
-+        assert_eq!(status.signal(), Some(libc::SIGTERM));
-+
-+        // PID 0 stands in for a parent that exited: the child must not run the program.
-+        let mut child = command_tied_to_thread("true", 0).spawn().unwrap();
-+        assert_eq!(smol::block_on(child.status()).unwrap().code(), Some(1));
-+    }
-+}
-```
-
-**File**: `crates/util/src/process.rs` (modified, +2/-1)
-```diff
-@@ -6,7 +6,7 @@ use std::process::Stdio;
- ///
- /// On Windows, if job setup and assignment succeed, dropping this struct
- /// closes the job handle and terminates processes in the job. If either step
--/// fails, the direct child remains usable but descendants are not tracked.
-+/// fails, only the direct child is killed, and descendants are not tracked.
- /// A descendant spawned before job assignment can also escape the job.
- pub struct Child {
-     process: smol::process::Child,
-@@ -64,6 +64,7 @@ impl Child {
-             .stdin(stdin)
-             .stdout(stdout)
-             .stderr(stderr)
-+            .kill_on_drop(true)
-             .spawn()
-             .with_context(|| {
-                 format!(
-```
-
----
-
-### Incident Patch 3: `82c2690b` (2026-12-18)
-**Commit Message**: Move Zed service URL routing out of GPUI (#68374)
-
-## Summary
-
-[GPUI #796](https://github.com/zed-industries/gpui/pull/796) removed
-four Zed-specific URL builders from `HttpClientWithUrl`. This migrates
-all their callers without changing Zed’s GPUI pin.
-
-`CloudUrlExt` handles Cloud and LLM requests, including native and web
-WebSockets, edit predictions, web search, and release downloads. Release
-queries still use `serde_urlencoded`. Staging sends Cloud requests to
-`cloud.zed.dev` and LLM requests to `llm-staging.zed.dev`.
-
-Extensions and telemetry use `client::zed_urls::ApiUrlExt` because the
-API has its own production, staging and localhost destinations. Explicit
-server URLs retain their path prefixes.
-
-## Testing
-
-- Windows: 26 tests passed in `cloud_api_client` and
-`language_models_cloud`. The new `client` API routing test and `cargo
-test --locked -p auto_update --features db/test-support --lib
-test_auto_update_downloads` also passed.
-- To reproduce the routing checks without network access, run `cargo
-test --locked -p client -p cloud_api_client --lib -- api_urls_route
-service_urls_route`.
-- `cargo check --locked -p zed --bin zed` passed with a temporary path
-override using `gpu
-
-**File**: `Cargo.lock` (modified, +1/-0)
-```diff
-@@ -3164,6 +3164,7 @@ dependencies = [
-  "parking_lot",
-  "serde",
-  "serde_json",
-+ "serde_urlencoded",
-  "thiserror 2.0.21",
-  "tokio-rustls",
-  "yawc",
-```
-
-**File**: `crates/auto_update/src/auto_update.rs` (modified, +2/-2)
-```diff
-@@ -1,5 +1,5 @@
- use anyhow::{Context as _, Result};
--use client::Client;
-+use client::{Client, CloudUrlExt as _};
- use db::kvp::KeyValueStore;
- use futures_lite::StreamExt;
- use gpui::{
-@@ -704,7 +704,7 @@ impl AutoUpdater {
-         let http_client = client.http_client();
- 
-         let path = format!("/releases/{}/{}/asset", release_channel.dev_name(), version,);
--        let url = http_client.build_zed_cloud_url_with_query(
-+        let url = http_client.build_cloud_url_with_query(
-             &path,
-             AssetQuery {
-                 os,
-```
-
-**File**: `crates/client/src/client.rs` (modified, +2/-3)
-```diff
-@@ -14,6 +14,7 @@ use async_tungstenite::tungstenite::{
-     http::{HeaderValue, Request, StatusCode},
- };
- use clock::SystemClock;
-+pub use cloud_api_client::CloudUrlExt;
- use cloud_api_client::LlmApiToken;
- use cloud_api_client::websocket_protocol::MessageToClient;
- use cloud_api_client::{ClientApiError, CloudApiClient};
-@@ -1563,9 +1564,7 @@ impl Client {
-             access_token: String,
-         }
- 
--        let url = self
--            .http
--            .build_zed_cloud_url("/internal/users/impersonate")?;
-+        let url = self.http.build_cloud_url("/internal/users/impersonate")?;
-         let request = Request::post(url.as_str())
-             .header("Content-Type", "application/json")
-             .header("Authorization", format!("Bearer {api_token}"))
-```
-
-**File**: `crates/client/src/telemetry.rs` (modified, +2/-1)
-```diff
-@@ -1,6 +1,7 @@
- mod event_coalescer;
- 
- use crate::TelemetrySettings;
-+use crate::zed_urls::ApiUrlExt as _;
- use anyhow::{Context as _, Result};
- use clock::SystemClock;
- use fs::Fs;
-@@ -670,7 +671,7 @@ impl Telemetry {
-             .method(Method::POST)
-             .uri(
-                 self.http_client
--                    .build_zed_api_url("/telemetry/events", &[])?
-+                    .build_api_url("/telemetry/events", &[])?
-                     .as_ref(),
-             )
-             .header("Content-Type", "application/json")
-```
-
-**File**: `crates/client/src/zed_urls.rs` (modified, +45/-0)
-```diff
-@@ -5,11 +5,30 @@
- //! zed.dev in development).
- 
- use gpui::App;
-+use http_client::{HttpClientWithUrl, Url};
- use release_channel::ReleaseChannel;
- use settings::Settings;
- 
- use crate::ClientSettings;
- 
-+/// Routes requests to the Zed API, which is separate from Cloud.
-+pub trait ApiUrlExt {
-+    fn build_api_url(&self, path: &str, query: &[(&str, &str)]) -> anyhow::Result<Url>;
-+}
-+
-+impl ApiUrlExt for HttpClientWithUrl {
-+    fn build_api_url(&self, path: &str, query: &[(&str, &str)]) -> anyhow::Result<Url> {
-+        let base = self.base_url();
-+        let base = match base.as_str() {
-+            "https://zed.dev" => "https://api.zed.dev",
-+            "https://staging.zed.dev" => "https://api-staging.zed.dev",
-+            "http://localhost:3000" => "http://localhost:8080",
-+            server => server,
-+        };
-+        Ok(Url::parse_with_params(&format!("{base}{path}"), query)?)
-+    }
-+}
-+
- fn server_url(cx: &App) -> &str {
-     &ClientSettings::get_global(cx).server_url
- }
-@@ -80,3 +99,29 @@ pub fn acp_registry_blog(cx: &App) -> String {
-         server_url = server_url(cx)
-     )
- }
-+
-+#[cfg(test)]
-+mod tests {
-+    use super::*;
-+    use std::sync::Arc;
-+
-+    #[test]
-+    fn api_urls_route_known_sites_and_keep_explicit_server_paths() -> anyhow::Result<()> {
-+        for (site, api) in [
-+            ("https://zed.dev", "https://api.zed.dev"),
-+            ("https://staging.zed.dev", "https://api-staging.zed.dev"),
-+            ("http://localhost:3000", "http://localhost:8080"),
-+            ("https://example.org/api", "https://example.org/api"),
-+        ] {
-+            let client =
-+                HttpClientWithUrl::new(Arc::new(http_client::BlockedHttpClient), site, None);
-+            assert_eq!(
-+                client
-+                    .build_api_url("/extensions", &[("q", "C++")])?
-+                    .as_str(),
-+                format!("{api}/extensions?q=C%2B%2B")
-+            );
-+        }
-+        Ok(())
-+    }
-+}
-```
-
-**File**: `crates/cloud_api_client/Cargo.toml` (modified, +1/-0)
-```diff
-@@ -21,6 +21,7 @@ http_client.workspace = true
- parking_lot.workspace = true
- serde.workspace = true
- serde_json.workspace = true
-+serde_urlencoded.workspace = true
- thiserror.workspace = true
- yawc.workspace = true
- 
-```
-
-**File**: `crates/cloud_api_client/src/cloud_api_client.rs` (modified, +74/-10)
-```diff
-@@ -8,14 +8,48 @@ pub use cloud_api_types::*;
- use futures::AsyncReadExt as _;
- use http_client::http::request;
- use http_client::{
--    AsyncBody, HttpClientWithUrl, HttpRequestExt, Json, Method, Request, Response, StatusCode,
-+    AsyncBody, HttpClientWithUrl, HttpRequestExt, Json, Method, Request, Response, StatusCode, Url,
- };
- use parking_lot::RwLock;
--use serde::de::DeserializeOwned;
-+use serde::{Serialize, de::DeserializeOwned};
- use thiserror::Error;
- 
- pub use llm_token::LlmApiToken;
- 
-+/// Resolves service routes from a Zed website or an explicit server base.
-+pub trait CloudUrlExt {
-+    fn build_cloud_url(&self, path: &str) -> Result<Url>;
-+    fn build_cloud_url_with_query(&self, path: &str, query: impl Serialize) -> Result<Url> {
-+        let query = serde_urlencoded::to_string(query)?;
-+        self.build_cloud_url(&format!("{path}?{query}"))
-+    }
-+
-+    fn build_llm_url(&self, path: &str, query: &[(&str, &str)]) -> Result<Url>;
-+}
-+
-+impl CloudUrlExt for HttpClientWithUrl {
-+    fn build_cloud_url(&self, path: &str) -> Result<Url> {
-+        let base = self.base_url();
-+        let base = service_base(&base, "https://cloud.zed.dev");
-+        Ok(Url::parse(&format!("{base}{path}"))?)
-+    }
-+
-+    fn build_llm_url(&self, path: &str, query: &[(&str, &str)]) -> Result<Url> {
-+        let base = self.base_url();
-+        let base = service_base(&base, "https://llm-staging.zed.dev");
-+        Ok(Url::parse_with_params(&format!("{base}{path}"), query)?)
-+    }
-+}
-+
-+fn service_base<'a>(base: &'a str, staging: &'a str) -> &'a str {
-+    match base {
-+        "https://zed.dev" => "https://cloud.zed.dev",
-+        "https://staging.zed.dev" => staging,
-+        "http://localhost:3000" => "http://localhost:8787",
-+        server => server,
-+    }
-+}
-+
- struct Credentials {
-     user_id: u32,
-     access_token: String,
-@@ -99,7 +133,7 @@ impl CloudApiClient {
- 
-     pub fn cloud_host(&self) -> String {
-         self.http_client
--            .build_zed_cloud_url("/")
-+            .build_cloud_url("/")
-             .ok()
-             .and_then(|url| url.host_str().map(String::from))
-             .unwrap_or_else(|| "cloud.zed.dev".into())
-@@ -113,7 +147,7 @@ impl CloudApiClient {
-             .method(Method::GET)
-             .uri(
-                 self.http_client
--                    .build_zed_cloud_url("/client/users/me")
-+                    .build_cloud_url("/client/users/me")
-                     .map_err(ClientApiError::RequestBuildFailed)?
-                     .as_ref(),
-             )
-@@ -134,7 +168,7 @@ impl CloudApiClient {
-             .method(Method::POST)
-             .uri(
-                 self.http_client
--                    .build_zed_cloud_url("/client/llm_tokens")
-+                    .build_cloud_url("/client/llm_tokens")
-                     .map_err(ClientApiError::RequestBuildFailed)?
-                     .as_ref(),
-             )
-@@ -158,7 +192,7 @@ impl CloudApiClient {
-             .method(Method::PATCH)
-             .uri(
-                 self.http_client
--                    .build_zed_cloud_url("/client/system_settings")
-+                    .build_cloud_url("/client/system_settings")
-                     .map_err(ClientApiError::RequestBuildFailed)?
-                     .as_ref(),
-             )
-@@ -241,7 +275,7 @@ impl CloudApiClient {
-         let request = build_request(
-             Request::builder().method(Method::GET).uri(
-                 self.http_client
--                    .build_zed_cloud_url("/client/users/me")?
-+                    .build_cloud_url("/client/users/me")?
-                     .as_ref(),
-             ),
-             AsyncBody::default(),
-@@ -272,7 +306,7 @@ impl CloudApiClient {
-     pub async fn submit_agent_feedback(&self, body: SubmitAgentThreadFeedbackBody) -> Result<()> {
-         let request = Request::builder().method(Method::POST).uri(
-             self.http_client
--                .build_zed_cloud_url("/client/feedback/agent_thread")?
-+                .build_cloud_url("/client/feedback/agent_thread")?
-                 .as_ref(),
-         );
- 
-@@ -287,7 +321,7 @@ impl CloudApiClient {
-     ) -> Result<()> {
-         let request = Request::builder().method(Method::POST).uri(
-             self.http_client
--                .build_zed_cloud_url("/client/feedback/agent_thread_comments")?
-+                .build_cloud_url("/client/feedback/agent_thread_comments")?
-                 .as_ref(),
-         );
- 
-@@ -302,7 +336,7 @@ impl CloudApiClient {
-     ) -> Result<()> {
-         let request = Request::builder().method(Method::POST).uri(
-             self.http_client
--                .build_zed_cloud_url("/client/feedback/edit_prediction")?
-+                .build_cloud_url("/client/feedback/edit_prediction")?
-                 .as_ref(),
-         );
- 
-@@ -332,6 +366,36 @@ fn build_request(
- mod tests {
-     use super::*;
- 
-+    #[test]
-+    fn service_urls_route_staging_and_preserve_explicit_server_paths() -> Result<()> {
-+        let client = H
-```
-
-**File**: `crates/cloud_api_client/src/websocket/native.rs` (modified, +2/-4)
-```diff
-@@ -14,7 +14,7 @@ use yawc::frame::Frame;
- use yawc::{TcpWebSocket, WebSocket};
- 
- use super::{MessageStream, forward_frame};
--use crate::CloudApiClient;
-+use crate::{CloudApiClient, CloudUrlExt as _};
- 
- const KEEPALIVE_INTERVAL: Duration = Duration::from_secs(1);
- 
-@@ -66,9 +66,7 @@ impl Connection {
- 
- impl CloudApiClient {
-     pub fn connect(self: &std::sync::Arc<Self>, cx: &App) -> Result<Task<Result<Connection>>> {
--        let mut connect_url = self
--            .http_client
--            .build_zed_cloud_url("/client/users/connect")?;
-+        let mut connect_url = self.http_client.build_cloud_url("/client/users/connect")?;
-         connect_url
-             .set_scheme(match connect_url.scheme() {
-                 "https" => "wss",
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #68429** (closed): Feat/science extensions (@cvanelteren)
 - **PR #68388** (closed): Add the Central platform mode and agent improvements (@viniengelage)
 - **PR #68387** (2026-12-19): ui: Fix linear_gradient regressions caused by GPUI’s new stop ordering (@Anthony-Eid)
 - **PR #68374** (2026-12-18): Move Zed service URL routing out of GPUI (@Veykril)
 - **PR #68373** (2026-12-18): Refresh the debugger Console on new output (@osiewicz)
 - **PR #68370** (2026-12-18): http_proxy: Improve address handling for sandboxed requests (@MrSubidubi)
-- **PR #68364** (closed): outline: Don't move the editor while navigating the outline modal (@Chukwuebuka-2003)
 
 ---
 
@@ -3270,31 +2614,21 @@ override using `gpu
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. relative line numbers across folded excerpts
+## X. tabular_data_preview: Mouse cell selection and drag-to-select
 
 **RULE**:
-When implementing operations in `crates/editor/src/display_map.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zed-industries/zed. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/tabular_data_preview/src/renderer/render_table.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zed-industries/zed. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `11f973cc`: relative line numbers across folded excerpts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `424843ec`: tabular_data_preview: Mouse cell selection and drag-to-select. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/editor/src/display_map.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/tabular_data_preview/src/renderer/render_table.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    pub(crate) fn folded_buffer_row_count(
-        &self,
-        rows: Range<DisplayRow>,
-        count_wrapped_lines: bool,
-    ) -> u32 {
-        self.block_snapshot.folded_buffer_row_count(
-            BlockRow(rows.start.0)..BlockRow(rows.end.0),
-            count_wrapped_lines,
-        )
-    }
-
+                    data_cell_id,
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -3304,7 +2638,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `11f973cc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `424843ec` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

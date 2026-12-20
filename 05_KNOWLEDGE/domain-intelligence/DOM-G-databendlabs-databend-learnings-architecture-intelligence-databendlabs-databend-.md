@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T22:15:31.820Z",
+  "timestamp": "2026-12-20T23:27:06.007Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-databendlabs-databend-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [databendlabs-databend-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T22:15:31.820Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-20T23:27:06.007Z`  
 > **Learning ID**: `LEARN-EVO-databendlabs-databend-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 58%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from databendlabs-databend-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/databendlabs-databend-learnings.md`  
 > **Source**: github ([https://github.com/databendlabs/databend](https://github.com/databendlabs/databend))  
-> **Source Version**: `c1bf22f3`  
+> **Source Version**: `050dc9a2`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T22:15:25.663Z  
+> **Timestamp**: 2026-12-20T23:26:57.980Z  
 > **Learning ID**: `learn-github-databendlabs-databend`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/databendlabs-databend-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/databendlabs/databend](https://github.com/databendlabs/databend))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T22:15:25.550Z  
+> **Harvest Timestamp**: 2026-12-20T23:26:57.975Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Data Agent Ready Warehouse : One for  Analytics, Search, AI, Python Sandbox.  — rebuilt from scratch. Unified architecture on your S3.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9530 stars
+- **Stars / Engagement**: 9538 stars
 
 ---
 
@@ -170,45 +170,6 @@ def main(repo_root: Path | None = None) -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
-
-```
-
-### Core Architecture Module: `src/bendpy/src/utils.rs`
-```
-// Copyright 2021 Datafuse Labs
-//
-// Licensed under the Apache License, Version 2.0 (the "License");
-// you may not use this file except in compliance with the License.
-// You may obtain a copy of the License at
-//
-//     http://www.apache.org/licenses/LICENSE-2.0
-//
-// Unless required by applicable law or agreed to in writing, software
-// distributed under the License is distributed on an "AS IS" BASIS,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-// See the License for the specific language governing permissions and
-// limitations under the License.
-
-use std::future::Future;
-
-use ctor::ctor;
-use pyo3::prelude::*;
-use tokio::runtime::Runtime;
-
-#[ctor]
-pub(crate) static RUNTIME: Runtime = tokio::runtime::Builder::new_multi_thread()
-    .enable_all()
-    .build()
-    .unwrap();
-
-/// Utility to collect rust futures with GIL released
-pub fn wait_for_future<F>(py: Python, f: F) -> F::Output
-where
-    F: Future + Send,
-    F::Output: Send,
-{
-    py.detach(|| RUNTIME.block_on(f))
-}
 
 ```
 
@@ -1100,17 +1061,243 @@ mod tests {
 
 ```
 
+### Core Architecture Module: `src/common/column/src/bitmap/utils/chunk_iterator/mod.rs`
+```
+// Copyright 2020-2022 Jorge C. Leitão
+// Copyright 2021 Datafuse Labs
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+use std::convert::TryInto;
+use std::iter::TrustedLen;
+
+mod chunks_exact;
+mod merge;
+
+pub use chunks_exact::BitChunksExact;
+pub(crate) use merge::merge_reversed;
+
+pub use crate::types::BitChunk;
+use crate::types::BitChunkIter;
+
+/// Trait representing an exact iterator over bytes in [`BitChunk`].
+pub trait BitChunkIterExact<B: BitChunk>: TrustedLen<Item = B> {
+    /// The remainder of the iterator.
+    fn remainder(&self) -> B;
+
+    /// The number of items in the remainder
+    fn remainder_len(&self) -> usize;
+
+    /// An iterator over individual items of the remainder
+    #[inline]
+    fn remainder_iter(&self) -> BitChunkIter<B> {
+        BitChunkIter::new(self.remainder(), self.remainder_len())
+    }
+}
+
+/// This struct is used to efficiently iterate over bit masks by loading bytes on
+/// the stack with alignments of `uX`. This allows efficient iteration over bitmaps.
+#[derive(Debug)]
+pub struct BitChunks<'a, T: BitChunk> {
+    chunk_iterator: std::slice::ChunksExact<'a, u8>,
+    current: T,
+    remainder_bytes: &'a [u8],
+    last_chunk: T,
+    remaining: usize,
+    /// offset inside a byte
+    bit_offset: usize,
+    len: usize,
+    phantom: std::marker::PhantomData<T>,
+}
+
+/// writes `bytes` into `dst`.
+#[inline]
+fn copy_with_merge<T: BitChunk>(dst: &mut T::Bytes, bytes: &[u8], bit_offset: usize) {
+    bytes
+        .windows(2)
+        .chain(std::iter::once([bytes[bytes.len() - 1], 0].as_ref()))
+        .take(std::mem::size_of::<T>())
+        .enumerate()
+        .for_each(|(i, w)| {
+            let val = merge_reversed(w[0], w[1], bit_offset);
+            dst[i] = val;
+        });
+}
+
+impl<'a, T: BitChunk> BitChunks<'a, T> {
+    /// Creates a [`BitChunks`].
+    pub fn new(slice: &'a [u8], offset: usize, len: usize) -> Self {
+        assert!(offset + len <= slice.len() * 8);
+
+        let slice = &slice[offset / 8..];
+        let bit_offset = offset % 8;
+        let size_of = std::mem::size_of::<T>();
+
+        let bytes_len = len / 8;
+        let bytes_upper_len = (len + bit_offset).div_ceil(8);
+        let mut chunks = slice[..bytes_len].chunks_exact(size_of);
+
+        let remainder = &slice[bytes_len - chunks.remainder().len()..bytes_upper_len];
+
+        let remainder_bytes = if chunks.len() == 0 { slice } else { remainder };
+
+        let last_chunk = remainder_bytes
+            .first()
+            .map(|first| {
+                let mut last = T::zero().to_ne_bytes();
+                last[0] = *first;
+                T::from_ne_bytes(last)
+            })
+            .unwrap_or_else(T::zero);
+
+        let remaining = chunks.size_hint().0;
+
+        let current = chunks
+            .next()
+            .map(|x| match x.try_into() {
+                Ok(a) => T::from_ne_bytes(a),
+                Err(_) => unreachable!(),
+            })
+            .unwrap_or_else(T::zero);
+
+        Self {
+            chunk_iterator: chunks,
+            len,
+            current,
+            remaining,
+            remainder_bytes,
+            last_chunk,
+            bit_offset,
+            phantom: std::marker::PhantomData,
+        }
+    }
+
+    #[inline]
+    fn load_next(&mut self) {
+        self.current = match self.chunk_iterator.next().unwrap().try_into() {
+            Ok(a) => T::from_ne_bytes(a),
+            Err(_) => unreachable!(),
+        };
+    }
+
+    /// Returns the remainder [`BitChunk`].
+    pub fn remainder(&self) -> T {
+        // remaining bytes may not fit in `size_of::<T>()`. We complement
+        // them to fit by allocating T and writing to it byte by byte
+        let mut remainder = T::zero().to_ne_bytes();
+
+        let remainder = match (self.remainder_bytes.is_empty(), self.bit_offset == 0) {
+            (true, _) => remainder,
+            (false, true) => {
+                // all remaining bytes
+                self.remainder_bytes
+                    .iter()
+                    .take(std::mem::size_of::<T>())
+                    .enumerate()
+                    .for_each(|(i, val)| remainder[i] = *val);
+
+                remainder
+            }
+            (false, false) => {
+                // all remaining bytes
+                copy_with_merge::<T>(&mut remainder, self.remainder_bytes, self.bit_offset);
+                remainder
+            }
+        };
+        T::from_ne_bytes(remainder)
+    }
+
+    /// Returns the remainder bits in [`BitChunks::remainder`].
+    pub fn remainder_len(&self) -> usize {
+        self.len - (std::mem::size_of::<T>() * ((self.len / 8) / std::mem::size_of::<T>()) * 8)
+    }
+}
+
+impl<T: BitChunk> Iterator for BitChunks<'_, T> {
+    type Item = T;
+
+    #[inline]
+    fn next(&mut self) -> Option<T> {
+        if self.remaining == 0 {
+            return None;
+        }
+
+        let current = self.current;
+        let combined = if self.bit_offset == 0 {
+            // fast case where there is no offset. In this case, there is bit-alignment
+            // at byte boundary and thus the bytes correspond exactly.
+            if self.remaining >= 2 {
+                self.load_next();
+            }
+            current
+        } else {
+            let next = if self.remaining >= 2 {
+                // case where `next` is complete and thus we can take it all
+                self.load_next();
+                self.current
+            } else {
+                // case where the `next` is incomplete and thus we take the remaining
+                self.last_chunk
+            };
+            merge_reversed(current, next, self.bit_offset)
+        };
+
+        self.remaining -= 1;
+        Some(combined)
+    }
+
+    #[inline]
+    fn size_hint(&self) -> (usize, Option<usize>) {
+        // it contains always one more than the chunk_iterator, which is the last
+        // one where the remainder is merged into current.
+        (self.remaining, Some(self.remaining))
+    }
+}
+
+impl<T: BitChunk> BitChunkIterExact<T> for BitChunks<'_, T> {
+    #[inline]
+    fn remainder(&self) -> T {
+        self.remainder()
+    }
+
+    #[inline]
+    fn remainder_len(&self) -> usize {
+        self.remainder_len()
+    }
+}
+
+impl<T: BitChunk> ExactSizeIterator for BitChunks<'_, T> {
+    #[inline]
+    fn len(&self) -> usize {
+        self.chunk_iterator.len()
+    }
+}
+
+unsafe impl<T: BitChunk> TrustedLen for BitChunks<'_, T> {}
+
+```
+
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #21477** (2026-12-15): **chore(ast): bump databend-common-ast to 0.3.0 and support stable Rust**
-  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  BendSQL uses the published AST for client-side parameter binding and ORM table names. The latest crates.io release (0.2.5) predates both `TIMESTAMP_NTZ` (#21221) and escaped backticks in identifiers (#20445). For example, `SELECT CAST(? AS TIMESTAMP_NTZ)` can leave the placeholder unsubstituted even though the server accepts the type (databendlabs/bendsql#859). This prepares the existing parser for release without changing SQL grammar or enabling NTZ on the server.  - **Why 0.3.0:** This is a verified source break for BendSQL, not just a change in AST shape. `all_reserved_keywords()` now returns `impl Iterator<Item = String>` instead of `Vec<String>`. Building BendSQL against this AST failed at `keywords.push("GENDATA".to_string())` (E0599). Using `.chain(std::iter::once(...))` fixed the CLI build. `TableRef.branch` was also removed (#20992), though BendSQL does not use it. A 0.2.x release could break existing builds on a routine Cargo update; 0.3 makes migration explicit. - **Why publish a second crate:** The new visitor API (#19724) derives `Walk` and `WalkMut` through a private path-only dependency. Cargo cannot package the AST that way. Keep the local path for development, add a registry version and make the macro crate publishable. Release `databend-common-ast-visit-derive` 0.1.0 **before** `databend-common-ast` 0.3.0. - **Why one stable visitor API:** We first i
+- **Issue #21543** (2026-12-20): **chore(query): remove local Python binding (bendpy), embedded_mode, and SessionType::Local**
+  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  - Remove the unmaintained local embedded Python binding crate (`src/bendpy`), its CI workflows/actions, and workspace `disable_initial_exec_tls` hooks so `--workspace` builds no longer unify `tikv-jemalloc-sys/disable_initial_exec_tls` or `arrow-pyarrow`. - Remove the `query.embedded_mode` (`GlobalConfig::is_embedded_mode()`) config and cluster/session branches that existed solely for `bendpy`. - Remove the unused `SessionType::Local` enum variant and its RBAC/ownership/tenant-override bypass branches, migrating multi-tenant `KILL` tests to `internal_enable_sandbox_tenant`.  | Area | `main` | This PR | | --- | --- | --- | | Local Python binding (`src/bendpy` & CI) | In workspace; unifies `arrow-pyarrow` and `disable_initial_exec_tls` on `--workspace` builds | Removed | | `query.embedded_mode` | Config flag + `ClusterDiscovery` / `Session` branches only set by `bendpy` | Removed | | `SessionType::Local` | Dead variant (0 production callers) bypassing RBAC, ownership, and tenant override checks | Removed |  ## Tests  - [x] Unit Test - [ ] Logic Test - [ ] Benchmark Test - [ ] No Test - _Explain why_  ## Type of change  - [ ] Bug fix - [ ] Feature or behavior change - [ ] Performance improvement - [x] Refactor or cleanup - [x] Tests, CI, or build - [x] Dependency or tooling update - [ ] Documentation - [ ] Other — describe in Summary  ## Compatibility  - [ ] Breaking cha
 
-- **Issue #21476** (2026-12-15): **feat(query): width-aware CBO costing, unified MERGE source RowFetch, and in-place HLL fix**
-  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  All 3 changes are default-on with **zero new settings**:  1. **Width-aware CBO join & exchange costing** (`max(1.0, projected_bytes / 512 B)` via column `in_memory_size` and constructor-based estimation for synthesized `VARIANT` views, cached per `Group`):    ```sql    SELECT f.id, k.tag, f.payload              -- wide_feed:   400K rows × 5 KB VARIANT (~2.0 GB)    FROM wide_feed f JOIN narrow_keys k        -- narrow_keys: 1.2M rows × 20 B (~24 MB)      ON f.id = k.id;    ```    - `main`: `400K < 1.2M` → builds `HashJoin` on `wide_feed` (`~2.0 GB`, Broadcast)    - `PR`: `400K × (5 KB / 512 B) = 4.0M > 1.2M` → builds on `narrow_keys` (`~24 MB`, `~80×` smaller; `<= 512 B` rows and constructed-`VARIANT` views stay unpenalized; broadcast OOM guard retains conservative complex-type floor)  2. **Unified `MERGE INTO` source-side `RowFetch` (CoW & `MutationInPlace`)**:    ```sql    -- target_wide: 2.28M rows × 122 cols; src_wide: 1.52M rows × 122 cols    -- 85% matched rows fail s.ver > t.ver; 10% update + 5% insert    MERGE INTO target_wide t USING src_wide s ON t.id = s.id    WHEN MATCHED AND s.ver > t.ver THEN UPDATE SET ...    WHEN NOT MATCHED THEN INSERT ...;    ```    - `main`: scans `6.96 GiB` of all 122 source columns into `HashJoin` Build & `Exchange` → `21.3 GiB` 3-node peak RSS, `1.17 GiB` disk spill, `35.75s` (both `enable_mutation_in_place_update = 0` and `= 1`)  
+- **Issue #21542** (2026-12-20): **feat(query): skip local-probe mutation _row_id shuffle and track stored-value stream changes**
+  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  - Unify distributed `Mutation` (copy-on-write) and `MutationInPlace` target-locality analysis in `mutation_locality` keyed by `target_scan_id`, skipping `_row_id` hash `Exchange` across probe-preserving broadcast-build joins and folded-constant inputs. - Unify physical stored-value equality and hashing (`same_stored_value` / `hash_stored_value`) across `databend-common-expression` (`Expr` / `RemoteExpr` constants and `DataBlock` constant kernels), `MutationInPlace` block patching, and `StreamMode::Standard` change tracking so standard streams retain `UPDATE` / `MERGE` rows whose physical representation changes under equal `=` (`INTERVAL '1 month'` -> `'30 days'`, `VARIANT` `25` -> `25.00`, `TIMESTAMP_TZ` offsets, `-0.0` -> `0.0`). - Implement `Domain::merge` for `TimestampTz`, prevent singleton collapse on `TimestampTz`, `Interval`, and mixed signed-zero float domains, and block logical `=` substitution inside `same_stored_value`. - fixes: #21480 - fixes: #21322  ```text -- 2-node cluster: UPDATE orders SET status = 'VIP' WHERE cust_id IN (SELECT id FROM vip) -- orders: 2M rows (40 blocks); vip: 5K rows (broadcast); 500K matched rows  main:   Scan(orders 2M) -> LeftSemiJoin(Broadcast vip 5K) [500K]                   -> Exchange(Hash block_id) [500K] -> Mutation(CoW)  this PR:   Scan(orders 2M) -> LeftSemiJoin(Broadcast vip 5K) [500K, local]                   -> Mutati
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1127,660 +1314,774 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `80abfa6b` (2026-12-15)
-**Commit Message**: fix(storage): stop a disk cache reset from failing on a leftover deleted at the same time (#21449)
+### Incident Patch 1: `f45fb375` (2026-12-20)
+**Commit Message**: fix(query): revoke ownership, policy references and tags of the table replaced by CTAS/CLONE REPLACE (#21530)
 
-* fix(storage): let a disk cache reset race the deletion of an earlier reset
+* fix(query): revoke previous table ownership when publishing CTAS REPLACE
 
-A reset first removes the layout set aside by an earlier one. The
-background deletion of an earlier disk cache over the same directory
-can remove it between the check and the removal, which failed the
-reset with NotFound.
+* fix(query): revoke replaced table ownership for CLONE and dictionary-index REPLACE
 
-* test(storage): give enqueue_with the time to find room on a loaded host
+CREATE OR REPLACE TABLE ... CLONE and CREATE OR REPLACE TABLE with a
+user_dictionary inverted index publish through the same staged
+commit_table_meta as CTAS, but passed revoke_previous_ownership = false,
+so the replaced table's owner stayed in SHOW GRANTS.
 
-The entry that waits for room had 30 ms in all, 10 of them spent before
-the gate opens, to see the entry ahead of it written; on a loaded CI
-runner that ran out and the enqueue returned false.
+Set the flag from the create option on both paths, and document why the
+commit cannot infer a replace from the visible table: a concurrent
+UNDROP restores the history tail without changing the history list, so
+prev_table_id still matches and a plain CREATE can commit.
 
-**File**: `src/query/storages/common/cache/src/disk/disk_cache.rs` (modified, +10/-5)
+* test(query): expect replaced table ownership to be revoked before vacuum
+
+* refactor(query): pass replaced table catalog to staged commit like CREATE OR REPLACE
+
+CommitTableMetaReq now carries catalog_name, set only for CREATE OR REPLACE,
+matching CreateTableReq::catalog_name. The staged CTAS, CLONE and
+dictionary-index paths reuse the value from their CreateTableReq, so the
+revoked ownership 
+
+**File**: `src/meta/api/src/api_impl/schema_api.rs` (modified, +82/-51)
 ```diff
-@@ -708,11 +708,16 @@ fn delete_in_background(pool: Arc<DiskPool>, victims: Vec<String>) {
- fn set_aside_layout(tenant_root: &Path) -> Result<()> {
-     let layout = tenant_root.join(LAYOUT_DIR);
-     let aside = tenant_root.join(format!("{LAYOUT_DIR}.reset"));
--    if aside.exists() {
--        // Left by a reset that did not get to delete it.
--        fs::remove_dir_all(&aside).map_err(|e| {
--            ErrorCode::StorageOther(format!("failed to remove disk cache {aside:?}: {e}"))
--        })?;
-+    // Left by a reset that did not get to delete it. The background deletion of an earlier
-+    // cache over the same directory may be removing it at the same time.
-+    match fs::remove_dir_all(&aside) {
-+        Ok(()) => {}
-+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
-+        Err(e) => {
-+            return Err(ErrorCode::StorageOther(format!(
-+                "failed to remove disk cache {aside:?}: {e}"
-+            )));
+@@ -246,10 +246,89 @@ pub(crate) async fn construct_drop_table_txn_operations(
+ 
+     tb_meta.drop_on = Some(Utc::now());
+ 
++    construct_table_reference_cleanup_operations(
++        kv_api,
++        tenant,
++        catalog_name,
++        db_id,
++        table_id,
++        &tb_meta,
++        txn,
++        mv_changes,
++    )
++    .await?;
++
++    // There must NOT be concurrent txn(b) that list-then-delete tables:
++    // Otherwise, (b) may not delete all of the tables, if this txn(a) is operating on some table.
++    // We guarantee there is no `(b)` so we do not have to assert db seq.
++    txn.condition.extend(vec![
++        // assert db_meta seq so that no other txn can delete this db
++        txn_cond_seq(&DatabaseId { db_id }, Eq, db_meta_seq),
++        // table is not changed
++        txn_cond_seq(&tbid, Eq, tb_meta_seq),
++    ]);
++
++    txn.if_then.extend(vec![
++        // update db_meta seq so that no other txn can delete this db
++        txn_put_pb(&DatabaseId { db_id }, &db_meta), // (db_id) -> db_meta
++        txn_put_pb(&tbid, &tb_meta),                 // (tenant, db_id, tb_id) -> tb_meta
++    ]);
++    if if_delete {
++        // still this table id
++        txn.condition
++            .push(txn_cond_seq(&dbid_tbname, Eq, tb_id_seq));
++        // (db_id, tb_name) -> tb_id
++        txn.if_then.push(txn_del(&dbid_tbname));
++    }
++
++    // add TableIdListKey if not exist
++    if if_delete {
++        // get table id list from _fd_table_id_list/db_id/table_name
++        let dbid_tbname_idlist = TableIdHistoryIdent {
++            database_id: db_id,
++            table_name: dbid_tbname.table_name.clone(),
++        };
++        let (tb_id_list_seq, _tb_id_list_opt) =
++            kv_api.get_pb_seq_and_value(&dbid_tbname_idlist).await?;
++        if tb_id_list_seq == 0 {
++            let mut tb_id_list = TableIdList::new();
++            tb_id_list.append(table_id);
++
++            warn!(
++                "drop table:{:?}, table_id:{:?} has no TableIdList",
++                dbid_tbname, table_id
++            );
++
++            txn.condition
++                .push(txn_cond_seq(&dbid_tbname_idlist, Eq, tb_id_list_seq));
++            txn.if_then
++                .push(txn_put_pb(&dbid_tbname_idlist, &tb_id_list));
 +        }
++    }
++
++    Ok((tb_id_seq, table_id))
++}
++
++/// Appends the operations that remove what a table leaving its name keeps outside its meta:
++/// policy references, materialized view relationships, ownership and tags.
++///
++/// The table meta itself is not written: a dropped table also needs `drop_on` and its meta
++/// written by the caller, while a table superseded by a staged replace keeps its meta untouched.
++/// The caller must guard `tb_meta` with a seq condition on its `TableId`.
++pub(crate) async fn construct_table_reference_cleanup_operations(
++    kv_api: &(impl kvapi::KVApi<Error = MetaError> + ?Sized),
++    tenant: &Tenant,
++    catalog_name: Option<String>,
++    db_id: u64,
++    table_id: u64,
++    tb_meta: &TableMeta,
++    txn: &mut TxnRequest,
++    mv_changes: &mut MVSourceChanges,
++) -> Result<(), KVAppError> {
+     // Delete table-policy references when dropping table
+     //
+     // Concurrency safety:
+-    // - The `table_meta.seq` condition below protects against concurrent modifications
++    // - The caller's `table_meta.seq` condition protects against concurrent modifications
+     // - Using `txn_del` (instead of `txn_delete_exact`) is safe here because:
+     //   1. Any concurrent unset/modify of policies will change `table_meta.seq`, causing this txn to fail
+     //   2. Deleting a non-existent reference is idempotent and won't cause errors (returns success=false)
+@@ -286,7 +365,7 @@ pub(crate) async fn construct_drop_table_txn_operations(
+ 
+     if is_materialized_view_engine(&tb_meta.engine) {
+         // MVDefinition and the source relationship are immutable and owned by
+-        // this table ID. The TableId seq condition below prevents a concurrent
++        // this table ID. The caller's TableId seq condition prevents a concurrent
+         // MV lifecycle change; txn_del is idempotent when either key is absent.
+         let source_table_id = tb_meta.materialized_view_source_table_id()?;
+         let def_ident = MVDefinitionIdent::new(tenant, table_id);
+@@ -298,54 +377,6 @@ pub(crate) async fn construct_drop_table_txn_operations(
+         mv_changes.remove(source_table_id, table_id);
      }
-     match fs::rename(&layout, &aside) {
-         Ok(()) => Ok(()),
+ 
+-    // There must NOT be concurrent txn(b) that list-then-delete tables:
+-    // Otherwise, (b) may not delete all of the tables, if this txn(a) is operating on some table.
+-    // We guarantee there is no `(b)` so we do not have to assert db seq.
+-    txn.condition.extend(vec![
+-        // assert db_meta seq so that no other txn can delete this db
+-        txn_cond_seq(&DatabaseId { db_id }, Eq, db_meta_seq),
+-        // table is not changed
+-        txn_cond_seq(&tbid, Eq, tb_meta_seq),
+-    ]);
+-
+-    txn.if_then.extend(vec![
+-        // update db_meta seq so that no other t
 ```
 
-**File**: `src/query/storages/common/cache/tests/it/disk/disk_writer.rs` (modified, +2/-1)
+**File**: `src/meta/api/src/api_impl/table_api.rs` (modified, +23/-0)
 ```diff
-@@ -812,7 +812,8 @@ async fn test_enqueue_with_makes_the_bytes_once_there_is_room() {
-         dir.path().to_path_buf(),
-         WriterOptions {
-             over_watermark: made_gate,
--            ..options(1, 100, Duration::from_millis(30))
-+            // Long enough for "c" to get room once "a" is written, on a loaded host too.
-+            ..options(1, 100, Duration::from_millis(500))
-         },
-     ));
-     let made = Arc::new(AtomicUsize::new(0));
+@@ -154,6 +154,7 @@ use super::materialized_view_api::put_source_table_metas;
+ use super::materialized_view_api::records_materialized_view_count;
+ use super::schema_api::VersionedTable;
+ use super::schema_api::construct_drop_table_txn_operations;
++use super::schema_api::construct_table_reference_cleanup_operations;
+ use super::schema_api::get_db_by_id_or_err;
+ use super::schema_api::get_history_table_metas;
+ use super::schema_api::handle_undrop_table;
+@@ -1477,6 +1478,28 @@ where
+                     txn_req
+                         .condition
+                         .push(txn_cond_seq(&visible_table_id, Eq, previous.seq));
++
++                    // A concurrent UNDROP can make a table visible during a plain CREATE.
++                    // Only clean up the predecessor for CREATE OR REPLACE.
++                    //
++                    // Keep the predecessor's meta untouched to preserve the table history
++                    // semantics established in #20562.
++                    if req.catalog_name.is_some() {
++                        // `TableEngineMismatch` above rules out replacing a materialized view,
++                        // so `mv_changes` stays empty and no source MV count needs rewriting.
++                        let mut mv_changes = MVSourceChanges::default();
++                        construct_table_reference_cleanup_operations(
++                            self,
++                            &tenant_dbname_tbname.tenant,
++                            req.catalog_name.clone(),
++                            db_id,
++                            visible_table_id.table_id,
++                            &previous.data,
++                            &mut txn_req,
++                            &mut mv_changes,
++                        )
++                        .await?;
++                    }
+                 }
+ 
+                 // undrop a table with no drop_on time
+```
+
+**File**: `src/meta/app/src/schema/table/mod.rs` (modified, +9/-0)
+```diff
+@@ -702,6 +702,15 @@ pub struct CommitTableMetaReq {
+     pub db_id: MetaId,
+     pub table_id: MetaId,
+     pub prev_table_id: Option<MetaId>,
++    /// Catalog of the visible table replaced by this commit. The replaced table keeps its meta
++    /// and `drop_on = NULL`, but loses its ownership, policy references and tags, as the table
++    /// replaced by CREATE OR REPLACE does.
++    ///
++    /// Same convention as `CreateTableReq::catalog_name`: set only for CREATE OR REPLACE.
++    /// A visible table at commit time does not imply a replace: a concurrent UNDROP can
++    /// restore the history tail without changing the history list, so `prev_table_id`
++    /// still matches and a plain CREATE commits.
++    pub catalog_name: Option<String>,
+     pub orphan_table_name: Option<String>,
+ }
+ 
+```
+
+**File**: `src/meta/schema-api-test-suite/src/schema_api_test_suite.rs` (modified, +10/-0)
+```diff
+@@ -1981,6 +1981,7 @@ impl SchemaApiTestSuite {
+             db_id: reply.db_id,
+             table_id: reply.table_id,
+             prev_table_id: reply.prev_table_id,
++            catalog_name: None,
+             orphan_table_name: reply.orphan_table_name.clone(),
+         };
+ 
+@@ -3418,6 +3419,7 @@ impl SchemaApiTestSuite {
+                     db_id: create_table_as_dropped_resp.db_id,
+                     table_id: create_table_as_dropped_resp.table_id,
+                     prev_table_id: create_table_as_dropped_resp.prev_table_id,
++                    catalog_name: None,
+                     orphan_table_name: create_table_as_dropped_resp.orphan_table_name.clone(),
+                 };
+ 
+@@ -7219,6 +7221,7 @@ impl SchemaApiTestSuite {
+                 db_id: create_table_as_dropped_resp.db_id,
+                 table_id: create_table_as_dropped_resp.table_id,
+                 prev_table_id: Some(1111),
++                catalog_name: None,
+                 orphan_table_name: create_table_as_dropped_resp.orphan_table_name.clone(),
+             };
+             let resp = mt.commit_table_meta(commit_table_req).await;
+@@ -7254,6 +7257,7 @@ impl SchemaApiTestSuite {
+                 db_id: create_table_as_dropped_resp.db_id,
+                 table_id: create_table_as_dropped_resp.table_id,
+                 prev_table_id: create_table_as_dropped_resp.prev_table_id,
++                catalog_name: None,
+                 orphan_table_name: create_table_as_dropped_resp.orphan_table_name.clone(),
+             };
+             let resp = mt.commit_table_meta(commit_table_req).await;
+@@ -7299,6 +7303,7 @@ impl SchemaApiTestSuite {
+             };
+             let commit_table_req = CommitTableMetaReq {
+                 name_ident: table_name_ident,
++                catalog_name: None,
+                 db_id: create_table_as_dropped_resp.db_id,
+                 table_id: create_table_as_dropped_resp.table_id,
+                 prev_table_id: create_table_as_dropped_resp.prev_table_id,
+@@ -7363,6 +7368,7 @@ impl SchemaApiTestSuite {
+                 db_id: create_table_as_dropped_resp.db_id,
+                 table_id: create_table_as_dropped_resp.table_id,
+                 prev_table_id: create_table_as_dropped_resp.prev_table_id,
++                catalog_name: None,
+                 orphan_table_name: create_table_as_dropped_resp.orphan_table_name.clone(),
+             };
+             mt.commit_table_meta(commit_table_req).await?;
+@@ -7514,6 +7520,7 @@ impl SchemaApiTestSuite {
+                 db_id: resp.db_id,
+                 table_id: resp.table_id,
+                 prev_table_id: resp.prev_table_id,
++                catalog_name: None,
+                 orphan_table_name: resp.orphan_table_name.clone(),
+             })
+             .await?;
+@@ -7922,6 +7929,7 @@ impl SchemaApiTestSuite {
+             db_id: create_reply.db_id,
+             table_id: create_reply.table_id,
+             prev_table_id: create_reply.prev_table_id,
++            catalog_name: None,
+             orphan_table_name: create_reply.orphan_table_name,
+         })
+         .await?;
+@@ -7996,6 +8004,7 @@ impl SchemaApiTestSuite {
+                 db_id: create_reply.db_id,
+                 table_id: create_reply.table_id,
+                 prev_table_id: create_reply.prev_table_id,
++                catalog_name: None,
+                 orphan_table_name: create_reply.orphan_table_name,
+             })
+             .await
+@@ -8099,6 +8108,7 @@ impl SchemaApiTestSuite {
+                     db_id: *db_id,
+                     table_id: resp.table_id,
+                     prev_table_id: resp.prev_table_id,
++                    catalog_name: None,
+                     orphan_table_name: resp.orphan_table_name.clone(),
+                 };
+                 let resp = arc_mt.commit_table_meta(commit_table_req).await;
+```
+
+**File**: `src/query/ee/tests/it/storages/fuse/operations/vacuum.rs` (modified, +3/-2)
+```diff
+@@ -1495,10 +1495,11 @@ async fn test_vacuum_drop_create_or_replace_impl(vacuum_stmts: &[&str]) -> anyho
+     let items = meta.list_kv_collect(ListOptions::unlimited(prefix)).await?;
+     assert_eq!(items.len(), 6);
+ 
+-    // there should be ownerships for 2 db ids and 5 table ids, one of the ownership is revoked by drop table
++    // there should be ownerships for 2 db ids and 1 table id: CREATE OR REPLACE revokes the
++    // replaced table's ownership, and DROP TABLE revokes db2.t1's
+     let prefix = "__fd_object_owners";
+     let items = meta.list_kv_collect(ListOptions::unlimited(prefix)).await?;
+-    assert_eq!(items.len(), 7);
++    assert_eq!(items.len(), 3);
+ 
+     for sql in vacuum_stmts {
+         fixture.execute_command(sql).await?;
+```
+
+**File**: `src/query/service/src/interpreters/interpreter_table_create.rs` (modified, +13/-2)
+```diff
+@@ -301,6 +301,7 @@ impl CreateTableInterpreter {
+         // The prefix is moved into the pipeline's 'static finish hook, while the request itself can
+         // be consumed by the catalog.
+         let temp_prefix = req.table_meta.options.get(OPT_KEY_TEMP_PREFIX).cloned();
++        let catalog_name = req.catalog_name.clone();
+         let reply = catalog.create_table(req).await?;
+         if !reply.new_table && self.plan.create_option != CreateOption::CreateOrReplace {
+             self.ctx.attach_query_lineage(None);
+@@ -469,6 +470,7 @@ impl CreateTableInterpreter {
+                             db_id,
+                             table_id,
+                             prev_table_id,
++                            catalog_name,
+                             orphan_table_name,
+                         };
+                         catalog.commit_table_meta(req).await
+@@ -540,7 +542,7 @@ impl CreateTableInterpreter {
+         // if the tag changed between attempts.
+         let mut source_info = clone.table_info.clone();
+         let mut attempts = 0;
+-        let (reply, mut staged_table_meta, source_snapshot, dictionaries) = loop {
++        let (reply, mut staged_table_meta, source_snapshot, dictionaries, catalog_name) = loop {
+             let (req, source_snapshot) = self.build_clone_request(&source_info, clone).await?;
+             // Read immutable dictionary snapshots before the source CAS. After it succeeds,
+             // the source may drop its index and vacuum the old dictionary while we stage ours.
+@@ -549,9 +551,16 @@ impl CreateTableInterpreter {
+             let source = FuseTable::try_from_table(source_table.as_ref())?;
+             let dictionaries = Self::read_clone_dictionaries(source, &req.table_meta).await?;
+             let staged_table_meta = req.table_meta.clone();
++            let catalog_name = req.catalog_name.clone();
+             match catalog.create_table(req).await {
+                 Ok(reply) => {
+-                    break (reply, staged_table_meta, source_snapshot, dictionaries);
++                    break (
++                        reply,
++                        staged_table_meta,
++                        source_snapshot,
++                        dictionaries,
++                        catalog_name,
++                    );
+                 }
+                 Err(err)
+                     if attempts < CLONE_SOURCE_REFRESH_ATTEMPTS
+@@ -642,6 +651,7 @@ impl CreateTableInterpreter {
+             db_id: reply.db_id,
+             table_id,
+             prev_table_id: reply.prev_table_id,
++            catalog_name,
+             orphan_table_name: reply.orphan_table_name.clone(),
+         };
+         catalog.commit_table_meta(commit_req).await?;
+@@ -961,6 +971,7 @@ impl CreateTableInterpreter {
+                     db_id: reply.db_id,
+                     table_id: reply.table_id,
+                     prev_table_id: reply.prev_table_id,
++                    catalog_name: req.catalog_name.clone(),
+                     orphan_table_name: reply.orphan_table_name.clone(),
+                 })
+                 .await?;
+```
+
+**File**: `src/query/storages/common/session/src/temp_table.rs` (modified, +1/-0)
+```diff
+@@ -807,6 +807,7 @@ mod tests {
+             db_id: reply.db_id,
+             table_id: reply.table_id,
+             prev_table_id: reply.prev_table_id,
++            catalog_name: None,
+             orphan_table_name: reply.orphan_table_name.clone(),
+         }
+     }
+```
+
+**File**: `tests/sqllogictests/suites/base/05_ddl/05_0072_ctas_replace_ownership.test` (added, +134/-0)
+```diff
+@@ -0,0 +1,134 @@
++statement ok
++DROP TABLE IF EXISTS ctas_owned
++
++statement ok
++DROP TABLE IF EXISTS ctas_owned_new
++
++statement ok
++DROP TABLE IF EXISTS clone_owned
++
++statement ok
++DROP TABLE IF EXISTS clone_src
++
++statement ok
++DROP ROLE IF EXISTS ctas_old_role
++
++statement ok
++DROP TAG IF EXISTS ctas_replace_tag
++
++statement ok
++CREATE ROLE ctas_old_role
++
++statement ok
++CREATE TAG ctas_replace_tag
++
++statement ok
++CREATE TABLE ctas_owned AS SELECT 1 AS x
++
++statement ok
++GRANT OWNERSHIP ON ctas_owned TO ROLE ctas_old_role
++
++statement ok
++ALTER TABLE ctas_owned SET TAG ctas_replace_tag = 'old'
++
++# A failed pipeline must leave the visible table, its owner and its tag intact.
++statement error divided by zero
++CREATE OR REPLACE TABLE ctas_owned AS SELECT 1 DIV number AS x FROM numbers(2)
++
++query T
++SELECT owner FROM system.tables WHERE database = current_database() AND name = 'ctas_owned'
++----
++ctas_old_role
++
++query I
++SELECT count(*) FROM TAG_REFERENCES('ctas_owned', 'TABLE')
++----
++1
++
++statement ok
++CREATE OR REPLACE TABLE ctas_owned AS SELECT 2 AS x
++
++query I
++SELECT count(*) FROM show_grants('role', 'ctas_old_role') WHERE privileges = 'OWNERSHIP'
++----
++0
++
++query I
++SELECT count(*) FROM system.tables WHERE database = current_database() AND name = 'ctas_owned' AND owner = current_role()
++----
++1
++
++# Moving the replacement makes the old ID restorable, but not its old ownership or tags,
++# as for a table replaced by CREATE OR REPLACE without AS SELECT.
++statement ok
++ALTER TABLE ctas_owned RENAME TO ctas_owned_new
++
++statement ok
++UNDROP TABLE ctas_owned
++
++query I
++SELECT x FROM ctas_owned
++----
++1
++
++query I
++SELECT count(*) FROM system.tables WHERE database = current_database() AND name = 'ctas_owned' AND owner IS NULL
++----
++1
++
++query I
++SELECT count(*) FROM TAG_REFERENCES('ctas_owned', 'TABLE')
++----
++0
++
++statement ok
++DROP TABLE ctas_owned
++
++statement ok
++DROP TABLE ctas_owned_new
++
++# CREATE OR REPLACE ... CLONE publishes through the same staged commit.
++statement ok
++SET enable_experimental_clone_table = 1
++
++statement ok
++CREATE TABLE clone_src AS SELECT 3 AS x
++
++statement ok
++CREATE TABLE clone_owned AS SELECT 1 AS x
++
++statement ok
++GRANT OWNERSHIP ON clone_owned TO ROLE ctas_old_role
++
++query I
++SELECT count(*) FROM show_grants('role', 'ctas_old_role') WHERE privileges = 'OWNERSHIP'
++----
++1
++
++statement ok
++CREATE OR REPLACE TABLE clone_owned CLONE clone_src
++
++query I
++SELECT count(*) FROM show_grants('role', 'ctas_old_role') WHERE privileges = 'OWNERSHIP'
++----
++0
++
++query I
++SELECT count(*) FROM system.tables WHERE database = current_database() AND name = 'clone_owned' AND owner = current_role()
++----
++1
++
++statement ok
++SET enable_experimental_clone_table = 0
++
++statement ok
++DROP TABLE clone_owned
++
++statement ok
++DROP TABLE clone_src
++
++statement ok
++DROP ROLE ctas_old_role
++
++statement ok
++DROP TAG ctas_replace_tag
 ```
 
 ---
 
-### Incident Patch 2: `6111508d` (2026-12-15)
-**Commit Message**: fix(storage): validate bloom filter header when decoding (#21466)
+### Incident Patch 2: `616b991e` (2026-12-20)
+**Commit Message**: fix: meta: decode the admin status response in metactl (#21534)
 
-* fix(storage): validate bloom filter header when decoding
+# Summary
 
-BloomFilter::from_bytes used the hash count, size and word count read from
-the index file as is. Reject a hash count outside what the writer produces,
-a size beyond the bitmap, and a word count beyond the data, so a corrupted
-index file is skipped by pruning instead of being used.
+The Lua admin client's `client:status()` returns the node status that
+`/v1/cluster/status` reports, instead of failing to decode it.
 
-* fix(storage): bound bloom filter hash count by bitmap bits
+# Details
 
-Filters written before #20410 used `ceil(size / items * ln2)` hashes with
-`size` in bytes, so a 1 MiB ngram filter over fewer than 677 distinct ngrams
-has more than 1074 hashes. Bound the hash count by `8 * size` instead of by
-the current writer's maximum, so those filters still decode while the `find`
-loop stays linear in the bytes already read.
+`MetaAdminClient::status()` decoded the response into
+`AdminStatusResponse`, whose one field, `name`, the server's
+`MetaNodeStatus` does not have, so every call failed. It now returns the
+JSON object as a `serde_json::Value`: `MetaNodeStatus` is
+serialize-only, and its fields differ across server versions, so a Lua
+script gets every field that a node of any version reports.
+`AdminStatusResponse` is removed.
 
-* chore(storage): drop comments on bloom filter hash count bound
+Lua gets the value through `LuaJson`, which serializes each JSON number
+as a number. A dependency turns on serde_json's `arbitrary_precision`,
+with which a `serde_json::Number` serializes as a one-entry map, so Lua
+would get a table in place of each number.
 
-**File**: `src/query/storages/common/index/src/filters/bloom_filter.rs` (modified, +66/-1)
+**File**: `src/meta/control/src/admin.rs` (modified, +6/-6)
 ```diff
-@@ -154,8 +154,32 @@ impl Filter for BloomFilter {
-         let hashes = read_u64(buf, &mut offset)?;
-         let seed = read_u64(buf, &mut offset)?;
-         let words = read_u64(buf, &mut offset)?;
--        let filter_len = read_u64(buf, &mut offset)? as usize;
-+        let filter_len = read_u64(buf, &mut offset)?;
-+
-+        // The bytes come from an index file, which may be corrupted. `find` loops `hashes` times
-+        // and indexes the bitmap by positions below `8 * size`, so bound both before using them.
-+        let max_filter_len = ((buf.len() - offset) / std::mem::size_of::<UnderType>()) as u64;
-+        if filter_len > max_filter_len {
-+            return Err(BloomCodecError {
-+                msg: format!(
-+                    "bloom filter has {filter_len} words, but only {max_filter_len} words of data"
-+                ),
-+            });
-+        }
-+        let max_size = filter_len * std::mem::size_of::<UnderType>() as u64;
-+        if size == 0 || size > max_size {
-+            return Err(BloomCodecError {
-+                msg: format!("bloom filter size {size} is not in [1, {max_size}]"),
-+            });
-+        }
-+        let max_hashes = 8 * size;
-+        if !(1..=max_hashes).contains(&hashes) {
-+            return Err(BloomCodecError {
-+                msg: format!("bloom filter hash count {hashes} is not in [1, {max_hashes}]"),
-+            });
-+        }
- 
-+        let filter_len = filter_len as usize;
-         let mut filter = Vec::with_capacity(filter_len);
-         for _ in 0..filter_len {
-             filter.push(read_u64(buf, &mut offset)?);
-@@ -385,6 +409,47 @@ mod tests {
-         assert!(digests.iter().all(|digest| decoded.find(*digest)));
+@@ -165,7 +165,12 @@ impl MetaAdminClient {
+         Ok(resp.json().await?)
      }
  
-+    #[test]
-+    fn test_decode_legacy_filter_with_many_hashes() {
-+        let mut legacy_filter = BloomFilter::with_params(1 << 20, 726818, 7);
-+        legacy_filter.add(11);
+-    pub async fn status(&self) -> anyhow::Result<AdminStatusResponse> {
++    /// The status of this node, as the JSON object the server sends.
++    ///
++    /// The server's status type is serialize-only, and its fields differ
++    /// across server versions, so the client keeps the JSON as it is: a Lua
++    /// script gets every field the node reports, from a node of any version.
++    pub async fn status(&self) -> anyhow::Result<serde_json::Value> {
+         self.get_json("/v1/cluster/status").await
+     }
+ 
+@@ -211,11 +216,6 @@ impl MetaAdminClient {
+     }
+ }
+ 
+-#[derive(Serialize, Deserialize, Debug)]
+-pub struct AdminStatusResponse {
+-    pub name: String,
+-}
+-
+ #[derive(Serialize, Deserialize, Debug)]
+ pub struct AdminTransferLeaderResponse {
+     pub from: u64,
+```
+
+**File**: `src/meta/control/src/lua_support.rs` (modified, +83/-1)
+```diff
+@@ -12,6 +12,7 @@
+ // See the License for the specific language governing permissions and
+ // limitations under the License.
+ 
++use std::borrow::Borrow;
+ use std::cell::RefCell;
+ use std::future::Future;
+ use std::rc::Rc;
+@@ -37,6 +38,7 @@ use mlua::UserData;
+ use mlua::UserDataMethods;
+ use mlua::Value;
+ use serde::Serialize;
++use serde::Serializer;
+ use tokio::time;
+ 
+ use crate::admin::MetaAdminClient;
+@@ -296,6 +298,39 @@ where
+     }
+ }
+ 
++/// A JSON value that Lua gets with every number as a Lua number.
++///
++/// A dependency turns on serde_json's `arbitrary_precision`, with which a
++/// `serde_json::Number` serializes as a one-entry map: `lua.to_value` of a
++/// `serde_json::Value` would give a table in place of each number. This
++/// serializes a number as an integer when it is one, and as a float otherwise.
++struct LuaJson<V>(V);
 +
-+        let bytes = legacy_filter.to_bytes().unwrap();
-+        let (decoded, consumed) = BloomFilter::from_bytes(&bytes).unwrap();
++impl<V: Borrow<serde_json::Value>> Serialize for LuaJson<V> {
++    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
++        use serde_json::Value as Json;
 +
-+        assert_eq!(consumed, bytes.len());
-+        assert_eq!(decoded, legacy_filter);
-+        assert!(decoded.find(11));
++        match self.0.borrow() {
++            Json::Null => serializer.serialize_unit(),
++            Json::Bool(b) => serializer.serialize_bool(*b),
++            Json::Number(n) => {
++                if let Some(i) = n.as_i64() {
++                    serializer.serialize_i64(i)
++                } else if let Some(u) = n.as_u64() {
++                    serializer.serialize_u64(u)
++                } else {
++                    serializer.serialize_f64(n.as_f64().unwrap_or(f64::NAN))
++                }
++            }
++            Json::String(s) => serializer.serialize_str(s),
++            Json::Array(items) => serializer.collect_seq(items.iter().map(LuaJson)),
++            Json::Object(fields) => {
++                serializer.collect_map(fields.iter().map(|(k, v)| (k, LuaJson(v))))
++            }
++        }
 +    }
++}
 +
-+    fn encode(size: u64, hashes: u64, filter_len: u64, words: &[u64]) -> Vec<u8> {
-+        let mut bytes = Vec::new();
-+        for value in [size, hashes, 7, words.len() as u64, filter_len] {
-+            bytes.extend(value.to_le_bytes());
-+        }
-+        for word in words {
-+            bytes.extend(word.to_le_bytes());
-+        }
-+        bytes
-+    }
-+
+ pub struct LuaGrpcClient {
+     client: Arc<ClientHandle<DatabendRuntime>>,
+ }
+@@ -352,7 +387,10 @@ impl UserData for LuaAdminClient {
+         });
+ 
+         methods.add_async_method("status", |lua, this, ()| async move {
+-            lua_call(&lua, "Admin API error", || this.client.status()).await
++            lua_call(&lua, "Admin API error", || async {
++                this.client.status().await.map(LuaJson)
++            })
++            .await
+         });
+ 
+         methods.add_async_method("transfer_leader", |lua, this, to: Option<u64>| async move {
+@@ -724,6 +762,50 @@ pub async fn run_lua_script_with_result(
+ mod tests {
+     use super::*;
+ 
++    /// Lua gets every number of a JSON value as a number, with or without
++    /// serde_json's `arbitrary_precision`.
 +    #[test]
-+    fn test_decode_rejects_corrupted_header() {
-+        let words = [u64::MAX; 2];
-+        assert!(BloomFilter::from_bytes(&encode(16, 8 * 16, 2, &words)).is_ok());
++    fn test_lua_json_numbers() -> mlua::Result<()> {
++        let lua = Lua::new();
++        let json = serde_json::json!({
++            "id": 1,
++            "big": u64::MAX,
++            "negative": -2,
++            "ratio": 0.5,
++            "leader": null,
++            "voters": [{"id": 3}],
++        });
++        lua.globals()
++            .set("status", lua.to_value(&LuaJson(&json))?)?;
++        lua.globals().set("null", lua.null())?;
 +
-+        // An unbounded hash count makes `find` loop over an all-ones bitmap without end.
-+        for hashes in [0, 8 * 16 + 1, u64::MAX] {
-+            assert!(BloomFilter::from_bytes(&encode(16, hashes, 2, &words)).is_err());
-+        }
-+        // A size beyond the bitmap makes `find` index past it.
-+        for size in [0, 17, u64::MAX] {
-+            assert!(BloomFilter::from_bytes(&encode(size, 3, 2, &words)).is_err());
-+        }
-+        // A word count beyond the data would allocate before reading it.
-+        assert!(BloomFilter::from_bytes(&encode(16, 3, u64::MAX, &words)).is_err());
++        let checks: Vec<String> = lua
++            .load(
++                r#"
++                return {
++                    math.type(status.id) .. " " .. status.id,
++                    math.type(status.big),
++                    math.type(status.negative) .. " " .. status.negative,
++                    math.type(status.ratio) .. " " .. status.ratio,
++                    tostring(status.leader == null),
++                    math.type(status.voters[1].id) .. " " .. status.voters[1].id,
++                }
++                "#,
++            )
++            .set_name("test_lua_json_numbers")
++            .eval()?;
++
++        assert_eq!(checks, vec![
++            "integer 1",
++            "float",
++            "integer -2",
++            "float 0.5",
++            "true",
++            "integer 3",
++        ]);
++        Ok(())
 +    }
 +
      #[test]
-     fn test_hashes_for_false_positive_rate() {
-         assert_eq!(
+     fn test_grpc_client_options_inherit_auth() -> anyhow::Result<()> {
+         let temp_dir = tempfile::tempdir()?;
+```
+
+**File**: `tests/metactl/subcommands/cmd_status.py` (modified, +24/-0)
+```diff
+@@ -64,6 +64,28 @@ def verify_status_format(result):
+     )
+ 
+ 
++def verify_lua_admin_status(admin_addr):
++    """The Lua admin client's status() returns the fields the node reports."""
++    lua = (
++        f'local client = metactl.new_admin_client("{admin_addr}")\n'
++        "local status, err = client:status()\n"
++        "assert(err == nil, err)\n"
++        'print("id=" .. status.id)\n'
++        'print("state=" .. status.state)\n'
++        'print("is_leader=" .. tostring(status.is_leader))\n'
++        'print("binary_version=" .. status.binary_version)\n'
++    )
++    output = run_command([metactl_bin, "lua", "--script", lua])
++    lines = output.splitlines()
++    assert "id=1" in lines, f"Lua status() did not report id=1: {output}"
++    states = ["state=Leader", "state=Follower", "state=Candidate", "state=Learner"]
++    assert any(s in lines for s in states), f"no raft state in: {output}"
++    assert "is_leader=true" in lines or "is_leader=false" in lines, output
++    versions = [line for line in lines if line.startswith("binary_version=")]
++    assert versions and versions[0] != "binary_version=", output
++    print("✓ Lua admin client status() returns the node status")
++
++
+ def test_status_subcommand():
+     """Test status subcommand functionality."""
+     print_title("Test status subcommand")
+@@ -86,6 +108,8 @@ def test_status_subcommand():
+     # Simple format verification
+     verify_status_format(result)
+ 
++    verify_lua_admin_status("127.0.0.1:28101")
++
+     print("✓ Status subcommand test passed")
+ 
+     # Clean up only on success
 ```
 
 ---
 
-### Incident Patch 3: `035ccd64` (2026-12-15)
-**Commit Message**: feat(query): width-aware CBO costing, unified MERGE source RowFetch, and in-place HLL fix (#21476)
+### Incident Patch 3: `006ea3d2` (2026-12-20)
+**Commit Message**: Revise '## Summary' guidelines in AGENTS.md
 
-* feat(query): width-aware CBO costing, MERGE source RowFetch, cluster-prefix writes, and in-place HLL fix
+Updated the guidelines for the '## Summary' section in AGENTS.md to clarify formatting and content restrictions.
 
-* refactor(query): unify MERGE source RowFetch with in-place updates and remove cluster-prefix writes
-
-- Unify source-side RowFetch across both default CoW Mutation and opt-in
-  MutationInPlace (enable_mutation_in_place_update = 1), sharing
-  build_source_row_fetch_all / build_source_row_fetch_split helpers and
-  handling identity EvalScalar pass-throughs for SELECT * subquery sources.
-- Remove cluster-prefix write / compaction changes from this PR to keep
-  the change surface focused on high-ROI width-aware CBO join costing,
-  MERGE source-side RowFetch, and the in-place column HLL stats fix.
-- Add standalone and 3-node cluster sqllogictests for width-aware CBO
-  joins, MERGE source RowFetch (CoW + in-place), and in-place HLL parity.
-
-* style: apply rustfmt fixes for CI check
-
-* fix(planner): preserve conservative complex-type floor in broadcast memory budget
-
-* fix(planner): address Codex P2 review findings on mark-join traversal and heuristic broadcast width
-
-- Swap LeftMark
-
-**File**: `src/query/service/src/physical_plans/mod.rs` (modified, +1/-0)
+**File**: `AGENTS.md` (modified, +1/-1)
 ```diff
-@@ -130,6 +130,7 @@ pub use physical_replace_async_source::ReplaceAsyncSourcer;
- pub use physical_replace_deduplicate::*;
- pub use physical_replace_into::ReplaceInto;
- pub use physical_row_fetch::RowFetch;
-+pub use physical_row_fetch::RowFetchBranch;
- pub use physical_sequence::*;
- pub use physical_sort::Sort;
- pub use physical_sort::SortStep;
-```
-
-**File**: `src/query/service/src/physical_plans/physical_hash_join.rs` (modified, +20/-11)
-```diff
-@@ -680,17 +680,26 @@ impl PhysicalPlanBuilder {
-         {
-             let probe_expr = probe_key.as_expr(&BUILTIN_FUNCTIONS);
-             let build_expr = build_key.as_expr(&BUILTIN_FUNCTIONS);
--            let common_ty = common_super_type(
--                probe_expr.data_type().clone(),
--                build_expr.data_type().clone(),
--                cast_rules,
--            )
--            .ok_or_else(|| {
--                ErrorCode::IllegalDataType(format!(
--                    "Cannot find common type for probe key {:?} and build key {:?}",
--                    probe_expr, build_expr
--                ))
--            })?;
-+            let probe_ty = probe_expr.data_type();
-+            let build_ty = build_expr.data_type();
-+            let common_ty = common_super_type(probe_ty.clone(), build_ty.clone(), cast_rules)
-+                .or_else(|| {
-+                    (probe_ty.is_nullable() != build_ty.is_nullable())
-+                        .then(|| {
-+                            common_super_type(
-+                                probe_ty.wrap_nullable(),
-+                                build_ty.wrap_nullable(),
-+                                cast_rules,
-+                            )
-+                        })
-+                        .flatten()
-+                })
-+                .ok_or_else(|| {
-+                    ErrorCode::IllegalDataType(format!(
-+                        "Cannot find common type for probe key {:?} and build key {:?}",
-+                        probe_expr, build_expr
-+                    ))
-+                })?;
-             *probe_key = check_cast(
-                 probe_expr.span(),
-                 false,
-```
-
-**File**: `src/query/service/src/physical_plans/physical_limit.rs` (modified, +3/-0)
-```diff
-@@ -315,6 +315,9 @@ impl PhysicalPlanBuilder {
-                 need_wrap_nullable: false,
-                 cache_policy: CachePolicy::DEFAULT,
-                 enable_block_id_repartition: false,
-+                split_row_id_col_offset: None,
-+                branch: crate::physical_plans::RowFetchBranch::All,
-+                base_input_schema: None,
-                 stat_info: Some(stat_info.clone()),
-             });
-         }
-```
-
-**File**: `src/query/service/src/physical_plans/physical_mutation.rs` (modified, +406/-57)
-```diff
-@@ -20,6 +20,7 @@ use std::sync::Arc;
- 
- use databend_common_catalog::cache_policy::CachePolicy;
- use databend_common_catalog::plan::NUM_ROW_ID_PREFIX_BITS;
-+use databend_common_catalog::plan::Partitions;
- use databend_common_catalog::table::Table;
- use databend_common_exception::ErrorCode;
- use databend_common_exception::Result;
-@@ -66,6 +67,9 @@ use databend_common_sql::parse_computed_field_index_expr;
- use databend_common_sql::plans::BoundColumnRef;
- use databend_common_sql::plans::ConstantExpr;
- use databend_common_sql::plans::FunctionCall;
-+use databend_common_sql::plans::JoinType;
-+use databend_common_sql::plans::PhysicalRelOperator;
-+use databend_common_sql::plans::SourceLazyTable;
- use databend_common_sql::plans::TruncateMode;
- use databend_common_storages_fuse::FuseTable;
- use databend_common_storages_fuse::operations::TransformMatchedBlockMutation;
-@@ -92,6 +96,7 @@ use crate::physical_plans::MutationSplit;
- use crate::physical_plans::PartialUpdateWrite;
- use crate::physical_plans::PhysicalPlanBuilder;
- use crate::physical_plans::RowFetch;
-+use crate::physical_plans::RowFetchBranch;
- use crate::physical_plans::format::MutationFormatter;
- use crate::physical_plans::format::PhysicalFormat;
- use crate::physical_plans::physical_plan::IPhysicalPlan;
-@@ -270,7 +275,8 @@ impl IPhysicalPlan for Mutation {
-         let table = FuseTable::try_from_table(tbl.as_ref())?;
-         let block_thresholds = table.get_block_thresholds();
- 
--        let input_schema = DataSchema::from(table.schema_with_stream()).into();
-+        let input_schema =
-+            DataSchema::from(&table.schema_with_stream().remove_virtual_computed_fields()).into();
-         let cluster_stats_gen =
-             table.get_cluster_stats_gen(builder.ctx.clone(), 0, block_thresholds, input_schema)?;
- 
-@@ -425,6 +431,7 @@ impl PhysicalPlanBuilder {
-             distributed,
-             predicate_column_index,
-             row_id_index,
-+            source_lazy_tables,
-             row_id_shuffle,
-             no_effect,
-             truncate_table,
-@@ -483,8 +490,24 @@ impl PhysicalPlanBuilder {
-                 }
-             }
-         }
-+        // Re-verify candidate source lazy tables against the finalized physical PExpr
-+        // (e.g. an optimizer pass may fold a source scan to ConstantTableScan or rewrite to an MV).
-+        let (active_source_lazy_tables, active_source_lazy_cols) =
-+            verify_pexpr_source_lazy_tables(s_expr.child(0)?, source_lazy_tables);
-+        for src in source_lazy_tables {
-+            if !active_source_lazy_tables
-+                .iter()
-+                .any(|active| active.table_index == src.table_index)
-+            {
-+                required.extend(src.lazy_columns.iter().copied());
-+            }
-+        }
-+        for src in &active_source_lazy_tables {
-+            required.insert(src.row_id_index);
-+        }
-+
-         // Not-matched expressions are evaluated on the not-matched branch directly.
--        // That branch may bypass RowFetch, so these columns must be in the mutation input.
-+        // Columns not covered by active source-side RowFetch must be in the mutation input.
-         let mut unmatched_required = BTreeSet::new();
-         for unmatched_evaluator in unmatched_evaluators {
-             if let Some(condition) = &unmatched_evaluator.condition {
-@@ -496,7 +519,11 @@ impl PhysicalPlanBuilder {
-                 value.collect_used_columns(&mut unmatched_required);
-             }
-         }
--        required.extend(unmatched_required);
-+        required.extend(
-+            unmatched_required
-+                .into_iter()
-+                .filter(|col| !active_source_lazy_cols.contains(col)),
-+        );
-         for filter_value in direct_filter {
-             filter_value.collect_used_columns(&mut maybe_udfs);
-         }
-@@ -659,6 +686,7 @@ impl PhysicalPlanBuilder {
-                 table.as_ref(),
-                 mutation_build_info,
-                 all_matched_guarded,
-+                &active_source_lazy_tables,
-             );
-         }
- 
-@@ -704,8 +732,8 @@ impl PhysicalPlanBuilder {
-                 plan,
-                 bind_context,
-                 mutation_input_schema.clone(),
--                database_name,
--                &table_name,
-+                *row_id_index,
-+                row_id_offset,
-             )?;
-         }
- 
-@@ -737,26 +765,110 @@ impl PhysicalPlanBuilder {
-             plan = PhysicalPlan::new(MutationSplit {
-                 input: plan,
-                 split_index: row_id_offset,
--                has_row_fetch: lazy_columns.is_some(),
-+                // Skip pre-split target block_id exchange when source RowFetch runs first
-+                // (source and target RowFetch will each perform their own branched exchange).
-+                has_row_fetch: lazy_columns.is_some() && active_source_lazy_tables.is_empty(),
-                 matched_guard: pre_row_fetch_guard.clone(),
-                 meta: PhysicalPlanMeta::new("MutationSplit"
-```
-
-**File**: `src/query/service/src/physical_plans/physical_mutation_in_place.rs` (modified, +116/-15)
-```diff
-@@ -59,6 +59,7 @@ use databend_common_sql::plans::DedupMode;
- use databend_common_sql::plans::InPlaceUpdate;
- use databend_common_sql::plans::MatchedEvaluator;
- use databend_common_sql::plans::Mutation;
-+use databend_common_sql::plans::SourceLazyTable;
- use databend_common_sql::plans::UnmatchedEvaluator;
- use databend_common_storages_fuse::FuseTable;
- use databend_common_storages_fuse::operations::BlockIdPartitionExchange;
-@@ -82,11 +83,14 @@ use super::CommitType;
- use super::mutation_guard::build_matched_pre_filter;
- use super::physical_mutation::PREDICATE_COLUMN_INDEX;
- use super::physical_mutation::build_block_id_shuffle_exchange;
-+use super::physical_mutation::build_source_row_fetch_all;
-+use super::physical_mutation::build_source_row_fetch_split;
- use super::physical_mutation::generate_update_list;
- use crate::physical_plans::CommitSink;
- use crate::physical_plans::Exchange;
- use crate::physical_plans::Filter;
- use crate::physical_plans::MutationBuildInfo;
-+use crate::physical_plans::MutationSplit;
- use crate::physical_plans::PhysicalPlanBuilder;
- use crate::physical_plans::format::MutationInPlaceFormatter;
- use crate::physical_plans::format::PhysicalFormat;
-@@ -126,6 +130,13 @@ pub struct MutationInPlace {
-     /// `MixedMatched` only: drops the matched rows that no matched clause takes. A
-     /// `MatchedOnly` input is filtered before the shuffle instead.
-     pub matched_guard: Option<RemoteExpr>,
-+    /// True when `MutationSplit` (and branched source `RowFetch`) already ran upstream,
-+    /// producing interleaved `[matched_0, unmatched_0, ...]` lanes.
-+    #[serde(default)]
-+    pub pre_split: bool,
-+    /// Schema of the matched lanes (populated when branched source `RowFetch` runs upstream).
-+    #[serde(default)]
-+    pub matched_schema: Option<DataSchemaRef>,
-     pub spec: InPlaceUpdateSpec,
-     pub unmatched: UnMatchedExprs,
-     pub unmatched_schema: DataSchemaRef,
-@@ -199,7 +210,22 @@ impl IPhysicalPlan for MutationInPlace {
- 
-         let mixed = matches!(self.strategy, MutationStrategy::MixedMatched);
-         let matched_lanes = if mixed {
--            self.build_split(builder)?
-+            if self.pre_split {
-+                let width = builder.main_pipeline.output_len();
-+                if width < 2 || !width.is_multiple_of(2) {
-+                    return Err(ErrorCode::Internal(format!(
-+                        "in-place pre-split expects an even number of lanes, got {width}"
-+                    )));
-+                }
-+                let lanes = width / 2;
-+                let rule = (0..width)
-+                    .map(|index| index / 2 + (index % 2) * lanes)
-+                    .collect();
-+                builder.main_pipeline.reorder_inputs(rule);
-+                lanes
-+            } else {
-+                self.build_split(builder)?
-+            }
-         } else {
-             builder.main_pipeline.output_len()
-         };
-@@ -258,7 +284,10 @@ impl MutationInPlace {
-         let max_io = settings.get_max_storage_io_requests()? as usize;
-         let ctx = builder.ctx.clone();
-         let func_ctx = builder.func_ctx.clone();
--        let input_schema = self.input.output_schema()?;
-+        let input_schema = match &self.matched_schema {
-+            Some(schema) => schema.clone(),
-+            None => self.input.output_schema()?,
-+        };
-         // `_row_id` is sorted as UInt64: a matched row has one, also out of an outer join.
-         let row_id = input_schema.field(self.payload[0]);
-         let mut operators = vec![];
-@@ -552,6 +581,7 @@ impl PhysicalPlanBuilder {
-     /// Builds the `MutationInPlace` plan of a MERGE INTO or UPDATE ... FROM over its built
-     /// input, then the commit. With `all_matched_guarded`, the rows that no matched clause takes
-     /// are dropped before they are sorted, see [`build_matched_pre_filter`].
-+    #[allow(clippy::too_many_arguments)]
-     pub(crate) fn build_mutation_in_place(
-         &self,
-         mut plan: PhysicalPlan,
-@@ -560,6 +590,7 @@ impl PhysicalPlanBuilder {
-         table: &dyn Table,
-         mutation_build_info: MutationBuildInfo,
-         all_matched_guarded: bool,
-+        active_source_lazy_tables: &[SourceLazyTable],
-     ) -> Result<PhysicalPlan> {
-         let Mutation {
-             bind_context,
-@@ -570,16 +601,15 @@ impl PhysicalPlanBuilder {
-             distributed,
-             row_id_index,
-             row_id_shuffle,
--            database_name,
--            table_name,
-             ..
-         } = mutation;
-         let target = InPlaceTarget::try_create(table, mutation)?;
-+        let pre_input_schema = plan.output_schema()?;
-         let matched_guard = if all_matched_guarded {
-             build_matched_pre_filter(
-                 &self.ctx.get_function_context()?,
-                 matched_evaluators,
--                plan.output_schema()?.as_ref(),
-+                pre_input_schema.as_ref(),
-             )?
-         } else {
-             None
-@@ -596,13 +626,36 @@ impl PhysicalPlanBu
-```
-
-**File**: `src/query/service/src/physical_plans/physical_mutation_manipulate.rs` (modified, +9/-1)
-```diff
-@@ -50,6 +50,10 @@ pub struct MutationManipulate {
-     pub strategy: MutationStrategy,
-     pub row_id_idx: usize,
-     pub unmatched_schema: DataSchemaRef,
-+    /// Optional explicit schema for matched ports when sibling `RowFetch(UnmatchedOnly)` sits
-+    /// above `RowFetch(MatchedOnly)` on `MixedMatched` MERGE INTO.
-+    #[serde(default)]
-+    pub matched_schema: Option<DataSchemaRef>,
-     pub target_table_index: usize,
-     /// When true, `matched` is a single unconditional update whose expressions do not wrap
-     /// `if(_predicate, ..., target_col)` and overwritten target columns may be absent from input.
-@@ -95,6 +99,7 @@ impl IPhysicalPlan for MutationManipulate {
-             strategy: self.strategy.clone(),
-             row_id_idx: self.row_id_idx,
-             unmatched_schema: self.unmatched_schema.clone(),
-+            matched_schema: self.matched_schema.clone(),
-             target_table_index: self.target_table_index,
-             direct_update_without_predicate: self.direct_update_without_predicate,
-         })
-@@ -134,7 +139,10 @@ impl IPhysicalPlan for MutationManipulate {
-             .ctx
-             .build_table_by_table_info(&self.table_info, None)?;
- 
--        let input_schema = self.input.output_schema()?;
-+        let input_schema = match &self.matched_schema {
-+            Some(schema) => schema.clone(),
-+            None => self.input.output_schema()?,
-+        };
-         let mut pipe_items = Vec::with_capacity(builder.main_pipeline.output_len());
-         for _ in (0..builder.main_pipeline.output_len()).step_by(step) {
-             if need_match {
-```
-
-**File**: `src/query/service/src/physical_plans/physical_row_fetch.rs` (modified, +98/-28)
-```diff
-@@ -35,8 +35,6 @@ use databend_common_storages_fuse::operations::BlockIdPartitionExchange;
- use databend_common_storages_fuse::operations::row_fetch_processor;
- use itertools::Itertools;
- 
--use crate::physical_plans::MutationSplit;
--use crate::physical_plans::PhysicalPlanCast;
- use crate::physical_plans::explain::PlanStatsInfo;
- use crate::physical_plans::format::PhysicalFormat;
- use crate::physical_plans::format::RowFetchFormatter;
-@@ -45,6 +43,21 @@ use crate::physical_plans::physical_plan::PhysicalPlan;
- use crate::physical_plans::physical_plan::PhysicalPlanMeta;
- use crate::pipelines::PipelineBuilder;
- 
-+/// Selects which pipeline lanes receive `TransformRowsFetcher`.
-+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
-+pub enum RowFetchBranch {
-+    /// Every lane receives `TransformRowsFetcher`, with optional local `BlockIdPartitionExchange`.
-+    #[default]
-+    All,
-+    /// Post-`MutationSplit` interleaved ports: even ports (`i % 2 == 0`, matched) fetch; odd pass through.
-+    MatchedOnly,
-+    /// Post-`MutationSplit` interleaved ports: odd ports (`i % 2 == 1`, unmatched) fetch; even pass through.
-+    UnmatchedOnly,
-+    /// Post-`MutationSplit` interleaved ports: every port fetches in-place without repartitioning,
-+    /// preserving even/odd lane interleaving and sharing one segment cache.
-+    MatchedAndUnmatched,
-+}
-+
- #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
- pub struct RowFetch {
-     pub meta: PhysicalPlanMeta,
-@@ -64,6 +77,17 @@ pub struct RowFetch {
-     /// UPDATE...FROM). Not applicable to SELECT+LIMIT where the exchange would
-     /// destroy sort order.
-     pub enable_block_id_repartition: bool,
-+    /// Optional target `_row_id` column offset used to preserve `MutationSplit` even (matched) /
-+    /// odd (unmatched) port parity when repartitioning post-split `RowFetch` lanes by block_id.
-+    #[serde(default)]
-+    pub split_row_id_col_offset: Option<usize>,
-+    #[serde(default)]
-+    pub branch: RowFetchBranch,
-+    /// Optional explicit branch schema before this RowFetch (used when sibling MatchedOnly /
-+    /// UnmatchedOnly RowFetch operators stack above MutationSplit so EXPLAIN output_schema
-+    /// stays accurate for this branch).
-+    #[serde(default)]
-+    pub base_input_schema: Option<DataSchemaRef>,
- 
-     /// Only used for explain
-     pub stat_info: Option<PlanStatsInfo>,
-@@ -126,7 +150,11 @@ impl IPhysicalPlan for RowFetch {
- 
-     #[recursive::recursive]
-     fn output_schema(&self) -> Result<DataSchemaRef> {
--        let mut fields = self.input.output_schema()?.fields().clone();
-+        let base = match &self.base_input_schema {
-+            Some(schema) => schema.clone(),
-+            None => self.input.output_schema()?,
-+        };
-+        let mut fields = base.fields().clone();
-         fields.extend_from_slice(&self.fetched_fields);
-         Ok(DataSchemaRefExt::create(fields))
-     }
-@@ -167,6 +195,9 @@ impl IPhysicalPlan for RowFetch {
-             need_wrap_nullable: self.need_wrap_nullable,
-             cache_policy: self.cache_policy,
-             enable_block_id_repartition: self.enable_block_id_repartition,
-+            split_row_id_col_offset: self.split_row_id_col_offset,
-+            branch: self.branch,
-+            base_input_schema: self.base_input_schema.clone(),
-             stat_info: self.stat_info.clone(),
-         })
-     }
-@@ -189,14 +220,15 @@ impl IPhysicalPlan for RowFetch {
-             semaphores,
-         )?;
- 
--        if !MutationSplit::check_physical_plan(&self.input) {
--            // For MatchedOnly MERGE INTO, add block_id repartition before RowFetch
--            // to reduce duplicate block reads.
--            // Not applicable to SELECT+LIMIT: pipeline.exchange() merges partitions
--            // with non-deterministic output order, which would destroy the sort
--            // order produced by Sort+Limit.
--            if self.enable_block_id_repartition {
--                if max_threads > 1
-+        match self.branch {
-+            RowFetchBranch::All => {
-+                // For MatchedOnly / NotMatchedOnly MERGE INTO, add block_id repartition before
-+                // RowFetch to reduce duplicate block reads.
-+                // Not applicable to SELECT+LIMIT: pipeline.exchange() merges partitions
-+                // with non-deterministic output order, which would destroy the sort
-+                // order produced by Sort+Limit.
-+                if self.enable_block_id_repartition
-+                    && max_threads > 1
-                     && builder
-                         .settings
-                         .get_enable_mutation_block_id_repartition()?
-@@ -205,26 +237,64 @@ impl IPhysicalPlan for RowFetch {
-                         Arc::new(BlockIdPartitionExchange::create(self.row_id_col_offset));
-                     builder.main_pipeline.exchange(max_threads, exchange)?;
-                 }
-+                builder.main_pipeline.add_transform(processor)?;
-```
-
-**File**: `src/query/service/src/physical_plans/physical_table_scan.rs` (modified, +7/-1)
-```diff
-@@ -541,7 +541,13 @@ impl PhysicalPlanBuilder {
-             Some(project_internal_columns)
-         };
- 
--        if scan.is_lazy_table {
-+        if scan.is_lazy_table
-+            || self
-+                .metadata
-+                .read()
-+                .row_id_index_by_table_index(scan.table_index)
-+                .is_some()
-+        {
-             let mut metadata = self.metadata.write();
-             metadata.set_table_source(scan.table_index, source.clone());
-         }
+@@ -16,5 +16,5 @@
+   - Unit tests: single-unit isolation or states SQL cannot produce (e.g. corrupted metadata)—never create tables, commit snapshots, or run full SQL.
+ - **Storage & Sandbox Verification**: Run `databend-query` verification, reproductions, and A/B benchmarks in a sandbox against real S3 (`[storage] type = "s3"`, using preconfigured `~/.aws/config` bucket/root/region without static keys; ask if unavailable), and clean up temporary S3 data afterward. State the storage backend and related-path non-regression results in PRs.
+ - **PRs**: Follow [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) and [`AI_POLICY.md`](AI_POLICY.md); fetch the current PR body before editing, preserve untouched sections/checkboxes, and clear placeholders before marking ready.
+-  - `## Summary` uses up to three compact blocks (1–2 sentence lead-in or 2–4 single-line bullets): (1) **What & Why**; (2) optional minimal synthetic **SQL** or **`Execution Paths (main vs this PR)` ASCII diagram** (only when pipeline/data-flow topology changes: `<= 12` lines of short `OpA -> OpB` tokens—no sentences, `Step N:` prose, or long parenthetical notes); (3) compact **`main` vs `This PR` table** (behavior diff or S3 latency/IO + non-regression).
++  - `## Summary` uses up to three compact blocks: (1) **What & Why** (1–2 sentence lead-in or 2–4 single-line bullets); (2) optional **`Execution Paths (main vs this PR)` ASCII diagram** when runtime plan/dataflow changes (`<= 12` lines, `<= 88` cols: start with a 1–2 line synthetic SQL scenario + scale, keep one abstraction level, and align `main` vs `this PR` stage-for-stage with data/count changes and short `[delta]` tags—no internal helper names, `Step N:` labels, or sentences; for SQL-surface-only changes, show a minimal synthetic SQL snippet instead); (3) compact **`main` vs `This PR` table** (behavior diff or S3 latency/IO + non-regression).
+   - Hard bans in `## Summary`: NO walls of prose (outside or inside diagrams), NO `Key Changes` / `Subsystems` / file-by-file diff lists, NO `Validation` / `Test Plan` command dumps, and NEVER include customer/org names or non-synthetic identifiers.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #21477** (2026-12-15): chore(ast): bump databend-common-ast to 0.3.0 and support stable Rust (@youngsofun)
-- **PR #21476** (2026-12-15): feat(query): width-aware CBO costing, unified MERGE source RowFetch, and in-place HLL fix (@bohutang)
-- **PR #21473** (closed): fix(query): keep failing predicates above rows that views hide (@KKould)
-- **PR #21472** (2026-12-15): fix(query): ignore count-min sketches whose shape does not match their counters (@KKould)
-- **PR #21470** (2026-12-15): refactor(query): reduce Parquet decoding and grouping overhead (@sundy-li)
-- **PR #21469** (2026-12-15): chore: deps: bump databend-meta to v260629.13.0 (@drmingdrmer)
+- **PR #21543** (2026-12-20): chore(query): remove local Python binding (bendpy), embedded_mode, and SessionType::Local (@bohutang)
+- **PR #21542** (2026-12-20): feat(query): skip local-probe mutation _row_id shuffle and track stored-value stream changes (@bohutang)
+- **PR #21541** (2026-12-20): docs: redesign README around analytics, search, incremental ETL, and AI agents (@bohutang)
+- **PR #21540** (2026-12-20): refactor(query): unify mutation planning and bitmap short-circuit matched evaluation (@bohutang)
+- **PR #21539** (2026-12-20): docs: ban verbose prose inside Execution Paths ASCII diagrams (@bohutang)
+- **PR #21537** (2026-12-20): feat(storage): single-pass dirty-page splice and precomputed plans for in-place patch (@bohutang)
 
 ---
 
@@ -1800,44 +2101,77 @@ loop stays linear in the bytes already read.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. storage): stop a disk cache reset from failing on a leftover deleted at the same
+## X. query): revoke ownership, policy references and tags of the table replaced by CT
 
 **RULE**:
-When implementing operations in `src/query/storages/common/cache/src/disk/disk_cache.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in databendlabs/databend. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/meta/api/src/api_impl/schema_api.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in databendlabs/databend. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `80abfa6b`: storage): stop a disk cache reset from failing on a leftover deleted at the same time. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f45fb375`: query): revoke ownership, policy references and tags of the table replaced by CTAS/CLONE REPLACE. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/query/storages/common/cache/src/disk/disk_cache.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/meta/api/src/api_impl/schema_api.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    // Left by a reset that did not get to delete it. The background deletion of an earlier
-    // cache over the same directory may be removing it at the same time.
-    match fs::remove_dir_all(&aside) {
-        Ok(()) => {}
-        Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
-        Err(e) => {
-            return Err(ErrorCode::StorageOther(format!(
-                "failed to remove disk cache {aside:?}: {e}"
-            )));
-        }
+    construct_table_reference_cleanup_operations(
+        kv_api,
+        tenant,
+        catalog_name,
+        db_id,
+        table_id,
+        &tb_meta,
+        txn,
+        mv_changes,
+    )
+    .await?;
+
+    // There must NOT be concurrent txn(b) that list-then-delete tables:
+    // Otherwise, (b) may not delete all of the tables, if this txn(a) is operating on some table.
+    // We guarantee there is no `(b)` so we do not have to assert db seq.
+    txn.condition.extend(vec![
+        // assert db_meta seq so that no other txn can delete this db
+        txn_cond_seq(&DatabaseId { db_id }, Eq, db_meta_seq),
+        // table is not changed
+        txn_cond_seq(&tbid, Eq, tb_meta_seq),
+    ]);
+
+    txn.if_then.extend(vec![
+        // update db_meta seq so that no other txn can delete this db
+        txn_put_pb(&DatabaseId { db_id }, &db_meta), // (db_id) -> db_meta
+        txn_put_pb(&tbid, &tb_meta),                 // (tenant, db_id, tb_id) -> tb_meta
+    ]);
+    if if_delete {
+        // still this table id
+        txn.condition
+            .push(txn_cond_seq(&dbid_tbname, Eq, tb_id_seq));
+        // (db_id, tb_name) -> tb_id
+        txn.if_then.push(txn_del(&dbid_tbname));
+    
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    if aside.exists() {
-        // Left by a reset that did not get to delete it.
-        fs::remove_dir_all(&aside).map_err(|e| {
-            ErrorCode::StorageOther(format!("failed to remove disk cache {aside:?}: {e}"))
-        })?;
+    // - The `table_meta.seq` condition below protects against concurrent modifications
+        // this table ID. The TableId seq condition below prevents a concurrent
+    // There must NOT be concurrent txn(b) that list-then-delete tables:
+    // Otherwise, (b) may not delete all of the tables, if this txn(a) is operating on some table.
+    // We guarantee there is no `(b)` so we do not have to assert db seq.
+    txn.condition.extend(vec![
+        // assert db_meta seq so that no other txn can delete this db
+        txn_cond_seq(&DatabaseId { db_id }, Eq, db_meta_seq),
+        // table is not changed
+        txn_cond_seq(&tbid, Eq, tb_meta_seq),
+    ]);
+
+    txn.if_then.extend(vec![
+        // update db_meta seq so that no other t
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `80abfa6b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f45fb375` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-20T23:16:02.335Z",
+  "last_updated": "2026-12-20T23:27:08.324Z",
   "total_records": 4541,
   "domains": {
     "A": {
@@ -11274,8 +11274,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "afdc4cc4aa6083cf4aea65c185671675c67ad9cbdb9e37af3b07ec6305fa9e87",
-      "created_at": "2026-12-20T22:22:07.276Z"
+      "content_hash": "6fa05a5b8a610ca5d3bdecc186747d68e850102f190a227e23c2868509ab9e51",
+      "created_at": "2026-12-20T23:27:08.324Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -18886,8 +18886,8 @@
       "title": "Content & Information Intelligence: zed-industries/zed Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zed-industries-zed-content-information-intelligence-zed-industries-zed-core-inva.md",
       "repository": "zed-industries/zed",
-      "content_hash": "7c0554f09a4dd468dd8a6cf5d1f68414c95f8d9da7cc59fdf91c2ab82efdb15c",
-      "created_at": "2026-12-19T05:52:39.649Z"
+      "content_hash": "3c8d8e86f70bab2da4e31f180f94daaf87b6bf8f6d6d0810e47d5cae58543d6f",
+      "created_at": "2026-12-20T23:26:47.748Z"
     },
     "domain_intelligence-content-information-intelligence-zed-industries-zed-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-zed-industries-zed-learnings-core-invariants",
@@ -18895,8 +18895,8 @@
       "title": "Content & Information Intelligence: zed-industries-zed-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zed-industries-zed-learnings-content-information-intelligence-zed-industries-zed.md",
       "repository": "zed-industries-zed-learnings",
-      "content_hash": "e5ff8acaf9ffa6f587e5688f6ded8e7df0c73edb49957371ebe4fc8270c12c32",
-      "created_at": "2026-12-19T05:52:50.890Z"
+      "content_hash": "6428e5cf2319fe1f38659f00511943fb3573d3e2f667929e38ca39bf21f12088",
+      "created_at": "2026-12-20T23:27:04.937Z"
     },
     "DOM-D-C9202D2F": {
       "record_id": "DOM-D-C9202D2F",
@@ -27111,8 +27111,8 @@
       "title": "Architecture Intelligence: databendlabs/databend Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-databendlabs-databend-architecture-intelligence-databendlabs-databend-core-invar.md",
       "repository": "databendlabs/databend",
-      "content_hash": "9680d221fd91c6413ec8034b51510a84db7d7f406883583e861118fb5382eb87",
-      "created_at": "2026-12-17T03:29:04.673Z"
+      "content_hash": "16918bd77b74def616073b07266717de4d33a08e7adfce1c3fbba9408d98e048",
+      "created_at": "2026-12-20T23:27:00.224Z"
     },
     "domain_intelligence-architecture-intelligence-databendlabs-databend-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-databendlabs-databend-learnings-core-invariants",
@@ -27120,8 +27120,8 @@
       "title": "Architecture Intelligence: databendlabs-databend-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-databendlabs-databend-learnings-architecture-intelligence-databendlabs-databend-.md",
       "repository": "databendlabs-databend-learnings",
-      "content_hash": "deda6897dc84c62caff8f724469aec8bba3cc205c39200636880230777acb119",
-      "created_at": "2026-12-15T22:15:32.318Z"
+      "content_hash": "1a6e545ed74350b3c323d99bdfdab6afbc2d6e1ef9a5386f5fc2d94722095b8b",
+      "created_at": "2026-12-20T23:27:06.480Z"
     },
     "domain_intelligence-architecture-intelligence-paradedb-paradedb-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-paradedb-paradedb-learnings-core-invariants",

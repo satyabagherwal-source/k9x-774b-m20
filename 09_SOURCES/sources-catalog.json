@@ -7493,10 +7493,10 @@
     "repository": "databendlabs/databend",
     "platform": "github",
     "sourceUrl": "https://github.com/databendlabs/databend",
-    "sourceVersion": "0b5901bc",
+    "sourceVersion": "050dc9a2",
     "license": "Apache-2.0",
-    "contentHash": "815c2bc41ff15c57833c0bf65b0e4803f028d96a065c9682982f5df76223924c",
-    "lastHarvestedAt": "2026-12-19T17:54:43.390Z",
+    "contentHash": "5968166e449acb5a83e337374c4d91eec87440b10afdfdfeb9f8b07467c7f981",
+    "lastHarvestedAt": "2026-12-20T23:26:59.560Z",
     "learningId": "learn-github-databendlabs-databend"
   },
   "atanunq-viu": {
@@ -7783,10 +7783,10 @@
     "repository": "zed-industries/zed",
     "platform": "github",
     "sourceUrl": "https://github.com/zed-industries/zed",
-    "sourceVersion": "ea378e1a",
+    "sourceVersion": "424843ec",
     "license": "NOASSERTION",
-    "contentHash": "c70e0fd5d3e96acc33426964049ef644d35cadc1c9e8c41acd196a69b8266667",
-    "lastHarvestedAt": "2026-12-19T05:52:38.977Z",
+    "contentHash": "5a5e36019b5b9d88246e7b297f4f533e72e775192b797279b538aa27701eb988",
+    "lastHarvestedAt": "2026-12-20T23:26:47.035Z",
     "learningId": "learn-github-zed-industries-zed"
   },
   "mohamedrejeb-compose-rich-editor": {

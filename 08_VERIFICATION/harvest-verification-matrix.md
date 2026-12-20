@@ -20649,3 +20649,5 @@
 | `CYCLE-20261220-CL2N` | `2026-12-20T23:03:25.871Z` | `biomejs/biome` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`08e703b3...`) |
 | `CYCLE-20261220-CRDM` | `2026-12-20T23:03:34.042Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15184` | Yes (`377e5f00...`) |
 | `CYCLE-20261220-SHHZ` | `2026-12-20T23:15:47.735Z` | `oxc-project/oxc` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15185` | Yes (`bcbb8ce6...`) |
+| `CYCLE-20261220-6M7J` | `2026-12-20T23:26:47.023Z` | `zed-industries/zed` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15186` | Yes (`5a5e3601...`) |
+| `CYCLE-20261220-6VVO` | `2026-12-20T23:26:59.556Z` | `databendlabs/databend` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15187` | Yes (`5968166e...`) |

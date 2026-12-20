@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-20T23:16:02.619Z",
+  "last_updated": "2026-12-20T23:27:08.609Z",
   "total_verified_learnings": 9376,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38925,
+  "total_items": 38931,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "afdc4cc4aa6083cf4aea65c185671675c67ad9cbdb9e37af3b07ec6305fa9e87",
+      "content_hash": "6fa05a5b8a610ca5d3bdecc186747d68e850102f190a227e23c2868509ab9e51",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T22:22:07.276Z"
+      "persisted_at": "2026-12-20T23:27:08.324Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "49390f43d17c50dc9b70d3c37a7abea1b00f5d4b4690374c7566463b34550333",
+      "content_hash": "06ea73a40c6cd890c7be4d9813b071357aaa870bceab3823580fe36e1aeea9cd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T22:22:07.804Z"
+      "persisted_at": "2026-12-20T23:27:08.609Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -220738,8 +220738,8 @@
       "slug": "databendlabs-databend",
       "platform": "github",
       "source_url": "https://github.com/databendlabs/databend",
-      "source_version": "0b5901bc",
-      "content_hash": "815c2bc41ff15c57833c0bf65b0e4803f028d96a065c9682982f5df76223924c",
+      "source_version": "050dc9a2",
+      "content_hash": "5968166e449acb5a83e337374c4d91eec87440b10afdfdfeb9f8b07467c7f981",
       "dossier_path": "07_PROJECT_LEARNING/databendlabs-databend-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/databendlabs-databend-learnings.md",
       "promoted_rules": [
@@ -220922,6 +220922,11 @@
           "number": 15018,
           "title": "harden table rewrites and rewrite only what ALTER changes",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15187,
+          "title": "revoke ownership, policy references and tags of the table replaced by CT",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -220929,7 +220934,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T17:54:42.901Z",
+      "verified_at": "2026-12-20T23:26:59.154Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -220983,10 +220988,10 @@
       "relative_path": "08_VERIFICATION/databendlabs-databend-verification-protocol-empirical-defect-shield-for-databend.md",
       "title": "Verification Protocol: Empirical Defect Shield for databendlabs/databend",
       "repository": "databendlabs/databend",
-      "source_version": "0b5901bc",
-      "content_hash": "0869019350b730c8a86d10cf711f3a10454fa70908e00297566373585093a2db",
+      "source_version": "050dc9a2",
+      "content_hash": "561004d3e76dc8e995b5926c891c324b66f11d46224dd4a72aa00f2b1abf87b8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T17:54:44.791Z"
+      "persisted_at": "2026-12-20T23:27:00.628Z"
     },
     "learn-huggingface-google-t5-t5-small": {
       "learning_id": "learn-huggingface-google-t5-t5-small",
@@ -244203,8 +244208,8 @@
       "slug": "zed-industries-zed",
       "platform": "github",
       "source_url": "https://github.com/zed-industries/zed",
-      "source_version": "ea378e1a",
-      "content_hash": "c70e0fd5d3e96acc33426964049ef644d35cadc1c9e8c41acd196a69b8266667",
+      "source_version": "424843ec",
+      "content_hash": "5a5e36019b5b9d88246e7b297f4f533e72e775192b797279b538aa27701eb988",
       "dossier_path": "07_PROJECT_LEARNING/zed-industries-zed-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zed-industries-zed-learnings.md",
       "promoted_rules": [
@@ -244337,6 +244342,11 @@
           "number": 14907,
           "title": "relative line numbers across folded excerpts",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15186,
+          "title": "Mouse cell selection and drag-to-select",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -244344,7 +244354,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T05:52:38.616Z",
+      "verified_at": "2026-12-20T23:26:46.589Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -244386,10 +244396,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zed-industries-zed-content-information-intelligence-zed-industries-zed-core-inva.md",
       "title": "Content & Information Intelligence: zed-industries/zed Core Invariants",
       "repository": "zed-industries/zed",
-      "source_version": "ea378e1a",
-      "content_hash": "7c0554f09a4dd468dd8a6cf5d1f68414c95f8d9da7cc59fdf91c2ab82efdb15c",
+      "source_version": "424843ec",
+      "content_hash": "3c8d8e86f70bab2da4e31f180f94daaf87b6bf8f6d6d0810e47d5cae58543d6f",
       "domain_letter": "I",
-      "persisted_at": "2026-12-19T05:52:39.649Z"
+      "persisted_at": "2026-12-20T23:26:47.748Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zed-industries-zed": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zed-industries-zed",
@@ -244398,10 +244408,10 @@
       "relative_path": "08_VERIFICATION/zed-industries-zed-verification-protocol-empirical-defect-shield-for-zed-industr.md",
       "title": "Verification Protocol: Empirical Defect Shield for zed-industries/zed",
       "repository": "zed-industries/zed",
-      "source_version": "ea378e1a",
-      "content_hash": "7d1dbca25f882af2f06bec33c6adaffd8640f49f6e60f192e5320eae8d2cef35",
+      "source_version": "424843ec",
+      "content_hash": "204f540dedf901cda37a858f8f8e45822661883f2229234e75ccd5ddf687ac87",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T05:52:39.993Z"
+      "persisted_at": "2026-12-20T23:26:48.086Z"
     },
     "candidate_directive-gpui_web-fix-safe-area-insets-under-a-strict-style-csp": {
       "item_id": "candidate_directive-gpui_web-fix-safe-area-insets-under-a-strict-style-csp",
@@ -244423,9 +244433,9 @@
       "title": "Content & Information Intelligence: zed-industries-zed-learnings Core Invariants",
       "repository": "zed-industries-zed-learnings",
       "source_version": "HEAD",
-      "content_hash": "e5ff8acaf9ffa6f587e5688f6ded8e7df0c73edb49957371ebe4fc8270c12c32",
+      "content_hash": "6428e5cf2319fe1f38659f00511943fb3573d3e2f667929e38ca39bf21f12088",
       "domain_letter": "I",
-      "persisted_at": "2026-12-19T05:52:50.890Z"
+      "persisted_at": "2026-12-20T23:27:04.937Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zed-industries-zed-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zed-industries-zed-learnings",
@@ -244435,9 +244445,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zed-industries-zed-learnings",
       "repository": "zed-industries-zed-learnings",
       "source_version": "HEAD",
-      "content_hash": "a300292285b63fb4756eb984c28bd3badd91cb2df777b067e7be9bd4d1a03d87",
+      "content_hash": "7c13ce35d4d0e6a195990ece537d67f2109837f3a56139558e27896fe06a3dec",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T05:52:51.176Z"
+      "persisted_at": "2026-12-20T23:27:05.204Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-mudler-locate-anything-cpp-gguf-learnings-cor": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-mudler-locate-anything-cpp-gguf-learnings-cor",
@@ -263816,9 +263826,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for databendlabs-databend-learnings",
       "repository": "databendlabs-databend-learnings",
       "source_version": "HEAD",
-      "content_hash": "a4a66f315ccfd631b33a60b5391ab5c8e74356ba43e9a9a75cd496cbe51e1222",
+      "content_hash": "e4a33ac8c89237ffa384d2db8fab3a421e2b436e598c5a79b25a3e59448c6d40",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T17:54:53.275Z"
+      "persisted_at": "2026-12-20T23:27:06.808Z"
     },
     "learn-huggingface-abiray-minimax-h3-image-gguf": {
       "learning_id": "learn-huggingface-abiray-minimax-h3-image-gguf",
@@ -281930,10 +281940,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-databendlabs-databend-architecture-intelligence-databendlabs-databend-core-invar.md",
       "title": "Architecture Intelligence: databendlabs/databend Core Invariants",
       "repository": "databendlabs/databend",
-      "source_version": "b6035f0e",
-      "content_hash": "9680d221fd91c6413ec8034b51510a84db7d7f406883583e861118fb5382eb87",
+      "source_version": "050dc9a2",
+      "content_hash": "16918bd77b74def616073b07266717de4d33a08e7adfce1c3fbba9408d98e048",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T03:29:04.673Z"
+      "persisted_at": "2026-12-20T23:27:00.224Z"
     },
     "candidate_directive-client-decide-the-reasoning-dialect-by-endpoint-not-by-model-id": {
       "item_id": "candidate_directive-client-decide-the-reasoning-dialect-by-endpoint-not-by-model-id",
@@ -281979,9 +281989,9 @@
       "title": "Architecture Intelligence: databendlabs-databend-learnings Core Invariants",
       "repository": "databendlabs-databend-learnings",
       "source_version": "HEAD",
-      "content_hash": "deda6897dc84c62caff8f724469aec8bba3cc205c39200636880230777acb119",
+      "content_hash": "1a6e545ed74350b3c323d99bdfdab6afbc2d6e1ef9a5386f5fc2d94722095b8b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T22:15:32.318Z"
+      "persisted_at": "2026-12-20T23:27:06.480Z"
     },
     "rule-8792": {
       "learning_id": "rule-8792",
@@ -542509,13 +542519,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-VG42-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-72CT-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "0a82bb22f9ea00ced643f5e59aa5256223241f835553b72a5f717f0bb0bb41ce",
+      "content_hash": "80e1ee86d60417d5760f4b27a28ea5281e800b27f348e68eb2bb47dee45357a4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T22:22:06.676Z"
+      "persisted_at": "2026-12-20T23:27:07.958Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -546680,6 +546690,82 @@
       "content_hash": "2a05f615b01a3488ae2c40a77b9139540dfb7a7e1f66ce5a6202ad2602ac1cfe",
       "domain_letter": "H",
       "persisted_at": "2026-12-20T23:15:58.708Z"
+    },
+    "rule-15186": {
+      "learning_id": "rule-15186",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15186,
+      "title": "Mouse cell selection and drag-to-select",
+      "source_url": "https://github.com/zed-industries/zed",
+      "source_version": "424843ec",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T23:26:46.589Z"
+    },
+    "candidate_directive-mouse-cell-selection-and-drag-to-select": {
+      "item_id": "candidate_directive-mouse-cell-selection-and-drag-to-select",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6MJJ-mouse-cell-selection-and-drag-to-select.md",
+      "title": "Mouse cell selection and drag-to-select",
+      "repository": "zed-industries/zed",
+      "source_version": "424843ec",
+      "content_hash": "41137e49af0f6811eb4a6cfa8f128cf7a1b213cd1406a14c7960d9bec0260a69",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-20T23:26:47.456Z"
+    },
+    "rule-15187": {
+      "learning_id": "rule-15187",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15187,
+      "title": "revoke ownership, policy references and tags of the table replaced by CT",
+      "source_url": "https://github.com/databendlabs/databend",
+      "source_version": "050dc9a2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T23:26:59.154Z"
+    },
+    "candidate_directive-revoke-ownership-policy-references-and-tags-of-the-table-replaced-by-ct": {
+      "item_id": "candidate_directive-revoke-ownership-policy-references-and-tags-of-the-table-replaced-by-ct",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6W5S-revoke-ownership-policy-references-and-tags-of-the-table-replaced-by-ct.md",
+      "title": "revoke ownership, policy references and tags of the table replaced by CT",
+      "repository": "databendlabs/databend",
+      "source_version": "050dc9a2",
+      "content_hash": "6c6e2574ba93a9e7f4555cef3c4bea0dee9b6d7660a150afe67318a41c935b96",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-20T23:26:59.921Z"
+    },
+    "candidate_directive-tabular_data_preview-mouse-cell-selection-and-drag-to-select": {
+      "item_id": "candidate_directive-tabular_data_preview-mouse-cell-selection-and-drag-to-select",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6ZR5-tabular_data_preview-mouse-cell-selection-and-drag-to-select.md",
+      "title": "tabular_data_preview: Mouse cell selection and drag-to-select",
+      "repository": "zed-industries-zed-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a42ca6c8d68833d8e455d43afa29c16da72797e3200bd8778be5e84b0c24db23",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-20T23:27:04.581Z"
+    },
+    "candidate_directive-query-revoke-ownership-policy-references-and-tags-of-the-table-replaced-by-ct": {
+      "item_id": "candidate_directive-query-revoke-ownership-policy-references-and-tags-of-the-table-replaced-by-ct",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-70YX-query-revoke-ownership-policy-references-and-tags-of-the-table-replaced-by-ct.md",
+      "title": "query): revoke ownership, policy references and tags of the table replaced by CT",
+      "repository": "databendlabs-databend-learnings",
+      "source_version": "HEAD",
+      "content_hash": "54685a5ec0094aa74fa080316c860764d936bd3339936330745b9ea746a50b1b",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-20T23:27:06.154Z"
     }
   },
   "ai-builder-brain": {
