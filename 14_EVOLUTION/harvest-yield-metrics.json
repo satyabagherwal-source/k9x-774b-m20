@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T02:20:19.874Z",
-  "total_cycles_completed": 19269,
-  "total_learnings_persisted": 19269,
-  "total_rules_promoted": 16308,
+  "last_updated": "2026-12-20T02:32:46.202Z",
+  "total_cycles_completed": 19272,
+  "total_learnings_persisted": 19272,
+  "total_rules_promoted": 16310,
   "history": [
-    {
-      "timestamp": "2026-12-19T07:50:29.234Z",
-      "repository": "hexgrad/Kokoro-82M",
-      "learningId": "learn-huggingface-hexgrad-kokoro-82m",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T07:50:44.055Z",
-      "repository": "oracle-devrel/oracle-ai-developer-hub",
-      "learningId": "learn-github-oracle-devrel-oracle-ai-developer-hub",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T07:50:47.143Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T08:10:51.697Z",
       "repository": "meta-llama/Meta-Llama-3-8B",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-20T02:20:19.874Z",
       "repository": "streetwriters/notesnook",
       "learningId": "learn-github-streetwriters-notesnook",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T02:32:28.832Z",
+      "repository": "AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
+      "learningId": "learn-huggingface-atomicchat-qwen-image-2-1-turbo-uncensored-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T02:32:36.227Z",
+      "repository": "callstack/react-native-paper",
+      "learningId": "learn-github-callstack-react-native-paper",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T02:32:46.202Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

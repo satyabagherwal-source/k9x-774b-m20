@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-20T02:20:30.535Z",
+  "last_updated": "2026-12-20T02:32:55.476Z",
   "total_verified_learnings": 9370,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38610,
+  "total_items": 38615,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -220559,8 +220559,8 @@
       "slug": "callstack-react-native-paper",
       "platform": "github",
       "source_url": "https://github.com/callstack/react-native-paper",
-      "source_version": "adcc953d",
-      "content_hash": "49b610e3ff0c43a9a2f88c4d05c385e5b70aecd61df7d6d79fe6939af61963c9",
+      "source_version": "0df5e655",
+      "content_hash": "51f0149bf002c372f3d71a4db7249c04883e11b8e2d664987d63143e834f4a58",
       "dossier_path": "07_PROJECT_LEARNING/callstack-react-native-paper-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/callstack-react-native-paper-learnings.md",
       "promoted_rules": [
@@ -220613,6 +220613,11 @@
           "number": 14459,
           "title": "fill four migration and testing guide gaps",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15077,
+          "title": "!: always draw RadioButton's own pressed layer",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -220620,7 +220625,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T18:01:19.559Z",
+      "verified_at": "2026-12-20T02:32:35.765Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -220648,10 +220653,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-callstack-react-native-paper-design-intelligence-callstack-react-native-paper-co.md",
       "title": "Design Intelligence: callstack/react-native-paper Core Invariants",
       "repository": "callstack/react-native-paper",
-      "source_version": "adcc953d",
-      "content_hash": "198a234e84423b311cf48bc6380ee9df0f77cb5bf5a7fcad9034d5e242902bf1",
+      "source_version": "0df5e655",
+      "content_hash": "cbf4ed222162adeebd7373aba96ed9c6ae82fde62bb1667df7e5cf82a99fcc73",
       "domain_letter": "F",
-      "persisted_at": "2026-12-16T18:01:20.634Z"
+      "persisted_at": "2026-12-20T02:32:37.011Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-callstack-react-native-paper": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-callstack-react-native-paper",
@@ -220660,10 +220665,10 @@
       "relative_path": "08_VERIFICATION/callstack-react-native-paper-verification-protocol-empirical-defect-shield-for-c.md",
       "title": "Verification Protocol: Empirical Defect Shield for callstack/react-native-paper",
       "repository": "callstack/react-native-paper",
-      "source_version": "adcc953d",
-      "content_hash": "21a26b76e365837603d4a819c75f8c2fb889a4aee3054c67a8b6b75f2ce75b93",
+      "source_version": "0df5e655",
+      "content_hash": "794e281f065bd41250d7fac5eaab8b7df5c35f0803f0afc021a910a736524cbe",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T18:01:20.988Z"
+      "persisted_at": "2026-12-20T02:32:37.410Z"
     },
     "learn-github-databendlabs-databend": {
       "learning_id": "learn-github-databendlabs-databend",
@@ -221017,9 +221022,9 @@
       "title": "Design Intelligence: callstack-react-native-paper-learnings Core Invariants",
       "repository": "callstack-react-native-paper-learnings",
       "source_version": "HEAD",
-      "content_hash": "20fec32c01de7e3eb217c32658af6dbcf25c81f10bcbae42d306a30582443cec",
+      "content_hash": "a2b93f07bee05f3e66bd296b5c27f4c80bf17b812577a0d783f22b190d44b404",
       "domain_letter": "F",
-      "persisted_at": "2026-12-16T18:02:10.932Z"
+      "persisted_at": "2026-12-20T02:32:52.589Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-callstack-react-native-paper-l": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-callstack-react-native-paper-l",
@@ -221029,9 +221034,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for callstack-react-native-paper-learnings",
       "repository": "callstack-react-native-paper-learnings",
       "source_version": "HEAD",
-      "content_hash": "4e78e911029fe75e418c56c11f9a33beb9671559b134f06cbe54a6590c1754ab",
+      "content_hash": "91f72a718833f9aff77bbf3188c64f6a87d602dec538e8c609ac60d0232d20f4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T18:02:11.288Z"
+      "persisted_at": "2026-12-20T02:32:52.894Z"
     },
     "learn-github-xudong-huang-may": {
       "learning_id": "learn-github-xudong-huang-may",
@@ -238211,8 +238216,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "214c2eac",
-      "content_hash": "0e3b4e9fc7923b538554ff82680c2ccb114982feb5eb6813da5aa1c3aed17b24",
+      "source_version": "d4e345d8",
+      "content_hash": "72b4c98606996e394b947d4311577b845cbe5c66628e2ce943d2f263eed88a90",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -238935,6 +238940,11 @@
           "number": 15047,
           "title": "Put the instruction datasets in the ARC agent's context",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15078,
+          "title": "Draft NUC 241 Abbreviated Combined Comparisons",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -238942,7 +238952,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T01:36:33.905Z",
+      "verified_at": "2026-12-20T02:32:45.685Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238996,10 +239006,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "214c2eac",
-      "content_hash": "406d8d602b8cca777592288019cf24afe66e74881aca3ef294ecfdedd02cec7f",
+      "source_version": "d4e345d8",
+      "content_hash": "7cbaac2ced92da5cba6fef6af3f618c25dbdf0a681a832a2d965f20e6fda4c0a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T01:36:36.167Z"
+      "persisted_at": "2026-12-20T02:32:47.718Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -240589,9 +240599,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "57bed1a3b88f95e6229e5c272a85e68520684a68e16fac4e229f1c831cfedde8",
+      "content_hash": "e6682093252f72008a52b28aa08f7c1cd51843cda5a0b0d34d482cf0debe251d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T01:36:55.873Z"
+      "persisted_at": "2026-12-20T02:32:55.476Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -241160,10 +241170,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "214c2eac",
-      "content_hash": "1870d8cd36911308f458e328e3a1e19908f1459a1709bf2dec52785c75449687",
+      "source_version": "d4e345d8",
+      "content_hash": "365f660f334ddc89db22357f3057fa4521270ee960adfe12586f908a7e49785b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T01:36:35.355Z"
+      "persisted_at": "2026-12-20T02:32:46.991Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -241185,9 +241195,9 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "2d3d5a62b4f055efdd1596576179ddefdd5ddfef8b54a441d0e1bee41cc59b88",
+      "content_hash": "8ae3e34f10f382d7ae295f9ef950a18ad96cf2b5be46ba2c9e9c9fcefd213086",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T01:36:55.078Z"
+      "persisted_at": "2026-12-20T02:32:54.916Z"
     },
     "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
@@ -253410,7 +253420,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
       "source_version": "hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf",
-      "content_hash": "29bc39f6b855ecaa87a60442889876a6d786f43698f7cd4bab657dc9535bdedd",
+      "content_hash": "9c0e1a9881e5469ee0212c84e77540dccdf2f44124a24828b2613485ff441661",
       "dossier_path": "07_PROJECT_LEARNING/hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf-learnings.md",
       "promoted_rules": [
@@ -253430,7 +253440,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T10:21:09.301Z",
+      "verified_at": "2026-12-20T02:32:28.333Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -253447,9 +253457,9 @@
       "title": "Research & Knowledge Intelligence: AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF Core Invariants",
       "repository": "AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
       "source_version": "hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf",
-      "content_hash": "2d15a3b87dcf741f3b124bbfd25cb75b87f69ca13b3ddd599089b1a0a2776313",
+      "content_hash": "82aa36c61f8a4978e1bf963259c64ee96dcbcbe8009a4df081440af95d0b940b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T14:40:52.042Z"
+      "persisted_at": "2026-12-20T02:32:29.242Z"
     },
     "learn-github-sharkdp-fd": {
       "learning_id": "learn-github-sharkdp-fd",
@@ -253745,9 +253755,9 @@
       "title": "Research & Knowledge Intelligence: hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf-learnings Core Invariants",
       "repository": "hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "eecb85731eca7d0c36ca2b12d6a5a066ca1fce834991b6cc6e407bf551eda349",
+      "content_hash": "d9eabb2d23997a1e9cfdeb560a130ba505c48a98b6ecd39efaadab9749737c26",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T14:41:08.326Z"
+      "persisted_at": "2026-12-20T02:32:51.289Z"
     },
     "candidate_directive-build-update-gradle-wrapper-to-9-9-1": {
       "item_id": "candidate_directive-build-update-gradle-wrapper-to-9-9-1",
@@ -371871,10 +371881,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "214c2eac",
-      "content_hash": "12cd41a44cf0ceccb3b3707aec8d0fa002bded7a5a7f91d8bd900103bc571192",
+      "source_version": "d4e345d8",
+      "content_hash": "0c44f12cb5a405562870f0eba140ad90739aa26ded8ac1031f8087f346d1626b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T01:36:35.791Z"
+      "persisted_at": "2026-12-20T02:32:47.361Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -541882,9 +541892,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "96d043286ad547ae5303ecba6bad3a8e4e9e874172fa3f1101c920a2dd162428",
+      "content_hash": "72c829a22c46f02237b3c4d3e6277dbf236841c1ac13fdb31bba8ecc2959bb5b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T01:36:55.497Z"
+      "persisted_at": "2026-12-20T02:32:55.208Z"
     },
     "learn-github-zseven-w-op-studio": {
       "learning_id": "learn-github-zseven-w-op-studio",
@@ -542068,6 +542078,70 @@
       "content_hash": "c1d5df31f93e57140c3f7cd42df57620d4ec174cfd7f51dc3bb4b05a80965086",
       "domain_letter": "D",
       "persisted_at": "2026-12-20T02:20:26.856Z"
+    },
+    "rule-15077": {
+      "learning_id": "rule-15077",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15077,
+      "title": "!: always draw RadioButton's own pressed layer",
+      "source_url": "https://github.com/callstack/react-native-paper",
+      "source_version": "0df5e655",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T02:32:35.765Z"
+    },
+    "candidate_directive-always-draw-radiobutton-s-own-pressed-layer": {
+      "item_id": "candidate_directive-always-draw-radiobutton-s-own-pressed-layer",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DQMP-always-draw-radiobutton-s-own-pressed-layer.md",
+      "title": "!: always draw RadioButton's own pressed layer",
+      "repository": "callstack/react-native-paper",
+      "source_version": "0df5e655",
+      "content_hash": "6b72fee9a08933b319dcff88174c37a99c3f3e5bee33d042f1ad6a6740b5ee21",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-20T02:32:36.627Z"
+    },
+    "rule-15078": {
+      "learning_id": "rule-15078",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15078,
+      "title": "Draft NUC 241 Abbreviated Combined Comparisons",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "d4e345d8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T02:32:45.685Z"
+    },
+    "candidate_directive-draft-nuc-241-abbreviated-combined-comparisons": {
+      "item_id": "candidate_directive-draft-nuc-241-abbreviated-combined-comparisons",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-E4GA-draft-nuc-241-abbreviated-combined-comparisons.md",
+      "title": "Draft NUC 241 Abbreviated Combined Comparisons",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0b18ee1c51f6ac0dbbbb9b6e56b2c2ba27cb0db70f7c64dab7f146c83a38dbc8",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T02:32:54.543Z"
+    },
+    "candidate_directive-radio-button-always-draw-radiobutton-s-own-pressed-layer": {
+      "item_id": "candidate_directive-radio-button-always-draw-radiobutton-s-own-pressed-layer",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-E2NM-radio-button-always-draw-radiobutton-s-own-pressed-layer.md",
+      "title": "radio-button)!: always draw RadioButton's own pressed layer",
+      "repository": "callstack-react-native-paper-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1e9664cd55716df16f2e79cb0fbbba0e37158b7812cd1e8e088bd3a3bfb107e5",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-20T02:32:52.211Z"
     }
   },
   "ai-builder-brain": {

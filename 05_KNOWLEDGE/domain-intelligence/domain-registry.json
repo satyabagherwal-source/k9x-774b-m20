@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-20T02:20:30.060Z",
+  "last_updated": "2026-12-20T02:32:54.916Z",
   "total_records": 4502,
   "domains": {
     "A": {
@@ -13482,8 +13482,8 @@
       "title": "Design Intelligence: callstack/react-native-paper Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-callstack-react-native-paper-design-intelligence-callstack-react-native-paper-co.md",
       "repository": "callstack/react-native-paper",
-      "content_hash": "198a234e84423b311cf48bc6380ee9df0f77cb5bf5a7fcad9034d5e242902bf1",
-      "created_at": "2026-12-16T18:01:20.634Z"
+      "content_hash": "cbf4ed222162adeebd7373aba96ed9c6ae82fde62bb1667df7e5cf82a99fcc73",
+      "created_at": "2026-12-20T02:32:37.011Z"
     },
     "domain_intelligence-technical-construction-intelligence-databendlabs-databend-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-databendlabs-databend-core-invariants",
@@ -13569,8 +13569,8 @@
       "title": "Design Intelligence: callstack-react-native-paper-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-callstack-react-native-paper-learnings-design-intelligence-callstack-react-nativ.md",
       "repository": "callstack-react-native-paper-learnings",
-      "content_hash": "20fec32c01de7e3eb217c32658af6dbcf25c81f10bcbae42d306a30582443cec",
-      "created_at": "2026-12-16T18:02:10.932Z"
+      "content_hash": "a2b93f07bee05f3e66bd296b5c27f4c80bf17b812577a0d783f22b190d44b404",
+      "created_at": "2026-12-20T02:32:52.589Z"
     },
     "domain_intelligence-architecture-intelligence-xudong-huang-may-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-xudong-huang-may-core-invariants",
@@ -18265,8 +18265,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "1870d8cd36911308f458e328e3a1e19908f1459a1709bf2dec52785c75449687",
-      "created_at": "2026-12-20T01:36:35.355Z"
+      "content_hash": "365f660f334ddc89db22357f3057fa4521270ee960adfe12586f908a7e49785b",
+      "created_at": "2026-12-20T02:32:46.991Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18325,8 +18325,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "2d3d5a62b4f055efdd1596576179ddefdd5ddfef8b54a441d0e1bee41cc59b88",
-      "created_at": "2026-12-20T01:36:55.078Z"
+      "content_hash": "8ae3e34f10f382d7ae295f9ef950a18ad96cf2b5be46ba2c9e9c9fcefd213086",
+      "created_at": "2026-12-20T02:32:54.916Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -20753,8 +20753,8 @@
       "title": "Research & Knowledge Intelligence: AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-atomicchat-qwen-image-2-1-turbo-uncensored-gguf-research-knowledge-intelligen.md",
       "repository": "AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
-      "content_hash": "2d15a3b87dcf741f3b124bbfd25cb75b87f69ca13b3ddd599089b1a0a2776313",
-      "created_at": "2026-12-12T14:40:52.042Z"
+      "content_hash": "82aa36c61f8a4978e1bf963259c64ee96dcbcbe8009a4df081440af95d0b940b",
+      "created_at": "2026-12-20T02:32:29.242Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-core-invariants",
@@ -20798,8 +20798,8 @@
       "title": "Research & Knowledge Intelligence: hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-atomicchat-qwen-image-2-1-turbo-uncensored-gguf-learnings-research-knowledge-.md",
       "repository": "hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf-learnings",
-      "content_hash": "eecb85731eca7d0c36ca2b12d6a5a066ca1fce834991b6cc6e407bf551eda349",
-      "created_at": "2026-12-12T14:41:08.326Z"
+      "content_hash": "d9eabb2d23997a1e9cfdeb560a130ba505c48a98b6ecd39efaadab9749737c26",
+      "created_at": "2026-12-20T02:32:51.289Z"
     },
     "domain_intelligence-architecture-intelligence-mikepenz-aboutlibraries-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mikepenz-aboutlibraries-learnings-core-invariants",

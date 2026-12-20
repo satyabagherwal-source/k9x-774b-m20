@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/callstack-react-native-paper-learnings.md`  
 > **Source**: github ([https://github.com/callstack/react-native-paper](https://github.com/callstack/react-native-paper))  
-> **Source Version**: `adcc953d`  
+> **Source Version**: `0df5e655`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T18:01:18.189Z  
+> **Timestamp**: 2026-12-20T02:32:34.440Z  
 > **Learning ID**: `learn-github-callstack-react-native-paper`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/callstack-react-native-paper-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/callstack/react-native-paper](https://github.com/callstack/react-native-paper))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T18:01:18.183Z  
+> **Harvest Timestamp**: 2026-12-20T02:32:34.435Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Material Design for React Native (Android & iOS)
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 14514 stars
+- **Stars / Engagement**: 14519 stars
 
 ---
 
@@ -983,60 +983,92 @@ export const getButtonColors = ({
 
 ```
 
-### Core Architecture Module: `src/components/Card/utils.tsx`
+### Core Architecture Module: `src/components/Card/utils.ts`
 ```
-import type { ColorValue, StyleProp, ViewStyle } from 'react-native';
+import type { ColorValue } from 'react-native';
 
-import type { InternalTheme } from '../../theme/types';
+import { CardTokens } from './tokens';
+import type { CardState, CardVariant } from './tokens';
+import { tokens as systemTokens } from '../../theme/tokens';
+import type { Elevation, InternalTheme } from '../../theme/types';
 
-type CardMode = 'elevated' | 'outlined' | 'contained';
+const { opacity } = systemTokens.md.sys.state;
 
-export type CardActionChildProps = {
-  mode?: string;
-  style?: StyleProp<ViewStyle>;
+export type CardStateFlags = {
+  disabled?: boolean;
+  dragged?: boolean;
+  pressed?: boolean;
+  focused?: boolean;
+  hovered?: boolean;
 };
 
-const getBorderColor = ({ theme }: { theme: InternalTheme }) => {
-  return theme.colors.outline;
-};
-
-const getBackgroundColor = ({
-  theme,
-  isMode,
-}: {
+export type ResolveCardVisualsOptions = CardStateFlags & {
   theme: InternalTheme;
-  isMode: (mode: CardMode) => boolean;
-}) => {
-  const { colors } = theme;
-  if (isMode('contained')) {
-    return colors.surfaceVariant;
-  }
-  if (isMode('outlined')) {
-    return colors.surface;
-  }
-  return undefined;
+  variant: CardVariant;
+  elevation?: Elevation;
 };
 
-export const getCardColors = ({
+export type CardVisuals = {
+  state: CardState;
+  containerColor: ColorValue;
+  containerOpacity: number;
+  /**
+   * The variant's enabled container color. A disabled Card paints it under
+   * the faded `containerColor`, as Compose composites the disabled color over
+   * the normal one, so the Card stays opaque.
+   */
+  baseContainerColor: ColorValue;
+  outlineColor: ColorValue;
+  outlineOpacity: number;
+  outlineWidth: 0 | 1;
+  elevation: Elevation;
+  shape: number;
+  stateLayerColor: ColorValue;
+  stateLayerOpacity: number;
+  contentOpacity: number;
+};
+
+export const resolveCardVisuals = ({
   theme,
-  mode,
-}: {
-  theme: InternalTheme;
-  mode: CardMode;
-}): {
-  backgroundColor: ColorValue | undefined;
-  borderColor: ColorValue;
-} => {
-  const isMode = (modeToCompare: CardMode) => {
-    return mode === modeToCompare;
-  };
+  variant,
+  elevation: customElevation,
+  disabled = false,
+  dragged = false,
+  pressed = false,
+  focused = false,
+  hovered = false,
+}: ResolveCardVisualsOptions): CardVisuals => {
+  const state: CardState = disabled
+    ? 'disabled'
+    : dragged
+      ? 'dragged'
+      : pressed
+        ? 'pressed'
+        : focused
+          ? 'focused'
+          : hovered
+            ? 'hovered'
+            : 'enabled';
+  const stateTokens = CardTokens[variant][state];
 
   return {
-    backgroundColor: getBackgroundColor({
-      theme,
-      isMode,
-    }),
-    borderColor: getBorderColor({ theme }),
+    state,
+    containerColor: theme.colors[stateTokens.containerColor],
+    containerOpacity: stateTokens.containerOpacity,
+    baseContainerColor:
+      theme.colors[CardTokens[variant].enabled.containerColor],
+    outlineColor: theme.colors[stateTokens.outlineColor],
+    outlineOpacity: stateTokens.outlineOpacity,
+    outlineWidth: stateTokens.outlineWidth,
+    elevation:
+      variant === 'elevated' && state === 'enabled' && customElevation != null
+        ? customElevation
+        : stateTokens.elevation,
+    shape: theme.shapes.corner.medium,
+    stateLayerColor: theme.colors.onSurface,
+    stateLayerOpacity: stateTokens.stateLayerOpacity,
+    // Compose dims disabled Card content to the content color at 38%.
+    contentOpacity: state === 'disabled' ? opacity.disabled : 1,
   };
 };
 
@@ -1646,997 +1678,342 @@ export const DialogTitleIdContext = React.createContext<string | undefined>(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8a2111af` (2026-12-14)
-**Commit Message**: docs: fill four migration and testing guide gaps (#5386)
+### Incident Patch 1: `c719e612` (2026-12-18)
+**Commit Message**: fix(radio-button)!: always draw RadioButton's own pressed layer (#5424)
 
-Fills four gaps in the 6.x guides that show up when moving a 5.x app. Nothing changes in the code.
+RadioButton no longer hands its press to the platform ripple or highlight when a caller passes `rippleColor` (any platform), `background` (Android) or `underlayColor` (iOS). That press covered the 48dp target instead of the 40dp state layer. RadioButton now always draws its own Material 3 pressed state layer and ignores the three props, as Checkbox does. The props stay in the type, so no app fails to type check, and `rippleEffectEnabled: false` still turns the pressed layer off. Follow-up to #5007.
 
-- Migration: the `extraLarge` row of the `roundness` table names the 6.x Searchbar mode, `contained`, instead of `bar`.
-- Migration and Ripple effect: `rippleColor` can't make the pressed layer stronger than 0.10. To keep a stronger 5.x ripple, pass `underlayColor` on iOS and a `background` with its own `alpha` on Android (on React Native 0.85 or older, the `alpha` goes into the color). On web there is no way.
-- Testing: apps on Gesture Handler 3 mock Worklets in a `setupFiles` file, or every test that loads Gesture Handler fails with `getUIRuntimeHolder is not supported on web`.
-- Testing: add Paper's packages to the app's own `transformIgnorePatterns` instead of replacing it, so packages such as `@react-navigation/native` keep being transformed.
+BREAKING CHANGE: RadioButton ignores `rippleColor`, `background` and `underlayColor` and always draws its own pressed layer.
 
-Part of #4991.
-
-**File**: `docs/6.x/docs/guides/migration.md` (modified, +13/-1)
+**File**: `docs/6.x/docs/guides/migration.md` (modified, +2/-2)
 ```diff
-@@ -353,7 +353,7 @@ In 5.x, each of these components multiplied `roundness` by a fixed number, and t
- | `medium`         | 12      | 3              | `Card`                                         |
- | `large`          | 16      | 4              | `FAB` and `FAB.Extended` at the default `size` |
- | `largeIncreased` | 20      | 5              | `SegmentedButtons`                             |
--| `extraLarge`     | 28      | 7              | `Dialog`, `Searchbar` (`mode="bar"`)           |
-+| `extraLarge`     | 28      | 7              | `Dialog`, `Searchbar` (`mode="contained"`)     |
+@@ -1561,15 +1561,15 @@ On Android, an open menu now also keeps the back press: it calls `onDismiss`, an
  
- `Button` (5.x multiplier 5) is a full pill by default and doesn't read a corner role at rest. With `shape="square"` it reads the corner of its `size`, as listed in the Button section's [Style](#style) notes: `medium` at the default `small` size.
+ ### RadioButton
  
-@@ -1498,6 +1498,18 @@ The close button (`onClose`) now fills the trailing 34dp column reserved for it,
+-`RadioButton` renders one Material 3 circular radio control on every platform. The platform-specific components and their prop types are gone. On iOS checked controls no longer render a checkmark; they use the same ring-and-dot indicator as other platforms. `RadioButton` now also forwards `TouchableRipple` props (`accessible`, `onFocus`, `onBlur`, `rippleColor`, ...). Its ripple is always borderless, so `borderless` has no effect.
++`RadioButton` renders one Material 3 circular radio control on every platform. The platform-specific components and their prop types are gone. On iOS checked controls no longer render a checkmark; they use the same ring-and-dot indicator as other platforms. `RadioButton` now also forwards `TouchableRipple` props (`accessible`, `onFocus`, `onBlur`, ...). `borderless` has no effect.
  
- The default ripple color is `theme.colors.onSurface`. The opacity also fills in the `alpha` of a `background` whose `color` is set and that sets no `alpha` of its own. An `underlayColor` is drawn on iOS as it is, without the opacity. On Android with React Native 0.85 or older, which ignore the ripple's `alpha`, the opacity goes into the color, and a color that can't take it, such as a `PlatformColor`, is swapped for the `onSurface` of `LightTheme` or `DarkTheme`.
+ The control now occupies a 48×48dp layout box instead of 36×36dp, so rows containing it may become 12dp taller. The 20dp radio indicator is unchanged. `RadioButton.Item` rows grow from 52dp to 64dp.
  
-+`rippleColor` can't make the pressed layer stronger than the Material Design 3 opacity, since the opacity multiplies its alpha. To keep a 5.x ripple that was stronger, pass an `underlayColor` for iOS, which is drawn as it is, and a `background` with its own `alpha` for Android: the opacity only fills in an `alpha` that the `background` doesn't set. On React Native 0.85 or older, that `alpha` goes into the color instead. The `background` replaces the ripple that `TouchableRipple` builds from its props, so set `borderless` and `foreground` in it if you need them. On web, which uses only `rippleColor`, there is no way to make the pressed layer stronger.
-+
-+```diff
-+-<TouchableRipple rippleColor="rgba(203, 218, 241, 0.3)" onPress={onPress}>
-++<TouchableRipple
-++  rippleColor="rgb(203, 218, 241)"
-++  underlayColor="rgba(203, 218, 241, 0.3)"
-++  background={{ color: 'rgb(203, 218, 241)', alpha: 0.3 }}
-++  onPress={onPress}
-++>
-+```
-+
- On web, the hover layer is now a CSS background image. It paints on top of a `backgroundColor` that you set through `style`. While the touchable is hovered, it replaces a `backgroundImage`, such as a gradient, that you set through `style`. The hover layer no longer fades in and out. It shows and hides at once, as in Material Web.
+ `RadioButton.Item` now caps its label at 1.5 times its font size by default (`labelMaxFontSizeMultiplier` is `1.5`), as `Checkbox.Item` already did. In 5.x the label followed the system font size without a cap. To keep that, pass `labelMaxFontSizeMultiplier={0}`.
  
- ### Drawer
+ #### Interaction state colors
+ 
+-Interaction states are now painted as a Material Design 3 state layer on every platform, so the tint follows the spec: hover & focus fill a flat 40dp layer behind the indicator with `primary` when checked and `onSurface` when not, and press inverts the two. An `error` radio stays on `error` throughout and `color`/`uncheckedColor` replace the role they already override on the ring, so custom radio no longer picks up `primary` halo. The platform ripple is turned off to make room for it; passing `rippleColor` on any platform, `background` on Android or `underlayColor` on iOS turns it back on and disables the built-in press. Setting `rippleEffectEnabled: false` on the `settings` prop of `PaperProvider` still suppresses both.
++Interaction states are now painted as a Material Design 3 state layer on every platform, so the tint follows the spec: hover & focus fill a flat 40dp layer behind the indicator with `primary` when checked and `onSurface` when not, and press inverts the two. An `error` radio stays on `error` throughout and `color`/`uncheckedColor` replace the role they already override on the ring, so custom radio no longer picks up `primary` halo. The platform ripple is turned off to make room for it: like `Checkbox`, `RadioButton` always paints its own press and ignores `rippleColor`, `background` and `underlayColor`. Setting `rippleEffectEnabled: false` on the `settings` prop of `PaperProvider` still turns off the pressed state layer.
+ 
+ | v5                                               | v6                                                                       |
+ | ------------------------------------------------ | ------------------------------------------------------------------------ |
 ```
 
-**File**: `docs/6.x/docs/guides/ripple-effect.md` (modified, +12/-0)
+**File**: `src/components/RadioButton/RadioButton.tsx` (modified, +10/-18)
 ```diff
-@@ -28,6 +28,18 @@ On web, the opacity can't be put into a CSS variable such as `var(--ripple)`. A
- 
- On Android with React Native 0.85 or older, the native ripple can't take a `PlatformColor` or an `alpha`. There, the opacity goes into the color, and a `rippleColor` that can't take it, such as any color of `DynamicLightTheme` and `DynamicDarkTheme`, is replaced by the `onSurface` color of `LightTheme` or `DarkTheme`, without a warning. So on those versions, apps on the dynamic themes don't get a ripple in their system colors.
- 
-+`rippleColor` can't raise the pressed opacity, since the opacity multiplies its alpha. For a stronger pressed layer, pass an `underlayColor` for iOS, which is drawn as it is, and a `background` with its own `alpha` for Android: the opacity only fills in an `alpha` that the `background` doesn't set. On React Native 0.85 or older, that `alpha` goes into the color instead. The `background` replaces the ripple that `TouchableRipple` builds from its props, so set `borderless` and `foreground` in it if you need them. On web, which uses only `rippleColor`, there is no way to raise the opacity. For example, for a pressed layer at 0.3:
-+
-+```typescript
-+<TouchableRipple
-+  rippleColor="rgb(203, 218, 241)"
-+  underlayColor="rgba(203, 218, 241, 0.3)"
-+  background={{ color: 'rgb(203, 218, 241)', alpha: 0.3 }}
-+  onPress={() => console.log('Pressed')}>
-+  <Text>Press me</Text>
-+</TouchableRipple>
-+```
-+
- ## Disable ripple effect in all components
- 
- To disable the ripple effect in **all** of Paper's components set `rippleEffectEnabled: false` on the `settings` prop of `PaperProvider`.
-```
-
-**File**: `docs/6.x/docs/guides/testing.md` (modified, +31/-0)
-```diff
-@@ -37,6 +37,15 @@ module.exports = {
- 
- Without `transformIgnorePatterns`, every suite that imports Paper fails with `SyntaxError: Unexpected token 'export'`. Without the `.ttf` transform, icons log a warning that `@react-native-vector-icons/material-design-icons` isn't installed and render a placeholder. The Worklets Babel plugin must be in your `babel.config.js` too, as [Getting Started](./getting-started#installation) shows.
- 
-+In this sample and the React Native 0.81 one below, `transformIgnorePatterns` replaces your app's own pattern. If your pattern already lets Jest transform other packages, such as `@react-navigation/native`, those packages then fail with the same `SyntaxError`. Add Paper's packages to your pattern instead:
-+
-+```diff
-+ transformIgnorePatterns: [
-+-  'node_modules/(?!((jest-)?react-native|@react-native(-community)?|@react-navigation)/)',
-++  'node_modules/(?!((jest-)?react-native|@react-native(-community)?|@react-navigation|react-native-paper|react-native-reanimated|react-native-worklets|@react-native-vector-icons)/)',
-+ ],
-+```
-+
- Reanimated ships its Jest resolver from 4.7.0. With an older Reanimated, such as 4.3 on React Native 0.81, use the resolver of `react-native-worklets` instead. On React Native 0.81, the preset is still called `react-native`:
- 
- ```js
-@@ -53,6 +62,28 @@ module.exports = {
- };
- ```
- 
-+## Gesture Handler 3
-+
-+React Native Gesture Handler 3 reads the Worklets UI runtime when `react-native-worklets` is installed, and Paper 6 needs Worklets. The Jest resolver loads the web code of Worklets, so every test that loads Gesture Handler fails with `[Worklets] getUIRuntimeHolder is not supported on web.` The same goes for other libraries that read the Worklets UI runtime. Mock Worklets in a `setupFiles` file:
-+
-+```js
-+// jest.config.js
-+module.exports = {
-+  // ...
-+  setupFiles: ['<rootDir>/jest.setup.js'],
-+};
-+```
-+
-+```js
-+// jest.setup.js
-+jest.mock('react-native-worklets', () => ({
-+  ...require('react-native-worklets/lib/module/mock'),
-+  isUIRuntime: () => false,
-+}));
-+```
-+
-+With Expo, add `setupFiles` to the `jest` key of your `package.json`. Worklets 0.13.0 and 0.14.1 ship the mock this file loads.
-+
- ## Writing tests
- 
- Render Paper's components inside `PaperProvider`, for example with the `wrapper` option of React Native Testing Library, as [`PaperProvider` is required](./migration#paperprovider-is-required) in the migration guide shows:
-```
-
----
-
-### Incident Patch 2: `d39e6ada` (2026-12-16)
-**Commit Message**: fix(rtl)!: use logical spacing and alignment on web (#5291)
-
-Appbar.Content, List.Item, List.Accordion, List.Image and Menu.Item use
-logical spacing (marginStart, marginEnd, paddingStart, paddingEnd), so they
-mirror on the web under LocaleProvider. TextInput's supporting text and
-counter no longer force a left or right text alignment. The RTL guide
-explains the web setup, and the migration guide the overrides.
-
-BREAKING CHANGE: On Android and iOS a physical spacing override (paddingLeft, paddingRight, marginLeft, marginRight) on Appbar.Content, List.Item, List.Accordion, List.Image or Menu.Item no longer takes effect, since logical properties take precedence; use paddingStart, paddingEnd, marginStart or marginEnd instead.
-
-Fixes #5283
-
-**File**: `docs/6.x/docs/guides/migration.md` (modified, +5/-1)
-```diff
-@@ -144,6 +144,10 @@ Components no longer read values from the `style` prop to derive other styles, s
- 
- `Tooltip` no longer reads positioning styles from the wrapped element. Apply them to a parent `View` wrapping the `Tooltip`, see [Tooltip](#tooltip).
- 
-+#### Logical spacing
-+
-+`Appbar.Content`, `List.Item`, `List.Accordion`, `List.Image` and `Menu.Item` now use logical spacing (`marginStart`, `marginEnd`, `paddingStart`, `paddingEnd`) instead of `marginLeft`, `marginRight`, `paddingLeft` and `paddingRight`. On Android and iOS, logical properties take precedence over physical ones, so a physical override such as `contentStyle={{ paddingLeft: 80 }}` on `List.Item` or `style={{ marginLeft: 80 }}` on `Appbar.Content` no longer takes effect. Use the logical property (`paddingStart`, `paddingEnd`, `marginStart`, `marginEnd`) instead.
-+
- ### Ripple color
- 
- These components no longer take a `rippleColor` prop. They derive the ripple color from their content color, as Material Design 3 specifies:
-@@ -2211,7 +2215,7 @@ To keep the 24dp trailing space of 5.x, set it in `style`:
- 
- ```diff
- -<List.Item title="Inbox" />
--+<List.Item title="Inbox" style={{ paddingRight: 24 }} />
-++<List.Item title="Inbox" style={{ paddingEnd: 24 }} />
- ```
- 
- #### `List.Item`
-```
-
-**File**: `docs/6.x/docs/guides/rtl.md` (modified, +6/-0)
-```diff
-@@ -28,6 +28,12 @@ The `direction` prop of `PaperProvider` informs React Native Paper about the tex
- 
- On the web, `Text` aligns to the start of the writing direction, so it aligns right when `direction` is `rtl`. On Android and iOS, React Native already aligns `left` text to the right in a right-to-left layout. A `textAlign` in `style` still wins.
- 
-+:::note
-+Paper's components use logical spacing (`marginStart`, `paddingStart`, `paddingEnd`) so they mirror in RTL. React Native Web resolves these from its own locale context, which comes from a `dir` prop or `LocaleProvider`, not from the `dir` attribute on `html`. On the Web, wrap the app (or the RTL part of it) in `LocaleProvider` for the spacing to mirror.
-+
-+On Android and iOS, `paddingStart`/`marginStart` take precedence over `paddingLeft`/`marginLeft` in Yoga. To override the spacing of a Paper component, use the logical props (for example `contentStyle={{ paddingStart: 80 }}`) instead of the physical ones.
-+:::
-+
- ## Setting direction for the whole app
- 
- Pass the `direction` prop to `PaperProvider`. Defaults to `'rtl'` when `I18nManager.getConstants().isRTL` returns `true`, otherwise `'ltr'`.
-```
-
-**File**: `src/components/Appbar/AppbarContent.tsx` (modified, +1/-1)
-```diff
-@@ -243,7 +243,7 @@ AppbarContent.displayName = 'Appbar.Content';
- const styles = StyleSheet.create({
-   container: {
-     flex: 1,
--    marginLeft: 12,
-+    marginStart: 12,
-   },
-   centerAligned: {
-     flex: 1,
-```
-
-**File**: `src/components/List/ListAccordion.tsx` (modified, +2/-2)
-```diff
-@@ -492,11 +492,11 @@ const styles = StyleSheet.create({
-     flexDirection: 'row',
-   },
-   contentItem: {
--    paddingLeft: ListTokens.leadingSpace,
-+    paddingStart: ListTokens.leadingSpace,
-   },
-   trailingItem: {
-     alignSelf: 'center',
--    paddingLeft: ListTokens.leadingSpace,
-+    paddingStart: ListTokens.leadingSpace,
-   },
-   // Offsets for when `contentMeasureStyle` positions the content absolutely
-   measuredContent: {
-```
-
-**File**: `src/components/List/ListImage.tsx` (modified, +2/-2)
-```diff
-@@ -84,10 +84,10 @@ const styles = StyleSheet.create({
-   video: {
-     width: 114,
-     height: 64,
--    marginLeft: 0,
-+    marginStart: 0,
-   },
-   videoInLeadingSlot: {
--    marginLeft: -ListTokens.leadingSpace,
-+    marginStart: -ListTokens.leadingSpace,
-   },
- });
- 
-```
-
-**File**: `src/components/List/ListItem.tsx` (modified, +2/-2)
-```diff
-@@ -367,14 +367,14 @@ ListItem.displayName = 'List.Item';
- 
- const styles = StyleSheet.create({
-   indent: {
--    paddingLeft: 40,
-+    paddingStart: 40,
-   },
-   row: {
-     width: '100%',
-     flexDirection: 'row',
-   },
-   item: {
--    paddingLeft: ListTokens.leadingSpace,
-+    paddingStart: ListTokens.leadingSpace,
-   },
-   content: {
-     flexShrink: 1,
-```
-
-**File**: `src/components/List/utils.ts` (modified, +5/-5)
-```diff
-@@ -28,8 +28,8 @@ export type ListChildProps = {
- };
- 
- export type Style = {
--  marginLeft?: number;
--  marginRight?: number;
-+  marginStart?: number;
-+  marginEnd?: number;
-   marginVertical?: number;
-   alignSelf?: 'flex-start' | 'center';
- };
-@@ -39,8 +39,8 @@ export const getAccessoryStyles = (
-   description: Description
- ): Style => {
-   const style: Style = {
--    marginLeft: ListTokens.leadingSpace,
--    marginRight: 0,
-+    marginStart: ListTokens.leadingSpace,
-+    marginEnd: 0,
-     alignSelf: alignToTop ? 'flex-start' : 'center',
+@@ -1,5 +1,5 @@
+ import * as React from 'react';
+-import { Platform, StyleSheet, View } from 'react-native';
++import { StyleSheet, View } from 'react-native';
+ import type {
+   GestureResponderEvent,
+   MouseEvent,
+@@ -135,9 +135,6 @@ const RadioButton = ({
+   onLongPress,
+   onPressIn,
+   onPressOut,
+-  rippleColor,
+-  background,
+-  underlayColor,
+   ...rest
+ }: Props) => {
+   const theme = useInternalTheme(themeOverrides);
+@@ -175,11 +172,6 @@ const RadioButton = ({
+     transitionTimingFunction: cubicBezier(...theme.motion.easing.standard),
    };
  
-@@ -176,7 +176,7 @@ export const getRowContentStyle = (disabled?: boolean) =>
- const rowStyles = StyleSheet.create({
-   container: {
-     paddingVertical: ListTokens.verticalPadding,
--    paddingRight: ListTokens.trailingSpace,
-+    paddingEnd: ListTokens.trailingSpace,
-     justifyContent: 'center',
-   },
-   containerOneLine: {
+-  const platformOwnsPress =
+-    rippleColor != null ||
+-    (Platform.OS === 'android' && background != null) ||
+-    (Platform.OS === 'ios' && underlayColor != null);
+-
+   // Without `onPress` and a `RadioButton.Group` there is nothing to select.
+   const isPressable = Boolean(onPress || context?.onValueChange);
+   // A handler-less radio would claim the touch and do nothing with it, so the
+@@ -198,14 +190,7 @@ const RadioButton = ({
+     'descendant'
+   );
+ 
+-  const ownsPress =
+-    isInteractive && !platformOwnsPress && Boolean(rippleEffectEnabled);
+-
+-  const platformPressProps = {
+-    background,
+-    underlayColor,
+-    rippleColor: platformOwnsPress ? rippleColor : 'transparent',
+-  };
++  const ownsPress = isInteractive && Boolean(rippleEffectEnabled);
+ 
+   // A read-only or disabled radio can't be pressed, so it shows no state.
+   const interaction = isInteractive
+@@ -358,7 +343,14 @@ const RadioButton = ({
+       onPressIn={hasHandler ? handlePressIn : undefined}
+       onPressOut={hasHandler ? handlePressOut : undefined}
+       onLongPress={onLongPress}
+-      {...platformPressProps}
++      // The platform press paints the wrong thing, as on Checkbox: it covers
++      // the 48dp target instead of the 40dp state layer and tints with a
++      // neutral role. So the radio always paints its own press, and the
++      // platform ripple and highlight stay transparent whatever the caller
++      // passes.
++      rippleColor="transparent"
++      underlayColor="transparent"
++      background={undefined}
+       // A radio with nothing to call (no `onPress` and no `RadioButton.Group`)
+       // is read only and gets no handler, so it never takes a press meant for
+       // its parent. A live radio is turned off with `disabled`, which keeps the
 ```
 
-**File**: `src/components/Menu/MenuItem.tsx` (modified, +2/-2)
+**File**: `src/components/__tests__/RadioButton/RadioButton.test.tsx` (modified, +99/-0)
 ```diff
-@@ -259,10 +259,10 @@ const styles = StyleSheet.create({
-     justifyContent: 'center',
-   },
-   md3LeadingIcon: {
--    marginLeft: 12,
-+    marginStart: 12,
-   },
-   md3WithoutLeadingIcon: {
--    marginLeft: 4,
-+    marginStart: 4,
-   },
+@@ -17,6 +17,7 @@ import { tokens } from '../../../theme/tokens';
+ import RadioButton from '../../RadioButton';
+ import type { Props as RadioButtonProps } from '../../RadioButton/RadioButton';
+ import { RadioButtonContext } from '../../RadioButton/RadioButtonGroup';
++import TouchableRipple from '../../TouchableRipple/TouchableRipple';
+ 
+ describe('RadioButton', () => {
+   it('renders properly', async () => {
+@@ -280,6 +281,104 @@ describe('RadioButton state layer', () => {
+   });
  });
  
++describe('RadioButton press', () => {
++  const { colors } = LightTheme;
++  const { pressed } = tokens.md.sys.state.opacity;
++
++  const stateLayer = () => screen.getByTestId('radio-state-layer');
++  const radio = () => screen.getByRole('radio');
++
++  afterEach(() => {
++    mockJest.restoreAllMocks();
++  });
++
++  // `TouchableRipple.supported` is computed once at import, so the Android
++  // ripple has to be switched on by hand to render the `android_ripple` path.
++  it.each([
++    { prop: 'rippleColor', os: 'ios', props: { rippleColor: 'teal' } },
++    { prop: 'rippleColor', os: 'android', props: { rippleColor: 'teal' } },
++    {
++      prop: 'background',
++      os: 'android',
++      props: { background: { color: 'teal' } },
++    },
++    { prop: 'underlayColor', os: 'ios', props: { underlayColor: 'teal' } },
++  ] as const)(
++    'shows its own pressed state layer with $prop on $os',
++    async ({ os, props }) => {
++      mockJest.replaceProperty(Platform, 'OS', os);
++      mockJest.replaceProperty(TouchableRipple, 'supported', os === 'android');
++      await render(
++        <RadioButton
++          value="first"
++          status="unchecked"
++          testID="radio"
++          onPress={() => {}}
++          {...props}
++        />
++      );
++
++      await fireEvent(radio(), 'pressIn');
++
++      expect(stateLayer()).toHaveStyle({
++        backgroundColor: colors.primary,
++        opacity: pressed,
++      });
++    }
++  );
++
++  it.each(['ios', 'android'] as const)(
++    'renders the same with rippleColor, background and underlayColor on %s',
++    async (os) => {
++      mockJest.replaceProperty(Platform, 'OS', os);
++      mockJest.replaceProperty(TouchableRipple, 'supported', os === 'android');
++
++      // Held down, so the press the platform would paint is on screen.
++      const plain = JSON.stringify(
++        (
++          await render(
++            <RadioButton value="first" onPress={() => {}} testOnly_pressed />
++          )
++        ).toJSON()
++      );
++      const withPlatformPress = JSON.stringify(
++        (
++          await render(
++            <RadioButton
++              value="first"
++              onPress={() => {}}
++              testOnly_pressed
++              rippleColor="teal"
++              background={{ color: 'teal' }}
++              underlayColor="teal"
++            />
++          )
++        ).toJSON()
++      );
++
++      expect(withPlatformPress).toBe(plain);
++    }
++  );
++
++  it('shows no pressed state layer when rippleEffectEnabled is off', async () => {
++    await render(
++      <PaperProvider settings={{ rippleEffectEnabled: false }}>
++        <RadioButton
++          value="first"
++          status="unchecked"
++          testID="radio"
++          onPress={() => {}}
++          rippleColor="teal"
++        />
++      </PaperProvider>
++    );
++
++    await fireEvent(radio(), 'pressIn');
++
++    expect(stateLayer()).toHaveStyle({ opacity: 0 });
++  });
++});
++
+ describe('RadioButton with reduce motion', () => {
+   it.each([
+     { reduceMotion: 'off', duration: LightTheme.motion.duration.short2 },
 ```
 
 ---
 
-### Incident Patch 3: `0fffd28b` (2026-12-14)
-**Commit Message**: feat(snackbar)!: take text as message and render in a portal (#5135)
+### Incident Patch 2: `5926f661` (2026-12-18)
+**Commit Message**: docs: cover the remaining 6.0 breaking changes in the migration guide (#5423)
 
-Snackbar takes its text as the `message` string and one `action` with `label`, `onPress`, `aria-label`, `testID` and `style`. The message shows at most two lines. The action moves under the message when the message wraps and the action is wider than 128dp, or when the message would get narrower than 96dp next to it, as at large text sizes, and the close icon then wraps under an action too wide to share its row. `maxFontSizeMultiplier` caps the action label too. It renders in a `Portal` by default (`portal={false}` keeps it in its parent), its container is at most 600dp wide and centered, the default elevation is 3, a second press on the action during the exit animation is ignored, the auto-dismiss timer calls the latest `onDismiss`, and VoiceOver announces the message after what it is reading.
+Adds the 6.0 breaking changes the migration guide still missed before beta. Nothing changes in the code except one doc comment.
 
-Closes #4932
+- Tooltip: only one tooltip, plain or rich, is open at a time. On iOS and Android the trigger's own `onPress` runs, instead of the wrapper pressing the child. On web, keyboard focus opens it at once and Escape closes it.
+- Chip: on web an `elevated` chip rises to level 2 on hover instead of while pressed, a disabled chip has no elevation, and the chip's `dir` follows Paper's direction.
+- DataTable: on iOS and Android a pressable row of text cells is one button, named with its cells and its position. `DataTable.Pagination` uses logical spacing.
+- List: the `style` passed to the `left` and `right` render functions holds `marginStart` and `marginEnd`, and the `List.Accordion` example indents with `paddingStart`.
+- Getting Started: a web note on the `linear()` easing of the Button and IconButton corner morph, and what older browsers show instead.
+- Testing: Expo SDK 56 and 57 use the Worklets Jest resolver, as their Reanimated ships none.
+- The `setsLayout` doc comment explains why
 
-BREAKING CHANGE: `Snackbar` takes its text as the required `message` string instead of `children`, `contentStyle` is now `messageStyle`, `action` accepts only `label`, `onPress`, `aria-label`, `testID` and `style`, the message is cut at two lines, the default `elevation` is 3, the bar is at most 600dp wide wi
-
-**File**: `docs/6.x/docs/guides/migration.md` (modified, +94/-0)
+**File**: `docs/6.x/docs/guides/getting-started.mdx` (modified, +4/-0)
 ```diff
-@@ -1397,6 +1397,100 @@ The misspelled `traileringIcon` props have been renamed:
- />
+@@ -110,6 +110,10 @@ If you don't want to install vector icons, leave the package out. Components the
+   </TabItem>
+ </Tabs>
+ 
++:::note
++On the web, `Button` and `IconButton` morph their corners with a spring easing that Paper writes as CSS `linear()`, which Chrome 113, Firefox 112, Safari 17.2 and later support. An older browser drops that easing, so the corners morph over the same duration with the browser's default `ease` curve instead.
++:::
++
+ ### Reanimated and Worklets versions
+ 
+ Expo apps use the versions their Expo SDK includes, as the Expo tab above explains, so this table is for apps that manage these versions themselves, such as Community CLI apps.
+```
+
+**File**: `docs/6.x/docs/guides/migration.md` (modified, +16/-3)
+```diff
+@@ -147,7 +147,9 @@ Components no longer read values from the `style` prop to derive other styles, s
+ 
+ #### Logical spacing
+ 
+-`Appbar.Content`, `List.Item`, `List.Accordion`, `List.Image` and `Menu.Item` now use logical spacing (`marginStart`, `marginEnd`, `paddingStart`, `paddingEnd`) instead of `marginLeft`, `marginRight`, `paddingLeft` and `paddingRight`. On Android and iOS, logical properties take precedence over physical ones, so a physical override such as `contentStyle={{ paddingLeft: 80 }}` on `List.Item` or `style={{ marginLeft: 80 }}` on `Appbar.Content` no longer takes effect. Use the logical property (`paddingStart`, `paddingEnd`, `marginStart`, `marginEnd`) instead.
++`Appbar.Content`, `DataTable.Pagination`, `List.Item`, `List.Accordion`, `List.Image` and `Menu.Item` now use logical spacing (`marginStart`, `marginEnd`, `paddingStart`, `paddingEnd`) instead of `marginLeft`, `marginRight`, `paddingLeft` and `paddingRight`. On Android and iOS, logical properties take precedence over physical ones, so a physical override such as `contentStyle={{ paddingLeft: 80 }}` on `List.Item` or `style={{ marginLeft: 80 }}` on `Appbar.Content` no longer takes effect. Use the logical property (`paddingStart`, `paddingEnd`, `marginStart`, `marginEnd`) instead.
++
++The `style` that `List.Item` passes to its `left` and `right` render functions, and `List.Accordion` to its `left` one, now holds `marginStart` and `marginEnd` instead of `marginLeft` and `marginRight`. A renderer that reads `style.marginLeft` or `style.marginRight`, or overrides them after spreading `style`, such as `style={[props.style, { marginLeft: 0 }]}`, uses `marginStart` and `marginEnd` instead.
+ 
+ ### Ripple color
+ 
+@@ -596,12 +598,17 @@ The **`avatar`** prop still exists, but it is rendered as is inside a clipped 24
+ - Disabled flat and selected chips use `onSurface` at 12% for the container (a flat chip used `surfaceContainerLow`). A disabled unselected outlined chip keeps a transparent container and uses `onSurface` at 12% for the outline (it used `surfaceContainer`).
+ - The ripple and the focus fill follow the content color: `onSecondaryContainer` for a selected chip and `onSurfaceVariant` for an unselected one, or `selectedColor` when it is set. They used to be `onSurface`.
+ - A chip body that gets keyboard focus on web and Android gets the focus state layer fill, together with the [focus indicator](#focus-indicator). iOS shows no fill.
++- On web, an `elevated` chip with a press handler rises from level 1 to level 2 on hover. Pressing no longer raises it: in 5.x it rose to level 2 while pressed, so on iOS and Android it now stays at level 1. A disabled chip has no elevation (a disabled `elevated` chip kept level 1).
+ 
+ #### Close button and touch targets
+ 
+ - The close button (`onClose`) is now a 32dp circle flush with the trailing edge of the chip, instead of a column. In a taller chip it stays a 32dp circle, centered vertically. Its touch target is 48dp tall and extends 8dp past the trailing edge (not over the label), and taps in that area that used to activate the chip's `onPress` now activate `onClose`.
+ - The chip's own touch target is 48dp tall by default. A custom **`hitSlop`** replaces that default entirely.
+ 
++#### Direction on web
++
++On web, a chip sets its own `dir` from Paper's direction (the `direction` of `PaperProvider` or of the nearest `LocaleProvider`), so it mirrors with that direction, not with the page's `dir`: keep the two in step, as the web setup in [RTL support](./rtl#how-it-works) shows.
++
+ ### Appbar
+ 
+ `Appbar.Content` no longer takes `subtitle` or `subtitleStyle`, which were deprecated in 5.x. In 5.x they only rendered with a Material Design 2 theme, so removing them doesn't change how a Material Design 3 app looks.
+@@ -839,6 +846,8 @@ The trigger is now a render function. Spread the props it receives onto the trig
+ + </Tooltip>
  ```
  
-+### Snackbar
++On iOS and Android, the 5.x tooltip pressed its child itself: its wrapper called the child's `onPress` without an event, so a tap beside the child, where the wrapper stretched past it in a column, pressed it too. Now the trigger's own `onPress` runs, with its event, and a tap beside the trigger presses nothing.
 +
-+The message is passed via the `message` prop instead of `children`:
-+
-+```diff
-+<Snackbar
-+  visible={visible}
-+  onDismiss={onDismiss}
-++ message="Changes saved"
-+  action={{ label: 'Undo', onPress: () => {} }}
-+->
-+-  Changes saved
-+-</Snackbar>
-++/>
-+```
-+
-+Passing arbitrary nodes as the message is no longer supported, so compose the
-+message as a string. The `contentStyle` prop was renamed to `messageStyle`, and
-+it styles the message text rather than a wrapper around arbitrary children.
-+
-+The message shows at most two lines. Longer text, which used to wrap onto as
-+many lines as it needed, is now truncated, so keep the message short.
-+
-+The `action` prop no longer accepts every `Button` prop. Only `label`,
-+`onPress`, `'aria-label'`, `testID` and `style` are used, and other keys,
-+such as `labelStyle`, `numberOfLines`, `accessibilityLabel` or `hitSlop`, are
-+ignored. As with the other [accessibility props](#accessibility-props), the
-+action's label for screen readers is now `'aria-label'`. The action button's
-+own horizontal margins were replaced by the MD3 layout, so a `style` that
-+compensated for them may need to be removed.
-+
-+```diff
-+<Snackbar
-+  visible={visible}
-+  onDismiss={onDismiss}
-+  message="Changes saved"
-+  action={{
-+    label: 'Undo',
-+    onPress: () => {},
-+-   accessibilityLabel: 'Undo deleting the item',
-++   'aria-label': 'Undo deleting the item',
-+-   labelStyle: { fontWeight: 'bold' },
-+-   compact: true,
-+  }}
-+/>
-+```
-+
-+The default `elevation` changed from `2` to `3`. Pass `elevation={2}` to keep
-+the previous shadow.
-+
-+The Snackbar now renders in a `Portal` on its own, so it overlays all other
-+content, and you no longer need to wrap it in a `Portal`. It needs a
-+`Portal.Host`, which `PaperProvider` already provides, and it's pinned to the
-+bottom of the Portal host rather than of its parent. Set `portal={false}` to
-+keep it inside the parent instead, for example when the Snackbar should appear
-+above a React Native `Modal`, which sits above the root Portal host.
-+
-+```diff
-+-<Portal>
-+-  <Snackbar visible={visible} onDismiss={onDismiss} message="Changes saved" />
-+-</Portal>
-++<Snackbar visible={visible} onDismiss={onDismiss} message="Changes saved" />
-+```
-+
-+Pinned to the bottom of the Portal host, the Snackbar covers a bottom tab bar.
-+Lift it above the tab bar with `wrapperStyle`, or pass `portal={false}` to
-+render it inside the screen. The wrapper pads the bottom by the safe area
-+inset, which a tab bar's height already includes:
-+
-+```tsx
-+<Snackbar
-+  visible={visible}
-+  onDismiss={onDismiss}
-+  message="Changes saved"
-+  wrapperStyle={{ bottom: tabBarHeight, paddingBottom: 0 }}
-+/>
-+```
-+
-+The bar is at most 600dp wide and is centered on wide windows. The 8dp gap
-+to the screen edges is now the padding of the wrapper, so a horizontal margin
-+in `style` no longer has any effect. Change the gap with `wrapperStyle`
-+instead. The wrapper's padding also holds the safe area insets, so add them
-+back if the window has any:
-+
-+```diff
-+<Snackbar
-+  visible={visible}
-+  onDismiss={onDismiss}
-+  message="Changes saved"
-+- style={{ marginHorizontal: 16 }}
-++ wrapperStyle={{ paddingHorizontal: 16 }}
-+/>
-+```
-+
- ### Divider
+ `Tooltip` no longer reads positioning styles such as `position: 'absolute'` from the `style` of the wrapped element. Apply them to a parent `View` wrapping the `Tooltip` instead.
  
- | v5          | v6                                         |
+ e.g.:
+@@ -861,7 +870,9 @@ The tooltip now follows the Material Design 3 plain tooltip:
+ - It fades in and out, and appears 4dp away from the trigger, below it or above it when there's no room. It keeps at least 8dp from the left and right screen edges, and from the top one when it's too tall for either side.
+ - In right-to-left layouts it is placed from the trailing edge.
+ 
+-On web, the tooltip also opens when the trigger gets keyboard focus, and the trigger is described by the tooltip through `aria-describedby`. On iOS and Android, the trigger gets the title as its `accessibilityHint`. Fo
 ```
 
-**File**: `docs/component-docs.config.ts` (modified, +3/-5)
+**File**: `docs/6.x/docs/guides/testing.md` (modified, +11/-0)
 ```diff
-@@ -129,7 +129,9 @@ const pages = {
-   SegmentedButtons: {
-     SegmentedButtons: 'SegmentedButtons/SegmentedButtons',
-   },
--  Snackbar: 'Snackbar',
-+  Snackbar: {
-+    Snackbar: 'Snackbar/Snackbar',
-+  },
-   Surface: 'Surface',
-   Switch: {
-     Switch: 'Switch/Switch',
-@@ -171,10 +173,6 @@ const componentDocsConfig: ComponentDocsConfig = {
-         'Comprehensive Portal example':
-           'https://snack.expo.dev/@react-native-paper/more-examples---comprehensive-portal-example',
-       },
--      Snackbar: {
--        'Snackbar rendered regardless of the parent positioning':
--          'https://snack.expo.dev/@react-native-paper/more-examples---snackbar-rendered-regardless-of-the-parent-positioning',
--      },
-     },
-     knownIssues: {},
-     themeColors,
+@@ -17,6 +17,17 @@ With the `jest-expo` preset, add Reanimated's Jest resolver:
+ }
+ ```
+ 
++Reanimated ships this resolver from 4.7.0, and Expo SDK 58 installs 4.7. SDK 56 installs Reanimated 4.3 and SDK 57 installs 4.5, so there Jest fails with `Module react-native-reanimated/jest/resolver in the resolver option was not found.` On those SDKs, use the resolver of `react-native-worklets` instead:
++
++```json
++{
++  "jest": {
++    "preset": "jest-expo",
++    "resolver": "react-native-worklets/jest/resolver"
++  }
++}
++```
++
+ ## Community CLI
+ 
+ With React Native's Jest preset, add Reanimated's resolver, let Jest transform Paper and the packages it uses, and transform the icon font so `@react-native-vector-icons/material-design-icons` loads:
 ```
 
-**File**: `example/src/Examples/AppbarExample.tsx` (modified, +2/-3)
+**File**: `src/core/locale.tsx` (modified, +6/-2)
 ```diff
-@@ -217,10 +217,9 @@ const AppbarExample = () => {
-       <Snackbar
-         visible={showSnackbar}
-         onDismiss={() => setShowSnackbar(false)}
-+        message="Heading pressed"
-         duration={Snackbar.DURATION_SHORT}
--      >
--        Heading pressed
--      </Snackbar>
-+      />
-     </>
-   );
+@@ -29,8 +29,12 @@ export type LocaleProviderProps = {
+ 
+ type DirectionProviderProps = LocaleProviderProps & {
+   /**
+-   * Whether to lay the children out in `direction` on web. `PaperProvider`
+-   * leaves the layout direction of the whole app to the page (`<html dir>`).
++   * Whether to lay the children out in `direction` on web, through a `dir` on
++   * a wrapper around them. The page's `<html dir>` drives the browser's layout
++   * of rows and text, but react-native-web resolves `start` and `end` styles
++   * from its own `dir` only, which is left to right unless a wrapper sets it.
++   * `PaperProvider` leaves this off, and the layout direction of the whole app
++   * to the page.
+    */
+   setsLayout?: boolean;
  };
-```
-
-**File**: `example/src/Examples/ChipExample.tsx` (modified, +2/-3)
-```diff
-@@ -372,10 +372,9 @@ const ChipExample = () => {
-       <Snackbar
-         visible={snackbarProperties.visible}
-         onDismiss={() => setSnackbarProperties({ visible: false, text: '' })}
-+        message={snackbarProperties.text}
-         duration={Snackbar.DURATION_SHORT}
--      >
--        {snackbarProperties.text}
--      </Snackbar>
-+      />
-     </>
-   );
- };
-```
-
-**File**: `example/src/Examples/SearchbarExample.tsx` (modified, +2/-3)
-```diff
-@@ -261,10 +261,9 @@ const SearchExample = () => {
-       <Snackbar
-         visible={isVisible}
-         onDismiss={() => setIsVisible(false)}
-+        message="Microphone button pressed"
-         duration={Snackbar.DURATION_SHORT}
--      >
--        Microphone button pressed
--      </Snackbar>
-+      />
-     </>
-   );
- };
-```
-
-**File**: `example/src/Examples/SnackbarExample.tsx` (modified, +35/-40)
-```diff
-@@ -19,6 +19,7 @@ const SnackbarExample = () => {
-     showCloseIcon: false,
-     showLongerMessage: false,
-     showLongerAction: false,
-+    showInPortal: true,
-   });
- 
-   const {
-@@ -27,14 +28,11 @@ const SnackbarExample = () => {
-     showCloseIcon,
-     showLongerMessage,
-     showLongerAction,
-+    showInPortal,
-   } = options;
- 
--  const action = {
--    label: showLongerAction ? 'Toggle Theme' : 'Action',
--    onPress: () => {
--      preferences?.toggleTheme();
--    },
--  };
-+  const toggleOption = (option: keyof typeof options) =>
-+    setOptions((prev) => ({ ...prev, [option]: !prev[option] }));
- 
-   return (
-     <>
-@@ -44,71 +42,71 @@ const SnackbarExample = () => {
-             <Text>Action button</Text>
-             <Switch
-               value={showAction}
--              onValueChange={() =>
--                setOptions({ ...options, showAction: !showAction })
--              }
-+              onValueChange={() => toggleOption('showAction')}
-             />
-           </View>
-           <View style={styles.row}>
-             <Text>Close icon button</Text>
-             <Switch
-               value={showCloseIcon}
--              onValueChange={() =>
--                setOptions({ ...options, showCloseIcon: !showCloseIcon })
--              }
-+              onValueChange={() => toggleOption('showCloseIcon')}
-             />
-           </View>
-           <View style={styles.row}>
-             <Text>Longer message</Text>
-             <Switch
-               value={showLongerMessage}
--              onValueChange={() =>
--                setOptions({
--                  ...options,
--                  showLongerMessage: !showLongerMessage,
--                })
--              }
-+              onValueChange={() => toggleOption('showLongerMessage')}
-             />
-           </View>
-           <View style={styles.row}>
-             <Text>Longer action</Text>
-             <Switch
-               value={showLongerAction}
--              onValueChange={() =>
--                setOptions({
--                  ...options,
--                  showLongerAction: !showLongerAction,
--                })
--              }
-+              onValueChange={() => toggleOption('showLongerAction')}
-+            />
-+          </View>
-+          <View style={styles.row}>
-+            <Text>Render in portal</Text>
-+            <Switch
-+              value={showInPortal}
-+              onValueChange={() => toggleOption('showInPortal')}
-             />
-           </View>
-         </List.Section>
- 
-         <View style={styles.wrapper}>
--          <Button
--            mode="outlined"
--            onPress={() =>
--              setOptions({ ...options, showSnackbar: !showSnackbar })
--            }
--          >
-+          <Button mode="outlined" onPress={() => toggleOption('showSnackbar')}>
-             {showSnackbar ? 'Hide' : 'Show'}
-           </Button>
-         </View>
-       </ScreenWrapper>
-       <Snackbar
-         visible={showSnackbar}
--        onDismiss={() => setOptions({ ...options, showSnackbar: false })}
--        action={showAction ? action : undefined}
-+        onDismiss={() =>
-+          setOptions((prev) => ({ ...prev, showSnackbar: false }))
-+        }
-+        message={showLongerMessage ? LONG_MESSAGE : SHORT_MESSAGE}
-+        action={
-+          showAction
-+            ? {
-+                // Wider than the 128dp inline limit, so that it moves under a
-+                // message that wraps.
-+                label: showLongerAction ? 'Toggle app theme' : 'Action',
-+                onPress: () => {
-+                  preferences?.toggleTheme();
-+                },
-+              }
-+            : undefined
-+        }
-         onIconPress={
-           showCloseIcon
--            ? () => setOptions({ ...options, showSnackbar: false })
-+            ? () => setOptions((prev) => ({ ...prev, showSnackbar: false }))
-             : undefined
-         }
-+        portal={showInPortal}
-         duration={Snackbar.DURATION_MEDIUM}
--        style={showLongerAction && styles.longerAction}
--      >
--        {showLongerMessage ? LONG_MESSAGE : SHORT_MESSAGE}
--      </Snackbar>
-+      />
-     </>
-   );
- };
-@@ -130,9 +128,6 @@ const styles = StyleSheet.create({
-     paddingVertical: 8,
-     paddingHorizontal: 16,
-   },
--  longerAction: {
--    flexDirection: 'column',
--  },
- });
- 
- export default SnackbarExample;
-```
-
-**File**: `src/components/Snackbar.tsx` (removed, +0/-412)
-```diff
-@@ -1,412 +0,0 @@
--import * as React from 'react';
--import { StyleSheet, View } from 'react-native';
--import type { StyleProp, ViewProps, ViewStyle } from 'react-native';
--
--import {
--  Easing,
--  interpolate,
--  ReduceMotion,
--  useAnimatedStyle,
--  useSharedValue,
--  withTiming,
--} from 'react-native-reanimated';
--import { useSafeAreaInsets } from 'react-native-safe-area-context';
--import { scheduleOnRN } from 'react-native-worklets';
--import useLatestCallback from 'use-latest-callback';
--
--import Button from './Button/Button';
--import type { Props as ButtonProps } from './Button/Button';
--import type { IconSource } from './Icon';
--import IconButton from './IconButton/IconButton';
--import MaterialCommunityIcon from './MaterialCommunityIcon';
--import Surface from './Surface';
--import type { SurfaceStyle } from './Surface';
--import Text from './Typography/Text';
--import { useLocale } from '../core/locale';
--import { useInternalTheme } from '../core/theming';
--import { useMotionDuration } from '../theme/accessibility/ReduceMotionContext';
--import type { Elevation, ThemeProp } from '../theme/types';
--import { FocusRingColorContext } from '../utils/useFocusRing';
--
--export type Props = Omit<ViewProps, 'style'> & {
--  /**
--   * Whether the Snackbar is currently visible.
--   */
--  visible: boolean;
--  /**
--   * Label and press callback for the action button. It should contain the following properties:
--   * - `label` - Label of the action button
--   * - `onPress` - Callback that is called when action button is pressed.
--   */
--  action?: Omit<React.PropsWithoutRef<ButtonProps>, 'children'> & {
--    label: string;
--  };
--  /**
--   * @supported Available in v5.x with theme version 3
--   * Icon to display when `onIconPress` is defined. Default will be `close` icon.
--   */
--  icon?: IconSource;
--  /**
--   * Function to execute on icon button press. The icon button appears only when this prop is specified.
--   */
--  onIconPress?: () => void;
--  /**
--   * @supported Available in v5.x with theme version 3
--   * Accessibility label for the icon button. This is read by the screen reader when the user taps the button.
--   */
--  iconAccessibilityLabel?: string;
--  /**
--   * testID for the icon button.
--   */
--  iconTestID?: string;
--  /**
--   * The duration for which the Snackbar is shown.
--   */
--  duration?: number;
--  /**
--   * Callback called when Snackbar is dismissed. The `visible` prop needs to be updated when this is called.
--   */
--  onDismiss: () => void;
--  /**
--   * Text content of the Snackbar.
--   */
--  children: React.ReactNode;
--  /**
--   * @supported Available in v5.x with theme version 3
--   * Changes Snackbar shadow and background on iOS and Android.
--   */
--  elevation?: Elevation;
--  /**
--   * Specifies the largest possible scale a text font can reach.
--   */
--  maxFontSizeMultiplier?: number;
--  /**
--   * Style for the wrapper of the snackbar
--   */
--  wrapperStyle?: StyleProp<ViewStyle>;
--  /**
--   * Style for the content of the snackbar
--   */
--  contentStyle?: StyleProp<ViewStyle>;
--  style?: StyleProp<SurfaceStyle>;
--  ref?: React.Ref<React.ComponentRef<typeof View>>;
--  /**
--   * @optional
--   */
--  theme?: ThemeProp;
--  /**
--   * TestID used for testing purposes
--   */
--  testID?: string;
--};
--
--const DURATION_SHORT = 4000;
--const DURATION_MEDIUM = 7000;
--const DURATION_LONG = 10000;
--
--/**
-- * Snackbars provide brief feedback about an operation through a message rendered at the bottom of the container in which it's wrapped.
-- *
-- * Note: To display it as a popup, regardless of the parent's position, wrap it with a `Portal` component – refer to the example in the "More Examples` section.
-- *
-- * ## Usage
-- * ```js
-- * import * as React from 'react';
-- * import { View, StyleSheet } from 'react-native';
-- * import { Button, Snackbar } from 'react-native-paper';
-- *
-- * const MyComponent = () => {
-- *   const [visible, setVisible] = React.useState(false);
-- *
-- *   const onToggleSnackBar = () => setVisible(!visible);
-- *
-- *   const onDismissSnackBar = () => setVisible(false);
-- *
-- *   return (
-- *     <View style={styles.container}>
-- *       <Button onPress={onToggleSnackBar}>{visible ? 'Hide' : 'Show'}</Button>
-- *       <Snackbar
-- *         visible={visible}
-- *         onDismiss={onDismissSnackBar}
-- *         action={{
-- *           label: 'Undo',
-- *           onPress: () => {
-- *             // Do something
-- *           },
-- *         }}>
-- *         Hey there! I'm a Snackbar.
-- *       </Snackbar>
-- *     </View>
-- *   );
-- * };
-- *
-- * const styles = StyleSheet.create({
-- *   container: {
-- *     flex: 1,
-- *     justifyContent: 'space-between',
-- *   },
-- * });
-- *
-- * export default MyComponent;
-- * ```
-- */
--const Snackbar = ({
--  visible,
--  action,
--  icon,
--  onIconPress,
--  iconAccessibilityLabel = 'Close icon',
--  iconTestID,
--  duration = DURATION_MEDIUM,
--  onDismiss,
--  children,
--  elevation = 2,
--  style,
--  wrapperStyle,
--  contentStyle,
--  theme: themeOverrides,
--  maxFo
-```
-
-**File**: `src/components/Snackbar/Snackbar.tsx` (added, +686/-0)
-```diff
-@@ -0,0 +1,686 @@
-+import * as React from 'react';
-+import {
-+  AccessibilityInfo,
-+  Platform,
-+  StyleSheet,
-+  useWindowDimensions,
-+  View,
-+} from 'react-native';
-+import type {
-+  ColorValue,
-+  GestureResponderEvent,
-+  LayoutChangeEvent,
-+  StyleProp,
-+  TextLayoutEvent,
-+  TextStyle,
-+  ViewProps,
-+  ViewStyle,
-+} from 'react-native';
-+
-+import {
-+  Easing,
-+  interpolate,
-+  ReduceMotion,
-+  useAnimatedStyle,
-+  useSharedValue,
-+  withTiming,
-+} from 'react-native-reanimated';
-+import { useSafeAreaInsets } from 'react-native-safe-area-context';
-+import { scheduleOnRN } from 'react-native-worklets';
-+import useLatestCallback from 'use-latest-callback';
-+
-+import { SnackbarTokens } from './tokens';
-+import { useLocale } from '../../core/locale';
-+import { useInternalTheme } from '../../core/theming';
-+import { useMotionDuration } from '../../theme/accessibility/ReduceMotionContext';
-+import type { Elevation, ThemeProp } from '../../theme/types';
-+import { resolveCornerRadius } from '../../theme/utils/shape';
-+import { FocusRingColorContext } from '../../utils/useFocusRing';
-+import Button from '../Button/Button';
-+import type { IconSource } from '../Icon';
-+import IconButton from '../IconButton/IconButton';
-+import MaterialCommunityIcon from '../MaterialCommunityIcon';
-+import Portal from '../Portal/Portal';
-+import Surface from '../Surface';
-+import type { SurfaceStyle } from '../Surface';
-+import Text from '../Typography/Text';
-+
-+/**
-+ * Action rendered by the `Snackbar` next to its message.
-+ */
-+export type SnackbarAction = {
-+  /**
-+   * Label of the action.
-+   */
-+  label: string;
-+  /**
-+   * Callback which fires when the action is pressed. The Snackbar dismisses
-+   * itself right after, so there's no need to call `onDismiss` from here.
-+   */
-+  onPress?: (event: GestureResponderEvent) => void;
-+  /**
-+   * Accessibility label of the action, read by the screen reader when the user
-+   * focuses it. Defaults to `label`.
-+   */
-+  'aria-label'?: string;
-+  /**
-+   * testID for the action.
-+   */
-+  testID?: string;
-+  /**
-+   * Style for the action.
-+   */
-+  style?: StyleProp<ViewStyle>;
-+};
-+
-+export type Props = Omit<ViewProps, 'children' | 'style'> & {
-+  /**
-+   * Whether the Snackbar is currently visible.
-+   */
-+  visible: boolean;
-+  /**
-+   * Message shown by the Snackbar. It's meant for a short single line of text
-+   * and wraps onto a second line when it doesn't fit.
-+   */
-+  message: string;
-+  /**
-+   * Action displayed next to the message. The spec allows one action at most.
-+   */
-+  action?: SnackbarAction;
-+  /**
-+   * Icon to display when `onIconPress` is defined. Defaults to the `close` icon.
-+   */
-+  icon?: IconSource;
-+  /**
-+   * Function to execute on icon button press. The icon button appears only when this prop is specified.
-+   */
-+  onIconPress?: () => void;
-+  /**
-+   * Accessibility label for the icon button. This is read by the screen reader when the user taps the button.
-+   */
-+  iconAccessibilityLabel?: string;
-+  /**
-+   * testID for the icon button.
-+   */
-+  iconTestID?: string;
-+  /**
-+   * The duration in milliseconds for which the Snackbar is shown.
-+   * Pass `Infinity` to keep it on screen until it's dismissed manually.
-+   */
-+  duration?: number;
-+  /**
-+   * Callback called when Snackbar is dismissed. The `visible` prop needs to be updated when this is called.
-+   */
-+  onDismiss: () => void;
-+  /**
-+   * Changes Snackbar shadow and background on iOS and Android.
-+   */
-+  elevation?: Elevation;
-+  /**
-+   * Whether the Snackbar is rendered in a `Portal`, so that it overlays all
-+   * other content no matter where it sits in the tree. Set it to `false` to
-+   * render it within the parent, for example when it should be constrained to
-+   * a part of the screen or shown above a React Native `Modal`.
-+   */
-+  portal?: boolean;
-+  /**
-+   * Specifies the largest possible scale the message and the action label can
-+   * reach.
-+   */
-+  maxFontSizeMultiplier?: number;
-+  /**
-+   * Style for the wrapper of the Snackbar, the layer which pins it to the
-+   * bottom of the screen.
-+   */
-+  wrapperStyle?: StyleProp<ViewStyle>;
-+  /**
-+   * Style for the message of the Snackbar.
-+   */
-+  messageStyle?: StyleProp<TextStyle>;
-+  /**
-+   * Style for the container of the Snackbar.
-+   */
-+  style?: StyleProp<SurfaceStyle>;
-+  ref?: React.Ref<React.ComponentRef<typeof View>>;
-+  /**
-+   * @optional
-+   */
-+  theme?: ThemeProp;
-+  /**
-+   * TestID used for testing purposes
-+   */
-+  testID?: string;
-+};
-+
-+const DURATION_SHORT = 4000;
-+const DURATION_MEDIUM = 7000;
-+const DURATION_LONG = 10000;
-+
-+const {
-+  containerShape,
-+  minHeight,
-+  screenMargin,
-+  containerMaxWidth,
-+  messageSpacing,
-+  messageTrailingSpacing,
-+  messageVerticalSpacing,
-+  messageActionGap,
-+  maxInlineActionWidth,
-+  minInlineMessageWidth,
-+  messageMaxLines,
-+  actionSpacing,
-+  actionBottomSpacing,
-+  iconSize,
-+  iconHorizontalSpacing,
-+  containerColor,
-+  messageColor,
-+  a
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5400** (closed): Proof/control (@adam-sajko)
-- **PR #5390** (closed): feat(snackbar): hold the dismiss timer while focus is inside (@Priyanshu0007)
-- **PR #5386** (2026-12-14): docs: fill four migration and testing guide gaps (@Doberjohn)
-- **PR #5364** (2026-12-06): feat(theme)!: remove the unused elevation key (@Doberjohn)
-- **PR #5359** (2026-12-14): fix(list): don't re-render List.Accordion when its expand animation ends (@akysil)
-- **PR #5358** (2026-12-04): fix(navigation-bar): keep tab labels whole at large Android font scales (@akysil)
+- **PR #5433** (2026-12-18): refactor(card)!: remove Card.Actions' deprecated theme prop (@Doberjohn)
+- **PR #5425** (2026-12-18): docs: say Checkbox and RadioButton ignore the platform press props (@Doberjohn)
+- **PR #5424** (2026-12-18): fix(radio-button)!: always draw RadioButton's own pressed layer (@Doberjohn)
+- **PR #5423** (2026-12-18): docs: cover the remaining 6.0 breaking changes in the migration guide (@Doberjohn)
+- **PR #5415** (2026-12-17): refactor(button)!: remove background and keep elevated buttons at level 1 when pressed (@Doberjohn)
+- **PR #5405** (closed): fix(tooltip): fix position in RTL mode (@mkljczk)
 
 ---
 
@@ -2656,13 +2033,13 @@ BREAKING CHANGE: `Snackbar` takes its text as the required `message` string inst
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: fill four migration and testing guide gaps
+## X. radio-button)!: always draw RadioButton's own pressed layer
 
 **RULE**:
 When implementing operations in `docs/6.x/docs/guides/migration.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in callstack/react-native-paper. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8a2111af`: docs: fill four migration and testing guide gaps. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c719e612`: radio-button)!: always draw RadioButton's own pressed layer. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/6.x/docs/guides/migration.md`.
@@ -2670,26 +2047,16 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-| `extraLarge`     | 28      | 7              | `Dialog`, `Searchbar` (`mode="contained"`)     |
-`rippleColor` can't make the pressed layer stronger than the Material Design 3 opacity, since the opacity multiplies its alpha. To keep a 5.x ripple that was stronger, pass an `underlayColor` for iOS, which is drawn as it is, and a `background` with its own `alpha` for Android: the opacity only fills in an `alpha` that the `background` doesn't set. On React Native 0.85 or older, that `alpha` goes into the color instead. The `background` replaces the ripple that `TouchableRipple` builds from its props, so set `borderless` and `foreground` in it if you need them. On web, which uses only `rippleColor`, there is no way to make the pressed layer stronger.
-
-```diff
--<TouchableRipple rippleColor="rgba(203, 218, 241, 0.3)" onPress={onPress}>
-+<TouchableRipple
-+  rippleColor="rgb(203, 218, 241)"
-+  underlayColor="rgba(203, 218, 241, 0.3)"
-+  background={{ color: 'rgb(203, 218, 241)', alpha: 0.3 }}
-+  onPress={onPress}
-+>
-```
-
+`RadioButton` renders one Material 3 circular radio control on every platform. The platform-specific components and their prop types are gone. On iOS checked controls no longer render a checkmark; they use the same ring-and-dot indicator as other platforms. `RadioButton` now also forwards `TouchableRipple` props (`accessible`, `onFocus`, `onBlur`, ...). `borderless` has no effect.
+Interaction states are now painted as a Material Design 3 state layer on every platform, so the tint follows the spec: hover & focus fill a flat 40dp layer behind the indicator with `primary` when checked and `onSurface` when not, and press inverts the two. An `error` radio stays on `error` throughout and `color`/`uncheckedColor` replace the role they already override on the ring, so custom radio no longer picks up `primary` halo. The platform ripple is turned off to make room for it: like `Checkbox`, `RadioButton` always paints its own press and ignores `rippleColor`, `background` and `underlayColor`. Setting `rippleEffectEnabled: false` on the `settings` prop of `PaperProvider` still turns off the pressed state layer.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-| `extraLarge`     | 28      | 7              | `Dialog`, `Searchbar` (`mode="bar"`)           |
+`RadioButton` renders one Material 3 circular radio control on every platform. The platform-specific components and their prop types are gone. On iOS checked controls no longer render a checkmark; they use the same ring-and-dot indicator as other platforms. `RadioButton` now also forwards `TouchableRipple` props (`accessible`, `onFocus`, `onBlur`, `rippleColor`, ...). Its ripple is always borderless, so `borderless` has no effect.
+Interaction states are now painted as a Material Design 3 state layer on every platform, so the tint follows the spec: hover & focus fill a flat 40dp layer behind the indicator with `primary` when checked and `onSurface` when not, and press inverts the two. An `error` radio stays on `error` throughout and `color`/`uncheckedColor` replace the role they already override on the ring, so custom radio no longer picks up `primary` halo. The platform ripple is turned off to make room for it; passing `rippleColor` on any platform, `background` on Android or `underlayColor` on iOS turns it back on and disables the built-in press. Setting `rippleEffectEnabled: false` on the `settings` prop of `PaperProvider` still suppresses both.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8a2111af` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c719e612` are properly handled with clean fallback behavior.

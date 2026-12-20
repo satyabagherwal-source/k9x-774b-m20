@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-20T02:20:19.879Z",
+  "last_updated": "2026-12-20T02:32:46.206Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1924,14 +1924,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-atomicchat-qwen-image-2-1-turbo-uncensored-gguf",
-      "content_hash": "29bc39f6b855ecaa87a60442889876a6d786f43698f7cd4bab657dc9535bdedd",
-      "verified_at": "2026-12-14T10:21:09.648Z",
+      "content_hash": "9c0e1a9881e5469ee0212c84e77540dccdf2f44124a24828b2613485ff441661",
+      "verified_at": "2026-12-20T02:32:28.835Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T10:21:09.648Z"
+      "last_updated": "2026-12-20T02:32:28.835Z"
     },
     "slopus/happy": {
       "repository": "slopus/happy",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "0e3b4e9fc7923b538554ff82680c2ccb114982feb5eb6813da5aa1c3aed17b24",
-      "verified_at": "2026-12-20T01:36:34.493Z",
+      "content_hash": "72b4c98606996e394b947d4311577b845cbe5c66628e2ce943d2f263eed88a90",
+      "verified_at": "2026-12-20T02:32:46.205Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T01:36:34.493Z"
+      "last_updated": "2026-12-20T02:32:46.205Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -4671,14 +4671,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-callstack-react-native-paper",
-      "content_hash": "49b610e3ff0c43a9a2f88c4d05c385e5b70aecd61df7d6d79fe6939af61963c9",
-      "verified_at": "2026-12-16T18:01:19.942Z",
+      "content_hash": "51f0149bf002c372f3d71a4db7249c04883e11b8e2d664987d63143e834f4a58",
+      "verified_at": "2026-12-20T02:32:36.230Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T18:01:19.942Z"
+      "last_updated": "2026-12-20T02:32:36.231Z"
     },
     "tensorchord/pgvecto.rs": {
       "repository": "tensorchord/pgvecto.rs",

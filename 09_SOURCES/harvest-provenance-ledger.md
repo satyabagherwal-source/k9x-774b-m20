@@ -20542,3 +20542,6 @@ Every entry in this ledger must capture:
 | `learn-github-feathersjs-feathers` | `https://github.com/feathersjs/feathers` | `8cf71e01` | Multi-dimensional audit evidence | 2026-12-20T02:05:25.516Z |
 | `learn-huggingface-facebook-sam3` | `https://huggingface.co/facebook/sam3` | `hf-faceboo` | Multi-dimensional audit evidence | 2026-12-20T02:20:11.810Z |
 | `learn-github-streetwriters-notesnook` | `https://github.com/streetwriters/notesnook` | `193d9549` | Multi-dimensional audit evidence | 2026-12-20T02:20:19.866Z |
+| `learn-huggingface-atomicchat-qwen-image-2-1-turbo-uncensored-gguf` | `https://huggingface.co/AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2026-12-20T02:32:28.816Z |
+| `learn-github-callstack-react-native-paper` | `https://github.com/callstack/react-native-paper` | `0df5e655` | Multi-dimensional audit evidence | 2026-12-20T02:32:36.221Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `d4e345d8` | Multi-dimensional audit evidence | 2026-12-20T02:32:46.195Z |

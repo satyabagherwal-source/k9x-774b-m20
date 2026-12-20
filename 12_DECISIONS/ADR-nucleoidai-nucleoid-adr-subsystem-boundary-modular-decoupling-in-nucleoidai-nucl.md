@@ -4,17 +4,17 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "214c2eac",
+  "source_version": "d4e345d8",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-20T01:36:34.941Z",
+  "timestamp": "2026-12-20T02:32:46.599Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "architecture_decision"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `214c2eac`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-20T01:36:34.941Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `d4e345d8`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-20T02:32:46.599Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
@@ -30,7 +30,7 @@ During deep inspection of NucleoidAI/Nucleoid, modular boundaries, performance c
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T01:36:33.370Z  
+> **Harvest Timestamp**: 2026-12-20T02:32:44.321Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -585,459 +585,136 @@ export class AgentError extends Error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `214c2eac` (2026-12-20)
-**Commit Message**: NUC 240 Member Compound Assignment
+### Incident Patch 1: `d4e345d8` (2026-12-20)
+**Commit Message**: Draft NUC 241 Abbreviated Combined Comparisons
 
-Accepted under the automatic acceptance rule, in a continuous cycle:
-every hard criterion passes, every policy check passes, and the
-independent evaluation's overall decision is Accepted.
+Category: Syntax enhancement, drawn uniformly at random for a continuous
+/nuc-proposal cycle: index 0 of the five eligible categories in NUC 1's
+registry, p = 1/5, no redraw, on 20-Dec-2026. No stale Draft was found
+first: no allocated NUC is still a Draft.
+- No NUC proposes it. Accepted tests write a comparison operator right
+  after and, or, && or || only where no comparison ends the operand
+  before it, so those keep their errors: NUC 109's operator section
+  xs.filter(> 4 && < 9) and misspelled pipelines such as
+  total ||> path(price).
+- At the accepted revision, x > 0 and < 10 fails with
+  "SyntaxError: Unexpected '<'", and so do x < 0 or > 10,
+  kind == 1 or == 2 and v >= 0 and < 10 in an arrow's body.
+  x is 1 or is 5 already parses, so is comparisons stay as they are,
+  and mustache text such as '{{x > 0 and < 10}}' stays text.
+- Set aside, all pinned as errors or with accepted parses:
+  comma-free list items [1 2 3], colon-free def headers, a colon-free
+  assert statement, dot-led expressions in call arguments, ranges in
+  subscripts, for sources and repeat counts, f-string format
+  specifications, and implicit multiplicatio
 
-Adds `.=`, a compound assignment whose right side is a member chain of
-its target: `TARGET .= CHAIN` builds `TARGET = TARGET.CHAIN`, for the
-targets of NUC 13's compound assignments. Only inputs that were syntax
-errors at the accepted revision change.
-
-Hard criteria, on the frozen candidate at the allocation ad3831f0:
-- No compile errors: cargo fmt --check, cargo build --all-targets,
-  cargo clippy --all-targets -- -D warnings, warning-denied rustdoc and
-  git diff --check pass without a warning.
-- Every test passes: the full cargo test, one target at a time, makes
-  246 runs with 6,286 passed, 0 failed and 25 ignored. All 6,290
-  accepted tests are present and unweakened, 21 are new, and only
-  count-only pins move.
-- Backward compatible: Baseline A's 1,727 cases and Baseline B's 1,733
-  with the extra baselines replay. Tokens and trees of every accepted
-  program are unchanged, and of 73,776 release-binary runs per binary,
-  only runs that raised a SyntaxErro
-
-**File**: `FEATURES.md` (modified, +25/-0)
+**File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -1300,6 +1300,31 @@ assert(balance, 800)
-   raise a negative base. See the
-   [root contract](nucleoid.spec.md#exponentiation).
- 
-+## Member compound assignment
-+
-+**Member compound assignment updates a value through its own members**
-+
-+```nuc
-+user = {name: " ada ", email: "  Ada@Example.COM "}
-+domain = user.email.split("@")[1]
-+assert: [user.name, domain], [" ada ", "Example.COM "]
-+user.name .= trim()
-+user.email .= trim().toLowerCase()
-+[user.name, user.email, domain]
-+# return: ["ada","ada@example.com","example.com"]
-+```
-+
-+- [NUC 240](docs/nuc-0240.md) adds member compound assignment,
-+  `target .= chain`, the mutating method call of Raku: `user.name .= trim()`
-+  is `user.name = user.name.trim()`, so the target is written once. The
-+  chain after `.=` starts with a property name and goes on with any
-+  members, calls, subscripts and picks, as after a written `.`.
-+- The update is the written-out assignment, so it keeps every relationship:
-+  `domain`, which reads `user.email`, follows the cleaned address. Targets
-+  are those of `+=`, and the update renders, explains and rolls back as its
-+  written-out form does. See the
-+  [root contract](nucleoid.spec.md#member-compound-assignment).
-+
- ## Reactive common divisors and multiples
- 
- **Math.lcm and Math.gcd keep a sum of fractions in lowest terms**
-```
-
-**File**: `dataset/nucleoid.synth.240.jsonl` (added, +12/-0)
-```diff
-@@ -0,0 +1,12 @@
-+{"id":"synth-240-0001","description":"Member compound assignment calls a method on the variable it updates","code":"name = \"  Grace Hopper  \"\nname .= trim()\nname","return":"\"Grace Hopper\""}
-+{"id":"synth-240-0002","description":"Member compound assignment updates a property through its own methods","code":"order = {code: \" ab-17 \"}\norder.code .= trim().toUpperCase()\norder.code","return":"\"AB-17\""}
-+{"id":"synth-240-0003","description":"A member compound assignment moves a cursor along a linked list","code":"list = {n: 1, next: {n: 2, next: {n: 3}}}\ncursor = list\ncursor .= next\ncursor .= next\n[cursor.n, list.n]","return":"[3,1]"}
-+{"id":"synth-240-0004","description":"Member compound assignment can index the result of the method it calls","code":"path = \"/home/ada/notes.txt\"\nfile = path\nfile .= split(\"/\")[3]\n[file, path]","return":"[\"notes.txt\",\"/home/ada/notes.txt\"]"}
-+{"id":"synth-240-0005","description":"A standing member compound assignment applies its chain again when a name it reads changes","code":"items = [\"tea\"]\nextra = [\"jam\"]\nitems .= concat(extra)\nextra = [\"bun\", \"cake\"]\nitems","return":"[\"tea\",\"jam\",\"bun\",\"cake\"]"}
-+{"id":"synth-240-0006","description":"A method keeps an instance field tidy with member compound assignment on this","code":"class Account:\n    def normalize() => this.email .= trim().toLowerCase()\nuser = Account(email=\" Ada@Mail.COM \")\nuser.normalize()\nuser.email","return":"\"ada@mail.com\""}
-+{"id":"synth-240-0007","description":"A loop cleans a field of every instance with member compound assignment","code":"class City\nparis = City(name=\" paris \")\nrome = City(name=\"rome  \")\nfor City\n    it.name .= trim().toUpperCase()\n[paris.name, rome.name]","return":"[\"PARIS\",\"ROME\"]"}
-+{"id":"synth-240-0008","description":"Member compound assignment can end in a pick of the fields it keeps","code":"place = {name: \"Ada\", address: {city: \"London\", zip: \"N1\", street: \"Baker\"}}\nplace .= address.{city, zip}\nplace","return":"{\"city\":\"London\",\"zip\":\"N1\"}"}
-+{"id":"synth-240-0009","description":"Member compound assignment can follow a transitive path from the value it updates","code":"stop = {name: \"a\", next: {name: \"b\", next: {name: \"c\"}}}\nroute = stop\nroute .= next*\nroute.map(s -> s.name)","return":"[\"a\",\"b\",\"c\"]"}
-+{"id":"synth-240-0010","description":"A failing rule rolls back a member compound assignment","code":"title = \" draft \"\nif title.length > 7: throw \"TOO_LONG\"\ntry: title .= repeat(2)\ncatch error: assert: error, \"TOO_LONG\"\nassert: title, \" draft \"\ntitle .= trim()\ntitle","return":"\"draft\""}
-+{"id":"synth-240-0011","description":"Member compound assignment of a class-level property raises a circular dependency","code":"class Badge\nbadge = Badge(label=\" new \")\ntry: $Badge.label .= trim()\ncatch error: assert: error, TypeError(\"Circular Dependency\")\nbadge.label","return":"\" new \""}
-+{"id":"synth-240-0012","description":"Two dots before an equals sign still form an inclusive range, not a member compound assignment","code":"steps = 1..=3\nnums = [3, 1, 2]\nnums .= sort()\n[steps, nums]","return":"[[1,2,3],[1,2,3]]"}
-```
-
-**File**: `docs/README.md` (modified, +35/-0)
-```diff
-@@ -357,6 +357,37 @@ amount += step
-   for downstream exhaustive matches. A human must decide the API semver action;
-   no version or dependency change is part of this revision.
- 
-+### Member compound assignment
-+
-+```
-+train = {at: {name: "ford" next: {name: "mill" next: {name: "depot"}}}}
-+here = train.at.name
-+assert: here, "ford"
-+train.at .= next
-+assert: here, "mill"
-+train.at .= next
-+here
-+```
-+
-+- [NUC 240](nuc-0240.md) adds `target .= chain`, an optional spelling of
-+  `target = target.chain`, as Raku writes its mutating method call: the
-+  target updates itself through its own members. `train.at .= next` is
-+  `train.at = train.at.next`, and `name .= trim().toUpperCase()` is
-+  `name = name.trim().toUpperCase()`.
-+- This is the complete `Nucleoid preserves member compound assignment relationships`
-+  program in `tests/reference.md`, without title or expected-return metadata;
-+  its expected return is `"depot"`. `here` reads `train.at.name`, so each
-+  step moves it on, to `"mill"` and then to `"depot"`.
-+- Targets are those of the compound assignments above. The chain starts
-+  with a property and goes on with any members, picks, subscripts, calls
-+  and version selectors; nothing may continue it, so `s .= trim() + "x"`
-+  raises `SyntaxError("Unexpected '+'")`.
-+- The parser builds the tree of the written-out form, so the assignment
-+  depends, re-evaluates, renders, explains and rolls back as that form
-+  does. The authoritative contract is the
-+  [member compound assignment](../nucleoid.spec.md#member-compound-assignment)
-+  section.
-+
- ### The value property
- 
- - `.value` reads the current value and records no dependency.
-@@ -1188,6 +1219,9 @@ card
- - Compound assignment: `+=`, `-=`, `*=`, `**=`, `/=`, `%=`; each operator is one token.
- - Logical compound assignment: `&&=`, `||=`; adjacent characters form
-   one token. `&& =`, `|| =`, `and=`, and `or=` do not form compound operators.
-+- Member compound assignment: `.=`, one token, as in `x .= trim()`; see
-+  [member compound assignment](#member-compound-assignment). A `.` that
-+  directly follows another `.` never forms it, so `0..=3` stays a range.
- - Comparison: `==`, `!=`, `<`, `>`, `<=`, `>=`.
- - Comparison words: `is` and `is not`, spellings of `==` and `!=` with a bare
-   word rule; see [is and is not comparisons](#is-and-is-not-comparisons).
-@@ -8658,6 +8692,7 @@ name is A if c else B                  bare-word branches are words too (NUC 94)
- name is [A, {k: B}, X(n=C)]            bare-word items, values and labels are words too (NUC 95)
- name is @a + 2                         @name reads the variable a, never the word "a" (NUC 96)
- name += expression                     compound assignment; also -=, *=, **=, /=, %=
-+name .= method(...).property           member compound assignment: name = name.method(...).property (NUC 240)
- {a, b} = expression                    one declaration per field: a = expression.a (NUC 67)
- {key: name} = expression               renamed field: name = expression.key (NUC 67)
- a, b = expression                      one declaration per position: a = expression[0] (NUC 67)
-```
-
-**File**: `docs/examples.md` (modified, +23/-0)
-```diff
-@@ -2795,6 +2795,29 @@ total
- - See [NUC 64](nuc-0064.md) and the
-   [root contract](../nucleoid.spec.md#exponentiation).
- 
-+## Member compound assignment
-+
-+**Member compound assignment cleans imported rows in a loop**
-+
-+```nuc
-+class Product
-+lamp = Product(sku=" ab-12 ", name=" Desk Lamp  ")
-+desk = Product(sku="cd-34 ", name="Desk ")
-+assert: [lamp.sku, desk.name], [" ab-12 ", "Desk "]
-+for Product
-+    it.sku .= trim().toUpperCase()
-+    it.name .= trim()
-+[lamp.sku, lamp.name, desk.sku, desk.name]
-+# return: ["AB-12","Desk Lamp","CD-34","Desk"]
-+```
-+
-+- The loop visits every imported product and cleans its fields in place:
-+  `it.sku .= trim().toUpperCase()` is
-+  `it.sku = it.sku.trim().toUpperCase()`, so each statement names its
-+  field once.
-+- See [NUC 240](nuc-0240.md) and the
-+  [root contract](../nucleoid.spec.md#member-compound-assignment).
-+
- ## Reactive common divisors and multiples
- 
- **Math.gcd keeps the largest square tile of every room live**
-```
-
-**File**: `docs/nuc-0000.md` (modified, +2/-2)
-```diff
-@@ -89,7 +89,7 @@ Created: 31-Jul-2026
- | [222](nuc-0222.md) | Conditional List Items and Object Entries | Accepted |
+@@ -90,6 +90,7 @@ Created: 31-Jul-2026
  | [229](nuc-0229.md) | Semicolon-Separated Argument Rows | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid calls a function once for each argument row in a class level rule and keeps the list live` takes 58 tokens, while a fair accepted counterpart that juxtaposes the statements after its class line takes 56, so the token comparison fails for that case |
  | [230](nuc-0230.md) | Comma-Separated Assignment Values | Accepted |
--| [240](nuc-0240.md) | Member Compound Assignment | Draft |
-+| [240](nuc-0240.md) | Member Compound Assignment | Accepted |
+ | [240](nuc-0240.md) | Member Compound Assignment | Accepted |
++| [241](nuc-0241.md) | Abbreviated Combined Comparisons | Draft |
  
  ### Runtime features
  
-@@ -534,7 +534,7 @@ Created: 31-Jul-2026
- | [237](nuc-0237.md) | Nil as Null | Standards Track | Language compatibility | Accepted |
+@@ -535,6 +536,7 @@ Created: 31-Jul-2026
  | [238](nuc-0238.md) | State Output After Runs | Standards Track | Runtime features | Accepted |
  | [239](nuc-0239.md) | NumPy and pandas Method Aliases | Standards Track | Language compatibility | Accepted |
--| [240](nuc-0240.md) | Member Compound Assignment | Standards Track | Syntax enhancement | Draft |
-+| [240](nuc-0240.md) | Member Compound Assignment | Standards Track | Syntax enhancement | Accepted |
+ | [240](nuc-0240.md) | Member Compound Assignment | Standards Track | Syntax enhancement | Accepted |
++| [241](nuc-0241.md) | Abbreviated Combined Comparisons | Standards Track | Syntax enhancement | Draft |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0240.md` (modified, +995/-13)
+**File**: `docs/nuc-0241.md` (added, +84/-0)
 ```diff
-@@ -4,7 +4,7 @@
- NUC: 240
- Title: Member Compound Assignment
- Author: Can Mingir <canmingir@gmail.com>
--Status: Draft
-+Status: Accepted
- Type: Standards Track
- Category: Syntax enhancement
- Created: 19-Dec-2026
-@@ -17,15 +17,19 @@ Created: 19-Dec-2026
-   - `name .= trim()` is `name = name.trim()`, and
-     `items .= filter(x -> x > 0)` is `items = items.filter(x -> x > 0)`.
-   - The member is what may follow `TARGET.` in a member chain: a property
--    or method name, then any further calls, member accesses and
--    subscripts. `text .= trim().toUpperCase()` is
-+    or method name, then any further member accesses, calls, subscripts,
-+    picks and version selectors. `text .= trim().toUpperCase()` is
-     `text = text.trim().toUpperCase()`, and `node .= next` is
--    `node = node.next`.
-+    `node = node.next`. Nothing may continue the chain:
-+    `s .= trim() + "x"` is a syntax error.
- - The targets are those of the compound assignments of
--  [NUC 13](nuc-0013.md): a name or a dotted property path. The written
--  form builds the expanded assignment, so its dependencies, rollback,
--  return value, `why`, graph keys and rendering are those of the
--  expanded form.
-+  [NUC 13](nuc-0013.md): a name or a property path rooted at a name,
-+  `this`/`self` or a class reference, parentheses allowed, as NUC 13
-+  defines them. The written form builds the expanded assignment, so its
-+  dependencies, rollback, return value, `why`, graph keys and rendering are
-+  those of the expanded form. In a call argument, where `name = value`
-+  names an argument, `name .= chain` stays positional, as `name += value`
-+  does.
- - `.=` is one new token. Only programs that were syntax errors at the
-   accepted revision change: there, `name .= trim()` raises
-   `SyntaxError: Expected a property but found '='`. The ranges of
-@@ -55,23 +59,1001 @@ Created: 19-Dec-2026
- 
- ## Rationale
- 
--- Pending: the proposer completes this section.
-+- **Category and mode.** The allocating continuous cycle found no stale
-+  Draft: [NUC 239](nuc-0239.md), the only allocated Draft then, had been
-+  allocated the same day by another session. It drew Syntax enhancement
-+  with a uniform draw over the five categories that
-+  [NUC 1](nuc-0001.md)'s registry marks eligible for automatic selection,
-+  index 0 with probability 1/5 and no redraw, and recorded the requested
-+  change in the allocation commit `ad3831f0`, which this revision pins.
-+  Syntax enhancement requires the token comparison in a continuous cycle.
-+  Runtime applicability does not apply to this category, and neither the
-+  ARC-requested nor the user-requested basis applies. No NUC proposed the
-+  form before: NUCs 13, 26 and 64 give compound spellings to arithmetic,
-+  logical and exponent updates only. The cycle set aside chained
-+  comparisons `a < b < c`, which have an accepted left-associative
-+  reading, and an expression form of `try`, which is a runtime form rather
-+  than a spelling.
-+- **Optional evidence.** No hint was supplied. Advisory usefulness is
-+  unscored (`missing_rubric`), not zero. Strategy learning is
-+  `not_configured`, so this revision is unattributed, with no policy,
-+  selection receipt, trial or reward.
-+- **Prior art,** cited from the languages' documentation as the proposer
-+  knows it, without a fetch:
-+  - Raku's `.=` is the mutating method call: `$x .= method(args)` is
-+    `$x = $x.method(args)`, and `@a .= sort` assigns the sorted copy.
-+    This proposal takes its spelling and meaning; Nucleoid's member chain
-+    after `.=` plays the part of Raku's method call with its own postfix
-+    chain.
-+  - PHP's `.=` is string concatenation assignment: `$s .= "x"` is
-+    `$s = $s . "x"`. Nucleoid's `+=` already concatenates strings, so
-+    `s += "x"` covers PHP's meaning. Because the right side of `.=` must be
-+    a member, `s .= "x"` stays a syntax error rather than meaning either.
-+  - The compound assignments of Python, JavaScript and TypeScript, Kotlin,
-+    Go, Rust, Java, C# and C/C++ apply an arithmetic, bitwise, shift or
-+    logical operator, such as `+=`, `<<=` and JavaScript's `&&=` and
-+    `??=`; none has a member compound assignment. Kotlin's augmented
-+    assignments resolve to `plusAssign` or `plus` and their siblings, and
-+    C#'s cover the arithmetic, bitwise and shift operators and `??=`.
-+  - Ruby mutates through bang methods, `s.strip!` and `list.sort!`, which
-+    a library defines method by method. `.=` works with every property and
-+    method, whether it returns a new value, as `trim` and `concat` do, or
-+    a part of the target, as `next` does, and assigns the result, so the
-+    update stays one standing assignment that the dependency graph tracks.
-+- **One member chain.** The right side is exactly what `TARGET.` would
-+  continue with: a property, then any postfix parts. Every other compound
-+  assignment takes one whole expression on its right, so an operator after
-+  the chain could read either as a continuation of the written-out
-```
-
-**File**: `docs/nucleoid.ebnf` (modified, +65/-10)
-```diff
-@@ -40,6 +40,13 @@
-  * - '&&:=' is the existing AND_AND then VALUE_ASSIGN tokens, not a new
-  *   token. Ordinary inter-token whitespace/comments are permitted, but a
-  *   logical NEWLINE still separates statements. '&&=' keeps AND_ASSIGN.
-+ * - '.' directly followed by '=' reads one DOT_ASSIGN (NUC 240), unless the
-+ *   '.' directly follows another '.': a run of dots keeps its DOT tokens and
-+ *   the '=' after it starts the next token as before, so '0..=3' stays DOT
-+ *   DOT ASSIGN, an inclusive range, and '...' three DOTs. 'a.==b' is
-+ *   DOT_ASSIGN then ASSIGN, and whitespace or a comment between '.' and '='
-+ *   leaves DOT then ASSIGN. A '/' after DOT_ASSIGN is in operand position,
-+ *   as after ASSIGN.
-  * - Where ordinary tokenization would read '/' or '/=', first read a
-  *   C_COMMENT, then, in operand position, a REGEX. Strings, string
-  *   templates, f-strings, templates and '#' comments are read whole before
-@@ -430,8 +437,9 @@ classReference
-  * - The statement is read as 'CLASS_REF DOT property ...' is read, with the
-  *   class as the CLASS_REF before the DOT: its target continues as a postfix
-  *   chain, counted as the written-out chain, and the statement must be an
-- *   assignment: assignmentOperator, VALUE_ASSIGN, the COALESCE VALUE_ASSIGN
-- *   or AND_AND VALUE_ASSIGN pair, or IS. Any other dot-led statement, such as
-+ *   assignment: assignmentOperator, DOT_ASSIGN, VALUE_ASSIGN, the COALESCE
-+ *   VALUE_ASSIGN or AND_AND VALUE_ASSIGN pair, or IS. Any other dot-led
-+ *   statement, such as
-  *   an expression statement, DELETE or THROW, keeps "Unexpected '.'" at its
-  *   property.
-  * - The value has the receiver of the written-out target under the
-@@ -448,6 +456,7 @@ classReference
- implicitTarget
-     ::= DOT property (version | member | subscript | call)*
-         ( assignmentOperator expression
-+        | DOT_ASSIGN memberValue
-         | VALUE_ASSIGN expression
-         | COALESCE VALUE_ASSIGN expression
-         | AND_AND VALUE_ASSIGN expression
-@@ -847,7 +856,8 @@ clauseExpression
-     ::= expression
- 
- expression
--    ::= conditional (assignmentOperator expression)?         /* Expr::Assign, right */
-+    ::= conditional ( assignmentOperator expression           /* Expr::Assign, right */
-+                    | DOT_ASSIGN memberValue )?               /* Expr::Assign (NUC 240) */
- 
- assignmentOperator
-     ::= ASSIGN
-@@ -860,7 +870,44 @@ assignmentOperator
-       | AND_ASSIGN
-       | OR_ASSIGN
- 
--/* Compound assignments, ':=', '??:=', '&&:=' and isAssignment require a path, not an
-+/*
-+ * Member-compound-assignment contract (NUC 240):
-+ * - 'path DOT_ASSIGN memberValue' builds the tree of
-+ *   'path ASSIGN path DOT memberValue', an Expr::Assign whose value is the
-+ *   member chain read on a copy of the target. The target is a path, as for
-+ *   the compound assignments, checked before it is copied, and the value is
-+ *   read with the receiver of the target, at the nesting level of the
-+ *   written-out value. Every reading that reads assignmentOperator reads
-+ *   DOT_ASSIGN, apart from the mustache groups of the
-+ *   mustache-interpolation contract. In arguments it is an expression
-+ *   argument, as the compound assignments are, never a namedArgument, so
-+ *   'f(a .= b)' builds the tree of 'f((a = a.b))'.
-+ * - memberValue is read as the written-out value reads its chain after
-+ *   that DOT: a property first, with the pathRepetition of the path run,
-+ *   then any postfix parts. The target's links count toward the MAX_CHAIN
-+ *   parts of one chain, including the links inside the target's
-+ *   parentheses, as the compound targets count them. A chain is therefore
-+ *   too long exactly where its written-out spelling's is when no link of the
-+ *   target is inside parentheses, and can be too long sooner, never later,
-+ *   when one is, since the written-out value counts its links again after a
-+ *   ')': '(o.a).b .=' followed by a chain of 126 names is too long, and
-+ *   '(o.a).b = (o.a).b.' followed by the same names is not. A pick or
-+ *   pathGroup may follow the first property, never replace it, and any
-+ *   other token there is "Expected a property but found <token>".
-+ * - Nothing continues the chain. The written-out value's own levels, from
-+ *   expression down to power, are tried once after it, and a chain that one
-+ *   of them continues, or that fails there, raises "Unexpected <token>" at
-+ *   the first token after the chain. The continuations that only the range
-+ *   run or the passes that read 'is' comparisons read fail there too, and
-+ *   the parse-pass contract keeps the earlier error, which lies as far into
-+ *   the source or further: 'a .= b()..=3' keeps "Expected a property but
-+ *   found '.'", and '[a .= b() is c]' "Expected ']' but found identifier
-+ *   'is'".
-+ */
-+memberValue
-+    ::= property pathRepetition? (version | member | pick | pathGroup | subscript | call)*
+@@ -0,0 +1,84 @@
++# NUC 241 -- Abbreviated Combined Comparisons
 +
-+/* Compound assignments, '.=', ':=', '??:=', '&&:=' and isAssignment
-```
-
-**File**: `nucleoid.spec.md` (modified, +148/-4)
-```diff
-@@ -7548,7 +7548,7 @@ statement positions; caught values and transaction recovery are unchanged.
-   `$Order.total = $Order.price * $Order.qty`. No token, keyword, syntax tree
-   node, error type or message is added.
- - **Receivers.** The assignment forms are `=`, `:=`, `??:=`, `&&:=`, `+=`, `-=`, `*=`,
--  `**=`, `/=`, `%=`, `&&=` and `||=`. A target that is a plain path whose
-+  `**=`, `/=`, `%=`, `&&=`, `||=` and `.=`. A target that is a plain path whose
-   last link is a property, `RECEIVER.NAME`, rooted in a name, a class
-   reference `$Class`, `every Class`, `all Class` or `any Class`, `this` or
-   `self`, gives its value the receiver `RECEIVER`, the path without its last
-@@ -7838,8 +7838,8 @@ t.promote(bob)
-   first token is `.`, directly followed by a name, in a suite that has a
-   class. The name is an identifier, or a keyword in its canonical spelling,
-   as after any `.`. The assignment forms are `=`, `:=`, `??:=`, `&&:=`, the
--  compound assignments `+=`, `-=`, `*=`, `**=`, `/=`, `%=`, `&&=` and `||=`,
--  and the `is` assignments of [Is assignments](#is-assignments), bare words
-+  compound assignments `+=`, `-=`, `*=`, `**=`, `/=`, `%=`, `&&=`, `||=` and
-+  `.=`, and the `is` assignments of [Is assignments](#is-assignments), bare words
-   and `is not` included.
- - The parser places the class reference `$CLASS` before the dot, so the
-   statement is its written-out spelling `$CLASS.NAME ...`. The target
-@@ -11310,6 +11310,102 @@ t.promote(bob)
-   through `Nucleoid rolls back failed exponentiation updates` specify the
-   executable behavior.
- 
-+## Member compound assignment
++```
++NUC: 241
++Title: Abbreviated Combined Comparisons
++Author: Can Mingir <canmingir@gmail.com>
++Status: Draft
++Type: Standards Track
++Category: Syntax enhancement
++Created: 20-Dec-2026
++```
 +
-+- [NUC 240](docs/nuc-0240.md) adds member compound assignment,
-+  `target .= chain`, an optional spelling of `target = target.chain`, as
-+  Raku writes its mutating method call. `name .= trim()` is
-+  `name = name.trim()`, `book.title .= trim().toUpperCase()` is
-+  `book.title = book.title.trim().toUpperCase()` and `train.at .= next` is
-+  `train.at = train.at.next`. `.=` is one lexer token, and diagnostics name
-+  it `'.='`. No keyword, syntax tree node, error type or message is added.
-+- **Targets** are those of the compound assignments above: a name, or a
-+  property path rooted at a name, `this` or `self`, or a class reference,
-+  parentheses allowed; a class or receiver root needs a property. Computed
-+  targets such as `x[0]`, `f().a`, `this`, `$Class`, `1` and `(a + b)` raise
-+  `SyntaxError("Invalid compound assignment target")`, and validation
-+  precedes the copy of the target. A version
-+  target such as `a@1` raises `TypeError("State versions are read-only")`
-+  when it runs, and an undefined name
-+  `ReferenceError("<name> is not defined")`.
-+- **The chain** starts with a property, a name or a keyword as after `.`,
-+  which may carry a transitive path suffix such as `next+`. Any member
-+  reads, picks, path groups, subscripts, calls and version selectors
-+  follow, as after a written `target.`. Anything else directly after `.=`,
-+  such as a string, `(`, `[`, `{`, a `.` or the end of the line, raises
-+  `SyntaxError("Expected a property but found <token>")`. The target's
-+  links count toward the 128 parts of one chain, including the links
-+  inside the target's parentheses, as the compound targets above count
-+  them. `target .= chain` therefore raises
-+  `SyntaxError("Expression has too many parts")` exactly where
-+  `target = target.chain` does when no link of the target is inside
-+  parentheses, and can raise it sooner, never later, when one is, because
-+  the written-out right side counts its links again after a `)`:
-+  `(o.a).b .=` followed by a chain of 126 names raises it, while
-+  `(o.a).b = (o.a).b.` followed by the same names parses.
-+- **Nothing continues the chain.** An operator that would continue the
-+  written-out right side raises a syntax error at the first token after the
-+  chain: `SyntaxError("Unexpected '+'")` for `s .= trim() + "x"`, and the
-+  same error, naming the operator, for every binary and membership
-+  operator, `??`, `|>`, a conditional with `?` or `if` and every assignment
-+  operator, a second `.=` included. A range operator or an `is`
-+  comparison, which only a retried reading of a program reads, does not
-+  continue the chain either: a range fails with the first reading's
-+  `Expected a property but found '.'`, an `is` comparison inside brackets
-+  with `Expected ']' but found identifier 'is'`, and at the end of a
-+  statement `s .= trim() is c` reads `is c` as further statements, as
-+  `s = s.trim() is c` does. Statement ends, closers and juxtaposed
-+  statements follow the chain as they follow the written-out form, so
-+  `s .= trim() !done` is two statements.
-+- **Behavior.** The parser builds exactly the syntax tree of
-+  `target = target.chain`, so the assignment evaluates, depends,
-+  re-evaluates, renders, explains and rolls back as that form does. In a
-+  call argument, where `name = value` names an argument, `name .= chain`
-+  stays a positional argument, as `name += v
++## Abstract
++
++- A comparison in the right operand of `and`, `or`, `&&` or `||` may leave
++  out its left operand when the operand before the logical operator ends
++  in a comparison. The missing operand is the left operand of that
++  comparison:
++  - `x > 0 and < 10` is `x > 0 and x < 10`.
++  - `t < 30 || > 90` is `t < 30 || t > 90`, and
++    `kind == 1 or == 2` is `kind == 1 or kind == 2`.
++  - `column => column >= 0 and < width` is
++    `column => column >= 0 and column < width`, and
++    `$Object.x >= 0 and < 10` is `$Object.x >= 0 and $Object.x < 10`.
++- The abbreviated operators are the symbolic comparisons `<`, `<=`, `>`,
++  `>=`, `==`, `!=`, `===` and `!==`. Abbreviations chain, so
++  `x > 0 and < 10 and != 5` is `x > 0 and x < 10 and x != 5`, and each
++  one takes the comparison written last before its logical operator, so
++  in `x > 0 and y > 1 or < 5` the `< 5` reads `y < 5`.
++- The parser builds the written-out comparison, so evaluation, short
++  circuits, dependencies, rules, `why`, graph keys and rendering are those
++  of the written-out form, which evaluates the left operand again.
++- Only programs that were syntax errors at the accepted revision change:
++  there, `x > 0 and < 10` raises `SyntaxError("Unexpected '<'")`. Every
++  accepted reading stays, among them the `is` comparisons, as in
++  `x is 1 or is 5`, the operator sections of [NUC 109](nuc-0109.md),
++  whose `xs.filter(> 4 && < 9)` keeps its error, and mustache text such as
++  `'{{x > 0 and < 10}}'`, which keeps its text.
++- `x > 0 and < 10` takes one lexer token fewer than `x > 0 and x < 10`,
++  and a longer left operand saves more: `$Object.x >= 0 and < 10` takes
++  three fewer than its written-out form.
++
++## Motivation
++
++- Range and bound checks repeat their subject: `first > 0 and first < 4`
++  in the language reference's examples, and
++  `column >= 0 and column < canvas_width` four times in the world model of
++  the ARC instruction dataset `a9f96cdd`. Every repeated token costs a
++  program written by an LLM, and a repeated subject invites a mismatch
++  such as `row >= 0 and column < height`, which reads correctly at a
++  glance.
++- The accepted alternatives do not say the same thing. `0 < x < 10`
++  parses as `(0 < x) < 10` and holds for `x = 20`, and range membership
++  tests list items, so `2.5 in 0..<10` is false.
++- COBOL writes the same abbreviation, its abbreviated combined relation
++  conditions: in `IF A > 0 AND < 10` the omitted subject is that of the
++  last relation stated.
++
++## Rationale
++
++- Pending: the proposer completes this section.
++
++## Specification
++
++- Pending: the proposer completes this section.
++
++## Errors
++
++- Pending: the proposer completes this section.
++
++## Backwards Compatibility
++
++- Pending: the proposer completes this section.
++
++## Reference Implementation
++
++- Pending: the proposer completes this section.
++
++## Copyright
++
++Copyright 2020 Nucleoid
++
++This document is licensed under the Apache License, Version 2.0. See
++[LICENSE](../LICENSE) for the full text.
 ```
 
 #### Recent Merged Pull Requests:
@@ -1066,45 +743,22 @@ Hard criteria, on the frozen candidate at the allocation ad3831f0:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. NUC 240 Member Compound Assignment
+## X. Draft NUC 241 Abbreviated Combined Comparisons
 
 **RULE**:
-When implementing operations in `FEATURES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `214c2eac`: NUC 240 Member Compound Assignment. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d4e345d8`: Draft NUC 241 Abbreviated Combined Comparisons. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `FEATURES.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-## Member compound assignment
-
-**Member compound assignment updates a value through its own members**
-
-```nuc
-user = {name: " ada ", email: "  Ada@Example.COM "}
-domain = user.email.split("@")[1]
-assert: [user.name, domain], [" ada ", "Example.COM "]
-user.name .= trim()
-user.email .= trim().toLowerCase()
-[user.name, user.email, domain]
-# return: ["ada","ada@example.com","example.com"]
-```
-
-- [NUC 240](docs/nuc-0240.md) adds member compound assignment,
-  `target .= chain`, the mutating method call of Raku: `user.name .= trim()`
-  is `user.name = user.name.trim()`, so the target is written once. The
-  chain after `.=` starts with a property name and goes on with any
-  members, calls, subscripts and picks, as after a written `.`.
-- The update is the written-out assignment, so it keeps every relationship:
-  `domain`, which reads `user.email`, follows the cleaned address. Targets
-  are those of `+=`, and the update renders, explains and rolls back as its
-  written-out form does. See the
-  [root contract](nucleoid.spec.md#member-compound-assignment).
-
+| [241](nuc-0241.md) | Abbreviated Combined Comparisons | Draft |
+| [241](nuc-0241.md) | Abbreviated Combined Comparisons | Standards Track | Syntax enhancement | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1114,7 +768,7 @@ user.email .= trim().toLowerCase()
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `214c2eac` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d4e345d8` are properly handled with clean fallback behavior.
 
 
 ## Consequences
