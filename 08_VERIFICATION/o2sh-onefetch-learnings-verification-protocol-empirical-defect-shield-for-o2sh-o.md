@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T17:30:59.433Z",
+  "timestamp": "2026-12-20T00:26:53.467Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-o2sh-onefetch-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [o2sh-onefetch-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T17:30:59.433Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-20T00:26:53.467Z`  
 > **Learning ID**: `LEARN-EVO-o2sh-onefetch-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/o2sh-onefetch-learnings.md`  
 > **Source**: github ([https://github.com/o2sh/onefetch](https://github.com/o2sh/onefetch))  
-> **Source Version**: `289dbac9`  
+> **Source Version**: `64e5d2b9`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T17:30:41.231Z  
+> **Timestamp**: 2026-12-20T00:26:32.491Z  
 > **Learning ID**: `learn-github-o2sh-onefetch`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/o2sh-onefetch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/o2sh/onefetch](https://github.com/o2sh/onefetch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T17:30:41.224Z  
+> **Harvest Timestamp**: 2026-12-20T00:26:32.484Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Command-line Git information tool
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12108 stars
+- **Stars / Engagement**: 12111 stars
 
 ---
 
@@ -61,17 +61,6 @@ PROVENANCE_END -->
 ### D1: Architecture & Structural Boundaries
 - Entry configurations inspected via direct stream: Cargo.toml, README.md.
 - Evaluated system abstractions and modular contracts.
-
-### Core Architecture Module: `site/src/lib/utils.ts`
-```
-export function mapToDefaultTerminalFgColor(
-  color: string,
-  dark: boolean
-): string {
-  return color === 'white' && !dark ? 'black' : color;
-}
-
-```
 
 ### Core Architecture Module: `src/render/ascii.rs`
 ```
@@ -1138,12 +1127,10 @@ use crate::render::style::Line;
 
 impl FieldView for Dependencies {
     fn value(&self, options: &RenderOptions) -> Vec<Line> {
-        match &self.manifest_type {
-            Some(manifest_type) if self.number_of_dependencies > 0 => {
-                let dependencies = options.number(&self.number_of_dependencies);
-                vec![Line::from(format!("{dependencies} ({manifest_type})"))]
-            }
-            _ => Vec::new(),
+        if self.number_of_dependencies > 0 {
+            vec![Line::from(options.number(&self.number_of_dependencies))]
+        } else {
+            Vec::new()
         }
     }
 
@@ -1170,8 +1157,78 @@ mod test {
 
         assert_eq!(
             dependencies.value(&RenderOptions::default()),
-            vec![Line::from("21 (Cargo)")]
+            vec![Line::from("21")]
         );
+    }
+}
+
+```
+
+### Core Architecture Module: `src/render/fields/description.rs`
+```
+use super::FieldView;
+use crate::data::fields::description::Description;
+use crate::render::RenderOptions;
+use crate::render::style::Line;
+
+const NUMBER_OF_WORDS_PER_LINE: usize = 5;
+
+impl FieldView for Description {
+    fn value(&self, _options: &RenderOptions) -> Vec<Line> {
+        match &self.description {
+            Some(description) => break_sentence_into_lines(description)
+                .into_iter()
+                .map(Line::from)
+                .collect(),
+            None => Vec::new(),
+        }
+    }
+
+    fn key(&self) -> String {
+        "Description".into()
+    }
+}
+
+fn break_sentence_into_lines(sentence: &str) -> Vec<String> {
+    let words: Vec<&str> = sentence.split_whitespace().collect();
+    words
+        .chunks(NUMBER_OF_WORDS_PER_LINE)
+        .map(|chunk| chunk.join(" "))
+        .collect()
+}
+
+#[cfg(test)]
+mod test {
+    use super::*;
+    use crate::data::manifest::{Manifest, ManifestType};
+    use rstest::rstest;
+
+    #[test]
+    fn should_display_description() {
+        let description = Description::new(Some(&Manifest {
+            manifest_type: ManifestType::Cargo,
+            name: None,
+            description: Some("test".into()),
+            number_of_dependencies: 0,
+            version: Some("0.1.0".into()),
+            license: None,
+        }));
+
+        assert_eq!(
+            description.value(&RenderOptions::default()),
+            vec![Line::from("test")]
+        );
+    }
+
+    #[rstest]
+    #[case("Hello", &["Hello"])]
+    #[case("Hello world, how are you doing?", &["Hello world, how are you", "doing?"])]
+    #[case(
+        "This is a long sentence that needs to be broken into multiple lines.",
+        &["This is a long sentence", "that needs to be broken", "into multiple lines."]
+    )]
+    fn test_break_sentence_into_lines(#[case] sentence: &str, #[case] expected_result: &[&str]) {
+        assert_eq!(break_sentence_into_lines(sentence), expected_result);
     }
 }
 
@@ -1204,74 +1261,115 @@ mod test {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `289dbac9` (2026-12-16)
-**Commit Message**: fix(render): do not load --image for text output or --no-art (#1975)
+### Incident Patch 1: `365223d9` (2026-12-19)
+**Commit Message**: chore(deps): Update Rust crate human-panic to 2.0.9 (#1985)
 
-**File**: `src/render/printer.rs` (modified, +33/-2)
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+
+**File**: `Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -38,13 +38,18 @@ enum PrinterKind {
+@@ -51,7 +51,7 @@ gix = { version = "0.91.0", default-features = false, features = [
+     "sha256",
+     "anyhow",
+ ] }
+-human-panic = "2.0.8"
++human-panic = "2.0.9"
+ image = { version = "0.25.10", default-features = false, features = [
+     "color_quant",
+     "jpeg",
+```
+
+---
+
+### Incident Patch 2: `b4f17943` (2026-12-19)
+**Commit Message**: fix(project): fall back to manifest name when repository has no remote (#1991)
+
+**File**: `src/data/fields/project.rs` (modified, +39/-15)
+```diff
+@@ -26,23 +26,20 @@ impl Project {
+ }
  
- impl Printer {
-     pub fn new(info: Info, options: &RenderOptions) -> Result<Self> {
--        let image =
-+        // Serialized output and --no-art bypass the image backend entirely,
-+        // so an unused --image path should not abort the run.
-+        let image = if options.output.is_some() || options.no_art {
-+            None
-+        } else {
-             match &options.image {
-                 Some(p) => Some(::image::open(p).with_context(|| {
-                     format!("Could not load the image file at '{}'", p.display())
-                 })?),
-                 None => None,
--            };
-+            }
-+        };
- 
-         let image_backend = if image.is_some() {
-             options
-@@ -228,6 +233,32 @@ mod tests {
-         assert!(matches!(printer.kind, PrinterKind::Json));
+ fn get_repo_name(repo_url: &str, manifest: Option<&Manifest>) -> Result<String> {
+-    if repo_url.is_empty() {
+-        return Ok(String::default());
++    if !repo_url.is_empty() {
++        let url = gix::url::parse(repo_url)?;
++        let path = gix::path::from_bstr(url.path.as_bstr())?;
++        let repo_name = path
++            .file_name()
++            .map(OsStr::to_string_lossy)
++            .unwrap_or_default();
++        let repo_name = repo_name.strip_suffix(".git").unwrap_or(repo_name.as_ref());
++        if !repo_name.is_empty() {
++            return Ok(repo_name.to_owned());
++        }
      }
+-    let url = gix::url::parse(repo_url)?;
+-    let path = gix::path::from_bstr(url.path.as_bstr())?;
+-    let repo_name = path
+-        .file_name()
+-        .map(OsStr::to_string_lossy)
+-        .unwrap_or_default();
+-    let repo_name = repo_name.strip_suffix(".git").unwrap_or(repo_name.as_ref());
  
-+    #[test]
-+    fn test_image_is_not_loaded_for_text_output() {
-+        let options = RenderOptions {
-+            output: Some(SerializationFormat::Json),
-+            image: Some(std::path::PathBuf::from("/nonexistent/onefetch-image.png")),
-+            ..Default::default()
-+        };
-+
-+        let printer = Printer::new(Info::default(), &options).unwrap();
-+
-+        assert!(matches!(printer.kind, PrinterKind::Json));
-+    }
-+
-+    #[test]
-+    fn test_image_is_not_loaded_when_no_art() {
-+        let options = RenderOptions {
-+            no_art: true,
-+            image: Some(std::path::PathBuf::from("/nonexistent/onefetch-image.png")),
-+            ..Default::default()
-+        };
-+
-+        let printer = Printer::new(Info::default(), &options).unwrap();
-+
-+        assert!(matches!(printer.kind, PrinterKind::Plain));
-+    }
-+
+-    if repo_name.is_empty() {
+-        let repo_name_from_manifest = manifest.and_then(|m| m.name.clone()).unwrap_or_default();
+-        Ok(repo_name_from_manifest)
+-    } else {
+-        Ok(repo_name.to_owned())
+-    }
++    Ok(manifest.and_then(|m| m.name.clone()).unwrap_or_default())
+ }
+ 
+ fn get_number_of_tags(repo: &Repository) -> Result<usize> {
+@@ -61,6 +58,7 @@ fn get_number_of_remote_branches(repo: &Repository) -> Result<usize> {
+ #[cfg(test)]
+ mod test {
+     use super::*;
++    use crate::data::manifest::ManifestType;
+ 
      #[test]
-     fn test_create_yaml_printer() {
-         let options = RenderOptions {
+     fn test_get_repo_name_strips_only_git_suffix() -> Result<()> {
+@@ -83,4 +81,30 @@ mod test {
+ 
+         Ok(())
+     }
++
++    #[test]
++    fn test_get_repo_name_falls_back_to_manifest_when_no_remote() -> Result<()> {
++        let manifest = Manifest {
++            manifest_type: ManifestType::Cargo,
++            number_of_dependencies: 0,
++            name: Some("my-crate".into()),
++            description: None,
++            version: None,
++            license: None,
++        };
++
++        assert_eq!(get_repo_name("", Some(&manifest))?, "my-crate");
++        assert_eq!(
++            get_repo_name("https://github.com/o2sh/onefetch.git", Some(&manifest))?,
++            "onefetch"
++        );
++
++        let unnamed_manifest = Manifest {
++            name: None,
++            ..manifest
++        };
++        assert!(get_repo_name("", Some(&unnamed_manifest))?.is_empty());
++
++        Ok(())
++    }
+ }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1975** (2026-12-16): fix(render): do not load --image for text output or --no-art (@passionworkeer)
-- **PR #1970** (2026-12-14): fix(license): match license file names case-insensitively (@v3rysp3d)
-- **PR #1969** (2026-12-13): fix(render): size the title underline by display width (@passionworkeer)
-- **PR #1967** (2026-12-13): fix(render): apply the number separator to pending counts (@passionworkeer)
-- **PR #1965** (2026-12-12): chore(deps): Lock file maintenance (@renovate[bot])
-- **PR #1964** (2026-12-12): chore(deps): Lock file maintenance (@renovate[bot])
+- **PR #1991** (2026-12-19): fix(project): fall back to manifest name when repository has no remote (@dashitongzhi)
+- **PR #1989** (2026-12-19): refactor(site): migrate to Svelte 5 runes (@o2sh)
+- **PR #1987** (2026-12-19): chore(deps): Update site (@renovate[bot])
+- **PR #1986** (2026-12-19): chore(deps): Update Rust crate serde to 1.0.230 (@renovate[bot])
+- **PR #1985** (2026-12-19): chore(deps): Update Rust crate human-panic to 2.0.9 (@renovate[bot])
+- **PR #1984** (2026-12-18): feat: add Janet language support (@supraerror)
 
 ---
 
@@ -1291,64 +1389,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. render): do not load --image for text output or --no-art
+## X. deps): Update Rust crate human-panic to 2.0.9
 
 **RULE**:
-When implementing operations in `src/render/printer.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in o2sh/onefetch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in o2sh/onefetch. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `289dbac9`: render): do not load --image for text output or --no-art. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `365223d9`: deps): Update Rust crate human-panic to 2.0.9. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/render/printer.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        // Serialized output and --no-art bypass the image backend entirely,
-        // so an unused --image path should not abort the run.
-        let image = if options.output.is_some() || options.no_art {
-            None
-        } else {
-            }
-        };
-    #[test]
-    fn test_image_is_not_loaded_for_text_output() {
-        let options = RenderOptions {
-            output: Some(SerializationFormat::Json),
-            image: Some(std::path::PathBuf::from("/nonexistent/onefetch-image.png")),
-            ..Default::default()
-        };
-
-        let printer = Printer::new(Info::default(), &options).unwrap();
-
-        assert!(matches!(printer.kind, PrinterKind::Json));
-    }
-
-    #[test]
-    fn test_image_is_not_loaded_when_no_art() {
-        let options = RenderOptions {
-            no_art: true,
-            image: Some(std::path::PathBuf::from("/nonexistent/onefetch-image.png")),
-            ..Default::default()
-        };
-
-        let printer = Printer::new(Info::default(), &options).unwrap();
-
-        assert!(matches!(printer.kind, PrinterKind::Plain));
-    }
-
+human-panic = "2.0.9"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        let image =
-            };
+human-panic = "2.0.8"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `289dbac9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `365223d9` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

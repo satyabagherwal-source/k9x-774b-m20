@@ -255,8 +255,8 @@
     "sourceUrl": "https://huggingface.co/SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
     "sourceVersion": "hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf",
     "license": "Open-Source",
-    "contentHash": "e7a5769652d5782a3d0144d9fb35cc8b7b9fc1c075d9e85c58da6960be2b9884",
-    "lastHarvestedAt": "2026-12-14T07:30:38.320Z",
+    "contentHash": "b95be3ffd696b6b8c6096f6fe43924c12bd11ad3050105f3264730854d077872",
+    "lastHarvestedAt": "2026-12-20T00:26:33.179Z",
     "learningId": "learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf"
   },
   "hf-deepseek-ai-deepseek-r1": {
@@ -3713,10 +3713,10 @@
     "repository": "pixeltable/pixeltable",
     "platform": "github",
     "sourceUrl": "https://github.com/pixeltable/pixeltable",
-    "sourceVersion": "4363d67d",
+    "sourceVersion": "b39fbfa0",
     "license": "Apache-2.0",
-    "contentHash": "0c8d15cd85dfab257c128e975854c26c7bf1d324546bbde2db4c1df282f31935",
-    "lastHarvestedAt": "2026-12-18T18:19:45.412Z",
+    "contentHash": "ed25baea6b205a2b7787683e5fd7dd3820d58f8f83495034cb2ac67435479bbf",
+    "lastHarvestedAt": "2026-12-20T00:26:47.555Z",
     "learningId": "learn-github-pixeltable-pixeltable"
   },
   "honojs-hono": {
@@ -3993,10 +3993,10 @@
     "repository": "o2sh/onefetch",
     "platform": "github",
     "sourceUrl": "https://github.com/o2sh/onefetch",
-    "sourceVersion": "d3dfa6c2",
+    "sourceVersion": "64e5d2b9",
     "license": "MIT",
-    "contentHash": "d25c7e8502f7e09ee7fce152a96419ea82d012c7e155d26c012f6306f20b5f90",
-    "lastHarvestedAt": "2026-12-18T06:53:51.136Z",
+    "contentHash": "0232e3dd71ddeca31d784d76b49ffc77f6eec3fb03947df94b8ed7afdaf0162d",
+    "lastHarvestedAt": "2026-12-20T00:26:34.523Z",
     "learningId": "learn-github-o2sh-onefetch"
   },
   "runanywhereai-runanywhere-sdks": {

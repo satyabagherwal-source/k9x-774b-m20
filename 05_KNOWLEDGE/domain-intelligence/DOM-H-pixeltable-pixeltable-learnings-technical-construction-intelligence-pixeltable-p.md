@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-23T13:54:40.084Z",
+  "timestamp": "2026-12-20T00:26:56.622Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-pixeltable-pixeltable-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [pixeltable-pixeltable-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-23T13:54:40.084Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-20T00:26:56.622Z`  
 > **Learning ID**: `LEARN-EVO-pixeltable-pixeltable-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 51%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), F (Design Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), C (Market & Business Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from pixeltable-pixeltable-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/pixeltable-pixeltable-learnings.md`  
 > **Source**: github ([https://github.com/pixeltable/pixeltable](https://github.com/pixeltable/pixeltable))  
-> **Source Version**: `caec4119`  
+> **Source Version**: `b39fbfa0`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-23T13:49:47.239Z  
+> **Timestamp**: 2026-12-20T00:26:45.668Z  
 > **Learning ID**: `learn-github-pixeltable-pixeltable`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,17 +45,17 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pixeltable-pixeltable-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pixeltable/pixeltable](https://github.com/pixeltable/pixeltable))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-23T13:49:47.151Z  
+> **Harvest Timestamp**: 2026-12-20T00:26:45.662Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `pixeltable/pixeltable`
-- **Description**: The backend agents build with - Multimodal database, orchestration, and serving in one file
+- **Description**: A database and orchestration system for generative AI and ML
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 1664 stars
+- **Stars / Engagement**: 1674 stars
 
 ---
 
@@ -969,7 +969,7 @@ from pixeltable.catalog.model import diff
 from pixeltable.config import Config
 from pixeltable.env import Env
 from pixeltable.func import FunctionRegistry
-from pixeltable.func.symbols import load_error_msg
+from pixeltable.func.symbols import load_error
 from pixeltable.utils.project import in_environment
 from pixeltable_cli.types import CheckReport, RouteSpec, ServiceSpec
 
@@ -1027,7 +1027,7 @@ def load_app_module(file: str, *, subject: str) -> ModuleType:
             excs.ErrorCode.UNSUPPORTED_OPERATION, _prohibited_write_msg(str(path), subject, e)
         ) from e
     except Exception as e:
-        raise excs.RequestError(excs.ErrorCode.INVALID_ARGUMENT, load_error_msg(file, e)) from e
+        raise load_error(file, e) from e
 
 
 def _no_root_msg(path: Path, subject: str, root: Path | None) -> str:
@@ -1171,7 +1171,8 @@ def check_udf_references(bases: list[model.TableModelMeta]) -> list[str]:
             errors.append(f'{fn_path}: cannot be resolved to a known module')
             continue
         file = getattr(resolved, '__file__', None)
-        if file is None o
+        if file is None or not Path(file).resolve().is_relative_to(project_root):
+   
 ```
 
 
@@ -1180,11 +1181,11 @@ def check_udf_references(bases: list[model.TableModelMeta]) -> list[str]:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2039** (2026-11-22): **Fix merge queue flakiness: restore Config after the db submission tests**
-  *Symptoms*: ## Problem  Merge queue jobs fail now and then with `AuthorizationError: A Pixeltable API key or sign-in is required to reach Pixeltable Cloud` in tests that don't use Pixeltable Cloud, for example 4 `test_table_model.py` tests in [this job](https://github.com/pixeltable/pixeltable/actions/runs/44952590542/job/136993653458). All 4 ran on one xdist worker, and the same tests passed on the other workers.  The `project` fixture in `tests/serving/test_db_submission.py` reinitializes `Config` with a temporary project root and never restores it. Since #1970, `test_local_database` writes a `pixeltable.udf` setting for `string.format`, `video.clip` and `string.swapcase` into that project. A later test on the same worker that calls one of those UDFs is routed to the UDF servers. The endpoint lookup needs a Pixeltable Cloud credential, which CI doesn't have, so the test fails. It happens only when xdist puts `test_local_database` and such a test on the same worker, in that order.  ## Change  The fixture restores the original project root on teardown, as `project_env` in `tests/conftest.py` already does.  ## Testing  - In one process, `test_local_database` followed by `test_table_model_basic[operational-local-]`: the second test fails on `main` and passes with this change. - `tests/serving/test_db_submission.py` passes (19 tests). - ruff and mypy pass on the changed file.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
+- **Issue #2138** (2026-12-18): **README: numbered code links in What is Pixeltable, API wording**
+  *Symptoms*: - "What is Pixeltable" now shows the class in `app.py` (`app.ts` for TypeScript) and the UDF in a separate `udfs.py`, and links each point to its code with a numbered chip and a tinted band instead of an arrow. The colors meet WCAG 2.0 AA. `what_is_pixeltable_badges.py` draws these images; `what_is_pixeltable.py` writes its arrow version under `-arrows-` names, so it no longer overwrites them. - The intro and "What can I do" say that Pixeltable serves results to your application through API endpoints, instead of "over HTTP". 
 
-- **Issue #2037** (2026-11-22): **Cut the peak memory of the heaviest scheduled-run tests**
-  *Symptoms*: ## Problem  Since #1900 (2026-11-16), the scheduled `standard` jobs also run the Hugging Face model and dataset tests. On the `ubuntu-24.04` runners this fills swap. A comparison of 4 runs on each side of #1900, on pytest 9.0.3 with `xdist_group` working:  | | Max swap used | Lowest available memory | |---|---|---| | Just before #1900 (`890b85ab9`) | 0-106 MB | 2.6-3.4 GB | | #1900 (`9c30a9a64`) | 3 GB (all of it), in all 4 runs | 2.0-2.5 GB |  At that point a runner is lost with "The runner has received a shutdown signal" in some runs, not all. pytest 9.2 made it worse from 11-18 to 11-19 by splitting the `large_model` group across workers (#2015, #2016).  The same memory pressure is a likely trigger for the macOS hangs. In 4 of 4 hangs caught in CI, a worker's `send()` on its Postgres Unix socket had just failed with `ENOBUFS`, on the socket that then hung. libpq treats that error as a lost connection: it drops the query and waits forever for a reply. In the two runs with macOS memory sampling, the `ENOBUFS` errors came during memory-compressor spikes (for example, compressed memory rising from 1.0 to 2.8 GB within 16 s).  ## Change  The tests with the largest single-test memory increases, measured per test in the #1900 runs above:  | Test | Increase (RSS after) | Change | |---|---|---| | `test_image_to_image` | +4.1 GB (6.4 GB) | `hf-internal-testing/tiny-sd-pipe` instead of Stable Diffusion v1.5; input resized to 256x192 | | `test_text_to_image` | +3.7 GB (7.5 GB) | `hf-i
+- **Issue #2137** (2026-12-18): **Update the README: language selector, collapsed examples, pxtf imports**
+  *Symptoms*: - "What is Pixeltable" has a Python/TypeScript selector, with an illustration for each language; `docs/readme-images/what_is_pixeltable.py` draws both, and this PR deletes the single-language images. - Each example has its own heading, with its description and steps in a collapsible. - The examples import `pixeltable.functions as pxtf` and list each iterator's output columns with their types; the files in `docs/readme-examples` match the README. - Link fixes: training sets for PyTorch point to the PyTorch export cookbook, "sign up here" to the sign-up page, and the broken "[Python SDK]" reference is gone. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1201,170 +1202,489 @@ def check_udf_references(bases: list[model.TableModelMeta]) -> list[str]:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6b606968` (2026-11-22)
-**Commit Message**: Cut the peak memory of the heaviest scheduled-run tests (#2037)
+### Incident Patch 1: `b39fbfa0` (2026-12-19)
+**Commit Message**: Keep the original error when export_lancedb() fails before creating the database (#2076)
 
-## Problem
+If `lancedb.connect()` fails for a new destination before creating its
+directory, `export_lancedb()` raises `FileNotFoundError` for that
+directory instead of the real error. For example, exporting to a path
+whose parent directory is not writable reports `FileNotFoundError:
+[Errno 2] No such file or directory` instead of `PermissionError: [Errno
+13] Permission denied`.
 
-Since #1900 (2026-11-16), the scheduled `standard` jobs also run the
-Hugging Face model and dataset tests. On the `ubuntu-24.04` runners this
-fills swap. A comparison of 4 runs on each side of #1900, on pytest
-9.0.3 with `xdist_group` working:
+The cause is the cleanup in the `except` block: it calls
+`shutil.rmtree(db_uri)` whenever the database did not exist beforehand,
+even if nothing was created, and the exception from `rmtree` replaces
+the original one.
 
-| | Max swap used | Lowest available memory |
-|---|---|---|
-| Just before #1900 (`890b85ab9`) | 0-106 MB | 2.6-3.4 GB |
-| #1900 (`9c30a9a64`) | 3 GB (all of it), in all 4 runs | 2.0-2.5 GB |
+The cleanup now runs only if the directory is there. A partially created
+database is still removed, and a directory that existed before the
+export is left alone.
 
-At that point a runner is lost with "The runner has received a shutdown
-signal" in some runs, not all. pytest 9.2 made it worse from 11-18 to
-11-19 by splitting the `large_model` group across workers (#2015,
-#2016).
+A regression test mocks `lancedb.connect` to raise `ENOSPC`, both with
+and without creating the directory. The case without the directory fails
+on `main` and passes with this change. The local tests in
+`tests/io/test_lancedb.py` pass; the proxy variants were not run.
 
-The same memory pressure is a likely trigger for the macOS hangs. In 4
-of 4 hangs caught in CI, a worker's `send()` on its Postgres Unix socket
-had just failed with `ENOBUFS`, on the socket that then hung. libpq
-treats that error as a lost connection: it drops the query and waits
-forever for a reply. In the two runs with macOS memory sampling, the
-`ENOBUFS` errors came during memory-compressor spikes (for example,
-compressed memory rising from 1.0 to 2.8 GB within 
+This change was prepared with AI assistance.
 
-**File**: `tests/functions/test_huggingface.py` (modified, +7/-4)
+Co-authored-by: Claude Sonnet 5.5 <[REDACT
+
+**File**: `pixeltable/io/lancedb.py` (modified, +2/-1)
 ```diff
-@@ -223,6 +223,7 @@ def test_detr_for_segmentation(self, uses_db: None, sample_file_server: SampleFi
-         assert len(result['segments_info']) > 0
-         assert 'label_text' in result['segments_info'][0]
+@@ -94,7 +94,8 @@ def export_lancedb(
  
-+    @pytest.mark.resource_intensive
-     def test_sam3_for_segmentation(self, uses_db: None, sample_file_server: SampleFileServer) -> None:
-         skip_test_if_not_installed('transformers', 'torchvision')
-         skip_test_if_no_sam3()
-@@ -359,6 +360,7 @@ def test_sam3_for_video_segmentation(self, uses_db: None) -> None:
-         )
-         assert v_fps.count() == 4
+     except Exception as e:
+         # cleanup
+-        if not db_exists:
++        # lancedb may fail before it creates the directory; don't let that replace the original error
++        if not db_exists and db_uri.exists():
+             shutil.rmtree(db_uri)
+         raise e
  
-+    @pytest.mark.resource_intensive
-     def test_sam3_for_segmentation_no_detections(self, uses_db: None, sample_file_server: SampleFileServer) -> None:
-         skip_test_if_not_installed('transformers', 'torchvision')
-         skip_test_if_no_sam3()
-@@ -650,7 +652,7 @@ def test_text_to_image(self, uses_db: None) -> None:
-         t.add_computed_column(
-             image=text_to_image(
-                 t.prompt,
--                model_id='stable-diffusion-v1-5/stable-diffusion-v1-5',
-+                model_id='hf-internal-testing/tiny-sd-pipe',
-                 height=256,
-                 width=256,
-                 seed=42,
-@@ -673,19 +675,20 @@ def test_image_to_image(self, uses_db: None, sample_file_server: SampleFileServe
-         test_prompt = 'turn this into a red circle'
- 
-         # Test with Stable Diffusion
-+        t.add_computed_column(small_img=t.img.resize((256, 192)))
-         t.add_computed_column(
-             modified_image=image_to_image(
--                t.img,
-+                t.small_img,
-                 t.prompt,
--                model_id='stable-diffusion-v1-5/stable-diffusion-v1-5',
-+                model_id='hf-internal-testing/tiny-sd-pipe',
-                 model_kwargs={'strength': 0.5, 'num_inference_steps': 10},
-             )
-         )
- 
-         validate_update_status(
-             t.insert(img=sample_file_server.url(SAMPLE_IMAGE_FILE_PATH), prompt=test_prompt), expected_rows=1
-         )
--        res = t.select(t.modified_image, width=t.img.width, height=t.img.height).collect()[0]
-+        res = t.select(t.modified_image, width=t.small_img.width, height=t.small_img.height).collect()[0]
-         img = res['modified_image']
-         assert img.size == (res['width'], res['height'])
-         assert np.asarray(img).std() > 0
 ```
 
-**File**: `tests/io/test_hf_datasets.py` (modified, +2/-0)
+**File**: `tests/io/test_lancedb.py` (modified, +30/-0)
 ```diff
-@@ -335,6 +335,7 @@ def test_import_images(self, streaming: bool, db_root: DatabaseRoot) -> None:
-         res = t.select(t.image.localpath).collect()
-         assert all(pathlib.Path(row['image_localpath']).exists() for row in res)
+@@ -1,4 +1,5 @@
+ import datetime
++import errno
+ import io
+ import platform
+ from pathlib import Path
+@@ -145,6 +146,35 @@ def test_export_empty_query(self, db_root: DatabaseRoot, tmp_path: Path) -> None
+         pxt.io.export_lancedb(query, db_path, 'test', if_exists='append')
+         assert lancedb.connect(str(db_path)).open_table('test').count_rows() == 0
  
-+    @pytest.mark.resource_intensive
-     @pytest.mark.parametrize('streaming', [False, True])
-     def test_import_arrays(self, streaming: bool, db_root: DatabaseRoot) -> None:
-         skip_test_if_not_installed('datasets')
-@@ -544,6 +545,7 @@ def test_import_nested_struct(self, streaming: bool, db_root: DatabaseRoot) -> N
-         assert all(isinstance(row['context']['title'], list) for row in res)
-         assert all(isinstance(row['context']['sentences'], list) for row in res)
- 
-+    @pytest.mark.resource_intensive
-     @pytest.mark.parametrize('streaming', [False, True])
-     def test_import_arraynd(self, streaming: bool, db_root: DatabaseRoot) -> None:
-         """Test dataset with Array2D and Array3D features."""
++    @pytest.mark.parametrize('creates_dir', [False, True])
++    def test_export_connect_error(
++        self, db_root: DatabaseRoot, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, creates_dir: bool
++    ) -> None:
++        """A failure in lancedb.connect() surfaces unchanged, with or without a partially created database."""
++        skip_test_if_not_installed('lance', 'lancedb')
++        import lancedb
++
++        t = pxt.create_table(db_root.make_catalog_path('test_connect_error'), {'i': pxt.Int})
++
++        def failing_connect(uri: str) -> None:
++            if creates_dir:
++                Path(uri).mkdir(exist_ok=True)
++            raise OSError(errno.ENOSPC, 'No space left on device')
++
++        monkeypatch.setattr(lancedb, 'connect', failing_connect)
++        new_db_path = tmp_path / 'new_db'
++        with pytest.raises(OSError, match='No space left on device') as exc_info:
++            pxt.io.export_lancedb(t, new_db_path, 'test')
++        assert exc_info.value.errno == errno.ENOSPC
++        assert not new_db_path.exists()
++
++        # a directory that existed before the export is not removed
++        existing_db_path = tmp_path / 'existing_db'
++        existing_db_path.mkdir()
++        with pytest.raises(OSError, match='No space left on device'):
++            pxt.io.export_lancedb(t, existing_db_path, 'test')
++        assert existing_db_path.exists()
++
+     def test_export_query_udf(self, db_root: DatabaseRoot, tmp_path: Path) -> None:
+         """An export that calls a query UDF in every batch succeeds and leaves no event loop open."""
+         skip_test_if_not_installed('lance', 'lancedb')
 ```
 
 ---
 
-### Incident Patch 2: `846eebcd` (2026-11-22)
-**Commit Message**: Fix merge queue flakiness: restore Config after the db submission tests (#2039)
+### Incident Patch 2: `907885f4` (2026-12-18)
+**Commit Message**: README: numbered code links in What is Pixeltable, API wording (#2138)
 
-## Problem
+- "What is Pixeltable" now shows the class in `app.py` (`app.ts` for TypeScript) and the UDF in a separate `udfs.py`, and links each point to its code with a numbered chip and a tinted band instead of an arrow. The colors meet WCAG 2.0 AA. `what_is_pixeltable_badges.py` draws these images; `what_is_pixeltable.py` writes its arrow version under `-arrows-` names, so it no longer overwrites them.
+- The intro and "What can I do" say that Pixeltable serves results to your application through API endpoints, instead of "over HTTP".
 
-Merge queue jobs fail now and then with `AuthorizationError: A
-Pixeltable API key or sign-in is required to reach Pixeltable Cloud` in
-tests that don't use Pixeltable Cloud, for example 4
-`test_table_model.py` tests in [this
-job](https://github.com/pixeltable/pixeltable/actions/runs/44952590542/job/136993653458).
-All 4 ran on one xdist worker, and the same tests passed on the other
-workers.
-
-The `project` fixture in `tests/serving/test_db_submission.py`
-reinitializes `Config` with a temporary project root and never restores
-it. Since #1970, `test_local_database` writes a `pixeltable.udf` setting
-for `string.format`, `video.clip` and `string.swapcase` into that
-project. A later test on the same worker that calls one of those UDFs is
-routed to the UDF servers. The endpoint lookup needs a Pixeltable Cloud
-credential, which CI doesn't have, so the test fails. It happens only
-when xdist puts `test_local_database` and such a test on the same
-worker, in that order.
-
-## Change
-
-The fixture restores the original project root on teardown, as
-`project_env` in `tests/conftest.py` already does.
-
-## Test
-
-**File**: `tests/serving/test_db_submission.py` (modified, +4/-2)
+**File**: `README.md` (modified, +4/-4)
 ```diff
-@@ -212,15 +212,17 @@ def _receipt(**fields: Any) -> GenerationReceipt:
+@@ -20,7 +20,7 @@
+ [![Python](https://img.shields.io/pypi/pyversions/pixeltable)](https://pypi.org/project/pixeltable/)
  
+ Declare your tables as Python classes, with model calls and media transformations as computed columns. Pixeltable
+-runs them as data arrives, stores the results and serves them over HTTP.
++runs them as data arrives, stores the results and serves them to your application through API endpoints.
  
- @pytest.fixture
--def project(init_env: None, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
-+def project(init_env: None, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[Path]:
-     # a released pxt: a development build of an unpinned project is refused before packaging
-     monkeypatch.setattr(pxt, '__version__', '0.7.15')
-     (tmp_path / 'pixeltable.toml').write_text(f'[[pixeltable.database]]\nname = "{_DB_URI}"\n', encoding='utf-8')
-     (tmp_path / 'app.py').write_text('x = 1\n')
-     (tmp_path / 'requirements.txt').write_text('pandas\n')
-+    original = Config.get().project_root
-     Config.init(reinit=True, project_root=tmp_path)
-     monkeypatch.setattr(receipts, 'POLL_INTERVAL', 0.0)
--    return tmp_path
-+    yield tmp_path
-+    Config.init(reinit=True, project_root=original)
+ Pixeltable is open source, built by the co-creators of Apache Parquet and Apache Impala. It runs locally on its
+ own PostgreSQL instance, and [Pixeltable Cloud](https://docs.pixeltable.com/cloud) runs the same code as a
+@@ -31,7 +31,7 @@ hosted service.
+ **Backends for generative AI apps**\
+ [Chat with your documents](https://docs.pixeltable.com/use-cases/multimodal-backend),
+ [agents with tools and memory](https://docs.pixeltable.com/use-cases/agentic-workflows), AI image and
+-video generation, complex orchestration pipelines involving media files and documents, structured data from PDFs and scans, each served over HTTP from a single source file.
++video generation, complex orchestration pipelines involving media files and documents, structured data from PDFs and scans, each served as an API from a single source file.
  
+ **Dataset curation and evals for ML**\
+ Model and prompt evals with LLM judges, golden sets from production traces,
+@@ -45,7 +45,7 @@ synthetic fine-tuning data,
  
- def _serve(monkeypatch: pytest.MonkeyPatch, control_plane: _ControlPlane) -> None:
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="docs/readme-images/what-is-pixeltable-python-dark.svg">
+-  <img alt="What is Pixeltable. Multi-user, transactional database management system: tables, transactions, atomicity and queries, just like Postgres (the Videos class). Media and document column types: video, audio, images, documents and arrays; Pixeltable handles the files, locally or in object stores (the video column). Complex orchestration logic via computed columns: model inference and media transformations are part of your data schema (the first_frame and summary columns). Fully extensible with custom logic: add any transformation or API call as a user-defined function, aggregate or iterator (the summarize UDF)." src="docs/readme-images/what-is-pixeltable-python-light.svg">
++  <img alt="What is Pixeltable: four numbered points, with the same numbers on the matching code in app.py and udfs.py. 1. Multi-user, transactional database management system: tables, transactions, atomicity and queries, just like Postgres (the Videos class in app.py). 2. Media and document column types: video, audio, images, documents and arrays; Pixeltable handles the files, locally or in object stores (the video column). 3. Complex orchestration logic via computed columns: model inference and media transformations are part of your data schema (the first_frame and summary columns). 4. Fully extensible with custom logic: add any transformation or API call as a user-defined function, aggregate or iterator (the summarize UDF in udfs.py, which app.py imports)." src="docs/readme-images/what-is-pixeltable-python-light.svg">
+ </picture>
+ 
+ </details>
+@@ -54,7 +54,7 @@ synthetic fine-tuning data,
+ 
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="docs/readme-images/what-is-pixeltable-typescript-dark.svg">
+-  <img alt="What is Pixeltable. Multi-user, transactional database management system: tables, transactions, atomicity and queries, just like Postgres (the Videos class). Media and document column types: video, audio, images, documents and arrays; Pixeltable handles the files, locally or in object stores (the video column). Complex orchestration logic via computed columns: model inference and media transformations are part of your data schema (the first_frame and summary columns). Fully extensible with custom logic: add any transformation or API call as a user-defined function, aggregate or iterator (summarize: pxt.fn('udfs.summarize') calls a project UDF by its path)." src="docs/readme-images/what-is-pixeltable-typescript-light.svg">
++  <img alt="What is Pixeltable: four numbered points, with the same numbers on the matching code in app.ts and udfs.py. 1. Multi-user, transactional database management system: tables, transactions, atomicity and queries, just like Postgres (the Videos class in app.ts). 2. Media and document column types: video, audio, images, documents and arrays; Pixeltable handles the files, locally or in object stores (the video column). 3. Complex orchestration logic via computed columns: model inference and media transformations are part of your data schema (the first_frame and summary columns). 4. Fully extensible with custom logic: add any transformation or API call as a user-defined function, aggregate or iterator (the summarize UDF in udfs.py, which app.ts calls through pxt.fn('udfs.summarize'))." src="docs/readme-images/what-is-pixeltable-typescript-light.svg">
+ </picture>
+ 
+ </details>
+```
+
+**File**: `docs/readme-images/what_is_pixeltable.py` (modified, +3/-3)
+```diff
+@@ -1,5 +1,5 @@
+-"""Write what-is-pixeltable-{python,typescript}-{light,dark}.svg: four points about Pixeltable, with arrows to a code
+-example in each language.
++"""Write what-is-pixeltable-{python,typescript}-arrows-{light,dark}.svg: four points about Pixeltable, with arrows to
++a code example in each language.
+ 
+ The SVGs draw all text as glyph outlines: an SVG in an <img> tag cannot load web fonts, and system fonts differ
+ between platforms. All four SVGs share one layout: only the code and the arrowheads differ between the languages.
+@@ -325,4 +325,4 @@ def line_top(i: int) -> float:
+     out_dir = Path(__file__).parent
+     for lang in EXAMPLES:
+         for theme in THEMES:
+-            (out_dir / f'what-is-pixeltable-{lang}-{theme}.svg').write_text(render(lang, theme))
++            (out_dir / f'what-is-pixeltable-{lang}-arrows-{theme}.svg').write_text(render(lang, theme))
+```
+
+**File**: `docs/readme-images/what_is_pixeltable_badges.py` (added, +249/-0)
+```diff
+@@ -0,0 +1,249 @@
++"""Write what-is-pixeltable-{python,typescript}-{light,dark}.svg: the four points of what_is_pixeltable.py, each
++with a numbered chip, and the code of what_is_pixeltable_files.py, with the same chip on a tinted band behind each
++point's code lines.
++
++Each point has a solid color, for its number chip and side bar, and a tint, for the band behind its code lines. The
++colors meet WCAG 2.0 AA: each numeral on its chip and each code color on each tint reaches 4.5:1, and each solid on the
++plate 3:1. The solids also differ in lightness, which keeps them apart for color-blind readers. Requires the packages
++of what_is_pixeltable.py and the Noto Sans Mono fonts in /usr/share/fonts.
++"""
++
++import re
++from dataclasses import dataclass
++from pathlib import Path
++
++from pygments.token import Token
++from what_is_pixeltable import POINTS, SANS, SANS_BOLD, TEXT_LINE, TEXT_SIZE, TITLE_SIZE, WIDTH, Canvas, Example, Font
++from what_is_pixeltable_files import APPS, UDFS, SourceFile
++
++MONO = Font('/usr/share/fonts/truetype/noto/NotoSansMono-Regular.ttf', 'n')
++MONO_BOLD = Font('/usr/share/fonts/truetype/noto/NotoSansMono-Bold.ttf', 'N')
++
++
++@dataclass
++class PointColor:
++    solid: str  # number chip and side bar
++    tint: str  # band behind the point's code lines
++
++
++@dataclass
++class Palette:
++    plate: str
++    card: str
++    header: str
++    rule: str
++    title: str  # titles and file names
++    text: str
++    code: str
++    keyword: str
++    string: str  # strings and numbers
++    numeral: str  # number on a chip
++    points: list[PointColor]
++
++
++PALETTES = {
++    'light': Palette(
++        plate='#f3efe6',
++        card='#fffdf9',
++        header='#f9f5ee',
++        rule='#dcd4c6',
++        title='#000d2b',
++        text='#6a6c72',
++        code='#000d2b',
++        keyword='#4a5471',
++        string='#606369',
++        numeral='#ffffff',
++        points=[
++            PointColor('#5461a7', '#ececf9'),
++            PointColor('#8b720f', '#fff3d5'),
++            PointColor('#914428', '#f9e4d8'),
++            PointColor('#771b3f', '#f6dde4'),
++        ],
++    ),
++    'dark': Palette(
++        plate='#201d1a',
++        card='#272421',
++        header='#2e2c29',
++        rule='#46413c',
++        title='#ece8e0',
++        text='#a7a39c',
++        code='#e8e5df',
++        keyword='#b1b5cb',
++        string='#afaba4',
++        numeral='#201d1a',
++        points=[
++            PointColor('#aaaee5', '#31313f'),
++            PointColor('#e6c66a', '#403827'),
++            PointColor('#de9273', '#3c2d25'),
++            PointColor('#c57189', '#3b282e'),
++        ],
++    ),
++}
++
++PAD = 20.0
++CHIP = 22.0
++BAND_CHIP = 19.0
++NUMBER_SIZE = 12.5
++POINT_GAP = 28.0
++COLUMN_GAP = 22.0
++CODE_SIZE = 12.0
++CODE_LINE = 21.0
++HEADER_H = 38.0
++NAME_SIZE = 12.5
++CODE_PAD_Y = 12.0
++# room for the band chips left of the code
++GUTTER = 38.0
++PANEL_GAP = 16.0
++
++
++@dataclass
++class Panel:
++    file: SourceFile
++    x: float
++    y: float
++    w: float
++    h: float
++
++    def line_top(self, i: int) -> float:
++        return self.y + HEADER_H + CODE_PAD_Y + i * CODE_LINE
++
++
++def colored_lines(example: Example, palette: Palette) -> list[list[tuple[str, str]]]:
++    """Split the code into lines of (text, color), with keywords, strings and numbers set off from the rest."""
++    lines: list[list[tuple[str, str]]] = [[]]
++    for ttype, value in example.lexer.get_tokens(example.code):
++        if re.fullmatch(r'\d+(\.\d+)?', value) is not None or ttype in Token.Literal.String:
++            color = palette.string
++        elif ttype in Token.Keyword or ttype in Token.Operator.Word or ttype in Token.Name.Decorator:
++            color = palette.keyword
++        else:
++            color = palette.code
++        for j, part in enumerate(value.split('\n')):
++            if j > 0:
++                lines.append([])
++            if part != '':
++                lines[-1].append((part, color))
++    code_lines = example.code.splitlines()
++    # the lexer splits a decorator into several tokens; color the whole decorator as one
++    for i, line in enumerate(code_lines):
++        if line.lstrip().startswith('@'):
++            lines[i] = [(text, palette.keyword) for text, _ in lines[i]]
++    return lines[: len(code_lines)]
++
++
++def chip(canvas: Canvas, n: int, x: float, cy: float, size: float, solid: str, numeral: str) -> None:
++    canvas.body.append(
++        f'<rect x="{x:.2f}" y="{cy - size / 2:.2f}" width="{size:g}" height="{size:g}" rx="5" fill="{solid}"/>'
++    )
++    label = str(n)
++    label_x = x + size / 2 - SANS_BOLD.width(label, NUMBER_SIZE) / 2
++    canvas.text(SANS_BOLD, label, label_x, cy + NUMBER_SIZE * 0.36, NUMBER_SIZE, numeral)
++
++
++def draw_panel(canvas: Canvas, panel: Panel, palette: Palette) -> None:
++    x, y, w, h, r = panel.x, panel.y, panel.w, panel.h, 8
++    canvas.body.append(
++        f'<rect x="{x:.2f}" y="{y:.2f}" width="{w:.2f}" height="{h:.2f}" rx="{r}" fill="{palette.card}"/>'
++    )
++    hy = y + HEADER_H
++    c
+```
+
+**File**: `docs/readme-images/what_is_pixeltable_files.py` (added, +213/-0)
+```diff
+@@ -0,0 +1,213 @@
++"""Write what-is-pixeltable-{python,typescript}-files-{light,dark}.svg: the four points of what_is_pixeltable.py, with
++arrows to an application file and to udfs.py below it, which defines the application's UDF.
++
++Requires the same packages and fonts as what_is_pixeltable.py.
++"""
++
++import math
++from dataclasses import dataclass
++from pathlib import Path
++
++from pygments.lexers import PythonLexer, TypeScriptLexer
++from what_is_pixeltable import (
++    CODE_LINE,
++    CODE_PAD,
++    CODE_SIZE,
++    LEFT_WIDTH,
++    MARGIN,
++    MONO,
++    POINT_GAP,
++    POINTS,
++    SANS,
++    SANS_BOLD,
++    TEXT_LINE,
++    TEXT_SIZE,
++    THEMES,
++    TITLE_SIZE,
++    WIDTH,
++    Canvas,
++    Example,
++    colored_tokens,
++)
++
++
++@dataclass
++class SourceFile:
++    name: str
++    example: Example
++
++
++# the UDF file is Python in both languages: the TypeScript SDK calls project UDFs by their Python path
++UDFS = SourceFile(
++    'udfs.py',
++    Example(
++        PythonLexer(),
++        """\
++import pixeltable as pxt
++
++@pxt.udf
++def summarize(video: pxt.Video) -> str:
++    return my_model.summarize(video)
++""",
++        [(2, 4)],
++    ),
++)
++
++APPS = {
++    'python': SourceFile(
++        'app.py',
++        Example(
++            PythonLexer(),
++            """\
++import pixeltable as pxt
++from udfs import summarize
++
++TableModel = pxt.model_base()
++
++class Videos(TableModel, name='videos'):
++    video: pxt.Video
++    first_frame = video.extract_frame(timestamp=0.0)
++    summary = summarize(video)
++""",
++            [(5, 5), (6, 6), (7, 8)],
++        ),
++    ),
++    'typescript': SourceFile(
++        'app.ts',
++        Example(
++            TypeScriptLexer(),
++            """\
++import * as pxt from '@pixeltable/sdk';
++const summarize = pxt.fn('udfs.summarize');
++
++export const TableModel = pxt.modelBase();
++
++export class Videos extends TableModel('videos') {
++  video = pxt.video();
++  first_frame = this.video.extractFrame({ timestamp: 0.0 });
++  summary = summarize(this.video);
++}
++""",
++            [(5, 5), (6, 6), (7, 8)],
++        ),
++    ),
++}
++
++# GitHub's default border color, for the line under each file name
++BORDER = {'light': '#d1d9e0', 'dark': '#3d444d'}
++NAME_SIZE = 11.0
++HEADER_H = 26.0
++PANEL_GAP = 16.0
++
++
++@dataclass
++class Panel:
++    file: SourceFile
++    y: float
++    h: float
++
++    def line_top(self, i: int) -> float:
++        return self.y + HEADER_H + CODE_PAD + i * CODE_LINE
++
++
++def render(lang: str, theme: str) -> str:
++    colors = THEMES[theme]
++    canvas = Canvas(defs={}, body=[])
++    char_width = MONO.advance('x', CODE_SIZE)
++    all_files = [*APPS.values(), UDFS]
++    panel_w = max(len(line) for f in all_files for line in f.example.code.splitlines()) * char_width + 2 * CODE_PAD
++    panel_x = WIDTH - 2 * MARGIN - panel_w
++    code_x = panel_x + CODE_PAD
++
++    blocks = []
++    for title, text in POINTS:
++        title_lines = SANS_BOLD.wrap(title, TITLE_SIZE, LEFT_WIDTH)
++        text_lines = SANS.wrap(text, TEXT_SIZE, LEFT_WIDTH)
++        blocks.append((title_lines, text_lines, (len(title_lines) + len(text_lines)) * TEXT_LINE))
++    stack_h = sum(b[2] for b in blocks) + (len(blocks) - 1) * POINT_GAP
++
++    # both languages share the panel heights, which keeps the points and arrows in the same place
++    app_lines = max(len(f.example.code.splitlines()) for f in APPS.values())
++    app_h = HEADER_H + app_lines * CODE_LINE + 2 * CODE_PAD
++    udfs_h = HEADER_H + len(UDFS.example.code.splitlines()) * CODE_LINE + 2 * CODE_PAD
++    # the stack of points and the two panels share a vertical midpoint
++    code_h = app_h + PANEL_GAP + udfs_h
++    stack_y = max(0.0, (code_h - stack_h) / 2)
++    code_y = max(0.0, (stack_h - code_h) / 2)
++    app = Panel(APPS[lang], code_y, app_h)
++    udfs = Panel(UDFS, code_y + app_h + PANEL_GAP, udfs_h)
++    height = max(code_y + code_h, stack_y + stack_h) + 4 + 2 * MARGIN
++
++    # (panel, first line, last line) for each point
++    targets = [(app, first, last) for first, last in app.file.example.targets] + [
++        (udfs, first, last) for first, last in UDFS.example.targets
++    ]
++
++    for panel in (app, udfs):
++        canvas.body.append(
++            f'<rect x="{panel_x:.2f}" y="{panel.y:.2f}" width="{panel_w:.2f}" height="{panel.h:.2f}" rx="6" '
++            f'fill="{colors["code_bg"]}"/>'
++        )
++        line_y = panel.y + HEADER_H
++        canvas.body.append(
++            f'<path d="M{panel_x:.2f},{line_y:.2f} H{panel_x + panel_w:.2f}" '
++            f'stroke="{BORDER[theme]}" stroke-width="1"/>'
++        )
++        canvas.text(MONO, panel.file.name, code_x, panel.y + HEADER_H / 2 + NAME_SIZE * 0.35, NAME_SIZE, colors['text'])
++        for i, tokens in enumerate(colored_tokens(panel.file.example, colors)):
++            x = code_x
++            baseline = panel.line_top(i) + CODE_LINE / 2 + CODE_SIZE * 0.35
++            for part, color in tokens:
++                x = canvas.text(MONO, part, x, baseline, CODE_SIZE, color)
++
++    y = stack
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2039** (2026-11-22): Fix merge queue flakiness: restore Config after the db submission tests (@sergey-mkhitaryan)
-- **PR #2037** (2026-11-22): Cut the peak memory of the heaviest scheduled-run tests (@sergey-mkhitaryan)
-- **PR #2035** (2026-11-20): Replace the retired fal-ai/fast-sdxl model in the fal test, docstring and notebook (@sergey-mkhitaryan)
-- **PR #2033** (closed): Replace retired fal-ai/fast-sdxl with fal-ai/flux/schnell (@claude[bot])
-- **PR #2032** (2026-11-22): [PXT-1737] Validate video_splitter segment_times and mode (@sergey-mkhitaryan)
-- **PR #2031** (2026-11-21): [PXT-1399] Document PDF separator support in document_splitter (@sergey-mkhitaryan)
+- **PR #2138** (2026-12-18): README: numbered code links in What is Pixeltable, API wording (@mkornacker)
+- **PR #2137** (2026-12-18): Update the README: language selector, collapsed examples, pxtf imports (@mkornacker)
+- **PR #2132** (2026-12-16): Rewrite the README around use cases and step-by-step examples (@mkornacker)
+- **PR #2128** (2026-12-12): Risk assessment: choose team PRs by write access (@sergey-mkhitaryan)
+- **PR #2127** (2026-12-12): Risk assessment improvements (@sergey-mkhitaryan)
+- **PR #2125** (closed): Base the risk verdict on the invariants a PR touches, not on its correctness (@sergey-mkhitaryan)
 
 ---
 
@@ -1384,40 +1704,32 @@ The fixture restores the original project root on teardown, as
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Cut the peak memory of the heaviest scheduled-run tests
+## X. Keep the original error when export_lancedb() fails before creating the database
 
 **RULE**:
-When implementing operations in `tests/functions/test_huggingface.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pixeltable/pixeltable. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pixeltable/io/lancedb.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pixeltable/pixeltable. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6b606968`: Cut the peak memory of the heaviest scheduled-run tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b39fbfa0`: Keep the original error when export_lancedb() fails before creating the database. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/functions/test_huggingface.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `pixeltable/io/lancedb.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-    @pytest.mark.resource_intensive
-    @pytest.mark.resource_intensive
-                model_id='hf-internal-testing/tiny-sd-pipe',
-        t.add_computed_column(small_img=t.img.resize((256, 192)))
-                t.small_img,
-                model_id='hf-internal-testing/tiny-sd-pipe',
-        res = t.select(t.modified_image, width=t.small_img.width, height=t.small_img.height).collect()[0]
+        # lancedb may fail before it creates the directory; don't let that replace the original error
+        if not db_exists and db_uri.exists():
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-                model_id='stable-diffusion-v1-5/stable-diffusion-v1-5',
-                t.img,
-                model_id='stable-diffusion-v1-5/stable-diffusion-v1-5',
-        res = t.select(t.modified_image, width=t.img.width, height=t.img.height).collect()[0]
+        if not db_exists:
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6b606968` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b39fbfa0` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

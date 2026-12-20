@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-20T00:13:31.958Z",
+  "last_updated": "2026-12-20T00:26:58.658Z",
   "total_verified_learnings": 9368,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38566,
+  "total_items": 38571,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -232986,8 +232986,8 @@
       "slug": "pixeltable-pixeltable",
       "platform": "github",
       "source_url": "https://github.com/pixeltable/pixeltable",
-      "source_version": "4363d67d",
-      "content_hash": "0c8d15cd85dfab257c128e975854c26c7bf1d324546bbde2db4c1df282f31935",
+      "source_version": "b39fbfa0",
+      "content_hash": "ed25baea6b205a2b7787683e5fd7dd3820d58f8f83495034cb2ac67435479bbf",
       "dossier_path": "07_PROJECT_LEARNING/pixeltable-pixeltable-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/pixeltable-pixeltable-learnings.md",
       "promoted_rules": [
@@ -233115,6 +233115,11 @@
           "number": 14824,
           "title": "Update the README: language selector, collapsed examples, pxtf imports",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15065,
+          "title": "Keep the original error when export_lancedb() fails before creating the database",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -233122,7 +233127,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T18:19:45.058Z",
+      "verified_at": "2026-12-20T00:26:47.084Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -233164,10 +233169,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-pixeltable-pixeltable-technical-construction-intelligence-pixeltable-pixeltable-.md",
       "title": "Technical Construction Intelligence: pixeltable/pixeltable Core Invariants",
       "repository": "pixeltable/pixeltable",
-      "source_version": "caec4119",
-      "content_hash": "566a830a2bdd9b27f4902ca5e6f0865010457134f21983767fbf35fabfdde164",
+      "source_version": "b39fbfa0",
+      "content_hash": "abfff96e5c690233c1b0427cc78123d5a8973d59a9b573643805e5298e095f5e",
       "domain_letter": "H",
-      "persisted_at": "2026-11-23T13:49:48.676Z"
+      "persisted_at": "2026-12-20T00:26:48.412Z"
     },
     "agent_contract-agent-contract-pixeltable-pixeltable-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-pixeltable-pixeltable-autonomous-specialist-persona",
@@ -233176,10 +233181,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/pixeltable-pixeltable-agent-contract-pixeltable-pixeltable-autonomous-specialist.md",
       "title": "Agent Contract: pixeltable/pixeltable Autonomous Specialist Persona",
       "repository": "pixeltable/pixeltable",
-      "source_version": "4363d67d",
-      "content_hash": "69ed8e3e4f92ad6de56c93d137f2e3beb4e362ab808d73525dad267b3ce3aef7",
-      "domain_letter": "I",
-      "persisted_at": "2026-12-18T18:19:46.678Z"
+      "source_version": "b39fbfa0",
+      "content_hash": "7be5892c9d73101f782ed0d14394447fccf64fb5c2fe4bc502481802a87ceae0",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T00:26:49.251Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pixeltable-pixeltable": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pixeltable-pixeltable",
@@ -233188,10 +233193,10 @@
       "relative_path": "08_VERIFICATION/pixeltable-pixeltable-verification-protocol-empirical-defect-shield-for-pixeltab.md",
       "title": "Verification Protocol: Empirical Defect Shield for pixeltable/pixeltable",
       "repository": "pixeltable/pixeltable",
-      "source_version": "4363d67d",
-      "content_hash": "cd90eb5a6b9d91d910e8f9b9e26f715e1083af6c59b6fddd831d4906c1d6db5e",
+      "source_version": "b39fbfa0",
+      "content_hash": "3374a376a1794710dee7c6fbd0a709f203203562399f511955e4cb7599aaec73",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T18:19:46.917Z"
+      "persisted_at": "2026-12-20T00:26:49.633Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-aleph-alpha-kolibri-1-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-aleph-alpha-kolibri-1-learnings-core-invarian",
@@ -233237,9 +233242,9 @@
       "title": "Technical Construction Intelligence: pixeltable-pixeltable-learnings Core Invariants",
       "repository": "pixeltable-pixeltable-learnings",
       "source_version": "HEAD",
-      "content_hash": "9d61bd9357219b3c2e0b388496423dadd344a1fd65df1c0989765b75e6ec8612",
+      "content_hash": "56bf93324a30c4cd9e58de1c13352de62499618202ce1e5da0ece66cc7b9253c",
       "domain_letter": "H",
-      "persisted_at": "2026-11-23T13:54:40.359Z"
+      "persisted_at": "2026-12-20T00:26:57.242Z"
     },
     "agent_contract-agent-contract-pixeltable-pixeltable-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-pixeltable-pixeltable-learnings-autonomous-specialist-persona",
@@ -233249,9 +233254,9 @@
       "title": "Agent Contract: pixeltable-pixeltable-learnings Autonomous Specialist Persona",
       "repository": "pixeltable-pixeltable-learnings",
       "source_version": "HEAD",
-      "content_hash": "0d41d47cd5869ca6822f1ec1f08522d412daa8f6e5cd5a71d5dfb34a362e6cca",
-      "domain_letter": "I",
-      "persisted_at": "2026-12-17T10:48:33.902Z"
+      "content_hash": "51b9453d482b71c6610136dd0f94cb82b5a5291dadc88c79c7459c64cf24fc8f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T00:26:58.277Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pixeltable-pixeltable-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pixeltable-pixeltable-learning",
@@ -233261,9 +233266,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for pixeltable-pixeltable-learnings",
       "repository": "pixeltable-pixeltable-learnings",
       "source_version": "HEAD",
-      "content_hash": "e35323a32c394dc375a0aa567ed21cb07636622636f4f2006d2827e76d66d58e",
+      "content_hash": "b56cd1e2e872b831dfdb97e24da2a9b2d18ab092277196ab4a40aec04172142a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T10:48:34.245Z"
+      "persisted_at": "2026-12-20T00:26:58.658Z"
     },
     "learn-huggingface-fermionresearch-phonon-2": {
       "learning_id": "learn-huggingface-fermionresearch-phonon-2",
@@ -249503,7 +249508,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
       "source_version": "hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf",
-      "content_hash": "e7a5769652d5782a3d0144d9fb35cc8b7b9fc1c075d9e85c58da6960be2b9884",
+      "content_hash": "b95be3ffd696b6b8c6096f6fe43924c12bd11ad3050105f3264730854d077872",
       "dossier_path": "07_PROJECT_LEARNING/hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf-learnings.md",
       "promoted_rules": [
@@ -249523,7 +249528,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T07:30:38.023Z",
+      "verified_at": "2026-12-20T00:26:32.631Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -249552,9 +249557,9 @@
       "title": "Research & Knowledge Intelligence: hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf-learnings Core Invariants",
       "repository": "hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "b8c765e6df74fd8061aa664b3001df75a06d3285d29d5c78bf1e888b9f569e15",
+      "content_hash": "35b231519dc042235b3c63cd3246b01ad0234b0fa262f028f724736dd8738b17",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T07:31:15.320Z"
+      "persisted_at": "2026-12-20T00:26:55.460Z"
     },
     "learn-github-aws-aws-cdk": {
       "learning_id": "learn-github-aws-aws-cdk",
@@ -308923,8 +308928,8 @@
       "slug": "o2sh-onefetch",
       "platform": "github",
       "source_url": "https://github.com/o2sh/onefetch",
-      "source_version": "d3dfa6c2",
-      "content_hash": "d25c7e8502f7e09ee7fce152a96419ea82d012c7e155d26c012f6306f20b5f90",
+      "source_version": "64e5d2b9",
+      "content_hash": "0232e3dd71ddeca31d784d76b49ffc77f6eec3fb03947df94b8ed7afdaf0162d",
       "dossier_path": "07_PROJECT_LEARNING/o2sh-onefetch-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/o2sh-onefetch-learnings.md",
       "promoted_rules": [
@@ -308982,6 +308987,11 @@
           "number": 14450,
           "title": "do not load --image for text output or --no-art",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15064,
+          "title": "Update Rust crate human-panic to 2.0.9",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -308989,7 +308999,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T06:53:50.822Z",
+      "verified_at": "2026-12-20T00:26:33.990Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -313568,10 +313578,10 @@
       "relative_path": "08_VERIFICATION/o2sh-onefetch-verification-protocol-empirical-defect-shield-for-o2sh-onefetch.md",
       "title": "Verification Protocol: Empirical Defect Shield for o2sh/onefetch",
       "repository": "o2sh/onefetch",
-      "source_version": "289dbac9",
-      "content_hash": "c68d959b7c37eecebd32197511caeda356dfa49b90198a9ce84d11f3b64632de",
+      "source_version": "64e5d2b9",
+      "content_hash": "affb5096e4abc88b787ccf903896564495b2803fc0b9cf84fcada9a8f2087937",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T17:30:45.000Z"
+      "persisted_at": "2026-12-20T00:26:36.081Z"
     },
     "learn-github-rustcrypto-hashes": {
       "learning_id": "learn-github-rustcrypto-hashes",
@@ -313729,9 +313739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for o2sh-onefetch-learnings",
       "repository": "o2sh-onefetch-learnings",
       "source_version": "HEAD",
-      "content_hash": "5d180c2d816c1baf07b54388e6fddbcaa48de6048857a9980976c16b6223730e",
+      "content_hash": "3096890912d593cc46e68324de5c4cd09d017aa85570664d1345a078424a7b0a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T17:31:00.399Z"
+      "persisted_at": "2026-12-20T00:26:54.522Z"
     },
     "candidate_directive-sha2-refactor-riscv_zknh-backends": {
       "item_id": "candidate_directive-sha2-refactor-riscv_zknh-backends",
@@ -480287,10 +480297,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-o2sh-onefetch-quality-verification-intelligence-o2sh-onefetch-core-invariants.md",
       "title": "Quality & Verification Intelligence: o2sh/onefetch Core Invariants",
       "repository": "o2sh/onefetch",
-      "source_version": "289dbac9",
-      "content_hash": "a441aba79f81b411944a4c211761cfcf065e9b5378b8da604aaa958692cfc80b",
+      "source_version": "64e5d2b9",
+      "content_hash": "4c5b3b8d7ab246a792fc4829d354f83b21866dd48eeea506d8107512c56e8e4b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T17:30:44.508Z"
+      "persisted_at": "2026-12-20T00:26:35.501Z"
     },
     "rule-13446": {
       "learning_id": "rule-13446",
@@ -480416,9 +480426,9 @@
       "title": "Quality & Verification Intelligence: o2sh-onefetch-learnings Core Invariants",
       "repository": "o2sh-onefetch-learnings",
       "source_version": "HEAD",
-      "content_hash": "78737f78839b74aafa9172c0f330f4d6a86bd35e470b6134159519a8b46683fc",
+      "content_hash": "7a6a38c03b1e94ac7b7d204f629ea6cf1a90b29a137201edd3be3f50c2f3471c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T17:31:00.025Z"
+      "persisted_at": "2026-12-20T00:26:54.093Z"
     },
     "candidate_directive-decoupled-frame-rate-upsampling-invariant-in-flow-matching-neural-vocoders": {
       "item_id": "candidate_directive-decoupled-frame-rate-upsampling-invariant-in-flow-matching-neural-vocoders",
@@ -523698,10 +523708,10 @@
       "relative_path": "03_SKILLS/pixeltable-pixeltable-skill-operational-integration-playbook-for-pixeltable-pixe.md",
       "title": "Skill: Operational & Integration Playbook for pixeltable/pixeltable",
       "repository": "pixeltable/pixeltable",
-      "source_version": "4363d67d",
-      "content_hash": "d58e10b64c46214e7925aa4fb17aab4652f1aaac3b5308810451db823ec7e26a",
-      "domain_letter": "I",
-      "persisted_at": "2026-12-18T18:19:46.435Z"
+      "source_version": "b39fbfa0",
+      "content_hash": "f42dc034efd582822bc39d32ab30551e04545a63737a96c33acbe2e33e733f71",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T00:26:48.905Z"
     },
     "domain_intelligence-content-information-intelligence-lysine-dev-okio-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-lysine-dev-okio-learnings-core-invariants",
@@ -523735,9 +523745,9 @@
       "title": "Skill: Operational & Integration Playbook for pixeltable-pixeltable-learnings",
       "repository": "pixeltable-pixeltable-learnings",
       "source_version": "HEAD",
-      "content_hash": "32b63202713bea5f55ad23983dd2b78478fdd9eff798a856895600bc89f95607",
-      "domain_letter": "I",
-      "persisted_at": "2026-12-17T10:48:33.521Z"
+      "content_hash": "19c9b169beb2a958e66daf7c9def519f9e8c0351da2b8d1bad9241c5f62f3ed2",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T00:26:57.652Z"
     },
     "rule-14587": {
       "learning_id": "rule-14587",
@@ -541417,6 +541427,70 @@
       "content_hash": "ac18cd8d13b049b4c2f9e9bf4b8765661f209a8063818415d9c1ed13cc2da68d",
       "domain_letter": "H",
       "persisted_at": "2026-12-20T00:01:02.638Z"
+    },
+    "rule-15064": {
+      "learning_id": "rule-15064",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15064,
+      "title": "Update Rust crate human-panic to 2.0.9",
+      "source_url": "https://github.com/o2sh/onefetch",
+      "source_version": "64e5d2b9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T00:26:33.990Z"
+    },
+    "candidate_directive-update-rust-crate-human-panic-to-2-0-9": {
+      "item_id": "candidate_directive-update-rust-crate-human-panic-to-2-0-9",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VO1R-update-rust-crate-human-panic-to-2-0-9.md",
+      "title": "Update Rust crate human-panic to 2.0.9",
+      "repository": "o2sh/onefetch",
+      "source_version": "64e5d2b9",
+      "content_hash": "ebb758268f844b17d78f6d577aa4947cfa7411c9c89dc44813253dd8096d50f1",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-20T00:26:35.008Z"
+    },
+    "rule-15065": {
+      "learning_id": "rule-15065",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15065,
+      "title": "Keep the original error when export_lancedb() fails before creating the database",
+      "source_url": "https://github.com/pixeltable/pixeltable",
+      "source_version": "b39fbfa0",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T00:26:47.084Z"
+    },
+    "candidate_directive-keep-the-original-error-when-export_lancedb-fails-before-creating-the-database": {
+      "item_id": "candidate_directive-keep-the-original-error-when-export_lancedb-fails-before-creating-the-database",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-W4VU-keep-the-original-error-when-export_lancedb-fails-before-creating-the-database.md",
+      "title": "Keep the original error when export_lancedb() fails before creating the database",
+      "repository": "pixeltable-pixeltable-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fd80596e12fcd9489c5d26b972a3935310c24c6fd41ac8c25ea098b12a136d3f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T00:26:56.827Z"
+    },
+    "candidate_directive-deps-update-rust-crate-human-panic-to-2-0-9": {
+      "item_id": "candidate_directive-deps-update-rust-crate-human-panic-to-2-0-9",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-W2FL-deps-update-rust-crate-human-panic-to-2-0-9.md",
+      "title": "deps): Update Rust crate human-panic to 2.0.9",
+      "repository": "o2sh-onefetch-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c6c0d26289c438641a0286e10cb01940d6d31d98dcf0e3c6250a424df911234c",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-20T00:26:53.650Z"
     }
   },
   "ai-builder-brain": {

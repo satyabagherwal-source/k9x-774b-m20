@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T00:13:31.301Z",
+  "last_updated": "2026-12-20T00:26:56.827Z",
   "directives": [
     {
       "id": "CD-001",
@@ -169708,6 +169708,57 @@
       "source_repo": "zulip-zulip",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-7E2C6E-email-mirror-fix-the-text-of-attached-em.md",
+      "staged_date": "2026-12-20"
+    },
+    {
+      "id": "CD-VO1R",
+      "directive_title": "Update Rust crate human-panic to 2.0.9",
+      "source_repo": "o2sh/onefetch",
+      "source_commit": "64e5d2b9",
+      "staged_file": "11_INBOX/candidate-directives/CD-VO1R-update-rust-crate-human-panic-to-2-0-9.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-20",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-W4VU",
+      "directive_title": "Keep the original error when export_lancedb() fails before creating the database",
+      "source_repo": "pixeltable-pixeltable-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-W4VU-keep-the-original-error-when-export_lancedb-fails-before-creating-the-database.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-20",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-W2FL",
+      "directive_title": "deps): Update Rust crate human-panic to 2.0.9",
+      "source_repo": "o2sh-onefetch-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-W2FL-deps-update-rust-crate-human-panic-to-2-0-9.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-20",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-47D6CA",
+      "directive_title": "Forensic Learning Record (Deep Inspection): SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-47D6CA-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-20"
+    },
+    {
+      "id": "CD-REV-E9B642",
+      "directive_title": "Keep the original error when export_lancedb() fails before creating the database",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "pixeltable-pixeltable",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-E9B642-keep-the-original-error-when-export-lanc.md",
       "staged_date": "2026-12-20"
     }
   ]

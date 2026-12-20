@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
   "source_version": "hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf",
   "license": "Open-Source",
-  "timestamp": "2026-12-14T07:30:38.623Z",
+  "timestamp": "2026-12-20T00:26:33.656Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF](https://huggingface.co/SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF) (Revision: `hf-sc117-q`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-14T07:30:38.623Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-20T00:26:33.656Z`  
 > **Learning ID**: `learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF](https://huggingface.co/SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T07:30:37.636Z  
+> **Harvest Timestamp**: 2026-12-20T00:26:31.992Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 3572570 downloads | 1098 likes
+- **Stars / Engagement**: 3408090 downloads | 1120 likes
 
 ---
 

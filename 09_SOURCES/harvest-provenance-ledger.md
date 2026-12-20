@@ -20515,3 +20515,6 @@ Every entry in this ledger must capture:
 | `learn-github-nervjs-taro` | `https://github.com/NervJS/taro` | `1f60c5f6` | Multi-dimensional audit evidence | 2026-12-20T00:00:12.010Z |
 | `learn-dom-h-33dd0e8e` | `project://nervjs-taro` | `1f60c5f6` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nervjs-taro-learnings.md` | 2026-12-20T00:01:01.389Z |
 | `learn-huggingface-nokeepai-qwen4-35b-a3b-unbound-gguf` | `https://huggingface.co/nokeepai/Qwen4-35B-A3B-Unbound-GGUF` | `hf-nokeepa` | Multi-dimensional audit evidence | 2026-12-20T00:13:16.317Z |
+| `learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf` | `https://huggingface.co/SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF` | `hf-sc117-q` | Multi-dimensional audit evidence | 2026-12-20T00:26:33.179Z |
+| `learn-github-o2sh-onefetch` | `https://github.com/o2sh/onefetch` | `64e5d2b9` | Multi-dimensional audit evidence | 2026-12-20T00:26:34.523Z |
+| `learn-github-pixeltable-pixeltable` | `https://github.com/pixeltable/pixeltable` | `b39fbfa0` | Multi-dimensional audit evidence | 2026-12-20T00:26:47.555Z |

@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T00:13:16.332Z",
-  "total_cycles_completed": 19245,
-  "total_learnings_persisted": 19245,
-  "total_rules_promoted": 16295,
+  "last_updated": "2026-12-20T00:26:47.562Z",
+  "total_cycles_completed": 19248,
+  "total_learnings_persisted": 19248,
+  "total_rules_promoted": 16297,
   "history": [
-    {
-      "timestamp": "2026-12-19T06:18:46.216Z",
-      "repository": "BAAI/bge-m3",
-      "learningId": "learn-huggingface-baai-bge-m3",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T06:18:48.543Z",
-      "repository": "tokio-rs/tokio",
-      "learningId": "learn-github-tokio-rs-tokio",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T06:18:56.408Z",
-      "repository": "skyhook-io/radar",
-      "learningId": "learn-github-skyhook-io-radar",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T06:31:19.356Z",
       "repository": "Qwen/Qwen3-0.6B",
@@ -1403,6 +1382,27 @@
       "repository": "nokeepai/Qwen4-35B-A3B-Unbound-GGUF",
       "learningId": "learn-huggingface-nokeepai-qwen4-35b-a3b-unbound-gguf",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T00:26:33.196Z",
+      "repository": "SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
+      "learningId": "learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T00:26:34.530Z",
+      "repository": "o2sh/onefetch",
+      "learningId": "learn-github-o2sh-onefetch",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T00:26:47.562Z",
+      "repository": "pixeltable/pixeltable",
+      "learningId": "learn-github-pixeltable-pixeltable",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]
