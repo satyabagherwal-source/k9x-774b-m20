@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-20T05:11:17.953Z",
+  "last_updated": "2026-12-20T05:27:51.999Z",
   "total_verified_learnings": 9370,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38640,
+  "total_items": 38642,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "98a0972eeb23f331d67d963a306d5cd06a1630b5d64a6dd77d64b76613743329",
+      "content_hash": "c2f8f2d9768fd20e79391cf58894fa56808628eafc769c38e4c1999e69cb9712",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T05:11:17.953Z"
+      "persisted_at": "2026-12-20T05:27:51.999Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -257302,7 +257302,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/LiquidAI/LFM2.5-24B-A2B-GGUF",
       "source_version": "hf-liquidai-lfm2.5-24b-a2b-gguf",
-      "content_hash": "4b3845f4d0c34927ed0a565cd1b5914da4f64d7bc8f6817c109e2859ae18a025",
+      "content_hash": "7d5f932c45f619545be01ab4ede7bd47bd1623f9626f28a2325413840dd63a25",
       "dossier_path": "07_PROJECT_LEARNING/hf-liquidai-lfm2.5-24b-a2b-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-liquidai-lfm2.5-24b-a2b-gguf-learnings.md",
       "promoted_rules": [
@@ -257332,7 +257332,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T13:42:03.441Z",
+      "verified_at": "2026-12-20T05:27:32.870Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -320661,9 +320661,9 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/LFM2.5-24B-A2B-GGUF Core Invariants",
       "repository": "LiquidAI/LFM2.5-24B-A2B-GGUF",
       "source_version": "hf-liquidai-lfm2.5-24b-a2b-gguf",
-      "content_hash": "8b230f8441c929c7fd84988917420f14e12106fcd27ff503584a2078e1e0afac",
+      "content_hash": "fa08ee7cc1551b82241f99d42bac9bcf70aa08b1cc87dada30abf2cf291fe94a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T13:42:04.325Z"
+      "persisted_at": "2026-12-20T05:27:33.912Z"
     },
     "rule-9406": {
       "learning_id": "rule-9406",
@@ -320737,9 +320737,9 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-lfm2.5-24b-a2b-gguf-learnings Core Invariants",
       "repository": "hf-liquidai-lfm2.5-24b-a2b-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "2f7030628b7d464ea67a4a296d4bd56b23e837b5abdb445c4ffdce93d9c2b6c3",
+      "content_hash": "edfcaec6d4f941083b0acbda1209fbfc64a4e1f1a33b91687bb37ddf5c848cb2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T13:42:27.721Z"
+      "persisted_at": "2026-12-20T05:27:49.395Z"
     },
     "rule-9408": {
       "learning_id": "rule-9408",
@@ -441997,10 +441997,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-mtkennerly-ludusavi-deployment-operations-intelligence-mtkennerly-ludusavi-core-.md",
       "title": "Deployment & Operations Intelligence: mtkennerly/ludusavi Core Invariants",
       "repository": "mtkennerly/ludusavi",
-      "source_version": "c9cd3a2d",
-      "content_hash": "ffabcd04ce35005231c1550f7ddec6f09f2f3a6d0caf1ca0d8e1a537c1d5ca6a",
+      "source_version": "dbfbe94c",
+      "content_hash": "d4049285c194a819125fe857d98a67c6a658b72dee3bdb0106086fa45bed1397",
       "domain_letter": "L",
-      "persisted_at": "2026-12-15T06:35:59.298Z"
+      "persisted_at": "2026-12-20T05:27:41.092Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-mtkennerly-ludusavi": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-mtkennerly-ludusavi",
@@ -442009,10 +442009,10 @@
       "relative_path": "12_DECISIONS/ADR-mtkennerly-ludusavi-adr-subsystem-boundary-modular-decoupling-in-mtkennerly-ludu.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in mtkennerly/ludusavi",
       "repository": "mtkennerly/ludusavi",
-      "source_version": "c9cd3a2d",
-      "content_hash": "c491673cb395d999c0ee44956e94a5775da1d5e9fd85cddf48b241b45c273f6d",
+      "source_version": "dbfbe94c",
+      "content_hash": "87f391a8da49ae74ce6337aa85f7c176c5abad67554b745313a13f3abd8ad95a",
       "domain_letter": "L",
-      "persisted_at": "2026-12-15T06:35:59.573Z"
+      "persisted_at": "2026-12-20T05:27:41.535Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-mtkennerly-ludusavi": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mtkennerly-ludusavi",
@@ -442021,10 +442021,10 @@
       "relative_path": "08_VERIFICATION/mtkennerly-ludusavi-verification-protocol-empirical-defect-shield-for-mtkennerly.md",
       "title": "Verification Protocol: Empirical Defect Shield for mtkennerly/ludusavi",
       "repository": "mtkennerly/ludusavi",
-      "source_version": "c9cd3a2d",
-      "content_hash": "444226819cfda6cb048cfcad8843e72c4773d61ca314ed156a773133d91e9572",
+      "source_version": "dbfbe94c",
+      "content_hash": "0105df5e1efdf926f87e6bfcf333abc2c17c823e2ba4709d0fa419d3e8019619",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T06:35:59.796Z"
+      "persisted_at": "2026-12-20T05:27:41.884Z"
     },
     "rule-12431": {
       "learning_id": "rule-12431",
@@ -442060,9 +442060,9 @@
       "title": "Deployment & Operations Intelligence: mtkennerly-ludusavi-learnings Core Invariants",
       "repository": "mtkennerly-ludusavi-learnings",
       "source_version": "HEAD",
-      "content_hash": "075b5740835d235db626180a7c366a064fdeea06d11c2d53ab5b5c44b6a2419c",
+      "content_hash": "d6217c78b6676e48b752256aa5da69ca671b2c79601a24e8abb9678b0565b1e0",
       "domain_letter": "L",
-      "persisted_at": "2026-12-15T06:36:14.419Z"
+      "persisted_at": "2026-12-20T05:27:47.733Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-mtkennerly-ludusavi-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-mtkennerly-ludusavi-learnings",
@@ -442072,9 +442072,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in mtkennerly-ludusavi-learnings",
       "repository": "mtkennerly-ludusavi-learnings",
       "source_version": "HEAD",
-      "content_hash": "81fb784198f67781a806653167b655ed600ce5b8f917432433ce482b41bfe9c7",
+      "content_hash": "cd4000bf772cc127be5fdfb478f9f7dab50dc6906a6e6d9665582e1bab738fa3",
       "domain_letter": "L",
-      "persisted_at": "2026-12-15T06:36:14.686Z"
+      "persisted_at": "2026-12-20T05:27:48.112Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-mtkennerly-ludusavi-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mtkennerly-ludusavi-learnings",
@@ -442084,9 +442084,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for mtkennerly-ludusavi-learnings",
       "repository": "mtkennerly-ludusavi-learnings",
       "source_version": "HEAD",
-      "content_hash": "ad2e746e64dc15d38198da8dc0f92f82dfc385bcd66ccb9f90a1be1e8cd7cef7",
+      "content_hash": "0d1f8855314fdbd969db93544401a1f57bc95957307d37817b995069ea718b65",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T06:36:14.919Z"
+      "persisted_at": "2026-12-20T05:27:48.447Z"
     },
     "candidate_directive-a11y-keep-nested-list-collection-info-and-task-checkbox-role-out-of-the-merged": {
       "item_id": "candidate_directive-a11y-keep-nested-list-collection-info-and-task-checkbox-role-out-of-the-merged",
@@ -450681,8 +450681,8 @@
       "slug": "mtkennerly-ludusavi",
       "platform": "github",
       "source_url": "https://github.com/mtkennerly/ludusavi",
-      "source_version": "c9cd3a2d",
-      "content_hash": "0efb677a15d1104a5353c018565ffac24977bb49013d66c2b5616c0a75fe5ca4",
+      "source_version": "dbfbe94c",
+      "content_hash": "54d2329e750e29e90384a53c72801a2af7a60d6ec11d628ae928459de5281979",
       "dossier_path": "07_PROJECT_LEARNING/mtkennerly-ludusavi-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/mtkennerly-ludusavi-learnings.md",
       "promoted_rules": [
@@ -450715,6 +450715,11 @@
           "number": 14115,
           "title": "Update Flatpak script to set commit",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15088,
+          "title": "Empirical Invariant Guard in path.rs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -450722,7 +450727,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T06:35:58.316Z",
+      "verified_at": "2026-12-20T05:27:39.691Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -521322,13 +521327,13 @@
       "item_id": "candidate_directive-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-1SOM-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-N3Q1-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
       "title": "variables): keep overflowing variant columns reachable in the variables panel",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "b21fb14a85755960c2da823426511d81e963e5988a113bb211dd6572d42a063d",
+      "content_hash": "6a4435543a8fc0838f1c58cf76a6c52b85512dfe3e12c73d773adbab65203141",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T05:11:17.111Z"
+      "persisted_at": "2026-12-20T05:27:51.194Z"
     },
     "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants",
@@ -521338,9 +521343,9 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "bd6048225221a4aded72ec03de83cb8e6d6e05ddf409946551b4ae5d110aaac7",
+      "content_hash": "ada3c69efcd18ea746744fd168e8a3b7b2dcc3f956723c3ca571dc21306cfeeb",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T05:11:17.531Z"
+      "persisted_at": "2026-12-20T05:27:51.625Z"
     },
     "rule-14526": {
       "learning_id": "rule-14526",
@@ -542505,6 +542510,32 @@
       "content_hash": "534cb116252f04461cba83098636931954ceb6dcacb32889479760677dc92067",
       "domain_letter": "K",
       "persisted_at": "2026-12-20T05:11:14.606Z"
+    },
+    "rule-15088": {
+      "learning_id": "rule-15088",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15088,
+      "title": "Empirical Invariant Guard in path.rs",
+      "source_url": "https://github.com/mtkennerly/ludusavi",
+      "source_version": "dbfbe94c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T05:27:39.691Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-path-rs": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-path-rs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-N0Q1-empirical-invariant-guard-in-path-rs.md",
+      "title": "Empirical Invariant Guard in path.rs",
+      "repository": "mtkennerly-ludusavi-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8cb8743ae3311ef445bb1a219fc9d57989ae0e23d0afc122b6113be0e94691ee",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-20T05:27:47.307Z"
     }
   },
   "ai-builder-brain": {

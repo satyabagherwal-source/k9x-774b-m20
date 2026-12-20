@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-20T05:11:17.531Z",
+  "last_updated": "2026-12-20T05:27:51.625Z",
   "total_records": 4502,
   "domains": {
     "A": {
@@ -36016,8 +36016,8 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/LFM2.5-24B-A2B-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-lfm2-5-24b-a2b-gguf-research-knowledge-intelligence-liquidai-lfm2-5-.md",
       "repository": "LiquidAI/LFM2.5-24B-A2B-GGUF",
-      "content_hash": "8b230f8441c929c7fd84988917420f14e12106fcd27ff503584a2078e1e0afac",
-      "created_at": "2026-12-14T13:42:04.325Z"
+      "content_hash": "fa08ee7cc1551b82241f99d42bac9bcf70aa08b1cc87dada30abf2cf291fe94a",
+      "created_at": "2026-12-20T05:27:33.912Z"
     },
     "DOM-D-B8ECD4B4": {
       "record_id": "DOM-D-B8ECD4B4",
@@ -36067,8 +36067,8 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-lfm2.5-24b-a2b-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-lfm2-5-24b-a2b-gguf-learnings-research-knowledge-intelligence-hf-liq.md",
       "repository": "hf-liquidai-lfm2.5-24b-a2b-gguf-learnings",
-      "content_hash": "2f7030628b7d464ea67a4a296d4bd56b23e837b5abdb445c4ffdce93d9c2b6c3",
-      "created_at": "2026-12-14T13:42:27.721Z"
+      "content_hash": "edfcaec6d4f941083b0acbda1209fbfc64a4e1f1a33b91687bb37ddf5c848cb2",
+      "created_at": "2026-12-20T05:27:49.395Z"
     },
     "domain_intelligence-technical-construction-intelligence-pola-rs-polars-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-pola-rs-polars-core-invariants",
@@ -60424,8 +60424,8 @@
       "title": "Deployment & Operations Intelligence: mtkennerly/ludusavi Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-mtkennerly-ludusavi-deployment-operations-intelligence-mtkennerly-ludusavi-core-.md",
       "repository": "mtkennerly/ludusavi",
-      "content_hash": "ffabcd04ce35005231c1550f7ddec6f09f2f3a6d0caf1ca0d8e1a537c1d5ca6a",
-      "created_at": "2026-12-15T06:35:59.298Z"
+      "content_hash": "d4049285c194a819125fe857d98a67c6a658b72dee3bdb0106086fa45bed1397",
+      "created_at": "2026-12-20T05:27:41.092Z"
     },
     "domain_intelligence-deployment-operations-intelligence-mtkennerly-ludusavi-learnings-core-invariants": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-mtkennerly-ludusavi-learnings-core-invariants",
@@ -60433,8 +60433,8 @@
       "title": "Deployment & Operations Intelligence: mtkennerly-ludusavi-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-mtkennerly-ludusavi-learnings-deployment-operations-intelligence-mtkennerly-ludu.md",
       "repository": "mtkennerly-ludusavi-learnings",
-      "content_hash": "075b5740835d235db626180a7c366a064fdeea06d11c2d53ab5b5c44b6a2419c",
-      "created_at": "2026-12-15T06:36:14.419Z"
+      "content_hash": "d6217c78b6676e48b752256aa5da69ca671b2c79601a24e8abb9678b0565b1e0",
+      "created_at": "2026-12-20T05:27:47.733Z"
     },
     "domain_intelligence-architecture-intelligence-unsloth-qwen3-8-27b-gguf-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-unsloth-qwen3-8-27b-gguf-core-invariants",
@@ -76286,8 +76286,8 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zseven-w-openpencil-learnings-architecture-intelligence-zseven-w-openpencil-lear.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "bd6048225221a4aded72ec03de83cb8e6d6e05ddf409946551b4ae5d110aaac7",
-      "created_at": "2026-12-20T05:11:17.531Z"
+      "content_hash": "ada3c69efcd18ea746744fd168e8a3b7b2dcc3f956723c3ca571dc21306cfeeb",
+      "created_at": "2026-12-20T05:27:51.625Z"
     },
     "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core": {
       "record_id": "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core",

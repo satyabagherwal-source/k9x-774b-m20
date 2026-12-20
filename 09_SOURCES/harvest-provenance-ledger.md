@@ -20563,3 +20563,5 @@ Every entry in this ledger must capture:
 | `learn-github-sfu-db-connector-x` | `https://github.com/sfu-db/connector-x` | `82c4a4d5` | Multi-dimensional audit evidence | 2026-12-20T04:57:09.129Z |
 | `learn-huggingface-vllm-sr-d3` | `https://huggingface.co/vllm-sr/d3` | `hf-vllm-sr` | Multi-dimensional audit evidence | 2026-12-20T05:10:55.581Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `40459ab8` | Multi-dimensional audit evidence | 2026-12-20T05:11:08.332Z |
+| `learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf` | `https://huggingface.co/LiquidAI/LFM2.5-24B-A2B-GGUF` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-20T05:27:33.347Z |
+| `learn-github-mtkennerly-ludusavi` | `https://github.com/mtkennerly/ludusavi` | `dbfbe94c` | Multi-dimensional audit evidence | 2026-12-20T05:27:40.178Z |

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-20T04:57:18.794Z",
+  "updated_at": "2026-12-20T05:27:46.642Z",
   "stats": {
-    "total_discovered": 20686,
-    "approved_pending_harvest": 19688,
+    "total_discovered": 20692,
+    "approved_pending_harvest": 19694,
     "harvested_count": 0,
     "rejected_count": 998,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19642,
+      "COMMUNITY_AND_EXPERT": 19648,
       "OFFICIAL_DOCUMENTATION": 605,
       "STANDARDS_AND_SPECIFICATIONS": 245,
       "ENGINEERING_BLOGS": 12,
@@ -448136,6 +448136,138 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sfu-db-connector-x-learnings.md",
         "fileName": "sfu-db-connector-x-learnings.md"
+      }
+    },
+    "SRC-E78D962132CB": {
+      "id": "SRC-E78D962132CB",
+      "url": "https://crates.io/crates/bitcode",
+      "title": "https://crates.io/crates/bitcode",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T05:27:45.416Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mtkennerly-ludusavi-learnings.md",
+        "fileName": "mtkennerly-ludusavi-learnings.md"
+      }
+    },
+    "SRC-0B393C7C8497": {
+      "id": "SRC-0B393C7C8497",
+      "url": "https://github.com/beallio/SDH-Ludusavi",
+      "title": "https://github.com/beallio/SDH-Ludusavi",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T05:27:45.664Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mtkennerly-ludusavi-learnings.md",
+        "fileName": "mtkennerly-ludusavi-learnings.md"
+      }
+    },
+    "SRC-46FAC407088F": {
+      "id": "SRC-46FAC407088F",
+      "url": "https://github.com/mtkennerly/ludusavi/releases/tag/v0.31.0",
+      "title": "https://github.com/mtkennerly/ludusavi/releases/tag/v0.31.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T05:27:45.908Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mtkennerly-ludusavi-learnings.md",
+        "fileName": "mtkennerly-ludusavi-learnings.md"
+      }
+    },
+    "SRC-5CDF30078525": {
+      "id": "SRC-5CDF30078525",
+      "url": "https://github.com/mtkennerly/ludusavi/commit/c9cd3a2d060a4c768ad9ad1d2fcae8bf565e3b39",
+      "title": "https://github.com/mtkennerly/ludusavi/commit/c9cd3a2d060a4c768ad9ad1d2fcae8bf565e3b39",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T05:27:46.156Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mtkennerly-ludusavi-learnings.md",
+        "fileName": "mtkennerly-ludusavi-learnings.md"
+      }
+    },
+    "SRC-1ECC8FAB3998": {
+      "id": "SRC-1ECC8FAB3998",
+      "url": "https://github.com/mtkennerly/ludusavi/pull/631",
+      "title": "https://github.com/mtkennerly/ludusavi/pull/631",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T05:27:46.398Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mtkennerly-ludusavi-learnings.md",
+        "fileName": "mtkennerly-ludusavi-learnings.md"
+      }
+    },
+    "SRC-4A3284790E40": {
+      "id": "SRC-4A3284790E40",
+      "url": "https://github.com/mtkennerly/ludusavi/pull/696",
+      "title": "https://github.com/mtkennerly/ludusavi/pull/696",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T05:27:46.642Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mtkennerly-ludusavi-learnings.md",
+        "fileName": "mtkennerly-ludusavi-learnings.md"
       }
     }
   }

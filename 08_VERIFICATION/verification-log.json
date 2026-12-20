@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-TYKK",
-    "timestamp": "2026-12-18T06:53:49.508Z",
-    "repository": "RecursiveSI/flint-v1.1",
-    "learningId": "learn-huggingface-recursivesi-flint-v1-1",
-    "contentHash": "7e5b77b081721c703cc8495fccdafe1a01bdb68d4fce1d62777b39ce2e024760",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-TZTO",
-    "timestamp": "2026-12-18T06:53:51.132Z",
-    "repository": "o2sh/onefetch",
-    "learningId": "learn-github-o2sh-onefetch",
-    "contentHash": "d25c7e8502f7e09ee7fce152a96419ea82d012c7e155d26c012f6306f20b5f90",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-U7ZT",
     "timestamp": "2026-12-18T06:54:01.721Z",
     "repository": "gravitl/netmaker",
@@ -7490,6 +7460,36 @@
     "repository": "freenet/freenet-core",
     "learningId": "learn-github-freenet-freenet-core",
     "contentHash": "36e9a23abd8183b7ccee58f77499ae7f757506449c9b96dcbdd8e428cfb3ea07",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-MPY5",
+    "timestamp": "2026-12-20T05:27:33.341Z",
+    "repository": "LiquidAI/LFM2.5-24B-A2B-GGUF",
+    "learningId": "learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf",
+    "contentHash": "7d5f932c45f619545be01ab4ede7bd47bd1623f9626f28a2325413840dd63a25",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-MV7W",
+    "timestamp": "2026-12-20T05:27:40.172Z",
+    "repository": "mtkennerly/ludusavi",
+    "learningId": "learn-github-mtkennerly-ludusavi",
+    "contentHash": "54d2329e750e29e90384a53c72801a2af7a60d6ec11d628ae928459de5281979",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

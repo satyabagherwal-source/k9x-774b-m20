@@ -1525,8 +1525,8 @@
     "sourceUrl": "https://huggingface.co/LiquidAI/LFM2.5-24B-A2B-GGUF",
     "sourceVersion": "hf-liquidai-lfm2.5-24b-a2b-gguf",
     "license": "Open-Source",
-    "contentHash": "4b3845f4d0c34927ed0a565cd1b5914da4f64d7bc8f6817c109e2859ae18a025",
-    "lastHarvestedAt": "2026-12-14T13:42:03.857Z",
+    "contentHash": "7d5f932c45f619545be01ab4ede7bd47bd1623f9626f28a2325413840dd63a25",
+    "lastHarvestedAt": "2026-12-20T05:27:33.347Z",
     "learningId": "learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf"
   },
   "amplifthq-openmeld": {
@@ -4943,10 +4943,10 @@
     "repository": "mtkennerly/ludusavi",
     "platform": "github",
     "sourceUrl": "https://github.com/mtkennerly/ludusavi",
-    "sourceVersion": "c9cd3a2d",
+    "sourceVersion": "dbfbe94c",
     "license": "MIT",
-    "contentHash": "0efb677a15d1104a5353c018565ffac24977bb49013d66c2b5616c0a75fe5ca4",
-    "lastHarvestedAt": "2026-12-15T06:35:58.685Z",
+    "contentHash": "54d2329e750e29e90384a53c72801a2af7a60d6ec11d628ae928459de5281979",
+    "lastHarvestedAt": "2026-12-20T05:27:40.178Z",
     "learningId": "learn-github-mtkennerly-ludusavi"
   },
   "nativewind-nativewind": {

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T05:11:08.340Z",
-  "total_cycles_completed": 19290,
-  "total_learnings_persisted": 19290,
-  "total_rules_promoted": 16320,
+  "last_updated": "2026-12-20T05:27:40.186Z",
+  "total_cycles_completed": 19292,
+  "total_learnings_persisted": 19292,
+  "total_rules_promoted": 16321,
   "history": [
-    {
-      "timestamp": "2026-12-19T10:25:39.849Z",
-      "repository": "software-mansion/react-native-screens",
-      "learningId": "learn-github-software-mansion-react-native-screens",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T10:47:56.508Z",
-      "repository": "Tongyi-MAI/Z-Image-Turbo",
-      "learningId": "learn-huggingface-tongyi-mai-z-image-turbo",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T10:48:05.797Z",
       "repository": "tauri-apps/tauri",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-20T05:11:08.340Z",
       "repository": "freenet/freenet-core",
       "learningId": "learn-github-freenet-freenet-core",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T05:27:33.365Z",
+      "repository": "LiquidAI/LFM2.5-24B-A2B-GGUF",
+      "learningId": "learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T05:27:40.186Z",
+      "repository": "mtkennerly/ludusavi",
+      "learningId": "learn-github-mtkennerly-ludusavi",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

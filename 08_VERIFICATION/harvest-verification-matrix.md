@@ -20530,3 +20530,5 @@
 | `CYCLE-20261220-JMDH` | `2026-12-20T04:57:09.125Z` | `sfu-db/connector-x` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15086` | Yes (`bb8c4566...`) |
 | `CYCLE-20261220-1C2F` | `2026-12-20T05:10:55.575Z` | `vllm-sr/d3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-vllm-sr-d3-learnings.md` | Yes (`e39d7814...`) |
 | `CYCLE-20261220-1LWM` | `2026-12-20T05:11:08.326Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15087` | Yes (`36e9a23a...`) |
+| `CYCLE-20261220-MPY5` | `2026-12-20T05:27:33.341Z` | `LiquidAI/LFM2.5-24B-A2B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-lfm2.5-24b-a2b-gguf-learnings.md` | Yes (`7d5f932c...`) |
+| `CYCLE-20261220-MV7W` | `2026-12-20T05:27:40.172Z` | `mtkennerly/ludusavi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15088` | Yes (`54d2329e...`) |
