@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-20T16:31:01.154Z",
-    "lastVerified": "2026-12-20T16:31:01.154Z",
+    "lastChecked": "2026-12-20T16:45:49.493Z",
+    "lastVerified": "2026-12-20T16:45:49.493Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -244,9 +244,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-20T15:34:23.167Z",
+    "lastChecked": "2026-12-20T16:45:49.483Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-20T15:34:23.167Z"
+    "lastVerified": "2026-12-20T16:45:49.483Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -2310,8 +2310,8 @@
     "officialUrl": "https://github.com/mitmproxy/mitmproxy",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-20T08:02:40.238Z",
-    "lastVerified": "2026-12-20T08:02:40.238Z",
+    "lastChecked": "2026-12-20T16:45:44.559Z",
+    "lastVerified": "2026-12-20T16:45:44.559Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-mitmproxy-mitmproxy",
@@ -4759,8 +4759,8 @@
     "officialUrl": "https://github.com/nitrictech/nitric",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-19T12:15:50.057Z",
-    "lastVerified": "2026-12-19T12:15:50.057Z",
+    "lastChecked": "2026-12-20T16:45:42.012Z",
+    "lastVerified": "2026-12-20T16:45:42.012Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nitrictech-nitric",
@@ -5430,9 +5430,9 @@
   "apsl-react-native-keyboard-aware-scroll-view": {
     "name": "react-native-keyboard-aware-scroll-view",
     "officialUrl": "https://github.com/APSL/react-native-keyboard-aware-scroll-view",
-    "lastChecked": "2026-12-17T05:26:36.645Z",
+    "lastChecked": "2026-12-20T16:45:39.493Z",
     "revisionIdentifier": "9eee405f",
-    "lastVerified": "2026-12-17T05:26:36.645Z"
+    "lastVerified": "2026-12-20T16:45:39.493Z"
   },
   "meshery-meshery": {
     "name": "meshery/meshery",
@@ -6681,9 +6681,9 @@
   "pauljuliusmartinez-jless": {
     "name": "jless",
     "officialUrl": "https://github.com/PaulJuliusMartinez/jless",
-    "lastChecked": "2026-12-18T23:30:04.783Z",
+    "lastChecked": "2026-12-20T16:45:34.474Z",
     "revisionIdentifier": "e6cdef71",
-    "lastVerified": "2026-12-18T23:30:04.783Z"
+    "lastVerified": "2026-12-20T16:45:34.474Z"
   },
   "hf-baai-bge-base-en-v1.5": {
     "name": "BAAI/bge-base-en-v1.5",
@@ -8048,12 +8048,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "rerun-io-rerun": {
-    "name": "rerun-io/rerun",
+    "name": "rerun",
     "officialUrl": "https://github.com/rerun-io/rerun",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-19T08:32:03.258Z",
-    "lastVerified": "2026-12-19T08:32:03.258Z",
+    "lastChecked": "2026-12-20T16:45:47.064Z",
+    "lastVerified": "2026-12-20T16:45:47.064Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rerun-io-rerun",
@@ -8062,7 +8062,8 @@
     "recentFixesCount": 5,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "7cfad537"
   },
   "atanunq-viu": {
     "name": "atanunq/viu",
@@ -9898,9 +9899,9 @@
   "codetot-web-schema-test": {
     "name": "schema-test",
     "officialUrl": "https://github.com/codetot-web/schema-test",
-    "lastChecked": "2026-12-14T23:44:06.943Z",
+    "lastChecked": "2026-12-20T16:45:37.014Z",
     "revisionIdentifier": "f395034cc2",
-    "lastVerified": "2026-12-14T23:44:06.943Z"
+    "lastVerified": "2026-12-20T16:45:37.014Z"
   },
   "emergetools-pow": {
     "name": "Pow",
