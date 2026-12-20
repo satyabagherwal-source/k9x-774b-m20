@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-20T02:56:10.093Z",
+  "last_updated": "2026-12-20T03:10:33.681Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -10776,14 +10776,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zeromicro-go-zero",
-      "content_hash": "f90dbbdb63b27d866d30a65f3282f43a753335438748f2756d9a4cbf6100f452",
-      "verified_at": "2026-12-18T23:56:20.067Z",
+      "content_hash": "d8d0c4e981339310d957945d5ad415be38055e3fe2bbcdf6bcb05c97ad61d08d",
+      "verified_at": "2026-12-20T03:10:33.680Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T23:56:20.067Z"
+      "last_updated": "2026-12-20T03:10:33.680Z"
     },
     "t8y2/dbx": {
       "repository": "t8y2/dbx",
@@ -18966,14 +18966,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-autotrust-jev-35b",
-      "content_hash": "cf7215b0e9432bde0b0617c3e92790ad3a07fcf9c9788234336bd4c612c4d43a",
-      "verified_at": "2026-12-14T11:20:43.133Z",
+      "content_hash": "11f4f9d7d7da1150760c1bd18ab46c00e65ae9b56e9267c7900b9d384f7bf6fb",
+      "verified_at": "2026-12-20T03:10:23.810Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T11:20:43.133Z"
+      "last_updated": "2026-12-20T03:10:23.810Z"
     },
     "ConceptCountry/qwen-concept-27b": {
       "repository": "ConceptCountry/qwen-concept-27b",

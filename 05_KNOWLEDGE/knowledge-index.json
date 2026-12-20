@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-20T02:56:18.319Z",
+  "last_updated": "2026-12-20T03:10:44.261Z",
   "total_verified_learnings": 9370,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38620,
+  "total_items": 38623,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "e96c5c8b1f9ebc688d19a493cc209e1e6abf0a391f90ad6bd3347b6cd0a0b4ef",
+      "content_hash": "7a7eaaba493153d4f3427b6b55bec6109b5e34b020193055ba061018c2147566",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T00:52:27.517Z"
+      "persisted_at": "2026-12-20T03:10:43.876Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "df55c888ab66415822fe9f9e6fb2d3ec32a5776be12bbb6aae81648e969a1c1d",
+      "content_hash": "8f20ee5a359431c50b51a415267b10655fb8416f4fa917679047ac7dd95a9c5e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T00:52:27.771Z"
+      "persisted_at": "2026-12-20T03:10:44.261Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -226649,8 +226649,8 @@
       "slug": "zeromicro-go-zero",
       "platform": "github",
       "source_url": "https://github.com/zeromicro/go-zero",
-      "source_version": "60b1d611",
-      "content_hash": "f90dbbdb63b27d866d30a65f3282f43a753335438748f2756d9a4cbf6100f452",
+      "source_version": "086f753a",
+      "content_hash": "d8d0c4e981339310d957945d5ad415be38055e3fe2bbcdf6bcb05c97ad61d08d",
       "dossier_path": "07_PROJECT_LEARNING/zeromicro-go-zero-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zeromicro-go-zero-learnings.md",
       "promoted_rules": [
@@ -226713,6 +226713,11 @@
           "number": 14859,
           "title": "core/proc): read shutdown times under lock in gracefulStop",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15081,
+          "title": "stop API generation when remote template cloning fails",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -226720,7 +226725,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T23:56:19.710Z",
+      "verified_at": "2026-12-20T03:10:33.194Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226762,10 +226767,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zeromicro-go-zero-architecture-intelligence-zeromicro-go-zero-core-invariants.md",
       "title": "Architecture Intelligence: zeromicro/go-zero Core Invariants",
       "repository": "zeromicro/go-zero",
-      "source_version": "60b1d611",
-      "content_hash": "63bbe6af0cd9d6c66c6ed50e1121f054efb1b823f778fda13991f840523b692c",
+      "source_version": "086f753a",
+      "content_hash": "efc3aaf5d1f951f87ce99bc84be8178ac4d3d90f9493eef55c9834c7f93d8d00",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T23:56:20.751Z"
+      "persisted_at": "2026-12-20T03:10:34.597Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zeromicro-go-zero": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zeromicro-go-zero",
@@ -226774,10 +226779,10 @@
       "relative_path": "08_VERIFICATION/zeromicro-go-zero-verification-protocol-empirical-defect-shield-for-zeromicro-go.md",
       "title": "Verification Protocol: Empirical Defect Shield for zeromicro/go-zero",
       "repository": "zeromicro/go-zero",
-      "source_version": "60b1d611",
-      "content_hash": "734905788e6749ebe44e958217ae9b8361510b647ece1cda69d1de9a6d86da0c",
+      "source_version": "086f753a",
+      "content_hash": "3913e3f77cadfa9b4ea89978fd6564da4ed4791bb0160c74d537423b947ee98d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T23:56:21.012Z"
+      "persisted_at": "2026-12-20T03:10:35.113Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen3-8-flash-next-learnings-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen3-8-flash-next-learnings-core-invari",
@@ -226835,9 +226840,9 @@
       "title": "Architecture Intelligence: zeromicro-go-zero-learnings Core Invariants",
       "repository": "zeromicro-go-zero-learnings",
       "source_version": "HEAD",
-      "content_hash": "891dbcceda2691502a461a5844e52234d64663f5bb4429f6a374cedd90ec9fea",
+      "content_hash": "c3cae018deb795e94a85a4662c9d55586085ca3d26aae439bebfca4b05fd67a5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T23:56:57.955Z"
+      "persisted_at": "2026-12-20T03:10:41.255Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zeromicro-go-zero-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zeromicro-go-zero-learnings",
@@ -226847,9 +226852,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zeromicro-go-zero-learnings",
       "repository": "zeromicro-go-zero-learnings",
       "source_version": "HEAD",
-      "content_hash": "7addd9a979fdcd57a7a6c7e422593cc7356580462ed377e6d71b30879c11e3b5",
+      "content_hash": "7a91308d9cada2ace6068e851efa7df2ea28b137c6e922fe11dd10e3944cd0ba",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T23:56:58.238Z"
+      "persisted_at": "2026-12-20T03:10:41.634Z"
     },
     "learn-huggingface-deepseek-ai-deepseek-v4-pro": {
       "learning_id": "learn-huggingface-deepseek-ai-deepseek-v4-pro",
@@ -254365,7 +254370,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/autotrust/JEV-35B",
       "source_version": "hf-autotrust-jev-35b",
-      "content_hash": "cf7215b0e9432bde0b0617c3e92790ad3a07fcf9c9788234336bd4c612c4d43a",
+      "content_hash": "11f4f9d7d7da1150760c1bd18ab46c00e65ae9b56e9267c7900b9d384f7bf6fb",
       "dossier_path": "07_PROJECT_LEARNING/hf-autotrust-jev-35b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-autotrust-jev-35b-learnings.md",
       "promoted_rules": [],
@@ -254374,7 +254379,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T11:20:42.769Z",
+      "verified_at": "2026-12-20T03:10:23.311Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -254391,9 +254396,9 @@
       "title": "Research & Knowledge Intelligence: autotrust/AutoTrust-Decider-Pro-35B Core Invariants",
       "repository": "autotrust/AutoTrust-Decider-Pro-35B",
       "source_version": "hf-autotrust-jev-35b",
-      "content_hash": "c0f790ffa05818717dbfa5ab55d121394f191d685691c5fba472e9d72f15bef1",
+      "content_hash": "8a8eb9a35a3417ae524fa4835ed72bd1b5cd7016a0ed0df925ff89091af027a5",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T11:20:43.495Z"
+      "persisted_at": "2026-12-20T03:10:24.328Z"
     },
     "learn-huggingface-conceptcountry-qwen-concept-27b": {
       "learning_id": "learn-huggingface-conceptcountry-qwen-concept-27b",
@@ -254465,9 +254470,9 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-jev-35b-learnings Core Invariants",
       "repository": "hf-autotrust-jev-35b-learnings",
       "source_version": "HEAD",
-      "content_hash": "7f48bae8ffdc370d39f1d414e7d36c442445926069563e660f3c2c50cd6273ef",
+      "content_hash": "11aa75fb57e0fa74db9a262d793ed22180f5d1a40f755e83ea74c4dd3a42b053",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T11:21:03.378Z"
+      "persisted_at": "2026-12-20T03:10:38.832Z"
     },
     "learn-github-shifthackz-sdai-kmp": {
       "learning_id": "learn-github-shifthackz-sdai-kmp",
@@ -541677,13 +541682,13 @@
       "item_id": "candidate_directive-zilencer-fix-500-for-test-notifications-with-invalid-base_payload",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-SXPL-zilencer-fix-500-for-test-notifications-with-invalid-base_payload.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-QR5C-zilencer-fix-500-for-test-notifications-with-invalid-base_payload.md",
       "title": "zilencer: Fix 500 for test notifications with invalid base_payload.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "a6d927b33afd29a386d007c34bb5c6e4fc928732b5692a45e8a2f0a8d12d7392",
+      "content_hash": "4ea91bfb8c4b671564173b09ee2cee9774d7868f56e2c7e4f63b9814c634e190",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T00:52:27.180Z"
+      "persisted_at": "2026-12-20T03:10:43.440Z"
     },
     "learn-github-react-native-elements-react-native-elements": {
       "learning_id": "learn-github-react-native-elements-react-native-elements",
@@ -542216,6 +542221,44 @@
       "content_hash": "11d3ed15327a69d9e9ac79ad290da14c4c92192849d491f932d81cac76709b03",
       "domain_letter": "I",
       "persisted_at": "2026-12-20T02:56:15.876Z"
+    },
+    "rule-15081": {
+      "learning_id": "rule-15081",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15081,
+      "title": "stop API generation when remote template cloning fails",
+      "source_url": "https://github.com/zeromicro/go-zero",
+      "source_version": "086f753a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T03:10:33.194Z"
+    },
+    "candidate_directive-stop-api-generation-when-remote-template-cloning-fails": {
+      "item_id": "candidate_directive-stop-api-generation-when-remote-template-cloning-fails",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QJZV-stop-api-generation-when-remote-template-cloning-fails.md",
+      "title": "stop API generation when remote template cloning fails",
+      "repository": "zeromicro/go-zero",
+      "source_version": "086f753a",
+      "content_hash": "c0a13b170e87c736dbb3fd49c7926af4a1533bd014587b139a9358758bc24106",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-20T03:10:34.172Z"
+    },
+    "candidate_directive-goctl-stop-api-generation-when-remote-template-cloning-fails": {
+      "item_id": "candidate_directive-goctl-stop-api-generation-when-remote-template-cloning-fails",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QP4X-goctl-stop-api-generation-when-remote-template-cloning-fails.md",
+      "title": "goctl): stop API generation when remote template cloning fails",
+      "repository": "zeromicro-go-zero-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a692c2a85a8d8fb74704c16e3619249b2e1299bf0e8bce466c015f48e1566897",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-20T03:10:40.834Z"
     }
   },
   "ai-builder-brain": {

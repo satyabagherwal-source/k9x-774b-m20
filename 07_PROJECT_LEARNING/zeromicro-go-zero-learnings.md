@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zeromicro-go-zero-learnings.md`  
 > **Source**: github ([https://github.com/zeromicro/go-zero](https://github.com/zeromicro/go-zero))  
-> **Source Version**: `60b1d611`  
+> **Source Version**: `086f753a`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T23:56:18.610Z  
+> **Timestamp**: 2026-12-20T03:10:31.540Z  
 > **Learning ID**: `learn-github-zeromicro-go-zero`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zeromicro-go-zero-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zeromicro/go-zero](https://github.com/zeromicro/go-zero))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T23:56:18.606Z  
+> **Harvest Timestamp**: 2026-12-20T03:10:31.534Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A cloud-native Go microservices framework with cli tool for productivity.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 33480 stars
+- **Stars / Engagement**: 33476 stars
 
 ---
 
@@ -1305,323 +1305,726 @@ func Gunzip(bs []byte) ([]byte, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8ae47269` (2026-12-18)
-**Commit Message**: fix(core/proc): read shutdown times under lock in gracefulStop (#5964)
+### Incident Patch 1: `77eb9e2d` (2026-12-20)
+**Commit Message**: fix(goctl): stop API generation when remote template cloning fails (#5990)
 
-Co-authored-by: kevin <[REDACTED_EMAIL]>
-
-**File**: `core/proc/shutdown.go` (modified, +7/-2)
+**File**: `tools/goctl/api/apigen/gen.go` (modified, +5/-12)
 ```diff
-@@ -84,15 +84,20 @@ func gracefulStop(signals chan os.Signal, sig syscall.Signal) {
- 	logx.Infof("Got signal %d, shutting down...", sig)
- 	go wrapUpListeners.notifyListeners()
+@@ -10,7 +10,7 @@ import (
  
--	time.Sleep(wrapUpTime)
-+	shutdownLock.Lock()
-+	delayTime := wrapUpTime
-+	shutdownLock.Unlock()
-+
-+	time.Sleep(delayTime)
- 	go shutdownListeners.notifyListeners()
+ 	"github.com/gookit/color"
+ 	"github.com/spf13/cobra"
+-	"github.com/zeromicro/go-zero/tools/goctl/util"
++	apiutil "github.com/zeromicro/go-zero/tools/goctl/api/util"
+ 	"github.com/zeromicro/go-zero/tools/goctl/util/pathx"
+ )
  
- 	shutdownLock.Lock()
-+	quitTime := waitTime
- 	remainingTime := waitTime - wrapUpTime
- 	shutdownLock.Unlock()
+@@ -35,23 +35,16 @@ func CreateApiTemplate(_ *cobra.Command, _ []string) error {
+ 		return errors.New("missing -o")
+ 	}
  
- 	time.Sleep(remainingTime)
--	logx.Infof("Still alive after %v, going to force kill the process...", waitTime)
-+	logx.Infof("Still alive after %v, going to force kill the process...", quitTime)
- 	_ = syscall.Kill(syscall.Getpid(), sig)
- }
- 
-```
-
-**File**: `core/proc/shutdown_test.go` (modified, +30/-0)
-```diff
-@@ -3,7 +3,10 @@
- package proc
- 
- import (
-+	"os"
-+	"os/exec"
- 	"sync/atomic"
-+	"syscall"
- 	"testing"
- 	"time"
- 
-@@ -137,6 +140,33 @@ func TestSetup(t *testing.T) {
- 	})
- }
- 
-+func TestGracefulStopAfterSetup(t *testing.T) {
-+	if os.Getenv("GO_ZERO_GRACEFUL_STOP") == "1" {
-+		Setup(ShutdownConf{
-+			WrapUpTime: time.Millisecond,
-+			WaitTime:   time.Millisecond * 10,
-+		})
-+		// wait for the signal goroutine started in init to call signal.Notify
-+		time.Sleep(time.Millisecond * 100)
-+		_ = syscall.Kill(syscall.Getpid(), syscall.SIGTERM)
-+		time.Sleep(time.Minute)
-+		return
++	if err := apiutil.PrepareTemplates(VarStringHome, VarStringRemote, VarStringBranch); err != nil {
++		return err
 +	}
 +
-+	cmd := exec.Command(os.Args[0], "-test.run=^TestGracefulStopAfterSetup$")
-+	cmd.Env = append(os.Environ(), "GO_ZERO_GRACEFUL_STOP=1", "GORACE=halt_on_error=1")
-+	out, err := cmd.CombinedOutput()
-+
-+	// An unhandled SIGTERM would also terminate the child with the expected signal.
-+	assert.Contains(t, string(out), "going to force kill the process")
-+	var exitErr *exec.ExitError
-+	if assert.ErrorAs(t, err, &exitErr, string(out)) {
-+		status := exitErr.Sys().(syscall.WaitStatus)
-+		assert.True(t, status.Signaled(), string(out))
-+		assert.Equal(t, syscall.SIGTERM, status.Signal())
+ 	fp, err := pathx.CreateIfNotExist(apiFile)
+ 	if err != nil {
+ 		return err
+ 	}
+ 	defer fp.Close()
+ 
+-	if len(VarStringRemote) > 0 {
+-		repo, _ := util.CloneIntoGitHome(VarStringRemote, VarStringBranch)
+-		if len(repo) > 0 {
+-			VarStringHome = repo
+-		}
+-	}
+-
+-	if len(VarStringHome) > 0 {
+-		pathx.RegisterGoctlHome(VarStringHome)
+-	}
+-
+ 	text, err := pathx.LoadTemplate(category, apiTemplateFile, apiTemplate)
+ 	if err != nil {
+ 		return err
+```
+
+**File**: `tools/goctl/api/gogen/gen.go` (modified, +2/-14)
+```diff
+@@ -19,8 +19,6 @@ import (
+ 	apiutil "github.com/zeromicro/go-zero/tools/goctl/api/util"
+ 	"github.com/zeromicro/go-zero/tools/goctl/config"
+ 	"github.com/zeromicro/go-zero/tools/goctl/pkg/golang"
+-	"github.com/zeromicro/go-zero/tools/goctl/util"
+-	"github.com/zeromicro/go-zero/tools/goctl/util/pathx"
+ )
+ 
+ const tmpFile = "%s-%d"
+@@ -77,18 +75,8 @@ func (out *generator) run() error {
+ 	if out.dir == "" {
+ 		return errors.New("missing -dir")
+ 	}
+-	home := VarStringHome
+-	if VarStringRemote != "" {
+-		repo, err := util.CloneIntoGitHome(VarStringRemote, VarStringBranch)
+-		if err != nil && out.report != nil {
+-			return err
+-		}
+-		if repo != "" {
+-			home = repo
+-		}
+-	}
+-	if home != "" {
+-		pathx.RegisterGoctlHome(home)
++	if err := apiutil.PrepareTemplates(VarStringHome, VarStringRemote, VarStringBranch); err != nil {
++		return err
+ 	}
+ 	return out.generate(VarStringAPI, "", VarStringStyle, VarBoolWithTest)
+ }
+```
+
+**File**: `tools/goctl/api/new/newservice.go` (modified, +5/-12)
+```diff
+@@ -10,8 +10,8 @@ import (
+ 
+ 	"github.com/spf13/cobra"
+ 	"github.com/zeromicro/go-zero/tools/goctl/api/gogen"
++	apiutil "github.com/zeromicro/go-zero/tools/goctl/api/util"
+ 	conf "github.com/zeromicro/go-zero/tools/goctl/config"
+-	"github.com/zeromicro/go-zero/tools/goctl/util"
+ 	"github.com/zeromicro/go-zero/tools/goctl/util/pathx"
+ )
+ 
+@@ -46,6 +46,10 @@ func CreateServiceCommand(_ *cobra.Command, args []string) error {
+ 		return err
+ 	}
+ 
++	if err := apiutil.PrepareTemplates(VarStringHome, VarStringRemote, VarStringBranch); err != nil {
++		return err
 +	}
-+}
 +
- func restoreSettings() {
- 	shutdownLock.Lock()
- 	defer shutdownLock.Unlock()
-```
-
----
-
-### Incident Patch 2: `2e74ae5f` (2026-12-18)
-**Commit Message**: refactor(core): use WaitGroup.Go for workers with panic recovery (#5970)
-
-**File**: `core/fx/stream.go` (modified, +7/-18)
-```diff
-@@ -2,7 +2,6 @@ package fx
+ 	err = pathx.MkdirIfNotExist(abs)
+ 	if err != nil {
+ 		return err
+@@ -61,17 +65,6 @@ func CreateServiceCommand(_ *cobra.Command, args []string) error {
  
- import (
- 	"sort"
--	"sync"
+ 	defer fp.Close()
  
- 	"github.com/zeromicro/go-zero/core/collection"
- 	"github.com/zeromicro/go-zero/core/lang"
-@@ -473,25 +472,18 @@ func (s Stream) walkLimited(fn WalkFunc, option *rxOptions) Stream {
- 	pipe := make(chan any, option.workers)
- 
- 	go func() {
--		var wg sync.WaitGroup
-+		group := threading.NewRoutineGroup()
- 		pool := make(chan lang.PlaceholderType, option.workers)
- 
- 		for item := range s.source {
- 			pool <- lang.Placeholder
--			wg.Add(1)
+-	if len(VarStringRemote) > 0 {
+-		repo, _ := util.CloneIntoGitHome(VarStringRemote, VarStringBranch)
+-		if len(repo) > 0 {
+-			VarStringHome = repo
+-		}
+-	}
 -
--			// better to safely run caller defined method
--			threading.GoSafe(func() {
--				defer func() {
--					wg.Done()
--					<-pool
--				}()
+-	if len(VarStringHome) > 0 {
+-		pathx.RegisterGoctlHome(VarStringHome)
+-	}
 -
-+			group.RunSafe(func() {
-+				defer func() { <-pool }()
- 				fn(item, pipe)
- 			})
- 		}
- 
--		wg.Wait()
-+		group.Wait()
- 		close(pipe)
- 	}()
- 
-@@ -502,18 +494,15 @@ func (s Stream) walkUnlimited(fn WalkFunc, option *rxOptions) Stream {
- 	pipe := make(chan any, option.workers)
- 
- 	go func() {
--		var wg sync.WaitGroup
-+		group := threading.NewRoutineGroup()
- 
- 		for item := range s.source {
--			wg.Add(1)
--			// better to safely run caller defined method
--			threading.GoSafe(func() {
--				defer wg.Done()
-+			group.RunSafe(func() {
- 				fn(item, pipe)
- 			})
- 		}
- 
--		wg.Wait()
-+		group.Wait()
- 		close(pipe)
- 	}()
- 
+ 	text, err := pathx.LoadTemplate(category, apiTemplateFile, apiTemplate)
+ 	if err != nil {
+ 		return err
 ```
 
-**File**: `core/mr/mapreduce.go` (modified, +2/-4)
+**File**: `tools/goctl/api/util/template_test.go` (added, +37/-0)
 ```diff
-@@ -237,19 +237,17 @@ func executeMappers[T, U any](mCtx mapperContext[T, U]) {
- 				return
- 			}
- 
--			wg.Add(1)
--			go func() {
-+			wg.Go(func() {
- 				defer func() {
- 					if r := recover(); r != nil {
- 						atomic.AddInt32(&failed, 1)
- 						mCtx.panicChan.write(buildPanicInfo(r, debug.Stack()))
- 					}
--					wg.Done()
- 					<-pool
- 				}()
- 
- 				mCtx.mapper(item, writer)
--			}()
-+			})
- 		}
- 	}
- }
-```
-
-**File**: `core/threading/routinegroup.go` (modified, +3/-6)
-```diff
-@@ -2,7 +2,7 @@ package threading
- 
- import "sync"
- 
--// A RoutineGroup is used to group goroutines together and all wait all goroutines to be done.
-+// A RoutineGroup is used to wait for a group of goroutines to finish.
- type RoutineGroup struct {
- 	waitGroup sync.WaitGroup
- }
-@@ -28,11 +28,8 @@ func (g *RoutineGroup) Run(fn func()) {
- // Don't reference the variables from outside,
- // because outside variables can be changed by other goroutines
- func (g *RoutineGroup) RunSafe(fn func()) {
--	g.waitGroup.Add(1)
--
--	GoSafe(func() {
--		defer g.waitGroup.Done()
--		fn()
-+	g.waitGroup.Go(func() {
-+		RunSafe(fn)
- 	})
- }
- 
-```
-
----
-
-### Incident Patch 3: `60b1d611` (2026-12-18)
-**Commit Message**: fix(proc): close trace files on start failure and after tracing stops (#5972)
-
-**File**: `core/proc/profile.go` (modified, +2/-0)
-```diff
-@@ -140,13 +140,15 @@ func (p *Profile) startTraceProfile() {
- 	}
- 
- 	if err := trace.Start(f); err != nil {
-+		f.Close()
- 		logx.Errorf("profile: could not start trace: %v", err)
- 		return
- 	}
- 
- 	logx.Infof("profile: trace enabled, %s", fn)
- 	p.closers = append(p.closers, func() {
- 		trace.Stop()
-+		f.Close()
- 		logx.Infof("profile: trace disabled, %s", fn)
- 	})
- }
-```
-
-**File**: `core/proc/profile_fd_test.go` (added, +77/-0)
-```diff
-@@ -0,0 +1,77 @@
-+//go:build darwin || linux || freebsd
-+
-+package proc
+@@ -0,0 +1,37 @@
++package util
 +
 +import (
-+	"io"
-+	"os"
++	"os/exec"
 +	"path/filepath"
-+	"runtime/debug"
-+	"runtime/trace"
-+	"strconv"
-+	"syscall"
 +	"testing"
 +
 +	"github.com/stretchr/testify/require"
-+	"github.com/zeromicro/go-zero/core/logx/logtest"
++	"github.com/zeromicro/go-zero/tools/goctl/util/pathx"
 +)
 +
-+func TestTraceProfileClosesFile(t *testing.T) {
-+	if trace.IsEnabled() {
-+		t.Skip("test requires control of runtime tracing")
++func TestPrepareTemplates(t *testing.T) {
++	if _, err := exec.LookPath("git"); err != nil {
++		t.Skip("git is unavailable")
 +	}
-+	logtest.Discard(t)
-+	// A garbage collection could otherwise close a leaked file before we check it.
-+	defer debug.SetGCPercent(debug.SetGCPercent(-1))
++	home := t.TempDir()
++	t.Cleanup(func() { pathx.RegisterGoctlHome("") })
++	require.NoError(t, PrepareTemplates(home, "", ""))
++	current, err := pathx.GetGoctlHome()
++	require.NoError(t, err)
++	require.Equal(t, home, current)
 +
-+	t.Run("stop", func(t *testing.T) {
-+		t.Setenv("TMPDIR", t.TempDir())
-+		var p Profile
-+		p.startTraceProfile()
-+		defer p.Stop()
-+		require.True(t, trace.IsEnabled())
-+		require.True(t, traceFileOpen(t))
++	repo := filepath.Join(t.TempDir(), "templates")
++	require.NoError(t, exec.Command("git", "init", "-q", repo).Run())
++	err = PrepareTemplates(home, repo, "missing-branch")
++	var exit *exec.ExitError
++	require.ErrorAs(t, err, &exit)
++	current, err = pathx.GetGoctlHome()
++	require.NoError(t, err)
++	require.Equal(t, home, current)
 +
-+		p.Stop()
-+		require.False(t, traceFileOpen(t))
-+	})
-+
-+	t.Run("start fails", func(t *testing.T) {
-+		t.Setenv("TMPDIR", t.TempDir())
-+		require.NoError(t, trace.Start(io.Discard))
-+		defer trace.Stop()
-+
-+		var p Profile
-+		p.startTraceProfile()
-+		require.Empty(t, p.closers)
-+		require.True(t, trace.IsEnabled())
-+		require.False(t, traceFileOpen(t))
-+	})
++	require.NoError(t, PrepareTemplates(home, repo, ""))
++	current, err = pathx.GetGoctlHome()
++	require.NoError(t, err)
++	require.NotEqual(t, home, current)
++	require.DirExists(t, filepath.Join(current, ".git"))
++}
+```
+
+**File**: `tools/goctl/api/util/util.go` (modified, +16/-0)
+```diff
+@@ -9,9 +9,25 @@ import (
+ 
+ 	"github.com/zeromicro/go-zero/core/logx"
+ 	"github.com/zeromicro/go-zero/tools/goctl/api/spec"
++	goctlutil "github.com/zeromicro/go-zero/tools/goctl/util"
+ 	"github.com/zeromicro/go-zero/tools/goctl/util/pathx"
+ )
+ 
++// PrepareTemplates selects API templates before any project files are created.
++func PrepareTemplates(home, remote, branch string) error {
++	if remote != "" {
++		repo, err := goctlutil.CloneIntoGitHome(remote, branch)
++		if err != nil {
++			return fmt.Errorf("clone API templates: %w", err)
++		}
++		home = repo
++	}
++	if home != "" {
++		pathx.RegisterGoctlHome(home)
++	}
++	return nil
 +}
 +
-+func traceFileOpen(t *testing.T) bool {
-+	t.Helper()
-+	files, err := os.ReadDir(os.TempDir())
-+	require.NoError(t, err)
-+	require.Len(t, files, 1)
-+	var target syscall.Stat_t
-+	require.NoError(t, syscall.Stat(filepath.Join(os.TempDir(), files[0].Name()), &target))
+ // MaybeCreateFile creates file if not exists
+ func MaybeCreateFile(dir, subdir, file string) (fp *os.File, created bool, err error) {
+ 	logx.Must(pathx.MkdirIfNotExist(path.Join(dir, subdir)))
+```
+
+**File**: `tools/goctl/cmd/generate_test.go` (modified, +59/-0)
+```diff
+@@ -70,3 +70,62 @@ func TestAPIGoOutput(t *testing.T) {
+ 	require.Empty(t, exit.Stderr)
+ 	require.JSONEq(t, `{"success":false,"created":[],"regenerated":[],"preserved":[],"error":"missing -api"}`, string(stdout))
+ }
 +
-+	// Match only this trace file, ignoring unrelated descriptors opened by the runtime.
-+	fds, err := os.ReadDir("/dev/fd")
-+	if os.IsNotExist(err) {
-+		t.Skip("descriptor directory unavailable")
++func TestAPIRemoteCloneFailure(t *testing.T) {
++	if os.Getenv("GOCTL_TEST_API_REMOTE") == "1" {
++		os.Args = append([]string{"goctl", "api"}, flag.Args()...)
++		Execute()
++		os.Exit(0)
 +	}
-+	require.NoError(t, err)
-+	for _, entry := range fds {
-+		fd, err := strconv.Atoi(entry.Name())
++	for _, tc := range []struct {
++		name string
++		args []string
++	}{
++		{"go", []string{"go", "--api", "demo.api", "--dir", "service"}},
++		{"json", []string{"go", "--api", "demo.api", "--dir", "service", "--json"}},
++		{"new", []string{"new", "demo"}},
++		{"existing service", []string{"new", "demo"}},
++		{"template", []string{"-o", "out.api"}},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			root, home := t.TempDir(), t.TempDir()
++			const source = "service demo-api {\n @handler Ping\n get /ping\n}\n"
++			file := filepath.Join(root, "demo.api")
++			if tc.name == "existing service" {
++				file = filepath.Join(root, "demo", "demo.api")
++				require.NoError(t, os.Mkdir(filepath.Dir(file), 0755))
++			}
++			require.NoError(t, os.WriteFile(file, []byte(source), 0644))
++			args := append([]string{"-test.run=^TestAPIRemoteCloneFailure$", "--"}, tc.args...)
++			cmd := exec.Command(os.Args[0], append(args, "--home", home, "--remote", filepath.Join(home, "missing.git"))...)
++			cmd.Dir = root
++			cmd.Env = append(os.Environ(), "GOCTL_TEST_API_REMOTE=1", "HOME="+home, "USERPROFILE="+home)
++			out, err := cmd.Output()
++			var exit *exec.ExitError
++			require.ErrorAs(t, err, &exit)
++			require.Equal(t, 1, exit.ExitCode())
++			require.NotContains(t, string(out), "Done.")
++			if tc.name == "json" {
++				var report struct {
++					Success                         bool
++					Created, Regenerated, Preserved []string
++					Error                           string
++				}
++				require.NoError(t, json.Unmarshal(out, &report))
++				require.False(t, report.Success)
++				require.Contains(t, report.Error, "clone API templates")
++				require.Empty(t, report.Created)
++				require.Empty(t, report.Regenerated)
++				require.Empty(t, report.Preserved)
++			} else {
++				require.Contains(t, string(exit.Stderr), "clone API templates")
++			}
++			entries, err := os.ReadDir(root)
++			require.NoError(t, err)
++			require.Len(t, entries, 1)
++			got, err := os.ReadFile(file)
++			require.NoError(t, err)
++			require.Equal(t, source, string(got))
++		})
++	}
++}
+```
+
+---
+
+### Incident Patch 2: `d934f310` (2026-12-19)
+**Commit Message**: fix(goctl): stop RPC generation when remote template cloning fails (#5988)
+
+**File**: `tools/goctl/rpc/cli/cli.go` (modified, +5/-26)
+```diff
+@@ -8,9 +8,7 @@ import (
+ 
+ 	"github.com/spf13/cobra"
+ 	"github.com/zeromicro/go-zero/tools/goctl/rpc/generator"
+-	"github.com/zeromicro/go-zero/tools/goctl/util"
+ 	"github.com/zeromicro/go-zero/tools/goctl/util/console"
+-	"github.com/zeromicro/go-zero/tools/goctl/util/pathx"
+ )
+ 
+ var (
+@@ -64,18 +62,9 @@ func RPCNew(_ *cobra.Command, args []string) error {
+ 		return fmt.Errorf("unexpected ext: %s", ext)
+ 	}
+ 	style := VarStringStyle
+-	home := VarStringHome
+-	remote := VarStringRemote
+-	branch := VarStringBranch
+ 	verbose := VarBoolVerbose
+-	if len(remote) > 0 {
+-		repo, _ := util.CloneIntoGitHome(remote, branch)
+-		if len(repo) > 0 {
+-			home = repo
+-		}
+-	}
+-	if len(home) > 0 {
+-		pathx.RegisterGoctlHome(home)
++	if err := generator.PrepareTemplates(VarStringHome, VarStringRemote, VarStringBranch); err != nil {
++		return err
+ 	}
+ 
+ 	protoName := rpcname + ".proto"
+@@ -122,22 +111,12 @@ func RPCTemplate(latest bool) error {
+ 		console.Warning("deprecated: goctl rpc template -o is deprecated and will be removed in the future, use goctl rpc -o instead")
+ 	}
+ 	protoFile := VarStringOutput
+-	home := VarStringHome
+-	remote := VarStringRemote
+-	branch := VarStringBranch
+-	if len(remote) > 0 {
+-		repo, _ := util.CloneIntoGitHome(remote, branch)
+-		if len(repo) > 0 {
+-			home = repo
+-		}
+-	}
+-	if len(home) > 0 {
+-		pathx.RegisterGoctlHome(home)
+-	}
+-
+ 	if len(protoFile) == 0 {
+ 		return errors.New("missing -o")
+ 	}
++	if err := generator.PrepareTemplates(VarStringHome, VarStringRemote, VarStringBranch); err != nil {
++		return err
++	}
+ 
+ 	return generator.ProtoTmpl(protoFile)
+ }
+```
+
+**File**: `tools/goctl/rpc/cmd_test.go` (modified, +37/-0)
+```diff
+@@ -145,3 +145,40 @@ func TestProtocClientOnlyCompiles(t *testing.T) {
+ 		})
+ 	}
+ }
++
++func TestRPCRemoteCloneFailure(t *testing.T) {
++	for _, tc := range []struct {
++		name string
++		args []string
++	}{
++		{"new", []string{"new", "demo"}},
++		{"protoc", []string{"protoc", "demo.proto", "--go_out=pb", "--go-grpc_out=pb", "--zrpc_out=service"}},
++		{"rpc", []string{"--o", "out.proto"}},
++		{"template", []string{"template", "--o", "out.proto"}},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			root, home := t.TempDir(), t.TempDir()
++			const source = `syntax = "proto3";
++package demo;
++option go_package = "./pb";
++message Request {}
++message Reply {}
++service Demo { rpc Ping(Request) returns (Reply); }
++`
++			require.NoError(t, os.WriteFile(filepath.Join(root, "demo.proto"), []byte(source), 0644))
++			remote := filepath.Join(root, "missing.git")
++			cmd := rpcCommand(t, root, append(tc.args, "--remote="+remote)...)
++			cmd.Env = append(cmd.Env, "HOME="+home, "USERPROFILE="+home)
++			output, err := cmd.CombinedOutput()
++			var exit *exec.ExitError
++			require.ErrorAs(t, err, &exit, "%s", output)
++			require.Equal(t, 1, exit.ExitCode())
++			require.Contains(t, string(output), "clone RPC templates")
++			require.NotContains(t, string(output), "Done.")
++			entries, err := os.ReadDir(root)
++			require.NoError(t, err)
++			require.Len(t, entries, 1)
++			require.Equal(t, "demo.proto", entries[0].Name())
++		})
++	}
++}
+```
+
+**File**: `tools/goctl/rpc/generator/gen.go` (modified, +4/-12)
+```diff
+@@ -6,7 +6,6 @@ import (
+ 	"path/filepath"
+ 
+ 	"github.com/zeromicro/go-zero/tools/goctl/rpc/parser"
+-	"github.com/zeromicro/go-zero/tools/goctl/util"
+ 	"github.com/zeromicro/go-zero/tools/goctl/util/console"
+ 	"github.com/zeromicro/go-zero/tools/goctl/util/ctx"
+ 	"github.com/zeromicro/go-zero/tools/goctl/util/pathx"
+@@ -74,23 +73,16 @@ func (g *Generator) Generate(zctx *ZRpcContext) error {
+ 		return err
+ 	}
+ 
++	if err := PrepareTemplates(zctx.TemplateHome, zctx.TemplateRemote, zctx.TemplateBranch); err != nil {
++		return err
++	}
++
+ 	for _, dir := range []string{zctx.GoOutput, zctx.GrpcOutput, abs} {
+ 		if err := pathx.MkdirIfNotExist(dir); err != nil {
+ 			return err
+ 		}
+ 	}
+ 
+-	home := zctx.TemplateHome
+-	if zctx.TemplateRemote != "" {
+-		repo, _ := util.CloneIntoGitHome(zctx.TemplateRemote, zctx.TemplateBranch)
+-		if repo != "" {
+-			home = repo
+-		}
+-	}
+-	if home != "" {
+-		pathx.RegisterGoctlHome(home)
+-	}
+-
+ 	err = g.Prepare()
+ 	if err != nil {
+ 		return err
+```
+
+**File**: `tools/goctl/rpc/generator/template.go` (modified, +16/-0)
+```diff
+@@ -3,6 +3,7 @@ package generator
+ import (
+ 	"fmt"
+ 
++	"github.com/zeromicro/go-zero/tools/goctl/util"
+ 	"github.com/zeromicro/go-zero/tools/goctl/util/pathx"
+ )
+ 
+@@ -35,6 +36,21 @@ var templates = map[string]string{
+ 	rpcTemplateFile:           rpcTemplateText,
+ }
+ 
++// PrepareTemplates selects RPC templates, giving an explicit remote precedence over home.
++func PrepareTemplates(home, remote, branch string) error {
++	if remote != "" {
++		repo, err := util.CloneIntoGitHome(remote, branch)
 +		if err != nil {
-+			continue
++			return fmt.Errorf("clone RPC templates: %w", err)
 +		}
-+		var st syscall.Stat_t
-+		if syscall.Fstat(fd, &st) == nil && st.Dev == target.Dev && st.Ino == target.Ino {
-+			return true
-+		}
++		home = repo
 +	}
-+	return false
++	if home != "" {
++		pathx.RegisterGoctlHome(home)
++	}
++	return nil
++}
++
+ // GenTemplates is the entry for command goctl template,
+ // it will create the specified category
+ func GenTemplates() error {
+```
+
+**File**: `tools/goctl/rpc/generator/template_test.go` (modified, +29/-0)
+```diff
+@@ -2,10 +2,12 @@ package generator
+ 
+ import (
+ 	"os"
++	"os/exec"
+ 	"path/filepath"
+ 	"testing"
+ 
+ 	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
+ 	"github.com/zeromicro/go-zero/tools/goctl/util/pathx"
+ )
+ 
+@@ -110,3 +112,30 @@ func TestGetCategory(t *testing.T) {
+ 	result := Category()
+ 	assert.Equal(t, category, result)
+ }
++
++func TestPrepareTemplates(t *testing.T) {
++	if _, err := exec.LookPath("git"); err != nil {
++		t.Skip("git is required for local template repositories")
++	}
++	home := t.TempDir()
++	t.Cleanup(func() { pathx.RegisterGoctlHome("") })
++	require.NoError(t, PrepareTemplates(home, "", ""))
++	current, err := pathx.GetGoctlHome()
++	require.NoError(t, err)
++	require.Equal(t, home, current)
++
++	repo := filepath.Join(t.TempDir(), "templates")
++	require.NoError(t, exec.Command("git", "init", "-q", repo).Run())
++	err = PrepareTemplates(home, repo, "missing-branch")
++	var exit *exec.ExitError
++	require.ErrorAs(t, err, &exit)
++	current, err = pathx.GetGoctlHome()
++	require.NoError(t, err)
++	require.Equal(t, home, current)
++
++	require.NoError(t, PrepareTemplates(home, repo, ""))
++	current, err = pathx.GetGoctlHome()
++	require.NoError(t, err)
++	require.DirExists(t, filepath.Join(current, ".git"))
++	require.NotEqual(t, home, current)
++}
+```
+
+---
+
+### Incident Patch 3: `35cdf1d4` (2026-12-19)
+**Commit Message**: fix(goctl): return an error when environment checks fail (#5981)
+
+**File**: `tools/goctl/cmd/env_test.go` (added, +26/-0)
+```diff
+@@ -0,0 +1,26 @@
++package cmd
++
++import (
++	"os"
++	"os/exec"
++	"testing"
++
++	"github.com/stretchr/testify/require"
++)
++
++func TestEnvCheckMissingTools(t *testing.T) {
++	if os.Getenv("GOCTL_TEST_ENV_CHECK") == "1" {
++		os.Args = []string{"goctl", "env", "check"}
++		Execute()
++		os.Exit(0)
++	}
++
++	cmd := exec.Command(os.Args[0], "-test.run=^TestEnvCheckMissingTools$")
++	cmd.Env = append(os.Environ(), "GOCTL_TEST_ENV_CHECK=1", "PATH="+t.TempDir())
++	_, err := cmd.Output()
++	var exit *exec.ExitError
++	require.ErrorAs(t, err, &exit)
++	require.Equal(t, 1, exit.ExitCode())
++	require.Contains(t, string(exit.Stderr), "protoc, protoc-gen-go, protoc-gen-go-grpc")
++	require.NotContains(t, string(exit.Stderr), "Usage:")
++}
+```
+
+**File**: `tools/goctl/env/check.go` (modified, +23/-18)
+```diff
+@@ -1,7 +1,9 @@
+ package env
+ 
+ import (
++	"errors"
+ 	"fmt"
++	"io"
+ 	"strings"
+ 	"time"
+ 
+@@ -37,28 +39,23 @@ var bins = []bin{
+ 	},
+ }
+ 
+-func check(_ *cobra.Command, _ []string) error {
++func check(cmd *cobra.Command, _ []string) error {
++	cmd.SilenceUsage = true
+ 	return Prepare(boolVarInstall, boolVarForce, boolVarVerbose)
+ }
+ 
+-func Prepare(install, force, verbose bool) error {
++// Prepare checks the protobuf tools and optionally installs missing ones.
++func Prepare(install, force, verbose bool) (err error) {
+ 	log := console.NewColorConsole(verbose)
+-	pending := true
+ 	log.Info("[goctl-env]: preparing to check env")
+ 	defer func() {
+ 		if p := recover(); p != nil {
+-			log.Error("%+v", p)
+-			return
+-		}
+-		if pending {
+-			log.Success("\n[goctl-env]: congratulations! your goctl environment is ready!")
+-		} else {
+-			log.Error(`
+-[goctl-env]: check env finish, some dependencies is not found in PATH, you can execute
+-command 'goctl env check --install' to install it, for details, please execute command 
+-'goctl env check --help'`)
++			err = fmt.Errorf("checking goctl environment: %v", p)
+ 		}
+ 	}()
++
++	var missing []string
++	var failures []error
+ 	for _, e := range bins {
+ 		time.Sleep(200 * time.Millisecond)
+ 		log.Info("")
+@@ -73,8 +70,7 @@ command 'goctl env check --install' to install it, for details, please execute c
+ 				log.Info("[goctl-env]: preparing to install %q", e.name)
+ 				path, err := e.get(env.Get(env.GoctlCache))
+ 				if err != nil {
+-					log.Error("[goctl-env]: an error interrupted the installation: %+v", err)
+-					pending = false
++					failures = append(failures, fmt.Errorf("install %s: %w", e.name, err))
+ 				} else {
+ 					log.Success("[goctl-env]: %q is already installed in %q", e.name, path)
+ 				}
+@@ -86,14 +82,16 @@ command 'goctl env check --install' to install it, for details, please execute c
+ 			console.Info("[goctl-env]: do you want to install %q [y: YES, n: No]", e.name)
+ 			for {
+ 				var in string
+-				fmt.Scanln(&in)
++				if _, err := fmt.Scanln(&in); errors.Is(err, io.EOF) {
++					return fmt.Errorf("install %s: %w", e.name, err)
++				}
+ 				var brk bool
+ 				switch {
+ 				case strings.EqualFold(in, "y"):
+ 					install()
+ 					brk = true
+ 				case strings.EqualFold(in, "n"):
+-					pending = false
++					missing = append(missing, e.name)
+ 					console.Info("[goctl-env]: %q installation is ignored", e.name)
+ 					brk = true
+ 				default:
+@@ -104,8 +102,15 @@ command 'goctl env check --install' to install it, for details, please execute c
+ 				}
+ 			}
+ 		} else {
+-			pending = false
++			missing = append(missing, e.name)
+ 		}
+ 	}
++	if len(missing) > 0 {
++		failures = append(failures, fmt.Errorf("missing dependencies: %s. Run 'goctl env check --install' to install them", strings.Join(missing, ", ")))
++	}
++	if len(failures) > 0 {
++		return errors.Join(failures...)
++	}
++	log.Success("\n[goctl-env]: congratulations! your goctl environment is ready!")
+ 	return nil
+ }
+```
+
+**File**: `tools/goctl/env/check_test.go` (added, +82/-0)
+```diff
+@@ -0,0 +1,82 @@
++package env
++
++import (
++	"errors"
++	"io"
++	"os"
++	"testing"
++
++	"github.com/spf13/cobra"
++	"github.com/stretchr/testify/require"
++)
++
++func TestPrepare(t *testing.T) {
++	original := bins
++	t.Cleanup(func() { bins = original })
++
++	t.Run("all present", func(t *testing.T) {
++		bins = []bin{{name: "present", exists: true}}
++		require.NoError(t, Prepare(false, false, true))
++	})
++	t.Run("missing", func(t *testing.T) {
++		bins = []bin{{name: "first"}, {name: "present", exists: true}, {name: "last"}}
++		cmd := &cobra.Command{}
++		err := check(cmd, nil)
++		require.True(t, cmd.SilenceUsage)
++		require.ErrorContains(t, err, "first, last")
++		require.ErrorContains(t, err, "goctl env check --install")
++	})
++	t.Run("failed install followed by success", func(t *testing.T) {
++		failure := errors.New("download failed")
++		var installed bool
++		bins = []bin{
++			{name: "first", get: func(string) (string, error) { return "", failure }},
++			{name: "last", get: func(string) (string, error) {
++				installed = true
++				return "last", nil
++			}},
++		}
++		err := Prepare(true, true, false)
++		require.ErrorIs(t, err, failure)
++		require.ErrorContains(t, err, "first")
++		require.True(t, installed)
++	})
++	t.Run("installer panic", func(t *testing.T) {
++		bins = []bin{{name: "tool", get: func(string) (string, error) { panic("failed") }}}
++		require.ErrorContains(t, Prepare(true, true, false), "failed")
++	})
++	for _, tc := range []struct {
++		name, input string
++	}{
++		{"accepted", "invalid\ny\n"},
++		{"declined", "n\n"},
++		{"EOF", ""},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			r, w, err := os.Pipe()
++			require.NoError(t, err)
++			defer r.Close()
++			_, err = w.WriteString(tc.input)
++			require.NoError(t, err)
++			require.NoError(t, w.Close())
++			stdin := os.Stdin
++			os.Stdin = r
++			defer func() { os.Stdin = stdin }()
++			var installed bool
++			bins = []bin{{name: "tool", get: func(string) (string, error) {
++				installed = true
++				return "tool", nil
++			}}}
++			err = Prepare(true, false, false)
++			require.Equal(t, tc.name == "accepted", installed)
++			switch tc.name {
++			case "accepted":
++				require.NoError(t, err)
++			case "declined":
++				require.ErrorContains(t, err, "missing dependencies: tool")
++			case "EOF":
++				require.ErrorIs(t, err, io.EOF)
++			}
++		})
++	}
 +}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5972** (2026-12-18): fix(proc): close trace files on start failure and after tracing stops (@kevwan)
-- **PR #5971** (2026-12-18): perf: avoid split slices when parsing the first separator (@kevwan)
-- **PR #5970** (2026-12-18): refactor(core): use WaitGroup.Go for workers with panic recovery (@kevwan)
-- **PR #5969** (2026-12-17): ci: run CodeQL scans for the root module and goctl in parallel (@kevwan)
-- **PR #5968** (2026-12-18): feat(threading): configure StableRunner concurrency with WithWorkers (@kevwan)
-- **PR #5967** (2026-12-17): feat(goctl): add --no-x-date to goctl api swagger (@iamurali)
+- **PR #5990** (2026-12-20): fix(goctl): stop API generation when remote template cloning fails (@kevwan)
+- **PR #5989** (2026-12-20): fix(mapping): restore pointer types for scalar map values (@Bembaby)
+- **PR #5988** (2026-12-19): fix(goctl): stop RPC generation when remote template cloning fails (@kevwan)
+- **PR #5987** (2026-12-19): fix(goctl): parse RPC inputs before setting up generation (@kevwan)
+- **PR #5986** (2026-12-19): refactor(goctl): share API loading and service validation (@kevwan)
+- **PR #5985** (2026-12-19): feat(goctl): check generated API files without rewriting the project (@kevwan)
 
 ---
 
@@ -1641,35 +2044,43 @@ Co-authored-by: kevin <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. core/proc): read shutdown times under lock in gracefulStop
+## X. goctl): stop API generation when remote template cloning fails
 
 **RULE**:
-When implementing operations in `core/proc/shutdown.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zeromicro/go-zero. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tools/goctl/api/apigen/gen.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zeromicro/go-zero. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8ae47269`: core/proc): read shutdown times under lock in gracefulStop. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `77eb9e2d`: goctl): stop API generation when remote template cloning fails. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/proc/shutdown.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `tools/goctl/api/apigen/gen.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	shutdownLock.Lock()
-	delayTime := wrapUpTime
-	shutdownLock.Unlock()
+	apiutil "github.com/zeromicro/go-zero/tools/goctl/api/util"
+	if err := apiutil.PrepareTemplates(VarStringHome, VarStringRemote, VarStringBranch); err != nil {
+		return err
+	}
 
-	time.Sleep(delayTime)
-	quitTime := waitTime
-	logx.Infof("Still alive after %v, going to force kill the process...", quitTime)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	time.Sleep(wrapUpTime)
-	logx.Infof("Still alive after %v, going to force kill the process...", waitTime)
+	"github.com/zeromicro/go-zero/tools/goctl/util"
+	if len(VarStringRemote) > 0 {
+		repo, _ := util.CloneIntoGitHome(VarStringRemote, VarStringBranch)
+		if len(repo) > 0 {
+			VarStringHome = repo
+		}
+	}
+
+	if len(VarStringHome) > 0 {
+		pathx.RegisterGoctlHome(VarStringHome)
+	}
+
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8ae47269` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `77eb9e2d` are properly handled with clean fallback behavior.

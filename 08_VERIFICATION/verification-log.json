@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-9KRM",
-    "timestamp": "2026-12-18T05:41:59.266Z",
-    "repository": "bernaferrari/FigmaToCode",
-    "learningId": "learn-github-bernaferrari-figmatocode",
-    "contentHash": "ec025263c6b99ac136b0a5fbe4ce8b97bdaa4cf18c2e0d7cca5d4f72f5b810ef",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-NIK7",
-    "timestamp": "2026-12-18T05:52:49.591Z",
-    "repository": "alesha-pro/Looped-Qwen3.8-Flash-Next",
-    "learningId": "learn-huggingface-alesha-pro-looped-qwen3-8-flash-next",
-    "contentHash": "4d3ab689f17e53c12ba344c47b55defade234d50400e525131f6d07e2736edbe",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-NPQV",
     "timestamp": "2026-12-18T05:52:58.903Z",
     "repository": "Agent-Field/agentfield",
@@ -7490,6 +7460,36 @@
     "repository": "pingcap/tidb",
     "learningId": "learn-github-pingcap-tidb",
     "contentHash": "3b37b96197f9600ed2cf690ec97e50b4e3601c1575d17acb2f3bfba9da2e64c9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-QBZA",
+    "timestamp": "2026-12-20T03:10:23.782Z",
+    "repository": "autotrust/AutoTrust-Decider-Pro-35B",
+    "learningId": "learn-huggingface-autotrust-jev-35b",
+    "contentHash": "11f4f9d7d7da1150760c1bd18ab46c00e65ae9b56e9267c7900b9d384f7bf6fb",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-QJLP",
+    "timestamp": "2026-12-20T03:10:33.661Z",
+    "repository": "zeromicro/go-zero",
+    "learningId": "learn-github-zeromicro-go-zero",
+    "contentHash": "d8d0c4e981339310d957945d5ad415be38055e3fe2bbcdf6bcb05c97ad61d08d",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

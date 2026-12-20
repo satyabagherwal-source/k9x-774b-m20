@@ -20549,3 +20549,5 @@ Every entry in this ledger must capture:
 | `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `e7cac06e` | Multi-dimensional audit evidence | 2026-12-20T02:45:09.240Z |
 | `learn-huggingface-abenzerps-qwen-image-2-1-uncensored-quantized` | `https://huggingface.co/abenzerps/Qwen-Image-2.1-Uncensored-Quantized` | `hf-abenzer` | Multi-dimensional audit evidence | 2026-12-20T02:56:00.305Z |
 | `learn-github-pingcap-tidb` | `https://github.com/pingcap/tidb` | `41476dd4` | Multi-dimensional audit evidence | 2026-12-20T02:56:10.084Z |
+| `learn-huggingface-autotrust-jev-35b` | `https://huggingface.co/autotrust/JEV-35B` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-20T03:10:23.788Z |
+| `learn-github-zeromicro-go-zero` | `https://github.com/zeromicro/go-zero` | `086f753a` | Multi-dimensional audit evidence | 2026-12-20T03:10:33.667Z |

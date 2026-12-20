@@ -1,9 +1,9 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T02:56:18.618Z",
+  "last_updated": "2026-12-20T03:10:44.605Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
-      "processed_at": "2026-12-20T00:52:25.724Z",
+      "processed_at": "2026-12-20T03:10:42.054Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2308,7 +2308,7 @@
       "staged_for_review": 1
     },
     "zeromicro-go-zero-learnings.md": {
-      "processed_at": "2026-12-18T23:56:56.553Z",
+      "processed_at": "2026-12-20T03:10:39.292Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2808,7 +2808,7 @@
       "staged_for_review": 0
     },
     "hf-autotrust-jev-35b-learnings.md": {
-      "processed_at": "2026-12-14T11:21:03.021Z",
+      "processed_at": "2026-12-20T03:10:38.247Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5118,7 +5118,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 12294,
+  "total_dossiers_evaluated": 12297,
   "total_canonical_promoted": 1104,
-  "total_staged_for_review": 9049
+  "total_staged_for_review": 9051
 }

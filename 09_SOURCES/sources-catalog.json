@@ -1355,8 +1355,8 @@
     "sourceUrl": "https://huggingface.co/autotrust/JEV-35B",
     "sourceVersion": "hf-autotrust-jev-35b",
     "license": "Open-Source",
-    "contentHash": "cf7215b0e9432bde0b0617c3e92790ad3a07fcf9c9788234336bd4c612c4d43a",
-    "lastHarvestedAt": "2026-12-14T11:20:43.124Z",
+    "contentHash": "11f4f9d7d7da1150760c1bd18ab46c00e65ae9b56e9267c7900b9d384f7bf6fb",
+    "lastHarvestedAt": "2026-12-20T03:10:23.788Z",
     "learningId": "learn-huggingface-autotrust-jev-35b"
   },
   "hf-openbmb-minicpm-v-4.7-35b-a3b": {
@@ -7153,10 +7153,10 @@
     "repository": "zeromicro/go-zero",
     "platform": "github",
     "sourceUrl": "https://github.com/zeromicro/go-zero",
-    "sourceVersion": "60b1d611",
+    "sourceVersion": "086f753a",
     "license": "MIT",
-    "contentHash": "f90dbbdb63b27d866d30a65f3282f43a753335438748f2756d9a4cbf6100f452",
-    "lastHarvestedAt": "2026-12-18T23:56:20.059Z",
+    "contentHash": "d8d0c4e981339310d957945d5ad415be38055e3fe2bbcdf6bcb05c97ad61d08d",
+    "lastHarvestedAt": "2026-12-20T03:10:33.667Z",
     "learningId": "learn-github-zeromicro-go-zero"
   },
   "t8y2-dbx": {
