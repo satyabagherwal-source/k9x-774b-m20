@@ -4,14 +4,14 @@
     "officialUrl": "https://github.com/StarRocks/starrocks",
     "sourceType": "github",
     "technology": "Java",
-    "lastChecked": "2026-12-19T09:15:10.537Z",
-    "lastVerified": "2026-12-19T09:15:10.537Z",
+    "lastChecked": "2026-12-20T17:18:41.399Z",
+    "lastVerified": "2026-12-20T17:18:41.399Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-starrocks-starrocks",
-    "contentHash": "0b7b4cdb3fa0cf3ef8ba8d9fde2d982dba7454af742321552c859673a57e06d5",
-    "promotedRulesCount": 3,
-    "recentFixesCount": 15,
+    "contentHash": "2e72f8df380a429689a89d1ba06dccdaef544605393d8ca1486c3b6e55491d17",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 6,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -21,8 +21,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-20T16:17:27.223Z",
-    "lastVerified": "2026-12-20T16:17:27.223Z",
+    "lastChecked": "2026-12-20T17:18:38.350Z",
+    "lastVerified": "2026-12-20T17:18:38.350Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-20T16:59:29.991Z",
-    "lastVerified": "2026-12-20T16:59:29.991Z",
+    "lastChecked": "2026-12-20T17:18:47.107Z",
+    "lastVerified": "2026-12-20T17:18:47.107Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -2507,9 +2507,9 @@
   "rosenpass-rosenpass": {
     "name": "rosenpass",
     "officialUrl": "https://github.com/rosenpass/rosenpass",
-    "lastChecked": "2026-12-20T08:51:29.608Z",
+    "lastChecked": "2026-12-20T17:18:33.349Z",
     "revisionIdentifier": "e8356f65",
-    "lastVerified": "2026-12-20T08:51:29.608Z"
+    "lastVerified": "2026-12-20T17:18:33.349Z"
   },
   "volcengine-minecontext": {
     "name": "MineContext",
@@ -4880,9 +4880,9 @@
   "openyurtio-openyurt": {
     "name": "openyurt",
     "officialUrl": "https://github.com/openyurtio/openyurt",
-    "lastChecked": "2026-12-19T12:51:27.661Z",
+    "lastChecked": "2026-12-20T17:18:31.007Z",
     "revisionIdentifier": "5ff5a27b",
-    "lastVerified": "2026-12-19T12:51:27.661Z"
+    "lastVerified": "2026-12-20T17:18:31.007Z"
   },
   "cozodb-cozo": {
     "name": "cozo",
@@ -5574,9 +5574,9 @@
   "learnapollo-learnapollo": {
     "name": "learnapollo",
     "officialUrl": "https://github.com/learnapollo/learnapollo",
-    "lastChecked": "2026-12-17T05:55:12.764Z",
+    "lastChecked": "2026-12-20T17:18:28.338Z",
     "revisionIdentifier": "dea1677e",
-    "lastVerified": "2026-12-17T05:55:12.764Z"
+    "lastVerified": "2026-12-20T17:18:28.338Z"
   },
   "orange-cyberdefense-goad": {
     "name": "GOAD",
@@ -6747,9 +6747,9 @@
   "sachaos-viddy": {
     "name": "viddy",
     "officialUrl": "https://github.com/sachaos/viddy",
-    "lastChecked": "2026-12-18T23:43:37.479Z",
+    "lastChecked": "2026-12-20T17:18:23.428Z",
     "revisionIdentifier": "b56efe08",
-    "lastVerified": "2026-12-18T23:43:37.479Z"
+    "lastVerified": "2026-12-20T17:18:23.428Z"
   },
   "hf-google-gemma-4-31b-it": {
     "name": "google/gemma-4-31B-it",
@@ -9928,9 +9928,9 @@
   "janreges-siteone-crawler": {
     "name": "siteone-crawler",
     "officialUrl": "https://github.com/janreges/siteone-crawler",
-    "lastChecked": "2026-12-15T00:09:51.665Z",
+    "lastChecked": "2026-12-20T17:18:25.852Z",
     "revisionIdentifier": "f3d967b190",
-    "lastVerified": "2026-12-15T00:09:51.665Z"
+    "lastVerified": "2026-12-20T17:18:25.852Z"
   },
   "leetcode-mafia-cheetah": {
     "name": "cheetah",

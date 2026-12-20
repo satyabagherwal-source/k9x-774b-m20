@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-CIQP",
-    "timestamp": "2026-12-18T15:32:08.545Z",
-    "repository": "neuron-core/neuron-ai",
-    "learningId": "learn-github-neuron-core-neuron-ai",
-    "contentHash": "6c3bed49d40acd1b62d5a07e1823b382b2f45251085cb1b8e00b43d19da82941",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-T27G",
     "timestamp": "2026-12-18T15:45:00.268Z",
     "repository": "weightspacelabs/theta-3B",
@@ -7490,6 +7475,21 @@
     "repository": "ShayanAbbas1/dbdelve",
     "learningId": "learn-github-shayanabbas1-dbdelve",
     "contentHash": "4bb4e2f7973ebefc6a65ced8fc0b56111643b4537109ef3c21c3b9055aafd8ab",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-1AAS",
+    "timestamp": "2026-12-20T17:18:43.300Z",
+    "repository": "StarRocks/starrocks",
+    "learningId": "learn-github-starrocks-starrocks",
+    "contentHash": "2e72f8df380a429689a89d1ba06dccdaef544605393d8ca1486c3b6e55491d17",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

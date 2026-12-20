@@ -20611,3 +20611,4 @@
 | `CYCLE-2026-12-20-PROJ-EVOLVE` | `2026-12-20T16:31:35.763Z` | `lingodotdev-lingo.dev` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-F41366D0` [Domain D] | Yes (`eafa1213...`) |
 | `CYCLE-20261220-C3QM` | `2026-12-20T16:59:08.398Z` | `doorlessai/explainer-video` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15154` | Yes (`c4c61b76...`) |
 | `CYCLE-20261220-CH3M` | `2026-12-20T16:59:25.714Z` | `ShayanAbbas1/dbdelve` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15155` | Yes (`4bb4e2f7...`) |
+| `CYCLE-20261220-1AAS` | `2026-12-20T17:18:43.300Z` | `StarRocks/starrocks` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15156` | Yes (`2e72f8df...`) |

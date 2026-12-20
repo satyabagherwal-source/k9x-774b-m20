@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-20T16:59:38.582Z",
+  "last_updated": "2026-12-20T17:18:53.102Z",
   "total_verified_learnings": 9373,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38827,
+  "total_items": 38829,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "5a089af1a864bb2f6ab903288a8d5e63d701c894e12aaffd0a56cf8c6b1da806",
+      "content_hash": "5e3cd0c65673b1bd8f99d2e6821bd1d79f0d87ee9bf828981245d0dd43e95aa2",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T15:34:32.197Z"
+      "persisted_at": "2026-12-20T17:18:52.820Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "98cb0d8886c06b6afe83ced067b45d0ce5b2b56e7feaae0e06d4d56676ac7362",
+      "content_hash": "be07c5f119fbd8c41220690c048728e6dd4663ad22d29ff921c7bf29962dc226",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T15:34:32.645Z"
+      "persisted_at": "2026-12-20T17:18:53.102Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "bd8a0b5eabbe213194dfd4e8325da8d10f524a91649011580b3548167dfe8239",
+      "content_hash": "800821a8ca3e9da01a1031f31bdb83fee331e90a1aac915cde42faebe086fc7d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T16:31:45.753Z"
+      "persisted_at": "2026-12-20T17:18:50.893Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "4dcba7823faa4a7b7d3d9e9eae7a17c90160a9242483dc9db039cd99f849dd21",
+      "content_hash": "dbfa13b29377a335bdf33d98a1b326c4beead1324fcf469e369d38fedccefe6f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T16:31:46.234Z"
+      "persisted_at": "2026-12-20T17:18:51.181Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -244932,8 +244932,8 @@
       "slug": "starrocks-starrocks",
       "platform": "github",
       "source_url": "https://github.com/StarRocks/starrocks",
-      "source_version": "ad8eb220",
-      "content_hash": "0b7b4cdb3fa0cf3ef8ba8d9fde2d982dba7454af742321552c859673a57e06d5",
+      "source_version": "5a4848be",
+      "content_hash": "2e72f8df380a429689a89d1ba06dccdaef544605393d8ca1486c3b6e55491d17",
       "dossier_path": "07_PROJECT_LEARNING/starrocks-starrocks-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/starrocks-starrocks-learnings.md",
       "promoted_rules": [
@@ -245121,6 +245121,11 @@
           "number": 14951,
           "title": "Deferral and Callback-Synchronized Secondary Index Memory Accounting",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15156,
+          "title": "[BugFix] Skip MV rewrite when an external base column's type changed",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -245128,7 +245133,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T09:16:12.230Z",
+      "verified_at": "2026-12-20T17:18:42.888Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -245170,10 +245175,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-starrocks-starrocks-technical-construction-intelligence-starrocks-starrocks-core.md",
       "title": "Technical Construction Intelligence: StarRocks/starrocks Core Invariants",
       "repository": "StarRocks/starrocks",
-      "source_version": "ad8eb220",
-      "content_hash": "96b97f717de64cc1a5e9b51266ff1bf106b622dffcea63ee1ffe1e80f81a69ec",
+      "source_version": "5a4848be",
+      "content_hash": "631d235defec5f7edfba301d6be47ebe1189f58d1ffc83204a44e18ba7690e52",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T09:16:13.988Z"
+      "persisted_at": "2026-12-20T17:18:43.999Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-starrocks-starrocks": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-starrocks-starrocks",
@@ -245182,10 +245187,10 @@
       "relative_path": "08_VERIFICATION/starrocks-starrocks-verification-protocol-empirical-defect-shield-for-starrocks-.md",
       "title": "Verification Protocol: Empirical Defect Shield for StarRocks/starrocks",
       "repository": "StarRocks/starrocks",
-      "source_version": "ad8eb220",
-      "content_hash": "9e89d127e093fbcf50b187c5fe6ffa3a359b7714e4aea722760b113f5338e6f1",
+      "source_version": "5a4848be",
+      "content_hash": "3e1bb5738f5d3645ecbdda6e3047bc262716573bb66dc6e0a90d4344d388fc04",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T09:16:14.558Z"
+      "persisted_at": "2026-12-20T17:18:44.301Z"
     },
     "learn-huggingface-autotrust-jev-27b-vl": {
       "learning_id": "learn-huggingface-autotrust-jev-27b-vl",
@@ -245313,9 +245318,9 @@
       "title": "Technical Construction Intelligence: starrocks-starrocks-learnings Core Invariants",
       "repository": "starrocks-starrocks-learnings",
       "source_version": "HEAD",
-      "content_hash": "2e7069ba4f299aaf0675f5707783502427b9c26df2aaa4d71082c75bd2a0e4b2",
+      "content_hash": "cd33766cb5cea2f779dae12298395367e331c3cf4affd7081157faac0720bc64",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T09:18:22.935Z"
+      "persisted_at": "2026-12-20T17:18:49.021Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-starrocks-starrocks-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-starrocks-starrocks-learnings",
@@ -245325,9 +245330,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for starrocks-starrocks-learnings",
       "repository": "starrocks-starrocks-learnings",
       "source_version": "HEAD",
-      "content_hash": "47253f8ac0a92cc55f0661bf14adf49471e2a00ae517a1cee66fac3b3f8d69b8",
+      "content_hash": "fda4430dd19e7dace5a4cc1ac5e48abba53ebd4f66a79cc73c185cb8549b14d4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T09:18:25.677Z"
+      "persisted_at": "2026-12-20T17:18:49.310Z"
     },
     "learn-github-oven-sh-bun": {
       "learning_id": "learn-github-oven-sh-bun",
@@ -542017,13 +542022,13 @@
       "item_id": "candidate_directive-zilencer-fix-500-for-test-notifications-with-invalid-base_payload",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-BAID-zilencer-fix-500-for-test-notifications-with-invalid-base_payload.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-1HEA-zilencer-fix-500-for-test-notifications-with-invalid-base_payload.md",
       "title": "zilencer: Fix 500 for test notifications with invalid base_payload.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "5c30806a32c8329f764091e3977d89c9a9ba8399fd3199777beb6924c3968788",
+      "content_hash": "0ff22179844a69c4c3b0134e00b45d2cd8e5d3c9b3d1518268a2c523f5debb97",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T15:34:31.669Z"
+      "persisted_at": "2026-12-20T17:18:52.499Z"
     },
     "learn-github-react-native-elements-react-native-elements": {
       "learning_id": "learn-github-react-native-elements-react-native-elements",
@@ -542359,13 +542364,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-CQE0-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-1FWQ-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
-      "repository": "zseven-w-op-studio-learnings",
+      "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "b0b90cde64decd22d3865e295084cbeb82403c3602e7ccd5230e0db2958f9e0f",
+      "content_hash": "5bb45f4d1f489121c2421df7941466e76c1b4ae0e1087d4144b27ff50552ef97",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T16:59:37.752Z"
+      "persisted_at": "2026-12-20T17:18:50.571Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -545237,6 +545242,32 @@
       "content_hash": "2d1e443077e6c0fe587b4144b69a12889ec58431d398c6ced6c95696fcea93cb",
       "domain_letter": "I",
       "persisted_at": "2026-12-20T16:59:35.318Z"
+    },
+    "rule-15156": {
+      "learning_id": "rule-15156",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15156,
+      "title": "[BugFix] Skip MV rewrite when an external base column's type changed",
+      "source_url": "https://github.com/StarRocks/starrocks",
+      "source_version": "5a4848be",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T17:18:42.888Z"
+    },
+    "candidate_directive-bugfix-skip-mv-rewrite-when-an-external-base-column-s-type-changed": {
+      "item_id": "candidate_directive-bugfix-skip-mv-rewrite-when-an-external-base-column-s-type-changed",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1EGT-bugfix-skip-mv-rewrite-when-an-external-base-column-s-type-changed.md",
+      "title": "[BugFix] Skip MV rewrite when an external base column's type changed",
+      "repository": "starrocks-starrocks-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fb2c014cb677ab1d3ac2a9c9d1c159f11d5b2eafe8691c4f0946fadf378c82b3",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T17:18:48.702Z"
     }
   },
   "ai-builder-brain": {

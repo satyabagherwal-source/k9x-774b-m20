@@ -5223,10 +5223,10 @@
     "repository": "StarRocks/starrocks",
     "platform": "github",
     "sourceUrl": "https://github.com/StarRocks/starrocks",
-    "sourceVersion": "ad8eb220",
+    "sourceVersion": "5a4848be",
     "license": "Apache-2.0",
-    "contentHash": "0b7b4cdb3fa0cf3ef8ba8d9fde2d982dba7454af742321552c859673a57e06d5",
-    "lastHarvestedAt": "2026-12-19T09:16:12.669Z",
+    "contentHash": "2e72f8df380a429689a89d1ba06dccdaef544605393d8ca1486c3b6e55491d17",
+    "lastHarvestedAt": "2026-12-20T17:18:43.307Z",
     "learningId": "learn-github-starrocks-starrocks"
   },
   "lobehub-lobe-ui": {

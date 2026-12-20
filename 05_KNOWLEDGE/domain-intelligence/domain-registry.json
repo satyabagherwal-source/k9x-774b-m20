@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-20T16:59:38.171Z",
+  "last_updated": "2026-12-20T17:18:52.820Z",
   "total_records": 4531,
   "domains": {
     "A": {
@@ -10346,8 +10346,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "5a089af1a864bb2f6ab903288a8d5e63d701c894e12aaffd0a56cf8c6b1da806",
-      "created_at": "2026-12-20T15:34:32.197Z"
+      "content_hash": "5e3cd0c65673b1bd8f99d2e6821bd1d79f0d87ee9bf828981245d0dd43e95aa2",
+      "created_at": "2026-12-20T17:18:52.820Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -11264,8 +11264,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "bd8a0b5eabbe213194dfd4e8325da8d10f524a91649011580b3548167dfe8239",
-      "created_at": "2026-12-20T16:31:45.753Z"
+      "content_hash": "800821a8ca3e9da01a1031f31bdb83fee331e90a1aac915cde42faebe086fc7d",
+      "created_at": "2026-12-20T17:18:50.893Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -19092,8 +19092,8 @@
       "title": "Technical Construction Intelligence: StarRocks/starrocks Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-starrocks-starrocks-technical-construction-intelligence-starrocks-starrocks-core.md",
       "repository": "StarRocks/starrocks",
-      "content_hash": "96b97f717de64cc1a5e9b51266ff1bf106b622dffcea63ee1ffe1e80f81a69ec",
-      "created_at": "2026-12-19T09:16:13.988Z"
+      "content_hash": "631d235defec5f7edfba301d6be47ebe1189f58d1ffc83204a44e18ba7690e52",
+      "created_at": "2026-12-20T17:18:43.999Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-vision-27b-core-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-vision-27b-core-",
@@ -19170,8 +19170,8 @@
       "title": "Technical Construction Intelligence: starrocks-starrocks-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-starrocks-starrocks-learnings-technical-construction-intelligence-starrocks-star.md",
       "repository": "starrocks-starrocks-learnings",
-      "content_hash": "2e7069ba4f299aaf0675f5707783502427b9c26df2aaa4d71082c75bd2a0e4b2",
-      "created_at": "2026-12-19T09:18:22.935Z"
+      "content_hash": "cd33766cb5cea2f779dae12298395367e331c3cf4affd7081157faac0720bc64",
+      "created_at": "2026-12-20T17:18:49.021Z"
     },
     "domain_intelligence-technical-construction-intelligence-oven-sh-bun-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-oven-sh-bun-core-invariants",
