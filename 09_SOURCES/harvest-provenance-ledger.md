@@ -20625,3 +20625,5 @@ Every entry in this ledger must capture:
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `f10cd192` | Multi-dimensional audit evidence | 2026-12-20T12:54:50.942Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `3e5d06e8` | Multi-dimensional audit evidence | 2026-12-20T13:11:37.631Z |
 | `learn-github-clickhouse-clickhouse` | `https://github.com/ClickHouse/ClickHouse` | `8c91b92d` | Multi-dimensional audit evidence | 2026-12-20T13:11:40.803Z |
+| `learn-github-yvgude-lean-ctx` | `https://github.com/yvgude/lean-ctx` | `a774921b` | Multi-dimensional audit evidence | 2026-12-20T13:27:08.608Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `76aa982d` | Multi-dimensional audit evidence | 2026-12-20T13:27:23.730Z |

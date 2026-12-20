@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-20T13:11:46.592Z",
+  "updated_at": "2026-12-20T13:27:29.485Z",
   "stats": {
-    "total_discovered": 20748,
-    "approved_pending_harvest": 19746,
+    "total_discovered": 20749,
+    "approved_pending_harvest": 19747,
     "harvested_count": 0,
     "rejected_count": 1002,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19700,
+      "COMMUNITY_AND_EXPERT": 19701,
       "OFFICIAL_DOCUMENTATION": 605,
       "STANDARDS_AND_SPECIFICATIONS": 247,
       "ENGINEERING_BLOGS": 12,
@@ -449472,6 +449472,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md",
         "fileName": "clickhouse-clickhouse-learnings.md"
+      }
+    },
+    "SRC-9D3716639305": {
+      "id": "SRC-9D3716639305",
+      "url": "https://github.com/yvgude/lean-ctx/releases/download/v3.12.24/lean-ctx-3.12.24-source.tar.gz",
+      "title": "https://github.com/yvgude/lean-ctx/releases/download/v3.12.24/lean-ctx-3.12.24-source.tar.gz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T13:27:29.485Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/yvgude-lean-ctx-learnings.md",
+        "fileName": "yvgude-lean-ctx-learnings.md"
       }
     }
   }

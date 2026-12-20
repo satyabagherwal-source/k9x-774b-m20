@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-BTWA",
-    "timestamp": "2026-12-18T13:39:37.882Z",
-    "repository": "SimonSchubert/Kai",
-    "learningId": "learn-github-simonschubert-kai",
-    "contentHash": "29f6f117869faca3f1f58f10a158162a0131d83a01886aea738f463fa4227837",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-BWN7",
-    "timestamp": "2026-12-18T13:39:41.443Z",
-    "repository": "DNSControl/dnscontrol",
-    "learningId": "learn-github-dnscontrol-dnscontrol",
-    "contentHash": "c1c720f10ce8c9720eea4fa24c12b7516dab406bad3dd079bb37c6d46eeda475",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-V1M1",
     "timestamp": "2026-12-18T13:54:34.345Z",
     "repository": "Alibaba-NLP/gte-multilingual-base",
@@ -7492,6 +7462,36 @@
     "contentHash": "7e4819c7878c2516f2ebd71d36b9923430a363c3226b3df441ab0f097670d722",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-RH2Y",
+    "timestamp": "2026-12-20T13:27:08.602Z",
+    "repository": "yvgude/lean-ctx",
+    "learningId": "learn-github-yvgude-lean-ctx",
+    "contentHash": "8d57431147b6cf507b5fd9712b5405f44d9e86f8689c3036e3b69c245d1235a6",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-RSQZ",
+    "timestamp": "2026-12-20T13:27:23.723Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "266afe8f15ef3ccbc284ea3137762908d4e1ba9d94ad84b0e139d6c6d0e19d05",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

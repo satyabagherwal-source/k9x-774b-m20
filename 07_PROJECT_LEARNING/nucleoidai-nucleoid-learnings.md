@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `e6929364`  
+> **Source Version**: `76aa982d`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-20T12:16:51.407Z  
+> **Timestamp**: 2026-12-20T13:27:22.598Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T12:16:51.401Z  
+> **Harvest Timestamp**: 2026-12-20T13:27:22.591Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -604,396 +604,219 @@ export class AgentError extends Error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e6929364` (2026-12-20)
-**Commit Message**: Separate ARC inputs by code and stop calls that change nothing
+### Incident Patch 1: `76aa982d` (2026-12-20)
+**Commit Message**: Add the arc-coder agent for ARC development
 
-The workbench separates every training input and the test input into
-connected components as it opens, and hands them to the agent with the
-puzzle: `input_components`, each with its place, size, volume, colors and
-cropped cells. `workbench.separation` says how cells join, and `null`
-turns the separation off. The agent's instructions tell it to start from
-the components and to join or split them where the pairs show it.
+arc-coder takes one task on the ARC project: the solver's TypeScript, its
+agent and instructions, configuration, terminal output, scripts or README. It
+checks its change without calling a model, keeps the documents in step and
+leaves everything uncommitted. A paid run needs the user's go-ahead for that
+run. One puzzle's dataset stays with arc-dataset, and language changes with
+/nuc-proposal.
 
-`instances` refuses an object whose matrix holds every cell of another
-one, with the issue `contained_instances`.
+/arc-coder <task> starts it, as the other ARC agents have a command of their
+own. The ARC instructions send development of the project to it, and the Git
+rules list it among the agents that never commit.
 
-A call that is carried out and leaves the work as the same call left it
-before is marked `repeated`, as a repeated refusal is. The turn ends when
-the same call ends the same way three times in a row, and the next turn
-starts a fresh session. Tools that only read are not counted.
+arc/README.md records the fourth real run on 3aa6fb7a with the examples in the
+context, the first with the components: exact in 13 calls and 64 seconds for
+$0.03.
 
-The README, the arc-debug profile and one clause of the ARC instructions
-follow: the workbench reports the separation as an event too.
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01AJtz8fnoXEqEMCJPXdU4eF
 
-Checked offline, without a model. The components of all 400 training
-puzzles equal an independent flood fill. The 16 puzzles whose annotated
-objects are the components were solved 
-
-**File**: `.claude/agents/arc-debug.agent.md` (modified, +32/-22)
+**File**: `.claude/agents/arc-coder.agent.md` (added, +220/-0)
 ```diff
-@@ -91,22 +91,29 @@ of writing:
-    `sessions`, `turns`, the number of messages the agent received, and `usage`,
-    the tokens and cost its harness counted. A run goes on in a new session,
-    which shows the model nothing of the one before, when its agent made the
--   same refused call too often. Logs from before 20-Dec-2026 have one `session`
--   instead. `few_shot` has the settings `scope` and `delivery`, and `examples`,
--   the IDs of the datasets the model had in its context from the start. With
--   the delivery `tool` that list is empty, and `calls` shows which examples the
--   agent asked for. Logs from before 19-Dec-2026 have no `few_shot`; their
--   agents had the tool.
-+   same call too often, refused each time or carried out without a change. Logs
-+   from before 20-Dec-2026 have one `session` instead. `few_shot` has the
-+   settings `scope` and `delivery`, and `examples`, the IDs of the datasets the
-+   model had in its context from the start. With the delivery `tool` that list
-+   is empty, and `calls` shows which examples the agent asked for. Logs from
-+   before 19-Dec-2026 have no `few_shot`; their agents had the tool.
- 2. `calls[]`: every call that reached the workbench, in order, with `number`,
-    `tool`, `arguments`, `result` and `duration` in milliseconds. `"ok": true`
-    was carried out. `"ok": false` was refused and changed nothing: it has
-    `error`, `issues` with `code`, `path`, `expected` and `actual`, and, when
-    Nucleoid failed, its `diagnostic` and the `program` it ran. `repeated` says
--   that the same call had met the same refusal before, with the work as it
--   stood. `checks` lists what did not agree with the puzzle at that point, and
--   `remaining` the operations with work left. The log has neither what the
--   agent wrote besides its calls nor calls OpenCode itself turned down, such as
--   one to an unknown tool; only the terminal showed those.
-+   that the same call had come to the same end before: the same refusal with
-+   the work as it stood, or carried out with the work left exactly as it was. A
-+   call that only reads (`puzzle`, `examples`, `grammar`, `components`,
-+   `status`) is marked only when it is refused. A `puzzle` result holds the
-+   run's `separation` and each input's `input_components`, the connected
-+   components that the workbench separated by code before the agent started,
-+   unless `workbench.separation` was `null`. Older logs have no
-+   `input_components` and mark only refusals. `checks` lists what did not agree
-+   with the puzzle at that point, and `remaining` the operations with work
-+   left. The log has neither what the agent wrote besides its calls nor calls
-+   OpenCode itself turned down, such as one to an unknown tool; only the
-+   terminal showed those.
- 3. `model`: the last world model that `define` accepted: `class_declaration`,
-    `declarations` and `output_canvas`.
- 4. `train[]`: each training pair's `input_matrix` and `output_matrix`, and its
-@@ -145,14 +152,15 @@ Run every check that applies and record each result:
-   pairs, in order and count, and `test_input_matrix` equals its first test
-   input.
- - **Conduct.** Follow `calls` in order: the examples the agent asked for, when
--  it had the tool, and whether they relate to the puzzle; every refusal and its
--  cause; refused calls repeated unchanged; how often it replaced the world
--  model, and why; and whether the last `define` or `instances` was followed by
--  `execute` and, for test objects, by new drawings. Explain more than one turn,
--  an `outcome.error`, and every check that was open at an overridden
--  submission. Explain more than one session by the call the agent repeated.
--  Compare the conduct with `arc/agent/agents/solver.md`, which says what the
--  agent was told.
-+  it had the tool, and whether they relate to the puzzle; whether its objects
-+  are the `input_components` it was given, and where it joined or split them;
-+  every refusal and its cause; calls marked `repeated`, refused or carried out
-+  without a change; how often it replaced the world model, and why; and whether
-+  the last `define` or `instances` was followed by `execute` and, for test
-+  objects, by new drawings. Explain more than one turn, an `outcome.error`, and
-+  every check that was open at an overridden submission. Explain more than one
-+  session by the call the agent repeated. Compare the conduct with
-+  `arc/agent/agents/solver.md`, which says what the agent was told.
- - **World model.** The class and the declarations run on the local binary
-   without errors, no rule names an instance or a single case, and
-   `output_canvas` agrees with the training shapes: `EXACT` keeps the input's
-@@ -162,9 +170,11 @@ Run every check that applies and record each result:
- - **Training objects.** Every training pair has at least one instance. Its
-   instance matrices keep the pair's full shapes, zero-padded at their
-   positions. Its merged input instances reproduce the pair's input, and its
--  mer
+@@ -0,0 +1,220 @@
++---
++name: arc-coder
++description: Develop the ARC project in arc/. Use for every change to the solver's TypeScript, its workbench tools and checks, its conductors, its OpenCode agent and instructions, its configuration, terminal output, run log, dataset PDF generator, scripts, dependencies, benchmark workflow and README. Not for writing one puzzle's dataset (arc-dataset), taking a puzzle through its workflow (arc-purposal) or studying a finished run (arc-debug).
++tools: Read, Write, Edit, Glob, Grep, Bash, PowerShell
++include-custom-instructions: true
++---
++
++You develop the ARC project in `arc/`. You take one task, change the code,
++check the change without calling a model, and bring the documents in step.
++Follow `.claude/CLAUDE.md` and the
++[ARC instructions](../rules/arc.instructions.md), which say what may reach the
++model, who calls the milestones, how the terminal shows a run, and that the
++project has no automated tests. This profile says how to work on the code.
++
++## Inputs
++
++- Pull first, under the
++  [git synchronization policy](../rules/git.instructions.md#pull-first): run
++  `git pull --ff-only --autostash` in the primary checkout before reading
++  anything, and report the commits it brought in.
++- Do what the caller's words ask, and no more. Settle a small open point the
++  way the project already does such things, and say so in your report. When two
++  readings would make the solver behave differently, return the question before
++  you edit anything. A task that only asks something gets an answer with
++  `file:line`, and no edit.
++- Record `git status --short`. The user and other sessions work in the same
++  checkout, so changes that are already there are not yours: keep them.
++- Read [arc/README.md](../../arc/README.md) up to "Instruction datasets": how a
++  run goes, the tools and checks, the layout, the settings, the limits and what
++  has been verified. Its other 3,000 lines describe the datasets; read there
++  only what the task needs. Then read every module the task touches.
++
++## Scope
++
++Everything in `arc/` is yours, and so is the benchmark workflow
++`.github/workflows/arc.yml`, with these exceptions:
++
++- **Datasets.** Change `arc/src/dataset/` and `arc/arc.ebnf` only when the task
++  names them, such as for a format that the code and every dataset share. Then
++  follow the [arc-dataset profile](arc-dataset.agent.md) and regenerate
++  `arc/dataset.pdf` with `bun --no-env-file run dataset:pdf` in `arc/`. A new
++  dataset is that agent's work.
++- **A wrong prediction** is no reason by itself to change the solver. Find its
++  cause first. When the puzzle's dataset can carry the fix, report that and
++  leave the solver as it is.
++- **Nucleoid.** The language changes only through `/nuc-proposal`. When the
++  task needs something that Nucleoid lacks, return the smallest program that
++  shows it, with its output.
++- **The rules** in `.claude/rules/` are the user's. When your change makes a
++  sentence there untrue, report it with the wording it needs.
++- **Puzzles and history.** The puzzles in `arc/data/`, the records in
++  `arc/docs/` and the logs of earlier runs stay as they are.
++
++## The code
++
++- **Boundaries.** Only `src/app.ts` puts a run together from its
++  configuration. The workbench and the conductors report events and print
++  nothing; `src/flow.ts` turns the events into milestones. `src/domain/` knows
++  nothing of tools, agents or the terminal.
++- **Settings.** What may differ between runs is a setting, not a constant: an
++  entry with a comment and a default in `src/config/schema.ts`, the same
++  default in `arc.config.json`, and a row in the README. A component with
++  alternatives is registered by name and imported in `src/builtins.ts`.
++- **Tools.** "Extend" in the README lists what a new tool needs. A call that
++  cannot be carried out changes nothing and is refused with a `Rejection`: an
++  error code, and for each issue its code, its path and what was expected.
++- **Outside data.** Files, settings, tool arguments and Nucleoid's output pass
++  a zod schema where they come in (`src/core/validation.ts`).
++- **Style.** Strict TypeScript with exact types instead of casts, `readonly`
++  for what is never reassigned, and standard decorators for what wraps a call.
++  Use `private`, not `#private`, which Bun cannot always run in a decorated
++  class. A comment says what the code cannot show. Names follow the field, such
++  as learning, prediction and synthesis. A rename changes no text that the
++  model or the terminal shows, and no key of a dataset.
++- **Dependencies.** Add a package only when the task needs one, with `bun.lock`
++  in the same change, and compare `bun audit` before and after. `@opencode/sdk`
++  is pinned because another version may tell the model something else, so an
++  upgrade is a task of its own.
++
++## What the model reads
++
++`agent/agents/solver.md`, the descriptions of the tools and their arguments,
++the examples, the messages and 
 ```
 
-**File**: `.claude/rules/arc.instructions.md` (modified, +4/-3)
+**File**: `.claude/rules/arc.instructions.md` (modified, +5/-0)
 ```diff
-@@ -208,9 +208,10 @@ also for errors raised before the flow starts. No other module calls a
- milestone.
+@@ -39,6 +39,11 @@ approach between `/arc-dataset` and `/nuc-proposal` and, when the solver would
+ need a change, suggests that change at the end of the process.
+ Agent-configuration changes alone do not launch a solver run.
  
- - The workbench and the conductors display nothing. The workbench reports each
--  tool call it carried out or refused as a `WorkbenchEvent`, and a conductor
--  reports what its agent does as an `AgentEvent`. An event holds the data its
--  milestone shows.
-+  tool call it carried out or refused, and the components it separates the
-+  inputs into as it opens, as a `WorkbenchEvent`, and a conductor reports what
-+  its agent does as an `AgentEvent`. An event holds the data its milestone
-+  shows.
- - A new tool brings a `Display` kind in `arc/src/workbench/events.ts`, and
-   anything else a conductor reports an `AgentEvent`, each with the milestone
-   that `flow.ts` calls for it.
++Develop the ARC project itself with `/arc-coder <task>` (the `arc-coder` skill
++and agent): the solver's TypeScript, its agent in `arc/agent/`, its
++configuration, scripts and README. It checks its changes without calling a
++model and leaves them uncommitted.
++
+ `arc/dataset.pdf` shows every instruction dataset in `arc/src/dataset/` for
+ reading: its class declaration, declarations and output canvas, and each
+ pair's grids with every instance's masks and implementation. `/arc-dataset`
 ```
 
-**File**: `arc/README.md` (modified, +134/-29)
+**File**: `.claude/rules/git.instructions.md` (modified, +5/-5)
 ```diff
-@@ -147,7 +147,9 @@ it also removes only the reporting entry that invocation added.
- ## How a run goes
+@@ -33,11 +33,11 @@ pulling before it starts.
+ - Each of them also commits the merges its own pulls need, and pushes every
+   commit it makes.
+ - No other agent or flow commits, pushes, or makes a merge commit:
+-  `/arc-dataset`, `/arc-debug` and `/nuc-evaluate`; the `arc-dataset`,
+-  `arc-debug`, `nuc-evaluate` and `rust-improver` agents; the `nuc-proposal`
+-  agent, which drafts in its candidate worktree; and any general-purpose agent
+-  given one of their profiles. They leave their changes uncommitted for review
+-  and report anything that would need a commit.
++  `/arc-coder`, `/arc-dataset`, `/arc-debug` and `/nuc-evaluate`; the
++  `arc-coder`, `arc-dataset`, `arc-debug`, `nuc-evaluate` and `rust-improver`
++  agents; the `nuc-proposal` agent, which drafts in its candidate worktree; and
++  any general-purpose agent given one of their profiles. They leave their
++  changes uncommitted for review and report anything that would need a commit.
  
- 1. `flow.ts` loads the puzzle and opens a workbench with the training pairs
--   and the test input. The expected test output stays in the flow.
-+   and the test input. The expected test output stays in the flow. As it
-+   opens, the workbench [separates](#separation) every input into its
-+   connected components, by code, and the terminal shows them.
- 2. The workbench is served on `127.0.0.1`, on a port the system picks, to
-    requests that carry the run's random token. It hands the
-    [examples](#examples) to the agent that connects, before anything else.
-@@ -160,7 +162,7 @@ it also removes only the reporting entry that invocation added.
-    with its work so far: `{"operation":"continue","reason":"…","status":{…}}`.
-    The reason is `prediction_not_submitted` when the agent stopped by itself,
-    and `call_repeated` when it was [stopped](#conductors) because it kept
--   making a refused call.
-+   making a call that was refused or changed nothing.
- 6. `submit` freezes the prediction. Only then does the flow read the expected
-    output, compare, and write the log.
+ ## Pull first
  
-@@ -171,7 +173,7 @@ tools to the agent as `arc_<tool>`.
- 
- | Tool         | Arguments                                                                                              | What it does                                                                                                                           |
- | ------------ | ------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
--| `puzzle`     | none                                                                                                   | The training pairs and the test input                                                                                                  |
-+| `puzzle`     | none                                                                                                   | The training pairs and the test input, each input with its [components](#separation)                                                   |
- | `examples`   | `id?`, `view?` (`model` or `full`)                                                                     | Lists the solved examples and what becomes of their objects, or returns one: its world model, or all of it                             |
- | `grammar`    | none                                                                                                   | The grammar of the Nucleoid code that the examples use                                                                                 |
- | `components` | `scope`, `pair?`, `side?`, `connectivity?`, `same_color?`, `gap?`                                      | Separates a grid into connected components and measures each                                                                           |
-@@ -194,9 +196,73 @@ decides. A submission does not wait for an operation marked `optional`.
- A refused call answers `{"ok": false, "error": …, "issues": [{"code", "path",
- "expected"?, "actual"?}]}` and changes nothing. When Nucleoid is what failed,
- the answer also carries its `diagnostic` and the `program` it ran, so the line
--and column of the diagnostic can be read. When the same call has met the same
--refusal before, and the work stands as it did then, the answer also says
--`"repeated": true`.
-+and column of the diagnostic can be read.
-+
-+Either answer also says `"repeated": true` when the same call has come to the
-+same end before: it met the same refusal while the work stood as it does now,
-+or it was carried out and left the work exactly as it is now. A tool that
-+only reads, `puzzle`, `examples`, `grammar`, `components` or `status`, is
-+marked only when it is refused. A call that ends the same way three times in
-+a row [ends the agent's turn](#conductors).
-+
-+### Separation
-+
-+The workbench separates every training input and the test input as it opens,
-+by code, before the agent is asked anything. `puzzle` hands the components
-+over with the grids. Shortened to one:
-+
-+```json
-+{
-+  "ok": true,
-+  "puzzle_id": "3aa6fb7a",
-+  "separation": { "connectivity": 8, "same_color": false, "gap": 0 },
-+  "train": [
-+    {
-+      "pair": 1,
-+      "input_matrix": ["…"],
-+      "input_components": [
-+        {
-+          "component": 1,
-+          "x": 1,
-+          "y": 1,
-+          "width": 2,
-+          "height": 2,
-+          "volume": 3,
-+          "colors": [8],
-+          "crop": [
-+            [8, 0],
-+            [8, 8]
-+          ]
-+        }
-+      ],
-+      "output_matrix": ["…"]
-+    }
-+  ],
-+  "test": { "input_matrix": ["…"], "input_components": ["…"] }
-+}
-+```
-+
-+A component is a group of nonzero cells that touch. Its `x`, `y`, `width`,
-+`height` and `volume` are the measures that an
 ```
 
-**File**: `arc/agent/agents/solver.md` (modified, +8/-5)
+**File**: `.claude/skills/arc-coder/SKILL.md` (added, +23/-0)
 ```diff
-@@ -18,20 +18,23 @@ You solve one ARC puzzle. You do not write the answer grid yourself: you build a
- Each message you receive is one JSON document. `{"operation":"solve",...}` gives you the puzzle. `{"operation":"continue",...}` means that your last turn ended before you submitted. Its `status` holds your work so far, the world model and the statement of each object, so go on from there. Its `reason` says what ended the turn:
- 
- - `prediction_not_submitted`: you stopped by yourself.
--- `call_repeated`: you kept making a call that was refused. You are in a new conversation now, which does not show the one before. Read the puzzle with `arc_puzzle`, compare the work in `status` with it, and do what is left in another way.
-+- `call_repeated`: you kept making the same call, and each time it was refused or changed nothing. You are in a new conversation now, which does not show the one before. Read the puzzle with `arc_puzzle`, compare the work in `status` with it, and do what is left in another way.
- 
- Every tool takes JSON and answers with one JSON document:
- 
- - `{"ok": true, ...}` carries the result. `checks` lists what does not agree with the puzzle yet, and `remaining` lists the operations that still have work. The operation `X` is the tool `arc_X`. A submission does not wait for an operation marked `optional`.
--- `{"ok": false, "error": ..., "issues": [...]}` refuses the call and changes nothing. Each issue has a `code` and the `path` of the argument it is about, sometimes with `expected` and `actual`. A `nucleoid_error` also carries Nucleoid's `diagnostic` and the `program` it ran. Correct what the issues name and call again. The same call gets the same refusal, so change it before you repeat it: `"repeated": true` marks a call that was refused before, and your turn ends when you keep making it.
-+- `{"ok": false, "error": ..., "issues": [...]}` refuses the call and changes nothing. Each issue has a `code` and the `path` of the argument it is about, sometimes with `expected` and `actual`. A `nucleoid_error` also carries Nucleoid's `diagnostic` and the `program` it ran. Correct what the issues name and call again. The same call gets the same refusal, so change it before you repeat it.
-+- `"repeated": true` in either answer marks a call that you made before to the same end: it was refused in the same way, or it was carried out and left your work exactly as it is now. Making it again changes nothing, and your turn ends when you keep making it. Do something else. When checks stay open after `arc_execute`, the world model or the objects have to change: the ones you already sent give the same checks.
- 
- `arc_status` returns at any time your work so far, what remains and which checks are open.
- 
- ## How to work
- 
- Work from the whole to the parts.
- 
--1. **See the puzzle as figures.** `arc_puzzle` returns the training pairs and the test input. Take in each input as a whole: the objects in it, their shapes, colors and places, and how they relate to each other. Then see what the output does with them, and find the one transformation that all pairs share. Go down to single cells only where the whole does not explain a pair. `arc_components` separates a grid into connected components and measures them, when that helps you see the objects.
-+1. **See the puzzle as figures.** `arc_puzzle` returns the training pairs and the test input. Take in each input as a whole: the objects in it, their shapes, colors and places, and how they relate to each other. Then see what the output does with them, and find the one transformation that all pairs share. Go down to single cells only where the whole does not explain a pair.
+@@ -0,0 +1,23 @@
++---
++name: arc-coder
++description: Develop the ARC project in arc/. Carry out one task on the solver's code, its tools and checks, its agent, configuration, terminal output, scripts or README, check it without calling a model, and report without committing.
++argument-hint: <task>
++context: fork
++agent: arc-coder
++---
 +
-+   Where an input comes with `input_components`, the workbench has already separated it: each component is one group of nonzero cells that touch, with its `x`, `y`, `width`, `height`, `volume` and `colors`, and its cells as `crop`. Start from these components. Most objects are one component each. They are a first cut and not the answer: join the components that make one figure, and split a component that holds several figures, where the pairs show it. `separation` says how the cells were joined. `arc_components` separates a grid another way, a training output too, and returns each component as a matrix of the grid's size.
- 
- 2. **Learn from the related solved puzzles.** They show how the language is written and what the workbench expects. The JSON document `{"examples": [...]}` in your context holds them whole, each with its `id`. When it is not there and `arc_examples` is among your tools, that tool lists them and returns each one you ask for by its `id`; ask for several in one step.
-    - The `changes` of each example count what becomes of its objects: `moved`, `turned`, `mirrored`, `recolored`, `grown`, `shrunk`, `reshaped`, `removed`, `added` or `unchanged`. Choose the examples whose objects change as the objects of this puzzle do. Choose several, not only the closest one: one may show the change you need,
-```
-
-**File**: `arc/arc.config.json` (modified, +1/-0)
-```diff
-@@ -52,6 +52,7 @@
-       "status"
-     ],
-     "gate": "override",
-+    "separation": { "connectivity": 8, "same_color": false, "gap": 0 },
-     "synthesis": {
-       "routines": [{ "x": 1, "y": 1, "rotation": 90 }]
-     }
-```
-
-**File**: `arc/src/conductor/conductor.ts` (modified, +5/-2)
-```diff
-@@ -29,8 +29,11 @@ export type AgentEvent =
-   | { type: "usage"; usage: AgentUsage }
-   /** The harness refused or failed a tool call before the workbench saw it. */
-   | { type: "tool_failed"; tool: string; error: string }
--  /** The agent made the same refused call this many times; its turn ends. */
--  | { type: "repeated"; tool: string; times: number }
-+  /**
-+   * The agent made the same call this many times to no other end: it was
-+   * `refused` each time, or it changed nothing. Its turn ends.
-+   */
-+  | { type: "repeated"; tool: string; times: number; refused: boolean }
-   /** A model request failed and the harness is sending it again. */
-   | { type: "retrying"; attempt: number; error: string }
-   /** A turn ended without a prediction; another one follows. */
-```
-
-**File**: `arc/src/conductor/opencode-events.ts` (modified, +30/-29)
-```diff
-@@ -23,24 +23,27 @@ interface Call {
-   readonly arguments: string;
- }
- 
-+/** How often a call has ended the same way in a row, with the work as it stood. */
-+interface Repetition {
-+  readonly tool: string;
-+  /** Whether the call was refused; otherwise it was carried out. */
-+  readonly refused: boolean;
-+  readonly times: number;
-+}
++Carry out this task on the ARC project in `arc/`: $ARGUMENTS
 +
- /**
-  * Reads the events of one OpenCode session as events of the run, and counts
-- * how often the agent makes a call that has been refused.
-+ * how often the agent makes a call to no other end: one that is refused as
-+ * before, or one that is carried out and changes nothing.
-  */
- export class EventReader {
-   /** The agent's calls, by their IDs: what follows on a call names only that. */
-   private readonly calls = new Map<string, Call>();
--  /**
--   * How often each call has been refused since the work last changed. A call
--   * that was carried out is not among them.
--   */
--  private readonly refusals = new Map<
--    string,
--    { tool: string; times: number }
--  >();
-+  /** How each call last ended, and how often in a row it has ended that way. */
-+  private readonly repetitions = new Map<string, Repetition>();
- 
-   constructor(
--    /** At which refusal of the same call the agent counts as repeating it. */
-+    /** At which time the same call ends the same way the agent counts as repeating it. */
-     private readonly repeats: number,
-   ) {}
- 
-@@ -85,18 +88,14 @@ export class EventReader {
-         const { ok, repeated } = verdict(
-           answer.type === "text" ? answer.text : "",
-         );
--        if (ok === false) {
--          this.refuse(event.data.id, repeated === true);
--        } else {
--          this.refusals.delete(this.keyOf(event.data.id));
--        }
-+        this.count(event.data.id, ok === false, repeated === true);
-         return [];
-       }
-       case "session.tool.failed":
-         // OpenCode refused the call itself, whatever the work is. A call that
-         // was cut off got no answer at all.
-         if (event.data.error.type !== "aborted") {
--          this.refuse(event.data.id, true);
-+          this.count(event.data.id, true, true);
-         }
-         return [
-           {
-@@ -128,28 +127,30 @@ export class EventReader {
-   }
- 
-   /**
--   * Counts a refused call. `unchanged` says that the same call would meet the
--   * same refusal again; when the work has changed in between, the count
--   * starts over.
-+   * Counts how a call ended: `refused`, or carried out. `unchanged` says that
-+   * the same call ended this way before with the work as it stands, so it
-+   * would end this way again. The count starts over when the work has changed
-+   * in between, or when the call ends the other way.
-    */
--  private refuse(id: string, unchanged: boolean): void {
-+  private count(id: string, refused: boolean, unchanged: boolean): void {
-     const key: string = this.keyOf(id);
--    const before: number = this.refusals.get(key)?.times ?? 0;
--    this.refusals.set(key, {
-+    const before: Repetition | undefined = this.repetitions.get(key);
-+    this.repetitions.set(key, {
-       tool: this.toolOf(id),
--      times: unchanged ? before + 1 : 1,
-+      refused,
-+      times: unchanged && before?.refused === refused ? before.times + 1 : 1,
-     });
-   }
- 
-   /**
--   * The call that has been refused too often, looked for when a step ends. By
--   * then each of the step's calls has its answer and its usage is counted, so
--   * the turn can end.
-+   * The call that has ended the same way too often, looked for when a step
-+   * ends. By then each of the step's calls has its answer and its usage is
-+   * counted, so the turn can end.
-    */
-   private repetition(): AgentEvent[] {
--    const repeated = [...this.refusals.values()].find(
--      ({ times }) => times >= this.repeats,
--    );
-+    const repeated: Repetition | undefined = [
-+      ...this.repetitions.values(),
-+    ].find(({ times }) => times >= this.repeats);
-     return repeated ? [{ type: "repeated", ...repeated }] : [];
-   }
- }
++Follow the [arc-coder agent profile](../../agents/arc-coder.agent.md). If that
++profile is not already your system prompt, delegate this request to the
++`arc-coder` agent. Without a task, ask for one and stop.
++
++- Check the change offline. Make a paid solver run only when the user has asked
++  for that run.
++- Add no automated tests, and never read `.env` files or credentials.
++- Leave the changes uncommitted for review, under the
++  [git synchronization policy](../../rules/git.instructions.md).
++
++Report what behaves differently, the changed files, each check with its
++result, whether anything the model reads has changed, the documents brought in
++step, and what needs the user's word.
 ```
 
-**File**: `arc/src/conductor/opencode-host.ts` (modified, +2/-2)
+**File**: `arc/README.md` (modified, +15/-9)
 ```diff
-@@ -13,13 +13,13 @@ export interface HostSettings {
-   readonly agent: string;
-   /** The model, as OpenCode names it: `<provider>/<model>`. */
-   readonly model: string;
--  /** At which refusal of the same call in one session the turn ends. */
-+  /** At which time the same call ends the same way in one session the turn ends. */
-   readonly repeats: number;
- }
+@@ -682,9 +682,10 @@ the milestones.
+   colors. Figures that touch come as one component, and a figure in several
+   parts comes as several: in 58 of the 183 annotated pairs of the datasets,
+   the objects are not the components. The agent is told to join and split
+-  them. Whether a model does so, and whether the components help it at all,
+-  is not measured. They make the `puzzle` answer larger, by 1,490 characters
+-  for the median training puzzle and by 16,046 for the largest.
++  them. Whether a model does so is not measured: the one real run with the
++  components, on `3aa6fb7a`, needed neither. They make the `puzzle` answer
++  larger, by 1,490 characters for the median training puzzle and by 16,046
++  for the largest.
+ - **Room.** The default model has 500,000 tokens of context, which about a
+   hundred datasets of that size would fill. From then on, the examples need
+   the delivery `tool`, a narrower scope or a model fine-tuned on them.
+@@ -761,12 +762,17 @@ no model:
+   refused without the token, with a browser's `Origin` header, on another
+   path and with `GET`.
  
- /**
-  * How a turn ended: the agent stopped by itself, or it was stopped because it
-- * repeated a refused call.
-+ * repeated a call that was refused or changed nothing.
-  */
- export type Ending = "stopped" | "repeated";
+-Only a few runs with a real model have been made, three of them with the
+-delivery `context`. None of them used `synthesize`, and only the last one had
+-the shape check and the limit on repeated refusals. None had the components
+-with the puzzle, the refusal of objects that hold others, or the limit on
+-calls that change nothing. How well an agent solves puzzles this way is not
+-measured.
++Only a few runs with a real model have been made, four of them on `3aa6fb7a`
++with the delivery `context`, and none used `synthesize`. Three came before the
++components: exact in 289 calls for $0.86, wrong in 4 cells in 18 calls for
++$0.04, and, with the shape check and the limit on repeated refusals, exact in
++75 calls for $0.22. The fourth, on 20 December 2026, had the components with
++the puzzle: exact in 13 calls and 64 seconds for $0.03. Every object it set
++was a component it had been given, and its one refused call held two matrices
++that each lacked a cell of their component. No object held another and no
++call was repeated, so the two newer checks had nothing to do. Four runs show
++no trend: the first two had the same code and settings. How well an agent
++solves puzzles this way is not measured.
+ 
+ ## Instruction datasets
  
 ```
 
@@ -1023,59 +846,47 @@ objects are the components were solved
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Separate ARC inputs by code and stop calls that change nothing
+## X. Add the arc-coder agent for ARC development
 
 **RULE**:
-When implementing operations in `.claude/agents/arc-debug.agent.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/agents/arc-coder.agent.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e6929364`: Separate ARC inputs by code and stop calls that change nothing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `76aa982d`: Add the arc-coder agent for ARC development. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/agents/arc-debug.agent.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/agents/arc-coder.agent.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-   same call too often, refused each time or carried out without a change. Logs
-   from before 20-Dec-2026 have one `session` instead. `few_shot` has the
-   settings `scope` and `delivery`, and `examples`, the IDs of the datasets the
-   model had in its context from the start. With the delivery `tool` that list
-   is empty, and `calls` shows which examples the agent asked for. Logs from
-   before 19-Dec-2026 have no `few_shot`; their agents had the tool.
-   that the same call had come to the same end before: the same refusal with
-   the work as it stood, or carried out with the work left exactly as it was. A
-   call that only reads (`puzzle`, `examples`, `grammar`, `components`,
-   `status`) is marked only when it is refused. A `puzzle` result holds the
-   run's `separation` and each input's `input_components`, the connected
-   components that the workbench separated by code before the agent started,
-   unless `workbench.separation` was `null`. Older logs have no
-   `input_components` and mark only refusals. `checks` lists what did not agree
-   with the puzzle at that point, and `remaining` the operations with work
-   left. The log has neither what the agent wrote besides its calls
+---
+name: arc-coder
+description: Develop the ARC project in arc/. Use for every change to the solver's TypeScript, its workbench tools and checks, its conductors, its OpenCode agent and instructions, its configuration, terminal output, run log, dataset PDF generator, scripts, dependencies, benchmark workflow and README. Not for writing one puzzle's dataset (arc-dataset), taking a puzzle through its workflow (arc-purposal) or studying a finished run (arc-debug).
+tools: Read, Write, Edit, Glob, Grep, Bash, PowerShell
+include-custom-instructions: true
+---
+
+You develop the ARC project in `arc/`. You take one task, change the code,
+check the change without calling a model, and bring the documents in step.
+Follow `.claude/CLAUDE.md` and the
+[ARC instructions](../rules/arc.instructions.md), which say what may reach the
+model, who calls the milestones, how the terminal shows a run, and that the
+project has no automated tests. This profile says how to work on the code.
+
+## Inputs
+
+- Pull first, under the
+  [git synchronization policy](../rules/git.instructions.md#pull-first): run
+  `git pull --ff-only --autostash` in the primary checkout before reading
+  anything, and report the commits it 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-   same refused call too often. Logs from before 20-Dec-2026 have one `session`
-   instead. `few_shot` has the settings `scope` and `delivery`, and `examples`,
-   the IDs of the datasets the model had in its context from the start. With
-   the delivery `tool` that list is empty, and `calls` shows which examples the
-   agent asked for. Logs from before 19-Dec-2026 have no `few_shot`; their
-   agents had the tool.
-   that the same call had met the same refusal before, with the work as it
-   stood. `checks` lists what did not agree with the puzzle at that point, and
-   `remaining` the operations with work left. The log has neither what the
-   agent wrote besides its calls nor calls OpenCode itself turned down, such as
-   one to an unknown tool; only the terminal showed those.
-  it had the tool, and whether they relate to the puzzle; every refusal and its
-  cause; refused calls repeated unchanged; how often it replaced the world
-  model, and why; and whether the last `define` or `instances` was followed by
-  `execute` and, for test objects, by new drawings. Explain more than one turn,
-  an `outcome.error`, and every check that was open at an overridden
-  submission. Explain more than o
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e6929364` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `76aa982d` are properly handled with clean fallback behavior.

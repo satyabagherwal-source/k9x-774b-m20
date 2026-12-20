@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-20T13:11:40.812Z",
+  "last_updated": "2026-12-20T13:27:23.871Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "64abb63c459637ab9325ad1badcbe485f83770c9a80d58b3137254bd9d204923",
-      "verified_at": "2026-12-20T12:16:53.114Z",
+      "content_hash": "266afe8f15ef3ccbc284ea3137762908d4e1ba9d94ad84b0e139d6c6d0e19d05",
+      "verified_at": "2026-12-20T13:27:23.870Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T12:16:53.114Z"
+      "last_updated": "2026-12-20T13:27:23.870Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -9471,14 +9471,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-yvgude-lean-ctx",
-      "content_hash": "9ae3b71b97936839b24e3c0ace37e6873825dfddc44141f25026c1f1e04d5e4b",
-      "verified_at": "2026-12-18T21:04:22.651Z",
+      "content_hash": "8d57431147b6cf507b5fd9712b5405f44d9e86f8689c3036e3b69c245d1235a6",
+      "verified_at": "2026-12-20T13:27:08.794Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T21:04:22.651Z"
+      "last_updated": "2026-12-20T13:27:08.794Z"
     },
     "gkd-kit/gkd": {
       "repository": "gkd-kit/gkd",

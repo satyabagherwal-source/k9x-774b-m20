@@ -20592,3 +20592,5 @@
 | `CYCLE-20261220-LXYW` | `2026-12-20T12:54:50.936Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15142` | Yes (`2a78d6bc...`) |
 | `CYCLE-20261220-7IQJ` | `2026-12-20T13:11:37.627Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15143` | Yes (`cff62a7f...`) |
 | `CYCLE-20261220-7L6N` | `2026-12-20T13:11:40.799Z` | `ClickHouse/ClickHouse` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15144` | Yes (`7e4819c7...`) |
+| `CYCLE-20261220-RH2Y` | `2026-12-20T13:27:08.602Z` | `yvgude/lean-ctx` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/yvgude-lean-ctx-learnings.md` | Yes (`8d574311...`) |
+| `CYCLE-20261220-RSQZ` | `2026-12-20T13:27:23.723Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`266afe8f...`) |

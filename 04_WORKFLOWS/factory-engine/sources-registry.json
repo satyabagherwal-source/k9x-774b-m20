@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-20T13:11:44.579Z",
-    "lastVerified": "2026-12-20T13:11:44.579Z",
+    "lastChecked": "2026-12-20T13:27:28.484Z",
+    "lastVerified": "2026-12-20T13:27:28.484Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -337,13 +337,13 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-20T12:16:51.401Z",
-    "lastVerified": "2026-12-20T12:16:51.401Z",
+    "lastChecked": "2026-12-20T13:27:22.591Z",
+    "lastVerified": "2026-12-20T13:27:22.591Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "64abb63c459637ab9325ad1badcbe485f83770c9a80d58b3137254bd9d204923",
-    "promotedRulesCount": 1,
+    "contentHash": "266afe8f15ef3ccbc284ea3137762908d4e1ba9d94ad84b0e139d6c6d0e19d05",
+    "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
@@ -1379,9 +1379,9 @@
   "cryfs-cryfs": {
     "name": "cryfs",
     "officialUrl": "https://github.com/cryfs/cryfs",
-    "lastChecked": "2026-12-20T05:27:39.436Z",
+    "lastChecked": "2026-12-20T13:27:13.504Z",
     "revisionIdentifier": "e2da97b1",
-    "lastVerified": "2026-12-20T05:27:39.436Z"
+    "lastVerified": "2026-12-20T13:27:13.504Z"
   },
   "neondatabase-neon": {
     "name": "neon",
@@ -4029,9 +4029,9 @@
   "go-chassis-go-chassis": {
     "name": "go-chassis",
     "officialUrl": "https://github.com/go-chassis/go-chassis",
-    "lastChecked": "2026-12-19T08:31:54.101Z",
+    "lastChecked": "2026-12-20T13:27:11.226Z",
     "revisionIdentifier": "6bcf5150",
-    "lastVerified": "2026-12-19T08:31:54.101Z"
+    "lastVerified": "2026-12-20T13:27:11.226Z"
   },
   "dingodb-dingo": {
     "name": "dingo",
@@ -4749,9 +4749,9 @@
   "react-native-device-info-react-native-device-info": {
     "name": "react-native-device-info",
     "officialUrl": "https://github.com/react-native-device-info/react-native-device-info",
-    "lastChecked": "2026-12-17T03:05:24.477Z",
+    "lastChecked": "2026-12-20T13:27:08.517Z",
     "revisionIdentifier": "06a9ed6d",
-    "lastVerified": "2026-12-17T03:05:24.477Z"
+    "lastVerified": "2026-12-20T13:27:08.517Z"
   },
   "nitrictech-nitric": {
     "name": "nitric",
@@ -6087,12 +6087,12 @@
     "officialUrl": "https://github.com/yvgude/lean-ctx",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-18T21:04:21.364Z",
-    "lastVerified": "2026-12-18T21:04:21.364Z",
+    "lastChecked": "2026-12-20T13:27:07.347Z",
+    "lastVerified": "2026-12-20T13:27:07.347Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-yvgude-lean-ctx",
-    "contentHash": "9ae3b71b97936839b24e3c0ace37e6873825dfddc44141f25026c1f1e04d5e4b",
+    "contentHash": "8d57431147b6cf507b5fd9712b5405f44d9e86f8689c3036e3b69c245d1235a6",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -7384,8 +7384,8 @@
     "officialUrl": "https://github.com/libsql/libsql",
     "sourceType": "github",
     "technology": "C",
-    "lastChecked": "2026-12-19T05:52:45.361Z",
-    "lastVerified": "2026-12-19T05:52:45.361Z",
+    "lastChecked": "2026-12-20T13:27:16.036Z",
+    "lastVerified": "2026-12-20T13:27:16.036Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tursodatabase-libsql",
@@ -9683,9 +9683,9 @@
   "ildrm-northstar-seo": {
     "name": "northstar-seo",
     "officialUrl": "https://github.com/ildrm/northstar-seo",
-    "lastChecked": "2026-12-14T21:25:27.503Z",
+    "lastChecked": "2026-12-20T13:27:05.983Z",
     "revisionIdentifier": "5ec9c7dc23",
-    "lastVerified": "2026-12-14T21:25:27.503Z"
+    "lastVerified": "2026-12-20T13:27:05.983Z"
   },
   "vinceglb-filekit": {
     "name": "FileKit",

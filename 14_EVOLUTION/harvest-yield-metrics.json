@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T13:11:40.808Z",
-  "total_cycles_completed": 19341,
-  "total_learnings_persisted": 19341,
+  "last_updated": "2026-12-20T13:27:23.866Z",
+  "total_cycles_completed": 19343,
+  "total_learnings_persisted": 19343,
   "total_rules_promoted": 16377,
   "history": [
-    {
-      "timestamp": "2026-12-19T16:11:54.512Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T16:25:12.102Z",
-      "repository": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
-      "learningId": "learn-huggingface-nvidia-nemotron-labs-cascade-3-30b-a3b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T16:25:14.675Z",
       "repository": "NaiveAI/Naive-N0.5-Flash",
@@ -1403,6 +1389,20 @@
       "repository": "ClickHouse/ClickHouse",
       "learningId": "learn-github-clickhouse-clickhouse",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T13:27:08.789Z",
+      "repository": "yvgude/lean-ctx",
+      "learningId": "learn-github-yvgude-lean-ctx",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T13:27:23.866Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

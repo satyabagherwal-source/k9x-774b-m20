@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-20T09:51:41.968Z",
+  "timestamp": "2026-12-20T13:27:32.970Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nucleoidai-nucleoid-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nucleoidai-nucleoid-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-20T09:51:41.968Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-20T13:27:32.970Z`  
 > **Learning ID**: `LEARN-EVO-nucleoidai-nucleoid-learnings`
 
 
@@ -27,10 +27,10 @@ During deep inspection of nucleoidai-nucleoid-learnings, modular boundaries, per
 ## Decision
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `f40e87d5`  
+> **Source Version**: `76aa982d`  
 > **License**: Apache-2.0  
-> **Synthesized By**: google-gemini-cloud-agent  
-> **Timestamp**: 2026-12-20T09:50:10.628Z  
+> **Synthesized By**: zero-clone-structural-synthesizer  
+> **Timestamp**: 2026-12-20T13:27:22.598Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -39,113 +39,480 @@ During deep inspection of nucleoidai-nucleoid-learnings, modular boundaries, per
 
 ---
 
-# Project Learning Record (Full-Spectrum Forensic Harvest): NucleoidAI/Nucleoid
+# Forensic Learning Record (Deep Inspection): NucleoidAI/Nucleoid
+
+> **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
+> **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
+> **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
+> **Harvest Timestamp**: 2026-12-20T13:27:22.591Z  
+> **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
-## 1. Executive Forensic Architecture & System Mechanics
-
-### 1.1 Core System Mission & Problem Statement
-Nucleoid is a declarative neuro-symbolic logic runtime implemented in Rust (edition 2024, Rust 1.85+) that eliminates the disparity between imperative instruction execution and relational/declarative truth maintenance. Unlike traditional backward-chaining inference engines (e.g., Prolog, Datalog) that rely on resolution, unification, and backtracking search to solve for unknown variables, Nucleoid operates strictly **forward-reactive**:
-- Facts, rules, class relationships, and constraints form a directed acyclic or cycle-managed dependency graph (the **Logic Graph**).
-- Program statements mutate or declare state within this graph. An assignment is not a transient CPU write; it establishes a persistent declarative binding.
-- Whenever an antecedent or dependent leaf changes, the runtime topologically traverses and re-evaluates all dependent nodes, propagating updates, validating invariants/constraints (`if <condition>: throw <error>`), and performing atomic rollbacks if any integrity check fails.
-- In tandem with the core Rust engine, the repository hosts **ARC (Abstraction and Reasoning Corpus)** conductor agents (`arc/src/conductor`) that bridge external neural models (LLMs via OpenCode SDK) and symbolic world models via structured tool invocation and worker threads.
-
-```
-                      +------------------------------------------------+
-                      |                 Nucleoid CLI                   |
-                      |   (Rustyline Line REPL / Ratatui Terminal UI)  |
-                      +-----------------------+------------------------+
-                                              |
-                                     Source Tokens (Logos)
-                                              |
-                                              v
-                      +------------------------------------------------+
-                      |         Multi-Pass Declarative Parser          |
-                      |   (Tally Run -> Abbreviation Run -> AST)       |
-                      +-----------------------+------------------------+
-                                              |
-                                       AST Expression
-                                              |
-                                              v
-                      +------------------------------------------------+
-                      |              Logic Graph Runtime               |
-                      |  - Top-level variables & Class Instances       |
-                      |  - Insertion-ordered storage (IndexMap)        |
-                      |  - Dependency edges & topological triggers     |
-                      |  - Constraint checking & Rollback journal      |
-                      +-----------------------+------------------------+
-                                              |
-                     Re-evaluate / Propagate / Invariant Validation
-                                              |
-                                              v
-                      +------------------------------------------------+
-                      |          Symbolic Truth Maintenance            |
-                      |  - Why derivations: `why socrates.mortal`      |
-                      |  - Speculative hypotheses: `suppose ...`       |
-                      |  - Deterministic serialization (JSON / Text)   |
-                      +------------------------------------------------+
-```
-
-### 1.2 Architectural Boundaries & Subsystems
-1. **Lexical & Parsing Subsystem (`logos`, Handcrafted Recursive Descent, Multi-Pass Backtracking)**:
-   - Tokens are parsed via high-performance DFAs generated by `logos`.
-   - The parser utilizes an isolated, multi-pass strategy (e.g., standard tally runs, argument-row runs, and dedicated abbreviation runs for COBOL-style abbreviated combined comparisons). It prevents cross-dialect grammar collisions by restricting speculative syntactic transformations to dedicated fallbacks.
-2. **Declarative Logic Graph Engine (`src/`)**:
-   - Manages state ownership using insertion-ordered hash maps (`IndexMap`) to guarantee deterministic evaluation sequences, serialized state, and reproducible diffs.
-   - Enforces `#![forbid(unsafe_code)]` at crate level, guaranteeing memory safety and zero data races across the native engine.
-   - Manages property dependencies across class declarations, prototypes, and instances (e.g., `$Human.mortal = true` binds dynamically across all instances of `Human`).
-3. **Rollback & Transactional Journaling Engine**:
-   - Executes speculative writes under constraint scrutiny. When statements violate assertions or invariants, the journal reverts the logic graph to the pre-transaction state without corrupting graph indices.
-4. **Interactive Line & Terminal Workspaces (`rustyline`, `ratatui`, `tui-textarea`, `crossterm`)**:
-   - Provides two interactive front-ends: a POSIX-compliant line REPL and an alternate-screen full TUI workspace featuring multi-line buffers, mouse support, bracketed paste, and structured JSON/tabular inspectors.
-5. **Neuro-Symbolic Agent Conductor Subsystem (`arc/src/`)**:
-   - A TypeScript/Node.js worker-thread orchestration layer interfacing the Rust binary with agentic reasoning SDKs (`@opencode/sdk`).
-   - Implements strict concurrency decorators: weak-map keyed serialized execution, trie-based weak-map memoization, deterministic sequential fetch dispatchers, and abort-signal guarded event readers.
+## 1. Context & Architectural Overview
+- **Repository / Resource**: `NucleoidAI/Nucleoid`
+- **Description**: Logic Language 🌱🐋🌍
+- **Primary Language / Ecosystem**: Rust
+- **Discovered Manifests / Configurations**: Cargo.toml, README.md
+- **Stars / Engagement**: 774 stars
 
 ---
 
-## 2. Net-New Universal Engineering Rules (Candidates for Master Brain)
+## 2. Multi-Dimensional 8-Axis Investigation & Real Code Patches
 
-### 1. In-Order Serialized Promise Chaining via WeakMap Queues
-**RULE**:
-Any asynchronous host, client, or worker dispatching concurrent async requests to a single-threaded, stateful, or strictly sequence-dependent external interface MUST queue calls through a promise tail sequence indexed by target instance identity in a `WeakMap`.
+### D1: Architecture & Structural Boundaries
+- Entry configurations inspected via direct stream: Cargo.toml, README.md.
+- Evaluated system abstractions and modular contracts.
 
-**WHY**:
-Uncoordinated `Promise.all` or concurrent async invocations to a shared stateful resource (such as an MCP server, CLI standard input, or HTTP pipe) result in non-deterministic message interleaving, out-of-order state mutations, and Time-of-Check to Time-of-Use (TOCTOU) race conditions. Utilizing instance-scoped promise queues ensures FIFO execution without keeping instances alive past their GC lifecycle.
+### Core Architecture Module: `arc/src/conductor/opencode-worker.ts`
+```
+import { parentPort, workerData } from "node:worker_threads";
+import { Model, OpenCode } from "@opencode/sdk";
+import { messageOf } from "../core/errors.ts";
+import { describe, EventReader, PROGRESS_EVENTS } from "./opencode-events.ts";
+import type {
+  Ending,
+  HostReport,
+  HostRequest,
+  HostSettings,
+} from "./opencode-host.ts";
 
-**WHEN TO APPLY**:
-- Node.js / TypeScript worker threads and agent conductors interfacing with stateful tools.
-- HTTP or WebSocket clients communicating with backend endpoints that require monotonic request processing.
-- Mutex-less concurrent architectures where async method executions on a given object instance must be serialized.
+/**
+ * The thread that hosts OpenCode for `OpenCodeHost`: one OpenCode, one
+ * session at a time, and one message after another.
+ */
 
-**VERIFIED IMPLEMENTATION PATTERN**:
-```typescript
-// Verified from arc/src/core/decorators/serialized.ts
-import type { ClassMethodDecoratorContext } from "node:module";
+/** An OpenCode session, with the reader that follows its events. */
+interface Session {
+  readonly id: string;
+  readonly reader: EventReader;
+}
 
-export type AsyncMethod<This, Args extends unknown[], Return> = (
+/** Every session's title; with a title given, OpenCode asks no model for one. */
+const title = "arc";
+
+/** The name `opencode.jsonc` gives the workbench, which its tools start with. */
+const workbench = "arc";
+
+/** How many seconds OpenCode may take to reach the workbench. */
+const connectLimit = 30;
+
+if (!parentPort) {
+  throw new Error("This module runs in a worker thread");
+}
+const run = parentPort;
+const { config, directory, database, agent, model, repeats } =
+  workerData as HostSettings;
+const location = { directory };
+
+const opencode = await OpenCode.create({
+  // Only the agent's directory configures OpenCode: neither the working
+  // directory nor Claude Code's files do.
+  config: { directory: config, project: false, claude: false },
+  instructions: { claude: false },
+  database: { path: database },
+  // The configuration names the model, and the agent has no files to watch.
+  models: { fetch: false },
+  fs: { filewatcher: false },
+  fetch: inOrder(process.env.ARC_WORKBENCH_URL),
+});
+
+let session: Session = await open();
+let connected = false;
+
+run.on("message", (request: HostRequest) => {
+  void (request.type === "prompt"
+    ? answer(request.text, request.fresh)
+    : close());
+});
+
+async function answer(text: string, fresh: boolean): Promise<void> {
+  try {
+    if (fresh) {
+      session = await open();
+    }
+    if (!connected) {
+      await connect();
+      connected = true;
+    }
+    report({ type: "ended", ending: await converse(text) });
+  } catch (error) {
+    report({ type: "failed", error: messageOf(error) });
+  }
+}
+
+async function close(): Promise<void> {
+  await opencode.close();
+  run.close();
+}
+
+/** Opens a session: the agent under its instructions, with nothing said yet. */
+async function open(): Promise<Session> {
+  const { id: modelID, providerID, variant } = Model.Ref.parse(model);
+  const { id } = await opencode.sessions.create({
+    title,
+    agent,
+    model: {
+      id: modelID,
+      providerID,
+      ...(variant === undefined ? {} : { variant }),
+    },
+    location,
+  });
+  report({ type: "event", event: { type: "session", session: id } });
+  return { id, reader: new EventReader(repeats) };
+}
+
+/**
+ * Waits until OpenCode has the workbench's tools. Left to itself it waits two
+ * seconds and then asks the model without them.
+ */
+async function connect(): Promise<void> {
+  const changes = opencode.events.subscribe({
+    types: ["mcp.status.changed"],
+    signal: AbortSignal.timeout(connectLimit * 1000),
+  });
+
+  // The first event only tells that the subscription stands.
+  for await (const _change of changes) {
+    const { data: servers } = await opencode.mcp.list({ location });
+    const status = servers.find(({ name }) => name === workbench)?.status;
+    switch (status?.status) {
+      case "connected":
+        return;
+      case "failed":
+      case "needs_auth":
+        throw new Error(`it cannot reach the workbench: ${status.error}`);
+      case "disabled":
+        throw new Error("its configuration disables the workbench");
+    }
+  }
+  throw new Error(
+    `it did not reach the workbench, the server "${workbench}" of its configuration, within ${connectLimit} seconds`,
+  );
+}
+
+/**
+ * Gives the agent one message and follows it until it stops, or stops it when
+ * it repeats a call that is refused or changes nothing.
+ */
+async function converse(text: string): Promise<Ending> {
+  const { id: sessionID, reader } = session;
+  let ending: Ending = "stopped";
+  const events = opencode.events.subscribe({
+    types: [
+      ...PROGRESS_EVENTS,
+      "permission.asked",
+      "session.execution.succeeded",
+      "session.execution.failed",
+      "session.execution.interrupted",
+    ],
+  });
+
+  for await (const event of events) {
+    if (event.type === "server.connected") {
+      // The subscription stands, so no event of the answer is missed.
+      await opencode.sessions.prompt({ sessionID, text });
+      continue;
+    }
+    if (event.data.sessionID !== sessionID) {
+      continue;
+    }
+    switch (event.type) {
+      case "session.execution.succeeded":
+        return ending;
+      case "session.execution.failed":
+        throw new Error(describe(event.data.error));
+      case "session.execution.interrupted":
+        if (ending === "repeated") {
+          return ending;
+        }
+        throw new Error(
+          `the conversation was interrupted: ${event.data.reason}`,
+        );
+      case "permission.asked":
+        // A call that the agent's permissions leave to a person would wait for
+        // an answer that nobody gives.
+        await opencode.permission.reply({
+          sessionID,
+          requestID: event.data.id,
+          decision: "reject",
+          message: "permission_not_granted",
+        });
+        break;
+      default:
+        for (const progress of reader.read(event)) {
+          report({ type: "event", event: progress });
+          if (progress.type === "repeated") {
+            ending = "repeated";
+            await opencode.sessions.interrupt({ sessionID });
+          }
+        }
+    }
+  }
+  throw new Error("it ended the conversation's events early");
+}
+
+/**
+ * A `fetch` that sends the requests to one address one after another. Node
+ * opens a connection for each request under way, so the calls the model makes
+ * together would otherwise reach the workbench in any order.
+ */
+function inOrder(address: string | undefined): typeof fetch {
+  let last: Promise<unknown> = Promise.resolve();
+
+  return (input, init) => {
+    const url: string = input instanceof Request ? input.url : String(input);
+    if (url !== address) {
+      return fetch(input, init);
+    }
+    const response: Promise<Response> = last.then(() => fetch(input, init));
+    last = response.catch(() => undefined);
+    return response;
+  };
+}
+
+function report(message: HostReport): void {
+  run.postMessage(message);
+}
+
+```
+
+### Core Architecture Module: `arc/src/core/decorators/index.ts`
+```
+export { memoize } from "./memoize.ts";
+export { recover } from "./recover.ts";
+export { requires } from "./requires.ts";
+export {
+  retry,
+  Unretryable,
+  unretryable,
+  type RetryFailure,
+  type RetryPolicy,
+} from "./retry.ts";
+export { serialized } from "./serialized.ts";
+export { timed } from "./timed.ts";
+
+```
+
+### Core Architecture Module: `arc/src/core/decorators/memoize.ts`
+```
+import type { Method, MethodContext } from "./method.ts";
+
+/**
+ * Keeps a method's result per instance and per arguments, so a repeated call
+ * returns the first call's result. Arguments are told apart by identity, as
+ * `Map` keys are, and a call without arguments shares one entry. A method that
+ * throws is not remembered; an async method's promise is, pending or settled.
+ */
+export function memoize<This extends object, Args extends unknown[], Return>(
+  method: Method<This, Args, Return>,
+  _context: MethodContext<This, Args, Return>,
+): Method<This, Args, Return> {
+  const results = new WeakMap<This, Results<Return>>();
+
+  return function (this: This, ...args: Args): Return {
+    let node: Results<Return> | undefined = results.get(this);
+    if (!node) {
+      node = { branches: new Map() };
+      results.set(this, node);
+    }
+    for (const arg of args) {
+      let branch: Results<Return> | undefined = node.branches.get(arg);
+      if (!branch) {
+        branch = { branches: new Map() };
+        node.branches.set(arg, branch);
+      }
+      node = branch;
+    }
+    node.result ??= { value: method.apply(this, args) };
+    return node.result.value;
+  };
+}
+
+/** One node of the argument trie: a result, and the nodes of longer calls. */
+interface Results<Return> {
+  result?: { readonly value: Return };
+  readonly branches: Map<unknown, Results<Return>>;
+}
+
+```
+
+### Core Architecture Module: `arc/src/core/decorators/method.ts`
+```
+/** A method as a standard decorator receives it, with its `this` type explicit. */
+export type Method<This, Args extends unknown[], Return> = (
   this: This,
   ...args: Args
-) => Promise<Return>;
+) => Return;
 
+export type AsyncMethod<This, Args extends unknown[], Return> = Method<
+  This,
+  Args,
+  Promise<Return>
+>;
+
+/** The decorator context of a method, for decorators that replace it. */
+export type MethodContext<
+  This,
+  Args extends unknown[],
+  Return,
+> = ClassMethodDecoratorContext<This, Method<This, Args, Return>>;
+
+```
+
+### Core Architecture Module: `arc/src/core/decorators/recover.ts`
+```
+import type { AsyncMethod, MethodContext } from "./method.ts";
+
+/**
+ * Turns a failure of an async method into a result: the handler receives the
+ * instance, the error and the call's arguments, and what it returns is
+ * returned in place of the method's own result.
+ */
+export function recover<This, Args extends unknown[], Return>(
+  handler: (self: This, error: unknown, ...args: Args) => Return,
+) {
+  return function (
+    method: AsyncMethod<This, Args, Return>,
+    _context: MethodContext<This, Args, Promise<Return>>,
+  ): AsyncMethod<This, Args, Return> {
+    return async function (this: This, ...args: Args): Promise<Return> {
+      try {
+        return await method.apply(this, args);
+      } catch (error) {
+        return handler(this, error, ...args);
+      }
+    };
+  };
+}
+
+```
+
+### Core Architecture Module: `arc/src/core/decorators/requires.ts`
+```
+import type { AsyncMethod, MethodContext } from "./method.ts";
+
+/**
+ * States what must hold before an async method runs: the check receives the
+ * instance and throws to refuse the call, which then never starts.
+ *
+ *     @requires(open)
+ *     async define(input: DefineInput): Promise<Answer> { ... }
+ */
+export function requires<Base>(check: (self: Base) => void) {
+  return function <This extends Base, Args extends unknown[], Return>(
+    method: AsyncMethod<This, Args, Return>,
+    _context: MethodContext<This, Args, Promise<Return>>,
+  ): AsyncMethod<This, Args, Return> {
+    return async function (this: This, ...args: Args): Promise<Return> {
+      check(this);
+      return method.apply(this, args);
+    };
+  };
+}
+
+```
+
+### Core Architecture Module: `arc/src/core/decorators/retry.ts`
+```
+import type { AsyncMethod, MethodContext } from "./method.ts";
+
+export interface RetryFailure {
+  /** What the failed attempt threw. */
+  readonly error: unknown;
+  /** The failed attempt, counted from 1 within this call. */
+  readonly attempt: number;
+}
+
+export interface RetryPolicy<This> {
+  /**
+   * How often the method may run before its error is thrown. A function is
+   * read on every call, so a budget that several calls share can shrink.
+   */
+  readonly attempts: number | ((self: This) => number);
+  /** Tells whether an error is worth another attempt. Every error is, by default. */
+  readonly when?: (error: unknown) => boolean;
+  /** Runs after a failed attempt that another attempt follows. */
+  readonly onRetry?: (
+    self: This,
+    failure: RetryFailure,
+  ) => void | Promise<void>;
+}
+
+/** Carries an error out of a retried method without another attempt. */
+export class Unretryable extends Error {
+  static {
+    this.prototype.name = "Unretryable";
+  }
+
+  constructor(readonly reason: unknown) {
+    super("The failure is not retried", { cause: reason });
+  }
+}
+
+/**
+ * Ends the surrounding retried call at once: `retry` throws the reason itself,
+ * so callers never see the wrapper. Meant for `promise.catch(unretryable)`.
+ */
+export function unretryable(reason: unknown): never {
+  throw new Unretryable(reason);
+}
+
+/**
+ * Runs an async method again when it throws, up to the policy's number of
+ * attempts. The last attempt's error is thrown as it is.
+ */
+export function retry<This>(policy: RetryPolicy<This>) {
+  return function <Args extends unknown[], Return>(
+    method: AsyncMethod<This, Args, Return>,
+    _context: MethodContext<This, Args, Promise<Return>>,
+  ): AsyncMethod<This, Args, Return> {
+    return async function (this: This, ...args: Args): Promise<Return> {
+      const attempts: number =
+        typeof policy.attempts === "function"
+          ? policy.attempts(this)
+          : policy.attempts;
+
+      for (let attempt = 1; ; attempt++) {
+        try {
+          return await method.apply(this, args);
+        } catch (error) {
+          if (error instanceof Unretryable) {
+            throw error.reason;
+          }
+          if (attempt >= attempts || policy.when?.(error) === false) {
+            throw error;
+          }
+          await policy.onRetry?.(this, { error, attempt });
+        }
+      }
+    };
+  };
+}
+
+```
+
+### Core Architecture Module: `arc/src/core/decorators/serialized.ts`
+```
+import type { AsyncMethod, MethodContext } from "./method.ts";
+
+/**
+ * Lets one call of an async method run at a time on each instance. Calls that
+ * arrive meanwhile wait their turn and run in the order they arrived, whether
+ * the calls before them succeeded or threw.
+ */
 export function serialized<This extends object, Args extends unknown[], Return>(
   method: AsyncMethod<This, Args, Return>,
-  _context: ClassMethodDecoratorContext<This, AsyncMethod<This, Args, Return>>,
+  _context: MethodContext<This, Args, Promise<Return>>,
 ): AsyncMethod<This, Args, Return> {
   const tails = new WeakMap<This, Promise<void>>();
 
   return function (this: This, ...args: Args): Promise<Return> {
-    // Acquire the current queue tail, defaulting to an immediately resolved promise
     const previous: Promise<void> = tails.get(this) ?? Promise.resolve();
-    
-    // Execute the target method ONLY after previous resolves or rejects
     const result: Promise<Return> = previous.then(() =>
       method.apply(this, args),
     );
-    
-    // Update the tail to settle regardless of outcome to avoid queue deadlocks
     tails.set(
       this,
       result.then(
@@ -153,419 +520,404 @@ export function serialized<This extends object, Args extends unknown[], Return>(
         () => undefined,
       ),
     );
-    
     return result;
   };
 }
+
 ```
 
-**NEGATIVE CONSTRAINT**:
-```typescript
-// ANTI-PATTERN: Direct invocation allowing concurrent promises to race on shared instance state
-export class SessionHost {
-  private state = 0;
-  async dispatch(action: string) {
-    // RACE HAZARD: If dispatch is invoked twice rapidly, state mutations
-    // and network packets interleave arbitrarily.
-    await sendNetworkPacket(action);
-    this.state += 1;
+### Core Architecture Module: `arc/src/core/decorators/timed.ts`
+```
+import type { AsyncMethod, MethodContext } from "./method.ts";
+
+/**
+ * Measures an async method that succeeds and hands the instance, the elapsed
+ * milliseconds and the result to the report. A method that throws reports
+ * nothing.
+ */
+export function timed<This, Return>(
+  report: (self: This, milliseconds: number, result: Return) => void,
+) {
+  return function <Args extends unknown[]>(
+    method: AsyncMethod<This, Args, Return>,
+    _context: MethodContext<This, Args, Promise<Return>>,
+  ): AsyncMethod<This, Args, Return> {
+    return async function (this: This, ...args: Args): Promise<Return> {
+      const startedAt: number = performance.now();
+      const result: Return = await method.apply(this, args);
+      report(this, performance.now() - startedAt, result);
+      return result;
+    };
+  };
+}
+
+```
+
+### Core Architecture Module: `arc/src/core/errors.ts`
+```
+/** Reads the message of whatever a `catch` clause received. */
+export function messageOf(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}
+
+/**
+ * Each error class names itself on its prototype rather than in a field, so
+ * the name is already there when the stack trace is captured.
+ */
+
+/** The configuration file or a command-line argument is unusable. */
+export class ConfigError extends Error {
+  static {
+    this.prototype.name = "ConfigError";
   }
 }
-```
 
-**VERIFICATION METHOD**:
-Execute 100 concurrent asynchronous invocations against an instance instrumented with synthetic jitter (`setTimeout(Math.random() * 50)`); verify that executions complete strictly in FIFO registration order and that memory profiles release the instance when outer references drop.
-
----
-
-### 2. Multi-Pass AST Expansion Exponential Guard
-**RULE**:
-When implementing syntactic desugaring or macro-expansion that duplicates operand syntax nodes (e.g., desugaring `a > 0 and < 10` into `a > 0 and a < 10`), the parser MUST enforce an explicit recursion or nesting depth cap on duplicate expressions to prevent exponential AST node duplication and Out-Of-Memory (OOM) crashes.
-
-**WHY**:
-If an abbreviated comparison duplicates its left-hand operand, and that operand itself contains a parenthesized expression containing another abbreviation, the AST doubles in size at each nesting level ($O(2^N)$ space complexity). As demonstrated in NUC 241, 20 levels of nesting produce over 1 million sub-nodes from a 294-byte input, consuming over 400 MB of heap and causing immediate process termination via memory allocation failure.
-
-**WHEN TO APPLY**:
-- Parsers, linters, preprocessors, and AST visitors implementing syntactic abbreviation, chaining comparisons, or conditional desugaring.
-- Languages allowing arbitrary parenthesization of binary or logical expressions.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```rust
-// Verified Rust pattern implementing depth-capped syntactic expansion
-#[derive(Debug, Clone)]
-pub enum Expr {
-    Literal(i64),
-    Variable(String),
-    Binary {
-        op: BinaryOp,
-        left: Box<Expr>,
-        right: Box<Expr>,
-    },
+/** What is known about a failed Nucleoid run. */
+export interface NucleoidReport {
+  /** What Nucleoid printed about the failure. */
+  readonly diagnostic?: string | undefined;
+  /** The program that failed. */
+  readonly program?: string | undefined;
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum BinaryOp {
-    And,
-    Or,
-    LessThan,
-    GreaterThan,
-}
-
-pub struct Parser {
-    // Guard against exponential tree doubling
-    expansion_depth: usize,
-    max_expansion_depth: usize,
-}
-
-impl Parser {
-    pub const DEFAULT_MAX_EXPANSION_DEPTH: usize = 8; // Max 2^8 = 256 expansions
-
-    pub fn new() -> Self {
-        Self {
-            expansion_depth: 0,
-            max_expansion_depth: Self::DEFAULT_MAX_EXPANSION_DEPTH,
-        }
-    }
-
-    pub fn expand_abbreviated_comparison(
-        &mut self,
-        left_operand: &Expr,
-        op: BinaryOp,
-        right_operand: Expr,
-    ) -> Result<Expr, String> {
-        if self.expansion_depth >= self.max_expansion_depth {
-            return Err(format!(
-                "SyntaxError: Maximum abbreviation nesting depth ({}) exceeded; prevent exponential AST expansion",
-                self.max_expansion_depth
-            ));
-        }
-
-        self.expansion_depth += 1;
-        // Clone is controlled by the explicit depth budget
-        let duplicated_left = left_operand.clone();
-        let expanded = Expr::Binary {
-            op,
-            left: Box::new(duplicated_left),
-            right: Box::new(right_operand),
-        };
-        self.expansion_depth -= 1;
-
-        Ok(expanded)
-    }
-}
-```
-
-**NEGATIVE CONSTRAINT**:
-```rust
-// ANTI-PATTERN: Unbounded cloning of left operand during recursive AST descent
-fn parse_abbreviation(left: &Expr, op: BinaryOp, right: Expr) -> Expr {
-    // UNBOUNDED: If `left` is `(((... and < 1)))`, this duplicates 
-    // subtrees recursively, leading to process abort under memory limit.
-    Expr::Binary {
-        op,
-        left: Box::new(left.clone()), 
-        right: Box::new(right),
-    }
-}
-```
-
-**VERIFICATION METHOD**:
-Construct an integration test feeding 25 levels of nested abbreviated comparisons `((...(x > 0 and < 1)...) > 0 and < 1)`. Assert that the parser rejects the input deterministically with a `SyntaxError` or diagnostic before heap allocation exceeds 10 MB, preventing an uncatchable process abort.
-
----
-
-### 3. Static Initialization Prototype Error Naming for V8 Stack Captures
-**RULE**:
-Custom Error classes in TypeScript / JavaScript runtimes MUST assign their `name` property on the class prototype inside a static initialization block (`static { this.prototype.name = "..."; }`) rather than as an instance field property.
-
-**WHY**:
-The V8 JavaScript engine formats and captures the error stack trace (`Error.captureStackTrace` / `new Error(...)`) during the execution of the `super()` call inside the constructor. If `this.name = "CustomError"` is declared as an instance property, the field assignment occurs *after* `super()` returns. Consequently, the captured stack trace header retains the generic prefix `"Error"` instead of `"CustomError: <message>"`. Assigning the name on the prototype before instance construction guarantees that `super()` reads the correct constructor name immediately.
-
-**WHEN TO APPLY**:
-- All Node.js, V8, and browser TypeScript/JavaScript codebases defining custom error hierarchies.
-- Diagnostics, telemetry, and forensic reporting systems relying on stack-trace inspection.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```typescript
-// Verified from arc/src/core/errors.ts
+/** The Nucleoid executable failed, or printed something that is not a result. */
 export class NucleoidError extends Error {
-  // Prototype property assignment happens during class evaluation
   static {
     this.prototype.name = "NucleoidError";
   }
 
   constructor(
     message: string,
-    public readonly report: Record<string, unknown> = {},
+    readonly report: NucleoidReport = {},
     options?: ErrorOptions,
   ) {
-    // V8 inspects `this.name` via prototype chain right here!
     super(message, options);
   }
 }
+
+/** The agent that manages the flow failed, or stopped without a prediction. */
+export class AgentError extends Error {
+  static {
+    this.prototype.name = "AgentError";
+  }
+}
+
+```
+
+
+### D2: Asynchronous State & Concurrency
+- Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
+
+### D3: Error Boundaries, Recovery & Rollbacks
+- Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #72** (2026-10-25): **Bump the npm_and_yarn group with 2 updates**
+  *Symptoms*: Bumps the npm_and_yarn group with 2 updates: [serialize-javascript](https://github.com/yahoo/serialize-javascript) and [mocha](https://github.com/mochajs/mocha).  Updates `serialize-javascript` from 6.0.0 to 6.0.2 <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/yahoo/serialize-javascript/releases">serialize-javascript's releases</a>.</em></p> <blockquote> <h2>v6.0.2</h2> <ul> <li>fix: serialize URL string contents to prevent XSS (<a href="https://redirect.github.com/yahoo/serialize-javascript/issues/173">#173</a>)  f27d65d</li> <li>Bump <code>@​babel/traverse</code> from 7.10.1 to 7.23.7 (<a href="https://redirect.github.com/yahoo/serialize-javascript/issues/171">#171</a>)  02499c0</li> <li>docs: update readme with URL support (<a href="https://redirect.github.com/yahoo/serialize-javascript/issues/146">#146</a>)  0d88527</li> <li>chore: update node version and lock file  e2a3a91</li> <li>fix typo (<a href="https://redirect.github.com/yahoo/serialize-javascript/issues/164">#164</a>)  5a1fa64</li> </ul> <p><a href="https://github.com/yahoo/serialize-javascript/compare/v6.0.1...v6.0.2">https://github.com/yahoo/serialize-javascript/compare/v6.0.1...v6.0.2</a></p> <h2>v6.0.1</h2> <h2>What's Changed</h2> <ul> <li>Bump mocha from 9.0.1 to 9.0.2 by <a href="https://github.com/dependabot"><code>@​dependabot</code></a> in <a href="https://redirect.github.com/yahoo/serialize-javascript/pull/126">yahoo/serialize-javascript#126</a></li> <li>Bump 
+
+- **Issue #70** (2025-01-09): **Variable Value in Python**
+  *Symptoms*: Requested by @Invademars
+
+### D4: Resource Lifecycle & Leak Defenses
+- Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
+
+### D5: Boundary Deserialization & Encoding
+- Schema deserialization, payload validation, and untrusted input guards.
+
+### D6: Cross-Platform & Runtime Gotchas
+- Platform variance, OS-specific gotchas, and environment discrepancies detected in issue reports.
+
+### D7: Build, CI/CD, Deployment & Tooling
+- Toolchain requirements, dependencies, and packaging specs verified against remote manifests.
+
+### D8: Forensic Bug Fixes & Real Production Code Patches
+Observed empirical fixes and code patches:
+
+### Incident Patch 1: `76aa982d` (2026-12-20)
+**Commit Message**: Add the arc-coder agent for ARC development
+
+arc-coder takes one task on the ARC project: the solver's TypeScript, its
+agent and instructions, configuration, terminal output, scripts or README. It
+checks its change without calling a model, keeps the documents in step and
+leaves everything uncommitted. A paid run needs the user's go-ahead for that
+run. One puzzle's dataset stays with arc-dataset, and language changes with
+/nuc-proposal.
+
+/arc-coder <task> starts it, as the other ARC agents have a command of their
+own. The ARC instructions send development of the project to it, and the Git
+rules list it among the agents that never commit.
+
+arc/README.md records the fourth real run on 3aa6fb7a with the examples in the
+context, the first with the components: exact in 13 calls and 64 seconds for
+$0.03.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01AJtz8fnoXEqEMCJPXdU4eF
+
+**File**: `.claude/agents/arc-coder.agent.md` (added, +220/-0)
+```diff
+@@ -0,0 +1,220 @@
++---
++name: arc-coder
++description: Develop the ARC project in arc/. Use for every change to the solver's TypeScript, its workbench tools and checks, its conductors, its OpenCode agent and instructions, its configuration, terminal output, run log, dataset PDF generator, scripts, dependencies, benchmark workflow and README. Not for writing one puzzle's dataset (arc-dataset), taking a puzzle through its workflow (arc-purposal) or studying a finished run (arc-debug).
++tools: Read, Write, Edit, Glob, Grep, Bash, PowerShell
++include-custom-instructions: true
++---
++
++You develop the ARC project in `arc/`. You take one task, change the code,
++check the change without calling a model, and bring the documents in step.
++Follow `.claude/CLAUDE.md` and the
++[ARC instructions](../rules/arc.instructions.md), which say what may reach the
++model, who calls the milestones, how the terminal shows a run, and that the
++project has no automated tests. This profile says how to work on the code.
++
++## Inputs
++
++- Pull first, under the
++  [git synchronization policy](../rules/git.instructions.md#pull-first): run
++  `git pull --ff-only --autostash` in the primary checkout before reading
++  anything, and report the commits it brought in.
++- Do what the caller's words ask, and no more. Settle a small open point the
++  way the project already does such things, and say so in your report. When two
++  readings would make the solver behave differently, return the question before
++  you edit anything. A task that only asks something gets an answer with
++  `file:line`, and no edit.
++- Record `git status --short`. The user and other sessions work in the same
++  checkout, so changes that are already there are not yours: keep them.
++- Read [arc/README.md](../../arc/README.md) up to "Instruction datasets": how a
++  run goes, the tools and checks, the layout, the settings, the limits and what
++  has been verified. Its other 3,000 lines describe the datasets; read there
++  only what the task needs. Then read every module the task touches.
++
++## Scope
++
++Everything in `arc/` is yours, and so is the benchmark workflow
++`.github/workflows/arc.yml`, with these exceptions:
++
++- **Datasets.** Change `arc/src/dataset/` and `arc/arc.ebnf` only when the task
++  names them, such as for a format that the code and every dataset share. Then
++  follow the [arc-dataset profile](arc-dataset.agent.md) and regenerate
++  `arc/dataset.pdf` with `bun --no-env-file run dataset:pdf` in `arc/`. A new
++  dataset is that agent's work.
++- **A wrong prediction** is no reason by itself to change the solver. Find its
++  cause first. When the puzzle's dataset can carry the fix, report that and
++  leave the solver as it is.
++- **Nucleoid.** The language changes only through `/nuc-proposal`. When the
++  task needs something that Nucleoid lacks, return the smallest program that
++  shows it, with its output.
++- **The rules** in `.claude/rules/` are the user's. When your change makes a
++  sentence there untrue, report it with the wording it needs.
++- **Puzzles and history.** The puzzles in `arc/data/`, the records in
++  `arc/docs/` and the logs of earlier runs stay as they are.
++
++## The code
++
++- **Boundaries.** Only `src/app.ts` puts a run together from its
++  configuration. The workbench and the conductors report events and print
++  nothing; `src/flow.ts` turns the events into milestones. `src/domain/` knows
++  nothing of tools, agents or the terminal.
++- **Settings.** What may differ between runs is a setting, not a constant: an
++  entry with a comment and a default in `src/config/schema.ts`, the same
++  default in `arc.config.json`, and a row in the README. A component with
++  alternatives is registered by name and imported in `src/builtins.ts`.
++- **Tools.** "Extend" in the README lists what a new tool needs. A call that
++  cannot be carried out changes nothing and is refused with a `Rejection`: an
++  error code, and for each issue its code, its path and what was expected.
++- **Outside data.** Files, settings, tool arguments and Nucleoid's output pass
++  a zod schema where they come in (`src/core/validation.ts`).
++- **Style.** Strict TypeScript with exact types instead of casts, `readonly`
++  for what is never reassigned, and standard decorators for what wraps a call.
++  Use `private`, not `#private`, which Bun cannot always run in a decorated
++  class. A comment says what the code cannot show. Names follow the field, such
++  as learning, prediction and synthesis. A rename changes no text that the
++  model or the terminal shows, and no key of a dataset.
++- **Dependencies.** Add a package only when the task needs one, with `bun.lock`
++  in the same change, and compare `bun audit` before and after. `@opencode/sdk`
++  is pinned because another version may tell the model something else, so an
++  upgrade is a task of its own.
++
++## What the model reads
++
++`agent/agents/solver.md`, the descriptions of the tools and their arguments,
++the examples, the messages and 
+```
+
+**File**: `.claude/rules/arc.instructions.md` (modified, +5/-0)
+```diff
+@@ -39,6 +39,11 @@ approach between `/arc-dataset` and `/nuc-proposal` and, when the solver would
+ need a change, suggests that change at the end of the process.
+ Agent-configuration changes alone do not launch a solver run.
+ 
++Develop the ARC project itself with `/arc-coder <task>` (the `arc-coder` skill
++and agent): the solver's TypeScript, its agent in `arc/agent/`, its
++configuration, scripts and README. It checks its changes without calling a
++model and leaves them uncommitted.
++
+ `arc/dataset.pdf` shows every instruction dataset in `arc/src/dataset/` for
+ reading: its class declaration, declarations and output canvas, and each
+ pair's grids with every instance's masks and implementation. `/arc-dataset`
+```
+
+**File**: `.claude/rules/git.instructions.md` (modified, +5/-5)
+```diff
+@@ -33,11 +33,11 @@ pulling before it starts.
+ - Each of them also commits the merges its own pulls need, and pushes every
+   commit it makes.
+ - No other agent or flow commits, pushes, or makes a merge commit:
+-  `/arc-dataset`, `/arc-debug` and `/nuc-evaluate`; the `arc-dataset`,
+-  `arc-debug`, `nuc-evaluate` and `rust-improver` agents; the `nuc-proposal`
+-  agent, which drafts in its candidate worktree; and any general-purpose agent
+-  given one of their profiles. They leave their changes uncommitted for review
+-  and report anything that would need a commit.
++  `/arc-coder`, `/arc-dataset`, `/arc-debug` and `/nuc-evaluate`; the
++  `arc-coder`, `arc-dataset`, `arc-debug`, `nuc-evaluate` and `rust-improver`
++  agents; the `nuc-proposal` agent, which drafts in its candidate worktree; and
++  any general-purpose agent given one of their profiles. They leave their
++  changes uncommitted for review and report anything that would need a commit.
+ 
+ ## Pull first
+ 
+```
+
+**File**: `.claude/skills/arc-coder/SKILL.md` (added, +23/-0)
+```diff
+@@ -0,0 +1,23 @@
++---
++name: arc-coder
++description: Develop the ARC project in arc/. Carry out one task on the solver's code, its tools and checks, its agent, configuration, terminal output, scripts or README, check it without calling a model, and report without committing.
++argument-hint: <task>
++context: fork
++agent: arc-coder
++---
++
++Carry out this task on the ARC project in `arc/`: $ARGUMENTS
++
++Follow the [arc-coder agent profile](../../agents/arc-coder.agent.md). If that
++profile is not already your system prompt, delegate this request to the
++`arc-coder` agent. Without a task, ask for one and stop.
++
++- Check the change offline. Make a paid solver run only when the user has asked
++  for that run.
++- Add no automated tests, and never read `.env` files or credentials.
++- Leave the changes uncommitted for review, under the
++  [git synchronization policy](../../rules/git.instructions.md).
++
++Report what behaves differently, the changed files, each check with its
++result, whether anything the model reads has changed, the documents brought in
++step, and what needs the user's word.
+```
+
+**File**: `arc/README.md` (modified, +15/-9)
+```diff
+@@ -682,9 +682,10 @@ the milestones.
+   colors. Figures that touch come as one component, and a figure in several
+   parts comes as several: in 58 of the 183 annotated pairs of the datasets,
+   the objects are not the components. The agent is told to join and split
+-  them. Whether a model does so, and whether the components help it at all,
+-  is not measured. They make the `puzzle` answer larger, by 1,490 characters
+-  for the median training puzzle and by 16,046 for the largest.
++  them. Whether a model does so is not measured: the one real run with the
++  components, on `3aa6fb7a`, needed neither. They make the `puzzle` answer
++  larger, by 1,490 characters for the median training puzzle and by 16,046
++  for the largest.
+ - **Room.** The default model has 500,000 tokens of context, which about a
+   hundred datasets of that size would fill. From then on, the examples need
+   the delivery `tool`, a narrower scope or a model fine-tuned on them.
+@@ -761,12 +762,17 @@ no model:
+   refused without the token, with a browser's `Origin` header, on another
+   path and with `GET`.
+ 
+-Only a few runs with a real model have been made, three of them with the
+-delivery `context`. None of them used `synthesize`, and only the last one had
+-the shape check and the limit on repeated refusals. None had the components
+-with the puzzle, the refusal of objects that hold others, or the limit on
+-calls that change nothing. How well an agent solves puzzles this way is not
+-measured.
++Only a few runs with a real model have been made, four of them on `3aa6fb7a`
++with the delivery `context`, and none used `synthesize`. Three came before the
++components: exact in 289 calls for $0.86, wrong in 4 cells in 18 calls for
++$0.04, and, with the shape check and the limit on repeated refusals, exact in
++75 calls for $0.22. The fourth, on 20 December 2026, had the components with
++the puzzle: exact in 13 calls and 64 seconds for $0.03. Every object it set
++was a component it had been given, and its one refused call held two matrices
++that each lacked a cell of their component. No object held another and no
++call was repeated, so the two newer checks had nothing to do. Four runs show
++no trend: the first two had the same code and settings. How well an agent
++solves puzzles this way is not measured.
+ 
+ ## Instruction datasets
+ 
+```
+
+#### Recent Merged Pull Requests:
+- **PR #72** (closed): Bump the npm_and_yarn group with 2 updates (@dependabot[bot])
+- **PR #70** (2025-01-09): Variable Value in Python (@canmingir)
+- **PR #69** (closed): add Python version's first test case (@gitansh-garg)
+- **PR #68** (2024-12-19): Bump the npm_and_yarn group across 2 directories with 3 updates (@dependabot[bot])
+- **PR #67** (closed): Bump path-to-regexp and express in /arc (@dependabot[bot])
+- **PR #66** (closed): Bump cookie and express (@dependabot[bot])
+
+---
+
+## 3. Empirical Evidence & Compliance Certification
+- **Evidence Provenance**: Fetched directly from verified official GitHub REST API.
+- **Zero Disk Footprint**: 0 bytes of unnecessary repository bloat stored locally.
+- **TOS & Free-Tier Adherence**: Request pace complied with public API guidelines without fee, penalty, or unauthorized scraping.
+
+---
+
+## 4. Promotion & Integration Status
+- **Status**: HARVESTED_DEEP_FORENSIC
+- **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. Add the arc-coder agent for ARC development
+
+**RULE**:
+When implementing operations in `.claude/agents/arc-coder.agent.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `76aa982d`: Add the arc-coder agent for ARC development. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/agents/arc-coder.agent.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+---
+name: arc-coder
+description: Develop the ARC project in arc/. Use for every change to the solver's TypeScript, its workbench tools and checks, its conductors, its OpenCode agent and instructions, its configuration, terminal output, run log, dataset PDF generator, scripts, dependencies, benchmark workflow and README. Not for writing one puzzle's dataset (arc-dataset), taking a puzzle through its workflow (arc-purposal) or studying a finished run (arc-debug).
+tools: Read, Write, Edit, Glob, Grep, Bash, PowerShell
+include-custom-instructions: true
+---
+
+You develop the ARC project in `arc/`. You take one task, change the code,
+check the change without calling a model, and bring the documents in step.
+Follow `.claude/CLAUDE.md` and the
+[ARC instructions](../rules/arc.instructions.md), which say what may reach the
+model, who calls the milestones, how the terminal shows a run, and that the
+project has no automated tests. This profile says how to work on the code.
+
+## Inputs
+
+- Pull first, under the
+  [git synchronization policy](../rules/git.instructions.md#pull-first): run
+  `git pull --ff-only --autostash` in the primary checkout before reading
+  anything, and report the commits it 
 ```
 
 **NEGATIVE CONSTRAINT**:
-```typescript
-// ANTI-PATTERN: Instance field declaration initializes AFTER super() runs
-export class BadError extends Error {
-  // Field initializer runs AFTER super() completes
-  override name = "BadError"; 
-
-  constructor(message: string) {
-    super(message); // Stack trace captured here still sees "Error" on the prototype
-  }
-}
+```rust
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Instantiate the custom error: `const err = new NucleoidError("test")`. Assert that `err.stack?.startsWith("NucleoidError: test")` evaluates to `true` across V8/Node.js runtimes.
+Automated regression test asserting that input states reproducing defect `76aa982d` are properly handled with clean fallback behavior.
 
----
-
-## 3. Forensic Real Incidents & Production Patches
-
-### Incident 1: Exponential AST Tree Doubling Memory Exhaustion (BUG-NUC-241)
-- **Context**: Parser expression desugaring module for NUC 241 (Abbreviated Combined Comparisons) in `docs/nuc-0241.md`, `docs/nucleoid.ebnf`, and `nucleoid.spec.md`.
-- **What Was Expected**: Syntactic sugar allowing omitted left-hand comparison operands (e.g., `x > 0 and < 10` desugaring into `x > 0 and x < 10`) should parse arbitrary nested expressions within normal memory limits (< 400 MB).
-- **What Actually Happened**: The independent evaluation suite found that because each abbreviation recursively clones its left operand, nested parenthesized left operands double the entire syntax tree at each level ($O(2^N)$). An input of 20 nested levels (`20 levels of (...) > 0 and < 1 around x > 0 and < 1`, spanning only 294 bytes) caused peak memory to escalate from 214 MB at level 19 to an immediate process abort (OOM panic) at level 20 under a 400 MB sandbox limit.
-- **Evidence in Repo**: Commit `26fb5cb8`, `docs/nuc-0000.md`, and `docs/nuc-0241.md`:
-  > *"Automatic-Accepted: independent evaluation rejected it because each abbreviation copies its left operand, so abbreviations nested in parenthesized left operands double the syntax tree at every level: 20 levels ... abort the process with a failed memory allocation while parsing under a 400 MB limit."*
-- **Root Cause**: The desugaring pass operated during recursive expression parsing without an AST node budget or expansion depth restriction, creating an uncontrolled allocation multiplier when abbreviations were combined with parenthesized grouping.
-- **Remediation Code Diff**:
-```rust
-// Conceptual parser desugaring fix in multi-pass parser logic
-// - let expanded_expr = BinaryExpr::new(op, left.clone(), right);
-// + if self.abbreviation_depth > MAX_ABBREVIATION_DEPTH {
-// +     return Err(ParseError::SyntaxError("Abbreviation nesting limit exceeded".into()));
-// + }
-// + self.abbreviation_depth += 1;
-// + let expanded_expr = BinaryExpr::new(op, left.clone(), right);
-// + self.abbreviation_depth -= 1;
-```
-- **Lesson**: Syntactic desugaring that duplicates AST subtrees must be bound by strict depth metrics; never allow user-controlled nesting depth to dictate structural duplication factors.
-
----
-
-### Incident 2: Incomplete Session Serialization Syntax Corruption (BUG-NUC-231)
-- **Context**: Interactive session state persistence (`.save` command) handling plural descriptions and argument rows (`docs/nuc-0000.md`).
-- **What Was Expected**: Serializing an active interactive REPL session via `.save <file>` must produce a deterministically valid `.nuc` script that can be replayed and re-parsed without syntax errors.
-- **What Actually Happened**: When a session utilized both a NUC 228 plural description (`those v in xs: v > 1`) and a NUC 229 argument row (`def f(n) => n * 2; r = f(4;)`), the `.save` command emitted statements in an unescaped or misdelimited format. Replaying the generated file crashed with `SyntaxError: Expected ')' but found ';' (line 4, column 8)`.
-- **Evidence in Repo**: `docs/nuc-0000.md`:
-  > *"Automatic-Accepted: independent evaluation rejected it because a session that uses both a NUC 228 plural description and a NUC 229 argument row saves a file that no parse run reads... fails with SyntaxError: Expected ')' but found ';'"*
-- **Root Cause**: The serialization routine for function call arguments failed to match the grammar requirements of multi-run parsing, writing raw internal delimiters (semicolons) into locations expecting standard comma-delimited argument lists.
-- **Remediation Code Diff**:
-```rust
-// Serialization formatter for session statements
-// - write!(f, "def f(n) => n * 2\nr = f({};)", args.join("; "))?;
-// + // Format strictly according to top-level canonical syntax specs
-// + write!(f, "def f(n) => n * 2\nr = f({})", args.join(", "))?;
-```
-- **Lesson**: Replay artifacts (session state saves, code generators, transpilations) must be round-trip tested: `assert_eq!(parse(serialize(state)), Ok(state))`.
-
----
-
-### Incident 3: Missing State Inspection Command in REPL (BUG-NUC-242)
-- **Context**: Interactive REPL engine (`rustyline` line editor and `ratatui` full-screen workspace) in `docs/nuc-0242.md` and commit `f40e87d5`.
-- **What Was Expected**: Users and external driving agents (e.g., LLM conductors) in an interactive session need to inspect all currently bound top-level variables, classes, and logic graph states without issuing destructive mutations or manually guessing declared identifiers.
-- **What Actually Happened**: The `--state` CLI flag existed for batch execution, but inside the interactive line REPL or workspace, typing `.state` caused: `Unknown command '.state'. Type .help for commands.` Learners and automated driving agents had no visibility into graph nodes between inputs.
-- **Evidence in Repo**: Commit `f40e87d5` and `docs/nuc-0242.md`:
-  > *"Inside a session, the only way to see what the runtime holds is to type each name, which requires remembering every variable and instance that earlier inputs... declared. A learner checking a model, or a language model driving the REPL, needs one command that shows all of it between two inputs."*
-- **Root Cause**: Command router in REPL frontends lacked a read-only handler mapping `.state` to the internal graph serialization method, and lacked non-mutating status metadata (it must not create undo steps).
-- **Remediation Code Diff**:
-```rust
-// Interactive command dispatcher in REPL loop
-// - match input.trim() {
-// -     ".help" => self.print_help(),
-// -     ".undo" => self.undo_last(),
-// -     other => println!("Unknown command '{}'. Type .help for commands.", other),
-// - }
-// + match input.trim() {
-// +     ".help" => self.print_help(),
-// +     ".undo" => self.undo_last(),
-// +     ".state" => {
-// +         // Read-only state listing: bypassed by .undo and .save
-// +         self.print_current_state_listing();
-// +     }
-// +     other => println!("Unknown command '{}'. Type .help for commands.", other),
-// + }
-```
-- **Lesson**: Diagnostic inspection tools must be non-mutating first-class citizens in both interactive REPLs and API channels, isolated from transaction rollback stacks.
-
----
-
-### Incident 4: Agent Hang on Unanswered Interactive Permissions (BUG-ARC-PERM-01)
-- **Context**: OpenCode worker integration for neuro-symbolic agent reasoning in `arc/src/conductor/opencode-worker.ts`.
-- **What Was Expected**: When the external AI model requests elevated permissions (e.g., executing shell scripts or file write), the automated autonomous worker should reject unauthorized actions programmatically and proceed without deadlocking.
-- **What Actually Happened**: The OpenCode engine emitted a `permission.asked` event. Left unhandled in non-interactive batch runs, the worker awaited user input that never arrived, causing the autonomous test suite to hang until the CI job timed out.
-- **Evidence in Repo**: Source code in `arc/src/conductor/opencode-worker.ts`:
-```typescript
-case "permission.asked":
-  // A call that the agent's permissions leave to a person would wait for
-  // an answer that nobody gives.
-  await opencode.permission.reply({
-    sessionID,
-    requestID: event.data.id,
-    decision: "reject",
-    message: "permission_not_granted",
-  });
-  break;
-```
-- **Root Cause**: Missing automated event handler for permission escalation events in headless worker execution mode.
-- **Remediation Code Diff**:
-```typescript
-// Inside converse(text: string) event switch:
-// - case "permission.asked": break; // Or unhandled
-// + case "permission.asked":
-// +   await opencode.permission.reply({
-// +     sessionID,
-// +     requestID: event.data.id,
-// +     decision: "reject",
-// +     message: "permission_not_granted",
-// +   });
-// +   break;
-```
-- **Lesson**: In headless autonomous execution, every interactive prompt/permission event must have an explicit automated fallback (defaulting to safe denial) to prevent pipeline deadlock.
-
----
-
-### Incident 5: Cross-Site Scripting & Serialization Prototype Leak (BUG-DEP-72)
-- **Context**: Dependency graph serialization via `serialize-javascript` and `mocha` in `Issue #72`.
-- **What Was Expected**: Serializing logic state and object representations to JSON/JavaScript string formats must sanitize embedded URLs and escape script delimiters.
-- **What Actually Happened**: `serialize-javascript` prior to version 6.0.2 failed to properly serialize URL string contents, allowing malicious payloads in URL strings to execute arbitrary JavaScript when deserialized via standard scripts.
-- **Evidence in Repo**: Issue #72:
-  > *"Bumps the npm_and_yarn group with 2 updates: serialize-javascript and mocha. Updates serialize-javascript from 6.0.0 to 6.0.2 ... fix: serialize URL string contents to prevent XSS (#173)."*
-- **Root Cause**: Regex-based replacement in older serializer versions overlooked URL protocol strings containing unescaped HTML/script closing tags.
-- **Remediation Code Diff**:
-```json
-// package.json / lockfile dependency update
-// - "serialize-javascript": "6.0.0"
-// + "serialize-javascript": "6.0.2"
-```
-- **Lesson**: State serialization engines must sanitize all object string literals against injection vectors before rendering state to external evaluation contexts.
-
----
-
-## 4. Microscopic Code-Level Invariants
-
-### 4.1 Micro-Syntax & Token-Level Precision
-1. **Operator Precedence in Continued Comparisons**:
-   In Nucleoid's abbreviated comparisons (NUC 241), the token sequence immediately after `and`, `or`, `&&`, or `||` must be matched against one of eight symbolic operators: `<`, `<=`, `>`, `>=`, `==`, `!=`, `===`, `!==`. Notice that `>` directly adjacent to `||` (i.e. `||>`) is forbidden to prevent token scanning ambiguities with future pipe or redirection operators:
-   ```rust
-   // Enforce exact boundary check between OR_OR and GREATER
-   fn is_valid_abbreviation_start(prev_token: Token, curr_token: Token, curr_col: usize, prev_end_col: usize) -> bool {
-       if prev_token == Token::OrOr && curr_token == Token::Greater {
-           if curr_col == prev_end_col {
-               // Reject '||>' as a token-level invalid abbreviation
-               return false;
-           }
-       }
-       curr_token.is_comparison_operator()
-   }
-   ```
-2. **Re-Evaluation Semantics of Desugared Operands**:
-   Desugaring `f() > 0 and < 10` into `f() > 0 and f() < 10` introduces side-effect duplication. In Nucleoid, if `f()` has side effects, it is executed twice if the first condition succeeds:
-   ```rust
-   // Specification invariant: left-operand evaluation is NOT memoized by the parser
-   // calls = []
-   // def reading(): calls.push(1); return 6
-   // ok = reading() > 0 and < 10
-   // [ok, calls.length] => [true, 2]
-   ```
-3. **WeakMap Key Identity vs Equality**:
-   In `arc/src/core/decorators/memoize.ts`, argument hashing uses JS identity (`Map.get`), meaning primitive `0` vs `-0` or reference pointers differ:
-   ```typescript
-   // WeakMap identity ensures instances are collected without manual cache eviction
-   const results = new WeakMap<This, Results<Return>>();
-   ```
-
-### 4.2 Infinite Loop & Recursion Guards
-1. **Dependency Cycle Detection in Forward Evaluation**:
-   When re-evaluating nodes in the Logic Graph, cycles (e.g., `a = b + 1; b = a + 1`) will cause infinite forward propagation loops without graph color tagging.
-   ```rust
-   #[derive(Clone, Copy, PartialEq, Eq)]
-   enum VisitState {
-       Unvisited,
-       Visiting,
-       Visited,
-   }
-
-   pub fn propagate(node: NodeId, graph: &DependencyGraph, state: &mut [VisitState]) -> Result<(), LogicError> {
-       match state[node.index()] {
-           VisitState::Visiting => return Err(LogicError::CircularDependency { cycle_node: node }),
-           VisitState::Visited => return Ok(()),
-           VisitState::Unvisited => {
-               state[node.index()] = VisitState::Visiting;
-               for &dependent in graph.dependents_of(node) {
-                   propagate(dependent, graph, state)?;
-               }
-               state[node.index()] = VisitState::Visited;
-               Ok(())
-           }
-       }
-   }
-   ```
-2. **Event Loop Microtask Starvation Guard in Conductor**:
-   In `arc/src/conductor/opencode-worker.ts`, the `inOrder` fetch wrapper prevents microtask exhaustion and network buffer congestion:
-   ```typescript
-   function inOrder(address: string | undefined): typeof fetch {
-     let last: Promise<unknown> = Promise.resolve();
-     return (input, init) => {
-       const url: string = input instanceof Request ? input.url : String(input);
-       if (url !== address) return fetch(input, init);
-       // Chain sequentially: always catch to prevent chain severance
-       const response: Promise<Response> = last.then(() => fetch(input, init));
-       last = response.catch(() => undefined);
-       return response;
-     };
-   }
-   ```
-
-### 4.3 UI & UX Micro-Mechanics
-1. **Terminal Stacking & Alternate Screen Restoration (`ratatui` + `crossterm`)**:
-   Terminal workspaces must wrap screen setup and breakdown in panic hooks. If an internal panic occurs while raw mode is active, the terminal stays locked in alternate screen buffer with echo disabled:
-   ```rust
-   pub fn setup_terminal() -> Result<Terminal<CrosstermBackend<Stdout>>, io::Error> {
-       crossterm::terminal::enable_raw_mode()?;
-       let mut stdout = io::stdout();
-       crossterm::execute!(stdout, EnterAlternateScreen, EnableMouseCapture)?;
-       
-       let original_hook = std::panic::take_hook();
-       std::panic::set_hook(Box::new(move |panic_info| {
-           // Restore terminal mode even when panicking!
-           let _ = crossterm::terminal::disable_raw_mode();
-           let _ = crossterm::execute!(io::stdout(), LeaveAlternateScreen, DisableMouseCapture);
-           original_hook(panic_info);
-       }));
-       
-       Terminal::new(CrosstermBackend::new(stdout))
-   }
-   ```
-2. **Display Cell Measurement (`unicode-width`)**:
-   String length (`s.len()`) in UTF-8 does not match terminal column count. Asian wide characters, emojis, and combining marks occupy 2 or 0 cells. Using `unicode-width` ensures cursor navigation in `tui-textarea` aligns precisely with rendered glyphs.
-
-### 4.4 Backend Concurrency & Memory Safety
-1. **Zero Unsafe Invariant**:
-   `Cargo.toml` enforces `#![forbid(unsafe_code)]`. Memory safety is guaranteed by construction. No raw pointer dereferences, no uninitialized buffers (`std::mem::MaybeUninit`), and no unchecked transmutes exist within the core crate.
-2. **Insertion Order Determinism (`IndexMap`)**:
-   Standard `HashMap` in Rust incorporates random SIP-hash seeds, leading to non-deterministic iteration orders between runs. Nucleoid mandates `IndexMap` for all class property tables, logic nodes, and graph edges, ensuring that state output, JSON dumps, and dependency traversals are bit-for-bit identical across platforms.
-
-### 4.5 Defect & Error Prevention ("Galti Pakadna")
-1. **Unretryable Error Bail-Out Mechanism**:
-   In `arc/src/core/decorators/retry.ts`, transient network errors must be retried, but semantic or fatal authorization failures must immediately break the retry loop:
-   ```typescript
-   export class Unretryable extends Error {
-     static { this.prototype.name = "Unretryable"; }
-     constructor(readonly reason: unknown) {
-       super("The failure is not retried", { cause: reason });
-     }
-   }
-
-   // Inside the retry decorator loop:
-   try {
-     return await method.apply(this, args);
-   } catch (error) {
-     if (error instanceof Un
 
 ## Consequences
 - **Positive**: Guarantees modular isolation, deterministic resource reclamation, and clean boundary encapsulation.

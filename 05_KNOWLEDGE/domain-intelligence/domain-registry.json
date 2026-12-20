@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-20T13:11:49.872Z",
+  "last_updated": "2026-12-20T13:27:36.533Z",
   "total_records": 4525,
   "domains": {
     "A": {
@@ -18288,8 +18288,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "d6080acc03719151cc67246d4b2b15d9b011a58e7a68a072f9dbb249c895b14c",
-      "created_at": "2026-12-20T12:16:53.773Z"
+      "content_hash": "624d9a4a4d39b53f57c60bdd8b7e6139b814a98803e6ab870cba785c9c3e6880",
+      "created_at": "2026-12-20T13:27:24.802Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18348,8 +18348,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "392ba733e85aaec6e76220f9ae2fe079c92d1eecbf508f9d0ce4eaa6dbf69af2",
-      "created_at": "2026-12-20T11:16:16.380Z"
+      "content_hash": "a9222cd8634ca66ff99e7b50b291ef6036f100f5633ce7e927d4e6f11b6bd584",
+      "created_at": "2026-12-20T13:27:33.616Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -42955,8 +42955,8 @@
       "title": "Technical Construction Intelligence: yvgude/lean-ctx Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yvgude-lean-ctx-technical-construction-intelligence-yvgude-lean-ctx-core-invaria.md",
       "repository": "yvgude/lean-ctx",
-      "content_hash": "637ad41ff16b6725b1ab3b4385bc7e5cacdea025bfe5cf5354d9c223a2967aa8",
-      "created_at": "2026-12-18T21:04:23.648Z"
+      "content_hash": "fdf62ed9777a55c490ea4e6758b0c0e6b80ff79329710e6fc5ae0e732b85382e",
+      "created_at": "2026-12-20T13:27:09.732Z"
     },
     "domain_intelligence-technical-construction-intelligence-yvgude-lean-ctx-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-yvgude-lean-ctx-learnings-core-invariants",
@@ -42964,8 +42964,8 @@
       "title": "Technical Construction Intelligence: yvgude-lean-ctx-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yvgude-lean-ctx-learnings-technical-construction-intelligence-yvgude-lean-ctx-le.md",
       "repository": "yvgude-lean-ctx-learnings",
-      "content_hash": "81ebdd35ee818e0c82b881e46a88e507337d62de1795dae2217958b90b84e81f",
-      "created_at": "2026-12-18T21:04:45.247Z"
+      "content_hash": "1f06a734e022ff95d455f0007291a8fd6e499ee2063f1ca6ca4b6df990d8ff08",
+      "created_at": "2026-12-20T13:27:30.678Z"
     },
     "domain_intelligence-architecture-intelligence-prometheus-prometheus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-prometheus-prometheus-core-invariants",
@@ -80932,8 +80932,8 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-op-studio-learnings-technical-construction-intelligence-zseven-w-op-stu.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "55a23a0a1394b8e477fc0a2d061c555b39b107314624e61cd7ea0cbf525c9b12",
-      "created_at": "2026-12-20T12:37:33.579Z"
+      "content_hash": "9b13f779067ce94a8993f8ee14c076e66ec6157272ee4a2aad8722f53e24bd65",
+      "created_at": "2026-12-20T13:27:36.533Z"
     },
     "DOM-L-5596FB09": {
       "record_id": "DOM-L-5596FB09",
