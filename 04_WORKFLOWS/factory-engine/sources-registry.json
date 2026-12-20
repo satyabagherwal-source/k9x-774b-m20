@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-20T09:08:06.622Z",
-    "lastVerified": "2026-12-20T09:08:06.622Z",
+    "lastChecked": "2026-12-20T09:25:52.268Z",
+    "lastVerified": "2026-12-20T09:25:52.268Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -245,9 +245,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-20T08:02:45.200Z",
+    "lastChecked": "2026-12-20T09:23:35.341Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-20T08:02:45.200Z"
+    "lastVerified": "2026-12-20T09:23:35.341Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -313,8 +313,8 @@
     "officialUrl": "https://github.com/microsoft/agent-governance-toolkit",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-20T02:20:17.952Z",
-    "lastVerified": "2026-12-20T02:20:17.952Z",
+    "lastChecked": "2026-12-20T09:23:30.328Z",
+    "lastVerified": "2026-12-20T09:23:30.328Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-microsoft-agent-governance-toolkit",
@@ -3236,9 +3236,9 @@
   "sorintlab-stolon": {
     "name": "stolon",
     "officialUrl": "https://github.com/sorintlab/stolon",
-    "lastChecked": "2026-12-19T05:29:15.972Z",
+    "lastChecked": "2026-12-20T09:23:27.813Z",
     "revisionIdentifier": "bcea7a75",
-    "lastVerified": "2026-12-19T05:29:15.972Z"
+    "lastVerified": "2026-12-20T09:23:27.813Z"
   },
   "milvus-io-bootcamp": {
     "name": "bootcamp",
@@ -3910,11 +3910,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "builderio-builder": {
-    "name": "builder",
+    "name": "BuilderIO/builder",
     "officialUrl": "https://github.com/BuilderIO/builder",
-    "lastChecked": "2026-12-16T23:57:20.153Z",
-    "revisionIdentifier": "1f524040",
-    "lastVerified": "2026-12-16T23:57:20.153Z"
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-20T09:23:28.551Z",
+    "lastVerified": "2026-12-20T09:23:28.551Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-builderio-builder",
+    "contentHash": "797f554cc3f59fe55607fe30413348ded7ea230c4e0e160048994f71da8f3c98",
+    "promotedRulesCount": 3,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "go-dev-frame-sponge": {
     "name": "sponge",
@@ -5254,9 +5264,9 @@
   "datadog-glommio": {
     "name": "glommio",
     "officialUrl": "https://github.com/DataDog/glommio",
-    "lastChecked": "2026-12-18T18:05:05.101Z",
+    "lastChecked": "2026-12-20T09:23:20.291Z",
     "revisionIdentifier": "84348159",
-    "lastVerified": "2026-12-18T18:05:05.101Z"
+    "lastVerified": "2026-12-20T09:23:20.291Z"
   },
   "hf-meta-llama-llama-2-7b": {
     "name": "meta-llama/Llama-2-7b",
@@ -6454,9 +6464,9 @@
   "lindb-lindb": {
     "name": "lindb",
     "officialUrl": "https://github.com/lindb/lindb",
-    "lastChecked": "2026-12-19T02:56:04.385Z",
+    "lastChecked": "2026-12-20T09:23:32.815Z",
     "revisionIdentifier": "612070e1",
-    "lastVerified": "2026-12-19T02:56:04.385Z"
+    "lastVerified": "2026-12-20T09:23:32.815Z"
   },
   "alexpasmantier-television": {
     "name": "television",
@@ -9447,9 +9457,9 @@
   "code-forge-io-seo-tools": {
     "name": "seo-tools",
     "officialUrl": "https://github.com/code-forge-io/seo-tools",
-    "lastChecked": "2026-12-14T18:15:52.129Z",
+    "lastChecked": "2026-12-20T09:23:22.840Z",
     "revisionIdentifier": "e1e672b3",
-    "lastVerified": "2026-12-14T18:15:52.129Z"
+    "lastVerified": "2026-12-20T09:23:22.840Z"
   },
   "twostraws-controlroom": {
     "name": "ControlRoom",

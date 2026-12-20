@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T08:30:33.834Z",
-  "total_cycles_completed": 19321,
-  "total_learnings_persisted": 19321,
-  "total_rules_promoted": 16345,
+  "last_updated": "2026-12-20T09:25:46.814Z",
+  "total_cycles_completed": 19322,
+  "total_learnings_persisted": 19322,
+  "total_rules_promoted": 16348,
   "history": [
-    {
-      "timestamp": "2026-12-19T13:58:49.304Z",
-      "repository": "clockworklabs/SpacetimeDB",
-      "learningId": "learn-github-clockworklabs-spacetimedb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T14:17:58.583Z",
       "repository": "mvanhorn/last30days-skill",
@@ -1403,6 +1396,13 @@
       "repository": "keybase/client",
       "learningId": "learn-github-keybase-client",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T09:25:46.814Z",
+      "repository": "BuilderIO/builder",
+      "learningId": "learn-github-builderio-builder",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]

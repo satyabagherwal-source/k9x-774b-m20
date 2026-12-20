@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-20T09:08:15.413Z",
+  "last_updated": "2026-12-20T09:26:36.487Z",
   "total_verified_learnings": 9371,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38704,
+  "total_items": 38717,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "e1f1845c2596b9d61a4248ae658f447aedcdc0019fabaa63e3fd4162a89c65db",
+      "content_hash": "16c1c3d375de477f144b4a4781ce07b53ac8953102458f3d52668f4fbbb3bb96",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T09:08:09.065Z"
+      "persisted_at": "2026-12-20T09:26:36.487Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -232943,8 +232943,8 @@
       "slug": "builderio-builder",
       "platform": "github",
       "source_url": "https://github.com/BuilderIO/builder",
-      "source_version": "1f524040",
-      "content_hash": "e77f7528155699d535fa6cb2f1b6ff419848f191d9ed2918f8ea9d12b31dd631",
+      "source_version": "9a827f61",
+      "content_hash": "797f554cc3f59fe55607fe30413348ded7ea230c4e0e160048994f71da8f3c98",
       "dossier_path": "07_PROJECT_LEARNING/builderio-builder-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/builderio-builder-learnings.md",
       "promoted_rules": [
@@ -233007,6 +233007,21 @@
           "number": 13565,
           "title": "ci(plugins): fix plugin release (workspaces, commercetools build, keep going on",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15114,
+          "title": "SSR Event Replay Listener Invariant: Declarative Template Binding vs Imperative DOM Listeners",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15115,
+          "title": "Nullish Coalescing Guard on API Field Exclusion",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15116,
+          "title": "Monorepo Package Hoisting Limit Boundary for Conflicting Peer Runtime Dependencies",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -233014,7 +233029,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T22:48:45.119Z",
+      "verified_at": "2026-12-20T09:25:46.313Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -233068,10 +233083,10 @@
       "relative_path": "08_VERIFICATION/builderio-builder-verification-protocol-empirical-defect-shield-for-builderio-bu.md",
       "title": "Verification Protocol: Empirical Defect Shield for BuilderIO/builder",
       "repository": "BuilderIO/builder",
-      "source_version": "1f524040",
-      "content_hash": "1f6c6ceb21fd4e41bea6eb535e48db0e86392c763e235e94ec520b0d416db27f",
+      "source_version": "9a827f61",
+      "content_hash": "c048b99cf2f35dd1a2a06c38d756116206334f1127de74afef65e410df85b734",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T22:48:47.092Z"
+      "persisted_at": "2026-12-20T09:25:49.462Z"
     },
     "learn-github-pixeltable-pixeltable": {
       "learning_id": "learn-github-pixeltable-pixeltable",
@@ -233325,9 +233340,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for builderio-builder-learnings",
       "repository": "builderio-builder-learnings",
       "source_version": "HEAD",
-      "content_hash": "2934f1b1be9e9dd8066c26439cf7a4af8c5aafc25267db26d952cd0cfb709ed2",
+      "content_hash": "ca57b5c042def8361b91da83d3764e91872e512eb2e17755c1da5e2763ca4f2e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T22:49:00.283Z"
+      "persisted_at": "2026-12-20T09:26:31.755Z"
     },
     "domain_intelligence-technical-construction-intelligence-pixeltable-pixeltable-learnings-core-invaria": {
       "item_id": "domain_intelligence-technical-construction-intelligence-pixeltable-pixeltable-learnings-core-invaria",
@@ -521442,13 +521457,13 @@
       "item_id": "candidate_directive-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-IE1I-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-64LR-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
       "title": "variables): keep overflowing variant columns reachable in the variables panel",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "055ad5b668f733d5dac4f8564e281bbb219d554ca2883a718be2e6438462ef47",
+      "content_hash": "39707e878a52c3ffbf43ef7a1f571d9c496e69e685c44fc3a39936305f8da009",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T09:08:08.227Z"
+      "persisted_at": "2026-12-20T09:26:35.728Z"
     },
     "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants",
@@ -521458,9 +521473,9 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "58a8b3b2f2fb716d984e01c3aa51513373f66e3e624da9fbcfaa9b5cc5655337",
+      "content_hash": "31537fd7fcf30a3647b59109e24a4d9c9077374eb57fda070cc7003ce512d098",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T09:08:08.668Z"
+      "persisted_at": "2026-12-20T09:26:36.127Z"
     },
     "rule-14526": {
       "learning_id": "rule-14526",
@@ -542174,13 +542189,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-X5KE-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-62RV-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "6d49515dd8a756a6f9ade0aeeaeca36c1a58a49a6f0a7de719797f1c585e01c1",
+      "content_hash": "eb78d5be27bce29270440be938c22cdcacbee86c26e9a5e7dcb3edc4e56d96cd",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T08:51:37.455Z"
+      "persisted_at": "2026-12-20T09:26:33.356Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -542190,9 +542205,9 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "7e679a772f015187ccb7c0a61634dd87fcbc1b68cf17dbf1aa720d952ff87394",
+      "content_hash": "4d85d6e1b8da0396a287548b5456d3240aaaf5087a613a67f2638931ac7f505f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T08:51:37.778Z"
+      "persisted_at": "2026-12-20T09:26:33.759Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings",
@@ -542202,9 +542217,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-op-studio-learnings",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "d13d6e35e162a9da902d156b62886cd4d12c966627a2822008598725d7b2770d",
+      "content_hash": "0800670d45a4034848ec1177bad6cfbf513a4d873f46abe2465d01300dcd89f0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T08:51:38.077Z"
+      "persisted_at": "2026-12-20T09:26:34.118Z"
     },
     "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups": {
       "item_id": "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups",
@@ -543456,6 +543471,168 @@
       "content_hash": "eda31637cbed0d5fde3323a63e108c35ea4e284666a3b79df8199e7f56a98dfa",
       "domain_letter": "G",
       "persisted_at": "2026-12-20T08:31:14.629Z"
+    },
+    "rule-15114": {
+      "learning_id": "rule-15114",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15114,
+      "title": "SSR Event Replay Listener Invariant: Declarative Template Binding vs Imperative DOM Listeners",
+      "source_url": "https://github.com/BuilderIO/builder",
+      "source_version": "9a827f61",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T09:25:46.313Z"
+    },
+    "rule-15115": {
+      "learning_id": "rule-15115",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15115,
+      "title": "Nullish Coalescing Guard on API Field Exclusion",
+      "source_url": "https://github.com/BuilderIO/builder",
+      "source_version": "9a827f61",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T09:25:46.313Z"
+    },
+    "rule-15116": {
+      "learning_id": "rule-15116",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15116,
+      "title": "Monorepo Package Hoisting Limit Boundary for Conflicting Peer Runtime Dependencies",
+      "source_url": "https://github.com/BuilderIO/builder",
+      "source_version": "9a827f61",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T09:25:46.313Z"
+    },
+    "candidate_directive-ssr-event-replay-listener-invariant-declarative-template-binding-vs-imperative-d": {
+      "item_id": "candidate_directive-ssr-event-replay-listener-invariant-declarative-template-binding-vs-imperative-d",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5ZUC-ssr-event-replay-listener-invariant-declarative-template-binding-vs-imperative-d.md",
+      "title": "SSR Event Replay Listener Invariant: Declarative Template Binding vs Imperative DOM Listeners",
+      "repository": "builderio-builder-learnings",
+      "source_version": "HEAD",
+      "content_hash": "474def9cbbe65e28072cca43f963ebd17a1139382e13a40644a14c166ffed571",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T09:26:29.558Z"
+    },
+    "candidate_directive-nullish-coalescing-guard-on-api-field-exclusion": {
+      "item_id": "candidate_directive-nullish-coalescing-guard-on-api-field-exclusion",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5ZUD-nullish-coalescing-guard-on-api-field-exclusion.md",
+      "title": "Nullish Coalescing Guard on API Field Exclusion",
+      "repository": "builderio-builder-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3dd2067ce33e368123bd1327806eb6e0eaf9e150efaf0c25ee929456c6980888",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T09:26:29.969Z"
+    },
+    "candidate_directive-monorepo-package-hoisting-limit-boundary-for-conflicting-peer-runtime-dependenci": {
+      "item_id": "candidate_directive-monorepo-package-hoisting-limit-boundary-for-conflicting-peer-runtime-dependenci",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5ZUD-monorepo-package-hoisting-limit-boundary-for-conflicting-peer-runtime-dependenci.md",
+      "title": "Monorepo Package Hoisting Limit Boundary for Conflicting Peer Runtime Dependencies",
+      "repository": "builderio-builder-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4e4fdbb7fcbdfd4af983a972f3c33992239859eb9d2e1cb469244189e83b180c",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-20T09:26:30.370Z"
+    },
+    "candidate_directive-the-8-learning-extraction-artifacts": {
+      "item_id": "candidate_directive-the-8-learning-extraction-artifacts",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-535C-the-8-learning-extraction-artifacts.md",
+      "title": "The 8 Learning Extraction Artifacts",
+      "repository": "BuilderIO/builder",
+      "source_version": "9a827f61",
+      "content_hash": "ac03b31ad0b2620c28e675b414f3adfc5890ec4041e18432f58dc39843364501",
+      "domain_letter": "M",
+      "persisted_at": "2026-12-20T09:25:48.239Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-builderio-builder-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-builderio-builder-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-builderio-builder-technical-construction-intelligence-builderio-builder-core-inv.md",
+      "title": "Technical Construction Intelligence: BuilderIO/builder Core Invariants",
+      "repository": "BuilderIO/builder",
+      "source_version": "9a827f61",
+      "content_hash": "2d20d335ca43e9f3eff198ea8b5483deb77e3db708aa5d8ecdb64a424b3b2aff",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T09:25:48.574Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-builderio-builder": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-builderio-builder",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-builderio-builder-adr-subsystem-boundary-modular-decoupling-in-builderio-builder.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in BuilderIO/builder",
+      "repository": "BuilderIO/builder",
+      "source_version": "9a827f61",
+      "content_hash": "3ffc6253cb9f102515bacfc03ee8518146c29bc8ac71035f2070541e22902af4",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T09:25:48.903Z"
+    },
+    "agent_contract-agent-contract-builderio-builder-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-builderio-builder-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/builderio-builder-agent-contract-builderio-builder-autonomous-specialist-persona.md",
+      "title": "Agent Contract: BuilderIO/builder Autonomous Specialist Persona",
+      "repository": "BuilderIO/builder",
+      "source_version": "9a827f61",
+      "content_hash": "a360db705b915f6f92c0ecb8fd1f0c37df59b642542f5bba55302368ec0f3bb7",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T09:25:49.170Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-builderio-builder-learnings-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-builderio-builder-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-builderio-builder-learnings-technical-construction-intelligence-builderio-builde.md",
+      "title": "Technical Construction Intelligence: builderio-builder-learnings Core Invariants",
+      "repository": "builderio-builder-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e41fd62cccd0825971f71818367338fc4cac86a811d1435795d6d36b57628938",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T09:26:30.761Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-builderio-builder-learnings": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-builderio-builder-learnings",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-builderio-builder-learnings-adr-subsystem-boundary-modular-decoupling-in-builder.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in builderio-builder-learnings",
+      "repository": "builderio-builder-learnings",
+      "source_version": "HEAD",
+      "content_hash": "869e1aada7f187a5fe1a5c4cd974de499a156d7d372cd8416321258b1a66bb26",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T09:26:31.121Z"
+    },
+    "agent_contract-agent-contract-builderio-builder-learnings-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-builderio-builder-learnings-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/builderio-builder-learnings-agent-contract-builderio-builder-learnings-autonomou.md",
+      "title": "Agent Contract: builderio-builder-learnings Autonomous Specialist Persona",
+      "repository": "builderio-builder-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e45d0967ca501480e3a10ca14b6216c8663e8aad8cd2b0bc403831d191f818dd",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T09:26:31.437Z"
     }
   },
   "ai-builder-brain": {

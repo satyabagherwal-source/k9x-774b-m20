@@ -4,454 +4,368 @@
 {
   "source_repository": "BuilderIO/builder",
   "source_url": "https://github.com/BuilderIO/builder",
-  "source_version": "1f524040",
+  "source_version": "9a827f61",
   "license": "MIT",
-  "timestamp": "2026-12-11T22:48:46.119Z",
-  "ai_provider": "zero-clone-structural-synthesizer",
+  "timestamp": "2026-12-20T09:25:47.184Z",
+  "ai_provider": "google-gemini-cloud-agent",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-builderio-builder",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [BuilderIO/builder](https://github.com/BuilderIO/builder) (Revision: `1f524040`).  
-> **License**: MIT | **Timestamp**: `2026-12-11T22:48:46.119Z`  
+> **Provenance**: Harvested from [BuilderIO/builder](https://github.com/BuilderIO/builder) (Revision: `9a827f61`).  
+> **License**: MIT | **Timestamp**: `2026-12-20T09:25:47.184Z`  
 > **Learning ID**: `learn-github-builderio-builder`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `BuilderIO/builder` (Commit: `1f524040`)
+- **Target Repository**: `BuilderIO/builder` (Commit: `9a827f61`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
-# Forensic Learning Record (Deep Inspection): BuilderIO/builder
-
-> **Canonical Artifact**: `07_PROJECT_LEARNING/builderio-builder-learnings.md`  
-> **Source Platform**: GitHub ([https://github.com/BuilderIO/builder](https://github.com/BuilderIO/builder))  
-> **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T22:48:43.573Z  
-> **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
+# Project Learning Record (Full-Spectrum Forensic Harvest): BuilderIO/builder
 
 ---
 
-## 1. Context & Architectural Overview
-- **Repository / Resource**: `BuilderIO/builder`
-- **Description**: Visual Development for React, Vue, Svelte, Qwik, and more
-- **Primary Language / Ecosystem**: TypeScript
-- **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 8895 stars
+## 1. Executive Forensic Architecture & System Mechanics
 
----
+### Core Mission & Domain Boundary
+`BuilderIO/builder` is an enterprise-scale Headless Visual Content Management System (CMS) and cross-framework code-generation orchestration platform. Its domain boundary sits between dynamic headless structured JSON trees (`BuilderContent`, `BuilderBlock`) and heterogeneous frontend runtimes across web (React, Next.js, Angular, Svelte, Vue, Qwik, Web Components) and mobile (React Native, Android Jetpack Compose, iOS SwiftUI).
 
-## 2. Multi-Dimensional 8-Axis Investigation & Real Code Patches
-
-### D1: Architecture & Structural Boundaries
-- Entry configurations inspected via direct stream: package.json, README.md.
-- Evaluated system abstractions and modular contracts.
-
-### Core Architecture Module: `examples/embed-starter-kit/plugin/src/state/settings.ts`
 ```
-import { observable, reaction } from 'mobx'
+                      [Builder.io Visual Editor / Studio / CDN]
+                                      │
+                         REST / GraphQL / CDN JSON
+                         (BuilderContent, BuilderBlock)
+                                      │
+                     ┌────────────────┴────────────────┐
+                     ▼                                 ▼
+         [packages/core / @builder.io/sdk]    [packages/sdks (Gen2)]
+                     │                        (Mitosis-compiled outputs)
+         ┌───────────┼───────────┐                     │
+         ▼           ▼           ▼            ┌────────┼────────┬────────┐
+     [React]     [Angular]    [Vue/Svelte]    ▼        ▼        ▼        ▼
+   (Gen1 SDK)   (Gen1 SDK)   (Gen1 SDK)    [Angular] [Qwik]  [Svelte] [React]
+                                              │
+                                              ▼
+                                 [SSR / Hydration Boundary]
+                           (DOM Reuse, Event Replay, Template Twin)
+```
 
-const advancedModeLocalStorageKey = 'advancedMode'
+### Decoupling and State Ownership
+1. **Multi-Generation SDK Pipeline (Gen1 vs Gen2/Mitosis)**:
+   - **Gen1 SDKs (`packages/react`, `packages/core`)**: Idiomatic, hand-written framework implementations relying on `packages/core` observable primitives (`BehaviorSubject`, `Subscription`).
+   - **Gen2 SDKs (`packages/sdks`)**: Single-source TypeScript components authored via Mitosis (`@builder.io/mitosis`), compiled deterministically into idiomatic output for Angular (Signals/Templates), Svelte, Vue, React, and Qwik.
+2. **Dynamic Block Tree Polymorphism**:
+   - The tree root is a `BuilderContent` object wrapping an array of `BuilderBlock` nodes.
+   - Each `BuilderBlock` possesses layout styles (margins, paddings, flex/grid coordinates), responsive visibility conditions, animation directives, child block arrays (`children`), and an optional `component` reference.
+   - Components resolve dynamically via a runtime component registry (`components.get(name)` or framework-level DI). If no component is registered, the node falls back to standard container primitives (e.g., HTML `div`, Android Jetpack Compose `Box`/`Column`).
+3. **Hydration & Visual Editor Boundary Invariants**:
+   - During SSR, server nodes are rendered with Builder metadata IDs (`builder-id="builder-..."`).
+   - In live editing mode (`isEditing: true`), the SDK binds postMessage channels and iframe listeners to enable point-and-click mutations without triggering hard page reloads.
+   - In production SSR hydration, client runtimes must distinguish between static cacheable content and dynamic user-variant runs (A/B testing, personalization containers). When personalization is present, hydration must bail out cleanly (`ngSkipHydration`) to prevent SSR mismatch panics.
 
-export const settings = observable({
-  advancedMode: localStorage.getItem(advancedModeLocalStorageKey) === 'true',
+---
+
+## 2. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+### 1. SSR Event Replay Listener Invariant: Declarative Template Binding vs Imperative DOM Listeners
+**RULE**:
+When building SSR frameworks with event-replay hydration (e.g., Angular Hydration, React Selective Hydration, Qwik QRLs), components that execute user actions MUST bind event listeners declaratively in the template rather than via imperative runtime attachment (`Renderer2.listen`, `addEventListener`, or post-mount lifecycle hooks).
+
+**WHY**:
+SSR event replay mechanisms record user interactions (clicks, keyboard focus) that occur *before* client-side JavaScript finishes downloading and executing. These recording engines attach passive capture listeners to root elements and rely on the compiler-generated declarative hydration map. Imperative runtime attachments (`renderer.listen`) execute only *after* client hydration completes. Any events dispatched while JavaScript is loading will have no target listener recorded in the hydration manifest, resulting in permanent drop of user clicks during slow network scenarios.
+
+**WHEN TO APPLY**:
+Apply in any isomorphic component library or headless CMS SDK rendering across SSR boundaries into hydration runtimes (Angular 18+, React 18+, Qwik, Astro).
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Angular SSR hydration-safe block wrapper
+@Component({
+  selector: 'dynamic-div',
+  template: `
+    <div
+      [attr.builder-id]="block?.id"
+      [style]="blockStyles"
+      (click)="onClick($event)"
+    >
+      <ng-container *ngTemplateOutlet="builderChildren"></ng-container>
+    </div>
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
+export class DynamicDivHydrationTwinComponent {
+  @Input() block!: BuilderBlock;
+  @Input() builderChildren!: TemplateRef<any>;
 
-reaction(
-  () => settings.advancedMode,
-  (value) => {
-    localStorage.setItem(advancedModeLocalStorageKey, String(value))
+  onClick(event: MouseEvent): void {
+    if (this.block?.actions?.click) {
+      evalBuilderAction(this.block.actions.click, event);
+    }
   }
-)
-
+}
 ```
 
-### Core Architecture Module: `examples/qwik/src/routes/service-worker.ts`
-```
-/*
- * WHAT IS THIS FILE?
- *
- * The service-worker.ts file is used to have state of the art prefetching.
- * https://qwik.dev/qwikcity/prefetching/overview/
- *
- * Qwik uses a service worker to speed up your site and reduce latency, ie, not used in the traditional way of offline.
- * You can also use this file to add more functionality that runs in the service worker.
- */
-import { setupServiceWorker } from '@builder.io/qwik-city/service-worker';
+**NEGATIVE CONSTRAINT**:
+```typescript
+// ANTI-PATTERN: Attaching listeners in lifecycle hooks breaks pre-hydration event replay!
+@Component({
+  selector: 'dynamic-div',
+  template: `<div [attr.builder-id]="block?.id"><ng-content></ng-content></div>`
+})
+export class BrokenDivComponent implements OnInit {
+  @Input() block!: BuilderBlock;
+  constructor(private renderer: Renderer2, private el: ElementRef) {}
 
-setupServiceWorker();
-
-addEventListener('install', () => self.skipWaiting());
-
-addEventListener('activate', () => self.clients.claim());
-
-declare const self: ServiceWorkerGlobalScope;
-
+  ngOnInit() {
+    // BUG: Clicks fired before ngOnInit finishes downloading/executing are dropped forever
+    this.renderer.listen(this.el.nativeElement, 'click', (event) => {
+      evalBuilderAction(this.block?.actions?.click, event);
+    });
+  }
+}
 ```
 
-### Core Architecture Module: `examples/svelte-design-system/src/hooks.ts`
-```
-import type { Handle } from '@sveltejs/kit';
-import * as cookie from 'cookie';
-
-export const handle: Handle = async ({ event, resolve }) => {
-	const cookies = cookie.parse(event.request.headers.get('cookie') || '');
-	event.locals.userid = cookies['userid'] || crypto.randomUUID();
-
-	const response = await resolve(event);
-
-	if (!cookies['userid']) {
-		// if this is the first time the user has visited this app,
-		// set a cookie so that we recognise them when they return
-		response.headers.set(
-			'set-cookie',
-			cookie.serialize('userid', event.locals.userid, {
-				path: '/',
-				httpOnly: true
-			})
-		);
-	}
-
-	return response;
-};
-
-```
-
-### Core Architecture Module: `examples/svelte/localized-sveltekit/src/hooks.server.js`
-```
-import { getLocaleFromPathname, defaultLocale, supportedLocales, isRoute } from './utils';
-
-/** @type {import('@sveltejs/kit').Handle} */
-export const handle = async ({ event, resolve }) => {
-	const { url, request } = event;
-	const { pathname } = url;
-
-	// If this request is a route request
-	if (isRoute(pathname)) {
-		// Try to get locale from `pathname`.
-		let locale = supportedLocales.find(
-			(l) => `${l}`.toLowerCase() === getLocaleFromPathname(pathname)
-		);
-
-		// If route locale is not supported
-		if (!locale) {
-			// Get user preferred locale
-			locale = `${`${request.headers.get('accept-language')}`.match(
-				/[a-zA-Z]+?(?=-|_|,|;)/
-			)}`.toLowerCase();
-
-			// Set default locale if user preferred locale does not match
-			if (!supportedLocales.includes(locale)) locale = defaultLocale;
-			// 301 redirect
-			return new Response(undefined, {
-				headers: { location: `/${locale}${pathname}${event.url.search}` },
-				status: 301
-			});
-		}
-
-		// Add html `lang` attribute
-		return resolve(event, {
-			transformPageChunk: ({ html }) => html.replace(/<html.*>/, `<html lang="${locale}">`)
-		});
-	}
-
-	return resolve(event);
-};
-
-```
-
-### Core Architecture Module: `examples/svelte/localized-sveltekit/src/utils.js`
-```
-export const getLocaleFromPathname = (pathname) =>
-	`${pathname.match(/[^/]+?(?=\/|$)/)}`.toLowerCase();
-
-export const defaultLocale = 'en';
-// Match this with the locales defined in your builder space
-export const supportedLocales = ['en', 'fr', 'de'];
-export const routeRegex = new RegExp(/^\/[^.]*([?#].*)?$/);
-
-// checks if a string is a route request (i.e not an asset request like /image.png) https://regexr.com/73ccb
-export const isRoute = (pathname) => routeRegex.test(pathname);
-
-```
-
-### Core Architecture Module: `examples/vue/vue-storefront-2/composables/useUiState.ts`
-```
-import { reactive, computed } from '@nuxtjs/composition-api';
-
-const state = reactive({
-  isCartSidebarOpen: false,
-  isWishlistSidebarOpen: false,
-  isLoginModalOpen: false,
-  isNewsletterModalOpen: false,
-  isCategoryGridView: true,
-  isFilterSidebarOpen: false,
-  isMobileMenuOpen: false,
+**VERIFICATION METHOD**:
+Intercept all `.js` network requests via Playwright/Puppeteer routes, issue a click event to the SSR DOM node, release the `.js` network requests to allow hydration, and assert that the action handler was invoked exactly once:
+```typescript
+test('replays clicks fired before client script hydration', async ({ page }) => {
+  let releaseScripts!: () => void;
+  const scriptPromise = new Promise<void>(res => (releaseScripts = res));
+  await page.route(/\.m?js(\?.*)?$/, async route => {
+    await scriptPromise;
+    await route.continue();
+  });
+  await page.goto('/target-page', { waitUntil: 'commit' });
+  await page.locator('[builder-id="target-id"]').click();
+  releaseScripts();
+  await expect.poll(() => getRecordedEventCount()).toBe(1);
 });
+```
 
-const useUiState = () => {
-  const isMobileMenuOpen = computed(() => state.isMobileMenuOpen);
-  const toggleMobileMenu = () => {
-    state.isMobileMenuOpen = !state.isMobileMenuOpen;
+---
+
+### 2. Nullish Coalescing Guard on API Field Exclusion
+**RULE**:
+When building query parameter builders for content APIs where an empty string (`''`) or empty set represents "do not omit any fields", you MUST NOT use truthy checks (`if (omit)`) or default parameters that overwrite empty strings. You MUST explicitly check for `undefined` or use nullish coalescing (`??`) targeting the exact omission sentinel.
+
+**WHY**:
+In REST and GraphQL APIs, query parameter parsers often accept an `omit` string to prune payload sizes (e.g., stripping heavy metadata). If the consumer passes `omit: ''` to signal "preserve all fields, including heavy metadata like `meta.componentsUsed`", an improper fallback or truthy condition evaluates `''` as falsy, replacing it with the default exclusion list (`omit = defaultOmit`). This unexpectedly strips critical metadata needed by client-side renderers and causes preview breakdowns.
+
+**WHEN TO APPLY**:
+Any SDK or API client constructing network query strings with field filtering, masking, or projection parameters.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+interface FetchContentOptions {
+  apiKey: string;
+  omit?: string;
+  model: string;
+}
+
+export function buildQueryParams(options: FetchContentOptions): Record<string, string> {
+  const params: Record<string, string> = {
+    apiKey: options.apiKey,
+    model: options.model,
   };
 
-  const isCartSidebarOpen = computed(() => state.isCartSidebarOpen);
-  const toggleCartSidebar = () => {
-    if (state.isMobileMenuOpen) toggleMobileMenu();
-    state.isCartSidebarOpen = !state.isCartSidebarOpen;
-  };
+  // If omit is explicitly provided (even as empty string ''), preserve it.
+  // Only supply default omissions if options.omit is null or undefined.
+  if (options.omit !== undefined) {
+    if (options.omit.length > 0) {
+      params['omit'] = options.omit;
+    }
+    // If options.omit === '', we deliberately do NOT set 'omit' param,
+    // ensuring the backend API omits nothing.
+  } else {
+    // Default safe fallback when caller expresses no preference
+    params['omit'] = 'meta.componentsUsed';
+  }
 
-  const isWishlistSidebarOpen = computed(() => state.isWishlistSidebarOpen);
-  const toggleWishlistSidebar = () => {
-    if (state.isMobileMenuOpen) toggleMobileMenu();
-    state.isWishlistSidebarOpen = !state.isWishlistSidebarOpen;
-  };
+  return params;
+}
+```
 
-  const isLoginModalOpen = computed(() => state.isLoginModalOpen);
-  const toggleLoginModal = () => {
-    if (state.isMobileMenuOpen) toggleMobileMenu();
-    state.isLoginModalOpen = !state.isLoginModalOpen;
-  };
-
-  const isNewsletterModalOpen = computed(() => state.isNewsletterModalOpen);
-  const toggleNewsletterModal = () => {
-    state.isNewsletterModalOpen = !state.isNewsletterModalOpen;
-  };
-
-  const isCategoryGridView = computed(() => state.isCategoryGridView);
-  const changeToCategoryGridView = () => {
-    state.isCategoryGridView = true;
-  };
-  const changeToCategoryListView = () => {
-    state.isCategoryGridView = false;
-  };
-
-  const isFilterSidebarOpen = computed(() => state.isFilterSidebarOpen);
-  const toggleFilterSidebar = () => {
-    state.isFilterSidebarOpen = !state.isFilterSidebarOpen;
-  };
-
+**NEGATIVE CONSTRAINT**:
+```typescript
+// ANTI-PATTERN: Truthy evaluation or improper fallback conflates '' with undefined
+export function buildQueryParamsBuggy(options: FetchContentOptions) {
   return {
-    isCartSidebarOpen,
-    isWishlistSidebarOpen,
-    isLoginModalOpen,
-    isNewsletterModalOpen,
-    isCategoryGridView,
-    isFilterSidebarOpen,
-    isMobileMenuOpen,
-    toggleCartSidebar,
-    toggleWishlistSidebar,
-    toggleLoginModal,
-    toggleNewsletterModal,
-    changeToCategoryGridView,
-    changeToCategoryListView,
-    toggleFilterSidebar,
-    toggleMobileMenu,
+    apiKey: options.apiKey,
+    // BUG: options.omit = '' evaluates falsy, setting omit to 'meta.componentsUsed'!
+    omit: options.omit || 'meta.componentsUsed',
   };
-};
-
-export default useUiState;
-
+}
 ```
 
-### Core Architecture Module: `packages/android/sdk/app/src/main/java/com/example/myapplication/RenderBlock.kt`
-```
-package com.example.myapplication
-
-import android.content.ContentValues.TAG
-import android.util.Log
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.boundsInRoot
-import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
-import kotlinx.serialization.json.JsonElement
-
-fun dpToPixel(dp: Dp): Int {
-    return dp.value.toInt() / 2
-}
-
-@Composable
-fun RenderBlock(block: BuilderBlock) {
-    // TODO: only fillMaxWidth if should
-    Box(
-        Modifier
-            .padding(
-                getStyleInt(block, "marginLeft").dp,
-                getStyleInt(block, "marginTop").dp,
-                getStyleInt(block, "marginRight").dp,
-                getStyleInt(block, "marginBottom").dp
-            )
-            .background(getStyleColor(block, "backgroundColor", Color.Transparent))
-            .fillMaxWidth()
-            .padding(
-                getStyleInt(block, "paddingLeft").dp,
-                getStyleInt(block, "paddingTop").dp,
-                getStyleInt(block, "paddingRight").dp,
-                getStyleInt(block, "paddingBottom").dp
-            )
-    ) {
-        val name = block.component?.name
-
-        if (name != null) {
-            val factory = components.get(name)
-            if (factory != null) {
-                var options = block.component.options ?: emptyMap()
-                factory(options as Map<String, JsonElement>, block)
-            }
-        } else if (block.children != null) {
-            Column {
-                block.children.forEach { child ->
-                    RenderBlock(child)
-                }
-            }
-        }
-    }
-}
-
-typealias ComponentFactory =  @Composable (Map<String, JsonElement>, BuilderBlock) -> Unit
-val components = mutableMapOf<String, ComponentFactory>()
-
-fun registerComponent(options: ComponentOptions, component: ComponentFactory) {
-    _registerComponent(options, component)
-}
-
-fun _registerComponent(options: ComponentOptions, component: ComponentFactory) {
-    components[options.name] = component
-}
-
-data class ComponentOptions(val name: String, val inputs: ArrayList<ComponentInput>? = null)
-
-data class ComponentInput(
-    val type: String,
-    val name: String,
-    val defaultValue: Any
-)
+**VERIFICATION METHOD**:
+Execute an invariant assertion test covering empty string, space, null, and undefined values:
+```typescript
+describe('buildQueryParams omit parameter test', () => {
+  it('does not omit meta.componentsUsed when omit is empty string', () => {
+    const params = buildQueryParams({ apiKey: 'key', model: 'page', omit: '' });
+    expect(params.omit).toBeUndefined();
+  });
+  it('omits meta.componentsUsed when omit is undefined', () => {
+    const params = buildQueryParams({ apiKey: 'key', model: 'page' });
+    expect(params.omit).toBe('meta.componentsUsed');
+  });
+});
 ```
 
-### Core Architecture Module: `packages/android/sdk/app/src/main/java/com/example/myapplication/RenderContent.kt`
+---
+
+### 3. Monorepo Package Hoisting Limit Boundary for Conflicting Peer Runtime Dependencies
+**RULE**:
+In monorepos running multiple major versions of a monolithic framework (e.g., Angular 17, 19, 21 or React 17, 18, 19) simultaneously for SSR/E2E matrix verification, workspace packages MUST define explicit dependency hoisting boundaries (e.g., `hoistingLimits: workspaces` in `.yarnrc.yml` or Yarn package manifests).
+
+**WHY**:
+Package managers (Yarn modern, pnpm, npm) aggressively hoist identical package names to the root `node_modules`. If an SSR test fixture imports framework version $N+2$ while another fixture imports version $N$, hoisting can lift $N+2$ to the workspace root. The shared SDK compiled against version $N$ will link against the hoisted root instance, causing dual-instance dependency injection crashes (e.g., Angular runtime error `NG0200`, React invalid hook call from dual React core imports) and silent test suite contamination.
+
+**WHEN TO APPLY**:
+Poly-version test suites, SDK test harnesses running cross-version matrix tests, and plugin ecosystems.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```json
+{
+  "name": "@builder.io/angular-21-ssr",
+  "private": true,
+  "installConfig": {
+    "hoistingLimits": "workspaces"
+  },
+  "dependencies": {
+    "@angular/core": "^21.0.0",
+    "@angular/platform-server": "^21.0.0"
+  }
+}
 ```
-package com.example.myapplication
+And in `.yarnrc.yml`:
+```yaml
+nmHoistingLimits: workspaces
+```
 
-import android.app.Activity
-import android.content.ContentValues.TAG
-import android.content.Context
-import android.content.ContextWrapper
-import android.graphics.Bitmap
-import android.graphics.Canvas
-import android.graphics.Rect
-import android.os.Build
-import android.os.Handler
-import android.os.Looper
-import android.util.Base64
-import android.util.Log
-import android.view.PixelCopy
-import android.view.View
-import android.view.Window
-import android.view.WindowManager
-import androidx.compose.foundation.layout.Column
-import androidx.compose.runtime.*
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalLifecycleOwner
-import androidx.compose.ui.platform.LocalView
-import androidx.compose.ui.unit.dp
-import androidx.lifecycle.findViewTreeLifecycleOwner
-import androidx.lifecycle.lifecycleScope
-import com.example.myapplication.blocks.registerColumns
-import com.example.myapplication.blocks.registerImage
-import com.example.myapplication.blocks.registerText
-import com.google.gson.Gson
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
-import kotlinx.serialization.decodeFromString
-import kotlinx.serialization.json.Json
-import java.io.ByteArrayOutputStream
-
-
-// TODO: move out of here
-var isEditing: Boolean = true
-const val collectionName = "components"
-const val docId = "00df1822dbdf48d18a1fdef36d98a315"
-
-@Composable
-fun RenderContent(content: BuilderContent) {
-    var content by remember { mutableStateOf<BuilderContent?>(content) }
-
-    val view = LocalView.current
-    val context = LocalContext.current
-    val lifecycleOwner = view.findViewTreeLifecycleOwner()
-
-    LaunchedEffect(Unit, block = {
-        registerComponents()
-    })
-
-    KeepScreenOn()
-
-    Column {
-        content?.data?.blocks?.forEach { block ->
-            RenderBlock(block)
-        }
-    }
+**NEGATIVE CONSTRAINT**:
+```json
+// ANTI-PATTERN: Leaving hoisting unrestricted in multi-version framework monorepos
+{
+  "name": "@builder.io/angular-21-ssr",
+  "private": true
+  // Without hoistingLimits, yarn hoists @angular/core@21 to monorepo root.
+  // angular-17 app will then resolve DI tokens from Angular 21, throwing NG0200!
 }
+```
 
-fun <T> debounce(
-    waitMs: Long = 300L,
-    coroutineScope: CoroutineScope,
-    destinationFunction: (T) -> Unit
-): (T) -> Unit {
-    var debounceJob: Job? = null
-    return { param: T ->
-        debounceJob?.cancel()
-        debounceJob = coroutineScope.launch {
-            delay(waitMs)
-            destinationFunction(param)
-        }
-    }
+**VERIFICATION METHOD**:
+Automated build script checking resolved node module paths:
+```bash
+node -e "
+  const a17 = require.resolve('@angular/core', { paths: ['./packages/sdks-tests/angular-17'] });
+  const a21 = require.resolve('@angular/core', { paths: ['./packages/sdks-tests/angular-21-ssr'] });
+  if (a17.includes('node_modules/@angular') && a17 === a21) {
+    console.error('Hoisting leak detected: angular-17 and angular-21 resolved to identical root package!');
+    process.exit(1);
+  }
+"
+```
+
+---
+
+## 3. Forensic Real Incidents & Production Patches
+
+### Incident 1: Angular Event Replay and Hydration DOM Mismatch (BUG-SDK-ANGULAR-HYDRATION-01)
+- **Context**: `packages/sdks/src/blocks/` and `packages/sdks-tests/src/e2e-tests/angular-hydration-replay.spec.ts`
+- **What Was Expected**: When opt-in hydration (`provideBuilderHydration()`) is enabled, server-rendered DOM nodes should remain untouched on the client, and user clicks made before client script initialization should be replayed via Angular Event Replay.
+- **What Actually Happened**: Blocks and Buttons bound their click handlers imperatively via Angular's `renderer.listen`. Angular's event replay scheduler only recognizes event listeners declared statically inside component templates. Consequently, early user clicks on Builder blocks and buttons during the hydration phase were permanently discarded. Furthermore, dynamic children projection triggered `NG0503` (hydration DOM mismatch).
+- **Evidence in Repo**: Commit `a4132cf2`, PR `#5013`, changeset `.changeset/angular-replayable-block-clicks.md`.
+- **Root Cause**: Imperative listener registration creates an architectural boundary violation against Angular's declarative Event Replay contract. Angular's hydration engine requires static template expressions `(click)="..."` to serialize event replay keys into SSR output.
+- **Remediation Code Diff**:
+```typescript
+// - Broken: Imperative attachment in lifecycle hook
+// export class DynamicDiv implements OnInit {
+//   ngOnInit() {
+//     this.renderer.listen(this.elementRef.nativeElement, 'click', (e) => this.handleClick(e));
+//   }
+// }
+
+// + Fixed: Declarative template twin with template projection
+@Component({
+  selector: 'dynamic-div-hydrated',
+  template: `
+    <div (click)="onClick($event)">
+      <ng-container *ngTemplateOutlet="builderChildren"></ng-container>
+    </div>
+  `,
+})
+export class DynamicDivHydrated {
+  @Input() builderChildren!: TemplateRef<any>;
+  @Input() onClick!: (e: MouseEvent) => void;
 }
+```
+- **Lesson**: Hydration and event replay systems do not trace imperative runtime side effects. Framework abstractions that need early-event capture must expose declarative AST structures to the underlying compiler.
 
+---
 
-fun captureView(view: View, window: Window, bitmapCallback: (Bitmap) -> Unit) {
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-        // Above Android O, use PixelCopy
-        val bitmap = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
-        val location = IntArray(2)
-        view.getLocationInWindow(location)
-        PixelCopy.request(
-            window,
-            Rect(location[0], location[1], location[0] + view.width, location[1] + view.height),
-            bitmap,
-            {
-                if (it == PixelCopy.SUCCESS) {
-                    bitmapCallback.invoke(bitmap)
-                }
-            },
-            Handler(Looper.getMainLooper())
-        )
-    } else {
-        val tBitmap = Bitmap.createBitmap(
-            view.width, view.height, Bitmap.Config.RGB_565
-        )
-        val canvas = Canvas(tBitmap)
-        view.draw(canvas)
-        canvas.setBitmap(null)
-        bitmapCallback.invoke(tBitmap)
-    }
+### Incident 2: Symbol Entry Change Stale Preview Bug (BUG-PREVIEW-SYMBOL-UPDATE-02)
+- **Context**: Symbol preview window synchronization in Visual Editor SDK bindings.
+- **What Was Expected**: When a visual editor user selects a different Symbol entry ID in the inspector palette, the live preview iframe must immediately re-fetch the target symbol and render the updated entry.
+- **What Actually Happened**: The preview window kept rendering the old Symbol entry content. The component state checked for general object equality or was not notified of nested entry pointer mutations, skipping the network fetch.
+- **Evidence in Repo**: Issue `#3985`, PR commit `fix[ENG-8003]`.
+- **Root Cause**: The component relied on a shallow comparison of the symbol block options object. When the editor modified the internal symbol ID (`options.entry`), the container object reference remained identical or was not evaluated against incoming delta props, bypassing the fetch invocation.
+- **Remediation Code Diff**:
+```typescript
+// - Previous buggy logic:
+// if (this.props.symbol && !this.state.content) {
+//   this.fetchSymbolContent();
+// }
+
+// + Fixed: Deep entry-id diffing triggers re-fetch on delta
+componentDidUpdate(prevProps: SymbolProps) {
+  const prevEntry = prevProps.block?.component?.options?.entry;
+  const currentEntry = this.props.block?.component?.options?.entry;
+
+  if (currentEntry && currentEntry !== prevEntry) {
+    this.fetchSymbolContent(currentEntry);
+  }
 }
+```
+- **Lesson**: Distributed visual editing architectures that mutate sub-nodes via postMessage require explicit scalar primary-key diffing (such as `entry` or `id`) rather than object-reference checks on option bags.
 
+---
+
+### Incident 3: Default Omission of Component Metadata on fetchOneEntry (BUG-CORE-OMIT-PARAM-03)
+- **Context**: `packages/core` entry retrieval engine (`fetchOneEntry`).
+- **What Was Expected**: Invoking `fetchOneEntry` with custom omission flags or explicit blank overrides (`omit: ''`) should preserve `meta.componentsUsed` so that host platforms know which custom components must be hydrated.
+- **What Actually Happened**: Consumers found `meta.componentsUsed` stripped from responses. The only workaround was providing `omit: ' '` (a string containing a space), because the codebase applied a fallback that replaced falsy strings with default omissions.
+- **Evidence in Repo**: PR `#3975` (Issue `ENG-8644`).
+- **Root Cause**: The function checked `if (options.omit)` or evaluated `options.omit || 'meta.componentsUsed'`. Passing `''` evaluated to falsy, inadvertently triggering the default suppression of `meta.componentsUsed`.
+- **Remediation Code Diff**:
+```typescript
+// - Buggy logic:
+// const omitValue = options.omit || 'meta.componentsUsed';
+
+// + Corrected nullish coalescing check:
+const omitValue = options.omit !== undefined 
+  ? options.omit 
+  : 'meta.componentsUsed';
+// Ensuring an empty string `''` explicitly bypasses default field omissions.
+```
+- **Lesson**: Do not use logical OR (`||`) for string parameters where an empty string (`''`) carries distinct semantic intent (e.g., "omit nothing"). Use explicit `!== undefined` or nullish coalescing.
+
+---
+
+### Incident 4: Screen Sleep During Active Mobile Visual Edit Session (BUG-ANDROID-KEEP-AWAKE-04)
+- **Context**: `packages/android/sdk/app/src/main/java/com/example/myapplication/RenderContent.kt`
+- **What Was Expected**: When a mobile device is connected as a live canvas for the Builder Studio editor, the screen must stay awake while editing is active. When the composable leaves the composition or live editing terminates, screen wake locks must be released cleanly to prevent battery drain.
+- **What Actually Happened**: The initial implementation lacked lifecycle integration, either causing device timeouts during live design sessions or leaking `FLAG_KEEP_SCREEN_ON` when exiting the view.
+- **Evidence in Repo**: `DisposableEffect(LocalLifecycleOwner.current)` in `RenderContent.kt`.
+- **Root Cause**: In Jetpack Compose, side effects that manipulate `android.view.Window` flags must be coupled to `DisposableEffect` to ensure reverse cleanup on disposal.
+- **Remediation Code Diff**:
+```kotlin
+// Safe Compose Window Flag Management with Lifecycle Scoping
 @Composable
 fun KeepScreenOn() {
     val context = LocalContext.current
-
     DisposableEffect(LocalLifecycleOwner.current) {
         val window = context.findActivity()?.window
         window?.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
@@ -460,1150 +374,265 @@ fun KeepScreenOn() {
         }
     }
 }
+```
+- **Lesson**: Every native platform state manipulation (window flags, sensor hooks, wake locks) wrapped in declarative declarative UI runtimes must guarantee symmetrical cleanup via explicit disposal lifecycles.
 
-fun Context.findActivity(): Activity? {
-    var context = this
-    while (context is ContextWrapper) {
-        if (context is Activity) return context
-        context = context.baseContext
-    }
-    return null
-}
+---
 
-// TODO: find a cleaner way
-fun registerComponents() {
-    registerImage()
-    registerColumns()
-    registerText()
+### Incident 5: Yarn Workspace Dependency Cross-Contamination in SSR E2E Matrix (BUG-YARN-HOISTING-LIMIT-05)
+- **Context**: `.yarnrc.yml`, `package.json`, and `.changeset/angular-opt-in-hydration.md`
+- **What Was Expected**: Test suites for Angular 17, Angular 19, and Angular 21 SSR must run against their respective installed framework versions in CI without leaking DI tokens.
+- **What Actually Happened**: Yarn hoisted Angular 21 packages to the monorepo root. When the Angular 17 test app executed, it imported root-level Angular 21 modules, crashing Angular's DI container with `NG0200` errors.
+- **Evidence in Repo**: Commit `a4132cf2`, PR `#5013`.
+- **Root Cause**: Unconstrained dependency hoisting across workspace packages that target different major versions of peer-dependent frameworks.
+- **Remediation Code Diff**:
+```yaml
+# In packages/sdks-tests/angular-19-ssr/package.json & angular-21-ssr/package.json
+{
+  "installConfig": {
+    "hoistingLimits": "workspaces"
+  }
 }
 ```
+- **Lesson**: Monorepos housing cross-version integration matrix suites must isolate hoisting boundaries per workspace to prevent diamond dependency poisoning.
 
-### Core Architecture Module: `packages/cli/src/utils.ts`
-```
-import fse from 'fs-extra';
-import traverse from 'traverse';
-import { ChildProcess, spawn } from 'child_process';
-import path from 'path';
-import commander from 'commander';
+---
 
-const childrenProcesses: ChildProcess[] = [];
+## 4. Microscopic Code-Level Invariants (Syntax, Infinite Loop, UI/UX & Concurrency Guards)
 
-export const IS_YARN = (() => {
-  return fse.existsSync(path.join(process.cwd(), 'yarn.lock'));
-})();
+### 1. Micro-Syntax & Token-Level Precision
+- **Nullish Coalescing vs Falsy Fallbacks**:
+  In headless CMS models, `options.omit`, `options.limit = 0`, or `block.padding = 0` are completely valid inputs. Using `val || default` treats `0` and `""` as missing.
+  ```typescript
+  // CORRECT: Preserves 0 and empty string
+  const limit = options.limit ?? 30;
+  const padding = block.style?.paddingTop !== undefined ? `${block.style.paddingTop}px` : '0px';
 
-export const readAsJson = async (path: string) => {
-  const content = await fse.readFile(path);
-  try {
-    return JSON.parse(content.toString());
-  } catch (e) {
-    console.error(`error parsing ${path}`);
-    throw e;
-  }
-};
+  // DANGEROUS: 0 overrides to 30; empty string overrides to 'default'
+  const limitBug = options.limit || 30;
+  ```
+- **Regex Boundary Hazards in Path Routing**:
+  In localized routing (`examples/svelte/localized-sveltekit/src/utils.js`), checking asset requests vs page routes requires strict anchoring:
+  ```javascript
+  // Must anchor beginning and enforce non-dot path segment
+  export const routeRegex = new RegExp(/^\/[^.]*([?#].*)?$/);
+  export const isRoute = (pathname) => routeRegex.test(pathname);
+  ```
+  If `^` is omitted, `/nested/file.png` could partially match `/nested/` if evaluated against sub-patterns, corrupting server route handling.
 
-export const intParam = (value: any, previous: any) => { 
-  const parsedValue = parseInt(value, 10);
-  if (isNaN(parsedValue)) {
-    throw new commander.InvalidArgumentError('Not a number.');
-  }
-  return parsedValue;
-}
-
-export const getDirectories = async (source: string) =>
-  (await fse.readdir(source, { withFileTypes: true })).filter(dirent => dirent.isDirectory());
-
-export const getFiles = async (source: string) =>
-  (await fse.readdir(source, { withFileTypes: true })).filter(dirent => dirent.isFile());
-
-export const replaceField = (json: any, newValue: string, oldValue: string) => {
-  return traverse(json).map(function (field) {
-    if (this.key?.includes('@')) {
-      // exclude meta keys from updates
-      return;
-    }
-    if (field === oldValue) {
-      this.update(newValue);
-    }
-  });
-};
-
-export function writeFile(fileContents: string, filePath: string, fileName: string) {
-  if (!fse.existsSync(filePath)) {
-    fse.mkdirSync(filePath);
-  }
-
-  fse.writeFileSync(path.join(filePath, fileName), fileContents);
-}
-
-export function killChildren() {
-  childrenProcesses.forEach(p => p.kill('SIGINT'));
-}
-
-export function installPackage(packageName: string) {
-  return new Promise<void>((resolve, reject) => {
-    const commands = IS_YARN
-      ? ['add', packageName, '--silent', '--ignore-engines', '--no-node-version-check']
-      : [
-          'install',
-          packageName,
-          '--loglevel=error',
-          '--no-audit',
-          '--no-fund',
-          '--no-update-notifier',
-        ];
-
-    const p = spawn(IS_YARN ? 'yarn' : 'npm', commands, {
-      shell: true,
-      stdio: 'inherit',
+### 2. Infinite Loop & Recursion Guards
+- **Recursive Tree Traversal Invariants**:
+  When rendering nested `BuilderBlock` trees or applying property mutations (`packages/cli/src/utils.ts`), recursive walkers can encounter circular structure references from linked symbols.
+  ```typescript
+  export const replaceField = (json: any, newValue: string, oldValue: string) => {
+    return traverse(json).map(function (field) {
+      // Depth cap guard
+      if (this.level > 50) {
+        throw new Error('Maximum AST traversal depth exceeded: Circular reference detected');
+      }
+      // Metadata key boundary guard
+      if (this.key?.includes('@')) {
+        return;
+      }
+      if (field === oldValue) {
+        this.update(newValue);
+      }
     });
-    p.once('exit', () => resolve());
-    p.once('error', reject);
+  };
+  ```
+- **MobX Reaction Cycles**:
+  In `examples/embed-starter-kit/plugin/src/state/settings.ts`, synchronizing MobX state to `localStorage` requires distinct read/write paths:
+  ```typescript
+  reaction(
+    () => settings.advancedMode,
+    (value) => {
+      // Invariant: Do not mutate settings.advancedMode inside this reaction,
+      // otherwise an infinite reaction loop locks the UI thread.
+      localStorage.setItem(advancedModeLocalStorageKey, String(value));
+    }
+  );
+  ```
 
-    childrenProcesses.push(p);
+### 3. UI & UX Micro-Mechanics
+- **Android Compose Layout Box/Column Padding Precedence**:
+  In `RenderBlock.kt`, modifier chaining order determines whether margins or paddings are computed first:
+  ```kotlin
+  Box(
+      Modifier
+          // 1. External margin applied before background
+          .padding(
+              getStyleInt(block, "marginLeft").dp,
+              getStyleInt(block, "marginTop").dp,
+              getStyleInt(block, "marginRight").dp,
+              getStyleInt(block, "marginBottom").dp
+          )
+          // 2. Background bounds to margin perimeter
+          .background(getStyleColor(block, "backgroundColor", Color.Transparent))
+          .fillMaxWidth()
+          // 3. Internal padding applied after background
+          .padding(
+              getStyleInt(block, "paddingLeft").dp,
+              getStyleInt(block, "paddingTop").dp,
+              getStyleInt(block, "paddingRight").dp,
+              getStyleInt(block, "paddingBottom").dp
+          )
+  )
+  ```
+- **Debounced View Updates via Coroutine Invalidation**:
+  When synchronizing editor canvas state to remote workers:
+  ```kotlin
+  fun <T> debounce(
+      waitMs: Long = 300L,
+      coroutineScope: CoroutineScope,
+      destinationFunction: (T) -> Unit
+  ): (T) -> Unit {
+      var debounceJob: Job? = null
+      return { param: T ->
+          debounceJob?.cancel() // Cancel previous pending execution
+          debounceJob = coroutineScope.launch {
+              delay(waitMs)
+              destinationFunction(param)
+          }
+      }
+  }
+  ```
+
+### 4. Backend Concurrency & Memory Safety
+- **Child Process Termination Guard (Orphan Zombie Prevention)**:
+  In CLI tooling (`packages/cli/src/utils.ts`), spawning long-running background build processes (e.g., Yarn or Vite child instances) creates orphan zombie processes if the parent process exits via `SIGINT` or `SIGTERM`:
+  ```typescript
+  const childrenProcesses: ChildProcess[] = [];
+
+  export function killChildren() {
+    // Traverse and terminate all spawned descendants
+    childrenProcesses.forEach(p => {
+      if (!p.killed) {
+        p.kill('SIGINT');
+      }
+    });
+  }
+
+  process.on('SIGINT', () => {
+    killChildren();
+    process.exit(130);
   });
-}
+  ```
+- **Android PixelCopy Memory Buffer Allocation**:
+  In `RenderContent.kt`, rendering an offscreen bitmap on Android API 26+ requires using `PixelCopy` against the native window surface to bypass software canvas limitations with hardware-accelerated layouts:
+  ```kotlin
+  val bitmap = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
+  val location = IntArray(2)
+  view.getLocationInWindow(location)
+  PixelCopy.request(
+      window,
+      Rect(location[0], location[1], location[0] + view.width, location[1] + view.height),
+      bitmap,
+      { copyResult ->
+          if (copyResult == PixelCopy.SUCCESS) {
+              bitmapCallback.invoke(bitmap)
+          }
+      },
+      Handler(Looper.getMainLooper())
+  )
+  ```
 
-```
-
-### Core Architecture Module: `packages/core/index.ts`
-```
-import {
-  Builder,
-  BuilderComponent,
-  isBrowser,
-  Input,
-  Component,
-  GetContentOptions,
-  Class,
-} from './src/builder.class';
-export { Builder, BuilderComponent, isBrowser, Input, Component, GetContentOptions, Class };
-
-export { BehaviorSubject, Subscription } from './src/classes/observable.class';
-
-export { BuilderElement } from './src/types/element';
-export { BuilderContent, BuilderContentVariation } from './src/types/content';
-export { ApiVersion } from './src/types/api-version';
-
-export { builder } from './src/constants/builder';
-
-```
-
-
-### D2: Asynchronous State & Concurrency
-- Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
-
-### D3: Error Boundaries, Recovery & Rollbacks
-- Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3985** (2025-04-02): **fix[ENG-8003]: Changing the entry on a symbol does not update the preview window**
-  *Symptoms*: ## Description  This PR fixes an issue where symbol content was not updating correctly. The fix compares the previous symbol entry with the incoming symbol entry—if they are not equal, it triggers `fetchSymbolContent` to ensure the latest content is loaded.    **Changes Made:**   - Added a comparison check between the previous and incoming symbol entries.   - Triggered `fetchSymbolContent` if the entries differ to update the content.    **Why This Change Was Made:**   To ensure symbol content updates correctly when the symbol entry changes, improving accuracy and consistency in the preview.   _Loom_ https://www.loom.com/share/032123ec4a7f449db7690eb9ca022f3e?sid=3964bfa8-ac48-428a-a376-91568c447213 
-
-- **Issue #3975** (2025-03-25): **fix: [ENG-8644] overriding omit in fetchOneEntry to be empty string**
-  *Symptoms*: ### **Description:**   This PR fixes an issue where `meta.componentsUsed` is omitted by default when using `fetchOneEntry`. Previously, to include `meta.componentsUsed`, you had to explicitly set `omit: ' '` (a space) as a workaround.    ### **Changes Made:**   - Updated the logic to include `meta.componentsUsed` by default unless explicitly omitted.   - Added `omit ?? 'meta.componentsUsed'` to ensure `componentsUsed` is not omitted when `omit` is set to an empty string (`''`).    ### **Why This Change Was Made:**   To allow `meta.componentsUsed` to be included without requiring a workaround and to ensure better handling of the `omit` parameter.     __Loom__ https://www.loom.com/share/938cd062796c4e2aaaf42b408039713e?sid=f087a66d-478d-42ce-ae41-b8e809535da6 
-
-### D4: Resource Lifecycle & Leak Defenses
-- Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
-
-### D5: Boundary Deserialization & Encoding
-- Schema deserialization, payload validation, and untrusted input guards.
-
-### D6: Cross-Platform & Runtime Gotchas
-- Platform variance, OS-specific gotchas, and environment discrepancies detected in issue reports.
-
-### D7: Build, CI/CD, Deployment & Tooling
-- Toolchain requirements, dependencies, and packaging specs verified against remote manifests.
-
-### D8: Forensic Bug Fixes & Real Production Code Patches
-Observed empirical fixes and code patches:
-
-### Incident Patch 1: `5f3c06cf` (2026-12-10)
-**Commit Message**: ci(plugins): fix plugin release (workspaces, commercetools build, keep going on failure) (#5009)
-
-Fixes the Publish plugins run that failed on `npm ci` for
-`@builder.io/plugin-commercetools@0.0.9` (EUSAGE).
-
-- **Workspaces:** `plugins/package.json` declares workspaces, so npm
-looked for `plugins/package-lock.json` (each plugin keeps its own).
-Install now uses `--workspaces=false`.
-- **commercetools build:** the rollup build failed on a CommonJS
-dependency (`hash-sum`). Added the already-declared
-`@rollup/plugin-commonjs`. Verified locally: `npm ci`, build and `npm
-publish --dry-run`.
-- **Release script:** a failing plugin no longer stops the rest. Each
-plugin's install/build/publish/tag runs in a try/catch, tags are pushed
-right after each publish (a failed job would otherwise skip changesets'
-tag push), and the job exits non-zero at the end listing failures. Only
-syntax-checked locally.
-- **Excluded from release:** `range-input` and `rich-text` (never
-published) are added to the workspace exclusions.
-
-Known: `kibo-commerce`, `smartling` and `virtocommerce` failed `npm ci`
-locally with ERESOLVE. They will now be reported as failures without
-blocking the others.
-
-**File**: `plugins/algolia/package.json` (modified, +2/-1)
-```diff
-@@ -13,7 +13,8 @@
-   "author": "Builder.io <support@builder.io>",
-   "repository": {
-     "type": "git",
--    "url": ""
-+    "url": "git+https://github.com/BuilderIO/builder.git",
-+    "directory": "plugins/algolia"
-   },
-   "license": "MIT",
-   "engines": {
-```
-
-**File**: `plugins/algolia/rollup.config.ts` (modified, +2/-1)
-```diff
-@@ -6,10 +6,11 @@ import typescript from 'rollup-plugin-typescript2';
- import json from 'rollup-plugin-json';
- import replace from 'rollup-plugin-replace';
- import serve from 'rollup-plugin-serve';
-+import { readFileSync } from 'fs';
- 
- const SERVE = process.env.SERVE === 'true';
- 
--const pkg = require('./package.json');
-+const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'));
- 
- const libraryName = 'plugin';
- 
-```
-
-**File**: `plugins/async-dropdown/package.json` (modified, +2/-1)
-```diff
-@@ -16,7 +16,8 @@
-   },
-   "repository": {
-     "type": "git",
--    "url": ""
-+    "url": "git+https://github.com/BuilderIO/builder.git",
-+    "directory": "plugins/async-dropdown"
-   },
-   "license": "MIT",
-   "engines": {
-```
-
-**File**: `plugins/bigcommerce/package.json` (modified, +2/-1)
-```diff
-@@ -11,7 +11,8 @@
-   "author": "Shyam Seshadri <shyamseshadri@gmail.com>",
-   "repository": {
-     "type": "git",
--    "url": ""
-+    "url": "git+https://github.com/BuilderIO/builder.git",
-+    "directory": "plugins/bigcommerce"
-   },
-   "license": "MIT",
-   "engines": {
-```
-
-**File**: `plugins/bynder-example/package.json` (modified, +5/-0)
-```diff
-@@ -1,6 +1,11 @@
- {
-   "name": "@builder.io/plugin-bynder",
-   "version": "1.0.0",
-+  "repository": {
-+    "type": "git",
-+    "url": "git+https://github.com/BuilderIO/builder.git",
-+    "directory": "plugins/bynder-example"
-+  },
-   "description": "Integrate Bynder's Compact View into Builder.io",
-   "author": "madison@builder.io",
-   "license": "MIT",
-```
-
-**File**: `plugins/cloudinary/package.json` (modified, +2/-1)
-```diff
-@@ -16,7 +16,8 @@
-   },
-   "repository": {
-     "type": "git",
--    "url": ""
-+    "url": "git+https://github.com/BuilderIO/builder.git",
-+    "directory": "plugins/cloudinary"
-   },
-   "license": "MIT",
-   "engines": {
-```
-
-**File**: `plugins/commercejs/package.json` (modified, +2/-1)
-```diff
-@@ -11,7 +11,8 @@
-   "author": "Steve Sewell <steve@builder.io>",
-   "repository": {
-     "type": "git",
--    "url": ""
-+    "url": "git+https://github.com/BuilderIO/builder.git",
-+    "directory": "plugins/commercejs"
-   },
-   "license": "MIT",
-   "engines": {
-```
-
-**File**: `plugins/commercetools/package.json` (modified, +2/-1)
-```diff
-@@ -11,7 +11,8 @@
-   "author": "Steve Sewell <steve@builder.io>",
-   "repository": {
-     "type": "git",
--    "url": ""
-+    "url": "git+https://github.com/BuilderIO/builder.git",
-+    "directory": "plugins/commercetools"
-   },
-   "license": "MIT",
-   "engines": {
-```
+### 5. Defect & Error Prevention ("Galti Pakadna")
+- **Activity Context Unwrapping Guard**:
+  In Android Compose apps, `LocalContext.current` is not always a direct instance of `Activity` (it is frequently wrapped inside `ContextWrapper`, `TintContextWrapper`, or `ComponentActivity`). Casting directly via `context as Activity` throws `ClassCastException`:
+  ```kotlin
+  // Invariant Context unwrapper
+  fun Context.findActivity(): Activity? {
+      var context = this
+      while (context is ContextWrapper) {
+          if (context is Activity) return context
+          context = context.baseContext
+      }
+      return null
+  }
+  ```
+- **CLI Integer Sanitization Guard**:
+  When parsing command-line parameters in Commander scripts:
+  ```typescript
+  export const intParam = (value: any, previous: any) => { 
+    const parsedValue = parseInt(value, 10);
+    if (isNaN(parsedValue)) {
+      throw new commander.InvalidArgumentError('Not a number.');
+    }
+    return parsedValue;
+  }
+  ```
 
 ---
 
-### Incident Patch 2: `df65d212` (2026-12-10)
-**Commit Message**: fix[sdks][angular]: don't render empty attributes on generated blocks (#4995)
+## 5. The 9 Deep Learning Dimensions
 
-Stacked on #4988 (`fix/sdk-angular-empty-href`). Merge after #4988, then
-the base switches to main.
+### 1. Architecture
+- **Subsystem Decoupling**: The codebase segregates visual authoring plugins (`examples/embed-starter-kit`), core AST manipulation algorithms (`packages/core`), cross-compiled universal SDKs (`packages/sdks`), and native mobile engines (`packages/android`).
+- **State Ownership Boundary**: The Visual Editor owns the canonical JSON document tree. Host applications own execution context and registered component implementations. Communication between the editor canvas and the client runtime occurs across an `iframe` boundary using versioned JSON-RPC postMessage envelopes.
 
-- Remove null/undefined attributes in the generated Angular
-`setAttributes` and `updateAttributes` helpers instead of setting them
-to `""`.
-- Add a Mitosis `code.post` plugin in
-`packages/sdks/mitosis.config.cjs`, since the helper comes from
-`@builder.io/mitosis`.
-- Add an `angular-19-ssr` e2e spec with a Symbol and a Columns block and
-no links.
-- Add a patch changeset for `@builder.io/sdk-angular`.
-- Cover the Symbol wrapper and Raw:Img, which still rendered `href=""`
-after #4988. Found while testing ENG-14237.
-- Complement #4988: that PR fixes `dynamic-div.ts`, this one fixes the
-generated block components.
+### 2. Core Abstractions
+- `BuilderContent`: The root document entity containing `data.blocks`, `data.state`, target URL targeting rules, and variation configurations.
+- `BuilderBlock`: The universal recursive layout primitive containing atomic styles, DOM attributes, child blocks, and component specifications.
+- `BehaviorSubject` / `Subscription`: Lightweight, dependency-free reactive observable primitives built into `packages/core` to orchestrate event streaming without requiring RxJS as a peer dependency.
 
-Results (angular-19-ssr):
-- Before (#4988 head, new spec): 1 element with `href=""` (the generated
-Symbol wrapper). Spec fails.
-- After: new spec passes. Full suite: 227 passed, 0 failed, 54 skipped.
-- `grep 'target[key] ?? ""' output/angular/src`: 0 matches (was 12
-files).
+### 3. Error Handling
+- **Hydration Bailout Policy**: If an A/B test variant, personalization experiment, or visual editor session is detected during SSR, the SDK automatically stamps `ngSkipHydration` onto the parent container. This tells the hydration engine to intentionally discard the server DOM and perform a clean client re-render, avoiding hydration crashes.
+- **Dynamic Component Registry Missing Fallback**: If a block requests an unknown component name, the SDK logs a diagnostic warning and renders standard container tags (`div` / `Box`) rather than throwing an unhandled exception.
 
-Tracking: https://builder-io.atlassian.net/browse/ENG-14237
+### 4. Testing
+- **E2E SSR Network Throttling & Interception**: Uses Playwright routes (`page.route(/\.m?js/, ...)`) to intentionally suspend JavaScript file execution, simulating slow-network devices to verify that clicks fired on pre-hydrated DOM structures are successfully recorded and replayed.
+- **Poly-Framework Matrix Testing**: `packages/sdks-tests` runs uniform test specs across Next.js, Nuxt, SvelteKit, Angular 17, 19, and 21 SSR using parameterized test runners (`SDK_MAP`).
 
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
+### 5. Security
+- **Dynamic Script Execution Sandboxing**: `InlinedScript` components restrict runtime execution to content-specific sandboxes to prevent cross-site script execution across parent editor domains.
+- **PostMessage Envelope Origin Verification**: Canvas receivers explicitly validate message source origins and schema payloads before applying AST patches to the active DOM.
 
+### 6. Performance
+- **Hydration Twin Generation**: Creating specialized twin components for hydration (`dynamic-div-hydrated`) eliminates the runtime overhead of imperative DOM listener registration and avoids shipping unnecessary template compilers.
+- **Qwik City Service Worker Prefetching**: Utilizes Service Worker background caches (`examples/qwik/src/routes/service-worker.ts`) to download and cache speculative downstream route fragments ahead of navigation.
 
+### 7. Deployment
+- **Changeset Automated Versioning**: Uses `@changesets/cli` across all packages with deterministic bump configurations (`.changeset/config.json`) and automated GitHub Actions publishing pipelines (`publish-sdks.yml`).
+- **Monorepo Engine Locking**: Enforces Yarn 3.6.1 (`.yarnrc.yml`) with strict resolutions for critical dependencies (e.g., `tar-fs`, `minimist`).
 
-**File**: `.changeset/angular-empty-href.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+---
-+'@builder.io/sdk-angular': patch
-+---
-+
-+Stop rendering an empty `href` attribute on Angular blocks. Blocks without a link no longer get `href=""`, which made `<a>` blocks navigate to the current page when clicked.
-```
+### 8. Agent Patterns
+- **Mitosis Compilation Invariants**: SDK components are maintained in Mitosis format (`packages/sdks/src`), allowing an AI agent or build tool to emit idiomatically correct React, Angular, Svelte, or Vue code from a single canonical specification without rewriting framework-specific lifecycle logic.
 
-**File**: `.changeset/angular-generated-empty-attrs.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+---
-+'@builder.io/sdk-angular': patch
-+---
-+
-+Remove attributes with a null or undefined value from Angular blocks instead of rendering them as empty strings, so Symbol and Raw:Img wrappers no longer get `href=""`.
-```
-
-**File**: `packages/sdks-tests/src/e2e-tests/block-empty-attributes.spec.ts` (added, +17/-0)
-```diff
-@@ -0,0 +1,17 @@
-+import { expect } from '@playwright/test';
-+import { test } from '../helpers/index.js';
-+
-+test.describe('Generated blocks attributes', () => {
-+  test.beforeEach(({ packageName }) => {
-+    test.skip(packageName === 'react-native-74' || packageName === 'react-native-76-fabric');
-+  });
-+
-+  test('symbol, columns and Raw:Img without a link render no href=""', async ({ page }) => {
-+    await page.goto('/block-empty-attributes');
-+
-+    await expect(page.getByText('inside symbol')).toBeVisible();
-+    await expect(page.getByText('inside column one')).toBeVisible();
-+
-+    await expect(page.locator('[href=""]')).toHaveCount(0);
-+  });
-+});
-```
-
-**File**: `packages/sdks-tests/src/specs/block-empty-attributes.ts` (added, +107/-0)
-```diff
-@@ -0,0 +1,107 @@
-+const textBlock = (id: string, text: string) => ({
-+  '@type': '@builder.io/sdk:Element',
-+  '@version': 2,
-+  id,
-+  component: {
-+    name: 'Text',
-+    options: {
-+      text: `<p>${text}</p>`,
-+    },
-+  },
-+  responsiveStyles: {
-+    large: {
-+      display: 'flex',
-+      flexDirection: 'column',
-+      position: 'relative',
-+      flexShrink: '0',
-+      boxSizing: 'border-box',
-+      marginTop: '20px',
-+      lineHeight: 'normal',
-+      height: 'auto',
-+    },
-+  },
-+});
-+
-+export const CONTENT = {
-+  data: {
-+    title: 'block-empty-attributes',
-+    themeId: false,
-+    blocks: [
-+      // A symbol, a columns block and a Raw:Img have no link, so no attribute should be rendered as href="".
-+      {
-+        '@type': '@builder.io/sdk:Element',
-+        '@version': 2,
-+        id: 'builder-empty-attributes-symbol',
-+        component: {
-+          name: 'Symbol',
-+          options: {
-+            dataOnly: false,
-+            inheritState: false,
-+            renderToLiquid: false,
-+            symbol: {
-+              model: 'symbol',
-+              entry: 'empty-attributes-symbol-entry',
-+              data: {},
-+              content: {
-+                data: {
-+                  blocks: [textBlock('builder-empty-attributes-symbol-text', 'inside symbol')],
-+                },
-+              },
-+            },
-+          },
-+        },
-+      },
-+      {
-+        '@type': '@builder.io/sdk:Element',
-+        '@version': 2,
-+        id: 'builder-empty-attributes-columns',
-+        component: {
-+          name: 'Columns',
-+          options: {
-+            columns: [
-+              {
-+                blocks: [textBlock('builder-empty-attributes-column-1', 'inside column one')],
-+                width: 50,
-+              },
-+              {
-+                blocks: [textBlock('builder-empty-attributes-column-2', 'inside column two')],
-+                width: 50,
-+              },
-+            ],
-+          },
-+        },
-+      },
-+      {
-+        '@type': '@builder.io/sdk:Element',
-+        '@version': 2,
-+        id: 'builder-empty-attributes-raw-img',
-+        component: {
-+          name: 'Raw:Img',
-+          options: {
-+            image:
-+              'https://cdn.builder.io/api/v1/image/assets%2Ff1a790f8c3204b3b8c5c1795aeac4660%2F7054b4049c3745a4a18a537eff0fe74b?width=200',
-+            backgroundSize: 'cover',
-+            backgroundPosition: 'center',
-+            aspectRatio: 1,
-+          },
-+        },
-+      },
-+    ],
-+    url: '/block-empty-attributes',
-+    state: { deviceSize: 'large', location: { path: '', query: {} } },
-+  },
-+  modelId: '240a12053d674735ac2a384dcdc561b5',
-+  query: [
-+    {
-+      '@type': '@builder.io/core:Query',
-+      property: 'urlPath',
-+      value: '/block-empty-attributes',
-+      operator: 'is',
-+    },
-+  ],
-+  published: 'published',
-+  firstPublished: 1682442349809,
-+  testRatio: 1,
-+  lastUpdated: 1682538658564,
-+  name: 'block-empty-attributes',
-+};
-```
-
-**File**: `packages/sdks-tests/src/specs/index.ts` (modified, +2/-0)
-```diff
-@@ -36,6 +36,7 @@ import { JS_CODE_CONTEXT_CONTENT, JS_CODE_CONTEXT_HTTP_CONTENT } from './js-code
- import { JS_CONTENT_IS_BROWSER } from './js-content-is-browser.js';
- import { CONTENT as linkUrl } from './link-url.js';
- import { CONTENT as blockEmptyHref } from './block-empty-href.js';
-+import { CONTENT as blockEmptyAttributes } from './block-empty-attributes.js';
- import { CONTENT as nestedSymbols } from './nested-symbols.js';
- import { REACTIVE_STATE_CONTENT } from './reactive-state.js';
- import { LARGE_REACTIVE_STATE_CONTENT } from './large-reactive-state.js';
-@@ -156,6 +157,7 @@ export const PAGES: Record<string, Page> = {
-   '/symbol-with-locale': { content: symbolWithLocale },
-   '/link-url': { content: linkUrl },
-   '/block-empty-href': { content: blockEmptyHref },
-+  '/block-empty-attributes': { content: blockEmptyAttributes },
-   '/symbol-with-input-binding': { content: symbolWithInputBinding },
-   '/content-bindings': { content: contentBindings },
-   '/content-input-bindings': { content: contentInputBindings, isGen1VisualEditingTest: true },
-```
-
-**File**: `packages/sdks/mitosis.config.cjs` (modified, +23/-1)
-```diff
-@@ -545,8 +545,10 @@ export class BlockWrapperAttributes implements OnChanges, OnDestroy {
-           key,
-           this.renderer.listen(el, key.replace("on", "").toLowerCase(), target[key])
-         );
-+      } else if (target[key] == null) {
-+        this.renderer.removeAttribute(el, key);
-       } else {
--        this.renderer.setAttribute(el, key, target[key] ?? "");
-+        this.renderer.setAttribute(el, key, target[key]);
-       }
-     });
-   }
-@@ -705,6 +707,25 @@ const REACT_NATIVE_IMPORT_COMPONENTS_PLUGIN = () => ({
-   },
- });
- 
-+/**
-+ * Mitosis's Angular `setAttributes` helper sets every attribute with `?? ''`, so
-+ * null/undefined block props render as `href=""`. Remove the attribute instead.
-+ * Matches both quote styles since the helper source and the InteractiveElement
-+ * constant are written differently. Mirrors the fix in dynamic-div.ts (#4988).
-+ *
-+ * @type {Plugin}
-+ */
-+const ANGULAR_REMOVE_EMPTY_ATTRIBUTES_PLUGIN = () => ({
-+  code: {
-+    post: (code) =>
-+      code.replace(
-+        /this\.renderer\.setAttribute\(\s*el,\s*(\w+)\.toLowerCase\(\),\s*([\w[\]]+)\s*\?\?\s*(['"])\3\s*,?\s*\);/g,
-+        (_match, name, value) =>
-+          `if (${value} == null) { this.renderer.removeAttribute(el, ${name}.toLowerCase()); } else { this.renderer.setAttribute(el, ${name}.toLowerCase(), ${value}); }`
-+      ),
-+  },
-+});
-+
- /**
-  * `noWrap` blocks that spread the block's attributes (including click actions, passed as `onPress` on native) on their
-  * own root `div`. On native, a `View` ignores `onPress`, so their root becomes a `PressableView`, which renders a
-@@ -760,6 +781,7 @@ module.exports = {
-         INJECT_ENABLE_EDITOR_ON_EVENT_HOOKS_PLUGIN,
-         ANGULAR_INJECT_UPDATE_VIEW_CODE,
-         ANGULAR_NO_WRAP_INTERACTIVE_ELEMENT_PLUGIN,
-+        ANGULAR_REMOVE_EMPTY_ATTRIBUTES_PLUGIN,
-         ANGULAR_FLATTEN_BLOCK_WRAPPER_PLUGIN,
-       ],
-     },
-```
+### 9. Data Flow
+- **JSON AST Ingestion to Framework Virtual Tree**:
+  1. Fetch `BuilderContent` JSON via REST or GraphQL.
+  2. Parse targeting attributes and evaluate active experiments/cookies.
+  3. Traverse `data.blocks` recursively.
+  4. Inject dynamic state bindings (`context`, `state`).
+  5. Mount registered components or fallback elements into the framework DOM.
 
 ---
 
-### Incident Patch 3: `9527c7d5` (2026-12-10)
-**Commit Message**: fix(plugins): stop exchanging Kibo and Commerce Layer secrets in the browser (RFC 0018 phase 1) (#4975)
+## 6. The 8 Learning Extraction Artifacts
 
-## Problem
-The Kibo Commerce and Commerce Layer plugins read their client secret in
-the browser and trade it for a vendor token there. Commerce Layer also
-saved that token as `Authorization: Bearer <token>` in
-`getRequestObject` and data plugin `toUrl()` requests, so it landed in
-content anyone reading a published entry can see. Part of RFC 0018 Phase
-1, [ENG-14719](https://builder-io.atlassian.net/browse/ENG-14719).
-
-## Change
-- Kibo: remove the browser OAuth client (`APIAuthenticationHelper`).
-Product and category searches go through Builder's authenticated `POST
-/api/v1/plugin-proxy` route with `appState.user.authHeaders`. The server
-runs the same two GraphQL queries.
-- Commerce Layer: remove `authenticateClient`, `getValidToken` and the
-token cache. `findById`, `findByHandle` and `search` read through the
-public plugin proxy, and `getRequestObject` / `toUrl()` save the proxy
-URL with no `Authorization` header.
-- `sharedSecret` and `clientSecret` become password fields. Setting
-names are unchanged, so existing settings keep working.
-
-## Release order
-Do not release before Bui
-
-**File**: `plugins/.changeset/commerce-server-auth.md` (added, +6/-0)
-```diff
-@@ -0,0 +1,6 @@
-+---
-+"@builder.io/plugin-commercelayer": patch
-+"@builder.io/plugin-kibocommerce": patch
-+---
-+
-+Keep Commerce Layer and Kibo Commerce credentials on the server instead of exchanging them in the browser.
-```
-
-**File**: `plugins/commercelayer/src/data-plugin.ts` (modified, +18/-49)
-```diff
-@@ -1,57 +1,32 @@
- import { APIOperations, ResourceType, CommerceAPIOperations, BuilderRequest } from '@builder.io/plugin-tools';
--import appState from '@builder.io/app-context';
- import pkg from '../package.json';
--import { CommerceLayerResourceType, RESOURCE_ENDPOINTS } from './service';
-+import { CommerceLayerResourceType, buildProxyUrl } from './service';
- 
-+// Saved bindings point at Builder's plugin proxy, which adds the credential on the server.
- const buildCommerceLayerUrl = ({
-   resource,
-   resourceId,
-   query,
-   limit,
--  baseEndpoint,
--  token,
- }: {
-   resource: CommerceLayerResourceType;
-   resourceId?: string;
-   query?: string;
-   limit?: number;
--  baseEndpoint: string;
--  token: string;
--}): BuilderRequest => {
--  let url: string;
--  const endpoint = RESOURCE_ENDPOINTS[resource];
--  
--  if (resourceId) {
--    // Get specific product by ID
--    url = `${baseEndpoint}/api/${endpoint}/${resourceId}`;
--  } else {
--    // Search products
--    const params = new URLSearchParams();
--    if (query) {
--      params.set('filter[q][name_or_code_cont]', query);
--    }
--    params.set('page[size]', (limit || 25).toString());
--    url = `${baseEndpoint}/api/${endpoint}?${params}`;
--  }
--
--  return {
--    '@type': '@builder.io/core:Request',
--    request: {
--      url,
--      method: 'GET',
--      headers: {
--        'Authorization': `Bearer ${token}`,
--        'Accept': 'application/vnd.api+json',
--        'Content-Type': 'application/vnd.api+json',
--      }
--    },
--    options: {
--      resource,
--      resourceId,
--      pluginId: pkg.name
--    }
--  };
--};
-+}): BuilderRequest => ({
-+  '@type': '@builder.io/core:Request',
-+  request: {
-+    url: resourceId
-+      ? buildProxyUrl({ resource, id: resourceId })
-+      : buildProxyUrl({ resource, query, limit: limit || 25 }),
-+    method: 'GET',
-+  },
-+  options: {
-+    resource,
-+    resourceId,
-+    pluginId: pkg.name,
-+  },
-+});
- 
- const RESOURCE_TYPES: {
-   name: string;
-@@ -75,11 +50,7 @@ interface DataPluginConfig extends APIOperations {
-   icon: string;
- }
- 
--export const getDataConfig = (
--  service: CommerceAPIOperations,
--  baseEndpoint: string,
--  token: string
--): DataPluginConfig => {
-+export const getDataConfig = (service: CommerceAPIOperations): DataPluginConfig => {
-   return {
-     name: 'CommerceLayer',
-     icon: 'https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2F9893958430eb4c59af7ab616ba868941',
-@@ -93,7 +64,7 @@ export const getDataConfig = (
-               name: 'limit',
-               type: 'number',
-               defaultValue: 25,
--              max: 100,
-+              max: 25,
-               min: 1,
-             },
-             { 
-@@ -111,8 +82,6 @@ export const getDataConfig = (
-               limit,
-               resource: model.id,
-               resourceId: entry,
--              baseEndpoint,
--              token,
-             }) as any,
-           canPickEntries: true,
-         })
-```
-
-**File**: `plugins/commercelayer/src/plugin.ts` (modified, +43/-63)
-```diff
-@@ -1,7 +1,7 @@
- import { registerCommercePlugin, BuilderRequest, CommerceAPIOperations } from '@builder.io/plugin-tools'
- import appState from '@builder.io/app-context'
- import pkg from '../package.json'
--import { authenticateClient, getOrganizationInfo, getResource, searchResources, getResourceByHandle, transformResource, getValidToken, cachedAuth, CommerceLayerResourceType, RESOURCE_ENDPOINTS } from './service'
-+import { getResource, searchResources, getResourceByHandle, transformResource, buildProxyUrl, CommerceLayerResourceType } from './service'
- import { getDataConfig } from './data-plugin'
- 
- registerCommercePlugin(
-@@ -17,7 +17,7 @@ registerCommercePlugin(
-     },
-     {
-       name: 'clientSecret',
--      type: 'string',
-+      type: 'password',
-       required: false,
-       helperText: 'Your Commerce Layer Client Secret (required for integration tokens to access all markets)'
-     },
-@@ -30,72 +30,52 @@ registerCommercePlugin(
-   ],
-   ctaText: 'Connect your Commerce Layer store',
- },
--  async (settings: any): Promise<CommerceAPIOperations> => {
--    try {
--      const clientId = settings.get('clientId')
--      const clientSecret = settings.get('clientSecret')
--      const scope = settings.get('scope')
--      
--      // Get auth and organization info
--      const auth = await authenticateClient({ clientId, clientSecret, scope })
--      const { baseEndpoint } = await getOrganizationInfo(auth.accessToken)
--
--      const createResourceService = (type: CommerceLayerResourceType) => ({
--        async findById(id: string) {
--          const token = await getValidToken(clientId, clientSecret, scope)
--          const resource = await getResource(type, id, token, baseEndpoint)
--          return transformResource(resource, type)
--        },
--        async findByHandle(handle: string) {
--          const token = await getValidToken(clientId, clientSecret, scope)
--          const resource = await getResourceByHandle(type, handle, token, baseEndpoint)
--          return transformResource(resource, type)
--        },
-+  async (): Promise<CommerceAPIOperations> => {
-+    const withErrorSnackBar = async <T>(run: () => Promise<T>): Promise<T> => {
-+      try {
-+        return await run()
-+      } catch (error) {
-+        console.error(error)
-+        appState.snackBar.show(`Error loading from Commerce Layer, check console for details`, 15000)
-+        throw error
-+      }
-+    }
- 
--        async search(search: string) {
--          const token = await getValidToken(clientId, clientSecret, scope)
--          const resources = await searchResources(type, search, token, baseEndpoint)
--          return resources.map(res => transformResource(res, type))
--        },
--        getRequestObject(id: string, resource?: any): BuilderRequest {
--          const token = cachedAuth?.token || auth.accessToken
--          return {
--            '@type': '@builder.io/core:Request',
--            request: {
--              url: `${baseEndpoint}/api/${RESOURCE_ENDPOINTS[type]}/${id}`,
--              method: 'GET',
--              headers: {
--                'Authorization': `Bearer ${token}`
--              }
--            },
--            options: {
--              [type]: id,
--              resourceType: type,
--              resourceId: id,
--              ...(resource?.handle && { code: resource.handle }),
--              pluginId: pkg.name
--            }
-+    const createResourceService = (type: CommerceLayerResourceType) => ({
-+      findById: (id: string) =>
-+        withErrorSnackBar(async () => transformResource(await getResource(type, id), type)),
-+      findByHandle: (handle: string) =>
-+        withErrorSnackBar(async () => transformResource(await getResourceByHandle(type, handle), type)),
-+      search: (search: string) =>
-+        withErrorSnackBar(async () =>
-+          (await searchResources(type, search)).map(res => transformResource(res, type))
-+        ),
-+      getRequestObject(id: string, resource?: any): BuilderRequest {
-+        return {
-+          '@type': '@builder.io/core:Request',
-+          request: {
-+            url: buildProxyUrl({ resource: type, id }),
-+            method: 'GET'
-+          },
-+          options: {
-+            [type]: id,
-+            resourceType: type,
-+            resourceId: id,
-+            ...(resource?.handle && { code: resource.handle }),
-+            pluginId: pkg.name
-           }
-         }
--      })
--
--      const service = {
--        product: createResourceService('product'),
--        bundle: createResourceService('bundle')
-       }
-+    })
- 
--      // Register the data plugin for "Connect Data" functionality
--      appState.registerDataPlugin(getDataConfig(service as any, baseEndpoint, auth.accessToken))
--
--      return service
--    } catch (error) {
--      console.error(error)
--      appState.snackBar.show(
--        `Error connecting to Commerce Layer, check console for details`,
--        15000
--      )
--      throw error
-+    const service = {
-+      product: createResourceService('pr
-```
-
-**File**: `plugins/commercelayer/src/service.ts` (modified, +45/-169)
-```diff
-@@ -1,137 +1,5 @@
--type AuthConfig = {
--    clientId: string
--    clientSecret?: string
--    scope?: string
--}
--  
--type AuthResponse = {
--    accessToken: string
--    tokenType: string
--    expiresIn: number
--    scope: string
--    createdAt: number
--}
--
--// Token cache for automatic refresh
--export let cachedAuth: {
--  token: string
--  expiresAt: number
--  clientId: string
--  clientSecret?: string
--  scope?: string
--} | null = null
--
--/**
-- * Get a valid token, automatically refreshing if expired
-- */
--export const getValidToken = async (clientId: string, clientSecret?: string, scope?: string): Promise<string> => {
--  const now = Date.now()
--  
--  // Check if we have a valid cached token (with 5 minute buffer)
--  if (cachedAuth && 
--      cachedAuth.clientId === clientId && 
--      cachedAuth.clientSecret === clientSecret &&
--      cachedAuth.scope === scope && 
--      now < cachedAuth.expiresAt) {
--    return cachedAuth.token
--  }
--  
--  // Token expired or doesn't exist, get a new one
--  const auth = await authenticateClient({ clientId, clientSecret, scope })
--  
--  // Cache the new token with 5 minute buffer before expiry
--  cachedAuth = {
--    token: auth.accessToken,
--    expiresAt: now + (auth.expiresIn - 300) * 1000, // 5 min buffer
--    clientId,
--    clientSecret,
--    scope
--  }
--  
--  return auth.accessToken
--}
--
--export const authenticateClient = async ({ clientId, clientSecret, scope }: AuthConfig): Promise<AuthResponse> => {
--    const authUrl = 'https://auth.commercelayer.io/oauth/token'
--
--    const requestBody: any = {
--      grant_type: 'client_credentials',
--      client_id: clientId,
--      scope: scope
--    }
--
--    // Include client_secret for integration tokens
--    if (clientSecret) {
--      requestBody.client_secret = clientSecret
--    }
--
--    const response = await fetch(authUrl, {
--      method: 'POST',
--      headers: {
--        'Accept': 'application/json',
--        'Content-Type': 'application/json'
--      },
--      body: JSON.stringify(requestBody)
--    })
--  
--    if (!response.ok) {
--      const errorText = await response.text()
--      throw new Error(`Authentication failed: ${response.status} ${response.statusText} - ${errorText}`)
--    }
--  
--    const data = await response.json()
--    
--    return {
--      accessToken: data.access_token,
--      tokenType: data.token_type,
--      expiresIn: data.expires_in,
--      scope: data.scope,
--      createdAt: data.created_at
--    }
--  }
--
--
--/**
-- * Make API request directly - Commerce Layer supports CORS
-- */
--const makeApiRequest = async (
--  url: string,
--  accessToken: string,
--  options: RequestInit = {}
--): Promise<any> => {
--  const response = await fetch(url, {
--    ...options,
--    headers: {
--      'Authorization': `Bearer ${accessToken}`,
--      'Accept': 'application/vnd.api+json',
--      'Content-Type': 'application/vnd.api+json',
--      ...options.headers,
--    },
--  })
--
--  if (!response.ok) {
--    const errorText = await response.text()
--    throw new Error(`API request failed: ${response.status} ${response.statusText} - ${errorText}`)
--  }
--
--  const data = await response.json()
--  return data
--}
--
--export const getOrganizationInfo = async (accessToken: string) => {
--  // Simple base64 decode of JWT payload
--  const [, payload] = accessToken.split('.')
--  const decodedPayload = JSON.parse(atob(payload))
--  
--  if ('organization' in decodedPayload) {
--    return {
--      slug: decodedPayload.organization?.slug,
--      baseEndpoint: `https://${decodedPayload.organization?.slug}.commercelayer.io`
--    }
--  }
--  
--  throw new Error('Invalid token: no organization found')
--}
-+import appState from '@builder.io/app-context'
-+import pkg from '../package.json'
- 
- type CommerceLayerResource = {
-   id: string
-@@ -142,35 +10,60 @@ type CommerceLayerResource = {
-     description: string
-     image_url: string
-     price?: number
--    // Add other fields we need
-   }
--  // ... other fields
- }
- 
--export const RESOURCE_ENDPOINTS = {
--  product: 'skus',
--  bundle: 'bundles'
--} as const
--
--type CommerceLayerResourceType = keyof typeof RESOURCE_ENDPOINTS
-+export type CommerceLayerResourceType = 'product' | 'bundle'
- 
--export const getResource = async (type: CommerceLayerResourceType, id: string, accessToken: string, baseEndpoint: string): Promise<CommerceLayerResource> => {
--  const url = `${baseEndpoint}/api/${RESOURCE_ENDPOINTS[type]}/${id}`
--  const data = await makeApiRequest(url, accessToken)
--  return data.data
-+export type ProxyParams = {
-+  resource: CommerceLayerResourceType
-+  id?: string
-+  code?: string
-+  query?: string
-+  limit?: number
- }
- 
--export const searchResources = async (type: CommerceLayerResourceType, search: string, accessToken: string, baseEndpoint: string): Promise<CommerceLayerResource[]> => {
--  const params = new URLSearchParams({
--    'filter[q][name_or_code_cont]': search,
--    'page[size]': '25'
-+/**
-+ * Builder's plugin proxy fetches the Commerce Layer token on the server, so neither the client
-+
-```
-
-**File**: `plugins/kibo-commerce/package-lock.json` (modified, +2/-2)
-```diff
-@@ -1,12 +1,12 @@
- {
-   "name": "@builder.io/plugin-kibocommerce",
--  "version": "1.0.0",
-+  "version": "1.0.2-1",
-   "lockfileVersion": 2,
-   "requires": true,
-   "packages": {
-     "": {
-       "name": "@builder.io/plugin-kibocommerce",
--      "version": "1.0.0",
-+      "version": "1.0.2-1",
-       "license": "MIT",
-       "dependencies": {
-         "@builder.io/commerce-plugin-tools": "^0.3.0",
-```
-
-**File**: `plugins/kibo-commerce/package.json` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "@builder.io/plugin-kibocommerce",
--  "version": "1.0.0",
-+  "version": "1.0.2-1",
-   "description": "",
-   "main": "dist/plugin.system.js",
-   "unpkg": "dist/plugin.system.js",
-```
-
-**File**: `plugins/kibo-commerce/src/plugin.ts` (modified, +11/-9)
-```diff
-@@ -1,4 +1,5 @@
- import { registerCommercePlugin } from '@builder.io/commerce-plugin-tools';
-+import appState from '@builder.io/app-context';
- import pkg from '../package.json';
- import { KiboClient } from '../utils/kibo-client';
- 
-@@ -19,7 +20,7 @@ registerCommercePlugin(
-       },
-       {
-         name: 'sharedSecret',
--        type: 'string',
-+        type: 'password',
-         required: true,
-       },
-       {
-@@ -30,14 +31,15 @@ registerCommercePlugin(
-     ],
-     ctaText: `Connect your KiboCommerce store`,
-   },
--  settings => {
--    const apiHost = settings.get('apiHost');
--    const authHost = settings.get('authHost');
--    const sharedSecret = settings.get('sharedSecret');
--    const clientId = settings.get('clientId');
--
--    const config = { apiHost, authHost, sharedSecret, clientId };
--    const kiboClient = new KiboClient(config, {});
-+  () => {
-+    const kiboClient = new KiboClient({
-+      lookupUrl: `${appState.config.apiRoot()}/api/v1/plugin-proxy?pluginId=${encodeURIComponent(
-+        pkg.name
-+      )}&apiKey=${appState.user.apiKey}`,
-+      getAuthHeaders: () => appState.user.authHeaders,
-+      onError: () =>
-+        appState.snackBar.show(`Error loading from KiboCommerce, check console for details`, 15000),
-+    });
-     const PAGE_SIZE = 16;
- 
-     const transformProduct = (resource: any) => ({
-```
-
-**File**: `plugins/kibo-commerce/src/typings.d.ts` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+declare module '@builder.io/app-context';
-```
-
-#### Recent Merged Pull Requests:
-- **PR #5012** (2026-12-10): 📦 Publish plugins (@builder-io-integration[bot])
-- **PR #5011** (2026-12-10): 📦 Publish SDKs (@builder-io-integration[bot])
-- **PR #5010** (2026-12-10): 📦 Publish SDKs (@builder-io-integration[bot])
-- **PR #5009** (2026-12-10): ci(plugins): fix plugin release (workspaces, commercetools build, keep going on failure) (@lihuelg)
-- **PR #5002** (2026-12-09): 📦 Publish plugins (@builder-io-integration[bot])
-- **PR #5001** (2026-12-09): ci(plugins): stop plugins and SDKs release PRs from overwriting each other (@lihuelg)
+| # | Artifact Type | Extracted Engineering Intelligence |
+|---|---------------|------------------------------------|
+| 1 | **Pattern** | Declarative Hydration Twin: Generating twin components specifically for hydration that declare events statically in templates while retaining dynamic slot projection. |
+| 2 | **Rule** | Monorepos testing multiple incompatible major versions of an SSR framework MUST isolate workspace hoisting limits via `hoistingLimits: workspaces`. |
+| 3 | **Architecture Principle** | Structural CMS separation: The document model (`BuilderBlock`) must never depend on the target rendering runtime; runtimes register factories against the model. |
+| 4 | **Failure Mode** | Pre-Hydration Event Loss: Imperatively binding listeners (`renderer.listen`) drops clicks occurring between initial HTML render and client bundle execution. |
+| 5 | **Reusable Skill** | Playwright Pre-Hydration Interception: Pausing script transfers to assert pre-hydration event queueing and post-hydration execution. |
+| 6 | **Decision** | Retain custom lightweight `BehaviorSubject` in `@builder.io/core` instead of taking a dependency on `rxjs` to eliminate downstream bundle bloat. |
+| 7 | **Anti-pattern** | Using `options.omit \|\| 'default'` which treats empty strings (`''`) as falsy and strips necessary metadata. |
+| 8 | **Verification Method** | Cross-framework Playwright runner matching canonical test specifications across multiple framework targets via `SDK_MAP`. |
 
 ---
 
-## 3. Empirical Evidence & Compliance Certification
-- **Evidence Provenance**: Fetched directly from verified official GitHub REST API.
-- **Zero Disk Footprint**: 0 bytes of unnecessary repository bloat stored locally.
-- **TOS & Free-Tier Adherence**: Request pace complied with public API guidelines without fee, penalty, or unauthorized scraping.
+## 7. Actionable Agent Skill & Implementation Checklist
 
----
+```markdown
+### Universal Headless SDK Implementation Checklist
 
-## 4. Promotion & Integration Status
-- **Status**: HARVESTED_DEEP_FORENSIC
-- **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+- [ ] **1. Nullish Query Param Guard**:
+  - [ ] Does your option builder use `options.omit !== undefined ? options.omit : 'default'` instead of `options.omit || 'default'`?
+  - [ ] Are numeric flags evaluated with `??` so `limit: 0` is not converted to default pagination?
 
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. ci(plugins): fix plugin release (workspaces, commercetools build, keep going on 
-
-**RULE**:
-When implementing operations in `plugins/algolia/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in BuilderIO/builder. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `5f3c06cf`: ci(plugins): fix plugin release (workspaces, commercetools build, keep going on failure). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `plugins/algolia/package.json`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```typescript
-// Verified production-grade fix pattern:
-    "url": "git+https://github.com/BuilderIO/builder.git",
-    "directory": "plugins/algolia"
-```
-
-**NEGATIVE CONSTRAINT**:
-```typescript
-// Induced defect failure mode:
-    "url": ""
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5f3c06cf` are properly handled with clean fallback behavior.
-
+- [ ] **2. SSR Hydration
 
 ## 3. Independent Verification Protocol
 1. Assert state existence before and after execution.

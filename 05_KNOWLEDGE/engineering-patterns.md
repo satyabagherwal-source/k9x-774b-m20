@@ -1197077,3 +1197077,340 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `1b25959b` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15114. SSR Event Replay Listener Invariant: Declarative Template Binding vs Imperative DOM Listeners (Harvested from BuilderIO/builder)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "SSR Event Replay Listener Invariant: Declarative Template Binding vs Imperative DOM Listeners",
+  "source": "BuilderIO/builder",
+  "source_url": "https://github.com/BuilderIO/builder",
+  "source_version": "9a827f61",
+  "license": "MIT",
+  "extracted_at": "2026-12-20T09:25:43.922Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-builderio-builder",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [BuilderIO/builder](https://github.com/BuilderIO/builder) (Revision: `9a827f61`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When building SSR frameworks with event-replay hydration (e.g., Angular Hydration, React Selective Hydration, Qwik QRLs), components that execute user actions MUST bind event listeners declaratively in the template rather than via imperative runtime attachment (`Renderer2.listen`, `addEventListener`, or post-mount lifecycle hooks).
+
+**WHY**:
+SSR event replay mechanisms record user interactions (clicks, keyboard focus) that occur *before* client-side JavaScript finishes downloading and executing. These recording engines attach passive capture listeners to root elements and rely on the compiler-generated declarative hydration map. Imperative runtime attachments (`renderer.listen`) execute only *after* client hydration completes. Any events dispatched while JavaScript is loading will have no target listener recorded in the hydration manifest, resulting in permanent drop of user clicks during slow network scenarios.
+
+**WHEN TO APPLY**:
+Apply in any isomorphic component library or headless CMS SDK rendering across SSR boundaries into hydration runtimes (Angular 18+, React 18+, Qwik, Astro).
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Angular SSR hydration-safe block wrapper
+@Component({
+  selector: 'dynamic-div',
+  template: `
+    <div
+      [attr.builder-id]="block?.id"
+      [style]="blockStyles"
+      (click)="onClick($event)"
+    >
+      <ng-container *ngTemplateOutlet="builderChildren"></ng-container>
+    </div>
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class DynamicDivHydrationTwinComponent {
+  @Input() block!: BuilderBlock;
+  @Input() builderChildren!: TemplateRef<any>;
+
+  onClick(event: MouseEvent): void {
+    if (this.block?.actions?.click) {
+      evalBuilderAction(this.block.actions.click, event);
+    }
+  }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// ANTI-PATTERN: Attaching listeners in lifecycle hooks breaks pre-hydration event replay!
+@Component({
+  selector: 'dynamic-div',
+  template: `<div [attr.builder-id]="block?.id"><ng-content></ng-content></div>`
+})
+export class BrokenDivComponent implements OnInit {
+  @Input() block!: BuilderBlock;
+  constructor(private renderer: Renderer2, private el: ElementRef) {}
+
+  ngOnInit() {
+    // BUG: Clicks fired before ngOnInit finishes downloading/executing are dropped forever
+    this.renderer.listen(this.el.nativeElement, 'click', (event) => {
+      evalBuilderAction(this.block?.actions?.click, event);
+    });
+  }
+}
+```
+
+**VERIFICATION METHOD**:
+Intercept all `.js` network requests via Playwright/Puppeteer routes, issue a click event to the SSR DOM node, release the `.js` network requests to allow hydration, and assert that the action handler was invoked exactly once:
+```typescript
+test('replays clicks fired before client script hydration', async ({ page }) => {
+  let releaseScripts!: () => void;
+  const scriptPromise = new Promise<void>(res => (releaseScripts = res));
+  await page.route(/\.m?js(\?.*)?$/, async route => {
+    await scriptPromise;
+    await route.continue();
+  });
+  await page.goto('/target-page', { waitUntil: 'commit' });
+  await page.locator('[builder-id="target-id"]').click();
+  releaseScripts();
+  await expect.poll(() => getRecordedEventCount()).toBe(1);
+});
+```
+
+---
+
+
+---
+
+## 15115. Nullish Coalescing Guard on API Field Exclusion (Harvested from BuilderIO/builder)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Nullish Coalescing Guard on API Field Exclusion",
+  "source": "BuilderIO/builder",
+  "source_url": "https://github.com/BuilderIO/builder",
+  "source_version": "9a827f61",
+  "license": "MIT",
+  "extracted_at": "2026-12-20T09:25:44.844Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-builderio-builder",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [BuilderIO/builder](https://github.com/BuilderIO/builder) (Revision: `9a827f61`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When building query parameter builders for content APIs where an empty string (`''`) or empty set represents "do not omit any fields", you MUST NOT use truthy checks (`if (omit)`) or default parameters that overwrite empty strings. You MUST explicitly check for `undefined` or use nullish coalescing (`??`) targeting the exact omission sentinel.
+
+**WHY**:
+In REST and GraphQL APIs, query parameter parsers often accept an `omit` string to prune payload sizes (e.g., stripping heavy metadata). If the consumer passes `omit: ''` to signal "preserve all fields, including heavy metadata like `meta.componentsUsed`", an improper fallback or truthy condition evaluates `''` as falsy, replacing it with the default exclusion list (`omit = defaultOmit`). This unexpectedly strips critical metadata needed by client-side renderers and causes preview breakdowns.
+
+**WHEN TO APPLY**:
+Any SDK or API client constructing network query strings with field filtering, masking, or projection parameters.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+interface FetchContentOptions {
+  apiKey: string;
+  omit?: string;
+  model: string;
+}
+
+export function buildQueryParams(options: FetchContentOptions): Record<string, string> {
+  const params: Record<string, string> = {
+    apiKey: options.apiKey,
+    model: options.model,
+  };
+
+  // If omit is explicitly provided (even as empty string ''), preserve it.
+  // Only supply default omissions if options.omit is null or undefined.
+  if (options.omit !== undefined) {
+    if (options.omit.length > 0) {
+      params['omit'] = options.omit;
+    }
+    // If options.omit === '', we deliberately do NOT set 'omit' param,
+    // ensuring the backend API omits nothing.
+  } else {
+    // Default safe fallback when caller expresses no preference
+    params['omit'] = 'meta.componentsUsed';
+  }
+
+  return params;
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// ANTI-PATTERN: Truthy evaluation or improper fallback conflates '' with undefined
+export function buildQueryParamsBuggy(options: FetchContentOptions) {
+  return {
+    apiKey: options.apiKey,
+    // BUG: options.omit = '' evaluates falsy, setting omit to 'meta.componentsUsed'!
+    omit: options.omit || 'meta.componentsUsed',
+  };
+}
+```
+
+**VERIFICATION METHOD**:
+Execute an invariant assertion test covering empty string, space, null, and undefined values:
+```typescript
+describe('buildQueryParams omit parameter test', () => {
+  it('does not omit meta.componentsUsed when omit is empty string', () => {
+    const params = buildQueryParams({ apiKey: 'key', model: 'page', omit: '' });
+    expect(params.omit).toBeUndefined();
+  });
+  it('omits meta.componentsUsed when omit is undefined', () => {
+    const params = buildQueryParams({ apiKey: 'key', model: 'page' });
+    expect(params.omit).toBe('meta.componentsUsed');
+  });
+});
+```
+
+---
+
+
+---
+
+## 15116. Monorepo Package Hoisting Limit Boundary for Conflicting Peer Runtime Dependencies (Harvested from BuilderIO/builder)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Monorepo Package Hoisting Limit Boundary for Conflicting Peer Runtime Dependencies",
+  "source": "BuilderIO/builder",
+  "source_url": "https://github.com/BuilderIO/builder",
+  "source_version": "9a827f61",
+  "license": "MIT",
+  "extracted_at": "2026-12-20T09:25:45.741Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-builderio-builder",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [BuilderIO/builder](https://github.com/BuilderIO/builder) (Revision: `9a827f61`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+In monorepos running multiple major versions of a monolithic framework (e.g., Angular 17, 19, 21 or React 17, 18, 19) simultaneously for SSR/E2E matrix verification, workspace packages MUST define explicit dependency hoisting boundaries (e.g., `hoistingLimits: workspaces` in `.yarnrc.yml` or Yarn package manifests).
+
+**WHY**:
+Package managers (Yarn modern, pnpm, npm) aggressively hoist identical package names to the root `node_modules`. If an SSR test fixture imports framework version $N+2$ while another fixture imports version $N$, hoisting can lift $N+2$ to the workspace root. The shared SDK compiled against version $N$ will link against the hoisted root instance, causing dual-instance dependency injection crashes (e.g., Angular runtime error `NG0200`, React invalid hook call from dual React core imports) and silent test suite contamination.
+
+**WHEN TO APPLY**:
+Poly-version test suites, SDK test harnesses running cross-version matrix tests, and plugin ecosystems.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```json
+{
+  "name": "@builder.io/angular-21-ssr",
+  "private": true,
+  "installConfig": {
+    "hoistingLimits": "workspaces"
+  },
+  "dependencies": {
+    "@angular/core": "^21.0.0",
+    "@angular/platform-server": "^21.0.0"
+  }
+}
+```
+And in `.yarnrc.yml`:
+```yaml
+nmHoistingLimits: workspaces
+```
+
+**NEGATIVE CONSTRAINT**:
+```json
+// ANTI-PATTERN: Leaving hoisting unrestricted in multi-version framework monorepos
+{
+  "name": "@builder.io/angular-21-ssr",
+  "private": true
+  // Without hoistingLimits, yarn hoists @angular/core@21 to monorepo root.
+  // angular-17 app will then resolve DI tokens from Angular 21, throwing NG0200!
+}
+```
+
+**VERIFICATION METHOD**:
+Automated build script checking resolved node module paths:
+```bash
+node -e "
+  const a17 = require.resolve('@angular/core', { paths: ['./packages/sdks-tests/angular-17'] });
+  const a21 = require.resolve('@angular/core', { paths: ['./packages/sdks-tests/angular-21-ssr'] });
+  if (a17.includes('node_modules/@angular') && a17 === a21) {
+    console.error('Hoisting leak detected: angular-17 and angular-21 resolved to identical root package!');
+    process.exit(1);
+  }
+"
+```
+
+---

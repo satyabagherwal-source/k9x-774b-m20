@@ -20564,3 +20564,5 @@
 | `CYCLE-20261220-4QER` | `2026-12-20T08:29:31.443Z` | `salvo-rs/salvo` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15110, Rule 15111, Rule 15112` | Yes (`72effd36...`) |
 | `CYCLE-20261220-62JG` | `2026-12-20T08:30:33.820Z` | `keybase/client` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15113` | Yes (`c18da3df...`) |
 | `CYCLE-2026-12-20-PROJ-EVOLVE` | `2026-12-20T08:31:12.245Z` | `salvo-rs-salvo` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-B83BB22A` [Domain H] | Yes (`7d6ad991...`) |
+| `CYCLE-20261220-52S1` | `2026-12-20T09:25:46.705Z` | `BuilderIO/builder` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15114, Rule 15115, Rule 15116` | Yes (`797f554c...`) |
+| `CYCLE-2026-12-20-PROJ-EVOLVE` | `2026-12-20T09:26:28.891Z` | `builderio-builder` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-CC5F79BA` [Domain H] | Yes (`a4bb6197...`) |

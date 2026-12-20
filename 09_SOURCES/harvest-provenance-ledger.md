@@ -20597,3 +20597,5 @@ Every entry in this ledger must capture:
 | `learn-github-salvo-rs-salvo` | `https://github.com/salvo-rs/salvo` | `e40971dd` | Multi-dimensional audit evidence | 2026-12-20T08:29:31.448Z |
 | `learn-github-keybase-client` | `https://github.com/keybase/client` | `1b25959b` | Multi-dimensional audit evidence | 2026-12-20T08:30:33.826Z |
 | `learn-dom-h-b83bb22a` | `project://salvo-rs-salvo` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md` | 2026-12-20T08:31:12.245Z |
+| `learn-github-builderio-builder` | `https://github.com/BuilderIO/builder` | `9a827f61` | Multi-dimensional audit evidence | 2026-12-20T09:25:46.711Z |
+| `learn-dom-h-cc5f79ba` | `project://builderio-builder` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/builderio-builder-learnings.md` | 2026-12-20T09:26:28.891Z |

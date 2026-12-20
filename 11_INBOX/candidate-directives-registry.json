@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T09:08:14.268Z",
+  "last_updated": "2026-12-20T09:26:35.728Z",
   "directives": [
     {
       "id": "CD-001",
@@ -268,15 +268,15 @@
       "learning_id": "learn-huggingface-hf-deepseek-ai-deepseek-r1-mv3ov1f6"
     },
     {
-      "id": "CD-YP7G",
+      "id": "CD-535C",
       "directive_title": "The 8 Learning Extraction Artifacts",
-      "source_type": "automated_harvester_candidate",
-      "source_repo": "moonshotai/Kimi-K3",
-      "source_commit": "hf-moonshota",
-      "date_staged": "2026-10-11",
-      "status": "STAGED_FOR_VERIFICATION",
-      "reason": "Missing mandatory **WHY** technical rationale",
-      "learning_id": "learn-huggingface-hf-moonshotai-kimi-k3-mv3oyp5u"
+      "source_repo": "BuilderIO/builder",
+      "source_commit": "9a827f61",
+      "staged_file": "11_INBOX/candidate-directives/CD-535C-the-8-learning-extraction-artifacts.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence (VAGUE_APPLICABILITY_SCOPE: Lacks explicit applicability conditions (WHEN TO APPLY); WHY: Missing technical rationale and root-cause justification; WHEN TO APPLY: Missing explicit triggering conditions)",
+      "date_staged": "2026-12-20",
+      "domain_letter": "M"
     },
     {
       "id": "CD-YP7G",
@@ -158830,11 +158830,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-IE1I",
+      "id": "CD-64LR",
       "directive_title": "variables): keep overflowing variant columns reachable in the variables panel",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-IE1I-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-64LR-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-20",
@@ -169983,11 +169983,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-X5KE",
+      "id": "CD-62RV",
       "directive_title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "source_repo": "zseven-w-op-studio-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-X5KE-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-62RV-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-20",
@@ -170965,6 +170965,84 @@
       "source_repo": "zvec-ai-zvec-grep",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-3AE0D9-benchmarks-remove-aacr-from-retrieval-on.md",
+      "staged_date": "2026-12-20"
+    },
+    {
+      "id": "CD-52TI",
+      "directive_title": "The 8 Learning Extraction Artifacts",
+      "source_type": "automated_harvester_candidate",
+      "source_repo": "BuilderIO/builder",
+      "source_commit": "9a827f61",
+      "date_staged": "2026-12-20",
+      "status": "STAGED_FOR_VERIFICATION",
+      "reason": "Missing mandatory **WHY** technical rationale",
+      "learning_id": "learn-github-builderio-builder",
+      "candidateDomain": "M",
+      "candidateDomainName": "Feedback & Evolution Intelligence",
+      "secondaryDomains": [],
+      "classificationConfidence": 0.6,
+      "intendedFolder": "05_KNOWLEDGE",
+      "intendedPath": "05_KNOWLEDGE/engineering-patterns.md",
+      "isUntrusted": false
+    },
+    {
+      "id": "CD-5ZUC",
+      "directive_title": "SSR Event Replay Listener Invariant: Declarative Template Binding vs Imperative DOM Listeners",
+      "source_repo": "builderio-builder-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-5ZUC-ssr-event-replay-listener-invariant-declarative-template-binding-vs-imperative-d.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-20",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-5ZUD",
+      "directive_title": "Monorepo Package Hoisting Limit Boundary for Conflicting Peer Runtime Dependencies",
+      "source_repo": "builderio-builder-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-5ZUD-monorepo-package-hoisting-limit-boundary-for-conflicting-peer-runtime-dependenci.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-20",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-440B04",
+      "directive_title": "Symbol Entry Change Stale Preview Bug (BUG-PREVIEW-SYMBOL-UPDATE-02)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "builderio-builder",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-440B04-symbol-entry-change-stale-preview-bug-bu.md",
+      "staged_date": "2026-12-20"
+    },
+    {
+      "id": "CD-5ZUD",
+      "directive_title": "Nullish Coalescing Guard on API Field Exclusion",
+      "source_repo": "builderio-builder-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-5ZUD-nullish-coalescing-guard-on-api-field-exclusion.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-20",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-3D60BC",
+      "directive_title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-op-studio",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-3D60BC-agent-give-the-darwin-x64-plugin-smoke-a.md",
+      "staged_date": "2026-12-20"
+    },
+    {
+      "id": "CD-REV-78214E",
+      "directive_title": "variables): keep overflowing variant columns reachable in the variables panel",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-78214E-variables-keep-overflowing-variant-colum.md",
       "staged_date": "2026-12-20"
     }
   ]
