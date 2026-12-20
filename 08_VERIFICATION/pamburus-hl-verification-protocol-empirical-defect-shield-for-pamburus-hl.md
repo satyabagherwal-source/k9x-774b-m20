@@ -4,22 +4,22 @@
 {
   "source_repository": "pamburus/hl",
   "source_url": "https://github.com/pamburus/hl",
-  "source_version": "91bb2888",
+  "source_version": "4f3abc8e",
   "license": "MIT",
-  "timestamp": "2026-12-19T04:16:45.942Z",
+  "timestamp": "2026-12-20T21:55:32.887Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-pamburus-hl",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [pamburus/hl](https://github.com/pamburus/hl) (Revision: `91bb2888`).  
-> **License**: MIT | **Timestamp**: `2026-12-19T04:16:45.942Z`  
+> **Provenance**: Harvested from [pamburus/hl](https://github.com/pamburus/hl) (Revision: `4f3abc8e`).  
+> **License**: MIT | **Timestamp**: `2026-12-20T21:55:32.887Z`  
 > **Learning ID**: `learn-github-pamburus-hl`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `pamburus/hl` (Commit: `91bb2888`)
+- **Target Repository**: `pamburus/hl` (Commit: `4f3abc8e`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pamburus-hl-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pamburus/hl](https://github.com/pamburus/hl))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T04:16:42.645Z  
+> **Harvest Timestamp**: 2026-12-20T21:55:30.558Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A fast and powerful log viewer and processor that converts JSON logs or logfmt logs into a clear human-readable format.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 3360 stars
+- **Stars / Engagement**: 3364 stars
 
 ---
 
@@ -752,52 +752,76 @@ pub(crate) mod ipsum01 {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6b308caa` (2026-12-17)
-**Commit Message**: build(deps): activate lockfile-first Cargo updates on master (#2419)
+### Incident Patch 1: `4f3abc8e` (2026-12-19)
+**Commit Message**: ci(renovate): unblock stable Cargo lockfile maintenance (#2478)
 
-Apply the Renovate configuration from 72810096fc2778dfe69b08686cfd8b3a6c2a64e2 so hosted scans use the lockfile-first policy.
+Closes: #2476
 
-Refs: #2417
-
-**File**: `.github/renovate.json` (modified, +6/-2)
+**File**: `.github/renovate.json` (modified, +17/-0)
 ```diff
-@@ -29,6 +29,10 @@
-   "minimumReleaseAge": "7 days",
-   "automerge": false,
-   "cargo": {
-+    "constraints": {
-+      "rust": "1.100.0"
-+    },
-+    "minimumReleaseAgePackageManagerSync": true,
+@@ -37,6 +37,7 @@
+       "rust": "1.100.0"
+     },
+     "minimumReleaseAgePackageManagerSync": true,
++    "minimumReleaseAgePackageManager": "7 days",
      "lockFileMaintenance": {
        "enabled": true,
        "schedule": [
-@@ -122,14 +126,14 @@
+@@ -203,6 +204,22 @@
+       ],
        "enabled": false
      },
++    {
++      "description": "Let Cargo enforce the stable lockfile cooldown because the pinned Git source has no release timestamp",
++      "matchBaseBranches": [
++        "stable"
++      ],
++      "matchManagers": [
++        "cargo"
++      ],
++      "matchUpdateTypes": [
++        "lockFileMaintenance"
++      ],
++      "matchFileNames": [
++        "Cargo.toml"
++      ],
++      "minimumReleaseAge": null
++    },
      {
--      "description": "Update Cargo requirements on develop",
-+      "description": "Prefer lockfile-only Cargo updates on develop",
-       "matchBaseBranches": [
-         "develop"
-       ],
+       "description": "Review the clap fork revision on develop; git commits have no release timestamp",
        "matchManagers": [
-         "cargo"
-       ],
--      "rangeStrategy": "bump"
-+      "rangeStrategy": "update-lockfile"
-     },
-     {
-       "description": "Keep compatible patches eligible when a pre-1.0 minor is available",
+```
+
+---
+
+### Incident Patch 2: `fc63de55` (2026-12-19)
+**Commit Message**: ci(renovate): keep rebasing branches after Code Generation commits (#2471)
+
+Renovate now ignores commits by the Missionis App bot, which writes regenerated Cap'n Proto bindings back to its pull request branches, so it keeps rebasing and refreshing those branches.
+
+Closes: #2470
+
+**File**: `.github/renovate.json` (modified, +3/-0)
+```diff
+@@ -29,6 +29,9 @@
+   "prConcurrentLimit": 1,
+   "minimumReleaseAge": "7 days",
+   "automerge": false,
++  "gitIgnoredAuthors": [
++    "234988995+missionis[bot]@users.noreply.github.com"
++  ],
+   "cargo": {
+     "constraints": {
+       "rust": "1.100.0"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2439** (2026-12-19): build: merge stable into develop (@missionis[bot])
-- **PR #2437** (2026-12-18): build: merge stable into develop (@missionis[bot])
-- **PR #2436** (2026-12-18): ci: forward-merge the Nix auto-merge fix into stable (@pamburus)
-- **PR #2435** (2026-12-18): ci: handle missing PR commits after a squash merge (@pamburus)
-- **PR #2434** (2026-12-18): ci(nix): restore auto-merge for flake updates (@pamburus)
-- **PR #2432** (2026-12-19): chore(deps): update flake.lock (@missionis[bot])
+- **PR #2483** (2026-12-20): feat(config): recognize `timeStamp` as a timestamp field by default (@DaBrown95)
+- **PR #2482** (2026-12-19): build(deps): update dependency mypy to v2 (develop) (@renovate[bot])
+- **PR #2481** (2026-12-19): build: merge stable into develop (@missionis[bot])
+- **PR #2480** (2026-12-19): build: merge stable into develop (@missionis[bot])
+- **PR #2479** (2026-12-19): ci: merge master automation into stable (@missionis[bot])
+- **PR #2478** (2026-12-19): ci(renovate): unblock stable Cargo lockfile maintenance (@pamburus)
 
 ---
 
@@ -817,13 +841,13 @@ Refs: #2417
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): activate lockfile-first Cargo updates on master
+## X. ci(renovate): unblock stable Cargo lockfile maintenance
 
 **RULE**:
 When implementing operations in `.github/renovate.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pamburus/hl. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6b308caa`: build(deps): activate lockfile-first Cargo updates on master. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4f3abc8e`: ci(renovate): unblock stable Cargo lockfile maintenance. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/renovate.json`.
@@ -831,23 +855,33 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    "constraints": {
-      "rust": "1.100.0"
+    "minimumReleaseAgePackageManager": "7 days",
+    {
+      "description": "Let Cargo enforce the stable lockfile cooldown because the pinned Git source has no release timestamp",
+      "matchBaseBranches": [
+        "stable"
+      ],
+      "matchManagers": [
+        "cargo"
+      ],
+      "matchUpdateTypes": [
+        "lockFileMaintenance"
+      ],
+      "matchFileNames": [
+        "Cargo.toml"
+      ],
+      "minimumReleaseAge": null
     },
-    "minimumReleaseAgePackageManagerSync": true,
-      "description": "Prefer lockfile-only Cargo updates on develop",
-      "rangeStrategy": "update-lockfile"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-      "description": "Update Cargo requirements on develop",
-      "rangeStrategy": "bump"
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6b308caa` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4f3abc8e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

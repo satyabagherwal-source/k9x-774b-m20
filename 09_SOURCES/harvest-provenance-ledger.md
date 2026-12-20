@@ -20669,3 +20669,5 @@ Every entry in this ledger must capture:
 | `learn-github-t8y2-dbx` | `https://github.com/t8y2/dbx` | `17fdff80` | Multi-dimensional audit evidence | 2026-12-20T21:14:11.812Z |
 | `learn-github-sqldelight-sqldelight` | `https://github.com/sqldelight/sqldelight` | `520a0604` | Multi-dimensional audit evidence | 2026-12-20T21:28:21.074Z |
 | `learn-github-agent-of-empires-agent-of-empires` | `https://github.com/agent-of-empires/agent-of-empires` | `75582d9e` | Multi-dimensional audit evidence | 2026-12-20T21:43:09.961Z |
+| `learn-github-pamburus-hl` | `https://github.com/pamburus/hl` | `4f3abc8e` | Multi-dimensional audit evidence | 2026-12-20T21:55:32.529Z |
+| `learn-github-kotest-kotest` | `https://github.com/kotest/kotest` | `791f7a2e` | Multi-dimensional audit evidence | 2026-12-20T21:55:37.402Z |

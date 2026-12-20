@@ -6783,10 +6783,10 @@
     "repository": "kotest/kotest",
     "platform": "github",
     "sourceUrl": "https://github.com/kotest/kotest",
-    "sourceVersion": "e93e7636",
+    "sourceVersion": "791f7a2e",
     "license": "Apache-2.0",
-    "contentHash": "c66d2764462c400816711dede4fb6fe7e1e34eb9089d3a554ccdb4ec5c009ada",
-    "lastHarvestedAt": "2026-12-17T11:43:35.707Z",
+    "contentHash": "f0af3d1a8dc44fd63585f589f33af6434caa993f9ad46b554f7ed7cf440ee1a0",
+    "lastHarvestedAt": "2026-12-20T21:55:37.402Z",
     "learningId": "learn-github-kotest-kotest"
   },
   "projectcontour-contour": {
@@ -7473,10 +7473,10 @@
     "repository": "pamburus/hl",
     "platform": "github",
     "sourceUrl": "https://github.com/pamburus/hl",
-    "sourceVersion": "91bb2888",
+    "sourceVersion": "4f3abc8e",
     "license": "MIT",
-    "contentHash": "5bb0e216bd9c0f2f9d1034cbf3413dd202a76c71dcfe7a904d39e9e717a3d3d9",
-    "lastHarvestedAt": "2026-12-19T04:16:45.243Z",
+    "contentHash": "c077dae04fbc64202d666ff50cb8a6e1d53212c2ae68dfbf73e3936eda77a9f0",
+    "lastHarvestedAt": "2026-12-20T21:55:32.529Z",
     "learningId": "learn-github-pamburus-hl"
   },
   "linkwarden-linkwarden": {

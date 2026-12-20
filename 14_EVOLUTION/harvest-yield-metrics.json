@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T21:43:09.969Z",
-  "total_cycles_completed": 19382,
-  "total_learnings_persisted": 19382,
-  "total_rules_promoted": 16409,
+  "last_updated": "2026-12-20T21:55:37.408Z",
+  "total_cycles_completed": 19384,
+  "total_learnings_persisted": 19384,
+  "total_rules_promoted": 16411,
   "history": [
-    {
-      "timestamp": "2026-12-19T19:19:48.435Z",
-      "repository": "Qwen/Qwen3-8B",
-      "learningId": "learn-huggingface-qwen-qwen3-8b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T19:19:56.471Z",
-      "repository": "erkamyaman/unslop-anything",
-      "learningId": "learn-github-erkamyaman-unslop-anything",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T19:20:04.618Z",
       "repository": "Ontos-AI/knowhere",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-20T21:43:09.969Z",
       "repository": "agent-of-empires/agent-of-empires",
       "learningId": "learn-github-agent-of-empires-agent-of-empires",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T21:55:32.536Z",
+      "repository": "pamburus/hl",
+      "learningId": "learn-github-pamburus-hl",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T21:55:37.408Z",
+      "repository": "kotest/kotest",
+      "learningId": "learn-github-kotest-kotest",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-20T21:43:24.464Z",
+  "last_updated": "2026-12-20T21:55:47.860Z",
   "total_records": 4540,
   "domains": {
     "A": {
@@ -20190,8 +20190,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "21bfb90bd1ccd1373b4a87fde212af4e326cf0343068a73a240efb67e47c8973",
-      "created_at": "2026-12-20T21:01:14.877Z"
+      "content_hash": "aad4077d66d549ddfd86d26fd585d9a4d5b5dc970d7d9e3aa64f1b504101bbe5",
+      "created_at": "2026-12-20T21:55:47.860Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -45355,8 +45355,8 @@
       "title": "Architecture Intelligence: kotest/kotest Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kotest-kotest-architecture-intelligence-kotest-kotest-core-invariants.md",
       "repository": "kotest/kotest",
-      "content_hash": "2fb593d660cc74b0a3951df04b4198837b6f68612fc151f86c418b739d819172",
-      "created_at": "2026-12-17T11:43:36.378Z"
+      "content_hash": "738b918255569680b8de763bc6849a49d2ea58c54d3d5fc7bda2c2cb32a7bd8b",
+      "created_at": "2026-12-20T21:55:38.101Z"
     },
     "domain_intelligence-architecture-intelligence-medialab-xan-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-medialab-xan-learnings-core-invariants",
@@ -45373,8 +45373,8 @@
       "title": "Architecture Intelligence: kotest-kotest-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kotest-kotest-learnings-architecture-intelligence-kotest-kotest-learnings-core-i.md",
       "repository": "kotest-kotest-learnings",
-      "content_hash": "34a5d26364505f075f5655a9aa6bdcdb688573e045a16a5dced109633404e19e",
-      "created_at": "2026-12-17T11:43:54.240Z"
+      "content_hash": "3d7e5b2371dc3b9e506f72efdb2e4e9a366d30e8eb36cb8d6d545f26baabb04f",
+      "created_at": "2026-12-20T21:55:44.934Z"
     },
     "domain_intelligence-technical-construction-intelligence-solidjs-solid-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-solidjs-solid-core-invariants",
@@ -72102,8 +72102,8 @@
       "title": "Architecture Intelligence: pamburus/hl Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pamburus-hl-architecture-intelligence-pamburus-hl-core-invariants.md",
       "repository": "pamburus/hl",
-      "content_hash": "13a309f0163007f64bd25a603174802559694d8a1776b965219f70d5bc936cf0",
-      "created_at": "2026-12-19T04:16:46.424Z"
+      "content_hash": "5231351eb81d486a83a88519363eebfbc02bbd10e3072d51a8f66ef5c87e2c65",
+      "created_at": "2026-12-20T21:55:33.235Z"
     },
     "domain_intelligence-architecture-intelligence-pamburus-hl-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-pamburus-hl-learnings-core-invariants",
@@ -72111,8 +72111,8 @@
       "title": "Architecture Intelligence: pamburus-hl-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pamburus-hl-learnings-architecture-intelligence-pamburus-hl-learnings-core-invar.md",
       "repository": "pamburus-hl-learnings",
-      "content_hash": "eb2690ab766e2e4238184c7bf8ac912c76e4c66cfcea83f81488ee047ed55a63",
-      "created_at": "2026-12-19T04:17:05.170Z"
+      "content_hash": "0f98fa9fdf19b23c1093173b67b93a514def464447c84aeeb39075ac706e3c75",
+      "created_at": "2026-12-20T21:55:42.347Z"
     },
     "domain_intelligence-content-information-intelligence-shayanabbas1-dbdelve-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-shayanabbas1-dbdelve-core-invariants",

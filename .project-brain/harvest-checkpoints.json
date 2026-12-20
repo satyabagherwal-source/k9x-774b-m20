@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-20T21:43:09.974Z",
+  "last_updated": "2026-12-20T21:55:37.412Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -10236,14 +10236,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kotest-kotest",
-      "content_hash": "c66d2764462c400816711dede4fb6fe7e1e34eb9089d3a554ccdb4ec5c009ada",
-      "verified_at": "2026-12-17T11:43:35.716Z",
+      "content_hash": "f0af3d1a8dc44fd63585f589f33af6434caa993f9ad46b554f7ed7cf440ee1a0",
+      "verified_at": "2026-12-20T21:55:37.411Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T11:43:35.716Z"
+      "last_updated": "2026-12-20T21:55:37.411Z"
     },
     "projectcontour/contour": {
       "repository": "projectcontour/contour",
@@ -11256,14 +11256,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pamburus-hl",
-      "content_hash": "5bb0e216bd9c0f2f9d1034cbf3413dd202a76c71dcfe7a904d39e9e717a3d3d9",
-      "verified_at": "2026-12-19T04:16:45.255Z",
+      "content_hash": "c077dae04fbc64202d666ff50cb8a6e1d53212c2ae68dfbf73e3936eda77a9f0",
+      "verified_at": "2026-12-20T21:55:32.539Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T04:16:45.255Z"
+      "last_updated": "2026-12-20T21:55:32.539Z"
     },
     "linkwarden/linkwarden": {
       "repository": "linkwarden/linkwarden",

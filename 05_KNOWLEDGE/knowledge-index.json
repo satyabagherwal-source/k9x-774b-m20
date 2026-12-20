@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-20T21:43:24.863Z",
+  "last_updated": "2026-12-20T21:55:47.860Z",
   "total_verified_learnings": 9376,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38896,
+  "total_items": 38900,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -250275,9 +250275,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "21bfb90bd1ccd1373b4a87fde212af4e326cf0343068a73a240efb67e47c8973",
+      "content_hash": "aad4077d66d549ddfd86d26fd585d9a4d5b5dc970d7d9e3aa64f1b504101bbe5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T21:01:14.877Z"
+      "persisted_at": "2026-12-20T21:55:47.860Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -251727,8 +251727,8 @@
       "slug": "kotest-kotest",
       "platform": "github",
       "source_url": "https://github.com/kotest/kotest",
-      "source_version": "e93e7636",
-      "content_hash": "c66d2764462c400816711dede4fb6fe7e1e34eb9089d3a554ccdb4ec5c009ada",
+      "source_version": "791f7a2e",
+      "content_hash": "f0af3d1a8dc44fd63585f589f33af6434caa993f9ad46b554f7ed7cf440ee1a0",
       "dossier_path": "07_PROJECT_LEARNING/kotest-kotest-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kotest-kotest-learnings.md",
       "promoted_rules": [
@@ -251791,6 +251791,11 @@
           "number": 14593,
           "title": "Accept only the RFC 4122 variant in shouldBeUUID",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15176,
+          "title": "Keep the leading zeros of the digest in shouldHaveDigest",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -251798,7 +251803,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T11:43:35.346Z",
+      "verified_at": "2026-12-20T21:55:37.015Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -251852,10 +251857,10 @@
       "relative_path": "08_VERIFICATION/kotest-kotest-verification-protocol-empirical-defect-shield-for-kotest-kotest.md",
       "title": "Verification Protocol: Empirical Defect Shield for kotest/kotest",
       "repository": "kotest/kotest",
-      "source_version": "e93e7636",
-      "content_hash": "7e0076730a38f6b5b5bb5f4eb8a2588e990e5f8d134bd74be2ac4773fa4666fc",
+      "source_version": "791f7a2e",
+      "content_hash": "85ae5adf3365fc4218280402bae0aa10f88cc55ff28d78ad7e82e9dc8f9adc2a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T11:43:36.742Z"
+      "persisted_at": "2026-12-20T21:55:38.460Z"
     },
     "rule-8536": {
       "learning_id": "rule-8536",
@@ -252154,9 +252159,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kotest-kotest-learnings",
       "repository": "kotest-kotest-learnings",
       "source_version": "HEAD",
-      "content_hash": "4e5a04af691dc9af4a5d521298b905697c1dde4fb1317d8809499c3a8a84d1ef",
+      "content_hash": "38ed466cf084a5c59d3b7072ba15240db03d876c25558c5eff30b8779aeaa331",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T11:43:54.521Z"
+      "persisted_at": "2026-12-20T21:55:45.230Z"
     },
     "learn-huggingface-microsoft-frognano-4b-2609": {
       "learning_id": "learn-huggingface-microsoft-frognano-4b-2609",
@@ -363192,10 +363197,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kotest-kotest-architecture-intelligence-kotest-kotest-core-invariants.md",
       "title": "Architecture Intelligence: kotest/kotest Core Invariants",
       "repository": "kotest/kotest",
-      "source_version": "e93e7636",
-      "content_hash": "2fb593d660cc74b0a3951df04b4198837b6f68612fc151f86c418b739d819172",
+      "source_version": "791f7a2e",
+      "content_hash": "738b918255569680b8de763bc6849a49d2ea58c54d3d5fc7bda2c2cb32a7bd8b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T11:43:36.378Z"
+      "persisted_at": "2026-12-20T21:55:38.101Z"
     },
     "domain_intelligence-architecture-intelligence-medialab-xan-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-medialab-xan-learnings-core-invariants",
@@ -363217,9 +363222,9 @@
       "title": "Architecture Intelligence: kotest-kotest-learnings Core Invariants",
       "repository": "kotest-kotest-learnings",
       "source_version": "HEAD",
-      "content_hash": "34a5d26364505f075f5655a9aa6bdcdb688573e045a16a5dced109633404e19e",
+      "content_hash": "3d7e5b2371dc3b9e506f72efdb2e4e9a366d30e8eb36cb8d6d545f26baabb04f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T11:43:54.240Z"
+      "persisted_at": "2026-12-20T21:55:44.934Z"
     },
     "rule-10372": {
       "learning_id": "rule-10372",
@@ -499893,8 +499898,8 @@
       "slug": "pamburus-hl",
       "platform": "github",
       "source_url": "https://github.com/pamburus/hl",
-      "source_version": "91bb2888",
-      "content_hash": "5bb0e216bd9c0f2f9d1034cbf3413dd202a76c71dcfe7a904d39e9e717a3d3d9",
+      "source_version": "4f3abc8e",
+      "content_hash": "c077dae04fbc64202d666ff50cb8a6e1d53212c2ae68dfbf73e3936eda77a9f0",
       "dossier_path": "07_PROJECT_LEARNING/pamburus-hl-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/pamburus-hl-learnings.md",
       "promoted_rules": [
@@ -499912,6 +499917,11 @@
           "number": 14892,
           "title": "build(deps): activate lockfile-first Cargo updates on master",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15175,
+          "title": "ci(renovate): unblock stable Cargo lockfile maintenance",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -499919,7 +499929,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T04:16:44.686Z",
+      "verified_at": "2026-12-20T21:55:32.085Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -499961,10 +499971,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pamburus-hl-architecture-intelligence-pamburus-hl-core-invariants.md",
       "title": "Architecture Intelligence: pamburus/hl Core Invariants",
       "repository": "pamburus/hl",
-      "source_version": "91bb2888",
-      "content_hash": "13a309f0163007f64bd25a603174802559694d8a1776b965219f70d5bc936cf0",
+      "source_version": "4f3abc8e",
+      "content_hash": "5231351eb81d486a83a88519363eebfbc02bbd10e3072d51a8f66ef5c87e2c65",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T04:16:46.424Z"
+      "persisted_at": "2026-12-20T21:55:33.235Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pamburus-hl": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pamburus-hl",
@@ -499973,10 +499983,10 @@
       "relative_path": "08_VERIFICATION/pamburus-hl-verification-protocol-empirical-defect-shield-for-pamburus-hl.md",
       "title": "Verification Protocol: Empirical Defect Shield for pamburus/hl",
       "repository": "pamburus/hl",
-      "source_version": "91bb2888",
-      "content_hash": "e166a987eb0c3c5d2553f162c706facf25c3670cfb853f90c0e806be9f664ab9",
+      "source_version": "4f3abc8e",
+      "content_hash": "b1082e872e96295395f4246928c474bbd5503d4b0fe5425653e90f90660baac6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T04:16:46.834Z"
+      "persisted_at": "2026-12-20T21:55:33.554Z"
     },
     "rule-13931": {
       "learning_id": "rule-13931",
@@ -500038,9 +500048,9 @@
       "title": "Architecture Intelligence: pamburus-hl-learnings Core Invariants",
       "repository": "pamburus-hl-learnings",
       "source_version": "HEAD",
-      "content_hash": "eb2690ab766e2e4238184c7bf8ac912c76e4c66cfcea83f81488ee047ed55a63",
+      "content_hash": "0f98fa9fdf19b23c1093173b67b93a514def464447c84aeeb39075ac706e3c75",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T04:17:05.170Z"
+      "persisted_at": "2026-12-20T21:55:42.347Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pamburus-hl-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pamburus-hl-learnings",
@@ -500050,9 +500060,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for pamburus-hl-learnings",
       "repository": "pamburus-hl-learnings",
       "source_version": "HEAD",
-      "content_hash": "18594caf8a57fd4222531c4691794115f8d5864252f44b46e2570cf1507cd458",
+      "content_hash": "f3606bda1877ef0b2bd4d846c919f095a37112ba6646a51af5033a49347dee9e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T04:17:05.544Z"
+      "persisted_at": "2026-12-20T21:55:42.662Z"
     },
     "candidate_directive-core-update-css-what-to-8-1-0-and-refresh-vulnerable-dev-dependencies": {
       "item_id": "candidate_directive-core-update-css-what-to-8-1-0-and-refresh-vulnerable-dev-dependencies",
@@ -546250,6 +546260,58 @@
       "content_hash": "05c89cca9e4c5119f85d941b9bacebf95b10125e3b3ae438dbf893e6e02e83b2",
       "domain_letter": "I",
       "persisted_at": "2026-12-20T21:43:18.763Z"
+    },
+    "rule-15175": {
+      "learning_id": "rule-15175",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15175,
+      "title": "ci(renovate): unblock stable Cargo lockfile maintenance",
+      "source_url": "https://github.com/pamburus/hl",
+      "source_version": "4f3abc8e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T21:55:32.085Z"
+    },
+    "candidate_directive-ci-renovate-unblock-stable-cargo-lockfile-maintenance": {
+      "item_id": "candidate_directive-ci-renovate-unblock-stable-cargo-lockfile-maintenance",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XHDI-ci-renovate-unblock-stable-cargo-lockfile-maintenance.md",
+      "title": "ci(renovate): unblock stable Cargo lockfile maintenance",
+      "repository": "pamburus-hl-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d66a43f00145d66ca0e55dacba469caebdf0b4d2ff7aee3ed7e643b6cc2aeacd",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-20T21:55:42.007Z"
+    },
+    "rule-15176": {
+      "learning_id": "rule-15176",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15176,
+      "title": "Keep the leading zeros of the digest in shouldHaveDigest",
+      "source_url": "https://github.com/kotest/kotest",
+      "source_version": "791f7a2e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T21:55:37.015Z"
+    },
+    "candidate_directive-keep-the-leading-zeros-of-the-digest-in-shouldhavedigest": {
+      "item_id": "candidate_directive-keep-the-leading-zeros-of-the-digest-in-shouldhavedigest",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XJDN-keep-the-leading-zeros-of-the-digest-in-shouldhavedigest.md",
+      "title": "Keep the leading zeros of the digest in shouldHaveDigest",
+      "repository": "kotest-kotest-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4fc0ad54beb392ae7cb3d3969424dce2dab1caddcaeaa0c50e6578eba05a3c5d",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-20T21:55:44.603Z"
     }
   },
   "ai-builder-brain": {

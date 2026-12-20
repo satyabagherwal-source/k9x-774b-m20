@@ -20636,3 +20636,5 @@
 | `CYCLE-20261220-G3XA` | `2026-12-20T21:14:11.806Z` | `t8y2/dbx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15173` | Yes (`9885480b...`) |
 | `CYCLE-20261220-YB7W` | `2026-12-20T21:28:21.068Z` | `sqldelight/sqldelight` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11843` | Yes (`689c01ef...`) |
 | `CYCLE-20261220-HD37` | `2026-12-20T21:43:09.955Z` | `agent-of-empires/agent-of-empires` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15174` | Yes (`a3b90445...`) |
+| `CYCLE-20261220-XA22` | `2026-12-20T21:55:32.522Z` | `pamburus/hl` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15175` | Yes (`c077dae0...`) |
+| `CYCLE-20261220-XDTG` | `2026-12-20T21:55:37.396Z` | `kotest/kotest` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15176` | Yes (`f0af3d1a...`) |

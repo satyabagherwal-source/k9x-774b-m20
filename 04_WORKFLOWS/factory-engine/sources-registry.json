@@ -21,8 +21,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-20T21:01:09.674Z",
-    "lastVerified": "2026-12-20T21:01:09.674Z",
+    "lastChecked": "2026-12-20T21:55:41.331Z",
+    "lastVerified": "2026-12-20T21:55:41.331Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-20T21:43:17.410Z",
-    "lastVerified": "2026-12-20T21:43:17.410Z",
+    "lastChecked": "2026-12-20T21:55:41.341Z",
+    "lastVerified": "2026-12-20T21:55:41.341Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1736,9 +1736,9 @@
   "memvid-memvid": {
     "name": "memvid",
     "officialUrl": "https://github.com/memvid/memvid",
-    "lastChecked": "2026-12-19T16:11:46.467Z",
+    "lastChecked": "2026-12-20T21:55:38.986Z",
     "revisionIdentifier": "e6bd9f7b",
-    "lastVerified": "2026-12-19T16:11:46.467Z"
+    "lastVerified": "2026-12-20T21:55:38.986Z"
   },
   "michael-a-kuykendall-shimmy": {
     "name": "shimmy",
@@ -1794,8 +1794,8 @@
     "officialUrl": "https://github.com/zama-ai/tfhe-rs",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-20T14:59:40.324Z",
-    "lastVerified": "2026-12-20T14:59:40.324Z",
+    "lastChecked": "2026-12-20T21:55:36.390Z",
+    "lastVerified": "2026-12-20T21:55:36.390Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zama-ai-tfhe-rs",
@@ -6191,9 +6191,9 @@
   "snyk-driftctl": {
     "name": "driftctl",
     "officialUrl": "https://github.com/snyk/driftctl",
-    "lastChecked": "2026-12-19T18:51:46.345Z",
+    "lastChecked": "2026-12-20T21:55:33.831Z",
     "revisionIdentifier": "724f896a",
-    "lastVerified": "2026-12-19T18:51:46.345Z"
+    "lastVerified": "2026-12-20T21:55:33.831Z"
   },
   "yugabyte-yugabyte-db": {
     "name": "yugabyte/yugabyte-db",
@@ -6849,14 +6849,14 @@
     "officialUrl": "https://github.com/kotest/kotest",
     "sourceType": "github",
     "technology": "Kotlin",
-    "lastChecked": "2026-12-17T11:43:34.029Z",
-    "lastVerified": "2026-12-17T11:43:34.029Z",
+    "lastChecked": "2026-12-20T21:55:35.580Z",
+    "lastVerified": "2026-12-20T21:55:35.580Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kotest-kotest",
-    "contentHash": "c66d2764462c400816711dede4fb6fe7e1e34eb9089d3a554ccdb4ec5c009ada",
+    "contentHash": "f0af3d1a8dc44fd63585f589f33af6434caa993f9ad46b554f7ed7cf440ee1a0",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -8020,12 +8020,12 @@
     "revisionIdentifier": "6d0b822b"
   },
   "pamburus-hl": {
-    "name": "pamburus/hl",
+    "name": "hl",
     "officialUrl": "https://github.com/pamburus/hl",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-19T04:16:42.645Z",
-    "lastVerified": "2026-12-19T04:16:42.645Z",
+    "lastChecked": "2026-12-20T21:55:26.141Z",
+    "lastVerified": "2026-12-20T21:55:26.141Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-pamburus-hl",
@@ -8034,7 +8034,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "91bb2888"
   },
   "hf-qwen-qwen3-4b": {
     "name": "Qwen/Qwen3-4B",
@@ -10273,9 +10274,9 @@
   "crawlcove-crawlcove-sitemap-validator": {
     "name": "crawlcove-sitemap-validator",
     "officialUrl": "https://github.com/CrawlCove/crawlcove-sitemap-validator",
-    "lastChecked": "2026-12-15T04:04:12.815Z",
+    "lastChecked": "2026-12-20T21:55:28.631Z",
     "revisionIdentifier": "34a27c6f",
-    "lastVerified": "2026-12-15T04:04:12.815Z"
+    "lastVerified": "2026-12-20T21:55:28.631Z"
   },
   "shifthackz-stable-diffusion-kmp": {
     "name": "Stable-Diffusion-KMP",
