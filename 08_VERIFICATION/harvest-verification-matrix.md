@@ -20566,3 +20566,7 @@
 | `CYCLE-2026-12-20-PROJ-EVOLVE` | `2026-12-20T08:31:12.245Z` | `salvo-rs-salvo` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-B83BB22A` [Domain H] | Yes (`7d6ad991...`) |
 | `CYCLE-20261220-52S1` | `2026-12-20T09:25:46.705Z` | `BuilderIO/builder` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15114, Rule 15115, Rule 15116` | Yes (`797f554c...`) |
 | `CYCLE-2026-12-20-PROJ-EVOLVE` | `2026-12-20T09:26:28.891Z` | `builderio-builder` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-CC5F79BA` [Domain H] | Yes (`a4bb6197...`) |
+| `CYCLE-20261220-0A1W` | `2026-12-20T09:50:02.468Z` | `ytsaurus/ytsaurus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15117, Rule 15118, Rule 15119` | Yes (`c36948c2...`) |
+| `CYCLE-20261220-0J87` | `2026-12-20T09:50:14.359Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15120, Rule 15121, Rule 15122` | Yes (`7120584d...`) |
+| `CYCLE-2026-12-20-PROJ-EVOLVE` | `2026-12-20T09:50:54.576Z` | `ytsaurus-ytsaurus` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-43C38D58` [Domain K] | Yes (`71bf0a5a...`) |
+| `CYCLE-2026-12-20-PROJ-EVOLVE` | `2026-12-20T09:51:41.440Z` | `nucleoidai-nucleoid` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-3328BC47` [Domain H] | Yes (`5e6c446a...`) |

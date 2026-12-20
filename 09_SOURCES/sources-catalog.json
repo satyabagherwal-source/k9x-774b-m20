@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "d4e345d8",
+    "sourceVersion": "f40e87d5",
     "license": "Apache-2.0",
-    "contentHash": "72b4c98606996e394b947d4311577b845cbe5c66628e2ce943d2f263eed88a90",
-    "lastHarvestedAt": "2026-12-20T02:32:46.195Z",
+    "contentHash": "7120584d6ad6f454c20afad524c9709d29410cd4c4f02cada81ee23df76691f4",
+    "lastHarvestedAt": "2026-12-20T09:50:14.365Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -5623,10 +5623,10 @@
     "repository": "ytsaurus/ytsaurus",
     "platform": "github",
     "sourceUrl": "https://github.com/ytsaurus/ytsaurus",
-    "sourceVersion": "f6d891a6",
+    "sourceVersion": "c7e9ce42",
     "license": "Apache-2.0",
-    "contentHash": "447aa356b5829040662f8639286b62a6ebb60ed1e40199c43e87713057dc2104",
-    "lastHarvestedAt": "2026-12-19T03:10:18.146Z",
+    "contentHash": "c36948c27ab813b70d1808120165454536cc4b48c92ba17b820477198cc207c2",
+    "lastHarvestedAt": "2026-12-20T09:50:02.473Z",
     "learningId": "learn-github-ytsaurus-ytsaurus"
   },
   "franken-ui-ui": {

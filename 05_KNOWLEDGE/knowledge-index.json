@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-20T09:26:36.487Z",
+  "last_updated": "2026-12-20T09:51:50.546Z",
   "total_verified_learnings": 9371,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38717,
+  "total_items": 38731,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "16c1c3d375de477f144b4a4781ce07b53ac8953102458f3d52668f4fbbb3bb96",
+      "content_hash": "9aa6f549a100184217d46072b681a7c52b62d2aaa0a385cdc329d26081f0477f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T09:26:36.487Z"
+      "persisted_at": "2026-12-20T09:51:50.546Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -238301,8 +238301,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "d4e345d8",
-      "content_hash": "72b4c98606996e394b947d4311577b845cbe5c66628e2ce943d2f263eed88a90",
+      "source_version": "f40e87d5",
+      "content_hash": "7120584d6ad6f454c20afad524c9709d29410cd4c4f02cada81ee23df76691f4",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -239030,6 +239030,21 @@
           "number": 15078,
           "title": "Draft NUC 241 Abbreviated Combined Comparisons",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15120,
+          "title": "In-Order Serialized Promise Chaining via WeakMap Queues",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15121,
+          "title": "Multi-Pass AST Expansion Exponential Guard",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15122,
+          "title": "Static Initialization Prototype Error Naming for V8 Stack Captures",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -239037,7 +239052,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T02:32:45.685Z",
+      "verified_at": "2026-12-20T09:50:13.874Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239091,10 +239106,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "d4e345d8",
-      "content_hash": "7cbaac2ced92da5cba6fef6af3f618c25dbdf0a681a832a2d965f20e6fda4c0a",
+      "source_version": "f40e87d5",
+      "content_hash": "dad37416c44f2d9f035953173a2e5f81b8e788a29742be66f4079296cc8663ac",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T02:32:47.718Z"
+      "persisted_at": "2026-12-20T09:50:17.332Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -240684,9 +240699,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "e6682093252f72008a52b28aa08f7c1cd51843cda5a0b0d34d482cf0debe251d",
+      "content_hash": "738858c77913852c9c215f618ad0c8408f3b8bff70277b15fd2606ac84381506",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T02:32:55.476Z"
+      "persisted_at": "2026-12-20T09:51:44.997Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -241255,10 +241270,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "d4e345d8",
-      "content_hash": "365f660f334ddc89db22357f3057fa4521270ee960adfe12586f908a7e49785b",
+      "source_version": "f40e87d5",
+      "content_hash": "15cad4a8ade1e0f6fd3b4b3b24c86aa7ef6c712cb5b385a3c44d831c41b39606",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T02:32:46.991Z"
+      "persisted_at": "2026-12-20T09:50:16.210Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -241280,9 +241295,9 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "8ae3e34f10f382d7ae295f9ef950a18ad96cf2b5be46ba2c9e9c9fcefd213086",
+      "content_hash": "4882a29cf3eb8fb4bd46c71e8d692315ac5dd07fe5c98ff909fdc3bb99e8a7b9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T02:32:54.916Z"
+      "persisted_at": "2026-12-20T09:51:43.718Z"
     },
     "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
@@ -249384,8 +249399,8 @@
       "slug": "ytsaurus-ytsaurus",
       "platform": "github",
       "source_url": "https://github.com/ytsaurus/ytsaurus",
-      "source_version": "f6d891a6",
-      "content_hash": "447aa356b5829040662f8639286b62a6ebb60ed1e40199c43e87713057dc2104",
+      "source_version": "c7e9ce42",
+      "content_hash": "c36948c27ab813b70d1808120165454536cc4b48c92ba17b820477198cc207c2",
       "dossier_path": "07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md",
       "promoted_rules": [
@@ -249538,6 +249553,21 @@
           "number": 14887,
           "title": "Return a Flow UI link in YQL task metadata",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15117,
+          "title": "Asynchronous Multi-Request Barrier Invariant on Error Handlers",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15118,
+          "title": "Stream Transport Flush Completion Precedence Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15119,
+          "title": "Decompression Buffer Slop Zeroization & Bound Constraint",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -249545,7 +249575,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T03:10:17.790Z",
+      "verified_at": "2026-12-20T09:50:01.955Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -249599,10 +249629,10 @@
       "relative_path": "08_VERIFICATION/ytsaurus-ytsaurus-verification-protocol-empirical-defect-shield-for-ytsaurus-yts.md",
       "title": "Verification Protocol: Empirical Defect Shield for ytsaurus/ytsaurus",
       "repository": "ytsaurus/ytsaurus",
-      "source_version": "f6d891a6",
-      "content_hash": "cf860ad7c8d6c1a863f4b036dbcf329b5a488d9c0f76e7333444528e8e5fa78b",
+      "source_version": "c7e9ce42",
+      "content_hash": "6f3429842fb3babb77d2646d620a0a8b9972fa090991430e4787b624765d9c39",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T03:10:19.110Z"
+      "persisted_at": "2026-12-20T09:50:05.157Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autotrust-gev-26b-decide-nvfp4-learnings-core": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-autotrust-gev-26b-decide-nvfp4-learnings-core",
@@ -249660,9 +249690,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ytsaurus-ytsaurus-learnings",
       "repository": "ytsaurus-ytsaurus-learnings",
       "source_version": "HEAD",
-      "content_hash": "142dc91b93c0b20188be0efc35146547806856d963511b800148dcbbf538c9cf",
+      "content_hash": "f3a0d84b6324db0579c70f5bf20ff526b854dc70a5aa992a15f79e23556166bb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T07:10:27.382Z"
+      "persisted_at": "2026-12-20T09:50:59.083Z"
     },
     "learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf": {
       "learning_id": "learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf",
@@ -273368,10 +273398,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ytsaurus-ytsaurus-technical-construction-intelligence-ytsaurus-ytsaurus-core-inv.md",
       "title": "Technical Construction Intelligence: ytsaurus/ytsaurus Core Invariants",
       "repository": "ytsaurus/ytsaurus",
-      "source_version": "f6d891a6",
-      "content_hash": "51ab6a89946e7ac4af1ffe3e12495d9c345e6143571c779542af533c6a90d4a0",
+      "source_version": "c7e9ce42",
+      "content_hash": "28ed3c58f3a711a8acf0aa238968658067a1f839e6d40b75068f41468597cd89",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T03:10:18.818Z"
+      "persisted_at": "2026-12-20T09:50:04.317Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv",
@@ -273393,9 +273423,9 @@
       "title": "Technical Construction Intelligence: ytsaurus-ytsaurus-learnings Core Invariants",
       "repository": "ytsaurus-ytsaurus-learnings",
       "source_version": "HEAD",
-      "content_hash": "5c5b38ce0adfd17b0556f06cfdd7410179241cfce154d0f07f6977ad37517cbe",
+      "content_hash": "a18bd0a9b688fb590379052650ba44880079f7e67a1199f85bcdb9b35cfaaf45",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T03:00:58.909Z"
+      "persisted_at": "2026-12-20T09:50:58.248Z"
     },
     "rule-8701": {
       "learning_id": "rule-8701",
@@ -341809,10 +341839,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/nucleoidai-nucleoid-agent-contract-nucleoidai-nucleoid-autonomous-specialist-per.md",
       "title": "Agent Contract: NucleoidAI/Nucleoid Autonomous Specialist Persona",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "2dc8d706",
-      "content_hash": "8c18b02744be29531899e3fed3fa2c3c1048b168c12d7291df4d208bd01f6766",
+      "source_version": "f40e87d5",
+      "content_hash": "908f8fab28318ead3178b8e4de237ae565e834e2dbe1271c03f1e30651d49773",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T19:06:56.353Z"
+      "persisted_at": "2026-12-20T09:50:16.954Z"
     },
     "agent_contract-agent-contract-nucleoidai-nucleoid-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-nucleoidai-nucleoid-learnings-autonomous-specialist-persona",
@@ -341822,9 +341852,9 @@
       "title": "Agent Contract: nucleoidai-nucleoid-learnings Autonomous Specialist Persona",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "95ecf10827299295b48ac9fdf87cebfa4bc66e135c976a58731366f76834b13b",
-      "domain_letter": "G",
-      "persisted_at": "2026-12-17T01:26:23.112Z"
+      "content_hash": "0c5af4b3c299e129a0413535eed60d51c5a604761bd3f1673b245a9520d4679d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T09:51:44.599Z"
     },
     "rule-9878": {
       "learning_id": "rule-9878",
@@ -372051,10 +372081,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "d4e345d8",
-      "content_hash": "0c44f12cb5a405562870f0eba140ad90739aa26ded8ac1031f8087f346d1626b",
+      "source_version": "f40e87d5",
+      "content_hash": "1c9494a7d8ca4256fe8b9b292f84bb6212d2b60e24419bf097c379fc30870923",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T02:32:47.361Z"
+      "persisted_at": "2026-12-20T09:50:16.558Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -521457,13 +521487,13 @@
       "item_id": "candidate_directive-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-64LR-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-2IM8-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
       "title": "variables): keep overflowing variant columns reachable in the variables panel",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "39707e878a52c3ffbf43ef7a1f571d9c496e69e685c44fc3a39936305f8da009",
+      "content_hash": "6eaa3e62ccab83009fd7150227a6f972ae3d2ce0f9a3db2f560e23ad920bd810",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T09:26:35.728Z"
+      "persisted_at": "2026-12-20T09:51:46.881Z"
     },
     "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants",
@@ -521473,9 +521503,9 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "31537fd7fcf30a3647b59109e24a4d9c9077374eb57fda070cc7003ce512d098",
+      "content_hash": "ac712a4e53708a9321245374d2f140eb71dc752e4502cf504e121fbdcd112f5e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T09:26:36.127Z"
+      "persisted_at": "2026-12-20T09:51:47.626Z"
     },
     "rule-14526": {
       "learning_id": "rule-14526",
@@ -542072,9 +542102,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "72c829a22c46f02237b3c4d3e6277dbf236841c1ac13fdb31bba8ecc2959bb5b",
+      "content_hash": "9e3e08474e2cd83d8114ae156b9e316f2042d2568828d696e7503947af70168c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T02:32:55.208Z"
+      "persisted_at": "2026-12-20T09:51:44.163Z"
     },
     "learn-github-zseven-w-op-studio": {
       "learning_id": "learn-github-zseven-w-op-studio",
@@ -543633,6 +543663,186 @@
       "content_hash": "e45d0967ca501480e3a10ca14b6216c8663e8aad8cd2b0bc403831d191f818dd",
       "domain_letter": "H",
       "persisted_at": "2026-12-20T09:26:31.437Z"
+    },
+    "rule-15117": {
+      "learning_id": "rule-15117",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15117,
+      "title": "Asynchronous Multi-Request Barrier Invariant on Error Handlers",
+      "source_url": "https://github.com/ytsaurus/ytsaurus",
+      "source_version": "c7e9ce42",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T09:50:01.955Z"
+    },
+    "rule-15118": {
+      "learning_id": "rule-15118",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15118,
+      "title": "Stream Transport Flush Completion Precedence Invariant",
+      "source_url": "https://github.com/ytsaurus/ytsaurus",
+      "source_version": "c7e9ce42",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T09:50:01.955Z"
+    },
+    "rule-15119": {
+      "learning_id": "rule-15119",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15119,
+      "title": "Decompression Buffer Slop Zeroization & Bound Constraint",
+      "source_url": "https://github.com/ytsaurus/ytsaurus",
+      "source_version": "c7e9ce42",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T09:50:01.955Z"
+    },
+    "candidate_directive-asynchronous-multi-request-barrier-invariant-on-error-handlers": {
+      "item_id": "candidate_directive-asynchronous-multi-request-barrier-invariant-on-error-handlers",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1ET2-asynchronous-multi-request-barrier-invariant-on-error-handlers.md",
+      "title": "Asynchronous Multi-Request Barrier Invariant on Error Handlers",
+      "repository": "ytsaurus-ytsaurus-learnings",
+      "source_version": "HEAD",
+      "content_hash": "73c8d019b8a85499e5756853e6f5c37f3a9ac42a14f517c0ee131b9a18f286a5",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-20T09:50:55.289Z"
+    },
+    "candidate_directive-stream-transport-flush-completion-precedence-invariant": {
+      "item_id": "candidate_directive-stream-transport-flush-completion-precedence-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1ET3-stream-transport-flush-completion-precedence-invariant.md",
+      "title": "Stream Transport Flush Completion Precedence Invariant",
+      "repository": "ytsaurus-ytsaurus-learnings",
+      "source_version": "HEAD",
+      "content_hash": "94538b2f7268859caa62d24a05958a4262d2b21d5f5c266388c6bd34c40a0bed",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T09:50:56.281Z"
+    },
+    "candidate_directive-decompression-buffer-slop-zeroization-bound-constraint": {
+      "item_id": "candidate_directive-decompression-buffer-slop-zeroization-bound-constraint",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1ET4-decompression-buffer-slop-zeroization-bound-constraint.md",
+      "title": "Decompression Buffer Slop Zeroization & Bound Constraint",
+      "repository": "ytsaurus-ytsaurus-learnings",
+      "source_version": "HEAD",
+      "content_hash": "808aeb329e5dbdc99775417fd752cef520a002f03c0d52be670abd793f4ccc14",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T09:50:57.721Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-ytsaurus-ytsaurus": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-ytsaurus-ytsaurus",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-ytsaurus-ytsaurus-adr-subsystem-boundary-modular-decoupling-in-ytsaurus-ytsaurus.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in ytsaurus/ytsaurus",
+      "repository": "ytsaurus/ytsaurus",
+      "source_version": "c7e9ce42",
+      "content_hash": "7d2aab95a8bd6593b504531ecb8da81a81003ed9bc429c7593dc1cb177b6e315",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T09:50:04.731Z"
+    },
+    "rule-15120": {
+      "learning_id": "rule-15120",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15120,
+      "title": "In-Order Serialized Promise Chaining via WeakMap Queues",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "f40e87d5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T09:50:13.874Z"
+    },
+    "rule-15121": {
+      "learning_id": "rule-15121",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15121,
+      "title": "Multi-Pass AST Expansion Exponential Guard",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "f40e87d5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T09:50:13.874Z"
+    },
+    "rule-15122": {
+      "learning_id": "rule-15122",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15122,
+      "title": "Static Initialization Prototype Error Naming for V8 Stack Captures",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "f40e87d5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T09:50:13.874Z"
+    },
+    "candidate_directive-in-order-serialized-promise-chaining-via-weakmap-queues": {
+      "item_id": "candidate_directive-in-order-serialized-promise-chaining-via-weakmap-queues",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2EYX-in-order-serialized-promise-chaining-via-weakmap-queues.md",
+      "title": "In-Order Serialized Promise Chaining via WeakMap Queues",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "91dc06ab9ba93589d5ba81bf1c0adfa4e3f4540c31ae5be5a5c8b6008eac5f56",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T09:51:42.154Z"
+    },
+    "candidate_directive-multi-pass-ast-expansion-exponential-guard": {
+      "item_id": "candidate_directive-multi-pass-ast-expansion-exponential-guard",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2EYX-multi-pass-ast-expansion-exponential-guard.md",
+      "title": "Multi-Pass AST Expansion Exponential Guard",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "74d791ab39fa7704cdd1ff4e789fcdca183db157eff2e23f42c228cbe19c7994",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T09:51:42.687Z"
+    },
+    "candidate_directive-static-initialization-prototype-error-naming-for-v8-stack-captures": {
+      "item_id": "candidate_directive-static-initialization-prototype-error-naming-for-v8-stack-captures",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2EYY-static-initialization-prototype-error-naming-for-v8-stack-captures.md",
+      "title": "Static Initialization Prototype Error Naming for V8 Stack Captures",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "21388707206c04ed969ba6970e27fc9053726a542aade747bcfaee54dc70034d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T09:51:43.201Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-ytsaurus-ytsaurus-learnings": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-ytsaurus-ytsaurus-learnings",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-ytsaurus-ytsaurus-learnings-adr-subsystem-boundary-modular-decoupling-in-ytsauru.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in ytsaurus-ytsaurus-learnings",
+      "repository": "ytsaurus-ytsaurus-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e5f4a9a7a42acffd201e4b2a12a20257f67d41e21107bc7b03b7f716a0c581c0",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T09:50:58.692Z"
     }
   },
   "ai-builder-brain": {

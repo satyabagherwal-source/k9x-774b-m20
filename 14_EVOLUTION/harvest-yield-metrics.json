@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T09:25:46.814Z",
-  "total_cycles_completed": 19322,
-  "total_learnings_persisted": 19322,
-  "total_rules_promoted": 16348,
+  "last_updated": "2026-12-20T09:50:14.372Z",
+  "total_cycles_completed": 19324,
+  "total_learnings_persisted": 19324,
+  "total_rules_promoted": 16354,
   "history": [
-    {
-      "timestamp": "2026-12-19T14:17:58.583Z",
-      "repository": "mvanhorn/last30days-skill",
-      "learningId": "learn-github-mvanhorn-last30days-skill",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T14:18:01.985Z",
-      "repository": "baidu/Unlimited-OCR",
-      "learningId": "learn-huggingface-baidu-unlimited-ocr",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T14:18:15.945Z",
       "repository": "tursodatabase/turso",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-20T09:25:46.814Z",
       "repository": "BuilderIO/builder",
       "learningId": "learn-github-builderio-builder",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T09:50:02.480Z",
+      "repository": "ytsaurus/ytsaurus",
+      "learningId": "learn-github-ytsaurus-ytsaurus",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T09:50:14.372Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 3,
       "status": "PROMOTED"
     }

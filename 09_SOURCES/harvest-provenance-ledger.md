@@ -20599,3 +20599,7 @@ Every entry in this ledger must capture:
 | `learn-dom-h-b83bb22a` | `project://salvo-rs-salvo` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md` | 2026-12-20T08:31:12.245Z |
 | `learn-github-builderio-builder` | `https://github.com/BuilderIO/builder` | `9a827f61` | Multi-dimensional audit evidence | 2026-12-20T09:25:46.711Z |
 | `learn-dom-h-cc5f79ba` | `project://builderio-builder` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/builderio-builder-learnings.md` | 2026-12-20T09:26:28.891Z |
+| `learn-github-ytsaurus-ytsaurus` | `https://github.com/ytsaurus/ytsaurus` | `c7e9ce42` | Multi-dimensional audit evidence | 2026-12-20T09:50:02.473Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `f40e87d5` | Multi-dimensional audit evidence | 2026-12-20T09:50:14.365Z |
+| `learn-dom-k-43c38d58` | `project://ytsaurus-ytsaurus` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md` | 2026-12-20T09:50:54.576Z |
+| `learn-dom-h-3328bc47` | `project://nucleoidai-nucleoid` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | 2026-12-20T09:51:41.440Z |

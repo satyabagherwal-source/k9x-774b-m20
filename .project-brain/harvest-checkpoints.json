@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-20T09:25:46.818Z",
+  "last_updated": "2026-12-20T09:50:14.376Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "72b4c98606996e394b947d4311577b845cbe5c66628e2ce943d2f263eed88a90",
-      "verified_at": "2026-12-20T02:32:46.205Z",
+      "content_hash": "7120584d6ad6f454c20afad524c9709d29410cd4c4f02cada81ee23df76691f4",
+      "verified_at": "2026-12-20T09:50:14.375Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T02:32:46.205Z"
+      "last_updated": "2026-12-20T09:50:14.375Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -8556,14 +8556,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ytsaurus-ytsaurus",
-      "content_hash": "447aa356b5829040662f8639286b62a6ebb60ed1e40199c43e87713057dc2104",
-      "verified_at": "2026-12-19T03:10:18.155Z",
+      "content_hash": "c36948c27ab813b70d1808120165454536cc4b48c92ba17b820477198cc207c2",
+      "verified_at": "2026-12-20T09:50:02.483Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T03:10:18.155Z"
+      "last_updated": "2026-12-20T09:50:02.483Z"
     },
     "franken-ui/ui": {
       "repository": "franken-ui/ui",

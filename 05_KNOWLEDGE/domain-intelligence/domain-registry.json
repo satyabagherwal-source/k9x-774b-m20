@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-20T09:26:36.127Z",
-  "total_records": 4516,
+  "last_updated": "2026-12-20T09:51:47.626Z",
+  "total_records": 4518,
   "domains": {
     "A": {
       "total": 53,
@@ -2516,7 +2516,7 @@
       ]
     },
     "H": {
-      "total": 1224,
+      "total": 1225,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3741,7 +3741,8 @@
         "DOM-H-B83BB22A",
         "domain_intelligence-technical-construction-intelligence-builderio-builder-core-invariants",
         "DOM-H-CC5F79BA",
-        "domain_intelligence-technical-construction-intelligence-builderio-builder-learnings-core-invariants"
+        "domain_intelligence-technical-construction-intelligence-builderio-builder-learnings-core-invariants",
+        "DOM-H-3328BC47"
       ]
     },
     "I": {
@@ -4121,7 +4122,7 @@
       ]
     },
     "K": {
-      "total": 372,
+      "total": 373,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -4494,7 +4495,8 @@
         "DOM-K-9386CDBD",
         "DOM-K-ECC40CCF",
         "DOM-K-49550FA4",
-        "DOM-K-18548FFF"
+        "DOM-K-18548FFF",
+        "DOM-K-43C38D58"
       ]
     },
     "L": {
@@ -18279,8 +18281,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "365f660f334ddc89db22357f3057fa4521270ee960adfe12586f908a7e49785b",
-      "created_at": "2026-12-20T02:32:46.991Z"
+      "content_hash": "15cad4a8ade1e0f6fd3b4b3b24c86aa7ef6c712cb5b385a3c44d831c41b39606",
+      "created_at": "2026-12-20T09:50:16.210Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18339,8 +18341,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "8ae3e34f10f382d7ae295f9ef950a18ad96cf2b5be46ba2c9e9c9fcefd213086",
-      "created_at": "2026-12-20T02:32:54.916Z"
+      "content_hash": "4882a29cf3eb8fb4bd46c71e8d692315ac5dd07fe5c98ff909fdc3bb99e8a7b9",
+      "created_at": "2026-12-20T09:51:43.718Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -25775,8 +25777,8 @@
       "title": "Technical Construction Intelligence: ytsaurus/ytsaurus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ytsaurus-ytsaurus-technical-construction-intelligence-ytsaurus-ytsaurus-core-inv.md",
       "repository": "ytsaurus/ytsaurus",
-      "content_hash": "51ab6a89946e7ac4af1ffe3e12495d9c345e6143571c779542af533c6a90d4a0",
-      "created_at": "2026-12-19T03:10:18.818Z"
+      "content_hash": "28ed3c58f3a711a8acf0aa238968658067a1f839e6d40b75068f41468597cd89",
+      "created_at": "2026-12-20T09:50:04.317Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv",
@@ -25793,8 +25795,8 @@
       "title": "Technical Construction Intelligence: ytsaurus-ytsaurus-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ytsaurus-ytsaurus-learnings-technical-construction-intelligence-ytsaurus-ytsauru.md",
       "repository": "ytsaurus-ytsaurus-learnings",
-      "content_hash": "5c5b38ce0adfd17b0556f06cfdd7410179241cfce154d0f07f6977ad37517cbe",
-      "created_at": "2026-12-14T03:00:58.909Z"
+      "content_hash": "a18bd0a9b688fb590379052650ba44880079f7e67a1199f85bcdb9b35cfaaf45",
+      "created_at": "2026-12-20T09:50:58.248Z"
     },
     "domain_intelligence-architecture-intelligence-cilium-cilium-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-cilium-cilium-core-invariants",
@@ -76300,8 +76302,8 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zseven-w-openpencil-learnings-architecture-intelligence-zseven-w-openpencil-lear.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "31537fd7fcf30a3647b59109e24a4d9c9077374eb57fda070cc7003ce512d098",
-      "created_at": "2026-12-20T09:26:36.127Z"
+      "content_hash": "ac712a4e53708a9321245374d2f140eb71dc752e4502cf504e121fbdcd112f5e",
+      "created_at": "2026-12-20T09:51:47.626Z"
     },
     "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core": {
       "record_id": "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core",
@@ -81159,6 +81161,74 @@
       "repository": "builderio-builder-learnings",
       "content_hash": "e41fd62cccd0825971f71818367338fc4cac86a811d1435795d6d36b57628938",
       "created_at": "2026-12-20T09:26:30.761Z"
+    },
+    "DOM-K-43C38D58": {
+      "record_id": "DOM-K-43C38D58",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [],
+      "title": "Premature TLS Write Completion Leading to HTTP Payload Truncation (BUG-YTSAURUS-1913)",
+      "content": "Protocol wrappers (TLS, Compression, Chunking) must chain future resolution directly to the bottom-most I/O transport barrier.",
+      "content_hash": "71bf0a5ac670704af8a12e7ea1c84c58d8ed4131038d17d303de9396d67e97bc",
+      "summary": "The TLS layer decoupled application-level flush notification from raw network socket transmit completion, yielding a fatal TOCTOU between TL -> Protocol wrappers (TLS, Compression, Chunking) must chain future resolution directly to the bottom-most I/O transport barrier.",
+      "provenance": {
+        "source_uri": "project://ytsaurus-ytsaurus/ytsaurus-ytsaurus-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-20T09:50:20.415Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (ytsaurus-ytsaurus)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "GitHub Issue #1913, PR closed Dec 09, 2026. Action run `45417011395`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-20T09:50:54.487Z"
+    },
+    "DOM-H-3328BC47": {
+      "record_id": "DOM-H-3328BC47",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Exponential AST Tree Doubling Memory Exhaustion (BUG-NUC-241)",
+      "content": "Syntactic desugaring that duplicates AST subtrees must be bound by strict depth metrics; never allow user-controlled nesting depth to dictate structural duplication factors.",
+      "content_hash": "5e6c446a843f9ef6120aa5175d23f9491280b64cf4847d889e955048447f6c86",
+      "summary": "The desugaring pass operated during recursive expression parsing without an AST node budget or expansion depth restriction, creating an unco -> Syntactic desugaring that duplicates AST subtrees must be bound by strict depth metrics; never allow user-controlled nesting depth to dictat",
+      "provenance": {
+        "source_uri": "project://nucleoidai-nucleoid/nucleoidai-nucleoid-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-20T09:50:59.499Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (nucleoidai-nucleoid)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `26fb5cb8`, `docs/nuc-0000.md`, and `docs/nuc-0241.md`:"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-20T09:51:41.373Z"
     }
   }
 }
