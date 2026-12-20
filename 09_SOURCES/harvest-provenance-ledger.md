@@ -20579,3 +20579,5 @@ Every entry in this ledger must capture:
 | `learn-dom-l-5596fb09` | `project://apple-foundationdb` | `577ef21a` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apple-foundationdb-learnings.md` | 2026-12-20T06:23:01.590Z |
 | `learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b-gguf` | `https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B-gguf` | `hf-openbmb` | Multi-dimensional audit evidence | 2026-12-20T06:36:08.551Z |
 | `learn-github-grpc-grpc-rust` | `https://github.com/grpc/grpc-rust` | `b3b7fa6e` | Multi-dimensional audit evidence | 2026-12-20T06:36:10.034Z |
+| `learn-huggingface-nvidia-qwen3-8-flash-next-fp4-local` | `https://huggingface.co/nvidia/Qwen3.8-Flash-Next-FP4-Local` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-20T06:49:00.564Z |
+| `learn-github-trinodb-trino` | `https://github.com/trinodb/trino` | `3f124192` | Multi-dimensional audit evidence | 2026-12-20T06:49:16.348Z |

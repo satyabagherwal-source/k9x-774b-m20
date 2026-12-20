@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-20T06:36:24.956Z",
+  "last_updated": "2026-12-20T06:49:26.679Z",
   "total_records": 4503,
   "domains": {
     "A": {
@@ -18761,8 +18761,8 @@
       "title": "Architecture Intelligence: trinodb/trino Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trinodb-trino-architecture-intelligence-trinodb-trino-core-invariants.md",
       "repository": "trinodb/trino",
-      "content_hash": "a276f9b9bdc16f6672254ab781b9d537bc5888dd56cce5a13020ba273bfd8e5c",
-      "created_at": "2026-12-19T00:55:49.651Z"
+      "content_hash": "1073a2811cd037b4d14eee4eb18f4fbc5f0fb98a152ca10d1e61543814c2fb58",
+      "created_at": "2026-12-20T06:49:17.259Z"
     },
     "domain_intelligence-architecture-intelligence-oxc-project-oxc-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-oxc-project-oxc-learnings-core-invariants",
@@ -22047,8 +22047,8 @@
       "title": "Research & Knowledge Intelligence: nvidia/Qwen3.8-Flash-Next-FP4-Local Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-qwen3-8-flash-next-fp4-local-research-knowledge-intelligence-nvidia-qw.md",
       "repository": "nvidia/Qwen3.8-Flash-Next-FP4-Local",
-      "content_hash": "c7cae7097e1d6e50038c15391d8c5e8bc059ca603e3cefb4020145b7b66c7ca1",
-      "created_at": "2026-12-14T15:34:09.431Z"
+      "content_hash": "e338223511d1c8ce135b2f257797d4a7f4a71eebc82ab89e731faf1f37914562",
+      "created_at": "2026-12-20T06:49:01.006Z"
     },
     "domain_intelligence-technical-construction-intelligence-microsoft-react-native-windows-core-invarian": {
       "record_id": "domain_intelligence-technical-construction-intelligence-microsoft-react-native-windows-core-invarian",
@@ -22107,8 +22107,8 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-qwen3.8-flash-next-fp4-local-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-qwen3-8-flash-next-fp4-local-learnings-research-knowledge-intelligence.md",
       "repository": "hf-nvidia-qwen3.8-flash-next-fp4-local-learnings",
-      "content_hash": "6e085417e3a9306497d6b1162ceb72807c3c239192856b6a0be22f3e47558cc9",
-      "created_at": "2026-12-14T15:34:29.717Z"
+      "content_hash": "00338a14ede347cc9899b8f6b801a6152273e5a9fc85a4d80f0f5e27982c0a5f",
+      "created_at": "2026-12-20T06:49:21.431Z"
     },
     "DOM-H-E5AA5217": {
       "record_id": "DOM-H-E5AA5217",
@@ -25443,8 +25443,8 @@
       "title": "Architecture Intelligence: trinodb-trino-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trinodb-trino-learnings-architecture-intelligence-trinodb-trino-learnings-core-i.md",
       "repository": "trinodb-trino-learnings",
-      "content_hash": "d4db83c85e2ecaf97f1ddeee5b7add83a35bf3175da90571375c09cdc0eb7dc5",
-      "created_at": "2026-12-19T00:55:59.260Z"
+      "content_hash": "ee9d9dbabd83f23479efb05d02fc95bbc171ed34de3afd639477b93b6eba714c",
+      "created_at": "2026-12-20T06:49:23.387Z"
     },
     "domain_intelligence-content-information-intelligence-adobe-structured-data-validator-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-adobe-structured-data-validator-core-invariants",
@@ -55292,8 +55292,8 @@
       "title": "Content & Information Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zvec-ai-zvec-grep-learnings-content-information-intelligence-zvec-ai-zvec-grep-l.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "8007284d80b97534d4dcdafa659ccb024f6a0739b0c3d6b286a5bd95c6615f3b",
-      "created_at": "2026-12-19T21:33:42.745Z"
+      "content_hash": "0eac729d222daec888568d4a98d93aa23e6e09bb0b982389d9e04d1a4b9a26d8",
+      "created_at": "2026-12-20T06:49:26.679Z"
     },
     "DOM-H-918FF851": {
       "record_id": "DOM-H-918FF851",

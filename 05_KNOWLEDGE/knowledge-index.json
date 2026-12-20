@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-20T06:36:25.371Z",
+  "last_updated": "2026-12-20T06:49:27.489Z",
   "total_verified_learnings": 9370,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38662,
+  "total_items": 38664,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "413a5afdcf61ad8b66c9f964abfec2daca52ffaffa0968cc3c815cbfdfb93297",
+      "content_hash": "301595c6871eec5f3a18656e7597f6a26dfbbb8f133dec21a7d8a2381192bf2c",
       "domain_letter": "I",
-      "persisted_at": "2026-12-19T21:33:43.040Z"
+      "persisted_at": "2026-12-20T06:49:27.105Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "17bc7ef13a87b262156245a91b2550cff03bce0b8c7c827551a8cd21263a42e3",
+      "content_hash": "8b56c08a66233ece5e9ed8af039be362f608a34af303ae5af6b1a391d2ca84b4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T21:33:43.305Z"
+      "persisted_at": "2026-12-20T06:49:27.489Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -243591,8 +243591,8 @@
       "slug": "trinodb-trino",
       "platform": "github",
       "source_url": "https://github.com/trinodb/trino",
-      "source_version": "d0bbaba8",
-      "content_hash": "608f23f6073707af2fc5718c5768781123eab65630f1ee1498493a97f749461f",
+      "source_version": "3f124192",
+      "content_hash": "1f1fd21e1e8c3c76ece1a1c598eb0557b3236dbfe459c709ccd9616820b43c5a",
       "dossier_path": "07_PROJECT_LEARNING/trinodb-trino-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/trinodb-trino-learnings.md",
       "promoted_rules": [
@@ -243755,6 +243755,11 @@
           "number": 14869,
           "title": "Add columnar to_base64 and to_base64url functions",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15097,
+          "title": "Avoid C2 crash in vectorized block serde",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -243762,7 +243767,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T00:55:48.364Z",
+      "verified_at": "2026-12-20T06:49:15.789Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -243804,10 +243809,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trinodb-trino-architecture-intelligence-trinodb-trino-core-invariants.md",
       "title": "Architecture Intelligence: trinodb/trino Core Invariants",
       "repository": "trinodb/trino",
-      "source_version": "d0bbaba8",
-      "content_hash": "a276f9b9bdc16f6672254ab781b9d537bc5888dd56cce5a13020ba273bfd8e5c",
+      "source_version": "3f124192",
+      "content_hash": "1073a2811cd037b4d14eee4eb18f4fbc5f0fb98a152ca10d1e61543814c2fb58",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T00:55:49.651Z"
+      "persisted_at": "2026-12-20T06:49:17.259Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-trinodb-trino": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-trinodb-trino",
@@ -243816,10 +243821,10 @@
       "relative_path": "08_VERIFICATION/trinodb-trino-verification-protocol-empirical-defect-shield-for-trinodb-trino.md",
       "title": "Verification Protocol: Empirical Defect Shield for trinodb/trino",
       "repository": "trinodb/trino",
-      "source_version": "d0bbaba8",
-      "content_hash": "f2fa64992d9ee4d5af3508cdcbce47b15c4c06bb39165e2e38924df49146c738",
+      "source_version": "3f124192",
+      "content_hash": "befdfb50475a37ccb89375fc95790e8297cbddfdc2d14bf290ed275d14b6f1d8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T00:55:50.052Z"
+      "persisted_at": "2026-12-20T06:49:17.752Z"
     },
     "candidate_directive-semantic-preserve-catch-and-var-binding-identities": {
       "item_id": "candidate_directive-semantic-preserve-catch-and-var-binding-identities",
@@ -259322,7 +259327,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/nvidia/Qwen3.8-Flash-Next-FP4-Local",
       "source_version": "hf-nvidia-qwen3.8-flash-next-fp4-local",
-      "content_hash": "75b42f79982721972a2e878d1c435b6587dbd794c242107e25aa8e53e8fa2101",
+      "content_hash": "6c5e3068ac2ce12e21eda794565a00a9b844ca56cd32585316692f7cbc85c76a",
       "dossier_path": "07_PROJECT_LEARNING/hf-nvidia-qwen3.8-flash-next-fp4-local-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-nvidia-qwen3.8-flash-next-fp4-local-learnings.md",
       "promoted_rules": [
@@ -259362,7 +259367,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T15:34:08.806Z",
+      "verified_at": "2026-12-20T06:49:00.037Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -259379,9 +259384,9 @@
       "title": "Research & Knowledge Intelligence: nvidia/Qwen3.8-Flash-Next-FP4-Local Core Invariants",
       "repository": "nvidia/Qwen3.8-Flash-Next-FP4-Local",
       "source_version": "hf-nvidia-qwen3.8-flash-next-fp4-local",
-      "content_hash": "c7cae7097e1d6e50038c15391d8c5e8bc059ca603e3cefb4020145b7b66c7ca1",
+      "content_hash": "e338223511d1c8ce135b2f257797d4a7f4a71eebc82ab89e731faf1f37914562",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T15:34:09.431Z"
+      "persisted_at": "2026-12-20T06:49:01.006Z"
     },
     "learn-github-microsoft-react-native-windows": {
       "learning_id": "learn-github-microsoft-react-native-windows",
@@ -259524,9 +259529,9 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-qwen3.8-flash-next-fp4-local-learnings Core Invariants",
       "repository": "hf-nvidia-qwen3.8-flash-next-fp4-local-learnings",
       "source_version": "HEAD",
-      "content_hash": "6e085417e3a9306497d6b1162ceb72807c3c239192856b6a0be22f3e47558cc9",
+      "content_hash": "00338a14ede347cc9899b8f6b801a6152273e5a9fc85a4d80f0f5e27982c0a5f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T15:34:29.717Z"
+      "persisted_at": "2026-12-20T06:49:21.431Z"
     },
     "domain_intelligence-technical-construction-intelligence-microsoft-react-native-windows-learnings-cor": {
       "item_id": "domain_intelligence-technical-construction-intelligence-microsoft-react-native-windows-learnings-cor",
@@ -271401,9 +271406,9 @@
       "title": "Architecture Intelligence: trinodb-trino-learnings Core Invariants",
       "repository": "trinodb-trino-learnings",
       "source_version": "HEAD",
-      "content_hash": "d4db83c85e2ecaf97f1ddeee5b7add83a35bf3175da90571375c09cdc0eb7dc5",
+      "content_hash": "ee9d9dbabd83f23479efb05d02fc95bbc171ed34de3afd639477b93b6eba714c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T00:55:59.260Z"
+      "persisted_at": "2026-12-20T06:49:23.387Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-trinodb-trino-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-trinodb-trino-learnings",
@@ -271413,9 +271418,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for trinodb-trino-learnings",
       "repository": "trinodb-trino-learnings",
       "source_version": "HEAD",
-      "content_hash": "6e69f88f171d7d4b8206a3fcc1dd850be47b8b26c384da033e11d05ea8d4843a",
+      "content_hash": "22d979b3ee0146cf0bcc1dec85d5e046fb8ad9923d92dd3da8ac5bebbbb60e64",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T00:55:59.588Z"
+      "persisted_at": "2026-12-20T06:49:23.810Z"
     },
     "learn-github-adobe-structured-data-validator": {
       "learning_id": "learn-github-adobe-structured-data-validator",
@@ -414497,9 +414502,9 @@
       "title": "Content & Information Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "8007284d80b97534d4dcdafa659ccb024f6a0739b0c3d6b286a5bd95c6615f3b",
+      "content_hash": "0eac729d222daec888568d4a98d93aa23e6e09bb0b982389d9e04d1a4b9a26d8",
       "domain_letter": "I",
-      "persisted_at": "2026-12-19T21:33:42.745Z"
+      "persisted_at": "2026-12-20T06:49:26.679Z"
     },
     "rule-11712": {
       "learning_id": "rule-11712",
@@ -534833,13 +534838,13 @@
       "item_id": "candidate_directive-benchmarks-remove-aacr-from-retrieval-only-runs",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-PCI0-benchmarks-remove-aacr-from-retrieval-only-runs.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-K0Q4-benchmarks-remove-aacr-from-retrieval-only-runs.md",
       "title": "benchmarks): remove AACR from retrieval-only runs",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "ddf586455c1990f2b763e05960ba399026c9774b41cc05a1c9cb80119cb2bdc1",
+      "content_hash": "57a66a6c647f6d9d37d1f6f0a3753236b680f48e2632b5383b84f7781785ae08",
       "domain_letter": "I",
-      "persisted_at": "2026-12-19T21:33:42.409Z"
+      "persisted_at": "2026-12-20T06:49:26.189Z"
     },
     "candidate_directive-cli-propagate-shell-completion-generation-errors": {
       "item_id": "candidate_directive-cli-propagate-shell-completion-generation-errors",
@@ -542832,6 +542837,32 @@
       "content_hash": "b25c84981b0273df2766fc798e48835ceb696535ec4b13f9d0bf66d7723b1fbc",
       "domain_letter": "G",
       "persisted_at": "2026-12-20T06:36:20.994Z"
+    },
+    "rule-15097": {
+      "learning_id": "rule-15097",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15097,
+      "title": "Avoid C2 crash in vectorized block serde",
+      "source_url": "https://github.com/trinodb/trino",
+      "source_version": "3f124192",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T06:49:15.789Z"
+    },
+    "candidate_directive-avoid-c2-crash-in-vectorized-block-serde": {
+      "item_id": "candidate_directive-avoid-c2-crash-in-vectorized-block-serde",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-JY71-avoid-c2-crash-in-vectorized-block-serde.md",
+      "title": "Avoid C2 crash in vectorized block serde",
+      "repository": "trinodb-trino-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c9ef2d82c6dad4ad36cb44440aead8ce44605c1093e3629ce270a057533aabb0",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-20T06:49:22.911Z"
     }
   },
   "ai-builder-brain": {

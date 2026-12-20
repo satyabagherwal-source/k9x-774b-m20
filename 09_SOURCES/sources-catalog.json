@@ -1665,8 +1665,8 @@
     "sourceUrl": "https://huggingface.co/nvidia/Qwen3.8-Flash-Next-FP4-Local",
     "sourceVersion": "hf-nvidia-qwen3.8-flash-next-fp4-local",
     "license": "Open-Source",
-    "contentHash": "75b42f79982721972a2e878d1c435b6587dbd794c242107e25aa8e53e8fa2101",
-    "lastHarvestedAt": "2026-12-14T15:34:09.108Z",
+    "contentHash": "6c5e3068ac2ce12e21eda794565a00a9b844ca56cd32585316692f7cbc85c76a",
+    "lastHarvestedAt": "2026-12-20T06:49:00.564Z",
     "learningId": "learn-huggingface-nvidia-qwen3-8-flash-next-fp4-local"
   },
   "hf-openmoss-team-moss-image-base": {
@@ -5073,10 +5073,10 @@
     "repository": "trinodb/trino",
     "platform": "github",
     "sourceUrl": "https://github.com/trinodb/trino",
-    "sourceVersion": "d0bbaba8",
+    "sourceVersion": "3f124192",
     "license": "Apache-2.0",
-    "contentHash": "608f23f6073707af2fc5718c5768781123eab65630f1ee1498493a97f749461f",
-    "lastHarvestedAt": "2026-12-19T00:55:48.790Z",
+    "contentHash": "1f1fd21e1e8c3c76ece1a1c598eb0557b3236dbfe459c709ccd9616820b43c5a",
+    "lastHarvestedAt": "2026-12-20T06:49:16.348Z",
     "learningId": "learn-github-trinodb-trino"
   },
   "pinterest-gestalt": {

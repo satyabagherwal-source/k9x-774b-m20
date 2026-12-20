@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T06:36:10.042Z",
-  "total_cycles_completed": 19305,
-  "total_learnings_persisted": 19305,
-  "total_rules_promoted": 16329,
+  "last_updated": "2026-12-20T06:49:16.355Z",
+  "total_cycles_completed": 19307,
+  "total_learnings_persisted": 19307,
+  "total_rules_promoted": 16330,
   "history": [
-    {
-      "timestamp": "2026-12-19T12:15:48.626Z",
-      "repository": "bigscience/bloom",
-      "learningId": "learn-huggingface-bigscience-bloom",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T12:15:49.168Z",
-      "repository": "EL4CTEO/fast-anything",
-      "learningId": "learn-github-el4cteo-fast-anything",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T12:16:01.551Z",
       "repository": "topoteretes/cognee",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-20T06:36:10.042Z",
       "repository": "grpc/grpc-rust",
       "learningId": "learn-github-grpc-grpc-rust",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T06:49:00.582Z",
+      "repository": "nvidia/Qwen3.8-Flash-Next-FP4-Local",
+      "learningId": "learn-huggingface-nvidia-qwen3-8-flash-next-fp4-local",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T06:49:16.355Z",
+      "repository": "trinodb/trino",
+      "learningId": "learn-github-trinodb-trino",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
