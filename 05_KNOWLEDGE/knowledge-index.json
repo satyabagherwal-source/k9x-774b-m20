@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-20T15:34:32.645Z",
+  "last_updated": "2026-12-20T15:59:51.950Z",
   "total_verified_learnings": 9372,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38809,
+  "total_items": 38813,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -222830,9 +222830,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "f296e5decac6a9ff9ba30d47f0455290d6fdf01f12cb7badae032ed5951fb12d",
+      "content_hash": "ad177e0266621d8912afc4be6a7a520145418dd4b9e2568bc38bbaced4917c3d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T12:37:31.061Z"
+      "persisted_at": "2026-12-20T15:59:51.540Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -222842,9 +222842,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "d7f56e14790ad8d6faafb31e46f3d377ab9cf5012781486cc117a6c6b4f6b191",
+      "content_hash": "cf4cfd37ef79de2698a05dde11ebc745c5faae244c006d913e63cda87260b354",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T12:37:31.450Z"
+      "persisted_at": "2026-12-20T15:59:51.950Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -238356,8 +238356,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "66aa6d4b",
-      "content_hash": "49efd075e1b06941d104bfd09f02bf20f1933a811f2f09d19cb0e2f2ae94bf6d",
+      "source_version": "6abb3a01",
+      "content_hash": "18e8d7a2efe4bc7b9cd52b5a74394281b2e762d88f2257db7495f8b5bec953e4",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -239125,6 +239125,11 @@
           "number": 15148,
           "title": "Let arc-coder commit its progress without pushing",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15152,
+          "title": "Draft NUC 243 Parenthesized Operator Functions",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -239132,7 +239137,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T14:32:46.869Z",
+      "verified_at": "2026-12-20T15:59:35.560Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239174,10 +239179,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "3f903542",
-      "content_hash": "5ca40c26cf9e4721b6f8b10a49399b5539af3d5bb3d3582d891777ace148dd21",
+      "source_version": "6abb3a01",
+      "content_hash": "947e757d105d355c0f6cfd0b95c18a44d2ad77f1f281245d446abf470a41772f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T16:11:55.114Z"
+      "persisted_at": "2026-12-20T15:59:37.040Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid",
@@ -239186,10 +239191,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "66aa6d4b",
-      "content_hash": "ce162bcdee0799fe6e5ee505d15811e386c5b311e6253b3c9773fd12a54ebb95",
+      "source_version": "6abb3a01",
+      "content_hash": "a673b285890dc8482b59fbdd5829c68c9729d5211388dca5cc532e492cffe634",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T14:32:49.349Z"
+      "persisted_at": "2026-12-20T15:59:37.907Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -240767,9 +240772,9 @@
       "title": "Architecture Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "b33a226a03e2c8b5a3867d79580604591ab2da8f444472077b8e749ab8ddd0df",
+      "content_hash": "ab9eef0f21299ab327796ae6165aba63c77a9aa5ec1f3a47cc0b0b8ec61432c9",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T12:03:16.287Z"
+      "persisted_at": "2026-12-20T15:59:49.059Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid-learnings",
@@ -240779,9 +240784,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "2816cbc68e2aab306305468a2bed79426f57672dc7b0e0c11b23dd6aa65e38c9",
+      "content_hash": "5c35f662af08ec23ad8d7afc80cb9b176b0c17d56df63ef3c149682d8e3d2a56",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T14:32:55.993Z"
+      "persisted_at": "2026-12-20T15:59:49.847Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -356093,8 +356098,8 @@
       "slug": "crawlseo-crawlseo",
       "platform": "github",
       "source_url": "https://github.com/crawlseo/crawlseo",
-      "source_version": "23cd92a3",
-      "content_hash": "33151fb31e130aa2a56bc9a62502a67a645ae44a9df065d2a3e67fd9ad2c7fa3",
+      "source_version": "7f069489",
+      "content_hash": "6455b7910431ce41ad487690b43f46f0c3187ef7bd0661e0b50ee1d0519a0ca0",
       "dossier_path": "07_PROJECT_LEARNING/crawlseo-crawlseo-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/crawlseo-crawlseo-learnings.md",
       "promoted_rules": [
@@ -356107,6 +356112,11 @@
           "number": 13771,
           "title": "Keyboard, focus and contrast fixes, page titles, axe checks in CI",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15151,
+          "title": "Auth.js upgrade: security patches",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -356114,7 +356124,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T23:09:16.743Z",
+      "verified_at": "2026-12-20T15:59:25.113Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -356168,10 +356178,10 @@
       "relative_path": "08_VERIFICATION/crawlseo-crawlseo-verification-protocol-empirical-defect-shield-for-crawlseo-cra.md",
       "title": "Verification Protocol: Empirical Defect Shield for crawlseo/crawlseo",
       "repository": "crawlseo/crawlseo",
-      "source_version": "23cd92a3",
-      "content_hash": "21c227f32f2565b721dc5e60f221cc5334e93b1218771258a1b4019448f50f25",
+      "source_version": "7f069489",
+      "content_hash": "cb7e1b2f8379727ce8a6bcc7156257d71c9d29cf80ef8aa3cc52e9c6d5e4d0da",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T23:09:18.427Z"
+      "persisted_at": "2026-12-20T15:59:27.059Z"
     },
     "learn-github-liyupi-yu-ai-agent": {
       "learning_id": "learn-github-liyupi-yu-ai-agent",
@@ -356288,9 +356298,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for crawlseo-crawlseo-learnings",
       "repository": "crawlseo-crawlseo-learnings",
       "source_version": "HEAD",
-      "content_hash": "3f5a4242c7726d5dcf2f4cab0f44a94aad8cc6c86aa6c32f50e59ac1f7460001",
+      "content_hash": "593307cb29af3d0f654315c610e6ea97323b61adbf579e5b75b2f82319114d56",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T23:10:15.378Z"
+      "persisted_at": "2026-12-20T15:59:46.620Z"
     },
     "candidate_directive-clarify-state-flag-usage": {
       "item_id": "candidate_directive-clarify-state-flag-usage",
@@ -372196,10 +372206,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "66aa6d4b",
-      "content_hash": "5fb92716ca82afbca8f9b5610e570f17de0ded5a97bc4d8274306c41b10ed50c",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-20T14:32:48.940Z"
+      "source_version": "6abb3a01",
+      "content_hash": "f713b1ffdc2a38d2dad3dd1c9918fcfe99c9edb22a933afa448c9a75ecd9748f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-20T15:59:37.524Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -482190,13 +482200,13 @@
       "item_id": "candidate_directive-docs-fix-typos-in-readme",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-ZN90-docs-fix-typos-in-readme.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-7UWI-docs-fix-typos-in-readme.md",
       "title": "docs: fix typos in README",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "fbe21ca0bc237960cb8501ad04ad73f07b9739341d827d60f9a7cfd1291afbb8",
+      "content_hash": "fba4a44bb6ed741a8d0b57857a35904c7af83affaef7d5c6e43a8f9521314ccd",
       "domain_letter": "I",
-      "persisted_at": "2026-12-20T12:37:30.613Z"
+      "persisted_at": "2026-12-20T15:59:51.091Z"
     },
     "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5": {
       "item_id": "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5",
@@ -493672,10 +493682,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-crawlseo-crawlseo-search-distribution-intelligence-crawlseo-crawlseo-core-invari.md",
       "title": "Search & Distribution Intelligence: crawlseo/crawlseo Core Invariants",
       "repository": "crawlseo/crawlseo",
-      "source_version": "e60997df",
-      "content_hash": "d5b9778e35566a144e4c245280c9b285b94fb6212a55f6eafac91eb35880b704",
+      "source_version": "7f069489",
+      "content_hash": "38c3985d0e636dcc5a2a485defa10d80dedf02b98270d6934660494dc275760f",
       "domain_letter": "J",
-      "persisted_at": "2026-12-13T00:24:28.433Z"
+      "persisted_at": "2026-12-20T15:59:26.633Z"
     },
     "rule-13772": {
       "learning_id": "rule-13772",
@@ -493711,9 +493721,9 @@
       "title": "Search & Distribution Intelligence: crawlseo-crawlseo-learnings Core Invariants",
       "repository": "crawlseo-crawlseo-learnings",
       "source_version": "HEAD",
-      "content_hash": "09b172c484b854bdc418f709f20060b8e8279eb0bac150b393a774be5f6aca1e",
+      "content_hash": "d24a3f869aab57b215f1e841072273e958a2f236a221f8e21a3d707def748075",
       "domain_letter": "J",
-      "persisted_at": "2026-12-13T00:24:44.065Z"
+      "persisted_at": "2026-12-20T15:59:46.182Z"
     },
     "rule-13773": {
       "learning_id": "rule-13773",
@@ -542222,9 +542232,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "978a0b6527c5524a5c8f4b1a2dea2dd641a88dbd57bf61713a49aef17a418283",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-20T14:32:55.613Z"
+      "content_hash": "e5f9c2a0aea17eb4c899ba75c5217b2d1dc95fa66be26632ff0bfa87ea12242e",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-20T15:59:49.468Z"
     },
     "learn-github-zseven-w-op-studio": {
       "learning_id": "learn-github-zseven-w-op-studio",
@@ -544970,6 +544980,58 @@
       "content_hash": "b740d5942420f4416a9a1e18b5bd87f87002add3ba024ce975bede8f34e25a0f",
       "domain_letter": "H",
       "persisted_at": "2026-12-20T15:34:25.920Z"
+    },
+    "rule-15151": {
+      "learning_id": "rule-15151",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15151,
+      "title": "Auth.js upgrade: security patches",
+      "source_url": "https://github.com/crawlseo/crawlseo",
+      "source_version": "7f069489",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T15:59:25.113Z"
+    },
+    "candidate_directive-auth-js-upgrade-security-patches": {
+      "item_id": "candidate_directive-auth-js-upgrade-security-patches",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7QTF-auth-js-upgrade-security-patches.md",
+      "title": "Auth.js upgrade: security patches",
+      "repository": "crawlseo-crawlseo-learnings",
+      "source_version": "HEAD",
+      "content_hash": "dc9068516576f46151dfbcb13865f080f82239d4dfd48510cc5e14253d648726",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-20T15:59:45.796Z"
+    },
+    "rule-15152": {
+      "learning_id": "rule-15152",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15152,
+      "title": "Draft NUC 243 Parenthesized Operator Functions",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "6abb3a01",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T15:59:35.560Z"
+    },
+    "candidate_directive-draft-nuc-243-parenthesized-operator-functions": {
+      "item_id": "candidate_directive-draft-nuc-243-parenthesized-operator-functions",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7SXI-draft-nuc-243-parenthesized-operator-functions.md",
+      "title": "Draft NUC 243 Parenthesized Operator Functions",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "28f88c95aec0654954192977f4b07041f05b60bdfd80645b6b827fefdcb6ae34",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-20T15:59:48.536Z"
     }
   },
   "ai-builder-brain": {

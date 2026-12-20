@@ -20604,3 +20604,5 @@
 | `CYCLE-20261220-2MS3` | `2026-12-20T14:59:48.051Z` | `volcengine/OpenViking` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/volcengine-openviking-learnings.md` | Yes (`3fca1949...`) |
 | `CYCLE-2026-12-20-PROJ-EVOLVE` | `2026-12-20T15:00:29.191Z` | `crazycodeboy-react-native-splash-screen` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-95BF1859` [Domain H] | Yes (`3435388c...`) |
 | `CYCLE-20261220-B0UZ` | `2026-12-20T15:34:19.163Z` | `react/metro` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15150` | Yes (`1a543ebd...`) |
+| `CYCLE-20261220-7BAZ` | `2026-12-20T15:59:25.691Z` | `crawlseo/crawlseo` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15151` | Yes (`6455b791...`) |
+| `CYCLE-20261220-7JAS` | `2026-12-20T15:59:36.052Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15152` | Yes (`18e8d7a2...`) |

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T15:34:19.180Z",
-  "total_cycles_completed": 19352,
-  "total_learnings_persisted": 19352,
-  "total_rules_promoted": 16384,
+  "last_updated": "2026-12-20T15:59:36.065Z",
+  "total_cycles_completed": 19354,
+  "total_learnings_persisted": 19354,
+  "total_rules_promoted": 16386,
   "history": [
-    {
-      "timestamp": "2026-12-19T16:58:56.931Z",
-      "repository": "gocd/gocd",
-      "learningId": "learn-github-gocd-gocd",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T17:11:50.575Z",
-      "repository": "unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF",
-      "learningId": "learn-huggingface-unsloth-nemochonk-nano-95b-a7b-preview-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T17:11:53.077Z",
       "repository": "BAAI/bge-reranker-v2-m3",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-20T15:34:19.180Z",
       "repository": "react/metro",
       "learningId": "learn-github-react-metro",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T15:59:25.704Z",
+      "repository": "crawlseo/crawlseo",
+      "learningId": "learn-github-crawlseo-crawlseo",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T15:59:36.065Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

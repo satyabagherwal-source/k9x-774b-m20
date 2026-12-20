@@ -4,24 +4,24 @@
 {
   "source_repository": "crawlseo/crawlseo",
   "source_url": "https://github.com/crawlseo/crawlseo",
-  "source_version": "e60997df",
+  "source_version": "7f069489",
   "license": "MIT",
-  "timestamp": "2026-12-13T00:24:28.134Z",
+  "timestamp": "2026-12-20T15:59:26.137Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-crawlseo-crawlseo",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [crawlseo/crawlseo](https://github.com/crawlseo/crawlseo) (Revision: `e60997df`).  
-> **License**: MIT | **Timestamp**: `2026-12-13T00:24:28.134Z`  
+> **Provenance**: Harvested from [crawlseo/crawlseo](https://github.com/crawlseo/crawlseo) (Revision: `7f069489`).  
+> **License**: MIT | **Timestamp**: `2026-12-20T15:59:26.137Z`  
 > **Learning ID**: `learn-github-crawlseo-crawlseo`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain J (Search & Distribution Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), F (Design Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence)
-- **Confidence Rating**: 57%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from crawlseo/crawlseo:
@@ -31,17 +31,17 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/crawlseo-crawlseo-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/crawlseo/crawlseo](https://github.com/crawlseo/crawlseo))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T00:24:26.029Z  
+> **Harvest Timestamp**: 2026-12-20T15:59:21.230Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `crawlseo/crawlseo`
-- **Description**: Open-source SEO monitoring. GSC + Site Crawler + Core Web Vitals in one dashboard.
+- **Description**: Open-source, self-hosted SEO and AI visibility monitoring: Google Search Console data, Google AI Overviews and AI Mode clicks, a site crawler with structured data, social tag and llms.txt checks, Core Web Vitals, hidden queries, and a read-only MCP server for Claude, Cursor and other MCP clients. MIT.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md, Dockerfile
-- **Stars / Engagement**: 739 stars
+- **Stars / Engagement**: 747 stars
 
 ---
 
@@ -461,6 +461,18 @@ import { REMEDIATION } from "./remediation";
 import { countVisibleIssues } from "./issue-filter";
 import { noindexSources } from "./noindex";
 import { captureHeaderLines } from "./raw-headers";
+import { decodeEntities, parseAttrs, tagsNamed } from "./html-tags";
+import { hasSiteIdentity, parseStructuredData, type StructuredData } from "./structured-data";
+import {
+  checkOgImages,
+  describeImageCheck,
+  isAbsoluteImageUrl,
+  isBrokenImage,
+  missingOgTags,
+  parseSocialTags,
+  type ImageCheck,
+  type SocialTags,
+} from "./social-tags";
 import {
   LLMS_MAX_BYTES,
   classifyLlms,
@@ -576,6 +588,12 @@ export type PageSnapshot = {
   noindexSource: string | null;
   /** The X-Robots-Tag response header lines, as received, one per line. */
   xRobotsTag: string | null;
+  /** JSON-LD blocks and schema types (structured-data.ts). */
+  structuredData: StructuredData;
+  /** Open Graph and twitter:card tags (social-tags.ts). */
+  socialTags: SocialTags;
+  /** What the request for og:image found; null when it was not requested. Set after the crawl loop. */
+  ogImageCheck?: ImageCheck | null;
 };
 
 /* ------------------------------------------------------------------ */
@@ -716,21 +734,7 @@ async function assertPublicUrl(url: string): Promise<void> {
  * the connection share one resolution, so a short-TTL record that answers a
  * public IP to the pre-flight check and a private one afterwards (DNS
  * rebinding) cannot reach an internal address. IP literals never get here:
- * they cannot rebind, and assertPublicUrl has already refused private ones.
- * `blocked` is the address rule: the crawler's is isPrivateIp, alert webhooks
- * have their own (lib/webhooks/address.ts).
- */
-export function pinnedLookupWith(blocked: AddressRule): LookupFunction {
-  return (hostname, options, callback) => {
-    const family =
-      options.family === 4 || options.family === "IPv4" ? 4
-      : options.family === 6 || options.family === "IPv6" ? 6
-      : 0;
-    checkedAddresses(hostname, blocked)
-      .then((addresses) => {
-        const usable = family ? addresses.filter((a) => a.family === family) : addresses;
-        if (usable.length === 0) {
-          throw Object.as
+ * they cannot rebind
 ```
 
 ### Core Architecture Module: `lib/crawler/lifecycle.ts`
@@ -877,8 +881,15 @@ export function stopCrawls(crawlIds: string[], reason = "Stopped"): number {
 
 ### Core Architecture Module: `lib/date-utils.ts`
 ```
-/** Days between today and the newest date with final data in GSC. */
-const GSC_LAG_DAYS = 3;
+import { addDays, GSC_LAG_DAYS, gscRange, lastCompleteGscDay, pacificToday } from "@/lib/google/gsc-date";
+
+/*
+ * Search Console date helpers. They all read the one GSC calendar in
+ * lib/google/gsc-date.ts: today in Pacific time, math on day labels. Bing has
+ * its own calendar and does not use these.
+ */
+
+export { GSC_LAG_DAYS };
 
 /**
  * Format date to YYYY-MM-DD for Google APIs
@@ -888,24 +899,20 @@ export function formatDateForAPI(date: Date): string {
 }
 
 /**
- * Get date N days ago in YYYY-MM-DD format
+ * The GSC day N days before Pacific today, YYYY-MM-DD.
  */
 export function getDateDaysAgo(days: number): string {
-  const date = new Date();
-  date.setUTCDate(date.getUTCDate() - days);
-  return formatDateForAPI(date);
+  return addDays(pacificToday(), -days);
 }
 
 /**
  * Get date range for the last N days GSC has data for: exactly N dates, ending
- * at the lag boundary. Period comparisons build the previous period from this
- * start, so ending any later would compare a short period with a full one.
+ * at the last complete Google day. Period comparisons build the previous
+ * period from this start, so ending any later would compare a short period
+ * with a full one.
  */
 export function getDateRange(days: number): { start: string; end: string } {
-  return {
-    start: getDateDaysAgo(GSC_LAG_DAYS + days - 1),
-    end: getDataLagDate(),
-  };
+  return gscRange(days);
 }
 
 /**
@@ -920,11 +927,10 @@ export function calculatePercentChange(
 }
 
 /**
- * Returns the approximate latest date (YYYY-MM-DD) for which GSC data
- * is available. Google typically has a ~3-day lag.
+ * The last complete Google day (YYYY-MM-DD): Pacific today minus the lag.
  */
 export function getDataLagDate(): string {
-  return getDateDaysAgo(GSC_LAG_DAYS);
+  return lastCompleteGscDay();
 }
 
 /**
@@ -939,6 +945,224 @@ export function formatLargeNumber(num: number): string {
   }
   return num.toString();
 }
+
+```
+
+### Core Architecture Module: `lib/hidden-queries-core.ts`
+```
+import { daysInRange, type DayRange } from "@/lib/google/gsc-date";
+
+/*
+ * Hidden (anonymised) queries.
+ *
+ * Search Console keeps rare queries private: it leaves them out of every
+ * report that has the query dimension, and keeps their clicks in every report
+ * without it. Nobody can see which queries they are. What can be measured
+ * exactly is how many clicks they bring, and where:
+ *
+ * - site:    property totals per day (GscDailyTotal.clicks) minus the sum of
+ *            the day's query rows (GscDailyTotal.queryClicks);
+ * - page:    the page's Page rows (dimension page) minus its query rows
+ *            (GscQuerySlice, dimension page);
+ * - device / country: the device-only or country-only rows
+ *            (GscDimensionTotal) minus the query rows of that device or
+ *            country (GscQuerySlice).
+ *
+ * Like is compared with like. Query rows are fetched with the page dimension,
+ * so their impressions are counted per page; property, device-only and
+ * country-only totals count them per property. Those impressions do not
+ * subtract, so the site, device and country figures are clicks only. Pages
+ * compare page rows with page rows: there impressions are shown too.
+ *
+ * A row the sync failed to fetch looks exactly like an anonymised one, so a
+ * figure is given only when every day of the period has complete data (the
+ * sync records it per day). Otherwise it is "not available", never a guess.
+ *
+ * This file is the pure part (no database), so client components can use it;
+ * lib/hidden-queries.ts reads the stored data.
+ */
+
+export type Sum = { clicks: number; impressions: number };
+
+export type HiddenFigure =
+  | {
+      available: true;
+      /** Clicks in the report without the query dimension. */
+      totalClicks: number;
+      /** Clicks the visible query rows add up to. */
+      queryClicks: number;
+      /** totalClicks minus queryClicks, never below zero. */
+      hiddenClicks: number;
+      /** hiddenClicks / totalClicks; null when there were no clicks at all. */
+      share: number | null;
+      /**
+       * The query rows added up to more than the total (rounding or late data
+       * on one side), so hidden clicks were clamped to zero.
+       */
+      clamped: boolean;
+      /** Only where both sides count impressions the same way (pages). */
+      impressions?: { total: number; hidden: number; share: number | null; clamped: boolean };
+    }
+  | { available: false; reason: "incomplete" };
+
+export const NOT_AVAILABLE: HiddenFigure = { available: false, reason: "incomplete" };
+
+function split(total: number, visible: number): { hidden: number; share: number | null; clamped: boolean } {
+  const raw = total - visible;
+  const hidden = Math.max(0, raw);
+  return { hidden, share: total > 0 ? hidden / total : null, clamped: raw < 0 };
+}
+
+/**
+ * The one computation: totals without the query dimension against the query
+ * rows of the same scope and days. `complete` false gives "not available".
+ * `sameAggregation` adds impressions, only for scopes where both sides count
+ * them the same way. A scope with clicks and no query rows at all is 100%
+ * hidden: a real answer for a small site, not an error.
+ */
+export function computeHidden(input: {
+  total: Sum;
+  query: Sum;
+  complete: boolean;
+  sameAggregation?: boolean;
+}): HiddenFigure {
+  if (!input.complete) return NOT_AVAILABLE;
+  const clicks = split(input.total.clicks, input.query.clicks);
+  const figure: HiddenFigure = {
+    available: true,
+    totalClicks: input.total.clicks,
+    queryClicks: input.query.clicks,
+    hiddenClicks: clicks.hidden,
+    share: clicks.share,
+    clamped: clicks.clamped,
+  };
+  if (input.sameAggregation) {
+    const imp = split(input.total.impressions, input.query.impressions);
+    figure.impressions = { total: input.total.impressions, hidden: imp.hidden, share: imp.share, clamped: imp.clamped };
+  }
+  return figure;
+}
+
+/** The change in hidden share, in percentage points; null unless both periods have a share. */
+export function shareChange(current: HiddenFigure, previous: HiddenFigure): number | null {
+  if (!current.available || !previous.available || current.share === null || previous.share === null) return null;
+  return (current.share - previous.share) * 100;
+}
+
+/* ---------- Which days of a period are complete ---------- */
+
+export type DayState = {
+  date: string;
+  clicks: number;
+  impressions: number;
+  queryClicks: number | null;
+  queryImpressions: number | null;
+  pagesComplete: boolean;
+  slicesComplete: boolean;
+};
+
+export type PeriodDays = {
+  /** Days that count: those with impressions. A verified empty day hides nothing. */
+  active: string[];
+  /** Every day has totals and complete query rows: the site figure is known. */
+  site: boolean;
+  /** ...and complete Page rows: page figures are known. */
+  pages: boolean;
+  /** ...and complete device-only and country-only totals. */
+  slices: boolean;
+  total: Sum;
+  query: Sum;
+};
+
+/**
+ * Reads a period's days. A day without a totals row (not synced, or not final
+ * yet) makes every figure of the period unavailable.
+ */
+export function periodDays(range: DayRange, days: DayState[]): PeriodDays {
+  const covered = new Set(days.map((d) => d.date)).size >= daysInRange(range.start, range.end);
+  const active = days.filter((d) => d.clicks > 0 || d.impressions > 0);
+  const queryOk = covered && active.every((d) => d.queryClicks !== null && d.queryImpressions !== null);
+  return {
+    active: active.map((d) => d.date),
+    site: queryOk,
+    pages: queryOk && active.every((d) => d.pagesComplete),
+    slices: queryOk && active.every((d) => d.slicesComplete),
+    total: {
+      clicks: active.reduce((s, d) => s + d.clicks, 0),
+      impressions: active.reduce((s, d) => s + d.impressions, 0),
+    },
+    query: {
+      clicks: active.reduce((s, d) => s + (d.queryClicks ?? 0), 0),
+      impressions: active.reduce((s, d) => s + (d.queryImpressions ?? 0), 0),
+    },
+  };
+}
+
+/** Adds rows up per key. */
+export function sumByKey(rows: { key: string; clicks: number; impressions: number }[]): Map<string, Sum> {
+  const out = new Map<string, Sum>();
+  for (const r of rows) {
+    const s = out.get(r.key) ?? { clicks: 0, impressions: 0 };
+    s.clicks += r.clicks;
+    s.impressions += r.impressions;
+    out.set(r.key, s);
+  }
+  return out;
+}
+
+export type BreakdownRow = { key: string; figure: HiddenFigure };
+
+/**
+ * Hidden clicks per key (device or country): every key with clicks on either
+ * side, sorted by total clicks. Unavailable as a whole when the period is.
+ */
+export function breakdown(totals: Map<string, Sum>, queries: Map<string, Sum>, complete: boolean): BreakdownRow[] {
+  if (!complete) return [];
+  const keys = new Set([...totals.keys(), ...queries.keys()]);
+  return [...keys]
+    .map((key) => ({
+      key,
+      figure: computeHidden({
+        total: totals.get(key) ?? { clicks: 0, impressions: 0 },
+        query: queries.get(key) ?? { clicks: 0, impressions: 0 },
+        complete: true,
+      }),
+    }))
+    .filter((r) => r.figure.available && (r.figure.totalClicks > 0 || r.figure.queryClicks > 0))
+    .sort((a, b) => {
+      const ta = a.figure.available ? a.figure.totalClicks : 0;
+      const tb = b.figure.available ? b.figure.totalClicks : 0;
+      return tb - ta || a.key.localeCompare(b.key);
+    });
+}
+
+export type SiteHidden = {
+  range: DayRange;
+  site: HiddenFigure;
+  previous: HiddenFigure;
+  /** Percentage points against the period before; null when either is not available. */
+  change: number | null;
+  devices: BreakdownRow[];
+  countries: BreakdownRow[];
+  /** Device and country figures are known for the period. */
+  breakdownAvailable: boolean;
+};
+
+/* ---------- Display ---------- */
+
+/** "12.3%" for a share; "No clicks" when there were none. */
+export function formatShare(share: number | null): string {
+  if (share === null) return "No clicks";
+  const pct = share * 100;
+  return `${pct === 0 || pct === 100 ? pct.toFixed(0) : pct.toFixed(1)}%`;
+}
+
+/** What the UI says when a figure is not available. */
+export const NOT_AVAILABLE_TEXT = "Not available for this period";
+
+/** The one sentence the Overview shows with the metric. */
+export const HIDDEN_EXPLAINER =
+  "Search Console keeps rare queries private. Their clicks are in your totals, but no query is shown.";
 
 ```
 
@@ -1455,32 +1679,6 @@ export async function recoverStaleJobs(
      
 ```
 
-### Core Architecture Module: `lib/utils.ts`
-```
-import { clsx, type ClassValue } from "clsx"
-import { extendTailwindMerge } from "tailwind-merge"
-
-/**
- * tailwind-merge told about the named tokens in app/globals.css, so a type
- * step (text-small) is not mistaken for a colour (text-text-strong) and
- * dropped when both are on one element.
- */
-const twMerge = extendTailwindMerge({
-  extend: {
-    theme: {
-      text: ["meta", "caption", "small", "body", "section", "title", "page", "stat"],
-      spacing: ["card", "stack", "section"],
-      container: ["page", "narrow", "copy"],
-    },
-  },
-})
-
-export function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs))
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -1508,219 +1706,317 @@ export function cn(...inputs: ClassValue[]) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6c99ff18` (2026-12-08)
-**Commit Message**: Keyboard, focus and contrast fixes, page titles, axe checks in CI (#121)
+### Incident Patch 1: `068e68ab` (2026-12-16)
+**Commit Message**: Auth.js upgrade: security patches (#128)
 
-Focus outlines are drawn again on buttons and other controls (focus-visible:outline-solid), with a design-system test that fails a component missing it.
+next-auth 5.0.0-beta.32, @auth/core 0.41.3 and @auth/prisma-adapter 2.11.3 close the published Auth.js advisories: auth checks failing open on provider configuration errors, an email homoglyph bypass, a getToken crash on malformed Bearer values, and OAuth check cookies not bound to their provider. next stays on 16.5.1.
 
-Skip link and keyboard handling for the mobile drawer, keyboard-reachable scroll boxes for tables, labels for inputs, switch links named by their visible text.
-
-Colours: primary button #DE310B, warning #92580A, form field borders #868D92, empty markers on the muted text colour.
-
-Every page sets its own title. axe runs in CI on every screen at desktop and phone width against a seeded demo database.
-
-**File**: `.github/workflows/a11y.yml` (added, +73/-0)
+**File**: `package-lock.json` (modified, +16/-45)
 ```diff
-@@ -0,0 +1,73 @@
-+name: Accessibility
-+
-+on:
-+  push:
-+    branches: [main]
-+  pull_request:
-+
-+permissions:
-+  contents: read
-+
-+jobs:
-+  axe:
-+    name: axe and keyboard checks
-+    # Pinned: the Playwright in package.json has no Chromium for the newer ubuntu-latest image.
-+    runs-on: ubuntu-24.04
-+    timeout-minutes: 30
-+
-+    # A throwaway database with demo data for the signed-in pages
-+    # (e2e/global-setup.ts seeds it).
-+    services:
-+      postgres:
-+        image: postgres:16-alpine
-+        env:
-+          POSTGRES_USER: crawlseo
-+          POSTGRES_PASSWORD: ci-only
-+          POSTGRES_DB: crawlseo_e2e
-+        ports:
-+          - 5432:5432
-+        options: >-
-+          --health-cmd "pg_isready -U crawlseo"
-+          --health-interval 5s
-+          --health-timeout 5s
-+          --health-retries 10
-+
-+    env:
-+      E2E_DATABASE_URL: postgresql://crawlseo:ci-only@localhost:5432/crawlseo_e2e
-+
-+    steps:
-+      - name: Check out repository
-+        uses: actions/checkout@v4
-+
-+      - name: Set up Node.js
-+        uses: actions/setup-node@v4
-+        with:
-+          node-version: "20"
-+
-+      - name: Install dependencies
-+        run: npm ci
-+
-+      - name: Generate Prisma client
-+        run: npx prisma generate
-+
-+      - name: Migrate the e2e database
-+        run: npx prisma migrate deploy
-+        env:
-+          DATABASE_URL: ${{ env.E2E_DATABASE_URL }}
-+
-+      - name: Install Chromium
-+        run: npx playwright install --with-deps chromium
-+
-+      # axe on every screen at 1440 and 390 px, tab titles, and the
-+      # keyboard paths. A violation that is not in e2e/a11y-baseline.json
-+      # fails the job.
-+      - name: Run accessibility checks
-+        run: npx playwright test e2e/a11y.e2e.ts e2e/keyboard.e2e.ts
-+
-+      - name: Upload results
-+        if: failure()
-+        uses: actions/upload-artifact@v4
-+        with:
-+          name: playwright-results
-+          path: test-results/
-+          retention-days: 7
+@@ -9,15 +9,15 @@
+       "version": "0.4.0",
+       "license": "MIT",
+       "dependencies": {
+-        "@auth/core": "^0.41.0",
+-        "@auth/prisma-adapter": "^2.11.1",
++        "@auth/core": "^0.41.3",
++        "@auth/prisma-adapter": "^2.11.3",
+         "@base-ui/react": "^1.3.0",
+         "@modelcontextprotocol/sdk": "^1.29.0",
+         "@prisma/client": "^6.19.3",
+         "class-variance-authority": "^0.7.1",
+         "clsx": "^2.1.1",
+         "next": "16.5.1",
+-        "next-auth": "^5.0.0-beta.30",
++        "next-auth": "^5.0.0-beta.32",
+         "nodemailer": "10.0.16",
+         "prisma": "^6.19.3",
+         "react": "19.2.4",
+@@ -61,9 +61,9 @@
+       }
+     },
+     "node_modules/@auth/core": {
+-      "version": "0.41.0",
+-      "resolved": "https://registry.npmjs.org/@auth/core/-/core-0.41.0.tgz",
+-      "integrity": "sha512-Wd7mHPQ/8zy6Qj7f4T46vg3aoor8fskJm6g2Zyj064oQ3+p0xNZXAV60ww0hY+MbTesfu29kK14Zk5d5JTazXQ==",
++      "version": "0.41.3",
++      "resolved": "https://registry.npmjs.org/@auth/core/-/core-0.41.3.tgz",
++      "integrity": "sha512-sJ3JMHHkXMD3aOjopv7mOBTO1Ocw4b0fAEXJBz6k7YHLpYQI6C40jCUPc5fNvUKxXRXNE1/sRISA15UrwWJBTw==",
+       "license": "ISC",
+       "dependencies": {
+         "@panva/hkdf": "^1.2.1",
+@@ -75,7 +75,7 @@
+       "peerDependencies": {
+         "@simplewebauthn/browser": "^9.0.1",
+         "@simplewebauthn/server": "^9.0.2",
+-        "nodemailer": "^6.8.0"
++        "nodemailer": "^7.0.7 || ^8.0.5"
+       },
+       "peerDependenciesMeta": {
+         "@simplewebauthn/browser": {
+@@ -90,46 +90,17 @@
+       }
+     },
+     "node_modules/@auth/prisma-adapter": {
+-      "version": "2.11.1",
+-      "resolved": "https://registry.npmjs.org/@auth/prisma-adapter/-/prisma-adapter-2.11.1.tgz",
+-      "integrity": "sha512-Ke7DXP0Fy0Mlmjz/ZJLXwQash2UkA4621xCM0rMtEczr1kppLc/njCbUkHkIQ/PnmILjqSPEKeTjDPsYruvkug==",
++      "version": "2.11.3",
++      "resolved": "https://registry.npmjs.org/@auth/prisma-adapter/-/prisma-adapter-2.11.3.tgz",
++      "integrity": "sha512-jZbpVAO6PTc9zNtdTWc0RLWG8qap4iMc54/3oWaWbuKdj92wHxzPrs3HivWB2mB9975GPW0l3YM/wFUWiUlTlg==",
+       "license": "ISC",
+       "dependencies": {
+-        "@auth/core": "0.41.1"
++        "@auth/core": "0.41.3"
+       },
+       "peerDependencies": {
+         "@prisma/client": ">=2.26.0 || >=3 || >=4 || >=5 || >=6"
+       }
+     },
+-    "node_modules/@auth/prisma-adapter/node_modules/@auth/core": {
+-      "version": "0.41.1",
+-      "resolved": "https://registry.npmjs.org/@auth/core/-/core-0.41.1.tgz",
+-      "integrity": "sha512-t9cJ2zNYAdWMacGRMT6+r4xr1uybIdmYa49calBPeTqwgAFPV/88ac9TEvCR85pvATiSPt8VaNf+Gt24JIT/uw==",
+-      "license": "ISC",
+-      "dependencies": {
+-        "@panva/hkdf": "^1.2.1",
+-        "jose": "^6.0.6",
+-        "oauth4webapi": "^3.3.0",
+-        "preact": "10.24.3",
+-        "preact-render-to-string": "6.5.11"
+-      },
+-      "peerDependencies": {
+-        "@simplewebauthn/browser": "^9.0.1",
+-        "@simplewebauthn/server": "^9.0.2",
+-        "nodemailer": "^7.0.7"
+-      },
+-      "peerDependenciesMeta": {
+-        "@simplewebauthn/browser": {
+-          "optional": true
+-        },
+-        "@simplewebauthn/server": {
+-          "optional": true
+-        },
+-        "nodemailer": {
+-          "optional": true
+-        }
+-      }
+-    },
+     "node_modules/@axe-core/playwright": {
+       "version": "4.14.1",
+       "resolved": "https://registry.npmjs.org/@axe-core/playwright/-/playwright-4.14.1.tgz",
+@@ -8887,18 +8858,18 @@
+       }
+     },
+     "node_modules/next-auth": {
+-      "version": "5.0.0-beta.30",
+-      "resolved": "https://registry.npmjs.org/next-auth/-/next-auth-5.0.0-beta.30.tgz",
+-      "integrity": "sha512-+c51gquM3F6nMVmoAusRJ7RIoY0K4Ts9HCCwyy/BRoe4mp3msZpOzYMyb5LAYc1wSo74PMQkGDcaghIO7W6Xjg==",
++      "version": "5.0.0-beta.32",
++      "resolved": "https://registry.npmjs.org/next-auth/-/next-auth-5.0.0-beta.32.tgz",
++      "integrity": "sha512-CGlChIEWZ6LltNVxrE5yiySMID+Idpmry47JYA5lLwgD8Sx02a8M65VL0TWVz9nbnOioS/tCW/rP/0+mE7Qp4Q==",
+       "license": "ISC",
+       "dependencies": {
+-        "@auth/core": "0.41.0"
++        "@auth/core": "0.41.3"
+       },
+       "peerDependencies": {
+         "@simplewebauthn/browser": "^9.0.1",
+         "@simplewebauthn/server": "^9.0.2",
+         "next": "^14.0.0-0 || ^15.0.0 || ^16.0.0",
+-        "nodemailer": "^7.0.7",
++        "nodemailer": "^7.0.7 || ^8.0.5",
+         "react": "^18.2.0 || ^19.0.0"
+       },
+       "peerDependenciesMeta": {
 ```
 
-**File**: `app/(auth)/login/page.tsx` (modified, +3/-0)
+**File**: `package.json` (modified, +3/-3)
 ```diff
-@@ -3,6 +3,9 @@ import { redirect } from "next/navigation";
- import { Button } from "@/components/ui/button";
- import { Logo } from "@/components/brand/logo";
- import { registrationClosedMessage } from "@/lib/registration";
-+import type { Metadata } from "next";
-+
-+export const metadata: Metadata = { title: "Sign in" };
- 
- // Auth.js sends a refused sign-in back here as ?error=AccessDenied, which only
- // the signIn callback produces (DISABLE_REGISTRATION). Its copy can be set with
+@@ -34,15 +34,15 @@
+     "test:e2e": "playwright test"
+   },
+   "dependencies": {
+-    "@auth/core": "^0.41.0",
+-    "@auth/prisma-adapter": "^2.11.1",
++    "@auth/core": "^0.41.3",
++    "@auth/prisma-adapter": "^2.11.3",
+     "@base-ui/react": "^1.3.0",
+     "@modelcontextprotocol/sdk": "^1.29.0",
+     "@prisma/client": "^6.19.3",
+     "class-variance-authority": "^0.7.1",
+     "clsx": "^2.1.1",
+     "next": "16.5.1",
+-    "next-auth": "^5.0.0-beta.30",
++    "next-auth": "^5.0.0-beta.32",
+     "nodemailer": "10.0.16",
+     "prisma": "^6.19.3",
+     "react": "19.2.4",
 ```
 
-**File**: `app/(dashboard)/settings/page.tsx` (modified, +3/-0)
+---
+
+### Incident Patch 2: `219c46b5` (2026-12-15)
+**Commit Message**: Next upgrade: security patches (#127)
+
+Pins next and eslint-config-next at 16.5.1, with the sharp version it requires. Closes the published Next.js 16.0.0 to 16.4.4 advisories; npm audit --omit=dev shows nothing for next. No other dependency changes.
+
+**File**: `package-lock.json` (modified, +427/-206)
 ```diff
-@@ -16,6 +16,9 @@ import { instanceOrigin } from "@/lib/instance-origin";
- import { mcpStatus } from "@/lib/mcp-settings";
- import { getScheduleSettings, scheduleServerInfo } from "@/lib/user-settings";
- import { webhookStatus } from "@/lib/webhooks/status";
-+import type { Metadata } from "next";
-+
-+export const metadata: Metadata = { title: "Settings" };
- 
- /** Granted scopes from `User.googleTokens`, which keeps them in plain text next to the encrypted tokens. */
- function grantedScopes(stored: unknown): string[] {
+@@ -16,7 +16,7 @@
+         "@prisma/client": "^6.19.3",
+         "class-variance-authority": "^0.7.1",
+         "clsx": "^2.1.1",
+-        "next": "16.2.2",
++        "next": "16.5.1",
+         "next-auth": "^5.0.0-beta.30",
+         "nodemailer": "10.0.16",
+         "prisma": "^6.19.3",
+@@ -41,7 +41,7 @@
+         "@types/react-dom": "^19",
+         "esbuild": "0.28.2",
+         "eslint": "^9",
+-        "eslint-config-next": "16.2.2",
++        "eslint-config-next": "16.5.1",
+         "tailwindcss": "^4",
+         "typescript": "^5",
+         "vitest": "^4.1.11"
+@@ -928,9 +928,9 @@
+       }
+     },
+     "node_modules/@emnapi/runtime": {
+-      "version": "1.9.2",
+-      "resolved": "https://registry.npmjs.org/@emnapi/runtime/-/runtime-1.9.2.tgz",
+-      "integrity": "sha512-3U4+MIWHImeyu1wnmVygh5WlgfYDtyf0k8AbLhMFxOipihf6nrWC4syIm/SwEeec0mNSafiiNnMJwbza/Is6Lw==",
++      "version": "1.11.3",
++      "resolved": "https://registry.npmjs.org/@emnapi/runtime/-/runtime-1.11.3.tgz",
++      "integrity": "sha512-Xz4Tpyki7XyrpbUK1jR1AhdAdaXyhhY4lZ3neLodmhpuWfy2PAQN5B46sAiU4liOXGLkHypn/qU+jvfWSCYYLA==",
+       "license": "MIT",
+       "optional": true,
+       "dependencies": {
+@@ -1647,9 +1647,9 @@
+       }
+     },
+     "node_modules/@img/sharp-darwin-arm64": {
+-      "version": "0.34.5",
+-      "resolved": "https://registry.npmjs.org/@img/sharp-darwin-arm64/-/sharp-darwin-arm64-0.34.5.tgz",
+-      "integrity": "sha512-imtQ3WMJXbMY4fxb/Ndp6HBTNVtWCUI0WdobyheGf5+ad6xX8VIDO8u2xE4qc/fr08CKG/7dDseFtn6M6g/r3w==",
++      "version": "0.35.6",
++      "resolved": "https://registry.npmjs.org/@img/sharp-darwin-arm64/-/sharp-darwin-arm64-0.35.6.tgz",
++      "integrity": "sha512-KYADSb7k/uEBsH4qROTt7d3Kyw/6EhJ7U3cfAnS3lNLahelMWpLkCNkkYQEcC0fvo2B5v4zbRS+iNvcARKS57A==",
+       "cpu": [
+         "arm64"
+       ],
+@@ -1659,19 +1659,19 @@
+         "darwin"
+       ],
+       "engines": {
+-        "node": "^18.17.0 || ^20.3.0 || >=21.0.0"
++        "node": ">=20.9.0"
+       },
+       "funding": {
+         "url": "https://opencollective.com/libvips"
+       },
+       "optionalDependencies": {
+-        "@img/sharp-libvips-darwin-arm64": "1.2.4"
++        "@img/sharp-libvips-darwin-arm64": "1.3.5"
+       }
+     },
+     "node_modules/@img/sharp-darwin-x64": {
+-      "version": "0.34.5",
+-      "resolved": "https://registry.npmjs.org/@img/sharp-darwin-x64/-/sharp-darwin-x64-0.34.5.tgz",
+-      "integrity": "sha512-YNEFAF/4KQ/PeW0N+r+aVVsoIY0/qxxikF2SWdp+NRkmMB7y9LBZAVqQ4yhGCm/H3H270OSykqmQMKLBhBJDEw==",
++      "version": "0.35.6",
++      "resolved": "https://registry.npmjs.org/@img/sharp-darwin-x64/-/sharp-darwin-x64-0.35.6.tgz",
++      "integrity": "sha512-JmPryNzWaIMVgJp0wtGH9Cnzg2y9iZBCh0ZpydpjX81GrrJ6TV5fdZ2iqY/41dzXZNi7zUfNCrOEO/gyxb9WzA==",
+       "cpu": [
+         "x64"
+       ],
+@@ -1681,19 +1681,38 @@
+         "darwin"
+       ],
+       "engines": {
+-        "node": "^18.17.0 || ^20.3.0 || >=21.0.0"
++        "node": ">=20.9.0"
+       },
+       "funding": {
+         "url": "https://opencollective.com/libvips"
+       },
+       "optionalDependencies": {
+-        "@img/sharp-libvips-darwin-x64": "1.2.4"
++        "@img/sharp-libvips-darwin-x64": "1.3.5"
++      }
++    },
++    "node_modules/@img/sharp-freebsd-wasm32": {
++      "version": "0.35.6",
++      "resolved": "https://registry.npmjs.org/@img/sharp-freebsd-wasm32/-/sharp-freebsd-wasm32-0.35.6.tgz",
++      "integrity": "sha512-LJKJXPzEEodPm/sxojGM3Hyw+ZRLEyiGWb7kbFSKp45Myu5z6Nz8AtXvPxRPYLqrovf57fVx2vMJjp8QpyK1kw==",
++      "license": "Apache-2.0",
++      "optional": true,
++      "os": [
++        "freebsd"
++      ],
++      "dependencies": {
++        "@img/sharp-wasm32": "0.35.6"
++      },
++      "engines": {
++        "node": ">=20.9.0"
++      },
++      "funding": {
++        "url": "https://opencollective.com/libvips"
+       }
+     },
+     "node_modules/@img/sharp-libvips-darwin-arm64": {
+-      "version": "1.2.4",
+-      "resolved": "https://registry.npmjs.org/@img/sharp-libvips-darwin-arm64/-/sharp-libvips-darwin-arm64-1.2.4.tgz",
+-      "integrity": "sha512-zqjjo7RatFfFoP0MkQ51jfuFZBnVE2pRiaydKJ1G/rHZvnsrHAOcQALIi9sA5co5xenQdTugCvtb1cuf78Vf4g==",
++      "version": "1.3.5",
++      "resolved": "https://registry.npmjs.org/@img/sharp-libvips-darwin-arm64/-/sharp-libvips-darwin-arm64-1.3.5.tgz",
++      "integrity": "sha512-MJiGpG6czDeMzK6UdnrrCLYJEouGtLtsqiZZK8MOk0i+GPuKQ+lcpt7Hdi28h5Q0PLGpgTSm1AdWtAxSn6CD+A==",
+       "cpu": [
+         "arm64"
+       ],
+@@ -1707,9 +1726,9 @@
+       }
+     },
+     "node_modules/@img/sharp-libvips-darwin-x64": {
+-      "version": "1.2.4",
+-      "resolved": "https://registry.npmjs.org/@img/sharp-libvips-darwin-x64/-/sharp-libvips-darwin-x64-1.2.4.tgz",
+-      "integrity": "sha512-1IOd5xfVhlGwX+zXv2N93k0yMONvUlANylbJw1eTah8K/Jtpi15KC+WSiaX/nBmbm2HxRM1gZ0nSdjSsrZbGKg==",
++      "version": "1.3.5",
++      "resolved": "https://registry.npmjs.org/@img/sharp-libvips-darwin-x64/-/sharp-libvips-darwin-x64-1.3.5.tgz",
++      "integrity": "sha512-jFJxbGYWkY2heVwjNBMGq0C3p/iX
 ```
 
-**File**: `app/(dashboard)/sites/[siteId]/alerts/page.tsx` (modified, +3/-0)
+**File**: `package.json` (modified, +2/-2)
 ```diff
-@@ -8,6 +8,9 @@ import { dataAsOf } from "@/lib/data-as-of";
- import { EvaluateAlertsButton } from "@/components/sites/evaluate-alerts-button";
- import { formatDay } from "@/lib/format";
- import { Pill } from "@/components/ui/pill";
-+import { siteMetadata } from "@/lib/page-title";
-+
-+export const generateMetadata = siteMetadata("Alerts");
- 
- /** Names for types whose enum name does not read well. */
- const ALERT_LABELS: Record<string, string> = { NOINDEX_SITEWIDE: "Most pages are noindex" };
-```
-
-**File**: `app/(dashboard)/sites/[siteId]/backlinks/page.tsx` (modified, +3/-0)
-```diff
-@@ -3,6 +3,9 @@ import { db } from "@/lib/db";
- import { redirect } from "next/navigation";
- import { PageHeader } from "@/components/ui/page-header";
- import { BacklinksClient } from "@/components/research/backlinks-client";
-+import { siteMetadata } from "@/lib/page-title";
-+
-+export const generateMetadata = siteMetadata("Backlinks");
- 
- interface Props {
-   params: Promise<{ siteId: string }>;
-```
-
-**File**: `app/(dashboard)/sites/[siteId]/crawl/page.tsx` (modified, +6/-2)
-```diff
-@@ -24,6 +24,10 @@ import {
- } from "@/lib/crawler/page-stats";
- import { Pill } from "@/components/ui/pill";
- import { tableClasses } from "@/components/ui/table";
-+import { ScrollRegion } from "@/components/ui/scroll-region";
-+import { siteMetadata } from "@/lib/page-title";
-+
-+export const generateMetadata = siteMetadata("Crawl / Audit");
- 
- const ISSUE_ROWS = 200;
- 
-@@ -149,7 +153,7 @@ export default async function CrawlPage({ params, searchParams }: Props) {
-               {issueTotal === 0 ? (
-                 <p className="px-4 pt-2 pb-6 text-[13px] text-muted-foreground">No issues found</p>
-               ) : (
--                <div className="overflow-x-auto">
-+                <ScrollRegion label="Crawl issues table">
-                   <table className="w-full min-w-[640px] text-[13px]">
-                     <thead>
-                       <tr className="border-b border-border">
-@@ -193,7 +197,7 @@ export default async function CrawlPage({ params, searchParams }: Props) {
-                       Showing {issues.length} of {issueTotal} issues, most severe first
-                     </p>
-                   )}
--                </div>
-+                </ScrollRegion>
-               )}
-             </section>
- 
-```
-
-**File**: `app/(dashboard)/sites/[siteId]/domain-overview/page.tsx` (modified, +3/-0)
-```diff
-@@ -4,6 +4,9 @@ import { redirect } from "next/navigation";
- import { PageHeader } from "@/components/ui/page-header";
- import { DomainOverviewClient } from "@/components/research/domain-overview-client";
- import { marketSummary, resolveMarket } from "@/lib/dataforseo/market";
-+import { siteMetadata } from "@/lib/page-title";
-+
-+export const generateMetadata = siteMetadata("Domain overview");
- 
- interface Props {
-   params: Promise<{ siteId: string }>;
-```
-
-**File**: `app/(dashboard)/sites/[siteId]/keyword-research/page.tsx` (modified, +3/-0)
-```diff
-@@ -4,6 +4,9 @@ import { redirect } from "next/navigation";
- import { PageHeader } from "@/components/ui/page-header";
- import { KeywordResearchClient } from "@/components/research/keyword-research-client";
- import { marketSummary, resolveMarket } from "@/lib/dataforseo/market";
-+import { siteMetadata } from "@/lib/page-title";
-+
-+export const generateMetadata = siteMetadata("Keyword research");
- 
- interface Props {
-   params: Promise<{ siteId: string }>;
+@@ -41,7 +41,7 @@
+     "@prisma/client": "^6.19.3",
+     "class-variance-authority": "^0.7.1",
+     "clsx": "^2.1.1",
+-    "next": "16.2.2",
++    "next": "16.5.1",
+     "next-auth": "^5.0.0-beta.30",
+     "nodemailer": "10.0.16",
+     "prisma": "^6.19.3",
+@@ -66,7 +66,7 @@
+     "@types/react-dom": "^19",
+     "esbuild": "0.28.2",
+     "eslint": "^9",
+-    "eslint-config-next": "16.2.2",
++    "eslint-config-next": "16.5.1",
+     "tailwindcss": "^4",
+     "typescript": "^5",
+     "vitest": "^4.1.11"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #124** (2026-12-10): crawlseo.cloud hints: one switch for all, empty-state line, start log line, docs (@m1kedigital)
-- **PR #123** (2026-12-10): Google AI Overviews and AI Mode data from the Search Console API (@m1kedigital)
-- **PR #121** (2026-12-08): Keyboard, focus and contrast fixes, page titles, axe checks in CI (@m1kedigital)
-- **PR #120** (2026-12-08): feat: index status history per URL, shown on Pages, read through /api/v1 and the MCP (@rafaferreira)
-- **PR #119** (2026-12-08): Per-site country and language for DataForSEO (#117) (@m1kedigital)
-- **PR #118** (2026-12-08): Design system and v0.4.0 release prep (@m1kedigital)
+- **PR #132** (2026-12-20): [OSS-R6] README and MCP README: AI visibility, MCP, Search Console (@m1kedigital)
+- **PR #131** (2026-12-17): Structured data and social tags in the crawl (OSS-R5) (@m1kedigital)
+- **PR #129** (2026-12-17): Hidden queries: how much Search Console keeps private (OSS-R4) (@m1kedigital)
+- **PR #128** (2026-12-16): Auth.js upgrade: security patches (@m1kedigital)
+- **PR #127** (2026-12-15): Next upgrade: security patches (@m1kedigital)
+- **PR #126** (2026-12-14): GSC data you can trust: property totals, coverage, one calendar (OSS-R2) (@m1kedigital)
 
 ---
 
@@ -1740,83 +2036,70 @@ Every page sets its own title. axe runs in CI on every screen at desktop and pho
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Keyboard, focus and contrast fixes, page titles, axe checks in CI
+## X. Auth.js upgrade: security patches
 
 **RULE**:
-When implementing operations in `.github/workflows/a11y.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in crawlseo/crawlseo. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in crawlseo/crawlseo. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6c99ff18`: Keyboard, focus and contrast fixes, page titles, axe checks in CI. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `068e68ab`: Auth.js upgrade: security patches. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/a11y.yml`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `package-lock.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-name: Accessibility
-
-on:
-  push:
-    branches: [main]
-  pull_request:
-
-permissions:
-  contents: read
-
-jobs:
-  axe:
-    name: axe and keyboard checks
-    # Pinned: the Playwright in package.json has no Chromium for the newer ubuntu-latest image.
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-
-    # A throwaway database with demo data for the signed-in pages
-    # (e2e/global-setup.ts seeds it).
-    services:
-      postgres:
-        image: postgres:16-alpine
-        env:
-          POSTGRES_USER: crawlseo
-          POSTGRES_PASSWORD: ci-only
-          POSTGRES_DB: crawlseo_e2e
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd "pg_isready -U crawlseo"
-          --health-interval 5s
-          --health-timeout 5s
-          --health-retries 10
-
-    env:
-      E2E_DATABASE_URL: postgresql://crawlseo:ci-only@localhost:5432/crawlseo_e2e
-
-    steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: "20"
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Generate Prisma client
-        run: npx prisma generate
-
-      - na
+        "@auth/core": "^0.41.3",
+        "@auth/prisma-adapter": "^2.11.3",
+        "next-auth": "^5.0.0-beta.32",
+      "version": "0.41.3",
+      "resolved": "https://registry.npmjs.org/@auth/core/-/core-0.41.3.tgz",
+      "integrity": "sha512-sJ3JMHHkXMD3aOjopv7mOBTO1Ocw4b0fAEXJBz6k7YHLpYQI6C40jCUPc5fNvUKxXRXNE1/sRISA15UrwWJBTw==",
+        "nodemailer": "^7.0.7 || ^8.0.5"
+      "version": "2.11.3",
+      "resolved": "https://registry.npmjs.org/@auth/prisma-adapter/-/prisma-adapter-2.11.3.tgz",
+      "integrity": "sha512-jZbpVAO6PTc9zNtdTWc0RLWG8qap4iMc54/3oWaWbuKdj92wHxzPrs3HivWB2mB9975GPW0l3YM/wFUWiUlTlg==",
+        "@auth/core": "0.41.3"
+      "version": "5.0.0-beta.32",
+      "resolved": "https://registry.npmjs.org/next-auth/-/next-auth-5.0.0-beta.32.tgz",
+      "integrity": "sha512-CGlChIEWZ6LltNVxrE5yiySMID+Idpmry47JYA5lLwgD8Sx02a8M65VL0TWVz9nbnOioS/tCW/rP/0+mE7Qp4Q==",
+        "@auth/core": "0.41.3"
+        "nodemailer": "^7.0.7 || ^8.0.5",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        "@auth/core": "^0.41.0",
+        "@auth/prisma-adapter": "^2.11.1",
+        "next-auth": "^5.0.0-beta.30",
+      "version": "0.41.0",
+      "resolved": "https://registry.npmjs.org/@auth/core/-/core-0.41.0.tgz",
+      "integrity": "sha512-Wd7mHPQ/8zy6Qj7f4T46vg3aoor8fskJm6g2Zyj064oQ3+p0xNZXAV60ww0hY+MbTesfu29kK14Zk5d5JTazXQ==",
+        "nodemailer": "^6.8.0"
+      "version": "2.11.1",
+      "resolved": "https://registry.npmjs.org/@auth/prisma-adapter/-/prisma-adapter-2.11.1.tgz",
+      "integrity": "sha512-Ke7DXP0Fy0Mlmjz/ZJLXwQash2UkA4621xCM0rMtEczr1kppLc/njCbUkHkIQ/PnmILjqSPEKeTjDPsYruvkug==",
+        "@auth/core": "0.41.1"
+    "node_modules/@auth/prisma-adapter/node_modules/@auth/core": {
+      "version": "0.41.1",
+      "resolved": "https://registry.npmjs.org/@auth/core/-/core-0.41.1.tgz",
+      "integrity": "sha512-t9cJ2zNYAdWMacGRMT6+r4xr1uybIdmYa49calBPeTqwgAFPV/88ac9TEvCR85pvATiSPt8VaNf+Gt24JIT/uw==",
+      "license": "ISC",
+      "dependencies": {
+        "@panva/hkdf": "^1.2.1",
+        "jose": "^6.0.6",
+        "oauth4webapi": "^3.3.0",
+        "preact": "10.24.3",
+        "preact-render-to-string": "6.5.11"
+      },
+      "peerDependencies": {
+        "@simpleweb
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6c99ff18` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `068e68ab` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

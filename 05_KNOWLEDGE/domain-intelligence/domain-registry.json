@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-20T15:34:32.197Z",
+  "last_updated": "2026-12-20T15:59:51.540Z",
   "total_records": 4528,
   "domains": {
     "A": {
@@ -13919,8 +13919,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "f296e5decac6a9ff9ba30d47f0455290d6fdf01f12cb7badae032ed5951fb12d",
-      "created_at": "2026-12-20T12:37:31.061Z"
+      "content_hash": "ad177e0266621d8912afc4be6a7a520145418dd4b9e2568bc38bbaced4917c3d",
+      "created_at": "2026-12-20T15:59:51.540Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -17607,8 +17607,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "5ca40c26cf9e4721b6f8b10a49399b5539af3d5bb3d3582d891777ace148dd21",
-      "created_at": "2026-12-19T16:11:55.114Z"
+      "content_hash": "947e757d105d355c0f6cfd0b95c18a44d2ad77f1f281245d446abf470a41772f",
+      "created_at": "2026-12-20T15:59:37.040Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -18057,8 +18057,8 @@
       "title": "Architecture Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-learnings-architecture-intelligence-nucleoidai-nucleoid-lear.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "b33a226a03e2c8b5a3867d79580604591ab2da8f444472077b8e749ab8ddd0df",
-      "created_at": "2026-12-19T12:03:16.287Z"
+      "content_hash": "ab9eef0f21299ab327796ae6165aba63c77a9aa5ec1f3a47cc0b0b8ec61432c9",
+      "created_at": "2026-12-20T15:59:49.059Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants",
@@ -70465,8 +70465,8 @@
       "title": "Search & Distribution Intelligence: crawlseo/crawlseo Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-crawlseo-crawlseo-search-distribution-intelligence-crawlseo-crawlseo-core-invari.md",
       "repository": "crawlseo/crawlseo",
-      "content_hash": "d5b9778e35566a144e4c245280c9b285b94fb6212a55f6eafac91eb35880b704",
-      "created_at": "2026-12-13T00:24:28.433Z"
+      "content_hash": "38c3985d0e636dcc5a2a485defa10d80dedf02b98270d6934660494dc275760f",
+      "created_at": "2026-12-20T15:59:26.633Z"
     },
     "domain_intelligence-search-distribution-intelligence-crawlseo-crawlseo-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-crawlseo-crawlseo-learnings-core-invariants",
@@ -70474,8 +70474,8 @@
       "title": "Search & Distribution Intelligence: crawlseo-crawlseo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-crawlseo-crawlseo-learnings-search-distribution-intelligence-crawlseo-crawlseo-l.md",
       "repository": "crawlseo-crawlseo-learnings",
-      "content_hash": "09b172c484b854bdc418f709f20060b8e8279eb0bac150b393a774be5f6aca1e",
-      "created_at": "2026-12-13T00:24:44.065Z"
+      "content_hash": "d24a3f869aab57b215f1e841072273e958a2f236a221f8e21a3d707def748075",
+      "created_at": "2026-12-20T15:59:46.182Z"
     },
     "domain_intelligence-research-knowledge-intelligence-bilgem-ai-bilge-9b-base-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-bilgem-ai-bilge-9b-base-core-invariants",

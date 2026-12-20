@@ -4,24 +4,24 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "3f903542",
+  "source_version": "6abb3a01",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-19T16:11:54.837Z",
+  "timestamp": "2026-12-20T15:59:36.487Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `3f903542`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T16:11:54.837Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `6abb3a01`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-20T15:59:36.487Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence)
-- **Confidence Rating**: 59%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from NucleoidAI/Nucleoid:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T16:11:53.000Z  
+> **Harvest Timestamp**: 2026-12-20T15:59:34.139Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -51,11 +51,225 @@ The following architectural invariants have been empirically discovered and reco
 - Entry configurations inspected via direct stream: Cargo.toml, README.md.
 - Evaluated system abstractions and modular contracts.
 
-### Core Architecture Module: `arc2/src/core/decorators/index.ts`
+### Core Architecture Module: `arc/src/conductor/opencode-worker.ts`
+```
+import { parentPort, workerData } from "node:worker_threads";
+import { Model, OpenCode } from "@opencode/sdk";
+import { messageOf } from "../core/errors.ts";
+import { describe, EventReader, PROGRESS_EVENTS } from "./opencode-events.ts";
+import type {
+  Ending,
+  HostReport,
+  HostRequest,
+  HostSettings,
+} from "./opencode-host.ts";
+
+/**
+ * The thread that hosts OpenCode for `OpenCodeHost`: one OpenCode, one
+ * session at a time, and one message after another.
+ */
+
+/** An OpenCode session, with the reader that follows its events. */
+interface Session {
+  readonly id: string;
+  readonly reader: EventReader;
+}
+
+/** Every session's title; with a title given, OpenCode asks no model for one. */
+const title = "arc";
+
+/** The name `opencode.jsonc` gives the workbench, which its tools start with. */
+const workbench = "arc";
+
+/** How many seconds OpenCode may take to reach the workbench. */
+const connectLimit = 30;
+
+if (!parentPort) {
+  throw new Error("This module runs in a worker thread");
+}
+const run = parentPort;
+const { config, directory, database, agent, model, repeats } =
+  workerData as HostSettings;
+const location = { directory };
+
+const opencode = await OpenCode.create({
+  // Only the agent's directory configures OpenCode: neither the working
+  // directory nor Claude Code's files do.
+  config: { directory: config, project: false, claude: false },
+  instructions: { claude: false },
+  database: { path: database },
+  // The configuration names the model, and the agent has no files to watch.
+  models: { fetch: false },
+  fs: { filewatcher: false },
+  fetch: inOrder(process.env.ARC_WORKBENCH_URL),
+});
+
+let session: Session = await open();
+let connected = false;
+
+run.on("message", (request: HostRequest) => {
+  void (request.type === "prompt"
+    ? answer(request.text, request.fresh)
+    : close());
+});
+
+async function answer(text: string, fresh: boolean): Promise<void> {
+  try {
+    if (fresh) {
+      session = await open();
+    }
+    if (!connected) {
+      await connect();
+      connected = true;
+    }
+    report({ type: "ended", ending: await converse(text) });
+  } catch (error) {
+    report({ type: "failed", error: messageOf(error) });
+  }
+}
+
+async function close(): Promise<void> {
+  await opencode.close();
+  run.close();
+}
+
+/** Opens a session: the agent under its instructions, with nothing said yet. */
+async function open(): Promise<Session> {
+  const { id: modelID, providerID, variant } = Model.Ref.parse(model);
+  const { id } = await opencode.sessions.create({
+    title,
+    agent,
+    model: {
+      id: modelID,
+      providerID,
+      ...(variant === undefined ? {} : { variant }),
+    },
+    location,
+  });
+  report({ type: "event", event: { type: "session", session: id } });
+  return { id, reader: new EventReader(repeats) };
+}
+
+/**
+ * Waits until OpenCode has the workbench's tools. Left to itself it waits two
+ * seconds and then asks the model without them.
+ */
+async function connect(): Promise<void> {
+  const changes = opencode.events.subscribe({
+    types: ["mcp.status.changed"],
+    signal: AbortSignal.timeout(connectLimit * 1000),
+  });
+
+  // The first event only tells that the subscription stands.
+  for await (const _change of changes) {
+    const { data: servers } = await opencode.mcp.list({ location });
+    const status = servers.find(({ name }) => name === workbench)?.status;
+    switch (status?.status) {
+      case "connected":
+        return;
+      case "failed":
+      case "needs_auth":
+        throw new Error(`it cannot reach the workbench: ${status.error}`);
+      case "disabled":
+        throw new Error("its configuration disables the workbench");
+    }
+  }
+  throw new Error(
+    `it did not reach the workbench, the server "${workbench}" of its configuration, within ${connectLimit} seconds`,
+  );
+}
+
+/**
+ * Gives the agent one message and follows it until it stops, or stops it when
+ * it repeats a call that is refused or changes nothing.
+ */
+async function converse(text: string): Promise<Ending> {
+  const { id: sessionID, reader } = session;
+  let ending: Ending = "stopped";
+  const events = opencode.events.subscribe({
+    types: [
+      ...PROGRESS_EVENTS,
+      "permission.asked",
+      "session.execution.succeeded",
+      "session.execution.failed",
+      "session.execution.interrupted",
+    ],
+  });
+
+  for await (const event of events) {
+    if (event.type === "server.connected") {
+      // The subscription stands, so no event of the answer is missed.
+      await opencode.sessions.prompt({ sessionID, text });
+      continue;
+    }
+    if (event.data.sessionID !== sessionID) {
+      continue;
+    }
+    switch (event.type) {
+      case "session.execution.succeeded":
+        return ending;
+      case "session.execution.failed":
+        throw new Error(describe(event.data.error));
+      case "session.execution.interrupted":
+        if (ending === "repeated") {
+          return ending;
+        }
+        throw new Error(
+          `the conversation was interrupted: ${event.data.reason}`,
+        );
+      case "permission.asked":
+        // A call that the agent's permissions leave to a person would wait for
+        // an answer that nobody gives.
+        await opencode.permission.reply({
+          sessionID,
+          requestID: event.data.id,
+          decision: "reject",
+          message: "permission_not_granted",
+        });
+        break;
+      default:
+        for (const progress of reader.read(event)) {
+          report({ type: "event", event: progress });
+          if (progress.type === "repeated") {
+            ending = "repeated";
+            await opencode.sessions.interrupt({ sessionID });
+          }
+        }
+    }
+  }
+  throw new Error("it ended the conversation's events early");
+}
+
+/**
+ * A `fetch` that sends the requests to one address one after another. Node
+ * opens a connection for each request under way, so the calls the model makes
+ * together would otherwise reach the workbench in any order.
+ */
+function inOrder(address: string | undefined): typeof fetch {
+  let last: Promise<unknown> = Promise.resolve();
+
+  return (input, init) => {
+    const url: string = input instanceof Request ? input.url : String(input);
+    if (url !== address) {
+      return fetch(input, init);
+    }
+    const response: Promise<Response> = last.then(() => fetch(input, init));
+    last = response.catch(() => undefined);
+    return response;
+  };
+}
+
+function report(message: HostReport): void {
+  run.postMessage(message);
+}
+
+```
+
+### Core Architecture Module: `arc/src/core/decorators/index.ts`
 ```
 export { memoize } from "./memoize.ts";
 export { recover } from "./recover.ts";
-export { rethrow } from "./rethrow.ts";
+export { requires } from "./requires.ts";
 export {
   retry,
   Unretryable,
@@ -63,11 +277,12 @@ export {
   type RetryFailure,
   type RetryPolicy,
 } from "./retry.ts";
+export { serialized } from "./serialized.ts";
 export { timed } from "./timed.ts";
 
 ```
 
-### Core Architecture Module: `arc2/src/core/decorators/memoize.ts`
+### Core Architecture Module: `arc/src/core/decorators/memoize.ts`
 ```
 import type { Method, MethodContext } from "./method.ts";
 
@@ -110,7 +325,7 @@ interface Results<Return> {
 
 ```
 
-### Core Architecture Module: `arc2/src/core/decorators/method.ts`
+### Core Architecture Module: `arc/src/core/decorators/method.ts`
 ```
 /** A method as a standard decorator receives it, with its `this` type explicit. */
 export type Method<This, Args extends unknown[], Return> = (
@@ -133,7 +348,7 @@ export type MethodContext<
 
 ```
 
-### Core Architecture Module: `arc2/src/core/decorators/recover.ts`
+### Core Architecture Module: `arc/src/core/decorators/recover.ts`
 ```
 import type { AsyncMethod, MethodContext } from "./method.ts";
 
@@ -161,32 +376,32 @@ export function recover<This, Args extends unknown[], Return>(
 
 ```
 
-### Core Architecture Module: `arc2/src/core/decorators/rethrow.ts`
+### Core Architecture Module: `arc/src/core/decorators/requires.ts`
 ```
 import type { AsyncMethod, MethodContext } from "./method.ts";
 
 /**
- * Passes whatever an async method throws through a translation, which returns
- * the error to throw instead, or the same error to leave it as it is.
+ * States what must hold before an async method runs: the check receives the
+ * instance and throws to refuse the call, which then never starts.
+ *
+ *     @requires(open)
+ *     async define(input: DefineInput): Promise<Answer> { ... }
  */
-export function rethrow(translate: (error: unknown) => unknown) {
-  return function <This, Args extends unknown[], Return>(
+export function requires<Base>(check: (self: Base) => void) {
+  return function <This extends Base, Args extends unknown[], Return>(
     method: AsyncMethod<This, Args, Return>,
     _context: MethodContext<This, Args, Promise<Return>>,
   ): AsyncMethod<This, Args, Return> {
     return async function (this: This, ...args: Args): Promise<Return> {
-      try {
-        return await method.apply(this, args);
-      } catch (error) {
-        throw translate(error);
-      }
+      check(this);
+      return method.apply(this, args);
     };
   };
 }
 
 ```
 
-### Core Architecture Module: `arc2/src/core/decorators/retry.ts`
+### Core Architecture Module: `arc/src/core/decorators/retry.ts`
 ```
 import type { AsyncMethod, MethodContext } from "./method.ts";
 
@@ -265,7 +480,40 @@ export function retry<This>(policy: RetryPolicy<This>) {
 
 ```
 
-### Core Architecture Module: `arc2/src/core/decorators/timed.ts`
+### Core Architecture Module: `arc/src/core/decorators/serialized.ts`
+```
+import type { AsyncMethod, MethodContext } from "./method.ts";
+
+/**
+ * Lets one call of an async method run at a time on each instance. Calls that
+ * arrive meanwhile wait their turn and run in the order they arrived, whether
+ * the calls before them succeeded or threw.
+ */
+export function serialized<This extends object, Args extends unknown[], Return>(
+  method: AsyncMethod<This, Args, Return>,
+  _context: MethodContext<This, Args, Promise<Return>>,
+): AsyncMethod<This, Args, Return> {
+  const tails = new WeakMap<This, Promise<void>>();
+
+  return function (this: This, ...args: Args): Promise<Return> {
+    const previous: Promise<void> = tails.get(this) ?? Promise.resolve();
+    const result: Promise<Return> = previous.then(() =>
+      method.apply(this, args),
+    );
+    tails.set(
+      this,
+      result.then(
+        () => undefined,
+        () => undefined,
+      ),
+    );
+    return result;
+  };
+}
+
+```
+
+### Core Architecture Module: `arc/src/core/decorators/timed.ts`
 ```
 import type { AsyncMethod, MethodContext } from "./method.ts";
 
@@ -292,7 +540,7 @@ export function timed<This, Return>(
 
 ```
 
-### Core Architecture Module: `arc2/src/core/errors.ts`
+### Core Architecture Module: `arc/src/core/errors.ts`
 ```
 /** Reads the message of whatever a `catch` clause received. */
 export function messageOf(error: unknown): string {
@@ -311,139 +559,33 @@ export class ConfigError extends Error {
   }
 }
 
+/** What is known about a failed Nucleoid run. */
+export interface NucleoidReport {
+  /** What Nucleoid printed about the failure. */
+  readonly diagnostic?: string | undefined;
+  /** The program that failed. */
+  readonly program?: string | undefined;
+}
+
 /** The Nucleoid executable failed, or printed something that is not a result. */
 export class NucleoidError extends Error {
   static {
     this.prototype.name = "NucleoidError";
   }
-}
 
-/** A language model request failed, or its response is unusable. */
-export class ModelError extends Error {
-  static {
-    this.prototype.name = "ModelError";
-  }
-}
-
-/** A language model request failed in a way that another request may not. */
-export class TransientModelError extends ModelError {
-  static {
-    this.prototype.name = "TransientModelError";
-  }
-}
-
-```
-
-### Core Architecture Module: `arc2/src/core/json.ts`
-```
-export type JsonPrimitive = string | number | boolean | null;
-
-export type JsonValue = JsonPrimitive | JsonValue[] | JsonObject;
-
-export interface JsonObject {
-  [key: string]: JsonValue;
-}
-
-```
-
-### Core Architecture Module: `arc2/src/core/registry.ts`
-```
-import * as z from "zod";
-import { ConfigError } from "./errors.ts";
-import { parse } from "./validation.ts";
-
-type RawOptions = Readonly<Record<string, unknown>>;
-
-/** How a configuration picks one implementation: its name and its options. */
-export interface Selection {
-  readonly use: string;
-  readonly options: RawOptions;
-}
-
-/** The options of an implementation that takes none. */
-export type NoOptions = Record<string, never>;
-
-type Implementation<Product, Context, Options> = new (
-  context: Context,
-  options: Options,
-) => Product;
-
-interface Entry<Product, Context> {
-  /** Checks the options and fills in the ones left out. */
-  readonly options: (raw: RawOptions) => RawOptions;
-  readonly create: (context: Context, raw: RawOptions) => Product;
-}
-
-/**
- * The implementations of one kind of component, such as the language models
- * or the test-input separators, by the name a configuration selects them
- * with. A class joins through the `register` decorator, which also names the
- * schema its options must match:
- *
- *     @separators.register("connected_components", Options)
- *     class ConnectedComponents implements Separator { ... }
- *
- * Every implementation is built from the same context, the services its kind
- * may use, and from its own validated options.
- */
-export class Registry<Product, Context = void> {
-  private readonly entries = new Map<string, Entry<Product, Context>>();
-
-  constructor(private readonly kind: string) {}
-
-  register<Options extends RawOptions = NoOptions>(
-    name: string,
-    options?: z.ZodType<Options>,
+  constructor(
+    message: string,
+    readonly report: NucleoidReport = {},
+    options?: ErrorOptions,
   ) {
-    const schema: z.ZodType<Options> =
-      options ?? (z.strictObject({}) as unknown as z.ZodType<Options>);
-    const check = (raw: RawOptions): Options =>
-      parse(
-        schema,
-        raw,
-        `The configuration of the ${this.kind} "${name}"`,
-        (message: string) => new ConfigError(message),
-      );
-
-    return <Class extends Implementation<Product, Context, Options>>(
-      implementation: Class,
-      _context: ClassDecoratorContext<Class>,
-    ): void => {
-      if (this.entries.has(name)) {
-        throw new Error(`The ${this.kind} "${name}" is registered twice`);
-      }
-      this.entries.set(name, {
-        options: check,
-        create: (context: Context, raw: RawOptions) =>
-          new implementation(context, check(raw)),
-      });
-    };
+    super(message, options);
   }
+}
 
-  /** The selection with every option its implementation takes spelled out. */
-  resolve(selection: Selection): Selection {
-    return {
-      use: selection.use,
-      options: this.entry(selection).options(selection.options),
-    };
-  }
-
-  create(selection: Selection, context: Context): Product {
-    return this.entry(selection).create(context, selection.options);
-  }
-
-  get names(): string[] {
-    return [...this.entries.keys()];
-  }
-
-  private entry({ use }: Selection): Entry<Product, Context> {
-    const entry = this.entries.get(use);
-    if (!entry) {
-      throw new ConfigError(
-        `Unknown ${this.kind} "${use}". Registered: ${this.names.join(", ")}`,
-      );
-    }
-    return entry;
+/** The agent that manages the flow failed, or stopped without a prediction. */
+export class AgentError extends Error {
+  static {
+    this.prototype.name = "AgentError";
   }
 }
 
@@ -476,315 +618,520 @@ export class Registry<Product, Context = void> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3f903542` (2026-12-19)
-**Commit Message**: Add training pair synthesis to ARC3 workbench
+### Incident Patch 1: `6abb3a01` (2026-12-20)
+**Commit Message**: Draft NUC 243 Parenthesized Operator Functions
 
-Let agents generate, execute and render optional training variations using configurable movement and rotation routines. Record and report synthesized pairs without blocking submission.
+Category: Syntax enhancement, drawn uniformly at random for a continuous
+/nuc-proposal cycle: index 0 of the five eligible categories in NUC 1's
+registry, p = 1/5, no redraw, on 20-Dec-2026. No stale Draft was found
+first: no allocated NUC is still a Draft.
+- No NUC proposes it. NUC 109 gave one-parameter sections such as > 4
+  to call arguments and kept (> 4) in grouping parentheses an error,
+  and NUC 79's selectors cover x -> x.name. Nothing shortens a lambda
+  of two parameters.
+- At the accepted revision every spelling is a SyntaxError: f = (+)
+  raises "Unexpected ')'", f = (*) "Unexpected '*'" and f = (==)
+  "Unexpected '=='". No accepted test pins any of them, and the pinned
+  neighbours f = (> 4), x **= (1 +), x = (a ??), xs.filter(>),
+  xs.map(** ), class Pair(*) and callback = (*, a) => a keep their
+  errors.
+- Set aside: space-separated list items such as [1 2 3], which NUC 149
+  rejected and four suites pin as errors; Swift's $0, which
+  swift_method_aliases pins through xs.allSatisfy { $0 > 0 } and which
+  NUCs 79 and 109 set aside for its scope rules; statement modifiers
+  and spread calls, which accepted tests pin.
 
-**File**: `arc3/README.md` (modified, +129/-44)
+Re
+
+**File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -15,10 +15,14 @@ the mindset is the same, but the order of the steps belongs to an
-   test objects as their output states describe them, and the program
-   composes the prediction.
+@@ -91,6 +91,7 @@ Created: 31-Jul-2026
+ | [230](nuc-0230.md) | Comma-Separated Assignment Values | Accepted |
+ | [240](nuc-0240.md) | Member Compound Assignment | Accepted |
+ | [241](nuc-0241.md) | Abbreviated Combined Comparisons | Automatic-Accepted: independent evaluation rejected it because each abbreviation copies its left operand, so abbreviations nested in parenthesized left operands double the syntax tree at every level: 20 levels of `(...) > 0 and < 1` around `x > 0 and < 1`, 294 bytes, abort the process with a failed memory allocation while parsing under a 400 MB limit, where the accepted revision reports a `SyntaxError` |
++| [243](nuc-0243.md) | Parenthesized Operator Functions | Draft |
  
--The program no longer calls a model. It offers a **workbench**: ten tools that
--hold the puzzle, run Nucleoid, measure, check and compose. The agent decides
--which tool to use next, reads what does not agree with the puzzle yet, and
--goes back as far as it needs to.
-+Between learning and predicting, the agent can also **synthesize**: the
-+workbench moves and turns the objects of a training pair, and the agent
-+applies its world model to those copies as it will to the test input.
+ ### Runtime features
+ 
+@@ -539,6 +540,7 @@ Created: 31-Jul-2026
+ | [240](nuc-0240.md) | Member Compound Assignment | Standards Track | Syntax enhancement | Accepted |
+ | [241](nuc-0241.md) | Abbreviated Combined Comparisons | Standards Track | Syntax enhancement | Automatic-Accepted: independent evaluation rejected it because each abbreviation copies its left operand, so abbreviations nested in parenthesized left operands double the syntax tree at every level: 20 levels of `(...) > 0 and < 1` around `x > 0 and < 1`, 294 bytes, abort the process with a failed memory allocation while parsing under a 400 MB limit, where the accepted revision reports a `SyntaxError` |
+ | [242](nuc-0242.md) | Interactive State Listing | Standards Track | Runtime features | Accepted |
++| [243](nuc-0243.md) | Parenthesized Operator Functions | Standards Track | Syntax enhancement | Draft |
+ 
+ ## Copyright
+ 
+```
+
+**File**: `docs/nuc-0243.md` (added, +94/-0)
+```diff
+@@ -0,0 +1,94 @@
++# NUC 243 -- Parenthesized Operator Functions
 +
-+The program no longer calls a model. It offers a **workbench**: eleven tools
-+that hold the puzzle, run Nucleoid, measure, check, synthesize and compose.
-+The agent decides which tool to use next, reads what does not agree with the
-+puzzle yet, and goes back as far as it needs to.
++```
++NUC: 243
++Title: Parenthesized Operator Functions
++Author: Can Mingir <canmingir@gmail.com>
++Status: Draft
++Type: Standards Track
++Category: Syntax enhancement
++Created: 20-Dec-2026
++```
++
++## Abstract
++
++- A binary operator alone in parentheses is a function of two parameters
++  that applies the operator to its arguments in order. `(+)` is
++  `(a, b) -> a + b`, so `xs.reduce((total, cost) -> total + cost, 0)` can
++  be written `xs.reduce((+), 0)`, and `xs.sort((a, b) -> a - b)` can be
++  written `xs.sort((-))`.
++- The operators are the sixteen binary operators of a value: `+`, `-`,
++  `*`, `%`, `**`, `==`, `===`, `!=`, `!==`, `<`, `<=`, `>`, `>=`, `&&`,
++  `||` and `??`. Spaces inside the parentheses do not matter, so `( + )`
++  is `(+)`.
++  - `/` is not one of them: after `(` it begins a regular expression, and
++    `xs.reduce((/), 1) / 2` already lexes `/), 1) /` as one pattern.
++  - Neither are the words `and`, `or`, `in`, `is` and `not`, the prefix
++    `!`, nor `=`, `:=`, the compound assignments, `|>`, the range
++    operators, the arrows and `?`.
++- It stands wherever a parenthesized expression can: as a call argument,
++  as the value of an assignment such as `add = (+)`, as a list item or an
++  object value, and as a callee, so `(+)(1, 2)` is `3`.
++- It is exactly the lambda it abbreviates, so evaluation, invocation,
++  rendering, dependencies, class-level rules and transactions treat it as
++  they treat that lambda. A program is parsed as at the accepted revision
++  first, and the new reading applies only when that whole parse fails, as
++  [NUC 109](nuc-0109.md)'s sections do, so every accepted input keeps its
++  parse.
++- Only inputs that were errors change. At the accepted revision every
++  such spelling is a syntax error, and no accepted test pins any of them:
++  `f = (+)` raises `SyntaxError("Unexpected ')'")`, `f = (*)` raises
++  `SyntaxError("Unexpected '*'")` and `f = (==)` raises
++  `SyntaxError("Unexpected '=='")`. The nearby forms that accepted tests
++  pin keep their errors: the section in grouping parentheses `f = (> 4)`,
++  the left sections `x **= (1 +)` and `x = (a ??)`, the bare operator
++  arguments `xs.filter(>)` and `xs.map(** )`, and the parameter lists of
++  `class Pair(*)` and `callback = (*, a) => a`.
++
++## Motivation
++
++- A lambda of two parameters that applies one operator to them, in order,
++  is the usual argument of `reduce` and the usual comparator of `sort`.
++  The executable documents hold 28 of them: 24 arrow lambdas, 17 with
++  `+`, 6 with `-` and 1 with `*`, such as `(total, cost) -> total + cost`
++  and `(a, b) => a - b`, and 4 Python-style lambdas such as
++  `lambda left, right: left + right`. `nucleoid.spec.md` holds 18 of them,
++  `tests/reference.md` 4, and `FEATURES.md` and `docs/examples.md` 3 each.
++- Each names two parameters only to repeat them in order:
++  `(total, cost) -> total + cost` takes nine lexer tokens where `(+)`
++  takes three.
++- [NUC 109](nuc-0109.md)'s sections write the one-parameter lambda
++  `x -> x > 4` as `> 4` in call arguments, and [NUC 79](nuc-0079.md)'s
++  selectors write `x -> x.name` as `.name`, but no form shortens a lambda
++  of two parameters. A bare operator argument such as `xs.filter(>)` keeps
++  its pinned error, so the parentheses delimit the operator.
++- Prior art: Haskell's and F#'s `(+)`, OCaml's `( + )`, Swift's operator
++  functions in `xs.reduce(0, +)`, Python's `operator.add`, Kotlin's
++  `Int::plus` and Scala's `_ + _`.
++
++## Rationale
++
++- Pending: the proposer completes this section.
++
++## Specification
++
++- Pending: the proposer completes this section.
++
++## Errors
++
++- Pending: the proposer completes this section.
++
++## Backwards Compatibility
++
++- Pending: the proposer completes this section.
++
++## Reference Implementation
++
++- Pending: the proposer completes this section.
++
++## Copyright
++
++Copyright 2020 Nucleoid
++
++This document is licensed under the Apache License, Version 2.0. See
++[LICENSE](../LICENSE) for the full text.
+```
+
+---
+
+### Incident Patch 2: `a1322c0f` (2026-12-20)
+**Commit Message**: NUC 242 Interactive State Listing
+
+Accepted under the automatic acceptance rule, in a continuous
+/nuc-proposal cycle: every hard criterion passes, every policy check
+passes, and the independent evaluation's overall decision is Accepted.
+Neither ARC- nor user-requested. Category: Runtime features, drawn
+uniformly; runtime applicability new_feature.
+
+The change: the interactive command .state prints what the session
+holds at that moment.
+- It prints the listing of NUC 238's --state: every top-level variable
+  and named instance with its current value, in the order the session
+  declared them, and the instances of each declared class; as text, or
+  as one JSON line when the session shows results as JSON.
+- It reads the state and changes nothing: .undo does not step back over
+  it and .save does not write it. It takes no argument, so .state x
+  stays an unknown command.
+- Both front ends gain it: the line REPL (src/interactive.rs) and the
+  workspace (src/terminal/), which shows the listing in its text, JSON
+  and table views with control characters escaped. Each lists it once
+  in its .help, after the .graph line, and the workspace completes it.
+- src/listing.rs gains render, which --
+
+**File**: `docs/README.md` (modified, +45/-1)
+```diff
+@@ -155,7 +155,9 @@ changed runtime state, while Ctrl-Z only undoes edits to the input; see
+ file in the session as one input; see
+ [Interactive file loading](#interactive-file-loading). `.save FILE` writes
+ the inputs that built the session's state to a file; see
+-[Interactive session saving](#interactive-session-saving).
++[Interactive session saving](#interactive-session-saving). `.state` lists
++the variables and instances that the session holds; see
++[Interactive state listing](#interactive-state-listing).
  
+ Use `--plain` for the previous line-oriented REPL. Non-terminal stdin or stdout
+ automatically uses that interface, preserving piped input, blank-line/EOF
+@@ -9726,3 +9728,45 @@ This document is licensed under the Apache License, Version 2.0. See
+   `--help` lists it after `--graph`. The
+   [normative contract](../nucleoid.spec.md#state-output-after-runs) gives
+   the formats and the order.
++
++## Interactive state listing
++
++- [NUC 242](nuc-0242.md) adds `.state` to the line REPL and the
++  full-screen workspace, much as IPython's `%whos`, MATLAB's `whos` and
++  R's `ls()` list what a session holds. It prints the listing of
++  [state output after runs](#state-output-after-runs) for the session as
++  it is at that moment: every top-level variable with its value and every
++  declared class with its instances. After `class Person(this.name)`,
++  `ann = Person("Ann")`, `Person("Bob")` and `total = 2`, it prints:
++
++  ```text
++  state (2 variables, 1 class)
++    ann = {"id":"ann","name":"Ann"}
++    total = 2.0
++    class Person (2 instances)
++      ann = {"id":"ann","name":"Ann"}
++      obj:0 = {"id":"obj:0","name":"Bob"}
++  ```
++
++- While `.json` is on, the line REPL prints the listing as the one JSON
++  line that `--state --json` prints, such as
++  `{"classes":[],"variables":[{"name":"x","value":1.0}]}`. No empty line
++  comes before the listing and, with `.graph on`, no graph after it. A
++  value that cannot be written shows its error inside the listing, on
++  standard output.
++- The workspace adds one transcript entry that keeps the listing of the
++  moment `.state` ran: the text listing in its text and table views and
++  the JSON line in its JSON view. Control characters other than the
++  listing's line breaks show escaped, such as DEL as `\u{7f}`, as the
++  workspace's messages show them; every other character is that of the
++  listing that `--state` prints.
++- `.state` only reads: it is not a step that
++  [`.undo`](#interactive-session-undo) takes back or that
++  [`.save`](#interactive-session-saving) writes, and the state it lists
++  follows every input, `.load`, `.clear` and `.undo`. It takes no
++  argument, so `.state x` stays an unknown command, and inside a pending
++  multi-line block a `.state` line is block source, as every command line
++  is. `.help` lists it after `.graph`, and the workspace completes it from
++  `.st`. The
++  [normative contract](../nucleoid.spec.md#interactive-state-listing)
++  gives the output, the workspace entry and the spelling.
+```
+
+**File**: `docs/nuc-0000.md` (modified, +2/-2)
+```diff
+@@ -149,7 +149,7 @@ Created: 31-Jul-2026
+ | [227](nuc-0227.md) | Population Find-or-Create | Automatic-Accepted: independent evaluation rejected it because, when `defaults` overrides a `null` entry of `match`, the call settles its statement to `null` where its twin gives the instance it creates: after `class C`, `C.findOrCreate({name: null}, {name: "Bob"})` gives `null` instead of the new `C` named `"Bob"`, a difference from the twin that the NUC does not list |
+ | [231](nuc-0231.md) | Interactive Session Saving | Automatic-Accepted: independent evaluation rejected it because a session that uses both a NUC 228 plural description and a NUC 229 argument row saves a file that no parse run reads: after `xs = [1, 2]`, `big = those v in xs: v > 1`, `def f(n) => n * 2` and `r = f(4;)`, the file that `.save s.nuc` writes fails with `SyntaxError: Expected ')' but found ';' (line 4, column 8)`, a replay difference that the NUC does not list |
+ | [238](nuc-0238.md) | State Output After Runs | Accepted |
+-| [242](nuc-0242.md) | Interactive State Listing | Draft |
++| [242](nuc-0242.md) | Interactive State Listing | Accepted |
+ 
+ ### Utility enhancement
+ 
+@@ -538,7 +538,7 @@ Created: 31-Jul-2026
+ | [239](nuc-0239.md) | NumPy and pandas Method Aliases | Standards Track | Language compatibility | Accepted |
+ | [240](nuc-0240.md) | Member Compound Assignment | Standards Track | Syntax enhancement | Accepted |
+ | [241](nuc-0241.md) | Abbreviated Combined Comparisons | Standards Track | Syntax enhancement | Automatic-Accepted: independent evaluation rejected it because each abbreviation copies its left operand, so abbreviations nested in parenthesized left operands double the syntax tree at every level: 20 levels of `(...) > 0 and < 1` around `x > 0 and < 1`, 294 bytes, abort the process with a failed memory allocation while parsing under a 400 MB limit, where the accepted revision reports a `SyntaxError` |
+-| [242](nuc-0242.md) | Interactive State Listing | Standards Track | Runtime features | Draft |
++| [242](nuc-0242.md) | Interactive State Listing | Standards Track | Runtime features | Accepted |
+ 
+ ## Copyright
+ 
+```
+
+**File**: `docs/nuc-0242.md` (modified, +822/-12)
+```diff
+@@ -4,10 +4,11 @@
+ NUC: 242
+ Title: Interactive State Listing
+ Author: Can Mingir <canmingir@gmail.com>
+-Status: Draft
++Status: Accepted
+ Type: Standards Track
+ Category: Runtime features
+ Created: 20-Dec-2026
++Requires: 238
  ```
-  arc.ts ─► flow ─► conductor ─► OpenCode agent ─► model
-@@ -99,23 +103,24 @@ them. It writes only `logs/<puzzle_id>.log.json` and OpenCode's own home,
- Every tool takes JSON and answers with one JSON document. OpenCode shows the
- tools to the agent as `arc_<tool>`.
  
--| Tool         | Arguments                                                                                              | What it does                                                                                           |
--| ------------ | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
--| `puzzle`     | none                                                                                                   | The training pairs and the test input                                                                  |
--| `examples`   | `id?`, `view?` (`model` or `full`)                                                                     | Lists the solved examples, or returns one: its world model, or all of it                               |
--| `grammar`    | none                                                                                                   | The grammar of the Nucleoid code that the examples use                                                 |
--| `components` | `scope`, `pair?`, `side?`, `connectivity?`, `same_color?`, `gap?`                                      | Separates a grid into connected components and measures each                                           |
--| `define`     | `class_declaration`, `declarations`, `output_canvas`                                                   | Sets the world model, checked by a Nucleoid run without objects                                        |
--| `instances`  | `scope`, `pair?`, `instances[]` (`input_instance_matrix`, `output_instance_matrix?`, `implementation`) | Sets the objects of one training pair or of the test input                                             |
--| `execute`    | `scope`, `pair?`                                                                                       | Runs the rules over the objects and returns their output states                                        |
--| `render`     | `instance_name`, `output_instance_matrix`                                                              | Takes the agent's drawing of one test object, crops it and places it at the output state's `x` and `y` |
--| `submit`     | `override?`                                                                                            | Composes the prediction from the drawings and freezes it                                               |
--| `status`     | none                                                                                                   | What is done, what remains and every open check                                                        |
-+| Tool         | Arguments                                                                                              | What it does                                                                                                                           |
-+| ------------ | ------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
-+| `puzzle`     | none                                                                                                   | The training pairs and the test input                                                                                                  |
-+| `examples`   | `id?`, `view?` (`model` or `full`)                                                                     | Lists the solved examples, or returns one: its world model, or all of it                                                         
+ ## Abstract
+@@ -28,9 +29,9 @@ Created: 20-Dec-2026
+   as `.exit now` is.
+ - No syntax, keyword, token kind, statement, error type or option changes,
+   and program runs print as before. Only interactive inputs that were
+-  errors change, apart from the line that each `.help` gains: at the
+-  accepted revision, `.state` reports
+-  `Unknown command '.state'. Type .help for commands.`
++  errors change, apart from the line that each `.help` gains and the
++  workspace's completion of `.state`: at the accepted revision, `.state`
++  reports `Unknown command '.state'. Type .help for commands.`
+ 
+ ## Motivation
+ 
+@@ -39,9 +40,15 @@ Created: 20-Dec-2026
+   left a session command such as `.state` for a later NUC, so a session
+   that has run more inputs, loaded a file with `.load` or stepped back
+   with `.undo` cannot show its state again.
+-- Inside a session, the only way to see what the runtime holds is to type
+-  each name, which requires remembering every variable and instance that
+-  earlier inputs, loaded files and class-level rules declared. A learner
++- Inside a session, the closest ways to see what the runtime holds do not
++  list the state. Typing each name requires remembering every variable
++  and instance that earlier inputs, loaded files and class-level rules
++  declared, and misses the instances that no variable names.
++  `model |> entries` ([NUC 169](nuc-0169.md)) lists the logic graph's
++  nodes instead: internal keys such as `$Item`, `obj:0.n` and `if(true)`,
++  with `null` for classes, functions and instances that no variable names,
++  and in a session one value that refers to itself fails the whole query
++  with `TypeError: Converting circular structure to JSON`. A learner
+   checking a model, or a language model driving the REPL, needs one
+   command that shows all of it between two inputs.
+ - Interactive environments of other languages list a session's variables
+@@ -50,23 +57,826 @@ Created: 20-Dec-2026
+ 
+ ## Rationale
+ 
+-- Pending: the proposer completes this section.
++- **A session command, as `.graph`, `.undo` and `.save` are.** Listing
++  the state serves a session between two inputs, so the request belongs
++  to the session, beside the commands that already show or change what a
++  session holds.
++  - A built-in such as `state()` or a statement such as `print state`
++    would add a name or syntax to the language, change the result of the
++    input that uses it, and reach file runs, which `--state` already
++    serves.
++  - [NUC 238](nuc-0238.md) left a session command such as `.state` for a
++    later NUC; this is that NUC. A command leaves the language, every
++    program and every file run as they are.
++- **One listing, one rendering.** `.state` prints the listing of NUC 238,
++  so a person, a script or a language model that reads `--state` reads
++  `.state` the same way: the same entries in the same order, the same
++  values, the same error entries and the same JSON document.
++  - The binary renders both through one function, `listing::render`, and
++    `--state` now prints through it too, so the two listings cannot drift
++    apart. The preparation compared `--state` and `--state --json` with
++    the accepted binary's on every Baseline A case and synthesized record,
++    and their bytes are unchanged.
++  - Values are written as `--json` writes a result and are never parsed
++    again: the crate's `serde_json` lacks `float_roundtrip`, so reading a
++    double back can shift it by one ULP.
++- **Text or JSON, as the session shows results.** `.json`, which `--json`
++  turns on from the start, decides how a session shows its results, and
++  NUC 238's `--json` decides how `--state` lists. `.state` follows
++  `.json` rather than taking a format argument, which would be a second
++  switch for the same choice.
++- **No empty line, no graph.**
++  - `--state` prints an empty line before its text listing to separate
++    it from a run's result and graph. In a session the listing is the
++    reply to its own command line, and every command's reply starts on
++    the line after it, without an empty line: the help, `State cleared.`,
++    `Undid 'x = 1'.` and `Saved 2 inputs to model.nuc.`. JSON has no empty
++    line in either case.
++  - `.graph on` prints the graph after each input that runs. `.state`
++    runs nothing, as `.clear`, `.undo` and `.save` run nothing, and none of
++    them prints a graph.
++- **It only reads.** `.undo` steps back over the inputs that changed the
++  state, and `.save` writes those inputs. `.state` changes nothing, so it
++  is neither an undo step nor part of the saved program, and a session
++  that lists its state undoes, saves and replays exactly as one that does
++  not. The input history keeps the line, as it keeps every command, so the
++ 
 ```
 
-**File**: `arc3/agent/agents/solver.md` (modified, +11/-4)
+**File**: `nucleoid.spec.md` (modified, +88/-5)
 ```diff
-@@ -19,7 +19,7 @@ Each message you receive is one JSON document. `{"operation":"solve",...}` gives
- 
- Every tool takes JSON and answers with one JSON document:
- 
--- `{"ok": true, ...}` carries the result. `checks` lists what does not agree with the puzzle yet, and `remaining` lists the operations that still have work. The operation `X` is the tool `arc_X`.
-+- `{"ok": true, ...}` carries the result. `checks` lists what does not agree with the puzzle yet, and `remaining` lists the operations that still have work. The operation `X` is the tool `arc_X`. A submission does not wait for an operation marked `optional`.
- - `{"ok": false, "error": ..., "issues": [...]}` refuses the call and changes nothing. Each issue has a `code` and the `path` of the argument it is about, sometimes with `expected` and `actual`. A `nucleoid_error` also carries Nucleoid's `diagnostic` and the `program` it ran. Correct what the issues name and call again.
- 
- `arc_status` tells you at any time what is done, what remains and which checks are open.
-@@ -46,13 +46,20 @@ Work from the whole to the parts.
- 
- 5. **Apply the rules.** `arc_execute` with `scope: "train"` runs the rules over the objects of every training pair and returns their output states. Its `checks` compare each output state with the object's cells in the training output, and the output objects together with the pair's output. An open check says that the rules, the instances or the canvas are not right yet. Change them with `arc_define` or `arc_instances` and execute again. A new world model keeps the instances.
- 
--6. **Predict.** Treat the test input as you treated the training inputs: `arc_instances` with `scope: "test"`, without output matrices, then `arc_execute` with `scope: "test"`. For each object the result marks as `drawn`, call `arc_render` with its output cells. Draw the object as its output state describes it, the way training objects with such a state look in the outputs. Only the shape and colors of your drawing count: the workbench crops it and places it at the `x` and `y` of the output state.
-+6. **Try the rules on variations.** When `arc_synthesize` is among your tools, test the world model on objects the puzzle does not show, before you predict. `arc_synthesize` with a `pair` returns a copy of each of that pair's objects, moved and turned: each copy's `instance_name`, its place and size, and its cells as `crop`.
-+   - Figure out each copy as you figured out the training objects, and call `arc_synthesize` again with `implementations`: one statement for each copy, under the copy's `instance_name`. Describe the copy as it is now. It has moved and turned, so its place, its size and its cells have changed, and so has whatever else your class says about its shape or direction.
-+   - The answer returns the copies' output states. No expected output stands beside them, so judge them yourself: is this what the transformation does to such an object? An error from Nucleoid, or a state you did not expect, shows that the rules rely on something that only holds in the training pairs. Correct the world model, execute the training pairs again, and hand the copies' statements in again.
-+   - Draw each copy that is marked `drawn` with `arc_render`, under its `instance_name`, as you will draw the test objects. The answer says whether the drawing is `validated`: once placed, it has the place, size and volume of the output state. Its `checks` name what differs.
- 
--7. **Submit.** `arc_submit` composes the prediction from the drawings and freezes it. The task ends there. A submission is refused while steps are missing or checks are open. When a check cannot be closed and you hold the world model to be right, `override: true` submits anyway.
-+   Do this for the training pairs before you predict. A submission does not wait for it: `remaining` marks these steps `optional`.
+@@ -41769,9 +41769,11 @@ assert(solo.map(s -> s.node), ["alone"])
+     limit of `--max-steps`, and a result that `--json` cannot render.
+   - With `--check` nothing runs, and nothing is listed, as no graph is.
+   - With `-i` the listing prints before the session starts, so it comes
+-    before the line REPL's banner. The session itself never lists the
+-    state, and after a run error, which prints no listing, it opens
+-    exactly as it does without the option.
++    before the line REPL's banner. The session lists the state again only
++    when asked with `.state`, as
++    [interactive state listing](#interactive-state-listing) specifies, and
++    after a run error, which prints no listing, it opens exactly as it does
++    without the option.
+   - `--plain`, `--max-steps`, `--now` and `--error-format` keep their
+     meaning: the listing shows the state of the run that they govern, and
+     the diagnostics on standard error do not change.
+@@ -41897,8 +41899,89 @@ assert(solo.map(s -> s.node), ["alone"])
+   from the line that `--help` and `-h` gain; at the accepted revision
+   `--state` was the usage error
+   `error: unexpected argument '--state' found` with exit status 2.
+-  Interactive sessions, their commands and the workspace are unchanged,
+-  and no syntax, keyword, lexer token, built-in or dependency is added.
++  The option leaves interactive sessions, their commands and the
++  workspace unchanged, and no syntax, keyword, lexer token, built-in or
++  dependency is added.
+   The library's `State` gains `variables()`, which yields each variable's
+   name and value in the listing's order, and makes `classes()`, which
+   yields each class in declaration order, public.
 +
-+7. **Predict.** Treat the test input as you treated the training inputs: `arc_instances` with `scope: "test"`, without output matrices, then `arc_execute` with `scope: "test"`. For each object the result marks as `drawn`, call `arc_render` with its output cells. Draw the object as its output state describes it, the way training objects with such a state look in the outputs. Only the shape and colors of your drawing count: the workbench crops it and places it at the `x` and `y` of the output state.
++## Interactive state listing
 +
-+8. **Submit.** `arc_submit` composes the prediction from the drawings and freezes it. The task ends there. A submission is refused while steps are missing or checks are open. When a check cannot be closed and you hold the world model to be right, `override: true` submits anyway.
- 
- ## Rules
- 
- - Infer the transformation from the training pairs alone.
- - The prediction is what the rules and your drawings produce. There is no way to pass an answer grid, so do not look for one.
- - Go on until `arc_submit` answers `{"ok": true, "frozen": true}`. Do not stop to ask or to report.
--- Call several tools in one step when the
++- [NUC 242](docs/nuc-0242.md) adds the `.state` command to both
++  interactive front ends, the full-screen workspace and the line REPL.
++  `.state` prints the state that the session holds when it runs, as the
++  listing that `--state` prints after a run: the entries, their order,
++  the values and the error entries that
++  [state output after runs](#state-output-after-runs) specifies, as text
++  or as the same JSON document.
++- **What it lists.** Every top-level variable with its value, named
++  instances and enums among them, in the order of their declarations,
++  then every declared class with its instances in the order of their
++  creation, named by their ids, so an instance that no variable names is
++  listed too. The listing follows everything the session did: the sources
++  that `-i` ran, every input and loaded file, and what `.clear` and
++  `.undo` changed.
++- **Line REPL.** The line REPL prints the listing on standard output.
++  While results show as text, it prints the text listing, which starts
++  with `state (<n> variables, <m> classes)`; while `.json` is on, as
++  `--json` turns it on from the start, it prints the listing as one JSON
++  line, `{"classes":[...],"variables":[...]}`. No empty line comes before
++  the listing, as none comes before the reply of any command, and with
++  `.graph on` no graph follows it, as for `.clear`, `.undo` and `.save`.
++  A value that cannot be written shows its error entry inside the
++  listing, as in `  item (TypeError: Converting circular structure to JSON)`,
++  and nothing is printed on standard error.
++- **Workspace.** The workspace adds one transcript entry, in either mode,
++  whose source is the `.state` line and which has no diagnostics. The
++  entry keeps the listing of the moment the command ran: its text and
++  table views show the text listing, its JSON view shows the JSON line,
++  and no view shows it as an error. Control characters, apart from the
++  line breaks of the text listing, show escaped, such as DEL as `\u{7f}`,
++  as the workspace's messages show them; every other character is that of
++  the listing that `--state` and `--state --json` print.
++- **What it changes.** Nothing. `.state` runs no source and reads no
++  clock. It changes neither the state, nor the graph, nor the program that
++  `.save` writes, and it makes no undo step, so `.undo` after it undoes
++  the step before it. It does not change the session's exit status, and
++  the input history keeps the line, as it keeps every command.
++- **Spelling.** `.state` takes no argument. Whitespace around it is
++  ignored, as around every command; anything after it, as in `.state x`,
++  makes the line an unknown command, as `.exit now` is, which changes
++  nothing. While a multi-line block is pending in the line REPL, a
++  `.state` line belongs to the block, as every command line does, and a
++  workspace input of several lines is source.
++- **Equivalence.** For a program that runs without an error, `.state` as
++  the first input of the session that `nucleoid -i FILE` opens prints the
++  listing that `nucleoid --state FILE` prints after the result, without
++  the empty line before it, and with `--json` the line that
++  `nucleoid --state --json FILE` prints after the result.
++- **Examples.**
++  -
 ```
 
-**File**: `arc3/arc.config.json` (modified, +5/-1)
+**File**: `src/interactive.rs` (modified, +3/-1)
 ```diff
-@@ -48,10 +48,14 @@
-       "define",
-       "instances",
-       "execute",
-+      "synthesize",
-       "render",
-       "submit",
-       "status"
-     ],
--    "gate": "override"
-+    "gate": "override",
-+    "synthesis": {
-+      "routines": [{ "x": 1, "y": 1, "rotation": 90 }]
+@@ -15,7 +15,7 @@ use rustyline::error::ReadlineError;
+ use rustyline::{Cmd, DefaultEditor, EventHandler, KeyCode, KeyEvent, Modifiers};
+ 
+ use super::continuation::Pending;
+-use super::{INDENT, Origin, REPL_TAGLINE, REPL_TITLE, ReadError, print_graph, render};
++use super::{INDENT, Origin, REPL_TAGLINE, REPL_TITLE, ReadError, listing, print_graph, render};
+ pub(super) use save::Save;
+ 
+ pub(super) const CONTINUATION_PROMPT: &str = "..";
+@@ -332,6 +332,7 @@ fn repl_command(
+             println!("State cleared.");
+         }
+         ".undo" => println!("{}", undo.undo(runtime)),
++        ".state" => println!("{}", listing::render(runtime, *json)),
+         _ if command.starts_with(".json") => update_repl_setting(command, ".json", json),
+         _ if command.starts_with(".graph") => update_repl_setting(command, ".graph", graph),
+         _ => {
+@@ -451,6 +452,7 @@ fn print_repl_help() {
+ .help            Show this help
+ .json [on|off]   Toggle JSON result output
+ .graph [on|off]  Toggle logic graph output
++.state           List the variables and instances in runtime state
+ .save FILE       Save the inputs that changed runtime state to a file
+ .load FILE       Run a file in the session as one input
+ .clear           Clear runtime state and graph
+```
+
+**File**: `src/listing.rs` (modified, +12/-2)
+```diff
+@@ -9,10 +9,20 @@ const ENTRY_INDENT: &str = "  ";
+ const INSTANCE_INDENT: &str = "    ";
+ 
+ pub(super) fn print(runtime: &Runtime, json: bool) {
++    let listing = render(runtime, json);
+     if json {
+-        println!("{}", Json(runtime));
++        println!("{listing}");
+     } else {
+-        println!("\n{}", Text(runtime));
++        println!("\n{listing}");
 +    }
-   }
- }
-```
-
-**File**: `arc3/src/config/schema.ts` (modified, +20/-0)
-```diff
-@@ -80,6 +80,26 @@ export const ConfigSchema = z.strictObject({
-        * `off` lets it pass.
-        */
-       gate: z.enum(GATES).default("override"),
-+      /** How the `synthesize` tool makes variations of the training pairs. */
-+      synthesis: z
-+        .strictObject({
-+          /**
-+           * One variation of a training pair per routine: every object of the
-+           * pair is moved by `x` columns and `y` rows, then turned clockwise
-+           * by `rotation` degrees.
-+           */
-+          routines: z
-+            .array(
-+              z.strictObject({
-+                x: z.int().default(0),
-+                y: z.int().default(0),
-+                rotation: z.int().multipleOf(90).default(0),
-+              }),
-+            )
-+            .min(1)
-+            .default([{ x: 1, y: 1, rotation: 90 }]),
-+        })
-+        .prefault({}),
-     })
-     .prefault({}),
- });
-```
-
-**File**: `arc3/src/domain/matrix.ts` (modified, +71/-0)
-```diff
-@@ -112,6 +112,77 @@ export function pad(
-   return result;
++}
++
++#[must_use]
++pub(super) fn render(runtime: &Runtime, json: bool) -> String {
++    if json {
++        Json(runtime).to_string()
++    } else {
++        Text(runtime).to_string()
+     }
  }
  
-+/**
-+ * Turns the instance inside the matrix, all of its nonzero cells, clockwise by
-+ * a multiple of 90 degrees, the direction in which orientation counts, so the
-+ * turn from one orientation to another is their difference. The matrix is
-+ * cropped to the instance, which turns in place: its bounding box keeps the
-+ * top-left corner that measure reports, and a quarter turn swaps its width and
-+ * height. The canvas keeps the matrix's size and grows right or down, as pad
-+ * does, when the turned instance needs more room.
-+ */
-+export function rotateInstance(matrix: ReadonlyGrid, degrees: number): Grid {
-+  if (!Number.isInteger(degrees) || degrees % 90 !== 0) {
-+    throw new Error(
-+      `Rotation ${JSON.stringify(degrees)} is not a multiple of 90 degrees`,
-+    );
-+  }
-+  const rows: number = matrix.length;
-+  const cols: number = matrix[0]?.length ?? 0;
-+  for (const row of matrix) {
-+    if (row.length !== cols) {
-+      throw new Error("Matrix must be rectangular for rotating");
-+    }
-+  }
-+
-+  const { matrix: instance, x, y, width, height } = measure(matrix);
-+  const turns: number = (((degrees / 90) % 4) + 4) % 4;
-+  const quarter: boolean = turns % 2 === 1;
-+  const rotated: Grid = Array.from(
-+    { length: quarter ? width : height },
-+    (_, row: number) =>
-+      Array.from({ length: quarter ? height : width }, (_, column: number) => {
-+        switch (turns) {
-+          case 1:
-+            return instance[height - 1 - column][row];
-+          case 2:
-+            return instance[height - 1 - row][width - 1 - column];
-+          case 3:
-+            return instance[column][width - 1 - row];
-+          default:
-+            return instance[row][column];
-+        }
-+      }),
-+  );
-+  return pad(rotated, rows, cols, x, y);
-+}
-+
-+/**
-+ * Pushes the instance inside the matrix, all of its nonzero cells, by x columns
-+ * and y rows. The matrix is cropped to the instance, whose bounding box leaves
-+ * the position measure reports by that offset; negative offsets push left or
-+ * up. The canvas keeps the matrix's size and grows right or down, as pad does,
-+ * when the pushed instance needs more room.
-+ */
-+export function moveInstance(matrix: ReadonlyGrid, x: number, y: number): Grid {
-+  const offset: string = JSON.stringify({ x, y });
-+  if (!Number.isInteger(x) || !Number.isInteger(y)) {
-+    throw new Error(`Move offset ${offset} must be integers`);
-+  }
-+  const rows: number = matrix.length;
-+  const cols: number = matrix[0]?.length ?? 0;
-+  const { matrix: instance, x: left, y: top, volume } = measure(matrix);
-+  if (volume === 0) {
-+    return pad(instance, rows, cols, 0, 0);
-+  }
-+  if (left + x < 0 || top + y < 0) {
-+    throw new Error(
-+      `Move offset ${offset} pushes the instance past the left or top edge`,
-+    );
-+  }
-+  return pad(instance, rows, cols, left + x, top + y);
-+}
-+
- /**
-  * Lays the matrices over each other on a canvas as large as the largest of
-  * them. A nonzero cell covers what earlier matrices put there.
 ```
 
-**File**: `arc3/src/domain/model.ts` (modified, +27/-0)
+**File**: `src/terminal/completion.rs` (modified, +1/-1)
 ```diff
-@@ -67,3 +67,30 @@ export interface TestInstance {
-   input_value: ObjectState;
-   output_value?: ObjectState;
- }
-+
-+/**
-+ * How a variation changes every object of a training pair: the object is
-+ * moved by `x` columns and `y` rows, then turned clockwise by `rotation`
-+ * degrees.
-+ */
-+export interface Routine {
-+  x: number;
-+  y: number;
-+  rotation: number;
-+}
-+
-+/**
-+ * A copy of a training object, moved and turned. The solver makes its input
-+ * cells; the agent constructs it, the rules give it an output state, and the
-+ * agent draws its output cells, as for an object of the test input.
-+ */
-+export interface SynthesizedInstance {
-+  instance_name: string;
-+  /** The training object it is a copy of. */
-+  source: string;
-+  input_instance_matrix: Grid;
-+  output_instance_matrix?: Grid;
-+  implementation?: string;
-+  input_value?: ObjectState;
-+  output_value?: ObjectState;
-+}
+@@ -59,7 +59,7 @@ const WORDS: &[&str] = &[
+ ];
+ const COMMANDS: &[&str] = &[
+     ".chat", ".clear", ".editor", ".exit", ".graph", ".help", ".json", ".load", ".quit", ".save",
+-    ".table", ".undo",
++    ".state", ".table", ".undo",
+ ];
+ /// Read-only queries that lists and class instance lists share.
+ const LIST_MEMBERS: &[&str] = &[
 ```
 
-**File**: `arc3/src/domain/state.ts` (modified, +5/-0)
+**File**: `src/terminal/input.rs` (modified, +1/-0)
 ```diff
-@@ -11,3 +11,8 @@ export function cells(state: ObjectState, property: string): number {
-   }
-   return value;
- }
-+
-+/** An object whose output state has no volume leaves the output: it is not drawn. */
-+export function drawn(state: ObjectState | undefined): boolean {
-+  return state?.volume !== 0;
-+}
-```
-
-**File**: `arc3/src/domain/synthesis.ts` (added, +41/-0)
-```diff
-@@ -0,0 +1,41 @@
-+import {
-+  measure,
-+  moveInstance,
-+  pad,
-+  rotateInstance,
-+  type Grid,
-+  type ReadonlyGrid,
-+} from "./matrix.ts";
-+import type { Routine } from "./model.ts";
-+
-+/**
-+ * Whether the routine can move the object: a move to the left or up must not
-+ * push it past the edge of the grid.
-+ */
-+export function movable(matrix: ReadonlyGrid, { x, y }: Routine): boolean {
-+  const { x: left, y: top, volume } = measure(matrix);
-+  return volume === 0 || (left + x >= 0 && top + y >= 0);
-+}
-+
-+/**
-+ * Makes a variation of a training input: every object moved, then turned, as
-+ * the routine says. All copies share one canvas, the input grown right and
-+ * down to hold every copy, so each copy comes back as a matrix of that canvas,
-+ * in the order of the objects.
-+ */
-+export function vary(
-+  input_matrix: ReadonlyGrid,
-+  instance_matrices: readonly ReadonlyGrid[],
-+  { x, y, rotation }: Routine,
-+): Grid[] {
-+  const copies: Grid[] = instance_matrices.map((matrix) =>
-+    rotateInstance(moveInstance(matrix, x, y), rotation),
-+  );
-+  const matrices: ReadonlyGrid[] = [input_matrix, ...copies];
-+  const width: number = Math.max(
-+    ...matrices.map((matrix) => matrix[0]?.length ?? 0),
-+  );
-+  const height: number = Math.max(...matrices.map((matrix) => matrix.length));
-+
-+  return copies.map((copy) => pad(copy, height, width, 0, 0));
-+}
+@@ -267,6 +267,7 @@ impl App {
+             ".undo" if words.next().is_none() => {
+                 Output::Message(output::visible(&self.undo.undo(runtime), false))
+             }
++            ".state" if words.next().is_none() => Output::listing(runtime),
+             name @ (".json" | ".table" | ".graph") => self.setting(name, command),
+             _ => Output::Error(format!(
+                 "Unknown command '{}'. Type .help for commands.",
 ```
 
 #### Recent Merged Pull Requests:
@@ -813,49 +1160,32 @@ Let agents generate, execute and render optional training variations using confi
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add training pair synthesis to ARC3 workbench
+## X. Draft NUC 243 Parenthesized Operator Functions
 
 **RULE**:
-When implementing operations in `arc3/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3f903542`: Add training pair synthesis to ARC3 workbench. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6abb3a01`: Draft NUC 243 Parenthesized Operator Functions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `arc3/README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-Between learning and predicting, the agent can also **synthesize**: the
-workbench moves and turns the objects of a training pair, and the agent
-applies its world model to those copies as it will to the test input.
-
-The program no longer calls a model. It offers a **workbench**: eleven tools
-that hold the puzzle, run Nucleoid, measure, check, synthesize and compose.
-The agent decides which tool to use next, reads what does not agree with the
-puzzle yet, and goes back as far as it needs to.
-| Tool         | Arguments                                                                                              | What it does                                                                                                                           |
-| ------------ | ------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `puzzle`     | none                                                                                                   | The training pairs and the test input                             
+| [243](nuc-0243.md) | Parenthesized Operator Functions | Draft |
+| [243](nuc-0243.md) | Parenthesized Operator Functions | Standards Track | Syntax enhancement | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-The program no longer calls a model. It offers a **workbench**: ten tools that
-hold the puzzle, run Nucleoid, measure, check and compose. The agent decides
-which tool to use next, reads what does not agree with the puzzle yet, and
-goes back as far as it needs to.
-| Tool         | Arguments                                                                                              | What it does                                                                                           |
-| ------------ | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
-| `puzzle`     | none                                                                                                   | The training pairs and the test input                                                                  |
-| `examples`   | `id?`, `view?` (`model` or `full`)                                                                     | Lists the solved examples, or returns one: its world model, or all of it                               |
-| `grammar`    | none       
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3f903542` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6abb3a01` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

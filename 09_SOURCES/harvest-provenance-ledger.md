@@ -20637,3 +20637,5 @@ Every entry in this ledger must capture:
 | `learn-github-volcengine-openviking` | `https://github.com/volcengine/OpenViking` | `4a94e6f3` | Multi-dimensional audit evidence | 2026-12-20T14:59:48.057Z |
 | `learn-dom-h-95bf1859` | `project://crazycodeboy-react-native-splash-screen` | `b616fdf9` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crazycodeboy-react-native-splash-screen-learnings.md` | 2026-12-20T15:00:29.191Z |
 | `learn-github-react-metro` | `https://github.com/react/metro` | `2505e40c` | Multi-dimensional audit evidence | 2026-12-20T15:34:19.171Z |
+| `learn-github-crawlseo-crawlseo` | `https://github.com/crawlseo/crawlseo` | `7f069489` | Multi-dimensional audit evidence | 2026-12-20T15:59:25.697Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `6abb3a01` | Multi-dimensional audit evidence | 2026-12-20T15:59:36.058Z |

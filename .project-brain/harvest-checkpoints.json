@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-20T15:34:19.185Z",
+  "last_updated": "2026-12-20T15:59:36.069Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3411,14 +3411,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-crawlseo-crawlseo",
-      "content_hash": "33151fb31e130aa2a56bc9a62502a67a645ae44a9df065d2a3e67fd9ad2c7fa3",
-      "verified_at": "2026-12-14T23:09:17.265Z",
+      "content_hash": "6455b7910431ce41ad487690b43f46f0c3187ef7bd0661e0b50ee1d0519a0ca0",
+      "verified_at": "2026-12-20T15:59:25.707Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T23:09:17.265Z"
+      "last_updated": "2026-12-20T15:59:25.707Z"
     },
     "react-hook-form/react-hook-form": {
       "repository": "react-hook-form/react-hook-form",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "49efd075e1b06941d104bfd09f02bf20f1933a811f2f09d19cb0e2f2ae94bf6d",
-      "verified_at": "2026-12-20T14:32:47.487Z",
+      "content_hash": "18e8d7a2efe4bc7b9cd52b5a74394281b2e762d88f2257db7495f8b5bec953e4",
+      "verified_at": "2026-12-20T15:59:36.068Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T14:32:47.487Z"
+      "last_updated": "2026-12-20T15:59:36.068Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
