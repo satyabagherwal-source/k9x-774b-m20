@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-20T06:22:26.938Z",
+  "last_updated": "2026-12-20T06:36:10.047Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2616,14 +2616,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b-gguf",
-      "content_hash": "df47ee4a4db8ecb206a253e5d836e4c26a9769730885d1c9110bbcfaa0217f9b",
-      "verified_at": "2026-12-14T15:23:38.142Z",
+      "content_hash": "7cc3d119c8833ef0ce2cba234bf37ab36b81a4f18f915a2f824a9e448bae2985",
+      "verified_at": "2026-12-20T06:36:08.573Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T15:23:38.142Z"
+      "last_updated": "2026-12-20T06:36:08.573Z"
     },
     "nvidia/Qwen3.8-Flash-Next-FP4-Local": {
       "repository": "nvidia/Qwen3.8-Flash-Next-FP4-Local",
@@ -8211,14 +8211,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-grpc-grpc-rust",
-      "content_hash": "ccd149ed95dce7c3b1a1363f1430d3147460487a9697967305d0d7b58f52b03d",
-      "verified_at": "2026-12-18T15:31:55.512Z",
+      "content_hash": "3e2874341acc544d39f46cc0e247b8541942d8bd63066c2f8d9aff6ac5459800",
+      "verified_at": "2026-12-20T06:36:10.046Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T15:31:55.512Z"
+      "last_updated": "2026-12-20T06:36:10.046Z"
     },
     "crazycodeboy/react-native-splash-screen": {
       "repository": "crazycodeboy/react-native-splash-screen",

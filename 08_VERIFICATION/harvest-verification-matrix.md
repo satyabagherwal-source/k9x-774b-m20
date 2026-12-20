@@ -20544,3 +20544,5 @@
 | `CYCLE-20261220-L1JZ` | `2026-12-20T06:22:14.303Z` | `transact-rs/sqlx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15094` | Yes (`e378afb6...`) |
 | `CYCLE-20261220-LBAI` | `2026-12-20T06:22:26.922Z` | `apple/foundationdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15095` | Yes (`d3c5d140...`) |
 | `CYCLE-2026-12-20-PROJ-EVOLVE` | `2026-12-20T06:23:01.590Z` | `apple-foundationdb` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-L-5596FB09` [Domain L] | Yes (`efe61bd0...`) |
+| `CYCLE-20261220-2X9E` | `2026-12-20T06:36:08.546Z` | `openbmb/MiniCPM-V-4.7-35B-A3B-gguf` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openbmb-minicpm-v-4.7-35b-a3b-gguf-learnings.md` | Yes (`7cc3d119...`) |
+| `CYCLE-20261220-2YEJ` | `2026-12-20T06:36:10.027Z` | `grpc/grpc-rust` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15096` | Yes (`3e287434...`) |

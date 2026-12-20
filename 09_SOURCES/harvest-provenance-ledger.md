@@ -20577,3 +20577,5 @@ Every entry in this ledger must capture:
 | `learn-github-transact-rs-sqlx` | `https://github.com/transact-rs/sqlx` | `0e56a91b` | Multi-dimensional audit evidence | 2026-12-20T06:22:14.309Z |
 | `learn-github-apple-foundationdb` | `https://github.com/apple/foundationdb` | `577ef21a` | Multi-dimensional audit evidence | 2026-12-20T06:22:26.928Z |
 | `learn-dom-l-5596fb09` | `project://apple-foundationdb` | `577ef21a` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apple-foundationdb-learnings.md` | 2026-12-20T06:23:01.590Z |
+| `learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b-gguf` | `https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B-gguf` | `hf-openbmb` | Multi-dimensional audit evidence | 2026-12-20T06:36:08.551Z |
+| `learn-github-grpc-grpc-rust` | `https://github.com/grpc/grpc-rust` | `b3b7fa6e` | Multi-dimensional audit evidence | 2026-12-20T06:36:10.034Z |

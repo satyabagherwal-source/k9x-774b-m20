@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-20T06:23:02.798Z",
+  "last_updated": "2026-12-20T06:36:24.956Z",
   "total_records": 4503,
   "domains": {
     "A": {
@@ -10318,8 +10318,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "616fe47fc55508d7ff6e47796d7318dd2e3f37bd8d69987372579161178555b9",
-      "created_at": "2026-12-20T04:44:04.489Z"
+      "content_hash": "78b158e32df03860e13f1196ba814f564059ebe8c5d8fc322e605c19737dee38",
+      "created_at": "2026-12-20T06:36:24.956Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -12253,8 +12253,8 @@
       "title": "Architecture Intelligence: grpc/grpc-rust Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-grpc-grpc-rust-architecture-intelligence-grpc-grpc-rust-core-invariants.md",
       "repository": "grpc/grpc-rust",
-      "content_hash": "53fd366878ca0332a709d3620e85d1db6acc2825679c410a4f6c4e19b4b49d0e",
-      "created_at": "2026-12-18T15:31:56.167Z"
+      "content_hash": "94c2318045a6c4931f6c9c63da0a2c019bdd5359a856ce8f204a0555a98c405a",
+      "created_at": "2026-12-20T06:36:10.925Z"
     },
     "domain_intelligence-content-information-intelligence-mattermost-mattermost-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-mattermost-mattermost-core-invariants",
@@ -12289,8 +12289,8 @@
       "title": "Architecture Intelligence: grpc-grpc-rust-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-grpc-grpc-rust-learnings-architecture-intelligence-grpc-grpc-rust-learnings-core.md",
       "repository": "grpc-grpc-rust-learnings",
-      "content_hash": "6cf1539317e160ca2a63040b8b0de240f52be127aae9118e92079e5f82ab6c5b",
-      "created_at": "2026-12-18T15:32:13.708Z"
+      "content_hash": "1d5e493b9f546efb5203382e4a9baefe68ecac23325b89080e2b7a0844a72aee",
+      "created_at": "2026-12-20T06:36:21.480Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-",
@@ -36146,8 +36146,8 @@
       "title": "Research & Knowledge Intelligence: openbmb/MiniCPM-V-4.7-35B-A3B-gguf Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openbmb-minicpm-v-4-7-35b-a3b-gguf-research-knowledge-intelligence-openbmb-mi.md",
       "repository": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
-      "content_hash": "4c841b58fc924d78d7a67e3d3d44090939d493f8204e05a38288bb1dd547aebd",
-      "created_at": "2026-12-14T15:23:38.647Z"
+      "content_hash": "89098eaddfb5b3a535e4dd49dbc16c3a2b44f76d80a6a2d25048ec2174f03e8a",
+      "created_at": "2026-12-20T06:36:09.039Z"
     },
     "domain_intelligence-technical-construction-intelligence-facebook-folly-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-facebook-folly-learnings-core-invariants",
@@ -36206,8 +36206,8 @@
       "title": "Research & Knowledge Intelligence: hf-openbmb-minicpm-v-4.7-35b-a3b-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openbmb-minicpm-v-4-7-35b-a3b-gguf-learnings-research-knowledge-intelligence-.md",
       "repository": "hf-openbmb-minicpm-v-4.7-35b-a3b-gguf-learnings",
-      "content_hash": "c70000576767e91aa0126efbeca7435749ec7504bde1c332e94cb33662623505",
-      "created_at": "2026-12-14T15:23:59.867Z"
+      "content_hash": "d6292167009b0809ad220be7a4991af99d4f4a3a4f842ae8515edf4db005a8ed",
+      "created_at": "2026-12-20T06:36:22.814Z"
     },
     "domain_intelligence-technical-construction-intelligence-paradedb-paradedb-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-paradedb-paradedb-learnings-core-invariants",

@@ -4,22 +4,22 @@
 {
   "source_repository": "grpc/grpc-rust",
   "source_url": "https://github.com/grpc/grpc-rust",
-  "source_version": "6f21906c",
+  "source_version": "b3b7fa6e",
   "license": "MIT",
-  "timestamp": "2026-12-18T15:31:55.875Z",
+  "timestamp": "2026-12-20T06:36:10.472Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-grpc-grpc-rust",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [grpc/grpc-rust](https://github.com/grpc/grpc-rust) (Revision: `6f21906c`).  
-> **License**: MIT | **Timestamp**: `2026-12-18T15:31:55.875Z`  
+> **Provenance**: Harvested from [grpc/grpc-rust](https://github.com/grpc/grpc-rust) (Revision: `b3b7fa6e`).  
+> **License**: MIT | **Timestamp**: `2026-12-20T06:36:10.472Z`  
 > **Learning ID**: `learn-github-grpc-grpc-rust`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `grpc/grpc-rust` (Commit: `6f21906c`)
+- **Target Repository**: `grpc/grpc-rust` (Commit: `b3b7fa6e`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/grpc-grpc-rust-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/grpc/grpc-rust](https://github.com/grpc/grpc-rust))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T15:31:54.018Z  
+> **Harvest Timestamp**: 2026-12-20T06:36:08.039Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A native gRPC client & server implementation with async/await support.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12665 stars
+- **Stars / Engagement**: 12662 stars
 
 ---
 
@@ -1024,6 +1024,328 @@ mod test {
     use super::
 ```
 
+### Core Architecture Module: `grpc/src/core/address.rs`
+```
+/*
+ *
+ * Copyright 2026 gRPC authors.
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to
+ * deal in the Software without restriction, including without limitation the
+ * rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
+ * sell copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in
+ * all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+ * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+ * IN THE SOFTWARE.
+ *
+ */
+
+use std::any::Any;
+use std::any::TypeId;
+use std::fmt;
+use std::hash::Hash;
+use std::hash::Hasher;
+use std::io;
+use std::net::SocketAddr;
+use std::path::Path;
+use std::path::PathBuf;
+use std::sync::Arc;
+
+use http::HeaderValue;
+
+mod sealed {
+    use std::any::Any;
+    use std::any::TypeId;
+    use std::hash::Hash;
+    use std::hash::Hasher;
+
+    #[diagnostic::on_unimplemented(
+        message = "`{Self}` must implement `PartialEq`, `Eq`, and `Hash` to be an `Address`",
+        label = "add `#[derive(PartialEq, Eq, Hash)]` to `{Self}`"
+    )]
+    pub trait DynEqHash: Any {
+        fn dyn_eq(&self, other: &dyn Any) -> bool;
+        fn dyn_hash(&self, state: &mut dyn Hasher);
+    }
+
+    impl<T: Eq + Hash + Any> DynEqHash for T {
+        fn dyn_eq(&self, other: &dyn Any) -> bool {
+            other.downcast_ref::<Self>() == Some(self)
+        }
+
+        fn dyn_hash(&self, mut state: &mut dyn Hasher) {
+            TypeId::of::<Self>().hash(&mut state);
+            self.hash(&mut state);
+        }
+    }
+}
+
+/// A network address used across gRPC clients, servers, listeners, and
+/// [`ConnectionInfo`](super::ConnectionInfo).
+///
+/// Implementations must be `PartialEq + Eq + Hash` (typically derived), which
+/// gives every [`ArcAddress`] structural equality and hashing.  Two addresses
+/// of different concrete types never compare equal.  All implementations also
+/// provide a human-readable representation via [`Display`](fmt::Display).
+///
+/// Addresses are passed around type-erased as [`ArcAddress`]; use
+/// [`ArcAddress::downcast_ref`] to access the concrete type.
+///
+/// On the client, the concrete type of an address selects the transport used
+/// to connect to it.
+pub trait Address: sealed::DynEqHash + fmt::Debug + fmt::Display + Send + Sync + 'static {}
+
+impl PartialEq for dyn Address + '_ {
+    fn eq(&self, other: &Self) -> bool {
+        self.dyn_eq(other)
+    }
+}
+
+impl Eq for dyn Address + '_ {}
+
+impl Hash for dyn Address + '_ {
+    fn hash<H: Hasher>(&self, state: &mut H) {
+        self.dyn_hash(state);
+    }
+}
+
+// ---------------------------------------------------------------------------
+// ArcAddress
+// ---------------------------------------------------------------------------
+
+/// A type-erased, cheaply cloneable [`Address`].
+///
+/// `ArcAddress` implements `Eq` and `Hash` by delegating to the underlying
+/// address, so it may be used directly as a map key.  `Debug` and `Display`
+/// are also delegated to the underlying address.
+#[derive(Clone)]
+pub struct ArcAddress(Arc<dyn Address>);
+
+impl ArcAddress {
+    /// Wraps `address` in an `ArcAddress`.
+    pub fn new(address: impl Address) -> Self {
+        Self(Arc::new(address))
+    }
+
+    /// Converts a shared `address` into an `ArcAddress` without allocating.
+    pub fn from_arc(address: Arc<dyn Address>) -> Self {
+        Self(address)
+    }
+
+    /// Returns a reference to the underlying address if its concrete type is
+    /// `T`.
+    pub fn downcast_ref<T: Address>(&self) -> Option<&T> {
+        (&*self.0 as &dyn Any).downcast_ref()
+    }
+
+    /// Returns the [`TypeId`] of the underlying address's concrete type.
+    pub(crate) fn address_type_id(&self) -> TypeId {
+        (&*self.0 as &dyn Any).type_id()
+    }
+}
+
+impl<T: Address> From<T> for ArcAddress {
+    fn from(address: T) -> Self {
+        Self::new(address)
+    }
+}
+
+impl From<Arc<dyn Address>> for ArcAddress {
+    fn from(address: Arc<dyn Address>) -> Self {
+        Self::from_arc(address)
+    }
+}
+
+impl AsRef<dyn Address> for ArcAddress {
+    fn as_ref(&self) -> &dyn Address {
+        &*self.0
+    }
+}
+
+// `PartialEq` can't be derived for a field of type `Arc<dyn Trait>`
+// (rust-lang/rust#31740), and deriving only `Hash` would trigger
+// `clippy::derived_hash_with_manual_eq`.
+impl PartialEq for ArcAddress {
+    fn eq(&self, other: &Self) -> bool {
+        *self.0 == *other.0
+    }
+}
+
+impl Eq for ArcAddress {}
+
+impl Hash for ArcAddress {
+    fn hash<H: Hasher>(&self, state: &mut H) {
+        self.0.hash(state);
+    }
+}
+
+impl fmt::Debug for ArcAddress {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        fmt::Debug::fmt(&*self.0, f)
+    }
+}
+
+impl fmt::Display for ArcAddress {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        fmt::Display::fmt(&*self.0, f)
+    }
+}
+
+// ---------------------------------------------------------------------------
+// TcpAddress
+// ---------------------------------------------------------------------------
+
+/// A TCP/IP network address wrapping [`std::net::SocketAddr`].
+///
+/// `Display`-formats as `<ip>:<port>` (e.g. `127.0.0.1:8080` or `[::1]:443`)
+/// and `Debug`-formats as `TcpAddress(<ip>:<port>)`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub struct TcpAddress(SocketAddr);
+
+impl TcpAddress {
+    /// Creates a new `TcpAddress` from a [`SocketAddr`].
+    pub const fn new(addr: SocketAddr) -> Self {
+        Self(addr)
+    }
+
+    /// Returns the underlying [`SocketAddr`].
+    pub const fn socket_addr(&self) -> SocketAddr {
+        self.0
+    }
+}
+
+impl From<SocketAddr> for TcpAddress {
+    fn from(addr: SocketAddr) -> Self {
+        Self(addr)
+    }
+}
+
+impl From<TcpAddress> for SocketAddr {
+    fn from(addr: TcpAddress) -> Self {
+        addr.0
+    }
+}
+
+impl fmt::Display for TcpAddress {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(f, "{}", self.0)
+    }
+}
+
+impl Address for TcpAddress {}
+
+// ---------------------------------------------------------------------------
+// UnixAddress
+// ---------------------------------------------------------------------------
+
+/// A Unix domain socket address.
+///
+/// Represents a filesystem pathname socket (e.g. `/tmp/grpc.sock`), a
+/// Linux/Android abstract namespace socket, or an unnamed socket (such as an
+/// unbound client peer).
+///
+/// `UnixAddress` is available on all platforms so that addresses can be
+/// created, compared, and inspected portably.  However, connecting to and
+/// listening on Unix domain sockets is currently only supported on Unix
+/// platforms, and abstract namespace sockets only on Linux and Android.
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+pub struct UnixAddress {
+    kind: UnixAddressKind,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+enum UnixAddressKind {
+    Pathname(PathBuf),
+    Abstract(Vec<u8>),
+    Unnamed,
+}
+
+impl UnixAddress {
+    /// Creates a pathname Unix domain socket address.
+    ///
+    /// Returns [`InvalidInput`](io::ErrorKind::InvalidInput) if `path` contains
+    /// a NUL byte.  Use [`from_abstract_name`](Self::from_abstract_name)
+    /// instead for abstract sockets.
+    pub fn from_pathname(path: impl Into<PathBuf>) -> io::Result<Self> {
+        let path = path.into();
+        if path.as_os_str().as_encoded_bytes().contains(&0) {
+            return Err(io::Error::new(
+                io::ErrorKind::InvalidInput,
+                "Unix socket paths must not contain NUL bytes",
+            ));
+        }
+        Ok(Self {
+            kind: UnixAddressKind::Pathname(path),
+        })
+    }
+
+    /// Creates an abstract namespace Unix domain socket address (without a
+    /// leading NUL byte).
+    pub fn from_abstract_name(name: impl Into<Vec<u8>>) -> Self {
+        Self {
+            kind: UnixAddressKind::Abstract(name.into()),
+        }
+    }
+
+    /// Creates an unnamed Unix domain socket address.
+    pub fn unnamed() -> Self {
+        Self {
+            kind: UnixAddressKind::Unnamed,
+        }
+    }
+
+    /// Creates a `UnixAddress` from a [`std::os::unix::net::SocketAddr`].
+    #[cfg(unix)]
+    pub fn from_socket_addr(addr: &std::os::unix::net::SocketAddr) -> Self {
+        if let Some(path) = addr.as_pathname() {
+            // Paths from the OS never contain NUL bytes.
+            return Self {
+                kind: UnixAddressKind::Pathname(path.to_path_buf()),
+            };
+        }
+        #[cfg(any(target_os = "linux", target_os = "android"))]
+        {
+            #[cfg(target_os = "android")]
+            use std::os::android::net::SocketAddrExt;
+            #[cfg(target_os = "linux")]
+            use std::os::linux::net::SocketAddrExt;
+            if let Some(name) = addr.as_abstract_name() {
+                return Self::from_abstract_name(name);
+            }
+        }
+        Self::unnamed()
+    }
+
+    /// Returns the filesystem path if this is a pathname address.
+    pub fn as_pathname(&self) -> Option<&Path> {
+        match &self.kind {
+            UnixAddressKind::Pathname(path) => Some(path.as_path()),
+            _ => None,
+        }
+    }
+
+    /// Returns the abstract socket name bytes (without a leading NUL byte) if
+    /// this is an abstract namespace address.
+    pub fn as_abstract_name(&self) -> Option<&[u8]> {
+        match &self.kind {
+            UnixAddressKind::Abstract(name) => Some(name.as_slice()),
+            _ => None,
+        }
+    }
+
+    /// Returns `true` if this is an
+```
+
 ### Core Architecture Module: `grpc/src/core/downcast_compile_fail.rs`
 ```
 /*
@@ -1245,23 +1567,33 @@ fn _contravariant_slot() {}
 //!
 //! # Key Concepts
 //!
+//! - **[`Address`]:** Trait representing network addresses (with built-in
+//!   [`TcpAddress`] and [`UnixAddress`]), passed around type-erased as
+//!   [`ArcAddress`].
+//! - **[`ConnectionInfo`]:** Local/remote addresses and security info for an
+//!   established connection.
 //! - **[`SendMessage`] / [`RecvMessage`]:** Traits for encoding and decoding
 //!   messages.
 //! - **[`StreamEnded`]:** Returned when sending on a stream that has ended.
 //! - **[`StreamError`]:** Returned when receiving on a server stream that
 //!   terminated early.
 
+mod address;
+
 use std::any::TypeId;
 use std::fmt::Display;
 use std::fmt::Formatter;
 use std::fmt::Result as FmtResult;
-use std::hash::Hash;
 
 use bytes::Buf;
 
-use crate::attributes::Attributes;
-use crate::byte_str::ByteStr;
 use crate::credentials::SecurityInfo;
+pub use address::Address;
+pub use address::ArcAddress;
+pub(crate) use address::HttpProxyAddress;
+pub(crate) use address::ProxyOptions;
+pub use address::TcpAddress;
+pub use address::UnixAddress;
 
 /// Represents a message sent by either a client or a server.
 pub trait SendMessage: Send + Sync {
@@ -1441,35 +1773,30 @@ mod downcast_tests;
 #[cfg(doctest)]
 mod downcast_compile_fail;
 
-/// An Address is an identifier that indicates how to connect to a server.
-#[non_exhaustive]
-#[derive(Debug, Clone, Default, PartialEq, Eq)]
-pub struct Address {
-    /// The network type is used to identify what kind of transport to create
-    /// when connecting to this address.  Typically TCP_IP_ADDRESS_TYPE.
-    pub network_type: &'static str,
-
-    /// The address itself is passed to the transport in order to create a
-    /// connection to it.
-    pub address: ByteStr,
-
-    /// Attributes contains arbitrary data about this address intended for
-    /// consumption by the subchannel.
-    pub attributes: Attributes,
+/// Information about the connection to the RPC's peer (from the client/server
+/// pair).
+#[derive(Debug, Clone)]
+pub struct ConnectionInfo {
+    local_address: ArcAddress,
+    remote_address: ArcAddress,
+    security_info: SecurityInfo,
 }
 
-impl Hash for Address {
-    fn hash<H: std::hash::Hasher>(&self, state: &mut H) {
-        self.network_type.hash(state);
-        self.address.hash(state);
+impl ConnectionInfo {
+    /// Constructs a new instance with the given fields.
+    pub fn new(
+        local_address: ArcAddress,
+        remote_address: ArcAddress,
+        security_info: SecurityInfo,
+    ) -> Self {
+        Self {
+            local_address,
+            remote_address,
+            security_info,
+        }
     }
-}
 
-impl Display for Address {
-    #[allow(clippy::to_string_in_format_args)]
-    fn fmt(&self, f: &mut Formatter<'_>) -> FmtResult {
-        write!(f, "{}:{}", self.network_type, self.address.to_string())
-  
+    /// Returns the co
 ```
 
 ### Core Architecture Module: `tonic-xds/src/client/loadbalance/channel_state.rs`
@@ -1880,74 +2207,17 @@ pub fn generate_rnd_string(string_size: usize) -> Result<String, Box<dyn std::er
 
 ```
 
-### Core Architecture Module: `tonic/src/util.rs`
-```
-/*
- *
- * Copyright 2025 gRPC authors.
- *
- * Permission is hereby granted, free of charge, to any person obtaining a copy
- * of this software and associated documentation files (the "Software"), to
- * deal in the Software without restriction, including without limitation the
- * rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
- * sell copies of the Software, and to permit persons to whom the Software is
- * furnished to do so, subject to the following conditions:
- *
- * The above copyright notice and this permission notice shall be included in
- * all copies or substantial portions of the Software.
- *
- * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
- * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
- * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
- * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
- * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
- * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
- * IN THE SOFTWARE.
- *
- */
-
-//! Various utilities used throughout tonic.
-
-// some combinations of features might cause things here not to be used
-#![allow(dead_code)]
-
-pub(crate) mod base64 {
-    use base64::{
-        alphabet,
-        engine::{
-            DecodePaddingMode,
-            general_purpose::{GeneralPurpose, GeneralPurposeConfig},
-        },
-    };
-
-    pub(crate) const STANDARD: GeneralPurpose = GeneralPurpose::new(
-        &alphabet::STANDARD,
-        GeneralPurposeConfig::new()
-            .with_encode_padding(true)
-            .with_decode_padding_mode(DecodePaddingMode::Indifferent),
-    );
-
-    pub(crate) const STANDARD_NO_PAD: GeneralPurpose = GeneralPurpose::new(
-        &alphabet::STANDARD,
-        GeneralPurposeConfig::new()
-            .with_encode_padding(false)
-            .with_decode_padding_mode(DecodePaddingMode::Indifferent),
-    );
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3146** (2026-12-17): **grpc: make Server::serve_with_shutdown public**
-  *Symptoms*: Also includes some minor doc improvements and examples showing how to use a shutdown signal.
+- **Issue #3152** (2026-12-19): **grpc-rustls: use an explicit CryptoProvider; avoid deprecated methods**
+  *Symptoms*: This will cause the nightly tests to change #3144 to be closed.  rustls 0.23.49 deprecates the builder functions that use the process-default CryptoProvider (`WebPkiClientVerifier::builder`, `ClientConfig::builder`, `ServerConfig::builder`, etc.), so we should avoid using them.  And 0.24 will remove the process-default provider entirely (`CryptoProvider::install_default` and `get_default`).  This also fixes an existing bug in RustlsServerCredentials: the client certificate verifier was built with the process-default provider, not the sanitized provider used for the rest of the server config.  Changes:   - `ClientTlsConfig::new` and `ServerTlsConfig::new` now take an `Arc<CryptoProvider>`, and `ClientTlsConfig` no longer implements `Default`.  - Resolve and sanitize the provider once and share it between the ServerConfig/ClientConfig and the client certificate verifier.  - Remove the private `new_impl` constructors; tests now use the public `with_crypto_provider` API.  - Update tests and the tls_rustls examples (from tonic) to pass `aws_lc_rs::default_provider()` explicitly instead of installing a process-default provider.  - grpc-xds uses `aws_lc_rs::default_provider()` for TLS credentials created from the bootstrap config (rustls is now a normal dependency); a TODO tracks making this configurable. 
 
-- **Issue #3145** (2026-12-17): **grpc: remove public Dyn* traits from `server`**
-  *Symptoms*: This PR is split into several commits (which will be squashed at merge time) for ease of reviewing.  See their individual commit messages for the description of what they do independently.   Below is a description of the whole PR.  ---  Follow-up to #3015, which did the same for the client.  The server's `DynHandle`, `DynSendStream`, and `DynRecvStream` traits were previously public (though `#[doc(hidden)]`) and blanket-implemented, which made it easy to accidentally re-box already type-erased values and leaked an awkward API into `Service::register_methods` and generated code.  This change makes the Dyn traits private to a new `server::boxed` module and adds explicit wrapper types:  - `ArcHandler`: a cloneable, type-erased `Handle`.  `new` avoids re-wrapping an existing `ArcHandler`; `from_arc` avoids allocating. - `BoxRecvStream`: a type-erased owned `RecvStream`.  `new` avoids re-boxing an existing `BoxRecvStream`. - `RefSendStream<'a>`: a type-erased `&mut` `SendStream`.  Handlers only borrow their send stream, so this erases it without allocating.  Unlike on the client, `server::boxed` needs to be public, since `ArcHandler` appears in the `Service` trait and is used by generated code.  API changes:  - `Service::register_methods` now returns `Vec<(String, ArcHandler)>`. - The hidden `Transport::serve` now accepts an `ArcHandler`. - grpc-protobuf's adapters implement `Handle` directly rather than `DynHandle`.  `GrpcStreamingRequest`/`GrpcStreamingResponse` hold `BoxRecvStr
+- **Issue #3151** (2026-12-18): **grpc: fix flaky tests performing channel warmup with a paused clock**
+  *Symptoms*: The warm_up function can be flaky under a paused clock on a loaded system:  - The channel isn't connected (that's the point of warm_up) yet, so when warm_up makes a call, a subchannel is picked and put in CONNECTING.  - The subchannel starts a TCP connection and a 20s connection timeout timer.  - Everything on the client is now blocking.  - If the TCP I/O is ever not ready, tokio advances the clock all the way to the next timer (the 20s connection timeout)  At that point, the warmup RPC fails, and the test fails.  The trivial fix is to unpause the clock while performing the call.  Unfortunately, there's no robust way to make the warm_up helper detect the paused state and restore it to how it was when it's done.  So, instead we just rename the function warm_up_unpaused and rely on the caller not having a paused clock.  Unfortunately again, when you unpause and repause the clock in tokio, you can end up with the time at a different sub-millisecond offset (note that tokio uses 1ms granularity for timers).  We have a test that sets a 300ms timer in the call creds and verifies the grpc-timeout header accounts for that by setting a now()+1s deadline, and expecting the header to indicate 700ms of timeout.  With the clock skewed, our 300ms timer actually sleeps for 301ms sometimes, and then we only see 699ms of timeout.  Rather than adjust the test to allow that, we re-align the clock back to how it was originally in a helper function, with_unpaused_clock. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1964,771 +2234,138 @@ pub(crate) mod base64 {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6f21906c` (2026-12-18)
-**Commit Message**: grpc-xds: add the xDS resolver (#3112)
+### Incident Patch 1: `80c8f34c` (2026-12-18)
+**Commit Message**: grpc: fix flaky tests performing channel warmup with a paused clock (#3151)
 
-Fixes: https://github.com/grpc/grpc-rust/issues/2756
+The warm_up function can be flaky under a paused clock on a loaded
+system:
 
-Adds the name resolver for the `xds` scheme. It connects the pieces that
-already exist (the xDS client pool, the dependency manager, the config
-selector and the cluster manager policy) into a resolver a channel can
-use.
+- The channel isn't connected (that's the point of warm_up) yet, so when
+warm_up makes a call, a subchannel is picked and put in CONNECTING.
 
-The resolver is not registered yet: nothing calls `reg()`, so this PR
-does not change behavior for any channel.
+- The subchannel starts a TCP connection and a 20s connection timeout
+timer.
 
-## What the resolver does
+- Everything on the client is now blocking.
 
-- **Target:** Parses the listener resource from the target path.
-- **Bootstrap:** loaded from the environment once per process, the first
-time a resolver is built. A failure to load it is kept too, so later
-channels report the same error.
-- **xDS client:** taken from the global client pool, keyed by the
-target, so channels with the same target share one.
-- **Config:** a dependency manager watches the channel's resources. For
-each `XdsConfig` it publishes, the resolver sends the channel:
-  - a config selector that routes each RPC to a cluster;
-- a service config naming `xds_cluster_manager_experimental`, with one
-`cluster:<name>` child per cluster in use, each using
-`cds_experimental`.
-- **Cluster lifetime:** a cluster stays in the serv
+- If the TCP I/O is ever not ready, tokio advances the clock all the way
+to the next timer (the 20s connection timeout)
 
-**File**: `grpc-xds/src/bootstrap/mod.rs` (modified, +8/-1)
+At that point, the warmup RPC fails, and the test fails.
+
+The trivial fix is to unpause the clock while performing the call.
+
+Unfortunately, there's no robust way to make the warm_up helper detect
+the paused state and restore it to how it was when it's done. So,
+instead we just rename the function warm_up_unpaused and rely on the
+caller not having a paused clock.
+
+Unfortunately again, when you unpause and repause the clock in tokio,
+you can end up with the time at a different sub-millisecond offset (note
+that tokio uses 1ms granularity for timers).
+
+We have a test that sets a 300ms timer in the call creds and verifies
+the grpc-timeout header accounts fo
+
+**File**: `grpc/src/client/transport/tonic/test.rs` (modified, +35/-9)
 ```diff
-@@ -74,6 +74,12 @@ impl BootstrapConfig {
-         self
-     }
- 
-+    /// Returns the ID of the node identity sent to the xDS server, if it has
-+    /// one.
-+    pub fn node_id(&self) -> Option<&str> {
-+        self.node.id.as_deref()
-+    }
-+
-     /// Converts this bootstrap configuration into an [`xds_client::ClientConfig`]
-     /// configured with the first server in `xds_servers`.
-     pub fn to_client_config(&self) -> xds_client::ClientConfig {
-@@ -118,9 +124,10 @@ impl XdsServerConfig {
- 
- #[cfg(test)]
- mod tests {
--    use super::*;
-     use grpc::credentials::LocalChannelCredentials;
- 
-+    use super::*;
-+
-     #[test]
-     fn bootstrap_config_new_uses_default_node() {
-         let config = BootstrapConfig::new(vec![XdsServerConfig::new(
-```
-
-**File**: `grpc-xds/src/client_pool/mod.rs` (modified, +0/-2)
-```diff
-@@ -26,8 +26,6 @@
- //! string. Callers with the same target share clients, and clients are
- //! discarded when unused.
- 
--#![allow(dead_code)] // TODO: remove once the xDS resolver uses the pool.
--
- use std::collections::BTreeMap;
- use std::fmt;
- use std::sync::Arc;
-```
-
-**File**: `grpc-xds/src/dependency_manager/mod.rs` (modified, +22/-8)
-```diff
-@@ -56,8 +56,6 @@ use std::sync::Arc;
- use grpc::rt::BoxedTaskHandle;
- use grpc::rt::GrpcRuntime;
- pub(crate) use subscriptions::ClusterSubscriber;
--// TODO: remove once the xds resolver / cds LB policy uses subscriptions.
--#[expect(unused_imports)]
- pub(crate) use subscriptions::ClusterSubscription;
- 
- use crate::client_pool::SharedXdsClient;
-@@ -78,8 +76,6 @@ pub(crate) trait XdsConfigWatcher: Send + 'static {
- }
- 
- /// What [`XdsDependencyManager::start`] needs.
--// TODO: remove once the xds resolver uses the dependency manager.
--#[cfg_attr(not(test), expect(dead_code))]
- pub(crate) struct DependencyManagerOptions {
-     /// The channel's xDS client. The dependency manager holds it, which keeps
-     /// it in its pool, until the dependency manager stops.
-@@ -115,8 +111,6 @@ pub(crate) struct XdsDependencyManager {
- 
- impl XdsDependencyManager {
-     /// Starts watching the Listener, on a new task on `options.runtime`.
--    // TODO: remove once the xds resolver uses the dependency manager.
--    #[cfg_attr(not(test), expect(dead_code))]
-     pub(crate) fn start(options: DependencyManagerOptions) -> Self {
-         let runtime = options.runtime.clone();
-         let (subscriber, subscriptions) = subscriptions::new();
-@@ -127,11 +121,31 @@ impl XdsDependencyManager {
-     /// Returns a clonable handle for creating dynamic [`ClusterSubscription`]s
-     /// (gRFC A74), suitable for passing to LB policies in
-     /// [`grpc::attributes::Attributes`].
--    // TODO: remove once the xds resolver uses the dependency manager.
--    #[cfg_attr(not(test), expect(dead_code))]
-     pub(crate) fn subscriber(&self) -> ClusterSubscriber {
-         self.subscriber.clone()
-     }
-+
-+    /// Returns a dependency manager without a task: it watches nothing and
-+    /// publishes nothing, but its subscriber still tracks cluster
-+    /// subscriptions. For tests of code that owns a dependency manager.
-+    #[cfg(test)]
-+    pub(crate) fn detached() -> Self {
-+        struct NoTask;
-+
-+        impl grpc::__unstable::UnstableTrait for NoTask {}
-+
-+        impl grpc::rt::TaskHandle for NoTask {
-+            fn abort(&self) {}
-+        }
-+
-+        // The other half, which the task would watch, is dropped: nothing
-+        // watches this subscriber.
-+        let (subscriber, _) = subscriptions::new();
-+        Self {
-+            subscriber,
-+            task: Box::new(NoTask),
-+        }
-+    }
- }
- 
- impl Drop for XdsDependencyManager {
-```
-
-**File**: `grpc-xds/src/dependency_manager/subscriptions.rs` (modified, +0/-2)
-```diff
-@@ -107,8 +107,6 @@ impl ClusterSubscriber {
-     /// starting any watches or publishing updates.
-     ///
-     /// [`XdsDependencyManager`]: super::XdsDependencyManager
--    // TODO: remove once the xds resolver / cds LB policy uses subscriptions.
--    #[cfg_attr(not(test), expect(dead_code))]
-     pub(crate) fn subscribe_to_cluster(&self, cluster_name: &str) -> ClusterSubscription {
-         let mut state = lock(&self.shared);
-         if let Some(entry) = state.entries.get(cluster_name).and_then(Weak::upgrade) {
-```
-
-**File**: `grpc-xds/src/lib.rs` (modified, +0/-5)
-```diff
-@@ -68,15 +68,10 @@ mod load_balancing;
- mod xds_config;
- 
- /// The xDS resolver, which routes each RPC to a cluster.
--// TODO: remove once the resolver builds config selectors from `XdsConfig`
--// updates.
--#[cfg_attr(not(test), expect(dead_code))]
- mod resolver;
- 
- /// Weighted random sampling, shared by the resolver's config selector and LB
- /// pickers.
--// TODO: remove once the resolver is no longer dead code.
--#[cfg_attr(not(test), expect(dead_code))]
- mod sampling;
- 
- /// `grpc` crate based [`xds_client::Transport`] implementation.
-```
-
-**File**: `grpc-xds/src/load_balancing/cds.rs` (added, +127/-0)
-```diff
-@@ -0,0 +1,127 @@
-+/*
-+ *
-+ * Copyright 2026 gRPC authors.
-+ *
-+ * Permission is hereby granted, free of charge, to any person obtaining a copy
-+ * of this software and associated documentation files (the "Software"), to
-+ * deal in the Software without restriction, including without limitation the
-+ * rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
-+ * sell copies of the Software, and to permit persons to whom the Software is
-+ * furnished to do so, subject to the following conditions:
-+ *
-+ * The above copyright notice and this permission notice shall be included in
-+ * all copies or substantial portions of the Software.
-+ *
-+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
-+ * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
-+ * IN THE SOFTWARE.
-+ *
-+ */
-+
-+//! Mock of the `cds_experimental` LB policy (gRFC A74).
-+//!
-+//! Only the policy's name and config are implemented, so that the cluster
-+//! manager can parse the xDS resolver's service config, which names this
-+//! policy as the child policy of every cluster.
-+//!
-+//! TODO: replace with the real CDS policy.
-+
-+use grpc::__unstable::client::load_balancing::ChannelController;
-+use grpc::__unstable::client::load_balancing::LbConfigJson;
-+use grpc::__unstable::client::load_balancing::LbPolicy;
-+use grpc::__unstable::client::load_balancing::LbPolicyBuilder;
-+use grpc::__unstable::client::load_balancing::LbPolicyOptions;
-+use grpc::__unstable::client::load_balancing::WorkData;
-+use grpc::__unstable::client::load_balancing::registry::GLOBAL_LB_REGISTRY;
-+use grpc::__unstable::client::name_resolution::ResolverUpdate;
-+use serde::Deserialize;
-+use serde::Serialize;
-+
-+pub(crate) const POLICY_NAME: &str = "cds_experimental";
-+
-+/// Config of the `cds_experimental` policy.
-+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
-+pub(crate) struct CdsConfig {
-+    /// Name of the cluster to load balance across.
-+    pub(crate) cluster: String,
-+}
-+
-+#[derive(Debug)]
-+struct CdsBuilder;
-+
-+impl LbPolicyBuilder for CdsBuilder {
-+    type LbPolicy = CdsPolicy;
-+
-+    fn build(&self, _options: LbPolicyOptions) -> Self::LbPolicy {
-+        CdsPolicy
-+    }
-+
-+    fn name(&self) -> &'static str {
-+        POLICY_NAME
-+    }
-+
-+    fn parse_config(&self, config: &LbConfigJson) -> Result<CdsConfig, String> {
-+        config
-+            .convert_to()
-+            .map_err(|e| format!("failed to deserialize cds_experimental config: {e}"))
-+    }
-+}
-+
-+#[derive(Debug)]
-+struct CdsPolicy;
-+
-+impl LbPolicy for CdsPolicy {
-+    type LbConfig = CdsConfig;
-+
-+    fn resolver_update(
-+        &mut self,
-+        _update: ResolverUpdate,
-+        _config: &Self::LbConfig,
-+        _channel_controller: &mut dyn ChannelController,
-+    ) -> Result<(), String> {
-+        todo!()
-+    }
-+
-+    fn work(&mut self, _data: Option<WorkData>, _channel_controller: &mut dyn ChannelController) {
-+        todo!()
-+    }
-+
-+    fn exit_idle(&mut self, _channel_controller: &mut dyn ChannelController) {
-+        todo!()
-+    }
-+}
-+
-+/// Registers the mock CDS policy as an LbPolicy.
-+pub(crate) fn reg() {
-+    GLOBAL_LB_REGISTRY.add_builder(CdsBuilder);
-+}
-+
-+#[cfg(test)]
-+mod tests {
-+    use super::*;
-+
-+    #[test]
-+    fn parse_config_reads_cluster() {
-+        let config = CdsBuilder
-+            .parse_config(&LbConfigJson::new(r#"{"cluster": "a"}"#).unwrap())
-+            .unwrap();
-+        assert_eq!(
-+            config,
-+            CdsConfig {
-+                cluster: "a".to_string()
-+            }
-+        );
-+    }
-+
-+    #[test]
-+    fn parse_config_requires_cluster() {
-+        let err = CdsBuilder
-+            .parse_config(&LbConfigJson::new("{}").unwrap())
-+            .unwrap_err();
-+        assert!(err.contains("cluster"), "unexpected error: {err}");
-+    }
-+}
-```
-
-**File**: `grpc-xds/src/load_balancing/mod.rs` (modified, +2/-0)
-```diff
-@@ -27,6 +27,7 @@
- use std::sync::Once;
- 
- mod always_idle;
-+pub(crate) mod cds;
- pub(crate) mod cluster_impl;
- pub(crate) mod cluster_manager;
- mod wrr_locality;
-@@ -42,6 +43,7 @@ static START: Once = Once::new();
- #[allow(dead_code, reason = "no caller until there is an xDS resolver.")]
- pub(crate) fn register() {
-     START.call_once(|| {
-+        cds::reg();
-         cluster_impl::reg();
-         cluster_manager::reg();
-         wrr_locality::reg();
-```
-
-**File**: `grpc-xds/src/resolver/config_selector.rs` (modified, +51/-43)
-```diff
-@@ -41,6 +41,7 @@ use grpc::client::Invoke as _;
- use grpc::client::RequestHeaders;
- use grpc::client::interceptor::Intercept;
- 
-+use crate::resolver::ClusterRef;
- use crate::resolver::PickedCluster;
- use crate::resource::RouteMatch;
- use crate::sampling::WeightedSampler;
-@@ -64,12 +65,12 @@ pub(super) struct ClusterInterceptor {
- }
- 
- impl ClusterInterceptor {
--    /// Creates the interceptor for the cluster named `cluster`, which keeps
--    /// `cluster_ref` alive.
--    pub(super) fn new(cluster: &str, cluster_ref: Arc<()>) -> Self {
-+    /// Creates the interceptor for the RPCs routed to the cluster manager
-+    /// child named `child_name`, which keeps `cluster_ref` alive.
-+    pub(super) fn new(child_name: &str, cluster_ref: Arc<ClusterRef>) -> Self {
-         Self {
-             picked: Arc::new(PickedCluster {
--                name: cluster.to_owned(),
-+                name: child_name.to_owned(),
-                 _cluster_ref: cluster_ref,
-             }),
-         }
-@@ -146,7 +147,7 @@ impl ConfigSelector for XdsConfigSelector {
- }
- 
- #[cfg(test)]
--mod tests {
-+pub(super) mod test_utils {
-     use std::sync::Mutex;
- 
-     use grpc::client::Invoke;
-@@ -157,17 +158,9 @@ mod tests {
-     use grpc::core::RecvMessage;
-     use grpc::core::SendMessage;
-     use grpc::core::StreamEnded;
--    use grpc::metadata::MetadataMap;
- 
-     use super::*;
-     use crate::resolver::picked_cluster;
--    use crate::resource::HeaderMatchSpecifier;
--    use crate::resource::HeaderMatcher;
--    use crate::resource::PathSpecifier;
--    use crate::resource::StringMatcher;
--    use crate::sampling::WeightedSamplerBuilder;
--
--    const METHOD: &str = "/pkg.Service/Method";
- 
-     /// The streams of an RPC that ended without a response.
-     struct ClosedStream;
-@@ -212,10 +205,52 @@ mod tests {
-         }
-     }
- 
-+    /// Starts an RPC with `headers` as a channel would: selects its config
-+    /// with `selector` and runs it through the config's interceptor. Returns
-+    /// the cluster the RPC was routed to, or the status the selector failed
-+    /// the RPC with.
-+    pub(crate) async fn route_rpc(
-+        selector: &dyn ConfigSelector,
-+        headers: RequestHeaders,
-+    ) -> Result<String, StatusError> {
-+        let config = selector.select_config(SelectConfigOptions::new(&headers))?;
-+        let interceptor = config
-+            .interceptor
-+            .expect("selector should set an interceptor");
-+        let invoker = Arc::new(RecordingInvoker::default());
-+        interceptor
-+            .intercept(
-+                headers,
-+                CallOptions::new(),
-+                &ArcInvoker::from_arc(invoker.clone()),
-+            )
-+            .await;
-+        let picked_clusters = invoker.picked_clusters.lock().unwrap().clone();
-+        match picked_clusters.as_slice() {
-+            [Some(cluster)] => Ok(cluster.clone()),
-+            other => panic!("expected the RPC to reach the invoker with a pick, got {other:?}"),
-+        }
-+    }
-+}
-+
-+#[cfg(test)]
-+mod tests {
-+    use grpc::metadata::MetadataMap;
-+
-+    use super::test_utils::route_rpc;
-+    use super::*;
-+    use crate::resource::HeaderMatchSpecifier;
-+    use crate::resource::HeaderMatcher;
-+    use crate::resource::PathSpecifier;
-+    use crate::resource::StringMatcher;
-+    use crate::sampling::WeightedSamplerBuilder;
-+
-+    const METHOD: &str = "/pkg.Service/Method";
-+
-     /// Returns the interceptor for the cluster named `name`, with a cluster
-     /// ref that nothing tracks.
-     fn cluster(name: &str) -> Arc<ClusterInterceptor> {
--        Arc::new(ClusterInterceptor::new(name, Arc::new(())))
-+        Arc::new(ClusterInterceptor::new(name, ClusterRef::untracked(name)))
-     }
- 
-     /// Returns a route match for paths starting with `prefix`.
-@@ -252,33 +287,6 @@ mod tests {
-         selector.select_config(SelectConfigOptions::new(&headers(MetadataMap::new())))
-     }
- 
--    /// Starts an RPC with `headers` as a channel would: selects its config
--    /// with `selector` and runs it through the config's interceptor. Returns
--    /// the cluster the RPC was routed to, or the status the selector failed
--    /// the RPC with.
--    async fn route_rpc(
--        selector: &XdsConfigSelector,
--        headers: RequestHeaders,
--    ) -> Result<String, StatusError> {
--        let config = selector.select_config(SelectConfigOptions::new(&headers))?;
--        let interceptor = config
--            .interceptor
--            .expect("selector should set an interceptor");
--        let invoker = Arc::new(RecordingInvoker::default());
--        interceptor
--            .intercept(
--                headers,
--                CallOptions::new(),
--                &ArcInvoker::from_arc(invoker.clone()),
--            )
--            .await;
--        let picked_clusters = invoker.picked_clusters.lock().unwrap().clone();
--        match picked_clusters.as_slice() {
--            [Some(cluster)] => Ok(cluster.clone()),
--            other => panic!("expected the RPC to
-```
-
----
-
-### Incident Patch 2: `458a3956` (2026-12-18)
-**Commit Message**: xds-client: propagate backend metrics to LRS (#3129)
-
-Contributes to: https://github.com/grpc/grpc-rust/issues/2764
-
-Part of the LRS (Load Reporting Service) client for `xds-client`,
-following #3036, which added the `LoadStore`. Per [gRFC
-A85](https://github.com/grpc/proposal/blob/master/A85-lrs-custom-metrics-changes.md),
-a cluster's `lrs_report_endpoint_metrics` selects which ORCA backend
-metrics are propagated to the LRS server. This PR lets load balancing
-policies record those metrics when a call ends, and reports them per
-locality.
-
-## Recording API
-
-- `BackendMetricPropagation`: which metrics to propagate.
-`from_metric_specs` parses the specs of `lrs_report_endpoint_metrics`:
-`cpu_utilization`, `mem_utilization`, `application_utilization`,
-`named_metrics.*` and `named_metrics.<key>`. Unknown specs are ignored.
-The default propagates nothing.
-- `BackendMetrics<N>`: the metrics returned by a call. `N` is any
-iterable of (name, value) pairs for the named metrics, rather than a
-`HashMap<String, f64>`. The `protobuf` crate, which `grpc-xds` uses,
-doesn't decode map fields into a std `HashMap`: ORCA's `named_metrics`
-is a `protobuf::MapView`. Taking a `HashMap` would mean a heap
-al
-
-**File**: `xds-client/src/lrs/backend_metrics.rs` (added, +300/-0)
-```diff
-@@ -0,0 +1,300 @@
-+/*
-+ *
-+ * Copyright 2026 gRPC authors.
-+ *
-+ * Permission is hereby granted, free of charge, to any person obtaining a copy
-+ * of this software and associated documentation files (the "Software"), to
-+ * deal in the Software without restriction, including without limitation the
-+ * rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
-+ * sell copies of the Software, and to permit persons to whom the Software is
-+ * furnished to do so, subject to the following conditions:
-+ *
-+ * The above copyright notice and this permission notice shall be included in
-+ * all copies or substantial portions of the Software.
-+ *
-+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
-+ * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
-+ * IN THE SOFTWARE.
-+ *
-+ */
-+
-+//! ORCA backend metrics propagated to LRS load reports, as specified by
-+//! [gRFC A85](https://github.com/grpc/proposal/blob/master/A85-lrs-custom-metrics-changes.md).
-+
-+use std::collections::HashSet;
-+use std::iter;
-+
-+/// Which ORCA backend metrics to propagate to LRS load reports, as configured
-+/// by a cluster's `lrs_report_endpoint_metrics` (gRFC A85).
-+///
-+/// The default propagates nothing, as when the field is unset.
-+#[derive(Debug, Clone, Default, PartialEq, Eq)]
-+pub struct BackendMetricPropagation {
-+    cpu_utilization: bool,
-+    mem_utilization: bool,
-+    application_utilization: bool,
-+    all_named_metrics: bool,
-+    /// Keys of the named metrics to propagate. Not used if
-+    /// `all_named_metrics` is set.
-+    named_metric_keys: HashSet<String>,
-+}
-+
-+impl BackendMetricPropagation {
-+    /// Prefix of the specs of named metrics, and of their names in load
-+    /// reports.
-+    pub(super) const NAMED_METRICS_PREFIX: &'static str = "named_metrics.";
-+
-+    /// Parses the metric specs of a cluster's `lrs_report_endpoint_metrics`:
-+    /// `cpu_utilization`, `mem_utilization`, `application_utilization`,
-+    /// `named_metrics.*` and `named_metrics.<key>`. Other specs are ignored.
-+    pub fn from_metric_specs<S: AsRef<str>>(specs: impl IntoIterator<Item = S>) -> Self {
-+        let mut propagation = Self::default();
-+        for spec in specs {
-+            let spec = spec.as_ref();
-+            match spec {
-+                "cpu_utilization" => propagation.cpu_utilization = true,
-+                "mem_utilization" => propagation.mem_utilization = true,
-+                "application_utilization" => propagation.application_utilization = true,
-+                _ => match spec.strip_prefix(Self::NAMED_METRICS_PREFIX) {
-+                    Some("*") => propagation.all_named_metrics = true,
-+                    Some(key) => {
-+                        propagation.named_metric_keys.insert(key.to_owned());
-+                    }
-+                    None => {}
-+                },
-+            }
-+        }
-+        propagation
-+    }
-+
-+    /// Whether CPU utilization is propagated.
-+    pub fn propagates_cpu_utilization(&self) -> bool {
-+        self.cpu_utilization
-+    }
-+
-+    /// Whether memory utilization is propagated.
-+    pub fn propagates_mem_utilization(&self) -> bool {
-+        self.mem_utilization
-+    }
-+
-+    /// Whether application utilization is propagated.
-+    pub fn propagates_application_utilization(&self) -> bool {
-+        self.application_utilization
-+    }
-+
-+    /// Whether all named metrics are propagated.
-+    pub fn propagates_all_named_metrics(&self) -> bool {
-+        self.all_named_metrics
-+    }
-+
-+    /// Whether the named metric with `key` is propagated.
-+    pub fn propagates_named_metric(&self, key: &str) -> bool {
-+        self.all_named_metrics || self.named_metric_keys.contains(key)
-+    }
-+
-+    /// Whether any metric is propagated.
-+    pub(super) fn propagates_any(&self) -> bool {
-+        self.propagates_utilizations() || self.propagates_named_metrics()
-+    }
-+
-+    /// Whether any of the CPU, memory and application utilizations is
-+    /// propagated.
-+    pub(super) fn propagates_utilizations(&self) -> bool {
-+        self.cpu_utilization || self.mem_utilization || self.application_utilization
-+    }
-+
-+    /// Whether any named metric is propagated.
-+    pub(super) fn propagates_named_metrics(&self) -> bool {
-+        self.all_named_metrics || !self.named_metric_keys.is_empty()
-+    }
-+}
-+
-+/// ORCA backend metrics returned by a call, to record in LRS load reports.
-+///
-+/// `N` is any iterable of (name, value) pairs for the named metrics, such as
-+/// `&HashMap<String, f64>` from a decoded ORCA load report, or an array of
-+/// `(&str, f64)`. It is iterated at most once, and nothing is copied out of it
-```
-
-**File**: `xds-client/src/lrs/load_store.rs` (modified, +480/-37)
-```diff
-@@ -34,9 +34,10 @@
- //! through an [`Arc`], between their recorders (and the recorders' clones and
- //! call trackers) and a registry of all the counters for one LRS server.
- //! Getting a recorder briefly locks the registry; recording on it doesn't,
--//! except for categorized drops, which lock a map in the counters, shared with
--//! the other recorders for the same cluster. Dropping a recorder only
--//! decrements the reference count: it doesn't lock anything or send a message.
-+//! except for categorized drops and backend metrics, which lock a map in the
-+//! counters, shared with the other recorders for the same cluster or
-+//! locality. Dropping a recorder only decrements the reference count: it
-+//! doesn't lock anything or send a message.
- //!
- //! The LRS worker builds each load report while holding the registry lock.
- //! Entries whose recorders have all been dropped are pruned then, lazily: if
-@@ -45,6 +46,7 @@
- //! checked *before* taking the final snapshot of the counters, so no counts
- //! are lost.
- 
-+use std::borrow::Borrow;
- use std::collections::HashMap;
- use std::collections::HashSet;
- use std::fmt;
-@@ -59,8 +61,12 @@ use std::sync::atomic::Ordering::Relaxed;
- use std::time::Duration;
- use std::time::Instant;
- 
-+use crate::lrs::backend_metrics::BackendMetricPropagation;
-+use crate::lrs::backend_metrics::BackendMetrics;
- use crate::lrs::message::ClusterStats;
- use crate::lrs::message::DroppedRequests;
-+use crate::lrs::message::EndpointLoadMetricStats;
-+use crate::lrs::message::UnnamedEndpointLoadMetricStats;
- use crate::lrs::message::UpstreamLocalityStats;
- use crate::message::Locality;
- 
-@@ -117,12 +123,18 @@ impl LoadStore {
- 
-     /// Returns a recorder for calls sent to endpoints in `locality`.
-     ///
-+    /// `propagation` selects which backend metrics passed to
-+    /// [`CallTracker::finish_with_metrics`] are recorded. Recorders for the
-+    /// same locality share counters even if their configs differ, as while a
-+    /// cluster update is rolled out.
-+    ///
-     /// Briefly locks a registry shared with the LRS worker.
-     pub fn locality_stats(
-         &self,
-         cluster_name: &str,
-         eds_service_name: &str,
-         locality: &Locality,
-+        propagation: Arc<BackendMetricPropagation>,
-     ) -> ClusterLocalityStats {
-         let counters = {
-             let mut registry = lock(&self.inner.registry);
-@@ -135,7 +147,10 @@ impl LoadStore {
-             }
-         };
-         ClusterLocalityStats {
--            recorder: Arc::new(LocalityRecorder { counters }),
-+            recorder: Arc::new(LocalityRecorder {
-+                counters,
-+                propagation,
-+            }),
-         }
-     }
- }
-@@ -189,21 +204,23 @@ impl ClusterLocalityStats {
-     }
- }
- 
--/// A locality's counters. Shared by a recorder's clones and call trackers.
--// TODO: follow-ups add the recorder's backend metric propagation config, and a
--// reference keeping the LRS worker running, to this struct. That's why
--// `ClusterLocalityStats` holds it, rather than the counters directly.
-+/// A locality's counters, and the propagation config of the `locality_stats`
-+/// call that returned them. Shared by a recorder's clones and call trackers.
-+// TODO: a follow-up adds a reference keeping the LRS worker running to this
-+// struct.
- #[derive(Debug)]
- struct LocalityRecorder {
-     counters: Arc<LocalityCounters>,
-+    propagation: Arc<BackendMetricPropagation>,
- }
- 
- /// Tracks one call started on a [`ClusterLocalityStats`].
+@@ -1191,8 +1191,8 @@ type RawH2Request = (
+ /// stream directly.
  ///
- /// Keeps the recorder's counters alive until the call ends. If dropped
--/// without calling [`finish`](Self::finish), for example because the call's
--/// future was cancelled, the call is recorded as failed, so the in-progress
--/// count never leaks.
-+/// without calling [`finish`](Self::finish) or
-+/// [`finish_with_metrics`](Self::finish_with_metrics), for example because the
-+/// call's future was cancelled, the call is recorded as failed, so the
-+/// in-progress count never leaks.
- #[derive(Debug)]
- #[must_use = "dropping the tracker immediately records the call as failed"]
- pub struct CallTracker {
-@@ -212,19 +229,81 @@ pub struct CallTracker {
+ /// It accepts a single connection and responds successfully to the first RPC on
+-/// it, which is expected to be from [`warm_up`].  Later requests are delivered
+-/// via [`RawH2Server::next_request`].
++/// it, which is expected to be from [`warm_up_unpaused`].  Later requests are
++/// delivered via [`RawH2Server::next_request`].
+ struct RawH2Server {
+     addr: SocketAddr,
+     requests: mpsc::UnboundedReceiver<RawH2Request>,
+@@ -1226,12 +1226,14 @@ impl RawH2Server {
  }
  
- impl CallTracker {
--    /// Records the end of the call.
-+    /// Records the end of a call that returned no backend metrics.
-     ///
-     /// Lock-free.
-     pub fn finish(mut self, outcome: CallOutcome) {
-         if let Some(recorder) = self.recorder.take() {
-             recorder.counters.record_finish(outcome);
-         }
+ /// Performs an RPC without a deadline to ensure `channel` is connected, so that
+-/// RPCs later in a test do not race with connection establishment.  (With a
+-/// paused clock, tokio may advance time to the RPC's deadline while waiting on
+-/// real I/O.)
++/// RPCs later in a test do not race with connection establishment.
++///
++/// The caller must ensure the clock is not paused when calling this.  With a
++/// paused clock, tokio may auto-advance time to a pending timer (e.g. the
++/// subchannel's connect timeout) while waiting on real I/O, failing the RPC.
+ ///
+ /// The server must respond to the RPC successfully.
+-async fn warm_up(channel: &Channel) {
++async fn warm_up_unpaused(channel: &Channel) {
+     let (_tx, mut rx) = channel
+         .invoke(
+             RequestHeaders::new().with_method_name("/grpc.examples.echo.Echo/UnaryEcho"),
+@@ -1284,6 +1286,30 @@ async fn read_request_stream_end(mut body: h2::RecvStream) -> RequestStreamEnd {
      }
+ }
+ 
++/// Runs `f` with tokio's clock unpaused, then pauses the clock again, so that
++/// `f` can wait on real I/O without tokio auto-advancing the clock to pending
++/// timers.  The clock must be paused when this is called.
++///
++/// tokio's timers have millisecond granularity, and auto-advancing a paused
++/// clock preserves its sub-millisecond offset from the timer wheel's
++/// boundaries.  Running in real time leaves that offset arbitrary, which would
++/// make every later sleep overshoot by 1ms, so this restores the offset the
++/// clock had before `f` was called.
++// TODO: clean up the above when switching to a tokio version that includes the
++// fix to https://github.com/tokio-rs/tokio/issues/8678, and sleep(1ms) after
++// re-pausing the clock instead of manually advancing time.
++async fn with_unpaused_clock<T>(f: impl Future<Output = T>) -> T {
++    let paused_at = now();
++    tokio::time::resume();
++    let result = f.await;
++    tokio::time::pause();
++    let sub_ms = ((now() - paused_at).as_nanos() % 1_000_000) as u64;
++    if sub_ms != 0 {
++        tokio::time::advance(Duration::from_nanos(1_000_000 - sub_ms)).await;
++    }
++    result
++}
 +
-+    /// Records the end of the call, and the backend metrics it returned, as
-+    /// allowed by the recorder's [`BackendMetricPropagation`].
-+    ///
-+    /// Takes a short lock, shared by the recorders for the same locality,
-+    /// unless the recorder's config propagates no metrics.
-+    ///
-+    /// The named metrics are iterated while holding that lock on the locality's
-+    /// counters. To avoid deadlocks, iterating them must neither get
-+    /// recorders from a [`Lo
-```
-
-**File**: `xds-client/src/lrs/mod.rs` (modified, +3/-0)
-```diff
-@@ -31,6 +31,7 @@ use crate::error::Result;
- use crate::lrs::message::LoadStatsRequest;
- use crate::lrs::message::LoadStatsResponse;
+ /// Returns the current time according to the runtime's clock, which follows
+ /// tokio's paused clock in tests that use one.  RPC deadlines must be computed
+ /// from this so that they are consistent with the clock used by the channel.
+@@ -1380,7 +1406,7 @@ async fn deadline_exceeded_during_recv() {
+     let target = format!("dns:///{}", server.addr);
+     let channel = Channel::builder(&target, Arc::new(composite_creds), test_runtime()).build();
+     // Connect first, so that only the call credentials delay the RPC below.
+-    warm_up(&channel).await;
++    with_unpaused_clock(warm_up_unpaused(&channel)).await;
  
-+mod backend_metrics;
- #[cfg_attr(
-     not(test),
-     expect(
-@@ -41,6 +42,8 @@ use crate::lrs::message::LoadStatsResponse;
- mod load_store;
- pub mod message;
+     let (mut tx, mut rx) = channel
+         .invoke(
+@@ -1429,7 +1455,7 @@ async fn deadline_exceeded_during_send_resets_instead_of_half_closing() {
+     let target = format!("dns:///{}", server.addr);
+     let channel =
+         Channel::builder(&target, LocalChannelCredentials::new_arc(), test_runtime()).build();
+-    warm_up(&channel).await;
++    with_unpaused_clock(warm_up_unpaused(&channel)).await;
  
-+pub use backend_metrics::BackendMetricPropagation;
-+pub use backend_metrics::BackendMetrics;
- pub use load_store::CallOutcome;
- pub use load_store::CallTracker;
- pub use load_store::ClusterLevelStats;
+     let (mut tx, mut rx) = channel
+         .invoke(
+@@ -1490,7 +1516,7 @@ async fn request_scheme(credentials: Arc<dyn ChannelCredentials>) -> Option<Stri
+     let mut server = RawH2Server::start().await;
+     let target = format!("dns:///{}", server.addr);
+     let channel = Channel::builder(&target, credentials, test_runtime()).build();
+-    warm_up(&channel).await;
++    warm_up_unpaused(&channel).await;
+     let (_tx, _rx) = channel
+         .invoke(
+             RequestHeaders::new().with_method_name("/grpc.examples.echo.Echo/UnaryEcho"),
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3152** (2026-12-19): grpc-rustls: use an explicit CryptoProvider; avoid deprecated methods (@dfawley)
+- **PR #3151** (2026-12-18): grpc: fix flaky tests performing channel warmup with a paused clock (@dfawley)
+- **PR #3149** (2026-12-18): protoc-gen-grpc-rust: fully qualify symbols and wrap methods to avoid conflicts (@dfawley)
 - **PR #3146** (2026-12-17): grpc: make Server::serve_with_shutdown public (@dfawley)
 - **PR #3145** (2026-12-17): grpc: remove public Dyn* traits from `server` (@dfawley)
 - **PR #3143** (2026-12-16): grpc: minor server-side renamings & doc/test improvements (@dfawley)
-- **PR #3142** (2026-12-16): chore: release v0.14.11 (@github-actions[bot])
-- **PR #3140** (2026-12-15): grpc/rt: report real local addresses for accepted connections (@dfawley)
-- **PR #3139** (2026-12-15): grpc-alts: New crate and add protos (@ejona86)
 
 ---
 
@@ -2748,38 +2385,58 @@ al
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. grpc-xds: add the xDS resolver
+## X. grpc: fix flaky tests performing channel warmup with a paused clock
 
 **RULE**:
-When implementing operations in `grpc-xds/src/bootstrap/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in grpc/grpc-rust. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `grpc/src/client/transport/tonic/test.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in grpc/grpc-rust. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6f21906c`: grpc-xds: add the xDS resolver. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `80c8f34c`: grpc: fix flaky tests performing channel warmup with a paused clock. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `grpc-xds/src/bootstrap/mod.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `grpc/src/client/transport/tonic/test.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    /// Returns the ID of the node identity sent to the xDS server, if it has
-    /// one.
-    pub fn node_id(&self) -> Option<&str> {
-        self.node.id.as_deref()
-    }
-
-    use super::*;
-
+/// it, which is expected to be from [`warm_up_unpaused`].  Later requests are
+/// delivered via [`RawH2Server::next_request`].
+/// RPCs later in a test do not race with connection establishment.
+///
+/// The caller must ensure the clock is not paused when calling this.  With a
+/// paused clock, tokio may auto-advance time to a pending timer (e.g. the
+/// subchannel's connect timeout) while waiting on real I/O, failing the RPC.
+async fn warm_up_unpaused(channel: &Channel) {
+/// Runs `f` with tokio's clock unpaused, then pauses the clock again, so that
+/// `f` can wait on real I/O without tokio auto-advancing the clock to pending
+/// timers.  The clock must be paused when this is called.
+///
+/// tokio's timers have millisecond granularity, and auto-advancing a paused
+/// clock preserves its sub-millisecond offset from the timer wheel's
+/// boundaries.  Running in real time leaves that offset arbitrary, which would
+/// make every later sleep overshoot by 1ms, so this restores the offset the
+/// clock had before `f` was called.
+// TODO: clean up the above when switching to a tokio version that includes the
+// fix to https://github.com/tokio-rs/tokio/issues/8678, and sleep(1ms) after
+//
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    use super::*;
+/// it, which is expected to be from [`warm_up`].  Later requests are delivered
+/// via [`RawH2Server::next_request`].
+/// RPCs later in a test do not race with connection establishment.  (With a
+/// paused clock, tokio may advance time to the RPC's deadline while waiting on
+/// real I/O.)
+async fn warm_up(channel: &Channel) {
+    warm_up(&channel).await;
+    warm_up(&channel).await;
+    warm_up(&channel).await;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6f21906c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `80c8f34c` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

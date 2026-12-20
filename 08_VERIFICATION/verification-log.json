@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-9ZCY",
-    "timestamp": "2026-12-18T08:02:16.258Z",
-    "repository": "aleo-labs-protocol/snarkOS",
-    "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "d651e29b425d596d02b88c6183c284541d9a6c09fbe7bbcccaa9a0b683fb3c41",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-BFIE",
-    "timestamp": "2026-12-18T08:31:23.462Z",
-    "repository": "orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
-    "learningId": "learn-huggingface-orcarouter-qwen4-35b-a3b-abliterated-gguf",
-    "contentHash": "58776e407e9ac78d7dc6a977b2f4b09e1bc57d4c28c8b5369178409ed84d0048",
-    "status": "VERIFIED",
-    "promotedRulesCount": 2,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-BG0A",
     "timestamp": "2026-12-18T08:31:24.106Z",
     "repository": "aquasecurity/trivy",
@@ -7490,6 +7460,36 @@
     "repository": "apple/foundationdb",
     "learningId": "learn-github-apple-foundationdb",
     "contentHash": "d3c5d1402ff5e399e1414a56d6d43c44ffe5cf1cafdf03ae70f0099a8d114ca9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-2X9E",
+    "timestamp": "2026-12-20T06:36:08.546Z",
+    "repository": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
+    "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b-gguf",
+    "contentHash": "7cc3d119c8833ef0ce2cba234bf37ab36b81a4f18f915a2f824a9e448bae2985",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-2YEJ",
+    "timestamp": "2026-12-20T06:36:10.027Z",
+    "repository": "grpc/grpc-rust",
+    "learningId": "learn-github-grpc-grpc-rust",
+    "contentHash": "3e2874341acc544d39f46cc0e247b8541942d8bd63066c2f8d9aff6ac5459800",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

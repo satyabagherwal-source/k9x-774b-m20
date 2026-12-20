@@ -1655,8 +1655,8 @@
     "sourceUrl": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
     "sourceVersion": "hf-openbmb-minicpm-v-4.7-35b-a3b-gguf",
     "license": "Open-Source",
-    "contentHash": "df47ee4a4db8ecb206a253e5d836e4c26a9769730885d1c9110bbcfaa0217f9b",
-    "lastHarvestedAt": "2026-12-14T15:23:38.129Z",
+    "contentHash": "7cc3d119c8833ef0ce2cba234bf37ab36b81a4f18f915a2f824a9e448bae2985",
+    "lastHarvestedAt": "2026-12-20T06:36:08.551Z",
     "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b-gguf"
   },
   "hf-nvidia-qwen3.8-flash-next-fp4-local": {
@@ -5393,10 +5393,10 @@
     "repository": "grpc/grpc-rust",
     "platform": "github",
     "sourceUrl": "https://github.com/grpc/grpc-rust",
-    "sourceVersion": "6f21906c",
+    "sourceVersion": "b3b7fa6e",
     "license": "MIT",
-    "contentHash": "ccd149ed95dce7c3b1a1363f1430d3147460487a9697967305d0d7b58f52b03d",
-    "lastHarvestedAt": "2026-12-18T15:31:55.504Z",
+    "contentHash": "3e2874341acc544d39f46cc0e247b8541942d8bd63066c2f8d9aff6ac5459800",
+    "lastHarvestedAt": "2026-12-20T06:36:10.034Z",
     "learningId": "learn-github-grpc-grpc-rust"
   },
   "crazycodeboy-react-native-splash-screen": {
