@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-20T07:03:57.215Z",
-  "total_records": 4503,
+  "last_updated": "2026-12-20T07:18:53.409Z",
+  "total_records": 4505,
   "domains": {
     "A": {
       "total": 53,
@@ -135,7 +135,7 @@
       ]
     },
     "D": {
-      "total": 1458,
+      "total": 1460,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1594,7 +1594,9 @@
         "DOM-D-4B35CCBC",
         "DOM-D-CF85E41F",
         "DOM-D-910B6334",
-        "DOM-D-777BE266"
+        "DOM-D-777BE266",
+        "domain_intelligence-research-knowledge-intelligence-atomicchat-muse-glimmer-1-5-30b-uncensored-gguf-",
+        "domain_intelligence-research-knowledge-intelligence-hf-atomicchat-muse-glimmer-1-5-30b-uncensored-gg"
       ]
     },
     "E": {
@@ -22254,8 +22256,8 @@
       "title": "Research & Knowledge Intelligence: OpenMOSS-Team/MOSS-Image-SFT Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openmoss-team-moss-image-sft-research-knowledge-intelligence-openmoss-team-mo.md",
       "repository": "OpenMOSS-Team/MOSS-Image-SFT",
-      "content_hash": "3db49e5bb9d0c4794685da898602a067050cab6678ef9c198f79981480a3f53b",
-      "created_at": "2026-12-14T16:05:30.613Z"
+      "content_hash": "1147a249be897940b0f7d4abda057401cf1631426c92397dc4d3a58782d5419e",
+      "created_at": "2026-12-20T07:18:38.610Z"
     },
     "domain_intelligence-content-information-intelligence-1jehuang-jcode-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-1jehuang-jcode-learnings-core-invariants",
@@ -22314,8 +22316,8 @@
       "title": "Research & Knowledge Intelligence: hf-openmoss-team-moss-image-sft-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openmoss-team-moss-image-sft-learnings-research-knowledge-intelligence-hf-ope.md",
       "repository": "hf-openmoss-team-moss-image-sft-learnings",
-      "content_hash": "66de3e02516adb85b32993c270ee03df18f6ac108e96248a78edc22f035b57c3",
-      "created_at": "2026-12-14T16:05:43.394Z"
+      "content_hash": "959ce86504f091cd016dc19d2ba6a7a6792c499fd39c96674945288bfc8a0bf0",
+      "created_at": "2026-12-20T07:18:51.043Z"
     },
     "domain_intelligence-research-knowledge-intelligence-deepseek-ai-deepseek-v4-1-flash-1017-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-deepseek-ai-deepseek-v4-1-flash-1017-core-invari",
@@ -80910,8 +80912,8 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-op-studio-learnings-technical-construction-intelligence-zseven-w-op-stu.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "86b54cd7f5df4f8c5790045700421fd01ffc8f113eaa00f302c4ae6a6ce7c06e",
-      "created_at": "2026-12-20T07:03:57.215Z"
+      "content_hash": "7d2d91ba4de4a5d18842ea67b0e44adf9730ea51bd74c607365fec1838ce499e",
+      "created_at": "2026-12-20T07:18:53.409Z"
     },
     "DOM-L-5596FB09": {
       "record_id": "DOM-L-5596FB09",
@@ -80954,6 +80956,24 @@
       "confidence": 0.9,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-20T06:23:01.530Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-atomicchat-muse-glimmer-1-5-30b-uncensored-gguf-": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-atomicchat-muse-glimmer-1-5-30b-uncensored-gguf-",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-atomicchat-muse-glimmer-1-5-30b-uncensored-gguf-research-knowledge-intelligen.md",
+      "repository": "AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
+      "content_hash": "fbcca0a62f84657c6f24f95cf84a6140bef914413699952e2e8995a40c83a404",
+      "created_at": "2026-12-20T07:18:35.793Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-atomicchat-muse-glimmer-1-5-30b-uncensored-gg": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-atomicchat-muse-glimmer-1-5-30b-uncensored-gg",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-atomicchat-muse-glimmer-1.5-30b-uncensored-gguf-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-atomicchat-muse-glimmer-1-5-30b-uncensored-gguf-learnings-research-knowledge-.md",
+      "repository": "hf-atomicchat-muse-glimmer-1.5-30b-uncensored-gguf-learnings",
+      "content_hash": "de368694fd9b57558254dd54aac9c3acc2dc9c48db8119108c3b8170b5cf7497",
+      "created_at": "2026-12-20T07:18:49.986Z"
     }
   }
 }

@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT",
   "source_version": "hf-openmoss-team-moss-image-sft",
   "license": "Open-Source",
-  "timestamp": "2026-12-14T16:05:30.613Z",
+  "timestamp": "2026-12-20T07:18:38.609Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-openmoss-team-moss-image-sft",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [OpenMOSS-Team/MOSS-Image-SFT](https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT) (Revision: `hf-openmos`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-14T16:05:30.613Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-20T07:18:38.609Z`  
 > **Learning ID**: `learn-huggingface-openmoss-team-moss-image-sft`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-openmoss-team-moss-image-sft-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT](https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T16:05:29.345Z  
+> **Harvest Timestamp**: 2026-12-20T07:18:36.931Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-to-image
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 13033 downloads | 1014 likes
+- **Stars / Engagement**: 13309 downloads | 1030 likes
 
 ---
 

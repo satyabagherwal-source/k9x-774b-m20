@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-20T06:36:20.295Z",
+  "updated_at": "2026-12-20T07:18:49.389Z",
   "stats": {
-    "total_discovered": 20704,
-    "approved_pending_harvest": 19704,
+    "total_discovered": 20705,
+    "approved_pending_harvest": 19705,
     "harvested_count": 0,
     "rejected_count": 1000,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19658,
+      "COMMUNITY_AND_EXPERT": 19659,
       "OFFICIAL_DOCUMENTATION": 605,
       "STANDARDS_AND_SPECIFICATIONS": 247,
       "ENGINEERING_BLOGS": 12,
@@ -448518,6 +448518,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/grpc-grpc-rust-learnings.md",
         "fileName": "grpc-grpc-rust-learnings.md"
+      }
+    },
+    "SRC-09FCA61342BB": {
+      "id": "SRC-09FCA61342BB",
+      "url": "https://huggingface.co/AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
+      "title": "https://huggingface.co/AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T07:18:49.388Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-atomicchat-muse-glimmer-1.5-30b-uncensored-gguf-learnings.md",
+        "fileName": "hf-atomicchat-muse-glimmer-1.5-30b-uncensored-gguf-learnings.md"
       }
     }
   }

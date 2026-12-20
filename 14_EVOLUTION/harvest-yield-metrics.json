@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T07:03:47.645Z",
-  "total_cycles_completed": 19309,
-  "total_learnings_persisted": 19309,
+  "last_updated": "2026-12-20T07:18:38.114Z",
+  "total_cycles_completed": 19311,
+  "total_learnings_persisted": 19311,
   "total_rules_promoted": 16331,
   "history": [
-    {
-      "timestamp": "2026-12-19T12:32:10.492Z",
-      "repository": "indexable-inc/blaze",
-      "learningId": "learn-github-indexable-inc-blaze",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T12:51:23.664Z",
-      "repository": "meta-llama/Llama-2-7b-chat-hf",
-      "learningId": "learn-huggingface-meta-llama-llama-2-7b-chat-hf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T12:51:26.379Z",
       "repository": "NeuralNomadsAI/CodeNomad",
@@ -1403,6 +1389,20 @@
       "repository": "i18next/react-i18next",
       "learningId": "learn-github-i18next-react-i18next",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T07:18:35.309Z",
+      "repository": "AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
+      "learningId": "learn-huggingface-atomicchat-muse-glimmer-1-5-30b-uncensored-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T07:18:38.114Z",
+      "repository": "OpenMOSS-Team/MOSS-Image-SFT",
+      "learningId": "learn-huggingface-openmoss-team-moss-image-sft",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

@@ -20583,3 +20583,5 @@ Every entry in this ledger must capture:
 | `learn-github-trinodb-trino` | `https://github.com/trinodb/trino` | `3f124192` | Multi-dimensional audit evidence | 2026-12-20T06:49:16.348Z |
 | `learn-huggingface-openmoss-team-moss-image-base` | `https://huggingface.co/OpenMOSS-Team/MOSS-Image-Base` | `hf-openmos` | Multi-dimensional audit evidence | 2026-12-20T07:03:40.170Z |
 | `learn-github-i18next-react-i18next` | `https://github.com/i18next/react-i18next` | `2b3bc3be` | Multi-dimensional audit evidence | 2026-12-20T07:03:47.637Z |
+| `learn-huggingface-atomicchat-muse-glimmer-1-5-30b-uncensored-gguf` | `https://huggingface.co/AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2026-12-20T07:18:35.300Z |
+| `learn-huggingface-openmoss-team-moss-image-sft` | `https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT` | `hf-openmos` | Multi-dimensional audit evidence | 2026-12-20T07:18:38.095Z |

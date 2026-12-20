@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-20T07:03:57.593Z",
-  "total_verified_learnings": 9370,
+  "last_updated": "2026-12-20T07:18:53.874Z",
+  "total_verified_learnings": 9371,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38664,
+  "total_items": 38667,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -260048,7 +260048,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT",
       "source_version": "hf-openmoss-team-moss-image-sft",
-      "content_hash": "6a113fcf9b23263d1f7325918231de2c160acce590234db9e4f9170f70b0cc5b",
+      "content_hash": "0ca2e54482f364b686bbbc23fe5f1accbe36cedb21ee9d8165d195fa5758a627",
       "dossier_path": "07_PROJECT_LEARNING/hf-openmoss-team-moss-image-sft-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-openmoss-team-moss-image-sft-learnings.md",
       "promoted_rules": [],
@@ -260057,7 +260057,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T16:05:29.931Z",
+      "verified_at": "2026-12-20T07:18:37.537Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -260074,9 +260074,9 @@
       "title": "Research & Knowledge Intelligence: OpenMOSS-Team/MOSS-Image-SFT Core Invariants",
       "repository": "OpenMOSS-Team/MOSS-Image-SFT",
       "source_version": "hf-openmoss-team-moss-image-sft",
-      "content_hash": "3db49e5bb9d0c4794685da898602a067050cab6678ef9c198f79981480a3f53b",
+      "content_hash": "1147a249be897940b0f7d4abda057401cf1631426c92397dc4d3a58782d5419e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T16:05:30.613Z"
+      "persisted_at": "2026-12-20T07:18:38.610Z"
     },
     "candidate_directive-tui-retain-unchanged-cells-in-sparse-frame-snapshots": {
       "item_id": "candidate_directive-tui-retain-unchanged-cells-in-sparse-frame-snapshots",
@@ -260134,9 +260134,9 @@
       "title": "Research & Knowledge Intelligence: hf-openmoss-team-moss-image-sft-learnings Core Invariants",
       "repository": "hf-openmoss-team-moss-image-sft-learnings",
       "source_version": "HEAD",
-      "content_hash": "66de3e02516adb85b32993c270ee03df18f6ac108e96248a78edc22f035b57c3",
+      "content_hash": "959ce86504f091cd016dc19d2ba6a7a6792c499fd39c96674945288bfc8a0bf0",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T16:05:43.394Z"
+      "persisted_at": "2026-12-20T07:18:51.043Z"
     },
     "candidate_directive-deps-update-all-go-dependencies-main": {
       "item_id": "candidate_directive-deps-update-all-go-dependencies-main",
@@ -542104,13 +542104,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-2OHI-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-LVXE-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "f58997a08feb3b16d3846146c9dbbe8b30696c9aea85baa1613c3ca1576f0751",
+      "content_hash": "d92769fca54d6d520aa0b3d3bdd31b619ca063d58d48be71f7b9e96a32fb1a34",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T07:03:56.791Z"
+      "persisted_at": "2026-12-20T07:18:52.898Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -542120,9 +542120,9 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "86b54cd7f5df4f8c5790045700421fd01ffc8f113eaa00f302c4ae6a6ce7c06e",
+      "content_hash": "7d2d91ba4de4a5d18842ea67b0e44adf9730ea51bd74c607365fec1838ce499e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T07:03:57.215Z"
+      "persisted_at": "2026-12-20T07:18:53.409Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings",
@@ -542132,9 +542132,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-op-studio-learnings",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "32559e688054b042eb25656028c5aca70269ccf9490916d3d99ad58afcadd9d6",
+      "content_hash": "573cf61b9c12845eecfa2b48e7a8c4bbe2b7d2199e0969640526e8c6db964773",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T07:03:57.593Z"
+      "persisted_at": "2026-12-20T07:18:53.874Z"
     },
     "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups": {
       "item_id": "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups",
@@ -542863,6 +542863,57 @@
       "content_hash": "c9ef2d82c6dad4ad36cb44440aead8ce44605c1093e3629ce270a057533aabb0",
       "domain_letter": "G",
       "persisted_at": "2026-12-20T06:49:22.911Z"
+    },
+    "learn-huggingface-atomicchat-muse-glimmer-1-5-30b-uncensored-gguf": {
+      "learning_id": "learn-huggingface-atomicchat-muse-glimmer-1-5-30b-uncensored-gguf",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
+      "repository": "AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
+      "slug": "hf-atomicchat-muse-glimmer-1.5-30b-uncensored-gguf",
+      "platform": "huggingface",
+      "source_url": "https://huggingface.co/AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
+      "source_version": "hf-atomicchat-muse-glimmer-1.5-30b-uncensored-gguf",
+      "content_hash": "5164a2d6e14aa724f70ed1a026923430b46ac90dc7bc35105bf1ee3cb3e24c22",
+      "dossier_path": "07_PROJECT_LEARNING/hf-atomicchat-muse-glimmer-1.5-30b-uncensored-gguf-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hf-atomicchat-muse-glimmer-1.5-30b-uncensored-gguf-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-20T07:18:34.692Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-research-knowledge-intelligence-atomicchat-muse-glimmer-1-5-30b-uncensored-gguf-": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-atomicchat-muse-glimmer-1-5-30b-uncensored-gguf-",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-atomicchat-muse-glimmer-1-5-30b-uncensored-gguf-research-knowledge-intelligen.md",
+      "title": "Research & Knowledge Intelligence: AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF Core Invariants",
+      "repository": "AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
+      "source_version": "hf-atomicchat-muse-glimmer-1.5-30b-uncensored-gguf",
+      "content_hash": "fbcca0a62f84657c6f24f95cf84a6140bef914413699952e2e8995a40c83a404",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-20T07:18:35.793Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-atomicchat-muse-glimmer-1-5-30b-uncensored-gg": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-hf-atomicchat-muse-glimmer-1-5-30b-uncensored-gg",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-atomicchat-muse-glimmer-1-5-30b-uncensored-gguf-learnings-research-knowledge-.md",
+      "title": "Research & Knowledge Intelligence: hf-atomicchat-muse-glimmer-1.5-30b-uncensored-gguf-learnings Core Invariants",
+      "repository": "hf-atomicchat-muse-glimmer-1.5-30b-uncensored-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "de368694fd9b57558254dd54aac9c3acc2dc9c48db8119108c3b8170b5cf7497",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-20T07:18:49.986Z"
     }
   },
   "ai-builder-brain": {
