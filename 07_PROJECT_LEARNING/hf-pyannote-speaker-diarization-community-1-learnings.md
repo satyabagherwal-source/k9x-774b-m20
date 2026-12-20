@@ -3,7 +3,7 @@
 > **Source Version**: `hf-pyannote-`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T14:27:50.136Z  
+> **Timestamp**: 2026-12-20T05:56:32.842Z  
 > **Learning ID**: `learn-huggingface-pyannote-speaker-diarization-community-1`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-pyannote-speaker-diarization-community-1-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/pyannote/speaker-diarization-community-1](https://huggingface.co/pyannote/speaker-diarization-community-1))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T14:27:15.206Z  
+> **Harvest Timestamp**: 2026-12-20T05:56:32.719Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: automatic-speech-recognition
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 4849767 downloads | 5777 likes
+- **Stars / Engagement**: 4959884 downloads | 6135 likes
 
 ---
 

@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-20T05:41:39.838Z",
+  "updated_at": "2026-12-20T05:56:56.567Z",
   "stats": {
-    "total_discovered": 20695,
-    "approved_pending_harvest": 19695,
+    "total_discovered": 20699,
+    "approved_pending_harvest": 19699,
     "harvested_count": 0,
     "rejected_count": 1000,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19651,
+      "COMMUNITY_AND_EXPERT": 19653,
       "OFFICIAL_DOCUMENTATION": 605,
-      "STANDARDS_AND_SPECIFICATIONS": 245,
+      "STANDARDS_AND_SPECIFICATIONS": 247,
       "ENGINEERING_BLOGS": 12,
       "SECURITY_ADVISORIES": 160,
       "LEGAL_AND_REGULATORY": 5,
@@ -448320,6 +448320,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md",
         "fileName": "chaos-mesh-chaos-mesh-learnings.md"
+      }
+    },
+    "SRC-5841B0AB14E4": {
+      "id": "SRC-5841B0AB14E4",
+      "url": "https://www.rfc-editor.org/info/rfc8187",
+      "title": "https://www.rfc-editor.org/info/rfc8187",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "STANDARDS_AND_SPECIFICATIONS",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.98,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T05:56:55.276Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/actix-actix-web-learnings.md",
+        "fileName": "actix-actix-web-learnings.md"
+      }
+    },
+    "SRC-DE9101D35DB8": {
+      "id": "SRC-DE9101D35DB8",
+      "url": "https://github.com/actix/actix-web/issues/3207",
+      "title": "https://github.com/actix/actix-web/issues/3207",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T05:56:55.699Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/actix-actix-web-learnings.md",
+        "fileName": "actix-actix-web-learnings.md"
+      }
+    },
+    "SRC-20E8D2C6096F": {
+      "id": "SRC-20E8D2C6096F",
+      "url": "https://github.com/actix/actix-web/security/advisories/GHSA-xj67-r5px-3mrg",
+      "title": "https://github.com/actix/actix-web/security/advisories/GHSA-xj67-r5px-3mrg",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T05:56:56.028Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/actix-actix-web-learnings.md",
+        "fileName": "actix-actix-web-learnings.md"
+      }
+    },
+    "SRC-1C1125D43A53": {
+      "id": "SRC-1C1125D43A53",
+      "url": "https://www.rfc-editor.org/rfc/rfc8187",
+      "title": "IETF RFC 8187",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "STANDARDS_AND_SPECIFICATIONS",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.98,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T05:56:56.567Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/actix-actix-web-learnings.md",
+        "fileName": "actix-actix-web-learnings.md"
       }
     }
   }

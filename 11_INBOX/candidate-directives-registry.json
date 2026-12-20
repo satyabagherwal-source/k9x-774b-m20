@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T05:41:40.357Z",
+  "last_updated": "2026-12-20T05:57:00.566Z",
   "directives": [
     {
       "id": "CD-001",
@@ -170472,6 +170472,48 @@
       "source_repo": "chaos-mesh-chaos-mesh",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-B4BA93-preserve-and-validate-explicit-physicalm.md",
+      "staged_date": "2026-12-20"
+    },
+    {
+      "id": "CD-O46U",
+      "directive_title": "limit buffering of pipelined HTTP/1 responses without a body",
+      "source_repo": "actix/actix-web",
+      "source_commit": "1ff7db5e",
+      "staged_file": "11_INBOX/candidate-directives/CD-O46U-limit-buffering-of-pipelined-http-1-responses-without-a-body.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-20",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-OLJQ",
+      "directive_title": "Add evidence-based response and clarification rules with canary tests",
+      "source_repo": "apache-shardingsphere-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-OLJQ-add-evidence-based-response-and-clarification-rules-with-canary-tests.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-20",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-OJ0V",
+      "directive_title": "actix-http): limit buffering of pipelined HTTP/1 responses without a body",
+      "source_repo": "actix-actix-web-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-OJ0V-actix-http-limit-buffering-of-pipelined-http-1-responses-without-a-body.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-20",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-D6D545",
+      "directive_title": "Add evidence-based response and clarification rules with canary tests",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "apache-shardingsphere",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-D6D545-add-evidence-based-response-and-clarific.md",
       "staged_date": "2026-12-20"
     }
   ]

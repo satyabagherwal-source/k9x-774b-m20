@@ -20535,3 +20535,6 @@
 | `CYCLE-20261220-4GFL` | `2026-12-20T05:41:20.818Z` | `black-forest-labs/flux-3-image-klein` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-black-forest-labs-flux-3-image-klein-learnings.md` | Yes (`4188d4d8...`) |
 | `CYCLE-20261220-4MLC` | `2026-12-20T05:41:28.800Z` | `software-mansion/react-native-reanimated` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15089` | Yes (`6f0a9623...`) |
 | `CYCLE-20261220-4OHH` | `2026-12-20T05:41:31.253Z` | `chaos-mesh/chaos-mesh` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15090` | Yes (`9314b815...`) |
+| `CYCLE-20261220-O13W` | `2026-12-20T05:56:34.076Z` | `pyannote/speaker-diarization-community-1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-pyannote-speaker-diarization-community-1-learnings.md` | Yes (`1d25e7f4...`) |
+| `CYCLE-20261220-O3R5` | `2026-12-20T05:56:37.505Z` | `actix/actix-web` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15091` | Yes (`e22ec790...`) |
+| `CYCLE-20261220-ODDS` | `2026-12-20T05:56:49.984Z` | `apache/shardingsphere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15092` | Yes (`d16afa64...`) |

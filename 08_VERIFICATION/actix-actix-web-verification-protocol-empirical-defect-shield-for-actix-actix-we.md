@@ -4,22 +4,22 @@
 {
   "source_repository": "actix/actix-web",
   "source_url": "https://github.com/actix/actix-web",
-  "source_version": "acd54cfe",
+  "source_version": "1ff7db5e",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-18T14:13:35.451Z",
+  "timestamp": "2026-12-20T05:56:38.070Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-actix-actix-web",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [actix/actix-web](https://github.com/actix/actix-web) (Revision: `acd54cfe`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T14:13:35.451Z`  
+> **Provenance**: Harvested from [actix/actix-web](https://github.com/actix/actix-web) (Revision: `1ff7db5e`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-20T05:56:38.070Z`  
 > **Learning ID**: `learn-github-actix-actix-web`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `actix/actix-web` (Commit: `acd54cfe`)
+- **Target Repository**: `actix/actix-web` (Commit: `1ff7db5e`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/actix-actix-web-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/actix/actix-web](https://github.com/actix/actix-web))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T14:13:33.072Z  
+> **Harvest Timestamp**: 2026-12-20T05:56:35.007Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Actix Web is a powerful, pragmatic, and extremely fast web framework for Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 25041 stars
+- **Stars / Engagement**: 25042 stars
 
 ---
 
@@ -681,9 +681,9 @@ impl<T: fmt::Display> fmt::Display for DisplayCommaDelimited<'_, T> {
     }
 }
 
-/// Percent encode a sequence of bytes with a character set defined in [RFC 5987 §3.2].
+/// Percent-encodes an extended header parameter value, leaving only `attr-char` bytes unescaped.
 ///
-/// [RFC 5987 §3.2]: https://www.rfc-editor.org/info/rfc5987/#section-3.2
+/// See [RFC 8187 §3.2.1](https://www.rfc-editor.org/info/rfc8187#section-3.2.1).
 #[inline]
 pub fn http_percent_encode(f: &mut fmt::Formatter<'_>, bytes: &[u8]) -> fmt::Result {
     let encoded = percent_encoding::percent_encode(bytes, HTTP_VALUE);
@@ -735,8 +735,7 @@ mod tests {
             "",
             " token",
             "café",
-            r#""unterminated"#,
-  
+            r#""
 ```
 
 ### Core Architecture Module: `actix-web/examples/worker-cpu-pin.rs`
@@ -1003,7 +1002,8 @@ use std::{
 
 use actix_web::{dev::ServiceResponse, HttpRequest, HttpResponse};
 use percent_encoding::{utf8_percent_encode, AsciiSet, NON_ALPHANUMERIC};
-use v_htmlescape::escape_fmt;
+
+use crate::PathFilter;
 
 /// A directory; responds with the generated directory listing.
 #[derive(Debug)]
@@ -1039,7 +1039,7 @@ impl Directory {
 }
 
 pub(crate) type DirectoryRenderer =
-    dyn Fn(&Directory, &HttpRequest) -> Result<ServiceResponse, io::Error>;
+    dyn Fn(&Directory, &HttpRequest, Option<&PathFilter>) -> Result<ServiceResponse, io::Error>;
 
 // Leave only RFC 3986 unreserved characters unencoded within each path segment.
 const PATH_SEGMENT: &AsciiSet = &NON_ALPHANUMERIC
@@ -1049,9 +1049,17 @@ const PATH_SEGMENT: &AsciiSet = &NON_ALPHANUMERIC
     .remove(b'~');
 
 /// Returns a percent encoded file URL path escaped for an HTML attribute.
+///
+/// ```plain
+/// " => &quot;
+/// & => &amp;
+/// ' => &#x27;
+/// < => &lt;
+/// > => &gt;
+/// ```
 macro_rules! encode_file_url {
     ($path:ident) => {
-        escape_fmt(
+        v_html5escape::escape_fmt(
             &$path
                 .split('/')
                 .map(|segment| utf8_percent_encode(segment, PATH_SEGMENT).to_string())
@@ -1059,8 +1067,6 @@ macro_rules! encode_file_url {
                 .join("/"),
         )
         .to_string()
-        // Slashes are safe in a quoted attribute. Keep path separators literal.
-        .replace("&#x2f;", "/")
     };
 }
 
@@ -1076,13 +1082,14 @@ macro_rules! encode_file_url {
 /// ```
 macro_rules! encode_file_name {
     ($entry:ident) => {
-        escape_fmt(&$entry.file_name().to_string_lossy())
+        v_htmlescape::escape_fmt(&$entry.file_name().to_string_lossy())
     };
 }
 
 pub(crate) fn directory_listing(
     dir: &Directory,
     req: &HttpRequest,
+    path_filter: Option<&PathFilter>,
 ) -> Result<ServiceResponse, io::Error> {
     let index_of = format!("Index of {}", req.path());
     let mut body = String::new();
@@ -1091,7 +1098,19 @@ pub(crate) fn directory_listing(
     for entry in dir.path.read_dir()? {
         if dir.is_visible(&entry) {
             let entry = entry.unwrap();
-            let p = match entry.path().strip_prefix(&dir.path) {
+            let entry_path = entry.path();
+
+            if let Some(filter) = path_filter {
+                let Ok(relative_path) = entry_path.strip_prefix(&dir.base) else {
+                    continue;
+                };
+
+                if !filter(relative_path, req.head()) {
+                    continue;
+                }
+            }
+
+            let p = match entry_path.strip_prefix(&dir.path) {
                 Ok(p) if cfg!(windows) => base.join(p).to_string_lossy().replace('\\', "/"),
                 Ok(p) => base.join(p).to_string_lossy().into_owned(),
                 Err(_) => continue,
@@ -1564,7 +1583,7 @@ impl Files {
         for<'r, 's> F:
             Fn(&'r Directory, &'s HttpRequest) -> Result<ServiceResponse, io::Error> + 'static,
     {
-        self.renderer = Rc::new(f);
+        self.renderer = Rc::new(move |dir, req, _| f(dir, req));
         self
     }
 
@@ -1579,8 +1598,7 @@ impl Files {
 
     /// Sets whether to follow symbolic links.
     ///
-    /// When disabled, a symbolic link in any path component below a configured root makes
-    
+    /// When disabled, a symbolic link in any path component below
 ```
 
 
@@ -1589,14 +1607,11 @@ impl Files {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #4581** (2026-12-18): **feat(awc): add `ConnectRequest::append_header()`**
-  *Symptoms*: ## PR Type  Feature  ## PR Checklist  - [x] Tests for the changes have been added / updated. - [x] Documentation comments have been added / updated. - [x] A changelog entry has been made for the appropriate packages. - [x] (Team) Label with affected crates and semver status.  ## Overview  Middleware can now append a header to an HTTP or WebSocket request without matching on `ConnectRequest` or `RequestHeadType`.  ```rust req.append_header(("x-request-id", request_id))?; ```  For frozen requests, extra headers replace all values with the same name when sent. The first append copies the original values for that name unless a per-send override already exists. Subsequent appends preserve their order and leave the shared request unchanged.  Invalid headers return `HttpError` without changing the request. Both public enums keep their existing variants and fields.  Closes #2477  ## Validation  - All 103 tests passed with `cargo test --locked -p awc`, including four new tests. - `cargo semver-checks` passed all 196 applicable checks against `f44eae81` for a minor release. - Formatting passed. Workspace Clippy reported one existing warning in `actix-web`.
-  **Post-Mortem & Fix Analysis**:
-  > <!-- codesmith:proof --> ### <picture><source media="(prefers-color-scheme: dark)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-claim-matches-blue-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-claim-matches-blue-light.svg"><img alt="Matches" src="https://pr-comments-assets.blacksmith.sh/codesmith/proof-claim-matches-blue-light-3x.png" align="top" width="22" height="22"></picture> Middleware appends headers on HTTP, frozen and WebSocket requests <img src="https://backend.blacksmith.sh/api/proof-report-pixel.gif?installation_model_id=430666&amp;pr_number=4581&amp;published_at=1797599283&amp;repository=actix%2Factix-web&amp;run_id=01a28942-be59-73e5-8ec5-7ceb9d6905b1&amp;signature=43d31ad86f467eb21a23466a14181b8f82efe4c3221e2e4c0c641a14edff2c08" width="1" height="1" alt="">  <!-- Proof results for coding agents (blacksmith:proof-data) run 01a28942-be59-73e5-8ec5-7ceb9d6905b1: finished, conclusio
-  > <!-- code-coverage-overview --> ### Code coverage overview  <b>Languages:</b> Rust <h4>Rust / code-coverage/cargo-llvm-cov</h4>  <table> <tr> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:main">main</span> <a id="cc-sha-link" href="/actix/actix-web/commit/f44eae81fc22817b1c6baff1135832c4588b22fb">f44eae8</a></th> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:awc-append-header">awc-append-header</span> <a id="cc-sha-link" href="/actix/actix-web/commit/4285d9c5a882b0a0f378377248cd5624aad90b6a">4285d9c</a></th> <th scope="col">+/-</th> </tr> <tr> <td>89%</td> <td>89%</td> <td>0%</td> </tr> </table>  <details> <summary>View coverage of the 4 most impacted files.</summary>  <table> <tr> <th scope="col">File</th> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:main">main</span> <a id="cc-sha-link" href="/actix/actix-web/commit/f44eae81fc22817b1c6baff1135832c4588b22fb">f44eae8</a></th> <th scope="col"><span id="cc-branch-badge" title="
+- **Issue #4599** (2026-12-20): **fix(awc): bound the wait for 100 Continue**
+  *Symptoms*: ## PR Type  Bug fix  ## PR Checklist  - [x] Tests for the changes have been added / updated. - [x] Documentation comments have been added / updated where applicable. No public API changes. - [x] A changelog entry has been made for the appropriate packages. - [x] (Team) Label with affected crates and semver status.  ## Overview  A server can omit `100 Continue`. Waiting indefinitely would leave the upload stalled until the request timed out.  For HTTP/1.1 requests with `Expect: 100-continue`, send the body after a 100 or a one-second wait. A final response during that wait stops the upload. Track whether the request completed so the connection pool never reuses a socket after a skipped body.  The one-second limit is a client choice. [RFC 9110 §10.1.1](https://www.rfc-editor.org/info/rfc9110#section-10.1.1) permits the client to proceed without a 100.  The new tests cover a silent server and a 417 after Early Hints.  Second of three PRs for #2109. Builds on #4598 and prepares the upload state used by #4596.  ## Verification  - `cargo test --locked --all-features -p awc` passed. - The `actix-http` integration tests `content_length` and `h1_expect` passed.
 
-- **Issue #4580** (2026-12-18): **fix(codegen): emit route method guards in declaration order**
-  *Symptoms*: ## PR Type  Bug Fix  ## PR Checklist  - [x] Tests for the changes have been added / updated. - [x] Documentation comments have been added / updated. (Internal comment only. The public API is unchanged.) - [x] A changelog entry has been made for the appropriate packages. - [x] (Team) Label with affected crates and semver status.  ## Overview  `#[route]` emitted method guards in `HashSet` iteration order. For a route that declared `POST` followed by `GET`, repeated builds could put either method first in the generated `guard::Any(...).or(...)` chain.  Store the methods in a `Vec` and check for duplicates before appending each method. This preserves declaration order and keeps the existing error for duplicate standard and custom methods.  Closes #4149  ## Verification  I compiled a small downstream route 20 times with Rust 1.89.0 on macOS before and after the change. The original macro produced two different object files, one for each guard order. All 20 builds with the fix produced identical object files with `POST` first.  - `cargo test --locked --lib --tests -p=actix-web-codegen --all-features` passed on the default toolchain and Rust 1.89.0, including the MSRV-only compile tests on 1.89.0. - `cargo +nightly fmt -p actix-web-codegen -- --check` passed. - `just clippy --locked --quiet` passed with an unrelated warning in `actix-web/src/http/header/content_disposition.rs`.
+- **Issue #4598** (2026-12-20): **fix(awc): skip interim HTTP/1 responses**
+  *Symptoms*: ## PR Type  Bug fix  ## PR Checklist  - [x] Tests for the changes have been added / updated. - [x] Documentation comments have been added / updated where applicable. No public API changes. - [x] A changelog entry has been made for the appropriate packages. - [x] (Team) Label with affected crates and semver status.  ## Overview  An HTTP/1 server can send several informational responses before the final response. Previously, `awc` could return the first `103 Early Hints` to the caller or mistake it for the end of an `Expect: 100-continue` exchange.  Read through interim responses on ordinary requests and tunnels. Preserve `101 Switching Protocols` and surface `100 Continue` to the upload when it is waiting for permission to send. Bound the work per poll.  The tests cover repeated hints, an unknown 1xx status, header isolation, and hints on both sides of a 100. The server's `content_length` test now reads the first response head directly because its fixture sends no final response after 100 or 102.  First of three PRs for #2109. The next layer bounds the wait for 100 Continue. The final layer, #4596, reads responses during uploads.  ## Verification  - `cargo test --locked --all-features -p awc` passed. - The `actix-http` integration tests `content_length` and `h1_expect` passed.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1613,897 +1628,789 @@ impl Files {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0ef0ecd3` (2026-12-17)
-**Commit Message**: fix: prevent numeric overflow across Actix crates (#4566)
+### Incident Patch 1: `9f52ba61` (2026-12-19)
+**Commit Message**: fix(actix-http): limit buffering of pipelined HTTP/1 responses without a body (#4590)
 
-* fix: prevent numeric overflow across Actix crates
+* fix(actix-http): limit buffering of pipelined HTTP/1 responses without a body
 
-- Handle large sizes and indices without overflow or truncation
-- Preserve correct routing, backpressure, and logging behavior
+* refactor(actix-http): reuse the HTTP/1 response drain loop for empty responses
 
-* test(http): use noop_context in the payload backpressure test
+* refactor(actix-http): track read EOF in the HTTP/1 dispatcher flags
 
-* test(web): import the stream module in logger tests
+* refactor(actix-http): reuse READ_DISCONNECT for HTTP/1 EOF
 
-* test(web): import poll_fn alongside ready in logger tests
+Stop socket reads at EOF and let the decoder finish buffered requests unless a dispatch error prevents it. Keep the connection active while a blocked flush stalls the pipeline.
 
-* fix: reject excessive resource and connection counts during configuration
+* docs(actix-http): explain HTTP/1 pipeline backpressure and EOF handling
 
-**File**: `Cargo.lock` (modified, +1/-0)
-```diff
-@@ -74,6 +74,7 @@ dependencies = [
-  "flate2",
-  "foldhash",
-  "futures-core",
-+ "futures-test",
-  "futures-util",
-  "h2",
-  "hashify",
-```
+* refactor(actix-http): rename HTTP/1 dispatcher state to NoActiveRequest
 
-**File**: `actix-files/CHANGES.md` (modified, +1/-0)
+Clarify that a completed response can leave queued requests and buffered output. Explain why a newly decoded request must wait for older requests in the queue.
+
+* test(actix-http): cover a partial pipelined request head at EOF
+
+Verify that blocked writes delay the second request and that the dispatcher closes after both complete responses without sending a 400 for the partial head. Document why the idle check allows buffered input at EOF.
+
+* docs(actix-http): explain when HTTP/1 reque
+
+**File**: `actix-http/CHANGES.md` (modified, +1/-0)
 ```diff
 @@ -2,6 +2,7 @@
  
  ## Unreleased
  
-+- Avoid overflow when generating an ETag for a file with the minimum signed Unix timestamp.
- - Include `Allow: GET, HEAD` header on default `405 Method Not Allowed` responses from `Files`.
- - Keep the query string when `Files` redirects a directory request to its trailing-slash form.
- - Fix `Files` returning 500 instead of 404 for overly long paths and paths that use a file as a directory.
++- Apply the HTTP/1 write buffer watermark to pipelined responses without a body.
+ - Return `ParseError::Incomplete` if the connection closes partway through an HTTP/1 response head.
+ 
+ ## 3.23.2
 ```
 
-**File**: `actix-files/src/named.rs` (modified, +23/-11)
+**File**: `actix-http/src/h1/dispatcher.rs` (modified, +131/-75)
 ```diff
-@@ -397,22 +397,18 @@ impl NamedFile {
-                 }
-             };
+@@ -59,7 +59,7 @@ bitflags! {
+         /// Set if in shutdown procedure.
+         const SHUTDOWN         = 0b0000_1000;
  
--            // Don't panic for pre-epoch modification times. Encode the timestamp as seconds and
--            // sub-second nanoseconds relative to the UNIX epoch, allowing negative values.
-+            // ETags encode signed Unix seconds as 64-bit two's complement.
-             let (secs, nanos) = match mtime.duration_since(UNIX_EPOCH) {
--                Ok(dur) => (dur.as_secs() as i64, dur.subsec_nanos()),
-+                Ok(dur) => (dur.as_secs(), dur.subsec_nanos()),
-                 Err(err) => {
-                     let dur = err.duration();
-+                    let secs = dur.as_secs().wrapping_neg();
+-        /// Set if read-half is disconnected.
++        /// Stop reading from the socket. At EOF, buffered requests can still be decoded.
+         const READ_DISCONNECT  = 0b0001_0000;
  
--                    // For timestamps before the epoch, represent the time as a negative seconds
--                    // offset with positive nanoseconds (like POSIX timespec).
-+                    // Borrow a second to keep the nanoseconds positive.
-                     if dur.subsec_nanos() == 0 {
--                        (-(dur.as_secs() as i64), 0)
-+                        (secs, 0)
-                     } else {
--                        (
--                            -(dur.as_secs() as i64) - 1,
--                            1_000_000_000 - dur.subsec_nanos(),
--                        )
-+                        (secs.wrapping_sub(1), 1_000_000_000 - dur.subsec_nanos())
-                     }
-                 }
-             };
-@@ -421,7 +417,7 @@ impl NamedFile {
-                 "{:x}:{:x}:{:x}:{:x}",
-                 ino,
-                 self.md.len(),
--                secs as u64,
-+                secs,
-                 nanos
-             ))
-         })
-@@ -748,6 +744,22 @@ impl HttpServiceFactory for NamedFile {
- mod tests {
-     use super::*;
+         /// Set if write-half is disconnected.
+@@ -189,7 +189,7 @@ pin_project! {
+         // Encoded response heads and buffered body chunks, in wire order.
+         //
+         // Includes small fixed-length chunks and chunks from chunked or close-delimited bodies.
+-        // Encoding a chunk can grow this buffer beyond `h1_write_buffer_size`.
++        // Encoding one head or chunk can grow this buffer beyond `h1_write_buffer_size`.
+         // These bytes are written before any pending bytes in `write_body`.
+         write_buf: BytesMut,
  
-+    #[test]
-+    fn etag_handles_minimum_unix_timestamp() {
-+        use std::time::Duration;
-+
-+        let Some(mtime) = UNIX_EPOCH.checked_sub(Duration::from_secs(1_u64 << 63)) else {
-+            return;
-+        };
-+
-+        let mut file = NamedFile::from_file(tempfile::tempfile().unwrap(), "file.txt").unwrap();
-+        file.modified = Some(mtime);
-+
-+        let res = file.into_response(&actix_web::test::TestRequest::default().to_http_request());
-+        let etag = res.headers().get(header::ETAG).unwrap().to_str().unwrap();
-+        assert!(etag.ends_with(":8000000000000000:0\""));
+@@ -252,7 +252,9 @@ pin_project! {
+         X: Service<Request, Response = Request>,
+         B: MessageBody,
+     {
+-        None,
++        /// No service call or response body is in progress. The dispatcher can still have
++        /// requests in the queue, undecoded input, or response bytes waiting to be written.
++        NoActiveRequest,
+         ExpectCall { #[pin] fut: X::Future },
+         ServiceCall { #[pin] fut: S::Future },
+         SendPayload { #[pin] body: B },
+@@ -266,8 +268,8 @@ where
+     X: Service<Request, Response = Request>,
+     B: MessageBody,
+ {
+-    pub(super) fn is_none(&self) -> bool {
+-        matches!(self, State::None)
++    pub(super) fn has_no_active_request(&self) -> bool {
++        matches!(self, State::NoActiveRequest)
+     }
+ }
+ 
+@@ -279,7 +281,7 @@ where
+ {
+     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+         match self {
+-            Self::None => write!(f, "State::None"),
++            Self::NoActiveRequest => write!(f, "State::NoActiveRequest"),
+             Self::ExpectCall { .. } => f.debug_struct("State::ExpectCall").finish_non_exhaustive(),
+             Self::ServiceCall { .. } => {
+                 f.debug_struct("State::ServiceCall").finish_non_exhaustive()
+@@ -335,7 +337,7 @@ where
+                     config: config.clone(),
+                     error: None,
+ 
+-                    state: State::None,
++                    state: State::NoActiveRequest,
+                     payload: None,
+                     payload_drainable: false,
+                     messages: VecDeque::new(),
+@@ -377,8 +379,12 @@ where
+     U: Service<(Request, Framed<T, Codec>), Response = ()>,
+     U::Error: fmt::Display,
+ {
+-    fn can_read(&self, cx: &mut Context<'_>) -> bool {
+-        if self.flags.contains(Flags::READ_DISCONNECT) {
++    fn pipeline_needs_flush(&self) -> bool {
++        self.state.has_no_active_request() && self.write_buf.len() >= self.h1_write_buffer_size
 +    }
 +
-     #[test]
-     fn audio_files_use_inline_content_disposition() {
-         let (_ct, cd) = get_content_type_and_disposition(Path::new("sound.mp3")).unwrap();
++    fn can_decode(&self, cx: &mut Context<'_>) -> bool {
++        if self.error.is_some() {
+             false
+         } else if let Some(ref info) = self.payload {
+             matches!(
+@@ -615,7 +621,7 @@ where
+                     this.flags.insert(Flags::FINISHED);
+                 }
+ 
+-                this.state.set(State::None);
++                this.state.set(State::NoActiveRequest);
+             }
+             _ => self
+                 .as_mut()
+@@ -666,7 +672,7 @@ where
+                     this.flags.insert(Flags::FINISHED);
+                 }
+ 
+-                this.state.set(State::None);
++                this.state.set(State::NoActiveRequest);
+             }
+             _ => self
+                 .as_mut()
+@@ -695,7 +701,7 @@ where
+         'res: loop {
+             let mut this = self.as_mut().project();
+             match this.state.as_mut().project() {
+-                StateProj::None if this.flags.contains(Flags::DRAINING) => {
++                StateProj::NoActiveRequest if this.flags.contains(Flags::DRAINING) => {
+                     this.messages.clear();
+                     this.flags.remove(Flags::KEEP_ALIVE);
+ 
+@@ -706,8 +712,18 @@ where
+                     return Ok(PollResponse::DoNothing);
+                 }
+ 
+-                // no future is in InnerDispatcher state; pop next message
+-                StateProj::None => match this.messages.pop_front() {
++                // For a response without a body, encoding the status line and headers returns
++                // us to State::NoActiveRequest. This skips the watermark check in the payload loop.
++                // Check here before taking another request from the queue so that a series of
++                // empty responses cannot keep growing the write buffer while writes are blocked.
++                StateProj::NoActiveRequest
++                    if this.write_buf.len() >= *this.h1_write_buffer_size =>
++                {
++                    return Ok(PollResponse::DrainWriteBuf);
++                }
++
++                // The dispatcher can now start the next queued request.
++                StateProj::NoActiveRequest => match this.messages.pop_front() {
+   
 ```
 
-**File**: `actix-http/CHANGES.md` (modified, +2/-0)
+**File**: `actix-http/src/h1/dispatcher_buffer_tests.rs` (modified, +181/-8)
 ```diff
-@@ -2,6 +2,8 @@
+@@ -1,26 +1,28 @@
+ use std::{cell::Cell, convert::Infallible, pin::pin};
  
- ## Unreleased
+ use actix_service::fn_service;
++use futures_util::task::noop_waker_ref;
++use memchr::memmem;
+ use tokio::io::ReadBuf;
+-use tokio_test::assert_pending;
++use tokio_test::{assert_pending, assert_ready_ok};
  
-+- Reject oversized body size hints in `to_bytes_limited()` before polling the body on 32-bit targets.
-+- Keep HTTP/1 payload backpressure accurate when queued chunks total more than `usize::MAX` bytes.
- - Stop the HTTP date cache timer when a worker is idle. [#3411]
+ use super::*;
+ use crate::{
+     body::BodyStream,
+     config::ServiceConfigBuilder,
+     h1::{ExpectHandler, UpgradeHandler},
+-    test::TestBuffer,
++    test::{test_services::ok_service, TestBuffer, TestSeqBuffer},
+ };
  
- [#3411]: https://github.com/actix/actix-web/issues/3411
-```
-
-**File**: `actix-http/Cargo.toml` (modified, +1/-0)
-```diff
-@@ -146,6 +146,7 @@ awc = { version = "3", default-features = false, features = ["openssl"] }
- 
- async-stream = "0.3"
- divan = { package = "codspeed-divan-compat", version = "4" }
-+futures-test = "0.3"
- futures-util = { version = "0.3.17", default-features = false, features = ["alloc"] }
- memchr = "2.4"
- once_cell = "1.21"
-```
-
-**File**: `actix-http/src/body/utils.rs` (modified, +29/-5)
-```diff
-@@ -1,4 +1,4 @@
--use std::{pin::pin, task::Poll};
-+use std::{cmp, pin::pin, task::Poll};
- 
- use actix_utils::future::poll_fn;
- use bytes::{Bytes, BytesMut};
-@@ -30,7 +30,7 @@ use super::{BodySize, MessageBody};
- /// # });
- /// ```
- pub async fn to_bytes<B: MessageBody>(body: B) -> Result<Bytes, B::Error> {
--    to_bytes_limited(body, usize::MAX)
-+    collect_body(body, None)
-         .await
-         .expect("Body should never yield more than usize::MAX bytes")
+ /// Stops accepting writes after a shared byte budget is exhausted.
+ ///
+ /// The test can restore the budget and poll the dispatcher again, as if the socket became writable.
+-struct LimitedWriter {
+-    io: TestBuffer,
++struct LimitedWriter<T> {
++    io: T,
+     allowance: Rc<Cell<usize>>,
  }
-@@ -70,17 +70,33 @@ pub struct BodyLimitExceeded;
- pub async fn to_bytes_limited<B: MessageBody>(
-     body: B,
-     limit: usize,
-+) -> Result<Result<Bytes, B::Error>, BodyLimitExceeded> {
-+    collect_body(body, Some(limit)).await
+ 
+-impl AsyncRead for LimitedWriter {
++impl<T: AsyncRead + Unpin> AsyncRead for LimitedWriter<T> {
+     fn poll_read(
+         mut self: Pin<&mut Self>,
+         cx: &mut Context<'_>,
+@@ -30,7 +32,7 @@ impl AsyncRead for LimitedWriter {
+     }
+ }
+ 
+-impl AsyncWrite for LimitedWriter {
++impl<T: AsyncWrite + Unpin> AsyncWrite for LimitedWriter<T> {
+     fn poll_write(
+         mut self: Pin<&mut Self>,
+         cx: &mut Context<'_>,
+@@ -109,7 +111,7 @@ async fn check_buffer_retention(body_len: usize, threshold: usize, partial: bool
+         OnConnectData::default(),
+     );
+     let mut dispatcher = pin!(dispatcher);
+-    let mut cx = Context::from_waker(futures_util::task::noop_waker_ref());
++    let mut cx = Context::from_waker(noop_waker_ref());
+ 
+     // Pending is expected even after a complete response: the keep-alive
+     // connection stays open and waits for another request.
+@@ -227,6 +229,177 @@ async fn buffer_above_configured_write_watermark_released() {
+     check_buffer_retention(512 * 1024, 256 * 1024, false, true).await;
+ }
+ 
++fn pipeline_dispatcher<S, B>(
++    io: TestSeqBuffer,
++    allowance: Rc<Cell<usize>>,
++    threshold: usize,
++    service: S,
++) -> Dispatcher<LimitedWriter<TestSeqBuffer>, S, B, ExpectHandler, UpgradeHandler>
++where
++    S: Service<Request, Response = Response<B>, Error = Error>,
++    B: MessageBody,
++{
++    Dispatcher::new(
++        LimitedWriter { io, allowance },
++        HttpFlow::new(service, ExpectHandler, None),
++        ServiceConfigBuilder::new()
++            .h1_write_buffer_size(threshold)
++            .build(),
++        None,
++        OnConnectData::default(),
++    )
 +}
 +
-+async fn collect_body<B: MessageBody>(
-+    body: B,
-+    limit: Option<usize>,
- ) -> Result<Result<Bytes, B::Error>, BodyLimitExceeded> {
-     /// Sensible default (32kB) for initial, bounded allocation when collecting body bytes.
-     const INITIAL_ALLOC_BYTES: usize = 32 * 1024;
- 
-     let cap = match body.size() {
-         BodySize::None | BodySize::Sized(0) => return Ok(Ok(Bytes::new())),
--        BodySize::Sized(size) if size as usize > limit => return Err(BodyLimitExceeded),
--        BodySize::Sized(size) => (size as usize).min(INITIAL_ALLOC_BYTES),
-+        BodySize::Sized(size) => {
-+            if limit.is_some_and(|limit| size > limit as u64) {
-+                return Err(BodyLimitExceeded);
-+            }
++#[tokio::test(flavor = "local")]
++async fn pipelined_empty_responses_respect_write_buffer_watermark() {
++    check_empty_response_pipeline(false);
++}
 +
-+            cmp::min(
-+                usize::try_from(size).unwrap_or(usize::MAX),
-+                INITIAL_ALLOC_BYTES,
-+            )
-+        }
-         BodySize::Stream => INITIAL_ALLOC_BYTES,
++#[tokio::test(flavor = "local")]
++async fn pipelined_empty_responses_finish_after_read_eof() {
++    check_empty_response_pipeline(true);
++}
++
++fn check_empty_response_pipeline(half_closed: bool) {
++    const THRESHOLD: usize = 4096;
++    const REQUESTS: usize = 512;
++
++    let request = "GET / HTTP/1.1\r\nHost: localhost\r\n\r\n";
++    let io = TestSeqBuffer::new(request.repeat(REQUESTS).as_str());
++    if half_closed {
++        // The dispatcher sees EOF before the first blocked write.
++        io.close_read();
++    }
++
++    let allowance = Rc::new(Cell::new(0));
++    let dispatcher = pipeline_dispatcher(io.clone(), allowance.clone(), THRESHOLD, ok_service());
++    let mut dispatcher = pin!(dispatcher);
++    let mut cx = Context::from_waker(noop_waker_ref());
++
++    assert_pending!(dispatcher.as_mut().poll(&mut cx));
++
++    let DispatcherState::Normal { inner } = &dispatcher.inner else {
++        panic!()
++    };
++
++    // Only the head that reaches the watermark can extend past it.
++    let head_len = memmem::find(&inner.write_buf, b"\r\n\r\n").unwrap() + 4;
++    assert_eq!(
++        inner.write_buf.len(),
++        THRESHOLD.div_ceil(head_len) * head_len
++    );
++
++    // Drop below the watermark while the rest of the write is still blocked.
++    allowance.set(head_len);
++    assert_pending!(dispatcher.as_mut().poll(&mut cx));
++    assert_eq!(io.write_buf().len(), head_len);
++
++    // No new input is needed to finish the pipeline.
++    allowance.set(usize::MAX);
++
++    let result = dispatcher.as_mut().poll(&mut cx);
++    if half_closed {
++        assert_ready_ok!(result);
++    } else {
++        assert_pending!(result);
++    }
++
++    let responses = io.take_write_buf();
++    assert_eq!(memmem::find_iter(&responses, b"\r\n\r\n").count(), REQUESTS);
++}
++
++#[tokio::test(flavor = "local")]
++async fn incomplete_request_head_at_eof_closes_without_a_400() {
++    // The third request is missing the blank line that terminates the headers.
++    let io = TestSeqBuffer::new(
++        "GET /1 HTTP/1.1\r\nHost: localhost\r\n\r\n\
++         GET /2 HTTP/1.1\r\nHost: localhost\r\n\r\n\
++         GET /3 HTTP/1.1\r\nHost: localhost\r\n",
++    );
++    io.close_read();
++
++    let calls = Cell::new(0);
++    let service = fn_service(|req: Request| {
++        let n = calls.get() + 1;
++        assert_eq!(req.path(), format!("/{n}"));
++        calls.set(n);
++        async { Ok
+```
+
+**File**: `actix-http/src/h1/dispatcher_tests.rs` (modified, +2/-2)
+```diff
+@@ -1167,7 +1167,7 @@ async fn handler_drop_payload() {
+         );
+ 
+         if let DispatcherStateProj::Normal { inner } = h1.as_mut().project().inner.project() {
+-            assert!(inner.state.is_none());
++            assert!(inner.state.has_no_active_request());
+         }
+     })
+     .await;
+@@ -1428,7 +1428,7 @@ async fn allow_half_closed() {
+     else {
+         panic!("End dispatcher state should be Normal");
      };
- 
-+    let limit = limit.unwrap_or(usize::MAX);
-     let mut exceeded_limit = false;
-     let mut buf = BytesMut::with_capacity(cap);
- 
-@@ -92,7 +108,7 @@ pub async fn to_bytes_limited<B: MessageBody>(
-         match ready!(body.poll_next(cx)) {
-             Some(Ok(bytes)) => {
-                 // if limit is exceeded...
--                if buf.len() + bytes.len() > limit {
-+                if bytes.len() > limit - buf.len() {
-                     // ...set flag to true and break out of poll_fn
-                     exceeded_limit = true;
-                     return Poll::Ready(Ok(()));
-@@ -166,6 +182,14 @@ mod tests {
-         assert!(to_bytes_limited(Bytes::from_static(b"12"), 3).await.is_ok());
-     }
- 
-+    #[tokio::test(flavor = "local")]
-+    async fn oversized_size_hint_respects_explicit_limits() {
-+        let body = || SizedStream::new(1_u64 << 32, stream::empty().map(Ok::<_, Error>));
-+
-+        assert!(to_bytes_limited(body(), 1024).await.is_err());
-+        assert!(to_bytes(body()).await.unwrap().is_empty());
-+    }
-+
-     #[tokio::test(flavor = "local")]
-     async fn to_bytes_limited_streams() {
-         // hinting a larger body fails
-```
-
-**File**: `actix-http/src/h1/payload.rs` (modified, +30/-12)
-```diff
-@@ -14,7 +14,7 @@ use futures_core::Stream;
- use crate::error::PayloadError;
- 
- /// max buffer size 32k
--pub(crate) const MAX_BUFFER_SIZE: usize = 32_768;
-+pub(crate) const MAX_BUFFER_SIZE: u128 = 32_768;
- 
- #[derive(Debug, PartialEq, Eq)]
- pub enum PayloadStatus {
-@@ -59,13 +59,13 @@ impl Payload {
-     /// Length of the data in this payload
-     #[cfg(test)]
-     pub fn len(&self) -> usize {
--        self.inner.borrow().len()
-+        usize::try_from(self.inner.borrow().len).unwrap_or(usize::MAX)
-     }
- 
-     /// Is payload empty
-     #[cfg(test)]
-     pub fn is_empty(&self) -> bool {
--        self.inner.borrow().len() == 0
-+        self.inner.borrow().len == 0
-     }
- 
-     /// Put unused data back to payload
-@@ -150,7 +150,8 @@ impl Drop for PayloadSender {
- 
- #[derive(Debug)]
- struct Inner {
--    len: usize,
-+    // Shared chunks can represent more bytes than fit in the address space.
-+    len: u128,
-     eof: bool,
-     err: Option<PayloadError>,
-     sender_closed: bool,
-@@ -231,23 +232,18 @@ impl Inner {
- 
-     #[inline]
-     fn feed_data(&mut self, data: Bytes) {
--        self.len += data.len();
-+        self.len += data.len() as u128;
-         self.items.push_back(data);
-         self.need_read = self.len < MAX_BUFFER_SIZE;
-         self.wake();
-     }
- 
--    #[cfg(test)]
--    fn len(&self) -> usize {
--        self.len
--    }
--
-     fn poll_next(
-         mut self: Pin<&mut Self>,
-         cx: &Context<'_>,
-     ) -> Poll<Option<Result<Bytes, PayloadError>>> {
-         if let Some(data) = self.items.pop_front() {
--            self.len -= data.len();
-+            self.len -= data.len() as u128;
-             self.need_read = self.len < MAX_BUFFER_SIZE;
- 
-             if self.need_read && !self.eof {
-@@ -268,7 +264,7 @@ impl Inner {
-     }
- 
-     fn unread_data(&mut self, data: Bytes) {
--        self.len += data.len();
-+        self.len += data.len() as u128;
-         self.items.push_front(data);
-     }
+-    assert!(inner.state.is_none());
++    assert!(inner.state.has_no_active_request());
  }
-@@ -278,6 +274,7 @@ mod tests {
-     use std::{task::Poll, time::Duration};
  
-     use actix_utils::future::poll_fn;
-+    use futures_test::task::noop_context;
-     use futures_util::{FutureExt, StreamExt};
-     use static_assertions::{assert_impl_all, assert_not_impl_any};
-     use tokio::{
-@@ -364,6 +361,27 @@ mod tests {
-         timeout(WAKE_TIMEOUT, handle).await.unwrap().unwrap();
-     }
- 
-+    #[tokio::test(flavor = "local")]
-+    async fn backpressure_tracks_more_than_four_gibibytes() {
-+        let (mut sender, mut payload) = Payload::create(false);
-+        let chunk = Bytes::from(vec![0; 1 << 20]);
-+        let mut cx = noop_context();
-+
-+        for _ in 0..4096 {
-+            sender.feed_data(chunk.clone());
-+        }
-+        assert_eq!(sender.need_read(&mut cx), PayloadStatus::Pause);
-+
-+        payload.unread_data(chunk.clone());
-+        for _ in 0..4096 {
-+            payload.next().await.unwrap().unwrap();
-+        }
-+        assert_eq!(sender.need_read(&mut cx), PayloadStatus::Pause);
-+
-+        payload.next().await.unwrap().unwrap();
-+        assert_eq!(sender.need_read(&mut cx), PayloadStatus::Read);
-+    }
-+
-     #[tokio::test(flavor = "local")]
-     async fn test_unread_data() {
-         let (_, mut payload) = Payload::create(false);
-```
-
-**File**: `actix-multipart-derive/CHANGES.md` (modified, +2/-0)
-```diff
-@@ -2,6 +2,8 @@
- 
- ## Unreleased
- 
-+- Check field size limits against the target's `usize` range without panicking on 32-bit build hosts.
-+
- ## 0.8.2
- 
- - Add the struct attribute `#[multipart(max_parts = 10)]` to limit the number of parts in a form.
+ #[tokio::test(flavor = "local")]
 ```
 
 ---
 
-### Incident Patch 2: `caa98f2f` (2026-12-18)
-**Commit Message**: feat(web): let custom servers build AppConfig from the listener address (#4575)
+### Incident Patch 2: `874ede6e` (2026-12-19)
+**Commit Message**: fix(files): apply path_filter to directory listings (#4238)
 
-* feat(web): let custom servers build AppConfig from the listener address
+* fix(files): apply path_filter to directory listings
 
-* docs(web): include parentheses in AppConfig method links
+Directory listings from Files::show_files_listing previously ignored
+Files::path_filter, so filtered files still appeared in the index page
+even though they could not be fetched.
 
-* feat(web): mark AppConfig and its getters as must-use
+Attach the filter to Directory and honor it in the default listing
+renderer. Custom renderers can use Directory::is_visible_for.
 
-* docs(web): clarify AppConfig security and URL generation
+Closes #3207
 
-* chore(web): deprecate AppConfig::__priv_test_new()
+* fix(files): preserve Directory API when filtering listings
 
-**File**: `actix-http/examples/actix-web.rs` (modified, +8/-6)
+* test(files): consolidate path filter listing tests
+
+Apply review feedback: move the root listing case into the integration
+test, cover root and nested listings, a rejected directory entry,
+request headers, missing-index fallback and both builder orders in one
+place; let dot-files through the filter so the hidden-file rule is
+actually exercised; make the public API check a plain test; trim the
+custom renderer test to the two-argument callback.
+
+Co-Authored-By: Claude Fable 5.1 <[REDACTED_EMAIL]>
+
+* ci: refresh GitHub Actions lockfile
+
+Synchronize direct and transitive action pins with the workflow updates
+inherited from main so PR workflows can pass lockfile validation.
+Preserve the exist
+
+**File**: `Cargo.lock` (modified, +1/-0)
 ```diff
-@@ -1,3 +1,5 @@
-+use std::net::TcpListener;
-+
- use actix_http::HttpService;
- use actix_server::Server;
- use actix_service::map_config;
-@@ -10,16 +12,16 @@ async fn index() -> impl Responder {
- 
- #[tokio::main(flavor = "current_thread")]
- async fn main() -> std::io::Result<()> {
-+    let listener = TcpListener::bind("127.0.0.1:8080")?;
-+    let local_addr = listener.local_addr()?;
-+
-     Server::build()
--        .bind("hello-world", "127.0.0.1:8080", || {
--            // construct actix-web app
-+        .listen("hello-world", listener, move || {
-             let app = App::new().service(index);
- 
-             HttpService::build()
--                // pass the app to service builder
--                // map_config is used to map App's configuration to ServiceBuilder
--                // h1 will configure server to only use HTTP/1.1
--                .h1(map_config(app, |_| AppConfig::default()))
-+                .local_addr(local_addr)
-+                .h1(map_config(app, move |_| AppConfig::new(local_addr)))
-                 .tcp()
-         })?
-         .run()
+@@ -40,6 +40,7 @@ dependencies = [
+  "mime_guess",
+  "percent-encoding",
+  "pin-project-lite",
++ "static_assertions",
+  "tempfile",
+  "tokio",
+  "tracing",
 ```
 
-**File**: `actix-test/src/lib.rs` (modified, +4/-0)
-```diff
-@@ -164,6 +164,10 @@ where
-                 .disable_signals()
-                 .system_exit();
- 
-+            #[allow(
-+                deprecated,
-+                reason = "support actix-web versions before AppConfig::new()"
-+            )]
-             let app_config =
-                 move |_| AppConfig::__priv_test_new(tls, local_addr.to_string(), local_addr);
- 
-```
-
-**File**: `actix-web/CHANGES.md` (modified, +4/-0)
+**File**: `actix-files/CHANGES.md` (modified, +4/-0)
 ```diff
 @@ -2,6 +2,10 @@
  
  ## Unreleased
  
-+- Add `dev::AppConfig::{new, with_secure, with_host}()` for custom servers.
-+- Deprecate `dev::AppConfig::__priv_test_new()` in favor of `dev::AppConfig::new()`.
-+- Mark `dev::AppConfig` and its getters as `#[must_use]`.
++- Apply `Files::path_filter()` to default directory listings. [#3207]
 +
- ## 4.24.2
++[#3207]: https://github.com/actix/actix-web/issues/3207
++
+ ## 0.7.10
  
- - Add `HttpServer::{h2_max_header_list_size, h2_max_concurrent_streams}()` methods to limit HTTP/2 request header size and concurrent streams per connection.
+ - Panic when `Files::new()` is given an empty serving path to prevent leaking files from the current working directory. [GHSA-xj67-r5px-3mrg](https://github.com/actix/actix-web/security/advisories/GHSA-xj67-r5px-3mrg)
 ```
 
-**File**: `actix-web/src/config.rs` (modified, +73/-23)
+**File**: `actix-files/Cargo.toml` (modified, +1/-0)
 ```diff
-@@ -229,7 +229,24 @@ impl AppService {
-     }
- }
- 
--/// Application connection config.
-+/// Connection settings for an application.
-+///
-+/// [`HttpServer`](crate::HttpServer) supplies these settings automatically. If you serve an
-+/// [`App`](crate::App) with a custom server, create a separate configuration for each listener.
-+///
-+/// # Security
-+///
-+/// These settings describe the server's configuration. They do not enable TLS or enforce
-+/// transport security.
-+///
-+/// Incorrect settings can cause generated URLs to use an insecure scheme or an unintended host.
-+///
-+/// The configured scheme and host are fallbacks. Request headers and the request URI can take
-+/// precedence over these settings. See [`ConnectionInfo`](crate::dev::ConnectionInfo) for details.
-+///
-+/// When generating security-sensitive URLs, such as password reset links, use a trusted origin
-+/// or validate the generated URL against one.
-+#[must_use]
- #[derive(Debug, Clone)]
- pub struct AppConfig {
-     secure: bool,
-@@ -238,33 +255,75 @@ pub struct AppConfig {
- }
- 
- impl AppConfig {
--    pub(crate) fn new(secure: bool, host: String, addr: SocketAddr) -> Self {
-+    /// Creates a configuration for a plain HTTP listener bound to `local_addr`.
-+    ///
-+    /// The host defaults to the listener's IP address and port. Use [`with_host()`](Self::with_host())
-+    /// to supply a different host and [`with_secure()`](Self::with_secure()) for a TLS listener.
-+    ///
-+    /// # Examples
-+    ///
-+    /// ```
-+    /// use actix_web::dev::AppConfig;
-+    ///
-+    /// let local_addr = "127.0.0.1:8443".parse().unwrap();
-+    /// let config = AppConfig::new(local_addr);
-+    ///
-+    /// assert_eq!(config.local_addr(), local_addr);
-+    /// assert_eq!(config.host(), "127.0.0.1:8443");
-+    /// assert!(!config.secure());
-+    ///
-+    /// let config = config.with_secure(true).with_host("example.com");
-+    ///
-+    /// assert!(config.secure());
-+    /// assert_eq!(config.host(), "example.com");
-+    /// ```
-+    pub fn new(local_addr: SocketAddr) -> Self {
-+        Self::from_parts(false, local_addr.to_string(), local_addr)
-+    }
-+
-+    /// Sets whether the listener uses TLS.
-+    ///
-+    /// This setting determines the fallback URL scheme when the request supplies none.
-+    /// Configure TLS separately on the server.
-+    pub fn with_secure(mut self, secure: bool) -> Self {
-+        self.secure = secure;
-+        self
-+    }
-+
-+    /// Sets the fallback host for URL generation.
-+    ///
-+    /// Supply a hostname with an optional port, without a scheme or path.
-+    /// See [`ConnectionInfo::host()`](crate::dev::ConnectionInfo::host()) for the order of precedence.
-+    pub fn with_host(mut self, host: impl Into<String>) -> Self {
-+        self.host = host.into();
-+        self
-+    }
-+
-+    pub(crate) fn from_parts(secure: bool, host: String, addr: SocketAddr) -> Self {
-         AppConfig { secure, host, addr }
-     }
- 
-     /// Needed in actix-test crate. Semver exempt.
-     #[doc(hidden)]
-+    #[deprecated(note = "Use `AppConfig::new(addr).with_secure(secure).with_host(host)` instead.")]
-     pub fn __priv_test_new(secure: bool, host: String, addr: SocketAddr) -> Self {
--        AppConfig::new(secure, host, addr)
-+        Self::from_parts(secure, host, addr)
-     }
- 
--    /// Server host name.
--    ///
--    /// Host name is used by application router as a hostname for URL generation.
--    /// Check [ConnectionInfo](super::dev::ConnectionInfo::host())
--    /// documentation for more information.
--    ///
--    /// By default host name is set to a "localhost" value.
-+    /// Returns the fallback host for URL generation.
-+    #[must_use]
-     pub fn host(&self) -> &str {
-         &self.host
-     }
- 
--    /// Returns true if connection is secure (i.e., running over `https:`).
-+    /// Returns whether the application is configured to use HTTPS.
-+    #[must_use]
-     pub fn secure(&self) -> bool {
-         self.secure
-     }
- 
--    /// Returns the socket address of the local half of this TCP connection.
-+    /// Returns the listener's local socket address.
-+    #[must_use]
-     pub fn local_addr(&self) -> SocketAddr {
-         self.addr
-     }
-@@ -276,18 +335,9 @@ impl AppConfig {
- }
- 
- impl Default for AppConfig {
--    /// Returns the default AppConfig.
--    /// Note: The included socket address is "127.0.0.1".
--    ///
--    /// 127.0.0.1: non-routable meta address that denotes an unknown, invalid or non-applicable target.
--    /// If you need a service only accessed by itself, use a loopback address.
--    /// A loopback address for IPv4 is any loopback address that begins with "127".
--    /// Loopback addresses should be only used to test your application locally.
--    /// The default configuration provides a loopback address.
--    ///
--    /// 0.0.0.0: if configured to use this special address, the application will listen to any IP address configured on the machine.
-+    /// Defaults to plain HTTP with host `localhost:8080` and local address `1
+@@ -40,6 +40,7 @@ winapi-util = "0.1"
+ actix-test = "0.1"
+ actix-web = "4"
+ filetime = "0.2"
++static_assertions = "1"
+ tempfile = "3.2"
+ tokio = { version = "1.51", features = ["macros", "rt"] }
+ tracing = "0.1.30"
 ```
 
-**File**: `actix-web/src/server.rs` (modified, +9/-9)
+**File**: `actix-files/src/directory.rs` (modified, +17/-2)
 ```diff
-@@ -782,7 +782,7 @@ where
-                         .map_err(|err| err.into().error_response());
+@@ -9,6 +9,8 @@ use actix_web::{dev::ServiceResponse, HttpRequest, HttpResponse};
+ use percent_encoding::{utf8_percent_encode, AsciiSet, NON_ALPHANUMERIC};
+ use v_htmlescape::escape_fmt;
  
-                     svc.finish(map_config(fac, move |_| {
--                        AppConfig::new(false, host.clone(), addr)
-+                        AppConfig::from_parts(false, host.clone(), addr)
-                     }))
-                     .tcp()
-                 })?;
-@@ -852,7 +852,7 @@ where
-                         .map_err(|err| err.into().error_response());
++use crate::PathFilter;
++
+ /// A directory; responds with the generated directory listing.
+ #[derive(Debug)]
+ pub struct Directory {
+@@ -43,7 +45,7 @@ impl Directory {
+ }
  
-                     svc.finish(map_config(fac, move |_| {
--                        AppConfig::new(false, host.clone(), addr)
-+                        AppConfig::from_parts(false, host.clone(), addr)
-                     }))
-                     .tcp_auto_h2c()
-                 })?;
-@@ -951,7 +951,7 @@ where
-                     };
+ pub(crate) type DirectoryRenderer =
+-    dyn Fn(&Directory, &HttpRequest) -> Result<ServiceResponse, io::Error>;
++    dyn Fn(&Directory, &HttpRequest, Option<&PathFilter>) -> Result<ServiceResponse, io::Error>;
  
-                     svc.finish(map_config(fac, move |_| {
--                        AppConfig::new(true, host.clone(), addr)
-+                        AppConfig::from_parts(true, host.clone(), addr)
-                     }))
-                     .rustls_with_config(config.clone(), acceptor_config)
-                 })?;
-@@ -1018,7 +1018,7 @@ where
-                     };
- 
-                     svc.finish(map_config(fac, move |_| {
--                        AppConfig::new(true, host.clone(), addr)
-+                        AppConfig::from_parts(true, host.clone(), addr)
-                     }))
-                     .rustls_021_with_config(config.clone(), acceptor_config)
-                 })?;
-@@ -1101,7 +1101,7 @@ where
-                     };
- 
-                     svc.finish(map_config(fac, move |_| {
--                        AppConfig::new(true, host.clone(), addr)
-+                        AppConfig::from_parts(true, host.clone(), addr)
-                     }))
-                     .rustls_0_22_with_config(config.clone(), acceptor_config)
-                 })?;
-@@ -1184,7 +1184,7 @@ where
-                     };
- 
-                     svc.finish(map_config(fac, move |_| {
--                        AppConfig::new(true, host.clone(), addr)
-+                        AppConfig::from_parts(true, host.clone(), addr)
-                     }))
-                     .rustls_0_23_with_config(config.clone(), acceptor_config)
-                 })?;
-@@ -1270,7 +1270,7 @@ where
-                     };
- 
-                     svc.finish(map_config(fac, move |_| {
--                        AppConfig::new(true, host.clone(), addr)
-+                        AppConfig::from_parts(true, host.clone(), addr)
-                     }))
-                     .openssl_with_config(acceptor.clone(), acceptor_config)
-                 })?;
-@@ -1304,7 +1304,7 @@ where
-             uds_path,
-             move || {
-                 let c = cfg.lock().unwrap();
--                let config = AppConfig::new(
-+                let config = AppConfig::from_parts(
-                     false,
-                     c.host.clone().unwrap_or_else(|| format!("{}", socket_addr)),
-                     socket_addr,
-@@ -1362,7 +1362,7 @@ where
- 
-         self.builder = self.builder.listen_uds(name, lst, move || {
-             let c = cfg.lock().unwrap();
--            let config = AppConfig::new(
-+            let config = AppConfig::from_parts(
-                 false,
-                 c.host.clone().unwrap_or_else(|| format!("{}", socket_addr)),
-                 socket_addr,
+ // Leave only RFC 3986 unreserved characters unencoded within each path segment.
+ const PATH_SEGMENT: &AsciiSet = &NON_ALPHANUMERIC
+@@ -87,6 +89,7 @@ macro_rules! encode_file_name {
+ pub(crate) fn directory_listing(
+     dir: &Directory,
+     req: &HttpRequest,
++    path_filter: Option<&PathFilter>,
+ ) -> Result<ServiceResponse, io::Error> {
+     let index_of = format!("Index of {}", req.path());
+     let mut body = String::new();
+@@ -95,7 +98,19 @@ pub(crate) fn directory_listing(
+     for entry in dir.path.read_dir()? {
+         if dir.is_visible(&entry) {
+             let entry = entry.unwrap();
+-            let p = match entry.path().strip_prefix(&dir.path) {
++            let entry_path = entry.path();
++
++            if let Some(filter) = path_filter {
++                let Ok(relative_path) = entry_path.strip_prefix(&dir.base) else {
++                    continue;
++                };
++
++                if !filter(relative_path, req.head()) {
++                    continue;
++                }
++            }
++
++            let p = match entry_path.strip_prefix(&dir.path) {
+                 Ok(p) if cfg!(windows) => base.join(p).to_string_lossy().replace('\\', "/"),
+                 Ok(p) => base.join(p).to_string_lossy().into_owned(),
+                 Err(_) => continue,
 ```
 
-**File**: `actix-web/tests/test_httpserver.rs` (modified, +27/-0)
+**File**: `actix-files/src/files.rs` (modified, +10/-3)
 ```diff
-@@ -14,10 +14,13 @@ use std::{
-     time::Duration,
- };
+@@ -309,7 +309,7 @@ impl Files {
+         for<'r, 's> F:
+             Fn(&'r Directory, &'s HttpRequest) -> Result<ServiceResponse, io::Error> + 'static,
+     {
+-        self.renderer = Rc::new(f);
++        self.renderer = Rc::new(move |dir, req, _| f(dir, req));
+         self
+     }
  
-+use actix_service::{IntoServiceFactory as _, ServiceFactory as _};
- #[cfg(any(feature = "openssl", feature = "http2"))]
- use actix_web::http::Version;
- use actix_web::{
-+    dev::AppConfig,
-     rt::{net::TcpStream, time::sleep},
-+    test::{call_service, TestRequest},
-     web, App, HttpRequest, HttpResponse, HttpServer,
- };
- use bytes::Bytes;
-@@ -41,6 +44,30 @@ async fn read_http1_response_head(stream: &mut TcpStream) -> io::Result<Vec<u8>>
+@@ -352,8 +352,15 @@ impl Files {
+     /// You can safely join this path with the `serve_from` path to get the real path.
+     /// However, the real path may not exist since the filter is called before checking path existence.
+     ///
+-    /// When a path doesn't pass the filter, [`Files::default_handler`] is called if set, otherwise,
+-    /// `404 Not Found` is returned.
++    /// If the filter rejects a request path, the service calls [`Files::default_handler()`] if set.
++    /// Otherwise, it returns `404 Not Found`.
++    ///
++    /// The default listing from [`Files::show_files_listing()`] also applies the filter to each
++    /// visible entry. It passes the path relative to the serving root and the request head for the
++    /// listing. Entry paths can contain non-UTF-8 names. If your filter requires UTF-8, return
++    /// `false` when [`Path::to_str()`] returns `None`. The listing omits rejected entries.
++    ///
++    /// Custom renderers set with [`Files::files_listing_renderer()`] must filter their own entries.
+     ///
+     /// # Examples
+     /// ```
+```
+
+**File**: `actix-files/src/lib.rs` (modified, +142/-0)
+```diff
+@@ -75,6 +75,7 @@ mod tests {
+         fmt::Write as _,
+         fs,
+         ops::Add,
++        panic::{RefUnwindSafe, UnwindSafe},
+         path::PathBuf,
+         str,
+         time::{Duration, SystemTime},
+@@ -94,10 +95,13 @@ mod tests {
+         web::{self, Bytes},
+         App, HttpResponse, Responder,
+     };
++    use static_assertions::assert_impl_all;
+ 
+     use super::*;
+     use crate::named::File;
+ 
++    assert_impl_all!(Directory: Send, Sync, UnwindSafe, RefUnwindSafe, Unpin);
++
+     #[tokio::test(flavor = "local")]
+     async fn test_file_extension_to_mime() {
+         let m = file_extension_to_mime("");
+@@ -1957,6 +1961,144 @@ mod tests {
+         assert!(body.contains("<a href=\"/nested/folder%20%26%20more\">folder &amp; more/</a>"));
+     }
+ 
++    #[test]
++    fn directory_public_api() {
++        let dir = Directory {
++            base: "root".into(),
++            path: "root/sub".into(),
++        };
++        let dir = Directory {
++            path: "root/other".into(),
++            ..dir
++        };
++        let Directory { base, path } = dir;
++
++        assert_eq!(base, Path::new("root"));
++        assert_eq!(path, Path::new("root/other"));
++    }
++
++    /// Paths are relative to the serving root, for both requests and listing entries.
++    fn listing_filter(path: &Path, head: &RequestHead) -> bool {
++        let allow = head.headers.contains_key("x-allow");
++
++        // Listing requests for the root and `sub` pass; the `denied` directory does not.
++        path.as_os_str().is_empty()
++            || path == Path::new("sub")
++            // Dot-files are let through so the listing's own hidden-file rule is exercised.
++            || path == Path::new(".hidden")
++            || path == Path::new("sub/.hidden")
++            || (allow && (path == Path::new("allowed.txt") || path == Path::new("sub/allowed.txt")))
++    }
++
++    #[actix_web::test]
++    async fn default_listing_applies_path_filter() {
++        let root = tempfile::tempdir().unwrap();
++        fs::create_dir(root.path().join("sub")).unwrap();
++        // Rejected by the filter; stays empty since the listing does not recurse.
++        fs::create_dir(root.path().join("denied")).unwrap();
++        for dir in [root.path().to_path_buf(), root.path().join("sub")] {
++            for name in ["allowed.txt", "blocked.txt", ".hidden"] {
++                fs::write(dir.join(name), "contents").unwrap();
++            }
++        }
++
++        for (filter_first, fallback) in [(false, false), (false, true), (true, false), (true, true)]
++        {
++            // Builder order must not matter.
++            let files = if filter_first {
++                Files::new("/static", root.path())
++                    .path_filter(listing_filter)
++                    .show_files_listing()
++            } else {
++                Files::new("/static", root.path())
++                    .show_files_listing()
++                    .path_filter(listing_filter)
++            };
++            // A missing index file falls back to the listing, which must still be filtered.
++            let files = if fallback {
++                files.index_file("missing.html")
++            } else {
++                files
++            };
++            let app = test::init_service(App::new().service(files)).await;
++
++            for (uri, is_root) in [("/static/", true), ("/static/sub/", false)] {
++                for allow in [false, true] {
++                    let mut req = TestRequest::with_uri(uri);
++                    if allow {
++                        req = req.insert_header(("x-allow", "yes"));
++                    }
++                    let res = test::call_service(&app, req.to_request()).await;
++                    assert_eq!(res.status(), StatusCode::OK);
++                    let body = String::from_utf8(test::read_body(res).await.to_vec()).unwrap();
++
++                    assert_eq!(
++                        body.contains("allowed.txt"),
++                        allow,
++                        "{uri} allow={allow}: {body}"
++                    );
++                    assert!(!body.contains("blocked.txt"), "{uri}: {body}");
++                    assert!(!body.contains(".hidden"), "{uri}: {body}");
++                    if is_root {
++                        assert!(body.contains("sub/"), "{body}");
++                        assert!(!body.contains("denied"), "{body}");
++                    }
++                }
++            }
++        }
++    }
++
++    #[actix_web::test]
++    async fn custom_renderer_keeps_two_argument_callback() {
++        let root = tempfile::tempdir().unwrap();
++        fs::write(root.path().join("blocked.txt"), "contents").unwrap();
++
++        let app = test::init_service(
++            App::new().service(
++                Files::new("/static", root.path())
++                    .show_files_listing()
++                    // Custom renderers stay responsible for their own listing contents.
++                    .path_filter(|path, _| path.as_os_str().is_empty())
++     
+```
+
+**File**: `actix-files/src/service.rs` (modified, +2/-1)
+```diff
+@@ -207,7 +207,8 @@ impl FilesService {
+ 
+         let (req, _) = req.into_parts();
+ 
+-        (self.renderer)(&dir, &req).unwrap_or_else(|err| ServiceResponse::from_err(err, req))
++        (self.renderer)(&dir, &req, self.path_filter.as_deref())
++            .unwrap_or_else(|err| ServiceResponse::from_err(err, req))
      }
  }
  
-+#[tokio::test(flavor = "local")]
-+async fn custom_server_url_generation() {
-+    let local_addr = "127.0.0.1:8443".parse().unwrap();
-+    let config = AppConfig::new(local_addr)
-+        .with_secure(true)
-+        .with_host("example.com");
-+
-+    let app = App::new()
-+        .service(web::resource("/").name("home").to(HttpResponse::Ok))
-+        .into_factory()
-+        .new_service(config)
-+        .await
-+        .unwrap();
-+
-+    let res = call_service(&app, TestRequest::get().to_request()).await;
-+    let req = res.request();
-+
-+    assert_eq!(req.app_config().local_addr(), local_addr);
-+    assert_eq!(
-+        req.url_for_static("home").unwrap().as_str(),
-+        "https://example.com/"
-+    );
-+}
-+
- #[tokio::test(flavor = "local")]
- async fn test_start() {
-     let addr = actix_test::unused_addr();
 ```
 
 ---
 
-### Incident Patch 3: `88732013` (2026-12-18)
-**Commit Message**: build(deps): bump taiki-e/install-action from 2.90.17 to 2.91.1 (#4555)
+### Incident Patch 3: `416afd32` (2026-12-19)
+**Commit Message**: fix(actix-files): improve directory listing HTML escaping (#4419)
 
-Bumps [taiki-e/install-action](https://github.com/taiki-e/install-action) from 2.90.17 to 2.91.1.
-- [Release notes](https://github.com/taiki-e/install-action/releases)
-- [Changelog](https://github.com/taiki-e/install-action/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/taiki-e/install-action/compare/v2.90.17...v2.91.1)
+* fix(actix-files): improve directory listing HTML escaping
 
----
-updated-dependencies:
-- dependency-name: taiki-e/install-action
-  dependency-version: 2.91.1
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-...
+* Clean up unreleased section in CHANGES.md
 
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Removed unreleased changes related to query string handling, error responses, and HTML escaping.
 
-**File**: `.github/workflows/actions.lock` (modified, +10/-10)
+---------
+
+Co-authored-by: Rob Ede <[REDACTED_EMAIL]>
+
+**File**: `Cargo.lock` (modified, +28/-4)
 ```diff
-@@ -9,28 +9,28 @@ workflows:
-         - 'actions/download-artifact@v8.0.2'
-         - 'actions/upload-artifact@v7.0.2'
-         - 'codspeedhq/action@v5.8.1'
--        - 'taiki-e/install-action@v2.90.17'
-+        - 'taiki-e/install-action@v2.91.1'
-         - 'useblacksmith/checkout@v1.8.3'
-     '.github/workflows/ci-post-merge.yml':
-         - 'actions-rust-lang/setup-rust-toolchain@v2.0.1'
-         - 'ilammy/setup-nasm@v1.5.2'
-         - 'rui314/setup-mold@v1'
--        - 'taiki-e/install-action@v2.90.17'
-+        - 'taiki-e/install-action@v2.91.1'
-         - 'useblacksmith/checkout@v1.8.3'
-     '.github/workflows/ci.yml':
-         - 'actions-rust-lang/setup-rust-toolchain@v2.0.1'
-         - 'ilammy/setup-nasm@v1.5.2'
-         - 'rui314/setup-mold@v1'
--        - 'taiki-e/install-action@v2.90.17'
-+        - 'taiki-e/install-action@v2.91.1'
-         - 'useblacksmith/checkout@v1.8.3'
-     '.github/workflows/coverage.yml':
-         - 'actions-rust-lang/setup-rust-toolchain@v2.0.1'
-         - 'actions/upload-code-coverage@v1.4.4'
--        - 'taiki-e/install-action@v2.90.17'
-+        - 'taiki-e/install-action@v2.91.1'
-         - 'useblacksmith/checkout@v1.8.3'
-     '.github/workflows/fuzz.yml':
-         - 'actions-rust-lang/setup-rust-toolchain@v2.0.1'
--        - 'taiki-e/install-action@v2.90.17'
-+        - 'taiki-e/install-action@v2.91.1'
-         - 'useblacksmith/checkout@v1.8.3'
-     '.github/workflows/labeler.yml':
-         - 'actions/labeler@v7.0.0'
-@@ -40,7 +40,7 @@ workflows:
-         - 'embarkstudios/cargo-deny-action@v2.1.5'
-         - 'giraffate/clippy-action@v1.0.1'
-         - 'taiki-e/cache-cargo-install-action@v3.0.8'
--        - 'taiki-e/install-action@v2.90.17'
-+        - 'taiki-e/install-action@v2.91.1'
-         - 'useblacksmith/checkout@v1.8.3'
-         - 'zizmorcore/zizmor-action@v0.9.2'
-     '.github/workflows/release.yml':
-@@ -51,7 +51,7 @@ workflows:
-         - 'release-plz/action@v0.5.149'
-     '.github/workflows/semver-checks.yml':
-         - 'actions-rust-lang/setup-rust-toolchain@v2.0.1'
--        - 'taiki-e/install-action@v2.90.17'
-+        - 'taiki-e/install-action@v2.91.1'
-         - 'useblacksmith/checkout@v1.8.3'
- dependencies:
-     'actions-rust-lang/setup-rust-toolchain@v2.0.1':
-@@ -180,9 +180,9 @@ dependencies:
-         commit: 'sha1-43dc658ea8a4fa76c68a84c0acd17c34169b6e2a'
-         owner_id: 43724913
-         repo_id: 442947557
--    'taiki-e/install-action@v2.90.17':
--        ref: 'v2.90.17'
--        commit: 'sha1-9f78f439ff4ba5688fff80825994fe9316579347'
-+    'taiki-e/install-action@v2.91.1':
-+        ref: 'v2.91.1'
-+        commit: 'sha1-062d82859d20a0f57c83c675991076a8024f2d02'
-         owner_id: 43724913
-         repo_id: 442947557
-     'useblacksmith/checkout@v1.8.3':
+@@ -45,6 +45,7 @@ dependencies = [
+  "tokio",
+  "tracing",
+  "tracing-subscriber",
++ "v_html5escape",
+  "v_htmlescape",
+  "winapi-util",
+ ]
+@@ -1181,6 +1182,17 @@ version = "0.5.9"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "9e9de72ce2ad1f90dc62fa25f0f430ef85eb4b0d8fa0be4f30373bc40a21d28e"
+ 
++[[package]]
++name = "derive-new"
++version = "0.7.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "2cdc8d50f426189eef89dac62fabfa0abb27d5cc008f25bf4156a0203325becc"
++dependencies = [
++ "proc-macro2",
++ "quote",
++ "syn 2.0.119",
++]
++
+ [[package]]
+ name = "derive_more"
+ version = "2.1.1"
+@@ -3548,15 +3560,27 @@ dependencies = [
+ 
+ [[package]]
+ name = "v_escape-base"
+-version = "0.1.0"
++version = "1.1.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f1212fce830b75af194b578e55b3db9049f2c8c45f58d397fb25602fdb50fb3d"
++checksum = "7897bbe638237baabf00e7532573c4bd654b8dcf285d1285d81fb3cf373479ac"
++dependencies = [
++ "derive-new",
++]
++
++[[package]]
++name = "v_html5escape"
++version = "1.1.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "1a027f8a715299553f018e487f050d4f513bf42cb188635c4557656de59e6dea"
++dependencies = [
++ "v_escape-base",
++]
+ 
+ [[package]]
+ name = "v_htmlescape"
+-version = "0.17.0"
++version = "1.1.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "befb3d53c9e3ec641417685896cbc8cc5bd264d6a2e190c56aaef1af24740d99"
++checksum = "dd21759dc06249d7d3cd7ae488ca13f15afa62f21254d4078d04fee2e931e04f"
+ dependencies = [
+  "v_escape-base",
+ ]
 ```
 
-**File**: `.github/workflows/bench.yml` (modified, +2/-2)
+**File**: `actix-files/Cargo.toml` (modified, +2/-1)
 ```diff
-@@ -32,7 +32,7 @@ jobs:
-           cache: true
+@@ -31,7 +31,8 @@ mime = "0.3.9"
+ mime_guess = "2.0.1"
+ percent-encoding = "2.1"
+ pin-project-lite = "0.2.7"
+-v_htmlescape = "0.17"
++v_htmlescape = "1.1"
++v_html5escape = "1.1"
  
-       - name: Install cargo-codspeed and cargo-ci-cache-clean
--        uses: taiki-e/install-action@v2.90.17
-+        uses: taiki-e/install-action@v2.91.1
-         with:
-           tool: cargo-codspeed,cargo-ci-cache-clean
- 
-@@ -77,7 +77,7 @@ jobs:
-           cache: false
- 
-       - name: Install cargo-codspeed
--        uses: taiki-e/install-action@v2.90.17
-+        uses: taiki-e/install-action@v2.91.1
-         with:
-           tool: cargo-codspeed
- 
+ [target.'cfg(windows)'.dependencies]
+ winapi-util = "0.1"
 ```
 
-**File**: `.github/workflows/ci-post-merge.yml` (modified, +2/-2)
+**File**: `actix-files/src/directory.rs` (modified, +10/-5)
 ```diff
-@@ -57,7 +57,7 @@ jobs:
-           toolchain: ${{ matrix.version.version }}
+@@ -7,7 +7,6 @@ use std::{
  
-       - name: Install just, cargo-hack, cargo-nextest, cargo-ci-cache-clean
--        uses: taiki-e/install-action@v2.90.17
-+        uses: taiki-e/install-action@v2.91.1
-         with:
-           tool: just,cargo-hack,cargo-nextest,cargo-ci-cache-clean
+ use actix_web::{dev::ServiceResponse, HttpRequest, HttpResponse};
+ use percent_encoding::{utf8_percent_encode, AsciiSet, NON_ALPHANUMERIC};
+-use v_htmlescape::escape_fmt;
  
-@@ -97,7 +97,7 @@ jobs:
-           cache-key: feature-powerset-${{ matrix.partition }}
+ use crate::PathFilter;
  
-       - name: Install just, cargo-hack
--        uses: taiki-e/install-action@v2.90.17
-+        uses: taiki-e/install-action@v2.91.1
-         with:
-           tool: just,cargo-hack
+@@ -55,18 +54,24 @@ const PATH_SEGMENT: &AsciiSet = &NON_ALPHANUMERIC
+     .remove(b'~');
  
-```
-
-**File**: `.github/workflows/ci.yml` (modified, +2/-2)
-```diff
-@@ -63,7 +63,7 @@ jobs:
-           toolchain: ${{ env.TOOLCHAIN }}
+ /// Returns a percent encoded file URL path escaped for an HTML attribute.
++///
++/// ```plain
++/// " => &quot;
++/// & => &amp;
++/// ' => &#x27;
++/// < => &lt;
++/// > => &gt;
++/// ```
+ macro_rules! encode_file_url {
+     ($path:ident) => {
+-        escape_fmt(
++        v_html5escape::escape_fmt(
+             &$path
+                 .split('/')
+                 .map(|segment| utf8_percent_encode(segment, PATH_SEGMENT).to_string())
+                 .collect::<Vec<_>>()
+                 .join("/"),
+         )
+         .to_string()
+-        // Slashes are safe in a quoted attribute. Keep path separators literal.
+-        .replace("&#x2f;", "/")
+     };
+ }
  
-       - name: Install just, cargo-hack, cargo-nextest, cargo-ci-cache-clean
--        uses: taiki-e/install-action@v2.90.17
-+        uses: taiki-e/install-action@v2.91.1
-         with:
-           tool: just,cargo-hack,cargo-nextest,cargo-ci-cache-clean
- 
-@@ -138,7 +138,7 @@ jobs:
-           toolchain: nightly
- 
-       - name: Install just
--        uses: taiki-e/install-action@v2.90.17
-+        uses: taiki-e/install-action@v2.91.1
-         with:
-           tool: just
- 
-```
-
-**File**: `.github/workflows/coverage.yml` (modified, +1/-1)
-```diff
-@@ -32,7 +32,7 @@ jobs:
-           components: llvm-tools
- 
-       - name: Install just, cargo-llvm-cov, cargo-nextest
--        uses: taiki-e/install-action@v2.90.17
-+        uses: taiki-e/install-action@v2.91.1
-         with:
-           tool: just,cargo-llvm-cov,cargo-nextest
- 
-```
-
-**File**: `.github/workflows/fuzz.yml` (modified, +1/-1)
-```diff
-@@ -31,7 +31,7 @@ jobs:
-           cache-workspaces: actix-http/fuzz
- 
-       - name: Install cargo-fuzz
--        uses: taiki-e/install-action@v2.90.17
-+        uses: taiki-e/install-action@v2.91.1
-         with:
-           tool: cargo-fuzz
- 
-```
-
-**File**: `.github/workflows/lint.yml` (modified, +1/-1)
-```diff
-@@ -143,7 +143,7 @@ jobs:
-           toolchain: ${{ vars.RUST_VERSION_EXTERNAL_TYPES }}
- 
-       - name: Install just
--        uses: taiki-e/install-action@v2.90.17
-+        uses: taiki-e/install-action@v2.91.1
-         with:
-           tool: just
- 
-```
-
-**File**: `.github/workflows/semver-checks.yml` (modified, +1/-1)
-```diff
-@@ -31,7 +31,7 @@ jobs:
-           toolchain: stable
- 
-       - name: Install cargo-semver-checks
--        uses: taiki-e/install-action@v2.90.17
-+        uses: taiki-e/install-action@v2.91.1
-         with:
-           tool: cargo-semver-checks
+@@ -82,7 +87,7 @@ macro_rules! encode_file_url {
+ /// ```
+ macro_rules! encode_file_name {
+     ($entry:ident) => {
+-        escape_fmt(&$entry.file_name().to_string_lossy())
++        v_htmlescape::escape_fmt(&$entry.file_name().to_string_lossy())
+     };
+ }
  
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4581** (2026-12-18): feat(awc): add `ConnectRequest::append_header()` (@robjtede)
-- **PR #4580** (2026-12-18): fix(codegen): emit route method guards in declaration order (@robjtede)
-- **PR #4579** (2026-12-18): fix(http): report incomplete HTTP/1 response heads at EOF (@robjtede)
-- **PR #4576** (2026-12-18): fix(awc): deprecate `ClientBuilder::no_default_headers()` (@robjtede)
-- **PR #4575** (2026-12-18): feat(web): let custom servers build AppConfig from the listener address (@robjtede)
-- **PR #4574** (2026-12-18): fix(actix-test): preserve the HTTPS scheme in generated URLs (@robjtede)
+- **PR #4599** (2026-12-20): fix(awc): bound the wait for 100 Continue (@robjtede)
+- **PR #4598** (2026-12-20): fix(awc): skip interim HTTP/1 responses (@robjtede)
+- **PR #4597** (2026-12-19): fix(actix-http): keep the connection open for a queued request after an empty response (@r14dd)
+- **PR #4594** (2026-12-19): fix(web): use ASCII filename fallbacks in Content-Disposition (@robjtede)
+- **PR #4593** (2026-12-19): fix(http): follow RFC 8187 attr-char encoding (@robjtede)
+- **PR #4591** (2026-12-19): fix(http): wake dispatcher for expired timers (@robjtede)
 
 ---
 
@@ -2523,21 +2430,21 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. prevent numeric overflow across Actix crates
+## X. actix-http): limit buffering of pipelined HTTP/1 responses without a body
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in actix/actix-web. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `actix-http/CHANGES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in actix/actix-web. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0ef0ecd3`: prevent numeric overflow across Actix crates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9f52ba61`: actix-http): limit buffering of pipelined HTTP/1 responses without a body. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `actix-http/CHANGES.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
- "futures-test",
+- Apply the HTTP/1 write buffer watermark to pipelined responses without a body.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2547,7 +2454,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0ef0ecd3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9f52ba61` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

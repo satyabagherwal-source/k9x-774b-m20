@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T05:41:41.481Z",
+  "last_updated": "2026-12-20T05:57:02.030Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-20T04:44:02.853Z",
@@ -708,7 +708,7 @@
       "staged_for_review": 1
     },
     "apache-shardingsphere-learnings.md": {
-      "processed_at": "2026-12-15T04:14:39.508Z",
+      "processed_at": "2026-12-20T05:56:59.916Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -868,7 +868,7 @@
       "staged_for_review": 1
     },
     "actix-actix-web-learnings.md": {
-      "processed_at": "2026-12-18T14:13:52.737Z",
+      "processed_at": "2026-12-20T05:56:54.878Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2858,7 +2858,7 @@
       "staged_for_review": 0
     },
     "hf-pyannote-speaker-diarization-community-1-learnings.md": {
-      "processed_at": "2026-12-14T14:27:54.209Z",
+      "processed_at": "2026-12-20T05:56:58.809Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5118,7 +5118,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 12327,
+  "total_dossiers_evaluated": 12330,
   "total_canonical_promoted": 1104,
-  "total_staged_for_review": 9072
+  "total_staged_for_review": 9074
 }

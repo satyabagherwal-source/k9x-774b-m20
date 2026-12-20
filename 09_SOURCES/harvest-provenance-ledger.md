@@ -20568,3 +20568,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-black-forest-labs-flux-3-image-klein` | `https://huggingface.co/black-forest-labs/flux-3-image-klein` | `hf-black-f` | Multi-dimensional audit evidence | 2026-12-20T05:41:20.824Z |
 | `learn-github-software-mansion-react-native-reanimated` | `https://github.com/software-mansion/react-native-reanimated` | `93ba8fda` | Multi-dimensional audit evidence | 2026-12-20T05:41:28.806Z |
 | `learn-github-chaos-mesh-chaos-mesh` | `https://github.com/chaos-mesh/chaos-mesh` | `b419fb9a` | Multi-dimensional audit evidence | 2026-12-20T05:41:31.259Z |
+| `learn-huggingface-pyannote-speaker-diarization-community-1` | `https://huggingface.co/pyannote/speaker-diarization-community-1` | `hf-pyannot` | Multi-dimensional audit evidence | 2026-12-20T05:56:34.085Z |
+| `learn-github-actix-actix-web` | `https://github.com/actix/actix-web` | `1ff7db5e` | Multi-dimensional audit evidence | 2026-12-20T05:56:37.513Z |
+| `learn-github-apache-shardingsphere` | `https://github.com/apache/shardingsphere` | `8aeecc15` | Multi-dimensional audit evidence | 2026-12-20T05:56:49.991Z |

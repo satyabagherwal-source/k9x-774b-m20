@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-20T05:41:35.507Z",
-    "lastVerified": "2026-12-20T05:41:35.507Z",
+    "lastChecked": "2026-12-20T05:56:54.505Z",
+    "lastVerified": "2026-12-20T05:56:54.505Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -145,8 +145,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-20T04:57:05.779Z",
-    "lastVerified": "2026-12-20T04:57:05.779Z",
+    "lastChecked": "2026-12-20T05:56:45.102Z",
+    "lastVerified": "2026-12-20T05:56:45.102Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1560,9 +1560,9 @@
   "build-trust-ockam": {
     "name": "ockam",
     "officialUrl": "https://github.com/build-trust/ockam",
-    "lastChecked": "2026-12-19T23:12:26.659Z",
+    "lastChecked": "2026-12-20T05:56:40.358Z",
     "revisionIdentifier": "0435d8d7",
-    "lastVerified": "2026-12-19T23:12:26.659Z"
+    "lastVerified": "2026-12-20T05:56:40.358Z"
   },
   "valeriansaliou-sonic": {
     "name": "sonic",
@@ -2304,9 +2304,9 @@
   "kubeedge-kubeedge": {
     "name": "kubeedge",
     "officialUrl": "https://github.com/kubeedge/kubeedge",
-    "lastChecked": "2026-12-19T02:30:14.054Z",
+    "lastChecked": "2026-12-20T05:56:38.307Z",
     "revisionIdentifier": "116fd32b",
-    "lastVerified": "2026-12-19T02:30:14.054Z"
+    "lastVerified": "2026-12-20T05:56:38.307Z"
   },
   "mitmproxy-mitmproxy": {
     "name": "mitmproxy",
@@ -3094,9 +3094,9 @@
   "akveo-react-native-ui-kitten": {
     "name": "react-native-ui-kitten",
     "officialUrl": "https://github.com/akveo/react-native-ui-kitten",
-    "lastChecked": "2026-12-16T21:11:48.401Z",
+    "lastChecked": "2026-12-20T05:56:35.478Z",
     "revisionIdentifier": "e73dce62",
-    "lastVerified": "2026-12-16T21:11:48.401Z"
+    "lastVerified": "2026-12-20T05:56:35.478Z"
   },
   "beclab-olares": {
     "name": "beclab/Olares",
@@ -4418,14 +4418,14 @@
     "officialUrl": "https://github.com/actix/actix-web",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-18T14:13:33.072Z",
-    "lastVerified": "2026-12-18T14:13:33.072Z",
+    "lastChecked": "2026-12-20T05:56:35.007Z",
+    "lastVerified": "2026-12-20T05:56:35.007Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-actix-actix-web",
-    "contentHash": "3f9ae5c150cc1e15b2c2b37c31f0933d1d619a2d0bc3b3a24e48d83f3c89b9b8",
+    "contentHash": "e22ec790b5ebf7d1736bff469706a361414832e22bceae9e9ecf02bcbfafcfa5",
     "promotedRulesCount": 1,
-    "recentFixesCount": 17,
+    "recentFixesCount": 10,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -5628,14 +5628,14 @@
     "officialUrl": "https://github.com/apache/shardingsphere",
     "sourceType": "github",
     "technology": "Java",
-    "lastChecked": "2026-12-18T23:56:24.322Z",
-    "lastVerified": "2026-12-18T23:56:24.322Z",
+    "lastChecked": "2026-12-20T05:56:47.671Z",
+    "lastVerified": "2026-12-20T05:56:47.671Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-apache-shardingsphere",
-    "contentHash": "42a2d59dadc60df4722c20a8b47a9d2c7c57e8f750a92a800af4e82fd74a2845",
+    "contentHash": "d16afa64d65cedf049dd924c28781c5cbf14ab2bce07392556fa4fc35808e2b3",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -8954,12 +8954,12 @@
     "officialUrl": "https://huggingface.co/pyannote/speaker-diarization-community-1",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-14T14:27:15.206Z",
-    "lastVerified": "2026-12-14T14:27:15.206Z",
+    "lastChecked": "2026-12-20T05:56:32.719Z",
+    "lastVerified": "2026-12-20T05:56:32.719Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-pyannote-speaker-diarization-community-1",
-    "contentHash": "db063dae9d100c04d6b443f96e07e070c5b69f6827c6ac51f1059b3c44f072f3",
+    "contentHash": "1d25e7f41f70124a43646318d97fbe1b9e0332ddd4eae84753464d0bbd091d83",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

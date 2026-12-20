@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-20T05:41:40.713Z",
+  "last_updated": "2026-12-20T05:57:01.097Z",
   "total_records": 4502,
   "domains": {
     "A": {
@@ -12018,8 +12018,8 @@
       "title": "Technical Construction Intelligence: actix/actix-web Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-actix-actix-web-technical-construction-intelligence-actix-actix-web-core-invaria.md",
       "repository": "actix/actix-web",
-      "content_hash": "75c87e5bb3bc6b6122b69fecd3ffa001525e7f20d80d875c219470d0e9cd127b",
-      "created_at": "2026-12-18T14:13:35.911Z"
+      "content_hash": "64789e552df2cf61ff951766d20481518bea11bfccf65a231abca4081f9a9547",
+      "created_at": "2026-12-20T05:56:38.609Z"
     },
     "domain_intelligence-architecture-intelligence-dkhamsing-open-source-ios-apps-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dkhamsing-open-source-ios-apps-core-invariants",
@@ -12087,8 +12087,8 @@
       "title": "Technical Construction Intelligence: actix-actix-web-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-actix-actix-web-learnings-technical-construction-intelligence-actix-actix-web-le.md",
       "repository": "actix-actix-web-learnings",
-      "content_hash": "daa80a3d92ef516face9cde4c7b82fc99499df8f937cb8a73bc74a15e62467f9",
-      "created_at": "2026-12-18T14:13:55.278Z"
+      "content_hash": "f420e9a21ab2ff6c6eb48a633058568d4021d74924d96fe55ad49527cc23832a",
+      "created_at": "2026-12-20T05:56:57.858Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf-core-i": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf-core-i",
@@ -21761,8 +21761,8 @@
       "title": "Research & Knowledge Intelligence: pyannote/speaker-diarization-community-1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-pyannote-speaker-diarization-community-1-research-knowledge-intelligence-pyan.md",
       "repository": "pyannote/speaker-diarization-community-1",
-      "content_hash": "87b8d238e1c53a14203a3251a942a5879739e2e9feb5d755daeccebaffdc53f0",
-      "created_at": "2026-12-14T14:27:51.233Z"
+      "content_hash": "1251b405efad885579f55fb081af1f31c3491a13d01c90fbbc1cd2833d4869aa",
+      "created_at": "2026-12-20T05:56:34.663Z"
     },
     "domain_intelligence-architecture-intelligence-flox-flox-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-flox-flox-core-invariants",
@@ -21830,8 +21830,8 @@
       "title": "Research & Knowledge Intelligence: hf-pyannote-speaker-diarization-community-1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-pyannote-speaker-diarization-community-1-learnings-research-knowledge-intelli.md",
       "repository": "hf-pyannote-speaker-diarization-community-1-learnings",
-      "content_hash": "ac450a7d70df2b880f991f7f92c6992eeaa1a213189bfcb9833d4f5b0f2d202f",
-      "created_at": "2026-12-14T14:27:54.582Z"
+      "content_hash": "432b7eba03741d2a875fbec112a735c7e65ae474aa9df458cb48bf1602fc8944",
+      "created_at": "2026-12-20T05:56:59.364Z"
     },
     "domain_intelligence-research-knowledge-intelligence-meta-models-muse-spark-open-816b-a42b-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-meta-models-muse-spark-open-816b-a42b-core-invar",
@@ -25265,8 +25265,8 @@
       "title": "Research & Knowledge Intelligence: apache/shardingsphere Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-apache-shardingsphere-research-knowledge-intelligence-apache-shardingsphere-core.md",
       "repository": "apache/shardingsphere",
-      "content_hash": "c399f6aad25dfea08e277710e472cca0fed3b943c845dbda607f3d7cad454290",
-      "created_at": "2026-12-16T09:47:14.582Z"
+      "content_hash": "9c44133ac4d5f885bcb504ef3ae1acd28b3f38ff84120dd98151ee7e9ed53db1",
+      "created_at": "2026-12-20T05:56:51.004Z"
     },
     "domain_intelligence-architecture-intelligence-metrolistgroup-metrolist-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-metrolistgroup-metrolist-learnings-core-invariants",
@@ -25292,8 +25292,8 @@
       "title": "Research & Knowledge Intelligence: apache-shardingsphere-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-apache-shardingsphere-learnings-research-knowledge-intelligence-apache-shardings.md",
       "repository": "apache-shardingsphere-learnings",
-      "content_hash": "b56c97226aec27c4e8042aabf92b6ed8d9ade0ea8f9ea173e78b22dc7bf7e74a",
-      "created_at": "2026-12-14T00:12:35.619Z"
+      "content_hash": "e7e095727e8891dd899b51888344237d376ab45ac530c4f97a3abbf446db3673",
+      "created_at": "2026-12-20T05:57:01.097Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liconstudio-minimax-h3-vbvr-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liconstudio-minimax-h3-vbvr-core-invariants",

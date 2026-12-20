@@ -1555,8 +1555,8 @@
     "sourceUrl": "https://huggingface.co/pyannote/speaker-diarization-community-1",
     "sourceVersion": "hf-pyannote-speaker-diarization-community-1",
     "license": "Open-Source",
-    "contentHash": "db063dae9d100c04d6b443f96e07e070c5b69f6827c6ac51f1059b3c44f072f3",
-    "lastHarvestedAt": "2026-12-14T14:27:50.912Z",
+    "contentHash": "1d25e7f41f70124a43646318d97fbe1b9e0332ddd4eae84753464d0bbd091d83",
+    "lastHarvestedAt": "2026-12-20T05:56:34.085Z",
     "learningId": "learn-huggingface-pyannote-speaker-diarization-community-1"
   },
   "hf-meta-models-muse-spark-open-816b-a42b": {
@@ -4873,10 +4873,10 @@
     "repository": "apache/shardingsphere",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/shardingsphere",
-    "sourceVersion": "ccf73bdb",
+    "sourceVersion": "8aeecc15",
     "license": "Apache-2.0",
-    "contentHash": "42a2d59dadc60df4722c20a8b47a9d2c7c57e8f750a92a800af4e82fd74a2845",
-    "lastHarvestedAt": "2026-12-18T23:56:25.717Z",
+    "contentHash": "d16afa64d65cedf049dd924c28781c5cbf14ab2bce07392556fa4fc35808e2b3",
+    "lastHarvestedAt": "2026-12-20T05:56:49.991Z",
     "learningId": "learn-github-apache-shardingsphere"
   },
   "sharkdp-pastel": {
@@ -5193,10 +5193,10 @@
     "repository": "actix/actix-web",
     "platform": "github",
     "sourceUrl": "https://github.com/actix/actix-web",
-    "sourceVersion": "acd54cfe",
+    "sourceVersion": "1ff7db5e",
     "license": "Apache-2.0",
-    "contentHash": "3f9ae5c150cc1e15b2c2b37c31f0933d1d619a2d0bc3b3a24e48d83f3c89b9b8",
-    "lastHarvestedAt": "2026-12-18T14:13:35.024Z",
+    "contentHash": "e22ec790b5ebf7d1736bff469706a361414832e22bceae9e9ecf02bcbfafcfa5",
+    "lastHarvestedAt": "2026-12-20T05:56:37.513Z",
     "learningId": "learn-github-actix-actix-web"
   },
   "wix-react-native-ui-lib": {
