@@ -21,8 +21,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-20T07:33:09.758Z",
-    "lastVerified": "2026-12-20T07:33:09.758Z",
+    "lastChecked": "2026-12-20T08:51:34.572Z",
+    "lastVerified": "2026-12-20T08:51:34.572Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-20T08:30:38.102Z",
-    "lastVerified": "2026-12-20T08:30:38.102Z",
+    "lastChecked": "2026-12-20T08:51:34.581Z",
+    "lastVerified": "2026-12-20T08:51:34.581Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -2509,9 +2509,9 @@
   "rosenpass-rosenpass": {
     "name": "rosenpass",
     "officialUrl": "https://github.com/rosenpass/rosenpass",
-    "lastChecked": "2026-12-20T01:51:08.368Z",
+    "lastChecked": "2026-12-20T08:51:29.608Z",
     "revisionIdentifier": "e8356f65",
-    "lastVerified": "2026-12-20T01:51:08.368Z"
+    "lastVerified": "2026-12-20T08:51:29.608Z"
   },
   "volcengine-minecontext": {
     "name": "MineContext",
@@ -3102,12 +3102,12 @@
     "lastVerified": "2026-12-20T05:56:35.478Z"
   },
   "beclab-olares": {
-    "name": "beclab/Olares",
+    "name": "Olares",
     "officialUrl": "https://github.com/beclab/Olares",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-19T04:58:22.161Z",
-    "lastVerified": "2026-12-19T04:58:22.161Z",
+    "lastChecked": "2026-12-20T08:51:27.136Z",
+    "lastVerified": "2026-12-20T08:51:27.136Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-beclab-olares",
@@ -3116,7 +3116,8 @@
     "recentFixesCount": 2,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "2d56743a"
   },
   "liyupi-yu-ai-agent": {
     "name": "yu-ai-agent",
@@ -3799,9 +3800,9 @@
   "ritz078-transform": {
     "name": "transform",
     "officialUrl": "https://github.com/ritz078/transform",
-    "lastChecked": "2026-12-16T23:29:17.702Z",
+    "lastChecked": "2026-12-20T08:51:24.601Z",
     "revisionIdentifier": "ff755793",
-    "lastVerified": "2026-12-16T23:29:17.702Z"
+    "lastVerified": "2026-12-20T08:51:24.601Z"
   },
   "dosco-graphjin": {
     "name": "graphjin",
@@ -5132,9 +5133,9 @@
   "ekzhang-rustpad": {
     "name": "rustpad",
     "officialUrl": "https://github.com/ekzhang/rustpad",
-    "lastChecked": "2026-12-18T17:21:49.460Z",
+    "lastChecked": "2026-12-20T08:51:19.572Z",
     "revisionIdentifier": "54e4a938",
-    "lastVerified": "2026-12-18T17:21:49.460Z"
+    "lastVerified": "2026-12-20T08:51:19.572Z"
   },
   "hf-meta-llama-llama-2-7b-chat-hf": {
     "name": "meta-llama/Llama-2-7b-chat-hf",
@@ -6363,9 +6364,9 @@
   "netflix-dynomite": {
     "name": "dynomite",
     "officialUrl": "https://github.com/Netflix/dynomite",
-    "lastChecked": "2026-12-19T02:30:19.006Z",
+    "lastChecked": "2026-12-20T08:51:32.076Z",
     "revisionIdentifier": "2046b05e",
-    "lastVerified": "2026-12-19T02:30:19.006Z"
+    "lastVerified": "2026-12-20T08:51:32.076Z"
   },
   "graphprotocol-graph-node": {
     "name": "graph-node",
@@ -9408,9 +9409,9 @@
   "melnixdev-seo-crawl-audit": {
     "name": "seo-crawl-audit",
     "officialUrl": "https://github.com/MelnixDev/seo-crawl-audit",
-    "lastChecked": "2026-12-14T17:47:32.223Z",
+    "lastChecked": "2026-12-20T08:51:22.111Z",
     "revisionIdentifier": "2b08f4c7",
-    "lastVerified": "2026-12-14T17:47:32.223Z"
+    "lastVerified": "2026-12-20T08:51:22.111Z"
   },
   "github-copilotforxcode": {
     "name": "CopilotForXcode",
