@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-20T15:16:59.878Z",
+  "last_updated": "2026-12-20T15:34:32.197Z",
   "total_records": 4528,
   "domains": {
     "A": {
@@ -10343,8 +10343,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "6ad938351352ebdd218d18b6cf3657f38063db65d24207aedf6d62c7acbe6e9b",
-      "created_at": "2026-12-20T15:16:59.878Z"
+      "content_hash": "5a089af1a864bb2f6ab903288a8d5e63d701c894e12aaffd0a56cf8c6b1da806",
+      "created_at": "2026-12-20T15:34:32.197Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -11261,8 +11261,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "ee267baddfeb6b5580c072f9147506b30dcbdef8512bac0f1ba09f9e632c09ce",
-      "created_at": "2026-12-20T15:16:57.322Z"
+      "content_hash": "d0f1613e9ddaee8dfba39729bb7011afccdc2fed60986fabbc494150e5932fa0",
+      "created_at": "2026-12-20T15:34:29.269Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -18144,8 +18144,8 @@
       "title": "Technical Construction Intelligence: react/metro Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-metro-technical-construction-intelligence-react-metro-core-invariants.md",
       "repository": "react/metro",
-      "content_hash": "a215f7a281f9cfbe0b1f8763b4261f4ac1494544d8008b3936adb65dfb115da0",
-      "created_at": "2026-12-17T04:33:25.487Z"
+      "content_hash": "f66639bfc5d2e0924ceb9639a9d655be9ab5479a6e32f5ce2f80fb3cb73d5d02",
+      "created_at": "2026-12-20T15:34:20.174Z"
     },
     "domain_intelligence-research-knowledge-intelligence-google-vit-base-patch16-224-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-google-vit-base-patch16-224-core-invariants",
@@ -18213,8 +18213,8 @@
       "title": "Technical Construction Intelligence: react-metro-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-metro-learnings-technical-construction-intelligence-react-metro-learnings-.md",
       "repository": "react-metro-learnings",
-      "content_hash": "915764847e1dcff1ec046b336d3a6ec9826961278b957289c16db914d3e3b56e",
-      "created_at": "2026-12-17T04:33:40.054Z"
+      "content_hash": "e7bd6e81d2c4d5baab3304de2dd4245518dc4b5ea0db493c62f3890b852fcb96",
+      "created_at": "2026-12-20T15:34:26.414Z"
     },
     "domain_intelligence-research-knowledge-intelligence-baai-bge-base-en-v1-5-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-baai-bge-base-en-v1-5-core-invariants",

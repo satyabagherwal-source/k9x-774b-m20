@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-3N5T",
-    "timestamp": "2026-12-18T14:29:15.137Z",
-    "repository": "CohereLabs/cohere-transcribe-2.0-nano",
-    "learningId": "learn-huggingface-coherelabs-cohere-transcribe-2-0-nano",
-    "contentHash": "47b8b218dc34d0decbe77653f7cda35e88553ec0931a072aea23fc77b45b84e5",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-3CJZ",
     "timestamp": "2026-12-18T14:57:01.007Z",
     "repository": "jesdga/Qwen4-35B-A3B-Basalt",
@@ -7492,6 +7477,21 @@
     "contentHash": "3fca19492ce68bb3d227b92e0b2d8eaee1b74752a843eb0d85d6bca3fb33ef44",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-B0UZ",
+    "timestamp": "2026-12-20T15:34:19.163Z",
+    "repository": "react/metro",
+    "learningId": "learn-github-react-metro",
+    "contentHash": "1a543ebd4687c33206aef95939ae41c15cd9686a8ad5a796b701a69632b8911b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

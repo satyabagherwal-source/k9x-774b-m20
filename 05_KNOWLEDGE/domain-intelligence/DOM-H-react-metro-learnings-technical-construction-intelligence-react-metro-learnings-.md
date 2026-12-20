@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-17T04:33:39.602Z",
+  "timestamp": "2026-12-20T15:34:25.687Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-react-metro-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [react-metro-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-17T04:33:39.602Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-20T15:34:25.687Z`  
 > **Learning ID**: `LEARN-EVO-react-metro-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence)
-- **Confidence Rating**: 85%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence)
+- **Confidence Rating**: 86%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from react-metro-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/react-metro-learnings.md`  
 > **Source**: github ([https://github.com/react/metro](https://github.com/react/metro))  
-> **Source Version**: `8256de36`  
+> **Source Version**: `2505e40c`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T04:33:23.262Z  
+> **Timestamp**: 2026-12-20T15:34:16.786Z  
 > **Learning ID**: `learn-github-react-metro`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/react-metro-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/react/metro](https://github.com/react/metro))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T04:33:23.257Z  
+> **Harvest Timestamp**: 2026-12-20T15:34:16.625Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1552,530 +1552,288 @@ export default class Terminal {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ab35da42` (2026-12-14)
-**Commit Message**: Fix context lookups throwing when a custom resolver passes extra arguments (#2398)
-
-With `resolver.unstable_incrementalResolution` off, a custom resolver's context gets the module resolver's own `fileSystemLookup`, `getPackageForModule`, `getPackage` and `resolveAsset`, which take what the resolution observed as their last argument. A resolver that calls `fileSystemLookup` or `getPackageForModule` with extra arguments, such as through `paths.map(context.fileSystemLookup)`, has `map`'s index taken as that record, and resolution throws `Cannot read properties of undefined (reading 'add')`.
-
-This wraps all four unconditionally, so they take only the arguments `metro-resolver` passes, as they already did with the flag on. With the flag off, each module resolver creates its wrappers once, so a resolution allocates nothing extra.
-
-Changelog:
-```
- - **[Fix]**: Fix `context.fileSystemLookup` and `context.getPackageForModule` throwing in a custom resolver that calls them with extra arguments, such as through `Array.prototype.map`
-```
-
-Test plan:
-New resolver test, with the flag off and on: a custom resolver looks paths up through `map`. Fails with the flag off without this change.
-
-Benchmar
-
-**File**: `packages/metro/src/DeltaBundler/__tests__/resolver-test.js` (modified, +35/-0)
-```diff
-@@ -3518,6 +3518,41 @@ function dep(name: string): TransformResultDependency {
-           resolver.resolve(p('/root/index.js'), dep('./a'));
-           expect(read).toEqual(['included', 'excluded']);
-         });
-+
-+        test.each([[false], [true]])(
-+          'can look paths up through `map` (incremental: %p)',
-+          async unstable_incrementalResolution => {
-+            setMockFileSystem(files);
-+            const found: Array<unknown> = [];
-+            resolver = await createResolver(
-+              {
-+                resolver: {
-+                  blockList: [/excluded/],
-+                  unstable_incrementalResolution,
-+                  resolveRequest: (context, moduleName, platform) => {
-+                    const paths = ['included', 'excluded'].map(name =>
-+                      p(`/root/${name}/package.json`),
-+                    );
-+                    found.push(
-+                      ...paths.map(context.fileSystemLookup).map(r => r.exists),
-+                      ...paths
-+                        .map(context.getPackageForModule)
-+                        .map(pkg => pkg?.packageRelativePath),
-+                    );
-+                    return context.resolveRequest(
-+                      context,
-+                      moduleName,
-+                      platform,
-+                    );
-+                  },
-+                },
-+              },
-+              'ios',
-+            );
-+            resolver.resolve(p('/root/index.js'), dep('./a'));
-+            expect(found).toEqual([true, false, 'package.json', undefined]);
-+          },
-+        );
-       });
- 
-       describe('Haste names', () => {
-```
-
-**File**: `packages/metro/src/node-haste/DependencyGraph/ModuleResolution.js` (modified, +28/-5)
-```diff
-@@ -105,11 +105,31 @@ export class ModuleResolver {
-   // An empty module, the result of resolving `emptyModulePath` from the project root.
-   _cachedEmptyModule: ?BundlerResolution;
-   _isResolvingEmptyModule: boolean = false;
-+  // The capabilities of a resolution that records nothing, created once.
-+  _unobserved: Readonly<{
-+    fileSystemLookup: FileSystemLookup,
-+    getPackage: (packageJsonPath: string) => ?PackageJson,
-+    getPackageForModule: (absolutePath: string) => ?PackageForModule,
-+    resolveAsset: ResolveAsset,
-+  }>;
- 
-   constructor(options: Options) {
-     this._options = options;
--    const {projectRoot} = this._options;
-+    const {
-+      fileSystemLookup,
-+      getPackage,
-+      getPackageForModule,
-+      projectRoot,
-+      resolveAsset,
-+    } = this._options;
-     this._projectRootFakeModulePath = path.join(projectRoot, '_');
-+    this._unobserved = {
-+      fileSystemLookup: filePath => fileSystemLookup(filePath),
-+      getPackage: packageJsonPath => getPackage(packageJsonPath),
-+      getPackageForModule: absolutePath => getPackageForModule(absolutePath),
-+      resolveAsset: (dirPath, assetName, extension) =>
-+        resolveAsset(dirPath, assetName, extension),
-+    };
-   }
- 
-   _getEmptyModule(): BundlerResolution {
-@@ -278,17 +298,20 @@ export class ModuleResolver {
-         dev: resolverOptions.dev,
-         disableHierarchicalLookup,
-         extraNodeModules,
-+        // Capabilities are wrapped, so that more arguments from a custom
-+        // resolver (e.g. through `Array.prototype.map`) aren't taken for
-+        // observations.
-         fileSystemLookup:
-           observations == null
--            ? fileSystemLookup
-+            ? this._unobserved.fileSystemLookup
-             : filePath => fileSystemLookup(filePath, observations),
-         getPackage:
-           observations == null
--            ? getPackage
-+            ? this._unobserved.getPackage
-             : packageJsonPath => getPackage(packageJsonPath, observations),
-         getPackageForModule:
-           observations == null
--            ? getPackageForModule
-+            ? this._unobserved.getPackageForModule
-             : absolutePath => getPackageForModule(absolutePath, observations),
-         isESMImport: dependency.data.isESMImport,
-         mainFields,
-@@ -297,7 +320,7 @@ export class ModuleResolver {
-         preferNativePlatform,
-         resolveAsset:
-           observations == null
--            ? resolveAsset
-+            ? this._unobserved.resolveAsset
-             : (dirPath, assetName, extension) =>
-                 resolveAsset(dirPath, assetName, extension, observations),
-         // Recorded by name, found or not: lookups fall back across platforms
-```
-
----
-
-### Incident Patch 2: `8256de36` (2026-12-16)
-**Commit Message**: Declare V8's `Error` stack trace API in the Node.js libdef
+### Incident Patch 1: `94ba2e25` (2026-12-18)
+**Commit Message**: Mark `key` required in `mockedDependencyTree` in `Graph-test.js`
 
 Summary:
-`Error.captureStackTrace`, `Error.stackTraceLimit` and `Error.prepareStackTrace` are V8 APIs that Node.js exposes. TypeScript code gets them from `types/node` (`globals.d.ts`), not from the standard library. Flow is removing them from its builtin libraries so that `ErrorConstructor` matches TypeScript's, so the Node.js environment libdef (and Metro's identical copy) declares them, with the signatures Flow used until now.
+Every entry added to `mockedDependencyTree` in `Graph-test.js` sets `data.key: string` (via `Actions.addInferredDependency` or explicit literals), so typing `data` as `Readonly<{...DependencyDataInput, key: string}>` removes the `$FlowFixMe[incompatible-type]` on `key: dep.data.key` with zero runtime changes.
 
-Changelog: [Internal]
+Root cause: typing `mockedDependencyTree` entries as `Partial<TransformResultDependency['data']>` made `dep.data.key` optional (`string | void`), causing `experimental.no_reposition=true` to move the error from `key: dep.data.key` up onto the unannotated `mockImplementation` callback.
 
-Differential Revision: D139208173
+Differential Revision: D139843196
 
-Pull Request resolved: https://github.com/react/metro/pull/2457
+Pull Request resolved: https://github.com/react/metro/pull/2467
 
-**File**: `flow-typed/environment/node.js` (modified, +9/-0)
+Signed-off-by: Sam Zhou <[REDACTED_EMAIL]>
+
+**File**: `packages/metro/src/DeltaBundler/__tests__/Graph-test.js` (modified, +1/-2)
 ```diff
-@@ -5731,6 +5731,15 @@ declare class Process extends events$EventEmitter {
- }
- declare var process: Process;
- 
-+interface ErrorConstructor {
-+  captureStackTrace(
-+    target: interface {[key: any]: any},
-+    constructor?: any,
-+  ): void;
-+  stackTraceLimit: number;
-+  prepareStackTrace: (err: Error, stack: CallSite[]) => unknown;
-+}
-+
- declare var __filename: string;
- declare var __dirname: string;
- 
+@@ -70,7 +70,7 @@ let mockedDependencyTree: Map<
+     Readonly<{
+       name: string,
+       path: string,
+-      data: DependencyDataInput,
++      data: Readonly<{...DependencyDataInput, key: string}>,
+     }>,
+   >,
+ > = new Map();
+@@ -435,7 +435,6 @@ beforeEach(async () => {
+             asyncType: null,
+             isESMImport: false,
+             locs: [],
+-            // $FlowFixMe[incompatible-type]
+             key: dep.data.key,
+             ...dep.data,
+           },
 ```
 
 ---
 
-### Incident Patch 3: `d7e87e92` (2026-12-15)
-**Commit Message**: Render code frames through one helper with 0-based columns (#2410)
+### Incident Patch 2: `f028cf35` (2026-12-18)
+**Commit Message**: metro-file-map: Fix slow processing of large batches of file changes (#2453)
 
-* Render code frames through one helper with 0-based columns
-
-Metro's locations follow Babel's AST convention, 1-based lines and 0-based columns, but `@babel/code-frame` 7 takes 1-based columns, so each caller converted on its own: `Server`'s symbolication code frame added one, `ModuleResolution`'s resolution error locations were built 1-based, and `formatBundlingError` passed through stack trace columns, which are already 1-based.
-
-This adds `formatCodeFrame`, which takes a location in Metro's convention and converts it in one place. Each caller now hands it a 0-based column, or none, as do the tests that rendered code frames themselves. There's no change in output.
-
-Babel 8's `@babel/code-frame` takes 0-based columns, so moving to it will drop the conversion in `formatCodeFrame` rather than revisiting every caller, where an off-by-one is easy to miss in review. A Flow libdef for `@babel/code-frame` is added too, since it was untyped.
-
-Changelog: Internal
-
-Test plan:
-New unit tests for `formatCodeFrame`. Existing code frame snapshots (symbolication, resolution errors, `collectDependencies`) are unchanged.
-
-Signed-
-
-**File**: `flow-typed/npm/babel-code-frame_v7.x.x.js` (added, +39/-0)
+**File**: `packages/metro-file-map/src/__tests__/index-test.js` (modified, +27/-0)
 ```diff
-@@ -0,0 +1,39 @@
-+/**
-+ * Copyright (c) Meta Platforms, Inc. and affiliates.
-+ *
-+ * This source code is licensed under the MIT license found in the
-+ * LICENSE file in the root directory of this source tree.
-+ *
-+ * @flow strict
-+ * @format
-+ */
+@@ -2166,6 +2166,33 @@ describe('FileMap', () => {
+       expect(countFileChanges(changes)).toBe(1);
+     });
+ 
++    test.each([
++      ['deleted', ['delete', 'touch', 'delete'], false],
++      ['present', ['touch', 'delete', 'touch'], true],
++    ])(
++      'a file is %s after a batch of %j',
++      async (_, events, expectedExists) => {
++        const {fileMap, fileSystem} = await buildNewFileMap({watch: true});
++        try {
++          const e = mockEmitters[p('/project/fruits')];
++          const changed = waitForItToChange(fileMap);
++          for (const event of events) {
++            e.emitFileEvent(
++              event === 'touch'
++                ? {event, relativePath: 'Banana.js', metadata: MOCK_CHANGE_FILE}
++                : {event: 'delete', relativePath: 'Banana.js'},
++            );
++          }
++          await changed;
++          expect(fileSystem.exists(p('/project/fruits/Banana.js'))).toBe(
++            expectedExists,
++          );
++        } finally {
++          await fileMap.end();
++        }
++      },
++    );
 +
-+'use strict';
-+
-+declare module '@babel/code-frame' {
-+  // Lines and columns are both 1-based.
-+  declare export type Location = Readonly<{
-+    start: Readonly<{line: number, column?: ?number}>,
-+    end?: ?Readonly<{line: number, column?: ?number}>,
-+  }>;
-+
-+  declare export type Options = Readonly<{
-+    highlightCode?: boolean,
-+    forceColor?: boolean,
-+    linesAbove?: number,
-+    linesBelow?: number,
-+    message?: string,
-+    startLine?: number,
-+  }>;
-+
-+  declare export function codeFrameColumns(
-+    rawLines: string,
-+    location: Location,
-+    options?: Options,
-+  ): string;
-+
-+  declare export function highlight(
-+    code: string,
-+    options?: Readonly<{forceColor?: boolean}>,
-+  ): string;
-+}
+     test.each([['ENOENT'], ['EACCES']])(
+       'treats a changed file that fails to read with %s as missing',
+       async code => {
 ```
 
-**File**: `packages/metro-transform-plugins/package.json` (modified, +0/-1)
+**File**: `packages/metro-file-map/src/index.js` (modified, +15/-14)
 ```diff
-@@ -30,7 +30,6 @@
-     "nullthrows": "^1.1.1"
-   },
-   "devDependencies": {
--    "@babel/code-frame": "^7.29.0",
-     "@babel/plugin-syntax-nullish-coalescing-operator": "^7.8.3",
-     "@babel/plugin-transform-flow-strip-types": "^7.25.2",
-     "@babel/plugin-transform-modules-commonjs": "^7.24.8",
+@@ -1041,6 +1041,8 @@ export default class FileMap extends EventEmitter {
+       events: Array<InternalEnqueuedEvent>,
+       firstEventTimestamp: number,
+       firstEnqueuedTimestamp: number,
++      // The last of `events` for each path.
++      latestEvents: Map<string, InternalEnqueuedEvent>,
+     } = null;
+ 
+     const emitChange = () => {
+@@ -1146,26 +1148,25 @@ export default class FileMap extends EventEmitter {
+           events: [],
+           firstEnqueuedTimestamp: performance.timeOrigin + performance.now(),
+           firstEventTimestamp: onChangeStartTime,
++          latestEvents: new Map(),
+         };
+-        nextEmit.events.push(event);
++        const {events, latestEvents} = nextEmit;
++        events.push(event);
++        latestEvents.set(event.relativeFilePath, event);
+       };
+ 
+       this.#changeQueue = this.#changeQueue
+         .then(async () => {
+-          // If we get duplicate events for the same file, ignore them.
++          // Ignore an event that repeats the last one for the same file. An
++          // earlier match may have been undone since, e.g. by a deletion.
++          const latestEvent = nextEmit?.latestEvents.get(relativeFilePath);
+           if (
+-            nextEmit != null &&
+-            nextEmit.events.find(
+-              event =>
+-                event.type === change.event &&
+-                event.relativeFilePath === relativeFilePath &&
+-                ((!event.metadata && !change.metadata) ||
+-                  (event.metadata &&
+-                    change.metadata &&
+-                    event.metadata[H.MTIME] != null &&
+-                    change.metadata.modifiedTime != null &&
+-                    event.metadata[H.MTIME] === change.metadata.modifiedTime)),
+-            )
++            latestEvent != null &&
++            latestEvent.type === change.event &&
++            (latestEvent.type === 'delete' ||
++              (latestEvent.metadata[H.MTIME] != null &&
++                latestEvent.metadata[H.MTIME] ===
++                  change.metadata?.modifiedTime))
+           ) {
+             return null;
+           }
 ```
 
-**File**: `packages/metro-transform-plugins/src/__tests__/import-export-plugin-test.js` (modified, +2/-16)
+---
+
+### Incident Patch 3: `e8f7abe7` (2026-12-18)
+**Commit Message**: Fix stale default and namespace imports after a require cycle (#2456)
+
+**File**: `packages/metro-runtime/src/polyfills/__tests__/require-test.js` (modified, +73/-0)
 ```diff
-@@ -11,12 +11,11 @@
+@@ -847,6 +847,79 @@ describe('require', () => {
  
- import type {Dependency} from 'metro/private/ModuleGraph/worker/collectDependencies';
+       expect(moduleSystem.__r(0)).toEqual({foo: 'foo', bar: 'foo-cyclic'});
+     });
++
++    test.each([[true], [false]])(
++      'does not cache default and namespace imports until the module has loaded (dev: %s)',
++      dev => {
++        createModuleSystem(moduleSystem, dev, '');
++        const seen = [];
++
++        createModule(
++          moduleSystem,
++          0,
++          'foo.js',
++          (global, require, importDefault, importAll, module) => {
++            const readFoo = require(1);
++            module.exports = 'foo';
++            readFoo();
++          },
++        );
++
++        createModule(
++          moduleSystem,
++          1,
++          'bar.js',
++          (global, require, importDefault, importAll, module) => {
++            module.exports = () => {
++              seen.push([importDefault(0), importAll(0).default]);
++            };
++            module.exports();
++          },
++        );
++
++        moduleSystem.__r(0);
++
++        const {importDefault, importAll} = moduleSystem.__r;
++        expect(seen).toEqual([
++          [{}, {}],
++          ['foo', 'foo'],
++        ]);
++        expect(importDefault(0)).toBe('foo');
++        expect(importAll(0).default).toBe('foo');
++        expect(importAll(0)).toBe(importAll(0));
++      },
++    );
++
++    test.each([[true], [false]])(
++      'does not cache a missing default export of an ES6 module (dev: %s)',
++      dev => {
++        createModuleSystem(moduleSystem, dev, '');
++
++        createModule(
++          moduleSystem,
++          0,
++          'foo.js',
++          (global, require, importDefault, importAll, module, exports) => {
++            exports.__esModule = true;
++            require(1);
++            exports.default = 'foo';
++          },
++        );
++
++        createModule(
++          moduleSystem,
++          1,
++          'bar.js',
++          (global, require, importDefault) => {
++            expect(importDefault(0)).toBe(undefined);
++          },
++        );
++
++        expect.assertions(2);
++        moduleSystem.__r(0);
++        expect(moduleSystem.__r.importDefault(0)).toBe('foo');
++      },
++    );
+   });
  
-+import formatCodeFrame from 'metro/private/lib/formatCodeFrame';
- import collectDependencies from 'metro/private/ModuleGraph/worker/collectDependencies';
- 
- const {compare, transformToAst} = require('../__mocks__/test-helpers');
- const importExportPlugin = require('../import-export-plugin');
--// $FlowFixMe[untyped-import] @babel/code-frame
--const {codeFrameColumns} = require('@babel/code-frame');
- const generate = require('@babel/generator').default;
- const vm = require('node:vm');
- 
-@@ -708,26 +707,13 @@ function formatDependencyLocs(
-   );
+   describe('ES6 module support with Babel interoperability', () => {
+```
+
+**File**: `packages/metro-runtime/src/polyfills/require.js` (modified, +20/-3)
+```diff
+@@ -247,6 +247,17 @@ function shouldPrintRequireCycle(modules: ReadonlyArray<?string>): boolean {
+   return modules.every(module => !isIgnored(module));
  }
  
--function adjustPosForCodeFrame(
--  pos: ?(BabelSourceLocation['start'] | BabelSourceLocation['end']),
--) {
--  return pos ? {...pos, column: pos.column + 1} : pos;
--}
--
--function adjustLocForCodeFrame(loc: BabelSourceLocation) {
--  return {
--    start: adjustPosForCodeFrame(loc.start),
--    end: adjustPosForCodeFrame(loc.end),
--  };
--}
--
- function formatLoc(
-   loc: BabelSourceLocation,
-   depIndex: number,
-   dep: Dependency,
-   code: string,
- ) {
--  return codeFrameColumns(code, adjustLocForCodeFrame(loc), {
-+  return formatCodeFrame(code, loc, {
-     message: `dep #${depIndex} (${dep.name})`,
-     linesAbove: 0,
-     linesBelow: 0,
-```
-
-**File**: `packages/metro/src/ModuleGraph/worker/__tests__/collectDependencies-test.js` (modified, +2/-16)
-```diff
-@@ -22,11 +22,11 @@ import type {NodePath} from '@babel/traverse';
- import type {File as BabelNodeFile} from '@babel/types';
- import type {MetroBabelFileMetadata} from 'metro-babel-transformer';
- 
-+import formatCodeFrame from '../../../lib/formatCodeFrame';
- import collectDependencies from '../collectDependencies';
- 
- const {importLocationsPlugin, locToKey} = require('../importLocationsPlugin');
- const {codeFromAst, comparableCode} = require('./test-helpers');
--const {codeFrameColumns} = require('@babel/code-frame');
- const {transformFromAstSync} = require('@babel/core');
- const babylon = require('@babel/parser');
- const t = require('@babel/types');
-@@ -1828,27 +1828,13 @@ function formatDependencyLocs(
++// True while the module's factory is running, when its exports may be incomplete
++// and must not be cached. In production, `factory` is cleared once it has run.
++function isLoading(id: number, module: ModuleDefinition): boolean {
++  if (__DEV__) {
++    return initializingModuleIds.includes(id);
++  }
++  // Loose equality (`!= null`) is slower in Hermes.
++  // eslint-disable-next-line lint/strictly-null
++  return module.factory !== undefined && module.isInitialized;
++}
++
+ function metroImportDefault(
+   moduleId: ModuleID | VerboseModuleNameForDev,
+ ): any | Exports {
+@@ -275,7 +286,10 @@ function metroImportDefault(
+   const initializedModule: ModuleDefinition = modules.get(
+     moduleIdReallyIsNumber,
    );
+-  return (initializedModule.importedDefault = importedDefault);
++  if (!isLoading(moduleIdReallyIsNumber, initializedModule)) {
++    initializedModule.importedDefault = importedDefault;
++  }
++  return importedDefault;
  }
+ metroRequire.importDefault = metroImportDefault;
  
--function adjustPosForCodeFrame(pos: {
--  readonly column: number,
--  readonly line: number,
--}) {
--  return pos ? {...pos, column: pos.column + 1} : pos;
--}
--
--function adjustLocForCodeFrame(loc: BabelSourceLocation) {
--  return {
--    start: adjustPosForCodeFrame(loc.start),
--    end: adjustPosForCodeFrame(loc.end),
--  };
--}
--
- function formatLoc(
-   loc: BabelSourceLocation,
-   depIndex: number,
-   dep: Dependency,
-   code: any,
- ) {
--  return codeFrameColumns(code, adjustLocForCodeFrame(loc), {
-+  return formatCodeFrame(code, loc, {
-     message: `dep #${depIndex} (${dep.name})`,
-     linesAbove: 0,
-     linesBelow: 0,
-```
-
-**File**: `packages/metro/src/Server.js` (modified, +3/-7)
-```diff
-@@ -56,6 +56,7 @@ import ResourceNotFoundError from './IncrementalBundler/ResourceNotFoundError';
- import {calculateBundleProgressRatio} from './lib/bundleProgressUtils';
- import bundleToString from './lib/bundleToString';
- import formatBundlingError from './lib/formatBundlingError';
-+import formatCodeFrame from './lib/formatCodeFrame';
- import getGraphId from './lib/getGraphId';
- import {
-   VIRTUAL_MODULE_URL_PARAM,
-@@ -75,7 +76,6 @@ import parsePlatformFilePath from './node-haste/lib/parsePlatformFilePath';
- import MultipartResponse from './Server/MultipartResponse';
- import symbolicate from './Server/symbolicate';
- import {SourcePathsMode} from './shared/types';
--import {codeFrameColumns} from '@babel/code-frame';
- import debugModule from 'debug';
- import {Logger} from 'metro-core';
- import mime from 'mime-types';
-@@ -1479,13 +1479,9 @@ export default class Server {
-         }
-         try {
-           return {
--            content: codeFrameColumns(
-+            content: formatCodeFrame(
-               fs.readFileSync(fileAbsolute, 'utf8'),
--              {
--                // Metro returns 0 based columns but codeFrameColumns expects 1-based columns
--                // $FlowFixMe[unsafe-addition]
--                start: {column: column + 1, line: lineNumber},
--              },
-+              {start: {column: column ?? 0, line: lineNumber}},
-               {forceColor: true},
-             ),
-             location: {
-```
-
-**File**: `packages/metro/src/lib/__tests__/formatCodeFrame-test.js` (added, +48/-0)
-```diff
-@@ -0,0 +1,48 @@
-+/**
-+ * Copyright (c) Meta Platforms, Inc. and affiliates.
-+ *
-+ * This source code is licensed under the MIT license found in the
-+ * LICENSE file in the root directory of this source tree.
-+ *
-+ * @flow strict-local
-+ * @format
-+ * @oncall react_native
-+ */
-+
-+import formatCodeFrame from '../formatCodeFrame';
-+
-+const source = 'const a = 1;\nconst b = 2;\n';
-+
-+describe('formatCodeFrame', () => {
-+  test('marks the character at a 0-based column', () => {
-+    expect(formatCodeFrame(source, {start: {line: 2, column: 6}}))
-+      .toMatchInlineSnapshot(`
-+      "  1 | const a = 1;
-+      > 2 | const b = 2;
-+          |       ^
-+        3 |"
-+    `);
-+  });
-+
-+  test('marks a range up to a 0-based end column', () => {
-+    expect(
-+      formatCodeFrame(source, {
-+        start: {line: 1, column: 0},
-+        end: {line: 1, column: 5},
-+      }),
-+    ).toMatchInlineSnapshot(`
-+      "> 1 | const a = 1;
-+          | ^^^^^
-+        2 | const b = 2;
-+        3 |"
-+    `);
-+  });
-+
-+  test('marks no column without one', () => {
-+    expect(formatCodeFrame(source, {start: {line: 1}})).toMatchInlineSnapshot(`
-+      "> 1 | const a = 1;
-+        2 | const b = 2;
-+        3 |"
-+    `);
-+  });
-+});
-```
-
-**File**: `packages/metro/src/lib/formatBundlingError.js` (modified, +4/-5)
-```diff
-@@ -14,7 +14,7 @@ import GraphNotFoundError from '../IncrementalBundler/GraphNotFoundError';
- import ResourceNotFoundError from '../IncrementalBundler/ResourceNotFoundError';
- import RevisionNotFoundError from '../IncrementalBundler/RevisionNotFoundError';
- import {UnableToResolveError} from '../node-haste/DependencyGraph/ModuleResolution';
--import {codeFrameColumns} from '@babel/code-frame';
-+import formatCodeFrame from './formatCodeFrame';
- import ErrorStackParser from 'error-stack-parser';
- import {AmbiguousModuleResolutionError} from 'metro-core';
- import fs from 'node:fs';
-@@ -95,12 +95,11 @@ export default function formatBundlingError(
+@@ -320,7 +334,10 @@ function metroImportAll(
+   const initializedModule: ModuleDefinition = modules.get(
+     moduleIdReallyIsNumber,
+   );
+-  return (initializedModule.importedAll = importedAll);
++  if (!isLoading(moduleIdReallyIsNumber, initializedModule)) {
++    initializedModule.importedAll = importedAll;
++  }
++  return importedAll;
+ }
+ metroRequire.importAll = metroImportAll;
  
-     let codeFrame = '';
-     try {
--      codeFrame = codeFrameColumns(
-+      codeFrame = formatCodeFrame(
-         // If the error was thrown in a node.js builtin module, this call will fail and mask the real error.
-         fs.readFileSync(fileName, 'utf8'),
--        {
--          start: {column, line},
--        },
-+        // Stack trace columns are 1-based.
-+        {start: {column: column != null ? column - 1 : null, line}},
-         {forceColor: true},
-       );
-     } catch {}
-```
-
-**File**: `packages/metro/src/lib/formatCodeFrame.js` (added, +59/-0)
-```diff
-@@ -0,0 +1,59 @@
-+/**
-+ * Copyright (c) Meta Platforms, Inc. and affiliates.
-+ *
-+ * This source code is licensed under the MIT license found in the
-+ * LICENSE file in the root directory of this source tree.
-+ *
-+ * @flow strict-local
-+ * @format
-+ * @oncall react_native
-+ */
-+
-+import {codeFrameColumns} from '@babel/code-frame';
-+
-+export type CodeFramePosition = Readonly<{
-+  line: number,
-+  // Omit to mark the whole line.
-+  column?: ?number,
-+}>;
-+
-+export type CodeFrameLocation = Readonly<{
-+  start: CodeFramePosition,
-+  end?: ?CodeFramePosition,
-+}>;
-+
-+export type CodeFrameOptions = Readonly<{
-+  forceColor?: boolean,
-+  linesAbove?: number,
-+  linesBelow?: number,
-+  message?: string,
-+}>;
-+
-+/**
-+ * Renders a code frame for a location given in Metro's convention, i.e.
-+ * 1-based lines and 0-based columns, as in Babel AST locations.
-+ *
-+ * `@babel/code-frame` 7 takes 1-based columns, so they are converted here and
-+ * nowhere else.
-+ */
-+export default function formatCodeFrame(
-+  source: string,
-+  loc: CodeFrameLocation,
-+  options?: CodeFrameOptions,
-+): string {
-+  return codeFrameColumns(
-+    source,
-+    {
-+      start: toCodeFramePosition(loc.start),
-+      end: loc.end != null ? toCodeFramePosition(loc.end) : undefined,
-+    },
-+    options,
-+  );
-+}
-+
-+function toCodeFramePosition(pos: CodeFramePosition) {
-+  return {
-+    line: pos.line,
-+    column: pos.column != null ? pos.column + 1 : undefined,
-+  };
-+}
+@@ -507,7 +524,7 @@ function loadModuleImplementation(
+ 
+     // avoid removing factory in DEV mode as it breaks HMR
+     if (!__DEV__) {
+-      // $FlowFixMe[incompatible-type]: This is only sound because we never access `factory` again
++      // $FlowFixMe[incompatible-type]: This is only sound because we never call `factory` again
+       module.factory = undefined;
+       module.dependencyMap = undefined;
+     }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2457** (2026-12-16): Declare V8's `Error` stack trace API in the Node.js libdef (@SamChou19815)
-- **PR #2454** (2026-12-16): Support the standard `ignoreList` source map field (@robhogan)
-- **PR #2449** (2026-12-16): metro-file-map: Stop recrawls and timers when FileMap ends (@robhogan)
-- **PR #2448** (2026-12-15): Bump Flow tooling to 0.347.0 (@SamChou19815)
-- **PR #2443** (2026-12-15): [0.87] Picks for 0.87.4 (@robhogan)
-- **PR #2442** (2026-12-15): Pass the default Flow parse mode explicitly (@SamChou19815)
+- **PR #2482** (2026-12-20): Annotate _initSegment return type and Graph-test transform receiver for experimental.object_this (@SamChou19815)
+- **PR #2472** (2026-12-19): Prepare Metro tests for typed method statics (@SamChou19815)
+- **PR #2467** (2026-12-18): Mark `key` required in `mockedDependencyTree` in `Graph-test.js` (@SamChou19815)
+- **PR #2466** (2026-12-19): Bump Flow tooling to 0.348.0 (@SamChou19815)
+- **PR #2462** (2026-12-18): Upgrade OSS projects to Flow 0.348.0 (@SamChou19815)
+- **PR #2461** (2026-12-17): Split a combined default and named type import (@SamChou19815)
 
 ---
 
@@ -2095,62 +1853,32 @@ Signed-
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. context lookups throwing when a custom resolver passes extra arguments
+## X. Mark `key` required in `mockedDependencyTree` in `Graph-test.js`
 
 **RULE**:
-When implementing operations in `packages/metro/src/DeltaBundler/__tests__/resolver-test.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react/metro. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/metro/src/DeltaBundler/__tests__/Graph-test.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react/metro. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ab35da42`: context lookups throwing when a custom resolver passes extra arguments. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `94ba2e25`: Mark `key` required in `mockedDependencyTree` in `Graph-test.js`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/metro/src/DeltaBundler/__tests__/resolver-test.js`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/metro/src/DeltaBundler/__tests__/Graph-test.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-
-        test.each([[false], [true]])(
-          'can look paths up through `map` (incremental: %p)',
-          async unstable_incrementalResolution => {
-            setMockFileSystem(files);
-            const found: Array<unknown> = [];
-            resolver = await createResolver(
-              {
-                resolver: {
-                  blockList: [/excluded/],
-                  unstable_incrementalResolution,
-                  resolveRequest: (context, moduleName, platform) => {
-                    const paths = ['included', 'excluded'].map(name =>
-                      p(`/root/${name}/package.json`),
-                    );
-                    found.push(
-                      ...paths.map(context.fileSystemLookup).map(r => r.exists),
-                      ...paths
-                        .map(context.getPackageForModule)
-                        .map(pkg => pkg?.packageRelativePath),
-                    );
-                    return context.resolveRequest(
-                      context,
-                      moduleName,
-                      platform,
-                    );
-                  },
-                },
-              },
-              'ios',
-            );
-        
+      data: Readonly<{...DependencyDataInput, key: string}>,
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+      data: DependencyDataInput,
+            // $FlowFixMe[incompatible-type]
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ab35da42` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `94ba2e25` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

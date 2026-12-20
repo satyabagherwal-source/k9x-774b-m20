@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-20T15:17:00.296Z",
+  "last_updated": "2026-12-20T15:34:32.645Z",
   "total_verified_learnings": 9372,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38807,
+  "total_items": 38809,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "6ad938351352ebdd218d18b6cf3657f38063db65d24207aedf6d62c7acbe6e9b",
+      "content_hash": "5a089af1a864bb2f6ab903288a8d5e63d701c894e12aaffd0a56cf8c6b1da806",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T15:16:59.878Z"
+      "persisted_at": "2026-12-20T15:34:32.197Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "1ae96fb148138dc7673cb164b6f2d39e165884075aba3f7fa1b2f97c42cba37b",
+      "content_hash": "98cb0d8886c06b6afe83ced067b45d0ce5b2b56e7feaae0e06d4d56676ac7362",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T15:17:00.296Z"
+      "persisted_at": "2026-12-20T15:34:32.645Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "ee267baddfeb6b5580c072f9147506b30dcbdef8512bac0f1ba09f9e632c09ce",
+      "content_hash": "d0f1613e9ddaee8dfba39729bb7011afccdc2fed60986fabbc494150e5932fa0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T15:16:57.322Z"
+      "persisted_at": "2026-12-20T15:34:29.269Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "bf342933ae952589eb8c79c2f9284b0bea93bae766b946805f4441d2d8d94fcd",
+      "content_hash": "a3a8dff831863680933e034fdd36dfd4897df8528db6e6b285928859d71581c1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T15:16:57.757Z"
+      "persisted_at": "2026-12-20T15:34:29.723Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -240971,8 +240971,8 @@
       "slug": "react-metro",
       "platform": "github",
       "source_url": "https://github.com/react/metro",
-      "source_version": "8256de36",
-      "content_hash": "6a255f48de84e517a046dfef0f1b69a8a1be174d1684570f051418007f3f0a4d",
+      "source_version": "2505e40c",
+      "content_hash": "1a543ebd4687c33206aef95939ae41c15cd9686a8ad5a796b701a69632b8911b",
       "dossier_path": "07_PROJECT_LEARNING/react-metro-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/react-metro-learnings.md",
       "promoted_rules": [
@@ -241050,6 +241050,11 @@
           "number": 14537,
           "title": "context lookups throwing when a custom resolver passes extra arguments",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15150,
+          "title": "Mark `key` required in `mockedDependencyTree` in `Graph-test.js`",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -241057,7 +241062,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T04:33:24.523Z",
+      "verified_at": "2026-12-20T15:34:18.572Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241099,10 +241104,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-metro-technical-construction-intelligence-react-metro-core-invariants.md",
       "title": "Technical Construction Intelligence: react/metro Core Invariants",
       "repository": "react/metro",
-      "source_version": "8256de36",
-      "content_hash": "a215f7a281f9cfbe0b1f8763b4261f4ac1494544d8008b3936adb65dfb115da0",
+      "source_version": "2505e40c",
+      "content_hash": "f66639bfc5d2e0924ceb9639a9d655be9ab5479a6e32f5ce2f80fb3cb73d5d02",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T04:33:25.487Z"
+      "persisted_at": "2026-12-20T15:34:20.174Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-react-metro": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-react-metro",
@@ -241111,10 +241116,10 @@
       "relative_path": "08_VERIFICATION/react-metro-verification-protocol-empirical-defect-shield-for-react-metro.md",
       "title": "Verification Protocol: Empirical Defect Shield for react/metro",
       "repository": "react/metro",
-      "source_version": "8256de36",
-      "content_hash": "5f0a7b58c3c0ac2d054441902c4b69153dbb88ee2cf8a73acc9ae2f6659e5e10",
+      "source_version": "2505e40c",
+      "content_hash": "1fb297c6b69f82746983876936c2d6964a6f0c49523350c3b300453587a78448",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T04:33:25.830Z"
+      "persisted_at": "2026-12-20T15:34:20.759Z"
     },
     "learn-huggingface-google-vit-base-patch16-224": {
       "learning_id": "learn-huggingface-google-vit-base-patch16-224",
@@ -241213,9 +241218,9 @@
       "title": "Technical Construction Intelligence: react-metro-learnings Core Invariants",
       "repository": "react-metro-learnings",
       "source_version": "HEAD",
-      "content_hash": "915764847e1dcff1ec046b336d3a6ec9826961278b957289c16db914d3e3b56e",
+      "content_hash": "e7bd6e81d2c4d5baab3304de2dd4245518dc4b5ea0db493c62f3890b852fcb96",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T04:33:40.054Z"
+      "persisted_at": "2026-12-20T15:34:26.414Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-react-metro-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-react-metro-learnings",
@@ -241225,9 +241230,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for react-metro-learnings",
       "repository": "react-metro-learnings",
       "source_version": "HEAD",
-      "content_hash": "8494eb2a71361fa99fe405b9cf215031fb39bae7ec05346153a9d9ee60d8b0e5",
+      "content_hash": "8ef03b79f2b2401f349eede00cfe4466c47b35ebbde6b62552c5e8e755f9c740",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T04:33:40.321Z"
+      "persisted_at": "2026-12-20T15:34:26.876Z"
     },
     "candidate_directive-clippy-unnecessary-to-owned": {
       "item_id": "candidate_directive-clippy-unnecessary-to-owned",
@@ -541992,13 +541997,13 @@
       "item_id": "candidate_directive-zilencer-fix-500-for-test-notifications-with-invalid-base_payload",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-OQKT-zilencer-fix-500-for-test-notifications-with-invalid-base_payload.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-BAID-zilencer-fix-500-for-test-notifications-with-invalid-base_payload.md",
       "title": "zilencer: Fix 500 for test notifications with invalid base_payload.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "19fdf28f250423dcd3129e755ac43bcc71317d6c1eb83386b7dd1277637c629b",
+      "content_hash": "5c30806a32c8329f764091e3977d89c9a9ba8399fd3199777beb6924c3968788",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T15:16:59.406Z"
+      "persisted_at": "2026-12-20T15:34:31.669Z"
     },
     "learn-github-react-native-elements-react-native-elements": {
       "learning_id": "learn-github-react-native-elements-react-native-elements",
@@ -542334,13 +542339,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-OOMK-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-B88Y-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "7693e1a212f7366d9e760215417d178a43f702503ec624be99e7b3ef968ee770",
+      "content_hash": "9cd3d50812a576b84c299ec921cedddab2a7b3e9a862ff3b25009e2fe043e28a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T15:16:56.877Z"
+      "persisted_at": "2026-12-20T15:34:28.746Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -544939,6 +544944,32 @@
       "content_hash": "c892340918d8ebed40120a5f923adde754ca798731d5180bfc84cc44330416bd",
       "domain_letter": "I",
       "persisted_at": "2026-12-20T15:00:33.194Z"
+    },
+    "rule-15150": {
+      "learning_id": "rule-15150",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15150,
+      "title": "Mark `key` required in `mockedDependencyTree` in `Graph-test.js`",
+      "source_url": "https://github.com/react/metro",
+      "source_version": "2505e40c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T15:34:18.572Z"
+    },
+    "candidate_directive-mark-key-required-in-mockeddependencytree-in-graph-test-js": {
+      "item_id": "candidate_directive-mark-key-required-in-mockeddependencytree-in-graph-test-js",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-B62N-mark-key-required-in-mockeddependencytree-in-graph-test-js.md",
+      "title": "Mark `key` required in `mockedDependencyTree` in `Graph-test.js`",
+      "repository": "react-metro-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b740d5942420f4416a9a1e18b5bd87f87002add3ba024ce975bede8f34e25a0f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T15:34:25.920Z"
     }
   },
   "ai-builder-brain": {

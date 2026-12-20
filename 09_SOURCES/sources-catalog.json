@@ -5493,10 +5493,10 @@
     "repository": "react/metro",
     "platform": "github",
     "sourceUrl": "https://github.com/react/metro",
-    "sourceVersion": "8256de36",
+    "sourceVersion": "2505e40c",
     "license": "MIT",
-    "contentHash": "6a255f48de84e517a046dfef0f1b69a8a1be174d1684570f051418007f3f0a4d",
-    "lastHarvestedAt": "2026-12-17T04:33:24.850Z",
+    "contentHash": "1a543ebd4687c33206aef95939ae41c15cd9686a8ad5a796b701a69632b8911b",
+    "lastHarvestedAt": "2026-12-20T15:34:19.171Z",
     "learningId": "learn-github-react-metro"
   },
   "checkmarx-kics": {

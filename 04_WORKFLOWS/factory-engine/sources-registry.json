@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-20T15:16:52.987Z",
-    "lastVerified": "2026-12-20T15:16:52.987Z",
+    "lastChecked": "2026-12-20T15:34:23.738Z",
+    "lastVerified": "2026-12-20T15:34:23.738Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -245,9 +245,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-20T14:17:42.410Z",
+    "lastChecked": "2026-12-20T15:34:23.167Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-20T14:17:42.410Z"
+    "lastVerified": "2026-12-20T15:34:23.167Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1998,8 +1998,8 @@
     "officialUrl": "https://github.com/cilium/cilium",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-20T07:03:46.462Z",
-    "lastVerified": "2026-12-20T07:03:46.462Z",
+    "lastChecked": "2026-12-20T15:34:18.012Z",
+    "lastVerified": "2026-12-20T15:34:18.012Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-cilium-cilium",
@@ -4482,9 +4482,9 @@
   "sealerio-sealer": {
     "name": "sealer",
     "officialUrl": "https://github.com/sealerio/sealer",
-    "lastChecked": "2026-12-19T11:08:05.627Z",
+    "lastChecked": "2026-12-20T15:34:15.468Z",
     "revisionIdentifier": "e426153a",
-    "lastVerified": "2026-12-19T11:08:05.627Z"
+    "lastVerified": "2026-12-20T15:34:15.468Z"
   },
   "helixdb-helix-db": {
     "name": "helix-db",
@@ -5171,14 +5171,14 @@
     "officialUrl": "https://github.com/react/metro",
     "sourceType": "github",
     "technology": "JavaScript",
-    "lastChecked": "2026-12-17T04:33:23.257Z",
-    "lastVerified": "2026-12-17T04:33:23.257Z",
+    "lastChecked": "2026-12-20T15:34:16.625Z",
+    "lastVerified": "2026-12-20T15:34:16.625Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-react-metro",
-    "contentHash": "6a255f48de84e517a046dfef0f1b69a8a1be174d1684570f051418007f3f0a4d",
+    "contentHash": "1a543ebd4687c33206aef95939ae41c15cd9686a8ad5a796b701a69632b8911b",
     "promotedRulesCount": 1,
-    "recentFixesCount": 6,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -6429,9 +6429,9 @@
   "vercel-labs-opensrc": {
     "name": "opensrc",
     "officialUrl": "https://github.com/vercel-labs/opensrc",
-    "lastChecked": "2026-12-18T22:31:15.216Z",
+    "lastChecked": "2026-12-20T15:34:07.964Z",
     "revisionIdentifier": "b51de608",
-    "lastVerified": "2026-12-18T22:31:15.216Z"
+    "lastVerified": "2026-12-20T15:34:07.964Z"
   },
   "hf-intfloat-multilingual-e5-small": {
     "name": "intfloat/multilingual-e5-small",
@@ -7816,9 +7816,9 @@
   "vcaesar-riot": {
     "name": "riot",
     "officialUrl": "https://github.com/vcaesar/riot",
-    "lastChecked": "2026-12-19T07:25:03.467Z",
+    "lastChecked": "2026-12-20T15:34:20.708Z",
     "revisionIdentifier": "72d4da36",
-    "lastVerified": "2026-12-19T07:25:03.467Z"
+    "lastVerified": "2026-12-20T15:34:20.708Z"
   },
   "bahdotsh-wrkflw": {
     "name": "wrkflw",
@@ -9832,9 +9832,9 @@
   "lokoe-mehdi-scouter": {
     "name": "scouter",
     "officialUrl": "https://github.com/lokoe-mehdi/scouter",
-    "lastChecked": "2026-12-14T22:55:52.684Z",
+    "lastChecked": "2026-12-20T15:34:10.471Z",
     "revisionIdentifier": "e8edc3c5",
-    "lastVerified": "2026-12-14T22:55:52.684Z"
+    "lastVerified": "2026-12-20T15:34:10.471Z"
   },
   "productdevbook-port-killer": {
     "name": "port-killer",

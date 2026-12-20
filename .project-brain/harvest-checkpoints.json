@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-20T14:59:48.175Z",
+  "last_updated": "2026-12-20T15:34:19.185Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -8361,14 +8361,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-react-metro",
-      "content_hash": "6a255f48de84e517a046dfef0f1b69a8a1be174d1684570f051418007f3f0a4d",
-      "verified_at": "2026-12-17T04:33:24.858Z",
+      "content_hash": "1a543ebd4687c33206aef95939ae41c15cd9686a8ad5a796b701a69632b8911b",
+      "verified_at": "2026-12-20T15:34:19.184Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T04:33:24.858Z"
+      "last_updated": "2026-12-20T15:34:19.184Z"
     },
     "Checkmarx/kics": {
       "repository": "Checkmarx/kics",
