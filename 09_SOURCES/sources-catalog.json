@@ -5973,10 +5973,10 @@
     "repository": "genkit-ai/genkit",
     "platform": "github",
     "sourceUrl": "https://github.com/genkit-ai/genkit",
-    "sourceVersion": "580b2d7d",
+    "sourceVersion": "9fd7952e",
     "license": "Apache-2.0",
-    "contentHash": "39679ad2276e65a5057ee060d127fa68aa5ca301152127bc5f5b273e02039b77",
-    "lastHarvestedAt": "2026-12-19T04:43:36.723Z",
+    "contentHash": "510c1c75c4a8404e6d9c16b9a0aba5bf40d186649aec9edc73e941c6e3b8c0e5",
+    "lastHarvestedAt": "2026-12-20T12:03:19.540Z",
     "learningId": "learn-github-genkit-ai-genkit"
   },
   "guokaigdg-animal-island-ui": {
@@ -5993,10 +5993,10 @@
     "repository": "nezhahq/nezha",
     "platform": "github",
     "sourceUrl": "https://github.com/nezhahq/nezha",
-    "sourceVersion": "b3334daa",
+    "sourceVersion": "ccec717c",
     "license": "WTFPL",
-    "contentHash": "08541cfa0decad7e8a05c277d338e5a27c0876c7f1cba850ad00a4a52a4a051b",
-    "lastHarvestedAt": "2026-12-17T03:28:50.790Z",
+    "contentHash": "ddd388396ecd6eb52a3e6c4e4c75bc80e0959605f6b3c41265b980b03fb45b2b",
+    "lastHarvestedAt": "2026-12-20T12:03:10.742Z",
     "learningId": "learn-github-nezhahq-nezha"
   },
   "tiajinsha-jkvideo": {

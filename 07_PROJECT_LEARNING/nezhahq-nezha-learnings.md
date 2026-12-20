@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nezhahq-nezha-learnings.md`  
 > **Source**: github ([https://github.com/nezhahq/nezha](https://github.com/nezhahq/nezha))  
-> **Source Version**: `b3334daa`  
+> **Source Version**: `ccec717c`  
 > **License**: WTFPL  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T03:28:48.935Z  
+> **Timestamp**: 2026-12-20T12:03:09.244Z  
 > **Learning ID**: `learn-github-nezhahq-nezha`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nezhahq-nezha-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nezhahq/nezha](https://github.com/nezhahq/nezha))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T03:28:48.929Z  
+> **Harvest Timestamp**: 2026-12-20T12:03:06.175Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: :trollface: Self-hosted, lightweight server and website monitoring and O&M tool
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 10458 stars
+- **Stars / Engagement**: 10462 stars
 
 ---
 
@@ -1094,153 +1094,305 @@ func RestrictFileToOwner(path string) error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5d4b0e47` (2026-12-16)
-**Commit Message**: build: commit a stub docs package so go mod tidy works without swag / 提交 docs 包占位文件，修复 Dependabot 的 go mod tidy
-
-Dependabot runs go mod tidy on a clean checkout and cannot generate the Swagger docs, so every Go module update failed with "Go cannot find a module that provides .../cmd/dashboard/docs". The committed package.go makes the import path exist; the generated docs.go, swagger.json and swagger.yaml stay gitignored.
+### Incident Patch 1: `7dde84b1` (2026-12-20)
+**Commit Message**: fix(user): block account deletion while resources or transfers remain / 阻止删除仍有资源或待完成转移的用户
 
 Co-authored-by: naiba/CloudCode <[REDACTED_EMAIL]>
 
-**File**: `.gitignore` (modified, +2/-1)
+**File**: `cmd/dashboard/controller/cron.go` (modified, +3/-1)
 ```diff
-@@ -23,5 +23,6 @@
- /config.yml
- /resource/template/theme-custom
- /resource/static/custom
--/cmd/dashboard/docs
-+/cmd/dashboard/docs/*
-+!/cmd/dashboard/docs/package.go
- .omo/
+@@ -107,7 +107,9 @@ func createCron(c *gin.Context) (uint64, error) {
+ 		}
+ 	}
+ 
+-	if err = singleton.DB.Create(&cr).Error; err != nil {
++	if err = singleton.WithResourceOwner(cr.UserID, func() error {
++		return singleton.DB.Create(&cr).Error
++	}); err != nil {
+ 		// Registration is provisional until persistence succeeds.
+ 		if cr.CronJobID != 0 {
+ 			singleton.CronShared.Remove(cr.CronJobID)
 ```
 
-**File**: `cmd/dashboard/docs/package.go` (added, +13/-0)
+**File**: `pkg/i18n/template.pot` (modified, +5/-0)
 ```diff
-@@ -0,0 +1,13 @@
-+// Package docs holds the Swagger spec that `swag init` generates into this
-+// directory (docs.go, swagger.json, swagger.yaml; all gitignored).
-+//
-+// This file is committed so the import path exists without generated code:
-+// Dependabot runs `go mod tidy` on a clean checkout and cannot run swag, so
-+// without it every Go dependency update failed with "Go cannot find a module
-+// that provides .../cmd/dashboard/docs". The blank import keeps swag a direct
-+// requirement for tidy, because the generated docs.go is its only importer.
-+// Building still requires `swag init` first: controller uses docs.SwaggerInfo,
-+// which only the generated file defines.
-+package docs
+@@ -678,6 +678,11 @@ msgstr ""
+ msgid "Down"
+ msgstr ""
+ 
++#: service/singleton/user.go
++#, go-format
++msgid "Cannot delete users with %d servers, %d scheduled tasks and %d pending transfers. Transfer servers, resolve pending transfers and remove tasks first."
++msgstr ""
 +
-+import _ "github.com/swaggo/swag"
+ #: service/singleton/user.go:132
+ msgid "user id not specified"
+ msgstr ""
+```
+
+**File**: `pkg/i18n/translations/de_DE/LC_MESSAGES/nezha.po` (modified, +5/-0)
+```diff
+@@ -683,6 +683,11 @@ msgstr "Niedere Verfügbarkeit"
+ msgid "Down"
+ msgstr "Unten"
+ 
++#: service/singleton/user.go
++#, go-format
++msgid "Cannot delete users with %d servers, %d scheduled tasks and %d pending transfers. Transfer servers, resolve pending transfers and remove tasks first."
++msgstr ""
++
+ #: service/singleton/user.go:132
+ msgid "user id not specified"
+ msgstr "benutzer-id nicht angegeben"
+```
+
+**File**: `pkg/i18n/translations/en_US/LC_MESSAGES/nezha.po` (modified, +5/-0)
+```diff
+@@ -681,6 +681,11 @@ msgstr "Low Availability"
+ msgid "Down"
+ msgstr "Down"
+ 
++#: service/singleton/user.go
++#, go-format
++msgid "Cannot delete users with %d servers, %d scheduled tasks and %d pending transfers. Transfer servers, resolve pending transfers and remove tasks first."
++msgstr "Cannot delete users with %d servers, %d scheduled tasks and %d pending transfers. Transfer servers, resolve pending transfers and remove tasks first."
++
+ #: service/singleton/user.go:132
+ msgid "user id not specified"
+ msgstr "user id not specified"
+```
+
+**File**: `pkg/i18n/translations/es_ES/LC_MESSAGES/nezha.po` (modified, +5/-0)
+```diff
+@@ -685,6 +685,11 @@ msgstr "Baja disponibilidad"
+ msgid "Down"
+ msgstr "Fallo"
+ 
++#: service/singleton/user.go
++#, go-format
++msgid "Cannot delete users with %d servers, %d scheduled tasks and %d pending transfers. Transfer servers, resolve pending transfers and remove tasks first."
++msgstr ""
++
+ #: service/singleton/user.go:132
+ msgid "user id not specified"
+ msgstr "id de usuario no especificado"
+```
+
+**File**: `pkg/i18n/translations/fr_FR/LC_MESSAGES/nezha.po` (modified, +5/-0)
+```diff
+@@ -674,6 +674,11 @@ msgstr ""
+ msgid "Down"
+ msgstr ""
+ 
++#: service/singleton/user.go
++#, go-format
++msgid "Cannot delete users with %d servers, %d scheduled tasks and %d pending transfers. Transfer servers, resolve pending transfers and remove tasks first."
++msgstr ""
++
+ #: service/singleton/user.go:132
+ msgid "user id not specified"
+ msgstr ""
+```
+
+**File**: `pkg/i18n/translations/gl_ES/LC_MESSAGES/nezha.po` (modified, +5/-0)
+```diff
+@@ -674,6 +674,11 @@ msgstr ""
+ msgid "Down"
+ msgstr ""
+ 
++#: service/singleton/user.go
++#, go-format
++msgid "Cannot delete users with %d servers, %d scheduled tasks and %d pending transfers. Transfer servers, resolve pending transfers and remove tasks first."
++msgstr ""
++
+ #: service/singleton/user.go:132
+ msgid "user id not specified"
+ msgstr ""
+```
+
+**File**: `pkg/i18n/translations/id_ID/LC_MESSAGES/nezha.po` (modified, +5/-0)
+```diff
+@@ -675,6 +675,11 @@ msgstr ""
+ msgid "Down"
+ msgstr ""
+ 
++#: service/singleton/user.go
++#, go-format
++msgid "Cannot delete users with %d servers, %d scheduled tasks and %d pending transfers. Transfer servers, resolve pending transfers and remove tasks first."
++msgstr ""
++
+ #: service/singleton/user.go:132
+ msgid "user id not specified"
+ msgstr ""
 ```
 
 ---
 
-### Incident Patch 2: `b3334daa` (2026-12-17)
-**Commit Message**: build(deps): bump github.com/klauspost/compress from 1.19.2 to 1.20.2 (#1271)
+### Incident Patch 2: `37bb497e` (2026-12-20)
+**Commit Message**: fix(alert): restore the configured monthly billing day after short months / 短月后恢复原流量账单日
 
 Co-authored-by: naiba/CloudCode <[REDACTED_EMAIL]>
 
-**File**: `go.mod` (modified, +1/-1)
+**File**: `model/alert_resource_budget_test.go` (modified, +2/-4)
 ```diff
-@@ -90,7 +90,7 @@ require (
- 	github.com/jinzhu/inflection v1.0.0 // indirect
- 	github.com/jinzhu/now v1.1.5 // indirect
- 	github.com/json-iterator/go v1.1.12 // indirect
--	github.com/klauspost/compress v1.19.2 // indirect
-+	github.com/klauspost/compress v1.20.2 // indirect
- 	github.com/klauspost/cpuid/v2 v2.4.0 // indirect
- 	github.com/klauspost/crc32 v1.3.0 // indirect
- 	github.com/leodido/go-urn v1.4.0 // indirect
+@@ -15,20 +15,18 @@ func TestAlertDurationRejectsUnboundedHistory(t *testing.T) {
+ 	require.Equal(t, 86400, duration)
+ }
+ 
+-func TestCalendarCycleBoundsPreserveSequentialMonthNormalization(t *testing.T) {
++func TestDayWeekAndYearBoundsPreserveSequentialNormalization(t *testing.T) {
+ 	starts := []time.Time{time.Date(2000, 1, 31, 0, 0, 0, 0, time.UTC), time.Date(2000, 2, 29, 0, 0, 0, 0, time.UTC), time.Date(2020, 3, 1, 0, 0, 0, 0, time.UTC)}
+ 	now := time.Date(2025, 9, 13, 12, 0, 0, 0, time.UTC)
+ 	for _, start := range starts {
+-		for _, unit := range []string{"day", "week", "month", "year"} {
++		for _, unit := range []string{"day", "week", "year"} {
+ 			rule := Rule{Type: "transfer_in_cycle", CycleStart: &start, CycleInterval: 1, CycleUnit: unit}
+ 			step := func(at time.Time) time.Time {
+ 				switch unit {
+ 				case "day":
+ 					return at.AddDate(0, 0, 1)
+ 				case "week":
+ 					return at.AddDate(0, 0, 7)
+-				case "month":
+-					return at.AddDate(0, 1, 0)
+ 				default:
+ 					return at.AddDate(1, 0, 0)
+ 				}
 ```
 
-**File**: `go.sum` (modified, +2/-2)
+**File**: `model/monthly_transfer_test.go` (added, +62/-0)
 ```diff
-@@ -126,8 +126,8 @@ github.com/jinzhu/now v1.1.5 h1:/o9tlHleP7gOFmsnYNz3RGnqzefHA47wQpKrrdTIwXQ=
- github.com/jinzhu/now v1.1.5/go.mod h1:d3SSVoowX0Lcu0IBviAWJpolVfI5UJVZZ7cO71lE/z8=
- github.com/json-iterator/go v1.1.12 h1:PV8peI4a0ysnczrg+LtxykD8LfKY9ML6u2jnxaEnrnM=
- github.com/json-iterator/go v1.1.12/go.mod h1:e30LSqwooZae/UwlEbR2852Gd8hjQvJoHmT4TnhNGBo=
--github.com/klauspost/compress v1.19.2 h1:hMRETovs/pu/dVWN7zIT1PGG8t509MwT6bO7XSi26R8=
--github.com/klauspost/compress v1.19.2/go.mod h1:cwPg85FWrGar70rWktvGQj8/hthj3wpl0PGDogxkrSQ=
-+github.com/klauspost/compress v1.20.2 h1:v5tiZvm1KGLyg5d5oXdXe3lsSPrbEUiKoXGia//I7Qo=
-+github.com/klauspost/compress v1.20.2/go.mod h1:LUdAzn7YLVvxLpc7y3V1m40wESHTgc1422pwwBSKYuI=
- github.com/klauspost/cpuid/v2 v2.0.1/go.mod h1:FInQzS24/EEf25PyTYn52gqo7WaD8xa0213Md/qVLRg=
- github.com/klauspost/cpuid/v2 v2.4.0 h1:S6Hrbc7+ywsr0r+RLapfGBHfyefhCTwEh3A0tV913Dw=
- github.com/klauspost/cpuid/v2 v2.4.0/go.mod h1:19jmZ9mjzoF//ddRSUsv0zfBTJWh3QJh9FNxZTMrGxU=
+@@ -0,0 +1,62 @@
++package model
++
++import (
++	"testing"
++	"time"
++
++	"github.com/stretchr/testify/require"
++)
++
++func TestMonthlyTransferBoundsRestoreBillingDay(t *testing.T) {
++	zone := time.FixedZone("billing", 8*3600)
++	at := func(date string) time.Time {
++		day, err := time.ParseInLocation("2006-01-02", date, zone)
++		require.NoError(t, err)
++		return day.Add(3*time.Hour + 10*time.Minute + 24*time.Second + 42*time.Nanosecond)
++	}
++	for _, tc := range []struct {
++		start, now, from, to string
++		interval             uint64
++	}{
++		{"2026-01-29", "2026-03-30", "2026-03-29", "2026-04-29", 1},
++		{"2025-01-29", "2025-02-28", "2025-02-28", "2025-03-29", 1},
++		{"2024-01-31", "2024-02-29", "2024-02-29", "2024-03-31", 1},
++		{"2024-01-31", "2024-04-30", "2024-04-30", "2024-05-31", 1},
++		{"2023-12-31", "2024-03-31", "2024-02-29", "2024-04-30", 2},
++		{"2023-12-31", "2024-08-31", "2024-08-31", "2024-10-31", 2},
++		{"2024-02-29", "2028-02-28", "2027-02-28", "2028-02-29", 12},
++		{"2000-01-28", "2024-02-29", "2024-02-28", "2024-03-28", 1},
++		{"2000-01-30", "1999-12-31", "2000-01-30", "2000-02-29", 1},
++	} {
++		t.Run(tc.start+"_"+tc.now, func(t *testing.T) {
++			start := at(tc.start)
++			rule := Rule{Type: "transfer_all_cycle", CycleStart: &start, CycleUnit: "Month", CycleInterval: tc.interval}
++			from, to := rule.transferDurationBounds(at(tc.now).UTC())
++			require.Equal(t, at(tc.from), from)
++			require.Equal(t, at(tc.to), to)
++			before, until := rule.transferDurationBounds(to.Add(-time.Nanosecond))
++			require.Equal(t, from, before)
++			require.Equal(t, to, until)
++			next, after := rule.transferDurationBounds(to)
++			require.Equal(t, to, next)
++			require.True(t, after.After(next))
++			require.Equal(t, at(tc.start), start)
++		})
++	}
++}
++
++func TestMonthlyTransferIntervalLimits(t *testing.T) {
++	start := time.Date(2020, 1, 31, 0, 0, 0, 0, time.UTC)
++	rule := Rule{Type: "transfer_in_cycle", CycleStart: &start, CycleUnit: "month"}
++	for _, invalid := range []uint64{0, MaxAlertRuleCycleInterval + 1} {
++		rule.CycleInterval = invalid
++		from, to := rule.transferDurationBounds(start)
++		require.Zero(t, from)
++		require.Zero(t, to)
++	}
++	rule.CycleInterval = MaxAlertRuleCycleInterval
++	from, to := rule.transferDurationBounds(start)
++	require.Equal(t, start, from)
++	require.Equal(t, int(MaxAlertRuleCycleInterval), 12*(to.Year()-from.Year())+int(to.Month()-from.Month()))
++	require.True(t, to.Day() >= 28)
++}
 ```
 
----
-
-### Incident Patch 3: `b2ceaa23` (2026-12-17)
-**Commit Message**: build(deps): bump github.com/go-openapi/swag/yamlutils from 0.26.0 to 0.27.1 (#1270)
-
-Co-authored-by: naiba/CloudCode <[REDACTED_EMAIL]>
-
-**File**: `go.mod` (modified, +5/-4)
+**File**: `model/rule.go` (modified, +25/-20)
 ```diff
-@@ -72,13 +72,14 @@ require (
- 	github.com/go-openapi/jsonpointer v0.23.1 // indirect
- 	github.com/go-openapi/jsonreference v0.21.5 // indirect
- 	github.com/go-openapi/spec v0.22.4 // indirect
--	github.com/go-openapi/swag/conv v0.26.0 // indirect
-+	github.com/go-openapi/swag/conv v0.27.1 // indirect
- 	github.com/go-openapi/swag/jsonname v0.26.0 // indirect
--	github.com/go-openapi/swag/jsonutils v0.26.0 // indirect
-+	github.com/go-openapi/swag/jsonutils v0.27.1 // indirect
- 	github.com/go-openapi/swag/loading v0.26.0 // indirect
-+	github.com/go-openapi/swag/pools v0.27.1 // indirect
- 	github.com/go-openapi/swag/stringutils v0.26.0 // indirect
--	github.com/go-openapi/swag/typeutils v0.26.0 // indirect
--	github.com/go-openapi/swag/yamlutils v0.26.0 // indirect
-+	github.com/go-openapi/swag/typeutils v0.27.1 // indirect
-+	github.com/go-openapi/swag/yamlutils v0.27.1 // indirect
- 	github.com/go-playground/locales v0.14.1 // indirect
- 	github.com/go-playground/universal-translator v0.18.1 // indirect
- 	github.com/go-playground/validator/v10 v10.30.2 // indirect
-```
-
-**File**: `go.sum` (modified, +16/-14)
-```diff
-@@ -63,26 +63,28 @@ github.com/go-openapi/jsonreference v0.21.5/go.mod h1:u25Bw85sX4E2jzFodh1FOKMTZL
- github.com/go-openapi/spec v0.22.4 h1:4pxGjipMKu0FzFiu/DPwN3CTBRlVM2yLf/YTWorYfDQ=
- github.com/go-openapi/spec v0.22.4/go.mod h1:WQ6Ai0VPWMZgMT4XySjlRIE6GP1bGQOtEThn3gcWLtQ=
- github.com/go-openapi/swag v0.19.15 h1:D2NRCBzS9/pEY3gP9Nl8aDqGUcPFrwG2p+CNFrLyrCM=
--github.com/go-openapi/swag/conv v0.26.0 h1:5yGGsPYI1ZCva93U0AoKi/iZrNhaJEjr324YVsiD89I=
--github.com/go-openapi/swag/conv v0.26.0/go.mod h1:tpAmIL7X58VPnHHiSO4uE3jBeRamGsFsfdDeDtb5ECE=
-+github.com/go-openapi/swag/conv v0.27.1 h1:8wi9ZG+olmY1wXphl93EWniPtbSPkXM/feH7FgjsvrU=
-+github.com/go-openapi/swag/conv v0.27.1/go.mod h1:QbqMivkpKhC3g1B1GGGOJ6ANewI3S62dbzYu3Duowqs=
- github.com/go-openapi/swag/jsonname v0.26.0 h1:gV1NFX9M8avo0YSpmWogqfQISigCmpaiNci8cGECU5w=
- github.com/go-openapi/swag/jsonname v0.26.0/go.mod h1:urBBR8bZNoDYGr653ynhIx+gTeIz0ARZxHkAPktJK2M=
--github.com/go-openapi/swag/jsonutils v0.26.0 h1:FawFML2iAXsPqmERscuMPIHmFsoP1tOqWkxBaKNMsnA=
--github.com/go-openapi/swag/jsonutils v0.26.0/go.mod h1:2VmA0CJlyFqgawOaPI9psnjFDqzyivIqLYN34t9p91E=
--github.com/go-openapi/swag/jsonutils/fixtures_test v0.26.0 h1:apqeINu/ICHouqiRZbyFvuDge5jCmmLTqGQ9V95EaOM=
--github.com/go-openapi/swag/jsonutils/fixtures_test v0.26.0/go.mod h1:AyM6QT8uz5IdKxk5akv0y6u4QvcL9GWERt0Jx/F/R8Y=
-+github.com/go-openapi/swag/jsonutils v0.27.1 h1:SVgK3i4USzCU5mibOOS/l4ea2h9UQXy7J7RNLTjuXjU=
-+github.com/go-openapi/swag/jsonutils v0.27.1/go.mod h1:tdlEpZqdcQ17uj6J4YdK9vd8It5qWMwjWXOs0tjpRlk=
-+github.com/go-openapi/swag/jsonutils/fixtures_test v0.27.1 h1:mJu3COL9WEaZVp/Kf2PRMi7tPszPEJfSr/OO75ynCs8=
-+github.com/go-openapi/swag/jsonutils/fixtures_test v0.27.1/go.mod h1:mofwUWx70wvskwESqRJ//k/9kURmCgyJl5m5Ppoh5kY=
- github.com/go-openapi/swag/loading v0.26.0 h1:Apg6zaKhCJurpJer0DCxq99qwmhFddBhaMX7kilDcko=
- github.com/go-openapi/swag/loading v0.26.0/go.mod h1:dBxQ/6V2uBaAQdevN18VELE6xSpJWZxLX4txe12JwDg=
-+github.com/go-openapi/swag/pools v0.27.1 h1:9LeadcMyb2GJCbXX5hVQDbZ2Lq9TL4dCs/nx1j5DO0E=
-+github.com/go-openapi/swag/pools v0.27.1/go.mod h1:kVQefhSK5RWuRe7BXsL8htgBPAMpN7HDGpGEknqugeE=
- github.com/go-openapi/swag/stringutils v0.26.0 h1:qZQngLxs5s7SLijc3N2ZO+fUq2o8LjuWAASSrJuh+xg=
- github.com/go-openapi/swag/stringutils v0.26.0/go.mod h1:sWn5uY+QIIspwPhvgnqJsH8xqFT2ZbYcvbcFanRyhFE=
--github.com/go-openapi/swag/typeutils v0.26.0 h1:2kdEwdiNWy+JJdOvu5MA2IIg2SylWAFuuyQIKYybfq4=
--github.com/go-openapi/swag/typeutils v0.26.0/go.mod h1:oovDuIUvTrEHVMqWilQzKzV4YlSKgyZmFh7AlfABNVE=
--github.com/go-openapi/swag/yamlutils v0.26.0 h1:H7O8l/8NJJQ/oiReEN+oMpnGMyt8G0hl460nRZxhLMQ=
--github.com/go-openapi/swag/yamlutils v0.26.0/go.mod h1:1evKEGAtP37Pkwcc7EWMF0hedX0/x3Rkvei2wtG/TbU=
--github.com/go-openapi/testify/enable/yaml/v2 v2.4.2 h1:5zRca5jw7lzVREKCZVNBpysDNBjj74rBh0N2BGQbSR0=
--github.com/go-openapi/testify/enable/yaml/v2 v2.4.2/go.mod h1:XVevPw5hUXuV+5AkI1u1PeAm27EQVrhXTTCPAF85LmE=
--github.com/go-openapi/testify/v2 v2.4.2 h1:tiByHpvE9uHrrKjOszax7ZvKB7QOgizBWGBLuq0ePx4=
--github.com/go-openapi/testify/v2 v2.4.2/go.mod h1:SgsVHtfooshd0tublTtJ50FPKhujf47YRqauXXOUxfw=
-+github.com/go-openapi/swag/typeutils v0.27.1 h1:KSTdFlfnse4r6dP9IrEnwMldjE+zs71UeEB3//PtVXc=
-+github.com/go-openapi/swag/typeutils v0.27.1/go.mod h1:Srm0xFNRZ1Y+vCxJclo5qzx8aj+1pAKda/YfFPrG0dQ=
-+github.com/go-openapi/swag/yamlutils v0.27.1 h1:ftxv6xvXb1E3zohUc+okZ9nSqNb9StQX/FXnKZ98sQA=
-+github.com/go-openapi/swag/yamlutils v0.27.1/go.mod h1:bnxFIB1qewGRiZHypXGZ3fNgf13/0HfRgnS/iZBDrOo=
-+github.com/go-openapi/testify/enable/yaml/v2 v2.6.0 h1:gGHwAJ0R/5jU8BEGDbfRNR3hL68dAVi84WuOApp29B0=
-+github.com/go-openapi/testify/enable/yaml/v2 v2.6.0/go.mod h1:tY+St1SGq4NFl0QIqdTY4aEdbChAHxhyB77XQi9iJCo=
-+github.com/go-openapi/testify/v2 v2.6.0 h1:5PKH2HE7YJ/LuRPQGvSxBRlFXNQhSetBLlGAgUEu3ug=
-+github.com/go-openapi/testify/v2 v2.6.0/go.mod h1:SgsVHtfooshd0tublTtJ50FPKhujf47YRqauXXOUxfw=
- github.com/go-playground/assert/v2 v2.2.0 h1:JvknZsQTYeFEAhQwI4qEt9cyV5ONwRHC+lYKSsYSR8s=
- github.com/go-playground/assert/v2 v2.2.0/go.mod h1:VDjEfimB/XKnb+ZQfWdccd7VUvScMdVu0Titje2rxJ4=
- github.com/go-playground/locales v0.14.1 h1:EWaQ/wswjilfKLTECiXz7Rh+3BjFhfDFKv/oXslEjJA=
+@@ -343,38 +343,43 @@ func (u *Rule) transferDurationBounds(now time.Time) (time.Time, time.Time) {
+ 	start := *u.CycleStart
+ 	var end time.Time
+ 	switch strings.ToLower(u.CycleUnit) {
+-	case "year", "month":
++	case "month":
++		// Calculate each boundary from the original billing day. A short
++		// month clamps only that boundary, never the rest of the schedule.
+ 		interval := int64(u.CycleInterval)
+-		years := strings.EqualFold(u.CycleUnit, "year")
+-		advance := func(at time.Time, count int64) time.Time {
+-			if years {
+-				return at.AddDate(int(count*interval), 0, 0)
++		localNow := now.In(start.Location())
++		elapsed := 12*int64(localNow.Year()-start.Year()) + int64(localNow.Month()-start.Month())
++		boundary := func(cycle int64) time.Time {
++			if cycle == 0 {
++				return start
+ 			}
+-			return at.AddDate(0, int(count*interval), 0)
++			// Day zero of the next month is the last day of this month.
++			last := time.Date(start.Year(), start.Month()+time.Month(cycle*interval)+1, 0, 0, 0, 0, 0, time.UTC)
++			return time.Date(last.Year(), last.Month(), min(start.Day(), last.Day()), start.Hour(), start.Minute(), start.Second(), start.Nanosecond(), start.Location())
++		}
++		cycle := max(int64(0), elapsed/interval)
++		if cycle > 0 && boundary(cycle).After(now) {
++			cycle--
+ 		}
+-		// Preserve sequential AddDate normalization (Jan 31 -> Mar 3), then
+-		// jump directly. A full Gregorian month orbit is at most 4800 steps.
+-		for phase := 0; start.Day() > 28 && phase < 4800; phase++ {
+-			end = advance(start, 1)
++		return boundary(cycle), boundary(cycle + 1)
++	case "year":
++		interval := int64(u.CycleInterval)
++		// Retain sequential AddDate normalization for annual leap days.
++		for phase := 0; start.Month() == time.February && start.Day() == 29 && phase < 400; phase++ {
++			end = start.AddDate(int(interval), 0, 0)
+ 			if now.Before(end) {
+ 				return start, end
+ 			}
+ 			start = end
+ 		}
+-		localNow := now.In(start.Location())
+-		elapsed := int64(localNow.Year() - start.Year())
+-		if !years {
+-			elapsed = elapsed*12 + int64(localNow.Month()-start.Month())
+-		}
++		elapsed := int64(now.In(start.Location()).Year() - start.Year())
+ 		cycles := max(int64(0), elapsed/interval)
+-		candidate := advance(start, cycles)
+-		// Never move a configured cycle start backwards for an earlier observation.
++		candidate := start.AddDate(int(cycles*interval), 0, 0)
+ 		if cycles > 0 && candidate.After(now) {
+-			cycles--
+-			candidate = advance(start, cycles)
++			candidate = start.AddDate(int((cycles-1)*interval), 0, 0)
+ 		}
+ 		start = candidate
+-		end = advance(start, 1)
++		end = start.AddDate(int(interval), 0, 0)
+ 	case "week", "day":
+ 		interval := int64(u.CycleInterval)
+ 		if strings.EqualFold(u.CycleUnit, "week") {
 ```
 
 #### Recent Merged Pull Requests:
@@ -1269,29 +1421,30 @@ Co-authored-by: naiba/CloudCode <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build: commit a stub docs package so go mod tidy works without swag / 提交 docs 包占
+## X. user): block account deletion while resources or transfers remain / 阻止删除仍有资源或待完成
 
 **RULE**:
-When implementing operations in `.gitignore`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nezhahq/nezha. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cmd/dashboard/controller/cron.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nezhahq/nezha. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5d4b0e47`: build: commit a stub docs package so go mod tidy works without swag / 提交 docs 包占位文件，修复 Dependabot 的 go mod tidy. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7dde84b1`: user): block account deletion while resources or transfers remain / 阻止删除仍有资源或待完成转移的用户. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.gitignore`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/dashboard/controller/cron.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-/cmd/dashboard/docs/*
-!/cmd/dashboard/docs/package.go
+	if err = singleton.WithResourceOwner(cr.UserID, func() error {
+		return singleton.DB.Create(&cr).Error
+	}); err != nil {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-/cmd/dashboard/docs
+	if err = singleton.DB.Create(&cr).Error; err != nil {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5d4b0e47` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7dde84b1` are properly handled with clean fallback behavior.

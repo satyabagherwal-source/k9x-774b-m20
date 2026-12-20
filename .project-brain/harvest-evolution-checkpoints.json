@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T11:49:16.440Z",
+  "last_updated": "2026-12-20T12:03:28.450Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-20T10:36:02.432Z",
@@ -953,7 +953,7 @@
       "staged_for_review": 1
     },
     "genkit-ai-genkit-learnings.md": {
-      "processed_at": "2026-12-16T17:10:33.558Z",
+      "processed_at": "2026-12-20T12:03:25.231Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3473,7 +3473,7 @@
       "staged_for_review": 1
     },
     "nezhahq-nezha-learnings.md": {
-      "processed_at": "2026-12-17T03:29:08.034Z",
+      "processed_at": "2026-12-20T12:03:23.557Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5113,7 +5113,7 @@
       "staged_for_review": 0
     },
     "zseven-w-op-studio-learnings.md": {
-      "processed_at": "2026-12-20T11:49:11.573Z",
+      "processed_at": "2026-12-20T12:03:26.741Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5128,7 +5128,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 12390,
+  "total_dossiers_evaluated": 12393,
   "total_canonical_promoted": 1115,
-  "total_staged_for_review": 9119
+  "total_staged_for_review": 9122
 }

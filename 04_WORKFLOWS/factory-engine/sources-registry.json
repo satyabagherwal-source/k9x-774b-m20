@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-20T11:49:09.215Z",
-    "lastVerified": "2026-12-20T11:49:09.215Z",
+    "lastChecked": "2026-12-20T12:03:23.336Z",
+    "lastVerified": "2026-12-20T12:03:23.336Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -245,9 +245,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-20T10:55:15.309Z",
+    "lastChecked": "2026-12-20T12:03:16.798Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-20T10:55:15.309Z"
+    "lastVerified": "2026-12-20T12:03:16.798Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -945,9 +945,9 @@
   "bee-san-ciphey": {
     "name": "Ciphey",
     "officialUrl": "https://github.com/bee-san/Ciphey",
-    "lastChecked": "2026-12-20T04:17:02.591Z",
+    "lastChecked": "2026-12-20T12:03:11.964Z",
     "revisionIdentifier": "c500baff",
-    "lastVerified": "2026-12-20T04:17:02.591Z"
+    "lastVerified": "2026-12-20T12:03:11.964Z"
   },
   "weaviate-weaviate": {
     "name": "weaviate/weaviate",
@@ -3734,8 +3734,8 @@
     "officialUrl": "https://github.com/koderover/zadig",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-19T07:12:39.819Z",
-    "lastVerified": "2026-12-19T07:12:39.819Z",
+    "lastChecked": "2026-12-20T12:03:09.400Z",
+    "lastVerified": "2026-12-20T12:03:09.400Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-koderover-zadig",
@@ -4411,9 +4411,9 @@
   "akveo-kittentricks": {
     "name": "kittenTricks",
     "officialUrl": "https://github.com/akveo/kittenTricks",
-    "lastChecked": "2026-12-17T01:49:14.360Z",
+    "lastChecked": "2026-12-20T12:03:06.799Z",
     "revisionIdentifier": "e9d81da3",
-    "lastVerified": "2026-12-17T01:49:14.360Z"
+    "lastVerified": "2026-12-20T12:03:06.799Z"
   },
   "kubeshop-botkube": {
     "name": "botkube",
@@ -5723,22 +5723,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "nezhahq-nezha": {
-    "name": "nezha",
+    "name": "nezhahq/nezha",
     "officialUrl": "https://github.com/nezhahq/nezha",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-18T19:54:22.425Z",
-    "lastVerified": "2026-12-18T19:54:22.425Z",
+    "lastChecked": "2026-12-20T12:03:06.175Z",
+    "lastVerified": "2026-12-20T12:03:06.175Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nezhahq-nezha",
-    "contentHash": "08541cfa0decad7e8a05c277d338e5a27c0876c7f1cba850ad00a4a52a4a051b",
+    "contentHash": "ddd388396ecd6eb52a3e6c4e4c75bc80e0959605f6b3c41265b980b03fb45b2b",
     "promotedRulesCount": 1,
-    "recentFixesCount": 5,
+    "recentFixesCount": 2,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "b3334daa"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-venastine-research-xing4.0-29b-a4b-gguf": {
     "name": "Venastine-Research/Xing4.0-29B-A4B-GGUF",
@@ -7004,14 +7003,14 @@
     "officialUrl": "https://github.com/genkit-ai/genkit",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-19T04:43:35.000Z",
-    "lastVerified": "2026-12-19T04:43:35.000Z",
+    "lastChecked": "2026-12-20T12:03:18.694Z",
+    "lastVerified": "2026-12-20T12:03:18.694Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-genkit-ai-genkit",
-    "contentHash": "39679ad2276e65a5057ee060d127fa68aa5ca301152127bc5f5b273e02039b77",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "contentHash": "510c1c75c4a8404e6d9c16b9a0aba5bf40d186649aec9edc73e941c6e3b8c0e5",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -9594,9 +9593,9 @@
   "bourd-dev-seo-skills": {
     "name": "seo-skills",
     "officialUrl": "https://github.com/bourd-dev/seo-skills",
-    "lastChecked": "2026-12-14T20:05:39.539Z",
+    "lastChecked": "2026-12-20T12:03:04.272Z",
     "revisionIdentifier": "4b0005f6e6",
-    "lastVerified": "2026-12-14T20:05:39.539Z"
+    "lastVerified": "2026-12-20T12:03:04.272Z"
   },
   "gitliveapp-firebase-kotlin-sdk": {
     "name": "firebase-kotlin-sdk",

@@ -20615,3 +20615,5 @@ Every entry in this ledger must capture:
 | `learn-github-xudong-huang-may` | `https://github.com/Xudong-Huang/may` | `e2398fce` | Multi-dimensional audit evidence | 2026-12-20T11:34:57.639Z |
 | `learn-github-vespa-engine-vespa` | `https://github.com/vespa-engine/vespa` | `5d531341` | Multi-dimensional audit evidence | 2026-12-20T11:35:07.915Z |
 | `learn-dom-d-5e9a7962` | `project://vespa-engine-vespa` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md` | 2026-12-20T11:35:54.459Z |
+| `learn-github-nezhahq-nezha` | `https://github.com/nezhahq/nezha` | `ccec717c` | Multi-dimensional audit evidence | 2026-12-20T12:03:10.742Z |
+| `learn-github-genkit-ai-genkit` | `https://github.com/genkit-ai/genkit` | `9fd7952e` | Multi-dimensional audit evidence | 2026-12-20T12:03:19.540Z |

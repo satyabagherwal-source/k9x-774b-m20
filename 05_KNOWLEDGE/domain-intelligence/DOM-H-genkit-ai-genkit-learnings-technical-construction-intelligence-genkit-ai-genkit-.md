@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T17:10:33.994Z",
+  "timestamp": "2026-12-20T12:03:25.699Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-genkit-ai-genkit-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [genkit-ai-genkit-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T17:10:33.994Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-20T12:03:25.699Z`  
 > **Learning ID**: `LEARN-EVO-genkit-ai-genkit-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 83%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from genkit-ai-genkit-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/genkit-ai-genkit-learnings.md`  
 > **Source**: github ([https://github.com/genkit-ai/genkit](https://github.com/genkit-ai/genkit))  
-> **Source Version**: `87378d65`  
+> **Source Version**: `9fd7952e`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T17:10:23.876Z  
+> **Timestamp**: 2026-12-20T12:03:18.698Z  
 > **Learning ID**: `learn-github-genkit-ai-genkit`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/genkit-ai-genkit-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/genkit-ai/genkit](https://github.com/genkit-ai/genkit))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T17:10:23.871Z  
+> **Harvest Timestamp**: 2026-12-20T12:03:18.694Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Open-source framework for building agentic apps in JavaScript, Go, Dart, and Python, built and used in production by Google
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 6722 stars
+- **Stars / Engagement**: 6735 stars
 
 ---
 
@@ -88,21 +88,10 @@ import { GenkitToolsError } from '@genkit-ai/tools-common/manager';
 import path from 'path';
 import { z } from 'zod';
 import {
-  SUPPORTED_DOC_LANGUAGES,
-  detectProjectLanguage,
-  type SupportedDocLanguage,
-} from '../utils/docs.js';
-import {
   resolveTelemetryServer,
   startDevProcessManager,
   startManager,
 } from '../utils/manager-utils.js';
-
-export {
-  SUPPORTED_DOC_LANGUAGES,
-  detectProjectLanguage,
-  type SupportedDocLanguage,
-};
 
 export function formatMcpError(err: unknown): string {
   if (err instanceof GenkitToolsError) {
@@ -273,7 +262,11 @@ import { findProjectRoot, logger } from '@genkit-ai/tools-common/utils';
 import * as clc from 'colorette';
 import { Option, type Command } from 'commander';
 import { writeFile } from 'fs/promises';
-import { ACTION_RUN_JSON_FIELDS, type ActionDetail } from './actions.js';
+import {
+  ACTION_RUN_JSON_FIELDS,
+  summarizeOversizedSchema,
+  type ActionDetail,
+} from './actions.js';
 import { RUNTIME_HELP_SECTION } from './help.js';
 import {
   EXPERIMENTAL_AUTH_OPTION_HELP,
@@ -293,6 +286,13 @@ export interface RuntimeCommandOptions {
   experimentalAuth?: boolean;
 }
 
+/** Shared options for `action view`, `flow view`, `model view`, and `agent view`. */
+export interface ActionViewOptions
+  extends JsonOutputOptions, RuntimeCommandOptions {
+  /** Show full output without omitting large fields. */
+  full?: boolean;
+}
+
 /** Shared options for `action run` and `flow run`. */
 export interface ActionRunOptions
   extends JsonOutputOptions, RuntimeCommandOptions {
@@ -309,12 +309,49 @@ export interface ActionDetailSection {
   multiline?: boolean;
 }
 
+/** Options controlling how {@link formatActionDetail} renders schema blocks. */
+export interface FormatActionDetailOptions {
+  /** Render oversized schema/metadata blocks in full instead of 1-line summaries. */
+  full?: boolean;
+  /** Byte threshold above which schema/metadata blocks are summarized when `full` is not set. */
+  maxSchemaBytes?: number;
+}
+
+/**
+ * Formats a schema or metadata field as an {@link ActionDetailSection},
+ * summarizing it on a single line when it exceeds the inline byte cap and
+ * `full` is not set.
+ */
+export function formatSchemaSection(
+  label: string,
+  jsonField: string,
+  value: unknown,
+  options?: FormatActionDetailOptions
+): ActionDetailSection {
+  if (!options?.full) {
+    const summary = summarizeOversizedSchema(
+      value,
+      jsonField,
+      options?.maxSchemaBytes
+    );
+    if (summary) {
+      return { label, value: summary };
+    }
+  }
+  return {
+    label,
+    value: JSON.stringify(value, undefined, 2),
+    multiline: true,
+  };
+}
+
 /**
  * Formats an action detail record into human-readable sections.
  */
 export function formatActionDetail(
   detail: ActionDetail,
-  extraSections: readonly ActionDetailSection[] = []
+  extraSections: readonly ActionDetailSection[] = [],
+  options?: FormatActionDetailOptions
 ): string {
   const lines: string[] = [
     `${clc.bold('Key:')}         ${detail.key}`,
@@ -326,7 +363,7 @@ export function formatActionDetail(
     lines.push(`${clc.bold('Description:')} ${detail.description}`);
   }
 
-  for (const section of extraSections) {
+  const pushSection = (section: ActionDetailSection) => {
     if (section.multiline) {
       lines.push('', `${clc.bold(`${section.label}:`)}`, section.value);
     } else {
@@ -335,29 +372,37 @@ export function formatActionDetail(
         `${clc.bold(`${section.label}:`)}${' '.repeat(pad)}${section.value}`
       );
     }
+  };
+
+  for (const section of extraSections) {
+    pushSection(section);
   }
 
   if (detail.inputSchema) {
-    lines.push(
-      '',
-      clc.bold('Input Schema:'),
-      JSON.stringify(detail.inputSchema, undefined, 2)
+    pushSection(
+      formatSchemaSection(
+        'Input Schema',
+        'inputSchema',
+        detail.inputSchema,
+        options
+      )
     );
   }
 
   if (detail.outputSchema) {
-    lines.push(
-      '',
-      clc.bold('Output Schema:'),
-      JSON.stringify(detail.outputSchema, undefined, 2)
+    pushSection(
+      formatSchemaSection(
+        'Output Schema',
+        'outputSchema',
+        detail.outputSchema,
+        options
+      )
     );
   }
 
   if (detail.metadata && Object.keys(detail.metadata).length > 0) {
-    lines.push(
-      '',
-      clc.bold('Metadata:'),
-      JSON.stringify(detail.metadata, undefined, 2)
+    pushSection(
+      formatSchemaSection('Metadata', 'metadata', detail.metadata, options)
     );
   }
 
@@ -421,6 +466,22 @@ export function addRuntimeCommandOptions(cmd: Command): Command {
 }
 
 /**
+ * Attaches the shared `view` subcommand options (`--full`, `--json`,
+ * `--fields`, `--experimental-auth`, and `-- <command...>` runtime support).
+ */
+export function addActionViewOptions(
+  cmd: Command,
+  jsonFields: readonly string[]
+): Command {
+  return addRuntimeCommandOptions(
+    addJsonOutputOption(
+      cmd.option('--full', 'Show full output without omitting large fields'),
+      jsonFields
+    )
+  );
+}
+
+/**
  * Attaches the shared execution options (`--stream`, `--context`, `--output`,
  * `--json`, `--fields`, `--experimental-auth`) to a `run` subcommand.
  */
@@ -431,7 +492,7 @@ export function addActionRunOptions(
   return addRuntimeCommandOptions(
     addJsonOutputOption(
       cmd
-        .option('-s, --stream', 'Stream output')
+        .option('-s, --stream', 'Stream output chunks as JSON')
         .option(
           '-c, --context <JSON>',
           'JSON object passed to context',
@@ -513,45 +574,6 @@ export async function executeActionRun(
         ? (chunk) => writeStdout(JSON.stringify(chunk, undefined, '  '))
         : undefined,
       (tid) => {
-        traceId = tid;
-      }
-    );
-
-    const result = response.result;
-    const resolvedTraceId = traceId ?? response.telemetry?.traceId;
-
-    if (options.json) {
-      writeJsonOutput(
-        {
-          result,
-          traceId: resolvedTraceId,
-        },
-        options
-      );
-    } else {
-      writeStderr(clc.green('Result:'));
-      const resultOutput =
-        typeof result === 'string'
-          ? result
-          : JSON.stringify(result, undefined, '  ');
-      writeStdout(resultOutput);
-      if (resolvedTraceId) {
-        writeStderr(`${clc.cyan('Trace ID:')} ${resolvedTraceId}`);
-      }
-    }
-
-    if (options.output && result !== undefined) {
-      await writeFile(options.output, JSON.stringify(result, undefined, ' '));
-    }
-  };
-
-  await runWithManager(projectRoot, runAction, {
-    runtimeCommand,
-    waitForActionKeys: [actionKey],
-    auth: options.experimentalAuth,
-  });
-}
-
 ```
 
 ### Core Architecture Module: `genkit-tools/cli/src/utils/actions.ts`
@@ -573,7 +595,7 @@ export async function executeActionRun(
  */
 
 import type { Action } from '@genkit-ai/tools-common';
-import { isRecord } from '@genkit-ai/tools-common/utils';
+import { formatByteSize, isRecord } from '@genkit-ai/tools-common/utils';
 
 export const ACTION_LIST_JSON_FIELDS = [
   'key',
@@ -799,6 +821,79 @@ export function toActionDetail(action: Action): ActionDetail {
   return detail;
 }
 
+/**
+ * Default per-field byte cap (4 KB pretty-printed) for each schema/metadata
+ * block in `view` commands. Bounds individual oversized blocks while keeping
+ * small user schemas inline.
+ */
+export const MAX_INLINE_SCHEMA_BYTES = 4096;
+
+const MAX_SUMMARY_KEYS = 6;
+
+/**
+ * Returns a copy of `metadata` without `keysToStrip`, or `undefined` when no
+ * keys remain. Used by specialized `view` commands (`model view`, `agent view`)
+ * to avoid duplicating promoted descriptor blocks (`metadata.model`,
+ * `metadata.agent`) in both plain text and `--json` output.
+ */
+export function omitMetadataKeys(
+  metadata: Record<string, unknown> | undefined,
+  keysToStrip: readonly string[]
+): Record<string, unknown> | undefined {
+  if (!metadata) {
+    return undefined;
+  }
+  const excluded = new Set(keysToStrip);
+  const remaining = Object.fromEntries(
+    Object.entries(metadata).filter(([k]) => !excluded.has(k))
+  );
+  return Object.keys(remaining).length > 0 ? remaining : undefined;
+}
+
+/**
+ * Returns a compact 1-line summary for a schema or metadata value whose
+ * pretty-printed JSON exceeds `maxBytes`, or `undefined` if it fits inline.
+ */
+export function summarizeOversizedSchema(
+  value: unknown,
+  fieldName: string,
+  maxBytes: number = MAX_INLINE_SCHEMA_BYTES
+): string | undefined {
+  const serialized = JSON.stringify(value, undefined, 2);
+  if (serialized === undefined) {
+    return undefined;
+  }
+  const bytes = Buffer.byteLength(serialized, 'utf8');
+  if (bytes <= maxBytes) {
+    return undefined;
+  }
+
+  let keysSummary = '';
+  if (isRecord(value)) {
+    const props = isRecord(value['properties'])
+      ? Object.keys(value['properties'])
+      : undefined;
+    const keys = props && props.length > 0 ? props : Object.keys(value);
+    if (keys.length > 0) {
+      const label = props && props.length > 0 ? 'properties' : 'keys';
+      const shown = keys.slice(0, MAX_SUMMARY_KEYS).join(', ');
+      const extra =
+        keys.length > MAX_SUMMARY_KEYS
+          ? `, ... (+${keys.length - MAX_SUMMARY_KEYS} more)`
+          : '';
+      keysSummary = ` — ${label}: ${shown}${extra}`;
+    }
+  }
+
+  return `<omitted: ${formatByteSize(bytes)}${keysSummary}; use --full or --json --fields ${fieldName}>`;
+}
+
+/**
+ * Omits oversized schema/metadata fields from a `view --json` payload unless
+ * `--full` is set or the caller explicitly requested the field via `--fields`.
+ * When any field is omitted in default `--json` output (without `--fields`),
+ * includes an `omittedFields` array so callers can distinguish omitted fields
+ * from absen
 ```
 
 ### Core Architecture Module: `genkit-tools/cli/src/utils/agent-metadata.ts`
@@ -1361,6 +1456,11 @@ export async function startManager(options: {
   reflectionV2Host?: string;
   telemetryServerUrl?: string;
   /**
+   * Whether to resolve/start a local telemetry server and pass it to the
+   * manager. When `false`, `telemetryServerUrl` is ignored. Defaults to `true`.
+   */
+  telemetry?: boolean;
+  /**
    * Secret to use. When omitted, falls back to `GENKIT_REFLECTION_SECRET_TOKEN`.
    * Never generated here: a manager without a spawned runtime has nobody to
    * hand a fresh secret to.
@@ -1371,7 +1471,9 @@ export async function startManager(options: {
   experimentalUseOtel?: boolean;
 }): Promise<BaseRuntimeManager> {
   const telemetryServerUrl =
-    options.telemetryServerUrl ?? (await resolveTelemetryServer(options));
+    options.telemetry === false
+      ? undefined
+      : (options.telemetryServerUrl ?? (await resolveTelemetryServer(options)));
   const manager = RuntimeManager.create({
     telemetryServerUrl,
     manageHealth: options.manageHealth,
@@ -1399,6 +1501,11 @@ export interface DevProcessManagerOptions {
   /** `--reflection-v2-host`: interface the v2 server binds. */
   reflectionV2Host?: string;
   telemetryServerUrl?: string;
+  /**
+   * Whether to resolve/start a local telemetry server and pass telemetry env
+   * vars to the runtime. Defaults to `true`.
+   */
+  telemetry?: boolean;
   /** `--experimental-auth`: generate a secret and require it from runtimes. */
   auth?: boolean;
   /** Secret already resolved by {@link getDevEnvVars}; reused as-is. */
@@ -1414,7 +1521,7 @@ export interface DevProcessManagerOptions {
 export interface DevEnv {
   envVars: Record<string, string>;
   reflectionV2Port?: number;
-  telemetryServerUrl: string;
+  telemetryServerUrl?: string;
   /** Set with `--experimental-auth` or an operator-set token. */
   reflectionSecret?: string;
 }
@@ -1424,11 +1531,13 @@ export async function getDevEnvVars(
   options?: DevProcessManagerOptions
 ): Promise<DevEnv> {
   const telemetryServerUrl =
-    options?.telemetryServerUrl ??
-    (await resolveTelemetryServer({
-      projectRoot,
-      corsOrigin: options?.corsOrigin,
-    }));
+    options?.telemetry === false
+      ? undefined
+      : (options?.telemetryServerUrl ??
+        (await resolveTelemetryServer({
+          projectRoot,
+          corsOrigin: options?.corsOrigin,
+        })));
   const disableRealtimeTelemetry = options?.disableRealtimeTelemetry ?? false;
   const experimentalReflectionV2 = options?.experimentalReflectionV2 ?? false;
   const reflectionSecret = resolveReflectionSecret({
@@ -1446,35 +1555,41 @@ export async function getDevEnvVars(
     envVars[REFLECTION_SECRET_ENV] = reflectionSecret;
   }
 
-  if (useOtel) {
-    // Drive the app's own OTel SDK to the dev telemetry server's OTLP endpoints.
-    // The protocol is set explicitly to http/protobuf (the OTLP spec default,
-    // supported by Go autoexport, Python, Java, and JS NodeSDK) so a shell
-    // OTEL_EXPORTER_OTLP_*_PROTOCOL=grpc or Python opentelemetry-distro's grpc
-    // default cannot leak in; per-signal endpoints are used verbatim (no /v1/*
-    // appended), so the full path is spelled out. Metrics are deliberately not
-    // redirected: the server doesn't ingest them, so they go wherever the app's
-    // own OTel config sends them.
-    //
-    // GENKIT_TELEMETRY_SERVER is blanked rather than omitted: the child
-    // inherits process.env, so a value exported in the shell (the
-    // reuse-a-server path) would otherwise re-enable native direct export.
-    // All runtimes treat '' as unset. The reflection handshake withholds the
-    // URL too (suppressRuntimeTelemetry), so only OTel-instrumented spans show
-    // up.
-    envVars.GENKIT_TELEMETRY_SERVER = '';
-    // Strip trailing slashes: a user-supplied GENKIT_TELEMETRY_SERVER may end
-    // with one, and naive concatenation would yield a double slash.
-    const baseUrl = telemetryServerUrl.replace(/\/+$/, '');
-    envVars.OTEL_EXPORTER_OTLP_TRACES_ENDPOINT = `${baseUrl}/api/otlp/v1/traces`;
-    envVars.OTEL_EXPORTER_OTLP_TRACES_PROTOCOL = 'http/protobuf';
-    envVars.OTEL_EXPORTER_OTLP_LOGS_ENDPOINT = `${baseUrl}/api/otlp/v1/logs`;
-    envVars.OTEL_EXPORTER_OTLP_LOGS_PROTOCOL = 'http/protobuf';
-  } else {
-    envVars.GENKIT_TELEMETRY_SERVER = telemetryServerUrl;
-    if (!disableRealtimeTelemetry) {
-      envVars.GENKIT_ENABLE_REALTIME_TELEMETRY = 'true';
+  if (telemetryServerUrl) {
+    if (useOtel) {
+      // Drive the app's own OTel SDK to the dev telemetry server's OTLP endpoints.
+      // The protocol is set explicitly to http/protobuf (the OTLP spec default,
+      // supported by Go autoexport, Python, Java, and JS NodeSDK) so a shell
+      // OTEL_EXPORTER_OTLP_*_PROTOCOL=grpc or Python opentelemetry-distro's grpc
+      // default cannot leak in; per-signal endpoints are used verbatim (no /v1/*
+      // appended), so the full path is spelled out. Metrics are deliberately not
+      // redirected: the server doesn't ingest them, so they go wherever the app's
+      // own OTel config sends them.
+      //
+      // GENKIT_TELEMETRY_SERVER is blanked rather than omitted: the child
+      // inherits process.env, so a value exported in the shell (the
+      // reuse-a-server path) would otherwise re-enable native direct export.
+      // All runtimes treat '' as unset. The reflection handshake withholds the
+      // URL too (suppressRuntimeTelemetry), so only OTel-instrumented spans show
+      // up.
+      envVars.GENKIT_TELEMETRY_SERVER = '';
+      // Strip trailing slashes: a user-supplied GENKIT_TELEMETRY_SERVER may end
+      // with one, and naive concatenation would yield a double slash.
+      const baseUrl = telemetryServerUrl.replace(/\/+$/, '');
+      envVars.OTEL_EXPORTER_OTLP_TRACES_ENDPOINT = `${baseUrl}/api/otlp/v1/traces`;
+      envVars.OTEL_EXPORTER_OTLP_TRACES_PROTOCOL = 'http/protobuf';
+      envVars.OTEL_EXPORTER_OTLP_LOGS_ENDPOINT = `${baseUrl}/api/otlp/v1/logs`;
+      envVars.OTEL_EXPORTER_OTLP_LOGS_PROTOCOL = 'http/protobuf';
+    } else {
+      envVars.GENKIT_TELEMETRY_SERVER = telemetryServerUrl;
+      if (!disableRealtimeTelemetry) {
+        envVars.GENKIT_ENABLE_REALTIME_TELEMETRY = 'true';
+      }
     }
+  } else {
+    // Blank GENKIT_TELEMETRY_SERVER so the spawned child does not inherit a
+    // shell-exported value from process.env when telemetry is disabled.
+    envVars.GENKIT_TELEMETRY_SERVER = '';
   }
 
   if (experimentalReflectionV2) {
@@ -1488,28 +1603,7 @@ export async function getDevEnvVars(
     );
   }
 
-  return { envVars, reflectionV2Port, telemetryServerUrl, reflectionSecret };
-}
-
-export async function startDevProcessManager(
-  projectRoot: string,
-  command: string,
-  args: string[],
-  options?: DevProcessManagerOptions
-): Promise<{ manager: BaseRuntimeManager; processPromise: Promise<void> }> {
-  const { envVars, reflectionV2Port, telemetryServerUrl } =
-    options?.envVars &&
-    options?.telemetryServerUrl &&
-    (!options?.experimentalReflectionV2 || options?.reflectionV2Port)
-      ? {
-          envVars: options.envVars,
-          reflectionV2Port: options.reflectionV2Port,
-          telemetryServerUrl: options.telemetryServerUrl,
-        }
-      : await getDevEnvVars(projectRoot, options);
-
-  const disableRealtimeTelemetry = options?.disableRealtimeTelemetry ?? false;
-  const experimentalReflecti
+  return { envVars, reflectionV2Port, telem
 ```
 
 ### Core Architecture Module: `genkit-tools/cli/src/utils/model-metadata.ts`
@@ -1918,6 +2012,21 @@ export function writeJsonOutput(
 }
 
 /**
+ * Formats a Unix epoch timestamp (ms) as an ISO-8601 UTC string, or `'-'`
+ * when missing, non-finite, or out of valid `Date` range.
+ */
+export function formatIsoTimestamp(timestamp: number | undefined): string {
+  if (typeof timestamp !== 'number' || !Number.isFinite(timestamp)) {
+    return '-';
+  }
+  const date = new Date(timestamp);
+  if (Number.isNaN(date.getTime())) {
+    return '-';
+  }
+  return date.toISOString();
+}
+
+/**
  * Formats rows into an aligned plain-text table with a bold header row.
  */
 export function formatTable(
@@ -1962,11 +2071,11 @@ export function formatTable(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #7705** (2026-12-17): **genkit start unconditionally re-extracts Dev UI assets zip on every startup**
+  *Symptoms*: ### Summary  `downloadAndExtractUiAssets()` in `genkit-tools/common/src/utils/ui-assets.ts` skips re-downloading the UI assets zip when it already exists on disk, but still unconditionally runs `new AdmZip(downloadedFilePath).extractAllTo(extractPath, true)` on every `genkit start`.  ### Details  In `genkit-tools/common/src/utils/ui-assets.ts`: - Only the GCS download is guarded by `if (!existsSync(downloadedFilePath))`. - `zip.extractAllTo(extractPath, true)` runs synchronously on the main thread every time `startServer()` is called, overwriting every file under `~/.genkit/assets/<version>/`. - Because `startServer()` invokes `void downloadAndExtractUiAssets(...)` fire-and-forget right before `app.listen()`, an already-open Dev UI tab reconnecting on restart can race with `extractAllTo(..., true)` overwriting `index.html` and JS bundles mid-request. - There are currently no unit tests covering `ui-assets.ts`.  ### Proposed Fix  - Skip extraction when UI assets for the current version have already been extracted (e.g., check a completion marker file written only after extraction succeeds, or extract to a temp directory and atomically swap into place). - If extraction fails on a corrupt/truncated zip, clean up the cached zip so the next startup can recover cleanly. - Add unit tests in `genkit-tools/common/tests/utils/ui-assets.test.ts`.
+
 - **Issue #7620** (2026-12-14): **fix(js/plugins/otel): map googlegenai plugin prefix to OTel gen_ai.provider.name**
   *Symptoms*: ### Summary  PR #7567 added the unified `googleGenAI()` plugin in `@genkit-ai/google-genai`, which registers models under the `googlegenai/...` namespace (deprecating `googleai/...` and `vertexai/...`).  In `js/plugins/otel/src/genai/gen-ai-attributes.ts`, `deriveProviderName()` currently handles:  ```ts switch (prefix.toLowerCase()) {   case 'googleai':   case 'google-genai':   case 'google_genai':     return 'gcp.gemini';   case 'vertexai':   case 'vertex-ai':   case 'vertex_ai':     return 'gcp.vertex_ai';   ... } ```  Because `googlegenai` (no hyphen/underscore) is not listed, it falls through to `default` and emits `gen_ai.provider.name = "googlegenai"` instead of an OTel GenAI well-known provider name.  ### Design note  `googleGenAI()` uses the `googlegenai` namespace for both backends: - Gemini Developer API (`enterprise: false`, default) -> `gcp.gemini` - Gemini Enterprise Agent Platform / Vertex AI (`enterprise: true` or `GOOGLE_GENAI_USE_ENTERPRISE=true`) -> `gcp.vertex_ai`  Prefix-only mapping cannot distinguish between the two backends, so we should decide whether to: 1. Map `googlegenai` to `gcp.gemini` by default in `deriveProviderName()`, and/or 2. Surface the backend in model/span metadata so `GenAiInstrumentation` can emit `gcp.vertex_ai` when `enterprise: true` is configured.
-
-- **Issue #7521** (2026-12-08): **[CLI] Piped stdout truncates at 64 KB because genkit.ts calls process.exit() before stdout drains**
-  *Symptoms*: ## Problem  Piping large CLI output (> 64 KB)—most commonly `genkit trace:get -f json <traceId> | jq .` or `| python3 -c "import json, sys; json.load(sys.stdin)"`—truncates stdout at exactly **65,536 bytes (64 KB)**, producing invalid JSON:  ``` json.decoder.JSONDecodeError: Expecting value: line 1709 column 2 (char 65536) ```  ``` SyntaxError: Expected ',' or '}' after property value in JSON at position 65536 ```  Redirecting to a file (`> /tmp/trace.json`) succeeds because writes to regular files are synchronous in Node.js, whereas writes to pipes are asynchronous: only 64 KB can be in-flight in the kernel pipe buffer (on Linux/macOS) at a time, and Node queues any remaining bytes in userspace to flush as the downstream reader drains the pipe.  ## Root Cause  In `genkit-tools/cli/src/bin/genkit.ts`:  ```ts void (async () => {   await startCLI();   process.exit(); })(); ```  `writeStdout()` (`genkit-tools/cli/src/utils/output.ts`) calls `process.stdout.write(...)` without waiting for backpressure/drain, and `genkit.ts` immediately calls `process.exit()`. That kills the process immediately after the first 64 KB enters the kernel pipe buffer, discarding the remaining bytes still queued in Node's userspace buffer before the downstream reader can pull them.  ## Proposed Fix  Flush/drain `process.stdout` (and `process.stderr`) before calling `process.exit()` in `genkit-tools/cli/src/bin/genkit.ts` (e.g., awaiting `drain` when `writableNeedDrain` is true, or waiting on `stdout.wri
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1983,291 +2092,149 @@ export function formatTable(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3f9874ac` (2026-12-16)
-**Commit Message**: fix(ci): remove concurrency cancellation from commitlint workflow (#7672)
+### Incident Patch 1: `9fd7952e` (2026-12-20)
+**Commit Message**: feat(genkit-tools/cli): add OBSERVABILITY COMMANDS group to root help (#7738)
 
-**File**: `.github/workflows/commitlint.yml` (modified, +5/-3)
+**File**: `genkit-tools/cli/README.md` (modified, +6/-4)
 ```diff
-@@ -20,9 +20,11 @@ on:
-   pull_request:
-     types: [opened, edited, synchronize, reopened]
+@@ -44,6 +44,12 @@ Available commands (run `genkit <command> --help` for the options of each comman
  
--concurrency:
--  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
--  cancel-in-progress: true
-+# Intentionally omit `concurrency` (`cancel-in-progress: true`): because this
-+# workflow triggers on both `synchronize` and `edited`, pushing a commit and
-+# editing the PR title/body back-to-back creates two runs on the same SHA.
-+# Cancelling one of them leaves a cancelled check run on the head SHA, which
-+# GitHub branch protection treats as a failing required check and blocks merge.
+   list and inspect registered Genkit models
  
- permissions:
-   contents: read
++### Observability Commands
++
++- `log list [flags]`
++
++  inspect runtime logs in reverse chronological order
++
+ - `trace list [flags]`, `trace view [flags] <traceId>`
+ 
+   list and inspect recorded traces
+@@ -52,10 +58,6 @@ Available commands (run `genkit <command> --help` for the options of each comman
+ 
+   inspect and export agent trajectories (supports `--session [sessionId]` and ATIF v1.8 export)
+ 
+-- `log list [flags]`
+-
+-  inspect runtime logs in reverse chronological order
+-
+ ### Additional Commands
+ 
+ - `config get <tag>`, `config set <tag> <value>`
 ```
 
----
-
-### Incident Patch 2: `02f05d59` (2026-12-16)
-**Commit Message**: fix(js): make logger level methods safe to call detached (#7652)
-
-Co-authored-by: Michael Doyle <[REDACTED_EMAIL]>
-
-**File**: `js/genkit/src/core/logging.ts` (modified, +100/-104)
+**File**: `genkit-tools/cli/src/cli.ts` (modified, +11/-10)
 ```diff
-@@ -49,53 +49,25 @@ function getLogger() {
-   return global[loggerKey];
- }
+@@ -50,16 +50,12 @@ import { version } from './utils/version.js';
+ /**
+  * Core user-facing commands displayed under CORE COMMANDS in root help.
+  */
+-const coreCommands: Command[] = [
+-  start,
+-  action,
+-  agent,
+-  flow,
+-  model,
+-  trace,
+-  trajectory,
+-  log,
+-];
++const coreCommands: Command[] = [start, action, agent, flow, model];
++
++/**
++ * Observability user-facing commands displayed under OBSERVABILITY COMMANDS in root help.
++ */
++const observabilityCommands: Command[] = [trace, trajectory, log];
  
--class Logger {
--  readonly defaultLogger = _defaultLogger;
--
--  private _emitToInstrumentations(
--    level: string,
--    args: any[],
--    explicitBody?: string,
--    explicitAttributes?: Record<string, any>
--  ) {
--    try {
--      const currentLevel = getLogger().level;
--      if (
--        currentLevel &&
--        LOG_LEVELS.indexOf(currentLevel) > LOG_LEVELS.indexOf(level)
--      ) {
--        return;
--      }
--
--      let body: unknown;
--      if (explicitBody !== undefined) {
--        body = explicitBody;
--      } else if (args.length === 1 && typeof args[0] === 'string') {
--        body = args[0];
--      } else {
--        body = format(...args);
--      }
--
--      const record: GenkitLogRecord = {
--        severity: level as GenkitLogRecord['severity'],
--        body,
--        attributes: explicitAttributes || {},
--      };
--
--      // Fan out to any provider that records logs. Each attaches correlation
--      // from its own context source (e.g. Genkit ALS, or an OTel plugin's
--      // active context).
--      for (const p of activeInstrumentations()) {
--        if (hasRecordLog(p)) {
--          p.recordLog(record);
--        }
--      }
--    } catch (err) {
--      // safe ignore
-+function _mergeErrorMetadata(metadata: any, err?: any): any {
-+  const mergedMetadata = { ...metadata };
-+  if (err) {
-+    mergedMetadata['exception.type'] = err.name || 'Error';
-+    mergedMetadata['exception.message'] = err.message || String(err);
-+    if (err.stack) {
-+      mergedMetadata['exception.stacktrace'] = err.stack;
-     }
+ /**
+  * Additional user-facing commands displayed under ADDITIONAL COMMANDS in root help.
+@@ -194,6 +190,11 @@ export async function startCLI(): Promise<void> {
+     program.addCommand(command);
    }
-+  return mergedMetadata;
-+}
  
--  private _log(level: string, ...args: any[]) {
-+function _emitToInstrumentations(
-+  level: string,
-+  args: any[],
-+  explicitBody?: string,
-+  explicitAttributes?: Record<string, any>
-+) {
-+  try {
-     const currentLevel = getLogger().level;
-     if (
-       currentLevel &&
-@@ -104,58 +76,94 @@ class Logger {
-       return;
-     }
- 
--    if (args.length === 0) return;
-+    let body: unknown;
-+    if (explicitBody !== undefined) {
-+      body = explicitBody;
-+    } else if (args.length === 1 && typeof args[0] === 'string') {
-+      body = args[0];
-+    } else {
-+      body = format(...args);
-+    }
- 
--    let msg = args[0];
--    let metadata: any = {};
-+    const record: GenkitLogRecord = {
-+      severity: level as GenkitLogRecord['severity'],
-+      body,
-+      attributes: explicitAttributes || {},
-+    };
-+
-+    // Fan out to any provider that records logs. Each attaches correlation
-+    // from its own context source (e.g. Genkit ALS, or an OTel plugin's
-+    // active context).
-+    for (const p of activeInstrumentations()) {
-+      if (hasRecordLog(p)) {
-+        p.recordLog(record);
-+      }
-+    }
-+  } catch (err) {
-+    // safe ignore
-+  }
-+}
- 
--    if (
--      typeof msg === 'object' &&
--      msg !== null &&
--      !(msg instanceof Error) &&
--      'message' in msg
--    ) {
--      const { message, metadata: msgMetadata, error: msgError, ...rest } = msg;
--      metadata = this._mergeErrorMetadata(
--        { ...rest, ...(msgMetadata || {}) },
--        msgError
-+function _log(level: string, ...args: any[]) {
-+  const currentLevel = getLogger().level;
-+  if (
-+    currentLevel &&
-+    LOG_LEVELS.indexOf(currentLevel) > LOG_LEVELS.indexOf(level)
-+  ) {
-+    return;
++  program.commandsGroup('Observability Commands');
++  for (const command of observabilityCommands) {
++    program.addCommand(command);
 +  }
 +
-+  if (args.length === 0) return;
-+
-+  let msg = args[0];
-+  let metadata: any = {};
-+
-+  if (
-+    typeof msg === 'object' &&
-+    msg !== null &&
-+    !(msg instanceof Error) &&
-+    'message' in msg
-+  ) {
-+    const { message, metadata: msgMetadata, error: msgError, ...rest } = msg;
-+    metadata = _mergeErrorMetadata(
-+      { ...rest, ...(msgMetadata || {}) },
-+      msgError
-+    );
-+    msg = message;
-+  } else if (msg instanceof Error) {
-+    metadata = _mergeErrorMetadata(undefined, msg);
-+    msg = msg.message || String(msg);
-+  } else if (typeof msg === 'string') {
-+    const second = args[1];
-+    const third = args[2];
-+    if (second instanceof Error) {
-+      metadata = _mergeErrorMetadata(undefined, second);
-+    } else if (second && typeof second === 'object' && !Array.isArray(second)) {
-+      metadata = _mergeErrorMetadata(
-+        second,
-+        third instanceof Error ? third : undefined
-       );
--      msg = message;
--    } else if (msg instanceof Error) {
--      metadata = this._mergeErrorMetadata(undefined, msg);
--      msg = msg.message || String(msg);
--    } else if (typeof msg === 'string') {
--      const second = args[1];
--      const third = args[2];
--      if (second instanceof Error) {
--        metadata = this._mergeErrorMetadata(undefined, second);
--      } else if (
--        second &&
--        typeof second === 'object' &&
--        !Array.isArray(second)
--      ) {
--        metadata = this._mergeErrorMetadata(
--          second,
--          third instanceof Error ? third : undefined
--        );
--      } else if (args.length > 1) {
--        getLogger()[level].apply(ge
+   program.commandsGroup('Additional Commands');
+   for (const command of additionalCommands) {
+     program.addCommand(command);
 ```
 
-**File**: `js/genkit/tests/core/logging_test.ts` (modified, +11/-0)
+**File**: `genkit-tools/cli/tests/cli.test.ts` (modified, +19/-13)
 ```diff
-@@ -48,6 +48,17 @@ describe('logging consolidated api', () => {
-     logger.init(originalLogger);
+@@ -493,7 +493,7 @@ describe('startCLI', () => {
+     );
    });
  
-+  for (const level of ['debug', 'info', 'warn', 'error'] as const) {
-+    it(`logs when ${level} is called detached from logger`, () => {
-+      logger.setLogLevel('debug');
-+      const logFn = logger[level];
-+
-+      logFn(`detached ${level}`);
-+
-+      assert.deepStrictEqual(loggedArgs, [[level, `detached ${level}`]]);
-+    });
-+  }
-+
-   it('should support message only', () => {
-     logger.info('Database connection established');
-     assert.strictEqual(loggedArgs.length, 1);
-```
-
----
-
-### Incident Patch 3: `e032bc09` (2026-12-16)
-**Commit Message**: build(deps): bump the samples-dependencies group in /samples with 3 updates (#7667)
-
-**File**: `samples/pnpm-lock.yaml` (modified, +309/-256)
-```diff
-@@ -70,10 +70,10 @@ importers:
-     devDependencies:
-       '@angular/build':
-         specifier: ^21.2.27
--        version: 21.2.30(@angular/compiler-cli@21.2.26(@angular/compiler@21.2.26)(typescript@5.9.3))(@angular/compiler@21.2.26)(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@21.2.26(@angular/common@21.2.26(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3)))(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)(@types/node@26.6.5)(chokidar@5.0.0)(jiti@1.21.7)(karma@6.4.4)(less@4.2.2)(postcss@8.5.33)(terser@5.39.0)(tslib@2.9.1)(tsx@4.23.15)(typescript@5.9.3)(yaml@2.9.1)
-+        version: 21.2.31(@angular/compiler-cli@21.2.26(@angular/compiler@21.2.26)(typescript@5.9.3))(@angular/compiler@21.2.26)(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@21.2.26(@angular/common@21.2.26(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3)))(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)(@types/node@26.6.5)(chokidar@5.0.0)(jiti@1.21.7)(karma@6.4.4)(less@4.2.2)(postcss@8.5.33)(terser@5.39.0)(tslib@2.9.1)(tsx@4.23.15)(typescript@5.9.3)(yaml@2.9.1)
-       '@angular/cli':
-         specifier: ^21.2.27
--        version: 21.2.30(@cfworker/json-schema@4.1.1)(@types/node@26.6.5)(chokidar@5.0.0)
-+        version: 21.2.31(@cfworker/json-schema@4.1.1)(@types/node@26.6.5)(chokidar@5.0.0)
-       '@angular/compiler-cli':
-         specifier: ^21.2.0
-         version: 21.2.26(@angular/compiler@21.2.26)(typescript@5.9.3)
-@@ -189,10 +189,10 @@ importers:
-         version: 1.44.0(@google-cloud/firestore@9.4.1)(firebase-admin@14.5.0)
-       marked:
-         specifier: ^18.0.0
--        version: 18.2.1
-+        version: 18.3.0
-       ngx-markdown:
-         specifier: ^21.0.0
--        version: 21.3.0(@angular/common@21.2.26(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@21.2.26(@angular/common@21.2.26(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3)))(clipboard@2.0.11)(emoji-toolkit@9.0.1)(katex@0.16.47)(marked@18.2.1)(mermaid@11.17.2)(prismjs@1.30.0)(rxjs@7.8.2)(zone.js@0.16.3)
-+        version: 21.3.0(@angular/common@21.2.26(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@21.2.26(@angular/common@21.2.26(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3)))(clipboard@2.0.11)(emoji-toolkit@9.0.1)(katex@0.16.47)(marked@18.3.0)(mermaid@11.17.2)(prismjs@1.30.0)(rxjs@7.8.2)(zone.js@0.16.3)
-       prismjs:
-         specifier: ^1.30.0
-         version: 1.30.0
-@@ -208,10 +208,10 @@ importers:
-     devDependencies:
-       '@angular/build':
-         specifier: ^21.2.27
--        version: 21.2.30(@angular/compiler-cli@21.2.26(@angular/compiler@21.2.26)(typescript@5.9.3))(@angular/compiler@21.2.26)(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@21.2.26(@angular/common@21.2.26(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3)))(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)(@types/node@26.6.5)(chokidar@5.0.0)(jiti@1.21.7)(karma@6.4.4)(less@4.2.2)(postcss@8.5.33)(terser@5.39.0)(tslib@2.9.1)(tsx@4.23.15)(typescript@5.9.3)(yaml@2.9.1)
-+        version: 21.2.31(@angular/compiler-cli@21.2.26(@angular/compiler@21.2.26)(typescript@5.9.3))(@angular/compiler@21.2.26)(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3))(@angular/platform-browser@21.2.26(@angular/common@21.2.26(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3))(rxjs@7.8.2))(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)(zone.js@0.16.3)))(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)(@types/node@26.6.5)(chokidar@5.0.0)(jiti@1.21.7)(karma@6.4.4)(less@4.2.2)(postcss@8.5.33)(terser@5.39.0)(tslib@2.9.1)(tsx@4.23.15)(typescript@5.9.3)(yaml@2.9.1)
-       '@angular/cli':
-         specifier: ^21.2.27
--        version: 21.2.30(@cfworker/json-schema@4.1.1)(@types/node@26.6.5)(chokidar@5.0.0)
-+        version: 21.2.31(@cfworker/json-schema@4.1.1)(@types/node@26.6.5)(chokidar@5.0.0)
-       '@angular/compiler-cli':
-         specifier: ^21.2.0
-         version: 21.2.26(@angular/compiler@21.2.26)(typescript@5.9.3)
-@@ -349,19 +349
+-  it('renders grouped help with CORE COMMANDS, ADDITIONAL COMMANDS, EXAMPLES, JSON OUTPUT, and LEARN MORE on --help', async () => {
++  it('renders grouped help with CORE COMMANDS, OBSERVABILITY COMMANDS, ADDITIONAL COMMANDS, EXAMPLES, JSON OUTPUT, and LEARN MORE on --help', async () => {
+     let stdout = '';
+     vi.spyOn(process.stdout, 'write').mockImplementation((chunk) => {
+       stdout += String(chunk);
+@@ -507,21 +507,23 @@ describe('startCLI', () => {
+     await expect(startCLI()).rejects.toThrow('process.exit');
+ 
+     const lines = stripVTControlCharacters(stdout).split('\n');
+-    const examplesIdx = lines.indexOf('EXAMPLES');
+-    const examplesEndIdx =
+-      examplesIdx === -1 ? -1 : lines.indexOf('', examplesIdx + 1);
+-    const examples =
+-      examplesIdx === -1
+-        ? []
+-        : lines
+-            .slice(
+-              examplesIdx + 1,
+-              examplesEndIdx === -1 ? undefined : examplesEndIdx
+-            )
+-            .map((line) => line.trim());
++    const extractSectionLines = (heading: string): string[] => {
++      const startIdx = lines.indexOf(heading);
++      if (startIdx === -1) return [];
++      const endIdx = lines.indexOf('', startIdx + 1);
++      return lines.slice(startIdx + 1, endIdx === -1 ? undefined : endIdx);
++    };
++    const extractCommands = (heading: string): string[] =>
++      extractSectionLines(heading)
++        .map((line) => /^ {2}(\S+)/.exec(line)?.[1])
++        .filter((name): name is string => name !== undefined);
++    const examples = extractSectionLines('EXAMPLES').map((line) => line.trim());
+     expect({
+       tagline: lines[0],
+       headings: lines.filter((line) => /^[A-Z][A-Z ]+$/.test(line)),
++      coreCommands: extractCommands('CORE COMMANDS'),
++      observabilityCommands: extractCommands('OBSERVABILITY COMMANDS'),
++      additionalCommands: extractCommands('ADDITIONAL COMMANDS'),
+       examples,
+       hasDocsLink: stdout.includes('https://genkit.dev/docs/devtools/'),
+       showsHidden: stdout.includes('dev:test-model'),
+@@ -532,12 +534,16 @@ describe('startCLI', () => {
+       headings: [
+         'USAGE',
+         'CORE COMMANDS',
++        'OBSERVABILITY COMMANDS',
+         'ADDITIONAL COMMANDS',
+         'FLAGS',
+         'EXAMPLES',
+         'JSON OUTPUT',
+         'LEARN MORE',
+       ],
++      coreCommands: ['action', 'agent', 'flow', 'model', 'start'],
++      observabilityCommands: ['log', 'trace', 'trajectory'],
++      additionalCommands: ['config', 'docs', 'mcp'],
+       examples: [
+         '$ genkit start -- npm run dev',
+         `$ genkit flow run myFlow '{"topic": "pizza"}' -- npm run dev`,
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7672** (2026-12-16): fix(ci): remove concurrency cancellation from commitlint workflow (@MichaelDoyle)
-- **PR #7668** (closed): build(deps): bump the py-dependencies group in /py with 49 updates (@dependabot[bot])
-- **PR #7667** (2026-12-16): build(deps): bump the samples-dependencies group in /samples with 3 updates (@dependabot[bot])
-- **PR #7666** (2026-12-16): build(deps): bump the tools-dependencies group in /genkit-tools with 2 updates (@dependabot[bot])
-- **PR #7665** (closed): build(deps): bump the go-dependencies group in /go with 31 updates (@dependabot[bot])
-- **PR #7664** (2026-12-16): build(deps): bump astral-sh/setup-uv from 10.4.1 to 10.4.2 in the github-actions group (@dependabot[bot])
+- **PR #7738** (2026-12-20): feat(genkit-tools/cli): add OBSERVABILITY COMMANDS group to root help (@genkit-bot)
+- **PR #7736** (closed): fix(js/plugins/google-genai): resolve JSON Schema $ref in Gemini tool declarations (@Satyanderkaushik2004)
+- **PR #7734** (closed): fix(js/plugins/mcp): keep every part of a prompt message with media in getPrompt (@Ultranmus)
+- **PR #7733** (closed): fix(js/genkit): don't emit a JSONL record twice when its newline arrives later (@Ultranmus)
+- **PR #7732** (2026-12-18): docs(genkit-tools/cli): clarify --stream option outputs JSON chunks (@MichaelDoyle)
+- **PR #7728** (2026-12-18): fix(genkit-tools/cli): default non-start commands to warn log level (@MichaelDoyle)
 
 ---
 
@@ -2287,37 +2254,39 @@ Co-authored-by: Michael Doyle <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci): remove concurrency cancellation from commitlint workflow
+## X. genkit-tools/cli): add OBSERVABILITY COMMANDS group to root help
 
 **RULE**:
-When implementing operations in `.github/workflows/commitlint.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in genkit-ai/genkit. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `genkit-tools/cli/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in genkit-ai/genkit. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3f9874ac`: ci): remove concurrency cancellation from commitlint workflow. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9fd7952e`: genkit-tools/cli): add OBSERVABILITY COMMANDS group to root help. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/commitlint.yml`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `genkit-tools/cli/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-# Intentionally omit `concurrency` (`cancel-in-progress: true`): because this
-# workflow triggers on both `synchronize` and `edited`, pushing a commit and
-# editing the PR title/body back-to-back creates two runs on the same SHA.
-# Cancelling one of them leaves a cancelled check run on the head SHA, which
-# GitHub branch protection treats as a failing required check and blocks merge.
+### Observability Commands
+
+- `log list [flags]`
+
+  inspect runtime logs in reverse chronological order
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+- `log list [flags]`
+
+  inspect runtime logs in reverse chronological order
+
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3f9874ac` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9fd7952e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

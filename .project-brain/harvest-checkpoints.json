@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-20T11:35:07.938Z",
+  "last_updated": "2026-12-20T12:03:19.629Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9081,14 +9081,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-genkit-ai-genkit",
-      "content_hash": "39679ad2276e65a5057ee060d127fa68aa5ca301152127bc5f5b273e02039b77",
-      "verified_at": "2026-12-19T04:43:36.733Z",
+      "content_hash": "510c1c75c4a8404e6d9c16b9a0aba5bf40d186649aec9edc73e941c6e3b8c0e5",
+      "verified_at": "2026-12-20T12:03:19.628Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T04:43:36.733Z"
+      "last_updated": "2026-12-20T12:03:19.628Z"
     },
     "guokaigdg/animal-island-ui": {
       "repository": "guokaigdg/animal-island-ui",
@@ -9111,14 +9111,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nezhahq-nezha",
-      "content_hash": "08541cfa0decad7e8a05c277d338e5a27c0876c7f1cba850ad00a4a52a4a051b",
-      "verified_at": "2026-12-17T03:28:50.804Z",
+      "content_hash": "ddd388396ecd6eb52a3e6c4e4c75bc80e0959605f6b3c41265b980b03fb45b2b",
+      "verified_at": "2026-12-20T12:03:10.750Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T03:28:50.804Z"
+      "last_updated": "2026-12-20T12:03:10.750Z"
     },
     "tiajinsha/JKVideo": {
       "repository": "tiajinsha/JKVideo",

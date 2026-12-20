@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-NRGQ",
-    "timestamp": "2026-12-18T11:28:56.522Z",
-    "repository": "Ontos-AI/knowhere",
-    "learningId": "learn-github-ontos-ai-knowhere",
-    "contentHash": "15552d9b8471479c0c3fb887c58dfc7b55511a66004204566246cae8f19c7b6f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-F2MN",
-    "timestamp": "2026-12-18T11:50:10.703Z",
-    "repository": "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
-    "learningId": "learn-huggingface-sc117-qwen4-35b-a3b-abliterated-ud-gguf",
-    "contentHash": "b27a89c87c44a5d5ea99145a400c73547374eaef495fa2ab83f7412a66100deb",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-FBUU",
     "timestamp": "2026-12-18T11:50:22.662Z",
     "repository": "gocd/gocd",
@@ -7490,6 +7460,36 @@
     "repository": "vespa-engine/vespa",
     "learningId": "learn-github-vespa-engine-vespa",
     "contentHash": "42e1ebf3a53f4d8d96597336fa178d7aa2d3826169570285db50d5053b7e7ef9",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-RHUA",
+    "timestamp": "2026-12-20T12:03:10.738Z",
+    "repository": "nezhahq/nezha",
+    "learningId": "learn-github-nezhahq-nezha",
+    "contentHash": "ddd388396ecd6eb52a3e6c4e4c75bc80e0959605f6b3c41265b980b03fb45b2b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-ROMN",
+    "timestamp": "2026-12-20T12:03:19.535Z",
+    "repository": "genkit-ai/genkit",
+    "learningId": "learn-github-genkit-ai-genkit",
+    "contentHash": "510c1c75c4a8404e6d9c16b9a0aba5bf40d186649aec9edc73e941c6e3b8c0e5",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
     "barriers": {

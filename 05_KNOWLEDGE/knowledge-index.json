@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-20T11:49:16.068Z",
+  "last_updated": "2026-12-20T12:03:28.222Z",
   "total_verified_learnings": 9371,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38764,
+  "total_items": 38768,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -251791,8 +251791,8 @@
       "slug": "genkit-ai-genkit",
       "platform": "github",
       "source_url": "https://github.com/genkit-ai/genkit",
-      "source_version": "580b2d7d",
-      "content_hash": "39679ad2276e65a5057ee060d127fa68aa5ca301152127bc5f5b273e02039b77",
+      "source_version": "9fd7952e",
+      "content_hash": "510c1c75c4a8404e6d9c16b9a0aba5bf40d186649aec9edc73e941c6e3b8c0e5",
       "dossier_path": "07_PROJECT_LEARNING/genkit-ai-genkit-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/genkit-ai-genkit-learnings.md",
       "promoted_rules": [
@@ -251927,7 +251927,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T04:43:36.298Z",
+      "verified_at": "2026-12-20T12:03:19.089Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -251969,10 +251969,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-genkit-ai-genkit-technical-construction-intelligence-genkit-ai-genkit-core-invar.md",
       "title": "Technical Construction Intelligence: genkit-ai/genkit Core Invariants",
       "repository": "genkit-ai/genkit",
-      "source_version": "580b2d7d",
-      "content_hash": "7613b813c6ddf71111d6912dbe44591f5cef71c9541a39608cb362e020ac49b0",
+      "source_version": "9fd7952e",
+      "content_hash": "2e29c12ac8812933d614bccdd81b51c6fe8bf8355738a7429db2200ab4be2406",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T04:43:37.501Z"
+      "persisted_at": "2026-12-20T12:03:20.262Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-genkit-ai-genkit": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-genkit-ai-genkit",
@@ -251981,10 +251981,10 @@
       "relative_path": "08_VERIFICATION/genkit-ai-genkit-verification-protocol-empirical-defect-shield-for-genkit-ai-gen.md",
       "title": "Verification Protocol: Empirical Defect Shield for genkit-ai/genkit",
       "repository": "genkit-ai/genkit",
-      "source_version": "580b2d7d",
-      "content_hash": "af2064e16d6f510d1bf9b9f822fbecb193170db5e7a0c09aecd9c81008076ee2",
+      "source_version": "9fd7952e",
+      "content_hash": "9acb0fa93c331b3ec2a2ec4a261b0c7b74b2ec1d873396c2046a9000e9c07223",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T04:43:37.865Z"
+      "persisted_at": "2026-12-20T12:03:20.560Z"
     },
     "candidate_directive-theytothem-avoid-flagging-coordinating-conjunction-for-they": {
       "item_id": "candidate_directive-theytothem-avoid-flagging-coordinating-conjunction-for-they",
@@ -316754,8 +316754,8 @@
       "slug": "nezhahq-nezha",
       "platform": "github",
       "source_url": "https://github.com/nezhahq/nezha",
-      "source_version": "b3334daa",
-      "content_hash": "08541cfa0decad7e8a05c277d338e5a27c0876c7f1cba850ad00a4a52a4a051b",
+      "source_version": "ccec717c",
+      "content_hash": "ddd388396ecd6eb52a3e6c4e4c75bc80e0959605f6b3c41265b980b03fb45b2b",
       "dossier_path": "07_PROJECT_LEARNING/nezhahq-nezha-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nezhahq-nezha-learnings.md",
       "promoted_rules": [
@@ -316813,6 +316813,11 @@
           "number": 14523,
           "title": "commit a stub docs package so go mod tidy works without swag / 提交 docs 包占",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15137,
+          "title": "block account deletion while resources or transfers remain / 阻止删除仍有资源或待完成",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -316820,7 +316825,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T03:28:50.325Z",
+      "verified_at": "2026-12-20T12:03:10.389Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -316862,10 +316867,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nezhahq-nezha-architecture-intelligence-nezhahq-nezha-core-invariants.md",
       "title": "Architecture Intelligence: nezhahq/nezha Core Invariants",
       "repository": "nezhahq/nezha",
-      "source_version": "b3334daa",
-      "content_hash": "3f4ff67090a073d1476244195fe940ab985f7b2917ae8dd744973eb3bddcb1db",
+      "source_version": "ccec717c",
+      "content_hash": "4ad1463b05cf630eea80a77a975789422334ec21a59e348cff3bad3479d54157",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T03:28:51.533Z"
+      "persisted_at": "2026-12-20T12:03:11.354Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nezhahq-nezha": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nezhahq-nezha",
@@ -316874,10 +316879,10 @@
       "relative_path": "08_VERIFICATION/nezhahq-nezha-verification-protocol-empirical-defect-shield-for-nezhahq-nezha.md",
       "title": "Verification Protocol: Empirical Defect Shield for nezhahq/nezha",
       "repository": "nezhahq/nezha",
-      "source_version": "b3334daa",
-      "content_hash": "778835e0329addbee59940c331b7e11a7762656483e3840f78031ab4dbfa4715",
+      "source_version": "ccec717c",
+      "content_hash": "50f81869f0aa311ba77ce3667f9b692a95b1c2d1faf42383f8e360edcd633785",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T03:28:51.900Z"
+      "persisted_at": "2026-12-20T12:03:11.825Z"
     },
     "candidate_directive-security-bound-persisted-resource-reference-collections": {
       "item_id": "candidate_directive-security-bound-persisted-resource-reference-collections",
@@ -316899,9 +316904,9 @@
       "title": "Architecture Intelligence: nezhahq-nezha-learnings Core Invariants",
       "repository": "nezhahq-nezha-learnings",
       "source_version": "HEAD",
-      "content_hash": "81cdef0f1b3f6dcb83b1a3ad18bf35d3d6c6d35273eff42c668024dafe6ba6b1",
+      "content_hash": "26567cb65843e2e7921d15adb86a790a503d4a583c9a69f72f332bc60dd989ab",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T03:29:08.916Z"
+      "persisted_at": "2026-12-20T12:03:24.556Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nezhahq-nezha-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nezhahq-nezha-learnings",
@@ -316911,9 +316916,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nezhahq-nezha-learnings",
       "repository": "nezhahq-nezha-learnings",
       "source_version": "HEAD",
-      "content_hash": "3132c44e5b03fb6d8f09ba0788b17defe778ec78625970b4b8c79cdfed086f8a",
+      "content_hash": "a2d8632c4ffcb7d1923796e5cf11c6290d16f404f0f379cc7ffb4c42425135e8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T03:29:09.192Z"
+      "persisted_at": "2026-12-20T12:03:24.861Z"
     },
     "rule-9316": {
       "learning_id": "rule-9316",
@@ -317752,9 +317757,9 @@
       "title": "Technical Construction Intelligence: genkit-ai-genkit-learnings Core Invariants",
       "repository": "genkit-ai-genkit-learnings",
       "source_version": "HEAD",
-      "content_hash": "99383e172b774470ea21cfb8482ba792c8406dd44bad13f4340f31dd608dcfdc",
+      "content_hash": "30191b51150f40a96c980749455aa7ed68827e872bc9972a947416a285451356",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T17:10:34.612Z"
+      "persisted_at": "2026-12-20T12:03:26.199Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-genkit-ai-genkit-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-genkit-ai-genkit-learnings",
@@ -317764,9 +317769,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for genkit-ai-genkit-learnings",
       "repository": "genkit-ai-genkit-learnings",
       "source_version": "HEAD",
-      "content_hash": "3d2dca572dd6222b345a20662d6bcaf367261b578820f2f18f9051cf4f2cb985",
+      "content_hash": "331769ec1f717494b7b173731eb7cd399e7a843aeef8c004a8aa40ca009f6e60",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T17:10:34.931Z"
+      "persisted_at": "2026-12-20T12:03:26.450Z"
     },
     "rule-9334": {
       "learning_id": "rule-9334",
@@ -542274,13 +542279,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-9J75-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-RUU9-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "22a1deab327b0e55ecd85496d59bc8c4c312cb46e513a45cfc25c16e1731d65c",
+      "content_hash": "6c4d3e982df3ecc7cb6897305ed12b58c2c2dbb279767df8c03d90e9827d7e94",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T11:49:12.690Z"
+      "persisted_at": "2026-12-20T12:03:27.589Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -542290,9 +542295,9 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "7b6438eccca8d7fee7ccc769476b72c8936a41166b4f127361960ff825053b68",
+      "content_hash": "b534f503a60fbc8e3c72ba4d886d6ecb3faed6c12fc3d0d86e0a276cf6b84b68",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T11:49:13.159Z"
+      "persisted_at": "2026-12-20T12:03:27.966Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings",
@@ -542302,9 +542307,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-op-studio-learnings",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "0e0e854e8206d401c70770f8cd87310622c5f07da974da8ed3c1f0b8a5b724af",
+      "content_hash": "99341733bf2235d50c197d96dd3f2fcdda1e4dbd0698714fd5c63673b6e633a7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T11:49:13.596Z"
+      "persisted_at": "2026-12-20T12:03:28.222Z"
     },
     "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups": {
       "item_id": "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups",
@@ -544316,6 +544321,56 @@
       "content_hash": "f4d5e4efc30d21ca2a777b4302255d9327e2db6f0be8e1608d49bd378f505b74",
       "domain_letter": "G",
       "persisted_at": "2026-12-20T11:35:12.769Z"
+    },
+    "rule-15137": {
+      "learning_id": "rule-15137",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15137,
+      "title": "block account deletion while resources or transfers remain / 阻止删除仍有资源或待完成",
+      "source_url": "https://github.com/nezhahq/nezha",
+      "source_version": "ccec717c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T12:03:10.389Z"
+    },
+    "candidate_directive-block-account-deletion-while-resources-or-transfers-remain": {
+      "item_id": "candidate_directive-block-account-deletion-while-resources-or-transfers-remain",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RI3I-block-account-deletion-while-resources-or-transfers-remain.md",
+      "title": "block account deletion while resources or transfers remain / 阻止删除仍有资源或待完成",
+      "repository": "nezhahq/nezha",
+      "source_version": "ccec717c",
+      "content_hash": "888db5d17bbba66997ec10ea832adc104de590772ba67605134bfb55056965a4",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-20T12:03:11.072Z"
+    },
+    "candidate_directive-genkit-tools-cli-add-observability-commands-group-to-root-help": {
+      "item_id": "candidate_directive-genkit-tools-cli-add-observability-commands-group-to-root-help",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RTHR-genkit-tools-cli-add-observability-commands-group-to-root-help.md",
+      "title": "genkit-tools/cli): add OBSERVABILITY COMMANDS group to root help",
+      "repository": "genkit-ai-genkit-learnings",
+      "source_version": "HEAD",
+      "content_hash": "191e4e9cbe4fa3edf0b6dde48164c3cdcdd24d8f85323f4d5a1a313fe0535d5d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T12:03:25.840Z"
+    },
+    "candidate_directive-user-block-account-deletion-while-resources-or-transfers-remain": {
+      "item_id": "candidate_directive-user-block-account-deletion-while-resources-or-transfers-remain",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RS77-user-block-account-deletion-while-resources-or-transfers-remain.md",
+      "title": "user): block account deletion while resources or transfers remain / 阻止删除仍有资源或待完成",
+      "repository": "nezhahq-nezha-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f8edce8aff2062df77d863a84022222da1804fd5cdd29bc109e129edd73a82ec",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-20T12:03:24.171Z"
     }
   },
   "ai-builder-brain": {

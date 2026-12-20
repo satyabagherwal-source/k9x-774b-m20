@@ -20582,3 +20582,5 @@
 | `CYCLE-20261220-R7FL` | `2026-12-20T11:34:57.633Z` | `Xudong-Huang/may` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15136` | Yes (`6af81f3d...`) |
 | `CYCLE-20261220-RFD1` | `2026-12-20T11:35:07.909Z` | `vespa-engine/vespa` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md` | Yes (`42e1ebf3...`) |
 | `CYCLE-2026-12-20-PROJ-EVOLVE` | `2026-12-20T11:35:54.459Z` | `vespa-engine-vespa` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-5E9A7962` [Domain D] | Yes (`ef0042f5...`) |
+| `CYCLE-20261220-RHUA` | `2026-12-20T12:03:10.738Z` | `nezhahq/nezha` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15137` | Yes (`ddd38839...`) |
+| `CYCLE-20261220-ROMN` | `2026-12-20T12:03:19.535Z` | `genkit-ai/genkit` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/genkit-ai-genkit-learnings.md` | Yes (`510c1c75...`) |

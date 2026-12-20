@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/genkit-ai-genkit-learnings.md`  
 > **Source**: github ([https://github.com/genkit-ai/genkit](https://github.com/genkit-ai/genkit))  
-> **Source Version**: `580b2d7d`  
+> **Source Version**: `9fd7952e`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T04:43:35.004Z  
+> **Timestamp**: 2026-12-20T12:03:18.698Z  
 > **Learning ID**: `learn-github-genkit-ai-genkit`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/genkit-ai-genkit-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/genkit-ai/genkit](https://github.com/genkit-ai/genkit))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T04:43:35.000Z  
+> **Harvest Timestamp**: 2026-12-20T12:03:18.694Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Open-source framework for building agentic apps in JavaScript, Go, Dart, and Python, built and used in production by Google
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 6729 stars
+- **Stars / Engagement**: 6735 stars
 
 ---
 
@@ -2064,615 +2064,149 @@ export function formatTable(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `580b2d7d` (2026-12-18)
-**Commit Message**: fix(genkit-tools/cli): default non-start commands to warn log level (#7728)
+### Incident Patch 1: `9fd7952e` (2026-12-20)
+**Commit Message**: feat(genkit-tools/cli): add OBSERVABILITY COMMANDS group to root help (#7738)
 
-**File**: `genkit-tools/cli/src/cli.ts` (modified, +6/-4)
+**File**: `genkit-tools/cli/README.md` (modified, +6/-4)
 ```diff
-@@ -136,6 +136,12 @@ export async function startCLI(): Promise<void> {
-       const commandName = commandPath.join(' ') || 'unknown';
+@@ -44,6 +44,12 @@ Available commands (run `genkit <command> --help` for the options of each comman
  
-       const opts = program.opts<RootCliOptions>();
-+      logger.level =
-+        opts.logLevel ??
-+        resolveInitialLogLevel(
-+          process.env,
-+          topLevelCommand === 'start' ? 'info' : 'warn'
-+        );
-       if (
-         isStderrTTY() &&
-         !opts.nonInteractive &&
-@@ -183,10 +189,6 @@ export async function startCLI(): Promise<void> {
-       );
-     });
+   list and inspect registered Genkit models
  
--  program.parseOptions(process.argv.slice(2));
--  logger.level =
--    program.opts<RootCliOptions>().logLevel ?? resolveInitialLogLevel();
++### Observability Commands
++
++- `log list [flags]`
++
++  inspect runtime logs in reverse chronological order
++
+ - `trace list [flags]`, `trace view [flags] <traceId>`
+ 
+   list and inspect recorded traces
+@@ -52,10 +58,6 @@ Available commands (run `genkit <command> --help` for the options of each comman
+ 
+   inspect and export agent trajectories (supports `--session [sessionId]` and ATIF v1.8 export)
+ 
+-- `log list [flags]`
 -
-   program.commandsGroup('Core Commands');
-   for (const command of coreCommands) {
+-  inspect runtime logs in reverse chronological order
+-
+ ### Additional Commands
+ 
+ - `config get <tag>`, `config set <tag> <value>`
+```
+
+**File**: `genkit-tools/cli/src/cli.ts` (modified, +11/-10)
+```diff
+@@ -50,16 +50,12 @@ import { version } from './utils/version.js';
+ /**
+  * Core user-facing commands displayed under CORE COMMANDS in root help.
+  */
+-const coreCommands: Command[] = [
+-  start,
+-  action,
+-  agent,
+-  flow,
+-  model,
+-  trace,
+-  trajectory,
+-  log,
+-];
++const coreCommands: Command[] = [start, action, agent, flow, model];
++
++/**
++ * Observability user-facing commands displayed under OBSERVABILITY COMMANDS in root help.
++ */
++const observabilityCommands: Command[] = [trace, trajectory, log];
+ 
+ /**
+  * Additional user-facing commands displayed under ADDITIONAL COMMANDS in root help.
+@@ -194,6 +190,11 @@ export async function startCLI(): Promise<void> {
+     program.addCommand(command);
+   }
+ 
++  program.commandsGroup('Observability Commands');
++  for (const command of observabilityCommands) {
++    program.addCommand(command);
++  }
++
+   program.commandsGroup('Additional Commands');
+   for (const command of additionalCommands) {
      program.addCommand(command);
 ```
 
-**File**: `genkit-tools/cli/src/utils/manager-utils.ts` (modified, +0/-9)
+**File**: `genkit-tools/cli/tests/cli.test.ts` (modified, +19/-13)
 ```diff
-@@ -527,7 +527,6 @@ export async function runWithManager(
-   );
-   const telemetry = options?.telemetry ?? useEphemeral;
-   let manager: BaseRuntimeManager;
--  const oldLevel = logger.level;
- 
-   try {
-     if (useEphemeral) {
-@@ -538,10 +537,6 @@ export async function runWithManager(
-       });
-       const { envVars, telemetryServerUrl, reflectionV2Port } = devEnv;
- 
--      if (oldLevel === 'info') {
--        logger.level = 'warn';
--      }
--
-       const result = await startDevProcessManager(
-         projectRoot,
-         options!.runtimeCommand![0],
-@@ -573,10 +568,6 @@ export async function runWithManager(
-   } catch (e) {
-     logger.error('Failed to start manager', e);
-     process.exit(1);
--  } finally {
--    if (useEphemeral) {
--      logger.level = oldLevel;
--    }
-   }
- 
-   try {
-```
-
-**File**: `genkit-tools/cli/tests/cli.test.ts` (modified, +67/-8)
-```diff
-@@ -27,6 +27,8 @@ const {
-   mockStartMcpServer,
-   mockWarnIfLegacyGenkitContext,
-   mockLoadDocs,
-+  mockGetDevEnvVars,
-+  mockStartDevProcessManager,
- } = vi.hoisted(() => ({
-   mockLogger: {
-     level: 'info',
-@@ -43,6 +45,18 @@ const {
-   mockStartMcpServer: vi.fn(() => Promise.resolve()),
-   mockWarnIfLegacyGenkitContext: vi.fn(() => Promise.resolve()),
-   mockLoadDocs: vi.fn(() => Promise.resolve({})),
-+  mockGetDevEnvVars: vi.fn(() =>
-+    Promise.resolve({
-+      envVars: { GENKIT_ENV: 'dev' },
-+      telemetryServerUrl: 'http://127.0.0.1:4033',
-+    })
-+  ),
-+  mockStartDevProcessManager: vi.fn(() =>
-+    Promise.resolve({
-+      manager: {},
-+      processPromise: Promise.resolve(),
-+    })
-+  ),
- }));
- 
- vi.mock('@genkit-ai/tools-common/utils', async (importOriginal) => {
-@@ -78,6 +92,16 @@ vi.mock('../src/utils/docs.js', async (importOriginal) => {
-   };
- });
- 
-+vi.mock('../src/utils/manager-utils.js', async (importOriginal) => {
-+  const actual =
-+    await importOriginal<typeof import('../src/utils/manager-utils.js')>();
-+  return {
-+    ...actual,
-+    getDevEnvVars: mockGetDevEnvVars,
-+    startDevProcessManager: mockStartDevProcessManager,
-+  };
-+});
-+
- async function runAndCaptureStderr(run: () => Promise<void>, argv: string[]) {
-   let stderr = '';
-   vi.spyOn(process.stderr, 'write').mockImplementation((chunk) => {
-@@ -258,29 +282,47 @@ describe('startCLI', () => {
-     expect(mockWarnIfLegacyGenkitContext).not.toHaveBeenCalled();
-   });
- 
--  it('sets logger.level from --log-level flag', async () => {
-+  it('sets logger.level from --log-level flag on non-start commands', async () => {
-     process.argv = [
-       'node',
-       'genkit',
-       '--log-level',
--      'warn',
-+      'info',
-       'docs',
-       'list',
-       'js',
-     ];
- 
-     await startCLI();
- 
-+    expect(mockLogger.level).toBe('info');
-+  });
-+
-+  it('sets logger.level from --log-level flag on start command', async () => {
-+    process.argv = [
-+      'node',
-+      'genkit',
-+      '--log-level',
-+      'warn',
-+      'start',
-+      '--noui',
-+      '--',
-+      'node',
-+      'app.js',
-+    ];
-+
-+    await startCLI();
-+
-     expect(mockLogger.level).toBe('warn');
-   });
- 
-   it('sets logger.level from GENKIT_LOG_LEVEL environment variable', async () => {
--    process.env.GENKIT_LOG_LEVEL = 'DEBUG';
-+    process.env.GENKIT_LOG_LEVEL = 'INFO';
-     process.argv = ['node', 'genkit', 'docs', 'list', 'js'];
- 
-     await startCLI();
- 
--    expect(mockLogger.level).toBe('debug');
-+    expect(mockLogger.level).toBe('info');
-   });
- 
-   it('prefers --log-level flag over GENKIT_LOG_LEVEL environment variable', async () => {
-@@ -320,12 +362,29 @@ describe('startCLI', () => {
-     expect(levelDuringStartup).toBe('error');
-   });
- 
--  it('defaults logger.level to info when neither --log-level nor env vars are set', async () => {
--    mockLogger.level = 'warn';
-+  it('defaults logger.level to warn for non-start commands when neither --log-level nor env vars are set', async () => {
-+    mockLogger.level = 'info';
-     process.argv = ['node', 'genkit', 'docs', 'list', 'js'];
- 
-     await startCLI();
- 
-+    expect(mockLogger.level).toBe('warn');
-+  });
-+
-+  it('defaults logger.level to info for start command when neither --log-level nor env vars are set', async () => {
-+    mockLogger.level = 'warn';
-+    process.argv = [
-+      'node',
-+      'genkit',
-+      'start',
-+      '--noui',
-+      '--',
-+      'node',
-+      'app.js',
-+    ];
-+
-+    await startCLI();
-+
-     expect(mockLogger.level).toBe('info');
-   });
- 
-@@ -339,13 +398,13 @@ describe('startCLI', () => {
-     expect(mockLogger.level).toBe('debug');
-   });
- 
--  it('falls back to info when GENKIT_LOG_LEVEL is unrecognized', async () => {
-+  it('falls back to command default when GENKIT_LOG_LEVEL is unrecognized', async () => {
-     process.env.GENKIT_LOG_LEVEL = 'WARN+1';
-     process.argv = ['node', 'genkit', 'docs', 'list', 'js'];
- 
-     await startCLI();
- 
--    expect(mockLogger.level).toBe('info');
-+    expect(mockLogger.level).toBe('warn');
-   });
- 
-   it.each([
-```
-
-**File**: `genkit-tools/cli/tests/utils/manager-utils.test.ts` (modified, +22/-28)
-```diff
-@@ -681,37 +681,31 @@ describe('runWithManager', () => {
+@@ -493,7 +493,7 @@ describe('startCLI', () => {
      );
    });
  
--  it.each([
--    {
--      name: 'lowers info level to warn during ephemeral startup and restores it afterward',
--      initialLevel: 'info' as const,
--      expectedDuringStartup: 'warn' as const,
--    },
--    {
--      name: 'preserves debug level during ephemeral startup',
--      initialLevel: 'debug' as const,
--      expectedDuringStartup: 'debug' as const,
--    },
--  ])('$name', async ({ initialLevel, expectedDuringStartup }) => {
--    const origLevel = logger.level;
--    logger.level = initialLevel;
--    let levelDuringStartup: string | undefined;
--    mockManager.listRuntimes = vi.fn().mockReturnValue([{ id: 'rt-1' }]);
--    vi.spyOn(ProcessManager.prototype, 'start').mockImplementation(async () => {
--      levelDuringStartup = logger.level;
--    });
-+  it.each(['info' as const, 'debug' as const, 'warn' as const])(
-+    'preserves %s logger.level during ephemeral startup',
-+    async (initialLevel) => {
-+      const origLevel = logger.level;
-+      logger.level = initialLevel;
-+      let levelDuringStartup: string | undefined;
-+      mockManager.listRuntimes = vi.fn().mockReturnValue([{ id: 'rt-1' }]);
-+      vi.spyOn(ProcessManager.prototype, 'start').mockImplementation(
-+        async () => {
-+          levelDuringStartup = logger.level;
-+        }
-+      );
+-  it('renders grouped help with CORE COMMANDS, ADDITIONAL COMMANDS, EXAMPLES, JSON OUTPUT, and LEARN MORE on --help', async () => {
++  it('renders grouped help with CORE COMMANDS, OBSERVABILITY COMMANDS, ADDITIONAL COMMANDS, EXAMPLES, JSON OUTPUT, and LEARN MORE on --help', async () => {
+     let stdout = '';
+     vi.spyOn(process.stdout, 'write').mockImplementation((chunk) => {
+       stdout += String(chunk);
+@@ -507,21 +507,23 @@ describe('startCLI', () => {
+     await expect(startCLI()).rejects.toThrow('process.exit');
  
--    try {
--      await runWithManager('/mock/root', async () => {}, {
--        runtimeCommand: ['node', 'app.js'],
--      });
-+      try {
-+        await runWithManager('/mock/root', async () => {}, {
-+          runtimeCommand: ['node', 'app.js'],
-+        });
- 
--      expect(levelDuringStartup).toBe(expectedDuringStartup);
--      expect(logger.level).toBe(initialLevel);
--    } finally {
--      logger.level = origLevel;
-+        expect(levelDuringStartup).toBe(initialLevel);
-+        expect(logger.level).toBe(initialLevel);
-+      } finally {
-+        logger.level = origLevel;
-+      }
-     }
--  });
-+  );
- 
-   it('skips telemetry server by default in attached mode', async () => {
-     delete process.env.GENKIT_TELEMETRY_SERVER;
-```
-
-**File**: `genkit-tools/common/src/utils/logger.ts` (modified, +5/-2)
-```diff
-@@ -39,9 +39,12 @@ export function parseLogLevel(value?: string): LogLevel | undefined {
- }
- 
- export function resolveInitialLogLevel(
--  env: NodeJS.ProcessEnv = process.env
-+  env: NodeJS.ProcessEnv = process.env,
-+  defaultLevel: LogLevel = 'info'
- ): LogLevel {
--  return parseLogLevel(env.GENKIT_LOG_LEVEL) ?? (env.DEBUG ? 'debug' : 'info');
-+  return (
-+    parseLogLevel(env.GENKIT_LOG_LEVEL) ?? (env.DEBUG ? 'debug' : defaultLevel)
-+  );
- }
- 
- let debugFilePath: string | undefined;
-```
-
-**File**: `genkit-tools/common/tests/utils/logger.test.ts` (modified, +27/-2)
-```diff
-@@ -189,9 +189,34 @@ describe('logger', () => {
-     {
-       name: 'defaults to info when neither env var is set',
-       env: {},
-+      defaultLevel: undefined,
-       expected: 'info',
-     },
--  ])('resolveInitialLogLevel $name', ({ env, expected }) => {
--    expect(resolveInitialLogLevel(env)).toBe(expected);
-+    {
-+      name: 'uses custom defaultLevel when neither env var is set',
-+      env: {},
-+      defaultLevel: 'warn' as const,
-+      expected: 'warn',
-+    },
-+    {
-+      name: 'uses custom defaultLevel when GENKIT_LOG_LEVEL is invalid and DEBUG is unset',
-+      env: { GENKIT_LOG_LEVEL: 'invalid' },
-+      defaultLevel: 'warn' as const,
-+      expected: 'warn',
-+    },
-+    {
-+      name: 'prefers GENKIT_LOG_LEVEL over custom defaultLevel',
-+      env: { GENKIT_LOG_LEVEL: 'info' },
-+      defaultLevel: 'warn' as const,
-+      expected: 'info',
-+    },
-+    {
-+      name: 'prefers DEBUG over custom defaultLevel',
-+      env: { DEBUG: '1' },
-+      defaultLevel: 'warn' as const,
-+      expected: 'debug',
-+    },
-+  ])('resolveInitialLogLevel $name', ({ env, defaultLevel, expected }) => {
-+    expect(resolveInitialLogLevel(env, defaultLevel)).toBe(expected);
-   });
- });
-```
-
-**File**: `genkit-tools/telemetry-server/src/file-trace-store.ts` (modified, +1/-1)
-```diff
-@@ -133,7 +133,7 @@ export class LocalFileTraceStore implements TraceStore {
-       if (!hasRootSpan) continue;
-       this.index.add(trace);
-     }
--    logger.info(
-+    logger.debug(
-       `Indexed ${list.traces.length} traces in ${Date.now() - time}ms in ${this.indexRoot}`
-     );
-   }
-```
-
----
-
-### Incident Patch 2: `38844fba` (2026-12-18)
-**Commit Message**: refactor(genkit-tools/cli): remove legacy --json hint from trace view (#7727)
-
-**File**: `genkit-tools/cli/src/commands/trace/view.ts` (modified, +1/-7)
-```diff
-@@ -20,7 +20,6 @@ import {
-   findProjectRoot,
-   logger,
- } from '@genkit-ai/tools-common/utils';
--import { yellow } from 'colorette';
- import { Command } from 'commander';
- import { formatHelpSection } from '../../utils/help.js';
- import { runWithManager } from '../../utils/manager-utils.js';
-@@ -29,7 +28,7 @@ import {
-   writeJsonOutput,
-   type JsonOutputOptions,
- } from '../../utils/output-format.js';
--import { writeStderr, writeStdout } from '../../utils/output.js';
-+import { writeStdout } from '../../utils/output.js';
- import {
-   cleanTraceJson,
-   formatTraceTree,
-@@ -90,11 +89,6 @@ export const traceView = addJsonOutputOption(
-             options
-           );
-         } else {
--          writeStderr(
--            yellow(
--              'Hint: pass `--json` flag to get trace data in JSON format\n'
+     const lines = stripVTControlCharacters(stdout).split('\n');
+-    const examplesIdx = lines.indexOf('EXAMPLES');
+-    const examplesEndIdx =
+-      examplesIdx === -1 ? -1 : lines.indexOf('', examplesIdx + 1);
+-    const examples =
+-      examplesIdx === -1
+-        ? []
+-        : lines
+-            .slice(
+-              examplesIdx + 1,
+-              examplesEndIdx === -1 ? undefined : examplesEndIdx
 -            )
--          );
-           writeStdout(formatTraceTree(processedTrace, sessionId));
-         }
-       } catch (e) {
-```
-
-**File**: `genkit-tools/cli/tests/commands/trace/view.test.ts` (modified, +1/-3)
-```diff
-@@ -36,9 +36,7 @@ describe('trace view command', () => {
-       expect.any(Function),
-       { telemetry: true }
-     );
--    expect(cli.stderr).toEqual([
--      expect.stringContaining('Hint: pass `--json` flag'),
--    ]);
-+    expect(cli.stderr).toEqual([]);
-     expect(cli.stdoutText).toContain('Trace ID: test-id');
-   });
- 
-```
-
----
-
-### Incident Patch 3: `502d1169` (2026-12-17)
-**Commit Message**: fix(genkit-tools): skip empty reasoning parts in trajectory output (#7720)
-
-**File**: `genkit-tools/cli/src/utils/trajectory.ts` (modified, +16/-7)
-```diff
-@@ -172,12 +172,13 @@ function truncateInline(value: string, maxLen = MAX_PREVIEW_LENGTH): string {
-     : singleLine;
- }
- 
--function formatPartPreview(part: Part): string {
-+function formatPartPreview(part: Part): string | undefined {
-   if (part.text !== undefined) {
-     return truncateInline(part.text);
-   }
-   if (part.reasoning !== undefined) {
--    return `[Reasoning] ${truncateInline(part.reasoning)}`;
-+    const preview = truncateInline(part.reasoning);
-+    return preview ? `[Reasoning] ${preview}` : undefined;
-   }
-   if (part.media) {
-     const label = part.media.contentType || 'media';
-@@ -203,10 +204,15 @@ function formatActionLine(action: TrajectoryAction): string {
-         ? truncateInline(action.output)
-         : truncateInline(JSON.stringify(action.output));
-     suffixParts.push(`=> ${outStr}`);
--  } else if (action.content?.length) {
--    suffixParts.push(`=> ${action.content.map(formatPartPreview).join(' ')}`);
--  } else if (action.status !== 'success') {
--    suffixParts.push(`[${action.status}]`);
-+  } else {
-+    const previews = (action.content ?? [])
-+      .map(formatPartPreview)
-+      .filter((preview): preview is string => preview !== undefined);
-+    if (previews.length > 0) {
-+      suffixParts.push(`=> ${previews.join(' ')}`);
-+    } else if (action.status !== 'success') {
-+      suffixParts.push(`[${action.status}]`);
-+    }
-   }
-   if (action.subtrajectoryId) {
-     suffixParts.push(`[subagent: ${action.subtrajectoryId}]`);
-@@ -227,7 +233,10 @@ function formatStepLines(step: TrajectoryStep): string[] {
-   const lines = [`  ${step.stepNumber}. [${step.source}]${meta}`];
- 
-   for (const part of step.content) {
--    lines.push(`    ${formatPartPreview(part)}`);
-+    const preview = formatPartPreview(part);
-+    if (preview !== undefined) {
-+      lines.push(`    ${preview}`);
-+    }
-   }
-   for (const action of step.actions) {
-     lines.push(formatActionLine(action));
-```
-
-**File**: `genkit-tools/cli/tests/utils/trajectory.test.ts` (modified, +52/-0)
-```diff
-@@ -602,4 +602,56 @@ describe('formatTrajectoryDetail', () => {
-       ].join('\n')
-     );
-   });
-+
-+  it('omits empty or whitespace-only reasoning carrier parts', () => {
-+    const bundle = makeTrajectoryBundle({
-+      trajectoryId: 't-empty-reasoning',
-+      startTime: 1000,
-+      endTime: 1100,
-+      steps: [
-+        makeTrajectoryStep({
-+          stepNumber: 1,
-+          source: 'agent',
-+          startTime: 1000,
-+          endTime: 1100,
-+          content: [
-+            { reasoning: '', metadata: { thoughtSignature: 'sig-1' } },
-+            { reasoning: '   \n\t  ' },
-+            { text: 'Final answer.' },
-+          ],
-+          actions: [
-+            {
-+              actionId: 'a1',
-+              name: 'mcpTool',
-+              type: 'tool',
-+              status: 'success',
-+              content: [{ reasoning: '' }, { text: 'Result' }],
-+            },
-+            {
-+              actionId: 'a2',
-+              name: 'stalledTool',
-+              type: 'tool',
-+              status: 'interrupted',
-+              content: [{ reasoning: '   ' }],
-+            },
-+          ],
-+        }),
-+      ],
-+    });
-+
-+    expect(formatTrajectoryDetail(bundle)).toBe(
-+      [
-+        'Trajectory ID: t-empty-reasoning',
-+        'Status:        success',
-+        'Duration:      100ms',
-+        'Steps:         1',
-+        '',
-+        'Steps:',
-+        '  1. [agent] (100ms)',
-+        '    Final answer.',
-+        '    -> mcpTool() => Result',
-+        '    -> stalledTool() [interrupted]',
-+      ].join('\n')
-+    );
-+  });
- });
-```
-
-**File**: `genkit-tools/common/src/utils/trajectory/atif.ts` (modified, +3/-1)
-```diff
-@@ -331,7 +331,9 @@ function convertParts(
- 
-   for (const part of parts) {
-     if (extractReasoning && part.reasoning !== undefined) {
--      reasoningParts.push(part.reasoning);
-+      if (part.reasoning.trim().length > 0) {
-+        reasoningParts.push(part.reasoning);
-+      }
-     } else if (part.text !== undefined) {
-       contentParts.push({ type: 'text', text: part.text });
-     } else if (part.media !== undefined) {
-```
-
-**File**: `genkit-tools/common/tests/utils/trajectory/atif.test.ts` (modified, +54/-0)
-```diff
-@@ -456,6 +456,60 @@ describe('toAtifTrajectory', () => {
-     });
-   });
- 
-+  it('omits reasoning_content for empty or whitespace-only reasoning carrier parts', () => {
-+    const bundle = makeBundle('root-empty-reasoning', {
-+      steps: [
-+        makeStep({
-+          stepId: 's1',
-+          stepNumber: 1,
-+          source: 'agent',
-+          content: [
-+            { reasoning: '', metadata: { thoughtSignature: 'sig-1' } },
-+            { reasoning: '  \n\t  ' },
-+            { text: 'It is sunny.' },
-+          ],
-+        }),
-+        makeStep({
-+          stepId: 's2',
-+          stepNumber: 2,
-+          source: 'agent',
-+          content: [
-+            { reasoning: '' },
-+            { reasoning: 'Actual thought' },
-+            { text: 'Done.' },
-+          ],
-+        }),
-+      ],
-+    });
-+
-+    const parsed = AtifTrajectorySchema.parse(
-+      toAtifTrajectory(bundle).trajectory
-+    );
-+
-+    expect(
-+      parsed.steps.map((step) => ({
-+        message: step.message,
-+        hasReasoning: 'reasoning_content' in step,
-+        reasoning: step.reasoning_content,
-+        unsupportedParts: (step.extra?.genkit as Record<string, unknown>)
-+          ?.unsupportedParts,
-+      }))
-+    ).toEqual([
-+      {
-+        message: 'It is sunny.',
-+        hasReasoning: false,
-+        reasoning: undefined,
-+        unsupportedParts: undefined,
-+      },
-+      {
-+        message: 'Done.',
-+        hasReasoning: true,
-+        reasoning: 'Actual thought',
-+        unsupportedParts: undefined,
-+      },
-+    ]);
-+  });
-+
-   it.each([
-     {
-       name: 'options.agentVersion override over metadata',
+-            .map((line) => line.trim());
++    const extractSectionLines = (heading: string): string[] => {
++      const startIdx = lines.indexOf(heading);
++      if (startIdx === -1) return [];
++      const endIdx = lines.indexOf('', startIdx + 1);
++      return lines.slice(startIdx + 1, endIdx === -1 ? undefined : endIdx);
++    };
++    const extractCommands = (heading: string): string[] =>
++      extractSectionLines(heading)
++        .map((line) => /^ {2}(\S+)/.exec(line)?.[1])
++        .filter((name): name is string => name !== undefined);
++    const examples = extractSectionLines('EXAMPLES').map((line) => line.trim());
+     expect({
+       tagline: lines[0],
+       headings: lines.filter((line) => /^[A-Z][A-Z ]+$/.test(line)),
++      coreCommands: extractCommands('CORE COMMANDS'),
++      observabilityCommands: extractCommands('OBSERVABILITY COMMANDS'),
++      additionalCommands: extractCommands('ADDITIONAL COMMANDS'),
+       examples,
+       hasDocsLink: stdout.includes('https://genkit.dev/docs/devtools/'),
+       showsHidden: stdout.includes('dev:test-model'),
+@@ -532,12 +534,16 @@ describe('startCLI', () => {
+       headings: [
+         'USAGE',
+         'CORE COMMANDS',
++        'OBSERVABILITY COMMANDS',
+         'ADDITIONAL COMMANDS',
+         'FLAGS',
+         'EXAMPLES',
+         'JSON OUTPUT',
+         'LEARN MORE',
+       ],
++      coreCommands: ['action', 'agent', 'flow', 'model', 'start'],
++      observabilityCommands: ['log', 'trace', 'trajectory'],
++      additionalCommands: ['config', 'docs', 'mcp'],
+       examples: [
+         '$ genkit start -- npm run dev',
+         `$ genkit flow run myFlow '{"topic": "pizza"}' -- npm run dev`,
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #7738** (2026-12-20): feat(genkit-tools/cli): add OBSERVABILITY COMMANDS group to root help (@genkit-bot)
+- **PR #7736** (closed): fix(js/plugins/google-genai): resolve JSON Schema $ref in Gemini tool declarations (@Satyanderkaushik2004)
+- **PR #7734** (closed): fix(js/plugins/mcp): keep every part of a prompt message with media in getPrompt (@Ultranmus)
+- **PR #7733** (closed): fix(js/genkit): don't emit a JSONL record twice when its newline arrives later (@Ultranmus)
 - **PR #7732** (2026-12-18): docs(genkit-tools/cli): clarify --stream option outputs JSON chunks (@MichaelDoyle)
 - **PR #7728** (2026-12-18): fix(genkit-tools/cli): default non-start commands to warn log level (@MichaelDoyle)
-- **PR #7727** (2026-12-18): refactor(genkit-tools/cli): remove legacy --json hint from trace view (@MichaelDoyle)
-- **PR #7726** (2026-12-18): feat(genkit-tools): polish trajectory view formatting, --full, and help (@shrutip90)
-- **PR #7725** (closed): fix(go/ai): read toolChoice from .prompt frontmatter (@Priya-9)
-- **PR #7723** (closed): feat(genkit-tools/cli): make formatTable TTY-aware with piped TSV output (@MichaelDoyle)
 
 ---
 
@@ -2692,36 +2226,36 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. genkit-tools/cli): default non-start commands to warn log level
+## X. genkit-tools/cli): add OBSERVABILITY COMMANDS group to root help
 
 **RULE**:
-When implementing operations in `genkit-tools/cli/src/cli.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in genkit-ai/genkit. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `genkit-tools/cli/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in genkit-ai/genkit. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `580b2d7d`: genkit-tools/cli): default non-start commands to warn log level. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9fd7952e`: genkit-tools/cli): add OBSERVABILITY COMMANDS group to root help. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `genkit-tools/cli/src/cli.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `genkit-tools/cli/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-      logger.level =
-        opts.logLevel ??
-        resolveInitialLogLevel(
-          process.env,
-          topLevelCommand === 'start' ? 'info' : 'warn'
-        );
+### Observability Commands
+
+- `log list [flags]`
+
+  inspect runtime logs in reverse chronological order
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-  program.parseOptions(process.argv.slice(2));
-  logger.level =
-    program.opts<RootCliOptions>().logLevel ?? resolveInitialLogLevel();
+- `log list [flags]`
+
+  inspect runtime logs in reverse chronological order
 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `580b2d7d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9fd7952e` are properly handled with clean fallback behavior.

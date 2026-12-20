@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T11:35:07.933Z",
-  "total_cycles_completed": 19331,
-  "total_learnings_persisted": 19331,
-  "total_rules_promoted": 16368,
+  "last_updated": "2026-12-20T12:03:19.625Z",
+  "total_cycles_completed": 19333,
+  "total_learnings_persisted": 19333,
+  "total_rules_promoted": 16369,
   "history": [
-    {
-      "timestamp": "2026-12-19T14:53:29.566Z",
-      "repository": "t8y2/dbx",
-      "learningId": "learn-github-t8y2-dbx",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T15:13:50.966Z",
-      "repository": "Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",
-      "learningId": "learn-huggingface-infatoshi-glm-5-3-uncensored-exl3-3-0bpw",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T15:13:53.262Z",
       "repository": "lapce/lapce",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-20T11:35:07.933Z",
       "repository": "vespa-engine/vespa",
       "learningId": "learn-github-vespa-engine-vespa",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T12:03:10.747Z",
+      "repository": "nezhahq/nezha",
+      "learningId": "learn-github-nezhahq-nezha",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T12:03:19.625Z",
+      "repository": "genkit-ai/genkit",
+      "learningId": "learn-github-genkit-ai-genkit",
       "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
