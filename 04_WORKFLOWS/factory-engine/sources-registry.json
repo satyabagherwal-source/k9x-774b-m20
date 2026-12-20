@@ -21,8 +21,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-20T14:59:45.340Z",
-    "lastVerified": "2026-12-20T14:59:45.340Z",
+    "lastChecked": "2026-12-20T16:17:27.223Z",
+    "lastVerified": "2026-12-20T16:17:27.223Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-20T15:59:40.818Z",
-    "lastVerified": "2026-12-20T15:59:40.818Z",
+    "lastChecked": "2026-12-20T16:17:27.233Z",
+    "lastVerified": "2026-12-20T16:17:27.233Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -2165,8 +2165,8 @@
     "officialUrl": "https://github.com/trufflesecurity/trufflehog",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-20T07:33:04.986Z",
-    "lastVerified": "2026-12-20T07:33:04.986Z",
+    "lastChecked": "2026-12-20T16:17:22.366Z",
+    "lastVerified": "2026-12-20T16:17:22.366Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-trufflesecurity-trufflehog",
@@ -4615,9 +4615,9 @@
   "gocrane-crane": {
     "name": "crane",
     "officialUrl": "https://github.com/gocrane/crane",
-    "lastChecked": "2026-12-19T11:46:32.083Z",
+    "lastChecked": "2026-12-20T16:17:19.756Z",
     "revisionIdentifier": "2b0ddae8",
-    "lastVerified": "2026-12-19T11:46:32.083Z"
+    "lastVerified": "2026-12-20T16:17:19.756Z"
   },
   "malisper-pgrust": {
     "name": "pgrust",
@@ -5290,9 +5290,9 @@
   "flipkart-recyclerlistview": {
     "name": "recyclerlistview",
     "officialUrl": "https://github.com/Flipkart/recyclerlistview",
-    "lastChecked": "2026-12-17T04:59:07.241Z",
+    "lastChecked": "2026-12-20T16:17:17.239Z",
     "revisionIdentifier": "3485036e",
-    "lastVerified": "2026-12-17T04:59:07.241Z"
+    "lastVerified": "2026-12-20T16:17:17.239Z"
   },
   "encoredev-encore": {
     "name": "encoredev/encore",
@@ -6539,9 +6539,9 @@
   "dalance-procs": {
     "name": "procs",
     "officialUrl": "https://github.com/dalance/procs",
-    "lastChecked": "2026-12-18T23:03:11.053Z",
+    "lastChecked": "2026-12-20T16:17:12.270Z",
     "revisionIdentifier": "31039376",
-    "lastVerified": "2026-12-18T23:03:11.053Z"
+    "lastVerified": "2026-12-20T16:17:12.270Z"
   },
   "hf-qwen-qwen3-8b": {
     "name": "Qwen/Qwen3-8B",
@@ -7921,12 +7921,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "oracle-devrel-oracle-ai-developer-hub": {
-    "name": "oracle-devrel/oracle-ai-developer-hub",
+    "name": "oracle-ai-developer-hub",
     "officialUrl": "https://github.com/oracle-devrel/oracle-ai-developer-hub",
     "sourceType": "github",
     "technology": "Jupyter Notebook",
-    "lastChecked": "2026-12-19T07:50:43.298Z",
-    "lastVerified": "2026-12-19T07:50:43.298Z",
+    "lastChecked": "2026-12-20T16:17:24.696Z",
+    "lastVerified": "2026-12-20T16:17:24.696Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-oracle-devrel-oracle-ai-developer-hub",
@@ -7935,7 +7935,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "cd26b61e"
   },
   "hf-nokeepai-qwen4-35b-a3b-unbound-gguf": {
     "name": "nokeepai/Qwen4-35B-A3B-Unbound-GGUF",
@@ -9870,9 +9871,9 @@
   "kaiopiola-seocheck": {
     "name": "SEOCheck",
     "officialUrl": "https://github.com/kaiopiola/SEOCheck",
-    "lastChecked": "2026-12-14T23:21:38.890Z",
+    "lastChecked": "2026-12-20T16:17:14.670Z",
     "revisionIdentifier": "a1e13f715f",
-    "lastVerified": "2026-12-14T23:21:38.890Z"
+    "lastVerified": "2026-12-20T16:17:14.670Z"
   },
   "sventiigi-whatsnewkit": {
     "name": "WhatsNewKit",
