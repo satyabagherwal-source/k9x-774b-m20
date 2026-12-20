@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T07:48:24.589Z",
+  "last_updated": "2026-12-20T08:08:10.338Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-20T06:36:23.304Z",
@@ -838,8 +838,8 @@
       "staged_for_review": 1
     },
     "greptimeteam-greptimedb-learnings.md": {
-      "processed_at": "2026-12-17T19:46:22.066Z",
-      "promoted_canonical": 0,
+      "processed_at": "2026-12-20T08:08:05.770Z",
+      "promoted_canonical": 1,
       "staged_for_review": 1
     },
     "ydb-platform-ydb-learnings.md": {
@@ -2403,7 +2403,7 @@
       "staged_for_review": 0
     },
     "berty-berty-learnings.md": {
-      "processed_at": "2026-12-06T20:15:58.862Z",
+      "processed_at": "2026-12-20T08:07:21.851Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2908,7 +2908,7 @@
       "staged_for_review": 0
     },
     "hf-tencent-hy-memory-30b-a3b-learnings.md": {
-      "processed_at": "2026-12-14T17:14:03.162Z",
+      "processed_at": "2026-12-20T08:07:19.475Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5123,7 +5123,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 12354,
-  "total_canonical_promoted": 1105,
-  "total_staged_for_review": 9088
+  "total_dossiers_evaluated": 12357,
+  "total_canonical_promoted": 1106,
+  "total_staged_for_review": 9090
 }

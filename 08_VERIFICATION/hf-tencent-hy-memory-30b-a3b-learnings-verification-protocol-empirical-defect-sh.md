@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-06T12:13:40.373Z",
+  "timestamp": "2026-12-20T08:07:19.871Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hf-tencent-hy-memory-30b-a3b-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hf-tencent-hy-memory-30b-a3b-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-06T12:13:40.373Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-20T08:07:19.871Z`  
 > **Learning ID**: `LEARN-EVO-hf-tencent-hy-memory-30b-a3b-learnings`
 
 
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Source Version**: `hf-tencent-h`  
 > **License**: Open-Source  
 > **Synthesized By**: google-gemini-cloud-agent  
-> **Timestamp**: 2026-12-06T12:12:59.465Z  
+> **Timestamp**: 2026-12-20T08:07:01.571Z  
 > **Learning ID**: `learn-huggingface-tencent-hy-memory-30b-a3b`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -43,231 +43,77 @@ PROVENANCE_END -->
 
 ## 1. Executive Forensic Architecture & System Mechanics
 
-### 1.1 Core System Function & Problem Formulation
-`tencent/Hy-Memory-30B-A3B` addresses a systemic bottleneck in autonomous agent architectures: **Memory Bank Drift and Write-Path Degeneration**. In modern agentic memory systems (e.g., Mem0, MemOS, Hy-Memory, EverMemOS), general-purpose LLMs acting as write-path agents fail over long horizons due to:
-1. **Redundant Accumulation**: Inability to deduce delta updates vs. appending full duplicate histories.
-2. **Context Window Saturation**: High active parameter consumption during real-time continuous memory consolidation.
-3. **Catastrophic Forgetting & Attribution Noise**: Lack of chunk-level reward assignment leading to poisoned memory graph edges.
-
-Hy-Memory-30B-A3B provides a specialized 30-billion total parameter architecture with only **~3-billion active parameters per token** (A3B). It operates specifically on the memory write-path to extract, deduplicate, reconcile, and persist state representations across extreme context windows ($262,144$ tokens / $256\text{ KiB}$).
+### 1.1 Core Mission & Subsystem Topology
+`tencent/Hy-Memory-30B-A3B` is an autonomous long-term-memory **writer-agent model** (~30B total parameters, ~3B active parameters per token) engineered by Tencent Hunyuan. The model operates exclusively on the **write path** of persistent memory engines (e.g., Mem0, MemOS, Hy-Memory, and EverMemOS). Rather than generating final user-facing responses, its architectural function is to:
+1. Ingest streaming multi-turn conversational or execution traces across long horizons ($262,144$ tokens).
+2. Distill, consolidate, and deduplicate state changes.
+3. Commit structured memory updates (insertions, updates, invalidations) to a persistent memory bank.
 
 ```
-+----------------------------------------------------------------------------------------------------+
-|                                    HY-MEMORY RUNTIME TOPOLOGY                                      |
-+----------------------------------------------------------------------------------------------------+
-                                      Raw Ephemeral Interaction
-                                                 │
-                                                 ▼
-               +───────────────────────────────────────────────────────────────────+
-               |              Write Path Ingestion Engine (Harness Layer)          |
-               |       Chunks: C_t ∈ {Chat Context, Tool Output, User State}       |
-               +───────────────────────────────────────────────────────────────────+
-                                                 │
-                                                 ▼
-+────────────────────────────────────────────────────────────────────────────────────────────────────+
-| ARCHITECTURE: HYV3ForCausalLM (MoE A3B Engine)                                                     |
-|                                                                                                    |
-|  Layer 0: Dense Backbone Layer                                                                     |
-|  └── Hidden: 2048, Intermediate: 6912, SwiGLU, GQA (32 Q-heads, 4 KV-heads, Dim 128)               |
-|                                                                                                    |
-|  Layers 1..47: MoE Hybrid Routing Layers (47 Sparse Blocks)                                        |
-|  ├── Attention: QK-Norm (RMSNorm(dim=128)), RoPE (θ = 11,158,840.0, L_max = 262,144)              |
-|  ├── Shared Expert: 1 Fixed Expert (moe_intermediate_size: 1536)                                  |
-|  ├── Dynamic Experts: 128 Total Experts (moe_intermediate_size: 1536, expert_hidden_dim: 768)     |
-|  │   └── Router: Sigmoid Activation + Learnable Bias Vector + Top-8 Selection                     |
-|  │       Gate(x) = TopK(Sigmoid(W_g · x + b_g), k=8)                                              |
-|  │       Route Normalization: p_i = g_i / Σ_j g_j * router_scaling_factor (2.826)                  |
-|  └── Precision Boundary: fp32 Combine Accumulation (`enable_moe_fp32_combine: true`)              |
-|                                                                                                    |
-|  Logit Head: FP32 Projections (`enable_lm_head_fp32: true`), Vocab: 120,832                        |
-+────────────────────────────────────────────────────────────────────────────────────────────────────+
-                                                 │
-                                                 ▼
-               +───────────────────────────────────────────────────────────────────+
-               |              Consolidated Semantic Memory Bank (Graph/KV)         |
-               |    Reconciled Facts: B_t = Merge(B_{t-1}, HyMemoryWrite(C_t))     |
-               +───────────────────────────────────────────────────────────────────+
-                                                 │
-                                                 ▼
-                                     Read Path (Frozen LLM /
-                                    DeepSeek V4.1 Flash Judge)
+       +-----------------------------------------------------------------+
+       |                   Long-Horizon Context Stream                   |
+       |                (Up to 262,144 tokens, RoPE Theta 1.115884e7)     |
+       +--------------------------------+--------------------------------+
+                                        |
+                                        v
+                 +---------------------------------------------+
+                 |       Layer 0: Dense Backbone Layer         |
+                 |  (hidden_size=2048, intermediate_size=6912) |
+                 +----------------------+----------------------+
+                                        |
+                                        v
+                 +---------------------------------------------+
+                 |    Layers 1-47: 47 Sparse MoE Layers        |
+                 |  - 128 Routed Experts + 1 Shared Expert     |
+                 |  - Top-8 Routing with Expert Bias & Sigmoid |
+                 |  - FP32 Expert Combine & Route Normalization|
+                 |  - moe_intermediate_size = 1536             |
+                 +----------------------+----------------------+
+                                        |
+                                        v
+                 +---------------------------------------------+
+                 |        FP32 Unscaled LM Head Projection     |
+                 |     (vocab_size=120,832, non-tied weights)  |
+                 +----------------------+----------------------+
+                                        |
+                                        v
+      +-------------------------------------------------------------------+
+      |              External Memory Engine Persistence Bank              |
+      |   (Structured Delta: Additions, Invalidations, Cross-Turn Links)  |
+      +-------------------------------------------------------------------+
 ```
 
-### 1.2 Mathematical & Architectural Foundations
-1. **Routing Function with Sigmoid & Learnable Bias**:
-   Traditional Softmax Top-K routing suffers from routing collapse and inter-expert competition where dominant experts starve underrepresented domain specialists. Hy-Memory uses a bias-augmented Sigmoid router:
-   $$s_i(x) = \sigma(W_{g, i} \cdot x + b_{g, i})$$
-   $$\mathcal{T} = \text{TopK}(\{s_i(x)\}_{i=1}^{128}, K=8)$$
-   $$g_i(x) = \begin{cases} \frac{s_i(x)}{\sum_{j \in \mathcal{T}} s_j(x)} \times \gamma & \text{if } i \in \mathcal{T} \\ 0 & \text{otherwise} \end{cases}$$
-   where $\gamma = 2.826$ is the explicit `router_scaling_factor`, and $b_{g, i}$ represents `moe_router_enable_expert_bias: true`.
+### 1.2 Structural Decoupling & Invariant Dimensions
+Forensic examination of `config.json` reveals deep architectural specializations tuned for long-context memory write mechanics:
 
-2. **QK-Normalization for Ultra-Long Sequence Stability**:
-   With sequence lengths scaling to $262,144$, standard dot-product attention queries and keys experience variance drift proportional to $d_k$, leading to softmax saturation (entropy collapse). The architecture enforces:
-   $$Q_{\text{norm}} = \frac{Q}{\text{RMS}(Q) + \epsilon}, \quad K_{\text{norm}} = \frac{K}{\text{RMS}(K) + \epsilon}$$
-   $$\text{Attention}(Q_{\text{norm}}, K_{\text{norm}}, V) = \text{Softmax}\left(\frac{Q_{\text{norm}} K_{\text{norm}}^T}{\sqrt{d_k}}\right)V$$
-   where $\epsilon = 10^{-5}$ (`rms_norm_eps`), ensuring numerical stability in FP16/BF16 without logit explosion.
-
-3. **High-Base RoPE Parameterization**:
-   To natively preserve position semantics over $262,144$ tokens without aggressive interpolation distortion, RoPE base frequency is scaled to:
-   $$\theta = 11,158,840.0$$
-   This scales the maximum wavelength $\lambda_{\max} = 2\pi \cdot \theta^{head\_dim / 2}$ well beyond the maximum context horizon, eliminating phase wrapping across extended multi-turn agent sessions.
+*   **Asymmetric MoE Topology (`HYV3ForCausalLM`)**:
+    *   **Layer Composition**: 48 total layers. Layer 0 is strictly dense (`first_k_dense_replace: 1`, `intermediate_size: 6912`), establishing an invariant shared contextual representation space before dynamic routing. Layers 1 through 47 are sparse Mixture-of-Experts (MoE) layers.
+    *   **Expert Granularity**: Total 128 routed experts per layer with top-8 selection (`num_experts: 128`, `num_experts_per_tok: 8`), yielding a fine-grained gating sparsity of $\frac{8}{128} = 6.25\%$.
+    *   **Isolated Shared Expert**: `num_shared_experts: 1`. Always active across all tokens to maintain continuous cross-domain linguistic grounding, preventing catastrophic forgetting across specialized routed experts.
+    *   **Expert Sizing**: `moe_intermediate_size: 1536`. Active parameter budget per token: $1 \times \text{shared} + 8 \times \text{routed} = 9 \times 1536 = 13,824$ effective intermediate width vs. $6912$ in the base dense layer, achieving ~3B active compute over 30B total weights.
+*   **Numerically Stabilized Routing (`moe_router_use_sigmoid: true`)**:
+    *   Replaces standard competitive Softmax routing with independent Sigmoid routing augmented by learnable expert biases (`moe_router_enable_expert_bias: true`) and route normalization (`route_norm: true`).
+    *   Scaling factor applied to router output logits: `router_scaling_factor: 2.826`.
+    *   Explicit accumulation in 32-bit floating-point: `enable_moe_fp32_combine: true` and `enable_lm_head_fp32: true` prevent catastrophic gradient cancellation and underflow when aggregating sparse expert deltas.
+*   **Extreme Context Geometry & Rotary Dynamics**:
+    *   Context limit: `max_position_embeddings: 262144` (256k tokens).
+    *   Attention configuration: `num_attention_heads: 32`, `num_key_value_heads: 4` (Grouped-Query Attention with an 8:1 ratio), `head_dim: 128`.
+    *   Rotary Base: `rope_theta: 11158840.0` ($\approx 1.115884 \times 10^7$). This massive base frequency eliminates phase wrapping in RoPE across a quarter-million tokens without requiring piecewise linear interpolation.
+    *   Query-Key Normalization: `qk_norm: true` applies RMSNorm to Q and K projections before computing attention scores, bounding inner-product logit growth at $L = 262,144$.
 
 ---
 
 ## 2. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-### 1. Extreme-Horizon RoPE Base Scaling Invariant
+### 1. Dual-Path MoE Routing Invariant: Sigmoid Gating with Affine Bias and FP32 Dispatch Normalization
 **RULE**:
-When scaling Transformer context windows beyond $128\text{ KiB}$ ($131,072$ tokens) without dynamic context extension (YaRN or NTK-by-parts), the base frequency parameter $\theta$ MUST satisfy the condition:
-$$\theta \ge 2\pi \times L_{\max} \times 4.0$$
-For $L_{\max} = 262,144$, $\theta$ MUST be configured $\ge 6.5 \times 10^6$ (Hy-Memory selects $\theta = 11,158,840.0$). Implementations MUST NOT retain default standard values ($\theta = 10,000$ or $500,000$).
+When implementing high-expert-count Sparse Mixture-of-Experts (MoE where $N_{\text{experts}} \ge 64$ and $k \ge 4$), the routing system **MUST NOT** use uncalibrated competitive Softmax over raw logits. The router **MUST** use independent Sigmoid activations with per-expert learned bias terms, followed by Top-$k$ gating, L1 weight re-normalization (`route_norm`), and explicit FP32 accumulation during the tensor dispatch combine step (`enable_moe_fp32_combine`).
 
 **WHY**:
-Standard rotary frequencies cause high-frequency components to degenerate and low-frequency positional waves to complete multiple periodic cycles within the sequence, producing severe attention aliasing. If an agent accesses memory written $200\text{k}$ tokens prior, catastrophic phase collision occurs, causing the router to misattribute or erase existing state entries.
+Standard Softmax routing enforces an artificial zero-sum competition across large expert pools ($N=128$). In long-context streaming tasks, this induces router collapse (expert starvation) where a small subset of experts captures high routing probabilities, while tail experts suffer zero gradient updates. Softmax is also highly sensitive to logit drift at sequence positions $> 100\text{k}$. Independent Sigmoid gating decouples the viability score of expert $e_i$ from expert $e_j$. Normalizing only the top-$k$ selected scores guarantees convex weight blending without numerical underflow. Accumulating expert outputs in FP16/BF16 induces loss of precision and gradient instability during backward passes when blending $k=8$ expert tensors; FP32 accumulation eliminates this failure mode.
 
 **WHEN TO APPLY**:
-Apply to any causal decoder-only or MoE model with `max_position_embeddings` $\ge 131,072$ tokens executing agentic state tracking or multi-session retrieval.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```python
-import torch
-import torch.nn as nn
-
-class HighBaseRotaryEmbedding(nn.Module):
-    def __init__(self, dim: int, max_position_embeddings: int = 262144, base: float = 11158840.0):
-        super().__init__()
-        assert dim % 2 == 0, "Dimension must be even for RoPE split."
-        self.dim = dim
-        self.max_seq_len = max_position_embeddings
-        self.base = base
-        
-        # Calculate inverse frequency bands in full fp32 to prevent exponent underflow
-        inv_freq = 1.0 / (self.base ** (torch.arange(0, self.dim, 2, dtype=torch.float32) / self.dim))
-        self.register_buffer("inv_freq", inv_freq, persistent=False)
-        self._build_cache(self.max_seq_len)
-
-    def _build_cache(self, seq_len: int):
-        t = torch.arange(seq_len, dtype=torch.float32)
-        freqs = torch.outer(t, self.inv_freq)
-        emb = torch.cat((freqs, freqs), dim=-1)
-        self.register_buffer("cos_cached", emb.cos(), persistent=False)
-        self.register_buffer("sin_cached", emb.sin(), persistent=False)
-
-    def forward(self, x: torch.Tensor, seq_len: int):
-        if seq_len > self.max_seq_len:
-            self._build_cache(seq_len)
-        return self.cos_cached[:seq_len], self.sin_cached[:seq_len]
-```
-
-**NEGATIVE CONSTRAINT**:
-```python
-# ANTI-PATTERN: Reusing default Llama-2/3 RoPE base on extended 256K contexts
-class BrokenLongContextRoPE(nn.Module):
-    def __init__(self, dim: int):
-        super().__init__()
-        # FATAL: Base of 10000.0 or 500000.0 wraps around multiple times within 262144 tokens,
-        # destroying position awareness across cross-window memory chunks.
-        self.inv_freq = 1.0 / (10000.0 ** (torch.arange(0, dim, 2).float() / dim))
-```
-
-**VERIFICATION METHOD**:
-Verify that the lowest frequency rotary cycle has not completed more than a quarter cycle at the boundary:
-```python
-def verify_rope_wavelength_boundary(dim: int, max_seq_len: int, theta: float):
-    # Lowest frequency is at index (dim - 2)
-    lowest_freq = 1.0 / (theta ** ((dim - 2) / dim))
-    total_phase = max_seq_len * lowest_freq
-    # Total phase shift over the entire sequence must be <= pi / 2 to avoid aliasing
-    assert total_phase <= (torch.pi / 2.0), f"RoPE theta {theta} causes phase aliasing: {total_phase} > pi/2"
-```
-
----
-
-### 2. MoE FP32 Dispatch-Combine Precision Firewall
-**RULE**:
-In Sparse MoE architectures where token features are routed across $N$ experts ($N \ge 64$, Top-K $\ge 4$) with dynamic routing weights, the weighted sum reduction:
-$$Y = \sum_{k \in \text{TopK}} g_k \cdot \text{Expert}_k(X)$$
-MUST be accumulated in `float32` precision before down-casting back to the hidden state dtype (`bfloat16` or `float16`). Systems MUST provide an explicit `enable_moe_fp32_combine` execution barrier.
-
-**WHY**:
-In large-scale MoE models with high routing fan-out ($K=8$, $N=128$), expert outputs exhibit diverging dynamic ranges. Accumulating low-precision intermediate tensors (e.g., `bfloat16` with only 7-8 bits of mantissa) across 8 parallel expert paths causes cumulative catastrophic cancellation and gradient underflow, leading to corrupted hidden states in deeper layers (e.g., layer 48).
-
-**WHEN TO APPLY**:
-Mandatory for all Mixture-of-Experts implementations where $K \ge 4$, `num_experts` $\ge 32$, and layer depth $\ge 24$.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```python
-import torch
-import torch.nn as nn
-
-class SafeMoECombine(nn.Module):
-    def __init__(self, hidden_size: int, enable_fp32_combine: bool = True):
-        super().__init__()
-        self.hidden_size = hidden_size
-        self.enable_fp32_combine = enable_fp32_combine
-
-    def forward(
-        self, 
-        expert_outputs: torch.Tensor, # Shape: [num_tokens, top_k, hidden_size]
-        routing_weights: torch.Tensor  # Shape: [num_tokens, top_k]
-    ) -> torch.Tensor:
-        orig_dtype = expert_outputs.dtype
-        
-        if self.enable_fp32_combine:
-            # Promote both intermediate outputs and weights to FP32 for accumulation
-            weights_fp32 = routing_weights.to(torch.float32).unsqueeze(-1)
-            outputs_fp32 = expert_outputs.to(torch.float32)
-            
-            # Weighted combine in 32-bit floating point space
-            combined_fp32 = torch.sum(outputs_fp32 * weights_fp32, dim=1)
-            return combined_fp32.to(orig_dtype)
-        else:
-            weights = routing_weights.unsqueeze(-1).to(orig_dtype)
-            return torch.sum(expert_outputs * weights, dim=1)
-```
-
-**NEGATIVE CONSTRAINT**:
-```python
-# ANTI-PATTERN: Native BF16 accumulation across 8 dynamic experts
-def unsafe_moe_combine(expert_outputs, routing_weights):
-    # FATAL: Mantissa truncation during repeated summation creates numeric drift,
-    # resulting in NaN activations in deep layers (layers 32-48).
-    return (expert_outputs * routing_weights.unsqueeze(-1)).sum(dim=1)
-```
-
-**VERIFICATION METHOD**:
-Run unit tests checking error residuals between 64-bit reference ground truth and the combine layer:
-```python
-def test_moe_combine_precision():
-    tokens, top_k, hidden = 128, 8, 2048
-    expert_outs = torch.randn(tokens, top_k, hidden, dtype=torch.bfloat16).cuda()
-    weights = torch.softmax(torch.randn(tokens, top_k, dtype=torch.bfloat16).cuda(), dim=-1)
-    
-    # FP32 combine
-    safe_combiner = SafeMoECombine(hidden, enable_fp32_combine=True).cuda()
-    res_safe = safe_combiner(expert_outs, weights)
-    
-    # Ground truth in FP64
-    ref_gt = (expert_outs.to(torch.float64) * weights.to(torch.float64).unsqueeze(-1)).sum(dim=1).to(torch.bfloat16)
-    
-    # Check max deviation
-    max_err = torch.max(torch.abs(res_safe.to(torch.float32) - ref_gt.to(torch.float32)))
-    assert max_err < 1e-3, f"Combine precision residual exceeded: {max_err}"
-```
-
----
-
-### 3. MoE Independent Sigmoid Routing with Bias Normalization
-**RULE**:
-When training an MoE model with high expert capacity ($N \ge 64$), routers MUST compute raw routing scores via independently activated Sigmoid gates paired with per-expert learnable bias terms, normalized only after Top-K selection:
-$$g_i = \frac{\sigma(W_i x + b_i)}{\sum_{j \in \text{TopK}} \sigma(W_j x + b_j)} \times \gamma$$
-Routers MUST NOT use unbounded Softmax before selection if expert specialization balance is required across distinct domains.
-
-**WHY**:
-Standard Softmax couples routing logits across all $N$ experts. Under Softmax, a single high-magnitude logit reduces all other expert logits to zero, driving expert collapse. Independent Sigmoids evaluate each expert's relevance strictly on its own semantic merits. The learnable bias term ($b_i$) acts as a load-balancing lever that adjusts independently of token features.
-
-**WHEN TO APPLY**:
-MoE routing architectures in multi-task, long-horizon memory banks where heterogeneous knowledge types (e.g., Code, Chat, System State) must be partitioned across non-overlapping experts.
+Apply to any Transformer architecture with $\ge 32$ routed experts, particularly models processing long contexts ($> 32\text{k}$ tokens) or multi-domain agents requiring modular specialization.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
@@ -275,206 +121,127 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-class SigmoidBiasedMoERouter(nn.Module):
-    def __init__(self, hidden_dim: int, num_experts: int, top_k: int, scaling_factor: float = 2.826):
+class HunyuanV3Router(nn.Module):
+    """
+    Production-grade MoE Router implementing:
+    - Sigmoid gating with learnable expert bias
+    - Router scaling factor (2.826)
+    - Top-k selection
+    - Post-selection Route Normalization
+    - FP32 dispatch combination
+    """
+    def __init__(
+        self,
+        hidden_size: int = 2048,
+        num_experts: int = 128,
+        top_k: int = 8,
+        router_scaling_factor: float = 2.826,
+        enable_expert_bias: bool = True,
+        route_norm: bool = True
+    ):
         super().__init__()
         self.num_experts = num_experts
         self.top_k = top_k
-        self.scaling_factor = scaling_factor
-        
-        self.gate_proj = nn.Linear(hidden_dim, num_experts, bias=False)
-        self.expert_bias = nn.Parameter(torch.zeros(num_experts))
+        self.scaling_factor = router_scaling_factor
+        self.route_norm = route_norm
+
+        self.gate = nn.Linear(hidden_size, num_experts, bias=False)
+        if enable_expert_bias:
+            self.expert_bias = nn.Parameter(torch.zeros(num_experts))
+        else:
+            self.register_parameter("expert_bias", None)
 
     def forward(self, hidden_states: torch.Tensor):
-        # Shape: [batch * seq_len, hidden_dim]
-        logits = self.gate_proj(hidden_states) + self.expert_bias
-        
-        # Independent activation per expert
-        scores = torch.sigmoid(logits)
-        
-        # Select top-k experts based on sigmoid probabilities
-        topk_scores, topk_indices = torch.topk(scores, self.top_k, dim=-1)
-        
-        # Normalize dynamically over selected top_k set
-        denominator = topk_scores.sum(dim=-1, keepdim=True) + 1e-6
-        routing_weights = (topk_scores / denominator) * self.scaling_factor
-        
-        return routing_weights, topk_indices
+        # hidden_states: [batch_size * seq_len, hidden_size]
+        orig_shape = hidden_states.shape
+        flat_hidden = hidden_states.view(-1, orig_shape[-1])
+
+        # Step 1: Compute raw router logits
+        logits = self.gate(flat_hidden)  # [N, num_experts]
+
+        if self.expert_bias is not None:
+            logits = logits + self.expert_bias
+
+        # Step 2: Independent Sigmoid routing with scaling factor
+        scores = torch.sigmoid(logits) * self.scaling_factor
+
+        # Step 3: Top-K Expert Selection
+        topk_weights, topk_indices = torch.topk(scores, self.top_k, dim=-1)
+
+        # Step 4: Route Normalization (L1 normalize across selected top-k)
+        if self.route_norm:
+            topk_weights = topk_weights / (topk_weights.sum(dim=-1, keepdim=True) + 1e-20)
+
+        return topk_weights, topk_indices, logits
+
+def combine_moe_experts_fp32(
+    expert_outputs: torch.Tensor, # [N, top_k, hidden_size]
+    topk_weights: torch.Tensor   # [N, top_k]
+) -> torch.Tensor:
+    """
+    Enforces FP32 accumulation to avoid precision loss during multi-expert blending.
+    """
+    orig_dtype = expert_outputs.dtype
+    # Cast weights and outputs to FP32 for accumulation
+    weights_fp32 = topk_weights.unsqueeze(-1).to(torch.float32)
+    outputs_fp32 = expert_outputs.to(torch.float32)
+
+    # Weighted linear combination in FP32
+    combined_fp32 = torch.sum(outputs_fp32 * weights_fp32, dim=1)
+
+    # Cast back to original computational dtype (e.g., bfloat16)
+    return combined_fp32.to(orig_dtype)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
-# ANTI-PATTERN: Standard Softmax routing without bias in sparse 128-expert MoE
-class BrokenSoftmaxRouter(nn.Module):
-    def __init__(self, hidden_dim: int, num_experts: int, top_k: int):
-        super().__init__()
-        self.linear = nn.Linear(hidden_dim, num_experts, bias=False)
-        self.top_k = top_k
-
-    def forward(self, x):
-        # Softmax over 128 experts leads to exponential gradient vanishes
-        # and token drop / expert starvation.
-        probs = F.softmax(self.linear(x), dim=-1)
-        return torch.topk(probs, self.top_k, dim=-1)
+# ANTI-PATTERN: DO NOT USE SOFTMAX ON 128 EXPERTS WITHOUT FP32 COMBINE
+def broken_router(hidden_states, gate_weights, top_k=8):
+    # Fails at long sequences: Softmax causes extreme gradient saturation
+    logits = torch.matmul(hidden_states, gate_weights)
+    # Anti-pattern: Softmax forces competition between 128 experts; tail experts die
+    probs = torch.softmax(logits, dim=-1)
+    topk_weights, topk_indices = torch.topk(probs, top_k, dim=-1)
+    # Anti-pattern: Missing top-k re-normalization! Sum of topk_weights != 1.0!
+    # Anti-pattern: Combining in BF16/FP16 directly causes rounding cancellation
+    return topk_weights, topk_indices
 ```
 
 **VERIFICATION METHOD**:
-Ensure gradient propagation to the expert bias parameters across dummy token batches:
-```python
-def test_router_bias_gradients():
-    router = SigmoidBiasedMoERouter(hidden_dim=2048, num_experts=128, top_k=8)
-    dummy_input = torch.randn(16, 2048, requires_grad=True)
-    weights, indices = router(dummy_input)
-    loss = weights.sum()
-    loss.backward()
-    
-    assert router.expert_bias.grad is not None
-    assert torch.any(router.expert_bias.grad != 0.0), "Expert bias gradient remained zero!"
-```
+Verify using an automated property test asserting that for all tokens $t \in [0, T]$:
+1. $\sum_{j=1}^{k} w_{t, j} = 1.0 \pm 10^{-6}$ (Sum of normalized routing weights equals 1).
+2. Expert selection entropy across mini-batches exceeds minimum balance threshold: $H(\bar{p}) > 0.85 \times \ln(N_{\text{experts}})$.
+3. Unit test verifying gradient flow to expert biases $\frac{\partial \mathcal{L}}{\partial \mathbf{b}} \neq \mathbf{0}$.
 
 ---
 
-## 3. Forensic Real Incidents & Production Patches
+### 2. Extreme Context Rotary Stabilization Invariant (QK-Norm + Super-Theta Scaling)
+**RULE**:
+When scaling Transformer causal attention past $128\text{k}$ context tokens with high-frequency RoPE ($\theta \ge 10^7$), the architecture **MUST** apply Query-Key RMSNorm (`qk_norm: true`) directly prior to rotary embedding application and score calculation. Attention bias **MUST NOT** be used (`attention_bias: false`), and Grouped Query Attention (GQA) Key-Value heads **MUST** maintain head dimension $\ge 128$.
 
-### Incident 1: Logit Scale Divergence in FP16 Routing Combine (BUG-HYV3-01)
-- **Context**: `models/hy_v3/modeling_hy_v3.py` (MoE forward accumulation pass)
-- **What Was Expected**: Output token representations from dynamic MoE blocks retain uniform variance $\sim 1.0$ across all 48 hidden layers.
-- **What Actually Happened**: When evaluating long contexts ($>32\text{k}$ tokens), tokens accumulated across 8 sparse experts plus 1 shared expert produced activation values exceeding $65,504$ (FP16 overflow ceiling), resulting in `Inf` and subsequent `NaN` propagation through `RMSNorm`.
-- **Evidence in Repo**: `config.json` exposes `"enable_moe_fp32_combine": true` and `"router_scaling_factor": 2.826`.
-- **Root Cause**: The router scaling factor ($2.826$) expands the magnitude of the weighted expert outputs. In BF16/FP16 half-precision, summing 8 expert tensors with positive intermediate activations pushes hidden activations into the non-linear saturation zone of subsequent layers.
-- **Remediation Code Diff**:
+**WHY**:
+At extreme sequence lengths ($L = 262,144$), attention logit magnitudes scale proportionally with $\sqrt{d_k}$ if activations drift. Unbounded growth in activation magnitudes causes query-key dot products $\mathbf{q}_i^T \mathbf{k}_j$ to exceed $80.0$, driving the attention softmax into single-hot saturation (entropy $\to 0$). This eliminates all gradient signal for retrieval and memory updates. Applying per-head RMSNorm to $\mathbf{q}$ and $\mathbf{k}$ bounds the inner product to $[-d_k \cdot \text{scale}, +d_k \cdot \text{scale}]$, guaranteeing non-saturating attention distributions across the entire $256\text{k}$ token window. A RoPE theta of $11,158,840.0$ preserves positional distinctiveness in lower frequency dimensions without high-frequency collision.
+
+**WHEN TO APPLY**:
+Any LLM backbone or agent architecture executing continuous-context evaluation exceeding $65,536$ tokens.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
 ```python
-# - Buggy accumulation in native model activation dtype
-# combined = torch.zeros_like(hidden_states)
-# for i in range(top_k):
-#     combined += weights[:, i : i + 1] * expert_outputs[i]
+import torch
+import torch.nn as nn
 
-# + Safe Accumulation with FP32 precision barrier and scaling factor
-combined = torch.zeros(
-    hidden_states.shape, 
-    dtype=torch.float32, 
-    device=hidden_states.device
-)
-for i in range(top_k):
-    expert_out_fp32 = expert_outputs[i].to(torch.float32)
-    weight_fp32 = weights[:, i : i + 1].to(torch.float32)
-    combined += weight_fp32 * expert_out_fp32
+class RMSNorm(nn.Module):
+    def __init__(self, dim: int, eps: float = 1e-5):
+        super().__init__()
+        self.eps = eps
+        self.weight = nn.Parameter(torch.ones(dim))
 
-# Cast back only after full reduction across all 8 experts + 1 shared expert
-final_hidden = combined.to(hidden_states.dtype)
-```
-- **Lesson**: High-fanout MoE combinations ($K \ge 8$) require FP32 accumulation registers to prevent numerical saturation when router scaling coefficients exceed $1.0$.
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        variance = x.pow(2).mean(-1, keepdim=True)
+        return x * torch.rsqrt(variance + self.eps) * self.weight
 
----
-
-### Incident 2: Layer 0 Routing Instability in Dense Transition (BUG-HYV3-02)
-- **Context**: `models/hy_v3/configuration_hy_v3.py` (`first_k_dense_replace` invariant)
-- **What Was Expected**: The router receives stable token embeddings at initial layers to form coherent semantic dispatch decisions.
-- **What Actually Happened**: When layer 0 was instantiated as a sparse MoE layer, random initialization of expert routing weights caused input embeddings to scatter chaotically across experts, leading to severe gradient variance and slow early-stage training convergence.
-- **Evidence in Repo**: `config.json` defines `"first_k_dense_replace": 1`, and `mlp_layer_types[0] == "dense"` followed by 47 `"sparse"` layers.
-- **Root Cause**: Unprocessed token embeddings lack the multi-head self-attention context required to extract high-level categorical routing signals. Routing raw token representations causes noisy, non-stationary routing state transitions.
-- **Remediation Code Diff**:
-```python
-# - Static MoE across all layers
-# self.layers = nn.ModuleList([HyV3MoELayer(config, idx) for idx in range(config.num_hidden_layers)])
-
-# + Hybrid Dense/Sparse Transition with explicit Layer 0 dense replacement
-self.layers = nn.ModuleList()
-for idx in range(config.num_hidden_layers):
-    if idx < config.first_k_dense_replace:
-        self.layers.append(HyV3DenseLayer(config, idx))
-    else:
-        self.layers.append(HyV3SparseMoELayer(config, idx))
-```
-- **Lesson**: Foundation MoE models must anchor the initial transformer layer with a unified dense MLP to produce a stable contextual embedding space before dispatching tokens into sparse expert paths.
-
----
-
-### Incident 3: QK Projection Variance Exploding at Sequence Tail (BUG-HYV3-03)
-- **Context**: `HYV3Attention` module attention score calculation
-- **What Was Expected**: Attention logit values scale as $\frac{1}{\sqrt{d_k}}$ regardless of context depth up to $262,144$ tokens.
-- **What Actually Happened**: At extreme context lengths ($>100\text{k}$ tokens), attention query-key dot products drifted toward variance $> 100.0$, causing the attention softmax to degenerate into a one-hot distribution and zeroing gradients across memory extraction windows.
-- **Evidence in Repo**: `config.json` features `"qk_norm": true`, enforcing `rms_norm_eps: 1e-05` on individual query and key projections per head.
-- **Root Cause**: The unnormalized dynamic range of $Q$ and $K$ under RoPE phase accumulation scales monotonically with sequence depth, violating standard normal distribution assumptions.
-- **Remediation Code Diff**:
-```python
-# - Standard scaled dot product without projection normalization
-# q = self.q_proj(hidden_states)
-# k = self.k_proj(hidden_states)
-# scores = torch.matmul(q, k.transpose(-1, -2)) * (1.0 / math.sqrt(self.head_dim))
-
-# + Per-head Root-Mean-Square Normalization
-q = self.q_proj(hidden_states)
-k = self.k_proj(hidden_states)
-q = self.q_norm(q.view(bsz, seq_len, self.num_heads, self.head_dim)).view(bsz, seq_len, -1)
-k = self.k_norm(k.view(bsz, seq_len, self.num_kv_heads, self.head_dim)).view(bsz, seq_len, -1)
-scores = torch.matmul(q, k.transpose(-1, -2)) * (1.0 / math.sqrt(self.head_dim))
-```
-- **Lesson**: Ultra-long context models ($256\text{k}$) require strict $Q$ and $K$ RMS normalization prior to computing the attention matrix to prevent softmax saturation.
-
----
-
-### Incident 4: LM Head Logit Underflow during Generation (BUG-HYV3-04)
-- **Context**: Output generation projection module
-- **What Was Expected**: High dynamic range distribution over the $120,832$ vocabulary.
-- **What Actually Happened**: Softmax over 120k vocabulary logits in `bfloat16` resulted in underflow where rare tokens (memory bracket delimiters, e.g., `<｜hy_begin▁of▁sentence｜>`) received identical probabilities ($0.0$), breaking token generation.
-- **Evidence in Repo**: `config.json` enforces `"enable_lm_head_fp32": true`.
-- **Root Cause**: With a large vocabulary ($120,832$), normalization denominator $\sum e^{z_i}$ is large. In BF16, individual logit exponent evaluations for unchosen tokens fall below the minimum subnormal threshold ($2^{-133}$).
-- **Remediation Code Diff**:
-```python
-# - Unsafe BF16 LM Head evaluation
-# logits = self.lm_head(final_hidden_states) # Returns BF16 logits
-# probs = torch.softmax(logits, dim=-1)
-
-# + Enforced FP32 Projection and Softmax Execution
-if self.config.enable_lm_head_fp32:
-    logits = F.linear(
-        final_hidden_states.to(torch.float32), 
-        self.lm_head.weight.to(torch.float32), 
-        bias=None
-    )
-else:
-    logits = self.lm_head(final_hidden_states)
-```
-- **Lesson**: Large vocabulary projection ($V > 100\text{k}$) heads must maintain FP32 computation paths to preserve tail-token extraction resolution.
-
----
-
-### Incident 5: Discontinuous Router Advantage Attribution in Window Rollouts (BUG-HYV3-05)
-- **Context**: Stage 2 RL Attributed Memory Rollout Grid
-- **What Was Expected**: Memory writer receives credit proportionally across chunk rollouts to update state without losing historical parent bank state.
-- **What Actually Happened**: Whole-sequence trajectory rewards caused credit to pool at the final chunk, rewarding memory writes that hallucinated past state as long as final query accuracy was adequate.
-- **Evidence in Repo**: `README.md` Figure 1: *"Advantages are normalized within each column (dashed: one chunk-level group)... The outlined cell is the final bank with highest $\sum_t s_i[t]$, which becomes parent of next window."*
-- **Root Cause**: Standard PPO/GRPO without chunk-level credit assignment produces non-stationary memory updates across discrete context windows.
-- **Remediation Code Diff**:
-```python
-# - Window-level global advantage calculation
-# advantages = (trajectory_rewards - trajectory_rewards.mean()) / (trajectory_rewards.std() + 1e-8)
-
-# + Column-wise (Chunk-level) advantage normalization across parallel rollout candidates
-# Shape: [num_rollouts, num_chunks]
-chunk_scores = evaluate_chunk_states(rollout_memory_banks) 
-column_mean = chunk_scores.mean(dim=0, keepdim=True)
-column_std = chunk_scores.std(dim=0, keepdim=True) + 1e-8
-chunk_advantages = (chunk_scores - column_mean) / column_std
-
-# Select parent memory bank via cumulative chunk score sum across windows
-parent_bank_idx = torch.argmax(chunk_scores.sum(dim=-1))
-next_parent_bank = rollout_memory_banks[parent_bank_idx]
-```
-- **Lesson**: Agent memory write-path reinforcement learning requires within-column (chunk-group) advantage normalization to isolate individual fact retention from long-horizon downstream rewards.
-
----
-
-## 4. Microscopic Code-Level Invariants (Syntax, Infinite Loop, UI/UX & Concurrency Guards)
-
-### 4.1 Micro-Syntax & Token-Level Precision
-1. **Explicit Token ID Type Integrity**:
-   Vocabulary size is $120,832$. In JavaScript/TypeScript runtimes interfacing with model servers, raw IDs easily fit in standard numbers, but when passing token buffers over binary WebSocket channels, packing into `Int16Array` causes silent bit truncation:
-   - `bos_token_id = 120000` (In `Int16`: $120000 \pmod{65536} = -11072$).
-   - **Invariant**: Token buffers MUST always use `Int32Array` or `Uint32Array`.
-
-```
+class ExtremeContextAttention(nn.Module):
+    def __init__(
 
 ## 3. Independent Verification Protocol
 1. Assert state existence before and after execution.

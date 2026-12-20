@@ -20589,3 +20589,7 @@ Every entry in this ledger must capture:
 | `learn-github-webrtc-rs-webrtc` | `https://github.com/webrtc-rs/webrtc` | `a8973d7c` | Multi-dimensional audit evidence | 2026-12-20T07:33:01.306Z |
 | `learn-huggingface-datalab-to-indra-ocr` | `https://huggingface.co/datalab-to/indra-ocr` | `hf-datalab` | Multi-dimensional audit evidence | 2026-12-20T07:47:56.548Z |
 | `learn-github-yugabyte-yugabyte-db` | `https://github.com/yugabyte/yugabyte-db` | `51cbe1ec` | Multi-dimensional audit evidence | 2026-12-20T07:48:13.296Z |
+| `learn-github-greptimeteam-greptimedb` | `https://github.com/GreptimeTeam/greptimedb` | `d737a5ad` | Multi-dimensional audit evidence | 2026-12-20T08:06:50.977Z |
+| `learn-huggingface-tencent-hy-memory-30b-a3b` | `https://huggingface.co/tencent/Hy-Memory-30B-A3B` | `hf-tencent` | Multi-dimensional audit evidence | 2026-12-20T08:07:03.729Z |
+| `learn-github-berty-berty` | `https://github.com/berty/berty` | `86cccc9d` | Multi-dimensional audit evidence | 2026-12-20T08:07:14.007Z |
+| `learn-dom-i-d5c26812` | `project://greptimeteam-greptimedb` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md` | 2026-12-20T08:08:05.686Z |

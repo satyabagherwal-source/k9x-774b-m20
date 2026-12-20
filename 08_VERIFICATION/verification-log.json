@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-V5WW",
-    "timestamp": "2026-12-18T09:42:43.376Z",
-    "repository": "thebaselab/codeapp",
-    "learningId": "learn-github-thebaselab-codeapp",
-    "contentHash": "3a37f8d73c6185c3f8f59c948389d38d720953c38de178dedf13429f9e5ed51e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-VB63",
-    "timestamp": "2026-12-18T09:42:50.187Z",
-    "repository": "paradedb/paradedb",
-    "learningId": "learn-github-paradedb-paradedb",
-    "contentHash": "bf672695e56b6498ff31cdd1c54c17512f13b65e279bc7abfb741b7a59816c3e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-XMO2",
-    "timestamp": "2026-12-18T09:44:38.402Z",
-    "repository": "ai-coustics/quail-voice-focus",
-    "learningId": "learn-huggingface-ai-coustics-quail-voice-focus",
-    "contentHash": "bf7fe893370183495612faf9a4abd87403f8e37e663022938fdbfab72ca200bd",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-KFPU",
     "timestamp": "2026-12-18T10:02:22.482Z",
     "repository": "black-forest-labs/flung-8b",
@@ -7492,6 +7447,51 @@
     "contentHash": "fdd674730241052df82fac448dadba04a4b1dc92edfec38f2907e1d0b8956dc9",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-BKNU",
+    "timestamp": "2026-12-20T08:06:50.970Z",
+    "repository": "GreptimeTeam/greptimedb",
+    "learningId": "learn-github-greptimeteam-greptimedb",
+    "contentHash": "3bbb21953b0a659512ab5930cad448175fe0a44217ac37c79010ef7366234afa",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-BUI3",
+    "timestamp": "2026-12-20T08:07:03.723Z",
+    "repository": "tencent/Hy-Memory-30B-A3B",
+    "learningId": "learn-huggingface-tencent-hy-memory-30b-a3b",
+    "contentHash": "ec4df89cd3d11785ea160ba1975d9b17d00618398da55ef3d1bdf8867aadcf3d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-C2FL",
+    "timestamp": "2026-12-20T08:07:14.001Z",
+    "repository": "berty/berty",
+    "learningId": "learn-github-berty-berty",
+    "contentHash": "422b1e7b766c3c906b707f3d5b1ca274c9485e7206cf3cf4d01a4497b476b4ab",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

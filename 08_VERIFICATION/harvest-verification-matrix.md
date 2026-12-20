@@ -20556,3 +20556,7 @@
 | `CYCLE-20261220-42K4` | `2026-12-20T07:33:01.300Z` | `webrtc-rs/webrtc` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15098` | Yes (`c85c4069...`) |
 | `CYCLE-20261220-N9BX` | `2026-12-20T07:47:56.541Z` | `datalab-to/indra-ocr` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-datalab-to-indra-ocr-learnings.md` | Yes (`23221f2b...`) |
 | `CYCLE-20261220-NM96` | `2026-12-20T07:48:13.290Z` | `yugabyte/yugabyte-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15099` | Yes (`fdd67473...`) |
+| `CYCLE-20261220-BKNU` | `2026-12-20T08:06:50.970Z` | `GreptimeTeam/greptimedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15100, Rule 15101, Rule 15102` | Yes (`3bbb2195...`) |
+| `CYCLE-20261220-BUI3` | `2026-12-20T08:07:03.723Z` | `tencent/Hy-Memory-30B-A3B` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15103` | Yes (`ec4df89c...`) |
+| `CYCLE-20261220-C2FL` | `2026-12-20T08:07:14.001Z` | `berty/berty` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15106, Rule 15107, Rule 15108` | Yes (`422b1e7b...`) |
+| `CYCLE-2026-12-20-PROJ-EVOLVE` | `2026-12-20T08:08:05.686Z` | `greptimeteam-greptimedb` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-I-D5C26812` [Domain I] | Yes (`27d0e231...`) |

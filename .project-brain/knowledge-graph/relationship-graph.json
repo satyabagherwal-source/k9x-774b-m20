@@ -2,9 +2,9 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-20T06:23:01.584Z",
+  "updated_at": "2026-12-20T08:08:05.679Z",
   "statistics": {
-    "total_nodes": 1121,
+    "total_nodes": 1122,
     "total_edges": 391,
     "domain_distribution": {
       "D": 540,
@@ -17,7 +17,7 @@
       "F": 71,
       "B": 15,
       "E": 3,
-      "I": 22,
+      "I": 23,
       "C": 1,
       "A": 1
     },
@@ -24981,6 +24981,28 @@
       ],
       "created_at": "2026-12-20T06:23:01.584Z",
       "updated_at": "2026-12-20T06:23:01.584Z"
+    },
+    "DOM-I-D5C26812": {
+      "id": "DOM-I-D5C26812",
+      "domain": "I",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Silent Key Corruption via Non-NULL Tag Defaults on Sparse Mito Tables (BUG-MITO-11053)",
+      "summary": "The DDL procedure allowed non-NULL defaults on primary keys for sparse-encoded tables. During crash recovery of the `AlterTableProcedure`, r -> Primary key wire encodings that rely on data sparsity cannot transparently support non-null schema-level defaults without universal rewrite ",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://greptimeteam-greptimedb/greptimeteam-greptimedb-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-20T08:07:24.553Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (greptimeteam-greptimedb)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "I",
+        "Content & Information Intelligence"
+      ],
+      "created_at": "2026-12-20T08:08:05.679Z",
+      "updated_at": "2026-12-20T08:08:05.679Z"
     }
   },
   "edges": [

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-20T07:48:24.240Z",
+  "last_updated": "2026-12-20T08:08:09.940Z",
   "total_verified_learnings": 9371,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38672,
+  "total_items": 38692,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -231529,8 +231529,8 @@
       "slug": "berty-berty",
       "platform": "github",
       "source_url": "https://github.com/berty/berty",
-      "source_version": "afe5ff18",
-      "content_hash": "f0ff4eb01d769523c2d4ce930e38d76792e10517622ff8e9094c1c2351a20700",
+      "source_version": "86cccc9d",
+      "content_hash": "422b1e7b766c3c906b707f3d5b1ca274c9485e7206cf3cf4d01a4497b476b4ab",
       "dossier_path": "07_PROJECT_LEARNING/berty-berty-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/berty-berty-learnings.md",
       "promoted_rules": [
@@ -231548,6 +231548,21 @@
           "number": 9854,
           "title": "Empirical Invariant Guard in package-lock.json",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 15106,
+          "title": "Mobile OS Lifecycle Bridge Decoupling",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15107,
+          "title": "Strict CGO-Musl Large-File Compilation Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15108,
+          "title": "Protobuf Wire Reflection Canonicalization",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -231555,7 +231570,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T20:15:43.086Z",
+      "verified_at": "2026-12-20T08:07:13.522Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -231609,10 +231624,10 @@
       "relative_path": "08_VERIFICATION/berty-berty-verification-protocol-empirical-defect-shield-for-berty-berty.md",
       "title": "Verification Protocol: Empirical Defect Shield for berty/berty",
       "repository": "berty/berty",
-      "source_version": "afe5ff18",
-      "content_hash": "4de00a269b2fa4f5080a1dd85f1aa48855be60dad79fee2d6967475d9391f6e1",
+      "source_version": "86cccc9d",
+      "content_hash": "67bedc90bc3609b29cc4401d1bd6bb106aae76c12e3474ec83d72b207b2c9969",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T20:15:44.173Z"
+      "persisted_at": "2026-12-20T08:07:16.304Z"
     },
     "learn-huggingface-meta-llama-llama-2-7b": {
       "learning_id": "learn-huggingface-meta-llama-llama-2-7b",
@@ -231830,9 +231845,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for berty-berty-learnings",
       "repository": "berty-berty-learnings",
       "source_version": "HEAD",
-      "content_hash": "9bf06a6e927c3c4511fd9d7804179205c39a5a17f776c500cdece2b290aae688",
+      "content_hash": "9abf5b6417bc3a3bc1394431c63d223eaf4997f37d53f44a87b05a773e689cc5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T20:16:00.123Z"
+      "persisted_at": "2026-12-20T08:07:24.197Z"
     },
     "learn-huggingface-deepseek-ai-deepseek-v3": {
       "learning_id": "learn-huggingface-deepseek-ai-deepseek-v3",
@@ -246933,8 +246948,8 @@
       "slug": "greptimeteam-greptimedb",
       "platform": "github",
       "source_url": "https://github.com/GreptimeTeam/greptimedb",
-      "source_version": "de06ec1f",
-      "content_hash": "aa2e806882ecac42ef7aea344e58aade8ec0d9071a1554a0ba752b6129514e4f",
+      "source_version": "d737a5ad",
+      "content_hash": "3bbb21953b0a659512ab5930cad448175fe0a44217ac37c79010ef7366234afa",
       "dossier_path": "07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md",
       "promoted_rules": [
@@ -247072,6 +247087,21 @@
           "number": 14877,
           "title": "keep a WAL for the metadata of metric tables created with skip_wal",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15100,
+          "title": "Two-Phase DDL Recovery Non-Regression Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15101,
+          "title": "Guarded In-Flight Mutation Lock-Drop Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15102,
+          "title": "Asymmetric Sequence Serialization Invariant for Partial-Row Merges",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -247079,7 +247109,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T02:03:40.807Z",
+      "verified_at": "2026-12-20T08:06:50.485Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -247121,10 +247151,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-greptimeteam-greptimedb-architecture-intelligence-greptimeteam-greptimedb-core-i.md",
       "title": "Architecture Intelligence: GreptimeTeam/greptimedb Core Invariants",
       "repository": "GreptimeTeam/greptimedb",
-      "source_version": "de06ec1f",
-      "content_hash": "b45dc14e30af232e20fe7f098fc2c789ac6c29088b7f721f6f4ddfee6c283e11",
+      "source_version": "d737a5ad",
+      "content_hash": "6b6b49a97bd21bc6618b1dfd744a260e25728a8e7f0eab47df5b835ac67576e6",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T02:03:41.877Z"
+      "persisted_at": "2026-12-20T08:06:52.909Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-greptimeteam-greptimedb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-greptimeteam-greptimedb",
@@ -247133,10 +247163,10 @@
       "relative_path": "08_VERIFICATION/greptimeteam-greptimedb-verification-protocol-empirical-defect-shield-for-grepti.md",
       "title": "Verification Protocol: Empirical Defect Shield for GreptimeTeam/greptimedb",
       "repository": "GreptimeTeam/greptimedb",
-      "source_version": "df6e08dc",
-      "content_hash": "28741d34d8fc3ade986f07972172a231f9ba8673f9b64b96993db8a32c35ea3d",
+      "source_version": "d737a5ad",
+      "content_hash": "5fb3eddfe85662afd9f4a17b6fa1fc56ef3eabe321a2da5d17c69e6e10e623b2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T19:46:16.271Z"
+      "persisted_at": "2026-12-20T08:06:53.317Z"
     },
     "candidate_directive-gh-51043-python-reject-null-required-arrow-objects": {
       "item_id": "candidate_directive-gh-51043-python-reject-null-required-arrow-objects",
@@ -247194,9 +247224,9 @@
       "title": "Architecture Intelligence: greptimeteam-greptimedb-learnings Core Invariants",
       "repository": "greptimeteam-greptimedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "dce52e98419d2abf3af6263ff582b98ed4da3f2ffcfc74c313285f8dddadc591",
+      "content_hash": "ed2e884062ec69c62253627cace75a92c49f9d5f26e570f8029adababbe47c16",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T19:46:24.338Z"
+      "persisted_at": "2026-12-20T08:08:09.492Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-greptimeteam-greptimedb-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-greptimeteam-greptimedb-learni",
@@ -247206,9 +247236,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for greptimeteam-greptimedb-learnings",
       "repository": "greptimeteam-greptimedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "900b3340fb0f72b51fade59f5a613abfab25e76e91a7ccf37bd7facfd590d359",
+      "content_hash": "69511f6e718f469dc85219e8dc5e282d969687a25e7772803f5ea36a846e8214",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T19:46:24.726Z"
+      "persisted_at": "2026-12-20T08:08:09.940Z"
     },
     "learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark": {
       "learning_id": "learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark",
@@ -260728,7 +260758,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/tencent/Hy-Memory-30B-A3B",
       "source_version": "hf-tencent-hy-memory-30b-a3b",
-      "content_hash": "04c31ab43b6329e7f5ddb2350d28e40e0484f0d41b8cbcc9b62bc330937eb291",
+      "content_hash": "ec4df89cd3d11785ea160ba1975d9b17d00618398da55ef3d1bdf8867aadcf3d",
       "dossier_path": "07_PROJECT_LEARNING/hf-tencent-hy-memory-30b-a3b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-tencent-hy-memory-30b-a3b-learnings.md",
       "promoted_rules": [
@@ -260746,6 +260776,11 @@
           "number": 12620,
           "title": "MoE Independent Sigmoid Routing with Bias Normalization",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15103,
+          "title": "Dual-Path MoE Routing Invariant: Sigmoid Gating with Affine Bias and FP32 Dispatch Normalization",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -260753,7 +260788,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T17:13:41.231Z",
+      "verified_at": "2026-12-20T08:07:03.246Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -448776,9 +448811,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tencent/Hy-Memory-30B-A3B",
       "repository": "tencent/Hy-Memory-30B-A3B",
       "source_version": "hf-tencent-hy-memory-30b-a3b",
-      "content_hash": "5a2f5aa1628100067a15e7b242f611d5affe6730d815e8defb92f188723dd8b9",
+      "content_hash": "785dd4a1f198aa63d4729c64e30980d5608e9fe8797a5f88cd28cf9e02cce745",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T12:13:03.491Z"
+      "persisted_at": "2026-12-20T08:07:05.691Z"
     },
     "candidate_directive-extreme-horizon-rope-base-scaling-invariant": {
       "item_id": "candidate_directive-extreme-horizon-rope-base-scaling-invariant",
@@ -448836,9 +448871,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for hf-tencent-hy-memory-30b-a3b-learnings",
       "repository": "hf-tencent-hy-memory-30b-a3b-learnings",
       "source_version": "HEAD",
-      "content_hash": "6e72edec4d05cf9878c04450ba70eef4b14f508cd15ea3bcdc7ae393390af12a",
+      "content_hash": "8312ffed02993f8e2644ddd609c099756fb1ea1ef15438b4c2caf9bc3eac58e2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T12:13:41.739Z"
+      "persisted_at": "2026-12-20T08:07:21.413Z"
     },
     "candidate_directive-cdc-close-stale-mysql-and-mariadb-binlog-connections-non-gracefully-by-default": {
       "item_id": "candidate_directive-cdc-close-stale-mysql-and-mariadb-binlog-connections-non-gracefully-by-default",
@@ -542988,6 +543023,260 @@
       "content_hash": "73814e3d20cab5a7cf509850c4e0857484361f5c1bf7d34dd482295fc4343358",
       "domain_letter": "G",
       "persisted_at": "2026-12-20T07:48:20.890Z"
+    },
+    "rule-15100": {
+      "learning_id": "rule-15100",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15100,
+      "title": "Two-Phase DDL Recovery Non-Regression Invariant",
+      "source_url": "https://github.com/GreptimeTeam/greptimedb",
+      "source_version": "d737a5ad",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T08:06:50.485Z"
+    },
+    "rule-15101": {
+      "learning_id": "rule-15101",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15101,
+      "title": "Guarded In-Flight Mutation Lock-Drop Invariant",
+      "source_url": "https://github.com/GreptimeTeam/greptimedb",
+      "source_version": "d737a5ad",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T08:06:50.485Z"
+    },
+    "rule-15102": {
+      "learning_id": "rule-15102",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15102,
+      "title": "Asymmetric Sequence Serialization Invariant for Partial-Row Merges",
+      "source_url": "https://github.com/GreptimeTeam/greptimedb",
+      "source_version": "d737a5ad",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T08:06:50.485Z"
+    },
+    "candidate_directive-two-phase-ddl-recovery-non-regression-invariant": {
+      "item_id": "candidate_directive-two-phase-ddl-recovery-non-regression-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-D6W9-two-phase-ddl-recovery-non-regression-invariant.md",
+      "title": "Two-Phase DDL Recovery Non-Regression Invariant",
+      "repository": "greptimeteam-greptimedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "caa5cbdd2f5b4e4b9d2ffb9f71b0af72792325eac0aa8d7e8c5f2b0a4097bc99",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-20T08:08:06.443Z"
+    },
+    "candidate_directive-guarded-in-flight-mutation-lock-drop-invariant": {
+      "item_id": "candidate_directive-guarded-in-flight-mutation-lock-drop-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-D6WA-guarded-in-flight-mutation-lock-drop-invariant.md",
+      "title": "Guarded In-Flight Mutation Lock-Drop Invariant",
+      "repository": "greptimeteam-greptimedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e16a3be94eba94a42189ab2001bf2eaa61605f54799809bdf72f33fb5c24a154",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-20T08:08:06.938Z"
+    },
+    "candidate_directive-asymmetric-sequence-serialization-invariant-for-partial-row-merges": {
+      "item_id": "candidate_directive-asymmetric-sequence-serialization-invariant-for-partial-row-merges",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-D6WA-asymmetric-sequence-serialization-invariant-for-partial-row-merges.md",
+      "title": "Asymmetric Sequence Serialization Invariant for Partial-Row Merges",
+      "repository": "greptimeteam-greptimedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a4a4f2ba7966eeb85b498497b6b900be88cb75e808c91c038f75ba8c1c2d9dcb",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-20T08:08:07.442Z"
+    },
+    "rule-15103": {
+      "learning_id": "rule-15103",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15103,
+      "title": "Dual-Path MoE Routing Invariant: Sigmoid Gating with Affine Bias and FP32 Dispatch Normalization",
+      "source_url": "https://huggingface.co/tencent/Hy-Memory-30B-A3B",
+      "source_version": "hf-tencent-hy-memory-30b-a3b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T08:07:03.246Z"
+    },
+    "engineering_pattern-extreme-context-rotary-stabilization-invariant-qk-norm-super-theta-scaling": {
+      "item_id": "engineering_pattern-extreme-context-rotary-stabilization-invariant-qk-norm-super-theta-scaling",
+      "artifact_type": "engineering_pattern",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "title": "Extreme Context Rotary Stabilization Invariant (QK-Norm + Super-Theta Scaling)",
+      "repository": "tencent/Hy-Memory-30B-A3B",
+      "source_version": "hf-tencent-hy-memory-30b-a3b",
+      "content_hash": "b7634698dc2239fca67508f92e0fe865f6b649d0814a84eb3bd9ab259eb7b6d7",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-20T08:07:04.954Z"
+    },
+    "domain_intelligence-design-intelligence-tencent-hy-memory-30b-a3b-core-invariants": {
+      "item_id": "domain_intelligence-design-intelligence-tencent-hy-memory-30b-a3b-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-hf-tencent-hy-memory-30b-a3b-design-intelligence-tencent-hy-memory-30b-a3b-core-.md",
+      "title": "Design Intelligence: tencent/Hy-Memory-30B-A3B Core Invariants",
+      "repository": "tencent/Hy-Memory-30B-A3B",
+      "source_version": "hf-tencent-hy-memory-30b-a3b",
+      "content_hash": "466ccd40f67d5666f2340b90db4ea23fda38da4829b4b2bdb402578b74cb9683",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-20T08:07:05.299Z"
+    },
+    "rule-15106": {
+      "learning_id": "rule-15106",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15106,
+      "title": "Mobile OS Lifecycle Bridge Decoupling",
+      "source_url": "https://github.com/berty/berty",
+      "source_version": "86cccc9d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T08:07:13.522Z"
+    },
+    "rule-15107": {
+      "learning_id": "rule-15107",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15107,
+      "title": "Strict CGO-Musl Large-File Compilation Invariant",
+      "source_url": "https://github.com/berty/berty",
+      "source_version": "86cccc9d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T08:07:13.522Z"
+    },
+    "rule-15108": {
+      "learning_id": "rule-15108",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15108,
+      "title": "Protobuf Wire Reflection Canonicalization",
+      "source_url": "https://github.com/berty/berty",
+      "source_version": "86cccc9d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T08:07:13.522Z"
+    },
+    "candidate_directive-mobile-os-lifecycle-bridge-decoupling": {
+      "item_id": "candidate_directive-mobile-os-lifecycle-bridge-decoupling",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-C8Y2-mobile-os-lifecycle-bridge-decoupling.md",
+      "title": "Mobile OS Lifecycle Bridge Decoupling",
+      "repository": "berty-berty-learnings",
+      "source_version": "HEAD",
+      "content_hash": "15cc9b9b0b8ca6932bf95e2e41c723b1ced20e2633b30e10b5ccafcff6c06109",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T08:07:22.444Z"
+    },
+    "candidate_directive-strict-cgo-musl-large-file-compilation-invariant": {
+      "item_id": "candidate_directive-strict-cgo-musl-large-file-compilation-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-C8Y3-strict-cgo-musl-large-file-compilation-invariant.md",
+      "title": "Strict CGO-Musl Large-File Compilation Invariant",
+      "repository": "berty-berty-learnings",
+      "source_version": "HEAD",
+      "content_hash": "859c4b095b96b2c8c0779c47922fdc578efc2e77de1211ccc5e8bb40c7dc2154",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-20T08:07:22.896Z"
+    },
+    "candidate_directive-protobuf-wire-reflection-canonicalization": {
+      "item_id": "candidate_directive-protobuf-wire-reflection-canonicalization",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-C8Y4-protobuf-wire-reflection-canonicalization.md",
+      "title": "Protobuf Wire Reflection Canonicalization",
+      "repository": "berty-berty-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bd8b23582dcb82744f297a6bc153c841bd039c68c9d3a1edfd984caace0c8d26",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T08:07:23.338Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-berty-berty-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-berty-berty-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-berty-berty-technical-construction-intelligence-berty-berty-core-invariants.md",
+      "title": "Technical Construction Intelligence: berty/berty Core Invariants",
+      "repository": "berty/berty",
+      "source_version": "86cccc9d",
+      "content_hash": "0ca9a913189bcfbd21548d6205d6b75095b002601bb7cb0a661f21c1059e5aae",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T08:07:15.906Z"
+    },
+    "candidate_directive-dual-path-moe-routing-invariant-sigmoid-gating-with-affine-bias-and-fp32-dispatc": {
+      "item_id": "candidate_directive-dual-path-moe-routing-invariant-sigmoid-gating-with-affine-bias-and-fp32-dispatc",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-C74G-dual-path-moe-routing-invariant-sigmoid-gating-with-affine-bias-and-fp32-dispatc.md",
+      "title": "Dual-Path MoE Routing Invariant: Sigmoid Gating with Affine Bias and FP32 Dispatch Normalization",
+      "repository": "hf-tencent-hy-memory-30b-a3b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7853f3b00108ae4577fa1a9e609dcad71483b3364ad5ec7a2fd94fbf00a79ee8",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-20T08:07:20.082Z"
+    },
+    "candidate_directive-extreme-context-rotary-stabilization-invariant-qk-norm-super-theta-scaling": {
+      "item_id": "candidate_directive-extreme-context-rotary-stabilization-invariant-qk-norm-super-theta-scaling",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-C74G-extreme-context-rotary-stabilization-invariant-qk-norm-super-theta-scaling.md",
+      "title": "Extreme Context Rotary Stabilization Invariant (QK-Norm + Super-Theta Scaling)",
+      "repository": "hf-tencent-hy-memory-30b-a3b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c285b54b635932893d1bb401a76cd81d120182e0f4950b8f76037fffc1650bcf",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-20T08:07:20.533Z"
+    },
+    "domain_intelligence-design-intelligence-hf-tencent-hy-memory-30b-a3b-learnings-core-invariants": {
+      "item_id": "domain_intelligence-design-intelligence-hf-tencent-hy-memory-30b-a3b-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-hf-tencent-hy-memory-30b-a3b-learnings-design-intelligence-hf-tencent-hy-memory-.md",
+      "title": "Design Intelligence: hf-tencent-hy-memory-30b-a3b-learnings Core Invariants",
+      "repository": "hf-tencent-hy-memory-30b-a3b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8451b0931e0fa4680c8d13fe894895e3e306188bcf66677b38c8c89f76c5fbaa",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-20T08:07:21.006Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-berty-berty-learnings-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-berty-berty-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-berty-berty-learnings-technical-construction-intelligence-berty-berty-learnings-.md",
+      "title": "Technical Construction Intelligence: berty-berty-learnings Core Invariants",
+      "repository": "berty-berty-learnings",
+      "source_version": "HEAD",
+      "content_hash": "70279d98fc0c8fe106a1f94dc728145013fa97c2ebcee435b80f7598882fd7d1",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T08:07:23.787Z"
     }
   },
   "ai-builder-brain": {

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-20T07:48:23.854Z",
-  "total_records": 4505,
+  "last_updated": "2026-12-20T08:08:09.492Z",
+  "total_records": 4510,
   "domains": {
     "A": {
       "total": 53,
@@ -1609,7 +1609,7 @@
       ]
     },
     "F": {
-      "total": 208,
+      "total": 210,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1818,7 +1818,9 @@
         "DOM-F-5B4135A8",
         "DOM-F-6F1A27E3",
         "DOM-F-F39F085E",
-        "domain_intelligence-design-intelligence-mahmud0808-teledrive-core-invariants"
+        "domain_intelligence-design-intelligence-mahmud0808-teledrive-core-invariants",
+        "domain_intelligence-design-intelligence-tencent-hy-memory-30b-a3b-core-invariants",
+        "domain_intelligence-design-intelligence-hf-tencent-hy-memory-30b-a3b-learnings-core-invariants"
       ]
     },
     "G": {
@@ -2512,7 +2514,7 @@
       ]
     },
     "H": {
-      "total": 1218,
+      "total": 1220,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3731,11 +3733,13 @@
         "DOM-H-6D5DD3AF",
         "DOM-H-462007C9",
         "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants"
+        "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-berty-berty-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-berty-berty-learnings-core-invariants"
       ]
     },
     "I": {
-      "total": 265,
+      "total": 266,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -4001,7 +4005,8 @@
         "domain_intelligence-content-information-intelligence-mahmud0808-teledrive-learnings-core-invariants",
         "domain_intelligence-content-information-intelligence-databendlabs-databend-learnings-core-invariants",
         "domain_intelligence-content-information-intelligence-pinecone-io-examples-core-invariants",
-        "domain_intelligence-content-information-intelligence-pinecone-io-examples-learnings-core-invariants"
+        "domain_intelligence-content-information-intelligence-pinecone-io-examples-learnings-core-invariants",
+        "DOM-I-D5C26812"
       ]
     },
     "J": {
@@ -19492,8 +19497,8 @@
       "title": "Architecture Intelligence: GreptimeTeam/greptimedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-greptimeteam-greptimedb-architecture-intelligence-greptimeteam-greptimedb-core-i.md",
       "repository": "GreptimeTeam/greptimedb",
-      "content_hash": "b45dc14e30af232e20fe7f098fc2c789ac6c29088b7f721f6f4ddfee6c283e11",
-      "created_at": "2026-12-19T02:03:41.877Z"
+      "content_hash": "6b6b49a97bd21bc6618b1dfd744a260e25728a8e7f0eab47df5b835ac67576e6",
+      "created_at": "2026-12-20T08:06:52.909Z"
     },
     "domain_intelligence-content-information-intelligence-apache-arrow-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-apache-arrow-learnings-core-invariants",
@@ -19561,8 +19566,8 @@
       "title": "Architecture Intelligence: greptimeteam-greptimedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-greptimeteam-greptimedb-learnings-architecture-intelligence-greptimeteam-greptim.md",
       "repository": "greptimeteam-greptimedb-learnings",
-      "content_hash": "dce52e98419d2abf3af6263ff582b98ed4da3f2ffcfc74c313285f8dddadc591",
-      "created_at": "2026-12-17T19:46:24.338Z"
+      "content_hash": "ed2e884062ec69c62253627cace75a92c49f9d5f26e570f8029adababbe47c16",
+      "created_at": "2026-12-20T08:08:09.492Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-glm5-3-flash-e224-dgx-spark-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-glm5-3-flash-e224-dgx-spark-core-invar",
@@ -80974,6 +80979,76 @@
       "repository": "hf-atomicchat-muse-glimmer-1.5-30b-uncensored-gguf-learnings",
       "content_hash": "de368694fd9b57558254dd54aac9c3acc2dc9c48db8119108c3b8170b5cf7497",
       "created_at": "2026-12-20T07:18:49.986Z"
+    },
+    "domain_intelligence-design-intelligence-tencent-hy-memory-30b-a3b-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-tencent-hy-memory-30b-a3b-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: tencent/Hy-Memory-30B-A3B Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-hf-tencent-hy-memory-30b-a3b-design-intelligence-tencent-hy-memory-30b-a3b-core-.md",
+      "repository": "tencent/Hy-Memory-30B-A3B",
+      "content_hash": "466ccd40f67d5666f2340b90db4ea23fda38da4829b4b2bdb402578b74cb9683",
+      "created_at": "2026-12-20T08:07:05.299Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-berty-berty-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-berty-berty-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: berty/berty Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-berty-berty-technical-construction-intelligence-berty-berty-core-invariants.md",
+      "repository": "berty/berty",
+      "content_hash": "0ca9a913189bcfbd21548d6205d6b75095b002601bb7cb0a661f21c1059e5aae",
+      "created_at": "2026-12-20T08:07:15.906Z"
+    },
+    "domain_intelligence-design-intelligence-hf-tencent-hy-memory-30b-a3b-learnings-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-hf-tencent-hy-memory-30b-a3b-learnings-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: hf-tencent-hy-memory-30b-a3b-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-hf-tencent-hy-memory-30b-a3b-learnings-design-intelligence-hf-tencent-hy-memory-.md",
+      "repository": "hf-tencent-hy-memory-30b-a3b-learnings",
+      "content_hash": "8451b0931e0fa4680c8d13fe894895e3e306188bcf66677b38c8c89f76c5fbaa",
+      "created_at": "2026-12-20T08:07:21.006Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-berty-berty-learnings-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-berty-berty-learnings-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: berty-berty-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-berty-berty-learnings-technical-construction-intelligence-berty-berty-learnings-.md",
+      "repository": "berty-berty-learnings",
+      "content_hash": "70279d98fc0c8fe106a1f94dc728145013fa97c2ebcee435b80f7598882fd7d1",
+      "created_at": "2026-12-20T08:07:23.787Z"
+    },
+    "DOM-I-D5C26812": {
+      "record_id": "DOM-I-D5C26812",
+      "domain_letter": "I",
+      "domain_id": "content_information",
+      "domain_name": "Content & Information Intelligence",
+      "secondary_domains": [],
+      "title": "Silent Key Corruption via Non-NULL Tag Defaults on Sparse Mito Tables (BUG-MITO-11053)",
+      "content": "Primary key wire encodings that rely on data sparsity cannot transparently support non-null schema-level defaults without universal rewrite passes.",
+      "content_hash": "27d0e231cdcb06c4e0467d7baabce4da3350e7f6b604d0b46cc8966f5b1dccef",
+      "summary": "The DDL procedure allowed non-NULL defaults on primary keys for sparse-encoded tables. During crash recovery of the `AlterTableProcedure`, r -> Primary key wire encodings that rely on data sparsity cannot transparently support non-null schema-level defaults without universal rewrite ",
+      "provenance": {
+        "source_uri": "project://greptimeteam-greptimedb/greptimeteam-greptimedb-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-20T08:07:24.553Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (greptimeteam-greptimedb)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `c2480ac0`, Issue #11053. Unit test: `test_on_prepare_rejects_sparse_tag_default`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-20T08:08:05.606Z"
     }
   }
 }

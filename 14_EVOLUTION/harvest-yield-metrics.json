@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T07:48:13.304Z",
-  "total_cycles_completed": 19315,
-  "total_learnings_persisted": 19315,
-  "total_rules_promoted": 16333,
+  "last_updated": "2026-12-20T08:07:14.015Z",
+  "total_cycles_completed": 19318,
+  "total_learnings_persisted": 19318,
+  "total_rules_promoted": 16340,
   "history": [
-    {
-      "timestamp": "2026-12-19T13:17:29.736Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T13:38:05.055Z",
-      "repository": "aquasecurity/trivy",
-      "learningId": "learn-github-aquasecurity-trivy",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T13:39:22.833Z",
-      "repository": "meta-llama/Llama-2-7b",
-      "learningId": "learn-huggingface-meta-llama-llama-2-7b",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T13:58:34.141Z",
       "repository": "deepseek-ai/DeepSeek-V3",
@@ -1403,6 +1382,27 @@
       "repository": "yugabyte/yugabyte-db",
       "learningId": "learn-github-yugabyte-yugabyte-db",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T08:06:50.986Z",
+      "repository": "GreptimeTeam/greptimedb",
+      "learningId": "learn-github-greptimeteam-greptimedb",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T08:07:03.860Z",
+      "repository": "tencent/Hy-Memory-30B-A3B",
+      "learningId": "learn-huggingface-tencent-hy-memory-30b-a3b",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T08:07:14.015Z",
+      "repository": "berty/berty",
+      "learningId": "learn-github-berty-berty",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]
