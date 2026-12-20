@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md`  
 > **Source**: github ([https://github.com/Open-Source-Legal/OpenContracts](https://github.com/Open-Source-Legal/OpenContracts))  
-> **Source Version**: `5ae9e6d9`  
+> **Source Version**: `e9cedfc2`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T10:30:37.991Z  
+> **Timestamp**: 2026-12-20T14:03:47.002Z  
 > **Learning ID**: `learn-github-open-source-legal-opencontracts`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Open-Source-Legal/OpenContracts](https://github.com/Open-Source-Legal/OpenContracts))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T10:30:37.986Z  
+> **Harvest Timestamp**: 2026-12-20T14:03:46.996Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The open document intelligence platform for builders and hackers - DMS for the agentic world
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1581 stars
+- **Stars / Engagement**: 1588 stars
 
 ---
 
@@ -1325,6 +1325,7 @@ from functools import wraps
 from typing import Any, Callable
 
 from config.jwt_auth.exceptions import JSONWebTokenError, PermissionDenied  # noqa: F401
+from opencontractserver.shared.services.authorization.roles import site_admin
 
 
 def user_passes_test(
@@ -1350,7 +1351,13 @@ def user_passes_test(
 
 login_required = user_passes_test(lambda u: u.is_authenticated)
 staff_member_required = user_passes_test(lambda u: u.is_staff)
-superuser_required = user_passes_test(lambda u: u.is_superuser)
+superuser_required = user_passes_test(site_admin)
+
+
+def require_authenticated(info: Any) -> None:
+    """Check at the original resolver boundary, preserving rate-limit order."""
+    if not info.context.user.is_authenticated:
+        raise PermissionDenied()
 
 ```
 
@@ -1530,145 +1537,760 @@ def filterset_factory(model: type, fields: dict) -> type:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d4bf8eb5` (2026-12-10)
-**Commit Message**: fix(deps): bump @types/jest from 27.5.2 to 30.0.0 in /frontend (#2646)
+### Incident Patch 1: `a7a291af` (2026-12-20)
+**Commit Message**: fix(deps): bump @auth0/auth0-react from 2.8.0 to 2.31.0 in /frontend (#2645)
 
-Bumps [@types/jest](https://github.com/DefinitelyTyped/DefinitelyTyped/tree/HEAD/types/jest) from 27.5.2 to 30.0.0.
-- [Release notes](https://github.com/DefinitelyTyped/DefinitelyTyped/releases)
-- [Commits](https://github.com/DefinitelyTyped/DefinitelyTyped/commits/HEAD/types/jest)
+* fix(deps): bump @auth0/auth0-react from 2.8.0 to 2.31.0 in /frontend
+
+Bumps [@auth0/auth0-react](https://github.com/auth0/auth0-react) from 2.8.0 to 2.31.0.
+- [Release notes](https://github.com/auth0/auth0-react/releases)
+- [Changelog](https://github.com/auth0/auth0-react/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/auth0/auth0-react/compare/v2.8.0...v2.31.0)
 
 ---
 updated-dependencies:
-- dependency-name: "@types/jest"
-  dependency-version: 30.0.0
+- dependency-name: "@auth0/auth0-react"
+  dependency-version: 2.31.0
   dependency-type: direct:production
-  update-type: version-update:semver-major
+  update-type: version-update:semver-minor
 ...
 
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+
+* Adapt Auth0 provider and AuthGate types to @auth0/auth0-react 2.31
+
+---------
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Co-authored-by: Claude <[REDACTED_EMAIL]>
 
 **File**: `frontend/package.json` (modified, +1/-1)
 ```diff
-@@ -32,7 +32,7 @@
-     "@tiptap/react": "^3.35.0",
-     "@tiptap/starter-kit": "^3.35.0",
-     "@tiptap/suggestion": "^3.35.0",
--    "@types/jest": "^27.0.3",
-+    "@types/jest": "^30.0.0",
-     "@types/lodash": "^4.14.178",
-     "@types/node": "^26.6.6",
-     "@types/pdfjs-dist": "^2.10.0",
+@@ -8,7 +8,7 @@
+   },
+   "dependencies": {
+     "@apollo/client": "^3.13.8",
+-    "@auth0/auth0-react": "^2.3.0",
++    "@auth0/auth0-react": "^2.31.0",
+     "@dnd-kit/core": "^6.3.1",
+     "@dnd-kit/sortable": "^10.0.0",
+     "@dnd-kit/utilities": "^3.2.2",
 ```
 
-**File**: `frontend/yarn.lock` (modified, +220/-35)
+**File**: `frontend/src/components/auth/AuthGate.tsx` (modified, +3/-3)
 ```diff
-@@ -687,6 +687,61 @@
-   resolved "https://registry.yarnpkg.com/@istanbuljs/schema/-/schema-0.1.6.tgz#8dc9afa2ac1506cb1a58f89940f1c124446c8df3"
-   integrity sha512-+Sg6GCR/wy1oSmQDFq4LQDAhm3ETKnorxN+y5nbLULOR3P0c14f2Wurzj3/xqPXtasLFfHd5iRFQ7AJt4KH2cw==
+@@ -65,7 +65,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
+           scope: "openid profile email",
+         },
+         timeoutInSeconds: 10,
+-      })
++      }).then((token) => token ?? "")
+     );
+   }, [enabled, getAccessTokenSilently, audience]);
  
-+"@jest/diff-sequences@30.5.0":
-+  version "30.5.0"
-+  resolved "https://registry.yarnpkg.com/@jest/diff-sequences/-/diff-sequences-30.5.0.tgz#b896d470df751cc0c7d1a0c5078f80a67ce108d4"
-+  integrity sha512-OsqBjHXCn8cadasoAZBP6nWYvMsRhpMzGXTpxJ5aO04NlbdhIz+FVe3q49l0AwVhsz/cEmIpBes6gAFl1/dWQg==
-+
-+"@jest/expect-utils@30.5.2":
-+  version "30.5.2"
-+  resolved "https://registry.yarnpkg.com/@jest/expect-utils/-/expect-utils-30.5.2.tgz#448c3f7bdc3d8f8afa794c839550cdd72962c0db"
-+  integrity sha512-d/HOLSrJUlBIl6n3LzOa7cjW3xdePm5H5gQw2lixZ/0h157l9sw3mLblzFqnPcTbhDzhRQdBOX3A3KcG73nm5Q==
-+  dependencies:
-+    "@jest/get-type" "30.5.0"
-+
-+"@jest/get-type@30.5.0":
-+  version "30.5.0"
-+  resolved "https://registry.yarnpkg.com/@jest/get-type/-/get-type-30.5.0.tgz#0fc76dd792523bf05d7715a18041c185f9128cc4"
-+  integrity sha512-9/2VUPitAjmBzbvDvqrxmvB7BzWsBW0WmkkojX1ODuxX1NLGxx9gfaZpHB0z8DtJ9uhGNmZG/VXBhf8uO0OV8Q==
-+
-+"@jest/pattern@30.5.0":
-+  version "30.5.0"
-+  resolved "https://registry.yarnpkg.com/@jest/pattern/-/pattern-30.5.0.tgz#9f5dd0596a684b81eba2d7c1dfdca8d09978d326"
-+  integrity sha512-HdNQYSdRTEBNrginaqzQtTjG0HRMfrra/z6Ok7uL3S87vSlarIVohEsJsSj5edu3MiHoHjAkvPROz5ZjoKai+w==
-+  dependencies:
-+    "@types/node" "*"
-+    jest-regex-util "30.5.0"
-+
-+"@jest/react-is-18@npm:react-is@^18.3.1":
-+  version "18.3.1"
-+  resolved "https://registry.yarnpkg.com/react-is/-/react-is-18.3.1.tgz#e83557dc12eae63a99e003a46388b1dcbb44db7e"
-+  integrity sha512-/LLMVyas0ljjAtoYiPqYiL8VWXzUUdThrmU5+n20DZv+a+ClRoevUzw5JxU+Ieh5/c87ytoTBV9G1FiKfNJdmg==
-+
-+"@jest/react-is-19@npm:react-is@^19.2.5":
-+  version "19.3.1"
-+  resolved "https://registry.yarnpkg.com/react-is/-/react-is-19.3.1.tgz#81f7f7e431fc9b5bd9781b0a9f19997f08dee51b"
-+  integrity sha512-RRieF6IyxQBkcK6pP8xOHprLTPW6QjRkbGdImtqNme+/hYVwCZkLQLdlZGOhUqXwkS9IEynaGvPJtv6XB/cz0Q==
-+
-+"@jest/schemas@30.5.0":
-+  version "30.5.0"
-+  resolved "https://registry.yarnpkg.com/@jest/schemas/-/schemas-30.5.0.tgz#781f142de46345b903f43140b15865732abfd356"
-+  integrity sha512-/hunigyNpc4RCjC0VaW3f5RCUZVM2+WQ65qP7z083Gmvac7or2LI50XVNOtE4YPgBpV0yxYiAgorAPGniCoJmg==
-+  dependencies:
-+    "@sinclair/typebox" "^0.34.0"
-+
-+"@jest/types@30.5.1":
-+  version "30.5.1"
-+  resolved "https://registry.yarnpkg.com/@jest/types/-/types-30.5.1.tgz#dc08c773401c18ea0d9ca670fb4a10a22c8a4fb5"
-+  integrity sha512-LvVYn83nnXPl+Rg98nvcFgjx6nRMTArhSn6RAX/w3ELn54S8A42TYZvsCMdGUqTM8S0wyXbtlQdU6Hi6dykj9g==
-+  dependencies:
-+    "@jest/pattern" "30.5.0"
-+    "@jest/schemas" "30.5.0"
-+    "@types/istanbul-lib-coverage" "^2.0.6"
-+    "@types/istanbul-reports" "^3.0.4"
-+    "@types/node" "*"
-+    "@types/yargs" "^17.0.33"
-+    chalk "^4.1.2"
-+
- "@jridgewell/gen-mapping@^0.3.12", "@jridgewell/gen-mapping@^0.3.5":
-   version "0.3.13"
-   resolved "https://registry.yarnpkg.com/@jridgewell/gen-mapping/-/gen-mapping-0.3.13.tgz#6342a19f44347518c93e43b1ac69deb3c4656a1f"
-@@ -1237,6 +1292,11 @@
-   resolved "https://registry.yarnpkg.com/@rollup/rollup-win32-x64-msvc/-/rollup-win32-x64-msvc-4.59.0.tgz#4584a8a87b29188a4c1fe987a9fcf701e256d86c"
-   integrity sha512-2HRCml6OztYXyJXAvdDXPKcawukWY2GpR5/nxKp4iBgiO3wcoEGkAaqctIbZcNB6KlUQBIqt8VYkNSj2397EfA==
+@@ -83,13 +83,13 @@ export const AuthGate: React.FC<AuthGateProps> = ({
+         // for isLoading avoids the old parallel silent-login flow and latch.
+         const token = enabled
+           ? isAuthenticated && !sdkError
+-            ? await getAccessTokenSilently({
++            ? ((await getAccessTokenSilently({
+                 authorizationParams: {
+                   audience: audience || undefined,
+                   scope: "openid profile email",
+                 },
+                 timeoutInSeconds: 10,
+-              })
++              })) ?? "")
+             : ""
+           : loadLocalAuthSession() || "";
+         if (!isCurrent()) return;
+```
+
+**File**: `frontend/src/utils/Auth0ProviderWithHistory.tsx` (modified, +6/-3)
+```diff
+@@ -1,14 +1,17 @@
+ import {
+   Auth0Provider,
+-  Auth0ProviderOptions,
++  Auth0ProviderWithConfigOptions,
+   useAuth0,
+ } from "@auth0/auth0-react";
+ import React, { useEffect } from "react";
+ import { useLocation, useNavigate } from "react-router-dom";
+ import { safeReturnTo } from "./authRedirect";
+ import { ModernLoadingDisplay } from "../components/widgets/ModernLoadingDisplay";
  
-+"@sinclair/typebox@^0.34.0":
-+  version "0.34.52"
-+  resolved "https://registry.yarnpkg.com/@sinclair/typebox/-/typebox-0.34.52.tgz#62f8a686e4ab28a8944902e2ad2d648312ef11cb"
-+  integrity sha512-XiMQh7qqVlxZzcVD+kkGMNGMzcTrDMLWI7S4x7z1MkCkbDPrekpZXEUK0eZqZFMuHQg2a2DZOcDIh9o5v3Gonw==
-+
- "@standard-schema/spec@^1.0.0":
-   version "1.0.0"
-   resolved "https://registry.yarnpkg.com/@standard-schema/spec/-/spec-1.0.0.tgz#f193b73dc316c4170f2e82a881da0f550d551b9c"
-@@ -1948,13 +2008,32 @@
+-interface Props extends Omit<Auth0ProviderOptions, "onRedirectCallback"> {
++interface Props extends Omit<
++  Auth0ProviderWithConfigOptions,
++  "onRedirectCallback"
++> {
+   children: React.ReactNode;
+ }
+ 
+@@ -63,7 +66,7 @@ export const Auth0ProviderWithHistory: React.FC<Props> = ({
+ 
+   return (
+     <Auth0Provider
+-      {...(rest as Auth0ProviderOptions)}
++      {...rest}
+       onRedirectCallback={onRedirectCallback}
+       cacheLocation="memory"
+     >
+```
+
+**File**: `frontend/yarn.lock` (modified, +38/-11)
+```diff
+@@ -63,19 +63,28 @@
+     bind-event-listener "^3.0.0"
+     raf-schd "^4.0.3"
+ 
+-"@auth0/auth0-react@^2.3.0":
+-  version "2.8.0"
+-  resolved "https://registry.yarnpkg.com/@auth0/auth0-react/-/auth0-react-2.8.0.tgz#170b3cb3701bed19fadbd7fe6a51dbd555e7d0f7"
+-  integrity sha512-f3KOkq+TW7AC3T+ZAo9G0hNL339z15C9q00QDVrMGCzZAPyp8lvDHKcAs21d/u+GzhU5zmssvJTQggDR7JqxSA==
++"@auth0/auth0-auth-js@^1.17.0":
++  version "1.18.0"
++  resolved "https://registry.yarnpkg.com/@auth0/auth0-auth-js/-/auth0-auth-js-1.18.0.tgz#c728323720b0f3bd051ecb7e254d59ce3d5c0d33"
++  integrity sha512-3O3fo2IdToP8x1ZlpQy9/hl37E7Xz1/+bFZR/nLwbmb+zXQT1UYFST1/YY0fqHnqHG2zxzJfBhZ/I0ACjKjY5g==
    dependencies:
-     "@types/unist" "*"
+-    "@auth0/auth0-spa-js" "^2.7.0"
++    jose "^6.0.8"
++    openid-client "^6.8.0"
  
--"@types/jest@^27.0.3":
--  version "27.5.2"
--  resolved "https://registry.yarnpkg.com/@types/jest/-/jest-27.5.2.tgz#ec49d29d926500ffb9fd22b84262e862049c026c"
--  integrity sha512-mpT8LJJ4CMeeahobofYWIjFo0xonRS/HfxnVEPMPFSQdGUt1uHCnoPT7Zhb+sjDU2wz0oKV0OLUR0WzrHNgfeA==
-+"@types/istanbul-lib-coverage@*", "@types/istanbul-lib-coverage@^2.0.6":
-+  version "2.0.6"
-+  resolved "https://registry.yarnpkg.com/@types/istanbul-lib-coverage/-/istanbul-lib-coverage-2.0.6.tgz#7739c232a1fee9b4d3ce8985f314c0c6d33549d7"
-+  integrity sha512-2QF/t/auWm0lsy8XtKVPG19v3sSOQlJe/YHZgfjb/KBBHOGSV+J2q/S671rcq9uTBrLAXmZpqJiaQbMT+zNU1w==
-+
-+"@types/istanbul-lib-report@*":
-+  version "3.0.3"
-+  resolved "https://registry.yarnpkg.com/@types/istanbul-lib-report/-/istanbul-lib-report-3.0.3.tgz#53047614ae72e19fc0401d872de3ae2b4ce350bf"
-+  integrity sha512-NQn7AHQnk/RSLOxrBbGyJM/aVQ+pjj5HCgasFxc0K/KhoATfQ/47AyUl15I2yBUpihjmas+a+VJBOqecrFH+uA==
+-"@auth0/auth0-spa-js@^2.7.0":
+-  version "2.8.0"
+-  resolved "https://registry.yarnpkg.com/@auth0/auth0-spa-js/-/auth0-spa-js-2.8.0.tgz#57710061791fc470d8d02421a8f246c477b59621"
+-  integrity sha512-Lu3dBius0CMRHNAWtw/RyIZH0b5B4jV9ZlVjpp5s7A11AO/XyABkNl0VW7Cz5ZHpAkXEba1CMnkxDG1/9LNIqg==
++"@auth0/auth0-react@^2.31.0":
++  version "2.31.0"
++  resolved "https://registry.yarnpkg.com/@auth0/auth0-react/-/auth0-react-2.31.0.tgz#e5395eba37bf0dae6908e693d7c70493b84f0ba3"
++  integrity sha512-5zjM9434fgZ/loFK3g/qBPqnuloqhAJ8QoxXybyAAfarTj1JpW2mr1AiPsmwiIJ4IXIgVZIbT0llRtI3r6s/xA==
    dependencies:
--    jest-matcher-utils "^27.0.0"
--    pretty-format "^27.0.0"
-+    "@types/istanbul-lib-coverage" "*"
+-    browser-tabs-lock "^1.2.15"
++    "@auth0/auth0-spa-js" "^2.31.0"
 +
++"@auth0/auth0-spa-js@^2.31.0":
++  version "2.31.0"
++  resolved "https://registry.yarnpkg.com/@auth0/auth0-spa-js/-/auth0-spa-js-2.31.0.tgz#357cfd79241a903e46b5eb1bb507c183eb7d2b47"
++  integrity sha512-/9HaDEuJtOm15IB1EyXMyvYr1b2IMzg6TvnVKgB0B592h9or2SH9/6w4vJnR2NkKoKYLk7aL9fQrTVIfHhHSNQ==
++  dependencies:
++    "@auth0/auth0-auth-js" "^1.17.0"
++    browser-tabs-lock "^1.3.0"
+     dpop "^2.1.1"
+     es-cookie "~1.3.2"
+ 
+@@ -2760,7 +2769,7 @@ brace-expansion@>=5.0.12, brace-expansion@^5.0.12:
+   dependencies:
+     balanced-match "^4.0.2"
+ 
+-browser-tabs-lock@^1.2.15:
++browser-tabs-lock@^1.3.0:
+   version "1.3.0"
+   resolved "https://registry.yarnpkg.com/browser-tabs-lock/-/browser-tabs-lock-1.3.0.tgz#4c0381b47b55cd29feaaea5846b7bb97aac76053"
+   integrity sha512-g6nHaobTiT0eMZ7jh16YpD2kcjAp+PInbiVq3M1x6KKaEIVhT4v9oURNIpZLOZ3LQbQ3XYfNhMAb/9hzNLIWrw==
+@@ -4325,6 +4334,11 @@ jest-util@30.5.1:
+     graceful-fs "^4.2.11"
+     picomatch "^4.0.3"
+ 
++jose@^6.0.8, jose@^6.2.18:
++  version "6.3.0"
++  resolved "https://registry.yarnpkg.com/jose/-/jose-6.3.0.tgz#2dfa63a74d88131f4a0ff1db641422e7fd733d74"
++  integrity sha512-LlJZRLi7aBKfJWPFaikQ28HrxWWDU6a0j6zW0L/N+4rpZ5zdTWuf6QlBwGlsJufZuh/rajqt1Hx4JIZ6LaSqFg==
 +
+ jotai-apollo@^0.2.1:
+   version "0.2.1"
+   resolved "https://registry.yarnpkg.com/jotai-apollo/-/jotai-apollo-0.2.1.tgz#50e5c6a2b99ca1cfe5f67cdeabc6f0c6a0076f1d"
+@@ -5243,6 +5257,11 @@ nyc@^18.0.0:
+     test-exclude "^8.0.0"
+     yargs "^15.0.2"
+ 
++oauth4webapi@^3.8.9:
++  version "3.8.9"
++  resolved "https://registry.yarnpkg.com/oauth4webapi/-/oauth4webapi-3.8.9.tgz#5e7a88d84108dc179240bbdc39e42c1ce0d18ab6"
++  integrity sha512-gyn4jpaxyYFm1epl3mwqc1sFShLjT9eq/63JW+Nvk286Lz6FC72pVv/SyhJHxo+sQiHEcjIHs4TtFKX/+Md07A==
++
+ object-assign@^4.1.0, object-assign@^4.1.1:
+   version "4.1.1"
+   resolved "https://registry.yarnpkg.com/object-assign/-/object-assign-4.1.1.tgz#2109adc7965887cfc05cbbd442cac8bfbb360863"
+@@ -5253,6 +5272,14 @@ obug@^3.0.0:
+   resolved "https://registry.yarnpkg.com/obug/-/obug-3.0.0.tgz#2ddfc17d1c1dd8c825eebd127099da307c919299"
+   integrity sha512-5vvB5+W7ePv+p3uqxi+RcW1XAzLW0/hxt3/4X4Lc4qHudzOhmBiBwOY6DRob4WnanAEGvNcLjF+KNOufrUoEQw==
+ 
++openid-client@^6.8.0:
++  version "6.9.1"
++  resolved "https://registry.yarnpkg.com/openid-client/-/openid-client-6.9.1.tgz#7dc06596d0d2f51fc492769fa0201b8849131206"
++  integrity sha512-wysSRjtNRRpu1S/HCVaQ7LRPSNc42lhS1szB1SihVTcA2kAarpzKyvAd+sjFX41ky7iDblGerORC8ASwpt3zqA==
++  dependencies:
++    jose "^6.2.18"
++    oauth4webapi "^3.8.9"
++
+ optimism@^0.18.0:
+   version "0.18.1"
+   resolved "https://registry.yarnpkg.com/optimism/-/optimism-0.18.1.tgz#5cf16847921413dbb0ac809907370388b9c6335f"
+```
+
+---
+
+### Incident Patch 2: `e9cedfc2` (2026-12-20)
+**Commit Message**: fix(deps): bump tabula-razer from 0.1.0b2 to 0.1.0b3 (#2637)
+
+* fix(deps): bump tabula-razer from 0.1.0b2 to 0.1.0b3
+
+Bumps [tabula-razer](https://github.com/Open-Source-Legal/tabula-razer) from 0.1.0b2 to 0.1.0b3.
+- [Release notes](https://github.com/Open-Source-Legal/tabula-razer/releases)
+- [Commits](https://github.com/Open-Source-Legal/tabula-razer/compare/v0.1.0b2...v0.1.0b3)
+
+---
+updated-dependencies:
+- dependency-name: tabula-razer
+  dependency-version: 0.1.0b3
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+
+* Bump tabula-razer pre-commit hook pin to 0.1.0b3
+
+* Format test_ingestion_readiness with black
+
+* Fix tests for multi-part extract prompts and sanitized embeddings errors
+
+* Adapt extract prompt tests to split document/question messages
+
+---------
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Co-authored-by: Claude <[REDACTED_EMAIL]>
+
+**File**: `.pre-commit-config.yaml` (modified, +1/-1)
+```diff
+@@ -154,7 +154,7 @@ repos:
+           # 2026-05-12). Keep this extras list in lockstep with base.txt.
+           - pydantic-ai-slim[openai,anthropic,google]>=1.107.7,<2
+           # Shared extraction core imported during Django setup. Match requirements/base.txt.
+-          - tabula-razer==0.1.0b2
++          - tabula-razer==0.1.0b3
+           # Ingestion pipeline library. Match requirements/base.txt.
+           - doc-chipper==0.3.1
+           # The shared data model types. Match requirements/base.txt.
+```
+
+**File**: `opencontractserver/tests/cell_model.py` (modified, +11/-3)
+```diff
+@@ -22,13 +22,21 @@ def cell_answer(answer):
+     """Answer from the actual user prompt, through the engine's output tool."""
+ 
+     def respond(messages, info):
+-        prompt = next(
+-            part.content
++        texts = [
++            (
++                part.content
++                if isinstance(part.content, str)
++                else "".join(c for c in part.content if isinstance(c, str))
++            )
+             for message in messages
+             if isinstance(message, ModelRequest)
+             for part in message.parts
+             if isinstance(part, UserPromptPart)
+-        )
++        ]
++        # The engine sends the document and the question as separate user
++        # messages (the document ends at a cache point). Present the question
++        # first, then the document, so tests can match on either.
++        prompt = "\n\n".join([texts[-1], *texts[:-1]])
+         return ModelResponse(
+             parts=[
+                 ToolCallPart(info.output_tools[0].name, {"response": answer(prompt)})
+```
+
+**File**: `opencontractserver/tests/test_extract_prompt_wiring.py` (modified, +4/-2)
+```diff
+@@ -152,7 +152,9 @@ def test_fence_breakout_in_column_field_is_escaped(self):
+ 
+     def test_untrusted_notice_added_once_with_constraints_and_full_text(self):
+         # Column has constraints AND the (short) document text is injected: the
+-        # untrusted-content notice must appear exactly once, not duplicated.
++        # untrusted-content notice must appear exactly once per prompt message
++        # (the document message and the question message), never duplicated
++        # within one.
+         col = Column.objects.create(
+             name="c_both",
+             fieldset=self.fieldset,
+@@ -162,7 +164,7 @@ def test_untrusted_notice_added_once_with_constraints_and_full_text(self):
+             creator=self.user,
+         )
+         prompt = self._capture_prompt(col)
+-        self.assertEqual(prompt.count(UNTRUSTED_CONTENT_NOTICE), 1)
++        self.assertEqual(prompt.count(UNTRUSTED_CONTENT_NOTICE), 2)
+         self.assertIn("SENTINEL_BOTH", prompt)
+         self.assertIn("indemnify and hold harmless", prompt)
+ 
+```
+
+**File**: `requirements/base.txt` (modified, +1/-1)
+```diff
+@@ -72,7 +72,7 @@ openai>=3.62.2,<4  # https://github.com/openai/openai-python (pydantic-ai 1.x re
+ # reports it as ``resolution-too-deep`` rather than a conflict.
+ pydantic-ai-slim[openai,anthropic,google]>=1.107.11,<2  # see issue #1451 before bumping the upper bound
+ # Shared extraction core. Keep this release in sync with the mypy hook.
+-tabula-razer==0.1.0b2
++tabula-razer==0.1.0b3
+ # The ingestion pipeline as a library: the in-tree parsers, converter,
+ # thumbnailers and outline enricher are adapters over it
+ # (docs/pipelines/doc_chipper.md). Keep this release in sync with the mypy hook.
+```
+
+---
+
+### Incident Patch 3: `c47c02c9` (2026-12-20)
+**Commit Message**: Require explicit Relay policies and test nested visibility (#2679)
+
+Deny connections and foreign keys that lack a matching policy and test registry coverage. Cover nested private sources, action results, messages, assignments and version history. Check relationship direction, structural cards, aggregate counts and the query cost of projecting creation rights.
+
+**File**: `config/graphql/core/relay.py` (modified, +9/-36)
+```diff
+@@ -160,12 +160,12 @@ def visible_model_queryset(queryset: QuerySet, info: Any) -> QuerySet:
+ 
+ 
+ def apply_type_get_queryset(type_name: str, queryset: Any, info: Any) -> Any:
+-    """Apply the registered per-type ``get_queryset`` hook (graphene-django's
+-    ``DjangoObjectType.get_queryset``) if one exists."""
++    """Every model connection must explicitly declare how its rows are authorized."""
+     entry = _TYPE_REGISTRY.get(type_name)
+-    if entry is not None and entry.get_queryset is not None:
+-        return entry.get_queryset(queryset, info)
+-    return queryset
++    if entry is None or entry.get_queryset is None or entry.model is not queryset.model:
++        logger.error("Missing or mismatched queryset policy for %s", type_name)
++        return queryset.none()
++    return entry.get_queryset(queryset, info)
+ 
+ 
+ # --------------------------------------------------------------------------- #
+@@ -195,30 +195,8 @@ def get_node_from_global_id(
+ ) -> Any:
+     """Relay node fetch matching graphene-django's ``relay.Node.Field``.
+ 
+-    Mirrors ``graphene_django.types.DjangoObjectType.get_node`` semantics —
+-    the resolver graphene used for every ``relay.Node.Field(XType)`` in the
+-    old schema:
+-
+-    * A type with a **custom ``get_node`` hook** (registered from a graphene
+-      ``get_node`` override — e.g. ``CorpusType`` which ported
+-      ``OpenContractsNode``'s permission-aware fetch, or ``ExtractType`` /
+-      ``AnalysisType`` / ``ConversationType``) uses that hook.
+-    * Otherwise the DEFAULT path applies the type's registered
+-      ``get_queryset`` (the permission filter for types that define one; the
+-      identity manager for types that don't) and fetches by pk — **exactly**
+-      graphene-django's ``cls.get_queryset(model._default_manager, info)
+-      .get(pk=id)``. This is deliberately NOT a blanket
+-      ``BaseService.get_or_none``: graphene left types WITHOUT a
+-      ``get_queryset`` resolving unfiltered by pk here, with per-field
+-      resolvers enforcing visibility, and over-filtering this path silently
+-      changed that contract (issue surfaced by
+-      ``test_mentions.test_permission_enforcement_corpus``). Types whose
+-      *singular* ``xxx(id:)`` lookup must stay permission-scoped instead
+-      register an explicit ``get_node`` hook (the first bullet) — e.g.
+-      ``MessageType`` now routes ``chatMessage(id:)`` through
+-      ``BaseService.get_or_none`` (``_get_node_MessageType``), closing a
+-      pre-existing unfiltered-``.get(pk)`` IDOR; ``test_singular_node_idor``
+-      asserts every model-backed singular target carries such a hook.
++    A custom node policy takes precedence. Otherwise use exactly the same
++    visibility scope as connections. Missing policies deny access.
+ 
+     Returns the instance, or raises the model's ``DoesNotExist`` with a
+     unified (IDOR-safe) message. Malformed pks (a global id passed where a
+@@ -650,10 +628,7 @@ def resolve_visible_fk(
+         return None
+     entry = _TYPE_REGISTRY.get(node_type_name)
+     if entry is None or entry.model is None:
+-        # Unregistered / non-model target — fall back to the plain attribute.
+-        return getattr(
+-            root, fk_id_attr[:-3] if fk_id_attr.endswith("_id") else fk_id_attr, None
+-        )
++        return None
+     try:
+         if entry.get_node_for_fk is not None:
+             # FK-traversal-specific hook — safe to cache per-request even
+@@ -670,8 +645,6 @@ def resolve_visible_fk(
+                 node_type_name, entry.model._default_manager.get_queryset(), info
+             )
+             return queryset.filter(pk=fk_pk).first()
+-        # No visibility hook on the target — parity with graphene's unfiltered
+-        # default resolver.
+-        return entry.model._default_manager.filter(pk=fk_pk).first()
++        return None
+     except (ValueError, TypeError, OverflowError):
+         return None
+```
+
+**File**: `opencontractserver/tests/permissioning/test_nested_document_visibility.py` (modified, +318/-1)
+```diff
+@@ -8,19 +8,31 @@
+ 
+ from config.graphql.schema import schema
+ from opencontractserver.agents.models import AgentActionResult
++from opencontractserver.analyzer.models import Analysis, Analyzer
+ from opencontractserver.annotations.models import (
+     DOC_TYPE_LABEL,
+     Annotation,
+     AnnotationLabel,
+     Relationship,
++    StructuralAnnotationSet,
++)
++from opencontractserver.conversations.models import (
++    ChatMessage,
++    Conversation,
++    ConversationTypeChoices,
+ )
+ from opencontractserver.corpuses.models import Corpus, CorpusAction, CorpusActionTrigger
+ from opencontractserver.documents.models import (
+     Document,
++    DocumentAnalysisRow,
+     DocumentPath,
++    DocumentRelationship,
+ )
++from opencontractserver.extracts.models import Column, Datacell, Extract, Fieldset
++from opencontractserver.feedback.models import UserFeedback
++from opencontractserver.research.models import ResearchReport
+ from opencontractserver.types.enums import PermissionTypes as P
+-from opencontractserver.users.models import User
++from opencontractserver.users.models import Assignment, User
+ from opencontractserver.utils.ids import to_global_id
+ from opencontractserver.utils.permissioning import set_permissions_for_obj_to_user
+ 
+@@ -71,6 +83,77 @@ def document(self, fields):
+             c=self.c,
+         )["document"]
+ 
++    def sources(self):
++        analyzer = Analyzer.objects.create(
++            id="nested", creator=self.owner, task_name="test.task"
++        )
++        analysis = Analysis.objects.create(
++            creator=self.owner, analyzer=analyzer, analyzed_corpus=self.corpus
++        )
++        analysis.analyzed_documents.add(self.doc)
++        extract = Extract.objects.create(
++            creator=self.owner,
++            corpus=self.corpus,
++            name="Private",
++            fieldset=Fieldset.objects.create(name="Fields", creator=self.owner),
++        )
++        extract.documents.add(self.doc)
++        return analysis, extract
++
++    def test_nested_sources_rows_cells_and_full_source_list(self):
++        analysis, extract = self.sources()
++        row = DocumentAnalysisRow.objects.create(
++            document=self.doc, analysis=analysis, creator=self.owner
++        )
++        cell = Datacell.objects.create(
++            creator=self.owner,
++            document=self.doc,
++            extract=extract,
++            column=Column.objects.create(
++                creator=self.owner,
++                fieldset=extract.fieldset,
++                query="field",
++                output_type="str",
++            ),
++            data_definition="str",
++        )
++        cell.sources.add(
++            Annotation.objects.create(
++                document=self.doc,
++                corpus=self.corpus,
++                annotation_label=self.label,
++                creator=self.owner,
++                created_by_analysis=analysis,
++            )
++        )
++        fields = """
++            includedInAnalyses { totalCount }
++            extracts { totalCount }
++            rows { totalCount edges { node { id } } }
++            extractedDatacells { totalCount edges { node { fullSourceList { id } } } }
++        """
++        for field in self.document(fields).values():
++            self.assertEqual(field["totalCount"], 0)
++
++        self.grant(self.doc)
++        self.grant(cell)
++        self.grant(row)
++        self.assertEqual(self.document(fields)["extractedDatacells"]["totalCount"], 0)
++        self.assertEqual(self.document(fields)["rows"]["totalCount"], 0)
++        self.grant(extract)
++        doc = self.document(fields)
++        self.assertEqual(doc["extracts"]["totalCount"], 1)
++        self.assertEqual(
++            doc["extractedDatacells"]["edges"][0]["node"]["fullSourceList"], []
++        )
++        self.grant(analysis)
++        doc = self.document(fields)
++        for field in doc.values():
++            self.assertEqual(field["totalCount"], 1)
++        self.assertEqual(
++            len(doc["extractedDatacells"]["edges"][0]["node"]["fullSourceList"]), 1
++        )
++
+     def test_action_result_does_not_disclose_private_configuration(self):
+         action = CorpusAction.objects.create(
+             creator=self.owner,
+@@ -89,6 +172,104 @@ def test_action_result_does_not_disclose_private_configuration(self):
+         result = self.document(fields)["agentActionResults"]["edges"]
+         self.assertEqual(result[0]["node"]["corpusAction"]["name"], "Private")
+ 
++    def test_action_rows_require_document_and_source_access(self):
++        analysis, _ = self.sources()
++        row = DocumentAnalysisRow.objects.create(
++            creator=self.owner, document=self.doc, analysis=analysis
++        )
++        self.grant(analysis)
++        query = """query($d:ID!, $c:ID!) {
++            documentCorpusActions(documentId:$d, corpusId:$c) { analysisRows { id } }
++        }"""
++        data = self.query(query, d=self.d, c=self.c)
++        self.assertEqual(data["documentCorpusActions"]["analysisRows"], [])
++     
+```
+
+**File**: `opencontractserver/tests/test_coverage_core_relay.py` (modified, +31/-20)
+```diff
+@@ -21,14 +21,13 @@
+   and the invalid-filterset-data path.
+ * ``resolve_django_list`` — the per-type visibility hook applied to a list
+   field's queryset.
+-* The two remaining ``resolve_visible_fk`` branches: an unregistered target
+-  type (falls back to the plain attribute) and a registered-but-hookless
+-  target type (falls back to the target model's unfiltered manager).
++* Unregistered and unguarded foreign keys fail closed.
+ """
+ 
+ from __future__ import annotations
+ 
+ from typing import Any
++from unittest.mock import patch
+ 
+ from django.core.exceptions import ValidationError
+ from django.test import TestCase
+@@ -41,6 +40,7 @@
+     _resolve_page_count,
+     _resolve_total_count,
+     get_node_from_global_id,
++    get_registry_entry,
+     make_connection_types,
+     resolve_django_connection,
+     resolve_django_list,
+@@ -64,10 +64,6 @@
+ from opencontractserver.utils.ids import offset_to_cursor, to_global_id
+ from opencontractserver.utils.permissioning import set_permissions_for_obj_to_user
+ 
+-# A name deliberately absent from the type registry, used whenever a test
+-# wants ``apply_type_get_queryset`` to take its identity no-op path instead
+-# of engaging a real type's permission filter (i.e. to isolate the relay/
+-# pagination arithmetic from permission-filtering concerns).
+ _UNREGISTERED_TYPE_NAME = "CoverageUnregisteredNodeType"
+ 
+ 
+@@ -297,6 +293,18 @@ def setUpTestData(cls) -> None:
+     def _ordered_queryset(self):
+         return Corpus.objects.filter(pk__in=[c.pk for c in self.corpora]).order_by("id")
+ 
++    def test_missing_or_mismatched_connection_policy_denies_rows(self) -> None:
++        for name in (_UNREGISTERED_TYPE_NAME, "UserType"):
++            with self.subTest(name=name), self.assertLogs(level="ERROR"):
++                result = resolve_django_connection(
++                    resolved=self._ordered_queryset(),
++                    info=_Info(self.owner),
++                    args={},
++                    node_type_name=name,
++                )
++                self.assertEqual(result.edges, [])
++                self.assertEqual(result.length, 0)
++
+     def test_offset_and_after_cursor_combine_for_pagination(self) -> None:
+         """graphene-django's 1-based ``offset`` argument composes with an
+         ``after`` cursor rather than replacing it — resuming from
+@@ -306,7 +314,7 @@ def test_offset_and_after_cursor_combine_for_pagination(self) -> None:
+             resolved=self._ordered_queryset(),
+             info=_Info(self.owner),
+             args={"offset": 2, "after": offset_to_cursor(0)},
+-            node_type_name=_UNREGISTERED_TYPE_NAME,
++            node_type_name="CorpusType",
+         )
+         returned_ids = [edge.node.id for edge in result.edges]
+         self.assertEqual(returned_ids, ordered_ids[3:])
+@@ -317,7 +325,7 @@ def test_last_argument_within_max_limit_is_honoured(self) -> None:
+             resolved=self._ordered_queryset(),
+             info=_Info(self.owner),
+             args={"last": 3},
+-            node_type_name=_UNREGISTERED_TYPE_NAME,
++            node_type_name="CorpusType",
+             max_limit=10,
+         )
+         returned_ids = [edge.node.id for edge in result.edges]
+@@ -332,7 +340,7 @@ def test_last_argument_beyond_max_limit_raises(self) -> None:
+                 resolved=self._ordered_queryset(),
+                 info=_Info(self.owner),
+                 args={"last": 999},
+-                node_type_name=_UNREGISTERED_TYPE_NAME,
++                node_type_name="CorpusType",
+                 max_limit=10,
+             )
+ 
+@@ -431,21 +439,24 @@ class ResolveVisibleFkFallbackTests(TestCase):
+     def setUpTestData(cls) -> None:
+         cls.owner = User.objects.create_user(username="rvfft_owner", password="pw")
+ 
+-    def test_unregistered_target_type_falls_back_to_the_plain_attribute(
++    def test_unregistered_target_type_denies_access(
+         self,
+     ) -> None:
+         row = _Row(foo_id=123, foo="plain-attribute-value")
+         result = resolve_visible_fk(
+             row, _Info(self.owner), "foo_id", "TotallyUnregisteredFkNodeType"
+         )
+-        self.assertEqual(result, "plain-attribute-value")
++        self.assertIsNone(result)
+ 
+-    def test_registered_target_without_visibility_hooks_uses_default_manager(
+-        self,
+-    ) -> None:
+-        """``UserType`` is registered (so the FK isn't simply left alone)
+-        but declares no ``get_queryset``/``get_node``/``get_node_for_fk`` —
+-        parity with graphene's unfiltered default FK resolver."""
++    def test_registered_target_without_visibility_hooks_denies_access(self) -> None:
+         row = _Row(creator_id=self.owner.pk)
+-        result = resolve_visible_fk(row, _Info(self.owner), "creator_id", "UserType")
+-        self.assertEqual(result, self.owner)
++        entry = get_registry_entry("UserType")
++        assert entry is not None
++        with patch.object(entry, "get_queryset", None):
++            self.assertIsNone(
++                resolve_visible_fk(row,
+```
+
+**File**: `opencontractserver/tests/test_singular_node_idor.py` (modified, +57/-28)
+```diff
+@@ -1,23 +1,7 @@
+-"""Regression guard for the singular ``<entity>(id:)`` IDOR bug class.
+-
+-During the graphene→strawberry migration, several top-level singular
+-"fetch one object by global Relay ID" query fields were ported to call
+-``config.graphql.core.relay.get_node_from_global_id(...)``. That helper,
+-when the target type is registered WITHOUT a ``get_node`` / ``get_queryset``
+-hook, falls back to an UNFILTERED ``model._default_manager.get(pk=...)`` —
+-so any caller (even anonymous) could fetch a private object by forging its
+-global id (``base64("MessageType:<id>")``, trivially guessable).
+-
+-The graphene originals filtered these through
+-``BaseService.get_or_none`` / ``filter_visible`` (or a service). This test
+-pins the fix mechanically: EVERY type resolved via
+-``get_node_from_global_id`` must carry a permission-aware registry hook, so
+-a future ported/added singular resolver cannot silently reintroduce the
+-unfiltered path.
+-
+-It also exercises the runtime path for a representative, easy-to-fixture
+-type (``UserExport`` via ``userexport(id:)``) to prove a non-owner is
+-actually denied.
++"""Ensure every model-backed Relay lookup has a visibility policy.
++
++Unregistered policies deny access at runtime. Detect missing registrations
++when adding a connection or a singular lookup.
+ """
+ 
+ from __future__ import annotations
+@@ -53,10 +37,21 @@ def _types_resolved_via_node_fallback() -> set[str]:
+ 
+ 
+ class SingularNodeIDORStructureTests(TestCase):
++    def test_every_connection_target_has_queryset_policy(self) -> None:
++        targets = {
++            name
++            for path in _GRAPHQL_DIR.glob("*.py")
++            for name in re.findall(r'\bnode_type_name="(\w+)"', path.read_text())
++        }
++        self.assertIn("MessageType", targets)
++        for name in sorted(targets):
++            with self.subTest(type=name):
++                entry = get_registry_entry(name)
++                if entry and entry.model:
++                    self.assertIsNotNone(entry.get_queryset)
++
+     def test_every_get_node_target_has_permission_hook(self) -> None:
+-        """No singular by-ID query may resolve through the unfiltered
+-        ``get_node_from_global_id`` fallback — each target type must register a
+-        ``get_node`` or ``get_queryset`` hook (the permission boundary)."""
++        """Each singular lookup must declare a node or queryset policy."""
+         offenders = []
+         targets = _types_resolved_via_node_fallback()
+         # Sanity: the scan must actually find the singular resolvers.
+@@ -72,11 +67,7 @@ def test_every_get_node_target_has_permission_hook(self) -> None:
+         self.assertEqual(
+             offenders,
+             [],
+-            "Singular by-ID query fields resolve these model-backed types via "
+-            "get_node_from_global_id with NO permission hook, so "
+-            "get_node_from_global_id falls back to an UNFILTERED .get(pk=) — an "
+-            "IDOR. Give each a get_node/get_queryset hook mirroring the graphene "
+-            f"resolver (BaseService.get_or_none / filter_visible): {offenders}",
++            f"Missing get_node/get_queryset policy on {offenders}",
+         )
+ 
+ 
+@@ -91,6 +82,44 @@ def setUpTestData(cls) -> None:
+         cls.attacker = User.objects.create_user(username="attacker", password="pw")
+         cls.export = UserExport.objects.create(creator=cls.owner, name="private export")
+ 
++    def test_connection_rejects_unknown_or_mismatched_model_policy(self):
++        from types import SimpleNamespace
++
++        from config.graphql.core.relay import apply_type_get_queryset
++
++        info = SimpleNamespace(context=SimpleNamespace(user=self.owner))
++        rows = UserExport.objects.filter(pk=self.export.pk)
++        self.assertTrue(rows.exists())
++        for name in ("UnknownType", "DocumentType"):
++            with self.subTest(name=name), self.assertNumQueries(0):
++                scoped = apply_type_get_queryset(name, rows, info)
++                self.assertFalse(scoped.exists())
++
++    def test_unregistered_reference_cannot_fall_back_to_cached_relation(self):
++        from types import SimpleNamespace
++
++        from config.graphql.core.relay import resolve_visible_fk
++
++        info = SimpleNamespace(context=SimpleNamespace(user=self.attacker))
++        row = SimpleNamespace(export_id=self.export.pk, export=self.export)
++        with self.assertNumQueries(0):
++            self.assertIsNone(resolve_visible_fk(row, info, "export_id", "UnknownType"))
++
++    def test_model_registration_alone_does_not_authorize_node_or_reference(self):
++        from types import SimpleNamespace
++        from unittest.mock import patch
++
++        from config.graphql.core import relay
++
++        name = "UnscopedExport"
++        entry = relay.TypeRegistryEntry(name, object, UserExport)
++        info = SimpleNamespace(context=SimpleNamespace(user=self.owner))
++        row = SimpleNamespace(export_id=self.export.pk)
++        with patch.dict(relay._TYPE_REGISTRY, {name:
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2648** (2026-12-11): Take the data model's JSON types from contract-data-model (@JSv4)
-- **PR #2647** (2026-12-09): Confine Tabula Razer imports to a named seam and pin what the server shares (@JSv4)
-- **PR #2646** (2026-12-10): fix(deps): bump @types/jest from 27.5.2 to 30.0.0 in /frontend (@dependabot[bot])
-- **PR #2634** (2026-12-07): Pin first-party packages exactly and guard the rule (@JSv4)
-- **PR #2633** (2026-12-06): Clean up after the Doc Chipper adoption and move to 0.3.1 (@JSv4)
-- **PR #2632** (2026-12-06): Run the converter, thumbnailers and outline enricher on Doc Chipper (@JSv4)
+- **PR #2687** (2026-12-20): Move the CLA check off pull_request_target so it runs again (@JSv4)
+- **PR #2686** (2026-12-20): Check service boundaries and document the rollout (@JSv4)
+- **PR #2685** (2026-12-20): Use server permissions in the viewer and handle hidden references (@JSv4)
+- **PR #2684** (2026-12-20): Recheck corpus action scope when workers execute (@JSv4)
+- **PR #2683** (2026-12-20): Validate corpus action configuration and dispatch (@JSv4)
+- **PR #2682** (2026-12-20): Validate extract edits, uploads and queued processing (@JSv4)
 
 ---
 
@@ -1688,13 +2310,13 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): bump @types/jest from 27.5.2 to 30.0.0 in /frontend
+## X. deps): bump @auth0/auth0-react from 2.8.0 to 2.31.0 in /frontend
 
 **RULE**:
 When implementing operations in `frontend/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Open-Source-Legal/OpenContracts. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d4bf8eb5`: deps): bump @types/jest from 27.5.2 to 30.0.0 in /frontend. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a7a291af`: deps): bump @auth0/auth0-react from 2.8.0 to 2.31.0 in /frontend. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `frontend/package.json`.
@@ -1702,14 +2324,14 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-    "@types/jest": "^30.0.0",
+    "@auth0/auth0-react": "^2.31.0",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-    "@types/jest": "^27.0.3",
+    "@auth0/auth0-react": "^2.3.0",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d4bf8eb5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a7a291af` are properly handled with clean fallback behavior.

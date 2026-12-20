@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T13:45:40.403Z",
+  "last_updated": "2026-12-20T14:04:12.307Z",
   "directives": [
     {
       "id": "CD-001",
@@ -169961,11 +169961,11 @@
       "staged_date": "2026-12-20"
     },
     {
-      "id": "CD-EOBL",
+      "id": "CD-2IAD",
       "directive_title": "give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "source_repo": "ZSeven-W/op-studio",
-      "source_commit": "a05cbad4",
-      "staged_file": "11_INBOX/candidate-directives/CD-EOBL-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "source_commit": "cc491efb",
+      "staged_file": "11_INBOX/candidate-directives/CD-2IAD-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "status": "STAGED_FOR_REVIEW",
       "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
       "date_staged": "2026-12-20",
@@ -169983,11 +169983,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-S2AK",
+      "id": "CD-2Z97",
       "directive_title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
-      "source_repo": "zseven-w-op-studio-learnings",
+      "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-S2AK-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-2Z97-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-20",
@@ -171746,6 +171746,57 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-C6B09A-zilencer-fix-500-for-test-notifications-.md",
       "staged_date": "2026-12-20"
+    },
+    {
+      "id": "CD-2X03",
+      "directive_title": "Comparison pages, AI chat guides, brand facts and a README that sells",
+      "source_repo": "kokonut-labs-kokonutui-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-2X03-comparison-pages-ai-chat-guides-brand-facts-and-a-readme-that-sells.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-20",
+      "domain_letter": "E"
+    },
+    {
+      "id": "CD-2NFA",
+      "directive_title": "bump @auth0/auth0-react from 2.8.0 to 2.31.0 in /frontend",
+      "source_repo": "Open-Source-Legal/OpenContracts",
+      "source_commit": "e9cedfc2",
+      "staged_file": "11_INBOX/candidate-directives/CD-2NFA-bump-auth0-auth0-react-from-2-8-0-to-2-31-0-in-frontend.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-20",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-REV-F73D8A",
+      "directive_title": "Comparison pages, AI chat guides, brand facts and a README that sells",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "kokonut-labs-kokonutui",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F73D8A-comparison-pages-ai-chat-guides-brand-fa.md",
+      "staged_date": "2026-12-20"
+    },
+    {
+      "id": "CD-REV-CC05B2",
+      "directive_title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-CC05B2-agent-give-the-darwin-x64-plugin-smoke-a.md",
+      "staged_date": "2026-12-20"
+    },
+    {
+      "id": "CD-34WI",
+      "directive_title": "deps): bump @auth0/auth0-react from 2.8.0 to 2.31.0 in /frontend",
+      "source_repo": "open-source-legal-opencontracts-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-34WI-deps-bump-auth0-auth0-react-from-2-8-0-to-2-31-0-in-frontend.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-20",
+      "domain_letter": "I"
     }
   ]
 }

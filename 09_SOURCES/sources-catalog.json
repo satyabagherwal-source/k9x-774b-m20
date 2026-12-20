@@ -5250,14 +5250,14 @@
     "learningId": "learn-github-gitui-org-gitui"
   },
   "zseven-w-openpencil": {
-    "repository": "ZSeven-W/openpencil",
+    "repository": "ZSeven-W/op-studio",
     "platform": "github",
     "sourceUrl": "https://github.com/ZSeven-W/openpencil",
-    "sourceVersion": "1c2fdf00",
+    "sourceVersion": "cc491efb",
     "license": "MIT",
-    "contentHash": "097245f3a54e4ca3148e46cda120d4472f70cba2486188a2bd65ee5485c7be20",
-    "lastHarvestedAt": "2026-12-17T03:28:56.624Z",
-    "learningId": "learn-github-zseven-w-openpencil"
+    "contentHash": "f80998577def9b5f209eefaf7985067445cfe3df17eb32f0c31985c3e38ed20f",
+    "lastHarvestedAt": "2026-12-20T14:03:42.441Z",
+    "learningId": "learn-github-zseven-w-op-studio"
   },
   "diggerhq-digger": {
     "repository": "diggerhq/digger",
@@ -6323,10 +6323,10 @@
     "repository": "Open-Source-Legal/OpenContracts",
     "platform": "github",
     "sourceUrl": "https://github.com/Open-Source-Legal/OpenContracts",
-    "sourceVersion": "5ae9e6d9",
+    "sourceVersion": "e9cedfc2",
     "license": "MIT",
-    "contentHash": "e94b61303459688bf997afe229e518b9070cb8eb22ac85d263f5e0fa9835d528",
-    "lastHarvestedAt": "2026-12-12T10:30:39.859Z",
+    "contentHash": "589de96fe31aacef61cf9f7fe7ba80823a5a69236ea58f50e5ab41b164de8a03",
+    "lastHarvestedAt": "2026-12-20T14:03:49.149Z",
     "learningId": "learn-github-open-source-legal-opencontracts"
   },
   "fastapi-fastapi": {
@@ -15198,5 +15198,15 @@
     "contentHash": "571da4b4716c52d719ac1cd5b0d5b5a492a0f896be887befb1bc55184d42396d",
     "lastHarvestedAt": "2026-12-20T11:14:40.128Z",
     "learningId": "learn-huggingface-meta-models-muse-glimmer-1-5-30b-gguf"
+  },
+  "kokonut-labs-kokonutui": {
+    "repository": "kokonut-labs/kokonutui",
+    "platform": "github",
+    "sourceUrl": "https://github.com/kokonut-labs/kokonutui",
+    "sourceVersion": "1c6d951a",
+    "license": "MIT",
+    "contentHash": "509cd2999fb9b329f739d4e1cd4fb53ffda54556143cb6a99dd3e057697efe17",
+    "lastHarvestedAt": "2026-12-20T14:03:34.111Z",
+    "learningId": "learn-github-kokonut-labs-kokonutui"
   }
 }

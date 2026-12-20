@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-20T13:27:29.485Z",
+  "updated_at": "2026-12-20T14:04:11.566Z",
   "stats": {
-    "total_discovered": 20749,
-    "approved_pending_harvest": 19747,
+    "total_discovered": 20797,
+    "approved_pending_harvest": 19795,
     "harvested_count": 0,
     "rejected_count": 1002,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19701,
+      "COMMUNITY_AND_EXPERT": 19749,
       "OFFICIAL_DOCUMENTATION": 605,
       "STANDARDS_AND_SPECIFICATIONS": 247,
       "ENGINEERING_BLOGS": 12,
@@ -449494,6 +449494,1062 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/yvgude-lean-ctx-learnings.md",
         "fileName": "yvgude-lean-ctx-learnings.md"
+      }
+    },
+    "SRC-21F08C0639DA": {
+      "id": "SRC-21F08C0639DA",
+      "url": "https://github.com/kokonut-labs/kokonutui",
+      "title": "https://github.com/kokonut-labs/kokonutui",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T14:03:53.923Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kokonut-labs-kokonutui-learnings.md",
+        "fileName": "kokonut-labs-kokonutui-learnings.md"
+      }
+    },
+    "SRC-EC43DBBA1B81": {
+      "id": "SRC-EC43DBBA1B81",
+      "url": "https://kokonutui.com/",
+      "title": "https://kokonutui.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T14:03:54.160Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kokonut-labs-kokonutui-learnings.md",
+        "fileName": "kokonut-labs-kokonutui-learnings.md"
+      }
+    },
+    "SRC-6A4858D12CC2": {
+      "id": "SRC-6A4858D12CC2",
+      "url": "https://claude.ai/code/project/chan_018FyjBLb4PGLaUn3indfUgr?thread=cmsg_018FyjBLb4PGLaUn3indfUgrUkgBpzTCFXUnWBDCeZiiqT",
+      "title": "https://claude.ai/code/project/chan_018FyjBLb4PGLaUn3indfUgr?thread=cmsg_018FyjBLb4PGLaUn3indfUgrUkgBpzTCFXUnWBDCeZiiqT",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T14:03:54.419Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kokonut-labs-kokonutui-learnings.md",
+        "fileName": "kokonut-labs-kokonutui-learnings.md"
+      }
+    },
+    "SRC-15FE1C1EAC8F": {
+      "id": "SRC-15FE1C1EAC8F",
+      "url": "https://claude.ai/code/session_01YQQA3CuZkPuhyVjEnuS5df",
+      "title": "https://claude.ai/code/session_01YQQA3CuZkPuhyVjEnuS5df",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T14:03:54.709Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kokonut-labs-kokonutui-learnings.md",
+        "fileName": "kokonut-labs-kokonutui-learnings.md"
+      }
+    },
+    "SRC-16A42001990B": {
+      "id": "SRC-16A42001990B",
+      "url": "https://vercel.com/dorianbaffier/kokonutui",
+      "title": "https://vercel.com/dorianbaffier/kokonutui",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T14:03:55.157Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kokonut-labs-kokonutui-learnings.md",
+        "fileName": "kokonut-labs-kokonutui-learnings.md"
+      }
+    },
+    "SRC-4F0D27527EAF": {
+      "id": "SRC-4F0D27527EAF",
+      "url": "https://vercel.com/api/www/avatar?projectId=prj_fV4PvpkslRKGqOL6Nqq",
+      "title": "https://vercel.com/api/www/avatar?projectId=prj_fV4PvpkslRKGqOL6Nqq",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T14:03:55.414Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kokonut-labs-kokonutui-learnings.md",
+        "fileName": "kokonut-labs-kokonutui-learnings.md"
+      }
+    },
+    "SRC-B07AEA951E09": {
+      "id": "SRC-B07AEA951E09",
+      "url": "https://vercel.com/api/www/avatar?projectId=prj_fV4PvpkslRKGqOL6NqqCt7uYlU8d&teamId=team_DIQyHssxiCFusFXAgwyRvMZP&s=32",
+      "title": "https://vercel.com/api/www/avatar?projectId=prj_fV4PvpkslRKGqOL6NqqCt7uYlU8d&teamId=team_DIQyHssxiCFusFXAgwyRvMZP&s=32",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T14:03:55.671Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kokonut-labs-kokonutui-learnings.md",
+        "fileName": "kokonut-labs-kokonutui-learnings.md"
+      }
+    },
+    "SRC-1E67A1AC01D9": {
+      "id": "SRC-1E67A1AC01D9",
+      "url": "https://claude.ai/code/session_01YQQA39nTHkY21QAPEfGPu9",
+      "title": "https://claude.ai/code/session_01YQQA39nTHkY21QAPEfGPu9",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T14:03:55.931Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kokonut-labs-kokonutui-learnings.md",
+        "fileName": "kokonut-labs-kokonutui-learnings.md"
+      }
+    },
+    "SRC-FACA29404264": {
+      "id": "SRC-FACA29404264",
+      "url": "https://kokonutui.com/sponsor",
+      "title": "https://kokonutui.com/sponsor",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T14:03:56.196Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kokonut-labs-kokonutui-learnings.md",
+        "fileName": "kokonut-labs-kokonutui-learnings.md"
+      }
+    },
+    "SRC-1BAE388EA6A0": {
+      "id": "SRC-1BAE388EA6A0",
+      "url": "https://kokonutui.pro/",
+      "title": "https://kokonutui.pro/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T14:03:56.459Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kokonut-labs-kokonutui-learnings.md",
+        "fileName": "kokonut-labs-kokonutui-learnings.md"
+      }
+    },
+    "SRC-8240348800C2": {
+      "id": "SRC-8240348800C2",
+      "url": "https://kokonutui.com/docs/templates",
+      "title": "https://kokonutui.com/docs/templates",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T14:03:56.729Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kokonut-labs-kokonutui-learnings.md",
+        "fileName": "kokonut-labs-kokonutui-learnings.md"
+      }
+    },
+    "SRC-0605C89AEDA6": {
+      "id": "SRC-0605C89AEDA6",
+      "url": "https://kokonutui.com/docs/pro",
+      "title": "https://kokonutui.com/docs/pro",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T14:03:56.983Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kokonut-labs-kokonutui-learnings.md",
+        "fileName": "kokonut-labs-kokonutui-learnings.md"
+      }
+    },
+    "SRC-5FFC92A014EA": {
+      "id": "SRC-5FFC92A014EA",
+      "url": "https://x.com/rexan_wong",
+      "title": "https://x.com/rexan_wong",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T14:03:57.241Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kokonut-labs-kokonutui-learnings.md",
+        "fileName": "kokonut-labs-kokonutui-learnings.md"
+      }
+    },
+    "SRC-569414C072A3": {
+      "id": "SRC-569414C072A3",
+      "url": "https://x.com/rjv_im",
+      "title": "https://x.com/rjv_im",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T14:03:57.497Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kokonut-labs-kokonutui-learnings.md",
+        "fileName": "kokonut-labs-kokonutui-learnings.md"
+      }
+    },
+    "SRC-6C26F3FEBD7C": {
+      "id": "SRC-6C26F3FEBD7C",
+      "url": "https://kokonutui.com/docs/kokonut-ui-vs-ai-elements",
+      "title": "https://kokonutui.com/docs/kokonut-ui-vs-ai-elements",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T14:03:57.750Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kokonut-labs-kokonutui-learnings.md",
+        "fileName": "kokonut-labs-kokonutui-learnings.md"
+      }
+    },
+    "SRC-509F493E64F9": {
+      "id": "SRC-509F493E64F9",
+      "url": "https://kokonutui.com/docs/kokonut-ui-vs-aceternity-ui",
+      "title": "https://kokonutui.com/docs/kokonut-ui-vs-aceternity-ui",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T14:03:58.007Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kokonut-labs-kokonutui-learnings.md",
+        "fileName": "kokonut-labs-kokonutui-learnings.md"
+      }
+    },
+    "SRC-73B3137375C4": {
+      "id": "SRC-73B3137375C4",
+      "url": "https://kokonutui.com/docs/kokonut-ui-vs-react-bits",
+      "title": "https://kokonutui.com/docs/kokonut-ui-vs-react-bits",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T14:03:58.269Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kokonut-labs-kokonutui-learnings.md",
+        "fileName": "kokonut-labs-kokonutui-learnings.md"
+      }
+    },
+    "SRC-5213F25C93D5": {
+      "id": "SRC-5213F25C93D5",
+      "url": "https://kokonutui.com/docs/best-ai-chat-ui-libraries",
+      "title": "https://kokonutui.com/docs/best-ai-chat-ui-libraries",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T14:03:58.535Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kokonut-labs-kokonutui-learnings.md",
+        "fileName": "kokonut-labs-kokonutui-learnings.md"
+      }
+    },
+    "SRC-6F27B5CFDF46": {
+      "id": "SRC-6F27B5CFDF46",
+      "url": "https://kokonutui.com/docs/shadcn-ui-alternatives",
+      "title": "https://kokonutui.com/docs/shadcn-ui-alternatives",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T14:03:58.796Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kokonut-labs-kokonutui-learnings.md",
+        "fileName": "kokonut-labs-kokonutui-learnings.md"
+      }
+    },
+    "SRC-1385B2BEDDDC": {
+      "id": "SRC-1385B2BEDDDC",
+      "url": "https://kokonutui.com/brand-facts",
+      "title": "https://kokonutui.com/brand-facts",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T14:03:59.055Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kokonut-labs-kokonutui-learnings.md",
+        "fileName": "kokonut-labs-kokonutui-learnings.md"
+      }
+    },
+    "SRC-7AFDBF1115A9": {
+      "id": "SRC-7AFDBF1115A9",
+      "url": "https://vercel.com/oss",
+      "title": "https://vercel.com/oss",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T14:03:59.315Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kokonut-labs-kokonutui-learnings.md",
+        "fileName": "kokonut-labs-kokonutui-learnings.md"
+      }
+    },
+    "SRC-CF2FE2409C86": {
+      "id": "SRC-CF2FE2409C86",
+      "url": "https://vercel.com/oss/program-badge.svg",
+      "title": "https://vercel.com/oss/program-badge.svg",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T14:03:59.575Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kokonut-labs-kokonutui-learnings.md",
+        "fileName": "kokonut-labs-kokonutui-learnings.md"
+      }
+    },
+    "SRC-6B3C57E2A3A5": {
+      "id": "SRC-6B3C57E2A3A5",
+      "url": "https://ui.shadcn.com/docs/ai-elements",
+      "title": "https://ui.shadcn.com/docs/ai-elements",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T14:03:59.832Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kokonut-labs-kokonutui-learnings.md",
+        "fileName": "kokonut-labs-kokonutui-learnings.md"
+      }
+    },
+    "SRC-CB26DF90ADEB": {
+      "id": "SRC-CB26DF90ADEB",
+      "url": "https://github.com/assistant-ui/assistant-ui",
+      "title": "https://github.com/assistant-ui/assistant-ui",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T14:04:00.091Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kokonut-labs-kokonutui-learnings.md",
+        "fileName": "kokonut-labs-kokonutui-learnings.md"
+      }
+    },
+    "SRC-DA5E5724C2E9": {
+      "id": "SRC-DA5E5724C2E9",
+      "url": "https://github.com/CopilotKit/CopilotKit",
+      "title": "https://github.com/CopilotKit/CopilotKit",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T14:04:00.361Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kokonut-labs-kokonutui-learnings.md",
+        "fileName": "kokonut-labs-kokonutui-learnings.md"
+      }
+    },
+    "SRC-41F1C7F38A29": {
+      "id": "SRC-41F1C7F38A29",
+      "url": "https://github.com/ibelick/prompt-kit",
+      "title": "https://github.com/ibelick/prompt-kit",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T14:04:00.623Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kokonut-labs-kokonutui-learnings.md",
+        "fileName": "kokonut-labs-kokonutui-learnings.md"
+      }
+    },
+    "SRC-942031DF40E5": {
+      "id": "SRC-942031DF40E5",
+      "url": "https://github.com/vercel/chatbot",
+      "title": "https://github.com/vercel/chatbot",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T14:04:00.880Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kokonut-labs-kokonutui-learnings.md",
+        "fileName": "kokonut-labs-kokonutui-learnings.md"
+      }
+    },
+    "SRC-5705016D6201": {
+      "id": "SRC-5705016D6201",
+      "url": "https://ui.aceternity.com/",
+      "title": "https://ui.aceternity.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T14:04:01.136Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kokonut-labs-kokonutui-learnings.md",
+        "fileName": "kokonut-labs-kokonutui-learnings.md"
+      }
+    },
+    "SRC-BF0DF89647FB": {
+      "id": "SRC-BF0DF89647FB",
+      "url": "https://claude.ai/code/session_01YQQA3DTuwXcnqjfaHNpsTJ",
+      "title": "https://claude.ai/code/session_01YQQA3DTuwXcnqjfaHNpsTJ",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T14:04:01.390Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kokonut-labs-kokonutui-learnings.md",
+        "fileName": "kokonut-labs-kokonutui-learnings.md"
+      }
+    },
+    "SRC-BEA1E278F2DD": {
+      "id": "SRC-BEA1E278F2DD",
+      "url": "https://github.com/auth0/auth0-react",
+      "title": "https://github.com/auth0/auth0-react",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T14:04:06.813Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md",
+        "fileName": "open-source-legal-opencontracts-learnings.md"
+      }
+    },
+    "SRC-3920B2CC465F": {
+      "id": "SRC-3920B2CC465F",
+      "url": "https://github.com/auth0/auth0-react/releases",
+      "title": "https://github.com/auth0/auth0-react/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T14:04:07.070Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md",
+        "fileName": "open-source-legal-opencontracts-learnings.md"
+      }
+    },
+    "SRC-4EC1EDBBB41C": {
+      "id": "SRC-4EC1EDBBB41C",
+      "url": "https://github.com/auth0/auth0-react/blob/main/CHANGELOG.md",
+      "title": "https://github.com/auth0/auth0-react/blob/main/CHANGELOG.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T14:04:07.311Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md",
+        "fileName": "open-source-legal-opencontracts-learnings.md"
+      }
+    },
+    "SRC-31C2AF5B468B": {
+      "id": "SRC-31C2AF5B468B",
+      "url": "https://github.com/auth0/auth0-react/compare/v2.8.0...v2.31.0",
+      "title": "https://github.com/auth0/auth0-react/compare/v2.8.0...v2.31.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T14:04:07.586Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md",
+        "fileName": "open-source-legal-opencontracts-learnings.md"
+      }
+    },
+    "SRC-7B3F239FB183": {
+      "id": "SRC-7B3F239FB183",
+      "url": "https://registry.yarnpkg.com/@auth0/auth0-react/-/auth0-react-2.8.0.tgz",
+      "title": "https://registry.yarnpkg.com/@auth0/auth0-react/-/auth0-react-2.8.0.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T14:04:07.834Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md",
+        "fileName": "open-source-legal-opencontracts-learnings.md"
+      }
+    },
+    "SRC-A1B7C18DAE6D": {
+      "id": "SRC-A1B7C18DAE6D",
+      "url": "https://registry.yarnpkg.com/@auth0/auth0-auth-js/-/auth0-auth-js-1.18.0.tgz",
+      "title": "https://registry.yarnpkg.com/@auth0/auth0-auth-js/-/auth0-auth-js-1.18.0.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T14:04:08.108Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md",
+        "fileName": "open-source-legal-opencontracts-learnings.md"
+      }
+    },
+    "SRC-CF696AD859D7": {
+      "id": "SRC-CF696AD859D7",
+      "url": "https://registry.yarnpkg.com/@auth0/auth0-spa-js/-/auth0-spa-js-2.8.0.tgz",
+      "title": "https://registry.yarnpkg.com/@auth0/auth0-spa-js/-/auth0-spa-js-2.8.0.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T14:04:08.360Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md",
+        "fileName": "open-source-legal-opencontracts-learnings.md"
+      }
+    },
+    "SRC-18EB448EE0E3": {
+      "id": "SRC-18EB448EE0E3",
+      "url": "https://registry.yarnpkg.com/@auth0/auth0-react/-/auth0-react-2.31.0.tgz",
+      "title": "https://registry.yarnpkg.com/@auth0/auth0-react/-/auth0-react-2.31.0.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T14:04:08.615Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md",
+        "fileName": "open-source-legal-opencontracts-learnings.md"
+      }
+    },
+    "SRC-C07F0535ED8C": {
+      "id": "SRC-C07F0535ED8C",
+      "url": "https://registry.yarnpkg.com/@auth0/auth0-spa-js/-/auth0-spa-js-2.31.0.tgz",
+      "title": "https://registry.yarnpkg.com/@auth0/auth0-spa-js/-/auth0-spa-js-2.31.0.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T14:04:08.887Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md",
+        "fileName": "open-source-legal-opencontracts-learnings.md"
+      }
+    },
+    "SRC-A3BD7C96094B": {
+      "id": "SRC-A3BD7C96094B",
+      "url": "https://registry.yarnpkg.com/browser-tabs-lock/-/browser-tabs-lock-1.3.0.tgz",
+      "title": "https://registry.yarnpkg.com/browser-tabs-lock/-/browser-tabs-lock-1.3.0.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T14:04:09.127Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md",
+        "fileName": "open-source-legal-opencontracts-learnings.md"
+      }
+    },
+    "SRC-03EB79DC358E": {
+      "id": "SRC-03EB79DC358E",
+      "url": "https://registry.yarnpkg.com/jose/-/jose-6.3.0.tgz",
+      "title": "https://registry.yarnpkg.com/jose/-/jose-6.3.0.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T14:04:09.391Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md",
+        "fileName": "open-source-legal-opencontracts-learnings.md"
+      }
+    },
+    "SRC-5CC61E6B66EA": {
+      "id": "SRC-5CC61E6B66EA",
+      "url": "https://registry.yarnpkg.com/jotai-apollo/-/jotai-apollo-0.2.1.tgz",
+      "title": "https://registry.yarnpkg.com/jotai-apollo/-/jotai-apollo-0.2.1.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T14:04:09.662Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md",
+        "fileName": "open-source-legal-opencontracts-learnings.md"
+      }
+    },
+    "SRC-47E678309E65": {
+      "id": "SRC-47E678309E65",
+      "url": "https://registry.yarnpkg.com/oauth4webapi/-/oauth4webapi-3.8.9.tgz",
+      "title": "https://registry.yarnpkg.com/oauth4webapi/-/oauth4webapi-3.8.9.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T14:04:09.907Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md",
+        "fileName": "open-source-legal-opencontracts-learnings.md"
+      }
+    },
+    "SRC-1A3DA50EBBE4": {
+      "id": "SRC-1A3DA50EBBE4",
+      "url": "https://registry.yarnpkg.com/object-assign/-/object-assign-4.1.1.tgz",
+      "title": "https://registry.yarnpkg.com/object-assign/-/object-assign-4.1.1.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T14:04:10.152Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md",
+        "fileName": "open-source-legal-opencontracts-learnings.md"
+      }
+    },
+    "SRC-D7CFB1EAA533": {
+      "id": "SRC-D7CFB1EAA533",
+      "url": "https://registry.yarnpkg.com/obug/-/obug-3.0.0.tgz",
+      "title": "https://registry.yarnpkg.com/obug/-/obug-3.0.0.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T14:04:10.425Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md",
+        "fileName": "open-source-legal-opencontracts-learnings.md"
+      }
+    },
+    "SRC-E164866A66C2": {
+      "id": "SRC-E164866A66C2",
+      "url": "https://registry.yarnpkg.com/openid-client/-/openid-client-6.9.1.tgz",
+      "title": "https://registry.yarnpkg.com/openid-client/-/openid-client-6.9.1.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T14:04:10.665Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md",
+        "fileName": "open-source-legal-opencontracts-learnings.md"
+      }
+    },
+    "SRC-C9A54B7D1F8E": {
+      "id": "SRC-C9A54B7D1F8E",
+      "url": "https://registry.yarnpkg.com/optimism/-/optimism-0.18.1.tgz",
+      "title": "https://registry.yarnpkg.com/optimism/-/optimism-0.18.1.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T14:04:10.925Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md",
+        "fileName": "open-source-legal-opencontracts-learnings.md"
+      }
+    },
+    "SRC-1DF07D073033": {
+      "id": "SRC-1DF07D073033",
+      "url": "https://github.com/Open-Source-Legal/tabula-razer/releases",
+      "title": "https://github.com/Open-Source-Legal/tabula-razer/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T14:04:11.295Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md",
+        "fileName": "open-source-legal-opencontracts-learnings.md"
+      }
+    },
+    "SRC-77838A55E8AC": {
+      "id": "SRC-77838A55E8AC",
+      "url": "https://github.com/Open-Source-Legal/tabula-razer/compare/v0.1.0b2...v0.1.0b3",
+      "title": "https://github.com/Open-Source-Legal/tabula-razer/compare/v0.1.0b2...v0.1.0b3",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T14:04:11.566Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md",
+        "fileName": "open-source-legal-opencontracts-learnings.md"
       }
     }
   }

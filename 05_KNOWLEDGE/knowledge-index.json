@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-20T13:45:41.246Z",
-  "total_verified_learnings": 9371,
+  "last_updated": "2026-12-20T14:04:13.129Z",
+  "total_verified_learnings": 9372,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38787,
+  "total_items": 38799,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113187,9 +113187,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for open-source-legal-opencontracts-learnings",
       "repository": "open-source-legal-opencontracts-learnings",
       "source_version": "HEAD",
-      "content_hash": "3500a78e8a6815d89dae5eecf701978a8199f8449f32bc6ee7bc3ef3cafb7658",
+      "content_hash": "444e8198520d0c3a5cd159bcd926503730d5c33cf6af61e1713eb2cb4445a1e8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T06:37:11.960Z"
+      "persisted_at": "2026-12-20T14:04:13.129Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-27b-gsq-rco-gguf-learning": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-27b-gsq-rco-gguf-learning",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "57308394226af847a8c76ca425209db5f6b69dc0a31db7d2393521640ba898e2",
+      "content_hash": "3c8e31defbbcb56bdc582cec5e95aa4903f7dca09a9786875c7ca62a7d28ccee",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T03:17:22.126Z"
+      "persisted_at": "2026-12-20T14:04:05.442Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "a597ec243ff5d802cece3e638112aade8f7dd2bd9c7072de9142365065e16d36",
+      "content_hash": "7e5f1df2afdea1d0c31ffeaadd7892ddd822f323a5df260be9026fe5dd6857e5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T13:45:38.580Z"
+      "persisted_at": "2026-12-20T14:04:05.840Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -328953,8 +328953,8 @@
       "slug": "open-source-legal-opencontracts",
       "platform": "github",
       "source_url": "https://github.com/Open-Source-Legal/OpenContracts",
-      "source_version": "c8d6088d",
-      "content_hash": "440476854555a0eb7a8131adcb9cf0881c1776f53744282038855e871c8ebcc8",
+      "source_version": "e9cedfc2",
+      "content_hash": "589de96fe31aacef61cf9f7fe7ba80823a5a69236ea58f50e5ab41b164de8a03",
       "dossier_path": "07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md",
       "promoted_rules": [
@@ -329007,6 +329007,11 @@
           "number": 13072,
           "title": "Confine Tabula Razer imports to a named seam and pin what the server shares",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15147,
+          "title": "bump @auth0/auth0-react from 2.8.0 to 2.31.0 in /frontend",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -329014,7 +329019,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T06:37:04.693Z",
+      "verified_at": "2026-12-20T14:03:48.668Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -339630,10 +339635,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-open-source-legal-opencontracts-content-information-intelligence-open-source-leg.md",
       "title": "Content & Information Intelligence: Open-Source-Legal/OpenContracts Core Invariants",
       "repository": "Open-Source-Legal/OpenContracts",
-      "source_version": "98286cab",
-      "content_hash": "e412afd14bafe9f615d1aee0e59bfeb8576126d2af476f43c521b3548810dc08",
+      "source_version": "e9cedfc2",
+      "content_hash": "a2f654d49c2dd7e5f02eb50b2ce0bf27d124c244a82298430c9e64d2fda2fa12",
       "domain_letter": "I",
-      "persisted_at": "2026-11-21T19:07:45.372Z"
+      "persisted_at": "2026-12-20T14:03:50.089Z"
     },
     "rule-9823": {
       "learning_id": "rule-9823",
@@ -339755,9 +339760,9 @@
       "title": "Content & Information Intelligence: open-source-legal-opencontracts-learnings Core Invariants",
       "repository": "open-source-legal-opencontracts-learnings",
       "source_version": "HEAD",
-      "content_hash": "3e561f394c7628b7f899525c53da5d9e0ec1a46f07b80fd2884ce2a59a88bfa0",
+      "content_hash": "07cceedb1b2e52af4c9e4b146597267c144717ce2336e7200f05f1a4300ffb9e",
       "domain_letter": "I",
-      "persisted_at": "2026-11-21T19:11:50.789Z"
+      "persisted_at": "2026-12-20T14:04:12.739Z"
     },
     "rule-9825": {
       "learning_id": "rule-9825",
@@ -542211,18 +542216,18 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "ZSeven-W/op-studio",
       "repository": "ZSeven-W/op-studio",
-      "slug": "zseven-w-op-studio",
+      "slug": "zseven-w-openpencil",
       "platform": "github",
-      "source_url": "https://github.com/ZSeven-W/op-studio",
-      "source_version": "a05cbad4",
-      "content_hash": "d01289f8f9f8e13a0018db03b649dc98c72824fb1f3988166886f37fd71335a8",
-      "dossier_path": "07_PROJECT_LEARNING/zseven-w-op-studio-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/zseven-w-op-studio-learnings.md",
+      "source_url": "https://github.com/ZSeven-W/openpencil",
+      "source_version": "cc491efb",
+      "content_hash": "f80998577def9b5f209eefaf7985067445cfe3df17eb32f0c31985c3e38ed20f",
+      "dossier_path": "07_PROJECT_LEARNING/zseven-w-openpencil-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/zseven-w-openpencil-learnings.md",
       "promoted_rules": [
         {
           "number": 15074,
           "title": "give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
-          "status": "PROMOTED_AND_VERIFIED"
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -542230,7 +542235,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T02:05:19.911Z",
+      "verified_at": "2026-12-20T14:03:41.946Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -542244,50 +542249,50 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 15074,
       "title": "give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
-      "source_url": "https://github.com/ZSeven-W/op-studio",
-      "source_version": "a05cbad4",
+      "source_url": "https://github.com/ZSeven-W/openpencil",
+      "source_version": "cc491efb",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-20T02:05:19.911Z"
+      "verified_at": "2026-12-20T14:03:41.946Z"
     },
     "candidate_directive-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget": {
       "item_id": "candidate_directive-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-EOBL-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-2IAD-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "repository": "ZSeven-W/op-studio",
-      "source_version": "a05cbad4",
-      "content_hash": "be326c40e7ce608781cdfd1eb17cf708ce2e1d6ae508d490aec69c87a4b8b655",
+      "source_version": "cc491efb",
+      "content_hash": "28a8a098e6d681060474ef6ef685a42597cfa4e70c1a9618533942cd41d41219",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T02:05:20.674Z"
+      "persisted_at": "2026-12-20T14:03:43.000Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-op-studio-technical-construction-intelligence-zseven-w-op-studio-core-i.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-technical-construction-intelligence-zseven-w-op-studio-core-.md",
       "title": "Technical Construction Intelligence: ZSeven-W/op-studio Core Invariants",
       "repository": "ZSeven-W/op-studio",
-      "source_version": "a05cbad4",
-      "content_hash": "827fb5b1317c12ddf994309d1d071c6a4cc58145b072d513b7db02b6d169dc2d",
+      "source_version": "cc491efb",
+      "content_hash": "1a1d4cc7a1bdbaec4786232b8aa49225e1f1cf46b017960c19c7098d38df7c60",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T02:05:20.976Z"
+      "persisted_at": "2026-12-20T14:03:43.454Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/zseven-w-op-studio-verification-protocol-empirical-defect-shield-for-zseven-w-op.md",
+      "relative_path": "08_VERIFICATION/zseven-w-openpencil-verification-protocol-empirical-defect-shield-for-zseven-w-o.md",
       "title": "Verification Protocol: Empirical Defect Shield for ZSeven-W/op-studio",
       "repository": "ZSeven-W/op-studio",
-      "source_version": "a05cbad4",
-      "content_hash": "1df40f52f03438acc2fb5b9a79138ed0bf0c3c9f3ed2e74f27d41d3f66f9fee1",
+      "source_version": "cc491efb",
+      "content_hash": "7da74f178408aee06abcd1d8eb6146e5c3c471a378803d08b9b27ee2cbf9e739",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T02:05:21.283Z"
+      "persisted_at": "2026-12-20T14:03:43.860Z"
     },
     "rule-15075": {
       "learning_id": "rule-15075",
@@ -542319,13 +542324,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-S2AK-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-2Z97-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
-      "repository": "zseven-w-op-studio-learnings",
+      "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "70d36b00004f1c8b32c40c69f70568c8d8d9626ad6718c7546acde6fe1739cd1",
+      "content_hash": "6df587c6685fadf685a648409e4fbd3b0a75609127bf85689fe7cbb479909281",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T13:27:36.092Z"
+      "persisted_at": "2026-12-20T14:04:04.988Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -544655,6 +544660,175 @@
       "content_hash": "b757c09de1e5ca493500eceb97a20fb8a50ec03a313588925cdf6ea22c0a799a",
       "domain_letter": "H",
       "persisted_at": "2026-12-20T13:45:35.218Z"
+    },
+    "learn-github-kokonut-labs-kokonutui": {
+      "learning_id": "learn-github-kokonut-labs-kokonutui",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "kokonut-labs/kokonutui",
+      "repository": "kokonut-labs/kokonutui",
+      "slug": "kokonut-labs-kokonutui",
+      "platform": "github",
+      "source_url": "https://github.com/kokonut-labs/kokonutui",
+      "source_version": "1c6d951a",
+      "content_hash": "509cd2999fb9b329f739d4e1cd4fb53ffda54556143cb6a99dd3e057697efe17",
+      "dossier_path": "07_PROJECT_LEARNING/kokonut-labs-kokonutui-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/kokonut-labs-kokonutui-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 15146,
+          "title": "Comparison pages, AI chat guides, brand facts and a README that sells",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-20T14:03:33.568Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-15146": {
+      "learning_id": "rule-15146",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15146,
+      "title": "Comparison pages, AI chat guides, brand facts and a README that sells",
+      "source_url": "https://github.com/kokonut-labs/kokonutui",
+      "source_version": "1c6d951a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T14:03:33.568Z"
+    },
+    "candidate_directive-comparison-pages-ai-chat-guides-brand-facts-and-a-readme-that-sells": {
+      "item_id": "candidate_directive-comparison-pages-ai-chat-guides-brand-facts-and-a-readme-that-sells",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2X03-comparison-pages-ai-chat-guides-brand-facts-and-a-readme-that-sells.md",
+      "title": "Comparison pages, AI chat guides, brand facts and a README that sells",
+      "repository": "kokonut-labs-kokonutui-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b3c30b286561a01a854734d21470d7713be0d8ef633f5d1d28d8fd108872f731",
+      "domain_letter": "E",
+      "persisted_at": "2026-12-20T14:04:02.068Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-kokonut-labs-kokonutui-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-kokonut-labs-kokonutui-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kokonut-labs-kokonutui-technical-construction-intelligence-kokonut-labs-kokonutu.md",
+      "title": "Technical Construction Intelligence: kokonut-labs/kokonutui Core Invariants",
+      "repository": "kokonut-labs/kokonutui",
+      "source_version": "1c6d951a",
+      "content_hash": "5a0b640f92c212a09e1b600d5c96ecc936fc495ff49fa88ce763780809dd70bb",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T14:03:35.101Z"
+    },
+    "agent_contract-agent-contract-kokonut-labs-kokonutui-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-kokonut-labs-kokonutui-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/kokonut-labs-kokonutui-agent-contract-kokonut-labs-kokonutui-autonomous-speciali.md",
+      "title": "Agent Contract: kokonut-labs/kokonutui Autonomous Specialist Persona",
+      "repository": "kokonut-labs/kokonutui",
+      "source_version": "1c6d951a",
+      "content_hash": "d68771d7d748fdc857e38d7a6a8faeddeb138467f409cca01f21a5fa4066bdd3",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T14:03:35.527Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-kokonut-labs-kokonutui": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kokonut-labs-kokonutui",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/kokonut-labs-kokonutui-verification-protocol-empirical-defect-shield-for-kokonut.md",
+      "title": "Verification Protocol: Empirical Defect Shield for kokonut-labs/kokonutui",
+      "repository": "kokonut-labs/kokonutui",
+      "source_version": "1c6d951a",
+      "content_hash": "baffbffb2d22add93dec6531a3f4b5d110bffc1671fa0d6577b57684714a2f0d",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-20T14:03:35.910Z"
+    },
+    "rule-15147": {
+      "learning_id": "rule-15147",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15147,
+      "title": "bump @auth0/auth0-react from 2.8.0 to 2.31.0 in /frontend",
+      "source_url": "https://github.com/Open-Source-Legal/OpenContracts",
+      "source_version": "e9cedfc2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T14:03:48.668Z"
+    },
+    "candidate_directive-bump-auth0-auth0-react-from-2-8-0-to-2-31-0-in-frontend": {
+      "item_id": "candidate_directive-bump-auth0-auth0-react-from-2-8-0-to-2-31-0-in-frontend",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2NFA-bump-auth0-auth0-react-from-2-8-0-to-2-31-0-in-frontend.md",
+      "title": "bump @auth0/auth0-react from 2.8.0 to 2.31.0 in /frontend",
+      "repository": "Open-Source-Legal/OpenContracts",
+      "source_version": "e9cedfc2",
+      "content_hash": "1b780d9aa48968a3a22aeec67cd950da7c16c264b5503fba9a51c1d493892fb0",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-20T14:03:49.656Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-kokonut-labs-kokonutui-learnings-core-invari": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-kokonut-labs-kokonutui-learnings-core-invari",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kokonut-labs-kokonutui-learnings-technical-construction-intelligence-kokonut-lab.md",
+      "title": "Technical Construction Intelligence: kokonut-labs-kokonutui-learnings Core Invariants",
+      "repository": "kokonut-labs-kokonutui-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a51867a3d60466a3e1c2f0a742565efb1965874bd2d14bc5d433665e939f5ff1",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T14:04:02.501Z"
+    },
+    "agent_contract-agent-contract-kokonut-labs-kokonutui-learnings-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-kokonut-labs-kokonutui-learnings-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/kokonut-labs-kokonutui-learnings-agent-contract-kokonut-labs-kokonutui-learnings.md",
+      "title": "Agent Contract: kokonut-labs-kokonutui-learnings Autonomous Specialist Persona",
+      "repository": "kokonut-labs-kokonutui-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d7de5cd75f63f643dda7b68db7f5d7c41fb1ac5ead9cafdf04856810adfdd52b",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T14:04:02.886Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-kokonut-labs-kokonutui-learnin": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kokonut-labs-kokonutui-learnin",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/kokonut-labs-kokonutui-learnings-verification-protocol-empirical-defect-shield-f.md",
+      "title": "Verification Protocol: Empirical Defect Shield for kokonut-labs-kokonutui-learnings",
+      "repository": "kokonut-labs-kokonutui-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5d153e769880529c27acbcb62904ec4b2b031a192935bbaa173fbf72be400ffe",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-20T14:04:03.232Z"
+    },
+    "candidate_directive-deps-bump-auth0-auth0-react-from-2-8-0-to-2-31-0-in-frontend": {
+      "item_id": "candidate_directive-deps-bump-auth0-auth0-react-from-2-8-0-to-2-31-0-in-frontend",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-34WI-deps-bump-auth0-auth0-react-from-2-8-0-to-2-31-0-in-frontend.md",
+      "title": "deps): bump @auth0/auth0-react from 2.8.0 to 2.31.0 in /frontend",
+      "repository": "open-source-legal-opencontracts-learnings",
+      "source_version": "HEAD",
+      "content_hash": "69ee60db30938d118a7538b7bd05a608d1476181745d45caf77503ae78e92c1a",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-20T14:04:12.307Z"
     }
   },
   "ai-builder-brain": {

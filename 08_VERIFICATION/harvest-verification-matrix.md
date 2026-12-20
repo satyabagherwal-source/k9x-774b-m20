@@ -20595,3 +20595,6 @@
 | `CYCLE-20261220-RH2Y` | `2026-12-20T13:27:08.602Z` | `yvgude/lean-ctx` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/yvgude-lean-ctx-learnings.md` | Yes (`8d574311...`) |
 | `CYCLE-20261220-RSQZ` | `2026-12-20T13:27:23.723Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`266afe8f...`) |
 | `CYCLE-20261220-F2SZ` | `2026-12-20T13:45:29.843Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15145` | Yes (`52647a41...`) |
+| `CYCLE-20261220-2BFD` | `2026-12-20T14:03:34.105Z` | `kokonut-labs/kokonutui` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15146` | Yes (`509cd299...`) |
+| `CYCLE-20261220-2HUR` | `2026-12-20T14:03:42.435Z` | `ZSeven-W/op-studio` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15074` | Yes (`f8099857...`) |
+| `CYCLE-20261220-2N13` | `2026-12-20T14:03:49.143Z` | `Open-Source-Legal/OpenContracts` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15147` | Yes (`589de96f...`) |

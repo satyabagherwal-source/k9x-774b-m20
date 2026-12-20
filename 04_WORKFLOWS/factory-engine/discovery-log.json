@@ -24604,5 +24604,20 @@
     "downloads": 600942,
     "qualityScore": 4280,
     "discoveredAt": "2026-12-20T11:10:11.121Z"
+  },
+  {
+    "name": "kokonutui",
+    "fullName": "kokonut-labs/kokonutui",
+    "url": "https://github.com/kokonut-labs/kokonutui",
+    "type": "github",
+    "domain": "fullstack-ui",
+    "description": "100+ open-source React components for AI chat and agents. Tailwind CSS, Motion, shadcn/ui. Install with the shadcn CLI or MCP.",
+    "stars": 2501,
+    "forks": 168,
+    "openIssues": 2,
+    "language": "TypeScript",
+    "qualityScore": 1555,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-20T14:00:21.268Z"
   }
 ]

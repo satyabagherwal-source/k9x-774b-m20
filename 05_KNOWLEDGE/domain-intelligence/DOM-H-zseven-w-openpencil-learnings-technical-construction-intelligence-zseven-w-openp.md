@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-17T03:17:21.662Z",
+  "timestamp": "2026-12-20T14:04:04.776Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-zseven-w-openpencil-learnings",
@@ -14,25 +14,25 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [zseven-w-openpencil-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-17T03:17:21.662Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-20T14:04:04.776Z`  
 > **Learning ID**: `LEARN-EVO-zseven-w-openpencil-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
 - **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 62%
+- **Confidence Rating**: 74%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from zseven-w-openpencil-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zseven-w-openpencil-learnings.md`  
 > **Source**: github ([https://github.com/ZSeven-W/openpencil](https://github.com/ZSeven-W/openpencil))  
-> **Source Version**: `82c3ba55`  
+> **Source Version**: `cc491efb`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-13T21:49:36.806Z  
-> **Learning ID**: `learn-github-zseven-w-openpencil`  
+> **Timestamp**: 2026-12-20T14:03:40.891Z  
+> **Learning ID**: `learn-github-zseven-w-op-studio`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
 > **Data Governance**: CLASSIFICATION: PUBLIC. Sanitized against PII/secrets.  
@@ -40,22 +40,22 @@ The following architectural invariants have been empirically discovered and reco
 
 ---
 
-# Forensic Learning Record (Deep Inspection): ZSeven-W/openpencil
+# Forensic Learning Record (Deep Inspection): ZSeven-W/op-studio
 
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zseven-w-openpencil-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ZSeven-W/openpencil](https://github.com/ZSeven-W/openpencil))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T21:49:36.798Z  
+> **Harvest Timestamp**: 2026-12-20T14:03:40.883Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
-- **Repository / Resource**: `ZSeven-W/openpencil`
-- **Description**: The world's first open-source AI-native vector design tool and the first to feature concurrent Agent Teams. Design-as-Code. Turn prompts into UI directly on the live canvas. A modern alternative to Pencil.
+- **Repository / Resource**: `ZSeven-W/op-studio`
+- **Description**: OP Studio (formerly OpenPencil) is an open-source AI-native editor for vector design, prototypes and editable 3D scenes. Built with Rust and Jian, with a built-in MCP server and GLB export.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 7602 stars
+- **Stars / Engagement**: 7678 stars
 
 ---
 
@@ -1799,17 +1799,14 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #314** (2026-12-17): **Graphics initialization failed / 图形初始化失败**
+  *Symptoms*: ### Version  0.9.3  ### Platform  macOS (native desktop)  ### Bug Description  OpenPencil could not initialize the graphics (OpenGL) backend and has to close. 无法初始化图形 (OpenGL) 渲染引擎，程序即将退出。  This usually means the GPU driver is missing or too old, or the machine only has a software renderer (common on virtual machines / remote desktop). 通常是显卡驱动缺失或过旧，或运行在只有软件渲染的环境（虚拟机 / 远程桌面）。  Please update your graphics driver and try again. 请更新显卡驱动后重试。  Details: wgpu GPU error: failed to request wgpu device: Parent device is lost  <img width="520" height="872" alt="image" src="https://github.com/user-attachments/assets/357cf504-ecaa-43f6-ac98-440fb2d14946" />  ### Steps to Reproduce  更新后是不是不支持老版本的mac了。。  <img width="579" height="340" alt="image" src="https://github.com/user-attachments/assets/397e3718-e251-485b-aca4-82a574789771" />  ### Expected Behavior  正常运行  ### Screenshots / Recordings  _No response_  ### Additional Context  _No response_
+
 - **Issue #309** (2026-12-12): **0.9.0 更换底层渲染引擎后，遇到大文件，图层多时候卡的不能用。比用 Skia 渲染引擎的 0.8.*版本差太远了。**
   *Symptoms*: ### Version  0.9.0  ### Platform  macOS (native desktop)  ### Bug Description  0.9.0 更换底层渲染引擎后，遇到大文件，图层多时候卡的不能用。比用 Skia 渲染引擎的 0.8.*版本差太远了。  <img width="3476" height="1936" alt="image" src="https://github.com/user-attachments/assets/cd18e648-21f1-4f61-844d-8ce3c50bfde8" />  ### Steps to Reproduce  用超过 100 个图层页面的文件测试  ### Expected Behavior  正常渲染  ### Screenshots / Recordings  <img width="3476" height="1936" alt="image" src="https://github.com/user-attachments/assets/d47c261b-845a-408e-9cc9-b1845cb31aa6" />  ### Additional Context  _No response_
   **Post-Mortem & Fix Analysis**:
   > <img width="3476" height="1936" alt="image" src="https://github.com/user-attachments/assets/ea4a82bb-ad4f-446b-b087-351b80998769" />
   > 感谢反馈和截图，问题已在 **v0.9.3** 修复。安装包正在构建，完成后会出现在 [Releases](https://github.com/ZSeven-W/openpencil/releases) 页面。  **原因**：0.9.0 换成 wgpu 渲染后，大文件下有几处缓存会反复失效：  - 文字排版和路径缓存一满就整体清空，图层一多，每帧都要全部重新计算 - 字形图集在一帧中途被清空，导致缩小时（如 14%）汉字显示错乱 - 平移/滚动没有缓存画面，每一帧都重画整个文档 - 变换/裁剪表上限 2048 项，节点超过上限时部分画板显示为空白  **修复**：  - 文字和路径缓存改为分代淘汰，不再整体清空 - 字形图集按帧管理驻留，只淘汰不在当前帧使用的字形，不再中途清空 - 静止、悬停、选中时直接复用缓存的画面；平移时只补画新露出的条带 - 变换/裁剪表不再受 2048 项限制  **实测**（1600×900、2 倍屏，120 个画板、约 3000 个不同汉字，14% 缩放）：  | 场景 | 0.9.2 | 0.9.3 | |---|---|---| | 静止 / 悬停 | 约 224ms/帧 | 约 8ms/帧 | | 平移（中位数） | 约 224ms/帧 | 约 12ms/帧 |  缓存出的画面与完整重绘逐像素一致。已知限制：切换到一个新的缩放级别后，第一帧需要光栅化字形，会有一次 0.1–0.25 秒的停顿。  如果升级后你的文件仍然卡顿或显示异常，欢迎在这里继续回复，或新开 issue 并附上文件（或脱敏版本），我们会继续跟进。 
-
-- **Issue #285** (2026-11-23): **GUI only Chinese ;-)**
-  *Symptoms*: ### Version  0.8.5  ### Platform  macOS (native desktop)  ### Bug Description  Hi there,  the MacOS App i have only a Chinese GUI and i can't find how to change the GUI Language. My OS Language is German so i think it's change automaticaly to Chinese. I Hope Someone can help me.  MacBook pro 27.2.1  So i can't use or test it until now.  Kind regards Chris  ### Steps to Reproduce  GUI Language  ### Expected Behavior  GUI Language  ### Screenshots / Recordings  _No response_  ### Additional Context  _No response_
-  **Post-Mortem & Fix Analysis**:
-  > Hi Chris! To switch the interface to German in OpenPencil 0.8.5, click the globe icon 🌐 near the top-right corner of the editor toolbar. Its tooltip reads **语言** in Chinese. Then select **Deutsch** from the list. You can also select **English** from the same menu.  If the globe icon is missing or the interface stays in Chinese after selecting Deutsch, please share a screenshot of the toolbar so we can take a closer look.
-  > <img width="1512" height="898" alt="image" src="https://github.com/user-attachments/assets/5dd39aeb-d00b-4a87-b137-ed9dd4285159" />  <img width="64" height="46" alt="image" src="https://github.com/user-attachments/assets/b99b7a12-9c6b-46a9-9978-ad8e2cd6c9ba" />  you can get pro canvas   next version we will Improve 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1826,131 +1823,264 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `dbbc2b4c` (2026-12-12)
-**Commit Message**: chore(deps): pin vendor/jian@8430e18 for large-document render fixes
+### Incident Patch 1: `e773f6e1` (2026-12-17)
+**Commit Message**: fix(agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget
 
-Brings jian 0.1.4 plus the fixes behind issue #309: two-generation text
-and path caches instead of wholesale clears, a glyph atlas that never
-overwrites regions the frame still draws, transform/clip tables past
-2048 entries, and retained cached layers for pan blits.
+The darwin-x64 runtime packages are smoked on Apple Silicon runners, so the 73 MB op-host-web-server is translated by Rosetta on its first launch. That takes about 12 s even on a local M-series Mac (0.05 s once warm), over the fixed 10 s handshake budget, so every DSH and Qoder release attempt for 0.9.4 failed there. Native platforms keep the 10 s budget.
 
-**File**: `Cargo.lock` (modified, +11/-11)
+**File**: `packages/op-codex/scripts/verify-platform-packages.mjs` (modified, +7/-1)
 ```diff
-@@ -3055,7 +3055,7 @@ checksum = "8f42a60cbdf9a97f5d2305f08a87dc4e09308d1276d28c869c684d7777685682"
+@@ -256,7 +256,7 @@ async function smokeRuntime(platform) {
+   child.stderr.on('data', chunk => { stderr = (stderr + chunk).slice(-32_768); });
+   let smokeFailure;
+   try {
+-    const line = await firstLine(child, 10_000);
++    const line = await firstLine(child, handshakeTimeoutMs(platform));
+     const handshake = parseManagedHandshake(line, platform.id);
+     if (handshake.version !== openPencil.version) {
+       throw new Error(`${platform.id}: daemon reports an unexpected OpenPencil version`);
+@@ -373,6 +373,12 @@ async function verifyBinaryFormat(path, platform) {
+   }
+ }
  
- [[package]]
- name = "jian-a11y"
--version = "0.1.3"
-+version = "0.1.4"
- dependencies = [
-  "accesskit",
-  "accesskit_android",
-@@ -3069,7 +3069,7 @@ dependencies = [
- 
- [[package]]
- name = "jian-core"
--version = "0.1.3"
-+version = "0.1.4"
- dependencies = [
-  "async-trait",
-  "base64 0.22.1",
-@@ -3093,7 +3093,7 @@ dependencies = [
- 
- [[package]]
- name = "jian-gpu"
--version = "0.1.3"
-+version = "0.1.4"
- dependencies = [
-  "pollster",
-  "raw-window-handle",
-@@ -3103,7 +3103,7 @@ dependencies = [
- 
- [[package]]
- name = "jian-kit"
--version = "0.1.3"
-+version = "0.1.4"
- dependencies = [
-  "jian-a11y",
-  "jian-core",
-@@ -3116,7 +3116,7 @@ dependencies = [
- 
- [[package]]
- name = "jian-ops-schema"
--version = "0.1.3"
-+version = "0.1.4"
- dependencies = [
-  "base64 0.22.1",
-  "schemars 0.8.22",
-@@ -3127,7 +3127,7 @@ dependencies = [
- 
- [[package]]
- name = "jian-platform"
--version = "0.1.3"
-+version = "0.1.4"
- dependencies = [
-  "jian-a11y",
-  "raw-window-handle",
-@@ -3138,7 +3138,7 @@ dependencies = [
- 
- [[package]]
- name = "jian-render"
--version = "0.1.3"
-+version = "0.1.4"
- dependencies = [
-  "base64 0.22.1",
-  "bytemuck",
-@@ -3158,7 +3158,7 @@ dependencies = [
- 
- [[package]]
- name = "jian-scene"
--version = "0.1.3"
-+version = "0.1.4"
- dependencies = [
-  "jian-core",
-  "jian-ops-schema",
-@@ -3168,7 +3168,7 @@ dependencies = [
- 
- [[package]]
- name = "jian-text"
--version = "0.1.3"
-+version = "0.1.4"
- dependencies = [
-  "fontique",
-  "harfrust",
-@@ -3186,7 +3186,7 @@ dependencies = [
- 
- [[package]]
- name = "jian-ui"
--version = "0.1.3"
-+version = "0.1.4"
- dependencies = [
-  "bitflags 2.11.1",
-  "jian-a11y",
-@@ -3202,7 +3202,7 @@ dependencies = [
- 
- [[package]]
- name = "jian-widgets"
--version = "0.1.3"
-+version = "0.1.4"
- dependencies = [
-  "glam",
-  "jian-core",
++// darwin-x64 packages are smoked on Apple Silicon runners, where Rosetta
++// translates the whole daemon on its first launch (about 12 s in 0.9.4).
++function handshakeTimeoutMs(platform) {
++  return platform.os === 'darwin' && platform.cpu === 'x64' ? 120_000 : 10_000;
++}
++
+ async function firstLine(child, timeoutMs) {
+   return await new Promise((resolvePromise, rejectPromise) => {
+     let buffer = '';
 ```
 
-**File**: `vendor/jian` (modified, +1/-1)
+**File**: `packages/op-doubao/scripts/verify-platform-packages.mjs` (modified, +7/-1)
 ```diff
-@@ -1 +1 @@
--Subproject commit 27f290dee320bad8753cf2cd2333db793e4445ae
-+Subproject commit 8430e18653218f38a4df044123c68480de63ea1b
+@@ -180,7 +180,7 @@ async function smokeRuntime(platform) {
+     stdio: ['pipe', 'pipe', 'pipe'],
+   });
+   try {
+-    const line = await firstLine(child, 10_000);
++    const line = await firstLine(child, handshakeTimeoutMs(platform));
+     const handshake = parseManagedHandshake(line, platform.id);
+     if (handshake.version !== openPencil.version) throw new Error(`${platform.id}: unexpected OpenPencil version`);
+     const health = await fetch(`http://127.0.0.1:${handshake.port}/api/mcp/server`, { signal: AbortSignal.timeout(10_000) });
+@@ -220,6 +220,12 @@ async function verifyBinaryFormat(path, platform) {
+   }
+ }
+ 
++// darwin-x64 packages are smoked on Apple Silicon runners, where Rosetta
++// translates the whole daemon on its first launch (about 12 s in 0.9.4).
++function handshakeTimeoutMs(platform) {
++  return platform.os === 'darwin' && platform.cpu === 'x64' ? 120_000 : 10_000;
++}
++
+ async function firstLine(child, timeoutMs) {
+   return await new Promise((resolvePromise, rejectPromise) => {
+     let buffer = '';
+```
+
+**File**: `packages/op-dsh/scripts/verify-platform-packages.mjs` (modified, +7/-1)
+```diff
+@@ -222,7 +222,7 @@ async function smokeRuntime(platform) {
+   child.stderr.on('data', chunk => { stderr = (stderr + chunk).slice(-32_768) })
+   let smokeFailure
+   try {
+-    const line = await firstLine(child, 10_000)
++    const line = await firstLine(child, handshakeTimeoutMs(platform))
+     const handshake = parseManagedHandshake(line, platform.id)
+     if (handshake.version !== openPencil.version) {
+       throw new Error(`${platform.id}: daemon reports an unexpected OpenPencil version`)
+@@ -341,6 +341,12 @@ async function verifyBinaryFormat(path, platform) {
+   }
+ }
+ 
++// darwin-x64 packages are smoked on Apple Silicon runners, where Rosetta
++// translates the whole daemon on its first launch (about 12 s in 0.9.4).
++function handshakeTimeoutMs(platform) {
++  return platform.os === 'darwin' && platform.cpu === 'x64' ? 120_000 : 10_000
++}
++
+ async function firstLine(child, timeoutMs) {
+   return await new Promise((resolvePromise, rejectPromise) => {
+     let buffer = ''
+```
+
+**File**: `packages/op-qoder/scripts/verify-platform-packages.mjs` (modified, +7/-1)
+```diff
+@@ -180,7 +180,7 @@ async function smokeRuntime(platform) {
+     stdio: ['pipe', 'pipe', 'pipe'],
+   });
+   try {
+-    const line = await firstLine(child, 10_000);
++    const line = await firstLine(child, handshakeTimeoutMs(platform));
+     const handshake = parseManagedHandshake(line, platform.id);
+     if (handshake.version !== openPencil.version) throw new Error(`${platform.id}: unexpected OpenPencil version`);
+     const health = await fetch(`http://127.0.0.1:${handshake.port}/api/mcp/server`, { signal: AbortSignal.timeout(10_000) });
+@@ -220,6 +220,12 @@ async function verifyBinaryFormat(path, platform) {
+   }
+ }
+ 
++// darwin-x64 packages are smoked on Apple Silicon runners, where Rosetta
++// translates the whole daemon on its first launch (about 12 s in 0.9.4).
++function handshakeTimeoutMs(platform) {
++  return platform.os === 'darwin' && platform.cpu === 'x64' ? 120_000 : 10_000;
++}
++
+ async function firstLine(child, timeoutMs) {
+   return await new Promise((resolvePromise, rejectPromise) => {
+     let buffer = '';
+```
+
+**File**: `packages/op-qwenwork/scripts/verify-platform-packages.mjs` (modified, +7/-1)
+```diff
+@@ -182,7 +182,7 @@ async function smokeRuntime(platform) {
+     stdio: ['pipe', 'pipe', 'pipe'],
+   });
+   try {
+-    const line = await firstLine(child, 10_000);
++    const line = await firstLine(child, handshakeTimeoutMs(platform));
+     const handshake = parseManagedHandshake(line, platform.id);
+     if (handshake.version !== openPencil.version) throw new Error(`${platform.id}: unexpected OpenPencil version`);
+     const health = await fetch(`http://127.0.0.1:${handshake.port}/api/mcp/server`, { signal: AbortSignal.timeout(10_000) });
+@@ -222,6 +222,12 @@ async function verifyBinaryFormat(path, platform) {
+   }
+ }
+ 
++// darwin-x64 packages are smoked on Apple Silicon runners, where Rosetta
++// translates the whole daemon on its first launch (about 12 s in 0.9.4).
++function handshakeTimeoutMs(platform) {
++  return platform.os === 'darwin' && platform.cpu === 'x64' ? 120_000 : 10_000;
++}
++
+ async function firstLine(child, timeoutMs) {
+   return await new Promise((resolvePromise, rejectPromise) => {
+     let buffer = '';
+```
+
+**File**: `packages/op-workbuddy/scripts/verify-platform-packages.mjs` (modified, +7/-1)
+```diff
+@@ -181,7 +181,7 @@ async function smokeRuntime(platform) {
+     stdio: ['pipe', 'pipe', 'pipe'],
+   });
+   try {
+-    const line = await firstLine(child, 10_000);
++    const line = await firstLine(child, handshakeTimeoutMs(platform));
+     const handshake = parseManagedHandshake(line, platform.id);
+     if (handshake.version !== openPencil.version) throw new Error(`${platform.id}: unexpected OpenPencil version`);
+     const health = await fetch(`http://127.0.0.1:${handshake.port}/api/mcp/server`, { signal: AbortSignal.timeout(10_000) });
+@@ -221,6 +221,12 @@ async function verifyBinaryFormat(path, platform) {
+   }
+ }
+ 
++// darwin-x64 packages are smoked on Apple Silicon runners, where Rosetta
++// translates the whole daemon on its first launch (about 12 s in 0.9.4).
++function handshakeTimeoutMs(platform) {
++  return platform.os === 'darwin' && platform.cpu === 'x64' ? 120_000 : 10_000;
++}
++
+ async function firstLine(child, timeoutMs) {
+   return await new Promise((resolvePromise, rejectPromise) => {
+     let buffer = '';
+```
+
+---
+
+### Incident Patch 2: `6f1a065c` (2026-12-17)
+**Commit Message**: fix(desktop): keep homebrew and scoop updates going when the nix manifest pr cannot be opened
+
+Repository settings bar GitHub Actions from creating pull requests, so the Nix manifest step failed every release since v0.9.2 and the package-manager job, which needs release-draft to succeed, was skipped. Homebrew and Scoop were left on v0.9.1. The branch is still pushed, so the step is now non-fatal and leaves a warning with the compare link for opening the PR by hand.
+
+**File**: `.github/workflows/rust-release.yml` (modified, +7/-0)
+```diff
+@@ -1100,7 +1100,10 @@ jobs:
+       # The release branches are protected, so publish the generated hash
+       # update through a reviewable PR instead of trying to push as the
+       # GitHub Actions bot. Re-running a release updates the same PR branch.
++      # Not fatal: Actions may be barred from opening PRs, and package managers must still update.
+       - name: Open Nix release manifest update
++        id: nix-pr
++        continue-on-error: true
+         uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
+         with:
+           base: ${{ steps.nix-manifest.outputs.target-branch }}
+@@ -1114,6 +1117,10 @@ jobs:
+ 
+             This PR was generated by the Rust release workflow.
+ 
++      - name: Point at the Nix manifest branch when its PR could not be opened
++        if: steps.nix-pr.outcome == 'failure'
++        run: echo "::warning::Open the Nix manifest PR by hand ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/compare/${{ steps.nix-manifest.outputs.target-branch }}...automation/nix-release-manifest-v${OP_VERSION}?expand=1"
++
+   package-managers:
+     name: Update Homebrew tap and Scoop bucket
+     needs: [version, release-draft]
+```
+
+---
+
+### Incident Patch 3: `27926659` (2026-12-17)
+**Commit Message**: fix(agent): treat an empty children list as a leaf when comparing navs
+
+Since #319, find_node_mut no longer walks into leaf nodes, so it stops
+giving every rectangle an empty children vector as a side effect. The
+shared-nav fingerprint still told `children: []` apart from no children:
+the active-tab retarget inserts the empty vector on one side only, so an
+injected nav never matched its reference and was replaced on every run.
+injected_nav_is_idempotent_on_second_run failed on main as a result.
+
+**File**: `crates/op-orchestrator/src/unify_shared_nav.rs` (modified, +11/-0)
+```diff
+@@ -500,6 +500,17 @@ fn blank_content_fields(value: &mut serde_json::Value) {
+             serde_json::Value::String(String::new()),
+         );
+     }
++    // `children: []` and no `children` are the same leaf. Mutable walks
++    // (`PenNodeExt::children_mut`) insert the empty vector as a side effect,
++    // so a clone that was retargeted would otherwise never match a twin that
++    // was only read, and the pass would re-inject the nav on every run.
++    if map
++        .get("children")
++        .and_then(serde_json::Value::as_array)
++        .is_some_and(Vec::is_empty)
++    {
++        map.remove("children");
++    }
+     if let Some(serde_json::Value::Array(children)) = map.get_mut("children") {
+         for child in children.iter_mut() {
+             blank_content_fields(child);
+```
+
+**File**: `crates/op-orchestrator/src/unify_shared_nav_tests.rs` (modified, +15/-0)
+```diff
+@@ -581,3 +581,18 @@ fn injected_nav_still_gets_wired_by_wire_screen_navigation() {
+         );
+     }
+ }
++
++#[test]
++fn style_fingerprint_treats_an_empty_children_list_as_a_leaf() {
++    // `children_mut` inserts `children: []` on leaves it walks through; a
++    // retargeted clone must still match a twin that was only read.
++    let leaf: PenNode = serde_json::from_value(serde_json::json!({
++        "type": "rectangle", "id": "a", "width": 20.0, "height": 2.0,
++    }))
++    .expect("valid node");
++    let walked: PenNode = serde_json::from_value(serde_json::json!({
++        "type": "rectangle", "id": "b", "width": 20.0, "height": 2.0, "children": [],
++    }))
++    .expect("valid node");
++    assert_eq!(style_fingerprint(&leaf), style_fingerprint(&walked));
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #310** (2026-12-12): chore(release): update Nix release manifest for v0.9.3 (@Kayshen-X)
-- **PR #308** (2026-12-11): chore(release): update Nix release manifest for v0.9.2 (@Kayshen-X)
-- **PR #303** (closed): fix(editor): include an arc's full extent in svg path bounds (@jain05vaibhav)
-- **PR #302** (closed): fix(editor): parse every css colour form in svg import (@jain05vaibhav)
-- **PR #301** (closed): fix(renderer): clamp fold-preview rounding instead of failing the resize (@wilderchavezl)
-- **PR #300** (closed): fix(napi): keep a panic in the native key callback from aborting (@wilderchavezl)
+- **PR #331** (2026-12-19): feat(editor): 区分原型预览与幻灯片放映，支持从当前页放映和逐页播放入场动画 (@ArvinChen9539)
+- **PR #329** (2026-12-18): feat(editor): 支持原型连线调节、预览热点提示与 MCP 流程验证 (@ArvinChen9539)
+- **PR #327** (2026-12-17): chore(release): update Nix release manifest for v0.9.4 (@Kayshen-X)
+- **PR #326** (2026-12-17): fix(panels): 修复画布左下角 Agent 输入框无法收起的问题 (@ArvinChen9539)
+- **PR #324** (2026-12-17): fix(canvas): 恢复空格平移的光标反馈并为画板标题增加移动光标 (@ArvinChen9539)
+- **PR #323** (2026-12-17): fix(editor): 恢复左侧工具栏及其他编辑器控件的悬停文字提示 (@ArvinChen9539)
 
 ---
 
@@ -1970,51 +2100,37 @@ overwrites regions the frame still draws, transform/clip tables past
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): pin vendor/jian@8430e18 for large-document render fixes
+## X. agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ZSeven-W/openpencil. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/op-codex/scripts/verify-platform-packages.mjs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ZSeven-W/op-studio. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `dbbc2b4c`: deps): pin vendor/jian@8430e18 for large-document render fixes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e773f6e1`: agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/op-codex/scripts/verify-platform-packages.mjs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "0.1.4"
-version = "0.1.4"
-version = "0.1.4"
-version = "0.1.4"
-version = "0.1.4"
-version = "0.1.4"
-version = "0.1.4"
-version = "0.1.4"
-version = "0.1.4"
-version = "0.1.4"
-version = "0.1.4"
+    const line = await firstLine(child, handshakeTimeoutMs(platform));
+// darwin-x64 packages are smoked on Apple Silicon runners, where Rosetta
+// translates the whole daemon on its first launch (about 12 s in 0.9.4).
+function handshakeTimeoutMs(platform) {
+  return platform.os === 'darwin' && platform.cpu === 'x64' ? 120_000 : 10_000;
+}
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "0.1.3"
-version = "0.1.3"
-version = "0.1.3"
-version = "0.1.3"
-version = "0.1.3"
-version = "0.1.3"
-version = "0.1.3"
-version = "0.1.3"
-version = "0.1.3"
-version = "0.1.3"
-version = "0.1.3"
+    const line = await firstLine(child, 10_000);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `dbbc2b4c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e773f6e1` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

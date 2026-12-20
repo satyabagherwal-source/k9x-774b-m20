@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-20T13:45:40.849Z",
-  "total_records": 4525,
+  "last_updated": "2026-12-20T14:04:12.739Z",
+  "total_records": 4527,
   "domains": {
     "A": {
       "total": 53,
@@ -2520,7 +2520,7 @@
       ]
     },
     "H": {
-      "total": 1227,
+      "total": 1229,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3748,7 +3748,9 @@
         "domain_intelligence-technical-construction-intelligence-builderio-builder-learnings-core-invariants",
         "DOM-H-3328BC47",
         "DOM-H-19329AA6",
-        "DOM-H-515EF192"
+        "DOM-H-515EF192",
+        "domain_intelligence-technical-construction-intelligence-kokonut-labs-kokonutui-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-kokonut-labs-kokonutui-learnings-core-invari"
       ]
     },
     "I": {
@@ -11258,8 +11260,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "57308394226af847a8c76ca425209db5f6b69dc0a31db7d2393521640ba898e2",
-      "created_at": "2026-12-17T03:17:22.126Z"
+      "content_hash": "3c8e31defbbcb56bdc582cec5e95aa4903f7dca09a9786875c7ca62a7d28ccee",
+      "created_at": "2026-12-20T14:04:05.442Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -40339,8 +40341,8 @@
       "title": "Content & Information Intelligence: Open-Source-Legal/OpenContracts Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-open-source-legal-opencontracts-content-information-intelligence-open-source-leg.md",
       "repository": "Open-Source-Legal/OpenContracts",
-      "content_hash": "e412afd14bafe9f615d1aee0e59bfeb8576126d2af476f43c521b3548810dc08",
-      "created_at": "2026-11-21T19:07:45.372Z"
+      "content_hash": "a2f654d49c2dd7e5f02eb50b2ce0bf27d124c244a82298430c9e64d2fda2fa12",
+      "created_at": "2026-12-20T14:03:50.089Z"
     },
     "domain_intelligence-architecture-intelligence-tencent-hy-simulmt-30b-a3b-fp8-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tencent-hy-simulmt-30b-a3b-fp8-core-invariants",
@@ -40400,8 +40402,8 @@
       "title": "Content & Information Intelligence: open-source-legal-opencontracts-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-open-source-legal-opencontracts-learnings-content-information-intelligence-open-.md",
       "repository": "open-source-legal-opencontracts-learnings",
-      "content_hash": "3e561f394c7628b7f899525c53da5d9e0ec1a46f07b80fd2884ce2a59a88bfa0",
-      "created_at": "2026-11-21T19:11:50.789Z"
+      "content_hash": "07cceedb1b2e52af4c9e4b146597267c144717ce2336e7200f05f1a4300ffb9e",
+      "created_at": "2026-12-20T14:04:12.739Z"
     },
     "domain_intelligence-design-intelligence-openbmb-minicpm-ocr-1-0-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-openbmb-minicpm-ocr-1-0-core-invariants",
@@ -80921,10 +80923,10 @@
       "record_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-core-invariants",
       "domain_letter": "H",
       "title": "Technical Construction Intelligence: ZSeven-W/op-studio Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-op-studio-technical-construction-intelligence-zseven-w-op-studio-core-i.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-technical-construction-intelligence-zseven-w-op-studio-core-.md",
       "repository": "ZSeven-W/op-studio",
-      "content_hash": "827fb5b1317c12ddf994309d1d071c6a4cc58145b072d513b7db02b6d169dc2d",
-      "created_at": "2026-12-20T02:05:20.976Z"
+      "content_hash": "1a1d4cc7a1bdbaec4786232b8aa49225e1f1cf46b017960c19c7098d38df7c60",
+      "created_at": "2026-12-20T14:03:43.454Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -81432,6 +81434,24 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-20T11:35:54.362Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-kokonut-labs-kokonutui-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-kokonut-labs-kokonutui-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: kokonut-labs/kokonutui Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kokonut-labs-kokonutui-technical-construction-intelligence-kokonut-labs-kokonutu.md",
+      "repository": "kokonut-labs/kokonutui",
+      "content_hash": "5a0b640f92c212a09e1b600d5c96ecc936fc495ff49fa88ce763780809dd70bb",
+      "created_at": "2026-12-20T14:03:35.101Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-kokonut-labs-kokonutui-learnings-core-invari": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-kokonut-labs-kokonutui-learnings-core-invari",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: kokonut-labs-kokonutui-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kokonut-labs-kokonutui-learnings-technical-construction-intelligence-kokonut-lab.md",
+      "repository": "kokonut-labs-kokonutui-learnings",
+      "content_hash": "a51867a3d60466a3e1c2f0a742565efb1965874bd2d14bc5d433665e939f5ff1",
+      "created_at": "2026-12-20T14:04:02.501Z"
     }
   }
 }

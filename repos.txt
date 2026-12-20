@@ -6092,3 +6092,7 @@ https://huggingface.co/AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF
 # --- Automatically Discovered by AI Scout Engine [2026-12-20T11:12:19.218Z] ---
 # [HUGGINGFACE-AI-MODELS] meta-models/Muse-Glimmer-1.5-30B-GGUF (4280 score) - Verified Hugging Face Model: meta-models/Muse-Glimmer-1.5-30B-GGUF (228 likes, 6
 https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-20T14:03:24.475Z] ---
+# [FULLSTACK-UI] kokonut-labs/kokonutui (1555 score) - 100+ open-source React components for AI chat and agents. Tailwind CSS, Motion, 
+https://github.com/kokonut-labs/kokonutui

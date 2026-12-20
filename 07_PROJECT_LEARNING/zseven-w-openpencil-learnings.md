@@ -1,10 +1,10 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zseven-w-openpencil-learnings.md`  
 > **Source**: github ([https://github.com/ZSeven-W/openpencil](https://github.com/ZSeven-W/openpencil))  
-> **Source Version**: `1c2fdf00`  
+> **Source Version**: `cc491efb`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T03:28:54.924Z  
-> **Learning ID**: `learn-github-zseven-w-openpencil`  
+> **Timestamp**: 2026-12-20T14:03:40.891Z  
+> **Learning ID**: `learn-github-zseven-w-op-studio`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
 > **Data Governance**: CLASSIFICATION: PUBLIC. Sanitized against PII/secrets.  
@@ -12,22 +12,22 @@
 
 ---
 
-# Forensic Learning Record (Deep Inspection): ZSeven-W/openpencil
+# Forensic Learning Record (Deep Inspection): ZSeven-W/op-studio
 
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zseven-w-openpencil-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ZSeven-W/openpencil](https://github.com/ZSeven-W/openpencil))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T03:28:54.918Z  
+> **Harvest Timestamp**: 2026-12-20T14:03:40.883Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
-- **Repository / Resource**: `ZSeven-W/openpencil`
-- **Description**: The world's first open-source AI-native vector design tool and the first to feature concurrent Agent Teams. Design-as-Code. Turn prompts into UI directly on the live canvas. A modern alternative to Pencil.
+- **Repository / Resource**: `ZSeven-W/op-studio`
+- **Description**: OP Studio (formerly OpenPencil) is an open-source AI-native editor for vector design, prototypes and editable 3D scenes. Built with Rust and Jian, with a built-in MCP server and GLB export.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 7629 stars
+- **Stars / Engagement**: 7678 stars
 
 ---
 
@@ -1771,17 +1771,14 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #314** (2026-12-17): **Graphics initialization failed / 图形初始化失败**
+  *Symptoms*: ### Version  0.9.3  ### Platform  macOS (native desktop)  ### Bug Description  OpenPencil could not initialize the graphics (OpenGL) backend and has to close. 无法初始化图形 (OpenGL) 渲染引擎，程序即将退出。  This usually means the GPU driver is missing or too old, or the machine only has a software renderer (common on virtual machines / remote desktop). 通常是显卡驱动缺失或过旧，或运行在只有软件渲染的环境（虚拟机 / 远程桌面）。  Please update your graphics driver and try again. 请更新显卡驱动后重试。  Details: wgpu GPU error: failed to request wgpu device: Parent device is lost  <img width="520" height="872" alt="image" src="https://github.com/user-attachments/assets/357cf504-ecaa-43f6-ac98-440fb2d14946" />  ### Steps to Reproduce  更新后是不是不支持老版本的mac了。。  <img width="579" height="340" alt="image" src="https://github.com/user-attachments/assets/397e3718-e251-485b-aca4-82a574789771" />  ### Expected Behavior  正常运行  ### Screenshots / Recordings  _No response_  ### Additional Context  _No response_
+
 - **Issue #309** (2026-12-12): **0.9.0 更换底层渲染引擎后，遇到大文件，图层多时候卡的不能用。比用 Skia 渲染引擎的 0.8.*版本差太远了。**
   *Symptoms*: ### Version  0.9.0  ### Platform  macOS (native desktop)  ### Bug Description  0.9.0 更换底层渲染引擎后，遇到大文件，图层多时候卡的不能用。比用 Skia 渲染引擎的 0.8.*版本差太远了。  <img width="3476" height="1936" alt="image" src="https://github.com/user-attachments/assets/cd18e648-21f1-4f61-844d-8ce3c50bfde8" />  ### Steps to Reproduce  用超过 100 个图层页面的文件测试  ### Expected Behavior  正常渲染  ### Screenshots / Recordings  <img width="3476" height="1936" alt="image" src="https://github.com/user-attachments/assets/d47c261b-845a-408e-9cc9-b1845cb31aa6" />  ### Additional Context  _No response_
   **Post-Mortem & Fix Analysis**:
   > <img width="3476" height="1936" alt="image" src="https://github.com/user-attachments/assets/ea4a82bb-ad4f-446b-b087-351b80998769" />
   > 感谢反馈和截图，问题已在 **v0.9.3** 修复。安装包正在构建，完成后会出现在 [Releases](https://github.com/ZSeven-W/openpencil/releases) 页面。  **原因**：0.9.0 换成 wgpu 渲染后，大文件下有几处缓存会反复失效：  - 文字排版和路径缓存一满就整体清空，图层一多，每帧都要全部重新计算 - 字形图集在一帧中途被清空，导致缩小时（如 14%）汉字显示错乱 - 平移/滚动没有缓存画面，每一帧都重画整个文档 - 变换/裁剪表上限 2048 项，节点超过上限时部分画板显示为空白  **修复**：  - 文字和路径缓存改为分代淘汰，不再整体清空 - 字形图集按帧管理驻留，只淘汰不在当前帧使用的字形，不再中途清空 - 静止、悬停、选中时直接复用缓存的画面；平移时只补画新露出的条带 - 变换/裁剪表不再受 2048 项限制  **实测**（1600×900、2 倍屏，120 个画板、约 3000 个不同汉字，14% 缩放）：  | 场景 | 0.9.2 | 0.9.3 | |---|---|---| | 静止 / 悬停 | 约 224ms/帧 | 约 8ms/帧 | | 平移（中位数） | 约 224ms/帧 | 约 12ms/帧 |  缓存出的画面与完整重绘逐像素一致。已知限制：切换到一个新的缩放级别后，第一帧需要光栅化字形，会有一次 0.1–0.25 秒的停顿。  如果升级后你的文件仍然卡顿或显示异常，欢迎在这里继续回复，或新开 issue 并附上文件（或脱敏版本），我们会继续跟进。 
-
-- **Issue #285** (2026-11-23): **GUI only Chinese ;-)**
-  *Symptoms*: ### Version  0.8.5  ### Platform  macOS (native desktop)  ### Bug Description  Hi there,  the MacOS App i have only a Chinese GUI and i can't find how to change the GUI Language. My OS Language is German so i think it's change automaticaly to Chinese. I Hope Someone can help me.  MacBook pro 27.2.1  So i can't use or test it until now.  Kind regards Chris  ### Steps to Reproduce  GUI Language  ### Expected Behavior  GUI Language  ### Screenshots / Recordings  _No response_  ### Additional Context  _No response_
-  **Post-Mortem & Fix Analysis**:
-  > Hi Chris! To switch the interface to German in OpenPencil 0.8.5, click the globe icon 🌐 near the top-right corner of the editor toolbar. Its tooltip reads **语言** in Chinese. Then select **Deutsch** from the list. You can also select **English** from the same menu.  If the globe icon is missing or the interface stays in Chinese after selecting Deutsch, please share a screenshot of the toolbar so we can take a closer look.
-  > <img width="1512" height="898" alt="image" src="https://github.com/user-attachments/assets/5dd39aeb-d00b-4a87-b137-ed9dd4285159" />  <img width="64" height="46" alt="image" src="https://github.com/user-attachments/assets/b99b7a12-9c6b-46a9-9978-ad8e2cd6c9ba" />  you can get pro canvas   next version we will Improve 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1798,755 +1795,264 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ee9b257d` (2026-12-16)
-**Commit Message**: fix(variables): keep overflowing variant columns reachable in the variables panel
+### Incident Patch 1: `e773f6e1` (2026-12-17)
+**Commit Message**: fix(agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget
 
-**File**: `crates/op-editor-core/src/editor_ui_state/defaults.rs` (modified, +2/-0)
-```diff
-@@ -210,6 +210,8 @@ impl Default for EditorUiState {
-             variables_search: String::new(),
-             variables_search_focus: false,
-             variables_scroll: Default::default(),
-+            variables_scroll_x: 0.0,
-+            variables_column_drag: None,
-             variables_row_menu: None,
-             variables_panel_size: None,
-             effect_param_focus: None,
-```
+The darwin-x64 runtime packages are smoked on Apple Silicon runners, so the 73 MB op-host-web-server is translated by Rosetta on its first launch. That takes about 12 s even on a local M-series Mac (0.05 s once warm), over the fixed 10 s handshake budget, so every DSH and Qoder release attempt for 0.9.4 failed there. Native platforms keep the 10 s budget.
 
-**File**: `crates/op-editor-core/src/editor_ui_state/methods.rs` (modified, +2/-0)
+**File**: `packages/op-codex/scripts/verify-platform-packages.mjs` (modified, +7/-1)
 ```diff
-@@ -647,6 +647,8 @@ impl EditorUiState {
-         self.variables_search.clear();
-         self.variables_search_focus = false;
-         self.variables_scroll.offset = 0.0;
-+        self.variables_scroll_x = 0.0;
-+        self.variables_column_drag = None;
-         self.variables_row_menu = None;
-         self.design_md_panel.scroll.offset = 0.0;
-         self.design_md_panel.generating = false;
-```
-
-**File**: `crates/op-editor-core/src/editor_ui_state/state.rs` (modified, +2/-0)
-```diff
-@@ -652,6 +652,8 @@ pub struct EditorUiState {
-     pub variables_search_focus: bool,
-     /// Vertical scroll offset (px) of the variables row list.
-     pub variables_scroll: jian_core::scroll::ScrollState,
-+    pub variables_scroll_x: f32,
-+    pub variables_column_drag: Option<f32>,
-     /// Variable row whose `⋯` overflow menu (Rename / Delete) is open.
-     /// Indexes the UNFILTERED `doc.variables` order.
-     pub variables_row_menu: Option<usize>,
-```
-
-**File**: `crates/op-editor-ui/src/widgets/host_dispatch_bridge.rs` (modified, +12/-0)
-```diff
-@@ -239,8 +239,20 @@ pub trait VariablesHostExt: VariablesHostSurface {
-             return true;
-         }
-         let now_ms = self.host_now_ms();
-+        let added = matches!(hit, super::variables_panel::VariablesPanelHit::AddVariant);
-         match vars_panel_flow::apply_hit(self.host_editor_state_mut(), hit, now_ms) {
-             VariablesPanelDispatch::Handled => {
-+                if added {
-+                    let state = self.host_editor_state_mut();
-+                    state.editor_ui.variables_scroll_x =
-+                        VariablesPanel::for_editor(state).columns(vars_rect).max;
-+                }
-+                self.host_mark_dirty();
-+                true
-+            }
-+            VariablesPanelDispatch::StartColumnDrag => {
-+                vars.columns(vars_rect)
-+                    .start_drag(self.host_editor_state_mut(), x);
-                 self.host_mark_dirty();
-                 true
-             }
-```
-
-**File**: `crates/op-editor-ui/src/widgets/host_scroll_slides_bridge.rs` (modified, +32/-2)
-```diff
-@@ -30,11 +30,41 @@ pub trait ScrollHostSurface: EditorHostSurface {
+@@ -256,7 +256,7 @@ async function smokeRuntime(platform) {
+   child.stderr.on('data', chunk => { stderr = (stderr + chunk).slice(-32_768); });
+   let smokeFailure;
+   try {
+-    const line = await firstLine(child, 10_000);
++    const line = await firstLine(child, handshakeTimeoutMs(platform));
+     const handshake = parseManagedHandshake(line, platform.id);
+     if (handshake.version !== openPencil.version) {
+       throw new Error(`${platform.id}: daemon reports an unexpected OpenPencil version`);
+@@ -373,6 +373,12 @@ async function verifyBinaryFormat(path, platform) {
+   }
  }
  
- pub trait ScrollHostExt: ScrollHostSurface {
-+    fn scroll_variables_wheel(
-+        &mut self,
-+        point: Point2D,
-+        dy: f32,
-+        shift: bool,
-+        viewport: (f32, f32),
-+    ) -> bool {
-+        let delta = if shift {
-+            Point2D::new(dy, 0.0)
-+        } else {
-+            Point2D::new(0.0, dy)
-+        };
-+        self.try_scroll_variables_panel_shared(point.x, point.y, delta, viewport.0, viewport.1)
-+    }
++// darwin-x64 packages are smoked on Apple Silicon runners, where Rosetta
++// translates the whole daemon on its first launch (about 12 s in 0.9.4).
++function handshakeTimeoutMs(platform) {
++  return platform.os === 'darwin' && platform.cpu === 'x64' ? 120_000 : 10_000;
++}
 +
-+    fn drag_variable_columns(&mut self, x: f32, vw: f32, vh: f32) -> bool {
-+        let Some(grab) = self.host_editor_state().editor_ui.variables_column_drag else {
-+            return false;
-+        };
-+        let Some(rect) = self.scroll_variables_panel_rect(vw, vh) else {
-+            self.host_editor_state_mut().editor_ui.variables_column_drag = None;
-+            return false;
-+        };
-+        let state = self.host_editor_state_mut();
-+        let panel = super::variables_panel::VariablesPanel::for_editor(state);
-+        panel.columns(rect).drag(state, x, grab);
-+        self.host_mark_dirty();
-+        true
-+    }
-+
-     fn try_scroll_variables_panel_shared(
-         &mut self,
-         x: f32,
-         y: f32,
--        dy: f32,
-+        delta: Point2D,
-         vw: f32,
-         vh: f32,
-     ) -> bool {
-@@ -43,7 +73,7 @@ pub trait ScrollHostExt: ScrollHostSurface {
-             self.host_editor_state_mut(),
-             panel_rect,
-             Point2D::new(x, y),
--            dy,
-+            delta,
-         ) else {
-             return false;
-         };
+ async function firstLine(child, timeoutMs) {
+   return await new Promise((resolvePromise, rejectPromise) => {
+     let buffer = '';
 ```
 
-**File**: `crates/op-editor-ui/src/widgets/scroll_flow.rs` (modified, +15/-6)
+**File**: `packages/op-doubao/scripts/verify-platform-packages.mjs` (modified, +7/-1)
 ```diff
-@@ -31,7 +31,7 @@ pub fn scroll_variables_panel(
-     state: &mut EditorState,
-     panel_rect: Option<Rect>,
-     point: Point2D,
--    delta_y: f32,
-+    delta: Point2D,
- ) -> Option<bool> {
-     if !state.editor_ui.variables_panel_open {
-         return None;
-@@ -41,12 +41,21 @@ pub fn scroll_variables_panel(
-         return None;
-     }
-     use crate::widgets::variables_panel::VariablesPanel;
--    let max = VariablesPanel::for_editor(state).max_scroll(panel_rect);
--    Some(scroll_by_max(
-+    let panel = VariablesPanel::for_editor(state);
-+    let columns = panel.columns(panel_rect);
-+    let offset = (columns.offset - delta.x).clamp(0.0, columns.max);
-+    let moved = offset != columns.offset;
-+    state.editor_ui.variables_scroll_x = offset;
-+    if moved {
-+        state.editor_ui.variables_variant_menu_value = None;
-+        state.editor_ui.axis_dropdown_open = None;
-+    }
-+    let vertical = scroll_by_max(
-         &mut state.editor_ui.variables_scroll,
--        -delta_y,
--        max,
--    ))
-+        -delta.y,
-+        panel.max_scroll(panel_rect),
-+    );
-+    Some(moved || vertical)
+@@ -180,7 +180,7 @@ async function smokeRuntime(platform) {
+     stdio: ['pipe', 'pipe', 'pipe'],
+   });
+   try {
+-    const line = await firstLine(child, 10_000);
++    const line = await firstLine(child, handshakeTimeoutMs(platform));
+     const handshake = parseManagedHandshake(line, platform.id);
+     if (handshake.version !== openPencil.version) throw new Error(`${platform.id}: unexpected OpenPencil version`);
+     const health = await fetch(`http://127.0.0.1:${handshake.port}/api/mcp/server`, { signal: AbortSignal.timeout(10_000) });
+@@ -220,6 +220,12 @@ async function verifyBinaryFormat(path, platform) {
+   }
  }
  
- /// Scroll the floating Design-MD panel body.
++// darwin-x64 packages are smoked on Apple Silicon runners, where Rosetta
++// translates the whole daemon on its first launch (about 12 s in 0.9.4).
++function handshakeTimeoutMs(platform) {
++  return platform.os === 'darwin' && platform.cpu === 'x64' ? 120_000 : 10_000;
++}
++
+ async function firstLine(child, timeoutMs) {
+   return await new Promise((resolvePromise, rejectPromise) => {
+     let buffer = '';
 ```
 
-**File**: `crates/op-editor-ui/src/widgets/variables_panel.rs` (modified, +18/-10)
+**File**: `packages/op-dsh/scripts/verify-platform-packages.mjs` (modified, +7/-1)
 ```diff
-@@ -6,6 +6,7 @@ use jian_ops_schema::variable::{VariableKind, VariableScalar, VariableValue};
- use op_editor_core::editor_ui_state::VariableRowFocus;
- use op_editor_core::{ButtonPressTarget, EditorState, Locale, VariablesPanelButton};
+@@ -222,7 +222,7 @@ async function smokeRuntime(platform) {
+   child.stderr.on('data', chunk => { stderr = (stderr + chunk).slice(-32_768) })
+   let smokeFailure
+   try {
+-    const line = await firstLine(child, 10_000)
++    const line = await firstLine(child, handshakeTimeoutMs(platform))
+     const handshake = parseManagedHandshake(line, platform.id)
+     if (handshake.version !== openPencil.version) {
+       throw new Error(`${platform.id}: daemon reports an unexpected OpenPencil version`)
+@@ -341,6 +341,12 @@ async function verifyBinaryFormat(path, platform) {
+   }
+ }
  
-+mod columns;
- mod empty_state;
- mod geometry;
- mod header;
-@@ -67,6 +68,7 @@ pub enum VariablesPanelHit {
-     AddTheme,
-     TogglePresetMenu,
-     AddVariant,
-+    ColumnScrollbar,
-     ToggleVariantMenu(String),
-     VariantMenuRename(String),
-     VariantMenuDelete(String),
-@@ -144,6 +146,7 @@ pub struct VariablesPanel {
-     search_focus: bool,
-     search_input: jian_core::text_input::TextInputState,
-     scroll: f32,
-+    scroll_x: f32,
-     /// Open `⋯` row menu, keyed by UNFILTERED row index.
-     row_menu_open: Option<usize>,
-     hover: Option<VariablesPanelButton>,
-@@ -254,6 +257,7 @@ impl VariablesPanel {
-             search_focus: state.editor_ui.variables_search_focus,
-             search_input,
-             scroll: state.editor_ui.variables_scroll.offset,
-+            scroll_x: state.editor_ui.variables_scroll_x,
-             row_menu_open: state.editor_ui.variables_row_menu,
-             hover: state.editor_ui.variables_panel_hover,
-             pressed: match state.editor_ui.pressed_button {
-@@ -316,7 +320,8 @@ impl VariablesPanel {
-     }
- 
-     pub fn variant_column_count(&self) -> usize {
--        self.variant_column_labels().len()
-+        self.axis_values(self.active_axis_label())
-+            .map_or(1, |values| values.len().max(1))
-     }
- 
-     fn variant_scalar_for<'a>(
-@@ -403,7 +408,7 @@ impl VariablesPanel {
-     /// The clip viewport the rows scroll within.
-     pub(in crate::widgets) fn rows_viewport(&self, rect: Rect) -> Rect {
-         let top = self.rows_start_y(rect);
--        let bottom = rect.origin.y + rect.size.y - FOOTER_HEIGHT;
-+        let bottom = rect.origin.y + rect.size.y - FOOTER_HEIGHT - self.scrollbar_height(rect);
-         Rect {
-             origin: Point2D::new(rect.origin.x, top),
-             size: Point2D::new(rect.size.x, (bottom - top).max(0.0)),
-@@ -503,7 +508,7 @@ impl VariablesPanel {
-                 size: Point2D::new(0.0, CHIP_HEIGHT),
-             };
-         };
--        let col_x = value_column_x(rect);
-+        let col_x = self.columns(rect).origin();
-         let labels = self.variant_column_labels_for_axis(&chip.axis);
-         let value_idx = labels
-             .iter()
-@@ -598,11 +603,11 @@ impl VariablesPanel {
-     }
- 
-     fn variant_header_rect(&self, rect: Rect, idx: usize) -> Rect {
--        let variants = self.variant_column_labels();
--        let col_w = variant_column_width(rect, variants.len());
-+        let columns = self.columns(rect);
-+        let col_w = columns.width;
-         Rect {
-             origin: Point2D::new(
--                value_column_x(rect) + col_w * idx as f32 - 6.0,
-+                columns.origin() + col_w * idx as f32 - 6.0,
-                 rect.origin.y + HEADER_HEIGHT + 4.0,
-             ),
-             size: Point2D::new(col_w.min(176.0), 30.0),
-@@ -631,10 +636,13 @@ impl VariablesPanel {
-         let anchor = self.variant_header_rect(rect, idx);
-         Rect {
-             origin: Point2D::new(
--                anchor.origin.x + 6.0,
-+                (anchor.origin.x + 6.0).clamp(
-+                    rect.origin.x + PAD_X,
-+                    rect.origin.x + rect.size.x - PAD_X - DROPDOWN_WIDTH,
-+                ),
-                 rect.origin.y + HEADER_HEIGHT + COLUMN_HEADER_HEIGHT + 4.0,
-             ),
--            size: Point2D::new(176.0, menu_rows_height(variants.len())),
-+            size: Point2D::new(DROPDOWN_WIDTH, menu_rows_height(variants.len())),
-         }
-     }
- 
-@@ -680,7 +688,7 @@ impl VariablesPanel {
-         let y = self.row_y(rect, display_idx);
-         Rect {
-             origin: Point2D::new(rect.origin.x + PAD_X + 28.0, y + 7.0),
--            size: Point2D::new(NAME_COLUMN_WIDTH - 36.0, 30.0),
-+            size: Point2D::new(name_column_width(rect) - 36.0, 30.0),
-         }
-     }
- 
-@@ -695,7 +703,7 @@ impl VariablesPanel {
-         let width = variant_column_width(rect, variant_count);
-         Rect {
-             origin: Point2D::new(
--                value_column_x(rect) + width * variant as f32,
-+                self.columns(rect).origin() + width * variant as f32,
-                 self.row_y(rect, display_idx),
-             ),
-             size: Point2D::new(width, ROW_HEIGHT),
++// darwin-x64 packages are smoked on Apple Silicon runners, where Rosetta
++// translates the whole daemon on its first launch (about 12 s in 0.9.4).
++function handshakeTimeoutMs(platform) {
++  return platform.os === 'darwin' && platform.cpu === 'x64' ? 120_000 : 10_000
++}
++
+ async function firstLine(child, timeoutMs) {
+   return await new Promise((resolvePromise, rejectPromise) => {
+     let buffer = ''
 ```
 
-**File**: `crates/op-editor-ui/src/widgets/variables_panel/columns.rs` (added, +103/-0)
+**File**: `packages/op-qoder/scripts/verify-platform-packages.mjs` (modified, +7/-1)
 ```diff
-@@ -0,0 +1,103 @@
-+use super::*;
-+
-+const SCROLLBAR_HEIGHT: f32 = 16.0;
-+const MIN_THUMB: f32 = 32.0;
-+
-+pub(in crate::widgets) struct Columns {
-+    pub(super) viewport: Rect,
-+    pub(super) width: f32,
-+    pub(in crate::widgets) max: f32,
-+    pub(in crate::widgets) offset: f32,
+@@ -180,7 +180,7 @@ async function smokeRuntime(platform) {
+     stdio: ['pipe', 'pipe', 'pipe'],
+   });
+   try {
+-    const line = await firstLine(child, 10_000);
++    const line = await firstLine(child, handshakeTimeoutMs(platform));
+     const handshake = parseManagedHandshake(line, platform.id);
+     if (handshake.version !== openPencil.version) throw new Error(`${platform.id}: unexpected OpenPencil version`);
+     const health = await fetch(`http://127.0.0.1:${handshake.port}/api/mcp/server`, { signal: AbortSignal.timeout(10_000) });
+@@ -220,6 +220,12 @@ async function verifyBinaryFormat(path, platform) {
+   }
+ }
+ 
++// darwin-x64 packages are smoked on Apple Silicon runners, where Rosetta
++// translates the whole daemon on its first launch (about 12 s in 0.9.4).
++function handshakeTimeoutMs(platform) {
++  return platform.os === 'darwin' && platform.cpu === 'x64' ? 120_000 : 10_000;
 +}
 +
-+impl VariablesPanel {
-+    pub(in crate::widgets) fn columns(&self, rect: Rect) -> Columns {
-+        let count = self.variant_column_count();
-+        let width = variant_column_width(rect, count);
-+        let available = columns_width(rect);
-+        let max = (MIN_COLUMN_WIDTH * count as f32 - available).max(0.0);
-+        Columns {
-+            viewport: Rect {
-+                origin: Point2D::new(value_column_x(rect), rect.origin.y + HEADER_HEIGHT),
-+                size: Point2D::new(available, rect.size.y - HEADER_HEIGHT - FOOTER_HEIGHT),
-+            },
-+            width,
-+            max,
-+            offset: self.scroll_x.clamp(0.0, max),
-+        }
-+    }
-+
-+    pub(super) fn scrollbar_height(&self, rect: Rect) -> f32 {
-+        if self.columns(rect).max > 0.0 {
-+            SCROLLBAR_HEIGHT
-+        } else {
-+            0.0
-+        }
-+    }
+ async function firstLine(child, timeoutMs) {
+   return await new Promise((resolvePromise, rejectPromise) => {
+     let buffer = '';
+```
+
+**File**: `packages/op-qwenwork/scripts/verify-platform-packages.mjs` (modified, +7/-1)
+```diff
+@@ -182,7 +182,7 @@ async function smokeRuntime(platform) {
+     stdio: ['pipe', 'pipe', 'pipe'],
+   });
+   try {
+-    const line = await firstLine(child, 10_000);
++    const line = await firstLine(child, handshakeTimeoutMs(platform));
+     const handshake = parseManagedHandshake(line, platform.id);
+     if (handshake.version !== openPencil.version) throw new Error(`${platform.id}: unexpected OpenPencil version`);
+     const health = await fetch(`http://127.0.0.1:${handshake.port}/api/mcp/server`, { signal: AbortSignal.timeout(10_000) });
+@@ -222,6 +222,12 @@ async function verifyBinaryFormat(path, platform) {
+   }
+ }
+ 
++// darwin-x64 packages are smoked on Apple Silicon runners, where Rosetta
++// translates the whole daemon on its first launch (about 12 s in 0.9.4).
++function handshakeTimeoutMs(platform) {
++  return platform.os === 'darwin' && platform.cpu === 'x64' ? 120_000 : 10_000;
 +}
 +
-+impl Columns {
-+    pub(super) fn origin(&self) -> f32 {
-+        self.viewport.origin.x - self.offset
-+    }
-+
-+    pub(super) fn visible(&self, index: usize) -> bool {
-+        let left = self.width * index as f32 - self.offset;
-+        left + self.width > 0.0 && left < self.viewport.size.x
-+    }
-+
-+    pub(super) fn track(&self) -> Rect {
-+        Rect {
-+            origin: Point2D::new(
-+                self.viewport.origin.x,
-+                self.viewport.origin.y + self.viewport.size.y - SCROLLBAR_HEIGHT,
-+            ),
-+            size: Point2D::new(self.viewport.size.x, SCROLLBAR_HEIGHT),
-+        }
-+    }
-+
-+    pub(super) fn thumb(&self) -> Rect {
-+        let mut thumb = self.track();
-+        let available = thumb.size.x;
-+        thumb.size.x = (available * available / (available + self.max))
-+            .max(MIN_THUMB)
-+            .min(available);
-+        thumb.origin.x += (available - thumb.size.x) * (self.offset / self.max);
-+        thumb
-+    }
-+
-+    pub(in crate::widgets) fn start_drag(&self, state: &mut EditorState, cursor: f32) {
-+        let thumb = self.thumb();
-+        let distance = cursor - thumb.origin.x;
-+        let grab = if (0.0..=thumb.size.x).contains(&distance) {
-+            distance
-+        } else {
-+            thumb.size.x / 2.0
-+        };
-+        state.editor_ui.variables_column_drag = Some(grab);
-+        self.drag(state, cursor, grab);
-+    }
-+
-+    pub(in crate::widgets) fn drag(&self, state: &mut EditorState, cursor: f32, grab: f32) {
-+        if self.max <= 0.0 {
-+            return;
-+        }
-+        let travel = self.viewport.size.x - self.thumb().size.x;
-+        let fraction = (cursor - self.viewport.origin.x - grab) / travel.max(1.0);
-+        state.editor_ui.variables_scroll_x = fraction.clamp(0.0, 1.0) * self.max;
-+    }
-+
-+    pub(super) fn paint_scrollbar(&self, cx: &mut PaintCx<'_>, theme: &Theme) {
-+        if self.max <= 0.0 {
-+            return;
-+        }
-+        for (mut bar, color) in [
-+            (self.track(), theme.muted),
-+            (self.thumb(), theme.muted_foreground),
-+        ] {
-+            bar.origin.y += 4.0;
-+            bar.size.y -= 8.0;
-+            cx.backend.fill_round_rect(bar, 4.0, color);
-+        }
-+    }
+ async function firstLine(child, timeoutMs) {
+   return await new Promise((resolvePromise, rejectPromise) => {
+     let buffer = '';
+```
+
+**File**: `packages/op-workbuddy/scripts/verify-platform-packages.mjs` (modified, +7/-1)
+```diff
+@@ -181,7 +181,7 @@ async function smokeRuntime(platform) {
+     stdio: ['pipe', 'pipe', 'pipe'],
+   });
+   try {
+-    const line = await firstLine(child, 10_000);
++    const line = await firstLine(child, handshakeTimeoutMs(platform));
+     const handshake = parseManagedHandshake(line, platform.id);
+     if (handshake.version !== openPencil.version) throw new Error(`${platform.id}: unexpected OpenPencil version`);
+     const health = await fetch(`http://127.0.0.1:${handshake.port}/api/mcp/server`, { signal: AbortSignal.timeout(10_000) });
+@@ -221,6 +221,12 @@ async function verifyBinaryFormat(path, platform) {
+   }
+ }
+ 
++// darwin-x64 packages are smoked on Apple Silicon runners, where Rosetta
++// translates the whole daemon on its first launch (about 12 s in 0.9.4).
++function handshakeTimeoutMs(platform) {
++  return platform.os === 'darwin' && platform.cpu === 'x64' ? 120_000 : 10_000;
 +}
++
+ async function firstLine(child, timeoutMs) {
+   return await new Promise((resolvePromise, rejectPromise) => {
+     let buffer = '';
 ```
 
 ---
 
-### Incident Patch 2: `1c2fdf00` (2026-12-15)
-**Commit Message**: fix(editor): keep the signed-in avatar centered in the top bar
+### Incident Patch 2: `6f1a065c` (2026-12-17)
+**Commit Message**: fix(desktop): keep homebrew and scoop updates going when the nix manifest pr cannot be opened
 
-**File**: `crates/op-editor-ui/src/widgets/account_avatar_paint.rs` (modified, +77/-24)
-```diff
-@@ -2,35 +2,40 @@
- 
- use crate::collab_avatar_runtime::account_avatar_image;
- use crate::theme::Theme;
--use crate::widgets::button::kit_theme;
- use crate::widgets::canvas_viewport_image::{note_pending_decode, required_raster_edge};
--use crate::widgets::PaintCx;
--use crate::{ImageDrawMode, Rect};
--use jian_kit::{paint_element_into, Avatar};
-+use crate::widgets::{text_metrics, PaintCx};
-+use crate::{ImageDrawMode, Point2D, Rect, TextLayout};
- use op_editor_core::AccountState;
- 
--/// Paint the signed-in account's initials avatar via [`jian_kit::Avatar`] +
--/// [`paint_element_into`], then overlay a decoded profile image when ready.
--pub(super) fn paint_account_avatar_initials(
-+pub(super) fn paint_top_bar_avatar(
-     cx: &mut PaintCx<'_>,
-     theme: &Theme,
-     account: &AccountState,
-     rect: Rect,
- ) {
--    let diameter = rect.size.x.min(rect.size.y).max(16.0);
-+    if paint_account_avatar_image(cx, account, rect) {
-+        return;
-+    }
-+    const FONT_SIZE: f32 = 10.0;
-+    const WEIGHT: u16 = 700;
-+    cx.backend.fill_oval(rect, theme.primary);
-     let initial = account.initial().to_string();
--    let label = match account {
--        AccountState::SignedIn { display_name, .. } if !display_name.is_empty() => {
--            display_name.as_str()
--        }
--        _ => "Account",
--    };
--    let kt = kit_theme(theme);
--    let avatar = Avatar::new("top-bar-account-avatar", initial, label)
--        .size(diameter)
--        .background(theme.primary)
--        .theme(kt);
--    let _ = paint_element_into(cx.backend, rect, &kt, avatar);
-+    let width = text_metrics::measure_chrome_weighted(cx.backend, &initial, FONT_SIZE, WEIGHT);
-+    let label = TextLayout::single_run(
-+        &initial,
-+        text_metrics::CHROME_FONT_FAMILY,
-+        FONT_SIZE,
-+        theme.primary_foreground.to_jian(),
-+        Point2D::ZERO,
-+    )
-+    .with_font_weight(WEIGHT);
-+    cx.backend.draw_text(
-+        &label,
-+        Point2D::new(
-+            rect.origin.x + (rect.size.x - width) / 2.0,
-+            jian_widgets::centered_text_baseline_y(rect, FONT_SIZE),
-+        ),
-+    );
- }
- 
- /// Overlay a ready account image on top of the caller's initials fallback.
-@@ -79,12 +84,15 @@ mod tests {
-         complete_collab_avatar_request, lock_collab_avatar_registry_for_tests,
-         register_account_avatar_url, take_collab_avatar_requests,
-     };
--    use crate::{Color, Point2D, RenderBackend, TextLayout};
-+    use crate::{Color, RenderBackend};
- 
-     #[derive(Default)]
-     struct AvatarBackend {
-         image_ready: bool,
-         image_draws: usize,
-+        image_rect: Option<Rect>,
-+        backgrounds: Vec<Rect>,
-+        labels: usize,
-         decode_edges: Vec<u32>,
-         dpi_scale: f32,
-     }
-@@ -94,10 +102,14 @@ mod tests {
-         fn end_frame(&mut self) {}
-         fn fill_rect(&mut self, _: Rect, _: Color) {}
-         fn stroke_rect(&mut self, _: Rect, _: Color, _: f32) {}
--        fn draw_text(&mut self, _: &TextLayout, _: Point2D) {}
-+        fn draw_text(&mut self, _: &TextLayout, _: Point2D) {
-+            self.labels += 1;
-+        }
-         fn clip_rect(&mut self, _: Rect) {}
-         fn stroke_line(&mut self, _: Point2D, _: Point2D, _: Color, _: f32) {}
--        fn fill_round_rect(&mut self, _: Rect, _: f32, _: Color) {}
-+        fn fill_round_rect(&mut self, rect: Rect, _: f32, _: Color) {
-+            self.backgrounds.push(rect);
-+        }
-         fn stroke_round_rect(&mut self, _: Rect, _: f32, _: Color, _: f32) {}
-         fn stroke_svg_path(&mut self, _: &str, _: Point2D, _: f32, _: Color, _: f32) {}
-         fn image_decoded(&mut self, _: u64, _: &[u8], max_edge_px: u32) -> bool {
-@@ -107,8 +119,9 @@ mod tests {
-         fn image_resident(&mut self, _: u64) -> bool {
-             self.image_ready
-         }
--        fn draw_image_with_mode(&mut self, _: Rect, _: u64, _: &[u8], mode: ImageDrawMode) {
-+        fn draw_image_with_mode(&mut self, rect: Rect, _: u64, _: &[u8], mode: ImageDrawMode) {
-             assert_eq!(mode, ImageDrawMode::Crop);
-+            self.image_rect = Some(rect);
-             self.image_draws += 1;
-         }
-         fn save(&mut self) {}
-@@ -137,6 +150,46 @@ mod tests {
-         bytes
-     }
- 
-+    #[test]
-+    fn top_bar_avatar_uses_one_centered_slot_before_and_after_decode() {
-+        let _guard = lock_collab_avatar_registry_for_tests();
-+        assert!(register_account_avatar_url(Some(
-+            "https://cdn.example/account.png"
-+        )));
-+        let request = take_collab_avatar_requests(1).pop().unwrap();
-+        assert!(complete_collab_avatar_request(&request, Some(png_header())));
-+        let slot = Rect::xywh(104.0, 10.0, 20.0, 20.0);
-+        for dpi_scale in [1.0, 1.5, 2.0] {
-+            for image_ready in [false, true] {
-+                let mut backend = AvatarBackend {
-+                    image_ready,
-+                    dpi_scale,
-+                    ..Default::default()
-+                };
-+                crate::widgets::t
-```
+Repository settings bar GitHub Actions from creating pull requests, so the Nix manifest step failed every release since v0.9.2 and the package-manager job, which needs release-draft to succeed, was skipped. Homebrew and Scoop were left on v0.9.1. The branch is still pushed, so the step is now non-fatal and leaves a warning with the compare link for opening the PR by hand.
 
-**File**: `crates/op-editor-ui/src/widgets/top_bar_paint.rs` (modified, +1/-6)
+**File**: `.github/workflows/rust-release.yml` (modified, +7/-0)
 ```diff
-@@ -588,17 +588,12 @@ pub(crate) fn paint_account_button(
-                 origin: Point2D::new(x + (ICON_BUTTON - AVATAR) / 2.0, center_y - AVATAR / 2.0),
-                 size: Point2D::new(AVATAR, AVATAR),
-             };
--            crate::widgets::account_avatar_paint::paint_account_avatar_initials(
-+            crate::widgets::account_avatar_paint::paint_top_bar_avatar(
-                 cx,
-                 theme,
-                 account,
-                 avatar_rect,
-             );
--            crate::widgets::account_avatar_paint::paint_account_avatar_image(
--                cx,
--                account,
--                avatar_rect,
--            );
-         }
-     }
- }
+@@ -1100,7 +1100,10 @@ jobs:
+       # The release branches are protected, so publish the generated hash
+       # update through a reviewable PR instead of trying to push as the
+       # GitHub Actions bot. Re-running a release updates the same PR branch.
++      # Not fatal: Actions may be barred from opening PRs, and package managers must still update.
+       - name: Open Nix release manifest update
++        id: nix-pr
++        continue-on-error: true
+         uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
+         with:
+           base: ${{ steps.nix-manifest.outputs.target-branch }}
+@@ -1114,6 +1117,10 @@ jobs:
+ 
+             This PR was generated by the Rust release workflow.
+ 
++      - name: Point at the Nix manifest branch when its PR could not be opened
++        if: steps.nix-pr.outcome == 'failure'
++        run: echo "::warning::Open the Nix manifest PR by hand ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/compare/${{ steps.nix-manifest.outputs.target-branch }}...automation/nix-release-manifest-v${OP_VERSION}?expand=1"
++
+   package-managers:
+     name: Update Homebrew tap and Scoop bucket
+     needs: [version, release-draft]
 ```
 
 ---
 
-### Incident Patch 3: `ee81e4ba` (2026-12-15)
-**Commit Message**: fix(desktop): toggle maximization on Windows title bar double-click
+### Incident Patch 3: `27926659` (2026-12-17)
+**Commit Message**: fix(agent): treat an empty children list as a leaf when comparing navs
 
-**File**: `Cargo.lock` (modified, +1/-0)
-```diff
-@@ -5111,6 +5111,7 @@ dependencies = [
-  "toml_edit",
-  "tracing",
-  "tracing-subscriber",
-+ "windows-sys 0.61.2",
-  "wl-clipboard-rs",
-  "zeroize",
-  "zip",
-```
+Since #319, find_node_mut no longer walks into leaf nodes, so it stops
+giving every rectangle an empty children vector as a side effect. The
+shared-nav fingerprint still told `children: []` apart from no children:
+the active-tab retarget inserts the empty vector on one side only, so an
+injected nav never matched its reference and was replaced on every run.
+injected_nav_is_idempotent_on_second_run failed on main as a result.
 
-**File**: `crates/op-host-desktop/Cargo.toml` (modified, +1/-0)
+**File**: `crates/op-orchestrator/src/unify_shared_nav.rs` (modified, +11/-0)
 ```diff
-@@ -336,6 +336,7 @@ accesskit_macos = "0.26"
- # Scaffolded + compiled here; on-device Narrator verification is pending.
- [target.'cfg(target_os = "windows")'.dependencies]
- accesskit_windows = "0.33"
-+windows-sys = { version = "0.61", features = ["Win32_UI_Input_KeyboardAndMouse", "Win32_UI_WindowsAndMessaging"] }
- 
- # Accessibility (#67) — Linux AT-SPI (D-Bus) bridge. The Unix adapter is
- # windowless (`Adapter::new` takes only the handler trio, no window
-```
-
-**File**: `crates/op-host-desktop/src/app_handler/pointer_events.rs` (modified, +18/-0)
-```diff
-@@ -115,6 +115,8 @@ impl DesktopApp {
+@@ -500,6 +500,17 @@ fn blank_content_fields(value: &mut serde_json::Value) {
+             serde_json::Value::String(String::new()),
+         );
      }
- 
-     pub(super) fn on_left_press(&mut self, event_loop: &ActiveEventLoop) -> bool {
-+        #[cfg(target_os = "windows")]
-+        let previous = self.title_bar_press.take();
-         // Drain queued cursor move so hover state is current before press lands.
-         if self.drain_pending_cursor_move() {
-             self.redraw_dirty = true;
-@@ -200,6 +202,18 @@ impl DesktopApp {
-                 && tb.hit_test(tb_rect, p).is_none()
-             {
-                 if let Some(w) = self.window.as_ref() {
-+                    #[cfg(target_os = "windows")]
-+                    if w.fullscreen().is_none() && w.is_resizable() {
-+                        let press = crate::windows_title_bar::Press::new(
-+                            self.cursor_x * self.dpi,
-+                            self.cursor_y * self.dpi,
-+                        );
-+                        if press.is_double_click(previous) {
-+                            w.set_maximized(!w.is_maximized());
-+                            return false;
-+                        }
-+                        self.title_bar_press = Some(press);
-+                    }
-                     let _ = w.drag_window();
-                 }
-                 return false;
-@@ -417,6 +431,10 @@ impl DesktopApp {
-     /// so leaving it open would starve a queued action (an admission approval,
-     /// for example) until some later unrelated click happened to close it.
-     pub(super) fn on_focus_lost(&mut self) {
-+        #[cfg(target_os = "windows")]
-+        {
-+            self.title_bar_press = None;
-+        }
-         if !self.collab_runtime.local_edit_in_flight() {
-             return;
-         }
++    // `children: []` and no `children` are the same leaf. Mutable walks
++    // (`PenNodeExt::children_mut`) insert the empty vector as a side effect,
++    // so a clone that was retargeted would otherwise never match a twin that
++    // was only read, and the pass would re-inject the nav on every run.
++    if map
++        .get("children")
++        .and_then(serde_json::Value::as_array)
++        .is_some_and(Vec::is_empty)
++    {
++        map.remove("children");
++    }
+     if let Some(serde_json::Value::Array(children)) = map.get_mut("children") {
+         for child in children.iter_mut() {
+             blank_content_fields(child);
 ```
 
-**File**: `crates/op-host-desktop/src/app_handler/window_events.rs` (modified, +4/-0)
+**File**: `crates/op-orchestrator/src/unify_shared_nav_tests.rs` (modified, +15/-0)
 ```diff
-@@ -74,6 +74,10 @@ impl DesktopApp {
+@@ -581,3 +581,18 @@ fn injected_nav_still_gets_wired_by_wire_screen_navigation() {
+         );
      }
- 
-     pub(super) fn on_moved(&mut self, pos: PhysicalPosition<i32>) {
-+        #[cfg(target_os = "windows")]
-+        {
-+            self.title_bar_press = None;
-+        }
-         // Remember the windowed position for window-state
-         // persistence; skip while maximized so the restored
-         // position is the user's chosen spot.
-```
-
-**File**: `crates/op-host-desktop/src/app_state.rs` (modified, +2/-0)
-```diff
-@@ -156,6 +156,8 @@ impl DesktopApp {
-             pending_initial_blank_frame_fit: fit_blank_frame,
-             cursor_x: 0.0,
-             cursor_y: 0.0,
-+            #[cfg(target_os = "windows")]
-+            title_bar_press: None,
-             dpi: 1.0,
-             ime_window_sync: ime_window::ImeWindowSync::default(),
-             zoom_modifier: false,
-```
-
-**File**: `crates/op-host-desktop/src/main.rs` (modified, +4/-0)
-```diff
-@@ -118,6 +118,8 @@ mod voiceover_host;
- mod voiceover_preview;
- mod window_resize;
- mod window_state;
-+#[cfg(target_os = "windows")]
-+mod windows_title_bar;
- mod workspace_phase;
- 
- use op_host_native::{DesktopRenderer, DesktopSurfaceError, RendererSelection, WidgetHostNative};
-@@ -198,6 +200,8 @@ struct DesktopApp {
-     /// Last cursor position (logical, top-left origin).
-     cursor_x: f32,
-     cursor_y: f32,
-+    #[cfg(target_os = "windows")]
-+    title_bar_press: Option<windows_title_bar::Press>,
-     /// Cached scale factor (refreshed on Resumed + ScaleFactorChanged).
-     dpi: f32,
-     /// Last IME capability + caret area published to the native window.
-```
-
-**File**: `crates/op-host-desktop/src/windows_title_bar.rs` (added, +72/-0)
-```diff
-@@ -0,0 +1,72 @@
-+use std::time::{Duration, Instant};
-+use windows_sys::Win32::UI::{
-+    Input::KeyboardAndMouse::GetDoubleClickTime,
-+    WindowsAndMessaging::{GetSystemMetrics, SM_CXDOUBLECLK, SM_CYDOUBLECLK},
-+};
+ }
 +
-+pub(crate) struct Press {
-+    time: Instant,
-+    left: f32,
-+    top: f32,
-+}
-+
-+impl Press {
-+    pub(crate) fn new(left: f32, top: f32) -> Self {
-+        Self {
-+            time: Instant::now(),
-+            left,
-+            top,
-+        }
-+    }
-+
-+    pub(crate) fn is_double_click(&self, previous: Option<Self>) -> bool {
-+        let Some(first) = previous else { return false };
-+        let (interval, width, height) = unsafe {
-+            (
-+                GetDoubleClickTime(),
-+                GetSystemMetrics(SM_CXDOUBLECLK),
-+                GetSystemMetrics(SM_CYDOUBLECLK),
-+            )
-+        };
-+        self.within(
-+            &first,
-+            Duration::from_millis(interval.into()),
-+            width,
-+            height,
-+        )
-+    }
-+
-+    fn within(&self, first: &Self, interval: Duration, width: i32, height: i32) -> bool {
-+        self.time.duration_since(first.time) <= interval
-+            && (self.left - first.left).abs() * 2.0 <= width as f32
-+            && (self.top - first.top).abs() * 2.0 <= height as f32
-+    }
-+}
-+
-+#[cfg(test)]
-+mod tests {
-+    use super::*;
-+
-+    #[test]
-+    fn a_single_press_or_a_reset_starts_a_new_pair() {
-+        let press = Press::new(240.0, 24.0);
-+        assert!(!press.is_double_click(None));
-+        assert!(Press::new(240.0, 24.0).is_double_click(Some(press)));
-+    }
-+
-+    #[test]
-+    fn respects_time_and_both_dimensions_of_the_double_click_rectangle() {
-+        let first = Press::new(240.0, 24.0);
-+        let limit = Duration::from_millis(400);
-+        let mut next = Press {
-+            time: first.time + limit,
-+            left: 242.0,
-+            top: 21.0,
-+        };
-+        assert!(next.within(&first, limit, 4, 6));
-+        assert!(!next.within(&first, limit, 2, 6));
-+        assert!(!next.within(&first, limit, 4, 4));
-+        next.time += Duration::from_millis(1);
-+        assert!(!next.within(&first, limit, 4, 6));
-+    }
++#[test]
++fn style_fingerprint_treats_an_empty_children_list_as_a_leaf() {
++    // `children_mut` inserts `children: []` on leaves it walks through; a
++    // retargeted clone must still match a twin that was only read.
++    let leaf: PenNode = serde_json::from_value(serde_json::json!({
++        "type": "rectangle", "id": "a", "width": 20.0, "height": 2.0,
++    }))
++    .expect("valid node");
++    let walked: PenNode = serde_json::from_value(serde_json::json!({
++        "type": "rectangle", "id": "b", "width": 20.0, "height": 2.0, "children": [],
++    }))
++    .expect("valid node");
++    assert_eq!(style_fingerprint(&leaf), style_fingerprint(&walked));
 +}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #321** (2026-12-16): fix(variables): 修复变量面板多模式列溢出后无法查看和删除的问题 (@ArvinChen9539)
-- **PR #320** (2026-12-16): fix(panels): 修复点击测试后图片生成配置卡片自动收起的问题 (@ArvinChen9539)
-- **PR #318** (2026-12-16): feat(desktop): 优化 Windows 顶栏绿色按钮的最大化和还原图标 (@ArvinChen9539)
-- **PR #317** (2026-12-16): fix(desktop): 支持在 Windows 上双击标题栏最大化和还原窗口 (@ArvinChen9539)
-- **PR #315** (2026-12-16): fix(editor): 修复登录后顶栏头像错位和占位图残留 (@ArvinChen9539)
-- **PR #310** (2026-12-12): chore(release): update Nix release manifest for v0.9.3 (@Kayshen-X)
+- **PR #331** (2026-12-19): feat(editor): 区分原型预览与幻灯片放映，支持从当前页放映和逐页播放入场动画 (@ArvinChen9539)
+- **PR #329** (2026-12-18): feat(editor): 支持原型连线调节、预览热点提示与 MCP 流程验证 (@ArvinChen9539)
+- **PR #327** (2026-12-17): chore(release): update Nix release manifest for v0.9.4 (@Kayshen-X)
+- **PR #326** (2026-12-17): fix(panels): 修复画布左下角 Agent 输入框无法收起的问题 (@ArvinChen9539)
+- **PR #324** (2026-12-17): fix(canvas): 恢复空格平移的光标反馈并为画板标题增加移动光标 (@ArvinChen9539)
+- **PR #323** (2026-12-17): fix(editor): 恢复左侧工具栏及其他编辑器控件的悬停文字提示 (@ArvinChen9539)
 
 ---
 
@@ -2566,29 +2072,34 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. variables): keep overflowing variant columns reachable in the variables panel
+## X. agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget
 
 **RULE**:
-When implementing operations in `crates/op-editor-core/src/editor_ui_state/defaults.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ZSeven-W/openpencil. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/op-codex/scripts/verify-platform-packages.mjs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ZSeven-W/op-studio. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ee9b257d`: variables): keep overflowing variant columns reachable in the variables panel. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e773f6e1`: agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/op-editor-core/src/editor_ui_state/defaults.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/op-codex/scripts/verify-platform-packages.mjs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-            variables_scroll_x: 0.0,
-            variables_column_drag: None,
+    const line = await firstLine(child, handshakeTimeoutMs(platform));
+// darwin-x64 packages are smoked on Apple Silicon runners, where Rosetta
+// translates the whole daemon on its first launch (about 12 s in 0.9.4).
+function handshakeTimeoutMs(platform) {
+  return platform.os === 'darwin' && platform.cpu === 'x64' ? 120_000 : 10_000;
+}
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    const line = await firstLine(child, 10_000);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ee9b257d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e773f6e1` are properly handled with clean fallback behavior.

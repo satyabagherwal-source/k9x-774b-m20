@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T06:37:11.228Z",
+  "timestamp": "2026-12-20T14:04:12.083Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-open-source-legal-opencontracts-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [open-source-legal-opencontracts-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T06:37:11.228Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-20T14:04:12.083Z`  
 > **Learning ID**: `LEARN-EVO-open-source-legal-opencontracts-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md`  
 > **Source**: github ([https://github.com/Open-Source-Legal/OpenContracts](https://github.com/Open-Source-Legal/OpenContracts))  
-> **Source Version**: `c8d6088d`  
+> **Source Version**: `e9cedfc2`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T06:37:03.492Z  
+> **Timestamp**: 2026-12-20T14:03:47.002Z  
 > **Learning ID**: `learn-github-open-source-legal-opencontracts`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Open-Source-Legal/OpenContracts](https://github.com/Open-Source-Legal/OpenContracts))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T06:37:03.486Z  
+> **Harvest Timestamp**: 2026-12-20T14:03:46.996Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The open document intelligence platform for builders and hackers - DMS for the agentic world
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1575 stars
+- **Stars / Engagement**: 1588 stars
 
 ---
 
@@ -1350,6 +1350,7 @@ from functools import wraps
 from typing import Any, Callable
 
 from config.jwt_auth.exceptions import JSONWebTokenError, PermissionDenied  # noqa: F401
+from opencontractserver.shared.services.authorization.roles import site_admin
 
 
 def user_passes_test(
@@ -1375,7 +1376,13 @@ def user_passes_test(
 
 login_required = user_passes_test(lambda u: u.is_authenticated)
 staff_member_required = user_passes_test(lambda u: u.is_staff)
-superuser_required = user_passes_test(lambda u: u.is_superuser)
+superuser_required = user_passes_test(site_admin)
+
+
+def require_authenticated(info: Any) -> None:
+    """Check at the original resolver boundary, preserving rate-limit order."""
+    if not info.context.user.is_authenticated:
+        raise PermissionDenied()
 
 ```
 
@@ -1555,342 +1562,760 @@ def filterset_factory(model: type, fields: dict) -> type:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c8d6088d` (2026-12-09)
-**Commit Message**: Confine Tabula Razer imports to a named seam and pin what the server shares (#2647)
+### Incident Patch 1: `a7a291af` (2026-12-20)
+**Commit Message**: fix(deps): bump @auth0/auth0-react from 2.8.0 to 2.31.0 in /frontend (#2645)
 
-* Confine Tabula Razer imports to a named seam and pin what the server shares
+* fix(deps): bump @auth0/auth0-react from 2.8.0 to 2.31.0 in /frontend
 
-The server imports oc_extract for extraction and for a few general-purpose
-helpers: the untrusted-content fence, the OpenAI Responses-only model rule,
-Anthropic detection, and the structured-output budget and failure
-vocabulary. Each already had one re-exporting server module; nothing
-enforced that, or noticed when a release changed their behaviour.
+Bumps [@auth0/auth0-react](https://github.com/auth0/auth0-react) from 2.8.0 to 2.31.0.
+- [Release notes](https://github.com/auth0/auth0-react/releases)
+- [Changelog](https://github.com/auth0/auth0-react/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/auth0/auth0-react/compare/v2.8.0...v2.31.0)
 
-The boundary scanner written for Doc Chipper becomes
-package_boundary_audit.py, with one PackageBoundary per split-out package.
-OC_EXTRACT lists the nine modules that may import it, each with a reason,
-and the test fails on any other importer.
+---
+updated-dependencies:
+- dependency-name: "@auth0/auth0-react"
+  dependency-version: 2.31.0
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+...
 
-tests/test_oc_extract_contract.py pins the behaviour the server depends on
-to the installed release, so a pin bump that changes the fence, the
-notice, the routed model family or the operator-facing strings fails here.
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 
-The ownership decision is recorded in standalone_extraction.md: one
-implementation in Tabula Razer, one re-exporting server module each.
+* Adapt Auth0 provider and AuthGate types to @auth0/auth0-react 2.31
 
-Closes #2625
+---------
 
-* Link the pinning and boundary rules to each other
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Co-authored-by: Claude <[REDACTED_EMAIL]>
 
-The invariant 
-
-**File**: `changelog.d/2625-oc-extract-boundary.added.md` (added, +14/-0)
+**File**: `frontend/package.json` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,14 @@
-+- **Tabula Razer is imported only at a named seam** (issue #2625).
-+  `opencontractserver/shared/package_boundary_audit.py::OC_EXTRACT` lists the
-+  nine server modules that may import `oc_extract`, each with its reason: the
-+  extraction task and its two helpers, and one re-exporting module for each
-+  general-purpose helper the server shares with the engine. An import anywhere
-+  else under `opencontractserver/`, `config/` or `scripts/` fails
-+  `tests/architecture/test_package_boundaries.py`, as does a listed module
-+  that no longer imports it.
-+- **The shared helpers' behaviour is pinned to the installed release.**
-+  `tests/test_oc_extract_contract.py` holds the untrusted-content fence (exact
-+  shape, tag escaping) and its notice (word for word), the OpenAI
-+  Responses-only model family, Anthropic detection, the structured-output
-+  budget, the `failure_mode=` vocabulary and the default extraction model. A
-+  `tabula-razer` pin bump that changes any of them now fails here.
+@@ -8,7 +8,7 @@
+   },
+   "dependencies": {
+     "@apollo/client": "^3.13.8",
+-    "@auth0/auth0-react": "^2.3.0",
++    "@auth0/auth0-react": "^2.31.0",
+     "@dnd-kit/core": "^6.3.1",
+     "@dnd-kit/sortable": "^10.0.0",
+     "@dnd-kit/utilities": "^3.2.2",
 ```
 
-**File**: `changelog.d/2625-oc-extract-boundary.changed.md` (added, +8/-0)
+**File**: `frontend/src/components/auth/AuthGate.tsx` (modified, +3/-3)
 ```diff
-@@ -0,0 +1,8 @@
-+- `opencontractserver/shared/doc_chipper_boundary_audit.py` is now
-+  `opencontractserver/shared/package_boundary_audit.py`: one scanner and a
-+  `PackageBoundary` per split-out package (`DOC_CHIPPER`, `OC_EXTRACT`). Its
-+  test moved from `tests/architecture/test_doc_chipper_boundary.py` to
-+  `test_package_boundaries.py`. The Doc Chipper rule is unchanged.
-+- Ownership of the helpers the server shares with Tabula Razer is recorded in
-+  `docs/extract_and_retrieval/standalone_extraction.md`: one implementation in
-+  Tabula Razer, one re-exporting server module each.
+@@ -65,7 +65,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
+           scope: "openid profile email",
+         },
+         timeoutInSeconds: 10,
+-      })
++      }).then((token) => token ?? "")
+     );
+   }, [enabled, getAccessTokenSilently, audience]);
+ 
+@@ -83,13 +83,13 @@ export const AuthGate: React.FC<AuthGateProps> = ({
+         // for isLoading avoids the old parallel silent-login flow and latch.
+         const token = enabled
+           ? isAuthenticated && !sdkError
+-            ? await getAccessTokenSilently({
++            ? ((await getAccessTokenSilently({
+                 authorizationParams: {
+                   audience: audience || undefined,
+                   scope: "openid profile email",
+                 },
+                 timeoutInSeconds: 10,
+-              })
++              })) ?? "")
+             : ""
+           : loadLocalAuthSession() || "";
+         if (!isCurrent()) return;
 ```
 
-**File**: `changelog.d/doc-chipper-cleanup.added.md` (modified, +3/-3)
+**File**: `frontend/src/utils/Auth0ProviderWithHistory.tsx` (modified, +6/-3)
 ```diff
-@@ -1,7 +1,7 @@
- - **Architecture invariant: Doc Chipper is imported only behind the pipeline
--  adapters.** `opencontractserver/shared/doc_chipper_boundary_audit.py` scans
-+  adapters.** `opencontractserver/shared/package_boundary_audit.py` scans
-   `opencontractserver/`, `config/` and `scripts/` (tests excluded) and allows
-   `import doc_chipper` only under `opencontractserver/pipeline/` and in its
--  `ALLOWED_FILES` (today `scripts/remote_ingest/parsers.py`). Enforced by
--  `tests/architecture/test_doc_chipper_boundary.py`; documented in
-+  listed seam files (today `scripts/remote_ingest/parsers.py`). Enforced by
-+  `tests/architecture/test_package_boundaries.py`; documented in
-   `docs/development/architecture_invariants.md`.
+@@ -1,14 +1,17 @@
+ import {
+   Auth0Provider,
+-  Auth0ProviderOptions,
++  Auth0ProviderWithConfigOptions,
+   useAuth0,
+ } from "@auth0/auth0-react";
+ import React, { useEffect } from "react";
+ import { useLocation, useNavigate } from "react-router-dom";
+ import { safeReturnTo } from "./authRedirect";
+ import { ModernLoadingDisplay } from "../components/widgets/ModernLoadingDisplay";
+ 
+-interface Props extends Omit<Auth0ProviderOptions, "onRedirectCallback"> {
++interface Props extends Omit<
++  Auth0ProviderWithConfigOptions,
++  "onRedirectCallback"
++> {
+   children: React.ReactNode;
+ }
+ 
+@@ -63,7 +66,7 @@ export const Auth0ProviderWithHistory: React.FC<Props> = ({
+ 
+   return (
+     <Auth0Provider
+-      {...(rest as Auth0ProviderOptions)}
++      {...rest}
+       onRedirectCallback={onRedirectCallback}
+       cacheLocation="memory"
+     >
 ```
 
-**File**: `docs/development/architecture_invariants.md` (modified, +22/-15)
+**File**: `frontend/yarn.lock` (modified, +38/-11)
 ```diff
-@@ -117,36 +117,43 @@ called from `PipelineComponentBase.__init_subclass__` and
- where the scanner is blind. `AgentConfig.api_key` is `repr=False` for the same
- reason.
+@@ -63,19 +63,28 @@
+     bind-event-listener "^3.0.0"
+     raf-schd "^4.0.3"
  
--### Doc Chipper is imported only behind the pipeline adapters (tests only)
-+### A split-out package is imported only at its seam (tests only)
+-"@auth0/auth0-react@^2.3.0":
+-  version "2.8.0"
+-  resolved "https://registry.yarnpkg.com/@auth0/auth0-react/-/auth0-react-2.8.0.tgz#170b3cb3701bed19fadbd7fe6a51dbd555e7d0f7"
+-  integrity sha512-f3KOkq+TW7AC3T+ZAo9G0hNL339z15C9q00QDVrMGCzZAPyp8lvDHKcAs21d/u+GzhU5zmssvJTQggDR7JqxSA==
++"@auth0/auth0-auth-js@^1.17.0":
++  version "1.18.0"
++  resolved "https://registry.yarnpkg.com/@auth0/auth0-auth-js/-/auth0-auth-js-1.18.0.tgz#c728323720b0f3bd051ecb7e254d59ce3d5c0d33"
++  integrity sha512-3O3fo2IdToP8x1ZlpQy9/hl37E7Xz1/+bFZR/nLwbmb+zXQT1UYFST1/YY0fqHnqHG2zxzJfBhZ/I0ACjKjY5g==
+   dependencies:
+-    "@auth0/auth0-spa-js" "^2.7.0"
++    jose "^6.0.8"
++    openid-client "^6.8.0"
  
--**Rule.** `import doc_chipper` / `from doc_chipper… import …` may appear only
--in modules under `opencontractserver/pipeline/` and in the modules listed,
--with a reason, in `ALLOWED_FILES`. Everything else uses the pipeline
--component, so a Doc Chipper upgrade is checked at one seam and the rest of the
--code depends on OpenContracts' own types, errors and settings.
-+**Rule.** Each package split out of OpenContracts has a *seam*: the modules
-+that may import it. Everything else uses those modules, so an upgrade is
-+checked in one place and the rest of the code depends on OpenContracts' own
-+types, errors and settings.
+-"@auth0/auth0-spa-js@^2.7.0":
+-  version "2.8.0"
+-  resolved "https://registry.yarnpkg.com/@auth0/auth0-spa-js/-/auth0-spa-js-2.8.0.tgz#57710061791fc470d8d02421a8f246c477b59621"
+-  integrity sha512-Lu3dBius0CMRHNAWtw/RyIZH0b5B4jV9ZlVjpp5s7A11AO/XyABkNl0VW7Cz5ZHpAkXEba1CMnkxDG1/9LNIqg==
++"@auth0/auth0-react@^2.31.0":
++  version "2.31.0"
++  resolved "https://registry.yarnpkg.com/@auth0/auth0-react/-/auth0-react-2.31.0.tgz#e5395eba37bf0dae6908e693d7c70493b84f0ba3"
++  integrity sha512-5zjM9434fgZ/loFK3g/qBPqnuloqhAJ8QoxXybyAAfarTj1JpW2mr1AiPsmwiIJ4IXIgVZIbT0llRtI3r6s/xA==
+   dependencies:
+-    browser-tabs-lock "^1.2.15"
++    "@auth0/auth0-spa-js" "^2.31.0"
 +
-+| Package | Import | Seam |
-+|---|---|---|
-+| Doc Chipper | `doc_chipper` | every module under `opencontractserver/pipeline/`, plus `scripts/remote_ingest/parsers.py` |
-+| Tabula Razer | `oc_extract` | nine listed modules: the extraction task and its two helpers, and one re-exporting module for each helper the server shares with the engine |
++"@auth0/auth0-spa-js@^2.31.0":
++  version "2.31.0"
++  resolved "https://registry.yarnpkg.com/@auth0/auth0-spa-js/-/auth0-spa-js-2.31.0.tgz#357cfd79241a903e46b5eb1bb507c183eb7d2b47"
++  integrity sha512-/9HaDEuJtOm15IB1EyXMyvYr1b2IMzg6TvnVKgB0B592h9or2SH9/6w4vJnR2NkKoKYLk7aL9fQrTVIfHhHSNQ==
++  dependencies:
++    "@auth0/auth0-auth-js" "^1.17.0"
++    browser-tabs-lock "^1.3.0"
+     dpop "^2.1.1"
+     es-cookie "~1.3.2"
  
- **Scope.** Every module under `opencontractserver/`, `config/` and `scripts/`
- except `opencontractserver/tests/`. Function-local imports count.
+@@ -2760,7 +2769,7 @@ brace-expansion@>=5.0.12, brace-expansion@^5.0.12:
+   dependencies:
+     balanced-match "^4.0.2"
  
- **Where it fires.**
--`opencontractserver/tests/architecture/test_doc_chipper_boundary.py`
-+`opencontractserver/tests/architecture/test_package_boundaries.py`
- (`SimpleTestCase`). No Django system check: the scan reads the whole tree.
+-browser-tabs-lock@^1.2.15:
++browser-tabs-lock@^1.3.0:
+   version "1.3.0"
+   resolved "https://registry.yarnpkg.com/browser-tabs-lock/-/browser-tabs-lock-1.3.0.tgz#4c0381b47b55cd29feaaea5846b7bb97aac76053"
+   integrity sha512-g6nHaobTiT0eMZ7jh16YpD2kcjAp+PInbiVq3M1x6KKaEIVhT4v9oURNIpZLOZ3LQbQ3XYfNhMAb/9hzNLIWrw==
+@@ -4325,6 +4334,11 @@ jest-util@30.5.1:
+     graceful-fs "^4.2.11"
+     picomatch "^4.0.3"
  
--**Source of truth.** `opencontractserver/shared/doc_chipper_boundary_audit.py`
--— scanner, `ALLOWED_FILES`, `audit_imports`, `format_violation`.
-+**Source of truth.** `opencontractserver/shared/package_boundary_audit.py` —
-+`PackageBoundary`, the `DOC_CHIPPER` and `OC_EXTRACT` boundaries with a reason
-+for each listed module, `audit_imports`, `format_violation`.
++jose@^6.0.8, jose@^6.2.18:
++  version "6.3.0"
++  resolved "https://registry.yarnpkg.com/jose/-/jose-6.3.0.tgz#2dfa63a74d88131f4a0ff1db641422e7fd733d74"
++  integrity sha512-LlJZRLi7aBKfJWPFaikQ28HrxWWDU6a0j6zW0L/N+4rpZ5zdTWuf6QlBwGlsJufZuh/rajqt1Hx4JIZ6LaSqFg==
++
+ jotai-apollo@^0.2.1:
+   version "0.2.1"
+   resolved "https://registry.yarnpkg.com/jotai-apollo/-/jotai-apollo-0.2.1.tgz#50e5c6a2b99ca1cfe5f67cdeabc6f0c6a0076f1d"
+@@ -5243,6 +5257,11 @@ nyc@^18.0.0:
+     test-exclude "^8.0.0"
+     yargs "^15.0.2"
  
--**How to fix a violation.** Call the adapter in `opencontractserver/pipeline/`
--(or add the helper you need there). If the module really must name the
--library, add it to `ALLOWED_FILES` with the reason; the test also fails on an
--entry that no longer imports Doc Chipper.
-+**How to fix a violation.** Import from the seam: the pipeline adapter for Doc
-+Chipper, the re-exporting server module for a Tabula Razer helper
-+(`docs/extract_and_retrieval/standalone_extraction.md` lists them). If a
-+module really must name the package, add it to that boundary's `seam_files`
-+with the reason. The test also fails on a listed module that no longer imports
-+the package, and, for Tabula Razer, on any importer that is not listed.
++oauth4webapi@^3.8.9:
++  version "3.8.9"
++  resolved "https://registry.yarnpkg.com/oauth4webapi/-/oauth4webapi-3.8.9.tgz#5e7a88d84108dc179240bbdc39e42c1ce0d18ab6"
++  integrity sha512-gyn4jpaxyYFm1epl3mwqc1sFShLjT9eq/63JW+Nvk286Lz6FC72pVv/SyhJHxo+sQiHEcjIHs4TtFKX/+Md07A==
++
+ object-assign@^4.1.0, object-assign@^4.1.1:
+   version "4.1.1"
+   resolved "https://registry.yarnpkg.com/object-assign/-/object-assign-4.1.1.tgz#2109adc7965887cfc05cbbd442cac8bfbb360863"
+@@ -5253,6 +5272,14 @@ obug@^3.0.0:
+   resolved "https://registry.yarnpkg.com/obug/-/obug-3.0.0.tgz#2ddfc17d1c1dd8c825eebd127099da307c919299"
+   integrity sha512-5vvB5+W7ePv+p3uqxi+RcW1XAzLW0/hxt3/4X4Lc4qHudzOhmBiBwOY6DRob4WnanAEGvNcLjF+KNOufrUoEQw==
  
- ## Adding a new architecture invariant
- 
- The Phase-6 invariant is the pattern. To add another:
- 
- 1. **Write the scanner** in `opencontractserver/shared/`
--   (`architecture_audit.py`, `log_redaction_audit.py` and
--   `doc_chipper_boundary_audit.py` today). Pure Python — no Django imports — so it can run from
-+   (`architecture_audit.py`, `log_redaction_audit.py`,
-+   `package_boundary_audit.py` and `first_party_pins_audit.py` today). Pure Python — no Django imports — so it can run from
-    `AppConfig.ready()`, a pre-commit hook or a management command, and the
-    test module only *runs* it.
- 2. **Add a `format_violation`-style helper** so the failure message
++openid-client@^6.8.0:
++  version "6.9.1"
++  resolved "https://registry.yarnpkg.com/openid-client/-/openid-client-6.9.1.tgz#7dc06596d0d2f51fc492769fa0201b8849131206"
++  integrity sha512-wysSRjtNRRpu1S/HCVaQ7LRPSNc42lhS1szB1SihVTcA2kAarpzKyvAd+sjFX41ky7iDblGerORC8ASwpt3zqA==
++  dependencies:
++    jose "^6.2.18"
++    oauth4webapi "^3.8.9"
++
+ optimism@^0.18.0:
+   version "0.18.1"
+   resolved "https://registry.yarnpkg.com/optimism/-/optimism-0.18.1.tgz#5cf16847921413dbb0ac809907370388b9c6335f"
 ```
 
-**File**: `docs/development/dependency_pinning.md` (modified, +4/-0)
+---
+
+### Incident Patch 2: `e9cedfc2` (2026-12-20)
+**Commit Message**: fix(deps): bump tabula-razer from 0.1.0b2 to 0.1.0b3 (#2637)
+
+* fix(deps): bump tabula-razer from 0.1.0b2 to 0.1.0b3
+
+Bumps [tabula-razer](https://github.com/Open-Source-Legal/tabula-razer) from 0.1.0b2 to 0.1.0b3.
+- [Release notes](https://github.com/Open-Source-Legal/tabula-razer/releases)
+- [Commits](https://github.com/Open-Source-Legal/tabula-razer/compare/v0.1.0b2...v0.1.0b3)
+
+---
+updated-dependencies:
+- dependency-name: tabula-razer
+  dependency-version: 0.1.0b3
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+
+* Bump tabula-razer pre-commit hook pin to 0.1.0b3
+
+* Format test_ingestion_readiness with black
+
+* Fix tests for multi-part extract prompts and sanitized embeddings errors
+
+* Adapt extract prompt tests to split document/question messages
+
+---------
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Co-authored-by: Claude <[REDACTED_EMAIL]>
+
+**File**: `.pre-commit-config.yaml` (modified, +1/-1)
 ```diff
-@@ -20,6 +20,10 @@ arrives as its own reviewed diff, with the test suites run against it.
- | `@os-legal/caml`, `@os-legal/caml-react` | `frontend/package.json` | Released together. `@os-legal/caml` is also in `resolutions`. |
- | `docxodus` | `frontend/package.json` | DOCX WASM. |
- 
-+Which modules may import `doc_chipper` and `oc_extract` is a separate rule:
-+see "A split-out package is imported only at its seam" in
-+[Architecture invariants](architecture_invariants.md).
-+
- ## What moves together
- 
- - **A Python pin and the type-check hook.** The mypy hook in
+@@ -154,7 +154,7 @@ repos:
+           # 2026-05-12). Keep this extras list in lockstep with base.txt.
+           - pydantic-ai-slim[openai,anthropic,google]>=1.107.7,<2
+           # Shared extraction core imported during Django setup. Match requirements/base.txt.
+-          - tabula-razer==0.1.0b2
++          - tabula-razer==0.1.0b3
+           # Ingestion pipeline library. Match requirements/base.txt.
+           - doc-chipper==0.3.1
+           # The shared data model types. Match requirements/base.txt.
 ```
 
-**File**: `docs/extract_and_retrieval/standalone_extraction.md` (modified, +34/-0)
+**File**: `opencontractserver/tests/cell_model.py` (modified, +11/-3)
 ```diff
-@@ -35,6 +35,40 @@ into the per-cell index for text slices and grounding. A redelivery replaces
- the previous attempt's status, log, value and sources. Identical grounded
- spans reuse their annotation rows; rows nothing references any more are deleted.
+@@ -22,13 +22,21 @@ def cell_answer(answer):
+     """Answer from the actual user prompt, through the engine's output tool."""
  
-+## What else the server takes from it
-+
-+Tabula Razer also owns a few general-purpose helpers. It needs them to run on
-+its own, and the server uses the same implementation so the two cannot drift.
-+The decision (issue #2625) is to keep one implementation there and make the
-+dependency explicit here:
-+
-+- **One server module re-exports each helper**, and the rest of the server
-+  imports from that module, never from `oc_extract`.
-+- **Only the modules below may import `oc_extract`**
-+  (`opencontractserver/shared/package_boundary_audit.py::OC_EXTRACT`,
-+  enforced by `tests/architecture/test_package_boundaries.py`).
-+- **The behaviour the server depends on is pinned to the installed release**
-+  by `tests/test_oc_extract_contract.py`, so a pin bump that changes it fails
-+  in this repository and is reviewed.
-+
-+| Helper | Owner | Server module | Used by | Pinned here |
-+|---|---|---|---|---|
-+| `fence_user_content`, `UNTRUSTED_CONTENT_NOTICE` | Tabula Razer (`oc_extract.prompts`) | `utils/prompt_sanitization.py` | agents, research, corpus branding, agent tasks | exact fence shape, tag escaping, the notice word for word |
-+| `requires_responses_api` | Tabula Razer (`oc_extract.llm`) | `llms/model_factory.py` (adds the provider check) | every agent model | the `gpt-5.6` family, delimiter-anchored; no other family |
-+| `is_anthropic_model` | Tabula Razer (`oc_extract.llm`) | `utils/llm.py` | the structured-response agent | provider prefix and bare `claude` names |
-+| `STRUCTURED_OUTPUT_RETRIES`, `TOOL_LOOP_THRESHOLD`, `EXTRACT_AGENT_REQUEST_LIMIT`, `EXTRACT_DEFAULT_TEMPERATURE`, `NONE_RESULT_*` | Tabula Razer (`oc_extract.constants`) | `constants/llm.py` | the structured-response agent | values, and the `failure_mode=` strings operators search for |
-+| `DEFAULT_EXTRACT_MODEL` | Tabula Razer (`oc_extract.constants`) | `constants/extraction.py` | model resolution | value |
-+| `parse_output_type` | Tabula Razer (`oc_extract.output_types`) | `utils/etl.py::parse_model_or_primitive` | custom extractors (`docs/walkthrough/advanced/write-your-own-extractors.md`); no server caller | `tests/test_etl_utils.py` |
-+
-+The extraction seam itself is `tasks/data_extract_tasks.py`,
-+`extracts/services/cell_document.py` and `utils/extraction_grounding.py`.
-+
-+The cost of this choice is that a change to one of these helpers needs a
-+Tabula Razer release even when extraction is untouched. If that starts to
-+happen often, or a third consumer appears, move them to a small shared package
-+that both depend on; the seam modules above are then the only imports to
-+change.
-+
- ## The API contract
- 
- A source implements `oc_extract/sources/base.py::DocumentSource`:
+     def respond(messages, info):
+-        prompt = next(
+-            part.content
++        texts = [
++            (
++                part.content
++                if isinstance(part.content, str)
++                else "".join(c for c in part.content if isinstance(c, str))
++            )
+             for message in messages
+             if isinstance(message, ModelRequest)
+             for part in message.parts
+             if isinstance(part, UserPromptPart)
+-        )
++        ]
++        # The engine sends the document and the question as separate user
++        # messages (the document ends at a cache point). Present the question
++        # first, then the document, so tests can match on either.
++        prompt = "\n\n".join([texts[-1], *texts[:-1]])
+         return ModelResponse(
+             parts=[
+                 ToolCallPart(info.output_tools[0].name, {"response": answer(prompt)})
 ```
 
-**File**: `docs/pipelines/doc_chipper.md` (modified, +3/-3)
+**File**: `opencontractserver/tests/test_extract_prompt_wiring.py` (modified, +4/-2)
 ```diff
-@@ -99,9 +99,9 @@ other settings.
- ## Who may import it
+@@ -152,7 +152,9 @@ def test_fence_breakout_in_column_field_is_escaped(self):
  
- Only modules under `opencontractserver/pipeline/` import `doc_chipper`, plus
--the short allow-list in
--`opencontractserver/shared/doc_chipper_boundary_audit.py`
--(`tests/architecture/test_doc_chipper_boundary.py` enforces it; see
-+the listed `seam_files` of the `DOC_CHIPPER` boundary in
-+`opencontractserver/shared/package_boundary_audit.py`
-+(`tests/architecture/test_package_boundaries.py` enforces it; see
- `docs/development/architecture_invariants.md`). Code that reads a parsed
- document back, such as `utils/pawls_images.py`, uses the stored result and
- does not need the library.
+     def test_untrusted_notice_added_once_with_constraints_and_full_text(self):
+         # Column has constraints AND the (short) document text is injected: the
+-        # untrusted-content notice must appear exactly once, not duplicated.
++        # untrusted-content notice must appear exactly once per prompt message
++        # (the document message and the question message), never duplicated
++        # within one.
+         col = Column.objects.create(
+             name="c_both",
+             fieldset=self.fieldset,
+@@ -162,7 +164,7 @@ def test_untrusted_notice_added_once_with_constraints_and_full_text(self):
+             creator=self.user,
+         )
+         prompt = self._capture_prompt(col)
+-        self.assertEqual(prompt.count(UNTRUSTED_CONTENT_NOTICE), 1)
++        self.assertEqual(prompt.count(UNTRUSTED_CONTENT_NOTICE), 2)
+         self.assertIn("SENTINEL_BOTH", prompt)
+         self.assertIn("indemnify and hold harmless", prompt)
+ 
 ```
 
-**File**: `opencontractserver/shared/doc_chipper_boundary_audit.py` (removed, +0/-108)
+**File**: `requirements/base.txt` (modified, +1/-1)
 ```diff
-@@ -1,108 +0,0 @@
--"""Doc Chipper boundary: only the pipeline adapters import ``doc_chipper``.
+@@ -72,7 +72,7 @@ openai>=3.62.2,<4  # https://github.com/openai/openai-python (pydantic-ai 1.x re
+ # reports it as ``resolution-too-deep`` rather than a conflict.
+ pydantic-ai-slim[openai,anthropic,google]>=1.107.11,<2  # see issue #1451 before bumping the upper bound
+ # Shared extraction core. Keep this release in sync with the mypy hook.
+-tabula-razer==0.1.0b2
++tabula-razer==0.1.0b3
+ # The ingestion pipeline as a library: the in-tree parsers, converter,
+ # thumbnailers and outline enricher are adapters over it
+ # (docs/pipelines/doc_chipper.md). Keep this release in sync with the mypy hook.
+```
+
+---
+
+### Incident Patch 3: `c47c02c9` (2026-12-20)
+**Commit Message**: Require explicit Relay policies and test nested visibility (#2679)
+
+Deny connections and foreign keys that lack a matching policy and test registry coverage. Cover nested private sources, action results, messages, assignments and version history. Check relationship direction, structural cards, aggregate counts and the query cost of projecting creation rights.
+
+**File**: `config/graphql/core/relay.py` (modified, +9/-36)
+```diff
+@@ -160,12 +160,12 @@ def visible_model_queryset(queryset: QuerySet, info: Any) -> QuerySet:
+ 
+ 
+ def apply_type_get_queryset(type_name: str, queryset: Any, info: Any) -> Any:
+-    """Apply the registered per-type ``get_queryset`` hook (graphene-django's
+-    ``DjangoObjectType.get_queryset``) if one exists."""
++    """Every model connection must explicitly declare how its rows are authorized."""
+     entry = _TYPE_REGISTRY.get(type_name)
+-    if entry is not None and entry.get_queryset is not None:
+-        return entry.get_queryset(queryset, info)
+-    return queryset
++    if entry is None or entry.get_queryset is None or entry.model is not queryset.model:
++        logger.error("Missing or mismatched queryset policy for %s", type_name)
++        return queryset.none()
++    return entry.get_queryset(queryset, info)
+ 
+ 
+ # --------------------------------------------------------------------------- #
+@@ -195,30 +195,8 @@ def get_node_from_global_id(
+ ) -> Any:
+     """Relay node fetch matching graphene-django's ``relay.Node.Field``.
+ 
+-    Mirrors ``graphene_django.types.DjangoObjectType.get_node`` semantics —
+-    the resolver graphene used for every ``relay.Node.Field(XType)`` in the
+-    old schema:
 -
--Doc Chipper (``docs/pipelines/doc_chipper.md``) does the parsing, conversion,
--thumbnailing and enrichment; OpenContracts reaches it through the adapters in
--``opencontractserver/pipeline/``. Keeping every import behind that seam means
--a Doc Chipper upgrade is checked in one place, and the rest of the codebase
--depends on OpenContracts' own types, errors and settings rather than the
--library's.
+-    * A type with a **custom ``get_node`` hook** (registered from a graphene
+-      ``get_node`` override — e.g. ``CorpusType`` which ported
+-      ``OpenContractsNode``'s permission-aware fetch, or ``ExtractType`` /
+-      ``AnalysisType`` / ``ConversationType``) uses that hook.
+-    * Otherwise the DEFAULT path applies the type's registered
+-      ``get_queryset`` (the permission filter for types that define one; the
+-      identity manager for types that don't) and fetches by pk — **exactly**
+-      graphene-django's ``cls.get_queryset(model._default_manager, info)
+-      .get(pk=id)``. This is deliberately NOT a blanket
+-      ``BaseService.get_or_none``: graphene left types WITHOUT a
+-      ``get_queryset`` resolving unfiltered by pk here, with per-field
+-      resolvers enforcing visibility, and over-filtering this path silently
+-      changed that contract (issue surfaced by
+-      ``test_mentions.test_permission_enforcement_corpus``). Types whose
+-      *singular* ``xxx(id:)`` lookup must stay permission-scoped instead
+-      register an explicit ``get_node`` hook (the first bullet) — e.g.
+-      ``MessageType`` now routes ``chatMessage(id:)`` through
+-      ``BaseService.get_or_none`` (``_get_node_MessageType``), closing a
+-      pre-existing unfiltered-``.get(pk)`` IDOR; ``test_singular_node_idor``
+-      asserts every model-backed singular target carries such a hook.
++    A custom node policy takes precedence. Otherwise use exactly the same
++    visibility scope as connections. Missing policies deny access.
+ 
+     Returns the instance, or raises the model's ``DoesNotExist`` with a
+     unified (IDOR-safe) message. Malformed pks (a global id passed where a
+@@ -650,10 +628,7 @@ def resolve_visible_fk(
+         return None
+     entry = _TYPE_REGISTRY.get(node_type_name)
+     if entry is None or entry.model is None:
+-        # Unregistered / non-model target — fall back to the plain attribute.
+-        return getattr(
+-            root, fk_id_attr[:-3] if fk_id_attr.endswith("_id") else fk_id_attr, None
+-        )
++        return None
+     try:
+         if entry.get_node_for_fk is not None:
+             # FK-traversal-specific hook — safe to cache per-request even
+@@ -670,8 +645,6 @@ def resolve_visible_fk(
+                 node_type_name, entry.model._default_manager.get_queryset(), info
+             )
+             return queryset.filter(pk=fk_pk).first()
+-        # No visibility hook on the target — parity with graphene's unfiltered
+-        # default resolver.
+-        return entry.model._default_manager.filter(pk=fk_pk).first()
++        return None
+     except (ValueError, TypeError, OverflowError):
+         return None
+```
+
+**File**: `opencontractserver/tests/permissioning/test_nested_document_visibility.py` (modified, +318/-1)
+```diff
+@@ -8,19 +8,31 @@
+ 
+ from config.graphql.schema import schema
+ from opencontractserver.agents.models import AgentActionResult
++from opencontractserver.analyzer.models import Analysis, Analyzer
+ from opencontractserver.annotations.models import (
+     DOC_TYPE_LABEL,
+     Annotation,
+     AnnotationLabel,
+     Relationship,
++    StructuralAnnotationSet,
++)
++from opencontractserver.conversations.models import (
++    ChatMessage,
++    Conversation,
++    ConversationTypeChoices,
+ )
+ from opencontractserver.corpuses.models import Corpus, CorpusAction, CorpusActionTrigger
+ from opencontractserver.documents.models import (
+     Document,
++    DocumentAnalysisRow,
+     DocumentPath,
++    DocumentRelationship,
+ )
++from opencontractserver.extracts.models import Column, Datacell, Extract, Fieldset
++from opencontractserver.feedback.models import UserFeedback
++from opencontractserver.research.models import ResearchReport
+ from opencontractserver.types.enums import PermissionTypes as P
+-from opencontractserver.users.models import User
++from opencontractserver.users.models import Assignment, User
+ from opencontractserver.utils.ids import to_global_id
+ from opencontractserver.utils.permissioning import set_permissions_for_obj_to_user
+ 
+@@ -71,6 +83,77 @@ def document(self, fields):
+             c=self.c,
+         )["document"]
+ 
++    def sources(self):
++        analyzer = Analyzer.objects.create(
++            id="nested", creator=self.owner, task_name="test.task"
++        )
++        analysis = Analysis.objects.create(
++            creator=self.owner, analyzer=analyzer, analyzed_corpus=self.corpus
++        )
++        analysis.analyzed_documents.add(self.doc)
++        extract = Extract.objects.create(
++            creator=self.owner,
++            corpus=self.corpus,
++            name="Private",
++            fieldset=Fieldset.objects.create(name="Fields", creator=self.owner),
++        )
++        extract.documents.add(self.doc)
++        return analysis, extract
++
++    def test_nested_sources_rows_cells_and_full_source_list(self):
++        analysis, extract = self.sources()
++        row = DocumentAnalysisRow.objects.create(
++            document=self.doc, analysis=analysis, creator=self.owner
++        )
++        cell = Datacell.objects.create(
++            creator=self.owner,
++            document=self.doc,
++            extract=extract,
++            column=Column.objects.create(
++                creator=self.owner,
++                fieldset=extract.fieldset,
++                query="field",
++                output_type="str",
++            ),
++            data_definition="str",
++        )
++        cell.sources.add(
++            Annotation.objects.create(
++                document=self.doc,
++                corpus=self.corpus,
++                annotation_label=self.label,
++                creator=self.owner,
++                created_by_analysis=analysis,
++            )
++        )
++        fields = """
++            includedInAnalyses { totalCount }
++            extracts { totalCount }
++            rows { totalCount edges { node { id } } }
++            extractedDatacells { totalCount edges { node { fullSourceList { id } } } }
++        """
++        for field in self.document(fields).values():
++            self.assertEqual(field["totalCount"], 0)
++
++        self.grant(self.doc)
++        self.grant(cell)
++        self.grant(row)
++        self.assertEqual(self.document(fields)["extractedDatacells"]["totalCount"], 0)
++        self.assertEqual(self.document(fields)["rows"]["totalCount"], 0)
++        self.grant(extract)
++        doc = self.document(fields)
++        self.assertEqual(doc["extracts"]["totalCount"], 1)
++        self.assertEqual(
++            doc["extractedDatacells"]["edges"][0]["node"]["fullSourceList"], []
++        )
++        self.grant(analysis)
++        doc = self.document(fields)
++        for field in doc.values():
++            self.assertEqual(field["totalCount"], 1)
++        self.assertEqual(
++            len(doc["extractedDatacells"]["edges"][0]["node"]["fullSourceList"]), 1
++        )
++
+     def test_action_result_does_not_disclose_private_configuration(self):
+         action = CorpusAction.objects.create(
+             creator=self.owner,
+@@ -89,6 +172,104 @@ def test_action_result_does_not_disclose_private_configuration(self):
+         result = self.document(fields)["agentActionResults"]["edges"]
+         self.assertEqual(result[0]["node"]["corpusAction"]["name"], "Private")
+ 
++    def test_action_rows_require_document_and_source_access(self):
++        analysis, _ = self.sources()
++        row = DocumentAnalysisRow.objects.create(
++            creator=self.owner, document=self.doc, analysis=analysis
++        )
++        self.grant(analysis)
++        query = """query($d:ID!, $c:ID!) {
++            documentCorpusActions(documentId:$d, corpusId:$c) { analysisRows { id } }
++        }"""
++        data = self.query(query, d=self.d, c=self.c)
++        self.assertEqual(data["documentCorpusActions"]["analysisRows"], [])
++     
+```
+
+**File**: `opencontractserver/tests/test_coverage_core_relay.py` (modified, +31/-20)
+```diff
+@@ -21,14 +21,13 @@
+   and the invalid-filterset-data path.
+ * ``resolve_django_list`` — the per-type visibility hook applied to a list
+   field's queryset.
+-* The two remaining ``resolve_visible_fk`` branches: an unregistered target
+-  type (falls back to the plain attribute) and a registered-but-hookless
+-  target type (falls back to the target model's unfiltered manager).
++* Unregistered and unguarded foreign keys fail closed.
+ """
+ 
+ from __future__ import annotations
+ 
+ from typing import Any
++from unittest.mock import patch
+ 
+ from django.core.exceptions import ValidationError
+ from django.test import TestCase
+@@ -41,6 +40,7 @@
+     _resolve_page_count,
+     _resolve_total_count,
+     get_node_from_global_id,
++    get_registry_entry,
+     make_connection_types,
+     resolve_django_connection,
+     resolve_django_list,
+@@ -64,10 +64,6 @@
+ from opencontractserver.utils.ids import offset_to_cursor, to_global_id
+ from opencontractserver.utils.permissioning import set_permissions_for_obj_to_user
+ 
+-# A name deliberately absent from the type registry, used whenever a test
+-# wants ``apply_type_get_queryset`` to take its identity no-op path instead
+-# of engaging a real type's permission filter (i.e. to isolate the relay/
+-# pagination arithmetic from permission-filtering concerns).
+ _UNREGISTERED_TYPE_NAME = "CoverageUnregisteredNodeType"
+ 
+ 
+@@ -297,6 +293,18 @@ def setUpTestData(cls) -> None:
+     def _ordered_queryset(self):
+         return Corpus.objects.filter(pk__in=[c.pk for c in self.corpora]).order_by("id")
+ 
++    def test_missing_or_mismatched_connection_policy_denies_rows(self) -> None:
++        for name in (_UNREGISTERED_TYPE_NAME, "UserType"):
++            with self.subTest(name=name), self.assertLogs(level="ERROR"):
++                result = resolve_django_connection(
++                    resolved=self._ordered_queryset(),
++                    info=_Info(self.owner),
++                    args={},
++                    node_type_name=name,
++                )
++                self.assertEqual(result.edges, [])
++                self.assertEqual(result.length, 0)
++
+     def test_offset_and_after_cursor_combine_for_pagination(self) -> None:
+         """graphene-django's 1-based ``offset`` argument composes with an
+         ``after`` cursor rather than replacing it — resuming from
+@@ -306,7 +314,7 @@ def test_offset_and_after_cursor_combine_for_pagination(self) -> None:
+             resolved=self._ordered_queryset(),
+             info=_Info(self.owner),
+             args={"offset": 2, "after": offset_to_cursor(0)},
+-            node_type_name=_UNREGISTERED_TYPE_NAME,
++            node_type_name="CorpusType",
+         )
+         returned_ids = [edge.node.id for edge in result.edges]
+         self.assertEqual(returned_ids, ordered_ids[3:])
+@@ -317,7 +325,7 @@ def test_last_argument_within_max_limit_is_honoured(self) -> None:
+             resolved=self._ordered_queryset(),
+             info=_Info(self.owner),
+             args={"last": 3},
+-            node_type_name=_UNREGISTERED_TYPE_NAME,
++            node_type_name="CorpusType",
+             max_limit=10,
+         )
+         returned_ids = [edge.node.id for edge in result.edges]
+@@ -332,7 +340,7 @@ def test_last_argument_beyond_max_limit_raises(self) -> None:
+                 resolved=self._ordered_queryset(),
+                 info=_Info(self.owner),
+                 args={"last": 999},
+-                node_type_name=_UNREGISTERED_TYPE_NAME,
++                node_type_name="CorpusType",
+                 max_limit=10,
+             )
+ 
+@@ -431,21 +439,24 @@ class ResolveVisibleFkFallbackTests(TestCase):
+     def setUpTestData(cls) -> None:
+         cls.owner = User.objects.create_user(username="rvfft_owner", password="pw")
+ 
+-    def test_unregistered_target_type_falls_back_to_the_plain_attribute(
++    def test_unregistered_target_type_denies_access(
+         self,
+     ) -> None:
+         row = _Row(foo_id=123, foo="plain-attribute-value")
+         result = resolve_visible_fk(
+             row, _Info(self.owner), "foo_id", "TotallyUnregisteredFkNodeType"
+         )
+-        self.assertEqual(result, "plain-attribute-value")
++        self.assertIsNone(result)
+ 
+-    def test_registered_target_without_visibility_hooks_uses_default_manager(
+-        self,
+-    ) -> None:
+-        """``UserType`` is registered (so the FK isn't simply left alone)
+-        but declares no ``get_queryset``/``get_node``/``get_node_for_fk`` —
+-        parity with graphene's unfiltered default FK resolver."""
++    def test_registered_target_without_visibility_hooks_denies_access(self) -> None:
+         row = _Row(creator_id=self.owner.pk)
+-        result = resolve_visible_fk(row, _Info(self.owner), "creator_id", "UserType")
+-        self.assertEqual(result, self.owner)
++        entry = get_registry_entry("UserType")
++        assert entry is not None
++        with patch.object(entry, "get_queryset", None):
++            self.assertIsNone(
++                resolve_visible_fk(row,
+```
+
+**File**: `opencontractserver/tests/test_singular_node_idor.py` (modified, +57/-28)
+```diff
+@@ -1,23 +1,7 @@
+-"""Regression guard for the singular ``<entity>(id:)`` IDOR bug class.
 -
--Single source of truth for the scanner. Enforced by
--``opencontractserver/tests/architecture/test_doc_chipper_boundary.py``
--(pytest and ``manage.py test``). There is no Django system check: the scan
--reads every module under the scan roots. The module is pure Python so a
--pre-commit hook or management command can reuse it.
+-During the graphene→strawberry migration, several top-level singular
+-"fetch one object by global Relay ID" query fields were ported to call
+-``config.graphql.core.relay.get_node_from_global_id(...)``. That helper,
+-when the target type is registered WITHOUT a ``get_node`` / ``get_queryset``
+-hook, falls back to an UNFILTERED ``model._default_manager.get(pk=...)`` —
+-so any caller (even anonymous) could fetch a private object by forging its
+-global id (``base64("MessageType:<id>")``, trivially guessable).
 -
--Tests are out of scope: they may build Doc Chipper inputs and compare with its
--output directly.
--"""
+-The graphene originals filtered these through
+-``BaseService.get_or_none`` / ``filter_visible`` (or a service). This test
+-pins the fix mechanically: EVERY type resolved via
+-``get_node_from_global_id`` must carry a permission-aware registry hook, so
+-a future ported/added singular resolver cannot silently reintroduce the
+-unfiltered path.
 -
--from __future__ import annotations
--
--import ast
--from collections.abc import Iterator
--from pathlib import Path
--
--PACKAGE = "doc_chipper"
--
--# This file lives at ``<repo-root>/opencontractserver/shared/``.
--REPO_ROOT: Path = Path(__file__).resolve().parents[2]
--SCAN_ROOTS: tuple[Path, ...] = (
--    REPO_ROOT / "opencontractserver",
--    REPO_ROOT / "config",
--    REPO_ROOT / "scripts",
--)
--# Every module below this directory may import Doc Chipper.
--ADAPTER_ROOT: Path = REPO_ROOT / "opencontractserver" / "pipeline"
--TESTS_ROOT: Path = REPO_ROOT / "opencontractserver" / "tests"
--
--# Modules outside ``ADAPTER_ROOT`` that may import Doc Chipper, each with the
--# reason. Paths are relative to the repository root.
--ALLOWED_FILES: dict[str, str] = {
--    "scripts/remote_ingest/parsers.py": (
--        "records the Doc Chipper release in a parser's implementation "
--        "identity, so a library upgrade invalidates the worker's checkpoints"
--    ),
--}
--
--
--def scan_imports(source: str) -> list[int]:
--    """Line numbers of every ``import doc_chipper`` / ``from doc_chipper…``.
--
--    Function-local imports count: the dependency is the same wherever the
--    statement sits.
--    """
--    lines = set()
--    for node in ast.walk(ast.parse(source)):
--        if isinstance(node, ast.Import):
--            modules = [alias.name for alias in node.names]
--        elif isinstance(node, ast.ImportFrom) and node.level == 0:
--            modules = [node.module or ""]
--        else:
--            continue
--        if any(m == PACKAGE or m.startswith(f"{PACKAGE}.") for m in modules):
--            lines.add(node.lineno)
--    return sorted(lines)
--
--
--def iter_importing_modules() -> Iterator[tuple[Path, list[int]]]:
--    """Yield ``(path, lines)`` for each non-test module importing Doc Chipper."""
--    for root in SCAN_ROOTS:
--        for path in sorted(root.rglob("*.py")):
--            if TESTS_ROOT in path.parents:
--                continue
--            source = path.read_text(encoding="utf-8")
--            # Lossless pre-filter: an import statement names the package.
--            if PACKAGE not in source:
--                continue
--            lines = scan_imports(source)
--            if lines:
--                yield path, lines
--
--
--def is_allowed(path: Path) -> bool:
--    if ADAPTER_ROOT in path.parents:
--        return True
--    return path.relative_to(REPO_ROOT).as_posix() in ALLOWED_FILES
--
--
--def audit_imports() -> list[tuple[Path, int]]:
--    """Return ``(path, line)`` for each import outside the boundary."""
--    return [
--        (path, line)
--        for path, lines in iter_importing_modules()
--        if not is_allowed(path)
--        for line in lines
--    ]
--
--
--def format_violation(path: Path, lineno: int) -> str:
--    """One copy-pasteable line per hit, with the fix inline."""
--    return (
--        f"{path.relative_to(REPO_ROOT).as_posix()}:{lineno} imports `{PACKAGE}` outside "
--        "opencontractserver/pipeline/ — go through the pipeline component "
--        "(an adapter in pipeline/, or a helper it exposes) instead. If this "
--        "module must name the library itself, add it to ALLOWED_FILES in "
--        "opencontractserver/shared/doc_chipper_boundary_audit.py with the "
--        "reason."
--    )
+-It also exercises the runtime path for a representative, easy-to-fixture
+-type (``UserExport`` via ``userexport(id:)``) to prove a non-owner is
+-actually denied.
++"""Ensure every model-backed Relay lookup has a visibility policy.
++
++Unregistered policies deny access at runtime. Detect missing registrations
++when adding a connection or a singular lookup.
+ """
+ 
+ from __future__ import annotations
+@@ -53,10 +37,21 @@ def _types_resolved_via_node_fallback() -> set[str]:
+ 
+ 
+ class SingularNodeIDORStructureTests(TestCase):
++    def test_every_connection_target_has_queryset_policy(self) -> None:
++        targets = {
++            name
++            for path in _GRAPHQL_DIR.glob("*.py")
++            for name in re.findall(r'\bnode_type_name="(\w+)"', path.read_text())
++        }
++        self.assertIn("MessageType", targets)
++        for name in sorted(targets):
++            with self.subTest(type=name):
++                entry = get_registry_entry(name)
++                if entry and entry.model:
++                    self.assertIsNotNone(entry.get_queryset)
++
+     def test_every_get_node_target_has_permission_hook(self) -> None:
+-        """No singular by-ID query may resolve through the unfiltered
+-        ``get_node_from_global_id`` fallback — each target type must register a
+-        ``get_node`` or ``get_queryset`` hook (the permission boundary)."""
++        """Each singular lookup must declare a node or queryset policy."""
+         offenders = []
+         targets = _types_resolved_via_node_fallback()
+         # Sanity: the scan must actually find the singular resolvers.
+@@ -72,11 +67,7 @@ def test_every_get_node_target_has_permission_hook(self) -> None:
+         self.assertEqual(
+             offenders,
+             [],
+-            "Singular by-ID query fields resolve these model-backed types via "
+-            "get_node_from_global_id with NO permission hook, so "
+-            "get_node_from_global_id falls back to an UNFILTERED .get(pk=) — an "
+-            "IDOR. Give each a get_node/get_queryset hook mirroring the graphene "
+-            f"resolver (BaseService.get_or_none / filter_visible): {offenders}",
++            f"Missing get_node/get_queryset policy on {offenders}",
+         )
+ 
+ 
+@@ -91,6 +82,44 @@ def setUpTestData(cls) -> None:
+         cls.attacker = User.objects.create_user(username="attacker", password="pw")
+         cls.export = UserExport.objects.create(creator=cls.owner, name="private export")
+ 
++    def test_connection_rejects_unknown_or_mismatched_model_policy(self):
++        from types import SimpleNamespace
++
++        from config.graphql.core.relay import apply_type_get_queryset
++
++        info = SimpleNamespace(context=SimpleNamespace(user=self.owner))
++        rows = UserExport.objects.filter(pk=self.export.pk)
++        self.assertTrue(rows.exists())
++        for name in ("UnknownType", "DocumentType"):
++            with self.subTest(name=name), self.assertNumQueries(0):
++                scoped = apply_type_get_queryset(name, rows, info)
++                self.assertFalse(scoped.exists())
++
++    def test_unregistered_reference_cannot_fall_back_to_cached_relation(self):
++        from types import SimpleNamespace
++
++        from config.graphql.core.relay import resolve_visible_fk
++
++        info = SimpleNamespace(context=SimpleNamespace(user=self.attacker))
++        row = SimpleNamespace(export_id=self.export.pk, export=self.export)
++        with self.assertNumQueries(0):
++            self.assertIsNone(resolve_visible_fk(row, info, "export_id", "UnknownType"))
++
++    def test_model_registration_alone_does_not_authorize_node_or_reference(self):
++        from types import SimpleNamespace
++        from unittest.mock import patch
++
++        from config.graphql.core import relay
++
++        name = "UnscopedExport"
++        entry = relay.TypeRegistryEntry(name, object, UserExport)
++        info = SimpleNamespace(context=SimpleNamespace(user=self.owner))
++        row = SimpleNamespace(export_id=self.export.pk)
++        with patch.dict(relay._TYPE_REGISTRY, {name:
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2647** (2026-12-09): Confine Tabula Razer imports to a named seam and pin what the server shares (@JSv4)
-- **PR #2634** (2026-12-07): Pin first-party packages exactly and guard the rule (@JSv4)
-- **PR #2633** (2026-12-06): Clean up after the Doc Chipper adoption and move to 0.3.1 (@JSv4)
-- **PR #2632** (2026-12-06): Run the converter, thumbnailers and outline enricher on Doc Chipper (@JSv4)
-- **PR #2631** (2026-12-06): Run the Docling parser through Doc Chipper (@JSv4)
-- **PR #2630** (2026-12-06): Run the LlamaParse parser on Doc Chipper and store its images in Django storage (@JSv4)
+- **PR #2687** (2026-12-20): Move the CLA check off pull_request_target so it runs again (@JSv4)
+- **PR #2686** (2026-12-20): Check service boundaries and document the rollout (@JSv4)
+- **PR #2685** (2026-12-20): Use server permissions in the viewer and handle hidden references (@JSv4)
+- **PR #2684** (2026-12-20): Recheck corpus action scope when workers execute (@JSv4)
+- **PR #2683** (2026-12-20): Validate corpus action configuration and dispatch (@JSv4)
+- **PR #2682** (2026-12-20): Validate extract edits, uploads and queued processing (@JSv4)
 
 ---
 
@@ -1910,44 +2335,31 @@ The invariant
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Confine Tabula Razer imports to a named seam and pin what the server shares
+## X. deps): bump @auth0/auth0-react from 2.8.0 to 2.31.0 in /frontend
 
 **RULE**:
-When implementing operations in `changelog.d/2625-oc-extract-boundary.added.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Open-Source-Legal/OpenContracts. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `frontend/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Open-Source-Legal/OpenContracts. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c8d6088d`: Confine Tabula Razer imports to a named seam and pin what the server shares. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a7a291af`: deps): bump @auth0/auth0-react from 2.8.0 to 2.31.0 in /frontend. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/2625-oc-extract-boundary.added.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `frontend/package.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-- **Tabula Razer is imported only at a named seam** (issue #2625).
-  `opencontractserver/shared/package_boundary_audit.py::OC_EXTRACT` lists the
-  nine server modules that may import `oc_extract`, each with its reason: the
-  extraction task and its two helpers, and one re-exporting module for each
-  general-purpose helper the server shares with the engine. An import anywhere
-  else under `opencontractserver/`, `config/` or `scripts/` fails
-  `tests/architecture/test_package_boundaries.py`, as does a listed module
-  that no longer imports it.
-- **The shared helpers' behaviour is pinned to the installed release.**
-  `tests/test_oc_extract_contract.py` holds the untrusted-content fence (exact
-  shape, tag escaping) and its notice (word for word), the OpenAI
-  Responses-only model family, Anthropic detection, the structured-output
-  budget, the `failure_mode=` vocabulary and the default extraction model. A
-  `tabula-razer` pin bump that changes any of them now fails here.
+    "@auth0/auth0-react": "^2.31.0",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    "@auth0/auth0-react": "^2.3.0",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c8d6088d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a7a291af` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

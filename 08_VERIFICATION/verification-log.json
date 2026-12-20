@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-V3NV",
-    "timestamp": "2026-12-18T13:54:37.003Z",
-    "repository": "kucherenko/jscpd",
-    "learningId": "learn-github-kucherenko-jscpd",
-    "contentHash": "c19790981e793af1001b4ac4b950b9af647c9a2de8684e99b3b66588789b2568",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-V9KC",
-    "timestamp": "2026-12-18T13:54:44.652Z",
-    "repository": "octodns/octodns",
-    "learningId": "learn-github-octodns-octodns",
-    "contentHash": "ec26cab29b7d3cb3c924c083be3ea3037f1181a18287ca3f2c3a79bc1b9196f3",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-JFMR",
-    "timestamp": "2026-12-18T14:13:32.259Z",
-    "repository": "LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA",
-    "learningId": "learn-huggingface-lpfchan-qwen4-35b-a3b-multilingual-fix-lora",
-    "contentHash": "cc985a329aa161ad0b0f4fa42c0dd17b08142be5514764eb4f9a91c4360ea57b",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-JHRF",
     "timestamp": "2026-12-18T14:13:35.019Z",
     "repository": "actix/actix-web",
@@ -7490,6 +7445,51 @@
     "repository": "tursodatabase/turso",
     "learningId": "learn-github-tursodatabase-turso",
     "contentHash": "52647a41eb05ffdaf266e789759e08fccff4cbf20227f3e42db946549a2f5ef4",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-2BFD",
+    "timestamp": "2026-12-20T14:03:34.105Z",
+    "repository": "kokonut-labs/kokonutui",
+    "learningId": "learn-github-kokonut-labs-kokonutui",
+    "contentHash": "509cd2999fb9b329f739d4e1cd4fb53ffda54556143cb6a99dd3e057697efe17",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-2HUR",
+    "timestamp": "2026-12-20T14:03:42.435Z",
+    "repository": "ZSeven-W/op-studio",
+    "learningId": "learn-github-zseven-w-op-studio",
+    "contentHash": "f80998577def9b5f209eefaf7985067445cfe3df17eb32f0c31985c3e38ed20f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-2N13",
+    "timestamp": "2026-12-20T14:03:49.143Z",
+    "repository": "Open-Source-Legal/OpenContracts",
+    "learningId": "learn-github-open-source-legal-opencontracts",
+    "contentHash": "589de96fe31aacef61cf9f7fe7ba80823a5a69236ea58f50e5ab41b164de8a03",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

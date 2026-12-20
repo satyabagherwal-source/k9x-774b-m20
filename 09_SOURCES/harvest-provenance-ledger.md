@@ -20628,3 +20628,6 @@ Every entry in this ledger must capture:
 | `learn-github-yvgude-lean-ctx` | `https://github.com/yvgude/lean-ctx` | `a774921b` | Multi-dimensional audit evidence | 2026-12-20T13:27:08.608Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `76aa982d` | Multi-dimensional audit evidence | 2026-12-20T13:27:23.730Z |
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/limbo` | `1fcf62e9` | Multi-dimensional audit evidence | 2026-12-20T13:45:29.849Z |
+| `learn-github-kokonut-labs-kokonutui` | `https://github.com/kokonut-labs/kokonutui` | `1c6d951a` | Multi-dimensional audit evidence | 2026-12-20T14:03:34.111Z |
+| `learn-github-zseven-w-op-studio` | `https://github.com/ZSeven-W/openpencil` | `cc491efb` | Multi-dimensional audit evidence | 2026-12-20T14:03:42.441Z |
+| `learn-github-open-source-legal-opencontracts` | `https://github.com/Open-Source-Legal/OpenContracts` | `e9cedfc2` | Multi-dimensional audit evidence | 2026-12-20T14:03:49.149Z |
