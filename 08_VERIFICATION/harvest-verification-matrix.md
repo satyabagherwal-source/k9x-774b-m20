@@ -20481,3 +20481,4 @@
 | `CYCLE-20261220-XL70` | `2026-12-20T00:00:05.004Z` | `ClementTsang/bottom` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15062` | Yes (`601c3d9e...`) |
 | `CYCLE-20261220-XQLF` | `2026-12-20T00:00:12.003Z` | `NervJS/taro` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15063` | Yes (`93eac6ac...`) |
 | `CYCLE-2026-12-20-PROJ-EVOLVE` | `2026-12-20T00:01:01.389Z` | `nervjs-taro` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-33DD0E8E` [Domain H] | Yes (`844e4a85...`) |
+| `CYCLE-20261220-EJRQ` | `2026-12-20T00:13:16.310Z` | `nokeepai/Qwen4-35B-A3B-Unbound-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nokeepai-qwen4-35b-a3b-unbound-gguf-learnings.md` | Yes (`37e42466...`) |

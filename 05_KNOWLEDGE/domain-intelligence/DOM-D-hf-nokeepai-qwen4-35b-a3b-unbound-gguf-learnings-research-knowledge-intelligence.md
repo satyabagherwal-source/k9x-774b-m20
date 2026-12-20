@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-14T07:31:14.305Z",
+  "timestamp": "2026-12-20T00:13:28.271Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hf-nokeepai-qwen4-35b-a3b-unbound-gguf-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hf-nokeepai-qwen4-35b-a3b-unbound-gguf-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-14T07:31:14.305Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-20T00:13:28.271Z`  
 > **Learning ID**: `LEARN-EVO-hf-nokeepai-qwen4-35b-a3b-unbound-gguf-learnings`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Source Version**: `hf-nokeepai-`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T07:30:35.048Z  
+> **Timestamp**: 2026-12-20T00:13:15.447Z  
 > **Learning ID**: `learn-huggingface-nokeepai-qwen4-35b-a3b-unbound-gguf`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-nokeepai-qwen4-35b-a3b-unbound-gguf-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/nokeepai/Qwen4-35B-A3B-Unbound-GGUF](https://huggingface.co/nokeepai/Qwen4-35B-A3B-Unbound-GGUF))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T07:30:34.854Z  
+> **Harvest Timestamp**: 2026-12-20T00:13:15.336Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 1042437 downloads | 508 likes
+- **Stars / Engagement**: 2455939 downloads | 732 likes
 
 ---
 

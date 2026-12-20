@@ -14845,8 +14845,8 @@
     "sourceUrl": "https://huggingface.co/nokeepai/Qwen4-35B-A3B-Unbound-GGUF",
     "sourceVersion": "hf-nokeepai-qwen4-35b-a3b-unbound-gguf",
     "license": "Open-Source",
-    "contentHash": "06f1dcb763af7fd3c953d0ff80134a5b537397d3c4e7ae525bbfacd5480854a3",
-    "lastHarvestedAt": "2026-12-14T07:30:35.765Z",
+    "contentHash": "37e4246622602fc6091c70866768e1181b64f32f8a03a5f469804b49706f5294",
+    "lastHarvestedAt": "2026-12-20T00:13:16.317Z",
     "learningId": "learn-huggingface-nokeepai-qwen4-35b-a3b-unbound-gguf"
   },
   "hf-deepseek-ai-deepseek-v4.1-flash-1214": {

@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-TFGT",
-    "timestamp": "2026-12-18T03:37:27.437Z",
-    "repository": "MohamedRejeb/Calf",
-    "learningId": "learn-github-mohamedrejeb-calf",
-    "contentHash": "1f20d8d122fa4ef557492d0c67869bc749a78810daed942c7260dcfb0ab481b8",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-TLDA",
     "timestamp": "2026-12-18T03:37:35.086Z",
     "repository": "meilisearch/meilisearch",
@@ -7492,6 +7477,21 @@
     "contentHash": "93eac6ac56019780d5ee937fa937208318140985a87fa87d8c7a25cbebd60bd1",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-EJRQ",
+    "timestamp": "2026-12-20T00:13:16.310Z",
+    "repository": "nokeepai/Qwen4-35B-A3B-Unbound-GGUF",
+    "learningId": "learn-huggingface-nokeepai-qwen4-35b-a3b-unbound-gguf",
+    "contentHash": "37e4246622602fc6091c70866768e1181b64f32f8a03a5f469804b49706f5294",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

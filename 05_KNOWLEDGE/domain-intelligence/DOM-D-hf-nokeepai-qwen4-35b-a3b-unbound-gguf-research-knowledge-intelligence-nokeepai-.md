@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/nokeepai/Qwen4-35B-A3B-Unbound-GGUF",
   "source_version": "hf-nokeepai-qwen4-35b-a3b-unbound-gguf",
   "license": "Open-Source",
-  "timestamp": "2026-12-14T07:30:36.109Z",
+  "timestamp": "2026-12-20T00:13:16.711Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-nokeepai-qwen4-35b-a3b-unbound-gguf",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nokeepai/Qwen4-35B-A3B-Unbound-GGUF](https://huggingface.co/nokeepai/Qwen4-35B-A3B-Unbound-GGUF) (Revision: `hf-nokeepa`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-14T07:30:36.109Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-20T00:13:16.711Z`  
 > **Learning ID**: `learn-huggingface-nokeepai-qwen4-35b-a3b-unbound-gguf`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-nokeepai-qwen4-35b-a3b-unbound-gguf-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/nokeepai/Qwen4-35B-A3B-Unbound-GGUF](https://huggingface.co/nokeepai/Qwen4-35B-A3B-Unbound-GGUF))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T07:30:34.854Z  
+> **Harvest Timestamp**: 2026-12-20T00:13:15.336Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 1042437 downloads | 508 likes
+- **Stars / Engagement**: 2455939 downloads | 732 likes
 
 ---
 

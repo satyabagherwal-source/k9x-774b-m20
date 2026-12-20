@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T00:00:12.017Z",
-  "total_cycles_completed": 19244,
-  "total_learnings_persisted": 19244,
+  "last_updated": "2026-12-20T00:13:16.332Z",
+  "total_cycles_completed": 19245,
+  "total_learnings_persisted": 19245,
   "total_rules_promoted": 16295,
   "history": [
-    {
-      "timestamp": "2026-12-19T06:04:49.011Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T06:18:46.216Z",
       "repository": "BAAI/bge-m3",
@@ -1403,6 +1396,13 @@
       "repository": "NervJS/taro",
       "learningId": "learn-github-nervjs-taro",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T00:13:16.332Z",
+      "repository": "nokeepai/Qwen4-35B-A3B-Unbound-GGUF",
+      "learningId": "learn-huggingface-nokeepai-qwen4-35b-a3b-unbound-gguf",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

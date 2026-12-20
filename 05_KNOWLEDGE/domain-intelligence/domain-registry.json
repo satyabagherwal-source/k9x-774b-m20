@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-20T00:01:03.125Z",
+  "last_updated": "2026-12-20T00:13:31.649Z",
   "total_records": 4495,
   "domains": {
     "A": {
@@ -33591,8 +33591,8 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zulip-zulip-learnings-technical-construction-intelligence-zulip-zulip-learnings-.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "fea24b02a9535f7b52582770a4d2494d596fbb3b7e44a0ddff903dc859f6b880",
-      "created_at": "2026-12-19T21:59:20.116Z"
+      "content_hash": "4c8d2ed890d86951f7a4ef510aae23452a23e1f080be8b7ed56bece8a7c4262b",
+      "created_at": "2026-12-20T00:13:31.649Z"
     },
     "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants",
@@ -71997,8 +71997,8 @@
       "title": "Research & Knowledge Intelligence: nokeepai/Qwen4-35B-A3B-Unbound-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nokeepai-qwen4-35b-a3b-unbound-gguf-research-knowledge-intelligence-nokeepai-.md",
       "repository": "nokeepai/Qwen4-35B-A3B-Unbound-GGUF",
-      "content_hash": "2871e29a352bd8d0b30452a12dba74bd5e586885794d7053de55c001dbb7057d",
-      "created_at": "2026-12-14T07:30:36.110Z"
+      "content_hash": "fba3eecac890f5897aeb767379e86c5157eda4a3445a4992af5a9805284ad542",
+      "created_at": "2026-12-20T00:13:16.712Z"
     },
     "DOM-D-72D0B4C0": {
       "record_id": "DOM-D-72D0B4C0",
@@ -72048,8 +72048,8 @@
       "title": "Research & Knowledge Intelligence: hf-nokeepai-qwen4-35b-a3b-unbound-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nokeepai-qwen4-35b-a3b-unbound-gguf-learnings-research-knowledge-intelligence.md",
       "repository": "hf-nokeepai-qwen4-35b-a3b-unbound-gguf-learnings",
-      "content_hash": "db4ff0fd9ae5b73befdb5eb54f1b77a110e26bd173420c12a92f5c3a99b05eb8",
-      "created_at": "2026-12-14T07:31:14.437Z"
+      "content_hash": "e361cc8dd13acfc9b22c764e3c51da80d24440076a25aed51e758de7cbe45e89",
+      "created_at": "2026-12-20T00:13:28.460Z"
     },
     "domain_intelligence-architecture-intelligence-pamburus-hl-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-pamburus-hl-core-invariants",
@@ -76279,8 +76279,8 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zseven-w-openpencil-learnings-architecture-intelligence-zseven-w-openpencil-lear.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "589f8fe5f3a4dd398a210174846e2f8cf6204c5bcb2c3a999ae0e3481a57222d",
-      "created_at": "2026-12-19T23:27:51.566Z"
+      "content_hash": "71587965c3658d992e6bbfb9ebf33d5392154e11c645605e546ab2d5c25a2de7",
+      "created_at": "2026-12-20T00:13:30.029Z"
     },
     "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core": {
       "record_id": "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core",
