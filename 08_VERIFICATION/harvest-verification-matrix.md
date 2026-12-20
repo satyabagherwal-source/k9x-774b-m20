@@ -20594,3 +20594,4 @@
 | `CYCLE-20261220-7L6N` | `2026-12-20T13:11:40.799Z` | `ClickHouse/ClickHouse` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15144` | Yes (`7e4819c7...`) |
 | `CYCLE-20261220-RH2Y` | `2026-12-20T13:27:08.602Z` | `yvgude/lean-ctx` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/yvgude-lean-ctx-learnings.md` | Yes (`8d574311...`) |
 | `CYCLE-20261220-RSQZ` | `2026-12-20T13:27:23.723Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`266afe8f...`) |
+| `CYCLE-20261220-F2SZ` | `2026-12-20T13:45:29.843Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15145` | Yes (`52647a41...`) |

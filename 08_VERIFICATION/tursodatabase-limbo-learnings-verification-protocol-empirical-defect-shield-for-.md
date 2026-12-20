@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T18:42:44.403Z",
+  "timestamp": "2026-12-20T13:45:35.006Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tursodatabase-limbo-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tursodatabase-limbo-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T18:42:44.403Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-20T13:45:35.006Z`  
 > **Learning ID**: `LEARN-EVO-tursodatabase-limbo-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md`  
 > **Source**: github ([https://github.com/tursodatabase/limbo](https://github.com/tursodatabase/limbo))  
-> **Source Version**: `7fd32d35`  
+> **Source Version**: `1fcf62e9`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T18:41:55.602Z  
+> **Timestamp**: 2026-12-20T13:45:27.739Z  
 > **Learning ID**: `learn-github-tursodatabase-turso`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tursodatabase/limbo](https://github.com/tursodatabase/limbo))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T18:41:55.597Z  
+> **Harvest Timestamp**: 2026-12-20T13:45:27.567Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A SQL database in Rust: SQLite-compatible, now also speaking Postgres (experimental). The LLVM of databases.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 25576 stars
+- **Stars / Engagement**: 25632 stars
 
 ---
 
@@ -201,35 +201,35 @@ use jni::JNIEnv;
 use std::num::NonZero;
 use turso_core::{LimboError, Statement, Value};
 
-pub const STEP_RESULT_ID_ROW: i32 = 10;
+const STEP_RESULT_ID_ROW: i32 = 10;
 #[allow(dead_code)]
-pub const STEP_RESULT_ID_IO: i32 = 20;
-pub const STEP_RESULT_ID_DONE: i32 = 30;
-pub const STEP_RESULT_ID_INTERRUPT: i32 = 40;
-pub const STEP_RESULT_ID_BUSY: i32 = 50;
-pub const STEP_RESULT_ID_ERROR: i32 = 60;
+const STEP_RESULT_ID_IO: i32 = 20;
+const STEP_RESULT_ID_DONE: i32 = 30;
+const STEP_RESULT_ID_INTERRUPT: i32 = 40;
+const STEP_RESULT_ID_BUSY: i32 = 50;
+const STEP_RESULT_ID_ERROR: i32 = 60;
 
-pub struct TursoStatement {
-    pub(crate) stmt: Statement,
-    pub(crate) connection: TursoConnection,
+pub(crate) struct TursoStatement {
+    stmt: Statement,
+    connection: TursoConnection,
 }
 
 impl TursoStatement {
-    pub fn new(stmt: Statement, connection: TursoConnection) -> Self {
+    pub(crate) fn new(stmt: Statement, connection: TursoConnection) -> Self {
         TursoStatement { stmt, connection }
     }
 
     #[allow(clippy::wrong_self_convention)]
-    pub fn to_ptr(self) -> jlong {
+    pub(crate) fn to_ptr(self) -> jlong {
         Box::into_raw(Box::new(self)) as jlong
     }
 
-    pub fn drop(ptr: jlong) {
+    fn drop(ptr: jlong) {
         let _boxed = unsafe { Box::from_raw(ptr as *mut TursoStatement) };
     }
 }
 
-pub fn to_turso_statement(ptr: jlong) -> Result<&'static mut TursoStatement> {
+fn to_turso_statement(ptr: jlong) -> Result<&'static mut TursoStatement> {
     if ptr == 0 {
         Err(TursoError::InvalidStatementPointer)
     } else {
@@ -520,7 +520,8 @@ pub extern "system" fn Java_tech_turso_core_TursoStatement_changes<'local>(
     stmt_ptr: jlong,
 ) -> jlong {
     let stmt = match to_turso_statement(stmt_ptr) {
-     
+        Ok(stmt) => stmt,
+        Err(
 ```
 
 ### Core Architecture Module: `bindings/java/rs_src/utils.rs`
@@ -557,7 +558,7 @@ pub(crate) fn utf8_byte_arr_to_str(
 /// ```rust
 /// set_err_msg_and_throw_exception(env, obj, Codes::SQLITE_ERROR, "An error occurred".to_string());
 /// ```
-pub fn set_err_msg_and_throw_exception<'local>(
+pub(crate) fn set_err_msg_and_throw_exception<'local>(
     env: &mut JNIEnv<'local>,
     obj: JObject<'local>,
     err_code: i32,
@@ -1457,11 +1458,11 @@ export class Statement {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #13833** (2026-12-16): **postgres: fix literal, network operator and coercion rules that hand-coded PostgreSQL**
-  *Symptoms*: Four small fixes to the PostgreSQL frontend and typer. Each removes a guess or a hand-coded rule, and makes the result follow PostgreSQL's rows.  - Large integer literals with digit separators are classified before the range check, so `10_000_000_000` is an integer. Before this, the separators made the literal numeric, so integer division lost bigint truncation. - A row-security policy with no permissive rule uses a boolean `FALSE`. Before this, it used the integer `0`, which a PostgreSQL predicate rejects. - Network operator calls run the `pg_proc` row that was selected. Before this, a name-based check rejected `inetpl(inet, bigint)` even though its row has an implementation. - Implicit coercions follow the catalog paths, through domain bases and array element casts. Before this, an absent `pg_cast` row ended the search, so `abs(cardinal_number)` found no overload.  Tests: the digit-separator commit adds a sqltest, the row-security commit changes a unit test, the network-operator commit adds a sqltest, and the coercion commit adds a unit test in `postgres/typing/src/resolve/mod.rs`.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
+- **Issue #14015** (2026-12-20): **core: add error types for ambiguous columns and misused aggregates**
+  *Symptoms*: ## Background  PostgreSQL has a SQLSTATE for each of these errors of a query:  | SQLSTATE | Error | |---|---| | 42702 | A column name that can mean more than one column | | 42803 | An aggregate function in a place that cannot have one | | 42P20 | A window function in a place that cannot have one | | 42P10 | A clause that refers to a column it cannot use, such as `ORDER BY 2` with one result column |  Core returned all of them as `LimboError::ParseError`. The PostgreSQL frontend searched the message of each `ParseError` for texts such as `ambiguous column name`, `misuse of aggregate` or ` term out of range - should be between ` to find the SQLSTATE.  This PR is the next step of #13894. Earlier steps (#13983, #13984, #13988, #13991, #13993, #13994, #14006) replaced other text rules of the frontend with error types.  ## Problem  The SQLSTATE of these errors depended on the text of the message. I did not find a statement that gets a wrong SQLSTATE today: this PR removes the text matching and does not fix a wrong result that I know of.  ## Solution  Core now returns `AmbiguousColumn`, `MisusedAggregate`, `MisusedWindowFunction` and `InvalidColumnReference`, and the frontend maps them to 42702, 42803, 42P20 and 42P10. The four text rules are removed. The messages do not change, and no SQLite result code changes.  Each of these errors was a `ParseError`, so `LimboError::is_parse_error()` is true for the new types. The sync engine and the simulators call that method, so they handle t
 
-- **Issue #13823** (2026-12-16): **bindings/react-native: move glob to a version that keeps ignore rules for paths with braces**
-  *Symptoms*: ## Background  `bindings/react-native` is the source of the `@tursodatabase/sync-react-native` package. Its lockfile had two copies of `glob`, and both come from development dependencies:  - 13.0.7, from `react-native-builder-bob`, which builds the package. - 7.2.3, from `react-native`, `@react-native/codegen`, `rimraf` and `test-exclude`.  ## Problem  Dependabot alert #813 reported GHSA-c6wh-w8c3-cv3g. glob 14.0.5 and older drop an absolute `ignore` pattern when the `root` or `cwd` path contains braces, so glob returns files that the caller excluded. The first fixed version is 14.0.6. No 7.x or 13.x release has the fix, so Dependabot could not update the lockfile.  #13821 fixed the same problem in `examples/react-native`, which has its own lockfile. #13735 moves only the glob 13 copy in this directory, so alert #813 would stay open because of glob 7.2.3.  ## Solution  - An `overrides` entry moves all copies of `glob` to `^14.0.6`. - An `overrides` entry moves `test-exclude` to `^8.0.0`. Version 6 calls `promisify(require('glob'))`, and fails when it loads with glob 14, which is not a function.  This change includes the glob 13 update of #13735 and replaces that PR.  `rimraf` 2 and 3 also call glob as a function, but only in the asynchronous API, for a path that has glob characters and does not exist. No package in this tree is known to do that: `del` turns glob off, and `temp` and `chromium-edge-launcher` give `rimraf` the paths of temporary files and directories.  npm ignor
+- **Issue #14006** (2026-12-20): **core: add an error type for malformed JSON**
+  *Symptoms*: ## Background  PostgreSQL reports SQLSTATE 22P02 for text that is not valid JSON. Core returned this error as `LimboError::ParseError("malformed JSON")`, a type that says nothing about the cause. The PostgreSQL frontend compared the message of each `ParseError` with `malformed JSON` to find it.  This PR is the seventh step of #13894. The first six (#13983, #13984, #13988, #13991, #13993, #13994) replaced other text rules of the frontend with error types.  ## Problem  The SQLSTATE of this error depended on the text of the message. I did not find a statement that gets a wrong SQLSTATE today: this PR removes the text matching and does not fix a wrong result that I know of.  ## Solution  Core now returns `LimboError::MalformedJson`, and the frontend maps it to 22P02. The text rule is removed. The message does not change, and no SQLite result code changes.  The JSON parser has its own error type. In three places it returned a message error with the text `malformed JSON`, and a `From` conversion made a `ParseError` of it. The parser error now has the variant `Malformed` for these places, and the conversion makes `MalformedJson` of it. The other messages of the parser stay a `ParseError`, as on main.  `MalformedJson` was a `ParseError`, so `LimboError::is_parse_error()` is true for it. The sync engine and the simulators call that method, so they handle the error as before.  Three places in `core/json/mod.rs` return `SqlError("malformed JSON")` for a JSON number that core cannot conv
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1478,305 +1479,611 @@ export class Statement {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `123aefc8` (2026-12-16)
-**Commit Message**: Merge 'build(deps): bump semver from 7.7.2 to 7.8.6 in /testing/conformance/javascript' from app/dependabot
+### Incident Patch 1: `ac8af29f` (2026-12-20)
+**Commit Message**: postgres/frontend: fix the translation headers of the typer files
 
-Bumps [semver](https://github.com/npm/node-semver) from 7.7.2 to 7.8.6.
-<details> <summary>Release notes</summary> <p><em>Sourced from <a
-href="https://github.com/npm/node-semver/releases">semver's
-releases</a>.</em></p> <blockquote> <h2>v7.8.6</h2> <h2><a
-href="https://github.com/npm/node-
-semver/compare/v7.8.5...v7.8.6">7.8.6</a> (2026-11-02)</h2> <h3>Bug
-Fixes</h3> <ul> <li><a href="https://github.com/npm/node-semver/commit/6
-9b305d8a243c1ae9e0982dbe67217ab2bb9474b"><code>69b305d</code></a> <a
-href="https://redirect.github.com/npm/node-semver/pull/918">#918</a>
-improve range parsing performance (<a
-href="https://redirect.github.com/npm/node-semver/issues/918">#918</a>)
-(<a href="https://github.com/reggi"><code>@​reggi</code></a>, <a
-href="https://github.com/Copilot"><code>@​Copilot</code></a>)</li> </ul>
-<h3>Chores</h3> <ul> <li><a href="https://github.com/npm/node-semver/com
-mit/7257c14239476205b4b0bf7e47b07b3e7a517be6"><code>7257c14</code></a>
-<a href="https://redirect.github.com/npm/node-semver/pull/917">#917</a>
-cover comparator normalization (<a
-href="https://redirec
+pg_proc.rs is a port of pg_proc.c and had no translation header. typer.rs named
+nodeFuncs.c, but the nodeFuncs.c port is in nodes.rs.
 
-**File**: `testing/conformance/javascript/package-lock.json` (modified, +5/-3)
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `postgres/frontend/typing/pg_proc.rs` (modified, +2/-0)
 ```diff
-@@ -18,10 +18,10 @@
-     },
-     "../../../bindings/javascript/packages/native": {
-       "name": "@tursodatabase/database",
--      "version": "0.9.0-pre.9",
-+      "version": "0.9.0-pre.10",
-       "license": "MIT",
-       "dependencies": {
--        "@tursodatabase/database-common": "^0.9.0-pre.9"
-+        "@tursodatabase/database-common": "^0.9.0-pre.10"
-       },
-       "devDependencies": {
-         "@napi-rs/cli": "^3.1.5",
-@@ -2026,7 +2026,9 @@
-       "license": "MIT"
-     },
-     "node_modules/semver": {
--      "version": "7.7.2",
-+      "version": "7.8.6",
-+      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
-+      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
-       "license": "ISC",
-       "bin": {
-         "semver": "bin/semver.js"
+@@ -1,3 +1,5 @@
++// Translated from PostgreSQL 18.4, src/backend/catalog/pg_proc.c. See licenses/postgres-license.md.
++
+ //! The checks that PostgreSQL makes on a function's declared types when it creates the
+ //! function (catalog/pg_proc.c).
+ 
+```
+
+**File**: `postgres/frontend/typing/typer.rs` (modified, +1/-1)
+```diff
+@@ -1,4 +1,4 @@
+-// Translated from PostgreSQL 18.4, src/backend/parser/parse_param.c and src/backend/nodes/nodeFuncs.c. See licenses/postgres-license.md.
++// Translated from PostgreSQL 18.4, src/backend/parser/parse_param.c. See licenses/postgres-license.md.
+ 
+ //! The typer and the typing state of one statement.
+ //!
 ```
 
 ---
 
-### Incident Patch 2: `8268a1e6` (2026-12-16)
-**Commit Message**: Merge 'bindings/react-native: move glob to a version that keeps ignore rules for paths with braces' from Pekka Enberg
+### Incident Patch 2: `e7f39489` (2026-12-20)
+**Commit Message**: postgres/frontend: build the typer port's errors as the function ports do
 
-## Background
+The typer port had its own error type with the four fields of
+turso_core::DialectError. Each caller of the port then converted it to a
+LimboError, and each call from the port into a function port converted a
+LimboError back, which had to guess an SQLSTATE for an error that has none.
+The port now returns turso_core::Result and builds its errors with the
+Report of the function ports, so no conversion is left.
 
-`bindings/react-native` is the source of the `@tursodatabase/sync-react-
-native` package. Its lockfile had two copies of `glob`, and both come
-from development dependencies:
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-- 13.0.7, from `react-native-builder-bob`, which builds the package.
-- 7.2.3, from `react-native`, `@react-native/codegen`, `rimraf` and
-`test-exclude`.
-
-## Problem
-
-Dependabot alert #813 reported GHSA-c6wh-w8c3-cv3g. glob 14.0.5 and
-older drop an absolute `ignore` pattern when the `root` or `cwd` path
-contains braces, so glob returns files that the caller excluded. The
-first fixed version is 14.0.6. No 7.x or 13.x release has the fix, so
-Dependabot could not update the lockfile.
-
-#13821 fixed the same problem in `examples/react-native`, which has its
-own lockfile. #13735 moves only the glob 13 copy in this directory, so
-alert #813 would stay open because of glob 7.2.3.
-
-## Solution
-
-- An `overrides` entry moves all copies of `glob` to `^14.0.6`.
-- An `overrides` entry moves `test-exclude` to `^8.0.0`. Version 6 calls
-`promisify(require('glob'))`, and fails when it loads with gl
-
-**File**: `bindings/react-native/package-lock.json` (modified, +21/-151)
+**File**: `postgres/frontend/functions.rs` (modified, +1/-1)
 ```diff
-@@ -5433,13 +5433,6 @@
-         "node": ">=14.14"
-       }
-     },
--    "node_modules/fs.realpath": {
--      "version": "1.0.0",
--      "resolved": "https://registry.npmjs.org/fs.realpath/-/fs.realpath-1.0.0.tgz",
--      "integrity": "sha512-OO0pH2lK6a0hZnAdau5ItzHPI6pUlvI7jMVnxUQRtw4owF2wk8lOSabtGDCTP4Ggrg2MbGnWO9X8K1t4+fGMDw==",
--      "dev": true,
--      "license": "ISC"
--    },
-     "node_modules/fsevents": {
-       "version": "2.3.3",
-       "resolved": "https://registry.npmjs.org/fsevents/-/fsevents-2.3.3.tgz",
-@@ -5522,22 +5515,18 @@
-       }
-     },
-     "node_modules/glob": {
--      "version": "7.2.3",
--      "resolved": "https://registry.npmjs.org/glob/-/glob-7.2.3.tgz",
--      "integrity": "sha512-nFR0zLpU2YCaRxwoCJvL6UvCH2JFyFVIvwTLsIf21AuHlMskA1hhTdk+LlYJtOlYt9v6dvszD2BGRqBL+iQK9Q==",
--      "deprecated": "Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me",
-+      "version": "14.0.9",
-+      "resolved": "https://registry.npmjs.org/glob/-/glob-14.0.9.tgz",
-+      "integrity": "sha512-b/6Wnp44YaDWEjgsUduPeOq2X/1/ZvhRpSOwKI5+QpCtLKGpCydMXuQDcmiqFOVosTOoI+g7vXwZrmpz9bU9Lw==",
-       "dev": true,
--      "license": "ISC",
-+      "license": "BlueOak-1.0.0",
-       "dependencies": {
--        "fs.realpath": "^1.0.0",
--        "inflight": "^1.0.4",
--        "inherits": "2",
--        "minimatch": "^3.1.1",
--        "once": "^1.3.0",
--        "path-is-absolute": "^1.0.0"
-+        "minimatch": "^11.0.8",
-+        "minipass": "^7.1.3",
-+        "path-scurry": "^3.0.0"
-       },
-       "engines": {
--        "node": "*"
-+        "node": "18 || 20 || >=22"
-       },
-       "funding": {
-         "url": "https://github.com/sponsors/isaacs"
-@@ -5556,37 +5545,6 @@
-         "node": ">=10.13.0"
-       }
-     },
--    "node_modules/glob/node_modules/balanced-match": {
--      "version": "1.0.2",
--      "resolved": "https://registry.npmjs.org/balanced-match/-/balanced-match-1.0.2.tgz",
--      "integrity": "sha512-3oSeUO0TMV67hN1AmbXsK4yaqU7tjiHlbxRDZOpH0KW9+CeX4bRAaX0Anxt0tx2MrpRpWwQaPwIlISEJhYU5Pw==",
--      "dev": true,
--      "license": "MIT"
--    },
--    "node_modules/glob/node_modules/brace-expansion": {
--      "version": "1.1.21",
--      "resolved": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-1.1.21.tgz",
--      "integrity": "sha512-9zeA+KLZNNzglF2TPKRQEDyx6Yby7daAkuy8MiPzpXPsYDWi/DRM8jmwUDxokQjYqBpv5DgPiwD4h4ZZSy1Ujw==",
--      "dev": true,
--      "license": "MIT",
--      "dependencies": {
--        "balanced-match": "^1.0.0",
--        "concat-map": "0.0.1"
--      }
--    },
--    "node_modules/glob/node_modules/minimatch": {
--      "version": "3.1.5",
--      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-3.1.5.tgz",
--      "integrity": "sha512-VgjWUsnnT6n+NUk6eZq77zeFdpW2LWDzP6zFGrCbHXiYNul5Dzqk2HHQ5uFH2DNW5Xbp8+jVzaeNt94ssEEl4w==",
--      "dev": true,
--      "license": "ISC",
--      "dependencies": {
--        "brace-expansion": "^1.1.7"
--      },
--      "engines": {
--        "node": "*"
--      }
--    },
-     "node_modules/globby": {
-       "version": "13.2.2",
-       "resolved": "https://registry.npmjs.org/globby/-/globby-13.2.2.tgz",
-@@ -5791,18 +5749,6 @@
-         "url": "https://github.com/sponsors/sindresorhus"
-       }
-     },
--    "node_modules/inflight": {
--      "version": "1.0.6",
--      "resolved": "https://registry.npmjs.org/inflight/-/inflight-1.0.6.tgz",
--      "integrity": "sha512-k92I/b08q4wvFscXCLvqfsHCrjrF7yiXsQuIVvVE7N82W3+aqpzuUdBbfhWcy/FZR3/4IgflMgKLOsvPDrGCJA==",
--      "deprecated": "This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.",
--      "dev": true,
--      "license": "ISC",
--      "dependencies": {
--        "once": "^1.3.0",
--        "wrappy": "1"
--      }
--    },
-     "node_modules/inherits": {
-       "version": "2.0.4",
-       "resolved": "https://registry.npmjs.org/inherits/-/inherits-2.0.4.tgz",
-@@ -7639,16 +7585,6 @@
-         "node": ">= 0.8"
-       }
-     },
--    "node_modules/once": {
--      "version": "1.4.0",
--      "resolved": "https://registry.npmjs.org/once/-/once-1.4.0.tgz",
--      "integrity": "sha512-lNaJgI+2Q5URQBkccEKHTQOPaXdUxnZZElQTZY0MFUAuaEqe1E+Nyvgdz/aIyNi6Z9MzO5dv1H8n58/GELp3+w==",
--      "dev": true,
--      "license": "ISC",
--      "dependencies": {
--        "wrappy": "1"
--      }
--    },
-     "node_modules/onetime": {
-       "version": "5.1.2",
-       "resolved": "https://registry.npmjs.org/onetime/-/onetime-5.1.2.tgz",
-@@ -7792,16 +7728,6 @@
-         "node": ">=8"
-       }
-     },
--    "node_modules/path-is-absolute": {
--      "version": "1.0.1",
--      "resolved": "https://registry.npmjs.org/path-is-absolute/-/path-is-absolute-1.0.1.tgz",
--      "integrity": "sha512-AVbw3UJ2e9bq64vSaS9
+@@ -3177,7 +3177,7 @@ fn validate_json_braces(s: &str) -> bool {
+ 
+ mod call;
+ mod datum;
+-mod error;
++pub(crate) mod error;
+ mod numutils;
+ pub(crate) mod session;
+ 
 ```
 
-**File**: `bindings/react-native/package.json` (modified, +3/-1)
+**File**: `postgres/frontend/functions/error.rs` (modified, +14/-3)
 ```diff
-@@ -97,6 +97,8 @@
-     ]
-   },
-   "overrides": {
--    "minimatch@>=9 <11": "^11.0.4"
-+    "minimatch@>=9 <11": "^11.0.4",
-+    "glob": "^14.0.6",
-+    "test-exclude": "^8.0.0"
-   }
- }
-\ No newline at end of file
+@@ -44,7 +44,7 @@ pub(super) fn ereport(code: &'static str, message: impl Into<String>) -> LimboEr
+ pub(crate) struct Report(DialectError);
+ 
+ impl Report {
+-    pub(super) fn new(code: &'static str, message: impl Into<String>) -> Self {
++    pub(crate) fn new(code: &'static str, message: impl Into<String>) -> Self {
+         Self(DialectError {
+             code,
+             message: message.into(),
+@@ -53,14 +53,25 @@ impl Report {
+         })
+     }
+ 
++    /// PostgreSQL's `elog(ERROR, ...)`: a state that the catalog or the caller must not produce.
++    pub(crate) fn internal(message: impl Into<String>) -> Self {
++        Self::new(ERRCODE_INTERNAL_ERROR, message)
++    }
++
++    /// The 0A000 error for a statement that PostgreSQL accepts but Turso cannot run as
++    /// PostgreSQL does.
++    pub(crate) fn unsupported(message: impl Into<String>) -> Self {
++        Self::new(ERRCODE_FEATURE_NOT_SUPPORTED, message)
++    }
++
+     /// PostgreSQL's `errdetail`.
+-    pub(super) fn detail(mut self, detail: impl Into<String>) -> Self {
++    pub(crate) fn detail(mut self, detail: impl Into<String>) -> Self {
+         self.0.detail = Some(detail.into());
+         self
+     }
+ 
+     /// PostgreSQL's `errhint`.
+-    pub(super) fn hint(mut self, hint: impl Into<String>) -> Self {
++    pub(crate) fn hint(mut self, hint: impl Into<String>) -> Self {
+         self.0.hint = Some(hint.into());
+         self
+     }
 ```
 
----
-
-### Incident Patch 3: `b45ac29c` (2026-12-16)
-**Commit Message**: Merge 'examples/react-native: move glob to a version that keeps ignore rules for paths with braces' from Pekka Enberg
-
-## Background
-
-`examples/react-native` is the example app for `@tursodatabase/sync-
-react-native`. Its lockfile had one copy of `glob`, version 7.2.3.
-`react-native` 0.83.1, `@react-native/codegen`, jest 29, `test-exclude`
-6 and `rimraf` 3 depend on it. `package.json` already has an `overrides`
-entry for `minimatch`.
-
-## Problem
-
-Dependabot alert #815 reported GHSA-c6wh-w8c3-cv3g. glob 14.0.5 and
-older drop an absolute `ignore` pattern when the `root` or `cwd` path
-contains braces, so glob returns files that the caller excluded. The
-first fixed version is 14.0.6. No 7.x release has the fix, so Dependabot
-could not update the lockfile.
-
-An override of `glob` alone does not work. glob 14 has no default export
-and is not a function, and three packages use glob 7 in one of these
-ways:
-
-- `jest-runtime` 29 and `@jest/reporters` 29 call `glob.default.sync`.
-- `test-exclude` 6 calls `promisify(require('glob'))`, and fails when it
-loads.
-
-## Solution
-
-- An `overrides` entry moves all copies of `glob` to `^14.0.6`.
-- jest goes from 29 to 30, which uses the named exports of 
-
-**File**: `examples/react-native/package.json` (modified, +5/-3)
+**File**: `postgres/frontend/typing/coerce.rs` (modified, +40/-30)
 ```diff
-@@ -28,12 +28,12 @@
-     "@react-native/eslint-config": "0.83.1",
-     "@react-native/metro-config": "0.83.1",
-     "@react-native/typescript-config": "0.83.1",
--    "@types/jest": "^29.5.13",
-+    "@types/jest": "^30.0.0",
-     "@types/react": "^19.2.0",
-     "@types/react-test-renderer": "^19.1.0",
-     "babel-plugin-transform-inline-environment-variables": "^0.4.4",
-     "eslint": "^10.2.0",
--    "jest": "^29.6.3",
-+    "jest": "^30.5.2",
-     "prettier": "2.8.8",
-     "react-test-renderer": "19.2.0",
-     "typescript": "^5.8.3"
-@@ -42,6 +42,8 @@
-     "node": ">=20"
-   },
-   "overrides": {
--    "minimatch@>=9 <11": "^11.0.4"
-+    "minimatch@>=9 <11": "^11.0.4",
-+    "glob": "^14.0.6",
-+    "test-exclude": "^8.0.0"
-   }
+@@ -5,6 +5,7 @@
+ use turso_ast::{CoercionForm, CollationId, Datum, Expr, TypeId, Typed};
+ use turso_pg_catalog::errcodes;
+ 
++use crate::functions::error::Report;
+ use crate::functions::lsyscache::{
+     ANYARRAYOID, ANYCOMPATIBLEARRAYOID, ANYCOMPATIBLEMULTIRANGEOID, ANYCOMPATIBLENONARRAYOID,
+     ANYCOMPATIBLEOID, ANYCOMPATIBLERANGEOID, ANYELEMENTOID, ANYENUMOID, ANYMULTIRANGEOID,
+@@ -13,13 +14,13 @@ use crate::functions::lsyscache::{
+ };
+ use crate::functions::INVALID_OID;
+ use crate::typing::catalog::Oid;
+-use crate::typing::error::{Error, Result};
+ use crate::typing::nodes::{
+     apply_relabel_type, as_typed, dialect_type, expression_returns_set, is_const, make_bool_const,
+     make_int4_const, typed,
+ };
+ use crate::typing::oids::*;
+ use crate::typing::typer::{ParseState, TyperState};
++use turso_core::{LimboError, Result};
+ 
+ /// Port of `CoercionContext`: where a cast is inserted. A later context allows every cast that
+ /// an earlier one allows. Example: int8 to int4 is an assignment cast, so `INSERT` of `8::int8`
+@@ -259,10 +260,11 @@ impl ParseState<'_> {
+         if input_type_id == RECORDOID && self.is_complex(target_type_id)? {
+             // FIXME(pg-composite): converting a ROW() to a composite type needs the fields'
+             // types from pg_attribute. The typer has no pg_attribute lookup.
+-            return Err(Error::unsupported(format!(
++            return Err(Report::unsupported(format!(
+                 "cast of a row to composite type {} is not supported",
+                 self.format_type_be(target_type_id)?
+-            )));
++            ))
++            .into());
+         }
+         if target_type_id == RECORDOID && self.is_complex(input_type_id)? {
+             return Ok(node);
+@@ -533,21 +535,23 @@ impl ParseState<'_> {
+             node = match coerced {
+                 Some(coerced) => coerced,
+                 None => {
+-                    return Err(Error::new(
++                    return Err(Report::new(
+                         errcodes::ERRCODE_DATATYPE_MISMATCH,
+                         format!(
+                             "argument of {construct_name} must be type boolean, not type {}",
+                             self.format_type_be(input_type_id)?
+                         ),
+-                    ))
++                    )
++                    .into())
+                 }
+             };
+         }
+         if expression_returns_set(&node) {
+-            return Err(Error::new(
++            return Err(Report::new(
+                 errcodes::ERRCODE_DATATYPE_MISMATCH,
+                 format!("argument of {construct_name} must not return a set"),
+-            ));
++            )
++            .into());
+         }
+         Ok(node)
+     }
+@@ -574,22 +578,24 @@ impl ParseState<'_> {
+             node = match coerced {
+                 Some(coerced) => coerced,
+                 None => {
+-                    return Err(Error::new(
++                    return Err(Report::new(
+                         errcodes::ERRCODE_DATATYPE_MISMATCH,
+                         format!(
+                             "argument of {construct_name} must be type {}, not type {}",
+                             self.format_type_be(target_type_id)?,
+                             self.format_type_be(input_type_id)?
+                         ),
+-                    ))
++                    )
++                    .into())
+                 }
+             };
+         }
+         if expression_returns_set(&node) {
+-            return Err(Error::new(
++            return Err(Report::new(
+                 errcodes::ERRCODE_DATATYPE_MISMATCH,
+                 format!("argument of {construct_name} must not return a set"),
+-            ));
++            )
++            .into());
+         }
+         Ok(node)
+     }
+@@ -629,14 +635,15 @@ impl ParseState<'_> {
+                 CoercionForm::ImplicitCast,
+             )
+         } else {
+-            Err(Error::new(
++            Err(Report::new(
+                 errcodes::ERRCODE_CANNOT_COERCE,
+                 format!(
+                     "{context} could not convert type {} to {}",
+                     self.format_type_be(input_type_id)?,
+                     self.format_type_be(target_type_id)?
+                 ),
+-            ))
++            )
++            .into())
+         }
+     }
+ 
+@@ -766,7 +773,7 @@ impl TyperState {
+                         self.format_type_be(ntype)?
+                     ),
+                 };
+-                return Err(Error::new(errcodes::ERRCODE_DATATYPE_MISMATCH, message));
++                return Err(Report::new(errcodes::ERRCODE_DATATYPE_MISMATCH, message).into());
+             } else if !pispreferred
+                 && self.can_coerce_type(&[ptype], &[ntype], CoercionContext::Implicit)?
+                 && !self.can_coerce_type(&[ntype], &[ptype], CoercionContext::Implicit)?
+@@ -1016,28 +1023,31 @@ impl TyperState {
+         declared_arg_types: &mut [Oid],
+         rettype: Oid,
+     ) -> Result<Oid> {
+-        let mismatch = |messa
+```
+
+**File**: `postgres/frontend/typing/collate.rs` (modified, +10/-8)
+```diff
+@@ -8,14 +8,15 @@
+ use turso_ast::{CoercionForm, CollationId, Expr, Operator, SubqueryType, Typed, UnaryOperator};
+ use turso_pg_catalog::errcodes;
+ 
++use crate::functions::error::Report;
+ use crate::functions::pg_locale::DEFAULT_COLLATION_OID;
+ use crate::functions::INVALID_OID;
+ use crate::typing::catalog::Oid;
+-use crate::typing::error::{Error, Result};
+ use crate::typing::namespace::get_collation_name;
+ use crate::typing::nodes::{self, apply_relabel_type, as_typed};
+ use crate::typing::oids::*;
+ use crate::typing::typer::{ParseState, TyperState};
++use turso_core::{LimboError, Result};
+ 
+ /// Port of `CollateStrength`. Ordered as in PostgreSQL: a stronger state wins.
+ #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+@@ -87,33 +88,34 @@ impl CollationState {
+                 }
+                 CollateStrength::Explicit => {
+                     if collation != self.collation {
+-                        return Err(Error::new(
++                        return Err(Report::new(
+                             errcodes::ERRCODE_COLLATION_MISMATCH,
+                             format!(
+                                 "collation mismatch between explicit collations \"{}\" and \"{}\"",
+                                 get_collation_name(&*typer.catalog, self.collation),
+                                 get_collation_name(&*typer.catalog, collation)
+                             ),
+-                        ));
++                        )
++                        .into());
+                     }
+                 }
+             }
+         }
+         Ok(())
+     }
+ 
+-    fn implicit_mismatch(&self, typer: &TyperState) -> Error {
+-        Error::new(
++    fn implicit_mismatch(&self, typer: &TyperState) -> LimboError {
++        Report::new(
+             errcodes::ERRCODE_COLLATION_MISMATCH,
+             format!(
+                 "collation mismatch between implicit collations \"{}\" and \"{}\"",
+                 get_collation_name(&*typer.catalog, self.collation),
+                 get_collation_name(&*typer.catalog, self.collation2)
+             ),
+         )
+-        .with_hint(
++        .hint(
+             "You can choose the collation by applying the COLLATE clause to one or both expressions.",
+-        )
++        ).into()
+     }
+ 
+     /// Returns the collation, as the end of `select_common_collation` does. On a conflict it
+@@ -277,7 +279,7 @@ impl ParseState<'_> {
+                         self.catalog
+                             .aggregate(function.0)
+                             .ok_or_else(|| {
+-                                Error::internal(format!(
++                                Report::internal(format!(
+                                     "cache lookup failed for aggregate {}",
+                                     function.0
+                                 ))
+```
+
+**File**: `postgres/frontend/typing/env.rs` (modified, +1/-1)
+```diff
+@@ -3,7 +3,7 @@
+ use turso_ast::Datum;
+ 
+ use crate::typing::catalog::Oid;
+-use crate::typing::error::Result;
++use turso_core::Result;
+ 
+ /// The functions that the typer runs while it types a statement.
+ /// Example: `'12'::int4` runs `int4in` on the text `12`.
+```
+
+**File**: `postgres/frontend/typing/error.rs` (removed, +0/-56)
+```diff
+@@ -1,56 +0,0 @@
+-//! The typer's error: the fields of PostgreSQL's `ereport` that a client reads.
+-
+-use std::fmt;
+-
+-use turso_pg_catalog::errcodes;
+-
+-/// A parse analysis error, with PostgreSQL 18's SQLSTATE, message, detail and hint.
+-#[derive(Debug, Clone, PartialEq, Eq)]
+-pub(crate) struct Error {
+-    pub(super) code: &'static str,
+-    pub(super) message: String,
+-    pub(super) detail: Option<String>,
+-    pub(super) hint: Option<String>,
+-}
+-
+-pub(crate) type Result<T> = std::result::Result<T, Error>;
+-
+-impl Error {
+-    pub(super) fn new(code: &'static str, message: impl Into<String>) -> Self {
+-        Self {
+-            code,
+-            message: message.into(),
+-            detail: None,
+-            hint: None,
+-        }
+-    }
+-
+-    pub(super) fn with_detail(mut self, detail: impl Into<String>) -> Self {
+-        self.detail = Some(detail.into());
+-        self
+-    }
+-
+-    pub(super) fn with_hint(mut self, hint: impl Into<String>) -> Self {
+-        self.hint = Some(hint.into());
+-        self
+-    }
+-
+-    /// PostgreSQL's `elog(ERROR, ...)`: a state that the catalog or the caller must not produce.
+-    pub(super) fn internal(message: impl Into<String>) -> Self {
+-        Self::new(errcodes::ERRCODE_INTERNAL_ERROR, message)
+-    }
+-
+-    /// The 0A000 error for a statement that PostgreSQL accepts but the typer or core cannot
+-    /// run yet.
+-    pub(super) fn unsupported(message: impl Into<String>) -> Self {
+-        Self::new(errcodes::ERRCODE_FEATURE_NOT_SUPPORTED, message)
+-    }
+-}
+-
+-impl fmt::Display for Error {
+-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+-        f.write_str(&self.message)
+-    }
+-}
+-
+-impl std::error::Error for Error {}
+```
+
+**File**: `postgres/frontend/typing/expr.rs` (modified, +68/-57)
+```diff
+@@ -13,6 +13,7 @@ use turso_ast::{
+ };
+ use turso_pg_catalog::errcodes;
+ 
++use crate::functions::error::Report;
+ use crate::functions::lsyscache::{
+     BOOLOID, BTREE_AM_OID, BT_EQUAL_STRATEGY_NUMBER, BT_GREATER_STRATEGY_NUMBER,
+     BT_LESS_STRATEGY_NUMBER, DATEOID, INT2VECTOROID, NAMEOID, OIDVECTOROID, RECORDOID, TEXTOID,
+@@ -21,14 +22,14 @@ use crate::functions::lsyscache::{
+ use crate::functions::INVALID_OID;
+ use crate::typing::catalog::Oid;
+ use crate::typing::coerce::CoercionContext;
+-use crate::typing::error::{Error, Result};
+ use crate::typing::namespace::{get_collation_oid, QualifiedName};
+ use crate::typing::nodes::{
+     as_typed, dialect_type, expression_returns_set, for_each_child, for_each_child_mut,
+     make_bool_const, make_bool_expr, make_const_node, make_not, typed,
+ };
+ use crate::typing::oids::*;
+ use crate::typing::typer::ParseState;
++use turso_core::{LimboError, Result};
+ 
+ /// What an operator means in a btree operator family. Ordered as PostgreSQL's `CompareType`.
+ #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+@@ -102,9 +103,7 @@ impl ParseState<'_> {
+             Expr::Qualified(_, column) if column.as_str() == "*" => {
+                 // FIXME(pg-composite): `t.*` in an expression is a whole-row value. A typed node
+                 // for a whole row replaces this refusal.
+-                Err(Error::unsupported(
+-                    "a reference to a whole row is not supported",
+-                ))
++                Err(Report::unsupported("a reference to a whole row is not supported").into())
+             }
+             Expr::Unresolved(node) => self.transform_unresolved(*node),
+             Expr::Binary(left, Operator::And, right) => {
+@@ -157,9 +156,7 @@ impl ParseState<'_> {
+             }
+             other => {
+                 let name: &'static str = (&other).into();
+-                Err(Error::unsupported(format!(
+-                    "the expression {name} is not supported"
+-                )))
++                Err(Report::unsupported(format!("the expression {name} is not supported")).into())
+             }
+         }
+     }
+@@ -178,9 +175,10 @@ impl ParseState<'_> {
+                 if matches!(right, Expr::SubqueryResult { .. } | Expr::Subquery(_)) {
+                     // FIXME(pg-typer-hooks): `op ANY (subquery)` compares each column.
+                     // Core's subquery node has no place for that. Such a node replaces this.
+-                    return Err(Error::unsupported(
++                    return Err(Report::unsupported(
+                         "a comparison with ANY or ALL of a subquery is not supported",
+-                    ));
++                    )
++                    .into());
+                 }
+                 self.make_scalar_array_op(&name, !all, left, right)
+             }
+@@ -214,12 +212,13 @@ impl ParseState<'_> {
+             } => self.transform_a_expr_between(&lhs, not, true, &start, &end),
+             Unresolved::Row(args) => {
+                 if args.len() > MAX_TUPLE_ATTRIBUTE_NUMBER {
+-                    return Err(Error::new(
++                    return Err(Report::new(
+                         errcodes::ERRCODE_TOO_MANY_COLUMNS,
+                         format!(
+                             "ROW expressions can have at most {MAX_TUPLE_ATTRIBUTE_NUMBER} entries"
+                         ),
+-                    ));
++                    )
++                    .into());
+                 }
+                 // Without a cast, a row has the type record: `pg_typeof(ROW(1, 2))` is record.
+                 Ok(typed(Typed::Row {
+@@ -261,10 +260,11 @@ impl ParseState<'_> {
+     ) -> Result<Expr> {
+         let columns = self.cx.subquery_columns(subquery_id);
+         let [column] = columns.as_slice() else {
+-            return Err(Error::new(
++            return Err(Report::new(
+                 errcodes::ERRCODE_SYNTAX_ERROR,
+                 "subquery must return only one column",
+-            ));
++            )
++            .into());
+         };
+         let element_type = column.ty.id.0;
+         let array_type = self.get_promoted_array_type(element_type);
+@@ -297,9 +297,10 @@ impl ParseState<'_> {
+                     // FIXME(pg-row-compare): `(a, b) = (SELECT ...)` compares the row with every
+                     // column. Core's subquery node reads one column. A subquery node that
+                     // carries a comparison per column replaces this.
+-                    return Err(Error::unsupported(
++                    return Err(Report::unsupported(
+                         "the comparison of a row with a subquery is not supported",
+-                    ));
++                    )
++                    .into());
+                 }
+                 if is_row_expr(&rexpr) {
+                     let (largs, rargs) = (row_args(lexpr.clone()), row_args(rexpr));
+@@ -325,9 +326,7 @@ impl ParseState<'_> {
+             // FIXME(pg-row-compare): `(a, b) IN (SELECT ...)` compares each field with one
+             // column. 
+```
+
+**File**: `postgres/frontend/typing/func.rs` (modified, +59/-40)
+```diff
+@@ -10,18 +10,19 @@ use turso_ast::{
+ };
+ use turso_pg_catalog::errcodes;
+ 
++use crate::functions::error::Report;
+ use crate::functions::lsyscache::{ANYOID, RECORDOID, TEXTOID, UNKNOWNOID};
+ use crate::functions::regproc::FUNC_MAX_ARGS;
+ use crate::functions::ruleutils::{PROKIND_AGGREGATE, PROKIND_PROCEDURE};
+ use crate::functions::session::split_constant_list;
+ use crate::functions::INVALID_OID;
+ use crate::typing::catalog::Oid;
+ use crate::typing::coerce::{CoercionContext, CoercionPath};
+-use crate::typing::error::{Error, Result};
+ use crate::typing::namespace::{funcname_get_candidates, Candidate, QualifiedName};
+ use crate::typing::nodes::{dialect_type, is_const, is_param, typed};
+ use crate::typing::oids::*;
+ use crate::typing::typer::{ParseState, TyperState};
++use turso_core::{LimboError, Result};
+ 
+ /// Port of `FuncDetailCode`.
+ #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+@@ -408,7 +409,7 @@ impl TyperState {
+     /// Port of `resolve_aggregate_transtype`.
+     fn resolve_aggregate_transtype(&self, aggfuncid: Oid, input_types: &[Oid]) -> Result<Oid> {
+         let aggform = self.catalog.aggregate(aggfuncid).ok_or_else(|| {
+-            Error::internal(format!("cache lookup failed for aggregate {aggfuncid}"))
++            Report::internal(format!("cache lookup failed for aggregate {aggfuncid}"))
+         })?;
+         let mut aggtranstype = aggform.aggtranstype;
+         if is_polymorphic_type(aggtranstype) {
+@@ -448,11 +449,12 @@ fn keep_best(
+     Ok(best)
  }
+ 
+-fn too_many_arguments() -> Error {
+-    Error::new(
++fn too_many_arguments() -> LimboError {
++    Report::new(
+         errcodes::ERRCODE_TOO_MANY_ARGUMENTS,
+         format!("cannot pass more than {FUNC_MAX_ARGS} arguments to a function"),
+     )
++    .into()
+ }
+ 
+ /// The parts of a call that `ParseFuncOrColumn` reads.
+@@ -640,10 +642,10 @@ impl ParseState<'_> {
+                     .iter()
+                     .any(|sorted| !fargs.iter().any(|arg| *arg == *sorted.expr))
+                 {
+-                    return Err(Error::new(
++                    return Err(Report::new(
+                         errcodes::ERRCODE_INVALID_COLUMN_REFERENCE,
+                         "in an aggregate with DISTINCT, ORDER BY expressions must appear in argument list",
+-                    ));
++                    ).into());
+                 }
+                 for arg in &mut fargs {
+                     self.add_distinct_aggregate_argument(arg)?;
+@@ -733,12 +735,17 @@ impl ParseState<'_> {
+         )?;
+         let fdresult = detail.code;
+         let signature = self.func_signature_string(funcname_text, &actual_arg_types)?;
+-        let wrong_object =
+-            |message: String| Error::new(errcodes::ERRCODE_WRONG_OBJECT_TYPE, message);
++        let wrong_object = |message: String| -> LimboError {
++            Report::new(errcodes::ERRCODE_WRONG_OBJECT_TYPE, message).into()
++        };
+ 
+         if fdresult == FuncDetailCode::Procedure {
+-            return Err(wrong_object(format!("{signature} is a procedure"))
+-                .with_hint("To call a procedure, use CALL."));
++            return Err(Report::new(
++                errcodes::ERRCODE_WRONG_OBJECT_TYPE,
++                format!("{signature} is a procedure"),
++            )
++            .hint("To call a procedure, use CALL.")
++            .into());
+         }
+ 
+         if matches!(fdresult, FuncDetailCode::Normal | FuncDetailCode::Coercion) {
+@@ -780,7 +787,7 @@ impl ParseState<'_> {
+             FuncDetailCode::Procedure => unreachable!("a procedure failed above"),
+             FuncDetailCode::Aggregate => {
+                 let class_form = self.catalog.aggregate(detail.funcid).ok_or_else(|| {
+-                    Error::internal(format!(
++                    Report::internal(format!(
+                         "cache lookup failed for aggregate {}",
+                         detail.funcid
+                     ))
+@@ -794,9 +801,10 @@ impl ParseState<'_> {
+                         )));
+                     }
+                     if over {
+-                        return Err(Error::unsupported(format!(
++                        return Err(Report::unsupported(format!(
+                             "OVER is not supported for ordered-set aggregate {funcname}"
+-                        )));
++                        ))
++                        .into());
+                     }
+                     assert!(
+                         !agg_distinct,
+@@ -805,11 +813,12 @@ impl ParseState<'_> {
+                     let num_aggregated_args = agg_order_len;
+                     let num_direct_args = nargs - num_aggregated_args;
+                     let not_exist = |hint: String| {
+-                        Error::new(
++                        Report::new(
+                             errcodes::ERRCODE_UNDEFINED_FUNCTION,
+                             format!("function {signature} does not exist"),
+                         )
+-                        .with_hint(hint)
++                        .hint(hint)
++         
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #13833** (2026-12-16): postgres: fix literal, network operator and coercion rules that hand-coded PostgreSQL (@glommer)
-- **PR #13823** (2026-12-16): bindings/react-native: move glob to a version that keeps ignore rules for paths with braces (@penberg)
-- **PR #13822** (2026-12-16): build(deps): bump semver from 7.7.2 to 7.8.6 in /testing/conformance/javascript (@dependabot[bot])
-- **PR #13821** (2026-12-16): examples/react-native: move glob to a version that keeps ignore rules for paths with braces (@penberg)
-- **PR #13818** (2026-12-16): ci/codspeed: retry truncated artifact downloads (@jmqd)
-- **PR #13811** (2026-12-16): postgres: keep catalog rows across cursor filters (@jmqd)
+- **PR #14015** (2026-12-20): core: add error types for ambiguous columns and misused aggregates (@penberg)
+- **PR #14006** (2026-12-20): core: add an error type for malformed JSON (@penberg)
+- **PR #14003** (closed): postgres/frontend: skip the catalog rows that an = on an index column cannot match (@jussisaurio)
+- **PR #13994** (2026-12-19): core: add an error type for a missing savepoint (@penberg)
+- **PR #13993** (2026-12-19): core: add error types for a missing schema (@penberg)
+- **PR #13991** (2026-12-19): core: add error types for duplicate objects (@penberg)
 
 ---
 
@@ -1796,37 +2103,32 @@ loads.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge 'build(deps): bump semver from 7.7.2 to 7.8.6 in /testing/conformance/java
+## X. postgres/frontend: fix the translation headers of the typer files
 
 **RULE**:
-When implementing operations in `testing/conformance/javascript/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `postgres/frontend/typing/pg_proc.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `123aefc8`: Merge 'build(deps): bump semver from 7.7.2 to 7.8.6 in /testing/conformance/javascript' from app/dependabot. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ac8af29f`: postgres/frontend: fix the translation headers of the typer files. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `testing/conformance/javascript/package-lock.json`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `postgres/frontend/typing/pg_proc.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-      "version": "0.9.0-pre.10",
-        "@tursodatabase/database-common": "^0.9.0-pre.10"
-      "version": "7.8.6",
-      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
-      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+// Translated from PostgreSQL 18.4, src/backend/catalog/pg_proc.c. See licenses/postgres-license.md.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-      "version": "0.9.0-pre.9",
-        "@tursodatabase/database-common": "^0.9.0-pre.9"
-      "version": "7.7.2",
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `123aefc8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ac8af29f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

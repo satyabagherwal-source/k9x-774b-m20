@@ -20627,3 +20627,4 @@ Every entry in this ledger must capture:
 | `learn-github-clickhouse-clickhouse` | `https://github.com/ClickHouse/ClickHouse` | `8c91b92d` | Multi-dimensional audit evidence | 2026-12-20T13:11:40.803Z |
 | `learn-github-yvgude-lean-ctx` | `https://github.com/yvgude/lean-ctx` | `a774921b` | Multi-dimensional audit evidence | 2026-12-20T13:27:08.608Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `76aa982d` | Multi-dimensional audit evidence | 2026-12-20T13:27:23.730Z |
+| `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/limbo` | `1fcf62e9` | Multi-dimensional audit evidence | 2026-12-20T13:45:29.849Z |

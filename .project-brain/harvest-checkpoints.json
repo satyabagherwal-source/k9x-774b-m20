@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-20T13:27:23.871Z",
+  "last_updated": "2026-12-20T13:45:29.861Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9516,14 +9516,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tursodatabase-turso",
-      "content_hash": "dd550c7e91f07d2564d23ea77246439d402c0f309bd4d5ab1cfc4500f55450cd",
-      "verified_at": "2026-12-19T14:18:15.949Z",
+      "content_hash": "52647a41eb05ffdaf266e789759e08fccff4cbf20227f3e42db946549a2f5ef4",
+      "verified_at": "2026-12-20T13:45:29.861Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T14:18:15.949Z"
+      "last_updated": "2026-12-20T13:45:29.861Z"
     },
     "carbon-design-system/carbon": {
       "repository": "carbon-design-system/carbon",

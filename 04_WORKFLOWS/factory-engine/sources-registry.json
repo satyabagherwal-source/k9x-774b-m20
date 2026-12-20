@@ -21,8 +21,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-20T12:37:29.368Z",
-    "lastVerified": "2026-12-20T12:37:29.368Z",
+    "lastChecked": "2026-12-20T13:45:25.063Z",
+    "lastVerified": "2026-12-20T13:45:25.063Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-20T13:27:28.484Z",
-    "lastVerified": "2026-12-20T13:27:28.484Z",
+    "lastChecked": "2026-12-20T13:45:34.147Z",
+    "lastVerified": "2026-12-20T13:45:34.147Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1465,8 +1465,8 @@
     "officialUrl": "https://github.com/RustCrypto/hashes",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-20T05:41:26.908Z",
-    "lastVerified": "2026-12-20T05:41:26.908Z",
+    "lastChecked": "2026-12-20T13:45:20.071Z",
+    "lastVerified": "2026-12-20T13:45:20.071Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustcrypto-hashes",
@@ -4082,12 +4082,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "argoproj-argo-events": {
-    "name": "argoproj/argo-events",
+    "name": "argo-events",
     "officialUrl": "https://github.com/argoproj/argo-events",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-19T08:55:24.733Z",
-    "lastVerified": "2026-12-19T08:55:24.733Z",
+    "lastChecked": "2026-12-20T13:45:17.583Z",
+    "lastVerified": "2026-12-20T13:45:17.583Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-argoproj-argo-events",
@@ -4096,7 +4096,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "a5d4b427"
   },
   "neural-maze-ava-whatsapp-agent-course": {
     "name": "ava-whatsapp-agent-course",
@@ -4816,9 +4817,9 @@
   "ivpusic-react-native-image-crop-picker": {
     "name": "react-native-image-crop-picker",
     "officialUrl": "https://github.com/ivpusic/react-native-image-crop-picker",
-    "lastChecked": "2026-12-17T03:17:10.320Z",
+    "lastChecked": "2026-12-20T13:45:15.059Z",
     "revisionIdentifier": "a18a50d4",
-    "lastVerified": "2026-12-17T03:17:10.320Z"
+    "lastVerified": "2026-12-20T13:45:15.059Z"
   },
   "vinceanalytics-vince": {
     "name": "vince",
@@ -6151,9 +6152,9 @@
   "graykode-abtop": {
     "name": "abtop",
     "officialUrl": "https://github.com/graykode/abtop",
-    "lastChecked": "2026-12-18T21:20:19.851Z",
+    "lastChecked": "2026-12-20T13:45:10.104Z",
     "revisionIdentifier": "4b965686",
-    "lastVerified": "2026-12-18T21:20:19.851Z"
+    "lastVerified": "2026-12-20T13:45:10.104Z"
   },
   "hf-facebookai-xlm-roberta-base": {
     "name": "FacebookAI/xlm-roberta-base",
@@ -7461,14 +7462,14 @@
     "officialUrl": "https://github.com/tursodatabase/limbo",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-19T06:04:46.059Z",
-    "lastVerified": "2026-12-19T06:04:46.059Z",
+    "lastChecked": "2026-12-20T13:45:27.567Z",
+    "lastVerified": "2026-12-20T13:45:27.567Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tursodatabase-turso",
-    "contentHash": "6a09193461d4c0a2fd9e9f853c1f1345a1392e7ba573dce60b7c4b152f95afda",
+    "contentHash": "52647a41eb05ffdaf266e789759e08fccff4cbf20227f3e42db946549a2f5ef4",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -9697,9 +9698,9 @@
   "booltools-booltools-seo-crawler": {
     "name": "booltools-seo-crawler",
     "officialUrl": "https://github.com/booltools/booltools-seo-crawler",
-    "lastChecked": "2026-12-14T21:37:47.861Z",
+    "lastChecked": "2026-12-20T13:45:12.597Z",
     "revisionIdentifier": "e5394ed024",
-    "lastVerified": "2026-12-14T21:37:47.861Z"
+    "lastVerified": "2026-12-20T13:45:12.597Z"
   },
   "nsh07-tomato": {
     "name": "Tomato",

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-20T13:27:36.533Z",
+  "last_updated": "2026-12-20T13:45:40.849Z",
   "total_records": 4525,
   "domains": {
     "A": {
@@ -10340,8 +10340,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "bd388223ac4370961d55b4775d903df82da2d05ad4c37b33945e76a2fd31f3b0",
-      "created_at": "2026-12-20T10:36:04.259Z"
+      "content_hash": "3589f6bf2f2dd801838c3f87f95d2e0fe7c18519ce2bf898092de74c20f46b24",
+      "created_at": "2026-12-20T13:45:40.849Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -10734,10 +10734,10 @@
       "record_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
       "domain_letter": "H",
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-technical-construction-intelligence-tursodatabase-turso-core.md",
       "repository": "tursodatabase/turso",
-      "content_hash": "f839ead393abd7a63873be34c54d5cc097c7c8d4cdb147c7546fe1229d767044",
-      "created_at": "2026-12-19T14:18:16.923Z"
+      "content_hash": "d6551c97d90878b758ffdac960632d37775e60dd1bc43fae5ddca9220fa3d899",
+      "created_at": "2026-12-20T13:45:30.774Z"
     },
     "DOM-D-991F9C3C": {
       "record_id": "DOM-D-991F9C3C",
@@ -26197,8 +26197,8 @@
       "title": "Technical Construction Intelligence: tursodatabase-limbo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-learnings-technical-construction-intelligence-tursodatabase-.md",
       "repository": "tursodatabase-limbo-learnings",
-      "content_hash": "dd06c30a8acfe52d4ae91d0e259a2438a1de83e36c9ef566c457dca57c61e9a3",
-      "created_at": "2026-12-16T18:42:44.934Z"
+      "content_hash": "ba4e4fb311476ba73416c96f268e2aae4e2fd793d861fb2516f7bfcbe5c27c7c",
+      "created_at": "2026-12-20T13:45:35.656Z"
     },
     "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-core-invariants",
@@ -76309,8 +76309,8 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zseven-w-openpencil-learnings-architecture-intelligence-zseven-w-openpencil-lear.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "f978aba6d074d45f8a35c5f9922f72a022089f9eabe267b2ea8491a2308f91ea",
-      "created_at": "2026-12-20T12:55:01.285Z"
+      "content_hash": "bfd57bfce3b094220a81b67aa80011d827a7d120d90f169687e1b5ed2807e168",
+      "created_at": "2026-12-20T13:45:38.198Z"
     },
     "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core": {
       "record_id": "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core",

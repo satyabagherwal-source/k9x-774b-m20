@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-V1M1",
-    "timestamp": "2026-12-18T13:54:34.345Z",
-    "repository": "Alibaba-NLP/gte-multilingual-base",
-    "learningId": "learn-huggingface-alibaba-nlp-gte-multilingual-base",
-    "contentHash": "deb9afd7361b0712c2a202b5a4bc1cda7b6f87f0f6480b0b7cee238f8e6f0b75",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-V3NV",
     "timestamp": "2026-12-18T13:54:37.003Z",
     "repository": "kucherenko/jscpd",
@@ -7492,6 +7477,21 @@
     "contentHash": "266afe8f15ef3ccbc284ea3137762908d4e1ba9d94ad84b0e139d6c6d0e19d05",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-F2SZ",
+    "timestamp": "2026-12-20T13:45:29.843Z",
+    "repository": "tursodatabase/turso",
+    "learningId": "learn-github-tursodatabase-turso",
+    "contentHash": "52647a41eb05ffdaf266e789759e08fccff4cbf20227f3e42db946549a2f5ef4",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-20T13:27:36.935Z",
+  "last_updated": "2026-12-20T13:45:41.246Z",
   "total_verified_learnings": 9371,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38785,
+  "total_items": 38787,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "bd388223ac4370961d55b4775d903df82da2d05ad4c37b33945e76a2fd31f3b0",
+      "content_hash": "3589f6bf2f2dd801838c3f87f95d2e0fe7c18519ce2bf898092de74c20f46b24",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T10:36:04.259Z"
+      "persisted_at": "2026-12-20T13:45:40.849Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "f44f9b76ee97164b210f8264530cb864c274cf6060a69656788f50baa5f740a3",
+      "content_hash": "9e21b63ff8dfec579e121f7700789af4d8f6d11ac508895275ead1d5528e22d2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T10:36:04.711Z"
+      "persisted_at": "2026-12-20T13:45:41.246Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113015,25 +113015,25 @@
       "item_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-technical-construction-intelligence-tursodatabase-turso-core.md",
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
       "repository": "tursodatabase/turso",
-      "source_version": "fec4b648",
-      "content_hash": "f839ead393abd7a63873be34c54d5cc097c7c8d4cdb147c7546fe1229d767044",
+      "source_version": "1fcf62e9",
+      "content_hash": "d6551c97d90878b758ffdac960632d37775e60dd1bc43fae5ddca9220fa3d899",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T14:18:16.923Z"
+      "persisted_at": "2026-12-20T13:45:30.774Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/tursodatabase-turso-verification-protocol-empirical-defect-shield-for-tursodatab.md",
+      "relative_path": "08_VERIFICATION/tursodatabase-limbo-verification-protocol-empirical-defect-shield-for-tursodatab.md",
       "title": "Verification Protocol: Empirical Defect Shield for tursodatabase/turso",
       "repository": "tursodatabase/turso",
-      "source_version": "fec4b648",
-      "content_hash": "11aecdfc12cb4ebf2948a59d25d2ae68a4e7d23c511cec16f685163cad35142a",
+      "source_version": "1fcf62e9",
+      "content_hash": "4652b3cf0b7b80cdd4616655215d59280bb8d0a8b3c713217f7992539c8a4656",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T14:18:17.343Z"
+      "persisted_at": "2026-12-20T13:45:31.249Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-altworld-hemmingway-1-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-altworld-hemmingway-1-learnings-core-invarian",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "b5a9a2232b24f0e3373f19751b0e71c6924dace62d7adfa22d114519457b0cfa",
+      "content_hash": "a597ec243ff5d802cece3e638112aade8f7dd2bd9c7072de9142365065e16d36",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T12:55:01.586Z"
+      "persisted_at": "2026-12-20T13:45:38.580Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -214502,13 +214502,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "tursodatabase/turso",
       "repository": "tursodatabase/turso",
-      "slug": "tursodatabase-turso",
+      "slug": "tursodatabase-limbo",
       "platform": "github",
-      "source_url": "https://github.com/tursodatabase/turso",
-      "source_version": "fec4b648",
-      "content_hash": "dd550c7e91f07d2564d23ea77246439d402c0f309bd4d5ab1cfc4500f55450cd",
-      "dossier_path": "07_PROJECT_LEARNING/tursodatabase-turso-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/tursodatabase-turso-learnings.md",
+      "source_url": "https://github.com/tursodatabase/limbo",
+      "source_version": "1fcf62e9",
+      "content_hash": "52647a41eb05ffdaf266e789759e08fccff4cbf20227f3e42db946549a2f5ef4",
+      "dossier_path": "07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
       "promoted_rules": [
         {
           "number": 8367,
@@ -214744,6 +214744,11 @@
           "number": 14909,
           "title": "testing/simulator: set builder visibility of Interaction by hand",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 15145,
+          "title": "postgres/frontend: fix the translation headers of the typer files",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -214751,7 +214756,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T14:18:15.436Z",
+      "verified_at": "2026-12-20T13:45:29.381Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -275645,9 +275650,9 @@
       "title": "Technical Construction Intelligence: tursodatabase-limbo-learnings Core Invariants",
       "repository": "tursodatabase-limbo-learnings",
       "source_version": "HEAD",
-      "content_hash": "dd06c30a8acfe52d4ae91d0e259a2438a1de83e36c9ef566c457dca57c61e9a3",
+      "content_hash": "ba4e4fb311476ba73416c96f268e2aae4e2fd793d861fb2516f7bfcbe5c27c7c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T18:42:44.934Z"
+      "persisted_at": "2026-12-20T13:45:35.656Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-limbo-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-limbo-learnings",
@@ -275657,9 +275662,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tursodatabase-limbo-learnings",
       "repository": "tursodatabase-limbo-learnings",
       "source_version": "HEAD",
-      "content_hash": "fd2dda6caaed758b5a8240ef5bd2d2bc6100cbb836557bd2a5097a4f5f6f6b47",
+      "content_hash": "1f597fe6c19f2922a482b5abe15b308f8aacba92762c23dc0c16fa752561117b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T18:42:45.261Z"
+      "persisted_at": "2026-12-20T13:45:36.043Z"
     },
     "rule-8724": {
       "learning_id": "rule-8724",
@@ -521582,13 +521587,13 @@
       "item_id": "candidate_directive-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-M5OU-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-F8X3-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
       "title": "variables): keep overflowing variant columns reachable in the variables panel",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "273cc2ddae5eb268cfe2153f125d2894b936ea4cd008d58aabe47032866e3e5c",
+      "content_hash": "049458be64fc4d9eaa7a8ae7c1fee2dafa68afd0bc80c65c201dea015e7be30a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T12:55:00.943Z"
+      "persisted_at": "2026-12-20T13:45:37.768Z"
     },
     "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants",
@@ -521598,9 +521603,9 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "f978aba6d074d45f8a35c5f9922f72a022089f9eabe267b2ea8491a2308f91ea",
+      "content_hash": "bfd57bfce3b094220a81b67aa80011d827a7d120d90f169687e1b5ed2807e168",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T12:55:01.285Z"
+      "persisted_at": "2026-12-20T13:45:38.198Z"
     },
     "rule-14526": {
       "learning_id": "rule-14526",
@@ -541972,13 +541977,13 @@
       "item_id": "candidate_directive-zilencer-fix-500-for-test-notifications-with-invalid-base_payload",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-NGOU-zilencer-fix-500-for-test-notifications-with-invalid-base_payload.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-FAYA-zilencer-fix-500-for-test-notifications-with-invalid-base_payload.md",
       "title": "zilencer: Fix 500 for test notifications with invalid base_payload.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "053c8e94746985d0431b50381221fa21449782ca67e6bbba63924a36315e90a5",
+      "content_hash": "45affdd59877b1a7fcbd780453739961d7158c33563937aff9862bdade45b634",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T10:36:03.775Z"
+      "persisted_at": "2026-12-20T13:45:40.403Z"
     },
     "learn-github-react-native-elements-react-native-elements": {
       "learning_id": "learn-github-react-native-elements-react-native-elements",
@@ -544624,6 +544629,32 @@
       "content_hash": "4da14ff40be57217a4785bf96453a479a3fcc616bce25c64e87a96c00fc84cb5",
       "domain_letter": "H",
       "persisted_at": "2026-12-20T13:27:33.187Z"
+    },
+    "rule-15145": {
+      "learning_id": "rule-15145",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15145,
+      "title": "postgres/frontend: fix the translation headers of the typer files",
+      "source_url": "https://github.com/tursodatabase/limbo",
+      "source_version": "1fcf62e9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T13:45:29.381Z"
+    },
+    "candidate_directive-postgres-frontend-fix-the-translation-headers-of-the-typer-files": {
+      "item_id": "candidate_directive-postgres-frontend-fix-the-translation-headers-of-the-typer-files",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-F6Y8-postgres-frontend-fix-the-translation-headers-of-the-typer-files.md",
+      "title": "postgres/frontend: fix the translation headers of the typer files",
+      "repository": "tursodatabase-limbo-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b757c09de1e5ca493500eceb97a20fb8a50ec03a313588925cdf6ea22c0a799a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T13:45:35.218Z"
     }
   },
   "ai-builder-brain": {

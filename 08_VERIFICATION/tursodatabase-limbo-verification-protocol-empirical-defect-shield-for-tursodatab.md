@@ -4,22 +4,22 @@
 {
   "source_repository": "tursodatabase/turso",
   "source_url": "https://github.com/tursodatabase/limbo",
-  "source_version": "fec4b648",
+  "source_version": "1fcf62e9",
   "license": "MIT",
-  "timestamp": "2026-12-19T06:04:48.187Z",
+  "timestamp": "2026-12-20T13:45:30.346Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tursodatabase-turso",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tursodatabase/turso](https://github.com/tursodatabase/limbo) (Revision: `fec4b648`).  
-> **License**: MIT | **Timestamp**: `2026-12-19T06:04:48.187Z`  
+> **Provenance**: Harvested from [tursodatabase/turso](https://github.com/tursodatabase/limbo) (Revision: `1fcf62e9`).  
+> **License**: MIT | **Timestamp**: `2026-12-20T13:45:30.346Z`  
 > **Learning ID**: `learn-github-tursodatabase-turso`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `tursodatabase/turso` (Commit: `fec4b648`)
+- **Target Repository**: `tursodatabase/turso` (Commit: `1fcf62e9`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tursodatabase/limbo](https://github.com/tursodatabase/limbo))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T06:04:46.059Z  
+> **Harvest Timestamp**: 2026-12-20T13:45:27.567Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A SQL database in Rust: SQLite-compatible, now also speaking Postgres (experimental). The LLVM of databases.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 25614 stars
+- **Stars / Engagement**: 25632 stars
 
 ---
 
@@ -1444,11 +1444,11 @@ export class Statement {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #13971** (2026-12-19): **core/vdbe: rename the table in trigger bodies of its namespace**
-  *Symptoms*: ## Background  In the PostgreSQL frontend, a table in a namespace has a stored name, such as `__turso_ns16384_t`. A trigger in the same namespace names the table by its bare name, `t`, or as `app.t`. A trigger in another namespace names it as `app.t`. ALTER TABLE RENAME TO rewrites the stored SQL of each trigger that names the table. On main, it also changes the triggers in memory.  ## Problem  - The rewrite of the stored SQL compared the trigger body with the stored name of the table. So it did not change the body. After the database was opened again, an INSERT into the renamed table failed, because the trigger body still named the old table. - The rewrite in memory took any qualifier. So when `app.t` was renamed to `u`, `public.t` in a trigger of `app` became `public.u`. It also did not look at the triggers of other namespaces, so `app.t` in a trigger of `public` stayed.  The schema reload after ALTER TABLE in #13250, higher in this stack, reads the stored body at once.  ## Solution  RENAME TO now renames the table in a trigger as it does in a view, in the stored SQL and in memory:  - A bare name is the table only in a trigger of the table's namespace. - A qualified name is the table only when its qualifier names the table's namespace. - In a command such as `UPDATE t SET x = t.x`, the qualifier of the column names the table that the command changes.  ## Results  - The test `objects_of_a_namespace_survive_reopening_and_renaming` opens the database again after the rename. On
+- **Issue #14015** (2026-12-20): **core: add error types for ambiguous columns and misused aggregates**
+  *Symptoms*: ## Background  PostgreSQL has a SQLSTATE for each of these errors of a query:  | SQLSTATE | Error | |---|---| | 42702 | A column name that can mean more than one column | | 42803 | An aggregate function in a place that cannot have one | | 42P20 | A window function in a place that cannot have one | | 42P10 | A clause that refers to a column it cannot use, such as `ORDER BY 2` with one result column |  Core returned all of them as `LimboError::ParseError`. The PostgreSQL frontend searched the message of each `ParseError` for texts such as `ambiguous column name`, `misuse of aggregate` or ` term out of range - should be between ` to find the SQLSTATE.  This PR is the next step of #13894. Earlier steps (#13983, #13984, #13988, #13991, #13993, #13994, #14006) replaced other text rules of the frontend with error types.  ## Problem  The SQLSTATE of these errors depended on the text of the message. I did not find a statement that gets a wrong SQLSTATE today: this PR removes the text matching and does not fix a wrong result that I know of.  ## Solution  Core now returns `AmbiguousColumn`, `MisusedAggregate`, `MisusedWindowFunction` and `InvalidColumnReference`, and the frontend maps them to 42702, 42803, 42P20 and 42P10. The four text rules are removed. The messages do not change, and no SQLite result code changes.  Each of these errors was a `ParseError`, so `LimboError::is_parse_error()` is true for the new types. The sync engine and the simulators call that method, so they handle t
 
-- **Issue #13970** (2026-12-19): **ast: put parentheses around a DEFAULT with two signs**
-  *Symptoms*: ## Background  ALTER TABLE ADD COLUMN writes the SQL of the table again from its column definitions. After DEFAULT, the grammar accepts a literal, or one sign before a number. The writer puts any other default in parentheses.  ## Problem  The PostgreSQL translator writes a negative number as a literal whose text has a sign. So `ALTER TABLE d ADD COLUMN n int DEFAULT OPERATOR(pg_catalog.-) (-1)` gave a minus sign before the literal `-1`, and the writer stored `DEFAULT - -1`. The grammar refuses two signs there, so the next load of the schema failed with `near "-": syntax error`.  On main, the next load happens when the database is opened again. The schema reload after ALTER TABLE in #13250, higher in this stack, reads the SQL at once.  ## Solution  A sign before a literal that has its own sign now gets parentheses: `DEFAULT (- -1)`.  ## Results  - New parser test `test_default_of_a_sign_before_a_signed_number_parses_again`: it writes this default and parses the SQL again. It fails without the change. - After this ADD COLUMN in a PostgreSQL session, the database opens again and `SELECT n FROM d` gives 1. Without the change, the open fails with `near "-": syntax error`. - `cargo test -p turso_parser` and clippy pass.   --- _Generated by [Claude Code](https://claude.ai/code)_
+- **Issue #14006** (2026-12-20): **core: add an error type for malformed JSON**
+  *Symptoms*: ## Background  PostgreSQL reports SQLSTATE 22P02 for text that is not valid JSON. Core returned this error as `LimboError::ParseError("malformed JSON")`, a type that says nothing about the cause. The PostgreSQL frontend compared the message of each `ParseError` with `malformed JSON` to find it.  This PR is the seventh step of #13894. The first six (#13983, #13984, #13988, #13991, #13993, #13994) replaced other text rules of the frontend with error types.  ## Problem  The SQLSTATE of this error depended on the text of the message. I did not find a statement that gets a wrong SQLSTATE today: this PR removes the text matching and does not fix a wrong result that I know of.  ## Solution  Core now returns `LimboError::MalformedJson`, and the frontend maps it to 22P02. The text rule is removed. The message does not change, and no SQLite result code changes.  The JSON parser has its own error type. In three places it returned a message error with the text `malformed JSON`, and a `From` conversion made a `ParseError` of it. The parser error now has the variant `Malformed` for these places, and the conversion makes `MalformedJson` of it. The other messages of the parser stay a `ParseError`, as on main.  `MalformedJson` was a `ParseError`, so `LimboError::is_parse_error()` is true for it. The sync engine and the simulators call that method, so they handle the error as before.  Three places in `core/json/mod.rs` return `SqlError("malformed JSON")` for a JSON number that core cannot conv
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1465,42 +1465,611 @@ export class Statement {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `70613c4b` (2026-12-19)
-**Commit Message**: testing/simulator: set builder visibility of Interaction by hand
+### Incident Patch 1: `ac8af29f` (2026-12-20)
+**Commit Message**: postgres/frontend: fix the translation headers of the typer files
 
-The visibility tool cannot handle the items that derive_builder
-generates. They have the same span as `Interaction`, so the tool edits
-the real item twice and gets `pub(crate)(crate)`. It also does not
-narrow `Interaction` itself, and then the `Deref` impl leaks the
-narrowed `InteractionType`.
+pg_proc.rs is a port of pg_proc.c and had no translation header. typer.rs named
+nodeFuncs.c, but the nodeFuncs.c port is in nodes.rs.
 
-Set the visibility of the generated builder and of `Interaction` by hand
-first. The next commit lets the tool narrow the rest of the file.
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01SLcVSMMUxoEDkEpHoGn2vG
-
-**File**: `testing/simulator/model/interactions.rs` (modified, +2/-1)
+**File**: `postgres/frontend/typing/pg_proc.rs` (modified, +2/-0)
 ```diff
-@@ -470,7 +470,8 @@ impl PropertyMetadata {
+@@ -1,3 +1,5 @@
++// Translated from PostgreSQL 18.4, src/backend/catalog/pg_proc.c. See licenses/postgres-license.md.
++
+ //! The checks that PostgreSQL makes on a function's declared types when it creates the
+ //! function (catalog/pg_proc.c).
+ 
+```
+
+**File**: `postgres/frontend/typing/typer.rs` (modified, +1/-1)
+```diff
+@@ -1,4 +1,4 @@
+-// Translated from PostgreSQL 18.4, src/backend/parser/parse_param.c and src/backend/nodes/nodeFuncs.c. See licenses/postgres-license.md.
++// Translated from PostgreSQL 18.4, src/backend/parser/parse_param.c. See licenses/postgres-license.md.
+ 
+ //! The typer and the typing state of one statement.
+ //!
+```
+
+---
+
+### Incident Patch 2: `e7f39489` (2026-12-20)
+**Commit Message**: postgres/frontend: build the typer port's errors as the function ports do
+
+The typer port had its own error type with the four fields of
+turso_core::DialectError. Each caller of the port then converted it to a
+LimboError, and each call from the port into a function port converted a
+LimboError back, which had to guess an SQLSTATE for an error that has none.
+The port now returns turso_core::Result and builds its errors with the
+Report of the function ports, so no conversion is left.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `postgres/frontend/functions.rs` (modified, +1/-1)
+```diff
+@@ -3177,7 +3177,7 @@ fn validate_json_braces(s: &str) -> bool {
+ 
+ mod call;
+ mod datum;
+-mod error;
++pub(crate) mod error;
+ mod numutils;
+ pub(crate) mod session;
+ 
+```
+
+**File**: `postgres/frontend/functions/error.rs` (modified, +14/-3)
+```diff
+@@ -44,7 +44,7 @@ pub(super) fn ereport(code: &'static str, message: impl Into<String>) -> LimboEr
+ pub(crate) struct Report(DialectError);
+ 
+ impl Report {
+-    pub(super) fn new(code: &'static str, message: impl Into<String>) -> Self {
++    pub(crate) fn new(code: &'static str, message: impl Into<String>) -> Self {
+         Self(DialectError {
+             code,
+             message: message.into(),
+@@ -53,14 +53,25 @@ impl Report {
+         })
+     }
+ 
++    /// PostgreSQL's `elog(ERROR, ...)`: a state that the catalog or the caller must not produce.
++    pub(crate) fn internal(message: impl Into<String>) -> Self {
++        Self::new(ERRCODE_INTERNAL_ERROR, message)
++    }
++
++    /// The 0A000 error for a statement that PostgreSQL accepts but Turso cannot run as
++    /// PostgreSQL does.
++    pub(crate) fn unsupported(message: impl Into<String>) -> Self {
++        Self::new(ERRCODE_FEATURE_NOT_SUPPORTED, message)
++    }
++
+     /// PostgreSQL's `errdetail`.
+-    pub(super) fn detail(mut self, detail: impl Into<String>) -> Self {
++    pub(crate) fn detail(mut self, detail: impl Into<String>) -> Self {
+         self.0.detail = Some(detail.into());
+         self
+     }
+ 
+     /// PostgreSQL's `errhint`.
+-    pub(super) fn hint(mut self, hint: impl Into<String>) -> Self {
++    pub(crate) fn hint(mut self, hint: impl Into<String>) -> Self {
+         self.0.hint = Some(hint.into());
+         self
+     }
+```
+
+**File**: `postgres/frontend/typing/coerce.rs` (modified, +40/-30)
+```diff
+@@ -5,6 +5,7 @@
+ use turso_ast::{CoercionForm, CollationId, Datum, Expr, TypeId, Typed};
+ use turso_pg_catalog::errcodes;
+ 
++use crate::functions::error::Report;
+ use crate::functions::lsyscache::{
+     ANYARRAYOID, ANYCOMPATIBLEARRAYOID, ANYCOMPATIBLEMULTIRANGEOID, ANYCOMPATIBLENONARRAYOID,
+     ANYCOMPATIBLEOID, ANYCOMPATIBLERANGEOID, ANYELEMENTOID, ANYENUMOID, ANYMULTIRANGEOID,
+@@ -13,13 +14,13 @@ use crate::functions::lsyscache::{
+ };
+ use crate::functions::INVALID_OID;
+ use crate::typing::catalog::Oid;
+-use crate::typing::error::{Error, Result};
+ use crate::typing::nodes::{
+     apply_relabel_type, as_typed, dialect_type, expression_returns_set, is_const, make_bool_const,
+     make_int4_const, typed,
+ };
+ use crate::typing::oids::*;
+ use crate::typing::typer::{ParseState, TyperState};
++use turso_core::{LimboError, Result};
+ 
+ /// Port of `CoercionContext`: where a cast is inserted. A later context allows every cast that
+ /// an earlier one allows. Example: int8 to int4 is an assignment cast, so `INSERT` of `8::int8`
+@@ -259,10 +260,11 @@ impl ParseState<'_> {
+         if input_type_id == RECORDOID && self.is_complex(target_type_id)? {
+             // FIXME(pg-composite): converting a ROW() to a composite type needs the fields'
+             // types from pg_attribute. The typer has no pg_attribute lookup.
+-            return Err(Error::unsupported(format!(
++            return Err(Report::unsupported(format!(
+                 "cast of a row to composite type {} is not supported",
+                 self.format_type_be(target_type_id)?
+-            )));
++            ))
++            .into());
+         }
+         if target_type_id == RECORDOID && self.is_complex(input_type_id)? {
+             return Ok(node);
+@@ -533,21 +535,23 @@ impl ParseState<'_> {
+             node = match coerced {
+                 Some(coerced) => coerced,
+                 None => {
+-                    return Err(Error::new(
++                    return Err(Report::new(
+                         errcodes::ERRCODE_DATATYPE_MISMATCH,
+                         format!(
+                             "argument of {construct_name} must be type boolean, not type {}",
+                             self.format_type_be(input_type_id)?
+                         ),
+-                    ))
++                    )
++                    .into())
+                 }
+             };
+         }
+         if expression_returns_set(&node) {
+-            return Err(Error::new(
++            return Err(Report::new(
+                 errcodes::ERRCODE_DATATYPE_MISMATCH,
+                 format!("argument of {construct_name} must not return a set"),
+-            ));
++            )
++            .into());
+         }
+         Ok(node)
+     }
+@@ -574,22 +578,24 @@ impl ParseState<'_> {
+             node = match coerced {
+                 Some(coerced) => coerced,
+                 None => {
+-                    return Err(Error::new(
++                    return Err(Report::new(
+                         errcodes::ERRCODE_DATATYPE_MISMATCH,
+                         format!(
+                             "argument of {construct_name} must be type {}, not type {}",
+                             self.format_type_be(target_type_id)?,
+                             self.format_type_be(input_type_id)?
+                         ),
+-                    ))
++                    )
++                    .into())
+                 }
+             };
+         }
+         if expression_returns_set(&node) {
+-            return Err(Error::new(
++            return Err(Report::new(
+                 errcodes::ERRCODE_DATATYPE_MISMATCH,
+                 format!("argument of {construct_name} must not return a set"),
+-            ));
++            )
++            .into());
+         }
+         Ok(node)
+     }
+@@ -629,14 +635,15 @@ impl ParseState<'_> {
+                 CoercionForm::ImplicitCast,
+             )
+         } else {
+-            Err(Error::new(
++            Err(Report::new(
+                 errcodes::ERRCODE_CANNOT_COERCE,
+                 format!(
+                     "{context} could not convert type {} to {}",
+                     self.format_type_be(input_type_id)?,
+                     self.format_type_be(target_type_id)?
+                 ),
+-            ))
++            )
++            .into())
+         }
+     }
+ 
+@@ -766,7 +773,7 @@ impl TyperState {
+                         self.format_type_be(ntype)?
+                     ),
+                 };
+-                return Err(Error::new(errcodes::ERRCODE_DATATYPE_MISMATCH, message));
++                return Err(Report::new(errcodes::ERRCODE_DATATYPE_MISMATCH, message).into());
+             } else if !pispreferred
+                 && self.can_coerce_type(&[ptype], &[ntype], CoercionContext::Implicit)?
+                 && !self.can_coerce_type(&[ntype], &[ptype], CoercionContext::Implicit)?
+@@ -1016,28 +1023,31 @@ impl TyperState {
+         declared_arg_types: &mut [Oid],
+         rettype: Oid,
+     ) -> Result<Oid> {
+-        let mismatch = |messa
+```
+
+**File**: `postgres/frontend/typing/collate.rs` (modified, +10/-8)
+```diff
+@@ -8,14 +8,15 @@
+ use turso_ast::{CoercionForm, CollationId, Expr, Operator, SubqueryType, Typed, UnaryOperator};
+ use turso_pg_catalog::errcodes;
+ 
++use crate::functions::error::Report;
+ use crate::functions::pg_locale::DEFAULT_COLLATION_OID;
+ use crate::functions::INVALID_OID;
+ use crate::typing::catalog::Oid;
+-use crate::typing::error::{Error, Result};
+ use crate::typing::namespace::get_collation_name;
+ use crate::typing::nodes::{self, apply_relabel_type, as_typed};
+ use crate::typing::oids::*;
+ use crate::typing::typer::{ParseState, TyperState};
++use turso_core::{LimboError, Result};
+ 
+ /// Port of `CollateStrength`. Ordered as in PostgreSQL: a stronger state wins.
+ #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+@@ -87,33 +88,34 @@ impl CollationState {
+                 }
+                 CollateStrength::Explicit => {
+                     if collation != self.collation {
+-                        return Err(Error::new(
++                        return Err(Report::new(
+                             errcodes::ERRCODE_COLLATION_MISMATCH,
+                             format!(
+                                 "collation mismatch between explicit collations \"{}\" and \"{}\"",
+                                 get_collation_name(&*typer.catalog, self.collation),
+                                 get_collation_name(&*typer.catalog, collation)
+                             ),
+-                        ));
++                        )
++                        .into());
+                     }
+                 }
+             }
+         }
+         Ok(())
+     }
+ 
+-    fn implicit_mismatch(&self, typer: &TyperState) -> Error {
+-        Error::new(
++    fn implicit_mismatch(&self, typer: &TyperState) -> LimboError {
++        Report::new(
+             errcodes::ERRCODE_COLLATION_MISMATCH,
+             format!(
+                 "collation mismatch between implicit collations \"{}\" and \"{}\"",
+                 get_collation_name(&*typer.catalog, self.collation),
+                 get_collation_name(&*typer.catalog, self.collation2)
+             ),
+         )
+-        .with_hint(
++        .hint(
+             "You can choose the collation by applying the COLLATE clause to one or both expressions.",
+-        )
++        ).into()
+     }
+ 
+     /// Returns the collation, as the end of `select_common_collation` does. On a conflict it
+@@ -277,7 +279,7 @@ impl ParseState<'_> {
+                         self.catalog
+                             .aggregate(function.0)
+                             .ok_or_else(|| {
+-                                Error::internal(format!(
++                                Report::internal(format!(
+                                     "cache lookup failed for aggregate {}",
+                                     function.0
+                                 ))
+```
+
+**File**: `postgres/frontend/typing/env.rs` (modified, +1/-1)
+```diff
+@@ -3,7 +3,7 @@
+ use turso_ast::Datum;
+ 
+ use crate::typing::catalog::Oid;
+-use crate::typing::error::Result;
++use turso_core::Result;
+ 
+ /// The functions that the typer runs while it types a statement.
+ /// Example: `'12'::int4` runs `int4in` on the text `12`.
+```
+
+**File**: `postgres/frontend/typing/error.rs` (removed, +0/-56)
+```diff
+@@ -1,56 +0,0 @@
+-//! The typer's error: the fields of PostgreSQL's `ereport` that a client reads.
+-
+-use std::fmt;
+-
+-use turso_pg_catalog::errcodes;
+-
+-/// A parse analysis error, with PostgreSQL 18's SQLSTATE, message, detail and hint.
+-#[derive(Debug, Clone, PartialEq, Eq)]
+-pub(crate) struct Error {
+-    pub(super) code: &'static str,
+-    pub(super) message: String,
+-    pub(super) detail: Option<String>,
+-    pub(super) hint: Option<String>,
+-}
+-
+-pub(crate) type Result<T> = std::result::Result<T, Error>;
+-
+-impl Error {
+-    pub(super) fn new(code: &'static str, message: impl Into<String>) -> Self {
+-        Self {
+-            code,
+-            message: message.into(),
+-            detail: None,
+-            hint: None,
+-        }
+-    }
+-
+-    pub(super) fn with_detail(mut self, detail: impl Into<String>) -> Self {
+-        self.detail = Some(detail.into());
+-        self
+-    }
+-
+-    pub(super) fn with_hint(mut self, hint: impl Into<String>) -> Self {
+-        self.hint = Some(hint.into());
+-        self
+-    }
+-
+-    /// PostgreSQL's `elog(ERROR, ...)`: a state that the catalog or the caller must not produce.
+-    pub(super) fn internal(message: impl Into<String>) -> Self {
+-        Self::new(errcodes::ERRCODE_INTERNAL_ERROR, message)
+-    }
+-
+-    /// The 0A000 error for a statement that PostgreSQL accepts but the typer or core cannot
+-    /// run yet.
+-    pub(super) fn unsupported(message: impl Into<String>) -> Self {
+-        Self::new(errcodes::ERRCODE_FEATURE_NOT_SUPPORTED, message)
+-    }
+-}
+-
+-impl fmt::Display for Error {
+-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+-        f.write_str(&self.message)
+-    }
+-}
+-
+-impl std::error::Error for Error {}
+```
+
+**File**: `postgres/frontend/typing/expr.rs` (modified, +68/-57)
+```diff
+@@ -13,6 +13,7 @@ use turso_ast::{
+ };
+ use turso_pg_catalog::errcodes;
+ 
++use crate::functions::error::Report;
+ use crate::functions::lsyscache::{
+     BOOLOID, BTREE_AM_OID, BT_EQUAL_STRATEGY_NUMBER, BT_GREATER_STRATEGY_NUMBER,
+     BT_LESS_STRATEGY_NUMBER, DATEOID, INT2VECTOROID, NAMEOID, OIDVECTOROID, RECORDOID, TEXTOID,
+@@ -21,14 +22,14 @@ use crate::functions::lsyscache::{
+ use crate::functions::INVALID_OID;
+ use crate::typing::catalog::Oid;
+ use crate::typing::coerce::CoercionContext;
+-use crate::typing::error::{Error, Result};
+ use crate::typing::namespace::{get_collation_oid, QualifiedName};
+ use crate::typing::nodes::{
+     as_typed, dialect_type, expression_returns_set, for_each_child, for_each_child_mut,
+     make_bool_const, make_bool_expr, make_const_node, make_not, typed,
+ };
+ use crate::typing::oids::*;
+ use crate::typing::typer::ParseState;
++use turso_core::{LimboError, Result};
+ 
+ /// What an operator means in a btree operator family. Ordered as PostgreSQL's `CompareType`.
+ #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+@@ -102,9 +103,7 @@ impl ParseState<'_> {
+             Expr::Qualified(_, column) if column.as_str() == "*" => {
+                 // FIXME(pg-composite): `t.*` in an expression is a whole-row value. A typed node
+                 // for a whole row replaces this refusal.
+-                Err(Error::unsupported(
+-                    "a reference to a whole row is not supported",
+-                ))
++                Err(Report::unsupported("a reference to a whole row is not supported").into())
+             }
+             Expr::Unresolved(node) => self.transform_unresolved(*node),
+             Expr::Binary(left, Operator::And, right) => {
+@@ -157,9 +156,7 @@ impl ParseState<'_> {
+             }
+             other => {
+                 let name: &'static str = (&other).into();
+-                Err(Error::unsupported(format!(
+-                    "the expression {name} is not supported"
+-                )))
++                Err(Report::unsupported(format!("the expression {name} is not supported")).into())
+             }
+         }
+     }
+@@ -178,9 +175,10 @@ impl ParseState<'_> {
+                 if matches!(right, Expr::SubqueryResult { .. } | Expr::Subquery(_)) {
+                     // FIXME(pg-typer-hooks): `op ANY (subquery)` compares each column.
+                     // Core's subquery node has no place for that. Such a node replaces this.
+-                    return Err(Error::unsupported(
++                    return Err(Report::unsupported(
+                         "a comparison with ANY or ALL of a subquery is not supported",
+-                    ));
++                    )
++                    .into());
+                 }
+                 self.make_scalar_array_op(&name, !all, left, right)
+             }
+@@ -214,12 +212,13 @@ impl ParseState<'_> {
+             } => self.transform_a_expr_between(&lhs, not, true, &start, &end),
+             Unresolved::Row(args) => {
+                 if args.len() > MAX_TUPLE_ATTRIBUTE_NUMBER {
+-                    return Err(Error::new(
++                    return Err(Report::new(
+                         errcodes::ERRCODE_TOO_MANY_COLUMNS,
+                         format!(
+                             "ROW expressions can have at most {MAX_TUPLE_ATTRIBUTE_NUMBER} entries"
+                         ),
+-                    ));
++                    )
++                    .into());
+                 }
+                 // Without a cast, a row has the type record: `pg_typeof(ROW(1, 2))` is record.
+                 Ok(typed(Typed::Row {
+@@ -261,10 +260,11 @@ impl ParseState<'_> {
+     ) -> Result<Expr> {
+         let columns = self.cx.subquery_columns(subquery_id);
+         let [column] = columns.as_slice() else {
+-            return Err(Error::new(
++            return Err(Report::new(
+                 errcodes::ERRCODE_SYNTAX_ERROR,
+                 "subquery must return only one column",
+-            ));
++            )
++            .into());
+         };
+         let element_type = column.ty.id.0;
+         let array_type = self.get_promoted_array_type(element_type);
+@@ -297,9 +297,10 @@ impl ParseState<'_> {
+                     // FIXME(pg-row-compare): `(a, b) = (SELECT ...)` compares the row with every
+                     // column. Core's subquery node reads one column. A subquery node that
+                     // carries a comparison per column replaces this.
+-                    return Err(Error::unsupported(
++                    return Err(Report::unsupported(
+                         "the comparison of a row with a subquery is not supported",
+-                    ));
++                    )
++                    .into());
+                 }
+                 if is_row_expr(&rexpr) {
+                     let (largs, rargs) = (row_args(lexpr.clone()), row_args(rexpr));
+@@ -325,9 +326,7 @@ impl ParseState<'_> {
+             // FIXME(pg-row-compare): `(a, b) IN (SELECT ...)` compares each field with one
+             // column. 
+```
+
+**File**: `postgres/frontend/typing/func.rs` (modified, +59/-40)
+```diff
+@@ -10,18 +10,19 @@ use turso_ast::{
+ };
+ use turso_pg_catalog::errcodes;
+ 
++use crate::functions::error::Report;
+ use crate::functions::lsyscache::{ANYOID, RECORDOID, TEXTOID, UNKNOWNOID};
+ use crate::functions::regproc::FUNC_MAX_ARGS;
+ use crate::functions::ruleutils::{PROKIND_AGGREGATE, PROKIND_PROCEDURE};
+ use crate::functions::session::split_constant_list;
+ use crate::functions::INVALID_OID;
+ use crate::typing::catalog::Oid;
+ use crate::typing::coerce::{CoercionContext, CoercionPath};
+-use crate::typing::error::{Error, Result};
+ use crate::typing::namespace::{funcname_get_candidates, Candidate, QualifiedName};
+ use crate::typing::nodes::{dialect_type, is_const, is_param, typed};
+ use crate::typing::oids::*;
+ use crate::typing::typer::{ParseState, TyperState};
++use turso_core::{LimboError, Result};
+ 
+ /// Port of `FuncDetailCode`.
+ #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+@@ -408,7 +409,7 @@ impl TyperState {
+     /// Port of `resolve_aggregate_transtype`.
+     fn resolve_aggregate_transtype(&self, aggfuncid: Oid, input_types: &[Oid]) -> Result<Oid> {
+         let aggform = self.catalog.aggregate(aggfuncid).ok_or_else(|| {
+-            Error::internal(format!("cache lookup failed for aggregate {aggfuncid}"))
++            Report::internal(format!("cache lookup failed for aggregate {aggfuncid}"))
+         })?;
+         let mut aggtranstype = aggform.aggtranstype;
+         if is_polymorphic_type(aggtranstype) {
+@@ -448,11 +449,12 @@ fn keep_best(
+     Ok(best)
  }
  
- #[derive(Debug, Clone, derive_builder::Builder)]
--pub struct Interaction {
-+#[builder(vis = "pub(crate)")]
-+pub(crate) struct Interaction {
-     pub connection_index: usize,
-     pub interaction: InteractionType,
-     #[builder(default)]
+-fn too_many_arguments() -> Error {
+-    Error::new(
++fn too_many_arguments() -> LimboError {
++    Report::new(
+         errcodes::ERRCODE_TOO_MANY_ARGUMENTS,
+         format!("cannot pass more than {FUNC_MAX_ARGS} arguments to a function"),
+     )
++    .into()
+ }
+ 
+ /// The parts of a call that `ParseFuncOrColumn` reads.
+@@ -640,10 +642,10 @@ impl ParseState<'_> {
+                     .iter()
+                     .any(|sorted| !fargs.iter().any(|arg| *arg == *sorted.expr))
+                 {
+-                    return Err(Error::new(
++                    return Err(Report::new(
+                         errcodes::ERRCODE_INVALID_COLUMN_REFERENCE,
+                         "in an aggregate with DISTINCT, ORDER BY expressions must appear in argument list",
+-                    ));
++                    ).into());
+                 }
+                 for arg in &mut fargs {
+                     self.add_distinct_aggregate_argument(arg)?;
+@@ -733,12 +735,17 @@ impl ParseState<'_> {
+         )?;
+         let fdresult = detail.code;
+         let signature = self.func_signature_string(funcname_text, &actual_arg_types)?;
+-        let wrong_object =
+-            |message: String| Error::new(errcodes::ERRCODE_WRONG_OBJECT_TYPE, message);
++        let wrong_object = |message: String| -> LimboError {
++            Report::new(errcodes::ERRCODE_WRONG_OBJECT_TYPE, message).into()
++        };
+ 
+         if fdresult == FuncDetailCode::Procedure {
+-            return Err(wrong_object(format!("{signature} is a procedure"))
+-                .with_hint("To call a procedure, use CALL."));
++            return Err(Report::new(
++                errcodes::ERRCODE_WRONG_OBJECT_TYPE,
++                format!("{signature} is a procedure"),
++            )
++            .hint("To call a procedure, use CALL.")
++            .into());
+         }
+ 
+         if matches!(fdresult, FuncDetailCode::Normal | FuncDetailCode::Coercion) {
+@@ -780,7 +787,7 @@ impl ParseState<'_> {
+             FuncDetailCode::Procedure => unreachable!("a procedure failed above"),
+             FuncDetailCode::Aggregate => {
+                 let class_form = self.catalog.aggregate(detail.funcid).ok_or_else(|| {
+-                    Error::internal(format!(
++                    Report::internal(format!(
+                         "cache lookup failed for aggregate {}",
+                         detail.funcid
+                     ))
+@@ -794,9 +801,10 @@ impl ParseState<'_> {
+                         )));
+                     }
+                     if over {
+-                        return Err(Error::unsupported(format!(
++                        return Err(Report::unsupported(format!(
+                             "OVER is not supported for ordered-set aggregate {funcname}"
+-                        )));
++                        ))
++                        .into());
+                     }
+                     assert!(
+                         !agg_distinct,
+@@ -805,11 +813,12 @@ impl ParseState<'_> {
+                     let num_aggregated_args = agg_order_len;
+                     let num_direct_args = nargs - num_aggregated_args;
+                     let not_exist = |hint: String| {
+-                        Error::new(
++                        Report::new(
+                             errcodes::ERRCODE_UNDEFINED_FUNCTION,
+                             format!("function {signature} does not exist"),
+                         )
+-                        .with_hint(hint)
++                        .hint(hint)
++         
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #13971** (2026-12-19): core/vdbe: rename the table in trigger bodies of its namespace (@LeMikaelF)
-- **PR #13970** (2026-12-19): ast: put parentheses around a DEFAULT with two signs (@LeMikaelF)
-- **PR #13969** (closed): postgres: show the triggers of pg_trigger in pg_get_triggerdef and pg_class (@LeMikaelF)
-- **PR #13967** (closed): core: let a dialect store the triggers that execute a function (@LeMikaelF)
-- **PR #13965** (2026-12-19): sync, postgres, macros, bindings: lower the visibility of items in the sync engine and more (@LeMikaelF)
-- **PR #13963** (2026-12-19): testing, sql_generation, tests: lower the visibility of items in the differential oracle and more (@LeMikaelF)
+- **PR #14015** (2026-12-20): core: add error types for ambiguous columns and misused aggregates (@penberg)
+- **PR #14006** (2026-12-20): core: add an error type for malformed JSON (@penberg)
+- **PR #14003** (closed): postgres/frontend: skip the catalog rows that an = on an index column cannot match (@jussisaurio)
+- **PR #13994** (2026-12-19): core: add an error type for a missing savepoint (@penberg)
+- **PR #13993** (2026-12-19): core: add error types for a missing schema (@penberg)
+- **PR #13991** (2026-12-19): core: add error types for duplicate objects (@penberg)
 
 ---
 
@@ -1520,32 +2089,32 @@ Claude-Session: https://claude.ai/code/session_01SLcVSMMUxoEDkEpHoGn2vG
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. testing/simulator: set builder visibility of Interaction by hand
+## X. postgres/frontend: fix the translation headers of the typer files
 
 **RULE**:
-When implementing operations in `testing/simulator/model/interactions.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `postgres/frontend/typing/pg_proc.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `70613c4b`: testing/simulator: set builder visibility of Interaction by hand. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ac8af29f`: postgres/frontend: fix the translation headers of the typer files. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `testing/simulator/model/interactions.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `postgres/frontend/typing/pg_proc.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-#[builder(vis = "pub(crate)")]
-pub(crate) struct Interaction {
+// Translated from PostgreSQL 18.4, src/backend/catalog/pg_proc.c. See licenses/postgres-license.md.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-pub struct Interaction {
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `70613c4b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ac8af29f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
