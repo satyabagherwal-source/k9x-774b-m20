@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-20T01:36:55.078Z",
-  "total_records": 4499,
+  "last_updated": "2026-12-20T01:52:02.081Z",
+  "total_records": 4500,
   "domains": {
     "A": {
       "total": 53,
@@ -135,7 +135,7 @@
       ]
     },
     "D": {
-      "total": 1457,
+      "total": 1458,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1593,7 +1593,8 @@
         "domain_intelligence-research-knowledge-intelligence-hf-generalreasoning-relic-y2k-20b-chat-learnings",
         "DOM-D-4B35CCBC",
         "DOM-D-CF85E41F",
-        "DOM-D-910B6334"
+        "DOM-D-910B6334",
+        "DOM-D-777BE266"
       ]
     },
     "E": {
@@ -14088,8 +14089,8 @@
       "title": "Deployment & Operations Intelligence: gardener/gardener Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-gardener-gardener-deployment-operations-intelligence-gardener-gardener-core-inva.md",
       "repository": "gardener/gardener",
-      "content_hash": "16cbf490d226f6128d577227973efb301d8d48872fdcefa33ea594952d3f4a79",
-      "created_at": "2026-12-18T22:31:31.845Z"
+      "content_hash": "b7d504c219727f2125d039fa24ff16a14dcac67c7a108730f23063860d59106f",
+      "created_at": "2026-12-20T01:51:11.507Z"
     },
     "domain_intelligence-design-intelligence-openai-whisper-large-v3-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-openai-whisper-large-v3-core-invariants",
@@ -14183,8 +14184,8 @@
       "title": "Deployment & Operations Intelligence: gardener-gardener-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-gardener-gardener-learnings-deployment-operations-intelligence-gardener-gardener.md",
       "repository": "gardener-gardener-learnings",
-      "content_hash": "18f335f12311bfafdf79dccb0cc9cb3ba4fd0a4769e802e1d4f52991ea9d6259",
-      "created_at": "2026-12-18T22:31:42.842Z"
+      "content_hash": "179a52c01bbea10e688f5df3f76d1aa9e21e5a9776e7509051308d884f47ea08",
+      "created_at": "2026-12-20T01:51:59.679Z"
     },
     "domain_intelligence-research-knowledge-intelligence-atomicchat-lfm3-1-7b-uncensored-gguf-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-atomicchat-lfm3-1-7b-uncensored-gguf-core-invari",
@@ -20525,8 +20526,8 @@
       "title": "Research & Knowledge Intelligence: FrancisRing/Prism Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-francisring-prism-research-knowledge-intelligence-francisring-prism-core-inva.md",
       "repository": "FrancisRing/Prism",
-      "content_hash": "f32e92a9f07079f4dc095e7c1c1d384f6dc4fdf63363e5d9b857c5be0f300397",
-      "created_at": "2026-12-11T11:34:17.928Z"
+      "content_hash": "11437b5fe79d85ff060aeb2d99df1828cf0820278a76ecae088cff02281bfe3c",
+      "created_at": "2026-12-20T01:51:02.768Z"
     },
     "domain_intelligence-technical-construction-intelligence-dathere-qsv-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-dathere-qsv-core-invariants",
@@ -20585,8 +20586,8 @@
       "title": "Research & Knowledge Intelligence: hf-francisring-prism-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-francisring-prism-learnings-research-knowledge-intelligence-hf-francisring-pr.md",
       "repository": "hf-francisring-prism-learnings",
-      "content_hash": "f586b2920961ed721372f9825031e6d2b49d6d5f5732929b9d070663a405087b",
-      "created_at": "2026-12-11T11:34:36.666Z"
+      "content_hash": "5d18fdb3233b427940fd4f313917b97d22e5d879e531280e7639b618df772dd8",
+      "created_at": "2026-12-20T01:51:15.293Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nerkyor-qwen3-8-27b-coder390-efficientthink-opus": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nerkyor-qwen3-8-27b-coder390-efficientthink-opus",
@@ -76283,8 +76284,8 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zseven-w-openpencil-learnings-architecture-intelligence-zseven-w-openpencil-lear.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "99cac2f75fdb36021ee10b6682a74e2abc09cb4c48e76f0a0a3359a00282a07e",
-      "created_at": "2026-12-20T01:10:20.757Z"
+      "content_hash": "fba69605211ae6f38fc7201f98d7d5e1630729b681ebb199999035836beb62cd",
+      "created_at": "2026-12-20T01:52:02.081Z"
     },
     "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core": {
       "record_id": "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core",
@@ -80848,6 +80849,48 @@
       "confidence": 0.75,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-20T01:23:25.536Z"
+    },
+    "DOM-D-777BE266": {
+      "record_id": "DOM-D-777BE266",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): gardener/gardener",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gardener-gardener-learnings.md`  \n> **Source**: github ([https://github.com/gardener/gardener](https://github.com/gardener/gardener))  \n> **Source Version**: `069d2412`  \n> **License**: Apache-2.0  \n> **Synthesized By**: zero-clone-structural-s",
+      "content_hash": "7a89b7f7b29a3cdc39e6659c3c1ecc0fa0d25c88902af9b9e908f1abaa7cea36",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gardener-gardener-learnings.md`  \n> **Source**: github ([https://github.com/gardener -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gardener-gardener-learnings.md`  \n> **Source**: github ([https://github.com/gardener",
+      "provenance": {
+        "source_uri": "project://gardener-gardener/gardener-gardener-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-20T01:51:15.695Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (gardener-gardener)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of gardener-gardener"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-20T01:51:55.903Z"
     }
   }
 }

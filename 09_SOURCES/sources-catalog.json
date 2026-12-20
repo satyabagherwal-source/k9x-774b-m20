@@ -225,8 +225,8 @@
     "sourceUrl": "https://huggingface.co/FrancisRing/Prism",
     "sourceVersion": "hf-francisring-prism",
     "license": "Open-Source",
-    "contentHash": "55949130fc204e63653551eeb4579228a9c7c433bd5d0841dab8dd6214bd1e23",
-    "lastHarvestedAt": "2026-12-14T09:26:45.727Z",
+    "contentHash": "bd6090cf6b36355164f0c3d4e1b8de8c4291508a171474effbc9c0692ee25457",
+    "lastHarvestedAt": "2026-12-20T01:51:02.221Z",
     "learningId": "learn-huggingface-francisring-prism"
   },
   "hf-orcarouter-qwen3.8-flash-next-uncensored-gguf": {
@@ -6893,10 +6893,10 @@
     "repository": "gardener/gardener",
     "platform": "github",
     "sourceUrl": "https://github.com/gardener/gardener",
-    "sourceVersion": "1514ec7f",
+    "sourceVersion": "069d2412",
     "license": "Apache-2.0",
-    "contentHash": "703ad3c970a9684f3e39a4e8501a3e034965bf3f7fdd38082c495771e8d82ec1",
-    "lastHarvestedAt": "2026-12-18T22:31:30.931Z",
+    "contentHash": "9360ee5038f71ed46bd0091c6d9d897f5a1d37692b597f5d68c6efc0652ab807",
+    "lastHarvestedAt": "2026-12-20T01:51:10.982Z",
     "learningId": "learn-github-gardener-gardener"
   },
   "nirdiamant-rag_techniques": {

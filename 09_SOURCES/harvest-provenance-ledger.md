@@ -20534,3 +20534,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-microsoft-frognano-4b-2609` | `https://huggingface.co/microsoft/FrogNano-4B-2609` | `hf-microso` | Multi-dimensional audit evidence | 2026-12-20T01:36:18.596Z |
 | `learn-github-pubkey-rxdb` | `https://github.com/pubkey/rxdb` | `d9fec06a` | Multi-dimensional audit evidence | 2026-12-20T01:36:26.167Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `214c2eac` | Multi-dimensional audit evidence | 2026-12-20T01:36:34.377Z |
+| `learn-huggingface-francisring-prism` | `https://huggingface.co/FrancisRing/Prism` | `hf-francis` | Multi-dimensional audit evidence | 2026-12-20T01:51:02.221Z |
+| `learn-github-gardener-gardener` | `https://github.com/gardener/gardener` | `069d2412` | Multi-dimensional audit evidence | 2026-12-20T01:51:10.982Z |
+| `learn-dom-d-777be266` | `project://gardener-gardener` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gardener-gardener-learnings.md` | 2026-12-20T01:51:55.997Z |

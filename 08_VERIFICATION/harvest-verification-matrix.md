@@ -20501,3 +20501,6 @@
 | `CYCLE-20261220-DC4F` | `2026-12-20T01:36:18.591Z` | `microsoft/FrogNano-4B-2609` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-microsoft-frognano-4b-2609-learnings.md` | Yes (`0034e950...`) |
 | `CYCLE-20261220-DHYQ` | `2026-12-20T01:36:26.162Z` | `pubkey/rxdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15073` | Yes (`c073786e...`) |
 | `CYCLE-20261220-DOAS` | `2026-12-20T01:36:34.372Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`0e3b4e9f...`) |
+| `CYCLE-20261220-W9XJ` | `2026-12-20T01:51:02.215Z` | `FrancisRing/Prism` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-francisring-prism-learnings.md` | Yes (`bd6090cf...`) |
+| `CYCLE-20261220-WGOW` | `2026-12-20T01:51:10.976Z` | `gardener/gardener` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/gardener-gardener-learnings.md` | Yes (`9360ee50...`) |
+| `CYCLE-2026-12-20-PROJ-EVOLVE` | `2026-12-20T01:51:55.997Z` | `gardener-gardener` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-777BE266` [Domain D] | Yes (`7a89b7f7...`) |

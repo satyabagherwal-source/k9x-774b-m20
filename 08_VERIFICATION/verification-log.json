@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-5AB8",
-    "timestamp": "2026-12-18T04:42:39.860Z",
-    "repository": "tailscale/tailscale",
-    "learningId": "learn-github-tailscale-tailscale",
-    "contentHash": "2160e85e31ed032670942603d1eb15abca046235f952f270c40ba20fa724a07e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-5CSE",
-    "timestamp": "2026-12-18T04:42:43.070Z",
-    "repository": "VectifyAI/PageIndex",
-    "learningId": "learn-github-vectifyai-pageindex",
-    "contentHash": "465af93db6c4b05759a687ca945fca7ccec538f59467dba2844193bacd8356bc",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-JOCS",
     "timestamp": "2026-12-18T04:53:51.244Z",
     "repository": "ibm-granite/granite-docling-v2-500m",
@@ -7490,6 +7460,36 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "0e3b4e9fc7923b538554ff82680c2ccb114982feb5eb6813da5aa1c3aed17b24",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-W9XJ",
+    "timestamp": "2026-12-20T01:51:02.215Z",
+    "repository": "FrancisRing/Prism",
+    "learningId": "learn-huggingface-francisring-prism",
+    "contentHash": "bd6090cf6b36355164f0c3d4e1b8de8c4291508a171474effbc9c0692ee25457",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-WGOW",
+    "timestamp": "2026-12-20T01:51:10.976Z",
+    "repository": "gardener/gardener",
+    "learningId": "learn-github-gardener-gardener",
+    "contentHash": "9360ee5038f71ed46bd0091c6d9d897f5a1d37692b597f5d68c6efc0652ab807",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
     "barriers": {
