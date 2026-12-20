@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-S187",
-    "timestamp": "2026-12-18T07:48:18.871Z",
-    "repository": "Qwen/Qwen4-35B-A3B-FP8",
-    "learningId": "learn-huggingface-qwen-qwen4-35b-a3b-fp8",
-    "contentHash": "e3de369d1cc5ce6fa65221fa941726556401f7c622f98fbe51917efdc494dbca",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-SCCJ",
-    "timestamp": "2026-12-18T07:48:33.283Z",
-    "repository": "langchain4j/langchain4j",
-    "learningId": "learn-github-langchain4j-langchain4j",
-    "contentHash": "1e67e0a73ac3d9c1135fa91dd597c21a6a21952bedae3bb589e1cba8a4326611",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-9X50",
-    "timestamp": "2026-12-18T08:02:13.380Z",
-    "repository": "google/medgemma-2-E4B-it",
-    "learningId": "learn-huggingface-google-medgemma-2-e4b-it",
-    "contentHash": "baf020c79ed072442189639f160518ed68cd70728b9c1644dc772783ef3c0797",
-    "status": "VERIFIED",
-    "promotedRulesCount": 2,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-9ZCY",
     "timestamp": "2026-12-18T08:02:16.258Z",
     "repository": "aleo-labs-protocol/snarkOS",
@@ -7490,6 +7445,51 @@
     "repository": "rqlite/rqlite",
     "learningId": "learn-github-rqlite-rqlite",
     "contentHash": "111552d5ece3c4e0d218983817923187c9e784470754ede08187beac1c7da8f4",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-L00R",
+    "timestamp": "2026-12-20T06:22:12.315Z",
+    "repository": "black-forest-labs/flux-3-image-klein-comfy",
+    "learningId": "learn-huggingface-black-forest-labs-flux-3-image-klein-comfy",
+    "contentHash": "d8820baa3d3e8820c66e06081bd126c0a93697e5aabab0520204b0e758ef8340",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-L1JZ",
+    "timestamp": "2026-12-20T06:22:14.303Z",
+    "repository": "transact-rs/sqlx",
+    "learningId": "learn-github-transact-rs-sqlx",
+    "contentHash": "e378afb66b651dee2a0761354a0a457f7a713bb27d9efd7d1d5bc5589a678339",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-LBAI",
+    "timestamp": "2026-12-20T06:22:26.922Z",
+    "repository": "apple/foundationdb",
+    "learningId": "learn-github-apple-foundationdb",
+    "contentHash": "d3c5d1402ff5e399e1414a56d6d43c44ffe5cf1cafdf03ae70f0099a8d114ca9",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

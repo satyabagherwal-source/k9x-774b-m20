@@ -1575,8 +1575,8 @@
     "sourceUrl": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy",
     "sourceVersion": "hf-black-forest-labs-flux-3-image-klein-comfy",
     "license": "Open-Source",
-    "contentHash": "5942b2b6b9f5be7f7c5e24ba9816bb34c3588e9f4adca6cf7d18a56536b36aaf",
-    "lastHarvestedAt": "2026-12-14T15:03:54.340Z",
+    "contentHash": "d8820baa3d3e8820c66e06081bd126c0a93697e5aabab0520204b0e758ef8340",
+    "lastHarvestedAt": "2026-12-20T06:22:12.321Z",
     "learningId": "learn-huggingface-black-forest-labs-flux-3-image-klein-comfy"
   },
   "dayuanjiang-next-ai-draw-io": {
@@ -4973,10 +4973,10 @@
     "repository": "apple/foundationdb",
     "platform": "github",
     "sourceUrl": "https://github.com/apple/foundationdb",
-    "sourceVersion": "7f3bced6",
+    "sourceVersion": "577ef21a",
     "license": "Apache-2.0",
-    "contentHash": "8b7f83dfefecb30b54f69c654d08a2567f175b62f70a43661d766a01a91e5d74",
-    "lastHarvestedAt": "2026-12-19T00:28:46.411Z",
+    "contentHash": "d3c5d1402ff5e399e1414a56d6d43c44ffe5cf1cafdf03ae70f0099a8d114ca9",
+    "lastHarvestedAt": "2026-12-20T06:22:26.928Z",
     "learningId": "learn-github-apple-foundationdb"
   },
   "kucherenko-jscpd": {
@@ -5283,10 +5283,10 @@
     "repository": "transact-rs/sqlx",
     "platform": "github",
     "sourceUrl": "https://github.com/transact-rs/sqlx",
-    "sourceVersion": "9cd6ec4b",
+    "sourceVersion": "0e56a91b",
     "license": "Apache-2.0",
-    "contentHash": "5ab4ef85b8618bbf1ec951a91b86dfaa574947368c7d72a4359745ba1f88938d",
-    "lastHarvestedAt": "2026-12-18T15:15:44.484Z",
+    "contentHash": "e378afb66b651dee2a0761354a0a457f7a713bb27d9efd7d1d5bc5589a678339",
+    "lastHarvestedAt": "2026-12-20T06:22:14.309Z",
     "learningId": "learn-github-transact-rs-sqlx"
   },
   "bergside-typeui": {

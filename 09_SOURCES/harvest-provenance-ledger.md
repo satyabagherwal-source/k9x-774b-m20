@@ -20573,3 +20573,7 @@ Every entry in this ledger must capture:
 | `learn-github-apache-shardingsphere` | `https://github.com/apache/shardingsphere` | `8aeecc15` | Multi-dimensional audit evidence | 2026-12-20T05:56:49.991Z |
 | `learn-huggingface-meta-models-muse-spark-open-816b-a42b` | `https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B` | `hf-meta-mo` | Multi-dimensional audit evidence | 2026-12-20T06:09:25.936Z |
 | `learn-github-rqlite-rqlite` | `https://github.com/rqlite/rqlite` | `1a31abd0` | Multi-dimensional audit evidence | 2026-12-20T06:09:41.350Z |
+| `learn-huggingface-black-forest-labs-flux-3-image-klein-comfy` | `https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy` | `hf-black-f` | Multi-dimensional audit evidence | 2026-12-20T06:22:12.321Z |
+| `learn-github-transact-rs-sqlx` | `https://github.com/transact-rs/sqlx` | `0e56a91b` | Multi-dimensional audit evidence | 2026-12-20T06:22:14.309Z |
+| `learn-github-apple-foundationdb` | `https://github.com/apple/foundationdb` | `577ef21a` | Multi-dimensional audit evidence | 2026-12-20T06:22:26.928Z |
+| `learn-dom-l-5596fb09` | `project://apple-foundationdb` | `577ef21a` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apple-foundationdb-learnings.md` | 2026-12-20T06:23:01.590Z |

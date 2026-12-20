@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-20T06:09:52.623Z",
-  "total_records": 4502,
+  "last_updated": "2026-12-20T06:23:02.798Z",
+  "total_records": 4503,
   "domains": {
     "A": {
       "total": 53,
@@ -4485,7 +4485,7 @@
       ]
     },
     "L": {
-      "total": 76,
+      "total": 77,
       "record_ids": [
         "DOM-L-1B851132",
         "DOM-L-80D1F65C",
@@ -4562,7 +4562,8 @@
         "domain_intelligence-deployment-operations-intelligence-k3s-io-k3s-learnings-core-invariants",
         "DOM-L-FE3E60C6",
         "DOM-L-2E1648BD",
-        "DOM-L-B784F369"
+        "DOM-L-B784F369",
+        "DOM-L-5596FB09"
       ]
     },
     "M": {
@@ -18526,8 +18527,8 @@
       "title": "Quality & Verification Intelligence: apple/foundationdb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-apple-foundationdb-quality-verification-intelligence-apple-foundationdb-core-inv.md",
       "repository": "apple/foundationdb",
-      "content_hash": "069c4cd6f2ac1021bc4a2b7cd3cac7a4360309cefad459be9854b3666dca3b18",
-      "created_at": "2026-12-19T00:28:47.330Z"
+      "content_hash": "44b95a0c9f03f8952f1845a3210d4cbb6b8e1275249b163ddf7261706b1e9cf0",
+      "created_at": "2026-12-20T06:22:27.593Z"
     },
     "DOM-F-0C4992D6": {
       "record_id": "DOM-F-0C4992D6",
@@ -18628,8 +18629,8 @@
       "title": "Quality & Verification Intelligence: apple-foundationdb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-apple-foundationdb-learnings-quality-verification-intelligence-apple-foundationd.md",
       "repository": "apple-foundationdb-learnings",
-      "content_hash": "17d78bdf2de7d5698b8953fb0b796c6d8f9bae48b8afc25224582a032483998c",
-      "created_at": "2026-12-19T00:28:53.777Z"
+      "content_hash": "a38b8c7f36b3811541fd5417802f005ad062fabd98c18db43802c393e2bd4a3c",
+      "created_at": "2026-12-20T06:23:02.798Z"
     },
     "domain_intelligence-research-knowledge-intelligence-baai-bge-large-en-v1-5-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-baai-bge-large-en-v1-5-core-invariants",
@@ -21932,8 +21933,8 @@
       "title": "Research & Knowledge Intelligence: black-forest-labs/flux-3-image-klein-comfy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-black-forest-labs-flux-3-image-klein-comfy-research-knowledge-intelligence-bl.md",
       "repository": "black-forest-labs/flux-3-image-klein-comfy",
-      "content_hash": "3fc7d13d4b19c642e9172071e114160e86e0ce1fe6e5139890e9874fee7a5b9c",
-      "created_at": "2026-12-14T15:03:54.696Z"
+      "content_hash": "39707cc8aa8639102ad9dd50b5791c08b1d8559c94a8982c2dd83f9115ff2631",
+      "created_at": "2026-12-20T06:22:12.698Z"
     },
     "domain_intelligence-architecture-intelligence-kuddev-pebrel-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-kuddev-pebrel-core-invariants",
@@ -22001,8 +22002,8 @@
       "title": "Research & Knowledge Intelligence: hf-black-forest-labs-flux-3-image-klein-comfy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-black-forest-labs-flux-3-image-klein-comfy-learnings-research-knowledge-intel.md",
       "repository": "hf-black-forest-labs-flux-3-image-klein-comfy-learnings",
-      "content_hash": "27910d26a9fa0a1efba4274b3271f2a507cd9acdde10f2b3bfd8cddddcb6a52b",
-      "created_at": "2026-12-14T15:04:17.029Z"
+      "content_hash": "fb0f53730783e587ac0ff577bc7c972fc1c275f2bf99e39879d8b6eb8c727dbd",
+      "created_at": "2026-12-20T06:22:32.726Z"
     },
     "domain_intelligence-architecture-intelligence-zeronsh-zeron-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zeronsh-zeron-core-invariants",
@@ -28710,8 +28711,8 @@
       "title": "Technical Construction Intelligence: transact-rs/sqlx Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-transact-rs-sqlx-technical-construction-intelligence-transact-rs-sqlx-core-invar.md",
       "repository": "transact-rs/sqlx",
-      "content_hash": "e8e1bb1da3d5294a747d1c0bec1d0753c347d20d6631847a82e1eaf6662dfb6e",
-      "created_at": "2026-12-18T15:15:45.431Z"
+      "content_hash": "aef486a10c5c00f63c35086e79d19e639c57e8c0b03b6bab377349b4d88445f5",
+      "created_at": "2026-12-20T06:22:14.996Z"
     },
     "domain_intelligence-technical-construction-intelligence-transact-rs-sqlx-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-transact-rs-sqlx-learnings-core-invariants",
@@ -28719,8 +28720,8 @@
       "title": "Technical Construction Intelligence: transact-rs-sqlx-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-transact-rs-sqlx-learnings-technical-construction-intelligence-transact-rs-sqlx-.md",
       "repository": "transact-rs-sqlx-learnings",
-      "content_hash": "73bfe6249ce5df3235535bc903ac8ba6d616459610f26793751ce47db15fd795",
-      "created_at": "2026-12-18T15:15:57.653Z"
+      "content_hash": "9e4fb5704fb842f5db06a0462ec5f330efca0ab41320eca2ebddb9a7008030a7",
+      "created_at": "2026-12-20T06:22:31.783Z"
     },
     "domain_intelligence-quality-verification-intelligence-appwrite-appwrite-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-appwrite-appwrite-core-invariants",
@@ -80911,6 +80912,48 @@
       "repository": "zseven-w-op-studio-learnings",
       "content_hash": "0fbe9b54244bd7a847df871741a9f599ad1bbe1f29042560bd8a96b818284dae",
       "created_at": "2026-12-20T04:31:05.939Z"
+    },
+    "DOM-L-5596FB09": {
+      "record_id": "DOM-L-5596FB09",
+      "domain_letter": "L",
+      "domain_id": "deployment_operations",
+      "domain_name": "Deployment & Operations Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "Preserve active 7.4 partitioned backup mode after upgrade",
+      "content": "When implementing operations in `fdbbackup/backup.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apple/foundationdb. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "efe61bd04df4edc0958a3e2f14d1b0ce196630528451209299934a607e02884f",
+      "summary": "Prevents defects observed in production commit `577ef21a`: Preserve active 7.4 partitioned backup mode after upgrade. Unvalidated execution  -> When implementing operations in `fdbbackup/backup.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and mem",
+      "provenance": {
+        "source_uri": "project://apple-foundationdb/apple-foundationdb-learnings.md",
+        "source_version": "577ef21a",
+        "observed_at": "2026-12-20T06:22:25.244Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (apple-foundationdb)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of apple-foundationdb"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.9,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-20T06:23:01.530Z"
     }
   }
 }

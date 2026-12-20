@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-18T15:15:56.988Z",
+  "timestamp": "2026-12-20T06:22:31.279Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-transact-rs-sqlx-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [transact-rs-sqlx-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-18T15:15:56.988Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-20T06:22:31.279Z`  
 > **Learning ID**: `LEARN-EVO-transact-rs-sqlx-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/transact-rs-sqlx-learnings.md`  
 > **Source**: github ([https://github.com/transact-rs/sqlx](https://github.com/transact-rs/sqlx))  
-> **Source Version**: `9cd6ec4b`  
+> **Source Version**: `0e56a91b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T15:15:42.250Z  
+> **Timestamp**: 2026-12-20T06:22:12.530Z  
 > **Learning ID**: `learn-github-transact-rs-sqlx`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/transact-rs-sqlx-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/transact-rs/sqlx](https://github.com/transact-rs/sqlx))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T15:15:42.243Z  
+> **Harvest Timestamp**: 2026-12-20T06:22:12.525Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: 🧰 The Rust SQL Toolkit. An async, pure Rust SQL crate featuring compile-time checked queries without a DSL. Supports PostgreSQL, MySQL, and SQLite.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 17886 stars
+- **Stars / Engagement**: 17884 stars
 
 ---
 
@@ -1006,309 +1006,191 @@ impl FromStr for AnyKind {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9cd6ec4b` (2026-12-18)
-**Commit Message**: doc: add sponsors link to README
+### Incident Patch 1: `0e56a91b` (2026-12-18)
+**Commit Message**: fix(migrate): release the migration lock when a migration fails (#4539)
 
-Updated GitHub Actions links and sponsorship information.
+* fix(migrate): release the migration lock when a migration fails
 
-**File**: `README.md` (modified, +7/-4)
+* test(migrate): cover lock release when a migration fails in apply
+
+**File**: `sqlx-core/src/migrate/migrator.rs` (modified, +39/-12)
 ```diff
-@@ -9,8 +9,8 @@
- 
- <div align="center">
-   <!-- Github Actions -->
--  <a href="https://github.com/launchbadge/sqlx/actions/workflows/sqlx.yml?query=branch%3Amain">
--    <img src="https://img.shields.io/github/actions/workflow/status/launchbadge/sqlx/sqlx.yml?branch=main&style=flat-square" alt="actions status" /></a>
-+  <a href="https://github.com/transact-rs/sqlx/actions/workflows/sqlx.yml?query=branch%3Amain">
-+    <img src="https://img.shields.io/github/actions/workflow/status/transact-rs/sqlx/sqlx.yml?branch=main&style=flat-square" alt="actions status" /></a>
-   <!-- Version -->
-   <a href="https://crates.io/crates/sqlx">
-     <img src="https://img.shields.io/crates/v/sqlx.svg?style=flat-square"
-@@ -41,7 +41,7 @@
-       Docs
-     </a>
-     <span> | </span>
--    <a href="https://github.com/launchbadge/sqlx/wiki/Ecosystem">
-+    <a href="https://github.com/transact-rs/sqlx/wiki/Ecosystem">
-       Ecosystem
-     </a>    
-     <span> | </span>
-@@ -54,7 +54,10 @@
- <br />
- 
- <div align="center">
--  <small>Built with ❤️ by <a href="https://launchbadge.com">The LaunchBadge team</a></small>
-+  <small>
-+      Want to support the project? <a href="https://github.com/sponsors/transact-rs/">Check out our GitHub Sponsors</a>!
-+      For details, <a href="https://github.com/transact-rs/sqlx/discussions/4596">read the announcement post</a>.
-+  </small>
- </div>
- 
- <br />
-```
-
----
-
-### Incident Patch 2: `8db5da57` (2026-12-17)
-**Commit Message**: Open per-query tracing span in QueryLogger (#4270)
-
-QueryLogger now opens a hardcoded INFO-level `db.query` span in `new()`
-that closes on drop, with field names following the OTel database span
-semantic conventions (`db.system.name`, `db.query.text`,
-`db.response.returned_rows`, `db.response.affected_rows`,
-`otel.kind = "client"`). The existing close-time event is emitted inside
-the span via `Span::in_scope` so callers get both — the span for OTel
-correlation, the event for the existing `rows_affected`/`elapsed_secs`
-fields under whatever level `LogSettings` configures.
-
-`QueryLogger::new` keeps its old signature; drivers attach the system
-name via the additive `with_db_system_name` builder, which records the
-`db.system.name` attribute on the already-open span.
-
-QueryLogger stores `Span`, not `EnteredSpan`, so it stays `Send` across
-the postgres/mysql `try_stream!` paths that broke #3176. A small
-`InstrumentedStream` wrapper (using `pin-project-lite`, already present
-transitively via the async runtimes) enters the span on each `poll_next`
-and drops the guard before returning, so no guard is held across an
-await. SQLite's synchronous `Iterator` path just relies on the
-close-event i
-
-**File**: `sqlx-core/Cargo.toml` (modified, +1/-0)
-```diff
-@@ -95,6 +95,7 @@ futures-util = { version = "0.3.32", default-features = false, features = ["allo
- log = { version = "0.4.18", default-features = false }
- memchr = { version = "2.5.0", default-features = false }
- percent-encoding = "2.3.0"
-+pin-project-lite = "0.2.13"
- serde = { version = "1.0.219", features = ["derive", "rc"], optional = true }
- serde_json = { version = "1.0.142", features = ["raw_value"], optional = true }
- toml = { version = "0.8.16", optional = true }
-```
-
-**File**: `sqlx-core/src/logger.rs` (modified, +283/-32)
-```diff
-@@ -1,6 +1,12 @@
- use crate::{connection::LogSettings, sql_str::SqlStr};
-+use std::pin::Pin;
-+use std::task::{Context, Poll};
- use std::time::Instant;
- 
-+use futures_core::Stream;
-+use pin_project_lite::pin_project;
-+use tracing::Span;
-+
- // Yes these look silly. `tracing` doesn't currently support dynamic levels
- // https://github.com/tokio-rs/tracing/issues/372
- #[doc(hidden)]
-@@ -66,19 +72,58 @@ pub struct QueryLogger {
-     rows_affected: u64,
-     start: Instant,
-     settings: LogSettings,
-+    span: Span,
- }
- 
- impl QueryLogger {
-     pub fn new(sql: SqlStr, settings: LogSettings) -> Self {
-+        // Hardcoded INFO level per maintainer review of #3313: libraries should pick a
-+        // level and let consumers filter via `EnvFilter`. Field names follow the OTel
-+        // database span semantic conventions
-+        // (https://opentelemetry.io/docs/specs/semconv/database/database-spans/).
-+        // `otel.kind = "client"` is the magic field that `tracing-opentelemetry` reads
-+        // to set the exported `SpanKind`. `db.system.name` is declared empty here and
-+        // filled in by drivers via `with_db_system_name`, so adding the field doesn't
-+        // force a signature break on `QueryLogger::new`.
-+        let summary = parse_query_summary(sql.as_str());
-+        let operation = summary
-+            .split_whitespace()
-+            .next()
-+            .map(str::to_owned)
-+            .unwrap_or_default();
-+        let span = tracing::info_span!(
-+            target: "sqlx::query",
-+            "db.query",
-+            "db.system.name" = tracing::field::Empty,
-+            "db.operation.name" = operation,
-+            "db.query.summary" = summary,
-+            "db.query.text" = sql.as_str(),
-+            "db.response.returned_rows" = tracing::field::Empty,
-+            "db.response.affected_rows" = tracing::field::Empty,
-+            "otel.kind" = "client",
-+        );
-+
-         Self {
-             sql,
-             rows_returned: 0,
-             rows_affected: 0,
-             start: Instant::now(),
-             settings,
-+            span,
+@@ -238,6 +238,28 @@ impl Migrator {
+             conn.lock().await?;
          }
-     }
  
-+    /// Records the OTel `db.system.name` attribute on the query span.
-+    ///
-+    /// Drivers should call this with their canonical OTel system identifier
-+    /// (`"postgresql"`, `"mysql"`, `"sqlite"`, etc. — see the OTel database span
-+    /// semantic conventions). Separate from `new` so adding the field doesn't break
-+    /// callers that construct `QueryLogger` directly.
-+    pub fn with_db_system_name(self, name: &'static str) -> Self {
-+        self.span.record("db.system.name", name);
-+        self
++        let result = self.run_locked(target, conn, skip).await;
++
++        // unlock the migrator to allow other migrators to run,
++        // whether or not the migrations succeeded
++        if self.locking {
++            let unlocked = conn.unlock().await;
++            result?;
++            return unlocked;
++        }
++
++        result
 +    }
 +
-     pub fn increment_rows_returned(&mut self) {
-         self.rows_returned += 1;
-     }
-@@ -91,9 +136,25 @@ impl QueryLogger {
-         &self.sql
++    async fn run_locked<C>(
++        &self,
++        target: Option<i64>,
++        conn: &mut C,
++        skip: bool,
++    ) -> Result<(), MigrateError>
++    where
++        C: Migrate,
++    {
+         for schema_name in self.create_schemas.iter() {
+             conn.create_schema_if_not_exists(schema_name).await?;
+         }
+@@ -285,12 +307,6 @@ impl Migrator {
+             }
+         }
+ 
+-        // unlock the migrator to allow other migrators to run
+-        // but do nothing as we already migrated
+-        if self.locking {
+-            conn.unlock().await?;
+-        }
+-
+         Ok(())
      }
  
-+    /// Clone the span attached to this query.
-+    ///
-+    /// Use with [`InstrumentedStream`] (or `Future::instrument` for plain futures) to
-+    /// attribute child events emitted during query execution to the query's span. The
-+    /// `Span` is `Send`; never store an `EnteredSpan` here (see #3176).
-+    pub fn span(&self) -> Span {
-+        self.span.clone()
+@@ -323,6 +339,23 @@ impl Migrator {
+             conn.lock().await?;
+         }
+ 
++        let result = self.undo_locked(&mut *conn, target).await;
++
++        // unlock the migrator to allow other migrators to run,
++        // whether or not the migrations succeeded
++        if self.locking {
++            let unlocked = conn.unlock().await;
++            result?;
++            return unlocked;
++        }
++
++        result
 +    }
 +
-     pub fn finish(&self) {
-         let elapsed = self.start.elapsed();
++    async fn undo_locked<C>(&self, conn: &mut C, target: i64) -> Result<(), MigrateError>
++    where
++        C: Migrate,
++    {
+         // creates [_migrations] table only if needed
+         // eventually this will likely migrate previous versions of the table
+         conn.ensure_migrations_table(&self.table_name).await?;
+@@ -350,12 +383,6 @@ impl Migrator {
+             conn.revert(&self.table_name, migration).await?;
+         }
  
-+        // Record the per-query result counts on the span before it closes so OTel
-+        // exporters see them as span attributes.
-+        self.span
-+            .record("db.response.returned_rows", self.rows_returned);
-+        self.span
-+            .record("db.response.affected_rows", self.rows_affected);
-+
-         let was_slow = elapsed >= self.settings.slow_statements_duration;
- 
-         let lvl = if was_slow {
-@@ -117,38 +178,43 @@ impl QueryLogger {
-                     String::new()
-                 };
- 
--                if was_slow {
--                    private_tracing_dynamic_event!(
--                        target: "sqlx::query",
--                        tracing_level,
--                        summary,
--                        db.statement = sql,
--                        rows_affected = self.rows_affected,
--                        rows_returned = self.rows_returned,
--                        // Human-friendly - includes units (usually ms). Also kept for backward compatibility
--                        ?elapsed,
--                        // Search friendly - numeric
--                        elapsed_secs = elapsed.as_secs_f64(),
--                        // When logging to JSON, one can trigger alerts from the presence of this field.
--                        slow_threshold=?self.settings.slow_statements_duration,
--                        // Make sure to use "slow" in the message as that's likely
--                        // what people will grep for.
--                        "slow statement: execution time exceeded alert threshold"
--                    );
--                } else {
--                    private_tracing_dynamic_event!(
--                        target: "sqlx::query",
--                        t
-```
-
-**File**: `sqlx-mysql/src/connection/executor.rs` (modified, +8/-4)
-```diff
-@@ -4,7 +4,7 @@ use crate::error::Error;
- use crate::executor::{Execute, Executor};
- use crate::ext::ustr::UStr;
- use crate::io::MySqlBufExt;
--use crate::logger::QueryLogger;
-+use crate::logger::{InstrumentedStream, QueryLogger};
- use crate::protocol::response::Status;
- use crate::protocol::statement::{
-     BinaryRow, Execute as StatementExecute, Prepare, PrepareOk, StmtClose,
-@@ -107,12 +107,14 @@ impl MySqlConnection {
-         persistent: bool,
-     ) -> Result<impl Stream<Item = Result<Either<MySqlQueryResult, MySqlRow>, Error>> + 'e, Error>
-     {
--        let mut logger = QueryLogger::new(sql, self.inner.log_settings.clone());
-+        let mut logger =
-+            QueryLogger::new(sql, self.inner.log_settings.clone()).with_db_system_name("mysql");
-+        let span = logger.span();
- 
-         self.inner.stream.wait_until_ready().await?;
-         self.inner.stream.waiting.push_back(Waiting::Result);
- 
--        Ok(try_stream! {
-+        let stream = try_stream! {
-         let sql = logger.sql().as_str();
- 
-             // make a slot for the shared column data
-@@ -266,7 +268,9 @@ impl MySqlConnection {
-                     r#yield!(v);
-                 }
-             }
--        })
-+        };
-+
-+        Ok(InstrumentedStream::new(stream, span))
+-        // unlock the migrator to allow other migrators to run
+-        // but do nothing as we already migrated
+-        if self.locking {
+-            conn.unlock().await?;
+-        }
+-
+         Ok(())
      }
  }
- 
 ```
 
-**File**: `sqlx-postgres/src/connection/executor.rs` (modified, +8/-4)
+**File**: `tests/postgres/migrate.rs` (modified, +77/-1)
 ```diff
-@@ -1,7 +1,7 @@
- use crate::error::Error;
- use crate::executor::{Execute, Executor};
- use crate::io::{PortalId, StatementId};
--use crate::logger::QueryLogger;
-+use crate::logger::{InstrumentedStream, QueryLogger};
- use crate::message::{
-     self, BackendMessageFormat, Bind, Close, CommandComplete, DataRow, ParameterDescription, Parse,
-     ParseComplete, RowDescription,
-@@ -313,7 +313,9 @@ impl PgConnection {
-         persistent: bool,
-         metadata_opt: Option<Arc<PgStatementMetadata>>,
-     ) -> Result<impl Stream<Item = Result<Either<PgQueryResult, PgRow>, Error>> + 'e, Error> {
--        let mut logger = QueryLogger::new(query, self.inner.log_settings.clone());
-+        let mut logger = QueryLogger::new(query, self.inner.log_settings.clone())
-+            .with_db_system_name("postgresql");
-+        let span = logger.span();
-         let sql = logger.sql().as_str();
+@@ -1,8 +1,9 @@
+-use sqlx::migrate::Migrator;
++use sqlx::migrate::{Migration, MigrationType, Migrator};
+ use sqlx::pool::PoolConnection;
+ use sqlx::postgres::{PgConnection, Postgres};
+ use sqlx::Executor;
+ use sqlx::Row;
++use sqlx::SqlSafeStr;
+ use std::path::Path;
  
-         // before we continue, wait until we are "ready" to accept more queries
-@@ -357,7 +359,7 @@ impl PgConnection {
-             }
-         };
- 
--        Ok(try_stream! {
-+        let stream = try_stream! {
-             loop {
-                 match message.format {
-                     BackendMessageFormat::BindComplete
-@@ -437,7 +439,9 @@ impl PgConnection {
-             }
- 
-             Ok(())
--        })
-+        };
-+
-+        Ok(InstrumentedStream::new(stream, span))
-     }
+ #[sqlx::test(migrations = false)]
+@@ -27,6 +28,81 @@ async fn simple(mut conn: PoolConnection<Postgres>) -> anyhow::Result<()> {
+     Ok(())
  }
  
-```
-
-**File**: `sqlx-sqlite/src/connection/execute.rs` (modified, +1/-1)
-```diff
-@@ -29,7 +29,7 @@ pub(crate) fn iter(
-     // fetch the cached statement or allocate a new one
-     let statement = conn.statements.get(query.as_str(), persistent)?;
- 
--    let logger = QueryLogger::new(query, conn.log_settings.clone());
-+    let logger = QueryLogger::new(query, conn.log_settings.clone()).with_db_system_name("sqlite");
- 
-     Ok(ExecuteIter {
-         handle: &mut conn.handle,
++async fn advisory_locks_held(conn: &mut PgConnection) -> anyhow::Result<i64> {
++    let held = sqlx::query_scalar(
++        "SELECT count(*) FROM pg_locks WHERE locktype = 'advisory' AND granted \
++         AND database = (SELECT oid FROM pg_database WHERE datname = current_database())",
++    )
++    .fetch_one(conn)
++    .await?;
++
++    Ok(held)
++}
++
++#[sqlx::test(migrations = false)]
++async fn run_releases_lock_on_error(mut conn: PoolConnection<Postgres>) -> anyhow::Result<()> {
++    clean_up(&mut conn).await?;
++
++    let simple = Migrator::new(Path::new("tests/postgres/migrations_simple")).await?;
++    let reversible = Migrator::new(Path::new("tests/postgres/migrations_reversible")).await?;
++
++    simple.run(&mut conn).await?;
++
++    // the applied migrations of `simple` are unknown to `reversible`
++    reversible
++        .run(&mut conn)
++        .await
++        .expect_err("migrator with missing migrations should fail");
++
++    assert_eq!(advisory_locks_held(&mut conn).await?, 0);
++
++    Ok(())
++}
++
++#[sqlx::test(migrations = false)]
++async fn run_releases_lock_on_failed_migration(
++    mut conn: PoolConnection<Postgres>,
++) -> anyhow::Result<()> {
++    clean_up(&mut conn).await?;
++
++    let failing = Migrator::with_migrations(vec![Migration::new(
++        1,
++        "fail".into(),
++        MigrationType::Simple,
++        "SELECT * FROM table_that_does_not_exist".into_sql_str(),
++        false,
++    )]);
++
++    failing
++        .run(&mut conn)
++        .await
++        .expect_err("failing migration should fail");
++
++    assert_eq!(advisory_locks_held(&mut conn).await?, 0);
++
++    Ok(())
++}
++
++#[sqlx::test(migrations = false)]
++async fn undo_releases_lock_on_error(mut conn: PoolConnection<Postgres>) -> anyhow::Result<()> {
++    clean_up(&mut conn).await?;
++
++    let simple = Migrator::new(Path::new("tests/postgres/migrations_simple")).await?;
++    let reversible = Migrator::new(Path::new("tests/postgres/migrations_reversible")).await?;
++
++    reversible.run(&mut conn).await?;
++
++    // the applied migrations of `reversible` are unknown to `simple`
++    simple
++        .undo(&mut conn, 0)
++        .await
++        .expect_err("migrator with missing migrations should fail");
++
++    assert_eq!(advisory_locks_held(&mut conn).await?, 0);
++
++    Ok(())
++}
++
+ #[sqlx::test(migrations = false)]
+ async fn reversible(mut conn: PoolConnection<Postgres>) -> anyhow::Result<()> {
+     clean_up(&mut conn).await?;
 ```
 
 #### Recent Merged Pull Requests:
@@ -1337,40 +1219,80 @@ close-event i
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. doc: add sponsors link to README
+## X. migrate): release the migration lock when a migration fails
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in transact-rs/sqlx. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `sqlx-core/src/migrate/migrator.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in transact-rs/sqlx. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9cd6ec4b`: doc: add sponsors link to README. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0e56a91b`: migrate): release the migration lock when a migration fails. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `sqlx-core/src/migrate/migrator.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  <a href="https://github.com/transact-rs/sqlx/actions/workflows/sqlx.yml?query=branch%3Amain">
-    <img src="https://img.shields.io/github/actions/workflow/status/transact-rs/sqlx/sqlx.yml?branch=main&style=flat-square" alt="actions status" /></a>
-    <a href="https://github.com/transact-rs/sqlx/wiki/Ecosystem">
-  <small>
-      Want to support the project? <a href="https://github.com/sponsors/transact-rs/">Check out our GitHub Sponsors</a>!
-      For details, <a href="https://github.com/transact-rs/sqlx/discussions/4596">read the announcement post</a>.
-  </small>
+        let result = self.run_locked(target, conn, skip).await;
+
+        // unlock the migrator to allow other migrators to run,
+        // whether or not the migrations succeeded
+        if self.locking {
+            let unlocked = conn.unlock().await;
+            result?;
+            return unlocked;
+        }
+
+        result
+    }
+
+    async fn run_locked<C>(
+        &self,
+        target: Option<i64>,
+        conn: &mut C,
+        skip: bool,
+    ) -> Result<(), MigrateError>
+    where
+        C: Migrate,
+    {
+        let result = self.undo_locked(&mut *conn, target).await;
+
+        // unlock the migrator to allow other migrators to run,
+        // whether or not the migrations succeeded
+        if self.locking {
+            let unlocked = conn.unlock().await;
+            result?;
+            return unlocked;
+        }
+
+        result
+    }
+
+    async fn undo_locked<C>(&self, conn: &mut C, target: i64) -> Result<(), MigrateError>
+    where
+        C: Migrate,
+    {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-  <a href="https://github.com/launchbadge/sqlx/actions/workflows/sqlx.yml?query=branch%3Amain">
-    <img src="https://img.shields.io/github/actions/workflow/status/launchbadge/sqlx/sqlx.yml?branch=main&style=flat-square" alt="actions status" /></a>
-    <a href="https://github.com/launchbadge/sqlx/wiki/Ecosystem">
-  <small>Built with ❤️ by <a href="https://launchbadge.com">The LaunchBadge team</a></small>
+        // unlock the migrator to allow other migrators to run
+        // but do nothing as we already migrated
+        if self.locking {
+            conn.unlock().await?;
+        }
+
+        // unlock the migrator to allow other migrators to run
+        // but do nothing as we already migrated
+        if self.locking {
+            conn.unlock().await?;
+        }
+
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9cd6ec4b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0e56a91b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-19T00:28:53.090Z",
+  "timestamp": "2026-12-20T06:23:02.284Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-apple-foundationdb-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [apple-foundationdb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-19T00:28:53.090Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-20T06:23:02.284Z`  
 > **Learning ID**: `LEARN-EVO-apple-foundationdb-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 72%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 74%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from apple-foundationdb-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apple-foundationdb-learnings.md`  
 > **Source**: github ([https://github.com/apple/foundationdb](https://github.com/apple/foundationdb))  
-> **Source Version**: `7f3bced6`  
+> **Source Version**: `577ef21a`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T00:28:44.205Z  
+> **Timestamp**: 2026-12-20T06:22:25.244Z  
 > **Learning ID**: `learn-github-apple-foundationdb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apple-foundationdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apple/foundationdb](https://github.com/apple/foundationdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T00:28:44.198Z  
+> **Harvest Timestamp**: 2026-12-20T06:22:25.239Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: FoundationDB - the open source, distributed, transactional key-value store
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 16942 stars
+- **Stars / Engagement**: 16945 stars
 
 ---
 
@@ -1978,218 +1978,449 @@ constexpr std::string_view to_string(WaitState st) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6be21932` (2026-12-17)
-**Commit Message**: Write TraceEvents before co_await where coroutine conversions delayed them (#14883)
+### Incident Patch 1: `577ef21a` (2026-12-19)
+**Commit Message**: Preserve active 7.4 partitioned backup mode after upgrade (#14706)
 
-A TraceEvent is written when it is destroyed. In a Flow actor, a non-state
-local was destroyed at the wait(), so these events were written before
-waiting. Since the coroutine conversions, they stay in scope across co_await
-and are written only when their scope ends:
-- RESTClient and the HTTP proxy CONNECT retry write their failure warning
-  after the retry backoff, though the code says "Log the delay then wait."
-- dataDistributionRelocator writes RelocateShardHasDestination when the
-  relocation finishes instead of when the destination is chosen.
-- DDTeamCollection's ServerStatus and the Performance and VersionStamp
-  workloads have the same pattern.
+A partitioned backup started on 7.4 has no mutationLogType key: 7.4 recorded
+the mode in two separate keys, partitionedLogEnabled (the request) and
+backupWorkerEnabled (set when workers register the backup's UID). After an
+upgrade the new client read the missing key as DEFAULT, so it computed the
+latest restorable version from the dispatch cursor instead of the worker-saved
+version (reporting a point that may not be restorable) and could schedule
+ordinary log copies for a backup whose logs the workers write.
 
-Call log() once each event's details are added, and describe the pattern in
-design/coroutines.md. Follow-up to #14853.
+BackupConfig::getMutationLogType now returns an explicit mode when present,
+including the manually written tuple integer 1 (bytes 15 01). When the key is
+absent it follows the 7.4 rule: PARTITIONED_LOG only if both legacy flags are
+true for this backup UID, otherwise DEFAULT. Every reader of a backup's log
+type goes through it: dispatch, start, restorable-version calculation, status,
+abort/discontinue, the log-gap check and the fdbbackup listing. The reader
+leaves the metadata untouched, so existing manual repairs can stay in place.
+It cannot repair missing logs or undo tasks that were already queued.
 
-**File**: `design/coroutines.md` (modified, +6/-0)
+Tests: 
+
+**File**: `fdbbackup/backup.cpp` (modified, +1/-1)
 ```diff
-@@ -291,6 +291,12 @@ Coroutine locals follow normal C++ scoping rules. A local remains alive across s
- For objects such as lock releasers, make sure that this is the intended lifetime: retaining a lock across a wait
- can block other work, while leaving a scope releases it.
+@@ -1449,7 +1449,7 @@ AsyncResult<std::string> getLayerStatus(Reference<ReadYourWritesTransaction> tr,
+ 			tagStates.push_back(config.stateEnum().getOrThrow(tr, snapshot));
+ 			tagRangeBytes.push_back(config.rangeBytesWritten().getD(tr, snapshot, 0));
+ 			tagLogBytes.push_back(config.logBytesWritten().getD(tr, snapshot, 0));
+-			tagMutationLogTypes.push_back(config.mutationLogType().getD(tr, snapshot, MutationLogType::DEFAULT));
++			tagMutationLogTypes.push_back(config.getMutationLogType(tr, snapshot));
+ 			tagContainerValues.push_back(tr->get(config.backupContainer().key, snapshot));
+ 			tagLastRestorableVersions.push_back(fba.getLastRestorable(tr, StringRef(tag->tagName), snapshot));
+ 		}
+```
+
+**File**: `fdbclient/FileBackupAgent.cpp` (modified, +37/-23)
+```diff
+@@ -371,6 +371,24 @@ KeyBackedTag::KeyBackedTag(std::string tagName, StringRef tagMapPrefix)
+   : KeyBackedProperty<UidAndAbortedFlagT>(TagUidMap(tagMapPrefix).getProperty(tagName)), tagName(tagName),
+     tagMapPrefix(tagMapPrefix) {}
  
-+The same applies to `TraceEvent`, which is written when it is destroyed. A named event that is still in scope at
-+a `co_await` is written only after the wait, and stamped with that later time. In a Flow actor, a non-`state`
-+local was destroyed at the `wait()`, so converting an actor can change when its events are written without any
-+visible change to the code. Call `log()` once the event's details are added, or end its scope before the
-+`co_await`, unless the event is meant to cover the wait.
++Future<MutationLogType> BackupConfig::getMutationLogType(Reference<ReadYourWritesTransaction> tr, Snapshot snapshot) {
++	// The caller may discard the config while the read is outstanding.
++	Subspace space = configSpace;
++	auto type = co_await mutationLogType().get(tr, snapshot);
++	if (type.present()) {
++		co_return type.get();
++	}
 +
- The same rule applies to futures. A future declared inside an `if` or `try` block is destroyed at that block's end.
- If it is the last reference to pending cancellable work, that work is cancelled. Declare the future in the scope
- that must retain it, or add it to an `ActorCollection`; observe its result as well as retaining it.
-```
-
-**File**: `fdbclient/RESTClient.cpp` (modified, +1/-0)
-```diff
-@@ -245,6 +245,7 @@ Future<Reference<HTTP::IncomingResponse>> doRequest_impl(Reference<RESTClient> c
++	// 7.4 recorded the request at submission and the worker flag when it registered this UID.
++	// A queued request alone does not mean workers are saving this backup's logs.
++	KeyBackedProperty<bool> requested = space.pack("partitionedLogEnabled"_sr);
++	KeyBackedProperty<bool> registered = space.pack("backupWorkerEnabled"_sr);
++	auto wantsWorkers = requested.getD(tr, snapshot);
++	auto hasWorkers = registered.getD(tr, snapshot);
++	co_await (success(wantsWorkers) && success(hasWorkers));
++	co_return wantsWorkers.get() && hasWorkers.get() ? MutationLogType::PARTITIONED_LOG : MutationLogType::DEFAULT;
++}
++
+ namespace {
+ struct RunningBackup {
+ 	std::string tagName;
+@@ -414,8 +432,8 @@ static Future<std::vector<RunningBackup>> getRunningBackups(Reference<ReadYourWr
+ static Future<bool> anyBackupRunningWithLogType(Reference<ReadYourWritesTransaction> tr, MutationLogType logType) {
+ 	std::vector<RunningBackup> backups = co_await getRunningBackups(tr);
+ 	for (auto& backup : backups) {
+-		Optional<MutationLogType> mutationLogType = co_await backup.config.mutationLogType().get(tr);
+-		if (mutationLogType.orDefault(MutationLogType::DEFAULT) == logType) {
++		MutationLogType mutationLogType = co_await backup.config.getMutationLogType(tr);
++		if (mutationLogType == logType) {
+ 			co_return true;
+ 		}
+ 	}
+@@ -3551,13 +3569,13 @@ struct BackupLogsDispatchTask : BackupTaskFuncBase {
+ 		EBackupState backupState;
+ 		Optional<std::string> tag;
+ 		Optional<Version> latestSnapshotEndVersion;
+-		Optional<MutationLogType> mutationLogType;
++		MutationLogType mutationLogType;
  
- 			// Log the delay then wait.
- 			event.detail("RetryDelay", delay);
-+			event.log();
- 			co_await ::delay(delay);
- 		} else {
- 			// We can't retry, so throw something.
-```
-
-**File**: `fdbrpc/HTTP.cpp` (modified, +1/-0)
-```diff
-@@ -873,6 +873,7 @@ Future<Void> sendProxyConnectRequest(Reference<IConnection> conn, std::string re
+ 		co_await (store(stopWhenDone, config.stopWhenDone().getOrThrow(tr)) &&
+ 		          store(restorableVersion, config.getLatestRestorableVersion(tr)) &&
+ 		          store(backupState, config.stateEnum().getOrThrow(tr)) && store(tag, config.tag().get(tr)) &&
+ 		          store(latestSnapshotEndVersion, config.latestSnapshotEndVersion().get(tr)) &&
+-		          store(mutationLogType, config.mutationLogType().get(tr)));
++		          store(mutationLogType, config.getMutationLogType(tr)));
  
- 			// Log the delay then wait.
- 			event.detail("RetryDelay", delay);
-+			event.log();
- 			co_await ::delay(delay);
- 		} else {
- 			// We can't retry, so throw something.
-```
-
-**File**: `fdbserver/datadistributor/DDRelocationQueue.cpp` (modified, +2/-0)
-```diff
-@@ -2233,6 +2233,8 @@ Future<Void> dataDistributionRelocator(DDQueue* self,
- 			TraceEvent ev(relocateShardInterval.severity, "RelocateShardHasDestination", distributorId);
- 			RelocateDecision decision{ rd, destIds, extraIds, metrics, parentMetrics };
- 			traceRelocateDecision(ev, relocateShardInterval.pairID, decision);
-+			// Write the event now, when the destination is chosen, not when this scope ends after the data move.
-+			ev.log();
+ 		// If restorable, update the last restorable version for this tag
+ 		if (restorableVersion.present() && tag.present()) {
+@@ -3598,7 +3616,7 @@ struct BackupLogsDispatchTask : BackupTaskFuncBase {
+ 		// Priority 2 also puts them ahead of other backups' initial snapshot range tasks (priority 1).
+ 		int priority = latestSnapshotEndVersion.present() ? 2 : 0;
  
- 			self->serverCounter.increaseForTeam(rd.src, rd.reason, DDQueue::ServerCounter::LaunchedSource);
- 			self->serverCounter.increaseForTeam(destIds, rd.reason, DDQueue::ServerCounter::LaunchedDest);
-```
-
-**File**: `fdbserver/datadistributor/DDTeamCollection.cpp` (modified, +1/-0)
-```diff
-@@ -3835,6 +3835,7 @@ class DDTeamCollectionImpl {
- 					e.detail("IsUnhealthy", it->second.isUnhealthy());
- 					e.detail("Locality", it->second.locality.toString());
- 				}
-+				e.log();
+-		if (!mutationLogType.present() || mutationLogType.get() == MutationLogType::DEFAULT) {
++		if (mutationLogType == MutationLogType::DEFAULT) {
+ 			// Add the initial log range task to read/copy the mutations and the next logs dispatch task which will
+ 			// run after this batch is done
+ 			// read blog/ prefix and write those (param1, param2) into files
+@@ -3783,7 +3801,7 @@ struct BackupSnapshotManifest : BackupTaskFuncBase {
+ 			co_await runRYWTransaction(cx, [&](Reference<ReadYourWritesTransaction> tr) -> Future<Void> {
+ 				tr->setOption(FDBTransactionOptions::ACCESS_SYSTEM_KEYS);
+ 				tr->setOption(FDBTransactionOptions::LOCK_AWARE);
+-				return store(logType, config.mutationLogType().getD(tr, Snapshot::False, MutationLogType::DEFAULT));
++				return store(logType, config.getMutationLogType(tr));
+ 			});
+ 			// describeBackup can't read range-partitioned logs, so we don't check in that case.
+ 			// This is fine considering range-partitioned log is v3, experimental.
+@@ -4399,13 +4417,13 @@ struct StartFullBackupTaskFunc : BackupTaskFuncBase {
  
- 				server++;
- 				if (++traceEventsPrinted % SERVER_KNOBS->DD_TEAMS_INFO_PRINT_YIELD_COUNT == 0) {
-```
-
-**File**: `fdbserver/workloads/Performance.cpp` (modified, +1/-0)
-```diff
-@@ -168,6 +168,7 @@ struct PerformanceWorkload : TestWorkload {
- 					             printable(options[i][j].key) + "=" + printable(options[i][j].value));
- 				}
- 			}
-+			start.log();
- 			DistributedTestResults results;
+ 		auto tr = makeReference<ReadYourWritesTransaction>(cx);
+ 		BackupConfig config(task);
+-		Future<Optional<MutationLogType>> mutationLogType;
++		Future<MutationLogType> mutationLogType;
+ 		while (true) {
+ 			Error err;
  			try {
- 				TestSpec spec("PerformanceRun"_sr, false, false);
+ 				tr->setOption(FDBTransactionOptions::ACCESS_SYSTEM_KEYS);
+ 				tr->setOption(FDBTransactionOptions::LOCK_AWARE);
+-				mutationLogType = config.mutationLogType().get(tr);
++				mutationLogType = config.getMutationLogType(tr);
+ 				co_await mutationLogType;
+ 				break;
+ 			} catch (Error& e) {
+@@ -4415,20 +4433,18 @@ struct StartFullBackupTaskFunc : BackupTaskFuncBase {
+ 		}
+ 
+ 		// Enable the appropriate backup worker type if not already enabled.
+-		if (mutationLogType.get().present()) {
+-			if (mutationLogType.get().get() == MutationLogType::PARTITIONED_LOG) {
+-				co_await enableBackupWorker(cx);
+-			} else if (mutationLogType.get().get() == MutationLogType::RANGE_PARTITIONED_LOG) 
 ```
 
-**File**: `fdbserver/workloads/VersionStamp.cpp` (modified, +1/-0)
+**File**: `fdbclient/include/fdbclient/BackupAgent.h` (modified, +5/-3)
 ```diff
-@@ -444,6 +444,7 @@ struct VersionStampWorkload : TestWorkload {
- 						event.error(err.get());
- 					}
- 					event.detail("Key", printable(key)).detail("VsKey", printable(versionStampKey));
-+					event.log();
- 					if (err.present()) {
- 						co_await tr.onError(err.get());
- 					} else {
+@@ -936,7 +936,10 @@ class BackupConfig : public KeyBackedTaskConfig {
+ 	}
+ 
+ 	// Mutation log type: 0 - DEFAULT (backup v1), 1 = PARTITIONED_LOG, 2 = RANGE_PARTITIONED_LOG.
++	// Read through getMutationLogType() so backups created before this field retain their log mode.
+ 	KeyBackedProperty<MutationLogType> mutationLogType() { return configSpace.pack(__FUNCTION__sr); }
++	Future<MutationLogType> getMutationLogType(Reference<ReadYourWritesTransaction> tr,
++	                                           Snapshot snapshot = Snapshot::False);
+ 
+ 	// Set to true if only requesting incremental backup without base snapshot.
+ 	KeyBackedProperty<bool> incrementalBackupOnly() { return configSpace.pack(__FUNCTION__sr); }
+@@ -982,16 +985,15 @@ class BackupConfig : public KeyBackedTaskConfig {
+ 		tr->setOption(FDBTransactionOptions::READ_LOCK_AWARE);
+ 		auto lastLog = latestLogEndVersion().get(tr);
+ 		auto firstSnapshot = firstSnapshotEndVersion().get(tr);
+-		auto mutLogType = mutationLogType().get(tr);
++		auto mutLogType = getMutationLogType(tr);
+ 		auto workerVersion = latestBackupWorkerSavedVersion().get(tr);
+ 		auto incrementalBackup = incrementalBackupOnly().get(tr);
+ 		auto snapMode = snapshotMode().get(tr);
+ 		auto bulkDumpSnapshot = bulkDumpSnapshotEndVersion().get(tr);
+ 		return map(success(lastLog) && success(firstSnapshot) && success(mutLogType) && success(workerVersion) &&
+ 		               success(incrementalBackup) && success(snapMode) && success(bulkDumpSnapshot),
+ 		           [=](Void) -> Optional<Version> {
+-			           MutationLogType mutationLogType =
+-			               mutLogType.get().present() ? mutLogType.get().get() : MutationLogType::DEFAULT;
++			           MutationLogType mutationLogType = mutLogType.get();
+ 			           // The latest log greater than the oldest snapshot is the restorable version
+ 			           Optional<Version> logVersion =
+ 			               mutationLogType == MutationLogType::PARTITIONED_LOG ? workerVersion.get() : lastLog.get();
 ```
 
----
-
-### Incident Patch 2: `e7f5c6df` (2026-12-18)
-**Commit Message**: check for a null boundary verifier in the btree unit test outside of simulation (#14885)
-
-**File**: `fdbserver/kvstore/VersionedBTree.cpp` (modified, +3/-2)
+**File**: `fdbserver/workloads/CheckPartitionedBackupUpgrade.cpp` (added, +171/-0)
 ```diff
-@@ -10601,6 +10601,7 @@ TEST_CASE("Lredwood/correctness/btree") {
- 	auto* btree = new VersionedBTree(pager, file, UID(), /*db=*/{});
- 	co_await btree->init();
- 
-+	// Null outside of simulation, such as when run with -r unittests
- 	DecodeBoundaryVerifier* pBoundaries = DecodeBoundaryVerifier::getVerifier(file);
- 	std::map<std::pair<std::string, Version>, Optional<std::string>> written;
- 	int64_t totalRecordsRead = 0;
-@@ -10670,7 +10671,7 @@ TEST_CASE("Lredwood/correctness/btree") {
- 					end = *i;
- 			}
- 
--			if (!pBoundaries->boundarySamples.empty() &&
-+			if (pBoundaries && !pBoundaries->boundarySamples.empty() &&
- 			    deterministicRandom()->random01() < clearKnownNodeBoundaryProbability) {
- 				start = pBoundaries->getSample();
- 
-@@ -10680,7 +10681,7 @@ TEST_CASE("Lredwood/correctness/btree") {
- 				}
- 			}
- 
--			if (!pBoundaries->boundarySamples.empty() &&
-+			if (pBoundaries && !pBoundaries->boundarySamples.empty() &&
- 			    deterministicRandom()->random01() < clearKnownNodeBoundaryProbability) {
- 				end = pBoundaries->getSample();
- 			}
+@@ -0,0 +1,171 @@
++/*
++ * CheckPartitionedBackupUpgrade.cpp
++ *
++ * This source file is part of the FoundationDB open source project
++ *
++ * Copyright 2013-2026 Apple Inc. and the FoundationDB project authors
++ *
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++
++#include "fdbclient/BackupAgent.h"
++#include "fdbclient/JSONDoc.h"
++#include "fdbserver/tester/workloads.h"
++
++namespace {
++
++struct LegacyBackup : BackupConfig {
++	using BackupConfig::BackupConfig;
++	KeyBackedProperty<bool> requested() { return configSpace.pack("partitionedLogEnabled"_sr); }
++	KeyBackedProperty<bool> registered() { return configSpace.pack("backupWorkerEnabled"_sr); }
++};
++
++// The manual migration wrote the tuple-encoded integer 1 directly.
++const StringRef repairedMode = "\x15\x01"_sr;
++
++// Exercise both formats even when the test runner has no old server binary.
++// All changes here are confined to the transaction's read-your-writes cache.
++Future<Void> checkEncodings(Reference<ReadYourWritesTransaction> tr) {
++	LegacyBackup config(deterministicRandom()->randomUniqueID());
++	config.firstSnapshotEndVersion().set(tr, 100);
++	config.latestLogEndVersion().set(tr, 501);
++	ASSERT((co_await config.getLatestRestorableVersion(tr)) == 500);
++	config.registered().set(tr, true);
++	ASSERT((co_await config.getLatestRestorableVersion(tr)) == 500);
++	config.registered().set(tr, false);
++	config.requested().set(tr, true);
++	ASSERT((co_await config.getLatestRestorableVersion(tr)) == 500);
++	config.registered().set(tr, true);
++	ASSERT(!(co_await config.getLatestRestorableVersion(tr)).present());
++	config.latestBackupWorkerSavedVersion().set(tr, 301);
++	ASSERT((co_await config.getLatestRestorableVersion(tr)) == 300);
++
++	ASSERT(!(co_await config.mutationLogType().get(tr)).present());
++
++	// Explicit modes win in both directions.
++	config.mutationLogType().set(tr, MutationLogType::RANGE_PARTITIONED_LOG);
++	ASSERT((co_await config.getLatestRestorableVersion(tr)) == 500);
++	config.mutationLogType().set(tr, MutationLogType::DEFAULT);
++	ASSERT((co_await config.getLatestRestorableVersion(tr)) == 500);
++	config.requested().set(tr, false);
++	tr->set(config.mutationLogType().key, repairedMode);
++	ASSERT((co_await config.getLatestRestorableVersion(tr)) == 300);
++}
++
++// Status opens its own transaction. Bound its result by worker reads on either side.
++Future<Void> checkStatus(Database cx, UID uid, Version before) {
++	FileBackupAgent agent;
++	auto status = co_await agent.getStatusJSON(cx, BackupAgentBase::getDefaultTagName());
++	json_spirit::mValue value;
++	ASSERT(json_spirit::read_string(status, value));
++	JSONDoc doc(value);
++	std::string id;
++	Version point = invalidVersion;
++	ASSERT(doc.get("UID", id) && id == uid.toString());
++	ASSERT(doc.get("LatestRestorablePoint.Version", point));
++	auto tr = makeReference<ReadYourWritesTransaction>(cx);
++	tr->setOption(FDBTransactionOptions::READ_SYSTEM_KEYS);
++	BackupConfig config(uid);
++	auto type = co_await config.getMutationLogType(tr);
++	auto after = co_await config.latestBackupWorkerSavedVersion().get(tr);
++	TraceEvent("PartitionedUpgradeStatus")
++	    .detail("UID", id)
++	    .detail("Point", point)
++	    .detail("LogType", mutationLogTypeToString(type));
++	ASSERT(type == MutationLogType::PARTITIONED_LOG);
++	ASSERT(after.present() && before - 1 <= point && point < after.get());
++}
++
++struct CheckPartitionedBackupUpgrade : TestWorkload {
++	static constexpr auto NAME = "CheckPartitionedBackupUpgrade";
++	bool restart;
++	bool repair;
++
++	explicit CheckPartitionedBackupUpgrade(WorkloadContext const& wcx) : TestWorkload(wcx) {
++		restart = getOption(options, "restart"_sr, false);
++		repair = getOption(options, "repair"_sr, false);
++	}
++
++	void disableFailureInjectionWorkloads(std::set<std::string>& out) const override { out.insert("all"); }
++	Future<Void> setup(Database const&) override { return Void(); }
++	Future<bool> check(Database const&) override { return true; }
++	void getMetrics(std::vector<PerfMetric>&) override {}
++
++	Future<Void> start(Database const& cx) override {
++		if (clientId != 0) {
++			co_return;
++		}
++		auto tr = makeReference<ReadYourWritesTransaction>(cx);
++		auto tag = makeBackupTag(BackupAgentBase::getDefaultTagName());
++		Optional<UID> uid;
++		Optional<Version> first;
++		while (true) {
++			Error err;
++			try {
++				tr->setOption(FDBTransactionOptions::ACCESS_SYSTEM_KEYS);
++				if (!restart) {
++					co_await checkEncodings(tr);
++					co_return;
++				}
++
++				auto binding = co_aw
 ```
 
----
-
-### Incident Patch 3: `10ebf952` (2026-12-18)
-**Commit Message**: Correct the Java getMappedRange transaction requirements (#14880)
-
-* Correct the Java getMappedRange transaction requirements
-
-* Clarify mapped lookup types and secondary limits in the binding documentation
-
-**File**: `bindings/c/test/unit/fdb_api.hpp` (modified, +1/-2)
+**File**: `tests/CMakeLists.txt` (modified, +12/-0)
 ```diff
-@@ -283,8 +283,7 @@ class Transaction final {
- 	                              fdb_bool_t snapshot,
- 	                              fdb_bool_t reverse);
+@@ -189,6 +189,7 @@ if(WITH_PYTHON)
+   add_fdb_test(TEST_FILES slow/BackupS3BlobCorrectnessHeavyChaos.toml)
+   add_fdb_test(TEST_FILES fast/BackupCorrectness.toml)
+   add_fdb_test(TEST_FILES fast/BackupCorrectnessClean.toml)
++  add_fdb_test(TEST_FILES fast/LegacyPartitionedBackup.toml)
+   add_fdb_test(TEST_FILES fast/BackupLogGap.toml)
+   add_fdb_test(TEST_FILES fast/BackupRestoreRangeOptions.toml)
+   add_fdb_test(TEST_FILES fast/BackupRestoreVersionOption.toml)
+@@ -398,6 +399,17 @@ if(WITH_PYTHON)
+   add_fdb_test(TEST_FILES rare/StatusBuilderPerf.toml)
+   add_fdb_test(TEST_FILES rare/TLogVersionMessagesOverheadFactor.toml)
  
--	// WARNING: This feature is considered experimental at this time. It is only allowed when using snapshot isolation
--	// AND disabling read-your-writes. Returns a future which will be set to an FDBKeyValue array.
-+	// WARNING: This feature is experimental. It requires serializable isolation with read-your-writes enabled.
- 	MappedKeyValueArrayFuture get_mapped_range(const uint8_t* begin_key_name,
- 	                                           int begin_key_name_length,
- 	                                           fdb_bool_t begin_or_equal,
++  # This two-binary test needs an established 7.4.3 backup. Random restart
++  # timing can stop during the initial snapshot, which tests worker recovery.
++  set(partitioned_upgrade "${CMAKE_CURRENT_SOURCE_DIR}/upgrade/partitioned_backup")
++  list(REMOVE_ITEM fdb_test_files "${partitioned_upgrade}/start.toml" "${partitioned_upgrade}/check.toml")
++  if (RESTART_TEST AND ENABLE_SIMULATION_TESTS)
++    add_test(NAME upgrade/LegacyPartitionedBackup
++      COMMAND ${Python3_EXECUTABLE} "${partitioned_upgrade}/run.py"
++        "${OLD_FDBSERVER_BINARY}" $<TARGET_FILE:fdbserver>)
++    set_tests_properties(upgrade/LegacyPartitionedBackup PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 600)
++  endif()
++
+   if (RESTART_TEST)
+     add_fdb_test(
+       TEST_FILES restarting/from_7.2.0_until_7.3.0/ConfigureTestRestart-1.toml
 ```
 
-**File**: `bindings/java/src/main/com/apple/foundationdb/ReadTransaction.java` (modified, +16/-9)
+**File**: `tests/fast/LegacyPartitionedBackup.toml` (added, +8/-0)
 ```diff
-@@ -425,21 +425,27 @@ AsyncIterable<KeyValue> getRange(Range range,
- 			int limit, boolean reverse, StreamingMode mode);
- 
- 	/**
--	 * WARNING: This feature is considered experimental at this time. It is only allowed when using snapshot isolation
--	 * AND disabling read-your-writes.
-+	 * WARNING: This feature is experimental.
-+	 *
-+	 * <p>
-+	 * Scans a range and performs a mapped read for each key-value pair.
-+	 * Mapped reads require serializable isolation with read-your-writes enabled. If the initial scan or
-+	 * a mapped read overlaps an earlier write in this transaction, the operation fails with error 2039
-+	 * ({@code get_mapped_range_reads_your_writes}). Use ordinary reads to see pending writes.
-+	 * </p>
- 	 *
- 	 * @see KeySelector
- 	 * @see AsyncIterator
- 	 *
- 	 * @param begin the beginning of the range (inclusive)
- 	 * @param end the end of the range (exclusive)
--	 * @param mapper defines how to map a key-value pair (one of the key-value pairs got
--	 *  from the first range query) to a GetRange (or GetValue) request.
--	 *  more details: https://github.com/apple/foundationdb/wiki/Everything-about-GetMappedRange
--	 * @param limit the maximum number of results to return. Limits results to the
--	 *  <i>first</i> keys in the range. Pass {@link #ROW_LIMIT_UNLIMITED} if this query
--	 *  should not limit the number of results. If {@code reverse} is {@code true} rows
--	 *  will be limited starting at the end of the range.
-+	 * @param mapper a packed tuple that maps each key-value pair to a secondary lookup. A trailing
-+	 *  {@code "{...}"} requests a prefix range. Without it, the server performs a point lookup.
-+	 *  The Java binding only supports range results. See
-+	 *  <a href="https://github.com/apple/foundationdb/wiki/Everything-about-GetMappedRange">GetMappedRange</a>.
-+	 * @param limit the maximum number of entries to return from the initial scan, or
-+	 *  {@link #ROW_LIMIT_UNLIMITED} for no row limit on that scan. The server can apply separate
-+	 *  row and byte limits to each secondary range.
- 	 * @param reverse return results starting at the end of the range in reverse order.
- 	 *  Reading ranges in reverse is supported natively by the database and should
- 	 *  have minimal extra cost.
-@@ -457,6 +463,7 @@ AsyncIterable<KeyValue> getRange(Range range,
- 	 *     To achieve comparable performance when iterating over an entire range without using {@link
- 	 * AsyncIterable#asList()}, the same streaming mode would need to be used.
- 	 * </p>
-+	 * @throws UnsupportedOperationException if called on a snapshot view
- 	 * @return a handle to access the results of the asynchronous call
- 	 */
- 	AsyncIterable<MappedKeyValue> getMappedRange(KeySelector begin, KeySelector end, byte[] mapper, int limit,
+@@ -0,0 +1,8 @@
++[configuration]
++tenantModes = ['disabled']
++
++[[test]]
++testTitle = 'LegacyPartitionedBackup'
++
++    [[test.workload]]
++    testName = 'CheckPartitionedBackupUpgrade'
+```
+
+**File**: `tests/upgrade/partitioned_backup/check.toml` (added, +25/-0)
+```diff
+@@ -0,0 +1,25 @@
++[configuration]
++storageEngineExcludeTypes = [3, 4, 5]
++
++[[test]]
++testTitle = 'CheckPartitionedBackupAfterUpgrade'
++simBackupAgents = 'BackupToFile'
++clearAfterTest = false
++runConsistencyCheck = false
++waitForQuiescenceBegin = false
++
++    [[test.workload]]
++    testName = 'CheckPartitionedBackupUpgrade'
++    restart = true
++
++[[test]]
++testTitle = 'CheckManuallyRepairedBackup'
++simBackupAgents = 'BackupToFile'
++clearAfterTest = false
++runConsistencyCheck = false
++waitForQuiescenceBegin = false
++
++    [[test.workload]]
++    testName = 'CheckPartitionedBackupUpgrade'
++    restart = true
++    repair = true
+```
+
+**File**: `tests/upgrade/partitioned_backup/run.py` (added, +74/-0)
+```diff
+@@ -0,0 +1,74 @@
++"""Replay an established 7.4.3 partitioned backup with the candidate server."""
++
++import json
++import subprocess
++import sys
++import tempfile
++import xml.etree.ElementTree as ET
++from pathlib import Path
++
++
++def run(old, candidate):
++    if "(v7.4.3)" not in subprocess.check_output([old, "--version"], text=True):
++        print("Set OLD_FDBSERVER_BINARY to a 7.4.3 simulator for this upgrade test.")
++        return 77
++
++    here = Path(__file__).resolve().parent
++    # SaveAndKill chooses a random shutdown time. This seed finishes the first
++    # snapshot before shutdown. Verify that precondition on the old binary.
++    with tempfile.TemporaryDirectory() as directory:
++        common = ["-r", "simulation", "-b", "off", "--crash"]
++        output = subprocess.check_output(
++            [old, *common, "-s", "107", "-f", here / "start.toml"],
++            cwd=directory,
++            text=True,
++        )
++        statuses = [
++            json.loads(line)
++            for line in output.splitlines()
++            if line.startswith('{"SchemaVersion"')
++        ]
++        if not statuses or not statuses[-1].get("Restorable"):
++            raise RuntimeError(
++                "7.4.3 did not establish a restorable backup before restart"
++            )
++        # Only the candidate's traces are checked: the old binary's are not under test.
++        old_traces = set(Path(directory).glob("trace*.xml"))
++        subprocess.run(
++            [
++                candidate,
++                *common,
++                "--restarting",
++                "-s",
++                "108",
++                "-f",
++                here / "check.toml",
++            ],
++            cwd=directory,
++            check=True,
++        )
++        passed = set()
++        checked = []
++        for trace in set(Path(directory).glob("trace*.xml")) - old_traces:
++            for _, event in ET.iterparse(trace):
++                if event.get("Severity") == "40":
++                    raise RuntimeError(event.attrib)
++                if event.get("Type") == "PartitionedUpgradeStatus":
++                    checked.append(event.get("UID"))
++                if event.get("Type") == "TestResults" and event.get("Passed") == "1":
++                    passed.add(event.get("Workload"))
++                event.clear()
++        if checked != [statuses[-1]["UID"]] * 2:
++            raise RuntimeError(
++                f"Expected both checks on the original backup, got {checked}"
++            )
++        if (
++            not {"CheckPartitionedBackupAfterUpgrade", "CheckManuallyRepairedBackup"}
++            <= passed
++        ):
++            raise RuntimeError(f"Incomplete upgrade checks: {passed}")
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(run(*(Path(arg).resolve() for arg in sys.argv[1:])))
 ```
 
 #### Recent Merged Pull Requests:
@@ -2218,36 +2449,31 @@ design/coroutines.md. Follow-up to #14853.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Write TraceEvents before co_await where coroutine conversions delayed them
+## X. Preserve active 7.4 partitioned backup mode after upgrade
 
 **RULE**:
-When implementing operations in `design/coroutines.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apple/foundationdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `fdbbackup/backup.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apple/foundationdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6be21932`: Write TraceEvents before co_await where coroutine conversions delayed them. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `577ef21a`: Preserve active 7.4 partitioned backup mode after upgrade. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `design/coroutines.md`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `fdbbackup/backup.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-The same applies to `TraceEvent`, which is written when it is destroyed. A named event that is still in scope at
-a `co_await` is written only after the wait, and stamped with that later time. In a Flow actor, a non-`state`
-local was destroyed at the `wait()`, so converting an actor can change when its events are written without any
-visible change to the code. Call `log()` once the event's details are added, or end its scope before the
-`co_await`, unless the event is meant to cover the wait.
-
+			tagMutationLogTypes.push_back(config.getMutationLogType(tr, snapshot));
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+			tagMutationLogTypes.push_back(config.mutationLogType().getD(tr, snapshot, MutationLogType::DEFAULT));
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6be21932` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `577ef21a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

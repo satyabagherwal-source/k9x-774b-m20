@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-20T06:09:41.361Z",
+  "last_updated": "2026-12-20T06:22:26.938Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2436,14 +2436,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-black-forest-labs-flux-3-image-klein-comfy",
-      "content_hash": "5942b2b6b9f5be7f7c5e24ba9816bb34c3588e9f4adca6cf7d18a56536b36aaf",
-      "verified_at": "2026-12-14T15:03:54.351Z",
+      "content_hash": "d8820baa3d3e8820c66e06081bd126c0a93697e5aabab0520204b0e758ef8340",
+      "verified_at": "2026-12-20T06:22:12.337Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T15:03:54.351Z"
+      "last_updated": "2026-12-20T06:22:12.337Z"
     },
     "roseyco-management-seo-resources": {
       "status": "VERIFIED_LEARNING",
@@ -7581,14 +7581,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apple-foundationdb",
-      "content_hash": "8b7f83dfefecb30b54f69c654d08a2567f175b62f70a43661d766a01a91e5d74",
-      "verified_at": "2026-12-19T00:28:46.423Z",
+      "content_hash": "d3c5d1402ff5e399e1414a56d6d43c44ffe5cf1cafdf03ae70f0099a8d114ca9",
+      "verified_at": "2026-12-20T06:22:26.937Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T00:28:46.423Z"
+      "last_updated": "2026-12-20T06:22:26.937Z"
     },
     "kucherenko/jscpd": {
       "repository": "kucherenko/jscpd",
@@ -8046,14 +8046,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-transact-rs-sqlx",
-      "content_hash": "5ab4ef85b8618bbf1ec951a91b86dfaa574947368c7d72a4359745ba1f88938d",
-      "verified_at": "2026-12-18T15:15:44.496Z",
+      "content_hash": "e378afb66b651dee2a0761354a0a457f7a713bb27d9efd7d1d5bc5589a678339",
+      "verified_at": "2026-12-20T06:22:14.319Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T15:15:44.496Z"
+      "last_updated": "2026-12-20T06:22:14.319Z"
     },
     "bergside/typeui": {
       "repository": "bergside/typeui",

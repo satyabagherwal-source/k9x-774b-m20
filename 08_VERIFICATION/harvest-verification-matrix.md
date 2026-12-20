@@ -20540,3 +20540,7 @@
 | `CYCLE-20261220-ODDS` | `2026-12-20T05:56:49.984Z` | `apache/shardingsphere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15092` | Yes (`d16afa64...`) |
 | `CYCLE-20261220-4KOA` | `2026-12-20T06:09:25.930Z` | `meta-models/Muse-Spark-Open-816B-A42B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meta-models-muse-spark-open-816b-a42b-learnings.md` | Yes (`93d0346a...`) |
 | `CYCLE-20261220-4WKH` | `2026-12-20T06:09:41.345Z` | `rqlite/rqlite` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15093` | Yes (`111552d5...`) |
+| `CYCLE-20261220-L00R` | `2026-12-20T06:22:12.315Z` | `black-forest-labs/flux-3-image-klein-comfy` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-black-forest-labs-flux-3-image-klein-comfy-learnings.md` | Yes (`d8820baa...`) |
+| `CYCLE-20261220-L1JZ` | `2026-12-20T06:22:14.303Z` | `transact-rs/sqlx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15094` | Yes (`e378afb6...`) |
+| `CYCLE-20261220-LBAI` | `2026-12-20T06:22:26.922Z` | `apple/foundationdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15095` | Yes (`d3c5d140...`) |
+| `CYCLE-2026-12-20-PROJ-EVOLVE` | `2026-12-20T06:23:01.590Z` | `apple-foundationdb` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-L-5596FB09` [Domain L] | Yes (`efe61bd0...`) |
