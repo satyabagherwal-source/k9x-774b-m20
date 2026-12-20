@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T06:49:16.355Z",
-  "total_cycles_completed": 19307,
-  "total_learnings_persisted": 19307,
-  "total_rules_promoted": 16330,
+  "last_updated": "2026-12-20T07:03:47.645Z",
+  "total_cycles_completed": 19309,
+  "total_learnings_persisted": 19309,
+  "total_rules_promoted": 16331,
   "history": [
-    {
-      "timestamp": "2026-12-19T12:16:01.551Z",
-      "repository": "topoteretes/cognee",
-      "learningId": "learn-github-topoteretes-cognee",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T12:32:06.999Z",
-      "repository": "stabilityai/stable-diffusion-3-medium",
-      "learningId": "learn-huggingface-stabilityai-stable-diffusion-3-medium",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T12:32:10.492Z",
       "repository": "indexable-inc/blaze",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-20T06:49:16.355Z",
       "repository": "trinodb/trino",
       "learningId": "learn-github-trinodb-trino",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T07:03:40.188Z",
+      "repository": "OpenMOSS-Team/MOSS-Image-Base",
+      "learningId": "learn-huggingface-openmoss-team-moss-image-base",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T07:03:47.645Z",
+      "repository": "i18next/react-i18next",
+      "learningId": "learn-github-i18next-react-i18next",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

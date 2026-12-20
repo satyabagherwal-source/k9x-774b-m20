@@ -20548,3 +20548,5 @@
 | `CYCLE-20261220-2YEJ` | `2026-12-20T06:36:10.027Z` | `grpc/grpc-rust` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15096` | Yes (`3e287434...`) |
 | `CYCLE-20261220-JGY4` | `2026-12-20T06:49:00.556Z` | `nvidia/Qwen3.8-Flash-Next-FP4-Local` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-qwen3.8-flash-next-fp4-local-learnings.md` | Yes (`6c5e3068...`) |
 | `CYCLE-20261220-JT4K` | `2026-12-20T06:49:16.340Z` | `trinodb/trino` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15097` | Yes (`1f1fd21e...`) |
+| `CYCLE-20261220-2BNO` | `2026-12-20T07:03:40.164Z` | `OpenMOSS-Team/MOSS-Image-Base` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openmoss-team-moss-image-base-learnings.md` | Yes (`cbcfb76f...`) |
+| `CYCLE-20261220-2HF3` | `2026-12-20T07:03:47.631Z` | `i18next/react-i18next` | Commit diff / Patch analysis | `VERIFIED` | `Rule 9848` | Yes (`d380092c...`) |

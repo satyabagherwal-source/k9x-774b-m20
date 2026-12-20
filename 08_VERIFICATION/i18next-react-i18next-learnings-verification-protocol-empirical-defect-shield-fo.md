@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T18:59:58.791Z",
+  "timestamp": "2026-12-20T07:03:54.063Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-i18next-react-i18next-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [i18next-react-i18next-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T18:59:58.791Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-20T07:03:54.063Z`  
 > **Learning ID**: `LEARN-EVO-i18next-react-i18next-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/i18next-react-i18next-learnings.md`  
 > **Source**: github ([https://github.com/i18next/react-i18next](https://github.com/i18next/react-i18next))  
-> **Source Version**: `13de8605`  
+> **Source Version**: `2b3bc3be`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T18:57:30.805Z  
+> **Timestamp**: 2026-12-20T07:03:46.086Z  
 > **Learning ID**: `learn-github-i18next-react-i18next`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,17 +42,17 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/i18next-react-i18next-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/i18next/react-i18next](https://github.com/i18next/react-i18next))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T18:57:30.800Z  
+> **Harvest Timestamp**: 2026-12-20T07:03:46.077Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `i18next/react-i18next`
-- **Description**: Internationalization for react done right. Using the i18next i18n ecosystem.
+- **Description**: react-i18next connects i18next to React: useTranslation and Trans in your components, the same translation files and t() as everywhere else.
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 10077 stars
+- **Stars / Engagement**: 10076 stars
 
 ---
 
@@ -377,6 +377,28 @@ import { tokenize } from './tokenizer.js';
 import { decodeHtmlEntities } from './htmlEntityDecoder.js';
 
 /**
+ * The child declarations of a declaration: `props.children` as an array, a single declaration
+ * (`{ type, props }`, as the types allow) wrapped in one. Anything else (a string, a React
+ * element, an object without a `type` such as a portal or a Set) is no declaration and returns
+ * undefined.
+ *
+ * @param {Object} declaration
+ * @returns {Array<Object>|undefined}
+ */
+const getChildDeclarations = (declaration) => {
+  const children = declaration?.props?.children;
+  if (Array.isArray(children)) return children;
+  if (
+    children &&
+    typeof children === 'object' &&
+    children.type !== undefined &&
+    !React.isValidElement(children)
+  )
+    return [children];
+  return undefined;
+};
+
+/**
  * Render a React element tree from a declaration node and its children
  *
  * @param {Object} declaration - The component declaration (type + props)
@@ -389,7 +411,7 @@ const renderDeclarationNode = (declaration, children, childDeclarations) => {
 
   // If props contain a children declaration AND we have childDeclarations to work with,
   // we need to recursively render the content with those child declarations
-  if (props.children && Array.isArray(props.children) && childDeclarations) {
+  if (getChildDeclarations(declaration) && childDeclarations) {
     // The children array contains the parsed content from inside this tag
     // We need to rebuild the translation string and re-parse it with child declarations
     // For now, we'll use the children directly as they're already parsed
@@ -469,11 +491,9 @@ export const renderTranslation = (translation, declarations = []) => {
     const parentFrame = stack[stack.length - 1];
 
     // If the parent declaration has children declarations, use those
-    if (
-      parentFrame.declaration.props?.children &&
-      Array.isArray(parentFrame.declaration.props.children)
-    ) {
-      return parentFrame.declaration.props.children;
+    const childDeclarations = getChildDeclarations(parentFrame.declaration);
+    if (childDeclarations) {
+      return childDeclarations;
     }
 
     // Otherwise, use the parent's declarations array
@@ -1031,29 +1051,206 @@ declare module 'react' {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ed04a659` (2026-12-09)
-**Commit Message**: docs: fix typo in locize example README (#1953)
+### Incident Patch 1: `aa522b3c` (2026-12-19)
+**Commit Message**: build
 
-**File**: `example/locize/README.md` (modified, +1/-1)
+**File**: `react-i18next.js` (modified, +10/-3)
 ```diff
-@@ -25,7 +25,7 @@ last used: sets a timestamp on every key touched -> safely remove old/unused key
+@@ -1466,12 +1466,18 @@
+     return tokens;
+   };
  
- - [locize-lastused](https://github.com/locize/locize-lastused)
++  const getChildDeclarations = declaration => {
++    const children = declaration?.props?.children;
++    if (Array.isArray(children)) return children;
++    if (children && typeof children === 'object' && children.type !== undefined && !React.isValidElement(children)) return [children];
++    return undefined;
++  };
+   const renderDeclarationNode = (declaration, children, childDeclarations) => {
+     const {
+       type,
+       props = {}
+     } = declaration;
+-    if (props.children && Array.isArray(props.children) && childDeclarations) {
++    if (getChildDeclarations(declaration) && childDeclarations) {
+       const {
+         children: _childrenToRemove,
+         ...propsWithoutChildren
+@@ -1499,8 +1505,9 @@
+         return declarations;
+       }
+       const parentFrame = stack[stack.length - 1];
+-      if (parentFrame.declaration.props?.children && Array.isArray(parentFrame.declaration.props.children)) {
+-        return parentFrame.declaration.props.children;
++      const childDeclarations = getChildDeclarations(parentFrame.declaration);
++      if (childDeclarations) {
++        return childDeclarations;
+       }
+       return parentFrame.declarations;
+     };
+```
+
+**File**: `react-i18next.min.js` (modified, +1/-1)
+```diff
+@@ -1 +1 @@
+-!function(e,t){"object"==typeof exports&&"undefined"!=typeof module?t(exports,require("react"),require("i18next")):"function"==typeof define&&define.amd?define(["exports","react","i18next"],t):t((e="undefined"!=typeof globalThis?globalThis:e||self).ReactI18next={},e.React,e.i18next)}(this,function(e,t,n){"use strict";const r={area:!0,base:!0,br:!0,col:!0,embed:!0,hr:!0,img:!0,input:!0,link:!0,meta:!0,param:!0,source:!0,track:!0,wbr:!0,"!doctype":!0,"!DOCTYPE":!0},s=/\s([^'"/\s><]+?)[\s/>]|([^\s=]+)=\s?("[^"]*"|'[^']*')/g;function i(e){const t={type:"tag",name:"",voidElement:!1,attrs:{},children:[]},n=e.match(/<\/?([^\s]+?)[/\s>]/);if(n&&(t.name=n[1],(r[n[1]]||"/"===e.charAt(e.length-2))&&(t.voidElement=!0),t.name.startsWith("!--"))){const t=e.indexOf("--\x3e");return{type:"comment",comment:-1!==t?e.slice(4,t):""}}const i=new RegExp(s);let a=null;for(;a=i.exec(e),null!==a;)if(a[0].trim())if(a[1]){const e=a[1].trim();let n=[e,null];const r=e.indexOf("=");r>-1&&(n=[e.slice(0,r),e.slice(r+1)]),t.attrs[n[0]]=n[1],i.lastIndex--}else a[2]&&(t.attrs[a[2]]=a[3].trim().substring(1,a[3].length-1));return t}const a=/<!--[\s\S]*?-->|<[a-zA-Z0-9\-!/](?:"[^"]*"|'[^']*'|[^'">])*>/g,o=/<\/?([^\s]+?)[/\s>]/,c=/^\s*$/,l=/^(script|style)$/i,u="\0",p=Object.create(null);function d(e){e.forEach(function(e){if("text"!==e.type)if("comment"!==e.type){for(const t in e.attrs){const n=e.attrs[t];"string"==typeof n&&n.indexOf(u)>-1&&(e.attrs[t]=n.split(u).join("<"))}e.children.length&&d(e.children)}else e.comment=e.comment.split(u).join("<");else e.content=e.content.split(u).join("<")})}function f(e,t){switch(t.type){case"text":return e+t.content;case"tag":{const n=t.voidElement&&"!doctype"!==t.name.toLowerCase()?"/>":">";return e+="<"+t.name+(t.attrs?function(e){const t=[];for(const n in e)null===e[n]?t.push(n):t.push(n+'="'+String(e[n]).replace(/"/g,"&quot;")+'"');return t.length?" "+t.join(" "):""}(t.attrs):"")+n,t.voidElement?e:e+t.children.reduce(f,"")+"</"+t.name+">"}case"comment":return e+="\x3c!--"+t.comment+"--\x3e"}}var g={parse:function(e,t){const n=t&&t.components||p,r=t&&t.allowedTags;let s=!1;if(r){const t="function"==typeof r?r:function(e){return r.indexOf(e)>-1};let n,i="",c=0;for(a.lastIndex=0;n=a.exec(e);){const r=n[0];i+=e.slice(c,n.index);const l=r.match(o);r.startsWith("\x3c!--")||l&&t(l[1])?(i+=r,c=n.index+r.length):(s=!0,i+=u,c=n.index+1,a.lastIndex=c)}e=i+e.slice(c)}const f=[],g=[];let m,h,y=-1,x=!1,b=0;if(0!==e.indexOf("<")){const t=e.indexOf("<");f.push({type:"text",content:-1===t?e:e.substring(0,t)})}const E=[];let v;for(;v=a.exec(e);)E.push(v);return E.forEach(function(e,t){const n=e[0];if(!n)return;if(n.startsWith("\x3c!--"))return;let r=0,s=0,i=-1,a=null;for(let e=0;e<n.length;e++){const t=n.charAt(e);a?t===a&&(a=null):'"'===t||"'"===t?a=t:"<"===t?(r++,2===r&&(i=e)):">"===t&&s++}const o=i>-1&&/[a-zA-Z0-9\-!/]/.test(n.charAt(i+1));if(r>s&&o){const e=n.substring(0,i),r=n.substring(e.length);E[t][0]=r,E[t].index+=e.length}}),E.forEach(function(t,r){const s=t[0];if(!s)return;const a=t.index;if(a<b)return;if(x){if(s!=="</"+m.name+">")return;x=!1}const o="/"!==s.charAt(1),u=s.startsWith("\x3c!--"),p=a+s.length,d=e.charAt(p),v=E[r+1];let N,I;if("<"===d&&v){const t=e.substring(p,v.index);N=t.split("<").length>t.split(">").length}if(u){const t=i(s);if(y<0)return f.push(t),f;I=g[y],I.children.push(t);const n=e.slice(p,v?v.index:void 0);return n.length>0&&I.children.push({type:"text",content:n}),f}if(o){y++,m=i(s),"tag"===m.type&&n[m.name]&&(m.type="component",x=!0);let t=!1;if(!x&&!m.voidElement&&l.test(m.name)){t=!0,h||(h=e.toLowerCase());const n=h.indexOf("</"+m.name.toLowerCase()+">",p),r=-1===n?e.length:n,s=e.slice(p,r);s&&m.children.push({type:"text",content:s}),b=r}m.voidElement||x||t||!d||"<"===d||m.children.push({type:"text",content:e.slice(p,v?v.index:void 0)}),0===y&&f.push(m),I=g[y-1],I&&I.children.push(m),g[y]=m}if((!o||m.voidElement)&&(y>-1&&(m.voidElement||m.name===s.slice(2,-1))&&(y--,m=-1===y?f:g[y]),!x&&("<"!==d||N)&&d)){I=-1===y?f:g[y].children;const t=v?v.index:-1;let n=e.slice(p,-1===t?void 0:t);c.test(n)&&(n=" "),(t>-1&&y+I.length>=0||" "!==n)&&I.push({type:"text",content:n})}}),s&&d(f),f},stringify:function(e){return e.reduce(function(e,t){return e+f("",t)},"")}};const m=(e,t,n,r)=>{const s=[n,{code:t,...r||{}}];if(e?.services?.logger?.forward)return e.services.logger.forward(s,"warn","react-i18next::",!0);S(s[0])&&(s[0]=`react-i18next:: ${s[0]}`),e?.services?.logger?.warn?e.services.logger.warn(...s):console?.warn&&console.warn(...s)},h=new WeakMap,y=new Set,x=(e,t,n,r)=>{if(S(n)){let t=y;const r=e?.services?.logger||e;if(O(r)&&(t=h.get(r),t||h.set(r,t=new Set)),t.has(n))return;t.add(n)}m(e,t,n,r)},b=()=>{try{return!1}catch(e){return!1}},E=(e,t)=>()=>{e.isInitialized?t():e.once("initialized",()=>t())},v=(e,t,n)=>{e.loadNamespaces(t,E(e,n))},N=(e,t,n,r)=>{if(S(n)&&(n=[n]),e.options.preload&&e.options.preload.indexOf(t)>-1)return v(e,n,r);n.forEach(t=>{e.options.ns.indexOf(t)<0&&e.o
+```
+
+---
+
+### Incident Patch 2: `ff2342f1` (2026-12-19)
+**Commit Message**: fix(IcuTrans): a single child declaration in props.children works like a one-element array (#1956)
+
+The types allow props.children to be one declaration or an array of them,
+but renderTranslation read only arrays: the nested tag rendered the outer
+component again, and an empty tag threw while React rendered, outside
+IcuTrans's fallback. A React element or another object without a type
+(a portal, a Set) in props.children renders as before.
+
+**File**: `src/IcuTransUtils/renderTranslation.js` (modified, +26/-6)
+```diff
+@@ -4,6 +4,28 @@ import { TranslationParserError } from './TranslationParserError.js';
+ import { tokenize } from './tokenizer.js';
+ import { decodeHtmlEntities } from './htmlEntityDecoder.js';
  
--You will find your project informations like projectId and apiKey on your locize projects settings. (Signup add a new project for testing).
-+You will find your project information like projectId and apiKey on your locize projects settings. (Signup add a new project for testing).
++/**
++ * The child declarations of a declaration: `props.children` as an array, a single declaration
++ * (`{ type, props }`, as the types allow) wrapped in one. Anything else (a string, a React
++ * element, an object without a `type` such as a portal or a Set) is no declaration and returns
++ * undefined.
++ *
++ * @param {Object} declaration
++ * @returns {Array<Object>|undefined}
++ */
++const getChildDeclarations = (declaration) => {
++  const children = declaration?.props?.children;
++  if (Array.isArray(children)) return children;
++  if (
++    children &&
++    typeof children === 'object' &&
++    children.type !== undefined &&
++    !React.isValidElement(children)
++  )
++    return [children];
++  return undefined;
++};
++
+ /**
+  * Render a React element tree from a declaration node and its children
+  *
+@@ -17,7 +39,7 @@ const renderDeclarationNode = (declaration, children, childDeclarations) => {
  
- Set projectId in `/src/i18n.js`, and put your apiKey into `.env.development.local` (gitignored) as `VITE_LOCIZE_APIKEY=...`; it is only used in development.
+   // If props contain a children declaration AND we have childDeclarations to work with,
+   // we need to recursively render the content with those child declarations
+-  if (props.children && Array.isArray(props.children) && childDeclarations) {
++  if (getChildDeclarations(declaration) && childDeclarations) {
+     // The children array contains the parsed content from inside this tag
+     // We need to rebuild the translation string and re-parse it with child declarations
+     // For now, we'll use the children directly as they're already parsed
+@@ -97,11 +119,9 @@ export const renderTranslation = (translation, declarations = []) => {
+     const parentFrame = stack[stack.length - 1];
  
+     // If the parent declaration has children declarations, use those
+-    if (
+-      parentFrame.declaration.props?.children &&
+-      Array.isArray(parentFrame.declaration.props.children)
+-    ) {
+-      return parentFrame.declaration.props.children;
++    const childDeclarations = getChildDeclarations(parentFrame.declaration);
++    if (childDeclarations) {
++      return childDeclarations;
+     }
+ 
+     // Otherwise, use the parent's declarations array
+```
+
+**File**: `test/IcuTrans/utils/renderTranslation.single-children.spec.jsx` (added, +49/-0)
+```diff
+@@ -0,0 +1,49 @@
++import { describe, it, expect } from 'vitest';
++import React from 'react';
++import { renderToStaticMarkup } from 'react-dom/server';
++
++import { renderTranslation } from '../../../src/IcuTransUtils';
++
++const html = (translation, declarations) =>
++  renderToStaticMarkup(<>{renderTranslation(translation, declarations)}</>);
++
++describe('renderTranslation with a single child declaration (not an array)', () => {
++  it('uses it for the nested tag, like a one-element array', () => {
++    const single = [{ type: 'ul', props: { className: 'x', children: { type: 'li' } } }];
++    expect(html('<0><0>a</0></0>', single)).toBe('<ul class="x"><li>a</li></ul>');
++  });
++
++  it('renders an empty tag without rendering the declaration itself', () => {
++    expect(html('<0></0>', [{ type: 'ul', props: { children: { type: 'li' } } }])).toBe(
++      '<ul></ul>',
++    );
++  });
++
++  it('works at every level: single in single, single in an array, with props', () => {
++    const singleInSingle = [
++      { type: 'ul', props: { children: { type: 'li', props: { children: { type: 'b' } } } } },
++    ];
++    expect(html('<0><0><0>z</0></0></0>', singleInSingle)).toBe('<ul><li><b>z</b></li></ul>');
++
++    const singleInArray = [
++      { type: 'ul', props: { children: [{ type: 'li', props: { children: { type: 'b' } } }] } },
++    ];
++    expect(html('<0><0><0>z</0></0></0>', singleInArray)).toBe('<ul><li><b>z</b></li></ul>');
++    expect(html('<0><0></0></0>', singleInArray)).toBe('<ul><li></li></ul>');
++
++    const withProps = [{ type: 'ul', props: { children: { type: 'li', props: { id: 'y' } } } }];
++    expect(html('<0><0>a</0></0>', withProps)).toBe('<ul><li id="y">a</li></ul>');
++  });
++
++  it('keeps a React element in props.children as it was (no declaration)', () => {
++    const decl = [{ type: 'a', props: { children: <b>el</b> } }];
++    expect(html('<0></0>', decl)).toBe('<a><b>el</b></a>');
++    expect(html('<0>x</0>', decl)).toBe('<a>x</a>');
++  });
++
++  it('keeps an object without a `type` in props.children as it was (no declaration)', () => {
++    const decl = [{ type: 'a', props: { children: new Set(['s1', 's2']) } }];
++    expect(html('<0></0>', decl)).toBe('<a>s1s2</a>');
++    expect(html('<0><0>y</0></0>', decl)).toBe('<a><a>y</a></a>');
++  });
++});
+```
+
+---
+
+### Incident Patch 3: `7a359fee` (2026-12-18)
+**Commit Message**: test(types): a per-call keyPrefix on the t of useTranslation, '' for none (#1955)
+
+**File**: `test/typescript/selector-custom-types/useTranslation.test.ts` (modified, +10/-0)
+```diff
+@@ -95,6 +95,16 @@ describe('useTranslation', () => {
+       // @ts-expect-error
+       assertType<string>(t('abc'));
+     });
++
++    // #1955
++    it("overrides the prefix per call, '' for none", () => {
++      const { t } = useTranslation('alternate', { keyPrefix: 'foobar.deep' });
++
++      expectTypeOf(t(($) => $.baz, { keyPrefix: '' })).toEqualTypeOf<'baz'>();
++      expectTypeOf(t(($) => $.barfoo, { keyPrefix: 'foobar' })).toEqualTypeOf<'barfoo'>();
++      // @ts-expect-error `deeper` is missing under `foobar`
++      assertType(t(($) => $.deeper.deeeeeper, { keyPrefix: 'foobar' }));
++    });
+   });
+ 
+   describe('with selector function as `keyPrefix`', () => {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1954** (2026-12-13): docs: README as the entrance to www.i18next.com/react (@jamuhl)
 - **PR #1953** (2026-12-09): docs: fix typo in locize example README (@m3tinbekar)
 - **PR #1951** (closed): fix: keep interpolation.skipOnVariables for <Trans> children values (@Goldloli)
 - **PR #1947** (2026-11-03): fix(types): compute the Trans values type inside the prop again (@leshaduduk)
 - **PR #1945** (2026-10-25): fix: refresh translations when namespaces are added (@lprnmns)
 - **PR #1944** (2026-10-24): fix(Trans): don't drop an interpolation variable named format (@Pharex38)
-- **PR #1943** (2026-10-24): fix(IcuTrans): decode each HTML entity only once (@Pharex38)
 
 ---
 
@@ -1073,31 +1270,42 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: fix typo in locize example README
+## X. Empirical Invariant Guard in react-i18next.js
 
 **RULE**:
-When implementing operations in `example/locize/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in i18next/react-i18next. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `react-i18next.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in i18next/react-i18next. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ed04a659`: docs: fix typo in locize example README. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `aa522b3c`: build. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `example/locize/README.md`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `react-i18next.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-You will find your project information like projectId and apiKey on your locize projects settings. (Signup add a new project for testing).
+  const getChildDeclarations = declaration => {
+    const children = declaration?.props?.children;
+    if (Array.isArray(children)) return children;
+    if (children && typeof children === 'object' && children.type !== undefined && !React.isValidElement(children)) return [children];
+    return undefined;
+  };
+    if (getChildDeclarations(declaration) && childDeclarations) {
+      const childDeclarations = getChildDeclarations(parentFrame.declaration);
+      if (childDeclarations) {
+        return childDeclarations;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-You will find your project informations like projectId and apiKey on your locize projects settings. (Signup add a new project for testing).
+    if (props.children && Array.isArray(props.children) && childDeclarations) {
+      if (parentFrame.declaration.props?.children && Array.isArray(parentFrame.declaration.props.children)) {
+        return parentFrame.declaration.props.children;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ed04a659` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `aa522b3c` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

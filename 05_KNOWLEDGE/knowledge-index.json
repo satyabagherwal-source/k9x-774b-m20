@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-20T06:49:27.489Z",
+  "last_updated": "2026-12-20T07:03:57.593Z",
   "total_verified_learnings": 9370,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -228396,8 +228396,8 @@
       "slug": "i18next-react-i18next",
       "platform": "github",
       "source_url": "https://github.com/i18next/react-i18next",
-      "source_version": "f26f752a",
-      "content_hash": "55f0628214985b2b967334baf0bd0a66c50ecda5eb0bb8e8a139ad1face64b19",
+      "source_version": "2b3bc3be",
+      "content_hash": "d380092c1a9f134d9e45127be471c53f06bc4c29f062a8a649ee9e94bd02cd4b",
       "dossier_path": "07_PROJECT_LEARNING/i18next-react-i18next-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/i18next-react-i18next-learnings.md",
       "promoted_rules": [
@@ -228414,7 +228414,7 @@
         {
           "number": 9848,
           "title": "Empirical Invariant Guard in react-i18next.js",
-          "status": "PROMOTED_AND_VERIFIED"
+          "status": "ALREADY_PRESENT_VERIFIED"
         },
         {
           "number": 10270,
@@ -228437,7 +228437,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T16:49:24.880Z",
+      "verified_at": "2026-12-20T07:03:47.166Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -228479,10 +228479,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-i18next-react-i18next-technical-construction-intelligence-i18next-react-i18next-.md",
       "title": "Technical Construction Intelligence: i18next/react-i18next Core Invariants",
       "repository": "i18next/react-i18next",
-      "source_version": "f26f752a",
-      "content_hash": "38c4a0e76397ee94a00aaf4538ccf68f999c5626c5212cf286e95dee8a71f668",
+      "source_version": "2b3bc3be",
+      "content_hash": "a1e8d048940ed0be6a5b561a2fbc26753cfc6b6873df0443fc127e58ebb133f7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T16:49:25.575Z"
+      "persisted_at": "2026-12-20T07:03:48.588Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-i18next-react-i18next": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-i18next-react-i18next",
@@ -228491,10 +228491,10 @@
       "relative_path": "08_VERIFICATION/i18next-react-i18next-verification-protocol-empirical-defect-shield-for-i18next-.md",
       "title": "Verification Protocol: Empirical Defect Shield for i18next/react-i18next",
       "repository": "i18next/react-i18next",
-      "source_version": "13de8605",
-      "content_hash": "b955f63917c195f873a2ee620d9e7f7dd91fb0be9f1dd8ca90471f8bae9b0ac5",
+      "source_version": "2b3bc3be",
+      "content_hash": "8d80b9afd48a36fa408c653bac8f88f8ba93e233b997b238ba9b55b5b6260bb1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T18:57:33.098Z"
+      "persisted_at": "2026-12-20T07:03:49.005Z"
     },
     "learn-github-siderolabs-talos": {
       "learning_id": "learn-github-siderolabs-talos",
@@ -229406,9 +229406,9 @@
       "title": "Technical Construction Intelligence: i18next-react-i18next-learnings Core Invariants",
       "repository": "i18next-react-i18next-learnings",
       "source_version": "HEAD",
-      "content_hash": "98d754098eb213cdebd940604c1a50780f7a24f892a2a5d2427ad0bd75ced937",
+      "content_hash": "6be1aa1738bf3b2d81233f2be90d8a4205a05dba2f436bbd99b19cfdf0ea01e2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T16:50:07.854Z"
+      "persisted_at": "2026-12-20T07:03:54.715Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-i18next-react-i18next-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-i18next-react-i18next-learning",
@@ -229418,9 +229418,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for i18next-react-i18next-learnings",
       "repository": "i18next-react-i18next-learnings",
       "source_version": "HEAD",
-      "content_hash": "6ae1fef14cc0d14151d8fd0a5c4cbf7e903328da0a260ebcc95dc7c53586bec6",
+      "content_hash": "e245b565b245212f6d53c7a841dd47b0da5daac84500b3089d483259ce3ef300",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T18:59:59.522Z"
+      "persisted_at": "2026-12-20T07:03:55.093Z"
     },
     "domain_intelligence-technical-construction-intelligence-siderolabs-talos-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-siderolabs-talos-learnings-core-invariants",
@@ -259554,7 +259554,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/OpenMOSS-Team/MOSS-Image-Base",
       "source_version": "hf-openmoss-team-moss-image-base",
-      "content_hash": "9dc6b6cc9ee5d2409a2577f54ebdf18c271f9b6ee3581a0134c25e881026e259",
+      "content_hash": "cbcfb76f663a82ed6b8d47a104cf4618d555b6f3344138c5f7b114f082761de5",
       "dossier_path": "07_PROJECT_LEARNING/hf-openmoss-team-moss-image-base-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-openmoss-team-moss-image-base-learnings.md",
       "promoted_rules": [],
@@ -259563,7 +259563,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T15:49:14.931Z",
+      "verified_at": "2026-12-20T07:03:39.691Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -259580,9 +259580,9 @@
       "title": "Research & Knowledge Intelligence: OpenMOSS-Team/MOSS-Image-Base Core Invariants",
       "repository": "OpenMOSS-Team/MOSS-Image-Base",
       "source_version": "hf-openmoss-team-moss-image-base",
-      "content_hash": "85971c60d1df149adfc9176fca78beaf8e246815596c646ef961f8491ebfb3c5",
+      "content_hash": "603548390dff88beca85f1a4276acd83f73a86aeb4aeaa920da59a025c480891",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T15:49:15.916Z"
+      "persisted_at": "2026-12-20T07:03:40.695Z"
     },
     "learn-github-crosspaste-crosspaste-desktop": {
       "learning_id": "learn-github-crosspaste-crosspaste-desktop",
@@ -259762,9 +259762,9 @@
       "title": "Research & Knowledge Intelligence: hf-openmoss-team-moss-image-base-learnings Core Invariants",
       "repository": "hf-openmoss-team-moss-image-base-learnings",
       "source_version": "HEAD",
-      "content_hash": "ceff0b71b8740ad540831bcce470374fca38dd7f13ce371cd800c498772bd816",
+      "content_hash": "c5905baffb9d4252333124f8fecf3efd58765cb3dc58d79d7745fb1579b4f9f7",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T15:49:38.446Z"
+      "persisted_at": "2026-12-20T07:03:52.766Z"
     },
     "domain_intelligence-design-intelligence-crosspaste-crosspaste-desktop-learnings-core-invariants": {
       "item_id": "domain_intelligence-design-intelligence-crosspaste-crosspaste-desktop-learnings-core-invariants",
@@ -340455,25 +340455,25 @@
       "rule_number": 9848,
       "title": "Empirical Invariant Guard in react-i18next.js",
       "source_url": "https://github.com/i18next/react-i18next",
-      "source_version": "def28df2",
+      "source_version": "2b3bc3be",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-11-21T21:40:19.175Z"
+      "verified_at": "2026-12-20T07:03:47.166Z"
     },
     "candidate_directive-empirical-invariant-guard-in-react-i18next-js": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-react-i18next-js",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-MVK1-empirical-invariant-guard-in-react-i18next-js.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-2MJW-empirical-invariant-guard-in-react-i18next-js.md",
       "title": "Empirical Invariant Guard in react-i18next.js",
       "repository": "i18next-react-i18next-learnings",
       "source_version": "HEAD",
-      "content_hash": "10b051081408a61633531fa073287da8a448085aac0394a2be4894b8aae64033",
+      "content_hash": "19539ccdf2b8659d717d287d18eb36db6d6e80ae748afdca86666bfa38607ba3",
       "domain_letter": "D",
-      "persisted_at": "2026-11-21T21:41:00.097Z"
+      "persisted_at": "2026-12-20T07:03:54.285Z"
     },
     "rule-9849": {
       "learning_id": "rule-9849",
@@ -542104,13 +542104,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-M3UV-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-2OHI-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "e54e6b334b00dccb55e10170cf8f560c6a2ce7677f2a9142c90155eac5cb6700",
+      "content_hash": "f58997a08feb3b16d3846146c9dbbe8b30696c9aea85baa1613c3ca1576f0751",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T04:31:05.480Z"
+      "persisted_at": "2026-12-20T07:03:56.791Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -542120,9 +542120,9 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "0fbe9b54244bd7a847df871741a9f599ad1bbe1f29042560bd8a96b818284dae",
+      "content_hash": "86b54cd7f5df4f8c5790045700421fd01ffc8f113eaa00f302c4ae6a6ce7c06e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T04:31:05.939Z"
+      "persisted_at": "2026-12-20T07:03:57.215Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings",
@@ -542132,9 +542132,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-op-studio-learnings",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "51413ec5bcb789b7ae3c42f1bc5324ed4f83eb92aa25fc2de05ca4e8778f1266",
+      "content_hash": "32559e688054b042eb25656028c5aca70269ccf9490916d3d99ad58afcadd9d6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T04:31:06.340Z"
+      "persisted_at": "2026-12-20T07:03:57.593Z"
     },
     "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups": {
       "item_id": "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups",

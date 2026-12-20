@@ -1675,8 +1675,8 @@
     "sourceUrl": "https://huggingface.co/OpenMOSS-Team/MOSS-Image-Base",
     "sourceVersion": "hf-openmoss-team-moss-image-base",
     "license": "Open-Source",
-    "contentHash": "9dc6b6cc9ee5d2409a2577f54ebdf18c271f9b6ee3581a0134c25e881026e259",
-    "lastHarvestedAt": "2026-12-14T15:49:15.395Z",
+    "contentHash": "cbcfb76f663a82ed6b8d47a104cf4618d555b6f3344138c5f7b114f082761de5",
+    "lastHarvestedAt": "2026-12-20T07:03:40.170Z",
     "learningId": "learn-huggingface-openmoss-team-moss-image-base"
   },
   "hf-openmoss-team-moss-image-sft": {
@@ -4103,10 +4103,10 @@
     "repository": "i18next/react-i18next",
     "platform": "github",
     "sourceUrl": "https://github.com/i18next/react-i18next",
-    "sourceVersion": "f26f752a",
+    "sourceVersion": "2b3bc3be",
     "license": "MIT",
-    "contentHash": "55f0628214985b2b967334baf0bd0a66c50ecda5eb0bb8e8a139ad1face64b19",
-    "lastHarvestedAt": "2026-12-13T16:49:25.242Z",
+    "contentHash": "d380092c1a9f134d9e45127be471c53f06bc4c29f062a8a649ee9e94bd02cd4b",
+    "lastHarvestedAt": "2026-12-20T07:03:47.637Z",
     "learningId": "learn-github-i18next-react-i18next"
   },
   "clastix-kamaji": {

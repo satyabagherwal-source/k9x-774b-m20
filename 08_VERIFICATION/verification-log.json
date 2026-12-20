@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-BXV8",
-    "timestamp": "2026-12-18T08:31:47.252Z",
-    "repository": "freenet/freenet-core",
-    "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "bd3f5767efa656df53186b2d89691d0413ef6f0dd507c4c01f2113b17893f6b8",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-VBDU",
-    "timestamp": "2026-12-18T08:46:51.234Z",
-    "repository": "OpenUncensored/Qwen4-35B-A3B-Uncensored",
-    "learningId": "learn-huggingface-openuncensored-qwen4-35b-a3b-uncensored",
-    "contentHash": "6cd91f254dbfbb8371ea558a6bf579dcbf5c667dff3df4b6c01857206db8876f",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-VDZI",
     "timestamp": "2026-12-18T08:46:54.606Z",
     "repository": "touchlab/SKIE",
@@ -7490,6 +7460,36 @@
     "repository": "trinodb/trino",
     "learningId": "learn-github-trinodb-trino",
     "contentHash": "1f1fd21e1e8c3c76ece1a1c598eb0557b3236dbfe459c709ccd9616820b43c5a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-2BNO",
+    "timestamp": "2026-12-20T07:03:40.164Z",
+    "repository": "OpenMOSS-Team/MOSS-Image-Base",
+    "learningId": "learn-huggingface-openmoss-team-moss-image-base",
+    "contentHash": "cbcfb76f663a82ed6b8d47a104cf4618d555b6f3344138c5f7b114f082761de5",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-2HF3",
+    "timestamp": "2026-12-20T07:03:47.631Z",
+    "repository": "i18next/react-i18next",
+    "learningId": "learn-github-i18next-react-i18next",
+    "contentHash": "d380092c1a9f134d9e45127be471c53f06bc4c29f062a8a649ee9e94bd02cd4b",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

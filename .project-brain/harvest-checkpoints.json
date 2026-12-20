@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-20T06:49:16.360Z",
+  "last_updated": "2026-12-20T07:03:47.650Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2646,14 +2646,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-openmoss-team-moss-image-base",
-      "content_hash": "9dc6b6cc9ee5d2409a2577f54ebdf18c271f9b6ee3581a0134c25e881026e259",
-      "verified_at": "2026-12-14T15:49:15.408Z",
+      "content_hash": "cbcfb76f663a82ed6b8d47a104cf4618d555b6f3344138c5f7b114f082761de5",
+      "verified_at": "2026-12-20T07:03:40.192Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T15:49:15.408Z"
+      "last_updated": "2026-12-20T07:03:40.192Z"
     },
     "OpenMOSS-Team/MOSS-Image-SFT": {
       "repository": "OpenMOSS-Team/MOSS-Image-SFT",
@@ -6276,14 +6276,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-i18next-react-i18next",
-      "content_hash": "55f0628214985b2b967334baf0bd0a66c50ecda5eb0bb8e8a139ad1face64b19",
-      "verified_at": "2026-12-13T16:49:25.251Z",
+      "content_hash": "d380092c1a9f134d9e45127be471c53f06bc4c29f062a8a649ee9e94bd02cd4b",
+      "verified_at": "2026-12-20T07:03:47.649Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T16:49:25.251Z"
+      "last_updated": "2026-12-20T07:03:47.649Z"
     },
     "clastix/kamaji": {
       "repository": "clastix/kamaji",

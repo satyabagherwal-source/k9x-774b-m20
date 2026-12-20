@@ -20581,3 +20581,5 @@ Every entry in this ledger must capture:
 | `learn-github-grpc-grpc-rust` | `https://github.com/grpc/grpc-rust` | `b3b7fa6e` | Multi-dimensional audit evidence | 2026-12-20T06:36:10.034Z |
 | `learn-huggingface-nvidia-qwen3-8-flash-next-fp4-local` | `https://huggingface.co/nvidia/Qwen3.8-Flash-Next-FP4-Local` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-20T06:49:00.564Z |
 | `learn-github-trinodb-trino` | `https://github.com/trinodb/trino` | `3f124192` | Multi-dimensional audit evidence | 2026-12-20T06:49:16.348Z |
+| `learn-huggingface-openmoss-team-moss-image-base` | `https://huggingface.co/OpenMOSS-Team/MOSS-Image-Base` | `hf-openmos` | Multi-dimensional audit evidence | 2026-12-20T07:03:40.170Z |
+| `learn-github-i18next-react-i18next` | `https://github.com/i18next/react-i18next` | `2b3bc3be` | Multi-dimensional audit evidence | 2026-12-20T07:03:47.637Z |

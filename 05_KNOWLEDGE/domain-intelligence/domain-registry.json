@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-20T06:49:26.679Z",
+  "last_updated": "2026-12-20T07:03:57.215Z",
   "total_records": 4503,
   "domains": {
     "A": {
@@ -15199,8 +15199,8 @@
       "title": "Technical Construction Intelligence: i18next/react-i18next Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-i18next-react-i18next-technical-construction-intelligence-i18next-react-i18next-.md",
       "repository": "i18next/react-i18next",
-      "content_hash": "38c4a0e76397ee94a00aaf4538ccf68f999c5626c5212cf286e95dee8a71f668",
-      "created_at": "2026-12-13T16:49:25.575Z"
+      "content_hash": "a1e8d048940ed0be6a5b561a2fbc26753cfc6b6873df0443fc127e58ebb133f7",
+      "created_at": "2026-12-20T07:03:48.588Z"
     },
     "domain_intelligence-technical-construction-intelligence-siderolabs-talos-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-siderolabs-talos-core-invariants",
@@ -15321,8 +15321,8 @@
       "title": "Technical Construction Intelligence: i18next-react-i18next-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-i18next-react-i18next-learnings-technical-construction-intelligence-i18next-reac.md",
       "repository": "i18next-react-i18next-learnings",
-      "content_hash": "98d754098eb213cdebd940604c1a50780f7a24f892a2a5d2427ad0bd75ced937",
-      "created_at": "2026-12-13T16:50:07.854Z"
+      "content_hash": "6be1aa1738bf3b2d81233f2be90d8a4205a05dba2f436bbd99b19cfdf0ea01e2",
+      "created_at": "2026-12-20T07:03:54.715Z"
     },
     "domain_intelligence-technical-construction-intelligence-siderolabs-talos-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-siderolabs-talos-learnings-core-invariants",
@@ -22167,8 +22167,8 @@
       "title": "Research & Knowledge Intelligence: OpenMOSS-Team/MOSS-Image-Base Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openmoss-team-moss-image-base-research-knowledge-intelligence-openmoss-team-m.md",
       "repository": "OpenMOSS-Team/MOSS-Image-Base",
-      "content_hash": "85971c60d1df149adfc9176fca78beaf8e246815596c646ef961f8491ebfb3c5",
-      "created_at": "2026-12-14T15:49:15.916Z"
+      "content_hash": "603548390dff88beca85f1a4276acd83f73a86aeb4aeaa920da59a025c480891",
+      "created_at": "2026-12-20T07:03:40.695Z"
     },
     "domain_intelligence-design-intelligence-crosspaste-crosspaste-desktop-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-crosspaste-crosspaste-desktop-core-invariants",
@@ -22227,8 +22227,8 @@
       "title": "Research & Knowledge Intelligence: hf-openmoss-team-moss-image-base-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openmoss-team-moss-image-base-learnings-research-knowledge-intelligence-hf-op.md",
       "repository": "hf-openmoss-team-moss-image-base-learnings",
-      "content_hash": "ceff0b71b8740ad540831bcce470374fca38dd7f13ce371cd800c498772bd816",
-      "created_at": "2026-12-14T15:49:38.446Z"
+      "content_hash": "c5905baffb9d4252333124f8fecf3efd58765cb3dc58d79d7745fb1579b4f9f7",
+      "created_at": "2026-12-20T07:03:52.766Z"
     },
     "domain_intelligence-design-intelligence-crosspaste-crosspaste-desktop-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-crosspaste-crosspaste-desktop-learnings-core-invariants",
@@ -80910,8 +80910,8 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-op-studio-learnings-technical-construction-intelligence-zseven-w-op-stu.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "0fbe9b54244bd7a847df871741a9f599ad1bbe1f29042560bd8a96b818284dae",
-      "created_at": "2026-12-20T04:31:05.939Z"
+      "content_hash": "86b54cd7f5df4f8c5790045700421fd01ffc8f113eaa00f302c4ae6a6ce7c06e",
+      "created_at": "2026-12-20T07:03:57.215Z"
     },
     "DOM-L-5596FB09": {
       "record_id": "DOM-L-5596FB09",
