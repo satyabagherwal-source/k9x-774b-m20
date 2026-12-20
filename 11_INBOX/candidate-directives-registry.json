@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T05:57:00.566Z",
+  "last_updated": "2026-12-20T06:09:50.024Z",
   "directives": [
     {
       "id": "CD-001",
@@ -170514,6 +170514,35 @@
       "source_repo": "apache-shardingsphere",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-D6D545-add-evidence-based-response-and-clarific.md",
+      "staged_date": "2026-12-20"
+    },
+    {
+      "id": "CD-52AN",
+      "directive_title": "Replicate automatic VACUUM through the Raft log",
+      "source_repo": "rqlite-rqlite-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-52AN-replicate-automatic-vacuum-through-the-raft-log.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-20",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-B0B071",
+      "directive_title": "Replicate automatic VACUUM through the Raft log",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "rqlite-rqlite",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-B0B071-replicate-automatic-vacuum-through-the-r.md",
+      "staged_date": "2026-12-20"
+    },
+    {
+      "id": "CD-REV-23CDD9",
+      "directive_title": "Forensic Learning Record (Deep Inspection): Zleap-AI/SAG",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zleap-ai-sag",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-23CDD9-forensic-learning-record-deep-inspection.md",
       "staged_date": "2026-12-20"
     }
   ]

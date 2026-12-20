@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-20T05:57:01.097Z",
+  "last_updated": "2026-12-20T06:09:52.623Z",
   "total_records": 4502,
   "domains": {
     "A": {
@@ -18379,8 +18379,8 @@
       "title": "Architecture Intelligence: rqlite/rqlite Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rqlite-rqlite-architecture-intelligence-rqlite-rqlite-core-invariants.md",
       "repository": "rqlite/rqlite",
-      "content_hash": "2a8a8ed985887a77a921d575a509d6c359ef20205bcf10d1b661246a659c78aa",
-      "created_at": "2026-12-19T00:14:02.225Z"
+      "content_hash": "70f6e60a22cb2014ec0d3275763e0bf2d1925662ea700e14ab042cdd36bea93d",
+      "created_at": "2026-12-20T06:09:42.228Z"
     },
     "domain_intelligence-research-knowledge-intelligence-higurashi-ai-haru-4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-higurashi-ai-haru-4b-core-invariants",
@@ -20152,8 +20152,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "7a2f1f6c6d80ceeaf7a3fe40765993e18cbabbd9e88b9b6be2ca251f4a2c13a3",
-      "created_at": "2026-12-18T20:07:09.570Z"
+      "content_hash": "06ff4f1b30ef920d884540a48b6af652b6c839523f624147e7d13dee25750596",
+      "created_at": "2026-12-20T06:09:52.623Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -21839,8 +21839,8 @@
       "title": "Research & Knowledge Intelligence: meta-models/Muse-Spark-Open-816B-A42B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-models-muse-spark-open-816b-a42b-research-knowledge-intelligence-meta-mo.md",
       "repository": "meta-models/Muse-Spark-Open-816B-A42B",
-      "content_hash": "e7e9714594dd01b232dd8f59c53a0f7dbf910ce9ec7547a29771301c6bd666f1",
-      "created_at": "2026-12-12T17:47:41.126Z"
+      "content_hash": "4e578267a14a5e8a07c1f8efa537e83b2a1469dca9bacf5208357573bb2415ea",
+      "created_at": "2026-12-20T06:09:26.395Z"
     },
     "domain_intelligence-architecture-intelligence-nativescript-nativescript-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nativescript-nativescript-core-invariants",
@@ -21905,8 +21905,8 @@
       "title": "Research & Knowledge Intelligence: hf-meta-models-muse-spark-open-816b-a42b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-models-muse-spark-open-816b-a42b-learnings-research-knowledge-intelligen.md",
       "repository": "hf-meta-models-muse-spark-open-816b-a42b-learnings",
-      "content_hash": "067b24f98e083a2e3e9b3febf002a4ebbcfbaba6b185aaef04953e7ea80d3800",
-      "created_at": "2026-12-12T17:47:58.632Z"
+      "content_hash": "e72d8a5a00d314725a38f4460f874612ffcd8132955598a0c93272be1a56f00d",
+      "created_at": "2026-12-20T06:09:46.383Z"
     },
     "domain_intelligence-architecture-intelligence-nativescript-nativescript-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nativescript-nativescript-learnings-core-invariants",
@@ -25379,8 +25379,8 @@
       "title": "Architecture Intelligence: rqlite-rqlite-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rqlite-rqlite-learnings-architecture-intelligence-rqlite-rqlite-learnings-core-i.md",
       "repository": "rqlite-rqlite-learnings",
-      "content_hash": "b3e5980973efdc7aca036feb1443a6363329ea5035c272a9a5f6a29fe22fca7f",
-      "created_at": "2026-12-15T04:29:41.123Z"
+      "content_hash": "961baecdd2e368c459ceb12d95650d4a918ff925f32b9386933c69f2541a2c4f",
+      "created_at": "2026-12-20T06:09:49.187Z"
     },
     "domain_intelligence-research-knowledge-intelligence-unsloth-qwen3-8-flash-next-gguf-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-unsloth-qwen3-8-flash-next-gguf-core-invariants",

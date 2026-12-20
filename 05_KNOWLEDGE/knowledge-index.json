@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-20T05:57:01.621Z",
+  "last_updated": "2026-12-20T06:09:52.623Z",
   "total_verified_learnings": 9370,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38652,
+  "total_items": 38654,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -241878,8 +241878,8 @@
       "slug": "rqlite-rqlite",
       "platform": "github",
       "source_url": "https://github.com/rqlite/rqlite",
-      "source_version": "56773ff1",
-      "content_hash": "4ace6bb8c1472e46f84a96480dfbbb465d6833df204249152eb09f4624ae8654",
+      "source_version": "1a31abd0",
+      "content_hash": "111552d5ece3c4e0d218983817923187c9e784470754ede08187beac1c7da8f4",
       "dossier_path": "07_PROJECT_LEARNING/rqlite-rqlite-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rqlite-rqlite-learnings.md",
       "promoted_rules": [
@@ -241972,6 +241972,11 @@
           "number": 14863,
           "title": "Let the shell's HTTP client report the node it is using",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15093,
+          "title": "Replicate automatic VACUUM through the Raft log",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -241979,7 +241984,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T00:14:01.179Z",
+      "verified_at": "2026-12-20T06:09:40.905Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242021,10 +242026,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rqlite-rqlite-architecture-intelligence-rqlite-rqlite-core-invariants.md",
       "title": "Architecture Intelligence: rqlite/rqlite Core Invariants",
       "repository": "rqlite/rqlite",
-      "source_version": "56773ff1",
-      "content_hash": "2a8a8ed985887a77a921d575a509d6c359ef20205bcf10d1b661246a659c78aa",
+      "source_version": "1a31abd0",
+      "content_hash": "70f6e60a22cb2014ec0d3275763e0bf2d1925662ea700e14ab042cdd36bea93d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T00:14:02.225Z"
+      "persisted_at": "2026-12-20T06:09:42.228Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rqlite-rqlite": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rqlite-rqlite",
@@ -242033,10 +242038,10 @@
       "relative_path": "08_VERIFICATION/rqlite-rqlite-verification-protocol-empirical-defect-shield-for-rqlite-rqlite.md",
       "title": "Verification Protocol: Empirical Defect Shield for rqlite/rqlite",
       "repository": "rqlite/rqlite",
-      "source_version": "56773ff1",
-      "content_hash": "6065502b970a99ed02eaf29c69ac3240c2635de2162bae4b3c55d9c3b993e01f",
+      "source_version": "1a31abd0",
+      "content_hash": "91f38cb8acbea985a2a2681d74b55c7084fed1debad424274fa7786e5c7c9dc0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T00:14:02.736Z"
+      "persisted_at": "2026-12-20T06:09:42.714Z"
     },
     "rule-8495": {
       "learning_id": "rule-8495",
@@ -250005,9 +250010,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "7a2f1f6c6d80ceeaf7a3fe40765993e18cbabbd9e88b9b6be2ca251f4a2c13a3",
+      "content_hash": "06ff4f1b30ef920d884540a48b6af652b6c839523f624147e7d13dee25750596",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T20:07:09.570Z"
+      "persisted_at": "2026-12-20T06:09:52.623Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -258319,7 +258324,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B",
       "source_version": "hf-meta-models-muse-spark-open-816b-a42b",
-      "content_hash": "8f9f8b6297adf522defcea69206fa5a8e05942b6af4e1c8176b9a658aba68453",
+      "content_hash": "93d0346a636f043feb863fd6a91ac8e06e34e9703c56dbd3970ff1a8cb31b961",
       "dossier_path": "07_PROJECT_LEARNING/hf-meta-models-muse-spark-open-816b-a42b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-meta-models-muse-spark-open-816b-a42b-learnings.md",
       "promoted_rules": [
@@ -258349,7 +258354,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T14:48:08.320Z",
+      "verified_at": "2026-12-20T06:09:25.462Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -258366,9 +258371,9 @@
       "title": "Research & Knowledge Intelligence: meta-models/Muse-Spark-Open-816B-A42B Core Invariants",
       "repository": "meta-models/Muse-Spark-Open-816B-A42B",
       "source_version": "hf-meta-models-muse-spark-open-816b-a42b",
-      "content_hash": "e7e9714594dd01b232dd8f59c53a0f7dbf910ce9ec7547a29771301c6bd666f1",
+      "content_hash": "4e578267a14a5e8a07c1f8efa537e83b2a1469dca9bacf5208357573bb2415ea",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T17:47:41.126Z"
+      "persisted_at": "2026-12-20T06:09:26.395Z"
     },
     "learn-github-nativescript-nativescript": {
       "learning_id": "learn-github-nativescript-nativescript",
@@ -258537,9 +258542,9 @@
       "title": "Research & Knowledge Intelligence: hf-meta-models-muse-spark-open-816b-a42b-learnings Core Invariants",
       "repository": "hf-meta-models-muse-spark-open-816b-a42b-learnings",
       "source_version": "HEAD",
-      "content_hash": "067b24f98e083a2e3e9b3febf002a4ebbcfbaba6b185aaef04953e7ea80d3800",
+      "content_hash": "e72d8a5a00d314725a38f4460f874612ffcd8132955598a0c93272be1a56f00d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-12T17:47:58.632Z"
+      "persisted_at": "2026-12-20T06:09:46.383Z"
     },
     "candidate_directive-ios-never-re-attach-torn-down-listview-item-views": {
       "item_id": "candidate_directive-ios-never-re-attach-torn-down-listview-item-views",
@@ -270879,9 +270884,9 @@
       "title": "Architecture Intelligence: rqlite-rqlite-learnings Core Invariants",
       "repository": "rqlite-rqlite-learnings",
       "source_version": "HEAD",
-      "content_hash": "b3e5980973efdc7aca036feb1443a6363329ea5035c272a9a5f6a29fe22fca7f",
+      "content_hash": "961baecdd2e368c459ceb12d95650d4a918ff925f32b9386933c69f2541a2c4f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T04:29:41.123Z"
+      "persisted_at": "2026-12-20T06:09:49.187Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rqlite-rqlite-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rqlite-rqlite-learnings",
@@ -270891,9 +270896,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rqlite-rqlite-learnings",
       "repository": "rqlite-rqlite-learnings",
       "source_version": "HEAD",
-      "content_hash": "686e3eb167b849f49b4e2237a8835c469c3ff4283fe0c219acce207e6a25039f",
+      "content_hash": "21985ee0195ba53ee61ca44acdd3eee8624afd7be4ebf4c5a36a21d1691ff1ad",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T04:29:41.567Z"
+      "persisted_at": "2026-12-20T06:09:49.602Z"
     },
     "learn-huggingface-unsloth-qwen3-8-flash-next-gguf": {
       "learning_id": "learn-huggingface-unsloth-qwen3-8-flash-next-gguf",
@@ -542684,6 +542689,32 @@
       "content_hash": "64ec380ba47fa2802e0f09ed41a9a5b001bcd0c624dca9825be2310c01239104",
       "domain_letter": "H",
       "persisted_at": "2026-12-20T05:56:57.297Z"
+    },
+    "rule-15093": {
+      "learning_id": "rule-15093",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15093,
+      "title": "Replicate automatic VACUUM through the Raft log",
+      "source_url": "https://github.com/rqlite/rqlite",
+      "source_version": "1a31abd0",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T06:09:40.905Z"
+    },
+    "candidate_directive-replicate-automatic-vacuum-through-the-raft-log": {
+      "item_id": "candidate_directive-replicate-automatic-vacuum-through-the-raft-log",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-52AN-replicate-automatic-vacuum-through-the-raft-log.md",
+      "title": "Replicate automatic VACUUM through the Raft log",
+      "repository": "rqlite-rqlite-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c9835656d9992e49abe0a073df5b105be27146fe71c5d47ac6415963486f0f86",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-20T06:09:48.768Z"
     }
   },
   "ai-builder-brain": {

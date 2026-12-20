@@ -1565,8 +1565,8 @@
     "sourceUrl": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B",
     "sourceVersion": "hf-meta-models-muse-spark-open-816b-a42b",
     "license": "Open-Source",
-    "contentHash": "8f9f8b6297adf522defcea69206fa5a8e05942b6af4e1c8176b9a658aba68453",
-    "lastHarvestedAt": "2026-12-14T14:48:08.767Z",
+    "contentHash": "93d0346a636f043feb863fd6a91ac8e06e34e9703c56dbd3970ff1a8cb31b961",
+    "lastHarvestedAt": "2026-12-20T06:09:25.936Z",
     "learningId": "learn-huggingface-meta-models-muse-spark-open-816b-a42b"
   },
   "hf-black-forest-labs-flux-3-image-klein-comfy": {
@@ -4913,10 +4913,10 @@
     "repository": "rqlite/rqlite",
     "platform": "github",
     "sourceUrl": "https://github.com/rqlite/rqlite",
-    "sourceVersion": "56773ff1",
+    "sourceVersion": "1a31abd0",
     "license": "MIT",
-    "contentHash": "4ace6bb8c1472e46f84a96480dfbbb465d6833df204249152eb09f4624ae8654",
-    "lastHarvestedAt": "2026-12-19T00:14:01.508Z",
+    "contentHash": "111552d5ece3c4e0d218983817923187c9e784470754ede08187beac1c7da8f4",
+    "lastHarvestedAt": "2026-12-20T06:09:41.350Z",
     "learningId": "learn-github-rqlite-rqlite"
   },
   "arco-design-arco-design": {

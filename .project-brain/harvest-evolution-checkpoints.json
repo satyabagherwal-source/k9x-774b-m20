@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T05:57:02.030Z",
+  "last_updated": "2026-12-20T06:09:53.037Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-20T04:44:02.853Z",
@@ -13,7 +13,7 @@
       "staged_for_review": 1
     },
     "zleap-ai-sag-learnings.md": {
-      "processed_at": "2026-12-18T20:07:07.700Z",
+      "processed_at": "2026-12-20T06:09:50.050Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2863,9 +2863,9 @@
       "staged_for_review": 0
     },
     "hf-meta-models-muse-spark-open-816b-a42b-learnings.md": {
-      "processed_at": "2026-12-14T14:48:46.931Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 1
+      "processed_at": "2026-12-20T06:09:45.871Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 0
     },
     "hf-black-forest-labs-flux-3-image-klein-comfy-learnings.md": {
       "processed_at": "2026-12-14T15:04:16.670Z",
@@ -3108,7 +3108,7 @@
       "staged_for_review": 1
     },
     "rqlite-rqlite-learnings.md": {
-      "processed_at": "2026-12-15T04:29:38.592Z",
+      "processed_at": "2026-12-20T06:09:46.861Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5118,7 +5118,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 12330,
+  "total_dossiers_evaluated": 12333,
   "total_canonical_promoted": 1104,
-  "total_staged_for_review": 9074
+  "total_staged_for_review": 9076
 }

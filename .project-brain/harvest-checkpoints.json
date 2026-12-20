@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-20T05:56:50.006Z",
+  "last_updated": "2026-12-20T06:09:41.361Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2421,14 +2421,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-meta-models-muse-spark-open-816b-a42b",
-      "content_hash": "8f9f8b6297adf522defcea69206fa5a8e05942b6af4e1c8176b9a658aba68453",
-      "verified_at": "2026-12-14T14:48:08.777Z",
+      "content_hash": "93d0346a636f043feb863fd6a91ac8e06e34e9703c56dbd3970ff1a8cb31b961",
+      "verified_at": "2026-12-20T06:09:25.955Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T14:48:08.777Z"
+      "last_updated": "2026-12-20T06:09:25.955Z"
     },
     "black-forest-labs/flux-3-image-klein-comfy": {
       "repository": "black-forest-labs/flux-3-image-klein-comfy",
@@ -7491,14 +7491,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rqlite-rqlite",
-      "content_hash": "4ace6bb8c1472e46f84a96480dfbbb465d6833df204249152eb09f4624ae8654",
-      "verified_at": "2026-12-19T00:14:01.517Z",
+      "content_hash": "111552d5ece3c4e0d218983817923187c9e784470754ede08187beac1c7da8f4",
+      "verified_at": "2026-12-20T06:09:41.360Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T00:14:01.517Z"
+      "last_updated": "2026-12-20T06:09:41.360Z"
     },
     "arco-design/arco-design": {
       "repository": "arco-design/arco-design",

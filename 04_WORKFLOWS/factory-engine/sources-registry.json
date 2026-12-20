@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-20T05:56:54.505Z",
-    "lastVerified": "2026-12-20T05:56:54.505Z",
+    "lastChecked": "2026-12-20T06:09:45.633Z",
+    "lastVerified": "2026-12-20T06:09:45.633Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -245,9 +245,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-20T05:11:06.474Z",
+    "lastChecked": "2026-12-20T06:09:37.202Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-20T05:11:06.474Z"
+    "lastVerified": "2026-12-20T06:09:37.202Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1644,9 +1644,9 @@
   "lunasec-io-lunasec": {
     "name": "lunasec",
     "officialUrl": "https://github.com/lunasec-io/lunasec",
-    "lastChecked": "2026-12-19T23:27:41.560Z",
+    "lastChecked": "2026-12-20T06:09:32.370Z",
     "revisionIdentifier": "c6bb0762",
-    "lastVerified": "2026-12-19T23:27:41.560Z"
+    "lastVerified": "2026-12-20T06:09:32.370Z"
   },
   "seaql-sea-orm": {
     "name": "sea-orm",
@@ -2389,8 +2389,8 @@
     "officialUrl": "https://github.com/alexellis/k3sup",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-19T02:42:44.702Z",
-    "lastVerified": "2026-12-19T02:42:44.702Z",
+    "lastChecked": "2026-12-20T06:09:29.704Z",
+    "lastVerified": "2026-12-20T06:09:29.704Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-alexellis-k3sup",
@@ -3159,9 +3159,9 @@
   "leecade-react-native-swiper": {
     "name": "react-native-swiper",
     "officialUrl": "https://github.com/leecade/react-native-swiper",
-    "lastChecked": "2026-12-16T21:22:05.981Z",
+    "lastChecked": "2026-12-20T06:09:27.627Z",
     "revisionIdentifier": "98cc9060",
-    "lastVerified": "2026-12-16T21:22:05.981Z"
+    "lastVerified": "2026-12-20T06:09:27.627Z"
   },
   "taubyte-tau": {
     "name": "tau",
@@ -4482,9 +4482,9 @@
   "gitui-org-gitui": {
     "name": "gitui",
     "officialUrl": "https://github.com/gitui-org/gitui",
-    "lastChecked": "2026-12-18T14:56:57.231Z",
+    "lastChecked": "2026-12-20T06:09:22.319Z",
     "revisionIdentifier": "d7214ecc",
-    "lastVerified": "2026-12-18T14:56:57.231Z"
+    "lastVerified": "2026-12-20T06:09:22.319Z"
   },
   "hf-minimaxai-minimax-h3": {
     "name": "MiniMaxAI/MiniMax-H3",
@@ -5683,12 +5683,12 @@
     "officialUrl": "https://github.com/rqlite/rqlite",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-19T00:13:59.972Z",
-    "lastVerified": "2026-12-19T00:13:59.972Z",
+    "lastChecked": "2026-12-20T06:09:39.485Z",
+    "lastVerified": "2026-12-20T06:09:39.485Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rqlite-rqlite",
-    "contentHash": "4ace6bb8c1472e46f84a96480dfbbb465d6833df204249152eb09f4624ae8654",
+    "contentHash": "111552d5ece3c4e0d218983817923187c9e784470754ede08187beac1c7da8f4",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -8995,13 +8995,13 @@
     "officialUrl": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-14T14:45:38.479Z",
-    "lastVerified": "2026-12-14T14:45:38.479Z",
+    "lastChecked": "2026-12-20T06:09:24.864Z",
+    "lastVerified": "2026-12-20T06:09:24.864Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-meta-models-muse-spark-open-816b-a42b",
-    "contentHash": "8f9f8b6297adf522defcea69206fa5a8e05942b6af4e1c8176b9a658aba68453",
-    "promotedRulesCount": 2,
+    "contentHash": "93d0346a636f043feb863fd6a91ac8e06e34e9703c56dbd3970ff1a8cb31b961",
+    "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",

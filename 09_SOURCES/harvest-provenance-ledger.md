@@ -20571,3 +20571,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-pyannote-speaker-diarization-community-1` | `https://huggingface.co/pyannote/speaker-diarization-community-1` | `hf-pyannot` | Multi-dimensional audit evidence | 2026-12-20T05:56:34.085Z |
 | `learn-github-actix-actix-web` | `https://github.com/actix/actix-web` | `1ff7db5e` | Multi-dimensional audit evidence | 2026-12-20T05:56:37.513Z |
 | `learn-github-apache-shardingsphere` | `https://github.com/apache/shardingsphere` | `8aeecc15` | Multi-dimensional audit evidence | 2026-12-20T05:56:49.991Z |
+| `learn-huggingface-meta-models-muse-spark-open-816b-a42b` | `https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B` | `hf-meta-mo` | Multi-dimensional audit evidence | 2026-12-20T06:09:25.936Z |
+| `learn-github-rqlite-rqlite` | `https://github.com/rqlite/rqlite` | `1a31abd0` | Multi-dimensional audit evidence | 2026-12-20T06:09:41.350Z |
