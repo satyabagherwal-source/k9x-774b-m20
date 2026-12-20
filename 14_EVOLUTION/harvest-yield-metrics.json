@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T10:35:16.463Z",
-  "total_cycles_completed": 19325,
-  "total_learnings_persisted": 19325,
-  "total_rules_promoted": 16357,
+  "last_updated": "2026-12-20T10:56:05.699Z",
+  "total_cycles_completed": 19327,
+  "total_learnings_persisted": 19327,
+  "total_rules_promoted": 16361,
   "history": [
-    {
-      "timestamp": "2026-12-19T14:36:32.032Z",
-      "repository": "Aleph-Alpha/Bienenelfe-1",
-      "learningId": "learn-huggingface-aleph-alpha-kolibri-1",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T14:36:33.368Z",
-      "repository": "sxyazi/yazi",
-      "learningId": "learn-github-sxyazi-yazi",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T14:36:38.499Z",
       "repository": "Jarvis322/macos-sysdata",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-20T10:35:16.463Z",
       "repository": "wcandillon/react-native-skia",
       "learningId": "learn-github-wcandillon-react-native-skia",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T10:55:14.103Z",
+      "repository": "skyhook-io/radar",
+      "learningId": "learn-github-skyhook-io-radar",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T10:56:05.699Z",
+      "repository": "ntex-rs/ntex",
+      "learningId": "learn-github-ntex-rs-ntex",
       "promotedRulesCount": 3,
       "status": "PROMOTED"
     }

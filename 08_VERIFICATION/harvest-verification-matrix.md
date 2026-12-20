@@ -20572,3 +20572,6 @@
 | `CYCLE-2026-12-20-PROJ-EVOLVE` | `2026-12-20T09:51:41.440Z` | `nucleoidai-nucleoid` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-3328BC47` [Domain H] | Yes (`5e6c446a...`) |
 | `CYCLE-20261220-MG69` | `2026-12-20T10:35:16.449Z` | `wcandillon/react-native-skia` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15123, Rule 15124, Rule 15125` | Yes (`91510eb5...`) |
 | `CYCLE-2026-12-20-PROJ-EVOLVE` | `2026-12-20T10:35:55.303Z` | `shopify-react-native-skia` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-19329AA6` [Domain H] | Yes (`ab77b87d...`) |
+| `CYCLE-20261220-C4A0` | `2026-12-20T10:55:14.088Z` | `skyhook-io/radar` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15126` | Yes (`5e855bc5...`) |
+| `CYCLE-20261220-D839` | `2026-12-20T10:56:05.685Z` | `ntex-rs/ntex` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15127, Rule 15128, Rule 15129` | Yes (`f4ae8416...`) |
+| `CYCLE-2026-12-20-PROJ-EVOLVE` | `2026-12-20T10:56:51.206Z` | `ntex-rs-ntex` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-515EF192` [Domain H] | Yes (`271bdb5d...`) |

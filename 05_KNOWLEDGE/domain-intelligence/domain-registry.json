@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-20T10:36:04.259Z",
-  "total_records": 4519,
+  "last_updated": "2026-12-20T10:57:00.598Z",
+  "total_records": 4520,
   "domains": {
     "A": {
       "total": 53,
@@ -2516,7 +2516,7 @@
       ]
     },
     "H": {
-      "total": 1226,
+      "total": 1227,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3743,7 +3743,8 @@
         "DOM-H-CC5F79BA",
         "domain_intelligence-technical-construction-intelligence-builderio-builder-learnings-core-invariants",
         "DOM-H-3328BC47",
-        "DOM-H-19329AA6"
+        "DOM-H-19329AA6",
+        "DOM-H-515EF192"
       ]
     },
     "I": {
@@ -17442,8 +17443,8 @@
       "title": "Architecture Intelligence: skyhook-io/radar Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-architecture-intelligence-skyhook-io-radar-core-invariants.md",
       "repository": "skyhook-io/radar",
-      "content_hash": "0afea795136ca74eef347d2d25d49f7eca2a397a88ef4198ca86598ad18ecdb9",
-      "created_at": "2026-12-19T06:18:57.367Z"
+      "content_hash": "b93aafe916601edb8359d8a504260d327a962adb6bc09e8f291db24e7ac2fc02",
+      "created_at": "2026-12-20T10:55:15.081Z"
     },
     "DOM-D-694FEEFE": {
       "record_id": "DOM-D-694FEEFE",
@@ -17553,8 +17554,8 @@
       "title": "Architecture Intelligence: skyhook-io-radar-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-learnings-architecture-intelligence-skyhook-io-radar-learnings-.md",
       "repository": "skyhook-io-radar-learnings",
-      "content_hash": "7c0b8856b449c8ec8188948800dd5d40a00145f988716187115aff66d4aeb06e",
-      "created_at": "2026-12-19T06:19:06.178Z"
+      "content_hash": "6218dc31a7a24d74dae083bd4cffc3d0edfffd2480fe1ecfb2b8dc1a9790d934",
+      "created_at": "2026-12-20T10:56:57.821Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-vl-8b-instruct-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-vl-8b-instruct-core-invariants",
@@ -47275,8 +47276,8 @@
       "title": "Technical Construction Intelligence: ntex-rs/ntex Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ntex-rs-ntex-technical-construction-intelligence-ntex-rs-ntex-core-invariants.md",
       "repository": "ntex-rs/ntex",
-      "content_hash": "5c3dca0216d750543b2cff95d71d4afa0784d32ab20a247cc4a3965d06485551",
-      "created_at": "2026-12-13T23:58:38.174Z"
+      "content_hash": "53788bc401520c107dbec7ebd6ee042929382fcaaf36c7d6543c04351898edfc",
+      "created_at": "2026-12-20T10:56:07.481Z"
     },
     "domain_intelligence-technical-construction-intelligence-ntex-rs-ntex-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-ntex-rs-ntex-learnings-core-invariants",
@@ -47284,8 +47285,8 @@
       "title": "Technical Construction Intelligence: ntex-rs-ntex-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ntex-rs-ntex-learnings-technical-construction-intelligence-ntex-rs-ntex-learning.md",
       "repository": "ntex-rs-ntex-learnings",
-      "content_hash": "37a6ac1e3656b07035541a5d12576bf75e1610754de6bd956c6b1d5811d02f72",
-      "created_at": "2026-12-13T23:58:47.028Z"
+      "content_hash": "6f4998fe9d24936cb9450f4b09c73c1f6cc0d3a2c756c2f852a1a12fee4efd5f",
+      "created_at": "2026-12-20T10:56:55.162Z"
     },
     "DOM-I-F9C7458B": {
       "record_id": "DOM-I-F9C7458B",
@@ -76303,8 +76304,8 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zseven-w-openpencil-learnings-architecture-intelligence-zseven-w-openpencil-lear.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "d3737fff23d88e1b589589985b43cbcf8638dc23c4d42bdb8c2516ee8d3c5280",
-      "created_at": "2026-12-20T10:36:01.486Z"
+      "content_hash": "f99ef5da2338627784221964b25f75c53cbebb6da76acbe06e37e49e716adc70",
+      "created_at": "2026-12-20T10:57:00.598Z"
     },
     "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core": {
       "record_id": "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core",
@@ -81264,6 +81265,40 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-20T10:35:55.186Z"
+    },
+    "DOM-H-515EF192": {
+      "record_id": "DOM-H-515EF192",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Chunked Framing Overhead on In-Memory HTTP Response Bodies (BUG-NTEX-01)",
+      "content": "Do not treat all async response bodies as black-box streams; check for contiguous in-memory representation to optimize protocol framing.",
+      "content_hash": "271bdb5d123c1fa5fdd7f50458efc9ae5c822dc02c0bc721dbdcbaf3fa61eeb9",
+      "summary": "`Encoder::response()` lacked dynamic downcasting inspection to differentiate in-memory static slices from true asynchronous stream bodies (` -> Do not treat all async response bodies as black-box streams; check for contiguous in-memory representation to optimize protocol framing.",
+      "provenance": {
+        "source_uri": "project://ntex-rs-ntex/ntex-rs-ntex-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-20T10:56:11.084Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (ntex-rs-ntex)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `a79b3ea6`. Test: `test_in_place_compression_content_length`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-20T10:56:51.119Z"
     }
   }
 }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-20T10:35:16.467Z",
+  "last_updated": "2026-12-20T10:56:05.704Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5211,14 +5211,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-skyhook-io-radar",
-      "content_hash": "f560ec0520167157fd5ff5510738aaad02c4cf682b813d7d4540261f05058066",
-      "verified_at": "2026-12-19T06:18:56.412Z",
+      "content_hash": "5e855bc5aa44ad969516935c436c4c808d28f449ef7d2e1ad5723632fdc99424",
+      "verified_at": "2026-12-20T10:55:14.107Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T06:18:56.412Z"
+      "last_updated": "2026-12-20T10:55:14.107Z"
     },
     "mitmproxy/mitmproxy": {
       "repository": "mitmproxy/mitmproxy",
@@ -8811,14 +8811,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ntex-rs-ntex",
-      "content_hash": "32f92e6ead7667839ff7e44643add0734f9990be437a6cf5210215ce17645e8e",
-      "verified_at": "2026-12-18T19:12:50.128Z",
+      "content_hash": "f4ae841617d88ffc2e2a871fd7b2217b3055d7438a8ca27bbad68e0661cf6185",
+      "verified_at": "2026-12-20T10:56:05.703Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T19:12:50.128Z"
+      "last_updated": "2026-12-20T10:56:05.703Z"
     },
     "learnapollo/learnapollo": {
       "repository": "learnapollo/learnapollo",

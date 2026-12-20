@@ -3393,10 +3393,10 @@
     "repository": "skyhook-io/radar",
     "platform": "github",
     "sourceUrl": "https://github.com/skyhook-io/radar",
-    "sourceVersion": "40048773",
+    "sourceVersion": "7f505001",
     "license": "Apache-2.0",
-    "contentHash": "f560ec0520167157fd5ff5510738aaad02c4cf682b813d7d4540261f05058066",
-    "lastHarvestedAt": "2026-12-19T06:18:56.400Z",
+    "contentHash": "5e855bc5aa44ad969516935c436c4c808d28f449ef7d2e1ad5723632fdc99424",
+    "lastHarvestedAt": "2026-12-20T10:55:14.095Z",
     "learningId": "learn-github-skyhook-io-radar"
   },
   "mitmproxy-mitmproxy": {
@@ -5793,10 +5793,10 @@
     "repository": "ntex-rs/ntex",
     "platform": "github",
     "sourceUrl": "https://github.com/ntex-rs/ntex",
-    "sourceVersion": "fe7f0e06",
+    "sourceVersion": "e43e5766",
     "license": "Apache-2.0",
-    "contentHash": "32f92e6ead7667839ff7e44643add0734f9990be437a6cf5210215ce17645e8e",
-    "lastHarvestedAt": "2026-12-18T19:12:50.116Z",
+    "contentHash": "f4ae841617d88ffc2e2a871fd7b2217b3055d7438a8ca27bbad68e0661cf6185",
+    "lastHarvestedAt": "2026-12-20T10:56:05.691Z",
     "learningId": "learn-github-ntex-rs-ntex"
   },
   "learnapollo-learnapollo": {

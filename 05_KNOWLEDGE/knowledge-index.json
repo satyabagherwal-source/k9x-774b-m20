@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-20T10:36:04.711Z",
+  "last_updated": "2026-12-20T10:57:01.035Z",
   "total_verified_learnings": 9371,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38739,
+  "total_items": 38748,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "6ca4aa412a98024cddeecb44b106c90b790fb242e5e37676f37ef2b62e420881",
+      "content_hash": "3297f0d093df5c1b87a626b9cfc557cf48e5eef27e4b14868b9e74546d41bd5c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T10:36:01.941Z"
+      "persisted_at": "2026-12-20T10:57:01.035Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -220436,8 +220436,8 @@
       "slug": "ntex-rs-ntex",
       "platform": "github",
       "source_url": "https://github.com/ntex-rs/ntex",
-      "source_version": "fe7f0e06",
-      "content_hash": "32f92e6ead7667839ff7e44643add0734f9990be437a6cf5210215ce17645e8e",
+      "source_version": "e43e5766",
+      "content_hash": "f4ae841617d88ffc2e2a871fd7b2217b3055d7438a8ca27bbad68e0661cf6185",
       "dossier_path": "07_PROJECT_LEARNING/ntex-rs-ntex-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ntex-rs-ntex-learnings.md",
       "promoted_rules": [
@@ -220505,6 +220505,21 @@
           "number": 14831,
           "title": "Attach classic BPF steering program to SO_REUSEPORT listeners on Linux",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15127,
+          "title": "In-Place Size Bounding for Transport Compression",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15128,
+          "title": "Isolation of Host OS Certificate Stores in TLS Identity Import",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15129,
+          "title": "Allocator-Aligned Structure Padding for Type-Erased Recycled Futures",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -220512,7 +220527,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T19:12:49.552Z",
+      "verified_at": "2026-12-20T10:56:05.217Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -220566,10 +220581,10 @@
       "relative_path": "08_VERIFICATION/ntex-rs-ntex-verification-protocol-empirical-defect-shield-for-ntex-rs-ntex.md",
       "title": "Verification Protocol: Empirical Defect Shield for ntex-rs/ntex",
       "repository": "ntex-rs/ntex",
-      "source_version": "fe7f0e06",
-      "content_hash": "7697a6ebd75e4370a941385c2c130e74fcf6779534111c1214634cb7039e0ec7",
+      "source_version": "e43e5766",
+      "content_hash": "b5c288119ae0f342e55ba3bdd2c0922ef8e172485c0a24c9975a5302a85fa15b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T19:12:51.648Z"
+      "persisted_at": "2026-12-20T10:56:07.934Z"
     },
     "learn-github-callstack-react-native-paper": {
       "learning_id": "learn-github-callstack-react-native-paper",
@@ -221018,9 +221033,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ntex-rs-ntex-learnings",
       "repository": "ntex-rs-ntex-learnings",
       "source_version": "HEAD",
-      "content_hash": "c92c4d46fa0dd2930cbb2164348f6dbfc25a1153cdad0de8a63f1799f1b66255",
+      "content_hash": "11f512569a89b1e22c66ccf0e9a77a591924a2928f867555e2368756c12d0572",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T19:13:05.608Z"
+      "persisted_at": "2026-12-20T10:56:55.580Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-t5-t5-small-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-t5-t5-small-learnings-core-invariants",
@@ -237462,8 +237477,8 @@
       "slug": "skyhook-io-radar",
       "platform": "github",
       "source_url": "https://github.com/skyhook-io/radar",
-      "source_version": "40048773",
-      "content_hash": "f560ec0520167157fd5ff5510738aaad02c4cf682b813d7d4540261f05058066",
+      "source_version": "7f505001",
+      "content_hash": "5e855bc5aa44ad969516935c436c4c808d28f449ef7d2e1ad5723632fdc99424",
       "dossier_path": "07_PROJECT_LEARNING/skyhook-io-radar-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/skyhook-io-radar-learnings.md",
       "promoted_rules": [
@@ -237626,6 +237641,11 @@
           "number": 14911,
           "title": "Show live GPU compute and memory on the GPUs Devices and Workloads tabs",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15126,
+          "title": "replace shared services rail with quiet edges and 3-tab toolbar",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -237633,7 +237653,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T06:18:55.935Z",
+      "verified_at": "2026-12-20T10:55:13.616Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237675,10 +237695,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-architecture-intelligence-skyhook-io-radar-core-invariants.md",
       "title": "Architecture Intelligence: skyhook-io/radar Core Invariants",
       "repository": "skyhook-io/radar",
-      "source_version": "40048773",
-      "content_hash": "0afea795136ca74eef347d2d25d49f7eca2a397a88ef4198ca86598ad18ecdb9",
+      "source_version": "7f505001",
+      "content_hash": "b93aafe916601edb8359d8a504260d327a962adb6bc09e8f291db24e7ac2fc02",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T06:18:57.367Z"
+      "persisted_at": "2026-12-20T10:55:15.081Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar",
@@ -237687,10 +237707,10 @@
       "relative_path": "08_VERIFICATION/skyhook-io-radar-verification-protocol-empirical-defect-shield-for-skyhook-io-ra.md",
       "title": "Verification Protocol: Empirical Defect Shield for skyhook-io/radar",
       "repository": "skyhook-io/radar",
-      "source_version": "40048773",
-      "content_hash": "9dcc5100c3961a12568eb538f7c638a13c2a6b31b6783f3063e04b208dea4b16",
+      "source_version": "7f505001",
+      "content_hash": "e8685d5aba507d1faa6dcb1afc39a45b7e967fb4a7e1b9c6f5a012409bb4cbe1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T06:18:58.180Z"
+      "persisted_at": "2026-12-20T10:55:15.499Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v3-2-learnings-core-inva": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v3-2-learnings-core-inva",
@@ -237724,9 +237744,9 @@
       "title": "Architecture Intelligence: skyhook-io-radar-learnings Core Invariants",
       "repository": "skyhook-io-radar-learnings",
       "source_version": "HEAD",
-      "content_hash": "7c0b8856b449c8ec8188948800dd5d40a00145f988716187115aff66d4aeb06e",
+      "content_hash": "6218dc31a7a24d74dae083bd4cffc3d0edfffd2480fe1ecfb2b8dc1a9790d934",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T06:19:06.178Z"
+      "persisted_at": "2026-12-20T10:56:57.821Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar-learnings",
@@ -237736,9 +237756,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for skyhook-io-radar-learnings",
       "repository": "skyhook-io-radar-learnings",
       "source_version": "HEAD",
-      "content_hash": "2c146e78ef470d865bcad59c622f551a4df7be3c1fedba0811b7c0aef836c4f4",
+      "content_hash": "f0297118b95adf57424d7f9c1d03c722af05a819503a82d96be54d122087ad0f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T06:19:06.900Z"
+      "persisted_at": "2026-12-20T10:56:58.251Z"
     },
     "learn-huggingface-qwen-qwen3-vl-8b-instruct": {
       "learning_id": "learn-huggingface-qwen-qwen3-vl-8b-instruct",
@@ -371602,10 +371622,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ntex-rs-ntex-technical-construction-intelligence-ntex-rs-ntex-core-invariants.md",
       "title": "Technical Construction Intelligence: ntex-rs/ntex Core Invariants",
       "repository": "ntex-rs/ntex",
-      "source_version": "92e1c1d4",
-      "content_hash": "5c3dca0216d750543b2cff95d71d4afa0784d32ab20a247cc4a3965d06485551",
+      "source_version": "e43e5766",
+      "content_hash": "53788bc401520c107dbec7ebd6ee042929382fcaaf36c7d6543c04351898edfc",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T23:58:38.174Z"
+      "persisted_at": "2026-12-20T10:56:07.481Z"
     },
     "rule-10580": {
       "learning_id": "rule-10580",
@@ -371641,9 +371661,9 @@
       "title": "Technical Construction Intelligence: ntex-rs-ntex-learnings Core Invariants",
       "repository": "ntex-rs-ntex-learnings",
       "source_version": "HEAD",
-      "content_hash": "37a6ac1e3656b07035541a5d12576bf75e1610754de6bd956c6b1d5811d02f72",
+      "content_hash": "6f4998fe9d24936cb9450f4b09c73c1f6cc0d3a2c756c2f852a1a12fee4efd5f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T23:58:47.028Z"
+      "persisted_at": "2026-12-20T10:56:55.162Z"
     },
     "rule-10581": {
       "learning_id": "rule-10581",
@@ -521502,13 +521522,13 @@
       "item_id": "candidate_directive-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-NEJQ-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-EE3I-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
       "title": "variables): keep overflowing variant columns reachable in the variables panel",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "9bc57adff7d8806dc0b6fec3e1a4ec85a082c033802a358c6d518eac85220ed2",
+      "content_hash": "fb22aa0df5fb54991bd488983b29f4bce6aefd3c4a631e309e634d3af124adc5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T10:36:00.999Z"
+      "persisted_at": "2026-12-20T10:57:00.127Z"
     },
     "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants",
@@ -521518,9 +521538,9 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "d3737fff23d88e1b589589985b43cbcf8638dc23c4d42bdb8c2516ee8d3c5280",
+      "content_hash": "f99ef5da2338627784221964b25f75c53cbebb6da76acbe06e37e49e716adc70",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T10:36:01.486Z"
+      "persisted_at": "2026-12-20T10:57:00.598Z"
     },
     "rule-14526": {
       "learning_id": "rule-14526",
@@ -543960,6 +543980,122 @@
       "content_hash": "ce333f084ce557f03a6036ddbc5b64572fc376e2a700d00fbb5cb77af225f51a",
       "domain_letter": "H",
       "persisted_at": "2026-12-20T10:35:58.820Z"
+    },
+    "rule-15126": {
+      "learning_id": "rule-15126",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15126,
+      "title": "replace shared services rail with quiet edges and 3-tab toolbar",
+      "source_url": "https://github.com/skyhook-io/radar",
+      "source_version": "7f505001",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T10:55:13.616Z"
+    },
+    "candidate_directive-replace-shared-services-rail-with-quiet-edges-and-3-tab-toolbar": {
+      "item_id": "candidate_directive-replace-shared-services-rail-with-quiet-edges-and-3-tab-toolbar",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-C4OG-replace-shared-services-rail-with-quiet-edges-and-3-tab-toolbar.md",
+      "title": "replace shared services rail with quiet edges and 3-tab toolbar",
+      "repository": "skyhook-io/radar",
+      "source_version": "7f505001",
+      "content_hash": "9ab2fb0e98fdbeae0ea8331e1f54ff69a22675d3387f5f91b2cf187709ca6666",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-20T10:55:14.610Z"
+    },
+    "rule-15127": {
+      "learning_id": "rule-15127",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15127,
+      "title": "In-Place Size Bounding for Transport Compression",
+      "source_url": "https://github.com/ntex-rs/ntex",
+      "source_version": "e43e5766",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T10:56:05.217Z"
+    },
+    "rule-15128": {
+      "learning_id": "rule-15128",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15128,
+      "title": "Isolation of Host OS Certificate Stores in TLS Identity Import",
+      "source_url": "https://github.com/ntex-rs/ntex",
+      "source_version": "e43e5766",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T10:56:05.217Z"
+    },
+    "rule-15129": {
+      "learning_id": "rule-15129",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15129,
+      "title": "Allocator-Aligned Structure Padding for Type-Erased Recycled Futures",
+      "source_url": "https://github.com/ntex-rs/ntex",
+      "source_version": "e43e5766",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T10:56:05.217Z"
+    },
+    "candidate_directive-in-place-size-bounding-for-transport-compression": {
+      "item_id": "candidate_directive-in-place-size-bounding-for-transport-compression",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-E7Z2-in-place-size-bounding-for-transport-compression.md",
+      "title": "In-Place Size Bounding for Transport Compression",
+      "repository": "ntex-rs-ntex-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bcff96da1ef6df65aed60c37f51c90963e28bdc3ad8b77f9112cf0ff158957f8",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T10:56:52.193Z"
+    },
+    "candidate_directive-isolation-of-host-os-certificate-stores-in-tls-identity-import": {
+      "item_id": "candidate_directive-isolation-of-host-os-certificate-stores-in-tls-identity-import",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-E7Z3-isolation-of-host-os-certificate-stores-in-tls-identity-import.md",
+      "title": "Isolation of Host OS Certificate Stores in TLS Identity Import",
+      "repository": "ntex-rs-ntex-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1e8c57cc17b171dff83bb7b8011ebaa78c3baea9e1b9f1c0145842977692220b",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T10:56:52.678Z"
+    },
+    "candidate_directive-allocator-aligned-structure-padding-for-type-erased-recycled-futures": {
+      "item_id": "candidate_directive-allocator-aligned-structure-padding-for-type-erased-recycled-futures",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-E7Z4-allocator-aligned-structure-padding-for-type-erased-recycled-futures.md",
+      "title": "Allocator-Aligned Structure Padding for Type-Erased Recycled Futures",
+      "repository": "ntex-rs-ntex-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ad73f63c20ccdc436dff2c2f533c0887c668474dd38d8bd113cf1dd33bb73ee1",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T10:56:54.663Z"
+    },
+    "candidate_directive-architecture-replace-shared-services-rail-with-quiet-edges-and-3-tab-toolbar": {
+      "item_id": "candidate_directive-architecture-replace-shared-services-rail-with-quiet-edges-and-3-tab-toolbar",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EBYD-architecture-replace-shared-services-rail-with-quiet-edges-and-3-tab-toolbar.md",
+      "title": "architecture): replace shared services rail with quiet edges and 3-tab toolbar",
+      "repository": "skyhook-io-radar-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bc8e26e031ade084cf41eb2efd42c7ac479b2630721fb5cb552170b0df3d3b2e",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-20T10:56:57.351Z"
     }
   },
   "ai-builder-brain": {

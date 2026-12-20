@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T10:36:03.775Z",
+  "last_updated": "2026-12-20T10:57:00.127Z",
   "directives": [
     {
       "id": "CD-001",
@@ -158830,11 +158830,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-NEJQ",
+      "id": "CD-EE3I",
       "directive_title": "variables): keep overflowing variant columns reachable in the variables panel",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-NEJQ-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-EE3I-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-20",
@@ -171214,6 +171214,79 @@
       "source_repo": "zulip-zulip",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-BF6D69-zilencer-fix-500-for-test-notifications-.md",
+      "staged_date": "2026-12-20"
+    },
+    {
+      "id": "CD-C4OG",
+      "directive_title": "replace shared services rail with quiet edges and 3-tab toolbar",
+      "source_repo": "skyhook-io/radar",
+      "source_commit": "7f505001",
+      "staged_file": "11_INBOX/candidate-directives/CD-C4OG-replace-shared-services-rail-with-quiet-edges-and-3-tab-toolbar.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-20",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-E7Z2",
+      "directive_title": "In-Place Size Bounding for Transport Compression",
+      "source_repo": "ntex-rs-ntex-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-E7Z2-in-place-size-bounding-for-transport-compression.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-20",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-E7Z4",
+      "directive_title": "Allocator-Aligned Structure Padding for Type-Erased Recycled Futures",
+      "source_repo": "ntex-rs-ntex-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-E7Z4-allocator-aligned-structure-padding-for-type-erased-recycled-futures.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-20",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-E7Z3",
+      "directive_title": "Isolation of Host OS Certificate Stores in TLS Identity Import",
+      "source_repo": "ntex-rs-ntex-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-E7Z3-isolation-of-host-os-certificate-stores-in-tls-identity-import.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-20",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-EBYD",
+      "directive_title": "architecture): replace shared services rail with quiet edges and 3-tab toolbar",
+      "source_repo": "skyhook-io-radar-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-EBYD-architecture-replace-shared-services-rail-with-quiet-edges-and-3-tab-toolbar.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-20",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-B2E78D",
+      "directive_title": "Fresh UID + RV merge patch; at most one guarded retry per the 409 rule above (re-reading the live prior marker with the fixed execute clock to ensure a distinct written value). Digest binds the target and canonical SHA-256 of the non-empty live `spec` (not prior `reconcile.fluxcd.io/requestedAt` or `status`). Terminating targets, suspended targets (`spec.suspend=true` or unreadable), OCI `HelmRepository` (`spec.type=oci` or unreadable), and missing/empty `spec` fail Prepare with `422 action_not_applicable`. Upstream `sourceRef` suspend state is not inspected.: Never a no-op Verified exact stored annotation - 200 applied request stored",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "skyhook-io-radar",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-B2E78D-fresh-uid-rv-merge-patch-at-most-one-gua.md",
+      "staged_date": "2026-12-20"
+    },
+    {
+      "id": "CD-REV-94CD2B",
+      "directive_title": "variables): keep overflowing variant columns reachable in the variables panel",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-94CD2B-variables-keep-overflowing-variant-colum.md",
       "staged_date": "2026-12-20"
     }
   ]
