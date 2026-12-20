@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-19T23:42:08.108Z",
-  "total_cycles_completed": 19241,
-  "total_learnings_persisted": 19241,
-  "total_rules_promoted": 16293,
+  "last_updated": "2026-12-20T00:00:12.017Z",
+  "total_cycles_completed": 19244,
+  "total_learnings_persisted": 19244,
+  "total_rules_promoted": 16295,
   "history": [
-    {
-      "timestamp": "2026-12-19T06:04:35.050Z",
-      "repository": "astral-sh/ruff",
-      "learningId": "learn-github-astral-sh-ruff",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T06:04:42.336Z",
-      "repository": "kumahq/kuma",
-      "learningId": "learn-github-kumahq-kuma",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T06:04:47.826Z",
-      "repository": "tursodatabase/turso",
-      "learningId": "learn-github-tursodatabase-turso",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T06:04:49.011Z",
       "repository": "NucleoidAI/Nucleoid",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-19T23:42:08.108Z",
       "repository": "dosco/deeporg",
       "learningId": "learn-github-dosco-deeporg",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T00:00:02.799Z",
+      "repository": "autotrust/GEV-26B-Decide-NVFP4",
+      "learningId": "learn-huggingface-autotrust-gev-26b-decide-nvfp4",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T00:00:05.018Z",
+      "repository": "ClementTsang/bottom",
+      "learningId": "learn-github-clementtsang-bottom",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T00:00:12.017Z",
+      "repository": "NervJS/taro",
+      "learningId": "learn-github-nervjs-taro",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -245,8 +245,8 @@
     "sourceUrl": "https://huggingface.co/autotrust/GEV-26B-Decide-NVFP4",
     "sourceVersion": "hf-autotrust-gev-26b-decide-nvfp4",
     "license": "Open-Source",
-    "contentHash": "cbd9809558dab15f3c49c520b8757278e927b32e540b75dab54ac95908e0ef2a",
-    "lastHarvestedAt": "2026-12-14T07:20:31.471Z",
+    "contentHash": "f5609e6acd1e2768a73d2b3e1123d9c20c7adae62bdb7f273857b70daf0dfb5f",
+    "lastHarvestedAt": "2026-12-20T00:00:02.779Z",
     "learningId": "learn-huggingface-autotrust-gev-26b-decide-nvfp4"
   },
   "hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf": {
@@ -2393,10 +2393,10 @@
     "repository": "NervJS/taro",
     "platform": "github",
     "sourceUrl": "https://github.com/NervJS/taro",
-    "sourceVersion": "bbf6918d",
+    "sourceVersion": "1f60c5f6",
     "license": "NOASSERTION",
-    "contentHash": "017ca60cd94cb4ad5c028ba0b789448e6e0df8f50cf9b9e2615c707c6573459f",
-    "lastHarvestedAt": "2026-12-16T14:45:43.352Z",
+    "contentHash": "93eac6ac56019780d5ee937fa937208318140985a87fa87d8c7a25cbebd60bd1",
+    "lastHarvestedAt": "2026-12-20T00:00:12.010Z",
     "learningId": "learn-github-nervjs-taro"
   },
   "kubeedge-kubeedge": {
@@ -3893,10 +3893,10 @@
     "repository": "ClementTsang/bottom",
     "platform": "github",
     "sourceUrl": "https://github.com/ClementTsang/bottom",
-    "sourceVersion": "24353554",
+    "sourceVersion": "939a1aee",
     "license": "MIT",
-    "contentHash": "0aa8a375a7c8130921a9fc6305400996c693296150c7d6cba791cf9ffb85a55d",
-    "lastHarvestedAt": "2026-12-18T06:32:54.235Z",
+    "contentHash": "601c3d9e9de59f0b7d45043cdf5b048c168c78e4107c424ae26150cff64ba444",
+    "lastHarvestedAt": "2026-12-20T00:00:05.010Z",
     "learningId": "learn-github-clementtsang-bottom"
   },
   "jhen0409-react-native-debugger": {

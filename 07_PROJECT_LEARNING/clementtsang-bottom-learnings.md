@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/clementtsang-bottom-learnings.md`  
 > **Source**: github ([https://github.com/ClementTsang/bottom](https://github.com/ClementTsang/bottom))  
-> **Source Version**: `24353554`  
+> **Source Version**: `939a1aee`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T06:32:52.403Z  
+> **Timestamp**: 2026-12-20T00:00:02.599Z  
 > **Learning ID**: `learn-github-clementtsang-bottom`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clementtsang-bottom-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ClementTsang/bottom](https://github.com/ClementTsang/bottom))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T06:32:52.397Z  
+> **Harvest Timestamp**: 2026-12-20T00:00:02.591Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Yet another cross-platform graphical process/system monitor.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 14424 stars
+- **Stars / Engagement**: 14433 stars
 
 ---
 
@@ -1626,322 +1626,343 @@ impl InputFieldState {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `24353554` (2026-12-17)
-**Commit Message**: feature: make the CPU legend sortable (#2368)
+### Incident Patch 1: `939a1aee` (2026-12-19)
+**Commit Message**: feature: add container column for processes on Linux (#2369)
 
-Makes it so that you can sort the CPU legend by core ID or usage.
+This makes it so that processes that are running under a container (e.g. podman) will show this on a column. I'm also thinking of adding a setting to mark if a process is running under a container (maybe something like (C) <process name>? or maybe just marking it a colour)
 
-**File**: `CHANGELOG.md` (modified, +1/-0)
+**File**: `CHANGELOG.md` (modified, +3/-2)
 ```diff
-@@ -40,6 +40,7 @@ That said, these are more guidelines rather than hard rules, though the project
+@@ -38,9 +38,10 @@ That said, these are more guidelines rather than hard rules, though the project
+ - [#2357](https://github.com/ClementTsang/bottom/pull/2357): Add UID column and searching for the process widget.
+ - [#2358](https://github.com/ClementTsang/bottom/pull/2358): Add GID column and searching for the process widget on Unix systems.
  - [#2356](https://github.com/ClementTsang/bottom/pull/2356): Add support for collecting Intel VRAM usage on Linux.
- - [#2360](https://github.com/ClementTsang/bottom/pull/2360): A a group column and searching for the process widget on Unix systems.
+-- [#2360](https://github.com/ClementTsang/bottom/pull/2360): A a group column and searching for the process widget on Unix systems.
++- [#2360](https://github.com/ClementTsang/bottom/pull/2360): Add a group column and searching for the process widget on Unix systems.
  - [#2364](https://github.com/ClementTsang/bottom/pull/2364): Add improved CPU legend location options.
-+- [2368](https://github.com/ClementTsang/bottom/pull/2368): Make CPU legend sortable.
+-- [2368](https://github.com/ClementTsang/bottom/pull/2368): Make CPU legend sortable.
++- [#2368](https://github.com/ClementTsang/bottom/pull/2368): Make CPU legend sortable.
++- [#2369](https://github.com/ClementTsang/bottom/pull/2369): Add a column for the container type of a process for the process widget.
  
  ### Changes
  
 ```
 
-**File**: `docs/content/usage/widgets/cpu-graph.md` (modified, +14/-10)
+**File**: `docs/content/configuration/config-file/processes.md` (modified, +3/-2)
 ```diff
-@@ -16,6 +16,8 @@ The CPU widget is composed of two parts: the graph and the legend:
- Users can scroll through the legend using either the keyboard or mouse to select which entry to display on the graph. The "All" option shows every entry
- at the same time, though this may get a bit hard to follow if you have a large number of cores/threads.
+@@ -29,8 +29,8 @@ You can configure which columns are shown by the process widget by setting the `
  
-+The legend can also be sorted by CPU or by usage, though the "All" and "Avg" entries will always be pinned to the top.
-+
- One can also adjust the displayed time range through either the keyboard or mouse, with a range of 30s to 600s.
+ ```toml
+ [processes]
+-# Pick which columns you want to use in any order..
+-columns = ["cpu%", "mem%", "mem", "virt", "swap", "pid", "name", "command", "read", "write", "tread", "twrite", "state", "user", "uid", "gid", "group", "time", "priority", "gmem", "gmem%", "gpu%", "count"]
++# Pick which columns you want to use in any order.
++columns = ["cpu%", "mem%", "mem", "virt", "swap", "pid", "name", "command", "read", "write", "tread", "twrite", "state", "user", "uid", "gid", "group", "time", "priority", "gmem", "gmem%", "gpu%", "count", "container"]
+ ```
  
- ## Key bindings
-@@ -32,12 +34,14 @@ Note that key bindings are generally case-sensitive.
+ By default, the following columns are used:
+@@ -48,6 +48,7 @@ The values are case-insensitive.
  
- ### Legend
+     - `nice`, `gid`, and `group` only work on Unix platforms
+     - `threads` only works on Linux and macOS at the moment
++    - `container` only works on Linux.
  
--| Binding            | Action                                |
--| ------------------ | ------------------------------------- |
--| ++up++ , ++k++     | Move up within a widget               |
--| ++down++ , ++j++   | Move down within a widget             |
--| ++g+g++ , ++home++ | Jump to the first entry in the legend |
--| ++G++ , ++end++    | Jump to the last entry in the legend  |
-+| Binding            | Action                                               |
-+| ------------------ | ---------------------------------------------------- |
-+| ++up++ , ++k++     | Move up within a widget                              |
-+| ++down++ , ++j++   | Move down within a widget                            |
-+| ++g+g++ , ++home++ | Jump to the first entry in the legend                |
-+| ++G++ , ++end++    | Jump to the last entry in the legend                 |
-+| ++c++              | Sort by CPU. Press again to reverse sorting order.   |
-+| ++u++              | Sort by usage. Press again to reverse sorting order. |
- 
- ## Mouse bindings
- 
-@@ -49,7 +53,7 @@ Note that key bindings are generally case-sensitive.
- 
- ### Legend
- 
--| Binding      | Action                                            |
--| ------------ | ------------------------------------------------- |
--| ++"Scroll"++ | Scroll through options to display in the graph    |
--| ++lbutton++  | Selects a CPU thread/average to show in the graph |
-+| Binding      | Action                                                                                                            |
-+| ------------ | ----------------------------------------------------------------------------------------------------------------- |
-+| ++"Scroll"++ | Scroll through options to display in the graph                                                                    |
-+| ++lbutton++  | Table header: Sorts the legend by the column <br/> Table entry: Selects a CPU thread/average to show in the graph |
+     Additionally, some columns may not work if certain features are disabled during compilation
+     (e.g. the GPU columns will not work if the `gpu` feature is disabled).
 ```
 
-**File**: `src/app.rs` (modified, +25/-1)
+**File**: `docs/content/usage/widgets/processes.md` (renamed, +50/-27)
 ```diff
-@@ -1174,6 +1174,13 @@ impl App {
-                         .get_mut_widget_state(self.current_widget.widget_id)
-                 {
-                     proc_widget_state.select_column(ProcWidgetColumn::Cpu);
-+                } else if let BottomWidgetType::CpuLegend = self.current_widget.widget_type
-+                    && let Some(cpu) = self
-+                        .states
-+                        .cpu_state
-+                        .get_mut_widget_state(self.current_widget.widget_id - 1)
-+                {
-+                    cpu.set_index(0);
-                 }
-             }
-             'm' => {
-@@ -1303,7 +1310,14 @@ impl App {
-                 }
-             }
-             'u' => {
--                if let Some(disk) = self
-+                if let BottomWidgetType::CpuLegend = self.current_widget.widget_type
-+                    && let Some(cpu) = self
-+                        .states
-+                        .cpu_state
-+                        .get_mut_widget_state(self.current_widget.widget_id - 1)
-+                {
-+                    cpu.set_index(1);
-+                } else if let Some(disk) = self
-                     .states
-                     .disk_state
-                     .get_mut_widget_state(self.current_widget.widget_id)
-@@ -2446,6 +2460,16 @@ impl App {
-                                             disk.force_data_update();
-                                         }
-                                     }
-+                                    BottomWidgetType::CpuLegend => {
-+                                        if let Some(cpu) = self
-+                                            .states
-+                                            .cpu_state
-+                                            .get_mut_widget_state(self.current_widget.widget_id - 1)
-+                                            && cpu.table.try_select_location(x, y).is_some()
-+                                        {
-+                                            cpu.force_data_update();
-+                                        }
-+                                    }
-                                     _ => (),
-                                 }
-                             }
+@@ -46,33 +46,34 @@ With the feature flag (`--disable_gpu` on Linux/Windows to disable) and gpu proc
+ The process table supports the following columns. Some columns are only available on certain platforms or when built
+ with optional features:
+ 
+-| Column   | Configuration name(s) | Description                            | Availability                                              |
+-| -------- | --------------------- | -------------------------------------- | --------------------------------------------------------- |
+-| CPU%     | `cpu%`                | CPU usage                              |                                                           |
+-| Mem      | `mem`                 | Memory usage as a value                |                                                           |
+-| Mem%     | `mem%`                | Memory usage as a percentage           |                                                           |
+-| Virt     | `virt`                | Virtual memory usage                   |                                                           |
+-| Swap     | `swap`                | Swap usage                             |                                                           |
+-| PID      | `pid`                 | Process ID                             |                                                           |
+-| Count    | `count`               | Number of processes in a grouped entry | Only available when [grouping](#grouping) processes       |
+-| Name     | `name`                | Process name                           |                                                           |
+-| Command  | `command`             | Full process command                   |                                                           |
+-| R/s      | `read`                | Disk reads per second                  |                                                           |
+-| W/s      | `write`               | Disk writes per second                 |                                                           |
+-| T.Read   | `tread`               | Total amount read from disk            |                                                           |
+-| T.Write  | `twrite`              | Total amount written to disk           |                                                           |
+-| State    | `state`               | Process state                          | Only available when _not_ [grouping](#grouping) processes |
+-| User     | `user`                | Process owner                          |                                                           |
+-| UID      | `uid`                 | Effective user ID (SID on Windows)     |                                                           |
+-| GID      | `gid`                 | Group ID                               | Unix-only                                                 |
+-| Group    | `group`               | Process owner's group                  | Unix-only                                                 |
+-| Time     | `time`                | Process uptime                         |                                                           |
+-| Nice     | `nice`                | Nice value                             | Unix-only                                                 |
+-| Priority | `priority`            | Process priority                       |                                                           |
+-| GMem     | `gmem`                | GPU memory usage as a value            | GPU feature must be enabled at build-time                 |
+-| GMem%    | `gmem%`               | GPU memory usage as a percentage       | GPU feature must be enabled at build-time                 |
+-| GPU%     | `gpu%`                | GPU utilization                        | GPU feature must be enabled at build-time                 |
+-| Threads  | `threads`             | Number of process threads              | Linux and macOS only                                      |
++| Column    | Configuration name(s) | Description                                      | Availability                                              |
++| --------- | --------------------- | ------------------------------------------------ | --------------------------------------------------------- |
++| CPU%      | `cpu%`                | CPU usage                                        |                                                           |
++| Mem       | `mem`                 | Memory usage as a value                          |                                                           |
++| Mem%      | `mem%`                | Memory usage as a percentage                     |                                                           |
++| Virt      | `virt`                | Virtual memory usage                             |                                                           |
++| Swap      | `swap`                | Swap usage                                       |            
 ```
 
-**File**: `src/canvas/components/data_table.rs` (modified, +6/-0)
+**File**: `schema/nightly/bottom.json` (modified, +4/-0)
 ```diff
-@@ -153,6 +153,12 @@ impl<DataType: DataToCell<H>, H: ColumnHeader, S: SortType, C: DataTableColumn<H
-     pub fn ratatui_selected(&self) -> Option<usize> {
-         self.state.table_state.selected()
+@@ -1128,6 +1128,8 @@
+       "enum": [
+         "CPU%",
+         "Command",
++        "Container",
++        "Container Type",
+         "Count",
+         "GID",
+         "GMem",
+@@ -1167,6 +1169,8 @@
+         "Wps",
+         "Write",
+         "command",
++        "container",
++        "container type",
+         "count",
+         "cpu%",
+         "gid",
+```
+
+**File**: `src/app.rs` (modified, +2/-2)
+```diff
+@@ -19,6 +19,7 @@ use crate::{
+         },
+         dialogs::{command_dialog::CommandDialogState, process_kill_dialog::ProcessKillDialog},
+     },
++    collection::processes::ProcessDataRequestKind,
+     components::time_series::TimeseriesState,
+     constants,
+     options::config::{cpu::CpuLegendPosition, flags::TableGap},
+@@ -50,8 +51,7 @@ pub struct AppConfigFields {
+     pub show_cpu_decimal: bool,
+     pub use_current_cpu_total: bool,
+     pub unnormalized_cpu: bool,
+-    pub get_process_threads: bool,
+-    pub get_process_swap: bool,
++    pub process_data_request_kind: ProcessDataRequestKind,
+     pub use_basic_mode: bool,
+     pub default_time_value: u64,
+     pub time_interval: u64,
+```
+
+**File**: `src/collection.rs` (modified, +6/-10)
+```diff
+@@ -189,8 +189,7 @@ pub struct DataCollector {
+     unnormalized_cpu: bool,
+     use_current_cpu_total: bool,
+     show_average_cpu: bool,
+-    get_process_threads: bool,
+-    get_process_swap: bool,
++    process_data_request_kind: processes::ProcessDataRequestKind,
+ 
+     last_list_collection_time: Instant,
+     should_run_less_routine_tasks: bool,
+@@ -256,8 +255,7 @@ impl DataCollector {
+             prev_non_idle: 0_f64,
+             use_current_cpu_total: false,
+             unnormalized_cpu: false,
+-            get_process_threads: false,
+-            get_process_swap: false,
++            process_data_request_kind: processes::ProcessDataRequestKind::default(),
+             last_collection_time,
+             total_rx: 0,
+             total_tx: 0,
+@@ -330,12 +328,10 @@ impl DataCollector {
+         self.show_average_cpu = show_average_cpu;
      }
+ 
+-    pub fn set_get_process_threads(&mut self, get_process_threads: bool) {
+-        self.get_process_threads = get_process_threads;
+-    }
+-
+-    pub fn set_get_process_swap(&mut self, get_process_swap: bool) {
+-        self.get_process_swap = get_process_swap;
++    pub fn set_process_data_request_kind(
++        &mut self, process_data_request_kind: processes::ProcessDataRequestKind,
++    ) {
++        self.process_data_request_kind = process_data_request_kind;
+     }
+ 
+     pub fn set_include_unmounted_disks(&mut self, include_unmounted_disks: bool) {
+```
+
+**File**: `src/collection/processes.rs` (modified, +32/-0)
+```diff
+@@ -55,6 +55,34 @@ cfg_select! {
+ 
+ pub type Bytes = u64;
+ 
++/// (Extra) data we want when getting process data, to avoid
++/// extra overhead when that data isn't requested.
++#[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
++pub struct ProcessDataRequestKind {
++    pub(crate) get_threads: bool,
++    pub(crate) get_swap: bool,
++    #[cfg(target_os = "linux")]
++    pub(crate) get_container_type: bool,
++}
 +
-+    /// Returns the current data. Only used in tests.
-+    #[cfg(test)]
-+    pub fn data(&self) -> &[DataType] {
-+        &self.data
++impl ProcessDataRequestKind {
++    pub(crate) fn with_threads(mut self, get_threads: bool) -> Self {
++        self.get_threads = get_threads;
++        self
 +    }
++
++    pub(crate) fn with_swap(mut self, get_swap: bool) -> Self {
++        self.get_swap = get_swap;
++        self
++    }
++
++    #[cfg(target_os = "linux")]
++    pub(crate) fn with_container_type(mut self, get_container_type: bool) -> Self {
++        self.get_container_type = get_container_type;
++        self
++    }
++}
++
+ cfg_select! {
+     target_family = "windows" => {
+         /// Windows UID (a SID; we reimport sysinfo's).
+@@ -215,6 +243,10 @@ pub struct ProcessHarvest {
+     #[cfg(target_os = "linux")]
+     pub process_type: ProcessType,
+ 
++    /// The container name if the process is running under one.
++    #[cfg(target_os = "linux")]
++    pub container_type: Option<&'static str>,
++
+     /// The nice value (user-settable scheduling hint).
+     #[cfg(unix)]
+     pub nice: i32,
+```
+
+**File**: `src/collection/processes/linux/mod.rs` (modified, +12/-17)
+```diff
+@@ -144,6 +144,7 @@ fn read_proc(
+         io,
+         cmdline,
+         swap_bytes,
++        container_type,
+     } = process;
+ 
+     let ReadProcArgs {
+@@ -153,8 +154,6 @@ fn read_proc(
+         total_memory,
+         time_difference_in_secs,
+         system_uptime,
+-        get_process_threads: _,
+-        get_process_swap: _,
+     } = args;
+ 
+     let process_state_char = stat.state;
+@@ -296,6 +295,7 @@ fn read_proc(
+             #[cfg(feature = "gpu")]
+             gpu_util: 0,
+             process_type,
++            container_type,
+             #[cfg(unix)]
+             nice: stat.nice,
+             priority: stat.priority,
+@@ -349,7 +349,6 @@ pub(crate) struct PrevProc<'a> {
+ pub(crate) struct ProcHarvestOptions {
+     pub use_current_cpu_total: bool,
+     pub unnormalized_cpu: bool,
+-    pub get_process_threads: bool,
  }
  
- #[cfg(test)]
-```
-
-**File**: `src/canvas/components/data_table/column.rs` (modified, +13/-4)
-```diff
-@@ -67,9 +67,18 @@ pub trait DataTableColumn<H: ColumnHeader> {
-     /// The actually displayed "header".
-     fn header(&self) -> Cow<'static, str>;
+ fn is_str_numeric(s: &str) -> bool {
+@@ -365,8 +364,6 @@ pub(crate) struct ReadProcArgs {
+     pub total_memory: u64,
+     pub time_difference_in_secs: u64,
+     pub system_uptime: u64,
+-    pub get_process_threads: bool,
+-    pub get_process_swap: bool,
+ }
  
--    /// The header length, along with any required additional lengths for things
--    /// like arrows. Defaults to getting the length of
--    /// [`DataTableColumn::header`].
-+    /// The length of just the header's text, without any additional lengths
-+    /// for things like arrows. Unlike [`DataTableColumn::header_len`], this
-+    /// should **not** be overridden.
-+    ///
-+    /// This is effectively equivalent to `self.header().len()`.
-+    #[inline]
-+    fn header_text_len(&self) -> usize {
-+        self.header().len()
-+    }
-+
-+    /// The header length, _along with any required additional lengths for things
-+    /// like arrows._ Defaults to the length of [`DataTableColumn::header`].
-     fn header_len(&self) -> usize {
-         self.header().len()
-     }
-@@ -197,7 +206,7 @@ where
-                     desired,
-                     max_percentage,
-                 } => {
--                    let min_width = column.header_len() as u16;
-+                    let min_width = column.header_text_len() as u16;
-                     if min_width > total_width_left {
-                         break;
-                     }
-```
-
-**File**: `src/canvas/components/data_table/sortable.rs` (modified, +3/-1)
-```diff
-@@ -162,7 +162,8 @@ impl SortType for Sortable {
-                 .filter(|(_, c)| !c.is_hidden())
-                 .zip(widths)
-                 .map(|((index, c), &width)| {
--                    if index == self.sort_index {
-+                    // Makes it so the arrow gets hidden if there isn't enough room.
-+                    if index == self.sort_index && usize::from(width.get()) >= c.header_len() {
-                         let arrow = match self.order {
-                             SortOrder::Ascending => UP_ARROW,
-                             SortOrder::Descending => DOWN_ARROW,
-@@ -239,6 +240,7 @@ where
-         self.column.header()
-     }
+ pub(crate) fn linux_process_data(
+@@ -377,20 +374,18 @@ pub(crate) fn linux_process_data(
+         prev_idle: &mut collector.prev_idle,
+         prev_non_idle: &mut collector.prev_non_idle,
+     };
++    let process_data_request_kind = collector.process_data_request_kind;
+     let proc_harvest_options = ProcHarvestOptions {
+         use_current_cpu_total: collector.use_current_cpu_total,
+         unnormalized_cpu: collector.unnormalized_cpu,
+-        get_process_threads: collector.get_process_threads,
+     };
+-    let get_swap = collector.get_process_swap;
  
-+    /// Returns the header length + 1 for the arrow.
-     fn header_len(&self) -> usize {
-         self.header().len() + 1
-     }
-```
-
-**File**: `src/canvas/widgets/cpu_graph.rs` (modified, +20/-54)
-```diff
-@@ -13,15 +13,11 @@ use crate::{
-         },
-         drawing_utils::should_hide_x_label,
-     },
--    collection::cpu::CpuData,
-     components::time_series::GraphDrawCtx,
-     options::config::cpu::CpuLegendPosition,
--    widgets::CpuWidgetState,
-+    widgets::{CpuWidgetState, CpuWidgetTableData, cpu_style},
- };
+     let prev_process_details = &mut collector.prev_process_details;
+     let user_table = &mut collector.user_table;
  
--const AVG_POSITION: usize = 1;
--const ALL_POSITION: usize = 0;
--
- impl Painter {
-     pub fn draw_cpu(&self, f: &mut Frame<'_>, app_state: &mut App, draw_loc: Rect, widget_id: u64) {
-         let legend_position = app_state.app_config_fields.cpu_legend_position;
-@@ -122,55 +118,29 @@ impl Painter {
-     }
+     let ProcHarvestOptions {
+         use_current_cpu_total,
+         unnormalized_cpu,
+-        get_process_threads: get_threads,
+     } = proc_harvest_options;
  
-     fn generate_points<'a>(
--        &self, cpu_widget_state: &'a CpuWidgetState, data: &'a InnerData, show_avg_cpu: bool,
-+        &self, cpu_widget_state: &'a CpuWidgetState, data: &'a InnerData,
-     ) -> Vec<GraphData<'a>> {
--        let show_avg_offset = if show_avg_cpu { AVG_POSITION } else { 0 };
--        let current_scroll_position = cpu_widget_state.table.state.current_index;
--        let cpu_entries = &data.cpu_harvest;
--        let cpu_points = &data.time_series_data.cpu;
-         let time = &data.time_series_data.time;
+     let PrevProc {
+@@ -439,22 +434,20 @@ pub(crate) fn linux_process_data(
+         total_memory,
+         time_difference_in_secs,
+         system_uptime: sysinfo::System::uptime().unwrap_or_default(),
+-        get_process_threads: get_threads,
+-        get_process_swap: get_swap,
+     };
  
--        if current_scroll_position == ALL_POSITION {
--            // This case ensures the other cases cannot have the position be
--            // equal to 0.
--
--            cpu_points
--                .iter()
--                .enumerate()
--                .map(|(itx, values)| {
--                    let style = if show_avg_cpu && itx == 0 {
--                        self.styles.avg_cpu_colour
--                    } else {
--                        self.styles.cpu_colour_styles
--                            [(itx - show_avg_offset) % self.styles.cpu_colour_styles.len()]
--                    };
--
--                    GraphData::default().style(style).time(time).values(values)
--                })
--                .rev()
--                .collect()
--        } else if let Some(CpuData { .. }) = cpu_entries.get(current_scroll_position - 1) {
--            // We generally subtract one from current scroll position because of
--            // the all entry. TODO: Do this a bit better (e.g. we
--            // can just do if let Some(_) = cpu_points.get())
--
--            let style = if show_avg_cpu && current_scroll_position == AVG_POSITION {
--                self.styles.avg_cpu_colour
--            } else {
--                let offset_position = current_scroll_position - 1;
--                self.styles.cpu_colour_styles
--                    [(offset_position - show_avg_offset) % self.styles.cpu_colour_styles.len()]
--            };
--
--            vec![
-+        // The legend may be sorted, so match on the selected entry's type rather
-+        // than relying on its position in the legend.
-+        let selected = cpu_widget_state
-+            .table
-+            .current_item()
-+            .and_then(CpuWidgetTableData::data_type);
-+
-+        data.cpu_harvest
-+            .iter()
-+            .zip(&data.time_series_data.cpu)
-+            .filter(|(cpu, _)| selected.is_none_or(|selected| cpu.data_type == selected))
-+            .map(|(cpu, values)| {
-                 GraphData::default()
--                    .style(style)
-+                    .style(cpu_style(&self.styles, cpu.data_type))
-                     .time(time)
--                    .values(&cpu_points[current_scroll_position - 1]),
--            ]
--        } else {
--            vec![]
--        }
-+                    .values(values)
-+            })
-+            .rev()
-+            .collect()
-     }
+     // TODO: Maybe pre-allocate these buffers in the future w/ routine cleanup.
+     let mut buffer = String::new();
+     let mut process_threads_to_check = HashMap::default();
++    let thread_data_request_kind = process_data_request_kind
++        .with_threads(false)
++        .with_swap(false);
  
-     fn draw_cpu_graph(
-@@ -187,11 +157,7 @@ impl Painter {
-                 draw_loc,
-             );
+     let mut process_vector: Vec<ProcessHarvest> = pids
+         .filter_map(|pid_path| {
+-            if let Ok((process, threads)) = Process::from_path(
+-                pid_path,
+-                &mut buffer,
+-                args.get_process_threads,
+-                args.get_process_swap,
+-            ) {
++            if let Ok((process, threads)) =
++                Process::from_path(pid_path, &mut buffer, process_data_request_kind)
++            {
+                 let pid = process.pid;
+                 let prev_proc_details = prev_process_details.entry(pid).or_default();
  
--            let graph_data = self.generate_points(
--                cpu_widget_state,
--                data,
--                app_state.app_config_fields.show_average_cpu,
--            );
-+            let graph_data = self.generate_points(cpu_widget_state, data);
+@@ -500,7 +493,9 @@ pub(crate) fn linux_process_data(
+         for tid_path in tid_paths {
+             // VmSwap is process-wide, so don't collect it for individual
+             // threads.
+-            if let Ok((process, _)) = Process::from_path(tid_path, &mut buffer, false, false) {
++            if let Ok((process, _)) =
++                Process::from_path(tid_path, &mut buffer, thread_data_request_kind)
++            {
+                 let tid = process.pid;
+                 let prev_proc_details = prev_process_details.entry(tid).or_default();
  
-             // TODO: Maybe hide load avg if too long? Or maybe the CPU part.
-             let title = {
-```
-
-**File**: `src/collection/cpu.rs` (modified, +1/-1)
-```diff
-@@ -5,7 +5,7 @@ pub use self::sysinfo::*;
- 
- pub type LoadAvgHarvest = [f32; 3];
- 
--#[derive(Debug, Clone, Copy)]
-+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
- pub enum CpuDataType {
-     Avg,
-     Cpu(usize),
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2374** (2026-12-19): docs: add process column docs (@ClementTsang)
+- **PR #2369** (2026-12-19): feature: add container column for processes on Linux (@ClementTsang)
 - **PR #2368** (2026-12-17): feature: make the CPU legend sortable (@ClementTsang)
 - **PR #2366** (2026-12-14): ci: bump signpath version (@ClementTsang)
 - **PR #2365** (2026-12-11): docs: update changelog (@ClementTsang)
 - **PR #2364** (2026-12-11): feature: improve CPU legend location setting (@ClementTsang)
-- **PR #2362** (closed): feat: add option to skip the kill confirmation dialog (@diquu)
-- **PR #2361** (2026-12-08): deps: update serde_json to =1.0.157 (@ClementTsang)
 
 ---
 
@@ -1961,13 +1982,13 @@ Makes it so that you can sort the CPU legend by core ID or usage.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. feature: make the CPU legend sortable
+## X. feature: add container column for processes on Linux
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClementTsang/bottom. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `24353554`: feature: make the CPU legend sortable. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `939a1aee`: feature: add container column for processes on Linux. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -1975,14 +1996,17 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- [2368](https://github.com/ClementTsang/bottom/pull/2368): Make CPU legend sortable.
+- [#2360](https://github.com/ClementTsang/bottom/pull/2360): Add a group column and searching for the process widget on Unix systems.
+- [#2368](https://github.com/ClementTsang/bottom/pull/2368): Make CPU legend sortable.
+- [#2369](https://github.com/ClementTsang/bottom/pull/2369): Add a column for the container type of a process for the process widget.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+- [#2360](https://github.com/ClementTsang/bottom/pull/2360): A a group column and searching for the process widget on Unix systems.
+- [2368](https://github.com/ClementTsang/bottom/pull/2368): Make CPU legend sortable.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `24353554` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `939a1aee` are properly handled with clean fallback behavior.

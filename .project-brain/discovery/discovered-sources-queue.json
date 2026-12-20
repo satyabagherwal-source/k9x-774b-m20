@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-19T23:42:14.526Z",
+  "updated_at": "2026-12-20T00:01:01.924Z",
   "stats": {
-    "total_discovered": 20562,
-    "approved_pending_harvest": 19566,
+    "total_discovered": 20564,
+    "approved_pending_harvest": 19568,
     "harvested_count": 0,
     "rejected_count": 996,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19529,
-      "OFFICIAL_DOCUMENTATION": 597,
+      "COMMUNITY_AND_EXPERT": 19530,
+      "OFFICIAL_DOCUMENTATION": 598,
       "STANDARDS_AND_SPECIFICATIONS": 245,
       "ENGINEERING_BLOGS": 12,
       "SECURITY_ADVISORIES": 157,
@@ -445422,6 +445422,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mattermost-mattermost-learnings.md",
         "fileName": "mattermost-mattermost-learnings.md"
+      }
+    },
+    "SRC-67D08491274D": {
+      "id": "SRC-67D08491274D",
+      "url": "https://github.com/ClementTsang/bottom/pull/2369",
+      "title": "https://github.com/ClementTsang/bottom/pull/2369",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T00:00:17.972Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/clementtsang-bottom-learnings.md",
+        "fileName": "clementtsang-bottom-learnings.md"
+      }
+    },
+    "SRC-B63747038002": {
+      "id": "SRC-B63747038002",
+      "url": "https://opendocs.alipay.com/mini/0ba4k9",
+      "title": "https://opendocs.alipay.com/mini/0ba4k9",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T00:01:01.924Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nervjs-taro-learnings.md",
+        "fileName": "nervjs-taro-learnings.md"
       }
     }
   }

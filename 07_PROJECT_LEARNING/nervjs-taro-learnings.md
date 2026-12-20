@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nervjs-taro-learnings.md`  
 > **Source**: github ([https://github.com/NervJS/taro](https://github.com/NervJS/taro))  
-> **Source Version**: `bbf6918d`  
+> **Source Version**: `1f60c5f6`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T14:45:41.470Z  
+> **Timestamp**: 2026-12-20T00:00:09.818Z  
 > **Learning ID**: `learn-github-nervjs-taro`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nervjs-taro-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NervJS/taro](https://github.com/NervJS/taro))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T14:45:41.464Z  
+> **Harvest Timestamp**: 2026-12-20T00:00:09.810Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: 开放式跨端跨框架解决方案，支持使用 React/Vue 等框架来开发微信/京东/百度/支付宝/字节跳动/ QQ 小程序/H5/React Native 等应用。
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 37785 stars
+- **Stars / Engagement**: 37781 stars
 
 ---
 
@@ -1216,664 +1216,437 @@ pub fn init_git(project_name: &str, project_path: &str) -> anyhow::Result<()> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `55fb6a8f` (2026-12-15)
-**Commit Message**: fix(mini): support Alipay hot reload and stabilize WeChat rebuilds (#19757)
+### Incident Patch 1: `1f60c5f6` (2026-12-18)
+**Commit Message**: fix(runtime): 保持微信小程序 WebView 中 dangerouslySetInnerHTML 的 span 行内布局 (#19773)
 
-* fix(service): skip rewriting unchanged assets during WeChat hot reload
+* fix(runtime): keep HTML spans inline in WeChat WebView
 
-* test(service): use real Webpack for mini asset reuse test
+Only use the registered native span on Skyline pages. Cover React dangerouslySetInnerHTML, the default renderer and renderHTMLTag.
 
-* fix(mini): support Alipay hot reload and stabilize WeChat rebuilds
+* fix(runtime): resolve HTML spans using the owning page renderer
 
-* fix(react): preserve Alipay hot page subscriptions and refresh share handlers
+Prefer the host root's native context when parsing innerHTML or insertAdjacentHTML. Fall back to Current.page before the root is bound so that hidden pages keep their own renderer during updates.
 
-* fix(react): detach stale Alipay page refs and recover after render errors
+* fix(runtime): resolve HTML span names after React mounts the host
 
-* fix(react): restore Alipay page load data and refresh config on hot updates
+React can set dangerouslySetInnerHTML on a detached host while a different page is visible. Use the owning page renderer once available and preserve explicit transformElement overrides. Cover both mount orders, delayed page contexts and hydrated image content.
 
-* fix(react): preserve Alipay page context and lifecycle on hot updates
+* fix(runtime): preserve page-aware HTML spans when cloning Vue static content
 
-* test(runtime): cover page contexts and config updates across native lifecycles
+Keep the source name until the clone is mounted and resolve the renderer on its own page. Preserve individual transformElement overrides and cover deep and repeated shallow clones across WebView and Skyline.
 
-* fix(react): release subscriptions when Alipay hot lifecycle replay fails
-
-* fix(react): isolate unload callbacks during Alipay hot replacement
-
-* fix(react): clean up failed Alipay hot updates and preserve the page root
-
-**File**: `packages/taro-framework-react/src/runtime/connect.ts` (modified, +43/-4)
+**File**: `packages/taro-runtime/src/dom-external/inner-html/html.ts` (modified, +1/-1)
 ```diff
-@@ -1,4 +1,4 @@
--import { CONTAINER, Current, document, getPageInstance, incrementId, injectPageInstance, PAGE_INIT, perf } from '@tarojs/runtime'
-+import { CONTAINER, Current, document, getPageInstance, incrementId, injectPageInstance, PAGE_INIT, perf, removePageInstance } from '@tarojs/runtime'
- import { EMPTY_OBJ, ensure, hooks } from '@tarojs/shared'
- 
- import { getReactComponentDOMRoots } from './component-dom-roots'
-@@ -120,10 +120,22 @@ export function connectReactPage (
-   R: typeof React,
-   id: string
- ) {
--  return (Page: ReactPageComponent): React.ComponentClass<PageProps> => {
-+  return (Page: ReactPageComponent & {
-+    // 支付宝热更新页面提供的订阅入口。
-+    __taroHotSubscribe?: (notify: () => void) => () => void
-+  }): React.ComponentClass<PageProps> => {
-     // eslint-disable-next-line dot-notation
-     const isReactComponent = isClassComponent(R, Page)
--    const inject = (node?: Instance) => node && injectPageInstance(node, id)
-+    let instance: Instance | null = null
-+    // 热替换不会触发原生 onUnload，须在新页面注册生命周期前解绑旧实例。
-+    const inject = (node: Instance | null) => {
-+      if (node) {
-+        injectPageInstance(node, id)
-+      } else if (Page.__taroHotSubscribe && instance && getPageInstance(id) === instance) {
-+        removePageInstance(id)
-+      }
-+      instance = node
-+    }
-     const refs = isReactComponent ? { ref: inject } : {
-       forwardedRef: inject,
-       // 兼容 react-redux 7.20.1+
-@@ -134,11 +146,13 @@ export function connectReactPage (
-       reactMeta.PageContext = R.createContext('')
+@@ -33,7 +33,7 @@ export function setInnerHTML (element: TaroNode, html: string) {
      }
- 
--    return class PageWrapper extends R.Component<PageProps, { hasError: boolean }> {
-+    class PageWrapper extends R.Component<PageProps, { hasError: boolean }> {
-       state = {
-         hasError: false
-       }
- 
-+      private unsubscribeHotUpdate?: () => void
-+
-       static getDerivedStateFromError (error: Error) {
-         Current.app?.onError?.(error.message + error.stack)
-         return { hasError: true }
-@@ -151,6 +165,17 @@ export function connectReactPage (
-           console.warn(error)
-           console.error(info.componentStack)
-         }
-+        // 错误边界已卸载热更新组件，由仍挂载的外层页面等待下一次更新。
-+        this.unsubscribeHotUpdate?.()
-+        this.unsubscribeHotUpdate = Page.__taroHotSubscribe?.(() => {
-+          this.unsubscribeHotUpdate?.()
-+          this.unsubscribeHotUpdate = undefined
-+          this.setState({ hasError: false })
-+        })
-+      }
-+
-+      componentWillUnmount () {
-+        this.unsubscribeHotUpdate?.()
-       }
- 
-       render () {
-@@ -161,6 +186,9 @@ export function connectReactPage (
-             ...refs
-           }))
- 
-+        if (Page.__taroHotSubscribe) {
-+          return children
-+        }
-         if (process.env.TARO_PLATFORM === 'web') {
-           return h(
-             'div',
-@@ -176,6 +204,17 @@ export function connectReactPage (
-         }
-       }
-     }
-+
-+    if (!Page.__taroHotSubscribe) {
-+      return PageWrapper
-+    }
-+    // 错误边界会重建整个子树，热更新时将绑定原生页面的根节点保留在边界外。
-+    return class HotPageRoot extends R.Component<PageProps> {
-+      // 只让页面内容随错误恢复重新挂载。
-+      render () {
-+        return h('root', { id }, h(PageWrapper, this.props))
-+      }
-+    }
    }
- }
  
+-  const children = parser(html, ownerDocument)
++  const children = parser(html, ownerDocument, element)
+ 
+   for (let i = 0; i < children.length; i++) {
+     element.appendChild(children[i])
 ```
 
-**File**: `packages/taro-framework-react/src/runtime/hooks.ts` (modified, +6/-2)
+**File**: `packages/taro-runtime/src/dom-external/inner-html/parser.ts` (modified, +63/-3)
+```diff
+@@ -1,5 +1,6 @@
+ import { isFunction } from '@tarojs/shared'
+ 
++import { Current } from '../../current'
+ import { options } from '../../options'
+ import { Scanner, Token } from './scanner'
+ import StyleTagParser from './style'
+@@ -8,6 +9,7 @@ import { unquote } from './utils'
+ 
+ import type { TaroDocument } from '../../dom/document'
+ import type { TaroElement } from '../../dom/element'
++import type { TaroNode } from '../../dom/node'
+ 
+ interface State {
+   tokens: Token[]
+@@ -89,6 +91,53 @@ function getTagName (tag: string) {
+   return 'view'
+ }
+ 
++// React 设置 innerHTML 时宿主可能还未挂载。只有微信的 HTML span 需要在挂载后
++// 按所属页面选择原生 span 或 text，不能把解析时的前台页面当成最终归属。
++function spanDescriptors (fallback: 'span' | 'text'): PropertyDescriptorMap {
++  return {
++    nodeName: {
++      get (this: TaroElement) {
++        const page = this._root?.ctx
++        if (!page) return fallback
++        return page.renderer === 'skyline' ? 'span' : 'text'
++      },
++      // transformElement 显式改名时保留用户的映射。
++      set (this: TaroElement, value: string) {
++        Object.defineProperty(this, 'nodeName', { value, writable: true })
++      }
++    },
++    tagName: {
++      get (this: TaroElement) {
++        return this.nodeName.toUpperCase()
++      },
++      set (this: TaroElement, value: string) {
++        Object.defineProperty(this, 'tagName', { value, writable: true })
++      }
++    }
++  }
++}
++
++const weappSpanNames = process.env.TARO_ENV === 'weapp'
++  ? { skyline: spanDescriptors('span'), webview: spanDescriptors('text') }
++  : undefined
++
++export function copyHtmlSpanNames (source: ParsedTaroElement, target: ParsedTaroElement) {
++  if (!weappSpanNames || source.h5tagName?.toLowerCase() !== 'span') return
++
++  // Vue 会跨页面克隆静态内容。副本挂载前沿用源节点当前的名称，挂载后读取自己的页面。
++  target.h5tagName = source.h5tagName
++  const { skyline, webview } = weappSpanNames
++  const names = target.nodeName === 'span' ? skyline : webview
++  for (const key of ['nodeName', 'tagName'] as const) {
++    const getter = Object.getOwnPropertyDescriptor(source, key)?.get
++    if (getter === skyline[key].get || getter === webview[key].get) {
++      Object.defineProperty(target, key, names[key])
++    } else {
++      target[key] = source[key]
++    }
++  }
++}
++
+ function splitEqual (str: string) {
+   const sep = '='
+   const idx = str.indexOf(sep)
+@@ -101,7 +150,8 @@ function splitEqual (str: string) {
+ function format (
+   children: ChildNode[],
+   document: TaroDocument,
+-  styleOptions: {
++  context: {
++    spanNames?: PropertyDescriptorMap
+     styleTagParser: StyleTagParser
+     descendantList: number[]
+   },
+@@ -128,12 +178,16 @@ function format (
+         return text
+       }
+ 
++      const { spanNames, styleTagParser, descendantList } = context
+       const el: ParsedTaroElement = document.createElement(getTagName(child.tagName))
+       el.h5tagName = child.tagName
+ 
+       parent?.appendChild(el)
+ 
+       if (!options.html!.renderHTMLTag) {
++        if (spanNames && el.nodeName === 'span') {
++          Object.defineProperties(el, spanNames)
++        }
+         el.className = `h5-${child.tagName}`
+       }
+ 
+@@ -149,14 +203,14 @@ function format (
+         }
+       }
+ 
+-      const { styleTagParser, descendantList } = styleOptions
+       const list = descendantList.slice()
+       const style = styleTagParser.matchStyle(child.tagName, el, list)
+ 
+       el.setAttribute('style', style + el.style.cssText)
+       // console.log('style, ', style)
+ 
+       format(child.children, document, {
++        spanNames,
+         styleTagParser,
+         descendantList: list
+       }, el)
+@@ -169,7 +223,7 @@ function format (
+     })
+ }
+ 
+-export function parser (html: string, document: TaroDocument) {
++export function parser (html: string, document: TaroDocument, host?: TaroNode) {
+   const styleTagParser = new StyleTagParser()
+   html = styleTagParser.extractStyle(html)
+ 
+@@ -180,7 +234,13 @@ export function parser (html: string, document: TaroDocument) {
+   const state = { tokens, options, cursor: 0, stack: [root] }
+   parse(state)
+ 
++  let spanNames: PropertyDescriptorMap | undefined
++  if (weappSpanNames) {
++    const page = host?._root?.ctx ?? Current.page
++    spanNames = page?.renderer === 'skyline' ? weappSpanNames.skyline : weappSpanNames.webview
++  }
+   return format(root.children, document, {
++    spanNames,
+     styleTagParser,
+     descendantList: Array(styleTagParser.styles.length).fill(0)
+   })
+```
+
+**File**: `packages/taro-runtime/src/dom-external/node.ts` (modified, +3/-2)
 ```diff
 @@ -1,7 +1,7 @@
- import { Current, getPageInstance, injectPageInstance } from '@tarojs/runtime'
- import { isArray, isFunction } from '@tarojs/shared'
+ import { DATASET, OBJECT, PROPS, STYLE } from '../constants'
+ import { copyDatasetAttributeOrder } from '../dom/dataset'
+ import { NodeType } from '../dom/node_types'
+-import { parser } from '../dom-external/inner-html/parser'
++import { copyHtmlSpanNames, parser } from '../dom-external/inner-html/parser'
  
--import { reactMeta } from './react-meta'
-+import { getRouterContext, reactMeta } from './react-meta'
- import { HOOKS_APP_ID } from './utils'
- 
- import type { AppInstance, Instance, PageLifeCycle, PageProps } from '@tarojs/runtime'
-@@ -87,8 +87,12 @@ export const useTitleClick = createTaroHook('onTitleClick')
- /** Router */
- export const useReady = createTaroHook('onReady')
- export const useRouter = (dynamic = false) => {
-+  if (dynamic) {
-+    return Current.router
-+  }
-   const React = reactMeta.R
--  return dynamic ? Current.router : React.useMemo(() => Current.router, [])
-+  const router = React.useContext(getRouterContext())
-+  return React.useMemo(() => router ?? Current.router, [])
- }
- export const useTabItemTap = createTaroHook('onTabItemTap')
- 
-```
-
-**File**: `packages/taro-framework-react/src/runtime/hot-page.ts` (added, +156/-0)
-```diff
-@@ -0,0 +1,156 @@
-+import { createPageConfig, Current, getPageInstance, ON_LOAD, ON_SHOW, safeExecute } from '@tarojs/runtime'
-+import { hooks } from '@tarojs/shared'
-+
-+import { getRouterContext, reactMeta } from './react-meta'
-+import { ensureIsArray, isClassComponent } from './utils'
-+
-+import type { PageConfig, PageContext, PageInstance, PageProps } from '@tarojs/runtime'
-+import type React from 'react'
-+
-+type Page = React.ComponentType<PageProps> & Pick<PageInstance, 'onShareAppMessage' | 'onShareTimeline'> & {
-+  enableShareAppMessage?: boolean
-+  enableShareTimeline?: boolean
-+}
-+
-+type HotPages = Map<string, {
-+  options: PageInstance
-+  update: (component: Page, config: PageConfig) => void
-+}>
-+
-+type HotPageProps = PageProps & { forwardedRef?: React.Ref<React.Component<PageProps>> }
-+
-+// 只在同步分发生命周期时切换页面，避免后台页覆盖前台页的全局上下文。
-+function runWithPage (context: PageContext, run: () => void) {
-+  const { page, router } = Current
-+  try {
-+    Current.page = context.page
-+    Current.router = context.router
-+    run()
-+  } finally {
-+    Current.page = page
-+    Current.router = router
-+  }
-+}
-+
-+// 热替换时逐个清理旧订阅，避免一个卸载回调抛错中断后续清理或卸载新组件。
-+function unloadHotPage (tid: string) {
-+  const instance = getPageInstance(tid)
-+  if (!instance) {
-+    return
-+  }
-+  const handlers = hooks.call('getLifecycle', instance, 'onUnload')
-+  if (!handlers) {
-+    return
-+  }
-+  for (const handler of ensureIsArray(handlers)) {
-+    try {
-+      handler.call(instance)
-+    } catch (error) {
-+      console.error(error)
-+    }
-+  }
-+}
-+
-+// 每次注册都使用独立的配置，避免 mixins 累积，并按当前页面声明更新分享入口。
-+function getPageOptions (options: PageInstance, component: Page, config: PageConfig) {
-+  const result = { ...options }
-+  for (const name of ['ShareAppMessage', 'ShareTimeline'] as const) {
-+    const hook = `on${name}` as const
-+    const flag = `enable${name}` as const
-+    if (!component[hook] && !component.prototype?.[hook] && !component[flag] && !config[flag]) {
-+      delete result[hook]
-+    }
-+  }
-+  return result
-+}
-+
-+// 支付宝保留原生页面和生命周期闭包。重新注册时，只替换已挂载的 React 页面组件。
-+export function createHotPageConfig (component: Page, path: string, data: Record<string, unknown>, config: PageConfig, runtime: Record<symbol, HotPages>) {
-+  // 共享模块重新执行后，已挂载页面的订阅仍由同一个 Webpack 运行时持有。
-+  const key = Symbol.for('taro.react.alipay.hotPages')
-+  const hotPages: HotPages = runtime[key] ||= new Map()
-+  const page = hotPages.get(path)
-+  if (page) {
-+    page.update(component, config)
-+    return getPageOptions(page.options, component, config)
-+  }
-+
-+  const listeners = new Set<() => void>()
-+  const subscribe = (notify: () => void) => {
-+    listeners.add(notify)
-+    return () => listeners.delete(notify)
-+  }
-+  const contexts = new Map<string, PageContext>()
-+  let version = 0
-+  const getSnapshot = () => version
-+
-+  // 随页面组件一起替换，确保父组件先执行清理，再解绑子组件的 Hook 和类实例。
-+  function PageContent ({ PageComponent, ...props }: HotPageProps & { PageComponent: Page }) {
-+    const { R } = reactMeta
-+    const { tid } = props
-+    const context = tid ? contexts.get(tid) : undefined
-+    const loaded = R.useRef(false)
-+    const removing = R.useRef(false)
-+
-+    // React 18 StrictMode 会重放 layout effect，只有真实卸载才清理 insertion effect。
-+    R.useInsertionEffect(() => {
-+      removing.current = false
-+      return () => { removing.current = true }
-+    }, [])
-+
-+    // 在重放前注册清理，覆盖生命周期抛错和后续渲染失败。原生退出时上下文已移除。
-+    R.useLayoutEffect(() => () => {
-+      if (!tid || !removing.current) {
-+        return
-+      }
-+      const previous = contexts.get(tid)
-+      if (previous) {
-+        runWithPage(previous, () => unloadHotPage(tid))
-+      }
-+    }, [])
-+
-+    // 首次挂载由原生 onLoad 分发，热替换时子组件已经注册好新的生命周期。
-+    R.useLayoutEffect(() => {
-+      if (!tid || !context || loaded.current) {
-+        return
-+      }
-+      loaded.current = true
-+      const visible = Current.page === context.page && context.showOptions !== undefined
-+      runWithPage(context, () => {
-+        safeExecute(tid, ON_LOAD, context.page.$taroParams)
-+        if (visible) {
-+          safeExecute(tid, ON_SHOW, context.showOptions)
-+        }
-+      })
-+    }, [])
-+
-+    const refs = isClassComponent(R, PageComponent) ? { ref: props.forwardedRef } : {}
-+    return R.createElement(getRouterContext().Provider, { value: context?.router ?? Current.router },
-+      R.createElement(PageComponent, { ...props, ...refs }))
-+  }
-+
-+  function HotPage (props: HotPageProps) {
-+    const { R } = reactMeta
-+    const key = R.useSyncExternalStore(subscribe, getSnapshot)
-+    return R.createElement(PageContent, { ...props, key, PageComponent: component })
-+  }
-+
-+  HotPage.__taroHotSubscribe = subscribe
-+  // 预留两个原生回调，允许热更新后再开启分享。
-+  HotPage.enableShareAppMessage = true
-+  HotPage.enableShareTimeline = true
-+  const options = createPageConfig(HotPage, path, data, () => config, contexts)
-+  hotPages.set(path, {
-+    options,
-+    update (next, nextConfig) {
-+      config = nextConfig
-+      if (component !== next) {
-+        component = next
-+      
-```
-
-**File**: `packages/taro-framework-react/src/runtime/index.ts` (modified, +1/-0)
-```diff
-@@ -77,3 +77,4 @@ if (process.env.FRAMEWORK === 'preact' && process.env.TARO_PLATFORM === 'mini')
- export * from './connect'
- export * from './connect-native'
- export * from './hooks'
-+export { createHotPageConfig } from './hot-page'
-```
-
-**File**: `packages/taro-framework-react/src/runtime/react-meta.ts` (modified, +8/-0)
-```diff
-@@ -1,13 +1,21 @@
- import { EMPTY_OBJ } from '@tarojs/shared'
- 
-+import type { Current } from '@tarojs/runtime'
- import type React from 'react'
- 
- interface ReactMeta {
-   PageContext: React.Context<string>
-+  RouterContext?: React.Context<typeof Current.router>
-   R: typeof React
- }
- 
- export const reactMeta: ReactMeta = {
-   PageContext: EMPTY_OBJ,
-   R: EMPTY_OBJ,
- }
-+
-+// React 由应用注入，页面和 useRouter 共享同一个上下文。
-+export function getRouterContext () {
-+  reactMeta.RouterContext ||= reactMeta.R.createContext<typeof Current.router>(null)
-+  return reactMeta.RouterContext
-+}
-```
-
-**File**: `packages/taro-loader/src/page.ts` (modified, +11/-4)
-```diff
-@@ -38,7 +38,13 @@ if (typeof PRERENDER !== 'undefined') {
-   ${globalObject}._prerender = inst
- }`
- 
--  const hmr = !options.hot ? '' : `if (process.env.NODE_ENV !== 'production') {
-+  // 支付宝会再次执行页面入口，但不会重新触发已挂载页面的 onLoad。
-+  const hotReactPage = options.hot && process.env.TARO_ENV === 'alipay' && options.framework === 'react'
-+  const pageImport = hotReactPage
-+    ? `import { createHotPageConfig as createPageConfig } from '${options.loaderMeta.creatorLocation}'`
-+    : "import { createPageConfig } from '@tarojs/runtime'"
-+
-+  const hmr = !options.hot || hotReactPage ? '' : `if (process.env.NODE_ENV !== 'production') {
-   const cache = __webpack_require__.c || {}
-   Object.keys(cache).forEach(item => {
-     if (item.indexOf('${pageName}') !== -1) delete cache[item]
-@@ -49,12 +55,13 @@ if (typeof PRERENDER !== 'undefined') {
-     options.loaderMeta.modifyConfig(config, source)
-   }
- 
--  let instantiatePage = `var inst = Page(createPageConfig(component, '${pageName}', {root:{cn:[]}}, config || {}))`
-+  const pageConfig = `createPageConfig(component, '${pageName}', {root:{cn:[]}}, config || {}${hotReactPage ? ', __webpack_require__' : ''})`
-+  let instantiatePage = `var inst = Page(${pageConfig})`
- 
-   // 上面保留的instantiatePage是为了避免影响存在modifyInstantiate的平台
-   if (process.env.TARO_PLATFORM === PLATFORM_TYPE.MINI) {
-     instantiatePage = `
--var taroOption = createPageConfig(component, '${pageName}', {root:{cn:[]}}, config || {})
-+var taroOption = ${pageConfig}
- if (component && component.behaviors) {
-   taroOption.${behaviorsName} = (taroOption.${behaviorsName} || []).concat(component.behaviors)
- }
-@@ -105,7 +112,7 @@ var inst = Page(taroOption)
-     instantiatePage = modifyInstantiate(instantiatePage, 'page')
-   }
- 
--  return `import { createPageConfig } from '@tarojs/runtime'
-+  return `${pageImport}
- import component from ${stringify(componentPath)}
- var config = ${configString};
- ${config.enableShareTimeline ? 'component.enableShareTimeline = true' : ''}
-```
-
-**File**: `packages/taro-runtime/src/dsl/common.ts` (modified, +27/-6)
-```diff
-@@ -20,7 +20,7 @@ import { addLeadingSlash } from '../utils/router'
- 
- import type { TaroRootElement } from '../dom/root'
- import type { MpInstance, PageConfig, TFunc } from '../interface'
--import type { Instance, PageInstance, PageProps } from './instance'
-+import type { Instance, PageContext, PageInstance, PageProps } from './instance'
- 
- const instances = new Map<string, Instance>()
- const pageId = incrementId()
-@@ -90,7 +90,15 @@ export function getOnHideEventKey (path: string) {
-   return path + '.' + ON_HIDE
- }
- 
--export function createPageConfig (component: any, pageName?: string, data?: Record<string, unknown>, pageConfig?: PageConfig) {
-+export function createPageConfig (
-+  component: any,
-+  pageName?: string,
-+  data?: Record<string, unknown>,
-+  pageConfig?: PageConfig | (() => PageConfig),
-+  pageContexts?: Map<string, PageContext>
-+) {
-+  // 热更新可保留原生回调，在新页面加载时再读取当前配置。
-+  const getPageConfig = () => isFunction(pageConfig) ? pageConfig() : pageConfig
-   // 小程序 Page 构造器是一个傲娇小公主，不能把复杂的对象挂载到参数上
-   const id = pageName ?? `taro_page_${pageId()}`
-   const [
-@@ -119,6 +127,7 @@ export function createPageConfig (component: any, pageName?: string, data?: Reco
-     if (!isUndefined(page.exitState)) {
-       Current.router.exitState = page.exitState
-     }
-+    return Current.router
-   }
-   let loadResolver: (...args: unknown[]) => void
-   let hasLoaded: Promise<void>
-@@ -129,7 +138,7 @@ export function createPageConfig (component: any, pageName?: string, data?: Reco
-       perf.start(PAGE_INIT)
- 
-       Current.page = this as any
--      this.config = pageConfig || {}
-+      this.config = getPageConfig() || {}
- 
-       // this.$taroPath 是页面唯一标识
-       const uniqueOptions = Object.assign({}, options, { $taroTimestamp: Date.now() })
-@@ -142,7 +151,7 @@ export function createPageConfig (component: any, pageName?: string, data?: Reco
-         this.$taroParams = uniqueOptions
-       }
- 
--      setCurrentRouter(this)
-+      const router = setCurrentRouter(this)
- 
-       // 鸿蒙ASCF小程序特殊处理，完成 _taroInstance 初始化绑定
-       getCurrentInstance()
-@@ -161,6 +170,8 @@ export function createPageConfig (component: any, pageName?: string, data?: Reco
-           }
- 
-           ensure(pageElement !== null, '没有找到页面实例。')
-+          // 首次挂载完成后才允许热替换重放生命周期。同一路由的不同实例各自保存上下文。
-+          pageContexts?.set($taroPath, { page: this, router })
-           safeExecute($taroPath, ON_LOAD, this.$taroParams)
-           loadResolver()
-           if (process.env.TARO_PLATFORM !== 'web') {
-@@ -188,6 +199,7 @@ export function createPageConfig (component: any, pageName?: string, data?: Reco
-       if (process.env.TARO_PLATFORM !== 'web') {
-         taroWindowProvider.trigger(CONTEXT_ACTIONS.DESTROY, $taroPath)
-       }
-+      pageContexts?.delete($taroPath)
-       // 触发onUnload生命周期
-       safeExecute($taroPath, ONUNLOAD)
-       unmounting = true
-@@ -218,12 +230,17 @@ export function createPageConfig (component: any, pageName?: string, data?: Reco
-       hasLoaded.then(() => {
-         // 设置 Current 的 page 和 router
-         Current.page = this as any
--        setCurrentRouter(this)
-+        const router = setCurrentRouter(this)
-         // 恢复上下文信息
-         if (process.env.TARO_PLATFORM !== 'web') {
-           taroWindowProvider.trigger(CONTEXT_ACTIONS.RECOVER, this.$taroPath)
-         }
-         // 触发生命周期
-+        const context = pageContexts?.get(this.$taroPath)
-+        if (context) {
-+          context.router = router
-+          context.showOptions = options
-+        }
-         safeExecute(this.$taroPath, ON_SHOW, options)
-         // 通过事件触发子组件的生命周期
-         raf(() => eventCenter.trigger(getOnShowEventKey(id)))
-@@ -240,6 +257,10 @@ export function createPageConfig (component: any, pageName?: string, data?: Reco
-         Current.router = null
-       }
-       // 触发生命周期
-+      const context = pageContexts?.get(this.$taroPath)
-+      if (context) {
-+        context.showOptions = undefined
-+      }
-       safeExecute(this.$taroPath, ON_HIDE)
-       // 通过事件触发子组件的生命周期
-       eventCenter.trigger(getOnHideEventKey(id))
-@@ -292,7 +313,7 @@ export function createPageConfig (component: any, pageName?: string, data?: Reco
-     if (component[lifecycle] ||
-       component.prototype?.[lifecycle] ||
-       component[lifecycle.replace(/^on/, 'enable')] ||
--      pageConfig?.[lifecycle.replace(/^on/, 'enable')]
-+      getPageConfig()?.[lifecycle.replace(/^on/, 'enable')]
-     ) {
-       config[lifecycle] = function (...args) {
-         const target = args[0]?.target
-```
-
-**File**: `packages/taro-runtime/src/dsl/instance.ts` (modified, +9/-1)
-```diff
-@@ -1,7 +1,8 @@
- import type { Component as Vue3Component } from '@vue/runtime-core'
- import type { Component, ComponentClass } from 'react'
-+import type { Router } from '../current'
  import type { TaroElement } from '../dom/element'
--import type { KeyFrame, MpEvent, ScrollTimelineOption, TFunc } from '../interface'
-+import type { KeyFrame, MpEvent, MpInstance, ScrollTimelineOption, TFunc } from '../interface'
+ import type { TaroNode } from '../dom/node'
+@@ -17,7 +17,7 @@ export function insertAdjacentHTML (
+   position: IPosition,
+   html: string
+ ) {
+-  const parsedNodes = parser(html, this.ownerDocument)
++  const parsedNodes = parser(html, this.ownerDocument, this)
+   // Keep the insertion anchors stable while adding multiple parsed nodes.
+   const firstChild = this.firstChild
+   const nextSibling = this.nextSibling
+@@ -48,6 +48,7 @@ export function cloneNode (this: TaroNode, isDeep = false) {
  
- export interface Instance<T = Record<string, any>> extends Component<T>, Show, PageInstance {
-   tid?: string
-@@ -11,6 +12,13 @@ export interface Instance<T = Record<string, any>> extends Component<T>, Show, P
-   $options: Instance
- }
+   if (this.nodeType === NodeType.ELEMENT_NODE) {
+     newNode = document.createElement(this.nodeName)
++    copyHtmlSpanNames(this as TaroElement, newNode)
+   } else if (this.nodeType === NodeType.TEXT_NODE) {
+     newNode = document.createTextNode('')
+   }
+```
+
+**File**: `packages/taro-runtime/src/interface/hydrate.ts` (modified, +2/-0)
+```diff
+@@ -1,9 +1,11 @@
+ import type { Shortcuts } from '@tarojs/shared'
++import type { PageInstance } from '../dsl/instance'
+ import type { PageConfig } from './utils'
  
-+// 原生页面加载后保留的上下文。仅在 onShow 已分发且页面未隐藏时保留显示参数。
-+export interface PageContext {
-+  page: MpInstance
-+  router: Router
-+  showOptions?: Record<string, unknown>
+ export interface MpInstance {
+   config: PageConfig
+   setData: (data: unknown, cb: () => void) => void
++  renderer?: PageInstance['renderer']
+   route?: string
+   __route__: string
+   $taroParams?: Record<string, unknown>
+```
+
+**File**: `packages/taro-runtime/tests/html-weapp.spec.ts` (added, +181/-0)
+```diff
+@@ -0,0 +1,181 @@
++// Register Skyline components before the HTML parser builds its tag map.
++import '../../taro-platform-weapp/src/runtime'
++
++import { Shortcuts } from '@tarojs/shared'
++import { afterEach, describe, expect, test, vi } from 'vitest'
++
++import { updateProps } from '../../taro-react/src/props'
++import { Current, document, getComponentsAlias, hydrate, options, TaroRootElement } from '../src'
++import { cloneNode, insertAdjacentHTML } from '../src/dom-external/node'
++
++import type { MpInstance, TaroElement } from '../src'
++
++const pageCases = [
++  { owner: 'skyline', current: 'webview', expected: 'span' },
++  { owner: 'skyline', current: null, expected: 'span' },
++  { owner: 'webview', current: 'skyline', expected: 'text' },
++  { owner: undefined, current: 'skyline', expected: 'text' }
++] as const
++
++function createRoot (renderer: MpInstance['renderer']) {
++  const root = new TaroRootElement()
++  root.performUpdate = vi.fn()
++  root.ctx = { renderer } as MpInstance
++  return root
 +}
 +
- export interface PageProps {
-   tid?: string
- }
-```
-
----
-
-### Incident Patch 2: `fd7b3569` (2026-12-14)
-**Commit Message**: fix(runtime): call TaroNode's textContent setter directly (#19756) (#19760)
-
-Fixes #19756
-
-Root cause: TaroElement's textContent setter delegated with
-super.textContent = text. On Alipay's runtime the transpiled super
-lookup resolves back to TaroElement's own setter, so assigning
-textContent recurses until "RangeError: Maximum call stack size
-exceeded" at launch (before onLaunch runs). Engines that resolve
-super correctly are unaffected, which is why H5 and Weapp work.
-
-Fix: invoke TaroNode.prototype's accessor explicitly
-(Reflect.getOwnPropertyDescriptor(TaroNode.prototype,
-'textContent').set.call(this, text)) so the behaviour no longer
-depends on the runtime's super resolution on transpiled classes.
-The TaroNode setter already handles clearing childNodes, creating
-the text node and the MutationObserver/update plumbing unchanged.
-
-Test: new regression case in packages/taro-runtime/tests/dom.spec.ts
-asserts assignment replaces children exactly once (no recursion, no
-RangeError) and clearing empties childNodes — the observable
-contract of TaroNode's setter either way.
-
-Run: cd packages/taro-runtime && npx vitest run tests/
-Tests  365 passed | 1 skipped (366)
-npx tsc --noEmit -p pack
-
-**File**: `packages/taro-runtime/src/dom/element.ts` (modified, +6/-1)
-```diff
-@@ -108,7 +108,12 @@ export class TaroElement extends TaroNode {
-   }
- 
-   public set textContent (text: string) {
--    super.textContent = text
-+    // super.textContent resolves back to this setter in some mini-program
-+    // runtimes (Alipay: #19756), recursing until a RangeError kills the
-+    // app at launch. Invoke TaroNode's accessor directly so the behaviour
-+    // does not depend on how the runtime resolves super on transpiled
-+    // classes.
-+    Reflect.getOwnPropertyDescriptor(TaroNode.prototype, 'textContent')?.set?.call(this, text)
-   }
- 
-   public hasAttribute (qualifiedName: string): boolean {
-```
-
-**File**: `packages/taro-runtime/tests/dom.spec.ts` (modified, +15/-0)
-```diff
-@@ -171,6 +171,21 @@ describe('DOM', () => {
-   })
- 
-   describe('element', () => {
-+    test('textContent 赋值不无限递归，行为与 TaroNode 一致', () => {
-+      const node = document.createElement('div')
-+      const child = document.createElement('span')
-+      node.appendChild(child)
-+      // TaroElement 的 setter 委托给父类：无论运行环境如何解析 super，
-+      // 都不应递归回自身（#19756：super.textContent 在部分小程序运行时
-+      // 解析回了 TaroElement 自己的 setter，启动即 RangeError）
-+      expect(() => { node.textContent = 'hello' }).not.toThrow()
-+      expect(node.childNodes.length).toBe(1)
-+      expect(node.firstChild?.textContent).toBe('hello')
-+      // 置空走 TaroNode 的清空分支
-+      node.textContent = ''
-+      expect(node.childNodes.length).toBe(0)
++function expectSpanWithImage (span: TaroElement, expected: 'span' | 'text') {
++  expect(span.nodeName).toBe(expected)
++  expect(span.tagName).toBe(expected.toUpperCase())
++  expect(span.lastChild?.nodeName).toBe('image')
++  const alias = getComponentsAlias()[expected === 'text' ? 'static-text' : 'span']
++  expect(hydrate(span)[Shortcuts.NodeName]).toBe(alias._num)
++}
++
++describe('WeChat innerHTML', () => {
++  afterEach(() => {
++    Current.page = null
++    options.html!.renderHTMLTag = false
++    delete options.html!.transformElement
++  })
++
++  test('renders HTML spans as inline text in WebView', () => {
++    Current.page = { renderer: 'webview' }
++    const view = document.createElement('view')
++    updateProps(view, {}, {
++      dangerouslySetInnerHTML: { __html: '<div>Pay <span class="price" style="color:red">10</span> <SPAN>USD</SPAN></div>' }
 +    })
 +
-     test('tagName 是大写', () => {
-       const node = document.createElement('div')
-       expect(node.tagName).toBe('DIV')
++    const [div] = view.children
++    expect(div.children.map(el => el.nodeName)).toEqual(['text', 'text'])
++    expect(div.children[0].className).toBe('h5-span price')
++    expect(div.children[0].style.cssText).toBe('color: red;')
++    expect(div.textContent).toBe('Pay 10 USD')
++  })
++
++  test('defaults to inline text without a page and keeps native components', () => {
++    const view = document.createElement('view')
++    view.innerHTML = '<span>label</span><canvas></canvas>'
++    expect(view.children.map(el => el.nodeName)).toEqual(['text', 'canvas'])
++  })
++
++  test('keeps the native span on Skyline pages', () => {
++    Current.page = { renderer: 'skyline' }
++    const view = document.createElement('view')
++    view.innerHTML = '<span>label</span>'
++    expect(view.firstChild?.nodeName).toBe('span')
++  })
++
++  test.each(pageCases)('uses $owner for HTML set before mounting (current: $current)', ({ owner, current, expected }) => {
++    const root = createRoot(owner)
++    Current.page = current ? { renderer: current } : null
++
++    const view = document.createElement('view')
++    updateProps(view, {}, {
++      dangerouslySetInnerHTML: { __html: '<span>10<img src="local.png"></span>' }
++    })
++    const span = view.children[0]
++    root.appendChild(view)
++
++    expect(view.firstChild).toBe(span)
++    expectSpanWithImage(span, expected)
++  })
++
++  test('follows the owning page when a nested span is mounted before its context is bound or moved', () => {
++    const root = new TaroRootElement()
++    root.performUpdate = vi.fn()
++    const view = document.createElement('view')
++    insertAdjacentHTML.call(view, 'beforeend', '<div><SPAN>label</SPAN></div>')
++    root.appendChild(view)
++    const span = view.children[0].children[0]
++    expect(span.nodeName).toBe('text')
++    root.ctx = { renderer: 'skyline' } as MpInstance
++    expect(span.nodeName).toBe('span')
++    expect(span.tagName).toBe('SPAN')
++
++    createRoot('webview').appendChild(view)
++    expect(view.children[0].firstChild).toBe(span)
++    expect(span.nodeName).toBe('text')
++    expect(span.tagName).toBe('TEXT')
++  })
++
++  test.each([
++    { from: 'webview', to: 'skyline', expected: 'span' },
++    { from: 'skyline', to: 'webview', expected: 'text' }
++  ] as const)('resolves cloned HTML spans from $from on $to', ({ from, to, expected }) => {
++    Current.page = { renderer: to }
++    const view = document.createElement('view')
++    view.innerHTML = '<span>10<img src="local.png"></span>'
++    const source = createRoot(from)
++    source.appendChild(view)
++    const original = view.children[0]
++    const sourceName = original.nodeName
++
++    const copy = cloneNode.call(view, true)
++    const span = copy.children[0]
++    expect(span.nodeName).toBe(sourceName)
++    createRoot(to).appendChild(copy)
++    expectSpanWithImage(span, expected)
++    expect(original.nodeName).toBe(sourceName)
++
++    const shallow = cloneNode.call(span)
++    expect(shallow.nodeName).toBe(expected)
++    source.appendChild(shallow)
++    expect(shallow.nodeName).toBe(sourceName)
++    expect(shallow.firstChild).toBeNull()
++  })
++
++  test(
 ```
 
 ---
 
-### Incident Patch 3: `bbf6918d` (2026-12-16)
-**Commit Message**: fix(runtime): avoid infinite recursion in TaroElement textContent setter (#19770)
+### Incident Patch 2: `233faf8d` (2026-12-17)
+**Commit Message**: fix(alipay): preserve Button onAgreePrivacyAuthorization casing (#19772)
 
-Co-authored-by: Single-Dancer <[REDACTED_EMAIL]>
-
-**File**: `packages/taro-runtime/tests/text-content-setter.spec.ts` (added, +44/-0)
+**File**: `packages/shared/src/components.ts` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,44 @@
-+import * as babel from '@babel/core'
-+import { readFileSync } from 'fs'
-+import { resolve } from 'path'
-+import * as ts from 'typescript'
-+import { describe, expect, test } from 'vitest'
+@@ -92,7 +92,7 @@ const Button = {
+   'hover-start-time': '20',
+   'hover-stay-time': '70',
+   name: NO_DEFAULT_VALUE,
+-  bindagreeprivacyauthorization: NO_DEFAULT_VALUE,
++  bindAgreePrivacyAuthorization: NO_DEFAULT_VALUE,
+   ...touchEvents
+ }
+ 
+```
+
+**File**: `packages/taro-components/types/Button.d.ts` (modified, +6/-2)
+```diff
+@@ -274,8 +274,8 @@ interface ButtonProps extends StandardProps {
+    */
+   onChooseAvatar?: CommonEventFunction
+   /**
+-   * 用户同意隐私协议事件回调，`open-type="agreePrivacyAuthorization"`时有效
+-   * @supported weapp
++   * 用户同意隐私协议事件回调，`open-type="agreePrivacyAuthorization"` 时有效
++   * @supported weapp, alipay
+    */
+   onAgreePrivacyAuthorization?: CommonEventFunction
+   /** 点击。
+@@ -433,6 +433,10 @@ declare namespace ButtonProps {
+       share
+       /** 支持小程序授权 */
+       getAuthorize
++      /** 用户同意隐私协议
++       * @see https://opendocs.alipay.com/mini/0ba4k9
++       */
++      agreePrivacyAuthorization
+       /** 分享到通讯录好友 */
+       contactShare
+       /** 关注生活号 */
+```
+
+**File**: `tests/__tests__/button-privacy-template.spec.ts` (added, +25/-0)
+```diff
+@@ -0,0 +1,25 @@
++import { Template as AlipayTemplate } from '../../packages/taro-platform-alipay/src/template'
++import { Template as WeappTemplate } from '../../packages/taro-platform-weapp/src/template'
 +
-+import { document } from '../src/index'
-+
-+const elementPath = resolve(__dirname, '../src/dom/element.ts')
-+
-+// 复现 babel loose 模式（ES5 目标）对 element.ts 的编译：
-+// 若 setter 内是 `super.textContent = text`，loose 模式会被编译成 `this.textContent = text`，
-+// 从而在 setter 内无限递归（issue #16512）。
-+function compileWithBabelLoose (filePath: string): string {
-+  const source = readFileSync(filePath, 'utf-8')
-+  const js = ts.transpileModule(source, {
-+    compilerOptions: { target: ts.ScriptTarget.ES2015, module: ts.ModuleKind.ESNext }
-+  }).outputText
-+  const result = babel.transformSync(js, {
-+    babelrc: false,
-+    configFile: false,
-+    presets: [['@babel/preset-env', { targets: 'ie 11', loose: true, modules: false }]]
-+  })
-+  return result!.code!
++const config = {
++  includes: new Set(['button']),
++  exclude: new Set<string>(),
++  thirdPartyComponents: new Map<string, Set<string>>(),
++  includeAll: false
 +}
 +
-+describe('TaroElement textContent setter', () => {
-+  test('babel loose compile does not turn the setter into a self-assignment', () => {
-+    const compiled = compileWithBabelLoose(elementPath)
-+    const selfAssign = /\bthis\.textContent\s*=(?!=)/.exec(compiled)
-+    expect(selfAssign, 'loose-mode compile of textContent setter recurses').toBeNull()
++describe('Button privacy authorization event', () => {
++  test('preserves camel case in Alipay AXML', () => {
++    const axml = new AlipayTemplate().buildTemplate(config)
++    expect(axml).toContain('onAgreePrivacyAuthorization="eh"')
++    expect(axml).not.toContain('onagreeprivacyauthorization=')
 +  })
 +
-+  test('setting textContent replaces children with a text node and clears them', () => {
-+    const el = document.createElement('view')
-+    el.textContent = 'hello'
-+    expect(el.textContent).toBe('hello')
-+    expect(el.childNodes.length).toBe(1)
-+
-+    el.textContent = ''
-+    expect(el.textContent).toBe('')
-+    expect(el.childNodes.length).toBe(0)
++  test('keeps the lowercase binding in WeChat WXML', () => {
++    const template = new WeappTemplate()
++    template.baseLevel = 2
++    const wxml = template.buildTemplate(config)
++    expect(wxml).toContain('bindagreeprivacyauthorization="eh"')
++    expect(wxml).not.toContain('bindAgreePrivacyAuthorization=')
 +  })
 +})
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #19773** (2026-12-18): fix(runtime): 保持微信小程序 WebView 中 dangerouslySetInnerHTML 的 span 行内布局 (@lupingW)
+- **PR #19772** (2026-12-17): fix(alipay): 修复 Button 的 onAgreePrivacyAuthorization 事件名大小写 (@lupingW)
 - **PR #19770** (2026-12-16): fix(runtime): avoid infinite recursion in TaroElement textContent setter (@jay23606)
 - **PR #19769** (2026-12-15): fix(h5): return getVideoInfo size in kB and bitrate in kbps (@yiwenmu1)
 - **PR #19767** (2026-12-14): feat(weapp): 原生 API 支持 Taro 节点作用域，修复 H5 Input 空引用问题 (@Muyouz)
 - **PR #19766** (2026-12-14): feat(weapp): 原生 API 支持 Taro 节点作用域，优化 H5 Picker、WaterFlow 和 Input (@Muyouz)
-- **PR #19765** (2026-12-15): fix(cli): set miniprogramRoot to empty string in dist project.config.json (@jay23606)
-- **PR #19762** (2026-12-15): fix(mini): 钩子新增的 node_modules 组件引用也指向实际产物路径 (@b84330808)
 
 ---
 
@@ -1893,60 +1666,28 @@ Co-authored-by: Single-Dancer <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. mini): support Alipay hot reload and stabilize WeChat rebuilds
+## X. runtime): 保持微信小程序 WebView 中 dangerouslySetInnerHTML 的 span 行内布局
 
 **RULE**:
-When implementing operations in `packages/taro-framework-react/src/runtime/connect.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NervJS/taro. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/taro-runtime/src/dom-external/inner-html/html.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NervJS/taro. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `55fb6a8f`: mini): support Alipay hot reload and stabilize WeChat rebuilds. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1f60c5f6`: runtime): 保持微信小程序 WebView 中 dangerouslySetInnerHTML 的 span 行内布局. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/taro-framework-react/src/runtime/connect.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/taro-runtime/src/dom-external/inner-html/html.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-import { CONTAINER, Current, document, getPageInstance, incrementId, injectPageInstance, PAGE_INIT, perf, removePageInstance } from '@tarojs/runtime'
-  return (Page: ReactPageComponent & {
-    // 支付宝热更新页面提供的订阅入口。
-    __taroHotSubscribe?: (notify: () => void) => () => void
-  }): React.ComponentClass<PageProps> => {
-    let instance: Instance | null = null
-    // 热替换不会触发原生 onUnload，须在新页面注册生命周期前解绑旧实例。
-    const inject = (node: Instance | null) => {
-      if (node) {
-        injectPageInstance(node, id)
-      } else if (Page.__taroHotSubscribe && instance && getPageInstance(id) === instance) {
-        removePageInstance(id)
-      }
-      instance = node
-    }
-    class PageWrapper extends R.Component<PageProps, { hasError: boolean }> {
-      private unsubscribeHotUpdate?: () => void
-
-        // 错误边界已卸载热更新组件，由仍挂载的外层页面等待下一次更新。
-        this.unsubscribeHotUpdate?.()
-        this.unsubscribeHotUpdate = Page.__taroHotSubscribe?.(() => {
-          this.unsubscribeHotUpdate?.()
-          this.unsubscribeHotUpdate = undefined
-          this.setState({ hasError: false })
-        })
-      }
-
-      componentWillUnmount () {
-        this.unsubscribeHotUpdate?.()
-        if (Page.__taroHotSubscribe)
+  const children = parser(html, ownerDocument, element)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-import { CONTAINER, Current, document, getPageInstance, incrementId, injectPageInstance, PAGE_INIT, perf } from '@tarojs/runtime'
-  return (Page: ReactPageComponent): React.ComponentClass<PageProps> => {
-    const inject = (node?: Instance) => node && injectPageInstance(node, id)
-    return class PageWrapper extends R.Component<PageProps, { hasError: boolean }> {
+  const children = parser(html, ownerDocument)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `55fb6a8f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1f60c5f6` are properly handled with clean fallback behavior.

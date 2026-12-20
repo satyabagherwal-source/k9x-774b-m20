@@ -20510,3 +20510,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-orcarouter-qwen3-8-flash-next-uncensored-gguf` | `https://huggingface.co/orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF` | `hf-orcarou` | Multi-dimensional audit evidence | 2026-12-19T23:41:57.055Z |
 | `learn-github-mattermost-mattermost` | `https://github.com/mattermost/mattermost` | `681411d0` | Multi-dimensional audit evidence | 2026-12-19T23:42:06.742Z |
 | `learn-github-dosco-deeporg` | `https://github.com/dosco/deeporg` | `24424f17` | Multi-dimensional audit evidence | 2026-12-19T23:42:08.100Z |
+| `learn-huggingface-autotrust-gev-26b-decide-nvfp4` | `https://huggingface.co/autotrust/GEV-26B-Decide-NVFP4` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-20T00:00:02.779Z |
+| `learn-github-clementtsang-bottom` | `https://github.com/ClementTsang/bottom` | `939a1aee` | Multi-dimensional audit evidence | 2026-12-20T00:00:05.010Z |
+| `learn-github-nervjs-taro` | `https://github.com/NervJS/taro` | `1f60c5f6` | Multi-dimensional audit evidence | 2026-12-20T00:00:12.010Z |
+| `learn-dom-h-33dd0e8e` | `project://nervjs-taro` | `1f60c5f6` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nervjs-taro-learnings.md` | 2026-12-20T00:01:01.389Z |

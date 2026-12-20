@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-19T23:42:17.801Z",
+  "last_updated": "2026-12-20T00:01:03.577Z",
   "total_verified_learnings": 9368,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38560,
+  "total_items": 38566,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -213789,8 +213789,8 @@
       "slug": "nervjs-taro",
       "platform": "github",
       "source_url": "https://github.com/NervJS/taro",
-      "source_version": "bbf6918d",
-      "content_hash": "017ca60cd94cb4ad5c028ba0b789448e6e0df8f50cf9b9e2615c707c6573459f",
+      "source_version": "1f60c5f6",
+      "content_hash": "93eac6ac56019780d5ee937fa937208318140985a87fa87d8c7a25cbebd60bd1",
       "dossier_path": "07_PROJECT_LEARNING/nervjs-taro-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nervjs-taro-learnings.md",
       "promoted_rules": [
@@ -213883,6 +213883,11 @@
           "number": 14430,
           "title": "support Alipay hot reload and stabilize WeChat rebuilds",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15063,
+          "title": "保持微信小程序 WebView 中 dangerouslySetInnerHTML 的 span 行内布局",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -213890,7 +213895,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T14:45:42.837Z",
+      "verified_at": "2026-12-20T00:00:11.524Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -213932,10 +213937,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nervjs-taro-technical-construction-intelligence-nervjs-taro-core-invariants.md",
       "title": "Technical Construction Intelligence: NervJS/taro Core Invariants",
       "repository": "NervJS/taro",
-      "source_version": "bbf6918d",
-      "content_hash": "e09f073273ed52577c4578ca0267e054b09c5613de18f4f70850ca5db25127a5",
+      "source_version": "1f60c5f6",
+      "content_hash": "773da2abcf91a00f89bed0b6405e014b64f98d12a5324c2993cac891dc65397d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T14:45:44.165Z"
+      "persisted_at": "2026-12-20T00:00:12.958Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nervjs-taro": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nervjs-taro",
@@ -213944,10 +213949,10 @@
       "relative_path": "08_VERIFICATION/nervjs-taro-verification-protocol-empirical-defect-shield-for-nervjs-taro.md",
       "title": "Verification Protocol: Empirical Defect Shield for NervJS/taro",
       "repository": "NervJS/taro",
-      "source_version": "bbf6918d",
-      "content_hash": "10af24e338304d83911d94e23fc90cb79635e05db3fb046411892ca501df5564",
+      "source_version": "1f60c5f6",
+      "content_hash": "fd54795e2dd46591edcd031ccdd6d3e6e0e15a7e510704585996e66c24815bdc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T14:45:44.503Z"
+      "persisted_at": "2026-12-20T00:00:13.467Z"
     },
     "learn-github-rook-rook": {
       "learning_id": "learn-github-rook-rook",
@@ -214832,9 +214837,9 @@
       "title": "Technical Construction Intelligence: nervjs-taro-learnings Core Invariants",
       "repository": "nervjs-taro-learnings",
       "source_version": "HEAD",
-      "content_hash": "966cd3d42263afbfe87bae1551a4a35f8c8377a7a237e61f6ef32e1da5a1a8ed",
+      "content_hash": "3ba26ff43dc2829560dc17003ad8205dade224c0209feeaa5d09887d74971bcc",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T14:45:58.414Z"
+      "persisted_at": "2026-12-20T00:01:03.125Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nervjs-taro-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nervjs-taro-learnings",
@@ -214844,9 +214849,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nervjs-taro-learnings",
       "repository": "nervjs-taro-learnings",
       "source_version": "HEAD",
-      "content_hash": "81aa5b19cf0ebd170a6b53f5dcd3bac6ef47debe502a02f89bbb576c98aafc85",
+      "content_hash": "5a31775cf35848aa62f937effb54d0a8505d728308dcc141f98ca5ce48527a36",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T14:45:58.776Z"
+      "persisted_at": "2026-12-20T00:01:03.577Z"
     },
     "learn-github-krishhgg-insomnia": {
       "learning_id": "learn-github-krishhgg-insomnia",
@@ -248932,7 +248937,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/autotrust/GEV-26B-Decide-NVFP4",
       "source_version": "hf-autotrust-gev-26b-decide-nvfp4",
-      "content_hash": "cbd9809558dab15f3c49c520b8757278e927b32e540b75dab54ac95908e0ef2a",
+      "content_hash": "f5609e6acd1e2768a73d2b3e1123d9c20c7adae62bdb7f273857b70daf0dfb5f",
       "dossier_path": "07_PROJECT_LEARNING/hf-autotrust-gev-26b-decide-nvfp4-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-autotrust-gev-26b-decide-nvfp4-learnings.md",
       "promoted_rules": [
@@ -248957,7 +248962,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T07:20:31.143Z",
+      "verified_at": "2026-12-20T00:00:02.282Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -248974,9 +248979,9 @@
       "title": "Research & Knowledge Intelligence: autotrust/GEV-26B-Decide-NVFP4 Core Invariants",
       "repository": "autotrust/GEV-26B-Decide-NVFP4",
       "source_version": "hf-autotrust-gev-26b-decide-nvfp4",
-      "content_hash": "1fb92fb727e8941d23a2d9885cccc7d07a5c818993ed2e5eacfadfc3ec7fac23",
+      "content_hash": "ebdb27a0670f02bc74fc2afacaa220b338e30f6f1cbd41e10e542fca814822f6",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T07:20:31.786Z"
+      "persisted_at": "2026-12-20T00:00:03.577Z"
     },
     "learn-github-pulumi-pulumi": {
       "learning_id": "learn-github-pulumi-pulumi",
@@ -249437,9 +249442,9 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-gev-26b-decide-nvfp4-learnings Core Invariants",
       "repository": "hf-autotrust-gev-26b-decide-nvfp4-learnings",
       "source_version": "HEAD",
-      "content_hash": "a4de2c2e6d62747dbc2deb6110dea98ab104b8879053fcb31c44c5f40c9debf9",
+      "content_hash": "719eac65fb9d3a18e72c7cf27f0529f293085c1995dc1a8d429b8fc4f8c901c1",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T07:20:44.862Z"
+      "persisted_at": "2026-12-20T00:00:20.467Z"
     },
     "domain_intelligence-content-information-intelligence-pulumi-pulumi-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-pulumi-pulumi-learnings-core-invariants",
@@ -260700,8 +260705,8 @@
       "slug": "clementtsang-bottom",
       "platform": "github",
       "source_url": "https://github.com/ClementTsang/bottom",
-      "source_version": "24353554",
-      "content_hash": "0aa8a375a7c8130921a9fc6305400996c693296150c7d6cba791cf9ffb85a55d",
+      "source_version": "939a1aee",
+      "content_hash": "601c3d9e9de59f0b7d45043cdf5b048c168c78e4107c424ae26150cff64ba444",
       "dossier_path": "07_PROJECT_LEARNING/clementtsang-bottom-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/clementtsang-bottom-learnings.md",
       "promoted_rules": [
@@ -260794,6 +260799,11 @@
           "number": 14742,
           "title": "make the CPU legend sortable",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15062,
+          "title": "add container column for processes on Linux",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -260801,7 +260811,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T06:32:53.796Z",
+      "verified_at": "2026-12-20T00:00:04.495Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -260843,10 +260853,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clementtsang-bottom-architecture-intelligence-clementtsang-bottom-core-invariant.md",
       "title": "Architecture Intelligence: ClementTsang/bottom Core Invariants",
       "repository": "ClementTsang/bottom",
-      "source_version": "24353554",
-      "content_hash": "f78ac8c898271842ca8e4df692e6ee88459738105017d5fd9d3f9a6f39f84566",
+      "source_version": "939a1aee",
+      "content_hash": "26fc4589261e7a36aec24995879c1a5dd72c67881768804a28934695d4fc66ab",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T06:32:55.044Z"
+      "persisted_at": "2026-12-20T00:00:06.036Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-clementtsang-bottom": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-clementtsang-bottom",
@@ -260855,10 +260865,10 @@
       "relative_path": "08_VERIFICATION/clementtsang-bottom-verification-protocol-empirical-defect-shield-for-clementtsa.md",
       "title": "Verification Protocol: Empirical Defect Shield for ClementTsang/bottom",
       "repository": "ClementTsang/bottom",
-      "source_version": "24353554",
-      "content_hash": "f396f0747da99e92e084727a51941802ef2f058ef2def0e80933dd50c30cb320",
+      "source_version": "939a1aee",
+      "content_hash": "45d2e0c7b0ab6dea12251bd060b8049de5cd8bb5113758e0a85927fcfc77b078",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T06:32:55.349Z"
+      "persisted_at": "2026-12-20T00:00:06.597Z"
     },
     "candidate_directive-other-set-unused_dependencies-lint-to-deny": {
       "item_id": "candidate_directive-other-set-unused_dependencies-lint-to-deny",
@@ -260880,9 +260890,9 @@
       "title": "Architecture Intelligence: clementtsang-bottom-learnings Core Invariants",
       "repository": "clementtsang-bottom-learnings",
       "source_version": "HEAD",
-      "content_hash": "ccd8a8df25b66c5cd087e027ea473d63dc448f94f1a7ff9e1451faea8d41a2c6",
+      "content_hash": "672ff56f9d404b87e9938f22b35f8b237b0819b878812e17ac883cfa92847b8b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T06:33:05.221Z"
+      "persisted_at": "2026-12-20T00:00:19.094Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-clementtsang-bottom-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-clementtsang-bottom-learnings",
@@ -260892,9 +260902,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for clementtsang-bottom-learnings",
       "repository": "clementtsang-bottom-learnings",
       "source_version": "HEAD",
-      "content_hash": "15a5db189efb916d4a69138e13f934324fd81309137eafcdf969697087cbc60b",
+      "content_hash": "2eeddbf8a2c49478a009bd7645b49f4b7a4fda36fb997f2a4a23deacd13350cf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T06:33:05.520Z"
+      "persisted_at": "2026-12-20T00:00:19.484Z"
     },
     "learn-huggingface-burner22-numbat": {
       "learning_id": "learn-huggingface-burner22-numbat",
@@ -541331,6 +541341,82 @@
       "content_hash": "abc9be41e26ef061f4acdcb788107c3eb7971c74a9343a50864e93466abe5d28",
       "domain_letter": "M",
       "persisted_at": "2026-12-19T23:42:17.022Z"
+    },
+    "rule-15062": {
+      "learning_id": "rule-15062",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15062,
+      "title": "add container column for processes on Linux",
+      "source_url": "https://github.com/ClementTsang/bottom",
+      "source_version": "939a1aee",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T00:00:04.495Z"
+    },
+    "candidate_directive-add-container-column-for-processes-on-linux": {
+      "item_id": "candidate_directive-add-container-column-for-processes-on-linux",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XLML-add-container-column-for-processes-on-linux.md",
+      "title": "add container column for processes on Linux",
+      "repository": "ClementTsang/bottom",
+      "source_version": "939a1aee",
+      "content_hash": "34f43d0da5fffb4d4e9060d5ca58e9a11901b6a61f79700cd915165f7ec69707",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-20T00:00:05.566Z"
+    },
+    "rule-15063": {
+      "learning_id": "rule-15063",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15063,
+      "title": "保持微信小程序 WebView 中 dangerouslySetInnerHTML 的 span 行内布局",
+      "source_url": "https://github.com/NervJS/taro",
+      "source_version": "1f60c5f6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T00:00:11.524Z"
+    },
+    "candidate_directive-webview-dangerouslysetinnerhtml-span": {
+      "item_id": "candidate_directive-webview-dangerouslysetinnerhtml-span",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XQZQ-webview-dangerouslysetinnerhtml-span.md",
+      "title": "保持微信小程序 WebView 中 dangerouslySetInnerHTML 的 span 行内布局",
+      "repository": "NervJS/taro",
+      "source_version": "1f60c5f6",
+      "content_hash": "52364330f9bb2189142446e60c091a2a1dcd0e884f4ddca76f518c799d9ac4f7",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T00:00:12.520Z"
+    },
+    "candidate_directive-feature-add-container-column-for-processes-on-linux": {
+      "item_id": "candidate_directive-feature-add-container-column-for-processes-on-linux",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XVPV-feature-add-container-column-for-processes-on-linux.md",
+      "title": "feature: add container column for processes on Linux",
+      "repository": "clementtsang-bottom-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fec515dce107bf0e0983288f0dc77e8775c611fe029389397046cdfa8038cb15",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-20T00:00:18.645Z"
+    },
+    "candidate_directive-runtime-webview-dangerouslysetinnerhtml-span": {
+      "item_id": "candidate_directive-runtime-webview-dangerouslysetinnerhtml-span",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YTNX-runtime-webview-dangerouslysetinnerhtml-span.md",
+      "title": "runtime): 保持微信小程序 WebView 中 dangerouslySetInnerHTML 的 span 行内布局",
+      "repository": "nervjs-taro-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ac18cd8d13b049b4c2f9e9bf4b8765661f209a8063818415d9c1ed13cc2da68d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T00:01:02.638Z"
     }
   },
   "ai-builder-brain": {

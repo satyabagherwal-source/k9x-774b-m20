@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-AJJV",
-    "timestamp": "2026-12-18T03:22:46.267Z",
-    "repository": "Mintplex-Labs/anything-llm",
-    "learningId": "learn-github-mintplex-labs-anything-llm",
-    "contentHash": "9a264b42398936c59e49e20ccb8df1ba3e5b210fcfa38ffbeac5bc552df60e3e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-T9CN",
-    "timestamp": "2026-12-18T03:37:19.511Z",
-    "repository": "mistralai/Mistral-Multimodal-Embed-1B",
-    "learningId": "learn-huggingface-mistralai-mistral-multimodal-embed-1b",
-    "contentHash": "18e1bee09963f2f4259857c1f79309c49a87686c0ab72d6b3f8e5c4a03c2263d",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-TBH8",
-    "timestamp": "2026-12-18T03:37:22.268Z",
-    "repository": "fallow-rs/fallow",
-    "learningId": "learn-github-fallow-rs-fallow",
-    "contentHash": "72707558f3be921c848bd50d636d02540b4a7f6bd8b4c30aef3c4b95a9281f90",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-TFGT",
     "timestamp": "2026-12-18T03:37:27.437Z",
     "repository": "MohamedRejeb/Calf",
@@ -7490,6 +7445,51 @@
     "repository": "dosco/deeporg",
     "learningId": "learn-github-dosco-deeporg",
     "contentHash": "f937492a5d2dc043680b9262b53da889d428cefeeb6714ba2525d386ee555f03",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-XJH0",
+    "timestamp": "2026-12-20T00:00:02.772Z",
+    "repository": "autotrust/GEV-26B-Decide-NVFP4",
+    "learningId": "learn-huggingface-autotrust-gev-26b-decide-nvfp4",
+    "contentHash": "f5609e6acd1e2768a73d2b3e1123d9c20c7adae62bdb7f273857b70daf0dfb5f",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-XL70",
+    "timestamp": "2026-12-20T00:00:05.004Z",
+    "repository": "ClementTsang/bottom",
+    "learningId": "learn-github-clementtsang-bottom",
+    "contentHash": "601c3d9e9de59f0b7d45043cdf5b048c168c78e4107c424ae26150cff64ba444",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-XQLF",
+    "timestamp": "2026-12-20T00:00:12.003Z",
+    "repository": "NervJS/taro",
+    "learningId": "learn-github-nervjs-taro",
+    "contentHash": "93eac6ac56019780d5ee937fa937208318140985a87fa87d8c7a25cbebd60bd1",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

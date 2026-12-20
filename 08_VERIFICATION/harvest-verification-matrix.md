@@ -20477,3 +20477,7 @@
 | `CYCLE-20261219-A9Q0` | `2026-12-19T23:41:57.048Z` | `orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-orcarouter-qwen3.8-flash-next-uncensored-gguf-learnings.md` | Yes (`8bdb58b1...`) |
 | `CYCLE-20261219-AH74` | `2026-12-19T23:42:06.736Z` | `mattermost/mattermost` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15060` | Yes (`4fe2ff36...`) |
 | `CYCLE-20261219-AI8P` | `2026-12-19T23:42:08.089Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15061` | Yes (`f937492a...`) |
+| `CYCLE-20261220-XJH0` | `2026-12-20T00:00:02.772Z` | `autotrust/GEV-26B-Decide-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-gev-26b-decide-nvfp4-learnings.md` | Yes (`f5609e6a...`) |
+| `CYCLE-20261220-XL70` | `2026-12-20T00:00:05.004Z` | `ClementTsang/bottom` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15062` | Yes (`601c3d9e...`) |
+| `CYCLE-20261220-XQLF` | `2026-12-20T00:00:12.003Z` | `NervJS/taro` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15063` | Yes (`93eac6ac...`) |
+| `CYCLE-2026-12-20-PROJ-EVOLVE` | `2026-12-20T00:01:01.389Z` | `nervjs-taro` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-33DD0E8E` [Domain H] | Yes (`844e4a85...`) |
