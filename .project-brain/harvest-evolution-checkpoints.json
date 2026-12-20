@@ -1,9 +1,9 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T03:56:30.599Z",
+  "last_updated": "2026-12-20T04:18:04.652Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
-      "processed_at": "2026-12-20T03:27:02.629Z",
+      "processed_at": "2026-12-20T04:18:01.785Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-20T03:43:38.337Z",
+      "processed_at": "2026-12-20T04:17:58.932Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2828,9 +2828,9 @@
       "staged_for_review": 0
     },
     "hf-liquidai-lfm2.5-24b-a2b-learnings.md": {
-      "processed_at": "2026-12-14T12:23:57.635Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-12-20T04:17:55.481Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "hf-fishaudio-drama-3-learnings.md": {
       "processed_at": "2026-12-14T12:42:04.304Z",
@@ -5118,7 +5118,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 12306,
+  "total_dossiers_evaluated": 12309,
   "total_canonical_promoted": 1104,
-  "total_staged_for_review": 9057
+  "total_staged_for_review": 9060
 }

@@ -20555,3 +20555,4 @@ Every entry in this ledger must capture:
 | `learn-huggingface-openbmb-minicpm-v-4-7-1b` | `https://huggingface.co/openbmb/MiniCPM-V-4.7-1B` | `hf-openbmb` | Multi-dimensional audit evidence | 2026-12-20T03:43:18.096Z |
 | `learn-github-openreplay-openreplay` | `https://github.com/openreplay/openreplay` | `de09763d` | Multi-dimensional audit evidence | 2026-12-20T03:43:25.567Z |
 | `learn-huggingface-autotrust-jev-35b-nvfp4` | `https://huggingface.co/autotrust/JEV-35B-NVFP4` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-20T03:56:15.750Z |
+| `learn-huggingface-liquidai-lfm2-5-24b-a2b` | `https://huggingface.co/LiquidAI/LFM2.5-24B-A2B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-20T04:17:49.526Z |

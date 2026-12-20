@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-MEP6",
-    "timestamp": "2026-12-18T06:19:57.546Z",
-    "repository": "apple/FLiTo",
-    "learningId": "learn-huggingface-apple-flito",
-    "contentHash": "1965cc438d5de4431ecf57bb5fe63f60ba77fdb27ea552f2d1b62ec643d1d69e",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-MGUY",
     "timestamp": "2026-12-18T06:20:00.346Z",
     "repository": "LumineResearch/Lumine2",
@@ -7492,6 +7477,21 @@
     "contentHash": "da1dc90e9ffd5d2a0425532a63f1bc12de5f7160d55643f70abe29c6888b9478",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-51OV",
+    "timestamp": "2026-12-20T04:17:49.519Z",
+    "repository": "LiquidAI/LFM2.5-24B-A2B",
+    "learningId": "learn-huggingface-liquidai-lfm2-5-24b-a2b",
+    "contentHash": "fe6a75b6a658deae061e71d7bf37e9b280afbe2c6d5121097049b5220c222a83",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

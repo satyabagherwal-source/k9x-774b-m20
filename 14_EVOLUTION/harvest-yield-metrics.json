@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T03:56:15.763Z",
-  "total_cycles_completed": 19282,
-  "total_learnings_persisted": 19282,
-  "total_rules_promoted": 16314,
+  "last_updated": "2026-12-20T04:17:49.535Z",
+  "total_cycles_completed": 19283,
+  "total_learnings_persisted": 19283,
+  "total_rules_promoted": 16317,
   "history": [
-    {
-      "timestamp": "2026-12-19T09:36:38.504Z",
-      "repository": "yyjeqhc/webcodex",
-      "learningId": "learn-github-yyjeqhc-webcodex",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T09:36:47.144Z",
       "repository": "Mintplex-Labs/anything-llm",
@@ -1403,6 +1396,13 @@
       "repository": "autotrust/AutoTrust-Decider-Pro-35B-NVFP4",
       "learningId": "learn-huggingface-autotrust-jev-35b-nvfp4",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T04:17:49.535Z",
+      "repository": "LiquidAI/LFM2.5-24B-A2B",
+      "learningId": "learn-huggingface-liquidai-lfm2-5-24b-a2b",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]

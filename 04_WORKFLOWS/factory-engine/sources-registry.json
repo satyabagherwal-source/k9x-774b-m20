@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-20T03:56:26.380Z",
-    "lastVerified": "2026-12-20T03:56:26.380Z",
+    "lastChecked": "2026-12-20T04:17:55.145Z",
+    "lastVerified": "2026-12-20T04:17:55.145Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -245,9 +245,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-20T03:10:35.323Z",
+    "lastChecked": "2026-12-20T04:17:07.582Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-20T03:10:35.323Z"
+    "lastVerified": "2026-12-20T04:17:07.582Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -946,9 +946,9 @@
   "bee-san-ciphey": {
     "name": "Ciphey",
     "officialUrl": "https://github.com/bee-san/Ciphey",
-    "lastChecked": "2026-12-19T21:33:32.090Z",
+    "lastChecked": "2026-12-20T04:17:02.591Z",
     "revisionIdentifier": "c500baff",
-    "lastVerified": "2026-12-19T21:33:32.090Z"
+    "lastVerified": "2026-12-20T04:17:02.591Z"
   },
   "weaviate-weaviate": {
     "name": "weaviate/weaviate",
@@ -1720,9 +1720,9 @@
   "kubesphere-kubesphere": {
     "name": "kubesphere",
     "officialUrl": "https://github.com/kubesphere/kubesphere",
-    "lastChecked": "2026-12-19T00:55:36.021Z",
+    "lastChecked": "2026-12-20T04:17:00.179Z",
     "revisionIdentifier": "04a29b5c",
-    "lastVerified": "2026-12-19T00:55:36.021Z"
+    "lastVerified": "2026-12-20T04:17:00.179Z"
   },
   "nexus-xyz-nexus-zkvm": {
     "name": "nexus-zkvm",
@@ -2621,9 +2621,9 @@
   "welldone-software-why-did-you-render": {
     "name": "why-did-you-render",
     "officialUrl": "https://github.com/welldone-software/why-did-you-render",
-    "lastChecked": "2026-12-16T19:32:27.591Z",
+    "lastChecked": "2026-12-20T04:16:57.580Z",
     "revisionIdentifier": "3ec3512d",
-    "lastVerified": "2026-12-16T19:32:27.591Z"
+    "lastVerified": "2026-12-20T04:16:57.580Z"
   },
   "goodrain-rainbond": {
     "name": "rainbond",
@@ -3972,9 +3972,9 @@
   "chmln-sd": {
     "name": "sd",
     "officialUrl": "https://github.com/chmln/sd",
-    "lastChecked": "2026-12-18T11:50:06.754Z",
+    "lastChecked": "2026-12-20T04:16:52.593Z",
     "revisionIdentifier": "44febdf8",
-    "lastVerified": "2026-12-18T11:50:06.754Z"
+    "lastVerified": "2026-12-20T04:16:52.593Z"
   },
   "hf-amazon-chronos-2": {
     "name": "amazon/chronos-2",
@@ -5174,9 +5174,9 @@
   "gluesql-gluesql": {
     "name": "gluesql",
     "officialUrl": "https://github.com/gluesql/gluesql",
-    "lastChecked": "2026-12-18T22:17:22.251Z",
+    "lastChecked": "2026-12-20T04:17:05.102Z",
     "revisionIdentifier": "40f0b84f",
-    "lastVerified": "2026-12-18T22:17:22.251Z"
+    "lastVerified": "2026-12-20T04:17:05.102Z"
   },
   "async-rs-async-std": {
     "name": "async-std",
@@ -8692,12 +8692,12 @@
     "officialUrl": "https://huggingface.co/LiquidAI/LFM2.5-24B-A2B",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-14T12:20:57.878Z",
-    "lastVerified": "2026-12-14T12:20:57.878Z",
+    "lastChecked": "2026-12-20T04:16:55.275Z",
+    "lastVerified": "2026-12-20T04:16:55.275Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-liquidai-lfm2-5-24b-a2b",
-    "contentHash": "948f6b408d322a0b34ac5d093311792f89875a37263a473ee411065492604a09",
+    "contentHash": "fe6a75b6a658deae061e71d7bf37e9b280afbe2c6d5121097049b5220c222a83",
     "promotedRulesCount": 3,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

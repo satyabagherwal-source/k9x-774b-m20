@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-20T03:56:15.767Z",
+  "last_updated": "2026-12-20T04:17:49.540Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2242,14 +2242,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-liquidai-lfm2-5-24b-a2b",
-      "content_hash": "948f6b408d322a0b34ac5d093311792f89875a37263a473ee411065492604a09",
-      "verified_at": "2026-12-14T12:22:19.577Z",
+      "content_hash": "fe6a75b6a658deae061e71d7bf37e9b280afbe2c6d5121097049b5220c222a83",
+      "verified_at": "2026-12-20T04:17:49.539Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T12:22:19.577Z"
+      "last_updated": "2026-12-20T04:17:49.539Z"
     },
     "fishaudio/drama-3": {
       "repository": "fishaudio/drama-3",

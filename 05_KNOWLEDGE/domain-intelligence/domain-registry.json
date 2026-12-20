@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-20T03:56:30.048Z",
+  "last_updated": "2026-12-20T04:18:03.783Z",
   "total_records": 4502,
   "domains": {
     "A": {
@@ -10317,8 +10317,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "26c67a8eac69dff320bb1842ba87673f0bf4ea07bcf6ec4c808e87f855c9ffac",
-      "created_at": "2026-12-20T03:27:04.376Z"
+      "content_hash": "73ac8ff3649c907d56954230c790535b777ee1e1309875390562587c3afb283c",
+      "created_at": "2026-12-20T04:18:03.783Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -72616,8 +72616,8 @@
       "title": "Technical Construction Intelligence: LiquidAI/LFM2.5-24B-A2B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-liquidai-lfm2-5-24b-a2b-technical-construction-intelligence-liquidai-lfm2-5-2.md",
       "repository": "LiquidAI/LFM2.5-24B-A2B",
-      "content_hash": "3db0598617bf7d7c8cbd9b4d0d73f1944b985cccb1a1525e206510e40d0b61e4",
-      "created_at": "2026-12-14T12:22:20.603Z"
+      "content_hash": "21c60666a2a82690f2f7480c9cdbdeb566895f600fb6262606a285e263c6d807",
+      "created_at": "2026-12-20T04:17:50.613Z"
     },
     "DOM-D-A093821F": {
       "record_id": "DOM-D-A093821F",
@@ -72701,8 +72701,8 @@
       "title": "Technical Construction Intelligence: hf-liquidai-lfm2.5-24b-a2b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-liquidai-lfm2-5-24b-a2b-learnings-technical-construction-intelligence-hf-liqu.md",
       "repository": "hf-liquidai-lfm2.5-24b-a2b-learnings",
-      "content_hash": "6f683518f7dbab82334c704a3836b654792e41724a4c7ad0b65d3bfc6d5ed8e3",
-      "created_at": "2026-12-14T12:23:59.714Z"
+      "content_hash": "7e62994663b60e8fdd422461743ca253abe3e2e1da9dcb0bcd1ffd982245b33c",
+      "created_at": "2026-12-20T04:17:57.566Z"
     },
     "DOM-D-8BD893A5": {
       "record_id": "DOM-D-8BD893A5",
@@ -76286,8 +76286,8 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zseven-w-openpencil-learnings-architecture-intelligence-zseven-w-openpencil-lear.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "06615c7a91cc54df6026c257502119aa5a8fd42ebf8d1e072bf64dbdf1fa3da8",
-      "created_at": "2026-12-20T03:43:40.195Z"
+      "content_hash": "b0ad707498415dc505021de148bd5fa90d2adafe4912b97b4246a8988c50b59a",
+      "created_at": "2026-12-20T04:18:00.819Z"
     },
     "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core": {
       "record_id": "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core",

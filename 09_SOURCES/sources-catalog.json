@@ -1445,8 +1445,8 @@
     "sourceUrl": "https://huggingface.co/LiquidAI/LFM2.5-24B-A2B",
     "sourceVersion": "hf-liquidai-lfm2.5-24b-a2b",
     "license": "Open-Source",
-    "contentHash": "948f6b408d322a0b34ac5d093311792f89875a37263a473ee411065492604a09",
-    "lastHarvestedAt": "2026-12-14T12:22:19.566Z",
+    "contentHash": "fe6a75b6a658deae061e71d7bf37e9b280afbe2c6d5121097049b5220c222a83",
+    "lastHarvestedAt": "2026-12-20T04:17:49.526Z",
     "learningId": "learn-huggingface-liquidai-lfm2-5-24b-a2b"
   },
   "hf-fishaudio-drama-3": {
