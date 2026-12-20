@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-20T20:21:00.543Z",
+  "last_updated": "2026-12-20T20:35:50.465Z",
   "total_records": 4540,
   "domains": {
     "A": {
@@ -11906,8 +11906,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "e01fe6323b7e8cb0f2e6f5769a46563d8b0055d81754c7ca2ff7f76f43efbf86",
-      "created_at": "2026-12-20T13:11:38.385Z"
+      "content_hash": "45c76fa0f62e7183bf3a2f4985728a18a520c21996b1b4777b4ee3dc76f2f90e",
+      "created_at": "2026-12-20T20:35:40.761Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -11984,8 +11984,8 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-learnings-technical-construction-intelligence-freenet-freen.md",
       "repository": "freenet-freenet-core-learnings",
-      "content_hash": "7d8280a5dc87dca52759da0a94e8f808bd5439e68a6b958f768c8e4010bb25ea",
-      "created_at": "2026-12-20T13:11:45.558Z"
+      "content_hash": "b5105fe4703e8f0bb655b426835f31b3bd5d54f94421ca83b90aceab7abbcc3a",
+      "created_at": "2026-12-20T20:35:50.465Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -52953,8 +52953,8 @@
       "title": "Architecture Intelligence: goss-org/goss Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-goss-org-goss-architecture-intelligence-goss-org-goss-core-invariants.md",
       "repository": "goss-org/goss",
-      "content_hash": "503f09ae0c42be40b1acc901509667d1957dfad356881550737ca8b91b74d926",
-      "created_at": "2026-12-15T02:21:42.251Z"
+      "content_hash": "c29050c6f5141a652f51ca35fd5c09bd068b6867475ffa555c2a23ef7a57cab1",
+      "created_at": "2026-12-20T20:35:37.715Z"
     },
     "domain_intelligence-architecture-intelligence-goss-org-goss-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-goss-org-goss-learnings-core-invariants",
@@ -52962,8 +52962,8 @@
       "title": "Architecture Intelligence: goss-org-goss-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-goss-org-goss-learnings-architecture-intelligence-goss-org-goss-learnings-core-i.md",
       "repository": "goss-org-goss-learnings",
-      "content_hash": "3d8c969a8b9d8b675d2dec1d7526b51deedb45aa233dd041279924153d42157c",
-      "created_at": "2026-12-15T02:21:53.271Z"
+      "content_hash": "6640dcc7229ab8dc3c5c0edfd81eb771feccab39a23127dfe9887532ca588907",
+      "created_at": "2026-12-20T20:35:47.956Z"
     },
     "DOM-L-BAA30567": {
       "record_id": "DOM-L-BAA30567",
@@ -73314,8 +73314,8 @@
       "title": "Research & Knowledge Intelligence: shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3-5-10-6gb-research-knowledge-int.md",
       "repository": "shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB",
-      "content_hash": "0a4f43ff334860b8232bd0e7f735282f18434debb8cc5f812608a3ae9050d853",
-      "created_at": "2026-12-15T03:01:41.850Z"
+      "content_hash": "eeb65e72bbdedd5da6b11634152f2102c0114d7e80422f531db7e1c3ae20370b",
+      "created_at": "2026-12-20T20:35:27.509Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3",
@@ -73323,8 +73323,8 @@
       "title": "Research & Knowledge Intelligence: hf-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3.5-10.6gb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3-5-10-6gb-learnings-research-kno.md",
       "repository": "hf-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3.5-10.6gb-learnings",
-      "content_hash": "0970612f6963f912a6aa95c538c77840b20427ece2f5968f64f477c53644fb0e",
-      "created_at": "2026-12-15T03:01:55.976Z"
+      "content_hash": "fb910b4c520eaa36b41b5460343cc5d9d0e656b6fdf4372a55a9dcb65eaaea11",
+      "created_at": "2026-12-20T20:35:45.432Z"
     },
     "domain_intelligence-architecture-intelligence-beautifulrem-tdl-next-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-beautifulrem-tdl-next-core-invariants",

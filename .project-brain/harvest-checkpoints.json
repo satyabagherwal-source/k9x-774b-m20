@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-20T20:03:47.972Z",
+  "last_updated": "2026-12-20T20:35:39.830Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4416,14 +4416,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-freenet-freenet-core",
-      "content_hash": "cff62a7f64230d6bf823c7d5129e3e095ee026acfcf83399acbf6c1d15cb9f37",
-      "verified_at": "2026-12-20T13:11:37.639Z",
+      "content_hash": "e7482346a3c69ee4383aca7fcd5aac5b61de0ad1fa274c964286b49c328c25c1",
+      "verified_at": "2026-12-20T20:35:39.829Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T13:11:37.639Z"
+      "last_updated": "2026-12-20T20:35:39.829Z"
     },
     "vearch/vearch": {
       "repository": "vearch/vearch",
@@ -7941,14 +7941,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-goss-org-goss",
-      "content_hash": "270a4ef420a800967d3584bd7993540fb7690c4e925edc672344c5cc63498801",
-      "verified_at": "2026-12-15T02:21:41.300Z",
+      "content_hash": "9f7aba3f6906646c885bd0694e73aded088c1d6cbf754ccc4663fd3c15a2fdb5",
+      "verified_at": "2026-12-20T20:35:36.748Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T02:21:41.300Z"
+      "last_updated": "2026-12-20T20:35:36.748Z"
     },
     "StarRocks/starrocks": {
       "repository": "StarRocks/starrocks",
@@ -22521,14 +22521,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3-5-10-6gb",
-      "content_hash": "1ab5e5822fa219db9408e7a5adf4ae91ba417748830ce867ff8cbbf01125ece9",
-      "verified_at": "2026-12-15T03:01:41.339Z",
+      "content_hash": "ae5988934dfe5ec7e7b9d1e8418fa63979115229650fb901ec1767276a5ae345",
+      "verified_at": "2026-12-20T20:35:26.992Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T03:01:41.339Z"
+      "last_updated": "2026-12-20T20:35:26.992Z"
     },
     "beautifulrem/tdl-next": {
       "repository": "beautifulrem/tdl-next",

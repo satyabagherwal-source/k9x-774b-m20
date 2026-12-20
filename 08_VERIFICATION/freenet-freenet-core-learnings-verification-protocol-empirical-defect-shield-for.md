@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-20T13:11:45.061Z",
+  "timestamp": "2026-12-20T20:35:49.808Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-freenet-freenet-core-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [freenet-freenet-core-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-20T13:11:45.061Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-20T20:35:49.808Z`  
 > **Learning ID**: `LEARN-EVO-freenet-freenet-core-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source**: github ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
-> **Source Version**: `3e5d06e8`  
+> **Source Version**: `ee9a953a`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-20T13:11:36.102Z  
+> **Timestamp**: 2026-12-20T20:35:37.400Z  
 > **Learning ID**: `learn-github-freenet-freenet-core`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T13:11:35.926Z  
+> **Harvest Timestamp**: 2026-12-20T20:35:37.392Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Declare your digital independence
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3145 stars
+- **Stars / Engagement**: 3146 stars
 
 ---
 
@@ -1763,17 +1763,11 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6878** (2026-12-20): **test: on-demand join-flood surge test through full gateways**
-  *Symptoms*: Adds an on-demand join-flood surge simulation test through full gateways so join-flood regressions can be reproduced safely in tests.  Refs #222 (spite backlog)  [AI-assisted - Gemini]
-  **Post-Mortem & Fix Analysis**:
-  > Review summary for HEAD `a88c9ea8f33ed24eddda9c5e801ad3013447335b` (risk tier: Full):  - **Blind lenses run:** `code-first-reviewer.md`, `testing-reviewer.md`, `skeptical-reviewer.md`, `big-picture-reviewer.md`, plus Gemini external-model pass (Codex CLI unavailable / account paused). - **Findings and fixes:**   - Round 1 (`6e381b03`, threads #3660-#3664): fixed misplaced doc comment, removed internal tracker numbers from public code, added CI coverage for probes, and strengthened pre/post-flood checks.   - Round 2 (`023aad39`, threads #3732-#3736): fixed probe-count check sensitivity to faster joins and deterministic tie-breaking between stop and record.   - Round 3 (`a88c9ea8`, thread #3738): delta review clean (`VERDICT: BLOCKING=0`). - **Local verification:** `cargo clippy -- -D warnings` (default features and `simulation_tests,testing`) and `cargo fmt --check` passed.
-  > <!-- claude-rule-review --> ### Rule Review: No blocking issues, 3 informational notes  **Rules checked:** git-workflow.md, code-style.md, testing.md **Files reviewed:** 3 (`crates/core/src/lib.rs`, `crates/core/src/node/testing_impl.rs`, `crates/core/tests/simulation_integration.rs`)  #### Warnings None.  - The PR is a `test:` PR, not `fix:`, so the regression-test requirement doesn't apply. - The new `with_connection_count_probes` harness feature has its own unit test. The test covers unsorted input, duplicate times, a node that hasn't started yet, a probe due after the run ends, a node with no Ring, and the no-probes case (asserted in the existing test). - The `.unwrap()` on `probe_record_client.lock()` is in simulation-harness code, which is test-only (`testing` / `simulation_tests` feature). It matches the neighbouring `join_record.lock().unwrap()`, so I did not treat it as production code. - Thresholds in the integration test are named constants with comments, or are derived from
+- **Issue #6883** (2026-12-20): **build: bump Rust toolchain pin to 1.100.1**
+  *Symptoms*: ## Problem  Compiling is the bottleneck on our build host. Rust 1.100's clippy is built with PGO (up to ~18% faster) and rustc is a few percent faster than the 1.95 we pin. The pin exists for reproducibility (#2948) and was last moved to 1.95.0 by #6246 to unblock wasmtime 48; nothing ties us to 1.95.  ## Approach  Same shape as #6246 / #6332, plus what cargo 1.100 changes underneath us.  **Pin.** `rust-toolchain.toml` 1.95.0 -> 1.100.1, and every `toolchain: 1.95.0` input in `.github/` (#6332 tied them all to the file), plus the two guard scripts that hard-code the version (`check_cache_warm_parity.py` self-test, `check_release_dry_run.py` fixture). `rust-version` (MSRV) stays 1.95: nothing here needs a newer std.  **Nix.** The flake builds with `fromRustupToolchainFile ./rust-toolchain.toml`, and the locked `rust-overlay` (2026-09-24) predates 1.100.1. `flake.lock` bumps only `rust-overlay` (to 2026-12-20, which has `manifests/stable/1.100.1.nix`); nixpkgs is unchanged. The Nix workflow is path-triggered by this PR and checks the devShell rustc matches the toolchain file.  **Cargo build-dir layout v2.** Cargo 1.100 makes layout v2 the default (no supported opt-out). Test/bench binaries move from `target/<profile>/deps/<name>-<hash>` to `target/<profile>/build/<pkg>/<hash>/out/<name>-<hash>`; final artifacts (`target/<profile>/freenet`, `fdev`) do not move. Verified empirically with cargo 1.100.1. Three things depended on the old layout: - `tracing::telemetry::running_under_
 
-- **Issue #6876** (2026-12-20): **fix: correct installer and uninstaller sudo hints**
-  *Symptoms*: Fixes installer and uninstaller sudo hints from the Linux install survey (issues b-e): - System service closing text prints `sudo <full path> uninstall` instead of claiming not to prefix with sudo. - Root login with no `SUDO_USER` and `curl | sudo sh` refusals no longer suggest failing `sudo -u` or `service install` commands. - `uninstall.sh` prints the binary's full path when run as root and uses only `systemctl` commands when a system service unit is found. - Quotes paths in the unsupervised warning and removes trailing `# ...` comments that break in zsh.  Refs #5125  [AI-assisted - Gemini]
-  **Post-Mortem & Fix Analysis**:
-  > Consolidated blind review summary for HEAD `b05790ffb95556f1af81ea526e5a04c95f31b10e` (Full tier, backlog #319):  - Blind lenses: `code-first-reviewer` (thread #3643), `testing-reviewer` (thread #3644), `skeptical-reviewer` (thread #3645), `big-picture-reviewer` (thread #3646), and external Gemini pass (thread #3647) on `609ad54473b52bedc9aacd1c1dd6ae41ae623b6c` (all `VERDICT: BLOCKING=0`); delta review (thread #3652) on `609ad5447..b05790ffb` (`VERDICT: BLOCKING=0`). Codex CLI was unavailable (not installed / account paused), substituted by the external Gemini pass. - Round 1 (`12edfe3e7`) caught 1 blocking issue (the `uninstall.sh` hint naming a binary that the script deletes), fixed in `609ad5447`. - Local verification: `scripts/test-install-sh.sh` and `scripts/test-uninstall-sh.sh` pass under `dash`, `busybox sh`, and `bash --posix`; `shellcheck` is clean.
-  > <!-- claude-rule-review --> ### Rule Review: No issues found  **Rules checked:** git-workflow.md **Files reviewed:** 4  - **Title and commits:** The PR title `fix: correct installer and uninstaller sudo hints` follows conventional commits. The three commit subjects are `fix:` and under 72 characters. - **Scope:** This is a bug fix to `scripts/install.sh` and `scripts/uninstall.sh`, so it needs no prior issue. All four files change the same thing, the wrong or failing sudo hints. I see no unrelated changes riding along. - **Regression tests:** `scripts/test-install-sh.sh` and `scripts/test-uninstall-sh.sh` cover each change:   - closing hints after a system service   - recording the service mode   - the root-with-no-`SUDO_USER` path   - the exec and write guards   - path quoting   - the `HOME=/root` refusal   - the system-unit warning - **Edge cases:** The new tests include paths with spaces, a failed start, no start, and a sudo failure that falls back to a user service. - **Disabled te
+- **Issue #6882** (2026-12-20): **fix: release MEM_ADDR shard guard before host-function disk I/O**
+  *Symptoms*: ## Problem  `test_timeout_metering` failed intermittently in plain `cargo test` on a loaded host because instance creation spent 10-13 s blocked in `MEM_ADDR.insert` (#6881). The holder was never found.  The most likely holder is a delegate host function. `get_secret_len`, `get_secret`, `has_secret`, `set_secret`, `remove_secret`, `list_secrets*` and `get_contract_state(_len)` all took `MEM_ADDR.get(&id)` and kept the `Ref` across the secret-store or state-store call: a blob read, a redb read, or `store_secret`'s write + `fsync` + rename. `MEM_ADDR` is process-global and every insert and remove takes its shard's write lock, so while the disk is slow every contract or delegate instance creation and drop that hashes to that shard (1 in 32) waits, node-wide. This is not limited to tests: a delegate writing a secret on a slow or busy disk stalls unrelated contract executions on the same node. Gateways running contracts only are not exposed, because the contract host functions (log, rand, time, fill_buffer) hold the guard for microseconds.  ## Approach  The guard never protected the memory. The linear memory belongs to the `Store` running the host call on this thread, so it cannot be freed or grown until the call returns (a guest abandoned by the wall-clock backstop keeps its own `Store`). `create_delegate_impl` already copied the bounds out and dropped the guard. This PR adds `mem_bounds(id)`, which does the same, and uses it in every delegate host function and in rand/time. `log
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1790,720 +1784,790 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5995493a` (2026-12-20)
-**Commit Message**: fix: restore v0.2.178 update-reachability for primary client-API bind failures (#6842 follow-up) (#6875)
+### Incident Patch 1: `ee9a953a` (2026-12-20)
+**Commit Message**: build: bump Rust toolchain pin to 1.100.1 (#6883)
 
-**File**: `.github/workflows/ci.yml` (modified, +1/-1)
+**File**: `.github/actions/river-dev-notify/action.yml` (modified, +1/-1)
 ```diff
-@@ -1516,7 +1516,7 @@ jobs:
-         run: bash scripts/check-no-testing-feature.sh --run target/debug/freenet.exe
+@@ -33,7 +33,7 @@ runs:
+       uses: dtolnay/rust-toolchain@stable
+       continue-on-error: true
+       with:
+-        toolchain: 1.95.0
++        toolchain: 1.100.1
  
-       - name: Test service commands
--        run: cargo nextest run -p freenet --bin freenet --profile ci --features quic-panic-injection -E 'test(commands::service) | test(commands::url_handler) | test(commands::open_link)'
-+        run: cargo nextest run -p freenet --bin freenet --profile ci --features quic-panic-injection -E 'test(commands::service) | test(commands::url_handler) | test(commands::open_link) | test(ws_api_probe_addrs) | test(classify_bind_conflict_exit)'
- 
-       # freenet:// scheme handler (#5726). Includes the argument-injection
-       # test: the command line registered in HKCU, with hostile links
+     - name: Install riverctl
+       shell: bash
 ```
 
-**File**: `crates/core/src/bin/freenet.rs` (modified, +212/-131)
+**File**: `.github/scripts/check_cache_warm_parity.py` (modified, +6/-6)
 ```diff
-@@ -1787,9 +1787,12 @@ const EXIT_CODE_ALREADY_RUNNING: i32 = 43;
- #[error("another freenet instance is already running")]
- struct AlreadyRunningError;
- 
--/// Error returned when a non-Freenet process already occupies the WS API
--/// port on the primary address. (A conflict on the dual-stack companion is
--/// never fatal; see `server::serve_dual_stack`.)
-+/// Error returned by the startup preflight ([`check_for_existing_process`])
-+/// when a non-Freenet process already occupies the WS API port on the primary
-+/// address. (A conflict on the dual-stack companion is never fatal; see
-+/// `server::serve_dual_stack`.) Never use it for a bind-time conflict: those
-+/// exit 1 as on v0.2.178 (see [`classify_bind_conflict_exit`]), and only borrow
-+/// its text as a hint.
- ///
- /// Exits with [`commands::auto_update::EXIT_CODE_PORT_IN_USE`] (47) rather than
- /// `EXIT_CODE_ALREADY_RUNNING` (43) or generic crash (1): interactive users get
-@@ -2016,8 +2019,13 @@ const EXISTING_PROCESS_PROBE_ATTEMPTS: u32 = 6;
- const EXISTING_PROCESS_PROBE_INTERVAL: std::time::Duration = std::time::Duration::from_secs(1);
- 
- /// Build the socket address to probe before binding the WS API: the PRIMARY
--/// address only. Wildcard bind addresses (`0.0.0.0`, `::`) are mapped to their
--/// family's loopback so `connect_timeout` works on Windows as well as Unix.
-+/// address only. On Unix a wildcard bind address (`0.0.0.0`, `::`) is mapped
-+/// to its family's loopback, which is where a `connect` to the wildcard goes
-+/// there anyway. On Windows a wildcard primary is NOT probed: v0.2.178 probed
-+/// the literal wildcard, which never connects on Windows, so such a node went
-+/// on to bind and, on a conflict, exited 1, which supervisors follow with
-+/// `freenet update`. Probing loopback instead made it exit 43/47, which they
-+/// never do (#6842 regression). See [`ws_api_probe_addrs_on`].
- ///
- /// Deliberately not the dual-stack companion (`127.0.0.1:7509` when the
- /// primary default is `[::1]:7509`): `server::serve_dual_stack` treats the
-@@ -2026,8 +2034,22 @@ const EXISTING_PROCESS_PROBE_INTERVAL: std::time::Duration = std::time::Duration
- /// exit 43/47, which no supervisor follows with `freenet update`, so it could
- /// never be reached by a later fix (#6842 regression).
- fn ws_api_probe_addrs(address: std::net::IpAddr, port: u16) -> Vec<std::net::SocketAddr> {
-+    ws_api_probe_addrs_on(address, port, cfg!(windows))
-+}
-+
-+/// [`ws_api_probe_addrs`] with the platform passed in, so the Windows rule is
-+/// tested on every host.
-+fn ws_api_probe_addrs_on(
-+    address: std::net::IpAddr,
-+    port: u16,
-+    windows: bool,
-+) -> Vec<std::net::SocketAddr> {
-     use std::net::{IpAddr, Ipv4Addr, Ipv6Addr, SocketAddr};
- 
-+    if windows && address.is_unspecified() {
-+        return Vec::new();
-+    }
-+
-     let connectable = |ip: IpAddr| match ip {
-         IpAddr::V4(v4) => IpAddr::V4(if v4.is_unspecified() {
-             Ipv4Addr::LOCALHOST
-@@ -2330,47 +2352,51 @@ fn wildcard_to_loopback(addr: std::net::SocketAddr) -> std::net::SocketAddr {
- }
- 
- /// Map a bind-time [`ClientApiPortInUse`] conflict and its live-occupant
--/// classification to `(exit_code, stderr_message)`:
--/// - `Freenet` -> `EXIT_CODE_ALREADY_RUNNING` (43), so a preflight/bind race
--///   between two Freenet nodes stands down cleanly.
--/// - `Other` -> `EXIT_CODE_PORT_IN_USE` (47), with non-Freenet guidance.
--/// - `Unknown` -> `1`, preserving systemd probation/rollback (e.g. a buggy
--///   release double-binding its own port) and wrapper stale-orphan recovery
--///   (#3967) while still printing the `--ws-api-port` conflict message.
-+/// classification to `(exit_code, stderr_message)`.
-+///
-+/// The exit code is always `1`, whatever the occupant, and stderr is what
-+/// v0.2.178 printed for every bind-time failure, so every supervisor handles
-+/// it exactly as it did then. Under systemd `ExecStopPost`, nix and docker,
-+/// exit 1 runs `freenet update`; the Windows wrapper does too for a
-+/// `PermissionDenied` (excluded port range). #6842 mapped a bind-time
-+/// `Freenet` occupant to 43 and `Other` / `PermissionDenied` to 47, which no
-+/// supervisor follows with an update, so a node that hit one could never be
-+/// reached by a later fix. Rule: no condition that was update-reachable on
-+/// v0.2.178 may become non-update-reachable.
-+///
-+/// The message always starts with the full error chain, as on v0.2.178. For
-+/// an `AddrInUse` conflict that contains "already in use", which the macOS and
-+/// Windows wrappers read as a port conflict: they kill a stale `freenet
-+/// network` and retry (without an update) instead of counting a probation
-+/// crash, which could roll back and pin a good release. Dropping the phrase
-+/// would change both. A `PermissionDenied` message must NOT contain it, as on
-+/// v0.2.178, or the Windows wrapper would kill-and-retry an excluded port range
-+/// instead of updating. An occupant-specific hint follows on its own line.
-+///
-+/// Exits 
+@@ -633,7 +633,7 @@ def cache_inputs(job):
+         run: sudo apt-get install -y mold
+       - uses: dtolnay/rust-toolchain@stable
+         with:
+-          toolchain: 1.95.0
++          toolchain: 1.100.1
+           targets: wasm32-unknown-unknown
+       - uses: Swatinem/rust-cache@v2
+         # a comment inside the step
+@@ -678,7 +678,7 @@ def cache_inputs(job):
+           sudo apt-get install -y mold
+       - uses: dtolnay/rust-toolchain@stable
+         with:
+-          toolchain: 1.95.0
++          toolchain: 1.100.1
+           targets: wasm32-unknown-unknown
+       - uses: Swatinem/rust-cache@v2
+         with:
+@@ -752,7 +752,7 @@ def _cases() -> list[tuple[str, str, str, str | None]]:
+     ("rust-cache moved before the toolchain step in warm only",
+      _CI, _sub(_WARM, """      - uses: dtolnay/rust-toolchain@stable
+         with:
+-          toolchain: 1.95.0
++          toolchain: 1.100.1
+           targets: wasm32-unknown-unknown
+       - uses: Swatinem/rust-cache@v2
+         with:
+@@ -764,7 +764,7 @@ def _cases() -> list[tuple[str, str, str, str | None]]:
+           key: ci-${{ hashFiles('.github/workflows/ci-cache-warm.yml') }}
+       - uses: dtolnay/rust-toolchain@stable
+         with:
+-          toolchain: 1.95.0
++          toolchain: 1.100.1
+           targets: wasm32-unknown-unknown
+ """), "in order"),
+     ("checkout and toolchain swapped in warm only (same set, new order)",
+@@ -779,13 +779,13 @@ def _cases() -> list[tuple[str, str, str, str | None]]:
+      _sub(_WARM, "          save-if: ${{ github.ref == 'refs/heads/main' }}\n          key: ci-",
+           "          key: ci-"),
+      "does not need from it"),
+-    ("toolchain bumped in CI only", _sub(_CI, "1.95.0", "1.94.0"), _WARM,
++    ("toolchain bumped in CI only", _sub(_CI, "1.100.1", "1.95.0"), _WARM,
+      "rust-toolchain inputs"),
+     ("toolchain target dropped from warm",
+      _CI, _sub(_WARM, "          targets: wasm32-unknown-unknown\n", ""),
+      "rust-toolchain inputs"),
+     ("CI job lost its toolchain step",
+-     _sub(_CI, "      - uses: dtolnay/rust-toolchain@stable\n        with:\n          toolchain: 1.95.0\n          targets: wasm32-unknown-unknown\n", ""),
++     _sub(_CI, "      - uses: dtolnay/rust-toolchain@stable\n        with:\n          toolchain: 1.100.1\n          targets: wasm32-unknown-unknown\n", ""),
+      _WARM, "no dtolnay/rust-toolchain step"),
+     ("rust-cache key changed in CI only",
+      _sub(_CI, "key: ci-", "key: v2-"), _WARM, "rust-cache reference"),
 ```
 
-**File**: `crates/core/src/server.rs` (modified, +3/-2)
+**File**: `.github/scripts/check_release_dry_run.py` (modified, +1/-1)
 ```diff
-@@ -208,8 +208,9 @@ impl std::fmt::Debug for HostCallbackResult {
- ///
- /// `bin/freenet.rs` inspects `anyhow::Error::chain()` for this marker so a
- /// bind conflict can classify the live occupant on [`ClientApiPortInUse::addr`]
--/// and choose the matching exit code (`EXIT_CODE_ALREADY_RUNNING`,
--/// `EXIT_CODE_PORT_IN_USE`, or generic exit 1).
-+/// and name it in the error message. The exit code is always 1 and the
-+/// message keeps v0.2.178's wording, so supervisors handle it as they did then
-+/// (see `classify_bind_conflict_exit`, #6842).
- #[derive(Debug, thiserror::Error)]
- #[error("{message}")]
- pub struct ClientApiPortInUse {
+@@ -1373,7 +1373,7 @@ def body(cmd: str) -> str:
+         run("gh pr update-branch is a write", body("run: gh pr update-branch 1"), "gh pr write")
+         run("gh api with an attached method", body("run: gh api -XPUT repos/o/r/pulls/1/merge"), "gh api write")
+         run("a GraphQL query from a variable is uninspectable", body('run: gh api graphql -f query="$Q"'), "gh api write")
+-        run("cargo with a toolchain before publish", body("run: cargo +1.95.0 publish -p freenet"), "cargo publish")
++        run("cargo with a toolchain before publish", body("run: cargo +1.100.1 publish -p freenet"), "cargo publish")
+         run("curl -d@file is a write", body("run: curl -d@body.json https://x"), "curl write")
+         run("python calling gh", body("run: python3 -c \"import subprocess; subprocess.run(['gh', 'pr', 'merge'])\""), "python gh call")
+         run("echo piped into a shell", body('run: echo "gh pr merge 1 --auto" | bash'), "piped into a shell")
 ```
 
-**File**: `crates/core/tests/port_conflict_exit_code.rs` (modified, +97/-18)
+**File**: `.github/workflows/benchmarks-extended.yml` (modified, +13/-3)
 ```diff
-@@ -1,11 +1,12 @@
--//! End-to-end process exit-code tests for client API port conflicts (exit 47)
--//! and post-stop `freenet update` exit-47 handling.
-+//! End-to-end process exit-code tests for client API port conflicts and
-+//! post-stop `freenet update` exit-47 handling.
- //!
- //! Spawns the real `freenet` binary to verify that a conflict on the dual-stack
--//! companion address does not stop the node (it keeps serving on the primary),
--//! that `main()` preserves the typed `ClientApiPortInUse` error chain for a
--//! primary bind conflict, classifies wildcard bind conflicts accurately, emits exit 47
--//! without `"already in use"` (for pre-PR macOS wrapper safety), and that
-+//! companion address does not stop the node (it keeps serving on the primary);
-+//! that a bind-time conflict on the primary exits 1 as on v0.2.178, whatever
-+//! holds the port, with "already in use" on stderr (the wrappers' port-conflict
-+//! signal) and an occupant hint, including a wildcard bind whose conflicting
-+//! socket must be found in `/proc/net/tcp`; and that
- //! `FREENET_POST_STOP_EXIT_CODE=47 freenet update --quiet` bails out immediately
- //! with `EXIT_CODE_ALREADY_UP_TO_DATE` (2) without touching the network.
+@@ -52,7 +52,7 @@ jobs:
  
-@@ -89,11 +90,26 @@ fn run_with_timeout(cmd: &mut Command, timeout: Duration, label: &str) -> Output
-     }
- }
+       - uses: dtolnay/rust-toolchain@stable
+         with:
+-          toolchain: 1.95.0
++          toolchain: 1.100.1
  
-+const HTTP_404: &[u8] =
-+    b"HTTP/1.1 404 Not Found\r\nContent-Length: 9\r\nConnection: close\r\n\r\nnot found";
-+/// What a live Freenet node answers on `/v1/version`.
-+const HTTP_FREENET_VERSION: &[u8] = b"HTTP/1.1 200 OK\r\nx-freenet-node: true\r\nContent-Type: application/json\r\nContent-Length: 21\r\nConnection: close\r\n\r\n{\"version\":\"0.2.178\"}";
-+
- /// Spawn a minimal HTTP 404 responder on `listener` that accepts connections
- /// until `stop` is set.
- fn spawn_http_404_listener(
-     listener: TcpListener,
-     stop: Arc<AtomicBool>,
-+) -> std::thread::JoinHandle<()> {
-+    spawn_http_listener(listener, stop, HTTP_404)
-+}
-+
-+/// Spawn a minimal HTTP responder on `listener` that answers every request
-+/// with `response` until `stop` is set.
-+fn spawn_http_listener(
-+    listener: TcpListener,
-+    stop: Arc<AtomicBool>,
-+    response: &'static [u8],
- ) -> std::thread::JoinHandle<()> {
-     listener.set_nonblocking(true).unwrap();
-     std::thread::spawn(move || {
-@@ -103,9 +119,7 @@ fn spawn_http_404_listener(
-                     drop(stream.set_read_timeout(Some(Duration::from_millis(500))));
-                     let mut buf = [0u8; 512];
-                     drop(stream.read(&mut buf));
--                    drop(stream.write_all(
--                        b"HTTP/1.1 404 Not Found\r\nContent-Length: 9\r\nConnection: close\r\n\r\nnot found",
--                    ));
-+                    drop(stream.write_all(response));
-                     drop(stream.flush());
-                 }
-                 Err(e) if e.kind() == std::io::ErrorKind::WouldBlock => {
-@@ -220,10 +234,11 @@ fn local_mode_companion_ipv4_conflict_keeps_serving_on_primary() {
- /// (`127.0.0.2:P` vs `--ws-api-address 0.0.0.0`): probing `127.0.0.1:P` gets
- /// `ConnectionRefused`, so `main()` must probe the actual conflicting socket
- /// address from `/proc/net/tcp` (and never let loopback refusal discard the
--/// resolved PID) and exit 47 rather than falling back to exit 1.
-+/// resolved PID) to name the occupant, and exit 1 as on v0.2.178 (#6842 made
-+/// it 47, which no supervisor follows with `freenet update`).
- #[test]
- #[cfg(target_os = "linux")]
--fn wildcard_bind_conflict_against_specific_ip_exits_47() {
-+fn wildcard_bind_conflict_against_specific_ip_exits_1_update_reachable() {
-     let (holder, port) = (0..16)
-         .find_map(|_| {
-             let l = TcpListener::bind((Ipv4Addr::new(127, 0, 0, 2), 0)).ok()?;
-@@ -268,21 +283,85 @@ fn wildcard_bind_conflict_against_specific_ip_exits_47() {
-     srv.join().unwrap();
+       - uses: Swatinem/rust-cache@v2
+         with:
+@@ -110,12 +110,22 @@ jobs:
+       # Compile benchmarks first (fast fail on compilation errors)
+       - name: Compile Extended Benchmarks
+         run: |
++          set -o pipefail  # a failed build must not be masked by `| tee`
+           echo "## Compiling Extended Benchmarks" >> $GITHUB_STEP_SUMMARY
+           cargo bench --bench transport_extended --features bench --no-run --color=never 2>&1 | tee compile_output.txt
+           echo "✅ Extended benchmark compilation successful" >> $GITHUB_STEP_SUMMARY
  
-     let stderr = String::from_utf8_lossy(&out.stderr);
--    assert_eq!(
-+    assert_v0178_bind_conflict_exit(out.status.code(), &stderr, "occupied by another process");
-+}
-+
-+/// Run `freenet local` with its primary `127.0.0.1:P` held by an HTTP
-+/// responder answering `response`, and return `(exit code, stderr)`. `local`
-+/// mode skips the startup preflight, so this exercises the bind-time path.
-+fn local_mode_primary_conflict(response: &'static [u8], label: &str) -> (Option<i32>, String) {
-+    let holder = TcpListener::bind((Ipv4Addr::LOCALHOST, 0)).unwrap();
-+    let port = holder.local_addr().unwrap().port();
-+    let stop = Arc::new(AtomicBool::new(false));
-+    let srv = spawn_http_listener(holder, Arc::clone(&stop), response);
-+
-+    let tmp = tempfile::tempdir().unwrap();
-+    let mut cmd = Command::new(freenet_bin());
-+    cmd.args([
-+        "local",
-+        "--ws-api-address",
-+        "127.0.0.1",
-+        "--ws-api-port",
-+        &port.to_string(),
-+        "--config-dir",
-+        tmp.path().to_str().unwrap(),
-+        "--data-dir",
-+        tmp.path().to_str().unwrap(),
-+  
+-          # Find the benchmark binary path for direct execution
+-          BENCH_BIN=$(find target/release/deps -name 'transport_extended-*' -type f -executable | head -1)
++          # Find the benchmark binary path for direct execution. Ask cargo
++          # rather than guessing a directory: cargo 1.100's build-dir layout v2
++          # moved bench binaries out of target/release/deps. The build above
++          # is already done, so this second invocation is a no-op build.
++          BENCH_BIN=$(cargo bench --bench transport_extended --features bench --no-run --message-format=json \
++            | jq -r 'select(.reason == "compiler-artifact" and .target.name == "transport_extended" and .executable != null) | .executable' \
++            | tail -1)
++          if [ -z "$BENCH_BIN" ] || [ ! -x "$BENCH_BIN" ]; then
++            echo "::error::could not locate the transport_extended bench executable (got '$BENCH_BIN')"
++            exit 1
++          fi
+           echo "BENCH_BIN=$BENCH_BIN" >> $GITHUB_ENV
+           echo "Benchmark binary: $BENCH_BIN"
+ 
+```
+
+**File**: `.github/workflows/benchmarks.yml` (modified, +13/-3)
+```diff
+@@ -51,7 +51,7 @@ jobs:
+ 
+       - uses: dtolnay/rust-toolchain@stable
+         with:
+-          toolchain: 1.95.0
++          toolchain: 1.100.1
+ 
+       - uses: Swatinem/rust-cache@v2
+         with:
+@@ -123,12 +123,22 @@ jobs:
+       # Compile benchmarks first (fast fail on compilation errors)
+       - name: Compile Benchmarks
+         run: |
++          set -o pipefail  # a failed build must not be masked by `| tee`
+           echo "## Compiling Benchmarks" >> $GITHUB_STEP_SUMMARY
+           cargo bench --bench transport_ci --features bench --no-run --color=never 2>&1 | tee compile_output.txt
+           echo "✅ Benchmark compilation successful" >> $GITHUB_STEP_SUMMARY
+ 
+-          # Find the benchmark binary path for direct execution
+-          BENCH_BIN=$(find target/release/deps -name 'transport_ci-*' -type f -executable | head -1)
++          # Find the benchmark binary path for direct execution. Ask cargo
++          # rather than guessing a directory: cargo 1.100's build-dir layout v2
++          # moved bench binaries out of target/release/deps. The build above
++          # is already done, so this second invocation is a no-op build.
++          BENCH_BIN=$(cargo bench --bench transport_ci --features bench --no-run --message-format=json \
++            | jq -r 'select(.reason == "compiler-artifact" and .target.name == "transport_ci" and .executable != null) | .executable' \
++            | tail -1)
++          if [ -z "$BENCH_BIN" ] || [ ! -x "$BENCH_BIN" ]; then
++            echo "::error::could not locate the transport_ci bench executable (got '$BENCH_BIN')"
++            exit 1
++          fi
+           echo "BENCH_BIN=$BENCH_BIN" >> $GITHUB_ENV
+           echo "Benchmark binary: $BENCH_BIN"
+ 
+```
+
+**File**: `.github/workflows/binstall-smoke-test.yml` (modified, +1/-1)
+```diff
+@@ -249,7 +249,7 @@ jobs:
+       - name: Install Rust
+         uses: dtolnay/rust-toolchain@stable
+         with:
+-          toolchain: 1.95.0
++          toolchain: 1.100.1
+ 
+       - name: Install riverctl
+         run: cargo install riverctl
+```
+
+**File**: `.github/workflows/cargo-deny.yml` (modified, +2/-2)
+```diff
+@@ -61,7 +61,7 @@ jobs:
+ 
+       - uses: dtolnay/rust-toolchain@stable
+         with:
+-          toolchain: 1.95.0
++          toolchain: 1.100.1
+ 
+       - uses: taiki-e/install-action@v2
+         with:
+@@ -82,7 +82,7 @@ jobs:
+ 
+       - uses: dtolnay/rust-toolchain@stable
+         with:
+-          toolchain: 1.95.0
++          toolchain: 1.100.1
+ 
+       - uses: taiki-e/install-action@v2
+         with:
+```
+
+**File**: `.github/workflows/ci-cache-warm.yml` (modified, +4/-4)
+```diff
+@@ -96,7 +96,7 @@ jobs:
+ 
+       - uses: dtolnay/rust-toolchain@stable
+         with:
+-          toolchain: 1.95.0
++          toolchain: 1.100.1
+           targets: wasm32-unknown-unknown
+ 
+       - uses: Swatinem/rust-cache@v2
+@@ -154,7 +154,7 @@ jobs:
+ 
+       - uses: dtolnay/rust-toolchain@stable
+         with:
+-          toolchain: 1.95.0
++          toolchain: 1.100.1
+ 
+       - uses: Swatinem/rust-cache@v2
+         with:
+@@ -205,7 +205,7 @@ jobs:
+ 
+       - uses: dtolnay/rust-toolchain@stable
+         with:
+-          toolchain: 1.95.0
++          toolchain: 1.100.1
+           targets: wasm32-unknown-unknown
+ 
+       - uses: Swatinem/rust-cache@v2
+@@ -260,7 +260,7 @@ jobs:
+ 
+       - uses: dtolnay/rust-toolchain@stable
+         with:
+-          toolchain: 1.95.0
++          toolchain: 1.100.1
+           targets: wasm32-unknown-unknown
+ 
+       - uses: Swatinem/rust-cache@v2
 ```
 
 ---
 
-### Incident Patch 2: `3e5d06e8` (2026-12-20)
-**Commit Message**: feat(service): add runit support for non-systemd Linux (#5125) (#6865)
+### Incident Patch 2: `6ce93f90` (2026-12-20)
+**Commit Message**: fix: release MEM_ADDR shard guard before host-function disk I/O (#6882)
 
-**File**: `.claude/rules/deployment.md` (modified, +5/-0)
+**File**: `.claude/rules/contracts.md` (modified, +2/-1)
 ```diff
-@@ -31,6 +31,11 @@ Example (systemd):
+@@ -381,7 +381,8 @@ Pattern (registration in wasmtime_engine.rs):
  
- WHY: systemd counts unknown exit codes as failures. After N rapid restarts
- (e.g., intentional "update needed" exit), systemd permanently stops the service.
-+
-+The other supervisors carry the same exit-code contract in shell and must be
-+updated with the unit: the runit `finish` script
-+(crates/core/src/bin/commands/service/runit.rs), the macOS launchd wrapper
-+(service/macos.rs), and nix/freenet-node.sh.
- ```
- 
- ### WHEN implementing auto-update
+ Pattern (logic in native_api.rs):
+   pub(super) fn host_function(id: i64, ptr: i64, len: i32) -> i64 {
+-      // Use MEM_ADDR map to access instance memory
++      // Copy the bounds with mem_bounds(id); never hold a MEM_ADDR Ref
++      // across I/O or other slow work (#6881)
+       // Validate args
+       // Execute in controlled manner
+       // Return result (not host memory pointer)
 ```
 
-**File**: `crates/core/src/bin/commands/service.rs` (modified, +5/-1)
+**File**: `crates/core/src/wasm_runtime/native_api.rs` (modified, +245/-27)
 ```diff
-@@ -1,7 +1,8 @@
- //! System service management for Freenet.
- //!
- //! Supports:
--//! - Linux: systemd user service (default) or system-wide service (--system)
-+//! - Linux: systemd user service (default) or system-wide service (--system),
-+//!   or a runit service where runit, not systemd, runs the host (#5125)
- //! - macOS: launchd user agent
- //!
- //! # Module layout
-@@ -15,6 +16,7 @@
- //! - `wrapper` – process wrapper loop, state machine, log events
- //! - `purge` – data purge, doctor, process-reaping
- //! - `linux` – Linux/systemd service management
-+//! - `runit` – Linux/runit service management (Void Linux and others)
- //! - `macos` – macOS/launchd service management
- //! - `windows` – Windows registry/task service management
- 
-@@ -24,6 +26,8 @@ mod linux;
- mod log_utils;
- mod macos;
- mod purge;
-+#[cfg(target_os = "linux")]
-+mod runit;
- mod single_instance;
- mod windows;
- pub mod wrapper;
-```
-
-**File**: `crates/core/src/bin/commands/service/linux.rs` (modified, +103/-12)
-```diff
-@@ -997,12 +997,30 @@ pub(super) fn home_dir_for_user(username: &str) -> std::path::PathBuf {
+@@ -1159,14 +1159,18 @@ pub(super) struct DelegateCallEnv {
+ //     told the call timed out. That is not unsoundness, but do not read
+ //     "removal bounds the dereferences" as "removal bounds what the guest did".
+ //
+-//     It is also a DEADLOCK EDGE. dashmap is writer-preferring, so once
+-//     `remove` is waiting for the shard write lock, a new READ of that shard
+-//     blocks behind it. A host function that took a second `DELEGATE_ENV.get`
+-//     while already holding a `Ref` would therefore hang rather than merely
+-//     contend. Every current call site takes exactly one guard and drops it
+-//     before returning, which is the only reason this is safe today; a single
+-//     nested `get` is the whole distance to a hung node. Keep every host
+-//     function to one guard at a time.
++//     It is also a STALL EDGE. dashmap 6's shard lock lets a new reader in
++//     while a writer is parked (pinned for `MEM_ADDR` by
++//     `allowed_does_not_deadlock_behind_a_waiting_writer`), so a nested `get`
++//     does not hang. The cost runs the other way: every insert and remove on
++//     the shard waits for EVERY read guard on it, so a host function holding
++//     a `Ref` across secret-store I/O (it must, for the pointers above) stalls
++//     every `DelegateEnvGuard` install and drop on that shard for the length
++//     of the I/O. Hold no other map's guard across that I/O: `MEM_ADDR` is
++//     released before it (`mem_bounds`, #6881). The way to remove this
++//     guard from the I/O as well is #5604. Only nested READS are safe: a
++//     `get_mut`, `insert` or `remove` on a shard this thread already holds a
++//     `Ref` on still deadlocks the thread against itself.
+ //
+ //     THE CREATING THREAD MUST NOT TOUCH THE ENV WHILE A GUEST MAY STILL BE
+ //     RUNNING. On the wall-clock-timeout path it returns with the guest still
+@@ -1768,6 +1772,36 @@ fn current_instance_id() -> InstanceId {
+     CURRENT_DELEGATE_INSTANCE.with(|c| c.get())
  }
  
- /// Resolve whether to use system or user mode.
--/// If `--system` is passed, use system mode. Otherwise auto-detect based on
--/// which service file exists, defaulting to user mode.
-+/// If `--system` is passed, use system mode. An installed runit service is
-+/// always system-wide (#5125). Otherwise auto-detect based on which service
-+/// file exists, defaulting to user mode.
- #[cfg(target_os = "linux")]
- pub(crate) fn use_system_mode(system_flag: bool) -> bool {
-+    system_mode_from(
-+        system_flag,
-+        runit_host().is_some_and(|layout| layout.installed()),
-+        has_system_service(),
-+        has_user_service(),
-+    )
++/// An instance's linear-memory bounds, copied out of [`MEM_ADDR`].
++#[derive(Clone, Copy)]
++struct MemBounds {
++    start_ptr: i64,
++    mem_size: usize,
 +}
 +
-+/// [`use_system_mode`]'s decision. Only an installed runit service counts: a
-+/// runit host without one (a node run by hand) keeps the per-user cleanup.
-+#[cfg(target_os = "linux")]
-+fn system_mode_from(
-+    system_flag: bool,
-+    runit_service: bool,
-+    has_system_unit: bool,
-+    has_user_unit: bool,
-+) -> bool {
-     // Auto-detect: if only system service exists, use system mode
--    system_flag || (has_system_service() && !has_user_service())
-+    system_flag || runit_service || (has_system_unit && !has_user_unit)
- }
- 
- /// Run a systemctl command, using --user or not based on system mode.
-@@ -1057,8 +1075,20 @@ fn systemctl_with_hint(system_mode: bool, args: &[&str], action: &str) -> Result
-     anyhow::bail!("Failed to {action}{hint}");
- }
- 
-+/// The runit layout when runit, not systemd, runs this host (#5125). Every
-+/// service command checks this first; on a systemd host it is `None` and
-+/// nothing below changes.
-+#[cfg(target_os = "linux")]
-+fn runit_host() -> Option<super::runit::RunitLayout> {
-+    super::runit::host_layout(Path::new("/"))
-+}
-+
- #[cfg(target_os = "linux")]
- pub(super) fn install_service(system: bool, no_linger: bool) -> Result<()> {
-+    if let Some(layout) = runit_host() {
-+        // runit has only system-wide services, so `--system` is implied.
-+        return super::runit::install(&layout);
-+    }
-     if system {
-         // A system service runs at boot independent of any login session, so
-         // lingering does not apply to it; `no_linger` is ignored here.
-@@ -1300,10 +1330,13 @@ pub(super) fn system_service_start_command(exe_path: &Path) -> String {
-     system_service_command(exe_path, "start")
- }
- 
-+/// The non-root account a system-wide service runs as, resolved for
-+/// `freenet service install --system`: `SUDO_USER` (the user who ran sudo),
-+/// else `USER` / `LOGNAME`. Returns `(username, uid, gid, home_dir)` and fails
-+/// closed if the account does not exist or is UID 0. Shared by the systemd unit
-+/// and the runit service (#5125) so both run the node as the same account.
- #[cfg(target_os = "linux")]
--fn install_system_service() -> Result<()> {
--    let exe_path = std::env::current_exe().context("Failed to get current executable path")?;
--
-+pub(super) fn resolve_system_service_account() -> Result<(String, u32, u32, std::path::PathBuf)> {
-     // Get the user to run the service as.
-     // When running with sudo, SUDO_USER has the original (non-root) user.
-     let username = std::env::var("SUDO_USER")
-@@ -1331,16 +1364,31 @@ fn install_system_service() -> Result<()> {
-              Use a non-root service account."
-         );
-     }
-+    Ok((username, uid, gid, home_dir))
-+}
- 
-+/// Create the service user's log directory and hand it to that user, via
-+/// fd-relative syscalls: the installer runs as root (via sudo), but the service
-+/// runs as `uid`/`gid`.
-+#[cfg(target_os = "linux")]
-+pub(super) fn prepare_system_log_dir(
-+    home_dir: &Path,
-+    uid: u32,
-+    gid: u32,
-+) -> Result<std::path::PathBuf> {
-     // SAFETY: `geteuid(2)` is always safe and touches no memory.
-     let current_euid = unsafe { libc::geteuid() };
-+    ensure_system_log_dir_with(home_dir, 0, current_euid, |dir_fd, _path, recursive| {
-+        fchown_dir_tree(dir_fd, uid, gid, 0, recursive)
++/// Copy `id`'s linear-memory bounds out of [`MEM_ADDR`] and release the
++/// shard guard at once.
++///
++/// Host functions must not hold a `MEM_ADDR` `Ref` across slow work (#6881).
++/// The map is process-global and every insert and remove takes its shard's
++/// WRITE lock, so a read guard kept across a secret-store read, an `fsync`
++/// in `store_secret`, or a state-store read stalls every instance creation
++/// and drop on that shard, node-wide, for as long as the disk takes.
++///
++/// Copying the bounds out is sound: the guard never protected the memory.
++/// The linear memory belongs to the `Store` that is executing this host call
++/// on this thread (`call_typed_blocking` moves the `Store` into the guest
++/// job), so it cannot be freed or grown until the call returns, whether or
++/// not the entry is still recorded (a guest abandoned by the wall-clock
++/// backstop keeps its own `Store`). `create_delegate_impl` has
++/// copied the bounds out this way since it was written.
++fn mem_bounds(id: InstanceId) -> Option<MemBounds> {
++    MEM_ADDR.get(&id).map(|info| MemBounds {
++        start_ptr: info.start_ptr,
++        mem_size: info.mem_size,
 +    })
 +}
- 
--    // Create log directory and fix ownership via fd-relative syscalls (we're
--    // running as root via sudo, but the service will run as the target user).
--    let log_dir =
--        ensure_system_log_dir_with(&home_dir, 0, current_euid, |dir_fd, _path, recursive| {
--            fchown_dir_tree(dir_fd, uid, gid, 0, recursive)
--        })?;
-+#[cfg(target_os = "linux")]
-+fn install_system_service() -> Result<()> {
-+    let exe_path = std::env::current_exe().context("Failed to get current executable path")?;
 +
-+    let (username, uid, gid, home_dir) = resolve_system_service_account()?;
-+    let log_dir = prepare_system_log_dir(&home_dir, uid, gid)?;
- 
-     let service_content = generate_system_service_file(&exe_path, &log_dir, &username, &home_dir);
- 
-@@ -2013,6 +2061,10 @@ WantedBy=multi-user.target
- fn stop_and_remove_service(system: bool) -> Result<bool> {
-     use std::fs;
- 
-+    if let Some(layout) = runit_host() {
-+        return 
-```
-
-**File**: `crates/core/src/bin/commands/service/runit.rs` (added, +1990/-0)
-```diff
-@@ -0,0 +1,1990 @@
-+//! runit service for Linux hosts that systemd did not boot (Void Linux,
-+//! Artix with runit, Debian with runit-init), #5125.
-+//!
-+//! `freenet service install --system` on such a host writes a runit service
-+//! directory instead of a systemd unit:
-+//!
-+//! * `run` starts `freenet network` as the service account (`chpst -u`), with
-+//!   `FREENET_SUPERVISED=1` so the node knows a supervisor applies its update
-+//!   exit (#4580). runsv restarts it whenever it exits, like `Restart=always`.
-+//! * `finish` runs after every exit, before runsv restarts `run`. It is the
-+//!   counterpart of the unit's `ExecStopPost`: every exit except 0, 43, 47 and
-+//!   a stop signal runs `freenet update` with the stop status in
-+//!   `FREENET_POST_STOP_EXIT_CODE`, so the 42 update exit is applied and
-+//!   crash-loop rollback (#4073) still counts crashes. Like the unit, and
-+//!   unlike the macOS and Windows run wrapper's `crash_update_due` schedule,
-+//!   it runs the updater after every such exit. It also carries the restart
-+//!   backoff and the give-up cap that systemd's `RestartSec` /
-+//!   `RestartMaxDelaySec` and `StartLimit*` provide, following the macOS
-+//!   launchd wrapper (`generate_wrapper_script`, service/macos.rs).
-+//! * `log/run` sends the node's stdout/stderr and `finish`'s messages to
-+//!   `svlogd` in `/var/log/freenet`.
-+//!
-+//! The service is enabled by a symlink in runsvdir's scan directory
-+//! (`/var/service` on Void), which also starts it within about five seconds.
-+//!
-+//! Known divergences from the systemd unit, each deliberate:
-+//!
-+//! * No orphan pre-flight (`ORPHAN_REAP_PREFLIGHT`, #3967). runsv `exec`s the
-+//!   node as its direct child, so a restart cannot leave a node behind the way a
-+//!   shell wrapper can. A node started outside the service still makes the
-+//!   service node exit 43, and the service then stands down, as the unit's
-+//!   `RestartPreventExitStatus=43` does.
-+//! * No `MemoryMax` / `CPUQuota`: runit has no cgroup limits, and `chpst -m`
-+//!   limits address space, which a Rust node with large virtual mappings would
-+//!   trip long before it used real memory. Only the open-file limit is set,
-+//!   to the unit's `LimitNOFILE=65536`.
-+//! * `freenet update` does not rewrite these files the way it refreshes the
-+//!   systemd unit (#4287). Re-running `freenet service install --system`
-+//!   rewrites them.
-+//! * An exit while a stop is pending (`sv down`) skips the updater, so a crash
-+//!   racing an operator's stop is not counted. The unit's `ExecStopPost` still
-+//!   runs then; here it would hold up the stop for as long as the update takes.
-+//! * `chpst -u` drops the account's supplementary groups; systemd's `User=`
-+//!   keeps them.
-+//! * No `INVOCATION_ID`, so the #6700 record of which version stopped is not
-+//!   written, and a crash after a manual update counts against the new
-+//!   version, as under the macOS and Windows wrappers.
-+//! * Void's shutdown (`sv force-stop` with a 7s wait) kills the node before
-+//!   its 30s drain ends; `finish` sees the stop and counts nothing.
-+//! * A failed update after exit 42 from a healthy node backs off but never
-+//!   counts toward the give-up cap, as 42 never trips systemd's start limit.
-+//! * `freenet uninstall --purge` finds the service user from the `run`
-+//!   script's `SERVICE_USER=` before removing it, falling back to `SUDO_USER`.
-+//!
-+//! Tested on Void Linux (runsvdir with `/var/service`). The Artix
-+//! (`/run/runit/service`, `/etc/runit/sv`) and Debian (`/etc/service`) layouts
-+//! follow their distributions' documentation but have not been run.
-+
-+use anyhow::{Context, Result, bail};
-+use std::path::{Path, PathBuf};
-+
-+const SERVICE_NAME: &str = "freenet";
-+
-+/// Where runit distributions keep service definitions, relative to `/`, in
-+/// order of preference: Void and Debian use `/etc/sv`, Artix `/etc/runit/sv`.
-+const SERVICE_BASE_DIRS: &[&str] = &["etc/sv", "etc/runit/sv"];
-+
-+/// The directory runsvdir scans for enabled services, relative to `/`: Void
-+/// uses `/var/service`, Artix `/run/runit/service`, Debian's runit-init
-+/// `/etc/service`, and the original runit layout `/service`.
-+const SCAN_DIRS: &[&str] = &["var/service", "run/runit/service", "etc/service", "service"];
-+
-+/// Restart bookkeeping shared by `run` and `finish` (start time, consecutive
-+/// failures, current backoff). Under `/run` so a reboot starts it fresh.
-+pub(crate) const STATE_DIR: &str = "/run/freenet-runit";
-+
-+/// runit's runtime directory, a tmpfs, where runsv keeps service state.
-+const RUNIT_RUN_DIR: &str = "/run/runit";
-+
-+/// Where `log/run` keeps the svlogd log of the node's stdout and stderr.
-+const SVLOGD_DIR: &str = "/var/log/freenet";
-+
-+/// Where the runit service lives on this host.
-+#[derive(Debug, Clone, PartialEq, Eq)]
-+pub(crate) struct RunitLayout {
-+    /// The service definition directory, e.g. `/etc/sv/freenet`.
-+    pub(crate) service_dir: PathBuf,
-+    /// runsvdi
-```
-
-**File**: `crates/core/src/bin/freenet.rs` (modified, +2/-1)
-```diff
-@@ -78,7 +78,8 @@ enum Command {
-     /// ask for an update, and something else has to apply it. That something is
-     /// a supervisor which catches exit code 42, runs `freenet update`, and
-     /// restarts the node. `freenet service install` sets one up: a systemd unit
--    /// on Linux, a launchd wrapper on macOS, the tray wrapper on Windows.
-+    /// on Linux (a runit service where runit runs the host), a launchd wrapper
-+    /// on macOS, the tray wrapper on Windows.
-     ///
-     /// A bare `freenet network` run has no supervisor, so it spots an update,
-     /// exits, and is never restarted, leaving it on its current version. To keep
-```
-
-**File**: `scripts/install.sh` (modified, +47/-11)
-```diff
-@@ -16,9 +16,10 @@
- # otherwise installs a user service WITH lingering enabled (so it still runs
- # when nobody is logged in). It only leaves a node unsupervised when you
- # explicitly opt out, or on a Linux system that does not run systemd (Void,
--# Alpine, Devuan and others). The service setup supports only systemd there,
--# so the installer skips the service, names the init system it detected, and
--# prints how to run the node by hand (#5125).
-+# Alpine, Devuan and others). There the installer skips the service and names
-+# the init system it detected. On runit (Void) it prints the one command that
-+# installs a runit service; elsewhere it prints how to run the node by hand
-+# (#5125).
- #
- # Options (via environment variables):
- #   FREENET_INSTALL_DIR  - Installation directory (default: ~/.local/bin)
-@@ -977,8 +978,9 @@ warn_unsupervised() {
- # `/run/systemd/system` is the marker sd_booted(3) checks: it exists only when
- # systemd booted the machine. systemctl alone is not enough - a container, or a
- # Devuan box with the package installed, can have it without systemd as PID 1.
--# `freenet service install` supports only systemd on Linux (#5125), so
--# without both of these it can only fail.
-+# Without both of these the installer does not run `freenet service install`:
-+# on Linux it supports systemd, and runit through a separate root-only path
-+# that warn_no_systemd points to (#5125).
- systemd_running() {
-     has_cmd systemctl && [ -d "${1:-}/run/systemd/system" ]
- }
-@@ -1011,8 +1013,19 @@ detect_init_system() {
-     fi
- }
- 
-+# True if `freenet service install --system` already wrote a runit service
-+# (Void and Debian keep it in /etc/sv, Artix in /etc/runit/sv).
-+#   $1 = filesystem root (optional; tests pass a fake tree)
-+has_runit_service() {
-+    [ -f "${1:-}/etc/sv/freenet/run" ] || [ -f "${1:-}/etc/runit/sv/freenet/run" ]
-+}
-+
- # Explain, on a Linux host without systemd, why no service was set up and how
--# to keep the node running and updating by hand (#5125).
-+# to keep the node running and updating (#5125). On runit that is
-+# `sudo freenet service install --system`, which writes a runit service; the
-+# installer does not run it itself because it needs root and must run the node
-+# as the invoking user. The full binary path is printed because sudo's PATH
-+# usually lacks ~/.local/bin. Every other init system gets the loop below.
- #   $1 = installed binary, $2 = detected init system (detect_init_system)
- # The printed loop follows the same contract as the systemd unit and
- # nix/freenet-node.sh: FREENET_SUPERVISED=1 tells the node a supervisor will
-@@ -1023,8 +1036,8 @@ detect_init_system() {
- # a signal the node does not catch (KILL gives 137), runs `freenet update` with the stop status in FREENET_POST_STOP_EXIT_CODE so
- # crash-loop rollback still works. Ctrl-C at the terminal ends the whole loop.
- # Unlike the unit it has no growing restart delay or start limit: it is a
--# stopgap until #5125 adds real service support. It is meant for a terminal
--# multiplexer, not a runit/s6/OpenRC service: those signal the shell running
-+# stopgap for OpenRC, s6, dinit, sysvinit and the rest until #5125 adds
-+# service support for them. It is meant for a terminal multiplexer, not a runit/s6/OpenRC service: those signal the shell running
- # the loop, not the node, so stopping the service would orphan the node.
- # printf, not echo, for lines carrying the path: dash's echo expands
- # backslashes.
-@@ -1042,6 +1055,28 @@ warn_no_systemd() {
-             warn "manager. A node started by hand exits when a new release is out"
-             warn "and does not restart on its own."
-             ;;
-+        runit)
-+            if has_runit_service ""; then
-+                # An upgrade: the service already runs the binary just
-+                # replaced, but the running node is still the old version.
-+                # The service is system-wide, so the closing hints must say
-+                # uninstalling needs sudo (print_closing_hints).
-+                installed_service_mode=system
-+                echo "The Freenet runit service is installed. To run the new version now:"
-+                printf '  sudo %s service restart\n' "$(shell_word "$1")"
-+                echo ""
-+                return 0
-+            fi
-+            warn "This system uses runit, not systemd, so the installer did not set up"
-+            warn "a service. Freenet is installed but NOT running under a service"
-+            warn "manager. A node started by hand exits when a new release is out"
-+            warn "and does not restart on its own."
-+            echo ""
-+            echo "To run Freenet as a runit service that restarts and updates it, run:"
-+            printf '  sudo %s service install --system\n' "$(shell_word "$1")"
-+            echo ""
-+            return 0
-+            ;;
-         unknown)
-             warn "This system does not use systemd, and the installer could not tell"
-             warn "which init system it uses."
-@@ 
-```
-
-**File**: `scripts/test-install-sh.sh` (modified, +88/-6)
-```diff
-@@ -2234,16 +2234,16 @@ check_eq "systemd_running: booted systemd with systemctl" "yes" "$(systemd_runni
- check_eq "systemd_running: systemctl present but systemd not booted" "no" "$(systemd_running_in "$NOSD_ROOT" 1)"
- check_eq "systemd_running: booted marker but no systemctl" "no" "$(systemd_running_in "$SD_ROOT" 0)"
- 
--# setup_service on a runit host: never calls `service install` (which can only
--# fail there), and prints the detected init system plus how to run by hand.
-+# setup_service on an OpenRC host: never calls `service install` (which can
-+# only fail there), and prints the detected init system plus how to run by hand.
- NOSD_LOG="$TEST_TMP/nosd-calls.log"
- : > "$NOSD_LOG"
- # shellcheck disable=SC2016
- nosd_out=$(FREENET_INSTALL_SH_LIB=1 INSTALL="$INSTALL" SVC_LOG="$NOSD_LOG" FAKE_SVC_BIN="$FAKE_SVC_BIN" sh -eu -c '
-     . "$INSTALL"
-     os="linux"
-     systemd_running() { return 1; }
--    detect_init_system() { echo runit; }
-+    detect_init_system() { echo openrc; }
-     is_root() { return 1; }
-     sudo_noninteractive_ok() { return 0; }
-     has_system_unit() { return 1; }
-@@ -2259,7 +2259,7 @@ case "$nosd_out" in
-     *) fail "setup_service (no systemd): returns success under set -eu" "got: $nosd_out" ;;
- esac
- case "$nosd_out" in
--    *"does not use systemd (init system looks like: runit)"*) pass "setup_service (no systemd): names the detected init system" ;;
-+    *"does not use systemd (init system looks like: openrc)"*) pass "setup_service (no systemd): names the detected init system" ;;
-     *) fail "setup_service (no systemd): names the detected init system" "got: $nosd_out" ;;
- esac
- case "$nosd_out" in
-@@ -2271,6 +2271,88 @@ case "$nosd_out" in
-     *) fail "setup_service (no systemd): links the tracking issue" "got: $nosd_out" ;;
- esac
- 
-+# On runit (Void), `freenet service install --system` writes a runit service
-+# that restarts and updates the node, so the installer points there instead of
-+# the hand-run loop. It still runs nothing itself (the install needs root), and
-+# prints the full path because sudo's PATH usually lacks ~/.local/bin.
-+: > "$NOSD_LOG"
-+# shellcheck disable=SC2016
-+runit_out=$(FREENET_INSTALL_SH_LIB=1 INSTALL="$INSTALL" SVC_LOG="$NOSD_LOG" FAKE_SVC_BIN="$FAKE_SVC_BIN" sh -eu -c '
-+    . "$INSTALL"
-+    os="linux"
-+    systemd_running() { return 1; }
-+    detect_init_system() { echo runit; }
-+    has_runit_service() { return 1; }
-+    is_root() { return 1; }
-+    sudo_noninteractive_ok() { return 0; }
-+    has_system_unit() { return 1; }
-+    has_user_unit() { return 1; }
-+    has_cmd() { case "$1" in sudo) return 0 ;; *) return 1 ;; esac; }
-+    sudo() { printf "SUDO:%s\n" "$*" >> "$SVC_LOG"; }
-+    setup_service "$FAKE_SVC_BIN" 0 0 0
-+    echo "RC:$?"
-+' 2>&1)
-+check_eq "setup_service (runit): runs no service or sudo command" "" "$(cat "$NOSD_LOG")"
-+case "$runit_out" in
-+    *"RC:0"*) pass "setup_service (runit): returns success under set -eu" ;;
-+    *) fail "setup_service (runit): returns success under set -eu" "got: $runit_out" ;;
-+esac
-+case "$runit_out" in
-+    *"uses runit, not systemd"*"sudo $FAKE_SVC_BIN service install --system"*) pass "setup_service (runit): prints the runit service install command" ;;
-+    *) fail "setup_service (runit): prints the runit service install command" "got: $runit_out" ;;
-+esac
-+case "$runit_out" in
-+    *"while :; do"*|*"issues/5125"*) fail "setup_service (runit): no hand-run loop or tracking issue" "got: $runit_out" ;;
-+    *) pass "setup_service (runit): no hand-run loop or tracking issue" ;;
-+esac
-+
-+# Re-running the installer on a runit host whose service is already installed
-+# (an upgrade) must not claim the node is unsupervised; it says how to restart
-+# onto the new version instead.
-+# shellcheck disable=SC2016
-+runit_up_out=$(FREENET_INSTALL_SH_LIB=1 INSTALL="$INSTALL" sh -c '
-+    . "$INSTALL"
-+    has_runit_service() { return 0; }
-+    warn_no_systemd /opt/fn/freenet runit
-+' 2>&1)
-+case "$runit_up_out" in
-+    *"NOT running"*|*"service install"*) fail "warn_no_systemd (runit, installed): no install advice" "got: $runit_up_out" ;;
-+    *"sudo /opt/fn/freenet service restart"*) pass "warn_no_systemd (runit, installed): says how to restart" ;;
-+    *) fail "warn_no_systemd (runit, installed): says how to restart" "got: $runit_up_out" ;;
-+esac
-+# The runit service is system-wide, so the closing hints must say uninstalling
-+# needs sudo (print_closing_hints "system"), not "Do NOT prefix with sudo".
-+# shellcheck disable=SC2016
-+runit_mode=$(FREENET_INSTALL_SH_LIB=1 INSTALL="$INSTALL" sh -c '
-+    . "$INSTALL"
-+    has_runit_service() { return 0; }
-+    installed_service_mode=""
-+    warn_no_systemd /opt/fn/freenet runit >/dev/null 2>&1
-+    echo "$installed_service_mode"
-+')
-+check_eq "warn_no_systemd (runit, installed): records a system service for the closing hints" "system" "$runit_mode"
-+# Both runit sudo hints quote a path with spaces, like every other sudo hint.
-+# shellcheck disable=SC2016
-+runit_sp_out=$
+ /// Validates memory bounds and computes an unaligned byte pointer within WASM linear memory.
+ ///
+ /// # Safety
+@@ -2345,14 +2379,23 @@ pub(super) mod log {
+         // No record yet is reachable from guest code (a start function runs
+         // before `RunningInstance::new` records the instance), so it is an
+         // ordinary refusal, not a panic.
+-        let Some(info) = MEM_ADDR.get(&id) else {
++        // Copy what is needed and release the shard guard before formatting
++        // and emitting the line (#6881, see `mem_bounds`).
++        let Some((key, info)) = MEM_ADDR.get(&id).map(|info| {
++            (
++                info.value().key(),
++                MemBounds {
++                    start_ptr: info.start_ptr,
++                    mem_size: info.mem_size,
++                },
++            )
++        }) else {
+             tracing::debug!(
+                 instance_id = id,
+                 "freenet_log::info: instance memory not recorded"
+             );
+             return;
+         };
+-        let key = info.value().key();
+         let Ok(full_len) = usize::try_from(len) else {
+             tracing::warn!("Invalid negative length in freenet_log::info: {len}");
+             return;
+@@ -2391,7 +2434,7 @@ pub(super) mod rand {
+         // No record yet is reachable from guest code (a start function runs
+         // before `RunningInstance::new` records the instance), so it is an
+         // ordinary refusal, not a panic.
+-        let Some(info) = MEM_ADDR.get(&id) else {
++        let Some(info) = mem_bounds(id) else {
+             tracing::debug!(
+                 instance_id = id,
+                 "freenet_rand::rand_bytes: instan
 ```
 
 ---
 
-### Incident Patch 3: `a4a81800` (2026-12-20)
-**Commit Message**: fix: correct installer and uninstaller sudo hints (#6876)
+### Incident Patch 3: `02e218a5` (2026-12-20)
+**Commit Message**: ci: rehearse released updaters installing a release on Linux, macOS and Windows (#6866)
 
+**File**: `.github/workflows/old-updater-rehearsal.yml` (added, +208/-0)
+```diff
+@@ -0,0 +1,208 @@
++name: Old-updater rehearsal
++
++# Runs the auto-updater of RELEASED freenet binaries (the code already in the
++# field, unmodified) against a target release, on Linux, macOS (arm64 and
++# x86_64) and Windows, before that target is published.
++#
++# Why: every other pre-publish check exercises the NEW binary, or checks only
++# signatures (release-sigset-gate.sh). The one end-to-end check of an old
++# updater installing a new release, Gate B (auto-update-selfupdate-canary in
++# cross-compile.yml), runs on Linux only and only AFTER the release is public,
++# because old binaries read github.com/freenet/freenet-core/releases/latest,
++# which never names a draft. A mistake there reaches the fleet before any
++# signal, and for a major bump (0.2.x -> 1.0.0) that is the most expensive
++# place to find it.
++#
++# How: released binaries from 0.2.172 on add the OS certificate store to their
++# update client (crates/core/src/util/os_trust.rs). So this workflow:
++#   1. downloads the target release's own assets (production-signed; nothing
++#      here signs anything), with the workflow token, read-only;
++#   2. installs the OLD release with scripts/install.sh / install.ps1, binary
++#      only, before any redirect exists and without starting a node;
++#   3. generates a throwaway CA (its key deleted right after use), trusts it in
++#      the OS store, starts scripts/old-updater-rehearsal/mock_github.py on
++#      127.0.0.1/::1:443 and points github.com, api.github.com and the release
++#      asset hosts at it in the hosts file;
++#   4. registers and starts the service with the OLD binary
++#      (`freenet service install` + `service start`, as users do), and waits
++#      for its own startup check to detect the target, stage it, exit 42,
++#      install it under the supervisor, restart and commit the post-update
++#      probation;
++#   5. asserts the target version runs, the probation commit was announced, no
++#      known-bad pin exists, and the mock served the signed manifest and the
++#      archive (so the update really came through it); uploads logs.
++#
++# Not covered: 0.2.157-0.2.171 (they trust only bundled roots and cannot be
++# redirected; they are refused up front), the macOS .app/DMG update path, the
++# real GitHub `latest` redirect and its hop to release-assets.githubusercontent
++# (the mock serves assets directly), Docker and Nix wrappers. The mock serves
++# only valid signed assets, so a release whose signature check were skipped
++# would still pass: this is not a negative test of verification.
++#
++# Safety: `permissions: contents: read` only. The token is passed to ONE step
++# (the asset download) and never to a step that runs a freenet binary, the
++# mock or the installer, and runs only `gh` (no repository code). Nothing here
++# creates, edits, un-drafts or tags a release. While the hosts redirect is in
++# place, a binary that resolves names through the OS (as freenet does) reaches
++# the mock, not GitHub. The node it runs joins the live network as a normal
++# peer for a few minutes; its central telemetry is blackholed (rehearse.sh).
++#
++# LIMITATION, measured on the validation runs of #6866: the read-only workflow
++# token cannot see DRAFT releases (the draft count it reports is 0 while a
++# draft exists). So today this rehearses PUBLISHED targets only. Rehearsing a
++# 1.0.0 draft before un-draft needs a token that can read drafts, passed to the
++# download step only; that is a deliberate decision left to a maintainer, not
++# something this workflow does. A draft target would also put an unreleased
++# build on the live network for a few minutes per job; decide that explicitly
++# (or isolate the node) before enabling it.
++
++on:
++  workflow_dispatch:
++    inputs:
++      target_tag:
++        description: "PUBLISHED release to update TO, e.g. v0.2.178 (drafts are invisible to this token)"
++        required: true
++        default: "v0.2.178"
++      old_versions:
++        description: "Space-separated releases to update FROM (each >= 0.2.172)"
++        required: true
++        default: "0.2.172 0.2.177"
++
++permissions:
++  contents: read
++
++concurrency:
++  group: ${{ github.workflow }}-${{ github.ref }}-${{ inputs.target_tag }}-${{ inputs.old_versions }}
++  cancel-in-progress: false
++
++jobs:
++  plan:
++    name: Plan
++    runs-on: ubuntu-latest
++    timeout-minutes: 5
++    outputs:
++      target_tag: ${{ steps.plan.outputs.target_tag }}
++      old_versions: ${{ steps.plan.outputs.old_versions }}
++    steps:
++      - name: Validate inputs
++        id: plan
++        env:
++          # Via env, never templated into the script: inputs are untrusted text.
++          TARGET_TAG_IN: ${{ inputs.target_tag }}
++          OLD_VERSIONS_IN: ${{ inputs.old_versions }}
++        run: |
++          set -euo pipefail
++          tag="$TARGET_TAG_IN"
++          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::target_tag must be vX.Y.Z, got '$tag'"; exit 1; }
++          target="${tag#v}"
++          json="["
++
+```
 
+**File**: `scripts/old-updater-rehearsal/count_node_checks.py` (added, +60/-0)
+```diff
+@@ -0,0 +1,60 @@
++#!/usr/bin/env python3
++"""Count the OLD node's own update checks in the mock's request log.
++
++Used by rehearse.sh. A check counts when it asks the mock for
++/freenet/freenet-core/releases/latest with the updater's user agent, after the
++service was started (line `start` of the log) and before the platform archive
++was first downloaded. The updated binary makes later checks with the same user
++agent, and while the target is the current latest release the real GitHub
++gives the identical answer, so only this window proves the old updater asked
++the mock.
++
++The tag and asset name are passed without a leading slash: Git Bash rewrites
++"/freenet/..." arguments into Windows paths on their way to python.exe.
++Prints the count; exits non-zero if the log cannot be read.
++"""
++
++import json
++import sys
++
++# GITHUB_USER_AGENT in crates/core/src/bin/commands/auto_update.rs, the same in
++# every release this rehearsal accepts (0.2.172 and later).
++UPDATER_UA = "freenet-updater"
++LATEST = "/freenet/freenet-core/releases/latest"
++
++
++def main():
++    log_path, tag, name = sys.argv[1], sys.argv[3], sys.argv[4]
++    try:
++        start = int(sys.argv[2])
++    except ValueError:
++        sys.exit(f"bad start line {sys.argv[2]!r} (requests.at-start)")
++    archive = f"/freenet/freenet-core/releases/download/{tag}/{name}"
++    rows = []
++    with open(log_path, encoding="utf-8") as f:
++        for i, line in enumerate(f):
++            if i < start or not line.strip():
++                continue
++            try:
++                rows.append(json.loads(line))
++            except json.JSONDecodeError:
++                # The mock may be mid-append while the updated node polls.
++                continue
++    first_archive = min(
++        (r["t"] for r in rows if r["path"] == archive and r["status"] == 200),
++        default=None,
++    )
++    if first_archive is None:
++        print(0)
++        return
++    print(
++        sum(
++            1
++            for r in rows
++            if r["path"] == LATEST and r.get("ua") == UPDATER_UA and r["t"] < first_archive
++        )
++    )
++
++
++if __name__ == "__main__":
++    main()
+```
+
+**File**: `scripts/old-updater-rehearsal/mock_github.py` (added, +227/-0)
+```diff
+@@ -0,0 +1,227 @@
++#!/usr/bin/env python3
++"""Local stand-in for the three GitHub endpoints a released freenet updater reads.
++
++Used only by .github/workflows/old-updater-rehearsal.yml. The workflow points
++github.com, api.github.com and the release-asset hosts at 127.0.0.1 / ::1 with
++the hosts file, trusts a throwaway CA in the OS store, and runs this server
++with a leaf certificate from that CA. Released binaries from 0.2.172 on add the
++OS trust store to their update client (crates/core/src/util/os_trust.rs), so
++their real, unmodified updater code then talks to this server instead of
++GitHub. Nothing here signs anything: the files served are the target release's
++own production-signed assets, downloaded beforehand, so the old binary's
++signature checks run against the real keys exactly as in the field.
++
++Endpoints (everything else is a logged 404):
++  GET /freenet/freenet-core/releases/latest
++        302 to /freenet/freenet-core/releases/tag/<tag>  (the node's detection
++        probe reads the tag from Location and never follows it)
++  GET /freenet/freenet-core/releases/tag/<tag>
++        200, a tiny HTML page, for a client that does follow
++  GET /repos/freenet/freenet-core/releases/tags/<tag>
++  GET /repos/freenet/freenet-core/releases/latest
++        200, release JSON: tag_name + assets[name, browser_download_url, size]
++  GET /freenet/freenet-core/releases/download/<tag>/<name>
++        200, the file from --assets-dir, or 404 if it was not downloaded
++
++Each request is appended as one JSON line to --request-log, which the
++workflow reads to prove the update really went through this server.
++
++Python standard library only, so it runs unchanged on the ubuntu, macOS and
++Windows runners.
++"""
++
++import argparse
++import json
++import os
++import socket
++import ssl
++import sys
++import threading
++import time
++from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
++from urllib.parse import quote, unquote, urlsplit
++
++REPO = "freenet/freenet-core"
++
++
++def build_handler(tag, assets_dir, asset_names, log_path, log_lock):
++    download_prefix = f"/{REPO}/releases/download/{tag}/"
++
++    def release_json():
++        assets = []
++        for name in asset_names:
++            path = os.path.join(assets_dir, name)
++            assets.append(
++                {
++                    "name": name,
++                    "browser_download_url": f"https://github.com{download_prefix}{quote(name)}",
++                    "size": os.path.getsize(path) if os.path.isfile(path) else 0,
++                }
++            )
++        return {
++            "tag_name": tag,
++            "name": tag,
++            "draft": False,
++            "prerelease": False,
++            "assets": assets,
++        }
++
++    class Handler(BaseHTTPRequestHandler):
++        protocol_version = "HTTP/1.1"
++        server_version = "old-updater-rehearsal-mock"
++
++        def log_message(self, fmt, *args):  # quiet the default stderr log
++            pass
++
++        def _record(self, status, nbytes):
++            entry = {
++                "t": round(time.time(), 3),
++                "host": self.headers.get("Host", ""),
++                "method": self.command,
++                "path": self.path,
++                "status": status,
++                "bytes": nbytes,
++                "ua": self.headers.get("User-Agent", ""),
++            }
++            with log_lock:
++                with open(log_path, "a", encoding="utf-8") as f:
++                    f.write(json.dumps(entry) + "\n")
++
++        def _send(self, status, body=b"", ctype="text/plain", headers=None):
++            self.send_response(status)
++            self.send_header("Content-Type", ctype)
++            self.send_header("Content-Length", str(len(body)))
++            for k, v in (headers or {}).items():
++                self.send_header(k, v)
++            self.end_headers()
++            if self.command != "HEAD":
++                self.wfile.write(body)
++            self._record(status, len(body))
++
++        def _send_file(self, path):
++            size = os.path.getsize(path)
++            self.send_response(200)
++            self.send_header("Content-Type", "application/octet-stream")
++            self.send_header("Content-Length", str(size))
++            self.end_headers()
++            sent = 0
++            if self.command != "HEAD":
++                with open(path, "rb") as f:
++                    while True:
++                        chunk = f.read(1 << 20)
++                        if not chunk:
++                            break
++                        self.wfile.write(chunk)
++                        sent += len(chunk)
++            self._record(200, sent)
++
++        def do_HEAD(self):
++            self.do_GET()
++
++        def do_GET(self):
++            path = urlsplit(self.path).path
++            if path in (f"/{REPO}/releases/latest", f"/{REPO}/releases/latest/"):
++                loc = f"https://github.com/{REPO}/releases/tag/{tag}"
++                self._send(302, b"", hea
+```
+
+**File**: `scripts/old-updater-rehearsal/rehearse.sh` (added, +696/-0)
+```diff
+@@ -0,0 +1,696 @@
++#!/usr/bin/env bash
++#
++# Old-updater rehearsal: drive a RELEASED freenet binary's own auto-updater,
++# installed and supervised the way users run it, to a target release served
++# from a local mock of GitHub. Used only by
++# .github/workflows/old-updater-rehearsal.yml; see that file's header for why.
++#
++# Subcommands (all run on the runner, in this order):
++#   install-old    install the old release with the user-facing installer,
++#                  binary only (no service yet, so nothing can reach the real
++#                  GitHub before the redirect is in place)
++#   run            certificates, OS trust, mock, hosts redirect, service
++#                  start, then wait for the target version to install, run and
++#                  commit its post-update probation; exits non-zero on failure
++#   teardown       stop the service, stop the mock, restore the hosts file and
++#                  remove the throwaway CA (idempotent, safe after a failure)
++#   collect        copy logs and state into $REHEARSAL_OUT for upload
++#
++# Inputs (environment): OLD_VERSION (e.g. 0.2.172), TARGET_TAG (e.g. v0.2.178),
++# REHEARSAL_DIR (work dir holding assets/ and asset-names.txt), REHEARSAL_OUT.
++#
++# This script never talks to the GitHub API, and the workflow never gives it a
++# token: the target release's files are fetched by an earlier workflow step.
++#
++# The commit check reads the target's own log lines. Their wording is owned by
++# crates/core/src/bin/commands/rollback.rs (`commit_announcement` and the
++# "Auto-update probation passed" info!), and the marker file and pin names
++# (update_probation.json, known_bad_version) by the same file. A reword there
++# turns this rehearsal red, not falsely green.
++
++set -uo pipefail
++
++REPO="freenet/freenet-core"
++SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
++REPO_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
++: "${REHEARSAL_DIR:?}"
++: "${REHEARSAL_OUT:=$REHEARSAL_DIR/out}"
++MOCK_HOSTS=(github.com api.github.com objects.githubusercontent.com release-assets.githubusercontent.com)
++# Released nodes up to 0.2.177 report central telemetry by default, and the
++# service does not inherit our environment. Pointing the collector's host at
++# loopback keeps rehearsal nodes out of production telemetry on every OS
++# without depending on per-OS config paths. 0.2.172-0.2.177 use port 4318,
++# where nothing listens; later releases use https on 443, which IS the mock,
++# and their handshake fails only because the leaf has no SAN for that name and
++# the CA's name constraints forbid one. Keep both properties.
++BLACKHOLE_HOSTS=(telemetry.freenet.org)
++HOSTS_MARK="# old-updater-rehearsal"
++CA_CN="Freenet old-updater rehearsal throwaway CA"
++# Wall-clock budget for detect -> stage -> exit 42 -> install -> restart ->
++# 60 s healthy window. The detection check alone has 0-60 s of jitter.
++WAIT_SECS="${REHEARSAL_WAIT_SECS:-900}"
++
++log()  { printf '[rehearsal] %s\n' "$*"; }
++
++# Run a command for at most $1 seconds. Teardown must finish even when a
++# command waits on something that never comes (an authorization prompt, a
++# service manager), and macOS has no `timeout`.
++bounded() {
++  local secs="$1"; shift
++  "$@" &
++  local pid=$! i
++  for ((i = 0; i < secs * 5; i++)); do
++    kill -0 "$pid" 2>/dev/null || { wait "$pid"; return $?; }
++    sleep 0.2
++  done
++  printf '[rehearsal] gave up after %ss: %s\n' "$secs" "$*" >&2
++  kill "$pid" 2>/dev/null
++  return 124
++}
++fail() {
++  printf '::error::%s\n' "$*" >&2
++  # What the resolver saw, for a failure that turns out to be name resolution.
++  if [ "${OS:-}" = macos ] && [ -n "${REHEARSAL_DIR:-}" ]; then
++    { echo "== /etc/hosts"; cat /etc/hosts
++      echo "== dscacheutil github.com"; dscacheutil -q host -a name github.com
++      echo "== dscacheutil api.github.com"; dscacheutil -q host -a name api.github.com
++      echo "== scutil --dns"; scutil --dns
++      echo "== env proxies"; env | grep -i _proxy
++    } > "$REHEARSAL_DIR/resolver-on-failure.txt" 2>&1
++    sed -n '1,60p' "$REHEARSAL_DIR/resolver-on-failure.txt" >&2
++  fi
++  exit 1
++}
++
++case "$(uname -s)" in
++  Linux)  OS=linux ;;
++  Darwin) OS=macos ;;
++  MINGW*|MSYS*|CYGWIN*) OS=windows ;;
++  *) fail "unsupported OS $(uname -s)" ;;
++esac
++
++if [ "$OS" = windows ]; then
++  # Paths stay in Git Bash form (/d/a/...); MSYS converts them for native
++  # programs (python, openssl, curl). No argument here is a bare /option.
++  HOSTS_FILE="/c/Windows/System32/drivers/etc/hosts"
++  LOCALAPPDATA_U="$(cygpath -u "$LOCALAPPDATA")"
++  BIN="$LOCALAPPDATA_U/Freenet/bin/freenet.exe"
++  HOME_U="$(cygpath -u "$USERPROFILE")"
++  STATE_DIR="$HOME_U/.local/state/freenet"
++  LOG_DIRS=("$LOCALAPPDATA_U/freenet/logs" "$STATE_DIR")
++  SUDO=""
++  PY=python
++else
++  HOSTS_FILE="/etc/hosts"
++  BIN="$HOME/.local/bin/freenet"
++  STATE_DIR="$HOME/.local/state/freenet"
++  if [ "$OS" = macos ]; then
++    LOG_DIRS=("$HOME/Library/Logs/freenet" "$STATE_DIR")
++  else
++    LOG_DIRS=("$STATE_DIR")
+```
 
 #### Recent Merged Pull Requests:
+- **PR #6883** (2026-12-20): build: bump Rust toolchain pin to 1.100.1 (@sanity)
+- **PR #6882** (2026-12-20): fix: release MEM_ADDR shard guard before host-function disk I/O (@sanity)
 - **PR #6878** (2026-12-20): test: on-demand join-flood surge test through full gateways (@sanity)
 - **PR #6876** (2026-12-20): fix: correct installer and uninstaller sudo hints (@sanity)
 - **PR #6875** (2026-12-20): fix: restore v0.2.178 update-reachability for primary client-API bind failures (#6842 follow-up) (@sanity)
 - **PR #6874** (2026-12-20): fix: installer and uninstaller sudo hints (@sanity)
-- **PR #6873** (2026-12-20): fix: free Cranelift compiler scratch after each WASM compile (@sanity)
-- **PR #6871** (2026-12-20): fix: a dual-stack companion port conflict no longer stops the node (#6842 regression) (@sanity)
 
 ---
 
@@ -2523,31 +2587,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. restore v0.2.178 update-reachability for primary client-API bind failures (#6842
+## X. build: bump Rust toolchain pin to 1.100.1
 
 **RULE**:
-When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/actions/river-dev-notify/action.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5995493a`: restore v0.2.178 update-reachability for primary client-API bind failures (#6842 follow-up). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ee9a953a`: build: bump Rust toolchain pin to 1.100.1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/actions/river-dev-notify/action.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        run: cargo nextest run -p freenet --bin freenet --profile ci --features quic-panic-injection -E 'test(commands::service) | test(commands::url_handler) | test(commands::open_link) | test(ws_api_probe_addrs) | test(classify_bind_conflict_exit)'
+        toolchain: 1.100.1
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        run: cargo nextest run -p freenet --bin freenet --profile ci --features quic-panic-injection -E 'test(commands::service) | test(commands::url_handler) | test(commands::open_link)'
+        toolchain: 1.95.0
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5995493a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ee9a953a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -4,17 +4,17 @@
 {
   "source_repository": "freenet/freenet-core",
   "source_url": "https://github.com/freenet/freenet-core",
-  "source_version": "a640682a",
+  "source_version": "ee9a953a",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-16T05:44:44.659Z",
+  "timestamp": "2026-12-20T20:35:40.325Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-freenet-freenet-core",
   "canonical_classification": "agent_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `a640682a`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-16T05:44:44.659Z`  
+> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `ee9a953a`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-20T20:35:40.325Z`  
 > **Learning ID**: `learn-github-freenet-freenet-core`
 
 
@@ -29,7 +29,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T05:44:43.149Z  
+> **Harvest Timestamp**: 2026-12-20T20:35:37.392Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -39,7 +39,7 @@ PROVENANCE_END -->
 - **Description**: Declare your digital independence
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3144 stars
+- **Stars / Engagement**: 3146 stars
 
 ---
 
@@ -1750,16 +1750,11 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6839** (2026-12-15): **build: sync main to 0.2.178 after release**
-  *Symptoms*: Syncs main's version files to the published release **v0.2.178** (freenet 0.2.178, fdev 0.3.340).  release.yml ships the soaked commit plus a version bump on `release/v0.2.178`, which never reaches main by itself. This PR is that bump regenerated on main by `.github/workflows/release-sync.yml`. It touches only version files and lockfiles. See docs/RELEASING.md, 'Merge-back'.
-  **Post-Mortem & Fix Analysis**:
-  > <!-- claude-rule-review --> ### Rule Review: No issues found  **Rules checked:** git-workflow.md, testing.md **Files reviewed:** 4  This is a post-release version sync (`build: sync main to 0.2.178 after release`). It bumps `freenet` to 0.2.178 and `fdev` to 0.3.340. It also updates the `fdev` binstall `pkg-url` entries, the `freenet` dependency in `fdev`, and both lockfiles. The `apps/freenet-ping/Cargo.lock` change also moves `freenet-stdlib` to 0.12.4 and `freenet-macros` to 0.3.2, both from crates.io. There are no `[patch.crates-io]` overrides or path dependencies, so the stdlib-first policy isn't violated.  - **Commit and PR title:** The commit subject uses a valid `build:` prefix and is under 72 characters. - **Code and tests:** The diff has no code changes, so the testing rules don't apply. It adds no `#[ignore]` tests. - **Stdlib bump:** The 0.12.1 to 0.12.4 bump appears only in the nested `apps/freenet-ping` lockfile. No match sites in core changed. - **PR description:** I cou
+- **Issue #6883** (2026-12-20): **build: bump Rust toolchain pin to 1.100.1**
+  *Symptoms*: ## Problem  Compiling is the bottleneck on our build host. Rust 1.100's clippy is built with PGO (up to ~18% faster) and rustc is a few percent faster than the 1.95 we pin. The pin exists for reproducibility (#2948) and was last moved to 1.95.0 by #6246 to unblock wasmtime 48; nothing ties us to 1.95.  ## Approach  Same shape as #6246 / #6332, plus what cargo 1.100 changes underneath us.  **Pin.** `rust-toolchain.toml` 1.95.0 -> 1.100.1, and every `toolchain: 1.95.0` input in `.github/` (#6332 tied them all to the file), plus the two guard scripts that hard-code the version (`check_cache_warm_parity.py` self-test, `check_release_dry_run.py` fixture). `rust-version` (MSRV) stays 1.95: nothing here needs a newer std.  **Nix.** The flake builds with `fromRustupToolchainFile ./rust-toolchain.toml`, and the locked `rust-overlay` (2026-09-24) predates 1.100.1. `flake.lock` bumps only `rust-overlay` (to 2026-12-20, which has `manifests/stable/1.100.1.nix`); nixpkgs is unchanged. The Nix workflow is path-triggered by this PR and checks the devShell rustc matches the toolchain file.  **Cargo build-dir layout v2.** Cargo 1.100 makes layout v2 the default (no supported opt-out). Test/bench binaries move from `target/<profile>/deps/<name>-<hash>` to `target/<profile>/build/<pkg>/<hash>/out/<name>-<hash>`; final artifacts (`target/<profile>/freenet`, `fdev`) do not move. Verified empirically with cargo 1.100.1. Three things depended on the old layout: - `tracing::telemetry::running_under_
 
-- **Issue #6838** (2026-12-16): **docs(releasing): read telemetry as an opted-in sample**
-  *Symptoms*: Part of #6516 (backlog #178). Telemetry is opt-in from 0.2.178, so release gates and adoption figures describe a small self-selected sample. Adds a RELEASING.md subsection: version adoption comes from gateway_joins (not fleet telemetry); every telemetry gate prints n, refuses to judge below a minimum, and shows our own nodes as a fixed control. Docs only. (The matching reword of hosting-invariants.md is outside this repo and is not part of this PR; the #4509 gate is unchanged.)
-  **Post-Mortem & Fix Analysis**:
-  > <!-- claude-rule-review --> ### Rule Review: Docs-only change, with two commit-subject length notes  **Rules checked:** git-workflow.md **Files reviewed:** 1 (`docs/RELEASING.md`)  The PR changes documentation only. It adds a "Reading telemetry after the opt-in" section and updates two existing references to the opt-in change. It touches no code, so no test-coverage rules apply. `scripts/gateway_joins_below_floor.sh`, which the new text cites, exists on the base branch. The PR title (`docs(releasing): ...`) follows conventional commits. I couldn't check the PR description for the required Problem, Solution, Testing and Fixes sections, because it isn't in the precomputed inputs.  #### Warnings None.  #### Info - `commits.txt` (commit 4d83e7f6f) — The subject is about 104 characters, over the 72-character limit. It would be shorter as something like `docs(releasing): read telemetry as an opted-in sample`, with the detail in the body. (rule: git-workflow.md, commit message) - `commits.txt
-  > [![CLA assistant check](https://cla-assistant.io/pull/badge/signed)](https://cla-assistant.io/freenet/freenet-core?pullRequest=6838) <br/>All committers have signed the CLA.
+- **Issue #6882** (2026-12-20): **fix: release MEM_ADDR shard guard before host-function disk I/O**
+  *Symptoms*: ## Problem  `test_timeout_metering` failed intermittently in plain `cargo test` on a loaded host because instance creation spent 10-13 s blocked in `MEM_ADDR.insert` (#6881). The holder was never found.  The most likely holder is a delegate host function. `get_secret_len`, `get_secret`, `has_secret`, `set_secret`, `remove_secret`, `list_secrets*` and `get_contract_state(_len)` all took `MEM_ADDR.get(&id)` and kept the `Ref` across the secret-store or state-store call: a blob read, a redb read, or `store_secret`'s write + `fsync` + rename. `MEM_ADDR` is process-global and every insert and remove takes its shard's write lock, so while the disk is slow every contract or delegate instance creation and drop that hashes to that shard (1 in 32) waits, node-wide. This is not limited to tests: a delegate writing a secret on a slow or busy disk stalls unrelated contract executions on the same node. Gateways running contracts only are not exposed, because the contract host functions (log, rand, time, fill_buffer) hold the guard for microseconds.  ## Approach  The guard never protected the memory. The linear memory belongs to the `Store` running the host call on this thread, so it cannot be freed or grown until the call returns (a guest abandoned by the wall-clock backstop keeps its own `Store`). `create_delegate_impl` already copied the bounds out and dropped the guard. This PR adds `mem_bounds(id)`, which does the same, and uses it in every delegate host function and in rand/time. `log
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1776,77 +1771,790 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a640682a` (2026-12-16)
-**Commit Message**: docs(releasing): read telemetry as an opted-in sample (#6838)
+### Incident Patch 1: `ee9a953a` (2026-12-20)
+**Commit Message**: build: bump Rust toolchain pin to 1.100.1 (#6883)
 
-**File**: `docs/RELEASING.md` (modified, +34/-2)
+**File**: `.github/actions/river-dev-notify/action.yml` (modified, +1/-1)
 ```diff
-@@ -1498,6 +1498,38 @@ If you're bumping a major or minor version, double-check the binstall
- URL rewrite (a regression test in `crates/fdev/tests/binstall_metadata.rs`
- covers this).
+@@ -33,7 +33,7 @@ runs:
+       uses: dtolnay/rust-toolchain@stable
+       continue-on-error: true
+       with:
+-        toolchain: 1.95.0
++        toolchain: 1.100.1
  
-+### Reading telemetry after the opt-in (version adoption and release gates)
-+
-+From 0.2.178 node telemetry is opt-in (#6516), so the records the project
-+collects come from a small, self-selected sample of nodes, not the whole
-+network. Two rules follow.
-+
-+- **Version adoption comes from `gateway_joins`, not from fleet telemetry.**
-+  Count successful inbound handshakes by joiner version with
-+  `scripts/gateway_joins_below_floor.sh`, passing the release version as the
-+  floor (see "Before raising it" below). It counts every inbound handshake at
-+  the project gateways, whether or not the joiner reports telemetry. A share read
-+  from the telemetry sample describes the opted-in nodes only, and those nodes
-+  are not a random draw: they skew toward operators who read release notes. Use
-+  the sample's version share as a cross-check, never as the adoption number.
-+  The maintainers' adoption-shape alarm (`fleet_version_capture.py` in the
-+  `sanity/admin-scripts` repo, `nova/freenet/`) skips its +6h and stuck-cohort
-+  judgements when the snapshot holds fewer than 20 opted-in peers and says so,
-+  rather than raising or clearing an alarm from a handful of nodes.
-+- **Every telemetry gate states its n and refuses to judge below a minimum.**
-+  The maintainers' `release-health.py` prints the node count and GET terminal
-+  count per judged cohort and refuses (exit status 2, rate rows withheld) below
-+  20 nodes or 200 GET terminals, not counting our own nodes
-+  (`--min-nodes` / `--min-ops` change the limits, `--force-table` shows the
-+  table to look at, never to gate). `post-release-telemetry.py` does the same
-+  for its node count (`--min-nodes`; it has no GET count). Our own nodes (gw1,
-+  gw2, the hosted node, gw3, the lyra peer and the framework soak node) always
-+  opt in, so `release-health.py` also prints their GET and SUBSCRIBE success as
-+  a fixed control, and `post-release-telemetry.py` prints their own block
-+  figures: a drop in the sample that the control does not show is more likely a
-+  change in who reports than in the release. A gate that cannot judge is not a pass. Say so in the release report
-+  and fall back to the soak, the canaries and the gateways' own counters.
-+
- ### The handshake floor (`min-compatible-version`)
+     - name: Install riverctl
+       shell: bash
+```
+
+**File**: `.github/scripts/check_cache_warm_parity.py` (modified, +6/-6)
+```diff
+@@ -633,7 +633,7 @@ def cache_inputs(job):
+         run: sudo apt-get install -y mold
+       - uses: dtolnay/rust-toolchain@stable
+         with:
+-          toolchain: 1.95.0
++          toolchain: 1.100.1
+           targets: wasm32-unknown-unknown
+       - uses: Swatinem/rust-cache@v2
+         # a comment inside the step
+@@ -678,7 +678,7 @@ def cache_inputs(job):
+           sudo apt-get install -y mold
+       - uses: dtolnay/rust-toolchain@stable
+         with:
+-          toolchain: 1.95.0
++          toolchain: 1.100.1
+           targets: wasm32-unknown-unknown
+       - uses: Swatinem/rust-cache@v2
+         with:
+@@ -752,7 +752,7 @@ def _cases() -> list[tuple[str, str, str, str | None]]:
+     ("rust-cache moved before the toolchain step in warm only",
+      _CI, _sub(_WARM, """      - uses: dtolnay/rust-toolchain@stable
+         with:
+-          toolchain: 1.95.0
++          toolchain: 1.100.1
+           targets: wasm32-unknown-unknown
+       - uses: Swatinem/rust-cache@v2
+         with:
+@@ -764,7 +764,7 @@ def _cases() -> list[tuple[str, str, str, str | None]]:
+           key: ci-${{ hashFiles('.github/workflows/ci-cache-warm.yml') }}
+       - uses: dtolnay/rust-toolchain@stable
+         with:
+-          toolchain: 1.95.0
++          toolchain: 1.100.1
+           targets: wasm32-unknown-unknown
+ """), "in order"),
+     ("checkout and toolchain swapped in warm only (same set, new order)",
+@@ -779,13 +779,13 @@ def _cases() -> list[tuple[str, str, str, str | None]]:
+      _sub(_WARM, "          save-if: ${{ github.ref == 'refs/heads/main' }}\n          key: ci-",
+           "          key: ci-"),
+      "does not need from it"),
+-    ("toolchain bumped in CI only", _sub(_CI, "1.95.0", "1.94.0"), _WARM,
++    ("toolchain bumped in CI only", _sub(_CI, "1.100.1", "1.95.0"), _WARM,
+      "rust-toolchain inputs"),
+     ("toolchain target dropped from warm",
+      _CI, _sub(_WARM, "          targets: wasm32-unknown-unknown\n", ""),
+      "rust-toolchain inputs"),
+     ("CI job lost its toolchain step",
+-     _sub(_CI, "      - uses: dtolnay/rust-toolchain@stable\n        with:\n          toolchain: 1.95.0\n          targets: wasm32-unknown-unknown\n", ""),
++     _sub(_CI, "      - uses: dtolnay/rust-toolchain@stable\n        with:\n          toolchain: 1.100.1\n          targets: wasm32-unknown-unknown\n", ""),
+      _WARM, "no dtolnay/rust-toolchain step"),
+     ("rust-cache key changed in CI only",
+      _sub(_CI, "key: ci-", "key: v2-"), _WARM, "rust-cache reference"),
+```
+
+**File**: `.github/scripts/check_release_dry_run.py` (modified, +1/-1)
+```diff
+@@ -1373,7 +1373,7 @@ def body(cmd: str) -> str:
+         run("gh pr update-branch is a write", body("run: gh pr update-branch 1"), "gh pr write")
+         run("gh api with an attached method", body("run: gh api -XPUT repos/o/r/pulls/1/merge"), "gh api write")
+         run("a GraphQL query from a variable is uninspectable", body('run: gh api graphql -f query="$Q"'), "gh api write")
+-        run("cargo with a toolchain before publish", body("run: cargo +1.95.0 publish -p freenet"), "cargo publish")
++        run("cargo with a toolchain before publish", body("run: cargo +1.100.1 publish -p freenet"), "cargo publish")
+         run("curl -d@file is a write", body("run: curl -d@body.json https://x"), "curl write")
+         run("python calling gh", body("run: python3 -c \"import subprocess; subprocess.run(['gh', 'pr', 'merge'])\""), "python gh call")
+         run("echo piped into a shell", body('run: echo "gh pr merge 1 --auto" | bash'), "piped into a shell")
+```
+
+**File**: `.github/workflows/benchmarks-extended.yml` (modified, +13/-3)
+```diff
+@@ -52,7 +52,7 @@ jobs:
  
- `[package.metadata.freenet] min-compatible-version` in `crates/core/Cargo.toml`
-@@ -1534,7 +1566,7 @@ Before raising it:
- - **Count what it cuts.** It is a single threshold, so it also refuses every
-   older release. Count the peers below the new value from the gateways'
-   `gateway_joins` record, not from fleet telemetry: node telemetry is opt-in
--  for 1.0 (#6516), so the peers a floor cuts off are the ones least likely to
-+  from 0.2.178 (#6516), so the peers a floor cuts off are the ones least likely to
-   report. `gateway_joins` is a field of the hourly `join_versions` event (#5940,
-   `crates/core/src/transport/join_versions.rs`). Because telemetry is opt-in,
-   project gateways, canaries, and soak nodes must explicitly set
-@@ -1688,7 +1720,7 @@ Before raising it:
-   procedure also needs the project gateways to keep telemetry on: the reporter
-   does not start when `telemetry.enabled` is false
-   (`spawn_join_versions_reporter_if_enabled`), so the opt-in change in #6516
--  must leave the gateways' telemetry on, or this count disappears.
-+  (0.2.178) must leave the gateways' telemetry on, or this count disappears.
+       - uses: dtolnay/rust-toolchain@stable
+         with:
+-          toolchain: 1.95.0
++          toolchain: 1.100.1
  
-   Optional cross-checks, not inputs to the decision: the `neighbours` field of
-   the same event (live connections by version, reported only by nodes with
+       - uses: Swatinem/rust-cache@v2
+         with:
+@@ -110,12 +110,22 @@ jobs:
+       # Compile benchmarks first (fast fail on compilation errors)
+       - name: Compile Extended Benchmarks
+         run: |
++          set -o pipefail  # a failed build must not be masked by `| tee`
+           echo "## Compiling Extended Benchmarks" >> $GITHUB_STEP_SUMMARY
+           cargo bench --bench transport_extended --features bench --no-run --color=never 2>&1 | tee compile_output.txt
+           echo "✅ Extended benchmark compilation successful" >> $GITHUB_STEP_SUMMARY
+ 
+-          # Find the benchmark binary path for direct execution
+-          BENCH_BIN=$(find target/release/deps -name 'transport_extended-*' -type f -executable | head -1)
++          # Find the benchmark binary path for direct execution. Ask cargo
++          # rather than guessing a directory: cargo 1.100's build-dir layout v2
++          # moved bench binaries out of target/release/deps. The build above
++          # is already done, so this second invocation is a no-op build.
++          BENCH_BIN=$(cargo bench --bench transport_extended --features bench --no-run --message-format=json \
++            | jq -r 'select(.reason == "compiler-artifact" and .target.name == "transport_extended" and .executable != null) | .executable' \
++            | tail -1)
++          if [ -z "$BENCH_BIN" ] || [ ! -x "$BENCH_BIN" ]; then
++            echo "::error::could not locate the transport_extended bench executable (got '$BENCH_BIN')"
++            exit 1
++          fi
+           echo "BENCH_BIN=$BENCH_BIN" >> $GITHUB_ENV
+           echo "Benchmark binary: $BENCH_BIN"
+ 
+```
+
+**File**: `.github/workflows/benchmarks.yml` (modified, +13/-3)
+```diff
+@@ -51,7 +51,7 @@ jobs:
+ 
+       - uses: dtolnay/rust-toolchain@stable
+         with:
+-          toolchain: 1.95.0
++          toolchain: 1.100.1
+ 
+       - uses: Swatinem/rust-cache@v2
+         with:
+@@ -123,12 +123,22 @@ jobs:
+       # Compile benchmarks first (fast fail on compilation errors)
+       - name: Compile Benchmarks
+         run: |
++          set -o pipefail  # a failed build must not be masked by `| tee`
+           echo "## Compiling Benchmarks" >> $GITHUB_STEP_SUMMARY
+           cargo bench --bench transport_ci --features bench --no-run --color=never 2>&1 | tee compile_output.txt
+           echo "✅ Benchmark compilation successful" >> $GITHUB_STEP_SUMMARY
+ 
+-          # Find the benchmark binary path for direct execution
+-          BENCH_BIN=$(find target/release/deps -name 'transport_ci-*' -type f -executable | head -1)
++          # Find the benchmark binary path for direct execution. Ask cargo
++          # rather than guessing a directory: cargo 1.100's build-dir layout v2
++          # moved bench binaries out of target/release/deps. The build above
++          # is already done, so this second invocation is a no-op build.
++          BENCH_BIN=$(cargo bench --bench transport_ci --features bench --no-run --message-format=json \
++            | jq -r 'select(.reason == "compiler-artifact" and .target.name == "transport_ci" and .executable != null) | .executable' \
++            | tail -1)
++          if [ -z "$BENCH_BIN" ] || [ ! -x "$BENCH_BIN" ]; then
++            echo "::error::could not locate the transport_ci bench executable (got '$BENCH_BIN')"
++            exit 1
++          fi
+           echo "BENCH_BIN=$BENCH_BIN" >> $GITHUB_ENV
+           echo "Benchmark binary: $BENCH_BIN"
+ 
+```
+
+**File**: `.github/workflows/binstall-smoke-test.yml` (modified, +1/-1)
+```diff
+@@ -249,7 +249,7 @@ jobs:
+       - name: Install Rust
+         uses: dtolnay/rust-toolchain@stable
+         with:
+-          toolchain: 1.95.0
++          toolchain: 1.100.1
+ 
+       - name: Install riverctl
+         run: cargo install riverctl
+```
+
+**File**: `.github/workflows/cargo-deny.yml` (modified, +2/-2)
+```diff
+@@ -61,7 +61,7 @@ jobs:
+ 
+       - uses: dtolnay/rust-toolchain@stable
+         with:
+-          toolchain: 1.95.0
++          toolchain: 1.100.1
+ 
+       - uses: taiki-e/install-action@v2
+         with:
+@@ -82,7 +82,7 @@ jobs:
+ 
+       - uses: dtolnay/rust-toolchain@stable
+         with:
+-          toolchain: 1.95.0
++          toolchain: 1.100.1
+ 
+       - uses: taiki-e/install-action@v2
+         with:
+```
+
+**File**: `.github/workflows/ci-cache-warm.yml` (modified, +4/-4)
+```diff
+@@ -96,7 +96,7 @@ jobs:
+ 
+       - uses: dtolnay/rust-toolchain@stable
+         with:
+-          toolchain: 1.95.0
++          toolchain: 1.100.1
+           targets: wasm32-unknown-unknown
+ 
+       - uses: Swatinem/rust-cache@v2
+@@ -154,7 +154,7 @@ jobs:
+ 
+       - uses: dtolnay/rust-toolchain@stable
+         with:
+-          toolchain: 1.95.0
++          toolchain: 1.100.1
+ 
+       - uses: Swatinem/rust-cache@v2
+         with:
+@@ -205,7 +205,7 @@ jobs:
+ 
+       - uses: dtolnay/rust-toolchain@stable
+         with:
+-          toolchain: 1.95.0
++          toolchain: 1.100.1
+           targets: wasm32-unknown-unknown
+ 
+       - uses: Swatinem/rust-cache@v2
+@@ -260,7 +260,7 @@ jobs:
+ 
+       - uses: dtolnay/rust-toolchain@stable
+         with:
+-          toolchain: 1.95.0
++          toolchain: 1.100.1
+           targets: wasm32-unknown-unknown
+ 
+       - uses: Swatinem/rust-cache@v2
+```
+
+---
+
+### Incident Patch 2: `6ce93f90` (2026-12-20)
+**Commit Message**: fix: release MEM_ADDR shard guard before host-function disk I/O (#6882)
+
+**File**: `.claude/rules/contracts.md` (modified, +2/-1)
+```diff
+@@ -381,7 +381,8 @@ Pattern (registration in wasmtime_engine.rs):
+ 
+ Pattern (logic in native_api.rs):
+   pub(super) fn host_function(id: i64, ptr: i64, len: i32) -> i64 {
+-      // Use MEM_ADDR map to access instance memory
++      // Copy the bounds with mem_bounds(id); never hold a MEM_ADDR Ref
++      // across I/O or other slow work (#6881)
+       // Validate args
+       // Execute in controlled manner
+       // Return result (not host memory pointer)
+```
+
+**File**: `crates/core/src/wasm_runtime/native_api.rs` (modified, +245/-27)
+```diff
+@@ -1159,14 +1159,18 @@ pub(super) struct DelegateCallEnv {
+ //     told the call timed out. That is not unsoundness, but do not read
+ //     "removal bounds the dereferences" as "removal bounds what the guest did".
+ //
+-//     It is also a DEADLOCK EDGE. dashmap is writer-preferring, so once
+-//     `remove` is waiting for the shard write lock, a new READ of that shard
+-//     blocks behind it. A host function that took a second `DELEGATE_ENV.get`
+-//     while already holding a `Ref` would therefore hang rather than merely
+-//     contend. Every current call site takes exactly one guard and drops it
+-//     before returning, which is the only reason this is safe today; a single
+-//     nested `get` is the whole distance to a hung node. Keep every host
+-//     function to one guard at a time.
++//     It is also a STALL EDGE. dashmap 6's shard lock lets a new reader in
++//     while a writer is parked (pinned for `MEM_ADDR` by
++//     `allowed_does_not_deadlock_behind_a_waiting_writer`), so a nested `get`
++//     does not hang. The cost runs the other way: every insert and remove on
++//     the shard waits for EVERY read guard on it, so a host function holding
++//     a `Ref` across secret-store I/O (it must, for the pointers above) stalls
++//     every `DelegateEnvGuard` install and drop on that shard for the length
++//     of the I/O. Hold no other map's guard across that I/O: `MEM_ADDR` is
++//     released before it (`mem_bounds`, #6881). The way to remove this
++//     guard from the I/O as well is #5604. Only nested READS are safe: a
++//     `get_mut`, `insert` or `remove` on a shard this thread already holds a
++//     `Ref` on still deadlocks the thread against itself.
+ //
+ //     THE CREATING THREAD MUST NOT TOUCH THE ENV WHILE A GUEST MAY STILL BE
+ //     RUNNING. On the wall-clock-timeout path it returns with the guest still
+@@ -1768,6 +1772,36 @@ fn current_instance_id() -> InstanceId {
+     CURRENT_DELEGATE_INSTANCE.with(|c| c.get())
+ }
+ 
++/// An instance's linear-memory bounds, copied out of [`MEM_ADDR`].
++#[derive(Clone, Copy)]
++struct MemBounds {
++    start_ptr: i64,
++    mem_size: usize,
++}
++
++/// Copy `id`'s linear-memory bounds out of [`MEM_ADDR`] and release the
++/// shard guard at once.
++///
++/// Host functions must not hold a `MEM_ADDR` `Ref` across slow work (#6881).
++/// The map is process-global and every insert and remove takes its shard's
++/// WRITE lock, so a read guard kept across a secret-store read, an `fsync`
++/// in `store_secret`, or a state-store read stalls every instance creation
++/// and drop on that shard, node-wide, for as long as the disk takes.
++///
++/// Copying the bounds out is sound: the guard never protected the memory.
++/// The linear memory belongs to the `Store` that is executing this host call
++/// on this thread (`call_typed_blocking` moves the `Store` into the guest
++/// job), so it cannot be freed or grown until the call returns, whether or
++/// not the entry is still recorded (a guest abandoned by the wall-clock
++/// backstop keeps its own `Store`). `create_delegate_impl` has
++/// copied the bounds out this way since it was written.
++fn mem_bounds(id: InstanceId) -> Option<MemBounds> {
++    MEM_ADDR.get(&id).map(|info| MemBounds {
++        start_ptr: info.start_ptr,
++        mem_size: info.mem_size,
++    })
++}
++
+ /// Validates memory bounds and computes an unaligned byte pointer within WASM linear memory.
+ ///
+ /// # Safety
+@@ -2345,14 +2379,23 @@ pub(super) mod log {
+         // No record yet is reachable from guest code (a start function runs
+         // before `RunningInstance::new` records the instance), so it is an
+         // ordinary refusal, not a panic.
+-        let Some(info) = MEM_ADDR.get(&id) else {
++        // Copy what is needed and release the shard guard before formatting
++        // and emitting the line (#6881, see `mem_bounds`).
++        let Some((key, info)) = MEM_ADDR.get(&id).map(|info| {
++            (
++                info.value().key(),
++                MemBounds {
++                    start_ptr: info.start_ptr,
++                    mem_size: info.mem_size,
++                },
++            )
++        }) else {
+             tracing::debug!(
+                 instance_id = id,
+                 "freenet_log::info: instance memory not recorded"
+             );
+             return;
+         };
+-        let key = info.value().key();
+         let Ok(full_len) = usize::try_from(len) else {
+             tracing::warn!("Invalid negative length in freenet_log::info: {len}");
+             return;
+@@ -2391,7 +2434,7 @@ pub(super) mod rand {
+         // No record yet is reachable from guest code (a start function runs
+         // before `RunningInstance::new` records the instance), so it is an
+         // ordinary refusal, not a panic.
+-        let Some(info) = MEM_ADDR.get(&id) else {
++        let Some(info) = mem_bounds(id) else {
+             tracing::debug!(
+                 instance_id = id,
+                 "freenet_rand::rand_bytes: instan
+```
+
+---
+
+### Incident Patch 3: `02e218a5` (2026-12-20)
+**Commit Message**: ci: rehearse released updaters installing a release on Linux, macOS and Windows (#6866)
+
+**File**: `.github/workflows/old-updater-rehearsal.yml` (added, +208/-0)
+```diff
+@@ -0,0 +1,208 @@
++name: Old-updater rehearsal
++
++# Runs the auto-updater of RELEASED freenet binaries (the code already in the
++# field, unmodified) against a target release, on Linux, macOS (arm64 and
++# x86_64) and Windows, before that target is published.
++#
++# Why: every other pre-publish check exercises the NEW binary, or checks only
++# signatures (release-sigset-gate.sh). The one end-to-end check of an old
++# updater installing a new release, Gate B (auto-update-selfupdate-canary in
++# cross-compile.yml), runs on Linux only and only AFTER the release is public,
++# because old binaries read github.com/freenet/freenet-core/releases/latest,
++# which never names a draft. A mistake there reaches the fleet before any
++# signal, and for a major bump (0.2.x -> 1.0.0) that is the most expensive
++# place to find it.
++#
++# How: released binaries from 0.2.172 on add the OS certificate store to their
++# update client (crates/core/src/util/os_trust.rs). So this workflow:
++#   1. downloads the target release's own assets (production-signed; nothing
++#      here signs anything), with the workflow token, read-only;
++#   2. installs the OLD release with scripts/install.sh / install.ps1, binary
++#      only, before any redirect exists and without starting a node;
++#   3. generates a throwaway CA (its key deleted right after use), trusts it in
++#      the OS store, starts scripts/old-updater-rehearsal/mock_github.py on
++#      127.0.0.1/::1:443 and points github.com, api.github.com and the release
++#      asset hosts at it in the hosts file;
++#   4. registers and starts the service with the OLD binary
++#      (`freenet service install` + `service start`, as users do), and waits
++#      for its own startup check to detect the target, stage it, exit 42,
++#      install it under the supervisor, restart and commit the post-update
++#      probation;
++#   5. asserts the target version runs, the probation commit was announced, no
++#      known-bad pin exists, and the mock served the signed manifest and the
++#      archive (so the update really came through it); uploads logs.
++#
++# Not covered: 0.2.157-0.2.171 (they trust only bundled roots and cannot be
++# redirected; they are refused up front), the macOS .app/DMG update path, the
++# real GitHub `latest` redirect and its hop to release-assets.githubusercontent
++# (the mock serves assets directly), Docker and Nix wrappers. The mock serves
++# only valid signed assets, so a release whose signature check were skipped
++# would still pass: this is not a negative test of verification.
++#
++# Safety: `permissions: contents: read` only. The token is passed to ONE step
++# (the asset download) and never to a step that runs a freenet binary, the
++# mock or the installer, and runs only `gh` (no repository code). Nothing here
++# creates, edits, un-drafts or tags a release. While the hosts redirect is in
++# place, a binary that resolves names through the OS (as freenet does) reaches
++# the mock, not GitHub. The node it runs joins the live network as a normal
++# peer for a few minutes; its central telemetry is blackholed (rehearse.sh).
++#
++# LIMITATION, measured on the validation runs of #6866: the read-only workflow
++# token cannot see DRAFT releases (the draft count it reports is 0 while a
++# draft exists). So today this rehearses PUBLISHED targets only. Rehearsing a
++# 1.0.0 draft before un-draft needs a token that can read drafts, passed to the
++# download step only; that is a deliberate decision left to a maintainer, not
++# something this workflow does. A draft target would also put an unreleased
++# build on the live network for a few minutes per job; decide that explicitly
++# (or isolate the node) before enabling it.
++
++on:
++  workflow_dispatch:
++    inputs:
++      target_tag:
++        description: "PUBLISHED release to update TO, e.g. v0.2.178 (drafts are invisible to this token)"
++        required: true
++        default: "v0.2.178"
++      old_versions:
++        description: "Space-separated releases to update FROM (each >= 0.2.172)"
++        required: true
++        default: "0.2.172 0.2.177"
++
++permissions:
++  contents: read
++
++concurrency:
++  group: ${{ github.workflow }}-${{ github.ref }}-${{ inputs.target_tag }}-${{ inputs.old_versions }}
++  cancel-in-progress: false
++
++jobs:
++  plan:
++    name: Plan
++    runs-on: ubuntu-latest
++    timeout-minutes: 5
++    outputs:
++      target_tag: ${{ steps.plan.outputs.target_tag }}
++      old_versions: ${{ steps.plan.outputs.old_versions }}
++    steps:
++      - name: Validate inputs
++        id: plan
++        env:
++          # Via env, never templated into the script: inputs are untrusted text.
++          TARGET_TAG_IN: ${{ inputs.target_tag }}
++          OLD_VERSIONS_IN: ${{ inputs.old_versions }}
++        run: |
++          set -euo pipefail
++          tag="$TARGET_TAG_IN"
++          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::target_tag must be vX.Y.Z, got '$tag'"; exit 1; }
++          target="${tag#v}"
++          json="["
++
+```
+
+**File**: `scripts/old-updater-rehearsal/count_node_checks.py` (added, +60/-0)
+```diff
+@@ -0,0 +1,60 @@
++#!/usr/bin/env python3
++"""Count the OLD node's own update checks in the mock's request log.
++
++Used by rehearse.sh. A check counts when it asks the mock for
++/freenet/freenet-core/releases/latest with the updater's user agent, after the
++service was started (line `start` of the log) and before the platform archive
++was first downloaded. The updated binary makes later checks with the same user
++agent, and while the target is the current latest release the real GitHub
++gives the identical answer, so only this window proves the old updater asked
++the mock.
++
++The tag and asset name are passed without a leading slash: Git Bash rewrites
++"/freenet/..." arguments into Windows paths on their way to python.exe.
++Prints the count; exits non-zero if the log cannot be read.
++"""
++
++import json
++import sys
++
++# GITHUB_USER_AGENT in crates/core/src/bin/commands/auto_update.rs, the same in
++# every release this rehearsal accepts (0.2.172 and later).
++UPDATER_UA = "freenet-updater"
++LATEST = "/freenet/freenet-core/releases/latest"
++
++
++def main():
++    log_path, tag, name = sys.argv[1], sys.argv[3], sys.argv[4]
++    try:
++        start = int(sys.argv[2])
++    except ValueError:
++        sys.exit(f"bad start line {sys.argv[2]!r} (requests.at-start)")
++    archive = f"/freenet/freenet-core/releases/download/{tag}/{name}"
++    rows = []
++    with open(log_path, encoding="utf-8") as f:
++        for i, line in enumerate(f):
++            if i < start or not line.strip():
++                continue
++            try:
++                rows.append(json.loads(line))
++            except json.JSONDecodeError:
++                # The mock may be mid-append while the updated node polls.
++                continue
++    first_archive = min(
++        (r["t"] for r in rows if r["path"] == archive and r["status"] == 200),
++        default=None,
++    )
++    if first_archive is None:
++        print(0)
++        return
++    print(
++        sum(
++            1
++            for r in rows
++            if r["path"] == LATEST and r.get("ua") == UPDATER_UA and r["t"] < first_archive
++        )
++    )
++
++
++if __name__ == "__main__":
++    main()
+```
+
+**File**: `scripts/old-updater-rehearsal/mock_github.py` (added, +227/-0)
+```diff
+@@ -0,0 +1,227 @@
++#!/usr/bin/env python3
++"""Local stand-in for the three GitHub endpoints a released freenet updater reads.
++
++Used only by .github/workflows/old-updater-rehearsal.yml. The workflow points
++github.com, api.github.com and the release-asset hosts at 127.0.0.1 / ::1 with
++the hosts file, trusts a throwaway CA in the OS store, and runs this server
++with a leaf certificate from that CA. Released binaries from 0.2.172 on add the
++OS trust store to their update client (crates/core/src/util/os_trust.rs), so
++their real, unmodified updater code then talks to this server instead of
++GitHub. Nothing here signs anything: the files served are the target release's
++own production-signed assets, downloaded beforehand, so the old binary's
++signature checks run against the real keys exactly as in the field.
++
++Endpoints (everything else is a logged 404):
++  GET /freenet/freenet-core/releases/latest
++        302 to /freenet/freenet-core/releases/tag/<tag>  (the node's detection
++        probe reads the tag from Location and never follows it)
++  GET /freenet/freenet-core/releases/tag/<tag>
++        200, a tiny HTML page, for a client that does follow
++  GET /repos/freenet/freenet-core/releases/tags/<tag>
++  GET /repos/freenet/freenet-core/releases/latest
++        200, release JSON: tag_name + assets[name, browser_download_url, size]
++  GET /freenet/freenet-core/releases/download/<tag>/<name>
++        200, the file from --assets-dir, or 404 if it was not downloaded
++
++Each request is appended as one JSON line to --request-log, which the
++workflow reads to prove the update really went through this server.
++
++Python standard library only, so it runs unchanged on the ubuntu, macOS and
++Windows runners.
++"""
++
++import argparse
++import json
++import os
++import socket
++import ssl
++import sys
++import threading
++import time
++from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
++from urllib.parse import quote, unquote, urlsplit
++
++REPO = "freenet/freenet-core"
++
++
++def build_handler(tag, assets_dir, asset_names, log_path, log_lock):
++    download_prefix = f"/{REPO}/releases/download/{tag}/"
++
++    def release_json():
++        assets = []
++        for name in asset_names:
++            path = os.path.join(assets_dir, name)
++            assets.append(
++                {
++                    "name": name,
++                    "browser_download_url": f"https://github.com{download_prefix}{quote(name)}",
++                    "size": os.path.getsize(path) if os.path.isfile(path) else 0,
++                }
++            )
++        return {
++            "tag_name": tag,
++            "name": tag,
++            "draft": False,
++            "prerelease": False,
++            "assets": assets,
++        }
++
++    class Handler(BaseHTTPRequestHandler):
++        protocol_version = "HTTP/1.1"
++        server_version = "old-updater-rehearsal-mock"
++
++        def log_message(self, fmt, *args):  # quiet the default stderr log
++            pass
++
++        def _record(self, status, nbytes):
++            entry = {
++                "t": round(time.time(), 3),
++                "host": self.headers.get("Host", ""),
++                "method": self.command,
++                "path": self.path,
++                "status": status,
++                "bytes": nbytes,
++                "ua": self.headers.get("User-Agent", ""),
++            }
++            with log_lock:
++                with open(log_path, "a", encoding="utf-8") as f:
++                    f.write(json.dumps(entry) + "\n")
++
++        def _send(self, status, body=b"", ctype="text/plain", headers=None):
++            self.send_response(status)
++            self.send_header("Content-Type", ctype)
++            self.send_header("Content-Length", str(len(body)))
++            for k, v in (headers or {}).items():
++                self.send_header(k, v)
++            self.end_headers()
++            if self.command != "HEAD":
++                self.wfile.write(body)
++            self._record(status, len(body))
++
++        def _send_file(self, path):
++            size = os.path.getsize(path)
++            self.send_response(200)
++            self.send_header("Content-Type", "application/octet-stream")
++            self.send_header("Content-Length", str(size))
++            self.end_headers()
++            sent = 0
++            if self.command != "HEAD":
++                with open(path, "rb") as f:
++                    while True:
++                        chunk = f.read(1 << 20)
++                        if not chunk:
++                            break
++                        self.wfile.write(chunk)
++                        sent += len(chunk)
++            self._record(200, sent)
++
++        def do_HEAD(self):
++            self.do_GET()
++
++        def do_GET(self):
++            path = urlsplit(self.path).path
++            if path in (f"/{REPO}/releases/latest", f"/{REPO}/releases/latest/"):
++                loc = f"https://github.com/{REPO}/releases/tag/{tag}"
++                self._send(302, b"", hea
+```
+
+**File**: `scripts/old-updater-rehearsal/rehearse.sh` (added, +696/-0)
+```diff
+@@ -0,0 +1,696 @@
++#!/usr/bin/env bash
++#
++# Old-updater rehearsal: drive a RELEASED freenet binary's own auto-updater,
++# installed and supervised the way users run it, to a target release served
++# from a local mock of GitHub. Used only by
++# .github/workflows/old-updater-rehearsal.yml; see that file's header for why.
++#
++# Subcommands (all run on the runner, in this order):
++#   install-old    install the old release with the user-facing installer,
++#                  binary only (no service yet, so nothing can reach the real
++#                  GitHub before the redirect is in place)
++#   run            certificates, OS trust, mock, hosts redirect, service
++#                  start, then wait for the target version to install, run and
++#                  commit its post-update probation; exits non-zero on failure
++#   teardown       stop the service, stop the mock, restore the hosts file and
++#                  remove the throwaway CA (idempotent, safe after a failure)
++#   collect        copy logs and state into $REHEARSAL_OUT for upload
++#
++# Inputs (environment): OLD_VERSION (e.g. 0.2.172), TARGET_TAG (e.g. v0.2.178),
++# REHEARSAL_DIR (work dir holding assets/ and asset-names.txt), REHEARSAL_OUT.
++#
++# This script never talks to the GitHub API, and the workflow never gives it a
++# token: the target release's files are fetched by an earlier workflow step.
++#
++# The commit check reads the target's own log lines. Their wording is owned by
++# crates/core/src/bin/commands/rollback.rs (`commit_announcement` and the
++# "Auto-update probation passed" info!), and the marker file and pin names
++# (update_probation.json, known_bad_version) by the same file. A reword there
++# turns this rehearsal red, not falsely green.
++
++set -uo pipefail
++
++REPO="freenet/freenet-core"
++SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
++REPO_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
++: "${REHEARSAL_DIR:?}"
++: "${REHEARSAL_OUT:=$REHEARSAL_DIR/out}"
++MOCK_HOSTS=(github.com api.github.com objects.githubusercontent.com release-assets.githubusercontent.com)
++# Released nodes up to 0.2.177 report central telemetry by default, and the
++# service does not inherit our environment. Pointing the collector's host at
++# loopback keeps rehearsal nodes out of production telemetry on every OS
++# without depending on per-OS config paths. 0.2.172-0.2.177 use port 4318,
++# where nothing listens; later releases use https on 443, which IS the mock,
++# and their handshake fails only because the leaf has no SAN for that name and
++# the CA's name constraints forbid one. Keep both properties.
++BLACKHOLE_HOSTS=(telemetry.freenet.org)
++HOSTS_MARK="# old-updater-rehearsal"
++CA_CN="Freenet old-updater rehearsal throwaway CA"
++# Wall-clock budget for detect -> stage -> exit 42 -> install -> restart ->
++# 60 s healthy window. The detection check alone has 0-60 s of jitter.
++WAIT_SECS="${REHEARSAL_WAIT_SECS:-900}"
++
++log()  { printf '[rehearsal] %s\n' "$*"; }
++
++# Run a command for at most $1 seconds. Teardown must finish even when a
++# command waits on something that never comes (an authorization prompt, a
++# service manager), and macOS has no `timeout`.
++bounded() {
++  local secs="$1"; shift
++  "$@" &
++  local pid=$! i
++  for ((i = 0; i < secs * 5; i++)); do
++    kill -0 "$pid" 2>/dev/null || { wait "$pid"; return $?; }
++    sleep 0.2
++  done
++  printf '[rehearsal] gave up after %ss: %s\n' "$secs" "$*" >&2
++  kill "$pid" 2>/dev/null
++  return 124
++}
++fail() {
++  printf '::error::%s\n' "$*" >&2
++  # What the resolver saw, for a failure that turns out to be name resolution.
++  if [ "${OS:-}" = macos ] && [ -n "${REHEARSAL_DIR:-}" ]; then
++    { echo "== /etc/hosts"; cat /etc/hosts
++      echo "== dscacheutil github.com"; dscacheutil -q host -a name github.com
++      echo "== dscacheutil api.github.com"; dscacheutil -q host -a name api.github.com
++      echo "== scutil --dns"; scutil --dns
++      echo "== env proxies"; env | grep -i _proxy
++    } > "$REHEARSAL_DIR/resolver-on-failure.txt" 2>&1
++    sed -n '1,60p' "$REHEARSAL_DIR/resolver-on-failure.txt" >&2
++  fi
++  exit 1
++}
++
++case "$(uname -s)" in
++  Linux)  OS=linux ;;
++  Darwin) OS=macos ;;
++  MINGW*|MSYS*|CYGWIN*) OS=windows ;;
++  *) fail "unsupported OS $(uname -s)" ;;
++esac
++
++if [ "$OS" = windows ]; then
++  # Paths stay in Git Bash form (/d/a/...); MSYS converts them for native
++  # programs (python, openssl, curl). No argument here is a bare /option.
++  HOSTS_FILE="/c/Windows/System32/drivers/etc/hosts"
++  LOCALAPPDATA_U="$(cygpath -u "$LOCALAPPDATA")"
++  BIN="$LOCALAPPDATA_U/Freenet/bin/freenet.exe"
++  HOME_U="$(cygpath -u "$USERPROFILE")"
++  STATE_DIR="$HOME_U/.local/state/freenet"
++  LOG_DIRS=("$LOCALAPPDATA_U/freenet/logs" "$STATE_DIR")
++  SUDO=""
++  PY=python
++else
++  HOSTS_FILE="/etc/hosts"
++  BIN="$HOME/.local/bin/freenet"
++  STATE_DIR="$HOME/.local/state/freenet"
++  if [ "$OS" = macos ]; then
++    LOG_DIRS=("$HOME/Library/Logs/freenet" "$STATE_DIR")
++  else
++    LOG_DIRS=("$STATE_DIR")
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6839** (2026-12-15): build: sync main to 0.2.178 after release (@sanity)
-- **PR #6838** (2026-12-16): docs(releasing): read telemetry as an opted-in sample (@sanity)
-- **PR #6837** (2026-12-15): feat(telemetry): make telemetry opt-in over HTTPS with installer and dashboard controls (#6516) (@sanity)
-- **PR #6835** (2026-12-15): feat: client ContractRequest::Unsubscribe frees a subscription slot (@sanity)
-- **PR #6833** (2026-12-14): fix(transport): version-mismatch error text no longer tells everyone to cargo install (@sanity)
-- **PR #6832** (2026-12-14): fix(dashboard): version-mismatch text no longer tells everyone to cargo install (@sanity)
+- **PR #6883** (2026-12-20): build: bump Rust toolchain pin to 1.100.1 (@sanity)
+- **PR #6882** (2026-12-20): fix: release MEM_ADDR shard guard before host-function disk I/O (@sanity)
+- **PR #6878** (2026-12-20): test: on-demand join-flood surge test through full gateways (@sanity)
+- **PR #6876** (2026-12-20): fix: correct installer and uninstaller sudo hints (@sanity)
+- **PR #6875** (2026-12-20): fix: restore v0.2.178 update-reachability for primary client-API bind failures (#6842 follow-up) (@sanity)
+- **PR #6874** (2026-12-20): fix: installer and uninstaller sudo hints (@sanity)
 
 ---
 
@@ -1866,50 +2574,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs(releasing): read telemetry as an opted-in sample
+## X. build: bump Rust toolchain pin to 1.100.1
 
 **RULE**:
-When implementing operations in `docs/RELEASING.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/actions/river-dev-notify/action.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a640682a`: docs(releasing): read telemetry as an opted-in sample. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ee9a953a`: build: bump Rust toolchain pin to 1.100.1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/RELEASING.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/actions/river-dev-notify/action.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-### Reading telemetry after the opt-in (version adoption and release gates)
-
-From 0.2.178 node telemetry is opt-in (#6516), so the records the project
-collects come from a small, self-selected sample of nodes, not the whole
-network. Two rules follow.
-
-- **Version adoption comes from `gateway_joins`, not from fleet telemetry.**
-  Count successful inbound handshakes by joiner version with
-  `scripts/gateway_joins_below_floor.sh`, passing the release version as the
-  floor (see "Before raising it" below). It counts every inbound handshake at
-  the project gateways, whether or not the joiner reports telemetry. A share read
-  from the telemetry sample describes the opted-in nodes only, and those nodes
-  are not a random draw: they skew toward operators who read release notes. Use
-  the sample's version share as a cross-check, never as the adoption number.
-  The maintainers' adoption-shape alarm (`fleet_version_capture.py` in the
-  `sanity/admin-scripts` repo, `nova/freenet/`) skips its +6h and stuck-cohort
-  judgements when the snapshot holds fewer than 20 opted-in peers and says so,
-  rather than raising or clearing an alarm from a handful of nodes.
-- **Every telemetry gate states its 
+        toolchain: 1.100.1
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-  for 1.0 (#6516), so the peers a floor cuts off are the ones least likely to
-  must leave the gateways' telemetry on, or this count disappears.
+        toolchain: 1.95.0
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a640682a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ee9a953a` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

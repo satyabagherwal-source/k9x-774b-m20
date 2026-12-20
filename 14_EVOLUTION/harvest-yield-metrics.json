@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T20:03:47.968Z",
-  "total_cycles_completed": 19374,
-  "total_learnings_persisted": 19374,
-  "total_rules_promoted": 16402,
+  "last_updated": "2026-12-20T20:35:39.825Z",
+  "total_cycles_completed": 19377,
+  "total_learnings_persisted": 19377,
+  "total_rules_promoted": 16404,
   "history": [
-    {
-      "timestamp": "2026-12-19T18:39:43.157Z",
-      "repository": "infiniflow/infinity",
-      "learningId": "learn-github-infiniflow-infinity",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T18:51:41.948Z",
-      "repository": "intfloat/multilingual-e5-small",
-      "learningId": "learn-huggingface-intfloat-multilingual-e5-small",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T18:51:44.264Z",
-      "repository": "codewhale-hq/Codewhale",
-      "learningId": "learn-github-codewhale-hq-codewhale",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T18:51:48.565Z",
       "repository": "oshai/kotlin-logging",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-20T20:03:47.968Z",
       "repository": "gocd/gocd",
       "learningId": "learn-github-gocd-gocd",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T20:35:26.988Z",
+      "repository": "shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB",
+      "learningId": "learn-huggingface-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3-5-10-6gb",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T20:35:36.744Z",
+      "repository": "goss-org/goss",
+      "learningId": "learn-github-goss-org-goss",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T20:35:39.825Z",
+      "repository": "freenet/freenet-core",
+      "learningId": "learn-github-freenet-freenet-core",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

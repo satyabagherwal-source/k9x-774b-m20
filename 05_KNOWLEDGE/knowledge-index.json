@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-20T20:21:00.998Z",
+  "last_updated": "2026-12-20T20:35:51.209Z",
   "total_verified_learnings": 9376,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38881,
+  "total_items": 38886,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114662,10 +114662,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "repository": "freenet/freenet-core",
-      "source_version": "3e5d06e8",
-      "content_hash": "e01fe6323b7e8cb0f2e6f5769a46563d8b0055d81754c7ca2ff7f76f43efbf86",
+      "source_version": "ee9a953a",
+      "content_hash": "45c76fa0f62e7183bf3a2f4985728a18a520c21996b1b4777b4ee3dc76f2f90e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T13:11:38.385Z"
+      "persisted_at": "2026-12-20T20:35:40.761Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core",
@@ -114674,10 +114674,10 @@
       "relative_path": "08_VERIFICATION/freenet-freenet-core-verification-protocol-empirical-defect-shield-for-freenet-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "3e5d06e8",
-      "content_hash": "5137cb821afacee1d9b2f5d3e14710bc24ec2c5bd85fe6f0c1c81b06e4e4ba00",
+      "source_version": "ee9a953a",
+      "content_hash": "2b0d412d628460c76763784ca4dd5808d67cc0cc36b4aa68837a24280622159e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T13:11:38.767Z"
+      "persisted_at": "2026-12-20T20:35:41.528Z"
     },
     "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674": {
       "item_id": "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674",
@@ -114759,9 +114759,9 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "7d8280a5dc87dca52759da0a94e8f808bd5439e68a6b958f768c8e4010bb25ea",
+      "content_hash": "b5105fe4703e8f0bb655b426835f31b3bd5d54f94421ca83b90aceab7abbcc3a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T13:11:45.558Z"
+      "persisted_at": "2026-12-20T20:35:50.465Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings",
@@ -114771,9 +114771,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for freenet-freenet-core-learnings",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "d6afbcf29aaf1a9d893e82b02441248dca7d92f2860a4519669310d771ee5755",
+      "content_hash": "2102f86d36bd68d60481a248cdbfbbe2a89ed824272f4010116841b29f10fffb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T13:11:45.810Z"
+      "persisted_at": "2026-12-20T20:35:51.209Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -225140,8 +225140,8 @@
       "slug": "freenet-freenet-core",
       "platform": "github",
       "source_url": "https://github.com/freenet/freenet-core",
-      "source_version": "3e5d06e8",
-      "content_hash": "cff62a7f64230d6bf823c7d5129e3e095ee026acfcf83399acbf6c1d15cb9f37",
+      "source_version": "ee9a953a",
+      "content_hash": "e7482346a3c69ee4383aca7fcd5aac5b61de0ad1fa274c964286b49c328c25c1",
       "dossier_path": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "promoted_rules": [
@@ -225699,6 +225699,11 @@
           "number": 15143,
           "title": "restore v0.2.178 update-reachability for primary client-API bind failures (#6842",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15170,
+          "title": "bump Rust toolchain pin to 1.100.1",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -225706,7 +225711,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T13:11:37.220Z",
+      "verified_at": "2026-12-20T20:35:39.338Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -297970,10 +297975,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/freenet-freenet-core-agent-contract-freenet-freenet-core-autonomous-specialist-p.md",
       "title": "Agent Contract: freenet/freenet-core Autonomous Specialist Persona",
       "repository": "freenet/freenet-core",
-      "source_version": "a640682a",
-      "content_hash": "6a21079c4daee7cd5afe315fef76639cb8d1a090f0d1729e27926ccb9db36714",
+      "source_version": "ee9a953a",
+      "content_hash": "0f97aa95a95bce2df4570363c7254b71c0e72dc15f63d93d87c68510808bd6ea",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T05:44:45.766Z"
+      "persisted_at": "2026-12-20T20:35:41.168Z"
     },
     "candidate_directive-show-read-only-wiki-conflict-metadata-in-the-editor": {
       "item_id": "candidate_directive-show-read-only-wiki-conflict-metadata-in-the-editor",
@@ -298033,9 +298038,9 @@
       "title": "Agent Contract: freenet-freenet-core-learnings Autonomous Specialist Persona",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "b33e25bf6fda5fa8e12a26efb1a42fb5df598f373c15e40774f94b141871a54d",
+      "content_hash": "f7414b9bb0df3a59096298781d609c5d96b1b7f472d5dc6737ffa1cacfa228bb",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T17:40:42.737Z"
+      "persisted_at": "2026-12-20T20:35:50.854Z"
     },
     "candidate_directive-react-show-read-only-wiki-conflict-metadata-in-the-editor": {
       "item_id": "candidate_directive-react-show-read-only-wiki-conflict-metadata-in-the-editor",
@@ -402631,8 +402636,8 @@
       "slug": "goss-org-goss",
       "platform": "github",
       "source_url": "https://github.com/goss-org/goss",
-      "source_version": "2862c50c",
-      "content_hash": "270a4ef420a800967d3584bd7993540fb7690c4e925edc672344c5cc63498801",
+      "source_version": "03024d2b",
+      "content_hash": "9f7aba3f6906646c885bd0694e73aded088c1d6cbf754ccc4663fd3c15a2fdb5",
       "dossier_path": "07_PROJECT_LEARNING/goss-org-goss-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/goss-org-goss-learnings.md",
       "promoted_rules": [
@@ -402655,6 +402660,11 @@
           "number": 14091,
           "title": "build(deps): bump github/codeql-action from 4.39.5 to 4.39.6",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15169,
+          "title": "build(deps): bump github/codeql-action from 4.39.6 to 4.39.7",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -402662,7 +402672,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T02:21:40.816Z",
+      "verified_at": "2026-12-20T20:35:36.258Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -402704,10 +402714,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-goss-org-goss-architecture-intelligence-goss-org-goss-core-invariants.md",
       "title": "Architecture Intelligence: goss-org/goss Core Invariants",
       "repository": "goss-org/goss",
-      "source_version": "2862c50c",
-      "content_hash": "503f09ae0c42be40b1acc901509667d1957dfad356881550737ca8b91b74d926",
+      "source_version": "03024d2b",
+      "content_hash": "c29050c6f5141a652f51ca35fd5c09bd068b6867475ffa555c2a23ef7a57cab1",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T02:21:42.251Z"
+      "persisted_at": "2026-12-20T20:35:37.715Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-goss-org-goss": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-goss-org-goss",
@@ -402716,10 +402726,10 @@
       "relative_path": "08_VERIFICATION/goss-org-goss-verification-protocol-empirical-defect-shield-for-goss-org-goss.md",
       "title": "Verification Protocol: Empirical Defect Shield for goss-org/goss",
       "repository": "goss-org/goss",
-      "source_version": "2862c50c",
-      "content_hash": "7c7be7dd2a09193a0077a2da3c2a467b60e4add802008b9bc9fd71a8b2098358",
+      "source_version": "03024d2b",
+      "content_hash": "9bcce9d7c2fc5e6ba1829ce79166f28de58e3e05d78d9917bd011961d3ec9012",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T02:21:42.763Z"
+      "persisted_at": "2026-12-20T20:35:38.318Z"
     },
     "rule-11385": {
       "learning_id": "rule-11385",
@@ -402767,9 +402777,9 @@
       "title": "Architecture Intelligence: goss-org-goss-learnings Core Invariants",
       "repository": "goss-org-goss-learnings",
       "source_version": "HEAD",
-      "content_hash": "3d8c969a8b9d8b675d2dec1d7526b51deedb45aa233dd041279924153d42157c",
+      "content_hash": "6640dcc7229ab8dc3c5c0edfd81eb771feccab39a23127dfe9887532ca588907",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T02:21:53.271Z"
+      "persisted_at": "2026-12-20T20:35:47.956Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-goss-org-goss-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-goss-org-goss-learnings",
@@ -402779,9 +402789,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for goss-org-goss-learnings",
       "repository": "goss-org-goss-learnings",
       "source_version": "HEAD",
-      "content_hash": "57ab84a9a54691061147fc630e7bb058d1ac78fc4cc817e4df74fa261760e3ed",
+      "content_hash": "5dcac5b8f78bdd154cf88de1aa34d6a75df58c4b6352c7561d9dda612f94a034",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T02:21:53.676Z"
+      "persisted_at": "2026-12-20T20:35:48.352Z"
     },
     "rule-11386": {
       "learning_id": "rule-11386",
@@ -505789,7 +505799,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB",
       "source_version": "hf-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3.5-10.6gb",
-      "content_hash": "1ab5e5822fa219db9408e7a5adf4ae91ba417748830ce867ff8cbbf01125ece9",
+      "content_hash": "ae5988934dfe5ec7e7b9d1e8418fa63979115229650fb901ec1767276a5ae345",
       "dossier_path": "07_PROJECT_LEARNING/hf-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3.5-10.6gb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3.5-10.6gb-learnings.md",
       "promoted_rules": [],
@@ -505798,7 +505808,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T03:01:40.871Z",
+      "verified_at": "2026-12-20T20:35:26.507Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -505815,9 +505825,9 @@
       "title": "Research & Knowledge Intelligence: shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB Core Invariants",
       "repository": "shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB",
       "source_version": "hf-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3.5-10.6gb",
-      "content_hash": "0a4f43ff334860b8232bd0e7f735282f18434debb8cc5f812608a3ae9050d853",
+      "content_hash": "eeb65e72bbdedd5da6b11634152f2102c0114d7e80422f531db7e1c3ae20370b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-15T03:01:41.850Z"
+      "persisted_at": "2026-12-20T20:35:27.509Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3",
@@ -505827,9 +505837,9 @@
       "title": "Research & Knowledge Intelligence: hf-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3.5-10.6gb-learnings Core Invariants",
       "repository": "hf-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3.5-10.6gb-learnings",
       "source_version": "HEAD",
-      "content_hash": "0970612f6963f912a6aa95c538c77840b20427ece2f5968f64f477c53644fb0e",
+      "content_hash": "fb910b4c520eaa36b41b5460343cc5d9d0e656b6fdf4372a55a9dcb65eaaea11",
       "domain_letter": "D",
-      "persisted_at": "2026-12-15T03:01:55.976Z"
+      "persisted_at": "2026-12-20T20:35:45.432Z"
     },
     "rule-14093": {
       "learning_id": "rule-14093",
@@ -546023,6 +546033,70 @@
       "content_hash": "03a579b7381491dab824944a5ac9ce37b674cce3164685ca468e7362d4d7f6cb",
       "domain_letter": "D",
       "persisted_at": "2026-12-20T20:04:25.646Z"
+    },
+    "rule-15169": {
+      "learning_id": "rule-15169",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15169,
+      "title": "build(deps): bump github/codeql-action from 4.39.6 to 4.39.7",
+      "source_url": "https://github.com/goss-org/goss",
+      "source_version": "03024d2b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T20:35:36.258Z"
+    },
+    "candidate_directive-build-deps-bump-github-codeql-action-from-4-39-6-to-4-39-7": {
+      "item_id": "candidate_directive-build-deps-bump-github-codeql-action-from-4-39-6-to-4-39-7",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2PXE-build-deps-bump-github-codeql-action-from-4-39-6-to-4-39-7.md",
+      "title": "build(deps): bump github/codeql-action from 4.39.6 to 4.39.7",
+      "repository": "goss-org-goss-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b576da2ba8aa87305506f4b3e0a5a13cc3c43bc7e5f9867a561c7724235b96ea",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-20T20:35:47.522Z"
+    },
+    "rule-15170": {
+      "learning_id": "rule-15170",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15170,
+      "title": "bump Rust toolchain pin to 1.100.1",
+      "source_url": "https://github.com/freenet/freenet-core",
+      "source_version": "ee9a953a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-20T20:35:39.338Z"
+    },
+    "candidate_directive-bump-rust-toolchain-pin-to-1-100-1": {
+      "item_id": "candidate_directive-bump-rust-toolchain-pin-to-1-100-1",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2KDG-bump-rust-toolchain-pin-to-1-100-1.md",
+      "title": "bump Rust toolchain pin to 1.100.1",
+      "repository": "freenet/freenet-core",
+      "source_version": "ee9a953a",
+      "content_hash": "d0644d79327d1391e9961075660eee6d7e770e2058994c2dfdfc5b805677f049",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T20:35:40.326Z"
+    },
+    "candidate_directive-build-bump-rust-toolchain-pin-to-1-100-1": {
+      "item_id": "candidate_directive-build-bump-rust-toolchain-pin-to-1-100-1",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2RV1-build-bump-rust-toolchain-pin-to-1-100-1.md",
+      "title": "build: bump Rust toolchain pin to 1.100.1",
+      "repository": "freenet-freenet-core-learnings",
+      "source_version": "HEAD",
+      "content_hash": "74c9c0270cc01f3ff328ebf977ffc5d011c6adc9b659c0f39e4eb5d345de3570",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-20T20:35:50.030Z"
     }
   },
   "ai-builder-brain": {

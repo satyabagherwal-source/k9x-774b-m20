@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T20:21:00.042Z",
+  "last_updated": "2026-12-20T20:35:50.030Z",
   "directives": [
     {
       "id": "CD-001",
@@ -172729,6 +172729,57 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-65B710-zilencer-fix-500-for-test-notifications-.md",
       "staged_date": "2026-12-20"
+    },
+    {
+      "id": "CD-2PXE",
+      "directive_title": "build(deps): bump github/codeql-action from 4.39.6 to 4.39.7",
+      "source_repo": "goss-org-goss-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-2PXE-build-deps-bump-github-codeql-action-from-4-39-6-to-4-39-7.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-20",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-2KDG",
+      "directive_title": "bump Rust toolchain pin to 1.100.1",
+      "source_repo": "freenet/freenet-core",
+      "source_commit": "ee9a953a",
+      "staged_file": "11_INBOX/candidate-directives/CD-2KDG-bump-rust-toolchain-pin-to-1-100-1.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-20",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-3531C2",
+      "directive_title": "Forensic Learning Record (Deep Inspection): shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3.5-10.6gb",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-3531C2-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-20"
+    },
+    {
+      "id": "CD-REV-EB6769",
+      "directive_title": "build(deps): bump github/codeql-action from 4.39.6 to 4.39.7",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "goss-org-goss",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-EB6769-build-deps-bump-github-codeql-action-fro.md",
+      "staged_date": "2026-12-20"
+    },
+    {
+      "id": "CD-2RV1",
+      "directive_title": "build: bump Rust toolchain pin to 1.100.1",
+      "source_repo": "freenet-freenet-core-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-2RV1-build-bump-rust-toolchain-pin-to-1-100-1.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-20",
+      "domain_letter": "H"
     }
   ]
 }

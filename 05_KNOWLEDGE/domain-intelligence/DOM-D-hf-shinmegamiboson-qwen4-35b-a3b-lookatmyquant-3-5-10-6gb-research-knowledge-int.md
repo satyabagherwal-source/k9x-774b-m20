@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB",
   "source_version": "hf-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3.5-10.6gb",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T03:01:41.849Z",
+  "timestamp": "2026-12-20T20:35:27.508Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3-5-10-6gb",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB](https://huggingface.co/shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB) (Revision: `hf-shinmeg`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T03:01:41.849Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-20T20:35:27.508Z`  
 > **Learning ID**: `learn-huggingface-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3-5-10-6gb`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3.5-10.6gb-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB](https://huggingface.co/shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T03:01:40.104Z  
+> **Harvest Timestamp**: 2026-12-20T20:35:25.791Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 101865 downloads | 336 likes
+- **Stars / Engagement**: 132862 downloads | 468 likes
 
 ---
 

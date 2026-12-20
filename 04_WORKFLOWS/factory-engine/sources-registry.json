@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-20T20:20:52.380Z",
-    "lastVerified": "2026-12-20T20:20:52.380Z",
+    "lastChecked": "2026-12-20T20:35:44.493Z",
+    "lastVerified": "2026-12-20T20:35:44.493Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -245,9 +245,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-20T19:37:53.420Z",
+    "lastChecked": "2026-12-20T20:35:39.019Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-20T19:37:53.420Z"
+    "lastVerified": "2026-12-20T20:35:39.020Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1203,12 +1203,12 @@
     "revisionIdentifier": "7c97739d"
   },
   "clockworklabs-spacetimedb": {
-    "name": "clockworklabs/SpacetimeDB",
+    "name": "SpacetimeDB",
     "officialUrl": "https://github.com/clockworklabs/SpacetimeDB",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-19T13:58:47.566Z",
-    "lastVerified": "2026-12-19T13:58:47.566Z",
+    "lastChecked": "2026-12-20T20:35:35.778Z",
+    "lastVerified": "2026-12-20T20:35:35.778Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-clockworklabs-spacetimedb",
@@ -1217,7 +1217,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "5c35bf8d"
   },
   "hmbown-codewhale": {
     "name": "codewhale-hq/Codewhale",
@@ -1293,14 +1294,14 @@
     "officialUrl": "https://github.com/freenet/freenet-core",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-20T13:11:35.926Z",
-    "lastVerified": "2026-12-20T13:11:35.926Z",
+    "lastChecked": "2026-12-20T20:35:37.392Z",
+    "lastVerified": "2026-12-20T20:35:37.392Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "cff62a7f64230d6bf823c7d5129e3e095ee026acfcf83399acbf6c1d15cb9f37",
+    "contentHash": "e7482346a3c69ee4383aca7fcd5aac5b61de0ad1fa274c964286b49c328c25c1",
     "promotedRulesCount": 1,
-    "recentFixesCount": 5,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -5770,22 +5771,21 @@
     "lastVerified": "2026-12-20T17:59:59.236Z"
   },
   "goss-org-goss": {
-    "name": "goss",
+    "name": "goss-org/goss",
     "officialUrl": "https://github.com/goss-org/goss",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-19T17:27:25.573Z",
-    "lastVerified": "2026-12-19T17:27:25.573Z",
+    "lastChecked": "2026-12-20T20:35:34.554Z",
+    "lastVerified": "2026-12-20T20:35:34.554Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-goss-org-goss",
-    "contentHash": "270a4ef420a800967d3584bd7993540fb7690c4e925edc672344c5cc63498801",
+    "contentHash": "9f7aba3f6906646c885bd0694e73aded088c1d6cbf754ccc4663fd3c15a2fdb5",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "2862c50c"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "apple-foundationdb": {
     "name": "apple/foundationdb",
@@ -6460,9 +6460,9 @@
   "resocoder-flutter-tdd-clean-architecture-course": {
     "name": "flutter-tdd-clean-architecture-course",
     "officialUrl": "https://github.com/ResoCoder/flutter-tdd-clean-architecture-course",
-    "lastChecked": "2026-12-17T09:39:38.700Z",
+    "lastChecked": "2026-12-20T20:35:28.731Z",
     "revisionIdentifier": "6c515614",
-    "lastVerified": "2026-12-17T09:39:38.700Z"
+    "lastVerified": "2026-12-20T20:35:28.731Z"
   },
   "someengineering-fixinventory": {
     "name": "fixinventory",
@@ -7638,9 +7638,9 @@
   "str4d-rage": {
     "name": "rage",
     "officialUrl": "https://github.com/str4d/rage",
-    "lastChecked": "2026-12-19T02:55:51.839Z",
+    "lastChecked": "2026-12-20T20:35:23.229Z",
     "revisionIdentifier": "39ca692d",
-    "lastVerified": "2026-12-19T02:55:51.839Z"
+    "lastVerified": "2026-12-20T20:35:23.229Z"
   },
   "hf-unsloth-embeddinggemma-2-gguf": {
     "name": "unsloth/embeddinggemma-2-GGUF",
@@ -10185,12 +10185,12 @@
     "officialUrl": "https://huggingface.co/shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-15T03:01:40.104Z",
-    "lastVerified": "2026-12-15T03:01:40.104Z",
+    "lastChecked": "2026-12-20T20:35:25.791Z",
+    "lastVerified": "2026-12-20T20:35:25.791Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3-5-10-6gb",
-    "contentHash": "1ab5e5822fa219db9408e7a5adf4ae91ba417748830ce867ff8cbbf01125ece9",
+    "contentHash": "ae5988934dfe5ec7e7b9d1e8418fa63979115229650fb901ec1767276a5ae345",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

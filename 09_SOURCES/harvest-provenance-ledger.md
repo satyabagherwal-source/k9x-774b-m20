@@ -20661,3 +20661,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-jesdga-mistral-5-nano-basalt` | `https://huggingface.co/jesdga/Mistral-5-Nano-Basalt` | `hf-jesdga-` | Multi-dimensional audit evidence | 2026-12-20T20:03:35.541Z |
 | `learn-github-gocd-gocd` | `https://github.com/gocd/gocd` | `76a1cc84` | Multi-dimensional audit evidence | 2026-12-20T20:03:47.962Z |
 | `learn-dom-d-b52e2b73` | `project://hf-jesdga-mistral-5-nano-basalt` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-jesdga-mistral-5-nano-basalt-learnings.md` | 2026-12-20T20:04:24.943Z |
+| `learn-huggingface-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3-5-10-6gb` | `https://huggingface.co/shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB` | `hf-shinmeg` | Multi-dimensional audit evidence | 2026-12-20T20:35:26.970Z |
+| `learn-github-goss-org-goss` | `https://github.com/goss-org/goss` | `03024d2b` | Multi-dimensional audit evidence | 2026-12-20T20:35:36.735Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `ee9a953a` | Multi-dimensional audit evidence | 2026-12-20T20:35:39.817Z |
