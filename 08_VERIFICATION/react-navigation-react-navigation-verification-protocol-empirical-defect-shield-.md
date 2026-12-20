@@ -4,22 +4,22 @@
 {
   "source_repository": "react-navigation/react-navigation",
   "source_url": "https://github.com/react-navigation/react-navigation",
-  "source_version": "0b5a6f12",
+  "source_version": "addc528e",
   "license": "PERMISSIVE_OPEN_SOURCE",
-  "timestamp": "2026-12-16T16:38:18.872Z",
+  "timestamp": "2026-12-20T01:22:41.333Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-react-navigation-react-navigation",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [react-navigation/react-navigation](https://github.com/react-navigation/react-navigation) (Revision: `0b5a6f12`).  
-> **License**: PERMISSIVE_OPEN_SOURCE | **Timestamp**: `2026-12-16T16:38:18.872Z`  
+> **Provenance**: Harvested from [react-navigation/react-navigation](https://github.com/react-navigation/react-navigation) (Revision: `addc528e`).  
+> **License**: PERMISSIVE_OPEN_SOURCE | **Timestamp**: `2026-12-20T01:22:41.333Z`  
 > **Learning ID**: `learn-github-react-navigation-react-navigation`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `react-navigation/react-navigation` (Commit: `0b5a6f12`)
+- **Target Repository**: `react-navigation/react-navigation` (Commit: `addc528e`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/react-navigation-react-navigation-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/react-navigation/react-navigation](https://github.com/react-navigation/react-navigation))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T16:38:16.960Z  
+> **Harvest Timestamp**: 2026-12-20T01:22:39.138Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Routing and navigation for React Native and Web apps
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 24543 stars
+- **Stars / Engagement**: 24546 stars
 
 ---
 
@@ -193,7 +193,7 @@ export function useTabBarHeight() {
 
   if (layout === undefined) {
     throw new Error(
-      "Couldn't find the bottom tab bar height. Are you inside a screen in Bottom Tab Navigator?"
+      "Couldn't find the tab bar height. Are you inside a screen in Bottom Tab Navigator?"
     );
   }
 
@@ -592,11 +592,11 @@ export function BaseNavigationContainer<ParamList extends {} = RootParamList>({
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #13369** (2026-12-19): **[Stack, iOS] Previous screen stays offset by 30% after changing NavigationContainer direction and going back**
+  *Symptoms*: ### Current behavior  With the default iOS transition in the JavaScript stack, changing `NavigationContainer`’s `direction` while a screen is open leaves the previous screen displaced after `goBack()`. Its header disappears and controls can end up outside the viewport. The blank strip covers 30% of the screen on the left when switching to RTL and on the right when switching back to LTR.  The [three-screen Expo example](https://github.com/fwdillema/stack-rtl-repro/blob/main/App.js) changes only the layout direction. All text stays in English. No language library, native RTL override or swipe gesture is needed.  1. Run the example in portrait on iOS with the workaround off. 2. Tap **Open settings**, then **Choose language**. 3. Tap **Switch to RTL**, wait for the layout to settle, then tap **Return to settings**. 4. Observe the missing header and displaced content. The teal borders mark the screen edges. 5. Tap **Choose language**, **Switch to LTR**, then **Return to settings**. The offset reverses. 6. Reload, tap **Enable workaround** on Home and repeat steps 2–5.  These screenshots show Settings after the return animation completes in the same build.  | Switch | Default stack | With workaround | | --- | --- | --- | | LTR → RTL | ![Shifted right](https://raw.githubusercontent.com/fwdillema/stack-rtl-repro/ab738ea01d513396af5ae324138428201ee7cbb6/screenshots/ltr-to-rtl-before.png) | ![Full-width RTL settings](https://raw.githubusercontent.com/fwdillema/stack-rtl-repro/ab738ea01
+
 - **Issue #13363** (2026-12-12): **Android: copyMaterialFonts fails when @react-navigation/native is a link into an isolated install's store (Windows)**
   *Symptoms*: ### Current behavior  My app installs with Bun's isolated linker (`bun install --linker isolated`) on Windows, and its Android build stops while Gradle configures `:react-navigation_native`. There the app's `node_modules/@react-navigation/native` is a link into Bun's store, and `@react-navigation/material-symbols` sits beside the real folder in the store, not in the app's `node_modules`.  `copyMaterialFonts` ([android/build.gradle L77-L90](https://github.com/react-navigation/react-navigation/blob/d54e2d1d8c02b5faf090c21d8c78b98075cddfa7/packages/native/android/build.gradle#L77-L90)) looks for the package in two folders taken from `projectDir.canonicalFile`, finds neither, then runs `node --print "require.resolve('@react-navigation/material-symbols/package.json')"` in `projectDir`, and `node` exits 1:  ```text […] node_modules/@react-navigation/native -> ..\.bun\@react-navigation+native@8.0.0-alpha.51\node_modules\@react-navigation\native node_modules/@react-navigation/material-symbols: absent Build file 'ReproducerApp\node_modules\@react-navigation\native\android\build.gradle' line: 85 * What went wrong: > Could not create task ':react-navigation_native:copyMaterialFonts'.    > Process 'command 'node'' finished with non-zero exit value 1 BUILD FAILED in 23s […] ```  To reproduce, clone the reproducer and run `bash reproduce.sh` on Windows (it needs Node, Yarn 1, Bun, a JDK and the Android SDK). It configures the app's Android build (`./gradlew :app:assembleDebug --dry-run`) o
-
-- **Issue #13358** (2026-12-05): **Stack: no way to skip restoring focus to the previous input when going back**
-  *Symptoms*: ### Current behavior  Since 7.12.2 ("restore focused input after going back in stack"), when a screen comes back into focus, the stack focuses the text input that was focused when the user left the screen.  That's right when the user simply goes back. But there's no way to skip it when the screen knows the user has moved on. A common case is a form that opens a picker on another screen:  1. Focus the "Street" input. 2. Press a button that pushes a country picker. 3. Pick a country. The picker pops back and passes the result in params. 4. The form wants to keep the keyboard hidden (or focus the next field).  The stack focuses "Street" again and opens the keyboard. Calling `Keyboard.dismiss()` when the params arrive doesn't help, because the input isn't focused yet at that moment, and the stack focuses it right after.  The only way to avoid it is `keyboardHandlingEnabled: false`. But that's set per screen, not per navigation, and it also stops dismissing the keyboard when navigating away.  https://github.com/user-attachments/assets/d9532c88-bb19-4fd3-b832-d411c30cb8e6  ### Expected behavior  A way to skip the focus restore for a single navigation. For example, a hook that returns a function the screen can call when it receives the picker result.  If the user goes back without picking anything, the input should still be focused again as it is now.  ### Reproduction  https://github.com/Bardiamist/react-navigation/tree/repro/stack-focus-restore  It's this repo's example app with o
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -613,439 +613,135 @@ export function BaseNavigationContainer<ParamList extends {} = RootParamList>({
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `981a63bc` (2026-12-13)
-**Commit Message**: fix: improve tvOS, macOS and windows compatibility
+### Incident Patch 1: `e63f8b6c` (2026-12-19)
+**Commit Message**: fix: prevent hanging symbolicate requests from blocking devtools events
 
-**File**: `packages/bottom-tabs/src/views/BottomTabBar.tsx` (modified, +1/-0)
+**File**: `packages/devtools/src/useDevToolsBase.tsx` (modified, +13/-7)
 ```diff
-@@ -130,6 +130,7 @@ const isCompact = ({
-   if (
-     Platform.OS === 'ios' &&
-     !Platform.isPad &&
-+    !Platform.isTV &&
-     isLandscape &&
-     horizontalLabels
-   ) {
-```
-
-**File**: `packages/drawer/src/types.tsx` (modified, +2/-2)
-```diff
-@@ -179,13 +179,13 @@ export type DrawerNavigationOptions = HeaderOptions & {
-   /**
-    * Whether you can use swipe gestures to open or close the drawer.
-    * Defaults to `true`.
--   * Not supported on Web.
-+   * Not supported on Web and Windows.
-    */
-   swipeEnabled?: boolean | undefined;
+@@ -75,11 +75,18 @@ export function useDevToolsBase(
  
-   /**
-    * How far from the edge of the screen the swipe gesture should activate.
--   * Not supported on Web.
-+   * Not supported on Web and Windows.
-    */
-   swipeEdgeWidth?: number | undefined;
- 
-```
-
-**File**: `packages/drawer/src/views/DrawerView.tsx` (modified, +1/-3)
-```diff
-@@ -147,9 +147,7 @@ function DrawerViewBase({
-     configureGestureHandler,
-     keyboardDismissMode,
-     swipeEdgeWidth,
--    swipeEnabled = Platform.OS !== 'web' &&
--      Platform.OS !== 'windows' &&
--      Platform.OS !== 'macos',
-+    swipeEnabled,
-     swipeMinDistance,
-     overlayStyle,
-     overlayAccessibilityLabel,
-```
-
-**File**: `packages/elements/src/Color.tsx` (modified, +104/-31)
-```diff
-@@ -1,6 +1,6 @@
- import { type ColorValue, Platform } from 'react-native';
- 
--import { DynamicColorIOS, PlatformColor } from './PlatformColor';
-+import { DynamicColor, PlatformColor } from './PlatformColor';
- 
- type ColorType = {
-   alpha(amount: number): ColorType;
-@@ -28,9 +28,9 @@ export function Color(value: ColorValue): ColorType | undefined {
-   return undefined;
- }
- 
--Color.foreground = (color: ColorValue): ColorValue => {
--  const value: unknown = color;
-+Color.foreground = (color: ColorValue): ColorValue => foreground(color);
- 
-+function foreground(value: unknown): ColorValue {
-   if (typeof value === 'object' && value != null) {
-     // Special case for Android platform colors
-     // Available colors: https://developer.android.com/reference/android/R.color
-@@ -42,64 +42,90 @@ Color.foreground = (color: ColorValue): ColorValue => {
-       typeof value.resource_paths[0] === 'string'
-     ) {
-       const name = value.resource_paths[0].replace('@android:color/', '');
--      const foreground = ANDROID_COLOR_MAP[name];
-+      const color = ANDROID_COLOR_MAP[name];
- 
--      if (foreground != null) {
--        return PlatformColor(`@android:color/${foreground}`);
-+      if (color != null) {
-+        return PlatformColor(`@android:color/${color}`);
-       }
-     }
- 
--    // Special case for iOS platform colors
-+    // Special case for iOS and macOS platform colors
-     if (
--      Platform.OS === 'ios' &&
-+      (Platform.OS === 'ios' || Platform.OS === 'macos') &&
-       PlatformColor &&
-       'semantic' in value &&
-       Array.isArray(value.semantic) &&
-       typeof value.semantic[0] === 'string'
-     ) {
-       const name = value.semantic[0];
- 
--      const foreground = IOS_COLOR_MAP[name];
-+      const color =
-+        Platform.OS === 'macos'
-+          ? MACOS_COLOR_MAP[name.replace(/Color$/, '')]
-+          : IOS_COLOR_MAP[name];
- 
--      if (foreground != null) {
--        return foreground === 'white' || foreground === 'black'
--          ? foreground
--          : PlatformColor(foreground);
-+      if (color != null) {
-+        return color === 'white' || color === 'black'
-+          ? color
-+          : PlatformColor(color);
-       }
-     }
- 
--    // Special case for iOS dynamic colors
-+    // Special case for Windows platform colors
-     if (
--      Platform.OS === 'ios' &&
--      DynamicColorIOS &&
-+      Platform.OS === 'windows' &&
-+      PlatformColor &&
-+      'windowsbrush' in value &&
-+      Array.isArray(value.windowsbrush) &&
-+      typeof value.windowsbrush[0] === 'string'
-+    ) {
-+      const color = WINDOWS_COLOR_MAP[value.windowsbrush[0]];
+     try {
+       const url = new URL(urlMatch[0]);
 +
-+      if (color != null) {
-+        return PlatformColor(color);
-+      }
-+    }
++      const controller = new AbortController();
 +
-+    // Special case for iOS and macOS dynamic colors
-+    if (
-+      (Platform.OS === 'ios' || Platform.OS === 'macos') &&
-+      DynamicColor &&
-       'dynamic' in value &&
-       typeof value.dynamic === 'object' &&
-       value.dynamic != null &&
-       'light' in value.dynamic &&
--      typeof value.dynamic.light === 'string' &&
--      'dark' in value.dynamic &&
--      typeof value.dynamic.dark === 'string'
-+      'dark' in value.dynamic
-     ) {
--      const lightForeground = Color.foreground(value.dynamic.light);
--      const darkForeground = Color.foreground(value.dynamic.dark);
++      // Use a timeout instead of `AbortSignal.timeout` for older React Native versions
++      setTimeout(() => controller.abort(), 10000);
++
+       const result: StackResult = await fetch(
+         `${url.protocol}//${url.host}/symbolicate`,
+         {
+           method: 'POST',
+           body: JSON.stringify({ stack: frames }),
++          signal: controller.signal,
+         }
+       ).then((res) => res.json());
+ 
+@@ -115,6 +122,11 @@ export function useDevToolsBase(
+   const pendingPromiseRef = React.useRef<Promise<void>>(Promise.resolve());
+ 
+   const send = React.useCallback((data: ResultData) => {
++    const symbolicated =
++      'stack' in data && data.stack
++        ? symbolicate(data.stack).catch(() => undefined)
++        : undefined;
++
+     // We need to make sure that our callbacks executed in the same order
+     // So we add check if the last promise is settled before sending the next one
+     pendingPromiseRef.current = pendingPromiseRef.current
+@@ -124,13 +136,7 @@ export function useDevToolsBase(
+       .then(async () => {
+         // eslint-disable-next-line promise/always-return
+         if ('stack' in data && data.stack) {
+-          let stack: string | undefined;
 -
--      if (lightForeground && darkForeground) {
--        return DynamicColorIOS({
--          light: lightForeground,
--          dark: darkForeground,
--        });
--      }
-+      const { dynamic } = value;
-+
-+      const light = foreground(dynamic.light);
-+      const dark = foreground(dynamic.dark);
-+
-+      // macOS treats missing high contrast colors as transparent
-+      // So we fall back to the regular foreground colors for them
-+      return DynamicColor({
-+        light,
-+        dark,
-+        highContrastLight:
-+          'highContrastLight' in dynamic && dynamic.highContrastLight != null
-+            ? foreground(dynamic.highContrastLight)
-+            : light,
-+        highContrastDark:
-+          'highContrastDark' in dynamic && dynamic.highContrastDark != null
-+            ? foreground(dynamic.highContrastDark)
-+            : dark,
-+      });
-     }
--  } else if (typeof color === 'string') {
--    const parsed = parse(color);
-+  } else if (typeof value === 'string') {
-+    const parsed = parse(value);
+-          try {
+-            stack = await symbolicate(data.stack);
+-          } catch (err) {
+-            // Ignore errors from symbolicate
+-          }
++          const stack = await symbolicated;
  
-     if (parsed && isLight(parsed)) {
-       return darken(parsed, 0.71).string();
-     }
-   }
- 
-   return '#fff';
--};
-+}
- 
- function build(parsed: ParsedColor): ColorType {
-   function alpha(amount: number): ColorType;
-@@ -766,3 +792,50 @@ const IOS_COLOR_MAP: Record<string, string> = {
-   systemGray5: 'label',
-   systemGray6: 'label',
- };
-+
-+const MACOS_COLOR_MAP: Record<string, string> = {
-+  windowBackground: 'labelColor',
-+  underPageBackground: 'labelColor',
-+  textBackground: 'textColor',
-+  alternatingEvenContentBackground: 'labelColor',
-+  alternatingOddContentBackground: 'labelColor',
-+
-+  control: 'controlTextColor',
-+  controlBackground: 'controlTextCo
+           callbackRef.current({ ...data, stack });
+         } else {
 ```
 
-**File**: `packages/elements/src/Container.native.tsx` (added, +58/-0)
-```diff
-@@ -0,0 +1,58 @@
-+import * as React from 'react';
-+import { codegenNativeCommands, Platform, View } from 'react-native';
-+
-+// eslint-disable-next-line import-x/extensions
-+import type { Props } from './Container.tsx';
-+
-+const TVCommands = codegenNativeCommands<{
-+  setDestinations: (
-+    viewRef: React.ComponentRef<typeof View>,
-+    destinations: number[]
-+  ) => void;
-+}>({
-+  supportedCommands: ['setDestinations'],
-+});
-+
-+export function Container({ ref, inert, children, style }: Props) {
-+  const viewRef = React.useRef<React.ComponentRef<typeof View>>(null);
-+
-+  const onRef = React.useCallback(
-+    (node: React.ComponentRef<typeof View> | null) => {
-+      viewRef.current = node;
-+
-+      if (typeof ref === 'function') {
-+        return ref(node);
-+      } else if (ref != null) {
-+        ref.current = node;
-+      }
-+    },
-+    [ref]
-+  );
-+
-+  // FIXME: The tvOS focus engine ignores `aria-hidden` and `pointerEvents`.
-+  // `autoFocus` adds a focus guide, a trick to make the subtree unfocusable.
-+  // `TVFocusGuideView` uses the same trick for `focusable={false}`:
-+  // https://github.com/react-native-tvos/react-native-tvos/blob/v0.88.1-0/packages/react-native/Libraries/Components/TV/TVFocusGuideView.js#L158
-+  // But changing `autoFocus` only takes effect on layout or a native command,
-+  // So we send `setDestinations([])` to make `react-native-tvos` apply it.
-+  React.useEffect(() => {
-+    if (Platform.OS === 'ios' && Platform.isTV && viewRef.current != null) {
-+      TVCommands.setDestinations(viewRef.current, []);
-+    }
-+  }, [inert]);
-+
-+  return (
-+    <View
-+      ref={onRef}
-+      aria-hidden={inert}
-+      style={[{ pointerEvents: inert ? 'none' : 'box-none' }, style]}
-+      collapsable={false}
-+      // @ts-expect-error: `autoFocus` only exists for `react-native-tvos`
-+      autoFocus={
-+        Platform.OS === 'ios' && Platform.isTV && inert ? true : undefined
-+      }
-+    >
-+      {children}
-+    </View>
-+  );
-+}
-```
+---
 
-**File**: `packages/elements/src/Container.tsx` (modified, +19/-32)
+### Incident Patch 2: `238ae95a` (2026-12-17)
+**Commit Message**: fix: avoid keeping previous descriptors alive in development (#13366)
+
+Memory leak: on unoptimized Hermes (dev builds), each time a route's
+descriptor is rebuilt, it retains a reference to the previous descriptor
+so it builds up a chain of old descriptors and their elements: `render`
+(created inside the `reduce` callback holding `previous`) -> `previous`
+-> previous descriptor and its `render` and so on. Optimized Hermes
+keeps only `element`, so release builds aren't affected.
+
+**File**: `packages/core/src/useDescriptors.tsx` (modified, +3/-3)
 ```diff
-@@ -1,5 +1,5 @@
- import * as React from 'react';
--import { Platform, View, type ViewStyle } from 'react-native';
-+import type { View, ViewStyle } from 'react-native';
- 
- export type Props = {
-   ref?: React.Ref<HTMLDivElement | React.ComponentRef<typeof View>> | undefined;
-@@ -14,42 +14,29 @@ export type Props = {
+@@ -50,6 +50,8 @@ export type ScreenConfigWithParent<
+   >;
  };
  
- export function Container({ ref, inert, children, style }: Props) {
--  if (Platform.OS === 'web') {
--    const { backgroundColor, flex, ...rest } = style ?? {};
--
--    return (
--      <div
--        ref={ref as React.Ref<HTMLDivElement> | undefined}
--        inert={inert}
--        aria-hidden={inert}
--        style={{
--          ...DEFAULT_STYLE,
--          // FIXME: A numeric flex shorthand uses a percentage basis in browsers.
--          // With nested containers, it slows down layout in Safari on iOS 27.
--          // So we explicitly set it to `0` without percentage, which renders 0px.
--          ...(flex !== undefined && flex > 0
--            ? { flexGrow: flex, flexShrink: 1, flexBasis: 0 }
--            : { flex }),
--          ...rest,
--          backgroundColor:
--            // In practice we only get string on web instead of OpaqueValue
--            typeof backgroundColor === 'string' ? backgroundColor : undefined,
--        }}
--      >
--        {children}
--      </div>
--    );
--  }
-+  const { backgroundColor, flex, ...rest } = style ?? {};
- 
-   return (
--    <View
--      ref={ref as React.Ref<React.ComponentRef<typeof View>> | undefined}
-+    <div
-+      ref={ref as React.Ref<HTMLDivElement> | undefined}
-+      inert={inert}
-       aria-hidden={inert}
--      style={[{ pointerEvents: inert ? 'none' : 'box-none' }, style]}
--      collapsable={false}
-+      style={{
-+        ...DEFAULT_STYLE,
-+        // FIXME: A numeric flex shorthand uses a percentage basis in browsers.
-+        // With nested containers, it slows down layout in Safari on iOS 27.
-+        // So we explicitly set it to `0` without percentage, which renders 0px.
-+        ...(flex !== undefined && flex > 0
-+          ? { flexGrow: flex, flexShrink: 1, flexBasis: 0 }
-+          : { flex }),
-+        ...rest,
-+        backgroundColor:
-+          // In practice we only get string on web instead of OpaqueValue
-+          typeof backgroundColor === 'string' ? backgroundColor : undefined,
-+      }}
-     >
-       {children}
--    </View>
-+    </div>
-   );
- }
++const createRender = (element: React.JSX.Element) => () => element;
++
+ type ScreenLayout<ScreenOptions extends {}> = (props: {
+   route: RouteProp<ParamListBase, string>;
+   options: ScreenOptions;
+@@ -398,9 +400,7 @@ export function useDescriptors<
+     const descriptor = {
+       route,
+       navigation,
+-      render() {
+-        return element;
+-      },
++      render: createRender(element),
+       options: customOptions,
+     };
  
 ```
 
-**File**: `packages/elements/src/Header/Header.tsx` (modified, +6/-2)
-```diff
-@@ -63,7 +63,7 @@ type Props = HeaderOptions & {
- 
- const STATUS_BAR_OFFSET = Platform.select({
-   // The top inset on iOS is a bit less than the status bar height
--  ios: -7,
-+  ios: Platform.isTV ? 0 : -7,
-   default: 0,
- });
- 
-@@ -86,7 +86,10 @@ const warnIfHeaderStylesDefined = (styles: Record<string, any>) => {
- const useNativeDriver = Platform.OS !== 'web';
- 
- const isLiquidGlassPhone =
--  Platform.OS === 'ios' && !Platform.isPad && isLiquidGlassSupported;
-+  Platform.OS === 'ios' &&
-+  !Platform.isPad &&
-+  !Platform.isTV &&
-+  isLiquidGlassSupported;
- 
- export function Header(props: Props) {
-   const insets = useSafeAreaInsets();
-@@ -122,6 +125,7 @@ export function Header(props: Props) {
-     headerRightContainerStyle: rightContainerStyle,
-     headerTitleContainerStyle: titleContainerStyle,
-     headerBackButtonDisplayMode = Platform.OS !== 'ios' ||
-+    Platform.isTV ||
-     isLiquidGlassSupported
-       ? 'minimal'
-       : 'default',
-```
+---
 
-**File**: `packages/elements/src/Header/getDefaultHeaderHeight.tsx` (modified, +16/-13)
+### Incident Patch 3: `835b509b` (2026-12-18)
+**Commit Message**: fix: reset inactive stack card gestures when layout direction changes
+
+**File**: `packages/stack/src/views/Stack/CardStack.tsx` (modified, +11/-2)
 ```diff
-@@ -15,22 +15,24 @@ export function getDefaultHeaderHeight({
-   topInset: number;
- }): number {
-   if (Platform.OS === 'ios' && isLiquidGlassSupported) {
--    let topSpacing;
-+    let topSpacing = topInset;
+@@ -374,12 +374,21 @@ export class CardStack extends React.Component<Props, State> {
+       const descriptor = props.descriptors[curr.key];
+       const { animation } = descriptor?.options || {};
  
-     if (Platform.isPad) {
-       // iPad shows the status bar in landscape as well
-       // And native navigation bars use a smaller margin above the buttons in sheets
--      topSpacing = modalPresentation ? 10 : topInset;
--    } else if (landscape) {
--      // The status bar is hidden in landscape
--      // But native navigation bars still leave space above the buttons
--      topSpacing = 24;
--    } else if (modalPresentation) {
--      // Sheets don't overlap the status bar
--      // So native navigation bars use the standard margin above the buttons
--      topSpacing = 16;
--    } else {
--      topSpacing = topInset;
-+      if (modalPresentation) {
-+        topSpacing = 10;
-+      }
-+    } else if (!Platform.isTV) {
-+      if (landscape) {
-+        // The status bar is hidden in landscape
-+        // But native navigation bars still leave space above the buttons
-+        topSpacing = 24;
-+      } else if (modalPresentation) {
-+        // Sheets don't overlap the status bar
-+        // So native navigation bars use the standard margin above the buttons
-+        topSpacing = 16;
-+      }
-     }
- 
-     if (topSpacing === 0) {
-@@ -43,7 +45,8 @@ export function getDefaultHeaderHeight({
-   let headerHeight;
- 
-   // On models with Dynamic Island the status bar height is smaller than the safe area top inset.
--  const hasDynamicIsland = Platform.OS === 'ios' && topInset > 50;
-+  const hasDynamicIsland =
-+    Platform.OS === 'ios' && !Platform.isTV && topInset > 50;
-   const statusBarHeight = Math.max(
-     topInset - (hasDynamicIsland ? 5 + 1 / PixelRatio.get() : 0),
-     0
++      const isInactive = isInactiveRoute(curr, props.routes);
++
++      // Recreate gesture for preloaded or retained screens when the direction changes
++      // So the animation can start from the correct distance for the new direction
++      const gesture =
++        isInactive && props.direction !== state.direction
++          ? undefined
++          : state.gestures[curr.key];
++
+       acc[curr.key] =
+-        state.gestures[curr.key] ||
++        gesture ||
+         new Animated.Value(
+           (props.openingRouteKeys.includes(curr.key) &&
+             getAnimationEnabled(animation)) ||
+-            isInactiveRoute(curr, props.routes)
++            isInactive
+             ? getDistanceFromOptions(
+                 state.layout,
+                 descriptor?.options,
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #13372** (2026-12-19): fix: end tab view pager spring once the slide settles on web (@KJ21-ENG)
+- **PR #13366** (2026-12-17): fix: avoid keeping previous descriptors alive in development (@yhpark)
 - **PR #13365** (2026-12-13): feat: add support for swiftpm (@satya164)
 - **PR #13364** (closed): fix: resolve real package path in Android copyMaterialFonts (@kodespire)
 - **PR #13361** (2026-12-13): perf: derive route configs once per navigator children (@ziagrosvenor)
 - **PR #13360** (closed): [web][drawer] fix: hide drawer overlay on web when closed (@creambyemute)
-- **PR #13359** (closed): feat(stack): add usePreventFocusRestore hook (@Bardiamist)
-- **PR #13357** (2026-12-05): fix: keep bottom tabs transition running when a tab's state updates during it (@akysil)
 
 ---
 
@@ -1065,31 +761,49 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. improve tvOS, macOS and windows compatibility
+## X. prevent hanging symbolicate requests from blocking devtools events
 
 **RULE**:
-When implementing operations in `packages/bottom-tabs/src/views/BottomTabBar.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react-navigation/react-navigation. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/devtools/src/useDevToolsBase.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react-navigation/react-navigation. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `981a63bc`: improve tvOS, macOS and windows compatibility. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e63f8b6c`: prevent hanging symbolicate requests from blocking devtools events. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/bottom-tabs/src/views/BottomTabBar.tsx`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/devtools/src/useDevToolsBase.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-    !Platform.isTV &&
+
+      const controller = new AbortController();
+
+      // Use a timeout instead of `AbortSignal.timeout` for older React Native versions
+      setTimeout(() => controller.abort(), 10000);
+
+          signal: controller.signal,
+    const symbolicated =
+      'stack' in data && data.stack
+        ? symbolicate(data.stack).catch(() => undefined)
+        : undefined;
+
+          const stack = await symbolicated;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+          let stack: string | undefined;
+
+          try {
+            stack = await symbolicate(data.stack);
+          } catch (err) {
+            // Ignore errors from symbolicate
+          }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `981a63bc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e63f8b6c` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

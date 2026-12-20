@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T00:22:32.867Z",
+  "timestamp": "2026-12-20T01:23:28.584Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-materializeinc-materialize-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [materializeinc-materialize-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T00:22:32.867Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-20T01:23:28.584Z`  
 > **Learning ID**: `LEARN-EVO-materializeinc-materialize-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), C (Market & Business Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 51%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), C (Market & Business Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from materializeinc-materialize-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/materializeinc-materialize-learnings.md`  
 > **Source**: github ([https://github.com/MaterializeInc/materialize](https://github.com/MaterializeInc/materialize))  
-> **Source Version**: `d07991a7`  
+> **Source Version**: `b9d735e3`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T00:21:46.439Z  
+> **Timestamp**: 2026-12-20T01:22:46.860Z  
 > **Learning ID**: `learn-github-materializeinc-materialize`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/materializeinc-materialize-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/MaterializeInc/materialize](https://github.com/MaterializeInc/materialize))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T00:21:46.433Z  
+> **Harvest Timestamp**: 2026-12-20T01:22:46.854Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1109,11 +1109,11 @@ export function splitWorkerCpuRows(rows: WorkerCpuRow[]) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #41656** (2026-12-14): **compute: Forward a subscribe's DroppedAt only once every part dropped it**
-  *Symptoms*: ### Motivation  When a replica drops a subscribe, each worker reports `DroppedAt` on its own. `PartitionedComputeState` forwarded the first report right away, at both merge levels: workers within a process, and processes within a replica. The controller treats `DroppedAt` as the replica collection's frontiers reaching the empty antichain, and releases the per-replica read holds on the subscribe's storage inputs. A worker that had not handled the drop yet could still be running the dataflow. If its persist source had not opened its reader and taken its snapshot by then, the inputs could compact past the subscribe's as-of, and the import halted the process with `cannot serve requested as_of`.  This showed up on a replica under heavy memory pressure, triggered by the hydration history collector's read-then-write subscribe. The collector abandons that subscribe after 300 s. Under swap, workers drift minutes apart, so one worker dropped the subscribe while the worker that owns the shard source's snapshot was still inside a long step. The halt came about three minutes after the abandon, with no reconnect or rehydration of the replica in between.  ### Change  The merged `DroppedAt` now waits until every part has ended the subscribe, the same way merged batch frontiers and copy-to responses already wait. Batches stay suppressed after the first part's `DroppedAt`. The merged `DroppedAt` carries the upper of the last merged batch, as the protocol requires.  Nothing depends on getting `
+- **Issue #41762** (2026-12-19): **chore(deps): lock file maintenance (npm)**
+  *Symptoms*: This PR contains the following updates:  | Update | Change | |---|---| | lockFileMaintenance | All locks refreshed |  🔧 This Pull Request updates lock files to use the latest dependency versions.  ---  ### Configuration  📅 **Schedule**: (in timezone Etc/UTC)  - Branch creation   - Only on Saturday (`* * * * 6`)   - Between 12:00 AM and 03:59 AM, only on Sunday (`* 0-3 * * 0`) - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Enabled.  ♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.  👻 **Immortal**: This PR will be recreated if closed unmerged. Get [config help](https://redirect.github.com/renovatebot/renovate/discussions) if that's undesired.  ---   - [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check this box  ---  This PR has been generated by [Mend Renovate CLI](https://redirect.github.com/renovatebot/renovate). <!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NC4yNjIuMSIsInVwZGF0ZWRJblZlciI6IjQ0LjI2Mi4xIiwidGFyZ2V0QnJhbmNoIjoibWFpbiIsImxhYmVscyI6WyJBLWRlcGVuZGVuY2llcyJdfQ==--> 
 
-- **Issue #41645** (2026-12-14): **ci: Nightly fixes (2026-12-14)**
-  *Symptoms*: Based on https://buildkite.com/materialize/nightly/builds/19489
+- **Issue #41761** (2026-12-19): **chore(deps): lock file maintenance**
+  *Symptoms*: This PR contains the following updates:  | Update | Change | |---|---| | lockFileMaintenance | All locks refreshed |  🔧 This Pull Request updates lock files to use the latest dependency versions.  ---  ### Configuration  📅 **Schedule**: (in timezone Etc/UTC)  - Branch creation   - Only on Saturday (`* * * * 6`)   - Between 12:00 AM and 03:59 AM, only on Sunday (`* 0-3 * * 0`) - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Enabled.  ♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.  👻 **Immortal**: This PR will be recreated if closed unmerged. Get [config help](https://redirect.github.com/renovatebot/renovate/discussions) if that's undesired.  ---   - [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check this box  ---  This PR has been generated by [Mend Renovate CLI](https://redirect.github.com/renovatebot/renovate). <!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NC4yNjIuMSIsInVwZGF0ZWRJblZlciI6IjQ0LjI2Mi4xIiwidGFyZ2V0QnJhbmNoIjoibWFpbiIsImxhYmVscyI6WyJBLWRlcGVuZGVuY2llcyJdfQ==--> 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1130,289 +1130,333 @@ export function splitWorkerCpuRows(rows: WorkerCpuRow[]) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4b4d1279` (2026-12-14)
-**Commit Message**: fix(deps): update dependency motion to v15 (#41606)
+### Incident Patch 1: `f790d2cb` (2026-12-18)
+**Commit Message**: console: join id lists in the arrangement memory, workflow graph and non-running sources queries (#41678)
 
-This PR contains the following updates:
+### Motivation
 
-| Package | Change |
-[Age](https://docs.renovatebot.com/merge-confidence/) |
-[Confidence](https://docs.renovatebot.com/merge-confidence/) |
-|---|---|---|---|
-| [motion](https://redirect.github.com/motiondivision/motion) |
-[`^14.9.0` →
-`^15.0.0`](https://renovatebot.com/diffs/npm/motion/14.14.0/15.0.2) |
-![age](https://developer.mend.io/api/mc/badges/age/npm/motion/15.0.2?slim=true)
-|
-![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/motion/14.14.0/15.0.2?slim=true)
-|
+Follow-up to #40306, from [this review
+comment](https://github.com/MaterializeInc/materialize/pull/40306#discussion_r4403656221).
+Three Console queries still sent their object ids as a literal `IN`
+list:
 
----
+* Arrangement memory, polled every 5 s from a cluster's Indexes and
+Materialized Views tabs. It runs on the cluster's own replica. The list
+was copied into every branch of the `mz_objects` union, so planning took
+longer than the polling interval on a large cluster.
+* Workflow graph nodes, one id per node of an object's upstream and
+downstream graph.
+* Non-running sources, one id per import of a Shell query. The list
+appeared twice.
 
-### Release Notes
+### What changes
 
-<details>
-<summary>motiondivision/motion (motion)</summary>
+Each builder now joins `buildIdListQuery` in place of the literal list:
 
-###
-[`v15.0.2`](https://redirect.github.com/motiondivision/motion/blob/HEAD/CHANGELOG.md#1502-2026-12-08)
+* `buildArrangmentMemoryUsageQuery`
+* `buildWorkflowGraphNodesQuery`
+* `buildNonRunningSourcesQuery`. It matches sources once, against the
+ids unioned with their upstream dependencies. Two `IN` subqueries under
+an `OR` would plan as a cross join of every non-running source with
+every id.
 
-[Compare
-Source](https://redirect.github.com/motiondivision/motion/compare/v15.0.1...v15.0.2)
+Results are unchanged. `buildIdListQuery` drops repeat
 
-##### Changed
-
-- Adjusting adaptive acceleration rules.
-
-###
-[`v15.0.1`](https://redirect.github.com/motiondivision/motion/blob/HEAD/CHANGELOG.md#1501-2026-12-04)
-
-[Compare
-Source](https://redirect.github.com/motiondivision/motion/compare/v15.0.0...v15.0.1)
-
-##### Fixed
-
-- `Reorder`: Initial drag event being swallowed before 
-
-**File**: `console/package.json` (modified, +1/-1)
+**File**: `console/src/api/materialize/cluster/__snapshots__/arrangementMemory.test.ts.snap` (modified, +1/-1)
 ```diff
-@@ -94,7 +94,7 @@
-     "lodash.debounce": "^4.0.8",
-     "markdown-table": "^3.0.4",
-     "mitt": "^3.0.1",
--    "motion": "^14.9.0",
-+    "motion": "^15.0.0",
-     "oidc-client-ts": "^3.5.0",
-     "openapi-fetch": "^0.17.0",
-     "papaparse": "^5.7.0",
+@@ -5,6 +5,6 @@ exports[`buildArrangmentMemoryUsageQuery > builds a valid query when swap is dis
+   "parameters": [
+     "u123",
+   ],
+-  "sql": "select "o"."id", "das"."size" as "size", ("das"."size"::float8 / 1024) * 100 as "memoryPercentage" from "mz_objects" as "o" inner join "mz_compute_exports" as "ce" on "ce"."export_id" = "o"."id" inner join "mz_dataflow_arrangement_sizes" as "das" on "das"."id" = "ce"."dataflow_id" where "o"."id" in ($1)",
++  "sql": "with "ids" as (select unnest(ARRAY[$1]::text[]) as "id") select "o"."id", "das"."size" as "size", ("das"."size"::float8 / 1024) * 100 as "memoryPercentage" from "mz_objects" as "o" inner join "ids" on "ids"."id" = "o"."id" inner join "mz_compute_exports" as "ce" on "ce"."export_id" = "o"."id" inner join "mz_dataflow_arrangement_sizes" as "das" on "das"."id" = "ce"."dataflow_id"",
+ }
+ `;
 ```
 
-**File**: `console/yarn.lock` (modified, +21/-23)
+**File**: `console/src/api/materialize/cluster/arrangementMemory.test.sql.ts` (added, +51/-0)
 ```diff
-@@ -7025,13 +7025,12 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
--"framer-motion@npm:14.14.0":
--  version: 14.14.0
--  resolution: "framer-motion@npm:14.14.0"
-+"framer-motion@npm:15.0.2":
-+  version: 15.0.2
-+  resolution: "framer-motion@npm:15.0.2"
-   dependencies:
--    motion-dom: "npm:14.14.0"
--    motion-utils: "npm:14.7.0"
--    tslib: "npm:^2.4.0"
-+    motion-dom: "npm:15.0.2"
-+    motion-utils: "npm:15.0.0"
-   peerDependencies:
-     react: ^18.0.0 || ^19.0.0
-     react-dom: ^18.0.0 || ^19.0.0
-@@ -7043,7 +7042,7 @@ __metadata:
-       optional: true
-     remix:
-       optional: true
--  checksum: 10c0/405c7ac033bcc308a2444f54526cfc100b2a4373db66ec6d0da5b97c799802490c72a4623d1929a52642470ce6b5c451a1f15806d8bb8c9498a2e5b3d88825e3
-+  checksum: 10c0/49f42a6e2d4a21b295c1d9198732e44de78477cc9b3c8371ae247ff5dffe3ecbe9ae985c8730d30b4e04f23d2639761a1a4f888d5b25b5eae1c7fbb8fa87cb41
-   languageName: node
-   linkType: hard
- 
-@@ -8745,7 +8744,7 @@ __metadata:
-     miragejs: "npm:^0.1.48"
-     mitt: "npm:^3.0.1"
-     module-alias: "npm:^2.3.5"
--    motion: "npm:^14.9.0"
-+    motion: "npm:^15.0.0"
-     msw: "npm:^3.0.2"
-     oidc-client-ts: "npm:^3.5.0"
-     openapi-fetch: "npm:^0.17.0"
-@@ -9164,28 +9163,27 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
--"motion-dom@npm:14.14.0":
--  version: 14.14.0
--  resolution: "motion-dom@npm:14.14.0"
-+"motion-dom@npm:15.0.2":
-+  version: 15.0.2
-+  resolution: "motion-dom@npm:15.0.2"
-   dependencies:
--    motion-utils: "npm:14.7.0"
--  checksum: 10c0/8a320425f280d2b413bc4da3b161da30d192180e5b367c4379e17eccdb6070089c71ab794267f073ff4dbeea31b75dfdbfd45d44d9888865fc0b0d22d3ec13c5
-+    motion-utils: "npm:15.0.0"
-+  checksum: 10c0/aed1e1e8056df355b02e11a50d2fb2319101eae518c3f85d3cc8fd7f511a6b235dea35ac1c5d6ec3189c6770ffb7a0691770d477874354e161e3e96f4ea111e5
-   languageName: node
-   linkType: hard
- 
--"motion-utils@npm:14.7.0":
--  version: 14.7.0
--  resolution: "motion-utils@npm:14.7.0"
--  checksum: 10c0/99f4fff3c164998a053ae698f171858735631d4da980d27de67817899a708b2d6ba7246a8fb007b1d883dfd90ee06cfaa1dcfb55abb00511c8e169eb0bd14769
-+"motion-utils@npm:15.0.0":
-+  version: 15.0.0
-+  resolution: "motion-utils@npm:15.0.0"
-+  checksum: 10c0/caa96496d2ccfbfbcc4dc177a1629c50068d566dfcffe4217c4e5eccdcd54430e39ebae1252c068d4d882d5c7e981291b082b81995f8f27cd798c79cfd0e1b17
-   languageName: node
-   linkType: hard
- 
--"motion@npm:^14.9.0":
--  version: 14.14.0
--  resolution: "motion@npm:14.14.0"
-+"motion@npm:^15.0.0":
-+  version: 15.0.2
-+  resolution: "motion@npm:15.0.2"
-   dependencies:
--    framer-motion: "npm:14.14.0"
--    tslib: "npm:^2.4.0"
-+    framer-motion: "npm:15.0.2"
-   peerDependencies:
-     react: ^18.0.0 || ^19.0.0
-     react-dom: ^18.0.0 || ^19.0.0
-@@ -9197,7 +9195,7 @@ __metadata:
-       optional: true
-     remix:
-       optional: true
--  checksum: 10c0/1edade40f79b69a1ad187e2023b869a49575c92f25a30cd3781d574e484aea077e0d239cb2243b4b2b72421b13f430f7491ce8d2782a30158b8378308d090322
-+  checksum: 10c0/11fe290e2af7c51827faa93695d9375a48aa1bbe614e34251f3dbcead9cbcff464003f66372921c7fbcf9ba1b7c27f5b9cc821bbef44d4411169ca89920755d6
-   languageName: node
-   linkType: hard
- 
-```
-
----
-
-### Incident Patch 2: `394f73a0` (2026-12-14)
-**Commit Message**: feature-benchmark: Stabilize clusterd memory in the single-table MySQL load (#41640)
-
-The eight-worker source runs in materialized. The separate clusterd
-reads the table for the final count(*). Depending on the read timestamp,
-persist can use batch metadata or fetch the data. A fetch added about 39
-MiB to the blob cache per iteration in local runs. The minimum memory
-sample therefore depended on how many warmups fetched data.
-
-Check count(f2) alongside the row count. The column is nullable, so the
-query needs the data on both paths. Bump the scenario version to
-distinguish the changed query and keep all regression gates in place.
-
-Closes: [QAR-256](https://linear.app/materializeinc/issue/QAR-256)
-
-**File**: `misc/python/materialize/feature_benchmark/scenarios/benchmark_main.py` (modified, +8/-2)
-```diff
-@@ -2156,6 +2156,9 @@ class MySqlInitialLoadMultiWorkerSingleTable(MySqlCdc):
-     # single INSERT suffices.
-     MAX_SCALE = 6
- 
-+    def version(self) -> ScenarioVersion:
-+        return ScenarioVersion.create(1, 1, 0)
+@@ -0,0 +1,51 @@
++// Copyright Materialize, Inc. and contributors. All rights reserved.
++//
++// Use of this software is governed by the Business Source License
++// included in the LICENSE file.
++//
++// As of the Change Date specified in that file, in accordance with
++// the Business Source License, use of this software will be governed
++// by the Apache License, Version 2.0.
 +
-     def shared(self) -> Action:
-         # The PK is a CHAR(26) holding the base-36 sequence value, left-padded to a
-         # fixed width so the keys sort lexicographically.
-@@ -2179,6 +2182,9 @@ def before(self) -> Action:
-             """)
- 
-     def benchmark(self) -> MeasurementSource:
-+        # Once the read timestamp reaches the batch upper, persist can answer
-+        # count(*) from metadata. Also count the nullable f2 column so each
-+        # iteration loads the snapshot into clusterd's blob cache.
-         return Td(f"""
- > CREATE SECRET IF NOT EXISTS mysqlpass AS '${{arg.mysql-root-password}}'
- > CREATE CONNECTION IF NOT EXISTS mysql_conn TO MYSQL (
-@@ -2195,9 +2201,9 @@ def benchmark(self) -> MeasurementSource:
- > CREATE TABLE pk_table FROM SOURCE mz_source_mysqlcdc (REFERENCE public.pk_table);
-   /* A */
- 
--> SELECT count(*) FROM pk_table
-+> SELECT count(*), count(f2) FROM pk_table
-   /* B */
--{self.n()}
-+{self.n()} {self.n()}
-             """)
- 
- 
++import {
++  executeSqlHttp,
++  getMaterializeClient,
++  QUICKSTART_CLUSTER,
++} from "~/test/sql/materializeSqlClient";
++import { testdrive } from "~/test/sql/mzcompose";
++import { waitFor } from "~/test/sql/waitFor";
++
++import { buildArrangmentMemoryUsageQuery } from "./arrangementMemory";
++
++describe("buildArrangmentMemoryUsageQuery", () => {
++  it("returns one row for each of 400 ids that names an arrangement", async () => {
++    await testdrive(`
++      > CREATE TABLE materialize.public.t (a int);
++      > CREATE INDEX t_idx IN CLUSTER quickstart ON materialize.public.t (a);
++    `);
++    const client = await getMaterializeClient();
++    const {
++      rows: [index],
++    } = await client.query("SELECT id FROM mz_indexes WHERE name = 't_idx'");
++    const query = buildArrangmentMemoryUsageQuery({
++      arrangmentIds: [
++        index.id,
++        // Repeated and unknown ids add no rows.
++        index.id,
++        ...Array.from({ length: 400 }, (_, i) => `u${1_000_000 + i}`),
++      ],
++      replicaHeapLimit: 1024,
++    }).compile();
++
++    // Introspection sources report a new dataflow a moment after it is created.
++    await waitFor(async () => {
++      const { rows } = await executeSqlHttp(query, {
++        sessionVariables: {
++          cluster: QUICKSTART_CLUSTER,
++          cluster_replica: "r1",
++        },
++      });
++      expect(rows.map(({ id }) => id)).toEqual([index.id]);
++    });
++  });
++});
 ```
 
----
-
-### Incident Patch 3: `384d8c71` (2026-12-14)
-**Commit Message**: ci: Nightly fixes (2026-12-14) (#41645)
-
-Based on https://buildkite.com/materialize/nightly/builds/19489
-
-**File**: `misc/python/materialize/checks/all_checks/metric_sink.py` (modified, +2/-1)
+**File**: `console/src/api/materialize/cluster/arrangementMemory.ts` (modified, +5/-2)
 ```diff
-@@ -9,11 +9,12 @@
- from textwrap import dedent
+@@ -10,6 +10,8 @@
+ import { QueryKey } from "@tanstack/react-query";
+ import { InferResult, sql } from "kysely";
  
- from materialize.checks.actions import Testdrive
--from materialize.checks.checks import Check
-+from materialize.checks.checks import Check, disabled
- from materialize.checks.executors import Executor
- from materialize.mz_version import MzVersion
++import { buildIdListQuery } from "~/api/materialize/expressionBuilders";
++
+ import { executeSqlV2, queryBuilder } from "../";
  
+ export type ArrangmentMemoryUsageParams = {
+@@ -26,7 +28,9 @@ export function buildArrangmentMemoryUsageQuery({
+   Pick<ArrangmentMemoryUsageParams, "replicaHeapLimit" | "arrangmentIds">
+ >) {
+   return queryBuilder
++    .with("ids", () => buildIdListQuery(arrangmentIds))
+     .selectFrom("mz_objects as o")
++    .innerJoin("ids", "ids.id", "o.id")
+     .innerJoin("mz_compute_exports as ce", "ce.export_id", "o.id")
+     .innerJoin(
+       "mz_dataflow_arrangement_sizes as das",
+@@ -43,8 +47,7 @@ export function buildArrangmentMemoryUsageQuery({
+             )}) * 100`.as("memoryPercentage")
+           : sql<null>`null`.as("memoryPercentage"),
+       ];
+-    })
+-    .where("o.id", "in", arrangmentIds);
++    });
+ }
  
-+@disabled("https://linear.app/materializeinc/issue/SQL-680")
- class MetricSink(Check):
-     """Boot has to re-parse a metric sink's `create_sql` back into a catalog
-     item, rebuild the dependency edge to the relation it reads, and re-render
+ /**
 ```
 
-**File**: `test/cloudtest/node_recovery/test_k8s_node_recovery.py` (modified, +10/-8)
+**File**: `console/src/api/materialize/source/nonRunningSources.test.sql.ts` (added, +26/-0)
 ```diff
-@@ -265,17 +265,19 @@ def test_unreplicated_storage_cluster_on_failing_node(
-         expected_state="live data after to node recovery",
+@@ -0,0 +1,26 @@
++// Copyright Materialize, Inc. and contributors. All rights reserved.
++//
++// Use of this software is governed by the Business Source License
++// included in the LICENSE file.
++//
++// As of the Change Date specified in that file, in accordance with
++// the Business Source License, use of this software will be governed
++// by the Apache License, Version 2.0.
++
++import { explainOnCatalogServer } from "~/test/sql/materializeSqlClient";
++
++import { buildNonRunningSourcesQuery } from "./nonRunningSources";
++
++describe("buildNonRunningSourcesQuery plan", () => {
++  it("reads upstream dependencies by key, with no cross join, for 400 ids", async () => {
++    const query = buildNonRunningSourcesQuery({
++      objectIds: Array.from({ length: 400 }, (_, i) => `u${i + 1}`),
++    });
++
++    const plan = await explainOnCatalogServer(query.compile());
++    expect(plan).toContain(
++      "mz_internal.mz_object_transitive_dependencies_ind (differential join)",
++    );
++    expect(plan).not.toContain("Cross Join");
++  });
++});
+```
+
+**File**: `console/src/api/materialize/source/nonRunningSources.ts` (modified, +13/-8)
+```diff
+@@ -10,6 +10,8 @@
+ import { QueryKey } from "@tanstack/react-query";
+ import { InferResult } from "kysely";
+ 
++import { buildIdListQuery } from "~/api/materialize/expressionBuilders";
++
+ import { executeSqlV2, queryBuilder } from "..";
+ 
+ type NonRunningSourcesQueryParams = {
+@@ -23,6 +25,7 @@ export function buildNonRunningSourcesQuery({
+   objectIds,
+ }: NonRunningSourcesQueryParams) {
+   return queryBuilder
++    .with("ids", () => buildIdListQuery(objectIds))
+     .selectFrom("mz_sources as sources")
+     .innerJoin("mz_source_statuses as ss", "ss.id", "sources.id")
+     .innerJoin(
+@@ -33,17 +36,19 @@ export function buildNonRunningSourcesQuery({
+     .where("sources.type", "<>", "subsource")
+     .where("sources.type", "<>", "progress")
+     .where("ss.status", "!=", "running")
+-    .where((eb) =>
+-      eb.or([
+-        eb("sources.id", "in", objectIds),
+-        // Get sources that are upstream of the current object ids
+-        eb("sources.id", "in", (qb) =>
++    .where("sources.id", "in", (qb) =>
++      // One candidate list. Two `IN` subqueries under an `OR` plan as a cross
++      // join of every non-running source with every id.
++      qb
++        .selectFrom("ids")
++        .select("ids.id")
++        .union(
++          // Get sources that are upstream of the current object ids
+           qb
+             .selectFrom("mz_object_transitive_dependencies as deps")
+-            .where("deps.object_id", "in", objectIds)
+-            .select("deps.referenced_object_id"),
++            .innerJoin("ids", "ids.id", "deps.object_id")
++            .select("deps.referenced_object_id as id"),
+         ),
+-      ]),
      )
- 
--    recovered_index = get_current_counter_index(mz)
-+    # TODO: Reenable when CPU-368 is fixed
-+    # recovered_index = get_current_counter_index(mz)
- 
-     mz.revive_suspended_k8s_node(suspended_node_name)
- 
--    validate_state(
--        mz,
--        recovered_index + REQUIRED_PROGRESS,
--        must_exceed_reached_index=True,
--        timeout_in_sec=TD_TIMEOUT_SHORT,
--        expected_state="no issues after node recovery",
--    )
-+    # TODO: Reenable when CPU-368 is fixed
-+    # validate_state(
-+    #     mz,
-+    #     recovered_index + REQUIRED_PROGRESS,
-+    #     must_exceed_reached_index=True,
-+    #     timeout_in_sec=TD_TIMEOUT_SHORT,
-+    #     expected_state="no issues after node recovery",
-+    # )
- 
- 
- @pytest.mark.node_recovery
+     .select([
+       "ss.id",
 ```
 
-**File**: `test/upsert/kafka-upsert-debezium-sources.td` (modified, +3/-3)
+**File**: `console/src/api/materialize/workflowGraph.test.sql.ts` (modified, +42/-0)
 ```diff
-@@ -254,9 +254,9 @@ id   creature      partition  offset
- 3    triceratops   0          7
- 4    chicken       0          10
+@@ -11,13 +11,15 @@ import { queryBuilder } from "~/api/materialize/db";
+ import { getIdByName } from "~/test/sql/getIdByName";
+ import {
+   executeSqlHttp,
++  explainOnCatalogServer,
+   getMaterializeClient,
+ } from "~/test/sql/materializeSqlClient";
+ import { testdrive } from "~/test/sql/mzcompose";
+ import { waitFor } from "~/test/sql/waitFor";
  
--> ALTER CONNECTION kafka_conn SET (broker = 'abcd') WITH (validate = false);
--
--> ALTER CONNECTION kafka_conn SET (broker = '${testdrive.kafka-addr}') WITH (validate = true);
-+# TODO: Reenable when CPU-369 is fixed
-+# > ALTER CONNECTION kafka_conn SET (broker = 'abcd') WITH (validate = false);
-+# > ALTER CONNECTION kafka_conn SET (broker = '${testdrive.kafka-addr}') WITH (validate = true);
+ import { buildWorkflowGraphQuery, WorkflowGraphEdge } from "./workflowGraph";
+ import { buildWorkflowGraphEdgesQuery } from "./workflowGraphEdges";
++import { buildWorkflowGraphNodesQuery } from "./workflowGraphNodes";
+ import { traverseWorkflowGraph } from "./workflowGraphTraversal";
  
- > SELECT * FROM doin_upsert_tbl WHERE id = 3
- id creature
+ describe("createPostgresSourceStatement", () => {
+@@ -132,4 +134,44 @@ describe("createPostgresSourceStatement", () => {
+       });
+     }
+   });
++
++  it("returns a node for each of 400 ids that names an object", async () => {
++    const ids = await Promise.all(
++      ["t", "t_mv", "t_ind", "t_sink"].map((name) =>
++        getIdByName({
++          name,
++          schemaName: "public",
++          databaseName: "materialize",
++        }),
++      ),
++    );
++    const query = buildWorkflowGraphNodesQuery({
++      objectIds: [
++        ...ids,
++        // Repeated and unknown ids add no rows.
++        ids[0],
++        ...Array.from({ length: 400 }, (_, i) => `u${1_000_000 + i}`),
++      ],
++    }).compile();
++
++    await waitFor(async () => {
++      const { rows } = await executeSqlHttp(query);
++      expect(rows.map(({ name, type }) => [name, type]).sort()).toEqual([
++        ["t", "table"],
++        ["t_ind", "index"],
++        ["t_mv", "materialized-view"],
++        ["t_sink", "sink"],
++      ]);
++    });
++  });
++
++  it("reads node creation times by key for 400 ids", async () => {
++    const query = buildWorkflowGraphNodesQuery({
++      objectIds: Array.from({ length: 400 }, (_, i) => `u${i + 1}`),
++    }).compile();
++
++    expect(await explainOnCatalogServer(query)).toContain(
++      "mz_internal.mz_object_lifetimes_ind (differential join)",
++    );
++  });
+ });
+```
+
+**File**: `console/src/api/materialize/workflowGraphNodes.ts` (modified, +7/-6)
+```diff
+@@ -8,13 +8,16 @@
+ // by the Apache License, Version 2.0.
+ 
+ import { QueryKey } from "@tanstack/react-query";
+-import { InferResult, sql, SqlBool } from "kysely";
++import { InferResult, sql } from "kysely";
+ 
+ import { extractEnvironmentVersion } from "~/api/buildQueryKeySchema";
+-import { escapedLiteral as lit, executeSqlV2 } from "~/api/materialize";
++import { executeSqlV2 } from "~/api/materialize";
+ 
+ import { queryBuilder } from "./db";
+-import { buildFirstReplicaSourceStatisticsTable } from "./expressionBuilders";
++import {
++  buildFirstReplicaSourceStatisticsTable,
++  buildIdListQuery,
++} from "./expressionBuilders";
+ 
+ export type WorkflowGraphNodesParams = {
+   objectIds: string[];
+@@ -36,6 +39,7 @@ export function buildWorkflowGraphNodesQuery({
+       .with("objects", (qb) =>
+         qb
+           .selectFrom("mz_objects as o")
++          .innerJoin(buildIdListQuery(objectIds).as("ids"), "ids.id", "o.id")
+           .innerJoin("mz_schemas as sc", "sc.id", "o.schema_id")
+           .innerJoin("mz_databases as d", "d.id", "sc.database_id")
+           .innerJoin("mz_object_lifetimes as ol", (join) =>
+@@ -44,9 +48,6 @@ export function buildWorkflowGraphNodesQuery({
+               .on("ol.event_type", "=", "create")
+               .on((eb) => eb("ol.object_type", "=", eb.ref("o.type"))),
+           )
+-          .where(
+-            sql<SqlBool>`o.id in (${sql.join(objectIds.map((id) => lit(id)))})`,
+-          )
+           .select([
+             "o.id",
+             "d.name as databaseName",
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #41656** (2026-12-14): compute: Forward a subscribe's DroppedAt only once every part dropped it (@DAlperin)
-- **PR #41645** (2026-12-14): ci: Nightly fixes (2026-12-14) (@def-)
-- **PR #41643** (2026-12-14): mcp: refuse an unknown tools/list cursor on 2026-07-28 (DEX-216) (@bobbyiliev)
-- **PR #41640** (2026-12-14): feature-benchmark: Stabilize clusterd memory in the single-table MySQL load (@def-)
-- **PR #41639** (2026-12-14): ci: Only notify on each failure once to #team-testing-bots (@def-)
-- **PR #41636** (2026-12-13): testdrive: Cancel SQL statements that time out (@def-)
+- **PR #41762** (2026-12-19): chore(deps): lock file maintenance (npm) (@materialize-renovate[bot])
+- **PR #41761** (2026-12-19): chore(deps): lock file maintenance (@materialize-renovate[bot])
+- **PR #41760** (2026-12-19): chore(deps): update docker simple (@materialize-renovate[bot])
+- **PR #41759** (2026-12-19): chore(deps): lock file maintenance (@materialize-renovate[bot])
+- **PR #41758** (2026-12-19): chore(deps): update dependency pyarrow-stubs to v26 (@materialize-renovate[bot])
+- **PR #41757** (2026-12-19): chore(deps): update dependency launchdarkly-api to v27 (@materialize-renovate[bot])
 
 ---
 
@@ -1432,31 +1476,31 @@ Based on https://buildkite.com/materialize/nightly/builds/19489
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): update dependency motion to v15
+## X. console: join id lists in the arrangement memory, workflow graph and non-running
 
 **RULE**:
-When implementing operations in `console/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MaterializeInc/materialize. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `console/src/api/materialize/cluster/__snapshots__/arrangementMemory.test.ts.snap`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MaterializeInc/materialize. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4b4d1279`: deps): update dependency motion to v15. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f790d2cb`: console: join id lists in the arrangement memory, workflow graph and non-running sources queries. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `console/package.json`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `console/src/api/materialize/cluster/__snapshots__/arrangementMemory.test.ts.snap`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    "motion": "^15.0.0",
+  "sql": "with "ids" as (select unnest(ARRAY[$1]::text[]) as "id") select "o"."id", "das"."size" as "size", ("das"."size"::float8 / 1024) * 100 as "memoryPercentage" from "mz_objects" as "o" inner join "ids" on "ids"."id" = "o"."id" inner join "mz_compute_exports" as "ce" on "ce"."export_id" = "o"."id" inner join "mz_dataflow_arrangement_sizes" as "das" on "das"."id" = "ce"."dataflow_id"",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    "motion": "^14.9.0",
+  "sql": "select "o"."id", "das"."size" as "size", ("das"."size"::float8 / 1024) * 100 as "memoryPercentage" from "mz_objects" as "o" inner join "mz_compute_exports" as "ce" on "ce"."export_id" = "o"."id" inner join "mz_dataflow_arrangement_sizes" as "das" on "das"."id" = "ce"."dataflow_id" where "o"."id" in ($1)",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4b4d1279` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f790d2cb` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

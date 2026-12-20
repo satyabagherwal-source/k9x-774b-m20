@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-525L",
-    "timestamp": "2026-12-18T04:14:29.673Z",
-    "repository": "projectdiscovery/nuclei",
-    "learningId": "learn-github-projectdiscovery-nuclei",
-    "contentHash": "1c51a31f478c45efb9d3ac10f8a32a8760c5426026e754acd189830b048ecb7e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-52MX",
-    "timestamp": "2026-12-18T04:14:30.297Z",
-    "repository": "milvus-io/milvus",
-    "learningId": "learn-github-milvus-io-milvus",
-    "contentHash": "481a6b94b18bedf35bb77a743fe950baaf632e1bf6390b9a43e3ac6ec4039e62",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-MVNX",
-    "timestamp": "2026-12-18T04:28:21.069Z",
-    "repository": "RightNowAI/duplex-v0",
-    "learningId": "learn-huggingface-rightnowai-duplex-v0",
-    "contentHash": "634e7a1ea477d290aca9aa29f17042d44d3e425e71ed23f451ec262f984d976c",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-MYB4",
     "timestamp": "2026-12-18T04:28:24.496Z",
     "repository": "Kuddev/pebrel",
@@ -7490,6 +7445,51 @@
     "repository": "react-native-elements/react-native-elements",
     "learningId": "learn-github-react-native-elements-react-native-elements",
     "contentHash": "2e21f952265956864a5e703b4fe08e27c4f896a342383242d8047e37a0b60f84",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-VN4Z",
+    "timestamp": "2026-12-20T01:22:33.059Z",
+    "repository": "Phocinae/Phocinae-Largha-150M-v1",
+    "learningId": "learn-huggingface-phocinae-phocinae-largha-150m-v1",
+    "contentHash": "1f14eb61fa6f60577985d6e576cba12dc566eeacbe708f1341bb189e7dad86a3",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-VT8J",
+    "timestamp": "2026-12-20T01:22:40.963Z",
+    "repository": "react-navigation/react-navigation",
+    "learningId": "learn-github-react-navigation-react-navigation",
+    "contentHash": "714abcbd385b09b9504e454ad7c595fae9860b26ad71627b0fd162f4e162570e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261220-VZ53",
+    "timestamp": "2026-12-20T01:22:48.615Z",
+    "repository": "MaterializeInc/materialize",
+    "learningId": "learn-github-materializeinc-materialize",
+    "contentHash": "2c6d2d0090f520b969dc0bcd7b292bfbac9ad9672b6ad25e77e21c17590673a1",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-20T01:10:16.877Z",
+  "updated_at": "2026-12-20T01:23:28.253Z",
   "stats": {
-    "total_discovered": 20586,
-    "approved_pending_harvest": 19589,
+    "total_discovered": 20590,
+    "approved_pending_harvest": 19593,
     "harvested_count": 0,
     "rejected_count": 997,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19551,
+      "COMMUNITY_AND_EXPERT": 19555,
       "OFFICIAL_DOCUMENTATION": 599,
       "STANDARDS_AND_SPECIFICATIONS": 245,
       "ENGINEERING_BLOGS": 12,
@@ -445943,6 +445943,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-native-elements-react-native-elements-learnings.md",
         "fileName": "react-native-elements-react-native-elements-learnings.md"
+      }
+    },
+    "SRC-ADEB7C882154": {
+      "id": "SRC-ADEB7C882154",
+      "url": "https://github.com/fwdillema/stack-rtl-repro/blob/main/App.js",
+      "title": "https://github.com/fwdillema/stack-rtl-repro/blob/main/App.js",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T01:23:25.766Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-navigation-react-navigation-learnings.md",
+        "fileName": "react-navigation-react-navigation-learnings.md"
+      }
+    },
+    "SRC-F465AC9B12BB": {
+      "id": "SRC-F465AC9B12BB",
+      "url": "https://raw.githubusercontent.com/fwdillema/stack-rtl-repro/ab738ea01d513396af5ae324138428201ee7cbb6/screenshots/ltr-to-rtl-before.png",
+      "title": "https://raw.githubusercontent.com/fwdillema/stack-rtl-repro/ab738ea01d513396af5ae324138428201ee7cbb6/screenshots/ltr-to-rtl-before.png",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T01:23:25.968Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-navigation-react-navigation-learnings.md",
+        "fileName": "react-navigation-react-navigation-learnings.md"
+      }
+    },
+    "SRC-DA814433D27F": {
+      "id": "SRC-DA814433D27F",
+      "url": "https://raw.githubusercontent.com/fwdillema/stack-rtl-repro/ab738ea01",
+      "title": "https://raw.githubusercontent.com/fwdillema/stack-rtl-repro/ab738ea01",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T01:23:26.160Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-navigation-react-navigation-learnings.md",
+        "fileName": "react-navigation-react-navigation-learnings.md"
+      }
+    },
+    "SRC-EE6970F493C4": {
+      "id": "SRC-EE6970F493C4",
+      "url": "https://github.com/MaterializeInc/materialize/pull/40306",
+      "title": "https://github.com/MaterializeInc/materialize/pull/40306",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-20T01:23:28.253Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/materializeinc-materialize-learnings.md",
+        "fileName": "materializeinc-materialize-learnings.md"
       }
     }
   }

@@ -20527,3 +20527,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-qwen-qwen-image-2-1-turbo` | `https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-20T01:09:17.349Z |
 | `learn-github-react-native-elements-react-native-elements` | `https://github.com/react-native-elements/react-native-elements` | `4c0188e7` | Multi-dimensional audit evidence | 2026-12-20T01:09:25.458Z |
 | `learn-dom-h-6d5dd3af` | `project://react-native-elements-react-native-elements` | `4c0188e7` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-native-elements-react-native-elements-learnings.md` | 2026-12-20T01:10:12.690Z |
+| `learn-huggingface-phocinae-phocinae-largha-150m-v1` | `https://huggingface.co/Phocinae/Phocinae-Largha-150M-v1` | `hf-phocina` | Multi-dimensional audit evidence | 2026-12-20T01:22:33.066Z |
+| `learn-github-react-navigation-react-navigation` | `https://github.com/react-navigation/react-navigation` | `addc528e` | Multi-dimensional audit evidence | 2026-12-20T01:22:40.970Z |
+| `learn-github-materializeinc-materialize` | `https://github.com/MaterializeInc/materialize` | `b9d735e3` | Multi-dimensional audit evidence | 2026-12-20T01:22:48.622Z |
+| `learn-dom-h-462007c9` | `project://react-navigation-react-navigation` | `addc528e` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-navigation-react-navigation-learnings.md` | 2026-12-20T01:23:25.594Z |

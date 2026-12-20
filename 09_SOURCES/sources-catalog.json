@@ -465,8 +465,8 @@
     "sourceUrl": "https://huggingface.co/Phocinae/Phocinae-Largha-150M-v1",
     "sourceVersion": "hf-phocinae-phocinae-largha-150m-v1",
     "license": "Open-Source",
-    "contentHash": "97c70339fd535ad076fbc69879b359f48f26f5e60b94bfa96367d46392d1e3d6",
-    "lastHarvestedAt": "2026-12-14T08:42:42.375Z",
+    "contentHash": "1f14eb61fa6f60577985d6e576cba12dc566eeacbe708f1341bb189e7dad86a3",
+    "lastHarvestedAt": "2026-12-20T01:22:33.066Z",
     "learningId": "learn-huggingface-phocinae-phocinae-largha-150m-v1"
   },
   "hf-comfy-org-qwen-image-2.1": {
@@ -2733,10 +2733,10 @@
     "repository": "react-navigation/react-navigation",
     "platform": "github",
     "sourceUrl": "https://github.com/react-navigation/react-navigation",
-    "sourceVersion": "0b5a6f12",
+    "sourceVersion": "addc528e",
     "license": "PERMISSIVE_OPEN_SOURCE",
-    "contentHash": "6cad7bd6fdcd5e35bed7c8401722680d216a4de900dd16a5b314b0eb1a1f6a73",
-    "lastHarvestedAt": "2026-12-16T16:38:18.536Z",
+    "contentHash": "714abcbd385b09b9504e454ad7c595fae9860b26ad71627b0fd162f4e162570e",
+    "lastHarvestedAt": "2026-12-20T01:22:40.970Z",
     "learningId": "learn-github-react-navigation-react-navigation"
   },
   "easegress-io-easegress": {
@@ -3923,10 +3923,10 @@
     "repository": "MaterializeInc/materialize",
     "platform": "github",
     "sourceUrl": "https://github.com/MaterializeInc/materialize",
-    "sourceVersion": "b0b797fd",
+    "sourceVersion": "b9d735e3",
     "license": "NOASSERTION",
-    "contentHash": "4b41ed2b9b538b5b4734d4478915f1028b6e9f5a23635115afa69628ed85ac76",
-    "lastHarvestedAt": "2026-12-18T19:28:54.334Z",
+    "contentHash": "2c6d2d0090f520b969dc0bcd7b292bfbac9ad9672b6ad25e77e21c17590673a1",
+    "lastHarvestedAt": "2026-12-20T01:22:48.622Z",
     "learningId": "learn-github-materializeinc-materialize"
   },
   "react-bootstrap-react-bootstrap": {

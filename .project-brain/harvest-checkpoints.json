@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-20T01:09:25.472Z",
+  "last_updated": "2026-12-20T01:22:48.632Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1835,14 +1835,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-phocinae-phocinae-largha-150m-v1",
-      "content_hash": "97c70339fd535ad076fbc69879b359f48f26f5e60b94bfa96367d46392d1e3d6",
-      "verified_at": "2026-12-14T08:42:42.386Z",
+      "content_hash": "1f14eb61fa6f60577985d6e576cba12dc566eeacbe708f1341bb189e7dad86a3",
+      "verified_at": "2026-12-20T01:22:33.083Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T08:42:42.386Z"
+      "last_updated": "2026-12-20T01:22:33.083Z"
     },
     "microsoft/FrogNano-4B-2609": {
       "repository": "microsoft/FrogNano-4B-2609",
@@ -4236,14 +4236,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-react-navigation-react-navigation",
-      "content_hash": "6cad7bd6fdcd5e35bed7c8401722680d216a4de900dd16a5b314b0eb1a1f6a73",
-      "verified_at": "2026-12-16T16:38:18.547Z",
+      "content_hash": "714abcbd385b09b9504e454ad7c595fae9860b26ad71627b0fd162f4e162570e",
+      "verified_at": "2026-12-20T01:22:40.979Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T16:38:18.547Z"
+      "last_updated": "2026-12-20T01:22:40.979Z"
     },
     "easegress-io/easegress": {
       "repository": "easegress-io/easegress",
@@ -6006,14 +6006,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-materializeinc-materialize",
-      "content_hash": "4b41ed2b9b538b5b4734d4478915f1028b6e9f5a23635115afa69628ed85ac76",
-      "verified_at": "2026-12-18T19:28:54.345Z",
+      "content_hash": "2c6d2d0090f520b969dc0bcd7b292bfbac9ad9672b6ad25e77e21c17590673a1",
+      "verified_at": "2026-12-20T01:22:48.631Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T19:28:54.345Z"
+      "last_updated": "2026-12-20T01:22:48.631Z"
     },
     "react-bootstrap/react-bootstrap": {
       "repository": "react-bootstrap/react-bootstrap",

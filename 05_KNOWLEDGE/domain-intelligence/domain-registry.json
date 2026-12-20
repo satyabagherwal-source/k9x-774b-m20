@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-20T01:10:20.757Z",
-  "total_records": 4498,
+  "last_updated": "2026-12-20T01:23:29.140Z",
+  "total_records": 4499,
   "domains": {
     "A": {
       "total": 53,
@@ -2509,7 +2509,7 @@
       ]
     },
     "H": {
-      "total": 1215,
+      "total": 1216,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3725,7 +3725,8 @@
         "domain_intelligence-technical-construction-intelligence-abue-ammar-tinycast-learnings-core-invariant",
         "DOM-H-3832627C",
         "DOM-H-33DD0E8E",
-        "DOM-H-6D5DD3AF"
+        "DOM-H-6D5DD3AF",
+        "DOM-H-462007C9"
       ]
     },
     "I": {
@@ -20341,8 +20342,8 @@
       "title": "Research & Knowledge Intelligence: Phocinae/Phocinae-Largha-150M-v1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-phocinae-phocinae-largha-150m-v1-research-knowledge-intelligence-phocinae-pho.md",
       "repository": "Phocinae/Phocinae-Largha-150M-v1",
-      "content_hash": "10217d67897a8eda51ecaeeafea45312e5a9c0edb227f02811f970c4bbf8d47f",
-      "created_at": "2026-12-12T13:32:26.830Z"
+      "content_hash": "e7a86e718f5020e8d63de3ab3fa0edaf6368f342dee10522e15fb8bd91959a95",
+      "created_at": "2026-12-20T01:22:33.443Z"
     },
     "domain_intelligence-quality-verification-intelligence-automattic-harper-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-automattic-harper-core-invariants",
@@ -20428,8 +20429,8 @@
       "title": "Research & Knowledge Intelligence: hf-phocinae-phocinae-largha-150m-v1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-phocinae-phocinae-largha-150m-v1-learnings-research-knowledge-intelligence-hf.md",
       "repository": "hf-phocinae-phocinae-largha-150m-v1-learnings",
-      "content_hash": "bc438eb7c04027a352493ad9d2c5bdbaa87063a211d12f3b718d3a49d8e35a50",
-      "created_at": "2026-12-12T13:32:41.023Z"
+      "content_hash": "ba7d4b4c4a37a9c86451ab03a4b37396ccda743a32b733970fdd4a2da622af38",
+      "created_at": "2026-12-20T01:22:53.341Z"
     },
     "domain_intelligence-content-information-intelligence-kotest-kotest-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-kotest-kotest-learnings-core-invariants",
@@ -28078,8 +28079,8 @@
       "title": "Research & Knowledge Intelligence: MaterializeInc/materialize Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-materializeinc-materialize-research-knowledge-intelligence-materializeinc-materi.md",
       "repository": "MaterializeInc/materialize",
-      "content_hash": "6bfff2f63751c64f52eb1b24c842b87bf642f417d741ab9d149d867055d13801",
-      "created_at": "2026-12-15T00:21:48.842Z"
+      "content_hash": "e1460958fc2125e96eae8292f566312f84e610b03acbb6d15a31f179f915098b",
+      "created_at": "2026-12-20T01:22:49.300Z"
     },
     "domain_intelligence-market-business-intelligence-mfontanini-presenterm-learnings-core-invariants": {
       "record_id": "domain_intelligence-market-business-intelligence-mfontanini-presenterm-learnings-core-invariants",
@@ -28105,8 +28106,8 @@
       "title": "Research & Knowledge Intelligence: materializeinc-materialize-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-materializeinc-materialize-learnings-research-knowledge-intelligence-materialize.md",
       "repository": "materializeinc-materialize-learnings",
-      "content_hash": "faadeec37814cad522cfeed635bd5e9457a18cc55df4bad0849b8256b568f4e9",
-      "created_at": "2026-12-15T00:22:33.408Z"
+      "content_hash": "6579b3b0d2d98eef2481ea29ebba29f25629d44ec1072b77ed75ad4284194724",
+      "created_at": "2026-12-20T01:23:29.140Z"
     },
     "domain_intelligence-architecture-intelligence-solidjs-solid-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-solidjs-solid-core-invariants",
@@ -29692,8 +29693,8 @@
       "title": "Technical Construction Intelligence: react-navigation/react-navigation Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-navigation-react-navigation-technical-construction-intelligence-react-navi.md",
       "repository": "react-navigation/react-navigation",
-      "content_hash": "f926020042afaa40528d6bdd5661a55a8acc42afef2b06b345b2c53ac456be0d",
-      "created_at": "2026-12-16T16:38:19.154Z"
+      "content_hash": "0497a115c4616cf783b5eac31daf1c063a228b22c93fc2a8ddf78a39865d4b11",
+      "created_at": "2026-12-20T01:22:41.668Z"
     },
     "domain_intelligence-technical-construction-intelligence-tiangolo-fastapi-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tiangolo-fastapi-learnings-core-invariants",
@@ -29752,8 +29753,8 @@
       "title": "Technical Construction Intelligence: react-navigation-react-navigation-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-navigation-react-navigation-learnings-technical-construction-intelligence-.md",
       "repository": "react-navigation-react-navigation-learnings",
-      "content_hash": "6e7e41fbe2d9c93fa5203ef8880b12ac86d8fec2d0c6af4112c7877b7e6e4cd5",
-      "created_at": "2026-12-16T16:39:03.874Z"
+      "content_hash": "0205fb53b416de68beba7e439ae6dd9d0b2e50fbb4e3f356b3aa2e003d6ab94a",
+      "created_at": "2026-12-20T01:23:27.072Z"
     },
     "domain_intelligence-research-knowledge-intelligence-minimaxai-minimax-h3-image-pe-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-minimaxai-minimax-h3-image-pe-core-invariants",
@@ -80805,6 +80806,48 @@
       "repository": "react-native-elements-react-native-elements-learnings",
       "content_hash": "9a82b9004585ac512b83ceea1821b26c0d9b018698643f1462d306f94c41ba77",
       "created_at": "2026-12-20T01:10:18.011Z"
+    },
+    "DOM-H-462007C9": {
+      "record_id": "DOM-H-462007C9",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "H",
+          "id": "technical_construction",
+          "name": "Technical Construction Intelligence"
+        }
+      ],
+      "title": "prevent hanging symbolicate requests from blocking devtools events",
+      "content": "When implementing operations in `packages/devtools/src/useDevToolsBase.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react-navigation/react-navigation. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "1a3f10594ba1a5c4a39ef9de2f1e4af06e5e92c959da9f0d113d4c1f43deb747",
+      "summary": "Prevents defects observed in production commit `e63f8b6c`: prevent hanging symbolicate requests from blocking devtools events. Unvalidated e -> When implementing operations in `packages/devtools/src/useDevToolsBase.tsx`, engineers MUST enforce rigorous boundary validation, safe state",
+      "provenance": {
+        "source_uri": "project://react-navigation-react-navigation/react-navigation-react-navigation-learnings.md",
+        "source_version": "addc528e",
+        "observed_at": "2026-12-20T01:22:39.143Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (react-navigation-react-navigation)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of react-navigation-react-navigation"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "H"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-20T01:23:25.536Z"
     }
   }
 }

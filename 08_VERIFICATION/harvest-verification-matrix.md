@@ -20494,3 +20494,7 @@
 | `CYCLE-20261220-EL5R` | `2026-12-20T01:09:17.343Z` | `Qwen/Qwen-Image-2.1-Turbo` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen-image-2.1-turbo-learnings.md` | Yes (`545c06dd...`) |
 | `CYCLE-20261220-EREZ` | `2026-12-20T01:09:25.451Z` | `react-native-elements/react-native-elements` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15070` | Yes (`2e21f952...`) |
 | `CYCLE-2026-12-20-PROJ-EVOLVE` | `2026-12-20T01:10:12.690Z` | `react-native-elements-react-native-elements` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-6D5DD3AF` [Domain H] | Yes (`d1c74aba...`) |
+| `CYCLE-20261220-VN4Z` | `2026-12-20T01:22:33.059Z` | `Phocinae/Phocinae-Largha-150M-v1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-phocinae-phocinae-largha-150m-v1-learnings.md` | Yes (`1f14eb61...`) |
+| `CYCLE-20261220-VT8J` | `2026-12-20T01:22:40.963Z` | `react-navigation/react-navigation` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15071` | Yes (`714abcbd...`) |
+| `CYCLE-20261220-VZ53` | `2026-12-20T01:22:48.615Z` | `MaterializeInc/materialize` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15072` | Yes (`2c6d2d00...`) |
+| `CYCLE-2026-12-20-PROJ-EVOLVE` | `2026-12-20T01:23:25.594Z` | `react-navigation-react-navigation` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-462007C9` [Domain H] | Yes (`1a3f1059...`) |

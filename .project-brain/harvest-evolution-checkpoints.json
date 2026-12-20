@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T01:10:21.554Z",
+  "last_updated": "2026-12-20T01:23:30.075Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-20T00:52:25.724Z",
@@ -498,7 +498,7 @@
       "staged_for_review": 1
     },
     "materializeinc-materialize-learnings.md": {
-      "processed_at": "2026-12-17T11:58:45.268Z",
+      "processed_at": "2026-12-20T01:23:27.771Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2163,7 +2163,7 @@
       "staged_for_review": 0
     },
     "react-navigation-react-navigation-learnings.md": {
-      "processed_at": "2026-12-16T16:39:02.495Z",
+      "processed_at": "2026-12-20T01:23:25.594Z",
       "promoted_canonical": 1,
       "staged_for_review": 0
     },
@@ -2753,8 +2753,8 @@
       "staged_for_review": 0
     },
     "hf-phocinae-phocinae-largha-150m-v1-learnings.md": {
-      "processed_at": "2026-12-14T08:44:15.047Z",
-      "promoted_canonical": 2,
+      "processed_at": "2026-12-20T01:22:52.905Z",
+      "promoted_canonical": 0,
       "staged_for_review": 0
     },
     "hf-microsoft-frognano-4b-2609-learnings.md": {
@@ -5113,7 +5113,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 12270,
-  "total_canonical_promoted": 1102,
-  "total_staged_for_review": 9032
+  "total_dossiers_evaluated": 12273,
+  "total_canonical_promoted": 1103,
+  "total_staged_for_review": 9033
 }

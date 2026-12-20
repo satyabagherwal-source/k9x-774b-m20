@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-20T01:09:25.467Z",
-  "total_cycles_completed": 19256,
-  "total_learnings_persisted": 19256,
-  "total_rules_promoted": 16302,
+  "last_updated": "2026-12-20T01:22:48.628Z",
+  "total_cycles_completed": 19259,
+  "total_learnings_persisted": 19259,
+  "total_rules_promoted": 16304,
   "history": [
-    {
-      "timestamp": "2026-12-19T06:58:09.251Z",
-      "repository": "pola-rs/polars",
-      "learningId": "learn-github-pola-rs-polars",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T06:58:13.881Z",
-      "repository": "KeyboardKit/KeyboardKit",
-      "learningId": "learn-github-keyboardkit-keyboardkit",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T06:58:16.658Z",
-      "repository": "PeerDB-io/peerdb",
-      "learningId": "learn-github-peerdb-io-peerdb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T06:58:21.620Z",
       "repository": "volcengine/OpenViking",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-20T01:09:25.467Z",
       "repository": "react-native-elements/react-native-elements",
       "learningId": "learn-github-react-native-elements-react-native-elements",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T01:22:33.080Z",
+      "repository": "Phocinae/Phocinae-Largha-150M-v1",
+      "learningId": "learn-huggingface-phocinae-phocinae-largha-150m-v1",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T01:22:40.976Z",
+      "repository": "react-navigation/react-navigation",
+      "learningId": "learn-github-react-navigation-react-navigation",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-20T01:22:48.628Z",
+      "repository": "MaterializeInc/materialize",
+      "learningId": "learn-github-materializeinc-materialize",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
