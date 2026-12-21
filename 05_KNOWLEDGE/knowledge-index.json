@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-21T04:46:04.951Z",
+  "last_updated": "2026-12-21T04:59:11.718Z",
   "total_verified_learnings": 9376,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39016,
+  "total_items": 39024,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -229105,8 +229105,8 @@
       "slug": "matrixorigin-matrixone",
       "platform": "github",
       "source_url": "https://github.com/matrixorigin/matrixone",
-      "source_version": "bd8fb751",
-      "content_hash": "654f508244ba7b183147db869e6b4bbc247f94dba498c6e1664a9fc815d12890",
+      "source_version": "042dd57d",
+      "content_hash": "238a59e8179c7062a2fa59a3e17321e51d6e42ba67b3bbd5692b47860d9f3191",
       "dossier_path": "07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md",
       "promoted_rules": [
@@ -229269,6 +229269,11 @@
           "number": 15051,
           "title": "wait for admitted commits before rebind",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15223,
+          "title": "close the admitted client socket only once",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -229276,7 +229281,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T22:14:59.262Z",
+      "verified_at": "2026-12-21T04:58:58.816Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -229330,10 +229335,10 @@
       "relative_path": "08_VERIFICATION/matrixorigin-matrixone-verification-protocol-empirical-defect-shield-for-matrixo.md",
       "title": "Verification Protocol: Empirical Defect Shield for matrixorigin/matrixone",
       "repository": "matrixorigin/matrixone",
-      "source_version": "bd8fb751",
-      "content_hash": "83d01a92cdb9ccfbd0770318a66a16c6674eb62607a521790921e28fee28a650",
+      "source_version": "042dd57d",
+      "content_hash": "c8dbfa923874711c3d342624e65f9660516932fafffe751afebeb1762d23ef30",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T22:15:01.312Z"
+      "persisted_at": "2026-12-21T04:59:00.533Z"
     },
     "learn-huggingface-openai-gpt-oss-20b": {
       "learning_id": "learn-huggingface-openai-gpt-oss-20b",
@@ -266606,10 +266611,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-matrixorigin-matrixone-quality-verification-intelligence-matrixorigin-matrixone-.md",
       "title": "Quality & Verification Intelligence: matrixorigin/matrixone Core Invariants",
       "repository": "matrixorigin/matrixone",
-      "source_version": "ece48ea4",
-      "content_hash": "0b0e739f9d2f21fcc9c9b2430d0d10feeb77898ed0ef1b6985dd08f51fcf31c9",
+      "source_version": "042dd57d",
+      "content_hash": "2de9741f2a059b901d2b946e3009357c6faf6693226dde5322d9b8d9e2c0355a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T15:45:17.415Z"
+      "persisted_at": "2026-12-21T04:59:00.104Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-matrixorigin-matrixone": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-matrixorigin-matrixone",
@@ -266655,9 +266660,9 @@
       "title": "Quality & Verification Intelligence: matrixorigin-matrixone-learnings Core Invariants",
       "repository": "matrixorigin-matrixone-learnings",
       "source_version": "HEAD",
-      "content_hash": "c6aa083e522a6fea254503397011026114a351bb6f9f569b3fdbdf8eb34c5fe7",
+      "content_hash": "664fa431899277b186820c8d0d8643e9f31bf1d71aaa9361d87ef7521b35a78e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T17:30:58.814Z"
+      "persisted_at": "2026-12-21T04:59:11.295Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-matrixorigin-matrixone-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-matrixorigin-matrixone-learnings",
@@ -266679,9 +266684,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for matrixorigin-matrixone-learnings",
       "repository": "matrixorigin-matrixone-learnings",
       "source_version": "HEAD",
-      "content_hash": "f28251aadd31ce902711a823678d5a77cddec1dcae46e720f35432f923179f3a",
+      "content_hash": "4ff1a0c440645f9701f6974307a0ef80e06867b98214d4068222435c412ae9b8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T07:35:07.431Z"
+      "persisted_at": "2026-12-21T04:59:11.718Z"
     },
     "learn-huggingface-mistralai-mistral-large-4-1t-a52b": {
       "learning_id": "learn-huggingface-mistralai-mistral-large-4-1t-a52b",
@@ -343607,8 +343612,8 @@
       "slug": "apache-maka",
       "platform": "github",
       "source_url": "https://github.com/apache/maka",
-      "source_version": "e225052a",
-      "content_hash": "eaff3128992c7b7d6c8d765eb3c8b510f6b3f323426b6826fa64d238bf5e6211",
+      "source_version": "f83734d5",
+      "content_hash": "104ebf30234c3ea40d21a91e5d79dbe0378f68415aa0c82794487b39a5c47ff3",
       "dossier_path": "07_PROJECT_LEARNING/apache-maka-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/apache-maka-learnings.md",
       "promoted_rules": [
@@ -343716,6 +343721,11 @@
           "number": 14979,
           "title": "admit Chrome error pages as opaque and stop user_input from killi",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15221,
+          "title": "fix browser DOM snapshot, download classification, attach+navigat",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -343723,7 +343733,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T12:02:54.119Z",
+      "verified_at": "2026-12-21T04:58:45.899Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -343777,10 +343787,10 @@
       "relative_path": "08_VERIFICATION/apache-maka-verification-protocol-empirical-defect-shield-for-apache-maka.md",
       "title": "Verification Protocol: Empirical Defect Shield for apache/maka",
       "repository": "apache/maka",
-      "source_version": "e225052a",
-      "content_hash": "4ad6070bd4a23043ee91329cc35700831e0ed50b426304507cfb961d7f6de959",
+      "source_version": "f83734d5",
+      "content_hash": "ca6f0249c058514c4c069848fcb1d75d160ceb6a616eb2200d98eade5e703a6d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T12:02:55.508Z"
+      "persisted_at": "2026-12-21T04:58:48.155Z"
     },
     "domain_intelligence-technical-construction-intelligence-apache-maka-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-apache-maka-learnings-core-invariants",
@@ -343790,9 +343800,9 @@
       "title": "Technical Construction Intelligence: apache-maka-learnings Core Invariants",
       "repository": "apache-maka-learnings",
       "source_version": "HEAD",
-      "content_hash": "4678081c9d8f9b164df32078a1d7596dec661c2b94b6313043f11d6207d620ce",
+      "content_hash": "fddc530223b04db4a993558069d71f9985992c991f904c1102d5ab8e3d8f92fd",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T12:03:13.491Z"
+      "persisted_at": "2026-12-21T04:59:05.531Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-maka-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-maka-learnings",
@@ -343802,9 +343812,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for apache-maka-learnings",
       "repository": "apache-maka-learnings",
       "source_version": "HEAD",
-      "content_hash": "a6b40b9cfeb358f5165b4dee29a72147e56218e6e6af6e1a542ad98e6426aa8e",
+      "content_hash": "af86086b547cda76f12170be993276a765e7716a582bc386f6eaaf161021a003",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T12:03:13.784Z"
+      "persisted_at": "2026-12-21T04:59:05.877Z"
     },
     "rule-9904": {
       "learning_id": "rule-9904",
@@ -388423,8 +388433,8 @@
       "slug": "webrecorder-browsertrix-crawler",
       "platform": "github",
       "source_url": "https://github.com/webrecorder/browsertrix-crawler",
-      "source_version": "09aa8fef",
-      "content_hash": "5e3e6d32c84a9c54c6bf9771a773d1785d2ba9cbc36571198a94b0b047f6673b",
+      "source_version": "ec9d9a47",
+      "content_hash": "95ec3be8a90c9ff50a4abff97f48a60ec5d8b6ef369352353a9bc72f4cd138d0",
       "dossier_path": "07_PROJECT_LEARNING/webrecorder-browsertrix-crawler-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/webrecorder-browsertrix-crawler-learnings.md",
       "promoted_rules": [
@@ -388442,6 +388452,11 @@
           "number": 11882,
           "title": "break out proxy getter",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15222,
+          "title": "Run yt-dlp to fetch video from supported URLs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -388449,7 +388464,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T10:35:53.061Z",
+      "verified_at": "2026-12-21T04:58:47.749Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -388491,10 +388506,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-webrecorder-browsertrix-crawler-technical-construction-intelligence-webrecorder-.md",
       "title": "Technical Construction Intelligence: webrecorder/browsertrix-crawler Core Invariants",
       "repository": "webrecorder/browsertrix-crawler",
-      "source_version": "09aa8fef",
-      "content_hash": "48a49c4fe65db52060f5fe9de3c7ff1f471cb37b0d8c3deb458b5fe437f3b71c",
+      "source_version": "ec9d9a47",
+      "content_hash": "413f4eaaa412719d4c7b358c7e0e09a9f8aed37a625fbb2e899960f50a7c3677",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T10:35:54.397Z"
+      "persisted_at": "2026-12-21T04:58:49.276Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-webrecorder-browsertrix-crawle": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-webrecorder-browsertrix-crawle",
@@ -388504,9 +388519,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for webrecorder-browsertrix-crawler-learnings",
       "repository": "webrecorder-browsertrix-crawler-learnings",
       "source_version": "HEAD",
-      "content_hash": "4fedd12bd1df7f3063f3c8b3537fb1165cbe79b2274af2e8a5e5e79175af83a9",
+      "content_hash": "29850501e69586ea8d1788b892973879d652eda3de869e02fdd4dc5875017809",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T10:36:13.185Z"
+      "persisted_at": "2026-12-21T04:59:09.144Z"
     },
     "rule-10998": {
       "learning_id": "rule-10998",
@@ -388580,9 +388595,9 @@
       "title": "Technical Construction Intelligence: webrecorder-browsertrix-crawler-learnings Core Invariants",
       "repository": "webrecorder-browsertrix-crawler-learnings",
       "source_version": "HEAD",
-      "content_hash": "0bb2e55da2fb523016a79cf6047fe06d6b86ab98c0a7415fffdb522fed69c805",
+      "content_hash": "05d955bbb96f409cab4c227f9029c486db5e480a532547302cdf6021f19ffb1b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T10:36:12.828Z"
+      "persisted_at": "2026-12-21T04:59:08.715Z"
     },
     "candidate_directive-kubesphere-update-fake-client-initialization-and-improve-terminal-environment": {
       "item_id": "candidate_directive-kubesphere-update-fake-client-initialization-and-improve-terminal-environment",
@@ -548017,6 +548032,108 @@
       "content_hash": "bbc0afc24edd3a21dc62040b89a452b0ce90a7224c4f7f04830e0d525248fbc0",
       "domain_letter": "G",
       "persisted_at": "2026-12-21T04:45:33.196Z"
+    },
+    "rule-15221": {
+      "learning_id": "rule-15221",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15221,
+      "title": "fix browser DOM snapshot, download classification, attach+navigat",
+      "source_url": "https://github.com/apache/maka",
+      "source_version": "f83734d5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T04:58:45.899Z"
+    },
+    "candidate_directive-fix-browser-dom-snapshot-download-classification-attach-navigat": {
+      "item_id": "candidate_directive-fix-browser-dom-snapshot-download-classification-attach-navigat",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1KLG-fix-browser-dom-snapshot-download-classification-attach-navigat.md",
+      "title": "fix browser DOM snapshot, download classification, attach+navigat",
+      "repository": "apache/maka",
+      "source_version": "f83734d5",
+      "content_hash": "40a9925b559f86a2f1196a17862e53cd3cda7ebde2131f68ee898db7983c26b5",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-21T04:58:47.045Z"
+    },
+    "rule-15222": {
+      "learning_id": "rule-15222",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15222,
+      "title": "Run yt-dlp to fetch video from supported URLs",
+      "source_url": "https://github.com/webrecorder/browsertrix-crawler",
+      "source_version": "ec9d9a47",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T04:58:47.749Z"
+    },
+    "candidate_directive-run-yt-dlp-to-fetch-video-from-supported-urls": {
+      "item_id": "candidate_directive-run-yt-dlp-to-fetch-video-from-supported-urls",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-20YY-run-yt-dlp-to-fetch-video-from-supported-urls.md",
+      "title": "Run yt-dlp to fetch video from supported URLs",
+      "repository": "webrecorder-browsertrix-crawler-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f2a2a3145aaa56ee913c44a36e47e4ee23b045d0ef4d8b8835d071007402cd2e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-21T04:59:08.267Z"
+    },
+    "rule-15223": {
+      "learning_id": "rule-15223",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15223,
+      "title": "close the admitted client socket only once",
+      "source_url": "https://github.com/matrixorigin/matrixone",
+      "source_version": "042dd57d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T04:58:58.816Z"
+    },
+    "candidate_directive-close-the-admitted-client-socket-only-once": {
+      "item_id": "candidate_directive-close-the-admitted-client-socket-only-once",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1UBW-close-the-admitted-client-socket-only-once.md",
+      "title": "close the admitted client socket only once",
+      "repository": "matrixorigin/matrixone",
+      "source_version": "042dd57d",
+      "content_hash": "40e189e7cacb5541293e88031c7ca61c8a4ee6f6eb49264b8100613f32d1ebdd",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-21T04:58:59.662Z"
+    },
+    "candidate_directive-computer-use-fix-browser-dom-snapshot-download-classification-attach-navigat": {
+      "item_id": "candidate_directive-computer-use-fix-browser-dom-snapshot-download-classification-attach-navigat",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1YH1-computer-use-fix-browser-dom-snapshot-download-classification-attach-navigat.md",
+      "title": "computer-use): fix browser DOM snapshot, download classification, attach+navigat",
+      "repository": "apache-maka-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e5939af55c1c2990c799adb4e3c5a7a4ba72a9221e02b23b1e168d0647cbfcf3",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-21T04:59:05.031Z"
+    },
+    "candidate_directive-proxy-close-the-admitted-client-socket-only-once": {
+      "item_id": "candidate_directive-proxy-close-the-admitted-client-socket-only-once",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-22YH-proxy-close-the-admitted-client-socket-only-once.md",
+      "title": "proxy): close the admitted client socket only once",
+      "repository": "matrixorigin-matrixone-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5ef9ce4cb51ee44e59fd5374458af11ffaff6bd8ed9c2645076b7ca4e1351205",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-21T04:59:10.842Z"
     }
   },
   "ai-builder-brain": {

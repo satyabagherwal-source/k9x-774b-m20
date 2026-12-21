@@ -20691,3 +20691,6 @@
 | `CYCLE-20261221-KEA9` | `2026-12-21T04:45:25.713Z` | `webrecorder/pywb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15220` | Yes (`dfca7772...`) |
 | `CYCLE-20261221-KFB0` | `2026-12-21T04:45:27.036Z` | `msasikanth/twine` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/msasikanth-twine-learnings.md` | Yes (`f6100207...`) |
 | `CYCLE-2026-12-21-PROJ-EVOLVE` | `2026-12-21T04:46:03.630Z` | `msasikanth-twine` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-38D6A50D` [Domain D] | Yes (`0be54acf...`) |
+| `CYCLE-20261221-1K56` | `2026-12-21T04:58:46.458Z` | `apache/maka` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15221` | Yes (`104ebf30...`) |
+| `CYCLE-20261221-1LLQ` | `2026-12-21T04:58:48.350Z` | `webrecorder/browsertrix-crawler` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15222` | Yes (`95ec3be8...`) |
+| `CYCLE-20261221-1TZR` | `2026-12-21T04:58:59.223Z` | `matrixorigin/matrixone` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15223` | Yes (`238a59e8...`) |

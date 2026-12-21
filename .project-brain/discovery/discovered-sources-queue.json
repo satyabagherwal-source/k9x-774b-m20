@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-21T04:46:04.505Z",
+  "updated_at": "2026-12-21T04:59:10.302Z",
   "stats": {
-    "total_discovered": 21027,
-    "approved_pending_harvest": 20004,
+    "total_discovered": 21034,
+    "approved_pending_harvest": 20011,
     "harvested_count": 0,
     "rejected_count": 1023,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19975,
+      "COMMUNITY_AND_EXPERT": 19982,
       "OFFICIAL_DOCUMENTATION": 608,
       "STANDARDS_AND_SPECIFICATIONS": 247,
       "ENGINEERING_BLOGS": 12,
@@ -455464,6 +455464,160 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/msasikanth-twine-learnings.md",
         "fileName": "msasikanth-twine-learnings.md"
+      }
+    },
+    "SRC-6E1C22D65203": {
+      "id": "SRC-6E1C22D65203",
+      "url": "https://example.org/resource",
+      "title": "https://example.org/resource",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T04:59:04.176Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-maka-learnings.md",
+        "fileName": "apache-maka-learnings.md"
+      }
+    },
+    "SRC-EFABAC6B9339": {
+      "id": "SRC-EFABAC6B9339",
+      "url": "https://registry.yarnpkg.com/@webrecorder/wabac/-/wabac-2.29.0-beta.0.tgz",
+      "title": "https://registry.yarnpkg.com/@webrecorder/wabac/-/wabac-2.29.0-beta.0.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T04:59:06.947Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrecorder-browsertrix-crawler-learnings.md",
+        "fileName": "webrecorder-browsertrix-crawler-learnings.md"
+      }
+    },
+    "SRC-AE97E0C8027C": {
+      "id": "SRC-AE97E0C8027C",
+      "url": "https://registry.yarnpkg.com/@webrecorder/wombat/-/wombat-3.11.6.tgz",
+      "title": "https://registry.yarnpkg.com/@webrecorder/wombat/-/wombat-3.11.6.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T04:59:07.291Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrecorder-browsertrix-crawler-learnings.md",
+        "fileName": "webrecorder-browsertrix-crawler-learnings.md"
+      }
+    },
+    "SRC-5F313AC5D7AB": {
+      "id": "SRC-5F313AC5D7AB",
+      "url": "https://registry.yarnpkg.com/browsertrix-behaviors/-/browsertrix-behaviors-0.16.0.tgz",
+      "title": "https://registry.yarnpkg.com/browsertrix-behaviors/-/browsertrix-behaviors-0.16.0.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T04:59:07.506Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrecorder-browsertrix-crawler-learnings.md",
+        "fileName": "webrecorder-browsertrix-crawler-learnings.md"
+      }
+    },
+    "SRC-205F4DF3E062": {
+      "id": "SRC-205F4DF3E062",
+      "url": "https://registry.yarnpkg.com/browsertrix-behaviors/-/browsertrix-behaviors-0.17.0-beta.1.tgz",
+      "title": "https://registry.yarnpkg.com/browsertrix-behaviors/-/browsertrix-behaviors-0.17.0-beta.1.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T04:59:07.727Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrecorder-browsertrix-crawler-learnings.md",
+        "fileName": "webrecorder-browsertrix-crawler-learnings.md"
+      }
+    },
+    "SRC-9D97B747B37E": {
+      "id": "SRC-9D97B747B37E",
+      "url": "https://github.com/matrixorigin/motr/actions/runs/50640467840",
+      "title": "https://github.com/matrixorigin/motr/actions/runs/50640467840",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T04:59:10.041Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md",
+        "fileName": "matrixorigin-matrixone-learnings.md"
+      }
+    },
+    "SRC-D4217ECBCC9C": {
+      "id": "SRC-D4217ECBCC9C",
+      "url": "https://github.com/matrixorigin/matrixone/issues/27335",
+      "title": "https://github.com/matrixorigin/matrixone/issues/27335",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T04:59:10.302Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md",
+        "fileName": "matrixorigin-matrixone-learnings.md"
       }
     }
   }

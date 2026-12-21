@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-21T04:45:32.281Z",
-    "lastVerified": "2026-12-21T04:45:32.281Z",
+    "lastChecked": "2026-12-21T04:59:03.545Z",
+    "lastVerified": "2026-12-21T04:59:03.545Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -245,9 +245,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-21T04:02:51.496Z",
+    "lastChecked": "2026-12-21T04:58:54.334Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-21T04:02:51.496Z"
+    "lastVerified": "2026-12-21T04:58:54.334Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -491,8 +491,8 @@
     "officialUrl": "https://github.com/kubernetes-sigs/aws-load-balancer-controller",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-20T00:52:14.804Z",
-    "lastVerified": "2026-12-20T00:52:14.804Z",
+    "lastChecked": "2026-12-21T04:58:47.189Z",
+    "lastVerified": "2026-12-21T04:58:47.189Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kubernetes-sigs-aws-load-balancer-controller",
@@ -1646,9 +1646,9 @@
   "lunasec-io-lunasec": {
     "name": "lunasec",
     "officialUrl": "https://github.com/lunasec-io/lunasec",
-    "lastChecked": "2026-12-20T21:28:15.472Z",
+    "lastChecked": "2026-12-21T04:58:49.741Z",
     "revisionIdentifier": "c6bb0762",
-    "lastVerified": "2026-12-20T21:28:15.472Z"
+    "lastVerified": "2026-12-21T04:58:49.741Z"
   },
   "seaql-sea-orm": {
     "name": "sea-orm",
@@ -3624,14 +3624,14 @@
     "officialUrl": "https://github.com/matrixorigin/matrixone",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-19T22:14:57.571Z",
-    "lastVerified": "2026-12-19T22:14:57.571Z",
+    "lastChecked": "2026-12-21T04:58:57.381Z",
+    "lastVerified": "2026-12-21T04:58:57.381Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-matrixorigin-matrixone",
-    "contentHash": "654f508244ba7b183147db869e6b4bbc247f94dba498c6e1664a9fc815d12890",
+    "contentHash": "238a59e8179c7062a2fa59a3e17321e51d6e42ba67b3bbd5692b47860d9f3191",
     "promotedRulesCount": 1,
-    "recentFixesCount": 24,
+    "recentFixesCount": 9,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -8486,9 +8486,9 @@
   "kotlin-kmp-production-sample": {
     "name": "kmp-production-sample",
     "officialUrl": "https://github.com/Kotlin/kmp-production-sample",
-    "lastChecked": "2026-12-17T18:57:22.107Z",
+    "lastChecked": "2026-12-21T04:58:44.307Z",
     "revisionIdentifier": "b0bed628",
-    "lastVerified": "2026-12-17T18:57:22.107Z"
+    "lastVerified": "2026-12-21T04:58:44.307Z"
   },
   "tokio-rs-tokio": {
     "name": "tokio-rs/tokio",
@@ -9277,14 +9277,14 @@
     "officialUrl": "https://github.com/apache/maka",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-19T12:02:52.771Z",
-    "lastVerified": "2026-12-19T12:02:52.771Z",
+    "lastChecked": "2026-12-21T04:58:44.273Z",
+    "lastVerified": "2026-12-21T04:58:44.273Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-apache-maka",
-    "contentHash": "eaff3128992c7b7d6c8d765eb3c8b510f6b3f323426b6826fa64d238bf5e6211",
+    "contentHash": "104ebf30234c3ea40d21a91e5d79dbe0378f68415aa0c82794487b39a5c47ff3",
     "promotedRulesCount": 1,
-    "recentFixesCount": 14,
+    "recentFixesCount": 25,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -10821,12 +10821,12 @@
     "officialUrl": "https://github.com/webrecorder/browsertrix-crawler",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-15T10:35:50.127Z",
-    "lastVerified": "2026-12-15T10:35:50.127Z",
+    "lastChecked": "2026-12-21T04:58:46.059Z",
+    "lastVerified": "2026-12-21T04:58:46.059Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-webrecorder-browsertrix-crawler",
-    "contentHash": "5e3e6d32c84a9c54c6bf9771a773d1785d2ba9cbc36571198a94b0b047f6673b",
+    "contentHash": "95ec3be8a90c9ff50a4abff97f48a60ec5d8b6ef369352353a9bc72f4cd138d0",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,

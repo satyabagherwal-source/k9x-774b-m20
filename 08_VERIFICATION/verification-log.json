@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-Q9US",
-    "timestamp": "2026-12-18T21:46:45.220Z",
-    "repository": "meta-llama/Llama-3.1-8B-Instruct",
-    "learningId": "learn-huggingface-meta-llama-llama-3-1-8b-instruct",
-    "contentHash": "fa043a91cbf466c1f031ace0da8d12b896245b203678b1c639106f1799bf7adc",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-QJLU",
-    "timestamp": "2026-12-18T21:46:57.858Z",
-    "repository": "openziti/zrok",
-    "learningId": "learn-github-openziti-zrok",
-    "contentHash": "f332a3ffd91850d688b6c8157fac35df768a90759f0365d1f1baa3fbeb49ad65",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-QLFX",
-    "timestamp": "2026-12-18T21:47:00.237Z",
-    "repository": "slatedb/slatedb",
-    "learningId": "learn-github-slatedb-slatedb",
-    "contentHash": "b0060a4d9b5422c5e78b5346538d1ec619d49486da87308152646153e34cb269",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-AXV4",
     "timestamp": "2026-12-18T22:02:49.456Z",
     "repository": "XingChen-AGI/TeleOCR",
@@ -7492,6 +7447,51 @@
     "contentHash": "f610020764022efe303f78a07fa12dcb2c635605776a8819843637eff1ba4bfa",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-1K56",
+    "timestamp": "2026-12-21T04:58:46.458Z",
+    "repository": "apache/maka",
+    "learningId": "learn-github-apache-maka",
+    "contentHash": "104ebf30234c3ea40d21a91e5d79dbe0378f68415aa0c82794487b39a5c47ff3",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-1LLQ",
+    "timestamp": "2026-12-21T04:58:48.350Z",
+    "repository": "webrecorder/browsertrix-crawler",
+    "learningId": "learn-github-webrecorder-browsertrix-crawler",
+    "contentHash": "95ec3be8a90c9ff50a4abff97f48a60ec5d8b6ef369352353a9bc72f4cd138d0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-1TZR",
+    "timestamp": "2026-12-21T04:58:59.223Z",
+    "repository": "matrixorigin/matrixone",
+    "learningId": "learn-github-matrixorigin-matrixone",
+    "contentHash": "238a59e8179c7062a2fa59a3e17321e51d6e42ba67b3bbd5692b47860d9f3191",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

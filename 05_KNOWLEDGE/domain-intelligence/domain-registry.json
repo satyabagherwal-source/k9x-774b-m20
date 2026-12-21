@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-21T04:46:04.951Z",
+  "last_updated": "2026-12-21T04:59:11.295Z",
   "total_records": 4548,
   "domains": {
     "A": {
@@ -24118,8 +24118,8 @@
       "title": "Quality & Verification Intelligence: matrixorigin/matrixone Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-matrixorigin-matrixone-quality-verification-intelligence-matrixorigin-matrixone-.md",
       "repository": "matrixorigin/matrixone",
-      "content_hash": "0b0e739f9d2f21fcc9c9b2430d0d10feeb77898ed0ef1b6985dd08f51fcf31c9",
-      "created_at": "2026-12-18T15:45:17.415Z"
+      "content_hash": "2de9741f2a059b901d2b946e3009357c6faf6693226dde5322d9b8d9e2c0355a",
+      "created_at": "2026-12-21T04:59:00.104Z"
     },
     "domain_intelligence-quality-verification-intelligence-matrixorigin-matrixone-learnings-core-invarian": {
       "record_id": "domain_intelligence-quality-verification-intelligence-matrixorigin-matrixone-learnings-core-invarian",
@@ -24127,8 +24127,8 @@
       "title": "Quality & Verification Intelligence: matrixorigin-matrixone-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-matrixorigin-matrixone-learnings-quality-verification-intelligence-matrixorigin-.md",
       "repository": "matrixorigin-matrixone-learnings",
-      "content_hash": "c6aa083e522a6fea254503397011026114a351bb6f9f569b3fdbdf8eb34c5fe7",
-      "created_at": "2026-12-13T17:30:58.814Z"
+      "content_hash": "664fa431899277b186820c8d0d8643e9f31bf1d71aaa9361d87ef7521b35a78e",
+      "created_at": "2026-12-21T04:59:11.295Z"
     },
     "domain_intelligence-research-knowledge-intelligence-mistralai-mistral-large-4-1t-a52b-core-invariant": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-mistralai-mistral-large-4-1t-a52b-core-invariant",
@@ -41589,8 +41589,8 @@
       "title": "Technical Construction Intelligence: apache/maka Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-maka-technical-construction-intelligence-apache-maka-core-invariants.md",
       "repository": "apache/maka",
-      "content_hash": "4708eb183721d6c0bd61539ddf527cec502688b13db53957437ddecc534f80af",
-      "created_at": "2026-12-19T12:02:55.176Z"
+      "content_hash": "b01cf671c3cb2d417c4a90ab012de28ef54af5b77e38ccdd7db48eeebe9e761a",
+      "created_at": "2026-12-21T04:58:47.516Z"
     },
     "domain_intelligence-technical-construction-intelligence-apache-maka-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-apache-maka-learnings-core-invariants",
@@ -41598,8 +41598,8 @@
       "title": "Technical Construction Intelligence: apache-maka-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-maka-learnings-technical-construction-intelligence-apache-maka-learnings-.md",
       "repository": "apache-maka-learnings",
-      "content_hash": "4678081c9d8f9b164df32078a1d7596dec661c2b94b6313043f11d6207d620ce",
-      "created_at": "2026-12-19T12:03:13.491Z"
+      "content_hash": "fddc530223b04db4a993558069d71f9985992c991f904c1102d5ab8e3d8f92fd",
+      "created_at": "2026-12-21T04:59:05.531Z"
     },
     "domain_intelligence-content-information-intelligence-meshery-meshery-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-meshery-meshery-core-invariants",
@@ -50093,8 +50093,8 @@
       "title": "Technical Construction Intelligence: webrecorder/browsertrix-crawler Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-webrecorder-browsertrix-crawler-technical-construction-intelligence-webrecorder-.md",
       "repository": "webrecorder/browsertrix-crawler",
-      "content_hash": "48a49c4fe65db52060f5fe9de3c7ff1f471cb37b0d8c3deb458b5fe437f3b71c",
-      "created_at": "2026-12-15T10:35:54.397Z"
+      "content_hash": "413f4eaaa412719d4c7b358c7e0e09a9f8aed37a625fbb2e899960f50a7c3677",
+      "created_at": "2026-12-21T04:58:49.276Z"
     },
     "domain_intelligence-technical-construction-intelligence-webrecorder-browsertrix-crawler-learnings-co": {
       "record_id": "domain_intelligence-technical-construction-intelligence-webrecorder-browsertrix-crawler-learnings-co",
@@ -50102,8 +50102,8 @@
       "title": "Technical Construction Intelligence: webrecorder-browsertrix-crawler-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-webrecorder-browsertrix-crawler-learnings-technical-construction-intelligence-we.md",
       "repository": "webrecorder-browsertrix-crawler-learnings",
-      "content_hash": "0bb2e55da2fb523016a79cf6047fe06d6b86ab98c0a7415fffdb522fed69c805",
-      "created_at": "2026-12-15T10:36:12.828Z"
+      "content_hash": "05d955bbb96f409cab4c227f9029c486db5e480a532547302cdf6021f19ffb1b",
+      "created_at": "2026-12-21T04:59:08.715Z"
     },
     "DOM-H-797E7DCD": {
       "record_id": "DOM-H-797E7DCD",

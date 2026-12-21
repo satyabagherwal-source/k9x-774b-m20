@@ -20724,3 +20724,6 @@ Every entry in this ledger must capture:
 | `learn-github-webrecorder-pywb` | `https://github.com/webrecorder/pywb` | `2e227f23` | Multi-dimensional audit evidence | 2026-12-21T04:45:25.717Z |
 | `learn-github-msasikanth-twine` | `https://github.com/msasikanth/twine` | `30a874c6` | Multi-dimensional audit evidence | 2026-12-21T04:45:27.043Z |
 | `learn-dom-d-38d6a50d` | `project://msasikanth-twine` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/msasikanth-twine-learnings.md` | 2026-12-21T04:46:03.630Z |
+| `learn-github-apache-maka` | `https://github.com/apache/maka` | `f83734d5` | Multi-dimensional audit evidence | 2026-12-21T04:58:46.466Z |
+| `learn-github-webrecorder-browsertrix-crawler` | `https://github.com/webrecorder/browsertrix-crawler` | `ec9d9a47` | Multi-dimensional audit evidence | 2026-12-21T04:58:48.356Z |
+| `learn-github-matrixorigin-matrixone` | `https://github.com/matrixorigin/matrixone` | `042dd57d` | Multi-dimensional audit evidence | 2026-12-21T04:58:59.228Z |

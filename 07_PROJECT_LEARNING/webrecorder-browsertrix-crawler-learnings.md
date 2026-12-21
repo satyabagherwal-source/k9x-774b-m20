@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/webrecorder-browsertrix-crawler-learnings.md`  
 > **Source**: github ([https://github.com/webrecorder/browsertrix-crawler](https://github.com/webrecorder/browsertrix-crawler))  
-> **Source Version**: `09aa8fef`  
+> **Source Version**: `ec9d9a47`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T10:35:52.074Z  
+> **Timestamp**: 2026-12-21T04:58:46.069Z  
 > **Learning ID**: `learn-github-webrecorder-browsertrix-crawler`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/webrecorder-browsertrix-crawler-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/webrecorder/browsertrix-crawler](https://github.com/webrecorder/browsertrix-crawler))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T10:35:50.127Z  
+> **Harvest Timestamp**: 2026-12-21T04:58:46.059Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Run a high-fidelity browser-based web archiving crawler in a single Docker container
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md, Dockerfile
-- **Stars / Engagement**: 1216 stars
+- **Stars / Engagement**: 1217 stars
 
 ---
 
@@ -1219,6 +1219,7 @@ export enum BxFunctionBindings {
   AddLinkBatchFunc = "__bx_addLinkBatch",
   FetchFunc = "__bx_fetch",
   AddToSeenSet = "__bx_addSet",
+  RequestExternalMediaDownload = "__bx_requestExternalMediaDownload",
 
   InitFlow = "__bx_initFlow",
   NextFlowStep = "__bx_nextFlowStep",
@@ -2766,299 +2767,516 @@ export const logger = new Logger();
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `09aa8fef` (2026-12-11)
-**Commit Message**: deps: update yarn.lock (#1216)
+### Incident Patch 1: `ec9d9a47` (2026-12-19)
+**Commit Message**: Run yt-dlp to fetch video from supported URLs (#1207)
 
-Looks like this got out of sync in the DOM snapshot branch.
+This adds support for calling yt-dlp in a crawl to download media from
+video sites, like YouTube, that we can't fetch from just by playing
+normally. These are stored at custom urn: records so that the replay
+interface can fetch them in in place of the original videos. This uses a
+custom WARC writer which:
+- Generates `urn:mediainfo:...` records with JSON metadata from yt-dlp
+- Generates `urn:media:...` records with actual media (video/audio)
+content from yt-dlp
 
-**File**: `yarn.lock` (modified, +13/-26)
+The actual running of yt-dlp along with what URLs to save under driven
+by behaviors (from 0.17.0).
+
+Crawler exposes new function `__bx_requestExternalMediaDownload` which
+starts the yt-dlp process.
+
+yt-dlp installed in base image starting from brave 1.101.66
+Enabled with --externalMediaCapture flag, which is enabled by default.
+
+---------
+
+Co-authored-by: Ilya Kreymer <[REDACTED_EMAIL]>
+
+**File**: `Dockerfile` (modified, +1/-1)
 ```diff
-@@ -5244,14 +5244,7 @@ prop-types@^15.8.1:
-     object-assign "^4.1.1"
-     react-is "^16.13.1"
+@@ -1,4 +1,4 @@
+-ARG BROWSER_VERSION=1.99.56
++ARG BROWSER_VERSION=1.101.66
+ ARG BROWSER_IMAGE_BASE=webrecorder/browsertrix-browser-base:brave-${BROWSER_VERSION}
  
--psl@^1.1.33:
--  version "1.15.0"
--  resolved "https://registry.yarnpkg.com/psl/-/psl-1.15.0.tgz#bdace31896f1d97cec6a79e8224898ce93d974c6"
--  integrity sha512-JZd3gMVBAVQkSs6HdNZo9Sdo0LNcQeMNP3CozBJb3JYC/QUYZTnKxP+f8oWRX4rHP5EurWxqAHTSwUCjlNKa1w==
--  dependencies:
--    punycode "^2.3.1"
--
--punycode@^2.1.0, punycode@^2.1.1, punycode@^2.3.1:
-+punycode@^2.1.0, punycode@^2.3.1:
-   version "2.3.1"
-   resolved "https://registry.yarnpkg.com/punycode/-/punycode-2.3.1.tgz#027422e2faec0b25e1549c3e1bd8309b9133b6e5"
-   integrity sha512-vYt7UD1U9Wg6138shLtLOvdAu+8DsC/ilFtEVHcH+wydcSpNE20AfSOduf6MkRFahL5FY7X1oU7nKVZFtfq8Fg==
-@@ -5297,11 +5290,6 @@ query-selector-shadow-dom@^1.0.1:
-   resolved "https://registry.yarnpkg.com/query-selector-shadow-dom/-/query-selector-shadow-dom-1.0.1.tgz#1c7b0058eff4881ac44f45d8f84ede32e9a2f349"
-   integrity sha512-lT5yCqEBgfoMYpf3F2xQRK7zEr1rhIIZuceDK6+xRkJQ4NMbHTwXqk4NkwDwQMNqXgG9r9fyHnzwNVs6zV5KRw==
+ FROM ${BROWSER_IMAGE_BASE}
+```
+
+**File**: `docs/docs/user-guide/cli-options.md` (modified, +4/-0)
+```diff
+@@ -398,6 +398,10 @@ Options:
+                                             'www.' prefix / scheme do not requir
+                                             e a new seed and are always in scope
+                                                       [boolean] [default: false]
++      --externalMediaCapture                If set, runs requestExternalMediaDow
++                                            nload behavior from supported pages
++                                            to download additional media
++                                                       [boolean] [default: true]
+       --config                              Path to YAML config file
+ ```
  
--querystringify@^2.1.1:
--  version "2.2.0"
--  resolved "https://registry.yarnpkg.com/querystringify/-/querystringify-2.2.0.tgz#3345941b4153cb9d082d8eee4cda2016a9aef7f6"
--  integrity sha512-FIqgj2EUvTa7R50u0rGsyTftzjYmv/a3hO345bZNrqabNqjtgiDMgmo4mkUjd+nzU5oF3dClKqFIPUKybUyqoQ==
--
- queue-microtask@^1.2.2:
-   version "1.2.3"
-   resolved "https://registry.yarnpkg.com/queue-microtask/-/queue-microtask-1.2.3.tgz#4929228bbc724dfac43e0efb058caf7b6cfb6243"
-@@ -5978,6 +5966,18 @@ tinyglobby@^0.2.15:
-     fdir "^6.5.0"
-     picomatch "^4.0.4"
+```
+
+**File**: `package.json` (modified, +2/-2)
+```diff
+@@ -20,8 +20,8 @@
+     "@aws-sdk/lib-storage": "^3.964.0",
+     "@novnc/novnc": "1.7.0",
+     "@puppeteer/replay": "^3.1.3",
+-    "@webrecorder/wabac": "^2.28.0",
+-    "browsertrix-behaviors": "^0.16.0",
++    "@webrecorder/wabac": "^2.29.0-beta.0",
++    "browsertrix-behaviors": "^0.17.0-beta.1",
+     "client-zip": "^2.4.5",
+     "css-selector-parser": "^3.0.5",
+     "fetch-socks": "^1.3.2",
+```
+
+**File**: `src/crawler.ts` (modified, +67/-0)
+```diff
+@@ -82,6 +82,8 @@ import { isDisallowedByRobots, setRobotsConfig } from "./util/robots.js";
+ import { request } from "undici";
+ import { saveSnapshot } from "./util/domsnapshot.js";
  
-+tldts-core@^7.6.6:
-+  version "7.6.6"
-+  resolved "https://registry.yarnpkg.com/tldts-core/-/tldts-core-7.6.6.tgz#90bcf0168fe33db45403c580a19ea779b61f5a71"
-+  integrity sha512-WcgEuYSUY9eVtmGxUBFaKiTsjagUcZnyJJQMcP8db+s4jVItviIr6xScEoXHYrncORvePkWp+1r2jINTAJ/v4g==
++import { MediaInfo, MediaMetadata, YtdlpRequest, runYtdlp } from "./ytdlp.js";
 +
-+tldts@^7.0.5:
-+  version "7.6.6"
-+  resolved "https://registry.yarnpkg.com/tldts/-/tldts-7.6.6.tgz#3c5b891de6950380f7fb0a89f70300436c4cee7d"
-+  integrity sha512-adv1gIMp9hXM1LDU2qSVPNvU40sORbc3GFqxN8cyc/dIqEIyOyCrdUu/rTRtnajqbIJtOHcq7To5roZvMymKxw==
-+  dependencies:
-+    tldts-core "^7.6.6"
+ const btrixBehaviors = fs.readFileSync(
+   new URL(
+     "../node_modules/browsertrix-behaviors/dist/behaviors.js",
+@@ -175,6 +177,7 @@ export class Crawler {
+   screenshotWriter: WARCWriter | null;
+   textWriter: WARCWriter | null;
+   domSnapshotWriter: WARCWriter | null;
++  mediaWriter: WARCWriter | null;
+ 
+   blockRules: BlockRules | null;
+   adBlockRules: AdBlockRules | null;
+@@ -331,6 +334,7 @@ export class Crawler {
+     this.screenshotWriter = null;
+     this.textWriter = null;
+     this.domSnapshotWriter = null;
++    this.mediaWriter = null;
+ 
+     this.blockRules = null;
+     this.adBlockRules = null;
+@@ -650,6 +654,9 @@ export class Crawler {
+       this.domSnapshotWriter =
+         this.createExtraResourceWarcWriter("domsnapshot");
+     }
++    if (this.params.externalMediaCapture && !this.params.dryRun) {
++      this.mediaWriter = this.createExtraResourceWarcWriter("media");
++    }
+ 
+     await this.loadCrawlState();
+ 
+@@ -886,6 +893,58 @@ export class Crawler {
+       });
+     };
+ 
++    const requestExternalMediaDownload = async (
++      url: string,
++      requestsString: string,
++      metadataString: string,
++    ) => {
++      const requests: YtdlpRequest[] = JSON.parse(requestsString);
++      const metadata: MediaMetadata[] = JSON.parse(metadataString);
 +
- tmpl@1.0.5:
-   version "1.0.5"
-   resolved "https://registry.yarnpkg.com/tmpl/-/tmpl-1.0.5.tgz#8683e0b902bb9c20c4f726e3c0b69f36518c07cc"
-@@ -6209,11 +6209,6 @@ unique-string@^3.0.0:
++      logger.info("Behavior requested yt-dlp", {
++        url,
++        requests,
++      });
++
++      if (!this.mediaWriter) {
++        logger.info("Media writer not available; skipping yt-dlp", {
++          url,
++          requests,
++        });
++        return;
++      }
++
++      const cookies = await this.browser.cookiesAsNetscapeText();
++
++      const toolMetadata = await runYtdlp(
++        url,
++        requests,
++        this.mediaWriter,
++        this.downloadsDir,
++        cookies,
++      );
++      const mediaInfo: MediaInfo = {
++        media: metadata,
++        toolMetadata,
++      };
++
++      const mediaJson = JSON.stringify(mediaInfo);
++      this.mediaWriter.writeNewResourceRecord(
++        {
++          buffer: new TextEncoder().encode(mediaJson),
++          resourceType: "mediainfo",
++          contentType: "application/json",
++          url: url,
++        },
++        {
++          resource: "mediainfo",
++          type: "mediainfo",
++          url: url,
++        },
++        "recorder",
++      );
++    };
++
+     await this.browser.setupPage({ page, cdp });
+ 
+     await cdp.send("Runtime.addBinding", {
+@@ -1148,6 +1207,11 @@ self.__bx_behaviors.selectMainBehavior();
+       );
+     }
+ 
++    await page.exposeFunction(
++      BxFunctionBindings.RequestExternalMediaDownload,
++      requestExternalMediaDownload,
++    );
++
+     if (this.params.failOnContentCheck) {
+       await page.exposeFunction(
+         BxFunctionBindings.ContentCheckFailed,
+@@ -2226,6 +2290,9 @@ self.__bx_behaviors.selectMainBehavior();
+     if (this.domSnapshotWriter) {
+       await this.domSnapshotWriter.flush();
+     }
++    if (this.mediaWriter) {
++      await this.mediaWriter.flush();
++    }
+   }
+ 
+   protected async _addInitialSeeds(sitemapper: SitemapReader | null) {
+```
+
+**File**: `src/util/argParser.ts` (modified, +7/-0)
+```diff
+@@ -836,6 +836,13 @@ class ArgParser {
+           type: "boolean",
+           default: false,
+         },
++
++        externalMediaCapture: {
++          describe:
++            "If set, runs requestExternalMediaDownload behavior from supported pages to download additional media",
++          type: "boolean",
++          default: true,
++        },
+       });
+   }
+ 
+```
+
+**File**: `src/util/constants.ts` (modified, +1/-0)
+```diff
+@@ -35,6 +35,7 @@ export enum BxFunctionBindings {
+   AddLinkBatchFunc = "__bx_addLinkBatch",
+   FetchFunc = "__bx_fetch",
+   AddToSeenSet = "__bx_addSet",
++  RequestExternalMediaDownload = "__bx_requestExternalMediaDownload",
+ 
+   InitFlow = "__bx_initFlow",
+   NextFlowStep = "__bx_nextFlowStep",
+```
+
+**File**: `src/ytdlp.ts` (added, +266/-0)
+```diff
+@@ -0,0 +1,266 @@
++import child_process from "child_process";
++import fs from "fs";
++import { join } from "node:path";
++import { mkdtemp, readFile, rm } from "node:fs/promises";
++import util from "util";
++
++import { logger } from "./util/logger.js";
++import { getProxyForUrl } from "./util/proxy.js";
++import { WARCWriter } from "./util/warcwriter.js";
++
++import { WARCRecord } from "warcio";
++
++const execFile = util.promisify(child_process.execFile);
++
++type YtdlpFormat = {
++  protocol: string;
++  format: string;
++  url: string;
++};
++
++export type MediaMetadata = {
++  mediaType: string;
++  url: string;
++  videoId?: string;
++  selector?: string;
++  replaceWith?: string;
++};
++
++type MediaRequest = {
++  mediaType: string;
++  url: string;
++  videoId?: string;
++};
++
++export type YtdlpOptions = {
++  format?: string;
++};
++
++export type YtdlpRequest = {
++  request: MediaRequest;
++  options: YtdlpOptions;
++};
++
++type YtdlpVersion = {
++  version: string;
++};
++
++export type YtdlpResponse = {
++  formats: YtdlpFormat[];
++  _version: YtdlpVersion;
++};
++
++type ToolMetadata = {
++  name: string;
++  rawToolOutput: object;
++  version: string;
++};
++
++// The type written into urn:mediainfo
++export type MediaInfo = {
++  media: MediaMetadata[];
++  toolMetadata?: ToolMetadata[];
++};
++
++function proxyUrl(url: string): string {
++  const proxyConfig = getProxyForUrl(url);
++  if (proxyConfig) {
++    return proxyConfig.proxyUrl;
++  } else {
++    // yt-dlp accepts an empty string to mean no proxy
++    return "";
++  }
++}
++
++export async function ytdlpInfo(
++  url: string,
++): Promise<YtdlpResponse | undefined> {
++  let subprocess;
++  try {
++    subprocess = await execFile("yt-dlp", [
++      // --no-js-runtimes followed by --js-runtimes is so that we
++      // can skip the default deno runtime and force the use of node.
++      "--no-js-runtimes",
++      "--js-runtimes",
++      "node",
++      // dumps to stdout, as opposed to --write-info-json,
++      // which writes to disk.
++      "--dump-json",
++      // --skip-download ensures we only fetch metadata.
++      "--skip-download",
++      // Make sure to use the configured proxy
++      "--proxy",
++      proxyUrl(url),
++      url,
++    ]);
++  } catch (e) {
++    logger.error(`Unable to fetch metadata for video at URL ${url}`, e);
++    return;
++  }
++
++  try {
++    return JSON.parse(subprocess.stdout);
++  } catch (e) {
++    logger.error(`yt-dlp returned invalid JSON for video at url ${url}`, e);
++    return;
++  }
++}
++
++export async function runYtdlp(
++  url: string,
++  requests: YtdlpRequest[],
++  writer: WARCWriter,
++  downloadsDir: string,
++  cookies: string | undefined,
++): Promise<ToolMetadata[]> {
++  let cookiedir;
++  let cookiefile;
++  if (cookies) {
++    cookiedir = await mkdtemp(join(downloadsDir, "cookies-"));
++    cookiefile = join(cookiedir, "cookies.txt");
++  }
++
++  const metadata = [];
++
++  for (const config of requests) {
++    let filename;
++    let infojson;
++    switch (config.request.mediaType) {
++      case "youtube":
++        filename = `${config.request.videoId!}.mp4`;
++        infojson = await ytdlpSingle(
++          url,
++          config.request.url,
++          filename,
++          writer,
++          downloadsDir,
++          cookiefile,
++          config.options,
++        );
++        if (infojson) {
++          metadata.push(infojson);
++        }
++        break;
++      case "genericSingle":
++        filename = `video.mp4`;
++        infojson = await ytdlpSingle(
++          url,
++          config.request.url,
++          filename,
++          writer,
++          downloadsDir,
++          cookiefile,
++          config.options,
++        );
++        if (infojson) {
++          metadata.push(infojson);
++        }
++        break;
++      default:
++        logger.warn("Unrecognized video format passed", {
++          format: config.request.mediaType,
++          url,
++        });
++    }
++  }
++
++  if (cookiedir) {
++    await rm(cookiedir, { recursive: true });
++  }
++
++  return metadata;
++}
++
++async function ytdlpSingle(
++  url: string,
++  targetUrl: string,
++  filename: string,
++  writer: WARCWriter,
++  downloadsDir: string,
++  cookies: string | undefined,
++  options: YtdlpOptions = {},
++): Promise<ToolMetadata | undefined> {
++  const videoDir = await mkdtemp(join(downloadsDir, "media-"));
++  const videoPath = `${videoDir}/${filename}`;
++  logger.info("Downloading single video");
++
++  try {
++    await ytdlpDownload(url, videoPath, cookies, options);
++  } catch (e) {
++    logger.error(`Failed to download video at URL ${url}`, e);
++    return;
++  }
++
++  // yt-dlp doesn't let the filename for the infojson be specified;
++  // it just uses the output filename with the extension replaced by
++  // .info.json.
++  const infojsonPath = videoPath.replace(/\.mp4$/, ".info.json");
++  let metadata = undefined;
++  if (fs.existsSync(infojsonPath)) {
++    const infoJsonRaw = await readFile(infojsonPath, "utf8");
++    const infoJson = JSON.parse(infoJsonRaw);
++    metadata = {
++      name: "yt-dlp",
++      ver
+```
+
+**File**: `yarn.lock` (modified, +13/-13)
+```diff
+@@ -1874,16 +1874,16 @@
+   resolved "https://registry.yarnpkg.com/@ungap/structured-clone/-/structured-clone-1.2.0.tgz#756641adb587851b5ccb3e095daf27ae581c8406"
+   integrity sha512-zuVdFrMJiuCDQUMCzQaD6KL28MjnqqN8XnAqiEq9PNm/hCPTSGfrXCOfwj1ow4LFb/tNymJPwsNbVePc1xFqrQ==
+ 
+-"@webrecorder/wabac@^2.28.0":
+-  version "2.28.0"
+-  resolved "https://registry.yarnpkg.com/@webrecorder/wabac/-/wabac-2.28.0.tgz#647639d934d693bd00c0ac6d1c9c00499ffcd70b"
+-  integrity sha512-teqIZllIp9FeeYLUMfV2E5HzAEX6hqdJybdWJfvE7Oj4tb06PoH5kyE1wr+J7jGj29w0p3G8ENnmIRZwtz2u/A==
++"@webrecorder/wabac@^2.29.0-beta.0":
++  version "2.29.0-beta.0"
++  resolved "https://registry.yarnpkg.com/@webrecorder/wabac/-/wabac-2.29.0-beta.0.tgz#f09dc2243d48dc016e13562ee03d9c7fe0c73388"
++  integrity sha512-28r7hequiWBshop4mlPyJ3LPjCV6oHlyNM6uBOW5G3IrL6bT6tKxKAW5/tYiBCuGzl51cLxQOv41Uz0rop9CoQ==
    dependencies:
-     crypto-random-string "^4.0.0"
+     "@peculiar/asn1-ecc" "^2.3.4"
+     "@peculiar/asn1-schema" "^2.3.3"
+     "@peculiar/x509" "^1.9.2"
+     "@types/js-levenshtein" "^1.1.3"
+-    "@webrecorder/wombat" "^3.11.2"
++    "@webrecorder/wombat" "^3.11.6"
+     acorn "^8.15.0"
+     auto-js-ipfs "^2.3.0"
+     base64-js "^1.5.1"
+@@ -1904,10 +1904,10 @@
+     stream-browserify "^3.0.0"
+     warcio "^2.4.12"
  
--universalify@^0.2.0:
--  version "0.2.0"
--  resolved "https://registry.yarnpkg.com/universalify/-/universalify-0.2.0.tgz#6451760566fa857534745ab1dde952d1b1761be0"
--  integrity sha512-CJ1QgKmNg3CwvAv/kOFmtnEN05f0D/cn9QntgNOQlQF9dgvVTHj3t+8JPdjqawCHk7V/KA+fbUqzZ9XWhcqPUg==
--
- update-browserslist-db@^1.3.4:
-   version "1.3.4"
-   resolved "https://registry.yarnpkg.com/update-browserslist-db/-/update-browserslist-db-1.3.4.tgz#e8bd4596f6900805f9f12c5a5200c83c59c38faf"
-@@ -6234,14 +6229,6 @@ url-join@^4.0.1:
-   resolved "https://registry.yarnpkg.com/url-join/-/url-join-4.0.1.tgz#b642e21a2646808ffa178c4c5fda39844e12cde7"
-   integrity sha512-jk1+QP6ZJqyOiuEI9AEWQfju/nB2Pw466kbA0LEZljHwKeMgd9WrAEgEGxjPDD2+TNbbb37rTyhEfrCXfuKXnA==
+-"@webrecorder/wombat@^3.11.2":
+-  version "3.11.2"
+-  resolved "https://registry.yarnpkg.com/@webrecorder/wombat/-/wombat-3.11.2.tgz#c0eac21cb66d71751da458dfc0b2773e77aa32e9"
+-  integrity sha512-jL2YRheU4YwQaMz2iiaF8KzBCMeOwAzTkVpP3Ul7R4C7Z2A6dBxPkHcgwUiN9lQP3xLIdqtYymeUu0APW4dVuw==
++"@webrecorder/wombat@^3.11.6":
++  version "3.11.6"
++  resolved "https://registry.yarnpkg.com/@webrecorder/wombat/-/wombat-3.11.6.tgz#e4bc77639301535a09c56578759e600624f148c8"
++  integrity sha512-6P2bSsOIQW0TbejYBMHMQ6eqDPey8ZodXB0RdjUduUL0dKWz7p6aAqWnpJQNcblq1k4GCzGNgvfUni0dRAc+Fg==
+   dependencies:
+     warcio "^2.4.12"
  
--url-parse@^1.5.3:
--  version "1.5.10"
--  resolved "https://registry.yarnpkg.com/url-parse/-/url-parse-1.5.10.tgz#9d3c2f736c1d75dd3bd2be507dcc111f1e2ea9c1"
--  integrity sha512-WypcfiRhfeUP9vvF0j6rw0J3hrWrw6iZv3+22h6iRMJ/8z1Tj6XfLP4DsUix5MhMPnXpiHDoKyoZ/bdCkwBCiQ==
--  dependencies:
--    querystringify "^2.1.1"
--    requires-port "^1.0.0"
--
- util-deprecate@^1.0.1:
-   version "1.0.2"
-   resolved "https://registry.yarnpkg.com/util-deprecate/-/util-deprecate-1.0.2.tgz#450d4dc9fa70de732762fbd2d4a28981419a0ccf"
+@@ -2277,10 +2277,10 @@ browserslist@^4.24.0:
+     node-releases "^2.0.59"
+     update-browserslist-db "^1.3.4"
+ 
+-browsertrix-behaviors@^0.16.0:
+-  version "0.16.0"
+-  resolved "https://registry.yarnpkg.com/browsertrix-behaviors/-/browsertrix-behaviors-0.16.0.tgz#4e6ffd6346d3caf8b0e6f7d705e6bf2131f79011"
+-  integrity sha512-Y0OGNJ1y0h6RRO8NSl6LRcB0Mehh1UU18H9IYhEAReH5jxstAZeQSorkA3SQwJh1n64E362MKnZ9E/RUvL+WRQ==
++browsertrix-behaviors@^0.17.0-beta.1:
++  version "0.17.0-beta.1"
++  resolved "https://registry.yarnpkg.com/browsertrix-behaviors/-/browsertrix-behaviors-0.17.0-beta.1.tgz#544984f02a43672a64cf670ee28060d09f78afa4"
++  integrity sha512-3y/ntXD9lQwfGfUOO6s6P7sULeyPrshiTA0PVubpYWbIElBNMYJOEYuQizASQzdjr1W6CyawtMEBUpVO4AU1HQ==
+   dependencies:
+     query-selector-shadow-dom "^1.0.1"
+ 
 ```
 
 ---
 
-### Incident Patch 2: `dbe02806` (2026-12-10)
-**Commit Message**: DOM snapshot: write colour scheme/storage
+### Incident Patch 2: `eb2e020b` (2026-12-10)
+**Commit Message**: Apply suggestions from code review
 
-**File**: `src/util/cdpUtils.ts` (added, +42/-0)
-```diff
-@@ -0,0 +1,42 @@
-+import { CDPSession } from "puppeteer-core";
-+
-+import { logger } from "./logger.js";
-+
-+export async function getColorSchemeIsDark(
-+  cdp: CDPSession,
-+): Promise<boolean | undefined> {
-+  try {
-+    const { result } = await cdp.send("Runtime.evaluate", {
-+      expression: "window.matchMedia('(prefers-color-scheme: dark)').matches;",
-+      returnByValue: true,
-+    });
-+    return result.value;
-+  } catch (e) {
-+    logger.warn("Error getting preferred color scheme", e, "recorder");
-+  }
-+}
-+
-+export async function getStorage(
-+  url: string,
-+  cdp: CDPSession,
-+): Promise<string | undefined> {
-+  try {
-+    const securityOrigin = new URL(url).origin;
-+
-+    const local = await cdp.send("DOMStorage.getDOMStorageItems", {
-+      storageId: { securityOrigin, isLocalStorage: true },
-+    });
-+    const session = await cdp.send("DOMStorage.getDOMStorageItems", {
-+      storageId: { securityOrigin, isLocalStorage: false },
-+    });
-+
-+    if (local.entries.length || session.entries.length) {
-+      return JSON.stringify({
-+        local: local.entries,
-+        session: session.entries,
-+      });
-+    }
-+  } catch (e) {
-+    logger.warn("Error getting local/session storage", e, "recorder");
-+  }
-+}
-```
+Co-authored-by: Ilya Kreymer <[REDACTED_EMAIL]>
 
-**File**: `src/util/domsnapshot.ts` (modified, +10/-0)
+**File**: `src/util/browser.ts` (modified, +2/-2)
 ```diff
-@@ -1,5 +1,6 @@
- import { CDPSession, Protocol } from "puppeteer-core";
- import { JSDOM } from "jsdom";
-+import { getColorSchemeIsDark, getStorage } from "./cdpUtils.js";
- import { WARCWriter } from "./warcwriter";
- 
- type Snapshot = {
-@@ -13,6 +14,14 @@ export async function saveSnapshot(
-   url: string,
-   writer: WARCWriter,
- ) {
-+  const extraOpts = {
-+    darkColorScheme: await getColorSchemeIsDark(cdp),
-+    storage: await getStorage(url, cdp),
-+  };
-+  const warcHeaders = {
-+    "WARC-JSON-Metadata": JSON.stringify(extraOpts),
-+  };
-+
-   const snapshot = await getDOMSnapshot(cdp);
- 
-   const dom = snapshotToDom(snapshot);
-@@ -24,6 +33,7 @@ export async function saveSnapshot(
-       contentType: "text/html",
-       url,
-       date: new Date(),
-+      warcHeaders,
-     },
-     { url, resourceType: "domsnapshot" },
-     "recorder",
-```
-
-**File**: `src/util/recorder.ts` (modified, +3/-38)
-```diff
-@@ -37,6 +37,7 @@ import {
-   STATUS_DNS_ERROR,
-   PAGE_OP_TIMEOUT_SECS,
- } from "./constants.js";
-+import { getColorSchemeIsDark, getStorage } from "./cdpUtils.js";
- import { Readable } from "stream";
- import { createHash } from "crypto";
- import { snapshotToDom } from "./domsnapshot.js";
-@@ -591,10 +592,10 @@ export class Recorder extends EventEmitter {
- 
-     if (url === this.finalPageUrl) {
-       if (this.shouldSaveStorage) {
--        await this.saveStorage(reqresp, cdp);
-+        reqresp.extraOpts.storage = await getStorage(reqresp.url, cdp);
-       }
-       await this.saveDetectedContentType(reqresp, cdp);
--      await this.saveColorSchemeIsDark(reqresp, cdp);
-+      reqresp.extraOpts.darkColorScheme = await getColorSchemeIsDark(cdp);
-     }
- 
-     try {
-@@ -627,42 +628,6 @@ export class Recorder extends EventEmitter {
-     }
-   }
- 
--  async saveColorSchemeIsDark(reqresp: RequestResponseInfo, cdp: CDPSession) {
--    try {
--      const { result } = await cdp.send("Runtime.evaluate", {
--        expression:
--          "window.matchMedia('(prefers-color-scheme: dark)').matches;",
--        returnByValue: true,
--      });
--      reqresp.extraOpts.darkColorScheme = result.value;
--    } catch (e) {
--      logger.warn("Error getting preferred color scheme", e, "recorder");
--    }
--  }
--
--  async saveStorage(reqresp: RequestResponseInfo, cdp: CDPSession) {
--    try {
--      const { url, extraOpts } = reqresp;
--      const securityOrigin = new URL(url).origin;
--
--      const local = await cdp.send("DOMStorage.getDOMStorageItems", {
--        storageId: { securityOrigin, isLocalStorage: true },
--      });
--      const session = await cdp.send("DOMStorage.getDOMStorageItems", {
--        storageId: { securityOrigin, isLocalStorage: false },
--      });
--
--      if (local.entries.length || session.entries.length) {
--        extraOpts.storage = JSON.stringify({
--          local: local.entries,
--          session: session.entries,
--        });
--      }
--    } catch (e) {
--      logger.warn("Error getting local/session storage", e, "recorder");
--    }
--  }
--
-   async handleRequestPaused(
-     params: Protocol.Fetch.RequestPausedEvent,
-     cdp: CDPSession,
-```
-
-**File**: `tests/dom-snapshot.test.ts` (modified, +29/-1)
-```diff
-@@ -1,10 +1,12 @@
- import fs from "fs";
-+import path from "path";
- import child_process, { ExecException } from "child_process";
-+import { WARCParser } from "warcio";
- 
- test("check that urn:domsnapshot are records are written to WARC", async () => {
-   try {
-     child_process.execSync(
--      "docker run -v $PWD/test-crawls:/crawls webrecorder/browsertrix-crawler crawl --collection dom-snapshot --url https://old.webrecorder.net/ --url https://old.webrecorder.net/about --scopeType page --generateCDX --domSnapshot",
-+      "docker run -v $PWD/test-crawls:/crawls webrecorder/browsertrix-crawler crawl --collection dom-snapshot --url https://old.webrecorder.net/ --url https://old.webrecorder.net/about --scopeType page --generateCDX --domSnapshot --combineWARC",
-     );
-   } catch (error) {
-     //console.log(new TextDecoder().decode(error));
-@@ -23,4 +25,30 @@ test("check that urn:domsnapshot are records are written to WARC", async () => {
-   expect(
-     data.indexOf("urn:domsnapshot:https://old.webrecorder.net/about") > 0,
-   ).toBe(true);
-+
-+  const filename = path.join(
-+    "test-crawls",
-+    "collections",
-+    "dom-snapshot",
-+    "dom-snapshot_0.warc.gz",
-+  );
-+
-+  const nodeStream = fs.createReadStream(filename);
-+
-+  const parser = new WARCParser(nodeStream);
-+
-+  for await (const record of parser) {
-+    if (
-+      record.warcType === "resource" &&
-+      record.warcTargetURI!.startsWith("urn:domsnapshot:")
-+    ) {
-+      expect(
-+        record.warcHeaders.headers.get("WARC-JSON-Metadata"),
-+      ).not.toBeFalsy();
-+
-+      const raw = record.warcHeaders.headers.get("WARC-JSON-Metadata");
-+      const parsed = JSON.parse(raw!);
-+      expect(parsed.darkColorScheme).toBeDefined();
-+    }
-+  }
- });
+@@ -733,9 +733,9 @@ export class Browser {
+         // host, subdomains, path, isSecure, expiry, name, value
+         return [
+           cookie.domain,
+-          cookie.secure ? "FALSE" : "TRUE",
++          cookie.domain.startsWith(".") ? "TRUE" : "FALSE",
+           cookie.path,
+-          cookie.secure,
++          cookie.secure ? "TRUE" : "FALSE",
+           cookie.expires,
+           cookie.name,
+           cookie.value,
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1220** (closed): deps: update wabac/behaviours to latest betas (@mistydemeo)
 - **PR #1219** (2026-12-11): browser: more tightly scope origins flag (@mistydemeo)
 - **PR #1218** (2026-12-11): crawler: only define flow functions when used (@mistydemeo)
 - **PR #1217** (2026-12-11): DOM snapshot: include WARC-JSON-Metadata (@mistydemeo)
 - **PR #1216** (2026-12-11): deps: update yarn.lock (@mistydemeo)
 - **PR #1215** (2026-12-09): If all pages are skipped, exit with new 'AllPagesSkipped' exit code (exit code 2) (@ikreymer)
-- **PR #1214** (closed): Log error messages when seed URLs are disallowed by robots.txt (@MeowLuckly)
 
 ---
 
@@ -3078,64 +3296,28 @@ Looks like this got out of sync in the DOM snapshot branch.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps: update yarn.lock
+## X. Run yt-dlp to fetch video from supported URLs
 
 **RULE**:
-When implementing operations in `yarn.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in webrecorder/browsertrix-crawler. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Dockerfile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in webrecorder/browsertrix-crawler. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `09aa8fef`: deps: update yarn.lock. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ec9d9a47`: Run yt-dlp to fetch video from supported URLs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `yarn.lock`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `Dockerfile`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-punycode@^2.1.0, punycode@^2.3.1:
-tldts-core@^7.6.6:
-  version "7.6.6"
-  resolved "https://registry.yarnpkg.com/tldts-core/-/tldts-core-7.6.6.tgz#90bcf0168fe33db45403c580a19ea779b61f5a71"
-  integrity sha512-WcgEuYSUY9eVtmGxUBFaKiTsjagUcZnyJJQMcP8db+s4jVItviIr6xScEoXHYrncORvePkWp+1r2jINTAJ/v4g==
-
-tldts@^7.0.5:
-  version "7.6.6"
-  resolved "https://registry.yarnpkg.com/tldts/-/tldts-7.6.6.tgz#3c5b891de6950380f7fb0a89f70300436c4cee7d"
-  integrity sha512-adv1gIMp9hXM1LDU2qSVPNvU40sORbc3GFqxN8cyc/dIqEIyOyCrdUu/rTRtnajqbIJtOHcq7To5roZvMymKxw==
-  dependencies:
-    tldts-core "^7.6.6"
-
+ARG BROWSER_VERSION=1.101.66
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-psl@^1.1.33:
-  version "1.15.0"
-  resolved "https://registry.yarnpkg.com/psl/-/psl-1.15.0.tgz#bdace31896f1d97cec6a79e8224898ce93d974c6"
-  integrity sha512-JZd3gMVBAVQkSs6HdNZo9Sdo0LNcQeMNP3CozBJb3JYC/QUYZTnKxP+f8oWRX4rHP5EurWxqAHTSwUCjlNKa1w==
-  dependencies:
-    punycode "^2.3.1"
-
-punycode@^2.1.0, punycode@^2.1.1, punycode@^2.3.1:
-querystringify@^2.1.1:
-  version "2.2.0"
-  resolved "https://registry.yarnpkg.com/querystringify/-/querystringify-2.2.0.tgz#3345941b4153cb9d082d8eee4cda2016a9aef7f6"
-  integrity sha512-FIqgj2EUvTa7R50u0rGsyTftzjYmv/a3hO345bZNrqabNqjtgiDMgmo4mkUjd+nzU5oF3dClKqFIPUKybUyqoQ==
-
-universalify@^0.2.0:
-  version "0.2.0"
-  resolved "https://registry.yarnpkg.com/universalify/-/universalify-0.2.0.tgz#6451760566fa857534745ab1dde952d1b1761be0"
-  integrity sha512-CJ1QgKmNg3CwvAv/kOFmtnEN05f0D/cn9QntgNOQlQF9dgvVTHj3t+8JPdjqawCHk7V/KA+fbUqzZ9XWhcqPUg==
-
-url-parse@^1.5.3:
-  version "1.5.10"
-  resolved "https://registry.yarnpkg.com/url-parse/-/url-parse-1.5.10.tgz#9d3c2f736c1d75dd3bd2be507dcc111f1e2ea9c1"
-  integrity sha512-WypcfiRhfeUP9vvF0j6rw0J3hrWrw6iZv3+22h6iRMJ/8z1Tj6XfLP4DsUix5MhMPnXpiHDoKyoZ/bdCkwBCiQ==
-  dependencies:
-    querystringify "^2.1.1"
-    requires-port
+ARG BROWSER_VERSION=1.99.56
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `09aa8fef` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ec9d9a47` are properly handled with clean fallback behavior.

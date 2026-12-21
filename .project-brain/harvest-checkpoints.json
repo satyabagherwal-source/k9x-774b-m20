@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-21T04:45:27.053Z",
+  "last_updated": "2026-12-21T04:58:59.239Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4881,14 +4881,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-matrixorigin-matrixone",
-      "content_hash": "654f508244ba7b183147db869e6b4bbc247f94dba498c6e1664a9fc815d12890",
-      "verified_at": "2026-12-19T22:14:59.904Z",
+      "content_hash": "238a59e8179c7062a2fa59a3e17321e51d6e42ba67b3bbd5692b47860d9f3191",
+      "verified_at": "2026-12-21T04:58:59.238Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T22:14:59.904Z"
+      "last_updated": "2026-12-21T04:58:59.238Z"
     },
     "fallow-rs/fallow": {
       "repository": "fallow-rs/fallow",
@@ -13926,14 +13926,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-webrecorder-browsertrix-crawler",
-      "content_hash": "5e3e6d32c84a9c54c6bf9771a773d1785d2ba9cbc36571198a94b0b047f6673b",
-      "verified_at": "2026-12-15T10:35:53.520Z",
+      "content_hash": "95ec3be8a90c9ff50a4abff97f48a60ec5d8b6ef369352353a9bc72f4cd138d0",
+      "verified_at": "2026-12-21T04:58:48.366Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T10:35:53.520Z"
+      "last_updated": "2026-12-21T04:58:48.366Z"
     },
     "pointfreeco/isowords": {
       "repository": "pointfreeco/isowords",
@@ -19866,14 +19866,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apache-maka",
-      "content_hash": "eaff3128992c7b7d6c8d765eb3c8b510f6b3f323426b6826fa64d238bf5e6211",
-      "verified_at": "2026-12-19T12:02:54.504Z",
+      "content_hash": "104ebf30234c3ea40d21a91e5d79dbe0378f68415aa0c82794487b39a5c47ff3",
+      "verified_at": "2026-12-21T04:58:46.481Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T12:02:54.504Z"
+      "last_updated": "2026-12-21T04:58:46.481Z"
     },
     "Lakonik/pi-H3": {
       "repository": "Lakonik/pi-H3",

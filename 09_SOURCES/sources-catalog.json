@@ -3173,10 +3173,10 @@
     "repository": "matrixorigin/matrixone",
     "platform": "github",
     "sourceUrl": "https://github.com/matrixorigin/matrixone",
-    "sourceVersion": "bd8fb751",
+    "sourceVersion": "042dd57d",
     "license": "Apache-2.0",
-    "contentHash": "654f508244ba7b183147db869e6b4bbc247f94dba498c6e1664a9fc815d12890",
-    "lastHarvestedAt": "2026-12-19T22:14:59.892Z",
+    "contentHash": "238a59e8179c7062a2fa59a3e17321e51d6e42ba67b3bbd5692b47860d9f3191",
+    "lastHarvestedAt": "2026-12-21T04:58:59.228Z",
     "learningId": "learn-github-matrixorigin-matrixone"
   },
   "fallow-rs-fallow": {
@@ -9253,10 +9253,10 @@
     "repository": "webrecorder/browsertrix-crawler",
     "platform": "github",
     "sourceUrl": "https://github.com/webrecorder/browsertrix-crawler",
-    "sourceVersion": "09aa8fef",
+    "sourceVersion": "ec9d9a47",
     "license": "AGPL-3.0",
-    "contentHash": "5e3e6d32c84a9c54c6bf9771a773d1785d2ba9cbc36571198a94b0b047f6673b",
-    "lastHarvestedAt": "2026-12-15T10:35:53.508Z",
+    "contentHash": "95ec3be8a90c9ff50a4abff97f48a60ec5d8b6ef369352353a9bc72f4cd138d0",
+    "lastHarvestedAt": "2026-12-21T04:58:48.356Z",
     "learningId": "learn-github-webrecorder-browsertrix-crawler"
   },
   "pointfreeco-isowords": {
@@ -13163,10 +13163,10 @@
     "repository": "apache/maka",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/maka",
-    "sourceVersion": "e225052a",
+    "sourceVersion": "f83734d5",
     "license": "Apache-2.0",
-    "contentHash": "eaff3128992c7b7d6c8d765eb3c8b510f6b3f323426b6826fa64d238bf5e6211",
-    "lastHarvestedAt": "2026-12-19T12:02:54.494Z",
+    "contentHash": "104ebf30234c3ea40d21a91e5d79dbe0378f68415aa0c82794487b39a5c47ff3",
+    "lastHarvestedAt": "2026-12-21T04:58:46.466Z",
     "learningId": "learn-github-apache-maka"
   },
   "hf-lakonik-pi-h3": {

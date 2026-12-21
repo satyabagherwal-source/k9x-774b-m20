@@ -4,22 +4,22 @@
 {
   "source_repository": "apache/maka",
   "source_url": "https://github.com/apache/maka",
-  "source_version": "e225052a",
+  "source_version": "f83734d5",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-19T12:02:54.861Z",
+  "timestamp": "2026-12-21T04:58:47.045Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-apache-maka",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [apache/maka](https://github.com/apache/maka) (Revision: `e225052a`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T12:02:54.861Z`  
+> **Provenance**: Harvested from [apache/maka](https://github.com/apache/maka) (Revision: `f83734d5`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-21T04:58:47.045Z`  
 > **Learning ID**: `learn-github-apache-maka`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `apache/maka` (Commit: `e225052a`)
+- **Target Repository**: `apache/maka` (Commit: `f83734d5`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-maka-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/maka](https://github.com/apache/maka))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T12:02:52.771Z  
+> **Harvest Timestamp**: 2026-12-21T04:58:44.273Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Apache Maka (Incubating) is a high-performance agent workspace that keeps a complete record of everything it did.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 6053 stars
+- **Stars / Engagement**: 6097 stars
 
 ---
 
@@ -2018,193 +2018,78 @@ impl ConfigurationField {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f52289a5` (2026-12-18)
-**Commit Message**: fix(computer-use): admit Chrome error pages as opaque and stop user_input from killing the whole run (#8287)
+### Incident Patch 1: `f0447564` (2026-12-20)
+**Commit Message**: fix(computer-use): fix browser DOM snapshot, download classification, attach+navigate, and eval_js errors (#8342)
 
-* fix(computer-use): admit Chrome error pages as opaque and stop user_input from killing the whole run
+Fixes real-world Browser tool bugs and AX rough edges encountered on Apache ATR:
 
-- In `platform/computer-use/src/browser/origin.rs`:
-  - Recognize Chrome built-in error documents (`chrome-error://...`) whose CDP frame URL differs from the failed navigation URL retained in `chrome.tabs`, admitting them as `BrowserAttachmentOrigin::Opaque` so agents can observe error pages (e.g. `ERR_BLOCKED_BY_CLIENT`) and navigate away instead of deadlocking on `browser tab metadata and current document differ`.
-  - Normalize trailing empty `#` fragments when comparing frame and tab URLs, include both URLs in genuine mismatch diagnostics, and prevent reusing empty error-page contexts.
-- In `plugins/workspace/workspace-computer/native/src/lib.rs`:
-  - Restrict `sessions::End::Interrupted` (which tears down the Computer epoch and blocks all subsequent Desktop/Browser calls in the same run) to explicit `emergency` (double-Escape) stops instead of also firing on single-batch `user_input` or `cancelled`.
+- Fix observe: "dom" SyntaxError by converting protected-input.js to a semicolon-free function declaration
+- Allow Chromium inline document MIME types, 204/205/304, and non-attachment 4xx/5xx responses in download classification instead of failing with ERR_BLOCKED_BY_CLIENT, and reset downloads controller on CDP reconnect
+- Keep multipart/related routed to download interception and tighten +xml/+json subtype checks
+- Distinguish missing tab IDs from multi-browser ambiguity in tabs.attach and hoist TabReference::Mention rejection
+- Allow [tabs.attach, navigate] in a single batch by treating Step::Navigate as observation-independent
+- Report completed eval_js JS exceptions as step_failed instead of outcome_unknown
+- Retry Batch::capture once on pure viewport settle when rect is absent
 
 Generated-by: Maka (Antigravity)
 
-* fix(computer-use): preserve Wind
-
-**File**: `platform/computer-use/src/browser.rs` (modified, +3/-0)
+**File**: `platform/computer-use/src/browser.rs` (modified, +18/-4)
 ```diff
-@@ -878,6 +878,9 @@ impl Browsers {
-         tab.navigation = result["loaderId"]
-             .as_str()
-             .map(|loader| Navigation::Loader(loader.into()));
-+        if tab.navigation.is_some() {
-+            tab.origin_proof = None;
+@@ -603,23 +603,36 @@ impl Browsers {
+             cancellation,
+             language,
+         } = call;
++        if matches!(reference, TabReference::Mention { .. }) {
++            return Err(failed("tab mentions require a connected client provider"));
 +        }
-         tab.wait_ready(call.language).await
-     }
-     pub(crate) async fn retire_epoch(
+         let mut matches = Vec::new();
+         for provider in self.providers(browser)? {
+             let (generation, tabs) = provider.inventory().await?;
+             for tab in tabs {
+                 let selected = match &reference {
+                     TabReference::Id(id) => tab_matches(&provider, &tab, id),
+                     TabReference::Url { url } => &tab.url == url,
+-                    TabReference::Mention { .. } => {
+-                        return Err(failed("tab mentions require a connected client provider"));
+-                    }
++                    TabReference::Mention { .. } => unreachable!(),
+                 };
+                 if selected {
+                     matches.push((provider.clone(), generation.clone(), tab, false));
+                 }
+             }
+         }
+-        if matches.len() != 1 {
++        if matches.is_empty() {
++            let label = match &reference {
++                TabReference::Id(id) => {
++                    format!("Tab '{id}' not found; choose an exact ID from tabs.list")
++                }
++                TabReference::Url { url } => {
++                    format!("Tab with URL '{url}' not found; choose an exact ID from tabs.list")
++                }
++                TabReference::Mention { .. } => unreachable!(),
++            };
++            return Err(failed(label));
++        }
++        if matches.len() > 1 {
+             return Err(failed(
+                 crate::language::i18n_catalog::browser::tab_selection_ambiguous(language),
+             ));
+@@ -1293,6 +1306,7 @@ impl Tab {
+                 if let Some(controller) = self.dialogs.as_mut() {
+                     controller.close().await?;
+                 }
++                self.cleanup_downloads().await?;
+                 let socket = self
+                     .connection
+                     .as_mut()
 ```
 
-**File**: `platform/computer-use/src/browser/dialogs.rs` (modified, +33/-0)
+**File**: `platform/computer-use/src/browser/cua_dom.rs` (modified, +19/-0)
 ```diff
-@@ -117,6 +117,7 @@ struct State {
-     active: Option<ActiveDialog>,
-     witnesses: Vec<Weak<CloseWitness>>,
-     disconnected: bool,
-+    main_document: Option<String>,
- }
- 
- #[derive(Clone)]
-@@ -138,6 +139,7 @@ impl Default for Dialogs {
-                 active: None,
-                 witnesses: Vec::new(),
-                 disconnected: false,
-+                main_document: None,
-             })),
-             changes,
-         }
-@@ -149,6 +151,14 @@ fn failed(message: impl Into<String>) -> ToolError {
- }
- 
- impl Dialogs {
-+    pub(super) fn observe_main_document(&self, token: String) {
-+        self.state.lock().unwrap().main_document = Some(token);
-+    }
-+
-+    pub(super) fn main_document(&self) -> Option<String> {
-+        self.state.lock().unwrap().main_document.clone()
-+    }
-+
-     pub async fn opened(&self) -> ActiveDialog {
-         let mut changes = self.changes.subscribe();
-         loop {
-@@ -555,6 +565,23 @@ fn route_event(
-         }
-         return;
-     }
-+    if event.session_id.is_none()
-+        && event.source_target_id.is_none()
-+        && event.method == "Page.frameNavigated"
-+        && event.params["frame"]["parentId"].is_null()
-+    {
-+        if let (Some(frame_id), Some(loader_id)) = (
-+            event.params["frame"]["id"]
-+                .as_str()
-+                .filter(|s| !s.is_empty()),
-+            event.params["frame"]["loaderId"]
-+                .as_str()
-+                .filter(|s| !s.is_empty()),
-+        ) {
-+            observed.observe_main_document(format!("{frame_id}:{loader_id}"));
-+        }
-+        return;
-+    }
-     let target = DialogTarget {
-         session: event.session_id,
-     };
-@@ -712,6 +739,12 @@ impl super::Tab {
-         controller.link.state.current()
-     }
- 
-+    pub(super) fn observed_main_document(&self) -> Option<String> {
-+        self.dialogs
-+            .as_ref()
-+            .and_then(|controller| controller.link.state.main_document())
-+    }
-+
-     pub(super) async fn dialog_action(
-         &mut self,
-         dialog: ActiveDialog,
-```
-
-**File**: `platform/computer-use/src/browser/origin.rs` (modified, +245/-7)
-```diff
-@@ -106,13 +106,17 @@ pub(super) struct DocumentOrigin {
-     document: crate::BrowserDocument,
-     identity: DocumentIdentity,
-     origin: crate::BrowserAttachmentOrigin,
--    context: String,
-+    context: Option<String>,
- }
- impl DocumentOrigin {
-     pub(super) fn document_identity(&self) -> &DocumentIdentity {
-         &self.identity
-     }
- 
-+    pub(super) fn is_chrome_error(&self) -> bool {
-+        is_chrome_error_url(self.identity.url())
-+    }
-+
-     pub(super) fn access(&self) -> crate::BrowserAccess {
-         crate::BrowserAccess::ReadDocument {
-             document: self.document.clone(),
-@@ -167,6 +171,20 @@ fn serialized_origin(value: &Value) -> Result<crate::BrowserAttachmentOrigin, To
-     Ok(crate::BrowserAttachmentOrigin::Site(raw.to_owned()))
- }
- 
-+fn is_chrome_error_url(url: &str) -> bool {
-+    url.starts_with("chrome-error://")
-+}
-+
-+fn strip_empty_fragment(url: &str) -> &str {
-+    url.strip_suffix('#')
-+        .filter(|prefix| !prefix.contains('#'))
-+        .unwrap_or(url)
-+}
-+
-+fn urls_match_document(frame_url: &str, tab_url: &str) -> bool {
-+    strip_empty_fragment(frame_url) == strip_empty_fragment(tab_url)
-+}
-+
- /// Resolve the same fixed origin getter using an existing owned CDP route.
- /// The caller admits metadata first and supplies freshly observed tab metadata;
- /// this function grants no authority and cannot run caller-provided expressions.
-@@ -176,14 +194,27 @@ pub(super) async fn resolve_document_origin(
-     previous: Option<&DocumentOrigin>,
- ) -> Result<DocumentOrigin, ToolError> {
-     let before = document_identity(cdp).await?;
--    if before.url() != document.url {
--        return Err(failed(
--            "browser tab metadata and current document differ; retry the operation",
--        ));
-+    if is_chrome_error_url(before.url()) {
-+        // Chrome keeps the failed navigation URL in chrome.tabs while the frame
-+        // commits an opaque chrome-error:// document. Admit it as Opaque so the
-+        // agent can observe the error page or navigate away without deadlocking.
-+        return Ok(DocumentOrigin {
-+            document,
-+            identity: before,
-+            origin: crate::BrowserAttachmentOrigin::Opaque,
-+            context: None,
-+        });
-+    }
-+    if !urls_match_document(before.url(), &document.url) {
-+        return Err(failed(format!(
-+            "browser tab metadata ({}) and current document ({}) differ; retry the operation",
-+            document.url,
-+            before.url()
-+        )));
-     }
-     let reusable = previous
-         .filter(|proof| proof.document == document && proof.identity == before)
--        .map(|proof| proof.context.clone());
-+        .and_then(|proof| proof.context.clone());
-     let context = match reusable {
-         Some(context) => context,
-         None => {
-@@ -256,7 +287,7 @@ pub(super) async fn resolve_document_origin(
-         document,
-         identity: before,
-         origin: serialized_origin(&result)?,
--        context,
-+        context: Some(context),
-     };
-     Ok(proof)
- }
-@@ -361,3 +392,210 @@ impl Tab {
-         check_input(cancellation)
+@@ -278,3 +278,22 @@ impl Tab {
+         result
      }
  }
 +
@@ -2213,120 +2098,189 @@ Generated-by: Maka (Antigravity)
 +    use super::*;
 +
 +    #[test]
-+    fn chrome_error_url_is_recognized_separately_from_regular_urls() {
-+        assert!(is_chrome_error_url("chrome-error://chromewebdata/"));
-+        assert!(!is_chrome_error_url("https://releases.apache.org/auth"));
-+        assert!(!is_chrome_error_url("about:blank"));
++    fn snapshot_script_embeds_expression_safe_helpers() {
++        assert!(
++            !include_str!("cua_dom.js").trim_end().ends_with(';'),
++            "cua_dom.js must be an expression-safe function declaration without a trailing semicolon"
++        );
++        assert!(
++            !include_str!("protected-input.js").trim_end().ends_with(';'),
++            "protected-input.js must be an expression-safe function declaration without a trailing semicolon"
++        );
++        assert!(SNAPSHOT.starts_with("function(request){return ("));
++        assert!(SNAPSHOT.ends_with(");}"));
++    }
++}
+```
+
+**File**: `platform/computer-use/src/browser/downloads/response.rs` (modified, +146/-7)
+```diff
+@@ -63,7 +63,34 @@ fn attachment(value: Option<&str>) -> bool {
+ 
+ fn media(mime: Option<&str>) -> bool {
+     mime.is_some_and(|mime| {
+-        mime == "application/pdf" || mime.starts_with("image/") || mime.starts_with("video/")
++        mime == "application/pdf"
++            || mime.starts_with("image/")
++            || mime.starts_with("video/")
++            || mime.starts_with("audio/")
++    })
++}
++
++fn inline_document(mime: Option<&str>) -> bool {
++    mime.is_some_and(|mime| {
++        matches!(
++            mime,
++            "text/html"
++                | "text/plain"
++                | "text/xml"
++                | "text/css"
++                | "text/javascript"
++                | "text/ecmascript"
++                | "application/xhtml+xml"
++                | "application/xml"
++                | "application/json"
++                | "application/javascript"
++                | "application/ecmascript"
++        ) || matches!(
++            mime.split_once('/'),
++            Some(("application" | "text", sub))
++                if (sub.ends_with("+xml") && sub.len() > 4)
++                    || (sub.ends_with("+json") && sub.len() > 5)
++        )
+     })
+ }
+ 
+@@ -103,12 +130,17 @@ pub(super) fn classify(
+             .to_ascii_lowercase()
+     });
+     let disposition = header(headers, "content-disposition");
+-    let redirect = matches!(
+-        response["responseStatusCode"].as_u64(),
+-        Some(301 | 302 | 303 | 307 | 308)
+-    ) && header(headers, "location").is_some();
+-    let ordinary = mime.as_deref() == Some("text/html") || media(mime.as_deref());
+-    if redirect || !(attachment(disposition) || (enabled && media(mime.as_deref())) || !ordinary) {
++    let status = response["responseStatusCode"].as_u64();
++    let redirect = matches!(status, Some(301 | 302 | 303 | 307 | 308))
++        && header(headers, "location").is_some();
++    let no_body = matches!(status, Some(204 | 205 | 304));
++    let error_status = status.is_some_and(|code| code >= 400);
++    let ordinary = inline_document(mime.as_deref()) || media(mime.as_deref());
++    if redirect
++        || no_body
++        || (error_status && !attachment(disposition))
++        || !(attachment(disposition) || (enabled && media(mime.as_deref())) || !ordinary)
++    {
+         return Ok(Some(Disposition::ContinueResponse(id)));
+     }
+     let url = response["request"]["url"]
+@@ -157,3 +189,110 @@ pub(super) fn classify(
+     };
+     Ok(Some(Disposition::Download(Paused { id, url, overrides })))
+ }
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use cua_driver_core::browser::cdp_ws::CdpEvent;
++
++    fn paused(status: u64, headers: Value) -> CdpEvent {
++        let params = json!({
++            "requestId": "req-1",
++            "resourceType": "Document",
++            "responseStatusCode": status,
++            "responseHeaders": headers,
++            "request": { "url": "https://example.org/resource" }
++        });
++        CdpEvent {
++            method: "Fetch.requestPaused".into(),
++            params_json: Some(params.to_string()),
++            params,
++            session_id: None,
++            source_target_id: None,
++        }
 +    }
 +
 +    #[test]
-+    fn url_match_ignores_trailing_empty_fragment_only() {
-+        assert!(urls_match_document(
-+            "https://example.com/page",
-+            "https://example.com/page#"
-+        ));
-+        assert!(urls_match_document(
-+            "https://example.com/page#",
-+            "https://example.com/page"
-+        ));
-+        assert!(!urls_match_document(
-+            "https://example.com/page#a#",
-+            "https://example.com/page#a"
-+        ));
-+        assert!(!urls_match_document(
-+            "https://example.com/page#a",
-+            "https://example.com/page#b"
-+        ));
-+        assert!(!urls_match_document(
-+            "https://example.com/a",
-+            "https://example.com/b"
-+        ));
++    fn inline_documents_errors_and_no_body_responses_continue() {
++        for (status, content_type) in [
++            (200, Some("text/html; charset=utf-8")),
++            (200, Some("text/plain; charset=utf-8")),
++            (200, Some("application/json")),
++            (200, Some("application/xhtml+xml")),
++            (200, Some("application/problem+json")),
++            (200, Some("text/xml")),
++            (200, Some("audio/mpeg")),
++            (204, None),
++            (304, None),
++            (404, None),
++            (429, Some("text/plain")),
++            (500, Some("application/octet-stream")),
++        ] {
++            let headers = match content_type {
++                Some(ct) => json!([{"name": "Content-Type", "value": ct}]),
++                None => json!([]),
++            };
++            let result = classify(&paused(status, headers), false).unwrap();
++            assert!(
++                matches!(result, Some(Disposition::ContinueResponse(_))),
++                "expected ContinueResponse for status={status}, content_type={content_type:?}"
++            );
++        }
 +    }
 +
-+    #[tokio::test]
-+    async fn resolve_document_origin_handles_chrome_error_recovery_and_url_mismatch() {
-+        use futures_util::{SinkExt, StreamExt};
-+        use std::sync::{Arc, Mutex};
-+        use tokio::net::TcpListener;
-+        use tokio_tungstenite::tungstenite::Message;
++    #[test]
++    fn attachments_binary_mimes_and_armed_media_route_to_download() {
++        let attachment_on_plain = classify(
++            &paused(
++                200,
++                json!([
++                    {"name": "Content-Type", "value": "text/plain"},
++                    {"name": "Content-Disposition", "value": "attachment; filename=notes.txt"}
++                ]),
++            ),
++            false,
++        )
++        .unwrap();
++        assert!(matches!(
++            attachment_on_plain,
++            Some(Disposition::Download(_))
++        ));
 +
-+        struct MockFrame {
-+            loader: &'static str,
-+            url: &'static str,
-+            origin: &'static str,
-+        }
-+
-+        async fn serve_frame(
-+            state: Arc<Mutex<MockFrame>>,
-+        ) -> (String, tokio::task::JoinHandle<()>) {
-+            let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
-+            let addr = listener.local_addr().unwrap();
-+            let handle = tokio::spawn(async move {
-+                let 
++        for binary in [
++            "application/octet-stream",
++            "application/zip",
++            "text/csv",
++         
 ```
 
-**File**: `platform/computer-use/src/browser/steps.rs` (modified, +161/-4)
+**File**: `platform/computer-use/src/browser/primitives.rs` (modified, +103/-1)
 ```diff
-@@ -39,6 +39,23 @@ fn is_observation_independent(step: &Step) -> bool {
- fn can_continue_after_context_change(request: &Request) -> bool {
-     request.observation.is_none() && request.steps.iter().all(is_observation_independent)
+@@ -187,7 +187,7 @@ impl Tab {
+             }
+             return Err(unknown("Browser evaluation interrupted after dispatch"));
+         };
+-        let mut result = cdp_value(reply).map_err(|error| unknown(error.to_string()))?;
++        let mut result = cdp_value(reply)?;
+         Ok(if result.get("unserializableValue").is_some() {
+             result["unserializableValue"].take()
+         } else {
+@@ -372,3 +372,105 @@ impl owned_input::Sequence {
  }
+ 
+ pub(super) use maka_workspace_api::computer::Button;
 +
-+fn dialog_origin_proof<'a>(
-+    proof: Option<&'a origin::DocumentOrigin>,
-+    observed_main_document: Option<&str>,
-+) -> Result<&'a origin::DocumentOrigin, ToolError> {
-+    proof
-+        .filter(|proof| {
-+            !proof.is_chrome_error()
-+                && observed_main_document
-+                    .is_none_or(|token| token == proof.document_identity().frame_token())
-+        })
-+        .ok_or_else(|| {
-+            failed(
-+                "JavaScript dialog originated from an unverified document; resolve or dismiss it manually",
-+            )
-+        })
-+}
- #[derive(Default)]
- struct Batch {
-     executed: usize,
-@@ -108,10 +125,8 @@ impl Browsers {
-             // to the existing dialog and never transfer it to a replacement page.
-             tab.prepare_origin_transport(call.invocation, call.cancellation, call.language)
-                 .await?;
--            let proof = tab
--                .origin_proof
--                .as_ref()
--                .ok_or_else(|| failed("Dialog lacks its originating document"))?;
-+            let observed_doc = tab.observed_main_document();
-+            let proof = dialog_origin_proof(tab.origin_proof.as_ref(), observed_doc.as_deref())?;
-             let access = proof.access();
-             call.invocation
-                 .authorize_browser(access.clone(), call.cancellation)
-@@ -822,4 +837,146 @@ mod tests {
-         assert_eq!(reply["elements"], json!([]));
-         assert_eq!(reply["frame"], Value::Null);
-     }
++#[cfg(test)]
++mod tests {
++    use super::*;
 +
 +    #[tokio::test]
-+    async fn dialog_admission_allows_same_document_site_and_rejects_error_or_navigated_proof() {
++    async fn eval_js_reports_script_exceptions_as_step_failed_not_outcome_unknown() {
 +        use futures_util::{SinkExt, StreamExt};
-+        use std::sync::{Arc, Mutex};
 +        use tokio::net::TcpListener;
 +        use tokio_tungstenite::tungstenite::Message;
 +
-+        struct FrameState {
-+            loader: &'static str,
-+            url: &'static str,
-+            origin: &'static str,
-+        }
-+        let state = Arc::new(Mutex::new(FrameState {
-+            loader: "loader-err",
-+            url: "chrome-error://chromewebdata/",
-+            origin: "null",
-+        }));
-+        let server_state = Arc::clone(&state);
 +        let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
 +        let addr = listener.local_addr().unwrap();
 +        let server = tokio::spawn(async move {
@@ -2335,1494 +2289,1110 @@ Generated-by: Maka (Antigravity)
 +            while let Some(Ok(Message::Text(text))) = ws.next().await {
 +                let req: Value = serde_json::from_str(&text).unwrap();
 +                let id = req["id"].as_u64().unwrap();
-+                let method = req["method"].as_str().unwrap();
-+                let (loader, url, origin) = {
-+                    let s = server_state.lock().unwrap();
-+                    (s.loader, s.url, s.origin)
++                let reply = match req["method"].as_str().unwrap() {
++                    "Runtime.evaluate" => json!({
++                        "id": id,
++                        "result": {
++                            "result": {"type": "object", "subtype": "error"},
++                            "exceptionDetails": {
++                                "text": "Uncaught",
++                                "exception": {"description": "TypeError: Failed to fetch"}
++                            }
++                        }
++                    }),
++                    _ => json!({"id": id, "result": {}}),
 +                };
-+                match method {
-+                    "Page.getFrameTree" => {
-+                        ws.send(Message::Text(
-+                            json!({
-+                                "id": id,
-+                                "result": {
-+                                    "frameTree": {
-+                                        "frame": { "id": "main", "loaderId": loader, "url": url }
-+                                    }
-+                                }
-+                            })
-+                            .to_string()
-+                            .into(),
-+                        ))
-+                        .await
-+                        .unwrap();
-+                    }
-+                    "Runtime.enable" => {
-+                        ws.send(Message::Text(
-+                            json!({"id": id, "result": {}}).to_string().into(),
-+                        ))
-+                        .await
-+                        .unwrap();
-+                    }
-+                    "Page.createIsolatedWorld" => {
-+                        let world_name = req["params"]["worldName"].as_str().unwrap();
-+                        ws.send(Message::Text(
-+                            json!({
-+                                "method": "Runtime.executionContextCreated",
-+                                "params": {
-+                                    "context": {
-+                                        "id": 9,
-+                                        "uniqueId": "realm-app",
-+                                        "name": world_name,
-+                                        "auxData": { "frameId": "main", "isDefault": false }
-+                                    }
-+                                }
-+                            })
-+                            .to_string()
-+                     
-```
-
-**File**: `platform/computer-use/src/desktop.rs` (modified, +73/-0)
-```diff
-@@ -110,6 +110,47 @@ fn failed(error: impl std::fmt::Display) -> ToolError {
-     ToolError::Failed(error.to_string())
- }
- 
-+#[cfg(any(test, all(windows, feature = "native-desktop")))]
-+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-+pub(crate) enum PhysicalStop {
-+    Activity,
-+    Escape,
-+}
-+
-+#[cfg(any(test, all(windows, feature = "native-desktop")))]
-+#[derive(Default)]
-+pub(crate) struct InterruptState {
-+    reason: std::sync::Mutex<Option<PhysicalStop>>,
-+}
-+
-+#[cfg(any(test, all(windows, feature = "native-desktop")))]
-+impl InterruptState {
-+    pub(crate) fn record(&self, stop: PhysicalStop) {
-+        let mut slot = self.reason.lock().unwrap();
-+        // Preserve Escape over Activity so an emergency stop is never downgraded.
-+        if *slot != Some(PhysicalStop::Escape) {
-+            *slot = Some(stop);
-+        }
-+    }
-+
-+    pub(crate) fn get(&self) -> Option<PhysicalStop> {
-+        *self.reason.lock().unwrap()
-+    }
-+}
-+
-+#[cfg(any(test, all(windows, feature = "native-desktop")))]
-+pub(crate) fn cancel_stop_reason(
-+    physical: Option<PhysicalStop>,
-+    cancelled: bool,
-+) -> Option<&'static str> {
-+    match physical {
-+        Some(PhysicalStop::Escape) => Some("emergency"),
-+        Some(PhysicalStop::Activity) => Some("user_input"),
-+        None if cancelled => Some("cancelled"),
-+        None => None,
-+    }
-+}
-+
- use crate::{Driver, InvocationContext, preview::PreviewRegistry};
- use maka_agent_facts::language::Language;
- use maka_workspace_api::computer::{BrowserRequest, DesktopRequest};
-@@ -169,6 +210,16 @@ impl Session {
-             epoch,
-         }
-     }
-+    pub fn emergency_stopped(&self) -> bool {
-+        #[cfg(feature = "native-desktop")]
-+        {
-+            self.desktop.lock().unwrap().emergency_stopped()
-+        }
-+        #[cfg(not(feature = "native-desktop"))]
-+        {
-+            false
-+        }
-+    }
-     pub async fn browser(
-         &mut self,
-         request: BrowserRequest,
-@@ -249,6 +300,28 @@ impl Session {
-     }
- }
- 
-+#[cfg(test)]
-+mod interrupt_tests {
-+    use super::{InterruptState, PhysicalStop, cancel_stop_reason};
-+
-+    #[test]
-+    fn physical_stop_distinguishes_escape_from_activity_and_preserves_escape() {
-+        let state = InterruptState::default();
-+        assert_eq!(cancel_stop_reason(state.get(), false), None);
-+        assert_eq!(cancel_stop_reason(state.get(), true), Some("cancelled"));
-+
-+        state.record(PhysicalStop::Activity);
-+        assert_eq!(cancel_stop_reason(state.get(), true), Some("user_input"));
-+
-+        state.record(PhysicalStop::Escape);
-+        assert_eq!(cancel_stop_reason(state.get(), true), Some("emergency"));
-+
-+        // Subsequent mouse/key activity must not downgrade a recorded Escape emergency stop.
-+        state.record(PhysicalStop::Activity);
-+        assert_eq!(cancel_stop_reason(state.get(), true), Some("emergency"));
-+    }
-+}
-+
- #[cfg(all(test, not(feature = "native-desktop")))]
- #[tokio::test]
- async fn headless_browser_does_not_report_a_successful_empty_inventory() {
-```
-
-**File**: `platform/computer-use/src/desktop/native.rs` (modified, +21/-7)
-```diff
-@@ -724,6 +724,10 @@ impl Drop for HeldState {
- 
- static DEVICE: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
- impl Desktop {
-+    pub(super) fn emergency_stopped(&self) -> bool {
-+        false
-+    }
-+
-     pub(super) fn run(
-         &mut self,
-         mut request: DesktopRequest,
-@@ -1087,30 +1091,37 @@ impl Desktop {
-         drop(held);
-         drop(lock);
-         #[cfg(windows)]
--        let stopped = monitor.map(|m| m.close()).transpose();
-+        let (stopped, physical_stop) = match monitor {
-+            Some((monitor, state)) => (Some(monitor.close()), state.get()),
-+            None => (None, None),
-+        };
-         if let Err(e) = rt.block_on(self.cursor.remove(&cursor.id)) {
-             tracing::warn!("Cursor cleanup failed: {e}")
-         }
-         releases.map_err(|e| ToolError::CleanupUnconfirmed(e.to_string()))?;
-         #[cfg(windows)]
--        stopped.map_err(ToolError::CleanupUnconfirmed)?;
-+        stopped.transpose().map_err(ToolError::CleanupUnconfirmed)?;
-+        #[cfg(windows)]
-+        let interrupt_stop = super::cancel_stop_reason(physical_stop, cancel.is_cancelled());
-+        #[cfg(not(windows))]
-+        let interrupt_stop = cancel.is_cancelled().then_some("cancelled");
-         if let Err(e) = work {
-             if let Some(cleanup @ ToolError::CleanupUnconfirmed(_)) = e.downcast_ref::<ToolError>()
-             {
-                 return Err(cleanup.clone());
-             }
-             error = Some(e.to_string());
-             unknown = sent.then_some(results.len());
--            stop.get_or_insert(if cancel.is_cancelled() {
--                "cancelled"
-+            stop.get_or_insert(if let Some(reason) = interrupt_stop {
-+                reason
-             } else if target.is_none() {
-                 "window_unavailable"
-             } else {
-                 "input_failed"
-             });
-         }
--        if cancel.is_cancelled() {
--            stop = Some("cancelled")
-+        if let Some(reason) = interrupt_stop {
-+            stop = Some(reason);
-         }
-         let executed = results.len();
-         let mut reply =
-@@ -1145,7 +1156,10 @@ impl Desktop {
-             if closed {
-                 preview.remove(epoch, &key);
-                 self.current = None;
--            } else if !matches!(stop, Some("cancelled" | "denied" | "hand_over")) {
-+            } else if !matches!(
-+                stop,
-+                Some("emergency" | "user_input" | "cancelled" | "denied" | "hand_over")
-+            ) {
-                 preview.register(
-                     epoch,
-                     key,
-```
-
-**File**: `platform/computer-use/src/desktop/steps.rs` (modified, +5/-0)
-```diff
-@@ -240,6 +240,11 @@ pub(super) struct Desktop {
-     next: u64,
-     pub(super) cursor: Arc<crate::cursor::Host>,
- }
-+impl Desktop {
-+    pub(super) fn emergency_stopped(&self) -> bool {
-+        self.input.as_ref().is_some_and(DesktopInput::stopped)
-+    }
-+}
- fn inventory(apps: bool) -> Value {
-     if apps {
-         let apps = platform_macos::apps::list_running_apps();
-```
-
-**File**: `platform/computer-use/src/desktop/windows.rs` (modified, +23/-5)
-```diff
-@@ -456,13 +456,31 @@ impl Device {
-         Ok(())
-     }
- }
--struct Interrupt(CancellationToken);
-+struct Interrupt {
-+    cancel: CancellationToken,
-+    state: Arc<super::super::InterruptState>,
-+}
- impl InterruptionSink for Interrupt {
--    fn notify(&self, _: PhysicalInput) -> std::result::Result<(), String> {
--        self.0.cancel();
-+    fn notify(&self, input: PhysicalInput) -> std::result::Result<(), String> {
-+        self.state.record(match input {
-+            PhysicalInput::Escape => super::super::PhysicalStop::Escape,
-+            PhysicalInput::Activity => super::super::PhysicalStop::Activity,
++                ws.send(Message::Text(reply.to_string().into()))
++                    .await
++                    .unwrap();
++            }
 +        });
-+        self.cancel.cancel();
-         Ok(())
-     }
- }
--pub(super) fn listen(cancel: CancellationToken) -> Result<WindowsInterruptionMonitor> {
--    WindowsInterruptionMonitor::start(Arc::new(Interrupt(cancel))).map_err(anyhow::Error::msg)
-+pub(super) fn listen(
-+    cancel: CancellationToken,
-+) -> Result<(
-+    WindowsInterruptionMonitor,
-+    Arc<super::super::InterruptState>,
-+)> {
-+    let state = Arc::new(super::super::InterruptState::default());
-+    let monitor = WindowsInterruptionMonitor::start(Arc::new(Interrupt {
-+        cancel,
-+        state: Arc::clone(&state),
-+    }))
-+    .map_err(anyhow::Error::msg)?;
-+    Ok((monitor, state))
- }
-```
-
----
-
-### Incident Patch 2: `18bab722` (2026-12-19)
-**Commit Message**: feat(room,bot): complete guest Agent/Bot wake loop, channel isolation, and cross-machine Room AX (#8277)
-
-- Wire ROOM_ALPN persistent Wake events with Guest durable enqueue/ACK, O(1) indexed completion triggers (0103_room_wakes.sql), durable SendResult::Rejected settlement, and Complete/acknowledged ordering so Revoked is never head-of-line blocked.
-- Filter SessionList(kind=room) by caller Agent local_session_id, select exclusive room_relays() without mixing private ServerDefault and ManualPublic, enforce ChatOnly on guest posts, pre-validate Publish attachment budgets, and lock down Room invite/membership mutations to local callers and Room members.
-- Prevent Bot channel cross-talk, make RoomReceiver reload-safe across plugin reloads, and tie direct UDP listeners to Guest lifetime.
-
-Generated-by: Maka
-
-**File**: `packages/plugin-sdk/src/contracts.ts` (modified, +151/-3)
-```diff
-@@ -24336,6 +24336,16 @@ export const contracts: {
-               AgentHistoryLandmark: {
-                 type: 'object',
-                 properties: {
-+                  roomReply: {
-+                    anyOf: [
-+                      {
-+                        $ref: '#/$defs/AgentRoomReply',
-+                      },
-+                      {
-+                        type: 'null',
-+                      },
-+                    ],
-+                  },
-                   importedTurn: {
-                     type: ['integer', 'null'],
-                     format: 'uint64',
-@@ -24384,6 +24394,18 @@ export const contracts: {
-                   'label',
-                 ],
-               },
-+              AgentRoomReply: {
-+                type: 'object',
-+                properties: {
-+                  sessionId: {
-+                    type: 'string',
-+                  },
-+                  messageId: {
-+                    type: 'string',
-+                  },
-+                },
-+                required: ['sessionId', 'messageId'],
-+              },
-               HistoryOrder: {
-                 description:
-                   'Lexicographic tree order: original marker sequences followed by the leaf\nsequence/ordinal. This is presentation order, never a fabricated Root sequence.',
-@@ -61570,18 +61592,84 @@ export const contracts: {
-             type: 'object',
-             properties: {
-               sessionId: {
--                type: 'string',
--                minLength: 1,
-+                description: 'Required except for join_room, which defaults to the caller.',
-+                type: ['string', 'null'],
-               },
-               action: {
-                 $ref: '#/$defs/AgentSessionManageAction',
-               },
-             },
-             additionalProperties: false,
--            required: ['sessionId', 'action'],
-+            required: ['action'],
-             $defs: {
-               AgentSessionManageAction: {
-                 oneOf: [
-+                  {
-+                    type: 'object',
-+                    properties: {
-+                      kind: {
-+                        type: 'string',
-+                        const: 'create_room_invite',
-+                      },
-+                      mode: {
-+                        $ref: '#/$defs/AgentRoomInviteMode',
-+                      },
-+                      maxUses: {
-+                        type: 'integer',
-+                        format: 'uint32',
-+                        minimum: 0,
-+                      },
-+                      expiresAtMs: {
-+                        type: 'integer',
-+                        format: 'uint64',
-+                        minimum: 0,
-+                      },
-+                    },
-+                    additionalProperties: false,
-+                    required: ['kind', 'mode', 'maxUses', 'expiresAtMs'],
-+                  },
-+                  {
-+                    type: 'object',
-+                    properties: {
-+                      kind: {
-+                        type: 'string',
-+                        const: 'revoke_room_invite',
-+                      },
-+                      inviteId: {
-+                        type: 'string',
-+                      },
-+                    },
-+                    additionalProperties: false,
-+                    required: ['kind', 'inviteId'],
-+                  },
-+                  {
-+                    type: 'object',
-+                    properties: {
-+                      kind: {
-+                        type: 'string',
-+                        const: 'leave_room',
-+                      },
-+                    },
-+                    required: ['kind'],
-+                    additionalProperties: false,
-+                  },
-+                  {
-+                    type: 'object',
-+                    properties: {
-+                      kind: {
-+                        type: 'string',
-+                        const: 'join_room',
-+                      },
-+                      uri: {
-+                        type: 'string',
-+                      },
-+                      name: {
-+                        type: 'string',
-+                      },
-+                    },
-+                    additionalProperties: false,
-+                    required: ['kind', 'uri', 'name'],
-+                  },
-                   {
-                     type: 'object',
-                     properties: {
-@@ -61875,6 +61963,10 @@ export const contracts: {
-                   },
-                 ],
-               },
-+              AgentRoomInviteMode: {
-+                type: 'string',
-+                enum: ['collaborate', 'chat_only'],
-+              },
-               AgentQueueAction: {
-                 oneOf: [
-                   {
-@@ -61981,6 +62073,62 @@ export const contracts: {
-             $schema: 'https://json-schema.org/draft/2020-12/schema',
-             title: 'AgentSessionManageOutput',
-             oneOf: [
-+              {
-+          
-```
-
-**File**: `packages/plugin-sdk/src/generated/methods.ts` (modified, +39/-1)
-```diff
-@@ -3053,6 +3053,24 @@ export type AgentSessionListOutput_AgentWorkspaceAccess =
-   | 'workspace_write'
-   | 'danger_full_access';
- export type AgentSessionManageInput_AgentSessionManageAction =
-+  | {
-+      kind: 'create_room_invite';
-+      mode: AgentSessionManageInput_AgentRoomInviteMode;
-+      maxUses: number;
-+      expiresAtMs: number;
-+    }
-+  | {
-+      kind: 'revoke_room_invite';
-+      inviteId: string;
-+    }
-+  | {
-+      kind: 'leave_room';
-+    }
-+  | {
-+      kind: 'join_room';
-+      uri: string;
-+      name: string;
-+    }
-   | {
-       kind: 'update';
-       title?: string | null;
-@@ -3125,6 +3143,7 @@ export type AgentSessionManageInput_AgentSessionManageAction =
-       kind: 'room_delete';
-       messageId: string;
-     };
-+export type AgentSessionManageInput_AgentRoomInviteMode = 'collaborate' | 'chat_only';
- export type AgentSessionManageInput_AgentQueueAction =
-   | {
-       kind: 'retract';
-@@ -6969,10 +6988,29 @@ export interface ServiceMethods {
-     sessionManage: {
-       mode: 'mutation';
-       input: {
--        sessionId: string;
-+        /**
-+         * Required except for join_room, which defaults to the caller.
-+         */
-+        sessionId?: string | null;
-         action: AgentSessionManageInput_AgentSessionManageAction;
-       };
-       output:
-+        | {
-+            kind: 'room_invite_created';
-+            inviteId: string;
-+            uri: string;
-+          }
-+        | {
-+            kind: 'room_invite_revoked';
-+          }
-+        | {
-+            kind: 'room_joined';
-+            sessionId: string;
-+            membershipId: string;
-+          }
-+        | {
-+            kind: 'room_left';
-+          }
-         | {
-             kind: 'updated';
-             session: AgentSessionManageOutput_AgentSessionSummary;
-```
-
-**File**: `packages/plugin-sdk/src/generated/runtime.ts` (modified, +6/-0)
-```diff
-@@ -9615,6 +9615,7 @@ export interface AgentHistoryLandmarks {
-   landmarks: AgentHistoryLandmark[];
- }
- export interface AgentHistoryLandmark {
-+  roomReply?: AgentRoomReply | null;
-   importedTurn: number | null;
-   order: HistoryOrder;
-   lastOrder: HistoryOrder;
-@@ -9627,6 +9628,11 @@ export interface AgentHistoryLandmark {
-    */
-   origin?: MessageOrigin | null;
- }
-+export interface AgentRoomReply {
-+  sessionId: string;
-+  messageId: string;
-+  [k: string]: unknown | undefined;
-+}
- /**
-  * Lexicographic tree order: original marker sequences followed by the leaf
-  * sequence/ordinal. This is presentation order, never a fabricated Root sequence.
-```
-
-**File**: `platform/host-runtime/src/application/host/remote_access.rs` (modified, +19/-0)
-```diff
-@@ -786,6 +786,25 @@ impl Host {
-         relays
-     }
- 
-+    pub fn room_relays(&self) -> Vec<RelayEndpoint> {
-+        let state = self.remote_access.state.lock().unwrap();
-+        let manual = state
-+            .paths
-+            .get(&PathSource::ManualPublic)
-+            .and_then(|p| p.as_ref().ok())
-+            .filter(|relays| !relays.is_empty())
-+            .cloned();
-+        if let Some(relays) = manual {
-+            return relays;
-+        }
-+        state
-+            .paths
-+            .get(&PathSource::ServerDefault)
-+            .and_then(|p| p.as_ref().ok())
-+            .cloned()
-+            .unwrap_or_default()
-+    }
 +
-     pub(super) fn pairing_relays(&self) -> Vec<RelayEndpoint> {
-         let state = self.remote_access.state.lock().unwrap();
-         let mut relays = state
-```
-
-**File**: `plugins/agent/api/src/contract.rs` (modified, +10/-0)
-```diff
-@@ -1763,6 +1763,8 @@ pub struct HistoryLandmarks {
- #[serde(rename_all = "camelCase", deny_unknown_fields)]
- #[schemars(rename = "AgentHistoryLandmark")]
- pub struct HistoryLandmark {
-+    #[serde(skip_serializing_if = "Option::is_none")]
-+    pub room_reply: Option<RoomReply>,
-     #[schemars(with = "maka_plugin_core::wire_schema::RequiredNullable<u64>")]
-     pub imported_turn: Option<maka_agent_facts::history_snapshot::ImportedTurnOrdinal>,
-     pub order: HistoryOrder,
-@@ -3199,3 +3201,11 @@ mod compatibility_tests {
-             .expect("older full Agent@1 import snapshot must accept additive output field");
-     }
- }
++        let conn = cua_driver_core::browser::cdp_ws::CdpConnection::connect_bounded(
++            &format!("ws://{addr}"),
++            usize::MAX,
++        )
++        .await
++        .unwrap();
++        let mut socket = Cdp {
++            connection: std::sync::Arc::new(conn),
++            dialogs: None,
++        };
++        let dialogs = dialogs::Controller::start(socket.clone());
++        socket.dialogs = Some(dialogs.link.clone());
++        let tab = Tab {
++            provider: Provider::Cdp(BrowserConnection {
++                id: "test".into(),
++                endpoint: format!("http://{addr}"),
++            }),
++            generation: "gen-1".into(),
++            info: TabInfo {
++                id: "tab-1".into(),
++                url: "https://example.org/".into(),
++                title: "Example".into(),
++                kind: "page".into(),
++                websocket: Some(format!("ws://{addr}")),
++                extension: None,
++            },
++            connection: Some(TabConnection::Prepared(socket)),
++            observation: None,
++            origin_proof: None,
++            navigation_admission: None,
++            frame: None,
++            refs: HashMap::new(),
++            ax: ax::Projection::default(),
++            frames: frames::Frames::default(),
++            navigation: None,
++            cursor_epoch: crate::desktop::NativeEpochId::new(),
++            cursor_owner: uuid::Uuid::new_v4(),
++            cursor_host: std::sync::Arc::new(tokio::sync::Mutex::new(Host::default())),
++            cursor_spec: None,
++            last_turn: String::new(),
++            last_execution: crate::ExecutionCorrelation::new("test").unwrap(),
++            dialogs: Some(dialogs),
++            downloads: None,
++            filechoosers: None,
++            upload_staging: Vec::new(),
++            clipboard_store: std::sync::Arc::new(crate::browser_clipboard::Store::default()),
++            clipboard_authorization: None,
++            attachment_settlement: None,
++        };
 +
-+#[derive(Serialize, JsonSchema)]
-+#[serde(rename_all = "camelCase")]
-+#[schemars(rename = "AgentRoomReply")]
-+pub struct RoomReply {
-+    pub session_id: String,
-+    pub message_id: String,
-+}
-```
-
-**File**: `plugins/agent/api/src/contract/session_tools.rs` (modified, +72/-14)
-```diff
-@@ -585,6 +585,19 @@ pub struct SessionStopOutput {
- )]
- #[schemars(rename = "AgentSessionManageAction")]
- pub enum SessionManageAction {
-+    CreateRoomInvite {
-+        mode: InviteMode,
-+        max_uses: u32,
-+        expires_at_ms: u64,
-+    },
-+    RevokeRoomInvite {
-+        invite_id: String,
-+    },
-+    LeaveRoom,
-+    JoinRoom {
-+        uri: String,
-+        name: String,
-+    },
-     Update {
-         #[serde(default)]
-         title: Option<String>,
-@@ -638,7 +651,9 @@ pub enum SessionManageAction {
-         source_high_water: Option<u64>,
-     },
-     /// Update a Room's topic / shared goal statement.
--    RoomTopic { topic: String },
-+    RoomTopic {
-+        topic: String,
-+    },
-     /// Add or remove Agent conversations in a Room's member roster.
-     RoomMembers {
-         #[serde(default)]
-@@ -655,19 +670,27 @@ pub enum SessionManageAction {
-         add: Option<bool>,
-     },
-     /// Pin or unpin an important Room message.
--    RoomPin { message_id: String, pinned: bool },
-+    RoomPin {
-+        message_id: String,
-+        pinned: bool,
-+    },
-     /// Edit a Room message you posted.
--    RoomEdit { message_id: String, text: String },
-+    RoomEdit {
-+        message_id: String,
-+        text: String,
-+    },
-     /// Retract (soft-delete) a Room message you posted.
--    RoomDelete { message_id: String },
-+    RoomDelete {
-+        message_id: String,
-+    },
- }
- 
- #[derive(Deserialize, JsonSchema)]
- #[serde(rename_all = "camelCase", deny_unknown_fields)]
- #[schemars(rename = "AgentSessionManageInput")]
- pub struct SessionManageInput {
--    #[schemars(length(min = 1))]
--    pub session_id: String,
-+    /// Required except for join_room, which defaults to the caller.
-+    pub session_id: Option<String>,
-     pub action: SessionManageAction,
- }
- 
-@@ -680,12 +703,47 @@ pub struct SessionManageInput {
- )]
- #[schemars(rename = "AgentSessionManageOutput")]
- pub enum SessionManageOutput {
--    Updated { session: Box<SessionSummary> },
--    Removed { session_id: String },
--    QueueEdited { result: QueueMutationResult },
--    ContinuationStarted { execution: Box<Execution> },
--    ContinuationRejected { reason: ContinuationRejection },
--    RoomUpdated { result: RoomManageResult },
--    RevisionConflict { expected: u64, actual: u64 },
--    Rejected { reason: Rejection },
-+    RoomInviteCreated {
-+        invite_id: String,
-+        uri: String,
-+    },
-+    RoomInviteRevoked,
-+    RoomJoined {
-+        session_id: String,
-+        membership_id: String,
-+    },
-+    RoomLeft,
-+    Updated {
-+        session: Box<SessionSummary>,
-+    },
-+    Removed {
-+        session_id: String,
-+    },
-+    QueueEdited {
-+        result: QueueMutationResult,
-+    },
-+    ContinuationStarted {
-+        execution: Box<Execution>,
-+    },
-+    ContinuationRejected {
-+        reason: ContinuationRejection,
-+    },
-+    RoomUpdated {
-+        result: RoomManageResult,
-+    },
-+    RevisionConflict {
-+        expected: u64,
-+        actual: u64,
-+    },
-+    Rejected {
-+        reason: Rejection,
-+    },
-+}
++        let cancel = CancellationToken::new();
++        let err = tab
++            .eval_js("throw new TypeError('Failed to fetch')".into(), &cancel)
++            .await
++            .unwrap_err();
++        assert!(
++            matches!(err, ToolError::Failed(ref msg) if msg.contains("TypeError: Failed to fetch")),
++            "expected ToolError::Failed for JS exception, got {err:?}"
++        );
 +
-+#[derive(Clone, Copy, Deserialize, JsonSchema)]
-+#[serde(rename_all = "snake_case")]
-+#[schemars(rename = "AgentRoomInviteMode")]
-+pub enum InviteMode {
-+    Collaborate,
-+    ChatOnly,
- }
-```
-
-**File**: `plugins/agent/authority/src/computer.rs` (modified, +9/-0)
-```diff
-@@ -52,7 +52,16 @@ impl NativeCallContext {
-     }
- }
- 
-+pub struct RoomResource {
-+    pub mime_type: String,
-+    pub bytes: Vec<u8>,
++        drop(tab);
++        server.abort();
++    }
 +}
- pub trait NativeCallAccess: Access {
-+    fn read_joined_room<'a>(
-+        &'a self,
-+        address: &'a maka_agent_facts::read::QualifiedResourceAddress,
-+        context: &'a Context,
-+    ) -> BoxFuture<'a, Result<Option<RoomResource>, ToolError>>;
-     fn call(&self) -> &ToolCallContext;
-     /// Original data owner observation; live capability and Root checks still apply.
-     fn run_owner(&self) -> &maka_agent_facts::durable::RunOwner;
 ```
 
-**File**: `plugins/agent/facts/locales/de.json` (modified, +2/-1)
+**File**: `platform/computer-use/src/browser/protected-input.js` (modified, +2/-2)
 ```diff
-@@ -99,7 +99,8 @@
-     "modality_video": "Video",
-     "prompt_modality_partial": "Ihr aktuelles Modell unterstützt nativ {supported}, aber nicht {unsupported}.",
-     "prompt_modality_text_only": "Ihr aktuelles Modell unterstützt nur Text (keine nativen Bilder, kein Audio, Video oder PDF).",
--    "worker_wake": "Der letzte Lauf (Aufruf {invocation}) der delegierten Unterhaltung „{title}“ ({worker}) {outcome, select, completed {wurde abgeschlossen} failed {ist fehlgeschlagen} other {wurde gestoppt}}. Ihre letzte Nachricht und – im Fehlerfall – der Grund sind unten angehängt, sofern vorhanden. Entscheiden Sie anhand dieser Angaben, ob Sie den Benutzer informieren oder weitere Arbeit vergeben; lesen Sie die Unterhaltung nur dann mit den Lese-Tools für Unterhaltungen, wenn Sie mehr benötigen."
-+    "worker_wake": "Der letzte Lauf (Aufruf {invocation}) der delegierten Unterhaltung „{title}“ ({worker}) {outcome, select, completed {wurde abgeschlossen} failed {ist fehlgeschlagen} other {wurde gestoppt}}. Ihre letzte Nachricht und – im Fehlerfall – der Grund sind unten angehängt, sofern vorhanden. Entscheiden Sie anhand dieser Angaben, ob Sie den Benutzer informieren oder weitere Arbeit vergeben; lesen Sie die Unterhaltung nur dann mit den Lese-Tools für Unterhaltungen, wenn Sie mehr benötigen.",
-+    "room_reply": "Wenn ein Raum dich weckt, antworte dort über SessionSend mit der Nachrichten-ID in replyTo. SendUser erreicht nur den persönlichen Nutzer."
-   },
-   "discovery": {
-     "investigation_focused": "Führen Sie eine autorisierte Untersuchung mit Fokus auf folgende Richtung durch:",
-```
-
----
-
-### Incident Patch 3: `605337db` (2026-12-19)
-**Commit Message**: feat(room,ux): add cross-machine Room invite UX across Workbench, iOS, and CLI (#8278)
-
-- Add Room invite generator (QR, link, mode/TTL, active invite revocation, private-network notice linking to Public Relay) in Workbench RoomPanels and iOS RoomInfoSheet.
-- Add Guest remote Room sidebar integration, join confirmation modal (Baka / self / existing / new session), inline invite cards, and maka://room-invite/v1 deep link routing on macOS/Windows/Linux/iOS.
-- Add CLI subcommands maka room invite / join / leave sharing the same backend path.
-- Update 12 locales and verify dark/light desktop flows against two independent temporary Hosts.
-
-Generated-by: Maka
-
-**File**: `packages/plugin-sdk/src/contracts.ts` (modified, +771/-0)
-```diff
-@@ -11649,6 +11649,61 @@ export const contracts: {
-           },
-           resources: {},
-         },
-+        createRoomInvite: {
-+          mode: 'mutation',
-+          input: {
-+            $schema: 'https://json-schema.org/draft/2020-12/schema',
-+            title: 'AgentCreateRoomInvite',
-+            type: 'object',
-+            properties: {
-+              sessionId: {
-+                type: 'string',
-+                minLength: 1,
-+              },
-+              mode: {
-+                $ref: '#/$defs/AgentRoomInviteMode',
-+              },
-+              maxUses: {
-+                type: 'integer',
-+                format: 'uint32',
-+                minimum: 1,
-+              },
-+              expiresAtMs: {
-+                type: 'integer',
-+                format: 'uint64',
-+                minimum: 0,
-+                maximum: 9007199254740991,
-+              },
-+            },
-+            additionalProperties: false,
-+            required: ['sessionId', 'mode', 'maxUses', 'expiresAtMs'],
-+            $defs: {
-+              AgentRoomInviteMode: {
-+                type: 'string',
-+                enum: ['collaborate', 'chat_only'],
-+              },
-+            },
-+          },
-+          output: {
-+            $schema: 'https://json-schema.org/draft/2020-12/schema',
-+            title: 'AgentRoomInviteCreated',
-+            type: 'object',
-+            properties: {
-+              inviteId: {
-+                type: 'string',
-+              },
-+              uri: {
-+                type: 'string',
-+              },
-+              directOnly: {
-+                type: 'boolean',
-+              },
-+            },
-+            additionalProperties: false,
-+            required: ['inviteId', 'uri', 'directOnly'],
-+          },
-+          resources: {},
-+        },
-         declineProjectMcp: {
-           mode: 'mutation',
-           input: {
-@@ -29472,6 +29527,141 @@ export const contracts: {
-           },
-           resources: {},
-         },
-+        joinRoom: {
-+          mode: 'mutation',
-+          input: {
-+            $schema: 'https://json-schema.org/draft/2020-12/schema',
-+            title: 'AgentJoinRoom',
-+            type: 'object',
-+            properties: {
-+              uri: {
-+                type: 'string',
-+                minLength: 1,
-+              },
-+              name: {
-+                type: 'string',
-+                minLength: 1,
-+              },
-+              sessionId: {
-+                type: ['string', 'null'],
-+              },
-+            },
-+            additionalProperties: false,
-+            required: ['uri', 'name'],
-+          },
-+          output: {
-+            $schema: 'https://json-schema.org/draft/2020-12/schema',
-+            title: 'AgentRoomJoined',
-+            type: 'object',
-+            properties: {
-+              sessionId: {
-+                type: 'string',
-+              },
-+              membershipId: {
-+                type: 'string',
-+              },
-+            },
-+            additionalProperties: false,
-+            required: ['sessionId', 'membershipId'],
-+          },
-+          resources: {},
-+        },
-+        joinedRooms: {
-+          mode: 'query',
-+          input: {
-+            $schema: 'https://json-schema.org/draft/2020-12/schema',
-+            title: 'AgentJoinedRoomsRead',
-+            type: 'object',
-+            additionalProperties: false,
-+          },
-+          output: {
-+            $schema: 'https://json-schema.org/draft/2020-12/schema',
-+            title: 'AgentJoinedRooms',
-+            type: 'object',
-+            properties: {
-+              rooms: {
-+                type: 'array',
-+                items: {
-+                  $ref: '#/$defs/AgentJoinedRoomSummary',
-+                },
-+              },
-+            },
-+            additionalProperties: false,
-+            required: ['rooms'],
-+            $defs: {
-+              AgentJoinedRoomSummary: {
-+                type: 'object',
-+                properties: {
-+                  sessionId: {
-+                    type: 'string',
-+                  },
-+                  membershipId: {
-+                    type: 'string',
-+                  },
-+                  title: {
-+                    type: 'string',
-+                  },
-+                  hostName: {
-+                    type: 'string',
-+                  },
-+                  homeRootId: {
-+                    type: 'string',
-+                  },
-+                  roomId: {
-+                    type: 'string',
-+                  },
-+                  mode: {
-+                    $ref: '#/$defs/AgentRoomInviteMode',
-+                  },
-+                  name: {
-+                    type: 'string',
-+                  },
-+                  localSessionId: {
-+                    type: ['string', 'null'],
-+                  },
-+                },
-+                additionalProperties: false,
-+                required: [
-+                  'sessionId',
-+                  'membershipId',
-
-```
-
-**File**: `packages/plugin-sdk/src/generated/methods.ts` (modified, +117/-0)
-```diff
-@@ -658,6 +658,7 @@ export type AgentCompactOutput_AgentCompactRejection =
-   | 'archived'
-   | 'backend_unavailable'
-   | 'workspace_changed';
-+export type AgentCreateRoomInviteInput_AgentRoomInviteMode = 'collaborate' | 'chat_only';
- export type AgentDeleteGitHubTokenOutput_AgentGitHubTokenSource =
-   | 'manual'
-   | 'env'
-@@ -1171,6 +1172,7 @@ export type AgentHostPermissionsOutput_HostPermissionState =
-   | 'missing'
-   | 'effective'
-   | 'pendingHost';
-+export type AgentJoinedRoomsOutput_AgentRoomInviteMode = 'collaborate' | 'chat_only';
- export type AgentListRootSessionsInput_AgentSessionKind = 'agent' | 'room';
- export type AgentListRootSessionsInput_AgentSessionToolScope = ('all' | 'archived') | 'children';
- export type AgentListRootSessionsInput_AgentSessionActivity = 'idle' | 'working' | 'waiting';
-@@ -1587,6 +1589,7 @@ export type AgentPrepareCheckpointOutput_AgentCheckpointWorkspaceConsistency =
-   | 'unverified';
- export type AgentPrepareCheckpointOutput_AgentCheckpointWorkspaceWarning =
-   'external_writers_not_fenced';
-+export type AgentPreviewRoomInviteOutput_AgentRoomInviteMode = 'collaborate' | 'chat_only';
- /**
-  * A workspace file, Host-local external file, or session attachment selected for read-only preview.
+@@ -17,7 +17,7 @@
+  * under the License.
   */
-@@ -2505,6 +2508,7 @@ export type AgentRolesOutput_RoleAvailability =
-       kind: 'invalidFile';
-       message: string;
-     };
-+export type AgentRoomInvitesOutput_AgentRoomInviteMode = 'collaborate' | 'chat_only';
- export type AgentRoomManageInput_AgentRoomManageAction =
-   | {
-       kind: 'set_topic';
-@@ -5202,6 +5206,20 @@ export interface ServiceMethods {
-       input: Runtime.AgentCreate;
-       output: Runtime.AgentCreated;
-     };
-+    createRoomInvite: {
-+      mode: 'mutation';
-+      input: {
-+        sessionId: string;
-+        mode: AgentCreateRoomInviteInput_AgentRoomInviteMode;
-+        maxUses: number;
-+        expiresAtMs: number;
-+      };
-+      output: {
-+        inviteId: string;
-+        uri: string;
-+        directOnly: boolean;
-+      };
-+    };
-     declineProjectMcp: {
-       mode: 'mutation';
-       input: {
-@@ -5744,6 +5762,32 @@ export interface ServiceMethods {
-       input: Runtime.AgentInteractionRead;
-       output: Runtime.InteractionRecord;
-     };
-+    joinRoom: {
-+      mode: 'mutation';
-+      input: {
-+        uri: string;
-+        name: string;
-+        sessionId?: string | null;
-+      };
-+      output: {
-+        sessionId: string;
-+        membershipId: string;
-+      };
-+    };
-+    joinedRooms: {
-+      mode: 'query';
-+      input: {};
-+      output: {
-+        rooms: AgentJoinedRoomsOutput_AgentJoinedRoomSummary[];
-+      };
-+    };
-+    leaveRoom: {
-+      mode: 'mutation';
-+      input: {
-+        sessionId: string;
-+      };
-+      output: boolean;
-+    };
-     list: {
-       mode: 'query';
-       input: Runtime.AgentList;
-@@ -6154,6 +6198,23 @@ export interface ServiceMethods {
-         sessions: AgentPreviewHistoryCheckpointOutput_AgentHistoryCheckpointSession[];
-       };
-     };
-+    previewRoomInvite: {
-+      mode: 'query';
-+      input: {
-+        uri: string;
-+      };
-+      output: {
-+        title: string;
-+        hostName: string;
-+        homeRootId: string;
-+        roomId: string;
-+        mode: AgentPreviewRoomInviteOutput_AgentRoomInviteMode;
-+        expiresAtMs: number;
-+        directOnly: boolean;
-+        membershipId?: string | null;
-+        sessionId?: string | null;
-+      };
-+    };
-     previewSpreadsheet: {
-       mode: 'query';
-       /**
-@@ -6653,6 +6714,14 @@ export interface ServiceMethods {
-         path: string;
-       };
-     };
-+    revokeRoomInvite: {
-+      mode: 'mutation';
-+      input: {
-+        sessionId: string;
-+        inviteId: string;
-+      };
-+      output: boolean;
-+    };
-     role: {
-       mode: 'query';
-       input: {
-@@ -6675,6 +6744,16 @@ export interface ServiceMethods {
-         writableLocations: AgentRolesOutput_RoleLocation[];
-       };
-     };
-+    roomInvites: {
-+      mode: 'query';
-+      input: {
-+        sessionId: string;
-+      };
-+      output: {
-+        invites: AgentRoomInvitesOutput_AgentActiveRoomInvite[];
-+        directOnly: boolean;
-+      };
-+    };
-     roomManage: {
-       mode: 'mutation';
-       input: {
-@@ -6710,6 +6789,16 @@ export interface ServiceMethods {
-             message: Runtime.AgentRoomMessage;
-           };
-     };
-+    roomPost: {
-+      mode: 'mutation';
-+      input: {
-+        sessionId: string;
-+        text: string;
-+        mentions?: string[];
-+        replyTo?: string | null;
-+      };
-+      output: Runtime.AgentSendResult;
-+    };
-     roomSearch: {
-       mode: 'query';
-       input: {
-@@ -7449,6 +7538,16 @@ export interface ServiceMethods {
-         writableLocations: AgentWatchRolesOutput_RoleLocation[];
-       };
-     };
-+    watchRoom: {
-+      mode: 'subscription';
-+      input: {
-+        sessionId: string;
-+      };
-+      output: {
-+        through: number;
-+        revision: number;
-+      };
-+    };
-     w
-```
-
-**File**: `plugins/agent/api/src/contract.rs` (modified, +11/-0)
-```diff
-@@ -75,6 +75,8 @@ mod compaction;
- pub use compaction::*;
- mod system_prompt;
- pub use system_prompt::*;
-+mod room_invites;
-+pub use room_invites::*;
- mod session_tools;
- pub use session_tools::*;
  
-@@ -2708,6 +2710,15 @@ pub fn contract() -> Contract {
-                     "history".into(),
-                     method::<History, HistoryPage>(MethodMode::Query),
-                 ),
-+                ("roomInvites".into(), method::<RoomStateRead, RoomInvites>(MethodMode::Query)),
-+                ("createRoomInvite".into(), method::<CreateRoomInvite, RoomInviteCreated>(MethodMode::Mutation)),
-+                ("revokeRoomInvite".into(), method::<RevokeRoomInvite, bool>(MethodMode::Mutation)),
-+                ("previewRoomInvite".into(), method::<PreviewRoomInvite, RoomInvitePreview>(MethodMode::Query)),
-+                ("joinRoom".into(), method::<JoinRoom, RoomJoined>(MethodMode::Mutation)),
-+                ("leaveRoom".into(), method::<RoomStateRead, bool>(MethodMode::Mutation)),
-+                ("joinedRooms".into(), method::<JoinedRoomsRead, JoinedRooms>(MethodMode::Query)),
-+                ("roomPost".into(), method::<PostToRoom, SendResult>(MethodMode::Mutation)),
-+                ("watchRoom".into(), method::<RoomStateRead, RoomWatermark>(MethodMode::Subscription)),
-                 (
-                     "roomState".into(),
-                     method::<RoomStateRead, RoomStateView>(MethodMode::Query),
+-(element) => {
++function isProtectedInput(element) {
+   const tag = element.nodeName;
+   if (typeof tag !== 'string' || tag.toLowerCase() !== 'input') return false;
+   if ((element.getAttribute('type') ?? '').toLowerCase() === 'hidden') return true;
+@@ -36,4 +36,4 @@
+     terms.some((term) => text.includes(term)) ||
+     text.split(/\W+/).some((word) => ['otp', '2fa', 'mfa', 'tel'].includes(word))
+   );
+-};
++}
 ```
 
-**File**: `plugins/agent/api/src/contract/room_invites.rs` (added, +171/-0)
+**File**: `platform/computer-use/src/browser/steps.rs` (modified, +56/-47)
 ```diff
-@@ -0,0 +1,171 @@
-+/*
-+ * Licensed to the Apache Software Foundation (ASF) under one
-+ * or more contributor license agreements.  See the NOTICE file
-+ * distributed with this work for additional information
-+ * regarding copyright ownership.  The ASF licenses this file
-+ * to you under the Apache License, Version 2.0 (the
-+ * "License"); you may not use this file except in compliance
-+ * with the License.  You may obtain a copy of the License at
-+ *
-+ *     http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing,
-+ * software distributed under the License is distributed on an
-+ * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
-+ * KIND, either express or implied.  See the License for the
-+ * specific language governing permissions and limitations
-+ * under the License.
-+ */
-+
-+use super::InviteMode;
-+use schemars::JsonSchema;
-+use serde::{Deserialize, Serialize};
-+
-+#[derive(Deserialize, JsonSchema)]
-+#[serde(rename_all = "camelCase", deny_unknown_fields)]
-+#[schemars(rename = "AgentCreateRoomInvite")]
-+pub struct CreateRoomInvite {
-+    #[schemars(length(min = 1))]
-+    pub session_id: String,
-+    pub mode: InviteMode,
-+    #[schemars(range(min = 1))]
-+    pub max_uses: u32,
-+    #[schemars(range(max = 9_007_199_254_740_991u64))]
-+    pub expires_at_ms: u64,
-+}
-+
-+#[derive(Serialize, JsonSchema)]
-+#[serde(rename_all = "camelCase", deny_unknown_fields)]
-+#[schemars(rename = "AgentRoomInviteCreated")]
-+pub struct RoomInviteCreated {
-+    pub invite_id: String,
-+    pub uri: String,
-+    pub direct_only: bool,
-+}
-+
-+#[derive(Deserialize, JsonSchema)]
-+#[serde(rename_all = "camelCase", deny_unknown_fields)]
-+#[schemars(rename = "AgentRevokeRoomInvite")]
-+pub struct RevokeRoomInvite {
-+    #[schemars(length(min = 1))]
-+    pub session_id: String,
-+    #[schemars(length(min = 1))]
-+    pub invite_id: String,
-+}
-+
-+#[derive(Serialize, JsonSchema)]
-+#[serde(rename_all = "camelCase", deny_unknown_fields)]
-+#[schemars(rename = "AgentRoomInvites")]
-+pub struct RoomInvites {
-+    pub invites: Vec<ActiveRoomInvite>,
-+    pub direct_only: bool,
-+}
-+
-+#[derive(Serialize, JsonSchema)]
-+#[serde(rename_all = "camelCase", deny_unknown_fields)]
-+#[schemars(rename = "AgentActiveRoomInvite")]
-+pub struct ActiveRoomInvite {
-+    pub invite_id: String,
-+    pub mode: InviteMode,
-+    #[schemars(range(min = 1))]
-+    pub max_uses: u32,
-+    pub uses: u32,
-+    #[schemars(range(max = 9_007_199_254_740_991u64))]
-+    pub expires_at_ms: u64,
-+}
-+
-+#[derive(Deserialize, JsonSchema)]
-+#[serde(rename_all = "camelCase", deny_unknown_fields)]
-+#[schemars(rename = "AgentPreviewRoomInvite")]
-+pub struct PreviewRoomInvite {
-+    #[schemars(length(min = 1))]
-+    pub uri: String,
-+}
-+
-+#[derive(Serialize, JsonSchema)]
-+#[serde(rename_all = "camelCase", deny_unknown_fields)]
-+#[schemars(rename = "AgentRoomInvitePreview")]
-+pub struct RoomInvitePreview {
-+    pub title: String,
-+    pub host_name: String,
-+    pub home_root_id: String,
-+    pub room_id: String,
-+    pub mode: InviteMode,
-+    #[schemars(range(max = 9_007_199_254_740_991u64))]
-+    pub expires_at_ms: u64,
-+    pub direct_only: bool,
-+    #[serde(default, skip_serializing_if = "Option::is_none")]
-+    pub membership_id: Option<String>,
-+    #[serde(default, skip_serializing_if = "Option::is_none")]
-+    pub session_id: Option<String>,
-+}
-+
-+#[derive(Deserialize, JsonSchema)]
-+#[serde(rename_all = "camelCase", deny_unknown_fields)]
-+#[schemars(rename = "AgentJoinRoom")]
-+pub struct JoinRoom {
-+    #[schemars(length(min = 1))]
-+    pub uri: String,
-+    #[schemars(length(min = 1))]
-+    pub name: String,
-+    #[serde(default, skip_serializing_if = "Option::is_none")]
-+    pub session_id: Option<String>,
-+}
-+
-+#[derive(Serialize, JsonSchema)]
-+#[serde(rename_all = "camelCase", deny_unknown_fields)]
-+#[schemars(rename = "AgentRoomJoined")]
-+pub struct RoomJoined {
-+    pub session_id: String,
-+    pub membership_id: String,
-+}
-+
-+#[derive(Deserialize, JsonSchema)]
-+#[serde(rename_all = "camelCase", deny_unknown_fields)]
-+#[schemars(rename = "AgentJoinedRoomsRead")]
-+pub struct JoinedRoomsRead {}
-+
-+#[derive(Serialize, JsonSchema)]
-+#[serde(rename_all = "camelCase", deny_unknown_fields)]
-+#[schemars(rename = "AgentJoinedRooms")]
-+pub struct JoinedRooms {
-+    pub rooms: Vec<JoinedRoomSummary>,
-+}
-+
-+#[derive(Serialize, JsonSchema)]
-+#[serde(rename_all = "camelCase", deny_unknown_fields)]
-+#[schemars(rename = "AgentJoinedRoomSummary")]
-+pub struct JoinedRoomSummary {
-+    pub session_id: String,
-+    pub membership_id: String,
-+    pub title: String,
-+    pub host_name: String,
-+    pub home_root_id: String,
-+    pub room_id: String,
-+    pub mode: InviteMode,
-+    pub name: String,
-+    #[serde(default, skip_serializing_if = "Option::is_none")]
-+    pub local_session_id: Option<String>,
-+}
-+
-+#[derive(Deserialize, JsonSchema)]
-+#[serde(rename_all = "camelCase", deny_unknown_fields)]
-+#[schemars(rename = "AgentPostToRoom")]
-
-```
-
-**File**: `plugins/agent/api/src/contract/session_tools.rs` (modified, +1/-1)
-```diff
-@@ -740,7 +740,7 @@ pub enum SessionManageOutput {
-     },
+@@ -32,7 +32,7 @@ use maka_workspace_api::computer::{
+ fn is_observation_independent(step: &Step) -> bool {
+     matches!(
+         step,
+-        Step::EvalJs { .. } | Step::Wait { .. } | Step::Observe { .. }
++        Step::Navigate { .. } | Step::EvalJs { .. } | Step::Wait { .. } | Step::Observe { .. }
+     )
  }
  
--#[derive(Clone, Copy, Deserialize, JsonSchema)]
-+#[derive(Clone, Copy, Serialize, Deserialize, JsonSchema)]
- #[serde(rename_all = "snake_case")]
- #[schemars(rename = "AgentRoomInviteMode")]
- pub enum InviteMode {
-```
-
-**File**: `plugins/agent/native/src/lib.rs` (modified, +1/-1)
-```diff
-@@ -31,7 +31,7 @@ mod model;
- mod model_time;
- mod owner;
- mod remote_inference;
--pub use owner::joined_rooms::{Publication, RoomNetwork, RoomReceiver};
-+pub use owner::joined_rooms::{Publication, RoomJoinSource, RoomNetwork, RoomReceiver};
- pub use owner::role_model_availability;
- mod service;
- mod source_path;
-```
-
-**File**: `plugins/agent/native/src/owner/joined_rooms.rs` (modified, +314/-24)
-```diff
-@@ -22,16 +22,17 @@ use super::{
-     send::{PreparedAgentSend, PreparedSend, QueuedSend},
-     *,
- };
-+use futures_util::{StreamExt, stream::BoxStream};
- use maka_agent_api::contract::cross_root::{CrossRootAttachment, MAX_HOPS};
- use maka_agent_facts::{
-     attachment::AttachmentKind,
-     read::ResourceAddress,
--    room::{RoomAuthor, RoomMember, RoomPosition},
-+    room::{RoomActor, RoomAuthor, RoomMember, RoomPosition, RoomReaction},
- };
- use maka_agent_state::room::{
--    guest::{Binding, Bindings, Joined, Received},
-+    guest::{ActiveRooms, Binding, Bindings, Joined, Received},
-     invite::Membership,
--    projection::{RoomProjection, RoomRequest},
-+    projection::{ProjectedMember, ProjectedMessage, RoomProjection, RoomRequest},
- };
- use maka_capabilities::call::{Attachments, Scope, immutable_bytes};
- use maka_event_log::{
-@@ -52,8 +53,16 @@ pub struct Publication {
-     pub hop: u8,
- }
- 
-+pub enum RoomJoinSource {
-+    JoinRoom,
-+    SessionManage,
-+}
-+
- pub trait RoomNetwork: std::marker::Send + Sync {
-     fn bind(&self, receiver: RoomReceiver);
-+    fn direct_only(&self) -> Result<bool, String>;
-+    fn preview<'a>(&'a self, uri: &'a str) -> BoxFuture<'a, Result<RoomInvitePreview, String>>;
-+    fn watch<'a>(&'a self, id: &'a str) -> BoxStream<'a, Result<RoomWatermark, String>>;
-     fn request<'a>(
-         &'a self,
-         id: &'a str,
-@@ -76,15 +85,16 @@ pub trait RoomNetwork: std::marker::Send + Sync {
-         uri: &'a str,
-         name: &'a str,
-         session: Option<String>,
--    ) -> BoxFuture<'a, Result<String, String>>;
-+        source: RoomJoinSource,
-+    ) -> BoxFuture<'a, Result<RoomJoined, String>>;
-     fn leave<'a>(&'a self, id: &'a str) -> BoxFuture<'a, Result<(), String>>;
-     fn issue<'a>(
-         &'a self,
-         room: &'a str,
-         mode: InviteMode,
-         max_uses: u32,
-         expires: u64,
--    ) -> BoxFuture<'a, Result<(String, String), String>>;
-+    ) -> BoxFuture<'a, Result<RoomInviteCreated, String>>;
- }
- 
- #[derive(Clone)]
-@@ -231,7 +241,7 @@ impl RoomReceiver {
-             root_id: Some(binding.home.root_id.clone()),
-             session_id: binding.room_id,
-             message_id,
--            author: projected_author(&binding.home.root_id, &post.author, &page),
-+            author: projected_author(&binding.home.root_id, &post.author, &page.members),
-             reply_to: post.reply_to,
-             mentions: post.mentions,
-             hop_count: Some(hop),
-@@ -265,9 +275,82 @@ impl RoomReceiver {
+@@ -595,59 +595,68 @@ impl Batch {
+         call: BrowserCall<'_>,
+     ) -> Result<(), ToolError> {
+         let watch = self.watch.as_mut().unwrap();
+-        let view = watch.check(tab, rect.is_some()).await?;
+         let proof = tab
+             .origin_proof
+             .clone()
+             .ok_or_else(|| failed("Browser observation lacks its admitted document"))?;
+         let document = proof.document_identity().frame_token();
+-        let elements = if matches!(include, Include::Auto | Include::Both | Include::Dom) {
+-            let Value::Array(rows) = tab.cua_dom_snapshot(&proof, call).await? else {
+-                unreachable!()
++        let max_attempts = if rect.is_some() { 1 } else { 2 };
++        for attempt in 0..max_attempts {
++            let view = watch.check(tab, rect.is_some()).await?;
++            let elements = if matches!(include, Include::Auto | Include::Both | Include::Dom) {
++                let Value::Array(rows) = tab.cua_dom_snapshot(&proof, call).await? else {
++                    unreachable!()
++                };
++                rows
++            } else {
++                Vec::new()
+             };
+-            rows
+-        } else {
+-            Vec::new()
+-        };
+-        let frame = if matches!(include, Include::Auto | Include::Both | Include::Screenshot) {
+-            let [x, y, width, height] = rect.unwrap_or([0., 0., view.width, view.height]);
+-            if x < 0. || y < 0. || x + width > view.width || y + height > view.height {
+-                return Err(failed("inspect rect is outside the viewport"));
+-            }
+-            let clip = BrowserScreenshotClip {
+-                x: x + view.x,
+-                y: y + view.y,
+-                width,
+-                height,
++            let frame = if matches!(include, Include::Auto | Include::Both | Include::Screenshot) {
++                let [x, y, width, height] = rect.unwrap_or([0., 0., view.width, view.height]);
++                if x < 0. || y < 0. || x + width > view.width || y + height > view.height {
++                    return Err(failed("inspect rect is outside the viewport"));
++                }
++                let clip = BrowserScreenshotClip {
++                    x: x + view.x,
++                    y: y + view.y,
++                    width,
++                    height,
++                };
++                let image = tab
++                    .screenshot_data(
++                        BrowserScreenshotOptions {
++                            clip: Some(clip),
++                            full_page: None,
++                        },
++                        call.cancellation,
++                    )
++                    .await?;
++                json!({"width":width.round() as u32,"height":height.round() as u32,"image":image,"x":x,"y":y})
++            } else {
++                Value::Null
+             };
+-            let image = tab
+-                .screenshot_data(
+-                    BrowserScreenshotOptions {
+-                        clip: Some(clip),
+-                        full_page: None,
+-                    },
+-                    call.cancellation,
+-                )
+-                .await?;
+-            json!({"width":width.round() as u32,"height":height.round() as u32,"image":image,"x":x,"y":y})
+-        } else {
+-            Value::Null
+-        };
+-        proof.check_current(tab).await?;
+-        if watch.check(tab, false).await? != view {
+-            return Err(failed("Viewport changed during browser capture"));
++            proof.check_current(tab).await?;
++            let after = watch.check(tab, false).await?;
++            if after != view {
++                if attempt + 1 < max_attempts {
++                    watch.reset_view(after);
++                    continue;
++                }
++                return Err(failed("Viewport changed during browser capture"));
++            }
++            watch.reset_view(view.clone());
++            let id = uuid::Uuid::new_v4().to_string();
++            tab.observation = Some(Observation {
++                id: id.clone(),
++                document,
++                view,
++            });
++            self.observation = Some(id);
++            self.elements = elements;
++            self.frame = frame;
++            return Ok(());
+         }
+-        watch.reset_view(view.clone());
+-        let id = uuid::Uuid::new_v4().to_string();
+-        tab.observation = Some(Observation {
+-            id: id.clone(),
+-            document,
+-            view,
+-        });
+-        self.observation = Some(id);
+-        self.elements = elements;
+-        self.frame = frame;
+-        Ok(())
++        unreachable!()
      }
  }
  
--fn projected_author(root: &str, id: &str, page: &RoomProjection) -> RoomAuthor {
-+fn stored_mode(mode: &str) -> Result<InviteMode, String> {
-+    InviteMode::deserialize(serde::de::value::StrDeserializer::<serde::de::value::Error>::new(mode))
-+        .map_err(|e| e.to_string())
+@@ -804,7 +813,
+```
+
+---
+
+### Incident Patch 2: `1999cc06` (2026-12-20)
+**Commit Message**: fix(providers,network,model): enable magpie zstd default and improve weak-network transport resilience (#8346)
+
+- Default magpie API connections to RequestCompression::Zstd (both in
+  configuration_defaults and when omitted from stored configurations) while
+  preserving explicit "none" opt-out and HTTP 415 rejection handling.
+- Relax HTTP/2 keepalive timers from 30s/15s to 45s/30s (75s worst-case
+  detection, keeping http2_keep_alive_while_idle enabled) so congested
+  large-body uploads are not killed by TCP HoL blocking while half-open
+  stalls are still detected well before 300s idle timeouts.
+- Split FallbackAvailability into Unavailable, DeferredImmediatePrimary,
+  and WarmIdlePrimary so an isolated post-connect WebSocket drop retries on
+  Primary to preserve previous_response_id delta continuity without
+  blocking budget-exhausted or zero-retry fallback; only reusable terminal
+  frames reset the transient failure streak, while protocol upgrade
+  rejections (HTTP non-101 such as 400/404/426) and exhausted 1+5 internal
+  handshake retries unlock immediate fallback directly.
+- Preserve hyper timeout causes (e.g. "http2 error: keep-alive timed out")
+  and connect_timeout context i
+
+**File**: `platform/network/src/lib.rs` (modified, +2/-0)
+```diff
+@@ -41,6 +41,8 @@ pub enum Error {
+     MissingCredentials,
+     #[error("outbound HTTP headers cannot be represented")]
+     InvalidHeaders,
++    #[error("WebSocket upgrade rejected (HTTP {0})")]
++    UpgradeRejected(u16),
+     #[error("invalid WebSocket upgrade response")]
+     InvalidUpgrade,
+     #[error("outbound redirect limit")]
+```
+
+**File**: `platform/network/src/policy.rs` (modified, +5/-2)
+```diff
+@@ -207,8 +207,11 @@ impl Policy {
+             .no_proxy()
+             .retry(reqwest::retry::never())
+             .connect_timeout(Duration::from_secs(15))
+-            .http2_keep_alive_interval(Duration::from_secs(30))
+-            .http2_keep_alive_timeout(Duration::from_secs(15))
++            // Keepalives run during uploads too (see ConnectionTasks::client_builder);
++            // 45s/30s avoids killing congested large-body uploads via TCP HoL blocking
++            // while still detecting silent half-open stalls well before 300s idle timeouts.
++            .http2_keep_alive_interval(Duration::from_secs(45))
++            .http2_keep_alive_timeout(Duration::from_secs(30))
+             .redirect(reqwest::redirect::Policy::custom(
+                 |attempt| match redirect_allowed(
+                     attempt.previous().first().unwrap_or(attempt.url()),
+```
+
+**File**: `platform/network/src/websocket.rs` (modified, +4/-2)
+```diff
+@@ -77,8 +77,10 @@ pub async fn connect_websocket(
+         .await?;
+     let headers = response.headers();
+     let accept = derive_accept_key(key.as_bytes());
+-    if response.status() != StatusCode::SWITCHING_PROTOCOLS
+-        || headers.get_all(header::SEC_WEBSOCKET_ACCEPT).iter().count() != 1
++    if response.status() != StatusCode::SWITCHING_PROTOCOLS {
++        return Err(Error::UpgradeRejected(response.status().as_u16()));
++    }
++    if headers.get_all(header::SEC_WEBSOCKET_ACCEPT).iter().count() != 1
+         || headers
+             .get(header::SEC_WEBSOCKET_ACCEPT)
+             .is_none_or(|value| value.as_bytes() != accept.as_bytes())
+```
+
+**File**: `plugins/agent/engine/src/driver/compaction.rs` (modified, +8/-5)
+```diff
+@@ -388,7 +388,8 @@ impl Engine {
+             baseline,
+             compaction,
+             failure: None,
+-            fallback_available: false,
++            fallback_availability:
++                maka_agent_facts::model::retry_transport::FallbackAvailability::Unavailable,
+         })
+     }
+ 
+@@ -519,14 +520,14 @@ impl Engine {
+             Some(attempt) => self.attempt_failure(view.run, attempt).await?,
+             None => None,
+         };
+-        level.fallback_available = false;
++        level.fallback_availability =
++            maka_agent_facts::model::retry_transport::FallbackAvailability::Unavailable;
+         if let (Some(transport), Some(request)) = (
+             failure
+                 .as_ref()
+                 .and_then(|failure| failure.transport.as_ref()),
+             level.request.as_ref(),
+-        ) && transport.fallback
+-            == maka_agent_facts::model::retry_transport::FallbackAvailability::WarmIdlePrimary
++        ) && transport.fallback.can_fallback()
+             && transport.adapter.kind == maka_agent_facts::composition::SourceKind::ModelAdapter
+         {
+             let surface: maka_agent_facts::composition::CompositionSurface = decode(
+@@ -548,7 +549,9 @@ impl Engine {
+                     "model-route-evidence-schema",
+                 )
+                 .await?;
+-                level.fallback_available = provenance.route_identity == transport.route_identity;
++                if provenance.route_identity == transport.route_identity {
++                    level.fallback_availability = transport.fallback;
++                }
+             }
+         }
+         level.failure = failure;
+```
+
+**File**: `plugins/agent/engine/src/reconcile.rs` (modified, +91/-8)
+```diff
+@@ -57,7 +57,7 @@ pub(crate) struct ModelLevel {
+     pub baseline: Option<maka_agent_facts::context::CompactedContext>,
+     pub compaction: CompactionLevel,
+     pub failure: Option<maka_agent_facts::context::ModelFailureProtocol>,
+-    pub fallback_available: bool,
++    pub fallback_availability: maka_agent_facts::model::retry_transport::FallbackAvailability,
+     pub codex: bool,
+ }
+ pub(crate) enum CleanupAction {
+@@ -1936,7 +1936,7 @@ fn fallback_provider_failure<'a>(
+         return None;
+     }
+     let model = model.filter(|m| {
+-        m.fallback_available
++        m.fallback_availability.can_fallback()
+             && m.request.as_ref().is_some_and(|r| {
+                 r.accounting.purpose == maka_agent_facts::context::ModelPurpose::Main
+             })
+@@ -1969,9 +1969,11 @@ fn select_retry_or_fallback(
+     } else {
+         view.retry_phase
+     };
+-    if fallback_provider_failure(view, id, attempt, model, phase)
+-        .is_some_and(|f| f.reason().is_immediate_transport_failure() || !view.can_charge_retry(id))
+-    {
++    if fallback_provider_failure(view, id, attempt, model, phase).is_some_and(|f| {
++        (f.reason().is_immediate_transport_failure()
++            && model.is_some_and(|m| m.fallback_availability.allows_immediate_fallback()))
++            || !view.can_charge_retry(id)
++    }) {
+         return if attempt.admission.is_none()
+             || attempt.cleanup == maka_plugin_core::operation::OperationCleanup::Confirmed
+         {
+@@ -2635,12 +2637,12 @@ mod tests {
+                 });
+                 due
+             }
+-            fn act(
++            fn act_with_fallback(
+                 &self,
+                 at: i64,
+                 step: StepId,
+                 fail: Option<ProviderFailure>,
+-                fb: bool,
++                fallback_availability: maka_agent_facts::model::retry_transport::FallbackAvailability,
+             ) -> &'static str {
+                 let (j, d) = (serde_json::to_string(&self.1).unwrap(), &self.1.digest);
+                 let req = serde_json::from_str(&format!(
+@@ -2650,7 +2652,7 @@ mod tests {
+                     handoff: None,
+                     request: Some(req),
+                     baseline: None,
+-                    fallback_available: fb,
++                    fallback_availability,
+                     codex: false,
+                     input: RunInput::Message {
+                         content: MessageInput::from("hi"),
+@@ -2677,6 +2679,25 @@ mod tests {
+                     _ => "other",
+                 }
+             }
++            fn act(
++                &self,
++                at: i64,
++                step: StepId,
++                fail: Option<ProviderFailure>,
++                fb: bool,
++            ) -> &'static str {
++                use maka_agent_facts::model::retry_transport::FallbackAvailability as FA;
++                self.act_with_fallback(
++                    at,
++                    step,
++                    fail,
++                    if fb {
++                        FA::WarmIdlePrimary
++                    } else {
++                        FA::Unavailable
++                    },
++                )
++            }
+         }
+ 
+         let err = |r, rep, ret| ProviderFailure::new(r, "e", rep, None).with_retained_output(ret);
+@@ -2819,5 +2840,67 @@ mod tests {
+             phase: Fallback,
+         });
+         assert_eq!(p.0.retry_phase, Fallback);
++
++        use maka_agent_facts::model::retry_transport::FallbackAvailability as FA;
++        // DeferredImmediatePrimary stays on Primary for an isolated transient drop when budget remains,
++        // but still falls back when budget.retries == 0 or once Primary retry budget is exhausted.
++        let mut d = S::new(9);
++        let (st, a) = d.step();
++        d.fail(a, false, Rec::FrozenRetrySafe { not_before: None });
++        assert_eq!(
++            d.act_with_fallback(
++                d.2 + 1,
++                st,
++                Some(err(Reason::StreamTruncated, true, false)),
++                FA::DeferredImmediatePrimary
++            ),
++            "c:p"
++        );
++
++        let mut z = S::new(0);
++        let (st, a) = z.step();
++        z.fail(a, false, Rec::FrozenRetrySafe { not_before: None });
++        assert_eq!(
++            z.act_with_fallback(
++                z.2 + 1,
++                st,
++                Some(err(Reason::StreamTruncated, true, false)),
++                FA::DeferredImmediatePrimary
++            ),
++            "fb"
++        );
++
++        let mut ex = S::new(1);
++        let (st, a1) = ex.step();
++        ex.end(
++            a1,
++            closed(a1, Outcome::Error, Some("429")),
++            Some(Rec::FrozenRetrySafe { not_before: None }),
++        );
++        assert_eq!(
++            ex.act_with_fallback(
++                ex.2 + 1,
++                st,
++                Some(err(Reason::RateLimit, true, false)),
++                FA::DeferredImmediatePrimary
++            ),
++            "c:p"
++        );
++  
+```
+
+**File**: `plugins/agent/facts/src/model/retry_transport.rs` (modified, +14/-0)
+```diff
+@@ -36,6 +36,20 @@ pub enum FallbackAvailability {
+     Unavailable,
+     /// A captured Primary route with no active lease; a reusable socket is not required.
+     WarmIdlePrimary,
++    /// A captured Primary route that can still fall back once Primary retries are
++    /// exhausted (including `budget.retries == 0`), while deferring immediate
++    /// transport-failure fallback so an isolated post-connect drop can reconnect on WS.
++    DeferredImmediatePrimary,
 +}
 +
-+fn projected_members(members: Vec<ProjectedMember>) -> Vec<RoomMember> {
-+    members
-+        .into_iter()
-+        .map(|m| RoomMember::projected(m.id, m.name, None))
-+        .collect()
++impl FallbackAvailability {
++    pub fn can_fallback(self) -> bool {
++        matches!(self, Self::WarmIdlePrimary | Self::DeferredImmediatePrimary)
++    }
++
++    pub fn allows_immediate_fallback(self) -> bool {
++        matches!(self, Self::WarmIdlePrimary)
++    }
+ }
+ 
+ #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+```
+
+**File**: `plugins/agent/model/src/adapters/responses/transport.rs` (modified, +708/-26)
+```diff
+@@ -34,9 +34,15 @@ mod connect;
+ mod frame;
+ mod shared;
+ use cache::{Baseline, Prepared};
++use connect::ConnectError;
+ use frame::{ReadError, receive};
+ pub use shared::Shared;
+ 
++// Require two consecutive post-connect WS drops before enabling immediate
++// fallback so a single weak-network jitter reconnects on WebSocket and preserves
++// previous_response_id delta continuity.
++const TRANSIENT_FALLBACK_THRESHOLD: u32 = 2;
++
+ /// Ephemeral connection reuse, scoped to one sequential Turn. Clones are leases,
+ /// not history owners; dropping the final lease closes any idle socket.
+ #[derive(Clone, Default)]
+@@ -48,6 +54,8 @@ enum Lane {
+     Fresh,
+     Primary {
+         idle: Option<Idle>,
++        immediate_fallback: bool,
++        transient_failures: u32,
+     },
+     Busy,
+     Fallback,
+@@ -66,7 +74,14 @@ impl ResponsesLane {
+     ) -> maka_agent_facts::model::retry_transport::FallbackAvailability {
+         use maka_agent_facts::model::retry_transport::FallbackAvailability;
+         match &*self.0.lock().unwrap() {
+-            Lane::Primary { .. } => FallbackAvailability::WarmIdlePrimary,
++            Lane::Primary {
++                immediate_fallback: true,
++                ..
++            } => FallbackAvailability::WarmIdlePrimary,
++            Lane::Primary {
++                immediate_fallback: false,
++                ..
++            } => FallbackAvailability::DeferredImmediatePrimary,
+             Lane::Fresh | Lane::Busy | Lane::Fallback => FallbackAvailability::Unavailable,
+         }
+     }
+@@ -110,18 +125,28 @@ impl ResponsesLane {
+         }
+     }
+ 
+-    fn acquire(&self) -> Result<Option<(PrimaryLease, Option<Idle>)>> {
++    fn acquire(
++        &self,
++        cancellation: CancellationToken,
++    ) -> Result<Option<(PrimaryLease, Option<Idle>)>> {
+         let mut lane = self.0.lock().unwrap();
+-        let idle = match &mut *lane {
+-            Lane::Fresh => None,
+-            Lane::Primary { idle } => idle.take(),
++        let (idle, immediate_fallback, transient_failures) = match &mut *lane {
++            Lane::Fresh => (None, false, 0),
++            Lane::Primary {
++                idle,
++                immediate_fallback,
++                transient_failures,
++            } => (idle.take(), *immediate_fallback, *transient_failures),
+             Lane::Busy => return Err(error("Responses primary transport is already active")),
+             Lane::Fallback => return Ok(None),
+         };
+         *lane = Lane::Busy;
+         Ok(Some((
+             PrimaryLease {
+                 lane: Some(self.clone()),
++                cancellation,
++                immediate_fallback,
++                transient_failures,
+             },
+             idle,
+         )))
+@@ -130,17 +155,64 @@ impl ResponsesLane {
+ 
+ struct PrimaryLease {
+     lane: Option<ResponsesLane>,
++    cancellation: CancellationToken,
++    immediate_fallback: bool,
++    transient_failures: u32,
+ }
+ impl PrimaryLease {
+-    fn complete(mut self, idle: Option<Idle>) {
++    fn complete_healthy(mut self, idle: Idle) {
+         let lane = self.lane.take().expect("active Responses lane lease");
+-        *lane.0.lock().unwrap() = Lane::Primary { idle };
++        *lane.0.lock().unwrap() = Lane::Primary {
++            idle: Some(idle),
++            immediate_fallback: false,
++            transient_failures: 0,
++        };
++    }
++    fn complete_transient_failure(mut self) {
++        let lane = self.lane.take().expect("active Responses lane lease");
++        let transient_failures = self.transient_failures.saturating_add(1);
++        *lane.0.lock().unwrap() = Lane::Primary {
++            idle: None,
++            immediate_fallback: transient_failures >= TRANSIENT_FALLBACK_THRESHOLD,
++            transient_failures,
++        };
++    }
++    fn complete_immediate_fallback(mut self) {
++        let lane = self.lane.take().expect("active Responses lane lease");
++        *lane.0.lock().unwrap() = Lane::Primary {
++            idle: None,
++            immediate_fallback: true,
++            transient_failures: self.transient_failures,
++        };
++    }
++    fn release_unchanged(mut self) {
++        let lane = self.lane.take().expect("active Responses lane lease");
++        *lane.0.lock().unwrap() = Lane::Primary {
++            idle: None,
++            immediate_fallback: self.immediate_fallback,
++            transient_failures: self.transient_failures,
++        };
+     }
+ }
+ impl Drop for PrimaryLease {
+     fn drop(&mut self) {
+         if let Some(lane) = self.lane.take() {
+-            *lane.0.lock().unwrap() = Lane::Primary { idle: None };
++            // Uncancelled drop means an outer timeout (e.g. idle timeout)
++            // interrupted an active WS exchange; count it as transient.
++            let (immediate_fallback, transient_failures) = if self.cancellation.is_cancelled() {
++                (self.immediate_fallback, self.transient_failures)
++            } else {
++                let failures = self.transient_failures.saturating_ad
+```
+
+**File**: `plugins/agent/model/src/adapters/responses/transport/connect.rs` (modified, +44/-15)
+```diff
+@@ -17,19 +17,39 @@
+  * under the License.
+  */
+ 
+-use super::{Result, error};
++use super::error;
+ use maka_agent_ports::model::Connect;
+ use maka_agent_ports::model::Socket;
+ use maka_agent_ports::model::Transport;
+ use reqwest::header::{HeaderMap, HeaderName, HeaderValue};
+ use std::sync::Arc;
+ use std::{collections::BTreeMap, time::Duration};
+ 
++pub(super) enum ConnectError {
++    /// Endpoint rejected the WebSocket upgrade at the protocol level (e.g. HTTP 400/404/426).
++    Unsupported(String),
++    /// Handshake failed due to a transient network/upstream interruption.
++    Transient(String),
++    Fatal(super::super::Error),
 +}
 +
-+fn projected_messages(
-+    root: &str,
-+    items: Vec<ProjectedMessage>,
-+    members: &[ProjectedMember],
-+) -> Vec<RoomMessage> {
-+    items
-+        .into_iter()
-+        .map(|m| RoomMessage {
-+            id: m.id,
-+            sequence: m.sequence,
-+            at: m.at,
-+            author: projected_author(root, &m.author, members),
-+            content: RoomContent {
-+                text: m.text,
-+                attachments: m
-+                    .attachments
-+                    .into_iter()
-+                    .map(|file| HistoryAttachment {
-+                        kind: AttachmentKind::from_metadata(&file.mime_type, &file.name),
-+                        name: file.name,
-+                        mime_type: file.mime_type,
-+                        bytes: file.bytes,
-+                    })
-+                    .collect(),
-+            },
-+            reply_to: m.reply_to,
-+            mentions: m.mentions,
-+            deliveries: Vec::new(),
-+            delivery_states: Vec::new(),
-+            published_evidence: Vec::new(),
-+            edited_at: m.edited_at,
-+            deleted_at: m.deleted_at,
-+            reactions: m
-+                .reactions
-+                .into_iter()
-+                .map(|r| RoomReaction {
-+                    emoji: r.emoji,
-+                    actors: r.actors.into_iter().map(projected_actor).collect(),
-+                })
-+                .collect(),
-+            pinned: m.pinned,
-+        })
-+        .collect()
-+}
-+
-+fn projected_actor(id: String) -> RoomActor {
-+    if let Some(member) = id.strip_prefix("guest_human_") {
-+        RoomActor::GuestHuman {
-+            membership_id: member.into(),
++fn is_upgrade_unsupported(cause: &maka_agent_ports::model::Error) -> bool {
++    match cause {
++        maka_agent_ports::model::Error::Http { status, .. } => {
++            !matches!(*status, 408 | 429 | 500 | 502 | 503 | 504)
 +        }
-+    } else if let Some(member) = id.strip_prefix("guest_agent_") {
-+        RoomActor::GuestAgent {
-+            membership_id: member.into(),
++        maka_agent_ports::model::Error::Adapter(message) => {
++            message.contains("invalid WebSocket upgrade")
 +        }
-+    } else if id == "human" {
-+        RoomActor::Human
-+    } else {
-+        RoomActor::Session { session_id: id }
++        _ => false,
 +    }
 +}
 +
-+fn projected_auth
+ pub(super) async fn open(
+     network: &dyn Transport,
+     url: &str,
+     headers: &BTreeMap<String, String>,
+-) -> Result<Arc<dyn Socket>> {
++) -> std::result::Result<Arc<dyn Socket>, ConnectError> {
+     let mut request_headers = HeaderMap::new();
+     for (name, value) in headers {
+         if matches!(
+@@ -40,24 +60,26 @@ pub(super) async fn open(
+         }
+         let name: HeaderName = name
+             .parse()
+-            .map_err(|_| error("invalid Responses WebSocket header"))?;
++            .map_err(|_| ConnectError::Fatal(error("invalid Responses WebSocket header")))?;
+         let value = HeaderValue::from_str(value)
+-            .map_err(|_| error("invalid Responses WebSocket header"))?;
+-        request_headers
+-            .try_insert(name, value)
+-            .map_err(|_| error("Responses WebSocket headers cannot be represented"))?;
++            .map_err(|_| ConnectError::Fatal(error("invalid Responses WebSocket header")))?;
++        request_headers.try_insert(name, value).map_err(|_| {
++            ConnectError::Fatal(error("Responses WebSocket headers cannot be represented"))
++        })?;
+     }
+     if !request_headers.contains_key("openai-beta") {
+         request_headers
+             .try_insert(
+                 "openai-beta",
+                 HeaderValue::from_static("responses_websockets=2026-02-06"),
+             )
+-            .map_err(|_| error("Responses WebSocket headers cannot be represented"))?;
++            .map_err(|_| {
++                ConnectError::Fatal(error("Responses WebSocket headers cannot be represented"))
++            })?;
+     }
+-    // One initial attempt, then five exponential retries. The caller's select
+-    // owns cancellation and the model idle budget, including these sleeps. No
+-    // response.create has been sent yet, so reconnecting cannot replay it.
++    // One initial attempt, then five exponential retries for transient handshake
++    // errors. Protocol upgrade rejections fail fast without burning retry sleeps.
++    // No response.create has been sent yet, so reconnecting cannot replay it.
+     let mut last_failure = None;
+     for attempt in 0..=5 {
+         if attempt > 0 {
+@@ -86,19 +108,26 @@ pub(super) async fn open(
+         {
+             Ok(Ok(socket)) => return Ok(socket),
+             Ok(Err(maka_agent_ports::model::Error::LocalAuthorization(cause))) => {
+-                return Err(super::super::Error::LocalAuthorization(cause));
++                return Err(ConnectError::Fatal(
++                    super::super::Error::LocalAuthorization(cause),
++                ));
+             }
+             Ok(Err(maka_agent_ports::model::Error::Cancelled)) => {
+-                return Err(super::super::Error::Cancelled);
++                return Err(ConnectError::Fatal(super::super::Error::Cancelled));
+             }
+             Ok(Err(maka_agent_ports::model::Error::CleanupUnconfirmed)) => {
+-                return Err(super::super::Error::CleanupUnconfirmed);
++                return Err(ConnectError::Fatal(super::super::Error::CleanupUnconfirmed));
++            }
++            Ok(Err(cause)) if is_upgrade_unsupported(&cause) => {
++                return Err(ConnectError::Unsupported(format!(
++                    "Responses WebSocket upgrade rejected before dispatch: {cause}"
++                )));
+             }
+             Ok(Err(cause)) => last_failure = Some(cause.to_string()),
+             Err(cause) => last_failure = Some(cause.to_string()),
+         }
+     }
+-    Err(super::super::Error::Interrupted(format!(
++    Err(ConnectError::Transient(format!(
+         "Responses WebSocket handshake failed before dispatch: {}",
+         last_failure.expect("six handshake attempts supplied their failure")
+     )))
 ```
 
-**File**: `plugins/agent/native/src/owner/rooms.rs` (modified, +6/-1)
+---
+
+### Incident Patch 3: `6a3ba6d4` (2026-12-20)
+**Commit Message**: fix(workbench,nsh): restrict text-to-file paste detection to terminal with text fallback (#8309)
+
+* fix(workbench,nsh): restrict text-to-file paste detection to terminal with text fallback
+
+- Reject leading // tokens, invalid UNC hosts, and malformed/query/fragment file:// URIs in nsh_core::platform::clipboard::files_from_text.
+- Gate plain-text path interception in ComposerInput::handle_paste on the TerminalPastePaths engine context installed only by terminal-shell, so desktop and web plain-text pastes are never hijacked as file attachments while native OS file drops and clipboard file/image pastes continue unchanged.
+- Carry fallbackText on terminal text-guessed path pastes and fall back to inserting the original text in uploads::select whenever any guessed path is unresolvable or does not exist on disk (including IntakeInput::Clipboard text).
+- Emit a dismissible notice instead of a blocking failed upload row when IntakeInput::Paste fails before entering file upload, aligning existing-session pre-upload error presentation with new-session drafts.
+- Add headless composer_paste tests and uploads::select / path_list regression tests.
+
+Generated-by: Google Antigravity
+
+* fix(nsh,wor
+
+**File**: `packages/plugin-sdk/src/composer-view.ts` (modified, +3/-1)
 ```diff
-@@ -74,6 +74,9 @@ impl Owner {
-         input: RoomStateRead,
-         scope: &maka_capabilities::call::Scope,
-     ) -> Result<RoomStateView, String> {
-+        if input.session_id.starts_with("maka://root/") {
-+            return self.joined_state(input.session_id, scope).await;
-+        }
-         self.scoped_session(scope, &input.session_id).await?;
-         let state = self
-             .rooms()?
-@@ -1150,7 +1153,9 @@ fn format_member_tag(
-                 member.session_id
+@@ -120,11 +120,13 @@ export interface ComposerAttachmentTarget {
+   id: string;
+ }
+ 
+-/** Native paste payload matching `RichEditorPastedFiles` (`RichEditorFile` entries). */
++/** Native paste payload matching `ComposerPastedFiles` (`RichEditorFile` entries). */
+ export interface ComposerPaste {
+   uris: string[];
+   files: { name: string; mime: string; data: Uint8Array }[];
+   tooLarge?: { name: string }[];
++  /** Original pasted text for terminal path-list guesses, inserted as text if paths do not exist. */
++  fallbackText?: string | null;
+ }
+ 
+ /**
+```
+
+**File**: `products/maka/terminal-shell/src/terminal.rs` (modified, +6/-3)
+```diff
+@@ -290,9 +290,12 @@ pub(crate) fn run(
+         activation.clear();
+         driver.unpark();
+     });
+-    config.context = config.context.with(maka_workbench::Foreground(
+-        presentation.activation.subscribe(),
+-    ));
++    config.context = config
++        .context
++        .with(maka_workbench::Foreground(
++            presentation.activation.subscribe(),
++        ))
++        .with(maka_workbench::TerminalPastePaths);
+     let setup = prepare_setup(&presentation, size, mode)?;
+     output.submit([setup])?;
+     let mut input = None;
+```
+
+**File**: `products/maka/terminal-shell/tests/real_host/desktop_new_session.rs` (modified, +4/-2)
+```diff
+@@ -131,7 +131,8 @@ impl Desktop {
+         config.context = config
+             .context
+             .with(bindings.reload())
+-            .with(maka_workbench::Foreground(receiver));
++            .with(maka_workbench::Foreground(receiver))
++            .with(maka_workbench::TerminalPastePaths);
+         let wake = Arc::new(Notify::new());
+         let notification = wake.clone();
+         let frame = Arc::new(Mutex::new(None));
+@@ -704,7 +705,8 @@ impl Desktop {
+         config.context = config
+             .context
+             .with(self.bindings.reload())
+-            .with(maka_workbench::Foreground(receiver));
++            .with(maka_workbench::Foreground(receiver))
++            .with(maka_workbench::TerminalPastePaths);
+         config.environment.color_scheme = appearance.resolve(config.environment.color_scheme);
+         self.host = config.host.clone();
+         self.platform.load_with_config(config);
+```
+
+**File**: `products/maka/web-nsh/src/lib/sessionOperations.ts` (modified, +1/-0)
+```diff
+@@ -115,6 +115,7 @@ export type WebIntakeInput =
+       kind: 'paste';
+       uris: string[];
+       files: { name: string; mime: string; data: Uint8Array }[];
++      fallbackText?: string | null;
+       tooLarge?: { name: string }[];
+     }
+   | { kind: 'files'; paths: string[] };
+```
+
+**File**: `products/maka/web-nsh/src/webComponents.tsx` (modified, +1/-0)
+```diff
+@@ -62,6 +62,7 @@ export type ComposerPastePayload = {
+   uris: string[];
+   files: { name: string; mime: string; data: Uint8Array }[];
+   tooLarge?: { name: string }[];
++  fallbackText?: string | null;
+ };
+ 
+ export type ComposerInputRef = {
+```
+
+**File**: `products/maka/workbench/app/composerPaste.ts` (modified, +1/-0)
+```diff
+@@ -222,6 +222,7 @@ export function createComposerPaste<Owner extends PasteOwner>(options: {
+           kind: 'paste',
+           uris: event.uris,
+           files: event.files,
++          ...(typeof event.fallbackText === 'string' ? { fallbackText: event.fallbackText } : {}),
+           ...(unread.length > 0 ? { tooLarge: unread } : {}),
+         });
+         if (!('sessionId' in target.owner) && unread.length > 0) {
+```
+
+**File**: `products/maka/workbench/src/bindings/uploads.rs` (modified, +150/-24)
+```diff
+@@ -43,6 +43,7 @@ pub enum IntakeInput {
+     Paste {
+         uris: Vec<String>,
+         files: Vec<RichEditorFile>,
++        fallback_text: Option<String>,
+     },
+     Files {
+         paths: Vec<String>,
+@@ -62,7 +63,7 @@ impl Arg for IntakeInput {
+             let file = <RichEditorFile as JsValue>::ts_type(types);
+             format!(
+                 "export type ComposerIntake = {{ kind: 'clipboard' }} | \
+-                 {{ kind: 'paste'; uris: string[]; files: {file}[] }} | \
++                 {{ kind: 'paste'; uris: string[]; files: {file}[]; fallbackText?: string | null; tooLarge?: {{ name: string }}[] }} | \
+                  {{ kind: 'files'; paths: string[] }};"
              )
-         }
--        None if member.session_id.starts_with("guest_agent_") => {
-+        None if member.session_id.starts_with("guest_agent_")
-+            || member.session_id.starts_with("guest_human_") =>
+         })
+@@ -73,7 +74,7 @@ impl Arg for IntakeInput {
+         let kind = <IntakeKind as JsValue>::from_js(kind.get())?;
+         let fields: &[&str] = match kind {
+             IntakeKind::Clipboard => &["kind"],
+-            IntakeKind::Paste => &["kind", "uris", "files"],
++            IntakeKind::Paste => &["kind", "uris", "files", "fallbackText", "tooLarge"],
+             IntakeKind::Files => &["kind", "paths"],
+         };
+         for key in value.keys()? {
+@@ -86,6 +87,9 @@ impl Arg for IntakeInput {
+             IntakeKind::Paste => Ok(Self::Paste {
+                 uris: <Vec<String> as JsValue>::from_js(value.field("uris")?.get())?,
+                 files: <Vec<RichEditorFile> as JsValue>::from_js(value.field("files")?.get())?,
++                fallback_text: <Option<String> as JsValue>::from_js(
++                    value.field("fallbackText")?.get(),
++                )?,
+             }),
+             IntakeKind::Files => Ok(Self::Files {
+                 paths: <Vec<String> as JsValue>::from_js(value.field("paths")?.get())?,
+@@ -545,6 +549,58 @@ impl SelectedFile {
+     }
+ }
+ 
++enum PathProbe {
++    Missing,
++    File,
++    Dir,
++}
++
++fn probe_path(path: &std::path::Path) -> PathProbe {
++    match std::fs::metadata(path) {
++        Ok(meta) if meta.is_dir() => PathProbe::Dir,
++        Ok(_) => PathProbe::File,
++        Err(error)
++            if matches!(
++                error.kind(),
++                std::io::ErrorKind::NotFound | std::io::ErrorKind::NotADirectory
++            ) =>
 +        {
-             format!("{} ({})", member.title, member.session_id)
++            PathProbe::Missing
++        }
++        Err(_) => PathProbe::File,
++    }
++}
++
++fn pasted_text_paths(
++    paths: Vec<String>,
++    fallback_text: String,
++) -> Result<Selection<SelectedFile>, String> {
++    let Ok(resolved) = crate::attachment_paths::resolve(&paths) else {
++        return Ok(Selection::Text(fallback_text));
++    };
++    let mut has_dir = false;
++    for path in &resolved {
++        match probe_path(path) {
++            PathProbe::Missing => return Ok(Selection::Text(fallback_text)),
++            PathProbe::Dir => has_dir = true,
++            PathProbe::File => {}
++        }
++    }
++    if has_dir {
++        return resolved
++            .iter()
++            .map(|path| {
++                path.to_str()
++                    .ok_or_else(|| "The pasted path is not valid Unicode".to_owned())
++            })
++            .collect::<Result<Vec<_>, _>>()
++            .map(|joined| Selection::Text(joined.join("\n")));
++    }
++    Ok(Selection::Files(
++        paths.into_iter().map(SelectedFile::Path).collect(),
++    ))
++}
++
+ /// Interpret the source once, before either staging or uploading its files.
+ /// All path checks and system clipboard reads run on a blocking worker.
+ fn select(input: IntakeInput) -> Result<Selection<SelectedFile>, String> {
+@@ -561,13 +617,21 @@ fn select(input: IntakeInput) -> Result<Selection<SelectedFile>, String> {
+         IntakeInput::Files { paths } => Ok(Selection::Files(
+             paths.into_iter().map(SelectedFile::Path).collect(),
+         )),
+-        IntakeInput::Paste { uris, files } => {
++        IntakeInput::Paste {
++            uris,
++            files,
++            fallback_text,
++        } => {
+             if uris.is_empty() {
+                 Ok(Selection::Files(
+                     files.into_iter().map(SelectedFile::Bytes).collect(),
+                 ))
+             } else if files.is_empty() {
+-                pasted_paths(uris)
++                if let Some(fallback) = fallback_text {
++                    pasted_text_paths(uris, fallback)
++                } else {
++                    pasted_paths(uris)
++                }
+             } else if let Some(text) = crate::attachment_paths::pasted_directories(&uris)? {
+                 Ok(Selection::Text(text))
+             } else {
+@@ -586,7 +650,7 @@ fn select(input: IntakeInput) -> Result<Selection<SelectedFile>, String> {
+             }
+             crate::clipboard::Selection::Text(text) => {
+                 if let Some(paths) = nsh_core::platform::clipboard::files_from_text(&text) {
+-                    pasted_paths(paths)
++                    pasted_text_paths(paths, text)
+                 } else {
+                     Ok(Selection::Text(text))
+                 }
+@@ -638,32 +702,29 @@ im
+```
+
+**File**: `products/maka/workbench/src/composer_input.rs` (modified, +33/-8)
+```diff
+@@ -36,8 +36,8 @@ use nsh_base::rich_editor::{
+         TransactionOrigin,
+     },
+     view::{
+-        EditorSession, NodeView, NodeViewCx, NodeViews, RichEditorEvent, RichEditorPastedFiles,
+-        RichEditorStyles, rich_editor,
++        EditorSession, NodeView, NodeViewCx, NodeViews, RichEditorEvent, RichEditorFile,
++        RichEditorPastedFiles, RichEditorStyles, RichEditorUnreadFile, rich_editor,
+     },
+ };
+ use nsh_core::{
+@@ -246,7 +246,17 @@ pub(crate) enum ComposerInputEvent {
+     Focus,
+     Blur,
+     #[args(event)]
+-    PasteFiles(RichEditorPastedFiles),
++    PasteFiles(ComposerPastedFiles),
++}
++
++#[derive(Clone, Debug, Default, PartialEq, JsObject)]
++pub(crate) struct ComposerPastedFiles {
++    pub files: Vec<RichEditorFile>,
++    pub too_large: Vec<RichEditorUnreadFile>,
++    pub uris: Vec<String>,
++    pub text: String,
++    pub html: String,
++    pub fallback_text: Option<String>,
+ }
+ 
+ #[derive(Clone, Debug, Default, PartialEq, JsObject)]
+@@ -370,6 +380,7 @@ impl NodeView for ReferenceView {
+ struct ComposerBehavior {
+     props: ComposerInputProps,
+     events: Events,
++    terminal_paste_paths: bool,
+ }
+ 
+ impl PluginSpec for ComposerBehavior {
+@@ -457,13 +468,18 @@ impl PluginSpec for ComposerBehavior {
+         dispatch: &mut dyn FnMut(Transaction),
+     ) -> bool {
+         let text = model::fragment_source(&slice.content);
+-        if self.props.paste_files.get_untracked()
++        if self.terminal_paste_paths
++            && self.props.paste_files.get_untracked()
+             && let Some(uris) = nsh_core::platform::clipboard::files_from_text(&text)
+         {
+             self.events.flush_state(state);
+-            let mut paste = RichEditorPastedFiles::default();
+-            paste.uris = uris;
+-            self.events.cx.emit(ComposerInputEvent::PasteFiles(paste));
++            self.events
++                .cx
++                .emit(ComposerInputEvent::PasteFiles(ComposerPastedFiles {
++                    uris,
++                    fallback_text: Some(text),
++                    ..Default::default()
++                }));
+             return true;
          }
-         None => match qualify_root {
+         let projection = model::Projection::new(state.doc());
+@@ -574,10 +590,12 @@ pub(crate) fn ComposerInput(
+         })),
+         cx,
+     };
++    let terminal_paste_paths = engine_context::<crate::TerminalPastePaths>().is_some();
+     let plugins: Vec<Plugin> = vec![
+         Arc::new(ComposerBehavior {
+             props,
+             events: events.clone(),
++            terminal_paste_paths,
+         }),
+         Arc::new(markdown::Formatting::new(
+             props.read_only,
+@@ -669,7 +687,14 @@ pub(crate) fn ComposerInput(
+         .on_blur(move || cx.emit(ComposerInputEvent::Blur))
+         .on_paste_files(move |event: &RichEditorPastedFiles| {
+             paste_events.flush_state(&pasted.state());
+-            cx.emit(ComposerInputEvent::PasteFiles(event.clone()))
++            cx.emit(ComposerInputEvent::PasteFiles(ComposerPastedFiles {
++                files: event.files.clone(),
++                too_large: event.too_large.clone(),
++                uris: event.uris.clone(),
++                text: event.text.clone(),
++                html: event.html.clone(),
++                fallback_text: None,
++            }))
+         })
+ }
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8308** (2026-12-19): feat(dictation,providers): add explicit ASR capability facts and fail-closed pluggable transcription backend (@ARE404)
-- **PR #8307** (2026-12-19): feat(scheduler): wake owning session on scheduled script errors (@M4n5ter)
-- **PR #8306** (2026-12-19): feat(workbench): close active right-panel tab with mod+w (@Sun-GLiang)
-- **PR #8303** (2026-12-19): fix(nsh): scroll terminal to bottom on user input when viewing scrollback (@Sun-GLiang)
-- **PR #8300** (2026-12-19): test(agent-state): add differential oracle for Recall search (@Loveca)
-- **PR #8297** (2026-12-19): test(desktop,nsh): fix flaky desktop scroll/TOC tests and prune brittle CoreText assertions (@M4n5ter)
+- **PR #8370** (2026-12-21): feat(relay): stateless peer-bound scoped relay grants (mrg1) (@M4n5ter)
+- **PR #8369** (2026-12-21): fix(discovery,workbench): fall back to native API model for external executors and add detail model-change shortcut (@ARE404)
+- **PR #8368** (2026-12-21): fix(remote): keep Built-in ServerDefault active alongside authenticated Public Relays (@M4n5ter)
+- **PR #8367** (2026-12-21): fix(workbench): format attachment status error codes through errorText (@ARE404)
+- **PR #8366** (2026-12-21): fix(stage-browser,host-runtime): export JS Host service paths and surface host ensure stderr (@M4n5ter)
+- **PR #8364** (2026-12-21): fix(workbench): remove defensive disclaimer copy and empty plugin config cards (@M4n5ter)
 
 ---
 
@@ -3842,13 +3412,13 @@ Generated-by: Maka
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. computer-use): admit Chrome error pages as opaque and stop user_input from killi
+## X. computer-use): fix browser DOM snapshot, download classification, attach+navigat
 
 **RULE**:
 When implementing operations in `platform/computer-use/src/browser.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/maka. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f52289a5`: computer-use): admit Chrome error pages as opaque and stop user_input from killing the whole run. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f0447564`: computer-use): fix browser DOM snapshot, download classification, attach+navigate, and eval_js errors. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `platform/computer-use/src/browser.rs`.
@@ -3856,19 +3426,37 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        if tab.navigation.is_some() {
-            tab.origin_proof = None;
+        if matches!(reference, TabReference::Mention { .. }) {
+            return Err(failed("tab mentions require a connected client provider"));
         }
+                    TabReference::Mention { .. } => unreachable!(),
+        if matches.is_empty() {
+            let label = match &reference {
+                TabReference::Id(id) => {
+                    format!("Tab '{id}' not found; choose an exact ID from tabs.list")
+                }
+                TabReference::Url { url } => {
+                    format!("Tab with URL '{url}' not found; choose an exact ID from tabs.list")
+                }
+                TabReference::Mention { .. } => unreachable!(),
+            };
+            return Err(failed(label));
+        }
+        if matches.len() > 1 {
+                self.cleanup_downloads().await?;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+                    TabReference::Mention { .. } => {
+                        return Err(failed("tab mentions require a connected client provider"));
+                    }
+        if matches.len() != 1 {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f52289a5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f0447564` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T04:45:27.049Z",
-  "total_cycles_completed": 19431,
-  "total_learnings_persisted": 19431,
-  "total_rules_promoted": 16456,
+  "last_updated": "2026-12-21T04:58:59.235Z",
+  "total_cycles_completed": 19434,
+  "total_learnings_persisted": 19434,
+  "total_rules_promoted": 16459,
   "history": [
-    {
-      "timestamp": "2026-12-19T22:45:09.266Z",
-      "repository": "doobidoo/mcp-memory-service",
-      "learningId": "learn-github-doobidoo-mcp-memory-service",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T22:58:04.770Z",
-      "repository": "autotrust/GLM5.3-Flash-E224-DGX-Spark",
-      "learningId": "learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T22:58:10.802Z",
-      "repository": "dkhamsing/open-source-ios-apps",
-      "learningId": "learn-github-dkhamsing-open-source-ios-apps",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T23:12:20.103Z",
       "repository": "LiquidAI/d1-3B",
@@ -1403,6 +1382,27 @@
       "repository": "msasikanth/twine",
       "learningId": "learn-github-msasikanth-twine",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T04:58:46.476Z",
+      "repository": "apache/maka",
+      "learningId": "learn-github-apache-maka",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T04:58:48.363Z",
+      "repository": "webrecorder/browsertrix-crawler",
+      "learningId": "learn-github-webrecorder-browsertrix-crawler",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T04:58:59.235Z",
+      "repository": "matrixorigin/matrixone",
+      "learningId": "learn-github-matrixorigin-matrixone",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

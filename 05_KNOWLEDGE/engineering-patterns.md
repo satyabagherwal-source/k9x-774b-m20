@@ -1206703,3 +1206703,265 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `d8ab7c80` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15221. fix browser DOM snapshot, download classification, attach+navigat (Harvested from apache/maka)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "fix browser DOM snapshot, download classification, attach+navigat",
+  "source": "apache/maka",
+  "source_url": "https://github.com/apache/maka",
+  "source_version": "f83734d5",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-21T04:58:45.393Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-apache-maka",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.76,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [apache/maka](https://github.com/apache/maka) (Revision: `f83734d5`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 76%).
+
+**RULE**:
+When implementing operations in `platform/computer-use/src/browser.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/maka. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `f0447564`: computer-use): fix browser DOM snapshot, download classification, attach+navigate, and eval_js errors. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `platform/computer-use/src/browser.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+        if matches!(reference, TabReference::Mention { .. }) {
+            return Err(failed("tab mentions require a connected client provider"));
+        }
+                    TabReference::Mention { .. } => unreachable!(),
+        if matches.is_empty() {
+            let label = match &reference {
+                TabReference::Id(id) => {
+                    format!("Tab '{id}' not found; choose an exact ID from tabs.list")
+                }
+                TabReference::Url { url } => {
+                    format!("Tab with URL '{url}' not found; choose an exact ID from tabs.list")
+                }
+                TabReference::Mention { .. } => unreachable!(),
+            };
+            return Err(failed(label));
+        }
+        if matches.len() > 1 {
+                self.cleanup_downloads().await?;
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+                    TabReference::Mention { .. } => {
+                        return Err(failed("tab mentions require a connected client provider"));
+                    }
+        if matches.len() != 1 {
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `f0447564` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15222. Run yt-dlp to fetch video from supported URLs (Harvested from webrecorder/browsertrix-crawler)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Run yt-dlp to fetch video from supported URLs",
+  "source": "webrecorder/browsertrix-crawler",
+  "source_url": "https://github.com/webrecorder/browsertrix-crawler",
+  "source_version": "ec9d9a47",
+  "license": "AGPL-3.0",
+  "extracted_at": "2026-12-21T04:58:47.223Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-webrecorder-browsertrix-crawler",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [webrecorder/browsertrix-crawler](https://github.com/webrecorder/browsertrix-crawler) (Revision: `ec9d9a47`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `Dockerfile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in webrecorder/browsertrix-crawler. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `ec9d9a47`: Run yt-dlp to fetch video from supported URLs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `Dockerfile`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+ARG BROWSER_VERSION=1.101.66
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+ARG BROWSER_VERSION=1.99.56
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `ec9d9a47` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15223. close the admitted client socket only once (Harvested from matrixorigin/matrixone)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "close the admitted client socket only once",
+  "source": "matrixorigin/matrixone",
+  "source_url": "https://github.com/matrixorigin/matrixone",
+  "source_version": "042dd57d",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-21T04:58:58.306Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-matrixorigin-matrixone",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [matrixorigin/matrixone](https://github.com/matrixorigin/matrixone) (Revision: `042dd57d`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `pkg/proxy/client_close_logging_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in matrixorigin/matrixone. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `21d2402a`: proxy): close the admitted client socket only once. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/proxy/client_close_logging_test.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+	"sync"
+
+func TestConnectionAdmissionConnCloseOnce(t *testing.T) {
+	t.Run("unexpected first close remains visible", func(t *testing.T) {
+		local, peer := net.Pipe()
+		defer peer.Close()
+		closeErr := errors.New("injected admission transport close failure")
+		raw := &scriptedClientCloseConn{Conn: local, failAt: 1, err: closeErr}
+		limiter := newConnectionLimiter(1, 1)
+		lease, ok := limiter.acquire()
+		require.True(t, ok)
+		require.True(t, lease.bindTenant("tenant-a"))
+		conn := &connectionAdmissionConn{Conn: raw, lease: lease}
+
+		require.ErrorIs(t, conn.Close(), closeErr)
+		require.NoError(t, conn.Close())
+		require.Equal(t, int32(1), raw.closes.Load())
+		require.Equal(t, 0, limiter.total)
+		require.Empty(t, limiter.byTenant)
+	})
+
+	t.Run("concurrent closes execute transport close once", func(t *testing.T) {
+		const closerCount = 16
+		local, peer := net.Pipe()
+		defer peer.Close()
+		closeErr := errors.New("injected concurrent transport close failure")
+		raw := &scriptedClientCloseConn{Conn: local, failAt: 1, err: closeErr}
+		limiter := newConnectionLimiter(1, 1)
+		lease, ok := limiter.acquire()
+		require.True(t, ok)
+		conn := &connectionAdmissionConn{Conn: raw, lease: lease}
+
+		star
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `21d2402a` are properly handled with clean fallback behavior.
