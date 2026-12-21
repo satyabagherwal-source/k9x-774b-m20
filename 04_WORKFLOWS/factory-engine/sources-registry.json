@@ -38,8 +38,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-21T02:15:30.140Z",
-    "lastVerified": "2026-12-21T02:15:30.140Z",
+    "lastChecked": "2026-12-21T02:26:56.274Z",
+    "lastVerified": "2026-12-21T02:26:56.274Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -336,8 +336,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-21T00:53:22.211Z",
-    "lastVerified": "2026-12-21T00:53:22.211Z",
+    "lastChecked": "2026-12-21T02:26:56.256Z",
+    "lastVerified": "2026-12-21T02:26:56.256Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -791,8 +791,8 @@
     "officialUrl": "https://github.com/DefGuard/defguard",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-20T18:50:57.192Z",
-    "lastVerified": "2026-12-20T18:50:57.192Z",
+    "lastChecked": "2026-12-21T02:26:51.222Z",
+    "lastVerified": "2026-12-21T02:26:51.222Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-defguard-defguard",
@@ -2935,9 +2935,9 @@
   "zilliztech-attu": {
     "name": "attu",
     "officialUrl": "https://github.com/zilliztech/attu",
-    "lastChecked": "2026-12-19T19:48:44.926Z",
+    "lastChecked": "2026-12-21T02:26:53.704Z",
     "revisionIdentifier": "d51e1c78",
-    "lastVerified": "2026-12-19T19:48:44.926Z"
+    "lastVerified": "2026-12-21T02:26:53.704Z"
   },
   "xampprocky-tokei": {
     "name": "tokei",
@@ -7156,12 +7156,12 @@
     "lastVerified": "2026-12-20T22:52:18.221Z"
   },
   "temporalio-temporal": {
-    "name": "temporalio/temporal",
+    "name": "temporal",
     "officialUrl": "https://github.com/temporalio/temporal",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-19T22:14:51.885Z",
-    "lastVerified": "2026-12-19T22:14:51.885Z",
+    "lastChecked": "2026-12-21T02:26:48.725Z",
+    "lastVerified": "2026-12-21T02:26:48.725Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-temporalio-temporal",
@@ -7170,7 +7170,8 @@
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "498fe258"
   },
   "dragonflydb-dragonfly": {
     "name": "dragonfly",
@@ -7869,9 +7870,9 @@
   "arkivanov-decompose": {
     "name": "Decompose",
     "officialUrl": "https://github.com/arkivanov/Decompose",
-    "lastChecked": "2026-12-17T16:16:24.083Z",
+    "lastChecked": "2026-12-21T02:26:46.264Z",
     "revisionIdentifier": "db3606bb",
-    "lastVerified": "2026-12-17T16:16:24.083Z"
+    "lastVerified": "2026-12-21T02:26:46.264Z"
   },
   "kividbio-kividb": {
     "name": "kividb",
@@ -8743,12 +8744,12 @@
     "lastVerified": "2026-12-17T20:24:53.873Z"
   },
   "google-tcmalloc": {
-    "name": "google/tcmalloc",
+    "name": "tcmalloc",
     "officialUrl": "https://github.com/google/tcmalloc",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-19T07:40:03.404Z",
-    "lastVerified": "2026-12-19T07:40:03.404Z",
+    "lastChecked": "2026-12-21T02:26:41.247Z",
+    "lastVerified": "2026-12-21T02:26:41.247Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-google-tcmalloc",
@@ -8757,7 +8758,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "ce325e7d"
   },
   "hf-liquidai-lfm2.5-24b-a2b": {
     "name": "LiquidAI/LFM2.5-24B-A2B",
@@ -10586,9 +10588,9 @@
   "lucky-media-astro-seo": {
     "name": "astro-seo",
     "officialUrl": "https://github.com/lucky-media/astro-seo",
-    "lastChecked": "2026-12-15T07:10:01.623Z",
+    "lastChecked": "2026-12-21T02:26:43.775Z",
     "revisionIdentifier": "3d6ff7b4",
-    "lastVerified": "2026-12-15T07:10:01.623Z"
+    "lastVerified": "2026-12-21T02:26:43.775Z"
   },
   "touchlab-kermit": {
     "name": "Kermit",

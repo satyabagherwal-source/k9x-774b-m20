@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-21T02:15:38.279Z",
+  "last_updated": "2026-12-21T02:27:04.113Z",
   "total_verified_learnings": 9376,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "906e2c80cd71bdc08a310be6f5fa0196935938bdf0db27aee09b707dae829010",
+      "content_hash": "9b8e6716855cb5742658426faf95058395107c9263494d756e5f7891999ebf49",
       "domain_letter": "I",
-      "persisted_at": "2026-12-21T02:15:37.981Z"
+      "persisted_at": "2026-12-21T02:27:03.737Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "2de1c1ffbf9361ffe90170c455220c8ac084fd136fb0a2a3bec529dc9978ae24",
+      "content_hash": "9a238a16dd49727a0a43c42a8d160f57eae672e29da70387c594e9f2b25a364a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T02:15:38.279Z"
+      "persisted_at": "2026-12-21T02:27:04.113Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "e35975b4203f985bc1f3393f373e33a69722db3696862b4c5f208ca029cdc0e9",
+      "content_hash": "ac14474610b2f9065e0154733987b42056ab61345677e5fea070577dd3f8c7af",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T02:15:34.362Z"
+      "persisted_at": "2026-12-21T02:27:00.354Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "238258f5978433f828d24e63f6c1b65ca0e49599656e3be060914c5e461fc121",
+      "content_hash": "9592e65a6e1407d5a2abd00e3aa319cbbd00487d717a1a52c013d49a8c3a998a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T02:15:34.695Z"
+      "persisted_at": "2026-12-21T02:27:00.746Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "e394fee45061f112f7b27ec4ad8f21a3f35559f737bfc05021c8911e2a3b09b9",
+      "content_hash": "eb582b2e95c386eac2b63215f49338e78f764784535c6545ead52940022bbbb1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T00:13:03.833Z"
+      "persisted_at": "2026-12-21T02:26:58.025Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "c784b07676ee2fee8b1587873486e0b091145b54e51a46a0da9119cac9f45bff",
+      "content_hash": "c9f5c571d78b32ff7c127a15e517d4ad3a939c715640c7d5989b2395864b6076",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T00:13:04.238Z"
+      "persisted_at": "2026-12-21T02:26:58.413Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -414962,9 +414962,9 @@
       "title": "Content & Information Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "7cb5fc60dbee652444ab06dba68d4b830d65e858cb56426773862e6afffbf7e7",
+      "content_hash": "10d1703310aaa9e5ec1f5c538254302a5d1f9282736a6bd21ee8266ed30403b3",
       "domain_letter": "I",
-      "persisted_at": "2026-12-21T02:15:37.647Z"
+      "persisted_at": "2026-12-21T02:27:03.360Z"
     },
     "rule-11712": {
       "learning_id": "rule-11712",
@@ -535328,13 +535328,13 @@
       "item_id": "candidate_directive-benchmarks-remove-aacr-from-retrieval-only-runs",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-7QPI-benchmarks-remove-aacr-from-retrieval-only-runs.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-MFSG-benchmarks-remove-aacr-from-retrieval-only-runs.md",
       "title": "benchmarks): remove AACR from retrieval-only runs",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "5959abe8d54864b9be8b2f4fa87e60c8dda99e8a818f4457ab627f262240a307",
+      "content_hash": "151f49880e0e719a4bb7885fa4c4b60d432c6785906dcd8b13e6b27abff0781f",
       "domain_letter": "I",
-      "persisted_at": "2026-12-21T02:15:37.207Z"
+      "persisted_at": "2026-12-21T02:27:02.898Z"
     },
     "candidate_directive-cli-propagate-shell-completion-generation-errors": {
       "item_id": "candidate_directive-cli-propagate-shell-completion-generation-errors",
@@ -542252,13 +542252,13 @@
       "item_id": "candidate_directive-zilencer-fix-500-for-test-notifications-with-invalid-base_payload",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-7O5E-zilencer-fix-500-for-test-notifications-with-invalid-base_payload.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-MDJC-zilencer-fix-500-for-test-notifications-with-invalid-base_payload.md",
       "title": "zilencer: Fix 500 for test notifications with invalid base_payload.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "a07686f246311993303ea88b90a5998ea48143082b78101a3eb5c016decb4a04",
+      "content_hash": "1485a66a5ea280430255362e1317f89d9a33c195e3b706dae9361977d5082c4d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T02:15:33.891Z"
+      "persisted_at": "2026-12-21T02:26:59.976Z"
     },
     "learn-github-react-native-elements-react-native-elements": {
       "learning_id": "learn-github-react-native-elements-react-native-elements",
@@ -542594,13 +542594,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-E7XX-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-MBPF-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
-      "repository": "zseven-w-op-studio-learnings",
+      "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "737a53c1cbfa8af84000e557f52108364c719624bd0a61811835fdb8b80e303f",
+      "content_hash": "1719ff7f1d28b711cbacc3c2ff22a9acd7792343e414df36f85ea180320ffc2b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T00:28:41.014Z"
+      "persisted_at": "2026-12-21T02:26:57.604Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
