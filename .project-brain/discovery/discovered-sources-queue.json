@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-21T02:53:40.149Z",
+  "updated_at": "2026-12-21T03:08:23.422Z",
   "stats": {
-    "total_discovered": 20989,
-    "approved_pending_harvest": 19969,
+    "total_discovered": 20991,
+    "approved_pending_harvest": 19971,
     "harvested_count": 0,
     "rejected_count": 1020,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19938,
+      "COMMUNITY_AND_EXPERT": 19940,
       "OFFICIAL_DOCUMENTATION": 608,
       "STANDARDS_AND_SPECIFICATIONS": 247,
       "ENGINEERING_BLOGS": 12,
@@ -454649,6 +454649,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tw93-pake-learnings.md",
         "fileName": "tw93-pake-learnings.md"
+      }
+    },
+    "SRC-CDFAF2FC9D80": {
+      "id": "SRC-CDFAF2FC9D80",
+      "url": "https://github.com/rhysd/actionlint/issues/711",
+      "title": "https://github.com/rhysd/actionlint/issues/711",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T03:08:23.139Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/scrapy-scrapy-learnings.md",
+        "fileName": "scrapy-scrapy-learnings.md"
+      }
+    },
+    "SRC-998B53538F00": {
+      "id": "SRC-998B53538F00",
+      "url": "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git",
+      "title": "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T03:08:23.422Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/scrapy-scrapy-learnings.md",
+        "fileName": "scrapy-scrapy-learnings.md"
       }
     }
   }

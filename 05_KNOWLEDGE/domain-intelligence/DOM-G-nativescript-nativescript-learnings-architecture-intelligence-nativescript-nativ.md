@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-14T07:44:31.738Z",
+  "timestamp": "2026-12-21T03:08:27.139Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nativescript-nativescript-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nativescript-nativescript-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-14T07:44:31.738Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-21T03:08:27.139Z`  
 > **Learning ID**: `LEARN-EVO-nativescript-nativescript-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 68%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 62%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from nativescript-nativescript-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nativescript-nativescript-learnings.md`  
 > **Source**: github ([https://github.com/NativeScript/NativeScript](https://github.com/NativeScript/NativeScript))  
-> **Source Version**: `ba3edbab`  
+> **Source Version**: `3525b342`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T07:44:10.948Z  
+> **Timestamp**: 2026-12-21T03:08:14.643Z  
 > **Learning ID**: `learn-github-nativescript-nativescript`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nativescript-nativescript-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NativeScript/NativeScript](https://github.com/NativeScript/NativeScript))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T07:44:10.941Z  
+> **Harvest Timestamp**: 2026-12-21T03:08:14.632Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: ⚡ Write Native with TypeScript ✨
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 25715 stars
+- **Stars / Engagement**: 25720 stars
 
 ---
 
@@ -975,190 +975,1053 @@ export function getTimeInFrameBase(): number;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `72c33915` (2026-12-14)
-**Commit Message**: fix(core): update css-what to 8.1.0 and refresh vulnerable dev dependencies (#11767)
+### Incident Patch 1: `c44e0891` (2026-12-17)
+**Commit Message**: fix(android): keep the image cache usable when it is cleared or reconfigured (#11818)
 
-css-what 8.1.0 fixes GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff and
-GHSA-4x64-245j-54h4. 8.x is ESM-only, which @nativescript/core already is.
+Changing the image cache mode clears the cache on a background thread while
+the main thread sets up the new one on the same object, without a lock. The
+clear could drop half of the new cache, and every cached image load then
+threw a NullPointerException.
 
-Lockfile refresh within existing ranges: cross-spawn 7.1.2 / 6.0.10,
-terser 5.51.4, minimatch 3.1.5 / 10.2.6.
+Clearing now empties the memory cache instead of discarding it, and access
+to the cache state is synchronized. Before, caching also stayed off for good
+after a clear.
 
-**File**: `package-lock.json` (modified, +55/-145)
+**File**: `apps/automated/src/ui/image/image-tests.ts` (modified, +15/-0)
 ```diff
-@@ -59,7 +59,7 @@
- 				"copyfiles": "^2.4.0",
- 				"css": "^3.0.0",
- 				"css-tree": "^3.1.0",
--				"css-what": "^6.1.0",
-+				"css-what": "^8.1.0",
- 				"dotenv": "~16.4.0",
- 				"dotenv-webpack": "^7.0.0",
- 				"emoji-regex": "^10.3.0",
-@@ -5684,29 +5684,6 @@
- 				}
- 			}
- 		},
--		"node_modules/@isaacs/balanced-match": {
--			"version": "4.0.1",
--			"resolved": "https://registry.npmjs.org/@isaacs/balanced-match/-/balanced-match-4.0.1.tgz",
--			"integrity": "sha512-yzMTt9lEb8Gv7zRioUilSglI0c0smZ9k5D65677DLWLtWJaXIS3CqcGyUFByYKlnUj6TkjLVs54fBl6+TiGQDQ==",
--			"dev": true,
--			"license": "MIT",
--			"engines": {
--				"node": "20 || >=22"
--			}
--		},
--		"node_modules/@isaacs/brace-expansion": {
--			"version": "5.0.0",
--			"resolved": "https://registry.npmjs.org/@isaacs/brace-expansion/-/brace-expansion-5.0.0.tgz",
--			"integrity": "sha512-ZT55BDLV0yv0RBm2czMiZ+SqCGO7AvmOM3G/w2xhVPH+te0aKgFjmBvGlL1dH+ql2tgGO3MVrbb3jCKyvpgnxA==",
--			"dev": true,
--			"license": "MIT",
--			"dependencies": {
--				"@isaacs/balanced-match": "^4.0.1"
--			},
--			"engines": {
--				"node": "20 || >=22"
--			}
--		},
- 		"node_modules/@isaacs/cliui": {
- 			"version": "8.0.2",
- 			"resolved": "https://registry.npmjs.org/@isaacs/cliui/-/cliui-8.0.2.tgz",
-@@ -8801,16 +8778,16 @@
- 			}
- 		},
- 		"node_modules/@npmcli/arborist/node_modules/minimatch": {
--			"version": "10.1.1",
--			"resolved": "https://registry.npmjs.org/minimatch/-/minimatch-10.1.1.tgz",
--			"integrity": "sha512-enIvLvRAFZYXJzkCYG5RKmPfrFArdLv+R+lbQ53BmIMLIry74bjKzX6iHAm8WYamJkhSSEabrWN5D97XnKObjQ==",
-+			"version": "10.2.6",
-+			"resolved": "https://registry.npmjs.org/minimatch/-/minimatch-10.2.6.tgz",
-+			"integrity": "sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==",
- 			"dev": true,
- 			"license": "BlueOak-1.0.0",
- 			"dependencies": {
--				"@isaacs/brace-expansion": "^5.0.0"
-+				"brace-expansion": "^5.0.8"
- 			},
- 			"engines": {
--				"node": "20 || >=22"
-+				"node": "18 || 20 || >=22"
- 			},
- 			"funding": {
- 				"url": "https://github.com/sponsors/isaacs"
-@@ -8947,16 +8924,16 @@
- 			}
- 		},
- 		"node_modules/@npmcli/map-workspaces/node_modules/minimatch": {
--			"version": "10.1.1",
--			"resolved": "https://registry.npmjs.org/minimatch/-/minimatch-10.1.1.tgz",
--			"integrity": "sha512-enIvLvRAFZYXJzkCYG5RKmPfrFArdLv+R+lbQ53BmIMLIry74bjKzX6iHAm8WYamJkhSSEabrWN5D97XnKObjQ==",
-+			"version": "10.2.6",
-+			"resolved": "https://registry.npmjs.org/minimatch/-/minimatch-10.2.6.tgz",
-+			"integrity": "sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==",
- 			"dev": true,
- 			"license": "BlueOak-1.0.0",
- 			"dependencies": {
--				"@isaacs/brace-expansion": "^5.0.0"
-+				"brace-expansion": "^5.0.8"
- 			},
- 			"engines": {
--				"node": "20 || >=22"
-+				"node": "18 || 20 || >=22"
- 			},
- 			"funding": {
- 				"url": "https://github.com/sponsors/isaacs"
-@@ -9064,16 +9041,16 @@
- 			}
- 		},
- 		"node_modules/@npmcli/package-json/node_modules/minimatch": {
--			"version": "10.1.1",
--			"resolved": "https://registry.npmjs.org/minimatch/-/minimatch-10.1.1.tgz",
--			"integrity": "sha512-enIvLvRAFZYXJzkCYG5RKmPfrFArdLv+R+lbQ53BmIMLIry74bjKzX6iHAm8WYamJkhSSEabrWN5D97XnKObjQ==",
-+			"version": "10.2.6",
-+			"resolved": "https://registry.npmjs.org/minimatch/-/minimatch-10.2.6.tgz",
-+			"integrity": "sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==",
- 			"dev": true,
- 			"license": "BlueOak-1.0.0",
- 			"dependencies": {
--				"@isaacs/brace-expansion": "^5.0.0"
-+				"brace-expansion": "^5.0.8"
- 			},
- 			"engines": {
--				"node": "20 || >=22"
-+				"node": "18 || 20 || >=22"
- 			},
- 			"funding": {
- 				"url": "https://github.com/sponsors/isaacs"
-@@ -12398,16 +12375,16 @@
- 			}
- 		},
- 		"node_modules/@tufjs/models/node_modules/minimatch": {
--			"version": "10.1.1",
--			"resolved": "https://registry.npmjs.org/minimatch/-/minimatch-10.1.1.tgz",
--			"integrity": "sha512-enIvLvRAFZYXJzkCYG5RKmPfrFArdLv+R+lbQ53BmIMLIry74bjKzX6iHAm8WYamJkhSSEabrWN5D97XnKObjQ==",
-+			"version": "10.2.6",
-+			"resolved": "https://registry.npmjs.org/minimatch/-/minimatch-10.2.6.tgz",
-+			"integrity": "sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==",
- 			"dev": true,
- 			"license": "BlueOak-1.0.0",
- 			"dependencies": {
--				"@isaacs/brace-expansion": "^5.0.0"
-+				"brace-expansion": "^5.0.8"
- 			},
- 			"engines": {
--				"node": "20 || >=22"
-+				"node": "18 || 20 || >=22"
- 			},
- 			"funding": {
- 				"url": "https://github.com/sponsors/isaacs"
-@@ -12932,29 +12909,6 @@
- 				}
- 			}
- 		},
--		"node_modules/@typescript-eslint/typescript-estree/node_modules/balanced-match": {
--			"version": "4.0.4",
--			"resolved": "https://registry.npmjs.org/balanced-match/-/balanced-match-4.0.4.tgz",
--			"integrity": "sha512-BLrgEcRTwX2o6gGxGOCNyMvGSp35YofuYzw9h1IMTRmKqttAZZVU67bdb9Pr2vUHA8+j3i2tJfjO6C6+4myGTA==",
--			"dev": true,
--			"license": "MIT",
--			"eng
+@@ -27,6 +27,21 @@ if (__ANDROID__) {
+ 	appHelpers.initImageCache(Application.android.startActivity, appHelpers.CacheMode.memory); // use memory cache only.
+ }
+ 
++export function test_ImageCacheStaysUsableAfterBeingCleared() {
++	if (!__ANDROID__) {
++		return;
++	}
++
++	const cache: any = org.nativescript.widgets.image.Cache.getInstance(new org.nativescript.widgets.image.Cache.CacheParams());
++	const bitmap = android.graphics.Bitmap.createBitmap(1, 1, android.graphics.Bitmap.Config.ARGB_8888);
++	cache.addBitmapToCache('before-clear', bitmap);
++	cache.clearCache();
++	cache.addBitmapToCache('after-clear', bitmap);
++
++	TKUnit.assertNull(cache.getBitmapFromMemCache('before-clear'), 'bitmap added before the clear');
++	TKUnit.assertNotNull(cache.getBitmapFromMemCache('after-clear'), 'bitmap added after the clear');
++}
++
+ export const test_Image_Members = function () {
+ 	const image = new ImageModule.Image();
+ 	TKUnit.assert(types.isUndefined(image.src), 'Image.src is defined');
 ```
 
-**File**: `package.json` (modified, +1/-1)
+**File**: `packages/ui-mobile-base/android/widgets/src/main/java/org/nativescript/widgets/image/Cache.java` (modified, +11/-16)
 ```diff
-@@ -66,7 +66,7 @@
- 		"copyfiles": "^2.4.0",
- 		"css": "^3.0.0",
- 		"css-tree": "^3.1.0",
--		"css-what": "^6.1.0",
-+		"css-what": "^8.1.0",
- 		"dotenv": "~16.4.0",
- 		"dotenv-webpack": "^7.0.0",
- 		"emoji-regex": "^10.3.0",
+@@ -57,7 +57,8 @@ public class Cache {
+ 	private static final boolean DEFAULT_DISK_CACHE_ENABLED = true;
+ 
+ 	private static Cache instance;
+-	private HashMap<String, Integer> mMemoryCacheUsage;
++	// Counts the owners displaying each bitmap, so it has to outlive the memory cache
++	private final HashMap<String, Integer> mMemoryCacheUsage = new HashMap<String, Integer>();
+ 	private LruCache<String, Bitmap> mMemoryCache;
+ 	private CacheParams mParams;
+ 
+@@ -94,8 +95,9 @@ public static Cache getInstance(CacheParams cacheParams) {
+ 	 *
+ 	 * @param cacheParams The cache parameters to initialize the cache
+ 	 */
+-	private void init(CacheParams cacheParams) {
++	private synchronized void init(CacheParams cacheParams) {
+ 		clearCache();
++		mMemoryCache = null;
+ 		if (mReusableBitmaps != null) {
+ 			mReusableBitmaps.clear();
+ 			mReusableBitmaps = null;
+@@ -123,7 +125,6 @@ private void init(CacheParams cacheParams) {
+ 					Collections.synchronizedSet(new HashSet<SoftReference<Bitmap>>());
+ 			}
+ 
+-			mMemoryCacheUsage = new HashMap<String, Integer>();
+ 			mMemoryCache = new LruCache<String, Bitmap>(mParams.memCacheSize) {
+ 
+ 				/**
+@@ -159,7 +160,7 @@ protected int sizeOf(String key, Bitmap value) {
+ 	 * @param data  Unique identifier for the bitmap to store
+ 	 * @param value The bitmap drawable to store
+ 	 */
+-	public void addBitmapToCache(String data, Bitmap value) {
++	public synchronized void addBitmapToCache(String data, Bitmap value) {
+ 		if (data == null || value == null) {
+ 			return;
+ 		}
+@@ -185,7 +186,7 @@ public void addBitmapToCache(String data, Bitmap value) {
+ 	 * @param data Unique identifier for which item to get
+ 	 * @return The bitmap if found in cache, null otherwise
+ 	 */
+-	public Bitmap getBitmapFromMemCache(String data) {
++	public synchronized Bitmap getBitmapFromMemCache(String data) {
+ 		Bitmap memValue = null;
+ 
+ 		if (mMemoryCache != null) {
+@@ -203,7 +204,7 @@ public Bitmap getBitmapFromMemCache(String data) {
+ 		return memValue;
+ 	}
+ 
+-	public void reduceDisplayedCounter(String uri) {
++	public synchronized void reduceDisplayedCounter(String uri) {
+ 		if (mMemoryCache != null) {
+ 			Integer count = mMemoryCacheUsage.get(uri);
+ 			if (count != null) {
+@@ -220,7 +221,7 @@ public void reduceDisplayedCounter(String uri) {
+ 	 * @param options - BitmapFactory.Options with out* options populated
+ 	 * @return Bitmap that case be used for inBitmap
+ 	 */
+-	protected Bitmap getBitmapFromReusableSet(BitmapFactory.Options options) {
++	protected synchronized Bitmap getBitmapFromReusableSet(BitmapFactory.Options options) {
+ 		//BEGIN_INCLUDE(get_bitmap_from_reusable_set)
+ 		Bitmap bitmap = null;
+ 
+@@ -254,22 +255,16 @@ protected Bitmap getBitmapFromReusableSet(BitmapFactory.Options options) {
+ 	}
+ 
+ 	/**
+-	 * Clears both the memory and disk cache associated with this Cache object. Note that
+-	 * this includes disk access so this should not be executed on the main/UI thread.
++	 * Empties the memory cache, which stays usable. {@link Worker#clearCache()} calls this from a
++	 * background thread, possibly after {@link Cache#getInstance(CacheParams)} set up a new one.
+ 	 */
+-	public void clearCache() {
++	public synchronized void clearCache() {
+ 		if (mMemoryCache != null) {
+ 			mMemoryCache.evictAll();
+ 			if (Worker.debuggable > 0) {
+ 				Log.v(TAG, "Memory cache cleared");
+ 			}
+ 		}
+-		if (mMemoryCacheUsage != null) {
+-			mMemoryCacheUsage.clear();
+-		}
+-
+-		mMemoryCacheUsage = null;
+-		mMemoryCache = null;
+ 	}
+ 
+ 	/**
 ```
 
-**File**: `packages/core/package.json` (modified, +1/-1)
+**File**: `packages/ui-mobile-base/native-build-state.json` (modified, +2/-2)
 ```diff
-@@ -67,7 +67,7 @@
- 		"@nativescript/hook": "~3.0.4",
- 		"acorn": "^8.15.0",
- 		"css-tree": "^3.1.0",
--		"css-what": "^7.0.0",
-+		"css-what": "^8.1.0",
- 		"emoji-regex": "^10.2.1",
- 		"semver": "^7.0.0",
- 		"source-map": "0.7.6",
+@@ -5,7 +5,7 @@
+ 		"artifactHash": "sha256:0ff6f0eff63c238f9441e473745f5e11380aeaf82f7e1601c25096b6d8acca6b"
+ 	},
+ 	"android": {
+-		"sourceHash": "sha256:922c71a2db3203620f7ab43a12415fa127b44dc9eff23f4327734fb179356af1",
+-		"artifactHash": "sha256:f99db4b6269c24cc58c7e31f790406614e1826b6dcd9384b29c5a8d669832994"
++		"sourceHash": "sha256:ef84a3411183617db9114bda81cf047ebed5a3c4d33ce42fa40821318e3e1445",
++		"artifactHash": "sha256:23d5900fe031b0590f45879f74753e1571f6ea102eeda8da482f41983a851c71"
+ 	}
+ }
+```
+
+---
+
+### Incident Patch 2: `02ad867b` (2026-12-18)
+**Commit Message**: fix(vite): sync an emptied assets or fonts folder (#11821)
+
+vite-plugin-static-copy fails a copy when one of its targets matches no
+file. The app's assets and fonts share one copy, so once app/assets was
+empty no copy succeeded: the HMR dev output kept syncing the last good
+copy, with the deleted file in it, and stopped syncing font changes; a
+vite build of an app with an empty assets folder failed outright.
+
+The default copy is now silent, which matches nothing without failing.
+It also drops the plugin's own log lines for that copy.
+
+**File**: `packages/vite/configuration/base-static-copy.spec.ts` (modified, +13/-0)
+```diff
+@@ -51,4 +51,17 @@ describe('HMR static copies', () => {
+ 		expect(fs.readFileSync(copy.files().get('fonts/icons.ttf')!, 'utf8')).toBe('ttf');
+ 		expect(fs.readFileSync(copy.files().get('assets/images/logo.png')!, 'utf8')).toBe('png');
+ 	});
++
++	it('copies nothing from an assets folder that became empty, and still copies the fonts', async () => {
++		const builds = ((plugins as unknown[]).flat(Infinity) as Plugin[]).filter((plugin) => plugin?.name === 'vite-plugin-static-copy:build');
++		const errors: string[] = [];
++		const copy = createDevStaticCopy({ plugins: () => builds, root, mode: 'development', dir: path.join(root, 'node_modules/.vite/ios/ns-static-copy-empty'), error: (message) => errors.push(message) });
++		await copy.run();
++		fs.rmSync(path.join(root, 'src/assets/images'), { recursive: true });
++		fs.writeFileSync(path.join(root, 'src/fonts/icons.ttf'), 'ttf 2');
++		await copy.run();
++		expect(errors).toEqual([]);
++		expect([...copy.files().keys()]).toEqual(['fonts/icons.ttf']);
++		expect(fs.readFileSync(copy.files().get('fonts/icons.ttf')!, 'utf8')).toBe('ttf 2');
++	});
+ });
+```
+
+**File**: `packages/vite/configuration/base.ts` (modified, +3/-0)
+```diff
+@@ -311,6 +311,9 @@ export const baseConfig = ({ mode, flavor, dependencyConfigs, offlineFallback }:
+ 			...(staticCopyTargets.length
+ 				? viteStaticCopy({
+ 						targets: staticCopyTargets,
++						// The folders are optional: one that is or becomes empty copies
++						// nothing, where the plugin would fail every target's copy.
++						silent: true,
+ 						watch: { reloadPageOnChange: true },
+ 					})
+ 				: []),
+```
+
+---
+
+### Incident Patch 3: `d6eb4a91` (2026-12-20)
+**Commit Message**: fix(core): stop leaking and spinning animations on detached views (#11783)
+
+* fix(core): stop leaking and spinning animations on detached views
+
+Every Animation is now registered with each of its targets when it
+plays and removed when it ends. Before, only animations created through
+View.createAnimation were tracked:
+- `new Animation()`, TouchManager, RootLayout and KeyframeAnimation never
+  registered theirs;
+- iOS never removed any.
+
+A target without a native view no longer settles the promise. The
+animation is pending and starts when every target has one, on the next
+`loaded`, as CSS animations do on the web. On Android a detached view
+used to resolve synchronously inside play(), so a
+`.then(() => animate())` loop on a disposed view spun and leaked until
+the app ran out of memory.
+
+A loaded target that can never have a native view, such as a
+ProxyViewContainer, and an animation with nothing to animate both
+resolve on a later macrotask instead.
+
+Tearing down a view now stops its running animations at their end
+values. Before, Android let the AnimatorSet finish on the detached view.
+If starting the native animation throws, the animation no longer stays
+registered and playing.
+
+iOS
+
+**File**: `apps/automated/src/ui/animation/animation-tests.ts` (modified, +127/-0)
+```diff
+@@ -628,6 +628,133 @@ export function test_PlayPromiseIsRejectedWhenAnimationIsCancelled(done) {
+ 	animation.cancel();
+ }
+ 
++export function test_AnimateOnViewWithoutNativeView_StartsWhenLoaded(done) {
++	const label = new Label();
++	label.text = 'label';
++	let settled = false;
++
++	label
++		.animate({ opacity: 0.5, duration: 5 })
++		.then(() => {
++			settled = true;
++			TKUnit.assert(label.isLoaded, 'Animation should only finish once the view is loaded.');
++			TKUnit.assertEqual(label.opacity, 0.5, 'label.opacity');
++			done();
++		})
++		.catch(done);
++
++	setTimeout(() => {
++		try {
++			TKUnit.assertFalse(settled, 'Animation should wait for the view to be loaded.');
++			const stackLayout = new StackLayout();
++			stackLayout.addChild(label);
++			helper.getCurrentPage().content = stackLayout;
++		} catch (e) {
++			done(e);
++		}
++	}, 50);
++}
++
++export function test_TearDownStopsRunningAnimationAtEndValues() {
++	const label = prepareTest();
++	const animation = label.createAnimation({ opacity: 0.2, translate: { x: 30, y: 40 }, duration: 5000 });
++	animation.play().catch(() => {});
++
++	(<StackLayout>label.parent).removeChild(label);
++
++	TKUnit.assertFalse(animation.isPlaying, 'animation.isPlaying');
++	TKUnit.assertEqual(label.opacity, 0.2, 'label.opacity');
++	TKUnit.assertEqual(label.translateX, 30, 'label.translateX');
++	TKUnit.assertEqual(label.translateY, 40, 'label.translateY');
++}
++
++export function test_AnimationLoopStopsWhenViewIsTornDown(done) {
++	const label = prepareTest();
++	let iterations = 0;
++	const loop = (up: boolean) => {
++		iterations++;
++		label
++			.animate({ scale: up ? { x: 1.5, y: 1.5 } : { x: 1, y: 1 }, duration: 20 })
++			.then(() => loop(!up))
++			.catch(() => {});
++	};
++	loop(true);
++
++	setTimeout(() => {
++		(<StackLayout>label.parent).removeChild(label);
++		const iterationsAtTearDown = iterations;
++		setTimeout(() => {
++			try {
++				TKUnit.assert(iterations - iterationsAtTearDown <= 1, `Loop kept running after tear down: ${iterations - iterationsAtTearDown} iterations`);
++				done();
++			} catch (e) {
++				done(e);
++			}
++		}, 200);
++	}, 100);
++}
++
++export function test_AnimationCanBePlayedAgainAfterCancel(done) {
++	const label = prepareTest();
++	const animation = label.createAnimation({ opacity: 0.3, duration: 1000 });
++
++	animation.play().catch(() => {});
++	animation.cancel();
++	TKUnit.assertFalse(animation.isPlaying, 'animation.isPlaying after cancel');
++
++	animation
++		.play()
++		.then(() => {
++			TKUnit.assertEqual(label.opacity, 0.3, 'label.opacity');
++			done();
++		})
++		.catch(done);
++}
++
++export function test_PlaySequentiallyResolvesAfterTheLastStep(done) {
++	const label = prepareTest();
++	const animation = new Animation(
++		[
++			{ target: label, opacity: 0.4, duration: 50 },
++			{ target: label, translate: { x: 60, y: 0 }, duration: 50 },
++			{ target: label, backgroundColor: new Color('red'), duration: 50 },
++		],
++		true,
++	);
++
++	animation
++		.play()
++		.then(() => {
++			TKUnit.assertEqual(label.opacity, 0.4, 'label.opacity');
++			TKUnit.assertEqual(label.translateX, 60, 'label.translateX');
++			TKUnit.assert((<Color>label.backgroundColor).equals(new Color('red')), 'label.backgroundColor');
++			TKUnit.assertFalse(animation.isPlaying, 'animation.isPlaying');
++			done();
++		})
++		.catch(done);
++}
++
++export function test_PlaySequentiallyResolvesOnAViewWithBoxShadow(done) {
++	const label = prepareTest();
++	label.style.boxShadow = '0 2 4 rgba(0, 0, 0, 0.5)';
++	const animation = new Animation(
++		[
++			{ target: label, opacity: 0.4, duration: 50 },
++			{ target: label, translate: { x: 60, y: 0 }, duration: 50 },
++		],
++		true,
++	);
++
++	animation
++		.play()
++		.then(() => {
++			TKUnit.assertEqual(label.opacity, 0.4, 'label.opacity');
++			TKUnit.assertEqual(label.translateX, 60, 'label.translateX');
++			done();
++		})
++		.catch(done);
++}
++
+ function assertIOSNativeTransformIsCorrect(view: View) {
+ 	if (__APPLE__) {
+ 		const errorMessage = (<any>require('@nativescript/core/ui/animation'))._getTransformMismatchErrorMessage(view);
+```
+
+**File**: `packages/core/ui/animation/animation-common.spec.ts` (added, +342/-0)
+```diff
+@@ -0,0 +1,342 @@
++import { afterEach, describe, expect, it, vi } from 'vitest';
++import { AnimationBase } from './animation-common';
++
++class FakeTarget {
++	nativeViewProtected: any = null;
++	isLoaded = false;
++	animations = new Set<AnimationBase>();
++	private listeners = new Map<string, Set<() => void>>();
++
++	on(event: string, listener: () => void) {
++		if (!this.listeners.has(event)) {
++			this.listeners.set(event, new Set());
++		}
++		this.listeners.get(event).add(listener);
++	}
++
++	off(event: string, listener: () => void) {
++		this.listeners.get(event)?.delete(listener);
++	}
++
++	listenerCount(event: string) {
++		return this.listeners.get(event)?.size ?? 0;
++	}
++
++	load(nativeView: any = {}) {
++		this.nativeViewProtected = nativeView;
++		this.isLoaded = true;
++		Array.from(this.listeners.get('loaded') ?? []).forEach((listener) => listener());
++	}
++
++	_addAnimation(animation: AnimationBase) {
++		this.animations.add(animation);
++	}
++
++	_removeAnimation(animation: AnimationBase) {
++		return this.animations.delete(animation);
++	}
++}
++
++class FakeAnimation extends AnimationBase {
++	started = 0;
++	cancelledNative = 0;
++	endedNative = 0;
++	startError: Error;
++
++	_resolveAnimationCurve(curve: any) {
++		return curve;
++	}
++
++	protected _startNative() {
++		if (this.startError) {
++			throw this.startError;
++		}
++		this.started++;
++	}
++
++	protected _cancelNative() {
++		this.cancelledNative++;
++		this._settleCancelled();
++	}
++
++	protected _endNative() {
++		this.endedNative++;
++		this._settleCancelled();
++	}
++
++	finish() {
++		this._resolveAnimationFinishedPromise();
++	}
++}
++
++function attachedTarget() {
++	const target = new FakeTarget();
++	target.nativeViewProtected = {};
++	target.isLoaded = true;
++
++	return target;
++}
++
++function animationOf(...targets: FakeTarget[]) {
++	return new FakeAnimation(targets.map((target) => ({ target: <any>target, opacity: 0 })));
++}
++
++function settled(promise: Promise<void>) {
++	let state = 'pending';
++	promise.then(
++		() => (state = 'resolved'),
++		() => (state = 'rejected'),
++	);
++
++	return async () => {
++		await new Promise((resolve) => setTimeout(resolve));
++
++		return state;
++	};
++}
++
++describe('AnimationBase lifecycle', () => {
++	afterEach(() => {
++		vi.unstubAllGlobals();
++	});
++
++	it('starts at once and registers with its target when the target has a native view', async () => {
++		const target = attachedTarget();
++		const animation = animationOf(target);
++
++		const state = settled(animation.play());
++
++		expect(animation.started).toBe(1);
++		expect(target.animations.has(animation)).toBe(true);
++
++		animation.finish();
++
++		expect(await state()).toBe('resolved');
++		expect(animation.isPlaying).toBe(false);
++		expect(target.animations.has(animation)).toBe(false);
++	});
++
++	it('stays pending until a target without a native view is loaded', async () => {
++		const target = new FakeTarget();
++		const animation = animationOf(target);
++
++		const state = settled(animation.play());
++
++		expect(animation.started).toBe(0);
++		expect(animation.isPlaying).toBe(true);
++		expect(animation._isPending).toBe(true);
++		expect(await state()).toBe('pending');
++
++		target.load();
++
++		expect(animation.started).toBe(1);
++		expect(animation._isPending).toBe(false);
++		expect(target.listenerCount('loaded')).toBe(0);
++	});
++
++	it('waits for every target to have a native view', () => {
++		const first = new FakeTarget();
++		const second = new FakeTarget();
++		const animation = animationOf(first, second);
++
++		animation.play();
++		first.load();
++
++		expect(animation.started).toBe(0);
++
++		second.load();
++
++		expect(animation.started).toBe(1);
++	});
++
++	it('rejects a second play while pending', async () => {
++		const animation = animationOf(new FakeTarget());
++
++		animation.play();
++
++		await expect(animation.play()).rejects.toBe('Animation is already playing.');
++	});
++
++	it('stops waiting and unregisters when cancelled while pending', () => {
++		const target = new FakeTarget();
++		const animation = animationOf(target);
++
++		animation.play();
++		animation.cancel();
++
++		expect(animation.isPlaying).toBe(false);
++		expect(animation.cancelledNative).toBe(0);
++		expect(target.listenerCount('loaded')).toBe(0);
++		expect(target.animations.has(animation)).toBe(false);
++
++		target.load();
++
++		expect(animation.started).toBe(0);
++	});
++
++	it('leaves the promise pending on cancel on iOS', async () => {
++		const animation = animationOf(attachedTarget());
++
++		const state = settled(animation.play());
++		animation.cancel();
++
++		expect(animation.cancelledNative).toBe(1);
++		expect(animation.isPlaying).toBe(false);
++		expect(await state()).toBe('pending');
++	});
++
++	it('resolves the promise on cancel on Android', async () => {
++		vi.stubGlobal('__ANDROID__', true);
++		const animation = animationOf(attachedTarget());
++
++		const state = settled(animation.play());
++		animation.cancel();
++
++		expect(await state()).toBe('resolved');
++	});
++
++	it('can be played again after a cancel', () => {
++		const animation = animationOf(at
+```
+
+**File**: `packages/core/ui/animation/animation-common.ts` (modified, +152/-3)
+```diff
+@@ -2,6 +2,7 @@
+ import { Point3D } from './animation-types';
+ import { AnimationDefinition, AnimationPromise as AnimationPromiseDefinition, Pair } from './animation-shared';
+ import { PropertyAnimation } from './animation-shared';
++import type { View } from '../core/view';
+ import { Color } from '../../color';
+ import { Trace } from '../../trace';
+ import { PercentLength } from '../styling/length-shared';
+@@ -24,6 +25,9 @@ export abstract class AnimationBase {
+ 	private _isPlaying: boolean;
+ 	private _resolve;
+ 	private _reject;
++	private _pendingTargets: Map<View, () => void>;
++	private _nativeStarted: boolean;
++	private _playToken: object;
+ 
+ 	constructor(animationDefinitions: Array<AnimationDefinition>, playSequentially?: boolean) {
+ 		if (!animationDefinitions || animationDefinitions.length === 0) {
+@@ -68,6 +72,10 @@ export abstract class AnimationBase {
+ 	}
+ 
+ 	public play(): AnimationPromiseDefinition {
++		if (this.isPlaying) {
++			return this._rejectAlreadyPlaying();
++		}
++
+ 		// We have to actually create a "Promise" due to a bug in the v8 engine and decedent promises
+ 		// We just cast it to a animationPromise so that all the rest of the code works fine
+ 		const animationFinishedPromise = <AnimationPromiseDefinition>new Promise<void>((resolve, reject) => {
+@@ -78,10 +86,117 @@ export abstract class AnimationBase {
+ 		this.fixupAnimationPromise(animationFinishedPromise);
+ 
+ 		this._isPlaying = true;
++		this._nativeStarted = false;
++		this._playToken = {};
++		this._registerWithTargets();
++		this._startWhenTargetsAreReady();
+ 
+ 		return animationFinishedPromise;
+ 	}
+ 
++	// Called only once every target has a native view
++	protected abstract _startNative(): void;
++
++	protected abstract _cancelNative(): void;
++
++	// Stops at the end values instead of restoring the original ones
++	protected abstract _endNative(): void;
++
++	private _getTargets(): View[] {
++		const targets: View[] = [];
++		this._propertyAnimations?.forEach((animation) => {
++			if (!targets.includes(animation.target)) {
++				targets.push(animation.target);
++			}
++		});
++
++		return targets;
++	}
++
++	private _registerWithTargets(): void {
++		this._getTargets().forEach((target) => target._addAnimation?.(this));
++	}
++
++	private _unregisterFromTargets(): void {
++		this._getTargets().forEach((target) => target._removeAnimation?.(this));
++	}
++
++	private _startWhenTargetsAreReady(): void {
++		const targets = this._getTargets();
++		if (this._startOrSkip(targets, true)) {
++			return;
++		}
++
++		if (Trace.isEnabled()) {
++			Trace.write('Animation is pending until its targets are loaded.', Trace.categories.Animation);
++		}
++
++		const onLoaded = () => this._startOrSkip(targets, false);
++		this._pendingTargets = new Map();
++		for (const target of targets) {
++			this._pendingTargets.set(target, onLoaded);
++			target.on('loaded', onLoaded);
++		}
++	}
++
++	// Returns false while a target still has to load
++	private _startOrSkip(targets: View[], throwErrors: boolean): boolean {
++		if (targets.length && targets.every((target) => target.nativeViewProtected)) {
++			this._clearPendingTargets();
++			this._startNativeOrStop(throwErrors);
++
++			return true;
++		}
++
++		// A loaded target without a native view, e.g. a ProxyViewContainer, can never animate
++		if (targets.length && !targets.some((target) => !target.nativeViewProtected && target.isLoaded)) {
++			return false;
++		}
++
++		if (targets.length) {
++			Trace.write('Animation target is loaded but has no native view; nothing to animate.', Trace.categories.Animation, Trace.messageType.warn);
++		}
++		this._clearPendingTargets();
++		const token = this._playToken;
++		// A macrotask keeps `.then(() => animate())` loops from starving the event loop
++		setTimeout(() => {
++			if (this._playToken === token && this._isPlaying) {
++				this._resolveAnimationFinishedPromise();
++			}
++		});
++
++		return true;
++	}
++
++	private _startNativeOrStop(throwErrors: boolean): void {
++		this._nativeStarted = true;
++		try {
++			this._startNative();
++		} catch (error) {
++			this._markStopped();
++			if (throwErrors) {
++				throw error;
++			}
++			this._reject(error);
++		}
++	}
++
++	private _markStopped(): void {
++		this._isPlaying = false;
++		this._nativeStarted = false;
++		this._clearPendingTargets();
++		this._unregisterFromTargets();
++	}
++
++	private _clearPendingTargets(): void {
++		this._pendingTargets?.forEach((onLoaded, target) => target.off('loaded', onLoaded));
++		this._pendingTargets = null;
++	}
++
++	public get _isPending(): boolean {
++		return !!this._pendingTargets;
++	}
++
+ 	private fixupAnimationPromise(promise: AnimationPromiseDefinition): void {
+ 		// Since we are using function() below because of arguments, TS won't automatically do a _this for those functions.
+ 		const _this = this;
+@@ -107,23 +222,57 @@ export abstract class AnimationBase {
+ 	}
+ 
+ 	public cancel(): void {
+-		// Implemented in platform specific files
++		if (!this.isPlaying) {
++			Trace.write('Animation is not currently playing.', Trace.categories.Animation, Trace.mess
+```
+
+**File**: `packages/core/ui/animation/index.android.ts` (modified, +16/-37)
+```diff
+@@ -1,4 +1,4 @@
+-import { AnimationDefinitionInternal, AnimationPromise, PropertyAnimation, AnimationBase, Properties } from './animation-common';
++import { AnimationDefinitionInternal, PropertyAnimation, AnimationBase, Properties } from './animation-common';
+ import { View } from '../core/view';
+ import { CubicBezierAnimationCurve } from '../../core-types/animation-types';
+ import { Color } from '../../color';
+@@ -113,8 +113,7 @@ export class Animation extends AnimationBase {
+ 	private _propertyUpdateCallbacks: Array<Function>;
+ 	private _propertyResetCallbacks: Array<Function>;
+ 	private _valueSource: 'animation' | 'keyframe';
+-	private _target: View;
+-	private _resetOnFinish = true;
++	private _endingForTearDown = false;
+ 
+ 	constructor(animationDefinitions: Array<AnimationDefinitionInternal>, playSequentially?: boolean) {
+ 		super(animationDefinitions, playSequentially);
+@@ -157,17 +156,7 @@ export class Animation extends AnimationBase {
+ 		});
+ 	}
+ 
+-	public play(resetOnFinish?: boolean): AnimationPromise {
+-		if (resetOnFinish !== undefined) {
+-			this._resetOnFinish = resetOnFinish;
+-		}
+-
+-		if (this.isPlaying) {
+-			return this._rejectAlreadyPlaying();
+-		}
+-
+-		const animationFinishedPromise = super.play();
+-
++	protected _startNative(): void {
+ 		if (!this._animatorSet) {
+ 			this._animators = new Array<android.animation.Animator>();
+ 			this._propertyUpdateCallbacks = new Array<Function>();
+@@ -185,22 +174,19 @@ export class Animation extends AnimationBase {
+ 			this._animatorSet = new android.animation.AnimatorSet();
+ 			this._animatorSet.addListener(this._animatorListener);
+ 		}
++		this._endingForTearDown = false;
+ 		this._play();
+-		return animationFinishedPromise;
+ 	}
+ 
+-	public cancel(): void {
+-		if (!this.isPlaying) {
+-			Trace.write('Animation is not currently playing.', Trace.categories.Animation, Trace.messageType.warn);
+-
+-			return;
+-		}
+-
+-		Trace.write('Cancelling AnimatorSet.', Trace.categories.Animation);
+-
++	protected _cancelNative(): void {
+ 		this._animatorSet.cancel();
+ 	}
+ 
++	protected _endNative(): void {
++		this._endingForTearDown = true;
++		this._animatorSet.end();
++	}
++
+ 	public _resolveAnimationCurve(curve: string | CubicBezierAnimationCurve | android.view.animation.Interpolator): android.view.animation.Interpolator {
+ 		return _resolveAnimationCurve(curve);
+ 	}
+@@ -228,28 +214,23 @@ export class Animation extends AnimationBase {
+ 	}
+ 
+ 	private _onAndroidAnimationEnd() {
+-		// tslint:disable-line
+ 		if (!this.isPlaying) {
+ 			// It has been cancelled
+ 			return;
+ 		}
+ 
+ 		this._propertyUpdateCallbacks.forEach((v) => v());
+-		this._resolveAnimationFinishedPromise();
+-
+-		if (this._resetOnFinish && this._target) {
+-			this._target._removeAnimation(this);
++		if (this._endingForTearDown) {
++			this._endingForTearDown = false;
++			this._settleCancelled();
++		} else {
++			this._resolveAnimationFinishedPromise();
+ 		}
+ 	}
+ 
+ 	private _onAndroidAnimationCancel() {
+-		// tslint:disable-line
+ 		this._propertyResetCallbacks.forEach((v) => v());
+-		this._resolveAnimationFinishedPromise();
+-
+-		if (this._target) {
+-			this._target._removeAnimation(this);
+-		}
++		this._settleCancelled();
+ 	}
+ 
+ 	private _createAnimators(propertyAnimation: PropertyAnimation): void {
+@@ -273,8 +254,6 @@ export class Animation extends AnimationBase {
+ 			throw new Error(`Animation value cannot be null or undefined; target: ${propertyAnimation.target}; property: ${propertyAnimation.property};`);
+ 		}
+ 
+-		this._target = propertyAnimation.target;
+-
+ 		const nativeView = <android.view.View>propertyAnimation.target.nativeViewProtected;
+ 		const animators = new Array<android.animation.Animator>();
+ 		const propertyUpdateCallbacks = new Array<Function>();
+```
+
+**File**: `packages/core/ui/animation/index.d.ts` (modified, +1/-0)
+```diff
+@@ -11,6 +11,7 @@ export class Animation {
+ 	public cancel: () => void;
+ 	public isPlaying: boolean;
+ 	public _resolveAnimationCurve(curve: any): any;
++	public _stopForTearDown(): void;
+ }
+ 
+ export function _resolveAnimationCurve(curve: any): any;
+```
+
+**File**: `packages/core/ui/animation/index.ios.ts` (modified, +174/-150)
+```diff
+@@ -1,5 +1,5 @@
+ // Types
+-import { AnimationDefinitionInternal, AnimationPromise, IOSView, PropertyAnimation, PropertyAnimationInfo, AnimationBase, Properties } from './animation-common';
++import { AnimationDefinitionInternal, IOSView, PropertyAnimation, PropertyAnimationInfo, AnimationBase, Properties } from './animation-common';
+ import { View } from '../core/view';
+ import { CubicBezierAnimationCurve } from '../../core-types/animation-types';
+ import { Trace } from '../../trace';
+@@ -29,6 +29,57 @@ class AnimationInfo {
+ 	public delay: number;
+ }
+ 
++function applyEndValue(propertyAnimation: PropertyAnimationInfo, valueSource: 'animation' | 'keyframe'): void {
++	const value = propertyAnimation.value;
++	const setLocal = valueSource === 'animation';
++	const targetStyle = propertyAnimation.target.style;
++
++	switch (propertyAnimation.property) {
++		case Properties.backgroundColor:
++			targetStyle[setLocal ? backgroundColorProperty.name : backgroundColorProperty.keyframe] = value;
++			break;
++		case Properties.opacity:
++			targetStyle[setLocal ? opacityProperty.name : opacityProperty.keyframe] = value;
++			break;
++		case Properties.rotate:
++			targetStyle[setLocal ? rotateXProperty.name : rotateXProperty.keyframe] = value.x;
++			targetStyle[setLocal ? rotateYProperty.name : rotateYProperty.keyframe] = value.y;
++			targetStyle[setLocal ? rotateProperty.name : rotateProperty.keyframe] = value.z;
++			break;
++		case Properties.translate:
++			targetStyle[setLocal ? translateXProperty.name : translateXProperty.keyframe] = value.x;
++			targetStyle[setLocal ? translateYProperty.name : translateYProperty.keyframe] = value.y;
++			break;
++		case Properties.height:
++			targetStyle[setLocal ? heightProperty.name : heightProperty.keyframe] = value;
++			break;
++		case Properties.width:
++			targetStyle[setLocal ? widthProperty.name : widthProperty.keyframe] = value;
++			break;
++		case Properties.scale:
++			targetStyle[setLocal ? scaleXProperty.name : scaleXProperty.keyframe] = value.x === 0 ? 0.001 : value.x;
++			targetStyle[setLocal ? scaleYProperty.name : scaleYProperty.keyframe] = value.y === 0 ? 0.001 : value.y;
++			break;
++		case _transform:
++			if (value[Properties.translate] !== undefined) {
++				targetStyle[setLocal ? translateXProperty.name : translateXProperty.keyframe] = value[Properties.translate].x;
++				targetStyle[setLocal ? translateYProperty.name : translateYProperty.keyframe] = value[Properties.translate].y;
++			}
++			if (value[Properties.rotate] !== undefined) {
++				targetStyle[setLocal ? rotateXProperty.name : rotateXProperty.keyframe] = value[Properties.rotate].x;
++				targetStyle[setLocal ? rotateYProperty.name : rotateYProperty.keyframe] = value[Properties.rotate].y;
++				targetStyle[setLocal ? rotateProperty.name : rotateProperty.keyframe] = value[Properties.rotate].z;
++			}
++			if (value[Properties.scale] !== undefined) {
++				const x = value[Properties.scale].x;
++				const y = value[Properties.scale].y;
++				targetStyle[setLocal ? scaleXProperty.name : scaleXProperty.keyframe] = x === 0 ? 0.001 : x;
++				targetStyle[setLocal ? scaleYProperty.name : scaleYProperty.keyframe] = y === 0 ? 0.001 : y;
++			}
++			break;
++	}
++}
++
+ @NativeClass
+ class AnimationDelegateImpl extends NSObject implements CAAnimationDelegate {
+ 	public nextAnimation: Function;
+@@ -39,6 +90,7 @@ class AnimationDelegateImpl extends NSObject implements CAAnimationDelegate {
+ 	private _finishedCallback: Function;
+ 	private _propertyAnimation: PropertyAnimationInfo;
+ 	private _valueSource: 'animation' | 'keyframe';
++	private _stopped = false;
+ 
+ 	public static initWithFinishedCallback(finishedCallback: Function, propertyAnimation: PropertyAnimationInfo, valueSource: 'animation' | 'keyframe'): AnimationDelegateImpl {
+ 		const delegate = <AnimationDelegateImpl>AnimationDelegateImpl.new();
+@@ -50,66 +102,22 @@ class AnimationDelegateImpl extends NSObject implements CAAnimationDelegate {
+ 	}
+ 
+ 	animationDidStart(anim: CAAnimation): void {
+-		const value = this._propertyAnimation.value;
+-		const setLocal = this._valueSource === 'animation';
+-		const targetStyle = this._propertyAnimation.target.style;
+-
+ 		(<IOSView>this._propertyAnimation.target)._suspendPresentationLayerUpdates();
+-
+-		switch (this._propertyAnimation.property) {
+-			case Properties.backgroundColor:
+-				targetStyle[setLocal ? backgroundColorProperty.name : backgroundColorProperty.keyframe] = value;
+-				break;
+-			case Properties.opacity:
+-				targetStyle[setLocal ? opacityProperty.name : opacityProperty.keyframe] = value;
+-				break;
+-			case Properties.rotate:
+-				targetStyle[setLocal ? rotateXProperty.name : rotateXProperty.keyframe] = value.x;
+-				targetStyle[setLocal ? rotateYProperty.name : rotateYProperty.keyframe] = value.y;
+-				targetStyle[setLocal ? rotateProperty.name : rotateProperty.keyframe] = value.z;
+-				break;
+-			case Properties.translate:
+-				targetStyle[setLocal ? translateXProperty.name : translateXProperty.keyframe] = value.x;
+-				targetStyle[
+```
+
+**File**: `packages/core/ui/animation/keyframe-animation.ts` (modified, +9/-7)
+```diff
+@@ -90,6 +90,7 @@ export class KeyframeAnimation {
+ 
+ 	private _resolve;
+ 	private _isPlaying: boolean;
++	private _runId = 0;
+ 	private _isForwards: boolean;
+ 	private _nativeAnimations: Array<Animation>;
+ 	private _target: View;
+@@ -224,17 +225,18 @@ export class KeyframeAnimation {
+ 		this._target = view;
+ 		this._fillImplicitKeyframes(view);
+ 
++		const runId = ++this._runId;
+ 		if (this.delay !== 0) {
+-			setTimeout(() => this.animate(view, 0, this.iterations), this.delay);
++			setTimeout(() => this.animate(view, 0, this.iterations, runId), this.delay);
+ 		} else {
+-			this.animate(view, 0, this.iterations);
++			this.animate(view, 0, this.iterations, runId);
+ 		}
+ 
+ 		return animationFinishedPromise;
+ 	}
+ 
+-	private animate(view: View, index: number, iterations: number) {
+-		if (!this._isPlaying) {
++	private animate(view: View, index: number, iterations: number, runId: number) {
++		if (!this._isPlaying || runId !== this._runId) {
+ 			return;
+ 		}
+ 		if (index === 0) {
+@@ -266,11 +268,11 @@ export class KeyframeAnimation {
+ 				view.style[widthProperty.keyframe] = animation.width;
+ 			}
+ 
+-			setTimeout(() => this.animate(view, 1, iterations), 1);
++			setTimeout(() => this.animate(view, 1, iterations, runId), 1);
+ 		} else if (index < 0 || index >= this.animations.length) {
+ 			iterations -= 1;
+ 			if (iterations > 0) {
+-				this.animate(view, 0, iterations);
++				this.animate(view, 0, iterations, runId);
+ 			} else {
+ 				if (this._isForwards === false) {
+ 					const animation = this.animations[this.animations.length - 1];
+@@ -297,7 +299,7 @@ export class KeyframeAnimation {
+ 				.play(isLastIteration)
+ 				.then(
+ 					() => {
+-						this.animate(view, index + 1, iterations);
++						this.animate(view, index + 1, iterations, runId);
+ 					},
+ 					(error: any) => {
+ 						Trace.write(typeof error === 'string' ? error : error.message, Trace.categories.Animation, Trace.messageType.warn);
+```
+
+**File**: `packages/core/ui/core/view-base/index.ts` (modified, +8/-0)
+```diff
+@@ -1154,6 +1154,13 @@ export abstract class ViewBase extends Observable {
+ 		//
+ 	}
+ 
++	/**
++	 * Stops running animations at their end values before the native view is disposed.
++	 */
++	public _stopAnimationsForTearDown(): void {
++		//
++	}
++
+ 	private resetNativeViewInternal(): void {
+ 		// const nativeView = this.nativeViewProtected;
+ 		// if (nativeView && __ANDROID__) {
+@@ -1310,6 +1317,7 @@ export abstract class ViewBase extends Observable {
+ 		this.resetNativeViewInternal();
+ 
+ 		if (!preserveNativeView) {
++			this._stopAnimationsForTearDown();
+ 			this.eachChild((child) => {
+ 				// if we decided to tear down the current view, we should also tear down the children, even if they are reusable
+ 				// the developer is responsible to detach them if they need to reuse them somewhere else
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #11767** (2026-12-14): fix(core): update css-what to 8.1.0 and refresh vulnerable dev dependencies (@NathanWalker)
-- **PR #11764** (2026-12-12): fix(ios): detach TabView "More" controllers from their tab bar controller (@edusperoni)
-- **PR #11762** (2026-12-11): ci: run apps/automated only when a pull request can affect it (@NathanWalker)
-- **PR #11761** (2026-12-11): test(webpack): refresh configuration snapshots (@NathanWalker)
-- **PR #11755** (2026-12-10): feat(webpack,vite): ns:interop and ns:native support, with a legacy mode for runtimes without them (@edusperoni)
-- **PR #11754** (2026-12-10): test(ios): stub both natives the embedded app start uses (@NathanWalker)
+- **PR #11823** (2026-12-20): fix(core): inspector margins for views laid out by a plugin on Android (@triniwiz)
+- **PR #11821** (2026-12-18): fix(vite): sync an emptied assets or fonts folder (@edusperoni)
+- **PR #11818** (2026-12-17): fix(android): keep the image cache usable when it is cleared or reconfigured (@edusperoni)
+- **PR #11816** (2026-12-17): feat(vite,webpack): choose which dependencies' bundler configs apply (@edusperoni)
+- **PR #11811** (2026-12-17): fix(core): skip natively hidden views in the inspector hit test (@NathanWalker)
+- **PR #11810** (2026-12-17): fix(vite): make the dev strict global require opt-in, and let builtins through it (@NathanWalker)
 
 ---
 
@@ -1178,81 +2041,45 @@ terser 5.51.4, minimatch 3.1.5 / 10.2.6.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. core): update css-what to 8.1.0 and refresh vulnerable dev dependencies
+## X. android): keep the image cache usable when it is cleared or reconfigured
 
 **RULE**:
-When implementing operations in `package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NativeScript/NativeScript. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/automated/src/ui/image/image-tests.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NativeScript/NativeScript. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `72c33915`: core): update css-what to 8.1.0 and refresh vulnerable dev dependencies. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c44e0891`: android): keep the image cache usable when it is cleared or reconfigured. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `package-lock.json`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/automated/src/ui/image/image-tests.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-				"css-what": "^8.1.0",
-			"version": "10.2.6",
-			"resolved": "https://registry.npmjs.org/minimatch/-/minimatch-10.2.6.tgz",
-			"integrity": "sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==",
-				"brace-expansion": "^5.0.8"
-				"node": "18 || 20 || >=22"
-			"version": "10.2.6",
-			"resolved": "https://registry.npmjs.org/minimatch/-/minimatch-10.2.6.tgz",
-			"integrity": "sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==",
-				"brace-expansion": "^5.0.8"
-				"node": "18 || 20 || >=22"
-			"version": "10.2.6",
-			"resolved": "https://registry.npmjs.org/minimatch/-/minimatch-10.2.6.tgz",
-			"integrity": "sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==",
-				"brace-expansion": "^5.0.8"
-				"node": "18 || 20 || >=22"
-			"version": "10.2.6",
-			"resolved": "https://registry.npmjs.org/minimatch/-/minimatch-10.2.6.tgz",
-			"integrity": "sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==",
-				"brace-expansion": "^5.0.8"
-				"node": "18 || 20 || >=22"
+export function test_ImageCacheStaysUsableAfterBeingCleared() {
+	if (!__ANDROID__) {
+		return;
+	}
+
+	const cache: any = org.nativescript.widgets.image.Cache.getInstance(new org.nativescript.widgets.image.Cache.CacheParams());
+	const bitmap = android.graphics.Bitmap.createBitmap(1, 1, android.graphics.Bitmap.Config.ARGB_8888);
+	cache.addBitmapToCache('before-clear', bitmap);
+	cache.clearCache();
+	cache.addBitmapToCache('after-clear', bitmap);
+
+	TKUnit.assertNull(cache.getBitmapFromMemCache('before-clear'), 'bitmap added before the clear');
+	TKUnit.assertNotNull(cache.getBitmapFromMemCache('after-clear'), 'bitmap added after the clear');
+}
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-				"css-what": "^6.1.0",
-		"node_modules/@isaacs/balanced-match": {
-			"version": "4.0.1",
-			"resolved": "https://registry.npmjs.org/@isaacs/balanced-match/-/balanced-match-4.0.1.tgz",
-			"integrity": "sha512-yzMTt9lEb8Gv7zRioUilSglI0c0smZ9k5D65677DLWLtWJaXIS3CqcGyUFByYKlnUj6TkjLVs54fBl6+TiGQDQ==",
-			"dev": true,
-			"license": "MIT",
-			"engines": {
-				"node": "20 || >=22"
-			}
-		},
-		"node_modules/@isaacs/brace-expansion": {
-			"version": "5.0.0",
-			"resolved": "https://registry.npmjs.org/@isaacs/brace-expansion/-/brace-expansion-5.0.0.tgz",
-			"integrity": "sha512-ZT55BDLV0yv0RBm2czMiZ+SqCGO7AvmOM3G/w2xhVPH+te0aKgFjmBvGlL1dH+ql2tgGO3MVrbb3jCKyvpgnxA==",
-			"dev": true,
-			"license": "MIT",
-			"dependencies": {
-				"@isaacs/balanced-match": "^4.0.1"
-			},
-			"engines": {
-				"node": "20 || >=22"
-			}
-		},
-			"version": "10.1.1",
-			"resolved": "https://registry.npmjs.org/minimatch/-/minimatch-10.1.1.tgz",
-			"integrity": "sha512-enIvLvRAFZYXJzkCYG5RKmPfrFArdLv+R+lbQ53BmIMLIry74bjKzX6iHAm8WYamJkhSSEabrWN5D97XnKObjQ==",
-				"@isaacs/brace-expansion": "^5.0.0"
-				"node": "20 || >=22"
-			"version": "10.1.1",
-			"resolved": "https://registry.npmjs.org/minimatch/-/minimatch-10.1.1
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `72c33915` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c44e0891` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

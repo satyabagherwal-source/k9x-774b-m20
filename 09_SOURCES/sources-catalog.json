@@ -7453,10 +7453,10 @@
     "repository": "NativeScript/NativeScript",
     "platform": "github",
     "sourceUrl": "https://github.com/NativeScript/NativeScript",
-    "sourceVersion": "9faacdbc",
+    "sourceVersion": "3525b342",
     "license": "MIT",
-    "contentHash": "14f3f649e0d5299736b2a5f7c58c2813a532f19ff006f8085adb2c65eed4265b",
-    "lastHarvestedAt": "2026-12-17T16:58:31.163Z",
+    "contentHash": "c874d0d5d9e3d9a0e08f86c2c2ae922368b58dac24a5f955f0fdfac450ff183e",
+    "lastHarvestedAt": "2026-12-21T03:08:17.162Z",
     "learningId": "learn-github-nativescript-nativescript"
   },
   "oramasearch-orama": {
@@ -9083,10 +9083,10 @@
     "repository": "scrapy/scrapy",
     "platform": "github",
     "sourceUrl": "https://github.com/scrapy/scrapy",
-    "sourceVersion": "d890731b",
+    "sourceVersion": "585bfeca",
     "license": "BSD-3-Clause",
-    "contentHash": "bcffd758d51f0ac4371cb27e5fe0d2f482c91084e6a1a084b57d6775a89df103",
-    "lastHarvestedAt": "2026-12-07T04:53:46.157Z",
+    "contentHash": "aa082d69c23090a3c14468be0114deec985d9ac57457bc46ab7c0269def23adf",
+    "lastHarvestedAt": "2026-12-21T03:08:14.321Z",
     "learningId": "learn-github-scrapy-scrapy"
   },
   "krzysztofzablocki-inject": {

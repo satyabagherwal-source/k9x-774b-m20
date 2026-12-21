@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-17T16:58:45.495Z",
+  "timestamp": "2026-12-21T03:08:27.139Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nativescript-nativescript-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nativescript-nativescript-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-17T16:58:45.495Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-21T03:08:27.139Z`  
 > **Learning ID**: `LEARN-EVO-nativescript-nativescript-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nativescript-nativescript-learnings.md`  
 > **Source**: github ([https://github.com/NativeScript/NativeScript](https://github.com/NativeScript/NativeScript))  
-> **Source Version**: `9faacdbc`  
+> **Source Version**: `3525b342`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T16:58:29.401Z  
+> **Timestamp**: 2026-12-21T03:08:14.643Z  
 > **Learning ID**: `learn-github-nativescript-nativescript`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nativescript-nativescript-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NativeScript/NativeScript](https://github.com/NativeScript/NativeScript))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T16:58:29.396Z  
+> **Harvest Timestamp**: 2026-12-21T03:08:14.632Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -972,1037 +972,1053 @@ export function getTimeInFrameBase(): number;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c639cde7` (2026-12-16)
-**Commit Message**: chore(deps): bump step-security/harden-runner from 2.23.0 to 2.24.0 (#11791)
+### Incident Patch 1: `c44e0891` (2026-12-17)
+**Commit Message**: fix(android): keep the image cache usable when it is cleared or reconfigured (#11818)
 
-Bumps [step-security/harden-runner](https://github.com/step-security/harden-runner) from 2.23.0 to 2.24.0.
-- [Release notes](https://github.com/step-security/harden-runner/releases)
-- [Commits](https://github.com/step-security/harden-runner/compare/aebdcf6156ab6691adf63218240e476564a1ed4c...a0aec960f8e7f7f2a0335a089fb53d28a4bedeab)
+Changing the image cache mode clears the cache on a background thread while
+the main thread sets up the new one on the same object, without a lock. The
+clear could drop half of the new cache, and every cached image load then
+threw a NullPointerException.
 
----
-updated-dependencies:
-- dependency-name: step-security/harden-runner
-  dependency-version: 2.24.0
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-...
+Clearing now empties the memory cache instead of discarding it, and access
+to the cache state is synchronized. Before, caching also stayed off for good
+after a clear.
 
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-[skip ci]
-
-**File**: `.github/workflows/npm_release_tns_core.yml` (modified, +1/-1)
+**File**: `apps/automated/src/ui/image/image-tests.ts` (modified, +15/-0)
 ```diff
-@@ -19,7 +19,7 @@ jobs:
- 
-     steps:
-       - name: Harden the runner (Audit all outbound calls)
--        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
-         with:
-           egress-policy: audit
- 
-```
-
-**File**: `.github/workflows/npm_release_types.yml` (modified, +1/-1)
-```diff
-@@ -19,7 +19,7 @@ jobs:
- 
-     steps:
-       - name: Harden the runner (Audit all outbound calls)
--        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
-         with:
-           egress-policy: audit
- 
-```
-
-**File**: `.github/workflows/npm_release_webpack.yml` (modified, +1/-1)
-```diff
-@@ -18,7 +18,7 @@ jobs:
- 
-     steps:
-       - name: Harden the runner (Audit all outbound calls)
--        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
-         with:
-           egress-policy: audit
- 
-```
-
-**File**: `.github/workflows/preview-release.yml` (modified, +1/-1)
-```diff
-@@ -23,7 +23,7 @@ jobs:
-     runs-on: ubuntu-latest
-     steps:
-       - name: Harden the runner (Audit all outbound calls)
--        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
-         with:
-           egress-policy: audit
- 
-```
-
-**File**: `.github/workflows/secure_nx_release.yml` (modified, +1/-1)
-```diff
-@@ -64,7 +64,7 @@ jobs:
- 
-     steps:
-       - name: Harden the runner (Audit all outbound calls)
--        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
-+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
-         with:
-           egress-policy: audit
- 
-```
-
----
-
-### Incident Patch 2: `4f5cb4a8` (2026-12-15)
-**Commit Message**: feat(vite): offline fallback options, with a full-build fallback
-
-Adds an `offlineFallback` setting, configured with the
-`nativescriptDevServer` plugin in any Vite config, as an option on the
-flavor configs, or with `--env.offlineFallback` /
-`NS_VITE_OFFLINE_FALLBACK`:
-
-- `'snapshot'` (default): the modules the device last loaded.
-- `'build'`: the dev server runs the `vite build --watch` a `--no-hmr`
-  run would, into `ns-vite-dev-snapshot/`, and has the CLI sync each
-  build's changes without restarting the app. The boot loader boots its
-  `bundle.mjs` when the dev server is unreachable.
-- `'off'`: deletes the fallback from the output and the device.
-
-The fallback build pins its output directory over the app config's own
-`build.outDir` / `emptyOutDir`.
-
-`ns-vite-dev-snapshot/` now always holds a package.json without a
-`nativescript` key, so Android's static binding generator skips the
-directory. Without it, an APK built while the directory was in the
-output bound `com.tns.NativeScriptActivity` to a snapshot module, and
-the app failed to start once a later sync deleted that module.
-
-**File**: `packages/vite/README.md` (modified, +30/-0)
-```diff
-@@ -78,6 +78,36 @@ server itself knows no device address. Relevant settings:
- - `NS_HMR_HOST=<host[:port]>` — point every device at an explicit host (CI / tunnels).
- - `NS_HMR_NO_ADB_REVERSE=1` — don't tunnel Android devices with `adb reverse`.
- 
-+### When the dev server is unreachable
-+
-+An HMR app launched while its dev server is down, or out of the device's reach,
-+boots an offline copy of the app instead, says so in a dismissable notice, and
-+restarts into a live session once the server answers. The dev server keeps that
-+copy on the device (in `ns-vite-dev-snapshot/`) as you work, without restarting
-+the app. What the copy holds is the `offlineFallback` setting:
-+
-+| Value | Offline, the app runs |
-+| --- | --- |
-+| `'snapshot'` (default) | The modules the device last loaded from the dev server. Code it never loaded, such as a lazy route never opened, is missing. |
-+| `'build'` | A full development build, the one `--no-hmr` builds, which the dev server keeps current with `vite build --watch` alongside itself. Each save rebuilds it. |
-+| `'off'` | Nothing: the app shows that the dev server is unreachable. |
-+
-+Set it with the `nativescriptDevServer` plugin in any Vite config:
-+
-+```ts
-+import { defineConfig, mergeConfig } from 'vite';
-+import { nativescriptDevServer, typescriptConfig } from '@nativescript/vite';
-+
-+export default defineConfig(({ mode }) =>
-+	mergeConfig(typescriptConfig({ mode }), {
-+		plugins: [nativescriptDevServer({ offlineFallback: 'build' })],
-+	}),
-+);
-+```
-+
-+The flavor configs take it as an option too (`typescriptConfig({ mode }, { offlineFallback: 'build' })`),
-+and `--env.offlineFallback=<value>` or `NS_VITE_OFFLINE_FALLBACK=<value>` override it for a run.
-+
- ## Custom HMR sessions
- 
- The CLI picks the dev-server settings for each session on its own:
-```
-
-**File**: `packages/vite/configuration/base-offline-fallback.spec.ts` (added, +51/-0)
-```diff
-@@ -0,0 +1,51 @@
-+import path from 'node:path';
-+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
-+
-+describe('baseConfig in the offline fallback build', () => {
-+	let baseConfig: typeof import('./base.js').baseConfig;
-+	let typescriptConfig: typeof import('./typescript.js').typescriptConfig;
-+
-+	beforeAll(async () => {
-+		// The project root is cwd: an app with a fonts directory to copy.
-+		vi.spyOn(process, 'cwd').mockReturnValue(path.resolve(import.meta.dirname, '../../../apps/toolbox'));
-+		({ baseConfig } = await import('./base.js'));
-+		({ typescriptConfig } = await import('./typescript.js'));
-+	});
-+
-+	afterAll(() => {
-+		vi.restoreAllMocks();
-+	});
-+
-+	afterEach(() => {
-+		delete process.env.NS_VITE_OFFLINE_FALLBACK_BUILD;
-+	});
-+
-+	const pluginNames = (config: any) => (config.plugins as any[]).flat(Infinity).map((plugin) => plugin?.name);
-+
-+	const plugin = (config: any, name: string) => (config.plugins as any[]).flat(Infinity).find((candidate) => candidate?.name === name);
-+	const emitsPackageJson = (config: any) => {
-+		const emitFile = vi.fn();
-+		plugin(config, 'nsvite-nsconfig-as-json').generateBundle.call({ emitFile }, {}, {});
-+		return emitFile.mock.calls.some(([file]) => file.fileName === 'package.json');
-+	};
-+
-+	it('pins its output directory over the app config, keeps it between rebuilds, and copies no assets', () => {
-+		const build = baseConfig({ mode: 'development', flavor: 'typescript' });
-+		expect(plugin(build, 'ns-offline-fallback-build-output')).toBeUndefined();
-+		expect(pluginNames(build).filter((name) => name?.startsWith('vite-plugin-static-copy'))).not.toEqual([]);
-+		expect(emitsPackageJson(build)).toBe(true);
-+		process.env.NS_VITE_OFFLINE_FALLBACK_BUILD = '1';
-+		const config = baseConfig({ mode: 'development', flavor: 'typescript' });
-+		const output = plugin(config, 'ns-offline-fallback-build-output');
-+		expect(output.enforce).toBe('post');
-+		expect(output.config()).toEqual({ build: { outDir: config.build?.outDir, emptyOutDir: false } });
-+		expect(pluginNames(config).filter((name) => name?.startsWith('vite-plugin-static-copy'))).toEqual([]);
-+		// The dev server writes the directory's package.json.
-+		expect(emitsPackageJson(config)).toBe(false);
-+	});
-+
-+	it('adds the dev server options plugin for a flavor config given offlineFallback', () => {
-+		expect(pluginNames(typescriptConfig({ mode: 'development' }, { offlineFallback: 'build' }))).toContain('ns-dev-server-options');
-+		expect(pluginNames(typescriptConfig({ mode: 'development' }))).not.toContain('ns-dev-server-options');
-+	});
-+});
-```
-
-**File**: `packages/vite/configuration/base.ts` (modified, +7/-2)
-```diff
-@@ -7,6 +7,7 @@ import { viteStaticCopy } from 'vite-plugin-static-copy';
- // Plain JavaScript apps load this file without `typescript` installed: never import
- // it here or in anything this file pulls in; go through helpers/typescript.ts.
- import { getCliFlags } from '../helpers/cli-flags.js';
-+import { isOfflineFallbackBuild, offlineFallbackBuildOutputPlugin } from '../helpers/dev-server-options.js';
- import NativeScriptPlugin from '../helpers/resolver.js';
- import nsConfigAsJsonPlugin from '../helpers/config-as-json.js';
- import { getDevServerFsAllow, getPackageJson, getProjectRootPath } from '../helpers/project.js';
-@@ -94,6 +95,8 @@ export const baseConfig = ({ mode, flavor, dependencyConfigs }: { mode: string;
- 	const isDevMode = targetMode === 'development';
- 	const debug = !!process.env.DEBUG || isDevMode;
- 	const hmrActive = isDevMode && !!cliFlags.hmr;
-+	// The `vite build --watch` the HMR dev server runs for `offlineFallback: 'build'`.
-+	const offlineFallbackBuild = !hmrActive && isOfflineFallbackBuild();
- 	let platform = cliFlags.platform as Platform;
- 	if (cliFlags.android) {
- 		platform = 'android';
-@@ -283,7 +286,9 @@ export const baseConfig = ({ mode, flavor, dependencyConfigs }: { mode: string;
- 			// Stub legacy webpack `nativescript-worker-loader!` imports so they don't
- 			// fail static resolution under Rolldown (see helper for full rationale).
- 			nativescriptWorkerLoaderStubPlugin(),
--			nsConfigAsJsonPlugin(),
-+			// The fallback build's directory holds the dev server's own package.json.
-+			nsConfigAsJsonPlugin({ emit: !offlineFallbackBuild }),
-+			...(offlineFallbackBuild ? [offlineFallbackBuildOutputPlugin(path.resolve(projectRoot, distOutputFolder))] : []),
- 			NativeScriptPlugin({ platform }),
- 			// XML-driven flavors: provide the virtual UI-registration module the
- 			// entry imports (see main-entry.ts). Registered HERE, from the same
-@@ -308,7 +313,7 @@ export const baseConfig = ({ mode, flavor, dependencyConfigs }: { mode: string;
- 			// Under HMR the dev output copies them, and the CLI restarts the app on
- 			// its message; this plugin's serve half would answer the same change
- 			// with a `full-reload`, i.e. a second restart.
--			...(staticCopyTargets.length && !hmrActive
-+			...(staticCopyTargets.length && !hmrActive && !offlineFallbackBuild
- 				? viteStaticCopy({
- 						targets: staticCopyTargets,
- 						watch: { reloadPageOnChange: true },
-```
-
-**File**: `packages/vite/configuration/javascript.ts` (modified, +3/-2)
-```diff
-@@ -6,6 +6,7 @@ import { getCliFlags, resolvePlatform } from '../helpers/cli-flags.js';
- import { getProjectAppPath, resolveProjectGlobalCssPath } from '../helpers/utils.js';
- import { resolveProjectMainEntryPath } from '../hmr/server/vite-plugin.js';
- import { BUNDLER_CONTEXT_VIRTUAL_ID, type BundlerPlatform, createContextUnregisterCode, createEntryBundlerContextImportPlugin, createXmlLoaderPlugin, listBundlerContextCodeFiles, shouldExcludePlatformFile, toContextImportSpecifier, walkAppFiles } from '../helpers/bundler-context.js';
-+import { devServerOptionPlugins, type NativeScriptDevServerOptions } from '../helpers/dev-server-options.js';
- 
- /**
-  * Registers bundler modules for plain JavaScript apps (no .ts files),
-@@ -81,13 +82,13 @@ function createBundlerContextPlugin(opts: { excludeGlobalStylesheet?: boolean }
- 	};
+@@ -27,6 +27,21 @@ if (__ANDROID__) {
+ 	appHelpers.initImageCache(Application.android.startActivity, appHelpers.CacheMode.memory); // use memory cache only.
  }
  
--export const javascriptConfig = ({ mode }, options: DependencyConfigsOptions = {}): UserConfig => {
-+export const javascriptConfig = ({ mode }, options: DependencyConfigsOptions & NativeScriptDevServerOptions = {}): UserConfig => {
- 	// Declare the flavor explicitly (like every other config) so baseConfig's
- 	// flavor — which gates the virtual:ns-ui-registration plugin paired with
- 	// the entry's import emission — never depends on deps-based detection.
- 	const hmrActive = mode === 'development' && !!getCliFlags().hmr;
- 	const config = mergeConfig(baseConfig({ mode, flavor: 'javascript', dependencyConfigs: 'last' }), {
--		plugins: [createXmlLoaderPlugin('ns-xml-loader-js'), createBundlerContextPlugin({ excludeGlobalStylesheet: hmrActive }), createEntryBundlerContextImportPlugin('ns-bundler-context-entry-js')],
-+		plugins: [createXmlLoaderPlugin('ns-xml-loader-js'), createBundlerContextPlugin({ excludeGlobalStylesheet: hmrActive }), createEntryBundlerContextImportPlugin('ns-bundler-context-entry-js'), ...devServerOptionPlugins(options)],
- 	});
- 	return applyDependencyConfigs(config, { mode, flavor: 'javascript', dependencyConfigs: options.dependencyConfigs });
- };
-```
-
-**File**: `packages/vite/configuration/react.ts` (modified, +3/-1)
-```diff
-@@ -6,6 +6,7 @@ import { baseConfig } from './base.js';
- import { applyDependencyConfigs, type DependencyConfigsOptions } from '../helpers/external-configs.js';
- import { getTypeCheckPlugins, type TypeCheckControlOptions } from '../helpers/typescript-check.js';
- import { rendererWrapperPlugin } from '../hmr/frameworks/dominative/server/renderer-wrapper.js';
-+import { devServerOptionPlugins, type NativeScriptDevServerOptions } from '../helpers/dev-server-options.js';
- 
- const __filename = fileURLToPath(import.meta.url);
- const __dirname = dirname(__filename);
-@@ -19,10 +20,11 @@ const jsxRuntimeShimPath = resolve(dirname(__dirname), 'shims', 'react-jsx-runti
- // So, unlike the native-element `react-nativescript` path, there is NO
- // `react-dom -> react-nativescript` aliasing here: the web markup renders as-is
- // through dominative + masonkit, exactly like the Solid flavor.
--export const reactConfig = ({ mode }, options: TypeCheckControlOptions & DependencyConfigsOptions = {}): UserConfig => {
-+export const reactConfig = ({ mode }, options: TypeCheckControlOptions & DependencyConfigsOptions & NativeScriptDevServerOptions = {}): UserConfig => {
- 	const config = mergeConfig(baseConfig({ mode, flavor: 'react', dependencyConfigs: 'last' }), {
- 		plugins: [
- 			...getTypeCheckPlugins('react', options.typeCheck),
-+			...devServerOptionPlugins(options),
- 			rendererWrapperPlugin('@nativescript-community/react', '@nativescript/vite/hmr/frameworks/react/client/renderer.js'),
- 			{
- 				...alias({
-```
-
-**File**: `packages/vite/configuration/solid.ts` (modified, +3/-2)
-```diff
-@@ -7,6 +7,7 @@ import { baseConfig } from './base.js';
- import { applyDependencyConfigs, type DependencyConfigsOptions } from '../helpers/external-configs.js';
- import { getTypeCheckPlugins, type TypeCheckControlOptions } from '../helpers/typescript-check.js';
- import { rendererWrapperPlugin } from '../hmr/frameworks/dominative/server/renderer-wrapper.js';
-+import { devServerOptionPlugins, type NativeScriptDevServerOptions } from '../helpers/dev-server-options.js';
- 
- const __filename = fileURLToPath(import.meta.url);
- const __dirname = dirname(__filename);
-@@ -39,10 +40,10 @@ const buildSolidPlugins = (prod: boolean) => [
- 	}),
- ];
- 
--export const solidConfig = ({ mode }, options: TypeCheckControlOptions & DependencyConfigsOptions = {}): UserConfig => {
-+export const solidConfig = ({ mode }, options: TypeCheckControlOptions & DependencyConfigsOptions & NativeScriptDevServerOptions = {}): UserConfig => {
- 	const prod = mode !== 'development';
- 	const config = mergeConfig(baseConfig({ mode, flavor: 'solid', dependencyConfigs: 'last' }), {
--		plugins: [...getTypeCheckPlugins('solid', options.typeCheck), ...buildSolidPlugins(prod)],
-+		plugins: [...getTypeCheckPlugins('solid', options.typeCheck), ...buildSolidPlugins(prod), ...devServerOptionPlugins(options)],
- 	});
- 	return applyDependencyConfigs(config, { mode, flavor: 'solid', dependencyConfigs: options.dependencyConfigs });
- };
-```
-
-**File**: `packages/vite/configuration/svelte.ts` (modified, +3/-2)
-```diff
-@@ -5,6 +5,7 @@ import { applyDependencyConfigs, type DependencyConfigsOptions } from '../helper
- import { getCliFlags, resolvePlatform } from '../helpers/cli-flags.js';
- import { getMajorVersion, getProjectSvelteVersion } from '../helpers/svelte-version.js';
- import { getFrameworkFlavor } from '../hmr/framework-flavors.js';
-+import { devServerOptionPlugins, type NativeScriptDevServerOptions } from '../helpers/dev-server-options.js';
- 
- // Svelte 5 serves its server runtime unless a client condition matches.
- // esm-env reads `process.env` at runtime without development/production.
-@@ -40,7 +41,7 @@ function svelteExtensions(): string[] {
-  * @param env Vite config env; `mode` selects development or production.
-  * @returns The merged Vite user config.
-  */
--export const svelteConfig = ({ mode }: { mode: string }, options: DependencyConfigsOptions = {}): UserConfig => {
-+export const svelteConfig = ({ mode }: { mode: string }, options: DependencyConfigsOptions & NativeScriptDevServerOptions = {}): UserConfig => {
- 	assertSupportedSvelte();
- 	assertHmrSupported(mode);
- 
-@@ -49,7 +50,7 @@ export const svelteConfig = ({ mode }: { mode: string }, options: DependencyConf
- 			conditions: SVELTE_5_CONDITIONS,
- 			extensions: svelteExtensions(),
- 		},
--		plugins: [svelte()],
-+		plugins: [svelte(), ...devServerOptionPlugins(options)],
- 	});
- 	return applyDependencyConfigs(config, { mode, flavor: 'svelte', dependencyConfigs: options.dependencyConfigs });
- };
-```
-
-**File**: `packages/vite/configuration/typescript.ts` (modified, +3/-2)
-```diff
-@@ -7,6 +7,7 @@ import { getPackageJson, getProjectFilePath, getProjectRootPath } from '../helpe
- import { getProjectAppPath, resolveProjectGlobalCssPath } from '../helpers/utils.js';
- import { getTypeCheckPlugins, type TypeCheckControlOptions } from '../helpers/typescript-check.js';
- import { BUNDLER_CONTEXT_VIRTUAL_ID, type BundlerPlatform, createContextUnregisterCode, createEntryBundlerContextImportPlugin, createXmlLoaderPlugin, listBundlerContextCodeFiles, shouldExcludePlatformFile, toContextImportSpecifier, walkAppFiles } from '../helpers/bundler-context.js';
-+import { devServerOptionPlugins, type NativeScriptDevServerOptions } from '../helpers/dev-server-options.js';
- 
- /**
-  * TypeScript + XML NativeScript Vite configuration.
-@@ -81,12 +82,12 @@ function createBundlerContextPlugin(opts: { excludeGlobalStylesheet?: boolean }
- 	};
- }
- 
--export const typescriptConfig = ({ mode }, options: TypeCheckControlOptions & DependencyConfigsOptions = {}): UserConfig => {
-+export const typescriptConfig = ({ mode }, options: TypeCheckControlOptions & DependencyConfigsOptions & NativeScriptDevServerOptions = {}): UserConfig => {
- 	// Note: the virtual:ns-ui-registration plugin is registered by baseConfig
- 	// from the declared flavor, paired with the entry import emission.
- 	const hmrActive = mode === 'development' && !!getCliFlags().hmr;
- 	const config = mergeConfig(baseConfig({ mode, flavor: 'typescript', dependencyConfigs: 'last' }), {
--		plugins: [...getTypeCheckPlugins('typescript', options.typeCheck), createXmlLoaderPlugin('ns-xml-loader-ts'), createBundlerContextPlugin({ excludeGlobalStylesheet: hmrActive }), createEntryBundlerContextImportPlugin('ns-bundler-context-entry-ts')],
-+		plugins: [...getTypeCheckPlugins('typescript', options.typeCheck), createXmlLoaderPlugin('ns-xml-loader-ts'), createBundlerContextPlugin({ excludeGlobalStylesheet: hmrActive }), createEntryBundlerContextImportPlugin('ns-bundler-context-entry-ts'), ...devServerOptionPlugins(options)],
- 	});
- 	return applyDependencyConfigs(config, { mode, flavor: 'typescript', dependencyConfigs: options.dependencyConfigs });
- };
-```
-
----
-
-### Incident Patch 3: `d5fbfafe` (2026-12-16)
-**Commit Message**: fix(vite): HMR dev sessions copy the config's static-copy targets to the device
-
-Thin dev mode (#11650) runs `vite serve` alone and writes the dev output
-itself, copying only `<appRoot>/assets` and `<appRoot>/fonts`. Vite drops
-`apply: 'build'` plugins from a serve config, so the build half of an app's
-`viteStaticCopy()` never ran, and its serve half only serves the targets over
-HTTP. Fonts and images an app copies from outside its source folder were
-missing on the device under HMR (since 8.4.0-next.1), while `--no-hmr` and
-release builds had them.
-
-The dev output now runs the build halves of the config's `viteStaticCopy()`
-plugins in a copy-only in-process build and syncs the result like its other
-files. The package's own assets/fonts copy uses the same plugin in dev and
-build. A copy source change reported by the plugin's watcher re-copies and
-restarts the app once, instead of a `full-reload` ahead of the new file.
-
-**File**: `packages/vite/README.md` (modified, +24/-0)
-```diff
-@@ -383,6 +383,30 @@ A build (release, or a `--no-hmr` run) writes these files at the app root:
- 
- Built code references workers and assets with URLs relative to `import.meta.url`, e.g. `new URL('x.worker-<hash>.mjs', import.meta.url)`. The output does not depend on where it is installed, so it keeps working when it is moved as a whole, for example by an OTA update.
- 
-+### Copying other files
++export function test_ImageCacheStaysUsableAfterBeingCleared() {
++	if (!__ANDROID__) {
++		return;
++	}
 +
-+The `assets/` and `fonts/` folders are copied with [`vite-plugin-static-copy`](https://github.com/sapphi-red/vite-plugin-static-copy). To ship other files, such as fonts or images kept in a shared folder outside the app, add your own `viteStaticCopy()` to the config. `dest` is relative to the app root on the device:
++	const cache: any = org.nativescript.widgets.image.Cache.getInstance(new org.nativescript.widgets.image.Cache.CacheParams());
++	const bitmap = android.graphics.Bitmap.createBitmap(1, 1, android.graphics.Bitmap.Config.ARGB_8888);
++	cache.addBitmapToCache('before-clear', bitmap);
++	cache.clearCache();
++	cache.addBitmapToCache('after-clear', bitmap);
 +
-+```ts
-+import { defineConfig, mergeConfig, UserConfig } from 'vite';
-+import { viteStaticCopy } from 'vite-plugin-static-copy';
-+import { typescriptConfig } from '@nativescript/vite/typescript';
-+
-+export default defineConfig(({ mode }): UserConfig => {
-+	return mergeConfig(typescriptConfig({ mode }), {
-+		plugins: [
-+			viteStaticCopy({
-+				// `stripBase` drops the source folders from the copied path: ../../libs/shared/fonts → 3.
-+				targets: [{ src: '../../libs/shared/fonts/*', dest: 'fonts', rename: { stripBase: 3 } }],
-+				watch: { reloadPageOnChange: true },
-+			}),
-+		],
-+	});
-+});
-+```
-+
-+Every `viteStaticCopy()` in the config copies into builds and HMR dev sessions alike. In an HMR session the dev server runs the copies into the files the CLI syncs to the device, rather than serving them over HTTP as it would for a browser. With `watch.reloadPageOnChange`, a change to a copied file copies again and restarts the app with it; without it, the change reaches the device at the next `ns run`. Other copy plugins run only in builds (`--no-hmr` and release).
-+
- ### CSS
- 
- `url()` in CSS is never rewritten, in dev or in builds. Core resolves it on the device, so `url(~/assets/x.png)` loads the copied `assets/x.png` at runtime.
-```
-
-**File**: `packages/vite/configuration/base-static-copy.spec.ts` (added, +53/-0)
-```diff
-@@ -0,0 +1,53 @@
-+import fs from 'node:fs';
-+import os from 'node:os';
-+import path from 'node:path';
-+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
-+import type { Plugin, PluginOption } from 'vite';
-+
-+vi.mock('../helpers/cli-flags.js', () => ({
-+	getCliFlags: vi.fn(() => ({ ios: true, hmr: true })),
-+}));
-+
-+import { createDevStaticCopy } from '../hmr/server/dev-static-copy.js';
-+
-+const root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'ns-base-static-copy-')));
-+const files: Record<string, string> = {
-+	'package.json': '{"name":"app","private":true,"main":"src/main.ts"}',
-+	'node_modules/@nativescript/core/package.json': '{"name":"@nativescript/core","version":"9.0.0"}',
-+	'src/main.ts': '',
-+	'src/fonts/icons.ttf': 'ttf',
-+	'src/assets/images/logo.png': 'png',
-+};
-+for (const [name, content] of Object.entries(files)) {
-+	fs.mkdirSync(path.dirname(path.join(root, name)), { recursive: true });
-+	fs.writeFileSync(path.join(root, name), content);
++	TKUnit.assertNull(cache.getBitmapFromMemCache('before-clear'), 'bitmap added before the clear');
++	TKUnit.assertNotNull(cache.getBitmapFromMemCache('after-clear'), 'bitmap added after the clear');
 +}
 +
-+describe('HMR static copies', () => {
-+	let plugins: PluginOption[];
-+
-+	beforeAll(async () => {
-+		vi.spyOn(process, 'cwd').mockReturnValue(root);
-+		const { baseConfig } = await import('./base.js');
-+		plugins = baseConfig({ mode: 'development', flavor: 'typescript' }).plugins as PluginOption[];
-+	});
-+
-+	afterAll(() => {
-+		vi.restoreAllMocks();
-+		fs.rmSync(root, { recursive: true, force: true });
-+	});
-+
-+	it("keeps the app's assets and fonts copy in an HMR config, where the dev output runs it", async () => {
-+		const flat = (plugins as unknown[]).flat(Infinity) as Plugin[];
-+		expect(flat.some((plugin) => plugin?.name === 'ns-dev-static-copy')).toBe(true);
-+		const builds = flat.filter((plugin) => plugin?.name === 'vite-plugin-static-copy:build');
-+		expect(builds).toHaveLength(1);
-+
-+		const staged = path.join(root, 'node_modules/.vite/ios/ns-static-copy');
-+		const errors: string[] = [];
-+		expect(await createDevStaticCopy({ plugins: () => builds, root, mode: 'development', dir: staged, error: (message) => errors.push(message) }).run()).toBe(true);
-+		expect(errors).toEqual([]);
-+		expect(fs.readFileSync(path.join(staged, 'fonts/icons.ttf'), 'utf8')).toBe('ttf');
-+		expect(fs.readFileSync(path.join(staged, 'assets/images/logo.png'), 'utf8')).toBe('png');
-+	});
-+});
+ export const test_Image_Members = function () {
+ 	const image = new ImageModule.Image();
+ 	TKUnit.assert(types.isUndefined(image.src), 'Image.src is defined');
 ```
 
-**File**: `packages/vite/configuration/base.ts` (modified, +4/-17)
+**File**: `packages/ui-mobile-base/android/widgets/src/main/java/org/nativescript/widgets/image/Cache.java` (modified, +11/-16)
 ```diff
-@@ -212,19 +212,9 @@ export const baseConfig = ({ mode, flavor, dependencyConfigs }: { mode: string;
- 	if (existsSync(fontsDir)) {
- 		staticCopyTargets.push({ src: `${fontsDir}/**/*`.replace(/\\/g, '/'), dest: 'fonts', rename: { stripBase: fontsStripBase } });
- 	}
--	// Under HMR `vite serve` writes the app's output itself (`hmr/server/dev-output.ts`).
--	// The only build such a process runs is an Android custom `Application`
--	// chunk, which needs none of the full build's CLI messages or static copies.
--	const devOutput = hmrActive
--		? {
--				platform,
--				outDir: path.resolve(projectRoot, distOutputFolder),
--				copyDirs: [
--					{ dir: assetsDir, dest: 'assets' },
--					{ dir: fontsDir, dest: 'fonts' },
--				],
--			}
--		: undefined;
-+	// Under HMR `vite serve` writes the app's output itself (`hmr/server/dev-output.ts`),
-+	// static copies included.
-+	const devOutput = hmrActive ? { platform, outDir: path.resolve(projectRoot, distOutputFolder) } : undefined;
+@@ -57,7 +57,8 @@ public class Cache {
+ 	private static final boolean DEFAULT_DISK_CACHE_ENABLED = true;
  
- 	// --env.legacyInterop: compile ns:interop/ns:native for runtimes without them.
- 	if (cliFlags.legacyInterop && isNativeESClassesEnabled(platform)) {
-@@ -310,10 +300,7 @@ export const baseConfig = ({ mode, flavor, dependencyConfigs }: { mode: string;
- 			...(devOptimizeDeps ? [nsDepScanUnresolvedPlugin()] : []),
- 			...(platform === 'android' ? [sbgClassNamesPlugin()] : []),
- 			// Copy static assets and fonts when present in project app root.
--			// Under HMR the dev output copies them, and the CLI restarts the app on
--			// its message; this plugin's serve half would answer the same change
--			// with a `full-reload`, i.e. a second restart.
--			...(staticCopyTargets.length && !hmrActive && !offlineFallbackBuild
-+			...(staticCopyTargets.length && !offlineFallbackBuild
- 				? viteStaticCopy({
- 						targets: staticCopyTargets,
- 						watch: { reloadPageOnChange: true },
-```
-
-**File**: `packages/vite/hmr/server/dev-output.spec.ts` (modified, +3/-54)
-```diff
-@@ -30,14 +30,9 @@ describe('createDevOutputWriter', () => {
- 			],
- 			files: () => files,
- 			send: (message) => sent.push(message),
--			warn: (message) => {
--				throw new Error(message);
--			},
--			debounceMs: 5,
- 			state,
- 			...overrides,
- 		});
--	const settle = () => new Promise((resolve) => setTimeout(resolve, 20));
+ 	private static Cache instance;
+-	private HashMap<String, Integer> mMemoryCacheUsage;
++	// Counts the owners displaying each bitmap, so it has to outlive the memory cache
++	private final HashMap<String, Integer> mMemoryCacheUsage = new HashMap<String, Integer>();
+ 	private LruCache<String, Bitmap> mMemoryCache;
+ 	private CacheParams mParams;
  
- 	beforeEach(() => {
- 		root = fs.mkdtempSync(path.join(os.tmpdir(), 'ns-dev-output-'));
-@@ -48,7 +43,7 @@ describe('createDevOutputWriter', () => {
- 		files = { 'bundle.mjs': 'boot', 'package.json': '{}' };
- 		write(path.join(assets, 'logo.png'), 'png');
- 		write(path.join(assets, 'img/nested.txt'), 'nested');
--		write(path.join(assets, '.DS_Store'), 'junk');
-+		write(path.join(assets, '.nomedia'), '');
- 	});
- 
- 	afterEach(() => {
-@@ -63,12 +58,12 @@ describe('createDevOutputWriter', () => {
- 		expect(read('package.json')).toBe('{}');
- 		expect(read('assets/logo.png')).toBe('png');
- 		expect(read('assets/img/nested.txt')).toBe('nested');
--		expect(exists('assets/.DS_Store')).toBe(false);
-+		expect(read('assets/.nomedia')).toBe('');
- 		expect(exists('bundle.mjs.map')).toBe(false);
- 		expect(exists('assets/removed.png')).toBe(false);
- 		expect(sent).toHaveLength(1);
- 		expect(sent[0]).toMatchObject({ buildType: 'initial', isHMR: false });
--		expect(sent[0].emittedFiles.sort()).toEqual(['assets/img/nested.txt', 'assets/logo.png', 'bundle.mjs', 'package.json']);
-+		expect(sent[0].emittedFiles.sort()).toEqual(['assets/.nomedia', 'assets/img/nested.txt', 'assets/logo.png', 'bundle.mjs', 'package.json']);
- 		expect(sent[0].removedFiles).toBeUndefined();
- 	});
- 
-@@ -90,52 +85,6 @@ describe('createDevOutputWriter', () => {
- 		expect(sent[1]).toMatchObject({ buildType: 'incremental', emittedFiles: ['bundle.mjs'], removedFiles: ['assets/logo.png'] });
- 	});
- 
--	it('keeps the copies current from watcher events, in one message per burst', async () => {
--		const output = writer();
--		write(path.join(assets, 'early.png'), 'early');
--		output.onFileEvent('add', path.join(assets, 'early.png'));
--		expect(exists('assets/early.png')).toBe(false);
--		output.sync();
--		sent = [];
--
--		write(path.join(assets, 'new.png'), 'new');
--		output.onFileEvent('add', path.join(assets, 'new.png'));
--		write(path.join(assets, 'logo.png'), 'png 2');
--		output.onFileEvent('change', path.join(assets, 'logo.png'));
--		fs.rmSync(path.join(assets, 'img/nested.txt'));
--		output.onFileEvent('unlink', path.join(assets, 'img/nested.txt'));
--		await settle();
--
--		expect(read('assets/new.png')).toBe('new');
--		expect(read('assets/logo.png')).toBe('png 2');
--		expect(exists('assets/img/nested.txt')).toBe(false);
--		expect(sent).toHaveLength(1);
--		expect(sent[0]).toMatchObject({ buildType: 'incremental', emittedFiles: ['assets/new.png', 'assets/logo.png'], removedFiles: ['assets/img/nested.txt'] });
--	});
--
--	it('ignores files outside the copied directories, dot files and saves that change nothing', async () => {
--		const output = writer();
--		output.sync();
--		sent = [];
--		write(path.join(root, 'app/app.ts'), 'code');
--		output.onFileEvent('change', path.join(root, 'app/app.ts'));
--		output.onFileEvent('change', path.join(assets, '.DS_Store'));
--		output.onFileEvent('change', path.join(assets, 'logo.png'));
--		await settle();
--		expect(sent).toEqual([]);
--	});
--
--	it('creates a copied directory that appears during the session', async () => {
--		const output = writer();
--		output.sync();
--		sent = [];
--		write(path.join(root, 'app/fonts/icons.ttf'), 'ttf');
--		output.onFileEvent('add', path.join(root, 'app/fonts/icons.ttf'));
--		await settle();
--		expect(read('fonts/icons.ttf')).toBe('ttf');
--		expect(sent[0].emittedFiles).toEqual(['fonts/icons.ttf']);
--	});
--
- 	it('deletes nothing in an output directory outside the project', () => {
- 		const outside = fs.mkdtempSync(path.join(os.tmpdir(), 'ns-dev-output-outside-'));
- 		try {
-```
-
-**File**: `packages/vite/hmr/server/dev-output.ts` (modified, +50/-77)
-```diff
-@@ -9,12 +9,13 @@ import { getApplicationAppComponent } from '../../helpers/app-components.js';
- import { buildDevApplication, createDevApplicationChunk, type DevApplicationChunk } from './dev-application-build.js';
- import { requestAppRestart } from './app-restart.js';
- import { OFFLINE_SNAPSHOT_DIR } from '../../runtime/dev-boot-loader.js';
-+import { createDevStaticCopy, type DevStaticCopySource } from './dev-static-copy.js';
- 
- /** How long the first sync waits for the boot graph warm-up before writing anyway. */
- const WARM_WAIT_CAP_MS = 30_000;
- 
- export interface DevOutputCopyDir {
--	/** Absolute source directory; it may not exist yet. */
-+	/** Absolute source directory, laid out as in a build's output; it may not exist. */
- 	dir: string;
- 	/** Output-relative destination directory. */
- 	dest: string;
-@@ -24,16 +25,17 @@ export interface DevOutputOptions {
- 	platform: string;
- 	/** The directory the CLI copies into the app (`build.outDir`). */
- 	outDir: string;
--	copyDirs: DevOutputCopyDir[];
-+	/** The static copies the build runs, copied into the output too. */
-+	staticCopy?: DevStaticCopySource;
- }
- 
--export interface DevOutputWriterOptions extends Omit<DevOutputOptions, 'platform'> {
-+export interface DevOutputWriterOptions {
- 	root: string;
-+	outDir: string;
-+	copyDirs: DevOutputCopyDir[];
- 	/** Generated files by output-relative path, read on every sync. */
- 	files: () => Record<string, string | Uint8Array>;
- 	send?: (message: CliBuildMessage) => void;
--	warn: (message: string) => void;
--	debounceMs?: number;
- 	state?: DevOutputProcessState;
- }
- 
-@@ -52,19 +54,15 @@ export interface DevOutputWriter {
- 	 * afterwards only what changed. True when it sent the CLI a message.
+@@ -94,8 +95,9 @@ public static Cache getInstance(CacheParams cacheParams) {
+ 	 *
+ 	 * @param cacheParams The cache parameters to initialize the cache
  	 */
- 	sync(): boolean;
--	/** A watcher event; ignored until the first {@link DevOutputWriter.sync}. */
--	onFileEvent(event: 'add' | 'change' | 'unlink', file: string): void;
- }
+-	private void init(CacheParams cacheParams) {
++	private synchronized void init(CacheParams cacheParams) {
+ 		clearCache();
++		mMemoryCache = null;
+ 		if (mReusableBitmaps != null) {
+ 			mReusableBitmaps.clear();
+ 			mReusableBitmaps = null;
+@@ -123,7 +125,6 @@ private void init(CacheParams cacheParams) {
+ 					Collections.synchronizedSet(new HashSet<SoftReference<Bitmap>>());
+ 			}
  
--const toPosix = (value: string) => value.split(path.sep).join('/');
--
- function isInside(parent: string, child: string): boolean {
- 	const relative = path.relative(parent, child);
- 	return !!relative && !relative.startsWith('..') && !path.isAbsolute(relative);
- }
+-			mMemoryCacheUsage = new HashMap<String, Integer>();
+ 			mMemoryCache = new LruCache<String, Bitmap>(mParams.memCacheSize) {
  
--/** Output-relative posix paths of the files under `dir`, without dot-named entries unless `dot`. */
--function listFiles(dir: string, dot = false): string[] {
-+/** Output-relative posix paths of the files under `dir`. */
-+function listFiles(dir: string): string[] {
- 	const out: string[] = [];
- 	const walk = (current: string, relative: string) => {
- 		let entries: fs.Dirent[];
-@@ -74,7 +72,6 @@ function listFiles(dir: string, dot = false): string[] {
+ 				/**
+@@ -159,7 +160,7 @@ protected int sizeOf(String key, Bitmap value) {
+ 	 * @param data  Unique identifier for the bitmap to store
+ 	 * @param value The bitmap drawable to store
+ 	 */
+-	public void addBitmapToCache(String data, Bitmap value) {
++	public synchronized void addBitmapToCache(String data, Bitmap value) {
+ 		if (data == null || value == null) {
  			return;
  		}
- 		for (const entry of entries) {
--			if (!dot && entry.name.startsWith('.')) continue;
- 			const rel = relative ? `${relative}/${entry.name}` : entry.name;
- 			if (entry.isDirectory()) walk(path.join(current, entry.name), rel);
- 			else out.push(rel);
-@@ -97,35 +94,12 @@ function writeIfChanged(file: string, content: string | Uint8Array): boolean {
+@@ -185,7 +186,7 @@ public void addBitmapToCache(String data, Bitmap value) {
+ 	 * @param data Unique identifier for which item to get
+ 	 * @return The bitmap if found in cache, null otherwise
+ 	 */
+-	public Bitmap getBitmapFromMemCache(String data) {
++	public synchronized Bitmap getBitmapFromMemCache(String data) {
+ 		Bitmap memValue = null;
  
- export function createDevOutputWriter(options: DevOutputWriterOptions): DevOutputWriter {
- 	const state = options.state ?? processState;
--	const debounceMs = options.debounceMs ?? 100;
- 	// Deleting files the sources no longer have is only safe in a directory
- 	// this project owns, as Vite's `emptyOutDir` decides for builds.
- 	const mayDelete = isInside(options.root, options.outDir);
--	let ready = false;
--	const pending = new Set<string>();
--	let flushTimer: ReturnType<typeof setTimeout> | undefined;
+ 		if (mMemoryCache != null) {
+@@ -203,7 +204,7 @@ public Bitmap getBitmapFromMemCache(String data) {
+ 		return memValue;
+ 	}
  
- 	const send = (message: CliBuildMessage) => options.send?.(message);
+-	public void reduceDisplayedCounter(String uri) {
++	public synchronized void reduceDisplayedCounter(String uri) {
+ 		if (mMemoryCache != null) {
+ 			Integer count = mMemoryCacheUsage.get(uri);
+ 			if (count != null) {
+@@ -220,7 +221,7 @@ public void reduceDisplayedCounter(String uri) {
+ 	 * @param options - BitmapFactory.Options with out* options populated
+ 	 * @return Bitmap that case be used for inBitmap
+ 	 */
+-	protected Bitmap getBitmapFromReusableSet(BitmapFactory.Options options) {
++	protected synchronized Bitmap getBitmapFromReusableSet(BitmapFactory.Options options) {
+ 		//BEGIN_INCLUDE(get_bitmap_from_reusable_set)
+ 		Bitmap bitmap = null;
  
--	const copyTarget = (file: string): string | undefined => {
--		for (const { dir, dest } of options.copyDirs) {
--			if (!isInside(dir, file)) continue;
--			const relative = toPosix(path.relative(dir, file));
--			if (relative.split('/').some((segment) => segment.startsWith('.'))) return undefined;
--			return path.posix.join(dest, relative);
+@@ -254,22 +255,16 @@ protected Bitmap getBitmapFromReusableSet(BitmapFactory.Options options) {
+ 	}
+ 
+ 	/**
+-	 * Clears both the memory and disk cache associated with this Cache object. Note that
+-	 * this includes disk access so this should not be executed on the main/UI thread.
++	 * Empties the memory cache, which stays usable. {@link Worker#clearCache()} calls this from a
++	 * background thread, possibly after {@link Cache#getInstance(CacheParams)} set up a new one.
+ 	 */
+-	public void clearCache() {
++	public synchronized void clearCache() {
+ 		if (mMemoryCache != null) {
+ 			mMemoryCache.evictAll();
+ 			if (Worker.debuggable > 0) {
+ 				Log.v(TAG, "Memory cache cleared");
+ 			}
+ 		}
+-		if (mMemoryCacheUsage != null) {
+-			mMemoryCacheUsage.clear();
 -		}
--		return undefined;
--	};
 -
--	const flush = () => {
--		flushTimer = undefined;
--		const emitted: string[] = [];
--		const removed: string[] = [];
--		for (const rel of pending) (fs.existsSync(path.join(options.outDir, rel)) ? emitted : removed).push(rel);
--		pending.clear();
--		if (emitted.length || removed.length) send(cliBuildMessage(emitted, 'incremental', removed));
--	};
--
- 	return {
- 		sync() {
- 			const desired = new Set<string>();
-@@ -143,13 +117,12 @@ export function createDevOutputWriter(options: DevOutputWriterOptions): DevOutpu
- 			}
- 			const removed: string[] = [];
- 			if (mayDelete) {
--				for (const rel of listFiles(options.outDir, true)) {
-+				for (const rel of listFiles(options.outDir)) {
- 					if (desired.has(rel) || rel.startsWith(`${OFFLINE_SNAPSHOT_DIR}/`)) continue;
- 					fs.rmSync(path.join(options.outDir, rel), { force: true });
- 					removed.push(rel);
- 				}
- 			}
--			ready = true;
- 			if (!state.initialSent) {
- 				state.initialSent = true;
- 				send(cliBuildMessage([...desired], 'initial'));
-@@ -159,26 +132,6 @@ export function createDevOutput
+-		mMemoryCacheUsage = null;
+-		mMemoryCache = null;
+ 	}
+ 
+ 	/**
 ```
 
-**File**: `packages/vite/hmr/server/dev-static-copy.spec.ts` (added, +119/-0)
+**File**: `packages/ui-mobile-base/native-build-state.json` (modified, +2/-2)
 ```diff
-@@ -0,0 +1,119 @@
-+import fs from 'node:fs';
-+import os from 'node:os';
-+import path from 'node:path';
-+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-+import { createServer, type Plugin, type PluginOption, type ViteDevServer } from 'vite';
-+import { viteStaticCopy } from 'vite-plugin-static-copy';
-+import type { CliBuildMessage } from '../../helpers/ns-cli-plugins.js';
-+import { createDevOutputWriter } from './dev-output.js';
-+import { createDevStaticCopy, nsDevStaticCopyPlugin, type DevStaticCopySource } from './dev-static-copy.js';
-+
-+describe('dev static copies', () => {
-+	let workspace: string;
-+	let root: string;
-+	let shared: string;
-+	let staged: string;
-+	let errors: string[];
-+
-+	const write = (file: string, content: string) => {
-+		fs.mkdirSync(path.dirname(file), { recursive: true });
-+		fs.writeFileSync(file, content);
-+	};
-+	const listed = (dir: string) =>
-+		fs.existsSync(dir)
-+			? (fs.readdirSync(dir, { recursive: true, withFileTypes: true }) as fs.Dirent[])
-+					.filter((entry) => entry.isFile())
-+					.map((entry) => path.relative(dir, path.join(entry.parentPath, entry.name)).split(path.sep).join('/'))
-+					.sort()
-+			: [];
-+	const sharedTargets = () => [
-+		{ src: `${shared}/fonts/**/*`, dest: 'fonts', rename: { stripBase: 3 } },
-+		{ src: `${shared}/images/**/*`, dest: 'assets/images', rename: { stripBase: 3 } },
-+	];
-+	const collect = async (plugins: PluginOption[]) => {
-+		const source: DevStaticCopySource = { plugins: [] };
-+		await (nsDevStaticCopyPlugin(source).config as (config: { plugins: PluginOption[] }) => Promise<void>)({ plugins });
-+		return source;
-+	};
-+	const copier = (source: DevStaticCopySource) => createDevStaticCopy({ plugins: () => source.plugins, root, mode: 'development', dir: staged, error: (message) => errors.push(message) });
-+
-+	beforeEach(() => {
-+		workspace = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'ns-dev-static-copy-')));
-+		root = path.join(workspace, 'apps/app');
-+		shared = path.join(workspace, 'libs/shared-assets');
-+		staged = path.join(root, 'node_modules/.vite/ios/ns-static-copy');
-+		errors = [];
-+		write(path.join(root, 'package.json'), '{"name":"app","private":true}');
-+		write(path.join(shared, 'fonts/icons.ttf'), 'ttf');
-+		write(path.join(shared, 'images/logo.png'), 'png');
-+	});
-+
-+	afterEach(() => {
-+		fs.rmSync(workspace, { recursive: true, force: true });
-+	});
-+
-+	it("writes a config's viteStaticCopy targets outside the app root into the dev output", async () => {
-+		const other: Plugin = { name: 'other', apply: 'build', writeBundle: () => write(path.join(staged, 'other.txt'), 'x') };
-+		const source = await collect([other, [Promise.resolve(viteStaticCopy({ targets: sharedTargets() }))]]);
-+		expect(source.plugins.map((plugin) => plugin.name)).toEqual(['vite-plugin-static-copy:build']);
-+
-+		expect(await copier(source).run()).toBe(true);
-+		expect(listed(staged)).toEqual(['assets/images/logo.png', 'fonts/icons.ttf']);
-+
-+		const outDir = path.join(root, '.ns-vite-build/ios');
-+		const sent: CliBuildMessage[] = [];
-+		createDevOutputWriter({ root, outDir, copyDirs: [{ dir: staged, dest: '' }], files: () => ({ 'bundle.mjs': 'boot' }), send: (message) => sent.push(message), state: { initialSent: false } }).sync();
-+		expect(fs.readFileSync(path.join(outDir, 'fonts/icons.ttf'), 'utf8')).toBe('ttf');
-+		expect(sent[0].emittedFiles.sort()).toEqual(['assets/images/logo.png', 'bundle.mjs', 'fonts/icons.ttf']);
-+		expect(errors).toEqual([]);
-+	});
-+
-+	it('copies again with the current sources, and keeps the last good copy when one fails', async () => {
-+		const copy = copier(await collect([viteStaticCopy({ targets: sharedTargets() })]));
-+		await copy.run();
-+		write(path.join(shared, 'fonts/icons.ttf'), 'ttf 2');
-+		fs.rmSync(path.join(shared, 'images/logo.png'));
-+		write(path.join(shared, 'images/banner.png'), 'banner');
-+		expect(await copy.run()).toBe(true);
-+		expect(listed(staged)).toEqual(['assets/images/banner.png', 'fonts/icons.ttf']);
-+		expect(fs.readFileSync(path.join(staged, 'fonts/icons.ttf'), 'utf8')).toBe('ttf 2');
-+
-+		fs.rmSync(path.join(shared, 'images'), { recursive: true });
-+		expect(await copy.run()).toBe(false);
-+		expect(errors).toEqual([expect.stringContaining('No file was found to copy')]);
-+		expect(listed(staged)).toEqual(['assets/images/banner.png', 'fonts/icons.ttf']);
-+	});
-+
-+	it('leaves an empty copy without static-copy plugins', async () => {
-+		expect(await copier(await collect([])).run()).toBe(true);
-+		expect(listed(staged)).toEqual([]);
-+	});
-+
-+	describe('serve half', () => {
-+		let server: ViteDevServer | undefined;
-+
-+		afterEach(async () => {
-+			await server?.close();
-+			server = undefined;
-+		});
-+
-+		it('turns the reload for a changed source into onChange instead of sending it to the device', async () => {
-+			const plugins = viteStaticCopy({ targets: sharedTargets(), watch: { reloadPageOnChange: true } });
-+			const source: DevStaticCopySource = { plugins
-```
-
-**File**: `packages/vite/hmr/server/dev-static-copy.ts` (added, +158/-0)
-```diff
-@@ -0,0 +1,158 @@
-+import { build, type Plugin, type PluginOption, type ViteDevServer } from 'vite';
-+import fs from 'node:fs';
-+
-+/** The two plugins `viteStaticCopy()` from `vite-plugin-static-copy` returns. */
-+const STATIC_COPY_BUILD = 'vite-plugin-static-copy:build';
-+const STATIC_COPY_SERVE = 'vite-plugin-static-copy:serve';
-+
-+const COPY_ENTRY = 'virtual:ns-static-copy-entry';
-+const RESOLVED_COPY_ENTRY = `\0${COPY_ENTRY}`;
-+
-+/** The app config's static copies, as {@link nsDevStaticCopyPlugin} finds them. */
-+export interface DevStaticCopySource {
-+	/** The build halves of every `viteStaticCopy()` in the config. */
-+	plugins: Plugin[];
-+	/** Called when a copy source changes. */
-+	onChange?: () => void;
-+}
-+
-+async function flattenPlugins(options: readonly PluginOption[] | undefined): Promise<Plugin[]> {
-+	const plugins: Plugin[] = [];
-+	const visit = async (option: PluginOption): Promise<void> => {
-+		const value = await option;
-+		if (Array.isArray(value)) {
-+			for (const item of value) await visit(item);
-+		} else if (value) {
-+			plugins.push(value as Plugin);
-+		}
-+	};
-+	for (const option of options ?? []) await visit(option);
-+	return plugins;
-+}
-+
-+const isFullReload = (payload: unknown) => !!payload && typeof payload === 'object' && (payload as { type?: unknown }).type === 'full-reload';
-+
-+const routed = new WeakSet<Plugin>();
-+
-+/**
-+ * Hands the serve half's `full-reload`, which it sends when a copy source
-+ * changes, to `onChange` instead of the device: the app restarts once the
-+ * changed copy is synced, and a reload ahead of that would run without it.
-+ */
-+function routeReloads(plugin: Plugin, onChange: () => void): void {
-+	const hook = plugin.configureServer;
-+	if (!hook || routed.has(plugin)) return;
-+	routed.add(plugin);
-+	const handler = typeof hook === 'function' ? hook : hook.handler;
-+	const wrapped = function (this: ThisParameterType<typeof handler>, server: ViteDevServer) {
-+		const ws = Object.create(server.ws, {
-+			send: {
-+				value: (...args: unknown[]) => {
-+					if (isFullReload(args[0])) onChange();
-+					else (server.ws.send as (...args: unknown[]) => void)(...args);
-+				},
-+			},
-+		});
-+		return handler.call(this, Object.create(server, { ws: { value: ws } }));
-+	};
-+	plugin.configureServer = typeof hook === 'function' ? wrapped : { ...hook, handler: wrapped };
-+}
-+
-+/**
-+ * Finds the `viteStaticCopy()` plugins of an HMR session's config, whose
-+ * build halves Vite leaves out of `vite serve`, so the dev output can run
-+ * them (`createDevStaticCopy`).
-+ */
-+export function nsDevStaticCopyPlugin(source: DevStaticCopySource): Plugin {
-+	return {
-+		name: 'ns-dev-static-copy',
-+		apply: 'serve',
-+		async config(config) {
-+			const plugins = await flattenPlugins(config.plugins);
-+			source.plugins = plugins.filter((plugin) => plugin.name === STATIC_COPY_BUILD);
-+			for (const plugin of plugins) {
-+				if (plugin.name === STATIC_COPY_SERVE) routeReloads(plugin, () => source.onChange?.());
-+			}
-+		},
-+	};
-+}
-+
-+/** Restricts a build to its copy plugins: it bundles no module and writes none. */
-+function copyOnlyPlugin(): Plugin {
-+	return {
-+		name: 'ns-static-copy-only',
-+		resolveId: (id) => (id === COPY_ENTRY ? RESOLVED_COPY_ENTRY : null),
-+		load: (id) => (id === RESOLVED_COPY_ENTRY ? '' : null),
-+		generateBundle(_options, bundle) {
-+			for (const file of Object.keys(bundle)) delete bundle[file];
-+		},
-+	};
-+}
-+
-+/** Runs the build halves of `viteStaticCopy()` plugins as `vite build` does, with `outDir` as the build's output. */
-+export async function runStaticCopies(plugins: Plugin[], options: { root: string; mode: string; outDir: string }): Promise<void> {
-+	await build({
-+		configFile: false,
-+		root: options.root,
-+		mode: options.mode,
-+		logLevel: 'warn',
-+		clearScreen: false,
-+		publicDir: false,
-+		plugins: [copyOnlyPlugin(), ...plugins],
-+		build: {
-+			outDir: options.outDir,
-+			emptyOutDir: false,
-+			write: true,
-+			minify: false,
-+			sourcemap: false,
-+			reportCompressedSize: false,
-+			rolldownOptions: { input: COPY_ENTRY },
-+		},
-+	});
-+}
-+
-+export interface DevStaticCopy {
-+	/** The output of the last successful copy, laid out as in a build's output. */
-+	readonly dir: string;
-+	/** Copies again, after any copy in flight; resolves whether it succeeded. */
-+	run(): Promise<boolean>;
-+}
-+
-+export interface DevStaticCopyOptions {
-+	plugins: () => Plugin[];
-+	root: string;
-+	mode: string;
-+	dir: string;
-+	error: (message: string) => void;
-+}
-+
-+/** Keeps `dir` holding what the static copies write; a failed copy leaves the last good one. */
-+export function createDevStaticCopy(options: DevStaticCopyOptions): DevStaticCopy {
-+	const next = `${options.dir}.next`;
-+	let queue: Promise<unknown> = Promise.resolve();
-+
-+	const copy = async (): Promise<boolean> => {
-+		fs.rmSync(next, { recursive: true, force: true });
-+		fs.mkdirSync(next, { recursive: true });
-+		try {
-+			const plugins = options.plugins();
-+			if (plugins.length) await runStaticCopi
-```
-
-**File**: `packages/vite/hmr/server/index.ts` (modified, +3/-1)
-```diff
-@@ -1,6 +1,7 @@
- import type { NsDevPlatform } from '../shared/runtime/browser-runtime-contract.js';
- import { nsHmrClientVitePlugin, nsViteClientPlugin } from './vite-plugin.js';
- import { nsDevApplicationHotUpdatePlugin, type DevOutputOptions } from './dev-output.js';
-+import { nsDevStaticCopyPlugin, type DevStaticCopySource } from './dev-static-copy.js';
- import { nsImportMapPlugin } from './import-map-route.js';
- import { nsAppRestartPlugin } from './app-restart.js';
- import { nsAppCssModulePlugins } from './app-css-module.js';
-@@ -19,5 +20,6 @@ export function getHMRPlugins(opts: { platform: NsDevPlatform; flavor: string; v
- 	// The app CSS hot-update hook ahead of `nsRerunPlugin`'s: both are `post`,
- 	// and the update gate must record the stylesheet's modules, not the ones a
- 	// framework hook swapped in.
--	return [nsViteClientPlugin(), nsHmrClientVitePlugin(opts), nsImportMapPlugin(opts), nsPreBundleWatchPlugin(), nsPreBundleEpochPlugin(), opts.platform === 'android' ? nsDevApplicationHotUpdatePlugin() : undefined, nsAppRestartPlugin(), ...nsAppCssModulePlugins({ platform: opts.platform }), nsRerunPlugin(opts), nsEntryBoundaryPlugin(opts), nsModuleRequirePlugin()].filter((plugin) => !!plugin);
-+	const staticCopy: DevStaticCopySource = { plugins: [] };
-+	return [nsViteClientPlugin(), nsDevStaticCopyPlugin(staticCopy), nsHmrClientVitePlugin({ ...opts, devOutput: { ...opts.devOutput, staticCopy } }), nsImportMapPlugin(opts), nsPreBundleWatchPlugin(), nsPreBundleEpochPlugin(), opts.platform === 'android' ? nsDevApplicationHotUpdatePlugin() : undefined, nsAppRestartPlugin(), ...nsAppCssModulePlugins({ platform: opts.platform }), nsRerunPlugin(opts), nsEntryBoundaryPlugin(opts), nsModuleRequirePlugin()].filter((plugin) => !!plugin);
+@@ -5,7 +5,7 @@
+ 		"artifactHash": "sha256:0ff6f0eff63c238f9441e473745f5e11380aeaf82f7e1601c25096b6d8acca6b"
+ 	},
+ 	"android": {
+-		"sourceHash": "sha256:922c71a2db3203620f7ab43a12415fa127b44dc9eff23f4327734fb179356af1",
+-		"artifactHash": "sha256:f99db4b6269c24cc58c7e31f790406614e1826b6dcd9384b29c5a8d669832994"
++		"sourceHash": "sha256:ef84a3411183617db9114bda81cf047ebed5a3c4d33ce42fa40821318e3e1445",
++		"artifactHash": "sha256:23d5900fe031b0590f45879f74753e1571f6ea102eeda8da482f41983a851c71"
+ 	}
  }
+```
+
+---
+
+### Incident Patch 2: `02ad867b` (2026-12-18)
+**Commit Message**: fix(vite): sync an emptied assets or fonts folder (#11821)
+
+vite-plugin-static-copy fails a copy when one of its targets matches no
+file. The app's assets and fonts share one copy, so once app/assets was
+empty no copy succeeded: the HMR dev output kept syncing the last good
+copy, with the deleted file in it, and stopped syncing font changes; a
+vite build of an app with an empty assets folder failed outright.
+
+The default copy is now silent, which matches nothing without failing.
+It also drops the plugin's own log lines for that copy.
+
+**File**: `packages/vite/configuration/base-static-copy.spec.ts` (modified, +13/-0)
+```diff
+@@ -51,4 +51,17 @@ describe('HMR static copies', () => {
+ 		expect(fs.readFileSync(copy.files().get('fonts/icons.ttf')!, 'utf8')).toBe('ttf');
+ 		expect(fs.readFileSync(copy.files().get('assets/images/logo.png')!, 'utf8')).toBe('png');
+ 	});
++
++	it('copies nothing from an assets folder that became empty, and still copies the fonts', async () => {
++		const builds = ((plugins as unknown[]).flat(Infinity) as Plugin[]).filter((plugin) => plugin?.name === 'vite-plugin-static-copy:build');
++		const errors: string[] = [];
++		const copy = createDevStaticCopy({ plugins: () => builds, root, mode: 'development', dir: path.join(root, 'node_modules/.vite/ios/ns-static-copy-empty'), error: (message) => errors.push(message) });
++		await copy.run();
++		fs.rmSync(path.join(root, 'src/assets/images'), { recursive: true });
++		fs.writeFileSync(path.join(root, 'src/fonts/icons.ttf'), 'ttf 2');
++		await copy.run();
++		expect(errors).toEqual([]);
++		expect([...copy.files().keys()]).toEqual(['fonts/icons.ttf']);
++		expect(fs.readFileSync(copy.files().get('fonts/icons.ttf')!, 'utf8')).toBe('ttf 2');
++	});
+ });
+```
+
+**File**: `packages/vite/configuration/base.ts` (modified, +3/-0)
+```diff
+@@ -311,6 +311,9 @@ export const baseConfig = ({ mode, flavor, dependencyConfigs, offlineFallback }:
+ 			...(staticCopyTargets.length
+ 				? viteStaticCopy({
+ 						targets: staticCopyTargets,
++						// The folders are optional: one that is or becomes empty copies
++						// nothing, where the plugin would fail every target's copy.
++						silent: true,
+ 						watch: { reloadPageOnChange: true },
+ 					})
+ 				: []),
+```
+
+---
+
+### Incident Patch 3: `d6eb4a91` (2026-12-20)
+**Commit Message**: fix(core): stop leaking and spinning animations on detached views (#11783)
+
+* fix(core): stop leaking and spinning animations on detached views
+
+Every Animation is now registered with each of its targets when it
+plays and removed when it ends. Before, only animations created through
+View.createAnimation were tracked:
+- `new Animation()`, TouchManager, RootLayout and KeyframeAnimation never
+  registered theirs;
+- iOS never removed any.
+
+A target without a native view no longer settles the promise. The
+animation is pending and starts when every target has one, on the next
+`loaded`, as CSS animations do on the web. On Android a detached view
+used to resolve synchronously inside play(), so a
+`.then(() => animate())` loop on a disposed view spun and leaked until
+the app ran out of memory.
+
+A loaded target that can never have a native view, such as a
+ProxyViewContainer, and an animation with nothing to animate both
+resolve on a later macrotask instead.
+
+Tearing down a view now stops its running animations at their end
+values. Before, Android let the AnimatorSet finish on the detached view.
+If starting the native animation throws, the animation no longer stays
+registered and playing.
+
+iOS
+
+**File**: `apps/automated/src/ui/animation/animation-tests.ts` (modified, +127/-0)
+```diff
+@@ -628,6 +628,133 @@ export function test_PlayPromiseIsRejectedWhenAnimationIsCancelled(done) {
+ 	animation.cancel();
+ }
+ 
++export function test_AnimateOnViewWithoutNativeView_StartsWhenLoaded(done) {
++	const label = new Label();
++	label.text = 'label';
++	let settled = false;
++
++	label
++		.animate({ opacity: 0.5, duration: 5 })
++		.then(() => {
++			settled = true;
++			TKUnit.assert(label.isLoaded, 'Animation should only finish once the view is loaded.');
++			TKUnit.assertEqual(label.opacity, 0.5, 'label.opacity');
++			done();
++		})
++		.catch(done);
++
++	setTimeout(() => {
++		try {
++			TKUnit.assertFalse(settled, 'Animation should wait for the view to be loaded.');
++			const stackLayout = new StackLayout();
++			stackLayout.addChild(label);
++			helper.getCurrentPage().content = stackLayout;
++		} catch (e) {
++			done(e);
++		}
++	}, 50);
++}
++
++export function test_TearDownStopsRunningAnimationAtEndValues() {
++	const label = prepareTest();
++	const animation = label.createAnimation({ opacity: 0.2, translate: { x: 30, y: 40 }, duration: 5000 });
++	animation.play().catch(() => {});
++
++	(<StackLayout>label.parent).removeChild(label);
++
++	TKUnit.assertFalse(animation.isPlaying, 'animation.isPlaying');
++	TKUnit.assertEqual(label.opacity, 0.2, 'label.opacity');
++	TKUnit.assertEqual(label.translateX, 30, 'label.translateX');
++	TKUnit.assertEqual(label.translateY, 40, 'label.translateY');
++}
++
++export function test_AnimationLoopStopsWhenViewIsTornDown(done) {
++	const label = prepareTest();
++	let iterations = 0;
++	const loop = (up: boolean) => {
++		iterations++;
++		label
++			.animate({ scale: up ? { x: 1.5, y: 1.5 } : { x: 1, y: 1 }, duration: 20 })
++			.then(() => loop(!up))
++			.catch(() => {});
++	};
++	loop(true);
++
++	setTimeout(() => {
++		(<StackLayout>label.parent).removeChild(label);
++		const iterationsAtTearDown = iterations;
++		setTimeout(() => {
++			try {
++				TKUnit.assert(iterations - iterationsAtTearDown <= 1, `Loop kept running after tear down: ${iterations - iterationsAtTearDown} iterations`);
++				done();
++			} catch (e) {
++				done(e);
++			}
++		}, 200);
++	}, 100);
++}
++
++export function test_AnimationCanBePlayedAgainAfterCancel(done) {
++	const label = prepareTest();
++	const animation = label.createAnimation({ opacity: 0.3, duration: 1000 });
++
++	animation.play().catch(() => {});
++	animation.cancel();
++	TKUnit.assertFalse(animation.isPlaying, 'animation.isPlaying after cancel');
++
++	animation
++		.play()
++		.then(() => {
++			TKUnit.assertEqual(label.opacity, 0.3, 'label.opacity');
++			done();
++		})
++		.catch(done);
++}
++
++export function test_PlaySequentiallyResolvesAfterTheLastStep(done) {
++	const label = prepareTest();
++	const animation = new Animation(
++		[
++			{ target: label, opacity: 0.4, duration: 50 },
++			{ target: label, translate: { x: 60, y: 0 }, duration: 50 },
++			{ target: label, backgroundColor: new Color('red'), duration: 50 },
++		],
++		true,
++	);
++
++	animation
++		.play()
++		.then(() => {
++			TKUnit.assertEqual(label.opacity, 0.4, 'label.opacity');
++			TKUnit.assertEqual(label.translateX, 60, 'label.translateX');
++			TKUnit.assert((<Color>label.backgroundColor).equals(new Color('red')), 'label.backgroundColor');
++			TKUnit.assertFalse(animation.isPlaying, 'animation.isPlaying');
++			done();
++		})
++		.catch(done);
++}
++
++export function test_PlaySequentiallyResolvesOnAViewWithBoxShadow(done) {
++	const label = prepareTest();
++	label.style.boxShadow = '0 2 4 rgba(0, 0, 0, 0.5)';
++	const animation = new Animation(
++		[
++			{ target: label, opacity: 0.4, duration: 50 },
++			{ target: label, translate: { x: 60, y: 0 }, duration: 50 },
++		],
++		true,
++	);
++
++	animation
++		.play()
++		.then(() => {
++			TKUnit.assertEqual(label.opacity, 0.4, 'label.opacity');
++			TKUnit.assertEqual(label.translateX, 60, 'label.translateX');
++			done();
++		})
++		.catch(done);
++}
++
+ function assertIOSNativeTransformIsCorrect(view: View) {
+ 	if (__APPLE__) {
+ 		const errorMessage = (<any>require('@nativescript/core/ui/animation'))._getTransformMismatchErrorMessage(view);
+```
+
+**File**: `packages/core/ui/animation/animation-common.spec.ts` (added, +342/-0)
+```diff
+@@ -0,0 +1,342 @@
++import { afterEach, describe, expect, it, vi } from 'vitest';
++import { AnimationBase } from './animation-common';
++
++class FakeTarget {
++	nativeViewProtected: any = null;
++	isLoaded = false;
++	animations = new Set<AnimationBase>();
++	private listeners = new Map<string, Set<() => void>>();
++
++	on(event: string, listener: () => void) {
++		if (!this.listeners.has(event)) {
++			this.listeners.set(event, new Set());
++		}
++		this.listeners.get(event).add(listener);
++	}
++
++	off(event: string, listener: () => void) {
++		this.listeners.get(event)?.delete(listener);
++	}
++
++	listenerCount(event: string) {
++		return this.listeners.get(event)?.size ?? 0;
++	}
++
++	load(nativeView: any = {}) {
++		this.nativeViewProtected = nativeView;
++		this.isLoaded = true;
++		Array.from(this.listeners.get('loaded') ?? []).forEach((listener) => listener());
++	}
++
++	_addAnimation(animation: AnimationBase) {
++		this.animations.add(animation);
++	}
++
++	_removeAnimation(animation: AnimationBase) {
++		return this.animations.delete(animation);
++	}
++}
++
++class FakeAnimation extends AnimationBase {
++	started = 0;
++	cancelledNative = 0;
++	endedNative = 0;
++	startError: Error;
++
++	_resolveAnimationCurve(curve: any) {
++		return curve;
++	}
++
++	protected _startNative() {
++		if (this.startError) {
++			throw this.startError;
++		}
++		this.started++;
++	}
++
++	protected _cancelNative() {
++		this.cancelledNative++;
++		this._settleCancelled();
++	}
++
++	protected _endNative() {
++		this.endedNative++;
++		this._settleCancelled();
++	}
++
++	finish() {
++		this._resolveAnimationFinishedPromise();
++	}
++}
++
++function attachedTarget() {
++	const target = new FakeTarget();
++	target.nativeViewProtected = {};
++	target.isLoaded = true;
++
++	return target;
++}
++
++function animationOf(...targets: FakeTarget[]) {
++	return new FakeAnimation(targets.map((target) => ({ target: <any>target, opacity: 0 })));
++}
++
++function settled(promise: Promise<void>) {
++	let state = 'pending';
++	promise.then(
++		() => (state = 'resolved'),
++		() => (state = 'rejected'),
++	);
++
++	return async () => {
++		await new Promise((resolve) => setTimeout(resolve));
++
++		return state;
++	};
++}
++
++describe('AnimationBase lifecycle', () => {
++	afterEach(() => {
++		vi.unstubAllGlobals();
++	});
++
++	it('starts at once and registers with its target when the target has a native view', async () => {
++		const target = attachedTarget();
++		const animation = animationOf(target);
++
++		const state = settled(animation.play());
++
++		expect(animation.started).toBe(1);
++		expect(target.animations.has(animation)).toBe(true);
++
++		animation.finish();
++
++		expect(await state()).toBe('resolved');
++		expect(animation.isPlaying).toBe(false);
++		expect(target.animations.has(animation)).toBe(false);
++	});
++
++	it('stays pending until a target without a native view is loaded', async () => {
++		const target = new FakeTarget();
++		const animation = animationOf(target);
++
++		const state = settled(animation.play());
++
++		expect(animation.started).toBe(0);
++		expect(animation.isPlaying).toBe(true);
++		expect(animation._isPending).toBe(true);
++		expect(await state()).toBe('pending');
++
++		target.load();
++
++		expect(animation.started).toBe(1);
++		expect(animation._isPending).toBe(false);
++		expect(target.listenerCount('loaded')).toBe(0);
++	});
++
++	it('waits for every target to have a native view', () => {
++		const first = new FakeTarget();
++		const second = new FakeTarget();
++		const animation = animationOf(first, second);
++
++		animation.play();
++		first.load();
++
++		expect(animation.started).toBe(0);
++
++		second.load();
++
++		expect(animation.started).toBe(1);
++	});
++
++	it('rejects a second play while pending', async () => {
++		const animation = animationOf(new FakeTarget());
++
++		animation.play();
++
++		await expect(animation.play()).rejects.toBe('Animation is already playing.');
++	});
++
++	it('stops waiting and unregisters when cancelled while pending', () => {
++		const target = new FakeTarget();
++		const animation = animationOf(target);
++
++		animation.play();
++		animation.cancel();
++
++		expect(animation.isPlaying).toBe(false);
++		expect(animation.cancelledNative).toBe(0);
++		expect(target.listenerCount('loaded')).toBe(0);
++		expect(target.animations.has(animation)).toBe(false);
++
++		target.load();
++
++		expect(animation.started).toBe(0);
++	});
++
++	it('leaves the promise pending on cancel on iOS', async () => {
++		const animation = animationOf(attachedTarget());
++
++		const state = settled(animation.play());
++		animation.cancel();
++
++		expect(animation.cancelledNative).toBe(1);
++		expect(animation.isPlaying).toBe(false);
++		expect(await state()).toBe('pending');
++	});
++
++	it('resolves the promise on cancel on Android', async () => {
++		vi.stubGlobal('__ANDROID__', true);
++		const animation = animationOf(attachedTarget());
++
++		const state = settled(animation.play());
++		animation.cancel();
++
++		expect(await state()).toBe('resolved');
++	});
++
++	it('can be played again after a cancel', () => {
++		const animation = animationOf(at
+```
+
+**File**: `packages/core/ui/animation/animation-common.ts` (modified, +152/-3)
+```diff
+@@ -2,6 +2,7 @@
+ import { Point3D } from './animation-types';
+ import { AnimationDefinition, AnimationPromise as AnimationPromiseDefinition, Pair } from './animation-shared';
+ import { PropertyAnimation } from './animation-shared';
++import type { View } from '../core/view';
+ import { Color } from '../../color';
+ import { Trace } from '../../trace';
+ import { PercentLength } from '../styling/length-shared';
+@@ -24,6 +25,9 @@ export abstract class AnimationBase {
+ 	private _isPlaying: boolean;
+ 	private _resolve;
+ 	private _reject;
++	private _pendingTargets: Map<View, () => void>;
++	private _nativeStarted: boolean;
++	private _playToken: object;
+ 
+ 	constructor(animationDefinitions: Array<AnimationDefinition>, playSequentially?: boolean) {
+ 		if (!animationDefinitions || animationDefinitions.length === 0) {
+@@ -68,6 +72,10 @@ export abstract class AnimationBase {
+ 	}
+ 
+ 	public play(): AnimationPromiseDefinition {
++		if (this.isPlaying) {
++			return this._rejectAlreadyPlaying();
++		}
++
+ 		// We have to actually create a "Promise" due to a bug in the v8 engine and decedent promises
+ 		// We just cast it to a animationPromise so that all the rest of the code works fine
+ 		const animationFinishedPromise = <AnimationPromiseDefinition>new Promise<void>((resolve, reject) => {
+@@ -78,10 +86,117 @@ export abstract class AnimationBase {
+ 		this.fixupAnimationPromise(animationFinishedPromise);
+ 
+ 		this._isPlaying = true;
++		this._nativeStarted = false;
++		this._playToken = {};
++		this._registerWithTargets();
++		this._startWhenTargetsAreReady();
+ 
+ 		return animationFinishedPromise;
+ 	}
+ 
++	// Called only once every target has a native view
++	protected abstract _startNative(): void;
++
++	protected abstract _cancelNative(): void;
++
++	// Stops at the end values instead of restoring the original ones
++	protected abstract _endNative(): void;
++
++	private _getTargets(): View[] {
++		const targets: View[] = [];
++		this._propertyAnimations?.forEach((animation) => {
++			if (!targets.includes(animation.target)) {
++				targets.push(animation.target);
++			}
++		});
++
++		return targets;
++	}
++
++	private _registerWithTargets(): void {
++		this._getTargets().forEach((target) => target._addAnimation?.(this));
++	}
++
++	private _unregisterFromTargets(): void {
++		this._getTargets().forEach((target) => target._removeAnimation?.(this));
++	}
++
++	private _startWhenTargetsAreReady(): void {
++		const targets = this._getTargets();
++		if (this._startOrSkip(targets, true)) {
++			return;
++		}
++
++		if (Trace.isEnabled()) {
++			Trace.write('Animation is pending until its targets are loaded.', Trace.categories.Animation);
++		}
++
++		const onLoaded = () => this._startOrSkip(targets, false);
++		this._pendingTargets = new Map();
++		for (const target of targets) {
++			this._pendingTargets.set(target, onLoaded);
++			target.on('loaded', onLoaded);
++		}
++	}
++
++	// Returns false while a target still has to load
++	private _startOrSkip(targets: View[], throwErrors: boolean): boolean {
++		if (targets.length && targets.every((target) => target.nativeViewProtected)) {
++			this._clearPendingTargets();
++			this._startNativeOrStop(throwErrors);
++
++			return true;
++		}
++
++		// A loaded target without a native view, e.g. a ProxyViewContainer, can never animate
++		if (targets.length && !targets.some((target) => !target.nativeViewProtected && target.isLoaded)) {
++			return false;
++		}
++
++		if (targets.length) {
++			Trace.write('Animation target is loaded but has no native view; nothing to animate.', Trace.categories.Animation, Trace.messageType.warn);
++		}
++		this._clearPendingTargets();
++		const token = this._playToken;
++		// A macrotask keeps `.then(() => animate())` loops from starving the event loop
++		setTimeout(() => {
++			if (this._playToken === token && this._isPlaying) {
++				this._resolveAnimationFinishedPromise();
++			}
++		});
++
++		return true;
++	}
++
++	private _startNativeOrStop(throwErrors: boolean): void {
++		this._nativeStarted = true;
++		try {
++			this._startNative();
++		} catch (error) {
++			this._markStopped();
++			if (throwErrors) {
++				throw error;
++			}
++			this._reject(error);
++		}
++	}
++
++	private _markStopped(): void {
++		this._isPlaying = false;
++		this._nativeStarted = false;
++		this._clearPendingTargets();
++		this._unregisterFromTargets();
++	}
++
++	private _clearPendingTargets(): void {
++		this._pendingTargets?.forEach((onLoaded, target) => target.off('loaded', onLoaded));
++		this._pendingTargets = null;
++	}
++
++	public get _isPending(): boolean {
++		return !!this._pendingTargets;
++	}
++
+ 	private fixupAnimationPromise(promise: AnimationPromiseDefinition): void {
+ 		// Since we are using function() below because of arguments, TS won't automatically do a _this for those functions.
+ 		const _this = this;
+@@ -107,23 +222,57 @@ export abstract class AnimationBase {
+ 	}
+ 
+ 	public cancel(): void {
+-		// Implemented in platform specific files
++		if (!this.isPlaying) {
++			Trace.write('Animation is not currently playing.', Trace.categories.Animation, Trace.mess
+```
+
+**File**: `packages/core/ui/animation/index.android.ts` (modified, +16/-37)
+```diff
+@@ -1,4 +1,4 @@
+-import { AnimationDefinitionInternal, AnimationPromise, PropertyAnimation, AnimationBase, Properties } from './animation-common';
++import { AnimationDefinitionInternal, PropertyAnimation, AnimationBase, Properties } from './animation-common';
+ import { View } from '../core/view';
+ import { CubicBezierAnimationCurve } from '../../core-types/animation-types';
+ import { Color } from '../../color';
+@@ -113,8 +113,7 @@ export class Animation extends AnimationBase {
+ 	private _propertyUpdateCallbacks: Array<Function>;
+ 	private _propertyResetCallbacks: Array<Function>;
+ 	private _valueSource: 'animation' | 'keyframe';
+-	private _target: View;
+-	private _resetOnFinish = true;
++	private _endingForTearDown = false;
+ 
+ 	constructor(animationDefinitions: Array<AnimationDefinitionInternal>, playSequentially?: boolean) {
+ 		super(animationDefinitions, playSequentially);
+@@ -157,17 +156,7 @@ export class Animation extends AnimationBase {
+ 		});
+ 	}
+ 
+-	public play(resetOnFinish?: boolean): AnimationPromise {
+-		if (resetOnFinish !== undefined) {
+-			this._resetOnFinish = resetOnFinish;
+-		}
+-
+-		if (this.isPlaying) {
+-			return this._rejectAlreadyPlaying();
+-		}
+-
+-		const animationFinishedPromise = super.play();
+-
++	protected _startNative(): void {
+ 		if (!this._animatorSet) {
+ 			this._animators = new Array<android.animation.Animator>();
+ 			this._propertyUpdateCallbacks = new Array<Function>();
+@@ -185,22 +174,19 @@ export class Animation extends AnimationBase {
+ 			this._animatorSet = new android.animation.AnimatorSet();
+ 			this._animatorSet.addListener(this._animatorListener);
+ 		}
++		this._endingForTearDown = false;
+ 		this._play();
+-		return animationFinishedPromise;
+ 	}
+ 
+-	public cancel(): void {
+-		if (!this.isPlaying) {
+-			Trace.write('Animation is not currently playing.', Trace.categories.Animation, Trace.messageType.warn);
+-
+-			return;
+-		}
+-
+-		Trace.write('Cancelling AnimatorSet.', Trace.categories.Animation);
+-
++	protected _cancelNative(): void {
+ 		this._animatorSet.cancel();
+ 	}
+ 
++	protected _endNative(): void {
++		this._endingForTearDown = true;
++		this._animatorSet.end();
++	}
++
+ 	public _resolveAnimationCurve(curve: string | CubicBezierAnimationCurve | android.view.animation.Interpolator): android.view.animation.Interpolator {
+ 		return _resolveAnimationCurve(curve);
+ 	}
+@@ -228,28 +214,23 @@ export class Animation extends AnimationBase {
+ 	}
+ 
+ 	private _onAndroidAnimationEnd() {
+-		// tslint:disable-line
+ 		if (!this.isPlaying) {
+ 			// It has been cancelled
+ 			return;
+ 		}
+ 
+ 		this._propertyUpdateCallbacks.forEach((v) => v());
+-		this._resolveAnimationFinishedPromise();
+-
+-		if (this._resetOnFinish && this._target) {
+-			this._target._removeAnimation(this);
++		if (this._endingForTearDown) {
++			this._endingForTearDown = false;
++			this._settleCancelled();
++		} else {
++			this._resolveAnimationFinishedPromise();
+ 		}
+ 	}
+ 
+ 	private _onAndroidAnimationCancel() {
+-		// tslint:disable-line
+ 		this._propertyResetCallbacks.forEach((v) => v());
+-		this._resolveAnimationFinishedPromise();
+-
+-		if (this._target) {
+-			this._target._removeAnimation(this);
+-		}
++		this._settleCancelled();
+ 	}
+ 
+ 	private _createAnimators(propertyAnimation: PropertyAnimation): void {
+@@ -273,8 +254,6 @@ export class Animation extends AnimationBase {
+ 			throw new Error(`Animation value cannot be null or undefined; target: ${propertyAnimation.target}; property: ${propertyAnimation.property};`);
+ 		}
+ 
+-		this._target = propertyAnimation.target;
+-
+ 		const nativeView = <android.view.View>propertyAnimation.target.nativeViewProtected;
+ 		const animators = new Array<android.animation.Animator>();
+ 		const propertyUpdateCallbacks = new Array<Function>();
+```
+
+**File**: `packages/core/ui/animation/index.d.ts` (modified, +1/-0)
+```diff
+@@ -11,6 +11,7 @@ export class Animation {
+ 	public cancel: () => void;
+ 	public isPlaying: boolean;
+ 	public _resolveAnimationCurve(curve: any): any;
++	public _stopForTearDown(): void;
+ }
+ 
+ export function _resolveAnimationCurve(curve: any): any;
+```
+
+**File**: `packages/core/ui/animation/index.ios.ts` (modified, +174/-150)
+```diff
+@@ -1,5 +1,5 @@
+ // Types
+-import { AnimationDefinitionInternal, AnimationPromise, IOSView, PropertyAnimation, PropertyAnimationInfo, AnimationBase, Properties } from './animation-common';
++import { AnimationDefinitionInternal, IOSView, PropertyAnimation, PropertyAnimationInfo, AnimationBase, Properties } from './animation-common';
+ import { View } from '../core/view';
+ import { CubicBezierAnimationCurve } from '../../core-types/animation-types';
+ import { Trace } from '../../trace';
+@@ -29,6 +29,57 @@ class AnimationInfo {
+ 	public delay: number;
+ }
+ 
++function applyEndValue(propertyAnimation: PropertyAnimationInfo, valueSource: 'animation' | 'keyframe'): void {
++	const value = propertyAnimation.value;
++	const setLocal = valueSource === 'animation';
++	const targetStyle = propertyAnimation.target.style;
++
++	switch (propertyAnimation.property) {
++		case Properties.backgroundColor:
++			targetStyle[setLocal ? backgroundColorProperty.name : backgroundColorProperty.keyframe] = value;
++			break;
++		case Properties.opacity:
++			targetStyle[setLocal ? opacityProperty.name : opacityProperty.keyframe] = value;
++			break;
++		case Properties.rotate:
++			targetStyle[setLocal ? rotateXProperty.name : rotateXProperty.keyframe] = value.x;
++			targetStyle[setLocal ? rotateYProperty.name : rotateYProperty.keyframe] = value.y;
++			targetStyle[setLocal ? rotateProperty.name : rotateProperty.keyframe] = value.z;
++			break;
++		case Properties.translate:
++			targetStyle[setLocal ? translateXProperty.name : translateXProperty.keyframe] = value.x;
++			targetStyle[setLocal ? translateYProperty.name : translateYProperty.keyframe] = value.y;
++			break;
++		case Properties.height:
++			targetStyle[setLocal ? heightProperty.name : heightProperty.keyframe] = value;
++			break;
++		case Properties.width:
++			targetStyle[setLocal ? widthProperty.name : widthProperty.keyframe] = value;
++			break;
++		case Properties.scale:
++			targetStyle[setLocal ? scaleXProperty.name : scaleXProperty.keyframe] = value.x === 0 ? 0.001 : value.x;
++			targetStyle[setLocal ? scaleYProperty.name : scaleYProperty.keyframe] = value.y === 0 ? 0.001 : value.y;
++			break;
++		case _transform:
++			if (value[Properties.translate] !== undefined) {
++				targetStyle[setLocal ? translateXProperty.name : translateXProperty.keyframe] = value[Properties.translate].x;
++				targetStyle[setLocal ? translateYProperty.name : translateYProperty.keyframe] = value[Properties.translate].y;
++			}
++			if (value[Properties.rotate] !== undefined) {
++				targetStyle[setLocal ? rotateXProperty.name : rotateXProperty.keyframe] = value[Properties.rotate].x;
++				targetStyle[setLocal ? rotateYProperty.name : rotateYProperty.keyframe] = value[Properties.rotate].y;
++				targetStyle[setLocal ? rotateProperty.name : rotateProperty.keyframe] = value[Properties.rotate].z;
++			}
++			if (value[Properties.scale] !== undefined) {
++				const x = value[Properties.scale].x;
++				const y = value[Properties.scale].y;
++				targetStyle[setLocal ? scaleXProperty.name : scaleXProperty.keyframe] = x === 0 ? 0.001 : x;
++				targetStyle[setLocal ? scaleYProperty.name : scaleYProperty.keyframe] = y === 0 ? 0.001 : y;
++			}
++			break;
++	}
++}
++
+ @NativeClass
+ class AnimationDelegateImpl extends NSObject implements CAAnimationDelegate {
+ 	public nextAnimation: Function;
+@@ -39,6 +90,7 @@ class AnimationDelegateImpl extends NSObject implements CAAnimationDelegate {
+ 	private _finishedCallback: Function;
+ 	private _propertyAnimation: PropertyAnimationInfo;
+ 	private _valueSource: 'animation' | 'keyframe';
++	private _stopped = false;
+ 
+ 	public static initWithFinishedCallback(finishedCallback: Function, propertyAnimation: PropertyAnimationInfo, valueSource: 'animation' | 'keyframe'): AnimationDelegateImpl {
+ 		const delegate = <AnimationDelegateImpl>AnimationDelegateImpl.new();
+@@ -50,66 +102,22 @@ class AnimationDelegateImpl extends NSObject implements CAAnimationDelegate {
+ 	}
+ 
+ 	animationDidStart(anim: CAAnimation): void {
+-		const value = this._propertyAnimation.value;
+-		const setLocal = this._valueSource === 'animation';
+-		const targetStyle = this._propertyAnimation.target.style;
+-
+ 		(<IOSView>this._propertyAnimation.target)._suspendPresentationLayerUpdates();
+-
+-		switch (this._propertyAnimation.property) {
+-			case Properties.backgroundColor:
+-				targetStyle[setLocal ? backgroundColorProperty.name : backgroundColorProperty.keyframe] = value;
+-				break;
+-			case Properties.opacity:
+-				targetStyle[setLocal ? opacityProperty.name : opacityProperty.keyframe] = value;
+-				break;
+-			case Properties.rotate:
+-				targetStyle[setLocal ? rotateXProperty.name : rotateXProperty.keyframe] = value.x;
+-				targetStyle[setLocal ? rotateYProperty.name : rotateYProperty.keyframe] = value.y;
+-				targetStyle[setLocal ? rotateProperty.name : rotateProperty.keyframe] = value.z;
+-				break;
+-			case Properties.translate:
+-				targetStyle[setLocal ? translateXProperty.name : translateXProperty.keyframe] = value.x;
+-				targetStyle[
+```
+
+**File**: `packages/core/ui/animation/keyframe-animation.ts` (modified, +9/-7)
+```diff
+@@ -90,6 +90,7 @@ export class KeyframeAnimation {
+ 
+ 	private _resolve;
+ 	private _isPlaying: boolean;
++	private _runId = 0;
+ 	private _isForwards: boolean;
+ 	private _nativeAnimations: Array<Animation>;
+ 	private _target: View;
+@@ -224,17 +225,18 @@ export class KeyframeAnimation {
+ 		this._target = view;
+ 		this._fillImplicitKeyframes(view);
+ 
++		const runId = ++this._runId;
+ 		if (this.delay !== 0) {
+-			setTimeout(() => this.animate(view, 0, this.iterations), this.delay);
++			setTimeout(() => this.animate(view, 0, this.iterations, runId), this.delay);
+ 		} else {
+-			this.animate(view, 0, this.iterations);
++			this.animate(view, 0, this.iterations, runId);
+ 		}
+ 
+ 		return animationFinishedPromise;
+ 	}
+ 
+-	private animate(view: View, index: number, iterations: number) {
+-		if (!this._isPlaying) {
++	private animate(view: View, index: number, iterations: number, runId: number) {
++		if (!this._isPlaying || runId !== this._runId) {
+ 			return;
+ 		}
+ 		if (index === 0) {
+@@ -266,11 +268,11 @@ export class KeyframeAnimation {
+ 				view.style[widthProperty.keyframe] = animation.width;
+ 			}
+ 
+-			setTimeout(() => this.animate(view, 1, iterations), 1);
++			setTimeout(() => this.animate(view, 1, iterations, runId), 1);
+ 		} else if (index < 0 || index >= this.animations.length) {
+ 			iterations -= 1;
+ 			if (iterations > 0) {
+-				this.animate(view, 0, iterations);
++				this.animate(view, 0, iterations, runId);
+ 			} else {
+ 				if (this._isForwards === false) {
+ 					const animation = this.animations[this.animations.length - 1];
+@@ -297,7 +299,7 @@ export class KeyframeAnimation {
+ 				.play(isLastIteration)
+ 				.then(
+ 					() => {
+-						this.animate(view, index + 1, iterations);
++						this.animate(view, index + 1, iterations, runId);
+ 					},
+ 					(error: any) => {
+ 						Trace.write(typeof error === 'string' ? error : error.message, Trace.categories.Animation, Trace.messageType.warn);
+```
+
+**File**: `packages/core/ui/core/view-base/index.ts` (modified, +8/-0)
+```diff
+@@ -1154,6 +1154,13 @@ export abstract class ViewBase extends Observable {
+ 		//
+ 	}
+ 
++	/**
++	 * Stops running animations at their end values before the native view is disposed.
++	 */
++	public _stopAnimationsForTearDown(): void {
++		//
++	}
++
+ 	private resetNativeViewInternal(): void {
+ 		// const nativeView = this.nativeViewProtected;
+ 		// if (nativeView && __ANDROID__) {
+@@ -1310,6 +1317,7 @@ export abstract class ViewBase extends Observable {
+ 		this.resetNativeViewInternal();
+ 
+ 		if (!preserveNativeView) {
++			this._stopAnimationsForTearDown();
+ 			this.eachChild((child) => {
+ 				// if we decided to tear down the current view, we should also tear down the children, even if they are reusable
+ 				// the developer is responsible to detach them if they need to reuse them somewhere else
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #11809** (2026-12-16): fix(vite): name the current option in the top-level await error (@NathanWalker)
-- **PR #11808** (2026-12-16): fix(webpack): include the inspector modules on Android with a prerelease core (@edusperoni)
-- **PR #11806** (2026-12-16): fix(vite): let a Vue HMR reboot re-register the entry's elements (@NathanWalker)
-- **PR #11805** (closed): fix(vite): HMR dev sessions copy the config's static-copy targets to the device (@NathanWalker)
-- **PR #11804** (2026-12-16): fix(ios): fix 5 iOS 27.2 / Xcode 27.2 automated test failures (@NathanWalker)
-- **PR #11803** (2026-12-16): ci: move iOS workflows to Offstage Cloud (offstage-macos) (@NathanWalker)
+- **PR #11823** (2026-12-20): fix(core): inspector margins for views laid out by a plugin on Android (@triniwiz)
+- **PR #11821** (2026-12-18): fix(vite): sync an emptied assets or fonts folder (@edusperoni)
+- **PR #11818** (2026-12-17): fix(android): keep the image cache usable when it is cleared or reconfigured (@edusperoni)
+- **PR #11816** (2026-12-17): feat(vite,webpack): choose which dependencies' bundler configs apply (@edusperoni)
+- **PR #11811** (2026-12-17): fix(core): skip natively hidden views in the inspector hit test (@NathanWalker)
+- **PR #11810** (2026-12-17): fix(vite): make the dev strict global require opt-in, and let builtins through it (@NathanWalker)
 
 ---
 
@@ -2022,31 +2038,45 @@ restarts the app once, instead of a `full-reload` ahead of the new file.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): bump step-security/harden-runner from 2.23.0 to 2.24.0
+## X. android): keep the image cache usable when it is cleared or reconfigured
 
 **RULE**:
-When implementing operations in `.github/workflows/npm_release_tns_core.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NativeScript/NativeScript. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/automated/src/ui/image/image-tests.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NativeScript/NativeScript. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c639cde7`: deps): bump step-security/harden-runner from 2.23.0 to 2.24.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c44e0891`: android): keep the image cache usable when it is cleared or reconfigured. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/npm_release_tns_core.yml`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/automated/src/ui/image/image-tests.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+export function test_ImageCacheStaysUsableAfterBeingCleared() {
+	if (!__ANDROID__) {
+		return;
+	}
+
+	const cache: any = org.nativescript.widgets.image.Cache.getInstance(new org.nativescript.widgets.image.Cache.CacheParams());
+	const bitmap = android.graphics.Bitmap.createBitmap(1, 1, android.graphics.Bitmap.Config.ARGB_8888);
+	cache.addBitmapToCache('before-clear', bitmap);
+	cache.clearCache();
+	cache.addBitmapToCache('after-clear', bitmap);
+
+	TKUnit.assertNull(cache.getBitmapFromMemCache('before-clear'), 'bitmap added before the clear');
+	TKUnit.assertNotNull(cache.getBitmapFromMemCache('after-clear'), 'bitmap added after the clear');
+}
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c639cde7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c44e0891` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

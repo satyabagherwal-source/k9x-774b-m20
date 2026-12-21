@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T02:53:23.553Z",
-  "total_cycles_completed": 19415,
-  "total_learnings_persisted": 19415,
-  "total_rules_promoted": 16442,
+  "last_updated": "2026-12-21T03:08:17.170Z",
+  "total_cycles_completed": 19417,
+  "total_learnings_persisted": 19417,
+  "total_rules_promoted": 16444,
   "history": [
-    {
-      "timestamp": "2026-12-19T21:46:12.697Z",
-      "repository": "storybookjs/storybook",
-      "learningId": "learn-github-storybookjs-storybook",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T21:46:14.774Z",
-      "repository": "linkerd/linkerd2",
-      "learningId": "learn-github-linkerd-linkerd2",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T21:46:21.943Z",
       "repository": "NucleoidAI/Nucleoid",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-21T02:53:23.553Z",
       "repository": "tw93/Pake",
       "learningId": "learn-github-tw93-pake",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T03:08:14.329Z",
+      "repository": "scrapy/scrapy",
+      "learningId": "learn-github-scrapy-scrapy",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T03:08:17.170Z",
+      "repository": "NativeScript/NativeScript",
+      "learningId": "learn-github-nativescript-nativescript",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

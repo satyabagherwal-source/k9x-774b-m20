@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-21T02:53:49.041Z",
+  "last_updated": "2026-12-21T03:08:30.418Z",
   "total_verified_learnings": 9376,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38978,
+  "total_items": 38983,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -222880,9 +222880,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "83b2b782772c06ae7e08a1bef004fd1310c1289737d6c69b7c58cc2c6432d013",
+      "content_hash": "c2d45b4f865916790df6a281599c8264d75e2e433db9e4f5118e4f78e29d4497",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T23:16:02.335Z"
+      "persisted_at": "2026-12-21T03:08:30.033Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -222892,9 +222892,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "71a4e73caefc16a610a3239384260bef7205770545156bb8a807b96a1b425984",
+      "content_hash": "7d0b0bbfe9a8ed62c72108a35b399724935566b53ce28970fc83281a81382c75",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T23:16:02.619Z"
+      "persisted_at": "2026-12-21T03:08:30.418Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -258813,8 +258813,8 @@
       "slug": "nativescript-nativescript",
       "platform": "github",
       "source_url": "https://github.com/NativeScript/NativeScript",
-      "source_version": "9faacdbc",
-      "content_hash": "14f3f649e0d5299736b2a5f7c58c2813a532f19ff006f8085adb2c65eed4265b",
+      "source_version": "3525b342",
+      "content_hash": "c874d0d5d9e3d9a0e08f86c2c2ae922368b58dac24a5f955f0fdfac450ff183e",
       "dossier_path": "07_PROJECT_LEARNING/nativescript-nativescript-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nativescript-nativescript-learnings.md",
       "promoted_rules": [
@@ -258872,6 +258872,11 @@
           "number": 14625,
           "title": "bump step-security/harden-runner from 2.23.0 to 2.24.0",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15208,
+          "title": "keep the image cache usable when it is cleared or reconfigured",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -258879,7 +258884,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T16:58:30.746Z",
+      "verified_at": "2026-12-21T03:08:16.673Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -258921,10 +258926,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nativescript-nativescript-architecture-intelligence-nativescript-nativescript-co.md",
       "title": "Architecture Intelligence: NativeScript/NativeScript Core Invariants",
       "repository": "NativeScript/NativeScript",
-      "source_version": "ba3edbab",
-      "content_hash": "0881a617a4d7b22fdc8c17195254c39d2d151d921c88175bc072f8246c70b78b",
+      "source_version": "3525b342",
+      "content_hash": "f4f6dbe3e4a5a583ea9d7f530c23272c30fc0b108e50881a7da0f0cce17afce8",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T07:44:13.789Z"
+      "persisted_at": "2026-12-21T03:08:18.152Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nativescript-nativescript": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nativescript-nativescript",
@@ -258933,10 +258938,10 @@
       "relative_path": "08_VERIFICATION/nativescript-nativescript-verification-protocol-empirical-defect-shield-for-nati.md",
       "title": "Verification Protocol: Empirical Defect Shield for NativeScript/NativeScript",
       "repository": "NativeScript/NativeScript",
-      "source_version": "9faacdbc",
-      "content_hash": "ebc15194931e5cacfe0064d7c173b716c8fa127e66118406bcdefd4c972308e6",
+      "source_version": "3525b342",
+      "content_hash": "ff47100bd9475f75e2269a9779a64f7ec31840459e9b5d9d835fb73697832881",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T16:58:32.216Z"
+      "persisted_at": "2026-12-21T03:08:18.662Z"
     },
     "rule-8574": {
       "learning_id": "rule-8574",
@@ -258996,9 +259001,9 @@
       "title": "Architecture Intelligence: nativescript-nativescript-learnings Core Invariants",
       "repository": "nativescript-nativescript-learnings",
       "source_version": "HEAD",
-      "content_hash": "02b22bb1bfb1e913b547b7c175867567d63e09e0a6b254b2b67d3e4acb061eb1",
+      "content_hash": "a3295d33d08e02a9f97218dfa2842f207d8ac95d3cbf0732008986ebd4d97cd2",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T07:44:32.322Z"
+      "persisted_at": "2026-12-21T03:08:27.809Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nativescript-nativescript-lear": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nativescript-nativescript-lear",
@@ -259008,9 +259013,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nativescript-nativescript-learnings",
       "repository": "nativescript-nativescript-learnings",
       "source_version": "HEAD",
-      "content_hash": "f5d16a8f18d4973d9c4e01015dd534490a7d0a444023cc151dfa0d165b19f178",
+      "content_hash": "96c69d6dff5b307c9d872a29f4e07b9a0c841c33ba00c050e470df1e441a1835",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T16:58:46.315Z"
+      "persisted_at": "2026-12-21T03:08:28.203Z"
     },
     "domain_intelligence-architecture-intelligence-rook-rook-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-rook-rook-learnings-core-invariants",
@@ -276639,8 +276644,8 @@
       "slug": "scrapy-scrapy",
       "platform": "github",
       "source_url": "https://github.com/scrapy/scrapy",
-      "source_version": "d890731b",
-      "content_hash": "bcffd758d51f0ac4371cb27e5fe0d2f482c91084e6a1a084b57d6775a89df103",
+      "source_version": "585bfeca",
+      "content_hash": "aa082d69c23090a3c14468be0114deec985d9ac57457bc46ab7c0269def23adf",
       "dossier_path": "07_PROJECT_LEARNING/scrapy-scrapy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/scrapy-scrapy-learnings.md",
       "promoted_rules": [
@@ -276668,6 +276673,11 @@
           "number": 12697,
           "title": "Bump the github-actions group across 1 directory with 3 updates",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15207,
+          "title": "Add the actionlint pre-commit hook",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -276675,7 +276685,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T04:53:45.764Z",
+      "verified_at": "2026-12-21T03:08:13.830Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -276717,10 +276727,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-scrapy-scrapy-technical-construction-intelligence-scrapy-scrapy-core-invariants.md",
       "title": "Technical Construction Intelligence: scrapy/scrapy Core Invariants",
       "repository": "scrapy/scrapy",
-      "source_version": "d890731b",
-      "content_hash": "c53e78dfa31fa1c8c88917d3c63be9479a53d9d1ab38e35d77f49ba36aece673",
+      "source_version": "585bfeca",
+      "content_hash": "39ba62d340dddcec85a296a83a7797bf394deaac86560fea09afae52d9fa797b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T04:53:46.955Z"
+      "persisted_at": "2026-12-21T03:08:15.346Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-scrapy-scrapy": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-scrapy-scrapy",
@@ -276729,10 +276739,10 @@
       "relative_path": "08_VERIFICATION/scrapy-scrapy-verification-protocol-empirical-defect-shield-for-scrapy-scrapy.md",
       "title": "Verification Protocol: Empirical Defect Shield for scrapy/scrapy",
       "repository": "scrapy/scrapy",
-      "source_version": "d890731b",
-      "content_hash": "f61cd9a6497a2cdde958dbfd798d740707ca680906b500cf20ab76bff89d89d9",
+      "source_version": "585bfeca",
+      "content_hash": "c8efa5afe0d99d7e9c2fc3dce76d830e5abfa80d39f969a38edc0244199a54e2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T04:53:47.316Z"
+      "persisted_at": "2026-12-21T03:08:15.895Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-astral-sh-uv-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-astral-sh-uv-learnings",
@@ -276754,9 +276764,9 @@
       "title": "Technical Construction Intelligence: scrapy-scrapy-learnings Core Invariants",
       "repository": "scrapy-scrapy-learnings",
       "source_version": "HEAD",
-      "content_hash": "1caa05e620c11979f9b2c196b04413951ea14e71b9a23681e2a8748e066c1a22",
+      "content_hash": "ebffb000e52eb57b3fac137cfb59caff3ab902639f76942a9585e56117469184",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T04:54:01.630Z"
+      "persisted_at": "2026-12-21T03:08:25.007Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-scrapy-scrapy-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-scrapy-scrapy-learnings",
@@ -276766,9 +276776,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for scrapy-scrapy-learnings",
       "repository": "scrapy-scrapy-learnings",
       "source_version": "HEAD",
-      "content_hash": "bbcc0c32879fe45215b76f2bcc855d6e6ad7b4bc8f3b7dcfcb3d0dcf2228a804",
+      "content_hash": "8c8ac7f41ee5d23205e29466d54271311a7b45e6d406b16117f4dff3aa429d85",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T04:54:01.980Z"
+      "persisted_at": "2026-12-21T03:08:25.397Z"
     },
     "rule-8738": {
       "learning_id": "rule-8738",
@@ -482445,13 +482455,13 @@
       "item_id": "candidate_directive-docs-fix-typos-in-readme",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-SSIY-docs-fix-typos-in-readme.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-3QJB-docs-fix-typos-in-readme.md",
       "title": "docs: fix typos in README",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "a27a714a4169f2ef39f33fb94b4a5c0b6b159d62f00594377c8af5a30954428a",
+      "content_hash": "7a2bfe4fe3c94a3a4a7ce3c997091e67db09bbd2122a0423c39c0ccdfd02a7ec",
       "domain_letter": "I",
-      "persisted_at": "2026-12-20T23:16:02.027Z"
+      "persisted_at": "2026-12-21T03:08:29.592Z"
     },
     "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5": {
       "item_id": "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5",
@@ -547463,6 +547473,70 @@
       "content_hash": "383ecd17259677e6a3d30976f37ae69aa0cc43b8e074f21e933a2b05abe8bdd1",
       "domain_letter": "H",
       "persisted_at": "2026-12-21T02:53:40.811Z"
+    },
+    "rule-15207": {
+      "learning_id": "rule-15207",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15207,
+      "title": "Add the actionlint pre-commit hook",
+      "source_url": "https://github.com/scrapy/scrapy",
+      "source_version": "585bfeca",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T03:08:13.830Z"
+    },
+    "candidate_directive-add-the-actionlint-pre-commit-hook": {
+      "item_id": "candidate_directive-add-the-actionlint-pre-commit-hook",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3MNF-add-the-actionlint-pre-commit-hook.md",
+      "title": "Add the actionlint pre-commit hook",
+      "repository": "scrapy-scrapy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9e10fbc717c97e1132bc01df3f0b1b2fbc9625efbae4fd9b5695311cdcda42f9",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-21T03:08:24.557Z"
+    },
+    "rule-15208": {
+      "learning_id": "rule-15208",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15208,
+      "title": "keep the image cache usable when it is cleared or reconfigured",
+      "source_url": "https://github.com/NativeScript/NativeScript",
+      "source_version": "3525b342",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T03:08:16.673Z"
+    },
+    "candidate_directive-keep-the-image-cache-usable-when-it-is-cleared-or-reconfigured": {
+      "item_id": "candidate_directive-keep-the-image-cache-usable-when-it-is-cleared-or-reconfigured",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3HCN-keep-the-image-cache-usable-when-it-is-cleared-or-reconfigured.md",
+      "title": "keep the image cache usable when it is cleared or reconfigured",
+      "repository": "NativeScript/NativeScript",
+      "source_version": "3525b342",
+      "content_hash": "671a9d86bae8780e26257f1ab23ffff31a45e2144680113804c98c0c70184d84",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-21T03:08:17.688Z"
+    },
+    "candidate_directive-android-keep-the-image-cache-usable-when-it-is-cleared-or-reconfigured": {
+      "item_id": "candidate_directive-android-keep-the-image-cache-usable-when-it-is-cleared-or-reconfigured",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3OTC-android-keep-the-image-cache-usable-when-it-is-cleared-or-reconfigured.md",
+      "title": "android): keep the image cache usable when it is cleared or reconfigured",
+      "repository": "nativescript-nativescript-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d00b5db984b9dec1829a7f0f93abded9f4f6ed8a9f40a8076dd55e8f49c77bc3",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-21T03:08:27.360Z"
     }
   },
   "ai-builder-brain": {

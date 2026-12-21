@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-21T02:53:23.558Z",
+  "last_updated": "2026-12-21T03:08:17.175Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -11226,14 +11226,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nativescript-nativescript",
-      "content_hash": "14f3f649e0d5299736b2a5f7c58c2813a532f19ff006f8085adb2c65eed4265b",
-      "verified_at": "2026-12-17T16:58:31.173Z",
+      "content_hash": "c874d0d5d9e3d9a0e08f86c2c2ae922368b58dac24a5f955f0fdfac450ff183e",
+      "verified_at": "2026-12-21T03:08:17.174Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T16:58:31.173Z"
+      "last_updated": "2026-12-21T03:08:17.174Z"
     },
     "oramasearch/orama": {
       "repository": "oramasearch/orama",
@@ -13671,14 +13671,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-scrapy-scrapy",
-      "content_hash": "bcffd758d51f0ac4371cb27e5fe0d2f482c91084e6a1a084b57d6775a89df103",
-      "verified_at": "2026-12-07T04:53:46.173Z",
+      "content_hash": "aa082d69c23090a3c14468be0114deec985d9ac57457bc46ab7c0269def23adf",
+      "verified_at": "2026-12-21T03:08:14.333Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T04:53:46.173Z"
+      "last_updated": "2026-12-21T03:08:14.333Z"
     },
     "krzysztofzablocki/Inject": {
       "repository": "krzysztofzablocki/Inject",

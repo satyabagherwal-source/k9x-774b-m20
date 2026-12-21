@@ -38,8 +38,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-21T02:53:31.581Z",
-    "lastVerified": "2026-12-21T02:53:31.581Z",
+    "lastChecked": "2026-12-21T03:08:21.583Z",
+    "lastVerified": "2026-12-21T03:08:21.583Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -244,9 +244,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-21T02:15:30.128Z",
+    "lastChecked": "2026-12-21T03:08:20.942Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-21T02:15:30.128Z"
+    "lastVerified": "2026-12-21T03:08:20.942Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -945,9 +945,9 @@
   "bee-san-ciphey": {
     "name": "Ciphey",
     "officialUrl": "https://github.com/bee-san/Ciphey",
-    "lastChecked": "2026-12-20T19:37:48.411Z",
+    "lastChecked": "2026-12-21T03:08:16.532Z",
     "revisionIdentifier": "c500baff",
-    "lastVerified": "2026-12-20T19:37:48.411Z"
+    "lastVerified": "2026-12-21T03:08:16.533Z"
   },
   "weaviate-weaviate": {
     "name": "weaviate",
@@ -3123,9 +3123,9 @@
   "liyupi-yu-ai-agent": {
     "name": "yu-ai-agent",
     "officialUrl": "https://github.com/liyupi/yu-ai-agent",
-    "lastChecked": "2026-12-19T20:29:39.018Z",
+    "lastChecked": "2026-12-21T03:08:18.676Z",
     "revisionIdentifier": "8b08b4bd",
-    "lastVerified": "2026-12-19T20:29:39.018Z"
+    "lastVerified": "2026-12-21T03:08:18.676Z"
   },
   "o2sh-onefetch": {
     "name": "o2sh/onefetch",
@@ -7393,8 +7393,8 @@
     "officialUrl": "https://github.com/prometheus/prometheus",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-19T22:58:08.579Z",
-    "lastVerified": "2026-12-19T22:58:08.579Z",
+    "lastChecked": "2026-12-21T03:08:13.275Z",
+    "lastVerified": "2026-12-21T03:08:13.275Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-prometheus-prometheus",
@@ -8061,14 +8061,14 @@
     "officialUrl": "https://github.com/NativeScript/NativeScript",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-17T16:58:29.396Z",
-    "lastVerified": "2026-12-17T16:58:29.396Z",
+    "lastChecked": "2026-12-21T03:08:14.632Z",
+    "lastVerified": "2026-12-21T03:08:14.632Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nativescript-nativescript",
-    "contentHash": "14f3f649e0d5299736b2a5f7c58c2813a532f19ff006f8085adb2c65eed4265b",
+    "contentHash": "c874d0d5d9e3d9a0e08f86c2c2ae922368b58dac24a5f955f0fdfac450ff183e",
     "promotedRulesCount": 1,
-    "recentFixesCount": 9,
+    "recentFixesCount": 6,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -8924,8 +8924,8 @@
     "officialUrl": "https://github.com/mrjackwills/oxker",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-19T08:31:46.622Z",
-    "lastVerified": "2026-12-19T08:31:46.622Z",
+    "lastChecked": "2026-12-21T03:08:05.746Z",
+    "lastVerified": "2026-12-21T03:08:05.746Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-mrjackwills-oxker",
@@ -10640,11 +10640,21 @@
     "lastVerified": "2026-12-18T18:19:31.719Z"
   },
   "scrapy-scrapy": {
-    "name": "scrapy",
+    "name": "scrapy/scrapy",
     "officialUrl": "https://github.com/scrapy/scrapy",
-    "lastChecked": "2026-12-15T07:48:58.650Z",
-    "revisionIdentifier": "d890731b",
-    "lastVerified": "2026-12-15T07:48:58.651Z"
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-21T03:08:11.975Z",
+    "lastVerified": "2026-12-21T03:08:11.975Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-scrapy-scrapy",
+    "contentHash": "aa082d69c23090a3c14468be0114deec985d9ac57457bc46ab7c0269def23adf",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "damascenorafael-reminders-menubar": {
     "name": "reminders-menubar",

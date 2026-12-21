@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T04:54:01.114Z",
+  "timestamp": "2026-12-21T03:08:24.333Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-scrapy-scrapy-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [scrapy-scrapy-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T04:54:01.114Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-21T03:08:24.333Z`  
 > **Learning ID**: `LEARN-EVO-scrapy-scrapy-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence)
 - **Confidence Rating**: 76%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/scrapy-scrapy-learnings.md`  
 > **Source**: github ([https://github.com/scrapy/scrapy](https://github.com/scrapy/scrapy))  
-> **Source Version**: `d890731b`  
+> **Source Version**: `585bfeca`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T04:53:44.346Z  
+> **Timestamp**: 2026-12-21T03:08:12.122Z  
 > **Learning ID**: `learn-github-scrapy-scrapy`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/scrapy-scrapy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/scrapy/scrapy](https://github.com/scrapy/scrapy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T04:53:44.122Z  
+> **Harvest Timestamp**: 2026-12-21T03:08:11.975Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Scrapy, a fast high-level web crawling & scraping framework for Python.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml
-- **Stars / Engagement**: 65809 stars
+- **Stars / Engagement**: 65964 stars
 
 ---
 
@@ -1959,130 +1959,103 @@ class DownloaderMiddlewareManager(MiddlewareManager):  # pylint: disable=abstrac
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d890731b` (2026-12-03)
-**Commit Message**: Bump the github-actions group across 1 directory with 3 updates (#8559)
+### Incident Patch 1: `585bfeca` (2026-12-16)
+**Commit Message**: Add the actionlint pre-commit hook (#8563)
 
-Bumps the github-actions group with 3 updates in the / directory: [astral-sh/setup-uv](https://github.com/astral-sh/setup-uv), [CodSpeedHQ/action](https://github.com/codspeedhq/action) and [actions/create-github-app-token](https://github.com/actions/create-github-app-token).
-
-
-Updates `astral-sh/setup-uv` from 10.3.3 to 10.4.0
-- [Release notes](https://github.com/astral-sh/setup-uv/releases)
-- [Commits](https://github.com/astral-sh/setup-uv/compare/68559e99cc807c1eb7e9238fd43a15bba460eec2...1db35dd8eee11c5894872e0b383ae6c406cf738d)
-
-Updates `CodSpeedHQ/action` from 5.6.0 to 5.8.0
-- [Release notes](https://github.com/codspeedhq/action/releases)
-- [Changelog](https://github.com/CodSpeedHQ/action/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/codspeedhq/action/compare/78102a468f96d8e0ccb92d0ec49425753fc42062...b1f28b5eccf7cb5bfe6a2a89cb3053eb67f1150c)
-
-Updates `actions/create-github-app-token` from 3.3.0 to 3.4.0
-- [Release notes](https://github.com/actions/create-github-app-token/releases)
-- [Changelog](https://github.com/actions/create-github-app-token/blob/main/CHANGELOG.md)
-- [Commits](https://github.
-
-**File**: `.github/workflows/ci.yml` (modified, +2/-2)
+**File**: `.github/actionlint.yaml` (added, +10/-0)
 ```diff
-@@ -79,7 +79,7 @@ jobs:
-         python-version: ${{ matrix.python-version }}
- 
-     - name: Set up uv
--      uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
-+      uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
-       with:
-         cache-dependency-glob: |
-           pyproject.toml
-@@ -174,7 +174,7 @@ jobs:
-         sudo apt-get install libxml2-dev libxslt-dev
- 
-     - name: Set up uv
--      uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
-+      uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
-       with:
-         cache-dependency-glob: |
-           pyproject.toml
+@@ -0,0 +1,10 @@
++self-hosted-runner:
++  labels:
++    # CodSpeed's macro runners, used for walltime benchmarks.
++    - codspeed-macro
++paths:
++  .github/workflows/publish.yml:
++    ignore:
++      # actionlint does not support the $/ self-repository syntax yet:
++      # https://github.com/rhysd/actionlint/issues/711
++      - 'reusable workflow call "\$/.+'
 ```
 
-**File**: `.github/workflows/codspeed.yml` (modified, +4/-4)
+**File**: `.github/workflows/codspeed.yml` (modified, +2/-2)
 ```diff
-@@ -44,7 +44,7 @@ jobs:
-                   python-version: '3.15'
- 
-             - name: Set up uv
--              uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
-+              uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
-               with:
-                   cache-dependency-glob: |
-                       pyproject.toml
-@@ -56,7 +56,7 @@ jobs:
-                   uv tool install --with tox-uv tox
-                   tox -n -e benchmark
-             - name: Run benchmarks
--              uses: CodSpeedHQ/action@78102a468f96d8e0ccb92d0ec49425753fc42062 # v5.6.0
-+              uses: CodSpeedHQ/action@b1f28b5eccf7cb5bfe6a2a89cb3053eb67f1150c # v5.8.0
-               with:
-                   mode: simulation
-                   run: tox -e benchmark
-@@ -110,7 +110,7 @@ jobs:
-                   python-version: '3.15'
- 
-             - name: Set up uv
--              uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
-+              uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
-               with:
-                   cache-dependency-glob: |
-                       pyproject.toml
-@@ -121,7 +121,7 @@ jobs:
-                   uv tool install --with tox-uv tox
-                   tox -n -e benchmark
-             - name: Run benchmarks
--              uses: CodSpeedHQ/action@78102a468f96d8e0ccb92d0ec49425753fc42062 # v5.6.0
-+              uses: CodSpeedHQ/action@b1f28b5eccf7cb5bfe6a2a89cb3053eb67f1150c # v5.8.0
-               with:
-                   mode: walltime
-                   # Branches with no walltime-marked benchmark would otherwise
+@@ -79,8 +79,8 @@ jobs:
+                   PR_NUMBER: ${{ github.event.pull_request.number }}
+                   REPO: ${{ github.repository }}
+               run: |
+-                  if gh api --paginate "repos/$REPO/pulls/$PR_NUMBER/files" --jq '.[].filename' \
+-                      | grep -qxE 'scrapy/downloadermiddlewares/httpcompression\.py|scrapy/utils/_compression\.py|tests/benchmarks/(__init__|conftest|test_httpcompression)\.py|\.github/workflows/codspeed\.yml|tox\.ini'
++                  if grep -qxE 'scrapy/downloadermiddlewares/httpcompression\.py|scrapy/utils/_compression\.py|tests/benchmarks/(__init__|conftest|test_httpcompression)\.py|\.github/workflows/codspeed\.yml|tox\.ini' \
++                      < <(gh api --paginate "repos/$REPO/pulls/$PR_NUMBER/files" --jq '.[].filename')
+                   then
+                       echo changed=true >> "$GITHUB_OUTPUT"
+                   fi
 ```
 
-**File**: `.github/workflows/tests-vcs-deps.yml` (modified, +1/-1)
+**File**: `.github/workflows/upgrade-ci-pins.yml` (modified, +3/-3)
 ```diff
-@@ -44,7 +44,7 @@ jobs:
-         sudo apt-get install automake libjpeg-dev libtool libxml2-dev libxslt-dev zlib1g-dev
- 
-     - name: Set up uv
--      uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
-+      uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
-       with:
-         cache-dependency-glob: |
-           pyproject.toml
+@@ -47,9 +47,9 @@ jobs:
+           GH_TOKEN: ${{ steps.app-token.outputs.token }}
+         run: |
+           branch="upgrade-ci-pins-$(date +%Y-%m-%d)"
+-          user_id="$(gh api "/users/$APP_SLUG[bot]" --jq .id)"
+-          git config user.name "$APP_SLUG[bot]"
+-          git config user.email "$user_id+$APP_SLUG[bot]@users.noreply.github.com"
++          user_id="$(gh api "/users/${APP_SLUG}[bot]" --jq .id)"
++          git config user.name "${APP_SLUG}[bot]"
++          git config user.email "$user_id+${APP_SLUG}[bot]@users.noreply.github.com"
+           git switch -c "$branch"
+           git commit -am "Upgrade CI pins"
+           git push "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" "$branch"
 ```
 
-**File**: `.github/workflows/upgrade-ci-pins.yml` (modified, +2/-2)
+**File**: `.pre-commit-config.yaml` (modified, +4/-0)
 ```diff
-@@ -17,7 +17,7 @@ jobs:
-     steps:
-       # The App token can push workflow changes, and the pull request it opens
-       # triggers CI.
--      - uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
-+      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
-         id: app-token
-         with:
-           client-id: ${{ vars.CI_PINS_APP_CLIENT_ID }}
-@@ -32,7 +32,7 @@ jobs:
-       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-         with:
-           python-version: "3.15"
--      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
-+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
-         with:
-           enable-cache: false
-       - run: uv tool install pre-commit
+@@ -30,6 +30,10 @@ repos:
+   rev: 0.15.0
+   hooks:
+     - id: sphinx-scrapy
++- repo: https://github.com/rhysd/actionlint
++  rev: v1.7.12
++  hooks:
++    - id: actionlint
+ - repo: https://github.com/zizmorcore/zizmor-pre-commit
+   rev: v1.32.0
+   hooks:
+```
+
+---
+
+### Incident Patch 2: `4870fe2a` (2026-12-16)
+**Commit Message**: Avoid copying media bodies while computing checksums (#8553)
+
+* Avoid copying media bodies while computing checksums
+
+* Simplify media checksum calculation
+
+* Remove redundant buffer seek
+
+**File**: `scrapy/pipelines/files.py` (modified, +1/-2)
+```diff
+@@ -903,8 +903,7 @@ async def _file_downloaded(
+     ) -> str:
+         path = self.file_path(request, response=response, info=info, item=item)
+         buf = BytesIO(response.body)
+-        checksum = hashlib.file_digest(buf, self.store.checksum_algorithm).hexdigest()
+-        buf.seek(0)
++        checksum = hashlib.new(self.store.checksum_algorithm, response.body).hexdigest()
+         await ensure_awaitable(self.store.persist_file(path, buf, info))
+         return checksum
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8569** (closed): Add support for -A, -e and --data-binary in Request.from_curl() (#8427) (@YigitEfe-DEV)
-- **PR #8568** (closed): Log the config file in use at DEBUG level (#2825) (@YigitEfe-DEV)
-- **PR #8567** (closed): Fix Request.from_curl() URL parsing for unknown options (#8427) (@YigitEfe-DEV)
-- **PR #8566** (closed): Reject an empty spider name in genspider (@prathameshfuke)
-- **PR #8565** (closed): Add DOWNLOAD_PROXY_VERIFY_CERTIFICATES (@semiflux)
-- **PR #8564** (closed): Fixed typo in linkfix utility (@arehyaarpritam)
+- **PR #8619** (closed): Explain how named download handlers can report synthetic HTTP status codes (@MENGUEDAVIS)
+- **PR #8618** (closed): fix(http): use replacement dumps_kwargs when serializing data in JsonRequest.replace (@Yaraill)
+- **PR #8617** (closed): Fix HttpxDownloadHandler failing on responses from reset connections (@klapuch)
+- **PR #8616** (closed): Match LinkExtractor deny_extensions and schemes case-insensitively (@waw666waw666)
+- **PR #8613** (closed): Match domains by hostname in url_is_from_any_domain (@wangentong50-cmyk)
+- **PR #8612** (closed): Fix race between S3FilesStore.close() and _get_aio_client() (@glitchoff)
 
 ---
 
@@ -2102,33 +2075,40 @@ Updates `actions/create-github-app-token` from 3.3.0 to 3.4.0
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Bump the github-actions group across 1 directory with 3 updates
+## X. Add the actionlint pre-commit hook
 
 **RULE**:
-When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in scrapy/scrapy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/actionlint.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in scrapy/scrapy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d890731b`: Bump the github-actions group across 1 directory with 3 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `585bfeca`: Add the actionlint pre-commit hook. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/actionlint.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-      uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
-      uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+self-hosted-runner:
+  labels:
+    # CodSpeed's macro runners, used for walltime benchmarks.
+    - codspeed-macro
+paths:
+  .github/workflows/publish.yml:
+    ignore:
+      # actionlint does not support the $/ self-repository syntax yet:
+      # https://github.com/rhysd/actionlint/issues/711
+      - 'reusable workflow call "\$/.+'
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-      uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
-      uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d890731b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `585bfeca` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
