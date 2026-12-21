@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-21T19:44:59.694Z",
-  "total_records": 4573,
+  "last_updated": "2026-12-21T19:58:59.578Z",
+  "total_records": 4575,
   "domains": {
     "A": {
       "total": 55,
@@ -137,7 +137,7 @@
       ]
     },
     "D": {
-      "total": 1475,
+      "total": 1476,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1613,7 +1613,8 @@
         "domain_intelligence-research-knowledge-intelligence-hf-systran-faster-whisper-small-learnings-core-i",
         "DOM-D-2007C062",
         "DOM-D-655B1296",
-        "DOM-D-8169595B"
+        "DOM-D-8169595B",
+        "DOM-D-41FD5AC3"
       ]
     },
     "E": {
@@ -3786,7 +3787,7 @@
       ]
     },
     "I": {
-      "total": 271,
+      "total": 272,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -4058,7 +4059,8 @@
         "domain_intelligence-content-information-intelligence-patrickdevivo-askgit-learnings-core-invariants",
         "DOM-I-0BF1FFD9",
         "domain_intelligence-content-information-intelligence-kgateway-dev-kgateway-core-invariants",
-        "domain_intelligence-content-information-intelligence-kgateway-dev-kgateway-learnings-core-invariants"
+        "domain_intelligence-content-information-intelligence-kgateway-dev-kgateway-learnings-core-invariants",
+        "domain_intelligence-content-information-intelligence-genkit-ai-genkit-learnings-core-invariants"
       ]
     },
     "J": {
@@ -39451,8 +39453,8 @@
       "title": "Architecture Intelligence: mswjs/msw Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mswjs-msw-architecture-intelligence-mswjs-msw-core-invariants.md",
       "repository": "mswjs/msw",
-      "content_hash": "20de669e9b89299a222a967ea4a7942e38d2781bb68ca178a73b5a083b97360e",
-      "created_at": "2026-12-16T00:11:43.284Z"
+      "content_hash": "429cfc67918573db679518f9b2b3b9692050e8af7734607e43b9217dcef7b093",
+      "created_at": "2026-12-21T19:58:02.514Z"
     },
     "DOM-H-0664FD36": {
       "record_id": "DOM-H-0664FD36",
@@ -39494,8 +39496,8 @@
       "title": "Architecture Intelligence: mswjs-msw-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mswjs-msw-learnings-architecture-intelligence-mswjs-msw-learnings-core-invariant.md",
       "repository": "mswjs-msw-learnings",
-      "content_hash": "1b624ecaccf426f79ae5fba2ccf89e962f21fd2745320425de279fdab890f760",
-      "created_at": "2026-12-16T00:11:52.493Z"
+      "content_hash": "ca1fc5665e97ed0385d019573b226b9dbcc53a4562b9bbd0a4d7732a22cb189f",
+      "created_at": "2026-12-21T19:58:17.352Z"
     },
     "domain_intelligence-research-knowledge-intelligence-biomejs-biome-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-biomejs-biome-core-invariants",
@@ -63864,8 +63866,8 @@
       "title": "Content & Information Intelligence: genkit-ai/genkit Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-genkit-ai-genkit-content-information-intelligence-genkit-ai-genkit-core-invarian.md",
       "repository": "genkit-ai/genkit",
-      "content_hash": "b8bd302dea406b9e40d4c8f8aa22516a63b21ac48557ac2f5025f49b862c83ec",
-      "created_at": "2026-12-10T05:52:38.380Z"
+      "content_hash": "3a003e7a246244c4dfb7b9af85c669b290a85c6a891d12dd50df57c07c035441",
+      "created_at": "2026-12-21T19:58:11.338Z"
     },
     "DOM-D-27271614": {
       "record_id": "DOM-D-27271614",
@@ -80980,8 +80982,8 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-op-studio-learnings-technical-construction-intelligence-zseven-w-op-stu.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "5cc2d9d78bc9b127cdd26ab240728c35bf059315502f5fda02cb29eb3e3a5235",
-      "created_at": "2026-12-21T19:16:20.680Z"
+      "content_hash": "408d7bfd03bedd7c81707af96565e6623aadff857aa5867fcab9142bdee3ba73",
+      "created_at": "2026-12-21T19:58:59.578Z"
     },
     "DOM-L-5596FB09": {
       "record_id": "DOM-L-5596FB09",
@@ -82533,6 +82535,57 @@
       "confidence": 0.71,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-21T19:16:14.891Z"
+    },
+    "DOM-D-41FD5AC3": {
+      "record_id": "DOM-D-41FD5AC3",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): genkit-ai/genkit",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/genkit-ai-genkit-learnings.md`  \n> **Source**: github ([https://github.com/genkit-ai/genkit](https://github.com/genkit-ai/genkit))  \n> **Source Version**: `33e7c672`  \n> **License**: Apache-2.0  \n> **Synthesized By**: zero-clone-structural-synt",
+      "content_hash": "57f7a5befe0d80a77fa1655ed8f5de0eb0c1f2960b7813901390a15ecf419c04",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/genkit-ai-genkit-learnings.md`  \n> **Source**: github ([https://github.com/genkit-ai -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/genkit-ai-genkit-learnings.md`  \n> **Source**: github ([https://github.com/genkit-ai",
+      "provenance": {
+        "source_uri": "project://genkit-ai-genkit/genkit-ai-genkit-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-21T19:58:18.165Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (genkit-ai-genkit)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of genkit-ai-genkit"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-21T19:58:53.979Z"
+    },
+    "domain_intelligence-content-information-intelligence-genkit-ai-genkit-learnings-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-genkit-ai-genkit-learnings-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: genkit-ai-genkit-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-genkit-ai-genkit-learnings-content-information-intelligence-genkit-ai-genkit-lea.md",
+      "repository": "genkit-ai-genkit-learnings",
+      "content_hash": "e245208b17fa8e01643b1ebf0f5a054f6accc25c732a53bbb1a8866c6c42f69a",
+      "created_at": "2026-12-21T19:58:55.629Z"
     }
   }
 }

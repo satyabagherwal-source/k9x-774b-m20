@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-21T19:44:53.912Z",
+  "updated_at": "2026-12-21T19:58:54.895Z",
   "stats": {
-    "total_discovered": 21361,
-    "approved_pending_harvest": 20317,
+    "total_discovered": 21365,
+    "approved_pending_harvest": 20319,
     "harvested_count": 0,
-    "rejected_count": 1044,
+    "rejected_count": 1046,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 20296,
+      "COMMUNITY_AND_EXPERT": 20300,
       "OFFICIAL_DOCUMENTATION": 613,
       "STANDARDS_AND_SPECIFICATIONS": 252,
       "ENGINEERING_BLOGS": 12,
@@ -462665,6 +462665,80 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
         "fileName": "freenet-freenet-core-learnings.md"
+      }
+    },
+    "SRC-B0215195F8D6": {
+      "id": "SRC-B0215195F8D6",
+      "url": "https://github.com/mswjs/msw/issues/2856",
+      "title": "https://github.com/mswjs/msw/issues/2856",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T19:58:16.104Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mswjs-msw-learnings.md",
+        "fileName": "mswjs-msw-learnings.md"
+      }
+    },
+    "SRC-A337618CE79A": {
+      "id": "SRC-A337618CE79A",
+      "url": "https://github.com/mswjs/msw/issues/2006",
+      "title": "https://github.com/mswjs/msw/issues/2006",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T19:58:16.345Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mswjs-msw-learnings.md",
+        "fileName": "mswjs-msw-learnings.md"
+      }
+    },
+    "SRC-04678BD32C85": {
+      "id": "SRC-04678BD32C85",
+      "url": "https://ollama.com/install.sh",
+      "title": "https://ollama.com/install.sh",
+      "status": "REJECTED_BINARY_EXECUTABLE_REJECTED",
+      "rejection_reasons": [
+        "BINARY_EXECUTABLE_REJECTED"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-21T19:58:54.572Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/genkit-ai-genkit-learnings.md",
+        "fileName": "genkit-ai-genkit-learnings.md"
+      }
+    },
+    "SRC-E44488D58786": {
+      "id": "SRC-E44488D58786",
+      "url": "http://localhost:11434/api/tags",
+      "title": "http://localhost:11434/api/tags",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-21T19:58:54.895Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/genkit-ai-genkit-learnings.md",
+        "fileName": "genkit-ai-genkit-learnings.md"
       }
     }
   }

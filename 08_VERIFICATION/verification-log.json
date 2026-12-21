@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261219-FBJ5",
-    "timestamp": "2026-12-19T06:58:06.497Z",
-    "repository": "amazon/chronos-2",
-    "learningId": "learn-huggingface-amazon-chronos-2",
-    "contentHash": "018781705014723dd0e00b68d3a16b7aa5796944968463ab24584c28ff77145a",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-FDN7",
-    "timestamp": "2026-12-19T06:58:09.235Z",
-    "repository": "pola-rs/polars",
-    "learningId": "learn-github-pola-rs-polars",
-    "contentHash": "5d3aea4a763995ccfb77bb599233a4199e125d1492a42183e06c7a2bad942fd7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261219-FH7U",
     "timestamp": "2026-12-19T06:58:13.866Z",
     "repository": "KeyboardKit/KeyboardKit",
@@ -7492,6 +7462,36 @@
     "contentHash": "82276c2d064808adbce7c85b63331606652418b74fac6137ca5e6cb487217389",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-605H",
+    "timestamp": "2026-12-21T19:58:01.541Z",
+    "repository": "mswjs/msw",
+    "learningId": "learn-github-mswjs-msw",
+    "contentHash": "66de72b2587e3e11088fa87941b42951977d7f5aa48e64f2ad3fb1c08f66165a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-67BX",
+    "timestamp": "2026-12-21T19:58:10.845Z",
+    "repository": "genkit-ai/genkit",
+    "learningId": "learn-github-genkit-ai-genkit",
+    "contentHash": "e7d7c202d9121266ca552f6359104ebb468b867a1788abaa40906581d44a65d8",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

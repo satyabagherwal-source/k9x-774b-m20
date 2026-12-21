@@ -20858,3 +20858,6 @@ Every entry in this ledger must capture:
 | `learn-github-vespa-engine-vespa` | `https://github.com/vespa-engine/vespa` | `150a6143` | Multi-dimensional audit evidence | 2026-12-21T19:31:57.625Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `61ce953e` | Multi-dimensional audit evidence | 2026-12-21T19:31:58.775Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `3f9382dc` | Multi-dimensional audit evidence | 2026-12-21T19:44:49.365Z |
+| `learn-github-mswjs-msw` | `https://github.com/mswjs/msw` | `e78b1ea0` | Multi-dimensional audit evidence | 2026-12-21T19:58:01.547Z |
+| `learn-github-genkit-ai-genkit` | `https://github.com/genkit-ai/genkit` | `33e7c672` | Multi-dimensional audit evidence | 2026-12-21T19:58:10.857Z |
+| `learn-dom-d-41fd5ac3` | `project://genkit-ai-genkit` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/genkit-ai-genkit-learnings.md` | 2026-12-21T19:58:54.072Z |

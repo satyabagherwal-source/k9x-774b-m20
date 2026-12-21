@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-21T19:44:49.376Z",
+  "last_updated": "2026-12-21T19:58:10.869Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9081,14 +9081,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-genkit-ai-genkit",
-      "content_hash": "510c1c75c4a8404e6d9c16b9a0aba5bf40d186649aec9edc73e941c6e3b8c0e5",
-      "verified_at": "2026-12-20T12:03:19.628Z",
+      "content_hash": "e7d7c202d9121266ca552f6359104ebb468b867a1788abaa40906581d44a65d8",
+      "verified_at": "2026-12-21T19:58:10.868Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T12:03:19.628Z"
+      "last_updated": "2026-12-21T19:58:10.868Z"
     },
     "guokaigdg/animal-island-ui": {
       "repository": "guokaigdg/animal-island-ui",
@@ -15276,14 +15276,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mswjs-msw",
-      "content_hash": "b936b18e1d678c31ad3b9a0cd9aa773354eaa745d7ae7e10449612f8237a47df",
-      "verified_at": "2026-12-16T00:11:42.564Z",
+      "content_hash": "66de72b2587e3e11088fa87941b42951977d7f5aa48e64f2ad3fb1c08f66165a",
+      "verified_at": "2026-12-21T19:58:01.557Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T00:11:42.564Z"
+      "last_updated": "2026-12-21T19:58:01.557Z"
     },
     "signerlabs/Klee": {
       "repository": "signerlabs/Klee",

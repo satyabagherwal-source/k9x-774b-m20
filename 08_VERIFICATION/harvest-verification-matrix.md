@@ -20825,3 +20825,6 @@
 | `CYCLE-20261221-8HF7` | `2026-12-21T19:31:57.619Z` | `vespa-engine/vespa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8879` | Yes (`17d0fb6f...`) |
 | `CYCLE-20261221-8I3L` | `2026-12-21T19:31:58.497Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15324` | Yes (`24e0edd8...`) |
 | `CYCLE-20261221-P0WF` | `2026-12-21T19:44:49.359Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15325` | Yes (`82276c2d...`) |
+| `CYCLE-20261221-605H` | `2026-12-21T19:58:01.541Z` | `mswjs/msw` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15326` | Yes (`66de72b2...`) |
+| `CYCLE-20261221-67BX` | `2026-12-21T19:58:10.845Z` | `genkit-ai/genkit` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/genkit-ai-genkit-learnings.md` | Yes (`e7d7c202...`) |
+| `CYCLE-2026-12-21-PROJ-EVOLVE` | `2026-12-21T19:58:54.072Z` | `genkit-ai-genkit` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-41FD5AC3` [Domain D] | Yes (`57f7a5be...`) |

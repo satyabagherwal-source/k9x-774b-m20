@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/genkit-ai-genkit-learnings.md`  
 > **Source**: github ([https://github.com/genkit-ai/genkit](https://github.com/genkit-ai/genkit))  
-> **Source Version**: `9fd7952e`  
+> **Source Version**: `33e7c672`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-20T12:03:18.698Z  
+> **Timestamp**: 2026-12-21T19:58:09.806Z  
 > **Learning ID**: `learn-github-genkit-ai-genkit`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/genkit-ai-genkit-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/genkit-ai/genkit](https://github.com/genkit-ai/genkit))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T12:03:18.694Z  
+> **Harvest Timestamp**: 2026-12-21T19:58:09.801Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Open-source framework for building agentic apps in JavaScript, Go, Dart, and Python, built and used in production by Google
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 6735 stars
+- **Stars / Engagement**: 6741 stars
 
 ---
 
@@ -2064,140 +2064,556 @@ export function formatTable(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9fd7952e` (2026-12-20)
-**Commit Message**: feat(genkit-tools/cli): add OBSERVABILITY COMMANDS group to root help (#7738)
+### Incident Patch 1: `33e7c672` (2026-12-20)
+**Commit Message**: chore(py): remove Python SDK (moved to genkit-ai/genkit-python) (#7717)
 
-**File**: `genkit-tools/cli/README.md` (modified, +6/-4)
+**File**: `.editorconfig` (modified, +0/-6)
 ```diff
-@@ -44,6 +44,12 @@ Available commands (run `genkit <command> --help` for the options of each comman
+@@ -13,12 +13,6 @@ trim_trailing_whitespace = true
+ [*.{js,jsx,ts,tsx}]
+ quote_type = single
  
-   list and inspect registered Genkit models
- 
-+### Observability Commands
-+
-+- `log list [flags]`
-+
-+  inspect runtime logs in reverse chronological order
-+
- - `trace list [flags]`, `trace view [flags] <traceId>`
- 
-   list and inspect recorded traces
-@@ -52,10 +58,6 @@ Available commands (run `genkit <command> --help` for the options of each comman
- 
-   inspect and export agent trajectories (supports `--session [sessionId]` and ATIF v1.8 export)
- 
--- `log list [flags]`
+-[*.py]
+-indent_size = 4
+-max_line_length = 120
+-indent_style = space
+-quote_type = single
 -
--  inspect runtime logs in reverse chronological order
--
- ### Additional Commands
- 
- - `config get <tag>`, `config set <tag> <value>`
+ [{Makefile,go.mod,go.sum,*.go,.gitmodules}]
+ indent_size = 4
+ indent_style = tab
 ```
 
-**File**: `genkit-tools/cli/src/cli.ts` (modified, +11/-10)
+**File**: `.github/ISSUE_TEMPLATE/py-runtime-bug-report.md` (removed, +0/-30)
 ```diff
-@@ -50,16 +50,12 @@ import { version } from './utils/version.js';
- /**
-  * Core user-facing commands displayed under CORE COMMANDS in root help.
-  */
--const coreCommands: Command[] = [
--  start,
--  action,
--  agent,
--  flow,
--  model,
--  trace,
--  trajectory,
--  log,
--];
-+const coreCommands: Command[] = [start, action, agent, flow, model];
-+
-+/**
-+ * Observability user-facing commands displayed under OBSERVABILITY COMMANDS in root help.
-+ */
-+const observabilityCommands: Command[] = [trace, trajectory, log];
- 
- /**
-  * Additional user-facing commands displayed under ADDITIONAL COMMANDS in root help.
-@@ -194,6 +190,11 @@ export async function startCLI(): Promise<void> {
-     program.addCommand(command);
-   }
- 
-+  program.commandsGroup('Observability Commands');
-+  for (const command of observabilityCommands) {
-+    program.addCommand(command);
-+  }
-+
-   program.commandsGroup('Additional Commands');
-   for (const command of additionalCommands) {
-     program.addCommand(command);
+@@ -1,30 +0,0 @@
+----
+-name: Python runtime bug report
+-about: Create a report for Python runtime
+-title: "[PY] "
+-labels: bug, python
+-assignees: ''
+-
+----
+-
+-**Describe the bug**
+-A clear and concise description of what the bug is. include full error messages.
+-
+-**To Reproduce**
+-Steps to reproduce the behavior. Code samples.
+-
+-**Expected behavior**
+-A clear and concise description of what you expected to happen.
+-
+-**Screenshots**
+-If applicable, add screenshots to help explain your problem.
+-
+-**Runtime (please complete the following information):**
+- - OS: [e.g. Linux, macOS]
+- - Genkit Version: [e.g. 0.3.1]
+-
+-**Python version**
+- - Run `python3 --version` at paste here
+-
+-**Additional context**
+-Add any other context about the problem here.
 ```
 
-**File**: `genkit-tools/cli/tests/cli.test.ts` (modified, +19/-13)
+**File**: `.github/actions/setup-ollama/action.yml` (removed, +0/-105)
 ```diff
-@@ -493,7 +493,7 @@ describe('startCLI', () => {
-     );
-   });
+@@ -1,105 +0,0 @@
+-# Copyright 2026 Google LLC
+-#
+-# Licensed under the Apache License, Version 2.0 (the "License");
+-# you may not use this file except in compliance with the License.
+-# You may obtain a copy of the License at
+-#
+-#     http://www.apache.org/licenses/LICENSE-2.0
+-#
+-# Unless required by applicable law or agreed to in writing, software
+-# distributed under the License is distributed on an "AS IS" BASIS,
+-# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+-# See the License for the specific language governing permissions and
+-# limitations under the License.
+-#
+-# SPDX-License-Identifier: Apache-2.0
+-
+-# ══════════════════════════════════════════════════════════════════════
+-# Reusable composite action: Install Ollama and cache models
+-#
+-# Installs the Ollama server, starts it in the background, pulls the
+-# requested models, and caches them between CI runs using
+-# actions/cache.  The cache key includes the model list so pulling
+-# different models in different workflows produces separate caches.
+-#
+-# Usage:
+-#
+-#   - uses: ./.github/actions/setup-ollama
+-#     with:
+-#       models: "gemma3:4b"
+-#
+-# The Ollama model blobs live under ~/.ollama/models.  The cache
+-# restores this directory before pulling, so only new or updated
+-# models trigger a download.
+-# ══════════════════════════════════════════════════════════════════════
+-
+-name: Setup Ollama
+-description: Install Ollama, pull models, and cache them between runs.
+-
+-inputs:
+-  models:
+-    description: >-
+-      Space-separated list of Ollama model tags to pull
+-      (e.g. "gemma3:4b").
+-    required: true
+-  ollama-version:
+-    description: >-
+-      Ollama version to install.  "latest" fetches the newest release.
+-    required: false
+-    default: latest
+-
+-runs:
+-  using: composite
+-  steps:
+-    # ── 1. Restore cached models ────────────────────────────────────
+-    - name: Restore Ollama model cache
+-      id: cache-ollama
+-      uses: actions/cache@v4
+-      with:
+-        path: ~/.ollama/models
+-        # Key includes the model list so different model sets get
+-        # separate caches.  The runner OS is included because model
+-        # blobs are platform-independent but the directory layout
+-        # could theoretically differ.
+-        key: ollama-models-${{ runner.os }}-${{ inputs.models }}
+-
+-    # ── 2. Install Ollama ───────────────────────────────────────────
+-    - name: Install Ollama
+-      shell: bash
+-      run: |
+-        curl -fsSL https://ollama.com/install.sh | sh
+-        echo "Ollama version: $(ollama --version)"
+-
+-    # ── 3. Start Ollama server ──────────────────────────────────────
+-    - name: Start Ollama server
+-      shell: bash
+-      run: |
+-        ollama serve &
+-        # Wait for the server to be ready (up to 30 seconds).
+-        for i in $(seq 1 30); do
+-          if curl -sf http://localhost:11434/api/tags >/dev/null 2>&1; then
+-            echo "Ollama server is ready"
+-            break
+-          fi
+-          sleep 1
+-        done
+-
+-        # Final check to ensure the server is ready before proceeding.
+-        if ! curl -sf http://localhost:11434/api/tags >/dev/null 2>&1; then
+-          echo "::error::Ollama server failed to start after 30 seconds."
+-          exit 1
+-        fi
+-
+-    # ── 4. Pull models (skips if already cached) ────────────────────
+-    - name: Pull Ollama models
+-      shell: bash
+-      env:
+-        OLLAMA_MODELS: ${{ inputs.models }}
+-      run: |
+-        for model in $OLLAMA_MODELS; do
+-          echo "::group::Pulling $model"
+-          ollama pull "$model"
+-          echo "::endgroup::"
+-        done
+-        echo "Available models:"
+-        ollama list
+```
+
+**File**: `.github/dependabot.yml` (modified, +0/-19)
+```diff
+@@ -131,22 +131,3 @@ updates:
+       - dependency-name: "*"
+         update-types:
+           - "version-update:semver-major"
+-
+-  # Maintain dependencies for Python (uv workspace)
+-  - package-ecosystem: "uv"
+-    directory: "/py"
+-    schedule:
+-      interval: "weekly"
+-    cooldown:
+-      default-days: 7
+-    groups:
+-      py-dependencies:
+-        patterns:
+-          - "*"
+-        update-types:
+-          - "minor"
+-          - "patch"
+-    ignore:
+-      - dependency-name: "*"
+-        update-types:
+-          - "version-update:semver-major"
+```
+
+**File**: `.github/labeler.yml` (modified, +0/-8)
+```diff
+@@ -27,7 +27,6 @@ docs:
+           - "**/*.rst"
+           - "LICENSE"
+           - "docs/**"
+-          - "py/engdocs/**"
  
--  it('renders grouped help with CORE COMMANDS, ADDITIONAL COMMANDS, EXAMPLES, JSON OUTPUT, and LEARN MORE on --help', async () => {
-+  it('renders grouped help with CORE COMMANDS, OBSERVABILITY COMMANDS, ADDITIONAL COMMANDS, EXAMPLES, JSON OUTPUT, and LEARN MORE on --help', async () => {
-     let stdout = '';
-     vi.spyOn(process.stdout, 'write').mockImplementation((chunk) => {
-       stdout += String(chunk);
-@@ -507,21 +507,23 @@ describe('startCLI', () => {
-     await expect(startCLI()).rejects.toThrow('process.exit');
+ go:
+   - changed-files:
+@@ -37,13 +36,6 @@ go:
+           - "**/go.sum"
+           - "go/**"
  
-     const lines = stripVTControlCharacters(stdout).split('\n');
--    const examplesIdx = lines.indexOf('EXAMPLES');
--    const examplesEndIdx =
--      examplesIdx === -1 ? -1 : lines.indexOf('', examplesIdx + 1);
--    const examples =
--      examplesIdx === -1
--        ? []
--        : lines
--            .slice(
--              examplesIdx + 1,
--              examplesEndIdx === -1 ? undefined : examplesEndIdx
--            )
--            .map((line) => line.trim());
-+    const extractSectionLines = (heading: string): string[] => {
-+      const startIdx = lines.indexOf(heading);
-+      if (startIdx === -1) return [];
-+      const endIdx = lines.indexOf('', startIdx + 1);
-+      return lines.slice(startIdx + 1, endIdx === -1 ? undefined : endIdx);
-+    };
-+    const extractCommands = (heading: string): string[] =>
-+      extractSectionLines(heading)
-+        .map((line) => /^ {2}(\S+)/.exec(line)?.[1])
-+        .filter((name): name is string => name !== undefined);
-+    const examples = extractSectionLines('EXAMPLES').map((line) => line.trim());
-     expect({
-       tagline: lines[0],
-       headings: lines.filter((line) => /^[A-Z][A-Z ]+$/.test(line)),
-+      coreCommands: extractCommands('CORE COMMANDS'),
-+      observabilityCommands: extractCommands('OBSERVABILITY COMMANDS'),
-+      additionalCommands: extractCommands('ADDITIONAL COMMANDS'),
-       examples,
-       hasDocsLink: stdout.includes('https://genkit.dev/docs/devtools/'),
-       showsHidden: stdout.includes('dev:test-model'),
-@@ -532,12 +534,16 @@ describe('startCLI', () => {
-       headings: [
-         'USAGE',
-         'CORE COMMANDS',
-+        'OBSERVABILITY COMMANDS',
-         'ADDITIONAL COMMANDS',
-         'FLAGS',
-         'EXAMPLES',
-         'JSON OUTPUT',
-         'LEARN MORE',
-       ],
-+      coreCommands: ['action', 'agent', 'flow', 'model', 'start'],
-+      observabilityCommands: ['log', 'trace', 'trajectory'],
-+      additionalCommands: ['config', 'docs', 'mcp'],
-       examples: [
-         '$ genkit start -- npm run dev',
-         `$ genkit flow run myFlow '{"topic": "pizza"}' -- npm run dev`,
+-python:
+-  - changed-files:
+-      - any-glob-to-any-file:
+-          - "**/*.py"
+-          - "**/pyproject.toml"
+-          - "py/**"
+-
+ js:
+   - changed-files:
+       - any-glob-to-any-file:
+```
+
+**File**: `.github/workflows/changes.yml` (modified, +0/-11)
+```diff
+@@ -54,15 +54,9 @@ on:
+       js:
+         description: "js/**"
+         value: ${{ jobs.detect.outputs.js }}
+-      python:
+-        description: "py/**"
+-        value: ${{ jobs.detect.outputs.python }}
+       tools:
+         description: "genkit-tools/** (CLI, Dev UI server, telemetry server)"
+         value: ${{ jobs.detect.outputs.tools }}
+-      schema:
+-        description: "genkit-tools/genkit-schema.json"
+-        value: ${{ jobs.detect.outputs.schema }}
+       samples:
+         description: "samples/**"
+         value: ${{ jobs.detect.outputs.samples }}
+@@ -82,9 +76,7 @@ jobs:
+     outputs:
+       go: ${{ steps.areas.outputs.go }}
+       js: ${{ steps.areas.outputs.js }}
+-      python: ${{ steps.areas.outputs.python }}
+       tools: ${{ steps.areas.outputs.tools }}
+-      schema: ${{ steps.areas.outputs.schema }}
+       samples: ${{ steps.areas.outputs.samples }}
+       specs: ${{ steps.areas.outputs.specs }}
+       other: ${{ steps.other.outputs.other }}
+@@ -95,9 +87,7 @@ jobs:
+           filters: |
+             go: go/**
+             js: js/**
+-            python: py/**
+             tools: genkit-tools/**
+-            schema: genkit-tools/genkit-schema.json
+             samples: samples/**
+             specs: tests/specs/**
+ 
+@@ -114,7 +104,6 @@ jobs:
+               - "**"
+               - "!go/**"
+               - "!js/**"
+-              - "!py/**"
+               - "!genkit-tools/**"
+               - "!samples/**"
+               - "!tests/specs/**"
+```
+
+**File**: `.github/workflows/publish_python.yml` (removed, +0/-132)
+```diff
+@@ -1,132 +0,0 @@
+-# Copyright 2026 Google LLC
+-#
+-# Licensed under the Apache License, Version 2.0 (the "License");
+-# you may not use this file except in compliance with the License.
+-# You may obtain a copy of the License at
+-#
+-#     http://www.apache.org/licenses/LICENSE-2.0
+-#
+-# Unless required by applicable law or agreed to in writing, software
+-# distributed under the License is distributed on an "AS IS" BASIS,
+-# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+-# See the License for the specific language governing permissions and
+-# limitations under the License.
+-#
+-# SPDX-License-Identifier: Apache-2.0
+-
+-# Publish all Python packages to PyPI.
+-#
+-# Triggered by pushing a tag like py/v0.7.0 or manually via workflow_dispatch.
+-# Auth uses PyPI trusted publishing (OIDC) — no API tokens needed.
+-
+-name: Publish Python
+-
+-on:
+-  push:
+-    tags:
+-      - "py/v*"
+-  workflow_dispatch:
+-
+-concurrency:
+-  group: publish-python-${{ github.ref }}
+-  cancel-in-progress: false
+-
+-permissions:
+-  contents: read
+-
+-jobs:
+-  publish:
+-    runs-on: ubuntu-latest
+-    permissions:
+-      id-token: write
+-    environment:
+-      name: pypi_github_publishing
+-    steps:
+-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+-        with:
+-          persist-credentials: false
+-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+-        with:
+-          enable-cache: true
+-          python-version: "3.12"
+-          version: "0.6.6"
+-
+-      - name: Build and publish packages
+-        run: |
+-          set -uo pipefail
+-
+-          # Publish all core and plugin packages for v0.10.0 release.
+-          PACKAGES=(
+-            py/packages/genkit
+-            py/packages/genkit-a2ui
+-            py/packages/genkit-amazon-bedrock
+-            py/packages/genkit-anthropic
+-            py/packages/genkit-django
+-            py/packages/genkit-evaluators
+-            py/packages/genkit-fastapi
+-            py/packages/genkit-flask
+-            py/packages/genkit-google-cloud
+-            py/packages/genkit-google-genai
+-            py/packages/genkit-mcp
+-            py/packages/genkit-middleware
+-            py/packages/genkit-otel
+-            py/packages/genkit-ollama
+-            py/packages/genkit-openai
+-            py/packages/genkit-vertexai
+-          )
+-
+-          FAILED=()
+-          for pkg in "${PACKAGES[@]}"; do
+-            echo "::group::$pkg"
+-            if uv build "$pkg" --out-dir dist/; then
+-              echo "Build succeeded: $pkg"
+-            else
+-              echo "::error::Build failed: $pkg"
+-              FAILED+=("$pkg")
+-            fi
+-            echo "::endgroup::"
+-          done
+-
+-          # Python-floor shim (genkit 0.3.0): gives Python <= 3.9 users a clear
+-          # upgrade message instead of resolving an unrelated pre-transfer
+-          # package. sdist ONLY - a wheel would install as an empty package on
+-          # old Pythons. skip-existing makes this a no-op after first publish.
+-          # See py/floor-shim/README.md.
+-          echo "::group::py/floor-shim (sdist only)"
+-          if uv build --sdist py/floor-shim --out-dir dist/; then
+-            echo "Build succeeded: py/floor-shim"
+-          else
+-            echo "::error::Build failed: py/floor-shim"
+-            FAILED+=("py/floor-shim")
+-          fi
+-          echo "::endgroup::"
+-
+-          if [ ${#FAILED[@]} -gt 0 ]; then
+-            echo "::error::Failed packages: ${FAILED[*]}"
+-            exit 1
+-          fi
+-
+-      - name: Publish to PyPI
+-        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+-        with:
+-          packages-dir: dist/
+-          verbose: true
+-          skip-existing: true
+-
+-  verify:
+-    needs: publish
+-    runs-on: ubuntu-latest
+-    permissions:
+-      contents: read
+-    steps:
+-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+-        with:
+-          python-version: "3.12"
+-      - name: Smoke test
+-        env:
+-          TAG: ${{ github.ref_name }}
+-        run: |
+-          VERSION="${TAG#py/v}"
+-          [[ "$VERSION" == "$TAG" ]] && VERSION="${TAG#release/py/}"
+-          pip install "genkit==${VERSION}"
+-          python -c "from genkit import Genkit; Genkit(); print('ok')"
+```
+
+**File**: `.github/workflows/python-samples.yml` (removed, +0/-170)
+```diff
+@@ -1,170 +0,0 @@
+-# Copyright 2026 Google LLC
+-#
+-# Licensed under the Apache License, Version 2.0 (the "License");
+-# you may not use this file except in compliance with the License.
+-# You may obtain a copy of the License at
+-#
+-#     http://www.apache.org/licenses/LICENSE-2.0
+-#
+-# Unless required by applicable law or agreed to in writing, software
+-# distributed under the License is distributed on an "AS IS" BASIS,
+-# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+-# See the License for the specific language governing permissions and
+-# limitations under the License.
+-#
+-# SPDX-License-Identifier: Apache-2.0
+-
+-# ══════════════════════════════════════════════════════════════════════
+-# Python Samples: Build + Smoke Test
+-#
+-# Verifies that Python samples install and import cleanly.  Samples
+-# that require Ollama get a local Ollama server with cached models.
+-#
+-# Ollama samples are tested on a single Python version to keep CI
+-# costs reasonable (model downloads are ~2-4 GB each).
+-# ══════════════════════════════════════════════════════════════════════
+-
+-name: Python Samples
+-
+-# Disabled for now — enable when ready for regular CI runs.
+-# To run manually: Actions → Python Samples → Run workflow.
+-on:
+-  workflow_dispatch: {}
+-  # pull_request:
+-  #   paths:
+-  #     - "py/samples/**"
+-  #     - "py/packages/**"
+-  #     - "py/plugins/**"
+-  #     - ".github/workflows/python-samples.yml"
+-
+-concurrency:
+-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+-  cancel-in-progress: true
+-
+-permissions:
+-  contents: read
+-
+-jobs:
+-  # ═══════════════════════════════════════════════════════════════════
+-  # Samples that do NOT need Ollama — just verify they install + import
+-  # ═══════════════════════════════════════════════════════════════════
+-  build-samples:
+-    name: Build (${{ matrix.sample }})
+-    runs-on: ubuntu-latest
+-    permissions:
+-      contents: read
+-    strategy:
+-      fail-fast: false
+-      matrix:
+-        sample:
+-          - provider-google-genai-hello
+-          - provider-google-genai-code-execution
+-          - provider-google-genai-context-caching
+-          - provider-google-genai-media-models-demo
+-          - provider-google-genai-vertexai-hello
+-          - provider-google-genai-vertexai-image
+-          - provider-anthropic-hello
+-          - provider-compat-oai-hello
+-          - provider-vertex-ai-model-garden
+-          - framework-prompt-demo
+-          - framework-format-demo
+-          - framework-context-demo
+-          - framework-middleware-demo
+-          - framework-dynamic-tools-demo
+-          - framework-tool-interrupts
+-          - framework-restaurant-demo
+-          - web-fastapi-bugbot
+-          - web-flask-hello
+-    steps:
+-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+-        with:
+-          persist-credentials: false
+-
+-      - name: Install uv and setup Python
+-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+-        with:
+-          enable-cache: true
+-          python-version: "3.12"
+-
+-      - name: Install sample dependencies
+-        env:
+-          SAMPLE: ${{ matrix.sample }}
+-        run: |
+-          cd py
+-          uv sync --package "$SAMPLE"
+-
+-      - name: Verify sample imports
+-        env:
+-          SAMPLE: ${{ matrix.sample }}
+-        run: |
+-          cd py/samples/"$SAMPLE"
+-          # Attempt to import the sample's main module.
+-          uv run python -c "
+-          import importlib, pathlib, sys
+-          src = pathlib.Path('src')
+-          if src.is_dir():
+-              for pkg in src.iterdir():
+-                  if pkg.is_dir() and (pkg / '__init__.py').exists():
+-                      mod = pkg.name
+-                      print(f'Importing {mod}...')
+-                      importlib.import_module(mod)
+-                      print(f'  OK')
+-          else:
+-              print('No src/ directory, skipping import check')
+-          "
+-
+-  # ═══════════════════════════════════════════════════════════════════
+-  # Ollama samples — need a running Ollama server with cached models
+-  # ═══════════════════════════════════════════════════════════════════
+-  ollama-samples:
+-    name: Ollama (${{ matrix.sample }})
+-    runs-on: ubuntu-latest
+-    permissions:
+-      contents: read
+-    strategy:
+-      fail-fast: false
+-      matrix:
+-        include:
+-          - sample: provider-ollama-hello
+-            models: "gemma3:1b"
+-    steps:
+-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+-        with:
+-          persist-credentials: false
+-
+-      - name: Install uv and setup Python
+-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+-        with:
+-          enable-cache: true
+-          python-version: "3.12"
+-
+-      - name: Setup Ollama with model caching
+-        uses: ./.github/actions/setup-ollama
+-        with:
+-         
 ```
 
 #### Recent Merged Pull Requests:
@@ -2220,42 +2636,3 @@ Observed empirical fixes and code patches:
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. genkit-tools/cli): add OBSERVABILITY COMMANDS group to root help
-
-**RULE**:
-When implementing operations in `genkit-tools/cli/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in genkit-ai/genkit. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `9fd7952e`: genkit-tools/cli): add OBSERVABILITY COMMANDS group to root help. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `genkit-tools/cli/README.md`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```typescript
-// Verified production-grade fix pattern:
-### Observability Commands
-
-- `log list [flags]`
-
-  inspect runtime logs in reverse chronological order
-
-```
-
-**NEGATIVE CONSTRAINT**:
-```typescript
-// Induced defect failure mode:
-- `log list [flags]`
-
-  inspect runtime logs in reverse chronological order
-
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9fd7952e` are properly handled with clean fallback behavior.

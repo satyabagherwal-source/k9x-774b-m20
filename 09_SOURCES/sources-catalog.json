@@ -5973,10 +5973,10 @@
     "repository": "genkit-ai/genkit",
     "platform": "github",
     "sourceUrl": "https://github.com/genkit-ai/genkit",
-    "sourceVersion": "9fd7952e",
+    "sourceVersion": "33e7c672",
     "license": "Apache-2.0",
-    "contentHash": "510c1c75c4a8404e6d9c16b9a0aba5bf40d186649aec9edc73e941c6e3b8c0e5",
-    "lastHarvestedAt": "2026-12-20T12:03:19.540Z",
+    "contentHash": "e7d7c202d9121266ca552f6359104ebb468b867a1788abaa40906581d44a65d8",
+    "lastHarvestedAt": "2026-12-21T19:58:10.857Z",
     "learningId": "learn-github-genkit-ai-genkit"
   },
   "guokaigdg-animal-island-ui": {
@@ -10153,10 +10153,10 @@
     "repository": "mswjs/msw",
     "platform": "github",
     "sourceUrl": "https://github.com/mswjs/msw",
-    "sourceVersion": "82d330fd",
+    "sourceVersion": "e78b1ea0",
     "license": "MIT",
-    "contentHash": "b936b18e1d678c31ad3b9a0cd9aa773354eaa745d7ae7e10449612f8237a47df",
-    "lastHarvestedAt": "2026-12-16T00:11:42.555Z",
+    "contentHash": "66de72b2587e3e11088fa87941b42951977d7f5aa48e64f2ad3fb1c08f66165a",
+    "lastHarvestedAt": "2026-12-21T19:58:01.547Z",
     "learningId": "learn-github-mswjs-msw"
   },
   "signerlabs-klee": {

@@ -4,24 +4,24 @@
 {
   "source_repository": "genkit-ai/genkit",
   "source_url": "https://github.com/genkit-ai/genkit",
-  "source_version": "872e7c26",
+  "source_version": "33e7c672",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-10T05:52:38.093Z",
+  "timestamp": "2026-12-21T19:58:11.336Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-genkit-ai-genkit",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [genkit-ai/genkit](https://github.com/genkit-ai/genkit) (Revision: `872e7c26`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-10T05:52:38.093Z`  
+> **Provenance**: Harvested from [genkit-ai/genkit](https://github.com/genkit-ai/genkit) (Revision: `33e7c672`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-21T19:58:11.336Z`  
 > **Learning ID**: `learn-github-genkit-ai-genkit`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), A (Human & Need Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 51%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), G (Architecture Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from genkit-ai/genkit:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/genkit-ai-genkit-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/genkit-ai/genkit](https://github.com/genkit-ai/genkit))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T05:52:36.165Z  
+> **Harvest Timestamp**: 2026-12-21T19:58:09.801Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Open-source framework for building agentic apps in JavaScript, Go, Dart, and Python, built and used in production by Google
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 6715 stars
+- **Stars / Engagement**: 6741 stars
 
 ---
 
@@ -74,21 +74,10 @@ import { GenkitToolsError } from '@genkit-ai/tools-common/manager';
 import path from 'path';
 import { z } from 'zod';
 import {
-  SUPPORTED_DOC_LANGUAGES,
-  detectProjectLanguage,
-  type SupportedDocLanguage,
-} from '../utils/docs.js';
-import {
   resolveTelemetryServer,
   startDevProcessManager,
   startManager,
 } from '../utils/manager-utils.js';
-
-export {
-  SUPPORTED_DOC_LANGUAGES,
-  detectProjectLanguage,
-  type SupportedDocLanguage,
-};
 
 export function formatMcpError(err: unknown): string {
   if (err instanceof GenkitToolsError) {
@@ -236,6 +225,1046 @@ export class McpRuntimeManager {
 
 ```
 
+### Core Architecture Module: `genkit-tools/cli/src/utils/action-cli.ts`
+```
+/**
+ * Copyright 2026 Google LLC
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+import type { BaseRuntimeManager } from '@genkit-ai/tools-common/manager';
+import { findProjectRoot, logger } from '@genkit-ai/tools-common/utils';
+import * as clc from 'colorette';
+import { Option, type Command } from 'commander';
+import { writeFile } from 'fs/promises';
+import {
+  ACTION_RUN_JSON_FIELDS,
+  summarizeOversizedSchema,
+  type ActionDetail,
+} from './actions.js';
+import { RUNTIME_HELP_SECTION } from './help.js';
+import {
+  EXPERIMENTAL_AUTH_OPTION_HELP,
+  runWithManager,
+} from './manager-utils.js';
+import { parseJson } from './option-parsers.js';
+import {
+  addJsonOutputOption,
+  writeJsonOutput,
+  type JsonOutputOptions,
+} from './output-format.js';
+import { writeStderr, writeStdout } from './output.js';
+
+/** Shared options for commands that can spawn an ephemeral runtime via `-- <command...>`. */
+export interface RuntimeCommandOptions {
+  /** --experimental-auth. */
+  experimentalAuth?: boolean;
+}
+
+/** Shared options for `action view`, `flow view`, `model view`, and `agent view`. */
+export interface ActionViewOptions
+  extends JsonOutputOptions, RuntimeCommandOptions {
+  /** Show full output without omitting large fields. */
+  full?: boolean;
+}
+
+/** Shared options for `action run` and `flow run`. */
+export interface ActionRunOptions
+  extends JsonOutputOptions, RuntimeCommandOptions {
+  output?: string;
+  stream?: boolean;
+  context?: Record<string, unknown>;
+}
+
+/** Extra formatted section appended to human-readable action detail output. */
+export interface ActionDetailSection {
+  label: string;
+  value: string;
+  /** If true, prints the label on its own line followed by the value on subsequent lines. */
+  multiline?: boolean;
+}
+
+/** Options controlling how {@link formatActionDetail} renders schema blocks. */
+export interface FormatActionDetailOptions {
+  /** Render oversized schema/metadata blocks in full instead of 1-line summaries. */
+  full?: boolean;
+  /** Byte threshold above which schema/metadata blocks are summarized when `full` is not set. */
+  maxSchemaBytes?: number;
+}
+
+/**
+ * Formats a schema or metadata field as an {@link ActionDetailSection},
+ * summarizing it on a single line when it exceeds the inline byte cap and
+ * `full` is not set.
+ */
+export function formatSchemaSection(
+  label: string,
+  jsonField: string,
+  value: unknown,
+  options?: FormatActionDetailOptions
+): ActionDetailSection {
+  if (!options?.full) {
+    const summary = summarizeOversizedSchema(
+      value,
+      jsonField,
+      options?.maxSchemaBytes
+    );
+    if (summary) {
+      return { label, value: summary };
+    }
+  }
+  return {
+    label,
+    value: JSON.stringify(value, undefined, 2),
+    multiline: true,
+  };
+}
+
+/**
+ * Formats an action detail record into human-readable sections.
+ */
+export function formatActionDetail(
+  detail: ActionDetail,
+  extraSections: readonly ActionDetailSection[] = [],
+  options?: FormatActionDetailOptions
+): string {
+  const lines: string[] = [
+    `${clc.bold('Key:')}         ${detail.key}`,
+    `${clc.bold('Type:')}        ${detail.type || 'unknown'}`,
+    `${clc.bold('Name:')}        ${detail.name}`,
+  ];
+
+  if (detail.description) {
+    lines.push(`${clc.bold('Description:')} ${detail.description}`);
+  }
+
+  const pushSection = (section: ActionDetailSection) => {
+    if (section.multiline) {
+      lines.push('', `${clc.bold(`${section.label}:`)}`, section.value);
+    } else {
+      const pad = Math.max(1, 13 - (section.label.length + 1));
+      lines.push(
+        `${clc.bold(`${section.label}:`)}${' '.repeat(pad)}${section.value}`
+      );
+    }
+  };
+
+  for (const section of extraSections) {
+    pushSection(section);
+  }
+
+  if (detail.inputSchema) {
+    pushSection(
+      formatSchemaSection(
+        'Input Schema',
+        'inputSchema',
+        detail.inputSchema,
+        options
+      )
+    );
+  }
+
+  if (detail.outputSchema) {
+    pushSection(
+      formatSchemaSection(
+        'Output Schema',
+        'outputSchema',
+        detail.outputSchema,
+        options
+      )
+    );
+  }
+
+  if (detail.metadata && Object.keys(detail.metadata).length > 0) {
+    pushSection(
+      formatSchemaSection('Metadata', 'metadata', detail.metadata, options)
+    );
+  }
+
+  return lines.join('\n');
+}
+
+/**
+ * Extracts trailing `-- <command...>` runtime arguments from Commander's
+ * `cmd.args` using `argv` (defaults to `process.argv`).
+ *
+ * Commander strips the `--` separator from `cmd.args`; locating `--` in `argv`
+ * distinguishes positional arguments belonging to the CLI command from the
+ * ephemeral runtime command. A trailing `--` with no following arguments is
+ * ignored (`runtimeCommand: undefined`).
+ */
+export function parseRuntimeCommandArgs(
+  cmd: Command,
+  argv: readonly string[] = process.argv
+): { commandArgs: string[]; runtimeCommand?: string[] } {
+  const dashDashIndex = argv.indexOf('--');
+  if (dashDashIndex !== -1) {
+    const numArgsAfterDashDash = argv.length - dashDashIndex - 1;
+    if (numArgsAfterDashDash > 0) {
+      return {
+        runtimeCommand: cmd.args.slice(-numArgsAfterDashDash),
+        commandArgs: cmd.args.slice(0, cmd.args.length - numArgsAfterDashDash),
+      };
+    }
+  }
+  return { commandArgs: [...cmd.args] };
+}
+
+/**
+ * Attaches ephemeral runtime spawning support (`allowExcessArguments(true)`,
+ * `--experimental-auth`, the `RUNTIME` help section, and a `preAction` guard
+ * ensuring required positional arguments precede `-- <command...>`) to a
+ * runtime-backed command (`list`, `view`, or `run`).
+ */
+export function addRuntimeCommandOptions(cmd: Command): Command {
+  return cmd
+    .allowExcessArguments(true)
+    .addOption(
+      new Option(
+        '--experimental-auth',
+        EXPERIMENTAL_AUTH_OPTION_HELP
+      ).helpGroup('Experimental Flags')
+    )
+    .addHelpText('after', RUNTIME_HELP_SECTION)
+    .hook('preAction', (thisCommand) => {
+      const { commandArgs, runtimeCommand } =
+        parseRuntimeCommandArgs(thisCommand);
+      const requiredArgs = thisCommand.registeredArguments.filter(
+        (arg) => arg.required
+      );
+      if (runtimeCommand && commandArgs.length < requiredArgs.length) {
+        thisCommand.error(
+          `error: missing required argument '${requiredArgs[commandArgs.length].name()}'`
+        );
+      }
+    });
+}
+
+/**
+ * Attaches the shared `view` subcommand options (`--full`, `--json`,
+ * `--fields`, `--experimental-auth`, and `-- <command...>` runtime support).
+ */
+export function addActionViewOptions(
+  cmd: Command,
+  jsonFields: readonly string[]
+): Command {
+  return addRuntimeCommandOptions(
+    addJsonOutputOption(
+      cmd.option('--full', 'Show full output without omitting large fields'),
+      jsonFields
+    )
+  );
+}
+
+/**
+ * Attaches the shared execution options (`--stream`, `--context`, `--output`,
+ * `--json`, `--fields`, `--experimental-auth`) to a `run` subcommand.
+ */
+export function addActionRunOptions(
+  cmd: Command,
+  targetLabel: string
+): Command {
+  return addRuntimeCommandOptions(
+    addJsonOutputOption(
+      cmd
+        .option('-s, --stream', 'Stream output chunks as JSON')
+        .option(
+          '-c, --context <JSON>',
+          'JSON object passed to context',
+          parseJson
+        )
+        .option(
+          '--output <filename>',
+          `Name of the output file to write the ${targetLabel} result`
+        ),
+      ACTION_RUN_JSON_FIELDS
+    )
+  );
+}
+
+/** Optional overrides for {@link executeActionRun} (e.g. session init for agents). */
+export interface ExecuteActionRunExtras {
+  /** Initialization parameters passed to `manager.runAction({ init })`. */
+  init?: Record<string, unknown>;
+  /** Pre-built input payload used instead of parsing `[data]` JSON. */
+  inputOverride?: unknown;
+}
+
+/**
+ * Executes a registered Genkit action using the shared Reflection API runner.
+ * Used by `action run`, `agent run`, and `flow run`.
+ */
+export async function executeActionRun(
+  actionKey: string,
+  data: string | undefined,
+  options: ActionRunOptions,
+  cmd: Command,
+  extras?: ExecuteActionRunExtras
+): Promise<void> {
+  const { commandArgs, runtimeCommand } = parseRuntimeCommandArgs(cmd);
+  if (runtimeCommand && commandArgs.length === 0) {
+    logger.error('Missing required action/flow argument before `--`.');
+    process.exitCode = 1;
+    return;
+  }
+  const actualData: string | undefined = runtimeCommand
+    ? commandArgs.length > 1
+      ? commandArgs[1]
+      : undefined
+    : data;
+
+  if (options.stream && options.json) {
+    logger.error('--stream is not supported with --json.');
+    process.exitCode = 1;
+    return;
+  }
+
+  let parsedInput: unknown;
+  if (extras?.inputOverride !== undefined) {
+    parsedInput = extras.inputOverride;
+  } else if (actualData !== undefined) {
+    try {
+      parsedInput = parseJson(actualData);
+    } catch (e: unknown) {
+      logger.error(
+        `Invalid JSON in [data]: ${e instanceof Error ? e.message : String(e)}`
+      );
+      process.exitCode = 1;
+      return;
+    }
+  }
+
+  const projectRoot = await findProjectRoot();
+
+  const runAction = async (manager: BaseRuntimeManager) => {
+    let traceId: string | undefined;
+    const response = await manager.runAction(
+      {
+        key: actionKey,
+        input: parsedInput,
+        ...(extras?.init ? { init: extras.init } : {}),
+        context: options.context,
+      },
+      options.stream
+        ? (chunk) => writeStdout(JSON.stringify(chunk, undefined, '  '))
+        : undefined,
+      (tid) => {
+```
+
+### Core Architecture Module: `genkit-tools/cli/src/utils/actions.ts`
+```
+/**
+ * Copyright 2026 Google LLC
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+import type { Action } from '@genkit-ai/tools-common';
+import { formatByteSize, isRecord } from '@genkit-ai/tools-common/utils';
+
+export const ACTION_LIST_JSON_FIELDS = [
+  'key',
+  'type',
+  'name',
+  'description',
+] as const;
+
+export const ACTION_VIEW_JSON_FIELDS = [
+  'key',
+  'type',
+  'name',
+  'description',
+  'inputSchema',
+  'outputSchema',
+  'metadata',
+] as const;
+
+export const ACTION_RUN_JSON_FIELDS = ['result', 'traceId'] as const;
+
+/** Parsed components of a Genkit action key (e.g. `/flow/myFlow` or `/model/googleai/gemini-4-hydrogen`). */
+export interface ParsedActionKey {
+  type: string;
+  name: string;
+}
+
+/** Concise summary of a registered action for list views and JSON output. */
+export interface ActionSummary {
+  key: string;
+  type: string;
+  name: string;
+  description?: string;
+}
+
+/** Detailed representation of a registered action for view commands and JSON output. */
+export interface ActionDetail extends ActionSummary {
+  inputSchema?: Record<string, unknown>;
+  outputSchema?: Record<string, unknown>;
+  metadata?: Record<string, unknown>;
+}
+
+/**
+ * Splits a Genkit action key (`/<type>/<name>`) into its action type and name.
+ * Preserves slashes inside `<name>` (e.g. `/model/googleai/gemini-4-hydrogen`).
+ */
+export function parseActionKey(key: string): ParsedActionKey {
+  const match = /^\/([^/]+)\/(.+)$/.exec(key);
+  if (!match) {
+    return { type: '', name: key };
+  }
+  return { type: match[1], name: match[2] };
+}
+
+/**
+ * Ensures an action key has a leading `/` (e.g. `flow/myFlow` -> `/flow/myFlow`).
+ */
+export function normalizeActionKey(key: string): string {
+  return key.startsWith('/') ? key : `/${key}`;
+}
+
+/**
+ * Action type aliases matching Dev UI grouping: filtering by a canonical type
+ * includes its newer/variant action type, while explicit variant types still
+ * match strictly.
+ */
+const ACTION_TYPE_ALIASES: Readonly<Record<string, readonly string[]>> = {
+  tool: ['tool', 'tool.v2'],
+  prompt: ['prompt', 'executable-prompt'],
+  model: ['model', 'background-model'],
+};
+
+/**
+ * Builds the ordered list of candidate action keys to check for a short
+ * resource name or already-prefixed key, expanding `actionType` through
+ * `ACTION_TYPE_ALIASES` (e.g. `model` -> `['/model/<name>', '/background-model/<name>']`).
+ */
+export function resolveActionCandidateKeys(
+  nameOrKey: string,
+  actionType: string
+): string[] {
+  const stripped = nameOrKey.startsWith('/') ? nameOrKey.slice(1) : nameOrKey;
+  const prefixes = Object.hasOwn(ACTION_TYPE_ALIASES, actionType)
+    ? ACTION_TYPE_ALIASES[actionType]
+    : [actionType];
+  if (prefixes.some((prefix) => stripped.startsWith(`${prefix}/`))) {
+    return [`/${stripped}`];
+  }
+  return prefixes.map((prefix) => `/${prefix}/${stripped}`);
+}
+
+/**
+ * Resolves a short resource name or already-prefixed key into a canonical
+ * `/<actionType>/<name>` action key, preserving already-prefixed variant keys
+ * belonging to `actionType` (e.g. `background-model` under `model`, `tool.v2`
+ * under `tool`, `executable-prompt` under `prompt`).
+ */
+export function resolveActionKey(
+  nameOrKey: string,
+  actionType: string
+): string {
+  return resolveActionCandidateKeys(nameOrKey, actionType)[0];
+}
+
+/**
+ * Versioned action pairs `[legacyType, newerType]` that can be double-registered
+ * for the same action name; matches Dev UI's `resolveVersionedActions` by
+ * preferring the newer key when both exist.
+ */
+const VERSIONED_ACTION_TYPE_PAIRS: readonly (readonly [string, string])[] = [
+  ['tool', 'tool.v2'],
+  ['prompt', 'executable-prompt'],
+];
+
+function deduplicateVersionedActions(actions: Action[]): Action[] {
+  const supersededKeys = new Set<string>();
+  for (const [legacyType, newerType] of VERSIONED_ACTION_TYPE_PAIRS) {
+    const newerNames = new Set(
+      actions
+        .map((a) => parseActionKey(a.key))
+        .filter((parsed) => parsed.type === newerType)
+        .map((parsed) => parsed.name)
+    );
+    if (newerNames.size === 0) {
+      continue;
+    }
+    for (const action of actions) {
+      const parsed = parseActionKey(action.key);
+      if (parsed.type === legacyType && newerNames.has(parsed.name)) {
+        supersededKeys.add(action.key);
+      }
+    }
+  }
+  return supersededKeys.size > 0
+    ? actions.filter((a) => !supersededKeys.has(a.key))
+    : actions;
+}
+
+/**
+ * Filters a map of registered actions by optional action type (smoothing
+ * versioned/variant types and deduplicating `tool`/`tool.v2` and
+ * `prompt`/`executable-prompt` pairs like Dev UI) and returns them sorted
+ * deterministically by action key.
+ */
+export function filterActions(
+  actions: Record<string, Action>,
+  options?: { type?: string }
+): Action[] {
+  const entries = deduplicateVersionedActions(
+    Object.entries(actions).map(([mapKey, action]) => ({
+      ...action,
+      key: action.key || mapKey,
+    }))
+  );
+
+  let filtered = entries;
+  if (options?.type) {
+    const allowedTypes = Object.hasOwn(ACTION_TYPE_ALIASES, options.type)
+      ? ACTION_TYPE_ALIASES[options.type]
+      : [options.type];
+    filtered = entries.filter((a) =>
+      allowedTypes.includes(parseActionKey(a.key).type)
+    );
+  }
+
+  return filtered.sort((a, b) => a.key.localeCompare(b.key));
+}
+
+/**
+ * Looks up an action by exact or normalized key in a `listActions()` map.
+ */
+export function findActionByKey(
+  actions: Record<string, Action>,
+  key: string
+): Action | undefined {
+  const normalized = normalizeActionKey(key);
+  const direct = Object.hasOwn(actions, key)
+    ? actions[key]
+    : Object.hasOwn(actions, normalized)
+      ? actions[normalized]
+      : undefined;
+  if (direct) {
+    return { ...direct, key: direct.key || normalized };
+  }
+  for (const [mapKey, action] of Object.entries(actions)) {
+    const candidateKey = action.key || mapKey;
+    if (normalizeActionKey(candidateKey) === normalized) {
+      return { ...action, key: candidateKey };
+    }
+  }
+  return undefined;
+}
+
+/**
+ * Converts a Reflection API `Action` into a summary record for listing.
+ */
+export function toActionSummary(action: Action): ActionSummary {
+  const parsed = parseActionKey(action.key);
+  const summary: ActionSummary = {
+    key: action.key,
+    type: parsed.type,
+    name: parsed.name || action.name,
+  };
+  if (action.description) {
+    summary.description = action.description;
+  }
+  return summary;
+}
+
+/**
+ * Converts a Reflection API `Action` into a detailed record for viewing.
+ */
+export function toActionDetail(action: Action): ActionDetail {
+  const detail: ActionDetail = { ...toActionSummary(action) };
+  if (isRecord(action.inputSchema)) {
+    detail.inputSchema = action.inputSchema;
+  }
+  if (isRecord(action.outputSchema)) {
+    detail.outputSchema = action.outputSchema;
+  }
+  if (isRecord(action.metadata) && Object.keys(action.metadata).length > 0) {
+    detail.metadata = action.metadata;
+  }
+  return detail;
+}
+
+/**
+ * Default per-field byte cap (4 KB pretty-printed) for each schema/metadata
+ * block in `view` commands. Bounds individual oversized blocks while keeping
+ * small user schemas inline.
+ */
+export const MAX_INLINE_SCHEMA_BYTES = 4096;
+
+const MAX_SUMMARY_KEYS = 6;
+
+/**
+ * Returns a copy of `metadata` without `keysToStrip`, or `undefined` when no
+ * keys remain. Used by specialized `view` commands (`model view`, `agent view`)
+ * to avoid duplicating promoted descriptor blocks (`metadata.model`,
+ * `metadata.agent`) in both plain text and `--json` output.
+ */
+export function omitMetadataKeys(
+  metadata: Record<string, unknown> | undefined,
+  keysToStrip: readonly string[]
+): Record<string, unknown> | undefined {
+  if (!metadata) {
+    return undefined;
+  }
+  const excluded = new Set(keysToStrip);
+  const remaining = Object.fromEntries(
+    Object.entries(metadata).filter(([k]) => !excluded.has(k))
+  );
+  return Object.keys(remaining).length > 0 ? remaining : undefined;
+}
+
+/**
+ * Returns a compact 1-line summary for a schema or metadata value whose
+ * pretty-printed JSON exceeds `maxBytes`, or `undefined` if it fits inline.
+ */
+export function summarizeOversizedSchema(
+  value: unknown,
+  fieldName: string,
+  maxBytes: number = MAX_INLINE_SCHEMA_BYTES
+): string | undefined {
+  const serialized = JSON.stringify(value, undefined, 2);
+  if (serialized === undefined) {
+    return undefined;
+  }
+  const bytes = Buffer.byteLength(serialized, 'utf8');
+  if (bytes <= maxBytes) {
+    return undefined;
+  }
+
+  let keysSummary = '';
+  if (isRecord(value)) {
+    const props = isRecord(value['properties'])
+      ? Object.keys(value['properties'])
+      : undefined;
+    const keys = props && props.length > 0 ? props : Object.keys(value);
+    if (keys.length > 0) {
+      const label = props && props.length > 0 ? 'properties' : 'keys';
+      const shown = keys.slice(0, MAX_SUMMARY_KEYS).join(', ');
+      const extra =
+        keys.length > MAX_SUMMARY_KEYS
+          ? `, ... (+${keys.length - MAX_SUMMARY_KEYS} more)`
+          : '';
+      keysSummary = ` — ${label}: ${shown}${extra}`;
+    }
+  }
+
+  return `<omitted: ${formatByteSize(bytes)}${keysSummary}; use --full or --json --fields ${fieldName}>`;
+}
+
+/**
+ * Omits oversized schema/metadata fields from a `view --json` payload unless
+ * `--full` is set or the caller explicitly requested the field via `--fields`.
+ * When any field is omitted in default `--json` output (without `--fields`),
+ * includes an `omittedFields` array so callers can distinguish omitted fields
+ * from absen
+```
+
+### Core Architecture Module: `genkit-tools/cli/src/utils/agent-metadata.ts`
+```
+/**
+ * Copyright 2026 Google LLC
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+import type { Action, AgentStateManagement } from '@genkit-ai/tools-common';
+import { isRecord } from '@genkit-ai/tools-common/utils';
+
+/** Extracted agent capability metadata from `action.metadata.agent`. */
+export interface ExtractedAgentMetadata {
+  stateManagement?: AgentStateManagement;
+  abortable?: boolean;
+  stateSchema?: Record<string, unknown>;
+}
+
+/**
+ * Extracts structured agent metadata (`stateManagement`, `abortable`, and
+ * `stateSchema`) from a Reflection API `Action`.
+ */
+export function extractAgentMetadata(action: Action): ExtractedAgentMetadata {
+  const agentMeta = isRecord(action.metadata)
+    ? action.metadata['agent']
+    : undefined;
+  if (!isRecord(agentMeta)) {
+    return {};
+  }
+
+  const extracted: ExtractedAgentMetadata = {};
+  if (
+    agentMeta['stateManagement'] === 'server' ||
+    agentMeta['stateManagement'] === 'client'
+  ) {
+    extracted.stateManagement = agentMeta['stateManagement'];
+  }
+  if (typeof agentMeta['abortable'] === 'boolean') {
+    extracted.abortable = agentMeta['abortable'];
+  }
+  if (
+    isRecord(agentMeta['stateSchema']) &&
+    Object.keys(agentMeta['stateSchema']).length > 0
+  ) {
+    extracted.stateSchema = agentMeta['stateSchema'];
+  }
+  return extracted;
+}
+
+```
+
+### Core Architecture Module: `genkit-tools/cli/src/utils/help.ts`
+```
+/**
+ * Copyright 2026 Google LLC
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+import { createColors } from 'colorette';
+import { Help, Option, type Command } from 'commander';
+import { stripVTControlCharacters } from 'node:util';
+
+const { bold } = createColors({ useColor: true });
+
+/**
+ * Custom Commander help renderer that enforces consistent section ordering,
+ * bold uppercase section headings (when color is enabled), alphabetical
+ * subcommand sorting within groups, clean subcommand names, and inherited
+ * global flags on subcommands.
+ */
+export class GenkitHelp extends Help {
+  override sortSubcommands = true;
+  override showGlobalOptions = true;
+
+  override styleTitle(str: string): string {
+    return bold(str.replace(/:$/, '').toUpperCase());
+  }
+
+  override commandUsage(cmd: Command): string {
+    return super
+      .commandUsage(cmd)
+      .replace(/\[options\] \[command\]$/, '<subcommand> [flags]')
+      .replace(/\[options\]/g, '[flags]');
+  }
+
+  override optionDescription(option: Option): string {
+    if (
+      option.isBoolean() &&
+      option.defaultValue === false &&
+      !option.defaultValueDescription
+    ) {
+      const withoutDefault = Object.create(option, {
+        defaultValue: { value: undefined },
+      }) as Option;
+      return super.optionDescription(withoutDefault);
+    }
+    return super.optionDescription(option);
+  }
+  override subcommandTerm(cmd: Command): string {
+    return cmd.name();
+  }
+
+  override visibleCommands(cmd: Command): Command[] {
+    return super
+      .visibleCommands(cmd)
+      .filter((sub) => cmd.commands.includes(sub));
+  }
+
+  override visibleGlobalOptions(cmd: Command): Option[] {
+    return super
+      .visibleGlobalOptions(cmd)
+      .filter((option) => option.long !== '--version');
+  }
+
+  override formatHelp(cmd: Command, helper: Help): string {
+    const termWidth = helper.padWidth(cmd, helper);
+    const helpWidth = helper.helpWidth ?? 80;
+
+    const callFormatItem = (term: string, description: string): string =>
+      helper.formatItem(term, termWidth, description, helper);
+
+    const output: string[] = [];
+
+    // Description
+    const commandDescription = helper.commandDescription(cmd);
+    if (commandDescription.length > 0) {
+      output.push(
+        helper.boxWrap(
+          helper.styleCommandDescription(commandDescription),
+          helpWidth
+        ),
+        ''
+      );
+    }
+
+    // Usage
+    output.push(
+      helper.styleTitle('USAGE'),
+      `  ${helper.styleUsage(helper.commandUsage(cmd))}`,
+      ''
+    );
+
+    // Commands
+    const commandGroups = this.groupItems(
+      [...cmd.commands],
+      helper.visibleCommands(cmd),
+      (sub) => sub.helpGroup() || 'COMMANDS'
+    );
+    commandGroups.forEach((commands, group) => {
+      const commandList = commands.map((sub) =>
+        callFormatItem(
+          helper.styleSubcommandTerm(helper.subcommandTerm(sub)),
+          helper.styleSubcommandDescription(helper.subcommandDescription(sub))
+        )
+      );
+      output.push(...this.formatItemList(group, commandList, helper));
+    });
+
+    // Arguments
+    const argumentList = helper
+      .visibleArguments(cmd)
+      .map((argument) =>
+        callFormatItem(
+          helper.styleArgumentTerm(helper.argumentTerm(argument)),
+          helper.styleArgumentDescription(helper.argumentDescription(argument))
+        )
+      );
+    output.push(...this.formatItemList('ARGUMENTS', argumentList, helper));
+
+    // Flags
+    const optionGroups = this.groupItems(
+      [...cmd.options],
+      helper.visibleOptions(cmd),
+      (option) => option.helpGroupHeading ?? 'FLAGS'
+    );
+    optionGroups.forEach((options, group) => {
+      const optionList = options.map((option) =>
+        callFormatItem(
+          helper.styleOptionTerm(helper.optionTerm(option)),
+          helper.styleOptionDescription(helper.optionDescription(option))
+        )
+      );
+      output.push(...this.formatItemList(group, optionList, helper));
+    });
+
+    // Global Flags
+    if (helper.showGlobalOptions) {
+      const globalOptionList = helper
+        .visibleGlobalOptions(cmd)
+        .map((option) =>
+          callFormatItem(
+            helper.styleOptionTerm(helper.optionTerm(option)),
+            helper.styleOptionDescription(helper.optionDescription(option))
+          )
+        );
+      output.push(
+        ...this.formatItemList('GLOBAL FLAGS', globalOptionList, helper)
+      );
+    }
+
+    return output.join('\n');
+  }
+}
+
+/**
+ * Formats an additional help section matching the bold uppercase heading and
+ * 2-space body indentation of {@link GenkitHelp}. Commander automatically
+ * strips ANSI color codes when the target stream has color disabled.
+ */
+export function formatHelpSection(heading: string, lines: string[]): string {
+  const title = bold(heading.replace(/:$/, '').toUpperCase());
+  const body = lines.map((line) => `  ${line}`).join('\n');
+  return `\n${title}\n${body}`;
+}
+
+/**
+ * Computes restricted Damerau-Levenshtein (Optimal String Alignment) distance
+ * so single-character typos and adjacent transpositions (e.g. `veiw` -> `view`)
+ * count as a single edit.
+ */
+function editDistance(a: string, b: string): number {
+  const m = a.length;
+  const n = b.length;
+  const dp: number[][] = Array.from({ length: m + 1 }, () =>
+    Array<number>(n + 1).fill(0)
+  );
+  for (let i = 0; i <= m; i++) dp[i][0] = i;
+  for (let j = 0; j <= n; j++) dp[0][j] = j;
+  for (let i = 1; i <= m; i++) {
+    for (let j = 1; j <= n; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      dp[i][j] = Math.min(
+        dp[i - 1][j] + 1,
+        dp[i][j - 1] + 1,
+        dp[i - 1][j - 1] + cost
+      );
+      // Adjacent character transposition (e.g. "veiw" -> "view").
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+        dp[i][j] = Math.min(dp[i][j], dp[i - 2][j - 2] + 1);
+      }
+    }
+  }
+  return dp[m][n];
+}
+
+/**
+ * Returns the closest matching command names for an unknown input.
+ *
+ * Needed because registering a custom `command:*` listener bypasses Commander's
+ * internal `suggestSimilar` helper. Accepts 2+ character prefix matches or
+ * edits within 40% of the longer string's length (capped at 3), returning only
+ * the lowest-distance ties.
+ */
+function suggestCommands(word: string, candidates: string[]): string[] {
+  if (!word || candidates.length === 0) return [];
+  const lower = word.toLowerCase();
+  let bestDist = Infinity;
+  let matches: string[] = [];
+
+  for (const candidate of candidates) {
+    const candidateLower = candidate.toLowerCase();
+    const isPrefix = lower.length >= 2 && candidateLower.startsWith(lower);
+    const dist =
+      candidateLower === lower
+        ? 0
+        : isPrefix
+          ? 1
+          : editDistance(lower, candidateLower);
+    const maxLen = Math.max(lower.length, candidateLower.length);
+    const threshold = Math.min(3, Math.max(1, Math.floor(maxLen * 0.4)));
+    if (!isPrefix && dist > threshold) continue;
+
+    if (dist < bestDist) {
+      bestDist = dist;
+      matches = [candidate];
+    } else if (dist === bestDist) {
+      matches.push(candidate);
+    }
+  }
+  return matches.sort();
+}
+
+function getFullCommandName(cmd: Command): string {
+  const names: string[] = [];
+  let current: Command | null = cmd;
+  while (current) {
+    names.unshift(current.name());
+    current = current.parent;
+  }
+  return names.join(' ');
+}
+
+/**
+ * Formats a scoped unknown-command error message listing typo suggestions (when
+ * applicable), the command's USAGE, and available subcommands (matching the
+ * styling and color config of {@link GenkitHelp}).
+ */
+export function formatUnknownCommand(
+  cmd: Command,
+  unknownArg: string,
+  renamedCommands?: Record<string, string>,
+  removedCommands?: Record<string, string>
+): string {
+  const helper = cmd.createHelp();
+  const outputConfig = cmd.configureOutput();
+  helper.prepareContext({
+    error: true,
+    outputHasColors: outputConfig.getErrHasColors?.(),
+    helpWidth: outputConfig.getErrHelpWidth?.(),
+  });
+
+  const cmdPath = getFullCommandName(cmd);
+  const availableNames = helper
+    .visibleCommands(cmd)
+    .map((sub) => helper.subcommandTerm(sub));
+
+  const lines = [`unknown command '${unknownArg}' for '${cmdPath}'`];
+  const renamedTarget =
+    renamedCommands && Object.hasOwn(renamedCommands, unknownArg)
+      ? renamedCommands[unknownArg]
+      : undefined;
+  const removedHint =
+    removedCommands && Object.hasOwn(removedCommands, unknownArg)
+      ? removedCommands[unknownArg]
+      : undefined;
+  if (renamedTarget) {
+    lines.push(
+      '',
+      `'${unknownArg}' has been renamed. Use '${renamedTarget}' instead.`
+    );
+  } else if (removedHint) {
+    lines.push('', `'${unknownArg}' has been removed. ${removedHint}`);
+  } else {
+    const suggestions = suggestCommands(unknownArg, availableNames);
+    if (suggestions.length > 0) {
+      lines.push(
+        '',
+        'Did you mean this?',
+        ...suggestions.map((name) => `  ${name}`)
+      );
+    }
+  }
+  lines.push('', helper.styleTitle('USAGE'), `  ${helper.commandUsage(cmd)}`);
+  if (availableNames.length > 0) {
+    lines.push(
+      '',
+      helper.styleTitle('AVAILABLE COMMANDS'),
+      ...availableNames.map((name) => `  ${name}`)
+    );
+  }
+  const result = `${lines.join('\n')}\n`;
+  if (outputConfig.getErrHasColors?.()) {
+    return result;
+  }
+  return outputConfig.stripColor
+    ? outputConfig.stripColor(result)
+    : stripVTControlCharacters(result);
+}
+
+const configuredUnknownCommandHandlers
+```
+
 ### Core Architecture Module: `genkit-tools/cli/src/utils/legacy-context-warning.ts`
 ```
 /**
@@ -332,12 +1361,12 @@ import getPort, { portNumbers } from 'get-port';
 
 /** Shared help text for `--experimental-auth` on every command that spawns or hosts runtimes. */
 export const EXPERIMENTAL_AUTH_OPTION_HELP =
-  'generate a reflection API secret and require it from runtimes (experimental; ' +
+  'Generate a reflection API secret and require it from runtimes (experimental; ' +
   'runtimes on older Genkit versions are rejected over the WebSocket protocol)';
 
 /** Shared help text for `--reflection-v2-host`. */
 export const REFLECTION_V2_HOST_OPTION_HELP =
-  'host/interface to bind the reflection v2 (WebSocket) server to (defaults to ' +
+  'Host/interface to bind the reflection v2 (WebSocket) server to (defaults to ' +
   '127.0.0.1). Use 0.0.0.0 when the runtime runs elsewhere, e.g. in a container ' +
   'or on a device; pair it with --experimental-auth.';
 
@@ -413,6 +1442,11 @@ export async function startManager(options: {
   reflectionV2Host?: string;
   telemetryServerUrl?: string;
   /**
+   * Whether to resolve/start a local telemetry server and pass it to the
+   * manager. When `false`, `telemetryServerUrl` is ignored. Defaults to `true`.
+   */
+  telemetry?: boolean;
+  /**
    * Secret to use. When omitted, falls back to `GENKIT_REFLECTION_SECRET_TOKEN`.
    * Never generated here: a manager without a spawned runtime has nobody to
    * hand a fresh secret to.
@@ -423,7 +1457,9 @@ export async function startManager(options: {
   experimentalUseOtel?: boolean;
 }): Promise<BaseRuntimeManager> {
   const telemetryServerUrl =
-    options.telemetryServerUrl ?? (await resolveTelemetryServer(options));
+    options.telemetry === false
+      ? undefined
+      : (options.telemetryServerUrl ?? (await resolveTelemetryServer(options)));
   const manager = RuntimeManager.create({
     telemetryServerUrl,
     manageHealth: options.manageHealth,
@@ -451,6 +1487,11 @@ export interface DevProcessManagerOptions {
   /** `--reflection-v2-host`: interface the v2 server binds. */
   reflectionV2Host?: string;
   telemetryServerUrl?: string;
+  /**
+   * Whether to resolve/start a local telemetry server and pass telemetry env
+   * vars to the runtime. Defaults to `true`.
+   */
+  telemetry?: boolean;
   /** `--experimental-auth`: generate a secret and require it from runtimes. */
   auth?: boolean;
   /** Secret already resolved by {@link getDevEnvVars}; reused as-is. */
@@ -466,7 +1507,7 @@ export interface DevProcessManagerOptions {
 export interface DevEnv {
   envVars: Record<string, string>;
   reflectionV2Port?: number;
-  telemetryServerUrl: string;
+  telemetryServerUrl?: string;
   /** Set with `--experimental-auth` or an operator-set token. */
   reflectionSecret?: string;
 }
@@ -476,11 +1517,13 @@ export async function getDevEnvVars(
   options?: DevProcessManagerOptions
 ): Promise<DevEnv> {
   const telemetryServerUrl =
-    options?.telemetryServerUrl ??
-    (await resolveTelemetryServer({
-      projectRoot,
-      corsOrigin: options?.corsOrigin,
-    }));
+    options?.telemetry === false
+      ? undefined
+      : (options?.telemetryServerUrl ??
+        (await resolveTelemetryServer({
+          projectRoot,
+          corsOrigin: options?.corsOrigin,
+        })));
   const disableRealtimeTelemetry = options?.disableRealtimeTelemetry ?? false;
   const experimentalReflectionV2 = options?.experimentalReflectionV2 ?? false;
   const reflectionSecret = resolveReflectionSecret({
@@ -498,35 +1541,41 @@ export async function getDevEnvVars(
     envVars[REFLECTION_SECRET_ENV] = reflectionSecret;
   }
 
-  if (useOtel) {
-    // Drive the app's own OTel SDK to the dev telemetry server's OTLP endpoints.
-    // The protocol is set explicitly to http/protobuf (the OTLP spec default,
-    // supported by Go autoexport, Python, Java, and JS NodeSDK) so a shell
-    // OTEL_EXPORTER_OTLP_*_PROTOCOL=grpc or Python opentelemetry-distro's grpc
-    // default cannot leak in; per-signal endpoints are used verbatim (no /v1/*
-    // appended), so the full path is spelled out. Metrics are deliberately not
-    // redirected: the server doesn't ingest them, so they go wherever the app's
-    // own OTel config sends them.
-    //
-    // GENKIT_TELEMETRY_SERVER is blanked rather than omitted: the child
-    // inherits process.env, so a value exported in the shell (the
-    // reuse-a-server path) would otherwise re-enable native direct export.
-    // All runtimes treat '' as unset. The reflection handshake withholds the
-    // URL too (suppressRuntimeTelemetry), so only OTel-instrumented spans show
-    // up.
-    envVars.GENKIT_TELEMETRY_SERVER = '';
-    // Strip trailing slashes: a user-supplied GENKIT_TELEMETRY_SERVER may end
-    // with one, and naive concatenation would yield a double slash.
-    const baseUrl = telemetryServerUrl.replace(/\/+$/, '');
-    envVars.OTEL_EXPORTER_OTLP_TRACES_ENDPOINT = `${baseUrl}/api/otlp/v1/traces`;
-    envVars.OTEL_EXPORTER_OTLP_TRACES_PROTOCOL = 'http/protobuf';
-    envVars.OTEL_EXPORTER_OTLP_LOGS_ENDPOINT = `${baseUrl}/api/otlp/v1/logs`;
-    envVars.OTEL_EXPORTER_OTLP_LOGS_PROTOCOL = 'http/protobuf';
-  } else {
-    envVars.GENKIT_TELEMETRY_SERVER = telemetryServerUrl;
-    if (!disableRealtimeTelemetry) {
-      envVars.GENKIT_ENABLE_REALTIME_TELEMETRY = 'true';
+  if (telemetryServerUrl) {
+    if (useOtel) {
+      // Drive the app's own OTel SDK to the dev telemetry server's OTLP endpoints.
+      // The protocol is set explicitly to http/protobuf (the OTLP spec default,
+      // supported by Go autoexport, Python, Java, and JS NodeSDK) so a shell
+      // OTEL_EXPORTER_OTLP_*_PROTOCOL=grpc or Python opentelemetry-distro's grpc
+      // default cannot leak in; per-signal endpoints are used verbatim (no /v1/*
+      // appended), so the full path is spelled out. Metrics are deliberately not
+      // redirected: the server doesn't ingest them, so they go wherever the app's
+      // own OTel config sends them.
+      //
+      // GENKIT_TELEMETRY_SERVER is blanked rather than omitted: the child
+      // inherits process.env, so a value exported in the shell (the
+      // reuse-a-server path) would otherwise re-enable native direct export.
+      // All runtimes treat '' as unset. The reflection handshake withholds the
+      // URL too (suppressRuntimeTelemetry), so only OTel-instrumented spans show
+      // up.
+      envVars.GENKIT_TELEMETRY_SERVER = '';
+      // Strip trailing slashes: a user-supplied GENKIT_TELEMETRY_SERVER may end
+      // with one, and naive concatenation would yield a double slash.
+      const baseUrl = telemetryServerUrl.replace(/\/+$/, '');
+      envVars.OTEL_EXPORTER_OTLP_TRACES_ENDPOINT = `${baseUrl}/api/otlp/v1/traces`;
+      envVars.OTEL_EXPORTER_OTLP_TRACES_PROTOCOL = 'http/protobuf';
+      envVars.OTEL_EXPORTER_OTLP_LOGS_ENDPOINT = `${baseUrl}/api/otlp/v1/logs`;
+      envVars.OTEL_EXPORTER_OTLP_LOGS_PROTOCOL = 'http/protobuf';
+    } else {
+      envVars.GENKIT_TELEMETRY_SERVER = telemetryServerUrl;
+      if (!disableRealtimeTelemetry) {
+        envVars.GENKIT_ENABLE_REALTIME_TELEMETRY = 'true';
+      }
     }
+  } else {
+    // Blank GENKIT_TELEMETRY_SERVER so the spawned child does not inherit a
+    // shell-exported value from process.env when telemetry is disabled.
+    envVars.GENKIT_TELEMETRY_SERVER = '';
   }
 
   if (experimentalReflectionV2) {
@@ -540,28 +1589,113 @@ export async function getDevEnvVars(
     );
   }
 
-  return { envVars, reflectionV2Port, telemetryServerUrl, reflectionSecret };
+  return { envVars, reflectionV2Port, telem
+```
+
+### Core Architecture Module: `genkit-tools/cli/src/utils/model-metadata.ts`
+```
+/**
+ * Copyright 2026 Google LLC
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+import type { Action } from '@genkit-ai/tools-common';
+import { isRecord } from '@genkit-ai/tools-common/utils';
+
+/** Extracted model metadata fields from `action.metadata.model`. */
+export interface ExtractedModelMetadata {
+  label?: string;
+  stage?: string;
+  versions?: string[];
+  supports?: Record<string, unknown>;
+  configSchema?: Record<string, unknown>;
 }
 
-export async function startDevProcessManager(
-  projectRoot: string,
-  command: string,
-  args: string[],
-  options?: DevProcessManagerOptions
-): Promise<{ manager: BaseRuntimeManager; processPromise: Promise<void> }> {
-  const { envVars, reflectionV2Port, telemetryServerUrl } =
-    options?.envVars &&
-    options?.telemetryServerUrl &&
-    (!options?.experimentalReflectionV2 || options?.reflectionV2Port)
-      ? {
-          envVars: options.envVars,
-          reflectionV2Port: options.reflectionV2Port,
-          telemetryServerUrl: options.telemetryServerUrl,
-        }
-      : await getDevEnvVars(projectRoot, options);
+/**
+ * Extracts structured model metadata (`label`, `stage`, `versions`, `supports`,
+ * and `configSchema` from `customOptions`) from a Reflection API `Action`.
+ */
+export function extractModelMetadata(action: Action): ExtractedModelMetadata {
+  const modelMeta = isRecord(action.metadata)
+    ? action.metadata['model']
+    : undefined;
+  if (!isRecord(modelMeta)) {
+    return {};
+  }
 
-  const disableRealtimeTelemetry = options?.disableRealtimeTelemetry ?? false;
-  const experimentalReflecti
+  const extracted: ExtractedModelMetadata = {};
+  if (typeof modelMeta['label'] === 'string' && modelMeta['label'].length > 0) {
+    extracted.label = modelMeta['label'];
+  }
+  if (typeof modelMeta['stage'] === 'string' && modelMeta['stage'].length > 0) {
+    extracted.stage = modelMeta['stage'];
+  }
+  if (Array.isArray(modelMeta['versions'])) {
+    const versions = modelMeta['versions'].filter(
+      (v): v is string => typeof v === 'string'
+    );
+    if (versions.length > 0) {
+      extracted.versions = versions;
+    }
+  }
+  if (
+    isRecord(modelMeta['supports']) &&
+    Object.keys(modelMeta['supports']).length > 0
+  ) {
+    extracted.supports = modelMeta['supports'];
+  }
+  const rawConfigSchema =
+    modelMeta['customOptions'] ?? modelMeta['configSchema'];
+  if (isRecord(rawConfigSchema) && Object.keys(rawConfigSchema).length > 0) {
+    extracted.configSchema = rawConfigSchema;
+  }
+  return extracted;
+}
+
+/**
+ * Formats a model's `supports` capability map into a flat, whitespace-free,
+ * comma-separated list (`flag` / `key=value`, expanding arrays to repeated
+ * `key=item` tokens) so `CAPABILITIES` stays a single shell-parseable field.
+ */
+export function formatModelCapabilities(
+  supports?: Record<string, unknown>
+): string {
+  if (!supports) {
+    return '';
+  }
+  const tokens: string[] = [];
+  for (const [key, value] of Object.entries(supports)) {
+    if (value === true) {
+      tokens.push(key);
+    } else if (Array.isArray(value)) {
+      for (const item of value) {
+        const str = String(item);
+        if (str.length > 0) {
+          tokens.push(`${key}=${str}`);
+        }
+      }
+    } else if (
+      typeof value === 'string' &&
+      value.length > 0 &&
+      value !== 'none'
+    ) {
+      tokens.push(`${key}=${value}`);
+    }
+  }
+  return tokens.join(',');
+}
+
 ```
 
 ### Core Architecture Module: `genkit-tools/cli/src/utils/option-parsers.ts`
@@ -678,7 +1812,7 @@ export function parseCliLogLevel(value: string): LogLevel {
 
 ```
 
-### Core Architecture Module: `genkit-tools/cli/src/utils/output.ts`
+### Core Architecture Module: `genkit-tools/cli/src/utils/output-format.ts`
 ```
 /**
  * Copyright 2026 Google LLC
@@ -696,1246 +1830,223 @@ export function parseCliLogLevel(value: string): LogLevel {
  * limitations under the License.
  */
 
+import * as clc from 'colorette';
+import { InvalidArgumentError, Option, type Command } from 'commander';
+import { formatHelpSection } from './help.js';
+import { writeStdout } from './output.js';
+
 /**
- * Writes a line of primary command output to `stdout` (appending a trailing newline).
- *
- * Use this for intentional CLI payload output (such as JSON, JSONL, tables, or
- * formatted command results) rather than diagnostic messages, which belong on
- * `logger.*`.
+ * Mixin interface for command option objects using {@link addJsonOutputOption}.
  */
-export function writeStdout(text = ''): void {
-  process.stdout.write(`${text}\n`);
+export interface JsonOutputOptions {
+  /** If true, outputs machine-readable JSON to stdout. */
+  json?: boolean;
+  /** Validated list of top-level JSON fields to project (requires `--json`). */
+  fields?: string[];
 }
 
 /**
- * Writes a line of human-facing CLI output to `stderr` (appending a trailing newline).
- *
- * Use this for unprefixed CLI chrome (such as section headers, hints, empty-state
- * notices, and banners) that should remain visible regardless of log level while
- * keeping `stdout` clean for primary command payloads.
+ * Options for {@link formatJsonOutput}.
  */
-export function writeStderr(text = ''): void {
-  process.stderr.write(`${text}\n`);
+export interface FormatJsonOutputOptions {
+  /** Optional list of top-level fields to project from objects or arrays of objects. */
+  fields?: readonly string[];
 }
 
 /**
- * Returns `true` when `stderr` is attached to an interactive terminal (TTY).
+ * Formats the self-documenting list of valid JSON fields for a command.
  */
-export function isStderrTTY(): boolean {
-  return Boolean(process.stderr.isTTY);
-}
-
-/**
- * Returns `true` when both `stdin` and `stderr` are attached to a TTY and
- * `--non-interactive` was not passed on the command line.
- */
-export function isInteractive(): boolean {
-  return (
-    Boolean(process.stdin.isTTY && process.stderr.isTTY) &&
-    !process.argv.includes('--non-interactive')
-  );
-}
-
-/**
- * Waits for all queued writes on a writable stream to flush to the underlying
- * file descriptor or pipe. Safe to call on already-closed or broken pipes.
- */
-export function flushStream(
-  stream?: NodeJS.WritableStream & {
-    destroyed?: boolean;
-    writableEnded?: boolean;
+export function formatFieldSchema(fields: readonly string[]): string {
+  if (fields.length === 0) {
+    return 'No JSON fields are available for this command.';
   }
-): Promise<void> {
-  if (!stream || stream.destroyed || stream.writableEnded) {
-    return Promise.resolve();
+  return [
+    'Specify one or more comma-separated fields for `--fields`:',
+    ...fields.map((field) => `  ${field}`),
+  ].join('\n');
+}
+
+/**
+ * Parses and validates a comma-separated `--fields <fields>` argument against
+ * a command's allowed field list.
+ *
+ * Throws {@link InvalidArgumentError} containing the valid field schema when
+ * the input is empty or contains any unknown field name so Commander prints
+ * the schema to `stderr` and exits non-zero before the command action runs.
+ */
+export function parseJsonFields(
+  value: string,
+  validFields: readonly string[]
+): string[] {
+  const requested = value
+    .split(',')
+    .map((field) => field.trim())
+    .filter((field) => field.length > 0);
+
+  if (requested.length === 0) {
+    throw new InvalidArgumentError(
+      `No JSON fields specified.\n\n${formatFieldSchema(validFields)}`
+    );
   }
-  return new Promise<void>((resolve) => {
-    let settled = false;
-    const onClose = () => done();
-    const onError = () => done();
-    const done = (err?: Error | null) => {
-      if (settled) {
-        return;
-      }
-      settled = true;
-      stream.off('close', onClose);
-      // Keep the one-shot error listener when the write callback receives an
-      // error (e.g. EPIPE) so the subsequent nextTick 'error' event is handled.
-      if (!err) {
-        stream.off('error', onError);
-      }
-      resolve();
-    };
-    stream.once('close', onClose);
-    stream.once('error', onError);
-    try {
-      // Node has no stdout.flush() and stdout.end() throws; a zero-byte write
-      // acts as a FIFO sentinel whose callback fires only after all earlier
-      // queued chunks have drained into the pipe.
-      stream.write('', done);
-    } catch {
-      done();
-    }
-  });
+
+  const validSet = new Set(validFields);
+  const invalid = requested.filter((field) => !validSet.has(field));
+  if (invalid.length > 0) {
+    throw new InvalidArgumentError(
+      `Unknown JSON field${invalid.length === 1 ? '' : 's'}: ${invalid.join(', ')}.\n\n${formatFieldSchema(validFields)}`
+    );
+  }
+
+  return [...new Set(requested)];
 }
 
 /**
- * Flushes buffered writes on `process.stdout` and `process.stderr` so piped
- * output exceeding the OS pipe buffer (e.g. 64 KB) is not truncated when
- * calling `process.exit()`.
+ * Attaches boolean `--json` and `--fields <fields>` options to a Commander
+ * command, documents the supported fields in a `JSON FIELDS` help section, and
+ * validates that `--fields` is only used together with `--json`.
  */
-export async function flushStdio(): Promise<void> {
-  await Promise.all([flushStream(process.stdout), flushStream(process.stderr)]);
+export function addJsonOutputOption(
+  cmd: Command,
+  fields: readonly string[]
+): Command {
+  cmd.addOption(new Option('--json', 'Output data as JSON').helpGroup('FLAGS'));
+  if (fields.length > 0) {
+    cmd
+      .addOption(
+        new Option(
+          '--fields <fields>',
+          'Comma-separated JSON fields to include (requires --json)'
+        )
+          .argParser((value: string) => parseJsonFields(value, fields))
+          .helpGroup('FLAGS')
+      )
+      .addHelpText(
+        'after',
+        formatHelpSection('JSON FIELDS', [fields.join(', ')])
+      )
+      .hook('preAction', (thisCommand) => {
+        const opts = thisCommand.opts<JsonOutputOptions>();
+        if (opts.fields && opts.fields.length > 0 && !opts.json) {
+          thisCommand.error('error: cannot use `--fields` without `--json`.');
+        }
+      });
+  }
+  return cmd;
 }
 
-```
-
-### Core Architecture Module: `genkit-tools/cli/src/utils/runtime-detector.ts`
-```
-/**
- * Copyright 2024 Google LLC
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *     http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-
-import { existsSync } from 'fs';
-import { basename } from 'path';
-
-const RUNTIME_NODE = 'node';
-const RUNTIME_BUN = 'bun';
-const RUNTIME_COMPILED = 'compiled-binary';
-
-const NODE_PATTERNS = ['node', 'nodejs'];
-const BUN_PATTERNS = ['bun'];
-
-/**
- * CLI runtime types supported by the detector
- */
-export type CLIRuntimeType = 'node' | 'bun' | 'compiled-binary';
-
-/**
- * Information about the CLI runtime environment
- */
-export interface CLIRuntimeInfo {
-  /** Type of CLI runtime or execution mode */
-  type: CLIRuntimeType;
-  /** Path to the executable (node, bun, or the compiled binary itself) */
-  execPath: string;
-  /** Path to the script being executed (undefined for compiled binaries) */
-  scriptPath?: string;
-  /** Whether this is a compiled binary (e.g., Bun-compiled) */
-  isCompiledBinary: boolean;
-  /** Platform information */
-  platform: NodeJS.Platform;
-}
-
-/**
- * Safely checks if a file exists without throwing errors
- * @param path - File path to check
- * @returns true if the file exists, false otherwise
- */
-function safeExistsSync(path: string | undefined): boolean {
-  if (!path) return false;
-  try {
-    return existsSync(path);
-  } catch {
+function isPlainRecord(value: unknown): value is Record<string, unknown> {
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) {
     return false;
   }
+  const proto: unknown = Object.getPrototypeOf(value);
+  return proto === null || proto === Object.prototype;
 }
 
-/**
- * Checks if executable name contains any of the given patterns
- * @param execName - Name of the executable
- * @param patterns - Array of patterns to match against
- * @returns true if any pattern is found in the executable name
- */
-function matchesPatterns(execName: string, patterns: string[]): boolean {
-  const lowerExecName = execName.toLowerCase();
-  return patterns.some((pattern) => lowerExecName.includes(pattern));
-}
-
-/**
- * Detects the current CLI runtime environment and execution context.
- * This helps determine how to properly spawn child processes.
- *
- * @returns CLI runtime information including type, paths, and platform
- * @throws Error if unable to determine CLI runtime executable path
- */
-export function detectCLIRuntime(): CLIRuntimeInfo {
-  const platform = process.platform;
-  const execPath = process.execPath;
-
-  if (!execPath || execPath.trim() === '') {
-    throw new Error('Unable to determine CLI runtime executable path');
+function projectRecord(item: unknown, fields: readonly string[]): unknown {
+  if (!isPlainRecord(item)) {
+    return item;
   }
-
-  const argv0 = process.argv[0];
-  const argv1 = process.argv[1];
-
-  const execBasename = basename(execPath);
-  const argv0Basename = argv0 ? basename(argv0) : '';
-
-  const hasBunVersion = 'bun' in (process.versions || {});
-  const hasNodeVersion = 'node' in (process.versions || {});
-
-  const execMatchesBun = matchesPatterns(execBasename, BUN_PATTERNS);
-  const execMatchesNode = matchesPatterns(execBasename, NODE_PATTERNS);
-  const argv0MatchesBun = matchesPatterns(argv0Basename, BUN_PATTERNS);
-  const argv0MatchesNode = matchesPatterns(argv0Basename, NODE_PATTERNS);
-
-  const hasScriptArg = !!argv1;
-  const scriptExists = hasScriptArg && safeExistsSync(argv1);
-
-  let type: CLIRuntimeType;
-  let scriptPath: string | undefined;
-  let isCompiledBinary: boolean;
-
-  // Determine runtime type based on most reliable indicators
-  if (hasBunVersion || execMatchesBun || argv0MatchesBun) {
-    // Check if this is a Bun-compiled binary
-    // Bun compiled binaries have virtual paths like /$bunfs/root/...
-    if (
-      argv1 &&
-      (argv1.startsWith('/$bunfs/') || /^[A-Za-z]:[\\/]+~BUN[\\/]+/.test(argv1))
-    ) {
-      // This is a Bun-compiled binary
-      type = RUNTIME_COMPILED;
-      scriptPath = undefined;
-      isCompiledBinary = true;
-    } else {
-      // Regular Bun runtime
-      type = RUNTIME_BUN;
-      scriptPath = argv1;
-      isCompiledBinary = false;
-    }
-  } else if (hasNodeVersion || execMatchesNode || argv0MatchesNode) {
-    // Definitely Node.js
-    type = RUNTIME_NODE;
-    scriptPath = argv1;
-    isCompiledBinary = false;
-  } else if (!hasScriptArg || !scriptExists) {
-    // No script argument or script doesn't exist - likely compiled binary
-    type = RUNTIME_COMPILED;
-    scriptPath = undefined;
-    isCompiledBinary = true;
-  } else {
-    // Have a script argument that exists but unknown runtime
-    // This handles cases like custom Node.js builds with unusual names
-    type = RUNTIME_NODE;
-    scriptPath = argv1;
-    isCompiledBinary = false;
-  }
-
-  return {
-    type,
-    execPath,
-    scriptPath,
-    isCompiledBinary,
-    platform,
-  };
-}
-
-```
-
-### Core Architecture Module: `genkit-tools/cli/src/utils/trace-formatter.ts`
-```
-/**
- * Copyright 2026 Google LLC
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *     http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-
-import type { NestedSpanData, Part, TraceData } from '@genkit-ai/tools-common';
-import { MessageSchema } from '@genkit-ai/tools-common';
-import {
-  formatDuration,
-  getSpanStatus,
-  getSpanType,
-  parseAndSanitizeJson,
-  stackTraceSpans,
-} from '@genkit-ai/tools-common/utils';
-import YAML from 'yaml';
-import type { z } from 'zod';
-
-type FormattedPart = {
-  type: 'toolCall' | 'toolResponse' | 'text' | 'media' | 'other';
-  text: string;
-};
-
-/**
- * Formats a single Part object into a human-readable FormattedPart.
- */
-function formatPart(part: Part): FormattedPart | null {
-  if (part.toolRequest) {
-    const tr = part.toolRequest;
-    const argsStr = JSON.stringify(tr.input || {});
-    return { type: 'toolCall', text: `Tool Call: ${tr.name}(${argsStr})` };
-  }
-  if (part.toolResponse) {
-    const tr = part.toolResponse;
-    const outStr =
-      typeof tr.output === 'string'
-        ? tr.output
-        : JSON.stringify(tr.output || {});
-    return {
-      type: 'toolResponse',
-      text: `Tool Output [${tr.name}]: ${outStr}`,
-    };
-  }
-  if (part.text !== undefined && part.text !== null) {
-    return { type: 'text', text: part.text };
-  }
-  if (part.media) {
-    return {
-      type: 'media',
-      text: `[Media: ${part.media.contentType || 'file'} ${part.media.url}]`,
-    };
-  }
-  if (part.reasoning) {
-    return { type: 'text', text: `Reasoning: ${part.reasoning}` };
-  }
-  if (part.resource) {
-    return { type: 'other', text: `[Resource: ${part.resource.uri}]` };
-  }
-  return null;
-}
-
-/**
- * Formats an entire message's content array into an array of strings,
- * including its role (User, System, Tool, Model).
- */
-function formatMessageContent(
-  msg: z.infer<typeof MessageSchema>
-): string[] | null {
-  const role = msg.role;
-
-  const formattedParts = msg.content
-    .map(formatPart)
-    .filter((p): p is FormattedPart => p !== null);
-
-  const rolePrefix =
-    role === 'user'
-      ? 'User: '
-      : role === 'system'
-        ? 'System: '
-        : role === 'tool'
-          ? 'Tool: '
-          : 'Model: ';
-
-  if (formattedParts.length === 0) {
-    return [`${rolePrefix}(empty)`];
-  }
-
-  // Check for tool call first
-  const toolCall = formattedParts.find((p) => p.type === 'toolCall');
-  if (toolCall) {
-    return [toolCall.text];
-  }
-
-  // Check for tool response next
-  const toolResp = formattedParts.find((p) => p.type === 'toolResponse');
-  if (toolResp) {
-    return [toolResp.text];
-  }
-
-  // Text / media content
-  const texts = formattedParts.map((p) => p.text);
-  const fullText = texts.join('\n');
-
-  const lines = fullText.split(/\r?\n/);
-  if (lines.length === 1) {
-    return [`${rolePrefix}"${lines[0]}"`];
-  } else {
-    const res = [`${rolePrefix}`];
-    lines.forEach((l: string) => res.push(`  ${l}`));
-    return res;
-  }
-}
-
-function hasMessages(val: unknown): boolean {
-  if (!val || typeof val !== 'object') return false;
-
-  // Try to parse array elements directly
-  if (Array.isArray(val)) {
-    if (val.some((item) => MessageSchema.safeParse(item).success)) {
-      return true;
+  const projected: Record<string, unknown> = {};
+  for (const field of fields) {
+    if (Object.hasOwn(item, field)) {
+      projected[field] = item[field];
     }
   }
-
-  if (MessageSchema.safeParse(val).success) {
-    return true;
-  }
-  return Object.values(val).some(hasMessages);
+  return projected;
 }
 
 /**
- * Recursively formats unknown nested values (arrays, objects, primitives)
- * into an array of compact text lines for tree rendering.
+ * Projects only the requested top-level fields from an object or array of
+ * objects. Non-plain values and empty field lists are returned unchanged.
  */
-function formatCompactValue(
-  val: unknown,
-  childPrefix: string = '',
-  keyName?: string
-): string[] {
-  if (val === undefined || val === null) return [];
+export function projectFields(
+  data: unknown,
+  fields: readonly string[]
+): unknown {
+  if (fields.length === 0) {
+    return data;
+  }
+  if (Array.isArray(data)) {
+    return data.map((item) => projectRecord(item, fields));
+  }
+  return projectRecord(data, fields);
+}
 
-  // 1. Matches MessageSchema -> format as Message
-  const msgRes = MessageSchema.safeParse(val);
-  if (msgRes.success) {
-    const msgLines = formatMessageContent(msgRes.data);
-    if (msgLines) {
-      if (keyName) {
-        return [
-          `${childPrefix}${keyName}:`,
-          ...msgLines.map((l) => `${childPrefix}  ${l}`),
-        ];
+/**
+ * Formats structured command output as pretty-printed JSON (without ANSI color
+ * codes), applying optional field projection.
+ */
+export function formatJsonOutput(
+  data: unknown,
+  options?: FormatJsonOutputOptions
+): string {
+  const projected =
+    options?.fields && options.fields.length > 0
+      ? projectFields(data, options.fields)
+      : data;
+  return JSON.stringify(projected, undefined, 2) ?? 'null';
+}
+
+/**
+ * Formats and writes machine-readable JSON output strictly to `stdout`.
+ */
+export function writeJsonOutput(
+  data: unknown,
+  options?: FormatJsonOutputOptions
+): void {
+  writeStdout(formatJsonOutput(data, options));
+}
+
+/**
+ * Formats a Unix epoch timestamp (ms) as an ISO-8601 UTC string, or `'-'`
+ * when missing, non-finite, or out of valid `Date` range.
+ */
+export function formatIsoTimestamp(timestamp: number | undefined): string {
+  if (typeof timestamp !== 'number' || !Number.isFinite(timestamp)) {
+    return '-';
+  }
+  const date = new Date(timestamp);
+  if (Number.isNaN(date.getTime())) {
+    return '-';
+  }
+  return date.toISOString();
+}
+
+/**
+ * Formats rows into an aligned plain-text table with a bold header row.
+ */
+export function formatTable(
+  headers: readonly string[],
+  rows: readonly (readonly string[])[]
+): string {
+  const sanitize = (cell: string): string =>
+    cell.replace(/[\r\n]+/g, ' ').trim();
+  const sanitizedHeaders = headers.map(sanitize);
+  const sanitizedRows = rows.map((row) => row.map((cell) => sanitize(cell)));
+
+  const widths = sanitizedHeaders.map((header, i) => {
+    let max = header.length;
+    for (const row of sanitizedRows) {
+      const cell = row[i] ?? '';
+      if (cell.length > max) {
+        max = cell.length;
       }
-      return msgLines.map((l) => `${childPrefix}${l}`);
     }
-  }
+    return max;
+  });
 
-  // 2. Primitive (string, number, boolean)
-  if (
-    typeof val === 'string' ||
-    typeof val === 'number' ||
-    typeof val === 'boolean' ||
-    typeof val === 'bigint'
-  ) {
-    const formatted = String(val);
-    if (keyName) {
-      return [`${childPrefix}${keyName}: ${formatted}`];
-    }
-    return [`${childPrefix}${formatted}`];
-  }
-
-  // 4. Array -> Recurse on items
-  if (Array.isArray(val)) {
-    if (val.length === 0) {
-      if (keyName) return [`${childPrefix}${keyName}: []`];
-      return [];
-    }
-    const lines: string[] = [];
-    if (keyName) {
-      lines.push(`${childPrefix}${keyName}:`);
-    }
-    const itemPrefix = keyName ? `${childPrefix}  ` : childPrefix;
-
-    const isAllMessages = val.every(
-      (item) => MessageSchema.safeParse(item).success
-    );
-    if (isAllMessages) {
-      val.forEach((item) => {
-        lines.push(...formatCompactValue(item, itemPrefix));
-      });
-      return lines;
-    }
-
-    if (!hasMessages(val)) {
-      const yamlStr = YAML.stringify(val, {
-        indent: 2,
-        lineWidth: 0,
-      }).trimEnd();
-      yamlStr.split(/\r?\n/).forEach((l) => lines.push(`${itemPrefix}${l}`));
-      return lines;
-    }
-
-    val.forEach((item) => {
-      const itemLines = formatCompactValue(item, itemPrefix + '  ');
-      if (itemLines.length > 0) {
-        itemLines[0] =
-          itemPrefix + '- ' + itemLines[0].slice(itemPrefix.length + 2);
-        lines.push(...itemLines);
-      }
+  const formatRow = (cells: readonly string[], bold = false): string => {
+    const formatted = cells.map((cell, i) => {
+      const text = i < cells.length - 1 ? cell.padEnd(widths[i]) : cell;
+      return bold ? clc.bold(text) : text;
     });
-    return lines;
-  }
-
-  // 4. Object -> Recurse on properties if it contains messages
-  const obj = val as Record<string, unknown>;
-  const keys = Object.keys(obj);
-  if (keys.length === 0) {
-    if (keyName) return [`${childPrefix}${keyName}: {}`];
-    return [];
-  }
-
-  const containsSpecial = hasMessages(obj);
-
-  const lines: string[] = [];
-  if (keyName) {
-    lines.push(`${childPrefix}${keyName}:`);
-  }
-  const propPrefix = keyName ? `${childPrefix}  ` : childPrefix;
-
-  if (containsSpecial) {
-    for (const [k, v] of Object.entries(obj)) {
-      if (v === undefined || v === null) continue;
-      lines.push(...formatCompactValue(v, propPrefix, k));
-    }
-  } else {
-    const yamlStr = YAML.stringify(val, { indent: 2, lineWidth: 0 }).trimEnd();
-    yamlStr.split(/\r?\n/).forEach((l) => lines.push(`${propPrefix}${l}`));
-  }
-
-  return lines;
-}
-
-/**
- * Recursively renders a span and its nested children into a hierarchical string
- * array, dynamically appending the span's Input and Output payloads alongside
- * its child spans, drawing appropriate box-drawing tree connectors.
- */
-function renderSpanTree(
-  span: NestedSpanData,
-  prefix: string = '',
-  isLast: boolean = true
-): string[] {
-  const lines: string[] = [];
-  const connector = isLast ? '└─ ' : '├─ ';
-  const childPrefix = prefix + (isLast ? '   ' : '│  ');
-
-  const type = getSpanType(span);
-  const duration = formatDuration(span.startTime, span.endTime);
-  const status = getSpanStatus(span);
-  const name =
-    span.displayName ||
-    (span.attributes?.['genkit:name'] as string) ||
-    span.spanId;
-
-  let header = `${prefix}${connector}${name}`;
-  if (type) header += ` (${type})`;
-  if (duration) header += ` [${duration}]`;
-  if (status) header += ` ${status}`;
-
-  lines.push(header);
-
-  const attrs = span.attributes || {};
-  const rawInput = attrs['genkit:input'];
-  const rawOutput = attrs['genkit:output'];
-  const children = span.spans || [];
-
-  const items: (
-    | { type: 'input' | 'output'; data: unknown }
-    | { type: 'child'; data: NestedSpanData }
-  )[] = [];
-  if (rawInput !== undefined) items.push({ type: 'input', data: rawInput });
-  if (rawOutput !== undefined) items.push({ type: 'output', data: rawOutput });
-  children.forEach((c) => items.push({ type: 'child', data: c }));
-
-  items.forEach((item, index) => {
-    const itemIsLast = index === items.length - 1;
-    const itemConnector = itemIsLast ? '└─ ' : '├─ ';
-    const itemPrefix = childPrefix + (itemIsLast ? '   ' : '│  ');
-
-    if (item.type === 'input') {
-      const sanitizedInput = parseAndSanitizeJson(
-        item.data,
-        true /* keepBase64 */
-      );
-      const compactInput = formatCompactValue(sanitizedInput, '', 'Input');
-      if (compactInput.length > 0) {
-        lines.push(`${childPrefix}${itemConnector}${compactInput[0]}`);
-        for (let i = 1; i < compactInput.length; i++) {
-          lines.push(`${itemPrefix}${compactInput[i]}`);
-        }
-      }
-    } else if (item.type === 'output') {
-      const sanitizedOutput = parseAndSanitizeJson(
-        item.data,
-        true /* keepBase64 */
-      );
-      const compactOutput = formatCompactValue(sanitizedOutput, '', 'Output');
-      if (compactOutput.length > 0) {
-        lines.push(`${childPrefix}${itemConnector}${compactOutput[0]}`);
-        for (let i = 1; i < compactOutput.length; i++) {
-          lines.push(`${itemPrefix}${compactOutput[i]}`);
-        }
-      }
-    } else if (item.type === 'child') {
-      lines.push(...renderSpanTree(item.data, childPrefix, itemIsLast));
-    }
-  });
-
-  return lines;
-}
-
-/**
- * Formats a complete TraceData payload into a full execution tree string.
- * This sets up the trace metadata header and orchestrates rendering the root span tree.
- */
-export function formatTraceTree(trace: TraceData): string {
-  const lines: string[] = [];
-  lines.push(`Trace ID: ${trace.traceId}`);
-  if (trace.displayName) lines.push(`Name:     ${trace.displayName}`);
-  if (trace.startTime) {
-    lines.push(`Time:     ${new Date(trace.startTime).toLocaleString()}`);
-    if (trac
-```
-
-### Core Architecture Module: `genkit-tools/cli/src/utils/updates.ts`
-```
-/**
- * Copyright 2025 Google LLC
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *     http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-
-import { GenkitToolsError } from '@genkit-ai/tools-common/manager';
-import { getUserSettings, logger } from '@genkit-ai/tools-common/utils';
-import type { AxiosInstance } from 'axios';
-import axios from 'axios';
-import * as clc from 'colorette';
-import { arch, platform } from 'os';
-import semver from 'semver';
-import { UPDATE_NOTIFICATIONS_OPT_OUT_CONFIG_TAG } from '../commands/config.js';
-import { writeStderr } from '../utils/output.js';
-import { detectCLIRuntime } from '../utils/runtime-detector.js';
-import {
-  version as currentVersion,
-  name as packageName,
-} from '../utils/version.js';
-
-const GCS_BUCKET_URL = 'https://storage.googleapis.com/genkit-assets-cli';
-const CLI_DOCS_URL = 'https://genkit.dev/docs/devtools/';
-const AXIOS_INSTANCE: AxiosInstance = axios.create({
-  timeout: 3000,
-});
-
-/**
- * Interface for update check result
- */
-export interface UpdateCheckResult {
-  hasUpdate: boolean;
-  currentVersion: string;
-  latestVersion: string;
-}
-
-/**
- * Returns the current CLI version, normalized.
- */
-export function getCurrentVersion(): string {
-  return normalizeVersion(currentVersion);
-}
-
-/**
- * Normalizes a version string by removing a leading 'v' if present.
- * @param version - The version string to normalize
- * @returns The normalized version string
- */
-function normalizeVersion(version: string): string {
-  return version.replace(/^v/, '');
-}
-
-/**
- * Interface for the Google Cloud Storage latest.json response
- */
-interface GCSLatestResponse {
-  channel: string;
-  latestVersion: string;
-  lastUpdated: string;
-  platforms: Record<
-    string,
-    {
-      url: string;
-      version: string;
-      versionedUrl: string;
-    }
-  >;
-}
-
-/**
- * Interface for npm registry response
- */
-interface NpmRegistryResponse {
-  'dist-tags': {
-    latest: string;
-    [key: string]: string;
+    return formatted.join('  ').trimEnd();
   };
-  versions: Record<string, unknown>;
-}
 
-/**
- * Fetches the latest release data from GCS.
- */
-async function getGCSLatestData(): Promise<GCSLatestResponse> {
-  const response = await AXIOS_INSTANCE.get(`${GCS_BUCKET_URL}/latest.json`);
-
-  if (response.status !== 200) {
-    throw new GenkitToolsError(
-      `Failed to fetch GCS latest.json: ${response.statusText}`
-    );
-  }
-
-  return response.data as GCSLatestResponse;
-}
-
-/**
- * Gets the latest CLI version from npm registry for non-binary installations.
- * @param ignoreRC - If true, ignore prerelease versions (default: true)
- */
-export async function getLatestVersionFromNpm(
-  ignoreRC: boolean = true
-): Promise<string | null> {
-  try {
-    const response = await AXIOS_INSTANCE.get(
-      `https://registry.npmjs.org/${packageName}`
-    );
-
-    if (response.status !== 200) {
-      throw new GenkitToolsError(
-        `Failed to fetch npm versions: ${response.statusText}`
-      );
-    }
-
-    const data: NpmRegistryResponse = response.data;
-
-    // Prefer dist-tags.latest if valid and not a prerelease (if ignoreRC)
-    const latest = data['dist-tags']?.latest;
-    if (latest) {
-      const clean = normalizeVersion(latest);
-      if (semver.valid(clean) && (!ignoreRC || !semver.prerelease(clean))) {
-        return clean;
-      }
-    }
-
-    // Fallback: find the highest valid version in versions
-    const versions = Object.keys(data.versions)
-      .map(normalizeVersion)
-      .filter((v) => semver.valid(v) && (!ignoreRC || !semver.prerelease(v)));
-
-    if (versions.length === 0) {
-      return null;
-    }
-
-    // Sort by semver descending (newest first)
-    versions.sort(semver.rcompare);
-    return versions[0];
-  } catch (error: unknown) {
-    if (error instanceof GenkitToolsError) {
-      throw error;
-    }
-
-    throw new GenkitToolsError(
-      `Failed to fetch npm versions: ${(error as Error)?.message ?? String(error)}`
-    );
-  }
-}
-
-/**
- * Checks if update notifications are disabled via environment variable or user config.
- */
-function isUpdateNotificationsDisabled(): boolean {
-  if (process.env.GENKIT_CLI_DISABLE_UPDATE_NOTIFICATIONS === 'true') {
-    return true;
-  }
-  const userSettings = getUserSettings();
-  return Boolean(userSettings[UPDATE_NOTIFICATIONS_OPT_OUT_CONFIG_TAG]);
-}
-
-/**
- * Gets the latest version and update message for compiled binary installations.
- */
-async function getBinaryUpdateInfo(): Promise<string | null> {
-  const gcsLatestData = await getGCSLatestData();
-  const machine = `${platform()}-${arch()}`;
-  const platformData = gcsLatestData.platforms[machine];
-
-  if (!platformData) {
-    logger.debug(`No update information for platform: ${machine}`);
-    return null;
-  }
-
-  const latestVersion = normalizeVersion(gcsLatestData.latestVersion);
-  return latestVersion;
-}
-
-/**
- * Gets the latest version and update message for npm installations.
- */
-async function getNpmUpdateInfo(): Promise<string | null> {
-  const latestVersion = await getLatestVersionFromNpm();
-  if (!latestVersion) {
-    logger.debug('No available versions found from npm.');
-    return null;
-  }
-  return latestVersion;
-}
-
-/**
- * Shows an update notification if a new version is available.
- * This function is designed to be called from the CLI entry point.
- * It can be disabled by the user's configuration or environment variable.
- */
-export async function showUpdateNotification(): Promise<void> {
-  try {
-    if (isUpdateNotificationsDisabled()) {
-      return;
-    }
-
-    const { isCompiledBinary } = detectCLIRuntime();
-    const updateInfo = isCompiledBinary
-      ? await getBinaryUpdateInfo()
-      : await getNpmUpdateInfo();
-
-    if (!updateInfo) {
-      return;
-    }
-
-    const latestVersion = updateInfo;
-    const current = normalizeVersion(currentVersion);
-
-    if (!semver.valid(latestVersion) || !semver.valid(current)) {
-      logger.debug(
-        `Invalid semver: current=${current}, latest=${latestVersion}`
-      );
-      return;
-    }
-
-    if (!semver.gt(latestVersion, current)) {
-      return;
-    }
-
-    // Determine install method and update command for message
-    const installMethod = isCompiledBinary
-      ? 'installer script'
-      : 'your package manager';
-    const updateCommand = isCompiledBinary
-      ? 'curl -sL cli.genkit.dev | upgrade=true bash'
-      : 'npm install -g genkit-cli';
-
-    const updateNotificationMessage =
-      `Update available ${clc.gray(`v${current}`)} → ${clc.green(`v${latestVersion}`)}\n` +
-      `To update to the latest version using ${installMethod}, run\n${clc.cyan(updateCommand)}\n` +
-      `For other CLI management options, visit ${CLI_DOCS_URL}\n` +
-      `${clc.dim('Run')} ${clc.bold('genkit config set updateNotificationsOptOut true')} ${clc.dim('to disable these notifications')}\n`;
-
-    writeStderr(`\n${updateNotificationMessage}`);
-  } catch (e) {
-    // Silently fail - update notifications shouldn't break the CLI
-    logger.debug('Failed to show update notification', e);
-  }
-}
-
-```
-
-### Core Architecture Module: `genkit-tools/common/src/utils/analytics.ts`
-```
-/**
- * Copyright 2024 Google LLC
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *     http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-
-import { randomUUID } from 'crypto';
-import { createInterface } from 'readline/promises';
-import type { AnalyticsInfo } from '../types/analytics.js';
-import { configstore, getUserSettings } from './configstore.js';
-import { logger } from './logger.js';
-import { toolsPackage } from './package.js';
-
-// This code is largely adapted from
-// https://github.com/firebase/firebase-tools/blob/master/src/track.ts
-
-export const ANALYTICS_OPT_OUT_CONFIG_TAG = 'analyticsOptOut';
-
-/**
- * The track function accepts this abstract class, but callers should use
- * one of the pre-defined events listed below this class. If you need to add a
- * new event type, add it with the others below.
- */
-export abstract class GAEvent {
-  // The event name as it will appear in GA.
-  // This must be less than 40 characters
-  abstract name: string;
-  // Additional parameters.
-  // ABSOLUTELY NO FREE-FORM OR PII FIELDS
-  parameters?: Record<string, string | number | undefined>;
-  // Sticky parameters that should be maintained for the duration of the
-  // session.
-  stickyParameters?: Record<string, string | number | undefined>;
-  // Duration in milliseconds. Make sure this is always at least 1 so that the
-  // metrics appear in realtime view.
-  abstract duration: number;
-}
-
-// Add new events here; this way everything's centralized and auditable.
-
-export class PageViewEvent extends GAEvent {
-  name = 'page_view';
-  duration = 1;
-
-  constructor(page_title: string) {
-    super();
-    this.parameters = { page_title };
-  }
-}
-
-export class SelectContentEvent extends GAEvent {
-  name = 'select_content';
-  duration = 1;
-
-  constructor(content_type: string, content_id: string, page_title: string) {
-    super();
-    this.parameters = {
-      content_type,
-      content_id,
-      page_title,
-    };
-  }
-}
-
-export class FirstUsageEvent extends GAEvent {
-  name = 'first_visit';
-  duration = 1;
-
-  constructor(project_runtime?: string) {
-    super();
-    this.parameters = {
-      project_runtime: project_runtime || 'unknown',
-    };
-  }
-}
-
-export class ToolsRequestEvent extends GAEvent {
-  name = 'tools_request';
-  duration = 1;
-
-  constructor(route: string) {
-    super();
-    this.parameters = { route };
-  }
-}
-
-export class RunCommandEvent extends GAEvent {
-  name = 'run_command';
-  duration = 1; // Should we actually track command duration?
-
-  constructor(command: string, runtime_type: string, project_runtime?: string) {
-    super();
-    this.stickyParameters = {
-      command,
-      runtime_type,
-      project_runtime: project_runtime || 'unknown',
-    };
-  }
-}
-
-export class InitEvent extends GAEvent {
-  name = 'init';
-  duration = 1;
-
-  constructor(
-    platform: 'firebase' | 'googlecloud' | 'nodejs' | 'nextjs' | 'go'
-  ) {
-    super();
-    this.parameters = { platform };
-  }
-}
-
-export class ConfigEvent extends GAEvent {
-  name = 'config_set';
-  duration = 1;
-
-  constructor(key: 'analyticsOptOut') {
-    super();
-    this.parameters = { key };
-  }
-}
-
-/**
- * Main function for recording analytics. This is a no-op if analyitcs are
- * disabled.
- */
-export async function record(event: GAEvent): Promise<void> {
-  if (!isAnalyticsEnabled()) return;
-  await recordInternal(event, getSession());
-}
-
-/**
- * Creates a ToolsRequestEvent with validated duration and optional action parameter.
- */
-export function createToolsRequestEvent(
-  route: string,
-  durationMs: number,
-  status: string,
-  options?: { action?: string; project_runtime?: string }
-): ToolsRequestEvent {
-  const event = new ToolsRequestEvent(route);
-  event.duration = Math.max(1, durationMs);
-  event.parameters = {
-    ...event.parameters,
-    status,
-    ...(options?.action && { action: options.action }),
-    ...(options?.project_runtime && {
-      project_runtime: options.project_runtime,
-    }),
-  };
-  return event;
-}
-
-/**
- * Fire-and-forget helper to record a request analytics event with error logging.
- */
-export function recordRequestEvent(event: GAEvent): void {
-  record(event).catch((err) => {
-    logger.error(`Failed to send analytics ${err}`);
-  });
-}
-
-/**
- * Extracts action type from a request action key.
- */
-export function extractActionType(key?: unknown): string {
-  const keyStr = typeof key === 'string' ? key : '';
-  if (keyStr === '/util/generate' || keyStr === 'util/generate') {
-    return keyStr;
-  }
-  const splits = keyStr.split('/');
-  return splits.length > 1 ? splits[1] : 'unknown';
-}
-
-/** Displays a notification that analytics are in use. */
-export async function notifyAnalyticsIfFirstRun(
-  projectRuntime?: string
-): Promise<void> {
-  if (isAnalyticsOptedOut()) return;
-
-  if (configstore.get(NOTIFICATION_ACKED)) {
-    return;
-  }
-
-  process.stderr.write(`${ANALYTICS_NOTIFICATION}\n`);
-
-  const readline = createInterface({
-    input: process.stdin,
-    output: process.stderr,
-  });
-  await readline.question('Press "Enter" to acknowledge and continue');
-  readline.close();
-
-  configstore.set(NOTIFICATION_ACKED, true);
-
-  await record(new FirstUsageEvent(projectRuntime));
-}
-
-/** Gets session information for the UI. */
-export function getAnalyticsSettings(): AnalyticsInfo {
-  if (!isAnalyticsEnabled()) {
-    return { enabled: false };
-  }
-
-  const session = getSession();
-
-  return {
-    enabled: true,
-    property: GA_INFO.property,
-    measurementId: GA_INFO.measurementId,
-    apiSecret: GA_INFO.apiSecret,
-    clientId: session.clientId,
-    sessionId: session.sessionId,
-    debug: {
-      debugMode: isDebugMode(),
-      validateOnly: isValidateOnly(),
-    },
-  };
-}
-
-// ===============================================================
-// Start internal implementation
-
-const ANALYTICS_NOTIFICATION =
-  'Genkit CLI and Developer UI use cookies and ' +
-  'similar technologies from Google\nto deliver and enhance the quality of its ' +
-  'services and to analyze usage.\n' +
-  'Learn more at https://policies.google.com/technologies/cookies\n' +
-  '\n' +
-  'If running in non-interactive environments set --non-interactive flag. Ex:\n' +
-  '  genkit start --non-interactive -- <cmd>\n' +
-  'To opt out of analytics run:\n' +
-  '  genkit config set analyticsOptOut true\n';
-const NOTIFICATION_ACKED = 'analytics_notification';
-const CONFIGSTORE_CLIENT_KEY = 'genkit-tools-ga-id';
-
-const GA_INFO = {
-  property: 'genkit-tools',
-  measurementId: 'G-2K1MPK763J',
-  apiSecret: 'UccV7rIoTF6II6E9zYX5Ow',
-};
-const GA_USER_PROPS = {
-  node_platform: {
-    value: process.platform,
-  },
-  node_version: {
-    value: process.version,
-  },
-  tools_version: {
-    value: toolsPackage.version,
-  },
-};
-
-interface AnalyticsSession {
-  clientId: string;
-
-  // https://support.google.com/analytics/answer/9191807
-  // We treat each CLI invocation as a different session, including any CLI
-  // events.
-  sessionId: string;
-  totalEngagementSeconds: number;
-  stickyParameters: Record<string, string | number | undefined>;
-}
-
-// Whether the events sent should be tagged so that they are shown in GA Debug
-// View in real time (for Googler to debug) and excluded from reports. To
-// enable, set the env var GENKIT_GA_DEBUG.
-function isDebugMode(): boolean {
-  return !!process.env['GENKIT_GA_DEBUG'];
-}
-
-// Whether to validate events format instead of collecting them. Should only
-// be used to debug the Firebase CLI / Emulator UI itself regarding issues
-// with Analytics. To enable, set the env var GENKIT_GA_VALIDATE.
-// In the CLI, this is implemented by sending events to the GA4 measurement
-// validation API (which does not persist events) and printing the response.
-function isValidateOnly(): boolean {
-  return !!process.env['GENKIT_GA_VALIDATE'];
-}
-
-function isAnalyticsAcknowledged(): boolean {
-  return configstore.get(NOTIFICATION_ACKED) === true;
-}
-
-function isAnalyticsOptedOut(): boolean {
-  return getUserSettings()[ANALYTICS_OPT_OUT_CONFIG_TAG] === true;
-}
-
-function isAnalyticsEnabled(): boolean {
-  return isAnalyticsAcknowledged() && !isAnalyticsOptedOut();
-}
-
-async function recordInternal(
-  event: GAEvent,
-  session: AnalyticsSession
-): Promise<void> {
-  Object.assign(session.stickyParameters, event.stickyParameters);
-  const joinedParams = { ...session.stickyParameters, ...event.parameters };
-
-  const validate = isValidateOnly();
-  const search = `?api_secret=${GA_INFO.apiSecret}&measurement_id=${GA_INFO.measurementId}`;
-  const validatePath = isValidateOnly() ? 'debug/' : '';
-  const url = `https://www.google-analytics.com/${validatePath}mp/collect${search}`;
-  const body = {
-    // Get timestamp in millis and append '000' to get micros as string.
-    // Not using multiplication due to JS number precision limit.
-    timestamp_micros: `${Date.now()}000`,
-    client_id: session.clientId,
-    user_properties: {
-      ...GA_USER_PROPS,
-    },
-    validationBehavior: validate ? 'ENFORCE_RECOMMENDATIONS' : undefined,
-    events: [
-      {
-        name: event.name,
-        params: {
-          session_id: session.sessionId,
-
-          // engagement_time_msec and session_id must be set for the activity
-          // to display in standard reports like Realtime.
-          // https://developers.google.com/analytics/devguides/collection/protocol/ga4/sending-events?client_type=gtag#optional_parameters_for_reports
-
-          // https://support.google.com/analytics/answer/11109416?hl=en
-          // Additional engagement time since last event, in microseconds.
-          engagement_time_msec: event.duration
-            .toFixed(3)
-            .replace('.', ''
-```
-
-### Core Architecture Module: `genkit-tools/common/src/utils/configstore.ts`
-```
-/**
- * Copyright 2024 Google LLC
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *     http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-
-import Configstore from 'configstore';
-import os from 'node:os';
-import path from 'node:path';
-import { toolsPackage } from './package.js';
-
-const USER_SETTINGS_TAG = 'userSettings';
-
-// configstore v8 rejects scoped package names (containing `/`) in `id`;
-// pass `configPath` explicitly to preserve the existing config location
-// (`$XDG_CONFIG_HOME/configstore/@genkit-ai/tools-common.json`).
-const homeDirectory = os.homedir();
-const configDirectory =
-  process.env.XDG_CONFIG_HOME ||
-  (homeDirectory ? path.join(homeDirectory, '.config') : undefined);
-const configPath = configDirectory
-  ? path.join(configDirectory, 'configstore', `${toolsPackage.name}.json`)
-  : undefined;
-
-export const configstore = new Configstore(
-  'genkit-ai-tools-common',
-  undefined,
-  configPath ? { configPath } : undefined
-);
-
-export function getUserSettings(): Record<string, string | boolean | number> {
-  return configstore.get(USER_SETTINGS_TAG) || {};
-}
-
-export function setUserSettings(s: Record<string, string | boolean | number>) {
-  configstore.set(USER_SETTINGS_TAG, s);
+  return [
+    formatRow(sanitizedHeaders, true),
+    ...sanitizedRows.map((row) => formatRow(row)),
+  ].join('\n');
 }
 
 ```
@@ -1946,11 +2057,11 @@ export function setUserSettings(s: Record<string, string | boolean | number>) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7521** (2026-12-08): **[CLI] Piped stdout truncates at 64 KB because genkit.ts calls process.exit() before stdout drains**
-  *Symptoms*: ## Problem  Piping large CLI output (> 64 KB)—most commonly `genkit trace:get -f json <traceId> | jq .` or `| python3 -c "import json, sys; json.load(sys.stdin)"`—truncates stdout at exactly **65,536 bytes (64 KB)**, producing invalid JSON:  ``` json.decoder.JSONDecodeError: Expecting value: line 1709 column 2 (char 65536) ```  ``` SyntaxError: Expected ',' or '}' after property value in JSON at position 65536 ```  Redirecting to a file (`> /tmp/trace.json`) succeeds because writes to regular files are synchronous in Node.js, whereas writes to pipes are asynchronous: only 64 KB can be in-flight in the kernel pipe buffer (on Linux/macOS) at a time, and Node queues any remaining bytes in userspace to flush as the downstream reader drains the pipe.  ## Root Cause  In `genkit-tools/cli/src/bin/genkit.ts`:  ```ts void (async () => {   await startCLI();   process.exit(); })(); ```  `writeStdout()` (`genkit-tools/cli/src/utils/output.ts`) calls `process.stdout.write(...)` without waiting for backpressure/drain, and `genkit.ts` immediately calls `process.exit()`. That kills the process immediately after the first 64 KB enters the kernel pipe buffer, discarding the remaining bytes still queued in Node's userspace buffer before the downstream reader can pull them.  ## Proposed Fix  Flush/drain `process.stdout` (and `process.stderr`) before calling `process.exit()` in `genkit-tools/cli/src/bin/genkit.ts` (e.g., awaiting `drain` when `writableNeedDrain` is true, or waiting on `stdout.wri
+- **Issue #7705** (2026-12-17): **genkit start unconditionally re-extracts Dev UI assets zip on every startup**
+  *Symptoms*: ### Summary  `downloadAndExtractUiAssets()` in `genkit-tools/common/src/utils/ui-assets.ts` skips re-downloading the UI assets zip when it already exists on disk, but still unconditionally runs `new AdmZip(downloadedFilePath).extractAllTo(extractPath, true)` on every `genkit start`.  ### Details  In `genkit-tools/common/src/utils/ui-assets.ts`: - Only the GCS download is guarded by `if (!existsSync(downloadedFilePath))`. - `zip.extractAllTo(extractPath, true)` runs synchronously on the main thread every time `startServer()` is called, overwriting every file under `~/.genkit/assets/<version>/`. - Because `startServer()` invokes `void downloadAndExtractUiAssets(...)` fire-and-forget right before `app.listen()`, an already-open Dev UI tab reconnecting on restart can race with `extractAllTo(..., true)` overwriting `index.html` and JS bundles mid-request. - There are currently no unit tests covering `ui-assets.ts`.  ### Proposed Fix  - Skip extraction when UI assets for the current version have already been extracted (e.g., check a completion marker file written only after extraction succeeds, or extract to a temp directory and atomically swap into place). - If extraction fails on a corrupt/truncated zip, clean up the cached zip so the next startup can recover cleanly. - Add unit tests in `genkit-tools/common/tests/utils/ui-assets.test.ts`.
 
-- **Issue #7340** (2026-11-24): **[JS] Nest types under import/require in remaining 10 package.json exports**
-  *Symptoms*: ### Summary  Follow-up to #7323 (and #1589).  In #7323, 16 `js/plugins/*/package.json` files were updated to nest `"types"` inside `"import"` (`.d.mts` + `.mjs`) and `"require"` (`.d.ts` + `.js`), with `"default"` last:  ```json "exports": {   ".": {     "import": {       "types": "./lib/index.d.mts",       "default": "./lib/index.mjs"     },     "require": {       "types": "./lib/index.d.ts",       "default": "./lib/index.js"     },     "default": "./lib/index.js"   } } ```  The remaining **10** `js/` packages still use the flat condition map (`"types": "./lib/*.d.ts"` before `"import"` / `"require"`). Because all `js/` packages declare `"type": "commonjs"`, TypeScript under `moduleResolution: "Node16"` / `"NodeNext"` treats `.d.ts` as a CommonJS declaration file, causing ESM imports to resolve CJS types ("Masquerading as CJS" / `FalseCJS`).  ### Impact  1. **Active `Node16` / `NodeNext` ESM breakage (3 plugins with `export default` on `"."`):**    - `js/plugins/anthropic/package.json` (`export default anthropic`)    - `js/plugins/dev-local-vectorstore/package.json` (`export default devLocalVectorstore`)    - `js/plugins/fastify/package.json` (`export default genkitFastify`)     ESM callers using `moduleResolution: "Node16"` or `"NodeNext"` who import the default export (e.g., `import anthropic from '@genkit-ai/anthropic'; anthropic();`) hit `TS2349: This expression is not callable`.  2. **Latent `FalseCJS` & repo inconsistency (7 packages with named-only public exports):** 
+- **Issue #7620** (2026-12-14): **fix(js/plugins/otel): map googlegenai plugin prefix to OTel gen_ai.provider.name**
+  *Symptoms*: ### Summary  PR #7567 added the unified `googleGenAI()` plugin in `@genkit-ai/google-genai`, which registers models under the `googlegenai/...` namespace (deprecating `googleai/...` and `vertexai/...`).  In `js/plugins/otel/src/genai/gen-ai-attributes.ts`, `deriveProviderName()` currently handles:  ```ts switch (prefix.toLowerCase()) {   case 'googleai':   case 'google-genai':   case 'google_genai':     return 'gcp.gemini';   case 'vertexai':   case 'vertex-ai':   case 'vertex_ai':     return 'gcp.vertex_ai';   ... } ```  Because `googlegenai` (no hyphen/underscore) is not listed, it falls through to `default` and emits `gen_ai.provider.name = "googlegenai"` instead of an OTel GenAI well-known provider name.  ### Design note  `googleGenAI()` uses the `googlegenai` namespace for both backends: - Gemini Developer API (`enterprise: false`, default) -> `gcp.gemini` - Gemini Enterprise Agent Platform / Vertex AI (`enterprise: true` or `GOOGLE_GENAI_USE_ENTERPRISE=true`) -> `gcp.vertex_ai`  Prefix-only mapping cannot distinguish between the two backends, so we should decide whether to: 1. Map `googlegenai` to `gcp.gemini` by default in `deriveProviderName()`, and/or 2. Surface the backend in model/span metadata so `GenAiInstrumentation` can emit `gcp.vertex_ai` when `enterprise: true` is configured.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1967,440 +2078,565 @@ export function setUserSettings(s: Record<string, string | boolean | number>) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1964fa28` (2026-12-09)
-**Commit Message**: fix(js/plugins/mcp): convert all MCP content blocks in prompts (#7528)
+### Incident Patch 1: `33e7c672` (2026-12-20)
+**Commit Message**: chore(py): remove Python SDK (moved to genkit-ai/genkit-python) (#7717)
 
-**File**: `js/plugins/mcp/src/util/message.ts` (modified, +62/-23)
+**File**: `.editorconfig` (modified, +0/-6)
 ```diff
-@@ -14,7 +14,10 @@
-  * limitations under the License.
-  */
+@@ -13,12 +13,6 @@ trim_trailing_whitespace = true
+ [*.{js,jsx,ts,tsx}]
+ quote_type = single
  
--import type { PromptMessage } from '@modelcontextprotocol/sdk/types.js';
-+import type {
-+  ContentBlock,
-+  PromptMessage,
-+} from '@modelcontextprotocol/sdk/types.js';
- import { type MessageData, type Part } from 'genkit';
- 
- const ROLE_MAP = {
-@@ -39,34 +42,70 @@ export function fromMcpPromptMessage(message: PromptMessage): MessageData {
- }
- 
- /**
-- * Converts an MCP message content part (text, image, or resource) into a Genkit
-- * Part.
-- * - Text parts are directly mapped.
-- * - Image parts are converted to Genkit media parts with a data URL.
-- * - Resource parts currently result in an empty Genkit Part (further
-- *   implementation may be needed).
-+ * Converts an MCP content block (`text`, `image`, `audio`, embedded `resource`,
-+ * or `resource_link`) into a Genkit Part.
-+ * - Text blocks are mapped to text parts.
-+ * - Image and audio blocks are mapped to media parts with base64 data URLs.
-+ * - Embedded resource blocks with inline `text` or `blob` are mapped to text or
-+ *   media parts, with `uri` (and `mimeType` for text) preserved under
-+ *   `metadata.mcp`; embedded resources without an inline payload fall back to a
-+ *   resource reference part.
-+ * - Resource links are mapped to resource reference parts with link metadata
-+ *   preserved under `metadata.mcp`.
-+ * - Any block annotations are preserved under `metadata.mcp.annotations`.
-  *
-- * @param part The MCP PromptMessage content part to convert.
-+ * @param part The MCP content block to convert.
-  * @returns The corresponding Genkit Part.
-  */
--export function fromMcpPart(part: PromptMessage['content']): Part {
-+export function fromMcpPart(part: ContentBlock): Part {
-+  const annotations =
-+    'annotations' in part && part.annotations
-+      ? { annotations: part.annotations }
-+      : {};
-+  const withMcp = (out: Part, mcp: Record<string, unknown> = {}): Part => {
-+    const meta = { ...annotations, ...mcp };
-+    return Object.keys(meta).length ? { ...out, metadata: { mcp: meta } } : out;
-+  };
-+  const dataUrl = (mimeType: string | undefined, data: string) => {
-+    // mimeType is optional on embedded resources; providers need one.
-+    const type = mimeType || 'application/octet-stream';
-+    return { url: `data:${type};base64,${data}`, contentType: type };
-+  };
-+
-   switch (part.type) {
-     case 'text':
--      return { text: part.text };
-+      return withMcp({ text: part.text });
-     case 'image':
--      return {
--        media: {
--          contentType: part.mimeType,
--          url: `data:${part.mimeType};base64,${part.data}`,
--        },
--      };
--    case 'resource':
--      return {
--        resource: {
--          uri: part.resource.uri,
--        },
--      };
-+    case 'audio':
-+      return withMcp({ media: dataUrl(part.mimeType, part.data) });
-+    case 'resource': {
-+      const { uri, mimeType } = part.resource;
-+      if ('text' in part.resource && typeof part.resource.text === 'string') {
-+        return withMcp(
-+          { text: part.resource.text },
-+          { uri, ...(mimeType ? { mimeType } : {}) }
-+        );
-+      }
-+      if ('blob' in part.resource && typeof part.resource.blob === 'string') {
-+        return withMcp(
-+          { media: dataUrl(mimeType, part.resource.blob) },
-+          { uri }
-+        );
-+      }
-+      return withMcp({ resource: { uri } });
-+    }
-+    case 'resource_link': {
-+      const { uri, name, title, mimeType, description, size } = part;
-+      return withMcp(
-+        { resource: { uri } },
-+        Object.fromEntries(
-+          Object.entries({ name, title, mimeType, description, size }).filter(
-+            ([, v]) => v !== undefined
-+          )
-+        )
-+      );
-+    }
-     default:
--      return {};
-+      return { text: JSON.stringify(part) };
-   }
- }
+-[*.py]
+-indent_size = 4
+-max_line_length = 120
+-indent_style = space
+-quote_type = single
+-
+ [{Makefile,go.mod,go.sum,*.go,.gitmodules}]
+ indent_size = 4
+ indent_style = tab
 ```
 
-**File**: `js/plugins/mcp/src/util/tools.ts` (modified, +3/-61)
+**File**: `.github/ISSUE_TEMPLATE/py-runtime-bug-report.md` (removed, +0/-30)
 ```diff
-@@ -22,10 +22,10 @@ import {
-   z,
-   type Genkit,
-   type MultipartToolResponse,
--  type Part,
-   type ToolAction,
- } from 'genkit';
- import { logger } from 'genkit/logging';
-+import { fromMcpPart } from './message.js';
- 
- /**
-  * How an MCP tool result (`CallToolResult`) becomes a Genkit tool response.
-@@ -97,15 +97,15 @@ export function toToolResponse(
-     blocks = blocks.filter(
-       (b) => !(b.type === 'text' && isJsonOf(b.text, result.structuredContent))
-     );
--    const content = blocks.map(toPart);
-+    const content = blocks.map(fromMcpPart);
-     return {
-       output: result.structuredContent,
-       ...(content.length ? { content } : {}),
-       ...(metadata ? { metadata } : {}),
-     };
-   }
- 
--  const content = blocks.map(toPart);
-+  const content = blocks.map(fromMcpPart);
-   // A server that returns only structuredContent skips the spec's "also
-   // serialize it into a text block"; do it here so the model gets the result.
-   if (!content.length && result.structuredContent !== undefined) {
-@@ -145,64 +145,6 @@ function jsonEqual(a: unknown, b: unknown): boolean {
-   );
- }
- 
--type ContentBlock = CallToolResult['content'][number];
+@@ -1,30 +0,0 @@
+----
+-name: Python runtime bug report
+-about: Create a report for Python runtime
+-title: "[PY] "
+-labels: bug, python
+-assignees: ''
 -
--/** Converts an MCP content block to a Genkit part. */
--function toPart(block: ContentBlock): Part {
--  const annotations =
--    'annotations' in block && block.annotations
--      ? { annotations: block.annotations }
--      : {};
--  const withMcp = (part: Part, mcp: Record<string, unknown> = {}): Part => {
--    const meta = { ...annotations, ...mcp };
--    return Object.keys(meta).length
--      ? { ...part, metadata: { mcp: meta } }
--      : part;
--  };
--  const dataUrl = (mimeType: string | undefined, data: string) => {
--    // mimeType is optional on embedded resources; providers need one.
--    const type = mimeType || 'application/octet-stream';
--    return { url: `data:${type};base64,${data}`, contentType: type };
--  };
+----
 -
--  switch (block.type) {
--    case 'text':
--      return withMcp({ text: block.text });
--    case 'image':
--    case 'audio':
--      return withMcp({ media: dataUrl(block.mimeType, block.data) });
--    case 'resource': {
--      const { uri, mimeType } = block.resource;
--      if ('text' in block.resource && typeof block.resource.text === 'string') {
--        return withMcp(
--          { text: block.resource.text },
--          { uri, ...(mimeType ? { mimeType } : {}) }
--        );
--      }
--      if ('blob' in block.resource && typeof block.resource.blob === 'string') {
--        return withMcp(
--          { media: dataUrl(mimeType, block.resource.blob) },
--          { uri }
--        );
--      }
--      return withMcp({ resource: { uri } });
--    }
--    case 'resource_link': {
--      const { uri, name, title, mimeType, description, size } = block;
--      return withMcp(
--        { resource: { uri } },
--        Object.fromEntries(
--          Object.entries({ name, title, mimeType, description, size }).filter(
--            ([, v]) => v !== undefined
+-**Describe the bug**
+-A clear and concise description of what the bug is. include full error messages.
+-
+-**To Reproduce**
+-Steps to reproduce the behavior. Code samples.
+-
+-**Expected behavior**
+-A clear and concise description of what you expected to happen.
+-
+-**Screenshots**
+-If applicable, add screenshots to help explain your problem.
+-
+-**Runtime (please complete the following information):**
+- - OS: [e.g. Linux, macOS]
+- - Genkit Version: [e.g. 0.3.1]
+-
+-**Python version**
+- - Run `python3 --version` at paste here
+-
+-**Additional context**
+-Add any other context about the problem here.
+```
+
+**File**: `.github/actions/setup-ollama/action.yml` (removed, +0/-105)
+```diff
+@@ -1,105 +0,0 @@
+-# Copyright 2026 Google LLC
+-#
+-# Licensed under the Apache License, Version 2.0 (the "License");
+-# you may not use this file except in compliance with the License.
+-# You may obtain a copy of the License at
+-#
+-#     http://www.apache.org/licenses/LICENSE-2.0
+-#
+-# Unless required by applicable law or agreed to in writing, software
+-# distributed under the License is distributed on an "AS IS" BASIS,
+-# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+-# See the License for the specific language governing permissions and
+-# limitations under the License.
+-#
+-# SPDX-License-Identifier: Apache-2.0
+-
+-# ══════════════════════════════════════════════════════════════════════
+-# Reusable composite action: Install Ollama and cache models
+-#
+-# Installs the Ollama server, starts it in the background, pulls the
+-# requested models, and caches them between CI runs using
+-# actions/cache.  The cache key includes the model list so pulling
+-# different models in different workflows produces separate caches.
+-#
+-# Usage:
+-#
+-#   - uses: ./.github/actions/setup-ollama
+-#     with:
+-#       models: "gemma3:4b"
+-#
+-# The Ollama model blobs live under ~/.ollama/models.  The cache
+-# restores this directory before pulling, so only new or updated
+-# models trigger a download.
+-# ══════════════════════════════════════════════════════════════════════
+-
+-name: Setup Ollama
+-description: Install Ollama, pull models, and cache them between runs.
+-
+-inputs:
+-  models:
+-    description: >-
+-      Space-separated list of Ollama model tags to pull
+-      (e.g. "gemma3:4b").
+-    required: true
+-  ollama-version:
+-    description: >-
+-      Ollama version to install.  "latest" fetches the newest release.
+-    required: false
+-    default: latest
+-
+-runs:
+-  using: composite
+-  steps:
+-    # ── 1. Restore cached models ────────────────────────────────────
+-    - name: Restore Ollama model cache
+-      id: cache-ollama
+-      uses: actions/cache@v4
+-      with:
+-        path: ~/.ollama/models
+-        # Key includes the model list so different model sets get
+-        # separate caches.  The runner OS is included because model
+-        # blobs are platform-independent but the directory layout
+-        # could theoretically differ.
+-        key: ollama-models-${{ runner.os }}-${{ inputs.models }}
+-
+-    # ── 2. Install Ollama ───────────────────────────────────────────
+-    - name: Install Ollama
+-      shell: bash
+-      run: |
+-        curl -fsSL https://ollama.com/install.sh | sh
+-        echo "Ollama version: $(ollama --version)"
+-
+-    # ── 3. Start Ollama server ──────────────────────────────────────
+-    - name: Start Ollama server
+-      shell: bash
+-      run: |
+-        ollama serve &
+-        # Wait for the server to be ready (up to 30 seconds).
+-        for i in $(seq 1 30); do
+-          if curl -sf http://localhost:11434/api/tags >/dev/null 2>&1; then
+-            echo "Ollama server is ready"
+-            break
+-          fi
+-          sleep 1
+-        done
+-
+-        # Final check to ensure the server is ready before proceeding.
+-        if ! curl -sf http://localhost:11434/api/tags >/dev/null 2>&1; then
+-          echo "::error::Ollama server failed to start after 30 seconds."
+-          exit 1
+-        fi
+-
+-    # ── 4. Pull models (skips if already cached) ────────────────────
+-    - name: Pull Ollama models
+-      shell: bash
+-      env:
+-        OLLAMA_MODELS: ${{ inputs.models }}
+-      run: |
+-        for model in $OLLAMA_MODELS; do
+-          echo "::group::Pulling $model"
+-          ollama pull "$model"
+-          echo "::endgroup::"
+-        done
+-        echo "Available models:"
+-        ollama list
+```
+
+**File**: `.github/dependabot.yml` (modified, +0/-19)
+```diff
+@@ -131,22 +131,3 @@ updates:
+       - dependency-name: "*"
+         update-types:
+           - "version-update:semver-major"
+-
+-  # Maintain dependencies for Python (uv workspace)
+-  - package-ecosystem: "uv"
+-    directory: "/py"
+-    schedule:
+-      interval: "weekly"
+-    cooldown:
+-      default-days: 7
+-    groups:
+-      py-dependencies:
+-        patterns:
+-          - "*"
+-        update-types:
+-          - "minor"
+-          - "patch"
+-    ignore:
+-      - dependency-name: "*"
+-        update-types:
+-          - "version-update:semver-major"
+```
+
+**File**: `.github/labeler.yml` (modified, +0/-8)
+```diff
+@@ -27,7 +27,6 @@ docs:
+           - "**/*.rst"
+           - "LICENSE"
+           - "docs/**"
+-          - "py/engdocs/**"
+ 
+ go:
+   - changed-files:
+@@ -37,13 +36,6 @@ go:
+           - "**/go.sum"
+           - "go/**"
+ 
+-python:
+-  - changed-files:
+-      - any-glob-to-any-file:
+-          - "**/*.py"
+-          - "**/pyproject.toml"
+-          - "py/**"
+-
+ js:
+   - changed-files:
+       - any-glob-to-any-file:
+```
+
+**File**: `.github/workflows/changes.yml` (modified, +0/-11)
+```diff
+@@ -54,15 +54,9 @@ on:
+       js:
+         description: "js/**"
+         value: ${{ jobs.detect.outputs.js }}
+-      python:
+-        description: "py/**"
+-        value: ${{ jobs.detect.outputs.python }}
+       tools:
+         description: "genkit-tools/** (CLI, Dev UI server, telemetry server)"
+         value: ${{ jobs.detect.outputs.tools }}
+-      schema:
+-        description: "genkit-tools/genkit-schema.json"
+-        value: ${{ jobs.detect.outputs.schema }}
+       samples:
+         description: "samples/**"
+         value: ${{ jobs.detect.outputs.samples }}
+@@ -82,9 +76,7 @@ jobs:
+     outputs:
+       go: ${{ steps.areas.outputs.go }}
+       js: ${{ steps.areas.outputs.js }}
+-      python: ${{ steps.areas.outputs.python }}
+       tools: ${{ steps.areas.outputs.tools }}
+-      schema: ${{ steps.areas.outputs.schema }}
+       samples: ${{ steps.areas.outputs.samples }}
+       specs: ${{ steps.areas.outputs.specs }}
+       other: ${{ steps.other.outputs.other }}
+@@ -95,9 +87,7 @@ jobs:
+           filters: |
+             go: go/**
+             js: js/**
+-            python: py/**
+             tools: genkit-tools/**
+-            schema: genkit-tools/genkit-schema.json
+             samples: samples/**
+             specs: tests/specs/**
+ 
+@@ -114,7 +104,6 @@ jobs:
+               - "**"
+               - "!go/**"
+               - "!js/**"
+-              - "!py/**"
+               - "!genkit-tools/**"
+               - "!samples/**"
+               - "!tests/specs/**"
+```
+
+**File**: `.github/workflows/publish_python.yml` (removed, +0/-132)
+```diff
+@@ -1,132 +0,0 @@
+-# Copyright 2026 Google LLC
+-#
+-# Licensed under the Apache License, Version 2.0 (the "License");
+-# you may not use this file except in compliance with the License.
+-# You may obtain a copy of the License at
+-#
+-#     http://www.apache.org/licenses/LICENSE-2.0
+-#
+-# Unless required by applicable law or agreed to in writing, software
+-# distributed under the License is distributed on an "AS IS" BASIS,
+-# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+-# See the License for the specific language governing permissions and
+-# limitations under the License.
+-#
+-# SPDX-License-Identifier: Apache-2.0
+-
+-# Publish all Python packages to PyPI.
+-#
+-# Triggered by pushing a tag like py/v0.7.0 or manually via workflow_dispatch.
+-# Auth uses PyPI trusted publishing (OIDC) — no API tokens needed.
+-
+-name: Publish Python
+-
+-on:
+-  push:
+-    tags:
+-      - "py/v*"
+-  workflow_dispatch:
+-
+-concurrency:
+-  group: publish-python-${{ github.ref }}
+-  cancel-in-progress: false
+-
+-permissions:
+-  contents: read
+-
+-jobs:
+-  publish:
+-    runs-on: ubuntu-latest
+-    permissions:
+-      id-token: write
+-    environment:
+-      name: pypi_github_publishing
+-    steps:
+-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+-        with:
+-          persist-credentials: false
+-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+-        with:
+-          enable-cache: true
+-          python-version: "3.12"
+-          version: "0.6.6"
+-
+-      - name: Build and publish packages
+-        run: |
+-          set -uo pipefail
+-
+-          # Publish all core and plugin packages for v0.10.0 release.
+-          PACKAGES=(
+-            py/packages/genkit
+-            py/packages/genkit-a2ui
+-            py/packages/genkit-amazon-bedrock
+-            py/packages/genkit-anthropic
+-            py/packages/genkit-django
+-            py/packages/genkit-evaluators
+-            py/packages/genkit-fastapi
+-            py/packages/genkit-flask
+-            py/packages/genkit-google-cloud
+-            py/packages/genkit-google-genai
+-            py/packages/genkit-mcp
+-            py/packages/genkit-middleware
+-            py/packages/genkit-otel
+-            py/packages/genkit-ollama
+-            py/packages/genkit-openai
+-            py/packages/genkit-vertexai
 -          )
--        )
--      );
--    }
--    default:
--      return { text: JSON.stringify(block) };
--  }
--}
 -
- /** Options for converting MCP tools to Genkit tools. */
- interface McpToolParams {
-   /** The Genkit MCP client/host name. */
+-          FAILED=()
+-          for pkg in "${PACKAGES[@]}"; do
+-            echo "::group::$pkg"
+-            if uv build "$pkg" --out-dir dist/; then
+-              echo "Build succeeded: $pkg"
+-            else
+-              echo "::error::Build failed: $pkg"
+-              FAILED+=("$pkg")
+-            fi
+-            echo "::endgroup::"
+-          done
+-
+-          # Python-floor shim (genkit 0.3.0): gives Python <= 3.9 users a clear
+-          # upgrade message instead of resolving an unrelated pre-transfer
+-          # package. sdist ONLY - a wheel would install as an empty package on
+-          # old Pythons. skip-existing makes this a no-op after first publish.
+-          # See py/floor-shim/README.md.
+-          echo "::group::py/floor-shim (sdist only)"
+-          if uv build --sdist py/floor-shim --out-dir dist/; then
+-            echo "Build succeeded: py/floor-shim"
+-          else
+-            echo "::error::Build failed: py/floor-shim"
+-            FAILED+=("py/floor-shim")
+-          fi
+-          echo "::endgroup::"
+-
+-          if [ ${#FAILED[@]} -gt 0 ]; then
+-            echo "::error::Failed packages: ${FAILED[*]}"
+-            exit 1
+-          fi
+-
+-      - name: Publish to PyPI
+-        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+-        with:
+-          packages-dir: dist/
+-          verbose: true
+-          skip-existing: true
+-
+-  verify:
+-    needs: publish
+-    runs-on: ubuntu-latest
+-    permissions:
+-      contents: read
+-    steps:
+-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+-        with:
+-          python-version: "3.12"
+-      - name: Smoke test
+-        env:
+-          TAG: ${{ github.ref_name }}
+-        run: |
+-          VERSION="${TAG#py/v}"
+-          [[ "$VERSION" == "$TAG" ]] && VERSION="${TAG#release/py/}"
+-          pip install "genkit==${VERSION}"
+-          python -c "from genkit import Genkit; Genkit(); print('ok')"
 ```
 
-**File**: `js/plugins/mcp/tests/host_test.ts` (modified, +300/-0)
+**File**: `.github/workflows/python-samples.yml` (removed, +0/-170)
 ```diff
-@@ -651,6 +651,306 @@ describe('defineMcpHost', () => {
-         'Echo: prompt says: hello; config: {"temperature":11}'
-       );
-     });
-+
-+    it('should render mixed prompt content blocks', async () => {
-+      fakeTransport.prompts.push({ name: 'mixedPrompt' });
-+      fakeTransport.getPromptResult = {
-+        messages: [
-+          {
-+            role: 'user',
-+            content: {
-+              type: 'text',
-+              text: 'look at these',
-+              annotations: { audience: ['user'] },
-+            },
-+          },
-+          {
-+            role: 'user',
-+            content: {
-+              type: 'image',
-+              data: 'aW1hZ2U=',
-+              mimeType: 'image/png',
-+            },
-+          },
-+          {
-+            role: 'user',
-+            content: {
-+              type: 'audio',
-+              data: 'YXVkaW8=',
-+              mimeType: 'audio/wav',
-+            },
-+          },
-+          {
-+            role: 'user',
-+            content: {
-+              type: 'resource_link',
-+              uri: 'lab://linked',
-+              name: 'Linked',
-+              mimeType: 'text/plain',
-+            },
-+          },
-+          {
-+            role: 'user',
-+            content: {
-+              type: 'resource',
-+              resource: {
-+                uri: 'lab://notes',
-+                text: 'hello notes',
-+                mimeType: 'text/plain',
-+              },
-+            },
-+          },
-+          {
-+            role: 'user',
-+            content: {
-+              type: 'resource',
-+              resource: {
-+                uri: 'lab://empty',
-+                text: '',
-+              },
-+            },
-+          },
-+          {
-+            role: 'user',
-+            content: {
-+              type: 'resource',
-+              resource: {
-+                uri: 'lab://pixel',
-+                blob: 'cGl4ZWw=',
-+                mimeType: 'image/png',
-+              },
-+            },
-+          },
-+          {
-+            role: 'user',
-+            content: {
-+              type: 'resource',
-+              resource: {
-+                uri: 'lab://raw',
-+                blob: 'cmF3',
-+              },
-+            },
-+          },
-+        ],
-+      };
-+
-+      const prompt = await clientHost.getPrompt(
-+        ai,
-+        'test-server',
-+        'mixedPrompt',
-+        { model: 'echoModel' }
-+      );
-+      assert.ok(prompt);
-+      const request = await prompt.render();
-+
-+      assert.deepStrictEqual(request.messages, [
-+        {
-+          role: 'user',
-+          content: [
-+            {
-+              text: 'look at these',
-+              metadata: { mcp: { annotations: { audience: ['user'] } } },
-+            },
-+          ],
-+        },
-+        {
-+          role: 'user',
-+          content: [
-+            {
-+              media: {
-+                url: 'data:image/png;base64,aW1hZ2U=',
-+                contentType: 'image/png',
-+              },
-+            },
-+          ],
-+        },
-+        {
-+          role: 'user',
-+          content: [
-+            {
-+              media: {
-+                url: 'data:audio/wav;base64,YXVkaW8=',
-+                contentType: 'audio/wav',
-+              },
-+            },
-+          ],
-+        },
-+        {
-+          role: 'user',
-+          content: [
-+            {
-+              resource: { uri: 'lab://linked' },
-+              metadata: { mcp: { name: 'Linked', mimeType: 'text/plain' } },
-+            },
-+          ],
-+        },
-+        {
-+          role: 'user',
-+          content: [
-+            {
-+              text: 'hello notes',
-+              metadata: {
-+                mcp: { uri: 'lab://notes', mimeType: 'text/plain' },
-+              },
-+            },
-+          ],
-+        },
-+        {
-+          role: 'user',
-+          content: [
-+            {
-+              text: '',
-+              metadata: { mcp: { uri: 'lab://empty' } },
-+            },
-+          ],
-+        },
-+        {
-+          role: 'user',
-+          content: [
-+            {
-+              media: {
-+                url: 'data:image/png;base64,cGl4ZWw=',
-+                contentType: 'image/png',
-+              },
-+              metadata: { mcp: { uri: 'lab://pixel' } },
-+            },
-+          ],
-+        },
-+        {
-+          role: 'user',
-+          content: [
-+            {
-+              media: {
-+                url: 'data:application/octet-stream;base64,cmF3',
-+                contentType: 'application/octet-stream',
-+              },
-+              metadata: { mcp: { uri: 'lab://raw' } },
-+            },
-+          ],
-+        },
-+      ]);
-+    });
-+
-+    it('should execute prompt with audio, embedded resources, and resource_link', async () => {
-+      fakeTransport.prompts.push({ name: 'mixedPrompt' });
-+      fakeTransport.getPromptResult = {
-+        messages: [
-+          {
-+            role: 'user',
-+            content: { type: 'text', text: 'look at these' },
-+          },
-+          {
-+           
-```
-
----
-
-### Incident Patch 2: `05b678e6` (2026-12-09)
-**Commit Message**: fix(tests): update zod to ^4.2.0 in e2e test_js_app (#7555)
-
-**File**: `tests/test_js_app/package.json` (modified, +1/-1)
-```diff
-@@ -15,7 +15,7 @@
-   "author": "",
-   "license": "ISC",
-   "dependencies": {
--    "zod": "^3.22.4"
-+    "zod": "^4.2.0"
-   },
-   "devDependencies": {
-     "rimraf": "^6.0.1",
+@@ -1,170 +0,0 @@
+-# Copyright 2026 Google LLC
+-#
+-# Licensed under the Apache License, Version 2.0 (the "License");
+-# you may not use this file except in compliance with the License.
+-# You may obtain a copy of the License at
+-#
+-#     http://www.apache.org/licenses/LICENSE-2.0
+-#
+-# Unless required by applicable law or agreed to in writing, software
+-# distributed under the License is distributed on an "AS IS" BASIS,
+-# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+-# See the License for the specific language governing permissions and
+-# limitations under the License.
+-#
+-# SPDX-License-Identifier: Apache-2.0
+-
+-# ══════════════════════════════════════════════════════════════════════
+-# Python Samples: Build + Smoke Test
+-#
+-# Verifies that Python samples install and import cleanly.  Samples
+-# that require Ollama get a local Ollama server with cached models.
+-#
+-# Ollama samples are tested on a single Python version to keep CI
+-# costs reasonable (model downloads are ~2-4 GB each).
+-# ══════════════════════════════════════════════════════════════════════
+-
+-name: Python Samples
+-
+-# Disabled for now — enable when ready for regular CI runs.
+-# To run manually: Actions → Python Samples → Run workflow.
+-on:
+-  workflow_dispatch: {}
+-  # pull_request:
+-  #   paths:
+-  #     - "py/samples/**"
+-  #     - "py/packages/**"
+-  #     - "py/plugins/**"
+-  #     - ".github/workflows/python-samples.yml"
+-
+-concurrency:
+-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+-  cancel-in-progress: true
+-
+-permissions:
+-  contents: read
+-
+-jobs:
+-  # ═══════════════════════════════════════════════════════════════════
+-  # Samples that do NOT need Ollama — just verify they install + import
+-  # ═══════════════════════════════════════════════════════════════════
+-  build-samples:
+-    name: Build (${{ matrix.sample }})
+-    runs-on: ubuntu-latest
+-    permissions:
+-      contents: read
+-    strategy:
+-      fail-fast: false
+-      matrix:
+-        sample:
+-          - provider-google-genai-hello
+-          - provider-google-genai-code-execution
+-          - provider-google-genai-context-caching
+-          - provider-google-genai-media-models-demo
+-          - provider-google-genai-vertexai-hello
+-          - provider-google-genai-vertexai-image
+-          - provider-anthropic-hello
+-          - provider-compat-oai-hello
+-          - provider-vertex-ai-model-garden
+-          - framework-prompt-demo
+-          - framework-format-demo
+-          - framework-context-demo
+-          - framework-middleware-demo
+-          - framework-dynamic-tools-demo
+-          - framework-tool-interrupts
+-          - framework-restaurant-demo
+-          - web-fastapi-bugbot
+-          - web-flask-hello
+-    steps:
+-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+-        with:
+-          persist-credentials: false
+-
+-      - name: Install uv and setup Python
+-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+-        with:
+-          enable-cache: true
+-          python-version: "3.12"
+-
+-      - name: Install sample dependencies
+-        env:
+-          SAMPLE: ${{ matrix.sample }}
+-        run: |
+-          cd py
+-          uv sync --package "$SAMPLE"
+-
+-      - name: Verify sample imports
+-        env:
+-          SAMPLE: ${{ matrix.sample }}
+-        run: |
+-          cd py/samples/"$SAMPLE"
+-          # Attempt to import the sample's main module.
+-          uv run python -c "
+-          import importlib, pathlib, sys
+-          src = pathlib.Path('src')
+-          if src.is_dir():
+-              for pkg in src.iterdir():
+-                  if pkg.is_dir() and (pkg / '__init__.py').exists():
+-                      mod = pkg.name
+-                      print(f'Importing {mod}...')
+-                      importlib.import_module(mod)
+-                      print(f'  OK')
+-          else:
+-              print('No src/ directory, skipping import check')
+-          "
+-
+-  # ═══════════════════════════════════════════════════════════════════
+-  # Ollama samples — need a running Ollama server with cached models
+-  # ═══════════════════════════════════════════════════════════════════
+-  ollama-samples:
+-    name: Ollama (${{ matrix.sample }})
+-    runs-on: ubuntu-latest
+-    permissions:
+-      contents: read
+-    strategy:
+-      fail-fast: false
+-      matrix:
+-        include:
+-          - sample: provider-ollama-hello
+-            models: "gemma3:1b"
+-    steps:
+-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+-        with:
+-          persist-credentials: false
+-
+-      - name: Install uv and setup Python
+-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+-        with:
+-          enable-cache: true
+-          python-version: "3.12"
+-
+-      - name: Setup Ollama with model caching
+-        uses: ./.github/actions/setup-ollama
+-        with:
+-         
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7565** (2026-12-09): ci(js): add dry-run option to version bump scripts and workflows (@pavelgj)
-- **PR #7563** (2026-12-09): refactor(go)!: replace schemas.config with opt-in YAML config and drop unused generated types (@apascal07)
-- **PR #7559** (2026-12-09): refactor(go): remove uuid, x/exp, x/tools, and otel/sdk from core module (@apascal07)
-- **PR #7558** (2026-12-09): test(go): enable -race in CI, add concurrent suites, and consolidate plugin tests (@apascal07)
-- **PR #7556** (2026-12-09): docs(go): refresh root genkit godocs and examples after package consolidation (@apascal07)
-- **PR #7555** (2026-12-09): fix(tests): update zod to ^4.2.0 in e2e test_js_app (@ssbushi)
+- **PR #7738** (2026-12-20): feat(genkit-tools/cli): add OBSERVABILITY COMMANDS group to root help (@genkit-bot)
+- **PR #7736** (closed): fix(js/plugins/google-genai): resolve JSON Schema $ref in Gemini tool declarations (@Satyanderkaushik2004)
+- **PR #7734** (closed): fix(js/plugins/mcp): keep every part of a prompt message with media in getPrompt (@Ultranmus)
+- **PR #7733** (closed): fix(js/genkit): don't emit a JSONL record twice when its newline arrives later (@Ultranmus)
+- **PR #7732** (2026-12-18): docs(genkit-tools/cli): clarify --stream option outputs JSON chunks (@MichaelDoyle)
+- **PR #7728** (2026-12-18): fix(genkit-tools/cli): default non-start commands to warn log level (@MichaelDoyle)
 
 ---
 
@@ -2414,82 +2650,6 @@ Observed empirical fixes and code patches:
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. js/plugins/mcp): convert all MCP content blocks in prompts
-
-**RULE**:
-When implementing operations in `js/plugins/mcp/src/util/message.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in genkit-ai/genkit. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `1964fa28`: js/plugins/mcp): convert all MCP content blocks in prompts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `js/plugins/mcp/src/util/message.ts`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```typescript
-// Verified production-grade fix pattern:
-import type {
-  ContentBlock,
-  PromptMessage,
-} from '@modelcontextprotocol/sdk/types.js';
- * Converts an MCP content block (`text`, `image`, `audio`, embedded `resource`,
- * or `resource_link`) into a Genkit Part.
- * - Text blocks are mapped to text parts.
- * - Image and audio blocks are mapped to media parts with base64 data URLs.
- * - Embedded resource blocks with inline `text` or `blob` are mapped to text or
- *   media parts, with `uri` (and `mimeType` for text) preserved under
- *   `metadata.mcp`; embedded resources without an inline payload fall back to a
- *   resource reference part.
- * - Resource links are mapped to resource reference parts with link metadata
- *   preserved under `metadata.mcp`.
- * - Any block annotations are preserved under `metadata.mcp.annotations`.
- * @param part The MCP content block to convert.
-export function fromMcpPart(part: ContentBlock): Part {
-  const annotations =
-    'annotations' in part && part.annotations
-      ? { annotations: part.annotations }
-      : {};
-  const withMcp = (out: Part, mcp: Record<string, unknown> = {}): Part => {
-    const meta = { ...annotations, ...mcp };
-    return Object.keys(meta).length ? { ...out, metadata: { mcp
-```
-
-**NEGATIVE CONSTRAINT**:
-```typescript
-// Induced defect failure mode:
-import type { PromptMessage } from '@modelcontextprotocol/sdk/types.js';
- * Converts an MCP message content part (text, image, or resource) into a Genkit
- * Part.
- * - Text parts are directly mapped.
- * - Image parts are converted to Genkit media parts with a data URL.
- * - Resource parts currently result in an empty Genkit Part (further
- *   implementation may be needed).
- * @param part The MCP PromptMessage content part to convert.
-export function fromMcpPart(part: PromptMessage['content']): Part {
-      return { text: part.text };
-      return {
-        media: {
-          contentType: part.mimeType,
-          url: `data:${part.mimeType};base64,${part.data}`,
-        },
-      };
-    case 'resource':
-      return {
-        resource: {
-          uri: part.resource.uri,
-        },
-      };
-      return {};
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1964fa28` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

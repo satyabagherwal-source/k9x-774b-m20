@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-21T19:44:53.259Z",
-    "lastVerified": "2026-12-21T19:44:53.259Z",
+    "lastChecked": "2026-12-21T19:58:14.270Z",
+    "lastVerified": "2026-12-21T19:58:14.270Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -336,8 +336,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-21T18:59:22.258Z",
-    "lastVerified": "2026-12-21T18:59:22.258Z",
+    "lastChecked": "2026-12-21T19:58:07.095Z",
+    "lastVerified": "2026-12-21T19:58:07.095Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1391,9 +1391,9 @@
   "cryfs-cryfs": {
     "name": "cryfs",
     "officialUrl": "https://github.com/cryfs/cryfs",
-    "lastChecked": "2026-12-21T12:47:33.344Z",
+    "lastChecked": "2026-12-21T19:58:02.344Z",
     "revisionIdentifier": "e2da97b1",
-    "lastVerified": "2026-12-21T12:47:33.344Z"
+    "lastVerified": "2026-12-21T19:58:02.344Z"
   },
   "neondatabase-neon": {
     "name": "neon",
@@ -4433,9 +4433,9 @@
   "kubeshop-botkube": {
     "name": "botkube",
     "officialUrl": "https://github.com/kubeshop/botkube",
-    "lastChecked": "2026-12-20T15:16:45.444Z",
+    "lastChecked": "2026-12-21T19:57:59.585Z",
     "revisionIdentifier": "ee94e191",
-    "lastVerified": "2026-12-20T15:16:45.444Z"
+    "lastVerified": "2026-12-21T19:57:59.585Z"
   },
   "materializeinc-materialize": {
     "name": "MaterializeInc/materialize",
@@ -7044,12 +7044,12 @@
     "officialUrl": "https://github.com/genkit-ai/genkit",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-20T12:03:18.694Z",
-    "lastVerified": "2026-12-20T12:03:18.694Z",
+    "lastChecked": "2026-12-21T19:58:09.801Z",
+    "lastVerified": "2026-12-21T19:58:09.801Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-genkit-ai-genkit",
-    "contentHash": "510c1c75c4a8404e6d9c16b9a0aba5bf40d186649aec9edc73e941c6e3b8c0e5",
+    "contentHash": "e7d7c202d9121266ca552f6359104ebb468b867a1788abaa40906581d44a65d8",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -10013,9 +10013,9 @@
   "leetcode-mafia-cheetah": {
     "name": "cheetah",
     "officialUrl": "https://github.com/leetcode-mafia/cheetah",
-    "lastChecked": "2026-12-18T07:07:32.783Z",
+    "lastChecked": "2026-12-21T19:57:57.343Z",
     "revisionIdentifier": "e66db5be",
-    "lastVerified": "2026-12-18T07:07:32.783Z"
+    "lastVerified": "2026-12-21T19:57:57.343Z"
   },
   "stangirard-seo-audits-toolkit": {
     "name": "seo-audits-toolkit",
@@ -10383,8 +10383,8 @@
     "officialUrl": "https://github.com/beautifulrem/tdl-next",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-20T02:55:56.187Z",
-    "lastVerified": "2026-12-20T02:55:56.187Z",
+    "lastChecked": "2026-12-21T19:57:52.159Z",
+    "lastVerified": "2026-12-21T19:57:52.159Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-beautifulrem-tdl-next",
@@ -12083,12 +12083,12 @@
     "officialUrl": "https://github.com/mswjs/msw",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-16T00:11:40.825Z",
-    "lastVerified": "2026-12-16T00:11:40.825Z",
+    "lastChecked": "2026-12-21T19:57:59.333Z",
+    "lastVerified": "2026-12-21T19:57:59.333Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-mswjs-msw",
-    "contentHash": "b936b18e1d678c31ad3b9a0cd9aa773354eaa745d7ae7e10449612f8237a47df",
+    "contentHash": "66de72b2587e3e11088fa87941b42951977d7f5aa48e64f2ad3fb1c08f66165a",
     "promotedRulesCount": 1,
     "recentFixesCount": 3,
     "closedIssuesCount": 2,

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T19:44:49.373Z",
-  "total_cycles_completed": 19555,
-  "total_learnings_persisted": 19555,
-  "total_rules_promoted": 16572,
+  "last_updated": "2026-12-21T19:58:10.864Z",
+  "total_cycles_completed": 19557,
+  "total_learnings_persisted": 19557,
+  "total_rules_promoted": 16573,
   "history": [
-    {
-      "timestamp": "2026-12-20T16:30:56.813Z",
-      "repository": "dathere/qsv",
-      "learningId": "learn-github-dathere-qsv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-20T16:59:08.411Z",
-      "repository": "doorlessai/explainer-video",
-      "learningId": "learn-github-doorlessai-explainer-video",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-20T16:59:25.726Z",
       "repository": "ShayanAbbas1/dbdelve",
@@ -1403,6 +1389,20 @@
       "repository": "freenet/freenet-core",
       "learningId": "learn-github-freenet-freenet-core",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T19:58:01.554Z",
+      "repository": "mswjs/msw",
+      "learningId": "learn-github-mswjs-msw",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T19:58:10.864Z",
+      "repository": "genkit-ai/genkit",
+      "learningId": "learn-github-genkit-ai-genkit",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

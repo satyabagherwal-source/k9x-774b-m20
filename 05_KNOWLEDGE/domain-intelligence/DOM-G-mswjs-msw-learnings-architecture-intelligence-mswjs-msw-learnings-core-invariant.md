@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T00:11:52.050Z",
+  "timestamp": "2026-12-21T19:58:16.741Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-mswjs-msw-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [mswjs-msw-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T00:11:52.050Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-21T19:58:16.741Z`  
 > **Learning ID**: `LEARN-EVO-mswjs-msw-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 77%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 74%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from mswjs-msw-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mswjs-msw-learnings.md`  
 > **Source**: github ([https://github.com/mswjs/msw](https://github.com/mswjs/msw))  
-> **Source Version**: `82d330fd`  
+> **Source Version**: `e78b1ea0`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T00:11:40.831Z  
+> **Timestamp**: 2026-12-21T19:57:59.504Z  
 > **Learning ID**: `learn-github-mswjs-msw`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mswjs-msw-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/mswjs/msw](https://github.com/mswjs/msw))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T00:11:40.825Z  
+> **Harvest Timestamp**: 2026-12-21T19:57:59.333Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The industry standard for API mocking in JavaScript.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 18389 stars
+- **Stars / Engagement**: 18402 stars
 
 ---
 
@@ -699,7 +699,11 @@ export const getWorkerInstance = async (
         getWorkerByRegistration(registration, absoluteWorkerUrl, findWorker),
       ),
     )
-  if (!navigator.serviceWorker.controller && mockRegistrations.length > 0) {
+  const isWithinWorkerScope = mockRegistrations.some((registration) => {
+    return location.href.startsWith(registration.scope)
+  })
+
+  if (!navigator.serviceWorker.controller && isWithinWorkerScope) {
     // Reload the page when it has associated workers, but no active controller.
     // The absence of a controller can mean either:
     // - page has no Service Worker associated with it
@@ -714,7 +718,12 @@ export const getWorkerInstance = async (
   if (existingRegistration) {
     // Schedule the worker update in the background.
     // Update ensures the existing worker is up-to-date.
-    existingRegistration.update()
+    existingRegistration.update().catch((error: Error) => {
+      devUtils.warn(
+        'Failed to update the Service Worker. Using the existing worker instead.\n\n%s',
+        error.message,
+      )
+    })
 
     // Return the worker reference immediately.
     return [
@@ -854,504 +863,473 @@ export function supportsReadableStreamTransfer() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e43d5e00` (2026-12-14)
-**Commit Message**: fix(worker): resolve navigations initiated by nested clients (#2852)
+### Incident Patch 1: `abc8e470` (2026-12-18)
+**Commit Message**: fix(ws): remove clients on close to prevent memory leak (#2857)
 
-**File**: `src/mockServiceWorker.js` (modified, +8/-2)
+**File**: `src/ws/websocket-client-manager.test.ts` (modified, +2/-2)
 ```diff
-@@ -437,10 +437,16 @@ async function resolveNavigationClient(event) {
-   // Such a referrer does not tell the client at the root URL from any other.
-   const isOriginReferrer = referrer === `${self.location.origin}/`
- 
-+  // A nested client (e.g. a page in an iframe) can only be
-+  // the initiator if it has enabled mocking itself.
-   const referrerClients = isOriginReferrer
-     ? []
--    : topLevelClients.filter((client) => {
--        return getClientUrl(client) === referrer
-+    : allClients.filter((client) => {
-+        return (
-+          (client.frameType === 'top-level' ||
-+            activeClientIds.has(client.id)) &&
-+          getClientUrl(client) === referrer
-+        )
-       })
- 
-   // The referrer cannot always be matched against the client
-```
-
-**File**: `test/msw-api/setup-worker/scenarios/iframe/iframe-nested-navigation.browser.test.ts` (added, +31/-0)
-```diff
-@@ -0,0 +1,31 @@
-+/**
-+ * @see https://github.com/mswjs/msw/issues/2849
-+ */
-+import { http, HttpResponse } from 'msw'
-+import { onTestFinished } from 'vitest'
-+import { defineTestNetwork, expect } from '../../../../setup/vitest-helpers'
-+
-+const test = defineTestNetwork({
-+  handlers: [
-+    http.get('/nested-frame', () => {
-+      return HttpResponse.html('<h1>Mocked frame</h1>')
-+    }),
-+  ],
-+})
-+
-+test('intercepts iframe navigation initiated by a page inside an iframe', async () => {
-+  expect(window.parent, 'runs the test page in an iframe').not.toBe(window)
-+
-+  const frame = document.createElement('iframe')
-+  frame.setAttribute('src', '/nested-frame')
-+  document.body.append(frame)
-+  onTestFinished(() => {
-+    frame.remove()
-+  })
-+
-+  await expect
-+    .poll(() => {
-+      return frame.contentDocument?.querySelector('h1')?.textContent
-+    })
-+    .toBe('Mocked frame')
-+})
-```
-
----
-
-### Incident Patch 2: `8f24054b` (2026-12-14)
-**Commit Message**: fix(worker): subscribe to worker messages on enable (#2851)
-
-**File**: `src/browser/sources/service-worker-source.ts` (modified, +1/-0)
-```diff
-@@ -117,6 +117,7 @@ export class ServiceWorkerSource extends NetworkSource<ServiceWorkerHttpNetworkF
-     context?: NetworkFrameResolutionContext,
-   ): Promise<ServiceWorkerRegistration> {
-     this.#context = context
-+    this.#channel.open()
-     this.#channel.removeAllListeners()
-     this.#frames.clear()
+@@ -127,9 +127,9 @@ test('removes the extraneous message listener when the connection closes', async
+      * the connection from transport. Creating a mock transport
+      * is difficult because it relies on the `WebSocketOverride` class.
+      * All we care here is that closing the connection triggers
+-     * the transport closure, which it always does.
++     * the socket closure, which it always does.
+      */
+-    transport.dispatchEvent(new Event('close'))
++    socket.dispatchEvent(new Event('close'))
+   })
+   vi.spyOn(connection, 'send')
  
 ```
 
-**File**: `src/browser/utils/worker-channel.ts` (modified, +13/-2)
+**File**: `src/ws/websocket-client-manager.ts` (modified, +37/-17)
 ```diff
-@@ -145,7 +145,7 @@ export interface WorkerChannelOptions {
+@@ -1,7 +1,8 @@
+-import type {
+-  WebSocketData,
+-  WebSocketClientHandle,
+-  WebSocketClientEventMap,
++import {
++  WebSocketClientConnection,
++  type WebSocketData,
++  type WebSocketClientHandle,
++  type WebSocketClientEventMap,
+ } from '@mswjs/interceptors/WebSocket'
+ import type { WebSocketClientStore } from './websocket-client-store'
+ import { WebSocketMemoryClientStore } from './websocket-memory-client-store'
+@@ -84,10 +85,18 @@ export class WebSocketClientManager<Message = WebSocketData> {
+   }
  
- export class WorkerChannel extends Emitter<WorkerChannelEventMap> {
-   #getWorker: WorkerChannelOptions['getWorker']
--  #controller: AbortController
-+  #controller?: AbortController
- 
-   constructor(options: WorkerChannelOptions) {
-     super()
-@@ -156,6 +156,17 @@ export class WorkerChannel extends Emitter<WorkerChannelEventMap> {
-     )
- 
-     this.#getWorker = options.getWorker
+   private async removeRuntimeClients(): Promise<void> {
+-    await this.store.deleteMany(Array.from(this.runtimeClients.keys()))
+-    this.runtimeClients.clear()
+-    await this.flushDatabaseToMemory()
++    await this.removeClients(Array.from(this.runtimeClients.keys()))
 +  }
 +
-+  /**
-+   * Start listening to the messages from the Service Worker.
-+   * Calling this on an already open channel does nothing.
-+   */
-+  public open(): void {
-+    if (this.#controller != null) {
-+      return
++  private async removeClients(clientIds: Array<string>): Promise<void> {
++    await this.store.deleteMany(clientIds)
++
++    for (const clientId of clientIds) {
++      this.runtimeClients.delete(clientId)
 +    }
 +
-     this.#controller = new AbortController()
- 
-     navigator.serviceWorker.addEventListener(
-@@ -197,7 +208,7 @@ export class WorkerChannel extends Emitter<WorkerChannelEventMap> {
-    * and all emitter subscriptions. The channel is not usable afterwards.
-    */
-   public terminate(): void {
--    this.#controller.abort()
-+    this.#controller?.abort()
-     this.removeAllListeners()
+     this.notifyOthersAboutDatabaseUpdate()
++    await this.flushDatabaseToMemory()
    }
- }
-```
-
-**File**: `test/memory/2850-unused-source.browser.memory.test.ts` (added, +46/-0)
-```diff
-@@ -0,0 +1,46 @@
-+/**
-+ * @see https://github.com/mswjs/msw/issues/2850
-+ */
-+import { http, HttpResponse } from 'msw'
-+import { commands } from 'vitest/browser'
-+import { defineTestNetwork, expect } from '../setup/vitest'
-+
-+const WARMUP_REQUESTS = 50
-+const TOTAL_REQUESTS = 200
-+const EVENT_CONSTRUCTOR_NAME = 'MessageEvent'
-+
-+const test = defineTestNetwork({
-+  handlers: [
-+    http.get('/resource', () => {
-+      return HttpResponse.json({ ok: true })
-+    }),
-+  ],
-+})
-+
-+async function fireMockedRequests(count: number): Promise<void> {
-+  for (let i = 0; i < count; i++) {
-+    const response = await fetch('/resource')
-+    await response.json()
-+  }
-+}
-+
-+test('does not retain worker messages after mocked requests settle', async () => {
-+  // Warm-up so we don't count startup allocation.
-+  await fireMockedRequests(WARMUP_REQUESTS)
-+  const baselineEvents = await commands.countHeapObjects(EVENT_CONSTRUCTOR_NAME)
-+
-+  // The actual measurement burst.
-+  await fireMockedRequests(TOTAL_REQUESTS)
-+  const settledEvents = await commands.countHeapObjects(EVENT_CONSTRUCTOR_NAME)
-+  const eventDelta = settledEvents - baselineEvents
-+
-+  console.log(
-+    `\n${EVENT_CONSTRUCTOR_NAME} count after ${TOTAL_REQUESTS} mocked requests:\n` +
-+      `  baseline: ${baselineEvents}\n` +
-+      `  settled:  ${settledEvents}\n` +
-+      `  delta:    ${eventDelta >= 0 ? '+' : ''}${eventDelta}\n`,
-+  )
-+
-+  // Threshold: 5% of request count to allow for noise.
-+  expect(eventDelta).toBeLessThan(TOTAL_REQUESTS * 0.05)
-+})
-```
-
-**File**: `test/setup/browser-commands.ts` (modified, +9/-2)
-```diff
-@@ -83,13 +83,20 @@ function countConstructor(
-   const fieldCount = meta.node_fields.length
-   const typeFieldIndex = meta.node_fields.indexOf('type')
-   const nameFieldIndex = meta.node_fields.indexOf('name')
--  const objectTypeIndex = meta.node_types[0].indexOf('object')
-+  /**
-+   * @note DOM objects (e.g. `MessageEvent`) are reported as "native" nodes
-+   * since their JavaScript wrappers are merged with the native counterparts.
-+   */
-+  const countedTypeIndexes = [
-+    meta.node_types[0].indexOf('object'),
-+    meta.node_types[0].indexOf('native'),
-+  ]
-   let count = 0
  
-   for (let nodeIndex = 0; nodeIndex < nodeCount; nodeIndex++) {
-     const base = nodeIndex * fieldCount
+   /**
+@@ -105,7 +114,9 @@ export class WebSocketClientManager<Message = WebSocketData> {
+     this.channel.postMessage({ type: 'db:update' })
+   }
  
--    if (snapshot.nodes[base + typeFieldIndex] !== objectTypeIndex) {
-+    if (!countedTypeIndexes.includes(snapshot.nodes[base + typeFieldIndex])) {
-       continue
+-  private async addClient(client: WebSocketClientHandle): Promise<void> {
++  private async addClient(
++    client: WebSocketClientHandle<Message>,
++  ): Promise<void> {
+     await this.store.add(client)
+     // Sync the in-memory clients in this runtime with the
+     // updated database. This pulls in all the stored clients.
+@@ -119,12 +130,29 @@ export class WebSocketClientManager<Message = WebSocketData> {
+    * connection object because `addConnection()` is called only
+    * for the opened connections in the same runtime.
+    */
+-  public async addConnection(client: WebSocketClientHandle): Promise<void> {
++  public async addConnection(
++    client: WebSocketClientHandle<Message>,
++  ): Promise<void> {
+     // Store this client in the map of clients created in this runtime.
+     // This way, the manager can distinguish between this runtime clients
+     // and extraneous runtime clients when synchronizing clients storage.
+     this.runtimeClients.set(client.id, client)
+ 
++    const abortController = new AbortController()
++
++    // Once closed, this connection cannot be operated on.
++    // This must include the extraneous runtimes as well.
++    const handleClose = async () => {
++      abortController.abort()
++      await this.removeClients([client.id])
++    }
++
++    if (client instanceof WebSocketClientConnection) {
++      client.socket.addEventListener('close', handleClose, { once: true })
++    } else {
++      client.addEventListener('close', handleClose, { once: true })
++    }
++
+     // Add the new client to the storage.
+     await this.addClient(client)
+ 
+@@ -158,17 +186,9 @@ export class WebSocketClientManager<Message = WebSocketData> {
+       }
      }
  
+-    const abortController = new AbortController()
+-
+     this.channel.addEventListener('message', handleExtraneousMessage, {
+       signal: abortController.signal,
+     })
+-
+-    // Once closed, this connection cannot be operated on.
+-    // This must include the extraneous runtimes as well.
+-    client.addEventListener('close', () => abortController.abort(), {
+-      once: true,
+-    })
+   }
+ }
+ 
+```
+
+**File**: `src/ws/websocket-client-store.ts` (modified, +1/-1)
+```diff
+@@ -6,7 +6,7 @@ export interface SerializedWebSocketClient {
+ }
+ 
+ export abstract class WebSocketClientStore {
+-  public abstract add(client: WebSocketClientHandle): Promise<void>
++  public abstract add(client: WebSocketClientHandle<unknown>): Promise<void>
+ 
+   public abstract getAll(): Promise<Array<SerializedWebSocketClient>>
+ 
+```
+
+**File**: `src/ws/websocket-indexeddb-client-store.ts` (modified, +1/-1)
+```diff
+@@ -12,7 +12,7 @@ export class WebSocketIndexedDBClientStore implements WebSocketClientStore {
+     this.db = this.createDatabase()
+   }
+ 
+-  public async add(client: WebSocketClientHandle): Promise<void> {
++  public async add(client: WebSocketClientHandle<unknown>): Promise<void> {
+     const promise = Promise.withResolvers<void>()
+     const store = await this.getStore()
+ 
+```
+
+**File**: `src/ws/websocket-memory-client-store.ts` (modified, +1/-1)
+```diff
+@@ -9,7 +9,7 @@ export class WebSocketMemoryClientStore implements WebSocketClientStore {
+     this.store = new Map()
+   }
+ 
+-  public async add(client: WebSocketClientHandle): Promise<void> {
++  public async add(client: WebSocketClientHandle<unknown>): Promise<void> {
+     this.store.set(client.id, { id: client.id, url: client.url.href })
+   }
+ 
+```
+
+**File**: `src/ws/ws.ts` (modified, +22/-6)
+```diff
+@@ -1,11 +1,12 @@
+ import { invariant } from 'outvariant'
+ import type { EventMap } from 'rettime'
+-import type {
+-  WebSocketData,
+-  WebSocketExtension,
+-  WebSocketExtensionMessage,
+-  WebSocketExtensionApi,
+-  WebSocketClientHandle,
++import {
++  WebSocketClientConnection,
++  type WebSocketData,
++  type WebSocketExtension,
++  type WebSocketExtensionMessage,
++  type WebSocketExtensionApi,
++  type WebSocketClientHandle,
+ } from '@mswjs/interceptors/WebSocket'
+ import {
+   WebSocketHandler,
+@@ -207,6 +208,10 @@ function createWebSocketLinkHandler<
+       // When that happens, store that connection in the
+       // set of all connections for reference.
+       webSocketHandler[kEmitter].on('connection', async ({ client }) => {
++        if (isClosedClient(client)) {
++          return
++        }
++
+         await clientManager.addConnection(client)
+       })
+ 
+@@ -240,6 +245,17 @@ function createWebSocketLinkHandler<
+   }
+ }
+ 
++function isClosedClient(client: WebSocketClientHandle<unknown>): boolean {
++  if (client instanceof WebSocketClientConnection) {
++    return (
++      client.socket.readyState === client.socket.CLOSING ||
++      client.socket.readyState === client.socket.CLOSED
++    )
++  }
++
++  return false
++}
++
+ interface WebSocketNamespace {
+   link: typeof createWebSocketLinkHandler
+   /**
+```
+
+**File**: `test/protocols/websocket/ws.clients.test.ts` (added, +101/-0)
+```diff
+@@ -0,0 +1,101 @@
++/**
++ * @see https://github.com/mswjs/msw/issues/2856
++ */
++import { ws, type WebSocketEventListener } from 'msw/ws'
++import { test, expect } from '../../setup/vitest-helpers'
++
++test('removes the client from the list of clients once it closes', async ({
++  network,
++}) => {
++  const service = ws.link('wss://localhost/clients')
++  const connectionListener = vi.fn<WebSocketEventListener<'connection'>>()
++  network.use(service.addEventListener('connection', connectionListener))
++
++  const socket = new WebSocket('wss://localhost/clients')
++  await expect.poll(() => connectionListener).toHaveBeenCalledOnce()
++
++  const [{ client }] = connectionListener.mock.calls[0]
++  await expect.poll(() => service.clients).toContain(client)
++
++  socket.close()
++  await expect.poll(() => service.clients).not.toContain(client)
++})
++
++test('removes the client closed by the handler from the list of clients', async ({
++  network,
++}) => {
++  const service = ws.link('wss://localhost/clients')
++  const connectionListener = vi.fn<WebSocketEventListener<'connection'>>()
++  connectionListener.mockImplementationOnce(({ client }) => {
++    client.close()
++  })
++  network.use(service.addEventListener('connection', connectionListener))
++
++  const closedSocket = new WebSocket('wss://localhost/clients')
++  await expect.poll(() => closedSocket.readyState).toBe(WebSocket.CLOSED)
++
++  const openSocket = new WebSocket('wss://localhost/clients')
++  onTestFinished(() => {
++    openSocket.close()
++  })
++  await expect.poll(() => connectionListener).toHaveBeenCalledTimes(2)
++
++  const [[{ client: closedClient }], [{ client: openClient }]] =
++    connectionListener.mock.calls
++  await expect.poll(() => service.clients).toContain(openClient)
++  expect(service.clients).not.toContain(closedClient)
++})
++
++test('does not add the client closed by a preceding handler to the list of clients', async ({
++  network,
++}) => {
++  const service = ws.link('wss://localhost/clients')
++  const closeListener = vi.fn<WebSocketEventListener<'connection'>>()
++  closeListener.mockImplementationOnce(({ client }) => {
++    client.close()
++  })
++  const connectionListener = vi.fn<WebSocketEventListener<'connection'>>()
++  network.use(
++    service.addEventListener('connection', closeListener),
++    service.addEventListener('connection', connectionListener),
++  )
++
++  const closedSocket = new WebSocket('wss://localhost/clients')
++  await expect.poll(() => closedSocket.readyState).toBe(WebSocket.CLOSED)
++
++  const openSocket = new WebSocket('wss://localhost/clients')
++  onTestFinished(() => {
++    openSocket.close()
++  })
++  await expect.poll(() => connectionListener).toHaveBeenCalledTimes(2)
++
++  const [[{ client: closedClient }], [{ client: openClient }]] =
++    connectionListener.mock.calls
++  await expect.poll(() => service.clients).toContain(openClient)
++  expect(service.clients).not.toContain(closedClient)
++})
++
++test('removes the closed client from the list of clients if another handler stops the close event propagation', async ({
++  network,
++}) => {
++  const firstService = ws.link('wss://localhost/clients')
++  const secondService = ws.link('wss://localhost/*')
++  const connectionListener = vi.fn<WebSocketEventListener<'connection'>>()
++  network.use(
++    firstService.addEventListener('connection', ({ client }) => {
++      client.addEventListener('close', (event) => {
++        event.stopPropagation()
++      })
++    }),
++    secondService.addEventListener('connection', connectionListener),
++  )
++
++  const socket = new WebSocket('wss://localhost/clients')
++  await expect.poll(() => connectionListener).toHaveBeenCalledOnce()
++
++  const [{ client }] = connectionListener.mock.calls[0]
++  await expect.poll(() => secondService.clients).toContain(client)
++
++  socket.close()
++  await expect.poll(() => secondService.clients).not.toContain(client)
++})
 ```
 
 ---
 
-### Incident Patch 3: `85be6075` (2026-12-07)
-**Commit Message**: fix(worker): improve navigation and `_blank` links handling (#2847)
+### Incident Patch 2: `892079b4` (2026-12-20)
+**Commit Message**: fix(setupWorker): handle worker update failures (#2860)
 
-**File**: `src/mockServiceWorker.js` (modified, +88/-0)
+**File**: `src/browser/utils/get-worker-instance.ts` (modified, +6/-1)
 ```diff
-@@ -154,6 +154,21 @@ addEventListener('message', function (event) {
- })
+@@ -42,7 +42,12 @@ export const getWorkerInstance = async (
+   if (existingRegistration) {
+     // Schedule the worker update in the background.
+     // Update ensures the existing worker is up-to-date.
+-    existingRegistration.update()
++    existingRegistration.update().catch((error: Error) => {
++      devUtils.warn(
++        'Failed to update the Service Worker. Using the existing worker instead.\n\n%s',
++        error.message,
++      )
++    })
  
- addEventListener('fetch', function (event) {
-+  // Bypass top-level navigations that no page has initiated (e.g. opening
-+  // a new tab). Nothing ties such requests to any of the clients so they must
-+  // never be resolved against the request handlers of an unrelated client.
-+  if (
-+    event.request.mode === 'navigate' &&
-+    event.request.destination === 'document' &&
-+    // Safari: "clientId" is empty on every navigation.
-+    // Chrome: "clientId" is an empty string for navigations in a new tab.
-+    // In an existing tab, it points to the document being navigated away from.
-+    event.clientId === '' &&
-+    event.request.referrer === ''
-+  ) {
-+    return
-+  }
-+
-   // Opening the DevTools triggers the "only-if-cached" request
-   // that cannot be handled by the worker. Bypass such requests.
-   if (
-@@ -362,6 +377,13 @@ async function handleRequest(event) {
-  * @returns {Promise<Client | undefined>}
-  */
- async function resolveMainClient(event) {
-+  // Navigations without a client (e.g. opening a link in a new tab, loading
-+  // an iframe, or any navigation in Safari) have to be traced back to the client
-+  // that has initiated them, never to the first available client.
-+  if (event.request.mode === 'navigate' && event.clientId === '') {
-+    return resolveNavigationClient(event)
-+  }
-+
-   const client = await self.clients.get(event.clientId)
- 
-   if (activeClientIds.has(event.clientId)) {
-@@ -388,6 +410,72 @@ async function resolveMainClient(event) {
-     })
- }
- 
-+/**
-+ * Resolve the client that has initiated the given navigation.
-+ * Returns the client only if it is the single possible initiator.
-+ * @param {FetchEvent} event
-+ * @returns {Promise<Client | undefined>}
-+ */
-+async function resolveNavigationClient(event) {
-+  const referrer = event.request.referrer
-+
-+  // Navigations initiated by other origins have no client to resolve them.
-+  if (referrer === '' || new URL(referrer).origin !== self.location.origin) {
-+    return undefined
-+  }
-+
-+  const allClients = await self.clients.matchAll({
-+    type: 'window',
-+    includeUncontrolled: true,
-+  })
-+
-+  const topLevelClients = allClients.filter((client) => {
-+    return client.frameType === 'top-level'
-+  })
-+
-+  // The referrer policy can trim the referrer down to the origin.
-+  // Such a referrer does not tell the client at the root URL from any other.
-+  const isOriginReferrer = referrer === `${self.location.origin}/`
-+
-+  const referrerClients = isOriginReferrer
-+    ? []
-+    : topLevelClients.filter((client) => {
-+        return getClientUrl(client) === referrer
-+      })
-+
-+  // The referrer cannot always be matched against the client
-+  // (e.g. the client has changed its URL via the History API).
-+  // In that case, any of the clients could have initiated the navigation.
-+  const initiatorClients =
-+    referrerClients.length > 0 ? referrerClients : topLevelClients
-+
-+  // Never guess the initiator among multiple clients.
-+  // Bypass the navigation instead.
-+  if (initiatorClients.length !== 1) {
-+    return undefined
-+  }
-+
-+  const [initiatorClient] = initiatorClients
-+
-+  if (activeClientIds.has(initiatorClient.id)) {
-+    return initiatorClient
-+  }
-+
-+  return undefined
-+}
-+
-+/**
-+ * Get the client URL as it would be sent in the request referrer.
-+ * @param {Client} client
-+ * @returns {string}
-+ */
-+function getClientUrl(client) {
-+  const url = new URL(client.url)
-+  url.hash = ''
-+
-+  return url.href
-+}
-+
- /**
-  * @param {FetchEvent} event
-  * @param {Client | undefined} client
+     // Return the worker reference immediately.
+     return [
 ```
 
-**File**: `test/msw-api/setup-worker/scenarios/navigation-multiple-tabs.pw.test.ts` (added, +267/-0)
+**File**: `test/msw-api/setup-worker/start/update-failure.browser.test.ts` (added, +49/-0)
 ```diff
-@@ -0,0 +1,267 @@
+@@ -0,0 +1,49 @@
 +/**
-+ * @see https://github.com/mswjs/msw/issues/2846
++ * @see https://github.com/mswjs/msw/issues/2006
 + */
-+import { inlineModule, test, expect } from '../../../setup/playwright'
++import { http, HttpResponse } from 'msw'
++import { vi } from 'vitest'
++import { defineTestNetwork, expect } from '../../../setup/vitest-helpers'
 +
-+declare namespace window {
-+  export const msw: {
-+    worker: import('msw/browser').SetupWorker
++const handlers = [
++  http.get('/resource', () => {
++    return HttpResponse.text('hello world')
++  }),
++]
++const test = defineTestNetwork({ enabled: false, handlers })
++
++test('enables mocking when the existing worker fails to update', async ({
++  network,
++  fetch,
++  spyOnConsole,
++}) => {
++  if (!('start' in network)) {
++    throw new Error('Expected a browser worker instance')
 +  }
-+}
 +
-+const example = inlineModule(async ({ http, HttpResponse, setupWorker }) => {
-+  const worker = setupWorker(
-+    http.get('*/resource', () => {
-+      return HttpResponse.json({ mocked: true })
-+    }),
-+  )
-+  await worker.start()
-+  Object.assign(window, { msw: { worker } })
++  const consoleSpy = spyOnConsole()
++
++  await navigator.serviceWorker.register('/mockServiceWorker.js')
++  await expect
++    .poll(
++      () => navigator.serviceWorker.controller,
++      'Awaits the existing worker to control the page',
++    )
++    .not.toBeNull()
++
++  using updateSpy = vi
++    .spyOn(ServiceWorkerRegistration.prototype, 'update')
++    .mockRejectedValue(new TypeError('Failed to fetch the worker script'))
++
++  await network.start()
++
++  expect(updateSpy).toHaveBeenCalledOnce()
++  await expect
++    .poll(() => consoleSpy.get('warning'))
++    .toEqual([
++      '[MSW] Failed to update the Service Worker. Using the existing worker instead.\n\nFailed to fetch the worker script',
++    ])
++
++  const response = await fetch('/resource')
++  await expect(response.text()).resolves.toBe('hello world')
 +})
+```
+
+---
+
+### Incident Patch 3: `222fcc69` (2026-12-20)
+**Commit Message**: fix(setupWorker): skip hard reload for pages outside of the worker scope (#2859)
+
+**File**: `src/browser/utils/get-worker-instance.ts` (modified, +5/-1)
+```diff
+@@ -23,7 +23,11 @@ export const getWorkerInstance = async (
+         getWorkerByRegistration(registration, absoluteWorkerUrl, findWorker),
+       ),
+     )
+-  if (!navigator.serviceWorker.controller && mockRegistrations.length > 0) {
++  const isWithinWorkerScope = mockRegistrations.some((registration) => {
++    return location.href.startsWith(registration.scope)
++  })
 +
-+test('navigates in a new tab while another tab is unresponsive', async ({
++  if (!navigator.serviceWorker.controller && isWithinWorkerScope) {
+     // Reload the page when it has associated workers, but no active controller.
+     // The absence of a controller can mean either:
+     // - page has no Service Worker associated with it
+```
+
+**File**: `test/msw-api/setup-worker/scenarios/scope/scope-validation.pw.test.ts` (modified, +38/-0)
+```diff
+@@ -99,3 +99,41 @@ test('does not print the scope warning when the "quiet" option is enabled', asyn
+   // the "quiet" option is set to true.
+   expect(consoleSpy.get('warning')).toBeUndefined()
+ })
++
++test('does not reload the page outside of the worker scope', async ({
 +  loadExample,
 +  page,
 +  context,
 +}) => {
-+  const { compilation } = await loadExample(example)
-+  await page.waitForFunction(() => window.msw != null)
-+
-+  await page.evaluate(() => {
-+    setTimeout(() => {
-+      const blockedUntil = Date.now() + 60_000
-+
-+      while (Date.now() < blockedUntil) {
-+        continue
-+      }
-+    }, 0)
-+  })
-+
-+  const secondPage = await context.newPage()
-+  const response = await secondPage.goto(compilation.previewUrl, {
-+    timeout: 5_000,
-+  })
-+
-+  expect(response?.status()).toBe(200)
-+})
-+
-+test('navigates in a tab opened from a link while another tab is unresponsive', async ({
-+  loadExample,
-+  page,
-+  context,
-+}) => {
-+  const { compilation } = await loadExample(example)
-+  await page.waitForFunction(() => window.msw != null)
-+  const secondPage = await context.newPage()
-+  await secondPage.goto(new URL('?tab=second', compilation.previewUrl).href)
-+  await secondPage.waitForFunction(() => window.msw != null)
-+
-+  await secondPage.evaluate(() => {
-+    setTimeout(() => {
-+      const blockedUntil = Date.now() + 60_000
-+
-+      while (Date.now() < blockedUntil) {
-+        continue
-+      }
-+    }, 0)
-+  })
-+
-+  await page.evaluate((url) => {
-+    const link = document.createElement('a')
-+    link.setAttribute('href', url)
-+    link.setAttribute('target', '_blank')
-+    link.textContent = 'Open in a new tab'
-+    document.body.append(link)
-+  }, compilation.previewUrl)
-+
-+  const openedPagePromise = context.waitForEvent('page')
-+  await page.getByRole('link', { name: 'Open in a new tab' }).click()
-+  const openedPage = await openedPagePromise
-+
-+  await expect(openedPage).toHaveURL(compilation.previewUrl)
-+})
-+
-+test('navigates in a tab opened from a link while another tab at the same url is unresponsive', async ({
-+  loadExample,
-+  page,
-+  context,
-+}) => {
-+  const { compilation } = await loadExample(example)
-+  await page.waitForFunction(() => window.msw != null)
-+  const secondPage = await context.newPage()
-+  await secondPage.goto(compilation.previewUrl)
-+  await secondPage.waitForFunction(() => window.msw != null)
-+
-+  await secondPage.evaluate(() => {
-+    setTimeout(() => {
-+      const blockedUntil = Date.now() + 60_000
-+
-+      while (Date.now() < blockedUntil) {
-+        continue
-+      }
-+    }, 0)
-+  })
-+
-+  await page.evaluate((url) => {
-+    const link = document.createElement('a')
-+    link.setAttribute('href', url)
-+    link.setAttribute('target', '_blank')
-+    link.textContent = 'Open in a new tab'
-+    document.body.append(link)
-+  }, compilation.previewUrl)
-+
-+  const openedPagePromise = context.waitForEvent('page')
-+  await page.getByRole('link', { name: 'Open in a new tab' }).click()
-+  const openedPage = await openedPagePromise
-+
-+  await expect(openedPage).toHaveURL(compilation.previewUrl)
-+})
-+
-+test('navigates in a tab opened from a page without mocking while another tab is unresponsive', async ({
-+  loadExample,
-+  page,
-+  context,
-+}) => {
-+  const { compilation } = await loadExample(example, {
++  const { compilation } = await loadExample(scopeNestedSource, {
 +    beforeNavigation(compilation) {
 +      compilation.use((router) => {
-+        router.get('/plain', (req, res) => {
-+          res
-+            .set('content-type', 'text/html')
-+            .end(`<a href="./" target="_blank">Open in a new tab</a>`)
++        router.get('/public/mockServiceWorker.js', (_, res) => {
++          res.sendFile(SERVICE_WORKER_BUILD_PATH)
++        })
++        router.get('/public/', (_, res) => {
++          res.send('<!doctype html>')
 +        })
 +      })
 +    },
 +  })
-+  await page.waitForFunction(() => window.msw != null)
-+  const secondPage = await context.newPage()
-+  await secondPage.goto(new URL('./plain', compilation.previewUrl).href)
 +
-+  await page.evaluate(() => {
-+    setTimeout(() => {
-+      const blockedUntil = Date.now() + 60_000
++  const controlledPage = await context.newPage()
++  await controlledPage.goto(new URL('./public/', compilation.previewUrl).href)
++  await expect(
++    controlledPage.evaluate(() => navigator.serviceWorker.controller !== null),
++    'Keeps the worker registered by controlling another tab',
++  ).resolves.toBe(true)
 +
-+      while (Date.now() < blockedUntil) {
-+        continue
-+      }
-+    }, 0)
++  const navigations: Array<string> = []
++  page.on('framenavigated', (frame) => {
++    if (frame === page.mainFrame()) {
++      navigations.push(frame.url())
++    }
 +  })
 +
-+  const openedPagePromise = context.waitForEvent('page')
-+  await secondPage.getByRole('link', { name: 'Open in a new tab' }).click()
-+  const openedPage = await openedPagePromise
++  await page.reload()
++  await page.waitForLoadState('networkidle')
 +
-+  await expect(openedPage).toHaveURL(compilation.previewUrl)
++  expect(navigations).toEqual([compilation.previewUrl])
 +})
-+
-+test('loads an iframe while another tab is unresponsive', async ({
-+  loadExample,
-+  page,
-+  context,
-+}) => {
-+  const { compilation } = await loadExample(example, {
-+    beforeNavigation(compilation) {
-+      compilation.use((router) => {
-+        router.get('/frame', (req, res) => {
-+          res.set('content-type', 'text/html').end(`<h1>Frame content</h1>`)
-+        })
-+      })
-+    },
-+  })
-+  await page.waitForFunction(() =
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2860** (2026-12-20): fix(setupWorker): handle worker update failures (@kettanaito)
+- **PR #2859** (2026-12-20): fix(setupWorker): skip hard reload for pages outside of the worker scope (@kettanaito)
+- **PR #2857** (2026-12-18): fix(ws): remove clients on close to prevent memory leak (@kettanaito)
+- **PR #2855** (2026-12-17): docs: add neon to sponsors (@kettanaito)
 - **PR #2852** (2026-12-14): fix(worker): resolve navigations initiated by nested clients (@kettanaito)
 - **PR #2851** (2026-12-14): fix(worker): subscribe to worker messages on enable (@kettanaito)
-- **PR #2847** (2026-12-07): fix(worker): improve navigation and `_blank` links handling (@kettanaito)
-- **PR #2845** (2026-12-04): fix: update dependencies (@kettanaito)
-- **PR #2844** (2026-12-04): test: add server-first socket in handler regression test (@kettanaito)
-- **PR #2841** (2026-11-25): fix: reset generators on `.resetHandlers()` (@kettanaito)
 
 ---
 
@@ -1371,39 +1349,33 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. worker): resolve navigations initiated by nested clients
+## X. ws): remove clients on close to prevent memory leak
 
 **RULE**:
-When implementing operations in `src/mockServiceWorker.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mswjs/msw. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/ws/websocket-client-manager.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mswjs/msw. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e43d5e00`: worker): resolve navigations initiated by nested clients. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `abc8e470`: ws): remove clients on close to prevent memory leak. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/mockServiceWorker.js`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/ws/websocket-client-manager.test.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-  // A nested client (e.g. a page in an iframe) can only be
-  // the initiator if it has enabled mocking itself.
-    : allClients.filter((client) => {
-        return (
-          (client.frameType === 'top-level' ||
-            activeClientIds.has(client.id)) &&
-          getClientUrl(client) === referrer
-        )
+     * the socket closure, which it always does.
+    socket.dispatchEvent(new Event('close'))
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-    : topLevelClients.filter((client) => {
-        return getClientUrl(client) === referrer
+     * the transport closure, which it always does.
+    transport.dispatchEvent(new Event('close'))
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e43d5e00` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `abc8e470` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
