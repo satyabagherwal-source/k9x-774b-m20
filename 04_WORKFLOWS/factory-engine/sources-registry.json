@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-21T12:31:05.751Z",
-    "lastVerified": "2026-12-21T12:31:05.751Z",
+    "lastChecked": "2026-12-21T12:47:38.321Z",
+    "lastVerified": "2026-12-21T12:47:38.321Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -333,12 +333,12 @@
     "lastVerified": "2026-12-20T18:00:06.664Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "NucleoidAI/Nucleoid",
+    "name": "Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-21T11:13:45.525Z",
-    "lastVerified": "2026-12-21T11:13:45.525Z",
+    "lastChecked": "2026-12-21T12:47:38.308Z",
+    "lastVerified": "2026-12-21T12:47:38.308Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -347,7 +347,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "99ce135c"
   },
   "lapce-lapce": {
     "name": "lapce/lapce",
@@ -1383,9 +1384,9 @@
   "cryfs-cryfs": {
     "name": "cryfs",
     "officialUrl": "https://github.com/cryfs/cryfs",
-    "lastChecked": "2026-12-21T04:20:42.202Z",
+    "lastChecked": "2026-12-21T12:47:33.344Z",
     "revisionIdentifier": "e2da97b1",
-    "lastVerified": "2026-12-21T04:20:42.202Z"
+    "lastVerified": "2026-12-21T12:47:33.344Z"
   },
   "neondatabase-neon": {
     "name": "neon",
@@ -1741,9 +1742,9 @@
   "michael-a-kuykendall-shimmy": {
     "name": "shimmy",
     "officialUrl": "https://github.com/Michael-A-Kuykendall/shimmy",
-    "lastChecked": "2026-12-19T20:15:04.465Z",
+    "lastChecked": "2026-12-21T12:47:23.303Z",
     "revisionIdentifier": "9f6d996e",
-    "lastVerified": "2026-12-19T20:15:04.465Z"
+    "lastVerified": "2026-12-21T12:47:23.303Z"
   },
   "hf-xingchen-agi-xing4.0-29b-a4b": {
     "name": "XingChen-AGI/Xing4.0-29B-A4B",
@@ -2634,8 +2635,8 @@
     "officialUrl": "https://github.com/goodrain/rainbond",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-20T06:49:04.222Z",
-    "lastVerified": "2026-12-20T06:49:04.223Z",
+    "lastChecked": "2026-12-21T12:47:30.842Z",
+    "lastVerified": "2026-12-21T12:47:30.842Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-goodrain-rainbond",
@@ -5218,9 +5219,9 @@
   "gluesql-gluesql": {
     "name": "gluesql",
     "officialUrl": "https://github.com/gluesql/gluesql",
-    "lastChecked": "2026-12-20T04:17:05.102Z",
+    "lastChecked": "2026-12-21T12:47:35.860Z",
     "revisionIdentifier": "40f0b84f",
-    "lastVerified": "2026-12-20T04:17:05.102Z"
+    "lastVerified": "2026-12-21T12:47:35.860Z"
   },
   "async-rs-async-std": {
     "name": "async-std",
@@ -9495,9 +9496,9 @@
   "github-copilotforxcode": {
     "name": "CopilotForXcode",
     "officialUrl": "https://github.com/github/CopilotForXcode",
-    "lastChecked": "2026-12-18T00:38:27.610Z",
+    "lastChecked": "2026-12-21T12:47:28.311Z",
     "revisionIdentifier": "42687669",
-    "lastVerified": "2026-12-18T00:38:27.611Z"
+    "lastVerified": "2026-12-21T12:47:28.311Z"
   },
   "istifano-seo-auditor": {
     "name": "seo-auditor",
@@ -11394,9 +11395,9 @@
   "rdfjs-n3.js": {
     "name": "N3.js",
     "officialUrl": "https://github.com/rdfjs/N3.js",
-    "lastChecked": "2026-12-15T17:55:57.615Z",
+    "lastChecked": "2026-12-21T12:47:25.848Z",
     "revisionIdentifier": "50e869d7",
-    "lastVerified": "2026-12-15T17:55:57.615Z"
+    "lastVerified": "2026-12-21T12:47:25.848Z"
   },
   "jasonjmcghee-rem": {
     "name": "rem",
