@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T02:15:23.431Z",
-  "total_cycles_completed": 19411,
-  "total_learnings_persisted": 19411,
-  "total_rules_promoted": 16438,
+  "last_updated": "2026-12-21T02:38:00.030Z",
+  "total_cycles_completed": 19414,
+  "total_learnings_persisted": 19414,
+  "total_rules_promoted": 16441,
   "history": [
-    {
-      "timestamp": "2026-12-19T21:33:25.625Z",
-      "repository": "jialinyyzz/humanizer",
-      "learningId": "learn-huggingface-jialinyyzz-humanizer",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T21:33:34.512Z",
-      "repository": "kubeshark/kubeshark",
-      "learningId": "learn-github-kubeshark-kubeshark",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T21:46:05.151Z",
-      "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
-      "learningId": "learn-huggingface-autotrust-jev-27b-vl",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T21:46:06.868Z",
       "repository": "Kuddev/pebrel",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-21T02:15:23.431Z",
       "repository": "meta/folly",
       "learningId": "learn-github-meta-folly",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T02:37:50.536Z",
+      "repository": "tw93/Mole",
+      "learningId": "learn-github-tw93-mole",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T02:37:53.155Z",
+      "repository": "envoyproxy/envoy",
+      "learningId": "learn-github-envoyproxy-envoy",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T02:38:00.030Z",
+      "repository": "Bitterbot-AI/bitterbot-desktop",
+      "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

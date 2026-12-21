@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-17T16:32:44.665Z",
+  "timestamp": "2026-12-21T02:38:05.364Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tw93-mole-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tw93-mole-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-17T16:32:44.665Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-21T02:38:05.364Z`  
 > **Learning ID**: `LEARN-EVO-tw93-mole-learnings`
 
 
@@ -26,10 +26,10 @@ PROVENANCE_END -->
 ## 2. Operational Capabilities
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tw93-mole-learnings.md`  
 > **Source**: github ([https://github.com/tw93/Mole](https://github.com/tw93/Mole))  
-> **Source Version**: `c6ce40ae`  
+> **Source Version**: `659bfd3d`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T16:31:48.727Z  
+> **Timestamp**: 2026-12-21T02:37:48.892Z  
 > **Learning ID**: `learn-github-tw93-mole`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -43,7 +43,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tw93-mole-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tw93/Mole](https://github.com/tw93/Mole))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T16:31:48.719Z  
+> **Harvest Timestamp**: 2026-12-21T02:37:48.713Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -53,7 +53,7 @@ PROVENANCE_END -->
 - **Description**: 🐹 Open-source Mac and PC cleaner. Keep your machine clean, light, and running like new. Fast CLI, plus native Mac and Windows apps.
 - **Primary Language / Ecosystem**: Shell
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 78355 stars
+- **Stars / Engagement**: 78617 stars
 
 ---
 
@@ -1616,9 +1616,11 @@ package main
 
 import (
 	"context"
+	"errors"
 	"os"
 	"path/filepath"
 	"strings"
+	"sync"
 	"syscall"
 	"time"
 )
@@ -1734,7 +1736,8 @@ func measureOldDownloads(ctx context.Context, dir string, daysOld int) (int64, e
 	var failures scanFailures
 	cutoff := time.Now().AddDate(0, 0, -daysOld)
 	var total int64
-	seen := make(map[[2]uint64]struct{})
+	var seen sync.Map
+	var oldDirs []string
 
 	entries, err := os.ReadDir(dir)
 	if err != nil {
@@ -1759,31 +1762,43 @@ func measureOldDownloads(ctx context.Context, dir string, daysOld int) (int64, e
 		}
 
 		if info.ModTime().Before(cutoff) {
+			fullPath := filepath.Join(dir, entry.Name())
 			if entry.IsDir() {
 				// du -x on a mount point measures the mounted volume, which
 				// is not part of Downloads.
-				if rootDevice.isOtherDevice(filepath.Join(dir, entry.Name()), info) {
+				if rootDevice.isOtherDevice(fullPath, info) {
 					continue
 				}
-				// Use du for directories.
-				size, err := getDirectorySizeFromDuWithExcludeAndIgnores(ctx, filepath.Join(dir, entry.Name()), "", nil, overviewDuTimeout)
-				failures.record(err)
-				total += size
+				oldDirs = append(oldDirs, fullPath)
 			} else {
-				// The filtered row counts each visible loose hardlink only once.
-				if stat, ok := info.Sys().(*syscall.Stat_t); ok && stat.Nlink > 1 {
-					key := [2]uint64{uint64(uint32(stat.Dev)), stat.Ino}
-					if _, counted := seen[key]; counted {
-						continue
-					}
-					seen[key] = struct{}{}
-				}
-				total += getActualFileSize(filepath.Join(dir, entry.Name()), info)
+				// Count each visible aged loose hardlink and APFS clone once.
+				size, _ := countableFileSize(fullPath, info, &seen)
+				total += size
 			}
 		}
 	}
 
-	return total, failures.first
+	if len(oldDirs) > 0 && ctx.Err() == nil {
+		// Batch aged directories into one du -c invocation to avoid spawning a
+		// subprocess per folder and to deduplicate hardlinks across folders.
+		size, err := getDirectoriesSizeFromDu(ctx, dir, oldDirs, overviewDuTimeout)
+		if err != nil && errors.Is(err, syscall.E2BIG) && ctx.Err() == nil {
+			for _, oldDir := range oldDirs {
+				if ctx.Err() != nil {
+					failures.record(ctx.Err())
+					break
+				}
+				dirSize, dirErr := getDirectoryLogicalSizeWithExclude(ctx, oldDir, "", nil)
+				failures.record(dirErr)
+				total += dirSize
+			}
+		} else {
+			failures.record(err)
+			total += size
+		}
+	}
+
+	return total, failures.err()
 }
 
 ```
@@ -2094,14 +2109,14 @@ func jsonFileEntriesFromFileEntries(files []fileEntry) []jsonFileEntry {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #2566** (2026-12-20): **什么时候优惠？**
+  *Symptoms*: ## Before submitting  Run `mo update` to install the latest stable version, then check `mo --version`. Reproduce the problem with that version. If updating itself fails, report that failure and your installed version.  - [ ] I updated and reproduced the problem, or this report explains why I cannot update.  ## Describe the bug  Describe what happened. English is preferred so more contributors can help triage.  If you believe the issue may allow unsafe deletion, path validation bypass, privilege boundary bypass, or release/install integrity issues, do not file a public bug report. Report it privately using the contact details in [SECURITY.md](https://github.com/tw93/Mole/blob/main/SECURITY.md).  ## Steps to reproduce  1. Run command: `mo ...` 2. ... 3. See error  ## Expected behavior  What did you expect to happen instead?  ## Debug logs  Run the command with `--debug` and paste the output:  ```bash mo <command> --debug # Example: mo clean --debug ```  <details> <summary>Debug output</summary>  ```text Paste debug output here ```  </details>  ## Environment  Paste the output of `mo --version` from the version used to reproduce the problem:  ```text Paste mo --version output here ```  ## Additional context  Screenshots, error messages, or related details (optional). 
+
 - **Issue #2543** (2026-12-17): **[BUG] With Raycast script commands it opens two window of terminal instead of one**
   *Symptoms*: Description is overhead; sorry it takes too much time for such a simple bug.  Raycast Version 1.104.39  Mole version 1.77.0 macOS: 15.8.3 Architecture: arm64 Kernel: 24.6.0 SIP: Enabled Disk Free: 142.71GB Install: Homebrew Shell: /bin/zsh  
   **Post-Mortem & Fix Analysis**:
   > @uigywnkiub If you're using Apple's Terminal.app, does the extra window show just a shell prompt, and only when Terminal wasn't already running? Running **Mole Status** again from Raycast with Terminal still open would help narrow this down.  I generated all five launchers and captured the AppleScript with a stub. Each made one `osascript` call. The [Terminal branch](https://github.com/tw93/Mole/blob/13b09a8376b674b9b721e08cb271b195471d54bb/scripts/setup-quick-launchers.sh#L131-L138) calls `activate` before `do script targetCommand`. On a cold start that could open a default shell first, then a separate window for Mole. I haven't verified the window count in Raycast.  If that matches, I'd try moving `activate` immediately after `do script targetCommand` in that branch. That keeps Mole in its own window without sending input to an existing shell. 
   > <!-- Failed to upload "Screen Recording 2026-12-17 at 13.11.51.mov" -->  > [@uigywnkiub](https://github.com/uigywnkiub) If you're using Apple's Terminal.app, does the extra window show just a shell prompt, and only when Terminal wasn't already running? Running **Mole Status** again from Raycast with Terminal still open would help narrow this down. >  > I generated all five launchers and captured the AppleScript with a stub. Each made one `osascript` call. The [Terminal branch](https://github.com/tw93/Mole/blob/13b09a8376b674b9b721e08cb271b195471d54bb/scripts/setup-quick-launchers.sh#L131-L138) calls `activate` before `do script targetCommand`. On a cold start that could open a default shell first, then a separate window for Mole. I haven't verified the window count in Raycast. >  > If that matches, I'd try moving `activate` immediately after `do script targetCommand` in that branch. That keeps Mole in its own window without sending input to an existing shell.  Yes, it's the default Mac
-
-- **Issue #2504** (2026-12-16): **mo clean removes files in com.apple.mediaanalysisd's tmp folder, which breaks the macOS Visual Intelligence shortcut until the next OS update**
-  *Symptoms*: **Describe the bug**  After a real `mo clean` run, the macOS Visual Intelligence / Siri screen shortcut (`Shift–Command–6`) fails with "Siri Unavailable — Unable to connect to Siri." It stays broken through restarts and only recovers after a macOS update. Running `mo clean` again breaks it again.  The system log during the failure shows `screencapture` stopping before Siri is ever contacted:  ``` checkRichAnalysisAvailability(.macScreenCapture): unavailable — reasons=[VisualIntelligenceServices.SaliencySession.UnavailabilityReason.unknown("CoreRecognition: OCR models not yet compiled")] ```  `visualintelligenced` reports `ocrReady=false — OCR recognizers not yet compiled` on every attempt. It does this even though the OCR models load from cache without errors and the log says "OCR preheat complete." Some state the readiness check depends on appears to be lost and never rebuilt.  **Timeline (from `~/Library/Logs/mole/operations.log`)**  - **2026-11-24 11:28:** real `mo clean` run (run=20261124112824-3251-701-8714). - **2026-12-05:** shortcut found broken. Restarting the Mac and turning Siri off and on did not fix it. The Dec 5 Mole run was only `--dry-run`. - **2026-12-15 morning:** after updating to macOS 27.3 (26C62), the shortcut works again. - **2026-12-15 23:14:** real `mo clean` run (run=20261215231448-50716-21531-828, 676 items). The shortcut is broken again immediately afterward.  **Apple-owned items removed in both breaking runs**  ``` ~/Library/Containers/com.apple.m
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2118,417 +2133,374 @@ func jsonFileEntriesFromFileEntries(files []fileEntry) []jsonFileEntry {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `13b09a83` (2026-12-17)
-**Commit Message**: fix(uninstall): skip unreadable APFS Backup-role volumes in sibling scan (#2527)
+### Incident Patch 1: `aed6343c` (2026-12-20)
+**Commit Message**: fix(core): restore shell glob options after cache probes (#2579)
 
-A mounted Time Machine APFS destination carries role (Backup) and blocks directory listing without Full Disk Access, which caused the same-bundle sibling scan to fail closed and keep all shared leftovers on every mo uninstall.
+Isolate local GLOBIGNORE='' expansion in _mole_expand_cache_candidates and restore dotglob/failglob outside that variable scope in _mole_collect_cache_candidates so Bash 3.2 does not leak dotglob.
 
-Lazily query /usr/sbin/diskutil apfs list once per scan only when an unreadable mounted volume is encountered, and skip the volume only on an exact Mount Point match under an APFS (Backup) volume block. Non-Backup volumes, Snapshot Mount Points, symlinks, and failed or interrupted diskutil probes stay fail-closed (or propagate signals).
-
-**File**: `.claude/rules/uninstall.md` (modified, +1/-1)
+**File**: `lib/core/file_ops.sh` (modified, +36/-45)
 ```diff
-@@ -55,7 +55,7 @@ Uninstall changes at minimum: run `MOLE_TEST_NO_AUTH=1 bats tests/uninstall.bats
- - UUID containers require an exact `MCMMetadataIdentifier`, rechecked after sizing and by the final individual Trash/permanent sink; never send them through the generic Trash batch. NativeMessaging manifests require a regular bounded JSON file whose path points inside the selected app, with physical containment checked while it exists. Reuse the identity/hash/app-absence sink contract after the bundle moves; do not claim hosts installed elsewhere. Locks are the UUID and native-manifest tests in `tests/uninstall_safety.bats` and `tests/uninstall_remove_file_list.bats`.
- - **Sibling guard.** Any new uninstall teardown path (launch services, login items, cask zap, helper bootout) must route through the shared-bundle-id sibling guard, covering `/Volumes` copies, inverse-name, and shared-identity variants, with a Bats regression per variant.
-   - A symlink used as an application scan root is unknown, not proof of absence: default `find` does not traverse it. Keep shared leftovers in preview and execution, without expanding traversal with `find -L`; `tests/uninstall.bats` covers physical positive/negative controls and the final recheck.
--  - Volume discovery excludes the exact `com.apple.TimeMachine.localsnapshots` directory only when both it and the volume root are real root-owned directories on the same device, and a mount point that the mount table lists as smbfs, nfs, afpfs or webdav and that a bounded lstat reports as ENOENT (a share whose server is gone, such as a stopped Parallels VM's drive); a mounted disk with that name, unverified metadata, an unknown mount table, a slow or reconnecting share, any other lstat error, an unlistable volumes root, and every other unreadable volume remain in scope.
-+  - Volume discovery excludes the exact `com.apple.TimeMachine.localsnapshots` directory only when both it and the volume root are real root-owned directories on the same device, a mount point that the mount table lists as smbfs, nfs, afpfs or webdav and that a bounded lstat reports as ENOENT (a share whose server is gone, such as a stopped Parallels VM's drive), and an unreadable mounted APFS volume whose `/usr/sbin/diskutil apfs list` role is `(Backup)` with an exact `Mount Point:` match (loaded lazily once per scan only when an unreadable mounted volume is encountered, #2527); a mounted disk with that name, a `Snapshot Mount Point`, a non-Backup role, unverified metadata, an unknown mount table or failed `diskutil` probe, a slow or reconnecting share, any other lstat error, an unlistable volumes root, and every other unreadable volume remain in scope. Locked by `APFS Backup volume predicate skips only unreadable Backup-role mount points (#2527)` and `same-bundle scan skips unreadable APFS Backup volume while keeping non-Backup volumes fail-closed (#2527)` in `tests/uninstall.bats`.
-   - find fails on an unresolvable entry before `-prune` is evaluated, so each remaining volume is scanned one level down as its own start point, which keeps the original depth-two candidates. The preview and final recheck share this policy.
- - **Family ownership.** Uninstall ownership includes independent dot-continuation bundle IDs and channel-stripped same-name products, not only identical IDs. Keep the whole leftover family when a survivor exists or the inventory is incomplete; embedded helpers still belong to their host.
-   - Name-family filtering may retain every discovered row, including when another app-name directory lacks metadata. An empty result succeeds without expanding an empty array under Bash 3.2 nounset. Locked by `find_app_files accepts an empty family-filtered result under Bash 3.2 nounset`.
-```
-
-**File**: `lib/uninstall/batch.sh` (modified, +75/-0)
-```diff
-@@ -1528,6 +1528,62 @@ _uninstall_volume_is_unmounted_unreadable_folder() {
-     [[ "$entry_device" =~ ^[0-9]+$ && "$entry_device" == "$root_device" ]]
+@@ -343,6 +343,31 @@ _mole_is_electron_updater_cache_dir() {
+     esac
  }
  
-+# Read APFS volume roles once when an unreadable mounted volume is seen.
-+# Uses /usr/sbin/diskutil directly so DiskArbitration metadata stays readable
-+# without Full Disk Access; errors leave the output empty (fail-closed) while
-+# preserving signal exit codes.
-+_uninstall_apfs_volume_list() {
-+    local deadline_seconds="$1"
-+    local probe_timeout="" probe_rc=0
-+    probe_timeout=$(_mole_timeout_with_deadline "$MOLE_TIMEOUT_MEDIUM_PROBE_SEC" "$deadline_seconds") || return $?
-+    local output=""
-+    output=$(run_with_timeout "$probe_timeout" /usr/sbin/diskutil apfs list < /dev/null 2> /dev/null) || probe_rc=$?
-+    [[ $probe_rc -ge 128 ]] && return "$probe_rc"
-+    [[ $probe_rc -eq 0 ]] || return 1
-+    printf '%s\n' "$output"
++# Populate the caller's local cache_candidates without letting GLOBIGNORE
++# hide an active transfer or database. Restoring a nonempty GLOBIGNORE can
++# itself enable dotglob, so restore the options outside this variable scope.
++_mole_expand_cache_candidates() {
++    local GLOBIGNORE="" || return 2
++    shopt -u failglob
++    case "$1" in
++        updater) cache_candidates=("$2"/temp-* "$2"/*-temp-*) ;;
++        sqlite)
++            shopt -s dotglob
++            cache_candidates=("$2"/*)
++            ;;
++    esac
 +}
 +
-+# An unreadable mounted APFS volume with role Backup is a Time Machine
-+# destination (#2527): TCC blocks directory listings without Full Disk Access,
-+# and Backup-role volumes hold snapshots rather than live installed apps.
-+# Only an exact Mount Point match under a (Backup) volume block is skipped;
-+# any other role, Snapshot Mount Point, or unknown output stays in scope.
-+_uninstall_volume_is_apfs_backup() {
-+    local entry="$1"
-+    local apfs_list="$2"
-+    [[ -n "$entry" && -n "$apfs_list" ]] || return 1
-+    [[ -d "$entry" && ! -L "$entry" ]] || return 1
-+    [[ ! -r "$entry" || ! -x "$entry" ]] || return 1
-+    local target="$entry"
-+    while [[ "$target" != "/" && "$target" == */ ]]; do
-+        target="${target%/}"
-+    done
-+    MOLE_APFS_TARGET_MP="$target" /usr/bin/awk '
-+        BEGIN { target = ENVIRON["MOLE_APFS_TARGET_MP"] }
-+        /APFS Volume Disk \(Role\):/ {
-+            is_backup = ($0 ~ /\(Backup\)[[:space:]]*$/)
-+            next
-+        }
-+        /^\+-- Container / {
-+            is_backup = 0
-+            next
-+        }
-+        /Snapshot Mount Point:/ {
-+            next
-+        }
-+        /Mount Point:[[:space:]]+/ {
-+            mp = $0
-+            sub(/^.*Mount Point:[[:space:]]+/, "", mp)
-+            sub(/[[:space:]]+$/, "", mp)
-+            if (is_backup && mp == target) {
-+                found = 1
-+                exit 0
-+            }
-+        }
-+        END { exit (found ? 0 : 1) }
-+    ' <<< "$apfs_list"
++_mole_collect_cache_candidates() {
++    local had_dotglob=false had_failglob=false rc=0
++    if shopt -q dotglob; then had_dotglob=true; fi
++    if shopt -q failglob; then had_failglob=true; fi
++    _mole_expand_cache_candidates "$1" "$2" || rc=$?
++    if [[ "$had_dotglob" == true ]]; then shopt -s dotglob; else shopt -u dotglob; fi
++    if [[ "$had_failglob" == true ]]; then shopt -s failglob; fi
++    return "$rc"
 +}
 +
- # Return 0 for one or more other live installs, 1 only for a complete
- # proof of absence, 2 for incomplete/unknown state, and preserve signals.
- # A deadline timeout degrades to MOLE_UNINSTALL_SCAN_PARTIAL: out of budget
-@@ -1630,6 +1686,8 @@ uninstall_live_bundle_has_other_install() {
-         # entries ever being visited.
-         local -a volume_starts=()
-         local volume_entry restore_glob_options="" share_rc=0
-+        local apfs_list_loaded=false
-+        local apfs_list=""
-         if [[ ! -r "$_MOLE_UNINSTALL_LIVE_VOLUMES_ROOT" || ! -x "$_MOLE_UNINSTALL_LIVE_VOLUMES_ROOT" ]]; then
-             # An empty glob here would read as "no volumes" and prove absence.
-             debug_log "Sibling volumes root cannot be listed: $(mole_terminal_safe_text "$_MOLE_UNINSTALL_LIVE_VOLUMES_ROOT")"
-@@ -1663,6 +1721,23 @@ uninstall_live_bundle_has_other_install() {
-                     rm -f -- "$volume_roots_file" "$scan_file" "$pkg_paths_file" 2> /dev/null || true # SAFE: exact tracked temp files created above
-                     return "$share_rc"
-                 fi
-+                if [[ -d "$volume_entry" && ! -L "$volume_entry" && (! -r "$volume_entry" || ! -x "$volume_entry") ]]; then
-+                    if [[ "$apfs_list_loaded" == false ]]; then
-+                        apfs_list_loaded=true
-+                        local apfs_rc=0
-+                        apfs_list=$(_uninstall_apfs_volume_list "$deadline_seconds") || apfs_rc=$?
-+                        if [[ $apfs_rc -ge 128 ]]; then
-+                            eval "$restore_glob_options"
-+                            rm -f -- "$volume_roots_file" "$scan_file" "$pkg_paths_file" 2> /dev/null || true # SAFE: exact tracked temp files created above
-+                            return "$apfs_rc"
-+                        fi
-+                        [[ $apfs_rc -eq 0 ]] || apfs_list=""
-+                    fi
-+                    if _uninstall_volume_is_apfs_backup "$volume_entry" "$apfs_list"; then
-+                        debug_log "Skipping unreadable APFS Backup volume: $(mole_terminal_safe_text "$volume_entry")"
-+                        continue
-+                    fi
-+                fi
-                 volume_starts+=("$volume_entry")
-             done
-             eval "$restore_glob_options"
+ # Check whether path is an in-use incomplete download file or an
+ # electron-updater cache directory holding an active `pending/temp-*` transfer.
+ # Returns: 0 = in use, 1 = idle or no partial download present, 2 = could not
+@@ -364,25 +389,13 @@ _mole_incomplete_download_open_state() {
+     [[ -d "$pending_dir" && ! -L "$pending_dir" ]] || return 1
+     [[ -r "$pending_dir" ]] || return 2
+ 
+-    # Shadow GLOBIGNORE and turn off failglob so caller shell state cannot hide
+-    # in-flight temp-* files or abort an empty pending/ directory.
+-    local GLOBIGNORE=""
+-    local restore_failglob=false
+-    if shopt -q failglob; then
+-        restore_failglob=true
+-        shopt -u failglob
+-    fi
+-    # Broad *-temp-* glob avoids a shfmt v3.13 parser quirk on [0-9]* inside
+-    # arrays; the regex check below narrows to <n>-temp-* and temp-*.
+-    local -a raw_candidates=("$pending_dir"/temp-* "$pending_dir"/*-temp-*)
+-    if [[ "$restore_failglob" == "true" ]]; then
+-        shopt -s failglob
+-    fi
++    local -a cache_candidates=()
++    _mole_collect_cache_candidates updater "$pending_dir" || return $?
+ 
+     local -a partial_files=()
+     local candidate base
+-    if [[ ${#raw_candidates[@]} -gt 0 ]]; then
+-        for candidate in "${raw_candidates[@]}"; do
++    if [[ ${#cache_candidates[@]} -gt 0 ]]; then
++        for candidate in "${cache_candidates[@]}"; do
+             [[ -f "$candidate" && ! -L "$candidate" ]] || continue
+             base="${candidate##*/}"
+             [[ "$base" == temp-* || "$base" =~ ^[0-9]+-temp- ]] || continue
+@@ -1150,38 +1163,16 @@ _mole_should_refuse_live_user_cache_path() {
+             return 0
+         fi
+     elif [[ -d "$path" ]]; then
+-        # A caller's GLOBIGNORE would silently hide database files from this
+-        # glob, which reads as "no SQLite here" and unblocks the delete. Shadow
+-        # it with an empty local: bash restores the caller's value AND its
+-        # attributes on return, so no manual save, `declare -p` parsing, or
+-        # export-state replay is needed. An empty GLOBIGNORE also turns off the
+-        # dotglob that bash auto-enables for a non-empty one, so dotglob is set
+-        # explicitly below and restored by hand (shopt state is not scoped).
+-        # failglob off keeps an empty cache directory yielding a literal that
+-        # the -f test drops. Both shopt flags are saved because cleanup helpers
+-        # elsewhere in the tree set them without restoring. nullglob is left
+-        # alone: either state reaches the same -f filter.
+-        local GLOBIGNORE=""
+         local candidate open_state family_base seen_base already_seen
+-        local restore_dotglob=false
+-        local restore_failglob=false
+-        local -a sqlite_candidates=()
++        local -a cache_candidates=()
+         local -a sqlite_family_bases=()
++        local glob_rc=0
++        _mole_collect_cache_candidates sqlite "$path" || glob_rc=$?
++        if mole_rc_timeout_or_signal "$glob_rc"; then return "$glob_rc"; fi
++        [[ $glob_rc -eq 0 ]] || return 0
+ 
+-        if shopt -q dotglob; then
+-            restore_dotglob=true
+-        fi
+-        if shopt -q failglob; then
+-            restore_failglob=true
+-        fi
+-        shopt -s dotglob
+-        shopt -u failglob
+-        sqlite_candidates=("$path"/*)
+-        if [[ "$restore_dotglob" != "true" ]]; then shopt -u dotglob; fi
+-        if [[ "$restore_failglob" == "true" ]]; then shopt -s failglob; fi
+-
+-        if [[ ${#sqlite_candidates[@]} -gt 0 ]]; then
+-            for candidate in "${sqlite_candidates[@]}"; do
++        if [[ ${#cache_candidates[@]} -gt 0 ]]; then
++            for candidate in "${cache_candidates[@]}"; do
+                 [[ -f "$candidate" ]] || continue
+                 _mole_is_user_cache_sqlite_family_path "$candidate" || continue
+                 family_base=$(_mole_sqlite_family_base_path "$candidate")
 ```
 
-**File**: `tests/uninstall.bats` (modified, +116/-0)
+**File**: `tests/core_safe_functions.bats` (modified, +29/-0)
 ```diff
-@@ -1743,6 +1743,122 @@ EOF
-     assert_time_machine_volume_scan interrupted 130
+@@ -4893,3 +4893,32 @@ _mole_user_cache_owner_process_state "com.example.MissingApp" || rc=$?
+ BASH
+     [ "$status" -eq 0 ] || { echo "$output"; return 1; }
  }
- 
-+@test "APFS Backup volume predicate skips only unreadable Backup-role mount points (#2527)" {
-+    run env HOME="$HOME" PROJECT_ROOT="$PROJECT_ROOT" /bin/bash --noprofile --norc << 'EOF'
++
++@test "cache probes preserve explicitly disabled dotglob even when GLOBIGNORE is exported" {
++    mkdir -p "$HOME/Library/Caches/example-updater/pending" "$HOME/Library/Caches/com.example.State"
++    touch "$HOME/Library/Caches/example-updater/pending/temp-active" "$HOME/Library/Caches/com.example.State/.hidden.db"
++
++    run env PROJECT_ROOT="$PROJECT_ROOT" /bin/bash --noprofile --norc << 'EOF'
 +set -euo pipefail
 +source "$PROJECT_ROOT/lib/core/common.sh"
-+source "$PROJECT_ROOT/lib/uninstall/batch.sh"
-+tm="$HOME/vols-2527/Time Machine [USB]"
-+tm_prefix="$HOME/vols-2527/Time Machine [USB]-2"
-+tm_readable="$HOME/vols-2527/Time Machine Readable"
-+data_vol="$HOME/vols-2527/External Data"
-+snap_vol="$HOME/vols-2527/Snap Target"
-+tm_link="$HOME/vols-2527/Time Machine Link"
-+mkdir -p "$tm" "$tm_prefix" "$tm_readable" "$data_vol" "$snap_vol"
-+ln -s "$tm" "$tm_link"
-+chmod 000 "$tm" "$tm_prefix" "$data_vol" "$snap_vol"
-+cleanup() { chmod 755 "$tm" "$tm_prefix" "$data_vol" "$snap_vol" 2>/dev/null || true; }
-+trap cleanup EXIT
-+
-+apfs_list="+-- Container disk5
-+|   +-> Volume disk5s1
-+|   |   APFS Volume Disk (Role):   disk5s1 (Backup)
-+|   |   Name:                      Time Machine [USB] (Case-sensitive)
-+|   |   Mount Point:               $tm
-+|   |
-+|   +-> Volume disk5s2
-+|   |   APFS Volume Disk (Role):   disk5s2 (Backup)
-+|   |   Name:                      Time Machine Readable (Case-sensitive)
-+|   |   Mount Point:               $tm_readable
-+|   |
-+|   +-> Volume disk5s3
-+|   |   APFS Volume Disk (Role):   disk5s3 (Backup)
-+|   |   Name:                      SnapOnly (Case-sensitive)
-+|   |   Mount Point:               Not Mounted
-+|   |   Snapshot Mount Point:      $snap_vol
-+|   |
-+|   +-> Volume disk5s4
-+|   |   APFS Volume Disk (Role):   disk5s4 (Data)
-+|   |   Name:                      External Data (Case-insensitive)
-+|   |   Mount Point:               $data_vol"
-+
-+_uninstall_volume_is_apfs_backup "$tm" "$apfs_list" || { echo "MISSED_BACKUP"; exit 1; }
-+! _uninstall_volume_is_apfs_backup "$tm_prefix" "$apfs_list" || { echo "PREFIX_MATCHED"; exit 1; }
-+! _uninstall_volume_is_apfs_backup "$tm_readable" "$apfs_list" || { echo "READABLE_SKIPPED"; exit 1; }
-+! _uninstall_volume_is_apfs_backup "$data_vol" "$apfs_list" || { echo "DATA_VOL_SKIPPED"; exit 1; }
-+! _uninstall_volume_is_apfs_backup "$snap_vol" "$apfs_list" || { echo "SNAP_MP_SKIPPED"; exit 1; }
-+! _uninstall_volume_is_apfs_backup "$tm_link" "$apfs_list" || { echo "SYMLINK_SKIPPED"; exit 1; }
-+! _uninstall_volume_is_apfs_backup "$tm" "" || { echo "EMPTY_LIST_SKIPPED"; exit 1; }
-+echo OK
++_mole_user_cache_owner_process_state() { return 1; }
++_mole_paths_have_open_handle() { [[ "$1" == */temp-active ]] || exit 2; return 130; }
++_mole_user_cache_sqlite_has_open_handle() { [[ "$1" == */.hidden.db ]] || exit 2; return 130; }
++export GLOBIGNORE='*.db:temp-*'
++shopt -s failglob
++for probe in updater sqlite; do
++    shopt -u dotglob
++    rc=0
++    if [[ "$probe" == updater ]]; then
++        _mole_incomplete_download_open_state "$HOME/Library/Caches/example-updater" || rc=$?
++    else
++        validate_path_for_deletion "$HOME/Library/Caches/com.example.State" || rc=$?
++    fi
++    [[ $rc -eq 130 ]] || { echo "$probe returned $rc"; exit 1; }
++    if shopt -q dotglob; then echo "$probe enabled dotglob"; exit 1; fi
++    shopt -q failglob || exit 1
++    [[ "$GLOBIGNORE" == '*.db:temp-*' ]] || exit 1
++done
 +EOF
 +    [ "$status" -eq 0 ] || { echo "$output"; return 1; }
-+    [ "$output" = OK ]
 +}
-+
-+@test "same-bundle scan skips unreadable APFS Backup volume while keeping non-Backup volumes fail-closed (#2527)" {
-+    run env HOME="$HOME" PROJECT_ROOT="$PROJECT_ROOT" /bin/bash --noprofile --norc << 'EOF'
-+set -uo pipefail
-+source "$PROJECT_ROOT/lib/core/common.sh"
-+source "$PROJECT_ROOT/lib/uninstall/batch.sh"
-+
-+vols="$HOME/vols-2527-e2e"
-+apps="$HOME/apps-2527-e2e"
-+selected="$apps/Target.app"
-+tm="$vols/TimeMachine"
-+other="$vols/LockedDisk"
-+rm -rf "$vols" "$apps"
-+mkdir -p "$selected/Contents" "$tm" "$other"
-+cat > "$selected/Contents/Info.plist" << 'PLIST'
-+<?xml version="1.0" encoding="UTF-8"?>
-+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-+<plist version="1.0"><dict>
-+<key>CFBundleIdentifier</key><string>com.example.tm2527</string>
-+<key>CFBundleName</key><string>Target</string>
-+</dict></plist>
-+PLIST
-+chmod 000 "$tm" "$other"
-+cleanup() { chmod 755 "$tm" "$other" 2>/dev/null || true; }
-+trap cleanup EXIT
-+
-+_MOLE_UNINSTALL_LIVE_APP_ROOTS=("$apps")
-+_MOLE_UNINSTALL_LIVE_VOLUMES_ROOT="$vols"
-+# Stub pkgutil receipts and unmounted-folder check so both unreadable dirs
-+# behave like mounted volumes (different device from /Volumes).
-+_uninstall_materialize_complete_pkg_apps() { : > "$1"; return 0; }
-+_uninstall_volume_is_unmounted_unreadable_folder() { return 1; }
-+
-+# Case 1: only TimeMachine (Backup role) is present -> scan completes with absence (rc=1).
-+rmdir "$other" 2>/dev/null || { chmod 755 "$other"; rm -rf "$other"; }
-+_uninstall_apfs_volume_list() {
-+    cat << APFS
-++-- Container disk5
-+|   +-> Volume disk5s3
-+|   |   APFS Volume Disk (Role):   disk5s3 (Backup)
-+|   |   Mount Point:               $tm
-+APFS
-+}
-+rc=0
-+uninstall_live_bundle_has_other_install "com.example.tm2527" "$selected" || rc=$?
-+echo "BACKUP_ONLY_RC=$rc"
-+
-+# Case 2: diskutil probe fails -> fail closed (partial rc=3).
-+_uninstall_apfs_volume_list() { return 1; }
-+rc=0
-+uninstall_live_bundle_has_other_install "com.example.tm2527" "$selected" || rc=$?
-+echo "FAIL_CLOSED_RC=$rc UNREADABLE=$_MOLE_UNINSTALL_SCAN_UNREADABLE"
-+
-+# Case 3: signal during APFS probe cancels sibling discovery (rc=130).
-+_uninstall_apfs_volume_list() { return 130; }
-+rc=0
-+uninstall_live_bundle_has_other_install "com.example.tm2527" "$selected" || rc=$?
-+echo "SIGNAL_RC=$rc"
-+EOF
-+    [ "$status" -eq 0 ] || { echo "$output"; return 1; }
-+    [[ "$output" == *"BACKUP_ONLY_RC=1"*
 ```
 
 ---
 
-### Incident Patch 2: `19062997` (2026-12-17)
-**Commit Message**: fix(cli): identify Homebrew opt aliases in version output (#2545)
+### Incident Patch 2: `a2652957` (2026-12-20)
+**Commit Message**: fix(status): keep proxy credentials out of status output and bracket IPv6 hosts (#2577)
 
-Recognize same-prefix opt/mole/bin/mole symlinks matching Cellar/mole/<keg>/libexec/mole by file identity for mole --version display only, leaving update and removal ownership checks unchanged.
+Strip scheme, path/query/fragment, and userinfo up to the last @ when url.Parse fails in parseProxyHost, fall back to Proxy rather than raw credential-bearing env values, and bracket IPv6 proxy hosts via net.JoinHostPort.
 
-**File**: `docs/incidents.md` (modified, +1/-0)
+**File**: `cmd/status/metrics_network.go` (modified, +22/-8)
 ```diff
-@@ -274,3 +274,4 @@ when it was confirmed by reading the history, otherwise `unknown`.
- | I-237 | 2026-12-16 | `mo status` displayed non-ASCII process names such as `睡眠` in vis-encoded escapes (`M-gM^]...`) because `runCmd` ran `ps` under `LC_ALL=C` (#2490) | afc83fc5 | ad71ee8d | unit | `TestRunCmdKeepsNonASCIIProcessNamesFromPS` |
- | I-238 | 2026-12-16 | `mo clean` deleted `com.apple.mediaanalysisd` (`Data/tmp` and `Data/Library/Caches`), `SiriEntityCache`, and `~/Library/Suggestions`, breaking the macOS Visual Intelligence / Siri screen shortcut (`OCR models not yet compiled`) until Siri was reset or macOS updated (#2504) | unknown | 242c90d3 | field | `mo clean protects mediaanalysisd, SiriEntityCache, and Suggestions (#2504)` |
- | I-239 | 2026-12-16 | `mo uninstall` stranded pkg-installed input methods under `/Library/MoleTrashStaging` when recursive `chown -Rhx` on the staged payload returned `EPERM` on macOS 26, even though moving the bundle into `~/.Trash` only needed ownership of the staging directory itself (#2505) | unknown | e81cdd14 | field | `sudo Trash falls back to staging directory chown when payload chown returns EPERM (#2505)` |
-+| I-240 | 2026-12-17 | `mole --version` reported Manual through the Homebrew opt alias because bin/mole points to ../libexec/mole | unknown | 7123d047 | unit | `mole --version recognizes only a same-prefix Homebrew opt alias` |
-```
-
-**File**: `lib/manage/update.sh` (modified, +10/-1)
-```diff
-@@ -1135,6 +1135,15 @@ ${GREEN}|_|  |_|\___/|_|\___|${NC}  ${GREEN}${MOLE_TAGLINE}${NC}
- EOF
+@@ -3,6 +3,7 @@ package main
+ import (
+ 	"context"
+ 	"fmt"
++	stdnet "net"
+ 	"net/url"
+ 	"os"
+ 	"runtime"
+@@ -273,7 +274,11 @@ func collectProxyFromEnv(getenv func(string) string) ProxyStatus {
+ 
+ 		host := parseProxyHost(val)
+ 		if host == "" {
+-			host = val
++			if strings.Contains(val, "@") {
++				host = "Proxy"
++			} else {
++				host = val
++			}
+ 		}
+ 		return ProxyStatus{Enabled: true, Type: proxyType, Host: host}
+ 	}
+@@ -385,14 +390,23 @@ func parseProxyHost(raw string) string {
+ 		target = "http://" + target
+ 	}
+ 	parsed, err := url.Parse(target)
+-	if err != nil {
+-		return ""
++	if err == nil && parsed.Host != "" {
++		return strings.TrimPrefix(parsed.Host, "@")
+ 	}
+-	host := parsed.Host
+-	if host == "" {
+-		return ""
++
++	// Fall back without userinfo when unescaped password characters (such as %,
++	// @, or [) prevent url.Parse from parsing the authority.
++	authority := raw
++	if idx := strings.Index(authority, "://"); idx != -1 {
++		authority = authority[idx+3:]
++	}
++	if idx := strings.IndexAny(authority, "/?#"); idx != -1 {
++		authority = authority[:idx]
++	}
++	if at := strings.LastIndex(authority, "@"); at != -1 {
++		authority = authority[at+1:]
+ 	}
+-	return strings.TrimPrefix(host, "@")
++	return strings.TrimSpace(authority)
  }
  
-+# Display only. Never use an opt alias to authorize an update or removal.
-+_version_is_homebrew_opt_alias() {
-+    local entry prefix resolved="${SCRIPT_PATH:-}"
-+    entry=$(resolve_mole_source_path) || return 1
-+    [[ "$entry" == */opt/mole/bin/mole && -L "$entry" ]] || return 1
-+    prefix=$(cd -P "${entry%/opt/mole/bin/mole}" 2> /dev/null && pwd) || return 1
-+    [[ "$resolved" =~ ^"$prefix"/Cellar/mole/[^/]+/libexec/mole$ && "$entry" -ef "$resolved" ]]
-+}
-+
- show_version() {
-     local os_ver
-     if command -v sw_vers > /dev/null; then
-@@ -1163,7 +1172,7 @@ show_version() {
-     local install_method="Manual"
-     if is_nix_install; then
-         install_method="Nix"
--    elif is_homebrew_install; then
-+    elif is_homebrew_install || _version_is_homebrew_opt_alias; then
-         install_method="Homebrew"
-         # A --HEAD build keeps the release number in VERSION; only its keg
-         # name says which main commit it built.
+ func joinHostPort(host, port string) string {
+@@ -407,5 +421,5 @@ func joinHostPort(host, port string) string {
+ 	if _, err := strconv.Atoi(port); err != nil {
+ 		return host
+ 	}
+-	return host + ":" + port
++	return stdnet.JoinHostPort(strings.Trim(host, "[]"), port)
+ }
 ```
 
-**File**: `tests/cli.bats` (modified, +26/-0)
+**File**: `cmd/status/metrics_network_test.go` (modified, +65/-0)
 ```diff
-@@ -1592,3 +1592,29 @@ PY
- 	run env MOLE_TEST_NO_AUTH=1 PYTHONDONTWRITEBYTECODE=1 python3 "$PROJECT_ROOT/tests/e2e_harness_test.py"
- 	[ "$status" -eq 0 ] || { echo "$output"; return 1; }
+@@ -31,6 +31,71 @@ func TestCollectProxyFromEnvSupportsAllProxy(t *testing.T) {
+ 	}
  }
+ 
++func TestCollectProxyFromEnvNeverLeaksCredentialsOnParseFailure(t *testing.T) {
++	cases := []struct {
++		name     string
++		raw      string
++		wantHost string
++	}{
++		{
++			name:     "percent_in_password",
++			raw:      "http://alice:sec%ZZret@proxy.corp.local:8080/path",
++			wantHost: "proxy.corp.local:8080",
++		},
++		{
++			name:     "at_sign_in_password",
++			raw:      "https://alice:p@ssword@proxy.corp.local:8443",
++			wantHost: "proxy.corp.local:8443",
++		},
++		{
++			name:     "brackets_in_password",
++			raw:      "socks5://alice:pa[1]ss@10.0.0.5:1080",
++			wantHost: "10.0.0.5:1080",
++		},
++		{
++			name:     "credentials_with_no_host",
++			raw:      "http://alice:sec%ZZret@",
++			wantHost: "Proxy",
++		},
++	}
 +
-+@test "mole --version recognizes only a same-prefix Homebrew opt alias" {
-+	local prefix="$BATS_TEST_TMPDIR/brew prefix" keg root
-+	mkdir -p "$prefix/opt" "$prefix/other/opt"
-+	for keg in 9.9.9 HEAD-1a2b3c4; do
-+		root="$prefix/Cellar/mole/$keg"
-+		mkdir -p "$root/bin" "$root/libexec"
-+		cp "$PROJECT_ROOT/mole" "$root/libexec/mole"
-+		ln -s "$PROJECT_ROOT/lib" "$root/libexec/lib"
-+		ln -s "$PROJECT_ROOT/bin" "$root/libexec/bin"
-+		ln -s ../libexec/mole "$root/bin/mole"
-+		ln -sfn "../Cellar/mole/$keg" "$prefix/opt/mole"
-+		run "$prefix/opt/mole/bin/mole" --version
-+		[ "$status" -eq 0 ] || { echo "$output"; return 1; }
-+		if [[ "$keg" == HEAD-* ]]; then
-+			[[ "$output" == *"Install: Homebrew (HEAD 1a2b3c4)"* ]] || return 1
-+		else
-+			[[ "$output" == *"Install: Homebrew"$'\n'* ]] || return 1
-+		fi
-+	done
-+
-+	ln -s "$root" "$prefix/other/opt/mole"
-+	run "$prefix/other/opt/mole/bin/mole" --version
-+	[ "$status" -eq 0 ] || { echo "$output"; return 1; }
-+	[[ "$output" == *"Install: Manual"* ]] || return 1
++	for _, tc := range cases {
++		t.Run(tc.name, func(t *testing.T) {
++			got := collectProxyFromEnv(func(key string) string {
++				if key == "HTTP_PROXY" {
++					return tc.raw
++				}
++				return ""
++			})
++			if !got.Enabled {
++				t.Fatalf("expected proxy enabled")
++			}
++			if got.Host != tc.wantHost {
++				t.Fatalf("host = %q, want %q", got.Host, tc.wantHost)
++			}
++			if strings.Contains(got.Host, "alice") || strings.Contains(got.Host, "sec%ZZret") || strings.Contains(got.Host, "p@ssword") || strings.Contains(got.Host, "pa[1]ss") {
++				t.Fatalf("proxy credentials leaked in host: %q", got.Host)
++			}
++		})
++	}
 +}
++
++func TestCollectProxyFromScutilOutputIPv6HostPort(t *testing.T) {
++	out := `
++<dictionary> {
++  SOCKSEnable : 1
++  SOCKSProxy : ::1
++  SOCKSPort : 1080
++}`
++	got := collectProxyFromScutilOutput(out)
++	if !got.Enabled || got.Type != "SOCKS" {
++		t.Fatalf("unexpected proxy status: %+v", got)
++	}
++	if got.Host != "[::1]:1080" {
++		t.Fatalf("host = %q, want [::1]:1080", got.Host)
++	}
++}
++
+ func TestCollectProxyFromScutilOutputPAC(t *testing.T) {
+ 	out := `
+ <dictionary> {
 ```
 
 ---
 
-### Incident Patch 3: `3e4ded35` (2026-12-17)
-**Commit Message**: fix(raycast): avoid blank Terminal window on cold start (#2549)
+### Incident Patch 3: `29cc1bd6` (2026-12-20)
+**Commit Message**: fix(log): avoid a shell error when initializing mole.log in a read-only directory (#2550)
 
-Run do script targetCommand before activate in the generated Terminal.app AppleScript so a cold start opens only one Mole window instead of an extra blank shell.
-
-Fixes #2543
+Redirect stderr on the initial best-effort diagnostic log setup in lib/core/log.sh so sourcing it in a read-only log directory does not print a Bash redirection error before the audit warning, and add regression coverage plus I-243.
 
 **File**: `docs/incidents.md` (modified, +1/-0)
 ```diff
-@@ -276,3 +276,4 @@ when it was confirmed by reading the history, otherwise `unknown`.
- | I-239 | 2026-12-16 | `mo uninstall` stranded pkg-installed input methods under `/Library/MoleTrashStaging` when recursive `chown -Rhx` on the staged payload returned `EPERM` on macOS 26, even though moving the bundle into `~/.Trash` only needed ownership of the staging directory itself (#2505) | unknown | e81cdd14 | field | `sudo Trash falls back to staging directory chown when payload chown returns EPERM (#2505)` |
+@@ -277,3 +277,4 @@ when it was confirmed by reading the history, otherwise `unknown`.
  | I-240 | 2026-12-17 | `mole --version` reported Manual through the Homebrew opt alias because bin/mole points to ../libexec/mole | unknown | 19062997 | unit | `mole --version recognizes only a same-prefix Homebrew opt alias` |
  | I-241 | 2026-12-17 | A read-only clean-list.txt stopped `mo clean --dry-run` before the terminal preview | unknown | af12f28a | unit | `mo clean --dry-run keeps the terminal preview when the detailed list is read-only` |
-+| I-242 | 2026-12-17 | Raycast opened a blank shell alongside the Mole window when Terminal was not running (#2543) | unknown | edb0b743 | unit | `Raycast runs the command before activating Terminal on cold start (#2543)` |
+ | I-242 | 2026-12-17 | Raycast opened a blank shell alongside the Mole window when Terminal was not running (#2543) | unknown | 3e4ded35 | unit | `Raycast runs the command before activating Terminal on cold start (#2543)` |
++| I-243 | 2026-12-17 | Loading the logger printed a shell redirection error for mole.log before the audit warning in a read-only log directory | unknown | 37e31723 | unit | `a read-only log directory reports only the audit warning during preview` |
 ```
 
-**File**: `scripts/setup-quick-launchers.sh` (modified, +1/-1)
+**File**: `lib/core/log.sh` (modified, +2/-1)
 ```diff
-@@ -133,8 +133,8 @@ launch_with_app() {
-                 osascript <<APPLESCRIPT
- set targetCommand to "\${MO_BIN_ESCAPED} \${MO_SUBCOMMAND}"
- tell application "Terminal"
--    activate
-     do script targetCommand
-+    activate
- end tell
- APPLESCRIPT
-                 return 0
+@@ -84,7 +84,8 @@ _mole_ensure_private_file() {
+ # Do not eagerly create operations.log before the first write: leaving it
+ # absent after rotation prevents a concurrent startup from recreating a 0-byte
+ # file that another rotating process would move over the .old archive.
+-ensure_user_file "$LOG_FILE"
++# The diagnostic log is best-effort. Audit writes report their own failures.
++ensure_user_file "$LOG_FILE" 2> /dev/null
+ 
+ # ============================================================================
+ # Log Rotation
 ```
 
-**File**: `tests/scripts.bats` (modified, +27/-1)
+**File**: `tests/file_ops_mole_delete.bats` (modified, +21/-0)
 ```diff
-@@ -381,7 +381,7 @@ EOF
-     [ "$status" -eq 0 ]
+@@ -1178,6 +1178,27 @@ EOF
+     grep -Fq "] [clean] SKIPPED $victim (protected)" "$oplog" || { cat "$oplog"; return 1; }
  }
  
--@test "setup-quick-launchers.sh generates Raycast scripts with discoverable metadata" {
-+generate_raycast_scripts() {
-     local fake_bin="$HOME/fake-bin"
-     mkdir -p "$fake_bin"
-     cat > "$fake_bin/mo" <<'EOF'
-@@ -392,6 +392,10 @@ EOF
- 
-     run env HOME="$HOME" TERM="dumb" PATH="$fake_bin:/usr/bin:/bin:/usr/sbin:/sbin" \
-         "$PROJECT_ROOT/scripts/setup-quick-launchers.sh"
-+}
++@test "a read-only log directory reports only the audit warning during preview" {
++    local preview_home="$SANDBOX/preview-home"
++    local logs="$preview_home/Library/Logs/mole"
++    mkdir -p "$logs"
++    chmod 0500 "$logs"
 +
-+@test "setup-quick-launchers.sh generates Raycast scripts with discoverable metadata" {
-+    generate_raycast_scripts
-     [ "$status" -eq 0 ]
-     [[ "$output" == *"Raycast: Mole Clean | Alfred keyword: clean"* ]] || return 1
-     [[ "$output" == *"Raycast: Mole Status | Alfred keyword: status"* ]] || return 1
-@@ -434,6 +438,28 @@ EOF
-     [ "$status" -eq 0 ]
- }
- 
-+@test "Raycast runs the command before activating Terminal on cold start (#2543)" {
-+    generate_raycast_scripts
-+    [ "$status" -eq 0 ]
-+    local fake_bin="$HOME/fake-bin"
-+    cat > "$fake_bin/osascript" <<'EOF'
-+#!/bin/bash
-+cat >> "$HOME/terminal.applescript"
++    run env HOME="$preview_home" MOLE_DRY_RUN=1 MO_NO_OPLOG=0 /bin/bash --noprofile --norc <<EOF
++$(prelude)
++log_operation_session_start clean
++log_operation clean SKIPPED /tmp/preview
++log_operation_session_end clean 0 0
 +EOF
-+    chmod +x "$fake_bin/osascript"
 +
-+    run env TERM=dumb MO_LAUNCHER_APP=Terminal PATH="$fake_bin:/usr/bin:/bin" \
-+        "$HOME/Library/Application Support/Raycast/script-commands/mole-status.sh"
-+    [ "$status" -eq 0 ]
-+    run cat "$HOME/terminal.applescript"
-+    [ "$status" -eq 0 ]
-+    [ "$output" = "set targetCommand to \"$fake_bin/mo status\"
-+tell application \"Terminal\"
-+    do script targetCommand
-+    activate
-+end tell" ]
++    chmod 0700 "$logs"
++    [ "$status" -eq 0 ] || { echo "$output"; return 1; }
++    [ "${#lines[@]}" -eq 1 ] || { echo "$output"; return 1; }
++    [[ "$output" == *"audit log unavailable"*"operations.log"* ]] || return 1
++    [ ! -e "$logs/mole.log" ]
++    [ ! -e "$logs/operations.log" ]
 +}
 +
- @test "install.sh supports dev branch installs" {
-     run env PROJECT_ROOT="$PROJECT_ROOT" /bin/bash --noprofile --norc <<'EOF'
- set -euo pipefail
+ @test "an unwritable operations.log warns once instead of failing silently" {
+     local oplog_home="$SANDBOX/readonly-oplog-home"
+     mkdir -p "$oplog_home/Library/Logs/mole"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2549** (2026-12-17): fix(raycast): avoid an extra Terminal window on cold start (@r266-tech)
-- **PR #2547** (2026-12-17): fix(clean): keep dry-run output when the preview list is read-only (@Yuxin-Qiao)
-- **PR #2546** (2026-12-17): test(analyze): cover resize and Ctrl+C during a live scan (@Yuxin-Qiao)
-- **PR #2545** (2026-12-17): fix(cli): identify Homebrew opt aliases in version output (@Yuxin-Qiao)
-- **PR #2544** (2026-12-17): chore(release): flag skill version changes for distribution review (@Yuxin-Qiao)
-- **PR #2542** (2026-12-17): fix(install): abort Windows setup when a tool checksum mismatches (@Yuxin-Qiao)
+- **PR #2580** (2026-12-20): test(core): reject directory swaps after sizing before deletion (@Yuxin-Qiao)
+- **PR #2579** (2026-12-20): fix(core): restore shell glob options after cache probes (@Yuxin-Qiao)
+- **PR #2578** (2026-12-20): fix(check): include nested library scripts in shell checks (@Yuxin-Qiao)
+- **PR #2577** (2026-12-20): fix(status): keep proxy credentials out of status output and bracket IPv6 hosts (@rodrigomcps)
+- **PR #2576** (2026-12-20): test(clean): exercise real preview guards for user caches (@Yuxin-Qiao)
+- **PR #2575** (2026-12-20): fix(clean): preserve trailing newlines in active agent version paths (@Yuxin-Qiao)
 
 ---
 
@@ -2548,31 +2520,84 @@ Fixes #2543
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. uninstall): skip unreadable APFS Backup-role volumes in sibling scan
+## X. core): restore shell glob options after cache probes
 
 **RULE**:
-When implementing operations in `.claude/rules/uninstall.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tw93/Mole. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `lib/core/file_ops.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tw93/Mole. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `13b09a83`: uninstall): skip unreadable APFS Backup-role volumes in sibling scan. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `aed6343c`: core): restore shell glob options after cache probes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Shell data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/uninstall.md`.
+Subsystems managing Shell data structures, boundary deserialization, API parsing, or resource lifecycles matching `lib/core/file_ops.sh`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```shell
 // Verified production-grade fix pattern:
-  - Volume discovery excludes the exact `com.apple.TimeMachine.localsnapshots` directory only when both it and the volume root are real root-owned directories on the same device, a mount point that the mount table lists as smbfs, nfs, afpfs or webdav and that a bounded lstat reports as ENOENT (a share whose server is gone, such as a stopped Parallels VM's drive), and an unreadable mounted APFS volume whose `/usr/sbin/diskutil apfs list` role is `(Backup)` with an exact `Mount Point:` match (loaded lazily once per scan only when an unreadable mounted volume is encountered, #2527); a mounted disk with that name, a `Snapshot Mount Point`, a non-Backup role, unverified metadata, an unknown mount table or failed `diskutil` probe, a slow or reconnecting share, any other lstat error, an unlistable volumes root, and every other unreadable volume remain in scope. Locked by `APFS Backup volume predicate skips only unreadable Backup-role mount points (#2527)` and `same-bundle scan skips unreadable APFS Backup volume while keeping non-Backup volumes fail-closed (#2527)` in `tests/uninstall.bats`.
+# Populate the caller's local cache_candidates without letting GLOBIGNORE
+# hide an active transfer or database. Restoring a nonempty GLOBIGNORE can
+# itself enable dotglob, so restore the options outside this variable scope.
+_mole_expand_cache_candidates() {
+    local GLOBIGNORE="" || return 2
+    shopt -u failglob
+    case "$1" in
+        updater) cache_candidates=("$2"/temp-* "$2"/*-temp-*) ;;
+        sqlite)
+            shopt -s dotglob
+            cache_candidates=("$2"/*)
+            ;;
+    esac
+}
+
+_mole_collect_cache_candidates() {
+    local had_dotglob=false had_failglob=false rc=0
+    if shopt -q dotglob; then had_dotglob=true; fi
+    if shopt -q failglob; then had_failglob=true; fi
+    _mole_expand_cache_candidates "$1" "$2" || rc=$?
+    if [[ "$had_dotglob" == true ]]; then shopt -s dotglob; else shopt -u dotglob; fi
+    if [[ "$had_failglob" == true ]]; then shopt -s failglob; fi
+    return "$rc"
+}
+
+    local -a cache_candidates=()
+    _mole_collect_cache_candidates updater "$pending_dir" || return $?
+    if [[ ${#cache_candidates[@]} -gt 0 ]]; then
+        for candidate in "${cache_candidates[@]}"; do
+        local -a cache_candidates=()
+        local glob_rc=0
+       
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```shell
 // Induced defect failure mode:
-  - Volume discovery excludes the exact `com.apple.TimeMachine.localsnapshots` directory only when both it and the volume root are real root-owned directories on the same device, and a mount point that the mount table lists as smbfs, nfs, afpfs or webdav and that a bounded lstat reports as ENOENT (a share whose server is gone, such as a stopped Parallels VM's drive); a mounted disk with that name, unverified metadata, an unknown mount table, a slow or reconnecting share, any other lstat error, an unlistable volumes root, and every other unreadable volume remain in scope.
+    # Shadow GLOBIGNORE and turn off failglob so caller shell state cannot hide
+    # in-flight temp-* files or abort an empty pending/ directory.
+    local GLOBIGNORE=""
+    local restore_failglob=false
+    if shopt -q failglob; then
+        restore_failglob=true
+        shopt -u failglob
+    fi
+    # Broad *-temp-* glob avoids a shfmt v3.13 parser quirk on [0-9]* inside
+    # arrays; the regex check below narrows to <n>-temp-* and temp-*.
+    local -a raw_candidates=("$pending_dir"/temp-* "$pending_dir"/*-temp-*)
+    if [[ "$restore_failglob" == "true" ]]; then
+        shopt -s failglob
+    fi
+    if [[ ${#raw_candidates[@]} -gt 0 ]]; then
+        for candidate in "${raw_candidates[@]}"; do
+        # A caller's GLOBIGNORE would silently hide database files from this
+        # glob, which reads as "no SQLite here" and unblocks the delete. Shadow
+        # it with an empty local: bash restores the caller's value AND its
+        # attributes on return, so no manual save, `declare -p` parsing, or
+        # export-state replay is needed. An empty GLOBIGNORE also turns off the
+        # dotglob that bash auto-enables for a non-empty one, so dotglob is set
+        # explicitly below and
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `13b09a83` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `aed6343c` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

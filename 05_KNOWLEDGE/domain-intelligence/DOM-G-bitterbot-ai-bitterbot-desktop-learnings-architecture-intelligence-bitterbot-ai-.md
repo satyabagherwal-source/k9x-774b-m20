@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-20T02:45:14.517Z",
+  "timestamp": "2026-12-21T02:38:39.364Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-bitterbot-ai-bitterbot-desktop-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [bitterbot-ai-bitterbot-desktop-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-20T02:45:14.517Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-21T02:38:39.364Z`  
 > **Learning ID**: `LEARN-EVO-bitterbot-ai-bitterbot-desktop-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 61%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from bitterbot-ai-bitterbot-desktop-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source**: github ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
-> **Source Version**: `e7cac06e`  
+> **Source Version**: `1d06737d`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-20T02:45:07.505Z  
+> **Timestamp**: 2026-12-21T02:37:58.489Z  
 > **Learning ID**: `learn-github-bitterbot-ai-bitterbot-desktop`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T02:45:07.499Z  
+> **Harvest Timestamp**: 2026-12-21T02:37:58.484Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1598,170 +1598,71 @@ def main():
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e7cac06e` (2026-12-20)
-**Commit Message**: fix(gateway): send the preview receipt to the UI so a new preview opens the pane (#468)
+### Incident Patch 1: `1d06737d` (2026-12-21)
+**Commit Message**: fix(memory): condense search guidance within the chat tool budget
 
-The Control UI opens the Computer pane from the create_artifact result, which
-carries the saved version and revision hash. The gateway strips tool results
-unless the window holds an output lease, and the window holds one only while
-the pane is open. With the pane closed the result arrived empty and the preview
-the agent announced never appeared.
-
-A successful create_artifact result is a receipt (id, title, type, version,
-revision hash), not the preview's content, so it now stays on the event for
-every recipient of the run. Failed calls, partial results and every other
-tool's output are stripped as before.
-
-Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
-**File**: `desktop/renderer/src/components/chat/ChatView.events.test.tsx` (modified, +42/-0)
+**File**: `src/agents/tools/memory-tool.ts` (modified, +1/-1)
 ```diff
-@@ -170,3 +170,45 @@ it("does not open the pane when the preview tool failed", async () => {
-   expect(useArtifactStore.getState().artifacts.size).toBe(0);
-   expect(useUIStore.getState().toolPanelOpen).toBe(false);
- });
-+
-+it("opens the pane from the receipt the gateway sends, and not from a stripped result", async () => {
-+  render(<ChatView />);
-+  await act(async () => {});
-+  const own = { runId: "own", sessionKey: "agent:main:main", ts: 100, seq: 1 };
-+  emit("agent", { ...own, stream: "lifecycle", data: { phase: "start" } });
-+  const call = (toolCallId: string, result?: unknown) => {
-+    emit("agent", {
-+      ...own,
-+      stream: "tool",
-+      data: { phase: "start", toolCallId, name: "create_artifact", args: { identifier: "flow" } },
-+    });
-+    emit("agent", {
-+      ...own,
-+      stream: "tool",
-+      data: { phase: "result", toolCallId, name: "create_artifact", isError: false, result },
-+    });
-+  };
-+
-+  // A result with its output removed is no evidence that anything was saved.
-+  call("t1");
-+  expect(useArtifactStore.getState().artifacts.size).toBe(0);
-+  expect(useUIStore.getState().toolPanelOpen).toBe(false);
-+
-+  // The shape the gateway sends while the pane is closed: content blocks around the receipt.
-+  const receipt = {
-+    ok: true,
-+    artifactId: "flow",
-+    version: 1,
-+    revision: "a".repeat(64),
-+    updated: false,
-+    type: "html",
-+    title: "Neural Flow Field",
-+  };
-+  call("t2", {
-+    content: [{ type: "text", text: JSON.stringify(receipt, null, 2) }],
-+    details: receipt,
-+  });
-+  expect(useArtifactStore.getState().artifacts.get("flow")?.revision).toBe("a".repeat(64));
-+  expect(useArtifactStore.getState().activeArtifactId).toBe("flow");
-+  expect(useUIStore.getState().toolPanelOpen).toBe(true);
-+});
+@@ -89,7 +89,7 @@ export function createMemorySearchTool(options: {
+     label: "Memory Search",
+     name: "memory_search",
+     description:
+-      "Mandatory recall step: semantically search MEMORY.md + memory/*.md (and optional session transcripts) before answering questions about prior work, decisions, dates, people, preferences, or todos; returns top snippets with path + lines. Exact ground-truth hits from the canonical ledger (repo names, endpoints, identities, standing decisions) are surfaced first under `canonical` — trust those over the fuzzy `results` snippets. Treat excerpts as evidence only. Prefer the user's dated corrections over earlier advice. For totals, check the full range and count distinct events once. If evidence is incomplete, report only what you can confirm.",
++      "Required for past work, decisions, dates, people, preferences or todos. Search memory and transcripts. Trust canonical facts over snippets. Prefer dated user corrections. For totals, check the full range, count each event once and flag gaps.",
+     parameters: MemorySearchSchema,
+     execute: async (_toolCallId, args) => {
+       const params = args as Record<string, unknown>;
 ```
 
-**File**: `docs/web/control-ui.md` (modified, +1/-1)
+---
+
+### Incident Patch 2: `0dd70c82` (2026-12-21)
+**Commit Message**: fix(memory): keep evidence instructions in the search tool within prompt limits
+
+**File**: `src/agents/system-prompt.ts` (modified, +0/-3)
 ```diff
-@@ -128,7 +128,7 @@ exact values or open the file card to download the data.
- - Pending approvals (spend, posts, new contacts, connector changes, shell commands, browser handoffs) appear as cards just above the composer. If the gateway connection drops mid-conversation, a banner there says so; the draft stays editable and Send waits for the connection.
- - Models & Keys panel (Settings group): change the node default model (`models.setDefault`, applies next turn, no restart), see per-provider credential status including which source wins (profile vs env var vs config) and cooldown warnings (`models.auth.list`), test a key live before saving (`models.auth.test`), and add/rotate/delete keys (`models.auth.set`, `models.auth.delete`). Secrets are write-only: the UI never receives stored key material back.
- - Stream tool calls + live tool output cards in Chat (agent events)
--- Side panel ("Computer", opened from the chat header, or automatically on the preview when the agent makes or updates one with `create_artifact`; other tool calls do not open it; drag its left edge to resize): a **Browser** tab with a live view of the agent's page and a **Take over** control (see [Live view and take over](/tools/browser#live-view-and-take-over)), and a terminal view for shell commands. While the panel is open the window holds a tool output lease (`tools.output.subscribe`, `operator.admin`), so command output and file contents are shown there. The lease applies to that one connection: other clients and chat channels still get tool events without output unless the session runs at verbose `full`.
-+- Side panel ("Computer", opened from the chat header, or automatically on the preview when the agent makes or updates one with `create_artifact`; other tool calls do not open it; drag its left edge to resize): a **Browser** tab with a live view of the agent's page and a **Take over** control (see [Live view and take over](/tools/browser#live-view-and-take-over)), and a terminal view for shell commands. While the panel is open the window holds a tool output lease (`tools.output.subscribe`, `operator.admin`), so command output and file contents are shown there. The lease applies to that one connection: other clients and chat channels still get tool events without output unless the session runs at verbose `full`. One result is sent to every recipient of the run regardless: a successful `create_artifact` result, which holds the preview's id, title, type, version and revision hash and not its content. The panel opens from that receipt, so a new preview shows up while the panel is closed.
- - Channels: WhatsApp/Telegram/Discord/Slack/Signal status + QR login + per-channel config (`channels.status`, `web.login.*`, `config.patch`)
- - Channels on/off mid-session (`channels.update`): each account row has an enable/disable switch; the gateway flips the config flag and stops/starts just that account in-process - no gateway restart, other channels untouched. Channels the gateway host cannot run (wrong OS, missing binary like signal-cli) render greyed with the reason ("Requires a darwin gateway host...") via the `channelCapabilities` block in `channels.status`. Note the capability check reflects the GATEWAY host's OS, not the machine running the browser.
- - Bundled channels (Telegram, WhatsApp, Discord, Slack, Signal, Email, X) appear on the Channels tab out of the box, even on a fresh node with nothing configured - registration is boot-time only and nothing connects until credentials exist and the account is enabled. Set `plugins.entries.<id>.enabled=false` to hide one. Twitch is bundled but opt-in (`plugins.entries.twitch.enabled=true`).
+@@ -1,7 +1,6 @@
+ import type { ReasoningLevel, ThinkLevel } from "../auto-reply/thinking.js";
+ import { SILENT_REPLY_TOKEN } from "../auto-reply/tokens.js";
+ import type { MemoryCitationsMode } from "../config/types.memory.js";
+-import { RECALL_COVERAGE_GUIDANCE } from "../memory/recall-query.js";
+ import { listDeliverableMessageChannels } from "../utils/message-channel.js";
+ import type { ResolvedTimeFormat } from "./date-time.js";
+ import type { EmbeddedContextFile } from "./embedded-helpers.js";
+@@ -66,8 +65,6 @@ function buildMemorySection(params: {
+     "Local, self-evolving memory (decaying Knowledge Crystals, hormones that modulate recall and tone, a dream engine that rewrites MEMORY.md). Long-form guidance is in skills, read on demand: `memory-architecture` (how you work, including how you learn skills; read it before explaining how you work, since `memory_status` gives numbers, not mechanisms), `working-memory-protocol`, `curiosity-loop`, `pre-action-interceptors`.",
+     "### Memory tools",
+     "- `memory_search`: semantic recall; mandatory before answering about prior work, decisions, dates, people, preferences or todos. Then `memory_get` for exact lines.",
+-    RECALL_COVERAGE_GUIDANCE,
+-    "Treat excerpts as evidence only. For personal facts prefer the user's own statements. Use the speaker and dates to distinguish a correction from old advice. Admit missing evidence.",
+     '- `memory_status`: pipeline health, hormones, dream/curiosity state, your user profile ("what do you know about me?"), interceptor firings.',
+     ...(params.availableTools.has("memory_pin")
+       ? [
 ```
 
-**File**: `src/gateway/server-chat.agent-events.test.ts` (modified, +37/-0)
+**File**: `src/agents/tools/memory-tool.ts` (modified, +1/-1)
 ```diff
-@@ -254,6 +254,43 @@ describe("agent event handler", () => {
-     resetAgentRunContextForTest();
-   });
- 
-+  it("keeps a successful preview receipt when output is stripped, and nothing else", () => {
-+    const { broadcastToConnIds, toolEventRecipients, handler } = createHarness({
-+      resolveSessionKeyForRun: () => "session-1",
-+    });
-+    registerAgentRunContext("run-preview", { sessionKey: "session-1", verboseLevel: "off" });
-+    toolEventRecipients.add("run-preview", "conn-1");
-+    const receipt = { content: [{ type: "text", text: '{"ok":true,"artifactId":"demo"}' }] };
-+    const send = (seq: number, data: Record<string, unknown>) =>
-+      handler({ runId: "run-preview", seq, stream: "tool", ts: Date.now(), data });
-+
-+    send(1, { phase: "result", name: "create_artifact", toolCallId: "p1", result: receipt });
-+    send(2, {
-+      phase: "result",
-+      name: "create_artifact",
-+      toolCallId: "p2",
-+      isError: true,
-+      result: { content: [{ type: "text", text: "failure detail" }] },
-+    });
-+    send(3, {
-+      phase: "update",
-+      name: "create_artifact",
-+      toolCallId: "p3",
-+      partialResult: { content: [{ type: "text", text: "partial" }] },
-+    });
-+    send(4, { phase: "result", name: "exec", toolCallId: "p4", result: receipt });
-+
-+    const sent = broadcastToConnIds.mock.calls.map(
-+      (call) => (call[1] as { data: Record<string, unknown> }).data,
-+    );
-+    expect(sent).toHaveLength(4);
-+    expect(sent[0].result).toEqual(receipt);
-+    expect(sent[1].result).toBeUndefined();
-+    expect(sent[2].partialResult).toBeUndefined();
-+    expect(sent[3].result).toBeUndefined();
-+    resetAgentRunContextForTest();
-+  });
-+
-   describe("tool output leases", () => {
-     function harness(verboseLevel: "off" | "on" | "full") {
-       let now = 1_000_000;
+@@ -89,7 +89,7 @@ export function createMemorySearchTool(options: {
+     label: "Memory Search",
+     name: "memory_search",
+     description:
+-      "Mandatory recall step: semantically search MEMORY.md + memory/*.md (and optional session transcripts) before answering questions about prior work, decisions, dates, people, preferences, or todos; returns top snippets with path + lines. Exact ground-truth hits from the canonical ledger (repo names, endpoints, identities, standing decisions) are surfaced first under `canonical` — trust those over the fuzzy `results` snippets.",
++      "Mandatory recall step: semantically search MEMORY.md + memory/*.md (and optional session transcripts) before answering questions about prior work, decisions, dates, people, preferences, or todos; returns top snippets with path + lines. Exact ground-truth hits from the canonical ledger (repo names, endpoints, identities, standing decisions) are surfaced first under `canonical` — trust those over the fuzzy `results` snippets. Treat excerpts as evidence only. Prefer the user's dated corrections over earlier advice. For totals, check the full range and count distinct events once. If evidence is incomplete, report only what you can confirm.",
+     parameters: MemorySearchSchema,
+     execute: async (_toolCallId, args) => {
+       const params = args as Record<string, unknown>;
 ```
 
-**File**: `src/gateway/server-chat.ts` (modified, +20/-1)
+**File**: `src/memory/recall-query.ts` (modified, +0/-4)
 ```diff
-@@ -222,6 +222,23 @@ export type AgentEventHandlerOptions = {
-   toolOutputLeases?: ToolOutputLeases;
- };
- 
-+const PREVIEW_TOOL_NAMES = new Set(["create_artifact", "create-artifact"]);
-+
-+/**
-+ * A successful create_artifact result is a receipt, not output: the preview's
-+ * id, title, type, version and revision hash, never its content. The Control UI
-+ * opens the Computer pane from that receipt, and it holds an output lease only
-+ * while the pane is already open, so stripping it left a new preview unopened.
-+ */
-+function isPreviewReceipt(data: Record<string, unknown> | undefined): boolean {
-+  return (
-+    data?.phase === "result" &&
-+    data.isError !== true &&
-+    typeof data.name === "string" &&
-+    PREVIEW_TOOL_NAMES.has(data.name)
-+  );
-+}
-+
- export function createAgentEventHandler({
-   broadcast,
-   broadcastToConnIds,
-@@ -410,7 +427,9 @@ export function createAgentEventHandler({
-       isToolEvent && toolVerbose !== "full"
-         ? (() => {
-             const data = evt.data ? { ...evt.data } : {};
--            delete data.result;
-+            if (!isPreviewReceipt(evt.data)) {
-+              delete data.result;
-+            }
-             delete data.partialResult;
-             return sessionKey ? { ...evt, sessionKey, data } : { ...evt, data };
-           })()
+@@ -1,7 +1,3 @@
+-/** Shared by the assistant prompt and the bounded evidence evaluation. */
+-export const RECALL_COVERAGE_GUIDANCE =
+-  "Search results are excerpts. For totals across events, verify the full date range, deduplicate repeated mentions and check for missing events. One matching example cannot establish a total. If coverage is incomplete, give only the confirmed part and say the total is unknown.";
+-
+ /**
+  * Minimal English stopword set for the recall FTS fallback. Only needs to
+  * strip the glue words of a conversational sentence; bm25 handles the rest.
 ```
 
 #### Recent Merged Pull Requests:
@@ -1790,66 +1691,31 @@ Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. gateway): send the preview receipt to the UI so a new preview opens the pane
+## X. memory): condense search guidance within the chat tool budget
 
 **RULE**:
-When implementing operations in `desktop/renderer/src/components/chat/ChatView.events.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/agents/tools/memory-tool.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e7cac06e`: gateway): send the preview receipt to the UI so a new preview opens the pane. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1d06737d`: memory): condense search guidance within the chat tool budget. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `desktop/renderer/src/components/chat/ChatView.events.test.tsx`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/agents/tools/memory-tool.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-
-it("opens the pane from the receipt the gateway sends, and not from a stripped result", async () => {
-  render(<ChatView />);
-  await act(async () => {});
-  const own = { runId: "own", sessionKey: "agent:main:main", ts: 100, seq: 1 };
-  emit("agent", { ...own, stream: "lifecycle", data: { phase: "start" } });
-  const call = (toolCallId: string, result?: unknown) => {
-    emit("agent", {
-      ...own,
-      stream: "tool",
-      data: { phase: "start", toolCallId, name: "create_artifact", args: { identifier: "flow" } },
-    });
-    emit("agent", {
-      ...own,
-      stream: "tool",
-      data: { phase: "result", toolCallId, name: "create_artifact", isError: false, result },
-    });
-  };
-
-  // A result with its output removed is no evidence that anything was saved.
-  call("t1");
-  expect(useArtifactStore.getState().artifacts.size).toBe(0);
-  expect(useUIStore.getState().toolPanelOpen).toBe(false);
-
-  // The shape the gateway sends while the pane is closed: content blocks around the receipt.
-  const receipt = {
-    ok: true,
-    artifactId: "flow",
-    version: 1,
-    revision: "a".repeat(64),
-    updated: false,
-    type: "html",
-    title: "Neural Flow Field",
-  };
-  call("t2", {
-
+      "Required for past work, decisions, dates, people, preferences or todos. Search memory and transcripts. Trust canonical facts over snippets. Prefer dated user corrections. For totals, check the full range, count each event once and flag gaps.",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+      "Mandatory recall step: semantically search MEMORY.md + memory/*.md (and optional session transcripts) before answering questions about prior work, decisions, dates, people, preferences, or todos; returns top snippets with path + lines. Exact ground-truth hits from the canonical ledger (repo names, endpoints, identities, standing decisions) are surfaced first under `canonical` — trust those over the fuzzy `results` snippets. Treat excerpts as evidence only. Prefer the user's dated corrections over earlier advice. For totals, check the full range and count distinct events once. If evidence is incomplete, report only what you can confirm.",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e7cac06e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1d06737d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -2303,10 +2303,10 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "sourceVersion": "b652923a",
+    "sourceVersion": "1d06737d",
     "license": "MIT",
-    "contentHash": "f297b49d5ff17cabaf9527c533c72acf414f0e44cde5fe69c99b6f5f15ba8d63",
-    "lastHarvestedAt": "2026-12-21T01:49:23.186Z",
+    "contentHash": "7f74c71e53ebfabc742ee5096c70f8e60dfcedb1836809945867901eedf94a2c",
+    "lastHarvestedAt": "2026-12-21T02:38:00.024Z",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop"
   },
   "adobe-react-spectrum": {
@@ -6253,10 +6253,10 @@
     "repository": "envoyproxy/envoy",
     "platform": "github",
     "sourceUrl": "https://github.com/envoyproxy/envoy",
-    "sourceVersion": "1d2c493b",
+    "sourceVersion": "b3144e3d",
     "license": "Apache-2.0",
-    "contentHash": "d491df0efa1b473864bf25b8479ce0d56eb90c6ca6254d29baf110b72367bd0e",
-    "lastHarvestedAt": "2026-12-19T22:29:21.681Z",
+    "contentHash": "805ee368ce67aa16087f98e2244dd0eba8008a99c233be45ae0e7aed57a79be9",
+    "lastHarvestedAt": "2026-12-21T02:37:53.149Z",
     "learningId": "learn-github-envoyproxy-envoy"
   },
   "tursodatabase-limbo": {
@@ -7373,10 +7373,10 @@
     "repository": "tw93/Mole",
     "platform": "github",
     "sourceUrl": "https://github.com/tw93/Mole",
-    "sourceVersion": "c6ce40ae",
+    "sourceVersion": "659bfd3d",
     "license": "GPL-3.0",
-    "contentHash": "e73fbae722cb44bd59e681a2a446205afb219d9d692efbb4feba8be442b7b65a",
-    "lastHarvestedAt": "2026-12-17T16:31:50.889Z",
+    "contentHash": "41fb345f9f985816aeccf98b8af0468e3755fa1047b5deea44562c44b8a6bcdf",
+    "lastHarvestedAt": "2026-12-21T02:37:50.527Z",
     "learningId": "learn-github-tw93-mole"
   },
   "siderolabs-talos": {

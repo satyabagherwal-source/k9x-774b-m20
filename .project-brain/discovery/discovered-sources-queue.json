@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-21T02:02:37.088Z",
+  "updated_at": "2026-12-21T02:38:05.008Z",
   "stats": {
-    "total_discovered": 20957,
-    "approved_pending_harvest": 19940,
+    "total_discovered": 20961,
+    "approved_pending_harvest": 19942,
     "harvested_count": 0,
-    "rejected_count": 1017,
+    "rejected_count": 1019,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19906,
+      "COMMUNITY_AND_EXPERT": 19910,
       "OFFICIAL_DOCUMENTATION": 608,
       "STANDARDS_AND_SPECIFICATIONS": 247,
       "ENGINEERING_BLOGS": 12,
@@ -453965,6 +453965,80 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-arrow-learnings.md",
         "fileName": "apache-arrow-learnings.md"
+      }
+    },
+    "SRC-0326BFB68327": {
+      "id": "SRC-0326BFB68327",
+      "url": "https://github.com/tw93/Mole/blob/main/SECURITY.md",
+      "title": "https://github.com/tw93/Mole/blob/main/SECURITY.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T02:38:04.280Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tw93-mole-learnings.md",
+        "fileName": "tw93-mole-learnings.md"
+      }
+    },
+    "SRC-80595A069E77": {
+      "id": "SRC-80595A069E77",
+      "url": "http://alice:sec%ZZret@proxy.corp.local:8080/path",
+      "title": "http://alice:sec%ZZret@proxy.corp.local:8080/path",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-21T02:38:04.642Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tw93-mole-learnings.md",
+        "fileName": "tw93-mole-learnings.md"
+      }
+    },
+    "SRC-849F3314612C": {
+      "id": "SRC-849F3314612C",
+      "url": "https://alice:p%40ssword@proxy.corp.local:8443/",
+      "title": "https://alice:p%40ssword@proxy.corp.local:8443/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T02:38:04.809Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tw93-mole-learnings.md",
+        "fileName": "tw93-mole-learnings.md"
+      }
+    },
+    "SRC-2C9BD055BF32": {
+      "id": "SRC-2C9BD055BF32",
+      "url": "http://alice:sec%ZZret@",
+      "title": "http://alice:sec%ZZret@",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-21T02:38:05.008Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tw93-mole-learnings.md",
+        "fileName": "tw93-mole-learnings.md"
       }
     }
   }

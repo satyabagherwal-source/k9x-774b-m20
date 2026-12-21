@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-18T19:13:08.442Z",
+  "timestamp": "2026-12-21T02:38:07.118Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-envoyproxy-envoy-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [envoyproxy-envoy-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-18T19:13:08.442Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-21T02:38:07.118Z`  
 > **Learning ID**: `LEARN-EVO-envoyproxy-envoy-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md`  
 > **Source**: github ([https://github.com/envoyproxy/envoy](https://github.com/envoyproxy/envoy))  
-> **Source Version**: `04e8114e`  
+> **Source Version**: `b3144e3d`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T19:12:56.967Z  
+> **Timestamp**: 2026-12-21T02:37:51.631Z  
 > **Learning ID**: `learn-github-envoyproxy-envoy`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/envoyproxy/envoy](https://github.com/envoyproxy/envoy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T19:12:56.960Z  
+> **Harvest Timestamp**: 2026-12-21T02:37:51.626Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Cloud-native high-performance edge/middle/service proxy
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: Cargo.toml, go.mod, README.md
-- **Stars / Engagement**: 29405 stars
+- **Stars / Engagement**: 29414 stars
 
 ---
 
@@ -1074,760 +1074,934 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e2598550` (2026-12-18)
-**Commit Message**: tcp_proxy: fix double counting of tunnel bytes (#48644)
+### Incident Patch 1: `b3144e3d` (2026-12-20)
+**Commit Message**: ext_proc: keep a request that the HTTP service client starts from a reply callback (#50104)
 
-fixes: https://github.com/envoyproxy/envoy/issues/48643
+Commit Message: ext_proc: keep a request that the HTTP service client
+starts from a reply callback
+Additional Description:
+`ExtProcHttpClient` (used when `http_service` is configured) cleared
+`callbacks_` and `active_request_` in `onSuccess()` and `onError()` only
+after `callbacks_->onComplete()` / `onError()` had returned. That
+callback can send the next request on the same client before it returns.
+With the default processing mode, the reply to the request headers
+message lets the stream continue. If the route then answers locally (a
+`direct_response` route, for example), the router's local reply calls
+`Filter::encodeHeaders()` on the same call stack, and that calls
+`sendRequest()` for the response headers message. `sendRequest()` stores
+the new request in `active_request_` and sets `callbacks_`, and the
+outer `onSuccess()` then sets both to `nullptr`.
 
-Relevant filter config (`connect` is an HTTP/1.1 upstream):
+Two things go wrong:
+- The reply to the new request is dropped because `callbacks_` is null,
+so the stream waits for `message_timeout` and the client gets a 504.
+- `Filter::onDestroy()` calls `cancel()`, which finds no
+`active_request_`, s
 
-```yaml
-name: envoy.filters.network.tcp_proxy
-typed_config:
-  "@type": type.googleapis.com/envoy.extensions.filters.network.tcp_proxy.v3.TcpProxy
-  stat_prefix: tcp
-  cluster: connect
-  tunneling_config:
-    hostname: database.example:1433
-  access_log:
-    - name: envoy.access_loggers.stdout
-      typed_config:
-        "@type": type.googleapis.com/envoy.extensions.access_loggers.stream.v3.StdoutAccessLog
-        log_format:
-          json_format:
-            upstream_sent: "%UPSTREAM_WIRE_BYTES_SENT%"
-            upstream_received: "%UPSTREAM_WIRE_BYTES_RECEIVED%"
-            downstream_received: "%DOWNSTREAM_WIRE_BYTES_RECEIVED%"
-            downstream_sent: "%DOWNSTREAM_WIRE_BYTES_SENT%"
+**File**: `changelogs/current/bug_fixes/ext_proc__http-service-reentrant-request.rst` (added, +8/-0)
+```diff
+@@ -0,0 +1,8 @@
++Fixed the :ref:`external processing filter <config_http_filters_ext_proc>` configured with
++:ref:`http_service <envoy_v3_api_field_extensions.filters.http.ext_proc.v3.ExternalProcessor.http_service>`
++losing track of a request to the side service that was sent while the reply to the previous request
++was being handled, for example the response headers message of a local reply sent while handling
++the request headers reply. The reply to that request was dropped, so the stream waited for
++:ref:`message_timeout <envoy_v3_api_field_extensions.filters.http.ext_proc.v3.ExternalProcessor.message_timeout>`,
++and the request was not cancelled when the stream was destroyed, so its completion called into the
++destroyed HTTP client.
 ```
 
-[Reproducer](https://github.com/AntonKanug/connect-double-count): **100
-payload bytes each way**, plus **71 request-header bytes** and **39
-response-header bytes**.
-
-| Counter | Envoy 1.40.0 | With this fix (matches expected) |
-|---|---:|---:|
-| `upstream_sent` | 271 | 171 |
-| `upstream_received` | 239 | 139 |
-| `downs
-
-**File**: `changelogs/current/bug_fixes/tcp_proxy__tunnel-byte-accounting.rst` (added, +2/-0)
+**File**: `source/extensions/filters/http/ext_proc/http_client/http_client_impl.cc` (modified, +21/-9)
 ```diff
-@@ -0,0 +1,2 @@
-+Fixed double counting of upstream wire bytes for TCP-over-HTTP tunnels. The HTTP codec now owns
-+upstream byte accounting, including buffered early data, while raw TCP accounting is unchanged.
-```
-
-**File**: `envoy/tcp/upstream.h` (modified, +8/-0)
-```diff
-@@ -146,6 +146,14 @@ class GenericUpstream : public Event::DeferredDeletable {
-    */
-   virtual void encodeData(Buffer::Instance& data, bool end_stream) PURE;
- 
-+  /**
-+   * Whether the upstream updates the upstream bytes meter in the downstream StreamInfo.
-+   * Implementations returning true must account for both sent and received bytes in that meter.
-+   * The TCP proxy will then only update its downstream bytes meter. Implementations returning
-+   * false rely on the TCP proxy to account for upstream payload bytes.
-+   */
-+  virtual bool accountsForUpstreamBytes() const { return false; }
-+
-   /**
-    * Adds a callback to be called when the data is sent to the kernel.
-    * @param cb supplies the callback to be called
-```
-
-**File**: `source/common/tcp_proxy/tcp_proxy.cc` (modified, +8/-3)
-```diff
-@@ -952,6 +952,7 @@ void Filter::onGenericPoolReady(StreamInfo::StreamInfo* info,
-         upstream_timing.upstream_connect_complete_;
+@@ -98,9 +98,15 @@ void ExtProcHttpClient::onSuccess(const Http::AsyncClient::Request&,
+         return;
+       }
+       if (callbacks_) {
+-        callbacks_->onComplete(response_msg);
+-        callbacks_ = nullptr;
+-        active_request_ = nullptr;
++        // The callback may send the next request on this client before it returns, for example
++        // when the filter encodes a local reply on the same call stack. Clear callbacks_ and
++        // active_request_ before the call, so that the new request is tracked and so that
++        // sendRequest() or cancel() does not cancel the request that has just completed.
++        // completed_request_ keeps it for getStreamInfo() during the call.
++        RequestCallbacks* callbacks = std::exchange(callbacks_, nullptr);
++        completed_request_ = std::exchange(active_request_, nullptr);
++        callbacks->onComplete(response_msg);
++        completed_request_ = nullptr;
+       }
+     } else {
+       ENVOY_LOG(error, "Response status is not OK, status: {}", status_code);
+@@ -124,21 +130,27 @@ void ExtProcHttpClient::onFailure(const Http::AsyncClient::Request&,
+ const Envoy::StreamInfo::StreamInfo* ExtProcHttpClient::getStreamInfo() const {
+   if (active_request_ != nullptr) {
+     return &active_request_->streamInfo();
+-  } else {
+-    return nullptr;
    }
-   upstream_ = std::move(upstream);
-+  upstream_accounts_for_bytes_ = upstream_->accountsForUpstreamBytes();
-   generic_conn_pool_.reset();
-   read_callbacks_->upstreamHost(host);
-   // No need to set information using address_provider in case routing via Router::UpstreamRequest
-@@ -1146,7 +1147,9 @@ Network::FilterStatus Filter::onData(Buffer::Instance& data, bool end_stream) {
-   }
- 
-   if (upstream_) {
--    getStreamInfo().getUpstreamBytesMeter()->addWireBytesSent(data.length());
-+    if (!upstream_accounts_for_bytes_) {
-+      getStreamInfo().getUpstreamBytesMeter()->addWireBytesSent(data.length());
-+    }
-     upstream_->encodeData(data, end_stream);
-     resetIdleTimer(); // TODO(ggreenway) PERF: do we need to reset timer on both send and receive?
-   } else if (receive_before_connect_) {
-@@ -1364,7 +1367,9 @@ void Filter::onDownstreamEvent(Network::ConnectionEvent event) {
- void Filter::onUpstreamData(Buffer::Instance& data, bool end_stream) {
-   ENVOY_CONN_LOG(trace, "upstream connection received {} bytes, end_stream={}",
-                  read_callbacks_->connection(), data.length(), end_stream);
--  getStreamInfo().getUpstreamBytesMeter()->addWireBytesReceived(data.length());
-+  if (!upstream_accounts_for_bytes_) {
-+    getStreamInfo().getUpstreamBytesMeter()->addWireBytesReceived(data.length());
++  if (completed_request_ != nullptr) {
++    return &completed_request_->streamInfo();
 +  }
-   getStreamInfo().getDownstreamBytesMeter()->addWireBytesSent(data.length());
-   read_callbacks_->connection().write(data, end_stream);
-   ASSERT(0 == data.length());
-@@ -1482,7 +1487,7 @@ void Filter::onUpstreamConnection() {
-     // Early data should only happen when receive_before_connect is enabled.
-     ASSERT(receive_before_connect_);
++  return nullptr;
+ }
  
--    if (early_data_buffer_.length() > 0) {
-+    if (early_data_buffer_.length() > 0 && !upstream_accounts_for_bytes_) {
-       getStreamInfo().getUpstreamBytesMeter()->addWireBytesSent(early_data_buffer_.length());
-     }
-     upstream_->encodeData(early_data_buffer_, early_data_end_stream_);
+ void ExtProcHttpClient::onError() {
+   ENVOY_LOG(error, "ext_proc HTTP client error condition happens.");
+-  if (callbacks_) {
+-    callbacks_->onError();
+-    callbacks_ = nullptr;
++  // As in onSuccess(), the callback may send the next request on this client, and the failed
++  // request must not be cancelled: it has already finished.
++  RequestCallbacks* callbacks = std::exchange(callbacks_, nullptr);
++  completed_request_ = std::exchange(active_request_, nullptr);
++  if (callbacks != nullptr) {
++    callbacks->onError();
+   }
+-  active_request_ = nullptr;
++  completed_request_ = nullptr;
+ }
+ 
+ void ExtProcHttpClient::cancel() {
++  callbacks_ = nullptr;
+   if (active_request_) {
+     active_request_->cancel();
+     active_request_ = nullptr;
 ```
 
-**File**: `source/common/tcp_proxy/tcp_proxy.h` (modified, +2/-0)
+**File**: `source/extensions/filters/http/ext_proc/http_client/http_client_impl.h` (modified, +3/-0)
 ```diff
-@@ -782,6 +782,8 @@ class Filter : public Network::ReadFilter,
-   // The upstream handle (either TCP or HTTP). This is set in onGenericPoolReady and should persist
-   // until either the upstream or downstream connection is terminated.
-   std::unique_ptr<GenericUpstream> upstream_;
-+  // HTTP upstreams account for bytes through their codec; raw TCP upstreams rely on this filter.
-+  bool upstream_accounts_for_bytes_{false};
-   // The connection pool used to set up |upstream_|.
-   // This will be non-null from when an upstream connection is attempted until
-   // it either succeeds or fails.
+@@ -54,6 +54,9 @@ class ExtProcHttpClient : public Envoy::Extensions::Common::ExternalProcessing::
+   Server::Configuration::ServerFactoryContext& context_;
+   std::shared_ptr<const Http::HttpServiceHeadersApplicator> headers_applicator_;
+   Http::AsyncClient::OngoingRequest* active_request_{};
++  // The finished request whose reply is being delivered to the callbacks. Set only during that
++  // call, so that getStreamInfo() can return its stream info. It is never cancelled.
++  const Http::AsyncClient::OngoingRequest* completed_request_{};
+   Envoy::Extensions::Common::ExternalProcessing::RequestCallbacks<
+       envoy::service::ext_proc::v3::ProcessingResponse>* callbacks_{};
+ };
 ```
 
-**File**: `source/common/tcp_proxy/upstream.h` (modified, +2/-0)
+**File**: `test/extensions/filters/http/ext_proc/http_client/BUILD` (modified, +1/-0)
 ```diff
-@@ -218,6 +218,7 @@ class HttpUpstream : public GenericUpstream, protected Http::StreamCallbacks {
-   // GenericUpstream
-   bool readDisable(bool disable) override;
-   void encodeData(Buffer::Instance& data, bool end_stream) override;
-+  bool accountsForUpstreamBytes() const override { return true; }
-   void addBytesSentCallback(Network::Connection::BytesSentCb cb) override;
-   Tcp::ConnectionPool::ConnectionData* onDownstreamEvent(Network::ConnectionEvent event,
-                                                          absl::string_view details = "") override;
-@@ -323,6 +324,7 @@ class CombinedUpstream : public GenericUpstream, public Envoy::Router::RouterFil
-   void setRouterUpstreamRequest(UpstreamRequestPtr);
-   void newStream(GenericConnectionPoolCallbacks& callbacks);
-   void encodeData(Buffer::Instance& data, bool end_stream) override;
-+  bool accountsForUpstreamBytes() const override { return true; }
-   Tcp::ConnectionPool::ConnectionData* onDownstreamEvent(Network::ConnectionEvent event,
-                                                          absl::string_view details = "") override;
-   bool isValidResponse(const Http::ResponseHeaderMap&);
-```
-
-**File**: `test/common/tcp_proxy/BUILD` (modified, +1/-0)
-```diff
-@@ -93,6 +93,7 @@ envoy_cc_test(
+@@ -27,6 +27,7 @@ envoy_extension_cc_test(
      deps = [
-         ":tcp_proxy_test_base",
-         "//source/common/router:string_accessor_lib",
-+        "//test/mocks/http:http_mocks",
+         "//source/common/http:http_service_headers_lib",
+         "//source/common/http:message_lib",
++        "//source/common/stream_info:stream_info_lib",
+         "//source/extensions/filters/http/ext_proc/http_client:http_client_lib",
          "//test/mocks/server:factory_context_mocks",
-         "@envoy_api//envoy/config/accesslog/v3:pkg_cc_proto",
-         "@envoy_api//envoy/extensions/access_loggers/file/v3:pkg_cc_proto",
+         "@envoy_api//envoy/extensions/filters/http/ext_proc/v3:pkg_cc_proto",
 ```
 
-**File**: `test/common/tcp_proxy/tcp_proxy_test.cc` (modified, +70/-0)
+**File**: `test/extensions/filters/http/ext_proc/http_client/ext_proc_http_integration_test.cc` (modified, +83/-0)
 ```diff
-@@ -27,11 +27,13 @@
- #include "source/common/stream_info/bool_accessor_impl.h"
- #include "source/common/stream_info/uint64_accessor_impl.h"
- #include "source/common/tcp_proxy/tcp_proxy.h"
-+#include "source/common/tcp_proxy/upstream.h"
- #include "source/common/upstream/upstream_impl.h"
- 
- #include "test/common/tcp_proxy/tcp_proxy_test_base.h"
- #include "test/common/upstream/utility.h"
- #include "test/mocks/buffer/mocks.h"
-+#include "test/mocks/http/stream_encoder.h"
- #include "test/mocks/network/mocks.h"
- #include "test/mocks/server/factory_context.h"
- #include "test/mocks/ssl/mocks.h"
-@@ -1058,6 +1060,13 @@ TEST_P(TcpProxyTest, ReceiveBeforeConnectBuffersOnEarlyData) {
-   Buffer::OwnedImpl response("world");
-   EXPECT_CALL(filter_callbacks_.connection_, write(BufferEqual(&response), _));
-   upstream_callbacks_->onUpstreamData(response, false);
-+
-+  EXPECT_EQ(early_data.size() + 5,
-+            filter_->getStreamInfo().getUpstreamBytesMeter()->wireBytesSent());
-+  EXPECT_EQ(5, filter_->getStreamInfo().getUpstreamBytesMeter()->wireBytesReceived());
-+  EXPECT_EQ(5, filter_->getStreamInfo().getDownstreamBytesMeter()->wireBytesSent());
-+  EXPECT_EQ(early_data.size() + 5,
-+            filter_->getStreamInfo().getDownstreamBytesMeter()->wireBytesReceived());
- }
- 
- TEST_P(TcpProxyTest, ReceiveBeforeConnectEarlyDataWithEndStream) {
-@@ -1830,6 +1839,67 @@ TEST_P(TcpProxyTest, AccessLogBytesMeterData) {
-   EXPECT_EQ(access_log_data_, "4 3 3 4");
- }
- 
-+TEST_P(TcpProxyTest, AccessLogBytesMeterDataWithHttpUpstream) {
-+  setup(1, false, true,
-+        accessLogConfig("%UPSTREAM_WIRE_BYTES_SENT% %UPSTREAM_WIRE_BYTES_RECEIVED% "
-+                        "%DOWNSTREAM_WIRE_BYTES_SENT% %DOWNSTREAM_WIRE_BYTES_RECEIVED%"));
-+  auto tunnel_config = defaultConfig();
-+  tunnel_config.mutable_tunneling_config()->set_hostname("host.com:80");
-+  TunnelingConfigHelperImpl tunnel_helper(factory_context_.scope(), tunnel_config,
-+                                          factory_context_);
-+  Filter::UpstreamCallbacks callbacks(filter_.get());
-+  testing::StrictMock<Http::MockRequestEncoder> encoder;
-+  EXPECT_CALL(encoder, getStream()).WillRepeatedly(ReturnRef(encoder.stream_));
-+  EXPECT_CALL(encoder, encodeHeaders(_, false));
-+  EXPECT_CALL(encoder, encodeData(_, false))
-+      .Times(2)
-+      .WillRepeatedly(Invoke([](Buffer::Instance& data, bool) { data.drain(data.length()); }));
-+  auto upstream = std::make_unique<HttpUpstream>(callbacks, tunnel_helper, filter_->getStreamInfo(),
-+                                                 Http::CodecType::HTTP2);
-+  auto* http_upstream = upstream.get();
-+  upstream->setRequestEncoder(encoder, false);
-+
-+  // The HTTP codec owns the shared upstream meter, including framing bytes.
-+  const auto& codec_meter = encoder.stream_.bytesMeter();
-+  filter_->getStreamInfo().setUpstreamBytesMeter(codec_meter);
-+  codec_meter->addWireBytesSent(100);
-+  codec_meter->addWireBytesReceived(200);
-+
-+  Buffer::OwnedImpl early_data("early");
-+  filter_->onData(early_data, false);
-+  Upstream::HostDescriptionConstSharedPtr host = upstream_hosts_.at(0);
-+  filter_->onGenericPoolReady(nullptr, std::move(upstream), host,
-+                              upstream_connections_.at(0)->connectionInfoProvider(), nullptr);
-+  Buffer::OwnedImpl request("hello");
-+  filter_->onData(request, false);
-+  Buffer::OwnedImpl response("world");
-+  http_upstream->responseDecoder().decodeData(response, false);
-+
-+  filter_callbacks_.connection_.raiseEvent(Network::ConnectionEvent::RemoteClose);
-+  filter_.reset();
-+  EXPECT_EQ(access_log_data_, "100 200 5 10");
-+}
-+
-+TEST_P(TcpProxyTest, AccessLogBytesMeterDataWithTunnelingDisabled) {
-+  auto config = accessLogConfig("%UPSTREAM_WIRE_BYTES_SENT% %UPSTREAM_WIRE_BYTES_RECEIVED% "
-+                                "%DOWNSTREAM_WIRE_BYTES_SENT% %DOWNSTREAM_WIRE_BYTES_RECEIVED%");
-+  config.mutable_tunneling_config()->set_hostname("host.com:80");
-+  filter_callbacks_.connection_.streamInfo().filterState()->setData(
-+      DisableTunnelingFilterStateKey, std::make_shared<StreamInfo::BoolAccessorImpl>(true),
-+      StreamInfo::FilterState::LifeSpan::Connection);
-+  setup(1, config);
-+  raiseEventUpstreamConnected(0);
-+
-+  Buffer::OwnedImpl request("hello");
-+  filter_->onData(request, false);
-+  Buffer::OwnedImpl response("response");
-+  upstream_callbacks_->onUpstreamData(response, false);
-+
-+  filter_callbacks_.connection_.raiseEvent(Network::ConnectionEvent::RemoteClose);
-+  filter_.reset();
-+  EXPECT_EQ(access_log_data_, "5 8 8 5");
-+}
-+
- // Test that access log fields %UPSTREAM_HOST% and %UPSTREAM_CLUSTER% are correctly logged with the
- // observability name.
- TEST_P(TcpProxyTest, AccessLogUpstreamHost) {
-```
-
----
-
-### Incident Patch 2: `a4c3a751` (2026-12-17)
-**Commit Message**: fix otlp grpc buffer config, request timeout, and export logging (#50138)
-
-Fixes three configuration and observability bugs in
-`OpenTelemetry::GrpcAccessLoggerImpl` (aligning it with
-`OpenTelemetry::HttpAccessLoggerImpl` and the documented
-`OpenTelemetryAccessLogConfig` proto fields):
-
-1. **Honor top-level `buffer_flush_interval` and `buffer_size_bytes`:**
-- *Before:* `GrpcAccessLoggerImpl` passed `config.common_config()`
-directly to `Common::GrpcAccessLogger`, silently ignoring top-level
-`OpenTelemetryAccessLogConfig.buffer_flush_interval` and
-`buffer_size_bytes` (always falling back to the 1s / 16 KiB defaults
-when `common_config` was unset).
-- *After:* `GrpcAccessLoggerImpl` reads top-level
-`buffer_flush_interval` and `buffer_size_bytes`, falling back to the
-deprecated `common_config` equivalents only when top-level fields are
-unset (HTTP configs continue to ignore `common_config` buffer settings).
-`AccessLogFactory::createAccessLogInstance` also rejects `0s` and
-sub-millisecond `buffer_flush_interval` values (`< 1ms`) at config load
-time so a `0ms` periodic flush timer cannot busy-loop worker threads
-(negative/out-of-range durations are already rejected by
-`MessageUtil::downcas
-
-**File**: `changelogs/current/bug_fixes/access_log__otel-grpc-buffer-timeout-logging.rst` (added, +9/-0)
-```diff
-@@ -0,0 +1,9 @@
-+Fixed the OpenTelemetry gRPC access logger to honor top-level :ref:`buffer_flush_interval
-+<envoy_v3_api_field_extensions.access_loggers.open_telemetry.v3.OpenTelemetryAccessLogConfig.buffer_flush_interval>`,
-+:ref:`buffer_size_bytes
-+<envoy_v3_api_field_extensions.access_loggers.open_telemetry.v3.OpenTelemetryAccessLogConfig.buffer_size_bytes>`,
-+and :ref:`grpc_service.timeout
-+<envoy_v3_api_field_config.core.v3.GrpcService.timeout>` (falling back to the deprecated
-+``common_config`` equivalents when top-level fields are unset), reject zero or sub-millisecond
-+flush intervals at config load time, and emit per-logger throttled warning logs on export failures
-+and ``partial_success`` responses.
-```
-
-**File**: `source/extensions/access_loggers/common/grpc_access_logger.h` (modified, +13/-3)
-```diff
-@@ -1,5 +1,7 @@
- #pragma once
- 
-+#include <chrono>
-+#include <cstdint>
- #include <memory>
- #include <optional>
- 
-@@ -109,13 +111,21 @@ class GrpcAccessLogger : public Detail::GrpcAccessLogger<HttpLogProto, TcpLogPro
-       Event::Dispatcher& dispatcher, Stats::Scope& scope,
-       std::optional<std::string> access_log_prefix,
-       std::unique_ptr<GrpcAccessLogClient<LogRequest, LogResponse>> client)
--      : client_(std::move(client)), buffer_flush_interval_msec_(PROTOBUF_GET_MS_OR_DEFAULT(
--                                        config, buffer_flush_interval, 1000)),
-+      : GrpcAccessLogger(std::chrono::milliseconds(
-+                             PROTOBUF_GET_MS_OR_DEFAULT(config, buffer_flush_interval, 1000)),
-+                         PROTOBUF_GET_WRAPPED_OR_DEFAULT(config, buffer_size_bytes, 16384),
-+                         dispatcher, scope, std::move(access_log_prefix), std::move(client)) {}
-+
-+  GrpcAccessLogger(std::chrono::milliseconds buffer_flush_interval, uint64_t max_buffer_size_bytes,
-+                   Event::Dispatcher& dispatcher, Stats::Scope& scope,
-+                   std::optional<std::string> access_log_prefix,
-+                   std::unique_ptr<GrpcAccessLogClient<LogRequest, LogResponse>> client)
-+      : client_(std::move(client)), buffer_flush_interval_msec_(buffer_flush_interval),
-         flush_timer_(dispatcher.createTimer([this]() {
-           flush();
-           flush_timer_->enableTimer(buffer_flush_interval_msec_);
-         })),
--        max_buffer_size_bytes_(PROTOBUF_GET_WRAPPED_OR_DEFAULT(config, buffer_size_bytes, 16384)) {
-+        max_buffer_size_bytes_(max_buffer_size_bytes) {
-     flush_timer_->enableTimer(buffer_flush_interval_msec_);
-     if (access_log_prefix.has_value()) {
-       stats_ = std::make_unique<GrpcAccessLoggerStats>(GrpcAccessLoggerStats{
-```
-
-**File**: `source/extensions/access_loggers/common/grpc_access_logger_clients.h` (modified, +12/-5)
-```diff
-@@ -1,5 +1,6 @@
- #pragma once
- 
-+#include <chrono>
- #include <memory>
- #include <optional>
- 
-@@ -33,18 +34,23 @@ template <typename LogRequest, typename LogResponse> class GrpcAccessLogClient {
- protected:
-   GrpcAccessLogClient(const Grpc::RawAsyncClientSharedPtr& client,
-                       const Protobuf::MethodDescriptor& service_method,
--                      OptRef<const envoy::config::core::v3::RetryPolicy> retry_policy)
-+                      OptRef<const envoy::config::core::v3::RetryPolicy> retry_policy,
-+                      std::optional<std::chrono::milliseconds> timeout = std::nullopt)
-       : client_(client), service_method_(service_method),
--        opts_(createRequestOptionsForRetry(retry_policy)) {}
-+        opts_(createRequestOptions(retry_policy, timeout)) {}
- 
-   Grpc::AsyncClient<LogRequest, LogResponse> client_;
-   const Protobuf::MethodDescriptor& service_method_;
-   const Http::AsyncClient::RequestOptions opts_;
- 
- private:
-   Http::AsyncClient::RequestOptions
--  createRequestOptionsForRetry(OptRef<const envoy::config::core::v3::RetryPolicy> retry_policy) {
-+  createRequestOptions(OptRef<const envoy::config::core::v3::RetryPolicy> retry_policy,
-+                       std::optional<std::chrono::milliseconds> timeout) {
-     auto opt = Http::AsyncClient::RequestOptions();
-+    if (timeout.has_value()) {
-+      opt.setTimeout(timeout);
-+    }
- 
-     if (!retry_policy) {
-       return opt;
-@@ -66,8 +72,9 @@ class UnaryGrpcAccessLogClient : public GrpcAccessLogClient<LogRequest, LogRespo
-   UnaryGrpcAccessLogClient(const Grpc::RawAsyncClientSharedPtr& client,
-                            const Protobuf::MethodDescriptor& service_method,
-                            OptRef<const envoy::config::core::v3::RetryPolicy> retry_policy,
--                           AsyncRequestCallbacksFactory callback_factory)
--      : GrpcAccessLogClient<LogRequest, LogResponse>(client, service_method, retry_policy),
-+                           AsyncRequestCallbacksFactory callback_factory,
-+                           std::optional<std::chrono::milliseconds> timeout = std::nullopt)
-+      : GrpcAccessLogClient<LogRequest, LogResponse>(client, service_method, retry_policy, timeout),
-         callbacks_factory_(callback_factory) {}
- 
-   bool isConnected() override { return false; }
-```
-
-**File**: `source/extensions/access_loggers/open_telemetry/BUILD` (modified, +4/-0)
-```diff
-@@ -46,11 +46,14 @@ envoy_cc_library(
-     hdrs = ["grpc_access_log_impl.h"],
-     deps = [
-         ":otlp_log_utils_lib",
-+        "//envoy/common:time_interface",
-         "//envoy/event:dispatcher_interface",
-         "//envoy/grpc:async_client_manager_interface",
-         "//envoy/local_info:local_info_interface",
-         "//envoy/thread_local:thread_local_interface",
-+        "//source/common/common:minimal_logger_lib",
-         "//source/common/config:utility_lib",
-+        "//source/common/grpc:status_lib",
-         "//source/common/grpc:typed_async_client_lib",
-         "//source/common/protobuf",
-         "//source/extensions/access_loggers/common:grpc_access_logger",
-@@ -145,6 +148,7 @@ envoy_cc_extension(
-         "//source/extensions/access_loggers/open_telemetry:access_log_proto_descriptors_lib",
-         "//source/extensions/access_loggers/open_telemetry:grpc_access_log_lib",
-         "//source/extensions/access_loggers/open_telemetry:http_access_log_lib",
-+        "//source/extensions/access_loggers/open_telemetry:otlp_log_utils_lib",
-         "//source/extensions/tracers/opentelemetry/resource_detectors:resource_detector_lib",
-         "@envoy_api//envoy/extensions/access_loggers/open_telemetry/v3:pkg_cc_proto",
-     ],
-```
-
-**File**: `source/extensions/access_loggers/open_telemetry/config.cc` (modified, +7/-0)
-```diff
-@@ -13,6 +13,7 @@
- #include "source/extensions/access_loggers/open_telemetry/access_log_impl.h"
- #include "source/extensions/access_loggers/open_telemetry/access_log_proto_descriptors.h"
- #include "source/extensions/access_loggers/open_telemetry/http_access_log_impl.h"
-+#include "source/extensions/access_loggers/open_telemetry/otlp_log_utils.h"
- 
- namespace Envoy {
- namespace Extensions {
-@@ -71,6 +72,12 @@ ::Envoy::AccessLog::InstanceSharedPtr AccessLogFactory::createAccessLogInstance(
-         "Specify exactly one of: grpc_service, http_service, or common_config.grpc_service.");
+@@ -273,6 +273,21 @@ class ExtProcHttpClientIntegrationTest : public testing::TestWithParam<ExtProcHt
+     EXPECT_EQ(std::to_string(status_code), response.headers().getStatusValue());
    }
  
-+  // MessageUtil::downcastAndValidate rejects negative/out-of-range durations, but accepts 0s and
-+  // sub-millisecond durations that truncate to 0ms and would spin the periodic flush timer.
-+  if (getBufferFlushInterval(proto_config).count() == 0) {
-+    throw EnvoyException("OpenTelemetry access logger buffer_flush_interval must be at least 1ms.");
++  // Makes the route answer every request locally with a direct response. The local reply is then
++  // encoded on the call stack that resumes the request after the request headers message.
++  void addDirectResponseRoute() {
++    config_helper_.addConfigModifier(
++        [](envoy::extensions::filters::network::http_connection_manager::v3::HttpConnectionManager&
++               hcm) {
++          auto* direct_response = hcm.mutable_route_config()
++                                      ->mutable_virtual_hosts(0)
++                                      ->mutable_routes(0)
++                                      ->mutable_direct_response();
++          direct_response->set_status(200);
++          direct_response->mutable_body()->set_inline_string("local response");
++        });
 +  }
 +
-   auto commands =
-       THROW_OR_RETURN_VALUE(Formatter::SubstitutionFormatStringUtils::parseFormatters(
-                                 proto_config.formatters(), context, std::move(command_parsers)),
-```
-
-**File**: `source/extensions/access_loggers/open_telemetry/grpc_access_log_impl.cc` (modified, +52/-5)
-```diff
-@@ -6,8 +6,8 @@
- #include "envoy/local_info/local_info.h"
- 
- #include "source/common/config/utility.h"
-+#include "source/common/grpc/status.h"
- #include "source/common/grpc/typed_async_client.h"
--#include "source/common/protobuf/utility.h"
- #include "source/extensions/access_loggers/common/grpc_access_logger_clients.h"
- #include "source/extensions/access_loggers/open_telemetry/otlp_log_utils.h"
- 
-@@ -24,6 +24,8 @@ namespace OpenTelemetry {
- namespace {
- using opentelemetry::proto::collector::logs::v1::ExportLogsServiceRequest;
- using opentelemetry::proto::collector::logs::v1::ExportLogsServiceResponse;
-+
-+constexpr std::chrono::seconds ExportWarningLogInterval{10};
- } // namespace
- 
- GrpcAccessLoggerImpl::GrpcAccessLoggerImpl(
-@@ -43,23 +45,68 @@ GrpcAccessLoggerImpl::GrpcAccessLoggerImpl(
-     Server::Configuration::ServerFactoryContext& context,
-     const ::Envoy::Extensions::Tracers::OpenTelemetry::ResourceProvider& resource_provider)
-     : GrpcAccessLogger(
--          config.common_config(), dispatcher, scope, std::nullopt,
-+          getBufferFlushInterval(config), getBufferSizeBytes(config), dispatcher, scope,
-+          std::nullopt,
-           std::make_unique<Common::UnaryGrpcAccessLogClient<ExportLogsServiceRequest,
-                                                             ExportLogsServiceResponse>>(
-               client,
-               *Protobuf::DescriptorPool::generated_pool()->FindMethodByName(
-                   "opentelemetry.proto.collector.logs.v1.LogsService.Export"),
--              GrpcCommon::optionalRetryPolicy(config.common_config()), genOTelCallbacksFactory())),
-+              GrpcCommon::optionalRetryPolicy(config.common_config()), genOTelCallbacksFactory(),
-+              getGrpcRequestTimeout(config))),
-       stats_({ALL_GRPC_ACCESS_LOGGER_STATS(POOL_COUNTER_PREFIX(
--          scope, absl::StrCat(OtlpAccessLogStatsPrefix, config.stat_prefix())))}) {
-+          scope, absl::StrCat(OtlpAccessLogStatsPrefix, config.stat_prefix())))}),
-+      failure_log_throttle_(dispatcher.timeSource(), ExportWarningLogInterval),
-+      partial_success_log_throttle_(dispatcher.timeSource(), ExportWarningLogInterval) {
-   root_ = initOtlpMessageRoot(message_, config, context, resource_provider);
+   static std::vector<ExtProcHttpTestParams> getValuesForExtProcHttpTest() {
+     std::vector<ExtProcHttpTestParams> ret;
+     for (auto ip_version : TestEnvironment::getIpVersionsForTest()) {
+@@ -600,6 +615,74 @@ TEST_P(ExtProcHttpClientIntegrationTest, RequestWithFormatterHeader) {
+   verifyDownstreamResponse(*response, 200);
  }
  
-+void GrpcAccessLoggerImpl::OTelLogRequestCallbacks::onSuccess(
-+    Grpc::ResponsePtr<ExportLogsServiceResponse>&& resp, Tracing::Span&) {
-+  const int64_t rejected_log_records =
-+      (resp && resp->has_partial_success()) ? resp->partial_success().rejected_log_records() : 0;
-+  if (resp && resp->has_partial_success()) {
-+    const std::string& error_message = resp->partial_success().error_message();
-+    if ((rejected_log_records != 0 || !error_message.empty()) &&
-+        partial_success_log_throttle_.shouldLog()) {
-+      ENVOY_LOG(warn,
-+                "OTLP gRPC access log export partial success: {} of {} log records rejected: {}",
-+                rejected_log_records, sending_log_entries_,
-+                error_message.empty() ? "empty message" : error_message);
-+    }
-+  }
-+  if (rejected_log_records <= 0) {
-+    stats_.logs_written_.add(sending_log_entries_);
-+  } else if (static_cast<uint64_t>(rejected_log_records) > sending_log_entries_) {
-+    // For the unexpected case where partial rejected log entries are more than
-+    // sending log entries, we just regard all of them are dropped.
-+    stats_.logs_dropped_.add(sending_log_entries_);
-+  } else {
-+    const uint64_t rejected = static_cast<uint64_t>(rejected_log_records);
-+    stats_.logs_dropped_.add(rejected);
-+    stats_.logs_written_.add(sending_log_entries_ - rejected);
-+  }
++// With the default processing mode and a route that answers locally, the local reply is encoded
++// while the filter handles the request headers response, so the response headers message is sent
++// from inside that callback. The side stream server's reply to it must be applied to the local
++// reply.
++TEST_P(ExtProcHttpClientIntegrationTest, LocalReplyAfterRequestHeadersAppliesResponseHeadersReply) {
++  addDirectResponseRoute();
++  initializeConfig();
++  HttpIntegrationTest::initialize();
++  auto response = sendDownstreamRequest(std::nullopt);
 +
-+  deletion_(this);
-+}
-+
-+void GrpcAccessLoggerImpl::OTelLogRequestCallbacks::onFailure(Grpc::Status::GrpcStatus status,
-+                                                              const std::string& message,
-+                                                              Tracing::Span&) {
-+  if (failure_log_throttle_.shouldLog()) {
-+    ENVOY_LOG(warn, "OTLP gRPC access log export failed (status={}, dropped={}): {}",
-+              Grpc::Utility::grpcStatusToString(status), sending_log_entries_, message);
-+  }
-+  stats_.logs_dropped_.add(sending_log_entries_);
-+  deletion_(this);
-+}
-+
- std::function<GrpcAccessLoggerImpl::OTelLogRequestCallbacks&()>
- GrpcAccessLoggerImpl::genOTelCallbacksFactory() {
-   return [this]() -> OTelLogRequestCallbacks& {
-     auto callback = std::make_unique<OTelLogRequestCallbacks>(
--        this->stats_, this->batched_log_entries_, [this](OTelLogRequestCallbacks* p) {
-+        this->stats_, this->failure_log_throttle_, this->partial_success_log_throttle_,
-+        this->batched_log_entries_, [this](OTelLogRequestCallbacks* p) {
-           if (this->callbacks_.contains(p)) {
-             this->callbacks_.erase(p);
-           }
-```
-
-**File**: `source/extensions/access_loggers/open_telemetry/grpc_access_log_impl.h` (modified, +41/-22)
-```diff
-@@ -1,7 +1,10 @@
- #pragma once
- 
-+#include <chrono>
- #include <memory>
-+#include <optional>
- 
-+#include "envoy/common/time.h"
- #include "envoy/event/dispatcher.h"
- #include "envoy/extensions/access_loggers/grpc/v3/als.pb.h"
- #include "envoy/extensions/access_loggers/open_telemetry/v3/logs_service.pb.h"
-@@ -10,6 +13,7 @@
- #include "envoy/server/factory_context.h"
- #include "envoy/thread_local/thread_local.h"
- 
-+#include "source/common/common/logger.h"
- #include "source/common/protobuf/protobuf.h"
- #include "source/extensions/access_loggers/common/grpc_access_logger.h"
- #include "source/extensions/tracers/opentelemetry/resource_detectors/resource_provider.h"
-@@ -56,40 +60,53 @@ class GrpcAccessLoggerImpl
-       const ::Envoy::Extensions::Tracers::OpenTelemetry::ResourceProvider& resource_provider);
- 
- private:
-+  // Per-logger periodic throttle backed by the worker dispatcher's TimeSource.
-+  class WarningLogThrottle {
-+  public:
-+    WarningLogThrottle(TimeSource& time_source, std::chrono::milliseconds interval)
-+        : time_source_(time_source), interval_(interval) {}
-+
-+    bool shouldLog() {
-+      const MonotonicTime now = time_source_.monotonicTime();
-+      if (!last_log_time_.has_value() || (now - *last_log_time_) >= interval_) {
-+        last_log_time_ = now;
++  processRequestHeadersMessage(http_side_upstreams_[0], true, std::nullopt);
++  processResponseHeadersMessage(
++      http_side_upstreams_[0], false, [](const HttpHeaders&, HeadersResponse& headers_resp) {
++        auto* mut = headers_resp.mutable_response()->mutable_header_mutation()->add_set_headers();
++        mut->mutable_append()->set_value(false);
++        mut->mutable_header()->set_key("x-ext-proc-response");
++        mut->mutable_header()->set_raw_value("applied");
 +        return true;
-+      }
-+      return false;
-+    }
++      });
 +
-+  private:
-+    TimeSource& time_source_;
-+    const std::chrono::milliseconds interval_;
-+    std::optional<MonotonicTime> last_log_time_;
-+  };
-+
-   class OTelLogRequestCallbacks
-       : public Grpc::AsyncRequestCallbacks<
--            opentelemetry::proto::collector::logs::v1::ExportLogsServiceResponse> {
-+            opentelemetry::proto::collector::logs::v1::ExportLogsServiceResponse>,
-+        public Logger::Loggable<Logger::Id::misc> {
-   public:
--    OTelLogRequestCallbacks(Common::GrpcAccessLoggerStats& stats, uint32_t sending_log_entries,
-+    OTelLogRequestCallbacks(Common::GrpcAccessLoggerStats& stats,
-+                            WarningLogThrottle& failure_log_throttle,
-+                            WarningLogThrottle& partial_success_log_throttle,
-+                            uint32_t sending_log_entries,
-                             std::function<void(OTelLogRequestCallbacks*)> deletion)
--        : stats_(stats), sending_log_entries_(sending_log_entries), deletion_(deletion) {}
-+        : stats_(stats), failure_log_throttle_(failure_log_throttle),
-+          partial_success_log_throttle_(partial_success_log_throttle),
-+          sending_log_entries_(sending_log_entries), deletion_(deletion) {}
- 
-     void onCreateInitialMetadata(Http::RequestHeaderMap&) override {}
- 
-     void onSuccess(Grpc::ResponsePtr<
-                        opentelemetry::proto::collector::logs::v1::ExportLogsServiceResponse>&& resp,
--                   Tracing::Span&) override {
--      const uint32_t partial_rejected_log_entries =
--          (resp && resp->has_partial_success()) ? resp->partial_success().rejected_log_records()
--                                                : 0;
--      // For the unexpected case where partial rejected log entries are more than
--      // sending log entries, we just regard all of them are dropped.
--      if (sending_log_entries_ < partial_rejected_log_entries) {
--        stats_.logs_dropped_.add(sending_log_entries_);
--      } else {
--        stats_.logs_dropped_.add(partial_rejected_log_entries);
--        stats_.logs_written_.add(sending_log_entries_ - partial_rejected_log_entries);
--      }
-+                   Tracing::Span&) override;
- 
--      deletion_(this);
--    }
--
--    void onFailure(Grpc::Status::GrpcStatus, const std::string&, Tracing::Span&) override {
--      stats_.logs_dropped_.add(sending_log_entries_);
--      deletion_(this);
--    }
-+    void onFailure(Grpc::Status::GrpcStatus status, const std::string& message,
-+                   Tracing::Span&) override;
- 
-     Common::GrpcAccessLoggerStats& stats_;
-+    WarningLogThrottle& failure_log_throttle_;
-+    WarningLogThrottle& partial_success_log_throttle_;
-     const uint32_t sending_log_entries_;
-     std::function<void(OTelLogRequestCallbacks*)> deletion_;
-   };
-@@ -107,6 +124,8 @@ class GrpcAccessLoggerImpl
- 
-   opentelemetry::proto::logs::v1::ScopeLogs* root_;
-   Common::GrpcAccessLoggerStats stats_;
-+  WarningLogThrottle failure_log_throttle_;
-+  WarningLogThrottle partial_success_log_throttle_;
- 
-   // Hold the ownership of `OTelLogRequestCallbacks` and `OTelLogRequestCallbacks.deletion_` called
-   // in the callback time will be responsible to remove itself from map for deletion. If
-```
-
-**File**: `source/extensions/access_loggers/open_telemetry/otlp_log_utils.cc` (modified, +31/-0)
-```diff
-@@ -1,6 +1,9 @@
- #include "source/extensions/access_loggers/open_telemetry/otlp_log_utils.h"
- 
-+#include <algorithm>
- #include <chrono>
-+#include <cstdint>
-+#include <optional>
- #include <string>
- 
- #include "envoy/data/accesslog/v3/accesslog.pb.h"
-@@ -84,22 +87,50 @@ const envoy::config::core::v3::GrpcService& getGrpcService(
-   return config.common_config().grpc_service();
- }
- 
-+std::optional<std::chrono::milliseconds> getGrpcRequestTimeout(
-+    const envoy::extensions::access_loggers::open_telemetry::v3::OpenTelemetryAccessLogConfig&
-+        config) {
-+  const auto& grpc_service = getGrpcService(config);
-+  if (!grpc_service.has_timeout()) {
-+    return std::nullopt;
-+  }
-+  const auto& timeout = grpc_service.timeout();
-+  // An explicit timeout of 0 means no timeout.
-+  if (timeout.seconds() == 0 && timeout.nanos() == 0) {
-+    return std::nullopt;
-+  }
-+  const uint64_t timeout_ms = DurationUtil::durationToMilliseconds(timeout);
-+  // Positive sub-millisecond timeouts round up to 1ms rather than disabling the timeout.
-+  return std::chrono::milliseconds(std::max<uint64_t>(1, timeout_ms));
++  verifyDownstreamResponse(*response, 200);
++  EXPECT_THAT(response->headers(), ContainsHeader("x-ext-proc-response", "applied"));
++  EXPECT_EQ("local response", response->body());
 +}
 +
- std::chrono::milliseconds getBufferFlushInterval(
-     const envoy::extensions::access_loggers::open_telemetry::v3::OpenTelemetryAccessLogConfig&
-         config) {
-+  // Prefer top-level buffer_flush_interval, fall back to common_config.buffer_flush_interval
-+  // (deprecated) for gRPC configs.
-   if (config.has_buffer_flush_interval()) {
-     return std::chrono::milliseconds(
-         DurationUtil::durationToMilliseconds(config.buffer_flush_interval()));
-   }
-+  if (!config.has_http_service() && config.common_config().has_buffer_flush_interval()) {
-+    return std::chrono::milliseconds(
-+        DurationUtil::durationToMilliseconds(config.common_config().buffer_flush_interval()));
++// Same setup, but the downstream client goes away while the response headers message sent from
++// inside the request headers callback is outstanding. The ext_proc HTTP client is destroyed with
++// the downstream stream, so it must cancel that side stream request: otherwise the HTTP async
++// client keeps it running with callbacks that refer to the destroyed client.
++TEST_P(ExtProcHttpClientIntegrationTest, LocalReplyAfterRequestHeadersThenDownstreamDisconnect) {
++  addDirectResponseRoute();
++  initializeConfig();
++  HttpIntegrationTest::initialize();
++  auto response = sendDownstreamRequest(std::nullopt);
++
++  processRequestHeadersMessage(http_side_upstreams_[0], true, std::nullopt);
++
++  // The response headers message for the local reply. Leave it unanswered.
++  getAndCheckHttpRequest(http_side_upstreams_[0], false);
++  ProcessingRequest request;
++  bool has_unknown_field;
++  ASSERT_TRUE(MessageUtil::loadFromJsonNoThrow(processor_stream_->body().toString(), request,
++                                               has_unknown_field)
++                  .ok());
++  EXPECT_TRUE(request.has_response_headers());
++
++  // Close the downstream connection and wait until Envoy has destroyed the downstream stream and
++  // connection, and with them the ext_proc filter and its HTTP client.
++  codec_client_->close();
++  test_server_->waitForGauge("http.config_test.downstream_rq_active", testing::Eq(0));
++  test_server_->waitForGauge("http.config_test.downstream_cx_active", testing::Eq(0));
++
++  // The outstanding side stream request must have been cancelled.
++  const testing::AssertionResult side_stream_reset =
++      processor_stream_->waitForReset(std::chrono::milliseconds(1000));
++  EXPECT_TRUE(side_stream_reset);
++  if (!side_stream_reset) {
++    // Answer the request so that the HTTP async client completes it. Then close the side stream
++    // connection and wait until Envoy has handled the close, which comes after the response.
++    ProcessingResponse processing_response;
++    processing_response.mutable_response_headers();
++    sendHttpResponse(processing_response);
++    ASSERT_TRUE(processor_connection_->close());
++    ASSERT_TRUE(processor_connection_->waitForDisconnect());
++    test_server_->waitForCounter("cluster.ext_proc_server_0.upstream_cx_destroy", testing::Ge(1));
 +  }
-   return DefaultBufferFlushInterval;
++}
++
+ } // namespace
+ } // namespace ExternalProcessing
+ } // namespace HttpFilters
+```
+
+**File**: `test/extensions/filters/http/ext_proc/http_client/http_client_test.cc` (modified, +195/-0)
+```diff
+@@ -5,6 +5,7 @@
+ 
+ #include "source/common/http/http_service_headers.h"
+ #include "source/common/http/message_impl.h"
++#include "source/common/stream_info/stream_info_impl.h"
+ #include "source/extensions/filters/http/ext_proc/http_client/http_client_impl.h"
+ 
+ #include "test/mocks/server/server_factory_context.h"
+@@ -18,6 +19,13 @@ namespace HttpFilters {
+ namespace ExternalProcessing {
+ namespace {
+ 
++using envoy::service::ext_proc::v3::ProcessingRequest;
++using envoy::service::ext_proc::v3::ProcessingResponse;
++using ::testing::_;
++using ::testing::Invoke;
++using ::testing::Return;
++using ::testing::ReturnRef;
++
+ class ExtProcHttpClientTest : public testing::Test {
+ public:
+   ~ExtProcHttpClientTest() override = default;
+@@ -99,6 +107,193 @@ TEST_F(ExtProcHttpClientTest, WrongResponseStatusTest) {
+   client_->onSuccess(async_request_, std::move(response_foo));
  }
  
- uint64_t getBufferSizeBytes(
-     const envoy::extensions::access_loggers::open_telemetry::v3::OpenTelemetryAccessLogConfig&
-         config) {
-+  // Prefer top-level buffer_size_bytes, fall back to common_config.buffer_size_bytes
-+  // (deprecated) for gRPC configs.
-   if (config.has_buffer_size_bytes()) {
-     return config.buffer_size_bytes().value();
-   }
-+  if (!config.has_http_service() && config.common_config().has_buffer_size_bytes()) {
-+    return config.common_config().buffer_size_bytes().value();
-+  }
-   return DefaultMaxBufferSizeBytes;
- }
- 
++class MockRequestCallbacks
++    : public Envoy::Extensions::Common::ExternalProcessing::RequestCallbacks<ProcessingResponse> {
++public:
++  MOCK_METHOD(void, onComplete, (ProcessingResponse & response), (override));
++  MOCK_METHOD(void, onError, (), (override));
++};
++
++// Builds a side stream server reply with the given status and the ProcessingResponse as JSON body.
++Http::ResponseMessagePtr makeHttpResponse(const std::string& status,
++                                          const ProcessingResponse& processing_response) {
++  Http::ResponseMessagePtr response(new Http::ResponseMessageImpl(
++      Http::ResponseHeaderMapPtr(new Http::TestResponseHeaderMapImpl({{":status", status}}))));
++  response->body().add(MessageUtil::getJsonStringFromMessageOrError(processing_response));
++  return response;
++}
++
++ProcessingResponse requestHeadersResponse() {
++  ProcessingResponse response;
++  response.mutable_request_headers();
++  return response;
++}
++
++ProcessingResponse responseHeadersResponse() {
++  ProcessingResponse response;
++  response.mutable_response_headers();
++  return response;
++}
++
++void setStreamInfo(Http::MockAsyncClientOngoingRequest& request,
++                   StreamInfo::StreamInfo& stream_info) {
++  ON_CALL(request, streamInfo()).WillByDefault(ReturnRef(stream_info));
++  ON_CALL(testing::Const(request), streamInfo()).WillByDefault(ReturnRef(stream_info));
++}
++
++// The ext_proc filter can send its next message from inside RequestCallbacks::onComplete(). For
++// example, when the request headers response resumes decoding and the route answers locally, the
++// local reply is encoded on the same call stack and the filter sends the response headers message.
++// The client must keep tracking that new request, so that cancel() (called by the filter when the
++// downstream stream is destroyed) cancels it. The request that has just completed must not be
++// cancelled, and getStreamInfo() returns its stream info until the new request is sent.
++TEST_F(ExtProcHttpClientTest, ReentrantSendRequestFromOnCompleteIsTrackedAndCancelled) {
++  cm_.initializeThreadLocalClusters({"ext_proc_server_0"});
++  auto& async_client = cm_.thread_local_cluster_.async_client_;
++  testing::NiceMock<Http::MockAsyncClientOngoingRequest> first_request(&async_client);
++  testing::NiceMock<Http::MockAsyncClientOngoingRequest> second_request(&async_client);
++  StreamInfo::StreamInfoImpl first_stream_info{context_.timeSource(), nullptr,
++                                               StreamInfo::FilterState::LifeSpan::FilterChain};
++  StreamInfo::StreamInfoImpl second_stream_info{context_.timeSource(), nullptr,
++                                                StreamInfo::FilterState::LifeSpan::FilterChain};
++  setStreamInfo(first_request, first_stream_info);
++  setStreamInfo(second_request, second_stream_info);
++  EXPECT_CALL(async_client, startRequest_(_, _, _))
++      .WillOnce(Return(&first_request))
++      .WillOnce(Return(&second_request));
++  EXPECT_CALL(first_request, cancel()).Times(0);
++
++  testing::StrictMock<MockRequestCallbacks> callbacks;
++  EXPECT_CALL(callbacks, onComplete(_)).WillOnce(Invoke([&](ProcessingResponse& response) {
++    EXPECT_TRUE(response.has_request_headers());
++    EXPECT_EQ(&first_stream_info, client_->getStreamInfo());
++    client_->sendRequest(ProcessingRequest(), false, 1, &callbacks, nullptr);
++    EXPECT_EQ(&second_stream_info, client_->getStreamInfo());
++  }));
++
++  client_->sendRequest(ProcessingRequest(), false, 1, &callbacks, nullptr);
++  EXPECT_EQ(&first_stream_info, client_->getStreamInfo());
++  client_->onSuccess(first_request, makeHttpResponse("200", requestHeadersResponse()));
++  EXPECT_EQ(&second_stream_info, client_->getStreamInfo());
++
++  EXPECT_CALL(second_request, cancel());
++  client_->cancel();
++  EXPECT_EQ(nullptr, client_->getStreamInfo());
++}
++
++// Same for RequestCallbacks::onError(): a request sent from inside the error callback must be
++// tracked, and cancelled when the client is destroyed, and the failed request must not be
++// cancelled.
++TEST_F(ExtProcHttpClientTest, ReentrantSendRequestFromOnErrorIsTrackedAndC
 ```
 
 ---
 
-### Incident Patch 3: `4b69656b` (2026-12-18)
-**Commit Message**: test: Leave room above a fill in the labeled metric cache memory test (#50286)
+### Incident Patch 2: `1f545e8f` (2026-12-20)
+**Commit Message**: dynamic_modules: add a config-level timer to network filters (#50307)
 
-LabeledMetricCacheMemory measured the heap of filling a cache against
-400 KiB, and failed about 1
-in 10 runs under GCC. A fill takes 409600 bytes, which is the whole
-limit. The total is of the
-whole process, so it also counts what is allocated elsewhere at the
-time: 7888 bytes at a time, and
-up to two of them in the runs seen. Any one of them took the fill over
-the limit.
-
-Set the limit to 432 KiB: 32 KiB above a fill, which is four of those
-allocations, where there was
-no room for one.
-
-The test is from #50130.
-
-Reproduced and validated with `Envoy/deflake`, `--config=gcc-ci`, the
-case `ABIImpl.LabeledMetricCacheMemory` of
-`//test/extensions/dynamic_modules/http:abi_impl_test`:
-
-- Before, on `58f4282cf9` (where it failed in CI), 1000x: 103 failures,
-94 at 417488 and 9 at 425376 bytes:
-https://github.com/envoyproxy/envoy/actions/runs/50275875334
-- After, with this change, 1000x: no failures:
-https://github.com/envoyproxy/envoy/actions/runs/50280894690
-
-Signed-off-by: Ryan Northey <[REDACTED_EMAIL]>
-
-**File**: `test/extensions/dynamic_modules/http/abi_impl_test.cc` (modified, +4/-1)
+**File**: `changelogs/current/new_features/dynamic_modules__network-filter-config-timer.rst` (added, +5/-0)
 ```diff
-@@ -5099,7 +5099,10 @@ TEST(ABIImpl, LabeledMetricCacheMemory) {
-   }
-   const size_t full_bytes = full_memory.consumedBytes();
-   EXPECT_EQ(cache->sizeForTest(), ThreadLocalMetricVecCache::MaxEntries);
--  EXPECT_MEMORY_LE(full_bytes, 400 * 1024);
-+  // A fill takes 409600 bytes. The total is of the whole process, so it also holds what is
-+  // allocated elsewhere while the cache is filled, which was 7888 bytes at a time, up to two of
-+  // them in a run. The limit is above all of that.
-+  EXPECT_MEMORY_LE(full_bytes, 432 * 1024);
+@@ -0,0 +1,5 @@
++dynamic modules: added a config-level timer to the network filter ABI
++(``envoy_dynamic_module_callback_network_filter_config_timer_new``, ``..._timer_enable``, ``..._timer_disable``,
++``..._timer_enabled`` and ``..._timer_delete``) together with ``envoy_dynamic_module_on_network_filter_config_timer_fired``.
++Config timers run on the main thread and fire only while the filter config is alive. The Rust SDK exposes them as
++``EnvoyNetworkFilterConfig::new_timer`` and ``NetworkFilterConfig::on_config_timer_fired``.
+```
+
+**File**: `source/extensions/dynamic_modules/abi/abi.h` (modified, +141/-0)
+```diff
+@@ -4653,6 +4653,19 @@ typedef void* envoy_dynamic_module_type_network_filter_timer_module_ptr;
+  */
+ typedef void* envoy_dynamic_module_type_network_filter_config_scheduler_module_ptr;
+ 
++/**
++ * envoy_dynamic_module_type_network_filter_config_timer_module_ptr is a raw pointer to the
++ * DynamicModuleNetworkFilterConfigTimer class in Envoy. The timer runs on the main thread.
++ *
++ * OWNERSHIP: The allocation is done by Envoy but the module is responsible for managing the
++ * lifetime of the pointer. Notably, it must be explicitly destroyed by the module when the timer is
++ * no longer needed. The creation of this pointer is done by
++ * envoy_dynamic_module_callback_network_filter_config_timer_new and the destruction is done by
++ * envoy_dynamic_module_callback_network_filter_config_timer_delete. Since its lifecycle is
++ * owned/managed by the module, this has _module_ptr suffix.
++ */
++typedef void* envoy_dynamic_module_type_network_filter_config_timer_module_ptr;
++
+ /**
+  * envoy_dynamic_module_type_on_network_filter_data_status represents the status of the filter
+  * after processing data. This corresponds to `Network::FilterStatus` in envoy/network/filter.h.
+@@ -4903,6 +4916,31 @@ void envoy_dynamic_module_on_network_filter_config_scheduled(
+     envoy_dynamic_module_type_network_filter_config_module_ptr filter_config_ptr,
+     uint64_t event_id);
+ 
++/**
++ * envoy_dynamic_module_on_network_filter_config_timer_fired is called on the main thread when a
++ * timer created by envoy_dynamic_module_callback_network_filter_config_timer_new fires.
++ *
++ * This is optional. Only modules that create config timers need to implement it.
++ *
++ * The timer is one-shot per Envoy semantics; the module re-arms it by calling
++ * envoy_dynamic_module_callback_network_filter_config_timer_enable again for periodic behavior.
++ *
++ * If the module calls envoy_dynamic_module_callback_network_filter_config_timer_delete on this
++ * timer from inside this hook, the deletion is deferred until the hook returns, so timer_ptr stays
++ * usable until then. The timer is freed when the hook returns, so a call to
++ * envoy_dynamic_module_callback_network_filter_config_timer_enable made after that delete has no
++ * lasting effect: the timer will not fire.
++ *
++ * @param filter_config_envoy_ptr is the pointer to the DynamicModuleNetworkFilterConfig object.
++ * @param filter_config_module_ptr is the pointer to the in-module network filter configuration
++ * created by envoy_dynamic_module_on_network_filter_config_new.
++ * @param timer_ptr is the pointer to the timer that fired.
++ */
++void envoy_dynamic_module_on_network_filter_config_timer_fired(
++    envoy_dynamic_module_type_network_filter_config_envoy_ptr filter_config_envoy_ptr,
++    envoy_dynamic_module_type_network_filter_config_module_ptr filter_config_module_ptr,
++    envoy_dynamic_module_type_network_filter_config_timer_module_ptr timer_ptr);
++
+ /**
+  * envoy_dynamic_module_on_network_filter_above_write_buffer_high_watermark is called when the
+  * write buffer for the connection goes over its high watermark. This can be used to implement
+@@ -6670,6 +6708,109 @@ ENVOY_DYNAMIC_MODULE_CALLBACK_EXPORT
+ void envoy_dynamic_module_callback_network_filter_timer_delete(
+     envoy_dynamic_module_type_network_filter_timer_module_ptr timer_ptr);
+ 
++// --------------------- Network Filter Callbacks - Config Timers ------------------------------
++
++/**
++ * envoy_dynamic_module_callback_network_filter_config_timer_new creates a new timer on the main
++ * thread. The timer is created disarmed; call
++ * envoy_dynamic_module_callback_network_filter_config_timer_enable to arm it.
++ *
++ * When the timer fires, envoy_dynamic_module_on_network_filter_config_timer_fired is called on the
++ * main thread as long as the filter configuration is still alive. Envoy destroys a filter
++ * configuration once its listener or filter chain is gone or an ECDS update has replaced it, and
++ * the last connection that uses it has closed. Until then, each connection opened before the
++ * change keeps the old configuration alive, so its timer keeps firing beside the new one's for as
++ * long as such a connection stays open.
++ *
++ * This must be called on the main thread, for example from
++ * envoy_dynamic_module_on_network_filter_config_new or from a config scheduled event. Off the main
++ * thread an Envoy bug is logged and the returned timer can't be armed.
++ *
++ * @param filter_config_envoy_ptr is the pointer to the DynamicModuleNetworkFilterConfig object.
++ * @return the new timer. It is never NULL.
++ *
++ * NOTE: it is the caller's responsibility to delete the timer using
++ * envoy_dynamic_module_callback_network_filter_config_timer_delete when it is no longer needed. A
++ * module should delete its timers no later than
++ * envoy_dynamic_module_on_network_filter_config_destroy.
++ */
++ENVOY_DYNAMIC_MODULE_CALLBACK_EXPORT
++envoy_dynamic_module_type_network_filter_config_timer_module_ptr
++envoy_dynamic_module_callback_network_
+```
+
+**File**: `source/extensions/dynamic_modules/abi_impl.cc` (modified, +16/-0)
+```diff
+@@ -1650,6 +1650,22 @@ WEAK_STUB(envoy_dynamic_module_type_network_filter_config_scheduler_module_ptr,
+ WEAK_STUB_VOID(envoy_dynamic_module_callback_network_filter_config_scheduler_delete,
+                envoy_dynamic_module_type_network_filter_config_scheduler_module_ptr)
+ 
++WEAK_STUB(envoy_dynamic_module_type_network_filter_config_timer_module_ptr,
++          envoy_dynamic_module_callback_network_filter_config_timer_new, nullptr,
++          envoy_dynamic_module_type_network_filter_config_envoy_ptr)
++
++WEAK_STUB_VOID(envoy_dynamic_module_callback_network_filter_config_timer_enable,
++               envoy_dynamic_module_type_network_filter_config_timer_module_ptr, uint64_t)
++
++WEAK_STUB_VOID(envoy_dynamic_module_callback_network_filter_config_timer_disable,
++               envoy_dynamic_module_type_network_filter_config_timer_module_ptr)
++
++WEAK_STUB(bool, envoy_dynamic_module_callback_network_filter_config_timer_enabled, false,
++          envoy_dynamic_module_type_network_filter_config_timer_module_ptr)
++
++WEAK_STUB_VOID(envoy_dynamic_module_callback_network_filter_config_timer_delete,
++               envoy_dynamic_module_type_network_filter_config_timer_module_ptr)
++
+ WEAK_STUB_VOID(envoy_dynamic_module_callback_network_filter_config_scheduler_commit,
+                envoy_dynamic_module_type_network_filter_config_scheduler_module_ptr, uint64_t)
+ 
+```
+
+**File**: `source/extensions/dynamic_modules/sdk/rust/src/abi.rs` (modified, +136/-0)
+```diff
+@@ -4757,6 +4757,16 @@ pub type envoy_dynamic_module_type_network_filter_timer_module_ptr = *mut ::std:
+  destruction is done by envoy_dynamic_module_callback_network_filter_config_scheduler_delete.
+  Since its lifecycle is owned/managed by the module, this has _module_ptr suffix.*/
+ pub type envoy_dynamic_module_type_network_filter_config_scheduler_module_ptr = *mut ::std::os::raw::c_void;
++/** envoy_dynamic_module_type_network_filter_config_timer_module_ptr is a raw pointer to the
++ DynamicModuleNetworkFilterConfigTimer class in Envoy. The timer runs on the main thread.
++
++ OWNERSHIP: The allocation is done by Envoy but the module is responsible for managing the
++ lifetime of the pointer. Notably, it must be explicitly destroyed by the module when the timer is
++ no longer needed. The creation of this pointer is done by
++ envoy_dynamic_module_callback_network_filter_config_timer_new and the destruction is done by
++ envoy_dynamic_module_callback_network_filter_config_timer_delete. Since its lifecycle is
++ owned/managed by the module, this has _module_ptr suffix.*/
++pub type envoy_dynamic_module_type_network_filter_config_timer_module_ptr = *mut ::std::os::raw::c_void;
+ #[repr(u32)]
+ /** envoy_dynamic_module_type_on_network_filter_data_status represents the status of the filter
+  after processing data. This corresponds to `Network::FilterStatus` in envoy/network/filter.h.*/
+@@ -4993,6 +5003,32 @@ unsafe extern "C" {
+     );
+ }
+ #[cfg_attr(envoy_dynamic_module_dll, link(name = "envoy", kind = "raw-dylib"))]
++unsafe extern "C" {
++    /** envoy_dynamic_module_on_network_filter_config_timer_fired is called on the main thread when a
++ timer created by envoy_dynamic_module_callback_network_filter_config_timer_new fires.
++
++ This is optional. Only modules that create config timers need to implement it.
++
++ The timer is one-shot per Envoy semantics; the module re-arms it by calling
++ envoy_dynamic_module_callback_network_filter_config_timer_enable again for periodic behavior.
++
++ If the module calls envoy_dynamic_module_callback_network_filter_config_timer_delete on this
++ timer from inside this hook, the deletion is deferred until the hook returns, so timer_ptr stays
++ usable until then. The timer is freed when the hook returns, so a call to
++ envoy_dynamic_module_callback_network_filter_config_timer_enable made after that delete has no
++ lasting effect: the timer will not fire.
++
++ @param filter_config_envoy_ptr is the pointer to the DynamicModuleNetworkFilterConfig object.
++ @param filter_config_module_ptr is the pointer to the in-module network filter configuration
++ created by envoy_dynamic_module_on_network_filter_config_new.
++ @param timer_ptr is the pointer to the timer that fired.*/
++    pub fn envoy_dynamic_module_on_network_filter_config_timer_fired(
++        filter_config_envoy_ptr: envoy_dynamic_module_type_network_filter_config_envoy_ptr,
++        filter_config_module_ptr: envoy_dynamic_module_type_network_filter_config_module_ptr,
++        timer_ptr: envoy_dynamic_module_type_network_filter_config_timer_module_ptr,
++    );
++}
++#[cfg_attr(envoy_dynamic_module_dll, link(name = "envoy", kind = "raw-dylib"))]
+ unsafe extern "C" {
+     /** envoy_dynamic_module_on_network_filter_above_write_buffer_high_watermark is called when the
+  write buffer for the connection goes over its high watermark. This can be used to implement
+@@ -6773,6 +6809,106 @@ unsafe extern "C" {
+     );
+ }
+ #[cfg_attr(envoy_dynamic_module_dll, link(name = "envoy", kind = "raw-dylib"))]
++unsafe extern "C" {
++    /** envoy_dynamic_module_callback_network_filter_config_timer_new creates a new timer on the main
++ thread. The timer is created disarmed; call
++ envoy_dynamic_module_callback_network_filter_config_timer_enable to arm it.
++
++ When the timer fires, envoy_dynamic_module_on_network_filter_config_timer_fired is called on the
++ main thread as long as the filter configuration is still alive. Envoy destroys a filter
++ configuration once its listener or filter chain is gone or an ECDS update has replaced it, and
++ the last connection that uses it has closed. Until then, each connection opened before the
++ change keeps the old configuration alive, so its timer keeps firing beside the new one's for as
++ long as such a connection stays open.
++
++ This must be called on the main thread, for example from
++ envoy_dynamic_module_on_network_filter_config_new or from a config scheduled event. Off the main
++ thread an Envoy bug is logged and the returned timer can't be armed.
++
++ @param filter_config_envoy_ptr is the pointer to the DynamicModuleNetworkFilterConfig object.
++ @return the new timer. It is never NULL.
++
++ NOTE: it is the caller's responsibility to delete the timer using
++ envoy_dynamic_module_callback_network_filter_config_timer_delete when it is no longer needed. A
++ module should delete its timers no later than
++ envoy_dynamic_module_on_network_filter_config_destroy.*/
++    pub fn envoy_dynamic_module_callback_network_filter_config_t
+```
+
+**File**: `source/extensions/dynamic_modules/sdk/rust/src/lib_test.rs` (modified, +198/-0)
+```diff
+@@ -2130,6 +2130,204 @@ fn test_envoy_dynamic_module_on_network_filter_config_destroy() {
+   assert!(DROPPED.load(std::sync::atomic::Ordering::SeqCst));
  }
  
- // A cached entry serves the record. A counter of another store, planted under a tuple's key, takes
++// Recorded state of the network filter config timer stubs. The timer pointer is a fixed address
++// that the stubs never dereference.
++static MOCK_CONFIG_TIMER_DELAY_MS: std::sync::atomic::AtomicU64 =
++  std::sync::atomic::AtomicU64::new(0);
++static MOCK_CONFIG_TIMER_ENABLED: AtomicBool = AtomicBool::new(false);
++static MOCK_CONFIG_TIMER_DELETED: AtomicBool = AtomicBool::new(false);
++static MOCK_CONFIG_TIMER_BYTE: u8 = 0;
++static CONFIG_TIMER_TEST_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
++
++fn reset_config_timer_mocks() {
++  MOCK_CONFIG_TIMER_DELAY_MS.store(0, std::sync::atomic::Ordering::SeqCst);
++  MOCK_CONFIG_TIMER_ENABLED.store(false, std::sync::atomic::Ordering::SeqCst);
++  MOCK_CONFIG_TIMER_DELETED.store(false, std::sync::atomic::Ordering::SeqCst);
++}
++
++#[no_mangle]
++pub extern "C" fn envoy_dynamic_module_callback_network_filter_config_timer_new(
++  _filter_config_envoy_ptr: abi::envoy_dynamic_module_type_network_filter_config_envoy_ptr,
++) -> abi::envoy_dynamic_module_type_network_filter_config_timer_module_ptr {
++  &MOCK_CONFIG_TIMER_BYTE as *const u8 as *mut std::ffi::c_void
++}
++
++#[no_mangle]
++pub extern "C" fn envoy_dynamic_module_callback_network_filter_config_timer_enable(
++  _timer_ptr: abi::envoy_dynamic_module_type_network_filter_config_timer_module_ptr,
++  delay_milliseconds: u64,
++) {
++  MOCK_CONFIG_TIMER_DELAY_MS.store(delay_milliseconds, std::sync::atomic::Ordering::SeqCst);
++  MOCK_CONFIG_TIMER_ENABLED.store(true, std::sync::atomic::Ordering::SeqCst);
++}
++
++#[no_mangle]
++pub extern "C" fn envoy_dynamic_module_callback_network_filter_config_timer_disable(
++  _timer_ptr: abi::envoy_dynamic_module_type_network_filter_config_timer_module_ptr,
++) {
++  MOCK_CONFIG_TIMER_ENABLED.store(false, std::sync::atomic::Ordering::SeqCst);
++}
++
++#[no_mangle]
++pub extern "C" fn envoy_dynamic_module_callback_network_filter_config_timer_enabled(
++  _timer_ptr: abi::envoy_dynamic_module_type_network_filter_config_timer_module_ptr,
++) -> bool {
++  MOCK_CONFIG_TIMER_ENABLED.load(std::sync::atomic::Ordering::SeqCst)
++}
++
++#[no_mangle]
++pub extern "C" fn envoy_dynamic_module_callback_network_filter_config_timer_delete(
++  _timer_ptr: abi::envoy_dynamic_module_type_network_filter_config_timer_module_ptr,
++) {
++  MOCK_CONFIG_TIMER_DELETED.store(true, std::sync::atomic::Ordering::SeqCst);
++}
++
++#[test]
++fn test_network_filter_config_new_timer_enable_disable_drop() {
++  let _guard = CONFIG_TIMER_TEST_LOCK
++    .lock()
++    .unwrap_or_else(|e| e.into_inner());
++  reset_config_timer_mocks();
++  let config = EnvoyNetworkFilterConfigImpl {
++    raw: std::ptr::null_mut(),
++  };
++  let timer = config.new_timer();
++  assert_ne!(timer.id(), 0);
++  assert!(!timer.enabled());
++  timer.enable(std::time::Duration::from_millis(250));
++  assert!(timer.enabled());
++  assert_eq!(
++    MOCK_CONFIG_TIMER_DELAY_MS.load(std::sync::atomic::Ordering::SeqCst),
++    250
++  );
++  timer.disable();
++  assert!(!timer.enabled());
++  assert!(!MOCK_CONFIG_TIMER_DELETED.load(std::sync::atomic::Ordering::SeqCst));
++  drop(timer);
++  assert!(MOCK_CONFIG_TIMER_DELETED.load(std::sync::atomic::Ordering::SeqCst));
++  reset_config_timer_mocks();
++}
++
++#[test]
++fn test_network_filter_config_timer_enable_saturates_huge_delay() {
++  let _guard = CONFIG_TIMER_TEST_LOCK
++    .lock()
++    .unwrap_or_else(|e| e.into_inner());
++  reset_config_timer_mocks();
++  let config = EnvoyNetworkFilterConfigImpl {
++    raw: std::ptr::null_mut(),
++  };
++  let timer = config.new_timer();
++  timer.enable(std::time::Duration::from_secs(u64::MAX));
++  assert_eq!(
++    MOCK_CONFIG_TIMER_DELAY_MS.load(std::sync::atomic::Ordering::SeqCst),
++    u64::MAX
++  );
++  drop(timer);
++  reset_config_timer_mocks();
++}
++
++#[test]
++fn test_network_filter_config_timer_fired_callback() {
++  let _guard = CONFIG_TIMER_TEST_LOCK
++    .lock()
++    .unwrap_or_else(|e| e.into_inner());
++  reset_config_timer_mocks();
++  static FIRED_TIMER_ID: AtomicUsize = AtomicUsize::new(0);
++  static FIRED_CONFIG_ENVOY_PTR: AtomicUsize = AtomicUsize::new(0);
++  struct TestNetworkFilterConfig;
++  impl<ENF: EnvoyNetworkFilter> NetworkFilterConfig<ENF> for TestNetworkFilterConfig {
++    fn new_network_filter(&self, _envoy: &mut ENF) -> Box<dyn NetworkFilter<ENF>> {
++      Box::new(TestNetworkFilter)
++    }
++
++    fn on_config_timer_fired(
++      &self,
++      envoy_config: &mut EnvoyNetworkFilterConfigImpl,
++      timer: &dyn EnvoyNetworkFilterConfigTimer,
++    ) {
++      FIRED_CONFIG_ENVOY_PTR.store(
++        envoy_config.raw as usize,
++        std::sync::atomic::Ordering::SeqCst,
++      );
++      FIRED_TIMER_ID.store(timer.id(), std::sync::atomic::Ordering::SeqCst);
++      // Re-arming through the non-owning reference keeps the timer periodic.
++      timer.enable(std::time::Duration::from_millis(40));
++    }
++  }
++  struct TestNetworkFilter;
++
+```
+
+**File**: `source/extensions/dynamic_modules/sdk/rust/src/network.rs` (modified, +192/-0)
+```diff
+@@ -97,6 +97,17 @@ pub trait EnvoyNetworkFilterConfig {
+   /// of the filter bypasses the overload manager. Filters of a filter chain that FCDS delivers do
+   /// not see the bypass and get the load shed point.
+   fn get_load_shed_point(&self, name: &str) -> Option<Box<dyn EnvoyLoadShedPoint>>;
++
++  /// Create a timer on the main thread. The timer is created disarmed; call
++  /// [`EnvoyNetworkFilterConfigTimer::enable`] to arm it. When it fires,
++  /// [`NetworkFilterConfig::on_config_timer_fired`] is called on the main thread as long as the
++  /// filter configuration is still alive.
++  ///
++  /// This must only be called on the main thread, e.g. while the filter configuration is being
++  /// created or from [`NetworkFilterConfig::on_config_timer_fired`]. Dropping the returned handle
++  /// destroys the timer. See [`EnvoyNetworkFilterConfigTimer`] for the threads it may be dropped
++  /// on.
++  fn new_timer(&self) -> Box<dyn EnvoyNetworkFilterConfigTimer>;
+ }
+ 
+ /// The trait that represents the configuration for an Envoy network filter configuration.
+@@ -119,6 +130,24 @@ pub trait NetworkFilterConfig<ENF: EnvoyNetworkFilter>: Sync {
+   ///
+   /// See [`EnvoyNetworkFilterConfig::new_config_scheduler`] for more details on how to use this.
+   fn on_config_scheduled(&self, _event_id: u64) {}
++
++  /// This is called on the main thread when a timer created by
++  /// [`EnvoyNetworkFilterConfig::new_timer`] fires.
++  ///
++  /// * `envoy_config` can be used to interact with the underlying Envoy filter config object, for
++  ///   example to emit the metrics defined on it or to create another timer.
++  /// * `timer` is a non-owning reference to the timer that fired.
++  ///
++  /// The timer is one-shot: re-arm it with [`EnvoyNetworkFilterConfigTimer::enable`] for periodic
++  /// behavior, or stop it with [`EnvoyNetworkFilterConfigTimer::disable`]. Use
++  /// [`EnvoyNetworkFilterConfigTimer::id`] to tell which timer fired when the config owns several.
++  /// The default implementation does nothing.
++  fn on_config_timer_fired(
++    &self,
++    _envoy_config: &mut EnvoyNetworkFilterConfigImpl,
++    _timer: &dyn EnvoyNetworkFilterConfigTimer,
++  ) {
++  }
+ }
+ 
+ /// The trait that corresponds to an Envoy network filter for each TCP connection
+@@ -948,6 +977,104 @@ fn saturating_millis(delay: std::time::Duration) -> u64 {
+   u64::try_from(delay.as_millis()).unwrap_or(u64::MAX)
+ }
+ 
++/// Owning implementation of [`EnvoyNetworkFilterConfigTimer`]. Calls `config_timer_delete` on
++/// drop.
++struct EnvoyNetworkFilterConfigTimerImpl {
++  raw_ptr: abi::envoy_dynamic_module_type_network_filter_config_timer_module_ptr,
++}
++
++// SAFETY: The raw pointer is only used to call the Envoy callbacks, which are main thread only
++// except for the delete, which Envoy posts to the main thread when called from a worker.
++unsafe impl Send for EnvoyNetworkFilterConfigTimerImpl {}
++unsafe impl Sync for EnvoyNetworkFilterConfigTimerImpl {}
++
++impl Drop for EnvoyNetworkFilterConfigTimerImpl {
++  fn drop(&mut self) {
++    unsafe {
++      abi::envoy_dynamic_module_callback_network_filter_config_timer_delete(self.raw_ptr);
++    }
++  }
++}
++
++impl EnvoyNetworkFilterConfigTimer for EnvoyNetworkFilterConfigTimerImpl {
++  fn id(&self) -> usize {
++    self.raw_ptr as usize
++  }
++
++  fn enable(&self, delay: std::time::Duration) {
++    unsafe {
++      abi::envoy_dynamic_module_callback_network_filter_config_timer_enable(
++        self.raw_ptr,
++        saturating_millis(delay),
++      );
++    }
++  }
++
++  fn disable(&self) {
++    unsafe {
++      abi::envoy_dynamic_module_callback_network_filter_config_timer_disable(self.raw_ptr);
++    }
++  }
++
++  fn enabled(&self) -> bool {
++    unsafe { abi::envoy_dynamic_module_callback_network_filter_config_timer_enabled(self.raw_ptr) }
++  }
++}
++
++/// Non-owning reference to a config timer, used in the
++/// [`NetworkFilterConfig::on_config_timer_fired`] callback. Does NOT call `config_timer_delete` on
++/// drop.
++struct EnvoyNetworkFilterConfigTimerRef {
++  raw_ptr: abi::envoy_dynamic_module_type_network_filter_config_timer_module_ptr,
++}
++
++// SAFETY: The reference is only used on the main thread inside the fired hook.
++unsafe impl Send for EnvoyNetworkFilterConfigTimerRef {}
++unsafe impl Sync for EnvoyNetworkFilterConfigTimerRef {}
++
++impl EnvoyNetworkFilterConfigTimer for EnvoyNetworkFilterConfigTimerRef {
++  fn id(&self) -> usize {
++    self.raw_ptr as usize
++  }
++
++  fn enable(&self, delay: std::time::Duration) {
++    unsafe {
++      abi::envoy_dynamic_module_callback_network_filter_config_timer_enable(
++        self.raw_ptr,
++        saturating_millis(delay),
++      );
++    }
++  }
++
++  fn disable(&self) {
++    unsafe {
++      abi::envoy_dynamic_module_callback_network_filter_config_timer_disable(self.raw_ptr);
++    }
++  }
++
++  fn enabled(&self) -> bool {
++    unsafe { abi::envoy_dynamic_module_callback_network_filter_config_timer_enabled(self.raw_ptr) }
++  }
++}
++
++impl EnvoyNetworkFilterConfigTimer for Box<dyn Envoy
+```
+
+**File**: `source/extensions/filters/network/dynamic_modules/BUILD` (modified, +2/-0)
+```diff
+@@ -36,6 +36,8 @@ envoy_cc_library(
+     deps = [
+         ":filter_config_lib",
+         "//envoy/access_log:access_log_interface",
++        "//envoy/event:dispatcher_interface",
++        "//envoy/event:dispatcher_thread_deletable",
+         "//envoy/event:schedulable_cb_interface",
+         "//envoy/event:timer_interface",
+         "//envoy/http:async_client_interface",
+```
+
+**File**: `source/extensions/filters/network/dynamic_modules/abi_impl.cc` (modified, +121/-0)
+```diff
+@@ -2,8 +2,11 @@
+ #include <chrono>
+ #include <cstddef>
+ #include <limits>
++#include <memory>
+ 
+ #include "envoy/config/core/v3/socket_option.pb.h"
++#include "envoy/event/dispatcher.h"
++#include "envoy/event/dispatcher_thread_deletable.h"
+ #include "envoy/http/message.h"
+ #include "envoy/registry/registry.h"
+ #include "envoy/router/string_accessor.h"
+@@ -41,6 +44,7 @@ using Envoy::Extensions::DynamicModules::narrowToInt;
+ using Envoy::Extensions::DynamicModules::NetworkFilters::DynamicModuleNetworkFilter;
+ using Envoy::Extensions::DynamicModules::NetworkFilters::DynamicModuleNetworkFilterConfig;
+ using Envoy::Extensions::DynamicModules::NetworkFilters::DynamicModuleNetworkFilterConfigScheduler;
++using Envoy::Extensions::DynamicModules::NetworkFilters::DynamicModuleNetworkFilterConfigTimer;
+ using Envoy::Extensions::DynamicModules::NetworkFilters::DynamicModuleNetworkFilterScheduler;
+ using Envoy::Extensions::DynamicModules::NetworkFilters::DynamicModuleNetworkFilterTimer;
+ namespace Buffer = Envoy::Buffer;
+@@ -1738,6 +1742,123 @@ envoy_dynamic_module_callback_network_filter_config_scheduler_new(
+   return new DynamicModuleNetworkFilterConfigScheduler(filter_config->scheduler_target_);
+ }
+ 
++envoy_dynamic_module_type_network_filter_config_timer_module_ptr
++envoy_dynamic_module_callback_network_filter_config_timer_new(
++    envoy_dynamic_module_type_network_filter_config_envoy_ptr filter_config_envoy_ptr) {
++  auto* config = static_cast<DynamicModuleNetworkFilterConfig*>(filter_config_envoy_ptr);
++  // The wrapper is allocated first so the callback can capture its stable heap address.
++  auto* timer_wrapper = new DynamicModuleNetworkFilterConfigTimer(config->weak_from_this(),
++                                                                  config->main_thread_dispatcher_);
++  if (!Envoy::Thread::MainThread::isMainOrTestThread()) {
++    IS_ENVOY_BUG("envoy_dynamic_module_callback_network_filter_config_timer_new must be called on "
++                 "the main thread");
++    return static_cast<void*>(timer_wrapper);
++  }
++  timer_wrapper->setTimer(config->main_thread_dispatcher_.createTimer(
++      [weak_config = config->weak_from_this(), timer_wrapper]() {
++        // Released last, when the callback returns. If it is the last reference, that runs the
++        // config's destroy hook, which may delete this timer, so nothing below may run after it.
++        auto config_shared = weak_config.lock();
++        if (config_shared == nullptr || timer_wrapper->inactive() ||
++            config_shared->in_module_config_ == nullptr ||
++            config_shared->on_network_filter_config_timer_fired_ == nullptr) {
++          return;
++        }
++        timer_wrapper->beginFiring();
++        config_shared->on_network_filter_config_timer_fired_(config_shared.get(),
++                                                             config_shared->in_module_config_,
++                                                             static_cast<void*>(timer_wrapper));
++        if (timer_wrapper->endFiring()) {
++          delete timer_wrapper;
++        }
++      }));
++  return static_cast<void*>(timer_wrapper);
++}
++
++void envoy_dynamic_module_callback_network_filter_config_timer_enable(
++    envoy_dynamic_module_type_network_filter_config_timer_module_ptr timer_ptr,
++    uint64_t delay_milliseconds) {
++  if (!Envoy::Thread::MainThread::isMainOrTestThread()) {
++    IS_ENVOY_BUG("envoy_dynamic_module_callback_network_filter_config_timer_enable must be called "
++                 "on the main thread");
++    return;
++  }
++  auto* timer = static_cast<DynamicModuleNetworkFilterConfigTimer*>(timer_ptr);
++  // A timer of a destroyed config, or one a worker deleted, stays disarmed.
++  if (timer->inactive() || !timer->timer().has_value()) {
++    return;
++  }
++  // Keeps a huge delay from overflowing the signed time arithmetic of the dispatcher.
++  constexpr uint64_t max_delay_milliseconds =
++      std::chrono::milliseconds(std::chrono::hours(24 * 365)).count();
++  timer->timer()->enableTimer(
++      std::chrono::milliseconds(std::min(delay_milliseconds, max_delay_milliseconds)));
++}
++
++void envoy_dynamic_module_callback_network_filter_config_timer_disable(
++    envoy_dynamic_module_type_network_filter_config_timer_module_ptr timer_ptr) {
++  if (!Envoy::Thread::MainThread::isMainOrTestThread()) {
++    IS_ENVOY_BUG("envoy_dynamic_module_callback_network_filter_config_timer_disable must be "
++                 "called on the main thread");
++    return;
++  }
++  auto timer = static_cast<DynamicModuleNetworkFilterConfigTimer*>(timer_ptr)->timer();
++  if (timer.has_value()) {
++    timer->disableTimer();
++  }
++}
++
++bool envoy_dynamic_module_callback_network_filter_config_timer_enabled(
++    envoy_dynamic_module_type_network_filter_config_timer_module_ptr timer_ptr) {
++  if (!Envoy::Thread::MainThread::isMainOrTestThread()) {
++    IS_ENVOY_BUG("envoy_dynamic_module_callback_network_filter_config_timer_enabled must be "
++                 "called on the main 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #50309** (2026-12-19): dynamic_modules: fail closed after nested Rust network hook panics (@mathetake)
+- **PR #50307** (2026-12-20): dynamic_modules: add a config-level timer to network filters (@mathetake)
+- **PR #50302** (2026-12-18): dynamic_modules: revert 48974 - let a stats sink retain its flush snapshot past the flush hook (@jmarantz)
+- **PR #50300** (2026-12-18): deps: Bump `bazel-registry` -> 9f53d68 (+gperftools) (@dependency-envoy[bot])
 - **PR #50299** (closed): deps: Bump `bazel-registry` -> 98f58b1 (@dependency-envoy[bot])
 - **PR #50298** (2026-12-18): deps: Bump `bazel-registry` -> 42aa598 (+2 deps) (@dependency-envoy[bot])
-- **PR #50297** (2026-12-18): deps: Bump `opentelemetry-cpp` -> 1.30.0 (@dependency-envoy[bot])
-- **PR #50296** (closed): [WIP] deps: Bump `gperftools` -> 2.19.3 (@dependency-envoy[bot])
-- **PR #50294** (2026-12-18): deps: Bump `boringssl` -> 0.20261208.0 (+2 deps) (@dependency-envoy[bot])
-- **PR #50293** (2026-12-18): deps: Bump `proxy-wasm-cpp-host` -> 0.0.0-260704-f2db56a.envoy.2 (@dependency-envoy[bot])
 
 ---
 
@@ -1847,22 +2021,28 @@ Signed-off-by: Ryan Northey <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. tcp_proxy: fix double counting of tunnel bytes
+## X. ext_proc: keep a request that the HTTP service client starts from a reply callba
 
 **RULE**:
-When implementing operations in `changelogs/current/bug_fixes/tcp_proxy__tunnel-byte-accounting.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelogs/current/bug_fixes/ext_proc__http-service-reentrant-request.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e2598550`: tcp_proxy: fix double counting of tunnel bytes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b3144e3d`: ext_proc: keep a request that the HTTP service client starts from a reply callback. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelogs/current/bug_fixes/tcp_proxy__tunnel-byte-accounting.rst`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelogs/current/bug_fixes/ext_proc__http-service-reentrant-request.rst`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-Fixed double counting of upstream wire bytes for TCP-over-HTTP tunnels. The HTTP codec now owns
-upstream byte accounting, including buffered early data, while raw TCP accounting is unchanged.
+Fixed the :ref:`external processing filter <config_http_filters_ext_proc>` configured with
+:ref:`http_service <envoy_v3_api_field_extensions.filters.http.ext_proc.v3.ExternalProcessor.http_service>`
+losing track of a request to the side service that was sent while the reply to the previous request
+was being handled, for example the response headers message of a local reply sent while handling
+the request headers reply. The reply to that request was dropped, so the stream waited for
+:ref:`message_timeout <envoy_v3_api_field_extensions.filters.http.ext_proc.v3.ExternalProcessor.message_timeout>`,
+and the request was not cancelled when the stream was destroyed, so its completion called into the
+destroyed HTTP client.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1872,7 +2052,7 @@ upstream byte accounting, including buffered early data, while raw TCP accountin
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e2598550` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b3144e3d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

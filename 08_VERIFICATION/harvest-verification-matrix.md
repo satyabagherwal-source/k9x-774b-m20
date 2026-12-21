@@ -20667,3 +20667,7 @@
 | `CYCLE-20261221-QMNT` | `2026-12-21T02:02:18.809Z` | `apache/arrow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15200` | Yes (`70ea20e0...`) |
 | `CYCLE-20261221-QWUO` | `2026-12-21T02:02:32.016Z` | `Ontos-AI/knowhere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15201` | Yes (`e4efd5ad...`) |
 | `CYCLE-20261221-7G2J` | `2026-12-21T02:15:23.419Z` | `meta/folly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15202` | Yes (`f7b3808f...`) |
+| `CYCLE-20261221-0BI3` | `2026-12-21T02:37:50.523Z` | `tw93/Mole` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15203` | Yes (`41fb345f...`) |
+| `CYCLE-20261221-0DIX` | `2026-12-21T02:37:53.145Z` | `envoyproxy/envoy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15204` | Yes (`805ee368...`) |
+| `CYCLE-20261221-0ITW` | `2026-12-21T02:38:00.020Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15205` | Yes (`7f74c71e...`) |
+| `CYCLE-2026-12-21-PROJ-EVOLVE` | `2026-12-21T02:38:38.610Z` | `bitterbot-ai-bitterbot-desktop` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-8711D572` [Domain H] | Yes (`4fc6cfe5...`) |

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-21T00:54:03.454Z",
+  "updated_at": "2026-12-21T02:38:38.605Z",
   "statistics": {
-    "total_nodes": 1136,
-    "total_edges": 393,
+    "total_nodes": 1137,
+    "total_edges": 394,
     "domain_distribution": {
       "D": 543,
       "M": 1,
-      "H": 302,
+      "H": 303,
       "J": 41,
       "K": 100,
       "L": 32,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 380,
+      "CONSTRAINED_BY_ARCHITECTURE": 381,
       "VERIFIED_BY_TEST": 9,
       "STYLED_BY_DESIGN": 4
     }
@@ -25313,6 +25313,29 @@
       ],
       "created_at": "2026-12-21T00:54:03.454Z",
       "updated_at": "2026-12-21T00:54:03.454Z"
+    },
+    "DOM-H-8711D572": {
+      "id": "DOM-H-8711D572",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "memory): condense search guidance within the chat tool budget",
+      "summary": "Prevents defects observed in production commit `1d06737d`: memory): condense search guidance within the chat tool budget. Unvalidated execut -> When implementing operations in `src/agents/tools/memory-tool.ts`, engineers MUST enforce rigorous boundary validation, safe state transitio",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://bitterbot-ai-bitterbot-desktop/bitterbot-ai-bitterbot-desktop-learnings.md",
+        "source_version": "1d06737d",
+        "observed_at": "2026-12-21T02:37:58.489Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (bitterbot-ai-bitterbot-desktop)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence",
+        "J"
+      ],
+      "created_at": "2026-12-21T02:38:38.605Z",
+      "updated_at": "2026-12-21T02:38:38.605Z"
     }
   },
   "edges": [
@@ -29245,6 +29268,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-I-0BF1FFD9 [I] with Domain G",
       "created_at": "2026-12-21T00:54:03.454Z"
+    },
+    {
+      "id": "EDGE-874D3B5C18CE",
+      "sourceId": "DOM-H-8711D572",
+      "targetId": "NODE-J-domain-bridge-j",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-H-8711D572 [H] with Domain J",
+      "created_at": "2026-12-21T02:38:38.605Z"
     }
   ]
 }

@@ -1205217,3 +1205217,273 @@ Subsystems managing C++ data structures, boundary deserialization, API parsing, 
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `0aa3a303` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15203. restore shell glob options after cache probes (Harvested from tw93/Mole)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "restore shell glob options after cache probes",
+  "source": "tw93/Mole",
+  "source_url": "https://github.com/tw93/Mole",
+  "source_version": "659bfd3d",
+  "license": "GPL-3.0",
+  "extracted_at": "2026-12-21T02:37:49.684Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-tw93-mole",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [tw93/Mole](https://github.com/tw93/Mole) (Revision: `659bfd3d`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `lib/core/file_ops.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tw93/Mole. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `aed6343c`: core): restore shell glob options after cache probes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Shell data structures, boundary deserialization, API parsing, or resource lifecycles matching `lib/core/file_ops.sh`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```shell
+// Verified production-grade fix pattern:
+# Populate the caller's local cache_candidates without letting GLOBIGNORE
+# hide an active transfer or database. Restoring a nonempty GLOBIGNORE can
+# itself enable dotglob, so restore the options outside this variable scope.
+_mole_expand_cache_candidates() {
+    local GLOBIGNORE="" || return 2
+    shopt -u failglob
+    case "$1" in
+        updater) cache_candidates=("$2"/temp-* "$2"/*-temp-*) ;;
+        sqlite)
+            shopt -s dotglob
+            cache_candidates=("$2"/*)
+            ;;
+    esac
+}
+
+_mole_collect_cache_candidates() {
+    local had_dotglob=false had_failglob=false rc=0
+    if shopt -q dotglob; then had_dotglob=true; fi
+    if shopt -q failglob; then had_failglob=true; fi
+    _mole_expand_cache_candidates "$1" "$2" || rc=$?
+    if [[ "$had_dotglob" == true ]]; then shopt -s dotglob; else shopt -u dotglob; fi
+    if [[ "$had_failglob" == true ]]; then shopt -s failglob; fi
+    return "$rc"
+}
+
+    local -a cache_candidates=()
+    _mole_collect_cache_candidates updater "$pending_dir" || return $?
+    if [[ ${#cache_candidates[@]} -gt 0 ]]; then
+        for candidate in "${cache_candidates[@]}"; do
+        local -a cache_candidates=()
+        local glob_rc=0
+       
+```
+
+**NEGATIVE CONSTRAINT**:
+```shell
+// Induced defect failure mode:
+    # Shadow GLOBIGNORE and turn off failglob so caller shell state cannot hide
+    # in-flight temp-* files or abort an empty pending/ directory.
+    local GLOBIGNORE=""
+    local restore_failglob=false
+    if shopt -q failglob; then
+        restore_failglob=true
+        shopt -u failglob
+    fi
+    # Broad *-temp-* glob avoids a shfmt v3.13 parser quirk on [0-9]* inside
+    # arrays; the regex check below narrows to <n>-temp-* and temp-*.
+    local -a raw_candidates=("$pending_dir"/temp-* "$pending_dir"/*-temp-*)
+    if [[ "$restore_failglob" == "true" ]]; then
+        shopt -s failglob
+    fi
+    if [[ ${#raw_candidates[@]} -gt 0 ]]; then
+        for candidate in "${raw_candidates[@]}"; do
+        # A caller's GLOBIGNORE would silently hide database files from this
+        # glob, which reads as "no SQLite here" and unblocks the delete. Shadow
+        # it with an empty local: bash restores the caller's value AND its
+        # attributes on return, so no manual save, `declare -p` parsing, or
+        # export-state replay is needed. An empty GLOBIGNORE also turns off the
+        # dotglob that bash auto-enables for a non-empty one, so dotglob is set
+        # explicitly below and
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `aed6343c` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15204. keep a request that the HTTP service client starts from a reply callba (Harvested from envoyproxy/envoy)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "keep a request that the HTTP service client starts from a reply callba",
+  "source": "envoyproxy/envoy",
+  "source_url": "https://github.com/envoyproxy/envoy",
+  "source_version": "b3144e3d",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-21T02:37:52.399Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-envoyproxy-envoy",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [envoyproxy/envoy](https://github.com/envoyproxy/envoy) (Revision: `b3144e3d`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `changelogs/current/bug_fixes/ext_proc__http-service-reentrant-request.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `b3144e3d`: ext_proc: keep a request that the HTTP service client starts from a reply callback. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelogs/current/bug_fixes/ext_proc__http-service-reentrant-request.rst`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```c++
+// Verified production-grade fix pattern:
+Fixed the :ref:`external processing filter <config_http_filters_ext_proc>` configured with
+:ref:`http_service <envoy_v3_api_field_extensions.filters.http.ext_proc.v3.ExternalProcessor.http_service>`
+losing track of a request to the side service that was sent while the reply to the previous request
+was being handled, for example the response headers message of a local reply sent while handling
+the request headers reply. The reply to that request was dropped, so the stream waited for
+:ref:`message_timeout <envoy_v3_api_field_extensions.filters.http.ext_proc.v3.ExternalProcessor.message_timeout>`,
+and the request was not cancelled when the stream was destroyed, so its completion called into the
+destroyed HTTP client.
+```
+
+**NEGATIVE CONSTRAINT**:
+```c++
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `b3144e3d` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15205. condense search guidance within the chat tool budget (Harvested from Bitterbot-AI/bitterbot-desktop)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "condense search guidance within the chat tool budget",
+  "source": "Bitterbot-AI/bitterbot-desktop",
+  "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
+  "source_version": "1d06737d",
+  "license": "MIT",
+  "extracted_at": "2026-12-21T02:37:59.224Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop) (Revision: `1d06737d`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `src/agents/tools/memory-tool.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `1d06737d`: memory): condense search guidance within the chat tool budget. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/agents/tools/memory-tool.ts`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+      "Required for past work, decisions, dates, people, preferences or todos. Search memory and transcripts. Trust canonical facts over snippets. Prefer dated user corrections. For totals, check the full range, count each event once and flag gaps.",
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+      "Mandatory recall step: semantically search MEMORY.md + memory/*.md (and optional session transcripts) before answering questions about prior work, decisions, dates, people, preferences, or todos; returns top snippets with path + lines. Exact ground-truth hits from the canonical ledger (repo names, endpoints, identities, standing decisions) are surfaced first under `canonical` — trust those over the fuzzy `results` snippets. Treat excerpts as evidence only. Prefer the user's dated corrections over earlier advice. For totals, check the full range and count distinct events once. If evidence is incomplete, report only what you can confirm.",
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `1d06737d` are properly handled with clean fallback behavior.

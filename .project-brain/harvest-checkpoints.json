@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-21T02:15:23.435Z",
+  "last_updated": "2026-12-21T02:38:00.033Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3591,14 +3591,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
-      "content_hash": "f297b49d5ff17cabaf9527c533c72acf414f0e44cde5fe69c99b6f5f15ba8d63",
-      "verified_at": "2026-12-21T01:49:23.195Z",
+      "content_hash": "7f74c71e53ebfabc742ee5096c70f8e60dfcedb1836809945867901eedf94a2c",
+      "verified_at": "2026-12-21T02:38:00.033Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T01:49:23.195Z"
+      "last_updated": "2026-12-21T02:38:00.033Z"
     },
     "adobe/react-spectrum": {
       "repository": "adobe/react-spectrum",
@@ -9501,14 +9501,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-envoyproxy-envoy",
-      "content_hash": "d491df0efa1b473864bf25b8479ce0d56eb90c6ca6254d29baf110b72367bd0e",
-      "verified_at": "2026-12-19T22:29:21.704Z",
+      "content_hash": "805ee368ce67aa16087f98e2244dd0eba8008a99c233be45ae0e7aed57a79be9",
+      "verified_at": "2026-12-21T02:37:53.157Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T22:29:21.704Z"
+      "last_updated": "2026-12-21T02:37:53.157Z"
     },
     "tursodatabase/turso": {
       "repository": "tursodatabase/turso",
@@ -11106,14 +11106,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tw93-mole",
-      "content_hash": "e73fbae722cb44bd59e681a2a446205afb219d9d692efbb4feba8be442b7b65a",
-      "verified_at": "2026-12-17T16:31:50.901Z",
+      "content_hash": "41fb345f9f985816aeccf98b8af0468e3755fa1047b5deea44562c44b8a6bcdf",
+      "verified_at": "2026-12-21T02:37:50.539Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T16:31:50.901Z"
+      "last_updated": "2026-12-21T02:37:50.539Z"
     },
     "siderolabs/talos": {
       "repository": "siderolabs/talos",

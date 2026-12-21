@@ -20700,3 +20700,7 @@ Every entry in this ledger must capture:
 | `learn-github-apache-arrow` | `https://github.com/apache/arrow` | `76a9290f` | Multi-dimensional audit evidence | 2026-12-21T02:02:18.815Z |
 | `learn-github-ontos-ai-knowhere` | `https://github.com/Ontos-AI/knowhere` | `7d341190` | Multi-dimensional audit evidence | 2026-12-21T02:02:32.021Z |
 | `learn-github-meta-folly` | `https://github.com/facebook/folly` | `65b94b53` | Multi-dimensional audit evidence | 2026-12-21T02:15:23.424Z |
+| `learn-github-tw93-mole` | `https://github.com/tw93/Mole` | `659bfd3d` | Multi-dimensional audit evidence | 2026-12-21T02:37:50.527Z |
+| `learn-github-envoyproxy-envoy` | `https://github.com/envoyproxy/envoy` | `b3144e3d` | Multi-dimensional audit evidence | 2026-12-21T02:37:53.149Z |
+| `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `1d06737d` | Multi-dimensional audit evidence | 2026-12-21T02:38:00.024Z |
+| `learn-dom-h-8711d572` | `project://bitterbot-ai-bitterbot-desktop` | `1d06737d` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md` | 2026-12-21T02:38:38.610Z |

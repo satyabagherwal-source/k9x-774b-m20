@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-21T02:27:03.360Z",
-  "total_records": 4542,
+  "last_updated": "2026-12-21T02:38:39.982Z",
+  "total_records": 4543,
   "domains": {
     "A": {
       "total": 53,
@@ -2526,7 +2526,7 @@
       ]
     },
     "H": {
-      "total": 1234,
+      "total": 1235,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3761,7 +3761,8 @@
         "domain_intelligence-technical-construction-intelligence-doorlessai-explainer-video-core-invariants",
         "domain_intelligence-technical-construction-intelligence-doorlessai-explainer-video-learnings-core-in",
         "domain_intelligence-technical-construction-intelligence-chen9965-shift-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-chen9965-shift-learnings-core-invariants"
+        "domain_intelligence-technical-construction-intelligence-chen9965-shift-learnings-core-invariants",
+        "DOM-H-8711D572"
       ]
     },
     "I": {
@@ -12994,8 +12995,8 @@
       "title": "Technical Construction Intelligence: envoyproxy/envoy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-envoyproxy-envoy-technical-construction-intelligence-envoyproxy-envoy-core-invar.md",
       "repository": "envoyproxy/envoy",
-      "content_hash": "330218f92272597a504a7b75fe3f95aa27c2413b1f7d3a5535fd3b3eb63c1980",
-      "created_at": "2026-12-19T22:29:22.430Z"
+      "content_hash": "9375f5fbd4ce68396e4f0d450aa5ed43b3f6709a7595217c44fd52b1c4f2523d",
+      "created_at": "2026-12-21T02:37:53.811Z"
     },
     "domain_intelligence-technical-construction-intelligence-langchain4j-langchain4j-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-langchain4j-langchain4j-core-invariants",
@@ -13114,8 +13115,8 @@
       "title": "Technical Construction Intelligence: envoyproxy-envoy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-envoyproxy-envoy-learnings-technical-construction-intelligence-envoyproxy-envoy-.md",
       "repository": "envoyproxy-envoy-learnings",
-      "content_hash": "2e8d3aa0c7e46da0d8c1132f197b7a2efa878d9cf2739669b1241c9b7471d6d9",
-      "created_at": "2026-12-19T22:30:11.222Z"
+      "content_hash": "4a80a1da551af21dc2e008b96e355968347fa7909e2cc62ec5d4404c23d067ab",
+      "created_at": "2026-12-21T02:38:07.632Z"
     },
     "domain_intelligence-research-knowledge-intelligence-google-bert-bert-base-uncased-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-google-bert-bert-base-uncased-core-invariants",
@@ -20820,8 +20821,8 @@
       "title": "Architecture Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-architecture-intelligence-bitterbot-ai-bitterbot-.md",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "content_hash": "96c1ef7f5021a448309c35340a776b1810e0e23bb50291f905af28b506410a72",
-      "created_at": "2026-12-20T02:45:09.927Z"
+      "content_hash": "3f5c2312137d5834efb4c7c71051f128bba0d5548da7cb5206bed59ac1404c33",
+      "created_at": "2026-12-21T02:38:00.692Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -21723,8 +21724,8 @@
       "title": "Architecture Intelligence: tw93/Mole Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tw93-mole-architecture-intelligence-tw93-mole-core-invariants.md",
       "repository": "tw93/Mole",
-      "content_hash": "5bb96594ca15ac1413dfaa2125f42e55adcaacc43da9f7294dd8f3b25c04bb0a",
-      "created_at": "2026-12-17T16:31:51.851Z"
+      "content_hash": "556ec1c53078cca085d23444cbf2a3a242f34be87e2c416d778d5011c3530678",
+      "created_at": "2026-12-21T02:37:51.319Z"
     },
     "domain_intelligence-technical-construction-intelligence-vectifyai-pageindex-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-vectifyai-pageindex-core-invariants",
@@ -21792,8 +21793,8 @@
       "title": "Architecture Intelligence: tw93-mole-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tw93-mole-learnings-architecture-intelligence-tw93-mole-learnings-core-invariant.md",
       "repository": "tw93-mole-learnings",
-      "content_hash": "405aacfe0980df27ab37125400b5475713245294caa8f6b23134f2a1d3035bfa",
-      "created_at": "2026-12-17T16:32:45.329Z"
+      "content_hash": "6cfc632d290216d226f69932b146cc0e280a511672aedb07a2630aa1d9de21a4",
+      "created_at": "2026-12-21T02:38:05.863Z"
     },
     "domain_intelligence-research-knowledge-intelligence-pyannote-speaker-diarization-community-1-core-in": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-pyannote-speaker-diarization-community-1-core-in",
@@ -30432,8 +30433,8 @@
       "title": "Architecture Intelligence: bitterbot-ai-bitterbot-desktop-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-learnings-architecture-intelligence-bitterbot-ai-.md",
       "repository": "bitterbot-ai-bitterbot-desktop-learnings",
-      "content_hash": "524d427463dc9db536856f43c7c5893987412609a19f1bbc9b9ab02df7c361c2",
-      "created_at": "2026-12-20T02:45:15.042Z"
+      "content_hash": "d297dbd348841f981019e4264093732ae89b054b8fdb0939479bbc4e4e1c5d10",
+      "created_at": "2026-12-21T02:38:39.982Z"
     },
     "domain_intelligence-research-knowledge-intelligence-lodestones-kromoss-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-lodestones-kromoss-core-invariants",
@@ -81767,6 +81768,54 @@
       "confidence": 0.7,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-21T00:54:03.401Z"
+    },
+    "DOM-H-8711D572": {
+      "record_id": "DOM-H-8711D572",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "H",
+          "id": "technical_construction",
+          "name": "Technical Construction Intelligence"
+        },
+        {
+          "letter": "J",
+          "id": "search_distribution",
+          "name": "Search & Distribution Intelligence"
+        }
+      ],
+      "title": "memory): condense search guidance within the chat tool budget",
+      "content": "When implementing operations in `src/agents/tools/memory-tool.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "4fc6cfe5c877a6245571aa8825a16824a9fd49ab24419c3ef1d6c9eea6b283fa",
+      "summary": "Prevents defects observed in production commit `1d06737d`: memory): condense search guidance within the chat tool budget. Unvalidated execut -> When implementing operations in `src/agents/tools/memory-tool.ts`, engineers MUST enforce rigorous boundary validation, safe state transitio",
+      "provenance": {
+        "source_uri": "project://bitterbot-ai-bitterbot-desktop/bitterbot-ai-bitterbot-desktop-learnings.md",
+        "source_version": "1d06737d",
+        "observed_at": "2026-12-21T02:37:58.489Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (bitterbot-ai-bitterbot-desktop)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of bitterbot-ai-bitterbot-desktop"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "H",
+          "J"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-21T02:38:38.551Z"
     }
   }
 }
