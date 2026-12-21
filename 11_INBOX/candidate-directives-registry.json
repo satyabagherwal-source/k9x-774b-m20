@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T02:02:42.847Z",
+  "last_updated": "2026-12-21T02:15:37.207Z",
   "directives": [
     {
       "id": "CD-001",
@@ -166096,11 +166096,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-R57I",
+      "id": "CD-7QPI",
       "directive_title": "benchmarks): remove AACR from retrieval-only runs",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-R57I-benchmarks-remove-aacr-from-retrieval-only-runs.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-7QPI-benchmarks-remove-aacr-from-retrieval-only-runs.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-21",
@@ -169828,14 +169828,14 @@
       "domain_letter": "K"
     },
     {
-      "id": "CD-VIJ6",
+      "id": "CD-7O5E",
       "directive_title": "zilencer: Fix 500 for test notifications with invalid base_payload.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-VIJ6-zilencer-fix-500-for-test-notifications-with-invalid-base_payload.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-7O5E-zilencer-fix-500-for-test-notifications-with-invalid-base_payload.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-20",
+      "date_staged": "2026-12-21",
       "domain_letter": "K"
     },
     {
@@ -173636,6 +173636,44 @@
       "source_repo": "zvec-ai-zvec-grep",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-334A37-benchmarks-remove-aacr-from-retrieval-on.md",
+      "staged_date": "2026-12-21"
+    },
+    {
+      "id": "CD-7M7G",
+      "directive_title": "allocation multiplication overflow and bad maxLoadFactor heap buffer overflow in",
+      "source_repo": "facebook-folly-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-7M7G-allocation-multiplication-overflow-and-bad-maxloadfactor-heap-buffer-overflow-in.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-21",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-134A36",
+      "directive_title": "allocation multiplication overflow and bad maxLoadFactor heap buffer overflow in",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "facebook-folly",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-134A36-allocation-multiplication-overflow-and-b.md",
+      "staged_date": "2026-12-21"
+    },
+    {
+      "id": "CD-REV-FA3880",
+      "directive_title": "zilencer: Fix 500 for test notifications with invalid base_payload.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-FA3880-zilencer-fix-500-for-test-notifications-.md",
+      "staged_date": "2026-12-21"
+    },
+    {
+      "id": "CD-REV-CE37D3",
+      "directive_title": "benchmarks): remove AACR from retrieval-only runs",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-CE37D3-benchmarks-remove-aacr-from-retrieval-on.md",
       "staged_date": "2026-12-21"
     }
   ]

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-21T02:02:43.311Z",
+  "last_updated": "2026-12-21T02:15:37.647Z",
   "total_records": 4542,
   "domains": {
     "A": {
@@ -10357,8 +10357,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "d2d9b4bb5f2190af418aee7baeb2f4d825e7d01b1abf4f8d1d767dd70be2b5ae",
-      "created_at": "2026-12-20T22:22:10.325Z"
+      "content_hash": "e35975b4203f985bc1f3393f373e33a69722db3696862b4c5f208ca029cdc0e9",
+      "created_at": "2026-12-21T02:15:34.362Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -36176,8 +36176,8 @@
       "title": "Technical Construction Intelligence: meta/folly Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-facebook-folly-technical-construction-intelligence-meta-folly-core-invariants.md",
       "repository": "meta/folly",
-      "content_hash": "42782851042a31d20335470ebf9cc83b15f1c5c9e85c6a49a8a6cf31c3452fd6",
-      "created_at": "2026-12-17T17:09:30.322Z"
+      "content_hash": "d8266bcdce2f598620efeabe3c107154283d68441e65acce83576d5d495a3b70",
+      "created_at": "2026-12-21T02:15:24.302Z"
     },
     "domain_intelligence-research-knowledge-intelligence-openbmb-minicpm-v-4-7-35b-a3b-gguf-core-invarian": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-openbmb-minicpm-v-4-7-35b-a3b-gguf-core-invarian",
@@ -36194,8 +36194,8 @@
       "title": "Technical Construction Intelligence: facebook-folly-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-facebook-folly-learnings-technical-construction-intelligence-facebook-folly-lear.md",
       "repository": "facebook-folly-learnings",
-      "content_hash": "9098d22d3f24427502a838142d8f464cdde7a3e4ae45a45c83d3ea0babd200c1",
-      "created_at": "2026-12-17T17:09:39.408Z"
+      "content_hash": "6d1acf75a33ad01f03456dfded52426003645d2355bf92f280c1fe98d23978af",
+      "created_at": "2026-12-21T02:15:31.806Z"
     },
     "DOM-D-6FA503EE": {
       "record_id": "DOM-D-6FA503EE",
@@ -55331,8 +55331,8 @@
       "title": "Content & Information Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zvec-ai-zvec-grep-learnings-content-information-intelligence-zvec-ai-zvec-grep-l.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "b5c9bef6c8cfe809705f8c0a235b22e5fdca50ba25af6651055f2d01713229e4",
-      "created_at": "2026-12-21T02:02:43.311Z"
+      "content_hash": "7cb5fc60dbee652444ab06dba68d4b830d65e858cb56426773862e6afffbf7e7",
+      "created_at": "2026-12-21T02:15:37.647Z"
     },
     "DOM-H-918FF851": {
       "record_id": "DOM-H-918FF851",

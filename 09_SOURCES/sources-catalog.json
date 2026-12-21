@@ -7663,10 +7663,10 @@
     "repository": "meta/folly",
     "platform": "github",
     "sourceUrl": "https://github.com/facebook/folly",
-    "sourceVersion": "c033aa80",
+    "sourceVersion": "65b94b53",
     "license": "Apache-2.0",
-    "contentHash": "19ca846eee93237dc9112ec02790ff0b988046b05588ca9775bc2a82d424efcd",
-    "lastHarvestedAt": "2026-12-19T07:24:58.749Z",
+    "contentHash": "f7b3808fcaa168b032ab1fd59c034e0de7c50e367648b1ae9f0e5b49fc63154b",
+    "lastHarvestedAt": "2026-12-21T02:15:23.424Z",
     "learningId": "learn-github-meta-folly"
   },
   "kotlin-kmp-production-sample": {

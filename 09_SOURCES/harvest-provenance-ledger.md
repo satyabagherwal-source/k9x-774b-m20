@@ -20699,3 +20699,4 @@ Every entry in this ledger must capture:
 | `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `b652923a` | Multi-dimensional audit evidence | 2026-12-21T01:49:23.186Z |
 | `learn-github-apache-arrow` | `https://github.com/apache/arrow` | `76a9290f` | Multi-dimensional audit evidence | 2026-12-21T02:02:18.815Z |
 | `learn-github-ontos-ai-knowhere` | `https://github.com/Ontos-AI/knowhere` | `7d341190` | Multi-dimensional audit evidence | 2026-12-21T02:02:32.021Z |
+| `learn-github-meta-folly` | `https://github.com/facebook/folly` | `65b94b53` | Multi-dimensional audit evidence | 2026-12-21T02:15:23.424Z |

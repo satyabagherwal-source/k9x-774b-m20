@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-21T02:02:32.033Z",
+  "last_updated": "2026-12-21T02:15:23.435Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -17181,14 +17181,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-meta-folly",
-      "content_hash": "19ca846eee93237dc9112ec02790ff0b988046b05588ca9775bc2a82d424efcd",
-      "verified_at": "2026-12-19T07:24:58.758Z",
+      "content_hash": "f7b3808fcaa168b032ab1fd59c034e0de7c50e367648b1ae9f0e5b49fc63154b",
+      "verified_at": "2026-12-21T02:15:23.434Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T07:24:58.758Z"
+      "last_updated": "2026-12-21T02:15:23.434Z"
     },
     "LiquidAI/LFM3-Omni-2B": {
       "repository": "LiquidAI/LFM3-Omni-2B",

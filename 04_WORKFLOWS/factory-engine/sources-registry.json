@@ -38,8 +38,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-21T02:02:36.350Z",
-    "lastVerified": "2026-12-21T02:02:36.350Z",
+    "lastChecked": "2026-12-21T02:15:30.140Z",
+    "lastVerified": "2026-12-21T02:15:30.140Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -244,9 +244,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-21T00:40:52.793Z",
+    "lastChecked": "2026-12-21T02:15:30.128Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-21T00:40:52.793Z"
+    "lastVerified": "2026-12-21T02:15:30.128Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -695,9 +695,9 @@
   "hashicorp-boundary": {
     "name": "boundary",
     "officialUrl": "https://github.com/hashicorp/boundary",
-    "lastChecked": "2026-12-20T18:37:33.765Z",
+    "lastChecked": "2026-12-21T02:15:25.645Z",
     "revisionIdentifier": "eeb38a1a",
-    "lastVerified": "2026-12-20T18:37:33.765Z"
+    "lastVerified": "2026-12-21T02:15:25.645Z"
   },
   "qdrant-qdrant": {
     "name": "qdrant",
@@ -2870,8 +2870,8 @@
     "officialUrl": "https://github.com/giancarloerra/SocratiCode",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-19T19:35:09.305Z",
-    "lastVerified": "2026-12-19T19:35:09.305Z",
+    "lastChecked": "2026-12-21T02:15:27.745Z",
+    "lastVerified": "2026-12-21T02:15:27.745Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-giancarloerra-socraticode",
@@ -7094,8 +7094,8 @@
     "officialUrl": "https://github.com/opentofu/opentofu",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-19T21:59:08.945Z",
-    "lastVerified": "2026-12-19T21:59:08.945Z",
+    "lastChecked": "2026-12-21T02:15:22.648Z",
+    "lastVerified": "2026-12-21T02:15:22.648Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-opentofu-opentofu",
@@ -7831,9 +7831,9 @@
   "kosi-libs-kodein": {
     "name": "Kodein",
     "officialUrl": "https://github.com/kosi-libs/Kodein",
-    "lastChecked": "2026-12-17T15:58:27.446Z",
+    "lastChecked": "2026-12-21T02:15:20.091Z",
     "revisionIdentifier": "8ef0da27",
-    "lastVerified": "2026-12-17T15:58:27.446Z"
+    "lastVerified": "2026-12-21T02:15:20.091Z"
   },
   "vcaesar-riot": {
     "name": "riot",
@@ -8706,14 +8706,14 @@
     "officialUrl": "https://github.com/facebook/folly",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-19T07:24:56.896Z",
-    "lastVerified": "2026-12-19T07:24:56.896Z",
+    "lastChecked": "2026-12-21T02:15:21.282Z",
+    "lastVerified": "2026-12-21T02:15:21.282Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-meta-folly",
-    "contentHash": "19ca846eee93237dc9112ec02790ff0b988046b05588ca9775bc2a82d424efcd",
+    "contentHash": "f7b3808fcaa168b032ab1fd59c034e0de7c50e367648b1ae9f0e5b49fc63154b",
     "promotedRulesCount": 1,
-    "recentFixesCount": 11,
+    "recentFixesCount": 2,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -10562,9 +10562,9 @@
   "trybyte-app-sitemap-validator": {
     "name": "sitemap-validator",
     "officialUrl": "https://github.com/trybyte-app/sitemap-validator",
-    "lastChecked": "2026-12-15T06:59:37.864Z",
+    "lastChecked": "2026-12-21T02:15:17.609Z",
     "revisionIdentifier": "a7fc287e",
-    "lastVerified": "2026-12-15T06:59:37.864Z"
+    "lastVerified": "2026-12-21T02:15:17.609Z"
   },
   "joreilly-confetti": {
     "name": "joreilly/Confetti",

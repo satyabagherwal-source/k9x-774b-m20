@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-19T07:25:06.869Z",
+  "timestamp": "2026-12-21T02:15:31.177Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-facebook-folly-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [facebook-folly-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-19T07:25:06.869Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-21T02:15:31.177Z`  
 > **Learning ID**: `LEARN-EVO-facebook-folly-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/facebook-folly-learnings.md`  
 > **Source**: github ([https://github.com/facebook/folly](https://github.com/facebook/folly))  
-> **Source Version**: `c033aa80`  
+> **Source Version**: `65b94b53`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T07:24:56.901Z  
+> **Timestamp**: 2026-12-21T02:15:21.414Z  
 > **Learning ID**: `learn-github-meta-folly`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/facebook-folly-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/facebook/folly](https://github.com/facebook/folly))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T07:24:56.896Z  
+> **Harvest Timestamp**: 2026-12-21T02:15:21.282Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: An open-source C++ library developed and used at Facebook.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 30584 stars
+- **Stars / Engagement**: 30587 stars
 
 ---
 
@@ -2408,337 +2408,328 @@ class WriteFileAtomicOptions {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `55ed0c8a` (2026-12-18)
-**Commit Message**: Eliminate recursive stack overflow in LoggerDB::getOrCreateCategoryLocked and cap width/precision in CustomLogFormatter
+### Incident Patch 1: `0aa3a303` (2026-12-19)
+**Commit Message**: Fix allocation multiplication overflow and bad maxLoadFactor heap buffer overflow in AtomicUnorderedInsertMap
 
 Summary:
-1. `LoggerDB::getOrCreateCategoryLocked()` recursed once per `.` / `/` / `\` path segment via `LogName::getParent()`. A single deeply nested category name (e.g. 100,000 segments `"a.a.a..."`) overflowed the call stack and crashed the process with `SIGSEGV`.
-2. `CustomLogFormatter::parseFormatString()` copied all format modifiers after `:` verbatim into `logFormat_` without bounding numeric width or precision specifiers. A format such as `"{L:1000000000}"` passed parsing and caused `fmt::format(fmt::runtime(...))` to allocate ~1 GB on every log message.
+`AtomicUnorderedInsertMap`'s constructor in `xplat/folly/AtomicUnorderedMap.h` computes `allocRequested_ = sizeof(Slot) * capacity` and `folly::nextPowTwo(capacity * 4) - 1` without overflow protection, and accepts non-positive or `NaN` `maxLoadFactor`:
+- **64-bit multiplication wraparound -> heap buffer overflow:** with `IndexType = uint64_t` (`avail = 1ULL << 62`) and `sizeof(Slot) == 32`, `maxSize = 1ULL << 59` produces `capacity = (1ULL << 59) + 128 <= avail`, passing the constructor's bounds check. `sizeof(Slot) * capacity` then wraps modulo 2^64 to `4096` bytes, `allocator_.allocate(4096)` succeeds, and initializing/scanning `numSlots_` immediately overflows the heap allocation.
+- **Mask overflow & bad `maxLoadFactor`:** `capacity * 4` can wrap to `0` before `nextPowTwo()`, and `maxLoadFactor <= 0` or `NaN` causes division by zero or UB in float-to-`size_t` conversion.
 
-**Attack vector.** Services that register `fb303::registerFollyLoggingOptionHandlers()` expose `folly_logging` and `folly_logging_full` via Thrift `setOption()`, allowing a remote caller to pass a deeply nested category name (instant stack-overflow `SIGSEGV`) or a custom formatter with a huge width modifier (per-log-line OOM).
+**Attack vector.** Any caller constructing an `AtomicUnorderedInsertMap` with a large `maxSize` (with 64-bit `IndexType`) or untrusted `maxLoadFactor` can trigger an immediate heap buffer ove
 
-## Solution
-- Replace the recursion in `LoggerDB::getOrCreateCategoryLocked()` with an iterative walk capped at `kMaxCategoryDepth = 256` segments, throwing `std::invalid_argument`
-
-**File**: `folly/logging/CustomLogFormatter.cpp` (modified, +15/-1)
+**File**: `folly/AtomicUnorderedMap.h` (modified, +22/-5)
 ```diff
-@@ -132,6 +132,7 @@ void CustomLogFormatter::parseFormatString(StringPiece input) {
-   std::string output;
-   output.reserve(input.size());
-   const char* varNameStart = nullptr;
-+  std::size_t modifierNumber = 0;
- 
-   enum StateEnum {
-     LITERAL,
-@@ -203,6 +204,7 @@ void CustomLogFormatter::parseFormatString(StringPiece input) {
-           // continue processing literals.
-           if (*p == ':') {
-             state = FMT_MODIFIERS;
-+            modifierNumber = 0;
-           } else {
-             state = LITERAL;
-           }
-@@ -211,7 +213,19 @@ void CustomLogFormatter::parseFormatString(StringPiece input) {
-       // In case we have started processing a format modifier (after :)
-       case FMT_MODIFIERS:
-         // Modifiers are just copied as is and are not considered to determine
--        // the estimatedWidth.
-+        // the estimatedWidth. Bound numeric width/precision specifiers so a
-+        // crafted format such as "{L:1000000000}" cannot trigger gigabyte-scale
-+        // allocations on every log message.
-+        if (*p >= '0' && *p <= '9') {
-+          constexpr size_t kMaxFormatModifierWidth = 1024;
-+          modifierNumber = modifierNumber * 10 + static_cast<size_t>(*p - '0');
-+          if (modifierNumber > kMaxFormatModifierWidth) {
-+            throw std::invalid_argument(
-+                "CustomLogFormatter: format width/precision exceeds limit");
-+          }
-+        } else {
-+          modifierNumber = 0;
-+        }
-         output.append(p, 1);
-         if (*p == '}') {
-           state = LITERAL;
-```
-
-**File**: `folly/logging/LoggerDB.cpp` (modified, +31/-3)
-```diff
-@@ -470,9 +470,37 @@ LogCategory* LoggerDB::getOrCreateCategoryLocked(
-     return it->second.get();
-   }
- 
--  StringPiece parentName = LogName::getParent(name);
--  LogCategory* parent = getOrCreateCategoryLocked(loggersByName, parentName);
--  return createCategoryLocked(loggersByName, name, parent);
-+  // Enforce an absolute hierarchy depth cap (not just missing segments) so
-+  // callers cannot construct arbitrarily deep category trees in incremental
-+  // steps across multiple calls.
-+  constexpr size_t kMaxCategoryDepth = 256;
-+  size_t totalDepth = 0;
-+  for (StringPiece probe = name; !probe.empty();
-+       probe = LogName::getParent(probe)) {
-+    if (++totalDepth > kMaxCategoryDepth) {
+@@ -206,17 +206,34 @@ struct AtomicUnorderedInsertMap {
+       float maxLoadFactor = 0.8f,
+       const Allocator& alloc = Allocator())
+       : allocator_(alloc) {
+-    size_t capacity = size_t(maxSize / std::min(1.0f, maxLoadFactor) + 128);
++    if (!(maxLoadFactor > 0.0f)) {
 +      throw std::invalid_argument(
-+          "LoggerDB: log category nesting depth exceeds limit");
++          "AtomicUnorderedInsertMap maxLoadFactor must be positive");
 +    }
-+  }
-+
-+  std::vector<StringPiece> pending;
-+  StringPiece cur = name;
-+  LogCategory* parent = nullptr;
-+  while (true) {
-+    pending.push_back(cur);
-+    StringPiece parentName = LogName::getParent(cur);
-+    auto parentIt = loggersByName.find(parentName);
-+    if (parentIt != loggersByName.end()) {
-+      parent = parentIt->second.get();
-+      break;
+     size_t avail = size_t{1} << (8 * sizeof(IndexType) - 2);
+-    if (capacity > avail && maxSize < avail) {
+-      // we'll do our best
+-      capacity = avail;
++    // maxSize == avail was rejected before too: it leaves no slack slots.
++    if (maxSize >= avail) {
++      throw std::invalid_argument(
++          "AtomicUnorderedInsertMap capacity must fit in IndexType with 2 bits "
++          "left over");
+     }
+-    if (capacity < maxSize || capacity > avail) {
++    const double effLoadFactor =
++        std::min(1.0, static_cast<double>(maxLoadFactor));
++    const double rawCap = static_cast<double>(maxSize) / effLoadFactor + 128.0;
++    size_t capacity = (rawCap >= static_cast<double>(avail))
++        ? avail
++        : std::min(avail, static_cast<size_t>(rawCap));
++    if (capacity < maxSize) {
+       throw std::invalid_argument(
+           "AtomicUnorderedInsertMap capacity must fit in IndexType with 2 bits "
+           "left over");
+     }
++    constexpr size_t kMaxAllocSlots =
++        std::numeric_limits<size_t>::max() / sizeof(Slot);
++    constexpr size_t kMaxMaskSlots = std::numeric_limits<size_t>::max() / 4;
++    if (capacity > kMaxAllocSlots || capacity > kMaxMaskSlots) {
++      throw std::bad_alloc();
 +    }
-+    cur = parentName;
-+  }
-+
-+  for (auto rit = pending.rbegin(); rit != pending.rend(); ++rit) {
-+    parent = createCategoryLocked(loggersByName, *rit, parent);
-+  }
-+  return parent;
- }
  
- LogCategory* LoggerDB::createCategoryLocked(
+     numSlots_ = capacity;
+     slotMask_ = folly::nextPowTwo(capacity * 4) - 1;
 ```
 
-**File**: `folly/logging/test/CustomLogFormatterTest.cpp` (modified, +9/-0)
+**File**: `folly/test/AtomicUnorderedMapTest.cpp` (modified, +29/-0)
 ```diff
-@@ -432,6 +432,15 @@ TEST(CustomLogFormatter, validFormatStringsEdgeCases) {
-       formatMsg("{{{L}}}", LogLevel::ERR, "msg", "file", "fun", 99));
- }
- 
-+TEST(CustomLogFormatterTest, RejectsExcessiveWidthModifier) {
-+  EXPECT_THROW(
-+      CustomLogFormatter("{L:1000000000}", false), std::invalid_argument);
-+  EXPECT_THROW(
-+      CustomLogFormatter("{L:.1000000000}", false), std::invalid_argument);
-+  // Reasonable widths remain accepted.
-+  EXPECT_NO_THROW(CustomLogFormatter("{L:16}", false));
-+}
-+
- int main(int argc, char* argv[]) {
-   testing::InitGoogleTest(&argc, argv);
-   folly::Init init(&argc, &argv);
-```
-
-**File**: `folly/logging/test/LoggerDBTest.cpp` (modified, +28/-0)
-```diff
-@@ -202,3 +202,31 @@ TEST(LoggerDB, contextCallbackConcurrentAddAndRead) {
-     reader.join();
+@@ -411,6 +411,35 @@ BENCHMARK(fast_map_64) {
    }
  }
-+
-+TEST(LoggerDBTest, DeeplyNestedCategoryDoesNotStackOverflow) {
-+  LoggerDB db{LoggerDB::TESTING};
-+  std::string deepName;
-+  deepName.reserve(200000);
-+  for (int i = 0; i < 100000; ++i) {
-+    if (i > 0) {
-+      deepName.push_back('.');
-+    }
-+    deepName.push_back('a');
-+  }
-+  EXPECT_THROW(db.getCategory(deepName), std::invalid_argument);
-+
-+  // Incremental creation past the absolute depth cap must also be rejected.
-+  std::string step1;
-+  for (int i = 0; i < 200; ++i) {
-+    if (i > 0) {
-+      step1.push_back('.');
-+    }
-+    step1.push_back('b');
-+  }
-+  ASSERT_NE(db.getCategory(step1), nullptr);
-+  std::string step2 = step1;
-+  for (int i = 0; i < 100; ++i) {
-+    step2.append(".b");
-+  }
-+  EXPECT_THROW(db.getCategory(step2), std::invalid_argument);
+ 
++TEST(AtomicUnorderedInsertMap, OverflowingCapacityAndBadLoadFactorRejected) {
++  // With uint64_t IndexType, avail == 1ULL << 62. For sizeof(Slot) == 32,
++  // capacity == (1ULL << 59) + 128 passes capacity <= avail, but
++  // sizeof(Slot) * capacity wraps modulo 2^64 to 4096 bytes before
++  // zeroFillSlots() writes across numSlots_ (~5.7e17) slots.
++  using Map64 = AtomicUnorderedInsertMap<
++      int64_t,
++      int64_t,
++      std::hash<int64_t>,
++      std::equal_to<int64_t>,
++      false,
++      std::atomic,
++      uint64_t>;
++  EXPECT_THROW((Map64(size_t{1} << 59, 1.0f)), std::bad_alloc);
++  EXPECT_THROW((Map64(10, 0.0f)), std::invalid_argument);
++  EXPECT_THROW((Map64(10, -0.5f)), std::invalid_argument);
++  EXPECT_THROW(
++      (Map64(10, std::numeric_limits<float>::quiet_NaN())),
++      std::invalid_argument);
 +}
++
++TEST(AtomicUnorderedInsertMap, MaxSizeAtIndexLimitStillRejected) {
++  // maxSize == 1 << 30 was rejected before this hardening; it must stay
++  // rejected instead of building a map with no slack slots.
++  EXPECT_THROW(
++      (AtomicUnorderedInsertMap<int, int>(size_t{1} << 30)),
++      std::invalid_argument);
++}
++
+ int main(int argc, char** argv) {
+   testing::InitGoogleTest(&argc, argv);
+   folly::gflags::ParseCommandLineFlags(&argc, &argv, true);
 ```
 
 ---
 
-### Incident Patch 2: `be195d53` (2026-12-18)
-**Commit Message**: Build scip-to-glean with Cargo in an internal diff-time job
+### Incident Patch 2: `505cabbd` (2026-12-19)
+**Commit Message**: Revert D138984698: Rename coro::Task to movable_task
 
-Summary:
-https://www.internalfb.com/monitoring/oncall_operator?board=3320535394920066&workItem=2281962679040461
+Differential Revision:
+D138984698
 
- ---
+Original commit changeset: add90ae8534d
 
-## Problem
-- The GitHub CI of facebookincubator/Glean has failed on every push since 2026-12-11. Nobody saw it before land, because no internal build compiles the SCIP converter (`scip-to-glean`) the way GitHub does.
-- Internally we build `scip-to-glean` with Buck. GitHub builds it with Cargo, from the `Cargo.toml` files in the same directory. The two builds can disagree. This time Buck used Rust edition 2024 and Cargo used edition 2021, so a `let` chain added in 7d8e5a8fd10a compiled internally but failed on GitHub at the "Build scip-to-glean" step.
-- The direct fix for today's failure is D139498201 (sets edition 2024 in the `Cargo.toml` files). This diff is the long-term part: it catches the next Cargo-only break on the diff that causes it.
+Original Phabricator Diff: D138984698
 
-## Repro
-- `getdeps.py build glean-scip-to-glean` on current master (this diff's manifest) fails with `let chains are only allowed in Rust 2024 or later` at `cli/src/angle.rs:1026`, the same error GitHub shows: https://github.com/facebookincubator/Glean/actions/runs
+fbshipit-source-id: a9f6478ff94177122954aac7bf3041bef3879a38
 
-**File**: `tool/fbcode_builder/getdeps/cargo.py` (modified, +10/-12)
+**File**: `folly/coro/Task-fwd.h` (modified, +6/-7)
 ```diff
-@@ -153,18 +153,16 @@ def _create_cargo_config(self) -> dict[str, dict[str, str]]:
-                 if override not in cargo_content:
-                     new_content += override
+@@ -22,18 +22,17 @@
  
--            if self.build_opts.fbsource_dir:
--                # Point to vendored crates.io if possible
--                try:
--                    from .facebook.rust import vendored_crates
--
--                    new_content = vendored_crates(
--                        self.build_opts.fbsource_dir, new_content
--                    )
--                except ImportError:
--                    # This FB internal module isn't shippped to github,
--                    # so just rely on cargo downloading crates on it's own
--                    pass
-+        if self.build_opts.fbsource_dir:
-+            # Point to vendored crates.io if possible
-+            try:
-+                from .facebook.rust import vendored_crates
-+
-+                new_content = vendored_crates(self.build_opts.fbsource_dir, new_content)
-+            except ImportError:
-+                # This FB internal module isn't shippped to github,
-+                # so just rely on cargo downloading crates on it's own
-+                pass
+ namespace folly::coro {
  
-         if new_content != cargo_content:
-             with open(cargo_config_file, "w") as f:
+-/// `movable_task` is a coroutine whose task can be moved, stored, and awaited
+-/// later.  Prefer `now_task` when callers `co_await` the coroutine right away;
+-/// see `Task.h`.
+ template <typename T = void>
+-class movable_task;
++class Task;
+ 
+-/// `Task` is the deprecated name for `movable_task`. DO NOT USE IN NEW CODE.
+ template <typename T = void>
+-using Task = movable_task<T>;
++class TaskWithExecutor;
+ 
++/// `movable_task` is the preferred name for `Task`: a coroutine whose task can
++/// be moved, stored, and awaited later.  Prefer `now_task` when callers
++/// `co_await` the coroutine right away; see `Task.h`.
+ template <typename T = void>
+-class TaskWithExecutor;
++using movable_task = Task<T>;
+ 
+ template <typename T = void>
+ using movable_task_with_executor = TaskWithExecutor<T>;
 ```
 
-**File**: `tool/fbcode_builder/manifests/glean-scip-to-glean` (added, +27/-0)
+**File**: `folly/coro/Task.h` (modified, +31/-33)
 ```diff
-@@ -0,0 +1,27 @@
-+# The SCIP to Glean converter, built with Cargo as Glean's GitHub CI builds
-+# it. Buck and Cargo can disagree (for example on the Rust edition), so this
-+# catches Cargo-only breaks before they reach GitHub.
-+[manifest]
-+name = glean-scip-to-glean
-+fbsource_path = fbcode/glean/lang/scip/indexer/scip_to_glean
-+shipit_project = facebookincubator/Glean
-+
-+[git]
-+repo_url = https://github.com/facebookincubator/Glean.git
-+
-+[build]
-+builder = cargo
-+
-+[cargo]
-+workspace_dir = glean/lang/scip/indexer/scip_to_glean
-+
-+[shipit.pathmap]
-+fbcode/glean/lang/scip/indexer/scip_to_glean = glean/lang/scip/indexer/scip_to_glean
-+
-+# Build against the crates vendored in fbsource, which can differ from the
-+# versions pinned for GitHub.
-+[shipit.strip]
-+^fbcode/glean/lang/scip/indexer/scip_to_glean/Cargo\.lock$
-+
-+[dependencies.fbsource=on]
-+rust
+@@ -148,7 +148,7 @@ class TaskPromiseBase : public BasePromise<> {
+   friend class folly::coro::TaskWithExecutor;
+ 
+   template <typename>
+-  friend class folly::coro::movable_task;
++  friend class folly::coro::Task;
+ 
+   friend coroutine_handle<ScopeExitTaskPromiseBase> tag_invoke(
+       cpo_t<co_attachScopeExit> /*unused*/,
+@@ -170,7 +170,7 @@ class TaskPromiseCrtpBase
+  public:
+   using StorageType = detail::lift_lvalue_reference_t<T>;
+ 
+-  movable_task<T> get_return_object() noexcept;
++  Task<T> get_return_object() noexcept;
+ 
+   void unhandled_exception() noexcept {
+     result_.emplaceException(exception_wrapper{current_exception()});
+@@ -602,9 +602,9 @@ class [[nodiscard]] TaskWithExecutor {
+     return Awaiter{std::exchange(coro_, {})};
+   }
+ 
+-  std::pair<movable_task<T>, Executor::KeepAlive<>> unwrap() && {
++  std::pair<Task<T>, Executor::KeepAlive<>> unwrap() && {
+     auto executor = std::move(coro_.promise().executor_);
+-    movable_task<T> task{std::exchange(coro_, {})};
++    Task<T> task{std::exchange(coro_, {})};
+     return {std::move(task), std::move(executor)};
+   }
+ 
+@@ -614,10 +614,9 @@ class [[nodiscard]] TaskWithExecutor {
+     auto [task, taskExecutor] = std::move(taskWithExecutor).unwrap();
+     return ViaIfAsyncAwaitable<TaskWithExecutor>(
+         std::move(executor),
+-        co_withExecutor(
+-            std::move(taskExecutor), [](movable_task<T> t) -> movable_task<T> {
+-              co_yield co_result(co_await co_awaitTry(std::move(t)));
+-            }(std::move(task))));
++        co_withExecutor(std::move(taskExecutor), [](Task<T> t) -> Task<T> {
++          co_yield co_result(co_await co_awaitTry(std::move(t)));
++        }(std::move(task))));
+   }
+ 
+   friend TaskWithExecutor co_withCancellation(
+@@ -641,13 +640,13 @@ class [[nodiscard]] TaskWithExecutor {
+     return std::move(task);
+   }
+ 
+-  using folly_private_task_without_executor_t = movable_task<T>;
++  using folly_private_task_without_executor_t = Task<T>;
+   // See comment in `Task`, or use `safe_task_with_executor` instead.
+   template <safe_alias>
+   using folly_private_safe_alias_t = safe_alias_constant<safe_alias::unsafe>;
+ 
+  private:
+-  friend class movable_task<T>;
++  friend class Task<T>;
+ 
+   explicit TaskWithExecutor(handle_t coro) noexcept : coro_(coro) {}
+ 
+@@ -702,7 +701,7 @@ class [[nodiscard]] TaskWithExecutor {
+ ///
+ /// @refcode folly/docs/examples/folly/coro/Task.cpp
+ template <typename T>
+-class FOLLY_CORO_TASK_ATTRS movable_task {
++class FOLLY_CORO_TASK_ATTRS Task {
+  public:
+   using promise_type = detail::TaskPromise<T>;
+   using StorageType = typename promise_type::StorageType;
+@@ -727,24 +726,24 @@ class FOLLY_CORO_TASK_ATTRS movable_task {
+   }
+ 
+  public:
+-  movable_task(const movable_task& t) = delete;
++  Task(const Task& t) = delete;
+ 
+   /// Create a Task, invalidating the original Task in the process.
+-  movable_task(movable_task&& t) noexcept : coro_(std::exchange(t.coro_, {})) {}
++  Task(Task&& t) noexcept : coro_(std::exchange(t.coro_, {})) {}
+ 
+   /// @private
+-  ~movable_task() {
++  ~Task() {
+     if (coro_) {
+       coro_.destroy();
+     }
+   }
+ 
+-  movable_task& operator=(movable_task t) noexcept {
++  Task& operator=(Task t) noexcept {
+     swap(t);
+     return *this;
+   }
+ 
+-  void swap(movable_task& t) noexcept { std::swap(coro_, t.coro_); }
++  void swap(Task& t) noexcept { std::swap(coro_, t.coro_); }
+ 
+   /// Specify the executor that this task should execute on:
+   ///   co_withExecutor(executor, std::move(task))
+@@ -754,7 +753,7 @@ class FOLLY_CORO_TASK_ATTRS movable_task {
+   /// @returns a new TaskWithExecutor object, which represents the existing Task
+   /// bound to an executor
+   friend TaskWithExecutor<T> co_withExecutor(
+-      Executor::KeepAlive<> executor, movable_task task) noexcept {
++      Executor::KeepAlive<> executor, Task task) noexcept {
+     task.setExecutor(std::move(executor));
+     DCHECK(task.coro_);
+     return std::move(task).asTaskWithExecutor();
+@@ -789,32 +788,31 @@ class FOLLY_CORO_TASK_ATTRS movable_task {
+   }
+ 
+   friend auto co_viaIfAsync(
+-      Executor::KeepAlive<> executor, movable_task<T>&& t) noexcept {
++      Executor::KeepAlive<> executor, Task<T>&& t) noexcept {
+     DCHECK(t.coro_);
+     // Child task inherits the awaiting task's executor
+     t.setExecutor(std::move(executor));
+     return Awaiter{std::exchange(t.coro_, {})};
+   }
+ 
+-  friend movable_task co_withCancellation(
+-      const folly::CancellationToken& cancelToken,
+-      movable_task&& task) noexcept {
++  friend Task co_withCancellation(
++      const folly::CancellationToken& cancelToken, Task&& task) noexcept {
+     DCHECK(task.coro_);
+     task.coro_.promise().setCancellationToken(cancelToken);
+     return std::move(task);
+   }
+ 
+-  friend movable_task co_withCancellation(
+-      folly::CancellationToken&& cancelToken, movable_task&& task) noexcept {
++  friend Task co_withCancellation(
++      folly::CancellationToken&& cancelToken, Task&& task) noexcept {
+     DCHEC
 ```
 
----
-
-### Incident Patch 3: `95950161` (2026-12-18)
-**Commit Message**: Remove the bool, size_t getStackTraceStr overloads
-
-Summary:
-Remove the `getStackTraceStr` overloads that take `bool showFullInfo, size_t skip`: the current-thread one, the `FrameArray` one, and the stub for builds without ELF and DWARF. The `StackTraceStrOptions` overloads take their place, and their options parameter defaults to `{}`, so a call with no arguments is unchanged.
-
-A positional call no longer compiles, since neither `bool` nor an integer converts implicitly to the struct. This is a source-incompatible change for callers that pass arguments. They spell the same call with designated initializers:
-
-  folly::symbolizer::getStackTraceStr({.show_full_info = true, .skip = 1});
-
-Reviewed By: dtolnay
-
-Differential Revision: D136861046
-
-fbshipit-source-id: 2e4adc93ef2e4594ff2db356e178ceeb3567bbc7
-
-**File**: `folly/debugging/symbolizer/Symbolizer.cpp` (modified, +0/-6)
+**File**: `folly/coro/detail/BUCK` (modified, +0/-1)
 ```diff
-@@ -640,12 +640,6 @@ std::string getStackTraceStr(StackTraceStrOptions options) {
-       getStackTrace<kMaxStackTraceDepth>, options);
- }
- 
--std::string getStackTraceStr(bool showFullInfo, size_t skip) {
--  return getStackTraceStrImpl<kMaxStackTraceDepth>(
--      getStackTrace<kMaxStackTraceDepth>,
--      {.show_full_info = showFullInfo, .skip = skip});
--}
--
- std::string getAsyncStackTraceStr(size_t skip) {
-   return getStackTraceStrImpl<kMaxStackTraceDepth>(
-       getAsyncStackTraceSafe<kMaxStackTraceDepth>, {.skip = skip});
+@@ -122,7 +122,6 @@ fb_dirsync_cpp_library(
+     use_raw_headers = True,
+     exported_deps = [
+         "//folly:portability",
+-        "//folly/coro:task_fwd",
+         "//folly/lang:safe_alias_fwd",
+     ],
+ )
 ```
 
-**File**: `folly/debugging/symbolizer/Symbolizer.h` (modified, +3/-26)
+**File**: `folly/coro/detail/CMakeLists.txt` (modified, +0/-1)
 ```diff
-@@ -309,12 +309,7 @@ class SafeStackTracePrinter {
-  *
-  * NOT async-signal-safe.
-  */
--std::string getStackTraceStr(StackTraceStrOptions options);
--
--/**
-- * Same as getStackTraceStr({.show_full_info = showFullInfo, .skip = skip}).
-- */
--std::string getStackTraceStr(bool showFullInfo = false, size_t skip = 0);
-+std::string getStackTraceStr(StackTraceStrOptions options = {});
+@@ -94,7 +94,6 @@ folly_add_library(
+   NAME pick_task_wrapper
+   HEADERS PickTaskWrapper.h
+   EXPORTED_DEPS
+-    folly_coro_task_fwd
+     folly_lang_safe_alias_fwd
+     folly_portability
+ )
+```
+
+**File**: `folly/coro/detail/PickTaskWrapper.h` (modified, +5/-1)
+```diff
+@@ -17,7 +17,6 @@
+ #pragma once
  
- /**
-  * Gets the async stack trace for the current thread, skipping the top `skip`
-@@ -339,12 +334,7 @@ std::vector<std::string> getSuspendedStackTraces();
- // Define these in the header, as headers are always available, but not all
- // platforms can link against the symbolizer library cpp sources.
+ #include <folly/Portability.h>
+-#include <folly/coro/Task-fwd.h>
+ #include <folly/lang/SafeAlias-fwd.h>
  
--inline std::string getStackTraceStr(StackTraceStrOptions /*options*/) {
--  return "";
--}
--
--inline std::string getStackTraceStr(
--    bool /*showFullInfo*/ = false, size_t /*skip*/ = 0) {
-+inline std::string getStackTraceStr(StackTraceStrOptions /*options*/ = {}) {
-   return "";
- }
+ /// For functions-of-coros, like `timeout()` or `collectAll()`, we want the
+@@ -36,6 +35,11 @@
  
-@@ -373,7 +363,7 @@ inline std::string getStackTraceStr(
-  */
- template <size_t N>
- FOLLY_ALWAYS_INLINE std::string getStackTraceStr(
--    FrameArray<N>& fa, StackTraceStrOptions options);
-+    FrameArray<N>& fa, StackTraceStrOptions options = {});
+ namespace folly::coro {
  
- template <size_t N>
- inline std::string getStackTraceStr(
-@@ -382,19 +372,6 @@ inline std::string getStackTraceStr(
-       fa.addresses, fa.frames, fa.frameCount, options);
- }
- 
--/**
-- * Same as getStackTraceStr(fa, {.show_full_info = showFullInfo, .skip = skip}).
-- */
--template <size_t N>
--FOLLY_ALWAYS_INLINE std::string getStackTraceStr(
--    FrameArray<N>& fa, bool showFullInfo = false, size_t skip = 0);
--
--template <size_t N>
--inline std::string getStackTraceStr(
--    FrameArray<N>& fa, bool showFullInfo, size_t skip) {
--  return getStackTraceStr(fa, {.show_full_info = showFullInfo, .skip = skip});
--}
--
- #if FOLLY_HAVE_SWAPCONTEXT
- 
- /**
++template <typename T>
++class Task;
++template <typename T>
++class TaskWithExecutor;
++
+ template <safe_alias, typename>
+ class safe_task;
+ template <safe_alias, typename>
 ```
 
 #### Recent Merged Pull Requests:
@@ -2767,45 +2758,56 @@ fbshipit-source-id: 2e4adc93ef2e4594ff2db356e178ceeb3567bbc7
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Eliminate recursive stack overflow in LoggerDB::getOrCreateCategoryLocked and ca
+## X. allocation multiplication overflow and bad maxLoadFactor heap buffer overflow in
 
 **RULE**:
-When implementing operations in `folly/logging/CustomLogFormatter.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meta/folly. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `folly/AtomicUnorderedMap.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meta/folly. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `55ed0c8a`: Eliminate recursive stack overflow in LoggerDB::getOrCreateCategoryLocked and cap width/precision in CustomLogFormatter. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0aa3a303`: allocation multiplication overflow and bad maxLoadFactor heap buffer overflow in AtomicUnorderedInsertMap. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `folly/logging/CustomLogFormatter.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `folly/AtomicUnorderedMap.h`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-  std::size_t modifierNumber = 0;
-            modifierNumber = 0;
-        // the estimatedWidth. Bound numeric width/precision specifiers so a
-        // crafted format such as "{L:1000000000}" cannot trigger gigabyte-scale
-        // allocations on every log message.
-        if (*p >= '0' && *p <= '9') {
-          constexpr size_t kMaxFormatModifierWidth = 1024;
-          modifierNumber = modifierNumber * 10 + static_cast<size_t>(*p - '0');
-          if (modifierNumber > kMaxFormatModifierWidth) {
-            throw std::invalid_argument(
-                "CustomLogFormatter: format width/precision exceeds limit");
-          }
-        } else {
-          modifierNumber = 0;
-        }
+    if (!(maxLoadFactor > 0.0f)) {
+      throw std::invalid_argument(
+          "AtomicUnorderedInsertMap maxLoadFactor must be positive");
+    }
+    // maxSize == avail was rejected before too: it leaves no slack slots.
+    if (maxSize >= avail) {
+      throw std::invalid_argument(
+          "AtomicUnorderedInsertMap capacity must fit in IndexType with 2 bits "
+          "left over");
+    const double effLoadFactor =
+        std::min(1.0, static_cast<double>(maxLoadFactor));
+    const double rawCap = static_cast<double>(maxSize) / effLoadFactor + 128.0;
+    size_t capacity = (rawCap >= static_cast<double>(avail))
+        ? avail
+        : std::min(avail, static_cast<size_t>(rawCap));
+    if (capacity < maxSize) {
+    constexpr size_t kMaxAllocSlots =
+        std::numeric_limits<size_t>::max() / sizeof(Slot);
+    constexpr size_t kMaxMaskSlots = std::numeric_limits<size_t>::max() / 4;
+    if (capacity > kMaxAllocSlots || capacity > kMaxMaskSlots) {
+      throw std::bad_alloc();
+    }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-        // the estimatedWidth.
+    size_t capacity = size_t(maxSize / std::min(1.0f, maxLoadFactor) + 128);
+    if (capacity > avail && maxSize < avail) {
+      // we'll do our best
+      capacity = avail;
+    if (capacity < maxSize || capacity > avail) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `55ed0c8a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0aa3a303` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
