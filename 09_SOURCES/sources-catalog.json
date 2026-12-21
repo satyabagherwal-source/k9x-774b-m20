@@ -2303,10 +2303,10 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "sourceVersion": "16f204be",
+    "sourceVersion": "8e229285",
     "license": "MIT",
-    "contentHash": "b790f2aec5b53e7aeb2a3dbf70a4b34d4ad6a8285514b515aa26964ac58610a6",
-    "lastHarvestedAt": "2026-12-21T21:10:30.791Z",
+    "contentHash": "d3b7451365bcee15831b03cc0b300f1db345177f4f823dc3e4907a005e823798",
+    "lastHarvestedAt": "2026-12-21T23:05:28.028Z",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop"
   },
   "adobe-react-spectrum": {
@@ -4863,10 +4863,10 @@
     "repository": "infracost/infracost",
     "platform": "github",
     "sourceUrl": "https://github.com/infracost/infracost",
-    "sourceVersion": "bea3bad3",
+    "sourceVersion": "5179e435",
     "license": "Apache-2.0",
-    "contentHash": "8be1f06423a39ec99212c7919942f67b489b98a421fce03676500ae23e37bc66",
-    "lastHarvestedAt": "2026-12-17T06:07:12.421Z",
+    "contentHash": "0a582deef0f253d383e8a659236c54deaa9691814381a32114e0b7649c905f96",
+    "lastHarvestedAt": "2026-12-21T23:05:20.514Z",
     "learningId": "learn-github-infracost-infracost"
   },
   "apache-shardingsphere": {
@@ -5193,10 +5193,10 @@
     "repository": "actix/actix-web",
     "platform": "github",
     "sourceUrl": "https://github.com/actix/actix-web",
-    "sourceVersion": "1ff7db5e",
+    "sourceVersion": "dbf21340",
     "license": "Apache-2.0",
-    "contentHash": "e22ec790b5ebf7d1736bff469706a361414832e22bceae9e9ecf02bcbfafcfa5",
-    "lastHarvestedAt": "2026-12-20T05:56:37.513Z",
+    "contentHash": "68104ed89abd0cfc468ec922a81e1c41f41b6aca2ddc529c0db790d259bd20e0",
+    "lastHarvestedAt": "2026-12-21T23:05:14.402Z",
     "learningId": "learn-github-actix-actix-web"
   },
   "wix-react-native-ui-lib": {
@@ -13523,10 +13523,10 @@
     "repository": "kividbio/kividb",
     "platform": "github",
     "sourceUrl": "https://github.com/kividbio/kividb",
-    "sourceVersion": "213de5f5",
+    "sourceVersion": "9301aa8d",
     "license": "AGPL-3.0",
-    "contentHash": "b4b0f1aca944e5d82b1c2e664e726d32d6a7940ca5a074762fbc1ec5893215b3",
-    "lastHarvestedAt": "2026-12-18T01:50:29.108Z",
+    "contentHash": "b86fb3cc3acf7c69ac7c77962e260355eb0b08e209a94687036e1a976c7bfdcf",
+    "lastHarvestedAt": "2026-12-21T23:05:26.520Z",
     "learningId": "learn-github-kividbio-kividb"
   },
   "yetone-magpie": {

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T22:50:29.744Z",
+  "last_updated": "2026-12-21T23:05:40.217Z",
   "directives": [
     {
       "id": "CD-001",
@@ -177382,6 +177382,83 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-086361-benchmarks-remove-aacr-from-retrieval-on.md",
       "staged_date": "2026-12-21"
+    },
+    {
+      "id": "CD-URVV",
+      "directive_title": "avoid reentrant borrow panic in Payload Debug",
+      "source_repo": "actix/actix-web",
+      "source_commit": "dbf21340",
+      "staged_file": "11_INBOX/candidate-directives/CD-URVV-avoid-reentrant-borrow-panic-in-payload-debug.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-21",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-UWM2",
+      "directive_title": "bump go to 1.26.12 and golang.org/x/net to v0.65.0",
+      "source_repo": "infracost/infracost",
+      "source_commit": "5179e435",
+      "staged_file": "11_INBOX/candidate-directives/CD-UWM2-bump-go-to-1-26-12-and-golang-org-x-net-to-v0-65-0.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-21",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-V195",
+      "directive_title": "the turn-over moves the log aside before the new log takes its name; a star",
+      "source_repo": "kividbio/kividb",
+      "source_commit": "9301aa8d",
+      "staged_file": "11_INBOX/candidate-directives/CD-V195-the-turn-over-moves-the-log-aside-before-the-new-log-takes-its-name-a-star.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-21",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-V2F1",
+      "directive_title": "Empirical Invariant Guard in App.tsx",
+      "source_repo": "Bitterbot-AI/bitterbot-desktop",
+      "source_commit": "8e229285",
+      "staged_file": "11_INBOX/candidate-directives/CD-V2F1-empirical-invariant-guard-in-app-tsx.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-21",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-V7MV",
+      "directive_title": "actix-http): avoid reentrant borrow panic in Payload Debug",
+      "source_repo": "actix-actix-web-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-V7MV-actix-http-avoid-reentrant-borrow-panic-in-payload-debug.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-21",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-V9GT",
+      "directive_title": "deps): bump go to 1.26.12 and golang.org/x/net to v0.65.0",
+      "source_repo": "infracost-infracost-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-V9GT-deps-bump-go-to-1-26-12-and-golang-org-x-net-to-v0-65-0.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-21",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-VBEG",
+      "directive_title": "AOF: the turn-over moves the log aside before the new log takes its name; a star",
+      "source_repo": "kividbio-kividb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-VBEG-aof-the-turn-over-moves-the-log-aside-before-the-new-log-takes-its-name-a-star.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-21",
+      "domain_letter": "H"
     }
   ]
 }

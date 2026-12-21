@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-21T22:49:49.495Z",
+  "last_updated": "2026-12-21T23:05:28.041Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3591,14 +3591,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
-      "content_hash": "b790f2aec5b53e7aeb2a3dbf70a4b34d4ad6a8285514b515aa26964ac58610a6",
-      "verified_at": "2026-12-21T21:10:30.802Z",
+      "content_hash": "d3b7451365bcee15831b03cc0b300f1db345177f4f823dc3e4907a005e823798",
+      "verified_at": "2026-12-21T23:05:28.040Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T21:10:30.802Z"
+      "last_updated": "2026-12-21T23:05:28.040Z"
     },
     "adobe/react-spectrum": {
       "repository": "adobe/react-spectrum",
@@ -7416,14 +7416,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-infracost-infracost",
-      "content_hash": "8be1f06423a39ec99212c7919942f67b489b98a421fce03676500ae23e37bc66",
-      "verified_at": "2026-12-17T06:07:12.429Z",
+      "content_hash": "0a582deef0f253d383e8a659236c54deaa9691814381a32114e0b7649c905f96",
+      "verified_at": "2026-12-21T23:05:20.526Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T06:07:12.429Z"
+      "last_updated": "2026-12-21T23:05:20.526Z"
     },
     "apache/shardingsphere": {
       "repository": "apache/shardingsphere",
@@ -7911,14 +7911,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-actix-actix-web",
-      "content_hash": "e22ec790b5ebf7d1736bff469706a361414832e22bceae9e9ecf02bcbfafcfa5",
-      "verified_at": "2026-12-20T05:56:37.526Z",
+      "content_hash": "68104ed89abd0cfc468ec922a81e1c41f41b6aca2ddc529c0db790d259bd20e0",
+      "verified_at": "2026-12-21T23:05:14.416Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T05:56:37.526Z"
+      "last_updated": "2026-12-21T23:05:14.416Z"
     },
     "wix/react-native-ui-lib": {
       "repository": "wix/react-native-ui-lib",
@@ -20406,14 +20406,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kividbio-kividb",
-      "content_hash": "b4b0f1aca944e5d82b1c2e664e726d32d6a7940ca5a074762fbc1ec5893215b3",
-      "verified_at": "2026-12-18T01:50:29.120Z",
+      "content_hash": "b86fb3cc3acf7c69ac7c77962e260355eb0b08e209a94687036e1a976c7bfdcf",
+      "verified_at": "2026-12-21T23:05:26.532Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T01:50:29.120Z"
+      "last_updated": "2026-12-21T23:05:26.532Z"
     },
     "yetone/magpie": {
       "repository": "yetone/magpie",

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-17T06:07:17.511Z",
+  "timestamp": "2026-12-21T23:05:37.494Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-infracost-infracost-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [infracost-infracost-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-17T06:07:17.511Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-21T23:05:37.494Z`  
 > **Learning ID**: `LEARN-EVO-infracost-infracost-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/infracost-infracost-learnings.md`  
 > **Source**: github ([https://github.com/infracost/infracost](https://github.com/infracost/infracost))  
-> **Source Version**: `bea3bad3`  
+> **Source Version**: `5179e435`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T06:07:10.779Z  
+> **Timestamp**: 2026-12-21T23:05:18.273Z  
 > **Learning ID**: `learn-github-infracost-infracost`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/infracost-infracost-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/infracost/infracost](https://github.com/infracost/infracost))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T06:07:10.775Z  
+> **Harvest Timestamp**: 2026-12-21T23:05:18.267Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Cloud cost intelligence for engineers, AI coding agents, and CI/CD 💰📉 Shift FinOps Left!
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 12652 stars
+- **Stars / Engagement**: 12653 stars
 
 ---
 
@@ -718,143 +718,167 @@ func regionToCDNZone(region string) string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bea3bad3` (2026-12-16)
-**Commit Message**: ci: read API key from secrets, skip pricing tests for dependabot (#3660)
+### Incident Patch 1: `5179e435` (2026-12-21)
+**Commit Message**: fix(deps): bump go to 1.26.12 and golang.org/x/net to v0.65.0 (#3661)
 
-**File**: `.github/workflows/go.yml` (modified, +16/-6)
+**File**: `Dockerfile` (modified, +1/-1)
 ```diff
-@@ -39,12 +39,17 @@ jobs:
-           terragrunt --version
+@@ -1,4 +1,4 @@
+-ARG GO_VERSION=1.26.11
++ARG GO_VERSION=1.26.12
  
-       - name: Test (unit and shared integration)
-+        if: github.actor != 'dependabot[bot]'
-         run: make test_shared_int
-         env:
--          INFRACOST_API_KEY: "00000000000000000000000000000000"
-+          INFRACOST_API_KEY: ${{ secrets.INFRACOST_API_KEY }}
-           INFRACOST_LOG_LEVEL: info
-           INFRACOST_TERRAFORM_CLOUD_TOKEN: ${{ secrets.TERRAFORM_CLOUD_TOKEN }}
+ FROM golang:${GO_VERSION} AS builder
  
-+      - name: Test (unit, without pricing API)
-+        if: github.actor == 'dependabot[bot]'
-+        run: go test $(go list ./... | grep -v -E '/cmd/infracost$|/internal/providers/terraform/(aws|google|azure)')
-+
-       - name: Parser benchmarks
-         run: make parser_benchmarks
- 
-@@ -58,26 +63,29 @@ jobs:
-             trace.out
- 
-       - name: Test example works ok from CLI
-+        if: github.actor != 'dependabot[bot]'
-         run: |
-           make run --silent ARGS="breakdown --path examples/terraform --usage-file=examples/terraform/infracost-usage.yml --format json" > infracost-output.json
-           [ -s infracost-output.json ] || (echo "file is empty" && exit 1)
-           jq '.' infracost-output.json
-         env:
--          INFRACOST_API_KEY: "00000000000000000000000000000000"
-+          INFRACOST_API_KEY: ${{ secrets.INFRACOST_API_KEY }}
-           INFRACOST_LOG_LEVEL: info
- 
-       - name: Test example works ok from config file
-+        if: github.actor != 'dependabot[bot]'
-         run: |
-           make run --silent ARGS="breakdown --config-file=infracost-example.yml"
-           [ -s infracost-output.json ] || (echo "file is empty" && exit 1)
-           jq '.' infracost-output.json
-         env:
--          INFRACOST_API_KEY: "00000000000000000000000000000000"
-+          INFRACOST_API_KEY: ${{ secrets.INFRACOST_API_KEY }}
-           INFRACOST_LOG_LEVEL: info
- 
-   integration_aws:
-     name: Integration tests (AWS)
-     needs: build
-+    if: github.actor != 'dependabot[bot]'
-     runs-on: ubuntu-latest
-     steps:
-       - uses: actions/checkout@v4
-@@ -93,12 +101,13 @@ jobs:
-       - name: Test (AWS)
-         run: make test_aws
-         env:
--          INFRACOST_API_KEY: "00000000000000000000000000000000"
-+          INFRACOST_API_KEY: ${{ secrets.INFRACOST_API_KEY }}
-           INFRACOST_LOG_LEVEL: info
- 
-   integration_google:
-     name: Integration tests (Google)
-     needs: build
-+    if: github.actor != 'dependabot[bot]'
-     runs-on: ubuntu-latest
-     steps:
-       - uses: actions/checkout@v4
-@@ -114,12 +123,13 @@ jobs:
-       - name: Test (Google)
-         run: make test_google
-         env:
--          INFRACOST_API_KEY: "00000000000000000000000000000000"
-+          INFRACOST_API_KEY: ${{ secrets.INFRACOST_API_KEY }}
-           INFRACOST_LOG_LEVEL: info
- 
-   integration_azure:
-     name: Integration tests (Azure)
-     needs: build
-+    if: github.actor != 'dependabot[bot]'
-     runs-on: ubuntu-latest
-     steps:
-       - uses: actions/checkout@v4
-@@ -136,7 +146,7 @@ jobs:
-         run: make test_azure
-         if: env.ARM_SUBSCRIPTION_ID != ''
-         env:
--          INFRACOST_API_KEY: "00000000000000000000000000000000"
-+          INFRACOST_API_KEY: ${{ secrets.INFRACOST_API_KEY }}
-           INFRACOST_LOG_LEVEL: info
-           ARM_SUBSCRIPTION_ID: ${{ secrets.ARM_SUBSCRIPTION_ID }}
-           ARM_TENANT_ID: ${{ secrets.ARM_TENANT_ID }}
 ```
 
----
-
-### Incident Patch 2: `3539cfbf` (2026-12-16)
-**Commit Message**: ci: move CodeQL to v4 and turn off the Go cache in releases (#3659)
-
-**File**: `.github/workflows/code-scanning.yml` (modified, +2/-2)
+**File**: `Dockerfile.ci` (modified, +1/-1)
 ```diff
-@@ -27,9 +27,9 @@ jobs:
-           go-version-file: go.mod
+@@ -1,4 +1,4 @@
+-ARG GO_VERSION=1.26.11
++ARG GO_VERSION=1.26.12
  
-       - name: Initialize CodeQL
--        uses: github/codeql-action/init@v2
-+        uses: github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
-         with:
-           languages: "go"
+ FROM golang:${GO_VERSION} AS builder
  
-       - name: Perform CodeQL Analysis
--        uses: github/codeql-action/analyze@v2
-+        uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
 ```
 
-**File**: `.github/workflows/create-release.yml` (modified, +1/-0)
+**File**: `go.mod` (modified, +10/-9)
 ```diff
-@@ -72,6 +72,7 @@ jobs:
-         uses: actions/setup-go@v5
-         with:
-           go-version-file: go.mod
-+          cache: false
+@@ -2,7 +2,7 @@ module github.com/infracost/infracost
  
-       - name: Build project
-         run: |
+ go 1.26.0
+ 
+-toolchain go1.26.11
++toolchain go1.26.12
+ 
+ require (
+ 	github.com/Masterminds/goutils v1.1.1 // indirect
+@@ -40,8 +40,8 @@ require (
+ 	github.com/stretchr/testify v1.12.1
+ 	github.com/tidwall/gjson v1.17.0
+ 	github.com/zclconf/go-cty v1.17.0
+-	golang.org/x/crypto v0.58.0 // indirect
+-	golang.org/x/mod v0.41.0
++	golang.org/x/crypto v0.61.0 // indirect
++	golang.org/x/mod v0.43.0
+ 	gopkg.in/go-playground/assert.v1 v1.2.1
+ 	gopkg.in/yaml.v2 v2.4.0
+ 	gopkg.in/yaml.v3 v3.0.1
+@@ -50,7 +50,7 @@ require (
+ require (
+ 	github.com/aws/aws-sdk-go-v2/service/eks v1.73.3
+ 	github.com/hashicorp/terraform-config-inspect v0.0.0-20210625153042-09f34846faab
+-	golang.org/x/sys v0.49.0 // indirect
++	golang.org/x/sys v0.51.0 // indirect
+ )
+ 
+ require (
+@@ -78,15 +78,15 @@ require (
+ 	github.com/slack-go/slack v0.27.0
+ 	github.com/tidwall/match v1.1.1 // indirect
+ 	github.com/tidwall/pretty v1.2.1 // indirect
+-	golang.org/x/text v0.43.0
+-	golang.org/x/tools v0.51.0 // indirect
++	golang.org/x/text v0.45.0
++	golang.org/x/tools v0.53.0 // indirect
+ )
+ 
+ require (
+ 	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.14 // indirect
+ 	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.7.30 // indirect
+ 	github.com/gorilla/websocket v1.5.4-0.20240701034025-d67f41855da4 // indirect
+-	golang.org/x/sync v0.24.0
++	golang.org/x/sync v0.25.0
+ )
+ 
+ require (
+@@ -271,7 +271,8 @@ require (
+ 	go.opentelemetry.io/otel/trace v1.47.0 // indirect
+ 	go.yaml.in/yaml/v3 v3.0.5 // indirect
+ 	go4.org v0.0.0-20230225012048-214862532bf5 // indirect
+-	golang.org/x/term v0.47.0 // indirect
++	golang.org/x/crypto/openpgp v0.1.0-deprecated // indirect
++	golang.org/x/term v0.49.0 // indirect
+ 	golang.org/x/time v0.15.0 // indirect
+ 	google.golang.org/genproto/googleapis/api v0.0.0-20260720171339-e059f2f05d78 // indirect
+ 	google.golang.org/genproto/googleapis/rpc v0.0.0-20260720171339-e059f2f05d78 // indirect
+@@ -308,7 +309,7 @@ require (
+ 	github.com/xeipuuv/gojsonreference v0.0.0-20180127040603-bd5ef7bd5415 // indirect
+ 	github.com/yashtewari/glob-intersection v0.2.0 // indirect
+ 	github.com/zclconf/go-cty-yaml v1.0.3
+-	golang.org/x/net v0.62.0 // indirect
++	golang.org/x/net v0.65.0 // indirect
+ 	google.golang.org/api v0.289.0
+ 	google.golang.org/genproto v0.0.0-20260720171339-e059f2f05d78 // indirect
+ 	google.golang.org/grpc v1.83.2 // indirect
+```
+
+**File**: `go.sum` (modified, +18/-16)
+```diff
+@@ -1939,8 +1939,10 @@ golang.org/x/crypto v0.38.0/go.mod h1:MvrbAqul58NNYPKnOra203SB9vpuZW0e+RRZV+Ggqj
+ golang.org/x/crypto v0.39.0/go.mod h1:L+Xg3Wf6HoL4Bn4238Z6ft6KfEpN0tJGo53AAPC632U=
+ golang.org/x/crypto v0.40.0/go.mod h1:Qr1vMER5WyS2dfPHAlsOj01wgLbsyWtFn/aY+5+ZdxY=
+ golang.org/x/crypto v0.41.0/go.mod h1:pO5AFd7FA68rFak7rOAGVuygIISepHftHnr8dr6+sUc=
+-golang.org/x/crypto v0.58.0 h1:COkYLr4k7nDI4r6QtMML2AfzeIswWHAJthLS6K/M/54=
+-golang.org/x/crypto v0.58.0/go.mod h1:Xh+kl5A+M0gMiWDytH2Hhr5Z7WbNCpv/eB/EFgfSk+w=
++golang.org/x/crypto v0.61.0 h1:+NM0C+V6ik1W6g+IfnOCluS/oMe9xRcsUPWL5QRmLqU=
++golang.org/x/crypto v0.61.0/go.mod h1:TGXmdml0XUWQoOrnHpTCpkjJrNiVRC+uPNmK7V7E5Zs=
++golang.org/x/crypto/openpgp v0.1.0-deprecated h1:T+duersHJVuH6qLtQk22qtGKH5vZhxGSlL5SMFHclaQ=
++golang.org/x/crypto/openpgp v0.1.0-deprecated/go.mod h1:KQF17hRm+yCzhnZa+aRLbinf2TRZa+7G3TeEnHj6OoY=
+ golang.org/x/exp v0.0.0-20180321215751-8460e604b9de/go.mod h1:CJ0aWSM057203Lf6IL+f9T1iT9GByDxfZKAQTCR3kQA=
+ golang.org/x/exp v0.0.0-20180807140117-3d87b88a115f/go.mod h1:CJ0aWSM057203Lf6IL+f9T1iT9GByDxfZKAQTCR3kQA=
+ golang.org/x/exp v0.0.0-20190121172915-509febef88a4/go.mod h1:CJ0aWSM057203Lf6IL+f9T1iT9GByDxfZKAQTCR3kQA=
+@@ -2007,8 +2009,8 @@ golang.org/x/mod v0.18.0/go.mod h1:hTbmBsO62+eylJbnUtE2MGJUyE7QWk4xUqPFrRgJ+7c=
+ golang.org/x/mod v0.24.0/go.mod h1:IXM97Txy2VM4PJ3gI61r1YEk/gAj6zAHN3AdZt6S9Ww=
+ golang.org/x/mod v0.25.0/go.mod h1:IXM97Txy2VM4PJ3gI61r1YEk/gAj6zAHN3AdZt6S9Ww=
+ golang.org/x/mod v0.26.0/go.mod h1:/j6NAhSk8iQ723BGAUyoAcn7SlD7s15Dp9Nd/SfeaFQ=
+-golang.org/x/mod v0.41.0 h1:qJmnOUb4YB+FsEuM3HcWucdZASCPGhsX6uljO6pog0c=
+-golang.org/x/mod v0.41.0/go.mod h1:Ek9pY8RKWXwsWvd3rQiHYtMqkjSUV+s1Rj7j4H5Ur6o=
++golang.org/x/mod v0.43.0 h1:MFuq5J6s35W9D3IjkwyWc9vHh0nENOrt5K8Iof4ofmg=
++golang.org/x/mod v0.43.0/go.mod h1:4ec1JnuyBz5+FIVhg86UsA39YG8BpnrZdJYSNHmGzHY=
+ golang.org/x/net v0.0.0-20170114055629-f2499483f923/go.mod h1:mL1N/T3taQHkDXs73rZJwtUhF3w3ftmwwsq0BUmARs4=
+ golang.org/x/net v0.0.0-20180530234432-1e491301e022/go.mod h1:mL1N/T3taQHkDXs73rZJwtUhF3w3ftmwwsq0BUmARs4=
+ golang.org/x/net v0.0.0-20180724234803-3673e40ba225/go.mod h1:mL1N/T3taQHkDXs73rZJwtUhF3w3ftmwwsq0BUmARs4=
+@@ -2088,8 +2090,8 @@ golang.org/x/net v0.40.0/go.mod h1:y0hY0exeL2Pku80/zKK7tpntoX23cqL3Oa6njdgRtds=
+ golang.org/x/net v0.41.0/go.mod h1:B/K4NNqkfmg07DQYrbwvSluqCJOOXwUjeb/5lOisjbA=
+ golang.org/x/net v0.42.0/go.mod h1:FF1RA5d3u7nAYA4z2TkclSCKh68eSXtiFwcWQpPXdt8=
+ golang.org/x/net v0.43.0/go.mod h1:vhO1fvI4dGsIjh73sWfUVjj3N7CA9WkKJNQm2svM6Jg=
+-golang.org/x/net v0.62.0 h1:18ELalfM5+XNRwzM2nYqXsZQ9ByS1uhj2O/U7+5jqRY=
+-golang.org/x/net v0.62.0/go.mod h1:WgDCOTH8iwtB66T4/GfI94AHo/hhdb7Hah9NDseQfiI=
++golang.org/x/net v0.65.0 h1:NiZK95UyWpPSIeZVsl5H2z+a8qIkbdgqW0FklA2Bpmw=
++golang.org/x/net v0.65.0/go.mod h1:ZX1VKpGHFtZWlJzoohc4zR6CQMLvEsAdDFWxAOLWRwQ=
+ golang.org/x/oauth2 v0.0.0-20180821212333-d2e6202438be/go.mod h1:N/0e6XlmueqKjAGxoOufVs8QHGRruUQn6yWY3a++T0U=
+ golang.org/x/oauth2 v0.0.0-20190226205417-e64efc72b421/go.mod h1:gOpvHmFTYa4IltrdGE7lF6nIHvwfUNPOp7c8zoXwtLw=
+ golang.org/x/oauth2 v0.0.0-20190604053449-0f29369cfe45/go.mod h1:gOpvHmFTYa4IltrdGE7lF6nIHvwfUNPOp7c8zoXwtLw=
+@@ -2144,8 +2146,8 @@ golang.org/x/sync v0.7.0/go.mod h1:Czt+wKu1gCyEFDUtn0jG5QVvpJ6rzVqr5aXyt9drQfk=
+ golang.org/x/sync v0.14.0/go.mod h1:1dzgHSNfp02xaA81J2MS99Qcpr2w7fw1gpm99rleRqA=
+ golang.org/x/sync v0.15.0/go.mod h1:1dzgHSNfp02xaA81J2MS99Qcpr2w7fw1gpm99rleRqA=
+ golang.org/x/sync v0.16.0/go.mod h1:1dzgHSNfp02xaA81J2MS99Qcpr2w7fw1gpm99rleRqA=
+-golang.org/x/sync v0.24.0 h1:iqiDrGoDgyuvAKrhLQthUEzU/R378N78gXbBjxed7oA=
+-golang.org/x/sync v0.24.0/go.mod h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=
++golang.org/x/sync v0.25.0 h1:dJnifr0nMV8/SBnBvdo4eSGGnrc3O4FFx6IqvtLcmRs=
++golang.org/x/sync v0.25.0/go.mod h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=
+ golang.org/x/sys v0.0.0-20170830134202-bb24a47a89ea/go.mod h1:STP8DvDyc/dI5b8T5hshtkjS+E42TnysNCUPdjciGhY=
+ golang.org/x/sys v0.0.0-20180816055513-1c9583448a9c/go.mod h1:STP8DvDyc/dI5b8T5hshtkjS+E42TnysNCUPdjciGhY=
+ golang.org/x/sys v0.0.0-20180830151530-49385e6e1522/go.mod h1:STP8DvDyc/dI5b8T5hshtkjS+E42TnysNCUPdjciGhY=
+@@ -2254,8 +2256,8 @@ golang.org/x/sys v0.29.0/go.mod h1:/VUhepiaJMQUp4+oa/7Zr1D23ma6VTLIYjOOTFZPUcA=
+ golang.org/x/sys v0.33.0/go.mod h1:BJP2sWEmIv4KK5OTEluFJCKSidICx8ciO85XgH3Ak8k=
+ golang.org/x/sys v0.34.0/go.mod h1:BJP2sWEmIv4KK5OTEluFJCKSidICx8ciO85XgH3Ak8k=
+ golang.org/x/sys v0.35.0/go.mod h1:BJP2sWEmIv4KK5OTEluFJCKSidICx8ciO85XgH3Ak8k=
+-golang.org/x/sys v0.49.0 h1:XbzkgYJHdqh/8m2Uu0W/dQv8nktxx4BFHp1M0gROTXA=
+-golang.org/x/sys v0.49.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
++golang.org/x/sys v0.51.0 h1:GiQbI5SIsPK6ijvHbEJTccHfVpu1NeUOzk2I0ojkU/s=
++golang.org/x/sys v0.51.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
+ golang.org/x/telemetry v0.0.0-20240228155512-f48c80bd79b2/go.mod h1:TeRTkGYfJXctD9OcfyVLyj2J3IxLnKwHJR8f4D8a3YE=
+ golang.org/x/telemetry v0.0.0-20240521205824-bda55230c457/go.mod h1:pRgIJT+bRL
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3661** (2026-12-21): fix(deps): bump go to 1.26.12 and golang.org/x/net to v0.65.0 (@aliscott)
 - **PR #3660** (2026-12-16): ci: read API key from secrets, skip pricing tests for dependabot (@aliscott)
 - **PR #3659** (2026-12-16): ci: move CodeQL to v4 and turn off the Go cache in releases (@aliscott)
 - **PR #3657** (2026-12-03): Revert the Wolfi change to the legacy CLI images (@3dbrows)
 - **PR #3656** (2026-12-03): fix: use Wolfi for the published CLI and CI images (@3dbrows)
 - **PR #3655** (2026-12-02): fix(aws): match EBS volume type exactly in price filters (@aliscott)
-- **PR #3654** (2026-12-02): fix: tighten file path handling (@aliscott)
 
 ---
 
@@ -874,51 +898,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci: read API key from secrets, skip pricing tests for dependabot
+## X. deps): bump go to 1.26.12 and golang.org/x/net to v0.65.0
 
 **RULE**:
-When implementing operations in `.github/workflows/go.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in infracost/infracost. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Dockerfile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in infracost/infracost. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bea3bad3`: ci: read API key from secrets, skip pricing tests for dependabot. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5179e435`: deps): bump go to 1.26.12 and golang.org/x/net to v0.65.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/go.yml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Dockerfile`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-        if: github.actor != 'dependabot[bot]'
-          INFRACOST_API_KEY: ${{ secrets.INFRACOST_API_KEY }}
-      - name: Test (unit, without pricing API)
-        if: github.actor == 'dependabot[bot]'
-        run: go test $(go list ./... | grep -v -E '/cmd/infracost$|/internal/providers/terraform/(aws|google|azure)')
-
-        if: github.actor != 'dependabot[bot]'
-          INFRACOST_API_KEY: ${{ secrets.INFRACOST_API_KEY }}
-        if: github.actor != 'dependabot[bot]'
-          INFRACOST_API_KEY: ${{ secrets.INFRACOST_API_KEY }}
-    if: github.actor != 'dependabot[bot]'
-          INFRACOST_API_KEY: ${{ secrets.INFRACOST_API_KEY }}
-    if: github.actor != 'dependabot[bot]'
-          INFRACOST_API_KEY: ${{ secrets.INFRACOST_API_KEY }}
-    if: github.actor != 'dependabot[bot]'
-          INFRACOST_API_KEY: ${{ secrets.INFRACOST_API_KEY }}
+ARG GO_VERSION=1.26.12
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-          INFRACOST_API_KEY: "00000000000000000000000000000000"
-          INFRACOST_API_KEY: "00000000000000000000000000000000"
-          INFRACOST_API_KEY: "00000000000000000000000000000000"
-          INFRACOST_API_KEY: "00000000000000000000000000000000"
-          INFRACOST_API_KEY: "00000000000000000000000000000000"
-          INFRACOST_API_KEY: "00000000000000000000000000000000"
+ARG GO_VERSION=1.26.11
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bea3bad3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5179e435` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-21T22:50:30.689Z",
+  "last_updated": "2026-12-21T23:05:41.054Z",
   "total_verified_learnings": 9380,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39361,
+  "total_items": 39371,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114950,10 +114950,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-actix-actix-web-technical-construction-intelligence-actix-actix-web-core-invaria.md",
       "title": "Technical Construction Intelligence: actix/actix-web Core Invariants",
       "repository": "actix/actix-web",
-      "source_version": "1ff7db5e",
-      "content_hash": "64789e552df2cf61ff951766d20481518bea11bfccf65a231abca4081f9a9547",
+      "source_version": "dbf21340",
+      "content_hash": "d0e96bec70c7e2651d7eabeb9a65361b42ca7f83a855aa83a5366a9b707a449d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T05:56:38.609Z"
+      "persisted_at": "2026-12-21T23:05:15.401Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-actix-actix-web": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-actix-actix-web",
@@ -114962,10 +114962,10 @@
       "relative_path": "08_VERIFICATION/actix-actix-web-verification-protocol-empirical-defect-shield-for-actix-actix-we.md",
       "title": "Verification Protocol: Empirical Defect Shield for actix/actix-web",
       "repository": "actix/actix-web",
-      "source_version": "1ff7db5e",
-      "content_hash": "fabd6ba094f18407da3fa2b7bd139c7fabe146f7eb8c37e50174063528bfc9ca",
+      "source_version": "dbf21340",
+      "content_hash": "93079821af1eb18a483eb629a3cd99e5d1de9307ac5c9536963624e171cba590",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T05:56:39.130Z"
+      "persisted_at": "2026-12-21T23:05:15.912Z"
     },
     "candidate_directive-update-yt-music-now-a-native-swiftui-app-2523": {
       "item_id": "candidate_directive-update-yt-music-now-a-native-swiftui-app-2523",
@@ -115047,9 +115047,9 @@
       "title": "Technical Construction Intelligence: actix-actix-web-learnings Core Invariants",
       "repository": "actix-actix-web-learnings",
       "source_version": "HEAD",
-      "content_hash": "f420e9a21ab2ff6c6eb48a633058568d4021d74924d96fe55ad49527cc23832a",
+      "content_hash": "a202ceb0799cc2f441ef45f122e165e55be9bbcc9f5ad9ff820f7a040c78eea7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T05:56:57.858Z"
+      "persisted_at": "2026-12-21T23:05:35.794Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-actix-actix-web-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-actix-actix-web-learnings",
@@ -115059,9 +115059,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for actix-actix-web-learnings",
       "repository": "actix-actix-web-learnings",
       "source_version": "HEAD",
-      "content_hash": "8ffaccfeb9d7d12e755435b1aed48830362aa794e0baf9688701a70a6b482898",
+      "content_hash": "3f6baf3644d25d7d895b3b77025f4426b7a6b17e59fb74d1733aff5f84d8b0c0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T05:56:58.327Z"
+      "persisted_at": "2026-12-21T23:05:36.191Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf-core-i",
@@ -222646,10 +222646,10 @@
       "relative_path": "08_VERIFICATION/bitterbot-ai-bitterbot-desktop-verification-protocol-empirical-defect-shield-for.md",
       "title": "Verification Protocol: Empirical Defect Shield for Bitterbot-AI/bitterbot-desktop",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "source_version": "89230d27",
-      "content_hash": "2fe39bbdfcc67e696661649a9d6446185c950604988a026604e9bad7b37c11c1",
+      "source_version": "8e229285",
+      "content_hash": "ae7a70262c0d7c402ec919486c833f893933c70af2479b97cb09e77ce2b8fccf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T16:24:57.247Z"
+      "persisted_at": "2026-12-21T23:05:29.489Z"
     },
     "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants",
@@ -254433,10 +254433,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-architecture-intelligence-bitterbot-ai-bitterbot-.md",
       "title": "Architecture Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "source_version": "16f204be",
-      "content_hash": "02f0b5ca73024a79f840b0ed64ed72c0d88597307132712c1e50af7f95355752",
+      "source_version": "8e229285",
+      "content_hash": "6ce4142dcbc53e2111dc108ab7b03704306f5f6b57512cf40c984a110e3706cf",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T21:10:31.258Z"
+      "persisted_at": "2026-12-21T23:05:29.014Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants": {
       "item_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -266777,8 +266777,8 @@
       "slug": "actix-actix-web",
       "platform": "github",
       "source_url": "https://github.com/actix/actix-web",
-      "source_version": "1ff7db5e",
-      "content_hash": "e22ec790b5ebf7d1736bff469706a361414832e22bceae9e9ecf02bcbfafcfa5",
+      "source_version": "dbf21340",
+      "content_hash": "68104ed89abd0cfc468ec922a81e1c41f41b6aca2ddc529c0db790d259bd20e0",
       "dossier_path": "07_PROJECT_LEARNING/actix-actix-web-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/actix-actix-web-learnings.md",
       "promoted_rules": [
@@ -266876,6 +266876,11 @@
           "number": 15091,
           "title": "limit buffering of pipelined HTTP/1 responses without a body",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15348,
+          "title": "avoid reentrant borrow panic in Payload Debug",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -266883,7 +266888,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T05:56:36.839Z",
+      "verified_at": "2026-12-21T23:05:13.927Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -336577,8 +336582,8 @@
       "slug": "infracost-infracost",
       "platform": "github",
       "source_url": "https://github.com/infracost/infracost",
-      "source_version": "bea3bad3",
-      "content_hash": "8be1f06423a39ec99212c7919942f67b489b98a421fce03676500ae23e37bc66",
+      "source_version": "5179e435",
+      "content_hash": "0a582deef0f253d383e8a659236c54deaa9691814381a32114e0b7649c905f96",
       "dossier_path": "07_PROJECT_LEARNING/infracost-infracost-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/infracost-infracost-learnings.md",
       "promoted_rules": [
@@ -336606,6 +336611,11 @@
           "number": 14546,
           "title": "read API key from secrets, skip pricing tests for dependabot",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15349,
+          "title": "bump go to 1.26.12 and golang.org/x/net to v0.65.0",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -336613,7 +336623,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T06:07:12.056Z",
+      "verified_at": "2026-12-21T23:05:20.000Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -336667,10 +336677,10 @@
       "relative_path": "08_VERIFICATION/infracost-infracost-verification-protocol-empirical-defect-shield-for-infracost-.md",
       "title": "Verification Protocol: Empirical Defect Shield for infracost/infracost",
       "repository": "infracost/infracost",
-      "source_version": "bea3bad3",
-      "content_hash": "b8134cfd165a20281d965aafacfdb3806d22db808e2dc9e0255e9fa7c5bccd5f",
+      "source_version": "5179e435",
+      "content_hash": "2e3941dcb3651bb38e733c92c770f2aea9075678a32bff869dae01c2840a2ec4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T06:07:13.320Z"
+      "persisted_at": "2026-12-21T23:05:21.983Z"
     },
     "rule-9723": {
       "learning_id": "rule-9723",
@@ -336780,9 +336790,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for infracost-infracost-learnings",
       "repository": "infracost-infracost-learnings",
       "source_version": "HEAD",
-      "content_hash": "1180644e6c06430c430bd6a1d8da0307d5c10ae55027621fc65bad6a9858cf11",
+      "content_hash": "e292f89313cad0fbb20a923a220ab981b6f53085409dc82ed86ce36b40218321",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T06:07:18.253Z"
+      "persisted_at": "2026-12-21T23:05:38.550Z"
     },
     "rule-9725": {
       "learning_id": "rule-9725",
@@ -375734,8 +375744,8 @@
       "slug": "kividbio-kividb",
       "platform": "github",
       "source_url": "https://github.com/kividbio/kividb",
-      "source_version": "213de5f5",
-      "content_hash": "b4b0f1aca944e5d82b1c2e664e726d32d6a7940ca5a074762fbc1ec5893215b3",
+      "source_version": "9301aa8d",
+      "content_hash": "b86fb3cc3acf7c69ac7c77962e260355eb0b08e209a94687036e1a976c7bfdcf",
       "dossier_path": "07_PROJECT_LEARNING/kividbio-kividb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kividbio-kividb-learnings.md",
       "promoted_rules": [
@@ -375818,6 +375828,11 @@
           "number": 14708,
           "title": "the sidekiq-unique-jobs harness pins its gems and requires examples to r",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15350,
+          "title": "the turn-over moves the log aside before the new log takes its name; a star",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -375825,7 +375840,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T01:50:28.646Z",
+      "verified_at": "2026-12-21T23:05:25.943Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -375879,10 +375894,10 @@
       "relative_path": "08_VERIFICATION/kividbio-kividb-verification-protocol-empirical-defect-shield-for-kividbio-kivid.md",
       "title": "Verification Protocol: Empirical Defect Shield for kividbio/kividb",
       "repository": "kividbio/kividb",
-      "source_version": "213de5f5",
-      "content_hash": "849b73d3132beb255fa8aef5e1393c074312a77d8679524608427b2e025235e4",
+      "source_version": "9301aa8d",
+      "content_hash": "f30e07987bd9523c74ac958064aba6f301ee5083e46141263ecae37ad9bb3865",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T01:50:30.404Z"
+      "persisted_at": "2026-12-21T23:05:27.915Z"
     },
     "rule-10660": {
       "learning_id": "rule-10660",
@@ -375980,9 +375995,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kividbio-kividb-learnings",
       "repository": "kividbio-kividb-learnings",
       "source_version": "HEAD",
-      "content_hash": "59f3a6edc9534a48030f4631d4d3c00ea7df5f166bd90cd0d741cd9faa3021ee",
+      "content_hash": "691721481205e9ad36725142c72d3f698a34ab10f3ed25c2ce176a6e8a99339d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T01:50:37.173Z"
+      "persisted_at": "2026-12-21T23:05:41.054Z"
     },
     "candidate_directive-wasm-rust-preserve-sse-events-with-crlf-line-endings": {
       "item_id": "candidate_directive-wasm-rust-preserve-sse-events-with-crlf-line-endings",
@@ -385572,10 +385587,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-infracost-infracost-architecture-intelligence-infracost-infracost-core-invariant.md",
       "title": "Architecture Intelligence: infracost/infracost Core Invariants",
       "repository": "infracost/infracost",
-      "source_version": "bea3bad3",
-      "content_hash": "11664b9719939c21db2f4e57a6ddebaa048fd4f5a23b487f6350026d4ae19704",
+      "source_version": "5179e435",
+      "content_hash": "5f02b6a363c10a7252abf49c74ffe602db5168c012064d4e1ff02d8b6844a3e8",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T06:07:13.050Z"
+      "persisted_at": "2026-12-21T23:05:21.505Z"
     },
     "rule-10904": {
       "learning_id": "rule-10904",
@@ -385635,9 +385650,9 @@
       "title": "Architecture Intelligence: infracost-infracost-learnings Core Invariants",
       "repository": "infracost-infracost-learnings",
       "source_version": "HEAD",
-      "content_hash": "c9f2d2d80206343c1d8c7246a3a2c07e9d83b2ce3b3d61e04caa1d60e5084b96",
+      "content_hash": "bcc32cdd0c28c1290bb34f28b22309f1e46c67aea922f5b6d526c75ba4a4eb5e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T06:07:17.972Z"
+      "persisted_at": "2026-12-21T23:05:38.151Z"
     },
     "rule-10905": {
       "learning_id": "rule-10905",
@@ -445614,10 +445629,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kividbio-kividb-technical-construction-intelligence-kividbio-kividb-core-invaria.md",
       "title": "Technical Construction Intelligence: kividbio/kividb Core Invariants",
       "repository": "kividbio/kividb",
-      "source_version": "5da74c98",
-      "content_hash": "20593b8292046827436a1949e2d6c52dd41c30032309b87d7f4b601f3b0b3c55",
+      "source_version": "9301aa8d",
+      "content_hash": "8d4ef85688ef595f368411323df3e9808f49b5e9fe4dc604ed4823b6f6f9ee15",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T23:38:45.058Z"
+      "persisted_at": "2026-12-21T23:05:27.514Z"
     },
     "candidate_directive-maxmemory-the-replication-hub-s-write-buffers-are-left-out-whether-full-or-empt": {
       "item_id": "candidate_directive-maxmemory-the-replication-hub-s-write-buffers-are-left-out-whether-full-or-empt",
@@ -445639,9 +445654,9 @@
       "title": "Technical Construction Intelligence: kividbio-kividb-learnings Core Invariants",
       "repository": "kividbio-kividb-learnings",
       "source_version": "HEAD",
-      "content_hash": "a17a75e7c097bae8309a6469784fbb33936679d02165cf53e41f0dddea521338",
+      "content_hash": "e2705174d9a9703fdde6ecfb91bf945f6955be67deb3904d12c1d220dbab17c0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T23:39:19.968Z"
+      "persisted_at": "2026-12-21T23:05:40.670Z"
     },
     "rule-12495": {
       "learning_id": "rule-12495",
@@ -553103,6 +553118,132 @@
       "content_hash": "5f1e3d2ed700839e4cc268193a1d1bb269c00282b985071b6c8cb0d3ab422934",
       "domain_letter": "K",
       "persisted_at": "2026-12-21T22:49:54.565Z"
+    },
+    "rule-15348": {
+      "learning_id": "rule-15348",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15348,
+      "title": "avoid reentrant borrow panic in Payload Debug",
+      "source_url": "https://github.com/actix/actix-web",
+      "source_version": "dbf21340",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T23:05:13.927Z"
+    },
+    "candidate_directive-avoid-reentrant-borrow-panic-in-payload-debug": {
+      "item_id": "candidate_directive-avoid-reentrant-borrow-panic-in-payload-debug",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-URVV-avoid-reentrant-borrow-panic-in-payload-debug.md",
+      "title": "avoid reentrant borrow panic in Payload Debug",
+      "repository": "actix/actix-web",
+      "source_version": "dbf21340",
+      "content_hash": "6c8b2bc84cefeaf611f742ea1cbb72c062710ce3ccd61580bf5daf999fd1b90e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-21T23:05:14.925Z"
+    },
+    "rule-15349": {
+      "learning_id": "rule-15349",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15349,
+      "title": "bump go to 1.26.12 and golang.org/x/net to v0.65.0",
+      "source_url": "https://github.com/infracost/infracost",
+      "source_version": "5179e435",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T23:05:20.000Z"
+    },
+    "candidate_directive-bump-go-to-1-26-12-and-golang-org-x-net-to-v0-65-0": {
+      "item_id": "candidate_directive-bump-go-to-1-26-12-and-golang-org-x-net-to-v0-65-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UWM2-bump-go-to-1-26-12-and-golang-org-x-net-to-v0-65-0.md",
+      "title": "bump go to 1.26.12 and golang.org/x/net to v0.65.0",
+      "repository": "infracost/infracost",
+      "source_version": "5179e435",
+      "content_hash": "4aa12af98a89660bba86db522295bcfb411e57a08b2a5535304517df7cb407ec",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-21T23:05:21.052Z"
+    },
+    "rule-15350": {
+      "learning_id": "rule-15350",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15350,
+      "title": "the turn-over moves the log aside before the new log takes its name; a star",
+      "source_url": "https://github.com/kividbio/kividb",
+      "source_version": "9301aa8d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T23:05:25.943Z"
+    },
+    "candidate_directive-the-turn-over-moves-the-log-aside-before-the-new-log-takes-its-name-a-star": {
+      "item_id": "candidate_directive-the-turn-over-moves-the-log-aside-before-the-new-log-takes-its-name-a-star",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-V195-the-turn-over-moves-the-log-aside-before-the-new-log-takes-its-name-a-star.md",
+      "title": "the turn-over moves the log aside before the new log takes its name; a star",
+      "repository": "kividbio/kividb",
+      "source_version": "9301aa8d",
+      "content_hash": "80a77e7d93f9e69d97761ae09ae5d8dda90b291f4b3e52abf9474e7306e5b839",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-21T23:05:27.067Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-app-tsx": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-app-tsx",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-V2F1-empirical-invariant-guard-in-app-tsx.md",
+      "title": "Empirical Invariant Guard in App.tsx",
+      "repository": "Bitterbot-AI/bitterbot-desktop",
+      "source_version": "8e229285",
+      "content_hash": "be3e7684a5f6751bfea9883e1298bde2f9d15031ca34439440756b7c0a1bcf00",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-21T23:05:28.575Z"
+    },
+    "candidate_directive-actix-http-avoid-reentrant-borrow-panic-in-payload-debug": {
+      "item_id": "candidate_directive-actix-http-avoid-reentrant-borrow-panic-in-payload-debug",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-V7MV-actix-http-avoid-reentrant-borrow-panic-in-payload-debug.md",
+      "title": "actix-http): avoid reentrant borrow panic in Payload Debug",
+      "repository": "actix-actix-web-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7d2d252aefb15487da18c8a4cfc4127d46b27176ce3d5c49846c7d92c9f1888d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-21T23:05:35.337Z"
+    },
+    "candidate_directive-deps-bump-go-to-1-26-12-and-golang-org-x-net-to-v0-65-0": {
+      "item_id": "candidate_directive-deps-bump-go-to-1-26-12-and-golang-org-x-net-to-v0-65-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-V9GT-deps-bump-go-to-1-26-12-and-golang-org-x-net-to-v0-65-0.md",
+      "title": "deps): bump go to 1.26.12 and golang.org/x/net to v0.65.0",
+      "repository": "infracost-infracost-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d5608c4d8a02594509440d78dca4e987e0125040f6be9139a7f73a17daa9a6c2",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-21T23:05:37.709Z"
+    },
+    "candidate_directive-aof-the-turn-over-moves-the-log-aside-before-the-new-log-takes-its-name-a-star": {
+      "item_id": "candidate_directive-aof-the-turn-over-moves-the-log-aside-before-the-new-log-takes-its-name-a-star",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VBEG-aof-the-turn-over-moves-the-log-aside-before-the-new-log-takes-its-name-a-star.md",
+      "title": "AOF: the turn-over moves the log aside before the new log takes its name; a star",
+      "repository": "kividbio-kividb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1216332d686d22bb3638e919207ebe57e4c16a9b3c08452af2aa12f5046b0e7f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-21T23:05:40.217Z"
     }
   },
   "ai-builder-brain": {

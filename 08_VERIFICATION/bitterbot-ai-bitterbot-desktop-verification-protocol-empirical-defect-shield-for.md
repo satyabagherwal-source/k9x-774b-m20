@@ -4,22 +4,22 @@
 {
   "source_repository": "Bitterbot-AI/bitterbot-desktop",
   "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-  "source_version": "89230d27",
+  "source_version": "8e229285",
   "license": "MIT",
-  "timestamp": "2026-12-21T16:24:56.590Z",
+  "timestamp": "2026-12-21T23:05:28.574Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop) (Revision: `89230d27`).  
-> **License**: MIT | **Timestamp**: `2026-12-21T16:24:56.590Z`  
+> **Provenance**: Harvested from [Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop) (Revision: `8e229285`).  
+> **License**: MIT | **Timestamp**: `2026-12-21T23:05:28.574Z`  
 > **Learning ID**: `learn-github-bitterbot-ai-bitterbot-desktop`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `Bitterbot-AI/bitterbot-desktop` (Commit: `89230d27`)
+- **Target Repository**: `Bitterbot-AI/bitterbot-desktop` (Commit: `8e229285`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T16:24:55.221Z  
+> **Harvest Timestamp**: 2026-12-21T23:05:25.760Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1581,747 +1581,1165 @@ def main():
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `89230d27` (2026-12-21)
-**Commit Message**: feat(circles): add independent views, approved helpers, signed recovery and local beta tools
+### Incident Patch 1: `8e229285` (2026-12-21)
+**Commit Message**: Merge pull request #470 from Bitterbot-AI/codex/local-ui-audit
 
-Add per-circle briefings and question threads. Bound gateway consolidation work and normalize Windows entry banners.
+Fix Control UI sign-in, mobile recovery, file refresh and Settings latency
 
-**File**: `benchmarks/circles/README.md` (added, +60/-0)
+**File**: `desktop/renderer/src/App.tsx` (modified, +18/-17)
 ```diff
-@@ -0,0 +1,60 @@
-+# Circles comparative beta
-+
-+Open [index.html](./index.html) in a browser. The observation tool works offline with
-+the adjacent study.js file. It has no account, chat connection, automatic analytics
-+or network submission. Export a study before closing the tab. Resume it in a fresh
-+tab by importing that JSON file. Treat study numbers and results as sensitive.
-+Keep the link between participant numbers and people outside the export. Restrict
-+access to the study team and agree on deletion dates before recruiting.
-+
-+## Protocol
-+
-+1. Obtain consent for observation, local record keeping and any follow-up. Use
-+   synthetic questions, group names and answers. Stop if anyone withdraws. Never
-+   enter a name, invitation, public key, chat text, recording, prompt or token.
-+2. Assign group and participant numbers once. Counterbalance system order across
-+   groups. Compare the current member journey, the original member flow and Buzz
-+   using the same synthetic meeting task. Record the exact versions, dates, device
-+   class and task order in a separate study log with no identifying data. Keep one
-+   export per device or accessibility condition. Use a separate file for each
-+   additional peer. Record missing capabilities as such in the study log.
-+3. Read the script in **Set up a trial**. Start on opening the invitation. For a
-+   member, stop on verified owner acceptance or explicit abandonment. For a guest,
-+   stop on a confirmed answer, a recorded pass or exit. Measure approval delays
-+   separately. For a revoked invitation, expected behavior is refusal with no
-+   disclosure. Keep this separate from ordinary completion. Do not compare guest
-+   participation with a member signup as if they were equivalent.
-+4. Record whether the person needed coaching and whether they correctly understood
-+   the audience and limits. Retain missing responses and dissent in the comparison.
-+   A page view is never a completed task. Treat access, duplicate, tally or
-+   unsolicited model-call errors as incidents and stop expansion for review.
-+5. Export and reopen the same data after at least 14 calendar days. Repeat with
-+   the same participant and group numbers, system, journey and condition. Ask the
-+   participant to find what changed, open the source and identify the owner.
-+   Report loss to follow-up explicitly. Compare paired outcomes and times,
-+   with denominators for each system and journey. The observer enforces pairing
-+   by UTC day and rejects duplicate observations.
-+
-+## Device and rollout checks
-+
-+- Run on physical iOS and Android devices with the software keyboard, IME,
-+  landscape, 200% zoom, VoiceOver or TalkBack, keyboard navigation, and reduced
-+  motion. Verify visible focus, readable status changes and reachable actions.
-+  Check an old reader, offline owner, delayed join, reconnect after a lost
-+  receipt, revoked access, and a changed audience.
-+- Run the guest cohort only within the [pilot boundaries](../../docs/network/circles-guest-plan.md).
-+  This study does not provision public access. The guest pilot specifies 30 first-time
-+  guests in 10 real groups, at least 90% unassisted participation, a p90 below
-+  60 seconds for normal preauthorized attempts and at least 95% audience comprehension.
-+  Record assisted completions, intentional passes and failures separately. No
-+  real-world figures have been measured by the synthetic checks.
-+
-+## Reproducible checks
-+
-+After a desktop production build, run `node benchmarks/circles/check-ui.mjs`
-+from the repository root for the real React surface with isolated, in-memory RPC
-+fixtures. Run `node benchmarks/circles/check.mjs` for the study recorder.
-+Both use Playwright. Set `CIRCLES_TEST_CHANNEL=msedge` to use installed Edge.
-+These checks cover seven viewport widths, named helper selection, absence of
-+implicit model calls, independent views, catch-up, consent, export, import,
-+cohort separation and follow-up timing. No real participants are involved.
-```
-
-**File**: `benchmarks/circles/check-ui.mjs` (added, +136/-0)
-```diff
-@@ -0,0 +1,136 @@
-+// Built CSS and the real React Circles surface, using only in-memory fixture RPCs.
-+// Run from the repo root after a desktop build. No live accounts or model calls.
-+import { strict as assert } from "node:assert";
-+import { readFileSync, readdirSync } from "node:fs";
-+import { resolve } from "node:path";
-+import { build } from "esbuild";
-+import { chromium } from "playwright";
-+
-+const dir = resolve("desktop/renderer/src");
-+const assets = resolve("desktop/dist-renderer/assets");
-+const css = readFileSync(
-+  resolve(
-+    assets,
-+    readdirSync(assets).find((x) => /^index-.*\.css$/.test(x)),
-+  ),
-+  "utf8",
-+);
-+const result = await build({
-+  stdin: {
-+    loader: "tsx",
-+    resolveDir: dir,
-+    contents: `
-+ import {createRoot} from "react-dom/client";
-+ import {CirclesView} from "./components/circles/CirclesView";
-+ createRoot(document.getElementById("app")!).render(<CirclesView/>);
-+ `,
-+  },
-+  bundle: true,
-+  jsx: "automatic",
-+  write: false,
-+  platform: "browser",
-+  define: { "process.env.NODE_ENV": '"production"', "import.meta.env": "{}" },
-+  plugins: [
-+    {
-+      name: "test-gateway",
-+      setup(b) {
-+        b.onLoad({ filter: /[\\/]stores[\\/]gateway-store\.ts$/ }, () => ({
-+          loader: "js",
-+          contents: `
-+ const self="ed25519:self",peer="ed25519:peer";
-+ const circle={circleId:"test",name:"Trip planning",kind:"connection",status:"active",members:[
-+ {memberPubkey:self,displayName:"Me",role:"creator",isSelf:true},
-+ {memberPubkey:peer,displayName:"Maya",role:"member",isSelf:false}]};
-+ const card={cardId:"one",title:"What time should we leave?",revision:"v1",text:"",cardType:"perspectives",updatedAt:0,authorPubkey:peer,slices:[{slot:"perspective",authorPubkey:peer,value:"v1\\nanswer\\nAfter lunch",note:"Train schedule",updatedAt:1}]};
-+ window.calls=[];
-+ const state={subscribe:()=>()=>{},status:"connected",request:async(method,p)=>{
-+ window.calls.push(method);
-+ switch(method){
-+ case "circles.status":return {enabled:true,workVersion:1,pubkey:self};
-+ case "circles.list":return {circles:[circle]};
-+ case "circles.messages":return {messages:[{messageId:"q",envelopeId:"mq",authorPubkey:peer,direction:"in",kind:"ask",content:"Are you coming?",threadId:"plans:one",createdAt:1}]};
-+ case "circles.drafts.list":return {model:"local",drafts:[],enabled:true,mode:"request",scopedReview:true,namedHelpers:true};
-+ case "circles.canvas.list":return {cards:[{...card,slices:[...card.slices]}]};
-+ case "circles.canvas.slice":card.slices.push({...p,authorPubkey:self,updatedAt:2});return {};
-+ case "circles.briefing":return {circleId:"test",briefing:{compiledAt:Date.now(),content:"Two messages this week."},chatRecovery:true};
-+ case "circles.sandbox.state":return {sessions:[],thinkingCardIds:[]};
-+ default:return {};
-+ }
-+ }};
-+ export const useGatewayStore=Object.assign(s=>s(state),{getState:()=>state,subscribe:state.subscribe});
-+ `,
-+        }));
-+      },
-+    },
-+  ],
-+});
-+const browser = await chromium.launch({
-+  channel: process.env.CIRCLES_TEST_CHANNEL || undefined,
-+  headless: true,
-+});
-+try {
-+  const errors = [];
-+  for (const width of [320, 390, 620, 760, 980, 1024, 1440]) {
-+    const page = await browser.newPage({
-+      viewport: { width, height: 780 },
-+      hasTouch: true,
-+      isMobile: width < 760,
-+    });
-+    page.on("pageerror", (e) => errors.push(e.message));
-+    page.setDefaultTimeout(20000);
-+    await page.route("**/*", (r) =>
-+      r.request().url() === "http://circles.test/"
-+        ? r.fulfill({
-+            contentType: "text/html",
-+            body: '<!doctype html><html><head><meta name="viewport" content="width=device-width, initial-scale=1"></head><body><div id="app" style="height:100dvh;display:flex;flex-direction:column;"></div></body></html>',
-+          })
-+        : r.abort(),
-+    );
-+    await page.goto("http://circles.test/");
-+    await page.addStyleTag({ content: css });
-+    await page.addScriptTag({ content: result.outputFiles[0].text });
-+    const button = (name) => page.getByRole("button", { name, exact: true });
-+    const fits = async () =>
-+      assert(
-+        await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
-+        "page overflow at " + width,
-+      );
-+    try {
-+      await page.getByLabel("Message the circle").waitFor();
-+      await fits();
-+      await button("Open private assistant").click();
-+      await page.getByLabel("Private helper").selectOption("Scout");
-+      await button("Approve & ask Scout").waitFor();
-+      await fits();
-+      await button("Close assistant").tap();
-+      if ((await button("Work").getAttribute("aria-pressed")) !== "true")
-+        await button("Work").tap();
-+      await button("Share answer").waitFor();
-+      assert.equal(await page.getByText("After lunch", { exact: true }).count(), 0);
-+      await page.getByLabel("Your independent answer").fill("Before lunch");
-+      await button("Share answer").tap();
-+      await 
-```
-
-**File**: `benchmarks/circles/check.mjs` (added, +101/-0)
-```diff
-@@ -0,0 +1,101 @@
-+// Run with node benchmarks/circles/check.mjs. Set CIRCLES_TEST_CHANNEL=msedge to use local Edge.
-+import { strict as assert } from "node:assert";
-+import { chromium } from "playwright";
-+const browser = await chromium.launch({
-+  headless: true,
-+  channel: process.env.CIRCLES_TEST_CHANNEL || undefined,
-+});
-+try {
-+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, offline: true });
-+  page.setDefaultTimeout(6000);
-+  const errors = [];
-+  page.on("pageerror", (e) => errors.push(e.message));
-+  page.on("request", (r) => {
-+    if (!r.url().startsWith("file:")) errors.push("Unexpected network request");
-+  });
-+  await page.goto(new URL("./index.html", import.meta.url).href);
-+  await page.fill("#group", "1");
-+  await page.fill("#person", "1");
-+  await page.click("#start");
-+  assert(await page.isDisabled("#stop"));
-+  await page.check("#consent");
-+  await page.click("#start");
-+  await page.click("#stop");
-+  for (const [id, value] of Object.entries({
-+    outcome: "complete",
-+    help: "alone",
-+    audience: "yes",
-+    incident: "no",
-+  }))
-+    await page.selectOption("#" + id, value);
-+  await page.click("#finish button");
-+  assert.match(await page.innerText("#summary"), /1 observations/);
-+  await page.selectOption("#visit", "return");
-+  await page.check("#consent");
-+  await page.click("#start");
-+  assert.match(await page.innerText("#status"), /14 days/);
-+  const download = page.waitForEvent("download");
-+  await page.click("#export");
-+  const file = await download;
-+  await page.reload();
-+  await page.setInputFiles("#import", await file.path());
-+  await page.waitForSelector("#rows tr");
-+  assert.match(await page.innerText("#rows"), /100.0%/);
-+  for (const width of [320, 390, 620, 760, 980, 1024, 1440]) {
-+    await page.setViewportSize({ width, height: 800 });
-+    assert.equal(
-+      await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
-+      true,
-+      "Overflow at " + width,
-+    );
-+  }
-+  // Exercise the same allowlist and cohort calculations with synthetic observations.
-+  const actual = await page.evaluate(() => {
-+    const sample = {
-+      system: "circles",
-+      cohort: "member",
-+      visit: "first",
-+      group: 1,
-+      person: 1,
-+      day: 18000,
-+      ms: 45000,
-+      condition: "normal",
-+      outcome: "complete",
-+      help: "alone",
-+      audience: "yes",
-+      incident: "no",
-+    };
-+    const data = [
-+      sample,
-+      { ...sample, cohort: "guest", outcome: "pass" },
-+      { ...sample, visit: "return", day: 18014 },
-+      { ...sample, person: 2, outcome: "exit" },
-+      { ...sample, system: "buzz", incident: "yes" },
-+      { ...sample, system: "baseline" },
-+    ];
-+    let rejected = 0;
-+    for (const item of [
-+      sample,
-+      { ...sample, person: 3, name: "private" },
-+      { ...sample, system: "baseline", cohort: "guest" },
-+      { ...sample, visit: "return", day: 18013 },
-+    ]) {
-+      try {
-+        validate([sample, item]);
-+      } catch {
-+        rejected++;
-+      }
+@@ -34,13 +34,16 @@ function ControlApp() {
+   // same-origin handoff endpoint, which replaces the old build-time
+   // VITE_GATEWAY_TOKEN define. Only when both come up empty do we render
+   // <FirstRun>, so we never flash a "Disconnected" badge at a new user.
+-  // `undefined` means "still deciding" and renders nothing.
+-  const [hasCredentials, setHasCredentials] = useState<boolean | undefined>(() =>
+-    readStoredGatewayToken() !== null ? true : undefined,
++  const [boot, setBoot] = useState<"stored" | "checking" | "manual" | "started">(() =>
++    readStoredGatewayToken() !== null ? "stored" : "checking",
+   );
+ 
+   useEffect(() => {
+-    if (hasCredentials !== undefined) return;
++    if (boot === "stored") {
++      connect(readStoredGatewayUrl());
++      return;
 +    }
-+    return { rows: summarize(validate(data)), rejected };
-+  });
-+  assert.equal(actual.rows.length, 5);
-+  assert.equal(actual.rows[0][6], "1/2 (50.0%)");
-+  assert.equal(actual.rows[1][3], 1);
-+  assert.equal(actual.rejected, 4);
-+  assert.deepEqual(errors, []);
-+  console.log(
-+    "Offline study checks passed. Consent, timing, cohort separation, 14-day pairing, export, import and seven viewport widths.",
-+  );
-+} finally {
-+  await browser.close();
-+}
++    if (boot !== "checking") return;
+     let cancelled = false;
+     const controller = new AbortController();
+     const timer = setTimeout(() => controller.abort(), 15000);
+@@ -49,24 +52,22 @@ function ControlApp() {
+       clearTimeout(timer);
+       if (cancelled) return;
+       if (token) {
+-        persistGatewayCredentials({ url: readStoredGatewayUrl(), token });
+-        setHasCredentials(true);
++        const url = readStoredGatewayUrl();
++        persistGatewayCredentials({ url, token });
++        // Private browsing or a full store can prevent persistence. The
++        // handoff still authenticated this page for the current session.
++        connect(url, readStoredGatewayToken() === token ? undefined : token);
++        setBoot("started");
+       } else {
+-        setHasCredentials(false);
++        setBoot("manual");
+       }
+     })();
+     return () => {
+       cancelled = true;
+       clearTimeout(timer);
+       controller.abort();
+     };
+-  }, [hasCredentials]);
+-
+-  useEffect(() => {
+-    if (hasCredentials !== true) return;
+-    const url = readStoredGatewayUrl();
+-    connect(url);
+-  }, [connect, hasCredentials]);
++  }, [boot, connect]);
+ 
+   // bitterbot:// deep links (Tauri shell only; no-op in the browser).
+   // Registered at app boot so a cold-start link (the app was LAUNCHED by
+@@ -76,10 +77,10 @@ function ControlApp() {
+   }, []);
+ 
+   const handleFirstRunComplete = useCallback(() => {
+-    setHasCredentials(true);
++    setBoot("started");
+   }, []);
+ 
+-  if (hasCredentials === undefined) {
++  if (boot === "checking") {
+     return (
+       <div
+         role="status"
+@@ -90,7 +91,7 @@ function ControlApp() {
+     );
+   }
+ 
+-  if (!hasCredentials) {
++  if (boot === "manual") {
+     return (
+       <>
+         <FirstRun onComplete={handleFirstRunComplete} />
 ```
 
-**File**: `benchmarks/circles/index.html` (added, +58/-0)
+**File**: `desktop/renderer/src/components/first-run/FirstRun.tsx` (modified, +34/-39)
 ```diff
-@@ -0,0 +1,58 @@
-+<!doctype html>
-+<html lang="en">
-+<meta charset="utf-8">
-+<meta name="viewport" content="width=device-width,initial-scale=1">
-+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
-+<title>Circles · Collaboration study</title>
-+<style>
-+*{box-sizing:border-box}body{background:#f5f6f3;color:#192e30;margin:auto;padding:clamp(12px,4vw,44px);max-width:1080px;font:16px/1.5 system-ui,sans-serif}
-+header{display:flex;align-items:center;gap:12px;font-weight:650;color:#205b52}header:before{content:"";width:22px;height:22px;border:3px solid;border-radius:50%;box-shadow:8px 0 0 -2px #f5f6f3,8px 0 #439a80;margin-right:7px}
-+h1{font-size:clamp(28px,5vw,48px);line-height:1.1;letter-spacing:-.04em;margin-bottom:12px}p{max-width:75ch;color:#456264}
-+section{padding:clamp(14px,3vw,28px);background:white;border:1px solid #d9e2dd;border-radius:18px;margin:20px 0}
-+h2{font-size:20px;margin:0 0 12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr));gap:16px}
-+label{display:block;font-size:14px;font-weight:560}input,button,select{background:white;color:inherit;min-height:44px;border-radius:9px;border:1px solid #b7c9c0;padding:9px 12px;font:inherit}
-+select,input:not([type=checkbox]){display:block;width:100%;margin-top:5px}input[type=checkbox]{min-height:20px;width:20px;vertical-align:middle;accent-color:#206b5a}
-+button{cursor:pointer;font-weight:600;font-size:14px}.primary{background:#165849;color:white;border-color:#165849}button:disabled{cursor:default;opacity:.45}
-+.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
-+fieldset{padding:0;border:0;min-width:0;margin:0}#timer{font-size:26px;font-variant-numeric:tabular-nums}
-+table{border-collapse:collapse;width:100%;text-align:left;font-size:14px}th,td{padding:12px;border-bottom:1px solid #d9e2dd}th{color:#456264;font-weight:500}
-+[role=status]{font-weight:600;color:#8a481c}.scroll{overflow-x:auto}small{display:block;color:#456264;margin:10px 0}summary{cursor:pointer;min-height:40px}
-+</style>
-+<header>Bitterbot Circles &nbsp; / &nbsp; Research</header>
-+<h1>From invitation to outcome</h1>
-+<p>Record a consented trial on this device. Nothing is sent, and no conversation content is collected. Export before closing the tab to keep your observations.</p>
-+<section>
-+<h2>1 &nbsp; Set up a trial</h2>
-+<details><summary>Read the task to the participant</summary>
-+<p>“Open your invitation. Find the group’s question about a meeting time. Decide what you’re comfortable sharing. Respond or pass, then check who received it.”</p>
-+<p>For members, also collect an independent reason, find a different view and agree on the next step with an owner. Check whether the owner accepted. At follow-up, ask them to find what changed without help. Record access and helper mistakes as incidents.</p></details>
-+<form id="trial">
-+<fieldset id="setup"><div class="grid">
-+<label>System<select id="system"><option value="circles">Circles</option><option value="baseline">Original member flow</option><option value="buzz">Buzz</option><option value="peer">Other comparison system</option></select></label>
-+<label>Journey<select id="cohort"><option value="member">Member</option><option value="guest">Guest</option></select></label>
-+<label>Visit<select id="visit"><option value="first">First session</option><option value="return">Two-week follow-up</option></select></label>
-+<label>Group number<input type="number" id="group" min="1" max="9999" required></label>
-+<label>Participant number within group<input type="number" id="person" min="1" max="9999" required></label>
-+<label>Conditions<select id="condition"><option value="normal">Normal</option><option value="approval">Approval needed</option><option value="offline">Offline or reconnecting</option><option value="expired">Expired or revoked</option><option value="changed">Changed audience</option></select></label>
-+</div>
-+<small>Use study numbers only. Repeat each participant’s numbers across systems and visits.</small>
-+<label><input required type="checkbox" id="consent"> The participant has agreed to this observation.</label>
-+</fieldset>
-+<div class="actions"><button class="primary" id="start" type="submit">Start timer</button><output id="timer" aria-live="off">0.0 s</output>
-+<button type="button" id="stop" disabled>Stop timer</button><button type="button" id="discard" disabled>Discard trial</button></div>
-+<fieldset id="finish" disabled hidden><h2>2 &nbsp; Record the outcome</h2>
-+<div class="grid"><label>Outcome<select id="outcome" required><option value="">Choose an outcome</option><option value="complete">Completed</option><option value="pass">Intentional pass</option><option value="exit">Left early</option><option value="failed">Failed</option></select></label>
-+<label>Assistance<select id="help" required><option value="">Choose</option><option value="
-```
-
-**File**: `benchmarks/circles/study.js` (added, +209/-0)
-```diff
-@@ -0,0 +1,209 @@
-+"use strict";
-+// Standalone, local-only observer. The file format is an allowlist, including on import.
-+const fields = {
-+  system: ["baseline", "circles", "buzz", "peer"],
-+  cohort: ["member", "guest"],
-+  visit: ["first", "return"],
-+  condition: ["normal", "approval", "offline", "expired", "changed"],
-+  outcome: ["complete", "pass", "exit", "failed"],
-+  help: ["alone", "helped"],
-+  audience: ["yes", "no"],
-+  incident: ["yes", "no"],
-+};
-+function validate(rows) {
-+  if (!Array.isArray(rows) || rows.length > 10000)
-+    throw Error("Choose a study with up to 10,000 observations.");
-+  const first = new Map(),
-+    seen = new Set();
-+  for (const r of rows) {
-+    if (
-+      !r ||
-+      Object.keys(r).length !== 12 ||
-+      ![r.group, r.person].every((n) => Number.isInteger(n) && n > 0 && n <= 9999) ||
-+      !Number.isInteger(r.day) ||
-+      r.day < 1 ||
-+      r.day > Math.floor(Date.now() / 86400000) ||
-+      !Number.isInteger(r.ms) ||
-+      r.ms <= 0 ||
-+      r.ms > 86400000 ||
-+      !Object.entries(fields).every(([k, values]) => values.includes(r[k]))
-+    )
-+      throw Error("Unsupported study entry. Use study numbers and the provided choices only.");
-+    if (r.system === "baseline" && r.cohort === "guest")
-+      throw Error("The original flow requires membership.");
-+    const key = [r.system, r.cohort, r.condition, r.group, r.person].join("/");
-+    if (seen.has(key + r.visit)) throw Error("That observation is already recorded.");
-+    if (r.visit === "first") first.set(key, r.day);
-+    else if (!first.has(key) || r.day - first.get(key) < 14)
-+      throw Error("Record the same first session at least 14 days before this follow-up.");
-+    seen.add(key + r.visit);
-+  }
-+  return rows;
-+}
-+function summarize(rows) {
-+  const groups = new Map();
-+  for (const r of rows) {
-+    const k = [r.system, r.cohort, r.visit, r.condition].join(" / ");
-+    if (!groups.has(k)) groups.set(k, []);
-+    groups.get(k).push(r);
-+  }
-+  return [...groups].map(([k, g]) => {
-+    const count = (x) => g.filter((r) => r.outcome === x).length;
-+    const times = g
-+      .filter((r) => ["complete", "pass"].includes(r.outcome) && r.help === "alone")
-+      .map((r) => r.ms)
-+      .sort((a, b) => a - b);
-+    const rate = (n) => n + "/" + g.length + " (" + ((n / g.length) * 100).toFixed(1) + "%)";
-+    return [
-+      k,
-+      g.length,
-+      count("complete"),
-+      count("pass"),
-+      count("exit"),
-+      count("failed"),
-+      rate(times.length),
-+      times.length ? (times[Math.ceil(times.length * 0.9) - 1] / 1000).toFixed(1) + " s" : "—",
-+      rate(g.filter((r) => r.audience === "yes").length),
-+      g.filter((r) => r.incident === "yes").length,
-+    ];
-+  });
-+}
-+function startStudy() {
-+  const el = (id) => document.getElementById(id);
-+  let rows = [],
-+    start = 0,
-+    interval,
-+    ms = 0,
-+    undoFloor = 0;
-+  const reset = () => {
-+    clearInterval(interval);
-+    start = 0;
-+    ms = 0;
-+    el("setup").disabled = false;
-+    el("start").disabled = false;
-+    el("stop").disabled = true;
-+    el("discard").disabled = true;
-+    el("finish").hidden = el("finish").disabled = true;
-+    el("consent").checked = false;
-+    el("timer").textContent = "0.0 s";
-+    for (const key of ["outcome", "audience", "incident", "help"]) el(key).value = "";
-+  };
-+  function draw() {
-+    el("rows").replaceChildren();
-+    for (const values of summarize(rows)) {
-+      const tr = document.createElement("tr");
-+      for (const text of values) {
-+        const cell = document.createElement("td");
-+        cell.textContent = text;
-+        tr.append(cell);
-+      }
-+      el("rows").append(tr);
-+    }
-+    const guests = rows.filter(
-+      (r) => r.system === "circles" && r.cohort === "guest" && r.visit === "first",
-+    );
-+    el("summary").textContent =
-+      rows.length +
-+      " observations · " +
-+      rows.filter((r) => r.visit === "return").length +
-+      " paired follow-ups · " +
-+      new Set(guests.map((r) => r.group + "/" + r.person)).size +
-+      " first-time Circles guests in " +
-+      new Set(guests.map((r) => r.group)).size +
-+      " groups." +
-+      (rows.some((r) => r.incident === "yes") ? " Stop rollout and review incidents." : "");
-+    el("export").disabled = !rows.length;
-+    el("undo").disabled = rows.length <= undoFloor;
-+    el("import").disabled = !!rows.length;
-+  }
-+  el("trial").onsubmit = (e) => {
-+    e.preventDefault();
-+    if (!start) {
-+      const selection = Object.fromEntries(Object.keys(fields).map((k) => [k, el(k).value]));
-+      const r = {
-+        ...selection,
-+        group: Number(el("group").value),
-+        person: Number(el("person").value),
-+        day: Math.floor(Date.now() / 86400000),
-+      };
-+      try {
-+        validate([
-+          ...rows,
-+          { ...r, ms: 1, outcome: "exit", help: "alone", audience: "no", incident: "no" },
-+        ]);
-+      } catch (err) {
-+        el("status").textContent = err.
-```
-
-**File**: `desktop/renderer/src/components/circles/CircleCanvas.tsx` (modified, +65/-3)
-```diff
-@@ -21,6 +21,7 @@ import { CardLiveLayer } from "./CardLiveLayer";
- import { CircleHistoryStatus } from "./CircleHistoryStatus";
- import { CircleMarkdown } from "./CircleMarkdown";
- import { EditCircleNoteDialog } from "./EditCircleNoteDialog";
-+import { IndependentAnswers } from "./IndependentAnswers";
- import { MermaidDiagram } from "./MermaidDiagram";
- import { StudyGuideCard } from "./StudyGuideCard";
- import { WorkCardActions, Poll, WorkComposer } from "./WorkCards";
-@@ -34,7 +35,7 @@ import { TaskSummary } from "./WorkCards";
- // injection-scanned on receipt; notes use restricted Markdown without raw HTML
- // or image loads, just like messages.
+@@ -29,7 +29,7 @@ import {
+   useGatewayStore,
+ } from "../../stores/gateway-store";
  
--type Mode = "note" | "decision" | "study" | "diagram" | null;
-+type Mode = "perspectives" | "note" | "decision" | "study" | "diagram" | null;
+-type Phase = "idle" | "testing" | "success" | "failed";
++type Phase = "idle" | "testing" | "failed";
  
- function nameFor(circle: Circle, pubkey: string, selfPubkey: string | undefined): string {
-   if (pubkey === selfPubkey) return "You";
-@@ -138,9 +139,12 @@ export function CircleCanvas({
+ export function FirstRun({ onComplete }: { onComplete: () => void }) {
+   const [url, setUrl] = useState(() => readStoredGatewayUrl());
+@@ -42,42 +42,36 @@ export function FirstRun({ onComplete }: { onComplete: () => void }) {
+   const connect = useGatewayStore((s) => s.connect);
+   const disconnect = useGatewayStore((s) => s.disconnect);
  
-   const submitDecision = async () => {
-     const opts = options.map((o) => o.trim()).filter(Boolean);
--    if (!question.trim() || opts.length < 2 || saving) return;
-+    if (!question.trim() || (mode !== "perspectives" && opts.length < 2) || saving) return;
-     setSaving(true);
--    const ok = await putDecision(circle.circleId, question, opts);
-+    const ok =
-+      mode === "perspectives"
-+        ? await putDecision(circle.circleId, question, [], "perspectives")
-+        : await putDecision(circle.circleId, question, opts);
-     setSaving(false);
-     if (ok) reset();
-   };
-@@ -195,6 +199,13 @@ export function CircleCanvas({
-             >
-               <ListChecks className="w-3.5 h-3.5" /> Decision
-             </button>
-+            <button
-+              type="button"
-+              onClick={() => setMode("perspectives")}
-+              className="text-xs font-medium text-circle-you flex items-center gap-1"
-+            >
-+              <ListChecks className="size-3.5" /> Independent answers
-+            </button>
-             <button
-               type="button"
-               onClick={() => setMode("study")}
-@@ -335,6 +346,45 @@ export function CircleCanvas({
-           </div>
-         )}
+-  // Watch store status while testing. When we see "connected" the
+-  // credentials are good. If we see "disconnected" with an error (and
+-  // we were testing), surface it. Anything else is transient.
++  // Hand off the authenticated socket directly. The store stays in
++  // "connecting" on failed attempts so normal sessions can reconnect.
+   useEffect(() => {
+     if (phase !== "testing") return;
+     if (status === "connected") {
+-      setPhase("success");
+-      setErrorMsg(null);
+-      persistGatewayCredentials({ url, token });
+-      // Give the user a beat to see the success state, then hand off
+-      // to AppShell. The store is already connected, so no re-dial
+-      // is needed on the other side.
+-      const handoff = setTimeout(() => onComplete(), 600);
+-      return () => clearTimeout(handoff);
+-    }
+-    if (status === "disconnected" && storeError) {
++      persistGatewayCredentials({ url: url.trim(), token: token.trim() });
++      onComplete();
++    } else if (storeError) {
++      disconnect();
+       setPhase("failed");
+       setErrorMsg(storeError);
+     }
+-  }, [phase, status, storeError, url, token, onComplete]);
+-
+-  // If the user cancels mid-test, stop the client.
+-  useEffect(() => {
+-    return () => {
+-      if (phase === "testing") disconnect();
+-    };
+-  }, [phase, disconnect]);
++  }, [phase, status, storeError, url, token, onComplete, disconnect]);
  
-+        {mode === "perspectives" && (
-+          <form
-+            className="space-y-2 rounded-xl border bg-card p-3"
-+            onSubmit={(e) => {
-+              e.preventDefault();
-+              void submitDecision();
-+            }}
-+          >
-+            <label className="text-sm font-semibold">
-+              Ask for independent views
-+              <input
-+                autoFocus
-+                className="mt-2 p-2 w-full border rounded-lg bg-background"
-+                value={question}
-+                maxLength={200}
-+                placeholder="What should each person consider?"
-+                onChange={(e) => setQuestion(e.target.value)}
-+              />
-+            </label>
-+            <p className="text-xs text-muted-foreground">
-+              Each member can share an answer with evidence or pass. Responses are attributed and
-+              separate from votes.
-+            </p>
-+            <button
-+              className="min-h-11 rounded-lg bg-circle-you text-circle-you-fg px-3 text-sm disabled:opacity-50"
-+              disabled={saving || !question.trim()}
-+            >
-+              Invite answers
-+            </button>
-+            <button
-+              className="px-3 min-h-11 text-sm"
-+              type="button"
-+              disabled={saving}
-+              onClick={reset}
-+            >
-+              Cancel
-+            </button>
-+          </form>
-+        )}
-         {mode === "decision" && (
-           <div className="rounded-lg border bg-card p-2.5 space-y-2">
-             <input
-@@ -481,6 +531,18 @@ export function CircleCanvas({
-               </DropdownMenu>
-             </div>
-           );
-+          if (card.cardType === "perspectives")
-+            return (
-+              <section
-+                key={card.cardId}
-+                id={"canvas-card-" + card.cardId}
-+                tabIndex={-1}
-+                className={"relative rounded-xl border bg-card p-3 " + focusRing(card.cardId)}
-+              >
-+                {actions}
-+                <IndependentAnswers key={card.revision} card={card} circle={circle} />
-+              </section>
-+            );
-           if (card.cardType === "decision") {
-             return (
-               <div
-```
-
-**File**: `desktop/renderer/src/components/circles/CircleChat.tsx` (modified, +51/-8)
-```diff
-@@ -1,4 +1,14 @@
--import { Pin, Reply, Send, LockKeyhole, X, Search, BellOff, Bell } from "lucide-react";
-+import {
-+  MessageCircleQuestion,
-+  Pin,
-+  Reply,
-+  Send,
-+  LockKeyhole,
-+  X,
-+  Search,
-+  BellOff,
-+  Bell,
-+} from "lucide-react";
- import { useEffect, useState, useRef } from "react";
- import { unwrapForDisplay } from "../../lib/external-content-display";
- import { cn } from "../../lib/utils";
-@@ -167,14 +177,18 @@ export function CircleChat({ circle, selfPubkey, visible: chatVisible }: Props)
-   const composer = useCirclesStore((s) => s.composerByCircle[circle.circleId]);
-   const draft = composer?.text ?? "";
-   const replyTo = composer?.reply ?? null;
--  const changeComposer = (patch: { text?: string; reply?: CircleMessage | null }) =>
-+  const changeComposer = (patch: {
-+    text?: string;
-+    reply?: CircleMessage | null;
-+    question?: boolean;
-+  }) =>
-     useCirclesStore.setState((s) => ({
-       composerByCircle: {
-         ...s.composerByCircle,
-         [circle.circleId]: { ...(s.composerByCircle[circle.circleId] ?? { text: "" }), ...patch },
-       },
-     }));
--  const setReplyTo = (reply: CircleMessage | null) => changeComposer({ reply });
-+  const setReplyTo = (reply: CircleMessage | null) => changeComposer({ reply, question: false });
-   const [sending, setSending] = useState(false);
-   const [showPins, setShowPins] = useState(false);
-   const [showSkills, setShowSkills] = useState(false);
-@@ -241,10 +255,17 @@ export function CircleChat({ circle, selfPubkey, visible: chatVisible }: Props)
-     )
+   const handleTest = () => {
+     if (!url.trim() || !token.trim()) {
+       setErrorMsg("Enter both a gateway URL and a token.");
        return;
-     setSending(true);
--    const ok = await send(circle.circleId, draft, replyTo?.envelopeId ?? threadId ?? undefined);
-+    const target = replyTo?.envelopeId ?? threadId ?? undefined;
-+    const parent = replyTo ?? thread?.find((m) => m.envelopeId === threadId);
-+    const answering = parent?.kind === "ask" && parent.threadId && target;
-+    const ok = answering
-+      ? await send(circle.circleId, draft, target, "answer")
-+      : composer?.question && !target
-+        ? await send(circle.circleId, draft, undefined, "ask")
-+        : await send(circle.circleId, draft, target);
-     setSending(false);
-     if (ok && useCirclesStore.getState().composerByCircle[circle.circleId] === composer)
--      changeComposer({ text: "", reply: null });
-+      changeComposer({ text: "", reply: null, question: false });
+     }
+-    setErrorMsg(null);
+-    setPhase("testing");
+-    connect(url.trim(), token.trim());
++    try {
++      const endpoint = new URL(url.trim());
++      if (!["ws:", "wss:"].includes(endpoint.protocol) || endpoint.hash) throw new Error();
++      setErrorMsg(null);
++      setPhase("testing");
++      connect(url.trim(), token.trim());
++    } catch {
++      disconnect();
++      setPhase("failed");
++      setErrorMsg("Enter a valid ws:// or wss:// gateway URL.");
++    }
    };
  
-   return (
-@@ -511,7 +532,8 @@ export function CircleChat({ circle, selfPubkey, visible: chatVisible }: Props)
-           <div className="mx-3 -mb-1 flex items-center gap-2 text-xs text-muted-foreground border rounded-t-lg bg-muted/50 px-3 py-1.5">
-             <Reply className="w-3.5 h-3.5 shrink-0" />
-             <span className="shrink-0 font-medium">
--              Replying to {replyLabel(replyTo, selfPubkey, circle.members)}
-+              {replyTo.kind === "ask" && replyTo.threadId ? "Answering" : "Replying to"}{" "}
-+              {replyLabel(replyTo, selfPubkey, circle.members)}
-             </span>
-             <span className="truncate opacity-80">{unwrapForDisplay(replyTo.content).text}</span>
-             <button
-@@ -575,6 +597,19 @@ export function CircleChat({ circle, selfPubkey, visible: chatVisible }: Props)
+   const handleReset = () => {
+@@ -130,7 +124,7 @@ export function FirstRun({ onComplete }: { onComplete: () => void }) {
+               type="text"
+               value={url}
+               onChange={(e) => setUrl(e.target.value)}
+-              disabled={phase === "testing" || phase === "success"}
++              disabled={phase === "testing"}
+               className="w-full px-3 py-2 rounded-md border border-border bg-background text-sm font-mono focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-60"
+               placeholder="ws://127.0.0.1:19001"
+               spellCheck={false}
+@@ -147,7 +141,7 @@ export function FirstRun({ onComplete }: { onComplete: () => void }) {
+               type="password"
+               value={token}
+               onChange={(e) => setToken(e.target.value)}
+-              disabled={phase === "testing" || phase === "success"}
++              disabled={phase === "testing"}
+               className="w-full px-3 py-2 rounded-md border border-border bg-background text-sm font-mono focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-60"
+               placeholder="paste from ~/.bitterbot/bitterbot.json"
+               spellCheck={false}
+@@ -156,39 +150,40 @@ export function FirstRun({ onComplete }: { onComplete: () => void }) {
            </div>
-         )}
-         <div className="m-2 rounded-xl border bg-card flex items-end gap-2 p-2 focus-within:ring-2 focus-within:ring-circle-you">
-+          {!replyTo && !threadId && (
-+            <button
-+              type="button"
-+              aria-label="Ask the circle a question"
-+              title="Ask the circle a question"
-+              aria-pressed={!!composer?.question}
-+              onClick={() => changeComposer({ question: !composer?.question })}
-+              disabled={sending || circle.status !== "active"}
-+              className="rounded-lg min-h-11 min-w-11 px-2 inline-grid place-items-center text-sm font-medium text-muted-foreground hover:bg-muted aria-pressed:bg-circle-you aria-pressed:text-circle-you-fg"
+ 
+           {errorMsg ? (
+-            <div className="px-3 py-2 rounded-md border border-danger/30 bg-danger/10 text-sm text-danger">
++            <div
++              role="alert"
++              className="px-3 py-2 rounded-md border border-danger/30 bg-danger/10 text-sm text-danger"
 +            >
-+              {composer?.question ? "Ask" : <MessageCircleQuestion className="size-4" />}
-+            </button>
-+          )}
-           <textarea
-             aria-label="Message the circle"
-             value={draft}
-@@ -595,7 +630,9 @@ export function CircleChat({ circle, selfPubkey, visible: chatVisible }: Props)
-               circle.status === "active"
-                 ? threadId
-                   ? "Reply to thread…"
--                  : "Message the circle…"
-+                  : composer?.question && !replyTo
-+                    ? "Ask everyone…"
-+                    : "Message the circle…"
-                 : "This circle is frozen — messages are paused"
-             }
-             disabled={circle.status !== "active"}
-@@ -606,7 +643,13 @@ export function CircleChat({ circle, selfPubkey, visible: chatVisible }: Props)
-             onClick={() => void submit()}
-             disabled={!draft.trim() || draft.length > 8000 || sending || circle.status !== "active"}
-     
+               {errorMsg}
+             </div>
+           ) : null}
+ 
+           {phase === "testing" ? (
+-            <div className="px-3 py-2 rounded-md border border-warning/30 bg-warning/10 text-sm text-warning">
++            <div
++              role="status"
++              className="px-3 py-2 rounded-md border border-warning/30 bg-warning/10 text-sm text-warning"
++            >
+               Testing connection…
+             </div>
+           ) : null}
+ 
+-          {phase === "success" ? (
+-            <div className="px-3 py-2 rounded-md border border-success/30 bg-success/10 text-sm text-success">
+-              Connected. Loading Control UI…
+-            </div>
+-          ) : null}
+-
+           <div className="flex gap-3 pt-2">
+-            {phase === "failed" ? (
++            {ph
 ```
 
-**File**: `desktop/renderer/src/components/circles/CircleMessageList.tsx` (modified, +11/-1)
+**File**: `desktop/renderer/src/components/workspace/WorkspaceFilesPanel.test.tsx` (added, +73/-0)
 ```diff
-@@ -457,7 +457,7 @@ export function CircleMessageList({
-                       </div>
-                     )}
-                     <DropdownMenuItem onSelect={() => onReply(m)}>
--                      <Reply /> Reply to {name}
-+                      <Reply /> {m.kind === "ask" && m.threadId ? "Answer" : "Reply to"} {name}
-                     </DropdownMenuItem>
-                     {m.envelopeId && onThread && (
-                       <DropdownMenuItem onSelect={() => onThread(m)}>Open thread</DropdownMenuItem>
-@@ -606,6 +606,16 @@ export function CircleMessageList({
-                     <CircleMarkdown text={display.text} />
-                   </div>
-                 )}
-+                {m.kind === "ask" && m.threadId && !m.deleted && (
-+                  <button
-+                    type="button"
-+                    className="mt-1 min-h-11 inline-flex items-center gap-1 text-xs text-circle-you font-semibold"
-+                    onClick={() => onReply(m)}
-+                  >
-+                    <Reply className="size-3.5" />
-+                    Answer question
-+                  </button>
-+                )}
-                 {(() => {
-                   // M2: only while the named member is still on OUR roster
-                   // (the roster is active-only) and isn't us.
+@@ -0,0 +1,73 @@
++import { act, fireEvent, render, screen } from "@testing-library/react";
++import { beforeEach, expect, it, vi } from "vitest";
++import { useGatewayStore } from "../../stores/gateway-store";
++import { useWorkspaceStore } from "../../stores/workspace-store";
++import { WorkspaceFilesPanel } from "./WorkspaceFilesPanel";
++
++const request = vi.fn();
++const state = useWorkspaceStore.getState;
++const empty = { root: "/workspace", tree: [] };
++beforeEach(() => {
++  request.mockReset();
++  useGatewayStore.setState({ request, status: "connected", connectionEpoch: 1 });
++  state().reset();
++});
++
++it("shows a refused read once and keeps an empty workspace settled after retry", async () => {
++  request
++    .mockRejectedValueOnce(Error("unavailable"))
++    .mockResolvedValueOnce(empty)
++    .mockImplementation(() => new Promise(() => {}));
++  render(<WorkspaceFilesPanel />);
++  expect((await screen.findByRole("alert")).textContent).toContain("unavailable");
++  expect(request).toHaveBeenCalledTimes(1);
++  fireEvent.click(screen.getByRole("button", { name: "Retry" }));
++  await screen.findByText("Workspace is empty");
++  expect(request).toHaveBeenCalledTimes(2);
++  expect(request).toHaveBeenLastCalledWith("workspace.tree", {}, { timeoutMs: 60000 });
++});
++
++it("shares an in-flight scan and coalesces file events into a single refresh", async () => {
++  let finish!: (value: unknown) => void;
++  request
++    .mockReturnValueOnce(
++      new Promise((resolve) => {
++        finish = resolve;
++      }),
++    )
++    .mockResolvedValueOnce(empty);
++  render(<WorkspaceFilesPanel />);
++  const done = state().loadTree();
++  await act(async () => {
++    void state().loadTree(undefined, true);
++    void state().loadTree(undefined, true);
++    expect(request).toHaveBeenCalledTimes(1);
++    finish({ root: "/old", tree: [] });
++    await done;
++  });
++  expect(request).toHaveBeenCalledTimes(2);
++  expect(state().root).toBe(empty.root);
++  expect(state().treeLoading).toBe(false);
++});
++
++it("ignores late reads after reconnect and after reset", async () => {
++  for (const reset of [false, true]) {
++    let finish!: (value: unknown) => void;
++    request.mockReturnValueOnce(
++      new Promise((resolve) => {
++        finish = resolve;
++      }),
++    );
++    const early = state().loadTree();
++    if (reset) state().reset();
++    else {
++      useGatewayStore.setState({ connectionEpoch: 2 });
++      request.mockResolvedValueOnce(empty);
++      await state().loadTree();
++    }
++    finish({ root: "/old", tree: [] });
++    await early;
++    expect(state().root).toBe(reset ? null : empty.root);
++    expect(state().treeLoading).toBe(false);
++  }
++});
+```
+
+**File**: `desktop/renderer/src/components/workspace/WorkspaceFilesPanel.tsx` (modified, +9/-5)
+```diff
+@@ -13,6 +13,7 @@ import { useEffect, useState, useMemo, useCallback } from "react";
+ import { cn } from "../../lib/utils";
+ import { useGatewayStore } from "../../stores/gateway-store";
+ import { useWorkspaceStore, type FileTreeNode } from "../../stores/workspace-store";
++import { LoadError } from "../ui/load-error";
+ import { FileEditor } from "./FileEditor";
+ import { FileTabBar } from "./FileTabBar";
+ import { SyntaxViewer } from "./SyntaxViewer";
+@@ -95,6 +96,7 @@ export function WorkspaceFilesPanel() {
+   const activeTabPath = useWorkspaceStore((s) => s.activeTabPath);
+   const treeFilter = useWorkspaceStore((s) => s.treeFilter);
+   const treeLoading = useWorkspaceStore((s) => s.treeLoading);
++  const treeError = useWorkspaceStore((s) => s.treeError);
+   const loadTree = useWorkspaceStore((s) => s.loadTree);
+   const toggleDir = useWorkspaceStore((s) => s.toggleDir);
+   const openFile = useWorkspaceStore((s) => s.openFile);
+@@ -111,17 +113,17 @@ export function WorkspaceFilesPanel() {
+   const filteredTree = useMemo(() => filterTree(tree, treeFilter), [tree, treeFilter]);
+ 
+   useEffect(() => {
+-    if (isConnected && tree.length === 0 && !treeLoading) {
+-      loadTree();
+-    }
+-  }, [isConnected, tree.length, treeLoading, loadTree]);
++    // An empty tree and a refused read are both settled results. Neither
++    // should trigger a new fetch on every render.
++    if (isConnected) void loadTree();
++  }, [isConnected, loadTree]);
+ 
+   // Auto-refresh on file changes
+   useEffect(() => {
+     const { subscribe } = useGatewayStore.getState();
+     const unsub = subscribe((evt) => {
+       if (evt.event === "workspace.fileChanged") {
+-        loadTree();
++        void loadTree(undefined, true);
+       }
+     });
+     return unsub;
+@@ -261,6 +263,8 @@ export function WorkspaceFilesPanel() {
+           <div className="flex-1 overflow-y-auto scrollbar-none py-1">
+             {treeLoading && tree.length === 0 ? (
+               <div className="p-3 text-xs text-muted-foreground animate-pulse">Loading...</div>
++            ) : treeError ? (
++              <LoadError subject="files" detail={treeError} retry={loadTree} busy={treeLoading} />
+             ) : filteredTree.length === 0 ? (
+               <div className="p-3 text-xs text-muted-foreground">
+                 {treeFilter ? "No matching files" : "Workspace is empty"}
+```
+
+**File**: `desktop/renderer/src/components/workspace/WorkspaceView.tsx` (modified, +2/-2)
+```diff
+@@ -257,15 +257,15 @@ export function WorkspaceView() {
+ 
+   // Load tree on mount / when connected
+   useEffect(() => {
+-    if (isConnected && !useWorkspaceStore.getState().treeLoading) void loadTree();
++    if (isConnected) void loadTree();
+   }, [isConnected, loadTree]);
+ 
+   // Subscribe to workspace file change events for auto-refresh
+   useEffect(() => {
+     const { subscribe } = useGatewayStore.getState();
+     const unsub = subscribe((evt) => {
+       if (evt.event === "workspace.fileChanged") {
+-        loadTree();
++        void loadTree(undefined, true);
+       }
+     });
+     return unsub;
+```
+
+**File**: `desktop/renderer/src/lib/gateway-client.test.ts` (modified, +30/-0)
+```diff
+@@ -5,6 +5,36 @@ afterEach(() => {
+   vi.unstubAllGlobals();
+   vi.useRealTimers();
+ });
++
++it("retries a stalled upgrade and cancels the retry deadline on stop", async () => {
++  vi.useFakeTimers();
++  const close = vi.fn();
++  const created = vi.fn();
++  class StalledSocket extends EventTarget {
++    static CONNECTING = 0;
++    readyState = 0;
++    constructor() {
++      super();
++      created();
++    }
++    close(code?: number) {
++      close(code);
++      this.dispatchEvent(new Event("close"));
++    }
++  }
++  vi.stubGlobal("WebSocket", StalledSocket);
++  const client = new GatewayClient({ url: "ws://localhost" });
++  client.start();
++  await vi.advanceTimersByTimeAsync(29999);
++  expect(close).not.toHaveBeenCalled();
++  await vi.advanceTimersByTimeAsync(801);
++  expect(close).toHaveBeenCalledWith(4008);
++  expect(created).toHaveBeenCalledTimes(2);
++  client.stop();
++  await vi.advanceTimersByTimeAsync(60000);
++  expect(close).toHaveBeenCalledTimes(2);
++  expect(created).toHaveBeenCalledTimes(2);
++});
+ it("does not leave a pending receipt or a second timeout when a request never leaves the browser", async () => {
+   vi.useFakeTimers();
+   const onRequestError = vi.fn();
+```
+
+**File**: `desktop/renderer/src/lib/gateway-client.ts` (modified, +21/-6)
+```diff
+@@ -251,25 +251,38 @@ export class GatewayClient {
+   private doConnect() {
+     if (this.closed) return;
+ 
+-    this.ws = new WebSocket(this.opts.url);
++    const socket = new WebSocket(this.opts.url);
++    this.ws = socket;
++    // The request timer only starts after the HTTP upgrade. A stalled
++    // listener may accept TCP without ever opening the WebSocket.
++    this.connectTimer = setTimeout(() => {
++      if (this.ws === socket && socket.readyState === WebSocket.CONNECTING) {
++        socket.close(4008, "Gateway connection timed out");
++      }
++    }, DEFAULT_REQUEST_TIMEOUT_MS);
+ 
+-    this.ws.addEventListener("open", () => {
++    socket.addEventListener("open", () => {
++      if (this.ws !== socket) return;
+       this.queueConnect();
+     });
+ 
+-    this.ws.addEventListener("message", (ev) => {
++    socket.addEventListener("message", (ev) => {
++      if (this.ws !== socket) return;
+       this.handleMessage(String(ev.data ?? ""));
+     });
+ 
+-    this.ws.addEventListener("close", (ev) => {
++    socket.addEventListener("close", (ev) => {
++      if (this.ws !== socket) return;
++      if (this.connectTimer) clearTimeout(this.connectTimer);
++      this.connectTimer = null;
+       const reason = String(ev.reason ?? "");
+       this.ws = null;
+       this.flushPending(new Error(`gateway closed (${ev.code}): ${reason}`));
+       this.opts.onClose?.({ code: ev.code, reason });
+       this.scheduleReconnect();
+     });
+ 
+-    this.ws.addEventListener("error", () => {
++    socket.addEventListener("error", () => {
+       // close handler will fire
+     });
+   }
+@@ -305,13 +318,15 @@ export class GatewayClient {
+       locale: navigator.language,
+     };
+ 
++    const socket = this.ws;
+     void this.request<GatewayHelloOk>("connect", params)
+       .then((hello) => {
++        if (this.ws !== socket) return;
+         this.backoffMs = 800;
+         this.opts.onHello?.(hello);
+       })
+       .catch(() => {
+-        this.ws?.close(4008, "connect failed");
++        if (this.ws === socket) socket?.close(4008, "connect failed");
+       });
+   }
+ 
+```
+
+**File**: `desktop/renderer/src/stores/workspace-store.ts` (modified, +55/-16)
+```diff
+@@ -67,7 +67,7 @@ interface WorkspaceState {
+   fileError: string | null;
+ 
+   /** Load the full file tree from gateway */
+-  loadTree: (agentId?: string) => Promise<void>;
++  loadTree: (agentId?: string, changed?: boolean) => Promise<void>;
+   /** Toggle a directory open/closed */
+   toggleDir: (dirPath: string) => void;
+   /** Expand a directory */
+@@ -147,6 +147,15 @@ function detectLanguage(filePath: string): string {
+ }
+ 
+ let loadSequence = 0;
++let pendingTree:
++  | {
++      client: ReturnType<typeof useGatewayStore.getState>["client"];
++      epoch: number;
++      agentId?: string;
++      refresh: boolean;
++      done: Promise<void>;
++    }
++  | undefined;
+ 
+ export const useWorkspaceStore = create<WorkspaceState>((set, get) => ({
+   root: null,
+@@ -166,20 +175,48 @@ export const useWorkspaceStore = create<WorkspaceState>((set, get) => ({
+   treeError: null,
+   fileError: null,
+ 
+-  loadTree: async (agentId?: string) => {
+-    set({ treeLoading: true, treeError: null });
+-    const { request, client } = useGatewayStore.getState();
+-    try {
+-      const res = await request<{ root: string; tree: FileTreeNode[] }>(
+-        "workspace.tree",
+-        agentId ? { agentId } : {},
+-      );
+-      if (useGatewayStore.getState().client !== client) return;
+-      set({ root: res.root, tree: res.tree, treeLoading: false });
+-    } catch (err) {
+-      if (useGatewayStore.getState().client !== client) return;
+-      set({ treeError: String(err), treeLoading: false });
++  loadTree: (agentId?: string, changed = false) => {
++    const { request, client, connectionEpoch: epoch } = useGatewayStore.getState();
++    if (
++      pendingTree &&
++      pendingTree.client === client &&
++      pendingTree.epoch === epoch &&
++      pendingTree.agentId === agentId
++    ) {
++      // Mounting another view shares this read. A burst of change events
++      // during the scan needs one more pass to include the latest changes.
++      pendingTree.refresh ||= changed;
++      return pendingTree.done;
+     }
++    const current = () => {
++      const gateway = useGatewayStore.getState();
++      return pendingTree === scan && gateway.client === client && gateway.connectionEpoch === epoch;
++    };
++    const scan = { client, epoch, agentId, refresh: false, done: Promise.resolve() };
++    pendingTree = scan;
++    set({ treeLoading: true, treeError: null });
++    scan.done = (async () => {
++      try {
++        // The recursive listing can take over 30 seconds on a cold WSL
++        // filesystem. Only extend the deadline for this read.
++        const res = await request<{ root: string; tree: FileTreeNode[] }>(
++          "workspace.tree",
++          agentId ? { agentId } : {},
++          { timeoutMs: 60000 },
++        );
++        if (current()) set({ root: res.root, tree: res.tree });
++      } catch (err) {
++        if (current()) set({ treeError: String(err) });
++      } finally {
++        if (pendingTree === scan) {
++          const refresh = scan.refresh && current();
++          pendingTree = undefined;
++          if (refresh) await get().loadTree(agentId);
++          else set({ treeLoading: false });
++        }
++      }
++    })();
++    return scan.done;
+   },
+ 
+   toggleDir: (dirPath: string) => {
+@@ -506,7 +543,8 @@ export const useWorkspaceStore = create<WorkspaceState>((set, get) => ({
+     set({ searchResults: [], searchLoading: false });
+   },
+ 
+-  reset: () =>
++  reset: () => {
++    pendingTree = undefined;
+     set({
+       root: null,
+       tree: [],
+@@ -521,5 +559,6 @@ export const useWorkspaceStore = create<WorkspaceState>((set, get) => ({
+       fileLoading: false,
+       treeError: null,
+       fileError: null,
+-    }),
++    });
++  },
+ }));
+```
+
+---
+
+### Incident Patch 2: `d5608c83` (2026-12-20)
+**Commit Message**: Fix gateway sign-in, mobile recovery, file refresh and settings latency after live UI audit
+
+**File**: `desktop/renderer/src/App.tsx` (modified, +18/-17)
+```diff
+@@ -34,13 +34,16 @@ function ControlApp() {
+   // same-origin handoff endpoint, which replaces the old build-time
+   // VITE_GATEWAY_TOKEN define. Only when both come up empty do we render
+   // <FirstRun>, so we never flash a "Disconnected" badge at a new user.
+-  // `undefined` means "still deciding" and renders nothing.
+-  const [hasCredentials, setHasCredentials] = useState<boolean | undefined>(() =>
+-    readStoredGatewayToken() !== null ? true : undefined,
++  const [boot, setBoot] = useState<"stored" | "checking" | "manual" | "started">(() =>
++    readStoredGatewayToken() !== null ? "stored" : "checking",
+   );
+ 
+   useEffect(() => {
+-    if (hasCredentials !== undefined) return;
++    if (boot === "stored") {
++      connect(readStoredGatewayUrl());
++      return;
++    }
++    if (boot !== "checking") return;
+     let cancelled = false;
+     const controller = new AbortController();
+     const timer = setTimeout(() => controller.abort(), 15000);
+@@ -49,24 +52,22 @@ function ControlApp() {
+       clearTimeout(timer);
+       if (cancelled) return;
+       if (token) {
+-        persistGatewayCredentials({ url: readStoredGatewayUrl(), token });
+-        setHasCredentials(true);
++        const url = readStoredGatewayUrl();
++        persistGatewayCredentials({ url, token });
++        // Private browsing or a full store can prevent persistence. The
++        // handoff still authenticated this page for the current session.
++        connect(url, readStoredGatewayToken() === token ? undefined : token);
++        setBoot("started");
+       } else {
+-        setHasCredentials(false);
++        setBoot("manual");
+       }
+     })();
+     return () => {
+       cancelled = true;
+       clearTimeout(timer);
+       controller.abort();
+     };
+-  }, [hasCredentials]);
+-
+-  useEffect(() => {
+-    if (hasCredentials !== true) return;
+-    const url = readStoredGatewayUrl();
+-    connect(url);
+-  }, [connect, hasCredentials]);
++  }, [boot, connect]);
+ 
+   // bitterbot:// deep links (Tauri shell only; no-op in the browser).
+   // Registered at app boot so a cold-start link (the app was LAUNCHED by
+@@ -76,10 +77,10 @@ function ControlApp() {
+   }, []);
+ 
+   const handleFirstRunComplete = useCallback(() => {
+-    setHasCredentials(true);
++    setBoot("started");
+   }, []);
+ 
+-  if (hasCredentials === undefined) {
++  if (boot === "checking") {
+     return (
+       <div
+         role="status"
+@@ -90,7 +91,7 @@ function ControlApp() {
+     );
+   }
+ 
+-  if (!hasCredentials) {
++  if (boot === "manual") {
+     return (
+       <>
+         <FirstRun onComplete={handleFirstRunComplete} />
+```
+
+**File**: `desktop/renderer/src/components/first-run/FirstRun.tsx` (modified, +34/-39)
+```diff
+@@ -29,7 +29,7 @@ import {
+   useGatewayStore,
+ } from "../../stores/gateway-store";
+ 
+-type Phase = "idle" | "testing" | "success" | "failed";
++type Phase = "idle" | "testing" | "failed";
+ 
+ export function FirstRun({ onComplete }: { onComplete: () => void }) {
+   const [url, setUrl] = useState(() => readStoredGatewayUrl());
+@@ -42,42 +42,36 @@ export function FirstRun({ onComplete }: { onComplete: () => void }) {
+   const connect = useGatewayStore((s) => s.connect);
+   const disconnect = useGatewayStore((s) => s.disconnect);
+ 
+-  // Watch store status while testing. When we see "connected" the
+-  // credentials are good. If we see "disconnected" with an error (and
+-  // we were testing), surface it. Anything else is transient.
++  // Hand off the authenticated socket directly. The store stays in
++  // "connecting" on failed attempts so normal sessions can reconnect.
+   useEffect(() => {
+     if (phase !== "testing") return;
+     if (status === "connected") {
+-      setPhase("success");
+-      setErrorMsg(null);
+-      persistGatewayCredentials({ url, token });
+-      // Give the user a beat to see the success state, then hand off
+-      // to AppShell. The store is already connected, so no re-dial
+-      // is needed on the other side.
+-      const handoff = setTimeout(() => onComplete(), 600);
+-      return () => clearTimeout(handoff);
+-    }
+-    if (status === "disconnected" && storeError) {
++      persistGatewayCredentials({ url: url.trim(), token: token.trim() });
++      onComplete();
++    } else if (storeError) {
++      disconnect();
+       setPhase("failed");
+       setErrorMsg(storeError);
+     }
+-  }, [phase, status, storeError, url, token, onComplete]);
+-
+-  // If the user cancels mid-test, stop the client.
+-  useEffect(() => {
+-    return () => {
+-      if (phase === "testing") disconnect();
+-    };
+-  }, [phase, disconnect]);
++  }, [phase, status, storeError, url, token, onComplete, disconnect]);
+ 
+   const handleTest = () => {
+     if (!url.trim() || !token.trim()) {
+       setErrorMsg("Enter both a gateway URL and a token.");
+       return;
+     }
+-    setErrorMsg(null);
+-    setPhase("testing");
+-    connect(url.trim(), token.trim());
++    try {
++      const endpoint = new URL(url.trim());
++      if (!["ws:", "wss:"].includes(endpoint.protocol) || endpoint.hash) throw new Error();
++      setErrorMsg(null);
++      setPhase("testing");
++      connect(url.trim(), token.trim());
++    } catch {
++      disconnect();
++      setPhase("failed");
++      setErrorMsg("Enter a valid ws:// or wss:// gateway URL.");
++    }
+   };
+ 
+   const handleReset = () => {
+@@ -130,7 +124,7 @@ export function FirstRun({ onComplete }: { onComplete: () => void }) {
+               type="text"
+               value={url}
+               onChange={(e) => setUrl(e.target.value)}
+-              disabled={phase === "testing" || phase === "success"}
++              disabled={phase === "testing"}
+               className="w-full px-3 py-2 rounded-md border border-border bg-background text-sm font-mono focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-60"
+               placeholder="ws://127.0.0.1:19001"
+               spellCheck={false}
+@@ -147,7 +141,7 @@ export function FirstRun({ onComplete }: { onComplete: () => void }) {
+               type="password"
+               value={token}
+               onChange={(e) => setToken(e.target.value)}
+-              disabled={phase === "testing" || phase === "success"}
++              disabled={phase === "testing"}
+               className="w-full px-3 py-2 rounded-md border border-border bg-background text-sm font-mono focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-60"
+               placeholder="paste from ~/.bitterbot/bitterbot.json"
+               spellCheck={false}
+@@ -156,39 +150,40 @@ export function FirstRun({ onComplete }: { onComplete: () => void }) {
+           </div>
+ 
+           {errorMsg ? (
+-            <div className="px-3 py-2 rounded-md border border-danger/30 bg-danger/10 text-sm text-danger">
++            <div
++              role="alert"
++              className="px-3 py-2 rounded-md border border-danger/30 bg-danger/10 text-sm text-danger"
++            >
+               {errorMsg}
+             </div>
+           ) : null}
+ 
+           {phase === "testing" ? (
+-            <div className="px-3 py-2 rounded-md border border-warning/30 bg-warning/10 text-sm text-warning">
++            <div
++              role="status"
++              className="px-3 py-2 rounded-md border border-warning/30 bg-warning/10 text-sm text-warning"
++            >
+               Testing connection…
+             </div>
+           ) : null}
+ 
+-          {phase === "success" ? (
+-            <div className="px-3 py-2 rounded-md border border-success/30 bg-success/10 text-sm text-success">
+-              Connected. Loading Control UI…
+-            </div>
+-          ) : null}
+-
+           <div className="flex gap-3 pt-2">
+-            {phase === "failed" ? (
++            {ph
+```
+
+**File**: `desktop/renderer/src/components/workspace/WorkspaceFilesPanel.test.tsx` (added, +73/-0)
+```diff
+@@ -0,0 +1,73 @@
++import { act, fireEvent, render, screen } from "@testing-library/react";
++import { beforeEach, expect, it, vi } from "vitest";
++import { useGatewayStore } from "../../stores/gateway-store";
++import { useWorkspaceStore } from "../../stores/workspace-store";
++import { WorkspaceFilesPanel } from "./WorkspaceFilesPanel";
++
++const request = vi.fn();
++const state = useWorkspaceStore.getState;
++const empty = { root: "/workspace", tree: [] };
++beforeEach(() => {
++  request.mockReset();
++  useGatewayStore.setState({ request, status: "connected", connectionEpoch: 1 });
++  state().reset();
++});
++
++it("shows a refused read once and keeps an empty workspace settled after retry", async () => {
++  request
++    .mockRejectedValueOnce(Error("unavailable"))
++    .mockResolvedValueOnce(empty)
++    .mockImplementation(() => new Promise(() => {}));
++  render(<WorkspaceFilesPanel />);
++  expect((await screen.findByRole("alert")).textContent).toContain("unavailable");
++  expect(request).toHaveBeenCalledTimes(1);
++  fireEvent.click(screen.getByRole("button", { name: "Retry" }));
++  await screen.findByText("Workspace is empty");
++  expect(request).toHaveBeenCalledTimes(2);
++  expect(request).toHaveBeenLastCalledWith("workspace.tree", {}, { timeoutMs: 60000 });
++});
++
++it("shares an in-flight scan and coalesces file events into a single refresh", async () => {
++  let finish!: (value: unknown) => void;
++  request
++    .mockReturnValueOnce(
++      new Promise((resolve) => {
++        finish = resolve;
++      }),
++    )
++    .mockResolvedValueOnce(empty);
++  render(<WorkspaceFilesPanel />);
++  const done = state().loadTree();
++  await act(async () => {
++    void state().loadTree(undefined, true);
++    void state().loadTree(undefined, true);
++    expect(request).toHaveBeenCalledTimes(1);
++    finish({ root: "/old", tree: [] });
++    await done;
++  });
++  expect(request).toHaveBeenCalledTimes(2);
++  expect(state().root).toBe(empty.root);
++  expect(state().treeLoading).toBe(false);
++});
++
++it("ignores late reads after reconnect and after reset", async () => {
++  for (const reset of [false, true]) {
++    let finish!: (value: unknown) => void;
++    request.mockReturnValueOnce(
++      new Promise((resolve) => {
++        finish = resolve;
++      }),
++    );
++    const early = state().loadTree();
++    if (reset) state().reset();
++    else {
++      useGatewayStore.setState({ connectionEpoch: 2 });
++      request.mockResolvedValueOnce(empty);
++      await state().loadTree();
++    }
++    finish({ root: "/old", tree: [] });
++    await early;
++    expect(state().root).toBe(reset ? null : empty.root);
++    expect(state().treeLoading).toBe(false);
++  }
++});
+```
+
+**File**: `desktop/renderer/src/components/workspace/WorkspaceFilesPanel.tsx` (modified, +9/-5)
+```diff
+@@ -13,6 +13,7 @@ import { useEffect, useState, useMemo, useCallback } from "react";
+ import { cn } from "../../lib/utils";
+ import { useGatewayStore } from "../../stores/gateway-store";
+ import { useWorkspaceStore, type FileTreeNode } from "../../stores/workspace-store";
++import { LoadError } from "../ui/load-error";
+ import { FileEditor } from "./FileEditor";
+ import { FileTabBar } from "./FileTabBar";
+ import { SyntaxViewer } from "./SyntaxViewer";
+@@ -95,6 +96,7 @@ export function WorkspaceFilesPanel() {
+   const activeTabPath = useWorkspaceStore((s) => s.activeTabPath);
+   const treeFilter = useWorkspaceStore((s) => s.treeFilter);
+   const treeLoading = useWorkspaceStore((s) => s.treeLoading);
++  const treeError = useWorkspaceStore((s) => s.treeError);
+   const loadTree = useWorkspaceStore((s) => s.loadTree);
+   const toggleDir = useWorkspaceStore((s) => s.toggleDir);
+   const openFile = useWorkspaceStore((s) => s.openFile);
+@@ -111,17 +113,17 @@ export function WorkspaceFilesPanel() {
+   const filteredTree = useMemo(() => filterTree(tree, treeFilter), [tree, treeFilter]);
+ 
+   useEffect(() => {
+-    if (isConnected && tree.length === 0 && !treeLoading) {
+-      loadTree();
+-    }
+-  }, [isConnected, tree.length, treeLoading, loadTree]);
++    // An empty tree and a refused read are both settled results. Neither
++    // should trigger a new fetch on every render.
++    if (isConnected) void loadTree();
++  }, [isConnected, loadTree]);
+ 
+   // Auto-refresh on file changes
+   useEffect(() => {
+     const { subscribe } = useGatewayStore.getState();
+     const unsub = subscribe((evt) => {
+       if (evt.event === "workspace.fileChanged") {
+-        loadTree();
++        void loadTree(undefined, true);
+       }
+     });
+     return unsub;
+@@ -261,6 +263,8 @@ export function WorkspaceFilesPanel() {
+           <div className="flex-1 overflow-y-auto scrollbar-none py-1">
+             {treeLoading && tree.length === 0 ? (
+               <div className="p-3 text-xs text-muted-foreground animate-pulse">Loading...</div>
++            ) : treeError ? (
++              <LoadError subject="files" detail={treeError} retry={loadTree} busy={treeLoading} />
+             ) : filteredTree.length === 0 ? (
+               <div className="p-3 text-xs text-muted-foreground">
+                 {treeFilter ? "No matching files" : "Workspace is empty"}
+```
+
+**File**: `desktop/renderer/src/components/workspace/WorkspaceView.tsx` (modified, +2/-2)
+```diff
+@@ -257,15 +257,15 @@ export function WorkspaceView() {
+ 
+   // Load tree on mount / when connected
+   useEffect(() => {
+-    if (isConnected && !useWorkspaceStore.getState().treeLoading) void loadTree();
++    if (isConnected) void loadTree();
+   }, [isConnected, loadTree]);
+ 
+   // Subscribe to workspace file change events for auto-refresh
+   useEffect(() => {
+     const { subscribe } = useGatewayStore.getState();
+     const unsub = subscribe((evt) => {
+       if (evt.event === "workspace.fileChanged") {
+-        loadTree();
++        void loadTree(undefined, true);
+       }
+     });
+     return unsub;
+```
+
+**File**: `desktop/renderer/src/lib/gateway-client.test.ts` (modified, +30/-0)
+```diff
+@@ -5,6 +5,36 @@ afterEach(() => {
+   vi.unstubAllGlobals();
+   vi.useRealTimers();
+ });
++
++it("retries a stalled upgrade and cancels the retry deadline on stop", async () => {
++  vi.useFakeTimers();
++  const close = vi.fn();
++  const created = vi.fn();
++  class StalledSocket extends EventTarget {
++    static CONNECTING = 0;
++    readyState = 0;
++    constructor() {
++      super();
++      created();
++    }
++    close(code?: number) {
++      close(code);
++      this.dispatchEvent(new Event("close"));
++    }
++  }
++  vi.stubGlobal("WebSocket", StalledSocket);
++  const client = new GatewayClient({ url: "ws://localhost" });
++  client.start();
++  await vi.advanceTimersByTimeAsync(29999);
++  expect(close).not.toHaveBeenCalled();
++  await vi.advanceTimersByTimeAsync(801);
++  expect(close).toHaveBeenCalledWith(4008);
++  expect(created).toHaveBeenCalledTimes(2);
++  client.stop();
++  await vi.advanceTimersByTimeAsync(60000);
++  expect(close).toHaveBeenCalledTimes(2);
++  expect(created).toHaveBeenCalledTimes(2);
++});
+ it("does not leave a pending receipt or a second timeout when a request never leaves the browser", async () => {
+   vi.useFakeTimers();
+   const onRequestError = vi.fn();
+```
+
+**File**: `desktop/renderer/src/lib/gateway-client.ts` (modified, +21/-6)
+```diff
+@@ -251,25 +251,38 @@ export class GatewayClient {
+   private doConnect() {
+     if (this.closed) return;
+ 
+-    this.ws = new WebSocket(this.opts.url);
++    const socket = new WebSocket(this.opts.url);
++    this.ws = socket;
++    // The request timer only starts after the HTTP upgrade. A stalled
++    // listener may accept TCP without ever opening the WebSocket.
++    this.connectTimer = setTimeout(() => {
++      if (this.ws === socket && socket.readyState === WebSocket.CONNECTING) {
++        socket.close(4008, "Gateway connection timed out");
++      }
++    }, DEFAULT_REQUEST_TIMEOUT_MS);
+ 
+-    this.ws.addEventListener("open", () => {
++    socket.addEventListener("open", () => {
++      if (this.ws !== socket) return;
+       this.queueConnect();
+     });
+ 
+-    this.ws.addEventListener("message", (ev) => {
++    socket.addEventListener("message", (ev) => {
++      if (this.ws !== socket) return;
+       this.handleMessage(String(ev.data ?? ""));
+     });
+ 
+-    this.ws.addEventListener("close", (ev) => {
++    socket.addEventListener("close", (ev) => {
++      if (this.ws !== socket) return;
++      if (this.connectTimer) clearTimeout(this.connectTimer);
++      this.connectTimer = null;
+       const reason = String(ev.reason ?? "");
+       this.ws = null;
+       this.flushPending(new Error(`gateway closed (${ev.code}): ${reason}`));
+       this.opts.onClose?.({ code: ev.code, reason });
+       this.scheduleReconnect();
+     });
+ 
+-    this.ws.addEventListener("error", () => {
++    socket.addEventListener("error", () => {
+       // close handler will fire
+     });
+   }
+@@ -305,13 +318,15 @@ export class GatewayClient {
+       locale: navigator.language,
+     };
+ 
++    const socket = this.ws;
+     void this.request<GatewayHelloOk>("connect", params)
+       .then((hello) => {
++        if (this.ws !== socket) return;
+         this.backoffMs = 800;
+         this.opts.onHello?.(hello);
+       })
+       .catch(() => {
+-        this.ws?.close(4008, "connect failed");
++        if (this.ws === socket) socket?.close(4008, "connect failed");
+       });
+   }
+ 
+```
+
+**File**: `desktop/renderer/src/stores/workspace-store.ts` (modified, +55/-16)
+```diff
+@@ -67,7 +67,7 @@ interface WorkspaceState {
+   fileError: string | null;
+ 
+   /** Load the full file tree from gateway */
+-  loadTree: (agentId?: string) => Promise<void>;
++  loadTree: (agentId?: string, changed?: boolean) => Promise<void>;
+   /** Toggle a directory open/closed */
+   toggleDir: (dirPath: string) => void;
+   /** Expand a directory */
+@@ -147,6 +147,15 @@ function detectLanguage(filePath: string): string {
+ }
+ 
+ let loadSequence = 0;
++let pendingTree:
++  | {
++      client: ReturnType<typeof useGatewayStore.getState>["client"];
++      epoch: number;
++      agentId?: string;
++      refresh: boolean;
++      done: Promise<void>;
++    }
++  | undefined;
+ 
+ export const useWorkspaceStore = create<WorkspaceState>((set, get) => ({
+   root: null,
+@@ -166,20 +175,48 @@ export const useWorkspaceStore = create<WorkspaceState>((set, get) => ({
+   treeError: null,
+   fileError: null,
+ 
+-  loadTree: async (agentId?: string) => {
+-    set({ treeLoading: true, treeError: null });
+-    const { request, client } = useGatewayStore.getState();
+-    try {
+-      const res = await request<{ root: string; tree: FileTreeNode[] }>(
+-        "workspace.tree",
+-        agentId ? { agentId } : {},
+-      );
+-      if (useGatewayStore.getState().client !== client) return;
+-      set({ root: res.root, tree: res.tree, treeLoading: false });
+-    } catch (err) {
+-      if (useGatewayStore.getState().client !== client) return;
+-      set({ treeError: String(err), treeLoading: false });
++  loadTree: (agentId?: string, changed = false) => {
++    const { request, client, connectionEpoch: epoch } = useGatewayStore.getState();
++    if (
++      pendingTree &&
++      pendingTree.client === client &&
++      pendingTree.epoch === epoch &&
++      pendingTree.agentId === agentId
++    ) {
++      // Mounting another view shares this read. A burst of change events
++      // during the scan needs one more pass to include the latest changes.
++      pendingTree.refresh ||= changed;
++      return pendingTree.done;
+     }
++    const current = () => {
++      const gateway = useGatewayStore.getState();
++      return pendingTree === scan && gateway.client === client && gateway.connectionEpoch === epoch;
++    };
++    const scan = { client, epoch, agentId, refresh: false, done: Promise.resolve() };
++    pendingTree = scan;
++    set({ treeLoading: true, treeError: null });
++    scan.done = (async () => {
++      try {
++        // The recursive listing can take over 30 seconds on a cold WSL
++        // filesystem. Only extend the deadline for this read.
++        const res = await request<{ root: string; tree: FileTreeNode[] }>(
++          "workspace.tree",
++          agentId ? { agentId } : {},
++          { timeoutMs: 60000 },
++        );
++        if (current()) set({ root: res.root, tree: res.tree });
++      } catch (err) {
++        if (current()) set({ treeError: String(err) });
++      } finally {
++        if (pendingTree === scan) {
++          const refresh = scan.refresh && current();
++          pendingTree = undefined;
++          if (refresh) await get().loadTree(agentId);
++          else set({ treeLoading: false });
++        }
++      }
++    })();
++    return scan.done;
+   },
+ 
+   toggleDir: (dirPath: string) => {
+@@ -506,7 +543,8 @@ export const useWorkspaceStore = create<WorkspaceState>((set, get) => ({
+     set({ searchResults: [], searchLoading: false });
+   },
+ 
+-  reset: () =>
++  reset: () => {
++    pendingTree = undefined;
+     set({
+       root: null,
+       tree: [],
+@@ -521,5 +559,6 @@ export const useWorkspaceStore = create<WorkspaceState>((set, get) => ({
+       fileLoading: false,
+       treeError: null,
+       fileError: null,
+-    }),
++    });
++  },
+ }));
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #470** (2026-12-21): Fix Control UI sign-in, mobile recovery, file refresh and Settings latency (@VGIL77)
 - **PR #468** (2026-12-20): fix(gateway): send the preview receipt to the UI so a new preview opens the pane (@VGIL77)
 - **PR #467** (2026-12-19): feat(ui): make delegated work reviewable, recoverable and easier to resume (@VGIL77)
 - **PR #466** (2026-12-19): fix(ui): open the Computer pane when the agent makes a preview (@VGIL77)
 - **PR #461** (2026-12-19): fix(agents): report actions only after their tool call, and do not run fresh scripts unasked (@VGIL77)
 - **PR #460** (2026-12-18): fix(deps): patch tar, markdown-it, body-parser, form-data and vitest advisories (@VGIL77)
-- **PR #459** (2026-12-18): chore(deps): bump the native group across 1 directory with 3 updates (@dependabot[bot])
 
 ---
 
@@ -2341,50 +2759,64 @@ Add per-circle briefings and question threads. Bound gateway consolidation work 
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. circles): add independent views, approved helpers, signed recovery and local bet
+## X. Empirical Invariant Guard in App.tsx
 
 **RULE**:
-When implementing operations in `benchmarks/circles/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `desktop/renderer/src/App.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `89230d27`: circles): add independent views, approved helpers, signed recovery and local beta tools. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8e229285`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `benchmarks/circles/README.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `desktop/renderer/src/App.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-# Circles comparative beta
-
-Open [index.html](./index.html) in a browser. The observation tool works offline with
-the adjacent study.js file. It has no account, chat connection, automatic analytics
-or network submission. Export a study before closing the tab. Resume it in a fresh
-tab by importing that JSON file. Treat study numbers and results as sensitive.
-Keep the link between participant numbers and people outside the export. Restrict
-access to the study team and agree on deletion dates before recruiting.
-
-## Protocol
-
-1. Obtain consent for observation, local record keeping and any follow-up. Use
-   synthetic questions, group names and answers. Stop if anyone withdraws. Never
-   enter a name, invitation, public key, chat text, recording, prompt or token.
-2. Assign group and participant numbers once. Counterbalance system order across
-   groups. Compare the current member journey, the original member flow and Buzz
-   using the same synthetic meeting task. Record the exact versions, dates, device
-   class and task order in a separate study log with no identifying data. Keep one
-   export per device or accessibility condition. Use a separate file for each
-   additional peer. Record
+  const [boot, setBoot] = useState<"stored" | "checking" | "manual" | "started">(() =>
+    readStoredGatewayToken() !== null ? "stored" : "checking",
+    if (boot === "stored") {
+      connect(readStoredGatewayUrl());
+      return;
+    }
+    if (boot !== "checking") return;
+        const url = readStoredGatewayUrl();
+        persistGatewayCredentials({ url, token });
+        // Private browsing or a full store can prevent persistence. The
+        // handoff still authenticated this page for the current session.
+        connect(url, readStoredGatewayToken() === token ? undefined : token);
+        setBoot("started");
+        setBoot("manual");
+  }, [boot, connect]);
+    setBoot("started");
+  if (boot === "checking") {
+  if (boot === "manual") {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+  // `undefined` means "still deciding" and renders nothing.
+  const [hasCredentials, setHasCredentials] = useState<boolean | undefined>(() =>
+    readStoredGatewayToken() !== null ? true : undefined,
+    if (hasCredentials !== undefined) return;
+        persistGatewayCredentials({ url: readStoredGatewayUrl(), token });
+        setHasCredentials(true);
+        setHasCredentials(false);
+  }, [hasCredentials]);
+
+  useEffect(() => {
+    if (hasCredentials !== true) return;
+    const url = readStoredGatewayUrl();
+    connect(url);
+  }, [connect, hasCredentials]);
+    setHasCredentials(true);
+  if (hasCredentials === undefined) {
+  if (!hasCredentials) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `89230d27` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8e229285` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

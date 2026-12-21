@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-21T22:50:26.731Z",
+  "updated_at": "2026-12-21T23:05:39.567Z",
   "stats": {
-    "total_discovered": 21467,
-    "approved_pending_harvest": 20420,
+    "total_discovered": 21472,
+    "approved_pending_harvest": 20425,
     "harvested_count": 0,
     "rejected_count": 1047,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 20400,
+      "COMMUNITY_AND_EXPERT": 20405,
       "OFFICIAL_DOCUMENTATION": 615,
       "STANDARDS_AND_SPECIFICATIONS": 252,
       "ENGINEERING_BLOGS": 12,
@@ -464976,6 +464976,116 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aws-aws-cdk-learnings.md",
         "fileName": "aws-aws-cdk-learnings.md"
+      }
+    },
+    "SRC-5D0AFF24FC47": {
+      "id": "SRC-5D0AFF24FC47",
+      "url": "https://github.com/actix/actix-web/pull/4613/artifacts/2",
+      "title": "https://github.com/actix/actix-web/pull/4613/artifacts/2",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T23:05:33.354Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/actix-actix-web-learnings.md",
+        "fileName": "actix-actix-web-learnings.md"
+      }
+    },
+    "SRC-8CD913EF329D": {
+      "id": "SRC-8CD913EF329D",
+      "url": "https://app.codspeed.io/actix/actix-web/branches/t3%2Fcodspeed-v2-macro-runners?q=",
+      "title": "https://app.codspeed.io/actix/actix-web/branches/t3%2Fcodspeed-v2-macro-runners?q=",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T23:05:33.818Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/actix-actix-web-learnings.md",
+        "fileName": "actix-actix-web-learnings.md"
+      }
+    },
+    "SRC-E36FC63604CA": {
+      "id": "SRC-E36FC63604CA",
+      "url": "https://github.com/actix/actix-web/pull/4612/artifacts/2",
+      "title": "https://github.com/actix/actix-web/pull/4612/artifacts/2",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T23:05:34.073Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/actix-actix-web-learnings.md",
+        "fileName": "actix-actix-web-learnings.md"
+      }
+    },
+    "SRC-4942247DF4C8": {
+      "id": "SRC-4942247DF4C8",
+      "url": "https://app.codspeed.io/actix/actix-web/branches/remove-cargo-ci-cache-clean?uri=actix-router%2Fbenches%2Fquoter.rs%3A%3Aactix_router_percent_decode_path%255BQuoted%255D&runnerMode=WallTime",
+      "title": "https://app.codspeed.io/actix/actix-web/branches/remove-cargo-ci-cache-clean?uri=actix-router%2Fbenches%2Fquoter.rs%3A%3Aactix_router_percent_decode_path%255BQuoted%255D&runnerMode=WallTime",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T23:05:34.335Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/actix-actix-web-learnings.md",
+        "fileName": "actix-actix-web-learnings.md"
+      }
+    },
+    "SRC-DC332283F695": {
+      "id": "SRC-DC332283F695",
+      "url": "https://github.com/kividbio/kividb/pull/683",
+      "title": "https://github.com/kividbio/kividb/pull/683",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T23:05:39.567Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kividbio-kividb-learnings.md",
+        "fileName": "kividbio-kividb-learnings.md"
       }
     }
   }

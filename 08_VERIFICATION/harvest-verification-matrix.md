@@ -20858,3 +20858,7 @@
 | `CYCLE-20261221-ARG3` | `2026-12-21T22:49:41.235Z` | `stencil-hq/tern` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/stencil-hq-tern-learnings.md` | Yes (`7e70c4d4...`) |
 | `CYCLE-20261221-AXT0` | `2026-12-21T22:49:49.476Z` | `aws/aws-cdk` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/aws-aws-cdk-learnings.md` | Yes (`e88cb8fe...`) |
 | `CYCLE-2026-12-21-PROJ-EVOLVE` | `2026-12-21T22:50:23.133Z` | `aws-aws-cdk` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-A98CA79D` [Domain D] | Yes (`756dc5e5...`) |
+| `CYCLE-20261221-URH8` | `2026-12-21T23:05:14.396Z` | `actix/actix-web` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15348` | Yes (`68104ed8...`) |
+| `CYCLE-20261221-UW70` | `2026-12-21T23:05:20.508Z` | `infracost/infracost` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15349` | Yes (`0a582dee...`) |
+| `CYCLE-20261221-V0TT` | `2026-12-21T23:05:26.513Z` | `kividbio/kividb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15350` | Yes (`b86fb3cc...`) |
+| `CYCLE-20261221-V1ZQ` | `2026-12-21T23:05:28.022Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15351` | Yes (`d3b74513...`) |

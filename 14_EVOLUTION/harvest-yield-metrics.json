@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T22:49:49.492Z",
-  "total_cycles_completed": 19584,
-  "total_learnings_persisted": 19584,
-  "total_rules_promoted": 16595,
+  "last_updated": "2026-12-21T23:05:28.036Z",
+  "total_cycles_completed": 19588,
+  "total_learnings_persisted": 19588,
+  "total_rules_promoted": 16599,
   "history": [
-    {
-      "timestamp": "2026-12-20T22:06:47.497Z",
-      "repository": "alibaba/zvec",
-      "learningId": "learn-github-alibaba-zvec",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-20T22:34:58.522Z",
-      "repository": "tmolavi/siteprobe",
-      "learningId": "learn-github-tmolavi-siteprobe",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-20T22:35:02.228Z",
-      "repository": "onejs/one",
-      "learningId": "learn-github-onejs-one",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-20T22:35:06.438Z",
-      "repository": "projectdiscovery/nuclei",
-      "learningId": "learn-github-projectdiscovery-nuclei",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-20T22:35:11.924Z",
       "repository": "NucleoidAI/Nucleoid",
@@ -1403,6 +1375,34 @@
       "repository": "aws/aws-cdk",
       "learningId": "learn-github-aws-aws-cdk",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T23:05:14.412Z",
+      "repository": "actix/actix-web",
+      "learningId": "learn-github-actix-actix-web",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T23:05:20.522Z",
+      "repository": "infracost/infracost",
+      "learningId": "learn-github-infracost-infracost",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T23:05:26.528Z",
+      "repository": "kividbio/kividb",
+      "learningId": "learn-github-kividbio-kividb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T23:05:28.036Z",
+      "repository": "Bitterbot-AI/bitterbot-desktop",
+      "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

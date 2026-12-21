@@ -4,22 +4,22 @@
 {
   "source_repository": "kividbio/kividb",
   "source_url": "https://github.com/kividbio/kividb",
-  "source_version": "213de5f5",
+  "source_version": "9301aa8d",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-18T01:50:29.624Z",
+  "timestamp": "2026-12-21T23:05:27.066Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kividbio-kividb",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [kividbio/kividb](https://github.com/kividbio/kividb) (Revision: `213de5f5`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-18T01:50:29.624Z`  
+> **Provenance**: Harvested from [kividbio/kividb](https://github.com/kividbio/kividb) (Revision: `9301aa8d`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-21T23:05:27.066Z`  
 > **Learning ID**: `learn-github-kividbio-kividb`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `kividbio/kividb` (Commit: `213de5f5`)
+- **Target Repository**: `kividbio/kividb` (Commit: `9301aa8d`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kividbio-kividb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kividbio/kividb](https://github.com/kividbio/kividb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T01:50:27.031Z  
+> **Harvest Timestamp**: 2026-12-21T23:05:24.260Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A fast, multi-threaded Redis® and Valkey alternative written in Rust: drop-in compatible, with full-text and vector search built in
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 1310 stars
+- **Stars / Engagement**: 1116 stars
 
 ---
 
@@ -1541,586 +1541,667 @@ for size in SIZES:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `213de5f5` (2026-12-17)
-**Commit Message**: Compat: the sidekiq-unique-jobs harness pins its gems and requires examples to run (#1232)
+### Incident Patch 1: `9301aa8d` (2026-12-21)
+**Commit Message**: AOF: the turn-over moves the log aside before the new log takes its name; a start stops on a new log without its old log (#1236)
 
-Gemfile.lock fixes Sidekiq at 8.1.7 and every other gem; the run leaves no
-results when fewer than 900 examples pass, so two servers that both fail
-the whole suite are reported as not run.
+* AOF: a start stops on a checkpoint's new log without its old log, first checkpoint included
 
-**File**: `benchmarks/ci/ruby.sh` (modified, +5/-3)
+A log on a later save number than the one on disk, with no appendonly.aof.prev
+beside it, stops the start also when there is no save number on disk (no
+checkpoint has finished in the data directory yet). The message names the files
+found and the length the new log records for its old log, and says how to go on:
+put appendonly.aof.prev back, or move appendonly.aof out of the data directory
+and start from dump.kdb. The files are left as they are.
+
+* AOF: the turn-over moves the log aside, and syncs the directory, before the new log takes its name
+
+prepare_new_log, before writes are held, writes and syncs the new log,
+renames appendonly.aof to appendonly.aof.prev and syncs the directory; the
+writer appends to the same open file under its new name. At the turn-over,
+with the log locked, the new log takes the name appendonly.aof (one rename),
+and finish_turn_over syncs the old log and the directory before any of the
+new log's writes is reported synced. A checkpoint 
+
+**File**: `CHANGELOG.md` (modified, +24/-0)
 ```diff
-@@ -4,8 +4,8 @@
- # runner needs Docker and nothing else, and the suites find the server where
- # they look for it (localhost:6379): the servers run with host networking.
- #
--#   ruby_setup DIR REPO TAG   clone REPO at TAG into DIR/src, add rspec_junit_formatter to its
--#                             Gemfile, bundle install into DIR/bundle
-+#   ruby_setup DIR REPO TAG [LOCK]  clone REPO at TAG into DIR/src, add rspec_junit_formatter to its
-+#                             Gemfile, copy LOCK (a Gemfile.lock) in when given, bundle install into DIR/bundle
- #   ruby_run DIR PORT OUT     run `bundle exec rspec` of DIR/src, JUnit XML to OUT
- #   ruby_exec DIR CMD...      run CMD in the image, in DIR/src, with the bundle
- #
-@@ -30,12 +30,14 @@ ruby_exec() {
- }
- 
- ruby_setup() {
--  local dir=$1 repo=$2 tag=$3
-+  local dir=$1 repo=$2 tag=$3 lock=${4:-}
-   rm -rf "$dir/src" "$dir/bundle" "$dir/bundle-config"
-   mkdir -p "$dir"
-   git clone -q --depth 1 --branch "$tag" "https://github.com/$repo.git" "$dir/src" 2>&1 | grep -v 'detached HEAD' || true
-   [ -f "$dir/src/Gemfile" ] || return 1
-   printf '\n%s\n' "$JUNIT_GEM" >>"$dir/src/Gemfile"
-+  # A lock file given as the 4th argument fixes every gem's version (the checkout has none).
-+  if [ -n "$lock" ]; then cp "$lock" "$dir/src/Gemfile.lock"; fi
-   docker pull -q "$RUBY_IMAGE" >/dev/null
-   _ruby_docker "$dir" bundle install --jobs 4 --quiet
- }
-```
-
-**File**: `benchmarks/sidekiq-unique-jobs-compat/Gemfile.lock` (added, +357/-0)
-```diff
-@@ -0,0 +1,357 @@
-+PATH
-+  remote: .
-+  specs:
-+    sidekiq-unique-jobs (8.1.0)
-+      concurrent-ruby (~> 1.0, >= 1.0.5)
-+      sidekiq (>= 7.0.0, < 9.0.0)
-+      thor (>= 1.0, < 3.0)
-+
-+GEM
-+  remote: https://rubygems.org/
-+  specs:
-+    activesupport (8.1.4.1)
-+      base64
-+      bigdecimal
-+      concurrent-ruby (~> 1.0, >= 1.3.1)
-+      connection_pool (>= 2.2.5)
-+      drb
-+      i18n (>= 1.6, < 2)
-+      json
-+      logger (>= 1.4.2)
-+      minitest (>= 5.1)
-+      securerandom (>= 0.3)
-+      tzinfo (~> 2.0, >= 2.0.5)
-+      uri (>= 0.13.1)
-+    addressable (2.10.0)
-+      public_suffix (>= 2.0.2, < 8.0)
-+    appraisal (2.5.0)
-+      bundler
-+      rake
-+      thor (>= 0.14.0)
-+    ast (2.4.3)
-+    async (2.46.0)
-+      console (~> 1.29)
-+      fiber-annotation
-+      io-event (~> 1.21)
-+    async-http (0.105.0)
-+      async (>= 2.35.1)
-+      async-pool (~> 0.12)
-+      io-endpoint (~> 0.18)
-+      io-stream (~> 0.14)
-+      protocol-http (~> 0.72)
-+      protocol-http1 (~> 0.41)
-+      protocol-http2 (~> 0.28)
-+      protocol-url (~> 0.2)
-+    async-http-faraday (0.24.0)
-+      async-http (~> 0.99)
-+      faraday
-+    async-pool (0.12.0)
-+      async (>= 2.0)
-+    base64 (0.3.0)
-+    benchmark (0.5.0)
-+    benchmark-ips (2.15.1)
-+    benchmark-malloc (0.2.0)
-+    benchmark-memory (0.2.0)
-+      memory_profiler (~> 1)
-+    benchmark-perf (0.6.0)
-+    benchmark-trend (0.4.0)
-+    bigdecimal (4.1.4)
-+    coderay (1.1.3)
-+    concurrent-ruby (1.3.8)
-+    concurrent-ruby-ext (1.3.8)
-+      concurrent-ruby (= 1.3.8)
-+    connection_pool (3.0.3)
-+    console (1.38.0)
-+      fiber-annotation
-+      fiber-local (~> 1.1)
-+      json
-+    diff-lcs (1.6.2)
-+    docile (1.4.1)
-+    drb (2.3.0)
-+    erb (6.1.0)
-+    faraday (2.16.0)
-+      faraday-net_http (>= 2.0, < 3.6)
-+      json
-+      logger
-+    faraday-http-cache (3.0.1)
-+      faraday (>= 0.8)
-+    faraday-net_http (3.5.0)
-+      net-http (~> 0.5)
-+    faraday-retry (2.4.0)
-+      faraday (~> 2.0)
-+    fiber-annotation (0.2.0)
-+    fiber-local (1.1.0)
-+      fiber-storage
-+    fiber-storage (1.0.1)
-+    fuubar (2.5.1)
-+      rspec-core (~> 3.0)
-+      ruby-progressbar (~> 1.4)
-+    gem-release (2.2.4)
-+    github-markup (6.1.1)
-+      rdoc (< 9)
-+    github_changelog_generator (1.23.0)
-+      activesupport
-+      async (>= 1.25.0)
-+      async-http-faraday
-+      benchmark
-+      faraday-http-cache
-+      octokit (~> 4.6)
-+      rainbow (>= 2.2.1)
-+      rake (>= 10.0)
-+    i18n (1.15.2)
-+      concurrent-ruby (~> 1.0)
-+    io-console (0.9.6)
-+    io-endpoint (0.19.0)
-+      openssl (>= 3.3.0)
-+    io-event (1.22.3)
-+    io-stream (0.14.0)
-+      openssl (>= 3.3)
-+    irb (1.19.0)
-+      pp (>= 0.6.0)
-+      prism (>= 1.3.0)
-+      rdoc (>= 4.0.0)
-+      reline (>= 0.4.2)
-+    json (3.3.1)
-+    language_server-protocol (3.17.0.6)
-+    lint_roller (1.1.0)
-+    logger (1.7.0)
-+    memory_profiler (1.1.0)
-+    method_source (1.1.0)
-+    minitest (6.1.0)
-+      drb (~> 2.0)
-+      prism (>= 1.5, < 3)
-+    mustermann (3.1.1)
-+    mutex_m (0.3.0)
-+    net-http (0.11.1)
-+      net-protocol (>= 0.3.0)
-+      uri (>= 0.11.1)
-+    net-protocol (0.4.0)
-+      timeout
-+    nokogiri (1.19.7-aarch64-linux-gnu)
-+      racc (~> 1.4)
-+    nokogiri (1.19.7-aarch64-linux-musl)
-+      racc (~> 1.4)
-+    nokogiri (1.19.7-arm-linux-gnu)
-+      racc (~> 1.4)
-+    nokogiri (1.19.7-arm-linux-musl)
-+      racc (~> 1.4)
-+    nokogiri (1.19.7-arm64-darwin)
-+      racc (~> 1.4)
-+    nokogiri (1.19.7-x86_64-darwin)
-+      racc (~> 1.4)
-+    nokogiri (1.19.7-x86_64-linux-gnu)
-+      racc (~> 1.4)
-+    nokogiri (1.19.7-x86_64-linux-musl)
-+      racc (~> 1.4)
-+    octokit (4.25.1)
-+      faraday (>= 1, < 3)
-+      sawyer (~> 0.9)
-+    openssl (4.1.0)
-+    ostruct (0.6.3)
-+    parallel (2.3.0)
-+    parser (3.3.14.0)
-+      ast (~> 2.4.1)
-+      racc
-+    pp (0.6.4)
-+      prettyprint
-+    prettyprint (0.2.1)
-+    prism (2.3.0-aarch64-linux-gnu)
-+    prism (2.3.0-aarch64-linux-musl)
-+    prism (2.3.0-arm-linux-gnu)
-+    prism (2.3.0-arm-linux-musl)
-+    prism (2.3.0-arm64-darwin)
-+    prism (2.3.0-x86_64-darwin)
-+    prism (2.3.0-x86_64-linux-gnu)
-+    prism (2.3.0-x86_64-linux-musl)
-+    protocol-hpack (1.5.1)
-+    protocol-http (0.72.1)
-+    protocol-http1 (0.41.1)
-+      protocol-http (~> 0.68)
-+    protocol-http2 (0.29.2)
-+      protocol-hpack (~> 1.4)
-+      protocol-http (~> 0.62)
-+    protocol-url (0.19.0)
-+    pry (0.16.1)
-+      coderay (~> 1.1)
-+      method_source (~> 1.0)
-+      reline (>= 0.6.0)
-+    public_suffix (7.1.0)
-+    racc (1.8.1)
-+    rack (3.2.9)
-+    rack-protection (4.2.2)
-+      base64 (>= 0.1.0)
-+      logger (>= 1.6.0)
-+      rack (>= 3.0.0, < 4)
-+    rack-session (2.1.2)
-+      base64 (>= 0.1.0)
-+      rack (>= 3.0.0)
-+    rack-test (2.3.0)
-+      rack (>= 1.3)
-+    rainbow (3.1.1)
-+    rake (13.4.2)
-+    rbs (4.3.0)
-+      logger
-+      prism (>= 1.6.0)
-+      tsort
-+    rdoc (8.1.0)
-+      erb
-+      prism (>= 1.6.0)
-+      rbs (>= 4.0.0)
-+      tsort
-+ 
-```
-
-**File**: `benchmarks/sidekiq-unique-jobs-compat/ci.sh` (modified, +20/-4)
-```diff
-@@ -1,18 +1,34 @@
- #!/usr/bin/env bash
- # CI entry point for this harness (the contract is in benchmarks/README.md).
--#   ci.sh setup DIR              clone mhenrixon/sidekiq-unique-jobs at v8.1.0 and bundle install it, in the pinned Ruby image
-+#   ci.sh setup DIR              clone mhenrixon/sidekiq-unique-jobs at v8.1.0 and bundle install it with the gems of Gemfile.lock, in the pinned Ruby image
- #   ci.sh run DIR PORT OUT.xml   its rspec suite against 127.0.0.1:6379, as JUnit XML
--# sidekiq-unique-jobs 8.1.0; its whole rspec suite (about 1,070 examples).
-+# sidekiq-unique-jobs 8.1.0 with Sidekiq 8.1.7; its whole rspec suite (about 1,070 examples).
-+# Gemfile.lock fixes every gem's version: Sidekiq 8.1.8 refuses the suite's second
-+# `config.redis=` assignment, so the suite must not float to the newest Sidekiq.
- # The suite hardcodes localhost:6379 in places, so it runs with host networking on port 6379
- # (benchmarks/ci/ruby.sh). Needs Docker. The checks that fail on Redis too (environment) are
- # compared as they are: only a check that passes on Redis and fails on KiviDB fails the job.
-+# A run in which fewer than MIN_PASSING examples pass leaves no results, on either server: the suite
-+# did not load, and comparing two empty runs would show nothing.
- set -euo pipefail
- here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
- # shellcheck source=../ci/ruby.sh
- . "$here/../ci/ruby.sh"
-+MIN_PASSING=900
- cmd=${1:-} dir=${2:-}
- case $cmd in
--  setup) ruby_setup "$dir" mhenrixon/sidekiq-unique-jobs v8.1.0 ;;
--  run) ruby_run "$dir" "$3" "$4" spec ;;
-+  setup) ruby_setup "$dir" mhenrixon/sidekiq-unique-jobs v8.1.0 "$here/Gemfile.lock" ;;
-+  run)
-+    ruby_run "$dir" "$3" "$4" spec
-+    # <testsuite tests="N" skipped="S" failures="F" errors="E" ...>
-+    suite=$(grep -o -m1 '<testsuite [^>]*>' "$4")
-+    attr() { sed -n "s/.* $1=\"\([0-9]*\)\".*/\1/p" <<<"$suite"; }
-+    passing=$(($(attr tests) - $(attr skipped) - $(attr failures) - $(attr errors)))
-+    if [ "$passing" -lt "$MIN_PASSING" ]; then
-+      echo "sidekiq-unique-jobs: only $passing examples passed (at least $MIN_PASSING expected): the suite did not run" >&2
-+      rm -f "$4"
-+      exit 1
-+    fi
-+    ;;
-   *) echo "usage: ci.sh setup DIR | ci.sh run DIR PORT OUT.xml" >&2; exit 2 ;;
- esac
-```
-
----
-
-### Incident Patch 2: `8f296f90` (2026-12-17)
-**Commit Message**: Idle hand-back measures its floor over a quiet look; tests draw free ports (#1219)
-
-**File**: `CHANGELOG.md` (modified, +8/-0)
-```diff
-@@ -60,6 +60,14 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+@@ -109,6 +109,30 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
  
  ### Changed
  
-+- **The builds with Lua: memory freed right after an idle hand-back goes
-+  back at the next one.** Two quiet seconds after a busy period the
-+  workers hand their free pages back, and the gap that is left between
-+  RSS and what is allocated is held as what a hand-back cannot return.
-+  That gap is measured a quarter of a second later, and only if the
-+  server stayed quiet meanwhile: when a burst of connections arrives in
-+  that moment, what it frees is counted for the hand-back that follows
-+  the burst, and RSS comes down without a `MEMORY PURGE`.
- - **Replication: `repl-timeout` also covers a replica receiving a full
-   sync.** The master writes the payload in writes of at most 4 MB and notes
-   each time the replica takes part of it; a replica that takes no part of it
++- **A checkpoint's turn-over moves the log aside, and syncs the directory, before
++  the new log takes its name.** The checkpoint writes and syncs the new log, moves
++  `appendonly.aof` to `appendonly.aof.prev` and syncs the directory before writes are
++  held; the writer goes on appending to the same file. At the turn-over the new log
++  takes the name `appendonly.aof` (one rename with the log locked, in place of
++  two), and the directory is synced before any of its writes is reported synced. A
++  power failure at any step leaves every log the dataset on disk goes on from under
++  `appendonly.aof`, `appendonly.aof.prev` or `appendonly.aof.rewrite.tmp`. A
++  checkpoint that fails before its turn-over gives the log its name back; if it
++  cannot, writes go on to `appendonly.aof.prev`, `aof_current_size` reads it, and the
++  next checkpoint turns the log over from there. From the move to the turn-over the
++  log is `appendonly.aof.prev` only: a copy of the data directory made then must take
++  it with `dump.kdb`. One more directory sync per checkpoint, made with nothing held;
++  the write path is unchanged. The files are those 1.3.0 writes and reads.
++- **A start with the AOF on stops on a checkpoint's new log without its old log.**
++  `appendonly.aof` on a later save number than the one on disk, with no
++  `appendonly.aof.prev` beside it, stops the start also when there is neither a save
++  number (`dump.kdb.gen`) nor a dump on disk, as at the first checkpoint in a data
++  directory, as it does after one has finished. A dump and a log without
++  `dump.kdb.gen`, as a restore leaves them, load as they are.
++  The message names the files found, the length the new log records for the old log,
++  and the two ways on: put `appendonly.aof.prev` back and start again, or move
++  `appendonly.aof` out of the data directory and start from `dump.kdb`. The files are
++  left as they are.
+ - **The compatibility, client smoke and Sentinel workflows compare with Redis 8.12.2.**
+   The three workflows pin `redis:8.12.2` by digest in place of 8.10.3. The nine client
+   libraries get the same replies from both servers, Sentinel fails KiviDB nodes over,
 ```
 
-**File**: `src/give_back.rs` (modified, +47/-3)
+**File**: `docs/ERRORS.md` (modified, +1/-1)
 ```diff
-@@ -58,7 +58,9 @@
- //! once, on its own heap (`hand_back_here`), and not again until the server
- //! has been busy once more ([`quiet_after_busy`]); only if RSS is then far
- //! enough above what is allocated, past the gap the last hand-back left
--//! ([`gap_worth_trimming`], as for a trim), and by no more than
-+//! ([`gap_worth_trimming`], as for a trim; the gap is taken a look after
-+//! the hand-back, and only if the server stayed quiet over that look:
-+//! [`floor_after_hand_back`]), and by no more than
- //! [`MAX_HAND_BACK`] ([`hand_back_worth`]): a worker returning pages is held
- //! about 0.1 ms for each MiB. An io_uring worker does
- //! it from a task of its own. A Tokio worker does it from one of as many
-@@ -205,6 +207,22 @@ pub fn hand_back_worth(rss: usize, allocated: usize, floor: usize) -> bool {
-     gap_worth_trimming(rss, allocated, floor) && drift <= MAX_HAND_BACK
+@@ -39,7 +39,7 @@ on disk.
+ | `dump.kdb cannot be loaded: the snapshot ends inside its {section} section: it is cut short` (or `… inside a section's magic …`, `… before its last database does …`) | `dump.kdb`, the AOF's preamble, a `--preload-file` or a master's full sync is cut short, for example inside the section that holds search indexes, HNSW graphs or index aliases. The key TTLs and function libraries stored after that point would be lost, so since 1.2.1 the image is refused; 1.2.0 and earlier loaded it with a warning (`snapshot index section is unreadable`). In a full sync, the replica keeps its dataset. | **Now.** Restore `dump.kdb` from a backup or another node, or start from the AOF if it is complete. |
+ | `dump.kdb cannot be loaded: compressed snapshot: block {n} (at byte {offset}) …` (`… is cut short`, `… does not match its checksum: it is damaged`, `… does not decompress …`), `compressed snapshot: it is cut short after block {n} …, before its end marker`, `… its end marker … is damaged or does not match …`, `… bytes follow its end marker …`, `… its header is damaged …` | A compressed snapshot (written with `rdbcompression yes`, opt-in since 1.3.0) is cut short or damaged: in `dump.kdb`, a `--preload-file`, a backup's base or a master's full sync. Each block is checked before any of it is used, and the file must end with its end marker; one that does not is refused whole, never loaded in part. In a full sync, the replica keeps its dataset and syncs again. | **Now.** Restore `dump.kdb` from a backup or another node, or start from the AOF if it is complete. `kividb kdb-decompress` refuses the file for the same reason. |
+ | `appendonly.aof.prev, left by a checkpoint that finished, cannot be kept aside: {e}. dump.kdb was saved with the AOF off since, and may not hold its writes, so it is not removed without a copy. Free disk space in the data directory, or move appendonly.aof.prev out of it, and start again` | A checkpoint finished without removing its old log, and a save with the AOF off came after: the old log may hold writes the snapshot does not, so it is kept aside before it is removed. Keeping it aside failed, usually for lack of disk space on a filesystem without hard links. Nothing has been removed. | Free disk space in `dir`, or move `appendonly.aof.prev` out of `dir` (keep it: it may hold writes the snapshot does not), then start again. |
+-| `appendonly.aof continues from save number {n}, but dump.kdb is save {m}…` | The AOF and the snapshot belong to different points in time, so the writes in between are in neither. | **Now.** Restore a matching pair from a backup, or decide which file to keep and move the other away. |
++| `appendonly.aof continues from save number {n}, but dump.kdb is save {m}…`, `appendonly.aof continues from save number {n}, but there is no save number on disk…` | The AOF and the snapshot belong to different points in time, so the writes in between are in neither. When the log was started by a checkpoint, the message says so, with the length `appendonly.aof.prev` had then: the log goes on from that old log, which is not in `dir`. The second form is the same with no checkpoint finished in `dir` yet (no `dump.kdb.gen`, and no dump: a dump and a log without `dump.kdb.gen` load as they are). Nothing is changed on disk. | **Now.** Put `appendonly.aof.prev` back (a copy of it, of the length the message gives), or restore a matching pair from a backup, and start again. To start without those writes, move `appendonly.aof` out of `dir`: the server starts from `dump.kdb` (empty if there is none), and the writes in the moved file can be sent to it (`tail -c +17 <file> \| redis-cli --pipe`). |
+ | `appendonly.aof ends in a partial record that could not be cut off: {e}` | The AOF ends mid-record (normal after a crash), but the file cannot be truncated to remove it. | Check the file's permissions and the disk. |
+ | `appendonly.aof is older than dump.kdb and cannot be started again on it: {e}`, `appendonly.aof cannot be started again on dump.kdb with what was added to it: {e}`, `appendonly.aof.prev cannot be read: {e}` | The log is older than the snapshot (see the `older than dump.kdb` warning below), and a new log could not be made in its place: keeping the old one aside, writing the new one, or syncing `dir` failed. Nothing has been removed: the old logs, and any copy already kept aside, are still in `dir`. | Check the disk space and permissions of `dir`, then start again. |
+ | `preload-file '{path}' could not be loaded: {e}` | `preload-file` names a file that is missing, cut short or damaged (`{e}` says which), or not a dataset KiviDB reads. An RDB file's checksum is checked unless `rdbchecksum no` is set. A file of a Dragonfly snapshot in Dragonfly's own format (a `-summary.dfs` file and a `-NNNN.dfs` file for each shard) is refused: by its `.dfs` name; renamed, by the fields Dragonfly 1.32 and later write in these files; and, for a summary from an earlier Dragonfly, as a file Dra
+```
+
+**File**: `docs/PERSISTENCE.md` (modified, +27/-0)
+```diff
+@@ -95,6 +95,33 @@ If a checkpoint is stopped part way (a crash, a kill), the previous log is
+ kept as `appendonly.aof.prev`. At the next start it is replayed, and then
+ the new log, on top of the snapshot the checkpoint started from.
+ 
++The log is turned over in two renames, each on disk before the next step.
++Before writes are held, the checkpoint writes and syncs the new, empty log
++as `appendonly.aof.rewrite.tmp`, moves `appendonly.aof` to
++`appendonly.aof.prev` and syncs the directory; the server goes on appending
++to the same file under its new name. At the turn-over the new log takes the
++name `appendonly.aof`, the one rename made with the log locked, and the
++directory is synced again before any write in the new log is reported
++synced. However a checkpoint stops, a power failure included, every log the
++dataset on disk goes on from is under one of those three names.
++
++From the move to the turn-over, which takes as long as the capture of the
++dataset, the log is `appendonly.aof.prev` and there is no `appendonly.aof`:
++a copy of the data directory made then (a backup of the files, not a
++`BGSAVE` or `BACKUP`) must take `appendonly.aof.prev` with `dump.kdb`, or it
++holds the dump without the writes since. A checkpoint that fails before its
++turn-over gives the log its name back; should that rename fail, the server
++goes on writing to `appendonly.aof.prev` (`aof_current_size` in `INFO`
++gives its size), a start replays it as the old log of a checkpoint that did
++not finish, and the next checkpoint turns the log over from there.
++
++A start that finds `appendonly.aof` on a later save number than the one on
++disk, with no `appendonly.aof.prev` beside it, stops, and says what to do
++(see [ERRORS.md](ERRORS.md)). With no save number on disk (no
++`dump.kdb.gen`), it stops only when there is no dump either: `dump.kdb` and
++`appendonly.aof` copied without `dump.kdb.gen`, as a restore leaves them,
++load as they are.
++
+ ### The old log is complete before the new one is replayed
+ 
+ The old log's last writes and the new log's first ones reach the disk
+```
+
+**File**: `src/aof.rs` (modified, +228/-33)
+```diff
+@@ -179,7 +179,20 @@ static AOF_LAST_REWRITE_OK: std::sync::atomic::AtomicBool =
+ /// an operator truncating it, a restart), and a *wrong* durability metric is
+ /// worse than a slightly more expensive one. `INFO` is not a hot path.
+ pub fn current_size() -> u64 {
+-    std::fs::metadata(AOF_PATH).map(|m| m.len()).unwrap_or(0)
++    std::fs::metadata(log_path()).map(|m| m.len()).unwrap_or(0)
++}
++
++/// The name of the file the writer appends to: `appendonly.aof`, or
++/// `appendonly.aof.prev` from a checkpoint's move of the log aside to its
++/// turn-over (see [`prepare_new_log`]), and after a checkpoint that failed
++/// before its turn-over could not give the log its name back (see
++/// [`put_log_back`]).
++fn log_path() -> &'static str {
++    if LOG_MOVED_ASIDE.load(Ordering::Relaxed) {
++        AOF_PREV_PATH
++    } else {
++        AOF_PATH
++    }
  }
  
-+/// The builds with mimalloc: the gap the last hand-back left, at the look
-+/// after it, `floor` being what it was held to be until now: RSS less what
-+/// is allocated, when the server stayed under [`BUSY_OPS`] over that look
-+/// (`rate`). Over a busy look `floor` stays: the gap then holds what that
-+/// look's commands and connections freed, which the next hand-back is
-+/// for, and a floor that counted it would keep those pages from going
-+/// back.
-+#[cfg_attr(not(all(target_os = "linux", feature = "mimalloc")), allow(dead_code))]
-+pub fn floor_after_hand_back(floor: usize, rate: u64, rss: usize, allocated: usize) -> usize {
-+    if rate >= BUSY_OPS {
-+        floor
+ /// Bytes the AOF held at the last rewrite (or at startup). See [`AOF_BASE_SIZE`].
+@@ -599,6 +612,58 @@ fn old_log_end_on_disk(log: &[u8]) -> std::io::Result<OldLogEnd> {
+     old_log_end(log, prev_len, |len| hash_of_end_of(&prev, len))
+ }
+ 
++/// The length the record at the start of `log` gives the old log it goes on
++/// from (see [`old_log_end_record`]); `None` if it has no such record.
++fn recorded_old_log_len(log: &[u8]) -> Option<u64> {
++    aof_delta_generation(log)?;
++    let (cmd, _) = parse_one_command(&log[AOF_DELTA_HEADER_LEN..])?;
++    as_old_log_end(&cmd).map(|(len, _)| len)
++}
++
++/// Stop a start whose log, `log`, goes on from save number `aof_generation`,
++/// past `dump_generation`, the save number on disk (0: none), with no old log
++/// beside it: the dump it goes on from is not here, nor, for the new log of a
++/// checkpoint that did not finish, the old log. Its writes would be applied
++/// over a dataset without the ones before them. Nothing is changed on disk,
++/// and the message says which files were found and what can be done.
++fn refuse_log_after_another_save(log: &[u8], aof_generation: u64, dump_generation: u64) -> ! {
++    let found = if dump_generation == 0 {
++        format!(
++            "{AOF_PATH} continues from save number {aof_generation}, but there is no save number \
++             on disk (no {AOF_GEN_PATH}: no checkpoint has finished in this data directory): the \
++             log and the dataset on disk do not belong together, and the writes made before \
++             save number {aof_generation} are in neither"
++        )
 +    } else {
-+        rss.saturating_sub(allocated)
++        format!(
++            "{AOF_PATH} continues from save number {aof_generation}, but dump.kdb is save number \
++             {dump_generation}: the two files do not belong together, and the writes made \
++             between those saves are in neither"
++        )
++    };
++    let started = match recorded_old_log_len(log) {
++        Some(len) => format!(
++            " {AOF_PATH} was started by a checkpoint after {AOF_PREV_PATH}, which was {len} bytes \
++             long then and holds the writes made since the dump that checkpoint started from; \
++             there is no {AOF_PREV_PATH} in the data directory."
++        ),
++        None => format!(
++            " Neither the dump of save number {aof_generation} nor an {AOF_PREV_PATH} that \
++             {AOF_PATH} goes on from is in the data directory."
++        ),
++    };
++    log_fatal!(
++        "{found}.{started} To load those writes, put {AOF_PREV_PATH} back (or the dump.kdb and \
++         {AOF_GEN_PATH} of save number {aof_generation}) and start again: {AOF_PATH} is left \
++         as it is. To start without them, move {AOF_PATH} out of the data directory: the \
++         server then starts from what dump.kdb holds (empty if there is none), and the writes \
++         in the file moved can be sent to it (`tail -c +17 <file> | redis-cli --pipe`; a first \
++         record KIVIDB.AOF-OLD-LOG-END is refused as an unknown command and changes nothing), \
++         knowing that the writes before them are not in the dataset"
++    );
++    std::process::exit(1);
++}
++
+ /// Say, at a start, that the old log of a checkpoint that did not finish
+ /// stops short of where the new log goes on from, and what is done.
+ fn warn_of_short_old_log(why: &str) {
+@@ -2265,32 +2330,62 @@ const TURN_OVER_APPENDING: &str = "appendonly.aof.prev.len";
+ // Stopped at any point, a turn-over leaves files that recovery reads as they
+ // were before it or as they are after it (see [`recover_turn_over`]). The
+ // new, empty log is written in full first, under a name of its own; then the
+-// log is moved aside, and the new one takes its name. It used to be the
+-// other way round: a crash after the log was moved aside left
+-// `appendonly.aof.prev` and no log at all, and a start that found no log
+-// replayed nothing, `.prev` included — every write since the snapshot lost.
++// log is moved aside, and the new one takes its name. Stopped in between,
++// the new log is there to take the name, and a start that finds
++// `appendonly.aof.prev` with no log beside i
+```
+
+**File**: `tests/checkpoint.rs` (modified, +480/-9)
+```diff
+@@ -826,6 +826,95 @@ fn a_crash_while_the_log_is_turned_over_loses_nothing() {
+     }
+ }
+ 
++/// A checkpoint's turn-over leaves its new log under the log's name and the
++/// old log as `appendonly.aof.prev`. A data directory with the new log and
++/// without the old log (taken away here) holds the old log's writes in no
++/// file: the start is refused, whether a checkpoint finished before (the
++/// dump has a save number) or this is the first one (there is none). The
++/// message names the files and what to do, the log is left as it is, and
++/// with the old log put back the start loads everything.
++#[test]
++fn a_new_log_without_its_old_log_stops_the_start_saying_what_to_do() {
++    for &io in io_models() {
++        for earlier in [false, true] {
++            let what = format!("{io}, a checkpoint finished before: {earlier}");
++            let mut server = Server::start(io, "turn-over-syncing");
++            let mut c = server.conn();
++            let mut held = 1;
++            if earlier {
++                fill(&mut c, "dumped", 100);
++                send(&mut c, &["SAVE"]);
++                server.pass("turn-over-syncing.1");
++                assert!(c.read().ok(), "{what}");
++                held = 2;
++            }
++            fill(&mut c, "k", 300);
++            durable(&mut c);
++            assert_eq!(c.cmd(&["BGREWRITEAOF"]).s(), STARTED, "{what}");
++            assert!(
++                server.reached(&format!("turn-over-syncing.{held}"), LONG),
++                "{what}"
++            );
++            drop(c);
++            server.kill();
++            server.release(&format!("turn-over-syncing.{held}"));
++            server.failpoints.clear();
++            let prev = server.dir.join("appendonly.aof.prev");
++            let old = std::fs::read(&prev).unwrap();
++            std::fs::remove_file(&prev).unwrap();
++            let log = std::fs::read(server.dir.join("appendonly.aof")).unwrap();
++
++            // Not `restart`: it waits for the server to answer.
++            server.child = launch(&server.dir, server.port, server.io, "", true);
++            server.wait_exit();
++            let status = server.child.wait().unwrap();
++            assert!(!status.success(), "{what}: {status:?}");
++            let said = std::fs::read_to_string(server.dir.join("server.log")).unwrap();
++            let found = if earlier {
++                "appendonly.aof continues from save number 2, but dump.kdb is save number 1: the \
++                 two files do not belong together"
++            } else {
++                "appendonly.aof continues from save number 1, but there is no save number on disk \
++                 (no dump.kdb.gen: no checkpoint has finished in this data directory)"
++            };
++            assert!(said.contains(found), "{what}: {said}");
++            assert!(
++                said.contains(&format!(
++                    "appendonly.aof was started by a checkpoint after appendonly.aof.prev, which \
++                     was {} bytes long then",
++                    old.len()
++                )),
++                "{what}: {said}"
++            );
++            assert!(
++                said.contains(
++                    "To load those writes, put appendonly.aof.prev back (or the dump.kdb and \
++                     dump.kdb.gen of save number"
++                ),
++                "{what}: {said}"
++            );
++            assert!(
++                said.contains(
++                    "To start without them, move appendonly.aof out of the data directory"
++                ),
++                "{what}: {said}"
++            );
++            assert_eq!(
++                std::fs::read(server.dir.join("appendonly.aof")).unwrap(),
++                log,
++                "{what}: the log was changed"
++            );
++
++            // The old log put back: everything loads, the checkpoint's old
++            // log and then its new one.
++            std::fs::write(&prev, &old).unwrap();
++            let mut c = server.restart();
++            let dumped = if earlier { 100 } else { 0 };
++            assert_eq!(c.cmd(&["DBSIZE"]).i(), 300 + dumped, "{what}");
++        }
 +    }
 +}
 +
- /// `CONFIG SET allocator-give-back`, and the setting at startup.
- pub fn set_enabled(on: bool) {
-     ENABLED.store(on, Ordering::Relaxed);
-@@ -335,7 +353,7 @@ fn run() {
-         last = now;
-         if refloor {
-             refloor = false;
--            floor = rss().saturating_sub(crate::memory_use::allocated());
-+            floor = floor_after_hand_back(floor, rate, rss(), crate::memory_use::allocated());
-         }
-         if !quiet_after_busy(&mut quiet, rate, crate::lazyfree::pending_objects()) || !enabled() {
-             continue;
-@@ -510,7 +528,8 @@ pub fn skipped_busy() -> u64 {
- mod tests {
-     use super::{
-         BUSY_OPS, IDLE_OPS, MAX_HAND_BACK, MIN_DRIFT, MIN_FALL, QUIET_LOOKS, Quiet,
--        gap_worth_trimming, hand_back_worth, idle, quiet_after_busy, worth_trimming,
-+        floor_after_hand_back, gap_worth_trimming, hand_back_worth, idle, quiet_after_busy,
-+        worth_trimming,
-     };
+ /// What a crash in that window left before 1.1.3 — `appendonly.aof.prev`,
+ /// and no log or an empty one (the writer creates it at start) — is
+ /// recovered from too.
+@@ -2790,6 +2879,13 @@ struct Synced {
+     lengths: std::collections::HashMap<u64, u64>,
+     /// The directory was synced after the last turn-over.
+     dir_since_turn_over: bool,
++    /// The last turn-over's log was moved aside, and the directory synced,
++    /// before the turn-over: of its renames, the first was on disk before
++    /// the second was made.
++    moved_aside_ahead: bool,
++    /// The log was moved aside, and nothing since: not the directory synced,
++    /// not the turn-over made.
++    move_pending: bool,
+ }
  
-     #[test]
-@@ -588,6 +607,31 @@ mod tests {
-         assert!(!quiet_after_busy(&mut state, 0, 0));
-     }
- 
-+    /// A burst that arrives in the look after a hand-back: what it frees
-+    /// is not part of the gap that hand-back left, and goes back two
-+    /// quiet seconds after the burst.
-+    #[test]
-+    fn a_busy_look_after_a_hand_back_leaves_the_floor_as_it_was() {
-+        let mib = 1usize << 20;
-+        // Quiet over the look: the gap that is left is the floor.
-+        assert_eq!(floor_after_hand_back(0, 0, 110 * mib, 80 * mib), 30 * mib);
-+        assert_eq!(
-+            floor_after_hand_back(40 * mib, BUSY_OPS - 1, 110 * mib, 80 * mib),
-+            30 * mib
-+        );
-+        // 500 connections came and went over the look, and left 130 MiB
-+        // of free pages: the floor stays, and the hand-back after the
-+        // burst is worth it.
-+        let floor = floor_after_hand_back(0, BUSY_OPS, 240 * mib, 110 * mib);
-+        assert_eq!(floor, 0);
-+        assert!(hand_back_worth(240 * mib, 110 * mib, floor));
-+        let floor = floor_after_hand_back(8 * mib, 120_000, 240 * mib, 110 * mib);
-+        assert_eq!(floor, 8 * mib);
-+        assert!(hand_back_worth(240 * mib, 110 * mib, floor));
-+        // Taken over that look it would have held the pages back.
-+        assert!(!hand_back_worth(240 * mib, 110 * mib, 130 * mib));
-+    }
-+
-     #[test]
-     fn trims_a_large_drift_of_rss_past_the_last_trims_gap_only() {
-         let mib = 1 << 20;
-```
-
-**File**: `tests/cluster.rs` (modified, +11/-8)
-```diff
-@@ -3645,14 +3645,17 @@ fn a_node_whose_nodes_conf_lists_fewer_masters_counts_the_reported_ones() {
-     let r = replica.conn().cmd(&["CLUSTER", "FAILOVER"]);
-     assert!(r.is_ok(), "{r:?}");
-     let replica_id = replica.id();
--    wait_until(
--        "the old master and the other replica to follow the new master",
--        Duration::from_secs(30),
--        || {
--            replica.is_master()
--                && nodes[0].my_row()[3] == replica_id
--                && other.my_row()[3] == replica_id
--        },
-+    let followed = wait_until_or(Duration::from_secs(30), || {
-+        replica.is_master() && nodes[0].my_row()[3] == replica_id && other.my_row()[3] == replica_id
-+    });
-+    assert!(
-+        followed,
-+        "timed out after 30s waiting for: the old master and the other replica to follow \
-+         the new master\n--- the replica asked to take over\n{}\n--- the old master\n{}\n\
-+         --- the other replica\n{}",
-+        replica.log(),
-+        nodes[0].log(),
-+        other.log()
-     );
-     nodes[0].kill();
-     // A and B take part in nothing of the next election, and hear nothing
-```
-
-**File**: `tests/defrag.rs` (modified, +5/-1)
-```diff
-@@ -13,6 +13,8 @@ use std::net::TcpStream;
- use std::thread;
- use std::time::{Duration, Instant};
- 
-+mod common;
-+
- struct Conn {
-     reader: BufReader<TcpStream>,
-     writer: TcpStream,
-@@ -154,7 +156,9 @@ fn deleted(i: usize) -> bool {
- 
- #[test]
- fn values_move_off_half_empty_slabs_and_read_back() {
--    let port = 16_950;
-+    // A free port: under nextest the other tests' servers run at once,
-+    // on ports they draw from the same range.
-+    let port = common::free_port();
-     start_server(port);
-     let mut c = Conn::connect(port);
-     // Off while the slabs are made half empty, and small enough to start.
-```
-
-**File**: `tests/give_back.rs` (modified, +5/-1)
-```diff
-@@ -18,6 +18,8 @@ use std::sync::atomic::{AtomicBool, Ordering};
- use std::thread;
- use std::time::{Duration, Instant};
- 
-+mod common;
-+
- struct Conn {
-     reader: BufReader<TcpStream>,
-     writer: TcpStream,
-@@ -175,7 +177,9 @@ const VALUE: usize = 5_000;
- 
- #[test]
- fn memory_of_a_deleted_hash_goes_back_to_the_system() {
--    let port = 16_960;
-+    // A free port: under nextest the other tests' servers run at once,
-+    // on ports they draw from the same range.
-+    let port = common::free_port();
-     start_server(port);
-     let mut c = Conn::connect(port);
-     assert_eq!(
+ #[cfg(unix)]
+@@ -2798,19 +2894,33 @@ impl Synced {
+         let notes = std::fs::read_to_string(dir.join("synced-lengths.test")).unwrap_o
 ```
 
 ---
 
-### Incident Patch 3: `37a62223` (2026-12-17)
-**Commit Message**: CI: the Redis benchmark job builds Redis 8.10.2 from its tagged source (#1218)
+### Incident Patch 2: `248363b4` (2026-12-21)
+**Commit Message**: docs: numbers for every 1.3.0 gain; RedisVL in the compat job (#784)
 
-**File**: `.github/workflows/redis-benchmark.yml` (modified, +35/-28)
+* docs: numbers for every 1.3.0 gain; RedisVL in the compat job
+
+CHANGELOG [Unreleased]: each performance, memory and latency entry now
+states what was measured, before and after, and on what machine, taken
+from its PR: the cluster reshard (#294), search and MIGRATE connections
+(#723, #726), stream memory and its read cost (#683, new entry), pending
+entry memory (#637: 7 B, not about 5), string.format's cost (#747), the
+SAVE stall (#605), and the setups of #751, #752, #753, #754 and #697.
+The SCAN baseline (#751) is now master before #757 and #769.
+
+docs/PERFORMANCE.md: "What 1.3.0 changed", one row per gain and a table
+of what the gains cost, with the PRs' own measurements until the release
+regression suite re-records them on one VM.
+
+benchmarks/redisvl-compat: ci.sh per the compat contract, and --junitxml
+and --json flags on the harness, so compat.yml runs it as a fifth step.
+
+* compat: skip the redisvl step for releases before 1.3.0
+
+RedisVL's HybridQuery needs FT.HYBRID ... SCORER (#767), so a 1.2.x image
+would fail eight checks on every weekly run until 1.3.0 ships. The step
+reads the tag of KIVIDB_IMAGE and
+
+**File**: `.github/workflows/compat.yml` (modified, +18/-0)
 ```diff
-@@ -70,8 +70,8 @@ concurrency:
+@@ -76,6 +76,24 @@ jobs:
+         timeout-minutes: 15
+         run: benchmarks/ci/run-harness.sh gptcache
  
- jobs:
-   benchmark:
--    # Pinned: packages.redis.io has no Redis for a new Ubuntu until some time
--    # after it ships, and ubuntu-latest moves to it on its own.
-+    # Pinned: the cached Redis build is for this image, and ubuntu-latest
-+    # moves to a new one on its own.
-     runs-on: ubuntu-24.04
-     timeout-minutes: 60
-     strategy:
-@@ -82,41 +82,48 @@ jobs:
-     steps:
-       - uses: actions/checkout@v4
- 
--      # Redis 8.10.2 from packages.redis.io, as vector-benchmark.yml does.
--      # Ubuntu's own redis-server is 7.0, which is not the Redis KiviDB is
--      # compared with anywhere else (it reports itself as 8.10). Pinned: do not
--      # float on whatever the repo's latest is on a given day.
-+      # Redis 8.10.2, built from its source at the release tag on GitHub and
-+      # checked against a recorded SHA-256, so the job depends on no package
-+      # repository or signing key being reachable. Ubuntu's own redis-server
-+      # is 7.0, which is not the Redis KiviDB is compared with anywhere else
-+      # (it reports itself as 8.10). Pinned: one version, one archive.
-+      # The build is cached: a run that finds it compiles nothing.
-+      - name: Cache the Redis 8.10.2 build
-+        id: redis-cache
-+        uses: actions/cache@v4
-+        with:
-+          path: /tmp/redis-bin
-+          key: redis-8.10.2-src-541a374b-${{ runner.os }}-${{ runner.arch }}-ubuntu-24.04
-+
-+      - name: Build redis-benchmark and redis-server (Redis 8.10.2)
-+        if: steps.redis-cache.outputs.cache-hit != 'true'
-+        timeout-minutes: 15
-+        env:
-+          REDIS_VERSION: "8.10.2"
-+          REDIS_SHA256: "541a374b753a8405683dd88560465791acc98cf09445ef10ec1bd286904273e8"
++      # RedisVL's HybridQuery needs FT.HYBRID ... SCORER, which KiviDB has from 1.3.0 (#767):
++      # releases before it would fail eight checks every week, so they are skipped. A tag that is
++      # not vMAJOR.MINOR.PATCH (a master build given by hand, say) always runs.
++      - name: redisvl
++        if: ${{ !cancelled() }}
++        timeout-minutes: 5
 +        run: |
-+          set -euo pipefail
-+          cd "$RUNNER_TEMP"
-+          curl -fsSL --retry 3 -o redis.tar.gz \
-+            "https://github.com/redis/redis/archive/refs/tags/${REDIS_VERSION}.tar.gz"
-+          echo "${REDIS_SHA256}  redis.tar.gz" | sha256sum -c -
-+          tar xzf redis.tar.gz
-+          make -C "redis-${REDIS_VERSION}" -j"$(nproc)" BUILD_TLS=no
-+          mkdir -p /tmp/redis-bin
-+          cp "redis-${REDIS_VERSION}/src/redis-server" "redis-${REDIS_VERSION}/src/redis-benchmark" \
-+            "redis-${REDIS_VERSION}/src/redis-cli" /tmp/redis-bin/
++          tag=${KIVIDB_IMAGE##*/}
++          tag=${tag%%@*}
++          case $tag in *:*) tag=${tag#*:} ;; *) tag= ;; esac
++          if [[ $tag =~ ^v?([0-9]+)\.([0-9]+)\.([0-9]+)(-.*)?$ ]] &&
++            (( BASH_REMATCH[1] < 1 || (BASH_REMATCH[1] == 1 && BASH_REMATCH[2] < 3) )); then
++            echo "::notice title=redisvl::skipped for $tag: RedisVL's HybridQuery needs KiviDB 1.3.0 or later (#767)"
++            printf '### redisvl\n\nSkipped: `%s` is older than 1.3.0, which RedisVL'"'"'s HybridQuery needs (#767).\n\n' "$tag" >> "$GITHUB_STEP_SUMMARY"
++            exit 0
++          fi
++          benchmarks/ci/run-harness.sh redisvl
 +
-       - name: Install redis-benchmark and redis-server (Redis 8.10.2)
--        timeout-minutes: 10
-         env:
-           REDIS_VERSION: "8.10.2"
-         run: |
-           set -euo pipefail
--          sudo apt-get update -qq
--          sudo apt-get install -y -qq ca-certificates curl gnupg lsb-release
--          curl -fsSL https://packages.redis.io/gpg \
--            | sudo gpg --yes --dearmor -o /usr/share/keyrings/redis-archive-keyring.gpg
--          echo "deb [signed-by=/usr/share/keyrings/redis-archive-keyring.gpg] \
--            https://packages.redis.io/deb $(lsb_release -cs) main" \
--            | sudo tee /etc/apt/sources.list.d/redis.list
--          sudo apt-get update -qq
--          deb=$(apt-cache madison redis-server | awk -v v="$REDIS_VERSION" '$3 ~ (":" v "-") {print $3; exit}')
--          if [[ -z "$deb" ]]; then
--            echo "::error::packages.redis.io has no redis-server $REDIS_VERSION for $(lsb_release -cs)" >&2
--            apt-cache madison redis-server >&2
--            exit 1
--          fi
--          sudo apt-get install -y -qq --allow-downgrades \
--            "redis=$deb" "redis-server=$deb" "redis-tools=$deb"
-+          sudo install -m 0755 /tmp/redis-bin/redis-server /tmp/redis-bin/redis-benchmark \
-+            /tmp/redis-bin/redis-cli /usr/local/bin/
-           redis-benchmark --version
-           redis-server --version
-           redis-server --version | grep -q "v=$REDIS_VERSION " \
-             || { echo "::error::expected Redis $REDIS_VERSION" >&2; exit 1; }
--          # Installing redis-server starts it as a service on the default port;
--          # stop it so the benchmark controls its own instance on :7777 and
--          # nothing else is competing for CPU during a run.
--          sudo systemctl stop redis-server 2>/dev/null || true
--          sudo service redis-server stop 2>/dev/null || true
+       - name: langchain
+         if: ${{ !cancelled() }}
+         timeout-minutes: 5
+```
+
+**File**: `CHANGELOG.md` (modified, +70/-12)
+```diff
+@@ -988,6 +988,31 @@ See [docs/releases/v1.3.0.md](docs/releases/v1.3.0.md) for what to check before
  
-       - uses: dtolnay/rust-toolchain@stable
+ ### Changed
+ 
++- **Streams take 10 to 25 times less memory (#683).** An entry was a tree
++  node of its own, with each field and value allocated apart; entries are
++  now packed into blocks that share their field names, with delta-encoded
++  IDs. `used_memory` per entry, before and after, on an Azure D32s_v5
++  (Linux x86-64, one thread): one field `f`=`v`, a million entries in one
++  stream, 158.4 to 6.1 bytes (RSS 192.0 to 6.6); one field with an 8-byte
++  value, 158.4 to 13.2; one field over 1,000 streams of 1,000 entries,
++  159.0 to 14.0; five fields with the same names, 200,000 entries, 478.5 to
++  51.2; five fields under four sets of names in turn, 478.5 to 70.4; five
++  fields with names of their own, 498.6 to 101.1; one field with a 200-byte
++  value, 350.9 to 215.8. A million one-field entries take 22 MB of process
++  RSS, down from 207 MB. (These were measured with an anchor every 16
++  entries; the released layout has one every 8, which adds about 0.13 bytes
++  an entry.) Reading costs more instructions, since entries are decoded as
++  they are returned: under callgrind on Linux aarch64, `XDEL` +3.7%,
++  `XRANGE … COUNT 1` +3.4%, `XRANGE … COUNT 10` +5.7% with one field and
++  +7.4% with five, `XREAD COUNT 10` +5.8%, while a five-field `XADD` takes
++  about 21% fewer. In throughput on an Apple Silicon laptop, commands moved
++  between -5% (`XREADGROUP` of a consumer's history) and +15% (`XRANGE` of
++  one ID). A payload whose entries are out of order (a crafted `RESTORE` or
++  RDB file) is sorted once at the end of its load: 2.0 s for 3.2 million
++  shuffled entries, where 1.2 took 0.82 s; entries in order load in 85 ms
++  instead of 271 ms. Snapshots, `DUMP` payloads, replication and the AOF
++  keep their formats, in both directions.
++
+ - **An atomic slot migration holds client writes on the source for a few
+   milliseconds at a time while it captures the slots.** The first cut
+   through the write stream attaches the tap and lists the keys' names: that
+@@ -4259,7 +4284,12 @@ See [docs/releases/v1.3.0.md](docs/releases/v1.3.0.md) for what to check before
+   with 14 significant digits and `10 / 2` as `5`, and `cmsgpack` packs `10 / 2` as
+   an integer and `1.5` as a 32-bit float. The docs now say scripts run on
+   Lua 5.4 and list what differs from Redis, with workarounds
+-  ([SCRIPTS.md](docs/SCRIPTS.md)).
++  ([SCRIPTS.md](docs/SCRIPTS.md)). The check costs 201 to 368 more
++  instructions per `string.format` call (callgrind, 200,000 calls in one
++  `EVAL`): `EVALSHA` of a script of 20 `string.format` calls went from
++  60.0k to 57.4k requests a second (-4.4%, `redis-benchmark -c 50`, Azure
++  D4s_v5). A script with no `string.format` call measured 84k and 80k a
++  second, within that VM's run-to-run noise.
+ 
+ - **Memory freed by a large delete goes back to the system once the server
+   is idle (#753).** Deleting a hash of 3M fields left `used_memory` at
+@@ -4272,6 +4302,10 @@ See [docs/releases/v1.3.0.md](docs/releases/v1.3.0.md) for what to check before
+   tens of milliseconds: `MEMORY PURGE` gives the memory back on demand.
+   `INFO memory` has `allocator_trims` and `allocator_trims_skipped_busy`;
+   `allocator-give-back no` turns it off. Linux builds on glibc only.
++  Measured on an Azure D4s_v5 (glibc 2.39), with the server idle after the
++  delete: RSS is at 16.9 MiB 1.5 s after the 3M-field `DEL` and 16.8 MiB
++  after the `HDEL`s. Redis 8.10.2 on the same VM went from 75.8 to
++  62.7 MiB over about 10 s, and from 39.1 to 13.5 MiB over about 7 s.
+ 
+ - **A shard's table grows without holding up other clients (#752).** A
+   full table grew in one step, every key hashed again with the shard
+@@ -4286,6 +4320,9 @@ See [docs/releases/v1.3.0.md](docs/releases/v1.3.0.md) for what to check before
+   to live, every 20 s, now hands the shard to a waiting writer between its
+   turns instead of taking it back first. The longest `PING` is now 21 ms
+   at 8 million keys and 20-24 ms at 17.5 million (Redis: 17-18 ms).
++  Measured on an Azure D4s_v5 with the issue's harness: pipelines of 2,000
++  `SET`s of 16-byte values from redis-py, and a `PING` every millisecond on
++  another connection. Loading takes the same time.
+ 
+ - **An atomic slot import that does not complete keeps the keys the node
+   held of those slots before it (#745).** A canceled, failed or timed-out
+@@ -4302,8 +4339,12 @@ See [docs/releases/v1.3.0.md](docs/releases/v1.3.0.md) for what to check before
+ - **A long `KEYS`, `SCAN` or `DEL` of a big value no longer holds up every
+   other connection on the Tokio I/O model (#754).** The Tokio worker that
+   got such a command was often the one waiting on the sockets for everyone,
+-  so a `PING` on another connection waited for the whole command (140 ms
+-  behind a `KEYS` over 2M keys). That work now runs with the worker's other
++  so a `PING` on another connection waited for the whole comman
+```
+
+**File**: `benchmarks/README.md` (modified, +1/-0)
+```diff
+@@ -57,6 +57,7 @@ add a step for it to `compat.yml` with its own `timeout-minutes`.
+ | `semantic-kernel` | semantic-kernel 1.47.0 | a few seconds, after a `uv sync` of several minutes |
+ | `haystack-valkey` | valkey-haystack 1.0.0 | under 30 s |
+ | `gptcache` | GPTCache 0.1.44 | 1 to 5 min (the first run downloads its ONNX model) |
++| `redisvl` | redisvl 0.32.0, through this folder's own harness (67 checks) | seconds, after an install of under a minute (not yet timed in CI) |
+ | `langchain` | langchain-redis 0.2.6, through this folder's own harness (33 checks) | under 10 s in all, the install included |
+ | `langgraph` | langgraph-checkpoint-redis 0.6.0 with langgraph 1.2.19, through this folder's own harness (23 checks) | under 10 s in all, the install included |
+ | `llamaindex` | llama-index-core 0.14.25 with its Redis stores, through this folder's own harness (54 checks) | under 10 s in all, the install included |
+```
+
+**File**: `benchmarks/redisvl-compat/ci.sh` (added, +25/-0)
+```diff
+@@ -0,0 +1,25 @@
++#!/usr/bin/env bash
++# CI entry point for this harness (the contract is in benchmarks/README.md).
++#   ci.sh setup DIR              a Python 3.12 venv with requirements.txt (redisvl 0.32.0, redis-py 8.1.0, ...)
++#   ci.sh run DIR PORT OUT.xml   redisvl_kividb_compat.py against 127.0.0.1:PORT, as JUnit XML
++# The checks are this folder's harness, which drives RedisVL's own SearchIndex, HybridQuery,
++# AggregateHybridQuery, SemanticCache and SemanticRouter (REPORT.md). A stub plays the embedding
++# model, so nothing is downloaded beyond the pinned packages and no API key is needed. Any port works.
++set -euo pipefail
++here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
++cmd=${1:-} dir=${2:-}
++case $cmd in
++  setup)
++    rm -rf "$dir/venv"
++    uv venv -q --python 3.12 "$dir/venv"
++    VIRTUAL_ENV=$dir/venv uv pip install -q -r "$here/requirements.txt"
++    ;;
++  run)
++    port=$3 out=$4
++    # The harness exits 1 when a check fails: that is a result, written to OUT.xml, not a failed run.
++    timeout 300 "$dir/venv/bin/python" "$here/redisvl_kividb_compat.py" \
++      --url "redis://127.0.0.1:$port" --label ci --json "$dir/results.json" --junitxml "$out" || true
++    test -s "$out"
++    ;;
++  *) echo "usage: ci.sh setup DIR | ci.sh run DIR PORT OUT.xml" >&2; exit 2 ;;
++esac
+```
+
+**File**: `benchmarks/redisvl-compat/redisvl_kividb_compat.py` (modified, +45/-3)
+```diff
+@@ -10,8 +10,11 @@
+   python redisvl_kividb_compat.py --url redis://127.0.0.1:6380 --label kividb
+   python redisvl_kividb_compat.py --url redis://127.0.0.1:6399 --label redis8
+ 
+-Writes results-<label>.json next to the script. Run the same command against stock Redis
+-(for example the `redis:8.10` image) with a different --label to get a comparison.
++Writes results-<label>.json next to the script (--json PATH puts it elsewhere). Run the
++same command against stock Redis (for example the `redis:8.10` image) with a different
++--label to get a comparison. --junitxml PATH also writes the checks as JUnit XML, one
++<testcase> per check, which is what benchmarks/ci/compare.py reads in the compat workflow
++(ci.sh).
+ 
+ What it covers, from redisvl itself:
+   * SearchIndex: create, load, and query a hash index (FLAT and HNSW) and a JSON index.
+@@ -47,6 +50,7 @@
+ import sys
+ import time
+ import uuid
++import xml.etree.ElementTree as ET
+ from importlib.metadata import version
+ 
+ import redis
+@@ -558,13 +562,47 @@ def added():
+             pass
+ 
+ 
++def write_junit(path, seconds):
++    """The checks as JUnit XML. A check named "Group: what" is classname "redisvl.Group" and
++    name "what", so the same check has the same name against every server."""
++    failed = sum(1 for row in results if row["status"] != "PASS")
++    root = ET.Element("testsuites")
++    suite = ET.SubElement(root, "testsuite", {
++        "name": "redisvl-compat",
++        "tests": str(len(results)),
++        "failures": str(failed),
++        "errors": "0",
++        "skipped": "0",
++        "time": f"{seconds:.3f}",
++    })
++    for row in results:
++        group, sep, name = row["check"].partition(": ")
++        if not sep:
++            group, name = "", group
++        case = ET.SubElement(suite, "testcase", {
++            "classname": f"redisvl.{group}" if group else "redisvl",
++            "name": name,
++            "time": f"{row['ms'] / 1000:.3f}",
++        })
++        if row["status"] != "PASS":
++            failure = ET.SubElement(case, "failure", {"message": str(row["detail"])[:400]})
++            failure.text = str(row["detail"])
++    ET.ElementTree(root).write(path, encoding="utf-8", xml_declaration=True)
++
++
+ # ---------------------------------------------------------------- main
+ def main():
+     parser = argparse.ArgumentParser(
+         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+     parser.add_argument("--url", default="redis://127.0.0.1:6380")
+     parser.add_argument("--label", default="kividb")
++    parser.add_argument("--json", metavar="PATH",
++                        help="where to write the JSON results (default: results-<label>.json "
++                             "next to this script)")
++    parser.add_argument("--junitxml", metavar="PATH",
++                        help="also write the checks as JUnit XML, for benchmarks/ci/compare.py")
+     args = parser.parse_args()
++    started = time.time()
+ 
+     client = redis.Redis.from_url(args.url)
+     server_version = client.info("server").get("redis_version", "?")
+@@ -598,7 +636,8 @@ def main():
+     else:
+         print("lua commands seen: none")
+ 
+-    out = os.path.join(os.path.dirname(os.path.abspath(__file__)), f"results-{args.label}.json")
++    out = args.json or os.path.join(
++        os.path.dirname(os.path.abspath(__file__)), f"results-{args.label}.json")
+     with open(out, "w") as fh:
+         json.dump({
+             "label": args.label,
+@@ -615,6 +654,9 @@ def main():
+         }, fh, indent=2)
+         fh.write("\n")
+     print(f"wrote {out}")
++    if args.junitxml:
++        write_junit(args.junitxml, time.time() - started)
++        print(f"wrote {args.junitxml}")
+     return 1 if counts["FAIL"] else 0
+ 
  
 ```
 
+**File**: `docs/PERFORMANCE.md` (modified, +57/-0)
+```diff
+@@ -8,6 +8,7 @@
+ 
+ - [Bare metal](#bare-metal)
+ - [1.3.0 on Azure VMs](#130-on-azure-vms)
++- [What 1.3.0 changed](#what-130-changed)
+ - [The 1.2.0 suite, on Azure VMs](#the-120-suite-on-azure-vms)
+ - [Memory of small sets](#memory-of-small-sets)
+ - [Memory of small hashes](#memory-of-small-hashes)
+@@ -128,6 +129,62 @@ such row. These are cloud VMs, so absolute numbers are lower than on the
+   <img src="../assets/benchmarks/1.3.0/migration-write-hold-light.png" alt="Slot migration: longest hold of client writes" width="720">
+ </picture>
+ 
++## What 1.3.0 changed
++
++Every gain in 1.3.0 that has a regression suite, with the values the suite recorded:
++[benchmarks/1.3.0/regressions/](../benchmarks/1.3.0/regressions/README.md) runs the 1.2.2
++release binary, the build under test and Redis 8.10.2 on the same VM, one server at a time,
++and `baseline.json` there holds every value below with its date, VM size and commit. The
++"suite" column is the folder that measures the row again (`run-all.sh`, in that README). All
++rows are from an Azure D4s_v5, except the three of `04-long-commands`, from a D8s_v5.
++
++| What was measured | 1.2.2 | 1.3.0 | Redis 8.10.2 | Suite |
++|---|---:|---:|---:|---|
++| `redis-cli` 7.0.15 `--cluster reshard` of 1,000 slots (183,100 keys; 3 masters, 3M keys) | 381.8 s | 25.3 s | 7.1 s | `13-cluster-reshard` (#294) |
++| Connections each other master received for 2,000 `FT.SEARCH` calls (3-master cluster) | 2,000 | 1 | n/a | `12-search-fanout` (#723) |
++| Connections the target received for 2,000 `MIGRATE`s | 2,000 | 1 | 1 | `11-migrate-conns` (#726) |
++| Stream memory, one field, 1M entries (`used_memory` an entry) | 158.4 B | 6.2 B | 13.1 B | `05-stream-memory` (#683) |
++| Stream memory, five fields with shared names, 200,000 entries | 478.4 B | 14.7 B | 26.2 B | `05-stream-memory` |
++| Stream memory, five fields with unique names | 478.4 B | 54.0 B | 75.4 B | `05-stream-memory` |
++| Stream memory, one field with a 200-byte value | 350.9 B | 216.5 B | 216.3 B | `05-stream-memory` |
++| Process RSS, 1M one-field stream entries | 195.8 MiB | 20.7 MiB | 25.4 MiB | `05-stream-memory` |
++| `XINFO CONSUMERS`, 200,000 pending over 50 consumers | 65.2 ms | 0.40 ms | 0.36 ms | `06-stream-consumers` (#637) |
++| `XADD` to a stream whose `XINFO CONSUMERS` is polled every 50 ms | 42,800/s | 117,400/s | 144,100/s | `06-stream-consumers` |
++| Full `SCAN 0 MATCH schedule:* COUNT 1000`, 2,002,000 keys | 1,672 ms | 406 ms | 571 ms | `01-scan-match` (#751) |
++| Full `SCAN 0 COUNT 1000`, same keys | 3,616 ms | 2,180 ms | 2,213 ms | `01-scan-match` |
++| Longest `PING` on another connection while 8M keys are loaded (Tokio) | 112.1 ms | 9.7 ms | 8.2 ms | `02-growth-ping` (#752) |
++| Longest `PING` while 17.5M keys with `EX` are loaded | 160.5 ms | 17.0 ms | 12.2 ms | `02-growth-ping`, `FULL=1` |
++| Longest `PING` on another connection during `KEYS` over 2M keys (Tokio) | 129.3 ms | 0.4 ms | 210.6 ms | `04-long-commands` (#754) |
++| Longest `PING` during `SCAN … COUNT 2000000` (Tokio) | 269.9 ms | 0.5 ms | 468.6 ms | `04-long-commands` |
++| Longest `PING` during `DEL` of a 3M-field hash (Tokio) | 130.6 ms | 0.8 ms | 340.4 ms | `04-long-commands` |
++| Another client's `PING` during a `SAVE` of 1.5M keys (Tokio, `--threads 1`) | 333.3 ms | 1.5 ms | 501.4 ms | `07-save-ping` (#605) |
++| RSS 1.5 s after `DEL` of a 3M-field hash | 196.4 MiB | 13.6 MiB | 75.8 MiB (19.5 after 15 s) | `03-give-back` (#753) |
++| RSS 1.5 s after `HDEL` of 1M fields | 74.1 MiB | 13.6 MiB | 39.3 MiB (13.6 after 15 s) | `03-give-back` |
++| `FT.INFO` of a 1,000-document index beside 5.4M other keys | 116.3 ms | 0.12 ms | not measured | `08-ft-info` (#590) |
++| `SET`s a second beside 4 clients polling `FT.INFO` | 113 | 47,430 | not measured | `08-ft-info` |
++| Vector set memory, 768 dimensions, 50,000 vectors, `Q8` (bytes a vector, with the HNSW graph) | 3,168 (stored f32) | 1,255 | 1,526 | `09-vector-sets` (#697, #710) |
++| The same, `BIN` | 3,168 (stored f32) | 551.9 | 854.2 | `09-vector-sets` |
++| `VSIM` queries a second, 768 dimensions, 10,000 vectors, `Q8` | 921 | 11,880 | 7,461 | `09-vector-sets` |
++| RedisVL 0.32.0 checks passed | 59 of 67 | 67 of 67 | 67 of 67 (8.10.3, [REPORT.md](../benchmarks/redisvl-compat/REPORT.md)) | `10-redisvl` (#767) |
++
++"n/a": Redis has no cluster-wide search to compare with. "Not measured": the suite does not
++run Redis for that row.
++
++What these gains cost, as the same suites and the pull requests recorded it:
++
++| Cost | 1.2.2 | 1.3.0 | Where |
++|---|---:|---:|---|
++| `XRANGE … COUNT 10` over five-field entries, requests a second | 89,960 | 86,380 | `05-stream-memory`, D4s_v5 |
++| `XRANGE` of one ID, requests a second | 485,400 | 443,300 | `05-stream-memory`, D4s_v5 |
++| Stream reads, instructions a command (callgrind): `XDEL`, `XRANGE … COUNT 1`, `XRANGE … COUNT 10` with one and five fields, `XREAD COUNT 10` | | +3.7%, +3.4%, +5.7%, +7.4%, +5.8% | [#683](https://github.com/kividbio/kividb/pull/683), Linux aarc
+```
+
 #### Recent Merged Pull Requests:
+- **PR #1236** (2026-12-21): AOF: the turn-over moves the log aside before the new log takes its name; a start stops on a new log without its old log (@murtazayusuf)
+- **PR #1235** (2026-12-21): Add a GitHub Action at the root: uses: kividbio/kividb@<ref> (@murtazayusuf)
+- **PR #1234** (2026-12-21): Tests: the chosen-slowly tests send their command on eight connections (@murtazayusuf)
+- **PR #1233** (2026-12-21): Capture large packed lists in parallel at chunk boundaries (@8000cabbage)
 - **PR #1232** (2026-12-17): Compat: the sidekiq-unique-jobs harness pins Sidekiq and requires examples to run (@murtazayusuf)
 - **PR #1231** (2026-12-17): Docs: Redis 8.12 is the version KiviDB behaves like; a parity page for its additions (@murtazayusuf)
-- **PR #1230** (2026-12-17): CI and docs: the compat, client-smoke and Sentinel jobs compare against Redis 8.12.2 (@murtazayusuf)
-- **PR #1228** (2026-12-17): Cluster: a master's own claims reach the hub in the order their epochs were read (@murtazayusuf)
-- **PR #1226** (2026-12-17): Tests: the election test waits for the new master to report the cluster as up (@murtazayusuf)
-- **PR #1224** (2026-12-17): Capture large hashes in parallel using the sorted set worker budget (@8000cabbage)
 
 ---
 
@@ -2140,37 +2221,45 @@ the whole suite are reported as not run.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Compat: the sidekiq-unique-jobs harness pins its gems and requires examples to r
+## X. AOF: the turn-over moves the log aside before the new log takes its name; a star
 
 **RULE**:
-When implementing operations in `benchmarks/ci/ruby.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kividbio/kividb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kividbio/kividb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `213de5f5`: Compat: the sidekiq-unique-jobs harness pins its gems and requires examples to run. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9301aa8d`: AOF: the turn-over moves the log aside before the new log takes its name; a start stops on a new log without its old log. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `benchmarks/ci/ruby.sh`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-#   ruby_setup DIR REPO TAG [LOCK]  clone REPO at TAG into DIR/src, add rspec_junit_formatter to its
-#                             Gemfile, copy LOCK (a Gemfile.lock) in when given, bundle install into DIR/bundle
-  local dir=$1 repo=$2 tag=$3 lock=${4:-}
-  # A lock file given as the 4th argument fixes every gem's version (the checkout has none).
-  if [ -n "$lock" ]; then cp "$lock" "$dir/src/Gemfile.lock"; fi
+- **A checkpoint's turn-over moves the log aside, and syncs the directory, before
+  the new log takes its name.** The checkpoint writes and syncs the new log, moves
+  `appendonly.aof` to `appendonly.aof.prev` and syncs the directory before writes are
+  held; the writer goes on appending to the same file. At the turn-over the new log
+  takes the name `appendonly.aof` (one rename with the log locked, in place of
+  two), and the directory is synced before any of its writes is reported synced. A
+  power failure at any step leaves every log the dataset on disk goes on from under
+  `appendonly.aof`, `appendonly.aof.prev` or `appendonly.aof.rewrite.tmp`. A
+  checkpoint that fails before its turn-over gives the log its name back; if it
+  cannot, writes go on to `appendonly.aof.prev`, `aof_current_size` reads it, and the
+  next checkpoint turns the log over from there. From the move to the turn-over the
+  log is `appendonly.aof.prev` only: a copy of the data directory made then must take
+  it with `dump.kdb`. One more directory sync per checkpoint, made with nothing held;
+  the write path is unchanged. The files are those 1.3.0 writes and reads.
+- **A start with the AOF on stops on a checkp
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-#   ruby_setup DIR REPO TAG   clone REPO at TAG into DIR/src, add rspec_junit_formatter to its
-#                             Gemfile, bundle install into DIR/bundle
-  local dir=$1 repo=$2 tag=$3
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `213de5f5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9301aa8d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
