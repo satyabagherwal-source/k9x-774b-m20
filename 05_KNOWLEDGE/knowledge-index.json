@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-21T15:41:03.650Z",
+  "last_updated": "2026-12-21T15:58:01.285Z",
   "total_verified_learnings": 9378,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39197,
+  "total_items": 39203,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -244011,8 +244011,8 @@
       "slug": "trinodb-trino",
       "platform": "github",
       "source_url": "https://github.com/trinodb/trino",
-      "source_version": "3f124192",
-      "content_hash": "1f1fd21e1e8c3c76ece1a1c598eb0557b3236dbfe459c709ccd9616820b43c5a",
+      "source_version": "56789880",
+      "content_hash": "abf0ebabc7a7f9f300f877361e148d1bbbed8338bf10ba3340986e8e6d9dae25",
       "dossier_path": "07_PROJECT_LEARNING/trinodb-trino-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/trinodb-trino-learnings.md",
       "promoted_rules": [
@@ -244180,6 +244180,11 @@
           "number": 15097,
           "title": "Avoid C2 crash in vectorized block serde",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15286,
+          "title": "Count built blocks in transformed page size",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -244187,7 +244192,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T06:49:15.789Z",
+      "verified_at": "2026-12-21T15:57:47.964Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -244229,10 +244234,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trinodb-trino-architecture-intelligence-trinodb-trino-core-invariants.md",
       "title": "Architecture Intelligence: trinodb/trino Core Invariants",
       "repository": "trinodb/trino",
-      "source_version": "3f124192",
-      "content_hash": "1073a2811cd037b4d14eee4eb18f4fbc5f0fb98a152ca10d1e61543814c2fb58",
+      "source_version": "56789880",
+      "content_hash": "712b582cf0b35ff071696ecb8ec87b56776c1e41408eba5a1c161b370b666e6e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T06:49:17.259Z"
+      "persisted_at": "2026-12-21T15:57:49.447Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-trinodb-trino": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-trinodb-trino",
@@ -244241,10 +244246,10 @@
       "relative_path": "08_VERIFICATION/trinodb-trino-verification-protocol-empirical-defect-shield-for-trinodb-trino.md",
       "title": "Verification Protocol: Empirical Defect Shield for trinodb/trino",
       "repository": "trinodb/trino",
-      "source_version": "3f124192",
-      "content_hash": "befdfb50475a37ccb89375fc95790e8297cbddfdc2d14bf290ed275d14b6f1d8",
+      "source_version": "56789880",
+      "content_hash": "7971d67ae7fa9b4d435bba7fee626df2ef08f24991ef8443950538a77b32f791",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T06:49:17.752Z"
+      "persisted_at": "2026-12-21T15:57:49.928Z"
     },
     "candidate_directive-semantic-preserve-catch-and-var-binding-identities": {
       "item_id": "candidate_directive-semantic-preserve-catch-and-var-binding-identities",
@@ -260425,8 +260430,8 @@
       "slug": "1jehuang-jcode",
       "platform": "github",
       "source_url": "https://github.com/1jehuang/jcode",
-      "source_version": "c7eee1bd",
-      "content_hash": "b092e04f5c73251b8e4f5dacb167914fd49f03b4fcf6f002a9db16f7456935c1",
+      "source_version": "d6a999f7",
+      "content_hash": "b51bcbe7d6ed3e3ae642d2c1180373288290cad2435d9fb847e45d74a63ab431",
       "dossier_path": "07_PROJECT_LEARNING/1jehuang-jcode-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/1jehuang-jcode-learnings.md",
       "promoted_rules": [
@@ -260564,6 +260569,11 @@
           "number": 15054,
           "title": "send one complete hosted input before tool execution",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15284,
+          "title": "Fit search, shell, read, desktop and todo guidance within tool token caps",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -260571,7 +260581,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T22:44:56.242Z",
+      "verified_at": "2026-12-21T15:57:34.440Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -260625,10 +260635,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/1jehuang-jcode-agent-contract-1jehuang-jcode-autonomous-specialist-persona.md",
       "title": "Agent Contract: 1jehuang/jcode Autonomous Specialist Persona",
       "repository": "1jehuang/jcode",
-      "source_version": "c7eee1bd",
-      "content_hash": "5dba4c32df0b77288acee8e9cedfdf493a3872d8beb3ac4869cd4923cdd16e41",
+      "source_version": "d6a999f7",
+      "content_hash": "b10bc6822dedc1c7266477ec973b676d94ce3f83b49a5ed97e21af457918b203",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T22:44:58.285Z"
+      "persisted_at": "2026-12-21T15:57:36.393Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-1jehuang-jcode": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-1jehuang-jcode",
@@ -260725,9 +260735,9 @@
       "title": "Agent Contract: 1jehuang-jcode-learnings Autonomous Specialist Persona",
       "repository": "1jehuang-jcode-learnings",
       "source_version": "HEAD",
-      "content_hash": "9bbd3379e417830eccd577445f7da8b3793ff321ad1189174dd03ea5c38ea980",
+      "content_hash": "1ea1ed623264551f0b29e7d947f7509a46834daeacec0da5c256dfac04982f47",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T22:45:16.130Z"
+      "persisted_at": "2026-12-21T15:57:55.740Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-1jehuang-jcode-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-1jehuang-jcode-learnings",
@@ -260737,9 +260747,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for 1jehuang-jcode-learnings",
       "repository": "1jehuang-jcode-learnings",
       "source_version": "HEAD",
-      "content_hash": "59f5a14597bc9fb95e6e8f957eac75c334cedbdfdd6b91ed2bf18b5e440feda8",
+      "content_hash": "4e35f13c0462e67b62d39097ca84cbbefb6578f8112d13070f334b2d1295bd71",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T22:45:16.475Z"
+      "persisted_at": "2026-12-21T15:57:56.092Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-openmoss-team-moss-image-sft-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-openmoss-team-moss-image-sft-learnings-core-i",
@@ -272071,9 +272081,9 @@
       "title": "Architecture Intelligence: trinodb-trino-learnings Core Invariants",
       "repository": "trinodb-trino-learnings",
       "source_version": "HEAD",
-      "content_hash": "ee9d9dbabd83f23479efb05d02fc95bbc171ed34de3afd639477b93b6eba714c",
+      "content_hash": "37be6a1f3cf97c61653b81f8ec6e0d3264ac39be04118393c506976b53538efb",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T06:49:23.387Z"
+      "persisted_at": "2026-12-21T15:58:00.891Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-trinodb-trino-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-trinodb-trino-learnings",
@@ -272083,9 +272093,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for trinodb-trino-learnings",
       "repository": "trinodb-trino-learnings",
       "source_version": "HEAD",
-      "content_hash": "22d979b3ee0146cf0bcc1dec85d5e046fb8ad9923d92dd3da8ac5bebbbb60e64",
+      "content_hash": "aea4485bae8989325f0352cb9cfdbb7c910834176149ae1371fc9ec45fe53821",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T06:49:23.810Z"
+      "persisted_at": "2026-12-21T15:58:01.285Z"
     },
     "learn-github-adobe-structured-data-validator": {
       "learning_id": "learn-github-adobe-structured-data-validator",
@@ -285456,10 +285466,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-1jehuang-jcode-technical-construction-intelligence-1jehuang-jcode-core-invariant.md",
       "title": "Technical Construction Intelligence: 1jehuang/jcode Core Invariants",
       "repository": "1jehuang/jcode",
-      "source_version": "c7eee1bd",
-      "content_hash": "1bdb6c14914888009515e56f46320cca15d4627915c64477a4c77eb276f796bd",
+      "source_version": "d6a999f7",
+      "content_hash": "78c44c64cd7fb0fcc840b05e9d119ce001c234c6b67aa1fcd4071e55b157abe3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T22:44:57.796Z"
+      "persisted_at": "2026-12-21T15:57:35.949Z"
     },
     "learn-github-rdfjs-n3-js": {
       "learning_id": "learn-github-rdfjs-n3-js",
@@ -285655,9 +285665,9 @@
       "title": "Technical Construction Intelligence: 1jehuang-jcode-learnings Core Invariants",
       "repository": "1jehuang-jcode-learnings",
       "source_version": "HEAD",
-      "content_hash": "a7397bb671e52d3869b6e7b20c40a345a29b887570b9f5410d1c4ce7eac785f2",
+      "content_hash": "5769764da8f0d529bca10403bb002332dcc4752aba1577224ea69ab2e698ec95",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T22:45:15.743Z"
+      "persisted_at": "2026-12-21T15:57:55.344Z"
     },
     "candidate_directive-deps-dev-bump-the-minor-group-with-3-updates": {
       "item_id": "candidate_directive-deps-dev-bump-the-minor-group-with-3-updates",
@@ -287060,8 +287070,8 @@
       "slug": "scrapinghub-dateparser",
       "platform": "github",
       "source_url": "https://github.com/scrapinghub/dateparser",
-      "source_version": "07608423",
-      "content_hash": "bd4dce61626f58fa8c2a4db6571518bfa81235d6ed9e2b90bf2191575bd2bc85",
+      "source_version": "c4e5955e",
+      "content_hash": "b2bbfb1d5641b2719dfb87e5864cd17f0a86b446460f3e9021152cb98c4a0c1c",
       "dossier_path": "07_PROJECT_LEARNING/scrapinghub-dateparser-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/scrapinghub-dateparser-learnings.md",
       "promoted_rules": [
@@ -287089,6 +287099,11 @@
           "number": 14218,
           "title": "Revert \"Find a date after a comma that follows a word like “day”\"",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15285,
+          "title": "Build with hatchling and publish to PyPI when a version tag is pushed",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -287096,7 +287111,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T20:24:30.297Z",
+      "verified_at": "2026-12-21T15:57:37.272Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -287150,10 +287165,10 @@
       "relative_path": "08_VERIFICATION/scrapinghub-dateparser-verification-protocol-empirical-defect-shield-for-scrapin.md",
       "title": "Verification Protocol: Empirical Defect Shield for scrapinghub/dateparser",
       "repository": "scrapinghub/dateparser",
-      "source_version": "07608423",
-      "content_hash": "abb6516a0c5b359f5e16e6f312b809a7751e8b1970f939e09c01c5208fb7fa80",
+      "source_version": "c4e5955e",
+      "content_hash": "074aaed8e52f5093ad92201cdb34baa984436cdc9c1d351f84562af53c513d35",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T20:24:32.098Z"
+      "persisted_at": "2026-12-21T15:57:39.238Z"
     },
     "learn-github-signerlabs-klee": {
       "learning_id": "learn-github-signerlabs-klee",
@@ -287336,9 +287351,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for scrapinghub-dateparser-learnings",
       "repository": "scrapinghub-dateparser-learnings",
       "source_version": "HEAD",
-      "content_hash": "7190a67ac4dab013f470b70a97e1ebd03dc75f07d2314af0453ff18afbb79e1b",
+      "content_hash": "ad2a5063cf4a3ad6344dfa421e205a7472f0e7025b84b7b44f49c7c1677945ed",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T20:24:46.834Z"
+      "persisted_at": "2026-12-21T15:57:58.710Z"
     },
     "candidate_directive-docs-banner-linking-to-klee-for-mac-chinese-readme": {
       "item_id": "candidate_directive-docs-banner-linking-to-klee-for-mac-chinese-readme",
@@ -423967,10 +423982,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-scrapinghub-dateparser-technical-construction-intelligence-scrapinghub-dateparse.md",
       "title": "Technical Construction Intelligence: scrapinghub/dateparser Core Invariants",
       "repository": "scrapinghub/dateparser",
-      "source_version": "07608423",
-      "content_hash": "df980f80a322cb524be4e012ef3e52fb630876d7af86aa05e36b90a4e749749e",
+      "source_version": "c4e5955e",
+      "content_hash": "cedc00b7f78199846bb44e07ae7580abee7cbd2f41784c2ebf130f869c54ba40",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T20:24:31.746Z"
+      "persisted_at": "2026-12-21T15:57:38.735Z"
     },
     "rule-11937": {
       "learning_id": "rule-11937",
@@ -424058,9 +424073,9 @@
       "title": "Technical Construction Intelligence: scrapinghub-dateparser-learnings Core Invariants",
       "repository": "scrapinghub-dateparser-learnings",
       "source_version": "HEAD",
-      "content_hash": "9d3fb514c8a7717974162a6f1522edb64c39f9c5bb223cbf82ac25146ffd7aa4",
+      "content_hash": "c0503cda4f576db5d557bb441bc0e534ce24901d8ddb15f0554f3f54df60811b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T20:24:46.506Z"
+      "persisted_at": "2026-12-21T15:57:58.319Z"
     },
     "candidate_directive-docker-drop-shell-from-distroless-images": {
       "item_id": "candidate_directive-docker-drop-shell-from-distroless-images",
@@ -550679,6 +550694,84 @@
       "content_hash": "aeeccc84cb9b0c2582ac22f0d580b8f3a85d705eafbbf01ad18f6644c6789d08",
       "domain_letter": "G",
       "persisted_at": "2026-12-21T15:41:01.368Z"
+    },
+    "rule-15284": {
+      "learning_id": "rule-15284",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15284,
+      "title": "Fit search, shell, read, desktop and todo guidance within tool token caps",
+      "source_url": "https://github.com/1jehuang/jcode",
+      "source_version": "d6a999f7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T15:57:34.440Z"
+    },
+    "candidate_directive-fit-search-shell-read-desktop-and-todo-guidance-within-tool-token-caps": {
+      "item_id": "candidate_directive-fit-search-shell-read-desktop-and-todo-guidance-within-tool-token-caps",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-L7WH-fit-search-shell-read-desktop-and-todo-guidance-within-tool-token-caps.md",
+      "title": "Fit search, shell, read, desktop and todo guidance within tool token caps",
+      "repository": "1jehuang-jcode-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7e103dd23ec380425046d8d22c333df391f25a4436b79c6ce53d7b44431d47c1",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-21T15:57:54.883Z"
+    },
+    "rule-15285": {
+      "learning_id": "rule-15285",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15285,
+      "title": "Build with hatchling and publish to PyPI when a version tag is pushed",
+      "source_url": "https://github.com/scrapinghub/dateparser",
+      "source_version": "c4e5955e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T15:57:37.272Z"
+    },
+    "candidate_directive-build-with-hatchling-and-publish-to-pypi-when-a-version-tag-is-pushed": {
+      "item_id": "candidate_directive-build-with-hatchling-and-publish-to-pypi-when-a-version-tag-is-pushed",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LA79-build-with-hatchling-and-publish-to-pypi-when-a-version-tag-is-pushed.md",
+      "title": "Build with hatchling and publish to PyPI when a version tag is pushed",
+      "repository": "scrapinghub-dateparser-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fff1c478010d693b26c8dbd0b3413105d8302619b966df120dfcbf74cc792678",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-21T15:57:57.862Z"
+    },
+    "rule-15286": {
+      "learning_id": "rule-15286",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15286,
+      "title": "Count built blocks in transformed page size",
+      "source_url": "https://github.com/trinodb/trino",
+      "source_version": "56789880",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T15:57:47.964Z"
+    },
+    "candidate_directive-count-built-blocks-in-transformed-page-size": {
+      "item_id": "candidate_directive-count-built-blocks-in-transformed-page-size",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LC6O-count-built-blocks-in-transformed-page-size.md",
+      "title": "Count built blocks in transformed page size",
+      "repository": "trinodb-trino-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4113d0329de976d50d8c21a30c2ad3aca0917dab8d67ebfcc654cc9535e2a8b4",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-21T15:58:00.433Z"
     }
   },
   "ai-builder-brain": {

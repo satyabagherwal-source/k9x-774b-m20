@@ -20774,3 +20774,6 @@
 | `CYCLE-20261221-8FOQ` | `2026-12-21T15:19:58.826Z` | `apple/foundationdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 7286` | Yes (`88a1127d...`) |
 | `CYCLE-20261221-ZBD4` | `2026-12-21T15:40:52.936Z` | `arangodb/arangodb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15283` | Yes (`9e796f01...`) |
 | `CYCLE-20261221-ZBEL` | `2026-12-21T15:40:52.989Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15283` | Yes (`6f1febcc...`) |
+| `CYCLE-20261221-KSI3` | `2026-12-21T15:57:34.923Z` | `1jehuang/jcode` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15284` | Yes (`b51bcbe7...`) |
+| `CYCLE-20261221-KUON` | `2026-12-21T15:57:37.751Z` | `scrapinghub/dateparser` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15285` | Yes (`b2bbfb1d...`) |
+| `CYCLE-20261221-L2XL` | `2026-12-21T15:57:48.441Z` | `trinodb/trino` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15286` | Yes (`abf0ebab...`) |

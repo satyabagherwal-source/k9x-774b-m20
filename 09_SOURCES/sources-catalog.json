@@ -3613,10 +3613,10 @@
     "repository": "1jehuang/jcode",
     "platform": "github",
     "sourceUrl": "https://github.com/1jehuang/jcode",
-    "sourceVersion": "c7eee1bd",
+    "sourceVersion": "d6a999f7",
     "license": "MIT",
-    "contentHash": "b092e04f5c73251b8e4f5dacb167914fd49f03b4fcf6f002a9db16f7456935c1",
-    "lastHarvestedAt": "2026-12-19T22:44:56.790Z",
+    "contentHash": "b51bcbe7d6ed3e3ae642d2c1180373288290cad2435d9fb847e45d74a63ab431",
+    "lastHarvestedAt": "2026-12-21T15:57:34.932Z",
     "learningId": "learn-github-1jehuang-jcode"
   },
   "wix-detox": {
@@ -5073,10 +5073,10 @@
     "repository": "trinodb/trino",
     "platform": "github",
     "sourceUrl": "https://github.com/trinodb/trino",
-    "sourceVersion": "3f124192",
+    "sourceVersion": "56789880",
     "license": "Apache-2.0",
-    "contentHash": "1f1fd21e1e8c3c76ece1a1c598eb0557b3236dbfe459c709ccd9616820b43c5a",
-    "lastHarvestedAt": "2026-12-20T06:49:16.348Z",
+    "contentHash": "abf0ebabc7a7f9f300f877361e148d1bbbed8338bf10ba3340986e8e6d9dae25",
+    "lastHarvestedAt": "2026-12-21T15:57:48.447Z",
     "learningId": "learn-github-trinodb-trino"
   },
   "pinterest-gestalt": {
@@ -9923,10 +9923,10 @@
     "repository": "scrapinghub/dateparser",
     "platform": "github",
     "sourceUrl": "https://github.com/scrapinghub/dateparser",
-    "sourceVersion": "07608423",
+    "sourceVersion": "c4e5955e",
     "license": "BSD-3-Clause",
-    "contentHash": "bd4dce61626f58fa8c2a4db6571518bfa81235d6ed9e2b90bf2191575bd2bc85",
-    "lastHarvestedAt": "2026-12-15T20:24:30.850Z",
+    "contentHash": "b2bbfb1d5641b2719dfb87e5864cd17f0a86b446460f3e9021152cb98c4a0c1c",
+    "lastHarvestedAt": "2026-12-21T15:57:37.757Z",
     "learningId": "learn-github-scrapinghub-dateparser"
   },
   "google-closure-compiler": {

@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-21T15:40:56.899Z",
-    "lastVerified": "2026-12-21T15:40:56.899Z",
+    "lastChecked": "2026-12-21T15:57:52.820Z",
+    "lastVerified": "2026-12-21T15:57:52.820Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -243,9 +243,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-21T14:45:55.790Z",
+    "lastChecked": "2026-12-21T15:57:43.921Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-21T14:45:55.790Z"
+    "lastVerified": "2026-12-21T15:57:43.921Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -2312,8 +2312,8 @@
     "officialUrl": "https://github.com/mitmproxy/mitmproxy",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-21T06:56:40.726Z",
-    "lastVerified": "2026-12-21T06:56:40.726Z",
+    "lastChecked": "2026-12-21T15:57:39.315Z",
+    "lastVerified": "2026-12-21T15:57:39.315Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-mitmproxy-mitmproxy",
@@ -2668,14 +2668,14 @@
     "officialUrl": "https://github.com/1jehuang/jcode",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-19T22:44:54.397Z",
-    "lastVerified": "2026-12-19T22:44:54.397Z",
+    "lastChecked": "2026-12-21T15:57:32.570Z",
+    "lastVerified": "2026-12-21T15:57:32.570Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-1jehuang-jcode",
-    "contentHash": "b092e04f5c73251b8e4f5dacb167914fd49f03b4fcf6f002a9db16f7456935c1",
+    "contentHash": "b51bcbe7d6ed3e3ae642d2c1180373288290cad2435d9fb847e45d74a63ab431",
     "promotedRulesCount": 1,
-    "recentFixesCount": 8,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3334,9 +3334,9 @@
   "aliyuncontainerservice-pouch": {
     "name": "pouch",
     "officialUrl": "https://github.com/AliyunContainerService/pouch",
-    "lastChecked": "2026-12-20T10:12:25.829Z",
+    "lastChecked": "2026-12-21T15:57:37.240Z",
     "revisionIdentifier": "ba854f2d",
-    "lastVerified": "2026-12-20T10:12:25.829Z"
+    "lastVerified": "2026-12-21T15:57:37.240Z"
   },
   "vearch-vearch": {
     "name": "vearch",
@@ -5929,14 +5929,14 @@
     "officialUrl": "https://github.com/trinodb/trino",
     "sourceType": "github",
     "technology": "Java",
-    "lastChecked": "2026-12-20T06:49:14.249Z",
-    "lastVerified": "2026-12-20T06:49:14.249Z",
+    "lastChecked": "2026-12-21T15:57:46.299Z",
+    "lastVerified": "2026-12-21T15:57:46.299Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-trinodb-trino",
-    "contentHash": "1f1fd21e1e8c3c76ece1a1c598eb0557b3236dbfe459c709ccd9616820b43c5a",
+    "contentHash": "abf0ebabc7a7f9f300f877361e148d1bbbed8338bf10ba3340986e8e6d9dae25",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 6,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -9672,12 +9672,12 @@
     "lastVerified": "2026-12-20T12:16:35.684Z"
   },
   "mohamedrejeb-calf": {
-    "name": "MohamedRejeb/Calf",
+    "name": "Calf",
     "officialUrl": "https://github.com/MohamedRejeb/Calf",
     "sourceType": "github",
     "technology": "Kotlin",
-    "lastChecked": "2026-12-18T03:37:25.918Z",
-    "lastVerified": "2026-12-18T03:37:25.918Z",
+    "lastChecked": "2026-12-21T15:57:33.913Z",
+    "lastVerified": "2026-12-21T15:57:33.913Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-mohamedrejeb-calf",
@@ -9686,7 +9686,8 @@
     "recentFixesCount": 8,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "549cf072"
   },
   "anonymousaak-seo-skills": {
     "name": "seo-skills",
@@ -11610,14 +11611,14 @@
     "officialUrl": "https://github.com/scrapinghub/dateparser",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-15T20:24:28.548Z",
-    "lastVerified": "2026-12-15T20:24:28.548Z",
+    "lastChecked": "2026-12-21T15:57:35.206Z",
+    "lastVerified": "2026-12-21T15:57:35.206Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-scrapinghub-dateparser",
-    "contentHash": "bd4dce61626f58fa8c2a4db6571518bfa81235d6ed9e2b90bf2191575bd2bc85",
+    "contentHash": "b2bbfb1d5641b2719dfb87e5864cd17f0a86b446460f3e9021152cb98c4a0c1c",
     "promotedRulesCount": 1,
-    "recentFixesCount": 6,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

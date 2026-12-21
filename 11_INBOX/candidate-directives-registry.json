@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T15:41:03.014Z",
+  "last_updated": "2026-12-21T15:58:00.433Z",
   "directives": [
     {
       "id": "CD-001",
@@ -175853,6 +175853,66 @@
       "source_repo": "zoontek-react-native-permissions",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-AEE67D-docs-fix-typos-in-readme.md",
+      "staged_date": "2026-12-21"
+    },
+    {
+      "id": "CD-L7WH",
+      "directive_title": "Fit search, shell, read, desktop and todo guidance within tool token caps",
+      "source_repo": "1jehuang-jcode-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-L7WH-fit-search-shell-read-desktop-and-todo-guidance-within-tool-token-caps.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-21",
+      "domain_letter": "J"
+    },
+    {
+      "id": "CD-LA79",
+      "directive_title": "Build with hatchling and publish to PyPI when a version tag is pushed",
+      "source_repo": "scrapinghub-dateparser-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-LA79-build-with-hatchling-and-publish-to-pypi-when-a-version-tag-is-pushed.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-21",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-LC6O",
+      "directive_title": "Count built blocks in transformed page size",
+      "source_repo": "trinodb-trino-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-LC6O-count-built-blocks-in-transformed-page-size.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-21",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-6E6B3A",
+      "directive_title": "Fit search, shell, read, desktop and todo guidance within tool token caps",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "1jehuang-jcode",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-6E6B3A-fit-search-shell-read-desktop-and-todo-g.md",
+      "staged_date": "2026-12-21"
+    },
+    {
+      "id": "CD-REV-A0D0D7",
+      "directive_title": "Build with hatchling and publish to PyPI when a version tag is pushed",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "scrapinghub-dateparser",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-A0D0D7-build-with-hatchling-and-publish-to-pypi.md",
+      "staged_date": "2026-12-21"
+    },
+    {
+      "id": "CD-REV-1FE6CE",
+      "directive_title": "Count built blocks in transformed page size",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "trinodb-trino",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-1FE6CE-count-built-blocks-in-transformed-page-s.md",
       "staged_date": "2026-12-21"
     }
   ]

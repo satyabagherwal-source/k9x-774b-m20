@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-21T15:41:03.353Z",
+  "last_updated": "2026-12-21T15:58:00.891Z",
   "total_records": 4568,
   "domains": {
     "A": {
@@ -18826,8 +18826,8 @@
       "title": "Architecture Intelligence: trinodb/trino Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trinodb-trino-architecture-intelligence-trinodb-trino-core-invariants.md",
       "repository": "trinodb/trino",
-      "content_hash": "1073a2811cd037b4d14eee4eb18f4fbc5f0fb98a152ca10d1e61543814c2fb58",
-      "created_at": "2026-12-20T06:49:17.259Z"
+      "content_hash": "712b582cf0b35ff071696ecb8ec87b56776c1e41408eba5a1c161b370b666e6e",
+      "created_at": "2026-12-21T15:57:49.447Z"
     },
     "domain_intelligence-architecture-intelligence-oxc-project-oxc-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-oxc-project-oxc-learnings-core-invariants",
@@ -25508,8 +25508,8 @@
       "title": "Architecture Intelligence: trinodb-trino-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trinodb-trino-learnings-architecture-intelligence-trinodb-trino-learnings-core-i.md",
       "repository": "trinodb-trino-learnings",
-      "content_hash": "ee9d9dbabd83f23479efb05d02fc95bbc171ed34de3afd639477b93b6eba714c",
-      "created_at": "2026-12-20T06:49:23.387Z"
+      "content_hash": "37be6a1f3cf97c61653b81f8ec6e0d3264ac39be04118393c506976b53538efb",
+      "created_at": "2026-12-21T15:58:00.891Z"
     },
     "domain_intelligence-content-information-intelligence-adobe-structured-data-validator-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-adobe-structured-data-validator-core-invariants",
@@ -27579,8 +27579,8 @@
       "title": "Technical Construction Intelligence: 1jehuang/jcode Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-1jehuang-jcode-technical-construction-intelligence-1jehuang-jcode-core-invariant.md",
       "repository": "1jehuang/jcode",
-      "content_hash": "1bdb6c14914888009515e56f46320cca15d4627915c64477a4c77eb276f796bd",
-      "created_at": "2026-12-19T22:44:57.796Z"
+      "content_hash": "78c44c64cd7fb0fcc840b05e9d119ce001c234c6b67aa1fcd4071e55b157abe3",
+      "created_at": "2026-12-21T15:57:35.949Z"
     },
     "domain_intelligence-quality-verification-intelligence-rdfjs-n3-js-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-rdfjs-n3-js-core-invariants",
@@ -27648,8 +27648,8 @@
       "title": "Technical Construction Intelligence: 1jehuang-jcode-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-1jehuang-jcode-learnings-technical-construction-intelligence-1jehuang-jcode-lear.md",
       "repository": "1jehuang-jcode-learnings",
-      "content_hash": "a7397bb671e52d3869b6e7b20c40a345a29b887570b9f5410d1c4ce7eac785f2",
-      "created_at": "2026-12-19T22:45:15.743Z"
+      "content_hash": "5769764da8f0d529bca10403bb002332dcc4752aba1577224ea69ab2e698ec95",
+      "created_at": "2026-12-21T15:57:55.344Z"
     },
     "domain_intelligence-quality-verification-intelligence-rdfjs-n3-js-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-rdfjs-n3-js-learnings-core-invariants",
@@ -56624,8 +56624,8 @@
       "title": "Technical Construction Intelligence: scrapinghub/dateparser Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-scrapinghub-dateparser-technical-construction-intelligence-scrapinghub-dateparse.md",
       "repository": "scrapinghub/dateparser",
-      "content_hash": "df980f80a322cb524be4e012ef3e52fb630876d7af86aa05e36b90a4e749749e",
-      "created_at": "2026-12-15T20:24:31.746Z"
+      "content_hash": "cedc00b7f78199846bb44e07ae7580abee7cbd2f41784c2ebf130f869c54ba40",
+      "created_at": "2026-12-21T15:57:38.735Z"
     },
     "domain_intelligence-technical-construction-intelligence-scrapinghub-dateparser-learnings-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-scrapinghub-dateparser-learnings-core-invari",
@@ -56633,8 +56633,8 @@
       "title": "Technical Construction Intelligence: scrapinghub-dateparser-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-scrapinghub-dateparser-learnings-technical-construction-intelligence-scrapinghub.md",
       "repository": "scrapinghub-dateparser-learnings",
-      "content_hash": "9d3fb514c8a7717974162a6f1522edb64c39f9c5bb223cbf82ac25146ffd7aa4",
-      "created_at": "2026-12-15T20:24:46.506Z"
+      "content_hash": "c0503cda4f576db5d557bb441bc0e534ce24901d8ddb15f0554f3f54df60811b",
+      "created_at": "2026-12-21T15:57:58.319Z"
     },
     "DOM-K-6331D64D": {
       "record_id": "DOM-K-6331D64D",

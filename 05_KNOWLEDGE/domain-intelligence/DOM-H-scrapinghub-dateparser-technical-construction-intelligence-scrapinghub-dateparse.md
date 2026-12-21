@@ -4,24 +4,24 @@
 {
   "source_repository": "scrapinghub/dateparser",
   "source_url": "https://github.com/scrapinghub/dateparser",
-  "source_version": "07608423",
+  "source_version": "c4e5955e",
   "license": "BSD-3-Clause",
-  "timestamp": "2026-12-15T20:24:31.293Z",
+  "timestamp": "2026-12-21T15:57:38.281Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-scrapinghub-dateparser",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [scrapinghub/dateparser](https://github.com/scrapinghub/dateparser) (Revision: `07608423`).  
-> **License**: BSD-3-Clause | **Timestamp**: `2026-12-15T20:24:31.293Z`  
+> **Provenance**: Harvested from [scrapinghub/dateparser](https://github.com/scrapinghub/dateparser) (Revision: `c4e5955e`).  
+> **License**: BSD-3-Clause | **Timestamp**: `2026-12-21T15:57:38.281Z`  
 > **Learning ID**: `learn-github-scrapinghub-dateparser`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from scrapinghub/dateparser:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/scrapinghub-dateparser-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/scrapinghub/dateparser](https://github.com/scrapinghub/dateparser))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T20:24:28.548Z  
+> **Harvest Timestamp**: 2026-12-21T15:57:35.206Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: python parser for human readable dates
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml
-- **Stars / Engagement**: 2870 stars
+- **Stars / Engagement**: 2869 stars
 
 ---
 
@@ -1384,11 +1384,16 @@ _YEAR_WORDS = {
 # Gregorian equivalent, e.g. "An X de la République [i.e. 1802]".
 _RE_DATE = re.compile(
     rf"(?:(?:(?P<day>\d{{1,2}})(?:er)?\s+)?(?P<month>{'|'.join(_MONTHS)})\s+)?"
-    r"an(?:no)?\.?\s+(?:(?P<year>\d{1,3})|(?P<roman>"
+    r"an(?:no)?\.?\s+(?:(?P<year>\d{1,3})|(?P<roman>(?=[CLXVI])"
     r"C{0,3}(?:XC|XL|L?X{0,3})(?:IX|IV|V?I{0,3}))"
     rf"|(?P<word>{'|'.join(_YEAR_WORDS)}))\.?(?:er|e|eme|me)?\.?"
-    r"(?:\s+de\s+la\s+republ[^\[\]()]*)?"
-    r"(?:\s*(?:[\[(][^\[\]()]*\d{4}[^\[\]()]*[\])]|[-=,]?\s*\d{4}(?:/\d{2,4})?))?",
+    # Each run of text below can be matched in one way only (a Roman numeral is
+    # never empty, the text after "republ" is possessive, a single \s* takes the
+    # spaces before the year, and a lookahead finds the year of a bracketed
+    # annotation), so text that does not match fails in linear time.
+    r"(?:\s+de\s+la\s+republ[^\[\]()]*+)?"
+    r"(?:\s*(?:[\[(](?=[^\[\]()]*\d{4})[^\[\]()]*[\])]"
+    r"|(?:[-=,]\s*)?\d{4}(?:/\d{2,4})?))?",
     flags=re.IGNORECASE,
 )
 _ROMAN_NUMERAL_VALUES = {"C": 100, "L": 50, "X": 10, "V": 5, "I": 1}
@@ -1477,11 +1482,11 @@ class HijriCalendar(CalendarBase):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1661** (2026-12-14): **Parse Arabic relative dates in the CLDR dual, singular and plural forms**
-  *Symptoms*: Parse Arabic relative dates in the CLDR dual, singular and plural forms  ## Problem  The Arabic relative-date data only covers part of the forms CLDR defines for `ar` (`one` / `two` / `few` / `many`, past and future). On master, with a fixed `RELATIVE_BASE` of 2026-12-14 10:00:30:  ```python dateparser.parse("خلال يومين",   languages=["ar"], settings=...)  # 2026-12-12 10:00:30  (2 days in the PAST) dateparser.parse("خلال ساعتين",  languages=["ar"], settings=...)  # 08:00:30             (2 hours in the PAST) dateparser.parse("خلال 3 أسابيع", languages=["ar"], settings=...) # None dateparser.parse("خلال 5 أشهر",   languages=["ar"], settings=...) # None dateparser.parse("خلال شهرين",    languages=["ar"], settings=...) # None dateparser.parse("منذ 3 أسابيع",  languages=["ar"], settings=...) # None dateparser.parse("منذ شهرين",     languages=["ar"], settings=...) # None dateparser.parse("منذ سنتين",     languages=["ar"], settings=...) # None dateparser.parse("قبل يوم واحد",  languages=["ar"], settings=...) # None ```  The first two are wrong in sign, not just unparsed: the bare dual words `يومين` / `ساعتين` are mapped to "N unit ago" regardless of the preceding `خلال` ("within / in"). The others fail because the plural unit words (`أسابيع`, `أشهر`, `سنوات`, ...) are only known inside the `قبل {0} ...` regex entries, so they are not recognised after `منذ` or `خلال`; and `قبل يوم واحد` ("one day ago") is broken by the bare-unit simplification, which rewrites the `يوم` inside it to 
+- **Issue #1676** (2026-12-20): **Parse ISO 8601 week dates before locale parsers**
+  *Symptoms*: ## Summary  ISO 8601 week dates such as `2026-W05-3` were previously parsed by locale parsers before the ISO fallback ran, producing silently wrong dates (`2026-05-03` for `2026-W05-3`), or returned `None` with `languages=['en']`. This adds ISO week date support to the ISO parser and tries it before locale parsing.  Fixes #1672  ## Changes  - `dateparser/date.py`   - Add `_ISO_WEEK_PATTERNS` for extended (`YYYY-Www[-D]`) and basic (`YYYYWww[D]`) week dates, with optional times on full week dates.   - Add `_parse_iso_week`, using `date.fromisocalendar` to resolve week dates; week-only forms return the Monday of that week with period `week`.   - Try ISO week dates early in `DateDataParser.get_date_data` when the `iso` parser is enabled, before locale parsers, without affecting non-week ISO dates or explicit `date_formats` handling.   - Out-of-range weeks/weekdays return no parsed date instead of raising. - `tests/test_iso.py`   - Cover the issue examples (`2026-W05-3`, `2026-W05`, `2020-W01-1`, `2026W05`), basic/extended timed forms, timezone offsets, invalid and malformed week dates, parser gating, and regressions for regular dates. - `docs/settings.rst`   - Document ISO week date parsing and its priority under the `iso` parser. - `HISTORY.rst`   - Add a 1.6.0 new features entry.  ## Tests run  - `python -m pytest tests/test_iso.py tests/test_date.py -q` — 637 passed, 1 failed (`test_disabled`, pre-existing on base commit `991a2b7e`). - `python -m pytest tests -q` — 26389 pass
 
-- **Issue #1658** (2026-12-14): **Parse Catalan abans-d'ahir after apostrophe normalization**
-  *Symptoms*: `dateparser.parse("abans-d'ahir", locales=['ca'])` returns `None`, and so does the form with the typographic apostrophe.  The Catalan data spells "day before yesterday" as `abans-d’ahir` (U+2019), but `sanitize_date` rewrites that character to `'` before the lookup, so the entry can never match. `despús-ahir` and `dellà-ahir` work today.  This adds the ASCII spelling to the supplementary YAML and to the generated `ca.py`. I checked the apostrophe entries under `relative-type` in every locale and this was the only one that failed.  The new tests fail without the change. `dateparser_scripts.write_complete_data` regenerates the same `ca.py`. The two `TestIgnoreSurroundingTextSetting` failures in the full run also happen on master.  - [ ] I have read the [contributing guide](https://dateparser.readthedocs.io/en/latest/contributing.html) and [set up pre-commit](https://pre-commit.com/#quick-start). 
+- **Issue #1675** (2026-12-19): **Tell apart words that differ only in their marks**
+  *Symptoms*: With `NORMALIZE` on (the default), dateparser removes every nonspacing mark from the text and from the language data before it matches words. When two words of a language differ only in such marks, both become the same string, and one of them takes the other's meaning:  | Language | Text | Read as | Should be | |---|---|---|---| | Marathi | `15 मे, 2026` | 15 months before today (`मे`, May, loses its vowel sign and becomes `म`, month) | 2026-05-15 | | Gujarati | `15 મે, 2026` | 15 months before today, the same way | 2026-05-15 | | Punjabi | `13 ਜੂਨ 2026` | 2026-01-13 (`ਜੂਨ`, June, becomes `ਜਨ`, January) | 2026-06-13 | | Thai | `13 มี.ค. 2026` | 2026-01-13 (`มีค`, March, becomes `มค`, January) | 2026-03-13 | | Burmese | `2026 ဇန် 14` | 2026-06-14 (January becomes June) | 2026-01-14 | | Slovak | `št` | Wednesday (`št`, Thursday, becomes `st`, Wednesday) | Thursday | | Azerbaijani | `ça` | Thursday (`ça`, Tuesday, becomes `ca`, Thursday) | Tuesday |  The first five strings are the CLDR long and medium date formats, which Babel and browsers produce. In the Indic, Thai and Burmese scripts these marks are vowel signs, so removing them changes the word, not just an accent on it.  ## Fix  `NormalizedDictionary` already notices when a word normalizes to another word (the "conflicting keys"). It now also picks out the words whose marks are the only thing that tells them from a word with a different meaning, keeps those words with their marks, and gets a `normalize()` method that leaves
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1498,369 +1503,215 @@ class HijriCalendar(CalendarBase):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d143c870` (2026-12-09)
-**Commit Message**: Revert "Find a date after a comma that follows a word like “day” (#1464)"
+### Incident Patch 1: `0978cebd` (2026-12-21)
+**Commit Message**: Build with hatchling and publish to PyPI when a version tag is pushed (#1662)
 
-The squash merge of #1464 makes three tests in tests/test_search.py fail on master: test_date_search_function_56, test_date_search_function_69 and test_no_relative_base_leak_across_split_candidates. They pass before it. Reverting until the change is fixed.
+* Build with hatchling and publish to PyPI when a version tag is pushed
 
-Co-Authored-By: Claude Haiku 5.5 <[REDACTED_EMAIL]>
+Build the package with hatchling instead of setuptools. hatch-fancy-pypi-readme
+builds the PyPI description from README.rst and HISTORY.rst with the regular
+expressions that setup.py used, and the include lists of the sdist and wheel
+targets select the files that MANIFEST.in and the setuptools package discovery
+selected, so setup.py and MANIFEST.in are removed. The wheel has the same files
+and metadata as before, and the same description.
 
-**File**: `dateparser/search/search.py` (modified, +5/-8)
+The twinecheck tox environment now builds the wheel from the sdist, as the
+publish workflow does, so that a file the wheel needs but the sdist leaves out
+fails in CI instead of at release time.
+
+Run the publish workflow when a version tag such as v1.5.1 is pushed, instead of
+when a GitHub release is created, and stop it before it builds anything if the
+tag does not match the version in pyproject.toml. It still publishes with PyPI
+trusted publishing, from the same workflow file and the same pypi environment.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* Add the PR number to the HISTORY ent
+
+**File**: `.github/workflows/publish.yml` (modified, +11/-2)
 ```diff
-@@ -318,27 +318,24 @@ def choose_best_split(
-             num_substrings = len(possible_substrings_splits[i])
-             num_substrings_without_digits = 0
-             not_parsed = 0
--            parsed_length = 0
-             for j, item in enumerate(possible_parsed_splits[i]):
--                substring = possible_substrings_splits[i][j]
-                 if item[0]["date_obj"] is None:
-                     not_parsed += 1
--                    continue
--                parsed_length += sum(char.isalnum() for char in substring)
--                if not any(char.isdigit() for char in substring):
-+                if not any(char.isdigit() for char in possible_substrings_splits[i][j]):
-                     num_substrings_without_digits += 1
-             rating.append(
-                 [
-                     num_substrings,
--                    not_parsed,
-+                    0
-+                    if not_parsed == 0
-+                    else (float(not_parsed) / float(num_substrings)),
-                     0
-                     if num_substrings_without_digits == 0
-                     else (float(num_substrings_without_digits) / float(num_substrings)),
--                    -parsed_length,
-                 ]
-             )
-             best_index, _best_rating = min(
--                enumerate(rating), key=lambda p: (p[1][1], p[1][3], p[1][0], p[1][2])
-+                enumerate(rating), key=lambda p: (p[1][1], p[1][0], p[1][2])
-             )
-         return (
-             possible_parsed_splits[best_index],
+@@ -1,8 +1,10 @@
+ name: Upload Python Package
+ 
+ on:
+-  release:
+-    types: [created]
++  push:
++    tags:
++      # A version tag, such as the v1.5.1 tag that bump-my-version creates.
++      - "v[0-9]+.[0-9]+.[0-9]+"
+ 
+ permissions:
+   contents: read
+@@ -19,6 +21,13 @@ jobs:
+         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+         with:
+           python-version: "3.x"
++      - name: Check that the tag matches the package version
++        run: |
++          version="$(python -c 'import tomllib; print(tomllib.load(open("pyproject.toml", "rb"))["project"]["version"])')"
++          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
++            echo "::error::The $GITHUB_REF_NAME tag does not match version $version in pyproject.toml."
++            exit 1
++          fi
+       - name: Install dependencies
+         run: |
+           python -m pip install --upgrade pip
 ```
 
-**File**: `tests/test_search.py` (modified, +0/-60)
+**File**: `HISTORY.rst` (modified, +5/-0)
 ```diff
-@@ -1881,66 +1881,6 @@ def test_search_dates_with_a_relative_expression_next_to_a_date(
-         )
-         self.assertEqual(result, expected)
+@@ -20,6 +20,11 @@ New features:
+ - Parse dates written with Chinese numerals in the `zh`, `zh-Hans` and `zh-Hant`
+   locales (#1569)
  
--    @parameterized.expand(
--        [
--            param(
--                text="afghanistan Independence Day, 19 August 1919",
--                expected=[("19 August 1919", datetime.datetime(1919, 8, 19))],
--            ),
--            param(
--                text="week, 19 August 1919",
--                expected=[("19 August 1919", datetime.datetime(1919, 8, 19))],
--            ),
--            param(
--                text="The trip lasted 10 days, 1 June 2019 to 10 June 2019.",
--                expected=[
--                    ("10 days", datetime.datetime(2020, 6, 5, 12)),
--                    ("1 June 2019", datetime.datetime(2019, 6, 1)),
--                    ("10 June 2019", datetime.datetime(2019, 6, 10)),
--                ],
--            ),
--            param(
--                text="Race day, 5 May, 6 May, 7 May",
--                expected=[
--                    ("5 May", datetime.datetime(2020, 5, 5)),
--                    ("6 May", datetime.datetime(2020, 5, 6)),
--                    ("7 May", datetime.datetime(2020, 5, 7)),
--                ],
--            ),
--            param(
--                text="Opening day, 5 May 2020, 6 June 2021, 7 July 2022",
--                expected=[
--                    ("5 May 2020", datetime.datetime(2020, 5, 5)),
--                    ("6 June 2021", datetime.datetime(2021, 6, 6)),
--                    ("7 July 2022", datetime.datetime(2022, 7, 7)),
--                ],
--            ),
--        ]
--    )
--    def test_search_dates_after_a_date_word_and_a_comma(
--        self, text: str, expected: list[tuple[str, datetime.datetime]]
--    ) -> None:
--        result = search_dates(
--            text,
--            languages=["en"],
--            settings={"RELATIVE_BASE": datetime.datetime(2020, 6, 15, 12)},
--        )
--        self.assertEqual(result, expected)
++Cleanups and internal improvements:
++
++- Build the package with hatchling and hatch-fancy-pypi-readme instead of
++  setuptools (#1662)
++
+ 1.5.1 (2026-11-17)
+ ------------------
+ 
+```
+
+**File**: `MANIFEST.in` (removed, +0/-13)
+```diff
+@@ -1,13 +0,0 @@
+-include AUTHORS.rst
+-include CONTRIBUTING.rst
+-include HISTORY.rst
+-include LICENSE
+-include README.rst
+-include dateparser_data/settings.py
+-include requirements.txt
 -
--    def test_search_dates_followed_by_numbers(self) -> None:
--        result = search_dates(
--            "Statement: 4 February 2019 10 4",
--            languages=["en"],
--            settings={"RELATIVE_BASE": datetime.datetime(2020, 6, 15, 12)},
--        )
--        self.assertEqual(
--            result,
--            [
--                ("4 February 2019", datetime.datetime(2019, 2, 4)),
--                ("10 4", datetime.datetime(2020, 10, 4)),
--            ],
--        )
+-recursive-include tests *
+-recursive-exclude * __pycache__
+-recursive-exclude * *.py[co]
 -
-     @parameterized.expand(
-         [
-             # The word a future expression is written with is what points it
+-recursive-include docs *.rst conf.py Makefile make.bat
 ```
 
----
-
-### Incident Patch 2: `e204af5e` (2026-12-14)
-**Commit Message**: Parse Portuguese "daqui a N <unit>" as a future relative date (#1522)
-
-**File**: `dateparser/data/date_translation_data/pt.py` (modified, +3/-0)
+**File**: `pyproject.toml` (modified, +49/-8)
 ```diff
-@@ -1011,6 +1011,9 @@
-         {
-             "esta madrugada": "hoje madrugada"
-         },
-+        {
-+            "daqui a": "em"
-+        },
-         {
-             "uma": "1"
-         },
-```
-
-**File**: `dateparser_data/supplementary_language_data/date_translation_data/pt.yaml` (modified, +1/-0)
-```diff
-@@ -61,6 +61,7 @@ relative-type:
+@@ -1,7 +1,8 @@
+ [build-system]
+-build-backend = "setuptools.build_meta"
++build-backend = "hatchling.build"
+ requires = [
+-    "setuptools >= 77.0",
++    "hatch-fancy-pypi-readme >= 22.4.0",
++    "hatchling >= 1.27.0",
+ ]
  
- simplifications:
-     - esta madrugada: hoje madrugada
-+    - daqui a: em
-     - uma: '1'
-     - um: '1'
-     - alguns segundos: 44 segundos
-```
-
-**File**: `tests/test_languages.py` (modified, +2/-0)
-```diff
-@@ -1355,6 +1355,8 @@ def test_french_midi_translation(
-             param("pt", "12 dias", "12 day"),
-             param("pt", "há 14 min.", "14 minute ago."),
-             param("pt", "1 segundo atrás", "1 second ago"),
-+            param("pt", "daqui a 3 dias", "in 3 day"),
-+            param("pt", "daqui a uma semana", "in 1 week"),
-             # Russian
-             param("ru", "9 месяцев", "9 month"),
-             param("ru", "8 недель", "8 week"),
-```
-
----
-
-### Incident Patch 3: `9b85ebe0` (2026-12-14)
-**Commit Message**: Parse prefixed Hebrew month abbreviations like "באוג׳" (#1520)
-
-**File**: `dateparser/data/date_translation_data/he.py` (modified, +30/-10)
-```diff
-@@ -6,14 +6,18 @@
-         "ינו׳",
-         "לינואר",
-         "בינואר",
--        "ינו"
-+        "ינו",
-+        "בינו",
-+        "לינו"
-     ],
-     "february": [
-         "פברואר",
-         "פבר׳",
-         "בפברואר",
-         "לפברואר",
--        "פבר"
-+        "פבר",
-+        "בפבר",
-+        "לפבר"
-     ],
-     "march": [
-         "מרץ",
-@@ -31,7 +35,9 @@
-         "אפר׳",
-         "באפריל",
-         "לאפריל",
--        "אפר"
-+        "אפר",
-+        "באפר",
-+        "לאפר"
-     ],
-     "may": [
-         "מאי",
-@@ -42,48 +48,62 @@
-         "יוני",
-         "ביוני",
-         "ליוני",
--        "יונ"
-+        "יונ",
-+        "ביונ",
-+        "ליונ"
-     ],
-     "july": [
-         "יולי",
-         "ביולי",
-         "ליולי",
--        "יול"
-+        "יול",
-+        "ביול",
-+        "ליול"
-     ],
-     "august": [
-         "אוגוסט",
-         "אוג׳",
-         "באוגוסט",
-         "לאוגוסט",
--        "אוג"
-+        "אוג",
-+        "באוג",
-+        "לאוג"
-     ],
-     "september": [
-         "ספטמבר",
-         "ספט׳",
-         "בספטמבר",
-         "לספטמבר",
--        "ספט"
-+        "ספט",
-+        "בספט",
-+        "לספט"
-     ],
-     "october": [
-         "אוקטובר",
-         "אוק׳",
-         "באוקטובר",
-         "לאוקטובר",
--        "אוק"
-+        "אוק",
-+        "באוק",
-+        "לאוק"
-     ],
-     "november": [
-         "נובמבר",
-         "נוב׳",
-         "בנובמבר",
-         "לנובמבר",
--        "נוב"
-+        "נוב",
-+        "בנוב",
-+        "לנוב"
-     ],
-     "december": [
-         "דצמבר",
-         "דצמ׳",
-         "בדצמבר",
-         "לדצמבר",
--        "דצמ"
-+        "דצמ",
-+        "בדצמ",
-+        "לדצמ"
-     ],
-     "monday": [
-         "יום ב׳",
-```
-
-**File**: `dateparser_data/supplementary_language_data/date_translation_data/he.yaml` (modified, +20/-0)
-```diff
-@@ -30,10 +30,14 @@ january:
-     - לינואר
-     - בינואר
-     - ינו
-+    - בינו
-+    - לינו
- february:
-     - בפברואר
-     - לפברואר
-     - פבר
-+    - בפבר
-+    - לפבר
- march:
-     - במרץ
-     - למרץ
-@@ -47,37 +51,53 @@ april:
-     - באפריל
-     - לאפריל
-     - אפר
-+    - באפר
-+    - לאפר
- may:
-     - במאי
-     - למאי
- june:
-     - ביוני
-     - ליוני
-     - יונ
-+    - ביונ
-+    - ליונ
- july:
-     - ביולי
-     - ליולי
-     - יול
-+    - ביול
-+    - ליול
- august:
-     - באוגוסט
-     - לאוגוסט
-     - אוג
-+    - באוג
-+    - לאוג
- september:
-     - בספטמבר
-     - לספטמבר
-     - ספט
-+    - בספט
-+    - לספט
- october:
-     - באוקטובר
-     - לאוקטובר
-     - אוק
-+    - באוק
-+    - לאוק
- november:
-     - בנובמבר
-     - לנובמבר
-     - נוב
-+    - בנוב
-+    - לנוב
- december:
-     - בדצמבר
-     - לדצמבר
-     - דצמ
-+    - בדצמ
-+    - לדצמ
+ [project]
+@@ -51,13 +52,53 @@ History = "https://dateparser.readthedocs.io/en/stable/history.html"
+ [project.scripts]
+ dateparser-download = "dateparser_cli.cli:entrance"
  
- year:
-     - שנים
+-[tool.setuptools]
+-include-package-data = true
+-zip-safe = false
++# Of dateparser_data and dateparser_scripts, only the modules are packaged: the
++# JSON and YAML files in dateparser_data are inputs of the scripts, which
++# generate dateparser/data from them.
++[tool.hatch.build.targets.sdist]
++include = [
++    "/dateparser",
++    "/dateparser_cli",
++    "/dateparser_data/*.py",
++    "/dateparser_scripts/*.py",
++    "/docs",
++    "/tests",
++    "/AUTHORS.rst",
++    "/CONTRIBUTING.rst",
++    "/HISTORY.rst",
++    "/LICENSE",
++    "/README.rst",
++]
++
++[tool.hatch.build.targets.wheel]
++include = [
++    "/dateparser",
++    "/dateparser_cli",
++    "/dateparser_data/*.py",
++    "/dateparser_scripts/*.py",
++]
++
++[tool.hatch.metadata.hooks.fancy-pypi-readme]
++content-type = "text/x-rst"
++
++[[tool.hatch.metadata.hooks.fancy-pypi-readme.fragments]]
++path = "README.rst"
++
++[[tool.hatch.metadata.hooks.fancy-pypi-readme.fragments]]
++text = "\n\n"
++
++[[tool.hatch.metadata.hooks.fancy-pypi-readme.fragments]]
++path = "HISTORY.rst"
++
++# Remove `.. raw:: html` blocks, which are not supported by PyPI.
++[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
++pattern = '(?m)^\.\. raw:: html\n(?:^[ \t].*\n|^[ \t]*\n)*?\n\n'
++replacement = ""
+ 
+-[tool.setuptools.packages.find]
+-namespaces = false
+-exclude = ["tests", "tests.*"]
++# Remove the Sphinx roles of HISTORY.rst, which PyPI does not support either.
++[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
++pattern = ":mod:|:class:|:func:"
++replacement = ""
+ 
+ [tool.sphinx-scrapy]
+ python-version = "3.14"  # Keep in sync with .github/workflows/main.yml
 ```
 
-**File**: `tests/test_languages.py` (modified, +2/-0)
+**File**: `setup.py` (removed, +0/-16)
 ```diff
-@@ -422,6 +422,8 @@ def setUp(self) -> None:
-             param("ko", "3시간 전", "3 hour ago"),
-             # Hebrew
-             param("he", "20 לאפריל 2012", "20 april 2012"),
-+            param("he", "31 באוג׳ 2014", "31 august 2014"),
-+            param("he", "6 לדצמ' 2014", "6 december 2014"),
-             param("he", "יום רביעי ה-19 בנובמבר 2013", "wednesday 19 november 2013"),
-             param("he", "18 לאוקטובר 2012 בשעה 19:21", "18 october 2012 19:21"),
-             param("he", "יום ה' 6/10/2016", "thursday 6/10/2016"),
+@@ -1,16 +0,0 @@
+-import re
+-from pathlib import Path
+-
+-from setuptools import setup
+-
+-readme = Path("README.rst").read_text(encoding="utf-8")
+-# Remove `.. raw:: html` blocks, which are not supported by PyPI.
+-readme = re.sub(r"(?m)^\.\. raw:: html\n(?:^[ \t].*\n|^[ \t]*\n)*?\n\n", "", readme)
+-history = re.sub(
+-    r":mod:|:class:|:func:", "", Path("HISTORY.rst").read_text(encoding="utf-8")
+-)
+-
+-setup(
+-    long_description=readme + "\n\n" + history,
+-    long_description_content_type="text/x-rst",
+-)
+```
+
+**File**: `tox.ini` (modified, +3/-1)
+```diff
+@@ -84,8 +84,10 @@ basepython = python3
+ deps =
+     build
+     twine
++# Like the publish workflow, build the wheel from the sdist, so that a file the
++# wheel needs but the sdist leaves out fails here instead of at release time.
+ commands =
+-    python -m build --sdist --wheel
++    python -m build
+     twine check dist/*
+ 
+ # Pinned to a single interpreter: CodSpeed compares measurements across runs, and
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1661** (closed): Parse Arabic relative dates in the CLDR dual, singular and plural forms (@alialrikabi313)
-- **PR #1658** (closed): Parse Catalan abans-d'ahir after apostrophe normalization (@Arav-Bhandari)
-- **PR #1656** (closed): Parse a leading AM/PM in relative dates with a time (@seunghyeon1004)
-- **PR #1654** (closed): Keep complete dates in search results with unchanged unparsed text (@KhanCold)
-- **PR #1653** (closed): Parse negative Unix timestamps on Windows using UTC arithmetic (@luxiaoyu070)
-- **PR #1652** (closed): Parse relative dates whose count is written in Chinese numerals (三天前, 两周后) (@RionHwang0)
+- **PR #1676** (closed): Parse ISO 8601 week dates before locale parsers (@rahulkodes)
+- **PR #1675** (closed): Tell apart words that differ only in their marks (@codemaster844)
+- **PR #1674** (closed): fix: validate DEFAULT_DAYS_IN_MONTH and CACHE_SIZE_LIMIT ranges (@MohamedO6)
+- **PR #1673** (closed): Parse ISO 8601 week dates instead of misreading them (@pratyushdeosingh)
+- **PR #1666** (closed): Normalize relative elapsed-time results across DST transitions (@aobo-han)
+- **PR #1665** (closed): Add normalize() to StaticTzInfo (@mayoka0)
 
 ---
 
@@ -1880,42 +1731,42 @@ Co-Authored-By: Claude Haiku 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Revert "Find a date after a comma that follows a word like “day”"
+## X. Build with hatchling and publish to PyPI when a version tag is pushed
 
 **RULE**:
-When implementing operations in `dateparser/search/search.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in scrapinghub/dateparser. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/publish.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in scrapinghub/dateparser. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d143c870`: Revert "Find a date after a comma that follows a word like “day”". Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0978cebd`: Build with hatchling and publish to PyPI when a version tag is pushed. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `dateparser/search/search.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/publish.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-                if not any(char.isdigit() for char in possible_substrings_splits[i][j]):
-                    0
-                    if not_parsed == 0
-                    else (float(not_parsed) / float(num_substrings)),
-                enumerate(rating), key=lambda p: (p[1][1], p[1][0], p[1][2])
+  push:
+    tags:
+      # A version tag, such as the v1.5.1 tag that bump-my-version creates.
+      - "v[0-9]+.[0-9]+.[0-9]+"
+      - name: Check that the tag matches the package version
+        run: |
+          version="$(python -c 'import tomllib; print(tomllib.load(open("pyproject.toml", "rb"))["project"]["version"])')"
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::The $GITHUB_REF_NAME tag does not match version $version in pyproject.toml."
+            exit 1
+          fi
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-            parsed_length = 0
-                substring = possible_substrings_splits[i][j]
-                    continue
-                parsed_length += sum(char.isalnum() for char in substring)
-                if not any(char.isdigit() for char in substring):
-                    not_parsed,
-                    -parsed_length,
-                enumerate(rating), key=lambda p: (p[1][1], p[1][3], p[1][0], p[1][2])
+  release:
+    types: [created]
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d143c870` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0978cebd` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

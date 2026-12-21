@@ -20807,3 +20807,6 @@ Every entry in this ledger must capture:
 | `learn-github-apple-foundationdb` | `https://github.com/apple/foundationdb` | `747ba0a5` | Multi-dimensional audit evidence | 2026-12-21T15:19:58.833Z |
 | `learn-github-arangodb-arangodb` | `https://github.com/arangodb/arangodb` | `1ad8ee0e` | Multi-dimensional audit evidence | 2026-12-21T15:40:52.943Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `9d1bb672` | Multi-dimensional audit evidence | 2026-12-21T15:40:52.996Z |
+| `learn-github-1jehuang-jcode` | `https://github.com/1jehuang/jcode` | `d6a999f7` | Multi-dimensional audit evidence | 2026-12-21T15:57:34.932Z |
+| `learn-github-scrapinghub-dateparser` | `https://github.com/scrapinghub/dateparser` | `c4e5955e` | Multi-dimensional audit evidence | 2026-12-21T15:57:37.757Z |
+| `learn-github-trinodb-trino` | `https://github.com/trinodb/trino` | `56789880` | Multi-dimensional audit evidence | 2026-12-21T15:57:48.447Z |

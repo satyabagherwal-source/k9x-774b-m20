@@ -4,22 +4,22 @@
 {
   "source_repository": "trinodb/trino",
   "source_url": "https://github.com/trinodb/trino",
-  "source_version": "3f124192",
+  "source_version": "56789880",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-20T06:49:16.776Z",
+  "timestamp": "2026-12-21T15:57:48.984Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-trinodb-trino",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [trinodb/trino](https://github.com/trinodb/trino) (Revision: `3f124192`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-20T06:49:16.776Z`  
+> **Provenance**: Harvested from [trinodb/trino](https://github.com/trinodb/trino) (Revision: `56789880`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-21T15:57:48.984Z`  
 > **Learning ID**: `learn-github-trinodb-trino`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `trinodb/trino` (Commit: `3f124192`)
+- **Target Repository**: `trinodb/trino` (Commit: `56789880`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/trinodb-trino-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/trinodb/trino](https://github.com/trinodb/trino))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T06:49:14.249Z  
+> **Harvest Timestamp**: 2026-12-21T15:57:46.299Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Official repository of Trino, the distributed SQL query engine for big data, formerly known as PrestoSQL (https://trino.io)
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 13616 stars
+- **Stars / Engagement**: 13621 stars
 
 ---
 
@@ -1865,738 +1865,306 @@ export const SqlBlock = ({ language, code }) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c3031bd3` (2026-12-15)
-**Commit Message**: Avoid C2 crash in vectorized block serde
+### Incident Patch 1: `a7067041` (2026-12-18)
+**Commit Message**: Count built blocks in transformed page size
 
-C2 in JDK 26 and later can crash the JVM while compiling the
-vectorized null compaction and expansion of fixed-width blocks: it
-folds the mask built from a validity word without handling an input
-that loop optimization has left dead. Workers on JDK 27 with SVE2
-crashed this way while serializing exchange pages, and x86 JVMs that
-do not use AVX-512 masks can crash the same way.
+A Hive transformed page reported the retained size of its source page
+and its own wrapper, leaving out the coerced and rebuilt blocks it
+created as channels loaded, while its per-part report included them.
+Stock scans measured pages through the per-part report and were not
+affected, but a caller asking the page for its retained size
+undercounted it.
 
-Build each mask inline from vector operations that avoid that fold,
-since C2 can leave a helper out of line in loops compiled while cold,
-allocating a mask on each call. AArch64 uses these masks on every JDK:
-without SVE2 bit permute the original mask falls back to slow Java
-code, and with it the two cost about the same. x86 keeps the original
-masks on JDK 25 and with 512-bit vectors, which never reach the fold.
+Size the page from its per-part report, expanding every block so each
+part is counted once: a block reports its nested blocks whole, while
+the page can also walk the same blocks part by part.
 
-**File**: `core/trino-spi/src/main/java/io/trino/spi/block/ByteArrayBlockEncoding.java` (modified, +12/-2)
+**File**: `plugin/trino-hive/src/main/java/io/trino/plugin/hive/TransformConnectorPageSource.java` (modified, +34/-3)
 ```diff
-@@ -17,15 +17,21 @@
- import io.airlift.slice.SliceOutput;
- import jakarta.annotation.Nullable;
- import jdk.incubator.vector.ByteVector;
-+import jdk.incubator.vector.LongVector;
- import jdk.incubator.vector.VectorMask;
- import jdk.incubator.vector.VectorSpecies;
+@@ -29,11 +29,13 @@
+ import java.util.List;
+ import java.util.Optional;
+ import java.util.OptionalLong;
++import java.util.Set;
+ import java.util.concurrent.CompletableFuture;
+ import java.util.function.Function;
+ import java.util.function.ObjLongConsumer;
  
- import static io.trino.spi.block.Bitmap.getBits;
- import static io.trino.spi.block.Bitmap.isSet;
- import static io.trino.spi.block.EncoderUtil.decodeValidityAsLongs;
- import static io.trino.spi.block.EncoderUtil.encodeValidityAsLongs;
-+import static io.trino.spi.block.ValidityMasks.ByteLanes.BYTE_LANE_BITS;
-+import static io.trino.spi.block.ValidityMasks.ByteLanes.BYTE_LANE_WORD_ELEMENT;
-+import static io.trino.spi.block.ValidityMasks.USE_FROM_LONG;
-+import static io.trino.spi.block.ValidityMasks.VALIDITY_WORD_SPECIES;
- import static java.lang.Long.bitCount;
- import static java.util.Objects.checkFromIndexSize;
-+import static jdk.incubator.vector.VectorOperators.NE;
+ import static com.google.common.base.Preconditions.checkArgument;
++import static com.google.common.collect.Sets.newIdentityHashSet;
+ import static io.airlift.slice.SizeOf.instanceSize;
+ import static io.airlift.slice.SizeOf.sizeOf;
+ import static io.trino.plugin.base.util.Closables.closeAllSuppress;
+@@ -325,9 +327,11 @@ public long getSizeInBytes()
+         @Override
+         public long getRetainedSizeInBytes()
+         {
+-            return INSTANCE_SIZE +
+-                    sizeOf(blocks) +
+-                    sourcePage.getRetainedSizeInBytes();
++            // A block reports its nested blocks as whole parts, but the same nested block can also be
++            // walked part by part as a channel, so expand every block and count each part once
++            RetainedBytesByPartVisitor visitor = new RetainedBytesByPartVisitor();
++            retainedBytesForEachPart(visitor);
++            return visitor.getRetainedSizeInBytes();
+         }
  
- public class ByteArrayBlockEncoding
-         implements BlockEncoding
-@@ -105,7 +111,9 @@ static void compactBytesWithNullsVectorized(SliceOutput sliceOutput, byte[] valu
-         int compactedIndex = 0;
-         for (; valuesIndex < BYTE_SPECIES.loopBound(length); valuesIndex += BYTE_SPECIES.length()) {
-             long validBits = getBits(valueIsValid, offset, valuesIndex, BYTE_SPECIES.length());
--            VectorMask<Byte> mask = VectorMask.fromLong(BYTE_SPECIES, validBits);
-+            VectorMask<Byte> mask = USE_FROM_LONG
-+                    ? VectorMask.fromLong(BYTE_SPECIES, validBits)
-+                    : LongVector.broadcast(VALIDITY_WORD_SPECIES, validBits).reinterpretAsBytes().rearrange(BYTE_LANE_WORD_ELEMENT).and(BYTE_LANE_BITS).compare(NE, 0);
-             ByteVector.fromArray(BYTE_SPECIES, values, valuesIndex + offset)
-                     .compress(mask)
-                     .intoArray(compacted, compactedIndex);
-@@ -162,7 +170,9 @@ static ByteArrayBlock expandBytesWithNullsVectorized(SliceInput sliceInput, int
-         for (; position < nonNullIndex && nonNullIndex + BYTE_SPECIES.length() < values.length; position += BYTE_SPECIES.length()) {
-             long validBits = getBits(valueIsValid, 0, position, BYTE_SPECIES.length());
-             ByteVector nonNullValues = ByteVector.fromArray(BYTE_SPECIES, values, nonNullIndex);
--            VectorMask<Byte> nonNullMask = VectorMask.fromLong(BYTE_SPECIES, validBits);
-+            VectorMask<Byte> nonNullMask = USE_FROM_LONG
-+                    ? VectorMask.fromLong(BYTE_SPECIES, validBits)
-+                    : LongVector.broadcast(VALIDITY_WORD_SPECIES, validBits).reinterpretAsBytes().rearrange(BYTE_LANE_WORD_ELEMENT).and(BYTE_LANE_BITS).compare(NE, 0);
-             nonNullIndex += bitCount(validBits);
-             nonNullValues
-                     .expand(nonNullMask)
-```
-
-**File**: `core/trino-spi/src/main/java/io/trino/spi/block/IntArrayBlockEncoding.java` (modified, +15/-3)
-```diff
-@@ -17,15 +17,21 @@
- import io.airlift.slice.SliceOutput;
- import jakarta.annotation.Nullable;
- import jdk.incubator.vector.IntVector;
-+import jdk.incubator.vector.LongVector;
- import jdk.incubator.vector.VectorMask;
- import jdk.incubator.vector.VectorSpecies;
- 
- import static io.trino.spi.block.Bitmap.getBits;
- import static io.trino.spi.block.Bitmap.isSet;
- import static io.trino.spi.block.EncoderUtil.decodeValidityAsLongs;
- import static io.trino.spi.block.EncoderUtil.encodeValidityAsLongs;
-+import static io.trino.spi.block.ValidityMasks.IntLanes.INT_LANE_BITS;
-+import static io.trino.spi.block.ValidityMasks.IntLanes.INT_LANE_WORD_ELEMENT;
-+import static io.trino.spi.block.ValidityMasks.USE_FROM_LONG;
-+import static io.trino.spi.block.ValidityMasks.VALIDITY_WORD_SPECIES;
- import static java.lang.Long.bitCount;
- import static java.util.Objects.checkFromIndexSize;
-+import static jdk.incubator.vector.VectorOperators.NE;
- 
- public class IntArrayBlockEncoding
-         implements BlockEncoding
-@@ -105,7 +111,9 @@ static void compactIntsWithNullsVectorized(SliceOutput sliceOutput, int[] values
-         int compactedIndex = 0;
-         for (; valuesIndex < INT_SPECIES.loopBound(length); valuesIndex += INT_SPECIES.length()) {
-             long validBits = getBits(valueIsValid, offset, valuesIndex, INT_SPECIES.length());
--            VectorMask<Integer> mask = VectorMask.fromLong(INT_SPECIES, validBits);
-+            VectorMask<Integer> mask = USE_FROM_LONG
-+                    ? VectorMask.fromLong(INT_SPECIES, validBits)
-+                    : LongVector.broadcast(VALIDITY_WORD_SPECIES, validBits).reinterpretAsInts().rearrange(INT_LANE_WORD_ELEMENT).and(INT_LANE_BITS).compare(NE, 0);
-             IntVector.fromArray(INT_SPECIES, values, valuesIndex + offset)
-                     .compress(mask)
-                     .intoArray(compacted, compactedIndex);
-@@ -162,7 +170,9 @@ static IntArrayBlock expandIntsWithNullsVectorized(SliceInput sliceInput, int po
-                 long validBits = getBits(valueIsValid, 0, position, INT_SPECIES.length());
-                 if (validBits != 0) {
-                     IntVector nonNullValues = IntVector.fromArray(INT_SPECIES, values, nonNullIndex);
--                    VectorMask<Integer> nonNullMask = VectorMask.fromLong(INT_SPECIES, validBits);
-+                    VectorMask<Integer> nonNullMask = USE_FROM_LONG
-+                            ? VectorMask.fromLong(INT_SPECIES, validBits)
-+                            : LongVector.broadcast(VALIDITY_WORD_SPECIES, validBits).reinterpretAsInts().rearrange(INT_LANE_WORD_ELEMENT).and(INT_LANE_BITS).compare(NE, 0);
-                     nonNullIndex += bitCount(validBits);
-                     nonNullValues
-                             .expand(nonNullMask)
-@@ -174,7 +184,9 @@ static IntArrayBlock expandIntsWithNullsVectorized(SliceInput sliceInput, int po
-             for (; position < nonNullIndex && nonNullIndex + INT_SPECIES.length() < values.length; position += INT_SPECIES.length()) {
-                 long validBits = getBits(valueIsValid, 0, position, INT_SPECIES.length());
-                 IntVector nonNullValues = IntVector.fromArray(INT_SPECIES, values, nonNullIndex);
--                VectorMask<Integer> nonNullMask = VectorMask.fromLong(INT_SPECIES, validBits);
-+                VectorMask<Integer> nonNullMask = USE_FROM_LONG
-+                        ? VectorMask.fromLong(INT_SPECIES, validBits)
-+                        : LongVector.broadcast(VALIDITY_WORD_SPECIES, validBits).reinterpretAsInts().rearrange(INT_LANE_WORD_ELEMENT).and(INT_LANE_BITS).compare(NE, 0);
-                 nonNullIndex += bitCount(validBits);
-                 nonNullValues
-                         .expand(nonNullMask)
-```
-
-**File**: `core/trino-spi/src/main/java/io/trino/spi/block/LongArrayBlockEncoding.java` (modified, +12/-3)
-```diff
-@@ -24,8 +24,11 @@
- import static io.trino.spi.block.Bitmap.isSet;
- import static io.trino.spi.block.EncoderUtil.decodeValidityAsLongs;
- import static io.trino.spi.block.EncoderUtil.encodeValidityAsLongs;
-+import static io.trino.spi.block.ValidityMasks.LongLanes.LONG_LANE_BITS;
-+import static io.trino.spi.block.ValidityMasks.USE_FROM_LONG;
- import static java.lang.Long.bitCount;
- import static java.util.Objects.checkFromIndexSize;
-+import static jdk.incubator.vector.VectorOperators.NE;
- 
- public class LongArrayBlockEncoding
-         implements BlockEncoding
-@@ -105,7 +108,9 @@ static void compactLongsWithNullsVectorized(SliceOutput sliceOutput, long[] valu
-         int compactedIndex = 0;
-         for (; valuesIndex < LONG_SPECIES.loopBound(length); valuesIndex += LONG_SPECIES.length()) {
-             long validBits = getBits(valueIsValid, offset, valuesIndex, LONG_SPECIES.length());
--            VectorMask<Long> mask = VectorMask.fromLong(LONG_SPECIES, validBits);
-+            VectorMask<Long> mask = USE_FROM_LONG
-+                    ? VectorMask.fromLong(LONG_SPECIES, validBits)
-+                    : LongVector.broadcast(LONG_SPECIES, validBits).and(LONG_LANE_BITS).compare(NE, 0);
-             LongVector.fromArray(LONG_SPECIES, values, valuesIndex + offset)
-                     .compress(mask)
-                     .intoArray(compacted, compactedIndex);
-@@ -162,7 +167,9 @@ static LongArrayBlock expandLongsWithNullsVectorized(SliceInput sliceInput, int
-                 long validBits = getBits(valueIsValid, 0, position, LONG_SPECIES.length());
-                 if (validBits != 0) {
-                     LongVector nonNullValues = LongVector.fromArray(LONG_SPECIES, values, nonNullIndex);
--                    VectorMask<Long> nonNullMask = VectorMask.fromLong(LONG_SPECIES, validBits);
-+                    VectorMask<Long> nonNullMask = USE_FROM_LONG
-+                            ? VectorMask.fromLong(LONG_SPECIES, validBits)
-+                            : LongVector.broadcast(LONG_SPECIES, validBits).and(LONG_LANE_BITS).compare(NE, 0);
-                     nonNullIndex += bitCount(validBits);
-                     nonNullValues
-                             .expand(nonNullMask)
-@@ -174,7 +181,9 @@ static LongArrayBlock expandLongsWithNullsVectorized(SliceInput sliceInput, int
-             for (; position < nonNullIndex && nonNullIndex + LONG_SPECIES.length() < values.length; position += LONG_SPECIES.length()) {
-                 long validBits = getBits(valueIsValid, 0, position, LONG_SPECIES.length());
-                 LongVector nonNullValues = LongVector.fromArray(LONG_SPECIES, values, nonNullIndex);
--                VectorMask<Long> nonNullMask = VectorMask.fromLong(LONG_SPECIES, validBits);
-+                VectorMask<Long> nonNullMask = USE_FROM_LONG
-+                        ? VectorMask.fromLong(LONG_SPECIES, validBits)
-+                        : LongVector.broadcast(LONG_SPECIES, validBits).and(LONG_LANE_BITS).compare(NE, 0);
-                 nonNullIndex += bitCount(validBits);
-                 nonNullValues
-                         .expand(nonNullMask)
-```
-
-**File**: `core/trino-spi/src/main/java/io/trino/spi/block/ShortArrayBlockEncoding.java` (modified, +12/-2)
-```diff
-@@ -16,6 +16,7 @@
- import io.airlift.slice.SliceInput;
- import io.airlift.slice.SliceOutput;
- import jakarta.annotation.Nullable;
-+import jdk.incubator.vector.LongVector;
- import jdk.incubator.vector.ShortVector;
- import jdk.incubator.vector.VectorMask;
- import jdk.incubator.vector.VectorSpecies;
-@@ -24,8 +25,13 @@
- import static io.trino.spi.block.Bitmap.isSet;
- import static io.trino.spi.block.EncoderUtil.decodeValidityAsLongs;
- import static io.trino.spi.block.EncoderUtil.encodeValidityAsLongs;
-+import static io.trino.spi.block.ValidityMasks.ShortLanes.SHORT_LANE_BITS;
-+import static io.trino.spi.block.ValidityMasks.ShortLanes.SHORT_LANE_WORD_ELEMENT;
-+import static io.trino.spi.block.ValidityMasks.USE_FROM_LONG;
-+import static io.trino.spi.block.ValidityMasks.VALIDITY_WORD_SPECIES;
- import static java.lang.Long.bitCount;
- import static java.util.Objects.checkFromIndexSize;
-+import static jdk.incubator.vector.VectorOperators.NE;
- 
- public class ShortArrayBlockEncoding
-         implements BlockEncoding
-@@ -105,7 +111,9 @@ static void compactShortsWithNullsVectorized(SliceOutput sliceOutput, short[] va
-         int compactedIndex = 0;
-         for (; valuesIndex < SHORT_SPECIES.loopBound(length); valuesIndex += SHORT_SPECIES.length()) {
-             long validBits = getBits(valueIsValid, offset, valuesIndex, SHORT_SPECIES.length());
--            VectorMask<Short> mask = VectorMask.fromLong(SHORT_SPECIES, validBits);
-+            VectorMask<Short> mask = USE_FROM_LONG
-+                    ? VectorMask.fromLong(SHORT_SPECIES, validBits)
-+                    : LongVector.broadcast(VALIDITY_WORD_SPECIES, validBits).reinterpretAsShorts().rearrange(SHORT_LANE_WORD_ELEMENT).and(SHORT_LANE_BITS).compare(NE, 0);
-             ShortVector.fromArray(SHORT_SPECIES, values, valuesIndex + offset)
-                     .compress(mask)
-                     .intoArray(compacted, compactedIndex);
-@@ -162,7 +170,9 @@ static ShortArrayBlock expandShortsWithNullsVectorized(SliceInput sliceInput, in
-         for (; position < nonNullIndex && nonNullIndex + SHORT_SPECIES.length() < values.length; position += SHORT_SPECIES.length()) {
-             long validBits = getBits(valueIsValid, 0, position, SHORT_SPECIES.length());
-             ShortVector nonNullValues = ShortVector.fromArray(SHORT_SPECIES, values, nonNullIndex);
--            VectorMask<Short> nonNullMask = VectorMask.fromLong(SHORT_SPECIES, validBits);
-+            VectorMask<Short> nonNullMask = USE_FROM_LONG
-+                    ? VectorMask.fromLong(SHORT_SPECIES, validBits)
-+                    : LongVector.broadcast(VALIDITY_WORD_SPECIES, validBits).reinterpretAsShorts().rearrange(SHORT_LANE_WORD_ELEMENT).and(SHORT_LANE_BITS).compare(NE, 0);
-             nonNullIndex += bitCount(validBits);
-             nonNullValues
-                     .expand(nonNullMask)
-```
-
-**File**: `core/trino-spi/src/main/java/io/trino/spi/block/ValidityMasks.java` (added, +91/-0)
-```diff
-@@ -0,0 +1,91 @@
-+/*
-+ * Licensed under the Apache License, Version 2.0 (the "License");
-+ * you may not use this file except in compliance with the License.
-+ * You may obtain a copy of the License at
-+ *
-+ *     http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
-+ */
-+package io.trino.spi.block;
+         @Override
+@@ -399,5 +403,32 @@ private void selectLoadedBlocks(int[] positions, int offset, int size)
+                 }
+             }
+         }
 +
-+import jdk.incubator.vector.ByteVector;
-+import jdk.incubator.vector.IntVector;
-+import jdk.incubator.vector.LongVector;
-+import jdk.incubator.vector.ShortVector;
-+import jdk.incubator.vector.VectorShuffle;
-+import jdk.incubator.vector.VectorSpecies;
++        private static final class RetainedBytesByPartVisitor
++                implements ObjLongConsumer<Object>
++        {
++            private final Set<Object> countedParts = newIdentityHashSet();
++            private final Set<Block> expandedBlocks = newIdentityHashSet();
++            private long retainedSizeInBytes;
 +
-+import static jdk.incubator.vector.VectorOperators.LSHL;
++            public long getRetainedSizeInBytes()
++            {
++                return retainedSizeInBytes;
++            }
 +
-+/// Constants for building the fixed-width block encodings' null masks without `VectorMask.fromLong`. Lane `i` of a
-+/// mask is set when bit `i` of the validity word is set, as with `fromLong`.
-+///
-+/// C2 in JDK 26 and later can crash compiling `fromLong` when it builds the mask with `VectorLoadMask`. On AArch64, C2
-+/// does not intrinsify `fromLong` without SVE2 bit permute, and with it these masks are about as fast. So
-+/// [#USE_FROM_LONG] keeps `fromLong` only outside AArch64, with JDK 25 or 512-bit preferred vectors. The encodings
-+/// repeat the mask expression at each call site because C2 can leave a helper out of line in a cold loop.
-+///
-+/// Once every JDK that Trino supports fixes the dead `VectorLongToMask` input in C2, only AArch64 needs these masks.
-+final class ValidityMasks
-+{
-+    static final boolean USE_FROM_LONG = !"aarch64".equals(System.getProperty("os.arch"))
-+            && (Runtime.version().feature() < 26 || LongVector.SPECIES_PREFERRED.vectorBitSize() >= 512);
-+
-+    // Species of the vector that holds the validity word in every long lane
-+    static final VectorSpecies<Long> VALIDITY_WORD_SPECIES = LongVector.SPECIES_PREFERRED;
-+
-+    private ValidityMasks() {}
-+
-+    // For lane i, the *_LANE_WORD_ELEMENT shuffle selects the element of the validity word, viewed as lanes of the
-+    // holder's type, that contains bit i, and *_LANE_BITS holds that bit's place within the element,
-+    // 1 << (i % lane width). LSHL reduces the shift count modulo the lane width. Long lanes need no shuffle, since
-+    // each one holds the whole word.
-+    // Separate holders build each lane type's constants on first use, so the byte constants, which cannot be built at
-+    // 128 or more byte lanes, cannot break the other encodings.
-+    static final class ByteLanes
-+    {
-+        private static final VectorSpecies<Byte> BYTE_SPECIES = ByteVector.SPECIES_PREFERRED;
-+
-+        static final VectorShuffle<Byte> BYTE_LANE_WORD_ELEMENT = VectorShuffle.fromOp(BYTE_SPECIES, lane -> lane / Byte.SIZE);
-+
-+        static final ByteVector BYTE_LANE_BITS = ByteVector.broadcast(BYTE_SPECIES, (byte) 1).lanewise(LSHL, ByteVector.zero(BYTE_SPECIES).addIndex(1));
-+
-+        private ByteLanes() {}
-+    }
-+
-+    static final class ShortLanes
-+    {
-+        private static final VectorSpecies<Short> SHORT_SPECIES = ShortVector.SPECIES_PREFERRED;
-+
-+        static final VectorShuffle<Short> SHORT_LANE_WORD_ELEMENT = VectorShuffle.fromOp(SHORT_SPECIES, lane -> lane / Short.SIZE);
-+
-+        static final ShortVector SHORT_LANE_BITS = ShortVector.broadcast(SHORT_SPECIES, (short) 1).lanewise(LSHL, ShortVector.zero(SHORT_SPECIES).addIndex(1));
-+
-+        private ShortLanes() {}
-+    }
-+
-+    static final class IntLanes
-+    {
-+        private static final VectorSpecies<Integer> INT_SPECIES = IntVector.SPECIES_PREFERRED;
-+
-+        static final VectorShuffle<Integer> INT_LANE_WORD_ELEMENT = VectorShuffle.fromOp(INT_SPECIES, lane -> lane / Integer.SIZE);
-+
-+        static final IntVector INT_LANE_BITS = IntVector.broadcast(INT_SPECIES, 1).lanewise(LSHL, IntVector.zero(INT_SPECIES).addIndex(1));
-+
-+        private IntLanes() {}
-+    }
-+
-+    static final class LongLanes
-+    {
-+        private static final VectorSpecies<Long> LONG_SPECIES = LongVector.SPECIES_PREFERRED;
-+
-+        static final LongVector LONG_LANE_BITS = LongVector.broadcast(LONG_SPECIES, 1).lanewise(LSHL, LongVector.zero(LONG_SPECIES).addIndex(1));
-+
-+        private LongLanes() {}
-+    }
-+}
-```
-
-**File**: `core/trino-spi/src/test/java/io/trino/spi/block/TestEncoderUtil.java` (modified, +11/-0)
-```diff
-@@ -45,6 +45,7 @@ static long[][] getValidityArrays(int length)
-                 allValid(length),
-                 allNull(length),
-                 alternatingValidity(length),
-+                sparseValidity(length),
-                 randomValidity(length),
-         };
-     }
-@@ -70,6 +71,16 @@ private static long[] alternatingValidity(int length)
-         return validity;
-     }
- 
-+    private static long[] sparseValidity(int length)
-+    {
-+        long[] validity = new long[Bitmap.wordsForBits(length)];
-+        // Pairs of valid positions, sparse enough to reach the vectorized sparse expansion loops
-+        for (int position = 0; position < length; position += 257) {
-+            Bitmap.setBits(validity, 0, position, Math.min(2, length - position));
++            @Override
++            public void accept(Object part, long retainedBytes)
++            {
++                // walk each block the first time it is reported, whether whole or as itself;
++                // the walk reports the block again with its instance size, which is counted
++                if (part instanceof Block block && expandedBlocks.add(block)) {
++                    block.retainedBytesForEachPart(this);
++                    return;
++                }
++                if (countedParts.add(part)) {
++                    retainedSizeInBytes += retainedBytes;
++                }
++            }
 +        }
-+        return validity;
-+    }
-+
-     private static long[] randomValidity(int length)
-     {
-         long[] validity = new long[Bitmap.wordsForBits(length)];
+     }
+ }
 ```
 
-**File**: `core/trino-spi/src/test/java/io/trino/spi/block/TestValidityMasks.java` (added, +88/-0)
+**File**: `plugin/trino-hive/src/test/java/io/trino/plugin/hive/TestTransformConnectorPageSource.java` (modified, +45/-0)
 ```diff
-@@ -0,0 +1,88 @@
-+/*
-+ * Licensed under the Apache License, Version 2.0 (the "License");
-+ * you may not use this file except in compliance with the License.
-+ * You may obtain a copy of the License at
-+ *
-+ *     http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
-+ */
-+package io.trino.spi.block;
-+
+@@ -13,16 +13,21 @@
+  */
+ package io.trino.plugin.hive;
+ 
 +import com.google.common.collect.ImmutableList;
-+import jdk.incubator.vector.ByteVector;
-+import jdk.incubator.vector.IntVector;
-+import jdk.incubator.vector.LongVector;
-+import jdk.incubator.vector.ShortVector;
-+import org.junit.jupiter.api.Test;
-+
-+import java.util.List;
-+import java.util.Random;
-+
-+import static io.trino.spi.block.Bitmap.lowBitsMask;
-+import static io.trino.spi.block.ValidityMasks.ByteLanes.BYTE_LANE_BITS;
-+import static io.trino.spi.block.ValidityMasks.ByteLanes.BYTE_LANE_WORD_ELEMENT;
-+import static io.trino.spi.block.ValidityMasks.IntLanes.INT_LANE_BITS;
-+import static io.trino.spi.block.ValidityMasks.IntLanes.INT_LANE_WORD_ELEMENT;
-+import static io.trino.spi.block.ValidityMasks.LongLanes.LONG_LANE_BITS;
-+import static io.trino.spi.block.ValidityMasks.ShortLanes.SHORT_LANE_BITS;
-+import static io.trino.spi.block.ValidityMasks.ShortLanes.SHORT_LANE_WORD_ELEMENT;
-+import static io.trino.spi.block.ValidityMasks.VALIDITY_WORD_SPECIES;
-+import static jdk.incubator.vector.VectorOperators.NE;
-+import static org.assertj.core.api.Assertions.assertThat;
-+
-+final class TestValidityMasks
-+{
-+    // This test checks copies of the expressions the encodings use to build masks without fromLong. CI tests on x86
-+    // with JDK 25, where the encodings use fromLong, so this is CI's only check of these expressions.
+ import io.trino.spi.Page;
+ import io.trino.spi.block.Block;
+ import io.trino.spi.block.LongArrayBlock;
++import io.trino.spi.block.RowBlock;
+ import io.trino.spi.connector.ConnectorPageSource;
+ import io.trino.spi.connector.SourcePage;
+ import org.junit.jupiter.api.Test;
+ 
+ import java.util.Optional;
+ import java.util.function.ObjLongConsumer;
+ 
++import static io.airlift.slice.SizeOf.instanceSize;
++import static io.airlift.slice.SizeOf.sizeOfObjectArray;
++import static io.trino.spi.block.RowBlock.getRowFieldsFromBlock;
+ import static io.trino.spi.type.BigintType.BIGINT;
+ import static org.assertj.core.api.Assertions.assertThat;
+ 
+@@ -49,6 +54,46 @@ public void testSelectedPositionsRemapLoadedBlockWithoutRetainingCallerArray()
+         assertThat(BIGINT.getLong(page.getBlock(0), 1)).isEqualTo(11);
+     }
+ 
 +    @Test
-+    void testMasksSetLanesOfValidBits()
++    public void testRetainedSizeCountsTransformedBlocks()
 +    {
-+        for (long validBits : validityWords()) {
-+            LongVector word = LongVector.broadcast(VALIDITY_WORD_SPECIES, validBits);
-+            assertThat(word.reinterpretAsBytes().rearrange(BYTE_LANE_WORD_ELEMENT).and(BYTE_LANE_BITS).compare(NE, 0).toArray())
-+                    .describedAs("byte mask of validity word 0x%016x", validBits)
-+                    .isEqualTo(validLanes(validBits, ByteVector.SPECIES_PREFERRED.length()));
-+            assertThat(word.reinterpretAsShorts().rearrange(SHORT_LANE_WORD_ELEMENT).and(SHORT_LANE_BITS).compare(NE, 0).toArray())
-+                    .describedAs("short mask of validity word 0x%016x", validBits)
-+                    .isEqualTo(validLanes(validBits, ShortVector.SPECIES_PREFERRED.length()));
-+            assertThat(word.reinterpretAsInts().rearrange(INT_LANE_WORD_ELEMENT).and(INT_LANE_BITS).compare(NE, 0).toArray())
-+                    .describedAs("int mask of validity word 0x%016x", validBits)
-+                    .isEqualTo(validLanes(validBits, IntVector.SPECIES_PREFERRED.length()));
-+            assertThat(word.and(LONG_LANE_BITS).compare(NE, 0).toArray())
-+                    .describedAs("long mask of validity word 0x%016x", validBits)
-+                    .isEqualTo(validLanes(validBits, LongVector.SPECIES_PREFERRED.length()));
-+        }
++        Block input = new LongArrayBlock(3, Optional.empty(), new long[] {10, 11, 12});
++        // a larger backing array than the input's, so charging the wrong block changes the size
++        Block coerced = new LongArrayBlock(3, Optional.empty(), new long[] {20, 21, 22, 23, 24, 25});
++        ConnectorPageSource pageSource = TransformConnectorPageSource.builder()
++                .transform(0, _ -> coerced)
++                .transform(0, block -> RowBlock.fromFieldBlocks(block.getPositionCount(), new Block[] {block}))
++                .build(new SinglePageSource(new SelectingSourcePage(input)));
++
++        SourcePage page = pageSource.getNextSourcePage();
++        assertThat(page.getBlock(0)).isSameAs(coerced);
++        Block row = page.getBlock(1);
++        assertThat(getRowFieldsFromBlock(row)).singleElement().isSameAs(input);
++
++        // the row reports the input block as one whole part before the input page walks it part by part,
++        // and the row's retained size already includes the shared input block
++        long expectedSize = instanceSize(page.getClass()) + sizeOfObjectArray(2) + coerced.getRetainedSizeInBytes() + row.getRetainedSizeInBytes();
++        assertThat(page.getRetainedSizeInBytes()).isEqualTo(expectedSize);
 +    }
 +
-+    private static boolean[] validLanes(long validBits, int laneCount)
++    @Test
++    public void testRetainedSizeCountsDereferencedFieldOnce()
 +    {
-+        boolean[] lanes = new boolean[laneCount];
-+        for (int lane = 0; lane < laneCount; lane++) {
-+            lanes[lane] = (validBits & (1L << lane)) != 0;
-+        }
-+        return lanes;
++        Block field = new LongArrayBlock(3, Optional.empty(), new long[] {10, 11, 12});
++        Block row = RowBlock.fromFieldBlocks(3, new Block[] {field});
++        ConnectorPageSource pageSource = TransformConnectorPageSource.builder()
++                .dereferenceField(ImmutableList.of(0, 0))
++                .build(new SinglePageSource(new SelectingSourcePage(row)));
++
++        SourcePage page = pageSource.getNextSourcePage();
++        assertThat(page.getBlock(0)).isSameAs(field);
++
++        // the dereferenced channel walks the field part by part before the input row reports it as one whole part,
++        // and the row's retained size already includes the field
++        long expectedSize = instanceSize(page.getClass()) + sizeOfObjectArray(1) + row.getRetainedSizeInBytes();
++        assertThat(page.getRetainedSizeInBytes()).isEqualTo(expectedSize);
 +    }
 +
-+    private static List<Long> validityWords()
-+    {
-+        ImmutableList.Builder<Long> words = ImmutableList.builder();
-+        words.add(0x5555_5555_5555_5555L);
-+        words.add(0xAAAA_AAAA_AAAA_AAAAL);
-+        for (int bit = 0; bit < Long.SIZE; bit++) {
-+            words.add(1L << bit);
-+            words.add(~(1L << bit));
-+            words.add(lowBitsMask(bit));
-+            words.add(~lowBitsMask(bit));
-+        }
-+        Random random = new Random(42);
-+        for (int i = 0; i < 1000; i++) {
-+            words.add(random.nextLong());
-+        }
-+        return words.build();
-+    }
-+}
+     private static final class SelectingSourcePage
+             implements SourcePage
+     {
 ```
 
 ---
 
-### Incident Patch 2: `afa60f69` (2026-12-16)
-**Commit Message**: Release shared scan memory when local planning fails
+### Incident Patch 2: `d8820933` (2026-12-18)
+**Commit Message**: Drop refused growth from connector memory usage
 
-A connector can reserve memory and throw before the page source
-provider has a listener to release it. If planning fails later, the
-task discards the unfinished plan without releasing reservations
-held by scan factories it already created.
+When a connector memory context refused a report, the refused growth
+stayed in its usage total. Reports are rounded to 1 MB and sent only
+when they change, so a single report might not show the extra bytes,
+but a context that later released everything never reported zero.
+Stock queries fail on a refusal, so they don't reach this today; a
+caller that survives a refusal and keeps reading does.
 
-Close the shared memory context if provider creation fails. On a
-planning failure, release the references held by all completed scan
-factories, including those not yet assigned to a driver. Preserve the
-original failure and leave successful plans' reference counts intact.
+Apply the growth only once the context accepts the report.
 
-**File**: `core/trino-main/src/main/java/io/trino/split/PageSourceManager.java` (modified, +8/-1)
+**File**: `lib/trino-memory-context/src/main/java/io/trino/memory/context/MemoryContextReservationHandler.java` (modified, +2/-2)
 ```diff
-@@ -38,6 +38,7 @@
- import static com.google.common.base.Preconditions.checkArgument;
- import static com.google.common.util.concurrent.MoreExecutors.directExecutor;
- import static io.trino.SystemSessionProperties.isAllowPushdownIntoConnectors;
-+import static io.trino.plugin.base.util.Closables.closeAllSuppress;
- import static java.util.Objects.requireNonNull;
- 
- public class PageSourceManager
-@@ -71,7 +72,13 @@ private static final class PageSourceProviderInstance
-         private PageSourceProviderInstance(ConnectorPageSourceProviderFactory pageSourceProviderFactory, LocalMemoryContext sharedMemoryContext)
-         {
-             requireNonNull(sharedMemoryContext, "sharedMemoryContext is null");
--            this.pageSourceProvider = pageSourceProviderFactory.createPageSourceProvider(sharedMemoryContext::setBytes);
-+            try {
-+                this.pageSourceProvider = pageSourceProviderFactory.createPageSourceProvider(sharedMemoryContext::setBytes);
-+            }
-+            catch (Throwable failure) {
-+                closeAllSuppress(failure, sharedMemoryContext::close);
-+                throw failure;
-+            }
-             referenceCount.getFreeFuture().addListener(sharedMemoryContext::close, directExecutor());
-         }
- 
-```
-
-**File**: `core/trino-main/src/main/java/io/trino/sql/planner/LocalExecutionPlanner.java` (modified, +38/-20)
-```diff
-@@ -363,6 +363,7 @@
- import static io.trino.operator.window.FrameInfo.Ordering.DESCENDING;
- import static io.trino.operator.window.pattern.PhysicalValuePointer.CLASSIFIER;
- import static io.trino.operator.window.pattern.PhysicalValuePointer.MATCH_NUMBER;
-+import static io.trino.plugin.base.util.Closables.closeAllSuppress;
- import static io.trino.spi.StandardErrorCode.COMPILER_ERROR;
- import static io.trino.spi.StandardErrorCode.QUERY_EXCEEDED_COMPILER_LIMIT;
- import static io.trino.spi.type.BigintType.BIGINT;
-@@ -651,28 +652,42 @@ public LocalExecutionPlan plan(
-         Session session = taskContext.getSession();
-         LocalExecutionPlanContext context = new LocalExecutionPlanContext(taskContext);
- 
--        PhysicalOperation physicalOperation = plan.accept(new Visitor(session), context);
-+        Visitor visitor = new Visitor(session);
-+        try {
-+            PhysicalOperation physicalOperation = plan.accept(visitor, context);
- 
--        Function<Page, Page> pagePreprocessor = isSpooledOutput(session, physicalOperation) ? LocalExecutionPlanner::validateSpooledLayoutProcessor : enforceLoadedLayoutProcessor(outputLayout, physicalOperation.getLayout());
-+            Function<Page, Page> pagePreprocessor = isSpooledOutput(session, physicalOperation) ? LocalExecutionPlanner::validateSpooledLayoutProcessor : enforceLoadedLayoutProcessor(outputLayout, physicalOperation.getLayout());
- 
--        List<Type> outputTypes = outputLayout.stream()
--                .map(Symbol::type)
--                .collect(toImmutableList());
-+            List<Type> outputTypes = outputLayout.stream()
-+                    .map(Symbol::type)
-+                    .collect(toImmutableList());
-+
-+            context.addDriverFactory(
-+                    true,
-+                    new PhysicalOperation(
-+                            outputOperatorFactory.createOutputOperator(
-+                                    context.getNextOperatorId(),
-+                                    plan.getId(),
-+                                    outputTypes,
-+                                    pagePreprocessor,
-+                                    createExchangePagesSerdeFactory(plannerContext.getBlockEncodingSerde(), session)),
-+                            ImmutableMap.of(),
-+                            physicalOperation),
-+                    context);
- 
--        context.addDriverFactory(
--                true,
--                new PhysicalOperation(
--                        outputOperatorFactory.createOutputOperator(
--                                context.getNextOperatorId(),
--                                plan.getId(),
--                                outputTypes,
--                                pagePreprocessor,
--                                createExchangePagesSerdeFactory(plannerContext.getBlockEncodingSerde(), session)),
--                        ImmutableMap.of(),
--                        physicalOperation),
--                context);
--
--        return new LocalExecutionPlan(context.getDriverFactories(), partitionedSourceOrder);
-+            return new LocalExecutionPlan(context.getDriverFactories(), partitionedSourceOrder);
-+        }
-+        catch (Throwable failure) {
-+            // A scan may already hold a reservation before it is added to a driver factory.
-+            for (SourceOperatorFactory factory : visitor.scanOperatorFactories) {
-+                closeAllSuppress(failure, factory::noMoreOperators);
-+            }
-+            throw failure;
-+        }
-+        finally {
-+            // Operator factories can retain the visitor through callbacks.
-+            visitor.scanOperatorFactories.clear();
-+        }
-     }
- 
-     private static boolean isSpooledOutput(Session session, PhysicalOperation operation)
-@@ -895,6 +910,7 @@ private class Visitor
+@@ -48,12 +48,12 @@ public ListenableFuture<Void> reserveMemory(String allocationTag, long delta)
      {
-         private final Session session;
-         private final IrExpressionEvaluator evaluator;
-+        private final List<SourceOperatorFactory> scanOperatorFactories = new ArrayList<>();
- 
-         private Visitor(Session session)
-         {
-@@ -2160,6 +2176,7 @@ else if (sourceNode instanceof SampleNode sampleNode) {
-                             getFilterAndProjectMinOutputPageSize(session),
-                             getFilterAndProjectMinOutputPageRowCount(session),
-                             context.getTaskContext().aggregateUserMemoryContext());
-+                    scanOperatorFactories.add(operatorFactory);
- 
-                     return new PhysicalOperation(operatorFactory, outputMappings);
+         if (delta != 0) {
+             synchronized (this) {
+-                memoryUsage += delta;
+-                long roundedUsage = roundUpToGranularity(memoryUsage);
++                long roundedUsage = roundUpToGranularity(memoryUsage + delta);
+                 if (roundedUsage != reportedUsage) {
+                     memoryContext.setBytes(roundedUsage);
+                     reportedUsage = roundedUsage;
                  }
-@@ -2201,7 +2218,7 @@ public PhysicalOperation visitTableScan(TableScanNode node, LocalExecutionPlanCo
++                memoryUsage += delta;
              }
- 
-             Optional<ConnectorTableCredentials> tableCredentials = context.getTaskContext().getTableCredentials(node.getId());
--            OperatorFactory operatorFactory = new TableScanOperatorFactory(
-+            SourceOperatorFactory operatorFactory = new TableScanOperatorFactory(
-                     context.getNextOperatorId()
+         }
+         return NOT_BLOCKED;
 ```
 
-**File**: `core/trino-main/src/test/java/io/trino/execution/TaskTestUtils.java` (modified, +7/-1)
+**File**: `lib/trino-memory-context/src/test/java/io/trino/memory/context/TestMemoryContexts.java` (modified, +24/-0)
 ```diff
-@@ -34,6 +34,7 @@
- import io.trino.server.protocol.spooling.QueryDataEncoders;
- import io.trino.server.protocol.spooling.SpoolingEnabledConfig;
- import io.trino.spi.NodeVersion;
-+import io.trino.spi.connector.ConnectorPageSourceProviderFactory;
- import io.trino.spi.predicate.TupleDomain;
- import io.trino.spiller.GenericSpillerFactory;
- import io.trino.split.PageSinkManager;
-@@ -139,7 +140,12 @@ private TaskTestUtils() {}
+@@ -18,8 +18,12 @@
+ import io.airlift.units.DataSize;
+ import org.junit.jupiter.api.Test;
  
-     public static LocalExecutionPlanner createTestingPlanner()
-     {
--        PageSourceManager pageSourceManager = new PageSourceManager(CatalogServiceProvider.singleton(CATALOG_HANDLE, new TestingPageSourceProvider()));
-+        return createTestingPlanner(new TestingPageSourceProvider());
-+    }
++import java.util.ArrayList;
++import java.util.List;
 +
-+    public static LocalExecutionPlanner createTestingPlanner(ConnectorPageSourceProviderFactory pageSourceProviderFactory)
-+    {
-+        PageSourceManager pageSourceManager = new PageSourceManager(CatalogServiceProvider.singleton(CATALOG_HANDLE, pageSourceProviderFactory));
- 
-         BlockTypeOperators blockTypeOperators = new BlockTypeOperators(PLANNER_CONTEXT.getTypeOperators());
-         NullSafeHashCompiler hashCompiler = new NullSafeHashCompiler(PLANNER_CONTEXT.getTypeOperators());
-```
-
-**File**: `core/trino-main/src/test/java/io/trino/split/TestPageSourceManager.java` (modified, +17/-0)
-```diff
-@@ -50,6 +50,23 @@ public void testSharedMemoryReleasedWithLastReference()
-         assertThat(scanMemoryContext.getBytes()).isEqualTo(0);
+ import static com.google.common.util.concurrent.Futures.immediateVoidFuture;
+ import static io.airlift.units.DataSize.Unit.MEGABYTE;
++import static io.trino.memory.context.AggregatedMemoryContext.newAggregatedMemoryContext;
+ import static io.trino.memory.context.AggregatedMemoryContext.newRootAggregatedMemoryContext;
+ import static io.trino.memory.context.AggregatedMemoryContext.newSimpleAggregatedMemoryContext;
+ import static org.assertj.core.api.Assertions.assertThat;
+@@ -251,6 +255,26 @@ public void testClosedAggregateMemoryContext()
+                 .hasMessage("SimpleAggregatedMemoryContext is already closed");
      }
  
 +    @Test
-+    public void testFactoryFailureReleasesSharedMemory()
++    public void testRefusedReportLeavesNoCharge()
 +    {
-+        var failure = new IllegalStateException("provider creation failed");
-+        AggregatedMemoryContext scanMemoryContext = newSimpleAggregatedMemoryContext();
-+        ConnectorPageSourceProviderFactory factory = memoryContext -> {
-+            memoryContext.setBytes(1024);
-+            assertThat(scanMemoryContext.getBytes()).isEqualTo(1024);
-+            throw failure;
-+        };
-+        var manager = new PageSourceManager(CatalogServiceProvider.singleton(TEST_CATALOG_HANDLE, factory));
++        List<Long> reports = new ArrayList<>();
++        long granule = DataSize.of(1, MEGABYTE).toBytes();
++        RuntimeException refusal = new IllegalStateException("limit exceeded");
++        AggregatedMemoryContext aggregateContext = newAggregatedMemoryContext(bytes -> {
++            if (bytes > granule) {
++                throw refusal;
++            }
++            reports.add(bytes);
++        });
++        LocalMemoryContext localContext = aggregateContext.newLocalMemoryContext("test");
++        localContext.setBytes(granule);
++        assertThatThrownBy(() -> localContext.setBytes(granule + 1)).isSameAs(refusal);
 +
-+        assertThatThrownBy(() -> manager.createPageSourceProvider(TEST_CATALOG_HANDLE, scanMemoryContext))
-+                .isSameAs(failure);
-+        assertThat(scanMemoryContext.getBytes()).isZero();
++        localContext.close();
++        assertThat(reports).containsExactly(granule, 0L);
 +    }
 +
-     @Test
-     public void testReleaseWithoutReference()
+     private static class TestMemoryReservationHandler
+             implements MemoryReservationHandler
      {
 ```
 
-**File**: `core/trino-main/src/test/java/io/trino/sql/planner/TestLocalExecutionPlanner.java` (modified, +59/-0)
+---
+
+### Incident Patch 3: `7b348740` (2026-12-20)
+**Commit Message**: Keep refused growth out of coarse memory contexts
+
+A coarse-grained operator memory context recorded a new size before its
+parent accepted it. After a refusal it kept the refused size, so later
+sizes in the same granule were not reported, and adding bytes built on
+the refused total. Stock queries fail on the refusal, so they don't
+reach this today.
+
+Record the size only after the parent accepts it, as the context's
+try-set path already does.
+
+**File**: `lib/trino-memory-context/src/main/java/io/trino/memory/context/CoarseGrainLocalMemoryContext.java` (modified, +4/-3)
 ```diff
-@@ -14,22 +14,45 @@
- package io.trino.sql.planner;
- 
- import com.google.common.base.Joiner;
-+import com.google.common.collect.ImmutableList;
- import com.google.common.collect.ImmutableMap;
-+import io.trino.memory.MemoryPool;
-+import io.trino.operator.TaskContext;
- import io.trino.plugin.tpch.TpchPlugin;
-+import io.trino.spi.connector.ConnectorPageSourceProvider;
-+import io.trino.sql.planner.iterative.rule.test.PlanBuilder;
-+import io.trino.sql.planner.plan.JoinNode;
-+import io.trino.sql.planner.plan.TableScanNode;
- import io.trino.testing.QueryRunner;
- import io.trino.testing.StandaloneQueryRunner;
- import org.junit.jupiter.api.AfterAll;
- import org.junit.jupiter.api.BeforeAll;
- import org.junit.jupiter.api.Test;
- import org.junit.jupiter.api.TestInstance;
- import org.junit.jupiter.api.parallel.Execution;
-+import org.junit.jupiter.params.ParameterizedTest;
-+import org.junit.jupiter.params.provider.ValueSource;
-+
-+import java.util.concurrent.ScheduledExecutorService;
-+import java.util.concurrent.atomic.AtomicInteger;
- 
- import static io.airlift.testing.Closeables.closeAllRuntimeException;
- import static io.trino.SessionTestUtils.TEST_SESSION;
-+import static io.trino.execution.TaskTestUtils.createTestingPlanner;
- import static io.trino.spi.StandardErrorCode.INVALID_FUNCTION_ARGUMENT;
- import static io.trino.spi.StandardErrorCode.QUERY_EXCEEDED_COMPILER_LIMIT;
-+import static io.trino.spi.type.BigintType.BIGINT;
-+import static io.trino.sql.ir.Booleans.TRUE;
-+import static io.trino.sql.planner.SchedulingOrderVisitor.scheduleOrder;
-+import static io.trino.sql.planner.TestingPlannerContext.PLANNER_CONTEXT;
-+import static io.trino.sql.planner.plan.JoinNode.DistributionType.PARTITIONED;
-+import static io.trino.sql.planner.plan.JoinType.INNER;
-+import static io.trino.testing.TestingTaskContext.createTaskContext;
- import static io.trino.testing.assertions.TrinoExceptionAssert.assertTrinoExceptionThrownBy;
- import static java.util.Collections.nCopies;
-+import static java.util.concurrent.Executors.newSingleThreadScheduledExecutor;
-+import static org.assertj.core.api.Assertions.assertThat;
-+import static org.assertj.core.api.Assertions.assertThatThrownBy;
- import static org.junit.jupiter.api.TestInstance.Lifecycle.PER_CLASS;
- import static org.junit.jupiter.api.parallel.ExecutionMode.CONCURRENT;
- 
-@@ -54,6 +77,42 @@ public void cleanup()
-         runner = null;
+@@ -65,13 +65,14 @@ synchronized long getExactBytes()
+     @Override
+     public synchronized ListenableFuture<Void> setBytes(long bytes)
+     {
+-        exactBytes = bytes;
+         long roundedUpBytes = roundUpToNearest(bytes);
++        ListenableFuture<Void> future = Futures.immediateVoidFuture();
+         if (roundedUpBytes != currentBytes) {
++            future = delegate.setBytes(roundedUpBytes);
+             currentBytes = roundedUpBytes;
+-            return delegate.setBytes(currentBytes);
+         }
+-        return Futures.immediateVoidFuture();
++        exactBytes = bytes;
++        return future;
      }
  
-+    @ParameterizedTest
-+    @ValueSource(booleans = {false, true})
-+    public void testScanMemoryReleasedOnPlanningFailure(boolean failOnSecondProvider)
+     @Override
+```
+
+**File**: `lib/trino-memory-context/src/test/java/io/trino/memory/context/TestMemoryContexts.java` (modified, +16/-0)
+```diff
+@@ -275,6 +275,22 @@ public void testRefusedReportLeavesNoCharge()
+         assertThat(reports).containsExactly(granule, 0L);
+     }
+ 
++    @Test
++    public void testCoarseGrainRefusedReport()
 +    {
-+        var builder = new PlanBuilder(new PlanNodeIdAllocator(), PLANNER_CONTEXT, TEST_SESSION);
-+        Symbol probeKey = builder.symbol("probe", BIGINT);
-+        Symbol buildKey = builder.symbol("build", BIGINT);
-+        TableScanNode probe = builder.tableScan(ImmutableList.of(probeKey), false);
-+        TableScanNode build = builder.tableScan(ImmutableList.of(buildKey), false);
-+        JoinNode join = builder.join(INNER, PARTITIONED, builder.filter(TRUE, probe), build, new JoinNode.EquiJoinClause(probeKey, buildKey));
-+
-+        try (ScheduledExecutorService executor = newSingleThreadScheduledExecutor()) {
-+            TaskContext taskContext = createTaskContext(executor, executor, TEST_SESSION);
-+            MemoryPool memoryPool = taskContext.getQueryContext().getMemoryPool();
-+            var providerFailure = new IllegalStateException("provider creation failed");
-+            var outputFailure = new IllegalStateException("output planning failed");
-+            var providers = new AtomicInteger();
-+            LocalExecutionPlanner planner = createTestingPlanner(memoryContext -> {
-+                memoryContext.setBytes(1024);
-+                if (providers.incrementAndGet() == 2) {
-+                    assertThat(memoryPool.getReservedBytes()).isEqualTo(2048);
-+                    if (failOnSecondProvider) {
-+                        throw providerFailure;
-+                    }
-+                }
-+                return new ConnectorPageSourceProvider() {};
-+            });
-+
-+            assertThatThrownBy(() -> planner.plan(taskContext, join, join.getOutputSymbols(), scheduleOrder(join), (_, _, _, _, _) -> {
-+                throw outputFailure;
-+            })).isSameAs(failOnSecondProvider ? providerFailure : outputFailure);
-+            assertThat(providers.get()).isEqualTo(2);
-+            assertThat(memoryPool.getReservedBytes()).isZero();
-+        }
++        long granule = DataSize.of(1, MEGABYTE).toBytes();
++        LocalMemoryContext delegate = newAggregatedMemoryContext(bytes -> {
++            if (bytes > granule) {
++                throw new IllegalStateException("limit exceeded");
++            }
++        }).newLocalMemoryContext("test");
++        CoarseGrainLocalMemoryContext coarseGrainContext = new CoarseGrainLocalMemoryContext(delegate, granule);
++        coarseGrainContext.setBytes(granule);
++        assertThatThrownBy(() -> coarseGrainContext.setBytes(granule + 1)).hasMessage("limit exceeded");
++        assertThat(coarseGrainContext.getBytes()).isEqualTo(granule);
++        assertThat(coarseGrainContext.getExactBytes()).isEqualTo(granule);
 +    }
 +
-     @Test
-     public void testProjectionCompilerFailure()
+     private static class TestMemoryReservationHandler
+             implements MemoryReservationHandler
      {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #32881** (2026-12-19): Push down Delta partition filters with id column mapping (@atishay-kasliwal)
-- **PR #32880** (2026-12-19): Update RoaringBitmap to 1.7.0 (@wendigo)
-- **PR #32872** (2026-12-19): Test Snowflake connector using Fakesnow (@dain)
-- **PR #32870** (2026-12-19): Upgrade dependencies (@wendigo)
-- **PR #32866** (2026-12-18): Update units to 1.16 (@wendigo)
-- **PR #32864** (2026-12-18): Fix worker OOM when splitting pages with large RLE values (@raunaqmorarka)
+- **PR #32911** (2026-12-21): Bump io.airlift:airbase from 433 to 435 in the airlift group (@dependabot[bot])
+- **PR #32909** (2026-12-21): Keep semi-join set reserved while probed (@dain)
+- **PR #32904** (closed): Support concurrent multipart uploads in S3OutputStream (@wendigo)
+- **PR #32903** (2026-12-21): Update bun to 1.5.0 (@wendigo)
+- **PR #32900** (2026-12-21): Remove machine learning functions (@dain)
+- **PR #32899** (2026-12-21): Fix listagg dropping values at multiples of 1024 (@dain)
 
 ---
 
@@ -2616,43 +2184,58 @@ original failure and leave successful plans' reference counts intact.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Avoid C2 crash in vectorized block serde
+## X. Count built blocks in transformed page size
 
 **RULE**:
-When implementing operations in `core/trino-spi/src/main/java/io/trino/spi/block/ByteArrayBlockEncoding.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trinodb/trino. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `plugin/trino-hive/src/main/java/io/trino/plugin/hive/TransformConnectorPageSource.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trinodb/trino. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c3031bd3`: Avoid C2 crash in vectorized block serde. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a7067041`: Count built blocks in transformed page size. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/trino-spi/src/main/java/io/trino/spi/block/ByteArrayBlockEncoding.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `plugin/trino-hive/src/main/java/io/trino/plugin/hive/TransformConnectorPageSource.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-import jdk.incubator.vector.LongVector;
-import static io.trino.spi.block.ValidityMasks.ByteLanes.BYTE_LANE_BITS;
-import static io.trino.spi.block.ValidityMasks.ByteLanes.BYTE_LANE_WORD_ELEMENT;
-import static io.trino.spi.block.ValidityMasks.USE_FROM_LONG;
-import static io.trino.spi.block.ValidityMasks.VALIDITY_WORD_SPECIES;
-import static jdk.incubator.vector.VectorOperators.NE;
-            VectorMask<Byte> mask = USE_FROM_LONG
-                    ? VectorMask.fromLong(BYTE_SPECIES, validBits)
-                    : LongVector.broadcast(VALIDITY_WORD_SPECIES, validBits).reinterpretAsBytes().rearrange(BYTE_LANE_WORD_ELEMENT).and(BYTE_LANE_BITS).compare(NE, 0);
-            VectorMask<Byte> nonNullMask = USE_FROM_LONG
-                    ? VectorMask.fromLong(BYTE_SPECIES, validBits)
-                    : LongVector.broadcast(VALIDITY_WORD_SPECIES, validBits).reinterpretAsBytes().rearrange(BYTE_LANE_WORD_ELEMENT).and(BYTE_LANE_BITS).compare(NE, 0);
+import java.util.Set;
+import static com.google.common.collect.Sets.newIdentityHashSet;
+            // A block reports its nested blocks as whole parts, but the same nested block can also be
+            // walked part by part as a channel, so expand every block and count each part once
+            RetainedBytesByPartVisitor visitor = new RetainedBytesByPartVisitor();
+            retainedBytesForEachPart(visitor);
+            return visitor.getRetainedSizeInBytes();
+
+        private static final class RetainedBytesByPartVisitor
+                implements ObjLongConsumer<Object>
+        {
+            private final Set<Object> countedParts = newIdentityHashSet();
+            private final Set<Block> expandedBlocks = newIdentityHashSet();
+            private long retainedSizeInBytes;
+
+            public long getRetainedSizeInBytes()
+            {
+                return retainedSizeInBytes;
+            }
+
+            @Override
+            public void accept(Object part, long retainedBytes)
+            {
+                // walk each block the first time it is reported, whether whole or as itself;
+                // the walk reports the block again with its instance size, which is counted
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-            VectorMask<Byte> mask = VectorMask.fromLong(BYTE_SPECIES, validBits);
-            VectorMask<Byte> nonNullMask = VectorMask.fromLong(BYTE_SPECIES, validBits);
+            return INSTANCE_SIZE +
+                    sizeOf(blocks) +
+                    sourcePage.getRetainedSizeInBytes();
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c3031bd3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a7067041` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

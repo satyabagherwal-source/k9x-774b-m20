@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-21T15:40:53.009Z",
+  "last_updated": "2026-12-21T15:57:48.460Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5541,14 +5541,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-1jehuang-jcode",
-      "content_hash": "b092e04f5c73251b8e4f5dacb167914fd49f03b4fcf6f002a9db16f7456935c1",
-      "verified_at": "2026-12-19T22:44:56.802Z",
+      "content_hash": "b51bcbe7d6ed3e3ae642d2c1180373288290cad2435d9fb847e45d74a63ab431",
+      "verified_at": "2026-12-21T15:57:34.944Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T22:44:56.802Z"
+      "last_updated": "2026-12-21T15:57:34.944Z"
     },
     "wix/Detox": {
       "repository": "wix/Detox",
@@ -7731,14 +7731,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-trinodb-trino",
-      "content_hash": "1f1fd21e1e8c3c76ece1a1c598eb0557b3236dbfe459c709ccd9616820b43c5a",
-      "verified_at": "2026-12-20T06:49:16.359Z",
+      "content_hash": "abf0ebabc7a7f9f300f877361e148d1bbbed8338bf10ba3340986e8e6d9dae25",
+      "verified_at": "2026-12-21T15:57:48.460Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T06:49:16.359Z"
+      "last_updated": "2026-12-21T15:57:48.460Z"
     },
     "pinterest/gestalt": {
       "repository": "pinterest/gestalt",
@@ -14931,14 +14931,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-scrapinghub-dateparser",
-      "content_hash": "bd4dce61626f58fa8c2a4db6571518bfa81235d6ed9e2b90bf2191575bd2bc85",
-      "verified_at": "2026-12-15T20:24:30.861Z",
+      "content_hash": "b2bbfb1d5641b2719dfb87e5864cd17f0a86b446460f3e9021152cb98c4a0c1c",
+      "verified_at": "2026-12-21T15:57:37.768Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T20:24:30.861Z"
+      "last_updated": "2026-12-21T15:57:37.768Z"
     },
     "google/closure-compiler": {
       "repository": "google/closure-compiler",

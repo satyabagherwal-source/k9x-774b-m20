@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-21T15:41:00.588Z",
+  "updated_at": "2026-12-21T15:57:57.235Z",
   "stats": {
-    "total_discovered": 21225,
-    "approved_pending_harvest": 20195,
+    "total_discovered": 21230,
+    "approved_pending_harvest": 20200,
     "harvested_count": 0,
     "rejected_count": 1030,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 20163,
-      "OFFICIAL_DOCUMENTATION": 612,
+      "COMMUNITY_AND_EXPERT": 20167,
+      "OFFICIAL_DOCUMENTATION": 613,
       "STANDARDS_AND_SPECIFICATIONS": 250,
       "ENGINEERING_BLOGS": 12,
       "SECURITY_ADVISORIES": 166,
@@ -459771,6 +459771,116 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dathere-qsv-learnings.md",
         "fileName": "dathere-qsv-learnings.md"
+      }
+    },
+    "SRC-5C1332D5F924": {
+      "id": "SRC-5C1332D5F924",
+      "url": "https://openrouter.ai/api/v1/chat/completions",
+      "title": "https://openrouter.ai/api/v1/chat/completions",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T15:57:53.427Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/1jehuang-jcode-learnings.md",
+        "fileName": "1jehuang-jcode-learnings.md"
+      }
+    },
+    "SRC-ADCE5CAB6ED0": {
+      "id": "SRC-ADCE5CAB6ED0",
+      "url": "https://integrate.api.nvidia.com/v1/chat/completions",
+      "title": "https://integrate.api.nvidia.com/v1/chat/completions",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T15:57:53.713Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/1jehuang-jcode-learnings.md",
+        "fileName": "1jehuang-jcode-learnings.md"
+      }
+    },
+    "SRC-DFD2A15F0937": {
+      "id": "SRC-DFD2A15F0937",
+      "url": "https://api.groq.com/openai/v1/chat/completions",
+      "title": "https://api.groq.com/openai/v1/chat/completions",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T15:57:53.965Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/1jehuang-jcode-learnings.md",
+        "fileName": "1jehuang-jcode-learnings.md"
+      }
+    },
+    "SRC-9EF6330B8289": {
+      "id": "SRC-9EF6330B8289",
+      "url": "https://example.invalid/v1/chat/completions",
+      "title": "https://example.invalid/v1/chat/completions",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T15:57:54.224Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/1jehuang-jcode-learnings.md",
+        "fileName": "1jehuang-jcode-learnings.md"
+      }
+    },
+    "SRC-6902D28FF36D": {
+      "id": "SRC-6902D28FF36D",
+      "url": "https://dateparser.readthedocs.io/en/stable/history.html",
+      "title": "https://dateparser.readthedocs.io/en/stable/history.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T15:57:57.235Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/scrapinghub-dateparser-learnings.md",
+        "fileName": "scrapinghub-dateparser-learnings.md"
       }
     }
   }
