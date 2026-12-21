@@ -20886,3 +20886,5 @@ Every entry in this ledger must capture:
 | `learn-github-pulumi-pulumi` | `https://github.com/pulumi/pulumi` | `02dcfb37` | Multi-dimensional audit evidence | 2026-12-21T22:21:46.828Z |
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `d8f26741` | Multi-dimensional audit evidence | 2026-12-21T22:21:47.403Z |
 | `learn-github-volcengine-openviking` | `https://github.com/volcengine/OpenViking` | `41a2347c` | Multi-dimensional audit evidence | 2026-12-21T22:21:50.157Z |
+| `learn-github-rainbow-me-rainbow` | `https://github.com/rainbow-me/rainbow` | `cac28b27` | Multi-dimensional audit evidence | 2026-12-21T22:36:50.817Z |
+| `learn-github-apache-pinot` | `https://github.com/apache/pinot` | `e4564621` | Multi-dimensional audit evidence | 2026-12-21T22:36:58.291Z |

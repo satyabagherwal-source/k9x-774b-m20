@@ -4,22 +4,22 @@
 {
   "source_repository": "rainbow-me/rainbow",
   "source_url": "https://github.com/rainbow-me/rainbow",
-  "source_version": "66a1736d",
+  "source_version": "cac28b27",
   "license": "GPL-3.0",
-  "timestamp": "2026-12-18T10:18:24.314Z",
+  "timestamp": "2026-12-21T22:36:51.350Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-rainbow-me-rainbow",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [rainbow-me/rainbow](https://github.com/rainbow-me/rainbow) (Revision: `66a1736d`).  
-> **License**: GPL-3.0 | **Timestamp**: `2026-12-18T10:18:24.314Z`  
+> **Provenance**: Harvested from [rainbow-me/rainbow](https://github.com/rainbow-me/rainbow) (Revision: `cac28b27`).  
+> **License**: GPL-3.0 | **Timestamp**: `2026-12-21T22:36:51.350Z`  
 > **Learning ID**: `learn-github-rainbow-me-rainbow`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `rainbow-me/rainbow` (Commit: `66a1736d`)
+- **Target Repository**: `rainbow-me/rainbow` (Commit: `cac28b27`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rainbow-me-rainbow-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rainbow-me/rainbow](https://github.com/rainbow-me/rainbow))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T10:18:21.565Z  
+> **Harvest Timestamp**: 2026-12-21T22:36:48.480Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -631,14 +631,14 @@ export function useSwapEstimatedGasFee(overrideGasSettings?: GasSettings) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #8006** (2026-12-19): **fix(assets): normalize token IDs and tolerate incomplete metadata**
+  *Symptoms*: **Review continues in [#8009](https://github.com/rainbow-me/rainbow/pull/8009).** This PR was marked indirectly merged during a stack reorder; its code was not merged into `develop`. The replacement preserves this layer's diff. This discussion is retained for review history.  Current review order: [#7960](https://github.com/rainbow-me/rainbow/pull/7960) → [#7987](https://github.com/rainbow-me/rainbow/pull/7987) → [#8009](https://github.com/rainbow-me/rainbow/pull/8009) → [#8010](https://github.com/rainbow-me/rainbow/pull/8010) → [#8011](https://github.com/rainbow-me/rainbow/pull/8011) → [#8012](https://github.com/rainbow-me/rainbow/pull/8012) → [#8013](https://github.com/rainbow-me/rainbow/pull/8013) → [#8014](https://github.com/rainbow-me/rainbow/pull/8014) → [#8015](https://github.com/rainbow-me/rainbow/pull/8015) → [#8008](https://github.com/rainbow-me/rainbow/pull/8008).  ---  Checksummed EVM addresses could produce mixed-case token IDs and miss lowercase balance-store entries. Normalize EVM IDs in the shared constructor, route direct search/position builders through it, and canonicalize Discover's legacy RPC imports with `getAddress(...).toLowerCase()`, including unprefixed inputs. Preserve Solana address casing and native identities. Market cards reuse their pricing token ID for color lookup.  The existing EVM color lookup now reads the authoritative holding instead of the legacy converter, which dropped fallback-only colors. The hook can use a holding's fallback after 
+
 - **Issue #8003** (2026-12-17): **fix(assets): normalize token identities and preserve fallback colors**
   *Symptoms*: Replaced by #8006, which contains these fixes on #7987 before #7984.  GitHub automatically marked this PR merged into the presentation branch during stack reordering because its new head became an ancestor of its former base. Nothing was merged into develop. Continue review at #8006.  Current order: #7987 → #8006 → #7984 → #7985 → #7961 → #7963 → #7975 → #7977.
   **Post-Mortem & Fix Analysis**:
   > Launch in [simulator](http://localhost:29070/install/http?url=https://app-team.p.rainbow.me/jin/normalize-token-ids/4852f6e3882f3ce563c157439597bd581c0d022d.app.zip&platform=ios&destination=simulator) or [device](http://localhost:29070/install/http?url=https://app-team.p.rainbow.me/jin/normalize-token-ids/4852f6e3882f3ce563c157439597bd581c0d022d.ipa&platform=ios&destination=device) for 4852f6e3882f3ce563c157439597bd581c0d022d
   > Launch in [simulator](http://localhost:29070/install/http?url=https://app-team.p.rainbow.me/jin/normalize-token-ids/5bf25d42ea406d6278b3bce07172da2faadf5b94.app.zip&platform=ios&destination=simulator) or [device](http://localhost:29070/install/http?url=https://app-team.p.rainbow.me/jin/normalize-token-ids/5bf25d42ea406d6278b3bce07172da2faadf5b94.ipa&platform=ios&destination=device) for 5bf25d42ea406d6278b3bce07172da2faadf5b94
-
-- **Issue #8002** (2026-12-16): **fix(perps): let wallets with a perps balance open positions without onchain funds (APP-4022)**
-  *Symptoms*: Fixes APP-4022  ## What changed (plus any additional context for devs)  Wallets that keep all their money in perps couldn't open new positions. With almost nothing onchain, the Perps home button read "Fund Wallet" (although tapping it still started a new position), and the button on a market page read "Fund Wallet" and opened the add-cash flow, so there was no way to trade that market. Both buttons looked at onchain assets before looking at the perps balance.  Both buttons now check the perps balance first:  | Available perps balance | Onchain assets | Button | | --- | --- | --- | | Yes | Any | New Position (home) / Open Position (market) | | None | Yes | Deposit | | None | None | Fund Wallet |  The rule lives in one hook, `useOpenPositionPrerequisite`, which supplies both the label and the tap action, so the two can't disagree again. The balance card at the top of Perps home is unchanged: it only offers funding when the perps balance is zero.  Two behaviors stay as they were:  - "Available" means free to trade. A wallet whose whole perps balance is locked as margin still sees Deposit or Fund Wallet on Perps home. - Until a wallet's Hyperliquid account data has loaded for the first time, its balance reads as $0, so a funded wallet can see Deposit or Fund Wallet until the request finishes. This is separate from the order of the checks and also affects the balance shown on the card.  #7994 adds a hook at the same path with the previous order of checks. Whichever PR merges secon
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -655,429 +655,289 @@ export function useSwapEstimatedGasFee(overrideGasSettings?: GasSettings) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `855be062` (2026-12-16)
-**Commit Message**: fix(perps): let wallets with a perps balance open positions without onchain funds (APP-4022) (#8002)
+### Incident Patch 1: `cac28b27` (2026-12-21)
+**Commit Message**: fix(perps): don't fetch Hyperliquid account data without a wallet address (#7992)
 
-Fixes APP-4022
+Fixes Sentry
+[RAINBOW-WALLET-3ZHT](https://rainbow-me.sentry.io/issues/7483505790/)
+and
+[RAINBOW-WALLET-3ZHS](https://rainbow-me.sentry.io/issues/RAINBOW-WALLET-3ZHS),
+plus the same-cause siblings
+[RAINBOW-WALLET-3XE7](https://rainbow-me.sentry.io/issues/RAINBOW-WALLET-3XE7)
+and
+[RAINBOW-WALLET-3Z2G](https://rainbow-me.sentry.io/issues/RAINBOW-WALLET-3Z2G)
 
 ## What changed (plus any additional context for devs)
 
-Wallets that keep all their money in perps couldn't open new positions.
-With almost nothing onchain, the Perps home button read "Fund Wallet"
-(although tapping it still started a new position), and the button on a
-market page read "Fund Wallet" and opened the add-cash flow, so there
-was no way to trade that market. Both buttons looked at onchain assets
-before looking at the perps balance.
+The Hyperliquid SDK rejects requests whose `user` is not a hex address
+(`ValiError: Invalid format … received ""`). The perps account store
+kept sending such requests. The wallet's `accountAddress` is `''` until
+wallets load and an account is selected. The Hyperliquid clients were
+built with that empty string, and the account, open orders, and trades
+query stores fetched anyway. Each fetch fires `userAbstraction`,
+`spotClearinghouseState`, and `clearinghouseState` together, so the four
+Sentry issues are this one failure, grouped by whichever request
+rejected first. Nothing reached Hyperliquid: the SDK's client-side
+request validation throws first.
 
-Both buttons now check the perps balance first:
+Now:
+- `useHyperliquidClients` exposes `addr
 
-| Available perps balance | Onchain assets | Button |
-| --- | --- | --- |
-| Yes | Any | New Position (home) / Open Position (market) |
-| None | Yes | Deposit |
-| None | None | Fund Wallet |
-
-The rule lives in one hook, `useOpenPositionPrerequisite`, which
-supplies both the label and the tap action, so the two can't disagree
-again. The balance card at the top of Perps home is unchanged: it only
-offers funding when the perps balance is zero.
-
-Two behaviors stay as they were:
-
-- "Available" means free to trade. A wallet whose whole perps balance is
-locked as margin still sees Depo
-
-**File**: `src/features/perps/components/PerpsNavigatorFooter.tsx` (modified, +5/-18)
+**File**: `src/features/perps/services/index.ts` (modified, +13/-2)
 ```diff
-@@ -14,9 +14,9 @@ import { DEFAULT_MOUNT_ANIMATIONS } from '@/components/utilities/MountWhenFocuse
- import { Box, Text, TextShadow, useColorMode } from '@/design-system';
- import { typeHierarchy } from '@/design-system/typography/typeHierarchy';
- import { opacity } from '@/design-system/utils/opacity';
--import { useAddCashRoute } from '@/features/cash/navigation/useAddCashRoute';
- import { HyperliquidButton } from '@/features/perps/components/HyperliquidButton';
- import { usePerpsAccentColorContext } from '@/features/perps/context/PerpsAccentColorContext';
-+import { useOpenPositionPrerequisite } from '@/features/perps/hooks/useOpenPositionPrerequisite';
- import { PerpsNavigation, usePerpsNavigationStore } from '@/features/perps/navigation/perpsNavigation';
- import { useOrderAmountValidation } from '@/features/perps/stores/derived/useOrderAmountValidation';
- import { useHlNewPositionStore } from '@/features/perps/stores/hlNewPositionStore';
-@@ -26,10 +26,8 @@ import { PerpPositionSide } from '@/features/perps/types';
- import { getHyperliquidTokenId, parseHyperliquidErrorMessage } from '@/features/perps/utils';
- import * as i18n from '@/languages';
- import { logger, RainbowError } from '@/logger';
--import Navigation from '@/navigation/Navigation';
- import Routes from '@/navigation/routesNames';
- import { type PerpsRoute } from '@/navigation/types';
--import { useUserAssetSearch } from '@/state/assets/userAssetsSearch';
- import { useLiveTokensStore } from '@/state/liveTokens/liveTokensStore';
- import { useNavigationStore } from '@/state/navigation/navigationStore';
- import { fontWithWidth } from '@/styles/buildTextStyles';
-@@ -125,10 +123,7 @@ const PerpsAccountScreenFooter = () => {
-   const { isDarkMode } = useColorMode();
-   const { accentColors } = usePerpsAccentColorContext();
-   const safeAreaInsets = useSafeAreaInsets();
--  const balance = useHyperliquidAccountStore(state => state.getBalance());
--  const hasZeroBalance = Number(balance) === 0;
--  const hasDefaultAssets = useUserAssetSearch(s => s.defaultAssetIds.length > 0);
--  const { navigateToAddCash } = useAddCashRoute();
-+  const prerequisite = useOpenPositionPrerequisite();
+@@ -1,13 +1,20 @@
+ import { createDerivedStore } from '@storesjs/stores';
++import { isAddress } from 'viem';
  
-   return (
-     <>
-@@ -152,12 +147,8 @@ const PerpsAccountScreenFooter = () => {
-       )}
-       <HyperliquidButton
-         onPress={() => {
--          if (hasZeroBalance) {
--            if (!hasDefaultAssets) {
--              navigateToAddCash();
--            } else {
--              Navigation.handleAction(Routes.PERPS_DEPOSIT_SCREEN);
--            }
-+          if (prerequisite) {
-+            prerequisite.navigate();
-           } else {
-             PerpsNavigation.navigate(Routes.PERPS_SEARCH_SCREEN, { type: 'newPosition' });
-           }
-@@ -169,11 +160,7 @@ const PerpsAccountScreenFooter = () => {
-         alignItems={'center'}
-       >
-         <Text size="20pt" weight={'black'} color={isDarkMode ? 'black' : 'white'}>
--          {!hasDefaultAssets
--            ? i18n.t(i18n.l.perps.actions.fund_wallet)
--            : hasZeroBalance
--              ? i18n.t(i18n.l.perps.deposit.title)
--              : i18n.t(i18n.l.perps.actions.new_position)}
-+          {prerequisite?.label ?? i18n.t(i18n.l.perps.actions.new_position)}
-         </Text>
-       </HyperliquidButton>
-     </>
-```
-
-**File**: `src/features/perps/hooks/useOpenPositionPrerequisite.native.test.tsx` (added, +67/-0)
-```diff
-@@ -0,0 +1,67 @@
-+import React, { act } from 'react';
-+
-+import { createBaseStore } from '@storesjs/stores';
-+import { type ReactNativeType } from 'react-native/types_generated/Libraries/Renderer/shims/ReactNativeTypes.d';
-+import { afterEach, expect, it, vi } from 'vitest';
-+
-+import { useHyperliquidAccountStore } from '@/features/perps/stores/hyperliquidAccountStore';
-+import * as i18n from '@/languages';
-+import Routes from '@/navigation/routesNames';
-+import { useUserAssetSearch } from '@/state/assets/userAssetsSearch';
-+
-+import { useOpenPositionPrerequisite } from './useOpenPositionPrerequisite';
-+
-+const navigateToAddCash = vi.hoisted(() => vi.fn());
-+const handleAction = vi.hoisted(() => vi.fn());
-+
-+vi.mock('@/features/perps/stores/hyperliquidAccountStore', () => ({
-+  useHyperliquidAccountStore: createBaseStore(() => ({ hasBalance: () => false })),
-+}));
-+vi.mock('@/state/assets/userAssetsSearch', () => ({ useUserAssetSearch: createBaseStore(() => ({ defaultAssetIds: [] })) }));
-+vi.mock('@/features/cash/navigation/useAddCashRoute', () => ({ useAddCashRoute: () => ({ navigateToAddCash }) }));
-+vi.mock('@/navigation/Navigation', () => ({ default: { handleAction } }));
-+
-+const renderer = await vi.importActual<ReactNativeType>('react-native/Libraries/Renderer/implementations/ReactNativeRenderer-dev');
-+
-+let prerequisite: ReturnType<typeof useOpenPositionPrerequisite>;
-+
-+function Consumer() {
-+  prerequisite = useOpenPositionPrerequisite();
-+  return null;
-+}
-+
-+function render({ perps, onchain }: { perps: boolean; onchain: boolean }) {
-+  useHyperliquidAccountStore.setState({ hasBalance: () => perps });
-+  useUserAssetSearch.setState({ defaultAssetIds: onchain ? ['eth_1'] : [] });
-+  act(() => renderer.render(<Consumer />, 111, undefined, undefined));
-+}
-+
-+afterEach(() => {
-+  act(() => renderer.unmountComponentAtNode(111));
-+  vi.clearAllMocks();
-+});
-+
-+it.each([{ onchain: false }, { onchain: true }])('needs no funding with a perps balance (onchain assets: $onchain)', ({ onchain }) => {
-+  render({ perps: true, onchain });
-+  expect(prerequisite).toBeUndefined();
-+});
-+
-+it('offers a deposit with onchain assets and no perps balance', () => {
-+  render({ perps: false, onchain: true });
-+  expect(prerequisite?.label).toBe(i18n.t(i18n.l.perps.deposit.title));
-+
-+  prerequisite?.navigate();
-+  expect(handleAction).toHaveBeenCalledExactlyOnceWith(Routes.PERPS_DEPOSIT_SCREEN);
-+  expect(navigateToAddCash).not.toHaveBeenCalled();
-+});
-+
-+it('offers to fund the wallet with no perps balance or onchain assets', () => {
-+  render({ perps: false, onchain: false });
-+  expect(prerequisite?.label).toBe(i18n.t(i18n.l.perps.actions.fund_wallet));
-+
-+  // Buttons call this with a press event, which navigateToAddCash would treat as its navigate callback
-+  const onPress: (event: object) => void = prerequisite!.navigate;
-+  onPress({});
-+  expect(navigateToAddCash).toHaveBeenCalledExactlyOnceWith();
-+  expect(handleAction).not.toHaveBeenCalled();
-+});
-```
-
-**File**: `src/features/perps/hooks/useOpenPositionPrerequisite.ts` (added, +30/-0)
-```diff
-@@ -0,0 +1,30 @@
-+import { useMemo } from 'react';
-+
-+import { useAddCashRoute } from '@/features/cash/navigation/useAddCashRoute';
-+import { useHyperliquidAccountStore } from '@/features/perps/stores/hyperliquidAccountStore';
-+import * as i18n from '@/languages';
-+import Navigation from '@/navigation/Navigation';
-+import Routes from '@/navigation/routesNames';
-+import { useUserAssetSearch } from '@/state/assets/userAssetsSearch';
-+
-+type OpenPositionPrerequisite = {
-+  label: string;
-+  navigate: () => void;
-+};
-+
-+/** The funding step a wallet must take before it can open a perp position, if any */
-+export function useOpenPositionPrerequisite(): OpenPositionPrerequisite | undefined {
-+  const hasPerpsBalance = useHyperliquidAccountStore(state => state.hasBalance());
-+  const hasDefaultAssets = useUserAssetSearch(s => s.defaultAssetIds.length > 0);
-+  const { navigateToAddCash } = useAddCashRoute();
-+
-+  return useMemo(() => {
-+    if (hasPerpsBalance) return undefined;
-+    if (hasDefaultAssets) return { label: i18n.t(i18n.l.perps.deposit.title), navigate: navigateToDeposit };
-+    return { label: i18n.t(i18n.l.perps.actions.fund_wallet), navigate: () => navigateToAddCash() };
-+  }, [hasDefaultAssets, hasPerpsBalance, navigateToAddCash]);
-+}
-+
-+function navigateToDeposit() {
-+  Navigation.handleAction(Routes.PERPS_DEPOSIT_SCREEN);
-+}
-```
-
-**File**: `src/features/perps/screens/perp-detail-screen/SheetFooter.tsx` (modified, +4/-22)
-```diff
-@@ -6,15 +6,14 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
++import { RainbowError } from '@/logger';
+ import { useWalletsStore } from '@/state/wallets/walletsStore';
  
- import { EasingGradient } from '@/components/easing-gradient/EasingGradient';
- import { Box, Text, useColorMode } from '@/design-system';
--import { useAddCashRoute } from '@/features/cash/navigation/useAddCashRoute';
- import { HyperliquidButton } from '@/features/perps/components/HyperliquidButton';
-+import { useOpenPositionPrerequisite } from '@/features/perps/hooks/useOpenPositionPrerequisite';
- import { navigateToNewPositionScreen } from '@/features/perps/navigation/marketNavigation';
- import { useHyperliquidAccountStore } from '@/features/perps/stores/hyperliquidAccountStore';
- import { type PerpMarket } from '@/features/perps/types';
- import * as i18n from '@/languages';
- import Navigation from '@/navigation/Navigation';
- import Routes from '@/navigation/routesNames';
--import { useUserAssetSearch } from '@/state/assets/userAssetsSearch';
+ import { HyperliquidAccountClient } from './hyperliquid-account-client';
+ import { HyperliquidExchangeClient } from './hyperliquid-exchange-client';
  
- // 32px for the easing gradient + 48px for the buttons + 12px for the extra bottom padding away from the area inset
- export const SHEET_FOOTER_HEIGHT = 32 + 48 + 12;
-@@ -31,27 +30,10 @@ export function SheetFooter({ backgroundColor, market }: SheetFooterProps) {
++const NO_ACCOUNT = Object.freeze({ accountClient: null, address: null, exchangeClient: null });
++
+ export const useHyperliquidClients = createDerivedStore(
+   $ => {
+     const address = $(useWalletsStore).accountAddress;
++    // accountAddress is '' until a wallet is loaded and an account is selected
++    if (!isAddress(address, { strict: false })) return NO_ACCOUNT;
++
+     const accountClient = new HyperliquidAccountClient(address);
  
-   const position = useHyperliquidAccountStore(state => state.getPosition(market.symbol));
-   const hasPosition = !!position;
--  const hasPerpsBalance = useHyperliquidAccountStore(state => Number(state.getBalance()) !== 0);
--  const hasDefaultAssets = useUserAssetSearch(s => s.defaultAssetIds.length > 0);
--  const { navigateToAddCash } = useAddCashRoute();
-+  const prerequisite = useOpenPositionPrerequisite();
- 
-   const noPositionButton = useMemo(() => {
--    if (!hasDefaultAssets) {
--      return {
--        onPress: () => {
--          navigateToAddCash();
--        },
--        text: i18n.t(i18n.l.perps.actions.fund_wallet),
--      };
--    }
--    if (!hasPerpsBalance) {
--      return {
--        onPress: () => {
--          Navigation.handleAction(Routes.PERPS_DEPOSIT_SCREEN);
--        },
--        text: i18n.t(i18n.l.perps.deposit.title),
--      };
--    }
-+    if (prerequisite) return { onPress: prerequisite.navigate, text: prerequisite.label };
      return {
-       onPress: () => {
-         navigateToNewPositionScreen(market);
-@@ -63,7 +45,7 @@ export function SheetFooter({ backgroundColor, market }: SheetFooterProps) {
-       },
-       text: i18n.t(i18n.l.perps.actions.open_position),
-     };
--  }, [hasDefaultAssets, hasPerpsBalance, market, navigateToAddCash, navigation]);
-+  }, [prerequisite, market, navigation]);
+@@ -20,9 +27,13 @@ export const useHyperliquidClients = createDerivedStore(
+ );
  
-   return (
-     <Box pointerEvents="box-none" position="absolute" bottom="0px" width="full">
+ export function getHyperliquidAccountClient(): HyperliquidAccountClient {
+-  return useHyperliquidClients.getState().accountClient;
++  const { accountClient } = useHyperliquidClients.getState();
++  if (!accountClient) throw new RainbowError('[HyperliquidClients] No account address');
++  return accountClient;
+ }
+ 
+ export function getHyperliquidExchangeClient(): HyperliquidExchangeClient {
+-  return useHyperliquidClients.getState().exchangeClient;
++  const { exchangeClient } = useHyperliquidClients.getState();
++  if (!exchangeClient) throw new RainbowError('[HyperliquidClients] No account address');
++  return exchangeClient;
+ }
 ```
 
----
-
-### Incident Patch 2: `64d4b9e1` (2026-12-15)
-**Commit Message**: fix(send): use the underlying stock's icon in the send flow (APP-4260) (#7996)
-
-Fixes APP-4260
-
-## What changed (plus any additional context for devs)
-
-Some tokenized stocks have a token name and icon that differ from the
-stock's own, for example Binance bStocks on BSC, Coinbase NVDAc on Base,
-or Robinhood's "NVIDIA • Robinhood Token". For these tokens, the wallet
-list and the token sheet already show the underlying stock's name and
-icon (#7974, #7978), but Send still showed the issuer's. Send now shows
-the stock's icon in the asset list, the selected asset row and the
-confirmation sheet, and the stock's name (for example "NVIDIA") in the
-asset list and the selected asset row. The rule matches the wallet list
-row: a tokenized stock uses its stock's name and icon from the wallet's
-balances, and every other token keeps its own.
-
-The token symbol and amounts don't change, the same as in the wallet
-list row. The confirmation sheet doesn't show a token's name, so only
-its icon changes.
-
-<!-- ship-visuals:start -->
-## Screen recordings / screenshots
-
-| State | Before | After |
-| --- | --- | --- |
-| **Confirmation sheet, NVDAc — Android** | <img width="300"
-alt="confirm-before"
-src="https
-
-**File**: `src/features/transfer/components/SendCoinRow.js` (modified, +2/-1)
+**File**: `src/features/perps/stores/hlOpenOrdersStore.ts` (modified, +5/-6)
 ```diff
-@@ -104,7 +104,8 @@ export const SendCoinRow = ({ children, disablePressAnimation, item, onPress, ro
-         {...item}
-         {...props}
-         mainnetAddress={item?.mainnet_address}
--        icon={item?.icon_url}
-+        name={item?.underlyingStock?.name ?? item?.name}
-+        icon={item?.underlyingStock?.iconUrl ?? item?.icon_url}
-         colors={item?.colors}
-         bottomRowRender={BottomRow}
-         containerStyles={selected ? containerSelectedStyles : containerStyles}
+@@ -2,13 +2,12 @@ import { type FrontendOpenOrdersResponse } from '@nktkas/hyperliquid/api/info';
+ import { createQueryStore, createStoreActions } from '@storesjs/stores';
+ import { type Address } from 'viem';
+ 
++import { useHyperliquidClients } from '@/features/perps/services';
+ import { infoClient } from '@/features/perps/services/hyperliquid-info-client';
+ import { hyperliquidDexActions } from '@/features/perps/stores/hyperliquidDexStore';
+ import { type OrderSide } from '@/features/perps/types';
+ import { convertSide } from '@/features/perps/utils';
+ import { time } from '@/framework/core/utils/time';
+-import { RainbowError } from '@/logger';
+-import { useWalletsStore } from '@/state/wallets/walletsStore';
+ 
+ type FrontendOpenOrder = FrontendOpenOrdersResponse[number];
+ 
+@@ -44,8 +43,8 @@ type HlOpenOrdersStore = HlOpenOrdersStoreState;
+ async function fetchHlOpenOrders(
+   { address }: HlOpenOrdersParams,
+   abortController: AbortController | null
+-): Promise<FetchHlOpenOrdersResponse> {
+-  if (!address) throw new RainbowError('[HlOpenOrdersStore] Address is required');
++): Promise<FetchHlOpenOrdersResponse | null> {
++  if (!address) return null;
+ 
+   const dexIds = hyperliquidDexActions.getDexIds();
+ 
+@@ -83,12 +82,12 @@ async function fetchHlOpenOrders(
+   };
+ }
+ 
+-export const useHlOpenOrdersStore = createQueryStore<FetchHlOpenOrdersResponse, HlOpenOrdersParams, HlOpenOrdersStore>(
++export const useHlOpenOrdersStore = createQueryStore<FetchHlOpenOrdersResponse | null, HlOpenOrdersParams, HlOpenOrdersStore>(
+   {
+     fetcher: fetchHlOpenOrders,
+     cacheTime: time.days(1),
+     params: {
+-      address: $ => $(useWalletsStore).accountAddress,
++      address: $ => $(useHyperliquidClients).address,
+     },
+     staleTime: time.minutes(1),
+   },
 ```
 
-**File**: `src/features/transfer/screens/SendConfirmationSheet.tsx` (modified, +1/-1)
+**File**: `src/features/perps/stores/hlTradesStore.ts` (modified, +4/-5)
 ```diff
-@@ -510,7 +510,7 @@ export const SendConfirmationSheet = () => {
-                       chainId={asset?.chainId}
-                       chainSize={20}
-                       color={asset?.colors?.primary || asset?.colors?.fallback || undefined}
--                      icon={asset?.icon_url}
-+                      icon={asset?.underlyingStock?.iconUrl ?? asset?.icon_url}
-                       size={50}
-                       symbol={asset?.symbol || ''}
-                     />
-```
-
----
-
-### Incident Patch 3: `a973c6ff` (2026-12-15)
-**Commit Message**: fix(send): show the icon on the last token in the send asset list (#7998)
-
-## What changed (plus any additional context for devs)
-
-In the Send asset list, the last token row lost its icon whenever a
-wallet had five or fewer visible tokens (no "All" section). It showed a
-plain circle with the token's letters instead of the icon the wallet
-list shows. The rows passed the asset to `SendCoinRow` twice: spread
-into props and again as `item`. The last row passed only the spread, and
-`SendCoinRow` reads the icon, colors and mainnet address from `item`.
-Every row now passes the asset only as `item`, and `SendCoinRow` reads
-the fiat value from `item.native` instead of a spread `native` prop, so
-a row can't be given the asset without `item`. The last row now renders
-the same as the rows above it.
-
-<!-- ship-visuals:start -->
-## Screen recordings / screenshots
-
-| State | Before | After |
-| --- | --- | --- |
-| **Send asset list, last row (Invesco QQQ) — Android** | <img
-width="300" alt="last-row-before"
-src="https://github.com/user-attachments/assets/c0d98c6e-8e77-479e-a8a9-8802adcbe1d3">
-| <img width="300" alt="last-row-after"
-src="https://github.com/user-attachments/assets/a997731f-0c18-4cf4
-
-**File**: `src/features/transfer/components/SendAssetList.js` (modified, +2/-10)
-```diff
-@@ -198,14 +198,7 @@ export class SendAssetList extends React.Component {
-     ));
+@@ -6,13 +6,12 @@ import { decodeLeverageFromCloid } from '@/features/perps/utils/hyperliquidCloid
+ import { subWorklet } from '@/framework/core/safeMath';
+ import { time } from '@/framework/core/utils/time';
+ import * as i18n from '@/languages';
+-import { RainbowError } from '@/logger';
  
-   balancesRenderItem = item => (
--    <SendCoinRow
--      {...item}
--      item={item}
--      key={item.uniqueId}
--      onPress={() => this.props.onSelectAsset(item)}
--      rowHeight={rowHeight}
--      testID="send-asset"
--    />
-+    <SendCoinRow item={item} key={item.uniqueId} onPress={() => this.props.onSelectAsset(item)} rowHeight={rowHeight} testID="send-asset" />
-   );
+ import { TradeExecutionType, TriggerOrderType, type HistoricalOrder, type HlTrade, type UserFill } from '../types';
+ import { convertSide } from '../utils';
  
-   mapShitcoins = shitcoins =>
-@@ -217,13 +210,12 @@ export class SendAssetList extends React.Component {
-         testID="send-shitcoin"
-         top={0}
-         item={token}
--        {...token}
-       />
-     ));
- 
-   balancesRenderLastItem = item => (
-     <Fragment>
--      <SendCoinRow {...item} onPress={() => this.props.onSelectAsset(item)} rowHeight={rowHeight} testID="send-asset" />
-+      <SendCoinRow item={item} onPress={() => this.props.onSelectAsset(item)} rowHeight={rowHeight} testID="send-asset" />
-       <SendAssetListDivider />
-     </Fragment>
-   );
-```
-
-**File**: `src/features/transfer/components/SendCoinRow.js` (modified, +2/-13)
-```diff
-@@ -77,20 +77,9 @@ const TopRow = ({ item, name, selected }) => {
-   );
+ type HlTradesParams = {
+-  address: Address | string | null;
++  address: Address | null;
  };
  
--export const SendCoinRow = ({
--  children,
--  disablePressAnimation,
--  item,
--  native,
--  onPress,
--  rowHeight,
--  selected,
--  showNativeValue,
--  testID,
--  ...props
--}) => {
-+export const SendCoinRow = ({ children, disablePressAnimation, item, onPress, rowHeight, selected, showNativeValue, testID, ...props }) => {
-   const theme = useTheme();
--  const fiatValue = native?.balance?.display;
-+  const fiatValue = item?.native?.balance?.display;
-   const chopCents = fiatValue && fiatValue.split('.')[0].replace(/\D/g, '') > 100;
-   // TODO i18n: relying on dots and commas for currency separator does not
-   // scale to other locales than US-en.
+ type FetchHlTradesResponse = {
+@@ -38,7 +37,7 @@ type HlTradesStoreActions = {
+   getTradesBySymbol: () => Record<string, HlTrade[]> | undefined;
+ };
+ 
+-export const useHlTradesStore = createQueryStore<FetchHlTradesResponse, HlTradesParams, HlTradesStoreActions>(
++export const useHlTradesStore = createQueryStore<FetchHlTradesResponse | null, HlTradesParams, HlTradesStoreActions>(
+   {
+     fetcher: fetchHlTrades,
+     cacheTime: time.days(1),
+@@ -69,8 +68,8 @@ export const useHlTradesStore = createQueryStore<FetchHlTradesResponse, HlTrades
+ 
+ export const hlTradesStoreActions = createStoreActions(useHlTradesStore);
+ 
+-async function fetchHlTrades({ address }: HlTradesParams, abortController: AbortController | null): Promise<FetchHlTradesResponse> {
+-  if (!address) throw new RainbowError('[HlTradesStore] Address is required');
++async function fetchHlTrades({ address }: HlTradesParams, abortController: AbortController | null): Promise<FetchHlTradesResponse | null> {
++  if (!address) return null;
+ 
+   // Both of these return the 2,000 most recent objects. `getFilledOrders` could support pagination, but `getHistoricalOrders` cannot.
+   const [historicalOrders, filledOrders] = await Promise.all([
+```
+
+**File**: `src/features/perps/stores/hyperliquidAccountStore.ts` (modified, +5/-4)
+```diff
+@@ -23,7 +23,7 @@ type HyperliquidAccountActions = {
+ };
+ 
+ type HyperliquidAccountParams = {
+-  address: Address;
++  address: Address | null;
+ };
+ 
+ type FetchHyperliquidAccountResponse = {
+@@ -39,7 +39,7 @@ export const PERPS_EMPTY_ACCOUNT_DATA = Object.freeze({
+ });
+ 
+ export const useHyperliquidAccountStore = createQueryStore<
+-  FetchHyperliquidAccountResponse,
++  FetchHyperliquidAccountResponse | null,
+   HyperliquidAccountParams,
+   HyperliquidAccountActions
+ >(
+@@ -87,9 +87,10 @@ async function refetchHyperliquidStores(): Promise<void> {
+ }
+ 
+ async function fetchHyperliquidAccount(
+-  _: HyperliquidAccountParams,
++  { address }: HyperliquidAccountParams,
+   abortController: AbortController | null
+-): Promise<FetchHyperliquidAccountResponse> {
++): Promise<FetchHyperliquidAccountResponse | null> {
++  if (!address) return null;
+   const { balance, positions, value } = await getHyperliquidAccountClient().getPerpAccount(abortController?.signal);
+   return {
+     balance,
+```
+
+**File**: `src/features/perps/stores/perpsAccountStores.test.ts` (added, +83/-0)
+```diff
+@@ -0,0 +1,83 @@
++import { createBaseStore } from '@storesjs/stores';
++import { type Address } from 'viem';
++import { beforeEach, describe, expect, it, vi } from 'vitest';
++
++const wallets = vi.hoisted(() => ({ store: undefined as unknown as ReturnType<typeof createWalletsStore> }));
++const infoClient = vi.hoisted(() => ({
++  clearinghouseState: vi.fn(),
++  frontendOpenOrders: vi.fn(),
++  historicalOrders: vi.fn(),
++  spotClearinghouseState: vi.fn(),
++  userAbstraction: vi.fn(),
++  userFills: vi.fn(),
++}));
++
++vi.mock('@/state/wallets/walletsStore', () => ({
++  checkIfReadOnlyWallet: () => false,
++  get useWalletsStore() {
++    return wallets.store;
++  },
++}));
++vi.mock('@/features/perps/constants', () => ({}));
++vi.mock('@/features/perps/services/hyperliquid-info-client', () => ({ infoClient }));
++vi.mock('@/features/perps/stores/hyperliquidDexStore', () => ({
++  hyperliquidDexActions: { fetch: vi.fn(), getDexIds: () => [''] },
++}));
++vi.mock('@/features/perps/stores/hyperliquidMarketsStore', () => ({ hyperliquidMarketsActions: {} }));
++vi.mock('@/features/wallet/data/loadWallet', () => ({ loadWallet: vi.fn() }));
++
++const ADDRESS: Address = '0x0000000000000000000000000000000000000001';
++
++function createWalletsStore(accountAddress: string) {
++  return createBaseStore(() => ({ accountAddress: accountAddress as Address }));
++}
++
++async function loadStores() {
++  vi.resetModules();
++  const [{ useHyperliquidAccountStore }, { useHlOpenOrdersStore }, { useHlTradesStore }] = await Promise.all([
++    import('./hyperliquidAccountStore'),
++    import('./hlOpenOrdersStore'),
++    import('./hlTradesStore'),
++  ]);
++  return {
++    account: useHyperliquidAccountStore,
++    openOrders: useHlOpenOrdersStore,
++    trades: useHlTradesStore,
++  };
++}
++
++type StoreName = keyof Awaited<ReturnType<typeof loadStores>>;
++
++const cases: { store: StoreName; requests: (keyof typeof infoClient)[] }[] = [
++  { store: 'account', requests: ['userAbstraction', 'spotClearinghouseState', 'clearinghouseState'] },
++  { store: 'openOrders', requests: ['frontendOpenOrders'] },
++  { store: 'trades', requests: ['historicalOrders', 'userFills'] },
++];
++
++describe('perps account stores', () => {
++  beforeEach(() => {
++    Object.values(infoClient).forEach(fn => fn.mockReset());
++    infoClient.userAbstraction.mockResolvedValue('default');
++    infoClient.spotClearinghouseState.mockResolvedValue({ balances: [] });
++    infoClient.clearinghouseState.mockResolvedValue({ assetPositions: [], marginSummary: { accountValue: '0' }, withdrawable: '0' });
++    infoClient.frontendOpenOrders.mockResolvedValue([]);
++    infoClient.historicalOrders.mockResolvedValue([]);
++    infoClient.userFills.mockResolvedValue([]);
++  });
++
++  it.each(cases)('$store store sends no Hyperliquid request before a wallet address is loaded', async ({ store }) => {
++    wallets.store = createWalletsStore('');
++    const stores = await loadStores();
++
++    await expect(stores[store].getState().fetch(undefined, { force: true, throwOnError: true })).resolves.toBeNull();
++    Object.values(infoClient).forEach(fn => expect(fn).not.toHaveBeenCalled());
++  });
++
++  it.each(cases)('$store store requests the selected wallet address', async ({ store, requests }) => {
++    wallets.store = createWalletsStore(ADDRESS);
++    const stores = await loadStores();
++
++    await expect(stores[store].getState().fetch(undefined, { force: true, throwOnError: true })).resolves.not.toBeNull();
++    requests.forEach(request => expect(infoClient[request].mock.calls[0]?.[0]).toMatchObject({ user: ADDRESS }));
++  });
++});
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8006** (2026-12-19): fix(assets): normalize token IDs and tolerate incomplete metadata (@jinchung)
 - **PR #8003** (2026-12-17): fix(assets): normalize token identities and preserve fallback colors (@jinchung)
 - **PR #8002** (2026-12-16): fix(perps): let wallets with a perps balance open positions without onchain funds (APP-4022) (@i1skn)
 - **PR #8001** (2026-12-18): APP-4155: Authorize Coinflow Apple Pay purchases on iOS (@i1skn)
 - **PR #7999** (2026-12-15): feat(token-sheet): show the underlying company's description on tokenized stocks (@i1skn)
 - **PR #7998** (2026-12-15): fix(send): show the icon on the last token in the send asset list (@i1skn)
-- **PR #7997** (2026-12-15): fix(polymarket): restore charts, reconcile fills from trades, and support fractional payouts (@christianbaroni)
 
 ---
 
@@ -1097,52 +957,44 @@ src="https://github.com/user-attachments/assets/a997731f-0c18-4cf4
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. perps): let wallets with a perps balance open positions without onchain funds (A
+## X. perps): don't fetch Hyperliquid account data without a wallet address
 
 **RULE**:
-When implementing operations in `src/features/perps/components/PerpsNavigatorFooter.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rainbow-me/rainbow. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/features/perps/services/index.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rainbow-me/rainbow. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `855be062`: perps): let wallets with a perps balance open positions without onchain funds (APP-4022). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cac28b27`: perps): don't fetch Hyperliquid account data without a wallet address. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/features/perps/components/PerpsNavigatorFooter.tsx`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/features/perps/services/index.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-import { useOpenPositionPrerequisite } from '@/features/perps/hooks/useOpenPositionPrerequisite';
-  const prerequisite = useOpenPositionPrerequisite();
-          if (prerequisite) {
-            prerequisite.navigate();
-          {prerequisite?.label ?? i18n.t(i18n.l.perps.actions.new_position)}
+import { isAddress } from 'viem';
+import { RainbowError } from '@/logger';
+const NO_ACCOUNT = Object.freeze({ accountClient: null, address: null, exchangeClient: null });
+
+    // accountAddress is '' until a wallet is loaded and an account is selected
+    if (!isAddress(address, { strict: false })) return NO_ACCOUNT;
+
+  const { accountClient } = useHyperliquidClients.getState();
+  if (!accountClient) throw new RainbowError('[HyperliquidClients] No account address');
+  return accountClient;
+  const { exchangeClient } = useHyperliquidClients.getState();
+  if (!exchangeClient) throw new RainbowError('[HyperliquidClients] No account address');
+  return exchangeClient;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-import { useAddCashRoute } from '@/features/cash/navigation/useAddCashRoute';
-import Navigation from '@/navigation/Navigation';
-import { useUserAssetSearch } from '@/state/assets/userAssetsSearch';
-  const balance = useHyperliquidAccountStore(state => state.getBalance());
-  const hasZeroBalance = Number(balance) === 0;
-  const hasDefaultAssets = useUserAssetSearch(s => s.defaultAssetIds.length > 0);
-  const { navigateToAddCash } = useAddCashRoute();
-          if (hasZeroBalance) {
-            if (!hasDefaultAssets) {
-              navigateToAddCash();
-            } else {
-              Navigation.handleAction(Routes.PERPS_DEPOSIT_SCREEN);
-            }
-          {!hasDefaultAssets
-            ? i18n.t(i18n.l.perps.actions.fund_wallet)
-            : hasZeroBalance
-              ? i18n.t(i18n.l.perps.deposit.title)
-              : i18n.t(i18n.l.perps.actions.new_position)}
+  return useHyperliquidClients.getState().accountClient;
+  return useHyperliquidClients.getState().exchangeClient;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `855be062` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cac28b27` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

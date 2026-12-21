@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T22:21:50.163Z",
-  "total_cycles_completed": 19580,
-  "total_learnings_persisted": 19580,
-  "total_rules_promoted": 16593,
+  "last_updated": "2026-12-21T22:36:58.300Z",
+  "total_cycles_completed": 19582,
+  "total_learnings_persisted": 19582,
+  "total_rules_promoted": 16595,
   "history": [
-    {
-      "timestamp": "2026-12-20T21:28:21.081Z",
-      "repository": "sqldelight/sqldelight",
-      "learningId": "learn-github-sqldelight-sqldelight",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-20T21:43:09.969Z",
-      "repository": "agent-of-empires/agent-of-empires",
-      "learningId": "learn-github-agent-of-empires-agent-of-empires",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-20T21:55:32.536Z",
       "repository": "pamburus/hl",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-21T22:21:50.163Z",
       "repository": "volcengine/OpenViking",
       "learningId": "learn-github-volcengine-openviking",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T22:36:50.824Z",
+      "repository": "rainbow-me/rainbow",
+      "learningId": "learn-github-rainbow-me-rainbow",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T22:36:58.300Z",
+      "repository": "apache/pinot",
+      "learningId": "learn-github-apache-pinot",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

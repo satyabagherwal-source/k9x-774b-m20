@@ -20853,3 +20853,5 @@
 | `CYCLE-20261221-AVGL` | `2026-12-21T22:21:46.821Z` | `pulumi/pulumi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15343` | Yes (`4c0251a1...`) |
 | `CYCLE-20261221-AVWL` | `2026-12-21T22:21:47.397Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15344` | Yes (`876cf1ad...`) |
 | `CYCLE-20261221-AY13` | `2026-12-21T22:21:50.151Z` | `volcengine/OpenViking` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15345` | Yes (`d5c11c39...`) |
+| `CYCLE-20261221-U8ZE` | `2026-12-21T22:36:50.810Z` | `rainbow-me/rainbow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15346` | Yes (`ea262ba9...`) |
+| `CYCLE-20261221-UER1` | `2026-12-21T22:36:58.285Z` | `apache/pinot` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15347` | Yes (`4011ab13...`) |

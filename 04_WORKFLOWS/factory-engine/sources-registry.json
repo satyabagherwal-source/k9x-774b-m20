@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-21T22:21:54.464Z",
-    "lastVerified": "2026-12-21T22:21:54.464Z",
+    "lastChecked": "2026-12-21T22:37:02.607Z",
+    "lastVerified": "2026-12-21T22:37:02.607Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -244,9 +244,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-21T21:38:41.423Z",
+    "lastChecked": "2026-12-21T22:36:53.835Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-21T21:38:41.423Z"
+    "lastVerified": "2026-12-21T22:36:53.835Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -2319,8 +2319,8 @@
     "officialUrl": "https://github.com/mitmproxy/mitmproxy",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-21T15:57:39.315Z",
-    "lastVerified": "2026-12-21T15:57:39.315Z",
+    "lastChecked": "2026-12-21T22:36:48.626Z",
+    "lastVerified": "2026-12-21T22:36:48.626Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-mitmproxy-mitmproxy",
@@ -4391,8 +4391,8 @@
     "officialUrl": "https://github.com/kucherenko/jscpd",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-20T05:41:16.932Z",
-    "lastVerified": "2026-12-20T05:41:16.932Z",
+    "lastChecked": "2026-12-21T22:36:38.628Z",
+    "lastVerified": "2026-12-21T22:36:38.628Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kucherenko-jscpd",
@@ -5143,9 +5143,9 @@
   "saltstack-salt": {
     "name": "salt",
     "officialUrl": "https://github.com/saltstack/salt",
-    "lastChecked": "2026-12-20T18:12:08.507Z",
+    "lastChecked": "2026-12-21T22:36:46.271Z",
     "revisionIdentifier": "e25996f4",
-    "lastVerified": "2026-12-20T18:12:08.507Z"
+    "lastVerified": "2026-12-21T22:36:46.271Z"
   },
   "tako8ki-gobang": {
     "name": "gobang",
@@ -7798,22 +7798,21 @@
     "lastVerified": "2026-12-21T02:02:16.169Z"
   },
   "apache-pinot": {
-    "name": "pinot",
+    "name": "apache/pinot",
     "officialUrl": "https://github.com/apache/pinot",
     "sourceType": "github",
     "technology": "Java",
-    "lastChecked": "2026-12-20T15:16:50.519Z",
-    "lastVerified": "2026-12-20T15:16:50.519Z",
+    "lastChecked": "2026-12-21T22:36:56.103Z",
+    "lastVerified": "2026-12-21T22:36:56.103Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-apache-pinot",
-    "contentHash": "090d7239f7656f3f472b335cc6ec838b9ddb6fdb0ca1d264b77900f101bed58f",
+    "contentHash": "4011ab135120226b3b2fd0c8a7b0f5a8b921da55bf6c21cbe7abcaf25e234326",
     "promotedRulesCount": 1,
-    "recentFixesCount": 6,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "cfc3152c"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "killercup-cargo-edit": {
     "name": "cargo-edit",
@@ -10194,14 +10193,14 @@
     "officialUrl": "https://github.com/rainbow-me/rainbow",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-18T10:18:21.565Z",
-    "lastVerified": "2026-12-18T10:18:21.565Z",
+    "lastChecked": "2026-12-21T22:36:48.480Z",
+    "lastVerified": "2026-12-21T22:36:48.480Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rainbow-me-rainbow",
-    "contentHash": "8186ce8983e8d46605b940986b4ed5e911c77f7bb370375974656d0cf4cefa88",
+    "contentHash": "ea262ba9ace49e51c906721a47cda74a054cac0a15d029fa33b516dcb6e88f4b",
     "promotedRulesCount": 1,
-    "recentFixesCount": 4,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -12365,9 +12364,9 @@
   "syntax-tree-unist": {
     "name": "unist",
     "officialUrl": "https://github.com/syntax-tree/unist",
-    "lastChecked": "2026-12-16T02:30:01.598Z",
+    "lastChecked": "2026-12-21T22:36:41.089Z",
     "revisionIdentifier": "8b10b611",
-    "lastVerified": "2026-12-16T02:30:01.598Z"
+    "lastVerified": "2026-12-21T22:36:41.089Z"
   },
   "gauthierpiarrette-highball": {
     "name": "highball",
