@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261219-O46R",
-    "timestamp": "2026-12-19T04:16:59.187Z",
-    "repository": "vespa-engine/vespa",
-    "learningId": "learn-github-vespa-engine-vespa",
-    "contentHash": "2457b4c9e488607a394f487a101d09b54193c2b9ea69360433bf5b9c005276ac",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-6O8U",
-    "timestamp": "2026-12-19T04:31:24.990Z",
-    "repository": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
-    "learningId": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf",
-    "contentHash": "5b3d49b4af7187e680941d25b9905682552c8e42a517c000ca5d829a1124de68",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261219-6PUG",
     "timestamp": "2026-12-19T04:31:27.064Z",
     "repository": "atanunq/viu",
@@ -7492,6 +7462,36 @@
     "contentHash": "945504e1c4c7b21c523e28db0869885f2899a135f80d43aa4e81bdae38393568",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-0AXG",
+    "timestamp": "2026-12-21T16:37:38.260Z",
+    "repository": "solidjs/solid",
+    "learningId": "learn-github-solidjs-solid",
+    "contentHash": "bdfc6379a029c51e2e7ff57f888ff0a41ead3ab1d42aad43e869e8047d31e484",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-0KC5",
+    "timestamp": "2026-12-21T16:37:50.453Z",
+    "repository": "dathere/qsv",
+    "learningId": "learn-github-dathere-qsv",
+    "contentHash": "637d8b6e4335c002f1efa216c621b43924b15909c8565ffb2ce2d98fe38e6019",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

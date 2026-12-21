@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-21T16:25:11.825Z",
-  "total_records": 4568,
+  "last_updated": "2026-12-21T16:38:35.670Z",
+  "total_records": 4569,
   "domains": {
     "A": {
       "total": 55,
@@ -4166,7 +4166,7 @@
       ]
     },
     "K": {
-      "total": 378,
+      "total": 379,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -4545,7 +4545,8 @@
         "domain_intelligence-quality-verification-intelligence-sharkdp-bat-core-invariants",
         "domain_intelligence-quality-verification-intelligence-sharkdp-bat-learnings-core-invariants",
         "DOM-K-FCA7E28C",
-        "DOM-K-A00A6CCC"
+        "DOM-K-A00A6CCC",
+        "DOM-K-77496ED6"
       ]
     },
     "L": {
@@ -14625,8 +14626,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "0a33e3d198387800a5aebbcb2078e743636fdfcbac42f348e7cd8edfa36de3bd",
-      "created_at": "2026-12-21T15:40:53.740Z"
+      "content_hash": "23c258e4eac7060fb07c50a49348d432b16c1115cc766a76367682a35497502f",
+      "created_at": "2026-12-21T16:37:51.182Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -14694,8 +14695,8 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-learnings-architecture-intelligence-dathere-qsv-learnings-core-invar.md",
       "repository": "dathere-qsv-learnings",
-      "content_hash": "98c5e7dce80c2f8dec2c39c4b34b1f40b9c8336ee907f3171cd57b23fa134ef4",
-      "created_at": "2026-12-21T15:41:01.698Z"
+      "content_hash": "8416ce5423c1e9edf2f3e5dd76fbb884af0411d35c7f8c022e211bc68eafefa4",
+      "created_at": "2026-12-21T16:38:33.214Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants",
@@ -39201,8 +39202,8 @@
       "title": "Quality & Verification Intelligence: solidjs/solid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-solidjs-solid-quality-verification-intelligence-solidjs-solid-core-invariants.md",
       "repository": "solidjs/solid",
-      "content_hash": "233e4b1b465829592c02bc25ddb30e177b215e9c8a76ad6c954e12ddafc64e83",
-      "created_at": "2026-12-15T21:09:07.910Z"
+      "content_hash": "5a6f7074a8b41e81af1bf8eba7eaf6cf46f79a2837652f28866f5f06188c5f15",
+      "created_at": "2026-12-21T16:37:38.985Z"
     },
     "DOM-K-B3BE81E5": {
       "record_id": "DOM-K-B3BE81E5",
@@ -39252,8 +39253,8 @@
       "title": "Quality & Verification Intelligence: solidjs-solid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-solidjs-solid-learnings-quality-verification-intelligence-solidjs-solid-learning.md",
       "repository": "solidjs-solid-learnings",
-      "content_hash": "5fc0e472e7c0c9e8a1ee75aeecc43cd9eb96bd7da0df6d0f337b76ea5033edd6",
-      "created_at": "2026-12-15T21:10:05.059Z"
+      "content_hash": "0bd6b4802d704727a58b9ef94ca5524464cff5275189ba8cdee2761ed599603a",
+      "created_at": "2026-12-21T16:38:28.064Z"
     },
     "domain_intelligence-quality-verification-intelligence-webpack-webpack-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-webpack-webpack-core-invariants",
@@ -80975,8 +80976,8 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-op-studio-learnings-technical-construction-intelligence-zseven-w-op-stu.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "8f39c7f0394af0b145c7bef9d808dd75f12c763f27d471bf149f1cd8a7f8be49",
-      "created_at": "2026-12-21T12:47:46.176Z"
+      "content_hash": "2c08e761414d2eb04cb526c1179cbbb1cc31e0a1d0455a9d002488b4d0d64884",
+      "created_at": "2026-12-21T16:38:35.670Z"
     },
     "DOM-L-5596FB09": {
       "record_id": "DOM-L-5596FB09",
@@ -82419,6 +82420,40 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-21T15:04:12.557Z"
+    },
+    "DOM-K-77496ED6": {
+      "record_id": "DOM-K-77496ED6",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [],
+      "title": "`docs/RULES-DERIVED.md:49`: cleanup-action-landing-5233testts1 optimistic-held-write-leaktestts1 optim",
+      "content": "cleanup-action-landing-5233.test.ts×1 optimistic-held-write-leak.test.ts×1 optimistic-outside-reask-4690.test.ts×3",
+      "content_hash": "6921f9f156eed883134877531af79e5c3b8f52918f8cd195bee48aeee4ee8ee2",
+      "summary": "lanes.ts×1 verdict.ts×1 -> cleanup-action-landing-5233.test.ts×1 optimistic-held-write-leak.test.ts×1 optimistic-outside-reask-4690.test.ts×3",
+      "provenance": {
+        "source_uri": "project://solidjs-solid/solidjs-solid-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "D-7",
+        "author_or_entity": "AI-Builder-Brain Project Learning (solidjs-solid)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of solidjs-solid"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-21T16:38:27.012Z"
     }
   }
 }

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-21T16:25:10.936Z",
+  "updated_at": "2026-12-21T16:38:32.039Z",
   "stats": {
-    "total_discovered": 21272,
-    "approved_pending_harvest": 20237,
+    "total_discovered": 21276,
+    "approved_pending_harvest": 20241,
     "harvested_count": 0,
     "rejected_count": 1035,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 20209,
+      "COMMUNITY_AND_EXPERT": 20213,
       "OFFICIAL_DOCUMENTATION": 613,
       "STANDARDS_AND_SPECIFICATIONS": 250,
       "ENGINEERING_BLOGS": 12,
@@ -460770,6 +460770,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/skyhook-io-radar-learnings.md",
         "fileName": "skyhook-io-radar-learnings.md"
+      }
+    },
+    "SRC-198850DAF41F": {
+      "id": "SRC-198850DAF41F",
+      "url": "https://github.com/dathere/qsv-stats/releases/tag/0.60.0",
+      "title": "https://github.com/dathere/qsv-stats/releases/tag/0.60.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T16:38:31.396Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dathere-qsv-learnings.md",
+        "fileName": "dathere-qsv-learnings.md"
+      }
+    },
+    "SRC-23A07865EAD3": {
+      "id": "SRC-23A07865EAD3",
+      "url": "https://github.com/dathere/qsv/pull/5227",
+      "title": "https://github.com/dathere/qsv/pull/5227",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T16:38:31.611Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dathere-qsv-learnings.md",
+        "fileName": "dathere-qsv-learnings.md"
+      }
+    },
+    "SRC-00D4C1A73E28": {
+      "id": "SRC-00D4C1A73E28",
+      "url": "https://github.com/dathere/qsv/pull/5212",
+      "title": "https://github.com/dathere/qsv/pull/5212",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T16:38:31.824Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dathere-qsv-learnings.md",
+        "fileName": "dathere-qsv-learnings.md"
+      }
+    },
+    "SRC-D7874FDE183D": {
+      "id": "SRC-D7874FDE183D",
+      "url": "https://github.com/dathere/qsv/pull/5213",
+      "title": "https://github.com/dathere/qsv/pull/5213",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T16:38:32.039Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dathere-qsv-learnings.md",
+        "fileName": "dathere-qsv-learnings.md"
       }
     }
   }

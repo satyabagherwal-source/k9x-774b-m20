@@ -20820,3 +20820,6 @@ Every entry in this ledger must capture:
 | `learn-github-sveltejs-svelte` | `https://github.com/sveltejs/svelte` | `25b9f812` | Multi-dimensional audit evidence | 2026-12-21T16:24:45.053Z |
 | `learn-github-skyhook-io-radar` | `https://github.com/skyhook-io/radar` | `2be1c04c` | Multi-dimensional audit evidence | 2026-12-21T16:24:49.045Z |
 | `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `89230d27` | Multi-dimensional audit evidence | 2026-12-21T16:24:56.112Z |
+| `learn-github-solidjs-solid` | `https://github.com/solidjs/solid` | `3ac4e7b6` | Multi-dimensional audit evidence | 2026-12-21T16:37:38.267Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `3f7f8622` | Multi-dimensional audit evidence | 2026-12-21T16:37:50.459Z |
+| `learn-dom-k-77496ed6` | `project://solidjs-solid` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/solidjs-solid-learnings.md` | 2026-12-21T16:38:27.088Z |

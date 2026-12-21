@@ -38,8 +38,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-21T16:25:00.033Z",
-    "lastVerified": "2026-12-21T16:25:00.033Z",
+    "lastChecked": "2026-12-21T16:37:54.336Z",
+    "lastVerified": "2026-12-21T16:37:54.336Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -143,12 +143,12 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-21T15:40:51.004Z",
-    "lastVerified": "2026-12-21T15:40:51.004Z",
+    "lastChecked": "2026-12-21T16:37:48.566Z",
+    "lastVerified": "2026-12-21T16:37:48.566Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
-    "contentHash": "6f1febccb7bc6f39698a2468a4d56b448072254d8c1047e427498638b99d1325",
+    "contentHash": "637d8b6e4335c002f1efa216c621b43924b15909c8565ffb2ce2d98fe38e6019",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
@@ -208,8 +208,8 @@
     "officialUrl": "https://github.com/microsoft/Security-101",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-21T07:43:05.277Z",
-    "lastVerified": "2026-12-21T07:43:05.277Z",
+    "lastChecked": "2026-12-21T16:37:40.257Z",
+    "lastVerified": "2026-12-21T16:37:40.257Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-microsoft-security-101",
@@ -2883,9 +2883,9 @@
   "asciinema-asciinema": {
     "name": "asciinema",
     "officialUrl": "https://github.com/asciinema/asciinema",
-    "lastChecked": "2026-12-19T23:27:31.577Z",
+    "lastChecked": "2026-12-21T16:37:30.082Z",
     "revisionIdentifier": "563c3a05",
-    "lastVerified": "2026-12-19T23:27:31.577Z"
+    "lastVerified": "2026-12-21T16:37:30.082Z"
   },
   "hf-unsloth-qwen-image-2.1-gguf": {
     "name": "unsloth/Qwen-Image-2.1-GGUF",
@@ -3520,8 +3520,8 @@
     "officialUrl": "https://github.com/okteto/okteto",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-20T11:12:32.360Z",
-    "lastVerified": "2026-12-20T11:12:32.360Z",
+    "lastChecked": "2026-12-21T16:37:37.577Z",
+    "lastVerified": "2026-12-21T16:37:37.577Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-okteto-okteto",
@@ -6153,9 +6153,9 @@
   "pingcap-talent-plan": {
     "name": "talent-plan",
     "officialUrl": "https://github.com/pingcap/talent-plan",
-    "lastChecked": "2026-12-20T07:33:07.220Z",
+    "lastChecked": "2026-12-21T16:37:42.581Z",
     "revisionIdentifier": "8e91311a",
-    "lastVerified": "2026-12-20T07:33:07.220Z"
+    "lastVerified": "2026-12-21T16:37:42.581Z"
   },
   "graykode-abtop": {
     "name": "abtop",
@@ -9733,9 +9733,9 @@
   "zacharee-bifrost": {
     "name": "Bifrost",
     "officialUrl": "https://github.com/zacharee/Bifrost",
-    "lastChecked": "2026-12-18T04:14:15.261Z",
+    "lastChecked": "2026-12-21T16:37:35.081Z",
     "revisionIdentifier": "78cbd052",
-    "lastVerified": "2026-12-18T04:14:15.261Z"
+    "lastVerified": "2026-12-21T16:37:35.081Z"
   },
   "ildrm-northstar-seo": {
     "name": "northstar-seo",
@@ -11700,14 +11700,14 @@
     "officialUrl": "https://github.com/solidjs/solid",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-15T21:09:04.794Z",
-    "lastVerified": "2026-12-15T21:09:04.794Z",
+    "lastChecked": "2026-12-21T16:37:36.482Z",
+    "lastVerified": "2026-12-21T16:37:36.482Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-solidjs-solid",
-    "contentHash": "3a72221960a0d24a98ca36dc918580733362fa68bd4d855680765b333b779edb",
+    "contentHash": "bdfc6379a029c51e2e7ff57f888ff0a41ead3ab1d42aad43e869e8047d31e484",
     "promotedRulesCount": 1,
-    "recentFixesCount": 24,
+    "recentFixesCount": 26,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

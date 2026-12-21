@@ -4,22 +4,22 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "9d1bb672",
+  "source_version": "3f7f8622",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-21T15:40:53.390Z",
+  "timestamp": "2026-12-21T16:37:50.836Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `9d1bb672`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-21T15:40:53.390Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `3f7f8622`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-21T16:37:50.836Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `dathere/qsv` (Commit: `9d1bb672`)
+- **Target Repository**: `dathere/qsv` (Commit: `3f7f8622`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T15:40:51.004Z  
+> **Harvest Timestamp**: 2026-12-21T16:37:48.566Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2236,222 +2236,200 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9d1bb672` (2026-12-21)
-**Commit Message**: fix(stats): weighted percentiles overshot by one rank on float rounding (#5226)
+### Incident Patch 1: `2fb20da5` (2026-12-21)
+**Commit Message**: deps: bump qsv-stats to 0.60 (exact percentile order and rank fixes) (#5227)
 
-* fix(stats): weighted percentiles overshot by one rank on float rounding
+* deps: bump qsv-stats to 0.60
 
-weighted_percentiles compared cum_weight >= p / 100 * total_weight. The
-division rounds up for some p (0.07 * 100.0 = 7.000000000000001), so with
-unit weights on 1..=100, p7/14/28/55/56 returned 8/15/29/56/57. Compare
-cum_weight * 100 >= p * total_weight instead, which is exact for integer
-weights, and sort the targets by p (an integer) rather than by f64.
+qsv-stats 0.60 fixes two exact-path percentile bugs:
+- custom_percentiles sorted and deduped the request, but stats zips the
+  results with labels in request order, so an unsorted or duplicate
+  --percentile-list mislabeled values (90,10 → "90: 10|10: 90").
+- The float ceil in nearest rank overshot by one when p*n/100 is whole
+  (1..100: p7 → 8). Ranks now use integer div_ceil.
 
-Fixes #5225
+The moarstats pct-threshold tests encoded the old p7=8 on 1..=100. With
+nearest rank p7=7, winsorized_mean_7pct is 50.43 and trimmed_mean_7pct is 50
+(derived by hand; the comment shows the arithmetic). Adds an exact-path
+request-order + rank test next to the approx-only one.
+
+csvs_convert (jqnatividad fork, `to` feature) still depends on qsv-stats
+0.59, so builds with `to` compile both versions until the fork is bumped.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-* fix(stats): compute weighted percentile targets as p * W / 100
+* docs(changelog): cite #5227
 
-Cross-multiplying (cum * 100 >= p * W) fixed the integer-weight overshoot
-but regressed fractional weights: with weights 0.29/0.71, 0.29 * 100.0 is
-28.999999999999996, so p29 returned 20 instead of 10 (roborev 7154).
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-Multiplying before dividing is exact for integer weights and lands on the
-decimal boundary for fractional ones. p100 uses the total itself, because
-100 * W / 100 can round above W (e.g. weights 0.01 + 0.05), which would
-leave p100 unreached at its 0.0 placeholder. If p * W overflows (totals
-above ~1.8e306), it falls back to dividing 
+---------
 
-**File**: `CHANGELOG.md` (modified, +1/-0)
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `CHANGELOG.md` (modified, +3/-0)
 ```diff
-@@ -62,6 +62,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+@@ -28,6 +28,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  
- ### Fixed
+ ### Changed
  
-+- `stats --weight --percentiles` no longer returns the value one rank too high when a percentile falls exactly on a cumulative-weight boundary. Float rounding made the target slightly too large (`0.07 × 100` is `7.000000000000001`), so with unit weights on 1..100, p7, p14, p28, p55 and p56 returned 8, 15, 29, 56 and 57. The target is now the smaller of `p / 100 × total` and `p × total / 100`, which is exact for integer weights, and p100 is the total weight itself. With fractional weights a percentile on an exact boundary can still land one rank late, because the running sum of the weights rounds too ([#5226](https://github.com/dathere/qsv/pull/5226), fixes [#5225](https://github.com/dathere/qsv/issues/5225)).
- - `cat rowskey` now stops before writing a record with non-empty fields beyond its own file’s header. It used to silently discard those values. Use `--flexible` to keep that behavior. Extra empty fields are still ignored, short records are padded, and `--no-headers` keeps every field ([#5220](https://github.com/dathere/qsv/pull/5220)).
- - `stats --cache-threshold 0` now works in read-only input directories. It no longer writes a stats CSV beside the input just to delete it. The same applies to deprecated negative thresholds ending in 5 ([#5217](https://github.com/dathere/qsv/pull/5217), refs [#5214](https://github.com/dathere/qsv/issues/5214)).
- - `stats` no longer fails when it isn't permitted to write its cache: the input is in a read-only directory or on a read-only mount. Other write failures, such as a full disk, are still errors. It returns the stats without a cache, and warns only if a cache was asked for (`--stats-jsonl`, `--cache-threshold 1`) or the run was slow enough to earn one. `frequency` and `schema --stdout`, which run `stats` internally, work there too. `moarstats` and `pragmastat` still need a writable directory when they have to recompute the stats, because they read `<FILESTEM>.stats.csv` from disk. `scoresql` warns that its score may be inaccurate when it can't refresh a stale stats cache there. Options that write a file beside the input still need one too (`schema` without `--stdout`, `--frequency-jsonl`, `--cache-schema`) ([#5218](https://github.com/dathere/qsv/pull/5218), fixes [#5214](https://github.com/dathere/qsv/issues/5214)).
++- `qsv-stats` 0.60 ([release notes](https://github.com/dathere/qsv-stats/releases/tag/0.60.0), [#5227](https://github.com/dathere/qsv/pull/5227)) fixes these `stats --percentiles` bugs on the exact (default, unweighted) path:
++  - Values were mislabeled when `--percentile-list` was unsorted or had duplicates. The list was sorted and deduplicated, but the results were labeled in request order, so `90,10` gave `90: 10|10: 90` and `90,10,50,50` dropped a label. Each value now appears under its own label, in request order, duplicates included.
++  - Some percentiles returned the value one rank too high: a float `ceil` overshot when `p × n / 100` was a whole number, so on 1..100 p7, p14, p28, p55 and p56 returned 8, 15, 29, 56 and 57. Ranks now use integer math. This also changes `moarstats` winsorized and trimmed means that use those percentiles.
+ - `explode` and `pseudo` write each output row straight from the input record instead of building a new record for every row, so `explode` is about 1.8–3x and `pseudo` 1.5–2x faster (1M rows: `explode` 1.42 s → 0.47 s, `pseudo` 0.55 s → 0.26 s). Output is unchanged ([#5212](https://github.com/dathere/qsv/pull/5212)).
+ - `stats` on a CSV without an index is 2–4× faster with 3 or more jobs (1M rows, 41 columns: 830 ms → 371 ms; with `--everything` 1.88 s → 0.45 s). Each batch of rows is now split by column across the thread pool, so every column still sees its values in file order and the output is unchanged. Default runs now go about as fast as the CSV can be parsed. It uses more CPU time (rayon wake-ups) and about 8 MB more memory, because batches grew from 1,024 to 2,048 rows. With 1 or 2 jobs `stats` keeps the old single-consumer path ([#5213](https://github.com/dathere/qsv/pull/5213)).
+ - `stats` builds each column's mode and antimode lists in one string, sized up front, instead of joining per-value strings. With `--vis-whitespace` it no longer allocates a string per mode: a column with 500K tied modes made 513K allocations and now makes 13K, about 10% faster. Antimodes stop being copied once there are enough to truncate at `QSV_ANTIMODES_LEN`. Output is unchanged. qsv no longer depends on `itertools` directly ([#5211](https://github.com/dathere/qsv/pull/5211)).
 ```
 
-**File**: `src/cmd/stats.rs` (modified, +18/-16)
+**File**: `Cargo.lock` (modified, +15/-2)
 ```diff
-@@ -5903,17 +5903,6 @@ fn format_antimodes(
-     }
+@@ -2006,7 +2006,7 @@ dependencies = [
+  "pdatastructs",
+  "petgraph",
+  "postgres",
+- "qsv-stats",
++ "qsv-stats 0.59.0",
+  "rand 0.10.5",
+  "rayon",
+  "regex",
+@@ -7037,7 +7037,7 @@ dependencies = [
+  "proj4wkt",
+  "pyo3",
+  "qsv-dateparser",
+- "qsv-stats",
++ "qsv-stats 0.60.0",
+  "qsv-tabwriter",
+  "qsv_currency",
+  "qsv_docopt",
+@@ -7119,6 +7119,19 @@ dependencies = [
+  "serde",
+ ]
+ 
++[[package]]
++name = "qsv-stats"
++version = "0.60.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "820f85cb902da4beded299b12105984e8e26186044eed6a2d6ed548702f8301c"
++dependencies = [
++ "compact_bytes",
++ "hashbrown 0.17.1",
++ "num-traits",
++ "rayon",
++ "serde",
++]
++
+ [[package]]
+ name = "qsv-tabwriter"
+ version = "2.0.0"
+```
+
+**File**: `Cargo.toml` (modified, +1/-1)
+```diff
+@@ -442,7 +442,7 @@ pyo3 = { version = "0.30", features = ["auto-initialize"], optional = true }
+ yaml_serde = { version = "0.10", optional = true }
+ qsv-dateparser = "0.20"
+ qsv_docopt = "1.10"
+-qsv-stats = "0.59"
++qsv-stats = "0.60"
+ qsv_currency = "0.8"
+ qsv-tabwriter = "2"
+ qsv_vader_sentiment_analysis = { version = "0.2", optional = true }
+```
+
+**File**: `tests/test_moarstats.rs` (modified, +11/-9)
+```diff
+@@ -1227,15 +1227,17 @@ fn moarstats_pct_thresholds_outside_default_percentile_list() {
+     let (percentiles, winsorized, trimmed) = read_pct_winsorized_trimmed(&wrk, "7pct");
+     // the requested percentiles were merged into the computed list
+     assert!(
+-        percentiles.contains("7: 8") && percentiles.contains("93: 93"),
++        percentiles.contains("7: 7") && percentiles.contains("93: 93"),
+         "percentiles cell should contain the forwarded 7th and 93rd percentiles, got: \
+          {percentiles}"
+     );
+-    // n is 1..=100: winsorizing at p7=8/p93=93 replaces 1..7 with 8 and
+-    // 94..100 with 93 (a symmetric net change of 0), and trimming keeps
+-    // 8..=93 - both means are exactly 50.5. Before the fix both came out 0.
+-    assert_eq!(winsorized, "50.5");
+-    assert_eq!(trimmed, "50.5");
++    // n is 1..=100, so nearest rank gives p7=7 and p93=93. Winsorizing
++    // replaces 1..6 with 7 (+21) and 94..100 with 93 (-28): 5043 / 100 =
++    // 50.43. Trimming keeps 7..=93, 87 values summing to 4350: mean 50.
++    // (qsv-stats < 0.60 returned 8 for p7, a float ceil overshoot, which
++    // made both means 50.5.) Before the #4455 fix both came out 0.
++    assert_eq!(winsorized, "50.43");
++    assert_eq!(trimmed, "50");
  }
  
--/// Computes weighted percentiles from (value, weight) pairs.
--///
--/// # Arguments
--///
--/// * `data` - Vector of (value, weight) tuples (must be sorted by value, as sorted by
--///   `to_record()`)
--/// * `percentile_list` - List of percentiles to compute (as u8 values, e.g., 5, 10, 90, 95)
--///
--/// # Returns
--///
--/// Vector of percentile values in the same order as `percentile_list`, or None if data is empty
- fn weighted_percentiles(data: &[(f64, f64)], percentile_list: &[u8]) -> Option<Vec<f64>> {
-     let total_weight = weighted_total(data);
-     if data.is_empty() || total_weight <= 0.0 {
-@@ -5923,19 +5912,32 @@ fn weighted_percentiles(data: &[(f64, f64)], percentile_list: &[u8]) -> Option<V
-     // Data is already sorted by to_record() before calling this function
-     // No need to check or sort again
+ #[test]
+@@ -1267,12 +1269,12 @@ fn moarstats_pct_thresholds_recompute_mismatched_percentile_cache() {
  
--    // Precompute target cumulative weights for each percentile, keeping original index
-+    // Target cumulative weight per percentile, keeping each one's original index so
-+    // results come back in the requested order. p/100 * W and p * W / 100 each round
-+    // above the exact boundary for some inputs, so use the smaller:
-+    // - unit weights on 1..=100: 0.07 * 100.0 is 7.000000000000001 and p7 returned 8 (#5225); 7.0 *
-+    //   100.0 / 100.0 is exactly 7.
-+    // - equal weights 0.013: 50.0 * 0.026 / 100.0 is 0.013000000000000001; 0.5 * 0.026 is exactly
-+    //   0.013.
-+    // If p * W overflows, min() falls back to p/100 * W.
-+    // p100 is the total itself, which the running sum below reaches exactly: it folds the
-+    // same data in the same order as weighted_total.
-     let mut targets: Vec<(f64, usize)> = percentile_list
-         .iter()
-         .enumerate()
-         .map(|(idx, &p)| {
--            let percentile_f64 = p as f64 / 100.0;
--            let target_cum_weight = percentile_f64 * total_weight;
--            (target_cum_weight, idx)
-+            let target = if p >= 100 {
-+                total_weight
-+            } else {
-+                let p = f64::from(p);
-+                (p / 100.0 * total_weight).min(p * total_weight / 100.0)
-+            };
-+            (target, idx)
-         })
-         .collect();
-     // targets is typically 5-10 elements (percentile list), so parallel sort overhead
-     // exceeds the sorting time. Use regular sort instead.
--    targets.sort_unstable_by(|a, b| a.0.partial_cmp(&b.0).unwrap_or(std::cmp::Ordering::Equal));
-+    targets.sort_unstable_by(|a, b| a.0.total_cmp(&b.0));
-     let mut results = vec![0.0; percentile_list.len()];
-     let mut cum_weight = 0.0;
-     let mut target_idx = 0;
+     let (percentiles, winsorized, trimmed) = read_pct_winsorized_trimmed(&wrk, "7pct");
+     assert!(
+-        percentiles.contains("7: 8") && percentiles.contains("93: 93"),
++        percentiles.contains("7: 7") && percentiles.contains("93: 93"),
+         "stats cache should have been recomputed with the forwarded percentiles, got: \
+          {percentiles}"
+     );
+-    assert_eq!(winsorized, "50.5");
+-    assert_eq!(trimmed, "50.5");
++    assert_eq!(winsorized, "50.43");
++    assert_eq!(trimmed, "50");
+ }
+ 
+ #[test]
 ```
 
-**File**: `tests/test_stats.rs` (modified, +99/-0)
+**File**: `tests/test_stats.rs` (modified, +33/-0)
 ```diff
-@@ -11069,6 +11069,105 @@ fn stats_weighted_percentiles_survive_float_rounding_of_the_total() {
-     assert_eq!(stats_cell(&got, 1, "percentiles"), "50: 10|100: 30");
+@@ -7984,6 +7984,39 @@ fn stats_quantile_method_approx_percentiles_keep_requested_order() {
+     );
  }
  
 +#[test]
-+fn stats_weighted_percentiles_exact_rank_with_unit_weights() {
-+    // #5225: the target p/100 * total_weight rounded up in f64 (0.07 * 100.0 is
-+    // 7.000000000000001), so with unit weights on 1..=100, p7/14/28/55/56 returned the
-+    // next value. Nearest rank is ceil(p * 100 / 100) = p. The list is unsorted to also
-+    // lock in requested order.
-+    let wrk = Workdir::new("stats_weighted_percentiles_exact_rank_with_unit_weights");
-+    let mut rows = vec![svec!["v", "w"]];
-+    rows.extend((1..=100).map(|i| vec![i.to_string(), "1".to_string()]));
++fn stats_exact_percentiles_keep_requested_order_and_rank() {
++    // The exact path (qsv-stats `Unsorted::custom_percentiles`) used to sort and
++    // dedup the requested list, but its results are zipped with the labels in
++    // request order, so `90,10` printed `90: 10|10: 90` and `50,50,90` printed
++    // `50: 50|50: 90`. Its float ceil also overshot by one rank on 1..=100
++    // (p7 → 8). Both fixed in qsv-stats 0.60.
++    let wrk = Workdir::new("stats_exact_percentiles_keep_requested_order_and_rank");
++    let mut rows = vec![svec!["value"]];
++    rows.extend((1..=100).map(|i| vec![i.to_string()]));
 +    wrk.create("data.csv", rows);
++
 +    let mut cmd = wrk.command("stats");
-+    cmd.args([
-+        "--weight",
-+        "w",
-+        "--percentiles",
-+        "--percentile-list",
-+        "56,7,14,28,55,100",
-+    ])
-+    .args(["--select", "v"])
-+    .arg("data.csv");
++    cmd.args(["--percentiles", "--percentile-list", "90,10,50,50"])
++        .arg("data.csv");
 +    let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
 +    assert_eq!(
 +        stats_cell(&got, 1, "percentiles"),
-+        "56: 56|7: 7|14: 14|28: 28|55: 55|100: 100"
++        "90: 90|10: 10|50: 50|50: 50"
 +    );
-+}
 +
-+#[test]
-+fn stats_weighted_percentiles_exact_rank_with_fractional_weights() {
-+    // #5225 companion: with weights 0.29/0.71 the p29 target is exactly the first weight,
-+    // so p29 is 10. Comparing cum * 100 >= p * W instead missed it (0.29 * 100.0 is
-+    // 28.999999999999996) and returned 20; p30 is the first rank past it.
-+    let wrk = Workdir::new("stats_weighted_percentiles_exact_rank_with_fractional_weights");
-+    wrk.create(
-+        "data.csv",
-+        vec![svec!["x", "w"], svec!["10", "0.29"], svec!["20", "0.71"]],
-+    );
++    // nearest rank = ceil(p * 100 / 100) = p
 +    let mut cmd = wrk.command("stats");
-+    cmd.args([
-+        "--weight",
-+        "w",
-+        "--percentiles",
-+        "--percentile-list",
-+        "29,30",
-+    ])
-+    .args(["--select", "x"])
-+    .arg("data.csv");
++    cmd.args(["--percentiles", "--percentile-list", "7,14,28,55"])
++        .arg("--force")
++        .arg("data.csv");
 +    let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
-+    assert_eq!(stats_cell(&got, 1, "percentiles"), "29: 10|30: 20");
-+}
-+
-+#[test]
-+fn stats_weighted_percentiles_exact_rank_with_equal_fractional_weights() {
-+    // #5225 companion: with equal weights 0.013, p50 is exactly the first weight, so it
-+    // is 10. Multiplying first (50.0 * 0.026 / 100.0 is 0.013000000000000001) missed it
-+    // and returned 20.
-+    let wrk = Workdir::new("stats_weighted_percentiles_exact_rank_with_equal_fractional_weights");
-+    wrk.create(
-+        "data.csv",
-+        vec![svec!["x", "w"], svec!["10", "0.013"], svec!["20", "0.013"]],
++    assert_eq!(
++        stats_cell(&got, 1, "percentiles"),
++        "7: 7|14: 14|28: 28|55: 55"
 +    );
-+    let mut cmd = wrk.command("stats");
-+    cmd.args([
-+        "--weight",
-+        "w",
-+        "--percentiles",
-+        "--percentile-list",
-+        "50,51",
-+    ])
-+    .args(["--select", "x"])
-+    .arg("data.csv");
-+    let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
-+    assert_eq!(stats_cell(&got, 1, "percentiles"), "50: 10|51: 20");
 +}
 +
-+#[test]
-+fn stats_weighted_percentiles_p100_reaches_the_total() {
-+    // #5225 companion: the weights 0.01 + 0.05 sum to 0.060000000000000005, and
-+    // 100 * W / 100 rounds above that, so a p100 target computed that way was never
-+    // reached and kept its 0.0 placeholder. p100 must be the last value.
-+    let wrk = Workdir::new("stats_weighted_percentiles_p100_reaches_the_total");
-+    wrk.create(
-+        "data.csv",
-+        vec![svec!["x", "w"], svec!["10", "0.01"], svec!["20", "0.05"]],
-+    );
-+    let mut cmd = wrk.command("stats");
-+    cmd.args([
-+        "--weight",
-+        "w",
-+        "--percentiles",
-+        "--percentile-list",
-+        "50,100",
-+    ])
-+    .args(["--select", "x"])
-+    .arg("data.csv");
-+    let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
-+    assert_eq!(stats_cell(&got, 1, "percentiles"), "50: 20|100: 20");
-+}
-+
+ // --- --mode-cardinality-cap tests ---------------------------------------------------
+ 
  #[test]
- fn stats_weighted_zero_and_negative_weights_excluded_from_modes() {
-     // --weight docs: zero and negative weights do not contribute. They used to still become
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5228** (2026-12-21): deps: bump csvs_convert fork to qsv-stats 0.60 (drops duplicate qsv-stats) (@jqnatividad)
+- **PR #5227** (2026-12-21): deps: bump qsv-stats to 0.60 (exact percentile order and rank fixes) (@jqnatividad)
 - **PR #5226** (2026-12-21): fix(stats): weighted percentiles overshot by one rank on float rounding (@jqnatividad)
 - **PR #5224** (2026-12-21): build(deps): bump msys2/setup-msys2 from 2.34.0 to 2.35.0 (@dependabot[bot])
 - **PR #5223** (2026-12-21): docs(stats): exact quartiles use Wikipedia's Method 1, not Method 3 (@rawsun007)
 - **PR #5220** (2026-12-21): fix(cat): reject non-empty fields beyond rowskey input headers (@Boulea7)
-- **PR #5218** (2026-12-20): fix(stats): don't fail when the stats cache can't be written to a read-only directory (@jqnatividad)
-- **PR #5217** (2026-12-20): fix(stats): skip installing a stats CSV that will be discarded (@Boulea7)
 
 ---
 
@@ -2471,13 +2449,13 @@ above ~1.8e306), it falls back to dividing
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. stats): weighted percentiles overshot by one rank on float rounding
+## X. deps: bump qsv-stats to 0.60 (exact percentile order and rank fixes)
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9d1bb672`: stats): weighted percentiles overshot by one rank on float rounding. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2fb20da5`: deps: bump qsv-stats to 0.60 (exact percentile order and rank fixes). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2485,7 +2463,9 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- `stats --weight --percentiles` no longer returns the value one rank too high when a percentile falls exactly on a cumulative-weight boundary. Float rounding made the target slightly too large (`0.07 × 100` is `7.000000000000001`), so with unit weights on 1..100, p7, p14, p28, p55 and p56 returned 8, 15, 29, 56 and 57. The target is now the smaller of `p / 100 × total` and `p × total / 100`, which is exact for integer weights, and p100 is the total weight itself. With fractional weights a percentile on an exact boundary can still land one rank late, because the running sum of the weights rounds too ([#5226](https://github.com/dathere/qsv/pull/5226), fixes [#5225](https://github.com/dathere/qsv/issues/5225)).
+- `qsv-stats` 0.60 ([release notes](https://github.com/dathere/qsv-stats/releases/tag/0.60.0), [#5227](https://github.com/dathere/qsv/pull/5227)) fixes these `stats --percentiles` bugs on the exact (default, unweighted) path:
+  - Values were mislabeled when `--percentile-list` was unsorted or had duplicates. The list was sorted and deduplicated, but the results were labeled in request order, so `90,10` gave `90: 10|10: 90` and `90,10,50,50` dropped a label. Each value now appears under its own label, in request order, duplicates included.
+  - Some percentiles returned the value one rank too high: a float `ceil` overshot when `p × n / 100` was a whole number, so on 1..100 p7, p14, p28, p55 and p56 returned 8, 15, 29, 56 and 57. Ranks now use integer math. This also changes `moarstats` winsorized and trimmed means that use those percentiles.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2495,7 +2475,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9d1bb672` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2fb20da5` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -20787,3 +20787,6 @@
 | `CYCLE-20261221-JQBB` | `2026-12-21T16:24:45.047Z` | `sveltejs/svelte` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15293` | Yes (`0329860d...`) |
 | `CYCLE-20261221-JTE7` | `2026-12-21T16:24:49.039Z` | `skyhook-io/radar` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15294` | Yes (`f34cef19...`) |
 | `CYCLE-20261221-JYUH` | `2026-12-21T16:24:56.105Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md` | Yes (`945504e1...`) |
+| `CYCLE-20261221-0AXG` | `2026-12-21T16:37:38.260Z` | `solidjs/solid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15295` | Yes (`bdfc6379...`) |
+| `CYCLE-20261221-0KC5` | `2026-12-21T16:37:50.453Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15296` | Yes (`637d8b6e...`) |
+| `CYCLE-2026-12-21-PROJ-EVOLVE` | `2026-12-21T16:38:27.088Z` | `solidjs-solid` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-77496ED6` [Domain K] | Yes (`6921f9f1...`) |

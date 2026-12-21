@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-21T16:25:12.383Z",
+  "last_updated": "2026-12-21T16:38:36.027Z",
   "total_verified_learnings": 9378,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39221,
+  "total_items": 39227,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112142,10 +112142,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "9d1bb672",
-      "content_hash": "cc293773cae75051cb05662f4f86347bf1203f8a7e726b26f0b00d3f5a9471a4",
+      "source_version": "3f7f8622",
+      "content_hash": "4b5383c36eeaa9cd516a998a4702fe7f60e5a94bb2bc6f3e518dd3f778ea2f68",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T15:40:54.109Z"
+      "persisted_at": "2026-12-21T16:37:51.544Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -112179,9 +112179,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dathere-qsv-learnings",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "3413aceebba58e2f13ccfe55d8b6c729c14936cfc11a8694037a0164658ae3ed",
+      "content_hash": "c1d95fccbd5c8ca9ea95df9e696ada02ff5e7035dbc5bf239c335342c45f7273",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T15:41:01.992Z"
+      "persisted_at": "2026-12-21T16:38:33.576Z"
     },
     "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels": {
       "item_id": "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels",
@@ -224248,8 +224248,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "9d1bb672",
-      "content_hash": "6f1febccb7bc6f39698a2468a4d56b448072254d8c1047e427498638b99d1325",
+      "source_version": "3f7f8622",
+      "content_hash": "637d8b6e4335c002f1efa216c621b43924b15909c8565ffb2ce2d98fe38e6019",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -224832,6 +224832,11 @@
           "number": 15283,
           "title": "weighted percentiles overshot by one rank on float rounding",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15296,
+          "title": "bump qsv-stats to 0.60 (exact percentile order and rank fixes)",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -224839,7 +224844,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T15:40:52.561Z",
+      "verified_at": "2026-12-21T16:37:50.090Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226552,10 +226557,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "9d1bb672",
-      "content_hash": "0a33e3d198387800a5aebbcb2078e743636fdfcbac42f348e7cd8edfa36de3bd",
+      "source_version": "3f7f8622",
+      "content_hash": "23c258e4eac7060fb07c50a49348d432b16c1115cc766a76367682a35497502f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T15:40:53.740Z"
+      "persisted_at": "2026-12-21T16:37:51.182Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -226625,9 +226630,9 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "98c5e7dce80c2f8dec2c39c4b34b1f40b9c8336ee907f3171cd57b23fa134ef4",
+      "content_hash": "8416ce5423c1e9edf2f3e5dd76fbb884af0411d35c7f8c022e211bc68eafefa4",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T15:41:01.698Z"
+      "persisted_at": "2026-12-21T16:38:33.214Z"
     },
     "learn-huggingface-qwen-qwen3-8-flash-next": {
       "learning_id": "learn-huggingface-qwen-qwen3-8-flash-next",
@@ -288169,8 +288174,8 @@
       "slug": "solidjs-solid",
       "platform": "github",
       "source_url": "https://github.com/solidjs/solid",
-      "source_version": "59c0ad9c",
-      "content_hash": "3a72221960a0d24a98ca36dc918580733362fa68bd4d855680765b333b779edb",
+      "source_version": "3ac4e7b6",
+      "content_hash": "bdfc6379a029c51e2e7ff57f888ff0a41ead3ab1d42aad43e869e8047d31e484",
       "dossier_path": "07_PROJECT_LEARNING/solidjs-solid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/solidjs-solid-learnings.md",
       "promoted_rules": [
@@ -288208,6 +288213,11 @@
           "number": 14227,
           "title": "avoid recomputing closing zombies with lane-dirty or lane-owned owners",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15295,
+          "title": "stop treating an unmounted optimistic fetch as live",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -288215,7 +288225,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T21:09:06.557Z",
+      "verified_at": "2026-12-21T16:37:37.881Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -288269,10 +288279,10 @@
       "relative_path": "08_VERIFICATION/solidjs-solid-verification-protocol-empirical-defect-shield-for-solidjs-solid.md",
       "title": "Verification Protocol: Empirical Defect Shield for solidjs/solid",
       "repository": "solidjs/solid",
-      "source_version": "59c0ad9c",
-      "content_hash": "3a2e131b1cfd5407559d7c7022c3cd7443f73a1dac2fc0d6f3cc1001e7472e90",
+      "source_version": "3ac4e7b6",
+      "content_hash": "9a0d19bba723a41dff2d0f3388dd8ef592c410f555acfa23e8d85104de3014a6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T21:09:08.391Z"
+      "persisted_at": "2026-12-21T16:37:39.337Z"
     },
     "learn-github-software-mansion-react-native-screens": {
       "learning_id": "learn-github-software-mansion-react-native-screens",
@@ -288448,9 +288458,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for solidjs-solid-learnings",
       "repository": "solidjs-solid-learnings",
       "source_version": "HEAD",
-      "content_hash": "76dbae934ea3354164a058b04ffae63b86ea6190722041923a0c78d031c2c5b0",
+      "content_hash": "f5437bc18a98726ea54a98d879558274cb59e9082a53ad3ad287483bed46b802",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T21:10:05.473Z"
+      "persisted_at": "2026-12-21T16:38:28.433Z"
     },
     "candidate_directive-ios-follow-the-gesture-in-interactive-fade-and-fade_from_bottom-pops": {
       "item_id": "candidate_directive-ios-follow-the-gesture-in-interactive-fade-and-fade_from_bottom-pops",
@@ -333512,10 +333522,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-solidjs-solid-quality-verification-intelligence-solidjs-solid-core-invariants.md",
       "title": "Quality & Verification Intelligence: solidjs/solid Core Invariants",
       "repository": "solidjs/solid",
-      "source_version": "59c0ad9c",
-      "content_hash": "233e4b1b465829592c02bc25ddb30e177b215e9c8a76ad6c954e12ddafc64e83",
+      "source_version": "3ac4e7b6",
+      "content_hash": "5a6f7074a8b41e81af1bf8eba7eaf6cf46f79a2837652f28866f5f06188c5f15",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T21:09:07.910Z"
+      "persisted_at": "2026-12-21T16:37:38.985Z"
     },
     "rule-9661": {
       "learning_id": "rule-9661",
@@ -333575,9 +333585,9 @@
       "title": "Quality & Verification Intelligence: solidjs-solid-learnings Core Invariants",
       "repository": "solidjs-solid-learnings",
       "source_version": "HEAD",
-      "content_hash": "5fc0e472e7c0c9e8a1ee75aeecc43cd9eb96bd7da0df6d0f337b76ea5033edd6",
+      "content_hash": "0bd6b4802d704727a58b9ef94ca5524464cff5275189ba8cdee2761ed599603a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T21:10:05.059Z"
+      "persisted_at": "2026-12-21T16:38:28.064Z"
     },
     "candidate_directive-site-give-the-homepage-watch-section-a-plain-heading": {
       "item_id": "candidate_directive-site-give-the-homepage-watch-section-a-plain-heading",
@@ -543060,13 +543070,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-SOG7-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-1IX3-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "d83f2c544d549676fd44185dd8e3fe3521de09848cb480de2aaef310371813c8",
+      "content_hash": "ce79e21645461d274d8d142452ccad2fb54e80fa62b6feb611c50ac6a3abe05b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T12:47:45.608Z"
+      "persisted_at": "2026-12-21T16:38:35.272Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -543076,9 +543086,9 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "8f39c7f0394af0b145c7bef9d808dd75f12c763f27d471bf149f1cd8a7f8be49",
+      "content_hash": "2c08e761414d2eb04cb526c1179cbbb1cc31e0a1d0455a9d002488b4d0d64884",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T12:47:46.176Z"
+      "persisted_at": "2026-12-21T16:38:35.670Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings",
@@ -543088,9 +543098,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-op-studio-learnings",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "1adf075d1b588b6d103f8748ddb53b34b02cd877ffd9913a214623516cabddba",
+      "content_hash": "c37abf9ab28bfd7fbd501a522a6478f6367b7d3f25367648f1e99a0bcc283969",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T12:47:46.686Z"
+      "persisted_at": "2026-12-21T16:38:36.027Z"
     },
     "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups": {
       "item_id": "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups",
@@ -551037,6 +551047,82 @@
       "content_hash": "8560f9ba6cbd971bfcf46336be75fec3cf697d3862caf6742f59c05637e4ae3b",
       "domain_letter": "F",
       "persisted_at": "2026-12-21T16:25:11.486Z"
+    },
+    "rule-15295": {
+      "learning_id": "rule-15295",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15295,
+      "title": "stop treating an unmounted optimistic fetch as live",
+      "source_url": "https://github.com/solidjs/solid",
+      "source_version": "3ac4e7b6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T16:37:37.881Z"
+    },
+    "candidate_directive-stop-treating-an-unmounted-optimistic-fetch-as-live": {
+      "item_id": "candidate_directive-stop-treating-an-unmounted-optimistic-fetch-as-live",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0B7Y-stop-treating-an-unmounted-optimistic-fetch-as-live.md",
+      "title": "stop treating an unmounted optimistic fetch as live",
+      "repository": "solidjs/solid",
+      "source_version": "3ac4e7b6",
+      "content_hash": "4e94eb8adce4e37bb67cb0ad1077c432c22437aa21cc4edec503e1ca9d416b5e",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-21T16:37:38.639Z"
+    },
+    "rule-15296": {
+      "learning_id": "rule-15296",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15296,
+      "title": "bump qsv-stats to 0.60 (exact percentile order and rank fixes)",
+      "source_url": "https://github.com/dathere/qsv",
+      "source_version": "3f7f8622",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T16:37:50.090Z"
+    },
+    "candidate_directive-bump-qsv-stats-to-0-60-exact-percentile-order-and-rank-fixes": {
+      "item_id": "candidate_directive-bump-qsv-stats-to-0-60-exact-percentile-order-and-rank-fixes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0KMR-bump-qsv-stats-to-0-60-exact-percentile-order-and-rank-fixes.md",
+      "title": "bump qsv-stats to 0.60 (exact percentile order and rank fixes)",
+      "repository": "dathere/qsv",
+      "source_version": "3f7f8622",
+      "content_hash": "51e43de040010b4da0ca5155d331455d795a4b1a4fa2a33f2c2c0d581fb04abc",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-21T16:37:50.837Z"
+    },
+    "candidate_directive-signals-stop-treating-an-unmounted-optimistic-fetch-as-live": {
+      "item_id": "candidate_directive-signals-stop-treating-an-unmounted-optimistic-fetch-as-live",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1D1I-signals-stop-treating-an-unmounted-optimistic-fetch-as-live.md",
+      "title": "signals): stop treating an unmounted optimistic fetch as live",
+      "repository": "solidjs-solid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1496e5356f540ab17776aeae6c36a6d41c55dc78d2b3f33d79ba18fcf4010005",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-21T16:38:27.655Z"
+    },
+    "candidate_directive-deps-bump-qsv-stats-to-0-60-exact-percentile-order-and-rank-fixes": {
+      "item_id": "candidate_directive-deps-bump-qsv-stats-to-0-60-exact-percentile-order-and-rank-fixes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1H0U-deps-bump-qsv-stats-to-0-60-exact-percentile-order-and-rank-fixes.md",
+      "title": "deps: bump qsv-stats to 0.60 (exact percentile order and rank fixes)",
+      "repository": "dathere-qsv-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c79fba6a073bf92c136d8142864501aba2130c7d49f97685e2067e551dbfbcf9",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-21T16:38:32.815Z"
     }
   },
   "ai-builder-brain": {
