@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-21T06:07:30.080Z",
+  "last_updated": "2026-12-21T06:25:02.629Z",
   "total_verified_learnings": 9377,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39066,
+  "total_items": 39069,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -222885,9 +222885,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "789de759ed5b317edaceac93748516bf877e3186fad496e1879e6f8fe7b9f5b4",
+      "content_hash": "6a4996bc8ef2b6a934d1833b42e871e6b9126ac8bb87a219109433acc4e334aa",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T03:38:53.631Z"
+      "persisted_at": "2026-12-21T06:25:02.241Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -222897,9 +222897,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "acb654405f36851cc688d712cd779b8c1e170ffdcdfb26ee4f7f18feb3ca6872",
+      "content_hash": "ce6af6135b89631d87b1af621ac83a7f260aa90b18b4de2ad69605baf0cd85d7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T03:38:54.099Z"
+      "persisted_at": "2026-12-21T06:25:02.629Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -237105,9 +237105,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "fe76fc6872b6256d4820c7effcffb545c8afc32cd3d1fcde8143d33f1406e160",
+      "content_hash": "de3ca41b66cfc7b5e31322611e0b059f2ba2fcbfee6f326d43a239c6b39c352f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T04:34:39.445Z"
+      "persisted_at": "2026-12-21T06:25:00.006Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -237117,9 +237117,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "1224c3463700015ba0ce79e27f3f26f520c1e035824eab616a1f8ca17dd55b0f",
+      "content_hash": "27d99cd781fd7983155ee04e05f8d1344fc5f8d539737cf0224a7dec65159869",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T04:34:39.913Z"
+      "persisted_at": "2026-12-21T06:25:00.398Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -280916,8 +280916,8 @@
       "slug": "inikulin-parse5",
       "platform": "github",
       "source_url": "https://github.com/inikulin/parse5",
-      "source_version": "33bbf0ea",
-      "content_hash": "a7b380bcd732ba10f37581ed62488ea331a3c17691ce5c781a65f75b3d76da14",
+      "source_version": "141b781b",
+      "content_hash": "e7b13c0e59ad4dff25a25223180d70a9472c840cb46b1703993fa3076f972247",
       "dossier_path": "07_PROJECT_LEARNING/inikulin-parse5-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/inikulin-parse5-learnings.md",
       "promoted_rules": [
@@ -280955,6 +280955,11 @@
           "number": 14167,
           "title": "use Changesets for staged npm releases",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15237,
+          "title": "bump oxlint-tsgolint",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -280962,7 +280967,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T12:42:05.315Z",
+      "verified_at": "2026-12-21T06:24:44.033Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -281004,10 +281009,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-inikulin-parse5-technical-construction-intelligence-inikulin-parse5-core-invaria.md",
       "title": "Technical Construction Intelligence: inikulin/parse5 Core Invariants",
       "repository": "inikulin/parse5",
-      "source_version": "33bbf0ea",
-      "content_hash": "24d85b1b6c6f78b61b2feedcf9a19084970cce9624166b6343b89c0b6ad974f9",
+      "source_version": "141b781b",
+      "content_hash": "131470fc51aaa307d93b76a1ba353860649c1c7b749972b22b9b0c60715e2d0a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T12:42:06.408Z"
+      "persisted_at": "2026-12-21T06:24:45.639Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-inikulin-parse5": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-inikulin-parse5",
@@ -281016,10 +281021,10 @@
       "relative_path": "08_VERIFICATION/inikulin-parse5-verification-protocol-empirical-defect-shield-for-inikulin-parse.md",
       "title": "Verification Protocol: Empirical Defect Shield for inikulin/parse5",
       "repository": "inikulin/parse5",
-      "source_version": "33bbf0ea",
-      "content_hash": "6db89c8f55feef2abb89131165359168133b7f04062ccb1c0bb70d7a8efcfa5e",
+      "source_version": "141b781b",
+      "content_hash": "2baa9977348a24244613fdefa9097971ac9c9af2d7dea54c69fd9a4ea90f0526",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T12:42:06.701Z"
+      "persisted_at": "2026-12-21T06:24:46.036Z"
     },
     "learn-github-wquguru-cicada": {
       "learning_id": "learn-github-wquguru-cicada",
@@ -281244,9 +281249,9 @@
       "title": "Technical Construction Intelligence: inikulin-parse5-learnings Core Invariants",
       "repository": "inikulin-parse5-learnings",
       "source_version": "HEAD",
-      "content_hash": "20b589ffeb1b46b395fe7620bb3986daa3497fb2ab2462c3fdfc157f4d6ec455",
+      "content_hash": "c26696c0d35a3bddb4c4207c1728d560dbceb1ab9b224cd3ba6207c470339245",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T12:42:22.654Z"
+      "persisted_at": "2026-12-21T06:24:57.562Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-inikulin-parse5-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-inikulin-parse5-learnings",
@@ -281256,9 +281261,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for inikulin-parse5-learnings",
       "repository": "inikulin-parse5-learnings",
       "source_version": "HEAD",
-      "content_hash": "7618c92a4c11931ec70577cba1c8dcd9d8408ea654cf40d4531f40f5505128c1",
+      "content_hash": "e5210827ba7e8f1b6a75eea70e0f166af3b2d88439e9a1d40f795e6e5d5f7205",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T12:42:22.937Z"
+      "persisted_at": "2026-12-21T06:24:57.946Z"
     },
     "candidate_directive-windows-a-notice-says-why-listening-stopped-and-a-disconnected-room-mic-shows": {
       "item_id": "candidate_directive-windows-a-notice-says-why-listening-stopped-and-a-disconnected-room-mic-shows",
@@ -460924,13 +460929,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-6JA7-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-4FQ9-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "75b3a7b5ca225d241b70cfbdf2349a91c6ea14222ca51f44d1b5cdec1143f268",
+      "content_hash": "376768ee84fc1acf9b21c8492d3a9dbac256e0921f13be256345705716a1f0b5",
       "domain_letter": "D",
-      "persisted_at": "2026-12-21T04:34:39.007Z"
+      "persisted_at": "2026-12-21T06:24:59.553Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -482580,13 +482585,13 @@
       "item_id": "candidate_directive-docs-fix-typos-in-readme",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-6TK2-docs-fix-typos-in-readme.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-4HG7-docs-fix-typos-in-readme.md",
       "title": "docs: fix typos in README",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "6effd18c2e526b0c60d996cd10002936e5bddcf745d420c24bf1864a3214fd0b",
+      "content_hash": "68631ab5942c2a50c8e90b93f9644e7684049c1ad6637d8a45c85c22277dfb19",
       "domain_letter": "I",
-      "persisted_at": "2026-12-21T03:38:53.091Z"
+      "persisted_at": "2026-12-21T06:25:01.783Z"
     },
     "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5": {
       "item_id": "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5",
@@ -548751,6 +548756,44 @@
       "content_hash": "1289694c04cd3e32d1f0b9388e6a1ce144fabf6b3287bf3cbe093c53d521f90e",
       "domain_letter": "H",
       "persisted_at": "2026-12-21T06:07:26.026Z"
+    },
+    "rule-15237": {
+      "learning_id": "rule-15237",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15237,
+      "title": "bump oxlint-tsgolint",
+      "source_url": "https://github.com/inikulin/parse5",
+      "source_version": "141b781b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T06:24:44.033Z"
+    },
+    "candidate_directive-bump-oxlint-tsgolint": {
+      "item_id": "candidate_directive-bump-oxlint-tsgolint",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-44NE-bump-oxlint-tsgolint.md",
+      "title": "bump oxlint-tsgolint",
+      "repository": "inikulin/parse5",
+      "source_version": "141b781b",
+      "content_hash": "de08c9ad124129d29fdc4d5c78467771eab7600e0501b6a335f4117686ca1b0b",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-21T06:24:45.196Z"
+    },
+    "candidate_directive-deps-dev-bump-oxlint-tsgolint": {
+      "item_id": "candidate_directive-deps-dev-bump-oxlint-tsgolint",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4DUR-deps-dev-bump-oxlint-tsgolint.md",
+      "title": "deps-dev): bump oxlint-tsgolint",
+      "repository": "inikulin-parse5-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5b197c3304ad86ade7ac50f633e7d51f2c29de8805560167922da61a97b244d0",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-21T06:24:57.125Z"
     }
   },
   "ai-builder-brain": {

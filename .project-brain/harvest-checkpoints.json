@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-21T06:07:19.032Z",
+  "last_updated": "2026-12-21T06:24:44.633Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -14106,14 +14106,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-inikulin-parse5",
-      "content_hash": "a7b380bcd732ba10f37581ed62488ea331a3c17691ce5c781a65f75b3d76da14",
-      "verified_at": "2026-12-15T12:42:05.736Z",
+      "content_hash": "e7b13c0e59ad4dff25a25223180d70a9472c840cb46b1703993fa3076f972247",
+      "verified_at": "2026-12-21T06:24:44.633Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T12:42:05.736Z"
+      "last_updated": "2026-12-21T06:24:44.633Z"
     },
     "kitlangton/Hex": {
       "repository": "kitlangton/Hex",

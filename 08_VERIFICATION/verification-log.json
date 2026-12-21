@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-Z5ZN",
-    "timestamp": "2026-12-18T23:17:38.963Z",
-    "repository": "flux-iac/tofu-controller",
-    "learningId": "learn-github-flux-iac-tofu-controller",
-    "contentHash": "20f2eac3bc3ad97227d6d4700360f9d21c077707740a29dcca0386f032438d2c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-ZA25",
     "timestamp": "2026-12-18T23:17:44.237Z",
     "repository": "sqlpage/SQLPage",
@@ -7490,6 +7475,21 @@
     "repository": "projectdiscovery/nuclei",
     "learningId": "learn-github-projectdiscovery-nuclei",
     "contentHash": "3d1bbc86fed277cf6e4165aaf9dfaa42a81554eabf7ee0279cfcb4438a957bfa",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-447A",
+    "timestamp": "2026-12-21T06:24:44.614Z",
+    "repository": "inikulin/parse5",
+    "learningId": "learn-github-inikulin-parse5",
+    "contentHash": "e7b13c0e59ad4dff25a25223180d70a9472c840cb46b1703993fa3076f972247",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -20741,3 +20741,4 @@ Every entry in this ledger must capture:
 | `learn-github-fb55-htmlparser2` | `https://github.com/fb55/htmlparser2` | `48811477` | Multi-dimensional audit evidence | 2026-12-21T06:07:11.761Z |
 | `learn-github-mrkai77-loop` | `https://github.com/mrkai77/Loop` | `cadd2b07` | Multi-dimensional audit evidence | 2026-12-21T06:07:14.144Z |
 | `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `fe334a3f` | Multi-dimensional audit evidence | 2026-12-21T06:07:19.022Z |
+| `learn-github-inikulin-parse5` | `https://github.com/inikulin/parse5` | `141b781b` | Multi-dimensional audit evidence | 2026-12-21T06:24:44.620Z |

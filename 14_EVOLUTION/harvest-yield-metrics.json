@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T06:07:19.028Z",
-  "total_cycles_completed": 19448,
-  "total_learnings_persisted": 19448,
-  "total_rules_promoted": 16473,
+  "last_updated": "2026-12-21T06:24:44.628Z",
+  "total_cycles_completed": 19449,
+  "total_learnings_persisted": 19449,
+  "total_rules_promoted": 16474,
   "history": [
-    {
-      "timestamp": "2026-12-20T00:41:03.010Z",
-      "repository": "Qwen/Qwen3-4B",
-      "learningId": "learn-huggingface-qwen-qwen3-4b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-20T00:41:05.667Z",
       "repository": "GitoxideLabs/gitoxide",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-21T06:07:19.028Z",
       "repository": "projectdiscovery/nuclei",
       "learningId": "learn-github-projectdiscovery-nuclei",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T06:24:44.628Z",
+      "repository": "inikulin/parse5",
+      "learningId": "learn-github-inikulin-parse5",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

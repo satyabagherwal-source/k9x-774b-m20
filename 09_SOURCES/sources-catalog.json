@@ -9373,10 +9373,10 @@
     "repository": "inikulin/parse5",
     "platform": "github",
     "sourceUrl": "https://github.com/inikulin/parse5",
-    "sourceVersion": "33bbf0ea",
+    "sourceVersion": "141b781b",
     "license": "MIT",
-    "contentHash": "a7b380bcd732ba10f37581ed62488ea331a3c17691ce5c781a65f75b3d76da14",
-    "lastHarvestedAt": "2026-12-15T12:42:05.726Z",
+    "contentHash": "e7b13c0e59ad4dff25a25223180d70a9472c840cb46b1703993fa3076f972247",
+    "lastHarvestedAt": "2026-12-21T06:24:44.620Z",
     "learningId": "learn-github-inikulin-parse5"
   },
   "kitlangton-hex": {
