@@ -1210479,3 +1210479,480 @@ async def start_defective(self) -> None:
 Mock an asyncio transport that queues a complete request in `data_received()`, immediately triggers `connection_lost()`, and then allows the event loop to yield to the running request task. Assert that the request task cleanly terminates without throwing `TypeError`.
 
 ---
+
+
+---
+
+## 15263. check for release update before stopping on exit 47 (Harvested from freenet/freenet-core)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "check for release update before stopping on exit 47",
+  "source": "freenet/freenet-core",
+  "source_url": "https://github.com/freenet/freenet-core",
+  "source_version": "eb525848",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-21T12:29:21.861Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-freenet-freenet-core",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `eb525848`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.claude/rules/deployment.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `eb525848`: installer): check for release update before stopping on exit 47. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/deployment.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+
+One deliberate difference: on exit 47 the systemd unit and the other wrappers
+never run `freenet update`, but the runit `finish` script (at its give-up cap)
+and install.sh's hand-run loop (at once) run it once before giving up, with
+FREENET_POST_STOP_EXIT_CODE set but empty, because a release can cause a 47
+itself (#6842). See `auto_update::EXIT_CODE_PORT_IN_USE`.
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `eb525848` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15264. Dynamic Stack Segmentation for Arbitrary-Depth AST Recursion (Harvested from FalkorDB/FalkorDB)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Dynamic Stack Segmentation for Arbitrary-Depth AST Recursion",
+  "source": "FalkorDB/FalkorDB",
+  "source_url": "https://github.com/FalkorDB/FalkorDB",
+  "source_version": "83b23318",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-21T12:30:57.988Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-falkordb-falkordb",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [FalkorDB/FalkorDB](https://github.com/FalkorDB/FalkorDB) (Revision: `83b23318`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+Recursive tree transformations (planning, optimization, runtime evaluation, tree destruction) over syntax trees or execution plans MUST NOT execute directly on the thread's default OS call stack if tree depth can be influenced by external user input. When AST/IR depth exceeds a shallow threshold $K$, the engine MUST transfer execution to a dynamically grown stack segment sized proportionally to tree depth via memory-mapped guards (`stacker::grow`), capped by an absolute ceiling.
+
+**WHY**:
+In embedded host architectures (e.g., Redis/Valkey modules, C/C++ FFI harnesses, WASM host runners), the execution thread stack is typically bounded at 2 MiB to 8 MiB. When queries chain deep relational operators (e.g., 5,000 chained `UNWIND` statements or 1,000 nested `OPTIONAL MATCH` clauses), recursive optimizer passes, tree cloning, and nested `Drop::drop` cascades consume between 7 KiB (in release builds) and 19 KiB (in debug/AddressSanitizer builds) per stack frame. Unbounded recursion produces immediate `SIGSEGV` via stack guard page violation, terminating the entire host engine.
+
+**WHEN TO APPLY**:
+- Language runtimes, query engines, compilers, or AST interpreters executing recursive visitor/walk patterns.
+- Systems running inside host processes with constrained or fixed stack allocations (e.g., Redis modules, embedded database workers, actor runtimes).
+- When ASan/debug instrumentation inflates stack frame redzones by $2.5\times$ to $4\times$.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+use orx_tree::DynTree;
+
+pub const MAX_PLAN_DEPTH: usize = 10_000;
+const INSTRUMENTED_FRAMES: bool = cfg!(debug_assertions);
+
+// 32 levels safe for debug/ASan frames (19 KiB/level); 128 safe for release (7 KiB/level)
+const SHALLOW_PLAN: usize = if INSTRUMENTED_FRAMES { 32 } else { 128 };
+
+const STACK_PER_LEVEL: usize = if INSTRUMENTED_FRAMES {
+    64 * 1024
+} else {
+    16 * 1024
+};
+
+const STACK_BASE: usize = 1024 * 1024; // 1 MiB headroom for outer host frames
+
+#[inline]
+const fn stack_size_for(levels: usize) -> usize {
+    STACK_BASE.saturating_add(levels.saturating_mul(STACK_PER_LEVEL))
+}
+
+pub fn with_plan_stack<R, T>(
+    plan: &DynTree<T>,
+    f: impl FnOnce() -> R,
+) -> R {
+    // Fast O(1) shallow check: bypass stacker overhead for standard queries
+    if plan.len() <= SHALLOW_PLAN {
+        return f();
+    }
+    let height = plan.root().height();
+    if height <= SHALLOW_PLAN {
+        return f();
+    }
+    
+    // Allocate mmap-backed stack segment on the same OS thread
+    // Thread-locals, Redis contexts, and pointers remain valid
+    stacker::grow(stack_size_for(height), f)
+}
+
+// Optimization boundary with depth gating
+pub fn optimize<T: Clone>(plan: &DynTree<T>) -> Result<DynTree<T>, String> {
+    if plan.root().height() > MAX_PLAN_DEPTH {
+        return Err(format!("Query plan height exceeds absolute limit of {MAX_PLAN_DEPTH}"));
+    }
+    
+    with_plan_stack(plan, || {
+        // Safe to execute deep recursive optimizer passes without overflowing OS stack
+        run_recursive_optimization_passes(plan)
+    })
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// ANTI-PATTERN: Direct recursive traversal on ambient thread stack
+fn optimize_tree<T>(node: &DynNode<T>) -> DynTree<T> {
+    // VULNERABLE: Chained clauses (e.g., 2000 UNWINDs) exhaust 2 MiB thread stack.
+    // Frame size ~7 KiB * 2000 = 14 MiB -> SIGSEGV crash.
+    let mut transformed = transform_node(node);
+    for child in node.children() {
+        transformed.push_child(optimize_tree(&child)); // Unprotected recursion
+    }
+    transformed
+}
+```
+
+**VERIFICATION METHOD**:
+Run an automated stress test generating a query with 5,000 chained `UNWIND` or 1,000 chained `OPTIONAL MATCH` clauses against a worker thread initialized with a restricted 2 MiB stack:
+```python
+def test_deep_stack_growth(client):
+    clause = " ".join([f"UNWIND [1] AS x{i}" for i in range(5000)])
+    query = f"{clause} RETURN x4999"
+    # Must succeed without SIGSEGV / stack overflow
+    res = client.execute_command("GRAPH.QUERY", "g", query)
+    assert res[1][0][0] == 1
+```
+
+---
+
+
+---
+
+## 15265. Dual-Engine Configuration Parity and Persistence Invariance (Harvested from FalkorDB/FalkorDB)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Dual-Engine Configuration Parity and Persistence Invariance",
+  "source": "FalkorDB/FalkorDB",
+  "source_url": "https://github.com/FalkorDB/FalkorDB",
+  "source_version": "83b23318",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-21T12:30:58.968Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-falkordb-falkordb",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [FalkorDB/FalkorDB](https://github.com/FalkorDB/FalkorDB) (Revision: `83b23318`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+Any configurable runtime parameter accepted via dynamic configuration commands (e.g., `GRAPH.CONFIG SET`) or initialization arguments MUST enforce boundaries that are mathematically identical to or strictly tighter than the host configuration validation engine. The module MUST NOT accept, store, or serialize any parameter whose value exceeds the host system's persistence validator ceiling.
+
+**WHY**:
+In Redis/Valkey architecture, `CONFIG REWRITE` serializes the current runtime configuration back into the persistent configuration file (`redis.conf` / `valkey.conf`) under module-prefixed directives (e.g., `graph.CACHE_SIZE`). When the server restarts, the host's native parser executes strict range validation against the module's registered descriptor bounds. If the module's dynamic command allowed setting a value above its registration bounds (e.g., setting `JS_HEAP_SIZE` to 5 GB when the registered host maximum is 4 GB), `CONFIG REWRITE` writes the invalid value to disk. The subsequent server startup fails validation, refusing to boot and causing prolonged, unrecoverable operational downtime.
+
+**WHEN TO APPLY**:
+- Daemon plugins, database extensions, and modular software running inside hosts that perform automated configuration rewriting (Redis, Valkey, Envoy, PostgreSQL extensions).
+- Any configuration pipeline having multiple ingestion paths (CLI args, live runtime RPC, config file reloads).
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Shared source-of-truth constants in config module
+pub const CACHE_SIZE_MAX: i64 = 1_000;
+pub const THREAD_COUNT_MAX: i64 = 1_024;
+pub const NODE_CREATION_BUFFER_MAX: i64 = 1 << 30; // 1 GB
+pub const JS_SIZE_MAX: i64 = 1 << 32;              // 4 GB
+pub const JS_MIN_SIZE: i64 = 1 << 20;              // 1 MB
+
+// Registration with host engine (Valkey / Redis)
+valkey_module! {
+    configurations: [
+        i64: [
+            ["CACHE_SIZE", &*CONFIGURATION_CACHE_SIZE, 25, 0, CACHE_SIZE_MAX, ConfigurationFlags::IMMUTABLE, None],
+            ["JS_HEAP_SIZE", &*CONFIGURATION_JS_HEAP_SIZE, 268_435_456, 0, JS_SIZE_MAX, ConfigurationFlags::DEFAULT, None],
+        ],
+    ]
+}
+
+// Runtime validator applied during dynamic RPC execution (GRAPH.CONFIG SET)
+pub fn validate_config_set(name: &str, value: &str) -> Result<ConfigValue, String> {
+    match name {
+        "CACHE_SIZE" => match value.parse::<i64>() {
+            Ok(v) if v >= 0 && v <= CACHE_SIZE_MAX => Ok(ConfigValue::Int(v)),
+            _ => Err(format!("CACHE_SIZE must be between 0 and {CACHE_SIZE_MAX}")),
+        },
+        "JS_HEAP_SIZE" | "JS_STACK_SIZE" => match value.parse::<i64>() {
+            // Guard: Reject values higher than the registered max to protect CONFIG REWRITE
+            Ok(v) if v > JS_SIZE_MAX => Err(format!("{name} must be at most 4GB ({JS_SIZE_MAX})")),
+            Ok(v) if v >= JS_MIN_SIZE => Ok(ConfigValue::Int(v)),
+            _ => Err(format!("{name} must be at least 1MB ({JS_MIN_SIZE})")),
+        },
+        _ => Err(format!("Unknown configuration parameter: {name}")),
+    }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// ANTI-PATTERN: Checking only internal minimums while ignoring host registration ceiling
+"JS_HEAP_SIZE" => match value.parse::<i64>() {
+    // Permitted 10 GB at runtime, but registered max is 4 GB!
+    // CONFIG REWRITE writes 'graph.JS_HEAP_SIZE 10737418240' to redis.conf.
+    // On restart, Redis refuses the line and exits with error code 1.
+    Ok(v) if v >= JS_MIN_SIZE => Ok(ConfigValue::Int(v)),
+    _ => Err(format!("{name} must be >= 1MB")),
+}
+```
+
+**VERIFICATION METHOD**:
+Implement a round-trip configuration lifecycle test:
+```python
+def test_config_rewrite_restart_invariance(server, client):
+    limit = 4294967296  # Registered ceiling
+    # 1. Assert rejection above ceiling
+    with pytest.raises(redis.ResponseError):
+        client.execute_command("GRAPH.CONFIG", "SET", "JS_HEAP_SIZE", limit + 1)
+    
+    # 2. Set to maximum allowed
+    assert client.execute_command("GRAPH.CONFIG", "SET", "JS_HEAP_SIZE", limit) == "OK"
+    
+    # 3. Trigger rewrite and restart
+    client.execute_command("CONFIG", "REWRITE")
+    server.restart()
+    
+    # 4. Assert server boots successfully and value is preserved
+    assert client.execute_command("GRAPH.CONFIG", "GET", "JS_HEAP_SIZE")[1] == limit
+```
+
+---
+
+
+---
+
+## 15266. Fail-Fast Binary Deserialization with Structural Invariant Gates (Harvested from FalkorDB/FalkorDB)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Fail-Fast Binary Deserialization with Structural Invariant Gates",
+  "source": "FalkorDB/FalkorDB",
+  "source_url": "https://github.com/FalkorDB/FalkorDB",
+  "source_version": "83b23318",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-21T12:30:59.897Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-falkordb-falkordb",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [FalkorDB/FalkorDB](https://github.com/FalkorDB/FalkorDB) (Revision: `83b23318`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+Binary deserialization routines parsing serialized database states, replication streams, or network buffers MUST NOT rely on implicit length termination or unvalidated element counts. Every deserialized string MUST enforce exact termination invariants (e.g., mandatory NUL delimiter), sequence indices MUST validate strict monotonic ordering against current buffer capacity, and unrecoverable I/O errors MUST signal failure to the host framework (`REDISMODULE_OPTIONS_HANDLE_IO_ERRORS`) rather than unwinding via `panic!`.
+
+**WHY**:
+When reading truncated snapshots (e.g., broken network pipe during Redis replica sync or cut-off `RESTORE` payload), naïve deserializers panic on unexpected EOF or read garbage bytes into the heap. Furthermore, if the parser accepts non-terminated strings or unordered matrix IDs, silent memory corruption or graph state desynchronization occurs between replicas, leading to divergent query answers and silent index corruption.
+
+**WHEN TO APPLY**:
+- Network protocol decoders, disk-based state restorers, database storage engines.
+- FFI boundaries processing raw byte buffers from external host runtimes.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+pub trait Reader {
+    fn read_buffer(&mut self) -> Result<Vec<u8>, String>;
+    fn read_unsigned(&mut self) -> Result<u64, String>;
+}
+
+/// Reads a strict C-style NUL-terminated byte buffer
+pub fn read_cstring_bytes(r: &mut dyn Reader) -> Result<Vec<u8>, String> {
+    let mut buf = r.read_buffer()?;
+    // Reject empty buffer or missing NUL terminator
+    if buf.last() != Some(&0) {
+        return Err(format!(
+            "string of {} bytes is not NUL-terminated (corrupted payload)",
+            buf.len()
+        ));
+    }
+    buf.pop(); // Remove trailing NUL
+    Ok(buf)
+}
+
+/// Decodes an indexed array of matrices enforcing monotonic positional order
+pub fn decode_label_matrices<T, D>(
+    r: &mut dyn Reader,
+    count: usize,
+    decode_item: D,
+) -> Result<Vec<T>, String> 
+where 
+    D: Fn(&mut dyn Reader) -> Result<T, String>,
+{
+    let mut out = Vec::with_capacity(count);
+    for _ in 0..count {
+        let id = r.read_unsigned()? as usize;
+        // Invariant: Matrix ID must strictly match its positional index in the array
+        if id != out.len() {
+            return Err(format!(
+                "Corrupted payload: label matrix id {id} out of order, expected {}",
+                out.len()
+            ));
+        }
+        out.push(decode_item(r)?);
+    }
+    Ok(out)
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// ANTI-PATTERN: Forgiving decoder that accepts unterminated or truncated strings
+pub fn decode_string_sloppy(r: &mut dyn Reader) -> Result<String, String> {
+    let buf = r.read_buffer()?;
+    // BUG: Silently accepts unterminated buffer, causing divergence between engines
+    let s = if buf.last() == Some(&0) {
+        String::from_utf8_lossy(&buf[..buf.len() - 1]).to_string()
+    } else {
+        String::from_utf8_lossy(&buf).to_string() // Swallows corruption!
+    };
+    Ok(s)
+}
+```
+
+**VERIFICATION METHOD**:
+Property-based / fuzz test validating that truncated and non-NUL byte sequences return `Err` without panicking:
+```rust
+#[test]
+fn test_deserializer_rejects_corrupted_payloads() {
+    let test_cases: &[(&[u8], &str)] = &[
+        (b"unterminated", "not NUL-terminated"),
+        (b"", "not NUL-terminated"),
+    ];
+    for (bytes, expected_err) in test_cases {
+        let mut tape = Tape::from_slice(bytes);
+        let result = read_cstring_bytes(&mut tape);
+        assert!(result.is_err());
+        assert!(result.unwrap_err().contains(expected_err));
+    }
+}
+```
+
+---

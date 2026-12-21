@@ -20779,3 +20779,5 @@ Every entry in this ledger must capture:
 | `learn-dom-k-fca7e28c` | `project://cachix-devenv` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cachix-devenv-learnings.md` | 2026-12-21T11:41:12.635Z |
 | `learn-github-aio-libs-aiohttp` | `https://github.com/aio-libs/aiohttp` | `511f6675` | Multi-dimensional audit evidence | 2026-12-21T12:02:04.670Z |
 | `learn-dom-k-a00a6ccc` | `project://aio-libs-aiohttp` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aio-libs-aiohttp-learnings.md` | 2026-12-21T12:02:43.335Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `eb525848` | Multi-dimensional audit evidence | 2026-12-21T12:29:22.886Z |
+| `learn-github-falkordb-falkordb` | `https://github.com/FalkorDB/FalkorDB` | `83b23318` | Multi-dimensional audit evidence | 2026-12-21T12:31:00.970Z |

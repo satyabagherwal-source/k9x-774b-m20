@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-21T12:02:51.532Z",
+  "last_updated": "2026-12-21T12:31:11.536Z",
   "total_records": 4565,
   "domains": {
     "A": {
@@ -11931,8 +11931,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "973fad1e1a657e527415b8f453860a4bfa2b58b0faf416104105d2de4774845e",
-      "created_at": "2026-12-21T04:02:53.972Z"
+      "content_hash": "6d6d21ef35be690061c125e354a9dc2fee0d43ede113d694a6ec686ce1470712",
+      "created_at": "2026-12-21T12:29:23.687Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -12009,8 +12009,8 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-learnings-technical-construction-intelligence-freenet-freen.md",
       "repository": "freenet-freenet-core-learnings",
-      "content_hash": "dd75dd087edc9ad2115853cc3eae4b35aca22abf7984e491b28c8d454c1be902",
-      "created_at": "2026-12-21T04:07:53.637Z"
+      "content_hash": "aea95da07c999f8b622b18f025e596c4258f751a3bbf760d1fa16bb26428a08e",
+      "created_at": "2026-12-21T12:31:09.308Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -17356,8 +17356,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "4103679b9c8655fb080739085f4ca3634f2188045ec30771890e993d622dd2f9",
-      "created_at": "2026-12-21T12:02:49.361Z"
+      "content_hash": "d0fbb1d7ae6b6478a624779f48d59e9bb70cfaa95eaf9804d8b853f1b709c659",
+      "created_at": "2026-12-21T12:31:11.536Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -21389,8 +21389,8 @@
       "title": "Technical Construction Intelligence: FalkorDB/FalkorDB Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-falkordb-falkordb-technical-construction-intelligence-falkordb-falkordb-core-inv.md",
       "repository": "FalkorDB/FalkorDB",
-      "content_hash": "adca2997d2165e7b140930fc0187dfbc8e928e2994cd21b2588d17ae8f5cb90b",
-      "created_at": "2026-12-19T20:00:46.449Z"
+      "content_hash": "ac190197868ebe53b18392c62d779d8a15db3f85e70082b20be62a221ec55d1a",
+      "created_at": "2026-12-21T12:31:02.533Z"
     },
     "domain_intelligence-quality-verification-intelligence-tencent-tds-kuiklyui-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-tencent-tds-kuiklyui-core-invariants",
@@ -21407,8 +21407,8 @@
       "title": "Technical Construction Intelligence: falkordb-falkordb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-falkordb-falkordb-learnings-technical-construction-intelligence-falkordb-falkord.md",
       "repository": "falkordb-falkordb-learnings",
-      "content_hash": "b39271ceb1dfa0dbacf3e1a0238faa10e99b24b4c50eb0bcccfcb570830d9f06",
-      "created_at": "2026-12-19T20:01:39.321Z"
+      "content_hash": "13248a1be800f2754e42954274f7fa313bfb3484eee20cd1b88ff4b856eeb6d1",
+      "created_at": "2026-12-21T12:31:07.701Z"
     },
     "DOM-D-04368044": {
       "record_id": "DOM-D-04368044",

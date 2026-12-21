@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261219-IGUH",
-    "timestamp": "2026-12-19T01:24:37.961Z",
-    "repository": "Comfy-Org/Direct3D-v3",
-    "learningId": "learn-huggingface-comfy-org-direct3d-v3",
-    "contentHash": "61a63236df1e3cfa2306cde2cf4213cce34c01137de64864912e07f077f180a6",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-IJ30",
-    "timestamp": "2026-12-19T01:24:40.860Z",
-    "repository": "TaichuAI/ZDTaichu5.0-9B",
-    "learningId": "learn-huggingface-taichuai-zdtaichu5-0-9b",
-    "contentHash": "b28db0dbdd0078cccb2a25e9196a28366a70f9fc9613baaa613a6f3ca59550c0",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261219-IQYT",
     "timestamp": "2026-12-19T01:24:51.077Z",
     "repository": "siderolabs/talos",
@@ -7490,6 +7460,36 @@
     "repository": "aio-libs/aiohttp",
     "learningId": "learn-github-aio-libs-aiohttp",
     "contentHash": "762642437162809a27d1cea43597d19106197bc652d9e635fd2de1012ba2ca15",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-51KX",
+    "timestamp": "2026-12-21T12:29:22.881Z",
+    "repository": "freenet/freenet-core",
+    "learningId": "learn-github-freenet-freenet-core",
+    "contentHash": "0de753512473d466f0b6801ef298de2710392e92395ecbb56d5c452845f20321",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-759G",
+    "timestamp": "2026-12-21T12:31:00.964Z",
+    "repository": "FalkorDB/FalkorDB",
+    "learningId": "learn-github-falkordb-falkordb",
+    "contentHash": "5810ed64ee272e699d504d59517f9eb73fc6f506174b5939e8d8e069f917ef2b",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
     "barriers": {

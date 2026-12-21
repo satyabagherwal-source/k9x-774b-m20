@@ -20746,3 +20746,5 @@
 | `CYCLE-2026-12-21-PROJ-EVOLVE` | `2026-12-21T11:41:12.635Z` | `cachix-devenv` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-FCA7E28C` [Domain K] | Yes (`4269f983...`) |
 | `CYCLE-20261221-5XIW` | `2026-12-21T12:02:04.664Z` | `aio-libs/aiohttp` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15260, Rule 15261, Rule 15262` | Yes (`76264243...`) |
 | `CYCLE-2026-12-21-PROJ-EVOLVE` | `2026-12-21T12:02:43.335Z` | `aio-libs-aiohttp` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-A00A6CCC` [Domain K] | Yes (`c59dff32...`) |
+| `CYCLE-20261221-51KX` | `2026-12-21T12:29:22.881Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15263` | Yes (`0de75351...`) |
+| `CYCLE-20261221-759G` | `2026-12-21T12:31:00.964Z` | `FalkorDB/FalkorDB` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15264, Rule 15265, Rule 15266` | Yes (`5810ed64...`) |

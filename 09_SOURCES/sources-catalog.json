@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "fd4591dd",
+    "sourceVersion": "eb525848",
     "license": "NOASSERTION",
-    "contentHash": "d16f90b1dec31655e2eb95c3e6b807d019f889da24c91aa402e4c32c8397d3d2",
-    "lastHarvestedAt": "2026-12-21T04:02:53.259Z",
+    "contentHash": "0de753512473d466f0b6801ef298de2710392e92395ecbb56d5c452845f20321",
+    "lastHarvestedAt": "2026-12-21T12:29:22.886Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -2893,10 +2893,10 @@
     "repository": "FalkorDB/FalkorDB",
     "platform": "github",
     "sourceUrl": "https://github.com/FalkorDB/FalkorDB",
-    "sourceVersion": "a3d265a5",
+    "sourceVersion": "83b23318",
     "license": "NOASSERTION",
-    "contentHash": "4b12bd60da1cd5785b7ed3f21fc1da420aecd16aee182bfb54b1a8101cd0b088",
-    "lastHarvestedAt": "2026-12-19T20:00:46.057Z",
+    "contentHash": "5810ed64ee272e699d504d59517f9eb73fc6f506174b5939e8d8e069f917ef2b",
+    "lastHarvestedAt": "2026-12-21T12:31:00.970Z",
     "learningId": "learn-github-falkordb-falkordb"
   },
   "feathersjs-feathers": {

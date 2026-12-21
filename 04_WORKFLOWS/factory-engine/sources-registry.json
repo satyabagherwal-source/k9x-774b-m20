@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-21T12:02:09.548Z",
-    "lastVerified": "2026-12-21T12:02:09.548Z",
+    "lastChecked": "2026-12-21T12:31:05.751Z",
+    "lastVerified": "2026-12-21T12:31:05.751Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -244,9 +244,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-21T10:52:25.035Z",
+    "lastChecked": "2026-12-21T12:29:16.137Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-21T10:52:25.035Z"
+    "lastVerified": "2026-12-21T12:29:16.137Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1293,14 +1293,14 @@
     "officialUrl": "https://github.com/freenet/freenet-core",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-21T04:02:51.420Z",
-    "lastVerified": "2026-12-21T04:02:51.420Z",
+    "lastChecked": "2026-12-21T12:29:16.214Z",
+    "lastVerified": "2026-12-21T12:29:16.214Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "d16f90b1dec31655e2eb95c3e6b807d019f889da24c91aa402e4c32c8397d3d2",
+    "contentHash": "0de753512473d466f0b6801ef298de2710392e92395ecbb56d5c452845f20321",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1671,14 +1671,14 @@
     "officialUrl": "https://github.com/FalkorDB/FalkorDB",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-19T20:00:45.098Z",
-    "lastVerified": "2026-12-19T20:00:45.098Z",
+    "lastChecked": "2026-12-21T12:29:06.217Z",
+    "lastVerified": "2026-12-21T12:29:06.217Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-falkordb-falkordb",
-    "contentHash": "4b12bd60da1cd5785b7ed3f21fc1da420aecd16aee182bfb54b1a8101cd0b088",
-    "promotedRulesCount": 0,
-    "recentFixesCount": 1,
+    "contentHash": "5810ed64ee272e699d504d59517f9eb73fc6f506174b5939e8d8e069f917ef2b",
+    "promotedRulesCount": 3,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2556,8 +2556,8 @@
     "officialUrl": "https://github.com/nats-io/nats.go",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-20T06:36:12.543Z",
-    "lastVerified": "2026-12-20T06:36:12.543Z",
+    "lastChecked": "2026-12-21T12:29:08.686Z",
+    "lastVerified": "2026-12-21T12:29:08.686Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nats-io-nats-go",
@@ -5153,9 +5153,9 @@
   "tako8ki-gobang": {
     "name": "gobang",
     "officialUrl": "https://github.com/TaKO8Ki/gobang",
-    "lastChecked": "2026-12-20T03:56:23.788Z",
+    "lastChecked": "2026-12-21T12:29:13.634Z",
     "revisionIdentifier": "7b1b5f7e",
-    "lastVerified": "2026-12-20T03:56:23.788Z"
+    "lastVerified": "2026-12-21T12:29:13.634Z"
   },
   "ekzhang-rustpad": {
     "name": "rustpad",
@@ -9463,9 +9463,9 @@
   "siteline-swiftui-introspect": {
     "name": "swiftui-introspect",
     "officialUrl": "https://github.com/siteline/swiftui-introspect",
-    "lastChecked": "2026-12-18T00:24:48.519Z",
+    "lastChecked": "2026-12-21T12:29:06.157Z",
     "revisionIdentifier": "44764c65",
-    "lastVerified": "2026-12-18T00:24:48.519Z"
+    "lastVerified": "2026-12-21T12:29:06.157Z"
   },
   "mesamirh-moviebox-tui": {
     "name": "MovieBox-Tui",
@@ -11380,9 +11380,9 @@
   "digitalbazaar-jsonld.js": {
     "name": "jsonld.js",
     "officialUrl": "https://github.com/digitalbazaar/jsonld.js",
-    "lastChecked": "2026-12-15T17:41:38.711Z",
+    "lastChecked": "2026-12-21T12:29:03.671Z",
     "revisionIdentifier": "7a93609e",
-    "lastVerified": "2026-12-15T17:41:38.711Z"
+    "lastVerified": "2026-12-21T12:29:03.671Z"
   },
   "jordansinger-swiftui-kit": {
     "name": "SwiftUI-Kit",

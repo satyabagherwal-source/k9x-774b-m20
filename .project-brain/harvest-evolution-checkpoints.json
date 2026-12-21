@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T12:02:52.225Z",
+  "last_updated": "2026-12-21T12:31:12.193Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-21T11:13:57.818Z",
@@ -253,7 +253,7 @@
       "staged_for_review": 1
     },
     "zoontek-react-native-bootsplash-learnings.md": {
-      "processed_at": "2026-12-21T12:02:47.718Z",
+      "processed_at": "2026-12-21T12:31:10.085Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -403,8 +403,8 @@
       "staged_for_review": 1
     },
     "falkordb-falkordb-learnings.md": {
-      "processed_at": "2026-12-19T20:01:38.755Z",
-      "promoted_canonical": 1,
+      "processed_at": "2026-12-21T12:31:05.978Z",
+      "promoted_canonical": 0,
       "staged_for_review": 0
     },
     "nativescript-nativescript-learnings.md": {
@@ -603,7 +603,7 @@
       "staged_for_review": 1
     },
     "freenet-freenet-core-learnings.md": {
-      "processed_at": "2026-12-21T04:07:52.875Z",
+      "processed_at": "2026-12-21T12:31:08.416Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5163,7 +5163,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 12654,
+  "total_dossiers_evaluated": 12657,
   "total_canonical_promoted": 1131,
-  "total_staged_for_review": 9368
+  "total_staged_for_review": 9370
 }
