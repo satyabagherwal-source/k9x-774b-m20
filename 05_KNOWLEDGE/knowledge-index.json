@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-21T08:48:33.039Z",
+  "last_updated": "2026-12-21T09:06:56.353Z",
   "total_verified_learnings": 9378,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "4b4246270e0930b265143c09dba3417b01c681856c6c2414b46bd3d095027b2f",
+      "content_hash": "21c28526c2d4c659cb31c09ab257ba7c95747760c9ecd3a18fdbebd897cf3b53",
       "domain_letter": "I",
-      "persisted_at": "2026-12-21T02:53:48.667Z"
+      "persisted_at": "2026-12-21T09:06:51.538Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "2feeb16ed53a919cf1e620930471300f8c56c73cd1608842e700684783ac8b4d",
+      "content_hash": "6cee33b85209f6b198abe483ea56aeac2f583d829f0b9ad4317760be9b957f99",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T02:53:49.041Z"
+      "persisted_at": "2026-12-21T09:06:51.784Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -237145,9 +237145,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "de3ca41b66cfc7b5e31322611e0b059f2ba2fcbfee6f326d43a239c6b39c352f",
+      "content_hash": "40d08d614ca618d3112ddff1804b1d9feddb45c135a3b562630ed7b47043c2d8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T06:25:00.006Z"
+      "persisted_at": "2026-12-21T09:06:56.058Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -237157,9 +237157,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "27d99cd781fd7983155ee04e05f8d1344fc5f8d539737cf0224a7dec65159869",
+      "content_hash": "af804d3bda264efdb0241f8c1f10a3cb1c36dd39af848b2fc77f2f477f1c97f4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T06:25:00.398Z"
+      "persisted_at": "2026-12-21T09:06:56.353Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -250470,9 +250470,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "80c0eb403ae93ec68650124f89de6ce0122e1e03960475c6fff5c961e098945a",
+      "content_hash": "b329c27ee845c30311b3f42cb7894ade0a0b49c325cc70ad2f01d78b9b13c716",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T07:28:17.814Z"
+      "persisted_at": "2026-12-21T09:06:54.544Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -415182,9 +415182,9 @@
       "title": "Content & Information Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "e1ace2dbd5c3d72a0e3409924bc2000cc8b993bdf8a89085752ea1972b5f67bf",
+      "content_hash": "3883f4912dfb1423bbbf29f828e363923c5e6d42be60cbbdec1db075b8a7546a",
       "domain_letter": "I",
-      "persisted_at": "2026-12-21T02:53:48.249Z"
+      "persisted_at": "2026-12-21T09:06:51.248Z"
     },
     "rule-11712": {
       "learning_id": "rule-11712",
@@ -460994,13 +460994,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-4FQ9-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-WOS5-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "376768ee84fc1acf9b21c8492d3a9dbac256e0921f13be256345705716a1f0b5",
+      "content_hash": "ec7dfafaaa334e23381434fd4f80b8d538811ad9e6934ae860f2c2b58bf7b413",
       "domain_letter": "D",
-      "persisted_at": "2026-12-21T06:24:59.553Z"
+      "persisted_at": "2026-12-21T09:06:55.733Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -535569,13 +535569,13 @@
       "item_id": "candidate_directive-benchmarks-remove-aacr-from-retrieval-only-runs",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-KU46-benchmarks-remove-aacr-from-retrieval-only-runs.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-WL25-benchmarks-remove-aacr-from-retrieval-only-runs.md",
       "title": "benchmarks): remove AACR from retrieval-only runs",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "200f62289af6b35af96c4202cb71174f546286f14aa048e477f62fe3d89a05de",
+      "content_hash": "82c96cbcb84d09f791547021aa36a1da8caaf07d05167cbcce53b3bd1269d916",
       "domain_letter": "I",
-      "persisted_at": "2026-12-21T02:53:47.768Z"
+      "persisted_at": "2026-12-21T09:06:50.911Z"
     },
     "candidate_directive-cli-propagate-shell-completion-generation-errors": {
       "item_id": "candidate_directive-cli-propagate-shell-completion-generation-errors",

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T08:48:32.184Z",
+  "last_updated": "2026-12-21T09:06:55.733Z",
   "directives": [
     {
       "id": "CD-001",
@@ -17601,11 +17601,11 @@
       "staged_date": "2026-11-16"
     },
     {
-      "id": "CD-4FQ9",
+      "id": "CD-WOS5",
       "directive_title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "source_repo": "zoontek-react-native-bootsplash-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-4FQ9-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-WOS5-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-21",
@@ -166096,11 +166096,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-KU46",
+      "id": "CD-WL25",
       "directive_title": "benchmarks): remove AACR from retrieval-only runs",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-KU46-benchmarks-remove-aacr-from-retrieval-only-runs.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-WL25-benchmarks-remove-aacr-from-retrieval-only-runs.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-21",
@@ -174879,6 +174879,33 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-21",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-CFA130",
+      "directive_title": "benchmarks): remove AACR from retrieval-only runs",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-CFA130-benchmarks-remove-aacr-from-retrieval-on.md",
+      "staged_date": "2026-12-21"
+    },
+    {
+      "id": "CD-REV-FB9D04",
+      "directive_title": "Forensic Learning Record (Deep Inspection): Zleap-AI/SAG",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zleap-ai-sag",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-FB9D04-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-21"
+    },
+    {
+      "id": "CD-REV-0AD58A",
+      "directive_title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-bootsplash",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-0AD58A-android-register-newarch-oldarch-as-kotl.md",
+      "staged_date": "2026-12-21"
     }
   ]
 }

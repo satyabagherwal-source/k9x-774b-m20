@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-21T08:47:19.311Z",
-    "lastVerified": "2026-12-21T08:47:19.311Z",
+    "lastChecked": "2026-12-21T09:06:48.855Z",
+    "lastVerified": "2026-12-21T09:06:48.855Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -145,8 +145,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-21T07:43:10.360Z",
-    "lastVerified": "2026-12-21T07:43:10.360Z",
+    "lastChecked": "2026-12-21T09:06:48.845Z",
+    "lastVerified": "2026-12-21T09:06:48.845Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -593,8 +593,8 @@
     "officialUrl": "https://github.com/nolabs-ai/nono",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-21T02:02:21.348Z",
-    "lastVerified": "2026-12-21T02:02:21.348Z",
+    "lastChecked": "2026-12-21T09:06:43.830Z",
+    "lastVerified": "2026-12-21T09:06:43.830Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nolabs-ai-nono",
@@ -909,9 +909,9 @@
   "ducaale-xh": {
     "name": "xh",
     "officialUrl": "https://github.com/ducaale/xh",
-    "lastChecked": "2026-12-19T17:40:23.036Z",
+    "lastChecked": "2026-12-21T09:06:33.803Z",
     "revisionIdentifier": "086015df",
-    "lastVerified": "2026-12-19T17:40:23.036Z"
+    "lastVerified": "2026-12-21T09:06:33.803Z"
   },
   "hf-moonshotai-kimi-k3": {
     "name": "moonshotai/Kimi-K3",
@@ -1777,8 +1777,8 @@
     "officialUrl": "https://github.com/loft-sh/vcluster",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-20T04:30:53.701Z",
-    "lastVerified": "2026-12-20T04:30:53.701Z",
+    "lastChecked": "2026-12-21T09:06:41.374Z",
+    "lastVerified": "2026-12-21T09:06:41.374Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-loft-sh-vcluster",
@@ -4574,8 +4574,8 @@
     "officialUrl": "https://github.com/trailbaseio/trailbase",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-20T01:51:10.882Z",
-    "lastVerified": "2026-12-20T01:51:10.882Z",
+    "lastChecked": "2026-12-21T09:06:46.314Z",
+    "lastVerified": "2026-12-21T09:06:46.314Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-trailbaseio-trailbase",
@@ -9106,9 +9106,9 @@
   "swiftuix-swiftuix": {
     "name": "SwiftUIX",
     "officialUrl": "https://github.com/SwiftUIX/SwiftUIX",
-    "lastChecked": "2026-12-17T22:18:02.723Z",
+    "lastChecked": "2026-12-21T09:06:38.810Z",
     "revisionIdentifier": "3a99044b",
-    "lastVerified": "2026-12-17T22:18:02.723Z"
+    "lastVerified": "2026-12-21T09:06:38.810Z"
   },
   "tuist-tuist": {
     "name": "tuist/tuist",
@@ -11181,9 +11181,9 @@
   "wooorm-parse-entities": {
     "name": "parse-entities",
     "officialUrl": "https://github.com/wooorm/parse-entities",
-    "lastChecked": "2026-12-15T15:20:37.432Z",
+    "lastChecked": "2026-12-21T09:06:36.312Z",
     "revisionIdentifier": "07f0abed",
-    "lastVerified": "2026-12-15T15:20:37.432Z"
+    "lastVerified": "2026-12-21T09:06:36.312Z"
   },
   "paololeonardi-waterfallgrid": {
     "name": "WaterfallGrid",
