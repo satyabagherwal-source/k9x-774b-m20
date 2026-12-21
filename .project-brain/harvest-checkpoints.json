@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-21T23:05:28.041Z",
+  "last_updated": "2026-12-21T23:18:17.473Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3111,14 +3111,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-fastapi-fastapi",
-      "content_hash": "61284135f63352f71b15320e3e9e70f2afd5ada96dabb6df2e45b36543328053",
-      "verified_at": "2026-12-16T03:09:27.486Z",
+      "content_hash": "4ae15890abdd194caa278f26e40d1bef304dbc85ee6e0aba2e1179f8803a2791",
+      "verified_at": "2026-12-21T23:18:08.904Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T03:09:27.486Z"
+      "last_updated": "2026-12-21T23:18:08.904Z"
     },
     "pallets/flask": {
       "repository": "pallets/flask",
@@ -7476,14 +7476,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-encoredev-encore",
-      "content_hash": "b142bc2cb6f417c2965c40e9963a85ba21c4b1afe18fc2bd21fd395e5df6098c",
-      "verified_at": "2026-12-19T15:14:01.540Z",
+      "content_hash": "19c02e0dd1a6394e6fcded5347499bea7bc690ec14a2ed8c8721214b6724675a",
+      "verified_at": "2026-12-21T23:18:11.910Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T15:14:01.540Z"
+      "last_updated": "2026-12-21T23:18:11.910Z"
     },
     "rqlite/rqlite": {
       "repository": "rqlite/rqlite",
@@ -20556,14 +20556,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-oracle-devrel-oracle-ai-developer-hub",
-      "content_hash": "e700347f536eaabbd764aacd4207573f8dd2582a5e8db5a8ffbd85366b748abf",
-      "verified_at": "2026-12-19T07:50:44.058Z",
+      "content_hash": "db0e015c55eec1f58b758f670c1cfd7f348c5bae09cf991c3ed45679d0fe40e9",
+      "verified_at": "2026-12-21T23:18:17.472Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T07:50:44.058Z"
+      "last_updated": "2026-12-21T23:18:17.472Z"
     },
     "inclusionAI/Ming-Image-0.2-Design": {
       "repository": "inclusionAI/Ming-Image-0.2-Design",

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-19T15:14:10.644Z",
+  "timestamp": "2026-12-21T23:18:25.206Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-encoredev-encore-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [encoredev-encore-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-19T15:14:10.644Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-21T23:18:25.206Z`  
 > **Learning ID**: `LEARN-EVO-encoredev-encore-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 62%
+- **Secondary Corroborating Domains**: J (Search & Distribution Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from encoredev-encore-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/encoredev-encore-learnings.md`  
 > **Source**: github ([https://github.com/encoredev/encore](https://github.com/encoredev/encore))  
-> **Source Version**: `4ce3ff11`  
+> **Source Version**: `13df7d0b`  
 > **License**: MPL-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T15:13:59.374Z  
+> **Timestamp**: 2026-12-21T23:18:09.968Z  
 > **Learning ID**: `learn-github-encoredev-encore`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/encoredev-encore-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/encoredev/encore](https://github.com/encoredev/encore))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T15:13:59.366Z  
+> **Harvest Timestamp**: 2026-12-21T23:18:09.963Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Encore lets AI agents ship to production safely, at scale, in your own cloud.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, go.mod, README.md
-- **Stars / Engagement**: 12862 stars
+- **Stars / Engagement**: 12865 stars
 
 ---
 
@@ -1734,1158 +1734,378 @@ impl Variant {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4ce3ff11` (2026-12-18)
-**Commit Message**: fix(mcp): recover when validation status updates fail (#2887)
+### Incident Patch 1: `13df7d0b` (2026-12-21)
+**Commit Message**: log collector: prevent a shutdown panic when a sink times out (#2901)
 
-A single lost or rejected status request could leave a validation card
-showing Running indefinitely.
+The supervisor can panic while shutting down an app that has already
+exited successfully. Five shutdowns were reported with `JoinHandle
+polled after completion`. This interrupts the supervisor before it can
+report log losses and return its intended exit status.
 
-Retry reads with backoff, show the last known state if updates stop, and
-let the user retry. Ignore late replies after cancellation or teardown.
+## How this happens
 
-## Verification
+After the app stops, the supervisor gives its logging pipeline a
+two-second budget to finish writing process output to files and drain
+those files. A reader picks up the last lines and sends them to
+independent workers, one per output destination (a “sink”), such as the
+console or a telemetry exporter.
 
-- All four regression tests fail on the original widget and pass with
-`node --test crates/encore_cli/src/daemon/mcp/apps/validation.test.mjs`.
-- In Chromium with a simulated host, repeated failures showed Not
-updating. Retry fetched the final Passed result.
-- CLI MCP app and routing tests, cargo fmt and Clippy passed.
+The collector waits for the reader first, then for the workers, under
+one deadline. If time runs out, it stops the workers and gives the
+reader up to one extra second to count any lines still in the files.
+That last step assumes the reader is still running. If the timeout
+happened while waiting for a worker, the collector has already awaited
+the reader’s task handle. Tokio panics when asked to await it again.
 
-<!-- codesmith:footer -->
----
-<a
-href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1800178562&installation_model_id=427204&pr_number=2887&ref=codesmith_pr_footer&repository=encoredev%2Fencore&return_to=https%3A%2F%2Fgithub.com%2Fencoredev%2Fencore%2Fpull%2F2887&variant=show_it_working&signature=4466dd8b8f85bba1a8f825d4a4762864427e36f8741e9215cf299f192edc3c65"><picture><source
-media="(prefers-color-scheme: dark)"
-srcset="https://pr-comments-assets.blacksmith.sh/codesmith/proof-show-it-working-v2-dark.svg"><source
-media="(prefer
+## What changes at the deadline
 
-**File**: `crates/encore_cli/src/daemon/mcp/apps/validation.html` (modified, +71/-15)
+The collector now checks `reader.is_finished()` before waiting for that
+count. Two examples s
+
+**File**: `crates/encore_log_collector/src/lib.rs` (modified, +5/-3)
 ```diff
-@@ -62,11 +62,13 @@
-     <span id="state" class="badge running hidden"></span>
-     <h1 id="title">Validation run</h1>
-     <button id="cancel" class="hidden">Stop</button>
-+    <button id="retry" class="hidden">Retry</button>
-     <button id="fullscreen" class="hidden">Full screen</button>
-   </header>
-   <div id="status" class="message">Waiting for the run…</div>
-   <div id="run" class="hidden">
-     <div id="summary" class="summary"></div>
-+    <div id="refresh-error" class="message error hidden" role="status"></div>
-     <div id="problems" class="message error problems hidden"></div>
-     <ul id="notes" class="notes hidden"></ul>
-     <div id="tests" class="tests panel hidden"></div>
-@@ -87,7 +89,8 @@ <h1 id="title">Validation run</h1>
-   const $ = (id) => document.getElementById(id);
-   let report = null; // The run's report as last answered.
-   let appRoot = null;
--  let following = false; // Whether the run is being waited for.
-+  let following = null;
-+  let tornDown = false;
-   let loading = 0; // Which recording load is current.
- 
-   function ms(value) {
-@@ -112,6 +115,7 @@ <h1 id="title">Validation run</h1>
-   }
- 
-   function say(text, error) {
-+    for (const id of ["state", "cancel", "retry"]) $(id).classList.add("hidden");
-     $("status").textContent = text;
-     $("status").classList.toggle("error", Boolean(error));
-     $("status").classList.remove("hidden");
-@@ -120,13 +124,17 @@ <h1 id="title">Validation run</h1>
- 
-   // A tool's answer: the run's report, or why there is none.
-   function render(result) {
-+    if (tornDown) return;
-+    stopFollowing();
-     const data = result.structuredContent;
-     if (result.isError || !data || !data.id) {
-       say(app.textOf(result) || "Nothing to show.", result.isError);
-       return;
-     }
-     report = data;
-     appRoot = data.app || appRoot;
-+    $("refresh-error").classList.add("hidden");
-+    $("retry").classList.add("hidden");
-     $("status").classList.add("hidden");
-     $("run").classList.remove("hidden");
- 
-@@ -188,20 +196,56 @@ <h1 id="title">Validation run</h1>
-     }
-   }
- 
--  // Waits for a run under way, a part at a time, showing where it stands.
--  async function follow() {
--    if (following || !report) return;
--    following = true;
-+  function stopFollowing() {
-+    clearTimeout(following?.timer);
-+    following = null;
-+  }
-+
-+  // Each report replaces the previous wait, including a final report
-+  // returned by Stop. Only retry reads, never the cancellation.
-+  async function follow(failures = 0) {
-+    if (tornDown || !report) return;
-+    const wait = {};
-+    following = wait;
-+    let result;
-     try {
--      while (report && ["preparing", "running"].includes(report.state)) {
--        const result = await app.callTool("validation_get", { app: appRoot, id: report.id, wait_seconds: 20 });
--        if (result.isError) break;
--        render(result);
--      }
--    } catch {}
--    following = false;
-+      // The host can also drop the reply entirely. Give the daemon's
-+      // 20-second wait time to finish before retrying the read.
-+      result = await Promise.race([
-+        app.callTool("validation_get", { app: appRoot, id: report.id, wait_seconds: 20 }),
-+        new Promise((_, reject) => {
-+          wait.timer = setTimeout(() => reject(new Error("No response from the host.")), 30000);
-+        }),
-+      ]);
-+      if (following !== wait) return;
-+      if (result.isError) throw new Error(app.textOf(result) || "Status unavailable");
-+      const data = result.structuredContent;
-+      if (data?.id !== report.id || !data.state) throw new Error("Invalid validation report");
-+    } catch (err) {
-+      if (following !== wait) return;
-+      clearTimeout(wait.timer);
-+      const retry = failures < 3;
-+      $("state").textContent = retry ? "Retrying" : "Not updating";
-+      $("state").className = "badge warn";
-+      $("refresh-error").textContent = `Last known state: ${report.state}. Could not refresh the run. ${err.message}`;
-+      $("refresh-error").classList.remove("hidden");
-+      $("retry").classList.toggle("hidden", retry);
-+      if (retry) wait.timer = setTimeout(() => follow(failures + 1), 2000 * 2 ** failures);
-+      return;
-+    }
-+    render(result);
-   }
- 
-+  $("retry").addEventListener("click", () => {
-+    $("retry").classList.add("hidden");
-+    $("state").textContent = "Retrying";
-+    follow();
-+  });
-+  app.on("ui/resource-teardown", () => {
-+    tornDown = true;
-+    stopFollowing();
-+  });
-+
-   // Plays `test`'s recording: its data read a part at a time, then put in
-   // the viewer.
-   async function play(test, row) {
-@@ -278,9 +322,17 @@ <h1 id="title">Validation run</h1>
-   });
-   $("cancel").addEventListener("click", async () => {
-     if (!report) return;
-+    const id = report.id;
-     try {
--      render(await app.callTool("validation_get", { app: appRoot, id: report.id, cancel: true }));
--    } catch {}
-+      const result = await app.callTool("validation_get", { app: appRoot, id, ca
+@@ -227,9 +227,11 @@ impl LogCollectorHandle {
+             for worker in &self.workers {
+                 worker.abort();
+             }
+-            if tokio::time::timeout(UNREAD_COUNT, &mut self.reader)
+-                .await
+-                .is_err()
++            // A sink may have timed out after we already joined the reader.
++            if !self.reader.is_finished()
++                && tokio::time::timeout(UNREAD_COUNT, &mut self.reader)
++                    .await
++                    .is_err()
+             {
+                 self.reader.abort();
+             }
 ```
 
-**File**: `crates/encore_cli/src/daemon/mcp/apps/validation.test.mjs` (added, +143/-0)
+**File**: `crates/encore_log_collector/tests/collector.rs` (modified, +22/-0)
 ```diff
-@@ -0,0 +1,143 @@
-+// Run with node --test validation.test.mjs. Exercise the inline script
-+// with a host that can lose, delay or reject validation_get replies.
-+import assert from "node:assert/strict";
-+import { readFileSync } from "node:fs";
-+import test from "node:test";
-+import { setImmediate } from "node:timers/promises";
-+import { runInNewContext } from "node:vm";
-+
-+const page = readFileSync(new URL("validation.html", import.meta.url), "utf8");
-+const script = page.match(/<script>([\s\S]*?)<\/script>/)[1];
-+const result = (state) => ({
-+  structuredContent: { app: "/project", id: "run1", state, lang: "go" }
-+});
-+
-+function view() {
-+  const calls = [],
-+    timers = new Map(),
-+    events = {},
-+    elements = {};
-+  const document = {
-+    getElementById(id) {
-+      return (elements[id] ??= {
-+        classList: {
-+          add() {
-+            this.hidden = true;
-+          },
-+          remove() {
-+            this.hidden = false;
-+          },
-+          toggle(_, hidden) {
-+            this.hidden = hidden;
-+          }
-+        },
-+        addEventListener(name, fn) {
-+          this[name] = fn;
-+        },
-+        querySelectorAll: () => []
-+      });
-+    }
-+  };
-+  const app = {
-+    start: async () => {},
-+    canFullscreen: () => false,
-+    offers: () => false,
-+    on(name, fn) {
-+      events[name] = fn;
-+    },
-+    textOf: (reply) => reply.content[0].text,
-+    callTool(name, args) {
-+      return new Promise((resolve, reject) =>
-+        calls.push({ name, args, resolve, reject })
-+      );
-+    }
-+  };
-+  runInNewContext(script, {
-+    document,
-+    app,
-+    esc: String,
-+    setTimeout(fn, ms) {
-+      timers.set(fn, ms);
-+      return fn;
-+    },
-+    clearTimeout(fn) {
-+      timers.delete(fn);
-+    }
-+  });
-+  events["ui/notifications/tool-result"](result("running"));
-+  return { calls, timers, events, elements };
-+}
-+
-+test("lost and refused reads back off, then Retry follows the same run", async () => {
-+  const { calls, timers, elements } = view();
-+  for (const delay of [2000, 4000, 8000]) {
-+    calls.at(-1).reject(new Error("offline"));
-+    await setImmediate();
-+    assert.equal(elements.state.textContent, "Retrying");
-+    const [next] = timers.keys();
-+    assert.equal(timers.get(next), delay);
-+    timers.delete(next);
-+    next();
-+  }
-+  calls
-+    .at(-1)
-+    .resolve({ isError: true, content: [{ text: "permission denied" }] });
-+  await setImmediate();
-+  assert.equal(elements.state.textContent, "Not updating");
-+  assert.match(elements["refresh-error"].textContent, /permission denied/);
-+  assert.equal(timers.size, 0);
-+  assert.equal(elements.retry.classList.hidden, false);
-+  elements.retry.click();
-+  assert.equal(calls.length, 5);
-+  for (const { name, args } of calls) {
-+    assert.equal(name, "validation_get");
-+    assert.deepEqual(structuredClone(args), {
-+      app: "/project",
-+      id: "run1",
-+      wait_seconds: 20
-+    });
-+  }
-+  calls.at(-1).resolve(result("passed"));
-+  await setImmediate();
-+  assert.equal(elements.state.textContent, "passed");
-+  assert.equal(elements["refresh-error"].classList.hidden, true);
-+  assert.equal(calls.length, 5);
-+});
-+
-+test("a late wait cannot reverse Stop", async () => {
-+  const { calls, elements } = view();
-+  const stopped = elements.cancel.click();
-+  assert.equal(calls[1].args.cancel, true);
-+  calls[1].resolve(result("cancelled"));
-+  await stopped;
-+  calls[0].resolve(result("running"));
-+  await setImmediate();
-+  assert.equal(elements.state.textContent, "cancelled");
-+  assert.equal(calls.length, 2);
-+});
-+
-+test("a dropped reply times out and a late reply cannot reverse recovery", async () => {
-+  const { calls, timers, elements } = view();
-+  for (const delay of [30000, 2000]) {
-+    const [next] = timers.keys();
-+    assert.equal(timers.get(next), delay);
-+    timers.delete(next);
-+    next();
-+    await setImmediate();
-+  }
-+  calls[1].resolve(result("failed"));
-+  await setImmediate();
-+  calls[0].resolve(result("running"));
-+  await setImmediate();
-+  assert.equal(elements.state.textContent, "failed");
-+  assert.equal(timers.size, 0);
-+});
-+
-+test("teardown clears a scheduled retry", async () => {
-+  const { calls, events, timers } = view();
-+  calls[0].reject(new Error("offline"));
-+  await setImmediate();
-+  assert.equal(timers.size, 1);
-+  events["ui/resource-teardown"]();
-+  assert.equal(timers.size, 0);
-+});
-```
-
----
-
-### Incident Patch 2: `f1b56a77` (2026-12-18)
-**Commit Message**: fix(mcp): keep local app cards from showing stale results (#2889)
-
-A late reply could replace the metric a developer had just selected.
-Opening a trace or metric could also switch out of the test session, and
-a failed refresh could make a successful secret save look like a failed
-write.
-
-Keep the selected session and filters, date telemetry snapshots, and let
-the developer refresh traces, metrics and secrets. Ignore superseded
-replies and report unconfirmed writes without retrying them.
-
-An unfinished validation report left on disk after a daemon restart
-could also trigger an immediate polling loop. Report that the outcome is
-unknown when there is no live run to wait on. Stop loading recordings
-when the user leaves. Validation status retries remain in #2887.
-
-## Verification
-
-- All 19 simulated-host tests pass with `node --test
-crates/encore_cli/src/daemon/mcp/apps/views.test.mjs`. All 23 passed
-with #2887 applied in a temporary copy.
-- Exercised all five views in Chromium with a simulated host, including
-Back during a read, a failed refresh after a confirmed save, and narrow
-cards.
-- Reproduced the orphaned report through the MCP endpoint. All 61
-focused Rust tests, Clippy, rustfm
-
-**File**: `crates/encore_cli/src/daemon/mcp/apps/ask.html` (modified, +37/-24)
-```diff
-@@ -43,6 +43,10 @@ <h1 id="title">Value</h1>
-   let done = false; // Whether the value was set, or the developer declined.
+@@ -799,6 +799,28 @@ impl Sink for Gated {
+     }
+ }
  
-   function say(text, error) {
-+    asked = null;
-+    $("ask").innerHTML = "";
-+    $("title").textContent = "Value";
-+    $("summary").textContent = "";
-     $("status").textContent = text;
-     $("status").classList.toggle("error", Boolean(error));
-     $("status").classList.remove("hidden");
-@@ -110,18 +114,19 @@ <h1 id="title">Value</h1>
-     $("title").textContent = config ? `${a.key} · ${a.path}` : a.name;
-     $("summary").textContent = config ? "config value" : "environment variable";
- 
-+    const when = outcome?.saved ? "Saved" : "When asked";
-     const rows = config
-       ? [
-           ["Goes in", `${esc(layerText(a.layer))}${a.file ? ` · <code>${esc(a.file)}</code>` : ""}`],
-           ["Takes", esc(shape(a.schema))],
--          ["Now", a.now === null
-+          [when, a.now === null && !outcome?.saved
-             ? `<span class="muted">not set${a.from ? "" : ": its default in code applies"}</span>`
-             : `<code>${esc(JSON.stringify(a.now))}</code>${a.from ? ` <span class="muted">from ${esc(a.from)}</span>` : ""}`],
-         ]
-       : [
-           ["Goes in", `<code>${esc(a.file)}</code> <span class="muted">· ${a.local ? "your own, usually not committed" : "committed, shared with the team"}</span>`],
-           ["Given to", esc(a.service ? `service ${a.service}` : "every service")],
--          ["Now", a.here ? "set in this file; saving replaces it"
-+          [when, a.here ? (done ? "set in this file" : "set in this file; saving replaces it")
-             : a.elsewhere ? "set by another .env file; this one takes precedence where it applies"
-             : '<span class="muted">not set</span>'],
-         ];
-@@ -197,8 +202,12 @@ <h1 id="title">Value</h1>
-   // Tells the agent, as a message of the developer's where the host takes
-   // one, so that it goes on; else as context for its next turn.
-   function tell(text) {
--    const sent = app.offers("message") ? app.message(text) : app.tellModel(text);
--    return sent.catch(() => (app.offers("updateModelContext") ? app.tellModel(text) : undefined)).catch(() => {});
-+    const prompt = asked;
-+    const context = () => {
-+      if (asked === prompt && app.offers("updateModelContext")) app.tellModel(text).catch(() => {});
++#[tokio::test(start_paused = true)]
++async fn shutdown_times_out_on_a_sink_after_the_reader_finishes() {
++    let dir = tempfile::tempdir().unwrap();
++    LogWriter::new(dir.path(), "a").out("last line");
++    let fast = Collecting::default();
++    let blocked = Gated {
++        gate: Arc::new(Semaphore::new(0)),
++        inner: Collecting::default(),
 +    };
-+    if (app.offers("message")) app.message(text).catch(context);
-+    else context();
-   }
- 
-   async function save() {
-@@ -212,43 +221,47 @@ <h1 id="title">Value</h1>
-       : { app: a.app, name: a.name, file: a.local ? ".env.local" : ".env", value: got.value };
-     if (!config && a.service) args.service = a.service;
-     busy(true);
-+    let said;
-     try {
--      const result = await app.callTool(tool, args);
-+      const result = await app.callLatest(tool, args);
-+      if (!result) return;
-       if (result.isError) {
-         busy(false);
-         draw({ ok: false, text: app.textOf(result) });
-         return;
-       }
--      done = true;
--      const said = app.textOf(result);
--      // Written, but the config's files are not all valid now (config_set
--      // says so after what it did): the value may not fit the rest of it.
--      const problems = config && said.includes("still have problems");
--      if (config) {
--        a.now = got.value;
--        a.from = null;
--      } else {
--        a.here = true;
--      }
--      draw({ ok: !problems, warn: problems, text: said });
--      tell(config
--        ? `I set \`${a.path}\` of the config ${a.key} to ${JSON.stringify(got.value)}, in its ${a.layer} layer, in the form.${problems ? ` config_set said:\n${said}` : ""}`
--        : `I set ${a.name} in ${a.file}, in the form. (Its value isn't shared here.)`);
--    } catch (err) {
--      busy(false);
--      draw({ ok: false, text: `Could not save it: ${err.message}` });
-+      said = app.textOf(result);
-+      if (!said) throw new Error("Missing confirmation");
-+    } catch {
-+      draw({ ok: false, warn: true, text: "Could not confirm the save. Check the file before trying again." });
-+      return;
-+    }
-+    done = true;
-+    // Written, but the config's files are not all valid now (config_set
-+    // says so after what it did): the value may not fit the rest of it.
-+    const problems = config && said.includes("still have problems");
-+    if (config) {
-+      a.now = got.value;
-+      a.from = null;
-+    } else {
-+      a.here = true;
-     }
-+    draw({ ok: !problems, warn: problems, saved: true, text: said });
-+    tell(config
-+      ? `I set \`${a.path}\` of the config ${a.key} to ${JSON.stringify(got.value)}, in its ${a.layer} layer, in the form.${problems ? ` config_set said:\n${said}` : ""}`
-+      : `I set ${a.name} in ${a.file}, in the form. (Its value isn't shared here.)`);
-   }
- 
-   function decline() {
-     const a = asked;
-     done = true;
--    draw({ ok: false, text: "Not set." });
-+    draw({ ok: false, text: "No changes made." });
-     tell(a.view === "config"
-       ?
-```
-
-**File**: `crates/encore_cli/src/daemon/mcp/apps/metrics.html` (modified, +64/-15)
-```diff
-@@ -7,6 +7,7 @@
- <!-- encore:shared -->
- <style>
-   :root { --line: var(--blue); }
-+  #total { white-space: normal; }
- 
-   /* Six columns in a narrow frame: tighter cells, and the services wrap. */
-   #metrics th, #metrics td, #exemplar th, #exemplar td { padding-left: 8px; padding-right: 8px; }
-@@ -55,6 +56,7 @@
-     <button id="back" class="hidden" title="Back to the list of metrics">← Metrics</button>
-     <h1 id="title">Metrics</h1>
-     <span id="total" class="muted"></span>
-+    <button id="refresh" class="hidden">Refresh</button>
-     <button id="fullscreen" class="hidden">Full screen</button>
-   </header>
-   <div id="status" class="message">Waiting for the metrics…</div>
-@@ -66,7 +68,7 @@ <h1 id="title">Metrics</h1>
-   const $ = (id) => document.getElementById(id);
-   let args = {}; // The arguments of the call shown: its app and window.
-   let list = null; // The listing last shown, to go back to.
--  let picked = null; // The name of the metric picked from the list.
-+  let picked = null; // The query for the metric picked from the list.
- 
-   const compact = new Intl.NumberFormat(undefined, { maximumSignificantDigits: 4, notation: "compact" });
-   function num(n) {
-@@ -187,6 +189,16 @@ <h1 id="title">Metrics</h1>
-       </svg>`;
-   }
- 
-+  function reset() {
-+    list = null;
-+    picked = null;
-+    shownMetric = null;
-+    $("title").textContent = "Metrics";
-+    $("total").textContent = "";
-+    $("back").classList.add("hidden");
-+    $("refresh").classList.add("hidden");
-+  }
++    let (collector, _tx) =
++        LogCollector::spawn(config(dir.path()), vec![fast.boxed(), Box::new(blocked)]);
 +
-   // A tool's answer: the list of metrics, one metric's series, or why
-   // there is neither.
-   function render(result) {
-@@ -197,6 +209,7 @@ <h1 id="title">Metrics</h1>
-     }
-     if (Array.isArray(data.metrics)) renderList(data);
-     else if (Array.isArray(data.series)) renderMetric(data);
-+    else say("Invalid metric data.", true);
-   }
- 
-   // The attributes a metric's series are told apart by: each key's values
-@@ -210,11 +223,19 @@ <h1 id="title">Metrics</h1>
-     return keys.length ? `<div class="attrs muted">${esc(keys.join(" · "))}</div>` : "";
-   }
- 
-+  // A saved card can be days old. Its window starts at the time returned
-+  // by the tool, even after going back from a more recent detail query.
-+  function windowLabel(data) {
-+    const start = new Date(data.start).toLocaleString();
-+    return args.app ? `${args.since || "5m"} from ${start}` : `Window starting ${start}`;
-+  }
-+
-   function renderList(data) {
-     list = data;
-     picked = null;
-     $("title").textContent = "Metrics";
--    $("total").textContent = `since ${time(Date.parse(data.start))}`;
-+    $("refresh").classList.toggle("hidden", !args.app);
-+    $("total").textContent = windowLabel(data);
-     $("back").classList.add("hidden");
-     if (!data.metrics.length) {
-       say("The app has no metrics in the window.");
-@@ -243,26 +264,39 @@ <h1 id="title">Metrics</h1>
- 
-   // A listed metric's series: of its one service when only one records it,
-   // as a row is listed for each service recording a metric of its own.
--  async function openMetric(metric) {
--    const name = metric.name;
--    say(`Loading ${name}…`);
--    const call = { app: args.app, name };
-+  function openMetric(metric) {
-+    const call = { app: args.app, test_session: args.test_session, name: metric.name };
-     if (args.since) call.since = args.since;
-     const services = metric.services || [];
-     if (services.length === 1) call.attributes = { "service.name": services[0] };
-+    picked = call;
-+    load();
-+  }
-+
-+  async function load() {
-+    const call = picked || args;
-+    $("back").classList.toggle("hidden", !picked);
-+    $("total").textContent = "";
-+    $("refresh").classList.add("hidden");
-+    say(call.name ? `Loading ${call.name}…` : "Refreshing metrics…");
-     try {
--      const result = await app.callTool("metrics_get", call);
--      picked = name;
-+      const result = await app.callLatest(call.name ? "metrics_get" : "metrics_list", call);
-+      if (!result) return;
-+      $("refresh").classList.remove("hidden");
-       render(result);
-     } catch (err) {
--      say(`Could not load the metric: ${err.message}`, true);
-+      $("refresh").classList.remove("hidden");
-+      say(`Could not load the metrics: ${err.message}`, true);
-     }
-   }
- 
-+  $("refresh").addEventListener("click", load);
-+
-   function renderMetric(data) {
-     shownMetric = data;
--    $("title").textContent = picked || args.name || "Metric";
--    $("total").textContent = `${data.series.length} series · since ${time(Date.parse(data.start))}`;
-+    $("title").textContent = picked?.name || args.name || "Metric";
-+    $("refresh").classList.toggle("hidden", !args.app || !(picked || args.name));
-+    $("total").textContent = `${data.series.length} series · ${windowLabel(data)}`;
-     $("back").classList.toggle("hidden", !list);
-     if (!data.series.length) {
-       say("It has no series in the window.");
-@@ -309,7 +343,8 @@ <h2>${esc(label)}</h2>
-     box.innerHTML = '<span class="mute
-```
-
-**File**: `crates/encore_cli/src/daemon/mcp/apps/secrets.html` (modified, +74/-20)
-```diff
-@@ -41,6 +41,7 @@
-   <header>
-     <h1 id="title">Secrets</h1>
-     <span id="summary" class="muted"></span>
-+    <button id="refresh" class="hidden">Refresh</button>
-   </header>
-   <div id="status" class="message">Waiting for the secrets…</div>
-   <div id="list" class="hidden"></div>
-@@ -56,7 +57,15 @@ <h1 id="title">Secrets</h1>
-   let note = null;
-   let appRoot = null; // The app the secrets are of: what a tool call names.
-   let editing = null; // The index of the row being set, if one is.
--  let outcome = null; // What the last attempt to set one came to: { i, ok, text }.
-+  let outcome = null; // The last save, identified by name and service across list reads.
-+
-+  function reset() {
-+    editing = outcome = appRoot = null;
-+    secrets = [];
-+    $("summary").textContent = "";
-+    $("refresh").classList.add("hidden");
-+    $("list").innerHTML = "";
-+  }
- 
-   function say(text, error) {
-     $("status").textContent = text;
-@@ -80,19 +89,24 @@ <h1 id="title">Secrets</h1>
-   }
- 
-   function render(result) {
-+    reset();
-     const data = result.structuredContent;
--    if (result.isError || !data) {
-+    if (result.isError || !Array.isArray(data?.secrets)) {
-       say(app.textOf(result) || "Nothing to show.", result.isError);
-       return;
-     }
-     secrets = data.secrets;
-     note = data.note;
--    appRoot = data.app || appRoot;
-+    appRoot = data.app;
-     draw();
-   }
- 
-   function draw() {
-+    $("refresh").classList.toggle("hidden", !appRoot);
-+    $("refresh").disabled = editing !== null;
-     if (!secrets.length) {
-+      $("summary").textContent = "";
-+      $("list").innerHTML = "";
-       say("The app declares no secrets.");
-       return;
-     }
-@@ -121,7 +135,7 @@ <h1 id="title">Secrets</h1>
-             <button type="button" id="cancel">Cancel</button>
-           </div>
-         </td></tr>`;
--      const done = outcome && outcome.i === i
-+      const done = outcome && outcome.secret.name === s.name && outcome.secret.service === s.service
-         ? `<tr><td colspan="4"><div class="outcome ${outcome.ok ? "success" : "danger"}">${esc(outcome.text)}</div></td></tr>`
-         : "";
-       return row + form + done;
-@@ -156,38 +170,78 @@ <h1 id="title">Secrets</h1>
-     }
-   }
- 
-+  function busy() {
-+    $("refresh").disabled = true;
-+    for (const button of $("list").querySelectorAll("button[data-set]")) button.disabled = true;
-+    for (const control of $("list").querySelectorAll(".form input, .form button")) control.disabled = true;
-+  }
-+
-+  // A failed read says nothing about whether the preceding write succeeded.
-+  async function refresh() {
-+    busy();
-+    try {
-+      const result = await app.callLatest("secrets_list", { app: appRoot });
-+      if (!result) return;
-+      const data = result.structuredContent;
-+      if (result.isError || !Array.isArray(data?.secrets)) throw new Error(app.textOf(result) || "No list returned.");
-+      secrets = data.secrets;
-+      note = data.note;
-+      draw();
-+    } catch (err) {
-+      draw();
-+      $("status").textContent = `Could not refresh the list. Values may have changed. ${err.message}`;
-+      $("status").classList.add("error");
-+      $("status").classList.remove("hidden");
-+    }
-+  }
-+
-+  $("refresh").addEventListener("click", () => {
-+    outcome = null;
-+    refresh();
-+  });
-+
-   async function save(i) {
-     const secret = secrets[i];
-     const input = $("value");
-     const value = input.value;
-     if (!value) return;
--    for (const control of $("list").querySelectorAll(".form input, .form button")) control.disabled = true;
-+    busy();
-     const args = { app: appRoot, name: secret.name, value };
-     if (secret.service) args.service = secret.service;
-     input.value = "";
-     try {
--      const result = await app.callTool("secrets_set", args);
-+      const result = await app.callLatest("secrets_set", args);
-+      if (!result) return;
-       if (result.isError) {
--        outcome = { i, ok: false, text: app.textOf(result) };
--      } else {
--        outcome = { i, ok: true, text: "Saved on this machine. A service that is running reads it once it restarts." };
--        editing = null;
--        // Whatever is next in the conversation knows it is set, but not to what.
--        if (app.offers("updateModelContext")) app.tellModel(`The developer set the secret ${secret.name} (${scope(secret)}) on this machine, in the secrets form. Its value was not shared with you.`).catch(() => {});
--        const listed = await app.callTool("secrets_list", { app: appRoot });
--        if (!listed.isError && listed.structuredContent) {
--          secrets = listed.structuredContent.secrets;
--          note = listed.structuredContent.note;
--        }
-+        outcome = { secret, ok: false, text: app.textOf(result) || "Could not save it." };
-+        draw();
-+        return;
-       }
--    } catch (err) {
--      outcome = { i, ok: false, text: `Could not save it: ${err.message}` };
-+      if (!app.textOf(result)) throw new Error("Missing c
-```
-
-**File**: `crates/encore_cli/src/daemon/mcp/apps/trace.html` (modified, +75/-43)
-```diff
-@@ -89,10 +89,17 @@
-     <button id="back" class="hidden" title="Back to the list of traces">← Traces</button>
-     <h1 id="title">Trace</h1>
-     <span id="total" class="muted mono"></span>
-+    <button id="refresh" class="hidden">Refresh</button>
-     <button id="fullscreen" class="hidden">Full screen</button>
-   </header>
-   <div id="status" class="message">Waiting for the trace…</div>
--  <div id="traces" class="panel hidden"></div>
-+  <div id="traces" class="panel hidden">
-+    <table>
-+      <thead><tr><th>Request</th><th>Service</th><th class="num">Took</th><th class="num">Spans</th><th class="num">Started</th></tr></thead>
-+      <tbody id="trace-rows"></tbody>
-+    </table>
-+    <p id="pagination" class="hidden"><button id="older">Older traces</button></p>
-+  </div>
-   <div id="trace" class="hidden"></div>
-   <section id="detail" class="detail panel hidden"></section>
- </main>
-@@ -110,14 +117,6 @@ <h1 id="title">Trace</h1>
-     return `${value.toFixed(1)} ms`;
-   }
- 
--  function ago(unixMs) {
--    const secs = Math.max(0, (Date.now() - unixMs) / 1000);
--    if (secs < 60) return `${Math.floor(secs)}s ago`;
--    if (secs < 3600) return `${Math.floor(secs / 60)}m ago`;
--    if (secs < 86400) return `${Math.floor(secs / 3600)}h ago`;
--    return `${Math.floor(secs / 86400)}d ago`;
--  }
--
-   // Runs `act` when `el` is clicked, or Enter or Space is pressed on it.
-   function activate(el, act) {
-     el.addEventListener("click", act);
-@@ -138,6 +137,15 @@ <h1 id="title">Trace</h1>
-     show(["status"]);
-   }
- 
-+  function reset() {
-+    list = null;
-+    shown = null;
-+    $("title").textContent = "Trace";
-+    $("total").textContent = "";
-+    $("back").classList.add("hidden");
-+    $("refresh").classList.add("hidden");
-+  }
-+
-   // A tool's answer: the list of traces, one trace, or why there is neither.
-   function render(result) {
-     const data = result.structuredContent;
-@@ -147,12 +155,14 @@ <h1 id="title">Trace</h1>
-     }
-     if (Array.isArray(data.traces)) renderList(data);
-     else if (Array.isArray(data.spans)) renderTrace(data);
-+    else say("Invalid trace data.", true);
-   }
- 
-   function renderList(data) {
-     list = data;
-     shown = null;
--    $("title").textContent = "Recent traces";
-+    $("title").textContent = "Traces";
-+    $("refresh").classList.toggle("hidden", !args.app);
-     $("total").textContent = "";
-     $("back").classList.add("hidden");
-     if (!data.traces.length) {
-@@ -163,43 +173,54 @@ <h1 id="title">Trace</h1>
-       say(filtered ? "No stored trace matches." : "No traces are stored for this app yet.");
-       return;
-     }
--    const rows = data.traces.map((t, i) => `
--      <tr data-i="${i}" tabindex="0" class="${t.error ? "failed" : ""}">
--        <td class="root">${t.error ? '<span class="dot error"></span> ' : ""}${esc(t.root || t.trace_id)}</td>
--        <td class="muted">${esc(t.service)}</td>
--        <td class="num">${ms(t.duration_ms)}</td>
--        <td class="num">${t.spans}</td>
--        <td class="num muted">${t.started ? ago(Date.parse(t.started)) : ""}</td>
--      </tr>`).join("");
--    $("traces").innerHTML = `
--      <table>
--        <thead><tr><th>Request</th><th>Service</th><th class="num">Took</th><th class="num">Spans</th><th class="num">When</th></tr></thead>
--        <tbody>${rows}</tbody>
--      </table>
--      ${data.next ? '<p><button id="older">Older traces</button></p>' : ""}`;
--    for (const tr of $("traces").querySelectorAll("tbody tr")) {
--      activate(tr, () => openTrace(data.traces[Number(tr.dataset.i)].trace_id));
-+    const rows = $("trace-rows");
-+    rows.replaceChildren();
-+    for (const t of data.traces) {
-+      const row = rows.insertRow();
-+      row.tabIndex = 0;
-+      const cell = (className, text) => {
-+        const td = row.insertCell();
-+        td.className = className;
-+        td.textContent = text;
-+        return td;
-+      };
-+      const root = cell("root", t.root || t.trace_id);
-+      if (t.error) {
-+        row.className = "failed";
-+        const dot = document.createElement("span");
-+        dot.className = "dot error";
-+        root.prepend(dot, " ");
-+      }
-+      cell("muted", t.service);
-+      cell("num", ms(t.duration_ms));
-+      cell("num", t.spans);
-+      cell("num muted", t.started ? new Date(t.started).toLocaleString() : "");
-+      activate(row, () => openTrace(t.trace_id));
-     }
--    if ($("older")) $("older").addEventListener("click", () => older(data.next));
-+    $("pagination").classList.toggle("hidden", !data.next);
-     show(["traces"]);
-   }
- 
--  async function older(before) {
--    say("Loading older traces…");
-+  // Keep the way back while the host reads a page or a trace, including
-+  // when the read fails. Refresh repeats the original list query.
-+  async function load(tool, call, message) {
-+    $("back").classList.toggle("hidden", !list);
-+    $("refresh").classList.add("hidden");
-+    say(message);
-     try {
--      render(await app.callTool("traces_list", { ...args, b
-```
-
-**File**: `crates/encore_cli/src/daemon/mcp/apps/validation.html` (modified, +17/-5)
-```diff
-@@ -143,7 +143,7 @@ <h1 id="title">Validation run</h1>
-     const facts = [
-       `${data.lang}`,
-       tests.length ? `${tests.length} test${tests.length === 1 ? "" : "s"}: ${passed} passed${failed ? `, ${failed} failed` : ""}` : null,
--      took !== null ? `took ${ms(took)}` : "running…",
-+      took !== null ? `took ${ms(took)}` : "",
-       data.exit_code !== undefined && data.exit_code !== null ? `exit code ${data.exit_code}` : null,
-       data.file ? data.file.split("/").slice(-1)[0] : null,
-     ].filter(Boolean);
-@@ -211,12 +211,14 @@ <h1 id="title">Validation run</h1>
-     $("playing").textContent = `Loading the recording of ${test.name}…`;
-     $("stage").innerHTML = "";
-     const call = async (args) => {
--      const result = await app.callTool("validation_recording", { app: appRoot, id: report.id, test_id: test.test_id, ...args });
--      if (result.isError) throw new Error(app.textOf(result));
-+      const result = await app.callLatest("validation_recording", { app: appRoot, id: report.id, test_id: test.test_id, ...args });
-+      if (!result) return null;
-+      if (result.isError || !result.structuredContent) throw new Error(app.textOf(result) || "Missing recording data.");
-       return result.structuredContent;
-     };
-     try {
-       const overview = await call({});
-+      if (!overview) return;
-       const pages = [];
-       for (let i = 0; i < overview.pages.length; i++) {
-         const events = [];
-@@ -225,6 +227,7 @@ <h1 id="title">Validation run</h1>
-           if (mine !== loading) return;
-           $("playing").textContent = `Loading the recording of ${test.name}: page ${i + 1} of ${overview.pages.length}, ${events.length} of ${overview.pages[i].events} events…`;
-           const part = await call({ page: i, offset });
-+          if (!part) return;
-           events.push(...part.events);
-           offset = part.next;
-         }
-@@ -233,7 +236,9 @@ <h1 id="title">Validation run</h1>
-       const screenshots = [];
-       for (let i = 0; i < overview.screenshots.length; i++) {
-         if (mine !== loading) return;
--        screenshots.push(await call({ screenshot: i }));
-+        const shot = await call({ screenshot: i });
-+        if (!shot) return;
-+        screenshots.push(shot);
-       }
-       if (mine !== loading) return;
-       const data = { meta: overview.meta, rows: overview.rows, truncated: overview.truncated, pages, screenshots };
-@@ -258,11 +263,18 @@ <h1 id="title">Validation run</h1>
-     }
-   }
- 
--  $("close").addEventListener("click", () => {
-+  function closeRecording() {
-     loading++;
-     $("player").classList.add("hidden");
-     $("stage").innerHTML = "";
-     for (const r of $("tests").querySelectorAll(".test")) r.classList.remove("selected");
-+  }
-+  app.on("ui/notifications/tool-input", closeRecording);
-+  app.on("ui/notifications/tool-result", closeRecording);
-+  app.on("ui/notifications/tool-cancelled", closeRecording);
-+  $("close").addEventListener("click", () => {
-+    app.stopWaiting();
-+    closeRecording();
-   });
-   $("cancel").addEventListener("click", async () => {
-     if (!report) return;
-```
-
-**File**: `crates/encore_cli/src/daemon/mcp/apps/views.test.mjs` (added, +507/-0)
-```diff
-@@ -0,0 +1,507 @@
-+// Run with node --test views.test.mjs. Use the real postMessage bridge so the
-+// host can drop, reorder or reject individual requests by their JSON-RPC id.
-+import assert from "node:assert/strict";
-+import { readFileSync } from "node:fs";
-+import test from "node:test";
-+import { setImmediate } from "node:timers/promises";
-+import { runInNewContext } from "node:vm";
-+
-+const read = (file) => readFileSync(new URL(file, import.meta.url), "utf8");
-+const bridge = read("../../../../../../pkg/mcpapps/bridge.js");
-+const app = "/project";
-+const result = (structuredContent) => ({ structuredContent });
-+const saved = { isError: false, content: [{ type: "text", text: "Saved." }] };
-+const refused = { isError: true, content: [{ type: "text", text: "offline" }] };
-+
-+async function view(name, args, data) {
-+  const page = read(name + ".html");
-+  const elements = {},
-+    events = {},
-+    calls = [],
-+    timers = new Set();
-+  function element(id, dataset = {}) {
-+    const classes = new Set();
-+    if (page.includes(`id="${id}" class="hidden"`)) classes.add("hidden");
-+    return (elements[id] ??= {
-+      dataset,
-+      focus() {},
-+      replaceChildren() {
-+        this.rows = [];
-+      },
-+      insertRow() {
-+        const row = element(`row-${this.rows.length}`);
-+        row.cells = [];
-+        this.rows.push(row);
-+        return row;
-+      },
-+      insertCell() {
-+        const cell = { prepend() {} };
-+        this.cells.push(cell);
-+        return cell;
-+      },
-+      classList: {
-+        add: (c) => classes.add(c),
-+        remove: (c) => classes.delete(c),
-+        toggle: (c, on) => (on ? classes.add(c) : classes.delete(c)),
-+        contains: (c) => classes.has(c)
-+      },
-+      addEventListener(type, fn) {
-+        this[type] = fn;
-+      },
-+      querySelector: (selector) =>
-+        selector === ".form" && elements.list.innerHTML.includes('class="form"')
-+          ? element("form", { i: "0" })
-+          : null,
-+      querySelectorAll(selector) {
-+        if (selector === "a[data-trace]")
-+          return Array.from(
-+            this.innerHTML.matchAll(/data-trace="([^"]+)"/g),
-+            ([, trace]) => element(trace, { trace })
-+          );
-+        if (selector === "tbody tr") return [element("row", { i: "0" })];
-+        if (selector === "button[data-set]")
-+          return [
-+            element("first", { set: "0" }),
-+            element("second", { set: "1" })
-+          ];
-+        return [];
-+      }
-+    });
-+  }
-+  const parent = {
-+    postMessage: (msg) => {
-+      if (msg.id !== undefined && msg.method) calls.push(structuredClone(msg));
-+    }
-+  };
-+  const send = (msg) =>
-+    events.message({
-+      source: parent,
-+      data: structuredClone({ jsonrpc: "2.0", ...msg })
-+    });
-+  const notify = (method, params) =>
-+    send({ method: "ui/notifications/" + method, params });
-+  const reply = async (call, result, error) => {
-+    send({ id: call.id, result, error });
-+    await setImmediate();
-+  };
-+  runInNewContext(
-+    bridge + "\n" + page.match(/<script>([\s\S]*?)<\/script>/)[1],
-+    {
-+      window: {
-+        parent,
-+        addEventListener(type, fn) {
-+          events[type] = fn;
-+        }
-+      },
-+      document: {
-+        body: {},
-+        createElement: () => ({}),
-+        getElementById: element,
-+        querySelector: () => ({ clientWidth: 500 })
-+      },
-+      ResizeObserver: class {
-+        observe() {}
-+        disconnect() {}
-+      },
-+      setTimeout(fn) {
-+        timers.add(fn);
-+        return fn;
-+      },
-+      clearTimeout(fn) {
-+        timers.delete(fn);
-+      }
-+    }
-+  );
-+  await reply(calls.shift(), {});
-+  notify("tool-input", { arguments: args });
-+  notify("tool-result", result(data));
-+  return {
-+    elements,
-+    calls,
-+    timers,
-+    reply,
-+    notify,
-+    teardown: () => send({ method: "ui/resource-teardown", id: 100 }),
-+    async timeout() {
-+      assert.equal(timers.size, 1);
-+      const [fn] = timers;
-+      timers.delete(fn);
-+      fn();
-+      await setImmediate();
-+    }
-+  };
++    let start = tokio::time::Instant::now();
++    let stats = tokio::time::timeout(TIMEOUT, collector.shutdown(DRAIN))
++        .await
++        .unwrap();
++    assert_eq!(start.elapsed(), DRAIN);
++    assert_eq!(fast.bodies("a"), ["last line"]);
++    assert_eq!(stats.lines_read, 1);
++    assert_eq!(stats.unread_lines, 0);
 +}
 +
-+const input = { app, test_session: true };
-+const traces = {
-+  traces: [
-+    {
-+      trace_id: "abc",
-+      root: "Orders",
-+      started: "2025-01-03T10:00:00Z",
-+      spans: 1
-+    }
-+  ],
-+  next: "older"
-+};
-+const metrics = {
-+  start: "2025-01-03T10:00:00Z",
-+  step_ms: 15000,
-+  metrics: [{ name: "hits", services: ["api"] }]
-+};
-+const metric = { start: metrics.start, series: [] };
-+
-+test("a trace keeps its session and Back supersedes a pending detail", async () => {
-+  const { elements: e, calls, reply } = await view("trace", input, traces);
-+  e["trace-rows"].rows[0].click();
-+  assert.deepEqual(calls[0].params, {
-+    name: "traces_get",
-+    arguments: { ...input, trace_id: "abc" }
-+  });
-+  assert.equal(e.back.classList.contains("hidden"), false);
-+  e.back.click();
-+  await reply(calls[0], result({ trace_id: "abc", spans: [] }));
-+  assert.equal(e.traces.classList.conta
+ #[tokio::test]
+ async fn a_slow_sink_drops_its_own_batches_only() {
+     let dir = tempfile::tempdir().unwrap();
 ```
 
-**File**: `crates/encore_cli/src/daemon/mcp/mod.rs` (modified, +36/-0)
+---
+
+### Incident Patch 2: `c2c0edd4` (2026-12-21)
+**Commit Message**: cli: surface relevant guides for multi-resource docs searches (#2903)
+
+A search for Pub/Sub subscriptions and PostgreSQL migrations could fill
+all three results with Pub/Sub or Terraform sections. Sometimes the
+database guide never made it into the candidates.
+
+Reuse the second query in the existing Algolia batch to find matching
+resource names and headings. Give each requested guide a spot before
+returning extra sections from the same guide. The shared CLI and MCP
+ranker also distinguishes ordinary uploads from streaming uploads and
+gives explicit SDK type names more weight.
+
+No index changes or reindexing are required.
+
+## Verification
+
+- Added regression tests for mixed queries, ambiguous resource names,
+storage operations, named types, worker deployment and bucket
+visibility.
+- In the earlier VM evaluation, all requested guides appeared in the top
+three for 64 of 64 mixed queries, including 24 held-out cases. The
+preceding single-resource ranking change alone covered 25 of 64. These
+cases used 16 prompts across four languages.
+- Repeated the 20 holdout queries against the published index with
+Nightly 20261219 and this branch. The expected section ranked first in
+12 vs 16 cases 
+
+**File**: `crates/encore_cli/src/docs/rank.rs` (modified, +108/-4)
 ```diff
-@@ -4783,6 +4783,42 @@ http.server.ThreadingHTTPServer(("127.0.0.1", int(os.environ["PORT"])), Handler)
-             .await;
+@@ -12,6 +12,12 @@ fn normalize(word: &str) -> &str {
+         "declaring" | "declare" | "creating" | "defining" | "define" => "create",
+         "publishing" => "publish",
+         "subscribing" | "subscription" | "subscriptions" => "subscribe",
++        "streaming" => "stream",
++        "deploying" | "deployment" | "deployments" => "deploy",
++        "deleting" | "removing" | "remove" => "delete",
++        "ordered" | "ordering" => "order",
++        "filtering" => "filter",
++        "failed" | "fails" | "failure" | "failures" => "error",
+         "uploading" => "upload",
+         "downloading" => "download",
+         "running" => "run",
+@@ -67,14 +73,84 @@ pub(super) fn terms(query: &str) -> Vec<&str> {
+     terms
+ }
+ 
++// A query about several primitives needs room for each guide. Keep platform
++// imports and ambiguous single-resource names (Redis Pub/Sub) on the usual path.
++pub(super) fn resources(terms: &[&str]) -> Vec<&'static str> {
++    let has = |word| terms.contains(&word);
++    if terms.iter().any(|t| {
++        matches!(
++            *t,
++            "terraform" | "opentofu" | "import" | "importing" | "aws" | "gcp" | "azure"
++        )
++    }) {
++        return Vec::new();
++    }
++    let mut guides = Vec::new();
++    if has("postgres") || (has("database") && !has("redis") && !has("clickhouse")) {
++        guides.push("databases");
++    }
++    if has("topic")
++        || (!has("redis") && (has("subscribe") || has("pubsub") || (has("pub") && has("sub"))))
++    {
++        guides.push("pubsub");
++    }
++    if has("bucket") || (has("object") && has("storage")) {
++        guides.push("object-storage");
++    }
++    for (name, guide) in [
++        ("worker", "workers"),
++        ("redis", "redis"),
++        ("clickhouse", "clickhouse"),
++        ("cron", "cron-jobs"),
++    ] {
++        if has(name) {
++            guides.push(guide);
++        }
++    }
++    if guides.len() < 2 {
++        guides.clear();
++    }
++    guides
++}
++
++// Use the words from the guide headings in the metadata pass. Leave
++// project names, frameworks and other context in the full-text search.
++pub(super) fn guide_query(resources: &[&str], terms: &[&str]) -> String {
++    let topics = resources.iter().map(|name| match *name {
++        "object-storage" => "storage",
++        "cron-jobs" => "cron",
++        name => name,
++    });
++    let actions = terms.iter().filter_map(|&t| match t {
++        "subscribe" => Some("subscribing"),
++        "migration" => Some("migrations"),
++        "create" => Some("creating"),
++        "cache" if resources.contains(&"redis") && !terms.contains(&"create") => Some("creating"),
++        "transaction" | "publish" | "upload" | "download" | "list" | "deploy" | "order"
++        | "delete" | "schedule" => Some(t),
++        _ => None,
++    });
++    topics.chain(actions).collect::<Vec<_>>().join(" ")
++}
++
+ impl Hit {
++    pub(super) fn primitive(&self) -> Option<&str> {
++        self.heading.as_ref()?;
++        self.path.split_once("/primitives/").map(|(_, name)| name)
++    }
++
+     pub(super) fn score(
+         &self,
+         terms: &[&str],
+         lang: Option<&str>,
+         packages: &[&str],
++        combined: bool,
+     ) -> Option<i32> {
+-        let page = format!("{} {}", self.path, self.page_title).to_lowercase();
++        let mut page = format!("{} {}", self.path, self.page_title).to_lowercase();
++        // Buckets are the resource described by the Object Storage guide.
++        if self.path.ends_with("/object-storage") {
++            page.push_str(" bucket");
++        }
+         let heading = self.section_title.to_lowercase();
+         let heading_words = words(&heading).collect::<Vec<_>>();
+         let body = self.plaintext_content.to_lowercase();
+@@ -112,8 +188,24 @@ impl Hit {
+             .iter()
+             .any(|area| self.path.contains(area));
+         let specific = self.heading.is_some();
++        // A public access recipe can do the opposite of what was requested.
++        if terms.contains(&"private")
++            && !terms.contains(&"public")
++            && heading_words.contains(&"public")
++            && !heading_words.contains(&"private")
++        {
++            score -= 14;
++        }
+         if self.path.contains("/runtime/") && terms.len() > 1 {
+-            score -= 6;
++            // A compound SDK identifier ("ListEntry key name") is a
++            // stronger signal than a common resource noun ("bucket").
++            let named_type = terms.contains(&heading.as_str())
++                && self
++                    .section_title
++                    .as_bytes()
++                    .windows(2)
++                    .any(|pair| pair[0].is_ascii_lowercase() && pair[1].is_ascii_uppercase());
++            score += if named_type { 20 } else { -6 };
+         }
+         let code = self.has_code_example || body.contains("import ") || body.contains(" = ");
+         score += 9 * i32::from(lang == Some(self.lang.as_str()))
+@@ -127,7 +219,9 @@ impl Hit {
+             let extra
+```
+
+**File**: `crates/encore_cli/src/docs/search.rs` (modified, +246/-4)
+```diff
+@@ -212,6 +212,23 @@ async fn search(
+         focused["optionalWords"] = json!([]);
+     } else {
+         focused["restrictSearchableAttributes"] = json!(["resource", "frameworks", "topics"]);
++        let lower = text.to_lowercase();
++        let terms = rank::terms(&lower);
++        let resources = rank::resources(&terms);
++        if !resources.is_empty() {
++            // Search headings as well as resource tags. A long free-text query
++            // can otherwise crowd an entire guide out of both candidate sets.
++            let topic = rank::guide_query(&resources, &terms);
++            focused["restrictSearchableAttributes"] = json!(["resource", "sectionTitle"]);
++            focused["queryType"] = json!("prefixAll");
++            focused["optionalWords"] = json!(topic.split_whitespace().collect::<Vec<_>>());
++            focused["query"] = json!(topic);
++        } else if terms.contains(&"bucket") && !terms.contains(&"storage") {
++            // The metadata calls buckets "Object Storage".
++            let topic = format!("{text} object storage");
++            focused["optionalWords"] = json!(topic.split_whitespace().collect::<Vec<_>>());
++            focused["query"] = json!(topic);
++        }
+     }
+     let batch =
+         json!({"requests":[encoded_query(index, &general), encoded_query(index, &focused)]});
+@@ -289,8 +306,16 @@ fn ranked(
+     // Keep Algolia's order for ties. Terms in the page title and a matching
+     // SDK example are stronger signals than incidental mentions in prose.
+     let lower = query.to_lowercase();
+-    let terms = rank::terms(&lower);
++    let mut terms = rank::terms(&lower);
+     let member = member_name(query);
++    let mut resources = if member.is_none() {
++        rank::resources(&terms)
++    } else {
++        Vec::new()
++    };
++    if resources.contains(&"databases") && !terms.contains(&"database") {
++        terms.push("database");
++    }
+     let mut hits = hits
+         .into_iter()
+         .filter_map(|h| {
+@@ -303,12 +328,37 @@ fn ranked(
+                 }
+                 (true, name == symbol, 0)
+             } else {
+-                (false, false, h.score(&terms, lang, packages)?)
++                (
++                    false,
++                    false,
++                    h.score(&terms, lang, packages, !resources.is_empty())?,
++                )
+             };
+             Some((priority, h))
+         })
+         .collect::<Vec<_>>();
+-    hits.sort_by_key(|(score, _)| std::cmp::Reverse(*score));
++    hits.sort_by_key(|(score, hit)| {
++        let requested =
++            !resources.is_empty() && hit.primitive().is_some_and(|r| resources.contains(&r));
++        std::cmp::Reverse((requested, *score))
++    });
++    // Put the best section from each requested guide first. Break ties with
++    // the existing order and fill any remaining slots from those guides.
++    if !resources.is_empty() {
++        let mut next = 0;
++        for i in 0..hits.len() {
++            if resources.is_empty() || next == 3 {
++                break;
++            }
++            if let Some(name) = hits[i].1.primitive()
++                && let Some(pos) = resources.iter().position(|&resource| resource == name)
++            {
++                resources.swap_remove(pos);
++                hits[next..=i].rotate_right(1);
++                next += 1;
++            }
++        }
++    }
+     let mut results = Vec::new();
+     for (_, hit) in hits {
+         let Some(id) = hit
+@@ -519,6 +569,41 @@ mod tests {
+         out
      }
  
 +    #[tokio::test]
-+    async fn a_saved_validation_without_a_live_run_does_not_keep_the_view_polling() {
-+        let server = Server::new().await;
-+        let id = "vabc1234";
-+        let dir = crate::daemon::validate::run_dir(Path::new(&server.root), id).unwrap();
-+        std::fs::create_dir_all(&dir).unwrap();
-+        for state in ["preparing", "running", "passed"] {
-+            let report = json!({
-+                "id": id, "app": server.root, "lang": "go", "suite": "suite",
-+                "file": "", "state": state, "started_unix_ms": 1, "tests": []
-+            });
-+            std::fs::write(dir.join("result.json"), report.to_string()).unwrap();
-+            let result = server
-+                .call(
-+                    "validation_get",
-+                    json!({"app": server.root, "id": id, "wait_seconds": 20}),
-+                )
-+                .await;
-+            assert_eq!(result["isError"], false, "{result}");
-+            let data = &result["structuredContent"];
-+            assert_eq!(data["id"], id);
-+            assert!(data.get("next").is_none());
-+            if state == "passed" {
-+                assert_eq!(data["state"], state);
-+            } else {
-+                assert_eq!(data["state"], "error");
-+                assert!(data.get("ended_unix_ms").is_none());
-+                let message = data["problems"].as_str().unwrap();
-+                assert!(
-+                    message.contains(state) && message.contains("unknown"),
-+                    "{message}"
++    async fn bucket_queries_expand_only_the_guide_pass() {
++        async fn respond(Json(batch): Json<Value>) -> Json<Value> {
++            let requests = batch["requests"].as_array().unwrap();
++            assert_eq!(requests.len(), 2);
++            let general = parse(&requests[0]);
++            let guides = parse(&requests[1]);
++            let original = "upload file Bucket";
++            let expanded = "upload file Bucket object storage";
++            for (request, text) in [(&general, original), (&guides, expanded)] {
++                assert_eq!(request["query"], text);
++                assert_eq!(
++                    request["optionalWords"],
++                    json!(text.split_whitespace().collect::<Vec<_>>())
 +                );
++                assert_eq!(request["tagFilters"], json!(["-sdk_member"]));
 +            }
++            Json(json!({"results":[{"hits":[]},{"hits":[]}]}))
 +        }
-+    }
-+
-     #[tokio::test]
-     async fn a_host_that_shows_apps_finds_each_tools_view() {
-         let server = Server::new().await;
-```
-
-**File**: `crates/encore_cli/src/daemon/mcp/validate.rs` (modified, +14/-1)
-```diff
-@@ -72,7 +72,20 @@ impl Tools {
-         let wait = number(args, "wait_seconds").map_or(Duration::ZERO, Duration::from_secs);
-         match validations.get(&app_root, &id) {
-             Some(Ok(run)) => Ok(answer(run.wait(wait.min(MAX_WAIT)).await)),
--            Some(Err(report)) => Ok(answer(report)),
-+            Some(Err(mut report)) => {
-+                // After a restart a saved report can still say "running".
-+                // There is no live run to wait on. Give the view a terminal
-+                // report without guessing an end time or changing the file.
-+                if !report.state.is_done() {
-+                    report.problems = format!(
-+                        "This daemon is not tracking validation run {id:?}. Its last saved state was {}. \
-+                         The final outcome is unknown.",
-+                        json!(report.state)
-+                    );
-+                    report.state = validate::State::Error;
-+                }
-+                Ok(answer(report))
-+            }
-             None => Err(format!("the app has no validation run {id:?}")),
-         }
-     }
++        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
++        let endpoint = format!("http://{}", listener.local_addr().unwrap());
++        let app = Router::new().fallback(post(respond));
++        let server = tokio::spawn(async move { axum::serve(listener, app).await.unwrap() });
++        search(
++            &endpoint,
++            INDEX,
++            "upload a file to a Bucket",
++            Some("rs"),
++            &[],
++        )
++        .await
++        .unwrap();
++        server.abort();
++   
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2890** (2026-12-18): parser: index TypeScript package and config lookups (@eandre)
-- **PR #2889** (2026-12-18): fix(mcp): keep local app cards from showing stale results (@simon-johansson)
-- **PR #2888** (2026-12-18): fix(mcp): sync signed-out CLI discovery with Cloud telemetry tools (@ngalaiko)
-- **PR #2887** (2026-12-18): fix(mcp): recover when validation status updates fail (@simon-johansson)
-- **PR #2886** (2026-12-18): feat(mcp)!: prefix proxied Platform tools with cloud_ (@jaglyserx)
-- **PR #2885** (2026-12-17): Look up SDK members by qualified name in CLI and MCP docs search (@simon-johansson)
+- **PR #2905** (closed): Explain the first staging deploy and match the Python SDK to the CLI (@simon-johansson)
+- **PR #2904** (2026-12-21): Correct the Go v2 API reference and remove the duplicate env entry (@marcuskohlberg)
+- **PR #2903** (2026-12-21): cli: surface relevant guides for multi-resource docs searches (@simon-johansson)
+- **PR #2902** (closed): fix(rust): let SQLx connect through the Postgres Unix socket (@simon-johansson)
+- **PR #2901** (2026-12-21): log collector: prevent a shutdown panic when a sink times out (@simon-johansson)
+- **PR #2900** (2026-12-21): Remove early access notices for the Python and Rust SDKs (@marcuskohlberg)
 
 ---
 
@@ -2905,73 +2125,37 @@ focused Rust tests, Clippy, rustfm
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. mcp): recover when validation status updates fail
+## X. log collector: prevent a shutdown panic when a sink times out
 
 **RULE**:
-When implementing operations in `crates/encore_cli/src/daemon/mcp/apps/validation.html`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in encoredev/encore. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/encore_log_collector/src/lib.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in encoredev/encore. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4ce3ff11`: mcp): recover when validation status updates fail. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `13df7d0b`: log collector: prevent a shutdown panic when a sink times out. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/encore_cli/src/daemon/mcp/apps/validation.html`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/encore_log_collector/src/lib.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    <button id="retry" class="hidden">Retry</button>
-    <div id="refresh-error" class="message error hidden" role="status"></div>
-  let following = null;
-  let tornDown = false;
-    for (const id of ["state", "cancel", "retry"]) $(id).classList.add("hidden");
-    if (tornDown) return;
-    stopFollowing();
-    $("refresh-error").classList.add("hidden");
-    $("retry").classList.add("hidden");
-  function stopFollowing() {
-    clearTimeout(following?.timer);
-    following = null;
-  }
-
-  // Each report replaces the previous wait, including a final report
-  // returned by Stop. Only retry reads, never the cancellation.
-  async function follow(failures = 0) {
-    if (tornDown || !report) return;
-    const wait = {};
-    following = wait;
-    let result;
-      // The host can also drop the reply entirely. Give the daemon's
-      // 20-second wait time to finish before retrying the read.
-      result = await Promise.race([
-        app.callTool("validation_get", { app: appRoot, id: report.id, wait_seconds: 20 }),
-        new Promise((_, reject) => {
-          wait.timer = setTimeout(() => reject(new Error("No response from the host.")), 30000);
-        }),
-      ]);
-      if (following !==
+            // A sink may have timed out after we already joined the reader.
+            if !self.reader.is_finished()
+                && tokio::time::timeout(UNREAD_COUNT, &mut self.reader)
+                    .await
+                    .is_err()
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-  let following = false; // Whether the run is being waited for.
-  // Waits for a run under way, a part at a time, showing where it stands.
-  async function follow() {
-    if (following || !report) return;
-    following = true;
-      while (report && ["preparing", "running"].includes(report.state)) {
-        const result = await app.callTool("validation_get", { app: appRoot, id: report.id, wait_seconds: 20 });
-        if (result.isError) break;
-        render(result);
-      }
-    } catch {}
-    following = false;
-      render(await app.callTool("validation_get", { app: appRoot, id: report.id, cancel: true }));
-    } catch {}
+            if tokio::time::timeout(UNREAD_COUNT, &mut self.reader)
+                .await
+                .is_err()
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4ce3ff11` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `13df7d0b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

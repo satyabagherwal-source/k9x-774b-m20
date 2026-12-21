@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T23:05:28.036Z",
-  "total_cycles_completed": 19588,
-  "total_learnings_persisted": 19588,
-  "total_rules_promoted": 16599,
+  "last_updated": "2026-12-21T23:18:17.469Z",
+  "total_cycles_completed": 19591,
+  "total_learnings_persisted": 19591,
+  "total_rules_promoted": 16602,
   "history": [
-    {
-      "timestamp": "2026-12-20T22:35:11.924Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-20T22:52:19.450Z",
-      "repository": "codewhale-hq/Codewhale",
-      "learningId": "learn-github-codewhale-hq-codewhale",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-20T22:52:31.675Z",
-      "repository": "lancedb/lancedb",
-      "learningId": "learn-github-lancedb-lancedb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-20T23:03:25.880Z",
       "repository": "biomejs/biome",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-21T23:05:28.036Z",
       "repository": "Bitterbot-AI/bitterbot-desktop",
       "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T23:18:08.902Z",
+      "repository": "fastapi/fastapi",
+      "learningId": "learn-github-fastapi-fastapi",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T23:18:11.907Z",
+      "repository": "encoredev/encore",
+      "learningId": "learn-github-encoredev-encore",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T23:18:17.469Z",
+      "repository": "oracle-devrel/oracle-ai-developer-hub",
+      "learningId": "learn-github-oracle-devrel-oracle-ai-developer-hub",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

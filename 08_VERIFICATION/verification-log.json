@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261219-TZEB",
-    "timestamp": "2026-12-19T10:25:27.923Z",
-    "repository": "unsloth/Muse-Glimmer-1.5-30B-GGUF",
-    "learningId": "learn-huggingface-unsloth-muse-glimmer-1-5-30b-gguf",
-    "contentHash": "dbcc9468ec779db39945013115ccf8f8dccf3ef0ccf551b24cd5d64ad9c8211d",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-U1M9",
-    "timestamp": "2026-12-19T10:25:30.801Z",
-    "repository": "deepseek-ai/DeepSeek-V4-Pro",
-    "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-pro",
-    "contentHash": "9737282b0384b86408e05e7776a23e1308456a3b9a89ff90975537fcd8aa54d8",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-U8L7",
-    "timestamp": "2026-12-19T10:25:39.835Z",
-    "repository": "software-mansion/react-native-screens",
-    "learningId": "learn-github-software-mansion-react-native-screens",
-    "contentHash": "213480da9fa43b52441fe40e4e40d7dbb7c84e6c12bfb44cc7ef32f73638f9bc",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261219-MVYC",
     "timestamp": "2026-12-19T10:47:56.484Z",
     "repository": "Tongyi-MAI/Z-Image-Turbo",
@@ -7490,6 +7445,51 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
     "contentHash": "d3b7451365bcee15831b03cc0b300f1db345177f4f823dc3e4907a005e823798",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-BD2W",
+    "timestamp": "2026-12-21T23:18:08.888Z",
+    "repository": "fastapi/fastapi",
+    "learningId": "learn-github-fastapi-fastapi",
+    "contentHash": "4ae15890abdd194caa278f26e40d1bef304dbc85ee6e0aba2e1179f8803a2791",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-BFED",
+    "timestamp": "2026-12-21T23:18:11.893Z",
+    "repository": "encoredev/encore",
+    "learningId": "learn-github-encoredev-encore",
+    "contentHash": "19c02e0dd1a6394e6fcded5347499bea7bc690ec14a2ed8c8721214b6724675a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-BJOV",
+    "timestamp": "2026-12-21T23:18:17.455Z",
+    "repository": "oracle-devrel/oracle-ai-developer-hub",
+    "learningId": "learn-github-oracle-devrel-oracle-ai-developer-hub",
+    "contentHash": "db0e015c55eec1f58b758f670c1cfd7f348c5bae09cf991c3ed45679d0fe40e9",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

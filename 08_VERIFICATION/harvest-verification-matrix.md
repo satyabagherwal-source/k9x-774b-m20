@@ -20862,3 +20862,6 @@
 | `CYCLE-20261221-UW70` | `2026-12-21T23:05:20.508Z` | `infracost/infracost` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15349` | Yes (`0a582dee...`) |
 | `CYCLE-20261221-V0TT` | `2026-12-21T23:05:26.513Z` | `kividbio/kividb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15350` | Yes (`b86fb3cc...`) |
 | `CYCLE-20261221-V1ZQ` | `2026-12-21T23:05:28.022Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15351` | Yes (`d3b74513...`) |
+| `CYCLE-20261221-BD2W` | `2026-12-21T23:18:08.888Z` | `fastapi/fastapi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15352` | Yes (`4ae15890...`) |
+| `CYCLE-20261221-BFED` | `2026-12-21T23:18:11.893Z` | `encoredev/encore` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15353` | Yes (`19c02e0d...`) |
+| `CYCLE-20261221-BJOV` | `2026-12-21T23:18:17.455Z` | `oracle-devrel/oracle-ai-developer-hub` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15354` | Yes (`db0e015c...`) |

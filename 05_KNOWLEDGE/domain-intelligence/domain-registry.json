@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-21T23:05:40.670Z",
+  "last_updated": "2026-12-21T23:18:25.750Z",
   "total_records": 4582,
   "domains": {
     "A": {
@@ -10460,8 +10460,8 @@
       "title": "Technical Construction Intelligence: encoredev/encore Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-encoredev-encore-technical-construction-intelligence-encoredev-encore-core-invar.md",
       "repository": "encoredev/encore",
-      "content_hash": "71d36eb1b9b440e470c211493e31edb7ebdab28ba9282b1981e1b573f6ba0637",
-      "created_at": "2026-12-19T15:14:02.477Z"
+      "content_hash": "9182e707ececc78141ca9ad3c5904b376e9ee98db981cf53461402606c387501",
+      "created_at": "2026-12-21T23:18:12.644Z"
     },
     "domain_intelligence-architecture-intelligence-tailscale-tailscale-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tailscale-tailscale-core-invariants",
@@ -10547,8 +10547,8 @@
       "title": "Technical Construction Intelligence: encoredev-encore-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-encoredev-encore-learnings-technical-construction-intelligence-encoredev-encore-.md",
       "repository": "encoredev-encore-learnings",
-      "content_hash": "f02bbd2781dd00aa818e3d88962dcdd63b0924896bbab2a4a72414f499f4f04a",
-      "created_at": "2026-12-19T15:14:11.328Z"
+      "content_hash": "21be56479c593490f8a825153743b646f6e5eab589705bda2338cdaf27bf81b2",
+      "created_at": "2026-12-21T23:18:25.750Z"
     },
     "domain_intelligence-research-knowledge-intelligence-apple-lensvlm-9b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-apple-lensvlm-9b-core-invariants",
@@ -29767,8 +29767,8 @@
       "title": "Technical Construction Intelligence: fastapi/fastapi Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tiangolo-fastapi-technical-construction-intelligence-fastapi-fastapi-core-invari.md",
       "repository": "fastapi/fastapi",
-      "content_hash": "4ab80d8e959c9aa4023470d93ba1de28861efa0113ddcdb094b71ecc2c420128",
-      "created_at": "2026-12-16T03:09:28.389Z"
+      "content_hash": "567dcaef04dacb3882139932137951e2d8716f603c8141606b0ffdc898ba2c54",
+      "created_at": "2026-12-21T23:18:09.634Z"
     },
     "domain_intelligence-technical-construction-intelligence-react-navigation-react-navigation-core-invar": {
       "record_id": "domain_intelligence-technical-construction-intelligence-react-navigation-react-navigation-core-invar",
@@ -29785,8 +29785,8 @@
       "title": "Technical Construction Intelligence: tiangolo-fastapi-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tiangolo-fastapi-learnings-technical-construction-intelligence-tiangolo-fastapi-.md",
       "repository": "tiangolo-fastapi-learnings",
-      "content_hash": "6173479b1ba0f2c3ee6ce1d71afafcfe9396307bcfff6158dba09bfda19ce878",
-      "created_at": "2026-12-16T03:09:37.360Z"
+      "content_hash": "d8c836c80e97ed414763ce6e5b1ae1672246c15a718951861635a060ac1a6392",
+      "created_at": "2026-12-21T23:18:24.013Z"
     },
     "DOM-H-F963174B": {
       "record_id": "DOM-H-F963174B",

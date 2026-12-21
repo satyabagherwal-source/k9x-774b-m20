@@ -20895,3 +20895,6 @@ Every entry in this ledger must capture:
 | `learn-github-infracost-infracost` | `https://github.com/infracost/infracost` | `5179e435` | Multi-dimensional audit evidence | 2026-12-21T23:05:20.514Z |
 | `learn-github-kividbio-kividb` | `https://github.com/kividbio/kividb` | `9301aa8d` | Multi-dimensional audit evidence | 2026-12-21T23:05:26.520Z |
 | `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `8e229285` | Multi-dimensional audit evidence | 2026-12-21T23:05:28.028Z |
+| `learn-github-fastapi-fastapi` | `https://github.com/tiangolo/fastapi` | `2d6a8849` | Multi-dimensional audit evidence | 2026-12-21T23:18:08.895Z |
+| `learn-github-encoredev-encore` | `https://github.com/encoredev/encore` | `13df7d0b` | Multi-dimensional audit evidence | 2026-12-21T23:18:11.900Z |
+| `learn-github-oracle-devrel-oracle-ai-developer-hub` | `https://github.com/oracle-devrel/oracle-ai-developer-hub` | `b93959d2` | Multi-dimensional audit evidence | 2026-12-21T23:18:17.461Z |

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-21T23:05:41.054Z",
+  "last_updated": "2026-12-21T23:18:31.230Z",
   "total_verified_learnings": 9380,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39371,
+  "total_items": 39377,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112370,10 +112370,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-encoredev-encore-technical-construction-intelligence-encoredev-encore-core-invar.md",
       "title": "Technical Construction Intelligence: encoredev/encore Core Invariants",
       "repository": "encoredev/encore",
-      "source_version": "4ce3ff11",
-      "content_hash": "71d36eb1b9b440e470c211493e31edb7ebdab28ba9282b1981e1b573f6ba0637",
+      "source_version": "13df7d0b",
+      "content_hash": "9182e707ececc78141ca9ad3c5904b376e9ee98db981cf53461402606c387501",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T15:14:02.477Z"
+      "persisted_at": "2026-12-21T23:18:12.644Z"
     },
     "agent_contract-agent-contract-encoredev-encore-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-encoredev-encore-autonomous-specialist-persona",
@@ -112394,10 +112394,10 @@
       "relative_path": "08_VERIFICATION/encoredev-encore-verification-protocol-empirical-defect-shield-for-encoredev-enc.md",
       "title": "Verification Protocol: Empirical Defect Shield for encoredev/encore",
       "repository": "encoredev/encore",
-      "source_version": "4ce3ff11",
-      "content_hash": "1d9b1b9904bbb0715561453685b1ac2317a42e64b2e7555ce7d85db65cd52d37",
+      "source_version": "13df7d0b",
+      "content_hash": "66f107206c06484874a1e93006f9fbe9517a4fdbc0389ee87ce804e847e09d5a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T15:14:02.949Z"
+      "persisted_at": "2026-12-21T23:18:12.966Z"
     },
     "candidate_directive-ipn-ipnlocal-don-t-write-a-netmap-cache-without-cachenetworkmaps-22335": {
       "item_id": "candidate_directive-ipn-ipnlocal-don-t-write-a-netmap-cache-without-cachenetworkmaps-22335",
@@ -112515,9 +112515,9 @@
       "title": "Technical Construction Intelligence: encoredev-encore-learnings Core Invariants",
       "repository": "encoredev-encore-learnings",
       "source_version": "HEAD",
-      "content_hash": "f02bbd2781dd00aa818e3d88962dcdd63b0924896bbab2a4a72414f499f4f04a",
+      "content_hash": "21be56479c593490f8a825153743b646f6e5eab589705bda2338cdaf27bf81b2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T15:14:11.328Z"
+      "persisted_at": "2026-12-21T23:18:25.750Z"
     },
     "agent_contract-agent-contract-encoredev-encore-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-encoredev-encore-learnings-autonomous-specialist-persona",
@@ -112539,9 +112539,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for encoredev-encore-learnings",
       "repository": "encoredev-encore-learnings",
       "source_version": "HEAD",
-      "content_hash": "bbc52f0056e5490d5288e652723195e1d6104c1773657976100c92f1de6e20c8",
+      "content_hash": "e9993a0de3e1578342c286124c2ddfc0b1e9b8c57222ae802f1fa48da9956e4a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T15:14:11.716Z"
+      "persisted_at": "2026-12-21T23:18:26.055Z"
     },
     "domain_intelligence-research-knowledge-intelligence-apple-lensvlm-9b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-apple-lensvlm-9b-core-invariants",
@@ -295968,8 +295968,8 @@
       "slug": "tiangolo-fastapi",
       "platform": "github",
       "source_url": "https://github.com/tiangolo/fastapi",
-      "source_version": "fa942656",
-      "content_hash": "61284135f63352f71b15320e3e9e70f2afd5ada96dabb6df2e45b36543328053",
+      "source_version": "2d6a8849",
+      "content_hash": "4ae15890abdd194caa278f26e40d1bef304dbc85ee6e0aba2e1179f8803a2791",
       "dossier_path": "07_PROJECT_LEARNING/tiangolo-fastapi-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tiangolo-fastapi-learnings.md",
       "promoted_rules": [
@@ -295987,6 +295987,11 @@
           "number": 12849,
           "title": "🐛 Fix OpenTelemetry 1.46 logging compatibility",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15352,
+          "title": "🐛 Fix `Depends(max_concurrency=...)` with postponed annotations",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -295994,7 +295999,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T03:09:26.839Z",
+      "verified_at": "2026-12-21T23:18:08.401Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -296022,10 +296027,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tiangolo-fastapi-technical-construction-intelligence-fastapi-fastapi-core-invari.md",
       "title": "Technical Construction Intelligence: fastapi/fastapi Core Invariants",
       "repository": "fastapi/fastapi",
-      "source_version": "fa942656",
-      "content_hash": "4ab80d8e959c9aa4023470d93ba1de28861efa0113ddcdb094b71ecc2c420128",
+      "source_version": "2d6a8849",
+      "content_hash": "567dcaef04dacb3882139932137951e2d8716f603c8141606b0ffdc898ba2c54",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T03:09:28.389Z"
+      "persisted_at": "2026-12-21T23:18:09.634Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-fastapi-fastapi": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-fastapi-fastapi",
@@ -296034,10 +296039,10 @@
       "relative_path": "08_VERIFICATION/tiangolo-fastapi-verification-protocol-empirical-defect-shield-for-fastapi-fasta.md",
       "title": "Verification Protocol: Empirical Defect Shield for fastapi/fastapi",
       "repository": "fastapi/fastapi",
-      "source_version": "fa942656",
-      "content_hash": "1ad9b1f6330a142a770ad9c8751d2b4c033cc847d0781317de4651ecb5d30d23",
+      "source_version": "2d6a8849",
+      "content_hash": "e265e646913508561c99e2cd5caf622795bbbccbcab9a16cc19f35a861280ef9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T03:09:28.769Z"
+      "persisted_at": "2026-12-21T23:18:09.963Z"
     },
     "rule-8960": {
       "learning_id": "rule-8960",
@@ -296097,9 +296102,9 @@
       "title": "Technical Construction Intelligence: tiangolo-fastapi-learnings Core Invariants",
       "repository": "tiangolo-fastapi-learnings",
       "source_version": "HEAD",
-      "content_hash": "6173479b1ba0f2c3ee6ce1d71afafcfe9396307bcfff6158dba09bfda19ce878",
+      "content_hash": "d8c836c80e97ed414763ce6e5b1ae1672246c15a718951861635a060ac1a6392",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T03:09:37.360Z"
+      "persisted_at": "2026-12-21T23:18:24.013Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tiangolo-fastapi-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tiangolo-fastapi-learnings",
@@ -296109,9 +296114,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tiangolo-fastapi-learnings",
       "repository": "tiangolo-fastapi-learnings",
       "source_version": "HEAD",
-      "content_hash": "836e6e99ef17128401bea3e062e4f88fd83544f38627874d3e79a5168ffcc2bc",
+      "content_hash": "e907811f20ba3c2ae2fffd203ae2a544d302b9300f7ae32472db6aff88287845",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T03:09:37.710Z"
+      "persisted_at": "2026-12-21T23:18:24.322Z"
     },
     "domain_intelligence-technical-construction-intelligence-react-navigation-react-navigation-learnings-": {
       "item_id": "domain_intelligence-technical-construction-intelligence-react-navigation-react-navigation-learnings-",
@@ -357672,8 +357677,8 @@
       "slug": "encoredev-encore",
       "platform": "github",
       "source_url": "https://github.com/encoredev/encore",
-      "source_version": "4ce3ff11",
-      "content_hash": "b142bc2cb6f417c2965c40e9963a85ba21c4b1afe18fc2bd21fd395e5df6098c",
+      "source_version": "13df7d0b",
+      "content_hash": "19c02e0dd1a6394e6fcded5347499bea7bc690ec14a2ed8c8721214b6724675a",
       "dossier_path": "07_PROJECT_LEARNING/encoredev-encore-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/encoredev-encore-learnings.md",
       "promoted_rules": [
@@ -357761,6 +357766,11 @@
           "number": 14999,
           "title": "recover when validation status updates fail",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15353,
+          "title": "log collector: prevent a shutdown panic when a sink times out",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -357768,7 +357778,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T15:14:01.046Z",
+      "verified_at": "2026-12-21T23:18:11.420Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -383268,8 +383278,8 @@
       "slug": "oracle-devrel-oracle-ai-developer-hub",
       "platform": "github",
       "source_url": "https://github.com/oracle-devrel/oracle-ai-developer-hub",
-      "source_version": "cd26b61e",
-      "content_hash": "e700347f536eaabbd764aacd4207573f8dd2582a5e8db5a8ffbd85366b748abf",
+      "source_version": "b93959d2",
+      "content_hash": "db0e015c55eec1f58b758f670c1cfd7f348c5bae09cf991c3ed45679d0fe40e9",
       "dossier_path": "07_PROJECT_LEARNING/oracle-devrel-oracle-ai-developer-hub-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/oracle-devrel-oracle-ai-developer-hub-learnings.md",
       "promoted_rules": [
@@ -383302,6 +383312,11 @@
           "number": 13093,
           "title": "Oracle LOB Driver Output Handler Invariant",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15354,
+          "title": "build(deps): bump semver in /apps/generative-ui-data-chat",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -383309,7 +383324,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T07:50:43.678Z",
+      "verified_at": "2026-12-21T23:18:17.010Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -383360,13 +383375,13 @@
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-oracle-devrel-oracle-ai-develo",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/oracle-devrel-oracle-ai-developer-hub-verification-protocol-empirical-defect-shi.md",
-      "title": "Verification Protocol: Empirical Defect Shield for oracle-devrel/oracle-ai-developer-hub",
-      "repository": "oracle-devrel/oracle-ai-developer-hub",
-      "source_version": "5ea8ccdc",
-      "content_hash": "0a27cd716e42312ab3bfd72dd525cb2e443c6cc5c76615d7f781c2a1af838ab4",
+      "relative_path": "08_VERIFICATION/oracle-devrel-oracle-ai-developer-hub-learnings-verification-protocol-empirical-.md",
+      "title": "Verification Protocol: Empirical Defect Shield for oracle-devrel-oracle-ai-developer-hub-learnings",
+      "repository": "oracle-devrel-oracle-ai-developer-hub-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6327d576787d0d7f272cff2cb987e96cd2bf6e1ff1f6004fefbd7ffb55acd299",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T08:15:54.339Z"
+      "persisted_at": "2026-12-21T23:18:31.230Z"
     },
     "rule-10842": {
       "learning_id": "rule-10842",
@@ -400375,13 +400390,13 @@
       "item_id": "candidate_directive-feedback-evolution-intelligence-oracle-devrel-oracle-ai-developer-hub-learnings-",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-BSQB-feedback-evolution-intelligence-oracle-devrel-oracle-ai-developer-hub-learnings-.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-BTTR-feedback-evolution-intelligence-oracle-devrel-oracle-ai-developer-hub-learnings-.md",
       "title": "Feedback & Evolution Intelligence: oracle-devrel-oracle-ai-developer-hub-learnings Core Invariants",
       "repository": "oracle-devrel-oracle-ai-developer-hub-learnings",
       "source_version": "HEAD",
-      "content_hash": "a40ae77ba23a4b163ce2e75149c36a04f02e12b980ecea1687f1ea91b62ecfac",
+      "content_hash": "ba0789a4bcae7e1377a0fa2d4caa1e0b93f33861c7262d67be4e6e2709dfc7eb",
       "domain_letter": "M",
-      "persisted_at": "2026-12-19T07:51:21.395Z"
+      "persisted_at": "2026-12-21T23:18:30.911Z"
     },
     "agent_contract-agent-contract-oracle-devrel-oracle-ai-developer-hub-learnings-autonomous-specia": {
       "item_id": "agent_contract-agent-contract-oracle-devrel-oracle-ai-developer-hub-learnings-autonomous-specia",
@@ -439226,13 +439241,13 @@
       "item_id": "candidate_directive-feedback-evolution-intelligence-oracle-devrel-oracle-ai-developer-hub-core-invar",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-B05T-feedback-evolution-intelligence-oracle-devrel-oracle-ai-developer-hub-core-invar.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-BJZN-feedback-evolution-intelligence-oracle-devrel-oracle-ai-developer-hub-core-invar.md",
       "title": "Feedback & Evolution Intelligence: oracle-devrel/oracle-ai-developer-hub Core Invariants",
       "repository": "oracle-devrel/oracle-ai-developer-hub",
-      "source_version": "cd26b61e",
-      "content_hash": "3888ac446acc4bd7c6452acc550f50318fa7885d2146c248f82fd8c98f5178f7",
+      "source_version": "b93959d2",
+      "content_hash": "5cbdd896b9924e8147076c4a8fdd229931a4c0cfd78dd76f5a44bfd5ed34f176",
       "domain_letter": "M",
-      "persisted_at": "2026-12-19T07:50:44.370Z"
+      "persisted_at": "2026-12-21T23:18:18.198Z"
     },
     "candidate_directive-policy-compute-retry-gc-in-superseded-policy-leak-test": {
       "item_id": "candidate_directive-policy-compute-retry-gc-in-superseded-policy-leak-test",
@@ -553244,6 +553259,84 @@
       "content_hash": "1216332d686d22bb3638e919207ebe57e4c16a9b3c08452af2aa12f5046b0e7f",
       "domain_letter": "H",
       "persisted_at": "2026-12-21T23:05:40.217Z"
+    },
+    "rule-15352": {
+      "learning_id": "rule-15352",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15352,
+      "title": "🐛 Fix `Depends(max_concurrency=...)` with postponed annotations",
+      "source_url": "https://github.com/tiangolo/fastapi",
+      "source_version": "2d6a8849",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T23:18:08.401Z"
+    },
+    "candidate_directive-fix-depends-max_concurrency-with-postponed-annotations": {
+      "item_id": "candidate_directive-fix-depends-max_concurrency-with-postponed-annotations",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BOH7-fix-depends-max_concurrency-with-postponed-annotations.md",
+      "title": "🐛 Fix `Depends(max_concurrency=...)` with postponed annotations",
+      "repository": "tiangolo-fastapi-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d64e144a9f49eb8ea451bd6997b542745de09497fe8dab0951b0c0ef248830b0",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-21T23:18:23.661Z"
+    },
+    "rule-15353": {
+      "learning_id": "rule-15353",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15353,
+      "title": "log collector: prevent a shutdown panic when a sink times out",
+      "source_url": "https://github.com/encoredev/encore",
+      "source_version": "13df7d0b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T23:18:11.420Z"
+    },
+    "candidate_directive-log-collector-prevent-a-shutdown-panic-when-a-sink-times-out": {
+      "item_id": "candidate_directive-log-collector-prevent-a-shutdown-panic-when-a-sink-times-out",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BPTI-log-collector-prevent-a-shutdown-panic-when-a-sink-times-out.md",
+      "title": "log collector: prevent a shutdown panic when a sink times out",
+      "repository": "encoredev-encore-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c06ae31a6f1225b31408893b1f54a948e2a7bcd17bb484bea5accbfd5aab93cc",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-21T23:18:25.399Z"
+    },
+    "rule-15354": {
+      "learning_id": "rule-15354",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15354,
+      "title": "build(deps): bump semver in /apps/generative-ui-data-chat",
+      "source_url": "https://github.com/oracle-devrel/oracle-ai-developer-hub",
+      "source_version": "b93959d2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T23:18:17.010Z"
+    },
+    "candidate_directive-build-deps-bump-semver-in-apps-generative-ui-data-chat": {
+      "item_id": "candidate_directive-build-deps-bump-semver-in-apps-generative-ui-data-chat",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BTTR-build-deps-bump-semver-in-apps-generative-ui-data-chat.md",
+      "title": "build(deps): bump semver in /apps/generative-ui-data-chat",
+      "repository": "oracle-devrel-oracle-ai-developer-hub-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8940500b1f907f7177ebe970675349b573a8614edc79cc82408436c4bf6c9bd0",
+      "domain_letter": "M",
+      "persisted_at": "2026-12-21T23:18:30.592Z"
     }
   },
   "ai-builder-brain": {

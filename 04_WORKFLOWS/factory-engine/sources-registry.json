@@ -38,8 +38,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-21T23:05:32.382Z",
-    "lastVerified": "2026-12-21T23:05:32.382Z",
+    "lastChecked": "2026-12-21T23:18:21.349Z",
+    "lastVerified": "2026-12-21T23:18:21.349Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -143,8 +143,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-21T22:21:45.255Z",
-    "lastVerified": "2026-12-21T22:21:45.255Z",
+    "lastChecked": "2026-12-21T23:18:13.957Z",
+    "lastVerified": "2026-12-21T23:18:13.957Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -209,8 +209,8 @@
     "officialUrl": "https://github.com/microsoft/Security-101",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-21T16:37:40.257Z",
-    "lastVerified": "2026-12-21T16:37:40.257Z",
+    "lastChecked": "2026-12-21T23:18:08.749Z",
+    "lastVerified": "2026-12-21T23:18:08.749Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-microsoft-security-101",
@@ -4520,9 +4520,9 @@
   "gitui-org-gitui": {
     "name": "gitui",
     "officialUrl": "https://github.com/gitui-org/gitui",
-    "lastChecked": "2026-12-20T06:09:22.319Z",
+    "lastChecked": "2026-12-21T23:17:58.769Z",
     "revisionIdentifier": "d7214ecc",
-    "lastVerified": "2026-12-20T06:09:22.319Z"
+    "lastVerified": "2026-12-21T23:17:58.769Z"
   },
   "hf-minimaxai-minimax-h3": {
     "name": "MiniMaxAI/MiniMax-H3",
@@ -5306,22 +5306,21 @@
     "lastVerified": "2026-12-20T16:17:17.239Z"
   },
   "encoredev-encore": {
-    "name": "encore",
+    "name": "encoredev/encore",
     "officialUrl": "https://github.com/encoredev/encore",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-20T18:50:54.706Z",
-    "lastVerified": "2026-12-20T18:50:54.706Z",
+    "lastChecked": "2026-12-21T23:18:09.963Z",
+    "lastVerified": "2026-12-21T23:18:09.963Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-encoredev-encore",
-    "contentHash": "b142bc2cb6f417c2965c40e9963a85ba21c4b1afe18fc2bd21fd395e5df6098c",
+    "contentHash": "19c02e0dd1a6394e6fcded5347499bea7bc690ec14a2ed8c8721214b6724675a",
     "promotedRulesCount": 1,
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "4ce3ff11"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "skytable-skytable": {
     "name": "skytable",
@@ -7951,22 +7950,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "oracle-devrel-oracle-ai-developer-hub": {
-    "name": "oracle-ai-developer-hub",
+    "name": "oracle-devrel/oracle-ai-developer-hub",
     "officialUrl": "https://github.com/oracle-devrel/oracle-ai-developer-hub",
     "sourceType": "github",
     "technology": "Jupyter Notebook",
-    "lastChecked": "2026-12-20T16:17:24.696Z",
-    "lastVerified": "2026-12-20T16:17:24.696Z",
+    "lastChecked": "2026-12-21T23:18:15.596Z",
+    "lastVerified": "2026-12-21T23:18:15.596Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-oracle-devrel-oracle-ai-developer-hub",
-    "contentHash": "e700347f536eaabbd764aacd4207573f8dd2582a5e8db5a8ffbd85366b748abf",
-    "promotedRulesCount": 0,
-    "recentFixesCount": 1,
+    "contentHash": "db0e015c55eec1f58b758f670c1cfd7f348c5bae09cf991c3ed45679d0fe40e9",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "cd26b61e"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-nokeepai-qwen4-35b-a3b-unbound-gguf": {
     "name": "nokeepai/Qwen4-35B-A3B-Unbound-GGUF",
@@ -10258,9 +10256,9 @@
   "kdchang-reactjs101": {
     "name": "reactjs101",
     "officialUrl": "https://github.com/kdchang/reactjs101",
-    "lastChecked": "2026-12-18T11:28:40.724Z",
+    "lastChecked": "2026-12-21T23:18:03.757Z",
     "revisionIdentifier": "9a6f238b",
-    "lastVerified": "2026-12-18T11:28:40.724Z"
+    "lastVerified": "2026-12-21T23:18:03.757Z"
   },
   "raghav453-multilipi-hreflang-generator": {
     "name": "multilipi-hreflang-generator",
@@ -12438,14 +12436,14 @@
     "officialUrl": "https://github.com/tiangolo/fastapi",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-16T03:09:26.066Z",
-    "lastVerified": "2026-12-16T03:09:26.066Z",
+    "lastChecked": "2026-12-21T23:18:06.872Z",
+    "lastVerified": "2026-12-21T23:18:06.872Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-fastapi-fastapi",
-    "contentHash": "61284135f63352f71b15320e3e9e70f2afd5ada96dabb6df2e45b36543328053",
-    "promotedRulesCount": 0,
-    "recentFixesCount": 1,
+    "contentHash": "4ae15890abdd194caa278f26e40d1bef304dbc85ee6e0aba2e1179f8803a2791",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

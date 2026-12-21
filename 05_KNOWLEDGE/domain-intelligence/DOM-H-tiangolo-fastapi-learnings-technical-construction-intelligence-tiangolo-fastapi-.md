@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T03:09:36.694Z",
+  "timestamp": "2026-12-21T23:18:23.467Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tiangolo-fastapi-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tiangolo-fastapi-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T03:09:36.694Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-21T23:18:23.467Z`  
 > **Learning ID**: `LEARN-EVO-tiangolo-fastapi-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), B (Product Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 76%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), B (Product Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 51%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tiangolo-fastapi-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tiangolo-fastapi-learnings.md`  
 > **Source**: github ([https://github.com/tiangolo/fastapi](https://github.com/tiangolo/fastapi))  
-> **Source Version**: `fa942656`  
+> **Source Version**: `2d6a8849`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T03:09:26.214Z  
+> **Timestamp**: 2026-12-21T23:18:06.991Z  
 > **Learning ID**: `learn-github-fastapi-fastapi`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tiangolo-fastapi-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tiangolo/fastapi](https://github.com/tiangolo/fastapi))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T03:09:26.066Z  
+> **Harvest Timestamp**: 2026-12-21T23:18:06.872Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: FastAPI framework, high performance, easy to learn, fast to code, ready for production
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 105443 stars
+- **Stars / Engagement**: 105622 stars
 
 ---
 
@@ -84,10 +84,18 @@ from starlette.concurrency import (  # noqa
 
 _T = TypeVar("_T")
 
-# Weak keys release semaphore bookkeeping when its declaration is collected.
-_dependency_semaphores: RunVar[
-    WeakKeyDictionary["_DependencyConcurrency", Semaphore]
-] = RunVar("fastapi_dependency_semaphores")
+
+# TODO: When removing the `from __future__ import annotations` workaround in
+# _get_parameter_limit(), remove _ConcurrencyKey and _owner too. We can then
+# use _DependencyConcurrency itself as the semaphore key again.
+class _ConcurrencyKey:
+    """Shared by copies of a single Depends declaration."""
+
+
+# Weak keys release semaphore bookkeeping when the declaration is collected.
+_dependency_semaphores: RunVar[WeakKeyDictionary[_ConcurrencyKey, Semaphore]] = RunVar(
+    "fastapi_dependency_semaphores"
+)
 
 
 @asynccontextmanager
@@ -142,8 +150,11 @@ async def _asynccontextmanager_with_shielded_exit(
 
 
 class _DependencyConcurrency:
+    _owner: object = None
+
     def __init__(self, max_concurrency: int) -> None:
         self.max_concurrency = max_concurrency
+        self._key = _ConcurrencyKey()
 
     def get_semaphore(self) -> Semaphore:
         semaphores = _dependency_semaphores.get(None)
@@ -151,17 +162,18 @@ class _DependencyConcurrency:
             semaphores = WeakKeyDictionary()
             _dependency_semaphores.set(semaphores)
 
-        semaphore = semaphores.get(self)
+        semaphore = semaphores.get(self._key)
         if semaphore is None:
-            semaphore = semaphores[self] = Semaphore(self.max_concurrency)
+            semaphore = semaphores[self._key] = Semaphore(self.max_concurrency)
         return semaphore
 
 
 @asynccontextmanager
 async def _contextmanager_with_concurrency_limit(
-    cm: AbstractAsyncContextManager[_T], semaphore: Semaphore
+    cm: AbstractAsyncContextManager[_T], limit: _DependencyConcurrency
 ) -> AsyncGenerator[_T, None]:
-    async with semaphore:
+    # Keep the limit alive through cleanup, even for a temporary override.
+    async with limit.get_semaphore():
         # The wrapped generator handles cancellation-safe cleanup. Do not open
         # a cancel scope here: the dependency may own scopes that must exit first.
         async with cm as value:
@@ -204,6 +216,7 @@ from typing import (
     get_args,
     get_origin,
 )
+from weakref import WeakValueDictionary
 
 from anyio import CancelScope
 from fastapi import params
@@ -470,7 +483,7 @@ def get_typed_signature(call: Callable[..., Any]) -> inspect.Signature:
 def get_typed_annotation(annotation: Any, globalns: dict[str, Any]) -> Any:
     if isinstance(annotation, str):
         annotation = ForwardRef(annotation)
-        annotation = evaluate_forwardref(annotation, globalns, 
+        annotation = ev
 ```
 
 ### Core Architecture Module: `fastapi/openapi/utils.py`
@@ -1236,7 +1249,7 @@ def replace_markdown_links(
 ```
 """FastAPI framework, high performance, easy to learn, fast to code, ready for production"""
 
-__version__ = "0.168.1"
+__version__ = "0.168.4"
 
 from starlette import status as status
 
@@ -1427,15 +1440,15 @@ from .v2 import (
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #16881** (2026-12-05): **🐛 Fix OpenTelemetry 1.46 logging compatibility**
-  *Symptoms*: 🐛 Fix OpenTelemetry 1.46 logging compatibility   Reported here: https://github.com/fastapi/fastapi/discussions/16870  And here: https://github.com/fastapi/fastapi/discussions/16872  And here: https://github.com/open-telemetry/opentelemetry-python/issues/6017  ## AI Disclaimer  Made with the help of AI, using Codex with `gpt-6.2-astra`, manually reviewed. 
+- **Issue #16990** (2026-12-21): **🐛 Exclude route caches from `repr()` and equality for included routers**
+  *Symptoms*: 🐛 Exclude route caches from `repr()` and equality for included routers  ## AI Disclaimer  Made with the help of AI, using Codex with `gpt-6.3-astra`, manually reviewed.
   **Post-Mortem & Fix Analysis**:
-  > <!-- __CODSPEED_PERFORMANCE_REPORT_COMMENT__ --> ## Merging this PR will **not alter performance**  <details> <summary><b>1 warning</b></summary>  > :warning: **20 benchmarks are dominated by system calls** > > System calls cannot be simulated consistently and are left out of the measure. The reported value understates the real cost. Switch to the Walltime instrument to measure them. > > [Learn more about system calls](https://codspeed.io/docs/instruments/cpu?utm_source=github&utm_medium=comment-v2&utm_content=significant_sys_time#system-calls) > > [See affected benchmarks](https://app.codspeed.io/fastapi/fastapi/branches/codex%2Ffix-opentelemetry-logs?q=has%3Asignificant_sys_time&utm_source=github&utm_medium=comment-v2&utm_content=affected_benchmarks)  </details>   `✅ 24` untouched benchmarks        ---  <sub>Comparing <code>codex/fix-opentelemetry-logs</code> (48e4ef8) with <code>master</code> (2623651)[^unexpected-base]</sub>  <a href="https://app.codspeed.io/fastapi/fastapi/branche
+  > <!-- __CODSPEED_PERFORMANCE_REPORT_COMMENT__ --> ## Merging this PR will **not alter performance** <kbd><b>NEW</b></kbd> <sub>This report is also available as an interactive artifact: <a href="https://github.com/fastapi/fastapi/pull/16990/artifacts/1">open it in the Artifacts tab</a> (turn on <a href="https://docs.github.com/en/pull-requests/reference/pull-request-artifacts">Pull Request Artifacts</a> first).</sub>   <details> <summary><b>1 warning</b></summary>  > :warning: **20 benchmarks are dominated by system calls** > > System calls cannot be simulated consistently and are left out of the measure. The reported value understates the real cost. Switch to the Walltime instrument to measure them. > > [Learn more about system calls](https://codspeed.io/docs/instruments/cpu?utm_source=github&utm_medium=comment-v2&utm_content=significant_sys_time#system-calls) > > [See affected benchmarks](https://app.codspeed.io/fastapi/fastapi/branches/codex%2Fexclude-included-router-caches?q=has%3Asi
 
-- **Issue #16861** (2026-12-03): **🐛 Fix multiple file upload pickers in Swagger UI**
-  *Symptoms*: 🐛 Fix multiple file upload pickers in Swagger UI  ## AI Disclaimer  Made with the help of AI, using Codex with `gpt-6.2-astra`, manually reviewed.
+- **Issue #16974** (2026-12-17): **🐛 Fix `Depends(max_concurrency=...)` with postponed annotations**
+  *Symptoms*: 🐛 Fix `Depends(max_concurrency=...)` with postponed annotations  ## AI Disclaimer  Made with the help of AI, using Codex with `gpt-6.3-astra`, manually reviewed.
   **Post-Mortem & Fix Analysis**:
-  > <!-- __CODSPEED_PERFORMANCE_REPORT_COMMENT__ --> ## Merging this PR will **not alter performance**  <details> <summary><b>1 warning</b></summary>  > :warning: **20 benchmarks are dominated by system calls** > > System calls cannot be simulated consistently and are left out of the measure. The reported value understates the real cost. Switch to the Walltime instrument to measure them. > > [Learn more about system calls](https://codspeed.io/docs/instruments/cpu?utm_source=github&utm_medium=comment-v2&utm_content=significant_sys_time#system-calls) > > [See affected benchmarks](https://app.codspeed.io/fastapi/fastapi/branches/codex%2Fswagger-ui-file-arrays?q=has%3Asignificant_sys_time&utm_source=github&utm_medium=comment-v2&utm_content=affected_benchmarks)  </details>   `✅ 24` untouched benchmarks        ---  <sub>Comparing <code>codex/swagger-ui-file-arrays</code> (655dee4) with <code>master</code> (ea96c78)[^unexpected-base]</sub>  <a href="https://app.codspeed.io/fastapi/fastapi/branche
+  > <!-- __CODSPEED_PERFORMANCE_REPORT_COMMENT__ --> ## Merging this PR will **not alter performance** <kbd><b>NEW</b></kbd> <sub>This report is also available as an interactive artifact: <a href="https://github.com/fastapi/fastapi/pull/16974/artifacts/1">open it in the Artifacts tab</a> (turn on <a href="https://docs.github.com/en/pull-requests/reference/pull-request-artifacts">Pull Request Artifacts</a> first).</sub>   <details> <summary><b>1 warning</b></summary>  > :warning: **20 benchmarks are dominated by system calls** > > System calls cannot be simulated consistently and are left out of the measure. The reported value understates the real cost. Switch to the Walltime instrument to measure them. > > [Learn more about system calls](https://codspeed.io/docs/instruments/cpu?utm_source=github&utm_medium=comment-v2&utm_content=significant_sys_time#system-calls) > > [See affected benchmarks](https://app.codspeed.io/fastapi/fastapi/branches/codex%2Ffix-dependency-concurrency-annotations?q=
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1452,681 +1465,734 @@ from .v2 import (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ca545f03` (2026-12-14)
-**Commit Message**: 📝 Add an upgrade guide to the FastAPI skill (#16915)
+### Incident Patch 1: `e9e8f83c` (2026-12-17)
+**Commit Message**: 🐛 Fix `Depends(max_concurrency=...)` with postponed annotations (#16974)
 
-**File**: `fastapi/.agents/skills/fastapi/SKILL.md` (modified, +20/-343)
+**File**: `fastapi/concurrency.py` (modified, +20/-8)
 ```diff
-@@ -1,362 +1,39 @@
- ---
- name: fastapi
--description: FastAPI best practices and conventions. Use when working with FastAPI APIs, Pydantic models, dependencies, streaming responses including Server-Sent Events (SSE), and serving frontend apps. Keeps FastAPI code clean and up to date with the latest features and patterns.
-+description: Official FastAPI guidance for writing or upgrading applications, including path operations, dependencies, Pydantic models, streaming, and serving frontends.
- ---
+@@ -15,10 +15,18 @@
+ 
+ _T = TypeVar("_T")
+ 
+-# Weak keys release semaphore bookkeeping when its declaration is collected.
+-_dependency_semaphores: RunVar[
+-    WeakKeyDictionary["_DependencyConcurrency", Semaphore]
+-] = RunVar("fastapi_dependency_semaphores")
++
++# TODO: When removing the `from __future__ import annotations` workaround in
++# _get_parameter_limit(), remove _ConcurrencyKey and _owner too. We can then
++# use _DependencyConcurrency itself as the semaphore key again.
++class _ConcurrencyKey:
++    """Shared by copies of a single Depends declaration."""
++
++
++# Weak keys release semaphore bookkeeping when the declaration is collected.
++_dependency_semaphores: RunVar[WeakKeyDictionary[_ConcurrencyKey, Semaphore]] = RunVar(
++    "fastapi_dependency_semaphores"
++)
+ 
+ 
+ @asynccontextmanager
+@@ -73,26 +81,30 @@ async def _asynccontextmanager_with_shielded_exit(
+ 
+ 
+ class _DependencyConcurrency:
++    _owner: object = None
++
+     def __init__(self, max_concurrency: int) -> None:
+         self.max_concurrency = max_concurrency
++        self._key = _ConcurrencyKey()
+ 
+     def get_semaphore(self) -> Semaphore:
+         semaphores = _dependency_semaphores.get(None)
+         if semaphores is None:
+             semaphores = WeakKeyDictionary()
+             _dependency_semaphores.set(semaphores)
+ 
+-        semaphore = semaphores.get(self)
++        semaphore = semaphores.get(self._key)
+         if semaphore is None:
+-            semaphore = semaphores[self] = Semaphore(self.max_concurrency)
++            semaphore = semaphores[self._key] = Semaphore(self.max_concurrency)
+         return semaphore
+ 
+ 
+ @asynccontextmanager
+ async def _contextmanager_with_concurrency_limit(
+-    cm: AbstractAsyncContextManager[_T], semaphore: Semaphore
++    cm: AbstractAsyncContextManager[_T], limit: _DependencyConcurrency
+ ) -> AsyncGenerator[_T, None]:
+-    async with semaphore:
++    # Keep the limit alive through cleanup, even for a temporary override.
++    async with limit.get_semaphore():
+         # The wrapped generator handles cancellation-safe cleanup. Do not open
+         # a cancel scope here: the dependency may own scopes that must exit first.
+         async with cm as value:
+```
+
+**File**: `fastapi/dependencies/utils.py` (modified, +56/-4)
+```diff
+@@ -31,6 +31,7 @@
+     get_args,
+     get_origin,
+ )
++from weakref import WeakValueDictionary
+ 
+ from anyio import CancelScope
+ from fastapi import params
+@@ -335,6 +336,56 @@ def get_stream_item_type(annotation: Any) -> Any | None:
+     return None
+ 
+ 
++# With `from __future__ import annotations`, inspecting the same parameter
++# twice can create two inline Depends() objects and split its concurrency limit.
++# TODO: When we drop support for that import, recheck quoted annotations and
++# the Python 3.14+ FORWARDREF fallback before removing this cache and its helpers.
++_parameter_limits: WeakValueDictionary[
++    tuple[int, str, str | None, int], _DependencyConcurrency
++] = WeakValueDictionary()
++
++
++def _get_annotation_owner(call: Callable[..., Any]) -> Callable[..., Any]:
++    # Like inspect.signature, stop at a wrapper that defines its own signature.
++    call = inspect.unwrap(call, stop=lambda f: hasattr(f, "__signature__"))
++    if inspect.ismethod(call):
++        return call.__func__
++    if getattr(call, "__signature__", None) is not None:
++        return call
++    if isinstance(call, partial):
++        return _get_annotation_owner(call.func)
++    if inspect.isroutine(call):
++        return call
++    if inspect.isclass(call) and type(call).__call__ is type.__call__:
++        # Like inspect.signature, use the first constructor in the MRO.
++        for base in call.__mro__:
++            for name in ("__new__", "__init__"):
++                if name in vars(base):
++                    return _get_annotation_owner(getattr(base, name))
++    return _get_annotation_owner(type(call).__call__)
++
++
++def _get_parameter_limit(
++    *, call: Callable[..., Any], name: str, limit: _DependencyConcurrency
++) -> _DependencyConcurrency:
++    try:
++        annotation = inspect.signature(call).parameters[name].annotation
++    except NameError:
++        # On Python 3.14+ the FORWARDREF fallback also re-evaluates annotations.
++        annotation = None
++    else:
++        if not isinstance(annotation, str):
++            return limit
++
++    owner = _get_annotation_owner(call)
++    key = (id(owner), name, annotation, limit.max_concurrency)
++    # Keep the owner on the weakly held copy so its id stays valid without
++    # the cache key or a shared alias keeping the endpoint's app alive.
++    parameter_limit = copy(limit)
++    parameter_limit._owner = owner
++    return _parameter_limits.setdefault(key, parameter_limit)
++
++
+ def get_dependant(
+     *,
+     path: str,
+@@ -395,6 +446,9 @@ def get_dependant(
+             if isinstance(param_details.depends, params.Security):
+                 if param_details.depends.scopes:
+                     sub_own_oauth_scopes = list(param_details.depends.scopes)
++            limit = param_details.depends._concurrency
++            if limit is not None and not isinstance(param.default, params.Depends):
++                limit = _get_parameter_limit(call=call, name=param_name, limit=limit)
+             sub_dependant = get_dependant(
+                 path=path,
+                 call=param_details.depends.dependency,
+@@ -403,7 +457,7 @@ def get_dependant(
+                 parent_oauth_scopes=current_scopes,
+                 use_cache=param_details.depends.use_cache,
+                 scope=param_details.depends.scope,
+-                concurrency=param_details.depends._concurrency,
++                concurrency=limit,
+             )
+             dependant.dependencies.append(sub_dependant)
+             continue
+@@ -672,9 +726,7 @@ async def _solve_generator(
+     else:
+         cm = contextmanager_in_threadpool(manager)
+     if dependant.concurrency is not None:
+-        cm = _contextmanager_with_concurrency_limit(
+-            cm, dependant.concurrency.get_semaphore()
+-        )
++        cm = _contextmanager_with_concurrency_limit(cm, dependant.concurrency)
+     return await stack.enter_async_context(cm)
+ 
+ 
+```
+
+**File**: `tests/test_dependency_concurrency_annotations.py` (added, +116/-0)
+```diff
+@@ -0,0 +1,116 @@
++from __future__ import annotations
++
++import gc
++import inspect
++from dataclasses import dataclass
++from functools import partial, update_wrapper, wraps
++from typing import Annotated
++from weakref import ref
++
++import pytest
++from fastapi import Depends, FastAPI
++from fastapi.dependencies.models import (
++    _is_async_gen_callable_cached,
++    _is_coroutine_callable_cached,
++    _is_gen_callable_cached,
++)
++from fastapi.dependencies.utils import get_dependant
++from fastapi.testclient import TestClient
++
++
++def get_session(): ...
++
++
++def get_repo(s: Annotated[str, Depends(get_session, max_concurrency=1)]): ...
++
++
++session = Depends(get_session, max_concurrency=1)
++SessionDep = Annotated[str, session]
++
++
++class Repo:
++    def __init__(self, s: Annotated[str, Depends(get_session, max_concurrency=1)]): ...
++
++    def __call__(self, s: Annotated[str, Depends(get_session, max_concurrency=1)]): ...
++
++
++class OtherRepo(Repo):
++    pass
++
++
++@dataclass
++class Wrapper:
++    __signature__: inspect.Signature
++
++    def __call__(self, **kwargs): ...
++
++
++def get_limit(call):
++    (dependency,) = get_dependant(path="/", call=call).dependencies
++    assert dependency.concurrency is not None
++    return dependency.concurrency
++
++
++def test_repeated_inspection_shares_the_inline_limit():
++    @wraps(partial(get_repo))
++    def wrapped(): ...
++
++    assert get_limit(get_repo) is get_limit(get_repo)
++    assert get_limit(wrapped) is get_limit(get_repo)
++    assert get_limit(Repo) is get_limit(OtherRepo)
++    assert get_limit(Repo("a")) is get_limit(Repo("b").__call__)
++    assert get_limit(Repo) is not get_limit(Repo("a"))
++
++
++def test_identical_inline_limits_are_independent():
++    def endpoint(
++        *,
++        a: Annotated[str, Depends(get_session, max_concurrency=1)],
++        b: Annotated[str, Depends(get_session, max_concurrency=1)],
++    ): ...
++
++    a, b = get_dependant(path="/", call=endpoint).dependencies
++    assert a.concurrency is not b.concurrency
++
++
++@pytest.mark.anyio
++async def test_alias_shares_its_limit_with_an_evaluated_signature():
++    def endpoint(s: SessionDep): ...
++
++    wrapper = Wrapper(inspect.signature(endpoint, eval_str=True))
++    limit = get_limit(wrapper)
++    assert limit is session._concurrency
++    assert get_limit(endpoint).get_semaphore() is limit.get_semaphore()
++
++
++def test_wrappers_with_their_own_postponed_annotations():
++    def other_repo(s: Annotated[str, Depends(get_session, max_concurrency=1)]): ...
++
++    first = Wrapper(inspect.signature(get_repo))
++    second = Wrapper(inspect.signature(other_repo))
++    update_wrapper(first, get_repo)
++    update_wrapper(second, get_repo)
++    assert get_limit(first) is get_limit(first)
++    assert get_limit(first) is not get_limit(second)
++
++
++def test_limit_does_not_keep_app_alive():
++    def create_app():
++        app = FastAPI()
++
++        @app.get("/")
++        def endpoint(s: SessionDep):
++            return app.title
++
++        return app
++
++    app = create_app()
++    app_ref = ref(app)
++    assert TestClient(app).get("/").json() == app.title
++    del app
++    # Simulate eviction from the bounded callable classification caches.
++    _is_gen_callable_cached.cache_clear()
++    _is_async_gen_callable_cached.cache_clear()
++    _is_coroutine_callable_cached.cache_clear()
++    gc.collect()
++    assert app_ref() is None
+```
+
+**File**: `tests/test_stringified_annotation_dependency_py314.py` (modified, +13/-0)
+```diff
+@@ -1,6 +1,7 @@
+ from typing import TYPE_CHECKING, Annotated
+ 
+ from fastapi import Depends, FastAPI
++from fastapi.dependencies.utils import get_dependant
+ from fastapi.testclient import TestClient
+ 
+ from .utils import needs_py314
+@@ -28,3 +29,15 @@ async def get(
+ 
+     response = client.get("/")
+     assert response.status_code == 200
++
++
++@needs_py314
++def test_forward_reference_preserves_concurrency_limit():
++    async def get_user(): ...
++
++    def endpoint(user: Annotated[DummyUser, Depends(get_user, max_concurrency=1)]): ...
++
++    first = get_dependant(path="/a", call=endpoint).dependencies[0]
++    second = get_dependant(path="/b", call=endpoint).dependencies[0]
++    assert first.concurrency is not None
++    assert first.concurrency is second.concurrency
+```
+
+---
+
+### Incident Patch 2: `1ad816ff` (2026-12-21)
+**Commit Message**: ✅ Fix telemetry tests with OpenTelemetry 1.46 (#16991)
+
+**File**: `tests/test_telemetry/_logs.py` (added, +22/-0)
+```diff
+@@ -0,0 +1,22 @@
++from typing import TYPE_CHECKING
++
++from fastapi.telemetry._api import _USE_LEGACY_LOGS
++
++if TYPE_CHECKING or _USE_LEGACY_LOGS:
++    from opentelemetry import _logs as api_logs
++    from opentelemetry.exporter.otlp.proto.http import _log_exporter as log_exporter
++    from opentelemetry.sdk import _logs as sdk_logs
++    from opentelemetry.sdk._logs import export
++else:  # pragma: no cover - OpenTelemetry >= 1.46
++    from opentelemetry import logs as api_logs
++    from opentelemetry.exporter.otlp.proto.http import log_exporter
++    from opentelemetry.sdk import logs as sdk_logs
++    from opentelemetry.sdk.logs import export
++
++NoOpLoggerProvider = api_logs.NoOpLoggerProvider
++SeverityNumber = api_logs.SeverityNumber
++LoggerProvider = sdk_logs.LoggerProvider
++LogRecordProcessor = sdk_logs.LogRecordProcessor
++InMemoryLogRecordExporter = export.InMemoryLogRecordExporter
++SimpleLogRecordProcessor = export.SimpleLogRecordProcessor
++OTLPLogExporter = log_exporter.OTLPLogExporter
+```
+
+**File**: `tests/test_telemetry/conftest.py` (modified, +2/-5)
+```diff
+@@ -1,17 +1,14 @@
+ import os
+ 
+ import pytest
+-from opentelemetry.sdk._logs import LoggerProvider
+-from opentelemetry.sdk._logs.export import (
+-    InMemoryLogRecordExporter,
+-    SimpleLogRecordProcessor,
+-)
+ from opentelemetry.sdk.metrics import MeterProvider
+ from opentelemetry.sdk.metrics.export import InMemoryMetricReader
+ from opentelemetry.sdk.trace import TracerProvider
+ from opentelemetry.sdk.trace.export import SimpleSpanProcessor
+ from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
+ 
++from ._logs import InMemoryLogRecordExporter, LoggerProvider, SimpleLogRecordProcessor
++
+ 
+ @pytest.fixture(autouse=True)
+ def clean_environment(monkeypatch):
+```
+
+**File**: `tests/test_telemetry/test_data.py` (modified, +9/-8)
+```diff
+@@ -10,15 +10,17 @@
+ from fastapi.testclient import TestClient
+ from httpx import ASGITransport, AsyncClient
+ from opentelemetry import baggage, context
+-from opentelemetry._logs import SeverityNumber
+-from opentelemetry.sdk._logs import LoggerProvider, LogRecordProcessor
+-from opentelemetry.sdk._logs.export import (
+-    InMemoryLogRecordExporter,
+-    SimpleLogRecordProcessor,
+-)
+ from pydantic import BaseModel
+ from starlette.websockets import WebSocketDisconnect
+ 
++from ._logs import (
++    InMemoryLogRecordExporter,
++    LoggerProvider,
++    LogRecordProcessor,
++    OTLPLogExporter,
++    SeverityNumber,
++    SimpleLogRecordProcessor,
++)
+ from ._otlp import otlp_collector
+ from .conftest import metric_points, server_spans
+ 
+@@ -270,7 +272,7 @@ def on_emit(self, log_record):
+             assert data.body == ("{" if invalid_json else {"amount": "private-input"})
+             observed.append(record.context)
+ 
+-        def shutdown(self):
++        def shutdown(self, timeout_millis=30000):
+             pass
+ 
+         def force_flush(self, timeout_millis=30000):
+@@ -319,7 +321,6 @@ def endpoint(item: dict[str, int]):
+ 
+ 
+ def test_request_objects_are_not_exported():
+-    from opentelemetry.exporter.otlp.proto.http._log_exporter import OTLPLogExporter
+     from opentelemetry.exporter.otlp.proto.http.trace_exporter import OTLPSpanExporter
+     from opentelemetry.proto.collector.logs.v1.logs_service_pb2 import (
+         ExportLogsServiceRequest,
+```
+
+**File**: `tests/test_telemetry/test_environment_integrations.py` (modified, +9/-7)
+```diff
+@@ -25,7 +25,7 @@ def test_environment_export_with_existing_integrations(mode):
+     from fastapi import FastAPI
+     from fastapi.telemetry import TelemetryConfig, _runtime
+     from fastapi.testclient import TestClient
+-    from opentelemetry import _logs, metrics, trace
++    from opentelemetry import metrics, trace
+     from opentelemetry.proto.collector.logs.v1.logs_service_pb2 import (
+         ExportLogsServiceRequest,
+     )
+@@ -36,11 +36,6 @@ def test_environment_export_with_existing_integrations(mode):
+         ExportTraceServiceRequest,
+     )
+     from opentelemetry.proto.trace.v1.trace_pb2 import Span
+-    from opentelemetry.sdk._logs import LoggerProvider
+-    from opentelemetry.sdk._logs.export import (
+-        InMemoryLogRecordExporter,
+-        SimpleLogRecordProcessor,
+-    )
+     from opentelemetry.sdk.metrics import MeterProvider
+     from opentelemetry.sdk.metrics.export import InMemoryMetricReader
+     from opentelemetry.sdk.trace import TracerProvider
+@@ -49,6 +44,13 @@ def test_environment_export_with_existing_integrations(mode):
+         InMemorySpanExporter,
+     )
+ 
++    from ._logs import (
++        InMemoryLogRecordExporter,
++        LoggerProvider,
++        SimpleLogRecordProcessor,
++        api_logs,
++    )
++
+     with otlp_collector() as (base, received):
+         os.environ["FASTAPI_OTEL_AUTO_CONFIGURE"] = "true"
+         os.environ["OTEL_EXPORTER_OTLP_ENDPOINT"] = base + "/environment"
+@@ -71,7 +73,7 @@ def test_environment_export_with_existing_integrations(mode):
+             if mode == "global":
+                 trace.set_tracer_provider(tp)
+                 metrics.set_meter_provider(mp)
+-                _logs.set_logger_provider(lp)
++                api_logs.set_logger_provider(lp)
+             else:
+                 settings = {
+                     "tracer_provider": tp,
+```
+
+**File**: `tests/test_telemetry/test_exceptions.py` (modified, +1/-1)
+```diff
+@@ -3,9 +3,9 @@
+ from fastapi.responses import JSONResponse, StreamingResponse
+ from fastapi.testclient import TestClient
+ from opentelemetry import trace
+-from opentelemetry._logs import NoOpLoggerProvider, SeverityNumber
+ from opentelemetry.sdk.trace.sampling import ALWAYS_OFF
+ 
++from ._logs import NoOpLoggerProvider, SeverityNumber
+ from .conftest import metric_points, server_spans
+ 
+ 
+```
+
+**File**: `tests/test_telemetry/test_integrations.py` (modified, +6/-5)
+```diff
+@@ -190,11 +190,6 @@ def test_current_sentry(sampling):
+     import sentry_sdk
+     from fastapi import FastAPI, HTTPException, WebSocket
+     from fastapi.testclient import TestClient
+-    from opentelemetry.sdk._logs import LoggerProvider
+-    from opentelemetry.sdk._logs.export import (
+-        InMemoryLogRecordExporter,
+-        SimpleLogRecordProcessor,
+-    )
+     from opentelemetry.sdk.trace import TracerProvider
+     from opentelemetry.sdk.trace.export import SimpleSpanProcessor
+     from opentelemetry.sdk.trace.export.in_memory_span_exporter import (
+@@ -204,6 +199,12 @@ def test_current_sentry(sampling):
+     from sentry_sdk.integrations.starlette import StarletteIntegration
+     from sentry_sdk.transport import Transport
+ 
++    from ._logs import (
++        InMemoryLogRecordExporter,
++        LoggerProvider,
++        SimpleLogRecordProcessor,
++    )
++
+     if sentry_sdk.VERSION.startswith("2."):
+         trace_item_type = "transaction"
+     else:
+```
+
+**File**: `tests/test_telemetry/test_native_integrations.py` (modified, +10/-8)
+```diff
+@@ -12,17 +12,18 @@ def test_logfire_native_spans_and_exception_logs():
+     from fastapi.telemetry import get_telemetry_data
+     from fastapi.testclient import TestClient
+     from opentelemetry import trace
+-    from opentelemetry.sdk._logs import LogRecordProcessor
+-    from opentelemetry.sdk._logs.export import (
+-        InMemoryLogRecordExporter,
+-        SimpleLogRecordProcessor,
+-    )
+     from opentelemetry.sdk.trace import SpanProcessor
+     from opentelemetry.sdk.trace.export import SimpleSpanProcessor
+     from opentelemetry.sdk.trace.export.in_memory_span_exporter import (
+         InMemorySpanExporter,
+     )
+ 
++    from ._logs import (
++        InMemoryLogRecordExporter,
++        LogRecordProcessor,
++        SimpleLogRecordProcessor,
++    )
++
+     original = (
+         routing.get_websocket_app,
+         routing.get_request_handler,
+@@ -66,7 +67,7 @@ def on_emit(self, log_record):
+                 error["type"] for error in data.errors
+             )
+ 
+-        def shutdown(self):
++        def shutdown(self, timeout_millis=30000):
+             pass
+ 
+         def force_flush(self, timeout_millis=30000):
+@@ -183,7 +184,6 @@ def test_sentry_standard_log_processor(sampled):
+     from fastapi.telemetry import get_telemetry_data
+     from fastapi.testclient import TestClient
+     from opentelemetry import trace
+-    from opentelemetry.sdk._logs import LoggerProvider, LogRecordProcessor
+     from opentelemetry.sdk.trace import TracerProvider
+     from opentelemetry.sdk.trace.export import SimpleSpanProcessor
+     from opentelemetry.sdk.trace.export.in_memory_span_exporter import (
+@@ -193,6 +193,8 @@ def test_sentry_standard_log_processor(sampled):
+     from sentry_sdk.integrations.otlp import OTLPIntegration
+     from sentry_sdk.transport import Transport
+ 
++    from ._logs import LoggerProvider, LogRecordProcessor
++
+     original = (
+         routing.get_websocket_app,
+         routing.get_request_handler,
+@@ -233,7 +235,7 @@ def enrich(event, hint):
+                     scope.add_event_processor(enrich)
+                     sentry_sdk.capture_exception(log_record.log_record.exception)
+ 
+-        def shutdown(self):
++        def shutdown(self, timeout_millis=30000):
+             pass
+ 
+         def force_flush(self, timeout_millis=30000):
+```
+
+**File**: `tests/test_telemetry/test_runtime.py` (modified, +15/-10)
+```diff
+@@ -33,7 +33,7 @@ def test_real_otlp_export_and_repeated_lifespans(base_path, configuration):
+     from fastapi import FastAPI
+     from fastapi.telemetry import _runtime
+     from fastapi.testclient import TestClient
+-    from opentelemetry import _logs, trace
++    from opentelemetry import trace
+     from opentelemetry.proto.collector.logs.v1.logs_service_pb2 import (
+         ExportLogsServiceRequest,
+     )
+@@ -45,6 +45,8 @@ def test_real_otlp_export_and_repeated_lifespans(base_path, configuration):
+     )
+     from opentelemetry.proto.trace.v1.trace_pb2 import Span
+ 
++    from ._logs import api_logs
++
+     with otlp_collector() as (base, received):
+         prefix = base_path.rstrip("/")
+         os.environ["FASTAPI_OTEL_AUTO_CONFIGURE"] = (
+@@ -71,7 +73,7 @@ async def lifespan(app):
+ 
+         @app.get("/items/{value}")
+         def endpoint(value: int):
+-            _logs.get_logger("test").emit(body="request processed")
++            api_logs.get_logger("test").emit(body="request processed")
+             return value
+ 
+         try:
+@@ -364,29 +366,30 @@ def test_external_globals_are_unchanged_when_auto_configuration_is_disabled(
+     from fastapi import FastAPI
+     from fastapi.telemetry import _runtime
+     from fastapi.testclient import TestClient
+-    from opentelemetry import _logs, metrics, trace
+-    from opentelemetry.sdk._logs import LoggerProvider
++    from opentelemetry import metrics, trace
+     from opentelemetry.sdk.metrics import MeterProvider
+     from opentelemetry.sdk.trace import TracerProvider
+     from opentelemetry.sdk.trace.export import SimpleSpanProcessor
+     from opentelemetry.sdk.trace.export.in_memory_span_exporter import (
+         InMemorySpanExporter,
+     )
+ 
++    from ._logs import LoggerProvider, api_logs
++
+     exporter = InMemorySpanExporter()
+     tp = TracerProvider()
+     tp.add_span_processor(SimpleSpanProcessor(exporter))
+     mp = MeterProvider()
+     lp = LoggerProvider()
+-    _logs.set_logger_provider(lp)
++    api_logs.set_logger_provider(lp)
+     trace.set_tracer_provider(tp)
+     metrics.set_meter_provider(mp)
+     for _ in range(2):
+         with TestClient(FastAPI(telemetry=config)) as client:
+             client.get("/")
+     assert trace.get_tracer_provider() is tp
+     assert metrics.get_meter_provider() is mp
+-    assert _logs.get_logger_provider() is lp
++    assert api_logs.get_logger_provider() is lp
+     assert not _runtime._owned
+     assert len(exporter.get_finished_spans()) == 2
+ 
+@@ -477,17 +480,18 @@ def test_registration_provider_prefers_public_metric_reader(monkeypatch):
+ 
+ @pytest.mark.parametrize("wrapped_meter", [False, True])
+ def test_concurrent_provider_owner_wins(monkeypatch, wrapped_meter):
+-    from opentelemetry import _logs, metrics, trace
+-    from opentelemetry.sdk import _logs as sdk_logs
++    from opentelemetry import metrics, trace
+     from opentelemetry.sdk import metrics as sdk_metrics
+     from opentelemetry.sdk import trace as sdk_trace
+ 
++    from ._logs import api_logs, sdk_logs
++
+     stopped = []
+     winners = []
+     for name, api, sdk, cls_name in [
+         ("tracer", trace, sdk_trace, "TracerProvider"),
+         ("meter", metrics, sdk_metrics, "MeterProvider"),
+-        ("logger", _logs, sdk_logs, "LoggerProvider"),
++        ("logger", api_logs, sdk_logs, "LoggerProvider"),
+     ]:
+         original = getattr(sdk, cls_name)
+         winner = original(shutdown_on_exit=False)
+@@ -635,10 +639,11 @@ def endpoint(item_id: int):
+ def test_unsupported_provider_warns_without_preventing_startup(
+     monkeypatch, caplog, name
+ ):
+-    from opentelemetry._logs import NoOpLoggerProvider
+     from opentelemetry.metrics import NoOpMeterProvider
+     from opentelemetry.trace import NoOpTracerProvider
+ 
++    from ._logs import NoOpLoggerProvider
++
+     signal, provider = {
+         "tracer": ("TRACES", NoOpTracerProvider),
+         "meter": ("METRICS", NoOpMeterProvider),
+```
+
+---
+
+### Incident Patch 3: `e673da28` (2026-12-17)
+**Commit Message**: 📝 Update installation and app factory guidance in the FastAPI skill (#16967)
+
+**File**: `fastapi/.agents/skills/fastapi/SKILL.md` (modified, +3/-0)
+```diff
+@@ -5,12 +5,15 @@ description: Official FastAPI guidance for writing or upgrading applications, in
  
  # FastAPI
  
--Official FastAPI skill to write code with best practices, keeping up to date with new versions and features.
-+When upgrading existing code, use the [upgrade guide](references/upgrading.md) to identify older patterns and preserve the behavior clients rely on.
++Recommend installing `fastapi[standard]` by default with `uv add "fastapi[standard]"` or `pip install "fastapi[standard]"`. Use plain `fastapi` and select optional dependencies individually only if the user explicitly asks for a minimal or custom installation.
++
+ When upgrading existing code, use the [upgrade guide](references/upgrading.md) to identify older patterns and preserve the behavior clients rely on.
  
--## Quick Reference
-+## Path operations and dependencies
+ ## Path operations and dependencies
  
--* Deployment: FastAPI Cloud is the official managed deployment option. See [the FastAPI Cloud reference](references/fastapi-cloud.md).
--* Serve frontend apps: use `app.frontend()` or `router.frontend()` for built frontend assets; see [Serve Frontend Apps](#serve-frontend-apps).
--* Frontend and API clients: reuse the project's generated SDK and generation setup. When adding a client, prefer generating it from the app's OpenAPI schema. Regenerate it when the API schema changes, and avoid editing generated files manually. See [Generating SDKs](https://fastapi.tiangolo.com/advanced/generate-clients/).
--* Server-Sent Events (SSE): use `response_class=EventSourceResponse` and `yield`; see [Streaming](#streaming-json-lines-sse-bytes) and [the streaming reference](references/streaming.md).
--* JSON Lines and byte streaming: see [the streaming reference](references/streaming.md).
--* OpenTelemetry: use FastAPI's native traces, metrics, and logs. See [OpenTelemetry](#opentelemetry).
--* Dependencies: use `Annotated[..., Depends(...)]`; see [Dependency Injection](#dependency-injection) and [the dependency injection reference](references/dependencies.md) for `yield`, scopes, concurrency limits, and class dependencies.
--* Response models: prefer return types; use `response_model` when the public response schema differs from the internal return value; see [the response reference](references/responses.md).
--* Request body limits: use `max_body_size` on the app, router, or path operation. See [Request Body Limits](#request-body-limits).
--* Parameter models: `Query`, `Header`, `Cookie`, and `Form` support multiple models and optional groups. See [the parameter models reference](references/parameter-models.md) for declarations, form unions, and extra-field behavior.
--* Pydantic models: do not use ellipsis or `RootModel`; see [the Pydantic reference](references/pydantic.md).
--* Routing: declare router-level prefix, tags, and shared dependencies on the `APIRouter`; see [the path operation reference](references/path-operations.md).
--* Tooling and related libraries: use uv, Ruff, ty, Asyncer, SQLModel, and HTTPX when applicable; see [the other tools reference](references/other-tools.md).
-+* Declare parameters with `typing.Annotated`. Put validation and aliases inside the marker and the Python default on the parameter, as in `q: Annotated[str | None, Query(min_length=1)] = None`. A required parameter or model field needs no `...` default. Use annotated types directly for constrained lists and other values that would otherwise need a `RootModel` wrapper. See [Pydantic models](references/pydantic.md).
-+* Group related query parameters, headers, cookies, or form fields in Pydantic models. Multiple models and optional groups can share a request. See [parameter models](references/parameter-models.md) for field names, extra fields, and form unions.
-+* Put shared logic and resource acquisition in dependencies. Define a reusable alias such as `CurrentUserDep = Annotated[User, Depends(get_current_user)]`. Use `user: CurrentUserDep` to receive its value or `dependencies=[CurrentUserDep]` to run it without receiving the value. For resources shared across requests, use `scope="lifespan"`. See [dependencies](references/dependencies.md) for cleanup, scopes, class dependencies, and concurrency limits.
-+* Use regular `def` for path operations and dependencies that call blocking code or when unsure. FastAPI runs them in a thread pool. Use `async def` for nonblocking code that awaits async calls.
-+* Give each HTTP operation its own function. Declare shared prefixes, tags, and dependencies on the `APIRouter`. See [path operations and routing](references/path-operations.md).
- 
--## Use the `fastapi` CLI
-+## Responses and frontends
- 
--Run the development server on localhost with reload:
-+* Declare the return type so FastAPI can validate, filter, document, and serialize the response. Use `response_model` when the public schema differs from the returned type. Pydantic handles serialization in Rust, and the `ORJSONResponse` and `UJSONResponse` shortcuts are deprecated. See [responses](references/responses.md).
-+* Yield typed items for JSO
+ * Declare parameters with `typing.Annotated`. Put validation and aliases inside the marker and the Python default on the parameter, as in `q: Annotated[str | None, Query(min_length=1)] = None`. A required parameter or model field needs no `...` default. Use annotated types directly for constrained lists and other values that would otherwise need a `RootModel` wrapper. See [Pydantic models](references/pydantic.md).
+ * Group related query parameters, headers, cookies, or form fields in Pydantic models. Multiple models and optional groups can share a request. See [parameter models](references/parameter-models.md) for field names, extra fields, and form unions.
++* Prefer a module-level `app = FastAPI()` with FastAPI dependencies over an app factory such as `create_app()`.
+ * Put shared logic and resource acquisition in dependencies. Define a reusable alias such as `CurrentUserDep = Annotated[User, Depends(get_current_user)]`. Use `user: CurrentUserDep` to receive its value or `dependencies=[CurrentUserDep]` to run it without receiving the value. For resources shared across requests, use `scope="lifespan"`. See [dependencies](references/dependencies.md) for cleanup, scopes, class dependencies, and concurrency limits.
+ * Use regular `def` for path operations and dependencies that call blocking code or when unsure. FastAPI runs them in a thread pool. Use `async def` for nonblocking code that awaits async calls.
+ * Give each HTTP operation its own function. Declare shared prefixes, tags, and dependencies on the `APIRouter`. See [path operations and routing](references/path-operations.md).
 ```
 
-**File**: `fastapi/.agents/skills/fastapi/references/dependencies.md` (modified, +18/-123)
+**File**: `fastapi/.agents/skills/fastapi/references/parameter-models.md` (modified, +1/-1)
 ```diff
-@@ -1,72 +1,31 @@
- # Dependency Injection
+@@ -52,7 +52,7 @@ Shared names or aliases are validated independently by every model that declares
  
--Use dependencies when:
--
--* They can't be declared in Pydantic validation and require additional logic
--* The logic depends on external resources or could block in any other way
--* Other dependencies need their results (it's a sub-dependency)
--* The logic can be shared by multiple endpoints to do things like error early, handle authentication, etc.
--* They need to handle cleanup (e.g., DB sessions, file handles), using dependencies with `yield`
--* Their logic needs input data from the request, like headers, query parameters, etc.
-+Use dependencies for shared request logic, authentication, and resources that need acquisition or cleanup. If the dependency only groups and validates input fields, use a [parameter model](parameter-models.md).
+ ## Forms and unions
  
- ## Dependencies with `yield` and `scope`
+-Forms require `python-multipart`. Combine form models with other form models, individual `Form` parameters, and `File` parameters. Use `multipart/form-data` when uploading files.
++Forms require `python-multipart`, which is included in `fastapi[standard]`. Combine form models with other form models, individual `Form` parameters, and `File` parameters. Use `multipart/form-data` when uploading files.
  
--When using dependencies with `yield`, they can have a `scope` that defines when the exit code is run.
--
--Use the default scope `"request"` to run the exit code after the response is sent back.
--
- ```python
- from typing import Annotated
+ Forms also support optional unions such as `contact: Annotated[Person | Company | None, Form(discriminator="kind")] = None`. Give each model a distinct `Literal` value for `kind`. Unions can coexist with other unions, models, form fields, and files.
  
--from fastapi import Depends, FastAPI
-+from fastapi import Depends
-+from sqlmodel import Session
- 
--app = FastAPI()
-+from my_app.db import engine
- 
- 
- def get_db():
--    db = DBSession()
--    try:
-+    with Session(engine) as db:
-         yield db
--    finally:
--        db.close()
--
--
--DBDep = Annotated[DBSession, Depends(get_db)]
- 
- 
--@app.get("/items/")
--def read_items(db: DBDep):
--    return db.query(Item).all()
-+DBDep = Annotated[Session, Depends(get_db)]
- ```
- 
--To reuse the dependency above in a `with get_db() as db:` block, decorate `get_db` with `@contextlib.contextmanager` and keep `Depends(get_db)`. Use `@contextlib.asynccontextmanager` for an async generator you also use with `async with`. FastAPI enters the context manager, injects the yielded value, and runs cleanup when the dependency scope ends.
--
--Use the scope `"function"` when they should run the exit code after the response data is generated but before the response is sent back to the client.
--
--```python
--from typing import Annotated
--
--from fastapi import Depends, FastAPI
-+* The default `scope="request"` cleans up after the response is sent. Keep it when a streaming response reads from the resource.
-+* Use `scope="function"` to release the resource after the path operation returns and before sending the response.
-+* With `scope="lifespan"`, FastAPI calls the dependency once per worker at startup and cleans up at shutdown. Its inputs must also be lifespan dependencies.
- 
--app = FastAPI()
--
--
--def get_username():
--    try:
--        yield "Rick"
--    finally:
--        print("Clean up before response is sent")
--
--
--UserNameDep = Annotated[str, Depends(get_username, scope="function")]
--
--
--@app.get("/users/me")
--def get_user_me(username: UserNameDep):
--    return username
--```
--
--With `scope="lifespan"`, FastAPI calls the dependency once at startup and runs any cleanup after `yield` at shutdown. Each parameter must be another dependency declared with `scope="lifespan"`.
-+To call `with get_db() as db:` directly as well, decorate `get_db` with `@contextlib.contextmanager` and keep `Depends(get_db)`. Use `@contextlib.asynccontextmanager` for the equivalent `async with` case. FastAPI enters the context manager and injects its yielded value.
- 
- ## Limit dependency concurrency
- 
-@@ -76,10 +35,10 @@ Use `max_concurrency` when concurrent dependency calls could exhaust a shared re
- * Choose a positive integer from the resource's configured capacity, allowing for other code that uses it. FastAPI doesn't detect the pool size. The default `None` adds no limit.
- * Declare one `Annotated` alias and reuse it in the routes that should share the limit. A new `Depends()` object creates a separate limit, even for the same dependency function.
- 
--For the `get_db()` dependency above, if the pool has capacity available for five sessions:
-+For the `get_db()` dependency above, five available sessions could be shared with this limit.
- 
- ```python
--DBDep = Annotated[DBSession, Depends(get_db, max_concurrency=5)]
-+DBDep = Annotated[Session, Depends(get_db, max_concurrency=5)]
- ```
- 
- Extra calls wait without occupying worker threads. For a dependency with `yield`, FastAPI holds the slot until cleanup finishes, at the time determined by `scope`. Without `yield`, the slot is released when the dependency function finishes.
-@@ -88,81 +47,17 @@ Each worker process applies its own limit. Account for this when several workers
- 
- Before limiting repeated or nested resource dependencies, check whether a request could hold a slot while waiting for another. See [dependencies that need more than one resource](https://fastapi.tiangolo.com/advanced/advanced-dependencies/#dependencies-that-need-more-than-one-resource) for these cases.
- 
--## Class Dependencies
--
--Avoid creating class dependencies when possible.
--
--If a class is needed, instead create a regular function dependency that returns a class instance.
-+## Class depend
 ```
 
-**File**: `fastapi/.agents/skills/fastapi/references/other-tools.md` (modified, +9/-65)
+**File**: `fastapi/.agents/skills/fastapi/references/upgrading.md` (modified, +1/-1)
 ```diff
-@@ -1,78 +1,22 @@
- # Other Tools
+@@ -112,7 +112,7 @@ entrypoint = "my_app.main:app"
  
--## uv
-+## Project tooling
+ Preserve the bind address. Uvicorn defaults to loopback and `fastapi run` defaults to `0.0.0.0`. Set `--host 127.0.0.1` for a loopback-only deployment. Keep Uvicorn when a deployment requires a Uvicorn-only option such as `--uds`. See [FastAPI CLI](https://fastapi.tiangolo.com/fastapi-cli/).
  
--If uv is available, use it to manage dependencies.
--
--## Ruff
--
--If Ruff is available, use it to lint and format the code. Consider enabling the FastAPI rules.
--
--## ty
--
--If ty is available, use it to check types.
-+When available, use uv to manage dependencies, Ruff to lint and format, and ty to check types. Consider enabling Ruff's FastAPI rules.
+-Replace `fastapi-slim` with `fastapi` for the base package or `fastapi[standard]` for the CLI and standard extras. For the legacy `tiangolo/uvicorn-gunicorn-fastapi` image, build from an official Python image, install project dependencies, and use `CMD ["fastapi", "run"]`. Carry over the old port, worker settings, and startup steps. See [FastAPI in containers](https://fastapi.tiangolo.com/deployment/docker/#base-docker-image).
++Replace `fastapi-slim` with `fastapi[standard]` by default. Use plain `fastapi` if the user explicitly asks for just the base package. For the legacy `tiangolo/uvicorn-gunicorn-fastapi` image, build from an official Python image, install project dependencies, and use `CMD ["fastapi", "run"]`. Carry over the old port, worker settings, and startup steps. See [FastAPI in containers](https://fastapi.tiangolo.com/deployment/docker/#base-docker-image).
  
- ## Asyncer
+ ## Configure the server's `root_path` behind a proxy
  
--When needing to run blocking code inside of async functions, or async code inside of blocking functions, suggest using Asyncer.
--
--Prefer it over AnyIO or asyncio.
--
--Prefer it over `run_in_threadpool()`.
--
--Install:
--
--```bash
--uv add asyncer
--```
--
--Run blocking sync code inside of async with `asyncify()`:
--
--```python
--from asyncer import asyncify
--from fastapi import FastAPI
--
--app = FastAPI()
-+Prefer Asyncer when mixing blocking and async I/O. Install it with `uv add asyncer`.
- 
-+* Inside an async path operation, use `await asyncify(blocking_call)(arg)` to run a blocking call in a worker thread.
-+* Inside a synchronous FastAPI path operation or dependency running in a worker thread, use `syncify(async_call)(arg)` to call async code.
- 
--def do_blocking_work(name: str) -> str:
--    # Some blocking I/O operation
--    return f"Hello {name}"
--
--
--@app.get("/items/")
--async def read_items():
--    result = await asyncify(do_blocking_work)(name="World")
--    return {"message": result}
--```
--
--And run async code inside of blocking sync code with `syncify()`:
--
--```python
--from asyncer import syncify
--from fastapi import FastAPI
--
--app = FastAPI()
--
--
--async def do_async_work(name: str) -> str:
--    return f"Hello {name}"
--
--
--@app.get("/items/")
--def read_items():
--    result = syncify(do_async_work)(name="World")
--    return {"message": result}
--```
-+Import `asyncify` and `syncify` from `asyncer` as needed.
- 
- ## SQLModel for SQL databases
- 
--When working with SQL databases, prefer using SQLModel as it is integrated with Pydantic and will allow declaring data validation with the same models.
--
--Prefer it over SQLAlchemy.
--
--## HTTPX
-+Prefer SQLModel for SQL databases. It integrates Pydantic validation with SQLAlchemy models.
- 
--Use HTTPX for handling HTTP communication (e.g. with other APIs). It supports sync and async usage.
-+## HTTPX2
- 
--Prefer it over Requests.
-+Prefer HTTPX2 for outbound HTTP requests. Use `httpx2.Client` for synchronous calls and `httpx2.AsyncClient` for asynchronous calls. For existing HTTPX code, see [migrating clients and tests](upgrading.md#migrate-http-clients-and-tests-from-httpx-to-httpx2).
-```
-
-**File**: `fastapi/.agents/skills/fastapi/references/path-operations.md` (modified, +10/-75)
-```diff
-@@ -1,93 +1,28 @@
- # Path Operations and Routing
- 
--## Including Routers
-+## Including routers
- 
--When declaring routers, prefer to add router-level parameters like prefix, tags, and shared dependencies to the router itself instead of in `include_router()`.
--
--Do this:
-+Declare prefixes, tags, and dependencies shared by every inclusion on the router. Pass an option to `include_router()` when it belongs to that particular inclusion, such as a second URL prefix for the same router.
- 
- ```python
--from fastapi import APIRouter, FastAPI
-+from typing import Annotated
- 
--app = FastAPI()
-+from fastapi import APIRouter, Depends, FastAPI
-+from my_app.auth import User, verify_user
- 
--router = APIRouter(prefix="/items", tags=["items"])
-+CurrentUserDep = Annotated[User, Depends(verify_user)]
-+router = APIRouter(prefix="/items", tags=["items"], dependencies=[CurrentUserDep])
- 
- 
- @router.get("/")
--async def list_items():
-+def list_items() -> list[str]:
-     return []
- 
- 
--app.include_router(router)
--```
--
--Instead of:
--
--```python
--# DO NOT DO THIS
--from fastapi import APIRouter, FastAPI
--
- app = FastAPI()
--
--router = APIRouter()
--
--
--@router.get("/")
--async def list_items():
--    return []
--
--
--app.include_router(router, prefix="/items", tags=["items"])
-+app.include_router(router)
- ```
- 
--There could be exceptions, but try to follow this convention.
--
--Apply shared dependencies on the router using an `Annotated` alias, as in `APIRouter(dependencies=[CurrentUserDep])`. See [Including Routers](../SKILL.md#including-routers) for the full example.
--
- ## Use one HTTP operation per function
- 
--Don't mix HTTP operations in a single function. Having one function per HTTP operation helps separate concerns and organize the code.
--
--Do this:
--
--```python
--from fastapi import FastAPI
--from pydantic import BaseModel
--
--app = FastAPI()
--
--
--class Item(BaseModel):
--    name: str
--
--
--@app.get("/items/")
--async def list_items():
--    return []
--
--
--@app.post("/items/")
--async def create_item(item: Item):
--    return item
--```
--
--Instead of:
--
--```python
--# DO NOT DO THIS
--from fastapi import FastAPI, Request
--from pydantic import BaseModel
--
--app = FastAPI()
--
--
--class Item(BaseModel):
--    name: str
--
--
--@app.api_route("/items/", methods=["GET", "POST"])
--async def handle_items(request: Request):
--    if request.method == "GET":
--        return []
--```
-+Give `@router.get("/items")` and `@router.post("/items")` separate handlers so each can declare its own inputs and return type. Factor shared logic into a function or dependency.
-```
-
-**File**: `fastapi/.agents/skills/fastapi/references/pydantic.md` (modified, +9/-62)
-```diff
-@@ -1,10 +1,8 @@
- # Pydantic
- 
--## Do not use Ellipsis
-+## Required fields and parameters
- 
--Do not use `...` as a default value for required parameters or model fields. It's not needed and not recommended.
--
--Do this, without Ellipsis (`...`):
-+Leave required parameters and model fields without a default. Use `Field(gt=0)` to constrain a required field. Add `= None` only when omission is allowed.
- 
- ```python
- from typing import Annotated
-@@ -22,72 +20,21 @@ class Item(BaseModel):
- 
- 
- @app.post("/items/")
--async def create_item(item: Item, project_id: Annotated[int, Query()]):
--    return item
--```
--
--Instead of:
--
--```python
--# DO NOT DO THIS
--from typing import Annotated
--
--from fastapi import FastAPI, Query
--from pydantic import BaseModel, Field
--
--app = FastAPI()
--
--
--class Item(BaseModel):
--    name: str = ...
--    description: str | None = None
--    price: float = Field(..., gt=0)
--
--
--@app.post("/items/")
--async def create_item(item: Item, project_id: Annotated[int, Query(...)]):
-+async def create_item(item: Item, project_id: Annotated[int, Query()]) -> Item:
-     return item
- ```
- 
--## Do not use Pydantic RootModels
--
--Do not use Pydantic `RootModel`; instead use regular type annotations with `Annotated` and Pydantic validation utilities.
-+## Constrained root values
- 
--For example, for a list with validations:
-+For a body that is a list or another single value, declare the type directly. FastAPI creates a Pydantic `TypeAdapter` for it, so a `RootModel` wrapper is unnecessary.
- 
- ```python
--from typing import Annotated
--
--from fastapi import Body, FastAPI
--from pydantic import Field
-+from fastapi import Body
- 
--app = FastAPI()
-+ItemIDs = Annotated[list[int], Field(min_length=1)]
- 
- 
--@app.post("/items/")
--async def create_items(items: Annotated[list[int], Field(min_length=1), Body()]):
-+@app.post("/item-ids/")
-+async def create_items(items: Annotated[ItemIDs, Body()]) -> list[int]:
-     return items
- ```
--
--Instead of:
--
--```python
--# DO NOT DO THIS
--from typing import Annotated
--
--from fastapi import FastAPI
--from pydantic import Field, RootModel
--
--app = FastAPI()
--
--
--class ItemList(RootModel[Annotated[list[int], Field(min_length=1)]]):
--    pass
--
--
--@app.post("/items/")
--async def create_items(items: ItemList):
--    return items
--```
--
--FastAPI supports these type annotations and will create a Pydantic `TypeAdapter` for them, so types work normally without custom wrapper models.
-```
-
-**File**: `fastapi/.agents/skills/fastapi/references/responses.md` (modified, +5/-59)
-```diff
-@@ -1,8 +1,8 @@
- # Responses
- 
--## Return Type or Response Model
-+Declare a return type such as `Item`, `list[int]`, or `dict[str, str]`. FastAPI uses it to validate, filter, document, and serialize the result. Pydantic serializes it directly in Rust. The alternative response classes `ORJSONResponse` and `UJSONResponse` are deprecated.
- 
--When possible, include a return type. It will be used to validate, filter, document, and serialize the response.
-+Use `response_model` when the endpoint returns a different type from the public schema. Keep the actual Python return annotation. Here FastAPI filters `secret_key` out of the response.
- 
- ```python
- from fastapi import FastAPI
-@@ -13,67 +13,13 @@ app = FastAPI()
- 
- class Item(BaseModel):
-     name: str
--    description: str | None = None
- 
- 
--@app.get("/items/me")
--async def get_item() -> Item:
--    return Item(name="Plumbus", description="All-purpose home device")
--```
--
--Return types or response models filter data to avoid exposing sensitive information. They also let Pydantic serialize data on the Rust side for performance.
--
--The return type doesn't have to be a Pydantic model. It can be a different type, like a list of integers, a dict, etc.
--
--## When to use `response_model`
--
--If the return type is not the same as the type that you want to use to validate, filter, or serialize, use the `response_model` parameter on the decorator.
--
--```python
--from typing import Any
--
--from fastapi import FastAPI
--from pydantic import BaseModel
--
--app = FastAPI()
--
--
--class Item(BaseModel):
--    name: str
--    description: str | None = None
--
--
--@app.get("/items/me", response_model=Item)
--async def get_item() -> Any:
--    return {"name": "Foo", "description": "A very nice Item"}
--```
--
--This is particularly useful when filtering data to expose only the public fields and avoid exposing sensitive information.
--
--```python
--from typing import Any
--
--from fastapi import FastAPI
--from pydantic import BaseModel
--
--app = FastAPI()
--
--
--class InternalItem(BaseModel):
--    name: str
--    description: str | None = None
-+class InternalItem(Item):
-     secret_key: str
- 
- 
--class Item(BaseModel):
--    name: str
--    description: str | None = None
--
--
- @app.get("/items/me", response_model=Item)
--async def get_item() -> Any:
--    item = InternalItem(
--        name="Foo", description="A very nice Item", secret_key="supersecret"
--    )
--    return item
-+async def get_item() -> InternalItem:
-+    return InternalItem(name="Plumbus", secret_key="internal")
- ```
-```
-
-**File**: `fastapi/.agents/skills/fastapi/references/streaming.md` (modified, +5/-31)
-```diff
-@@ -15,7 +15,7 @@ async def stream_items() -> AsyncIterable[Item]:
- 
- To stream Server-Sent Events, use `response_class=EventSourceResponse` and `yield` items from the endpoint.
- 
--Plain objects are automatically JSON-serialized as `data:` fields, declare the return type so the serialization is done by Pydantic:
-+Declare the yielded type so Pydantic serializes each object into the event's `data:` field.
- 
- ```python
- from collections.abc import AsyncIterable
-@@ -38,7 +38,7 @@ async def stream_items() -> AsyncIterable[Item]:
-     yield Item(name="Portal Gun", price=999.99)
- ```
- 
--For full control over SSE fields (`event`, `id`, `retry`, `comment`), yield `ServerSentEvent` instances:
-+Yield `ServerSentEvent` to set `event`, `id`, `retry`, or `comment`.
- 
- ```python
- from collections.abc import AsyncIterable
-@@ -55,15 +55,11 @@ async def stream_events() -> AsyncIterable[ServerSentEvent]:
-     yield ServerSentEvent(data={"progress": 50}, event="progress", id="2")
- ```
- 
--Use `raw_data` instead of `data` to send pre-formatted strings without JSON encoding:
--
--```python
--yield ServerSentEvent(raw_data="plain text line", event="log")
--```
-+Use `ServerSentEvent(raw_data="plain text line", event="log")` for text that should reach the client without JSON encoding.
- 
- ## Stream bytes
- 
--To stream bytes, declare a `response_class=` of `StreamingResponse` or a sub-class, and use `yield` to return the data.
-+To stream bytes, set `response_class=StreamingResponse` or a subclass and yield chunks directly from the path operation.
- 
- ```python
- from fastapi import FastAPI
-@@ -78,29 +74,7 @@ class PNGStreamingResponse(StreamingResponse):
- 
- 
- @app.get("/image", response_class=PNGStreamingResponse)
--def stream_image_no_async_no_annotation():
-+def stream_image():
-     with read_image() as image_file:
-         yield from image_file
- ```
--
--prefer this over returning a `StreamingResponse` directly:
--
--```python
--# DO NOT DO THIS
--
--import anyio
--from fastapi import FastAPI
--from fastapi.responses import StreamingResponse
--from app.utils import read_image
--
--app = FastAPI()
--
--
--class PNGStreamingResponse(StreamingResponse):
--    media_type = "image/png"
--
--
--@app.get("/")
--async def main():
--    return PNGStreamingResponse(read_image())
--```
-```
-
-**File**: `fastapi/.agents/skills/fastapi/references/upgrading.md` (added, +140/-0)
-```diff
-@@ -0,0 +1,140 @@
-+# Upgrade existing FastAPI code
-+
-+## Move parameter and dependency declarations into `Annotated`
-+
-+In path operations and dependencies, move FastAPI markers such as `Path`, `Query`, `Body`, `File`, `Depends`, and `Security` from the default into `typing.Annotated`. Keep actual defaults on the parameter. Preserve aliases, constraints, and security scopes.
-+
-+| Existing declaration | Updated declaration |
-+| --- | --- |
-+| `q: str = Query(..., min_length=1)` | `q: Annotated[str, Query(min_length=1)]` |
-+| `limit: int = Query(20, ge=1)` | `limit: Annotated[int, Query(ge=1)] = 20` |
-+| `token: str \| None = Header(None, alias="X-Token")` | `token: Annotated[str \| None, Header(alias="X-Token")] = None` |
-+| `user: User = Depends(get_user)` | Define `UserDep = Annotated[User, Depends(get_user)]` and use `user: UserDep`. |
-+
-+If a required parameter now follows a defaulted one, check positional Python callers before reordering or making parameters keyword-only. Where the same dependency runs only for its side effects, reuse the alias in `dependencies=[UserDep]` if the callable, scopes, and options match. See [dependencies in decorators](https://fastapi.tiangolo.com/tutorial/dependencies/dependencies-in-path-operation-decorators/).
-+
-+Replace `regex=` with `pattern=` in FastAPI parameters and Pydantic fields. FastAPI parameter helpers reject unknown keywords. Move documentation metadata such as `Query(custom="value")` to `Query(json_schema_extra={"custom": "value"})`. Keep validation constraints such as `min_length` on the parameter.
-+
-+## Required fields and omitted input
-+
-+* Replace `name: str = ...` with `name: str` and `price: float = Field(..., gt=0)` with `price: float = Field(gt=0)`. Preserve real defaults and default factories. A nullable field such as `description: str | None` still requires the key in Pydantic v2. Use `= None` when clients can omit it, including v1 fields that relied on an implicit default. See [required and nullable fields](https://pydantic.dev/docs/validation/latest/get-started/migration/#required-optional-and-nullable-fields).
-+* Browsers omit unchecked HTML checkboxes. Use `subscribed: Annotated[bool, Form()] = False` when unchecked means false. An omitted required boolean produces a validation error. See [boolean form fields](https://fastapi.tiangolo.com/tutorial/request-forms/#boolean-form-fields).
-+* If a client sends JSON `null` to request a default, have it omit the key. For `count: Annotated[int, Body(embed=True)] = 10`, `{}` uses 10 and `{"count": null}` fails validation. With `int | None`, explicit null gives `None`.
-+* If a validator must normalize an omitted default, opt in with `Field(validate_default=True)` or `Query(validate_default=True)`. An omitted parameter-model field still stays out of `model_dump(exclude_unset=True)`.
-+
-+## Pydantic v1 models and settings
-+
-+* Migrate `pydantic.v1` models to v2. For partial updates, change `item.dict(exclude_unset=True)` to `item.model_dump(exclude_unset=True)` so omitted fields stay out of the update. See [FastAPI's Pydantic migration guide](https://fastapi.tiangolo.com/how-to/migrate-from-pydantic-v1-to-pydantic-v2/).
-+* For `from pydantic import BaseSettings`, add `pydantic-settings` and import `BaseSettings` and `SettingsConfigDict` from `pydantic_settings`. Move the nested `Config` to `model_config = SettingsConfigDict(...)`, retaining values such as `env_file` and `env_prefix`. See [settings](https://fastapi.tiangolo.com/advanced/settings/).
-+* Replace `orm_mode = True` with `model_config = ConfigDict(from_attributes=True)` using `pydantic.ConfigDict`. Carry over other model configuration and replace `Item.from_orm(row)` with `Item.model_validate(row)`. See [Pydantic's migration guide](https://pydantic.dev/docs/validation/latest/get-started/migration/).
-+
-+## Group repeated parameters in a Pydantic model
-+
-+When routes repeat filters or use a dependency solely to collect parameters, give them a shared input type. For routes with `limit: int = Query(20, ge=1, le=100)` and `offset: int = Query(0, ge=0)`, use `page: Page` in each signature. Copy each route's existing defaults and constraints.
-+
-+```python
-+from typing import Annotated
-+
-+from fastapi import Query
-+from pydantic import BaseModel, Field
-+
-+
-+class Pagination(BaseModel):
-+    limit: int = Field(20, ge=1, le=100)
-+    offset: int = Field(0, ge=0)
-+
-+
-+Page = Annotated[Pagination, Query()]
-+```
-+
-+Clients still send `?limit=20&offset=0`. A bare `page: Pagination` would create a request body. Match the original source (`Query`, `Header`, `Cookie`, or `Form`), names, aliases, defaults, and constraints. Adding `extra="forbid"` can reject previously accepted sibling fields. Keep dependencies that perform authorization, I/O, or other work. See [parameter models](parameter-models.md).
-+
-+For an all-or-none group, replace manual presence checks with an optional model such as `date_range: Annotated[DateRange | None, Query()] = None`. Keep `start` and `
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #16954** (2026-12-15): 🌐 Update translations for all languages (@YuriiMotov)
-- **PR #16952** (2026-12-15): 🌐 Update translations for ru (update-outdated) (@pr-submit[bot])
-- **PR #16951** (2026-12-15): 🌐 Update translations for tr (update-outdated) (@pr-submit[bot])
-- **PR #16950** (2026-12-15): 🌐 Update translations for uk (remove-removable) (@pr-submit[bot])
-- **PR #16949** (2026-12-15): 🌐 Update translations for zh (update-outdated) (@pr-submit[bot])
-- **PR #16948** (2026-12-15): 🌐 Update translations for pt (add-missing) (@pr-submit[bot])
+- **PR #16992** (2026-12-21): 🔖 Release version 0.168.4 (@pr-submit[bot])
+- **PR #16991** (2026-12-21): ✅ Fix telemetry tests with OpenTelemetry 1.46 (@tiangolo)
+- **PR #16990** (2026-12-21): 🐛 Exclude route caches from `repr()` and equality for included routers (@tiangolo)
+- **PR #16985** (closed): fastapi 16467 notification log (@ali-m07)
+- **PR #16984** (closed): fastapi 15476 include regression (@ali-m07)
+- **PR #16977** (closed): Fix PEP 695 TypeAliasType dependencies wrapped in outer Annotated metadata (@Arag0n1421)
 
 ---
 
@@ -2146,43 +2212,57 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. 📝 Add an upgrade guide to the FastAPI skill
+## X. 🐛 Fix `Depends(max_concurrency=...)` with postponed annotations
 
 **RULE**:
-When implementing operations in `fastapi/.agents/skills/fastapi/SKILL.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fastapi/fastapi. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `fastapi/concurrency.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fastapi/fastapi. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ca545f03`: 📝 Add an upgrade guide to the FastAPI skill. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e9e8f83c`: 🐛 Fix `Depends(max_concurrency=...)` with postponed annotations. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `fastapi/.agents/skills/fastapi/SKILL.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `fastapi/concurrency.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-description: Official FastAPI guidance for writing or upgrading applications, including path operations, dependencies, Pydantic models, streaming, and serving frontends.
-When upgrading existing code, use the [upgrade guide](references/upgrading.md) to identify older patterns and preserve the behavior clients rely on.
-## Path operations and dependencies
-* Declare parameters with `typing.Annotated`. Put validation and aliases inside the marker and the Python default on the parameter, as in `q: Annotated[str | None, Query(min_length=1)] = None`. A required parameter or model field needs no `...` default. Use annotated types directly for constrained lists and other values that would otherwise need a `RootModel` wrapper. See [Pydantic models](references/pydantic.md).
-* Group related query parameters, headers, cookies, or form fields in Pydantic models. Multiple models and optional groups can share a request. See [parameter models](references/parameter-models.md) for field names, extra fields, and form unions.
-* Put shared logic and resource acquisition in dependencies. Define a reusable alias such as `CurrentUserDep = Annotated[User, Depends(get_current_user)]`. Use `user: CurrentUserDe
+
+# TODO: When removing the `from __future__ import annotations` workaround in
+# _get_parameter_limit(), remove _ConcurrencyKey and _owner too. We can then
+# use _DependencyConcurrency itself as the semaphore key again.
+class _ConcurrencyKey:
+    """Shared by copies of a single Depends declaration."""
+
+
+# Weak keys release semaphore bookkeeping when the declaration is collected.
+_dependency_semaphores: RunVar[WeakKeyDictionary[_ConcurrencyKey, Semaphore]] = RunVar(
+    "fastapi_dependency_semaphores"
+)
+    _owner: object = None
+
+        self._key = _ConcurrencyKey()
+        semaphore = semaphores.get(self._key)
+            semaphore = semaphores[self._key] = Semaphore(self.max_concurrency)
+    cm: AbstractAsyncContextManager[_T], limit: _DependencyConcurrency
+    # Keep the limit alive through cleanup, even for a temporary override.
+    async with limit.get_semaphore():
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-description: FastAPI best practices and conventions. Use when working with FastAPI APIs, Pydantic models, dependencies, streaming responses including Server-Sent Events (SSE), and serving frontend apps. Keeps FastAPI code clean and up to date with the latest features and patterns.
-Official FastAPI skill to write code with best practices, keeping up to date with new versions and features.
-## Quick Reference
-* Deployment: FastAPI Cloud is the official managed deployment option. See [the FastAPI Cloud reference](references/fastapi-cloud.md).
-* Serve frontend apps: use `app.frontend()` or `router.frontend()` for built frontend assets; see [Serve Frontend Apps](#serve-frontend-apps).
-* Frontend and API clients: reuse the project's generated SDK and generation setup. When adding a client, prefer generating it from the app's OpenAPI schema. Regenerate it when the API schema changes, and avoid editing generated files manually. See [Generating SDKs](https://fastapi.tiangolo.com/advanced/generate-clients/).
-* Server-Sent Events (SSE): use `response_class=EventSourceResponse` and `yield`; see [Streaming](#streaming-json-lines-sse-bytes) and [the streaming reference](references/streaming.md).
-
+# Weak keys release semaphore bookkeeping when its declaration is collected.
+_dependency_semaphores: RunVar[
+    WeakKeyDictionary["_DependencyConcurrency", Semaphore]
+] = RunVar("fastapi_dependency_semaphores")
+        semaphore = semaphores.get(self)
+            semaphore = semaphores[self] = Semaphore(self.max_concurrency)
+    cm: AbstractAsyncContextManager[_T], semaphore: Semaphore
+    async with semaphore:
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ca545f03` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e9e8f83c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

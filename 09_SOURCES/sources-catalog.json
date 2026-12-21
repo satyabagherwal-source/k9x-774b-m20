@@ -1983,10 +1983,10 @@
     "repository": "fastapi/fastapi",
     "platform": "github",
     "sourceUrl": "https://github.com/tiangolo/fastapi",
-    "sourceVersion": "fa942656",
+    "sourceVersion": "2d6a8849",
     "license": "MIT",
-    "contentHash": "61284135f63352f71b15320e3e9e70f2afd5ada96dabb6df2e45b36543328053",
-    "lastHarvestedAt": "2026-12-16T03:09:27.357Z",
+    "contentHash": "4ae15890abdd194caa278f26e40d1bef304dbc85ee6e0aba2e1179f8803a2791",
+    "lastHarvestedAt": "2026-12-21T23:18:08.895Z",
     "learningId": "learn-github-fastapi-fastapi"
   },
   "pallets-flask": {
@@ -4903,10 +4903,10 @@
     "repository": "encoredev/encore",
     "platform": "github",
     "sourceUrl": "https://github.com/encoredev/encore",
-    "sourceVersion": "4ce3ff11",
+    "sourceVersion": "13df7d0b",
     "license": "MPL-2.0",
-    "contentHash": "b142bc2cb6f417c2965c40e9963a85ba21c4b1afe18fc2bd21fd395e5df6098c",
-    "lastHarvestedAt": "2026-12-19T15:14:01.528Z",
+    "contentHash": "19c02e0dd1a6394e6fcded5347499bea7bc690ec14a2ed8c8721214b6724675a",
+    "lastHarvestedAt": "2026-12-21T23:18:11.900Z",
     "learningId": "learn-github-encoredev-encore"
   },
   "rqlite-rqlite": {
@@ -13613,10 +13613,10 @@
     "repository": "oracle-devrel/oracle-ai-developer-hub",
     "platform": "github",
     "sourceUrl": "https://github.com/oracle-devrel/oracle-ai-developer-hub",
-    "sourceVersion": "cd26b61e",
+    "sourceVersion": "b93959d2",
     "license": "PERMISSIVE_OPEN_SOURCE",
-    "contentHash": "e700347f536eaabbd764aacd4207573f8dd2582a5e8db5a8ffbd85366b748abf",
-    "lastHarvestedAt": "2026-12-19T07:50:44.050Z",
+    "contentHash": "db0e015c55eec1f58b758f670c1cfd7f348c5bae09cf991c3ed45679d0fe40e9",
+    "lastHarvestedAt": "2026-12-21T23:18:17.461Z",
     "learningId": "learn-github-oracle-devrel-oracle-ai-developer-hub"
   },
   "hf-inclusionai-ming-image-0.2-design": {

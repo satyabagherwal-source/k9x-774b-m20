@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T23:05:40.217Z",
+  "last_updated": "2026-12-21T23:18:30.911Z",
   "directives": [
     {
       "id": "CD-001",
@@ -82026,14 +82026,14 @@
       "domain_letter": "K"
     },
     {
-      "id": "CD-BSQB",
+      "id": "CD-BTTR",
       "directive_title": "Feedback & Evolution Intelligence: oracle-devrel-oracle-ai-developer-hub-learnings Core Invariants",
       "source_repo": "oracle-devrel-oracle-ai-developer-hub-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-BSQB-feedback-evolution-intelligence-oracle-devrel-oracle-ai-developer-hub-learnings-.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-BTTR-feedback-evolution-intelligence-oracle-devrel-oracle-ai-developer-hub-learnings-.md",
       "status": "STAGED_FOR_HUMAN_REVIEW",
       "reason": "Human approval authorization required before canonical promotion",
-      "date_staged": "2026-12-19",
+      "date_staged": "2026-12-21",
       "domain_letter": "M"
     },
     {
@@ -107892,14 +107892,14 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-B05T",
+      "id": "CD-BJZN",
       "directive_title": "Feedback & Evolution Intelligence: oracle-devrel/oracle-ai-developer-hub Core Invariants",
       "source_repo": "oracle-devrel/oracle-ai-developer-hub",
-      "source_commit": "cd26b61e",
-      "staged_file": "11_INBOX/candidate-directives/CD-B05T-feedback-evolution-intelligence-oracle-devrel-oracle-ai-developer-hub-core-invar.md",
+      "source_commit": "b93959d2",
+      "staged_file": "11_INBOX/candidate-directives/CD-BJZN-feedback-evolution-intelligence-oracle-devrel-oracle-ai-developer-hub-core-invar.md",
       "status": "STAGED_FOR_HUMAN_REVIEW",
       "reason": "Human approval authorization required before canonical promotion",
-      "date_staged": "2026-12-19",
+      "date_staged": "2026-12-21",
       "domain_letter": "M"
     },
     {
@@ -177459,6 +177459,66 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-21",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-BOH7",
+      "directive_title": "🐛 Fix `Depends(max_concurrency=...)` with postponed annotations",
+      "source_repo": "tiangolo-fastapi-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-BOH7-fix-depends-max_concurrency-with-postponed-annotations.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-21",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-BPTI",
+      "directive_title": "log collector: prevent a shutdown panic when a sink times out",
+      "source_repo": "encoredev-encore-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-BPTI-log-collector-prevent-a-shutdown-panic-when-a-sink-times-out.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-21",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-BTTR",
+      "directive_title": "build(deps): bump semver in /apps/generative-ui-data-chat",
+      "source_repo": "oracle-devrel-oracle-ai-developer-hub-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-BTTR-build-deps-bump-semver-in-apps-generative-ui-data-chat.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-21",
+      "domain_letter": "M"
+    },
+    {
+      "id": "CD-REV-78A0FF",
+      "directive_title": "🐛 Fix `Depends(max_concurrency=...)` with postponed annotations",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "tiangolo-fastapi",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-78A0FF--fix-depends-max-concurrency-with-postpo.md",
+      "staged_date": "2026-12-21"
+    },
+    {
+      "id": "CD-REV-A5BFC7",
+      "directive_title": "log collector: prevent a shutdown panic when a sink times out",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "encoredev-encore",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-A5BFC7-log-collector-prevent-a-shutdown-panic-w.md",
+      "staged_date": "2026-12-21"
+    },
+    {
+      "id": "CD-REV-CD21C7",
+      "directive_title": "build(deps): bump semver in /apps/generative-ui-data-chat",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "oracle-devrel-oracle-ai-developer-hub",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-CD21C7-build-deps-bump-semver-in-apps-generativ.md",
+      "staged_date": "2026-12-21"
     }
   ]
 }
