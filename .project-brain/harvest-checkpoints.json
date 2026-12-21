@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-21T14:32:39.007Z",
+  "last_updated": "2026-12-21T14:46:01.177Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4581,14 +4581,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-beclab-olares",
-      "content_hash": "6271cbf1527f8dff6e85543b39e7e8c5bbdc60b09bef71b746505ed8a3b6601b",
-      "verified_at": "2026-12-19T04:58:24.004Z",
+      "content_hash": "7cc614581c40be00cfbb237fd8a8af57e61127965da0004fd2639482dd697d48",
+      "verified_at": "2026-12-21T14:45:56.250Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T04:58:24.004Z"
+      "last_updated": "2026-12-21T14:45:56.250Z"
     },
     "cryfs/cryfs": {
       "repository": "cryfs/cryfs",
@@ -5136,14 +5136,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cilium-cilium",
-      "content_hash": "da1fc417a448561b37ed220b053b8870e2c40692e0bbe427352ba813c4a56736",
-      "verified_at": "2026-12-18T19:41:39.575Z",
+      "content_hash": "42542018cc425ac3fc081b6d37345cb6f2aa58b0caadeb71d65d69c76f48d54e",
+      "verified_at": "2026-12-21T14:45:58.848Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T19:41:39.575Z"
+      "last_updated": "2026-12-21T14:45:58.848Z"
     },
     "SeekStorm/SeekStorm": {
       "repository": "SeekStorm/SeekStorm",
@@ -5181,14 +5181,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kuddev-pebrel",
-      "content_hash": "0f7ccaff070a45f7e683bcf6c333e13dc510c1e4ccbefa8ba5bc97ea736225d4",
-      "verified_at": "2026-12-19T21:46:06.873Z",
+      "content_hash": "27e4fed180c2b33d58609d5e2deb401b17618616cbac46d4374d985a6ac66077",
+      "verified_at": "2026-12-21T14:45:47.474Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T21:46:06.873Z"
+      "last_updated": "2026-12-21T14:45:47.474Z"
     },
     "alibaba/formily": {
       "repository": "alibaba/formily",
@@ -7431,14 +7431,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apache-shardingsphere",
-      "content_hash": "d16afa64d65cedf049dd924c28781c5cbf14ab2bce07392556fa4fc35808e2b3",
-      "verified_at": "2026-12-20T05:56:50.005Z",
+      "content_hash": "61e54453b2d06feaa4fd8354e54b61da54cb24c19b53766fb3cc92a712c9ef3f",
+      "verified_at": "2026-12-21T14:46:01.177Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T05:56:50.005Z"
+      "last_updated": "2026-12-21T14:46:01.177Z"
     },
     "sharkdp/pastel": {
       "repository": "sharkdp/pastel",

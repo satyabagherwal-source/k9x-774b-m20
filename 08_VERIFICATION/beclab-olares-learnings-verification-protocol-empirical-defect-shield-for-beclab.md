@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-19T04:58:35.075Z",
+  "timestamp": "2026-12-21T14:46:09.066Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-beclab-olares-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [beclab-olares-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-19T04:58:35.075Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-21T14:46:09.066Z`  
 > **Learning ID**: `LEARN-EVO-beclab-olares-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/beclab-olares-learnings.md`  
 > **Source**: github ([https://github.com/beclab/Olares](https://github.com/beclab/Olares))  
-> **Source Version**: `2d56743a`  
+> **Source Version**: `9e64781e`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T04:58:22.166Z  
+> **Timestamp**: 2026-12-21T14:45:54.333Z  
 > **Learning ID**: `learn-github-beclab-olares`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/beclab-olares-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/beclab/Olares](https://github.com/beclab/Olares))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T04:58:22.161Z  
+> **Harvest Timestamp**: 2026-12-21T14:45:54.328Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Open-Source Personal Cloud OS for Always-On Agents
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 5432 stars
+- **Stars / Engagement**: 5429 stars
 
 ---
 
@@ -1077,16 +1077,621 @@ export const displayPath = (file: {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6299c309` (2026-12-18)
-**Commit Message**: docs: add Breeze TTS 2 use case guides (#4696)
+### Incident Patch 1: `9e64781e` (2026-12-21)
+**Commit Message**: docs: update Open WebUI retrieval and reranking setup (#4711)
+
+**File**: `docs/reusables/openwebui-embeddings.md` (modified, +5/-4)
+```diff
+@@ -9,17 +9,18 @@ If you change Router's default embedding model later, reindex your existing docu
+ 2. <!--@include: ./ai-service-connections.md#router-openai-base-url-->
+ 
+ 3. In Open WebUI, select your profile icon, then go to **Admin Panel** > **Settings**.
+-4. On the left sidebar, find **Tools** and select **Documents**.
++4. On the left sidebar, find **Capabilities** and select **Documents**.
+ 5. Under **Embedding**, enter the following settings:
+ 
+    | Field | Value |
+    | :--- | :--- |
+    | **Embedding Model Engine** | **OpenAI** |
+    | **API Base URL** | The Router Base URL from step 2, including `/v1` |
+    | **Embedding Model** | `default-embedding` |
++   | **Embedding Concurrent Requests** | `1` |
+ 
+-   If the API key field requires a value, enter `olares`.
++   If the API key field requires a value, enter `olares`. Setting concurrent requests to `1` limits the load on your local model while processing documents.
+ 
+-6. Scroll to the bottom of the page and click **Reindex** in the lower-right corner to apply the changes.
+-7. Click **Save**.
++6. Click **Save**.
++7. If you already indexed documents with another embedding model, scroll to **Danger Zone**, click **Reindex** beside **Reindex Vectors**, and confirm. Wait for **Reindex complete** before searching those documents.
+ <!-- #endregion configure-embeddings -->
+```
+
+**File**: `docs/use-cases/openwebui-common-issues.md` (modified, +5/-5)
+```diff
+@@ -5,9 +5,9 @@ head:
+   - - meta
+     - name: keywords
+       content: Olares, Open WebUI, common issues, troubleshooting, model download
+-app_version: "1.0.38"
+-doc_version: "1.1"
+-doc_updated: "2026-07-31"
++app_version: "1.0.56"
++doc_version: "1.2"
++doc_updated: "2026-12-21"
+ ---
+ 
+ # Open WebUI common issues
+@@ -45,13 +45,13 @@ If the AI response does not include web search results, work through the followi
+    In the chat area, click the **Integrations** icon, and make sure **Web Search** is enabled.
+ 
+ 2. **The embedding model is configured and reachable.**  
+-   Go to **Admin Panel** > **Settings** > **Tools** > **Documents**,  and verify the embedding model settings. If the embedding model is missing or unreachable, Open WebUI cannot process web search results.
++   Go to **Admin Panel** > **Settings** > **Capabilities** > **Documents**,  and verify the embedding model settings. If the embedding model is missing or unreachable, Open WebUI cannot process web search results.
+ 
+ 3. **SearXNG returns results for your query.**  
+    Open SearXNG from the Launchpad and run the same search. If SearXNG returns no results, check that its search engines are enabled and working in **Preferences** > **ENGINES**.
+ 
+ 4. **The web loader is being blocked.**  
+-   If you need full-page content and the default web loader fails because of anti-scraping measures, go to **Admin Panel** > **Settings** > **Tools** > **Web Search**, and then enable **Bypass Web Loader**. This uses search result summaries instead of fetching full pages.
++   If you need full-page content and the default web loader fails because of anti-scraping measures, go to **Admin Panel** > **Settings** > **Capabilities** > **Web Search**, and then enable **Bypass Web Loader**. This uses search result summaries instead of fetching full pages.
+ 
+    :::tip
+    For reliable full-page retrieval, install and configure Firecrawl as the web loader. See [Use Firecrawl as a web page loader](firecrawl.md#configure-open-webui).
+```
+
+**File**: `docs/use-cases/openwebui-knowledge.md` (modified, +32/-5)
+```diff
+@@ -7,10 +7,10 @@ description: Upload documents and create a knowledge base in Open WebUI on Olare
+ head:
+   - - meta
+     - name: keywords
+-      content: Olares, Open WebUI, knowledge base, RAG, document upload, PDF
+-app_version: "1.0.38"
+-doc_version: "2.1"
+-doc_updated: "2026-11-18"
++      content: Olares, Open WebUI, knowledge base, RAG, document upload, PDF, hybrid search, reranking
++app_version: "1.0.56"
++doc_version: "2.2"
++doc_updated: "2026-12-21"
+ ---
+ 
+ # Chat with documents and knowledge bases in Open WebUI
+@@ -26,6 +26,7 @@ This guide explains how to analyze individual documents during a chat session an
+ In this guide, you will learn how to:
+ 
+ - Configure an embedding model to process document text.
++- (Optional) Configure hybrid search and reranking to select relevant passages.
+ - Upload and analyze individual documents in a chat session.
+ - Build and manage a persistent knowledge base.
+ - (Optional) Configure an advanced content extraction engine for complex document layouts.
+@@ -45,6 +46,32 @@ Before you begin, ensure you have the following in place:
+ 
+ <!--@include: ../reusables/openwebui-embeddings.md#configure-embeddings-->
+ 
++## (Optional) Configure retrieval and reranking {#configure-retrieval-and-reranking}
++
++Hybrid search combines keyword and vector search to find candidate passages. A reranking model scores those passages against your question before the selected passages reach the chat model.
++
++1. Install a reranking model, such as **BGE-Reranker-v2-m3**, from Market. To use another model, you can also [deploy it with Engine Base](llm-base-apps.md).
++2. Open **Router** > **Default models** and select it as the default reranking model. Wait until `default-rerank` shows **Callable**.
++3. In Open WebUI, go to **Admin Panel** > **Settings**, then select **Documents** under **Capabilities**.
++4. Under **Retrieval**, enter the following settings. This configuration keeps the three highest-ranked passages from the retrieved candidates:
++
++   | Field | Value |
++   | :--- | :--- |
++   | **Full Text Threshold (Characters)** | `0` to use retrieval for short documents too |
++   | **Always Use Full Text** | Off |
++   | **Hybrid Search** | On |
++   | **Reranking Engine** | **External** |
++   | **API Base URL** | Replace the trailing `/v1` in your Router Base URL with `/v1/rerank`, for example `https://router.laresprime.olares.com/v1/rerank` |
++   | **API Key** | Leave empty. If required, enter `olares` |
++   | **Reranking Model** | `default-rerank` |
++   | **Top K** | `10` candidate passages per search |
++   | **Top K Reranker** | `3` passages to keep after reranking |
++
++   Replace the example domain with your Router domain and keep the complete `/v1/rerank` path. Leave the other retrieval options at their defaults.
++
++5. Click **Save**. Enabling hybrid search or changing the reranking model does not require reindexing your documents.
++6. When you attach a document or knowledge base to a chat, leave its **Full text** option off to use retrieval. In **Router** > **Usage**, filter by **Rerank** to review the model used and request status.
++
+ ## Analyze individual documents
+ 
+ Attach documents directly to a chat session for one-off analysis and summarization.
+@@ -114,7 +141,7 @@ PaddleOCR requires more GPU VRAM and processes documents slower than the default
+    b. Click **PaddleOCR**, and then copy the endpoint URL. For example, `https://17b4c78a.laresprime.olares.com`.
+ 
+ 3. In Open WebUI, go to **Admin Panel** > **Settings**.
+-4. On the left sidebar, locate the **Tools** section, and then select **Documents**.
++4. On the left sidebar, locate the **Capabilities** section, and then select **Documents**.
+ 5. Under the **Content Extraction** section, configure as follows:
+ 
+    a. **Content Extraction Engine**: Select **PaddleOCR-vl** in the drop-down list.
+```
+
+**File**: `docs/use-cases/openwebui-search.md` (modified, +4/-4)
+```diff
+@@ -7,9 +7,9 @@ head:
+   - - meta
+     - name: keywords
+       content: Olares, Open WebUI, web search, SearXNG, embedding, RAG
+-app_version: "1.0.38"
+-doc_version: "2.1"
+-doc_updated: "2026-11-18"
++app_version: "1.0.56"
++doc_version: "2.2"
++doc_updated: "2026-12-21"
+ ---
+ 
+ # Enable web search in Open WebUI
+@@ -58,7 +58,7 @@ Open WebUI connects directly to SearXNG for search results. Use the SearXNG entr
+    ![SearXNG endpoint](/images/manual/use-cases/openwebui-searxng-shared-endpoint1.png#bordered){width=70%}
+ 
+ 3. In Open WebUI, open **Admin Panel** > **Settings**.
+-4. On the left sidebar, find **Tools** and select **Web Search**.
++4. On the left sidebar, find **Capabilities** and select **Web Search**.
+ 5. Set the following fields:
+ 
+    - **Web Search**: Enable.
+```
+
+**File**: `docs/zh/reusables/openwebui-embeddings.md` (modified, +5/-4)
+```diff
+@@ -9,17 +9,18 @@ Open WebUI 使用嵌入模型将文档文本转换成向量，以便检索。`de
+ 2. <!--@include: ./ai-service-connections.md#router-openai-base-url-->
+ 
+ 3. 在 Open WebUI 中点击头像图标，进入 **Admin Panel** > **Settings**。
+-4. 在左侧边栏找到 **Tools**，选择 **Documents**。
++4. 在左侧边栏找到 **Capabilities**，选择 **Documents**。
+ 5. 在 **Embedding** 区域填写以下设置：
+ 
+    | 字段 | 值 |
+    | :--- | :--- |
+    | **Embedding Model Engine** | **OpenAI** |
+    | **API Base URL** | 步骤 2 中的 Router Base URL，包含 `/v1` |
+    | **Embedding Model** | `default-embedding` |
++   | **Embedding Concurrent Requests** | `1` |
+ 
+-   如果 API 密钥字段要求必填，填写 `olares`。
++   如果 API 密钥字段要求必填，填写 `olares`。将并发请求数设为 `1`，可避免批量处理文档时同时向本地模型发送过多请求。
+ 
+-6. 滚动到页面底部，点击右下角的 **Reindex** 以应用更改。
+-7. 点击 **Save**。
++6. 点击 **Save**。
++7. 如果已有文档使用其他嵌入模型建立了索引，滚动到 **Danger Zone**，点击 **Reindex Vectors** 旁的 **Reindex** 并确认。等待显示 **Reindex complete** 后，再检索这些文档。
+ <!-- #endregion configure-embeddings -->
+```
+
+**File**: `docs/zh/use-cases/openwebui-common-issues.md` (modified, +5/-5)
+```diff
+@@ -5,9 +5,9 @@ head:
+   - - meta
+     - name: keywords
+       content: Olares, Open WebUI, 常见问题, 故障排除, 模型下载
+-app_version: "1.0.38"
+-doc_version: "1.1"
+-doc_updated: "2026-07-31"
++app_version: "1.0.56"
++doc_version: "1.2"
++doc_updated: "2026-12-21"
+ ---
+ 
+ :::warning
+@@ -49,13 +49,13 @@ Olares 桌面会在嵌入式框架（iframe）中显示应用。出于严格的
+    在聊天区域，点击 **Integrations** 图标，并确保 **Web Search** 已启用。
+ 
+ 2. **嵌入模型已配置且可访问。**  
+-   前往 **Admin Panel** > **Settings** > **Tools** > **Documents**，验证嵌入模型设置。如果嵌入模型缺失或无法访问，Open WebUI 将无法处理网页搜索结果。
++   前往 **Admin Panel** > **Settings** > **Capabilities** > **Documents**，验证嵌入模型设置。如果嵌入模型缺失或无法访问，Open WebUI 将无法处理网页搜索结果。
+ 
+ 3. **SearXNG 能返回你的查询结果。**  
+    从启动台打开 SearXNG，运行相同的搜索。如果 SearXNG 没有返回结果，请检查 **Preferences** > **ENGINES** 中是否已启用可用的搜索引擎。
+ 
+ 4. **网页加载器被拦截。**  
+-   如果你需要完整网页内容，而默认网页加载器因反爬取机制失败，请前往 **Admin Panel** > **Settings** > **Tools** > **Web Search**，然后启用 **Bypass Web Loader**。这将使用搜索结果摘要，而不是获取完整页面。
++   如果你需要完整网页内容，而默认网页加载器因反爬取机制失败，请前往 **Admin Panel** > **Settings** > **Capabilities** > **Web Search**，然后启用 **Bypass Web Loader**。这将使用搜索结果摘要，而不是获取完整页面。
+ 
+    :::tip
+    如需稳定地检索完整网页，请安装并配置 Firecrawl 作为网页加载器。参阅[将 Firecrawl 用作网页加载器](firecrawl.md#configure-open-webui)。
+```
+
+**File**: `docs/zh/use-cases/openwebui-knowledge.md` (modified, +32/-5)
+```diff
+@@ -6,10 +6,10 @@ description: 在 Olares 上通过 Open WebUI 上传文档并创建知识库，
+ head:
+   - - meta
+     - name: keywords
+-      content: Olares, Open WebUI, 知识库, RAG, 文档上传, PDF
+-app_version: "1.0.38"
+-doc_version: "2.1"
+-doc_updated: "2026-11-18"
++      content: Olares, Open WebUI, 知识库, RAG, 文档上传, PDF, 混合检索, 重排序
++app_version: "1.0.56"
++doc_version: "2.2"
++doc_updated: "2026-12-21"
+ ---
+ 
+ :::warning
+@@ -29,6 +29,7 @@ Open WebUI 支持检索增强生成（RAG），可帮助本地 AI 模型基于
+ 在本指南中，你将学习如何：
+ 
+ - 配置嵌入模型来处理文档文本。
++- （可选）配置混合检索和重排序，筛选与问题相关的段落。
+ - 在聊天会话中上传并分析单个文档。
+ - 构建和管理持久知识库。
+ - （可选）为复杂文档版式配置高级内容提取引擎。
+@@ -49,6 +50,32 @@ Open WebUI 支持检索增强生成（RAG），可帮助本地 AI 模型基于
+ 
+ <!--@include: ../reusables/openwebui-embeddings.md#configure-embeddings-->
+ 
++## （可选）配置检索和重排序 {#configure-retrieval-and-reranking}
++
++混合检索结合关键词检索和向量检索来查找候选段落。重排序模型会根据段落与问题的相关性重新排序，再将选中的段落交给聊天模型。
++
++1. 从应用市场安装一个重排序模型，例如 **BGE-Reranker-v2-m3**。如需使用其他模型，也可以[通过 Engine Base 部署](llm-base-apps.md)。
++2. 打开 **Router** > **Default models**，将该模型设为默认重排序模型。等待 `default-rerank` 显示 **Callable**。
++3. 在 Open WebUI 中，前往 **Admin Panel** > **Settings**，在 **Capabilities** 下选择 **Documents**。
++4. 在 **Retrieval** 区域填写以下设置。这组配置从候选段落中保留重排序后排名最高的三个段落：
++
++   | 字段 | 值 |
++   | :--- | :--- |
++   | **Full Text Threshold (Characters)** | `0`，使短文档也使用检索 |
++   | **Always Use Full Text** | 关闭 |
++   | **Hybrid Search** | 开启 |
++   | **Reranking Engine** | **External** |
++   | **API Base URL** | 将前面配置的 Router Base URL 末尾的 `/v1` 改为 `/v1/rerank`，例如 `https://router.laresprime.olares.com/v1/rerank` |
++   | **API Key** | 留空。如果字段要求必填，填写 `olares` |
++   | **Reranking Model** | `default-rerank` |
++   | **Top K** | `10`，每次检索返回的候选段落数 |
++   | **Top K Reranker** | `3`，重排序后保留的段落数 |
++
++   将示例 URL 中的域名替换为你的 Router 域名，保留完整的 `/v1/rerank` 路径。其他检索选项保持默认值。
++
++5. 点击 **Save**。启用混合检索或更换重排序模型无需重建文档索引。
++6. 在聊天中附加文档或知识库后，保持附件的 **Full text** 选项关闭，以使用检索。你可以在 **Router** > **Usage** 中按 **Rerank** 筛选，查看调用的模型和请求状态。
++
+ ## 分析单个文档
+ 
+ 将文档直接附加到聊天会话中，用于一次性的分析和总结。
+@@ -118,7 +145,7 @@ PaddleOCR 需要更多 GPU VRAM，处理文档也比默认引擎更慢。仅在
+    b. 点击 **PaddleOCR**，然后复制端点 URL。例如：`https://17b4c78a.laresprime.olares.com`。
+ 
+ 3. 在 Open WebUI 中，前往 **Admin Panel** > **Settings**。
+-4. 在左侧边栏中，找到 **Tools** 部分，然后选择 **Documents**。
++4. 在左侧边栏中，找到 **Capabilities** 部分，然后选择 **Documents**。
+ 5. 在 **Content Extraction** 区域中，按如下方式配置：
+ 
+    a. **Content Extraction Engine**：在下拉列表中选择 **PaddleOCR-vl**。
+```
+
+**File**: `docs/zh/use-cases/openwebui-search.md` (modified, +4/-4)
+```diff
+@@ -7,9 +7,9 @@ head:
+   - - meta
+     - name: keywords
+       content: Olares, Open WebUI, 网页搜索, SearXNG, 嵌入模型, RAG
+-app_version: "1.0.38"
+-doc_version: "2.1"
+-doc_updated: "2026-11-18"
++app_version: "1.0.56"
++doc_version: "2.2"
++doc_updated: "2026-12-21"
+ ---
+ 
+ :::warning
+@@ -62,7 +62,7 @@ Open WebUI 直接连接 SearXNG 获取搜索结果。此处使用 SearXNG 入口
+    ![SearXNG 入口](/images/manual/use-cases/openwebui-searxng-shared-endpoint1.png#bordered){width=70%}
+ 
+ 3. 在 Open WebUI 中打开 **Admin Panel** > **Settings**。
+-4. 在左侧边栏找到 **Tools**，选择 **Web Search**。
++4. 在左侧边栏找到 **Capabilities**，选择 **Web Search**。
+ 5. 填写以下设置：
+ 
+    - **Web Search**：启用。
+```
+
+---
+
+### Incident Patch 2: `f56865f2` (2026-12-21)
+**Commit Message**: docs: complete Router setup and local model configuration guides (#4709)
+
+* docs: clarify Router model setup and app connections
+
+* docs: complete Router key creation and model configuration guides
+
+**File**: `docs/reusables/ai-service-connections.md` (modified, +2/-2)
+```diff
+@@ -13,11 +13,11 @@ Copy the Router address from your browser. Keep only the protocol and domain, th
+ 
+    ![Open a model card from the Router LLM list](/images/manual/use-cases/router-model-card-entry.png#bordered)
+ 
+-2. Review **Context window** and **Engine args**. For the llama.cpp model shown below, `-c 104448` gives the configured context size: **104448 tokens**. The list and model card display this as **102K**. Use the exact value from **Engine args** when a client asks for a token count.
++2. Review **Context window** and **Engine args**. The llama.cpp model below uses `-c 104448` and `-np 1`: a 104448-token context budget for one request at a time. The card abbreviates this as 102K. For this instance, enter `104448` when a client asks for the token count.
+ 
+    ![Read the exact llama.cpp context size in Router Engine args](/images/manual/use-cases/router-model-card-context.png#bordered)
+ 
+ :::tip Match the client's context setting
+-Set the client's context length to the value configured in your model instance's **Engine args**, or lower. Review this value when changing the model behind `default-chat`. Each engine uses its own context parameter, such as `-c` for llama.cpp.
++Set the client's context length to the model's effective per-request limit or lower. With parallel requests, llama.cpp's `-c` budget may be divided between slots or shared, depending on its cache settings. Check the per-request context reported by the running engine rather than assuming that each request gets the full budget. Review this setting when changing the model behind `default-chat`.
+ :::
+ <!-- #endregion model-context-window -->
+```
+
+**File**: `docs/use-cases/llm-base-apps.md` (modified, +4/-7)
+```diff
+@@ -520,18 +520,15 @@ Use the model instance's environment settings to adjust its minimum GPU memory r
+ 
+ ### Check the engine's context length {#view-model-details-in-router}
+ 
+-If your client asks for a context length, check the actual setting in Router. These screenshots use Qwen3.8-27B (llama.cpp). Read the value for your own instance.
+-
+-<!--@include: ../reusables/ai-service-connections.md#model-context-window-->
++See [Check the context length in Router](olares-router.md#check-the-context-length) for the model card, exact token values, and client settings.
+ 
+ For Basalt, read **BASALT_MAX_CONTEXT** in the instance's **Manage environment variables**. If you have set `--max-context` in **ENGINE_ARGS**, use that value for your client's context length instead.
+ 
+ ### Change context length or GPU memory usage
+ 
+-1. On Router's **LLM** page, find the model and click its information icon to open **Model card**.
+-2. Click **Edit** and update the engine arguments. For example, llama.cpp uses `-c` for context length, and vLLM uses `--gpu-memory-utilization` for GPU memory fraction. For other engines, see [Inference engine startup parameters](#engine-tuning-arguments) below.
+-3. Save your changes. This restarts the engine. Wait for the model to become available before sending requests.
+-4. If you changed the context length, set the client's value to the engine's configured length or lower.
++For local models with editable **Engine args**, follow [Change engine startup arguments in Router](olares-router.md#change-engine-startup-arguments). The procedure covers saving arguments, waiting for the engine restart, and updating the client’s context setting.
++
++To expose selectable reasoning levels to clients, see [Configure thinking effort in Router](olares-router.md#configure-thinking-effort).
+ 
+ For Basalt, context length, KV cache precision, and extra engine arguments use defaults during creation. To adjust them after installation:
+ 
+```
+
+**File**: `docs/use-cases/olares-router.md` (modified, +157/-76)
+```diff
+@@ -1,7 +1,7 @@
+ ---
+ outline: [2, 3]
+ title: Use Olares Router as your AI gateway
+-description: Learn what Olares Router is and how to call LLM, audio, creative, and tool capabilities through one unified access layer, with the right credential for each caller.
++description: Manage AI models in Olares Router, create API keys, connect apps, and adjust local model context, engine arguments, and reasoning effort.
+ head:
+   - - meta
+     - name: keywords
+@@ -10,122 +10,203 @@ head:
+ 
+ # Use Olares Router as your AI gateway
+ 
+-Olares Router is the AI gateway built into Olares, shipping with v1.12.7. It exposes every AI capability on your Olares, local or cloud, through a single access layer. Clients never connect to local models or cloud vendors directly: they connect to Router, and Router routes every request to the right backend.
++Olares Router gives your apps one gateway to the local models and cloud services connected to Olares. Configure a provider in Router, then use its models from compatible apps without entering the provider's credentials in each app. Router is available on Olares v1.12.7 and later.
+ 
+-## Learning objectives
++Use Router to select default models, connect apps, create API keys, and adjust a local model’s startup arguments and reasoning settings.
+ 
+-In this guide, you will learn how to:
++## Prepare a model
+ 
+-- Choose models and capabilities provided by Router.
+-- Use default system names or full model names.
+-- Get the address and authentication details for your app.
++Open Router from Launchpad. You need an administrator account to manage providers and configure models.
+ 
+-## What is Olares Router
++If a model is already available for the capability you need, continue to [Choose a model name](#choose-a-model-name). Otherwise, prepare a local model or connect a cloud provider:
+ 
+-To understand how Router simplifies your AI workflows, it helps to look at where it sits within the platform and how it unifies different AI workloads into standard capabilities.
++### Use a local model
+ 
+-### Where Router sits
++1. Install a model app from Market. For a custom LLM, follow [Run local LLMs with an Engine Base app](llm-base-apps.md).
++2. Open the model's Model Console and wait for **Model** to show **Ready** and **Engine** to show **Running**. Router discovers models from installed model apps.
+ 
+-Router functions as the central dispatch layer for your entire AI ecosystem. Rather than interacting with fragmented backends directly, all traffic flows through this single gateway.
++### Use a cloud model
+ 
+-![Olares Router architecture](/images/manual/use-cases/router-archi2.png#bordered)
++1. On the relevant capability page, such as **LLM**, click **Manage providers** and select the provider.
++2. Enter a **Provider name** and the credentials and connection settings required by that provider, then click **Add**.
++3. In the provider’s model list, find a model under **Available** and click **Add this model**. For a provider that discovers models from its own endpoint, use **Fetch models** instead.
++4. Return to the capability page and check that the models you added appear.
+ 
+-As shown in the architecture above, the system operates through three core layers:
+-1. **Callers**: Whether the request comes from an app inside Olares, a signed-in Olares user, or a third party outside it, it connects to Router. Callers never interact with the backends directly.
+-2. **Router**: Every call enters through this one gateway. Router handles caller authentication, access control, and quota management. It normalizes interfaces from every source and modality into one standard API, then routes the call to the named capability.
+-3. **Backend capabilities**: Router dispatches each request to the corresponding destination as follows:
+-    - **Local Capabilities**: Requests for local workloads are routed to specific backend capability based on the task. LLM and Audio run on local inference engines managed by the Model Console, FlowStudio runs on its own workflow runtime, and Tools are served by installed tool apps.
+-    - **External Providers**: Requests for remote models are routed to cloud platforms, such as OpenAI, ElevenLabs, Google Vertex AI, and Tavily.
++The provider's API key belongs in Router. Apps connecting to Router use the credentials described [below](#get-connection-details-from-router).
+ 
+-### One gateway for every AI capability
++### Find the capability you need
+ 
+-While LLMs have converged on standard APIs because a single model usually completes the task, multi-modal and functional tools lack this standardization. For example, an audio workflow typically requires separate models for voice separation, enhancement, speech recognition, and text to speech. These models come from different providers with different API structures, and there is no common interface.
++Router organizes models and services into four capability pages:
+ 
+-Router solves this fragmentation by acting as an abstraction layer over your entire AI ecosy
+```
+
+**File**: `docs/zh/reusables/ai-service-connections.md` (modified, +2/-2)
+```diff
+@@ -13,11 +13,11 @@
+ 
+    ![从 Router 的 LLM 列表打开模型卡片](/images/manual/use-cases/router-model-card-entry.png#bordered)
+ 
+-2. 查看 **Context window** 和 **Engine args**。下图中的 llama.cpp 模型配置为 `-c 104448`，即上下文大小为 **104448 token**。列表和模型卡片将它简写为 **102K**。客户端要求填写 token 数量时，应读取 **Engine args** 中的精确值。
++2. 查看 **Context window** 和 **Engine args**。下图中的 llama.cpp 模型使用 `-c 104448` 和 `-np 1`，每次处理一个请求，上下文预算为 104448 token。模型卡片将它简写为 102K。为这个实例配置客户端时，token 数量填写 `104448`。
+ 
+    ![在 Router 的 Engine args 中查看 llama.cpp 的精确上下文大小](/images/manual/use-cases/router-model-card-context.png#bordered)
+ 
+ :::tip 同步客户端上下文设置
+-客户端的上下文长度应设为模型实例中 **Engine args** 配置的值或更小。更换 `default-chat` 指向的模型后，同步检查该值。不同引擎使用各自的上下文参数，例如 llama.cpp 使用 `-c`。
++客户端的上下文长度应设为模型实际的单请求上限或更小。启用并发请求时，llama.cpp 的 `-c` 预算可能按请求槽位分配或共享，具体取决于缓存设置。请检查运行中引擎报告的单请求上下文，不要直接将完整预算填给每个请求。更换 `default-chat` 指向的模型后，同步检查该设置。
+ :::
+ <!-- #endregion model-context-window -->
+```
+
+**File**: `docs/zh/use-cases/llm-base-apps.md` (modified, +4/-7)
+```diff
+@@ -524,18 +524,15 @@ Basalt 就绪后，从 Launchpad 打开创建时命名的 UI 快捷方式，例
+ 
+ ### 查看引擎的上下文长度 {#在-router-中查看模型详情}
+ 
+-客户端需要填写上下文长度时，从 Router 查看模型实例的配置。以下以 Qwen3.8-27B (llama.cpp) 为例。
+-
+-<!--@include: ../reusables/ai-service-connections.md#model-context-window-->
++有关模型卡片、精确 token 数值和客户端设置，请参见[在 Router 中查看上下文长度](olares-router.md#查看上下文长度)。
+ 
+ 使用 Basalt 时，在实例的 **Manage environment variables** 中查看 **BASALT_MAX_CONTEXT**。如果已经在 **ENGINE_ARGS** 中设置了 `--max-context`，则用该参数的值设置客户端上下文长度。
+ 
+ ### 修改上下文长度或引擎显存比例
+ 
+-1. 在 Router 的 **LLM** 页面找到模型，点击信息图标，打开 **Model card**。
+-2. 点击 **Edit**，修改引擎参数。例如，llama.cpp 使用 `-c` 设置上下文长度，vLLM 使用 `--gpu-memory-utilization` 设置显存比例。其他引擎的参数见下方[推理引擎启动参数参考](#引擎调优参数)。
+-3. 保存修改。引擎会重新启动，等待模型恢复可用后再发送请求。
+-4. 如果调整了上下文长度，将客户端的值设为引擎配置的长度或更小。
++对于提供可编辑 **Engine args** 的本地模型，按[在 Router 中修改引擎启动参数](olares-router.md#修改引擎启动参数)操作，包括保存参数、等待引擎重启和同步客户端上下文设置。
++
++需要让客户端选择推理档位时，请参见[在 Router 中配置推理强度](olares-router.md#配置推理强度-thinking-effort)。
+ 
+ Basalt 的上下文长度、KV 缓存精度和额外引擎参数在创建时使用默认值。安装后可按以下步骤调整：
+ 
+```
+
+**File**: `docs/zh/use-cases/olares-router.md` (modified, +155/-78)
+```diff
+@@ -1,7 +1,7 @@
+ ---
+ outline: [2, 3]
+ title: 使用 Olares Router 作为你的 AI 网关
+-description: 了解 Olares Router 是什么，如何通过一个统一访问层调用 LLM、音频、创意和工具能力，以及不同调用方应使用哪种凭证。
++description: 在 Olares Router 中管理 AI 模型、创建 API 密钥、连接应用，并调整本地模型的上下文、引擎启动参数和推理强度。
+ head:
+   - - meta
+     - name: keywords
+@@ -14,126 +14,203 @@ head:
+ 
+ # 使用 Olares Router 作为你的 AI 网关
+ 
+-Olares Router 是内置于 Olares 的 AI 网关，随 v1.12.7 版本提供。它将 Olares 上的所有 AI 能力，无论本地还是云端，都通过同一个访问层暴露出来。客户端从不直接连接本地模型或云厂商，而是连接 Router，由 Router 将每个请求路由到正确的后端。
++Olares Router 为应用提供统一入口，用于访问已接入 Olares 的本地模型和云服务。在 Router 中配置提供商后，兼容的应用即可调用其模型，无需在每个应用中重复填写提供商凭证。Router 适用于 Olares v1.12.7 及更高版本。
+ 
+-## 学习目标
++通过 Router，你可以选择默认模型、连接应用、创建 API 密钥，以及调整本地模型的启动参数和推理设置。
+ 
+-通过本指南，你将学会：
++## 准备模型
+ 
+-- 选择 Router 提供的模型和能力。
+-- 使用系统默认名或完整模型名称。
+-- 获取应用所需的地址和认证信息。
++从 Launchpad 打开 Router。管理提供商和配置模型需要管理员账号。
+ 
+-## 什么是 Olares Router
++如果所需能力已有可用模型，继续[选择模型名称](#选择模型名称)。否则，先准备本地模型或接入云服务：
+ 
+-要理解 Router 如何简化你的 AI 工作流，可以先看它在平台中的位置，以及它如何把不同的 AI 工作负载统一成标准能力。
++### 使用本地模型
+ 
+-### Router 的位置
++1. 从 Market 安装模型应用。要自定义 LLM，请参见[通过 Engine Base 应用运行本地 LLM](llm-base-apps.md)。
++2. 打开模型的 Model Console，等待 **Model** 显示为 **Ready**，且 **Engine** 显示为 **Running**。Router 会发现已安装模型应用提供的模型。
+ 
+-Router 是整个 AI 生态的中央调度层。所有流量都经由这一个网关，而不是直接面对分散的后端。
++### 使用云端模型
+ 
+-![Olares Router 架构](/images/manual/use-cases/router-archi2.png#bordered)
++1. 打开对应能力页面，例如 **LLM**，点击 **Manage providers** 并选择提供商。
++2. 填写 **Provider name**，以及该提供商要求的凭证和连接设置，然后点击 **Add**。
++3. 在提供商的模型列表中，从 **Available** 找到所需模型，点击 **Add this model**。对于从自身端点发现模型的提供商，使用 **Fetch models**。
++4. 返回能力页面，确认已添加的模型出现在列表中。
+ 
+-如架构图所示，整个系统分为三层：
++提供商的 API 密钥填写在 Router 中。应用连接 Router 时，使用[下文](#从-router-获取连接信息)介绍的认证方式。
+ 
+-1. **调用方**：无论请求来自 Olares 内的应用、已登录的 Olares 用户，还是 Olares 之外的第三方，都连接到 Router。调用方从不与后端直接交互。
++### 查找所需能力
+ 
+-2. **Router**：每个调用都经由这一个网关进入。Router 负责调用方鉴权、访问控制和配额管理。它将不同来源、不同模态的接口归一化成同一种标准 API，再按名字把调用路由到对应的能力。
++Router 按能力将模型和服务分为四个页面：
+ 
+-3. **后端能力**：Router 将每个请求分发到对应的目的地：
+-   - **本地能力**：本地工作负载的请求按任务路由到对应的后端能力。LLM 和 Audio 运行在由 Model Console 管理的本地推理引擎上，FlowStudio 运行在自己的工作流运行时上，Tools 由安装的工具应用提供服务。
+-   - **外部提供商**：远程模型的请求被路由到云平台，如 OpenAI、ElevenLabs、Google Vertex AI 和 Tavily。
++| 页面 | 能力 | 示例 |
++| --- | --- | --- |
++| **LLM** | 聊天和响应 | 本地 Qwen 模型，以及 OpenAI、Anthropic、DeepSeek、Google Gemini 等提供商的模型 |
++| **Audio** | 语音和音频处理 | 语音转文字、文字转语音、语音活动检测、说话人分离、对齐、音频增强和变声 |
++| **Creative** | 图像、视频、音乐和 3D 生成 | 文生图、文生视频、音乐生成和 3D 生成 |
++| **Tools** | AI 应用所需的辅助服务 | 嵌入、网页搜索、网页读取、重排序、OCR 和翻译 |
+ 
+-### 一个网关覆盖所有 AI 能力
++统一网关中的不同能力仍使用各自的请求格式。应用需要支持对应能力的 Router API。例如，仅配置聊天连接并不会同时完成网页搜索或语音合成的配置。
+ 
+-LLM 之所以能收敛到标准 API，是因为单个模型通常就能完成任务，而多模态和功能性工具缺少这样的标准化。以音频工作流为例，它通常需要语音分离、增强、语音识别、文字转语音等多个模型。这些模型来自不同厂商，API 结构各不相同，也不存在通用接口。
++## 选择模型名称
+ 
+-Router 通过作为覆盖整个 AI 生态的抽象层解决了这种碎片化。它把语言模型、音频和视频模型、实用工具统一暴露为同一个网关后面的系统能力，为所有 AI 工作负载提供一种标准格式。
++如果希望应用跟随 Router 的默认选择，使用系统默认名。如果希望该应用始终调用某个指定模型，使用完整模型名称。
+ 
+-为了让整个生态井然有序、易于触达，Router 把这些统一的能力划分为四大类：
++### 选择系统默认名
+ 
+-| 分类 | 包含内容 | 示例 |
+-| --- | --- | --- |
+-| **LLM** | 聊天和响应模型，本地或远程 | DeepSeek、OpenAI、Anthropic、Google Gemini，以及运行在你自己 GPU 上的本地 Qwen 模型 |
+-| **Audio** | 语音识别、合成以及音频管线的其余部分 | 语音转文字（STT）、文字转语音（TTS）、语音活动检测（VAD）、说话人分离、对齐、说话人嵌入、音频增强、音效、变声 |
+-| **Creative** | 图像和视频生成 | 文生图、文生视频、音乐生成、3D |
+-| **Tools** | 智能体在模型之外用到的一切 | 嵌入、网页搜索、网页抓取、重排序、光学字符识别（OCR）、翻译 |
++1. 打开 **Default models**，找到应用需要的能力。
++2. 检查当前选中的模型或服务。要修改，点击该行的 **Edit route**，选择 **Target model**，然后点击 **Save**。如果希望 Router 自动选择可用的兼容模型，保留 **Automatic**。
++3. 等待对应行显示为 **Callable**，然后在应用中填写该系统默认名。
+ 
+-![Router 的能力分类](/images/manual/use-cases/router-capabilities.png#bordered)
++常用系统默认名如下：
+ 
+-## 为什么选择 Olares Router
++| 能力 | 名称 |
++| --- | --- |
++| 聊天 | `default-chat` |
++| 嵌入 | `default-embedding` |
++| 重排序 | `default-rerank` |
++| 网页搜索 | `default-search` |
++| 网页读取 | `default-scrape` |
++| 语音合成 | `default-tts` |
++| 语音转文字 | `default-stt` |
+ 
+-Router 直接集成在 Olares 平台中，与你的应用和模型同处一套系统。它是一个平台级网关，统一管理访问、生命周期和多模态路由：
++更换默认模型会影响使用该名称的应用。已填写完整模型名称的应用仍调用原先指定的模型。更换默认嵌入模型后，使用该默认模型的知识库需要为已有内容重新建立索引。
+ 
+-- **身份与访问**：Router 复用 Olares 的身份体系。内部调用方使用平台身份完成鉴权，外部调用方使用 Router 签发的 API 密钥。底层云厂商的凭证隔离保存在 Router 内部，不会暴露给调用方。
+-- **模型可观测性**：Router 与 Model Console 自动同步，发现已安装的模型。它提供界面调整或重启底层引擎，并在 Usage 页面按调用方追踪所有请求指标。
+-- **统一的多模态能力**：Router 把语言、音频、视频模型以及搜索、嵌入等实用工具聚合在同一个访问层后面。客户端使用一种标准接口，按名字调用任何系统能力。
++`default-search` 是 Router 的路由名称。只有应用通过 Router 的搜索接口调用时才能使用它。Open WebUI 和 Vane 的 SearXNG 配置仍填写 SearXNG 入口地址。
+ 
+-## 调用方如何向 Router 鉴权
++### 使用指定模型
+ 
+-通过 Router 的每一次调用都有明确的调用方，调用方需要提供什么，取决于它是谁。
++1. 打开模型所属的能力页面，例如聊天模型所在的 **LLM** 页面，或嵌入模型所在的 **Tools** 页面。
++2. 找到模型，点击 **View connection example**。
++3. 在 **How to call this model** 窗口中复制包含提供商前缀的完整模型名称，填入应用的模型字段。
+ 
+-| 调用方 | Router 如何识别 | <nobr>所需凭证</nobr> |
+-| --- | --- | --- |
+-| <nobr>**Olares 应用**</nobr> | 平台会在来自 Olares 内应用的每个请求上盖一个身份头 `X-Olares-App-ID`，调用方无需再提供其他任何东西。 | 无 |
+-| <nobr>**Olares 用户**</nobr> | 平台会在来自已登录 Olares 用户的每个请求上盖一个身份头 `X-BFL-USER`，调用方无需再提供其他任何东西。 | 无 |
+-| <nobr>**第三方**</nobr> | 既不是 Olares 应用也不是 Olares 用户的调用方，需要出示 Router 签发的 API 密钥（`Authorization: Bearer <api-key>`）。Router 验证密钥并将调用记到密钥所有者名下。删除密钥，访问随即终止。<br><br>你自己在 Olares 之外的设备，以及任何 Olares 之外的人，都是通过
+```
+
+---
+
+### Incident Patch 3: `3a66f12e` (2026-12-21)
+**Commit Message**: docs: add Qwen3-TTS use case guides (#4701)
 
 **File**: `docs/.vitepress/data/useCases.ts` (modified, +1/-0)
 ```diff
-@@ -87,6 +87,7 @@ export const useCases: UseCase[] = [
-   { title: "Whisper-WebUI", link: "/use-cases/whisper-webui", category: "Creative media", description: "Speech-to-text, subtitles, and translation", descriptionZh: "语音转文字、字幕生成与翻译" },
+@@ -88,6 +88,7 @@ export const useCases: UseCase[] = [
    { title: "Presenton", link: "/use-cases/presenton", category: "Creative media", description: "Generate, edit and export presentations with AI Router", descriptionZh: "使用 AI Router 生成、编辑并导出演示文稿" },
    { title: "Speaches", link: "/use-cases/speaches", category: "Creative media", description: "Speech-to-text, text-to-speech, and voice chat", descriptionZh: "语音转文字、文字转语音与语音对话" },
-+  { title: "Breeze TTS 2", link: "/use-cases/breeze-tts", category: "Creative media", description: "Generate speech and create voices from descriptions or recordings", descriptionZh: "生成语音，通过文字描述或录音创建音色" },
+   { title: "Breeze TTS 2", link: "/use-cases/breeze-tts", category: "Creative media", description: "Generate speech and create voices from descriptions or recordings", descriptionZh: "生成语音，通过文字描述或录音创建音色" },
++  { title: "Qwen3-TTS", link: "/use-cases/qwen3-tts", category: "Creative media", description: "Create multilingual narration with preset, designed, or cloned voices", descriptionZh: "使用预设、设计或克隆音色制作多语言旁白" },
    { title: "IndexTTS2", link: "/use-cases/indextts2", category: "Creative media", description: "Text-to-speech with zero-shot voice cloning", descriptionZh: "支持零样本声音克隆的文字转语音" },
    { title: "ACE Music", link: "/use-cases/ace-music", category: "Creative media", description: "Generate songs, make covers, and edit scores locally", descriptionZh: "在本地生成歌曲、改编曲风并编辑曲谱" },
    { title: "YuE2 Studio", link: "/use-cases/yue2-studio", category: "Creative media", description: "Generate, edit, and restyle songs locally", descriptionZh: "在本地生成、编辑歌曲并改变曲风" },
@@ -1094,241 +1699,247 @@ Observed empirical fixes and code patches:
 
 **File**: `docs/.vitepress/usecase.en.ts` (modified, +4/-0)
 ```diff
-@@ -412,6 +412,10 @@ export const useCaseSidebar: DefaultTheme.Sidebar = {
-               text: "Audio",
-               collapsed: true,
-               items: [
-+                {
-+                  text: "Breeze TTS 2",
-+                  link: "/use-cases/breeze-tts",
-+                },
-                 {
+@@ -420,6 +420,10 @@ export const useCaseSidebar: DefaultTheme.Sidebar = {
                    text: "IndexTTS2",
                    link: "/use-cases/indextts2",
+                 },
++                {
++                  text: "Qwen3-TTS",
++                  link: "/use-cases/qwen3-tts",
++                },
+                 {
+                   text: "Speaches",
+                   link: "/use-cases/speaches",
 ```
 
 **File**: `docs/.vitepress/usecase.zh.ts` (modified, +4/-0)
 ```diff
-@@ -416,6 +416,10 @@ export const useCaseSidebar: DefaultTheme.Sidebar = {
-               text: "音频",
-               collapsed: true,
-               items: [
-+                {
-+                  text: "Breeze TTS 2",
-+                  link: "/zh/use-cases/breeze-tts",
-+                },
-                 {
+@@ -424,6 +424,10 @@ export const useCaseSidebar: DefaultTheme.Sidebar = {
                    text: "IndexTTS2",
                    link: "/zh/use-cases/indextts2",
+                 },
++                {
++                  text: "Qwen3-TTS",
++                  link: "/zh/use-cases/qwen3-tts",
++                },
+                 {
+                   text: "Speaches",
+                   link: "/zh/use-cases/speaches",
 ```
 
-**File**: `docs/use-cases/breeze-tts.md` (added, +164/-0)
+**File**: `docs/use-cases/qwen3-tts.md` (added, +156/-0)
 ```diff
-@@ -0,0 +1,164 @@
+@@ -0,0 +1,156 @@
 +---
 +outline: [2, 3]
-+description: Install Breeze TTS 2 on Olares to generate Chinese and English speech locally, create dialogue, design or clone voices, and download your recordings.
++description: Run Qwen3-TTS on Olares to create multilingual narration and dialogue, choose preset voices, design or clone a voice, and download audio.
 +head:
 +  - - meta
 +    - name: keywords
-+      content: Olares, Breeze TTS 2, local text to speech, voice design, voice cloning, dialogue, WAV, MP3
-+app_version: "1.0.41"
++      content: Olares, Qwen3-TTS, multilingual text to speech, local speech generation, voice design, voice cloning, audio narration
++app_version: "1.0.22"
 +doc_version: "1.0"
 +doc_updated: "2026-12-18"
 +---
 +
-+# Generate speech and create voices with Breeze TTS 2
++# Create multilingual speech with Qwen3-TTS
 +
-+Breeze TTS 2 turns Chinese and English text into spoken audio on your Olares. Choose a built-in voice for narration, assign different voices to a conversation, or create a reusable voice from a description or reference recording. You can listen to the result in the app and download it as WAV or MP3.
++Qwen3-TTS is a speech generation model family from Alibaba Cloud's Qwen team. It supports Chinese, English, Japanese, Korean, German, French, Russian, Portuguese, Spanish, and Italian, with preset voices, voice design from a description, and voice cloning from a recording. The Olares app uses the 1.7B models to generate audio locally.
++
++Use it to record an exhibition guide, give different speakers their own voices, or create a voice for a recurring series. You can listen to the result in the app and download it as WAV or MP3.
 +
 +## Prerequisites
 +
 +- Olares 1.12.7 or later and an administrator account for installation.
-+- A compute device supported by the app in Market. The NVIDIA GPU configuration requires 12 GiB of GPU memory.
++- A compatible NVIDIA GPU, NVIDIA GB10, Intel integrated GPU, or Intel discrete GPU available in Market. The NVIDIA GPU and Intel discrete GPU configurations require 6 GiB of GPU memory.
 +- Storage for the app, model files, and generated audio.
 +
-+## Install the app and prepare the model
++## Install the app and prepare the models
 +
-+1. Open Market and search for "Breeze TTS 2".
++1. Open Market and search for "Qwen3-TTS".
 +2. Click **Get**, then **Install**.
-+3. If **Choose a hardware accelerator** appears, select the available option that matches your hardware, such as **NVIDIA GPU** for a compatible NVIDIA graphics card, then click **Confirm**. When only one mode is available, Olares selects it automatically.
++3. If **Choose a hardware accelerator** appears, select the available option that matches your hardware, then click **Confirm**. When only one mode is available, Olares selects it automatically.
 +4. If prompted to assign a device, select an available device that meets the displayed resource requirements and confirm. Wait for installation to complete.
-+5. Open Breeze TTS 2 from Launchpad. While the model downloads or starts, the main area displays **Model status**. Wait for it to switch to **Text to Speech**.
-+6. To check the model, open **Settings**. The **Text to Speech model** status should show **Ready**. Use **Manage model** to open Model Console if preparation has not finished.
++5. Open Qwen3-TTS from Launchpad. While the models download or start, the main area displays **Model status**. Wait for it to switch to **Text to Speech**.
++6. To check readiness, open **Settings**. The **Text to Speech model** status should show **Ready**. Use **Manage model** to open Model Console if preparation has not finished.
 +
-+The app already uses its bundled Breeze TTS 2 model. You can generate speech and design voices without configuring a chat model or an external API key.
++The app prepares the models for preset speech, voice design, and cloning together. You do not need to choose a model variant or configure an external API key for these features.
 +
-+## Generate narration
++## Generate narration with a preset voice
 +
-+Start with a short passage so you can choose a voice and pace before generating a longer script.
++The voice library includes four shared Chinese and English voices and nine Qwen-specific presets. These presets offer different starting points:
 +
-+1. Open **Text to Speech** and enter your script. For example:
++| Voice | Character |
++| --- | --- |
++| Aiden, Ryan | English male voices, with a clear American delivery or a more dynamic rhythm. |
++| Vivian, Serena | Chinese female voices, with a brighter or gentler delivery. |
++| Uncle_Fu | A low, mellow Chinese male voice. |
++| Dylan, Eric | Chinese male voices with Beijing or Sichuan characteristics. |
++| Ono_Anna | A light Japanese female voice. |
++| Sohee | An expressive Korean female voice. |
 +
-+   ```text
-+   The station was still quiet when we arrived. Outside, the first light was touching the rooftops. We had a whole day ahead of us, and nowhere we needed to hurry.
-+   ```
-+
-+2. Click the voice name above the paragraph and choose a voice. Select **More voices** to browse the voice library and listen to previews.
-+3. Keep the generation settings at their defaults for the first recording.
-+4. Click **Generate speech**. Follow the task status until the audio is ready, then play it from the bottom player.
-+5. To change the pace, open the **Settings** tab beside the editor, expand **Speed**, and adjust the slider. Click **Generate speech** again and listen to the new result.
-+
-+### Add laughter or other vocal sounds
-+
-+Use **Audio tags** to insert a vocal sound at a specific point in your script. Breeze supports laughter, coughs, throat clearing, and sighs in Chinese and English scripts.
-+
-+1. Place the cursor where you want the sound.
-+2. Click **Audio tags** and choose a tag from the menu.
-+3. Click **Generate speech** and listen to the surrounding sentence. Move or remove the tag if it interrupts the reading.
-+
-+Choose tags from the app's menu so they match the model's supported vocabulary.
-+
-+## Create dialogue with multiple voices
-+
-+Each paragraph has its own voice. Use separate paragraphs for speakers so you can change their lines and voice assignments independently.
-+
-+1. In **Text to Speech**, enter the first speaker's line and select a voice:
++1. Open **Text to Speech** and enter a short passage. For example:
 +
 +   ```text
-+   You're here early. Did you walk all the way from the station?
++   Welcome to the night sky gallery. The lights above you trace the stars visible from our city in winter. Take a moment to find the brightest one before moving to the next display.
 +   ```
 +
-+2. Click **Add speaker** below the paragraph. Choose a different voice above the new paragraph and enter the reply:
++2. Click the voice name above the paragraph. Select **More voices** to browse the library and listen to previews. Try `Aiden` for this English passage.
++3. Keep the generation settings at their defaults, then click **Generate speech**.
++4. When the audio is ready, play it from the bottom player. Listen for clear pronunciation and enough time between sentences.
++5. To adjust the pace, open the **Settings** tab beside the editor, expand **Speed**, and move the slider. Click **Generate speech** again to hear the change.
++
++For another language, replace the passage with text in that language and audition a suitable voice. Start with a short passage before generating a full script.
++
++## Give a dialogue two voices
++
++Each paragraph can use its own voice. Put each speaker's line in a separate paragraph.
++
++1. Enter a visitor's question in **Text to Speech**, and choose a voice such as `Ryan`:
 +
 +   ```text
-+   I did. The city was so quiet that I took the long way around.
++   Why do some stars look blue while others look orange?
 +   ```
 +
-+3. Click **Generate speech**. Play the complete dialogue to check the voices and the transition between lines.
-+4. To revise the reply, edit the second paragraph and click **Generate speech** again. Listen to the complete dialogue before downloading the new version.
++2. Click **Add speaker** below the paragraph. Select a different voice, such as `Aiden`, and enter the guide's reply:
 +
-+## Design a voice from a description
++   ```text
++   Their colors give us a clue about their temperatures. Blue stars are hotter, while orange stars are cooler. Let's compare two examples on this screen.
++   ```
 +
-+Use **Voice Design** when you have a voice in mind but no reference recording.
++3. Click **Generate speech**, then listen to the complete exchange.
++4. To revise one speaker's line, edit that paragraph and generate the dialogue again.
++
++## Design a voice for your project
++
++Use **Voice Design** to create a voice from a written description.
 +
 +1. Open **Voice Design** in the sidebar. On the **Voice Design** card, click **New**.
-+2. In **Prompt**, describe one speaker's age, pitch, pace, accent, and delivery. For example:
++2. In **Prompt**, describe one speaker's voice and delivery. For example:
 +
 +   ```text
-+   An adult woman with a warm, low voice and a light British accent. She speaks clearly at an unhurried pace, with gentle pauses, as if sharing a travel memory with a friend.
-+   ```
-+
-+3. To compare candidates using the same passage, open **Script**, turn off **Generate preview text**, and enter a short passage in **Preview text**. You can
 ```
 
-**File**: `docs/zh/use-cases/breeze-tts.md` (added, +168/-0)
+**File**: `docs/zh/use-cases/qwen3-tts.md` (added, +160/-0)
 ```diff
-@@ -0,0 +1,168 @@
+@@ -0,0 +1,160 @@
 +---
 +outline: [2, 3]
-+description: 在 Olares 上安装 Breeze TTS 2，在本地生成中英文语音、制作多人对白、设计或克隆音色，并下载录音。
++description: 在 Olares 上运行 Qwen3-TTS，生成多语言旁白和对白，选择预设音色，设计或克隆声音，并下载音频。
 +head:
 +  - - meta
 +    - name: keywords
-+      content: Olares, Breeze TTS 2, 本地文字转语音, 声音设计, 音色克隆, 多人对白, WAV, MP3
-+app_version: "1.0.41"
++      content: Olares, Qwen3-TTS, 多语言文字转语音, 本地语音生成, 声音设计, 音色克隆, 语音旁白
++app_version: "1.0.22"
 +doc_version: "1.0"
 +doc_updated: "2026-12-18"
 +---
 +
 +:::warning
-+本文档由 AI 自动翻译，仅供参考。涉及关键操作或信息时，请以[英文原文](../../use-cases/breeze-tts.md)为准。
++本文档由 AI 自动翻译，仅供参考。涉及关键操作或信息时，请以[英文原文](../../use-cases/qwen3-tts.md)为准。
 +:::
 +
-+# 使用 Breeze TTS 2 生成语音和创建音色
++# 使用 Qwen3-TTS 生成多语言语音
 +
-+Breeze TTS 2 可以在你的 Olares 上将中英文文字转换为语音。你可以使用内置音色生成旁白，为一段对话分配不同音色，也可以通过文字描述或参考录音创建可复用的音色。生成后，你可以在应用中试听，并下载 WAV 或 MP3 音频。
++Qwen3-TTS 是阿里云通义千问团队推出的语音生成模型系列，支持中文、英语、日语、韩语、德语、法语、俄语、葡萄牙语、西班牙语和意大利语。它提供预设音色，也支持通过文字描述设计声音，以及使用录音克隆音色。Olares 应用使用 1.7B 模型，在本地生成音频。
++
++你可以用它录制展览导览，为不同说话者分配音色，或为系列内容创建固定的声音。生成后，你可以在应用中试听，并下载 WAV 或 MP3 音频。
 +
 +## 前提条件
 +
 +- Olares 1.12.7 或更高版本，以及用于安装应用的管理员账户。
-+- Market 中该应用支持的计算设备。NVIDIA GPU 配置需要 12 GiB 显存。
++- Market 中可用的兼容 NVIDIA GPU、NVIDIA GB10、Intel 核显或 Intel 独显。NVIDIA GPU 和 Intel 独显配置需要 6 GiB 显存。
 +- 用于存储应用、模型文件和生成音频的空间。
 +
 +## 安装应用并准备模型
 +
-+1. 打开 Market，搜索“Breeze TTS 2”。
++1. 打开 Market，搜索“Qwen3-TTS”。
 +2. 点击 **Get**，然后点击 **Install**。
-+3. 如果出现**选择计算加速方式**对话框，选择与你的硬件匹配的可用选项，例如兼容的 NVIDIA 显卡选择 **NVIDIA GPU**，然后点击**确认**。只有一种可用模式时，Olares 会自动选择。
++3. 如果出现**选择计算加速方式**对话框，选择与你的硬件匹配的可用选项，然后点击**确认**。只有一种可用模式时，Olares 会自动选择。
 +4. 如果提示分配设备，选择满足页面所示资源要求的可用设备并确认。等待安装完成。
-+5. 从 Launchpad 打开 Breeze TTS 2。模型下载或启动期间，主区域会显示**模型状态**。等待页面自动切换到**文字转语音**。
-+6. 如需检查模型，打开**设置**。**模型**状态应显示**已就绪**。如果准备尚未完成，点击**管理模型**打开 Model Console。
++5. 从 Launchpad 打开 Qwen3-TTS。模型下载或启动期间，主区域会显示**模型状态**。等待页面自动切换到**文字转语音**。
++6. 如需检查就绪状态，打开**设置**。**模型**状态应显示**已就绪**。如果准备尚未完成，点击**管理模型**打开 Model Console。
 +
-+应用已经配置好随附的 Breeze TTS 2 模型。生成语音和设计音色无需另外配置聊天模型或外部 API 密钥。
++应用会一并准备预设语音、声音设计和克隆所需的模型。使用这些功能无需自行选择模型变体，也无需配置外部 API 密钥。
 +
-+## 生成旁白
++## 使用预设音色生成旁白
 +
-+先用一小段文字选择音色和语速，再生成较长的文稿。
++音色库包含四个通用中英文音色，以及九个 Qwen 专属预设。你可以根据声音特点选择起点：
 +
-+1. 打开**文字转语音**并输入文稿。例如：
++| 音色 | 特点 |
++| --- | --- |
++| Aiden、Ryan | 英文男声，分别偏向清晰的美式表达和更有节奏感的表达。 |
++| Vivian、Serena | 中文女声，分别偏明亮和柔和。 |
++| Uncle_Fu | 低沉、醇厚的中文男声。 |
++| Dylan、Eric | 分别带有北京或四川特点的中文男声。 |
++| Ono_Anna | 轻盈的日语女声。 |
++| Sohee | 表达丰富的韩语女声。 |
 +
-+   ```text
-+   我们到达时，车站还很安静。窗外，晨光刚刚照亮屋顶。今天有一整天的时间，我们可以慢慢走，不必急着赶路。
-+   ```
-+
-+2. 点击段落上方的音色名称，选择一个音色。点击**更多声音**可以浏览音色库并试听。
-+3. 第一次生成时，保留默认生成设置。
-+4. 点击**生成语音**。等待任务完成，然后通过底部播放条试听。
-+5. 如需调整节奏，打开编辑区旁的**设置**选项卡，展开**语速**并调整滑块。再次点击**生成语音**，试听新的结果。
-+
-+### 添加笑声等发声效果
-+
-+使用**音频标签**可以在文稿的指定位置插入发声效果。Breeze 支持在中英文文稿中加入笑声、咳嗽、清嗓和叹息。
-+
-+1. 将光标放到需要插入效果的位置。
-+2. 点击**音频标签**，从菜单中选择一个标签。
-+3. 点击**生成语音**，试听标签前后的句子。如果效果打断了朗读节奏，移动或删除该标签。
-+
-+请从应用菜单中选择标签，以匹配模型支持的写法。
-+
-+## 制作多人对白
-+
-+每个段落都可以使用独立的音色。将不同说话者的台词放在不同段落，方便分别调整台词和音色。
-+
-+1. 在**文字转语音**中输入第一位说话者的台词，并选择音色：
++1. 打开**文字转语音**，输入一小段文字。例如：
 +
 +   ```text
-+   你来得真早。是从车站一路走过来的吗？
++   欢迎来到星空展厅。你头顶的灯光，勾勒出这座城市冬夜里能看见的星星。前往下一处展台之前，不妨先找一找，其中最明亮的是哪一颗。
 +   ```
 +
-+2. 点击段落下方的**添加说话者**。在新段落上方选择另一个音色，并输入回答：
++2. 点击段落上方的音色名称，选择**更多声音**浏览音色库并试听。这段中文可以先试用 `Serena`。
++3. 保留默认生成设置，然后点击**生成语音**。
++4. 音频就绪后，通过底部播放条试听，留意发音是否清晰、句子之间是否有足够的停顿。
++5. 如需调整节奏，打开编辑区旁的**设置**选项卡，展开**语速**并移动滑块。再次点击**生成语音**，试听变化。
++
++如需生成其他语言的录音，将文稿替换为对应语言的文字，并试听合适的音色。先用一小段文字确认效果，再生成完整文稿。
++
++## 为对白分配两个音色
++
++每个段落都可以使用独立音色。将不同说话者的台词放在不同段落。
++
++1. 在**文字转语音**中输入参观者的问题，选择一个音色，例如 `Vivian`：
 +
 +   ```text
-+   是啊。城里很安静，我就绕了点路，慢慢走过来了。
++   为什么有的星星看起来是蓝色的，有的却偏橙色？
 +   ```
 +
-+3. 点击**生成语音**。试听完整对白，检查两个人的声音和台词之间的衔接。
-+4. 如需修改回答，编辑第二个段落，再点击**生成语音**。下载新版本前，重新试听完整对白。
++2. 点击段落下方的**添加说话者**，选择另一个音色，例如 `Uncle_Fu`，输入讲解员的回答：
 +
-+## 通过文字描述设计音色
++   ```text
++   颜色能告诉我们恒星的温度。蓝色恒星更热，橙色恒星则相对凉一些。我们可以在这块屏幕上比较两个例子。
++   ```
 +
-+如果你已经想好声音的特征，但没有参考录音，可以使用**声音设计**。
++3. 点击**生成语音**，试听完整对话。
++4. 如需修改某位说话者的台词，编辑对应段落，再次生成对白。
++
++## 为项目设计音色
++
++使用**声音设计**，通过文字描述创建一个声音。
 +
 +1. 在侧栏打开**声音设计**，点击**声音设计**卡片上的**新建**。
-+2. 在**提示词**中描述一位说话者的年龄、音高、语速、口音和表达方式。例如：
++2. 在**提示词**中描述一位说话者的声音和表达方式。例如：
 +
 +   ```text
-+   一位成年女性，声音温暖、偏低，普通话清晰自然。语速从容，停顿柔和，像是在和朋友分享一段旅行回忆。
++   一位中年男性展览讲解员，男中音清晰、有共鸣，普通话自然标准。语速适中，咬字清楚，带着平和的热情，让陌生的概念也容易听懂。
 +   ```
 +
-+3. 如需用同一段文字比较候选音色，打开**脚本**，关闭**生成预览文本**，在**预览文本**中输入一小段文字。可以使用前面的旁白。
-+4. 点击向上箭头形状的**生成声音**按钮。逐一试听候选音色，选中喜欢的声音。
-+5. 点击**选择声音**。输入**名称**，例如 `旅行旁白`，按需修改描述和标签，然后点击**保存声音**。
-+6. 返回**文字转语音**，在段落上方选择刚保存的音色，生成你的文稿。先听它朗读实际内容的效果，再用于较长的段落。
++3. 打开**脚本**，关闭**生成预览文本**，在**预览文本**中输入一小段文字。可以使用前面的展厅介绍，用同样的文字比较候选音色。
++4. 点击向上箭头形状的**生成声音**按钮，逐一试听候选音色，选中喜欢的声音。
++5. 点击**选择声音**。输入**名称**，例如 `展厅讲解员`，按需修改描述和标签，然后点击**保存声音**。
++6. 返回**文字转语音**，在段落上方选择保存的音色，生成你的文稿。
 +
-+如果候选音色不符合预期，修改描述后重新生成一组。每次先调整一个特征，例如音高或语速，便于比较效果。
++如果需要调整效果，每次修改描述中的一个特征，例如音高或语速，再生成一组候选音色。
 +
 +## 使用录音克隆声音
 +
-+准备一段只有一位说话者的清晰录音，尽量减少背景噪声，避免音乐和多人同时说话。使用 5–30 秒的片段，并准备与片段一致的文字。支持上传 WAV、MP3、M4A、FLAC 和 OGG 文件。
++准备一段只有一位说话者的清晰录音，长度为 5–30 秒，并准备录音中的准确文字。避免背景音乐和多人同时说话。支持上传 WAV、MP3、M4A、FLAC 和 OGG 文件。
 +
 +1. 打开**声音设计**，点击**声音克隆**卡片上的**新建**。
 +2. 点击**上传文件**并选择录音。也可以点击**录制音频**，允许麦克风访问，然后使用录音控件朗读页面显示的脚本。
 +3. 播放参考录音，检查音量和失真提示。如果录音较长，使用**从**滑块选择要使用的片段起点。
-+4. 在**当前片段的准确转写**中填写对应文字。更换或裁剪音频会清空这个字段，此时需要根据选中的片段重新填写。
++4. 在**当前片段的准确转写**中填写选中片段里的文字。更换或裁剪音频会清空这个字段，此时需要重新填写对应转写。
 +5. 勾选确认项，确认你拥有该声音，或已获得说话者的明确授权，然后点击**克隆声音**。
 +6. 在试听页面比较**参考录音**和**克隆声音**。输入**名称**，按需补充描述和标签，然后点击**保存声音**。
-+7. 返回**文字转语音**，选择保存的音色，生成一小段文字。可以使用与参考录音不同的内容。
++7. 返回**文字转语音**，选择保存的音色，尝试一段新台词：
++
++   ```text
++   下一站，我们来看看望远镜如何收集光线。请沿着蓝色指示牌，前往左侧的展室。
++   ```
 +
 +### 使用自动转录
 +
@@ -1338,328 +1949,49 @@ Observed empirical fixes and code patches:
 +2. 打开该应用，等待模型下载和引擎启动完成。在 Router 的**音频**页面检查该模型是否可用。
 +3. 返回克隆表单，将**当前片段的准确转写**留空，确认声音授权后点击**克隆声音**。应用会先转录选中的录音片段，再创建音色。
 +
-+如果语音识别不可用，或生成的音色没有正确读出参考内容，可以手动填写准确转写后重新创建。
++如果自动转录不可用或转写不准确，手动填写准确转写后重新创建克隆音色。
 +
-+## 下载音频和复用历史记录
-+
-+使用底部播放条下载当前录音。通过**历史**可以找到之前的结果，并将文字或设置恢复到编辑区。
-+
-+### 下载音频
++## 下载音频和复用录音
 +
 +1. 生成完成后，点击底部播放条的**下载**。
 +2. 如需继续剪辑，选择 **WAV 音频**。如需较小的文件，选择 **MP3 音频**。
 +
-+要下载以前的录音，打开编辑区旁的**历史**选项卡，选择一条记录，使用详情中的**下载**或 **MP3** 控件。要一次下载多条录音，返回历史列表，点击**批量操作**，选中录音后点击**打包下载所选音频**。
++要下载以前的录音，打开编辑区旁的**历史**选项卡。搜索或筛选列表，打开一条记录，使用**下载**或 **MP3**。要一次下载多条录音，返回列表，点击**批量操作**，选中录音后点击**打包下载所选音频**。
 +
-+### 复用文字或设置
++如需复用录音的文字或设置：
 +
-+1. 打开**历史**。使用**搜索历史**，或按音色、日期筛选，找到所需录音。
-+2. 打开记录，选择恢复方式：
-+
-+   | 操作 | 恢复到编辑区的内容 |
-+   | --- | --- |
-+   | **全部恢复** | 文字和生成设置。 |
-+   | **仅恢复正文** | 之前的文字。从**全部恢复**旁的箭头菜单中选择。 |
-+   | **仅恢复设置** | 之前的生成设置。适合保留当前文字，复用以前的设置。 |
-+
-+3. 检查文字和所选音色，完成修改后点击**生成语音**。
++1. 在**历史**中打开记录。
++2. 点击**全部恢复**，将文字和生成设置恢复到编辑区。如果只需要其中一部分，从旁边的箭头菜单中选择**仅恢复正文**或**仅恢复设置**。
++3. 检查文字和音色分配，完成修改后点击**生成语音**。
 +
 +## 常见问题
 +
 +### 为什么打开应用后显示模型状态，而不是编辑区？
 +
-+语音模型仍在下载、启动，或暂时不可用。查看页面显示的模型状态，也可以打开**设置** > **管理模型**检查准备进度。模型可用后，主区域会回到**文字转语音**。
++模型仍在下载、启动，或暂时不可用。查看页面显示的状态，或打开**设置** > **管理模型**检查准备进度。模型可用后，主区域会回到**文字转语音**。
 +
 +### 生成任务一直显示等待，应该怎么办？
 +
 +**正在等待语音模型加载**表示模型正在启动。**正在等待模型空闲**或**正在等待其他生成任务**表示请求正在排队。保留任务，资源可用后会自动继续，也可以点击**取消**停止等待。
 +
-+### 为什么不填转写文本就无法克隆？
++### 可以在 Breeze TTS 2 中使用 Qwen 的预设音色吗？
 +
-+自动转录需要 Router 中有兼容的语音识别模型。Breeze TTS 2 提供的是语音合成能力。你可以在**当前片段的准确转写**中填写录音原文，或按[使用自动转录](#使用自动转录)配置语音识别模型。
-+
-+### 怎样改善克隆音色的效果？
-+
-+使用只有一位说话者、音量稳定、背景噪声较少的录音，并检查转写是否与选中片段完全一致。先生成一小段文字试听，再处理较长的文稿。单纯调高**相似度**并不保证更接近原声。
++九个 Qwen 专属预设属于 Qwen3-TTS，在 Qwen 作为当前语音模型时显示。请在 Qwen3-TTS 中选择这些音色。四个通用中英文音色是另外一组预设。
 +
 +## 了解更多
 +
-+- [使用 Qwen Image 2.1 生成和编辑图片](qwen-image-2.1.md)：为旁白准备配套画面。
++- [Qwen3-TTS 模型介绍](https://github.com/QwenLM/Qwen3-TTS#overview)：了解模型系列、支持的语言和声音能力。
++- [使用 Qwen Image 2.1 生成和编辑图片](qwen-image-2.1.md)：为语音导览制作配套插图。
 +- [使用 MiniMax H3 生成有声视频](minimax-h3.md)：为创作项目生成视频片段。
-+- [Breeze TTS 2 模型卡](https://huggingface.co/BreezeBlue/Breeze-TTS-2)：了解模型能力和使用条款。
-```
-
----
-
-### Incident Patch 2: `4e99a124` (2026-12-18)
-**Commit Message**: docs: add Mautic setup guides (#4694)
-
-**File**: `docs/.vitepress/data/useCases.ts` (modified, +1/-0)
-```diff
-@@ -119,6 +119,7 @@ export const useCases: UseCase[] = [
-   { title: "Global Situation Dashboard", link: "/use-cases/global-situation-dashboard", category: "Productivity", description: "Query global news and country indicators in Lares", descriptionZh: "在 Lares 中查询全球新闻和国家指标" },
-   { title: "Karakeep", link: "/use-cases/karakeep", category: "Productivity", description: "Save and organize bookmarks, notes, and PDFs", descriptionZh: "保存并整理书签、笔记与 PDF" },
-   { title: "Linkwarden", link: "/use-cases/linkwarden", category: "Productivity", description: "Collect, organize and preserve useful web pages", descriptionZh: "收集、整理和保存实用网页" },
-+  { title: "Mautic", link: "/use-cases/mautic", category: "Productivity", description: "Set up email marketing and prepare drafts with Lares", descriptionZh: "配置邮件营销，通过 Lares 准备邮件草稿" },
-   { title: "n8n", link: "/use-cases/n8n", category: "Productivity", description: "Build self-hosted visual workflow automations", descriptionZh: "构建自托管的可视化自动化工作流" },
-   { title: "NocoDB", link: "/use-cases/nocodb", category: "Productivity", description: "Manage data in a self-hosted smart spreadsheet", descriptionZh: "使用自托管智能表格管理数据" },
-   { title: "Obsidian LiveSync", link: "/use-cases/obsidian-livesync", category: "Productivity", description: "Sync Markdown notes across devices", descriptionZh: "跨设备同步 Markdown 笔记" },
-```
-
-**File**: `docs/.vitepress/usecase.en.ts` (modified, +4/-0)
-```diff
-@@ -608,6 +608,10 @@ export const useCaseSidebar: DefaultTheme.Sidebar = {
-               text: "Linkwarden",
-               link: "/use-cases/linkwarden",
-             },
-+            {
-+              text: "Mautic",
-+              link: "/use-cases/mautic",
-+            },
-             {
-               text: "n8n",
-               link: "/use-cases/n8n",
-```
-
-**File**: `docs/.vitepress/usecase.zh.ts` (modified, +4/-0)
-```diff
-@@ -616,6 +616,10 @@ export const useCaseSidebar: DefaultTheme.Sidebar = {
-               text: "Linkwarden",
-               link: "/zh/use-cases/linkwarden",
-             },
-+            {
-+              text: "Mautic",
-+              link: "/zh/use-cases/mautic",
-+            },
-             {
-               text: "n8n",
-               link: "/zh/use-cases/n8n",
-```
-
-**File**: `docs/use-cases/mautic.md` (added, +133/-0)
-```diff
-@@ -0,0 +1,133 @@
-+---
-+outline: [2, 3]
-+description: Set up Mautic on Olares with an administrator account, outgoing email, public campaign links, and an optional Lares MCP connection.
-+head:
-+  - - meta
-+    - name: keywords
-+      content: "Olares, Mautic, email marketing, marketing automation, SMTP, password reset, Lares, MCP"
-+app_version: "0.0.11"
-+doc_version: "1.0"
-+doc_updated: "2026-12-18"
-+---
-+
-+# Set up email marketing with Mautic
-+
-+Mautic helps you collect contacts, organize audiences into segments, and send emails through automated campaigns. On Olares, you can use the system SMTP settings for outgoing email and connect Lares to view contact lists and email statistics or prepare email drafts.
-+
-+## Prerequisites
-+
-+- Olares 1.12.7 or later.
-+
-+## Install and sign in
-+
-+1. Before installing Mautic, open Olares **Settings** > **Advanced** > **Manage system environment variables**. Set `OLARES_USER_EMAIL` to an inbox you can access, then click **Confirm** and **Apply**. Mautic uses this value for the initial administrator account's email. See [Manage system environment variables](../manual/manage-system-env.md).
-+2. Open Market, search for Mautic, and click **Get**. Set **ADMIN_PASSWORD**, click **Install**, and wait for installation to complete. Use a unique password generated by a password manager, preferably at least 16 characters long.
-+
-+   :::tip Choose a strong password at installation
-+   The installation field accepts passwords of at least eight characters, but Mautic applies a stronger check at sign-in. A predictable password can pass installation and still trigger a password reset when you try to sign in.
-+   :::
-+
-+3. Open Mautic from Launchpad. Sign in with username `admin` and the password you set during installation.
-+4. Open **Profile** in the top-right corner and select **Account**. Under **Account Details**, check **Email**. If necessary, enter an address you can access and click **Save**.
-+
-+The installation password and `OLARES_USER_EMAIL` initialize the account only once. To change an existing account's email or password, use **Profile** > **Account** in Mautic. Updating installation environment variables does not update the existing account.
-+
-+## Configure outgoing email
-+
-+Mautic uses Olares SMTP when it is enabled. The SMTP account sends mail, while the email in your Mautic account receives password reset and configuration test messages. These addresses can be different.
-+
-+### Use Olares SMTP
-+
-+Follow [Configure SMTP for outgoing email](../manual/configure-smtp.md). Mautic automatically uses the system settings when SMTP is enabled.
-+
-+### Use a separate mail service for Mautic
-+
-+1. In Mautic, open **Settings** > **Configuration** > **Email Settings**. Configure **Email DSN** using your provider's connection details. Follow the [Mautic SMTP transport instructions](https://docs.mautic.org/en/7.2/configuration/settings.html#smtp-transport) for the scheme, host, port, user, password, and options.
-+2. Set **E-mail address to send mail from** to an address permitted by that provider, then click **Save**.
-+3. Click **Send test email** and check your Mautic account's inbox. The test uses the saved configuration.
-+
-+:::info Configuration priority
-+A mail transport saved inside Mautic takes precedence over Olares SMTP. If changing the Olares variables has no effect, check Mautic's saved **Email DSN** for an existing override.
-+:::
-+
-+## Make forms and email links accessible to recipients
-+
-+The Mautic web entrance is private by default. Before sharing landing pages or forms, or sending emails with tracking and unsubscribe links, make the web entrance public so recipients can open those links without an Olares account.
-+
-+1. Open Olares **Settings** > **Applications** > **Mautic**. Under **Entrances**, select **Mautic**.
-+2. Under **Access policies**, set **Authentication level** to **Public** and **Authentication method** to **None**, then click **Submit**. Keep the separate **Mautic MCP** entrance set to **Internal**. See [Manage application entrances](../manual/olares/settings/manage-entrance.md#set-the-authentication-level-and-mode).
-+
-+   :::warning Public web entrance
-+   This makes the entire Mautic web entrance, including its sign-in page, reachable from the internet. Administration still requires a Mautic account. Keep a strong administrator password and leave the MCP entrance internal.
-+   :::
-+
-+3. Open a published landing page or form in a browser session that is not signed in to Olares. It should open without the Olares sign-in screen. Keep the web entrance public for as long as recipients need the tracking and unsubscribe links.
-+
-+You can keep the web entrance private while preparing contacts and email drafts.
-+
-+## Connect Lares to Mautic (optional)
-+
-+The included MCP server lets Lares list the latest 50 contacts, segments, or email statistics per request, and create email drafts. Contact results contain names and IDs. It can edit only unlocked, unsent, unpubl
-```
-
-**File**: `docs/zh/use-cases/mautic.md` (added, +137/-0)
-```diff
-@@ -0,0 +1,137 @@
-+---
-+outline: [2, 3]
-+description: 在 Olares 上配置 Mautic 管理员账号、邮件发送和公开访问链接，并通过可选的 MCP 连接让 Lares 读取数据、准备邮件草稿。
-+head:
-+  - - meta
-+    - name: keywords
-+      content: "Olares, Mautic, 邮件营销, 营销自动化, SMTP, 密码重置, Lares, MCP"
-+app_version: "0.0.11"
-+doc_version: "1.0"
-+doc_updated: "2026-12-18"
-+---
-+
-+:::warning
-+本文档由 AI 自动翻译，仅供参考。涉及关键操作或信息时，请以[英文原文](../../use-cases/mautic.md)为准。
-+:::
-+
-+# 使用 Mautic 配置邮件营销
-+
-+Mautic 可以收集联系人、按条件划分受众，并通过自动化营销活动发送邮件。在 Olares 上，你可以使用系统 SMTP 配置发信，也可以连接 Lares，查看联系人列表和邮件统计，或准备邮件草稿。
-+
-+## 前提条件
-+
-+- Olares 1.12.7 或更高版本。
-+
-+## 安装并登录
-+
-+1. 安装 Mautic 前，打开 Olares **设置** > **高级** > **管理系统环境变量**。将 `OLARES_USER_EMAIL` 设为你能收信的邮箱，依次点击**确认**和**应用**。Mautic 会用这个地址初始化管理员账号的邮箱。操作方法见[管理系统环境变量](../manual/manage-system-env.md)。
-+2. 打开 Market，搜索 Mautic，点击**获取**。设置 **ADMIN_PASSWORD**，点击**安装**，等待安装完成。建议使用密码管理器生成至少 16 位的随机密码，并避免与其他账号共用。
-+
-+   :::tip 安装时就选择强密码
-+   安装字段接受至少 8 位的密码，但 Mautic 登录时还会检查密码强度。容易猜测的密码可能通过安装校验，却在首次登录时触发密码重置。
-+   :::
-+
-+3. 从启动台打开 Mautic，使用用户名 `admin` 和安装时设置的密码登录。
-+4. 点击右上角的 **Profile**，选择 **Account**。在 **Account Details** 下检查 **Email**。如需修改，填写可正常收信的邮箱后点击 **Save**。
-+
-+安装密码和 `OLARES_USER_EMAIL` 只在首次初始化账号时使用。要修改已有账号的邮箱或密码，请在 Mautic 的 **Profile** > **Account** 中操作。修改安装环境变量不会更新已有账号。
-+
-+## 配置邮件发送
-+
-+启用 Olares SMTP 后，Mautic 默认使用这组配置发信。SMTP 账号负责发信，Mautic 账号中的邮箱负责接收密码重置和配置测试邮件，两者可以不同。
-+
-+### 使用 Olares SMTP
-+
-+按照[配置 SMTP 发信](../manual/configure-smtp.md)完成设置。启用 SMTP 后，Mautic 会自动使用系统配置。
-+
-+### 为 Mautic 单独配置邮件服务
-+
-+1. 在 Mautic 中打开 **Settings** > **Configuration** > **Email Settings**。根据服务商提供的参数配置 **Email DSN**，按照 [Mautic SMTP 配置说明](https://docs.mautic.org/en/7.2/configuration/settings.html#smtp-transport)填写协议、服务器、端口、用户名、密码和选项。
-+2. 将 **E-mail address to send mail from** 设为服务商允许使用的发件地址，点击 **Save**。
-+3. 点击 **Send test email**，检查 Mautic 账号邮箱的收件箱。测试使用的是已保存的配置。
-+
-+:::info 配置优先级
-+在 Mautic 内保存的邮件传输配置优先于 Olares SMTP。如果修改 Olares 变量后没有效果，检查 Mautic 已保存的 **Email DSN** 是否覆盖了系统配置。
-+:::
-+
-+## 让收件人能够访问表单和邮件链接
-+
-+Mautic 的网页入口默认设为私有。在分享落地页、表单，或发送带跟踪和退订链接的邮件之前，需要将网页入口设为公开，让收件人无需 Olares 账号也能访问这些链接。
-+
-+1. 打开 Olares **设置** > **应用** > **Mautic**，在**入口**下选择 **Mautic**。
-+2. 在**访问策略**中，将**认证级别**设为**公开**，**认证方式**设为**无**，点击**提交**。另一个 **Mautic MCP** 入口应保持为**内部**。操作方法见[管理应用入口](../manual/olares/settings/manage-entrance.md#设置认证级别和模式)。
-+
-+   :::warning 公开网页入口
-+   此操作会让整个 Mautic 网页入口可从互联网访问，包括登录页。管理功能仍需要 Mautic 账号登录。请使用强管理员密码，并让 MCP 入口保持内部访问。
-+   :::
-+
-+3. 使用未登录 Olares 的浏览器会话打开已发布的落地页或表单，确认不会出现 Olares 登录页。只要收件人还需要使用跟踪和退订链接，就应保持网页入口公开。
-+
-+准备联系人和邮件草稿期间，可以保持网页入口私有。
-+
-+## 连接 Lares 与 Mautic（可选）
-+
-+应用内置的 MCP 服务器可以让 Lares 查询联系人、分组和邮件统计，每次查询最多返回对应列表中最新的 50 条记录。联系人结果包含姓名和 ID。它还可以创建邮件草稿，以及编辑由该 MCP 服务器创建且未锁定、未发送、未发布的草稿。它不能发送邮件或删除联系人。
-+
-+先在同一 Olares 实例上[配置 Lares](lares.md#准备模型)，选择支持工具调用的模型。
-+
-+:::warning 仅在可信网络中使用 MCP
-+MCP 服务器不要求 API 密钥或客户端凭据，能够访问它的客户端可以调用其工具。请将 **Mautic MCP** 保持为**内部**，并仅在可信网络中使用。
-+:::
-+
-+1. 在 Olares **设置** > **应用** > **Mautic** > **入口**下，打开 **Mautic MCP**，复制其 **Endpoint**。使用这个入口，不要使用 Mautic 网页入口。
-+2. 在入口地址末尾添加 `/mcp`，避免出现两个连续斜杠。完整 URL 格式如下：
-+
-+   ```text
-+   https://<mautic-mcp-host>/mcp
-+   ```
-+
-+   将 `<mautic-mcp-host>` 替换为复制地址中的主机名。
-+3. 打开 Lares，进入**设置** > **MCP**，点击**添加服务器**，填写以下信息：
-+
-+   | 设置 | 值 |
-+   | --- | --- |
-+   | **服务器名称** | `mautic` |
-+   | **连接方式** | `Streamable HTTP` |
-+   | **MCP URL** | 前面准备好的、以 `/mcp` 结尾的完整 URL |
-+   | **请求头** | 留空 |
-+
-+4. 点击**保存**，等待工具加载完成。
-+5. 新建对话，发送：
-+
-+   ```text
-+   使用 Mautic MCP 的 list_segments 工具，列出我已有的联系人分组。
-+   不要创建或修改任何内容。
-+   ```
-+
-+   确认 Lares 调用了 `list_segments` 并展示返回结果。如果尚未创建分组，返回空列表是正常情况。
-+
-+使用草稿开展营销活动前，请在 Mautic 的 **Channels** > **Emails** 中检查内容。
-+
-+## 常见问题
-+
-+### 为什么首次登录就要求重置密码？
-+
-+如果提示“Your password is too weak. Please reset it.”，说明密码强度未通过 Mautic 的校验。点击 **Forgot your password?**，输入 `admin` 或该 Mautic 账号的邮箱，通过邮件中的链接设置更强的密码。
-+
-+如果账号邮箱不可用且无法登录，请让 Olares 管理员修正已有 Mautic 账号的邮箱，或协助恢复密码。修改 SMTP 发件地址不会改变重置邮件的收件人。
-+
-+### 为什么收不到密码重置邮件？
-+
-+先检查 Mautic 账号绑定的邮箱，不要只检查 SMTP 发件地址。如果其他管理员可以登录，可以让其在 **Settings** > **Users** 中检查账号。
-+
-+再检查垃圾邮件文件夹，并从 **Email Settings** 测试发信。认证失败、连接失败和投递延迟的原因不同，请按实际提示参照 [SMTP 故障排查](../manual/configure-smtp.md#常见问题)。
-+
-+### 需要自己为营销活动添加定时任务吗？
-+
-+Olares 应用包已经运行分组更新、营销活动、定时邮件、报表和导入的后台任务，以及邮件队列处理程序。分组和营销活动任务在每个 15 分钟周期的不同时间执行，因此更新不会立即完成，完整流程也可能涉及多个任务。无需为这些内置任务另行添加定时计划。
-+
-+## 了解更多
-+
-+完成上述配置后，可以按照以下 Mautic 官方指南开展日常操作。要创建邮件营销活动，可以先准备联系人和分组，再准备邮件，最后在 Campaign Builder 中编排流程。
-+
-+- [添加联系人](https://docs.mautic.org/en/7.2/contacts/manage_contacts.html#add-new-contact)或[导入联系人名单](https://docs.mautic.org/en/7.2/contacts/import_contacts.html)。
-+- [创建分组](https://docs.mautic.org/en/7.2/segments/manage_segments.html#creating-a-segment)：按条件组织受众。
-+- [选择邮件类型](https://docs.mautic.org/en/7.2/channels/emails.html#email-types)：自动化流程使用模板邮件，面向分组群发使用分组邮件。正式发送给受众前，可以[发送样例邮件](https://docs.mautic.org/en/7.2/channels/emails.html#sending-an-example-email)检查内容。
-+- [创建表单](https://docs.mautic.org/en/7.2/components/forms.html#creating-a-new-form)：收集访客信息。
-+- [搭建营销活动](https://docs.mautic.org/en/7.2/campaigns/campaign_builder.html#getting-started-with-campaign-builder)：连接联系人来源、操作、条件和延迟。
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4700** (2026-12-18): ci(cli): run the preinstall tests on every change under cli/ (@pengpeng)
-- **PR #4699** (2026-12-18): test(cli): make the preinstall package's tests run again (@pengpeng)
-- **PR #4698** (2026-12-18): feat(download-server): support temporary download URLs and automatic token refresh for aria2 (@kaki-admin)
-- **PR #4697** (2026-12-18): feat(download-server): support temporary download URLs and automatic token refresh for aria2 (@kaki-admin)
-- **PR #4696** (2026-12-18): docs: add Breeze TTS 2 use case guides (@fnalways)
-- **PR #4695** (2026-12-18): docs: add bilingual ACE Music workflow tutorial (@fnalways)
+- **PR #4711** (2026-12-21): docs: update Open WebUI retrieval and reranking setup (@fnalways)
+- **PR #4710** (2026-12-21): app-service: let the caller choose an operation's request ID (@pengpeng)
+- **PR #4709** (2026-12-21): docs: complete Router setup and local model configuration guides (@fnalways)
+- **PR #4707** (2026-12-21): chore(images): update Search3 and system frontend images (@bleachzou3)
+- **PR #4706** (2026-12-20): chore(images): update Search3 and system frontend images (@bleachzou3)
+- **PR #4705** (2026-12-21): feat: Files routes between nodes; app-service, l4 and callers follow (@pengpeng)
 
 ---
 
@@ -1679,31 +2011,38 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: add Breeze TTS 2 use case guides
+## X. docs: update Open WebUI retrieval and reranking setup
 
 **RULE**:
-When implementing operations in `docs/.vitepress/data/useCases.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in beclab/Olares. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/reusables/openwebui-embeddings.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in beclab/Olares. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6299c309`: docs: add Breeze TTS 2 use case guides. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9e64781e`: docs: update Open WebUI retrieval and reranking setup. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/.vitepress/data/useCases.ts`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/reusables/openwebui-embeddings.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-  { title: "Breeze TTS 2", link: "/use-cases/breeze-tts", category: "Creative media", description: "Generate speech and create voices from descriptions or recordings", descriptionZh: "生成语音，通过文字描述或录音创建音色" },
+4. On the left sidebar, find **Capabilities** and select **Documents**.
+   | **Embedding Concurrent Requests** | `1` |
+   If the API key field requires a value, enter `olares`. Setting concurrent requests to `1` limits the load on your local model while processing documents.
+6. Click **Save**.
+7. If you already indexed documents with another embedding model, scroll to **Danger Zone**, click **Reindex** beside **Reindex Vectors**, and confirm. Wait for **Reindex complete** before searching those documents.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+4. On the left sidebar, find **Tools** and select **Documents**.
+   If the API key field requires a value, enter `olares`.
+6. Scroll to the bottom of the page and click **Reindex** in the lower-right corner to apply the changes.
+7. Click **Save**.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6299c309` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9e64781e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

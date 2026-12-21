@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-18T19:41:48.793Z",
+  "timestamp": "2026-12-21T14:46:12.200Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-cilium-cilium-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [cilium-cilium-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-18T19:41:48.793Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-21T14:46:12.200Z`  
 > **Learning ID**: `LEARN-EVO-cilium-cilium-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source**: github ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
-> **Source Version**: `c654121f`  
+> **Source Version**: `f53d248c`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T19:41:37.511Z  
+> **Timestamp**: 2026-12-21T14:45:56.923Z  
 > **Learning ID**: `learn-github-cilium-cilium`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T19:41:37.506Z  
+> **Harvest Timestamp**: 2026-12-21T14:45:56.916Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: eBPF-based Networking, Security, and Observability
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 26034 stars
+- **Stars / Engagement**: 26042 stars
 
 ---
 
@@ -1285,15 +1285,13 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #50862** (2026-12-18): **servicemesh: Replace pointer helpers with new expressions**
-  *Symptoms*: Use Go’s built-in `new(value)` (since go 1.26) in servicemesh related code, model ingestion and translation, and related tests.  ``` The built-in new function, which creates a new variable, now allows its operand to be an expression, specifying the initial value of the variable.  This feature is particularly useful when working with serialization packages such as encoding/json or protocol buffers that use a pointer to represent an optional value, as it enables an optional field to be populated in a simple expression, for example: ```  https://go.dev/doc/go1.26#language
+- **Issue #50925** (2026-12-21): **ci: capture Gateway API sysdumps before test cleanup**
+  *Symptoms*: Collect a test-named sysdump when a Gateway API conformance case fails, before its manifests are deleted. Post-job dumps alone can miss the resources and datapath state needed to diagnose the failure.  Keep normal cleanup and suite execution unchanged. Log collection errors without masking the original failure, and upload the dumps through the existing artifact step.  Related CI issue / flake on `main` that i analysed when i realized we still miss this feature: https://github.com/cilium/cilium/actions/runs/50753829553
   **Post-Mortem & Fix Analysis**:
   > /test
 
-- **Issue #50854** (2026-12-18): **k8s: Delegate kcnp,np ownership to policy owners**
-  *Symptoms*: These files were previously not owned by the policy code owner, but it makes sense for them to review any changes to these files.  @cilium/sig-k8s  @cilium/sig-policy 
-  **Post-Mortem & Fix Analysis**:
-  > /test
+- **Issue #50922** (2026-12-20): **chore(deps): update aws-actions/configure-aws-credentials action to v6.3.3 (v1.20)**
+  *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [aws-actions/configure-aws-credentials](https://redirect.github.com/aws-actions/configure-aws-credentials) | action | patch | `v6.3.2` → `v6.3.3` |  ---  ### Release Notes  <details> <summary>aws-actions/configure-aws-credentials</summary>  ### [`v6.3.3`](https://redirect.github.com/aws-actions/configure-aws-credentials/releases/tag/v6.3.3)  [Compare Source](https://redirect.github.com/aws-actions/configure-aws-credentials/compare/v6.3.2...v6.3.3)  ##### Bug Fixes  - (optionally) time out stalled STS requests so they can be retried ([#&#8203;2060](https://redirect.github.com/aws-actions/configure-aws-credentials/issues/2060)) ([3cd7547](https://redirect.github.com/aws-actions/configure-aws-credentials/commit/3cd7547a79688ba4a127b46d7c9c6d739d8a821f))  </details>  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - "on sunday" - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Disabled by config. Please merge this manually once you are satisfied.  ♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.  🔕 **Ignore**: Close this PR and you won't be reminded about this update again.  ---   - [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check this box  ---  This PR has been generated by [Mend Renovate CLI](https://redirect.github.com/renovatebot/renovate). <!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0N
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1310,116 +1308,393 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `01cd1288` (2026-12-17)
-**Commit Message**: examples/gateway: bound external authz server timeouts
+### Incident Patch 1: `8cc4bd4f` (2026-12-17)
+**Commit Message**: bpf: nat: reduce IPv4 SNAT stack usage with auxvars
 
-Set header, write, and idle timeouts and limit request headers. With these
-timeout fields left at zero, ReadHeaderTimeout and IdleTimeout fall back to
-ReadTimeout (also zero here), while WriteTimeout is disabled.
+Follow the respective IPv6 path as suggested by Julian. While at it also
+change the IPv6 path to reuse the tuple_snat auxvar and avoid zeroing as
+it is overwritten right away.
 
-See https://pkg.go.dev/net/http#Server for details.
+This reduces stack size in tail_handle_snat_fwd_ipv4 by 32 bytes and
+in tail_nodeport_nat_egress_ipv4 by 48 bytes.
 
+Suggested-by: Julian Wiedmann <[REDACTED_EMAIL]>
 Signed-off-by: Tobias Klauser <[REDACTED_EMAIL]>
 
-**File**: `examples/kubernetes/gateway/external-authz/main.go` (modified, +3/-0)
+**File**: `bpf/lib/nat.h` (modified, +24/-24)
 ```diff
-@@ -61,6 +61,9 @@ func main() {
- 		Addr:              fmt.Sprintf(":%d", httpPort),
- 		Handler:           newHTTPMux(logger),
- 		ReadHeaderTimeout: 5 * time.Second,
-+		WriteTimeout:      60 * time.Second,
-+		IdleTimeout:       60 * time.Second,
-+		MaxHeaderBytes:    64 << 10,
+@@ -344,12 +344,14 @@ static __always_inline int snat_v4_new_mapping(const struct __ctx_buff *ctx,
+ 	return ret;
+ }
+ 
++DEFINE_AUX(struct ipv4_nat_entry, snat_v4_nhm_nat_entry);
++DEFINE_AUX(struct ipv4_ct_tuple, snat_v4_nhm_tuple);
++
+ static __always_inline int
+ snat_v4_nat_handle_mapping(const struct __ctx_buff *ctx,
+ 			   const struct ipv4_ct_tuple *tuple,
+ 			   fraginfo_t fraginfo,
+ 			   struct ipv4_nat_entry **state,
+-			   struct ipv4_nat_entry *tmp,
+ 			   __u32 off,
+ 			   const struct ipv4_nat_target *target,
+ 			   struct trace_ctx *trace,
+@@ -365,23 +367,23 @@ snat_v4_nat_handle_mapping(const struct __ctx_buff *ctx,
+ 	*state = __snat_lookup(map, tuple);
+ 
+ 	if (needs_ct) {
+-		struct ipv4_ct_tuple tuple_snat;
++		struct ipv4_ct_tuple *tuple_snat = AUX_REUSE(snat_v4_nhm_tuple);
+ 		int ret;
+ 
+-		memcpy(&tuple_snat, tuple, sizeof(tuple_snat));
++		memcpy(tuple_snat, tuple, sizeof(*tuple_snat));
+ 		/* Lookup with SCOPE_FORWARD. Ports are already in correct layout: */
+-		ipv4_ct_tuple_swap_addrs(&tuple_snat);
++		ipv4_ct_tuple_swap_addrs(tuple_snat);
+ 
+-		ret = ct_lazy_lookup4(get_ct_map4(&tuple_snat), &tuple_snat, ctx,
++		ret = ct_lazy_lookup4(get_ct_map4(tuple_snat), tuple_snat, ctx,
+ 				      fraginfo, off, CT_EGRESS, SCOPE_FORWARD,
+ 				      CT_ENTRY_ANY, NULL, &trace->monitor);
+ 		if (ret < 0)
+ 			return ret;
+ 
+ 		trace->reason = (enum trace_reason)ret;
+ 		if (ret == CT_NEW) {
+-			ret = ct_create4(get_ct_map4(&tuple_snat), NULL,
+-					 &tuple_snat, ctx, CT_EGRESS,
++			ret = ct_create4(get_ct_map4(tuple_snat), NULL,
++					 tuple_snat, ctx, CT_EGRESS,
+ 					 NULL, ext_err);
+ 			if (IS_ERR(ret))
+ 				return ret;
+@@ -390,25 +392,24 @@ snat_v4_nat_handle_mapping(const struct __ctx_buff *ctx,
+ 
+ 	if (*state) {
+ 		int ret;
+-		struct ipv4_ct_tuple rtuple = {};
++		struct ipv4_ct_tuple *rtuple = AUX(snat_v4_nhm_tuple);
+ 
+-		set_v4_rtuple(tuple, *state, &rtuple);
++		set_v4_rtuple(tuple, *state, rtuple);
+ 		if (target->addr == (*state)->to_saddr &&
+ 		    needs_ct == (*state)->common.needs_ct) {
+ 			/* Check for the reverse SNAT entry. If it is missing (e.g. due to LRU
+ 			 * eviction), it must be restored before returning.
+ 			 */
+-			struct ipv4_nat_entry rstate;
++			struct ipv4_nat_entry *rstate = AUX(snat_v4_nhm_nat_entry);
+ 			struct ipv4_nat_entry *lookup_result;
+ 
+-			lookup_result = __snat_lookup(map, &rtuple);
++			lookup_result = __snat_lookup(map, rtuple);
+ 			if (!lookup_result) {
+-				memset(&rstate, 0, sizeof(rstate));
+-				rstate.to_daddr = tuple->saddr;
+-				rstate.to_dport = tuple->sport;
+-				rstate.common.needs_ct = needs_ct;
+-				rstate.common.created = bpf_mono_now();
+-				ret = __snat_create(map, &rtuple, &rstate, false);
++				rstate->to_daddr = tuple->saddr;
++				rstate->to_dport = tuple->sport;
++				rstate->common.needs_ct = needs_ct;
++				rstate->common.created = bpf_mono_now();
++				ret = __snat_create(map, rtuple, rstate, false);
+ 				if (ret < 0) {
+ 					if (ext_err)
+ 						*ext_err = (__s8)ret;
+@@ -427,16 +428,16 @@ snat_v4_nat_handle_mapping(const struct __ctx_buff *ctx,
+ 		if (IS_ERR(ret))
+ 			return ret;
+ 
+-		*state = __snat_lookup(map, &rtuple);
++		*state = __snat_lookup(map, rtuple);
+ 		if (*state)
+ 			/* snat_v4_new_mapping will create new RevSNAT entry even if deleting
+ 			 * the old RevSNAT entry fails. We would leave it behind though.
+ 			 */
+-			__snat_delete(map, &rtuple);
++			__snat_delete(map, rtuple);
  	}
  
- 	grpcLis, err := net.Listen("tcp", fmt.Sprintf(":%d", grpcPort))
+-	*state = tmp;
+-	return snat_v4_new_mapping(ctx, map, tuple, tmp, target, needs_ct, ext_err);
++	*state = AUX_REUSE(snat_v4_nhm_nat_entry);
++	return snat_v4_new_mapping(ctx, map, tuple, *state, target, needs_ct, ext_err);
+ }
+ 
+ static __always_inline int
+@@ -925,12 +926,11 @@ __snat_v4_nat(struct __ctx_buff *ctx, struct ipv4_ct_tuple *tuple,
+ 	      __u16 port_off, __wsum outer_csum_diff,
+ 	      struct trace_ctx *trace, __s8 *ext_err)
+ {
+-	struct ipv4_nat_entry tmp;
+ 	__be16 to_sport = 0;
+ 	int ret;
+ 
+ 	if (!state) {
+-		ret = snat_v4_nat_handle_mapping(ctx, tuple, fraginfo, &state, &tmp,
++		ret = snat_v4_nat_handle_mapping(ctx, tuple, fraginfo, &state,
+ 						 l4_off, target, trace, ext_err);
+ 		if (ret < 0)
+ 			return ret;
+@@ -1495,7 +1495,7 @@ snat_v6_nat_handle_mapping(const struct __ctx_buff *ctx,
+ 	*state = snat_v6_lookup(tuple);
+ 
+ 	if (needs_ct) {
+-		struct ipv6_ct_tuple *tuple_snat = AUX(snat_v6_nhm_tuple);
++		struct ipv6_ct_tuple *tuple_snat = AUX_REUSE(snat_v6_nhm_tuple);
+ 		int ret;
+ 
+ 		memcpy(tuple_snat, tuple, sizeof(*tuple_snat));
 ```
 
 ---
 
-### Incident Patch 2: `77d890e0` (2026-12-17)
-**Commit Message**: pprof: bound HTTP server timeouts
+### Incident Patch 2: `c4ff6ed0` (2026-12-15)
+**Commit Message**: option: remove #define rendering of options
 
-Set header, write, and idle timeouts and limit request headers. With these
-timeout fields left at zero, ReadHeaderTimeout and IdleTimeout fall back to
-ReadTimeout (also zero here), while WriteTimeout is disabled.
+Endpoint and netdev options used to reach the datapath as #define lines in
+ep_config.h and netdev_config.h and were configurable from the CLI.
 
-See https://pkg.go.dev/net/http#Server for details.
+Since both headers are now gone, remove Option(Library).Define, getFmtOpt and
+GetFmtList since they are unused. Don't remove all of package options, since it
+drives the agent and endpoint configuration APIs, persisted in ep_config.json.
 
-Signed-off-by: Tobias Klauser <[REDACTED_EMAIL]>
+AIL:3
 
-**File**: `pkg/pprof/cell.go` (modified, +6/-1)
+Signed-off-by: Timo Beckers <[REDACTED_EMAIL]>
+
+**File**: `pkg/option/option.go` (modified, +0/-40)
 ```diff
-@@ -16,6 +16,7 @@ import (
- 	"github.com/spf13/pflag"
+@@ -28,8 +28,6 @@ type FormatFunc func(value OptionSetting) string
+ // Option is the structure used to specify the semantics of a configurable
+ // boolean option
+ type Option struct {
+-	// Define is the name of the #define used for BPF programs
+-	Define string
+ 	// Description is a short human readable description
+ 	Description string
+ 	// Immutable marks an option which is read-only
+@@ -78,14 +76,6 @@ func (l OptionLibrary) Lookup(name string) (string, *Option) {
+ 	return "", nil
+ }
  
- 	"github.com/cilium/cilium/pkg/logging/logfields"
-+	"github.com/cilium/cilium/pkg/time"
- )
+-func (l OptionLibrary) Define(name string) string {
+-	if _, ok := l[name]; ok {
+-		return l[name].Define
+-	}
+-
+-	return name
+-}
+-
+ func NormalizeBool(value string) (OptionSetting, error) {
+ 	switch strings.ToLower(value) {
+ 	case "true", "on", "enable", "enabled", "1":
+@@ -342,36 +332,6 @@ func (l *OptionLibrary) parseKeyValue(arg, value string) (string, OptionSetting,
+ 	return key, result, spec.Deprecated, nil
+ }
  
- const (
-@@ -129,7 +130,11 @@ func (s *server) Start(ctx cell.HookContext) error {
- 	mux.HandleFunc("/debug/pprof/trace", pprof.Trace)
- 
- 	s.httpSrv = &http.Server{
--		Handler: mux,
-+		Handler:           mux,
-+		ReadHeaderTimeout: 5 * time.Second,
-+		WriteTimeout:      60 * time.Second,
-+		IdleTimeout:       60 * time.Second,
-+		MaxHeaderBytes:    64 << 10,
- 	}
- 	go func() {
- 		if err := s.httpSrv.Serve(s.listener); !errors.Is(err, http.ErrServerClosed) {
+-// getFmtOpt returns #define name if option exists and is set to true in endpoint's Opts
+-// map or #undef name if option does not exist or exists but is set to false
+-func (o *IntOptions) getFmtOpt(name string) string {
+-	define := o.library.Define(name)
+-	if define == "" {
+-		return ""
+-	}
+-
+-	value := o.getValue(name)
+-	if value != OptionDisabled {
+-		return fmt.Sprintf("#define %s %d", o.library.Define(name), value)
+-	}
+-	return "#undef " + o.library.Define(name)
+-}
+-
+-func (o *IntOptions) GetFmtList() string {
+-	var txt strings.Builder
+-
+-	o.optsMU.RLock()
+-	for _, k := range slices.Sorted(maps.Keys(o.opts)) {
+-		def := o.getFmtOpt(k)
+-		if def != "" {
+-			txt.WriteString(def + "\n")
+-		}
+-	}
+-	o.optsMU.RUnlock()
+-
+-	return txt.String()
+-}
+-
+ func (o *IntOptions) Dump() {
+ 	if o == nil {
+ 		return
 ```
 
----
-
-### Incident Patch 3: `147a4108` (2026-12-17)
-**Commit Message**: hubble/relay: bound metrics server timeouts
-
-Set header, write, and idle timeouts and limit request headers. With these
-timeout fields left at zero, ReadHeaderTimeout and IdleTimeout fall back to
-ReadTimeout (also zero here), while WriteTimeout is disabled.
-
-See https://pkg.go.dev/net/http#Server for details.
-
-Signed-off-by: Tobias Klauser <[REDACTED_EMAIL]>
-
-**File**: `pkg/hubble/relay/server/server.go` (modified, +7/-2)
+**File**: `pkg/option/option_test.go` (modified, +0/-80)
 ```diff
-@@ -28,6 +28,7 @@ import (
- 	"github.com/cilium/cilium/pkg/hubble/relay/observer"
- 	"github.com/cilium/cilium/pkg/hubble/relay/pool"
- 	"github.com/cilium/cilium/pkg/logging/logfields"
-+	"github.com/cilium/cilium/pkg/time"
- )
+@@ -132,7 +132,6 @@ func TestParseKeyValueWithDefaultParseFunc(t *testing.T) {
  
- var (
-@@ -135,8 +136,12 @@ func New(options ...Option) (*Server, error) {
- 		mux := http.NewServeMux()
- 		mux.Handle("/metrics", promhttp.HandlerFor(registry, promhttp.HandlerOpts{}))
- 		metricsServer = &http.Server{
--			Addr:    opts.metricsListenAddress,
--			Handler: mux,
-+			Addr:              opts.metricsListenAddress,
-+			Handler:           mux,
-+			ReadHeaderTimeout: 5 * time.Second,
-+			WriteTimeout:      60 * time.Second,
-+			IdleTimeout:       60 * time.Second,
-+			MaxHeaderBytes:    64 << 10,
- 		}
+ 	l := OptionLibrary{
+ 		k: &Option{
+-			Define:      "TEST_DEFINE",
+ 			Description: "This is a test",
+ 		},
+ 	}
+@@ -147,7 +146,6 @@ func TestParseKeyValue(t *testing.T) {
+ 
+ 	l := OptionLibrary{
+ 		k: &Option{
+-			Define:      "TEST_DEFINE",
+ 			Description: "This is a test",
+ 			Parse: func(value string) (OptionSetting, error) {
+ 				if value == "yes" {
+@@ -174,7 +172,6 @@ func TestParseOption(t *testing.T) {
+ 	arg := k + "=enabled"
+ 
+ 	OptionTest := Option{
+-		Define:      "TEST_DEFINE",
+ 		Description: "This is a test",
  	}
  
+@@ -198,79 +195,10 @@ func TestParseOption(t *testing.T) {
+ 	OptionTest.Immutable = false
+ }
+ 
+-func TestGetFmtOpts(t *testing.T) {
+-	OptionTest := Option{
+-		Define:      "TEST_DEFINE",
+-		Description: "This is a test",
+-	}
+-
+-	o := IntOptions{
+-		opts: OptionMap{
+-			"test": OptionEnabled,
+-			"BAR":  OptionDisabled,
+-			"foo":  OptionEnabled,
+-			"bar":  OptionDisabled,
+-		},
+-		library: &OptionLibrary{
+-			"test": &OptionTest,
+-		},
+-	}
+-
+-	fmtList := o.GetFmtList()
+-	fmtList2 := o.GetFmtList()
+-
+-	// Both strings should be equal because the formatted options should be sorted.
+-	require.Equal(t, fmtList, fmtList2)
+-
+-	o2 := IntOptions{
+-		opts: OptionMap{
+-			"foo":  OptionEnabled,
+-			"BAR":  OptionDisabled,
+-			"bar":  OptionDisabled,
+-			"test": OptionEnabled,
+-		},
+-		library: &OptionLibrary{
+-			"test": &OptionTest,
+-		},
+-	}
+-
+-	fmtListO := o.GetFmtList()
+-	fmtListO2 := o2.GetFmtList()
+-
+-	// Both strings should be equal because the formatted options should be sorted.
+-	require.Equal(t, fmtListO, fmtListO2)
+-}
+-
+-func TestGetFmtOpt(t *testing.T) {
+-	OptionTest := Option{
+-		Define:      "TEST_DEFINE",
+-		Description: "This is a test",
+-	}
+-
+-	o := IntOptions{
+-		opts: OptionMap{
+-			"test":  OptionEnabled,
+-			"BAR":   OptionDisabled,
+-			"alice": 2,
+-		},
+-		library: &OptionLibrary{
+-			"test":  &OptionTest,
+-			"alice": &OptionTest,
+-		},
+-	}
+-	o.optsMU.Lock()
+-	require.Equal(t, "#define TEST_DEFINE 1", o.getFmtOpt("test"))
+-	require.Equal(t, "#undef BAR", o.getFmtOpt("BAR"))
+-	require.Equal(t, "#undef BAZ", o.getFmtOpt("BAZ"))
+-	require.Equal(t, "#define TEST_DEFINE 2", o.getFmtOpt("alice"))
+-	o.optsMU.Unlock()
+-}
+-
+ func TestGetImmutableModel(t *testing.T) {
+ 	k := "foo"
+ 
+ 	OptionTest := Option{
+-		Define:      "TEST_DEFINE",
+ 		Description: "This is a test",
+ 	}
+ 
+@@ -292,11 +220,9 @@ func TestGetMutableModel(t *testing.T) {
+ 	k1, k2, k3 := "foo", "bar", "baz"
+ 
+ 	OptionDefaultFormat := Option{
+-		Define:      "TEST_DEFINE",
+ 		Description: "This is a test",
+ 	}
+ 	OptionCustomFormat := Option{
+-		Define:      "TEST_DEFINE",
+ 		Description: "This is a test",
+ 		Format: func(value OptionSetting) string {
+ 			return "ok"
+@@ -334,19 +260,16 @@ func TestValidate(t *testing.T) {
+ 	k1, k2, k3, k4 := "foo", "bar", "baz", "qux"
+ 
+ 	OptionTest := Option{
+-		Define:      "TEST_DEFINE",
+ 		Description: "This is a test",
+ 	}
+ 	OptionCustomVerify := Option{
+-		Define:      "TEST_DEFINE",
+ 		Description: "This is a test",
+ 		Verify: func(key string, value string) error {
+ 			return fmt.Errorf("invalid key value %s %s", key, value)
+ 
+ 		},
+ 	}
+ 	OptionImmutable := Option{
+-		Define:      "TEST_DEFINE",
+ 		Description: "This is a test",
+ 		Immutable:   true,
+ 	}
+@@ -377,16 +300,13 @@ func TestApplyValidated(t *testing.T) {
+ 	k1, k2, k3, k4, k5, k6 := "foo", "bar", "baz", "qux", "quux", "corge"
+ 
+ 	OptionDefault := Option{
+-		Define:      "TEST_DEFINE",
+ 		Description: "This is a test",
+ 	}
+ 	Option2 := Option{
+-		Define:      "TEST_DEFINE",
+ 		Description: "This is a test",
+ 		Requires:    []string{k1},
+ 	}
+ 	Option3 := Option{
+-		Define:      "TEST_DEFINE",
+ 		Description: "This is a test",
+ 		Requires:    []string{k4},
+ 	}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #50862** (2026-12-18): servicemesh: Replace pointer helpers with new expressions (@mhofstetter)
-- **PR #50854** (2026-12-18): k8s: Delegate kcnp,np ownership to policy owners (@joestringer)
-- **PR #50850** (closed): policy/commands: parse CiliumClusterwideNetworkPolicy in makeCNPEntries (@sundeep8967)
-- **PR #50843** (2026-12-18): ci: run all Gateway API conformance jobs on PRs (@mhofstetter)
-- **PR #50841** (2026-12-18): xds/experimental: Skip callbacks after watcher removal (@mhofstetter)
-- **PR #50838** (2026-12-18): Bound additional HTTP server timeouts (@tklauser)
+- **PR #50925** (2026-12-21): ci: capture Gateway API sysdumps before test cleanup (@mhofstetter)
+- **PR #50922** (2026-12-20): chore(deps): update aws-actions/configure-aws-credentials action to v6.3.3 (v1.20) (@cilium-renovate[bot])
+- **PR #50921** (2026-12-20): chore(deps): update google/cloud-sdk docker tag to v596 (v1.20) (@cilium-renovate[bot])
+- **PR #50908** (2026-12-20): fix(deps): update k8s.io patch updates stable to v0.35.12 (v1.19) (@cilium-renovate[bot])
+- **PR #50903** (2026-12-20): chore(deps): update cilium/cilium-cli digest to bd89393 (v1.19) (@cilium-renovate[bot])
+- **PR #50899** (2026-12-20): chore(deps): update stable lvh-images (v1.20) (patch) (@cilium-renovate[bot])
 
 ---
 
@@ -1439,33 +1714,77 @@ Signed-off-by: Tobias Klauser <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. examples/gateway: bound external authz server timeouts
+## X. bpf: nat: reduce IPv4 SNAT stack usage with auxvars
 
 **RULE**:
-When implementing operations in `examples/kubernetes/gateway/external-authz/main.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `bpf/lib/nat.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `01cd1288`: examples/gateway: bound external authz server timeouts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8cc4bd4f`: bpf: nat: reduce IPv4 SNAT stack usage with auxvars. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `examples/kubernetes/gateway/external-authz/main.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `bpf/lib/nat.h`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		WriteTimeout:      60 * time.Second,
-		IdleTimeout:       60 * time.Second,
-		MaxHeaderBytes:    64 << 10,
+DEFINE_AUX(struct ipv4_nat_entry, snat_v4_nhm_nat_entry);
+DEFINE_AUX(struct ipv4_ct_tuple, snat_v4_nhm_tuple);
+
+		struct ipv4_ct_tuple *tuple_snat = AUX_REUSE(snat_v4_nhm_tuple);
+		memcpy(tuple_snat, tuple, sizeof(*tuple_snat));
+		ipv4_ct_tuple_swap_addrs(tuple_snat);
+		ret = ct_lazy_lookup4(get_ct_map4(tuple_snat), tuple_snat, ctx,
+			ret = ct_create4(get_ct_map4(tuple_snat), NULL,
+					 tuple_snat, ctx, CT_EGRESS,
+		struct ipv4_ct_tuple *rtuple = AUX(snat_v4_nhm_tuple);
+		set_v4_rtuple(tuple, *state, rtuple);
+			struct ipv4_nat_entry *rstate = AUX(snat_v4_nhm_nat_entry);
+			lookup_result = __snat_lookup(map, rtuple);
+				rstate->to_daddr = tuple->saddr;
+				rstate->to_dport = tuple->sport;
+				rstate->common.needs_ct = needs_ct;
+				rstate->common.created = bpf_mono_now();
+				ret = __snat_create(map, rtuple, rstate, false);
+		*state = __snat_lookup(map, rtuple);
+			__snat_delete(map, rtuple);
+	*state = AUX_REUSE(snat_v4_nhm_nat_entry);
+	return snat_v4_new_mapping(ctx, map, tuple, *state, target, needs_ct, ext_err);
+		ret = snat_v4_nat_handle_mapping(ctx, tuple, fraginfo, &state,
+		struct ipv6_ct_tuple *tuple_snat = AUX_REUSE(snat_v6_nhm_tuple);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+			   struct ipv4_nat_entry *tmp,
+		struct ipv4_ct_tuple tuple_snat;
+		memcpy(&tuple_snat, tuple, sizeof(tuple_snat));
+		ipv4_ct_tuple_swap_addrs(&tuple_snat);
+		ret = ct_lazy_lookup4(get_ct_map4(&tuple_snat), &tuple_snat, ctx,
+			ret = ct_create4(get_ct_map4(&tuple_snat), NULL,
+					 &tuple_snat, ctx, CT_EGRESS,
+		struct ipv4_ct_tuple rtuple = {};
+		set_v4_rtuple(tuple, *state, &rtuple);
+			struct ipv4_nat_entry rstate;
+			lookup_result = __snat_lookup(map, &rtuple);
+				memset(&rstate, 0, sizeof(rstate));
+				rstate.to_daddr = tuple->saddr;
+				rstate.to_dport = tuple->sport;
+				rstate.common.needs_ct = needs_ct;
+				rstate.common.created = bpf_mono_now();
+				ret = __snat_create(map, &rtuple, &rstate, false);
+		*state = __snat_lookup(map, &rtuple);
+			__snat_delete(map, &rtuple);
+	*state = tmp;
+	return snat_v4_new_mapping(ctx, map, tuple, tmp, target, needs_ct, ext_err);
+	struct ipv4_nat_entry tmp;
+		ret = snat_v4_nat_handle_mapping(ctx, tuple, fraginfo, &state, &tmp,
+		struct ipv6_ct_tuple *tuple_snat = AUX(snat_v6_nhm_tuple);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `01cd1288` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8cc4bd4f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

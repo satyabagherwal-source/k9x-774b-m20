@@ -2973,10 +2973,10 @@
     "repository": "beclab/Olares",
     "platform": "github",
     "sourceUrl": "https://github.com/beclab/Olares",
-    "sourceVersion": "2d56743a",
+    "sourceVersion": "9e64781e",
     "license": "AGPL-3.0",
-    "contentHash": "6271cbf1527f8dff6e85543b39e7e8c5bbdc60b09bef71b746505ed8a3b6601b",
-    "lastHarvestedAt": "2026-12-19T04:58:23.994Z",
+    "contentHash": "7cc614581c40be00cfbb237fd8a8af57e61127965da0004fd2639482dd697d48",
+    "lastHarvestedAt": "2026-12-21T14:45:56.239Z",
     "learningId": "learn-github-beclab-olares"
   },
   "cryfs-cryfs": {
@@ -3343,10 +3343,10 @@
     "repository": "cilium/cilium",
     "platform": "github",
     "sourceUrl": "https://github.com/cilium/cilium",
-    "sourceVersion": "c654121f",
+    "sourceVersion": "f53d248c",
     "license": "Apache-2.0",
-    "contentHash": "da1fc417a448561b37ed220b053b8870e2c40692e0bbe427352ba813c4a56736",
-    "lastHarvestedAt": "2026-12-18T19:41:39.564Z",
+    "contentHash": "42542018cc425ac3fc081b6d37345cb6f2aa58b0caadeb71d65d69c76f48d54e",
+    "lastHarvestedAt": "2026-12-21T14:45:58.837Z",
     "learningId": "learn-github-cilium-cilium"
   },
   "seekstorm-seekstorm": {
@@ -3373,10 +3373,10 @@
     "repository": "Kuddev/pebrel",
     "platform": "github",
     "sourceUrl": "https://github.com/Kuddev/pebrel",
-    "sourceVersion": "c751788a",
+    "sourceVersion": "949db6c2",
     "license": "GPL-3.0",
-    "contentHash": "0f7ccaff070a45f7e683bcf6c333e13dc510c1e4ccbefa8ba5bc97ea736225d4",
-    "lastHarvestedAt": "2026-12-19T21:46:06.701Z",
+    "contentHash": "27e4fed180c2b33d58609d5e2deb401b17618616cbac46d4374d985a6ac66077",
+    "lastHarvestedAt": "2026-12-21T14:45:47.343Z",
     "learningId": "learn-github-kuddev-pebrel"
   },
   "alibaba-formily": {
@@ -4873,10 +4873,10 @@
     "repository": "apache/shardingsphere",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/shardingsphere",
-    "sourceVersion": "8aeecc15",
+    "sourceVersion": "cdf9e0b2",
     "license": "Apache-2.0",
-    "contentHash": "d16afa64d65cedf049dd924c28781c5cbf14ab2bce07392556fa4fc35808e2b3",
-    "lastHarvestedAt": "2026-12-20T05:56:49.991Z",
+    "contentHash": "61e54453b2d06feaa4fd8354e54b61da54cb24c19b53766fb3cc92a712c9ef3f",
+    "lastHarvestedAt": "2026-12-21T14:46:01.165Z",
     "learningId": "learn-github-apache-shardingsphere"
   },
   "sharkdp-pastel": {

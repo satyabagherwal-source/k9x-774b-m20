@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T21:01:58.963Z",
+  "timestamp": "2026-12-21T14:46:06.183Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-kuddev-pebrel-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [kuddev-pebrel-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T21:01:58.963Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-21T14:46:06.183Z`  
 > **Learning ID**: `LEARN-EVO-kuddev-pebrel-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 51%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from kuddev-pebrel-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kuddev-pebrel-learnings.md`  
 > **Source**: github ([https://github.com/Kuddev/pebrel](https://github.com/Kuddev/pebrel))  
-> **Source Version**: `802dd1a5`  
+> **Source Version**: `949db6c2`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T21:01:41.233Z  
+> **Timestamp**: 2026-12-21T14:45:46.257Z  
 > **Learning ID**: `learn-github-kuddev-pebrel`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,17 +45,17 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kuddev-pebrel-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Kuddev/pebrel](https://github.com/Kuddev/pebrel))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T21:01:41.223Z  
+> **Harvest Timestamp**: 2026-12-21T14:45:45.669Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `Kuddev/pebrel`
-- **Description**: AI-native, GPU-accelerated terminal emulator for Windows with SSH, persistent sessions, split panes, and first-class AI CLI workflows.
+- **Description**: A fast, GPU-accelerated cross-platform terminal, SSH workspace, and native home for AI CLI workflows, written in Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4015 stars
+- **Stars / Engagement**: 4151 stars
 
 ---
 
@@ -77,6 +77,30 @@ fun desktopOsIcon(os: String): String = when (val normalized = os.lowercase(java
     "macos", "darwin" -> "macos"
     "linux", "ubuntu", "debian", "centos", "rhel", "fedora", "rocky", "alpine", "arch", "suse", "nixos", "kali", "freebsd" -> normalized
     else -> "term"
+}
+
+/** Icons that name a system; a host showing one of these (or the default) follows what its server reports. */
+val systemOsIcons = setOf("term", "linux", "ubuntu", "debian", "centos", "rhel", "fedora", "rocky", "alpine", "arch", "suse",
+    "nixos", "kali", "freebsd", "macos", "windows")
+
+/** Same mapping as the desktop's `detected_os::icon_for`: the distribution first, then the families it declares. */
+fun remoteOsIcon(uname: String, osRelease: String): String {
+    when (val system = uname.trim().lowercase(java.util.Locale.ROOT)) {
+        "linux" -> Unit
+        else -> return desktopOsIcon(system)
+    }
+    fun field(key: String) = osRelease.lineSequence().firstOrNull { it.startsWith("$key=") }
+        ?.substringAfter('=')?.trim()?.trim('"', '\'')?.lowercase(java.util.Locale.ROOT).orEmpty()
+    for (candidate in listOf(field("ID")) + field("ID_LIKE").split(' ').filter(String::isNotBlank)) {
+        when {
+            candidate == "raspbian" -> return "rpi"
+            candidate == "redhat" -> return "rhel"
+            candidate == "archarm" -> return "arch"
+            candidate == "sles" || candidate.startsWith("opensuse") -> return "suse"
+            candidate in systemOsIcons && candidate != "term" -> return candidate
+        }
+    }
+    return "linux"
 }
 
 data class DesktopPane(
@@ -949,6 +973,7 @@ def encode_envelope(header, payload):
 
 
 def send(source, native, mode, payload, token, owner=None, route=None, deadline=None):
+    payload.pop("pebrel_truncated_output", None)
     owner = owner or process_identity(source)
     with stream_state(token, owner or source) as state:
         state.seek(0)
@@ -972,73 +997,57 @@ def send(source, native, mode, payload, token, owner=None, route=None, deadline=
         if len(envelope) > MAX_ENVELOPE:
             keep = ("hook_event_name", "type", "kind", "session_id", "session_file", "transcript_path", "thread-id", "turn_id", "turn-id", "source", "bridge_instance", "bridge_sequence", "event_id", "notification_type", "permission_mode", "stop_reason", "error", "background_tasks", "agent_id", "agent_type")
             compact = {key: payload[key] for key in keep if key in payload}
+            prompt_id = payload.get("prompt_id")
+            if source == "claude" and isinstance(prompt_id, str) and re.fullmatch(r"[a-zA-Z0-9_-]{1,128}", prompt_id):
+                compact["prompt_id"] = prompt_id
             if payload.get("tool_name") in ("request_user_input", "request_user_input_async", "AskUserQuestion") and payload.get("tool_input") is not None:
                 compact.update(tool_name=payload["tool_name"], tool_input=payload["tool_input"])
             if source == "opencode" and payload.get("outcome") in ("succeeded", "failed", "cancelled"):
                 compact["outcome"] = payload["outcome"]
             envelope = encode_envelope(header, compact)
+            if len(envelope) > MAX_ENVELOPE and compact.get("hook_event_name") == "StopFailure":
+                # StopFailure alone signals failure. Never lose the turn boundary
+                # because the optional provider diagnostic filled the frame.
+                error = compact.pop("error", None)
+                envelope = encode_envelope(header, compact)
+                if isinstance(error, str) and len(error) > 512:
+                    preview = encode_envelope(header, {**compact, "error": error[:512] + " [truncated]"})
+                    if len(preview) <= MAX_ENVELOPE:
+                        envelope = preview
             field = completion_field(source, native, payload)
             answer = payload.get(field)
-            if field and isinstance(answer, str) and len(answer) <= MAX_ENVELOPE - len(envelope):
-                compact[field] = answer
-                with_answer = encode_envelope(header, compact)
-                if len(with_answer) <= MAX_ENVELOPE:
+            if field and isinstance(answer, str):
+                with_answer = None
+                if len(answer) <= MAX_ENVELOPE - len(envelope):
+                    with_answer = encode_envelope(header, {**compact, field: answer})
+                if with_answer and len(with_answer) <= MAX_ENVELOPE:
                     envelope = with_answer
+                elif len(answer) > 4000:
+                    # Never put a prefix in a field consumed as the complete answer.
+                    preview = encode_envelope(header, {**compact, "pebrel_truncated_output": answer[:4000]})
+                    if len(preview) <= MAX_ENVELOPE:
+                        envelope = preview
         if len(envelope) > MAX_ENVELOPE:
             return
         osc = b"\x1b]777;nebula-hook;" + token.encode() + b";" + base64.b64encode(envelope) + b"\x07"
-        exit_owner = owner if source == "claude" and payload.get("hook_event_name") == "SessionEnd" else None
-        write_terminal(osc, source, route, deadline, exit_owner=exit_owner)
+        recover = source == "codex" or (source == "claude" and payload.get("hook_event_name") == "SessionEnd")
+        write_terminal(osc, source, route, deadline, terminal_owner=owner if recover else None)
 
 
-def open_claude_exit_terminal(owner, flags):
-    """A detached SessionEnd can still reach Claude's verified Linux terminal."""
-    if sys.platform != "linux" or not owner:
+def open_foreground_terminal(source, owner, flags):
+    """Recover a detached hook's foreground Linux PTY, never a payload-supplied PID."""
+    if sys.platform != "linux" or source not in ("claude", "codex") or not owner:
         return None
     pid, _, epoch = owner.partition(":")
+    if not pid.isdecimal() or not epoch.isdecimal():
+        return None
     proc = Path("/proc") / pid
     stdin = proc / "fd/0"
     try:
-        tty = stdin.readlink()
-        if not re.fullmatch(r"/dev/pts/[0-9]+", str(tty)):
-            return None
-        fd = os.open(tty, flags | os.O_NOCTTY)
-    except OSError:
-        return None
-    try:
-        info = os.fstat(fd)
-        raw = (proc / "stat").read_text(encoding="utf-8")
-        fields = raw[raw.rfind(")") + 2:].split()
-        if (stat.S_ISCHR(info.st_mode) and info.st_uid == os.geteuid()
-                and fields[19] == epoch and int(fields[2]) > 0 and fields[2] == fields[5]
-                and info.st_rdev == (int(fields[4]) & 0xffffffff)
-                and os.path.samestat(info, stdin.stat())):
-            return fd
-    except (OSError, ValueError, IndexError):
-        pass
-    os.close(fd)
-    return None
-
-
-def write_terminal(osc, source=None, route=None, deadline=None, *, exit_owner=None):
-    flags = os.O_WRONLY | os.O_NONBLOCK | os.O_NOFOLLOW
-    try:
-        fd = os.open(route["tty"] if route else "/dev/tty", flags)
-    except OSError as error:
-        if route or source != "claude" or error.errno != errno.ENXIO:
-            raise
-        fd = open_claude_exit_terminal(exit_owner, flags)
-        if fd is None:
-            # Interactive Claude consumes terminalSequence for other hooks but
-            # does not relay it during SessionEnd.
-            print(json.dumps({"terminalSequence": osc.decode("ascii")}), flush=True)
-            return
-    offset = 0
-    deadline = min(deadline or float("inf"), time.monotonic() + 0.5)
-    try:
-        if route:
-            info = os.fstat(fd)
-            if not stat.S_ISCHR(info.st_mode) or info.st_rdev != route["devic
+        if source == "codex":
+            # Only the installed native binary can use this fallback. An argv
+            # match alone also finds wrappers and unrelated commands.
+            ins
 ```
 
 ### Core Architecture Module: `pebrel_app/res/hooks/remote_files.py`
@@ -1140,30 +1149,41 @@ def locations():
     return root, paths
 
 
-def snapshot():
+def snapshot(detect_codex=False, automatic=False):
     if sys.version_info < (3, 8):
         raise ValueError("Python 3.8 or later is required")
     root, paths = locations()
     files = {}
-    for name, path in paths.items():
+    result = {
+        "version": 1, "root": str(root), "python": sys.executable,
+        "shell": os.environ.get("SHELL", "/bin/sh"), "files": files,
+        "providers": {}, "codex_version": "", "codex_features": "",
+    }
+
+    def record(name, path):
         content = read_file(path)
         files[name] = {
             "path": str(path), "sha256": digest(content),
             "content": content.decode("utf-8") if content is not None else None,
         }
-    codex = find_program("codex")
-    return {
-        "version": 1, "root": str(root), "python": sys.executable,
-        "shell": os.environ.get("SHELL", "/bin/sh"), "files": files,
-        "providers": {
-            "claude": paths["claude"].parent.is_dir(),
-            "codex": paths["codex"].parent.is_dir(),
-            "opencode": paths["opencode"].parent.parent.is_dir(),
-            "pi": paths["pi"].parent.parent.is_dir(),
-        },
-        "codex_version": capture(codex, "--version") if paths["codex"].parent.is_dir() else "",
-        "codex_features": capture(codex, "features", "list") if paths["codex"].parent.is_dir() else "",
+
+    record("disabled", paths.pop("disabled"))
+    if automatic and files["disabled"]["content"] is not None:
+        return result
+    for name, path in paths.items():
+        record(name, path)
+    configured = paths["codex"].parent.is_dir()
+    codex = find_program("codex") if configured or detect_codex else None
+    result["providers"] = {
+        "claude": paths["claude"].parent.is_dir(),
+        "codex": configured or (detect_codex and codex is not None),
+        "opencode": paths["opencode"].parent.parent.is_dir(),
+        "pi": paths["pi"].parent.parent.is_dir(),
     }
+    if codex:
+        result["codex_version"] = capture(codex, "--version")
+        result["codex_features"] = capture(codex, "features", "list")
+    return result
 
 
 def replace(path, content, executable=False):
@@ -1231,7 +1251,8 @@ def run(request):
     try:
         action = request.get("action", "snapshot")
         if action == "snapshot":
-            result = snapshot()
+            result = snapshot(detect_codex=request.get("detect_codex") is True,
+                              automatic=request.get("automatic") is True)
         elif action == "apply":
             result = apply(request["files"])
         else:
@@ -1526,11 +1547,11 @@ def destinations(owner, deadline):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1150** (2026-12-03): **[Bug] git clone 后显示错位**
-  *Symptoms*: ### Operating system / 操作系统  Windows  ### OS version and display / 系统版本与显示  win11 25H2  ### Pebrel version / 版本号  2.6.3  ### How did you install Pebrel? / 安装方式  GitHub Release (.exe / .zip / .dmg / .AppImage / .deb)  ### Shell in the affected pane / 出问题的面板用的 Shell  PowerShell 7 (pwsh)  ### Program running in the pane / 面板里正在跑的程序  Nothing, plain shell prompt / 什么都没跑  ### Connection type / 连接方式  Local terminal / 本地终端  ### Affected area / 影响范围  Markdown / LaTeX / image reader — 阅读页与内联渲染  ### Did it work in a previous version? / 旧版本是否正常？  Not sure / 不确定  ### Can you reproduce it? / 复现概率  Always (100%) / 必现  ### Steps to reproduce / 复现步骤  1. git clone https://github.com/obsidianmd/obsidian-clipper.git 2. 完成后观察渲染的进度条  ### Expected behavior / 期望结果  不错位  ### Actual behavior / 实际结果  <img width="1381" height="343" alt="image" src="https://github.com/user-attachments/assets/cbebb07a-a23e-40fc-b80f-d8943ce5804d" />  如图，多个条目重叠，进度条显示混乱。  ### Logs / screenshots / 日志或截图  <img width="1381" height="343" alt="image" src="https://github.com/user-attachments/assets/f79d3046-00a2-469f-b84f-e45d6d7c245a" />  ### Non-default settings / 改过的设置  [pebrel_settings.txt](https://github.com/user-attachments/files/35690313/pebrel_settings.txt)  ### Before submitting / 提交前确认  - [x] I searched existing issues and did not find a duplicate / 已搜索，无重复 - [x] I tested with the latest release / 已用最新版本试过 - [x] I removed passwords, private keys, tokens and other secrets / 已删除敏感信息
+- **Issue #1290** (2026-12-17): **[Bug] WSL1 复制标签后，空闲的 /init 持续占满一个逻辑核**
+  *Symptoms*: ### Operating system / 操作系统  Windows  ### OS version and display / 系统版本与显示  Windows 10 Enterprise LTSC 2021 21H2 x64 (19044.1826) Debian GNU/Linux 13 (trixie)，WSL1，4.4.0-19041-Microsoft，Bash 5.2.37  ### Pebrel version / 版本号  2.6.81 (3e31a8d)  ### How did you install Pebrel? / 安装方式  GitHub Release (.exe / .zip / .dmg / .AppImage / .deb)  ### Shell in the affected pane / 出问题的面板用的 Shell  WSL (bash / zsh inside WSL)  ### Program running in the pane / 面板里正在跑的程序  Nothing, plain shell prompt / 什么都没跑  ### Connection type / 连接方式  WSL  ### Affected area / 影响范围  Shell startup / PATH / start directory / context menu — Shell 启动、环境变量、起始目录、右键菜单, Tabs / splits / session restore / window size — 标签页、分屏、会话恢复、窗口尺寸, Performance / lag — 性能、卡顿  ### Did it work in a previous version? / 旧版本是否正常？  Not sure / 不确定  ### Can you reproduce it? / 复现概率  Always (100%) / 必现  ### Steps to reproduce / 复现步骤  1. 在 Windows 10 上用 wsl.exe -l -v 确认 Debian 的 VERSION 为 1。 2. 启动 Pebrel，在「设置 → 终端 → 启动」选择 WSL Debian，    将启动目录设为 Windows 盘符路径，例如 C:\Windows\System32。 3. 新建标签，等 Bash 提示符出现。执行 pwd 确认目录为    /mnt/c/Windows/System32。此时该会话的 /init 空闲。 4. 右键该标签，选择「复制标签」。等新标签出现 Bash 提示符后保持空闲。 5. 在另一个终端用 top 观察。复制出来的标签对应的 /init 持续占满一个逻辑核。  ### Expected behavior / 期望结果  复制标签后保留当前目录，空闲时 CPU 占用与新建标签一样接近 0%。  ### Actual behavior / 实际结果  目录继承正确，但每个受影响的标签都会持续占用一个逻辑核。 占用 CPU 的是 Bash 的父进程 /init，PID 1 保持空闲。 只需停在 Bash 提示符即可复现。曾同时出现 3 个这样的进程，持续近 8 小时。  ### Logs / screenshots / 日志或截图  在已运行的 Pebrel 实例中，从 Windows PowerShell 分别执行以下命令。 每次等新标签出现提示符后采样，再
 
-- **Issue #1146** (2026-12-01): **[Bug] codex恢复会话不带-p参数**
-  *Symptoms*: ### Operating system / 操作系统  Windows  ### OS version and display / 系统版本与显示  indows 11 Pro 26H2 (Build 26300.9974), 100% scaling, 1 monitor  ### Pebrel version / 版本号  2.6.4  ### How did you install Pebrel? / 安装方式  GitHub Release (.exe / .zip / .dmg / .AppImage / .deb)  ### Shell in the affected pane / 出问题的面板用的 Shell  Not sure / 不确定  ### Program running in the pane / 面板里正在跑的程序  Codex CLI  ### Connection type / 连接方式  Local terminal / 本地终端  ### Affected area / 影响范围  Tabs / splits / session restore / window size — 标签页、分屏、会话恢复、窗口尺寸  ### Did it work in a previous version? / 旧版本是否正常？  Not sure / 不确定  ### Can you reproduce it? / 复现概率  Always (100%) / 必现  ### Steps to reproduce / 复现步骤  使用codex -p xxx启动codex后 问一个问题 然后直接关闭终端程序 然后打开时会触发会话恢复 但恢复是用的是默认配置，而不是上一次启动的xxx配置 （两者的模型供应商名字相同，但实际配置的baseurl和key都不相同，可以直接/model查看）  ### Expected behavior / 期望结果  恢复的是xxx配置  ### Actual behavior / 实际结果  恢复是用的是默认配置  ### Logs / screenshots / 日志或截图  codex -p 启动的  <img width="1094" height="686" alt="image" src="https://github.com/user-attachments/assets/5527eb01-b32c-4c29-ad4c-69c60a3f9074" />  关闭后恢复会话  <img width="1110" height="665" alt="image" src="https://github.com/user-attachments/assets/2ea447dd-9c61-4abc-8091-32ad4feb8c23" />  ### Non-default settings / 改过的设置  _No response_  ### Before submitting / 提交前确认  - [x] I searched existing issues and did not find a duplicate / 已搜索，无重复 - [x] I tested with the latest release / 已用最新版本试过 - [x] I removed passwords, private keys, tokens and other secrets / 已删除敏感信息
+- **Issue #1284** (2026-12-17): **[Bug] SSH 一直出现 bash: HISTTIMEFORMAT: readonly variable**
+  *Symptoms*: ### Operating system / 操作系统  Windows  ### OS version and display / 系统版本与显示  Windows  ### Pebrel version / 版本号  2.6.81  ### How did you install Pebrel? / 安装方式  GitHub Release (.exe / .zip / .dmg / .AppImage / .deb)  ### Shell in the affected pane / 出问题的面板用的 Shell  Windows PowerShell 5.1  ### Program running in the pane / 面板里正在跑的程序  Nothing, plain shell prompt / 什么都没跑  ### Connection type / 连接方式  SSH via Pebrel host list / Pebrel 内 SSH 主机  ### Affected area / 影响范围  SSH / proxy / jump host — SSH、代理、跳板  ### Did it work in a previous version? / 旧版本是否正常？  Yes, it worked before / 旧版本正常，新版本坏了  ### Can you reproduce it? / 复现概率  Always (100%) / 必现  ### Steps to reproduce / 复现步骤  SSH 一直出现 bash: HISTTIMEFORMAT: readonly variable, 复现步骤：连进SSH主机，每打一个commnad之後output都会出现 bash: HISTTIMEFORMAT: readonly variable. Version 1.9.0 没有这个问题  ### Expected behavior / 期望结果  没有 bash: HISTTIMEFORMAT: readonly variable  ### Actual behavior / 实际结果  bash: HISTTIMEFORMAT: readonly variable  ### Logs / screenshots / 日志或截图  bash: HISTTIMEFORMAT: readonly variable  ### Non-default settings / 改过的设置  _No response_  ### Before submitting / 提交前确认  - [x] I searched existing issues and did not find a duplicate / 已搜索，无重复 - [x] I tested with the latest release / 已用最新版本试过 - [x] I removed passwords, private keys, tokens and other secrets / 已删除敏感信息
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1547,98 +1568,58 @@ def destinations(owner, deadline):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `802dd1a5` (2026-12-03)
-**Commit Message**: Merge pull request #1165 from Kuddev/fix/verified-issue-integration-20261203
+### Incident Patch 1: `96acb446` (2026-12-21)
+**Commit Message**: Merge pull request #1303 from Kuddev/fix/ctrl-wheel-gesture-origin
 
-Integrate the verified December issue repairs
+fix(terminal): prevent scroll momentum from becoming Ctrl-wheel font zoom
 
-**File**: `Cargo.lock` (modified, +2/-4)
+**File**: `architecture/notes/pebrel_app/gpui_shell/terminal/view/2026-12-21-ctrl-wheel-gesture-origin.md` (added, +53/-0)
 ```diff
-@@ -12361,8 +12361,7 @@ checksum = "3f423a2c17029964870cfaabb1f13dfab7d092a62a29a89264f4d36990ca414a"
- [[package]]
- name = "zune-core"
- version = "0.5.1"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "cb8a0807f7c01457d0379ba880ba6322660448ddebc890ce29bb64da71fb40f9"
-+source = "git+https://github.com/etemesi254/zune-image?rev=0346b875169ed528e206441c97899d99002e17ca#0346b875169ed528e206441c97899d99002e17ca"
- 
- [[package]]
- name = "zune-inflate"
-@@ -12385,8 +12384,7 @@ dependencies = [
- [[package]]
- name = "zune-jpeg"
- version = "0.5.15"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "27bc9d5b815bc103f142aa054f561d9187d191692ec7c2d1e2b4737f8dbd7296"
-+source = "git+https://github.com/etemesi254/zune-image?rev=0346b875169ed528e206441c97899d99002e17ca#0346b875169ed528e206441c97899d99002e17ca"
- dependencies = [
-  "zune-core 0.5.1",
- ]
-```
-
-**File**: `Cargo.toml` (modified, +4/-0)
-```diff
-@@ -82,6 +82,10 @@ gpui_platform = { git = "https://github.com/Kuddev/zed", rev = "8088bac944afedf2
- 
- # TODO: Drop this pin and return to the crates.io release once the fix ships there.
- [patch.crates-io]
-+# 0.5.15 的非交错多扫描 JPEG 解码会产生绿色条纹（#993）；固定上游已合并修复。
-+# zune-core 同源固定，保证 image 与 JPEG decoder 使用同一个公开类型。
-+zune-jpeg = { git = "https://github.com/etemesi254/zune-image", rev = "0346b875169ed528e206441c97899d99002e17ca", version = "=0.5.15" }
-+zune-core = { git = "https://github.com/etemesi254/zune-image", rev = "0346b875169ed528e206441c97899d99002e17ca", version = "=0.5.1" }
- x11-clipboard = { git = "https://github.com/quininer/x11-clipboard.git", rev = "19ab2163cf0bd0db607e827a5214571990307866" }
- # Keep the 0.30.13 API/rwh_06 surface while backporting winit upstream
- # 488c036a's Windows 11 mixed-DPI positioning fix. The upstream revision has
-```
-
-**File**: `architecture/notes/pebrel_app/gpui_shell/wallpaper/2026-12-03-jpeg-multiscan-colors.md` (added, +54/-0)
-```diff
-@@ -0,0 +1,54 @@
-+# Preserve chroma in non-interleaved JPEG wallpapers
+@@ -0,0 +1,53 @@
++# Ctrl must not convert a scroll tail into font zoom
 +
 +## Status
 +
-+Upstream defect reproduced locally; fixed revision pinned for validation.
++Implemented for GPUI terminal wheel events.
 +
 +## Context
 +
-+Issue #993 reports green stripes in wallpaper photographs that display correctly
-+in Windows Photos. The image decoder reported success, so the UI showed no error.
++A user reported scrolling, releasing the wheel and immediately pressing Ctrl.
++The font changed many steps despite no new zoom gesture.
 +
 +## Evidence
 +
-+The locked image 0.25.10 uses zune-jpeg 0.5.15. With the upstream 640 × 640
-+multi-scan sample, the production dependency decoded pixel (320, 400) as
-+RGB (1, 255, 0); libjpeg decoded it as (180, 180, 180). Upstream
-+[issue 419](https://github.com/etemesi254/zune-image/issues/419) identifies incorrect
-+component scan dimensions and a doubled vertical offset. Its merged
-+[PR 421](https://github.com/etemesi254/zune-image/pull/421) fixes these calculations.
++The old path consulted the modifiers of each delta and persisted one font step
++for each nonzero Ctrl delta. In the pinned GPUI revision, Windows wheel events
++and Linux backends can send only `Moved`. Trackpads can supply a `Started` or
++`Ended` phase; the latter can have zero delta and precede momentum.
 +
 +## Decision
 +
-+Pin zune-jpeg and its shared zune-core to upstream commit
-+`0346b875169ed528e206441c97899d99002e17ca`. Keep the existing image loader, resource
-+budgets, cancellation and BGRA output. The small neutral-color regression sample
-+exercises both wallpaper and preview through the existing loader.
++Keep one timestamp per terminal view. A physical scroll without the zoom chord
++blocks subsequent Ctrl deltas until 180 ms of quiet. Each suppressed delta
++extends the interval. An explicit start resets the decision immediately. End
++and cancellation cannot zoom. Consume rejected events before application mouse
++reporting, history scrolling, resizing or settings writes. Runtime scroll
++requests do not enter the gesture guard.
 +
 +## Rejected alternatives
 +
-+- Changing GPU pitch does not repair already corrupted CPU pixels.
-+- A second JPEG decoder duplicates image-format and allocation policy.
-+- Taking a development release with unrelated progressive-decoding work expands
-+  the dependency change beyond the merged baseline scan fix.
++Waiting a fixed time after the first delta admits the end of a long fling.
++Requiring an explicit start breaks wheels that never send one. Turning zoom
++off would discard intentional shortcuts.
 +
 +## Consequences
 +
-+Cargo uses a fixed upstream source for the existing decoder. No product setting
-+or new runtime dependency is introduced. The sample identifies this decoder
-+failure; the original reporter's exact photograph has not been supplied.
++No timer, allocation or additional I/O. On devices without phases a deliberate
++Ctrl-wheel burst immediately after ordinary scrolling is indistinguishable from
++momentum and may require a short pause. A fresh Ctrl gesture is not delayed.
 +
 +## Validation
 +
-+The original locked decoder was compared directly with libjpeg and produced the
-+documented green pixels. The loader regression checks all three RGB channels and
-+alpha, then verifies neutral chroma in the downscaled preview.
++`wheel_zoom.rs` exercises 120 consecutive tail events and explicit phase changes
++using controlled timestamps. The pointer test sends a scroll, zero-delta end,
++Ctrl tail and fresh Ctrl start through GPUI, checking font and scroll position.
 +
 +## Supersedes
 +
@@ -1646,663 +1627,637 @@ Integrate the verified December issue repairs
 +
 +## Revisit when
 +
-+A stable zune-jpeg release includes PR 421; replace the Git patch after the same
-+fixture passes with that release.
++Prefer platform momentum metadata if GPUI exposes it consistently, or revisit
++the gap if input traces show missed intentional zoom gestures.
 ```
 
-**File**: `architecture/notes/pebrel_app/gpui_shell/workspace/windowing/2026-12-03-durable-update-recovery.md` (added, +62/-0)
+**File**: `pebrel_app/src/gpui_shell/terminal/view.rs` (modified, +2/-0)
 ```diff
-@@ -0,0 +1,62 @@
-+# Acknowledge update recovery after persisting its current layout
-+
-+## Status
-+
-+Implemented for validation.
-+
-+## Context
-+
-+Closed tabs reappeared after restarting 2.6.6. The ordinary session contained
-+current edits, but an unacknowledged update ticket retained startup precedence.
-+
-+## Evidence
-+
-+`ready_update_windows` waited for every provider identity to be confirmed.
-+`SessionRecovery` deliberately keeps an unconfirmed target in workspace snapshots
-+while withholding its live identity. These two contracts left an update ticket
-+pending indefinitely when a CLI supplied no usable identity. `restore_ticket`
-+then replayed its original layout instead of the newer automatic session.
-+
-+## Decision
-+
-+After all target window slots have been created and the current combined session
-+has been saved successfully, acknowledge the update ticket. Pending provider
-+targets and failed launches remain durable in the ordinary or privileged session
-+store and retry through normal startup. Window creation failure retains the
-+missing slot and its existing bounded update retry.
-+
-+All successful checkpoint, explicit tab close, last-window close and quit saves
-+share this acknowledgement boundary. A failed save never acknowledges a ticket.
-+Live agent identity still requires its existing hook or native probe evidence.
-+
-+## Rejected alternatives
-+
-+- Deleting the user's old update files treats only one occurrence.
-+- Treating a submitted resume command as confirmed identity weakens ownership.
-+- Updating an old installation snapshot introduces a second mutable session store.
-+- Waiting for provider confirmation lets an unrelated unidentified agent undo
-+  deliberate tab closures.
-+
-+## Consequences
-+
-+The latest successfully saved workspace owns subsequent startup. The original
-+update snapshot remains available as installation evidence. No persisted format,
-+provider identity rule or cross-privilege boundary changes.
-+
-+## Validation
-+
-+The existing recovery tests retain missing-slot and duplicate-window checks.
-+A regression closes one restored tab while another agent remains unconfirmed,
-+saves on quit, and checks both the remaining recovery identity and eligibility
-+to acknowledge the obsolete ticket. Existing ticket tests cover replay rejection
-+after acknowledgement.
-+
-+## Supersedes
-+
-+The requirement that surviving provider sessions be ready before acknowledging
-+an already durable layout in the 2026-10-21 privileged-recovery decision.
-+
-+## Revisit when
-+
-+Workspace snapshots stop preserving pending recovery targets or window creation
-+becomes asynchronous after its registry slot is marked created.
-```
-
-**File**: `architecture/notes/pebrel_app/platform/2026-12-03-aero-resize-region.md` (added, +54/-0)
-```diff
-@@ -0,0 +1,54 @@
-+# Refresh Aero composition after a window resize
-+
-+## Status
-+
-+Implemented for native validation.
-+
-+## Context
-+
-+Issue #934 shows a blurred rectangle outside the restored window on Windows 10
-+22H2 at zero opacity. The existing Windows 11 Acrylic controller transition fix
-+does not own the Aero AccentPolicy path.
-+
-+## Evidence
-+
-+The old Aero path enables a whole-window DWM region and AccentPolicy once per
-+material change. The visual-effects cache skips native calls when only window
-+geometry changes. The issue screenshot retains the previous larger rectangle.
-+Microsoft documents that DwmEnableBlurBehindWindow alone no longer produces
-+blur after Windows 8; the effective Windows 10 blur comes from AccentPolicy.
-+The two channels therefore need distinct cleanup, not the WinRT brush workaround.
-+
-+## Decision
-+
-+Track WM_SIZE for Aero on the HWND's thread. After the default window procedure
-+updates its client rectangle, clear the old Accent and DWM region, assign the
-+current bounded client region, then reapply the existing Aero recipe. Ignore
-+minimized zero-size surfaces. Material changes remove the subclass before
-+installing their new policy; HWND destruction removes it as well. A per-subclass
-+busy state prevents nested native calls from repeating the refresh.
-+
-+## Rejected alternatives
-+
-+- Reusing the Acrylic controller callback: Aero has no WinRT backdrop brush.
-+- Polling every frame: the relevant boundary is native geometry change.
-+- Turning off Aero at zero opacity: removes the requested material.
-+
-+## Consequences
-+
-+The Aero recipe stays unchanged. Other materials keep their existing ownership
-+and animation handling. Native resize work is limited to actual WM_SIZE events.
-+
-+## Validation
-+
-+The native HWND fixture covers attachment, resize reentry state, switching off
-+and destruction. Windows 10 22H2 visual acceptance remains a separate platform
-+check; a Windows 11 lifecycle pass does not establish that screenshot result.
-+
-+## Supersedes
-+
-+None; extends the material lifecycle beyond the Windows 11 Acrylic controller.
-+
-+## Revisit when
-+
-+The platform supplies a supported Aero composition API with geometry ownership.
-```
-
-**File**: `pebrel_app/Cargo.toml` (modified, +3/-0)
-```diff
-@@ -216,10 +216,13 @@ objc2-foundation = { version = "0.3.1", default-features = false, features = [
-     "NSBundle",
-     "NSNotification",
-     "NSUserDefaults",
-+    "NSData",
- ] }
- objc2-app-kit = { version = "0.3.1", default-features = false, features = [
-     "std",
-     "NSAccessibility",
-+    "NSApplication",
-+    "NSImage",
-     "NSColorSpace",
-     "NSButton",
-     "NSControl",
-```
-
-**File**: `pebrel_app/i18n/en-US.json` (modified, +1/-0)
-```diff
-@@ -868,6 +868,7 @@
-     "update_notice": "Pebrel v{latest} is available (current v{current})",
-     "copied_lines": "Copied {lines} lines to clipboard",
-     "copy_working_directory": "Copy working directory",
-+    "open_folder": "Open folder",
-     "cwd_copied": "Working directory copied",
-     "paste_lines": "Paste {lines} lines?",
-     "drop_paths_invalid": "Could not paste these paths. Check for special characters or drop fewer files.",
-```
-
-**File**: `pebrel_app/i18n/zh-CN.json` (modified, +1/-0)
-```diff
-@@ -868,6 +868,7 @@
-     "update_notice": "Pebrel v{latest} 已发布（当前 v{current}）",
-     "copied_lines": "已复制 {lines} 行到剪贴板",
-     "copy_working_directory": "复制工作目录",
-+    "open_folder": "打开文件夹",
-     "cwd_copied": "工作目录已复制",
-     "paste_lines": "粘贴 {lines} 行文本？",
-     "drop_paths_invalid": "无法粘贴这些路径，请检查特殊字符或减少拖入的文件数量。",
-```
-
----
-
-### Incident Patch 2: `5b7b03c5` (2026-12-03)
-**Commit Message**: Keep native icon and opaque rendering decisions in platform adapters
-
-**File**: `pebrel_app/src/app_icon.rs` (modified, +0/-2)
-```diff
-@@ -1,5 +1,3 @@
--#[cfg(target_os = "macos")]
--pub(crate) mod macos;
- mod selection;
- mod status_badge;
- #[cfg(feature = "gpui-shell")]
-```
-
-**File**: `pebrel_app/src/gpui_shell/mod.rs` (modified, +2/-4)
-```diff
-@@ -313,8 +313,7 @@ fn init(cx: &mut App, startup_window: config::StartupWindow) {
-     // immutable value and cannot diverge during bootstrap.
-     let runtime = pebrel_settings::RuntimeSettings::load();
-     typography::init(cx, runtime.text_antialiasing);
--    #[cfg(target_os = "macos")]
--    crate::app_icon::macos::apply(runtime.app_icon);
-+    crate::platform::app_icon::apply(runtime.app_icon);
-     let theme = theme::resolve_theme_name(
-         runtime.theme,
-         runtime.follow_system_theme,
-@@ -480,8 +479,7 @@ pub(crate) fn apply_app_icon(variant: pebrel_settings::AppIconName, cx: &mut App
-         return;
-     }
-     crate::tray::refresh_app_icon();
--    #[cfg(target_os = "macos")]
--    crate::app_icon::macos::apply(variant);
-+    crate::platform::app_icon::apply(variant);
-     #[cfg(windows)]
-     cx.defer(move |cx| {
-         for handle in cx.windows() {
-```
-
-**File**: `pebrel_app/src/gpui_shell/wallpaper.rs` (modified, +2/-2)
-```diff
-@@ -419,7 +419,7 @@ pub(super) fn set_image_opacity_live(opacity: f32, cx: &mut App) {
- pub fn initial_background_appearance() -> WindowBackgroundAppearance {
-     let runtime = pebrel_settings::RuntimeSettings::load();
-     let (opacity, blur) = effective_material(&runtime);
--    if cfg!(windows)
-+    if crate::platform::window_material::supports_opaque_subpixel_surface()
-         && runtime.text_antialiasing != pebrel_settings::TextAntialiasing::Grayscale
-         && opacity >= 1.0
-         && runtime.tab_bar_material.opacity.unwrap_or(opacity) >= 1.0
-@@ -532,7 +532,7 @@ fn apply_window_effects(cx: &mut App) {
- fn opaque_text_surface(cx: &App) -> bool {
-     // ClearType 的 RGB coverage 只能落在完整不透明的窗口；壁纸下衬和独立透明
-     // Tab 仍保留原有合成，不能仅凭主滑块为 100% 就取消透明通道。
--    cfg!(windows)
-+    crate::platform::window_material::supports_opaque_subpixel_surface()
-         && cx.text_rendering_mode() != gpui::TextRenderingMode::Grayscale
-         && cx.try_global::<VisualEffects>().is_some_and(|effects| effects.wallpaper.is_none())
-         && !native_underlay_active(cx)
-```
-
-**File**: `pebrel_app/src/platform/app_icon.rs` (renamed, +9/-5)
-```diff
-@@ -1,13 +1,14 @@
- //! Dock 图标由 AppKit 管理，设置预览与托盘刷新不会自动更换它。
--use image::ImageEncoder as _;
--use objc2::{AllocAnyThread as _, MainThreadMarker};
--use objc2_app_kit::{NSApplication, NSImage};
--use objc2_foundation::NSData;
- use pebrel_settings::AppIconName;
+@@ -39,6 +39,7 @@ mod startup_command;
+ pub(super) mod startup_tests;
+ mod tab_identity;
+ mod typography;
++mod wheel_zoom;
  
-+#[cfg(target_os = "macos")]
- pub(crate) fn apply(variant: AppIconName) {
-+    use image::ImageEncoder as _;
-+    use objc2::{AllocAnyThread as _, MainThreadMarker};
-+    use objc2_app_kit::{NSApplication, NSImage};
-+    use objc2_foundation::NSData;
-     let Some(main_thread) = MainThreadMarker::new() else { return };
--    let Some(pixels) = super::rgba(variant, 440) else { return };
-+    let Some(pixels) = crate::app_icon::rgba(variant, 440) else { return };
-     // 与打包图标使用相同的透明留白，避免 Dock 中比邻近应用明显偏大。
-     let mut canvas = image::RgbaImage::new(512, 512);
-     image::imageops::overlay(&mut canvas, &pixels, 36, 36);
-@@ -25,3 +26,6 @@ pub(crate) fn apply(variant: AppIconName) {
-         NSApplication::sharedApplication(main_thread).setApplicationIconImage(Some(&icon));
-     }
- }
-+
-+#[cfg(not(target_os = "macos"))]
-+pub(crate) fn apply(_: AppIconName) {}
+ pub use broadcast::TerminalInput;
+ pub use runtime::InputOrigin;
+@@ -478,6 +479,7 @@ pub struct TerminalView {
+     /// Invalidates older settle timers when a newer layout observation wins.
+     resize_epoch: u64,
+     scroll_px: f32,
++    wheel_zoom: wheel_zoom::WheelZoom,
+     selecting: bool,
+     /// 拖选越界后的自动回滚 tick 世代：停止或重开一轮就 +1，让在途的旧
+     /// 定时器链自行失效（同 `cursor_blink_epoch` 的模式）。
 ```
 
-**File**: `pebrel_app/src/platform/mod.rs` (modified, +1/-0)
+**File**: `pebrel_app/src/gpui_shell/terminal/view/pointer.rs` (modified, +7/-0)
 ```diff
-@@ -13,6 +13,7 @@
- pub(crate) mod acrylic;
- pub(crate) mod agent_launch;
- pub(crate) mod ai_session_identity;
-+pub(crate) mod app_icon;
- pub(crate) mod appimage;
- #[cfg(all(feature = "gpui-shell", feature = "video-background"))]
- pub(crate) mod background_media;
-```
-
-**File**: `pebrel_app/src/platform/window_material.rs` (modified, +4/-0)
-```diff
-@@ -71,6 +71,10 @@ pub(crate) fn background_appearance(blur: BlurModeName) -> WindowBackgroundAppea
-     }
- }
- 
-+pub(crate) fn supports_opaque_subpixel_surface() -> bool {
-+    cfg!(windows)
-+}
-+
- #[cfg(windows)]
- #[repr(C)]
- #[derive(Clone, Copy)]
-```
-
----
-
-### Incident Patch 3: `1529cf5c` (2026-12-03)
-**Commit Message**: Merge fix/aero-resize-region-20261203 into the verified issue batch
-
-**File**: `architecture/notes/pebrel_app/platform/2026-12-03-aero-resize-region.md` (added, +54/-0)
-```diff
-@@ -0,0 +1,54 @@
-+# Refresh Aero composition after a window resize
-+
-+## Status
-+
-+Implemented for native validation.
-+
-+## Context
-+
-+Issue #934 shows a blurred rectangle outside the restored window on Windows 10
-+22H2 at zero opacity. The existing Windows 11 Acrylic controller transition fix
-+does not own the Aero AccentPolicy path.
-+
-+## Evidence
-+
-+The old Aero path enables a whole-window DWM region and AccentPolicy once per
-+material change. The visual-effects cache skips native calls when only window
-+geometry changes. The issue screenshot retains the previous larger rectangle.
-+Microsoft documents that DwmEnableBlurBehindWindow alone no longer produces
-+blur after Windows 8; the effective Windows 10 blur comes from AccentPolicy.
-+The two channels therefore need distinct cleanup, not the WinRT brush workaround.
-+
-+## Decision
-+
-+Track WM_SIZE for Aero on the HWND's thread. After the default window procedure
-+updates its client rectangle, clear the old Accent and DWM region, assign the
-+current bounded client region, then reapply the existing Aero recipe. Ignore
-+minimized zero-size surfaces. Material changes remove the subclass before
-+installing their new policy; HWND destruction removes it as well. A per-subclass
-+busy state prevents nested native calls from repeating the refresh.
-+
-+## Rejected alternatives
-+
-+- Reusing the Acrylic controller callback: Aero has no WinRT backdrop brush.
-+- Polling every frame: the relevant boundary is native geometry change.
-+- Turning off Aero at zero opacity: removes the requested material.
-+
-+## Consequences
-+
-+The Aero recipe stays unchanged. Other materials keep their existing ownership
-+and animation handling. Native resize work is limited to actual WM_SIZE events.
-+
-+## Validation
-+
-+The native HWND fixture covers attachment, resize reentry state, switching off
-+and destruction. Windows 10 22H2 visual acceptance remains a separate platform
-+check; a Windows 11 lifecycle pass does not establish that screenshot result.
-+
-+## Supersedes
-+
-+None; extends the material lifecycle beyond the Windows 11 Acrylic controller.
-+
-+## Revisit when
-+
-+The platform supplies a supported Aero composition API with geometry ownership.
-```
-
-**File**: `pebrel_app/src/platform/window_material.rs` (modified, +66/-50)
-```diff
-@@ -3,6 +3,8 @@ use gpui::{Window, WindowBackgroundAppearance};
- use pebrel_settings::BlurModeName;
- #[cfg(windows)]
- use std::sync::OnceLock;
-+#[cfg(windows)]
-+mod aero;
- 
- /// 模糊开关 → 窗口背景外观。**唯一落笔点**，启动与热应用共用。
- ///
-@@ -69,6 +71,65 @@ pub(crate) fn background_appearance(blur: BlurModeName) -> WindowBackgroundAppea
-     }
- }
- 
-+#[cfg(windows)]
-+#[repr(C)]
-+#[derive(Clone, Copy)]
-+struct AccentPolicy {
-+    state: u32,
-+    flags: u32,
-+    gradient_color: u32,
-+    animation_id: u32,
-+}
-+
-+#[cfg(windows)]
-+#[repr(C)]
-+struct WindowCompositionAttributeData {
-+    attribute: u32,
-+    data: *mut core::ffi::c_void,
-+    size: usize,
-+}
-+
-+#[cfg(windows)]
-+type SetWindowCompositionAttribute =
-+    unsafe extern "system" fn(
-+        windows_sys::Win32::Foundation::HWND,
-+        *mut WindowCompositionAttributeData,
-+    ) -> windows_sys::Win32::Foundation::BOOL;
-+
-+#[cfg(windows)]
-+fn apply_native_accent(
-+    hwnd: windows_sys::Win32::Foundation::HWND,
-+    mut accent: AccentPolicy,
-+    phase: &str,
-+) -> bool {
-+    use windows_sys::Win32::System::LibraryLoader::{GetModuleHandleA, GetProcAddress};
-+    let set_attribute: Option<SetWindowCompositionAttribute> = unsafe {
-+        let user32 = GetModuleHandleA(c"user32.dll".as_ptr() as *const u8);
-+        if user32.is_null() {
-+            None
-+        } else {
-+            GetProcAddress(user32, c"SetWindowCompositionAttribute".as_ptr() as *const u8)
-+                .map(|procedure| std::mem::transmute(procedure))
+@@ -977,6 +977,13 @@ impl TerminalView {
+         window: &mut Window,
+         cx: &mut Context<Self>,
+     ) {
++        // Only physical events own the gesture. Runtime scroll requests go
++        // straight to on_scroll_target and cannot suppress a user's next zoom.
++        let ctrl = event.modifiers.control && !event.modifiers.alt;
++        if self.wheel_zoom.suppress_tail(event.touch_phase, ctrl, std::time::Instant::now()) {
++            cx.stop_propagation();
++            return;
 +        }
+         self.on_scroll_target(event, false, window, cx);
+     }
+ 
+```
+
+**File**: `pebrel_app/src/gpui_shell/terminal/view/pointer/tests.rs` (modified, +38/-0)
+```diff
+@@ -744,6 +744,44 @@ fn pi_wheel_pages_remote_fullscreen_without_mouse_reporting(cx: &mut TestAppCont
+     assert!(!receiver.try_iter().any(|message| matches!(message, Msg::Input(_))));
+ }
+ 
++#[gpui::test]
++fn pressing_ctrl_after_scrolling_drops_momentum_without_changing_font(cx: &mut TestAppContext) {
++    use crate::gpui_shell::settings_fixture::{SettingsBytesGuard, lock_theme_studio};
++    use gpui::TouchPhase;
++
++    let _fixture_guard = lock_theme_studio();
++    let _guard = SettingsBytesGuard::capture();
++    let (terminal, mut cx) = terminal_with_history(cx);
++    cx.update(|_, cx| {
++        let settings = cx.global_mut::<Settings>();
++        settings.font_size_px = 15.0;
++        settings.ctrl_wheel_font_zoom = true;
++    });
++    let position = cx.debug_bounds("mouse-terminal").unwrap().center();
++    cx.simulate_mouse_move(position, None, Modifiers::default());
++    let wheel = |cx: &mut VisualTestContext, phase, delta, control| {
++        cx.simulate_event(gpui::ScrollWheelEvent {
++            position,
++            delta: gpui::ScrollDelta::Pixels(point(px(0.0), px(delta))),
++            modifiers: Modifiers { control, ..Modifiers::default() },
++            touch_phase: phase,
++        });
 +    };
-+    if set_attribute.is_none() {
-+        log::warn!("SetWindowCompositionAttribute is unavailable in user32.dll");
-+    }
-+
-+    let Some(set_attribute) = set_attribute else { return false };
-+    let mut data = WindowCompositionAttributeData {
-+        attribute: 19, // WCA_ACCENT_POLICY
-+        data: &mut accent as *mut _ as *mut core::ffi::c_void,
-+        size: std::mem::size_of::<AccentPolicy>(),
++    wheel(&mut cx, TouchPhase::Moved, 60.0, false);
++    let state = |cx: &VisualTestContext| {
++        terminal.read_with(cx, |view, _| (view.font_size, view.scroll_state().0))
 +    };
-+    // 参数只在同步调用期间借用；HWND 的有效期由窗口或已安装 subclass 保证。
-+    if unsafe { set_attribute(hwnd, &mut data) } == 0 {
-+        log::warn!("SetWindowCompositionAttribute({phase}) failed");
-+        return false;
++    let before = state(&cx);
++    assert!(before.1 > 0);
++    wheel(&mut cx, TouchPhase::Ended, 0.0, false);
++    for delta in [14.0, 8.0, 3.0, 0.5, -0.25] {
++        wheel(&mut cx, TouchPhase::Moved, delta, true);
++        assert_eq!(state(&cx), before);
 +    }
-+    true
++    wheel(&mut cx, TouchPhase::Started, 60.0, true);
++    assert_eq!(state(&cx).0, px(16.0));
 +}
 +
- /// `GetVersionEx` 会受应用兼容清单影响；RtlGetVersion 才能可靠决定公开的
- /// `DWMWA_SYSTEMBACKDROP_TYPE` 是否存在。缓存结果，避免热应用时重复进内核。
- #[cfg(windows)]
-@@ -117,70 +178,24 @@ pub(crate) fn apply_windows_accent_policy(
-     blur: BlurModeName,
-     appearance: WindowBackgroundAppearance,
- ) {
--    use windows_sys::Win32::Foundation::{BOOL, HWND};
-     use windows_sys::Win32::Graphics::Dwm::{
-         DWM_BB_ENABLE, DWM_BLURBEHIND, DWMSBT_MAINWINDOW, DWMSBT_NONE, DWMSBT_TABBEDWINDOW,
-         DWMWA_SYSTEMBACKDROP_TYPE, DwmEnableBlurBehindWindow, DwmSetWindowAttribute,
-     };
--    use windows_sys::Win32::System::LibraryLoader::{GetModuleHandleA, GetProcAddress};
-     use windows_sys::Win32::UI::WindowsAndMessaging::{
-         SWP_FRAMECHANGED, SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOSIZE, SWP_NOZORDER, SetWindowPos,
-     };
-     use winit::raw_window_handle::{HasWindowHandle, RawWindowHandle};
- 
--    #[repr(C)]
--    #[derive(Clone, Copy)]
--    struct AccentPolicy {
--        state: u32,
--        flags: u32,
--        gradient_color: u32,
--        animation_id: u32,
--    }
--
--    #[repr(C)]
--    struct WindowCompositionAttributeData {
--        attribute: u32,
--        data: *mut core::ffi::c_void,
--        size: usize,
--    }
--
--    type SetWindowCompositionAttribute =
--        unsafe extern "system" fn(HWND, *mut WindowCompositionAttributeData) -> BOOL;
--
-     let Ok(handle) = HasWindowHandle::window_handle(window) else {
-         return;
-     };
-     let RawWindowHandle::Win32(handle) = handle.as_raw() else {
-         return;
-     };
-     let hwnd = handle.hwnd.get() as *mut core::ffi::c_void;
--    let set_attribute: Option<SetWindowCompositionAttribute> = unsafe {
--        let user32 = GetModuleHandleA(c"user32.dll".as_ptr() as *const u8);
--        if user32.is_null() {
--            None
--        } else {
--            GetProcAddress(user32, c"SetWindowCompositionAttribute".as_ptr() as *const u8)
--                .map(|procedure| std::mem::transmute(procedure))
--        }
--    };
--    if set_attribute.is_none() {
--        log::warn!("SetWindowCompositionAttribute is unavailable in user32.dll");
--    }
--
--    let apply_accent = |mut accent: AccentPolicy, phase: &str| {
--        let Some(set_attribute) = set_attribute else { return false };
--        let mut data = WindowCompositionAttributeData {
--            attribute: 19, // WCA_ACCENT_POLICY
--            data: &mut accent as *mut _ as *mut core::ffi::c_void,
--            size: std::mem::size_of::<AccentPolicy>(),
--        };
--        // SAFETY: hwnd 来自当前存活的 GPUI 窗口，数据在调用期间保持有效。
--        if unsafe { set_attribute(hwnd, &mut data) } == 0 {
--            log::warn!("SetWindowCompositionAttribute({phase}) failed");
--            return false;
--        }
--        true
--    };
-+    aero::configure(hwnd, false);
-+    let apply_accent = |accent, phase| apply_native_accent(hwnd, accent, phase);
-
+ #[gpui::test]
+ fn ctrl_wheel_font_zoom_toggle_gates_zoom_and_terminal_scroll(cx: &mut TestAppContext) {
+     use crate::gpui_shell::settings_fixture::{SettingsBytesGuard, lock_theme_studio};
 ```
 
-**File**: `pebrel_app/src/platform/window_material/aero.rs` (added, +140/-0)
+**File**: `pebrel_app/src/gpui_shell/terminal/view/startup.rs` (modified, +1/-0)
 ```diff
-@@ -0,0 +1,140 @@
-+//! Aero 的 DWM 区域必须随真实 HWND 尺寸更新，不能保留最大化时的旧区域。
-+use windows_sys::Win32::Foundation::HWND;
-+use windows_sys::Win32::Graphics::Dwm::{
-+    DWM_BB_BLURREGION, DWM_BB_ENABLE, DWM_BLURBEHIND, DwmEnableBlurBehindWindow,
-+};
-+use windows_sys::Win32::Graphics::Gdi::{CreateRectRgn, DeleteObject};
-+use windows_sys::Win32::UI::Shell::{
-+    DefSubclassProc, GetWindowSubclass, RemoveWindowSubclass, SetWindowSubclass,
-+};
-+use windows_sys::Win32::UI::WindowsAndMessaging::{
-+    GetClientRect, SIZE_MINIMIZED, WM_NCDESTROY, WM_SIZE,
-+};
+@@ -510,6 +510,7 @@ impl TerminalView {
+             structural_resize: false,
+             resize_epoch: 0,
+             scroll_px: 0.0,
++            wheel_zoom: Default::default(),
+             selecting: false,
+             selection_scroll_epoch: 0,
+             selection_scroll_active: false,
+```
+
+**File**: `pebrel_app/src/gpui_shell/terminal/view/wheel_zoom.rs` (added, +70/-0)
+```diff
+@@ -0,0 +1,70 @@
++//! Keep control pressed during an existing scroll from turning its tail into zoom.
++use gpui::TouchPhase;
++use std::time::{Duration, Instant};
 +
-+const SUBCLASS_ID: usize = 0x5042_4145;
++/// Wheels on Windows/X11/Wayland can report only `Moved`. Count a quiet gap,
++/// not a fixed timeout from the first event: momentum can last several seconds.
++const WHEEL_GAP: Duration = Duration::from_millis(180);
 +
-+pub(super) fn configure(hwnd: HWND, enabled: bool) {
-+    unsafe {
-+        if !enabled {
-+            RemoveWindowSubclass(hwnd, Some(window_proc), SUBCLASS_ID);
-+            return;
-+        }
-+        if SetWindowSubclass(hwnd, Some(window_proc), SUBCLASS_ID, 1) == 0 {
-+            log::warn!(
-+                "Could not attach Aero resize tracking: {}",
-+                std::io::Error::last_os_error()
-+            );
-+        }
-+    }
-+    refresh_region(hwnd);
++#[derive(Default)]
++pub(super) struct WheelZoom {
++    last_scroll: Option<Instant>,
 +}
 +
-+fn refresh_region(hwnd: HWND) {
-+    unsafe {
-+        let mut rect = std::mem::zeroed();
-+        if GetClientRect(hwnd, &mut rect) == 0 || rect.right <= 0 || rect.bottom <= 0 {
-+            return;
-+        }
-+        let region = CreateRectRgn(0, 0, rect.right, rect.bottom);
-+        if region.is_null() {
-+            return;
-+        }
-+        let mut blur: DWM_BLURBEHIND = std::mem::zeroed();
-+        blur.dwFlags = DWM_BB_ENABLE;
-+        super::apply_native_accent(
-+            hwnd,
-+            super::AccentPolicy { state: 0, flags: 2, gradient_color: 0, animation_id: 0 },
-+            "aero-clear-before-resize",
-+        );
-+        // 先撤销旧范围，再提交客户端矩形，让还原后的窗口不继承最大化表面。
-+        let cleared = DwmEnableBlurBehindWindow(hwnd, &blur);
-+        blur.dwFlags |= DWM_BB_BLURREGION;
-+        blur.fEnable = 1;
-+        blur.hRgnBlur = region;
-+        let applied = DwmEnableBlurBehindWindow(hwnd, &blur);
-+        DeleteObject(region);
-+        super::apply_native_accent(
-+            hwnd,
-+            super::AccentPolicy {
-+                state: 3,
-+                flags: 0,
-+                gradient_color: 0x982B_2B2B,
-+                animation_id: 0,
++impl WheelZoom {
++    /// A new explicit gesture wins immediately, even within the quiet gap.
++    /// Some trackpads send Ended (zero delta), then momentum as more Moved events.
++    pub(super) fn suppress_tail(&mut self, phase: TouchPhase, ctrl: bool, now: Instant) -> bool {
++        match phase {
++            TouchPhase::Started => {
++                self.last_scroll = (!ctrl).then_some(now);
++                false
 +            },
-+            "aero-resize",
-+        );
-+        if cleared < 0 || applied < 0 {
-+            log::warn!("Aero region refresh failed: clear={cleared:#x}, apply={applied:#x}");
++            TouchPhase::Ended | TouchPhase::Cancelled => {
++                self.last_scroll = Some(now);
++                ctrl || phase == TouchPhase::Cancelled
++            },
++            TouchPhase::Moved => {
++                let continuing = self
++                    .last_scroll
++                    .is_some_and(|last| now.saturating_duration_since(last) < WHEEL_GAP);
++                self.last_scroll = (!ctrl || continuing).then_some(now);
++                ctrl && continuing
++            },
 +        }
 +    }
-+}
-+
-+unsafe extern "system" fn window_proc(
-+    hwnd: HWND,
-+    message: u32,
-+    wparam: usize,
-+    lparam: isize,
-+    id: usize,
-+    _data: usize,
-+) -> isize {
-+    if message == WM_NCDESTROY {
-+        unsafe {
-+            RemoveWindowSubclass(hwnd, Some(window_proc), id);
-+        }
-+    }
-+    let result = unsafe { DefSubclassProc(hwnd, message, wparam, lparam) };
-+    if message == WM_SIZE && wparam != SIZE_MINIMIZED as usize {
-+        let mut state = 0;
-+        unsafe {
-+            // 原生调用会重入；subclass 仍存在且空闲才刷新，关闭/切换材质后不再写回。
-+            if GetWindowSubclass(hwnd, Some(window_proc), id, &mut state) != 0 && state == 1 {
-+                SetWindowSubclass(hwnd, Some(window_proc), id, 2);
-+                refresh_region(hwnd);
-+                if GetWindowSubclass(hwnd, Some(window_proc), id, &mut state) != 0 && state == 2 {
-+                    SetWindowSubclass(hwnd, Some(window_proc), id, 1);
-+                }
-+            }
-+        }
-+    }
-+    result
 +}
 +
 +#[cfg(test)]
 +mod tests {
 +    use super::*;
-+    use windows_sys::Win32::System::LibraryLoader::GetModuleHandleW;
-+    use windows_sys::Win32::UI::WindowsAndMessaging::{
-+        CreateWindowExW, DestroyWindow, SIZE_RESTORED, SendMessageW, WS_OVERLAPPEDWINDOW,
-+    };
++    use TouchPhase::*;
 +
 +    #[test]
-+    fn native_aero_resize_hook_tracks_only_its_live_material() {
-+        unsafe {
-+            let hwnd = CreateWindowExW(
-+                0,
-+                windows_core::w!("STATIC").as_ptr(),
-+                windows_core::w!("Aero region fixture").as_ptr(),
-+                WS_OVERLAPPEDWINDOW,
-+                -10000,
-+                -10000,
-+                320,
-+                240,
-+                std::ptr::null_mut(),
-+                std::ptr::null_mut(),
-+                GetModuleHandleW(std::ptr::null()),
-+                std::ptr::null(),
-+            );
-+            assert!(!hwnd.is_null());
-+            configure(hwnd, true);
-+            let mut state = 0;
-+            assert_ne!(GetWindowSubclass(hwnd, Some(window_proc), SUBCLASS_ID, &mut state), 0);
-+            SendMessageW(hwnd, WM_SIZE, SIZE_RESTORED as usize, 0);
-+            assert_ne!(GetWindowSubclass(hwnd, Some(window_proc), SUBCLASS_ID, &mut state), 0);
-+            assert_eq!(state, 1);
-+            configure(hwnd, false);
-+            assert_eq!(GetWindowSubclass(hwnd, Some(window_proc), SUBCLASS_ID, &mut state), 0);
-+            configure(hwnd, true);
-+            assert_ne!(DestroyWindow(hwnd), 0);
++    fn moved_only_scroll_never_turns_into_zoom_mid_burst() {
++        let mut gate = WheelZoom::default();
++        let mut now = Instant::now();
++        assert!(!gate.suppress_tail(Moved, false, now));
++        for _ in 0..120 {
++            now += Duration::from_millis(16);
++            assert!(gate.suppress_tail(Moved, true, now));
 +        }
++        now += WHEEL_GAP;
++        assert!(!gate.suppress_tail(Moved, true, now));
++        assert!(!gate.suppress_tail(Moved, true, now + Duration::from_millis(10)));
++    }
++
++    #[test]
++    fn explicit_start_overrides_a_scroll_tail_but_termination_cannot_zoom() {
++        let mut gate = WheelZoom::default();
++        let now = Instant::now();
++        assert!(!gate.suppress_tail(Started, false, now));
++        assert!(gate.suppress_tail(Moved, true, now));
++        assert!(gate.suppress_tail(Ended, true, now));
++        assert!(gate.suppress_tail(Moved, true, now));
++        assert!(!gate.suppress_tail(Started, true, now));
++        assert!(!gate.suppress_tail(Moved, true, now));
++        assert!(gate.suppress_tail(Cancelled, true, now));
++        assert!(!gate.suppress_tail(Moved, false, now));
 +    }
 +}
 ```
 
+---
+
+### Incident Patch 2: `8855d699` (2026-12-21)
+**Commit Message**: fix(terminal): ignore Ctrl zoom during trailing scroll momentum
+
+**File**: `architecture/notes/pebrel_app/gpui_shell/terminal/view/2026-12-21-ctrl-wheel-gesture-origin.md` (added, +53/-0)
+```diff
+@@ -0,0 +1,53 @@
++# Ctrl must not convert a scroll tail into font zoom
++
++## Status
++
++Implemented for GPUI terminal wheel events.
++
++## Context
++
++A user reported scrolling, releasing the wheel and immediately pressing Ctrl.
++The font changed many steps despite no new zoom gesture.
++
++## Evidence
++
++The old path consulted the modifiers of each delta and persisted one font step
++for each nonzero Ctrl delta. In the pinned GPUI revision, Windows wheel events
++and Linux backends can send only `Moved`. Trackpads can supply a `Started` or
++`Ended` phase; the latter can have zero delta and precede momentum.
++
++## Decision
++
++Keep one timestamp per terminal view. A physical scroll without the zoom chord
++blocks subsequent Ctrl deltas until 180 ms of quiet. Each suppressed delta
++extends the interval. An explicit start resets the decision immediately. End
++and cancellation cannot zoom. Consume rejected events before application mouse
++reporting, history scrolling, resizing or settings writes. Runtime scroll
++requests do not enter the gesture guard.
++
++## Rejected alternatives
++
++Waiting a fixed time after the first delta admits the end of a long fling.
++Requiring an explicit start breaks wheels that never send one. Turning zoom
++off would discard intentional shortcuts.
++
++## Consequences
++
++No timer, allocation or additional I/O. On devices without phases a deliberate
++Ctrl-wheel burst immediately after ordinary scrolling is indistinguishable from
++momentum and may require a short pause. A fresh Ctrl gesture is not delayed.
++
++## Validation
++
++`wheel_zoom.rs` exercises 120 consecutive tail events and explicit phase changes
++using controlled timestamps. The pointer test sends a scroll, zero-delta end,
++Ctrl tail and fresh Ctrl start through GPUI, checking font and scroll position.
++
++## Supersedes
++
++None.
++
++## Revisit when
++
++Prefer platform momentum metadata if GPUI exposes it consistently, or revisit
++the gap if input traces show missed intentional zoom gestures.
+```
+
+**File**: `pebrel_app/src/gpui_shell/terminal/view.rs` (modified, +2/-0)
+```diff
+@@ -39,6 +39,7 @@ mod startup_command;
+ pub(super) mod startup_tests;
+ mod tab_identity;
+ mod typography;
++mod wheel_zoom;
+ 
+ pub use broadcast::TerminalInput;
+ pub use runtime::InputOrigin;
+@@ -478,6 +479,7 @@ pub struct TerminalView {
+     /// Invalidates older settle timers when a newer layout observation wins.
+     resize_epoch: u64,
+     scroll_px: f32,
++    wheel_zoom: wheel_zoom::WheelZoom,
+     selecting: bool,
+     /// 拖选越界后的自动回滚 tick 世代：停止或重开一轮就 +1，让在途的旧
+     /// 定时器链自行失效（同 `cursor_blink_epoch` 的模式）。
+```
+
+**File**: `pebrel_app/src/gpui_shell/terminal/view/pointer.rs` (modified, +7/-0)
+```diff
+@@ -977,6 +977,13 @@ impl TerminalView {
+         window: &mut Window,
+         cx: &mut Context<Self>,
+     ) {
++        // Only physical events own the gesture. Runtime scroll requests go
++        // straight to on_scroll_target and cannot suppress a user's next zoom.
++        let ctrl = event.modifiers.control && !event.modifiers.alt;
++        if self.wheel_zoom.suppress_tail(event.touch_phase, ctrl, std::time::Instant::now()) {
++            cx.stop_propagation();
++            return;
++        }
+         self.on_scroll_target(event, false, window, cx);
+     }
+ 
+```
+
+**File**: `pebrel_app/src/gpui_shell/terminal/view/pointer/tests.rs` (modified, +38/-0)
+```diff
+@@ -744,6 +744,44 @@ fn pi_wheel_pages_remote_fullscreen_without_mouse_reporting(cx: &mut TestAppCont
+     assert!(!receiver.try_iter().any(|message| matches!(message, Msg::Input(_))));
+ }
+ 
++#[gpui::test]
++fn pressing_ctrl_after_scrolling_drops_momentum_without_changing_font(cx: &mut TestAppContext) {
++    use crate::gpui_shell::settings_fixture::{SettingsBytesGuard, lock_theme_studio};
++    use gpui::TouchPhase;
++
++    let _fixture_guard = lock_theme_studio();
++    let _guard = SettingsBytesGuard::capture();
++    let (terminal, mut cx) = terminal_with_history(cx);
++    cx.update(|_, cx| {
++        let settings = cx.global_mut::<Settings>();
++        settings.font_size_px = 15.0;
++        settings.ctrl_wheel_font_zoom = true;
++    });
++    let position = cx.debug_bounds("mouse-terminal").unwrap().center();
++    cx.simulate_mouse_move(position, None, Modifiers::default());
++    let wheel = |cx: &mut VisualTestContext, phase, delta, control| {
++        cx.simulate_event(gpui::ScrollWheelEvent {
++            position,
++            delta: gpui::ScrollDelta::Pixels(point(px(0.0), px(delta))),
++            modifiers: Modifiers { control, ..Modifiers::default() },
++            touch_phase: phase,
++        });
++    };
++    wheel(&mut cx, TouchPhase::Moved, 60.0, false);
++    let state = |cx: &VisualTestContext| {
++        terminal.read_with(cx, |view, _| (view.font_size, view.scroll_state().0))
++    };
++    let before = state(&cx);
++    assert!(before.1 > 0);
++    wheel(&mut cx, TouchPhase::Ended, 0.0, false);
++    for delta in [14.0, 8.0, 3.0, 0.5, -0.25] {
++        wheel(&mut cx, TouchPhase::Moved, delta, true);
++        assert_eq!(state(&cx), before);
++    }
++    wheel(&mut cx, TouchPhase::Started, 60.0, true);
++    assert_eq!(state(&cx).0, px(16.0));
++}
++
+ #[gpui::test]
+ fn ctrl_wheel_font_zoom_toggle_gates_zoom_and_terminal_scroll(cx: &mut TestAppContext) {
+     use crate::gpui_shell::settings_fixture::{SettingsBytesGuard, lock_theme_studio};
+```
+
+**File**: `pebrel_app/src/gpui_shell/terminal/view/startup.rs` (modified, +1/-0)
+```diff
+@@ -510,6 +510,7 @@ impl TerminalView {
+             structural_resize: false,
+             resize_epoch: 0,
+             scroll_px: 0.0,
++            wheel_zoom: Default::default(),
+             selecting: false,
+             selection_scroll_epoch: 0,
+             selection_scroll_active: false,
+```
+
+**File**: `pebrel_app/src/gpui_shell/terminal/view/wheel_zoom.rs` (added, +70/-0)
+```diff
+@@ -0,0 +1,70 @@
++//! Keep control pressed during an existing scroll from turning its tail into zoom.
++use gpui::TouchPhase;
++use std::time::{Duration, Instant};
++
++/// Wheels on Windows/X11/Wayland can report only `Moved`. Count a quiet gap,
++/// not a fixed timeout from the first event: momentum can last several seconds.
++const WHEEL_GAP: Duration = Duration::from_millis(180);
++
++#[derive(Default)]
++pub(super) struct WheelZoom {
++    last_scroll: Option<Instant>,
++}
++
++impl WheelZoom {
++    /// A new explicit gesture wins immediately, even within the quiet gap.
++    /// Some trackpads send Ended (zero delta), then momentum as more Moved events.
++    pub(super) fn suppress_tail(&mut self, phase: TouchPhase, ctrl: bool, now: Instant) -> bool {
++        match phase {
++            TouchPhase::Started => {
++                self.last_scroll = (!ctrl).then_some(now);
++                false
++            },
++            TouchPhase::Ended | TouchPhase::Cancelled => {
++                self.last_scroll = Some(now);
++                ctrl || phase == TouchPhase::Cancelled
++            },
++            TouchPhase::Moved => {
++                let continuing = self
++                    .last_scroll
++                    .is_some_and(|last| now.saturating_duration_since(last) < WHEEL_GAP);
++                self.last_scroll = (!ctrl || continuing).then_some(now);
++                ctrl && continuing
++            },
++        }
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use TouchPhase::*;
++
++    #[test]
++    fn moved_only_scroll_never_turns_into_zoom_mid_burst() {
++        let mut gate = WheelZoom::default();
++        let mut now = Instant::now();
++        assert!(!gate.suppress_tail(Moved, false, now));
++        for _ in 0..120 {
++            now += Duration::from_millis(16);
++            assert!(gate.suppress_tail(Moved, true, now));
++        }
++        now += WHEEL_GAP;
++        assert!(!gate.suppress_tail(Moved, true, now));
++        assert!(!gate.suppress_tail(Moved, true, now + Duration::from_millis(10)));
++    }
++
++    #[test]
++    fn explicit_start_overrides_a_scroll_tail_but_termination_cannot_zoom() {
++        let mut gate = WheelZoom::default();
++        let now = Instant::now();
++        assert!(!gate.suppress_tail(Started, false, now));
++        assert!(gate.suppress_tail(Moved, true, now));
++        assert!(gate.suppress_tail(Ended, true, now));
++        assert!(gate.suppress_tail(Moved, true, now));
++        assert!(!gate.suppress_tail(Started, true, now));
++        assert!(!gate.suppress_tail(Moved, true, now));
++        assert!(gate.suppress_tail(Cancelled, true, now));
++        assert!(!gate.suppress_tail(Moved, false, now));
++    }
++}
+```
+
+---
+
+### Incident Patch 3: `949db6c2` (2026-12-21)
+**Commit Message**: Merge pull request #1302 from Kuddev/fix/issue-1005-mouse-dispatch
+
+fix(terminal): discard stale mouse reports when PTY tracking changes
+
+**File**: `architecture/notes/pebrel_app/gpui_shell/terminal/view/2026-12-21-mouse-report-enqueue.md` (added, +56/-0)
+```diff
+@@ -0,0 +1,56 @@
++# Order mouse report submission with PTY mode changes
++
++## Status
++
++Implemented in the GPUI terminal. Windows incident reproduction is outstanding.
++
++## Context
++
++[Issue #1005](https://github.com/Kuddev/pebrel/issues/1005) reports mouse text
++in shell history and multiple pane closures. Shell cleanup resets tracking, but
++an event can already have passed the view's routing check when the reset arrives.
++
++## Evidence
++
++On `c751788a4`, hover checked all-motion tracking, mapped the point, then mapped
++it again and used the latest mode only to choose an encoding. With `1003l`
++between those steps, `1006h` still selected SGR even though tracking had stopped.
++A full disable/enable cycle can also leave identical bits but different coordinates.
++Button gestures checked generation but released the terminal lock before enqueue.
++None of these paths requests a pane close.
++
++## Decision
++
++Sample the existing mouse generation before mapping a hover. Check both generation
++and all-motion tracking under the terminal lock through input enqueue. Do not mark
++a rejected cell as reported. Keep press, drag and release enqueue inside their
++existing critical sections, as for wheel reports. The notifier queues bytes; it
++does not wait for a PTY write.
++
++## Rejected alternatives
++
++Mode bits alone miss a reset followed by re-enabling. Generation alone misses a
++change to drag-only tracking. Filtering text that looks like mouse input would
++also discard legitimate typed or pasted text.
++
++## Consequences
++
++A changed-cell hover now maps the point once rather than twice. No new locks,
++workers or persistent state. This orders admission, not delivery: it cannot
++recall bytes already queued or detect a consumer change with no mode transition.
++
++## Validation
++
++`hover_rechecks_tracking_and_generation_before_enqueue` injects tracking
++shutdown, downgrade, tracking restart and encoding restart between mapping and
++dispatch. It checks for no stale input followed by a real move in the same cell.
++This does not establish the cause of the reported Windows bulk closures.
++
++## Supersedes
++
++None. Extends [application gesture lifetime](2026-10-28-application-mouse-gesture-lifetime.md).
++
++## Revisit when
++
++If input submission starts waiting for transport I/O, move the generation check
++to a bounded queue boundary instead of waiting while holding the terminal lock.
+```
+
+**File**: `pebrel_app/src/gpui_shell/terminal/view/application_mouse.rs` (modified, +3/-2)
+```diff
+@@ -50,11 +50,12 @@ impl TerminalView {
+         if event.button == MouseButton::Left {
+             term.selection = None;
+         }
++        // As with wheel reports, keep PTY mode changes ordered after enqueue.
++        self.write_bytes(bytes);
+         drop(term);
+         self.selecting = false;
+         self.stop_selection_scroll();
+         self.last_report_point = Some(point);
+-        self.write_bytes(bytes);
+         cx.notify();
+     }
+ 
+@@ -143,13 +144,13 @@ impl TerminalView {
+             },
+             None => return,
+         };
++        self.write_bytes(bytes);
+         drop(term);
+         if let Some(gesture) = self.application_mouse.as_mut() {
+             gesture.point = point;
+             gesture.modifiers = modifiers;
+         }
+         self.last_report_point = Some(point);
+-        self.write_bytes(bytes);
+     }
+ 
+     pub(super) fn cancel_pointer_gesture(&mut self) {
+```
+
+**File**: `pebrel_app/src/gpui_shell/terminal/view/pointer.rs` (modified, +25/-24)
+```diff
+@@ -301,21 +301,24 @@ impl TerminalView {
+         !mods.shift && self.term_mode().intersects(TermMode::MOUSE_MODE)
+     }
+ 
+-    /// 把一次鼠标事件按当前协议（SGR/normal/UTF-8）编码上报给应用。
+-    pub(super) fn send_mouse_report(
+-        &mut self,
+-        position: Point<Pixels>,
+-        button: u8,
+-        pressed: bool,
+-        mods: &gpui::Modifiers,
+-    ) {
+-        let (point, _) = self.grid_point(position);
+-        self.last_report_point = Some(point);
+-        let mode = self.term_mode();
++    /// Only unbuttoned motion reaches this path. The PTY can change tracking
++    /// or switch screens while the view maps the pointer to a grid cell.
++    fn send_hover_report(&mut self, point: TermPoint, generation: u64, mods: &gpui::Modifiers) {
++        let Some(session) = self.session.as_ref() else { return };
++        let term = session.term.lock();
++        if self.exited.is_some()
++            || term.mouse_input_generation() != generation
++            || !term.mode().contains(TermMode::MOUSE_MOTION)
++        {
++            return;
++        }
+         let mods =
+             mouse_protocol::ReportMods { shift: mods.shift, alt: mods.alt, control: mods.control };
+-        if let Some(bytes) = mouse_protocol::report(&mode, point, button, pressed, mods) {
++        if let Some(bytes) =
++            mouse_protocol::report(term.mode(), point, mouse_protocol::MOTION_ONLY, true, mods)
++        {
+             self.write_bytes(bytes);
++            self.last_report_point = Some(point);
+         }
+     }
+ 
+@@ -691,20 +694,18 @@ impl TerminalView {
+             self.clear_link_hover(cx);
+             // Held buttons are handled by their gesture owner in capture phase.
+             // Hover reports require all-motion tracking; unchanged cells are skipped.
+-            let mode = self.term_mode();
+-            if !mode.contains(TermMode::MOUSE_MOTION) {
+-                return;
+-            }
++            let Some(session) = self.session.as_ref() else { return };
++            let generation = {
++                let term = session.term.lock();
++                if !term.mode().contains(TermMode::MOUSE_MOTION) {
++                    return;
++                }
++                term.mouse_input_generation()
++            };
+             let (point, _) = self.grid_point(event.position);
+-            if self.last_report_point == Some(point) {
+-                return;
++            if self.last_report_point != Some(point) {
++                self.send_hover_report(point, generation, &event.modifiers);
+             }
+-            self.send_mouse_report(
+-                event.position,
+-                mouse_protocol::MOTION_ONLY,
+-                true,
+-                &event.modifiers,
+-            );
+             return;
+         }
+         self.update_link_hover(event.position, &event.modifiers, cx);
+```
+
+**File**: `pebrel_app/src/gpui_shell/terminal/view/pointer/tests/application_mouse.rs` (modified, +25/-0)
+```diff
+@@ -13,6 +13,31 @@ fn input(receiver: &std::sync::mpsc::Receiver<Msg>) -> Vec<Vec<u8>> {
+         .collect()
+ }
+ 
++#[gpui::test]
++fn hover_rechecks_tracking_and_generation_before_enqueue(cx: &mut TestAppContext) {
++    let (view, mut window, receiver) = link_fixture(cx, b"\x1b[?1003h\x1b[?1006h");
++    let position = cell(&view, &window, 2);
++    for transition in [
++        b"\x1b[?1003l".as_slice(),
++        b"\x1b[?1002h", // Drag-only tracking keeps the generation but disallows hover.
++        b"\x1b[?1003l\x1b[?1003h",
++        b"\x1b[?1006l\x1b[?1006h",
++    ] {
++        view.update(&mut window, |view, _| {
++            let generation = view.session.as_ref().unwrap().term.lock().mouse_input_generation();
++            let (point, _) = view.grid_point(position);
++            // Deterministically interleave PTY output with the in-flight move.
++            super::super::super::startup_tests::feed(view, transition);
++            view.send_hover_report(point, generation, &Modifiers::default());
++            assert!(input(&receiver).is_empty(), "stale hover survived {transition:?}");
++            super::super::super::startup_tests::feed(view, b"\x1b[?1003h");
++        });
++    }
++    // Dropping a stale event must not consume the first real move in that cell.
++    window.simulate_mouse_move(position, None, Modifiers::default());
++    assert_eq!(input(&receiver), vec![b"\x1b[<35;3;1M".to_vec()]);
++}
++
+ #[gpui::test]
+ fn application_drag_releases_outside_the_pane(cx: &mut TestAppContext) {
+     let (view, mut window, receiver) = link_fixture(cx, FULLSCREEN);
+```
+
 #### Recent Merged Pull Requests:
-- **PR #1166** (closed): Connect OSC 1337 metadata and WSL command notifications (@Kuddev)
-- **PR #1165** (2026-12-03): Integrate the verified December issue repairs (@Kuddev)
-- **PR #1164** (2026-12-03): Refresh Aero composition bounds when restoring window size (@Kuddev)
-- **PR #1163** (2026-12-03): Unify macOS window controls and update the selected Dock icon (@Kuddev)
-- **PR #1162** (2026-12-03): Open the tab working directory in the default file manager (@Kuddev)
-- **PR #1161** (2026-12-03): Restore background shaders, JPEG colors and opaque ClearType rendering (@Kuddev)
+- **PR #1303** (2026-12-21): fix(terminal): prevent scroll momentum from becoming Ctrl-wheel font zoom (@Kuddev)
+- **PR #1302** (2026-12-21): fix(terminal): discard stale mouse reports when PTY tracking changes (@Kuddev)
+- **PR #1299** (2026-12-19): chore(history): record archived superseded PRs (#418, #625, #902) without changing main (@Kuddev)
+- **PR #1298** (2026-12-19): chore(history): record 28 archived legacy PRs without changing main (@Kuddev)
+- **PR #1297** (2026-12-19): chore(history): preserve merged archive history for #580, #598, #603, #604 (no-op tree) (@Kuddev)
+- **PR #1296** (2026-12-19): chore(history): preserve merged archive history for #591 (no-op tree) (@Kuddev)
 
 ---
 
@@ -2322,35 +2277,62 @@ Integrate the verified December issue repairs
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in Cargo.lock
+## X. Empirical Invariant Guard in 2026-12-21-ctrl-wheel-gesture-origin.md
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Kuddev/pebrel. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `architecture/notes/pebrel_app/gpui_shell/terminal/view/2026-12-21-ctrl-wheel-gesture-origin.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Kuddev/pebrel. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `802dd1a5`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `96acb446`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `architecture/notes/pebrel_app/gpui_shell/terminal/view/2026-12-21-ctrl-wheel-gesture-origin.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-source = "git+https://github.com/etemesi254/zune-image?rev=0346b875169ed528e206441c97899d99002e17ca#0346b875169ed528e206441c97899d99002e17ca"
-source = "git+https://github.com/etemesi254/zune-image?rev=0346b875169ed528e206441c97899d99002e17ca#0346b875169ed528e206441c97899d99002e17ca"
+# Ctrl must not convert a scroll tail into font zoom
+
+## Status
+
+Implemented for GPUI terminal wheel events.
+
+## Context
+
+A user reported scrolling, releasing the wheel and immediately pressing Ctrl.
+The font changed many steps despite no new zoom gesture.
+
+## Evidence
+
+The old path consulted the modifiers of each delta and persisted one font step
+for each nonzero Ctrl delta. In the pinned GPUI revision, Windows wheel events
+and Linux backends can send only `Moved`. Trackpads can supply a `Started` or
+`Ended` phase; the latter can have zero delta and precede momentum.
+
+## Decision
+
+Keep one timestamp per terminal view. A physical scroll without the zoom chord
+blocks subsequent Ctrl deltas until 180 ms of quiet. Each suppressed delta
+extends the interval. An explicit start resets the decision immediately. End
+and cancellation cannot zoom. Consume rejected events before application mouse
+reporting, history scrolling, resizing or settings writes. Runtime scroll
+requests do not enter the gesture guard.
+
+## Rejected alternatives
+
+Waiting a fixed time after the first delta admits the end of a long fling.
+Requiring an explicit start breaks wheels that never send one. Turning zoom
+off woul
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cb8a0807f7c01457d0379ba880ba6322660448ddebc890ce29bb64da71fb40f9"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "27bc9d5b815bc103f142aa054f561d9187d191692ec7c2d1e2b4737f8dbd7296"
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `802dd1a5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `96acb446` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

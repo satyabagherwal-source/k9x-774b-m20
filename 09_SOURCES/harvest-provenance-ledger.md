@@ -20795,3 +20795,7 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `b5fd051d` | Multi-dimensional audit evidence | 2026-12-21T13:58:35.409Z |
 | `learn-github-flox-flox` | `https://github.com/flox/flox` | `e80b31d9` | Multi-dimensional audit evidence | 2026-12-21T14:13:56.105Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `ebe7ee5d` | Multi-dimensional audit evidence | 2026-12-21T14:32:38.995Z |
+| `learn-github-kuddev-pebrel` | `https://github.com/Kuddev/pebrel` | `949db6c2` | Multi-dimensional audit evidence | 2026-12-21T14:45:47.343Z |
+| `learn-github-beclab-olares` | `https://github.com/beclab/Olares` | `9e64781e` | Multi-dimensional audit evidence | 2026-12-21T14:45:56.239Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `f53d248c` | Multi-dimensional audit evidence | 2026-12-21T14:45:58.837Z |
+| `learn-github-apache-shardingsphere` | `https://github.com/apache/shardingsphere` | `cdf9e0b2` | Multi-dimensional audit evidence | 2026-12-21T14:46:01.165Z |

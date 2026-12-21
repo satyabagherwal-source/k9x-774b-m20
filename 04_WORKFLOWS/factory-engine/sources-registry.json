@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-21T14:32:43.324Z",
-    "lastVerified": "2026-12-21T14:32:43.324Z",
+    "lastChecked": "2026-12-21T14:46:05.285Z",
+    "lastVerified": "2026-12-21T14:46:05.285Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -243,9 +243,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-21T13:41:52.376Z",
+    "lastChecked": "2026-12-21T14:45:55.790Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-21T13:41:52.376Z"
+    "lastVerified": "2026-12-21T14:45:55.790Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1996,22 +1996,21 @@
     "revisionIdentifier": "be335871"
   },
   "cilium-cilium": {
-    "name": "cilium",
+    "name": "cilium/cilium",
     "officialUrl": "https://github.com/cilium/cilium",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-21T05:54:35.365Z",
-    "lastVerified": "2026-12-21T05:54:35.365Z",
+    "lastChecked": "2026-12-21T14:45:56.916Z",
+    "lastVerified": "2026-12-21T14:45:56.916Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-cilium-cilium",
-    "contentHash": "da1fc417a448561b37ed220b053b8870e2c40692e0bbe427352ba813c4a56736",
+    "contentHash": "42542018cc425ac3fc081b6d37345cb6f2aa58b0caadeb71d65d69c76f48d54e",
     "promotedRulesCount": 1,
-    "recentFixesCount": 5,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "c654121f"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "zilliztech-claude-context": {
     "name": "claude-context",
@@ -2347,12 +2346,12 @@
     "officialUrl": "https://github.com/Kuddev/pebrel",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-19T21:46:05.382Z",
-    "lastVerified": "2026-12-19T21:46:05.382Z",
+    "lastChecked": "2026-12-21T14:45:45.669Z",
+    "lastVerified": "2026-12-21T14:45:45.669Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kuddev-pebrel",
-    "contentHash": "0f7ccaff070a45f7e683bcf6c333e13dc510c1e4ccbefa8ba5bc97ea736225d4",
+    "contentHash": "27e4fed180c2b33d58609d5e2deb401b17618616cbac46d4374d985a6ac66077",
     "promotedRulesCount": 0,
     "recentFixesCount": 5,
     "closedIssuesCount": 2,
@@ -3101,22 +3100,21 @@
     "lastVerified": "2026-12-20T05:56:35.478Z"
   },
   "beclab-olares": {
-    "name": "Olares",
+    "name": "beclab/Olares",
     "officialUrl": "https://github.com/beclab/Olares",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-20T08:51:27.136Z",
-    "lastVerified": "2026-12-20T08:51:27.136Z",
+    "lastChecked": "2026-12-21T14:45:54.328Z",
+    "lastVerified": "2026-12-21T14:45:54.328Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-beclab-olares",
-    "contentHash": "6271cbf1527f8dff6e85543b39e7e8c5bbdc60b09bef71b746505ed8a3b6601b",
+    "contentHash": "7cc614581c40be00cfbb237fd8a8af57e61127965da0004fd2639482dd697d48",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 3,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "2d56743a"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "liyupi-yu-ai-agent": {
     "name": "yu-ai-agent",
@@ -5668,14 +5666,14 @@
     "officialUrl": "https://github.com/apache/shardingsphere",
     "sourceType": "github",
     "technology": "Java",
-    "lastChecked": "2026-12-20T05:56:47.671Z",
-    "lastVerified": "2026-12-20T05:56:47.671Z",
+    "lastChecked": "2026-12-21T14:45:59.209Z",
+    "lastVerified": "2026-12-21T14:45:59.209Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-apache-shardingsphere",
-    "contentHash": "d16afa64d65cedf049dd924c28781c5cbf14ab2bce07392556fa4fc35808e2b3",
+    "contentHash": "61e54453b2d06feaa4fd8354e54b61da54cb24c19b53766fb3cc92a712c9ef3f",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -9609,9 +9607,9 @@
   "lottie-react-native-lottie-react-native": {
     "name": "lottie-react-native",
     "officialUrl": "https://github.com/lottie-react-native/lottie-react-native",
-    "lastChecked": "2026-12-18T02:40:00.309Z",
+    "lastChecked": "2026-12-21T14:45:45.827Z",
     "revisionIdentifier": "5288b64e",
-    "lastVerified": "2026-12-18T02:40:00.309Z"
+    "lastVerified": "2026-12-21T14:45:45.827Z"
   },
   "serpapi-google-search-results-ruby": {
     "name": "google-search-results-ruby",
@@ -11521,9 +11519,9 @@
   "andythefactory-newspaper4k": {
     "name": "newspaper4k",
     "officialUrl": "https://github.com/AndyTheFactory/newspaper4k",
-    "lastChecked": "2026-12-15T19:28:06.447Z",
+    "lastChecked": "2026-12-21T14:45:43.301Z",
     "revisionIdentifier": "22a4be5c",
-    "lastVerified": "2026-12-15T19:28:06.447Z"
+    "lastVerified": "2026-12-21T14:45:43.301Z"
   },
   "iziz-libphonenumber-ios": {
     "name": "iziz/libPhoneNumber-iOS",

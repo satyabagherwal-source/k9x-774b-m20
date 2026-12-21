@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-21T14:32:53.066Z",
+  "last_updated": "2026-12-21T14:46:12.844Z",
   "total_records": 4567,
   "domains": {
     "A": {
@@ -10310,8 +10310,8 @@
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "repository": "cilium/cilium",
-      "content_hash": "8d294b368998fb8d7d932667e7bfb954dfa83b6aec1afa9fcaf892c1b3c87d07",
-      "created_at": "2026-12-18T19:41:40.511Z"
+      "content_hash": "b4583e5f464e2d9d1754315c91f788081f0e4c567c33eafc248a0150e181633c",
+      "created_at": "2026-12-21T14:45:59.760Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -10328,8 +10328,8 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-learnings-product-intelligence-cilium-cilium-learnings-core-invari.md",
       "repository": "cilium-cilium-learnings",
-      "content_hash": "7eb6e63860c821338851580c64e50a14b3c0fd7d041d65c31bcae1f9d32b3286",
-      "created_at": "2026-12-18T19:41:49.371Z"
+      "content_hash": "f4913196e708884462e09b31094491b27653d7d54337f822f811fba9d4bcda2e",
+      "created_at": "2026-12-21T14:46:12.844Z"
     },
     "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
@@ -22006,8 +22006,8 @@
       "title": "Architecture Intelligence: Kuddev/pebrel Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kuddev-pebrel-architecture-intelligence-kuddev-pebrel-core-invariants.md",
       "repository": "Kuddev/pebrel",
-      "content_hash": "0abcb834345a3b9f7851e2d7a5a55d74d21757258277efea6515b1f4044c1550",
-      "created_at": "2026-12-03T21:01:43.389Z"
+      "content_hash": "b7ae6896df7ba3b547f073df9fe26282df36629d10704c1a35eb791e2025a4b0",
+      "created_at": "2026-12-21T14:45:48.458Z"
     },
     "domain_intelligence-architecture-intelligence-kuddev-pebrel-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-kuddev-pebrel-learnings-core-invariants",
@@ -22015,8 +22015,8 @@
       "title": "Architecture Intelligence: kuddev-pebrel-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kuddev-pebrel-learnings-architecture-intelligence-kuddev-pebrel-learnings-core-i.md",
       "repository": "kuddev-pebrel-learnings",
-      "content_hash": "0ff822d9cf4f62b0777ae223af98bbafffb5687bf60fb0fe55c26b08ab456231",
-      "created_at": "2026-12-03T21:01:59.587Z"
+      "content_hash": "dc5d86f0f459e1c0cc852346d3e2d7cfcaffea6305a605f5b3fb6d8ae35f3e3c",
+      "created_at": "2026-12-21T14:46:06.820Z"
     },
     "DOM-D-F3C53CD9": {
       "record_id": "DOM-D-F3C53CD9",
@@ -25330,8 +25330,8 @@
       "title": "Research & Knowledge Intelligence: apache/shardingsphere Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-apache-shardingsphere-research-knowledge-intelligence-apache-shardingsphere-core.md",
       "repository": "apache/shardingsphere",
-      "content_hash": "9c44133ac4d5f885bcb504ef3ae1acd28b3f38ff84120dd98151ee7e9ed53db1",
-      "created_at": "2026-12-20T05:56:51.004Z"
+      "content_hash": "906d04a2133ff39c408d8f8e1e244a6e11229b2f13cebbeca06ecf8149fe13c7",
+      "created_at": "2026-12-21T14:46:02.037Z"
     },
     "domain_intelligence-architecture-intelligence-metrolistgroup-metrolist-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-metrolistgroup-metrolist-learnings-core-invariants",
@@ -66505,8 +66505,8 @@
       "title": "Content & Information Intelligence: beclab/Olares Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-beclab-olares-content-information-intelligence-beclab-olares-core-invariants.md",
       "repository": "beclab/Olares",
-      "content_hash": "ee0a26f5868eeec6fcaa08460f225fdb86ddc4af225c78d471bc9ccd476801a1",
-      "created_at": "2026-12-18T01:35:01.649Z"
+      "content_hash": "d2badfa2d82bc82501019d22a0fb316bd40364e07b4e5141fc95bfc52a19b1c7",
+      "created_at": "2026-12-21T14:45:57.155Z"
     },
     "domain_intelligence-content-information-intelligence-beclab-olares-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-beclab-olares-learnings-core-invariants",
@@ -66514,8 +66514,8 @@
       "title": "Content & Information Intelligence: beclab-olares-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-beclab-olares-learnings-content-information-intelligence-beclab-olares-learnings.md",
       "repository": "beclab-olares-learnings",
-      "content_hash": "0ccf0554f46a2701213f21cad0943a55687eb401bf4c2336ce7beabb4089208d",
-      "created_at": "2026-12-18T01:35:14.004Z"
+      "content_hash": "106d5c7658f58ddf61dc193ecc17764e8db6bb4d70959e263d169f598793adfa",
+      "created_at": "2026-12-21T14:46:09.693Z"
     },
     "DOM-D-EBF770A4": {
       "record_id": "DOM-D-EBF770A4",

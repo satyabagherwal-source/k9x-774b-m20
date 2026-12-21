@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-21T14:32:53.518Z",
+  "last_updated": "2026-12-21T14:46:13.182Z",
   "total_verified_learnings": 9378,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39175,
+  "total_items": 39184,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -111998,10 +111998,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "repository": "cilium/cilium",
-      "source_version": "c654121f",
-      "content_hash": "8d294b368998fb8d7d932667e7bfb954dfa83b6aec1afa9fcaf892c1b3c87d07",
+      "source_version": "f53d248c",
+      "content_hash": "b4583e5f464e2d9d1754315c91f788081f0e4c567c33eafc248a0150e181633c",
       "domain_letter": "B",
-      "persisted_at": "2026-12-18T19:41:40.511Z"
+      "persisted_at": "2026-12-21T14:45:59.760Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium",
@@ -112035,9 +112035,9 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "7eb6e63860c821338851580c64e50a14b3c0fd7d041d65c31bcae1f9d32b3286",
+      "content_hash": "f4913196e708884462e09b31094491b27653d7d54337f822f811fba9d4bcda2e",
       "domain_letter": "B",
-      "persisted_at": "2026-12-18T19:41:49.371Z"
+      "persisted_at": "2026-12-21T14:46:12.844Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings",
@@ -112047,9 +112047,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for cilium-cilium-learnings",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "797ffca037b84014c375b0ab43e09431493907ed16ea729d9fe380c05295bbe7",
+      "content_hash": "7a033b66b19dc50a56ff3d10fa3c4ba3ab9f79f34ae6ecba9cb6e25c33d3b129",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T19:41:49.796Z"
+      "persisted_at": "2026-12-21T14:46:13.182Z"
     },
     "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394": {
       "item_id": "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394",
@@ -215439,8 +215439,8 @@
       "slug": "cilium-cilium",
       "platform": "github",
       "source_url": "https://github.com/cilium/cilium",
-      "source_version": "c654121f",
-      "content_hash": "da1fc417a448561b37ed220b053b8870e2c40692e0bbe427352ba813c4a56736",
+      "source_version": "f53d248c",
+      "content_hash": "42542018cc425ac3fc081b6d37345cb6f2aa58b0caadeb71d65d69c76f48d54e",
       "dossier_path": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "promoted_rules": [
@@ -215848,6 +215848,11 @@
           "number": 14837,
           "title": "examples/gateway: bound external authz server timeouts",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15278,
+          "title": "nat: reduce IPv4 SNAT stack usage with auxvars",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -215855,7 +215860,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T19:41:38.937Z",
+      "verified_at": "2026-12-21T14:45:58.423Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -236044,8 +236049,8 @@
       "slug": "beclab-olares",
       "platform": "github",
       "source_url": "https://github.com/beclab/Olares",
-      "source_version": "2d56743a",
-      "content_hash": "6271cbf1527f8dff6e85543b39e7e8c5bbdc60b09bef71b746505ed8a3b6601b",
+      "source_version": "9e64781e",
+      "content_hash": "7cc614581c40be00cfbb237fd8a8af57e61127965da0004fd2639482dd697d48",
       "dossier_path": "07_PROJECT_LEARNING/beclab-olares-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/beclab-olares-learnings.md",
       "promoted_rules": [
@@ -236183,6 +236188,11 @@
           "number": 14899,
           "title": "add Breeze TTS 2 use case guides",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15277,
+          "title": "update Open WebUI retrieval and reranking setup",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -236190,7 +236200,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T04:58:23.566Z",
+      "verified_at": "2026-12-21T14:45:55.817Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -236230,10 +236240,10 @@
       "relative_path": "08_VERIFICATION/beclab-olares-verification-protocol-empirical-defect-shield-for-beclab-olares.md",
       "title": "Verification Protocol: Empirical Defect Shield for beclab/Olares",
       "repository": "beclab/Olares",
-      "source_version": "2d56743a",
-      "content_hash": "b8f89d5cbcfa67e65c5b1c97033684ba1fb01d8de62b6f31767d9c67d6acb764",
+      "source_version": "9e64781e",
+      "content_hash": "102aafaa619873b9ed57ba57cb86b2389b972ae97248c0d536f08e0977a72caf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T04:58:25.014Z"
+      "persisted_at": "2026-12-21T14:45:57.741Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-openai-clip-vit-base-patch32-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-openai-clip-vit-base-patch32-learnings-core-i",
@@ -236279,9 +236289,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for beclab-olares-learnings",
       "repository": "beclab-olares-learnings",
       "source_version": "HEAD",
-      "content_hash": "b8c61795e90694dd62cda6036cb53d65dd3733bc659ac23093eba4888001c5c4",
+      "content_hash": "277e9a545b4073f7ac05d9578949e85e4e9bb99050bf9150cc9139d56f675589",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T04:58:35.884Z"
+      "persisted_at": "2026-12-21T14:46:10.027Z"
     },
     "learn-huggingface-sentence-transformers-all-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-all-mpnet-base-v2",
@@ -259266,8 +259276,8 @@
       "slug": "kuddev-pebrel",
       "platform": "github",
       "source_url": "https://github.com/Kuddev/pebrel",
-      "source_version": "c751788a",
-      "content_hash": "0f7ccaff070a45f7e683bcf6c333e13dc510c1e4ccbefa8ba5bc97ea736225d4",
+      "source_version": "949db6c2",
+      "content_hash": "27e4fed180c2b33d58609d5e2deb401b17618616cbac46d4374d985a6ac66077",
       "dossier_path": "07_PROJECT_LEARNING/kuddev-pebrel-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kuddev-pebrel-learnings.md",
       "promoted_rules": [
@@ -259362,7 +259372,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T21:46:06.088Z",
+      "verified_at": "2026-12-21T14:45:46.820Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -259390,10 +259400,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kuddev-pebrel-architecture-intelligence-kuddev-pebrel-core-invariants.md",
       "title": "Architecture Intelligence: Kuddev/pebrel Core Invariants",
       "repository": "Kuddev/pebrel",
-      "source_version": "802dd1a5",
-      "content_hash": "0abcb834345a3b9f7851e2d7a5a55d74d21757258277efea6515b1f4044c1550",
+      "source_version": "949db6c2",
+      "content_hash": "b7ae6896df7ba3b547f073df9fe26282df36629d10704c1a35eb791e2025a4b0",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T21:01:43.389Z"
+      "persisted_at": "2026-12-21T14:45:48.458Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kuddev-pebrel": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kuddev-pebrel",
@@ -259402,10 +259412,10 @@
       "relative_path": "08_VERIFICATION/kuddev-pebrel-verification-protocol-empirical-defect-shield-for-kuddev-pebrel.md",
       "title": "Verification Protocol: Empirical Defect Shield for Kuddev/pebrel",
       "repository": "Kuddev/pebrel",
-      "source_version": "c751788a",
-      "content_hash": "f6d20a80dbab486230bff590a6826128a3f90286ff8d688415938a7b2517e356",
+      "source_version": "949db6c2",
+      "content_hash": "c6513bfa11861023da0e809d7eb96dc7473c0e5151da3e39b2f3772f6a373c39",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T21:46:08.229Z"
+      "persisted_at": "2026-12-21T14:45:48.921Z"
     },
     "domain_intelligence-architecture-intelligence-kuddev-pebrel-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-kuddev-pebrel-learnings-core-invariants",
@@ -259415,9 +259425,9 @@
       "title": "Architecture Intelligence: kuddev-pebrel-learnings Core Invariants",
       "repository": "kuddev-pebrel-learnings",
       "source_version": "HEAD",
-      "content_hash": "0ff822d9cf4f62b0777ae223af98bbafffb5687bf60fb0fe55c26b08ab456231",
+      "content_hash": "dc5d86f0f459e1c0cc852346d3e2d7cfcaffea6305a605f5b3fb6d8ae35f3e3c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T21:01:59.587Z"
+      "persisted_at": "2026-12-21T14:46:06.820Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kuddev-pebrel-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kuddev-pebrel-learnings",
@@ -259427,9 +259437,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kuddev-pebrel-learnings",
       "repository": "kuddev-pebrel-learnings",
       "source_version": "HEAD",
-      "content_hash": "691347b61b5ae96efe6cca2c2094416a39c198504860e98b0911ded2e7a7bf05",
+      "content_hash": "90f18b9f1bc4f9132c5a070b1cf03053d8c50f3b721cf64a93098088d11a0121",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T21:46:28.050Z"
+      "persisted_at": "2026-12-21T14:46:07.231Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flux-3-image-klein-comfy-le": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flux-3-image-klein-comfy-le",
@@ -271016,8 +271026,8 @@
       "slug": "apache-shardingsphere",
       "platform": "github",
       "source_url": "https://github.com/apache/shardingsphere",
-      "source_version": "8aeecc15",
-      "content_hash": "d16afa64d65cedf049dd924c28781c5cbf14ab2bce07392556fa4fc35808e2b3",
+      "source_version": "cdf9e0b2",
+      "content_hash": "61e54453b2d06feaa4fd8354e54b61da54cb24c19b53766fb3cc92a712c9ef3f",
       "dossier_path": "07_PROJECT_LEARNING/apache-shardingsphere-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/apache-shardingsphere-learnings.md",
       "promoted_rules": [
@@ -271170,6 +271180,11 @@
           "number": 15092,
           "title": "Add evidence-based response and clarification rules with canary tests",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15279,
+          "title": "Improve JDBC errors for missing configuration source prefixes",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -271177,7 +271192,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T05:56:49.405Z",
+      "verified_at": "2026-12-21T14:46:00.700Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -271219,10 +271234,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-apache-shardingsphere-research-knowledge-intelligence-apache-shardingsphere-core.md",
       "title": "Research & Knowledge Intelligence: apache/shardingsphere Core Invariants",
       "repository": "apache/shardingsphere",
-      "source_version": "8aeecc15",
-      "content_hash": "9c44133ac4d5f885bcb504ef3ae1acd28b3f38ff84120dd98151ee7e9ed53db1",
+      "source_version": "cdf9e0b2",
+      "content_hash": "906d04a2133ff39c408d8f8e1e244a6e11229b2f13cebbeca06ecf8149fe13c7",
       "domain_letter": "D",
-      "persisted_at": "2026-12-20T05:56:51.004Z"
+      "persisted_at": "2026-12-21T14:46:02.037Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-shardingsphere": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-shardingsphere",
@@ -271231,10 +271246,10 @@
       "relative_path": "08_VERIFICATION/apache-shardingsphere-verification-protocol-empirical-defect-shield-for-apache-s.md",
       "title": "Verification Protocol: Empirical Defect Shield for apache/shardingsphere",
       "repository": "apache/shardingsphere",
-      "source_version": "8aeecc15",
-      "content_hash": "5c1516c73852df6ee99242a78cddf1048bb785aa6fd996ef7750fae2387fc631",
+      "source_version": "cdf9e0b2",
+      "content_hash": "fe4ac9e6e4426d974a062947ee4a73e198e2fbe02e4420834e9b599a9088e189",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T05:56:51.478Z"
+      "persisted_at": "2026-12-21T14:46:02.382Z"
     },
     "candidate_directive-desktop-register-java-rmi-marshalledobject-for-native-clipboard-reflection": {
       "item_id": "candidate_directive-desktop-register-java-rmi-marshalledobject-for-native-clipboard-reflection",
@@ -473991,10 +474006,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-beclab-olares-content-information-intelligence-beclab-olares-core-invariants.md",
       "title": "Content & Information Intelligence: beclab/Olares Core Invariants",
       "repository": "beclab/Olares",
-      "source_version": "85367f45",
-      "content_hash": "ee0a26f5868eeec6fcaa08460f225fdb86ddc4af225c78d471bc9ccd476801a1",
+      "source_version": "9e64781e",
+      "content_hash": "d2badfa2d82bc82501019d22a0fb316bd40364e07b4e5141fc95bfc52a19b1c7",
       "domain_letter": "I",
-      "persisted_at": "2026-12-18T01:35:01.649Z"
+      "persisted_at": "2026-12-21T14:45:57.155Z"
     },
     "domain_intelligence-content-information-intelligence-beclab-olares-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-beclab-olares-learnings-core-invariants",
@@ -474004,9 +474019,9 @@
       "title": "Content & Information Intelligence: beclab-olares-learnings Core Invariants",
       "repository": "beclab-olares-learnings",
       "source_version": "HEAD",
-      "content_hash": "0ccf0554f46a2701213f21cad0943a55687eb401bf4c2336ce7beabb4089208d",
+      "content_hash": "106d5c7658f58ddf61dc193ecc17764e8db6bb4d70959e263d169f598793adfa",
       "domain_letter": "I",
-      "persisted_at": "2026-12-18T01:35:14.004Z"
+      "persisted_at": "2026-12-21T14:46:09.693Z"
     },
     "rule-13251": {
       "learning_id": "rule-13251",
@@ -550359,6 +550374,120 @@
       "content_hash": "e75016448886cef1859704068a7f9d6aa3ab660a4517d4b106836067e30071bc",
       "domain_letter": "G",
       "persisted_at": "2026-12-21T14:32:46.276Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-2026-12-21-ctrl-wheel-gesture-origin-md": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-2026-12-21-ctrl-wheel-gesture-origin-md",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0VFT-empirical-invariant-guard-in-2026-12-21-ctrl-wheel-gesture-origin-md.md",
+      "title": "Empirical Invariant Guard in 2026-12-21-ctrl-wheel-gesture-origin.md",
+      "repository": "kuddev-pebrel-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0f5d0a50029b66eb42393727449c24b9be281cb9e01d5b7a04647bbdb6007651",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-21T14:46:06.379Z"
+    },
+    "rule-15277": {
+      "learning_id": "rule-15277",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15277,
+      "title": "update Open WebUI retrieval and reranking setup",
+      "source_url": "https://github.com/beclab/Olares",
+      "source_version": "9e64781e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T14:45:55.817Z"
+    },
+    "candidate_directive-update-open-webui-retrieval-and-reranking-setup": {
+      "item_id": "candidate_directive-update-open-webui-retrieval-and-reranking-setup",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0NYT-update-open-webui-retrieval-and-reranking-setup.md",
+      "title": "update Open WebUI retrieval and reranking setup",
+      "repository": "beclab/Olares",
+      "source_version": "9e64781e",
+      "content_hash": "1e572b0ef259aa6a8e94bc83a612295b4964856fb88e94a20e45d260146c00e9",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-21T14:45:56.695Z"
+    },
+    "rule-15278": {
+      "learning_id": "rule-15278",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15278,
+      "title": "nat: reduce IPv4 SNAT stack usage with auxvars",
+      "source_url": "https://github.com/cilium/cilium",
+      "source_version": "f53d248c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T14:45:58.423Z"
+    },
+    "candidate_directive-nat-reduce-ipv4-snat-stack-usage-with-auxvars": {
+      "item_id": "candidate_directive-nat-reduce-ipv4-snat-stack-usage-with-auxvars",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0PZ0-nat-reduce-ipv4-snat-stack-usage-with-auxvars.md",
+      "title": "nat: reduce IPv4 SNAT stack usage with auxvars",
+      "repository": "cilium/cilium",
+      "source_version": "f53d248c",
+      "content_hash": "ba9d01e0829458e33c5e22773e9ec07bc3bfc68a551a933e74cf0542ec2a7812",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-21T14:45:59.293Z"
+    },
+    "rule-15279": {
+      "learning_id": "rule-15279",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15279,
+      "title": "Improve JDBC errors for missing configuration source prefixes",
+      "source_url": "https://github.com/apache/shardingsphere",
+      "source_version": "cdf9e0b2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T14:46:00.700Z"
+    },
+    "candidate_directive-improve-jdbc-errors-for-missing-configuration-source-prefixes": {
+      "item_id": "candidate_directive-improve-jdbc-errors-for-missing-configuration-source-prefixes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0RRM-improve-jdbc-errors-for-missing-configuration-source-prefixes.md",
+      "title": "Improve JDBC errors for missing configuration source prefixes",
+      "repository": "apache/shardingsphere",
+      "source_version": "cdf9e0b2",
+      "content_hash": "57bc5e744f1a8acc69bffaf2b2680ea21a2fc204177f9b223189e053e64262f6",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-21T14:46:01.619Z"
+    },
+    "candidate_directive-docs-update-open-webui-retrieval-and-reranking-setup": {
+      "item_id": "candidate_directive-docs-update-open-webui-retrieval-and-reranking-setup",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0XNR-docs-update-open-webui-retrieval-and-reranking-setup.md",
+      "title": "docs: update Open WebUI retrieval and reranking setup",
+      "repository": "beclab-olares-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9e416469073104920b2b4f4ee0053ae133dc593737deaeed0887840ff01b4b4f",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-21T14:46:09.256Z"
+    },
+    "candidate_directive-bpf-nat-reduce-ipv4-snat-stack-usage-with-auxvars": {
+      "item_id": "candidate_directive-bpf-nat-reduce-ipv4-snat-stack-usage-with-auxvars",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-102V-bpf-nat-reduce-ipv4-snat-stack-usage-with-auxvars.md",
+      "title": "bpf: nat: reduce IPv4 SNAT stack usage with auxvars",
+      "repository": "cilium-cilium-learnings",
+      "source_version": "HEAD",
+      "content_hash": "74419a6d99a711afd02922d6a1a011e688b327ce0213c80671eb8431c437df39",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-21T14:46:12.393Z"
     }
   },
   "ai-builder-brain": {
