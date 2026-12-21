@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-21T09:20:48.654Z",
+  "updated_at": "2026-12-21T09:54:32.031Z",
   "stats": {
-    "total_discovered": 21120,
-    "approved_pending_harvest": 20097,
+    "total_discovered": 21128,
+    "approved_pending_harvest": 20103,
     "harvested_count": 0,
-    "rejected_count": 1023,
+    "rejected_count": 1025,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 20066,
-      "OFFICIAL_DOCUMENTATION": 610,
-      "STANDARDS_AND_SPECIFICATIONS": 247,
+      "COMMUNITY_AND_EXPERT": 20071,
+      "OFFICIAL_DOCUMENTATION": 611,
+      "STANDARDS_AND_SPECIFICATIONS": 249,
       "ENGINEERING_BLOGS": 12,
       "SECURITY_ADVISORIES": 163,
       "LEGAL_AND_REGULATORY": 5,
@@ -457510,6 +457510,168 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sindresorhus-got-learnings.md",
         "fileName": "sindresorhus-got-learnings.md"
+      }
+    },
+    "SRC-31FB5B78118F": {
+      "id": "SRC-31FB5B78118F",
+      "url": "https://github.com/sharkdp/bat/issues/3526",
+      "title": "https://github.com/sharkdp/bat/issues/3526",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T09:54:28.763Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sharkdp-bat-learnings.md",
+        "fileName": "sharkdp-bat-learnings.md"
+      }
+    },
+    "SRC-54B159AFEC0D": {
+      "id": "SRC-54B159AFEC0D",
+      "url": "https://github.com/jsdom/jsdom/issues/1981",
+      "title": "https://github.com/jsdom/jsdom/issues/1981",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T09:54:30.757Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nodejs-undici-learnings.md",
+        "fileName": "nodejs-undici-learnings.md"
+      }
+    },
+    "SRC-3005F9C5B875": {
+      "id": "SRC-3005F9C5B875",
+      "url": "https://github.com/nodejs/undici/issues/6275",
+      "title": "https://github.com/nodejs/undici/issues/6275",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T09:54:31.009Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nodejs-undici-learnings.md",
+        "fileName": "nodejs-undici-learnings.md"
+      }
+    },
+    "SRC-867E0E8CD589": {
+      "id": "SRC-867E0E8CD589",
+      "url": "https://github.com/nodejs/u",
+      "title": "https://github.com/nodejs/u",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T09:54:31.180Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nodejs-undici-learnings.md",
+        "fileName": "nodejs-undici-learnings.md"
+      }
+    },
+    "SRC-4699E9AAB2A2": {
+      "id": "SRC-4699E9AAB2A2",
+      "url": "https://www.rfc-editor.org/rfc/rfc9659.html",
+      "title": "https://www.rfc-editor.org/rfc/rfc9659.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "STANDARDS_AND_SPECIFICATIONS",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.98,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T09:54:31.364Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nodejs-undici-learnings.md",
+        "fileName": "nodejs-undici-learnings.md"
+      }
+    },
+    "SRC-7280E8AAFD2A": {
+      "id": "SRC-7280E8AAFD2A",
+      "url": "http://localhost:4242/",
+      "title": "http://localhost:4242/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-21T09:54:31.687Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nodejs-undici-learnings.md",
+        "fileName": "nodejs-undici-learnings.md"
+      }
+    },
+    "SRC-7B0DB8BE17F6": {
+      "id": "SRC-7B0DB8BE17F6",
+      "url": "http://www.nodejs.org/",
+      "title": "http://www.nodejs.org/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "OFFICIAL_DOCUMENTATION",
+      "discovered_at": "2026-12-21T09:54:31.859Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nodejs-undici-learnings.md",
+        "fileName": "nodejs-undici-learnings.md"
+      }
+    },
+    "SRC-F6B3ED930609": {
+      "id": "SRC-F6B3ED930609",
+      "url": "https://www.rfc-editor.org/rfc/rfc9659",
+      "title": "IETF RFC 9659",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "STANDARDS_AND_SPECIFICATIONS",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.98,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T09:54:32.031Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nodejs-undici-learnings.md",
+        "fileName": "nodejs-undici-learnings.md"
       }
     }
   }

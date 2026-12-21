@@ -2483,10 +2483,10 @@
     "repository": "sharkdp/bat",
     "platform": "github",
     "sourceUrl": "https://github.com/sharkdp/bat",
-    "sourceVersion": "eb800cb0",
+    "sourceVersion": "486090bd",
     "license": "Apache-2.0",
-    "contentHash": "e36c40033a2e962c9dd05e69f494c4afc6a52bb40973d4f421b5f7712ea8f3e4",
-    "lastHarvestedAt": "2026-12-19T18:09:28.863Z",
+    "contentHash": "f0fe54b1b9b1476308d2dec5b05ea80bb5b113a2e3825c7802fff578f7597570",
+    "lastHarvestedAt": "2026-12-21T09:54:20.588Z",
     "learningId": "learn-github-sharkdp-bat"
   },
   "karakeep-app-karakeep": {
@@ -9573,10 +9573,10 @@
     "repository": "nodejs/undici",
     "platform": "github",
     "sourceUrl": "https://github.com/nodejs/undici",
-    "sourceVersion": "68fb0860",
+    "sourceVersion": "fa3bee44",
     "license": "MIT",
-    "contentHash": "d489c22f03fb6f6752b86d3581bb06cb221fa2d202e7a99892bc6fac2b53be02",
-    "lastHarvestedAt": "2026-12-15T15:52:40.254Z",
+    "contentHash": "4f8cd9d0eb39dae14db040ec6f309d4f09f3da560af7e0b293cabd9544755877",
+    "lastHarvestedAt": "2026-12-21T09:54:22.384Z",
     "learningId": "learn-github-nodejs-undici"
   },
   "jordansinger-swiftui-kit": {

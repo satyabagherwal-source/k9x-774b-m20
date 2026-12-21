@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nodejs-undici-learnings.md`  
 > **Source**: github ([https://github.com/nodejs/undici](https://github.com/nodejs/undici))  
-> **Source Version**: `68fb0860`  
+> **Source Version**: `fa3bee44`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T15:52:38.142Z  
+> **Timestamp**: 2026-12-21T09:54:20.828Z  
 > **Learning ID**: `learn-github-nodejs-undici`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nodejs-undici-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nodejs/undici](https://github.com/nodejs/undici))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T15:52:37.999Z  
+> **Harvest Timestamp**: 2026-12-21T09:54:20.824Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: An HTTP/1.1 client, written from scratch for Node.js
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 7837 stars
+- **Stars / Engagement**: 7850 stars
 
 ---
 
@@ -703,415 +703,413 @@ await run()
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ccfc30b9` (2026-12-10)
-**Commit Message**: fix(client): guard queued async drain against stale state (#6367)
+### Incident Patch 1: `e5cacdd1` (2026-12-16)
+**Commit Message**: fix(decompress): accept raw deflate responses (#6381)
 
-**File**: `lib/dispatcher/client.js` (modified, +20/-2)
+* fix(decompress): accept raw deflate responses
+
+Some servers send raw DEFLATE with `Content-Encoding: deflate`, causing `interceptors.decompress()` to fail with `Z_DATA_ERROR` on responses that `fetch()` can read. Share Fetch's format detection with the interceptor so each deflate stage can choose its decoder from its first non-empty chunk.
+
+Pause the inner zlib stream when the readable buffer fills and resume it when the consumer asks for more data. Otherwise an unread Fetch response can buffer the entire decompressed body.
+
+Wait for zlib to finish before signaling the end of the decoded response. This preserves the interceptor's rejection of truncated zlib trailers while allowing Fetch to keep its more permissive flush settings.
+
+Refs: https://github.com/jsdom/jsdom/issues/1981
+Fixes: https://github.com/nodejs/undici/issues/6275
+
+Co-authored-by: GPT-6.3 Astra · Extra High <[REDACTED_EMAIL]>
+
+* test(fetch): cover backpressure for unread deflate bodies
+
+Check that both raw and zlib-wrapped deflate streams buffer less than 1 MiB while unread and deliver the full 16 MiB once consumption starts.
+
+Refs: https://github.com/nodejs/u
+
+**File**: `docs/docs/api/Interceptors.md` (modified, +3/-2)
 ```diff
-@@ -315,7 +315,7 @@ class Client extends DispatcherBase {
-     this[kServerName] = null
-     this[kLocalAddress] = localAddress != null ? localAddress : null
-     this[kResuming] = 0 // 0, idle, 1, scheduled, 2 resuming
--    this[kNeedDrain] = 0 // 0, idle, 1, scheduled, 2 resuming
-+    this[kNeedDrain] = 0 // 0, idle, 1, scheduled, 2 pending
-     this[kHostHeader] = `host: ${this[kHostAuthority]}\r\n`
-     this[kBodyTimeout] = bodyTimeout != null ? bodyTimeout : 300e3
-     this[kHeadersTimeout] = headersTimeout != null ? headersTimeout : 300e3
-@@ -769,6 +769,24 @@ function emitDrain (client) {
-   client.emit('drain', client[kUrl], [client])
- }
+@@ -199,8 +199,9 @@ const agent = new Agent().compose(
+ ## `interceptors.decompress([opts])`
  
-+function emitDrainAsync (client) {
-+  if (client[kNeedDrain] !== 1) {
-+    return
-+  }
-+
-+  if (client.closed || client.destroyed) {
-+    client[kNeedDrain] = 0
-+    return
-+  }
-+
-+  if (client[kBusy]) {
-+    client[kNeedDrain] = 2
-+    return
-+  }
-+
-+  emitDrain(client)
-+}
-+
- function resume (client, sync) {
-   if (client[kResuming] === 2) {
-     return
-@@ -808,7 +826,7 @@ function _resume (client, sync) {
-     } else if (client[kNeedDrain] === 2) {
-       if (sync) {
-         client[kNeedDrain] = 1
--        queueMicrotask(() => emitDrain(client))
-+        queueMicrotask(() => emitDrainAsync(client))
-       } else {
-         emitDrain(client)
-       }
+ Automatically decompresses response bodies encoded with `gzip`, `x-gzip`,
+-`br` (Brotli), `deflate`, or `zstd`. Any other coding, including `compress`
+-and `x-compress`, is left untouched, matching `fetch()`. As required by
++`br` (Brotli), `deflate`, or `zstd`. Like `fetch()`, the interceptor accepts both
++zlib-wrapped and raw DEFLATE streams for `Content-Encoding: deflate`.
++Any other coding, including `compress` and `x-compress`, is left untouched. As required by
+ [RFC 9659](https://www.rfc-editor.org/rfc/rfc9659.html), a `zstd` frame that
+ requires a window size larger than 8 MB fails to decode.
+ 
 ```
 
-**File**: `test/client-drain.js` (added, +135/-0)
+**File**: `lib/core/inflate.js` (added, +62/-0)
 ```diff
-@@ -0,0 +1,135 @@
+@@ -0,0 +1,62 @@
 +'use strict'
 +
-+const { test } = require('node:test')
-+const assert = require('node:assert')
-+const http = require('node:http')
 +const { Duplex } = require('node:stream')
-+const { once } = require('node:events')
-+const { Client } = require('..')
-+const { kBusy, kConnect, kNeedDrain } = require('../lib/core/symbols')
++const zlib = require('node:zlib')
 +
-+const flush = () => new Promise(setImmediate)
++// Some servers omit the zlib wrapper for `Content-Encoding: deflate` (RFC 9110 §8.4.1.2).
++// Choose the decoder from the first non-empty chunk of this decoding stage.
++class InflateStream extends Duplex {
++  #options
++  #inflate
 +
-+async function setupClient (t, clientOpts = {}) {
-+  let release = false
-+  const pending = []
-+  const server = http.createServer((_req, res) => {
-+    if (release) {
-+      res.end('ok')
-+    } else {
-+      pending.push(res)
++  constructor (options) {
++    super()
++    this.#options = options
++  }
++
++  #getInflater (firstByte) {
++    if (!this.#inflate) {
++      // The low nibble of the zlib header is the compression method (8 for DEFLATE).
++      // For empty input, let zlib apply the caller's `finishFlush` policy.
++      const inflate = firstByte === undefined || (firstByte & 0x0F) === 0x08
++        ? zlib.createInflate(this.#options)
++        : zlib.createInflateRaw(this.#options)
++      this.#inflate = inflate
++      inflate.on('data', chunk => {
++        if (!this.push(chunk)) {
++          inflate.pause()
++        }
++      })
++      // Only end the readable side once zlib has flushed and checked the trailer.
++      inflate.on('end', () => this.push(null))
++      inflate.on('error', err => this.destroy(err))
 +    }
-+  })
-+  server.listen(0, '127.0.0.1')
-+  await once(server, 'listening')
++    return this.#inflate
++  }
 +
-+  const client = new Client(`http://127.0.0.1:${server.address().port}`, clientOpts)
-+  t.after(async () => {
-+    for (const res of pending) res.destroy()
-+    await client.destroy()
-+    server.closeAllConnections()
-+    await new Promise((resolve) => server.close(resolve))
-+  })
++  _read () {
++    this.#inflate?.resume()
++  }
 +
-+  await new Promise((resolve) => client[kConnect](resolve))
-+
-+  return {
-+    client,
-+    releaseAll () {
-+      release = true
-+      while (pending.length > 0) pending.shift().end('ok')
++  _write (chunk, encoding, callback) {
++    if (chunk.length === 0) {
++      callback()
++      return
 +    }
++    this.#getInflater(chunk[0]).write(chunk, encoding, callback)
++  }
++
++  _final (callback) {
++    this.#getInflater().end(callback)
++  }
++
++  _destroy (err, callback) {
++    this.#inflate?.destroy()
++    callback(err)
 +  }
 +}
 +
-+test('no spurious queued drain while busy, while valid drain still fires', async (t) => {
-+  const { client, releaseAll } = await setupClient(t, { pipelining: 2 })
-+  const drainBusyStates = []
-+  client.on('drain', () => drainBusyStates.push(client[kBusy]))
-+
-+  const p1 = client.request({ path: '/1', method: 'GET', blocking: false })
-+  const p2 = client.request({ path: '/2', method: 'GET', blocking: false })
-+  assert.strictEqual(client[kNeedDrain], 2)
-+
-+  // Queue emitDrainAsync microtask, then immediately fill the new slots before it runs.
-+  client.pipelining = 4
-+  assert.strictEqual(client[kNeedDrain], 1)
-+  const p3 = client.request({ path: '/3', method: 'GET', blocking: false })
-+  const p4 = client.request({ path: '/4', method: 'GET', blocking: false })
-+  assert.strictEqual(client[kNeedDrain], 2)
-+
-+  await flush()
-+  assert.deepStrictEqual(drainBusyStates, [])
-+
-+  const drainPromise = once(client, 'drain')
-+  releaseAll()
-+  for (const res of await Promise.all([p1, p2, p3, p4])) {
-+    await res.body.text()
-+  }
-+
-+  await drainPromise
-+  assert.ok(drainBusyStates.length >= 1)
-+  assert.ok(drainBusyStates.every((busy) => busy === false))
-+})
-+
-+test('queued drain re-checks kBusy when socket resets before microtask runs', async (t) => {
-+  let socket = null
-+  const client = new Client('http://localhost:1', {
-+    pipelining: 1,
-+    connect (_opts, cb) {
-+      socket = new Duplex({ read () {}, write (_c, _e, writeCb) { writeCb() } })
-+      process.nextTick(() => cb(null, socket))
-+    }
-+  })
-+  t.after(() => client.destroy())
-+
-+  await new Promise((resolve) => client[kConnect](resolve))
-+
-+  const drainBusyStates = []
-+  client.on('drain', () => drainBusyStates.push(client[kBusy]))
-+
-+  const p1 = client.request({ path: '/1', method: 'GET', blocking: false })
-+  client.pipelining = 2
-+  assert.strictEqual(client[kNeedDrain], 1)
-+
-+  // Connection: close sets socket[kReset] = true (kBusy === true) without calling _resume().
-+  socket.push(Buffer.from('HTTP/1.1 200 OK\r\nConnection: close\r\nContent-Length: 4\r\n\r\n'))
-+  socket.emit('readable')
-+  assert.strictEqual(client[kNeedDrain], 1)
-+  assert.strictEqual(client[kBusy], true)
-+
-+  await flush()
-+  assert.deepStrictEqual(drainBusyStates, [])
-+  assert.strictEqual(client[kNeedDrain], 2)
-+
-+  const drainPromise = once(client, 'drain')
-+  socket.push(Buffer.from('done'))
-+  assert.strictEqual(await (await p1).body.text(), 'done')
-+
-+  await drainPromise
-+  assert.deepStrictEqual(drainBusyStates, [false])
-+})
-+
-+for (const method of ['close', 'destroy']) {
-+  test(`no spurious queued drain emitted after ${method}()`, async (t) => {
-+    const { client, releaseAll } = await setupClient(t, { pipelining: 1 })
-+    let drains = 0
-+    client.on('drain', () => { drains++ })
-+
-+    const p1 = client.request({ path: '/1', method: 'GET', blocking: false }).catch(() => null)
-+    client.pipelining = 2
-+    assert.strictEqual(client[kNeedDrain], 1)
-+
-+    const done = client[method]()
-+    await flush()
-+    assert.strictEqual(drains, 0)
-+    assert.strictEqual(client[kNeedDrain], 0)
-+
-+    if (method === 'close') releaseAll()
-+    const res = await p1
-+    if (res) await res.body.text()
-+    await done
-+
-+    assert.strictEqual(drains, 0)
-+  })
++/** @param {zlib.ZlibOptions} [options] */
++module.exports = function createInflate (options) {
++  return new InflateStream(options)
 +}
 ```
 
----
-
-### Incident Patch 2: `41ad0e70` (2026-12-14)
-**Commit Message**: build(deps-dev): bump rolldown from 1.4.0 to 1.5.0 (#6389)
-
-Bumps [rolldown](https://github.com/rolldown/rolldown/tree/HEAD/packages/rolldown) from 1.4.0 to 1.5.0.
-- [Release notes](https://github.com/rolldown/rolldown/releases)
-- [Changelog](https://github.com/rolldown/rolldown/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/rolldown/rolldown/commits/v1.5.0/packages/rolldown)
-
----
-updated-dependencies:
-- dependency-name: rolldown
-  dependency-version: 1.5.0
-  dependency-type: direct:development
-  update-type: version-update:semver-minor
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `package-lock.json` (modified, +72/-72)
+**File**: `lib/interceptor/decompress.js` (modified, +6/-5)
 ```diff
-@@ -1589,9 +1589,9 @@
-       }
-     },
-     "node_modules/@oxc-project/types": {
--      "version": "0.161.0",
--      "resolved": "https://registry.npmjs.org/@oxc-project/types/-/types-0.161.0.tgz",
--      "integrity": "sha512-9vJdwWhmlmA/bqykS4fdREI7aDvCjoYucXAB8ARsIZWFLx/1NeNXhTPgQab6ZuDp99exJXBlY1mY/oJf7rXYqg==",
-+      "version": "0.162.0",
-+      "resolved": "https://registry.npmjs.org/@oxc-project/types/-/types-0.162.0.tgz",
-+      "integrity": "sha512-SVukuGasuFVkkizEZzNKauDslMfxkN7zxH/62XF81EBwOutSbuiR+ZfhUNB5ub3qPou2Wdr0Pho2Q5fGal2hLQ==",
-       "dev": true,
-       "license": "MIT",
-       "funding": {
-@@ -1939,9 +1939,9 @@
-       }
-     },
-     "node_modules/@rolldown/binding-android-arm-eabi": {
--      "version": "1.4.0",
--      "resolved": "https://registry.npmjs.org/@rolldown/binding-android-arm-eabi/-/binding-android-arm-eabi-1.4.0.tgz",
--      "integrity": "sha512-XvouOmCwiV6erLhn4u3gtzT3RE/tXmtG+0HS4r7t1sbUmSLzK4ZUsi8/dexfb/jGEgmjdh+9vWjsOz6pjpHw0Q==",
-+      "version": "1.5.0",
-+      "resolved": "https://registry.npmjs.org/@rolldown/binding-android-arm-eabi/-/binding-android-arm-eabi-1.5.0.tgz",
-+      "integrity": "sha512-mVGBvtgeA4lVt+S5Cpd9fz+E/bzJTCSZkI+LX+SEayvqIR9LtN8Ue2WccYM2AOx7t4ggsEUmMi/OQt+xmqmlew==",
-       "cpu": [
-         "arm"
-       ],
-@@ -1956,9 +1956,9 @@
-       }
-     },
-     "node_modules/@rolldown/binding-android-arm64": {
--      "version": "1.4.0",
--      "resolved": "https://registry.npmjs.org/@rolldown/binding-android-arm64/-/binding-android-arm64-1.4.0.tgz",
--      "integrity": "sha512-Yp+iVZ3jPyljcLjH+0uJvcWZ4Gn92+hSoWyEJ76YL7LlPT1D5jxIdhi7tFdAJcszVVHn0bE3XnjWtoeMrQnGjA==",
-+      "version": "1.5.0",
-+      "resolved": "https://registry.npmjs.org/@rolldown/binding-android-arm64/-/binding-android-arm64-1.5.0.tgz",
-+      "integrity": "sha512-TYYECfZutFXbiIMLROVB0p//ZZp6NiyCxLwdICKL1ePQjG5ruTCznQCJfy4YiM/dRnTntGKeCsawUGK5sJOyXw==",
-       "cpu": [
-         "arm64"
-       ],
-@@ -1973,9 +1973,9 @@
-       }
-     },
-     "node_modules/@rolldown/binding-darwin-arm64": {
--      "version": "1.4.0",
--      "resolved": "https://registry.npmjs.org/@rolldown/binding-darwin-arm64/-/binding-darwin-arm64-1.4.0.tgz",
--      "integrity": "sha512-vROGxLbehwpEJznzoVmAt6unArrRCBVTXAaBnldxHCASDhenMULoPjqZzkWwnQ3/20C/pERj/adTTr9PQynl6w==",
-+      "version": "1.5.0",
-+      "resolved": "https://registry.npmjs.org/@rolldown/binding-darwin-arm64/-/binding-darwin-arm64-1.5.0.tgz",
-+      "integrity": "sha512-/cjoSJ0hlNkhQXGFBLj1XYqBx8LuxSomWroAO4++ilW2hlq9kIwQuaipj2FZEqJEYNPFobDAYTdmKwPz3+lt0w==",
-       "cpu": [
-         "arm64"
-       ],
-@@ -1990,9 +1990,9 @@
-       }
-     },
-     "node_modules/@rolldown/binding-darwin-x64": {
--      "version": "1.4.0",
--      "resolved": "https://registry.npmjs.org/@rolldown/binding-darwin-x64/-/binding-darwin-x64-1.4.0.tgz",
--      "integrity": "sha512-A12NhHpNYUBQn6zyQ3Di58VvGdcJID2Knd0+fjOiEA9AnOYl/A4D61skc/J/2DNU4XUB6v59ALhuJQwPUFxXXw==",
-+      "version": "1.5.0",
-+      "resolved": "https://registry.npmjs.org/@rolldown/binding-darwin-x64/-/binding-darwin-x64-1.5.0.tgz",
-+      "integrity": "sha512-dPlXQVriHhueYf8+E4q9SpvRZx3lpYyCcMjjMhpOQUPwLS9s98RlrzAAUrS/9w2IjZV2lKpKVg7618Nij+Quyw==",
-       "cpu": [
-         "x64"
-       ],
-@@ -2007,9 +2007,9 @@
-       }
-     },
-     "node_modules/@rolldown/binding-freebsd-x64": {
--      "version": "1.4.0",
--      "resolved": "https://registry.npmjs.org/@rolldown/binding-freebsd-x64/-/binding-freebsd-x64-1.4.0.tgz",
--      "integrity": "sha512-JQEGbCIyh3JiOZwWd4R4AJUSo0g6f4jdsJIkgFizVqw/57rc8j4a3VAw8gJUehSXTH0ZDPSUJWTvuexqZj63lQ==",
-+      "version": "1.5.0",
-+      "resolved": "https://registry.npmjs.org/@rolldown/binding-freebsd-x64/-/binding-freebsd-x64-1.5.0.tgz",
-+      "integrity": "sha512-IqXtiHXyrlUj/pXRIJj4TQV3jQTAQp9OPD5axSTsRWXMwCxC6G73nQlPOGw6L9hVdoc7W6SmcBGlpufBdbL70Q==",
-       "cpu": [
-         "x64"
-       ],
-@@ -2024,9 +2024,9 @@
-       }
-     },
-     "node_modules/@rolldown/binding-linux-arm-gnueabihf": {
--      "version": "1.4.0",
--      "resolved": "https://registry.npmjs.org/@rolldown/binding-linux-arm-gnueabihf/-/binding-linux-arm-gnueabihf-1.4.0.tgz",
--      "integrity": "sha512-uIqIOaVL+fXepn9456vCfc6kd1Vej9juCiQHP55tifjtKOvl6k4zVTeEUNcJUHXCSSmDgcTuvMtQU8o9SaDQrQ==",
-+      "version": "1.5.0",
-+      "resolved": "https://registry.npmjs.org/@rolldown/binding-linux-arm-gnueabihf/-/binding-linux-arm-gnueabihf-1.5.0.tgz",
-+      "integrity": "sha512-osVxlPHDj4eazfX13w6ZFE258WhXjA6cvLX5gL+yoB+xg3dv1eSgO4fWywpCHbJBIuzKzbq6a53OsEBLsch9YA==",
-       "cpu": [
-         "arm"
-       ],
-@@ -2041,9 +2041,9 @@
-       }
-     },
-     "node_modules/@rolldown/binding-linux-arm64-gnu": {
--      "version": "1.4.0",
--      "resolved": "https://registry.npmjs.org/@rolldown/binding-linux-arm64-gnu/-/binding-linux-arm64-gnu-1.4.0.tgz",
--      "integrity": "sha512-OLLIjbthXdV25tvt0t/Jg1lOQb3BIIBRd3FwBpIR8w5pLJW5RkWwEEU6izcmh8kTBFOz79MKukqNrt5BNuYLCw==",
-+      "version": "1.5.0",
-+      "resolved": "https://regis
+@@ -1,13 +1,14 @@
+ 'use strict'
+ 
+-const { createInflate, createGunzip, createBrotliDecompress, createZstdDecompress, constants } = require('node:zlib')
++const { createGunzip, createBrotliDecompress, createZstdDecompress, constants } = require('node:zlib')
+ const { pipeline, Transform: TransformStream } = require('node:stream')
++const createInflate = require('../core/inflate')
+ const { InvalidArgumentError, ResponseExceededMaxSizeError } = require('../core/errors')
+ const DecoratorHandler = require('../handler/decorator-handler')
+ 
+ /** @typedef {import('node:stream').Transform} Transform */
+ /** @typedef {import('node:stream').Transform} Controller */
+-/** @typedef {Transform&import('node:zlib').Zlib} DecompressorStream */
++/** @typedef {import('node:stream').Duplex} DecompressorStream */
+ 
+ class DecompressController {
+   #onPause
+@@ -114,7 +115,7 @@ function createMaxSizeLimiter (maxSize) {
+  */
+ 
+ class DecompressHandler extends DecoratorHandler {
+-  /** @type {Transform[]} */
++  /** @type {DecompressorStream[]} */
+   #decompressors = []
+   /** @type {Record<string, string | string[]> | undefined} */
+   #trailers
+@@ -286,7 +287,7 @@ class DecompressHandler extends DecoratorHandler {
+    * Creates a chain of decompressors for multiple content encodings
+    *
+    * @param {string} encodings - Comma-separated list of content encodings
+-   * @returns {Array<Transform>} - Array of decompressor and limiting streams
++   * @returns {Array<DecompressorStream>} - Array of decompressor and limiting streams
+    * @throws {Error} - If the number of content-encodings exceeds the maximum allowed
+    */
+   #createDecompressionChain (encodings) {
+@@ -318,7 +319,7 @@ class DecompressHandler extends DecoratorHandler {
+       return decompressors
+     }
+ 
+-    /** @type {Transform[]} */
++    /** @type {DecompressorStream[]} */
+     const streams = []
+     for (let i = 0; i < decompressors.length; i++) {
+       streams.push(decompressors[i])
 ```
 
----
-
-### Incident Patch 3: `9ebc686b` (2026-12-14)
-**Commit Message**: build(deps-dev): bump neostandard from 0.14.1 to 0.14.2 (#6391)
-
-Bumps [neostandard](https://github.com/neostandard/neostandard) from 0.14.1 to 0.14.2.
-- [Release notes](https://github.com/neostandard/neostandard/releases)
-- [Changelog](https://github.com/neostandard/neostandard/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/neostandard/neostandard/compare/v0.14.1...v0.14.2)
-
----
-updated-dependencies:
-- dependency-name: neostandard
-  dependency-version: 0.14.2
-  dependency-type: direct:development
-  update-type: version-update:semver-patch
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `package-lock.json` (modified, +17/-17)
+**File**: `lib/web/fetch/util.js` (modified, +1/-51)
 ```diff
-@@ -5309,6 +5309,19 @@
-         "url": "https://github.com/sponsors/isaacs"
-       }
-     },
-+    "node_modules/globals": {
-+      "version": "17.15.0",
-+      "resolved": "https://registry.npmjs.org/globals/-/globals-17.15.0.tgz",
-+      "integrity": "sha512-OyBOdPnzu9B2lFpums9/4wcyNHx4haAxY2X5PgO9LqCvXJgKYMMr/1y4TU7om/vTy4eYqRsVes1ZTJEJYKap8Q==",
-+      "dev": true,
-+      "license": "MIT",
-+      "engines": {
-+        "node": ">=18"
-+      },
-+      "funding": {
-+        "url": "https://github.com/sponsors/sindresorhus"
-+      }
-+    },
-     "node_modules/globby": {
-       "version": "11.1.0",
-       "resolved": "https://registry.npmjs.org/globby/-/globby-11.1.0.tgz",
-@@ -6952,9 +6965,9 @@
-       "license": "MIT"
-     },
-     "node_modules/neostandard": {
--      "version": "0.14.1",
--      "resolved": "https://registry.npmjs.org/neostandard/-/neostandard-0.14.1.tgz",
--      "integrity": "sha512-cEGi7ADMWJRTcdsZeDXCyA1ZeJLQPBq6HP9z9CE1ysu+CJOKYt59ADG0BT6ETonuF6xNXZbMiNc8S8prYys4aQ==",
-+      "version": "0.14.2",
-+      "resolved": "https://registry.npmjs.org/neostandard/-/neostandard-0.14.2.tgz",
-+      "integrity": "sha512-IU9ZOlUefcig4kG+42o5lisaqpIsjVvGgsWGUq3wBTvCi98rpBAo9jjcnOHqDFb6ZmbZsx9da15Ti4T7PfjmPw==",
-       "dev": true,
-       "license": "MIT",
-       "dependencies": {
-@@ -6963,7 +6976,7 @@
-         "eslint-plugin-n": "^18.2.2",
-         "eslint-plugin-promise": "^7.3.0",
-         "find-up": "^8.0.0",
--        "globals": "^17.9.0",
-+        "globals": "^17.14.0",
-         "peowly": "^2.0.1",
-         "typescript-eslint": "^8.56.0"
-       },
-@@ -6994,19 +7007,6 @@
-         "url": "https://github.com/sponsors/sindresorhus"
-       }
-     },
--    "node_modules/neostandard/node_modules/globals": {
--      "version": "17.13.0",
--      "resolved": "https://registry.npmjs.org/globals/-/globals-17.13.0.tgz",
--      "integrity": "sha512-RwMTC61u7hrG3ZJMkZQOK4JLJrKS8QtoTii63EmWvFXHqycY9FObBJQCbsLxSO8kjKhWE5kV1GC+Vb1g3RI0Zg==",
--      "dev": true,
--      "license": "MIT",
--      "engines": {
--        "node": ">=18"
--      },
--      "funding": {
--        "url": "https://github.com/sponsors/sindresorhus"
+@@ -1,7 +1,6 @@
+ 'use strict'
+ 
+-const { Transform } = require('node:stream')
+-const zlib = require('node:zlib')
++const createInflate = require('../../core/inflate')
+ const { redirectStatusSet, referrerPolicyTokens, badPortsSet } = require('./constants')
+ const { getGlobalOrigin } = require('./global')
+ const { collectAnHTTPQuotedString, parseMIMEType } = require('./data-url')
+@@ -1241,55 +1240,6 @@ function buildContentRange (rangeStart, rangeEnd, fullLength) {
+   return contentRange
+ }
+ 
+-// A Stream, which pipes the response to zlib.createInflate() or
+-// zlib.createInflateRaw() depending on the first byte of the Buffer.
+-// If the lower byte of the first byte is 0x08, then the stream is
+-// interpreted as a zlib stream, otherwise it's interpreted as a
+-// raw deflate stream.
+-class InflateStream extends Transform {
+-  #zlibOptions
+-
+-  /** @param {zlib.ZlibOptions} [zlibOptions] */
+-  constructor (zlibOptions) {
+-    super()
+-    this.#zlibOptions = zlibOptions
+-  }
+-
+-  _transform (chunk, encoding, callback) {
+-    if (!this._inflateStream) {
+-      if (chunk.length === 0) {
+-        callback()
+-        return
 -      }
--    },
-     "node_modules/neostandard/node_modules/locate-path": {
-       "version": "8.0.0",
-       "resolved": "https://registry.npmjs.org/locate-path/-/locate-path-8.0.0.tgz",
+-      this._inflateStream = (chunk[0] & 0x0F) === 0x08
+-        ? zlib.createInflate(this.#zlibOptions)
+-        : zlib.createInflateRaw(this.#zlibOptions)
+-
+-      this._inflateStream.on('data', this.push.bind(this))
+-      this._inflateStream.on('end', () => this.push(null))
+-      this._inflateStream.on('error', (err) => this.destroy(err))
+-    }
+-
+-    this._inflateStream.write(chunk, encoding, callback)
+-  }
+-
+-  _final (callback) {
+-    if (this._inflateStream) {
+-      this._inflateStream.end()
+-      this._inflateStream = null
+-    }
+-    callback()
+-  }
+-}
+-
+-/**
+- * @param {zlib.ZlibOptions} [zlibOptions]
+- * @returns {InflateStream}
+- */
+-function createInflate (zlibOptions) {
+-  return new InflateStream(zlibOptions)
+-}
+-
+ /**
+  * @see https://fetch.spec.whatwg.org/#concept-header-extract-mime-type
+  * @param {import('./headers').HeadersList} headers
+```
+
+**File**: `test/fetch/util.js` (modified, +20/-0)
+```diff
+@@ -1,6 +1,7 @@
+ 'use strict'
+ 
+ const { describe, test } = require('node:test')
++const zlib = require('node:zlib')
+ const util = require('../../lib/web/fetch/util')
+ const { HeadersList } = require('../../lib/web/fetch/headers')
+ 
+@@ -310,3 +311,22 @@ describe('isOriginIPPotentiallyTrustworthy()', () => {
+     })
+   })
+ })
++
++describe('createInflate', () => {
++  for (const [name, deflate] of [['zlib', zlib.deflateSync], ['raw', zlib.deflateRawSync]]) {
++    test(`buffers a bounded amount when not read (${name} deflate)`, async (t) => {
++      const size = 16 * 1024 * 1024
++      const inflate = util.createInflate()
++      inflate.end(deflate(Buffer.alloc(size)))
++
++      await new Promise((resolve) => setTimeout(resolve, 100))
++      t.assert.ok(inflate.readableLength < 1024 * 1024, `buffered ${inflate.readableLength} bytes`)
++
++      let total = 0
++      for await (const chunk of inflate) {
++        total += chunk.length
++      }
++      t.assert.strictEqual(total, size)
++    })
++  }
++})
+```
+
+**File**: `test/interceptors/decompress.js` (modified, +37/-1)
+```diff
+@@ -4,7 +4,7 @@ const { test, after } = require('node:test')
+ const assert = require('node:assert/strict')
+ const { createServer } = require('node:http')
+ const { once } = require('node:events')
+-const { createGzip, createDeflate, createBrotliCompress, createZstdCompress, deflateSync, gzipSync } = require('node:zlib')
++const { createGzip, createDeflate, createBrotliCompress, createZstdCompress, deflateRawSync, deflateSync, gzipSync } = require('node:zlib')
+ const { tspl } = require('@matteo.collina/tspl')
+ 
+ const { Client, DecoratorHandler, errors, getGlobalDispatcher, setGlobalDispatcher, request, interceptors } = require('../..')
+@@ -345,6 +345,37 @@ test('should decompress deflate response', async t => {
+   await t.completed
+ })
+ 
++function decompressDeflate (...chunks) {
++  const output = []
++  const { promise, resolve, reject } = Promise.withResolvers()
++  const { controller, sourceHandler } = createControlledDispatch({
++    onResponseStart () {},
++    onResponseData (controller, chunk) { output.push(chunk) },
++    onResponseEnd () { resolve(Buffer.concat(output)) },
++    onResponseError (controller, err) { reject(err) }
++  })
++  sourceHandler.onResponseStart(controller, 200, { 'content-encoding': 'deflate' }, 'OK')
++  for (const chunk of chunks) {
++    sourceHandler.onResponseData(controller, chunk)
++  }
++  sourceHandler.onResponseEnd(controller, {})
++  return promise
++}
++
++for (const [format, compress] of [['zlib-wrapped', deflateSync], ['raw', deflateRawSync]]) {
++  test(`should detect ${format} deflate from the first non-empty chunk`, async () => {
++    const data = Buffer.from('This response is compressed with deflate.')
++    const compressed = compress(data)
++    const body = await decompressDeflate(Buffer.alloc(0), compressed.subarray(0, 1), compressed.subarray(1))
++    assert.deepEqual(body, data)
++  })
++}
++
++test('should reject a truncated zlib trailer after the compressed input ends', async () => {
++  const compressed = deflateSync('truncated').subarray(0, -2)
++  await assert.rejects(decompressDeflate(compressed), { code: 'Z_BUF_ERROR' })
++})
++
+ test('should decompress brotli response', async t => {
+   t = tspl(t, { plan: 3 })
+ 
+@@ -1122,6 +1153,11 @@ for (const { name, contentEncoding, compress } of [
+     name: 'chained decoders',
+     contentEncoding: 'gzip, deflate',
+     compress: payload => deflateSync(gzipSync(payload))
++  },
++  {
++    name: 'raw deflate inside gzip',
++    contentEncoding: 'deflate, gzip',
++    compress: payload => gzipSync(deflateRawSync(payload))
+   }
+ ]) {
+   test(`decompress backpressure delays ${name} completion after the final chunk`, { timeout: 5000 }, async () => {
+```
+
+---
+
+### Incident Patch 2: `fa3bee44` (2026-12-20)
+**Commit Message**: fix(types): add BalancedPool maxWeightPerServer and errorPenalty options (#6417)
+
+**File**: `test/types/balanced-pool.test-d.ts` (modified, +2/-0)
+```diff
+@@ -9,6 +9,8 @@ expectAssignable<BalancedPool>(new BalancedPool(new URL('http://localhost'), {})
+ expectAssignable<BalancedPool>(new BalancedPool('', { factory: () => new Dispatcher() }))
+ expectAssignable<BalancedPool>(new BalancedPool('', { factory: (origin, opts) => new Client(origin, opts) }))
+ expectAssignable<BalancedPool>(new BalancedPool('', { connections: 1 }))
++expectAssignable<BalancedPool>(new BalancedPool('', { maxWeightPerServer: 50, errorPenalty: 10 }))
++expectAssignable<BalancedPool.Options>({ maxWeightPerServer: 50, errorPenalty: 10 })
+ expectAssignable<BalancedPool>(new BalancedPool(['http://localhost:4242', 'http://www.nodejs.org']))
+ expectAssignable<BalancedPool>(new BalancedPool([new URL('http://localhost:4242'), new URL('http://www.nodejs.org')], {}))
+ 
+```
+
+**File**: `types/balanced-pool.d.ts` (modified, +10/-1)
+```diff
+@@ -7,7 +7,7 @@ export default BalancedPool
+ type BalancedPoolConnectOptions = Omit<Dispatcher.ConnectOptions, 'origin'>
+ 
+ declare class BalancedPool extends Dispatcher {
+-  constructor (url: string | string[] | URL | URL[], options?: Pool.Options)
++  constructor (url: string | string[] | URL | URL[], options?: BalancedPool.Options)
+ 
+   addUpstream (upstream: string | URL): BalancedPool
+   removeUpstream (upstream: string | URL): BalancedPool
+@@ -28,3 +28,12 @@ declare class BalancedPool extends Dispatcher {
+     callback: (err: Error | null, data: Dispatcher.ConnectData) => void
+   ): void
+ }
++
++declare namespace BalancedPool {
++  export interface Options extends Pool.Options {
++    /** The maximum weight any single upstream can reach. Default `100`. */
++    maxWeightPerServer?: number;
++    /** The amount by which an upstream's weight is decreased on a connection error and increased on a successful connection. Default `15`. */
++    errorPenalty?: number;
++  }
++}
+```
+
+---
+
+### Incident Patch 3: `fb627074` (2026-12-16)
+**Commit Message**: fix(types): declare MockAgent isMockActive (#6355)
+
+The getter is documented in docs/docs/api/MockAgent.md and exists at runtime, but was missing from the type declarations.
+
+Signed-off-by: vansharora21 <[REDACTED_EMAIL]>
+
+**File**: `test/types/mock-agent.test-d.ts` (modified, +3/-0)
+```diff
+@@ -33,6 +33,9 @@ expectAssignable<MockAgent>(new MockAgent({}))
+   // activate
+   expectAssignable<void>(mockAgent.activate())
+ 
++  // isMockActive
++  expectType<boolean>(mockAgent.isMockActive)
++
+   // enableNetConnect
+   expectAssignable<void>(mockAgent.enableNetConnect())
+   expectAssignable<void>(mockAgent.enableNetConnect(''))
+```
+
+**File**: `types/mock-agent.d.ts` (modified, +2/-0)
+```diff
+@@ -21,6 +21,8 @@ declare class MockAgent<TMockAgentOptions extends MockAgent.Options = MockAgent.
+   deactivate (): void
+   /** Enables mocking in a MockAgent instance. When instantiated, a MockAgent is automatically activated. Therefore, this method is only effective after `MockAgent.deactivate` has been called. */
+   activate (): void
++  /** `true` while mocking is active, `false` after `MockAgent.deactivate` has been called. */
++  readonly isMockActive: boolean
+   /** Define host matchers so only matching requests that aren't intercepted by the mock dispatchers will be attempted. */
+   enableNetConnect (): void
+   enableNetConnect (host: string): void
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6391** (2026-12-14): build(deps-dev): bump neostandard from 0.14.1 to 0.14.2 (@dependabot[bot])
-- **PR #6390** (2026-12-14): build(deps-dev): bump eslint from 10.16.0 to 10.17.0 (@dependabot[bot])
-- **PR #6389** (2026-12-14): build(deps-dev): bump rolldown from 1.4.0 to 1.5.0 (@dependabot[bot])
-- **PR #6388** (2026-12-14): build(deps-dev): bump ws from 8.23.1 to 8.23.2 (@dependabot[bot])
-- **PR #6386** (2026-12-14): fix: Aligned Milo's WASM build with llhttp and fixed fragmented header parsing. (@ShogunPanda)
-- **PR #6376** (closed): fix(websocket): drop the parser when the connection closes (@ThanhNguyxn07)
+- **PR #6417** (2026-12-20): fix(types): add BalancedPool maxWeightPerServer and errorPenalty options (@vansharora21)
+- **PR #6415** (closed): fix(websocket): transition established WebSocket to CLOSING in failWebsocketConnection (@Shashankcodelover)
+- **PR #6414** (closed): perf(fetch): fast-path cached-source Response bodies (@61465)
+- **PR #6411** (closed): fix(websocket): stop delivering messages after connection failure (@furkanarslangray-design)
+- **PR #6408** (closed): fix(websocket): stop delivering frames after failWebsocketConnection (@alabahri)
+- **PR #6405** (closed): fix(websocket): handle rejected Blob reads in SendQueue without deadlocking (@onlineopti)
 
 ---
 
@@ -1131,48 +1129,31 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. client): guard queued async drain against stale state
+## X. decompress): accept raw deflate responses
 
 **RULE**:
-When implementing operations in `lib/dispatcher/client.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nodejs/undici. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/docs/api/Interceptors.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nodejs/undici. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ccfc30b9`: client): guard queued async drain against stale state. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e5cacdd1`: decompress): accept raw deflate responses. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `lib/dispatcher/client.js`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/docs/api/Interceptors.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-    this[kNeedDrain] = 0 // 0, idle, 1, scheduled, 2 pending
-function emitDrainAsync (client) {
-  if (client[kNeedDrain] !== 1) {
-    return
-  }
-
-  if (client.closed || client.destroyed) {
-    client[kNeedDrain] = 0
-    return
-  }
-
-  if (client[kBusy]) {
-    client[kNeedDrain] = 2
-    return
-  }
-
-  emitDrain(client)
-}
-
-        queueMicrotask(() => emitDrainAsync(client))
+`br` (Brotli), `deflate`, or `zstd`. Like `fetch()`, the interceptor accepts both
+zlib-wrapped and raw DEFLATE streams for `Content-Encoding: deflate`.
+Any other coding, including `compress` and `x-compress`, is left untouched. As required by
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-    this[kNeedDrain] = 0 // 0, idle, 1, scheduled, 2 resuming
-        queueMicrotask(() => emitDrain(client))
+`br` (Brotli), `deflate`, or `zstd`. Any other coding, including `compress`
+and `x-compress`, is left untouched, matching `fetch()`. As required by
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ccfc30b9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e5cacdd1` are properly handled with clean fallback behavior.

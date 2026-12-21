@@ -20733,3 +20733,5 @@
 | `CYCLE-2026-12-21-PROJ-EVOLVE` | `2026-12-21T08:48:31.577Z` | `helixdb-helix-db` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-L-11B38345` [Domain L] | Yes (`d0e26b6a...`) |
 | `CYCLE-20261221-E8T3` | `2026-12-21T09:20:34.839Z` | `sindresorhus/got` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15250` | Yes (`bf459c62...`) |
 | `CYCLE-20261221-EF2G` | `2026-12-21T09:20:42.952Z` | `siderolabs/talos` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15251` | Yes (`b0d7a79c...`) |
+| `CYCLE-20261221-LNVR` | `2026-12-21T09:54:20.583Z` | `sharkdp/bat` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8545` | Yes (`f0fe54b1...`) |
+| `CYCLE-20261221-LP9O` | `2026-12-21T09:54:22.380Z` | `nodejs/undici` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15252` | Yes (`4f8cd9d0...`) |

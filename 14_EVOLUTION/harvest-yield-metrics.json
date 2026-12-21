@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T09:20:42.965Z",
-  "total_cycles_completed": 19468,
-  "total_learnings_persisted": 19468,
-  "total_rules_promoted": 16489,
+  "last_updated": "2026-12-21T09:54:22.390Z",
+  "total_cycles_completed": 19470,
+  "total_learnings_persisted": 19470,
+  "total_rules_promoted": 16491,
   "history": [
-    {
-      "timestamp": "2026-12-20T02:20:19.874Z",
-      "repository": "streetwriters/notesnook",
-      "learningId": "learn-github-streetwriters-notesnook",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-20T02:32:28.832Z",
-      "repository": "AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
-      "learningId": "learn-huggingface-atomicchat-qwen-image-2-1-turbo-uncensored-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-20T02:32:36.227Z",
       "repository": "callstack/react-native-paper",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-21T09:20:42.965Z",
       "repository": "siderolabs/talos",
       "learningId": "learn-github-siderolabs-talos",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T09:54:20.593Z",
+      "repository": "sharkdp/bat",
+      "learningId": "learn-github-sharkdp-bat",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T09:54:22.390Z",
+      "repository": "nodejs/undici",
+      "learningId": "learn-github-nodejs-undici",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

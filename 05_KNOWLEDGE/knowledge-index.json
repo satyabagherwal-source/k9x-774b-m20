@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-21T09:20:53.318Z",
+  "last_updated": "2026-12-21T09:54:35.744Z",
   "total_verified_learnings": 9378,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39109,
+  "total_items": 39114,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -225025,13 +225025,13 @@
       "item_id": "candidate_directive-empirical-invariant-guard-in-changelog-md",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-RXSA-empirical-invariant-guard-in-changelog-md.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-LUJG-empirical-invariant-guard-in-changelog-md.md",
       "title": "Empirical Invariant Guard in CHANGELOG.md",
-      "repository": "yvgude-lean-ctx-learnings",
+      "repository": "sharkdp-bat-learnings",
       "source_version": "HEAD",
-      "content_hash": "f89e47a0163c14b39f8a4e760891456d9fd4d53f60c526a13ebc9cf550ca86bf",
+      "content_hash": "0701032040b2e1fef22b2b0de858406ace166317ae4eb3f38e6ce949226c2353",
       "domain_letter": "D",
-      "persisted_at": "2026-12-20T13:27:30.252Z"
+      "persisted_at": "2026-12-21T09:54:29.226Z"
     },
     "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-core-invariants",
@@ -250475,9 +250475,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "b329c27ee845c30311b3f42cb7894ade0a0b49c325cc70ad2f01d78b9b13c716",
+      "content_hash": "57aadbb7d6263d28bebfc19a96db49f67ec4126dd93c23da4fcfdcc4424d07b0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T09:06:54.544Z"
+      "persisted_at": "2026-12-21T09:54:35.744Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -254073,15 +254073,15 @@
       "learning_id": "rule-8545",
       "category": "ENGINEERING_PATTERN",
       "rule_number": 8545,
-      "title": "Empirical Invariant Guard in CHANGELOG",
-      "source_url": "https://github.com/arangodb/arangodb",
-      "source_version": "5f06cc17",
+      "title": "Empirical Invariant Guard in CHANGELOG.md",
+      "source_url": "https://github.com/sharkdp/bat",
+      "source_version": "486090bd",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-19T00:43:05.419Z"
+      "verified_at": "2026-12-21T09:54:20.173Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-core-invariants": {
       "item_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-core-invariants",
@@ -281767,8 +281767,8 @@
       "slug": "sharkdp-bat",
       "platform": "github",
       "source_url": "https://github.com/sharkdp/bat",
-      "source_version": "eb800cb0",
-      "content_hash": "e36c40033a2e962c9dd05e69f494c4afc6a52bb40973d4f421b5f7712ea8f3e4",
+      "source_version": "486090bd",
+      "content_hash": "f0fe54b1b9b1476308d2dec5b05ea80bb5b113a2e3825c7802fff578f7597570",
       "dossier_path": "07_PROJECT_LEARNING/sharkdp-bat-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sharkdp-bat-learnings.md",
       "promoted_rules": [
@@ -281828,7 +281828,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T18:09:28.366Z",
+      "verified_at": "2026-12-21T09:54:20.173Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -282057,9 +282057,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sharkdp-bat-learnings",
       "repository": "sharkdp-bat-learnings",
       "source_version": "HEAD",
-      "content_hash": "ea4a95c30d240c494d65fbaea0f77cc5e0d403d1d639a56469832c4ef7b48ab0",
+      "content_hash": "c16372ba3f07aca9100e662ef25a0f67738fb260212e1fd0502a8bdc64a8b903",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T18:09:46.564Z"
+      "persisted_at": "2026-12-21T09:54:29.972Z"
     },
     "domain_intelligence-human-need-intelligence-defguard-defguard-learnings-core-invariants": {
       "item_id": "domain_intelligence-human-need-intelligence-defguard-defguard-learnings-core-invariants",
@@ -282800,8 +282800,8 @@
       "slug": "nodejs-undici",
       "platform": "github",
       "source_url": "https://github.com/nodejs/undici",
-      "source_version": "68fb0860",
-      "content_hash": "d489c22f03fb6f6752b86d3581bb06cb221fa2d202e7a99892bc6fac2b53be02",
+      "source_version": "fa3bee44",
+      "content_hash": "4f8cd9d0eb39dae14db040ec6f309d4f09f3da560af7e0b293cabd9544755877",
       "dossier_path": "07_PROJECT_LEARNING/nodejs-undici-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nodejs-undici-learnings.md",
       "promoted_rules": [
@@ -282834,6 +282834,11 @@
           "number": 14188,
           "title": "guard queued async drain against stale state",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15252,
+          "title": "accept raw deflate responses",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -282841,7 +282846,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T15:52:39.733Z",
+      "verified_at": "2026-12-21T09:54:22.051Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -282883,10 +282888,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nodejs-undici-technical-construction-intelligence-nodejs-undici-core-invariants.md",
       "title": "Technical Construction Intelligence: nodejs/undici Core Invariants",
       "repository": "nodejs/undici",
-      "source_version": "68fb0860",
-      "content_hash": "08220495fcd814711507350b80fbfeae331593a634c0e9b2594e1e3a4336dca0",
+      "source_version": "fa3bee44",
+      "content_hash": "f9c2137cb7bbfa375559f3c9f523d5f02aca1dd751ba96f4310fe500f405d9c8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T15:52:41.180Z"
+      "persisted_at": "2026-12-21T09:54:23.105Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nodejs-undici": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nodejs-undici",
@@ -282895,10 +282900,10 @@
       "relative_path": "08_VERIFICATION/nodejs-undici-verification-protocol-empirical-defect-shield-for-nodejs-undici.md",
       "title": "Verification Protocol: Empirical Defect Shield for nodejs/undici",
       "repository": "nodejs/undici",
-      "source_version": "68fb0860",
-      "content_hash": "fbe132c9d86e09195320dd9cc6786dd5368c671e8154049465e64768c7d2c35a",
+      "source_version": "fa3bee44",
+      "content_hash": "b96c80673d837e9a783f03ff36e78899ba7dbe163036179aa08cbb971ab3b9c3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T15:52:41.716Z"
+      "persisted_at": "2026-12-21T09:54:23.464Z"
     },
     "candidate_directive-h1-do-not-reuse-idle-sockets-whose-keep-alive-timeout-expired": {
       "item_id": "candidate_directive-h1-do-not-reuse-idle-sockets-whose-keep-alive-timeout-expired",
@@ -282920,9 +282925,9 @@
       "title": "Technical Construction Intelligence: nodejs-undici-learnings Core Invariants",
       "repository": "nodejs-undici-learnings",
       "source_version": "HEAD",
-      "content_hash": "9fc2075f8e9b57df315baaad7c9a3831cffb08eeb49026778182aac67420b973",
+      "content_hash": "3a931294c455447e9481c15a07bd6a0f47c8d41c98787234810b8dbc8f1b618a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T15:53:02.291Z"
+      "persisted_at": "2026-12-21T09:54:32.900Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nodejs-undici-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nodejs-undici-learnings",
@@ -282932,9 +282937,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nodejs-undici-learnings",
       "repository": "nodejs-undici-learnings",
       "source_version": "HEAD",
-      "content_hash": "6594556591883bfda74f12ee457610dc2e13dd821667f58e25a15c0ecff8cfbc",
+      "content_hash": "1e84c4d53a6c0778f4f460eecaf00b5123811e1b69c5a158319f8eb88bac674f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T15:53:02.689Z"
+      "persisted_at": "2026-12-21T09:54:33.174Z"
     },
     "rule-8803": {
       "learning_id": "rule-8803",
@@ -549392,6 +549397,68 @@
       "content_hash": "c452d6853983a3b15a59796142ed306080c23af81f8219119361a3e6f39595ea",
       "domain_letter": "H",
       "persisted_at": "2026-12-21T09:20:50.787Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-sharkdp-bat-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-sharkdp-bat-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-sharkdp-bat-quality-verification-intelligence-sharkdp-bat-core-invariants.md",
+      "title": "Quality & Verification Intelligence: sharkdp/bat Core Invariants",
+      "repository": "sharkdp/bat",
+      "source_version": "486090bd",
+      "content_hash": "1fde13679fd102f8edb6a9358da8a086953cf0fe207510230ad2e0e9f8cbbdf6",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-21T09:54:21.422Z"
+    },
+    "rule-15252": {
+      "learning_id": "rule-15252",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15252,
+      "title": "accept raw deflate responses",
+      "source_url": "https://github.com/nodejs/undici",
+      "source_version": "fa3bee44",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T09:54:22.051Z"
+    },
+    "candidate_directive-accept-raw-deflate-responses": {
+      "item_id": "candidate_directive-accept-raw-deflate-responses",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LPJN-accept-raw-deflate-responses.md",
+      "title": "accept raw deflate responses",
+      "repository": "nodejs/undici",
+      "source_version": "fa3bee44",
+      "content_hash": "90ee1007c108d2c18306536534537d93a11f26e0e004816d84ef240307575157",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-21T09:54:22.740Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-sharkdp-bat-learnings-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-sharkdp-bat-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-sharkdp-bat-learnings-quality-verification-intelligence-sharkdp-bat-learnings-co.md",
+      "title": "Quality & Verification Intelligence: sharkdp-bat-learnings Core Invariants",
+      "repository": "sharkdp-bat-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ed3459bd606b903dfb7d3ec843a8feef9e28f5d4c3221d1a3bfa0819e1b83270",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-21T09:54:29.647Z"
+    },
+    "candidate_directive-decompress-accept-raw-deflate-responses": {
+      "item_id": "candidate_directive-decompress-accept-raw-deflate-responses",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LX4C-decompress-accept-raw-deflate-responses.md",
+      "title": "decompress): accept raw deflate responses",
+      "repository": "nodejs-undici-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0d4be660c207071f22fb6214cf2a5a0c6cfc29bea39a0955c8dc7cc118f46179",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-21T09:54:32.556Z"
     }
   },
   "ai-builder-brain": {
