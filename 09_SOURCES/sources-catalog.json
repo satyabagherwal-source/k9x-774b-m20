@@ -3773,10 +3773,10 @@
     "repository": "risingwavelabs/risingwave",
     "platform": "github",
     "sourceUrl": "https://github.com/risingwavelabs/risingwave",
-    "sourceVersion": "137abbed",
+    "sourceVersion": "80c74a8a",
     "license": "Apache-2.0",
-    "contentHash": "8cea7fc7d0c10cf7ce474cbb7819e9a15cd9e21ab763c2feec6c775279ee7b6e",
-    "lastHarvestedAt": "2026-12-20T00:41:17.823Z",
+    "contentHash": "b17189c7f3f0f605176b5e86a48c262c4762d7a526f38be81c922be40fa5ef9f",
+    "lastHarvestedAt": "2026-12-21T07:28:07.529Z",
     "learningId": "learn-github-risingwavelabs-risingwave"
   },
   "mertjf-tailblocks": {
@@ -7153,10 +7153,10 @@
     "repository": "zeromicro/go-zero",
     "platform": "github",
     "sourceUrl": "https://github.com/zeromicro/go-zero",
-    "sourceVersion": "086f753a",
+    "sourceVersion": "8eca9df7",
     "license": "MIT",
-    "contentHash": "d8d0c4e981339310d957945d5ad415be38055e3fe2bbcdf6bcb05c97ad61d08d",
-    "lastHarvestedAt": "2026-12-20T03:10:33.667Z",
+    "contentHash": "c047372260d410da1fe6fbcc99fbd03c34c41c3bb80a6d07132093ad701ec098",
+    "lastHarvestedAt": "2026-12-21T07:28:03.002Z",
     "learningId": "learn-github-zeromicro-go-zero"
   },
   "t8y2-dbx": {

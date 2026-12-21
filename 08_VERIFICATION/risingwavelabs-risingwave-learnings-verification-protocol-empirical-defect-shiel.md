@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-18T18:38:00.777Z",
+  "timestamp": "2026-12-21T07:28:14.504Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-risingwavelabs-risingwave-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [risingwavelabs-risingwave-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-18T18:38:00.777Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-21T07:28:14.504Z`  
 > **Learning ID**: `LEARN-EVO-risingwavelabs-risingwave-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md`  
 > **Source**: github ([https://github.com/risingwavelabs/risingwave](https://github.com/risingwavelabs/risingwave))  
-> **Source Version**: `79e29154`  
+> **Source Version**: `80c74a8a`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T18:37:49.106Z  
+> **Timestamp**: 2026-12-21T07:28:05.834Z  
 > **Learning ID**: `learn-github-risingwavelabs-risingwave`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/risingwavelabs/risingwave](https://github.com/risingwavelabs/risingwave))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T18:37:49.099Z  
+> **Harvest Timestamp**: 2026-12-21T07:28:05.830Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Event streaming platform for agentic AI. Continuously ingest, transform, and serve event streams in real time, at scale.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9466 stars
+- **Stars / Engagement**: 9471 stars
 
 ---
 
@@ -1101,468 +1101,346 @@ pub(crate) use def_path_lookup;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0ca2ebea` (2026-12-17)
-**Commit Message**: fix(compute): compare the stored value when the JNI OnceLocks are already set (#28511)
+### Incident Patch 1: `f7d23a71` (2026-12-20)
+**Commit Message**: fix(kafka): allow disabling client metrics push (#28236)
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `src/compute/src/server.rs` (modified, +10/-12)
+**File**: `e2e_test/source_inline/kafka/metrics_push.slt` (added, +111/-0)
 ```diff
-@@ -217,21 +217,19 @@ pub async fn compute_node_serve(
-     };
-     // Store the state_store_url in a static OnceLock for later use in JNI crate
-     // Check the return value and if the variable is set, assert that the value is the same.
--    if let Err(existing_url) = STATE_STORE_URL.set(state_store_url.into()) {
--        assert!(
--            existing_url == state_store_url,
--            "STATE_STORE_URL already set with different value"
--        );
--    }
-+    let stored_url = STATE_STORE_URL.get_or_init(|| state_store_url.into());
-+    assert!(
-+        stored_url == &state_store_url,
-+        "STATE_STORE_URL already set with different value"
-+    );
- 
-     // Store the data_directory in a static OnceLock for later use in JNI crate
-     // To be extra safe, check the return value and if the variable is set, assert that the value is the same
--    if let Err(existing_dir) = DATA_DIRECTORY.set(data_directory.to_owned()) {
--        assert_eq!(
--            existing_dir, data_directory,
--            "DATA_DIRECTORY already set with different value"
--        );
--    }
-+    let stored_dir = DATA_DIRECTORY.get_or_init(|| data_directory.to_owned());
-+    assert_eq!(
-+        stored_dir, data_directory,
-+        "DATA_DIRECTORY already set with different value"
-+    );
-     LicenseManager::get().refresh(system_params.license_key());
-     let state_store = Box::pin(StateStoreImpl::new(
-         state_store_url,
+@@ -0,0 +1,111 @@
++# Kafka metrics push can be disabled on a source or inherited from a connection.
++control substitution on
++
++system ok
++rpk topic delete rw_metrics_push_config || true
++
++system ok
++rpk topic create rw_metrics_push_config -p 1
++ retry 10 backoff 1s
++system ok
++printf '%s\n' '{"v": 1}' | rpk topic produce rw_metrics_push_config
++
++statement ok
++SET background_ddl = false;
++
++# A connection without this option can be used by a source that disables it.
++statement ok
++CREATE CONNECTION metrics_push_default_conn WITH (
++    type = 'kafka',
++    properties.bootstrap.server = '${RISEDEV_KAFKA_BOOTSTRAP_SERVERS}'
++);
++
++statement ok
++CREATE SOURCE metrics_push_source (v INT) WITH (
++    connector = 'kafka',
++    connection = metrics_push_default_conn,
++    topic = 'rw_metrics_push_config',
++    scan.startup.mode = 'earliest',
++    properties.enable.metrics.push = 'false'
++) FORMAT PLAIN ENCODE JSON;
++
++statement ok
++CREATE MATERIALIZED VIEW metrics_push_mv AS SELECT * FROM metrics_push_source;
++
++query I
++SELECT v FROM metrics_push_mv;
++----
++1
++
++# Disable telemetry for connection validation and all sources using the connection.
++statement ok
++CREATE CONNECTION metrics_push_disabled_conn WITH (
++    type = 'kafka',
++    properties.bootstrap.server = '${RISEDEV_KAFKA_BOOTSTRAP_SERVERS}',
++    properties.enable.metrics.push = 'false'
++);
++
++statement ok
++CREATE SOURCE metrics_push_inherited_source (v INT) WITH (
++    connector = 'kafka',
++    connection = metrics_push_disabled_conn,
++    topic = 'rw_metrics_push_config',
++    scan.startup.mode = 'earliest'
++) FORMAT PLAIN ENCODE JSON;
++
++statement ok
++CREATE MATERIALIZED VIEW metrics_push_inherited_mv AS SELECT * FROM metrics_push_inherited_source;
++
++query I
++SELECT v FROM metrics_push_inherited_mv;
++----
++1
++
++# Updating either scope rebuilds clients and preserves their ingestion progress.
++statement ok
++ALTER SOURCE metrics_push_source CONNECTOR WITH (properties.enable.metrics.push = 'true');
++
++statement ok
++ALTER SOURCE metrics_push_source CONNECTOR WITH (properties.enable.metrics.push = 'false');
++
++statement ok
++ALTER CONNECTION metrics_push_disabled_conn CONNECTOR WITH (properties.enable.metrics.push = 'true');
++
++statement ok
++ALTER CONNECTION metrics_push_disabled_conn CONNECTOR WITH (properties.enable.metrics.push = 'false');
++
++system ok
++printf '%s\n' '{"v": 2}' | rpk topic produce rw_metrics_push_config
++
++query I rowsort retry 15 backoff 1s
++SELECT v FROM metrics_push_mv;
++----
++1
++2
++
++query I rowsort retry 15 backoff 1s
++SELECT v FROM metrics_push_inherited_mv;
++----
++1
++2
++
++statement ok
++DROP MATERIALIZED VIEW metrics_push_inherited_mv;
++
++statement ok
++DROP SOURCE metrics_push_inherited_source;
++
++statement ok
++DROP CONNECTION metrics_push_disabled_conn;
++
++statement ok
++DROP MATERIALIZED VIEW metrics_push_mv;
++
++statement ok
++DROP SOURCE metrics_push_source;
++
++statement ok
++DROP CONNECTION metrics_push_default_conn;
++
++system ok
++rpk topic delete rw_metrics_push_config
 ```
 
----
-
-### Incident Patch 2: `d5b54b51` (2026-12-17)
-**Commit Message**: fix(sink): precheck Iceberg schema changes before barriers (#28327)
-
-**File**: `src/connector/src/sink/elasticsearch_opensearch/elasticsearch.rs` (modified, +1/-0)
+**File**: `src/connector/src/allow_alter_on_fly_fields.rs` (modified, +3/-0)
 ```diff
-@@ -65,6 +65,7 @@ impl TryFrom<SinkParam> for ElasticSearchSink {
- impl Sink for ElasticSearchSink {
-     type LogSinker = AsyncTruncateLogSinkerOf<ElasticSearchOpenSearchSinkWriter>;
- 
-+    const AUTO_SCHEMA_CHANGE_REQUIRES_PRECHECK: bool = false;
-     const SINK_NAME: &'static str = ES_SINK;
- 
-     fn validate_unknown_fields(&self) -> Result<()> {
+@@ -112,6 +112,7 @@ pub static SOURCE_ALLOW_ALTER_ON_FLY_FIELDS: LazyLock<HashMap<String, HashSet<St
+         [
+             "group.id.prefix".to_owned(),
+             "properties.sync.call.timeout".to_owned(),
++            "properties.enable.metrics.push".to_owned(),
+             "properties.security.protocol".to_owned(),
+             "properties.ssl.endpoint.identification.algorithm".to_owned(),
+             "properties.ssl.ca.location".to_owned(),
+@@ -249,6 +250,7 @@ pub static SINK_ALLOW_ALTER_ON_FLY_FIELDS: LazyLock<HashMap<String, HashSet<Stri
+         std::any::type_name::<KafkaConfig>().to_owned(),
+         [
+             "properties.sync.call.timeout".to_owned(),
++            "properties.enable.metrics.push".to_owned(),
+             "properties.security.protocol".to_owned(),
+             "properties.ssl.endpoint.identification.algorithm".to_owned(),
+             "properties.ssl.ca.location".to_owned(),
+@@ -372,6 +374,7 @@ pub static CONNECTION_ALLOW_ALTER_ON_FLY_FIELDS: LazyLock<HashMap<String, HashSe
+     map.try_insert(
+         std::any::type_name::<KafkaConnection>().to_owned(),
+         [
++            "properties.enable.metrics.push".to_owned(),
+             "properties.security.protocol".to_owned(),
+             "properties.ssl.endpoint.identification.algorithm".to_owned(),
+             "properties.ssl.ca.location".to_owned(),
 ```
 
-**File**: `src/connector/src/sink/iceberg/commit.rs` (modified, +640/-42)
+**File**: `src/connector/src/connector_common/common.rs` (modified, +96/-1)
 ```diff
-@@ -12,15 +12,15 @@
- // See the License for the specific language governing permissions and
- // limitations under the License.
+@@ -202,6 +202,13 @@ pub struct KafkaConnectionProps {
+     #[serde(rename = "properties.bootstrap.server", alias = "kafka.brokers")]
+     pub brokers: String,
  
--use std::collections::HashMap;
-+use std::collections::{HashMap, HashSet};
- use std::sync::Arc;
- use std::time::Duration;
- 
- use anyhow::{Context, anyhow};
- use async_trait::async_trait;
- use iceberg::Catalog;
- use iceberg::arrow::schema_to_arrow_schema;
--use iceberg::spec::{DataFile, Operation, SerializedDataFile, TableMetadata};
-+use iceberg::spec::{DataFile, NestedField, Operation, SerializedDataFile, TableMetadata, Type};
- use iceberg::table::Table;
- use iceberg::transaction::{AddColumn, ApplyTransactionAction, FastAppendAction, Transaction};
- use itertools::Itertools;
-@@ -29,7 +29,7 @@ use risingwave_common::array::arrow::arrow_schema_iceberg::{
- };
- use risingwave_common::array::arrow::{IcebergArrowConvert, IcebergCreateTableArrowConvert};
- use risingwave_common::bail;
--use risingwave_common::catalog::{Field, RISINGWAVE_ICEBERG_COMMIT_EPOCH};
-+use risingwave_common::catalog::{Field, RISINGWAVE_ICEBERG_COMMIT_EPOCH, Schema as RwSchema};
- use risingwave_common::error::IcebergError;
- use risingwave_pb::connector_service::SinkMetadata;
- use risingwave_pb::connector_service::sink_metadata::Metadata::Serialized;
-@@ -42,6 +42,7 @@ use tokio::sync::mpsc::UnboundedSender;
- use tracing::warn;
- 
- use super::commit_retry::{self, CommitError, CommitRetryLogContext};
-+use super::create_table::{try_matches_arrow_schema, validate_order_key_columns};
- use super::{GLOBAL_SINK_METRICS, IcebergConfig, SinkError, commit_branch, resolve_partition_type};
- use crate::connector_common::{IcebergCommittedSnapshot, IcebergSinkCompactionUpdate};
- use crate::sink::catalog::SinkId;
-@@ -239,6 +240,24 @@ fn schema_contains_same_fields(current: &ArrowFields, expected: &[ArrowField]) -
-     })
- }
- 
-+/// Dropping a container also removes every field nested inside it.
-+fn collect_field_ids(field: &NestedField, ids: &mut HashSet<i32>) {
-+    ids.insert(field.id);
-+    match field.field_type.as_ref() {
-+        Type::Primitive(_) | Type::Variant(_) => {}
-+        Type::Struct(struct_type) => {
-+            for child in struct_type.fields() {
-+                collect_field_ids(child, ids);
-+            }
-+        }
-+        Type::List(list) => collect_field_ids(&list.element_field, ids),
-+        Type::Map(map) => {
-+            collect_field_ids(&map.key_field, ids);
-+            collect_field_ids(&map.value_field, ids);
-+        }
-+    }
-+}
++    /// Whether librdkafka pushes client metrics to Kafka brokers.
++    /// If unset, uses librdkafka's default (`true`).
++    #[serde(rename = "properties.enable.metrics.push")]
++    #[serde_as(as = "Option<DisplayFromStr>")]
++    #[with_option(allow_alter_on_fly)]
++    enable_metrics_push: Option<bool>,
 +
- pub struct IcebergSinkCommitter {
-     pub(super) catalog: Arc<dyn Catalog>,
-     pub(super) table: Table,
-@@ -307,6 +326,10 @@ impl IcebergSinkCommitter {
- 
- #[async_trait]
- impl SinglePhaseCommitCoordinator for IcebergSinkCommitter {
-+    async fn check_schema_change(&mut self, schema_change: &PbSinkSchemaChange) -> Result<()> {
-+        self.check_schema_change_impl(schema_change).await
-+    }
-+
-     async fn init(&mut self) -> Result<()> {
-         tracing::info!(
-             iceberg_component = "sink_committer",
-@@ -384,6 +407,10 @@ impl SinglePhaseCommitCoordinator for IcebergSinkCommitter {
- 
- #[async_trait]
- impl TwoPhaseCommitCoordinator for IcebergSinkCommitter {
-+    async fn check_schema_change(&mut self, schema_change: &PbSinkSchemaChange) -> Result<()> {
-+        self.check_schema_change_impl(schema_change).await
-+    }
-+
-     async fn init(&mut self) -> Result<()> {
-         tracing::info!(
-             iceberg_component = "sink_committer",
-@@ -401,7 +428,7 @@ impl TwoPhaseCommitCoordinator for IcebergSinkCommitter {
-         &mut self,
-         epoch: u64,
-         metadata: Vec<SinkMetadata>,
--        _schema_change: Option<PbSinkSchemaChange>,
-+        schema_change: Option<PbSinkSchemaChange>,
-     ) -> Result<Option<Vec<u8>>> {
-         tracing::debug!(
-             iceberg_component = "sink_committer",
-@@ -414,6 +441,12 @@ impl TwoPhaseCommitCoordinator for IcebergSinkCommitter {
-             "iceberg_sink_pre_commit_started",
-         );
- 
-+        // Writers are waiting for this barrier. Validate even schema-only epochs, but
-+        // do not issue another catalog request before acknowledging the writers.
-+        if let Some(schema_change) = &schema_change {
-+            self.validate_schema_change(schema_change)?;
-+        }
-+
-         let (write_results, snapshot_id) = match self.pre_commit_inner(epoch, metadata)? {
-             Some((write_results, snapshot_id)) => (write_results, snapshot_id),
-             None => {
-@@ -811,20 +844,20 @@ impl IcebergSinkCommitter {
-         Ok(())
-     }
- 
--    /// During pre-commit metadata, we record the `snapshot_id` corresponding to each batch of files.
--    /// Therefore, the logic for checking whether all files in this batch are present in Iceberg
--    /// has been changed to verifying if their corresponding `snapshot_id` exists in Iceberg.
--    async fn is_snapshot_id_in_iceberg(&self, snapshot_id: i64) -> Result<bool> {
--        let table = self
-+    async fn refresh_table(&mut self) -> Result<()> {
-+ 
-```
-
-**File**: `src/connector/src/sink/iceberg/commit_retry.rs` (modified, +16/-2)
-```diff
-@@ -278,7 +278,7 @@ where
- }
- 
- #[cfg(all(test, not(madsim)))]
--mod tests {
-+pub(super) mod tests {
-     use std::collections::HashMap;
-     use std::sync::atomic::{AtomicUsize, Ordering};
- 
-@@ -328,12 +328,23 @@ mod tests {
-     struct CountingCatalog {
-         table: Table,
-         loads: AtomicUsize,
-+        stall_after_first_load: bool,
-+    }
-+
-+    pub fn stall_after_first_load(table: Table) -> Arc<dyn Catalog> {
-+        Arc::new(CountingCatalog {
-+            table,
-+            loads: AtomicUsize::new(0),
-+            stall_after_first_load: true,
-+        })
-     }
- 
-     #[async_trait]
-     impl Catalog for CountingCatalog {
-         async fn load_table(&self, _table: &TableIdent) -> iceberg::Result<Table> {
--            self.loads.fetch_add(1, Ordering::SeqCst);
-+            if self.loads.fetch_add(1, Ordering::SeqCst) > 0 && self.stall_after_first_load {
-+                std::future::pending::<()>().await;
-+            }
-             Ok(self.table.clone())
+     /// Security protocol used for RisingWave to communicate with Kafka brokers. Could be
+     /// PLAINTEXT, SSL, `SASL_PLAINTEXT` or `SASL_SSL`.
+     #[serde(rename = "properties.security.protocol")]
+@@ -485,6 +492,7 @@ impl KafkaConnectionProps {
+     pub fn test_default() -> Self {
+         Self {
+             brokers: "localhost:9092".to_owned(),
++            enable_metrics_push: None,
+             security_protocol: None,
+             ssl_ca_location: None,
+             ssl_certificate_location: None,
+@@ -511,7 +519,14 @@ impl KafkaConnectionProps {
          }
- 
-@@ -427,6 +438,7 @@ mod tests {
-         let catalog = Arc::new(CountingCatalog {
-             table: table.clone(),
-             loads: AtomicUsize::new(0),
-+            stall_after_first_load: false,
-         });
-         let attempts = AtomicUsize::new(0);
- 
-@@ -468,6 +480,7 @@ mod tests {
-         let catalog = Arc::new(CountingCatalog {
-             table: table.clone(),
-             loads: AtomicUsize::new(0),
-+            stall_after_first_load: false,
-         });
- 
-         let error = run_with_retry_from_table(
-@@ -494,6 +507,7 @@ mod tests {
-         let catalog = Arc::new(CountingCatalog {
-             table: table.clone(),
-             loads: AtomicUsize::new(0),
-+            stall_after_first_load: false,
-         });
-         let attempts = AtomicUsize::new(0);
- 
-```
-
-**File**: `src/connector/src/sink/mod.rs` (modified, +19/-0)
-```diff
-@@ -825,6 +825,9 @@ fn is_sink_support_commit_checkpoint_interval(sink_name: &str) -> bool {
- pub trait Sink: TryFrom<SinkParam, Error = SinkError> {
-     const SINK_NAME: &'static str;
- 
-+    /// Whether auto schema changes must be checked by the running coordinator before scheduling.
-+    const AUTO_SCHEMA_CHANGE_REQUIRES_PRECHECK: bool = true;
-+
-     type LogSinker: LogSinker;
- 
-     /// Return whether this sink uses exactly-once commit state for the loaded properties.
-@@ -980,6 +983,14 @@ pub trait SinglePhaseCommitCoordinator {
-     /// Initialize the sink committer coordinator.
-     async fn init(&mut self) -> Result<()>;
- 
-+    /// Check a proposed schema change without modifying external resources or commit state.
-+    async fn check_schema_change(&mut self, _schema_change: &PbSinkSchemaChange) -> Result<()> {
-+        Err(SinkError::Coordinator(anyhow!(
-+            "Schema change precheck is not implemented for {}",
-+            std::any::type_name::<Self>()
-+        )))
-+    }
-+
-     /// Commit data directly using single-phase strategy.
-     async fn commit_data(&mut self, epoch: u64, metadata: Vec<SinkMetadata>) -> Result<()>;
- 
-@@ -1002,6 +1013,14 @@ pub trait TwoPhaseCommitCoordinator {
-     /// Initialize the sink committer coordinator.
-     async fn init(&mut self) -> Result<()>;
- 
-+    /// Check a proposed schema change without modifying external resources or commit state.
-+    async fn check_schema_change(&mut self, _schema_change: &PbSinkSchemaChange) -> Result<()> {
-+        Err(SinkError::Coordinator(anyhow!(
-+            "Schema change precheck is not implemented for {}",
-+            std::any::type_name::<Self>()
-+        )))
-+    }
-+
-     /// Return serialized commit metadata to be passed to `commit`.
-     async fn pre_commit(
-         &mut self,
-```
-
-**File**: `src/connector/src/sink/snowflake_redshift/redshift.rs` (modified, +2/-0)
-```diff
-@@ -201,6 +201,8 @@ impl TryFrom<SinkParam> for RedshiftSink {
- impl Sink for RedshiftSink {
-     type LogSinker = CoordinatedLogSinker<RedShiftSinkWriter>;
- 
-+    // Enabled when the coordinator schema precheck is implemented.
-+    const AUTO_SCHEMA_CHANGE_REQUIRES_PRECHECK: bool = false;
-     const SINK_NAME: &'static str = REDSHIFT_SINK;
- 
-     crate::impl_validate_sink_unknown_fields!();
-```
-
-**File**: `src/connector/src/sink/snowflake_redshift/snowflake.rs` (modified, +2/-0)
-```diff
-@@ -497,6 +497,8 @@ impl TryFrom<SinkParam> for SnowflakeV2Sink {
- impl Sink for SnowflakeV2Sink {
-     type LogSinker = CoordinatedLogSinker<SnowflakeSinkWriter>;
- 
-+    // Enabled when the coordinator schema precheck is implemented.
-+    const AUTO_SCHEMA_CHANGE_REQUIRES_PRECHECK: bool = false;
-     const SINK_NAME: &'static str = SNOWFLAKE_SINK_V2;
- 
-     crate::impl_validate_sink_unknown_fields!();
-```
-
-**File**: `src/connector/src/sink/test_sink.rs` (modified, +1/-0)
-```diff
-@@ -57,6 +57,7 @@ impl TryFrom<SinkParam> for TestSink {
- impl Sink for TestSink {
-     type LogSinker = BoxLogSinker;
- 
-+    const AUTO_SCHEMA_CHANGE_REQUIRES_PRECHECK: bool = false;
-     const SINK_NAME: &'static str = "test";
- 
-     fn support_schema_change() -> bool {
-```
-
-**File**: `src/connector/src/sink/trivial.rs` (modified, +1/-0)
-```diff
-@@ -80,6 +80,7 @@ impl<T: TrivialSinkType> TryFrom<SinkParam> for TrivialSink<T> {
- impl<T: TrivialSinkType> Sink for TrivialSink<T> {
-     type LogSinker = Self;
- 
-+    const AUTO_SCHEMA_CHANGE_REQUIRES_PRECHECK: bool = false;
-     const SINK_NAME: &'static str = T::SINK_NAME;
- 
-     /// Enable sink decoupling for sink-into-table.
-```
-
----
-
-### Incident Patch 3: `260ef2bf` (2026-12-18)
-**Commit Message**: fix(cdc): preserve literal values during template substitution (#28080)
-
-**File**: `java/connector-node/risingwave-connector-service/src/main/java/com/risingwave/connector/source/common/DbzConnectorConfig.java` (modified, +2/-0)
-```diff
-@@ -117,6 +117,8 @@ protected DbzConnectorConfig(GetEventStreamRequest request) {
-         var substitutionProps = new HashMap<>(userProps);
-         substitutionProps.put("source.id", Long.toString(sourceId));
-         this.substitutor = new StringSubstitutor(substitutionProps);
-+        // User values, including resolved secrets, are literal text, not templates.
-+        this.substitutor.setDisableSubstitutionInValues(true);
- 
-         var dbzProps = loadPropertiesTemplate(DBZ_CONFIG_FILE);
-         customizeDebeziumProperties(dbzProps);
-```
-
-**File**: `java/connector-node/risingwave-connector-service/src/test/java/com/risingwave/connector/source/common/DbzConnectorConfigTest.java` (modified, +103/-0)
-```diff
-@@ -52,6 +52,109 @@ private static DbzConnectorConfig postgresConfig(long sourceId) {
-                 Map.of("cdc.source.wait.streaming.start.timeout", "3600"));
      }
  
-+    @Test
-+    public void preservesLiteralCredentialsAcrossRelationalConnectors() {
-+        for (var sourceType :
-+                new SourceType[] {
-+                    SourceType.MYSQL,
-+                    SourceType.MARIADB,
-+                    SourceType.POSTGRES,
-+                    SourceType.SQL_SERVER,
-+                    SourceType.ORACLE
-+                }) {
-+            for (var value :
-+                    new String[] {
-+                        "Example+&%2B Pass9!",
-+                        "Example${username}9!",
-+                        "Example${password}9!",
-+                        "Example${source.id}9!",
-+                        "Example${missing:-fallback}9!",
-+                        "Example$${username}9!",
-+                        "Example${missing}9!"
-+                    }) {
-+                assertLiteralCredentials(sourceType, "audit_user", value);
-+                assertLiteralCredentials(sourceType, value, "audit_password");
+-    pub(crate) fn set_security_properties(&self, config: &mut ClientConfig) {
++    pub(crate) fn set_client_properties(&self, config: &mut ClientConfig) {
++        if let Some(enable_metrics_push) = self.enable_metrics_push {
++            config.set("enable.metrics.push", enable_metrics_push.to_string());
++        }
++        self.set_security_properties(config);
++    }
++
++    fn set_security_properties(&self, config: &mut ClientConfig) {
+         // AWS_MSK_IAM
+         if self.is_aws_msk_iam() {
+             config.set("security.protocol", "SASL_SSL");
+@@ -1390,6 +1405,86 @@ where
+ #[cfg(all(test, not(madsim)))]
+ mod tests {
+     use super::*;
++    use crate::connector_common::KafkaConnection;
++    use crate::sink::kafka::KafkaConfig;
++    use crate::source::TryFromBTreeMap;
++    use crate::source::kafka::KafkaProperties;
++
++    #[test]
++    fn test_kafka_metrics_push_config() {
++        for value in [None, Some("false"), Some("true")] {
++            let mut options = BTreeMap::from([(
++                "properties.bootstrap.server".to_owned(),
++                "localhost:9092".to_owned(),
++            )]);
++            if let Some(value) = value {
++                options.insert(
++                    "properties.enable.metrics.push".to_owned(),
++                    value.to_owned(),
++                );
++            }
++
++            let connection: KafkaConnection =
++                serde_json::from_value(serde_json::to_value(&options).unwrap()).unwrap();
++            let mut connection_config = ClientConfig::new();
++            connection
++                .inner
++                .set_client_properties(&mut connection_config);
++
++            options.insert("topic".to_owned(), "test".to_owned());
++            let source = KafkaProperties::try_from_btreemap(options.clone(), true).unwrap();
++            let mut source_config = ClientConfig::new();
++            source.connection.set_client_properties(&mut source_config);
++            source.set_client(&mut source_config);
++
++            let sink = KafkaConfig::from_btreemap(options).unwrap();
++            let mut sink_config = ClientConfig::new();
++            sink.connection.set_client_properties(&mut sink_config);
++            sink.set_client(&mut sink_config);
++
++            for config in [connection_config, source_config, sink_config] {
++                // Check librdkafka's parsed configuration, including its default when omitted.
++                assert_eq!(
++                    config
++                        .create_native_config()
++                        .unwrap()
++                        .get("enable.metrics.push")
++                        .unwrap(),
++                    value.unwrap_or("true")
++                );
 +            }
 +        }
 +    }
 +
-+    private static void assertLiteralCredentials(
-+            SourceType sourceType, String username, String password) {
-+        // Secret-backed credentials also arrive as resolved strings in the request.
-+        var config =
-+                createConfig(
-+                        sourceType,
-+                        123,
-+                        Map.of(
-+                                "username", username,
-+                                "password", password,
-+                                "heartbeat.table.name", "TEST.RW_HEARTBEAT"));
-+        var props = config.getResolvedDebeziumProps();
-+        assertEquals(sourceType.name(), username, config.getUser());
-+        assertEquals(sourceType.name(), password, config.getPassword());
-+        assertEquals(sourceType.name(), username, props.getProperty("database.user"));
-+        assertEquals(sourceType.name(), password, props.getProperty("database.password"));
-+    }
-+
-+    @Test
-+    public void preservesLiteralMongoDbConnectionString() {
-+        for (var password :
-+                new String[] {
-+                    "Example${source.id}9!",
-+                    "Example$${source.id}9!",
-+                    "Example${mongodb.url}9!",
-+                    "Example%24%7Bsource.id%7D9!"
-+                }) {
-+            var url = "mongodb://audit_user:" + password + "@localhost:27017/test";
-+            var config =
-+                    createConfig(
-+                            SourceType.MONGODB,
-+                            123,
-+                            Map.of("mongodb.url", url, "collection.name", "test.users"));
-+
-+            assertEquals(
-+                    url,
-+                    config.getResolvedDebeziumProps().getProperty("mongodb.connection.string"));
++    #[test]
++    fn test_kafka_metrics_push_validation() {
++        for (key, value) in [
++            ("properties.enable.metrics.push", "not-a-boolean"),
++            ("properties.enable.metrics.pus", "false"),
++        ] {
++            let options = BTreeMap::from([
++                (
++                    "properties.bootstrap.server".to_owned(),
++                    "localhost:9092".to_owned(),
++                ),
++                ("topic".to_owned(), "test".to_owned()),
++                (key.to_owned(), value.to_owned()),
++            ]);
++            assert!(KafkaProperties::try_from_btreemap(options, true).is_err());
 +        }
 +    }
 +
-+    @Test
-+    public void resolvesTemplatePlaceholdersAndDefaultsAcrossConnectors() {
-+        for (var sourceType :
-+                new SourceType[] {
-+                    SourceType.MYSQL,
-+                    SourceType.MARIADB,
-+                    SourceType.POSTGRES,
-+                    SourceType.SQL_SERVER,
-+                    SourceType.ORACLE,
-+                    SourceType.MONGODB
-+                }) {
-+            var userProps = new HashMap<String, String>();
-+            userProps.put("heartbeat.table.name", "TEST.RW_HEARTBEAT");
-+            userProps.put("mongodb.url", "mongodb://localhost:27017/test");
-+            userProps.put("collection.name", "test.users");
-+            var props = createConfig(sourceType, 123, userProps).getResolvedDebeziumProps();
-+
-+            assertEquals("RW_CDC_123", props.getProperty("topic.prefix"));
-+            assertEquals("1024", props.getProperty("max.batch.size"));
-+            // RisingWave handles Oracle backfill, so Debezium skips the data snapshot.
-+            var snapshotMode = sourceType == SourceType.ORACLE ? "no_data" : "initial";
-+            assertEquals(sourceType.name(), snapshotMode, props.getProperty("snapshot.mode"));
-+            assertEquals("60000", props.getProperty("heartbeat.interval.ms"));
-+
-+            userProps.put("debezium.max.batch.size", "512");
-+            userProps.put("debezium.snapshot.mode", "no_data");
-+            userProps.put("debezium.heartbeat.interval.ms", "30000");
-+            userProps.put("debezium.topic.heartbeat.prefix", "literal_${source.id}");
-+            props = createConfig(sourceType, 123, userProps).getResolvedDebeziumProps();
-+
-+            assertEquals("512", props.getProperty("max.batch.size"));
-+            assertEquals("no_data", props.getProperty("snapshot.mode"));
-+            assertEquals("30000", props.getProperty("heartbeat.interval.ms"));
-+            assertEquals("literal_${source.id}", props.getProperty("topic.heartbeat.prefix"));
-+        }
-+    }
-+
-     @Test
-     publi
++    #[test]
++    fn test_kafka_metrics_push_with_aws_msk_iam() {
++        let mut props = KafkaConnectionProps::test_default();
++        props.enable_metrics_push = Some(false);
++        props.sasl_mechanism = Some("AWS_MSK_IAM".to_owned());
++        let mut config = ClientConfig::new();
++        props.set_client_properties(&mut config);
++        assert_eq!(config.get("enable.metrics.push"), Some("false"));
++        assert_eq!(config.get("security.protocol"), Some("SASL_SSL"));
++        assert_eq!(config.get("sasl.mechanism"), So
+```
+
+**File**: `src/connector/src/connector_common/connection.rs` (modified, +1/-1)
+```diff
+@@ -123,7 +123,7 @@ impl KafkaConnection {
+         let bootstrap_servers = &self.inner.brokers;
+         let broker_rewrite_map = self.kafka_private_link_common.broker_rewrite_map.clone();
+         config.set("bootstrap.servers", bootstrap_servers);
+-        self.inner.set_security_properties(&mut config);
++        self.inner.set_client_properties(&mut config);
+ 
+         // dup with Kafka Enumerator
+         let ctx_common = KafkaContextCommon::new(
+```
+
+**File**: `src/connector/src/sink/kafka.rs` (modified, +1/-1)
+```diff
+@@ -458,7 +458,7 @@ impl KafkaSinkWriter {
+             let mut c = ClientConfig::new();
+ 
+             // KafkaConfig configuration
+-            config.connection.set_security_properties(&mut c);
++            config.connection.set_client_properties(&mut c);
+             config.set_client(&mut c);
+ 
+             // ClientConfig configuration
+```
+
+**File**: `src/connector/src/source/kafka/enumerator.rs` (modified, +1/-1)
+```diff
+@@ -181,7 +181,7 @@ impl SplitEnumerator for KafkaSplitEnumerator {
+         if let Some(log_level) = read_kafka_log_level() {
+             config.set_log_level(log_level);
+         }
+-        properties.connection.set_security_properties(&mut config);
++        properties.connection.set_client_properties(&mut config);
+         properties.set_client(&mut config);
+         // The meta-side split enumerator does not export librdkafka native stats, so disable
+         // periodic statistics callbacks here even if the source properties enable them for
+```
+
+**File**: `src/connector/src/source/kafka/source/reader.rs` (modified, +1/-1)
+```diff
+@@ -77,7 +77,7 @@ impl SplitReader for KafkaSplitReader {
+         config.set("isolation.level", KAFKA_ISOLATION_LEVEL);
+         config.set("bootstrap.servers", bootstrap_servers);
+ 
+-        properties.connection.set_security_properties(&mut config);
++        properties.connection.set_client_properties(&mut config);
+         properties.set_client(&mut config);
+ 
+         config.set("group.id", properties.group_id(source_ctx.fragment_id));
+```
+
+**File**: `src/connector/with_options_connection.yaml` (modified, +7/-0)
+```diff
+@@ -213,6 +213,13 @@ KafkaConnection:
+     required: true
+     alias:
+     - kafka.brokers
++  - name: properties.enable.metrics.push
++    field_type: bool
++    comments: |-
++      Whether librdkafka pushes client metrics to Kafka brokers.
++      If unset, uses librdkafka's default (`true`).
++    required: false
++    allow_alter_on_fly: true
+   - name: properties.security.protocol
+     field_type: String
+     comments: |-
 ```
 
 #### Recent Merged Pull Requests:
@@ -1591,51 +1469,74 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. compute): compare the stored value when the JNI OnceLocks are already set
+## X. kafka): allow disabling client metrics push
 
 **RULE**:
-When implementing operations in `src/compute/src/server.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in risingwavelabs/risingwave. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `e2e_test/source_inline/kafka/metrics_push.slt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in risingwavelabs/risingwave. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0ca2ebea`: compute): compare the stored value when the JNI OnceLocks are already set. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f7d23a71`: kafka): allow disabling client metrics push. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/compute/src/server.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `e2e_test/source_inline/kafka/metrics_push.slt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    let stored_url = STATE_STORE_URL.get_or_init(|| state_store_url.into());
-    assert!(
-        stored_url == &state_store_url,
-        "STATE_STORE_URL already set with different value"
-    );
-    let stored_dir = DATA_DIRECTORY.get_or_init(|| data_directory.to_owned());
-    assert_eq!(
-        stored_dir, data_directory,
-        "DATA_DIRECTORY already set with different value"
-    );
+# Kafka metrics push can be disabled on a source or inherited from a connection.
+control substitution on
+
+system ok
+rpk topic delete rw_metrics_push_config || true
+
+system ok
+rpk topic create rw_metrics_push_config -p 1
+ retry 10 backoff 1s
+system ok
+printf '%s\n' '{"v": 1}' | rpk topic produce rw_metrics_push_config
+
+statement ok
+SET background_ddl = false;
+
+# A connection without this option can be used by a source that disables it.
+statement ok
+CREATE CONNECTION metrics_push_default_conn WITH (
+    type = 'kafka',
+    properties.bootstrap.server = '${RISEDEV_KAFKA_BOOTSTRAP_SERVERS}'
+);
+
+statement ok
+CREATE SOURCE metrics_push_source (v INT) WITH (
+    connector = 'kafka',
+    connection = metrics_push_default_conn,
+    topic = 'rw_metrics_push_config',
+    scan.startup.mode = 'earliest',
+    properties.enable.metrics.push = 'false'
+) FORMAT PLAIN ENCODE JSON;
+
+statement ok
+CREATE MATERIALIZED VIEW metrics_push_mv AS SELECT * FROM metrics_push_source;
+
+query I
+SELECT v FROM metrics_push_mv;
+----
+1
+
+# Disable telemetry for connection validation and all sources using the connection.
+statement ok
+CREATE CONNECTION metrics_push_disabled_conn WITH (
+    type = 'kafka',
+    properties
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    if let Err(existing_url) = STATE_STORE_URL.set(state_store_url.into()) {
-        assert!(
-            existing_url == state_store_url,
-            "STATE_STORE_URL already set with different value"
-        );
-    }
-    if let Err(existing_dir) = DATA_DIRECTORY.set(data_directory.to_owned()) {
-        assert_eq!(
-            existing_dir, data_directory,
-            "DATA_DIRECTORY already set with different value"
-        );
-    }
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0ca2ebea` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f7d23a71` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

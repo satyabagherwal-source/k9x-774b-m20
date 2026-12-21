@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-21T07:16:42.783Z",
+  "last_updated": "2026-12-21T07:28:17.814Z",
   "total_records": 4555,
   "domains": {
     "A": {
@@ -14708,8 +14708,8 @@
       "title": "Architecture Intelligence: zeromicro/go-zero Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zeromicro-go-zero-architecture-intelligence-zeromicro-go-zero-core-invariants.md",
       "repository": "zeromicro/go-zero",
-      "content_hash": "efc3aaf5d1f951f87ce99bc84be8178ac4d3d90f9493eef55c9834c7f93d8d00",
-      "created_at": "2026-12-20T03:10:34.597Z"
+      "content_hash": "a29d75401fdf7bcb6d4c1cf9c79b73f7f39aec739167d71e4ba1e5f8239d4ddc",
+      "created_at": "2026-12-21T07:28:03.774Z"
     },
     "DOM-D-79605CEE": {
       "record_id": "DOM-D-79605CEE",
@@ -14777,8 +14777,8 @@
       "title": "Architecture Intelligence: zeromicro-go-zero-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zeromicro-go-zero-learnings-architecture-intelligence-zeromicro-go-zero-learning.md",
       "repository": "zeromicro-go-zero-learnings",
-      "content_hash": "c3cae018deb795e94a85a4662c9d55586085ca3d26aae439bebfca4b05fd67a5",
-      "created_at": "2026-12-20T03:10:41.255Z"
+      "content_hash": "216bc0bfe59ae0a8dd3d9ece75e62106217a859b2bc887b655edf31aed3a286a",
+      "created_at": "2026-12-21T07:28:13.265Z"
     },
     "domain_intelligence-research-knowledge-intelligence-deepseek-ai-deepseek-v4-pro-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-deepseek-ai-deepseek-v4-pro-core-invariants",
@@ -20205,8 +20205,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "3ec715ffb6893ddf234a07092c5b2fc7c1b1e2b5aad0590dd1363487545f5865",
-      "created_at": "2026-12-21T06:56:59.064Z"
+      "content_hash": "80c0eb403ae93ec68650124f89de6ce0122e1e03960475c6fff5c961e098945a",
+      "created_at": "2026-12-21T07:28:17.814Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -55813,8 +55813,8 @@
       "title": "Research & Knowledge Intelligence: risingwavelabs/risingwave Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-risingwavelabs-risingwave-research-knowledge-intelligence-risingwavelabs-risingw.md",
       "repository": "risingwavelabs/risingwave",
-      "content_hash": "07257261200afce73c330eb1381fae51a1d69f6314ac24cc5b78df253be8c56e",
-      "created_at": "2026-12-17T11:04:07.463Z"
+      "content_hash": "6b83b81ac09601c2f852fe36cc6beeb6c9997988544da5fc8c686077b5457afa",
+      "created_at": "2026-12-21T07:28:08.196Z"
     },
     "domain_intelligence-research-knowledge-intelligence-risingwavelabs-risingwave-learnings-core-invaria": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-risingwavelabs-risingwave-learnings-core-invaria",
@@ -55822,8 +55822,8 @@
       "title": "Research & Knowledge Intelligence: risingwavelabs-risingwave-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-risingwavelabs-risingwave-learnings-research-knowledge-intelligence-risingwavela.md",
       "repository": "risingwavelabs-risingwave-learnings",
-      "content_hash": "a9ffa6b892253177143fa5a22e86cbc46c5857818e7076f2ab79fecb65473f5d",
-      "created_at": "2026-12-17T11:04:16.485Z"
+      "content_hash": "8f17c0e4ae0e304a0dd098975209e871c013e0812ae17e1ab6db0c967ac6216e",
+      "created_at": "2026-12-21T07:28:14.998Z"
     },
     "domain_intelligence-technical-construction-intelligence-helixdb-helix-db-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-helixdb-helix-db-core-invariants",

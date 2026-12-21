@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-CWYF",
-    "timestamp": "2026-12-18T23:56:20.055Z",
-    "repository": "zeromicro/go-zero",
-    "learningId": "learn-github-zeromicro-go-zero",
-    "contentHash": "f90dbbdb63b27d866d30a65f3282f43a753335438748f2756d9a4cbf6100f452",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-D1BL",
-    "timestamp": "2026-12-18T23:56:25.713Z",
-    "repository": "apache/shardingsphere",
-    "learningId": "learn-github-apache-shardingsphere",
-    "contentHash": "42a2d59dadc60df4722c20a8b47a9d2c7c57e8f750a92a800af4e82fd74a2845",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261219-ZCUM",
     "timestamp": "2026-12-19T00:13:47.087Z",
     "repository": "apple/LensVLM-9B",
@@ -7490,6 +7460,36 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "8dbc77c13527f3244015f40179b96421e1570cd36f371e1d2d6e26d95ac3f0db",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-DJ1W",
+    "timestamp": "2026-12-21T07:28:02.996Z",
+    "repository": "zeromicro/go-zero",
+    "learningId": "learn-github-zeromicro-go-zero",
+    "contentHash": "c047372260d410da1fe6fbcc99fbd03c34c41c3bb80a6d07132093ad701ec098",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-DMJP",
+    "timestamp": "2026-12-21T07:28:07.525Z",
+    "repository": "risingwavelabs/risingwave",
+    "learningId": "learn-github-risingwavelabs-risingwave",
+    "contentHash": "b17189c7f3f0f605176b5e86a48c262c4762d7a526f38be81c922be40fa5ef9f",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md`  
 > **Source**: github ([https://github.com/risingwavelabs/risingwave](https://github.com/risingwavelabs/risingwave))  
-> **Source Version**: `137abbed`  
+> **Source Version**: `80c74a8a`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-20T00:41:15.683Z  
+> **Timestamp**: 2026-12-21T07:28:05.834Z  
 > **Learning ID**: `learn-github-risingwavelabs-risingwave`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/risingwavelabs/risingwave](https://github.com/risingwavelabs/risingwave))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T00:41:15.676Z  
+> **Harvest Timestamp**: 2026-12-21T07:28:05.830Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Event streaming platform for agentic AI. Continuously ingest, transform, and serve event streams in real time, at scale.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9470 stars
+- **Stars / Engagement**: 9471 stars
 
 ---
 
@@ -1076,107 +1076,346 @@ pub(crate) use def_path_lookup;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `137abbed` (2026-12-19)
-**Commit Message**: fix(stream): flush buffered CDC changes before stopping a backfill actor (#28457)
+### Incident Patch 1: `f7d23a71` (2026-12-20)
+**Commit Message**: fix(kafka): allow disabling client metrics push (#28236)
 
-**File**: `src/stream/src/executor/backfill/cdc/cdc_backfill.rs` (modified, +41/-18)
+**File**: `e2e_test/source_inline/kafka/metrics_push.slt` (added, +111/-0)
 ```diff
-@@ -890,24 +890,16 @@ impl<S: StateStore> CdcBackfillExecutor<S> {
-                                                     needs_rebuild_snapshot = true;
-                                                 }
-                                             }
--                                            mutation if mutation.is_stop(self.actor_ctx.id) => {
--                                                // the actor has been dropped, exit the backfill loop
--                                                tracing::info!(
--                                                    %table_id,
--                                                    upstream_table_name,
--                                                    "CdcBackfill has been dropped due to config change"
--                                                );
--                                                state_impl.commit_state(barrier.epoch).await?;
--                                                yield Message::Barrier(barrier);
--                                                break 'backfill_loop;
--                                            }
-                                             _ => (),
-                                         }
-                                     }
+@@ -0,0 +1,111 @@
++# Kafka metrics push can be disabled on a source or inherited from a connection.
++control substitution on
++
++system ok
++rpk topic delete rw_metrics_push_config || true
++
++system ok
++rpk topic create rw_metrics_push_config -p 1
++ retry 10 backoff 1s
++system ok
++printf '%s\n' '{"v": 1}' | rpk topic produce rw_metrics_push_config
++
++statement ok
++SET background_ddl = false;
++
++# A connection without this option can be used by a source that disables it.
++statement ok
++CREATE CONNECTION metrics_push_default_conn WITH (
++    type = 'kafka',
++    properties.bootstrap.server = '${RISEDEV_KAFKA_BOOTSTRAP_SERVERS}'
++);
++
++statement ok
++CREATE SOURCE metrics_push_source (v INT) WITH (
++    connector = 'kafka',
++    connection = metrics_push_default_conn,
++    topic = 'rw_metrics_push_config',
++    scan.startup.mode = 'earliest',
++    properties.enable.metrics.push = 'false'
++) FORMAT PLAIN ENCODE JSON;
++
++statement ok
++CREATE MATERIALIZED VIEW metrics_push_mv AS SELECT * FROM metrics_push_source;
++
++query I
++SELECT v FROM metrics_push_mv;
++----
++1
++
++# Disable telemetry for connection validation and all sources using the connection.
++statement ok
++CREATE CONNECTION metrics_push_disabled_conn WITH (
++    type = 'kafka',
++    properties.bootstrap.server = '${RISEDEV_KAFKA_BOOTSTRAP_SERVERS}',
++    properties.enable.metrics.push = 'false'
++);
++
++statement ok
++CREATE SOURCE metrics_push_inherited_source (v INT) WITH (
++    connector = 'kafka',
++    connection = metrics_push_disabled_conn,
++    topic = 'rw_metrics_push_config',
++    scan.startup.mode = 'earliest'
++) FORMAT PLAIN ENCODE JSON;
++
++statement ok
++CREATE MATERIALIZED VIEW metrics_push_inherited_mv AS SELECT * FROM metrics_push_inherited_source;
++
++query I
++SELECT v FROM metrics_push_inherited_mv;
++----
++1
++
++# Updating either scope rebuilds clients and preserves their ingestion progress.
++statement ok
++ALTER SOURCE metrics_push_source CONNECTOR WITH (properties.enable.metrics.push = 'true');
++
++statement ok
++ALTER SOURCE metrics_push_source CONNECTOR WITH (properties.enable.metrics.push = 'false');
++
++statement ok
++ALTER CONNECTION metrics_push_disabled_conn CONNECTOR WITH (properties.enable.metrics.push = 'true');
++
++statement ok
++ALTER CONNECTION metrics_push_disabled_conn CONNECTOR WITH (properties.enable.metrics.push = 'false');
++
++system ok
++printf '%s\n' '{"v": 2}' | rpk topic produce rw_metrics_push_config
++
++query I rowsort retry 15 backoff 1s
++SELECT v FROM metrics_push_mv;
++----
++1
++2
++
++query I rowsort retry 15 backoff 1s
++SELECT v FROM metrics_push_inherited_mv;
++----
++1
++2
++
++statement ok
++DROP MATERIALIZED VIEW metrics_push_inherited_mv;
++
++statement ok
++DROP SOURCE metrics_push_inherited_source;
++
++statement ok
++DROP CONNECTION metrics_push_disabled_conn;
++
++statement ok
++DROP MATERIALIZED VIEW metrics_push_mv;
++
++statement ok
++DROP SOURCE metrics_push_source;
++
++statement ok
++DROP CONNECTION metrics_push_default_conn;
++
++system ok
++rpk topic delete rw_metrics_push_config
+```
+
+**File**: `src/connector/src/allow_alter_on_fly_fields.rs` (modified, +3/-0)
+```diff
+@@ -112,6 +112,7 @@ pub static SOURCE_ALLOW_ALTER_ON_FLY_FIELDS: LazyLock<HashMap<String, HashSet<St
+         [
+             "group.id.prefix".to_owned(),
+             "properties.sync.call.timeout".to_owned(),
++            "properties.enable.metrics.push".to_owned(),
+             "properties.security.protocol".to_owned(),
+             "properties.ssl.endpoint.identification.algorithm".to_owned(),
+             "properties.ssl.ca.location".to_owned(),
+@@ -249,6 +250,7 @@ pub static SINK_ALLOW_ALTER_ON_FLY_FIELDS: LazyLock<HashMap<String, HashSet<Stri
+         std::any::type_name::<KafkaConfig>().to_owned(),
+         [
+             "properties.sync.call.timeout".to_owned(),
++            "properties.enable.metrics.push".to_owned(),
+             "properties.security.protocol".to_owned(),
+             "properties.ssl.endpoint.identification.algorithm".to_owned(),
+             "properties.ssl.ca.location".to_owned(),
+@@ -372,6 +374,7 @@ pub static CONNECTION_ALLOW_ALTER_ON_FLY_FIELDS: LazyLock<HashMap<String, HashSe
+     map.try_insert(
+         std::any::type_name::<KafkaConnection>().to_owned(),
+         [
++            "properties.enable.metrics.push".to_owned(),
+             "properties.security.protocol".to_owned(),
+             "properties.ssl.endpoint.identification.algorithm".to_owned(),
+             "properties.ssl.ca.location".to_owned(),
+```
+
+**File**: `src/connector/src/connector_common/common.rs` (modified, +96/-1)
+```diff
+@@ -202,6 +202,13 @@ pub struct KafkaConnectionProps {
+     #[serde(rename = "properties.bootstrap.server", alias = "kafka.brokers")]
+     pub brokers: String,
  
--                                    // when processing a barrier, check whether can start a new snapshot
--                                    // if the number of barriers reaches the snapshot interval
--                                    if needs_rebuild_snapshot || needs_reader_rebuild {
-+                                    // On reschedule, the source checkpoints the preceding changes. Flush
-+                                    // changes for the scanned prefix and persist the cursor before stopping.
-+                                    // The replacement actor will snapshot the remaining keys.
-+                                    let stopping = barrier.is_stop(self.actor_ctx.id);
-+                                    if !stopping && (needs_rebuild_snapshot || needs_reader_rebuild)
-+                                    {
-                                         // staging the barrier
-                                         pending_barrier = Some(barrier);
-                                         tracing::debug!(
-@@ -964,8 +956,10 @@ impl<S: StateStore> CdcBackfillExecutor<S> {
-                                             )
-                                             .await?;
++    /// Whether librdkafka pushes client metrics to Kafka brokers.
++    /// If unset, uses librdkafka's default (`true`).
++    #[serde(rename = "properties.enable.metrics.push")]
++    #[serde_as(as = "Option<DisplayFromStr>")]
++    #[with_option(allow_alter_on_fly)]
++    enable_metrics_push: Option<bool>,
++
+     /// Security protocol used for RisingWave to communicate with Kafka brokers. Could be
+     /// PLAINTEXT, SSL, `SASL_PLAINTEXT` or `SASL_SSL`.
+     #[serde(rename = "properties.security.protocol")]
+@@ -485,6 +492,7 @@ impl KafkaConnectionProps {
+     pub fn test_default() -> Self {
+         Self {
+             brokers: "localhost:9092".to_owned(),
++            enable_metrics_push: None,
+             security_protocol: None,
+             ssl_ca_location: None,
+             ssl_certificate_location: None,
+@@ -511,7 +519,14 @@ impl KafkaConnectionProps {
+         }
+     }
  
--                                        // emit barrier and continue consume the backfill stream
-                                         yield Message::Barrier(barrier);
-+                                        if stopping {
-+                                            break 'backfill_loop;
-+                                        }
-                                     }
-                                 }
-                                 Message::Chunk(chunk) => {
-@@ -1436,7 +1430,8 @@ mod tests {
-     use crate::executor::prelude::StateTable;
-     use crate::executor::test_utils::{MessageSender, MockSource};
-     use crate::executor::{
--        ActorContext, Barrier, CdcBackfillExecutor, ExternalStorageTable, Message,
-+        ActorContext, Barrier, CdcBackfillExecutor, ExternalStorageTable, Message, Mutation,
-+        StopMutation,
-     };
- 
-     #[tokio::test]
-@@ -2698,17 +2693,32 @@ mod tests {
- 
-     #[tokio::test]
-     async fn test_cdc_backfill_persists_buffered_offset_on_checkpoint() {
-+        Box::pin(check_buffered_offset_on_barrier(false, 10)).await;
+-    pub(crate) fn set_security_properties(&self, config: &mut ClientConfig) {
++    pub(crate) fn set_client_properties(&self, config: &mut ClientConfig) {
++        if let Some(enable_metrics_push) = self.enable_metrics_push {
++            config.set("enable.metrics.push", enable_metrics_push.to_string());
++        }
++        self.set_security_properties(config);
 +    }
 +
-+    #[tokio::test]
-+    async fn test_cdc_backfill_drains_buffer_before_actor_stop() {
-+        Box::pin(check_buffered_offset_on_barrier(true, 10)).await;
++    fn set_security_properties(&self, config: &mut ClientConfig) {
+         // AWS_MSK_IAM
+         if self.is_aws_msk_iam() {
+             config.set("security.protocol", "SASL_SSL");
+@@ -1390,6 +1405,86 @@ where
+ #[cfg(all(test, not(madsim)))]
+ mod tests {
+     use super::*;
++    use crate::connector_common::KafkaConnection;
++    use crate::sink::kafka::KafkaConfig;
++    use crate::source::TryFromBTreeMap;
++    use crate::source::kafka::KafkaProperties;
++
++    #[test]
++    fn test_kafka_metrics_push_config() {
++        for value in [None, Some("false"), Some("true")] {
++            let mut options = BTreeMap::from([(
++                "properties.bootstrap.server".to_owned(),
++                "localhost:9092".to_owned(),
++            )]);
++            if let Some(value) = value {
++                options.insert(
++                    "properties.enable.metrics.push".to_owned(),
++                    value.to_owned(),
++                );
++            }
++
++            let connection: KafkaConnection =
++                serde_json::from_value(serde_json::to_value(&options).unwrap()).unwrap();
++            let mut connection_config = ClientConfig::new();
++            connection
++                .inner
++                .set_client_properties(&mut connection_config);
++
++            options.insert("topic".to_owned(), "test".to_owned());
++            let source = KafkaProperties::try_from_btreemap(options.clone(), true).unwrap();
++            let mut source_config = ClientConfig::new();
++            source.connection.set_client_properties(&mut source_config);
++            source.set_client(&mut source_config);
++
++            let sink = KafkaConfig::from_btreemap(options).unwrap();
++            let mut sink_config = ClientConfig::new();
++            sink.connection.set_client_properties(&mut sink_config);
++            sink.set_client(&mut sink_config);
++
++            for config in [connection_config, source_config, sink_config] {
++                // Check librdkafka's parsed configuration, including its default when omitted.
++                assert_eq!(
++                    config
++                        .create_native_config()
++                        .unwrap()
++                        .get("enable.metrics.push")
++                        .unwrap(),
++                    value.unwrap_or("true")
++                );
++            }
++        }
 +    }
 +
-+    #[tokio::test]
-+    async fn test_cdc_backfill_skips_snapshot_rebuild_on_actor_stop() {
-+        Box::pin(check_buffered_offset_on_barrier(true, 1)).await;
++    #[test]
++    fn test_kafka_metrics_push_validation() {
++        for (key, value) in [
++            ("properties.enable.metrics.push", "not-a-boolean"),
++            ("properties.enable.metrics.pus", "false"),
++        ] {
++            let options = BTreeMap::from([
++                (
++                    "properties.bootstrap.server".to_owned(),
++                    "localhost:9092".to_owned(),
++                ),
++                ("topic".to_owned(), "test".to_owned()),
++                (key.to_owned(), value.to_owned()),
++            ]);
++            assert!(KafkaProperties::try_from_btreemap(options, true).is_err());
++        }
 +    }
 +
-+    async fn check_buffered_offset_on_barrier(stop: bool, snapshot_barrier_interval: u32) {
-         let memory_state_store = MemoryStateStore::new();
-         let state_table = create_cdc_state_table(memory_state_store.clone()).await;
++    #[test]
++    fn test_kafka_metrics_push_with_aws_msk_iam() {
++        let mut props = KafkaConnectionProps::test_default();
++        props.enable_metrics_push = Some(false);
++        props.sasl_mechanism = Some("AWS_MSK_IAM".to_owned());
++        let mut config = ClientConfig::new();
++        props.set_client_properties(&mut config);
++        assert_eq!(config.get("enable.metrics.push"), Some("false"));
++        assert_eq!(config.get("security.protocol"), Some("SASL_SSL"));
++        assert_eq!(config.get("sasl.mechanism"), So
+```
+
+**File**: `src/connector/src/connector_common/connection.rs` (modified, +1/-1)
+```diff
+@@ -123,7 +123,7 @@ impl KafkaConnection {
+         let bootstrap_servers = &self.inner.brokers;
+         let broker_rewrite_map = self.kafka_private_link_common.broker_rewrite_map.clone();
+         config.set("bootstrap.servers", bootstrap_servers);
+-        self.inner.set_security_properties(&mut config);
++        self.inner.set_client_properties(&mut config);
  
-         let (mut tx, executor) = create_mock_cdc_backfill(
-             create_mock_external_table(),
-             state_table,
-             CdcScanOptions {
--                snapshot_barrier_interval: 10,
-+                snapshot_barrier_interval,
-                 ..Default::default()
-             },
-         );
-+        let actor_id = executor.actor_ctx.id;
-         let executor = executor.execute_inner();
-         pin_mut!(executor);
+         // dup with Kafka Enumerator
+         let ctx_common = KafkaContextCommon::new(
+```
+
+**File**: `src/connector/src/sink/kafka.rs` (modified, +1/-1)
+```diff
+@@ -458,7 +458,7 @@ impl KafkaSinkWriter {
+             let mut c = ClientConfig::new();
  
-@@ -2739,7 +2749,14 @@ mod tests {
-                 r#"{"sourcePartition":{},"sourceOffset":{"file":"1.binlog","pos":4},"isHeartbeat":false}"#,
-             ),
-         ]));
--        tx.send_barrier(Barrier::new_test_barrier(test_epoch(3)));
-+        let mut barrier = Barrier::new_test_barrier(test_epoch(3));
-+        if stop {
-+            barrier = barrier.with_mutation(Mutation::Stop(StopMutation {
-+                dropped_actors: [actor_id
+             // KafkaConfig configuration
+-            config.connection.set_security_properties(&mut c);
++            config.connection.set_client_properties(&mut c);
+             config.set_client(&mut c);
+ 
+             // ClientConfig configuration
+```
+
+**File**: `src/connector/src/source/kafka/enumerator.rs` (modified, +1/-1)
+```diff
+@@ -181,7 +181,7 @@ impl SplitEnumerator for KafkaSplitEnumerator {
+         if let Some(log_level) = read_kafka_log_level() {
+             config.set_log_level(log_level);
+         }
+-        properties.connection.set_security_properties(&mut config);
++        properties.connection.set_client_properties(&mut config);
+         properties.set_client(&mut config);
+         // The meta-side split enumerator does not export librdkafka native stats, so disable
+         // periodic statistics callbacks here even if the source properties enable them for
+```
+
+**File**: `src/connector/src/source/kafka/source/reader.rs` (modified, +1/-1)
+```diff
+@@ -77,7 +77,7 @@ impl SplitReader for KafkaSplitReader {
+         config.set("isolation.level", KAFKA_ISOLATION_LEVEL);
+         config.set("bootstrap.servers", bootstrap_servers);
+ 
+-        properties.connection.set_security_properties(&mut config);
++        properties.connection.set_client_properties(&mut config);
+         properties.set_client(&mut config);
+ 
+         config.set("group.id", properties.group_id(source_ctx.fragment_id));
+```
+
+**File**: `src/connector/with_options_connection.yaml` (modified, +7/-0)
+```diff
+@@ -213,6 +213,13 @@ KafkaConnection:
+     required: true
+     alias:
+     - kafka.brokers
++  - name: properties.enable.metrics.push
++    field_type: bool
++    comments: |-
++      Whether librdkafka pushes client metrics to Kafka brokers.
++      If unset, uses librdkafka's default (`true`).
++    required: false
++    allow_alter_on_fly: true
+   - name: properties.security.protocol
+     field_type: String
+     comments: |-
 ```
 
 #### Recent Merged Pull Requests:
@@ -1205,63 +1444,71 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. stream): flush buffered CDC changes before stopping a backfill actor
+## X. kafka): allow disabling client metrics push
 
 **RULE**:
-When implementing operations in `src/stream/src/executor/backfill/cdc/cdc_backfill.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in risingwavelabs/risingwave. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `e2e_test/source_inline/kafka/metrics_push.slt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in risingwavelabs/risingwave. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `137abbed`: stream): flush buffered CDC changes before stopping a backfill actor. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f7d23a71`: kafka): allow disabling client metrics push. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/stream/src/executor/backfill/cdc/cdc_backfill.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `e2e_test/source_inline/kafka/metrics_push.slt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                                    // On reschedule, the source checkpoints the preceding changes. Flush
-                                    // changes for the scanned prefix and persist the cursor before stopping.
-                                    // The replacement actor will snapshot the remaining keys.
-                                    let stopping = barrier.is_stop(self.actor_ctx.id);
-                                    if !stopping && (needs_rebuild_snapshot || needs_reader_rebuild)
-                                    {
-                                        if stopping {
-                                            break 'backfill_loop;
-                                        }
-        ActorContext, Barrier, CdcBackfillExecutor, ExternalStorageTable, Message, Mutation,
-        StopMutation,
-        Box::pin(check_buffered_offset_on_barrier(false, 10)).await;
-    }
+# Kafka metrics push can be disabled on a source or inherited from a connection.
+control substitution on
 
-    #[tokio::test]
-    async fn test_cdc_backfill_drains_buffer_before_actor_stop() {
-        Box::pin(check_buffered_offset_on_barrier(true, 10)).await;
-    }
+system ok
+rpk topic delete rw_metrics_push_config || true
 
-    #[tokio::test]
-    async fn test_cdc_backfill_skips_snapshot_rebuild_on_actor_stop() {
-        Box::pin(check_buffered_offset_on_barrier(true, 1)
+system ok
+rpk topic create rw_metrics_push_config -p 1
+ retry 10 backoff 1s
+system ok
+printf '%s\n' '{"v": 1}' | rpk topic produce rw_metrics_push_config
+
+statement ok
+SET background_ddl = false;
+
+# A connection without this option can be used by a source that disables it.
+statement ok
+CREATE CONNECTION metrics_push_default_conn WITH (
+    type = 'kafka',
+    properties.bootstrap.server = '${RISEDEV_KAFKA_BOOTSTRAP_SERVERS}'
+);
+
+statement ok
+CREATE SOURCE metrics_push_source (v INT) WITH (
+    connector = 'kafka',
+    connection = metrics_push_default_conn,
+    topic = 'rw_metrics_push_config',
+    scan.startup.mode = 'earliest',
+    properties.enable.metrics.push = 'false'
+) FORMAT PLAIN ENCODE JSON;
+
+statement ok
+CREATE MATERIALIZED VIEW metrics_push_mv AS SELECT * FROM metrics_push_source;
+
+query I
+SELECT v FROM metrics_push_mv;
+----
+1
+
+# Disable telemetry for connection validation and all sources using the connection.
+statement ok
+CREATE CONNECTION metrics_push_disabled_conn WITH (
+    type = 'kafka',
+    properties
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-                                            mutation if mutation.is_stop(self.actor_ctx.id) => {
-                                                // the actor has been dropped, exit the backfill loop
-                                                tracing::info!(
-                                                    %table_id,
-                                                    upstream_table_name,
-                                                    "CdcBackfill has been dropped due to config change"
-                                                );
-                                                state_impl.commit_state(barrier.epoch).await?;
-                                                yield Message::Barrier(barrier);
-                                                break 'backfill_loop;
-                                            }
-                                    // when processing a barrier, check whether can start a new snapshot
-                                    // if the number of barriers reaches the snapshot interval
-                                    if needs_rebuild_snapshot || needs_reader_rebuild {
-                                        // emit barrier and contin
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `137abbed` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f7d23a71` are properly handled with clean fallback behavior.

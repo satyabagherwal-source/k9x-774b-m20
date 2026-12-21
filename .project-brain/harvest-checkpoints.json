@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-21T07:16:33.924Z",
+  "last_updated": "2026-12-21T07:28:07.538Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5781,14 +5781,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-risingwavelabs-risingwave",
-      "content_hash": "8cea7fc7d0c10cf7ce474cbb7819e9a15cd9e21ab763c2feec6c775279ee7b6e",
-      "verified_at": "2026-12-20T00:41:17.835Z",
+      "content_hash": "b17189c7f3f0f605176b5e86a48c262c4762d7a526f38be81c922be40fa5ef9f",
+      "verified_at": "2026-12-21T07:28:07.538Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T00:41:17.835Z"
+      "last_updated": "2026-12-21T07:28:07.538Z"
     },
     "mertJF/tailblocks": {
       "repository": "mertJF/tailblocks",
@@ -10776,14 +10776,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zeromicro-go-zero",
-      "content_hash": "d8d0c4e981339310d957945d5ad415be38055e3fe2bbcdf6bcb05c97ad61d08d",
-      "verified_at": "2026-12-20T03:10:33.680Z",
+      "content_hash": "c047372260d410da1fe6fbcc99fbd03c34c41c3bb80a6d07132093ad701ec098",
+      "verified_at": "2026-12-21T07:28:03.012Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T03:10:33.680Z"
+      "last_updated": "2026-12-21T07:28:03.012Z"
     },
     "t8y2/dbx": {
       "repository": "t8y2/dbx",

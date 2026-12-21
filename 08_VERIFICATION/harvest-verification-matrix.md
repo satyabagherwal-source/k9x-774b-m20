@@ -20719,3 +20719,5 @@
 | `CYCLE-20261221-YIKG` | `2026-12-21T07:16:22.528Z` | `thaw-app/Thaw` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/thaw-app-thaw-learnings.md` | Yes (`f7b37741...`) |
 | `CYCLE-20261221-YLMS` | `2026-12-21T07:16:26.500Z` | `pingcap/tidb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15242` | Yes (`779929f4...`) |
 | `CYCLE-20261221-YRCJ` | `2026-12-21T07:16:33.907Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15243` | Yes (`8dbc77c1...`) |
+| `CYCLE-20261221-DJ1W` | `2026-12-21T07:28:02.996Z` | `zeromicro/go-zero` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15244` | Yes (`c0473722...`) |
+| `CYCLE-20261221-DMJP` | `2026-12-21T07:28:07.525Z` | `risingwavelabs/risingwave` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15245` | Yes (`b17189c7...`) |

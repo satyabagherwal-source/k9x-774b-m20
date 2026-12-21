@@ -20752,3 +20752,5 @@ Every entry in this ledger must capture:
 | `learn-github-thaw-app-thaw` | `https://github.com/thaw-app/Thaw` | `3833004d` | Multi-dimensional audit evidence | 2026-12-21T07:16:22.535Z |
 | `learn-github-pingcap-tidb` | `https://github.com/pingcap/tidb` | `9fcb9b88` | Multi-dimensional audit evidence | 2026-12-21T07:16:26.507Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `7cac1397` | Multi-dimensional audit evidence | 2026-12-21T07:16:33.914Z |
+| `learn-github-zeromicro-go-zero` | `https://github.com/zeromicro/go-zero` | `8eca9df7` | Multi-dimensional audit evidence | 2026-12-21T07:28:03.002Z |
+| `learn-github-risingwavelabs-risingwave` | `https://github.com/risingwavelabs/risingwave` | `80c74a8a` | Multi-dimensional audit evidence | 2026-12-21T07:28:07.529Z |

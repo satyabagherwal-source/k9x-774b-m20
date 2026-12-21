@@ -4,24 +4,24 @@
 {
   "source_repository": "risingwavelabs/risingwave",
   "source_url": "https://github.com/risingwavelabs/risingwave",
-  "source_version": "42c6c5f4",
+  "source_version": "80c74a8a",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-17T11:04:07.063Z",
+  "timestamp": "2026-12-21T07:28:07.893Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-risingwavelabs-risingwave",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [risingwavelabs/risingwave](https://github.com/risingwavelabs/risingwave) (Revision: `42c6c5f4`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T11:04:07.063Z`  
+> **Provenance**: Harvested from [risingwavelabs/risingwave](https://github.com/risingwavelabs/risingwave) (Revision: `80c74a8a`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-21T07:28:07.893Z`  
 > **Learning ID**: `learn-github-risingwavelabs-risingwave`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 67%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), I (Content & Information Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from risingwavelabs/risingwave:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/risingwavelabs/risingwave](https://github.com/risingwavelabs/risingwave))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T11:04:04.764Z  
+> **Harvest Timestamp**: 2026-12-21T07:28:05.830Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Event streaming platform for agentic AI. Continuously ingest, transform, and serve event streams in real time, at scale.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9463 stars
+- **Stars / Engagement**: 9471 stars
 
 ---
 
@@ -1090,841 +1090,355 @@ pub(crate) use def_path_lookup;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `600d4e56` (2026-12-17)
-**Commit Message**: fix(connector): use the Kafka EOF offset for split progress (#28349)
+### Incident Patch 1: `f7d23a71` (2026-12-20)
+**Commit Message**: fix(kafka): allow disabling client metrics push (#28236)
 
-**File**: `Cargo.lock` (modified, +7/-7)
+**File**: `e2e_test/source_inline/kafka/metrics_push.slt` (added, +111/-0)
 ```diff
-@@ -8983,7 +8983,7 @@ dependencies = [
- [[package]]
- name = "madsim"
- version = "0.2.34"
--source = "git+https://github.com/risingwavelabs/madsim.git?rev=445ad746e7aef82764f60e95882ade730d3d5d68#445ad746e7aef82764f60e95882ade730d3d5d68"
-+source = "git+https://github.com/risingwavelabs/madsim.git?rev=d2758e24ac35947ea8673d61558681af5a6608a0#d2758e24ac35947ea8673d61558681af5a6608a0"
- dependencies = [
-  "ahash 0.8.11",
-  "async-channel 2.5.0",
-@@ -9014,7 +9014,7 @@ dependencies = [
- [[package]]
- name = "madsim-aws-sdk-s3"
- version = "0.5.0+1"
--source = "git+https://github.com/risingwavelabs/madsim.git?rev=445ad746e7aef82764f60e95882ade730d3d5d68#445ad746e7aef82764f60e95882ade730d3d5d68"
-+source = "git+https://github.com/risingwavelabs/madsim.git?rev=d2758e24ac35947ea8673d61558681af5a6608a0#d2758e24ac35947ea8673d61558681af5a6608a0"
- dependencies = [
-  "aws-sdk-s3",
-  "aws-smithy-runtime-api",
-@@ -9030,7 +9030,7 @@ dependencies = [
- [[package]]
- name = "madsim-macros"
- version = "0.2.12"
--source = "git+https://github.com/risingwavelabs/madsim.git?rev=445ad746e7aef82764f60e95882ade730d3d5d68#445ad746e7aef82764f60e95882ade730d3d5d68"
-+source = "git+https://github.com/risingwavelabs/madsim.git?rev=d2758e24ac35947ea8673d61558681af5a6608a0#d2758e24ac35947ea8673d61558681af5a6608a0"
- dependencies = [
-  "darling 0.14.4",
-  "proc-macro2",
-@@ -9041,7 +9041,7 @@ dependencies = [
- [[package]]
- name = "madsim-rdkafka"
- version = "0.4.4+0.34.0"
--source = "git+https://github.com/risingwavelabs/madsim.git?rev=445ad746e7aef82764f60e95882ade730d3d5d68#445ad746e7aef82764f60e95882ade730d3d5d68"
-+source = "git+https://github.com/risingwavelabs/madsim.git?rev=d2758e24ac35947ea8673d61558681af5a6608a0#d2758e24ac35947ea8673d61558681af5a6608a0"
- dependencies = [
-  "async-channel 1.9.0",
-  "async-trait",
-@@ -9064,7 +9064,7 @@ dependencies = [
- [[package]]
- name = "madsim-tokio"
- version = "0.2.30"
--source = "git+https://github.com/risingwavelabs/madsim.git?rev=445ad746e7aef82764f60e95882ade730d3d5d68#445ad746e7aef82764f60e95882ade730d3d5d68"
-+source = "git+https://github.com/risingwavelabs/madsim.git?rev=d2758e24ac35947ea8673d61558681af5a6608a0#d2758e24ac35947ea8673d61558681af5a6608a0"
- dependencies = [
-  "madsim",
-  "spin 0.9.8",
-@@ -9074,7 +9074,7 @@ dependencies = [
- [[package]]
- name = "madsim-tonic"
- version = "0.6.0+0.14"
--source = "git+https://github.com/risingwavelabs/madsim.git?rev=445ad746e7aef82764f60e95882ade730d3d5d68#445ad746e7aef82764f60e95882ade730d3d5d68"
-+source = "git+https://github.com/risingwavelabs/madsim.git?rev=d2758e24ac35947ea8673d61558681af5a6608a0#d2758e24ac35947ea8673d61558681af5a6608a0"
- dependencies = [
-  "async-stream",
-  "chrono",
-@@ -9089,7 +9089,7 @@ dependencies = [
- [[package]]
- name = "madsim-tonic-build"
- version = "0.6.0+0.14"
--source = "git+https://github.com/risingwavelabs/madsim.git?rev=445ad746e7aef82764f60e95882ade730d3d5d68#445ad746e7aef82764f60e95882ade730d3d5d68"
-+source = "git+https://github.com/risingwavelabs/madsim.git?rev=d2758e24ac35947ea8673d61558681af5a6608a0#d2758e24ac35947ea8673d61558681af5a6608a0"
- dependencies = [
-  "prettyplease",
-  "proc-macro2",
-```
-
-**File**: `Cargo.toml` (modified, +12/-12)
-```diff
-@@ -192,7 +192,7 @@ lance = { version = "=9.0.0", default-features = false }
- lancedb = { version = "=0.33.0", default-features = false }
- linkme = { version = "0.3.32", features = ["used_linker"] }
- lru = "0.18"
--madsim = { git = "https://github.com/risingwavelabs/madsim.git", rev = "445ad746e7aef82764f60e95882ade730d3d5d68" }
-+madsim = { git = "https://github.com/risingwavelabs/madsim.git", rev = "d2758e24ac35947ea8673d61558681af5a6608a0" }
- mixtrics = { version = "0.2", features = ["prometheus"] }
- # For mysql_common, prefer using re-exports from mysql_async so the versions are always aligned.
- mysql_async = { version = "0.37", features = [
-@@ -226,7 +226,7 @@ prost-build = { version = "=0.14.3" }
- prost-reflect = { version = "0.16.3", features = ["serde"] }
- prost-types = { version = "=0.14.3" }
- rand = { version = "0.9", features = ["small_rng"] }
--rdkafka = { package = "madsim-rdkafka", git = "https://github.com/risingwavelabs/madsim.git", rev = "445ad746e7aef82764f60e95882ade730d3d5d68", features = [
-+rdkafka = { package = "madsim-rdkafka", git = "https://github.com/risingwavelabs/madsim.git", rev = "d2758e24ac35947ea8673d61558681af5a6608a0", features = [
-     "cmake-build",
- ] }
- redis = { version = "1.0" }
-@@ -307,7 +307,7 @@ tikv-jemallocator = { git = "https://github.com/risingwavelabs/jemallocator.git"
-     "profiling",
-     "stats",
- ], rev = "64a2d988d687a94cd859855e19241cd8b0705466" }
--tokio = { package = "madsim-tokio", git = "https://github.com/risingwavelabs/madsim.git", rev = "445ad746e7aef82764f60e95882ade730d3d5d68", features = [
-+tokio = { package = "madsim-tokio", git = "https://github.com/risingwavelabs/madsim.git", rev = "d2758e24ac35947ea8673d61558681af5a6608a0", features = [
-     "macros",
-     "rt",
-     "rt-multi-thread",
-@@ -321,10 +321,10 @@ tokio-stream = { git = "https://github.com/madsim-rs/tokio.git", rev = "0dd1055"
- ] }
- tokio-util = "0.7"
- toml = "1.0"
--tonic = { package = "madsim-tonic", git = "https://github.com/risingwavelabs/madsim.git", rev = "445ad746e7aef82764f60e95882ade730d3d5d68", features = [
-+tonic = { package = "madsim-tonic", git = "https://github.com/risingwavelabs/madsim.git", rev = "d2758e24ac35947ea8673d61558681af5a6608a0", features = [
-     "zstd",
- ] }
--tonic-build = { package = "madsim-tonic-build", git = "https://github.com/risingwavelabs/madsim.git", rev = "445ad746e7aef82764f60e95882ade730d3d5d68" }
-+tonic-build = { package = "madsim-tonic-build", git = "https://github.com/risingwavelabs/madsim.git", rev = "d2758e24ac35947ea8673d61558681af5a6608a0" }
- tracing-opentelemetry = "=0.32.0"
- 
- [workspace.lints.rust]
-@@ -458,13 +458,13 @@ sasl2-sys = { git = "https://github.com/risingwavelabs/rust-sasl.git", rev = "23
- foyer = { git = "https://github.com/foyer-rs/foyer.git", rev = "66753449513d2292e702f0ad66dea2b173a52702" }
- faiss = { git = "https://github.com/risingwavelabs/faiss-rs.git", rev = "f6f0acb" }
- # Keep transitive madsim-family resolution aligned to the same upstream rev.
--madsim = { git = "https://github.com/risingwavelabs/madsim.git", rev = "445ad746e7aef82764f60e95882ade730d3d5d68" }
--madsim-aws-sdk-s3 = { git = "https://github.com/risingwavelabs/madsim.git", rev = "445ad746e7aef82764f60e95882ade730d3d5d68" }
--madsim-macros = { git = "https://github.com/risingwavelabs/madsim.git", rev = "445ad746e7aef82764f60e95882ade730d3d5d68" }
--madsim-rdkafka = { git = "https://github.com/risingwavelabs/madsim.git", rev = "445ad746e7aef82764f60e95882ade730d3d5d68" }
--madsim-tokio = { git = "https://github.com/risingwavelabs/madsim.git", rev = "445ad746e7aef82764f60e95882ade730d3d5d68" }
--madsim-tonic = { git = "https://github.com/risingwavelabs/madsim.git", rev = "445ad746e7aef82764f60e95882ade730d3d5d68" }
--madsim-tonic-build = { git = "https://github.com/risingwavelabs/madsim.git", rev = "445ad746e7aef82764f60e95882ade730d3d5d68" }
-+madsim = { git = "https://github.com/risingwavelabs/madsim.git", rev = "d2758e24ac35947ea8673d61558681af5a6608a0" }
-+madsim-aws-sdk-s3 = { git = "https://github.com/risingwavelabs/madsim.git", rev = "d2758e24ac35947ea8673d61558681af5a6608a0" }
-+madsim-macros = { git = "https://github.com/risingwavelabs/madsim.git", rev = "d2758e24ac35947ea8673d61558681af5a6608a0" }
-+madsim-rdkafka = { git = "https://github.com/risingwavelabs/madsim.git", rev = "d2758e24ac35947ea8673d61558681af5a6608a0" }
-+madsim-tokio = { git = "https://github.com/risingwavelabs/madsim.git", rev = "d2758e24ac35947ea8673d61558681af5a6608a0" }
-+madsim-tonic = { git = "https://github.com/risingwavelabs/madsim.git", rev = "d2758e24ac35947ea8673d61558681af5a6608a0" }
-+madsim-tonic-build = { git = "https://github.com/risingwavelabs/madsim.git", rev = "d2758e24ac35947ea8673d61558681af5a6608a0" }
- # Patch third-party crates for deterministic simulation.
- getrandom = { git = "https://github.com/madsim-rs/getrandom.git", rev = "e79a7ae" }
- # Don't patch `tokio-stream`, but only use the madsim version for **direct** dependencies.
-```
-
-**File**: `src/connector/src/source/kafka/source/reader.rs` (modified, +335/-232)
-```diff
-@@ -12,8 +12,8 @@
- // See the License for the specific language governing permissions and
- // limitations under the License.
- 
-+use std::collections::HashMap;
- use std::collections::hash_map::Entry;
--use std::collections::{HashMap, HashSet};
- use std::mem::swap;
- use std::time::Duration;
- 
-@@ -44,11 +44,7 @@ use crate::source::{
- 
- pub struct KafkaSplitReader {
-     consumer: StreamConsumer<RwConsumerContext>,
--    offsets: HashMap<SplitId, (Option<i64>, Option<i64>)>,
-     backfill_info: HashMap<SplitId, BackfillInfo>,
--    /// The furthest inclusive offset that is known to exist when the reader observes EOF for a
--    /// split, even if that offset does not correspond to a visible data record.
--    known_eof_offsets: HashMap<SplitId, i64>,
-     splits: Vec<KafkaSplit>,
-     sync_call_timeout: Duration,
-     bytes_per_second: usize,
-@@ -116,12 +112,8 @@ impl SplitReader for KafkaSplitReader {
- 
-         let mut tpl = TopicPartitionList::with_capacity(splits.len());
- 
--        let mut offsets = HashMap::new();
-         let mut backfill_info = HashMap::new();
--        let mut known_eof_offsets = HashMap::new();
-         for split in splits.clone() {
--            offsets.insert(split.id(), (split.start_offset, split.stop_offset));
--
-             if let Some(offset) = split.start_offset {
-                 tpl.add_partition_offset(
-                     split.topic.as_str(),
-@@ -140,15 +132,10 @@ impl SplitReader for KafkaSplitReader {
-                 )
-                 .await?;
-             tracing::info!("fetch kafka watermarks: low: {low}, high: {high}, split: {split:?}");
-+            split.validate_high_watermark(high)?;
-             // note: low is inclusive, high is exclusive, start_offset is exclusive
-             let has_data_to_backfill =
-                 low != high && split.start_offset.is_none_or(|offset| offset + 1 < high);
--            let watermark_offset = if has_data_to_backfill {
--                debug_assert!(high > 0);
--                Some(high - 1)
--            } else {
--                None
--            };
-             if !has_data_to_backfill {
-                 backfill_info.insert(split.id(), BackfillInfo::NoDataToBackfill);
-             } else {
-@@ -159,11 +146,6 @@ impl SplitReader for KafkaSplitReader {
-                     },
-                 );
-             }
--
--            let stop_offset = split.stop_offset.and_then(Self::offset_before);
--            if let Some(known_eof_offset) = Self::max_known_offset(watermark_offset, stop_offset) {
--                known_eof_offsets.insert(split.id(), known_eof_offset);
--            }
-         }
-         tracing::info!(
-             topic = properties.common.topic,
-@@ -194,10 +176,8 @@ impl SplitReader for KafkaSplitReader {
- 
-         Ok(Self {
-             consumer,
--            offsets,
-             splits,
-             backfill_info,
--            known_eof_offsets,
-             bytes_per_second,
-             sync_call_timeout: properties.common.sync_call_timeout,
-             max_num_messages,
-@@ -258,17 +238,6 @@ impl KafkaSplitReader {
-         next_offset.checked_sub(1).filter(|offset| *offset >= 0)
-     }
- 
--    fn max_known_offset(current_offset: Option<i64>, candidate_offset: Option<i64>) -> Option<i64> {
--        match (current_offset, candidate_offset) {
--            (Some(current_offset), Some(candidate_offset)) => {
--                Some(current_offset.max(candidate_offset))
--            }
--            (Some(current_offset), None) => Some(current_offset),
--            (None, Some(candidate_offset)) => Some(candidate_offset),
--            (None, None) => None,
--        }
--    }
--
-     fn record_split_progress(
-         progress: &mut HashMap<SplitId, String>,
-         latest_progress_offsets: &mut HashMap<SplitId, i64>,
-@@ -284,124 +253,72 @@ impl KafkaSplitReader {
-         }
-     }
- 
--    fn drain_stop_offsets_with_progress(
--        stop_offsets: &mut HashMap<SplitId, i64>,
--        progress: &HashMap<SplitId, String>,
--    ) {
--        let mut finished_splits = Vec::new();
--
--        for (split_id, progress_offset) in progress {
--            let Some(stop_offset) = stop_offsets.get(split_id).copied() else {
--                continue;
--            };
--            let Ok(progress_offset) = progress_offset.parse::<i64>() else {
--                tracing::warn!(
--                    split_id = split_id.as_ref(),
--                    progress_offset = progress_offset.as_str(),
--                    "invalid split progress offset from kafka reader"
--                );
--                continue;
--            };
--
--            // `stop_offset` is exclusive while progress is inclusive.
--            if progress_offset >= stop_offset - 1 {
--                tracing::debug!(
--                    split_id = split_id.as_ref(),
--                    stop_offset,
--                    progress_offset,
--                    "stop offset reached by split progress"
--                );
--                finished_splits.push(split_id.clone());
--      
-```
-
-**File**: `src/connector/src/source/kafka/split.rs` (modified, +21/-0)
-```diff
-@@ -12,6 +12,7 @@
- // See the License for the specific language governing permissions and
- // limitations under the License.
- 
-+use risingwave_common::bail;
- use risingwave_common::types::JsonbVal;
- use serde::{Deserialize, Serialize};
- 
-@@ -55,6 +56,26 @@ impl SplitMetaData for KafkaSplit {
- }
- 
- impl KafkaSplit {
-+    pub(super) fn is_empty(&self) -> bool {
-+        self.stop_offset.is_some_and(|stop| {
-+            stop <= 0 || self.start_offset.is_some_and(|start| start >= stop - 1)
-+        })
-+    }
+@@ -0,0 +1,111 @@
++# Kafka metrics push can be disabled on a source or inherited from a connection.
++control substitution on
 +
-+    pub(super) fn validate_high_watermark(&self, high: i64) -> ConnectorResult<()> {
-+        if let Some(stop) = self.stop_offset
-+            && stop > high
-+            && !self.is_empty()
-+        {
-+            bail!(
-+                "Kafka topic {} partition {} has high watermark {high} below the planned stop offset {stop}",
-+                self.topic,
-+                self.partition
-+            );
++system ok
++rpk topic delete rw_metrics_push_config || true
++
++system ok
++rpk topic create rw_metrics_push_config -p 1
++ retry 10 backoff 1s
++system ok
++printf '%s\n' '{"v": 1}' | rpk topic produce rw_metrics_push_config
++
++statement ok
++SET background_ddl = false;
++
++# A connection without this option can be used by a source that disables it.
++statement ok
++CREATE CONNECTION metrics_push_default_conn WITH (
++    type = 'kafka',
++    properties.bootstrap.server = '${RISEDEV_KAFKA_BOOTSTRAP_SERVERS}'
++);
++
++statement ok
++CREATE SOURCE metrics_push_source (v INT) WITH (
++    connector = 'kafka',
++    connection = metrics_push_default_conn,
++    topic = 'rw_metrics_push_config',
++    scan.startup.mode = 'earliest',
++    properties.enable.metrics.push = 'false'
++) FORMAT PLAIN ENCODE JSON;
++
++statement ok
++CREATE MATERIALIZED VIEW metrics_push_mv AS SELECT * FROM metrics_push_source;
++
++query I
++SELECT v FROM metrics_push_mv;
++----
++1
++
++# Disable telemetry for connection validation and all sources using the connection.
++statement ok
++CREATE CONNECTION metrics_push_disabled_conn WITH (
++    type = 'kafka',
++    properties.bootstrap.server = '${RISEDEV_KAFKA_BOOTSTRAP_SERVERS}',
++    properties.enable.metrics.push = 'false'
++);
++
++statement ok
++CREATE SOURCE metrics_push_inherited_source (v INT) WITH (
++    connector = 'kafka',
++    connection = metrics_push_disabled_conn,
++    topic = 'rw_metrics_push_config',
++    scan.startup.mode = 'earliest'
++) FORMAT PLAIN ENCODE JSON;
++
++statement ok
++CREATE MATERIALIZED VIEW metrics_push_inherited_mv AS SELECT * FROM metrics_push_inherited_source;
++
++query I
++SELECT v FROM metrics_push_inherited_mv;
++----
++1
++
++# Updating either scope rebuilds clients and preserves their ingestion progress.
++statement ok
++ALTER SOURCE metrics_push_source CONNECTOR WITH (properties.enable.metrics.push = 'true');
++
++statement ok
++ALTER SOURCE metrics_push_source CONNECTOR WITH (properties.enable.metrics.push = 'false');
++
++statement ok
++ALTER CONNECTION metrics_push_disabled_conn CONNECTOR WITH (properties.enable.metrics.push = 'true');
++
++statement ok
++ALTER CONNECTION metrics_push_disabled_conn CONNECTOR WITH (properties.enable.metrics.push = 'false');
++
++system ok
++printf '%s\n' '{"v": 2}' | rpk topic produce rw_metrics_push_config
++
++query I rowsort retry 15 backoff 1s
++SELECT v FROM metrics_push_mv;
++----
++1
++2
++
++query I rowsort retry 15 backoff 1s
++SELECT v FROM metrics_push_inherited_mv;
++----
++1
++2
++
++statement ok
++DROP MATERIALIZED VIEW metrics_push_inherited_mv;
++
++statement ok
++DROP SOURCE metrics_push_inherited_source;
++
++statement ok
++DROP CONNECTION metrics_push_disabled_conn;
++
++statement ok
++DROP MATERIALIZED VIEW metrics_push_mv;
++
++statement ok
++DROP SOURCE metrics_push_source;
++
++statement ok
++DROP CONNECTION metrics_push_default_conn;
++
++system ok
++rpk topic delete rw_metrics_push_config
+```
+
+**File**: `src/connector/src/allow_alter_on_fly_fields.rs` (modified, +3/-0)
+```diff
+@@ -112,6 +112,7 @@ pub static SOURCE_ALLOW_ALTER_ON_FLY_FIELDS: LazyLock<HashMap<String, HashSet<St
+         [
+             "group.id.prefix".to_owned(),
+             "properties.sync.call.timeout".to_owned(),
++            "properties.enable.metrics.push".to_owned(),
+             "properties.security.protocol".to_owned(),
+             "properties.ssl.endpoint.identification.algorithm".to_owned(),
+             "properties.ssl.ca.location".to_owned(),
+@@ -249,6 +250,7 @@ pub static SINK_ALLOW_ALTER_ON_FLY_FIELDS: LazyLock<HashMap<String, HashSet<Stri
+         std::any::type_name::<KafkaConfig>().to_owned(),
+         [
+             "properties.sync.call.timeout".to_owned(),
++            "properties.enable.metrics.push".to_owned(),
+             "properties.security.protocol".to_owned(),
+             "properties.ssl.endpoint.identification.algorithm".to_owned(),
+             "properties.ssl.ca.location".to_owned(),
+@@ -372,6 +374,7 @@ pub static CONNECTION_ALLOW_ALTER_ON_FLY_FIELDS: LazyLock<HashMap<String, HashSe
+     map.try_insert(
+         std::any::type_name::<KafkaConnection>().to_owned(),
+         [
++            "properties.enable.metrics.push".to_owned(),
+             "properties.security.protocol".to_owned(),
+             "properties.ssl.endpoint.identification.algorithm".to_owned(),
+             "properties.ssl.ca.location".to_owned(),
+```
+
+**File**: `src/connector/src/connector_common/common.rs` (modified, +96/-1)
+```diff
+@@ -202,6 +202,13 @@ pub struct KafkaConnectionProps {
+     #[serde(rename = "properties.bootstrap.server", alias = "kafka.brokers")]
+     pub brokers: String,
+ 
++    /// Whether librdkafka pushes client metrics to Kafka brokers.
++    /// If unset, uses librdkafka's default (`true`).
++    #[serde(rename = "properties.enable.metrics.push")]
++    #[serde_as(as = "Option<DisplayFromStr>")]
++    #[with_option(allow_alter_on_fly)]
++    enable_metrics_push: Option<bool>,
++
+     /// Security protocol used for RisingWave to communicate with Kafka brokers. Could be
+     /// PLAINTEXT, SSL, `SASL_PLAINTEXT` or `SASL_SSL`.
+     #[serde(rename = "properties.security.protocol")]
+@@ -485,6 +492,7 @@ impl KafkaConnectionProps {
+     pub fn test_default() -> Self {
+         Self {
+             brokers: "localhost:9092".to_owned(),
++            enable_metrics_push: None,
+             security_protocol: None,
+             ssl_ca_location: None,
+             ssl_certificate_location: None,
+@@ -511,7 +519,14 @@ impl KafkaConnectionProps {
+         }
+     }
+ 
+-    pub(crate) fn set_security_properties(&self, config: &mut ClientConfig) {
++    pub(crate) fn set_client_properties(&self, config: &mut ClientConfig) {
++        if let Some(enable_metrics_push) = self.enable_metrics_push {
++            config.set("enable.metrics.push", enable_metrics_push.to_string());
 +        }
-+        Ok(())
++        self.set_security_properties(config);
 +    }
 +
-     pub fn new(
-         partition: i32,
-         start_offset: Option<i64>,
++    fn set_security_properties(&self, config: &mut ClientConfig) {
+         // AWS_MSK_IAM
+         if self.is_aws_msk_iam() {
+             config.set("security.protocol", "SASL_SSL");
+@@ -1390,6 +1405,86 @@ where
+ #[cfg(all(test, not(madsim)))]
+ mod tests {
+     use super::*;
++    use crate::connector_common::KafkaConnection;
++    use crate::sink::kafka::KafkaConfig;
++    use crate::source::TryFromBTreeMap;
++    use crate::source::kafka::KafkaProperties;
++
++    #[test]
++    fn test_kafka_metrics_push_config() {
++        for value in [None, Some("false"), Some("true")] {
++            let mut options = BTreeMap::from([(
++                "properties.bootstrap.server".to_owned(),
++                "localhost:9092".to_owned(),
++            )]);
++            if let Some(value) = value {
++                options.insert(
++                    "properties.enable.metrics.push".to_owned(),
++                    value.to_owned(),
++                );
++            }
++
++            let connection: KafkaConnection =
++                serde_json::from_value(serde_json::to_value(&options).unwrap()).unwrap();
++            let mut connection_config = ClientConfig::new();
++            connection
++                .inner
++                .set_client_properties(&mut connection_config);
++
++            options.insert("topic".to_owned(), "test".to_owned());
++            let source = KafkaProperties::try_from_btreemap(options.clone(), true).unwrap();
++            let mut source_config = ClientConfig::new();
++            source.connection.set_client_properties(&mut source_config);
++            source.set_client(&mut source_config);
++
++            let sink = KafkaConfig::from_btreemap(options).unwrap();
++            let mut sink_config = ClientConfig::new();
++            sink.connection.set_client_properties(&mut sink_config);
++            sink.set_client(&mut sink_config);
++
++            for config in [connection_config, source_config, sink_config] {
++                // Check librdkafka's parsed configuration, including its default when omitted.
++                assert_eq!(
++                    config
++                        .create_native_config()
++                        .unwrap()
++                        .get("enable.metrics.push")
++                        .unwrap(),
++                    value.unwrap_or("true")
++                );
++            }
++        }
++    }
++
++    #[test]
++    fn test_kafka_metrics_push_validation() {
++        for (key, value) in [
++            ("properties.enable.metrics.push", "not-a-boolean"),
++            ("properties.enable.metrics.pus", "false"),
++        ] {
++            let options = BTreeMap::from([
++                (
++                    "properties.bootstrap.server".to_owned(),
++                    "localhost:9092".to_owned(),
++                ),
++                ("topic".to_owned(), "test".to_owned()),
++                (key.to_owned(), value.to_owned()),
++            ]);
++            assert!(KafkaProperties::try_from_btreemap(options, true).is_err());
++        }
++    }
++
++    #[test]
++    fn test_kafka_metrics_push_with_aws_msk_iam() {
++        let mut props = KafkaConnectionProps::test_default();
++        props.enable_metrics_push = Some(false);
++        props.sasl_mechanism = Some("AWS_MSK_IAM".to_owned());
++        let mut config = ClientConfig::new();
++        props.set_client_properties(&mut config);
++        assert_eq!(config.get("enable.metrics.push"), Some("false"));
++        assert_eq!(config.get("security.protocol"), Some("SASL_SSL"));
++        assert_eq!(config.get("sasl.mechanism"), So
 ```
 
-**File**: `src/object_store/Cargo.toml` (modified, +1/-1)
+**File**: `src/connector/src/connector_common/connection.rs` (modified, +1/-1)
 ```diff
-@@ -18,7 +18,7 @@ await-tree = { workspace = true }
- aws-config = { workspace = true }
- # add the dependency explicitly to enable hardcoded-credentials feature
- aws-credential-types = { workspace = true }
--aws-sdk-s3 = { package = "madsim-aws-sdk-s3", git = "https://github.com/risingwavelabs/madsim.git", rev = "445ad746e7aef82764f60e95882ade730d3d5d68", default-features = false, features = ["rt-tokio"] }
-+aws-sdk-s3 = { package = "madsim-aws-sdk-s3", git = "https://github.com/risingwavelabs/madsim.git", rev = "d2758e24ac35947ea8673d61558681af5a6608a0", default-features = false, features = ["rt-tokio"] }
- aws-smithy-http = { workspace = true }
- aws-smithy-http-client = { workspace = true }
- aws-smithy-runtime-api = { workspace = true }
+@@ -123,7 +123,7 @@ impl KafkaConnection {
+         let bootstrap_servers = &self.inner.brokers;
+         let broker_rewrite_map = self.kafka_private_link_common.broker_rewrite_map.clone();
+         config.set("bootstrap.servers", bootstrap_servers);
+-        self.inner.set_security_properties(&mut config);
++        self.inner.set_client_properties(&mut config);
+ 
+         // dup with Kafka Enumerator
+         let ctx_common = KafkaContextCommon::new(
 ```
 
----
-
-### Incident Patch 2: `8eb024c3` (2026-12-17)
-**Commit Message**: fix(stream): drop the watermark of the side an outer join pads with NULL (#28160)
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `e2e_test/streaming/eowc/eowc_asof_join.slt` (added, +73/-0)
+**File**: `src/connector/src/sink/kafka.rs` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,73 @@
-+# EOWC grouped by the larger side of an as-of join's inequality closes a group once the watermarks of
-+# both sides pass it.
-+
-+statement ok
-+SET RW_IMPLICIT_FLUSH TO true;
-+
-+statement ok
-+SET STREAMING_PARALLELISM = 1;
-+
-+statement ok
-+create table a (k int, ts int, watermark for ts as ts - 1) append only;
-+
-+statement ok
-+create table b (k int, ts int, watermark for ts as ts - 1) append only;
-+
-+statement ok
-+create materialized view mv as
-+select a.ts, count(*) as n, sum(b.ts) as b_ts
-+from a asof left join b on a.k = b.k and a.ts >= b.ts
-+group by a.ts
-+emit on window close;
-+
-+# An inner join also retracts the old match when a closer one arrives, so `min` has to take deletes.
-+statement ok
-+create materialized view mv_inner as
-+select a.ts, min(b.ts) as b_ts
-+from a asof join b on a.k = b.k and a.ts >= b.ts
-+group by a.ts
-+emit on window close;
-+
-+statement ok
-+insert into b values (1, 5);
-+
-+statement ok
-+insert into a values (1, 10), (2, 11);
-+
-+# A closer match for the first row of `a`.
-+statement ok
-+insert into b values (1, 8);
-+
-+# Only the watermark of `a` passes the groups, so `b` may still change them.
-+statement ok
-+insert into a values (3, 20);
-+
-+query III
-+select * from mv;
-+----
-+
-+statement ok
-+insert into b values (3, 20);
-+
-+query III
-+select * from mv order by ts;
-+----
-+10 1 8
-+11 1 NULL
-+
-+query II
-+select * from mv_inner;
-+----
-+10 8
-+
-+statement ok
-+drop materialized view mv_inner;
-+
-+statement ok
-+drop materialized view mv;
-+
-+statement ok
-+drop table a;
-+
-+statement ok
-+drop table b;
+@@ -458,7 +458,7 @@ impl KafkaSinkWriter {
+             let mut c = ClientConfig::new();
+ 
+             // KafkaConfig configuration
+-            config.connection.set_security_properties(&mut c);
++            config.connection.set_client_properties(&mut c);
+             config.set_client(&mut c);
+ 
+             // ClientConfig configuration
 ```
 
-**File**: `proto/stream_plan.proto` (modified, +14/-0)
+**File**: `src/connector/src/source/kafka/enumerator.rs` (modified, +1/-1)
 ```diff
-@@ -682,6 +682,11 @@ message HashJoinWatermarkHandleDesc {
-   repeated InequalityPairV2 inequality_pairs = 2;
- }
- 
-+// The output columns of a join that carry a watermark.
-+message OutputWatermarkColumns {
-+  repeated uint32 indices = 1;
-+}
-+
- message HashJoinNode {
-   plan_common.JoinType join_type = 1;
-   repeated int32 left_key = 2;
-@@ -725,6 +730,11 @@ message HashJoinNode {
- 
-   // Description of watermark-based and other state cleaning strategies.
-   HashJoinWatermarkHandleDesc watermark_handle_desc = 17;
-+
-+  // The output columns on which the join emits watermarks, as the planner derived them. Absent in
-+  // plans created before this field, whose joins emit on every output column of a join key and of
-+  // the larger side of an inequality.
-+  OutputWatermarkColumns output_watermark_columns = 18;
- }
- 
- message AsOfJoinNode {
-@@ -754,6 +764,10 @@ message AsOfJoinNode {
-   // Controlled by session variable `streaming_asof_join_use_cache`.
-   // Optional so that legacy plans (without this field) default to true (cache-based).
-   optional bool use_cache = 12;
-+  // The output columns on which the join emits watermarks, as the planner derived them. Absent in
-+  // plans created before this field, whose joins emit on every output column of a join key and of
-+  // the larger side of the inequality.
-+  OutputWatermarkColumns output_watermark_columns = 13;
- }
- 
- message TemporalJoinNode {
-```
-
-**File**: `src/frontend/planner_test/tests/testdata/input/emit_on_window_close.yaml` (modified, +15/-0)
-```diff
-@@ -127,3 +127,18 @@
-     ) where rn <= 1;
-   expected_outputs:
-     - eowc_stream_plan
-+# A full join fills the columns of both sides with NULL, so it keeps no watermark.
-+- id: eowc select over a full join
-+  sql: |
-+    create table a (ts timestamp, watermark for ts as ts - interval '5 minutes') append only;
-+    create table b (ts timestamp, watermark for ts as ts - interval '5 minutes') append only;
-+    select a.ts, b.ts from a full join b on a.ts = b.ts;
-+  expected_outputs:
-+  - eowc_stream_error
-+- id: eowc agg over an as-of join, grouped by a column of the inequality that is also an equal key
-+  sql: |
-+    create table a (ts timestamp, watermark for ts as ts - interval '5 minutes') append only;
-+    create table b (n timestamp, ts timestamp, watermark for ts as ts - interval '5 minutes') append only;
-+    select a.ts, count(b.ts) from a asof left join b on a.ts = b.n and a.ts >= b.ts group by a.ts;
-+  expected_outputs:
-+  - eowc_stream_plan
-```
-
-**File**: `src/frontend/planner_test/tests/testdata/output/emit_on_window_close.yaml` (modified, +22/-0)
-```diff
-@@ -463,3 +463,25 @@
-         └─StreamGroupTopN [append_only] { order: [t.tm ASC], limit: 1, offset: 0, group_key: [t.foo], output_watermarks: [[t.tm]] }
-           └─StreamExchange { dist: HashShard(t.foo) }
-             └─StreamTableScan { table: t, columns: [t.tm, t.foo, t.bar, t._row_id], stream_scan_type: SnapshotBackfill, stream_key: [t._row_id], pk: [_row_id], dist: UpstreamHashShard(t._row_id) }
-+- id: eowc select over a full join
-+  sql: |
-+    create table a (ts timestamp, watermark for ts as ts - interval '5 minutes') append only;
-+    create table b (ts timestamp, watermark for ts as ts - interval '5 minutes') append only;
-+    select a.ts, b.ts from a full join b on a.ts = b.ts;
-+  eowc_stream_error: |-
-+    Not supported: The query cannot be executed in Emit-On-Window-Close mode.
-+    HINT: Try define a watermark column in the source, or avoid aggregation without GROUP BY
-+- id: eowc agg over an as-of join, grouped by a column of the inequality that is also an equal key
-+  sql: |
-+    create table a (ts timestamp, watermark for ts as ts - interval '5 minutes') append only;
-+    create table b (n timestamp, ts timestamp, watermark for ts as ts - interval '5 minutes') append only;
-+    select a.ts, count(b.ts) from a asof left join b on a.ts = b.n and a.ts >= b.ts group by a.ts;
-+  eowc_stream_plan: |-
-+    StreamMaterialize { columns: [ts, count], stream_key: [ts], pk_columns: [ts], pk_conflict: NoCheck, watermark_columns: [ts] }
-+    └─StreamProject { exprs: [a.ts, count(b.ts)], output_watermarks: [[a.ts]] }
-+      └─StreamHashAgg [eowc] { group_key: [a.ts], aggs: [count(b.ts), count], output_watermarks: [[a.ts]] }
-+        └─StreamAsOfJoin { type: AsofLeftOuter, predicate: a.ts = b.n AND (a.ts >= b.ts), output_watermarks: [[a.ts]], output: [a.ts, b.ts, a._row_id, b._row_id] }
-+          ├─StreamExchange { dist: HashShard(a.ts) }
-+          │ └─StreamTableScan { table: a, columns: [a.ts, a._row_id], stream_scan_type: SnapshotBackfill, stream_key: [a._row_id], pk: [_row_id], dist: UpstreamHashShard(a._row_id) }
-+          └─StreamExchange { dist: HashShard(b.n) }
-+            └─StreamTableScan { table: b, columns: [b.n, b.ts, b._row_id], stream_scan_type: SnapshotBackfill, stream_key: [b._row_id], pk: [_row_id], dist: UpstreamHashShard(b._row_id) }
-```
-
-**File**: `src/frontend/planner_test/tests/testdata/output/watermark.yaml` (modified, +6/-6)
-```diff
-@@ -116,9 +116,9 @@
-       ├─LogicalScan { table: t1, columns: [t1.ts, t1.v1, t1.v2, t1._row_id, t1._rw_timestamp, t1._rw_vnode] }
-       └─LogicalScan { table: t2, columns: [t2.ts, t2.v1, t2.v2, t2._row_id, t2._rw_timestamp, t2._rw_vnode] }
-   stream_plan: |-
--    StreamMaterialize { columns: [t1_ts, t1_v1, t1_v2, t2_ts, t2_v1, t2_v2, t1._row_id(hidden), t2._row_id(hidden)], stream_key: [t1._row_id, t2._row_id, t1_v1], pk_columns: [t1._row_id, t2._row_id, t1_v1], pk_conflict: NoCheck, watermark_columns: [t1_ts, t2_ts] }
-+    StreamMaterialize { columns: [t1_ts, t1_v1, t1_v2, t2_ts, t2_v1, t2_v2, t1._row_id(hidden), t2._row_id(hidden)], stream_key: [t1._row_id, t2._row_id, t1_v1], pk_columns: [t1._row_id, t2._row_id, t1_v1], pk_conflict: NoCheck, watermark_columns: [t1_ts] }
-     └─StreamExchange { dist: HashShard(t1.v1, t1._row_id, t2._row_id) }
--      └─StreamHashJoin [interval] { type: LeftOuter, predicate: t1.v1 = t2.v1 AND (t1.ts >= $expr2) AND ($expr1 <= t2.ts), conditions_to_clean_left_state_table: (t1.ts >= $expr2), conditions_to_clean_right_state_table: ($expr1 <= t2.ts), output_watermarks: [[t1.ts], [t2.ts]], output: [t1.ts, t1.v1, t1.v2, t2.ts, t2.v1, t2.v2, t1._row_id, t2._row_id] }
-+      └─StreamHashJoin [interval] { type: LeftOuter, predicate: t1.v1 = t2.v1 AND (t1.ts >= $expr2) AND ($expr1 <= t2.ts), conditions_to_clean_left_state_table: (t1.ts >= $expr2), conditions_to_clean_right_state_table: ($expr1 <= t2.ts), output_watermarks: [[t1.ts]], output: [t1.ts, t1.v1, t1.v2, t2.ts, t2.v1, t2.v2, t1._row_id, t2._row_id] }
-         ├─StreamExchange { dist: HashShard(t1.v1) }
-         │ └─StreamProject { exprs: [t1.ts, t1.v1, t1.v2, AddWithTimeZone(t1.ts, '00:00:01':Interval, 'UTC':Varchar) as $expr1, t1._row_id], output_watermarks: [[t1.ts, $expr1]] }
-         │   └─StreamTableScan { table: t1, columns: [t1.ts, t1.v1, t1.v2, t1._row_id], stream_scan_type: SnapshotBackfill, stream_key: [t1._row_id], pk: [_row_id], dist: UpstreamHashShard(t1._row_id) }
-@@ -281,8 +281,8 @@
-     create table t2 (ts timestamp with time zone, v1 int, v2 int, watermark for ts as ts - INTERVAL '1' SECOND) append only;
-     select t1.ts as t1_ts, t2.ts as t2_ts, t1.v1 as t1_v1, t1.v2 as t1_v2, t2.v1 as t2_v1, t2.v2 as t2_v2 from t1 asof join t2 on t1.v1 = t2.v1 and t1.ts < t2.ts;
-   stream_plan: |-
--    StreamMaterialize { columns: [t1_ts, t2_ts, t1_v1, t1_v2, t2_v1, t2_v2, t1._row_id(hidden), t2._row_id(hidden)], stream_key: [t1._row_id, t2._row_id, t1_v1], pk_columns: [t1._row_id, t2._row_id, t1_v1], pk_conflict: NoCheck, watermark_columns: [t1_ts, t2_ts] }
--    └─StreamAsOfJoin [append_only] { type: AsofInner, predicate: t1.v1 = t2.v1 AND (t1.ts < t2.ts), output_watermarks: [[t1.ts], [t2.ts]], output: [t1.ts, t2.ts, t1.v1, t1.v2, t2.v1, t2.v2, t1._row_id, t2._row_id] }
-+    StreamMaterialize { columns: [t1_ts, t2_ts, t1_v1, t1_v2, t2_v1, t2_v2, t1._row_id(hidden), t2._row_id(hidden)], stream_key: [t1._row_id, t2._row_id, t1_v1], pk_columns: [t1._row_id, t2._row_id, t1_v1], pk_conflict: NoCheck, watermark_columns: [t2_ts] }
-+    └─StreamAsOfJoin { type: AsofInner, predicate: t1.v1 = t2.v1 AND (t1.ts < t2.ts), output_watermarks: [[t2.ts]], output: [t1.ts, t2.ts, t1.v1, t1.v2, t2.v1, t2.v2, t1._row_id, t2._row_id] }
-       ├─StreamExchange { dist: HashShard(t1.v1) }
-       │ └─StreamTableScan { table: t1, columns: [t1.ts, t1.v1, t1.v2, t1._row_id], stream_scan_type: SnapshotBackfill, stream_key: [t1._row_id], pk: [_row_id], dist: UpstreamHashShard(t1._row_id) }
-       └─StreamExchange { dist: HashShard(t2.v1) }
-@@ -293,8 +293,8 @@
-     create table t2 (ts timestamp with time zone, v1 int, v2 int, watermark for ts as ts - INTERVAL '1' SECOND) append only;
-     select t1.ts as t1_ts, t2.ts as t2_ts, t1.v1 as t1_v1, t1.v2 as t1_v2, t2.v1 as t2_v1, t2.v2 as t2_v2 from t1 asof left join t2 on t1.v1 = t2.v1 and t1.ts < t2.ts;
-   stream_plan: |-
--    StreamMaterialize { columns: [t1_ts, t2_ts, t1_v1, t1_v2, t2_v1, t2_v2, t1._row_id(hidden), t2._row_id(hidden)], stream_key: [t1._row_id, t2._row_id, t1_v1], pk_columns: [t1._row_id, t2._row_id, t1_v1], pk_conflict: NoCheck, watermark_columns: [t1_ts, t2_ts] }
--    └─StreamAsOfJoin { type: AsofLeftOuter, predicate: t1.v1 = t2.v1 AND (t1.ts < t2.ts), output_watermarks: [[t1.ts], [t2.ts]], output: [t1.ts, t2.ts, t1.v1, t1.v2, t2.v1, t2.v2, t1._row_id, t2._row_id] }
-+    StreamMaterialize { columns: [t1_ts, t2_ts, t1_v1, t1_v2, t2_v1, t2_v2, t1._row_id(hidden), t2._row_id(hidden)], stream_key: [t1._row_id, t2._row_id, t1_v1], pk_columns: [t1._row_id, t2._row_id, t1_v1], pk_conflict: NoCheck }
-+    └─StreamAsOfJoin { type: AsofLeftOuter, predicate: t1.v1 = t2.v1 AND (t1.ts < t2.ts), output: [t1.ts, t2.ts, t1.v1, t1.v2, t2.v1, t2.v2, t1._row_id, t2._row_id] }
-       ├─StreamExchange { dist: HashShard(t1.v1) }
-       │ └─StreamTableScan { table: t1, columns: [t1.ts, t1.v1, t1.v2, t1._row_id], stream_scan_type: SnapshotBackfill, stream_key: [t1._row_id], pk: [_row_id], dist: UpstreamHashSh
-```
-
-**File**: `src/frontend/src/optimizer/plan_node/generic/join.rs` (modified, +3/-2)
-```diff
-@@ -200,8 +200,9 @@ impl Join<StreamPlanRef> {
-         let left_kind = reject_upsert_input!(self.left, "Join");
-         let right_kind = reject_upsert_input!(self.right, "Join");
- 
--        // Inner join won't change the append-only behavior of the stream. The rest might.
--        if let JoinType::Inner | JoinType::AsofInner = self.join_type
-+        // Inner join won't change the append-only behavior of the stream. The rest might: even an
-+        // as-of inner join retracts a match when a closer one arrives.
-+        if let JoinType::Inner = self.join_type
-             && let StreamKind::AppendOnly = left_kind
-             && let StreamKind::AppendOnly = right_kind
-         {
-```
-
-**File**: `src/frontend/src/optimizer/plan_node/stream_asof_join.rs` (modified, +23/-44)
-```diff
-@@ -14,13 +14,13 @@
- 
- use itertools::Itertools;
- use pretty_xmlish::{Pretty, XmlNode};
--use risingwave_common::util::functional::SameOrElseExt;
- use risingwave_common::util::sort_util::OrderType;
--use risingwave_pb::plan_common::{AsOfJoinDesc, AsOfJoinType, JoinType};
-+use risingwave_pb::plan_common::{AsOfJoinDesc, AsOfJoinInequalityType, AsOfJoinType, JoinType};
- use risingwave_pb::stream_plan::stream_node::NodeBody;
--use risingwave_pb::stream_plan::{AsOfJoinNode, PbJoinEncodingType};
-+use risingwave_pb::stream_plan::{AsOfJoinNode, OutputWatermarkColumns, PbJoinEncodingType};
- 
- use super::stream::prelude::*;
-+use super::stream_join_common::JoinWatermarkDeriver;
- use super::utils::{
-     Distill, TableCatalogBuilder, childless_record, plan_node_name, watermark_pretty,
- };
-@@ -31,10 +31,9 @@ use super::{
- use crate::TableCatalog;
- use crate::expr::{ExprRewriter, ExprVisitor};
- use crate::optimizer::plan_node::expr_visitable::ExprVisitable;
--use crate::optimizer::plan_node::generic::GenericPlanNode;
- use crate::optimizer::plan_node::utils::IndicesDisplay;
- use crate::optimizer::plan_node::{EqJoinPredicate, EqJoinPredicateDisplay};
--use crate::optimizer::property::{MonotonicityMap, WatermarkColumns};
-+use crate::optimizer::property::MonotonicityMap;
- use crate::stream_fragmenter::BuildFragmentGraphState;
- 
- /// [`StreamAsOfJoin`] implements [`super::LogicalJoin`] with hash tables.
-@@ -43,10 +42,6 @@ pub struct StreamAsOfJoin {
-     pub base: PlanBase<Stream>,
-     core: generic::Join<PlanRef>,
- 
--    /// Whether can optimize for append-only stream.
--    /// It is true if input of both side is append-only
--    is_append_only: bool,
--
-     /// inequality description
-     inequality_desc: AsOfJoinDesc,
- }
-@@ -69,40 +64,21 @@ impl StreamAsOfJoin {
-             .expect("StreamAsOfJoin requires JoinOn::EqPredicate in core");
- 
-         let watermark_columns = {
--            let l2i = core.l2i_col_mapping();
--            let r2i = core.r2i_col_mapping();
--            let mut watermark_columns = WatermarkColumns::new();
--            for (left_idx, right_idx) in
--                eq_join_predicate
--                    .eq_indexes()
--                    .into_iter()
--                    .chain(std::iter::once((
--                        inequality_desc.left_idx as usize,
--                        inequality_desc.right_idx as usize,
--                    )))
--            {
--                if let Some(l_wtmk_group) = core.left.watermark_columns().get_group(left_idx)
--                    && let Some(r_wtmk_group) = core.right.watermark_columns().get_group(right_idx)
--                {
--                    if let Some(internal) = l2i.try_map(left_idx) {
--                        watermark_columns.insert(
--                            internal,
--                            l_wtmk_group.same_or_else(r_wtmk_group, || {
--                                core.ctx().next_watermark_group_id()
--                            }),
--                        );
--                    }
--                    if let Some(internal) = r2i.try_map(right_idx) {
--                        watermark_columns.insert(
--                            internal,
--                            l_wtmk_group.same_or_else(r_wtmk_group, || {
--                                core.ctx().next_watermark_group_id()
--                            }),
--                        );
--                    }
--                }
-+            let mut deriver = JoinWatermarkDeriver::new(&core);
-+            for (left_idx, right_idx) in eq_join_predicate.eq_indexes() {
-+                deriver.add_equal_key(left_idx, right_idx);
-             }
--            watermark_columns.map_clone(&core.i2o_col_mapping())
-+            let left_is_larger = matches!(
-+                inequality_desc.inequality_type(),
-+                AsOfJoinInequalityType::AsOfInequalityTypeGt
-+                    | AsOfJoinInequalityType::AsOfInequalityTypeGe
-+            );
-+            deriver.add_inequality(
-+                inequality_desc.left_idx as usize,
-+                inequality_desc.right_idx as usize,
-+                left_is_larger,
-+            );
-+            deriver.finish()
-         };
- 
-         // TODO: derive from input
-@@ -118,7 +94,6 @@ impl StreamAsOfJoin {
-         Ok(Self {
-             base,
-             core,
--            is_append_only: stream_kind.is_append_only(),
-             inequality_desc,
-         })
-     }
-@@ -209,7 +184,6 @@ impl Distill for StreamAsOfJoin {
- 
-         let name = plan_node_name!("StreamAsOfJoin",
-             { "window", self.left().watermark_columns().contains(ljk) && self.right().watermark_columns().contains(rjk) },
--            { "append_only", self.is_append_only },
-         );
-         let verbose = self.base.ctx().is_explain_verbose();
-         let mut vec = Vec::with_capacity(6);
-@@ -322,6 +296,11 @@ impl StreamNode for StreamAsOfJoin {
-             #[expect(deprecated)]
-             join_encoding_type: PbJoinEncodingType::Unspecified as _,
-             use_cac
-```
-
-**File**: `src/frontend/src/optimizer/plan_node/stream_hash_join.rs` (modified, +13/-48)
-```diff
-@@ -17,18 +17,17 @@ use pretty_xmlish::{Pretty, XmlNode};
- use risingwave_common::bail;
- use risingwave_common::catalog::Field;
- use risingwave_common::types::DataType;
--use risingwave_common::util::functional::SameOrElseExt;
- use risingwave_common::util::sort_util::OrderType;
- use risingwave_pb::plan_common::JoinType;
- use risingwave_pb::stream_plan::stream_node::NodeBody;
- use risingwave_pb::stream_plan::{
-     HashJoinNode, HashJoinWatermarkHandleDesc, InequalityPairV2 as PbInequalityPairV2,
--    InequalityType as PbInequalityType, JoinKeyWatermarkIndex, PbJoinEncodingType,
-+    InequalityType as PbInequalityType, JoinKeyWatermarkIndex, OutputWatermarkColumns,
-+    PbJoinEncodingType,
- };
- 
--use super::generic::GenericPlanNode;
- use super::stream::prelude::*;
--use super::stream_join_common::StreamJoinCommon;
-+use super::stream_join_common::{JoinWatermarkDeriver, StreamJoinCommon};
- use super::utils::{
-     Distill, TableCatalogBuilder, childless_record, plan_node_name, watermark_pretty,
- };
-@@ -89,10 +88,7 @@ fn derive_watermark_for_hash_join(
-     core: &generic::Join<PlanRef>,
-     eq_join_predicate: &EqJoinPredicate,
- ) -> WatermarkDeriveResult {
--    let ctx = core.ctx();
--    let l2i = core.l2i_col_mapping();
--    let r2i = core.r2i_col_mapping();
--
-+    let mut watermark_deriver = JoinWatermarkDeriver::new(core);
-     let mut watermark_indices_in_jk = vec![];
-     let mut inequality_pairs = vec![];
- 
-@@ -106,30 +102,14 @@ fn derive_watermark_for_hash_join(
-     // Only the FIRST (leftmost) join key with watermarks on both sides can do state cleaning.
-     // This prioritizes the leftmost join key in PK order (since we reorder join keys
-     // to put watermark columns first).
--    let mut watermark_columns = WatermarkColumns::new();
-     for (idx, (left_key, right_key)) in eq_join_predicate.eq_indexes().iter().enumerate() {
--        if let Some(l_wtmk_group) = core.left.watermark_columns().get_group(*left_key)
--            && let Some(r_wtmk_group) = core.right.watermark_columns().get_group(*right_key)
--        {
-+        if watermark_deriver.add_equal_key(*left_key, *right_key) {
-             // Only the first join key with watermarks on both sides can do state cleaning
-             let do_state_cleaning = !found_jk_state_clean;
-             if do_state_cleaning {
-                 found_jk_state_clean = true;
-             }
-             watermark_indices_in_jk.push((idx, do_state_cleaning));
--
--            if let Some(internal) = l2i.try_map(*left_key) {
--                watermark_columns.insert(
--                    internal,
--                    l_wtmk_group.same_or_else(r_wtmk_group, || ctx.next_watermark_group_id()),
--                );
--            }
--            if let Some(internal) = r2i.try_map(*right_key) {
--                watermark_columns.insert(
--                    internal,
--                    l_wtmk_group.same_or_else(r_wtmk_group, || ctx.next_watermark_group_id()),
--                );
--            }
+@@ -181,7 +181,7 @@ impl SplitEnumerator for KafkaSplitEnumerator {
+         if let Some(log_level) = read_kafka_log_level() {
+             config.set_log_level(log_level);
          }
-     }
- 
-@@ -173,27 +153,9 @@ fn derive_watermark_for_hash_join(
-             (false, do_clean)
-         };
- 
--        let mut is_valuable_inequality = clean_left || clean_right;
-+        let gives_watermark = watermark_deriver.add_inequality(left_idx, right_idx, left_is_larger);
- 
--        // Add watermark columns for the inequality.
--        // We can only yield watermark from the LARGER side downstream.
--        // For `left >= right`: left is larger, yield left watermark
--        // For `left <= right`: right is larger, yield right watermark
--        if left_is_larger {
--            if let Some(internal) = l2i.try_map(left_idx)
--                && !watermark_columns.contains(internal)
--            {
--                watermark_columns.insert(internal, ctx.next_watermark_group_id());
--                is_valuable_inequality = true;
--            }
--        } else if let Some(internal) = r2i.try_map(right_idx)
--            && !watermark_columns.contains(internal)
--        {
--            watermark_columns.insert(internal, ctx.next_watermark_group_id());
--            is_valuable_inequality = true;
--        }
--
--        if is_valuable_inequality {
-+        if clean_left || clean_right || gives_watermark {
-             inequality_pairs.push((
-                 conjunction_idx,
-                 clean_left,
-@@ -203,10 +165,8 @@ fn derive_watermark_for_hash_join(
-         }
-     }
- 
--    let watermark_columns = watermark_columns.map_clone(&core.i2o_col_mapping());
--
-     WatermarkDeriveResult {
--        watermark_columns,
-+        watermark_columns: watermark_deriver.finish(),
-         watermark_indices_in_jk,
-         inequality_pairs,
-     }
-@@ -718,6 +678,11 @@ impl TryToStreamPb for StreamHashJoin {
-             // Join encoding type should now be read from per-job config override.
-             #[expect(deprecated)]
-             join_encoding_type: PbJoinEncodingType::Unspecified as _,
-+            output_watermark_columns: Some(OutputWatermarkColumns {
-+                indices
+-        properties.connection.set_security_properties(&mut config);
++        properties.connection.set_client_properties(&mut config);
+         properties.set_client(&mut config);
+         // The meta-side split enumerator does not export librdkafka native stats, so disable
+         // periodic statistics callbacks here even if the source properties enable them for
 ```
 
----
-
-### Incident Patch 3: `a50177e8` (2026-12-16)
-**Commit Message**: build(docker): fix jeprof path following new toolchain's layout v2 (#28406)
-
-**File**: `docker/Dockerfile` (modified, +1/-1)
+**File**: `src/connector/src/source/kafka/source/reader.rs` (modified, +1/-1)
 ```diff
-@@ -96,7 +96,7 @@ RUN bash docker/build-with-dashboard.sh -p risingwave_cmd_all --profile "${CARGO
-   mkdir -p /risingwave/bin && \
-   mv /risingwave/target/${CARGO_PROFILE}/risingwave /risingwave/bin/ && \
-   mv /risingwave/target/${CARGO_PROFILE}/risingwave.dwp /risingwave/bin/ && \
--  cp ./target/${CARGO_PROFILE}/build/tikv-jemalloc-sys-*/out/build/bin/jeprof /risingwave/bin/ && \
-+  cp ./target/${CARGO_PROFILE}/build/tikv-jemalloc-sys/*/out/build/bin/jeprof /risingwave/bin/ && \
-   chmod +x /risingwave/bin/jeprof && \
-   mkdir -p /risingwave/lib/adbc && \
-   # Download ADBC Snowflake driver shared library for runtime (avoid invoking risedev/cargo-make here).
+@@ -77,7 +77,7 @@ impl SplitReader for KafkaSplitReader {
+         config.set("isolation.level", KAFKA_ISOLATION_LEVEL);
+         config.set("bootstrap.servers", bootstrap_servers);
+ 
+-        properties.connection.set_security_properties(&mut config);
++        properties.connection.set_client_properties(&mut config);
+         properties.set_client(&mut config);
+ 
+         config.set("group.id", properties.group_id(source_ctx.fragment_id));
 ```
 
-**File**: `docker/Dockerfile.hdfs` (modified, +1/-1)
+**File**: `src/connector/with_options_connection.yaml` (modified, +7/-0)
 ```diff
-@@ -111,7 +111,7 @@ RUN cargo fetch && \
-   mkdir -p /risingwave/bin && \
-   mv /risingwave/target/release/risingwave /risingwave/bin/ && \
-   mv /risingwave/target/release/risingwave.dwp /risingwave/bin/ && \
--  cp ./target/release/build/tikv-jemalloc-sys-*/out/build/bin/jeprof /risingwave/bin/ && \
-+  cp ./target/release/build/tikv-jemalloc-sys/*/out/build/bin/jeprof /risingwave/bin/ && \
-   chmod +x /risingwave/bin/jeprof && \
-   mkdir -p /risingwave/lib && cargo clean
- 
-```
-
-**File**: `docs/dev/src/benchmark-and-profile/memory-profiling.md` (modified, +1/-1)
-```diff
-@@ -148,7 +148,7 @@ Note that the heap profiler dump file must be analyzed along with exactly the sa
- find . -name 'jeprof'
- 
- # set execution permission
--chmod +x ./target/release/build/tikv-jemalloc-sys-22f0d47d5c562226/out/build/bin/jeprof
-+chmod +x ./target/release/build/tikv-jemalloc-sys/22f0d47d5c562226/out/build/bin/jeprof
- ```
- 
- **Faster `jeprof` (recommend)**
+@@ -213,6 +213,13 @@ KafkaConnection:
+     required: true
+     alias:
+     - kafka.brokers
++  - name: properties.enable.metrics.push
++    field_type: bool
++    comments: |-
++      Whether librdkafka pushes client metrics to Kafka brokers.
++      If unset, uses librdkafka's default (`true`).
++    required: false
++    allow_alter_on_fly: true
+   - name: properties.security.protocol
+     field_type: String
+     comments: |-
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #28511** (2026-12-17): fix(compute): compare the stored value when the JNI OnceLocks are already set (@anlowee)
+- **PR #28496** (2026-12-17): fix(meta): redact credentials in the system parameter mismatch warning and in backup_storage_url (#28365) (@anlowee)
+- **PR #28495** (2026-12-17): fix(meta): redact credentials in the system parameter mismatch warning and in backup_storage_url (#28365) (@anlowee)
 - **PR #28484** (2026-12-17): cherry-pick feat(iceberg): include pending rows in batch reads (#26840, #27530) to release-3.1 (@silver-ymz)
 - **PR #28482** (2026-12-16): fix(meta): redact credentials in the system parameter mismatch warning and in backup_storage_url (#28365) (@risingwave-ci)
 - **PR #28479** (closed): feat(source): add optional primary heartbeats for idle PostgreSQL CDC (@zwang28)
-- **PR #28478** (2026-12-16): fix(build): bump gRPC Java to 1.76.0 for native Apple Silicon codegen (@silver-ymz)
-- **PR #28477** (2026-12-16): chore(build): remove legacy OSSRH publishing from Java builds (@silver-ymz)
-- **PR #28476** (2026-12-16): fix(stream): do not delete rows cleaned by watermark in append-only hash join (@yuhao-su)
 
 ---
 
@@ -1944,43 +1458,74 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. connector): use the Kafka EOF offset for split progress
+## X. kafka): allow disabling client metrics push
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in risingwavelabs/risingwave. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `e2e_test/source_inline/kafka/metrics_push.slt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in risingwavelabs/risingwave. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `600d4e56`: connector): use the Kafka EOF offset for split progress. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f7d23a71`: kafka): allow disabling client metrics push. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `e2e_test/source_inline/kafka/metrics_push.slt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-source = "git+https://github.com/risingwavelabs/madsim.git?rev=d2758e24ac35947ea8673d61558681af5a6608a0#d2758e24ac35947ea8673d61558681af5a6608a0"
-source = "git+https://github.com/risingwavelabs/madsim.git?rev=d2758e24ac35947ea8673d61558681af5a6608a0#d2758e24ac35947ea8673d61558681af5a6608a0"
-source = "git+https://github.com/risingwavelabs/madsim.git?rev=d2758e24ac35947ea8673d61558681af5a6608a0#d2758e24ac35947ea8673d61558681af5a6608a0"
-source = "git+https://github.com/risingwavelabs/madsim.git?rev=d2758e24ac35947ea8673d61558681af5a6608a0#d2758e24ac35947ea8673d61558681af5a6608a0"
-source = "git+https://github.com/risingwavelabs/madsim.git?rev=d2758e24ac35947ea8673d61558681af5a6608a0#d2758e24ac35947ea8673d61558681af5a6608a0"
-source = "git+https://github.com/risingwavelabs/madsim.git?rev=d2758e24ac35947ea8673d61558681af5a6608a0#d2758e24ac35947ea8673d61558681af5a6608a0"
-source = "git+https://github.com/risingwavelabs/madsim.git?rev=d2758e24ac35947ea8673d61558681af5a6608a0#d2758e24ac35947ea8673d61558681af5a6608a0"
+# Kafka metrics push can be disabled on a source or inherited from a connection.
+control substitution on
+
+system ok
+rpk topic delete rw_metrics_push_config || true
+
+system ok
+rpk topic create rw_metrics_push_config -p 1
+ retry 10 backoff 1s
+system ok
+printf '%s\n' '{"v": 1}' | rpk topic produce rw_metrics_push_config
+
+statement ok
+SET background_ddl = false;
+
+# A connection without this option can be used by a source that disables it.
+statement ok
+CREATE CONNECTION metrics_push_default_conn WITH (
+    type = 'kafka',
+    properties.bootstrap.server = '${RISEDEV_KAFKA_BOOTSTRAP_SERVERS}'
+);
+
+statement ok
+CREATE SOURCE metrics_push_source (v INT) WITH (
+    connector = 'kafka',
+    connection = metrics_push_default_conn,
+    topic = 'rw_metrics_push_config',
+    scan.startup.mode = 'earliest',
+    properties.enable.metrics.push = 'false'
+) FORMAT PLAIN ENCODE JSON;
+
+statement ok
+CREATE MATERIALIZED VIEW metrics_push_mv AS SELECT * FROM metrics_push_source;
+
+query I
+SELECT v FROM metrics_push_mv;
+----
+1
+
+# Disable telemetry for connection validation and all sources using the connection.
+statement ok
+CREATE CONNECTION metrics_push_disabled_conn WITH (
+    type = 'kafka',
+    properties
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-source = "git+https://github.com/risingwavelabs/madsim.git?rev=445ad746e7aef82764f60e95882ade730d3d5d68#445ad746e7aef82764f60e95882ade730d3d5d68"
-source = "git+https://github.com/risingwavelabs/madsim.git?rev=445ad746e7aef82764f60e95882ade730d3d5d68#445ad746e7aef82764f60e95882ade730d3d5d68"
-source = "git+https://github.com/risingwavelabs/madsim.git?rev=445ad746e7aef82764f60e95882ade730d3d5d68#445ad746e7aef82764f60e95882ade730d3d5d68"
-source = "git+https://github.com/risingwavelabs/madsim.git?rev=445ad746e7aef82764f60e95882ade730d3d5d68#445ad746e7aef82764f60e95882ade730d3d5d68"
-source = "git+https://github.com/risingwavelabs/madsim.git?rev=445ad746e7aef82764f60e95882ade730d3d5d68#445ad746e7aef82764f60e95882ade730d3d5d68"
-source = "git+https://github.com/risingwavelabs/madsim.git?rev=445ad746e7aef82764f60e95882ade730d3d5d68#445ad746e7aef82764f60e95882ade730d3d5d68"
-source = "git+https://github.com/risingwavelabs/madsim.git?rev=445ad746e7aef82764f60e95882ade730d3d5d68#445ad746e7aef82764f60e95882ade730d3d5d68"
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `600d4e56` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f7d23a71` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
