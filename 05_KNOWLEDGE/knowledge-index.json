@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-21T13:16:35.324Z",
+  "last_updated": "2026-12-21T13:42:04.352Z",
   "total_verified_learnings": 9378,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39156,
+  "total_items": 39163,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -257717,8 +257717,8 @@
       "slug": "fallow-rs-fallow",
       "platform": "github",
       "source_url": "https://github.com/fallow-rs/fallow",
-      "source_version": "002e2964",
-      "content_hash": "c73a50e3685da244a8635fad58b8fddd1cefc7e6aeee14baa1401da55d45a2cb",
+      "source_version": "10840642",
+      "content_hash": "ce1f811df2da4f60ea899d709222141a9b9f496dba6ae290d1279d6536929910",
       "dossier_path": "07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md",
       "promoted_rules": [
@@ -257818,7 +257818,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T20:53:53.156Z",
+      "verified_at": "2026-12-21T13:41:43.182Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -257858,10 +257858,10 @@
       "relative_path": "08_VERIFICATION/fallow-rs-fallow-verification-protocol-empirical-defect-shield-for-fallow-rs-fal.md",
       "title": "Verification Protocol: Empirical Defect Shield for fallow-rs/fallow",
       "repository": "fallow-rs/fallow",
-      "source_version": "002e2964",
-      "content_hash": "7ecbe7525033a05cfa9403fc15916c9631677e5880567d2b3f07b51a716d52a6",
+      "source_version": "10840642",
+      "content_hash": "1c8f3aaa033b116c5c443b457c2704c7264ce1b7aedb57b9aba3907471d45502",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T20:53:54.552Z"
+      "persisted_at": "2026-12-21T13:41:45.411Z"
     },
     "learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf": {
       "learning_id": "learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf",
@@ -257995,9 +257995,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for fallow-rs-fallow-learnings",
       "repository": "fallow-rs-fallow-learnings",
       "source_version": "HEAD",
-      "content_hash": "4419cee0f6a4cf65db8083b1fe54a665d1c99714507f3a49a703c19577679f8a",
+      "content_hash": "4da9faf6457527aa8de4d8161a949d1c876e1d69da637b37ac1f1ca895795573",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T20:54:05.823Z"
+      "persisted_at": "2026-12-21T13:42:01.137Z"
     },
     "candidate_directive-embedded-metadata-parameter-authority-gguf-sampling-self-containment": {
       "item_id": "candidate_directive-embedded-metadata-parameter-authority-gguf-sampling-self-containment",
@@ -266373,8 +266373,8 @@
       "slug": "jacklandrin-onlyswitch",
       "platform": "github",
       "source_url": "https://github.com/jacklandrin/OnlySwitch",
-      "source_version": "35ca0f0f",
-      "content_hash": "ddbfe17c231b7dcac10c8b8e0b9744a93da67a5af4adadc4979a3a8bef67d482",
+      "source_version": "ea87aa0c",
+      "content_hash": "181c86f1320236934465ab02f0ffdf8f6cf1f565c0dcebe8a7698cd8fc733f22",
       "dossier_path": "07_PROJECT_LEARNING/jacklandrin-onlyswitch-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/jacklandrin-onlyswitch-learnings.md",
       "promoted_rules": [
@@ -266412,6 +266412,11 @@
           "number": 14028,
           "title": "keep dragged Customize control visible after drop",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15271,
+          "title": "persist per-key switch selections using the inspector UUID",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -266419,7 +266424,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T18:34:05.627Z",
+      "verified_at": "2026-12-21T13:41:50.535Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -266461,10 +266466,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-jacklandrin-onlyswitch-technical-construction-intelligence-jacklandrin-onlyswitc.md",
       "title": "Technical Construction Intelligence: jacklandrin/OnlySwitch Core Invariants",
       "repository": "jacklandrin/OnlySwitch",
-      "source_version": "2cc10b8b",
-      "content_hash": "bc12b755f36406ce175608e79c04827dbf3fa723cefc653c91d94a5016c45511",
+      "source_version": "ea87aa0c",
+      "content_hash": "095853b21836065c75440ce31a1b9e29eda5cc180e4fa228bbaf1fb8ff9e23a3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T18:53:02.906Z"
+      "persisted_at": "2026-12-21T13:41:52.067Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-jacklandrin-onlyswitch": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-jacklandrin-onlyswitch",
@@ -266473,10 +266478,10 @@
       "relative_path": "08_VERIFICATION/jacklandrin-onlyswitch-verification-protocol-empirical-defect-shield-for-jacklan.md",
       "title": "Verification Protocol: Empirical Defect Shield for jacklandrin/OnlySwitch",
       "repository": "jacklandrin/OnlySwitch",
-      "source_version": "35ca0f0f",
-      "content_hash": "6a27df71b0ac5c840a4dc2a4119efa1d053a32409baa8890774ac8138c14f563",
+      "source_version": "ea87aa0c",
+      "content_hash": "9736e024e454dcb192ee85c74ba8ef9df37407f7cb8b5cc8a583d197562017cc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T18:34:07.403Z"
+      "persisted_at": "2026-12-21T13:41:52.612Z"
     },
     "rule-8631": {
       "learning_id": "rule-8631",
@@ -266548,9 +266553,9 @@
       "title": "Technical Construction Intelligence: jacklandrin-onlyswitch-learnings Core Invariants",
       "repository": "jacklandrin-onlyswitch-learnings",
       "source_version": "HEAD",
-      "content_hash": "7490fa8dfaee57e9e1783623f6b541fa75ee761b0b03ea750dceba6f3f10c738",
+      "content_hash": "004ad2a4150e216afbe711bc271d004b58410b233376634802e19e8d43db3a50",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T18:53:14.314Z"
+      "persisted_at": "2026-12-21T13:42:03.945Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-jacklandrin-onlyswitch-learnin": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-jacklandrin-onlyswitch-learnin",
@@ -266560,9 +266565,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for jacklandrin-onlyswitch-learnings",
       "repository": "jacklandrin-onlyswitch-learnings",
       "source_version": "HEAD",
-      "content_hash": "6f5a35d57ff645fe0e87814282ffbe5be3f17de3c15347d5681a95ee3f783ff2",
+      "content_hash": "5939761e54ed2be441093a8305a1300139070a004fb69f09ce541306f9566446",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T18:34:18.127Z"
+      "persisted_at": "2026-12-21T13:42:04.352Z"
     },
     "learn-github-actix-actix-web": {
       "learning_id": "learn-github-actix-actix-web",
@@ -270376,10 +270381,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-sfu-db-connector-x-technical-construction-intelligence-sfu-db-connector-x-core-i.md",
       "title": "Technical Construction Intelligence: sfu-db/connector-x Core Invariants",
       "repository": "sfu-db/connector-x",
-      "source_version": "580a386f",
-      "content_hash": "def7a2ca9ab699081bd6dcb5965b3e7745ae12fe97d41fa3f3357f2db6f976cf",
+      "source_version": "f9edf33d",
+      "content_hash": "d1ca7064957cd6e716dc0616b2f45f8734b6af29aba2de455ae4057c3173456d",
       "domain_letter": "H",
-      "persisted_at": "2026-11-23T16:44:55.318Z"
+      "persisted_at": "2026-12-21T13:41:56.325Z"
     },
     "skill_playbook-skill-operational-integration-playbook-for-sfu-db-connector-x": {
       "item_id": "skill_playbook-skill-operational-integration-playbook-for-sfu-db-connector-x",
@@ -283279,10 +283284,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-fallow-rs-fallow-quality-verification-intelligence-fallow-rs-fallow-core-invaria.md",
       "title": "Quality & Verification Intelligence: fallow-rs/fallow Core Invariants",
       "repository": "fallow-rs/fallow",
-      "source_version": "002e2964",
-      "content_hash": "d38de389fd59dbdff92ef0d21bb23c28c2cbe101d0c49c27e64c15059186f657",
+      "source_version": "10840642",
+      "content_hash": "6286bff2a6087fbe97dd208ffbde042343225bf3082927e8472b1127b60c0420",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T20:53:54.169Z"
+      "persisted_at": "2026-12-21T13:41:44.934Z"
     },
     "learn-github-sozercan-kaset": {
       "learning_id": "learn-github-sozercan-kaset",
@@ -283438,9 +283443,9 @@
       "title": "Quality & Verification Intelligence: fallow-rs-fallow-learnings Core Invariants",
       "repository": "fallow-rs-fallow-learnings",
       "source_version": "HEAD",
-      "content_hash": "17bb792ffe03a1ac034547c535c55fb6a9986fd9d992fa3b500f94d4f5be2034",
+      "content_hash": "2b846fe09ec833558d2565efe3b150879a85d46205c71c1401184a6660e1dfcc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T20:54:05.560Z"
+      "persisted_at": "2026-12-21T13:42:00.744Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-turbo-quantized-lear": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-turbo-quantized-lear",
@@ -285693,8 +285698,8 @@
       "slug": "karmada-io-karmada",
       "platform": "github",
       "source_url": "https://github.com/karmada-io/karmada",
-      "source_version": "a2c9d112",
-      "content_hash": "7092538b45e9e618f48b1bf4dec553367de6ec622c5f480d874aa61540c9446a",
+      "source_version": "d016dff9",
+      "content_hash": "459c7e6743137658b662af564fbf91efe007f34946b71e5610da8b9e9aaae8e2",
       "dossier_path": "07_PROJECT_LEARNING/karmada-io-karmada-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/karmada-io-karmada-learnings.md",
       "promoted_rules": [
@@ -285772,6 +285777,11 @@
           "number": 14700,
           "title": "Empirical Invariant Guard in indexer.go",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15272,
+          "title": "build(deps): bump softprops/action-gh-release from 3.0.5 to 3.0.6",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -285779,7 +285789,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T00:24:58.367Z",
+      "verified_at": "2026-12-21T13:41:53.690Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -285821,10 +285831,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-karmada-io-karmada-content-information-intelligence-karmada-io-karmada-core-inva.md",
       "title": "Content & Information Intelligence: karmada-io/karmada Core Invariants",
       "repository": "karmada-io/karmada",
-      "source_version": "a2c9d112",
-      "content_hash": "37f4fd78f4b2cd7543534929bcb2e4858b81992117c41d233a3807c5f5510e79",
+      "source_version": "d016dff9",
+      "content_hash": "2585ca223adfdbda01cf1d7a8a06d58a7351dfd03239226c2c3f9fe5bfd0d0c5",
       "domain_letter": "I",
-      "persisted_at": "2026-12-18T00:24:59.409Z"
+      "persisted_at": "2026-12-21T13:41:55.263Z"
     },
     "agent_contract-agent-contract-karmada-io-karmada-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-karmada-io-karmada-autonomous-specialist-persona",
@@ -285833,10 +285843,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/karmada-io-karmada-agent-contract-karmada-io-karmada-autonomous-specialist-perso.md",
       "title": "Agent Contract: karmada-io/karmada Autonomous Specialist Persona",
       "repository": "karmada-io/karmada",
-      "source_version": "a2c9d112",
-      "content_hash": "e5dc283f560d8d18e569ffc87edbdad2034e4d65cbe143091b484b59efe58af9",
+      "source_version": "d016dff9",
+      "content_hash": "3ec8258c46e71806bfb9fce204c08476c4eed4fc74776a740f08dbd89df77b0a",
       "domain_letter": "I",
-      "persisted_at": "2026-12-18T00:24:59.734Z"
+      "persisted_at": "2026-12-21T13:41:55.681Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-karmada-io-karmada": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-karmada-io-karmada",
@@ -510583,7 +510593,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF",
       "source_version": "hf-unsloth-deepseek-v4.1-flash-1214-gguf",
-      "content_hash": "8353fb24ff0731fba722ee82600eed84239af9a4e7853e5eae9090f18c1f547e",
+      "content_hash": "59a001f5524a3acdb6fda221ddafefc456003440463bd5ac5748f2d63232f663",
       "dossier_path": "07_PROJECT_LEARNING/hf-unsloth-deepseek-v4.1-flash-1214-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-unsloth-deepseek-v4.1-flash-1214-gguf-learnings.md",
       "promoted_rules": [],
@@ -510592,7 +510602,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T18:41:09.605Z",
+      "verified_at": "2026-12-21T13:41:40.592Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -510609,9 +510619,9 @@
       "title": "Research & Knowledge Intelligence: unsloth/DeepSeek-V4.1-Flash-1214-GGUF Core Invariants",
       "repository": "unsloth/DeepSeek-V4.1-Flash-1214-GGUF",
       "source_version": "hf-unsloth-deepseek-v4.1-flash-1214-gguf",
-      "content_hash": "ca3f19c9d1e61996591a74d50002e014b3b8283ca9d95875474c5be6d1706a25",
+      "content_hash": "409eb15762b5d146c0c5bd42c8f3f30a08c239feeca7d93af19cebf481a357f2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-15T18:41:10.358Z"
+      "persisted_at": "2026-12-21T13:41:41.646Z"
     },
     "rule-14208": {
       "learning_id": "rule-14208",
@@ -510647,9 +510657,9 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-deepseek-v4.1-flash-1214-gguf-learnings Core Invariants",
       "repository": "hf-unsloth-deepseek-v4.1-flash-1214-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "ba28260ca51d613d63ef3aafbc7ca0b4ca79b11ca4aa906e8cf39eec87b69ad9",
+      "content_hash": "4086bd408b07c750874b2b3aa9e55db88dad2daa70151918f53199fad5bd5b09",
       "domain_letter": "D",
-      "persisted_at": "2026-12-15T18:42:01.234Z"
+      "persisted_at": "2026-12-21T13:42:02.158Z"
     },
     "rule-14209": {
       "learning_id": "rule-14209",
@@ -550089,6 +550099,94 @@
       "content_hash": "4aaf09728af41291499096f6428a41b320b0437582843e43947c527495e3a5c9",
       "domain_letter": "G",
       "persisted_at": "2026-12-21T13:16:31.503Z"
+    },
+    "candidate_directive-skip-sfc-data-scripts-merged-interface-members-and-env-method-calls": {
+      "item_id": "candidate_directive-skip-sfc-data-scripts-merged-interface-members-and-env-method-calls",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Q3K9-skip-sfc-data-scripts-merged-interface-members-and-env-method-calls.md",
+      "title": "skip SFC data scripts, merged interface members, and env method calls",
+      "repository": "fallow-rs/fallow",
+      "source_version": "10840642",
+      "content_hash": "5e17db3618161d7fb72a4b1680dd59ebb116df6502c3dc5fbc52123a2b4a4ea5",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-21T13:41:44.459Z"
+    },
+    "rule-15271": {
+      "learning_id": "rule-15271",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15271,
+      "title": "persist per-key switch selections using the inspector UUID",
+      "source_url": "https://github.com/jacklandrin/OnlySwitch",
+      "source_version": "ea87aa0c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T13:41:50.535Z"
+    },
+    "candidate_directive-persist-per-key-switch-selections-using-the-inspector-uuid": {
+      "item_id": "candidate_directive-persist-per-key-switch-selections-using-the-inspector-uuid",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Q91R-persist-per-key-switch-selections-using-the-inspector-uuid.md",
+      "title": "persist per-key switch selections using the inspector UUID",
+      "repository": "jacklandrin/OnlySwitch",
+      "source_version": "ea87aa0c",
+      "content_hash": "6aef1ba9a416a78d00580effc7b302c5afec9aa64ed2408099e0fbb089255498",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-21T13:41:51.569Z"
+    },
+    "rule-15272": {
+      "learning_id": "rule-15272",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15272,
+      "title": "build(deps): bump softprops/action-gh-release from 3.0.5 to 3.0.6",
+      "source_url": "https://github.com/karmada-io/karmada",
+      "source_version": "d016dff9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T13:41:53.690Z"
+    },
+    "candidate_directive-build-deps-bump-softprops-action-gh-release-from-3-0-5-to-3-0-6": {
+      "item_id": "candidate_directive-build-deps-bump-softprops-action-gh-release-from-3-0-5-to-3-0-6",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QBJF-build-deps-bump-softprops-action-gh-release-from-3-0-5-to-3-0-6.md",
+      "title": "build(deps): bump softprops/action-gh-release from 3.0.5 to 3.0.6",
+      "repository": "karmada-io/karmada",
+      "source_version": "d016dff9",
+      "content_hash": "5e8619cf60bc23b87168459951e533baa17ba06bbafa3cf20469280ca80fa786",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-21T13:41:54.796Z"
+    },
+    "candidate_directive-extract-skip-sfc-data-scripts-merged-interface-members-and-env-method-calls": {
+      "item_id": "candidate_directive-extract-skip-sfc-data-scripts-merged-interface-members-and-env-method-calls",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QFRS-extract-skip-sfc-data-scripts-merged-interface-members-and-env-method-calls.md",
+      "title": "extract): skip SFC data scripts, merged interface members, and env method calls",
+      "repository": "fallow-rs-fallow-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6d6a38826e50021b7c78def2d7389655881e4ba20cfe2f6c57ca319edfdce2be",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-21T13:42:00.281Z"
+    },
+    "candidate_directive-streamdeck-persist-per-key-switch-selections-using-the-inspector-uuid": {
+      "item_id": "candidate_directive-streamdeck-persist-per-key-switch-selections-using-the-inspector-uuid",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QI86-streamdeck-persist-per-key-switch-selections-using-the-inspector-uuid.md",
+      "title": "StreamDeck: persist per-key switch selections using the inspector UUID",
+      "repository": "jacklandrin-onlyswitch-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5eb71a401c2628f7b820fcb7a0cd1d3a71ff099ebfdb373976980234de0ad30f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-21T13:42:03.463Z"
     }
   },
   "ai-builder-brain": {

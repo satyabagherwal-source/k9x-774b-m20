@@ -20752,3 +20752,8 @@
 | `CYCLE-20261221-8KPC` | `2026-12-21T13:00:07.248Z` | `RDFLib/rdflib` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15268` | Yes (`b6948126...`) |
 | `CYCLE-20261221-8NCD` | `2026-12-21T13:00:10.669Z` | `TableProApp/TablePro` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15269` | Yes (`0a564b55...`) |
 | `CYCLE-20261221-TJQZ` | `2026-12-21T13:16:25.787Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15270` | Yes (`46265301...`) |
+| `CYCLE-20261221-Q0YH` | `2026-12-21T13:41:41.081Z` | `unsloth/DeepSeek-V4.1-Flash-1214-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-deepseek-v4.1-flash-1214-gguf-learnings.md` | Yes (`59a001f5...`) |
+| `CYCLE-20261221-Q304` | `2026-12-21T13:41:43.732Z` | `fallow-rs/fallow` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md` | Yes (`ce1f811d...`) |
+| `CYCLE-20261221-Q8MR` | `2026-12-21T13:41:51.027Z` | `jacklandrin/OnlySwitch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15271` | Yes (`181c86f1...`) |
+| `CYCLE-20261221-QB46` | `2026-12-21T13:41:54.246Z` | `karmada-io/karmada` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15272` | Yes (`459c7e67...`) |
+| `CYCLE-20261221-QC9D` | `2026-12-21T13:41:55.729Z` | `sfu-db/connector-x` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/sfu-db-connector-x-learnings.md` | Yes (`8f890c71...`) |

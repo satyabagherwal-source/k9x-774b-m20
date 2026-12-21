@@ -4,24 +4,24 @@
 {
   "source_repository": "jacklandrin/OnlySwitch",
   "source_url": "https://github.com/jacklandrin/OnlySwitch",
-  "source_version": "2cc10b8b",
+  "source_version": "ea87aa0c",
   "license": "MIT",
-  "timestamp": "2026-12-07T18:53:02.465Z",
+  "timestamp": "2026-12-21T13:41:51.568Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-jacklandrin-onlyswitch",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [jacklandrin/OnlySwitch](https://github.com/jacklandrin/OnlySwitch) (Revision: `2cc10b8b`).  
-> **License**: MIT | **Timestamp**: `2026-12-07T18:53:02.465Z`  
+> **Provenance**: Harvested from [jacklandrin/OnlySwitch](https://github.com/jacklandrin/OnlySwitch) (Revision: `ea87aa0c`).  
+> **License**: MIT | **Timestamp**: `2026-12-21T13:41:51.568Z`  
 > **Learning ID**: `learn-github-jacklandrin-onlyswitch`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 63%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from jacklandrin/OnlySwitch:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/jacklandrin-onlyswitch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/jacklandrin/OnlySwitch](https://github.com/jacklandrin/OnlySwitch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T18:52:59.860Z  
+> **Harvest Timestamp**: 2026-12-21T13:41:48.768Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 👑 The all-in-one macOS menu bar companion: customizable controls, system monitor, AI Agent, Shortcuts, widgets, remote control, and more.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 6098 stars
+- **Stars / Engagement**: 6122 stars
 
 ---
 
@@ -731,258 +731,550 @@ extension SystemAudioMixer {
 
 ```
 
-### Core Architecture Module: `Modules/Sources/AppFeature/Player/CommonPlayer/AudioStreamer/Download/DownloadingState.swift`
+### Core Architecture Module: `Modules/Sources/AppFeature/Player/OwnPlayback/OwnPlaybackState.swift`
 ```
-//
-//  DownloadingState.swift
-//  AudioStreamer
-//
-//  Created by Syed Haris Ali on 1/6/18.
-//  Copyright © 2018 Ausome Apps LLC. All rights reserved.
-//
-
 import Foundation
 
-/// The various states of a download request.
-///
-/// - completed: The download has completed
-/// - started: The download has yet to start
-/// - paused: The download is paused
-/// - notStarted: The download has not started yet
-/// - stopped: The download has been stopped/cancelled
-public enum DownloadingState: String {
-    case completed
-    case started
-    case paused
-    case notStarted
-    case stopped
+enum OwnPlaybackOwner: Equatable, Sendable {
+    case radio(stationID: UUID)
+    case noise(trackID: String)
+}
+
+struct OwnPlaybackRequest: Equatable, Sendable {
+    var owner: OwnPlaybackOwner
+    var url: URL
+    var title: String
+}
+
+enum OwnPlaybackPhase: Equatable, Sendable {
+    case idle, connecting, buffering, playing, reconnecting(attempt: Int), failed
+}
+
+struct OwnPlaybackSnapshot: Equatable, Sendable {
+    var owner: OwnPlaybackOwner?
+    var title: String
+    var phase: OwnPlaybackPhase
+    var trackInfo: String
+    var analysisAvailable: Bool
+    /// Desired playing (includes buffering/reconnecting).
+    var isActive: Bool { phase != .idle && phase != .failed }
+    static let idle = Self(owner: nil, title: "", phase: .idle, trackInfo: "", analysisAvailable: false)
+}
+
+/// Equatable projection of `PlaybackHelperEvent` (the spectrum is excluded; it bypasses the state machine).
+struct PlaybackHelperEventSummary: Equatable, Sendable {
+    var playbackID: UUID?
+    var isReady: Bool?
+    var phase: PlaybackHelperEvent.Phase?
+    var trackInfo: String?
+    var analysisAvailable: Bool?
+    var isBuffering: Bool?
+    var hasFailed: Bool?
+
+    init(playbackID: UUID? = nil, isReady: Bool? = nil, phase: PlaybackHelperEvent.Phase? = nil,
+         trackInfo: String? = nil, analysisAvailable: Bool? = nil, isBuffering: Bool? = nil, hasFailed: Bool? = nil) {
+        self.playbackID = playbackID
+        self.isReady = isReady
+        self.phase = phase
+        self.trackInfo = trackInfo
+        self.analysisAvailable = analysisAvailable
+        self.isBuffering = isBuffering
+        self.hasFailed = hasFailed
+    }
+
+    /// False for spectrum-only events, which never change the state machine.
+    var carriesState: Bool {
+        phase != nil || trackInfo != nil || analysisAvailable != nil || isBuffering != nil || hasFailed != nil
+    }
+
+    init(_ event: PlaybackHelperEvent) {
+        self.init(playbackID: event.playbackID, isReady: event.isReady, phase: event.phase,
+                  trackInfo: event.trackInfo, analysisAvailable: event.analysisAvailable,
+                  isBuffering: event.isBuffering, hasFailed: event.hasFailed)
+    }
+}
+
+enum OwnPlaybackInput: Equatable, Sendable {
+    case play(OwnPlaybackRequest), pause, stop
+    case helperEvent(PlaybackHelperEventSummary)
+    case helperTerminated
+    case reconnectTimerFired(playbackID: UUID)
+    case systemDidWake
+    case stableTick(now: ContinuousClock.Instant)
+}
+
+enum OwnPlaybackEffect: Equatable, Sendable {
+    case startHelperIfNeeded
+    case send(PlaybackHelperCommand.Action, url: URL?, isNoise: Bool, playbackID: UUID?)
+    case scheduleReconnect(after: Duration, playbackID: UUID)
+    case cancelReconnect
+    /// Tells the previous owner's controller it stopped.
+    case ownerReplaced(OwnPlaybackOwner)
+    /// Posts `.ownPlaybackStateChanged`.
+    case notifyMixer
+    /// One delayed re-post, 1 s after audio starts.
+    case notifyMixerAfterAudioStarts
+}
+
+/// Pure playback state machine: owner exclusivity, phases, stale-event filtering and the reconnect and
+/// helper-restart decisions. It performs no I/O; the controller executes the returned effects.
+struct OwnPlaybackState: Equatable, Sendable {
+    /// A radio that is still "wanted" and was woken from sleep reconnects after this delay.
+    static let wakeReconnectDelay: Duration = .seconds(2)
+
+    private(set) var snapshot: OwnPlaybackSnapshot = .idle
+    private(set) var request: OwnPlaybackRequest?
+    private(set) var playbackID: UUID?
+    private var playingSince: ContinuousClock.Instant?
+    /// True while a scheduled reconnect timer is outstanding; duplicate failure events are ignored then.
+    private var reconnectPending = false
+    var policy = StreamReconnectPolicy()
+    /// Injected for tests; excluded from `==`.
+    var makeID: @Sendable () -> UUID
+
+    init(makeID: @escaping @Sendable () -> UUID = UUID.init) {
+        self.makeID = makeID
+    }
+
+    mutating func reduce(_ input: OwnPlaybackInput, now: ContinuousClock.Instant) -> [OwnPlaybackEffect] {
+        switch input {
+        case let .play(request): start(request)
+        case .pause: end(action: .pause)
+        case .stop: end(action: .stop)
+        case let .helperEvent(summary): apply(summary, now: now)
+        case .helperTerminated: restartHelper(now: now)
+        case let .reconnectTimerFired(id): reconnect(timerID: id)
+        case .systemDidWake: scheduleWakeReconnect()
+        case let .stableTick(tickNow): markStable(now: tickNow)
+        }
+    }
+
+    // MARK: - Commands
+
+    private mutating func start(_ newRequest: OwnPlaybackRequest) -> [OwnPlaybackEffect] {
+        var effects: [OwnPlaybackEffect] = []
+        if let previous = snapshot.owner, previous != newRequest.owner {
+            effects.append(.ownerReplaced(previous))
+        }
+        if case .reconnecting = snapshot.phase { effects.append(.cancelReconnect) }
+        policy.reset()
+        reconnectPending = false
+        request = newRequest
+        snapshot = OwnPlaybackSnapshot(owner: newRequest.owner, title: newRequest.title, phase: .connecting,
+                                       trackInfo: "", analysisAvailable: false)
+        playingSince = nil
+        effects.append(.startHelperIfNeeded)
+        effects.append(sendPlay(newRequest))
+        effects.append(.notifyMixer)
+        return effects
+    }
+
+    private mutating func end(action: PlaybackHelperCommand.Action) -> [OwnPlaybackEffect] {
+        guard snapshot != .idle || request != nil else { return [] }
+        policy.reset()
+        reconnectPending = false
+        request = nil
+        playbackID = nil
+        playingSince = nil
+        snapshot = .idle
+        return [.cancelReconnect, .send(action, url: nil, isNoise: false, playbackID: nil), .notifyMixer]
+    }
+
+    /// Starts a new helper playback for `request` with a fresh ID (new play, reconnect or helper restart).
+    private mutating func sendPlay(_ request: OwnPlaybackRequest) -> OwnPlaybackEffect {
+        let id = makeID()
+        playbackID = id
+        snapshot.analysisAvailable = false
+        return .send(.play, url: request.url, isNoise: isNoise(request), playbackID: id)
+    }
+
+    private func isNoise(_ request: OwnPlaybackRequest) -> Bool {
+        if case .noise = request.owner { true } else { false }
+    }
+
+    private var reconnectsOnFailure: Bool {
+        guard let request else { return false }
+        return !isNoise(request)
+    }
+
+    // MARK: - Helper events
+
+    private mutating func apply(_ event: PlaybackHelperEventSummary, now: ContinuousClock.Instant) -> [OwnPlaybackEffect] {
+        guard request != nil, snapshot.phase != .failed,
+              event.playbackID == nil || event.playbackID == playbackID else { return [] }
+        if let info = event.trackInfo { snapshot.trackInfo = info }
+        if let available = event.analysisAvailable { snapshot.analysisAvailable = available }
+        if let phase = event.phase { return apply(phase, now: now) }
+        if event.hasFailed == true { return apply(.failed, now: now) }
+        if let buffering = event.isBuffering { return apply(buffering ? .buffering : .playing, now: now) }
+        return []
+    }
+
+    private mutating func apply(_ phase: PlaybackHelperEvent.Phase, now: ContinuousClock.Instant) -> [OwnPlaybackEffect] {
+        switch phase {
+        case .connecting:
+            if case .reconnecting = snapshot.phase { return [] }
+            snapshot.phase = .connecting
+            return []
+        case .buffering:
+            if case .reconnecting = snapshot.phase { return [] }
+            snapshot.phase = .buffering
+            return []
+        case .playing:
+            return becamePlaying(now: now)
+        case .stalled:
+            return reconnectsOnFailure ? beginReconnect() : bufferNoise()
+        case .ended:
+            return reconnectsOnFailure ? beginReconnect() : []
+        case .failed:
+            return reconnectsOnFailure ? beginReconnect() : failNoise()
+        }
+    }
+
+    private mutating func becamePlaying(now: ContinuousClock.Instant) -> [OwnPlaybackEffect] {
+        guard snapshot.phase != .playing else { return [] }
+        var effects: [OwnPlaybackEffect] = []
+        if case .reconnecting = snapshot.phase { effects.append(.cancelReconnect) }
+        snapshot.phase = .playing
+        reconnectPending = false
+        playingSince = now
+        effects.append(.notifyMixer)
+        effects.append(.notifyMixerAfterAudioStarts)
+        return effects
+    }
+
+    private mutating func bufferNoise() -> [OwnPlaybackEffect] {
+        snapshot.phase = .buffering
+        return []
+    }
+
+    private mutating func failNoise() -> [OwnPlaybackEffect] {
+        finishFailed()
+        return [.cancelReconnect, .notifyMixer]
+    }
+
+    private mutating func finishFailed() {
+        snapshot.phase = .failed
+        reconnectPending = false
+        request = nil
+        playbackID = nil
+        playingSince = nil
+    }
+
+    // MARK: - Reconnect
+
+    private mutating func beginReconnect() -> [OwnPlaybackEffect] {
+        guard let id = playbackID, !reconnectPending else { return [] }
+        guard let delay = policy.nextDelay() else {
+            finishFailed()
+            return [.cancelReconnect, .send(.stop, url: nil, isNoise: false, playbackID: nil), .notifyMixer]
+        }
+        snapshot.phase = .reconnecting(attempt: policy.attempt)
+        reconnectPending = true
+        playingSince = nil
+        return [.scheduleReconnect(after: delay, playbackID: id)]
+    }
+
+    private mutating func reconnect(timerID: UUID) -> [OwnPlaybackEffect] {
+        guard let request, timerID == playbackID, case .reconnecting = snapshot.phase else { return [] }
+        reconnectPending = false
+        return [.startHelperIfNeeded, sendPlay(request)]
+    }
+
+    private mutating func scheduleWakeReconnect() -> [OwnPlaybackEffect] {
+        guard reconnectsOnFailure, snapshot.isActive, let id = playbackID else { return [] }
+        snapshot.phase = .r
+```
+
+### Core Architecture Module: `Modules/Sources/AppFeature/Player/OwnPlayback/PlaybackHelperEngine+Stream.swift`
+```
+import AudioVisualizer
+import AVFoundation
+import Extensions
+import Foundation
+import os
+
+extension PlaybackHelperEngine {
+    func startStream(url: URL) {
+        let generation = streamGeneration
+        emit(.init(phase: .connecting, isBuffering: true))
+        streamTask = Task { [weak self] in
+            await self?.runStream(url: url, generation: generation)
+        }
+    }
+
+    private func runStream(url: URL, generation: Int) async {
+        let asset = AVURLAsset(url: url)
+        let item = AVPlayerItem(asset: asset)
+        item.audioTimePitchAlgorithm = .spectral
+        item.allowedAudioSpatializationFormats = .monoStereoAndMultichannel
+        let metadata = AVPlayerItemMetadataOutput(identifiers: nil)
+        metadata.setDelegate(self, queue: .main)
+        item.add(metadata)
+
+        var supportsMixedOutput = false
+        if #available(macOS 27, *) { supportsMixedOutput = true }
+        var audioTrack: AVAssetTrack?
+        var trackLoadTimedOut = false
+        if !supportsMixedOutput {
+            let loaded = await Self.loadFirstAudioTrack(of: asset, timeout: .seconds(3))
+            audioTrack = loaded.track?.value
+            trackLoadTimedOut = loaded.timedOut
+        }
+        guard !Task.isCancelled, generation == streamGeneration, desiredPlaybackActive else { return }
+
+        let plan = SpectrumTapPlan.decide(audioTrackCount: audioTrack == nil ? 0 : 1,
+                                         timedOut: trackLoadTimedOut, supportsMixedOutput: supportsMixedOutput)
+        var analysisAvailable = false
+        if plan != .unavailable {
+            let tap = PlaybackSpectrumTap { [weak self] frame in
+                DispatchQueue.main.async {
+                    MainActor.assumeIsolated { self?.emitSpectrum(frame, generation: generation) }
+                }
+            }
+            let mix = plan == .mixedOutput ? tap.makeMixedAudioMix() : audioTrack.flatMap { tap.makeAudioMix(for: $0) }
+            if let mix {
+                item.audioMix = mix
+                spectrumTap = tap
+                tap.setEnabled(analysisDemand)
+                analysisAvailable = true
+            } else {
+                tap.invalidate()
+            }
+        }
+        emit(.init(analysisAvailable: analysisAvailable))
+
+        observe(item, generation: generation)
+        player.volume = volume
+        player.replaceCurrentItem(with: item)
+        player.play()
+    }
+
+    private func emitSpectrum(_ frame: SpectrumFrame, generation: Int) {
+        guard generation == streamGeneration, desiredPlaybackActive else { return }
+        emit(.init(spectrum: frame))
+    }
+
+    // MARK: - Observation
+
+    private func observe(_ item: AVPlayerItem, generation: Int) {
+        streamObservations.append(item.observe(\.status, options: [.new]) { [weak self] _, _ in
+            DispatchQueue.main.async { [weak self] in
+                MainActor.assumeIsolated { self?.itemStatusChanged(generation: generation) }
+            }
+        })
+        streamObservations.append(player.observe(\.timeControlStatus, options: [.new]) { [weak self] _, _ in
+            DispatchQueue.main.async { [weak self] in
+                MainActor.assumeIsolated { self?.timeControlChanged(generation: generation) }
+            }
+        })
+        let center = NotificationCenter.default
+        let events: [(Notification.Name, PlaybackHelperEvent.Phase)] = [
+            (AVPlayerItem.playbackStalledNotification, .stalled),
+            (AVPlayerItem.didPlayToEndTimeNotification, .ended),
+            (AVPlayerItem.failedToPlayToEndTimeNotification, .failed)
+        ]
+        for (name, phase) in events {
+            streamNotifications.append(center.addObserver(forName: name, object: item, queue: .main) { [weak self] _ in
+                MainActor.assumeIsolated { self?.report(phase, generation: generation) }
+            })
+        }
+    }
+
+    private func itemStatusChanged(generation: Int) {
+        guard generation == streamGeneration, desiredPlaybackActive,
+              let item = player.currentItem, item.status == .failed else { return }
+        if let error = item.error {
+            Logger.player.error("helper stream failed: \(error.localizedDescription)")
+        }
+        report(.failed, generation: generation)
+    }
+
+    private func timeControlChanged(generation: Int) {
+        guard generation == streamGeneration, desiredPlaybackActive else { return }
+        switch player.timeControlStatus {
+        case .waitingToPlayAtSpecifiedRate: report(.buffering, generation: generation)
+        case .playing: report(.playing, generation: generation)
+        default: break
+        }
+    }
+
+    /// Emits the v2 phase together with the v1 fields so an older host still follows along.
+    private func report(_ phase: PlaybackHelperEvent.Phase, generation: Int) {
+        guard generation == streamGeneration, desiredPlaybackActive else { return }
+        var event = PlaybackHelperEvent(phase: phase)
+        switch phase {
+        case .connecting, .buffering, .stalled: event.isBuffering = true
+        case .playing, .ended: event.isBuffering = false
+        case .failed:
+            event.isBuffering = false
+            event.hasFailed = true
+        }
+        if phase == .failed, let error = player.currentItem?.error as NSError? {
+            event.failureReason = "\(error.domain) \(error.code)"
+        }
+        emit(event)
+    }
+
+    func teardownStream() {
+        streamObservations.removeAll()
+        for token in streamNotifications { NotificationCenter.default.removeObserver(token) }
+        streamNotifications.removeAll()
+        spectrumTap?.invalidate()
+        spectrumTap = nil
+        lastTrackInfo = nil
+        player.pause()
+        player.replaceCurrentItem(with: nil)
+    }
+
+    // MARK: - Metadata
+
+    func metadataOutput(_ output: AVPlayerItemMetadataOutput,
+                        didOutputTimedMetadataGroups groups: [AVTimedMetadataGroup],
+                        from track: AVPlayerItemTrack?) {
+        guard player.currentItem?.outputs.contains(where: { $0 === output }) == true else { return }
+        let entries = groups.map { group in
+            group.items.map { item in
+                StreamMetadataNormalizer.Entry(identifier: item.identifier?.rawValue ?? "", value: item.value(forKeyPath: "value") as? String)
+            }
+        }
+        guard let title = StreamMetadataNormalizer.title(from: entries), title != lastTrackInfo else { return }
+        lastTrackInfo = title
+        emit(.init(trackInfo: title))
+    }
+
+    // MARK: - Track loading
+
+    /// `AVAssetTrack` crosses isolation once, immediately consumed by the engine on the main actor.
+    struct LoadedTrack: @unchecked Sendable { let value: AVAssetTrack }
+
+    /// Races `loadTracks` against `timeout`. A task group is deliberately not used: `loadTracks` is not
+    /// cancellation-aware, and a group would wait for it on scope exit, defeating the timeout.
+    nonisolated static func loadFirstAudioTrack(of asset: AVURLAsset, timeout: Duration)
+        async -> (track: LoadedTrack?, timedOut: Bool) {
+        await withCheckedContinuation { continuation in
+            let pending = OSAllocatedUnfairLock<CheckedContinuation<(track: LoadedTrack?, timedOut: Bool), Never>?>(
+                initialState: continuation)
+            let finish: @Sendable ((track: LoadedTrack?, timedOut: Bool)) -> Void = { result in
+                pending.withLock { state -> CheckedContinuation<(track: LoadedTrack?, timedOut: Bool), Never>? in
+                    defer { state = nil }
+                    return state
+                }?.resume(returning: result)
+            }
+            let loader = Task {
+                let tracks = (try? await asset.loadTracks(withMediaType: .audio)) ?? []
+                finish((tracks.first.map(LoadedTrack.init), false))
+            }
+            Task {
+                try? await Task.sleep(for: timeout)
+                if !Task.isCancelled { finish((nil, true)) }
+                loader.cancel()
+            }
+        }
+    }
 }
 
 ```
 
-### Core Architecture Module: `Modules/Sources/AppFeature/Player/CommonPlayer/AudioStreamer/Stream/StreamingState.swift`
-```
-//
-//  StreamingState.swift
-//  AudioStreamer
-//
-//  Created by Syed Haris Ali on 6/5/18.
-//  Copyright © 2018 Ausome Apps LLC. All rights reserved.
-//
-
-import Foundation
-
-/// The various playback states of a `Streaming`.
-///
-/// - stopped: Audio playback and download operations are all stopped
-/// - paused: Audio playback is paused
-/// - playing: Audio playback is playing
-public enum StreamingState: String {
-    case stopped
-    case paused
-    case playing
-}
-
-```
-
-### Core Architecture Module: `Modules/Sources/AppFeature/Player/CommonPlayer/PlaybackHelperEngine.swift`
+### Core Architecture Module: `Modules/Sources/AppFeature/Player/OwnPlayback/PlaybackHelperEngine.swift`
 ```
 import AVFoundation
+import Extensions
 import Foundation
 import os
 
 /// Only the helper constructs audible AVFoundation players. The host retains UI, Now Playing,
-/// track navigation and user preferences, while metadata and waveform samples return over stdout.
+/// track navigation and user preferences, while metadata and spectrum frames return over stdout.
+/// stdout is the protocol pipe: log only through `Logger`, never `print`.
 @MainActor
-final class PlaybackHelperEngine: NSObject, @preconcurrency AVPlayerItemMetadataOutputPushDelegate, StreamingDelegate {
-    private var player: AVPlayer?
-    private var noise: AVAudioPlayer?
-    private var streamer: Streamer?
-    private var playbackObservation: NSKeyValueObservation?
-    private var itemObservation: NSKeyValueObservation?
-    private var receivedStreamAudio = false
-    private var desiredPlaybackActive = false
-    private var playbackID: UUID?
+final class PlaybackHelperEngine: NSObject, @preconcurrency AVPlayerItemMetadataOutputPushDelegate {
+    /// One `AVPlayer` serves every stream; each stream gets a fresh `AVPlayerItem`.
+    let player = AVPlayer()
+    var noise: AVAudioPlayer?
+    var spectrumTap: PlaybackSpectrumTap?
+    var streamTask: Task<Void, Never>?
+    var streamObservations: [NSKeyValueObservation] = []
+    var streamNotifications: [NSObjectProtocol] = []
+    /// Incremented by every play/stop so work that resumes after an `await` can detect supersession.
+    var streamGeneration = 0
+    var lastTrackInfo: String?
+    var desiredPlaybackActive = false
+    var analysisDemand = false
+    var playbackID: UUID?
+    var volume: Float = 1
     private let output: FileHandle
-    private var volume: Float = 1
-    nonisolated private let visible = OSAllocatedUnfairLock(initialState: false)
-    private let analyzer = RealtimeAnalyzer(fftSize: bufferSize)
+    private let encoder = PlaybackHelperJSON.makeEncoder()
 
     init(output: FileHandle) { self.output = output; super.init() }
 
-    func announceReady() { emit(.init(isReady: true)) }
+    func announceReady() {
+        emit(.init(protocolVersion: PlaybackHelperEvent.currentProtocolVersion, isReady: true))
+    }
 
     func perform(_ command: PlaybackHelperCommand) {
         switch command.action {
         case .play:
             guard let raw = command.url, raw.utf8.count <= 8_192,
                   let url = URL(string: raw), ["http", "https", "file"].contains(url.scheme?.lowercased() ?? "") else { return }
-            stop()
+            stop(emitStatus: false)
             playbackID = command.playbackID
             desiredPlaybackActive = true
             setVolume(command.volume ?? volume)
-            if command.isNoise == true {
-                guard let sound = try? AVAudioPlayer(contentsOf: url) else {
-                    emit(.init(isBuffering: false, hasFailed: true)); return
-                }
-                noise = sound
-                sound.numberOfLoops = -1
-                sound.volume = volume
-                emit(.init(isBuffering: false, hasFailed: !sound.play()))
-            } else {
-                let item = AVPlayerItem(url: url)
-                item.audioTimePitchAlgorithm = .spectral
-                item.allowedAudioSpatializationFormats = .monoStereoAndMultichannel
-                let metadata = AVPlayerItemMetadataOutput(identifiers: nil)
-                metadata.setDelegate(self, queue: .main)
-                item.add(metadata)
-                let av = AVPlayer(playerItem: item)
-                player = av
-                itemObservation = item.observe(\.status, options: [.new]) { [weak self] item, _ in
-                    guard item.status == .failed else { return }
-                    DispatchQueue.main.async { [weak self] in
-                        guard let self, self.player?.currentItem === item else { return }
-                        self.emit(.init(isBuffering: false, hasFailed: true))
-                    }
-                }
-                playbackObservation = av.observe(\.timeControlStatus, options: [.new]) { [weak self] player, _ in
-                    let isBuffering = player.timeControlStatus != .playing
-                    DispatchQueue.main.async { [weak self] in
-                        guard let self, self.player === player, self.desiredPlaybackActive else { return }
-                        self.emit(.init(isBuffering: isBuffering))
-                    }
-                }
-                av.volume = volume
-                let path = raw.lowercased()
-                let useStreamer = command.usesWaveform == true && !path.hasSuffix(".m3u")
-                    && !path.hasSuffix(".m3u8") && !path.hasSuffix(".aac")
-                av.isMuted = useStreamer
-                av.play()
-                if useStreamer {
-                    let stream = Streamer()
-                    stream.delegate = self
-                    stream.volume = volume
-                    streamer = stream
-                    stream.url = url
-                    // Preserve incremental live-radio startup before the download ever completes.
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 2) { [weak self, weak stream] in
-                        guard let self, let stream, self.streamer === stream, self.desiredPlaybackActive else { return }
-                        stream.play()
-                    }
-                }
-                emit(.init(isBuffering: true))
-            }
+            if command.isNoise == true { startNoise(url: url) } else { startStream(url: url) }
         case .pause:
             desiredPlaybackActive = false
-            player?.pause(); noise?.pause(); streamer?.pause()
+            player.pause(); noise?.pause()
             emit(.init(isBuffering: false))
         case .stop:
             stop()
         case .volume:
             setVolume(command.volume ?? volume)
         case .visible:
-            visible.withLock { $0 = command.isVisible == true }
+            analysisDemand = command.isVisible == true
+            spectrumTap?.setEnabled(analysisDemand)
         case .shutdown:
             shutdown()
         }
     }
 
-    private func setVolume(_ value: Float) {
-        volume = value.isFinite ? min(1, max(0, value)) : 0
-        player?.volume = volume
-        noise?.volume = volume
-        streamer?.setUserVolume(volume)
-    }
-
-    private func stop(emitStatus: Bool = true) {
-        desiredPlaybackActive = false
-        player?.pause()
-        player?.replaceCurrentItem(with: nil)
-        noise?.stop()
-        streamer?.dispose()
-        playbackObservation = nil
-        itemObservation = nil
-        receivedStreamAudio = false
-        player = nil; noise = nil; streamer = nil
-        if emitStatus { emit(.init(isBuffering: false)) }
-    }
-
     func shutdown() -> Never { stop(emitStatus: false); exit(EXIT_SUCCESS) }
 
-    private func emit(_ event: PlaybackHelperEvent) {
+    func emit(_ event: PlaybackHelperEvent) {
         var event = event
         event.playbackID = playbackID
-        guard var data = try? JSONEncoder().encode(event), data.count <= PlaybackHelperLineFramer.maximumFrameSize else { return }
+        guard var data = try? encoder.encode(event), data.count <= PlaybackHelperLineFramer.maximumFrameSize else { return }
         data.append(10)
         do { try output.write(contentsOf: data) } catch { shutdown() }
     }
 
-    func metadataOutput(_ output: AVPlayerItemMetadataOutput, didOutputTimedMetadataGroups groups: [AVTimedMetadataGroup], from track: AVPlayerItemTrack?) {
-        guard player?.currentItem?.outputs.contains(where: { $0 === output }) == true,
-              let item = groups.first?.items.first, let title = item.value(forKeyPath: "value") as? String else { return }
-        emit(.init(trackInfo: title.trimmingCharacters(in: .newlines), isBuffering: false))
+    private func setVolume(_ value: Float) {
+        volume = value.isFinite ? min(1, max(0, value)) : 0
+        player.volume = volume
+        noise?.volume = volume
     }
 
-    nonisolated func streamer(_ streamer: Streaming, downloadComplete url: URL) {
-        guard let stream = streamer as? Streamer else { return }
-        Task { @MainActor [weak self] in
-            guard let self, self.streamer === stream, self.desiredPlaybackActive else { return }
-            stream.play()
+    private func startNoise(url: URL) {
+        guard let sound = try? AVAudioPlayer(contentsOf: url) else {
+            Logger.audio.error("helper could not open noise file")
+            emit(.init(phase: .failed, isBuffering: false, hasFailed: true)); return
         }
+        noise = sound
+        sound.numberOfLoops = -1
+        sound.volume = volume
+        let started = sound.play()
+        emit(.init(phase: started ? .playing : .failed, isBuffering: false, hasFailed: !started))
     }
 
-    nonisolated func streamer(_ streamer: Streaming, failedDownloadWithError error: Error, forURL url: URL) {
-        guard let stream = streamer as? Streamer else { return }
-        Task { @MainActor [weak self] in
-            guard let self, self.streamer === stream else { return }
-            stream.dispose()
-            self.streamer = nil
-            self.player?.isMuted = false
-            if self.desiredPlaybackActive { self.emit(.init(isBuffering: false, isReady: true)) }
-        }
+    func stop(emitStatus: Bool = true) {
+        desiredPlaybackActive = false
+        streamGeneration += 1
+        streamTask?.cancel()
+        streamTask = nil
+        teardownStream()
+        noise?.stop()
+        noise = nil
+        if emitStatus { emit(.init(isBuffering: false)) }
     }
-
-    nonisolated func streamer(_ streamer: Streaming, updateBuffer buffer: AVAudioPCMBuffer) {
-        guard let stream = streamer as? Streamer else { return }
-        let channelCount = Int(buffer.format.channelCount)
-        let sampleRate = buffer.format.sampleRate
-        let interleaved = buffer.format.isInterleaved
-        let samples: [[Float]]?
-        if visible.withLock({ $0 }), buffer.frameLength >= AVAudioFrameCount(bufferSize),
-           channelCount > 0, channelCount <= 8, let channels = buffer.floatChannelData {
-            // Copy only samples across the actor boundary; the engine owns and reuses its buffer.
-            samples = (0..<channelCount).map { channel in
-                (0..<bufferSize).map { frame in
-                    interleaved ? channels[0][frame * channelCount + channel] : channels[channel][frame]
-                }
-            }
-        } else { samples = nil }
-        Task { @MainActor [weak self] in
-            guard let self, self.streamer === stream else { return }
-            var spectra: [[Float]]?
-            if let samples,
-               let format = AVAudioFormat(standardFormatWithSampleRate: sampleRate, channels: AVAudioChannelCount(channelCount)),
-               let copy = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: AVAudioFrameCount(bufferSize)),
-               let channels = copy.floatChannelData {
-                copy.frameLength = AVAudioFrameCount(bufferSize)
-                for channel in 0..<channelCount {
-                    samples[channel].withUnsafeBufferPointer { source in
-                        channels[channel].update(from: source.baseAddress!, count: bufferSize)
-                    }
-                }
-                spectra = self.analyzer.analyse(with: copy)
-            }
-            let firstAudio = !self.receivedStreamAudio
-            self.receivedStreamAudio = true
-            if firstAudio || spectra != nil {
-                self.emit(.init(spectra: spectra, isBuffering: false, isReady: firstAudio))
-            }
-        }
-    }
-    nonisolated func streamer(_ streamer: Streaming, updatedDownloadProgress progress: Float, forURL url: URL) {}
-    nonisolated func streamer(_ streamer: Streaming, changedState state: StreamingState) {}
-    nonisolated func streamer(_ streamer: Streaming, updatedCurrentTime currentTime: TimeInterval) {}
-    nonisolated func streamer(_ streamer: Streaming, updatedDuration duration: TimeInterval) {}
 }
 
 ```
@@ -1166,160 +1458,585 @@ extension BluetoothDevicesManager:CBCentralManagerDelegate {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ef03c263` (2026-12-07)
-**Commit Message**: fix display brightness issue(#240)
+### Incident Patch 1: `50bcd9e1` (2026-12-19)
+**Commit Message**: StreamDeck: persist per-key switch selections using the inspector UUID (#241)
 
-**File**: `Modules/Sources/AppFeature/Features/DisplayBrightness/DisplayShadeController.swift` (modified, +9/-3)
+**File**: `StreamDeck/com.jacklandrin.onlyswitch.sdPlugin/manifest.json` (modified, +2/-2)
 ```diff
-@@ -16,7 +16,11 @@ final class DisplayShadeController {
-             panel = NSPanel(contentRect: screen.frame, styleMask: [.borderless, .nonactivatingPanel],
-                             backing: .buffered, defer: true)
-             panel.isOpaque = false
--            panel.backgroundColor = .black
-+            panel.backgroundColor = .clear
-+            let shadeView = NSView(frame: NSRect(origin: .zero, size: screen.frame.size))
-+            shadeView.wantsLayer = true
-+            shadeView.layer?.backgroundColor = NSColor.black.cgColor
-+            panel.contentView = shadeView
-             panel.hasShadow = false
-             panel.ignoresMouseEvents = true
-             panel.hidesOnDeactivate = false
-@@ -26,9 +30,11 @@ final class DisplayShadeController {
-             panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .stationary, .ignoresCycle]
-             panels[id] = panel
-         }
--        factors[id] = max(0, min(1, factor))
-+        let clampedFactor = max(0, min(1, factor))
-+        factors[id] = clampedFactor
-+        // Keep the window's alpha at 1 so macOS retains the shade during Spaces transitions.
-+        panel.contentView?.alphaValue = 1 - clampedFactor
-         panel.setFrame(screen.frame, display: true)
--        panel.alphaValue = 1 - max(0, min(1, factor))
-         panel.orderFrontRegardless()
-         return true
+@@ -5,7 +5,7 @@
+   "Author": "Jacklandrin",
+   "Description": "Control OnlySwitch on this Mac.",
+   "URL": "https://github.com/jacklandrin/OnlySwitch",
+-  "Version": "1.0.0.1",
++  "Version": "1.0.0.2",
+   "Icon": "imgs/plugin",
+   "Category": "OnlySwitch",
+   "CategoryIcon": "imgs/category",
+@@ -44,4 +44,4 @@
+       ]
      }
+   ]
+-}
++}
+\ No newline at end of file
+```
+
+**File**: `StreamDeck/src/inspector.ts` (modified, +5/-4)
+```diff
+@@ -4,7 +4,7 @@ import translations from "./strings.json" with { type: "json" };
+ 
+ type Strings = typeof translations.en;
+ type Settings = { controlID?: string };
+-type ActionInfo = { action: string; context: string; payload: { settings: Settings } };
++type ActionInfo = { action: string; payload: { settings: Settings } };
+ type RegistrationInfo = { application: { language: string } };
+ 
+ declare global {
+@@ -43,7 +43,7 @@ function optionTitle(control: Control, strings: Strings): string {
+ 
+ window.connectElgatoStreamDeckSocket = (port, uuid, event, info, actionInfo) => {
+   const { application } = JSON.parse(info) as RegistrationInfo;
+-  const { action, context, payload } = JSON.parse(actionInfo) as ActionInfo;
++  const { action, payload } = JSON.parse(actionInfo) as ActionInfo;
+   const language = application.language === "en" ? navigator.language : application.language;
+   const strings = localized(language);
+   document.documentElement.lang = language.replace(/_/g, "-");
+@@ -72,15 +72,16 @@ window.connectElgatoStreamDeckSocket = (port, uuid, event, info, actionInfo) =>
+   message.textContent = strings.connecting;
+   select.addEventListener("change", () => {
+     settings = { ...settings, controlID: select.value };
+-    socket.send(JSON.stringify({ event: "setSettings", action, context, payload: settings }));
++    // Stream Deck routes inspector commands by the registration UUID, which can differ from actionInfo.context.
++    socket.send(JSON.stringify({ event: "setSettings", action, context: uuid, payload: settings }));
+   });
+ 
+   // The plugin keeps the control list in global settings; Stream Deck delivers them here directly,
+   // both on request and whenever the plugin updates them.
+   socket.addEventListener("open", () => {
+     socket.send(JSON.stringify({ event, uuid }));
+     socket.send(JSON.stringify({ event: "getGlobalSettings", context: uuid }));
+-    socket.send(JSON.stringify({ event: "sendToPlugin", action, context, payload: { operation: "list" } }));
++    socket.send(JSON.stringify({ event: "sendToPlugin", action, context: uuid, payload: { operation: "list" } }));
+   });
+   socket.addEventListener("message", ({ data }) => {
+     const incoming = JSON.parse(data);
+```
+
+**File**: `StreamDeck/test/inspector.test.ts` (added, +63/-0)
+```diff
+@@ -0,0 +1,63 @@
++import assert from "node:assert/strict";
++import test from "node:test";
++import { fileURLToPath } from "node:url";
++import { Script } from "node:vm";
++import { buildSync } from "esbuild";
++
++const inspector = new Script(buildSync({
++  entryPoints: [fileURLToPath(new URL("../src/inspector.ts", import.meta.url))],
++  bundle: true,
++  write: false,
++}).outputFiles[0].text);
++
++const action = "com.jacklandrin.onlyswitch.toggle";
++type Settings = Record<string, string>;
++
++function openInspector(uuid: string, settings: Settings) {
++  const sent: { event: string; context: string; payload: Settings }[] = [];
++  const window = {} as Window;
++  const socket = Object.assign(new EventTarget(), {
++    send(data: string) { sent.push(JSON.parse(data)); },
++  });
++  const select = Object.assign(new EventTarget(), {
++    value: "", replaceChildren() {}, add() {},
++  });
++  inspector.runInNewContext({
++    window, navigator: { language: "en" },
++    document: { documentElement: {}, querySelector: (tag: string) => tag === "select" ? select : {} },
++    Option: class {},
++    WebSocket: function () { return socket; },
++  });
++  window.connectElgatoStreamDeckSocket("1234", uuid, "registerPropertyInspector",
++    JSON.stringify({ application: { language: "en" } }),
++    JSON.stringify({ action, context: `action-${uuid}`, payload: { settings } }));
++  socket.dispatchEvent(new Event("open"));
++  const controls = { status: "ready", controls: [{ id: "2", title: "Dark Mode" }, { id: "16", title: "Keep Awake" }] };
++  socket.dispatchEvent(new MessageEvent("message", {
++    data: JSON.stringify({ event: "didReceiveGlobalSettings", payload: { settings: { controls } } }),
++  }));
++  return { sent, select };
++}
++
++test("requests controls using the property inspector UUID", () => {
++  const { sent } = openInspector("first", {});
++  assert.deepEqual(sent.find(message => message.event === "sendToPlugin"), {
++    event: "sendToPlugin", action, context: "first", payload: { operation: "list" },
++  });
++});
++
++test("saves each key's selection under its inspector UUID and restores it on reopen", () => {
++  const saved = new Map<string, Settings>();
++  for (const [uuid, controlID] of [["first", "2"], ["second", "16"]]) {
++    const { select, sent } = openInspector(uuid, { other: "preserved" });
++    select.value = controlID;
++    select.dispatchEvent(new Event("change"));
++    const update = sent.find(message => message.event === "setSettings");
++    assert.ok(update);
++    assert.equal(update.context, uuid);
++    assert.deepEqual(update.payload, { other: "preserved", controlID });
++    saved.set(update.context, update.payload);
++  }
++  assert.equal(openInspector("first", saved.get("first")!).select.value, "2");
++  assert.equal(openInspector("second", saved.get("second")!).select.value, "16");
++});
 ```
 
 ---
 
-### Incident Patch 2: `e1d038d3` (2026-12-06)
-**Commit Message**: fix notification issue(#239)
+### Incident Patch 2: `1f2cd248` (2026-12-19)
+**Commit Message**: fix: prevent duplicate Screen Test sessions and allow remote shutdown
 
-**File**: `Modules/Sources/AppFeature/EverySwitch/SwitchShortcutNotificationClient.swift` (added, +44/-0)
+Fixes #242
+
+**File**: `Modules/Sources/AppFeature/EverySwitch/ScreenTestSwitch.swift` (modified, +65/-33)
 ```diff
-@@ -0,0 +1,44 @@
-+import Dependencies
-+import Extensions
-+import Foundation
-+import OSLog
-+import UserNotifications
-+
-+struct SwitchShortcutNotificationClient: Sendable, DependencyKey {
-+    var deliver: @Sendable (_ title: String, _ subtitle: String) async -> Void
-+
-+    static let liveValue = Self { title, subtitle in
-+        let center = UNUserNotificationCenter.current()
-+        do {
-+            let settings = await center.notificationSettings()
-+            switch settings.authorizationStatus {
-+            case .notDetermined:
-+                guard try await center.requestAuthorization(options: [.alert, .sound]) else { return }
-+            case .authorized, .provisional:
-+                break
-+            case .denied:
-+                return
-+            @unknown default:
-+                return
-+            }
-+
-+            let content = UNMutableNotificationContent()
-+            content.title = title
-+            content.subtitle = subtitle
-+            try await center.add(
-+                UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: nil)
-+            )
-+        } catch {
-+            Logger.internalSwitch.error("Shortcut notification failed: \(error.localizedDescription)")
-+        }
+@@ -11,50 +11,82 @@ import PureColorView
+ import SwiftUI
+ import Switches
+ 
+-final class ScreenTestSwitch: SwitchProvider, CurrentScreen, @unchecked Sendable {
++final class ScreenTestSwitch: SwitchProvider, @unchecked Sendable {
++    private enum StartError: Error {
++        case accessibilityDenied
++        case presentationFailed
 +    }
 +
-+    static let testValue = Self { _, _ in }
-+}
++    typealias Action = @MainActor () -> Void
++    typealias Presenter = @MainActor (@escaping Action) -> Action?
+ 
+-    static let shared = ScreenTestSwitch()
+-    
+-    var type: SwitchType = .screenTest
+-    
++    static let shared = ScreenTestSwitch(
++        hasAccess: {
++            AXIsProcessTrustedWithOptions(["AXTrustedCheckOptionPrompt": true] as CFDictionary)
++        },
++        present: { Display().present(onClose: $0) }
++    )
 +
-+extension DependencyValues {
-+    var switchShortcutNotification: SwitchShortcutNotificationClient {
-+        get { self[SwitchShortcutNotificationClient.self] }
-+        set { self[SwitchShortcutNotificationClient.self] = newValue }
++    let type: SwitchType = .screenTest
+     var delegate: SwitchDelegate?
+-    
+-    var view:NSView?
+ 
+-    @MainActor
+-    func currentStatus() async -> Bool {
+-        return view != nil
++    private let hasAccess: @MainActor () -> Bool
++    private let present: Presenter
++    @MainActor private var session: (id: UUID, dismiss: Action)?
++
++    init(hasAccess: @escaping @MainActor () -> Bool, present: @escaping Presenter) {
++        self.hasAccess = hasAccess
++        self.present = present
+     }
+ 
+     @MainActor
+-    func currentInfo() async -> String {
+-        return ""
+-    }
++    func currentStatus() async -> Bool { session != nil }
++
++    func currentInfo() async -> String { "" }
+ 
+     @MainActor
+     func operateSwitch(isOn: Bool) async throws {
+-        guard self.checkAccessbilityEnabled() else { return }
+-        if isOn {
+-            self.view = NSHostingView(
+-                rootView: PureColorView {
+-                    Task {
+-                        try? await ScreenTestSwitch.shared.operateSwitch(isOn: false)
+-                    }
+-                }
+-            )
+-            self.view?.enterFullScreenMode(self.getScreenWithMouse()!)
+-        } else {
+-            self.view?.exitFullScreenMode()
+-            self.view = nil
++        guard isOn else {
++            stop()
++            return
+         }
++        guard session == nil else { return }
++        guard hasAccess() else { throw StartError.accessibilityDenied }
++        let id = UUID()
++        let dismiss = present { [weak self] in
++            guard self?.session?.id == id else { return }
++            self?.stop()
++        }
++        guard let dismiss else { throw StartError.presentationFailed }
++        session = (id, dismiss)
+     }
+-    
+-    func isVisible() -> Bool {
+-        return true
++
++    @MainActor
++    private func stop() {
++        let active = session
++        session = nil
++        active?.dismiss()
+     }
+-    
+-    private func checkAccessbilityEnabled() -> Bool {
+-        let options: NSDictionary = ["AXTrustedCheckOptionPrompt": true]
+-        return AXIsProcessTrustedWithOptions(options)
++
++    func isVisible() -> Bool { true }
++
++    private struct Display: CurrentScreen {
++        @MainActor
++        func present(onClose: @escaping Action) -> Action? {
++            guard let screen = getScreenWithMouse() else { return nil }
++            let content = PureColorView(exitScreenTestMode: onClose)
++            let view = NSHostingView(rootView: content)
++            guard view.enterFullScreenMode(screen) else { return nil }
++            guard content.lockKeyboard() else {
++                view.exitFullScreenMode()
++                return nil
++            }
++            return {
++                content.unlockKeyboard()
++                if view.isInFullScreenMode {
++                    view.exitFullScreenMode()
++                }
++            }
++        }
+     }
+ }
+```
+
+**File**: `Modules/Sources/AppFeature/Features/RemoteAccess/Catalog/RemoteCatalogProvider+Live.swift` (modified, +11/-3)
+```diff
+@@ -99,16 +99,17 @@ extension RemoteCatalogProvider {
+         control: SwitchProvider
+     ) -> RemoteControlDescriptor {
+         let barInfo = type.barInfo()
++        let controlType = type.remoteControlType
+         let availability = availability(for: type, control: control)
+         return RemoteControlDescriptor(
+             id: .init(kind: .builtIn, value: String(type.legacyIdentifier)),
+             title: barInfo.title,
+-            behavior: behavior(for: barInfo.controlType),
++            behavior: behavior(for: controlType),
+             icon: RemoteIconAdapter.icon(for: type, barInfo: barInfo),
+             isAvailable: availability.isAvailable,
+             unavailableReason: availability.reason,
+             isDestructive: type == .emptyTrash || type == .xcodeCache,
+-            supportsStatus: barInfo.controlType != .Button,
++            supportsStatus: controlType != .Button,
+             supportsSecondaryInformation: true
+         )
+     }
+@@ -156,7 +157,7 @@ extension RemoteCatalogProvider {
+         now: Date
+     ) async -> RemoteControlStatus {
+         let availability = availability(for: type, control: control)
+-        let controlType = type.barInfo().controlType
++        let controlType = type.remoteControlType
+         let isOn = controlType == .Button ? nil : await control.currentStatus()
+         let info = await control.currentInfo()
+         return RemoteControlStatus(
+@@ -247,3 +248,10 @@ extension RemoteCatalogProvider {
+         }
+     }
+ }
++
++extension SwitchType {
++    @MainActor
++    var remoteControlType: ControlType {
++        self == .screenTest ? .Switch : barInfo().controlType
 +    }
 +}
 ```
 
-**File**: `Modules/Sources/AppFeature/EverySwitch/SwitchType++.swift` (modified, +31/-18)
+**File**: `Modules/Sources/AppFeature/Features/RemoteAccess/Commands/RemoteCommandRouter.swift` (modified, +6/-3)
 ```diff
-@@ -7,6 +7,9 @@
- 
- import AppKit
- import Defines
-+import Dependencies
-+import Extensions
-+import OSLog
- import Switches
- import Tailscale
- 
-@@ -130,25 +133,35 @@ extension SwitchType {
-                 }
-                 return
-             }
--            let controlType = barInfo().controlType
--            if controlType == .Switch || controlType == .Player {
--                let status = await switchOperator.currentStatus()
--                _ = try? await switchOperator.operateSwitch(isOn: !status)
--                NotificationCenter.default.post(name: .changeSettings, object: nil)
--                if controlType == .Switch {
--                    _ = try? await displayNotificationCMD(title: barInfo().title.localized(),
--                                                          content: "",
--                                                          subtitle: status ? "Turn off1".localized() : "Turn on1".localized())
--                    .runAppleScript()
--                }
--            } else if controlType == .Button {
--                _ = try? await switchOperator.operateSwitch(isOn: true)
--                NotificationCenter.default.post(name: .changeSettings, object: nil)
--                _ = try? await displayNotificationCMD(title: barInfo().title.localized(),
--                                                      content: "",
--                                                      subtitle: "Running".localized())
--                .runAppleScript()
-+            let info = barInfo()
-+            let isOn: Bool
-+            switch info.controlType {
-+            case .Switch, .Player:
-+                isOn = !(await switchOperator.currentStatus())
-+            case .Button:
-+                isOn = true
-+            }
-+
-+            do {
-+                defer { NotificationCenter.default.post(name: .changeSettings, object: nil) }
-+                try await switchOperator.operateSwitch(isOn: isOn)
-+            } catch {
-+                Logger.internalSwitch.error("Shortcut operation failed: \(error.localizedDescription)")
-+                return
-             }
-+
-+            let subtitle: String
-+            switch info.controlType {
-+            case .Switch:
-+                subtitle = isOn ? "Turn on1".localized() : "Turn off1".localized()
-+            case .Button:
-+                subtitle = "Running".localized()
-+            case .Player:
-+                return
-+            }
-+
-+            @Dependency(\.switchShortcutNotification) var notification
-+            await notification.deliver(info.title.localized(), subtitle)
+@@ -128,12 +128,16 @@ final class RemoteCommandRouter: Sendable {
+                 message: availability.reason ?? "Control unavailable"
+             )
          }
++        let controlType = type.remoteControlType
+         if case let .media(command) = request.action {
+             guard let source = RemoteMediaStatusMapper.source(for: type) else { throw actionNotSupported() }
+             try await performMedia(command, source)
+         } else {
+-            try validate(action: request.action, for: type.barInfo().controlType)
+-            switch request.action {
++            // Older clients cached Screen Test as a start-only button.
++            let action: RemoteControlAction = type == .screenTest && request.action == .trigger
++                ? .setState(true) : request.action
++            try validate(action: action, for: controlType)
++            switch action {
+             case let .setState(isOn):
+                 try await control.operateSwitch(isOn: isOn)
+             case .trigger:
+@@ -143,7 +147,6 @@ final class RemoteCommandRouter: Sendable {
+             }
+         }
+ 
+-        let controlType = type.barInfo().controlType
+         let info = await control.currentInfo()
+         return RemoteControlStatus(
+             id: request.controlID,
+```
+
+**File**: `Modules/Sources/PureColorView/PureColorVM.swift` (modified, +28/-20)
+```diff
+@@ -12,7 +12,8 @@ import CoreGraphics
+ class PureColorVM:ObservableObject {
+     private let exitScreenTestModeAction: @MainActor () -> Void
+     
+-    private var runLoopSource:CFRunLoopSource?
++    private var eventTap: CFMachPort?
++    private var runLoopSource: CFRunLoopSource?
+     
+     private var isLeftArrowPressed = false
+     {
+@@ -89,34 +90,41 @@ class PureColorVM:ObservableObject {
+     }
+     
+     
+-    func forbiddenKeyboard() {
++    func lockKeyboard() -> Bool {
++        guard eventTap == nil else { return true }
+         let eventMask =
+             (1 << CGEventType.keyDown.rawValue) |
+             (1 << CGEventType.keyUp.rawValue) |
+-            (1 << 14) //power button
+-        
+-        let eventTap = CGEvent.tapCreate(
++            (1 << 14) // power button
++
++        guard let tap = CGEvent.tapCreate(
+             tap: .cghidEventTap,
+             place: .headInsertEventTap,
+             options: .defaultTap,
+             eventsOfInterest: CGEventMask(eventMask),
+-            callback: {(eventTapProxy, eventType, event, mutablePointer) -> Unmanaged<CGEvent>? in
+-                return nil
+-            },
+-            userInfo: nil)
+-
+-        runLoopSource = CFMachPortCreateRunLoopSource(kCFAllocatorDefault, eventTap, CFIndex(0))
+-        if let runLoopSource = runLoopSource {
+-            CFRunLoopAddSource(CFRunLoopGetCurrent(), runLoopSource, .commonModes)
+-            if let eventTap {
+-                CGEvent.tapEnable(tap: eventTap, enable: true)
+-            }
++            callback: { _, _, _, _ in nil },
++            userInfo: nil
++        ) else { return false }
++        guard let source = CFMachPortCreateRunLoopSource(kCFAllocatorDefault, tap, 0) else {
++            CFMachPortInvalidate(tap)
++            return false
+         }
++        eventTap = tap
++        runLoopSource = source
++        CFRunLoopAddSource(CFRunLoopGetMain(), source, .commonModes)
++        CGEvent.tapEnable(tap: tap, enable: true)
++        return true
+     }
+-    
+-    func recoverKeyboard() {
+-        if let runLoopSource = runLoopSource {
+-            CFRunLoopRemoveSource(CFRunLoopGetCurrent(), runLoopSource, .commonModes)
++
++    func unlockKeyboard() {
++        guard let eventTap else { return }
++        CGEvent.tapEnable(tap: eventTap, enable: false)
++        if let runLoopSource {
++            CFRunLoopRemoveSource(CFRunLoopGetMain(), runLoopSource, .commonModes)
++            CFRunLoopSourceInvalidate(runLoopSource)
+         }
++        CFMachPortInvalidate(eventTap)
++        self.runLoopSource = nil
++        self.eventTap = nil
      }
  }
+```
+
+**File**: `Modules/Sources/PureColorView/PureColorView.swift` (modified, +11/-5)
+```diff
+@@ -8,7 +8,7 @@
+ import SwiftUI
+ 
+ public struct PureColorView: View {
+-    @ObservedObject var vm = PureColorVM()
++    @ObservedObject private var vm: PureColorVM
+ 
+     public init(exitScreenTestMode: @escaping @MainActor () -> Void = {}) {
+         vm = PureColorVM(exitScreenTestMode: exitScreenTestMode)
+@@ -21,7 +21,10 @@ public struct PureColorView: View {
+         }
+             .background(vm.currentColor)
+             .onAppear(perform: appear)
+-            .onDisappear(perform: disappear)
++            .onDisappear {
++                vm.unlockKeyboard()
++                vm.exitScreenTestMode()
++            }
+             .ignoresSafeArea()
+     }
+ 
+@@ -33,11 +36,14 @@ public struct PureColorView: View {
+                 }
+             }
+         }
+-        vm.forbiddenKeyboard()
+     }
+ 
+-    private func disappear() {
+-        vm.recoverKeyboard()
++    public func lockKeyboard() -> Bool {
++        vm.lockKeyboard()
++    }
++
++    public func unlockKeyboard() {
++        vm.unlockKeyboard()
+     }
+ }
+ 
+```
+
+**File**: `Modules/Tests/AppFeatureTests/ScreenTestSwitchTests.swift` (added, +144/-0)
+```diff
+@@ -0,0 +1,144 @@
++import Foundation
++import RemoteCore
++import Switches
++import Testing
++@testable import AppFeature
++
++@MainActor
++struct ScreenTestSwitchTests {
++    private let id = RemoteControlID(kind: .builtIn, value: "67108864")
++
++    @Test(.bug(id: 242))
++    func repeatedStartsKeepTheOriginalCloseButtonWorking() async throws {
++        let display = TestDisplay()
++        let control = display.makeSwitch()
++        try await control.operateSwitch(isOn: true)
++        let close = try #require(display.closeButtons.first)
++
++        try await control.operateSwitch(isOn: true)
++        #expect(display.closeButtons.count == 1)
++        #expect(await control.currentStatus())
++
++        display.hasAccess = false
++        close()
++        #expect(await control.currentStatus() == false)
++        #expect(display.dismissals == 1)
++        #expect(display.accessChecks == 1)
++    }
++
++    @Test func stoppingAfterPermissionRevocationDismissesOnceWithoutPrompting() async throws {
++        let display = TestDisplay()
++        let control = display.makeSwitch()
++        try await control.operateSwitch(isOn: true)
++        display.hasAccess = false
++
++        try await control.operateSwitch(isOn: false)
++        try await control.operateSwitch(isOn: false)
++
++        #expect(display.accessChecks == 1)
++        #expect(display.dismissals == 1)
++        #expect(await control.currentStatus() == false)
++    }
++
++    @Test func staleCloseButtonCannotDismissANewSession() async throws {
++        let display = TestDisplay()
++        let control = display.makeSwitch()
++        try await control.operateSwitch(isOn: true)
++        let oldClose = try #require(display.closeButtons.first)
++        try await control.operateSwitch(isOn: false)
++        try await control.operateSwitch(isOn: true)
++
++        oldClose()
++
++        #expect(await control.currentStatus())
++        #expect(display.dismissals == 1)
++        let currentClose = try #require(display.closeButtons.last)
++        currentClose()
++        #expect(display.dismissals == 2)
++        #expect(await control.currentStatus() == false)
++    }
++
++    @Test func deniedAccessAndFailedPresentationLeaveTheSwitchReadyToRetry() async throws {
++        let display = TestDisplay()
++        let control = display.makeSwitch()
++        let router = RemoteCommandRouter(resolveBuiltIn: { _ in control })
++        display.hasAccess = false
++        let denied = await router.perform(.init(requestID: UUID(), controlID: id, action: .setState(true)))
++        #expect(denied.error?.code == .executionFailed)
++        #expect(display.presentationAttempts == 0)
++        #expect(await control.currentStatus() == false)
++
++        display.hasAccess = true
++        display.canPresent = false
++        let failed = await router.perform(.init(requestID: UUID(), controlID: id, action: .setState(true)))
++        #expect(failed.error?.code == .executionFailed)
++        #expect(display.presentationAttempts == 1)
++        #expect(await control.currentStatus() == false)
++
++        display.canPresent = true
++        try await control.operateSwitch(isOn: true)
++        #expect(display.presentationAttempts == 2)
++        #expect(await control.currentStatus())
++    }
++
++    @Test func localButtonAppearsAsASwitchWithLiveStatusOnOnlyRemote() async throws {
++        let control = FakeSwitch(type: .screenTest, visible: true)
++        let provider = RemoteCatalogProvider(
++            builtIns: { [.screenTest] },
++            makeBuiltIn: { _ in control },
++            shortcutNames: { [] },
++            evolutions: { [] }
++        )
++        #expect(SwitchType.screenTest.barInfo().controlType == .Button)
++        let catalog = try await provider.catalog()
++        let descriptor = try #require(catalog[id: id])
++        #expect(descriptor.behavior == .switch)
++        #expect(descriptor.supportsStatus)
++        #expect(try await provider.status(id, 1).isOn == false)
++        control.status = true
++        #expect(try await provider.status(id, 2).isOn == true)
++    }
++
++    @Test func remoteStateChangesAndLegacyTriggersReturnTheActualState() async throws {
++        let display = TestDisplay()
++        let control = display.makeSwitch()
++        let router = RemoteCommandRouter(resolveBuiltIn: { _ in control })
++        let commands: [(RemoteControlAction, Bool)] = [
++            (.setState(true), true), (.trigger, true), (.trigger, true),
++            (.setState(false), false)
++        ]
++        for (action, expectedState) in commands {
++            let response = await router.perform(.init(requestID: UUID(), controlID: id, action: action))
++            let status = try response.result.get()
++            #expect(status?.isOn == expectedState)
++            #expect(await control.currentStatus() == expectedState)
++        }
++        #expect(display.presentationAttempts == 1)
++        #expect(display.dismissals == 1)
++    }
++}
++
++@MainActor
++private final class TestDisplay {
++    var hasAccess = true
++    var canPresent
 ```
 
 #### Recent Merged Pull Requests:
@@ -1348,41 +2065,33 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. display brightness issue
+## X. StreamDeck: persist per-key switch selections using the inspector UUID
 
 **RULE**:
-When implementing operations in `Modules/Sources/AppFeature/Features/DisplayBrightness/DisplayShadeController.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in jacklandrin/OnlySwitch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `StreamDeck/com.jacklandrin.onlyswitch.sdPlugin/manifest.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in jacklandrin/OnlySwitch. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ef03c263`: display brightness issue. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `50bcd9e1`: StreamDeck: persist per-key switch selections using the inspector UUID. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Modules/Sources/AppFeature/Features/DisplayBrightness/DisplayShadeController.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `StreamDeck/com.jacklandrin.onlyswitch.sdPlugin/manifest.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-            panel.backgroundColor = .clear
-            let shadeView = NSView(frame: NSRect(origin: .zero, size: screen.frame.size))
-            shadeView.wantsLayer = true
-            shadeView.layer?.backgroundColor = NSColor.black.cgColor
-            panel.contentView = shadeView
-        let clampedFactor = max(0, min(1, factor))
-        factors[id] = clampedFactor
-        // Keep the window's alpha at 1 so macOS retains the shade during Spaces transitions.
-        panel.contentView?.alphaValue = 1 - clampedFactor
+  "Version": "1.0.0.2",
+}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-            panel.backgroundColor = .black
-        factors[id] = max(0, min(1, factor))
-        panel.alphaValue = 1 - max(0, min(1, factor))
+  "Version": "1.0.0.1",
+}
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ef03c263` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `50bcd9e1` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

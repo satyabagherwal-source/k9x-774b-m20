@@ -20785,3 +20785,8 @@ Every entry in this ledger must capture:
 | `learn-github-rdflib-rdflib` | `https://github.com/RDFLib/rdflib` | `6786578f` | Multi-dimensional audit evidence | 2026-12-21T13:00:07.255Z |
 | `learn-github-tableproapp-tablepro` | `https://github.com/TableProApp/TablePro` | `9929fc96` | Multi-dimensional audit evidence | 2026-12-21T13:00:10.675Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `2028d90c` | Multi-dimensional audit evidence | 2026-12-21T13:16:25.792Z |
+| `learn-huggingface-unsloth-deepseek-v4-1-flash-1214-gguf` | `https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-21T13:41:41.087Z |
+| `learn-github-fallow-rs-fallow` | `https://github.com/fallow-rs/fallow` | `10840642` | Multi-dimensional audit evidence | 2026-12-21T13:41:43.741Z |
+| `learn-github-jacklandrin-onlyswitch` | `https://github.com/jacklandrin/OnlySwitch` | `ea87aa0c` | Multi-dimensional audit evidence | 2026-12-21T13:41:51.033Z |
+| `learn-github-karmada-io-karmada` | `https://github.com/karmada-io/karmada` | `d016dff9` | Multi-dimensional audit evidence | 2026-12-21T13:41:54.253Z |
+| `learn-github-sfu-db-connector-x` | `https://github.com/sfu-db/connector-x` | `f9edf33d` | Multi-dimensional audit evidence | 2026-12-21T13:41:55.735Z |

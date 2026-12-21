@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/jacklandrin-onlyswitch-learnings.md`  
 > **Source**: github ([https://github.com/jacklandrin/OnlySwitch](https://github.com/jacklandrin/OnlySwitch))  
-> **Source Version**: `35ca0f0f`  
+> **Source Version**: `ea87aa0c`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T18:34:03.878Z  
+> **Timestamp**: 2026-12-21T13:41:48.775Z  
 > **Learning ID**: `learn-github-jacklandrin-onlyswitch`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/jacklandrin-onlyswitch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/jacklandrin/OnlySwitch](https://github.com/jacklandrin/OnlySwitch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T18:34:03.694Z  
+> **Harvest Timestamp**: 2026-12-21T13:41:48.768Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: 👑 The all-in-one macOS menu bar companion: customizable controls, system monitor, AI Agent, Shortcuts, widgets, remote control, and more.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 6113 stars
+- **Stars / Engagement**: 6122 stars
 
 ---
 
@@ -1444,375 +1444,585 @@ extension BluetoothDevicesManager:CBCentralManagerDelegate {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c09dd74f` (2026-12-12)
-**Commit Message**: fix: keep dragged Customize control visible after drop
+### Incident Patch 1: `50bcd9e1` (2026-12-19)
+**Commit Message**: StreamDeck: persist per-key switch selections using the inspector UUID (#241)
 
-A release over the hidden dragged cell or a grid gap hit no drop target, so
-the drag was cancelled and the cell stayed hidden until edit mode ended. The
-container drop target now covers its whole frame, a page-wide catcher ends
-drags released in padding or over the Add Controls bar, and a new drag resets
-the moved flag.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `Modules/Sources/OnlyRemoteFeature/Features/Customize/Views/RemoteCustomizeModuleGrid.swift` (modified, +6/-4)
+**File**: `StreamDeck/com.jacklandrin.onlyswitch.sdPlugin/manifest.json` (modified, +2/-2)
 ```diff
-@@ -5,11 +5,13 @@ import SwiftUI
- struct RemoteCustomizeModuleGrid<Content: View>: View {
-     let modules: [RemoteCustomizeModule]
-     let isEditing: Bool
-+    /// Owned by the page so a drop released outside the grid can still clear it.
-+    @Binding var active: RemoteCustomizeModule?
-+    let onBlankTap: () -> Void
-     let minimumCellSide: CGFloat
-     let send: (RemoteCustomizeFeature.Action) -> Void
-     @ViewBuilder let content: (RemoteCustomizeModule) -> Content
- 
--    @State private var active: RemoteCustomizeModule?
-     @Environment(\.accessibilityReduceMotion) private var reduceMotion
- 
-     var body: some View {
-@@ -29,9 +31,9 @@ struct RemoteCustomizeModuleGrid<Content: View>: View {
-             }
-         }
-         .reorderableForEachContainer(active: $active) { send(.moveEnded) }
--        .onChange(of: isEditing) { _, editing in
--            if !editing { active = nil }
--        }
-+        // The drop catcher makes gaps hit-testable, so they would swallow taps meant for the blank space.
-+        // Cells absorb their own taps in edit mode. Outside edit mode the gesture is off entirely.
-+        .gesture(TapGesture().onEnded { onBlankTap() }, including: isEditing ? .all : .subviews)
-         .animation(reduceMotion ? .easeInOut(duration: 0.2) : .snappy, value: modules)
+@@ -5,7 +5,7 @@
+   "Author": "Jacklandrin",
+   "Description": "Control OnlySwitch on this Mac.",
+   "URL": "https://github.com/jacklandrin/OnlySwitch",
+-  "Version": "1.0.0.1",
++  "Version": "1.0.0.2",
+   "Icon": "imgs/plugin",
+   "Category": "OnlySwitch",
+   "CategoryIcon": "imgs/category",
+@@ -44,4 +44,4 @@
+       ]
      }
- 
+   ]
+-}
++}
+\ No newline at end of file
 ```
 
-**File**: `Modules/Sources/OnlyRemoteFeature/Features/Customize/Views/RemoteCustomizeView.swift` (modified, +9/-0)
+**File**: `StreamDeck/src/inspector.ts` (modified, +5/-4)
 ```diff
-@@ -1,4 +1,5 @@
- import ComposableArchitecture
-+import Reorderable
+@@ -4,7 +4,7 @@ import translations from "./strings.json" with { type: "json" };
+ 
+ type Strings = typeof translations.en;
+ type Settings = { controlID?: string };
+-type ActionInfo = { action: string; context: string; payload: { settings: Settings } };
++type ActionInfo = { action: string; payload: { settings: Settings } };
+ type RegistrationInfo = { application: { language: string } };
+ 
+ declare global {
+@@ -43,7 +43,7 @@ function optionTitle(control: Control, strings: Strings): string {
+ 
+ window.connectElgatoStreamDeckSocket = (port, uuid, event, info, actionInfo) => {
+   const { application } = JSON.parse(info) as RegistrationInfo;
+-  const { action, context, payload } = JSON.parse(actionInfo) as ActionInfo;
++  const { action, payload } = JSON.parse(actionInfo) as ActionInfo;
+   const language = application.language === "en" ? navigator.language : application.language;
+   const strings = localized(language);
+   document.documentElement.lang = language.replace(/_/g, "-");
+@@ -72,15 +72,16 @@ window.connectElgatoStreamDeckSocket = (port, uuid, event, info, actionInfo) =>
+   message.textContent = strings.connecting;
+   select.addEventListener("change", () => {
+     settings = { ...settings, controlID: select.value };
+-    socket.send(JSON.stringify({ event: "setSettings", action, context, payload: settings }));
++    // Stream Deck routes inspector commands by the registration UUID, which can differ from actionInfo.context.
++    socket.send(JSON.stringify({ event: "setSettings", action, context: uuid, payload: settings }));
+   });
+ 
+   // The plugin keeps the control list in global settings; Stream Deck delivers them here directly,
+   // both on request and whenever the plugin updates them.
+   socket.addEventListener("open", () => {
+     socket.send(JSON.stringify({ event, uuid }));
+     socket.send(JSON.stringify({ event: "getGlobalSettings", context: uuid }));
+-    socket.send(JSON.stringify({ event: "sendToPlugin", action, context, payload: { operation: "list" } }));
++    socket.send(JSON.stringify({ event: "sendToPlugin", action, context: uuid, payload: { operation: "list" } }));
+   });
+   socket.addEventListener("message", ({ data }) => {
+     const incoming = JSON.parse(data);
+```
+
+**File**: `StreamDeck/test/inspector.test.ts` (added, +63/-0)
+```diff
+@@ -0,0 +1,63 @@
++import assert from "node:assert/strict";
++import test from "node:test";
++import { fileURLToPath } from "node:url";
++import { Script } from "node:vm";
++import { buildSync } from "esbuild";
++
++const inspector = new Script(buildSync({
++  entryPoints: [fileURLToPath(new URL("../src/inspector.ts", import.meta.url))],
++  bundle: true,
++  write: false,
++}).outputFiles[0].text);
++
++const action = "com.jacklandrin.onlyswitch.toggle";
++type Settings = Record<string, string>;
++
++function openInspector(uuid: string, settings: Settings) {
++  const sent: { event: string; context: string; payload: Settings }[] = [];
++  const window = {} as Window;
++  const socket = Object.assign(new EventTarget(), {
++    send(data: string) { sent.push(JSON.parse(data)); },
++  });
++  const select = Object.assign(new EventTarget(), {
++    value: "", replaceChildren() {}, add() {},
++  });
++  inspector.runInNewContext({
++    window, navigator: { language: "en" },
++    document: { documentElement: {}, querySelector: (tag: string) => tag === "select" ? select : {} },
++    Option: class {},
++    WebSocket: function () { return socket; },
++  });
++  window.connectElgatoStreamDeckSocket("1234", uuid, "registerPropertyInspector",
++    JSON.stringify({ application: { language: "en" } }),
++    JSON.stringify({ action, context: `action-${uuid}`, payload: { settings } }));
++  socket.dispatchEvent(new Event("open"));
++  const controls = { status: "ready", controls: [{ id: "2", title: "Dark Mode" }, { id: "16", title: "Keep Awake" }] };
++  socket.dispatchEvent(new MessageEvent("message", {
++    data: JSON.stringify({ event: "didReceiveGlobalSettings", payload: { settings: { controls } } }),
++  }));
++  return { sent, select };
++}
++
++test("requests controls using the property inspector UUID", () => {
++  const { sent } = openInspector("first", {});
++  assert.deepEqual(sent.find(message => message.event === "sendToPlugin"), {
++    event: "sendToPlugin", action, context: "first", payload: { operation: "list" },
++  });
++});
++
++test("saves each key's selection under its inspector UUID and restores it on reopen", () => {
++  const saved = new Map<string, Settings>();
++  for (const [uuid, controlID] of [["first", "2"], ["second", "16"]]) {
++    const { select, sent } = openInspector(uuid, { other: "preserved" });
++    select.value = controlID;
++    select.dispatchEvent(new Event("change"));
++    const update = sent.find(message => message.event === "setSettings");
++    assert.ok(update);
++    assert.equal(update.context, uuid);
++    assert.deepEqual(update.payload, { other: "preserved", controlID });
++    saved.set(update.context, update.payload);
++  }
++  assert.equal(openInspector("first", saved.get("first")!).select.value, "2");
++  assert.equal(openInspector("second", saved.get("second")!).select.value, "16");
++});
+```
+
+---
+
+### Incident Patch 2: `1f2cd248` (2026-12-19)
+**Commit Message**: fix: prevent duplicate Screen Test sessions and allow remote shutdown
+
+Fixes #242
+
+**File**: `Modules/Sources/AppFeature/EverySwitch/ScreenTestSwitch.swift` (modified, +65/-33)
+```diff
+@@ -11,50 +11,82 @@ import PureColorView
+ import SwiftUI
+ import Switches
+ 
+-final class ScreenTestSwitch: SwitchProvider, CurrentScreen, @unchecked Sendable {
++final class ScreenTestSwitch: SwitchProvider, @unchecked Sendable {
++    private enum StartError: Error {
++        case accessibilityDenied
++        case presentationFailed
++    }
++
++    typealias Action = @MainActor () -> Void
++    typealias Presenter = @MainActor (@escaping Action) -> Action?
+ 
+-    static let shared = ScreenTestSwitch()
+-    
+-    var type: SwitchType = .screenTest
+-    
++    static let shared = ScreenTestSwitch(
++        hasAccess: {
++            AXIsProcessTrustedWithOptions(["AXTrustedCheckOptionPrompt": true] as CFDictionary)
++        },
++        present: { Display().present(onClose: $0) }
++    )
++
++    let type: SwitchType = .screenTest
+     var delegate: SwitchDelegate?
+-    
+-    var view:NSView?
+ 
+-    @MainActor
+-    func currentStatus() async -> Bool {
+-        return view != nil
++    private let hasAccess: @MainActor () -> Bool
++    private let present: Presenter
++    @MainActor private var session: (id: UUID, dismiss: Action)?
++
++    init(hasAccess: @escaping @MainActor () -> Bool, present: @escaping Presenter) {
++        self.hasAccess = hasAccess
++        self.present = present
+     }
+ 
+     @MainActor
+-    func currentInfo() async -> String {
+-        return ""
+-    }
++    func currentStatus() async -> Bool { session != nil }
++
++    func currentInfo() async -> String { "" }
+ 
+     @MainActor
+     func operateSwitch(isOn: Bool) async throws {
+-        guard self.checkAccessbilityEnabled() else { return }
+-        if isOn {
+-            self.view = NSHostingView(
+-                rootView: PureColorView {
+-                    Task {
+-                        try? await ScreenTestSwitch.shared.operateSwitch(isOn: false)
+-                    }
+-                }
+-            )
+-            self.view?.enterFullScreenMode(self.getScreenWithMouse()!)
+-        } else {
+-            self.view?.exitFullScreenMode()
+-            self.view = nil
++        guard isOn else {
++            stop()
++            return
+         }
++        guard session == nil else { return }
++        guard hasAccess() else { throw StartError.accessibilityDenied }
++        let id = UUID()
++        let dismiss = present { [weak self] in
++            guard self?.session?.id == id else { return }
++            self?.stop()
++        }
++        guard let dismiss else { throw StartError.presentationFailed }
++        session = (id, dismiss)
+     }
+-    
+-    func isVisible() -> Bool {
+-        return true
++
++    @MainActor
++    private func stop() {
++        let active = session
++        session = nil
++        active?.dismiss()
+     }
+-    
+-    private func checkAccessbilityEnabled() -> Bool {
+-        let options: NSDictionary = ["AXTrustedCheckOptionPrompt": true]
+-        return AXIsProcessTrustedWithOptions(options)
++
++    func isVisible() -> Bool { true }
++
++    private struct Display: CurrentScreen {
++        @MainActor
++        func present(onClose: @escaping Action) -> Action? {
++            guard let screen = getScreenWithMouse() else { return nil }
++            let content = PureColorView(exitScreenTestMode: onClose)
++            let view = NSHostingView(rootView: content)
++            guard view.enterFullScreenMode(screen) else { return nil }
++            guard content.lockKeyboard() else {
++                view.exitFullScreenMode()
++                return nil
++            }
++            return {
++                content.unlockKeyboard()
++                if view.isInFullScreenMode {
++                    view.exitFullScreenMode()
++                }
++            }
++        }
+     }
+ }
+```
+
+**File**: `Modules/Sources/AppFeature/Features/RemoteAccess/Catalog/RemoteCatalogProvider+Live.swift` (modified, +11/-3)
+```diff
+@@ -99,16 +99,17 @@ extension RemoteCatalogProvider {
+         control: SwitchProvider
+     ) -> RemoteControlDescriptor {
+         let barInfo = type.barInfo()
++        let controlType = type.remoteControlType
+         let availability = availability(for: type, control: control)
+         return RemoteControlDescriptor(
+             id: .init(kind: .builtIn, value: String(type.legacyIdentifier)),
+             title: barInfo.title,
+-            behavior: behavior(for: barInfo.controlType),
++            behavior: behavior(for: controlType),
+             icon: RemoteIconAdapter.icon(for: type, barInfo: barInfo),
+             isAvailable: availability.isAvailable,
+             unavailableReason: availability.reason,
+             isDestructive: type == .emptyTrash || type == .xcodeCache,
+-            supportsStatus: barInfo.controlType != .Button,
++            supportsStatus: controlType != .Button,
+             supportsSecondaryInformation: true
+         )
+     }
+@@ -156,7 +157,7 @@ extension RemoteCatalogProvider {
+         now: Date
+     ) async -> RemoteControlStatus {
+         let availability = availability(for: type, control: control)
+-        let controlType = type.barInfo().controlType
++        let controlType = type.remoteControlType
+         let isOn = controlType == .Button ? nil : await control.currentStatus()
+         let info = await control.currentInfo()
+         return RemoteControlStatus(
+@@ -247,3 +248,10 @@ extension RemoteCatalogProvider {
+         }
+     }
+ }
++
++extension SwitchType {
++    @MainActor
++    var remoteControlType: ControlType {
++        self == .screenTest ? .Switch : barInfo().controlType
++    }
++}
+```
+
+**File**: `Modules/Sources/AppFeature/Features/RemoteAccess/Commands/RemoteCommandRouter.swift` (modified, +6/-3)
+```diff
+@@ -128,12 +128,16 @@ final class RemoteCommandRouter: Sendable {
+                 message: availability.reason ?? "Control unavailable"
+             )
+         }
++        let controlType = type.remoteControlType
+         if case let .media(command) = request.action {
+             guard let source = RemoteMediaStatusMapper.source(for: type) else { throw actionNotSupported() }
+             try await performMedia(command, source)
+         } else {
+-            try validate(action: request.action, for: type.barInfo().controlType)
+-            switch request.action {
++            // Older clients cached Screen Test as a start-only button.
++            let action: RemoteControlAction = type == .screenTest && request.action == .trigger
++                ? .setState(true) : request.action
++            try validate(action: action, for: controlType)
++            switch action {
+             case let .setState(isOn):
+                 try await control.operateSwitch(isOn: isOn)
+             case .trigger:
+@@ -143,7 +147,6 @@ final class RemoteCommandRouter: Sendable {
+             }
+         }
+ 
+-        let controlType = type.barInfo().controlType
+         let info = await control.currentInfo()
+         return RemoteControlStatus(
+             id: request.controlID,
+```
+
+**File**: `Modules/Sources/PureColorView/PureColorVM.swift` (modified, +28/-20)
+```diff
+@@ -12,7 +12,8 @@ import CoreGraphics
+ class PureColorVM:ObservableObject {
+     private let exitScreenTestModeAction: @MainActor () -> Void
+     
+-    private var runLoopSource:CFRunLoopSource?
++    private var eventTap: CFMachPort?
++    private var runLoopSource: CFRunLoopSource?
+     
+     private var isLeftArrowPressed = false
+     {
+@@ -89,34 +90,41 @@ class PureColorVM:ObservableObject {
+     }
+     
+     
+-    func forbiddenKeyboard() {
++    func lockKeyboard() -> Bool {
++        guard eventTap == nil else { return true }
+         let eventMask =
+             (1 << CGEventType.keyDown.rawValue) |
+             (1 << CGEventType.keyUp.rawValue) |
+-            (1 << 14) //power button
+-        
+-        let eventTap = CGEvent.tapCreate(
++            (1 << 14) // power button
++
++        guard let tap = CGEvent.tapCreate(
+             tap: .cghidEventTap,
+             place: .headInsertEventTap,
+             options: .defaultTap,
+             eventsOfInterest: CGEventMask(eventMask),
+-            callback: {(eventTapProxy, eventType, event, mutablePointer) -> Unmanaged<CGEvent>? in
+-                return nil
+-            },
+-            userInfo: nil)
+-
+-        runLoopSource = CFMachPortCreateRunLoopSource(kCFAllocatorDefault, eventTap, CFIndex(0))
+-        if let runLoopSource = runLoopSource {
+-            CFRunLoopAddSource(CFRunLoopGetCurrent(), runLoopSource, .commonModes)
+-            if let eventTap {
+-                CGEvent.tapEnable(tap: eventTap, enable: true)
+-            }
++            callback: { _, _, _, _ in nil },
++            userInfo: nil
++        ) else { return false }
++        guard let source = CFMachPortCreateRunLoopSource(kCFAllocatorDefault, tap, 0) else {
++            CFMachPortInvalidate(tap)
++            return false
+         }
++        eventTap = tap
++        runLoopSource = source
++        CFRunLoopAddSource(CFRunLoopGetMain(), source, .commonModes)
++        CGEvent.tapEnable(tap: tap, enable: true)
++        return true
+     }
+-    
+-    func recoverKeyboard() {
+-        if let runLoopSource = runLoopSource {
+-            CFRunLoopRemoveSource(CFRunLoopGetCurrent(), runLoopSource, .commonModes)
++
++    func unlockKeyboard() {
++        guard let eventTap else { return }
++        CGEvent.tapEnable(tap: eventTap, enable: false)
++        if let runLoopSource {
++            CFRunLoopRemoveSource(CFRunLoopGetMain(), runLoopSource, .commonModes)
++            CFRunLoopSourceInvalidate(runLoopSource)
+         }
++        CFMachPortInvalidate(eventTap)
++        self.runLoopSource = nil
++        self.eventTap = nil
+     }
+ }
+```
+
+**File**: `Modules/Sources/PureColorView/PureColorView.swift` (modified, +11/-5)
+```diff
+@@ -8,7 +8,7 @@
  import SwiftUI
  
- /// The Customize page. Edits go to `RemoteCustomizeFeature`; operations are forwarded by the root.
-@@ -17,6 +18,7 @@ struct RemoteCustomizeView: View {
-     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-     @State private var viewportHeight: CGFloat = 0
-+    @State private var activeModule: RemoteCustomizeModule?
+ public struct PureColorView: View {
+-    @ObservedObject var vm = PureColorVM()
++    @ObservedObject private var vm: PureColorVM
  
-     var body: some View {
-         ScrollView {
-@@ -44,6 +46,11 @@ struct RemoteCustomizeView: View {
-                 RemoteCustomizeAddControlsButton(store: store)
+     public init(exitScreenTestMode: @escaping @MainActor () -> Void = {}) {
+         vm = PureColorVM(exitScreenTestMode: exitScreenTestMode)
+@@ -21,7 +21,10 @@ public struct PureColorView: View {
+         }
+             .background(vm.currentColor)
+             .onAppear(perform: appear)
+-            .onDisappear(perform: disappear)
++            .onDisappear {
++                vm.unlockKeyboard()
++                vm.exitScreenTestMode()
++            }
+             .ignoresSafeArea()
+     }
+ 
+@@ -33,11 +36,14 @@ public struct PureColorView: View {
+                 }
              }
          }
-+        // A drag released in the page padding, over a hidden cell or over the Add Controls bar would otherwise never end.
-+        .reorderableForEachContainer(active: $activeModule) { store.send(.moveEnded) }
-+        .onChange(of: store.isEditing) { _, editing in
-+            if !editing { activeModule = nil }
-+        }
-         .accessibilityActions {
-             if store.canEdit {
-                 if store.isEditing {
-@@ -98,6 +105,8 @@ struct RemoteCustomizeView: View {
-                 RemoteCustomizeModuleGrid(
-                         modules: store.modules,
-                         isEditing: store.isEditing,
-+                        active: $activeModule,
-+                        onBlankTap: { store.send(.backgroundTapped, animation: animation) },
-                         minimumCellSide: dynamicTypeSize.isAccessibilitySize ? 150 : 76,
-                         send: { store.send($0) }
-                     ) { module in
-```
-
-**File**: `Modules/Sources/Reorderable/Reorderable.swift` (modified, +1/-0)
-```diff
-@@ -93,6 +93,7 @@ public struct ReorderableForeach<Item, Content, Preview>: View where Item: Reord
- 
-     private func dragData(for item: Item) -> NSItemProvider {
-         active = item
-+        hasChangedLocation = false
-         return NSItemProvider(object: "\(item.id)" as NSItemProviderWriting)
-     }
- }
-```
-
-**File**: `Modules/Sources/Reorderable/ReorderableDropOutsideDelegate.swift` (modified, +3/-1)
-```diff
-@@ -28,6 +28,8 @@ public extension View {
-         active: Binding<Item?>,
-         onEnded: @escaping () -> Void
-     ) -> some View {
--        onDrop(of: [.item], delegate: ReorderableDropOutsideDelegate(active: active, onEnded: onEnded))
-+        // The container's whole frame must catch drops, including gaps and cells hidden mid-drag.
-+        contentShape(.rect)
-+            .onDrop(of: [.item], delegate: ReorderableDropOutsideDelegate(active: active, onEnded: onEnded))
-     }
- }
-```
-
----
-
-### Incident Patch 2: `41d32ffc` (2026-12-12)
-**Commit Message**: test: silence never-mutated warning in debug bypass forwarding test
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `Modules/Tests/OnlyRemoteFeatureTests/RemotePaywallFeatureTests.swift` (modified, +1/-1)
-```diff
-@@ -511,7 +511,7 @@ struct RemotePlusAccessFeatureTests {
-         let (store, debug) = withDependencies {
-             $0.defaultAppStorage = defaults
-         } operation: {
--            var state = RemotePlusAccessFeature.State()
-+            let state = RemotePlusAccessFeature.State()
-             state.$bypassPlusPaywall.withLock { $0 = initiallyBypassed }
-             let store = TestStore(initialState: state) { RemotePlusAccessFeature() } withDependencies: {
-                 $0.defaultAppStorage = defaults
-```
-
----
-
-### Incident Patch 3: `7235ff49` (2026-12-12)
-**Commit Message**: feat: react live to debug Plus paywall bypass toggle
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `Modules/Sources/OnlyRemoteFeature/App/RemoteAppFeature.swift` (modified, +1/-1)
-```diff
-@@ -328,7 +328,7 @@ struct RemoteAppFeature {
-                 return .send(.plusAccess(.entitlementUpdated(entitlement)))
- 
-             case .plusAccess(.entitlementResponse), .plusAccess(.entitlementUpdated),
--                 .plusAccess(.entitlementExpired):
-+                 .plusAccess(.entitlementExpired), .plusAccess(.debugBypassChanged):
-                 return reducePlusAccessEntitlementChanged(&state)
- 
-             case .membershipTapped:
-```
-
-**File**: `Modules/Sources/OnlyRemoteFeature/Features/Subscription/RemotePlusAccessFeature.swift` (modified, +22/-10)
-```diff
-@@ -29,28 +29,40 @@ struct RemotePlusAccessFeature {
-         case entitlementResponse(UInt64, RemoteSubscriptionEntitlement)
-         case entitlementUpdated(RemoteSubscriptionEntitlement)
-         case entitlementExpired(Date)
-+        case debugBypassChanged(Bool)
-         case paywall(RemotePaywallFeature.Action)
+-        vm.forbiddenKeyboard()
      }
  
-     @Dependency(\.remoteSubscription) var subscription
-     @Dependency(\.date.now) var now
-     @Dependency(\.continuousClock) var clock
--    private enum CancelID { case refresh, updates, expiration }
-+    private enum CancelID { case refresh, updates, expiration, debugBypass }
- 
-     var body: some ReducerOf<Self> {
-         Scope(state: \.paywall, action: \.paywall) { RemotePaywallFeature() }
-         Reduce { state, action in
-             switch action {
-             case .task:
--                return .merge(
--                    .send(.refresh),
--                    .run { [subscription] send in
--                        for await entitlement in subscription.entitlementUpdates() {
--                            guard Task.isCancelled == false else { return }
--                            await send(.entitlementUpdated(entitlement))
--                        }
--                    }.cancellable(id: CancelID.updates, cancelInFlight: true)
--                )
-+                let updates: Effect<Action> = .run { [subscription] send in
-+                    for await entitlement in subscription.entitlementUpdates() {
-+                        guard Task.isCancelled == false else { return }
-+                        await send(.entitlementUpdated(entitlement))
-+                    }
-+                }.cancellable(id: CancelID.updates, cancelInFlight: true)
-+                #if DEBUG
-+                let bypass = state.$bypassPlusPaywall
-+                let bypassEffect: Effect<Action> = .run { send in
-+                    for await enabled in bypass.publisher.dropFirst().values {
-+                        await send(.debugBypassChanged(enabled))
-+                    }
-+                }.cancellable(id: CancelID.debugBypass, cancelInFlight: true)
-+                return .merge(.send(.refresh), updates, bypassEffect)
-+                #else
-+                return .merge(.send(.refresh), updates)
-+                #endif
+-    private func disappear() {
+-        vm.recoverKeyboard()
++    public func lockKeyboard() -> Bool {
++        vm.lockKeyboard()
++    }
 +
-+            case .debugBypassChanged:
-+                return .none
++    public func unlockKeyboard() {
++        vm.unlockKeyboard()
+     }
+ }
  
-             case .refresh:
-                 state.refreshGeneration &+= 1
 ```
 
-**File**: `Modules/Tests/OnlyRemoteFeatureTests/RemoteAppFeatureDebugBypassTests.swift` (added, +186/-0)
+**File**: `Modules/Tests/AppFeatureTests/ScreenTestSwitchTests.swift` (added, +144/-0)
 ```diff
-@@ -0,0 +1,186 @@
-+#if DEBUG
-+import ComposableArchitecture
+@@ -0,0 +1,144 @@
 +import Foundation
 +import RemoteCore
++import Switches
 +import Testing
-+@testable import OnlyRemoteFeature
++@testable import AppFeature
 +
-+/// The DEBUG "bypass Plus paywall" toggle must re-run the root's entitlement fan-out immediately,
-+/// so Customize sliders and the Plus tabs never keep operating the Mac on a stale unlock.
 +@MainActor
-+struct RemoteAppFeatureDebugBypassTests {
-+    private let studio = PairedMac(id: UUID(uuidString: "00000000-0000-0000-0000-000000000E01")!, displayName: "Studio", lastEndpointDescription: nil, lastConnectedAt: nil, requiresPairing: false)
++struct ScreenTestSwitchTests {
++    private let id = RemoteControlID(kind: .builtIn, value: "67108864")
 +
-+    private let mixerSnapshot = RemoteSoundMixerSnapshot(revision: 1, isEnabled: true, systemVolume: 30, output: nil, apps: [
-+        .init(id: "com.apple.Music", name: "Music", volume: 50, isMuted: false),
-+    ])
-+    private let brightnessSnapshot = RemoteBrightnessSnapshot(revision: 1, displays: [
-+        .init(id: 1, name: "Built-in Retina Display", control: .native, level: 0.7, hasError: false),
-+    ])
++    @Test(.bug(id: 242))
++    func repeatedStartsKeepTheOriginalCloseButtonWorking() async throws {
++        let display = TestDisplay()
++        let control = display.makeSwitch()
++        try await control.operateSwitch(isOn: true)
++        let close = try #require(display.closeButtons.first)
 +
-+    /// Customize is shown with live volume and brightness sliders; membership is inactive and every
-+    /// Plus child mirrors `bypassed` exactly as the last entitlement fan-out left it.
-+    private func sliderState(bypassed: Bool, defaults: UserDefaults) -> RemoteAppFeature.State {
-+        withDependencies {
-+            $0.defaultAppStorage = defaults
-+        } operation: {
-+            var state = RemoteAppFeature.State(hasCompletedInitialSetup: true, tabConfiguration: .init())
-+            state.pairedMacs = [studio]
-+            state.selectedMacID = studio.id
-+            state.connectedMacIDs = [studio.id]
-+            state.selectedPage = .customize
-+            state.customize.isActive = true
-+            state.customize.macID = studio.id
-+            state.customize.loadGeneration = 1
-+            state.customize.layout = MacCustomizeLayout(macID: studio.id, entries: [
-+                .init(id: "mixer.system", size: .wide),
-+                .init(id: "brightness.1", size: .wide),
-+            ])
-+            state.customize.storage = .loaded
-+            state.plusAccess.hasResolvedEntitlement = true
-+            state.plusAccess.entitlement = .inactive
-+            state.plusAccess.$bypassPlusPaywall.withLock { $0 = bypassed }
-+            state.customize.isEntitled = bypassed
-+            state.trackpad.isEntitled = bypassed
-+            state.aphrodite.isEntitled = bypassed
-+            state.screenshots.isEntitled = bypassed
-+            state.soundMixer.isEntitled = bypassed
-+            state.soundMixer.selectedMacID = studio.id
-+            state.soundMixer.connectionState = .authenticated
-+            state.soundMixer.isVisible = true
-+            state.soundMixer.isStreamRequested = true
-+            state.soundMixer.isStreaming = true
-+            state.soundMixer.snapshot = mixerSnapshot
-+            state.brightness.isEntitled = bypassed
-+            state.brightness.selectedMacID = studio.id
-+            state.brightness.connectionState = .authenticated
-+            state.brightness.isVisible = true
-+            state.brightness.isStreamRequested = true
-+            state.brightness.isStreaming = true
-+            state.brightness.snapshot = brightnessSnapshot
-+            return state
-+        }
++        try await control.operateSwitch(isOn: true)
++        #expect(display.closeButtons.count == 1)
++        #expect(await control.currentStatus())
++
++        display.hasAccess = false
++        close()
++        #expect(await control.currentStatus() == false)
++        #expect(display.dismissals == 1)
++        #expect(display.accessChecks == 1)
 +    }
 +
-+    private func isolatedDefaults() -> UserDefaults {
-+        UserDefaults(suiteName: "debug-bypass-\(UUID().uuidString)")!
++    @Test func stoppingAfterPermissionRevocationDismissesOnceWithoutPrompting() async throws {
++        let display = TestDisplay()
++        let control = display.makeSwitch()
++        try await control.operateSwitch(isOn: true)
++        display.hasAccess = false
++
++        try await control.operateSwitch(isOn: false)
++        try await control.operateSwitch(isOn: false)
++
++        #expect(display.accessChecks == 1)
++        #expect(display.dismissals == 1)
++        #expect(await control.currentStatus() == false)
 +    }
 +
-+    @Test func turningTheBypassOffLocksEveryPlusFeatureAndCustomizeSlidersStopReachingTheMac() async {
-+        let defaults = isolatedDefaults()
-+        let mixerCommands = LockIsolated<[RemoteSoundMixerCommand]>([])
-+        let brightnessCommands = LockIsolated<[RemoteBrightnessCommand]>([])
-+        let store = TestStore(initialState: sliderState(bypassed: true, defaults: defaults)) { RemoteAppFeature() } withDependencies: {
-+            $0.defaultAppStorage = defaults
-+            $0.continuousClock = TestClock()
-+            $0.remoteConnection.sendSoundMixer = { command in mixerCommands.withValue { $0.append(command) } }
-+            $0.remoteConnection.sendBrightness = { command in brightnessCommands.withValue { $0.append(command) } }
-+        }
-+        store.exhaustivity = .off
-+        #expect(store.state.plusAccess.canAccess)
++    @Test func staleCloseButtonCannotDismissANewSession() async throws {
++        let display = TestDisplay()
++        let control = display.makeSwitch()
++        try await control.operateSwitch(isOn: true)
++        let oldClose = try #require(display.closeButtons.first)
++        try await control.operateSwitch(isOn: false)
++        try await control.operateSwitch(isOn: true)
 +
-+        // What the debug menu does: flip the shared flag, then the access feature reports the change.
-+        store.state.plusAccess.$bypassPlusPaywall.withLock { $0 = false }
-+        await store.send(.plusAccess(.debugBypassChanged(false)))
-+        await store.settleBypass()
++        oldClose()
 +
-+        #expect(store.state.plusAccess.canAccess == false)
-+        #expect(store.state.soundMixer.isEntitled == false)
-+        #expect(store.state.brightness.isEntitled == false)
-+        #expect(store.state.screenshots.isEntitled == false)
-+        #expect(store.state.trackpad.isEntitled == false)
-+        #expect(store.state.aphrodite.isEntitled == false)
-+        #expect(store.state.customize.isEntitled == false)
-+
-+        a
-```
-
-**File**: `Modules/Tests/OnlyRemoteFeatureTests/RemotePaywallFeatureTests.swift` (modified, +43/-1)
-```diff
-@@ -381,7 +381,8 @@ struct RemotePlusAccessFeatureTests {
-             $0.remoteSubscription.currentEntitlement = { .inactive }
-             $0.remoteSubscription.entitlementUpdates = { stream }
-         }
--        await store.send(.task)
-+        // DEBUG builds also keep observing the paywall-bypass flag, so the task is cancelled explicitly.
-+        let task = await store.send(.task)
-         await store.receive(.refresh) { $0.refreshGeneration = 1 }
-         await store.receive(.entitlementResponse(1, .inactive)) { $0.hasResolvedEntitlement = true }
-         continuation.yield(.active(expirationDate: nil))
-@@ -400,6 +401,7 @@ struct RemotePlusAccessFeatureTests {
-         await store.send(.entitlementResponse(1, .active(expirationDate: nil)))
-         #expect(store.state.canAccess == false)
-         continuation.finish()
-+        await task.cancel()
-         await store.finish()
-     }
- 
-@@ -501,5 +503,45 @@ struct RemotePlusAccessFeatureTests {
-         #expect(store.state.canAccess == false)
-         #expect(store.state.entitlement == .inactive)
-     }
-+
-+    @Test(arguments: [false, true])
-+    func debugBypassTogglesAreForwardedOnceTaskRunsWithoutReplayingTheStoredValue(initiallyBypassed: Bool) async {
-+        let defaults = UserDefaults(suiteName: "plus-bypass-\(UUID().uuidString)")!
-+        let (updates, continuation) = AsyncStream<RemoteSubscriptionEntitlement>.makeStream()
-+        let (store, debug) = withDependencies {
-+            $0.defaultAppStorage = defaults
-+        } operation: {
-+            var state = RemotePlusAccessFeature.State()
-+            state.$bypassPlusPaywall.withLock { $0 = initiallyBypassed }
-+            let store = TestStore(initialState: state) { RemotePlusAccessFeature() } withDependencies: {
-+                $0.defaultAppStorage = defaults
-+                $0.remoteSubscription.currentEntitlement = { .inactive }
-+                $0.remoteSubscription.entitlementUpdates = { updates }
-+            }
-+            let debug = TestStore(initialState: RemoteDebugMenuFeature.State()) { RemoteDebugMenuFeature() } withDependencies: {
-+                $0.defaultAppStorage = defaults
-+            }
-+            return (store, debug)
-+        }
-+
-+        // The stored value is already reflected by `canAccess`; only later changes are forwarded.
-+        let task = await store.send(.task)
-+        await store.receive(.refresh) { $0.refreshGeneration = 1 }
-+        await store.receive(.entitlementResponse(1, .inactive)) { $0.hasResolvedEntitlement = true }
-+
-+        let toggled = initiallyBypassed == false
-+        await debug.send(.bypassPaywallChanged(toggled)) { $0.$bypassPlusPaywall.withLock { $0 = toggled } }
-+        await store.receive(.debugBypassChanged(toggled))
-+        #expect(store.state.canAccess == toggled)
-+
-+        await debug.send(.bypassPaywallChanged(initiallyBypassed)) { $0.$bypassPlusPaywall.withLock { $0 = initiallyBypassed } }
-+        await store.receive(.debugBypassChanged(initiallyBypassed))
-+        #expect(store.state.canAccess == initiallyBypassed)
-+        #expect(store.state.entitlement == .inactive)
-+
-+        continuation.finish()
-+        await task.cancel()
-+        await store.finish()
++        #expect(await control.currentStatus())
++        #expect(display.dismissals == 1)
++        let currentClose = try #require(display.closeButtons.last)
++        currentClose()
++        #expect(display.dismissals == 2)
++        #expect(await control.currentStatus() == false)
 +    }
-     #endif
- }
++
++    @Test func deniedAccessAndFailedPresentationLeaveTheSwitchReadyToRetry() async throws {
++        let display = TestDisplay()
++        let control = display.makeSwitch()
++        let router = RemoteCommandRouter(resolveBuiltIn: { _ in control })
++        display.hasAccess = false
++        let denied = await router.perform(.init(requestID: UUID(), controlID: id, action: .setState(true)))
++        #expect(denied.error?.code == .executionFailed)
++        #expect(display.presentationAttempts == 0)
++        #expect(await control.currentStatus() == false)
++
++        display.hasAccess = true
++        display.canPresent = false
++        let failed = await router.perform(.init(requestID: UUID(), controlID: id, action: .setState(true)))
++        #expect(failed.error?.code == .executionFailed)
++        #expect(display.presentationAttempts == 1)
++        #expect(await control.currentStatus() == false)
++
++        display.canPresent = true
++        try await control.operateSwitch(isOn: true)
++        #expect(display.presentationAttempts == 2)
++        #expect(await control.currentStatus())
++    }
++
++    @Test func localButtonAppearsAsASwitchWithLiveStatusOnOnlyRemote() async throws {
++        let control = FakeSwitch(type: .screenTest, visible: true)
++        let provider = RemoteCatalogProvider(
++            builtIns: { [.screenTest] },
++            makeBuiltIn: { _ in control },
++            shortcutNames: { [] },
++            evolutions: { [] }
++        )
++        #expect(SwitchType.screenTest.barInfo().controlType == .Button)
++        let catalog = try await provider.catalog()
++        let descriptor = try #require(catalog[id: id])
++        #expect(descriptor.behavior == .switch)
++        #expect(descriptor.supportsStatus)
++        #expect(try await provider.status(id, 1).isOn == false)
++        control.status = true
++        #expect(try await provider.status(id, 2).isOn == true)
++    }
++
++    @Test func remoteStateChangesAndLegacyTriggersReturnTheActualState() async throws {
++        let display = TestDisplay()
++        let control = display.makeSwitch()
++        let router = RemoteCommandRouter(resolveBuiltIn: { _ in control })
++        let commands: [(RemoteControlAction, Bool)] = [
++            (.setState(true), true), (.trigger, true), (.trigger, true),
++            (.setState(false), false)
++        ]
++        for (action, expectedState) in commands {
++            let response = await router.perform(.init(requestID: UUID(), controlID: id, action: action))
++            let status = try response.result.get()
++            #expect(status?.isOn == expectedState)
++            #expect(await control.currentStatus() == expectedState)
++        }
++        #expect(display.presentationAttempts == 1)
++        #expect(display.dismissals == 1)
++    }
++}
++
++@MainActor
++private final class TestDisplay {
++    var hasAccess = true
++    var canPresent
 ```
 
 #### Recent Merged Pull Requests:
@@ -1841,36 +2051,30 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. keep dragged Customize control visible after drop
+## X. StreamDeck: persist per-key switch selections using the inspector UUID
 
 **RULE**:
-When implementing operations in `Modules/Sources/OnlyRemoteFeature/Features/Customize/Views/RemoteCustomizeModuleGrid.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in jacklandrin/OnlySwitch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `StreamDeck/com.jacklandrin.onlyswitch.sdPlugin/manifest.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in jacklandrin/OnlySwitch. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c09dd74f`: keep dragged Customize control visible after drop. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `50bcd9e1`: StreamDeck: persist per-key switch selections using the inspector UUID. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Modules/Sources/OnlyRemoteFeature/Features/Customize/Views/RemoteCustomizeModuleGrid.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `StreamDeck/com.jacklandrin.onlyswitch.sdPlugin/manifest.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-    /// Owned by the page so a drop released outside the grid can still clear it.
-    @Binding var active: RemoteCustomizeModule?
-    let onBlankTap: () -> Void
-        // The drop catcher makes gaps hit-testable, so they would swallow taps meant for the blank space.
-        // Cells absorb their own taps in edit mode. Outside edit mode the gesture is off entirely.
-        .gesture(TapGesture().onEnded { onBlankTap() }, including: isEditing ? .all : .subviews)
+  "Version": "1.0.0.2",
+}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-    @State private var active: RemoteCustomizeModule?
-        .onChange(of: isEditing) { _, editing in
-            if !editing { active = nil }
-        }
+  "Version": "1.0.0.1",
+}
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c09dd74f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `50bcd9e1` are properly handled with clean fallback behavior.

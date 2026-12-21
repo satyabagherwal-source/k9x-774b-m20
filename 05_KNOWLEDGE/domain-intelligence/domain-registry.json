@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-21T13:16:35.068Z",
+  "last_updated": "2026-12-21T13:42:03.945Z",
   "total_records": 4565,
   "domains": {
     "A": {
@@ -24057,8 +24057,8 @@
       "title": "Technical Construction Intelligence: jacklandrin/OnlySwitch Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-jacklandrin-onlyswitch-technical-construction-intelligence-jacklandrin-onlyswitc.md",
       "repository": "jacklandrin/OnlySwitch",
-      "content_hash": "bc12b755f36406ce175608e79c04827dbf3fa723cefc653c91d94a5016c45511",
-      "created_at": "2026-12-07T18:53:02.906Z"
+      "content_hash": "095853b21836065c75440ce31a1b9e29eda5cc180e4fa228bbaf1fb8ff9e23a3",
+      "created_at": "2026-12-21T13:41:52.067Z"
     },
     "DOM-D-A223FE37": {
       "record_id": "DOM-D-A223FE37",
@@ -24126,8 +24126,8 @@
       "title": "Technical Construction Intelligence: jacklandrin-onlyswitch-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-jacklandrin-onlyswitch-learnings-technical-construction-intelligence-jacklandrin.md",
       "repository": "jacklandrin-onlyswitch-learnings",
-      "content_hash": "7490fa8dfaee57e9e1783623f6b541fa75ee761b0b03ea750dceba6f3f10c738",
-      "created_at": "2026-12-07T18:53:14.314Z"
+      "content_hash": "004ad2a4150e216afbe711bc271d004b58410b233376634802e19e8d43db3a50",
+      "created_at": "2026-12-21T13:42:03.945Z"
     },
     "domain_intelligence-quality-verification-intelligence-matrixorigin-matrixone-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-matrixorigin-matrixone-core-invariants",
@@ -25104,8 +25104,8 @@
       "title": "Technical Construction Intelligence: sfu-db/connector-x Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-sfu-db-connector-x-technical-construction-intelligence-sfu-db-connector-x-core-i.md",
       "repository": "sfu-db/connector-x",
-      "content_hash": "def7a2ca9ab699081bd6dcb5965b3e7745ae12fe97d41fa3f3357f2db6f976cf",
-      "created_at": "2026-11-23T16:44:55.318Z"
+      "content_hash": "d1ca7064957cd6e716dc0616b2f45f8734b6af29aba2de455ae4057c3173456d",
+      "created_at": "2026-12-21T13:41:56.325Z"
     },
     "DOM-D-9A5A6C46": {
       "record_id": "DOM-D-9A5A6C46",
@@ -27297,8 +27297,8 @@
       "title": "Quality & Verification Intelligence: fallow-rs/fallow Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-fallow-rs-fallow-quality-verification-intelligence-fallow-rs-fallow-core-invaria.md",
       "repository": "fallow-rs/fallow",
-      "content_hash": "d38de389fd59dbdff92ef0d21bb23c28c2cbe101d0c49c27e64c15059186f657",
-      "created_at": "2026-12-19T20:53:54.169Z"
+      "content_hash": "6286bff2a6087fbe97dd208ffbde042343225bf3082927e8472b1127b60c0420",
+      "created_at": "2026-12-21T13:41:44.934Z"
     },
     "domain_intelligence-content-information-intelligence-sozercan-kaset-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-sozercan-kaset-core-invariants",
@@ -27315,8 +27315,8 @@
       "title": "Quality & Verification Intelligence: fallow-rs-fallow-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-fallow-rs-fallow-learnings-quality-verification-intelligence-fallow-rs-fallow-le.md",
       "repository": "fallow-rs-fallow-learnings",
-      "content_hash": "17bb792ffe03a1ac034547c535c55fb6a9986fd9d992fa3b500f94d4f5be2034",
-      "created_at": "2026-12-19T20:54:05.560Z"
+      "content_hash": "2b846fe09ec833558d2565efe3b150879a85d46205c71c1401184a6660e1dfcc",
+      "created_at": "2026-12-21T13:42:00.744Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-turbo-quantized-lear": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-turbo-quantized-lear",
@@ -27672,8 +27672,8 @@
       "title": "Content & Information Intelligence: karmada-io/karmada Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-karmada-io-karmada-content-information-intelligence-karmada-io-karmada-core-inva.md",
       "repository": "karmada-io/karmada",
-      "content_hash": "37f4fd78f4b2cd7543534929bcb2e4858b81992117c41d233a3807c5f5510e79",
-      "created_at": "2026-12-18T00:24:59.409Z"
+      "content_hash": "2585ca223adfdbda01cf1d7a8a06d58a7351dfd03239226c2c3f9fe5bfd0d0c5",
+      "created_at": "2026-12-21T13:41:55.263Z"
     },
     "domain_intelligence-content-information-intelligence-karmada-io-karmada-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-karmada-io-karmada-learnings-core-invariants",
@@ -73993,8 +73993,8 @@
       "title": "Research & Knowledge Intelligence: unsloth/DeepSeek-V4.1-Flash-1214-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-deepseek-v4-1-flash-1214-gguf-research-knowledge-intelligence-unsloth.md",
       "repository": "unsloth/DeepSeek-V4.1-Flash-1214-GGUF",
-      "content_hash": "ca3f19c9d1e61996591a74d50002e014b3b8283ca9d95875474c5be6d1706a25",
-      "created_at": "2026-12-15T18:41:10.358Z"
+      "content_hash": "409eb15762b5d146c0c5bd42c8f3f30a08c239feeca7d93af19cebf481a357f2",
+      "created_at": "2026-12-21T13:41:41.646Z"
     },
     "DOM-D-C5F0289C": {
       "record_id": "DOM-D-C5F0289C",
@@ -74044,8 +74044,8 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-deepseek-v4.1-flash-1214-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-deepseek-v4-1-flash-1214-gguf-learnings-research-knowledge-intelligen.md",
       "repository": "hf-unsloth-deepseek-v4.1-flash-1214-gguf-learnings",
-      "content_hash": "ba28260ca51d613d63ef3aafbc7ca0b4ca79b11ca4aa906e8cf39eec87b69ad9",
-      "created_at": "2026-12-15T18:42:01.234Z"
+      "content_hash": "4086bd408b07c750874b2b3aa9e55db88dad2daa70151918f53199fad5bd5b09",
+      "created_at": "2026-12-21T13:42:02.158Z"
     },
     "DOM-H-7CAF8D6E": {
       "record_id": "DOM-H-7CAF8D6E",

@@ -2803,10 +2803,10 @@
     "repository": "karmada-io/karmada",
     "platform": "github",
     "sourceUrl": "https://github.com/karmada-io/karmada",
-    "sourceVersion": "a2c9d112",
+    "sourceVersion": "d016dff9",
     "license": "Apache-2.0",
-    "contentHash": "7092538b45e9e618f48b1bf4dec553367de6ec622c5f480d874aa61540c9446a",
-    "lastHarvestedAt": "2026-12-18T00:24:58.737Z",
+    "contentHash": "459c7e6743137658b662af564fbf91efe007f34946b71e5610da8b9e9aaae8e2",
+    "lastHarvestedAt": "2026-12-21T13:41:54.253Z",
     "learningId": "learn-github-karmada-io-karmada"
   },
   "milvus-io-bootcamp": {
@@ -3183,10 +3183,10 @@
     "repository": "fallow-rs/fallow",
     "platform": "github",
     "sourceUrl": "https://github.com/fallow-rs/fallow",
-    "sourceVersion": "002e2964",
+    "sourceVersion": "10840642",
     "license": "MIT",
-    "contentHash": "c73a50e3685da244a8635fad58b8fddd1cefc7e6aeee14baa1401da55d45a2cb",
-    "lastHarvestedAt": "2026-12-19T20:53:53.529Z",
+    "contentHash": "ce1f811df2da4f60ea899d709222141a9b9f496dba6ae290d1279d6536929910",
+    "lastHarvestedAt": "2026-12-21T13:41:43.741Z",
     "learningId": "learn-github-fallow-rs-fallow"
   },
   "expo-create-react-native-app": {
@@ -4673,10 +4673,10 @@
     "repository": "sfu-db/connector-x",
     "platform": "github",
     "sourceUrl": "https://github.com/sfu-db/connector-x",
-    "sourceVersion": "82c4a4d5",
+    "sourceVersion": "f9edf33d",
     "license": "MIT",
-    "contentHash": "bb8c45662922f3947776b2956dfefbc36af6b27fe152e63ce871b9df9beaf557",
-    "lastHarvestedAt": "2026-12-20T04:57:09.129Z",
+    "contentHash": "8f890c716045d7c9d6c6562f68d0a049ec0f1917c4bc81982cf0cef2fa2b5481",
+    "lastHarvestedAt": "2026-12-21T13:41:55.735Z",
     "learningId": "learn-github-sfu-db-connector-x"
   },
   "stenciljs-core": {
@@ -8063,10 +8063,10 @@
     "repository": "jacklandrin/OnlySwitch",
     "platform": "github",
     "sourceUrl": "https://github.com/jacklandrin/OnlySwitch",
-    "sourceVersion": "35ca0f0f",
+    "sourceVersion": "ea87aa0c",
     "license": "MIT",
-    "contentHash": "ddbfe17c231b7dcac10c8b8e0b9744a93da67a5af4adadc4979a3a8bef67d482",
-    "lastHarvestedAt": "2026-12-14T18:34:06.149Z",
+    "contentHash": "181c86f1320236934465ab02f0ffdf8f6cf1f565c0dcebe8a7698cd8fc733f22",
+    "lastHarvestedAt": "2026-12-21T13:41:51.033Z",
     "learningId": "learn-github-jacklandrin-onlyswitch"
   },
   "alin23-lunar": {
@@ -14925,8 +14925,8 @@
     "sourceUrl": "https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF",
     "sourceVersion": "hf-unsloth-deepseek-v4.1-flash-1214-gguf",
     "license": "Open-Source",
-    "contentHash": "8353fb24ff0731fba722ee82600eed84239af9a4e7853e5eae9090f18c1f547e",
-    "lastHarvestedAt": "2026-12-15T18:41:09.990Z",
+    "contentHash": "59a001f5524a3acdb6fda221ddafefc456003440463bd5ac5748f2d63232f663",
+    "lastHarvestedAt": "2026-12-21T13:41:41.087Z",
     "learningId": "learn-huggingface-unsloth-deepseek-v4-1-flash-1214-gguf"
   },
   "hf-atomicchat-deepseek-v4.1-flash-1214-uncensored-gsq-rco-gguf": {

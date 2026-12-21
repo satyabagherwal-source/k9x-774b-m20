@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-21T13:16:25.802Z",
+  "last_updated": "2026-12-21T13:41:55.749Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4341,14 +4341,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-karmada-io-karmada",
-      "content_hash": "7092538b45e9e618f48b1bf4dec553367de6ec622c5f480d874aa61540c9446a",
-      "verified_at": "2026-12-18T00:24:58.746Z",
+      "content_hash": "459c7e6743137658b662af564fbf91efe007f34946b71e5610da8b9e9aaae8e2",
+      "verified_at": "2026-12-21T13:41:54.265Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T00:24:58.746Z"
+      "last_updated": "2026-12-21T13:41:54.265Z"
     },
     "milvus-io/bootcamp": {
       "repository": "milvus-io/bootcamp",
@@ -4896,14 +4896,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-fallow-rs-fallow",
-      "content_hash": "c73a50e3685da244a8635fad58b8fddd1cefc7e6aeee14baa1401da55d45a2cb",
-      "verified_at": "2026-12-19T20:53:53.537Z",
+      "content_hash": "ce1f811df2da4f60ea899d709222141a9b9f496dba6ae290d1279d6536929910",
+      "verified_at": "2026-12-21T13:41:43.899Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T20:53:53.537Z"
+      "last_updated": "2026-12-21T13:41:43.899Z"
     },
     "expo/create-react-native-app": {
       "repository": "expo/create-react-native-app",
@@ -7131,14 +7131,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sfu-db-connector-x",
-      "content_hash": "bb8c45662922f3947776b2956dfefbc36af6b27fe152e63ce871b9df9beaf557",
-      "verified_at": "2026-12-20T04:57:09.137Z",
+      "content_hash": "8f890c716045d7c9d6c6562f68d0a049ec0f1917c4bc81982cf0cef2fa2b5481",
+      "verified_at": "2026-12-21T13:41:55.748Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T04:57:09.137Z"
+      "last_updated": "2026-12-21T13:41:55.748Z"
     },
     "stenciljs/core": {
       "repository": "stenciljs/core",
@@ -12126,14 +12126,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-jacklandrin-onlyswitch",
-      "content_hash": "ddbfe17c231b7dcac10c8b8e0b9744a93da67a5af4adadc4979a3a8bef67d482",
-      "verified_at": "2026-12-14T18:34:06.161Z",
+      "content_hash": "181c86f1320236934465ab02f0ffdf8f6cf1f565c0dcebe8a7698cd8fc733f22",
+      "verified_at": "2026-12-21T13:41:51.045Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T18:34:06.161Z"
+      "last_updated": "2026-12-21T13:41:51.045Z"
     },
     "alin23/Lunar": {
       "repository": "alin23/Lunar",
@@ -22596,14 +22596,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-unsloth-deepseek-v4-1-flash-1214-gguf",
-      "content_hash": "8353fb24ff0731fba722ee82600eed84239af9a4e7853e5eae9090f18c1f547e",
-      "verified_at": "2026-12-15T18:41:10.000Z",
+      "content_hash": "59a001f5524a3acdb6fda221ddafefc456003440463bd5ac5748f2d63232f663",
+      "verified_at": "2026-12-21T13:41:41.111Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T18:41:10.000Z"
+      "last_updated": "2026-12-21T13:41:41.111Z"
     },
     "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF": {
       "repository": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF",
