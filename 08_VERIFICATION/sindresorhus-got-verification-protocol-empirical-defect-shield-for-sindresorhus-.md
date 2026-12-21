@@ -4,22 +4,22 @@
 {
   "source_repository": "sindresorhus/got",
   "source_url": "https://github.com/sindresorhus/got",
-  "source_version": "566cf21b",
+  "source_version": "41678196",
   "license": "MIT",
-  "timestamp": "2026-12-15T15:37:57.005Z",
+  "timestamp": "2026-12-21T09:20:35.225Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-sindresorhus-got",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [sindresorhus/got](https://github.com/sindresorhus/got) (Revision: `566cf21b`).  
-> **License**: MIT | **Timestamp**: `2026-12-15T15:37:57.005Z`  
+> **Provenance**: Harvested from [sindresorhus/got](https://github.com/sindresorhus/got) (Revision: `41678196`).  
+> **License**: MIT | **Timestamp**: `2026-12-21T09:20:35.225Z`  
 > **Learning ID**: `learn-github-sindresorhus-got`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `sindresorhus/got` (Commit: `566cf21b`)
+- **Target Repository**: `sindresorhus/got` (Commit: `41678196`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sindresorhus-got-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sindresorhus/got](https://github.com/sindresorhus/got))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T15:37:55.001Z  
+> **Harvest Timestamp**: 2026-12-21T09:20:31.064Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: 🌐 Human-friendly and powerful HTTP request library for Node.js
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json
-- **Stars / Engagement**: 14972 stars
+- **Stars / Engagement**: 14970 stars
 
 ---
 
@@ -1936,149 +1936,137 @@ export default function decompressResponseBody(response: IncomingMessage): Incom
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1c947954` (2026-10-04)
-**Commit Message**: Fix documentation drift in the hooks, timeout, https and cache contracts
+### Incident Patch 1: `41678196` (2026-12-16)
+**Commit Message**: Clarify when requests are retried in the docs
 
-The beforeRedirect example rewrote options.hostname, which is not an
-Options property, so the documented rewrite silently did nothing; it
-now rewrites options.url. The read timeout was struck through as
-blocked, but it is implemented and tested. The cache and dnsCache
-defaults normalize to undefined rather than false, and alpnProtocols
-defaults to offering no protocols, with the h2 offer coming from the
-http2 negotiation path.
+Fixes #2481
 
-**File**: `documentation/5-https.md` (modified, +2/-2)
+**File**: `documentation/7-retry.md` (modified, +2/-0)
 ```diff
-@@ -11,11 +11,11 @@ This option represents the options used to make HTTPS requests.
- #### `alpnProtocols`
+@@ -60,6 +60,8 @@
  
- **Type: `string[]`**\
--**Default: `['http/1.1']`**
-+**Default: `undefined`**
+ This option represents the `retry` object.
  
- Acceptable [ALPN](https://en.wikipedia.org/wiki/Application-Layer_Protocol_Negotiation) protocols.
++By default, a request is retried only when its method is in `methods` and either the response status code is in `statusCodes` or the error code is in `errorCodes`. This means that network errors, like `ECONNRESET`, are also retried.
++
+ `enforceRetryRules` decides whether the limits above are applied before `calculateDelay` runs. See [`calculateDelay`](#calculatedelay).
  
--If the `http2` option is `true`, this defaults to `['h2', 'http/1.1']`.
-+By default no ALPN protocols are offered. When the `http2` option is `true`, the HTTP/2 negotiation path offers `['h2', 'http/1.1']` unless this option is set.
- 
- #### `rejectUnauthorized`
- 
+ Undefined settings preserve inherited values, except `maxRetryAfter`, where `undefined` restores the request timeout fallback.
 ```
 
-**File**: `documentation/6-timeout.md` (modified, +1/-4)
+**File**: `source/core/options.ts` (modified, +60/-2)
 ```diff
-@@ -120,16 +120,13 @@ Ends when all data have been written to the socket.
- Starts when request has been flushed.\
- Ends when the headers are received.
+@@ -649,7 +649,7 @@ The `enforceRetryRules` property is a `boolean` that, when set to `true` (defaul
  
--#### ~~`read`~~
-+#### `read`
+ __Note:__ When `enforceRetryRules` is `false`, you must check `computedValue` in your `calculateDelay` function to respect retry rules. When `true` (default), the retry rules are enforced automatically.
  
- **Type: `number`**
+-By default, it retries *only* on the specified methods, status codes, and on these network errors:
++By default, a request is retried only when its method is in `methods` and either the response status code is in `statusCodes` or the error code is in `errorCodes`. These network errors are included by default:
+ - `ETIMEDOUT`: One of the [timeout](#timeout) limits were reached.
+ - `ECONNRESET`: Connection was forcibly closed by a peer.
+ - `EADDRINUSE`: Could not bind to any free port.
+@@ -664,14 +664,71 @@ __Note:__ If `maxRetryAfter` is set to `undefined`, it will use `options.timeout
+ __Note:__ If [`Retry-After`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Retry-After) header is greater than `maxRetryAfter`, it will cancel the request.
+ */
+ export type RetryOptions = {
++	/**
++	The maximum retry count.
++
++	@default 2
++	*/
+ 	limit: number;
++
++	/**
++	The allowed methods to retry on. This also applies to network errors.
++
++	__Note:__ By default, Got does not retry on `POST`.
++
++	@default ['GET', 'PUT', 'HEAD', 'DELETE', 'OPTIONS', 'TRACE', 'QUERY']
++	*/
+ 	methods: Method[];
++
++	/**
++	The allowed [HTTP status codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status) to retry on.
++
++	__Note:__ Only unsuccessful requests are retried. In order to retry successful requests, use an `afterResponse` hook.
++
++	@default [408, 413, 429, 500, 502, 503, 504, 521, 522, 524]
++	*/
+ 	statusCodes: number[];
++
++	/**
++	The allowed error codes to retry on.
++
++	@default ['ETIMEDOUT', 'ECONNRESET', 'EADDRINUSE', 'ECONNREFUSED', 'EPIPE', 'ENOTFOUND', 'ENETUNREACH', 'EAI_AGAIN']
++	*/
+ 	errorCodes: string[];
++
++	/**
++	The function used to calculate the delay in milliseconds before the next request is made. Returning `0` aborts the retry.
++
++	@default ({computedValue}) => computedValue
++	*/
+ 	calculateDelay: RetryFunction;
++
++	/**
++	The upper limit of the exponential backoff in milliseconds. The `noise` is added after this limit is applied.
++
++	@default Infinity
++	*/
+ 	backoffLimit: number;
++
++	/**
++	The maximum acceptable retry noise in milliseconds, in the range of `-100` to `+100`.
++
++	@default 100
++	*/
+ 	noise: number;
++
++	/**
++	The upper limit of the [`Retry-After`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Retry-After) header in milliseconds. If the limit is exceeded, the request is not retried.
++
++	@default options.timeout.request
++	*/
+ 	maxRetryAfter?: number;
++
++	/**
++	Whether to enforce `limit`, `methods`, `statusCodes`, and `errorCodes` before calling `calculateDelay`. When `false`, `calculateDelay` has full control of the retry behavior.
++
++	@default true
++	*/
+ 	enforceRetryRules?: boolean;
+ };
  
- Starts when the headers are received.\
- Ends when the response's `end` event fires.
+@@ -3298,7 +3355,7 @@ export default class Options {
  
--**Note:**
--> - This timeout is blocked by https://github.com/nodejs/node/issues/35923
--
- #### `request`
+ 	__Note:__ When `enforceRetryRules` is `false`, you must check `computedValue` in your `calculateDelay` function to respect retry rules. When `true` (default), the retry rules are enforced automatically.
  
- **Type: `number`**
-```
-
-**File**: `documentation/9-hooks.md` (modified, +2/-2)
-```diff
-@@ -189,8 +189,8 @@ const response = await got('https://example.com', {
- 	hooks: {
- 		beforeRedirect: [
- 			(options, response) => {
--				if (options.hostname === 'deadSite') {
--					options.hostname = 'fallbackSite';
-+				if (options.url.hostname === 'deadSite') {
-+					options.url = 'https://fallbackSite.com';
- 				}
- 			}
- 		]
-```
-
-**File**: `source/core/options.ts` (modified, +4/-4)
-```diff
-@@ -324,8 +324,8 @@ export type Hooks = {
- 		hooks: {
- 			beforeRedirect: [
- 				(options, response) => {
--					if (options.hostname === 'deadSite') {
--						options.hostname = 'fallbackSite';
-+					if (options.url.hostname === 'deadSite') {
-+						options.url = 'https://fallbackSite.com';
- 					}
- 				}
- 			]
-@@ -2459,7 +2459,7 @@ export default class Options {
+-	By default, it retries *only* on the specified methods, status codes, and on these network errors:
++	By default, a request is retried only when its method is in `methods` and either the response status code is in `statusCodes` or the error code is in `errorCodes`. These network errors are included by default:
  
- 	__Note__: This should stay disabled when making requests to internal hostnames such as `localhost`, `database.local` etc.
+ 	- `ETIMEDOUT`: One of the [timeout](#timeout) limits were reached.
+ 	- `ECONNRESET`: Connection was forcibly closed by a peer.
+@@ -3309,6 +3366,7 @@ export default class Options {
+ 	- `ENETUNREACH`: No internet connection.
+ 	- `EAI_AGAIN`: DNS lookup timed out.
  
--	@default false
-+	@default undefined
++	__Note__: Got does not retry on `POST` by default.
+ 	__Note__: If `maxRetryAfter` is set to `undefined`, it will use `options.timeout`.
+ 	__Note__: If [`Retry-After`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Retry-After) header is greater than `maxRetryAfter`, it will cancel the request.
  	*/
- 	get dnsCache(): DnsCacheLookup | undefined {
- 		return this.#internals.dnsCache;
-@@ -2612,7 +2612,7 @@ export default class Options {
- 	/**
- 	A cache adapter instance for storing cached response data.
- 
--	@default false
-+	@default undefined
- 	*/
- 	get cache(): string | StorageAdapter | boolean | undefined {
- 		return this.#internals.cache;
 ```
 
----
-
-### Incident Patch 2: `494279ba` (2026-10-05)
-**Commit Message**: Name null in the beforeError return validation
-
-typeof null is object, so a hook returning null was told it returned
-an object. Report null as null, like undefined already is.
-
-**File**: `source/core/index.ts` (modified, +2/-1)
+**File**: `test/normalize-arguments.ts` (modified, +1/-1)
 ```diff
-@@ -2929,7 +2929,8 @@ export default class Request extends Duplex implements RequestEvents<Request> {
- 
- 						// Validate hook return value
- 						if (!(error instanceof Error)) {
--							throw new TypeError(`The \`beforeError\` hook must return an Error instance. Received ${is.string(error) ? 'string' : (typeof error)}.`);
-+							const received = error === null ? 'null' : (is.string(error) ? 'string' : (typeof error));
-+							throw new TypeError(`The \`beforeError\` hook must return an Error instance. Received ${received}.`);
- 						}
- 					}
- 
-```
-
-**File**: `test/error.ts` (modified, +16/-0)
-```diff
-@@ -973,3 +973,19 @@ for (const [name, responseType, expected] of [
- 		assert.deepStrictEqual(error?.response?.body, expected);
- 	});
- }
-+
-+test('a beforeError hook returning null is named in the validation error', withServer, async (_t, server, got) => {
-+	server.get('/', (_request, response) => {
-+		response.statusCode = 404;
-+		response.end('nope');
-+	});
-+
-+	const error = await rejects(got('', {
-+		retry: {limit: 0},
-+		hooks: {
-+			beforeError: [() => null as any],
-+		},
-+	}));
-+
-+	assert.match(error.message, /Received null/v);
-+});
+@@ -1448,7 +1448,7 @@ test('a custom request function does not see the internal timeout phase', async
+ 			lookup: 100,
+ 		},
+ 		request(_url, nativeOptions) {
+-			internalKeys.push(Object.keys(nativeOptions as Record<string, unknown>).filter(name => name.startsWith('_')));
++			internalKeys.push(Object.keys(nativeOptions).filter(name => name.startsWith('_')));
+ 			return new ResponseLike({
+ 				statusCode: 200,
+ 				headers: {},
 ```
 
 #### Recent Merged Pull Requests:
@@ -2107,33 +2095,32 @@ an object. Report null as null, like undefined already is.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. documentation drift in the hooks, timeout, https and cache contracts
+## X. Clarify when requests are retried in the docs
 
 **RULE**:
-When implementing operations in `documentation/5-https.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sindresorhus/got. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `documentation/7-retry.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sindresorhus/got. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1c947954`: documentation drift in the hooks, timeout, https and cache contracts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `41678196`: Clarify when requests are retried in the docs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `documentation/5-https.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `documentation/7-retry.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-**Default: `undefined`**
-By default no ALPN protocols are offered. When the `http2` option is `true`, the HTTP/2 negotiation path offers `['h2', 'http/1.1']` unless this option is set.
+By default, a request is retried only when its method is in `methods` and either the response status code is in `statusCodes` or the error code is in `errorCodes`. This means that network errors, like `ECONNRESET`, are also retried.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-**Default: `['http/1.1']`**
-If the `http2` option is `true`, this defaults to `['h2', 'http/1.1']`.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1c947954` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `41678196` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

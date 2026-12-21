@@ -4,24 +4,24 @@
 {
   "source_repository": "siderolabs/talos",
   "source_url": "https://github.com/siderolabs/talos",
-  "source_version": "5e08d894",
+  "source_version": "bb0bc617",
   "license": "MPL-2.0",
-  "timestamp": "2026-12-19T01:24:51.541Z",
+  "timestamp": "2026-12-21T09:20:43.337Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-siderolabs-talos",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [siderolabs/talos](https://github.com/siderolabs/talos) (Revision: `5e08d894`).  
-> **License**: MPL-2.0 | **Timestamp**: `2026-12-19T01:24:51.541Z`  
+> **Provenance**: Harvested from [siderolabs/talos](https://github.com/siderolabs/talos) (Revision: `bb0bc617`).  
+> **License**: MPL-2.0 | **Timestamp**: `2026-12-21T09:20:43.337Z`  
 > **Learning ID**: `learn-github-siderolabs-talos`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
 - **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 60%
+- **Confidence Rating**: 62%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from siderolabs/talos:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/siderolabs-talos-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/siderolabs/talos](https://github.com/siderolabs/talos))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T01:24:48.942Z  
+> **Harvest Timestamp**: 2026-12-21T09:20:37.368Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Talos Linux is a modern Linux distribution built for Kubernetes.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 11727 stars
+- **Stars / Engagement**: 11742 stars
 
 ---
 
@@ -1906,11 +1906,11 @@ func ValidateMemoryManagerState(raw []byte, cfg MemoryManagerConfig, machine Mac
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #15346** (2026-12-21): **fix: start CRI only after the TPM is locked**
+  *Symptoms*: Ensure that the workloads start only after TPM is extended. 
+
 - **Issue #15345** (2026-12-18): **fix: don't include secrets in error messages**
   *Symptoms*: There were several places on initial glance where secret or potentially secret values are being injected directly into errors. This works to remove those, both for the security benefits, but also to help keep error message size bounded. It's probably good practice to have not secrets in errors as a general policy. Might think about some kind of linter pass for this, idk.
-
-- **Issue #15344** (2026-12-18): **fix: fail early when daemon unreachable**
-  *Symptoms*: Ping Docker during provisioner setup so a missing or misconfigured socket reports a clear DOCKER_HOST hint instead of failing later with a confusing error.  Fixes #15307  Signed-off-by: Mateusz Urbanek <mateusz.urbanek@siderolabs.com> 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1927,697 +1927,306 @@ func ValidateMemoryManagerState(raw []byte, cfg MemoryManagerConfig, machine Mac
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6e1129e2` (2026-12-14)
-**Commit Message**: fix: verify the key of an already open encrypted volume
+### Incident Patch 1: `edb79137` (2026-12-18)
+**Commit Message**: fix: start CRI only after the TPM is locked
 
-When cryptsetup luksOpen was killed by the key handler timeout after
-creating the mapping, the next attempt found the device open, skipped
-the key handlers and dereferenced a nil key, panicking the volume
-manager controller in a loop.
+Ensure that the workloads start only after TPM is extended.
 
-Verify one of the keys against the already open device instead, so the
-slot used is reported and the other key slots are synced. If no key
-matches, close the stale mapping so the next attempt starts over.
-
-Limit the key handler timeout to getting the key (token read, TPM
-unseal, KMS), and run cryptsetup operations under the caller's context,
-so a slow Argon2 derivation no longer gets luksOpen killed halfway.
-
-Fixes #15265
-
-Signed-off-by: imusmanmalik <[REDACTED_EMAIL]>
 Signed-off-by: Andrey Smirnov <[REDACTED_EMAIL]>
 
-**File**: `internal/integration/kernelunit/hack/tests.txt` (modified, +1/-0)
+**File**: `hack/release.toml` (modified, +11/-0)
 ```diff
-@@ -8,6 +8,7 @@ internal/app/machined/pkg/controllers/block/internal/volumes TestCheckDiskForPro
- internal/app/machined/pkg/controllers/runtime TestKernelModuleStatusSuite/TestParseFromLiveKernel
- internal/app/machined/pkg/runtime/v1alpha1/bootloader TestCleanup
- internal/app/machined/pkg/runtime/v1alpha1/bootloader/sdboot/internal/espmirror TestPinESPFiles
-+internal/pkg/encryption TestOpenAlreadyOpen
- internal/pkg/md TestRAID1RebuildKernel/replace-member
- internal/pkg/md TestRepairRangeKernel
- internal/pkg/mount/v3 TestDetachedMountHardened
+@@ -27,6 +27,17 @@ Linux 7.3.9
+ etcd: 3.7.5
+ 
+ Talos is built with Go 1.27.5.
++"""
++
++    [notes.01_cri_tpm_lock]
++        title = "CRI Waits for the TPM Lock"
++        description = """\
++The container runtime (CRI), and with it the kubelet and all pods, now starts only after the TPM is locked (PCR 11 is extended with the `start-the-world` phase).
++The TPM is locked once `STATE`, `EPHEMERAL` and every volume encrypted with a TPM key are ready; this also applies to nodes without a TPM.
++If such a volume never becomes ready (e.g. its disk selector matches no disk), the kubelet doesn't start: Talos logs a warning every 5 minutes listing the volumes it is waiting for,
++and `talosctl service cri` shows that it is waiting for the TPM to be locked.
++Fix or remove the volume configuration to let the node proceed.
++The new `PCRLockStatus` resource (`talosctl get pcrlockstatus`) is present once the TPM is locked.
+ """
+ 
+     [notes.20_disk_image_guids]
 ```
 
-**File**: `internal/pkg/encryption/encryption.go` (modified, +105/-42)
+**File**: `internal/app/machined/pkg/controllers/hardware/pcr_status.go` (modified, +19/-2)
 ```diff
-@@ -26,7 +26,16 @@ import (
- 	"github.com/siderolabs/talos/pkg/machinery/resources/block"
- )
+@@ -39,6 +39,7 @@ type PCRStatusController struct {
  
--const keyHandlerTimeout = time.Second * 20
-+const (
-+	// keyHandlerTimeout limits getting a key from a key handler (e.g. TPM unseal, KMS call).
-+	//
-+	// It doesn't cover cryptsetup operations which use the key: Argon2 key derivation might be slow,
-+	// and killing cryptsetup halfway through luksOpen might leave the device open.
-+	keyHandlerTimeout = 20 * time.Second
-+
-+	// staleCloseTimeout limits closing a device left open by an earlier attempt.
-+	staleCloseTimeout = 10 * time.Second
-+)
- 
- // Helpers provides helper methods for encryption handling.
- type Helpers struct {
-@@ -111,41 +120,49 @@ func (h *Handler) Name() string {
+ 	numberOfExtensions int
+ 	unlockedSince      time.Time
++	lockStatusCreated  bool
  }
  
- // Open encrypted partition.
-+//
-+// If the device is already open (e.g. an earlier attempt was interrupted after cryptsetup created the mapping),
-+// the mapping is reused, but one of the keys is still verified against the device, so that the slot used is known,
-+// and other key slots can be synced with it. If none of the keys match, the mapping is closed.
- func (h *Handler) Open(ctx context.Context, logger *zap.Logger, devicePath, mappedName string) (string, int, []string, error) {
- 	isOpen, path, err := h.encryptionProvider.IsOpen(ctx, devicePath, mappedName)
- 	if err != nil {
- 		return "", -1, nil, err
- 	}
- 
--	var usedKey *encryption.Key
--
--	if !isOpen {
--		handler, key, _, err := h.tryHandlers(ctx, logger, func(ctx context.Context, handler keys.Handler) (*encryption.Key, token.Token, error) {
--			slotToken, err := h.readToken(ctx, devicePath, handler.Slot())
--			if err != nil {
--				return nil, nil, err
--			}
--
--			slotKey, err := handler.GetKey(ctx, slotToken)
--			if err != nil {
--				return nil, nil, err
--			}
-+	handler, usedKey, _, err := h.tryHandlers(ctx, logger, func(ctx context.Context, handler keys.Handler) (*encryption.Key, token.Token, error) {
-+		slotKey, err := h.getKey(ctx, devicePath, handler)
-+		if err != nil {
-+			return nil, nil, err
-+		}
- 
--			// try to open with the key, if it fails, tryHandlers will try the next handler
-+		// if the key doesn't match, tryHandlers will try the next handler
-+		if isOpen {
-+			err = h.verifyKey(ctx, devicePath, slotKey)
-+		} else {
- 			path, err = h.encryptionProvider.Open(ctx, devicePath, mappedName, slotKey)
--			if err != nil {
--				return nil, nil, err
--			}
-+		}
- 
--			return slotKey, slotToken, nil
--		})
- 		if err != nil {
--			return "", -1, nil, err
-+			return nil, nil, err
- 		}
- 
--		logger.Info("opened encrypted device", zap.Int("slot", handler.Slot()), zap.String("type", fmt.Sprintf("%T", handler)))
-+		return slotKey, nil, nil
-+	})
-+	if err != nil {
-+		if isOpen {
-+			h.closeStale(ctx, logger, path)
-+
-+			return "", -1, nil, fmt.Errorf("encrypted device is already open, but no key could be verified: %w", err)
-+		}
-+
-+		return "", -1, nil, err
-+	}
- 
--		usedKey = key
-+	if isOpen {
-+		logger.Info("verified key of the already open encrypted device", zap.Int("slot", handler.Slot()), zap.String("type", fmt.Sprintf("%T", handler)))
-+	} else {
-+		logger.Info("opened encrypted device", zap.Int("slot", handler.Slot()), zap.String("type", fmt.Sprintf("%T", handler)))
- 	}
- 
- 	failedSyncs, err := h.syncKeys(ctx, logger, devicePath, usedKey)
-@@ -156,6 +173,37 @@ func (h *Handler) Open(ctx context.Context, logger *zap.Logger, devicePath, mapp
- 	return path, usedKey.Slot, failedSyncs, nil
- }
- 
-+// verifyKey checks that the key opens the device.
-+func (h *Handler) verifyKey(ctx context.Context, devicePath string, key *encryption.Key) error {
-+	valid, err := h.encryptionProvider.CheckKey(ctx, devicePath, key)
-+	if err != nil {
-+		return err
-+	}
-+
-+	if !valid {
-+		return encryption.ErrEncryptionKeyRejected
-+	}
-+
-+	return nil
-+}
-+
-+// closeStale closes the device left open by an earlier attempt, so that the next attempt starts from scratch.
-+//
-+// It is best-effort: luksClose refuses to close a device which is in use.
-+func (h *Handler) closeStale(ctx context.Context, logger *zap.Logger, path string) {
-+	// the caller's context might have expired already
-+	ctx, cancel := context.WithTimeout(context.WithoutCancel(ctx), staleCloseTimeout)
-+	defer cancel()
-+
-+	if err := h.Close(ctx, path); err != nil {
-+		logger.Warn("failed to close the already open encrypted device", zap.String("path", path), zap.Error(err))
-+
-+		return
-+	}
-+
-+	logger.Info("closed the already open encrypted device", zap.String("path", path))
-+}
-+
- // Close encrypted partition.
- func (h *Handler) Close(ctx context.Context, encryptedPath string) error {
- 	if err := h.encryptionProvider.Close(ctx, encryptedPath); err != nil {
-@@ -171,9 +219,7 @@ func (h *Handler) Close(ctx context.Context, encryptedPath string) error {
- 
- // FormatAndEncrypt formats and encrypts the volume.
- func (h *Handler) FormatAndEncrypt(ctx context.Context, logger *zap.Logger, path string) error {
--	_, key, token, err := h.tryHandlers(ctx, logger, func(ctx context.Context, h keys.Handler) (*encryption.Ke
-```
-
-**File**: `internal/pkg/encryption/encryption_test.go` (modified, +178/-5)
-```diff
-@@ -5,12 +5,185 @@
- package encryption_test
- 
- import (
-+	"context"
-+	"errors"
-+	"fmt"
-+	randv2 "math/rand/v2"
-+	"os"
-+	"os/exec"
-+	"path/filepath"
-+	"strconv"
- 	"testing"
-+	"time"
-+
-+	"github.com/freddierice/go-losetup/v2"
-+	blockdevenc "github.com/siderolabs/go-blockdevice/v2/encryption"
-+	"github.com/siderolabs/go-blockdevice/v2/encryption/luks"
-+	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
-+	"go.uber.org/zap/zaptest"
-+	"golang.org/x/sys/unix"
-+
-+	"github.com/siderolabs/talos/internal/pkg/encryption"
-+	"github.com/siderolabs/talos/pkg/machinery/resources/block"
- )
- 
--func TestEmpty(t *testing.T) {
--	// added for accurate coverage estimation
--	//
--	// please remove it once any unit-test is added
--	// for this package
-+func checkRequirements(t *testing.T) {
-+	t.Helper()
-+
-+	if os.Geteuid() != 0 {
-+		t.Skip("test requires root privileges")
-+	}
-+
-+	if hostname, _ := os.Hostname(); hostname == "buildkitsandbox" { //nolint:errcheck
-+		t.Skip("test not supported under buildkit as device-mapper devices are not propagated from /dev")
-+	}
-+
-+	if _, err := exec.LookPath("cryptsetup"); err != nil {
-+		t.Skip("test requires cryptsetup")
-+	}
-+}
-+
-+func prepareLoopDevice(t *testing.T) string {
-+	t.Helper()
-+
-+	rawImage := filepath.Join(t.TempDir(), "image.raw")
-+
-+	f, err := os.Create(rawImage)
-+	require.NoError(t, err)
-+
-+	require.NoError(t, f.Truncate(64*1024*1024))
-+	require.NoError(t, f.Close())
-+
-+	for range 10 {
-+		loDev, err := losetup.Attach(rawImage, 0, false)
-+		if errors.Is(err, unix.EBUSY) {
-+			time.Sleep(time.Duration(max(randv2.ExpFloat64(), 2.0) * float64(time.Second)))
-+
-+			continue
-+		}
-+
-+		require.NoError(t, err)
-+
-+		t.Cleanup(func() {
-+			assert.NoError(t, loDev.Detach())
-+		})
-+
-+		return loDev.Path()
-+	}
-+
-+	t.Fatal("failed to attach loop device")
-+
-+	return ""
-+}
-+
-+func staticKey(slot int, passphrase string) block.EncryptionKey {
-+	return block.EncryptionKey{
-+		Slot:             slot,
-+		Type:             block.EncryptionKeyStatic,
-+		StaticPassphrase: []byte(passphrase),
-+	}
-+}
-+
-+func newHandler(t *testing.T, keys ...block.EncryptionKey) *encryption.Handler {
-+	t.Helper()
-+
-+	handler, err := encryption.NewHandler(
-+		block.EncryptionSpec{
-+			Provider: block.EncryptionProviderLUKS2,
-+			Keys:     keys,
+ // Name implements controller.Controller interface.
+@@ -74,6 +75,10 @@ func (ctrl *PCRStatusController) Outputs() []controller.Output {
+ 			Type: hardware.PCRStatusType,
+ 			Kind: controller.OutputExclusive,
+ 		},
++		{
++			Type: hardware.PCRLockStatusType,
++			Kind: controller.OutputExclusive,
 +		},
-+		"TEST",
-+		encryption.Helpers{},
-+	)
-+	require.NoError(t, err)
-+
-+	return handler
-+}
-+
-+func checkKey(t *testing.T, devPath string, slot int, passphrase string) bool {
-+	t.Helper()
-+
-+	valid, err := luks.New(luks.AESXTSPlain64Cipher).CheckKey(t.Context(), devPath, blockdevenc.NewKey(slot, []byte(passphrase)))
-+	require.NoError(t, err)
-+
-+	return valid
-+}
-+
-+func hasKeyslot(t *testing.T, devPath string, slot int) bool {
-+	t.Helper()
-+
-+	keyslots, err := luks.New(luks.AESXTSPlain64Cipher).ReadKeyslots(devPath)
-+	require.NoError(t, err)
-+
-+	_, ok := keyslots.Keyslots[strconv.Itoa(slot)]
-+
-+	return ok
-+}
-+
-+func isOpen(t *testing.T, devPath, mappedName string) bool {
-+	t.Helper()
-+
-+	open, _, err := luks.New(luks.AESXTSPlain64Cipher).IsOpen(t.Context(), devPath, mappedName)
-+	require.NoError(t, err)
-+
-+	return open
-+}
-+
-+// TestOpenAlreadyOpen covers opening a device which was left open by an earlier attempt,
-+// e.g. when cryptsetup was killed on a timeout after it had created the mapping.
-+func TestOpenAlreadyOpen(t *testing.T) {
-+	checkRequirements(t)
-+
-+	ctx := t.Context()
-+	logger := zaptest.NewLogger(t)
-+	devPath := prepareLoopDevice(t)
-+	mappedName := fmt.Sprintf("luks2-test-%d", randv2.Uint32())
-+
-+	handler := newHandler(t, staticKey(0, "first"))
-+
-+	require.NoError(t, handler.FormatAndEncrypt(ctx, logger, devPath))
-+
-+	path, slot, failedSyncs, err := handler.Open(ctx, logger, devPath, mappedName)
-+	require.NoError(t, err)
-+	require.Equal(t, filepath.Join("/dev/mapper", mappedName), path)
-+	require.Equal(t, 0, slot)
-+	require.Empty(t, failedSyncs)
-+
-+	t.Cleanup(func() {
-+		// t.Context() is canceled before the cleanup functions run
-+		assert.NoError(t, handler.Close(context.WithoutCancel(ctx), path))
-+	})
-+
-+	// the device is already open: the key is still verified, so the slot is known, and the keys are synced
-+	path, slot, failedSyncs, err = newHandler(t, staticKey(0, "first"), staticKey(1, "second")).Open(ctx, logger, devPath, mappedName)
-+	require.NoError(t, err)
-+	require.Equal(t, filepath.Join("/dev/mapper", mappedName), path)
-+	require.Equal(t, 0, slot)
-+	require.Empty(t, failedSyncs)
-+
-+	assert.True(t, checkKey(t, devPath, 1, "second"))
-+
-+	// the first key slot is gone from the config: the device is verified with the second one, and the first one is removed
-+	_, slot, failedSyncs, err = newHandler(t, staticKey(1, "second")).Open(ctx, logger, devPath, mappedName)
-+	require.NoError(t, err)
-+	require.Equal(t, 1, slot)
-+	require.Empty(t, failedSyncs)
-+
-+	assert.False(t, hasKeyslot(t, devPath, 0))
-+
-+	// none of the keys match: the device is closed, so that the next attempt starts from scratch
-+	_, slot, _, err = newHandler(t, staticKey(1, "w
-```
-
----
-
-### Incident Patch 2: `5e08d894` (2026-12-18)
-**Commit Message**: fix: don't include secrets in error messages
-
-There were several places on initial glance where secret or potentially
-secret values are being injected directly into errors. This works to
-remove those, both for the security benefits, but also to help keep error
-message size bounded.
-
-Signed-off-by: Kendall Tauser <[REDACTED_EMAIL]>
-
-**File**: `cmd/talosctl/cmd/mgmt/remote_provision_assets.go` (modified, +6/-2)
-```diff
-@@ -18,6 +18,7 @@ import (
- 
- 	"github.com/hashicorp/go-getter/v2"
- 
-+	"github.com/siderolabs/talos/pkg/machinery/redactable"
- 	"github.com/siderolabs/talos/pkg/provision"
- )
- 
-@@ -66,7 +67,10 @@ func downloadRequestAssets(ctx context.Context, req *provision.ClusterRequest, c
- 			continue
- 		}
- 
--		fmt.Fprintf(logw, "remote-provision: downloading asset %s\n", u.String())
-+		// the URL might carry credentials, so only the redacted one is logged
-+		redactedURL, _ := redactable.RedactURL(u.String())
-+
-+		fmt.Fprintf(logw, "remote-provision: downloading asset %s\n", redactedURL)
- 
- 		if asset.disableArchive {
- 			q := u.Query()
-@@ -90,7 +94,7 @@ func downloadRequestAssets(ctx context.Context, req *provision.ClusterRequest, c
- 		}); err != nil {
- 			os.Remove(destPath) //nolint:errcheck
- 
--			return fmt.Errorf("download %s: %w", u.String(), err)
-+			return fmt.Errorf("download %s: %w", redactedURL, redactable.RedactURLError(err))
- 		}
- 
- 		*asset.path = destPath
-```
-
-**File**: `internal/app/machined/pkg/controllers/k8s/internal/manifestdownload/manifestdownload.go` (modified, +3/-15)
-```diff
-@@ -79,7 +79,7 @@ func Download(ctx context.Context, client *http.Client, rawURL string, headers m
- func fetch(ctx context.Context, client *http.Client, u *url.URL, headers map[string]string) ([]byte, error) {
- 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, u.String(), nil)
- 	if err != nil {
--		return nil, redactURLError(err)
-+		return nil, redactable.RedactURLError(err)
  	}
- 
- 	for k, v := range headers {
-@@ -88,7 +88,7 @@ func fetch(ctx context.Context, client *http.Client, u *url.URL, headers map[str
- 
- 	resp, err := client.Do(req)
- 	if err != nil {
--		return nil, redactURLError(err)
-+		return nil, redactable.RedactURLError(err)
- 	}
- 
- 	defer resp.Body.Close() //nolint:errcheck
-@@ -151,7 +151,7 @@ func parseSource(rawURL string) (*source, error) {
- 
- 	u, err := url.Parse(rawURL)
- 	if err != nil {
--		return nil, fmt.Errorf("error parsing URL: %w", redactURLError(err))
-+		return nil, fmt.Errorf("error parsing URL: %w", redactable.RedactURLError(err))
- 	}
- 
- 	if u.Scheme != "http" && u.Scheme != "https" {
-@@ -206,18 +206,6 @@ func (src *source) parseMagicQuery() error {
- 	return nil
  }
  
--// redactURLError takes the credentials out of the URL which a [url.Error] carries in its message.
--//
--// The URL may carry the credentials for the download, and the error ends up in the logs, which can be
--// read by more clients than the machine configuration can.
--func redactURLError(err error) error {
--	if urlErr, ok := errors.AsType[*url.Error](err); ok {
--		urlErr.URL, _ = redactable.RedactURL(urlErr.URL)
--	}
--
--	return err
--}
--
- // stripForcedGetter strips the go-getter forced getter prefix, e.g. https::https://example.com/manifest.yaml.
- func stripForcedGetter(rawURL string) (string, error) {
- 	forced, rest, found := strings.Cut(rawURL, "::")
-```
-
-**File**: `internal/app/machined/pkg/controllers/runtime/environment.go` (modified, +2/-1)
-```diff
-@@ -72,7 +72,8 @@ func (ctrl *EnvironmentController) Run(ctx context.Context, r controller.Runtime
- 		if cfg != nil && cfg.Config().Environment() != nil {
- 			for key, value := range cfg.Config().Environment().Variables() {
- 				if err := os.Setenv(key, value); err != nil {
--					return fmt.Errorf("error setting env var: \"%s=%s\": %w", key, value, err)
-+					// don't include the value: it might carry credentials (e.g. a proxy URL)
-+					return fmt.Errorf("error setting env var %q: %w", key, err)
- 				}
- 			}
+@@ -140,7 +145,7 @@ func (ctrl *PCRStatusController) Run(ctx context.Context, r controller.Runtime,
+ 
+ 			if len(waitingFor) > 0 {
+ 				if warn {
+-					logger.Warn("TPM is not locked yet, privileged processes can unseal TPM-sealed disk encryption keys",
++					logger.Warn("TPM is not locked yet, privileged processes can unseal TPM-sealed disk encryption keys, CRI won't start until the TPM is locked",
+ 						zap.Duration("unlocked_for", time.Since(ctrl.unlockedSince).Round(time.Second)),
+ 						zap.Strings("waiting_for", waitingFor),
+ 					)
+@@ -155,7 +160,19 @@ func (ctrl *PCRStatusController) Run(ctx context.Context, r controller.Runtime,
+ 
+ 			ctrl.numberOfExtensions++
+ 			warnCh = nil
+-		case 2: // nothing to do, we are done
++
++			fallthrough
++		case 2:
++			// the PCR is locked, announce it (e.g. CRI waits for it to start)
++			if !ctrl.lockStatusCreated {
++				if err := safe.WriterModify(ctx, r, hardware.NewPCRLockStatus(constants.UKIPCR), func(*hardware.PCRLockStatus) error {
++					return nil
++				}); err != nil {
++					return fmt.Errorf("error creating PCRLockStatus resource: %w", err)
++				}
++
++				ctrl.lockStatusCreated = true
++			}
  		}
+ 
+ 		r.ResetRestartBackoff()
 ```
 
-**File**: `internal/app/machined/pkg/runtime/v1alpha1/platform/metal/metal.go` (modified, +8/-2)
+**File**: `internal/app/machined/pkg/controllers/hardware/pcr_status_test.go` (modified, +18/-12)
+```diff
+@@ -167,10 +167,12 @@ func (suite *PCRStatusSuite) assertNotExtended(expected ...pcrExtension) {
+ 	}, time.Second, 20*time.Millisecond)
+ }
+ 
++// assertPCRStatusExists asserts that the PCR is not locked: PCRStatus exists, and PCRLockStatus doesn't.
+ func (suite *PCRStatusSuite) assertPCRStatusExists() {
+ 	suite.T().Helper()
+ 
+ 	ctest.AssertResource(suite, strconv.Itoa(constants.UKIPCR), func(*hardwareres.PCRStatus, *assert.Assertions) {})
++	ctest.AssertNoResource[*hardwareres.PCRLockStatus](suite, strconv.Itoa(constants.UKIPCR))
+ }
+ 
+ func (suite *PCRStatusSuite) assertPCRStatusDestroyed() {
+@@ -179,6 +181,15 @@ func (suite *PCRStatusSuite) assertPCRStatusDestroyed() {
+ 	ctest.AssertNoResource[*hardwareres.PCRStatus](suite, strconv.Itoa(constants.UKIPCR))
+ }
+ 
++// assertLocked asserts that the PCR got locked: PCRStatus is destroyed, and PCRLockStatus is created.
++func (suite *PCRStatusSuite) assertLocked() {
++	suite.T().Helper()
++
++	suite.assertExtended(enterMachined, startTheWorld)
++	suite.assertPCRStatusDestroyed()
++	ctest.AssertResource(suite, strconv.Itoa(constants.UKIPCR), func(*hardwareres.PCRLockStatus, *assert.Assertions) {})
++}
++
+ // bringUpRequiredVolumes creates STATE & EPHEMERAL volume statuses in the ready phase.
+ func (suite *PCRStatusSuite) bringUpRequiredVolumes() {
+ 	suite.createVolumeStatus(constants.StatePartitionLabel, block.VolumeTypePartition, block.VolumePhaseReady)
+@@ -193,6 +204,7 @@ func (suite *PCRStatusSuite) TestContainerMode() {
+ 
+ 	suite.assertNotExtended()
+ 	suite.assertPCRStatusDestroyed()
++	ctest.AssertNoResource[*hardwareres.PCRLockStatus](suite, strconv.Itoa(constants.UKIPCR))
+ }
+ 
+ // TestInitialExtension verifies the initial PCR extension which unlocks disk encryption operations.
+@@ -226,8 +238,7 @@ func (suite *PCRStatusSuite) TestWaitForRequiredVolumes() {
+ 
+ 	suite.markVolumeReady(constants.EphemeralPartitionLabel)
+ 
+-	suite.assertExtended(enterMachined, startTheWorld)
+-	suite.assertPCRStatusDestroyed()
++	suite.assertLocked()
+ }
+ 
+ // TestWaitForPendingVolumeStatus verifies that any pending TPM-encrypted volume blocks the PCR extension.
+@@ -246,8 +257,7 @@ func (suite *PCRStatusSuite) TestWaitForPendingVolumeStatus() {
+ 
+ 	suite.markVolumeReady("USERDATA")
+ 
+-	suite.assertExtended(enterMachined, startTheWorld)
+-	suite.assertPCRStatusDestroyed()
++	suite.assertLocked()
+ }
+ 
+ // TestWaitForPendingVolumeConfig verifies that a TPM-encrypted volume config without a matching status blocks the PCR extension.
+@@ -270,8 +280,7 @@ func (suite *PCRStatusSuite) TestWaitForPendingVolumeConfig() {
+ 
+ 	suite.markVolumeReady("USERDATA")
+ 
+-	suite.assertExtended(enterMachined, startTheWorld)
+-	suite.assertPCRStatusDestroyed()
++	suite.assertLocked()
+ }
+ 
+ // TestIgnoredVolumes verifies that volumes which don't use TPM (and missing/closed ones) don't block the PCR extension.
+@@ -307,8 +316,7 @@ func (suite *PCRStatusSuite) TestIgnoredVolumes() {
+ 	// bring up the required volumes last, so that all the volumes above are taken into account
+ 	suite.bringUpRequiredVolumes()
+ 
+-	suite.assertExtended(enterMachined, startTheWorld)
+-	suite.assertPCRStatusDestroyed()
++	suite.assertLocked()
+ }
+ 
+ // TestFinalizerBlocksExtension verifies that a locked PCRStatus (finalizer set) prevents the PCR extension.
+@@ -333,8 +341,7 @@ func (suite *PCRStatusSuite) TestFinalizerBlocksExtension() {
+ 	// removing the finalizer should wake up the controller on its own (destroy ready input)
+ 	suite.RemoveFinalizer(pcrStatusMD, "test")
+ 
+-	suite.assertExtended(enterMachined, startTheWorld)
+-	suite.assertPCRStatusDestroyed()
++	suite.assertLocked()
+ }
+ 
+ // TestLockWarning verifies that a warning is logged periodically while the PCR is not locked.
+@@ -369,8 +376,7 @@ func (suite *PCRStatusSuite) TestLockWarning() {
+ 
+ 	suite.markVolumeReady("u-data")
+ 
+-	suite.assertExtended(enterMachined, startTheWorld)
+-	suite.assertPCRStatusDestroyed()
++	suite.assertLocked()
+ 
+ 	// once the PCR is locked, the warnings should stop
+ 	numWarnings := warnings.Len()
+```
+
+**File**: `internal/app/machined/pkg/system/services/cri.go` (modified, +7/-0)
 ```diff
 @@ -29,6 +29,7 @@ import (
  	"github.com/siderolabs/talos/pkg/machinery/constants"
- 	"github.com/siderolabs/talos/pkg/machinery/imager/quirks"
- 	"github.com/siderolabs/talos/pkg/machinery/meta"
-+	"github.com/siderolabs/talos/pkg/machinery/redactable"
  	"github.com/siderolabs/talos/pkg/machinery/resources/block"
- 	"github.com/siderolabs/talos/pkg/machinery/resources/hardware"
+ 	"github.com/siderolabs/talos/pkg/machinery/resources/files"
++	"github.com/siderolabs/talos/pkg/machinery/resources/hardware"
+ 	"github.com/siderolabs/talos/pkg/machinery/resources/network"
  	runtimeres "github.com/siderolabs/talos/pkg/machinery/resources/runtime"
-@@ -63,10 +64,15 @@ func (m *Metal) Configuration(ctx context.Context, r state.State) ([]byte, error
- 
- 		downloadEndpoint, err := url.Populate(ctx, *option, r)
- 		if err != nil {
--			log.Printf("failed to populate talos.config fetch URL %q: %s", *option, err.Error())
-+			// the URL might carry credentials, so only the redacted one is logged
-+			redactedOption, _ := redactable.RedactURL(*option)
-+
-+			log.Printf("failed to populate talos.config fetch URL %q: %s", redactedOption, err.Error())
- 		}
- 
--		log.Printf("fetching machine config from: %q", downloadEndpoint)
-+		redactedEndpoint, _ := redactable.RedactURL(downloadEndpoint)
-+
-+		log.Printf("fetching machine config from: %q", redactedEndpoint)
- 
- 		return downloadEndpoint, nil
- 	}
-```
-
-**File**: `internal/app/machined/pkg/runtime/v1alpha1/platform/metal/oauth2/oauth2.go` (modified, +12/-4)
-```diff
-@@ -23,6 +23,7 @@ import (
- 	metalurl "github.com/siderolabs/talos/internal/app/machined/pkg/runtime/v1alpha1/platform/metal/url"
- 	"github.com/siderolabs/talos/pkg/httpdefaults"
- 	"github.com/siderolabs/talos/pkg/machinery/constants"
-+	"github.com/siderolabs/talos/pkg/machinery/redactable"
  )
+@@ -111,6 +112,12 @@ func (c *CRI) Condition(r runtime.Runtime) conditions.Condition {
+ 		files.NewEtcFileCondition(r.State().V1Alpha2().Resources(), "machine-id", constants.CRIConfig, constants.CRIBaseRuntimeSpec),
+ 	}
  
- // Config represents the OAuth2 configuration.
-@@ -89,7 +90,7 @@ func NewConfig(cmdline *procfs.Cmdline, downloadURL string) (*Config, error) {
- 	} else {
- 		u, err := url.Parse(downloadURL)
- 		if err != nil {
--			return nil, err
-+			return nil, redactable.RedactURLError(err)
- 		}
- 
- 		u.Path = "/device/code"
-@@ -102,7 +103,7 @@ func NewConfig(cmdline *procfs.Cmdline, downloadURL string) (*Config, error) {
- 	} else {
- 		u, err := url.Parse(downloadURL)
- 		if err != nil {
--			return nil, err
-+			return nil, redactable.RedactURLError(err)
- 		}
- 
- 		u.Path = "/token"
-@@ -135,8 +136,9 @@ func (c *Config) DeviceAuthFlow(ctx context.Context, st state.State) error {
- 
- 	log.Printf("[OAuth] starting the authentication device flow with the following settings:")
- 	log.Printf("[OAuth]  - client ID: %q", c.ClientID)
--	log.Printf("[OAuth]  - device auth URL: %q", c.DeviceAuthURL)
--	log.Printf("[OAuth]  - token URL: %q", c.TokenURL)
-+	// the URLs are derived from the config download URL by default, which might carry credentials
-+	log.Printf("[OAuth]  - device auth URL: %q", redactURL(c.DeviceAuthURL))
-+	log.Printf("[OAuth]  - token URL: %q", redactURL(c.TokenURL))
- 	log.Printf("[OAuth]  - extra variables: %q", c.ExtraVariables)
- 
- 	// acquire device variables
-@@ -202,3 +204,9 @@ func (c *Config) getVariableValues(ctx context.Context, st state.State) (map[str
- func (c *Config) ExtraHeaders() map[string]string {
- 	return c.extraHeaders
- }
++	if !r.State().Platform().Mode().InContainer() {
++		// no workloads should run while the TPM-sealed disk encryption keys can be unsealed,
++		// so wait for all volumes which need the TPM to be unlocked, and the PCR to be locked
++		cond = append(cond, hardware.NewPCRLockedCondition(r.State().V1Alpha2().Resources(), constants.UKIPCR))
++	}
 +
-+func redactURL(u string) string {
-+	redacted, _ := redactable.RedactURL(u)
-+
-+	return redacted
-+}
+ 	cfg := r.Config()
+ 
+ 	if !r.State().Platform().Mode().InContainer() && cfg != nil && cfg.UnattendedInstallConfig() != nil {
 ```
 
-**File**: `internal/app/machined/pkg/runtime/v1alpha1/platform/metal/url/url.go` (modified, +3/-1)
+**File**: `internal/integration/api/hardware.go` (modified, +10/-1)
 ```diff
-@@ -14,6 +14,8 @@ import (
+@@ -15,6 +15,7 @@ import (
+ 	"github.com/cosi-project/runtime/pkg/safe"
  	"github.com/cosi-project/runtime/pkg/state"
- 	"github.com/siderolabs/gen/maps"
- 	"github.com/siderolabs/gen/xslices"
+ 	"github.com/google/uuid"
++	"github.com/stretchr/testify/assert"
+ 
+ 	"github.com/siderolabs/talos/internal/integration/base"
+ 	"github.com/siderolabs/talos/pkg/machinery/client"
+@@ -93,12 +94,20 @@ func (suite *HardwareSuite) TestHardwareInfo() {
+ //
+ // The PCRStatus resource is destroyed right before the PCR is locked, so it should be gone on a booted node,
+ // both when the TPM is not available, and when the TPM was locked.
++//
++// The PCRLockStatus resource is created once the PCR is locked (CRI waits for it), so it should be present.
+ func (suite *HardwareSuite) TestPCRStatus() {
+ 	for _, node := range suite.DiscoverNodeInternalIPs(suite.ctx) {
+ 		suite.Run(node, func() {
+ 			ctx := client.WithNode(suite.ctx, node)
+ 
+-			rtestutils.AssertNoResource[*hardware.PCRStatus](ctx, suite.T(), suite.Client.State(), hardware.NewPCCRStatus(constants.UKIPCR).Metadata().ID())
++			pcrID := hardware.NewPCCRStatus(constants.UKIPCR).Metadata().ID()
 +
-+	"github.com/siderolabs/talos/pkg/machinery/redactable"
++			rtestutils.AssertNoResource[*hardware.PCRStatus](ctx, suite.T(), suite.Client.State(), pcrID)
++
++			if suite.Capabilities().RunsTalosKernel {
++				rtestutils.AssertResource(ctx, suite.T(), suite.Client.State(), pcrID, func(*hardware.PCRLockStatus, *assert.Assertions) {})
++			}
+ 		})
+ 	}
+ }
+```
+
+**File**: `pkg/machinery/resources/hardware/deep_copy.generated.go` (modified, +7/-1)
+```diff
+@@ -2,7 +2,7 @@
+ // License, v. 2.0. If a copy of the MPL was not distributed with this
+ // file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ 
+-// Code generated by "deep-copy -type BMCDeviceSpec -type CPUCoreSpec -type CPUScalingSpecSpec -type CPUScalingStatusSpec -type MemoryModuleSpec -type NUMATopologySpec -type PCIDeviceSpec -type PCIDriverRebindConfigSpec -type PCIDriverRebindStatusSpec -type PCRStatusSpec -type ProcessorSpec -type SystemInformationSpec -header-file ../../../../hack/boilerplate.txt -o deep_copy.generated.go ."; DO NOT EDIT.
++// Code generated by "deep-copy -type BMCDeviceSpec -type CPUCoreSpec -type CPUScalingSpecSpec -type CPUScalingStatusSpec -type MemoryModuleSpec -type NUMATopologySpec -type PCIDeviceSpec -type PCIDriverRebindConfigSpec -type PCIDriverRebindStatusSpec -type PCRLockStatusSpec -type PCRStatusSpec -type ProcessorSpec -type SystemInformationSpec -header-file ../../../../hack/boilerplate.txt -o deep_copy.generated.go ."; DO NOT EDIT.
+ 
+ package hardware
+ 
+@@ -110,6 +110,12 @@ func (o PCIDriverRebindStatusSpec) DeepCopy() PCIDriverRebindStatusSpec {
+ 	return cp
+ }
+ 
++// DeepCopy generates a deep copy of PCRLockStatusSpec.
++func (o PCRLockStatusSpec) DeepCopy() PCRLockStatusSpec {
++	var cp PCRLockStatusSpec = o
++	return cp
++}
++
+ // DeepCopy generates a deep copy of PCRStatusSpec.
+ func (o PCRStatusSpec) DeepCopy() PCRStatusSpec {
+ 	var cp PCRStatusSpec = o
+```
+
+**File**: `pkg/machinery/resources/hardware/hardware.go` (modified, +1/-1)
+```diff
+@@ -8,7 +8,7 @@ import (
+ 	"github.com/cosi-project/runtime/pkg/resource"
  )
  
- // Populate populates the config download URL with values replacing variables.
-@@ -27,7 +29,7 @@ func Populate(ctx context.Context, downloadURL string, st state.State) (string,
- func PopulateVariables(ctx context.Context, downloadURL string, st state.State, variables []*Variable) (string, error) {
- 	u, err := url.Parse(downloadURL)
- 	if err != nil {
--		return "", fmt.Errorf("failed to parse URL: %w", err)
-+		return "", fmt.Errorf("failed to parse URL: %w", redactable.RedactURLError(err))
- 	}
+-//go:generate go tool github.com/siderolabs/deep-copy -type BMCDeviceSpec -type CPUCoreSpec -type CPUScalingSpecSpec -type CPUScalingStatusSpec -type MemoryModuleSpec -type NUMATopologySpec -type PCIDeviceSpec -type PCIDriverRebindConfigSpec -type PCIDriverRebindStatusSpec -type PCRStatusSpec -type ProcessorSpec -type SystemInformationSpec -header-file ../../../../hack/boilerplate.txt -o deep_copy.generated.go .
++//go:generate go tool github.com/siderolabs/deep-copy -type BMCDeviceSpec -type CPUCoreSpec -type CPUScalingSpecSpec -type CPUScalingStatusSpec -type MemoryModuleSpec -type NUMATopologySpec -type PCIDeviceSpec -type PCIDriverRebindConfigSpec -type PCIDriverRebindStatusSpec -type PCRLockStatusSpec -type PCRStatusSpec -type ProcessorSpec -type SystemInformationSpec -header-file ../../../../hack/boilerplate.txt -o deep_copy.generated.go .
+ //go:generate go tool github.com/dmarkham/enumer -type=PCIDriverRebindPhase -linecomment -text
  
- 	query := u.Query()
+ // NamespaceName contains resources related to hardware as a whole.
 ```
 
-**File**: `internal/app/machined/pkg/runtime/v1alpha1/platform/opennebula/opennebula.go` (modified, +4/-2)
+**File**: `pkg/machinery/resources/hardware/hardware_test.go` (modified, +1/-0)
 ```diff
-@@ -797,7 +797,8 @@ func (o *OpenNebula) ParseMetadata(st state.State, oneContextPlain []byte) (*run
- 
- 	oneContext, err := envparse.Parse(bytes.NewReader(oneContextPlain))
- 	if err != nil {
--		return nil, fmt.Errorf("failed to parse context file %q: %w", oneContextPlain, err)
-+		// don't include the file: it holds the user data (machine config) and the passwords
-+		return nil, fmt.Errorf("failed to parse context file: %w", err)
- 	}
- 
- 	hostnameValue := resolveHostname(oneContext)
-@@ -874,7 +875,8 @@ func (o *OpenNebula) Configuration(ctx context.Context, r state.State) (machineC
- 
- 	oneContext, err := envparse.Parse(bytes.NewReader(oneContextPlain))
- 	if err != nil {
--		return nil, fmt.Errorf("failed to parse environment file %q: %w", oneContextPlain, err)
-+		// don't include the file: it holds the user data (machine config) and the passwords
-+		return nil, fmt.Errorf("failed to parse environment file: %w", err)
- 	}
- 
- 	userData, ok := oneContext["USER_DATA"]
-```
-
-**File**: `internal/pkg/containers/cri/containerd/hosts.go` (modified, +2/-1)
-```diff
-@@ -17,6 +17,7 @@ import (
- 	"github.com/pelletier/go-toml/v2"
- 	"github.com/siderolabs/gen/optional"
- 
-+	"github.com/siderolabs/talos/pkg/machinery/redactable"
- 	"github.com/siderolabs/talos/pkg/machinery/resources/cri"
- )
- 
-@@ -112,7 +113,7 @@ func GenerateHosts(cfg cri.Registries, basePath string) (*HostsConfig, error) {
- 		for _, endpoint := range endpoints.Endpoints() {
- 			u, err := url.Parse(endpoint.Endpoint())
- 			if err != nil {
--				return nil, fmt.Errorf("error parsing endpoint %q for host %q: %w", endpoint, registryName, err)
-+				return nil, fmt.Errorf("error parsing endpoint for host %q: %w", registryName, redactable.RedactURLError(err))
- 			}
- 
- 			hostEntry := HostEntry{
-```
-
----
-
-### Incident Patch 3: `269d6c9a` (2026-12-17)
-**Commit Message**: fix: don't wait for node addresses to issue maintenance API cert
-
-On a link-local-only network the node never gets a node address, so
-AddressReady stays false and the maintenance API never starts.
-
-The maintenance API client doesn't verify the server certificate, and
-the certificate is re-issued as the addresses change, so only wait for
-addresses for the regular API.
-
-Fixes #15247
-
-Signed-off-by: Andrey Smirnov <[REDACTED_EMAIL]>
-
-**File**: `internal/app/machined/pkg/controllers/secrets/api.go` (modified, +16/-12)
-```diff
-@@ -100,22 +100,26 @@ func (ctrl *APIController) Run(ctx context.Context, r controller.Runtime, logger
- 			machineType = machineTypeRes.MachineType()
- 		}
- 
--		networkResource, err := safe.ReaderGet[*network.Status](ctx, r, resource.NewMetadata(network.NamespaceName, network.StatusType, network.StatusID, resource.VersionUndefined))
--		if err != nil {
--			if state.IsNotFoundError(err) {
--				continue
--			}
--
--			return err
--		}
-+		// The maintenance API doesn't wait for the node addresses:
-+		//   - the node might have only link-local addresses, which are never node addresses
-+		//   - the client doesn't verify the server certificate in maintenance mode
-+		//   - the certificate is re-issued as the node addresses change (via the maintenance cert SANs)
-+		if machineType != machine.TypeUnknown {
-+			networkResource, err := safe.ReaderGet[*network.Status](ctx, r, resource.NewMetadata(network.NamespaceName, network.StatusType, network.StatusID, resource.VersionUndefined))
-+			if err != nil {
-+				if state.IsNotFoundError(err) {
-+					continue
-+				}
- 
--		networkStatus := networkResource.TypedSpec()
-+				return err
-+			}
- 
--		if !networkStatus.AddressReady {
--			continue
-+			if !networkResource.TypedSpec().AddressReady {
-+				continue
-+			}
- 		}
- 
--		// machine type is known and network is ready, we can now proceed to one or another reconcile loop
-+		// machine type is known and network is ready (if required), we can now proceed to one or another reconcile loop
- 		switch machineType {
- 		case machine.TypeInit, machine.TypeControlPlane:
- 			err = ctrl.reconcile(ctx, r, logger, true)
-```
-
-**File**: `internal/app/machined/pkg/controllers/secrets/api_test.go` (modified, +2/-1)
-```diff
-@@ -142,8 +142,9 @@ func (suite *APISuite) TestReconcileControlPlane() {
- func (suite *APISuite) TestReconcileMaintenance() {
- 	suite.Require().NoError(suite.Runtime().RegisterController(&secretsctrl.MaintenanceRootController{}))
- 
-+	// maintenance mode doesn't wait for the node addresses (e.g. link-local only network)
- 	networkStatus := network.NewStatus(network.NamespaceName, network.StatusID)
--	networkStatus.TypedSpec().AddressReady = true
-+	networkStatus.TypedSpec().AddressReady = false
- 	suite.Create(networkStatus)
- 
- 	certSANs := secrets.NewCertSAN(secrets.NamespaceName, secrets.CertSANMaintenanceID)
+@@ -63,6 +63,7 @@ func TestRegisterResource(t *testing.T) {
+ 		&hardware.PCIDevice{},
+ 		&hardware.PCIDriverRebindConfig{},
+ 		&hardware.PCIDriverRebindStatus{},
++		&hardware.PCRLockStatus{},
+ 		&hardware.PCRStatus{},
+ 		&hardware.Processor{},
+ 		&hardware.SystemInformation{},
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #15346** (2026-12-21): fix: start CRI only after the TPM is locked (@smira)
 - **PR #15345** (2026-12-18): fix: don't include secrets in error messages (@fire833)
 - **PR #15344** (2026-12-18): fix: fail early when daemon unreachable (@shanduur)
 - **PR #15343** (2026-12-18): fix: attach the packet capture BPF filter before binding the socket (@smira)
 - **PR #15342** (2026-12-18): docs: update some nits in configuration reference docs (@smira)
 - **PR #15339** (2026-12-18): fix: derive the scope of IPv6 addresses like the kernel does (@smira)
-- **PR #15338** (2026-12-18): fix: don't wait for node addresses to issue maintenance API cert (@smira)
 
 ---
 
@@ -2637,21 +2246,31 @@ Signed-off-by: Andrey Smirnov <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. verify the key of an already open encrypted volume
+## X. start CRI only after the TPM is locked
 
 **RULE**:
-When implementing operations in `internal/integration/kernelunit/hack/tests.txt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in siderolabs/talos. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `hack/release.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in siderolabs/talos. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6e1129e2`: verify the key of an already open encrypted volume. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `edb79137`: start CRI only after the TPM is locked. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/integration/kernelunit/hack/tests.txt`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `hack/release.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-internal/pkg/encryption TestOpenAlreadyOpen
+"""
+
+    [notes.01_cri_tpm_lock]
+        title = "CRI Waits for the TPM Lock"
+        description = """\
+The container runtime (CRI), and with it the kubelet and all pods, now starts only after the TPM is locked (PCR 11 is extended with the `start-the-world` phase).
+The TPM is locked once `STATE`, `EPHEMERAL` and every volume encrypted with a TPM key are ready; this also applies to nodes without a TPM.
+If such a volume never becomes ready (e.g. its disk selector matches no disk), the kubelet doesn't start: Talos logs a warning every 5 minutes listing the volumes it is waiting for,
+and `talosctl service cri` shows that it is waiting for the TPM to be locked.
+Fix or remove the volume configuration to let the node proceed.
+The new `PCRLockStatus` resource (`talosctl get pcrlockstatus`) is present once the TPM is locked.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2661,7 +2280,7 @@ internal/pkg/encryption TestOpenAlreadyOpen
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6e1129e2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `edb79137` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

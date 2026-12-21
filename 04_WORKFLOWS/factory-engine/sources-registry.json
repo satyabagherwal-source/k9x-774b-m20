@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-21T09:06:48.855Z",
-    "lastVerified": "2026-12-21T09:06:48.855Z",
+    "lastChecked": "2026-12-21T09:20:46.822Z",
+    "lastVerified": "2026-12-21T09:20:46.822Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -245,9 +245,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-21T07:59:16.209Z",
+    "lastChecked": "2026-12-21T09:20:39.760Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-21T07:59:16.209Z"
+    "lastVerified": "2026-12-21T09:20:39.760Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -696,9 +696,9 @@
   "hashicorp-boundary": {
     "name": "boundary",
     "officialUrl": "https://github.com/hashicorp/boundary",
-    "lastChecked": "2026-12-21T02:15:25.645Z",
+    "lastChecked": "2026-12-21T09:20:34.792Z",
     "revisionIdentifier": "eeb38a1a",
-    "lastVerified": "2026-12-21T02:15:25.645Z"
+    "lastVerified": "2026-12-21T09:20:34.792Z"
   },
   "qdrant-qdrant": {
     "name": "qdrant",
@@ -972,9 +972,9 @@
   "burntsushi-ripgrep": {
     "name": "ripgrep",
     "officialUrl": "https://github.com/BurntSushi/ripgrep",
-    "lastChecked": "2026-12-19T17:54:24.944Z",
+    "lastChecked": "2026-12-21T09:20:24.848Z",
     "revisionIdentifier": "3e85c6c1",
-    "lastVerified": "2026-12-19T17:54:24.944Z"
+    "lastVerified": "2026-12-21T09:20:24.848Z"
   },
   "hf-stabilityai-stable-diffusion-xl-base-1.0": {
     "name": "stabilityai/stable-diffusion-xl-base-1.0",
@@ -1877,22 +1877,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "siderolabs-talos": {
-    "name": "talos",
+    "name": "siderolabs/talos",
     "officialUrl": "https://github.com/siderolabs/talos",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-20T04:43:51.689Z",
-    "lastVerified": "2026-12-20T04:43:51.689Z",
+    "lastChecked": "2026-12-21T09:20:37.368Z",
+    "lastVerified": "2026-12-21T09:20:37.368Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-siderolabs-talos",
-    "contentHash": "520cae559506c0ee685cf36c3492aa415ae89a544796f75d1d631a81b5388b7b",
+    "contentHash": "b0d7a79cfa887455ab22f9e01b1f034370d49b13994f67e6b929bf3702896b0e",
     "promotedRulesCount": 1,
-    "recentFixesCount": 7,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "5e08d894"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "sigstore-cosign": {
     "name": "cosign",
@@ -4638,9 +4637,9 @@
   "malisper-pgrust": {
     "name": "pgrust",
     "officialUrl": "https://github.com/malisper/pgrust",
-    "lastChecked": "2026-12-20T02:05:27.528Z",
+    "lastChecked": "2026-12-21T09:20:37.336Z",
     "revisionIdentifier": "df8a9bb4",
-    "lastVerified": "2026-12-20T02:05:27.528Z"
+    "lastVerified": "2026-12-21T09:20:37.336Z"
   },
   "hf-cloudflare-clef-2": {
     "name": "Cloudflare/clef-2",
@@ -9147,9 +9146,9 @@
   "mochidiffusion-mochidiffusion": {
     "name": "MochiDiffusion",
     "officialUrl": "https://github.com/MochiDiffusion/MochiDiffusion",
-    "lastChecked": "2026-12-17T22:30:28.968Z",
+    "lastChecked": "2026-12-21T09:20:29.699Z",
     "revisionIdentifier": "e9e0d755",
-    "lastVerified": "2026-12-17T22:30:28.968Z"
+    "lastVerified": "2026-12-21T09:20:29.699Z"
   },
   "folkbench-folkbench": {
     "name": "folkbench",
@@ -11197,14 +11196,14 @@
     "officialUrl": "https://github.com/sindresorhus/got",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-15T15:37:55.001Z",
-    "lastVerified": "2026-12-15T15:37:55.001Z",
+    "lastChecked": "2026-12-21T09:20:31.064Z",
+    "lastVerified": "2026-12-21T09:20:31.064Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-sindresorhus-got",
-    "contentHash": "81bd3429f76c62fa61f4010889f698e731157e503ab40c68866caaa6133bd81b",
+    "contentHash": "bf459c622989bd95a3917696267dab5b999cdf6b16d66c27327804ded1644826",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

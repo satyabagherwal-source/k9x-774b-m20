@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-21T08:47:15.381Z",
+  "last_updated": "2026-12-21T09:20:42.968Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -11121,14 +11121,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-siderolabs-talos",
-      "content_hash": "520cae559506c0ee685cf36c3492aa415ae89a544796f75d1d631a81b5388b7b",
-      "verified_at": "2026-12-19T01:24:51.096Z",
+      "content_hash": "b0d7a79cfa887455ab22f9e01b1f034370d49b13994f67e6b929bf3702896b0e",
+      "verified_at": "2026-12-21T09:20:42.967Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T01:24:51.096Z"
+      "last_updated": "2026-12-21T09:20:42.967Z"
     },
     "zilliztech/claude-context": {
       "repository": "zilliztech/claude-context",
@@ -14376,14 +14376,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sindresorhus-got",
-      "content_hash": "81bd3429f76c62fa61f4010889f698e731157e503ab40c68866caaa6133bd81b",
-      "verified_at": "2026-12-15T15:37:56.665Z",
+      "content_hash": "bf459c622989bd95a3917696267dab5b999cdf6b16d66c27327804ded1644826",
+      "verified_at": "2026-12-21T09:20:34.855Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T15:37:56.665Z"
+      "last_updated": "2026-12-21T09:20:34.855Z"
     },
     "SDWebImage/SDWebImageSwiftUI": {
       "repository": "SDWebImage/SDWebImageSwiftUI",

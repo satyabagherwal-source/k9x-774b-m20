@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-21T08:47:49.137Z",
+  "updated_at": "2026-12-21T09:20:48.654Z",
   "stats": {
-    "total_discovered": 21118,
-    "approved_pending_harvest": 20095,
+    "total_discovered": 21120,
+    "approved_pending_harvest": 20097,
     "harvested_count": 0,
     "rejected_count": 1023,
     "category_distribution": {
       "COMMUNITY_AND_EXPERT": 20066,
-      "OFFICIAL_DOCUMENTATION": 608,
+      "OFFICIAL_DOCUMENTATION": 610,
       "STANDARDS_AND_SPECIFICATIONS": 247,
       "ENGINEERING_BLOGS": 12,
       "SECURITY_ADVISORIES": 163,
@@ -457466,6 +457466,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md",
         "fileName": "max-sixty-worktrunk-learnings.md"
+      }
+    },
+    "SRC-78AEA8170B0D": {
+      "id": "SRC-78AEA8170B0D",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Retry-After",
+      "title": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Retry-After",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T09:20:48.463Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sindresorhus-got-learnings.md",
+        "fileName": "sindresorhus-got-learnings.md"
+      }
+    },
+    "SRC-899A97576A36": {
+      "id": "SRC-899A97576A36",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status",
+      "title": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T09:20:48.653Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sindresorhus-got-learnings.md",
+        "fileName": "sindresorhus-got-learnings.md"
       }
     }
   }

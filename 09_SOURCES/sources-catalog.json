@@ -7383,10 +7383,10 @@
     "repository": "siderolabs/talos",
     "platform": "github",
     "sourceUrl": "https://github.com/siderolabs/talos",
-    "sourceVersion": "5e08d894",
+    "sourceVersion": "bb0bc617",
     "license": "MPL-2.0",
-    "contentHash": "520cae559506c0ee685cf36c3492aa415ae89a544796f75d1d631a81b5388b7b",
-    "lastHarvestedAt": "2026-12-19T01:24:51.084Z",
+    "contentHash": "b0d7a79cfa887455ab22f9e01b1f034370d49b13994f67e6b929bf3702896b0e",
+    "lastHarvestedAt": "2026-12-21T09:20:42.958Z",
     "learningId": "learn-github-siderolabs-talos"
   },
   "zilliztech-claude-context": {
@@ -9553,10 +9553,10 @@
     "repository": "sindresorhus/got",
     "platform": "github",
     "sourceUrl": "https://github.com/sindresorhus/got",
-    "sourceVersion": "566cf21b",
+    "sourceVersion": "41678196",
     "license": "MIT",
-    "contentHash": "81bd3429f76c62fa61f4010889f698e731157e503ab40c68866caaa6133bd81b",
-    "lastHarvestedAt": "2026-12-15T15:37:56.656Z",
+    "contentHash": "bf459c622989bd95a3917696267dab5b999cdf6b16d66c27327804ded1644826",
+    "lastHarvestedAt": "2026-12-21T09:20:34.845Z",
     "learningId": "learn-github-sindresorhus-got"
   },
   "sdwebimage-sdwebimageswiftui": {

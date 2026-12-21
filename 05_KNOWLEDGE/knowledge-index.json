@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-21T09:06:56.353Z",
+  "last_updated": "2026-12-21T09:20:53.318Z",
   "total_verified_learnings": 9378,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39105,
+  "total_items": 39109,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -228649,8 +228649,8 @@
       "slug": "siderolabs-talos",
       "platform": "github",
       "source_url": "https://github.com/siderolabs/talos",
-      "source_version": "5e08d894",
-      "content_hash": "520cae559506c0ee685cf36c3492aa415ae89a544796f75d1d631a81b5388b7b",
+      "source_version": "bb0bc617",
+      "content_hash": "b0d7a79cfa887455ab22f9e01b1f034370d49b13994f67e6b929bf3702896b0e",
       "dossier_path": "07_PROJECT_LEARNING/siderolabs-talos-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/siderolabs-talos-learnings.md",
       "promoted_rules": [
@@ -228803,6 +228803,11 @@
           "number": 14873,
           "title": "verify the key of an already open encrypted volume",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15251,
+          "title": "start CRI only after the TPM is locked",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -228810,7 +228815,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T01:24:50.587Z",
+      "verified_at": "2026-12-21T09:20:42.565Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -228852,10 +228857,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-siderolabs-talos-technical-construction-intelligence-siderolabs-talos-core-invar.md",
       "title": "Technical Construction Intelligence: siderolabs/talos Core Invariants",
       "repository": "siderolabs/talos",
-      "source_version": "5e08d894",
-      "content_hash": "a648bd476a3860c1d7c0dd32e0aeb70ca6d09a557b7915f1be6537cb6fedd5a8",
+      "source_version": "bb0bc617",
+      "content_hash": "65563ab80f69632eef2ff3ab7c739e16fc0fc0dc1d48aeb59392c83f85a0a474",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T01:24:52.028Z"
+      "persisted_at": "2026-12-21T09:20:43.676Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-siderolabs-talos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-siderolabs-talos",
@@ -228864,10 +228869,10 @@
       "relative_path": "08_VERIFICATION/siderolabs-talos-verification-protocol-empirical-defect-shield-for-siderolabs-ta.md",
       "title": "Verification Protocol: Empirical Defect Shield for siderolabs/talos",
       "repository": "siderolabs/talos",
-      "source_version": "5e08d894",
-      "content_hash": "f2c3cea7a7f8b1c233f9c291b57d615e181fbe6a59ffb0116b3bdb3e8da677f6",
+      "source_version": "bb0bc617",
+      "content_hash": "6d8cae04b690c233d5171942a34f2157e381b975c40b3c4b0c3c98a06cef98a3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T01:24:52.552Z"
+      "persisted_at": "2026-12-21T09:20:44.019Z"
     },
     "learn-github-trufflesecurity-trufflehog": {
       "learning_id": "learn-github-trufflesecurity-trufflehog",
@@ -229580,9 +229585,9 @@
       "title": "Technical Construction Intelligence: siderolabs-talos-learnings Core Invariants",
       "repository": "siderolabs-talos-learnings",
       "source_version": "HEAD",
-      "content_hash": "96832b531a65bf06e29bcf10ae265bc7ad5969cb4ec0566cfe25629e4878edb1",
+      "content_hash": "2f6246034a1a57c1f7d33c886ac11c4835e2bc22562b69c678c531b91ea1cae5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T01:25:40.012Z"
+      "persisted_at": "2026-12-21T09:20:51.134Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-siderolabs-talos-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-siderolabs-talos-learnings",
@@ -229592,9 +229597,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for siderolabs-talos-learnings",
       "repository": "siderolabs-talos-learnings",
       "source_version": "HEAD",
-      "content_hash": "6849b27c71192a99d872d4da49ca0cc3bedfaded0271d5dfd58b12fd9426770e",
+      "content_hash": "6d2ad29be8a5923d1647f57e06d15b1e75d1f12c9673e821eebfe986e887b405",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T01:25:40.492Z"
+      "persisted_at": "2026-12-21T09:20:51.432Z"
     },
     "learn-huggingface-bigscience-bloom": {
       "learning_id": "learn-huggingface-bigscience-bloom",
@@ -237145,9 +237150,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "40d08d614ca618d3112ddff1804b1d9feddb45c135a3b562630ed7b47043c2d8",
+      "content_hash": "daa0c4d8018b2ec2510eac5d90901c09eab860a681cadc40194865699cdf70e2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T09:06:56.058Z"
+      "persisted_at": "2026-12-21T09:20:53.014Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -237157,9 +237162,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "af804d3bda264efdb0241f8c1f10a3cb1c36dd39af848b2fc77f2f477f1c97f4",
+      "content_hash": "1b884b179bbdb4a43d5b2c16e33fc5e230656167c9bd45e4350eb6f50f625507",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T09:06:56.353Z"
+      "persisted_at": "2026-12-21T09:20:53.318Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -331553,8 +331558,8 @@
       "slug": "sindresorhus-got",
       "platform": "github",
       "source_url": "https://github.com/sindresorhus/got",
-      "source_version": "566cf21b",
-      "content_hash": "81bd3429f76c62fa61f4010889f698e731157e503ab40c68866caaa6133bd81b",
+      "source_version": "41678196",
+      "content_hash": "bf459c622989bd95a3917696267dab5b999cdf6b16d66c27327804ded1644826",
       "dossier_path": "07_PROJECT_LEARNING/sindresorhus-got-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sindresorhus-got-learnings.md",
       "promoted_rules": [
@@ -331567,6 +331572,11 @@
           "number": 14185,
           "title": "documentation drift in the hooks, timeout, https and cache contracts",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15250,
+          "title": "Clarify when requests are retried in the docs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -331574,7 +331584,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T15:37:56.326Z",
+      "verified_at": "2026-12-21T09:20:34.435Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -331616,10 +331626,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-sindresorhus-got-technical-construction-intelligence-sindresorhus-got-core-invar.md",
       "title": "Technical Construction Intelligence: sindresorhus/got Core Invariants",
       "repository": "sindresorhus/got",
-      "source_version": "566cf21b",
-      "content_hash": "510ef45a2cf4d6bf5e97b9b8fdf651131cfe0a0778f8ffdd0fb99b3a5b2121d3",
+      "source_version": "41678196",
+      "content_hash": "1efea01d17a5007f3a4ba6f2afe3d06ffced377fa6fc9d8849323e0d18cd2551",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T15:37:57.288Z"
+      "persisted_at": "2026-12-21T09:20:35.575Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sindresorhus-got": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sindresorhus-got",
@@ -331628,10 +331638,10 @@
       "relative_path": "08_VERIFICATION/sindresorhus-got-verification-protocol-empirical-defect-shield-for-sindresorhus-.md",
       "title": "Verification Protocol: Empirical Defect Shield for sindresorhus/got",
       "repository": "sindresorhus/got",
-      "source_version": "566cf21b",
-      "content_hash": "d62932f0170168007ac04a9c06b88d4c0cc2a029ca27f10731932d13f469a4dc",
+      "source_version": "41678196",
+      "content_hash": "301086978b9e62b8d86fff4d6376d53d044ebc527dd58dd9ae52b4b317649209",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T15:37:57.682Z"
+      "persisted_at": "2026-12-21T09:20:35.928Z"
     },
     "learn-github-stikdebug-stikdebug": {
       "learning_id": "learn-github-stikdebug-stikdebug",
@@ -331760,9 +331770,9 @@
       "title": "Technical Construction Intelligence: sindresorhus-got-learnings Core Invariants",
       "repository": "sindresorhus-got-learnings",
       "source_version": "HEAD",
-      "content_hash": "f2d1f331b3494fd530ec700de36418694296e0e04417fba0c83692df19e45106",
+      "content_hash": "a5778b5b3cbb3a15d40e6e5d2ca1d30bbbd5952f9e2e05fa626c8a02852ce7ad",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T15:38:11.353Z"
+      "persisted_at": "2026-12-21T09:20:49.582Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sindresorhus-got-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sindresorhus-got-learnings",
@@ -331772,9 +331782,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sindresorhus-got-learnings",
       "repository": "sindresorhus-got-learnings",
       "source_version": "HEAD",
-      "content_hash": "b6f4dc086c4f91d7da5b1d0dc62cd0472451f47f8291c58cd2ae923dcc7f00ac",
+      "content_hash": "e9573ffeb1ff24cbdc72c58103772859993676c637e7b1430451762711ab9116",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T15:38:11.616Z"
+      "persisted_at": "2026-12-21T09:20:49.890Z"
     },
     "domain_intelligence-technical-construction-intelligence-stikdebug-stikdebug-learnings-core-invariant": {
       "item_id": "domain_intelligence-technical-construction-intelligence-stikdebug-stikdebug-learnings-core-invariant",
@@ -460994,13 +461004,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-WOS5-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-EMK5-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "ec7dfafaaa334e23381434fd4f80b8d538811ad9e6934ae860f2c2b58bf7b413",
+      "content_hash": "c41eb1c3999758a7aa862d79e96eb941e7cfe5172120bc4d7567a6942352c9eb",
       "domain_letter": "D",
-      "persisted_at": "2026-12-21T09:06:55.733Z"
+      "persisted_at": "2026-12-21T09:20:52.661Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -549330,6 +549340,58 @@
       "content_hash": "85893ab5225ed63b8f1b72318762bf876ba4e25066160c40833d301df18c7787",
       "domain_letter": "H",
       "persisted_at": "2026-12-21T08:48:32.184Z"
+    },
+    "rule-15250": {
+      "learning_id": "rule-15250",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15250,
+      "title": "Clarify when requests are retried in the docs",
+      "source_url": "https://github.com/sindresorhus/got",
+      "source_version": "41678196",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T09:20:34.435Z"
+    },
+    "candidate_directive-clarify-when-requests-are-retried-in-the-docs": {
+      "item_id": "candidate_directive-clarify-when-requests-are-retried-in-the-docs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EJWU-clarify-when-requests-are-retried-in-the-docs.md",
+      "title": "Clarify when requests are retried in the docs",
+      "repository": "sindresorhus-got-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c786754acbbf5798851277779afd439eb6fb66c2050cb5e0d9393461d5a829ad",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-21T09:20:49.231Z"
+    },
+    "rule-15251": {
+      "learning_id": "rule-15251",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15251,
+      "title": "start CRI only after the TPM is locked",
+      "source_url": "https://github.com/siderolabs/talos",
+      "source_version": "bb0bc617",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T09:20:42.565Z"
+    },
+    "candidate_directive-start-cri-only-after-the-tpm-is-locked": {
+      "item_id": "candidate_directive-start-cri-only-after-the-tpm-is-locked",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EL43-start-cri-only-after-the-tpm-is-locked.md",
+      "title": "start CRI only after the TPM is locked",
+      "repository": "siderolabs-talos-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c452d6853983a3b15a59796142ed306080c23af81f8219119361a3e6f39595ea",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-21T09:20:50.787Z"
     }
   },
   "ai-builder-brain": {

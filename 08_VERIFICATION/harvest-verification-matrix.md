@@ -20731,3 +20731,5 @@
 | `CYCLE-20261221-7E04` | `2026-12-21T08:47:15.364Z` | `HelixDB/helix-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15249` | Yes (`19b805fe...`) |
 | `CYCLE-2026-12-21-PROJ-EVOLVE` | `2026-12-21T08:47:48.540Z` | `max-sixty-worktrunk` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-655B1296` [Domain D] | Yes (`25269ffd...`) |
 | `CYCLE-2026-12-21-PROJ-EVOLVE` | `2026-12-21T08:48:31.577Z` | `helixdb-helix-db` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-L-11B38345` [Domain L] | Yes (`d0e26b6a...`) |
+| `CYCLE-20261221-E8T3` | `2026-12-21T09:20:34.839Z` | `sindresorhus/got` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15250` | Yes (`bf459c62...`) |
+| `CYCLE-20261221-EF2G` | `2026-12-21T09:20:42.952Z` | `siderolabs/talos` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15251` | Yes (`b0d7a79c...`) |

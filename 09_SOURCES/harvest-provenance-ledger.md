@@ -20764,3 +20764,5 @@ Every entry in this ledger must capture:
 | `learn-github-helixdb-helix-db` | `https://github.com/HelixDB/helix-db` | `5a716d72` | Multi-dimensional audit evidence | 2026-12-21T08:47:15.369Z |
 | `learn-dom-d-655b1296` | `project://max-sixty-worktrunk` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md` | 2026-12-21T08:47:48.540Z |
 | `learn-dom-l-11b38345` | `project://helixdb-helix-db` | `5a716d72` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/helixdb-helix-db-learnings.md` | 2026-12-21T08:48:31.577Z |
+| `learn-github-sindresorhus-got` | `https://github.com/sindresorhus/got` | `41678196` | Multi-dimensional audit evidence | 2026-12-21T09:20:34.845Z |
+| `learn-github-siderolabs-talos` | `https://github.com/siderolabs/talos` | `bb0bc617` | Multi-dimensional audit evidence | 2026-12-21T09:20:42.958Z |

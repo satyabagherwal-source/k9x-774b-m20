@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T08:47:15.375Z",
-  "total_cycles_completed": 19466,
-  "total_learnings_persisted": 19466,
-  "total_rules_promoted": 16487,
+  "last_updated": "2026-12-21T09:20:42.965Z",
+  "total_cycles_completed": 19468,
+  "total_learnings_persisted": 19468,
+  "total_rules_promoted": 16489,
   "history": [
-    {
-      "timestamp": "2026-12-20T02:05:25.522Z",
-      "repository": "feathersjs/feathers",
-      "learningId": "learn-github-feathersjs-feathers",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-20T02:20:11.827Z",
-      "repository": "facebook/sam3",
-      "learningId": "learn-huggingface-facebook-sam3",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-20T02:20:19.874Z",
       "repository": "streetwriters/notesnook",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-21T08:47:15.375Z",
       "repository": "HelixDB/helix-db",
       "learningId": "learn-github-helixdb-helix-db",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T09:20:34.852Z",
+      "repository": "sindresorhus/got",
+      "learningId": "learn-github-sindresorhus-got",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T09:20:42.965Z",
+      "repository": "siderolabs/talos",
+      "learningId": "learn-github-siderolabs-talos",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

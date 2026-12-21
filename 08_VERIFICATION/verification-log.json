@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261219-IMRP",
-    "timestamp": "2026-12-19T00:28:46.405Z",
-    "repository": "apple/foundationdb",
-    "learningId": "learn-github-apple-foundationdb",
-    "contentHash": "8b7f83dfefecb30b54f69c654d08a2567f175b62f70a43661d766a01a91e5d74",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-0QLY",
-    "timestamp": "2026-12-19T00:42:51.190Z",
-    "repository": "HemmingwayAI/Hemmingway-1",
-    "learningId": "learn-huggingface-altworld-hemmingway-1",
-    "contentHash": "43f214b4a231d9670c0d7ddcc9a8126740a61e09e67d5455db4023bf8aac139b",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261219-0S4H",
     "timestamp": "2026-12-19T00:42:53.153Z",
     "repository": "medialab/xan",
@@ -7490,6 +7460,36 @@
     "repository": "HelixDB/helix-db",
     "learningId": "learn-github-helixdb-helix-db",
     "contentHash": "19b805fe8349281892fa39c707746413ab610b22300b1e9485313c1a61f96090",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-E8T3",
+    "timestamp": "2026-12-21T09:20:34.839Z",
+    "repository": "sindresorhus/got",
+    "learningId": "learn-github-sindresorhus-got",
+    "contentHash": "bf459c622989bd95a3917696267dab5b999cdf6b16d66c27327804ded1644826",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-EF2G",
+    "timestamp": "2026-12-21T09:20:42.952Z",
+    "repository": "siderolabs/talos",
+    "learningId": "learn-github-siderolabs-talos",
+    "contentHash": "b0d7a79cfa887455ab22f9e01b1f034370d49b13994f67e6b929bf3702896b0e",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

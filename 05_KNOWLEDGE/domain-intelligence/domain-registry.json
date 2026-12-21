@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-21T09:06:56.058Z",
+  "last_updated": "2026-12-21T09:20:53.014Z",
   "total_records": 4561,
   "domains": {
     "A": {
@@ -15266,8 +15266,8 @@
       "title": "Technical Construction Intelligence: siderolabs/talos Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-siderolabs-talos-technical-construction-intelligence-siderolabs-talos-core-invar.md",
       "repository": "siderolabs/talos",
-      "content_hash": "a648bd476a3860c1d7c0dd32e0aeb70ca6d09a557b7915f1be6537cb6fedd5a8",
-      "created_at": "2026-12-19T01:24:52.028Z"
+      "content_hash": "65563ab80f69632eef2ff3ab7c739e16fc0fc0dc1d48aeb59392c83f85a0a474",
+      "created_at": "2026-12-21T09:20:43.676Z"
     },
     "domain_intelligence-architecture-intelligence-trufflesecurity-trufflehog-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-trufflesecurity-trufflehog-core-invariants",
@@ -15388,8 +15388,8 @@
       "title": "Technical Construction Intelligence: siderolabs-talos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-siderolabs-talos-learnings-technical-construction-intelligence-siderolabs-talos-.md",
       "repository": "siderolabs-talos-learnings",
-      "content_hash": "96832b531a65bf06e29bcf10ae265bc7ad5969cb4ec0566cfe25629e4878edb1",
-      "created_at": "2026-12-19T01:25:40.012Z"
+      "content_hash": "2f6246034a1a57c1f7d33c886ac11c4835e2bc22562b69c678c531b91ea1cae5",
+      "created_at": "2026-12-21T09:20:51.134Z"
     },
     "domain_intelligence-research-knowledge-intelligence-bigscience-bloom-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-bigscience-bloom-core-invariants",
@@ -17352,8 +17352,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "40d08d614ca618d3112ddff1804b1d9feddb45c135a3b562630ed7b47043c2d8",
-      "created_at": "2026-12-21T09:06:56.058Z"
+      "content_hash": "daa0c4d8018b2ec2510eac5d90901c09eab860a681cadc40194865699cdf70e2",
+      "created_at": "2026-12-21T09:20:53.014Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -38837,8 +38837,8 @@
       "title": "Technical Construction Intelligence: sindresorhus/got Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-sindresorhus-got-technical-construction-intelligence-sindresorhus-got-core-invar.md",
       "repository": "sindresorhus/got",
-      "content_hash": "510ef45a2cf4d6bf5e97b9b8fdf651131cfe0a0778f8ffdd0fb99b3a5b2121d3",
-      "created_at": "2026-12-15T15:37:57.288Z"
+      "content_hash": "1efea01d17a5007f3a4ba6f2afe3d06ffced377fa6fc9d8849323e0d18cd2551",
+      "created_at": "2026-12-21T09:20:35.575Z"
     },
     "domain_intelligence-technical-construction-intelligence-stikdebug-stikdebug-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-stikdebug-stikdebug-core-invariants",
@@ -38855,8 +38855,8 @@
       "title": "Technical Construction Intelligence: sindresorhus-got-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-sindresorhus-got-learnings-technical-construction-intelligence-sindresorhus-got-.md",
       "repository": "sindresorhus-got-learnings",
-      "content_hash": "f2d1f331b3494fd530ec700de36418694296e0e04417fba0c83692df19e45106",
-      "created_at": "2026-12-15T15:38:11.353Z"
+      "content_hash": "a5778b5b3cbb3a15d40e6e5d2ca1d30bbbd5952f9e2e05fa626c8a02852ce7ad",
+      "created_at": "2026-12-21T09:20:49.582Z"
     },
     "domain_intelligence-technical-construction-intelligence-stikdebug-stikdebug-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-stikdebug-stikdebug-learnings-core-invariant",
