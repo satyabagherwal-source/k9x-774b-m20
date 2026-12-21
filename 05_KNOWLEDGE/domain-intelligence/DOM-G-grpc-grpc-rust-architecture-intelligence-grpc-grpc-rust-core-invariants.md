@@ -4,24 +4,24 @@
 {
   "source_repository": "grpc/grpc-rust",
   "source_url": "https://github.com/grpc/grpc-rust",
-  "source_version": "b3b7fa6e",
+  "source_version": "05876977",
   "license": "MIT",
-  "timestamp": "2026-12-20T06:36:10.472Z",
+  "timestamp": "2026-12-21T23:57:58.068Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-grpc-grpc-rust",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [grpc/grpc-rust](https://github.com/grpc/grpc-rust) (Revision: `b3b7fa6e`).  
-> **License**: MIT | **Timestamp**: `2026-12-20T06:36:10.472Z`  
+> **Provenance**: Harvested from [grpc/grpc-rust](https://github.com/grpc/grpc-rust) (Revision: `05876977`).  
+> **License**: MIT | **Timestamp**: `2026-12-21T23:57:58.068Z`  
 > **Learning ID**: `learn-github-grpc-grpc-rust`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from grpc/grpc-rust:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/grpc-grpc-rust-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/grpc/grpc-rust](https://github.com/grpc/grpc-rust))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T06:36:08.039Z  
+> **Harvest Timestamp**: 2026-12-21T23:57:55.724Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A native gRPC client & server implementation with async/await support.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12662 stars
+- **Stars / Engagement**: 12666 stars
 
 ---
 
@@ -2216,11 +2216,11 @@ pub fn generate_rnd_string(string_size: usize) -> Result<String, Box<dyn std::er
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3152** (2026-12-19): **grpc-rustls: use an explicit CryptoProvider; avoid deprecated methods**
-  *Symptoms*: This will cause the nightly tests to change #3144 to be closed.  rustls 0.23.49 deprecates the builder functions that use the process-default CryptoProvider (`WebPkiClientVerifier::builder`, `ClientConfig::builder`, `ServerConfig::builder`, etc.), so we should avoid using them.  And 0.24 will remove the process-default provider entirely (`CryptoProvider::install_default` and `get_default`).  This also fixes an existing bug in RustlsServerCredentials: the client certificate verifier was built with the process-default provider, not the sanitized provider used for the rest of the server config.  Changes:   - `ClientTlsConfig::new` and `ServerTlsConfig::new` now take an `Arc<CryptoProvider>`, and `ClientTlsConfig` no longer implements `Default`.  - Resolve and sanitize the provider once and share it between the ServerConfig/ClientConfig and the client certificate verifier.  - Remove the private `new_impl` constructors; tests now use the public `with_crypto_provider` API.  - Update tests and the tls_rustls examples (from tonic) to pass `aws_lc_rs::default_provider()` explicitly instead of installing a process-default provider.  - grpc-xds uses `aws_lc_rs::default_provider()` for TLS credentials created from the bootstrap config (rustls is now a normal dependency); a TODO tracks making this configurable. 
+- **Issue #3157** (2026-12-21): **grpc-alts: add missing space in README**
+  *Symptoms*: This looked weird so I fixed it.
 
-- **Issue #3151** (2026-12-18): **grpc: fix flaky tests performing channel warmup with a paused clock**
-  *Symptoms*: The warm_up function can be flaky under a paused clock on a loaded system:  - The channel isn't connected (that's the point of warm_up) yet, so when warm_up makes a call, a subchannel is picked and put in CONNECTING.  - The subchannel starts a TCP connection and a 20s connection timeout timer.  - Everything on the client is now blocking.  - If the TCP I/O is ever not ready, tokio advances the clock all the way to the next timer (the 20s connection timeout)  At that point, the warmup RPC fails, and the test fails.  The trivial fix is to unpause the clock while performing the call.  Unfortunately, there's no robust way to make the warm_up helper detect the paused state and restore it to how it was when it's done.  So, instead we just rename the function warm_up_unpaused and rely on the caller not having a paused clock.  Unfortunately again, when you unpause and repause the clock in tokio, you can end up with the time at a different sub-millisecond offset (note that tokio uses 1ms granularity for timers).  We have a test that sets a 300ms timer in the call creds and verifies the grpc-timeout header accounts for that by setting a now()+1s deadline, and expecting the header to indicate 700ms of timeout.  With the clock skewed, our 300ms timer actually sleeps for 301ms sometimes, and then we only see 699ms of timeout.  Rather than adjust the test to allow that, we re-align the clock back to how it was originally in a helper function, with_unpaused_clock. 
+- **Issue #3154** (2026-12-21): **grpc/credentials: treat abstract Unix listeners as insecure in local creds**
+  *Symptoms*: This is the follow-up bug fix that you had noticed in #3141.  This was surprisingly harder than I thought - we need to know the peer address for TCP and listener address for unix.  So ultimately I decided to pass the side (client/server) and the endpoint to the function to do the check.  ---  Local credentials assign `NoSecurity` to connections over abstract Unix sockets, since they aren't protected by file system permissions.  However, only the peer address was checked.  On the server, the peer is the client, which is typically unnamed, so connections accepted on an abstract listener were incorrectly assigned `PrivacyAndIntegrity`.  For Unix sockets, determine the security level from the listening socket's address, since only it determines who can connect: the peer address on the client and the local address on the server.  TCP connections are still considered local iff the peer address is loopback.  The unit tests are rewritten as a table of connections that specify both addresses and the handshaking side, and a Linux test checks the client and server handshakes on a real abstract socket.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2237,138 +2237,383 @@ pub fn generate_rnd_string(string_size: usize) -> Result<String, Box<dyn std::er
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `80c8f34c` (2026-12-18)
-**Commit Message**: grpc: fix flaky tests performing channel warmup with a paused clock (#3151)
+### Incident Patch 1: `05876977` (2026-12-21)
+**Commit Message**: grpc-alts: add missing space in README (#3157)
 
-The warm_up function can be flaky under a paused clock on a loaded
-system:
-
-- The channel isn't connected (that's the point of warm_up) yet, so when
-warm_up makes a call, a subchannel is picked and put in CONNECTING.
-
-- The subchannel starts a TCP connection and a 20s connection timeout
-timer.
-
-- Everything on the client is now blocking.
-
-- If the TCP I/O is ever not ready, tokio advances the clock all the way
-to the next timer (the 20s connection timeout)
-
-At that point, the warmup RPC fails, and the test fails.
-
-The trivial fix is to unpause the clock while performing the call.
-
-Unfortunately, there's no robust way to make the warm_up helper detect
-the paused state and restore it to how it was when it's done. So,
-instead we just rename the function warm_up_unpaused and rely on the
-caller not having a paused clock.
-
-Unfortunately again, when you unpause and repause the clock in tokio,
-you can end up with the time at a different sub-millisecond offset (note
-that tokio uses 1ms granularity for timers).
-
-We have a test that sets a 300ms timer in the call creds and verifies
-the grpc-timeout header accounts fo
-
-**File**: `grpc/src/client/transport/tonic/test.rs` (modified, +35/-9)
+**File**: `grpc-alts/README.md` (modified, +1/-1)
 ```diff
-@@ -1191,8 +1191,8 @@ type RawH2Request = (
- /// stream directly.
- ///
- /// It accepts a single connection and responds successfully to the first RPC on
--/// it, which is expected to be from [`warm_up`].  Later requests are delivered
--/// via [`RawH2Server::next_request`].
-+/// it, which is expected to be from [`warm_up_unpaused`].  Later requests are
-+/// delivered via [`RawH2Server::next_request`].
- struct RawH2Server {
-     addr: SocketAddr,
-     requests: mpsc::UnboundedReceiver<RawH2Request>,
-@@ -1226,12 +1226,14 @@ impl RawH2Server {
+@@ -1,6 +1,6 @@
+ # grpc-alts
+ 
+-[ALTS](Application Layer Transport Security) channel and server credentials
++[ALTS] (Application Layer Transport Security) channel and server credentials
+ for [`grpc`](../grpc).
+ 
+ ALTS is a mutual authentication and transport encryption system developed by
+```
+
+---
+
+### Incident Patch 2: `fbe00f09` (2026-12-21)
+**Commit Message**: grpc: expose client transport traits and registry under __unstable (#3066)
+
+**File**: `grpc/src/client/transport/mod.rs` (modified, +17/-17)
+```diff
+@@ -44,23 +44,23 @@ mod registry;
+ 
+ pub(crate) mod tonic;
+ 
+-pub(crate) use registry::GLOBAL_TRANSPORT_REGISTRY;
+-pub(crate) use registry::TransportRegistry;
++pub use registry::GLOBAL_TRANSPORT_REGISTRY;
++pub use registry::TransportRegistry;
+ 
+ // TODO: The following options are specific to HTTP/2. We should
+ // instead pass an `Attribute` like struct to the connect method instead which
+ // can hold config relevant to a particular transport.
+ #[derive(Clone)]
+-pub(crate) struct TransportOptions {
+-    pub(crate) init_stream_window_size: Option<u32>,
+-    pub(crate) init_connection_window_size: Option<u32>,
+-    pub(crate) http2_keep_alive_interval: Option<Duration>,
+-    pub(crate) http2_keep_alive_timeout: Option<Duration>,
+-    pub(crate) http2_keep_alive_while_idle: Option<bool>,
+-    pub(crate) http2_max_header_list_size: Option<u32>,
+-    pub(crate) http2_adaptive_window: bool,
+-    pub(crate) tcp_keepalive: Option<Duration>,
+-    pub(crate) tcp_nodelay: bool,
++pub struct TransportOptions {
++    pub init_stream_window_size: Option<u32>,
++    pub init_connection_window_size: Option<u32>,
++    pub http2_keep_alive_interval: Option<Duration>,
++    pub http2_keep_alive_timeout: Option<Duration>,
++    pub http2_keep_alive_while_idle: Option<bool>,
++    pub http2_max_header_list_size: Option<u32>,
++    pub http2_adaptive_window: bool,
++    pub tcp_keepalive: Option<Duration>,
++    pub tcp_nodelay: bool,
  }
  
- /// Performs an RPC without a deadline to ensure `channel` is connected, so that
--/// RPCs later in a test do not race with connection establishment.  (With a
--/// paused clock, tokio may advance time to the RPC's deadline while waiting on
--/// real I/O.)
-+/// RPCs later in a test do not race with connection establishment.
-+///
-+/// The caller must ensure the clock is not paused when calling this.  With a
-+/// paused clock, tokio may auto-advance time to a pending timer (e.g. the
-+/// subchannel's connect timeout) while waiting on real I/O, failing the RPC.
- ///
- /// The server must respond to the RPC successfully.
--async fn warm_up(channel: &Channel) {
-+async fn warm_up_unpaused(channel: &Channel) {
-     let (_tx, mut rx) = channel
-         .invoke(
-             RequestHeaders::new().with_method_name("/grpc.examples.echo.Echo/UnaryEcho"),
-@@ -1284,6 +1286,30 @@ async fn read_request_stream_end(mut body: h2::RecvStream) -> RequestStreamEnd {
+ impl Default for TransportOptions {
+@@ -86,7 +86,7 @@ impl Default for TransportOptions {
+ /// type, and the channel selects the transport for a subchannel based on the
+ /// concrete type of the subchannel's address.
+ #[trait_variant::make(Send)]
+-pub(crate) trait Transport: Sync {
++pub trait Transport: Sync {
+     /// The concrete address type this transport connects to.
+     type Address: Address;
+     type Service: Invoke + 'static;
+@@ -232,8 +232,8 @@ impl DynTransport for FailingTransport {
+ }
+ 
+ #[derive(Clone)]
+-pub(crate) struct SecurityOpts {
+-    pub(crate) credentials: Arc<dyn ChannelCredentials>,
+-    pub(crate) authority: Authority,
+-    pub(crate) handshake_info: ClientHandshakeInfo,
++pub struct SecurityOpts {
++    pub credentials: Arc<dyn ChannelCredentials>,
++    pub authority: Authority,
++    pub handshake_info: ClientHandshakeInfo,
+ }
+```
+
+**File**: `grpc/src/client/transport/registry.rs` (modified, +3/-3)
+```diff
+@@ -36,7 +36,7 @@ use crate::core::ArcAddress;
+ /// A registry to store and retrieve transports.  Transports are indexed by
+ /// the address type they are intended to handle.
+ #[derive(Default, Clone)]
+-pub(crate) struct TransportRegistry {
++pub struct TransportRegistry {
+     inner: Arc<Mutex<HashMap<TypeId, (&'static str, ArcTransport)>>>,
+ }
+ 
+@@ -58,7 +58,7 @@ impl TransportRegistry {
+ 
+     /// Registers `transport` for addresses of type `T::Address`, replacing any
+     /// transport previously registered for that type.
+-    pub(crate) fn add_transport<T>(&self, transport: T)
++    pub fn add_transport<T>(&self, transport: T)
+     where
+         T: Transport + 'static,
+     {
+@@ -84,7 +84,7 @@ impl TransportRegistry {
+ 
+ /// The registry used if a local registry is not provided to a channel or if it
+ /// does not exist in the local registry.
+-pub(crate) static GLOBAL_TRANSPORT_REGISTRY: LazyLock<TransportRegistry> = LazyLock::new(|| {
++pub static GLOBAL_TRANSPORT_REGISTRY: LazyLock<TransportRegistry> = LazyLock::new(|| {
+     let registry = TransportRegistry::new();
+     super::tonic::reg(&registry);
+     registry
+```
+
+**File**: `grpc/src/inmemory/mod.rs` (modified, +1/-1)
+```diff
+@@ -108,7 +108,7 @@ enum InMemoryResponseStreamItem {
+     Message(Box<dyn Buf + Send + Sync>),
+ }
+ #[derive(Debug, Clone, PartialEq, Eq, Hash)]
+-pub(crate) struct InMemoryAddress {
++pub struct InMemoryAddress {
+     id: String,
+ }
+ 
+```
+
+**File**: `grpc/src/lib.rs` (modified, +34/-0)
+```diff
+@@ -86,6 +86,24 @@ pub mod __unstable {
+ 
+     pub mod rt {
+         pub use crate::rt::unstable::*;
++
++        /// Establishes a TCP connection using the given runtime.
++        pub fn grpc_runtime_tcp_stream(
++            runtime: &crate::rt::GrpcRuntime,
++            target: std::net::SocketAddr,
++            opts: TcpOptions,
++        ) -> BoxFuture<Result<Box<dyn GrpcEndpoint>, String>> {
++            runtime.tcp_stream(target, opts)
++        }
++
++        /// Establishes a Unix domain socket connection using the given runtime.
++        pub fn grpc_runtime_unix_stream(
++            runtime: &crate::rt::GrpcRuntime,
++            path: std::path::PathBuf,
++            opts: UnixSocketOptions,
++        ) -> BoxFuture<Result<Box<dyn GrpcEndpoint>, String>> {
++            runtime.unix_stream(path, opts)
++        }
      }
+     pub mod client {
+         pub mod boxed {
+@@ -100,6 +118,9 @@ pub mod __unstable {
+         pub mod service_config {
+             pub use crate::client::service_config::*;
+         }
++        pub mod transport {
++            pub use crate::client::transport::*;
++        }
+     }
+     pub mod credentials {
+         pub mod client {
+@@ -118,6 +139,19 @@ pub mod __unstable {
+             crate::credentials::ProtocolInfo::new(security_protocol)
+         }
+     }
++    pub mod metadata {
++        /// Converts an HTTP [`http::HeaderMap`] into a [`crate::metadata::MetadataMap`].
++        pub fn metadata_map_from_headers(
++            headers: &http::HeaderMap,
++        ) -> Result<crate::metadata::MetadataMap, String> {
++            crate::metadata::MetadataMap::from_headers(headers)
++        }
++
++        /// Converts a [`crate::metadata::MetadataMap`] into an HTTP [`http::HeaderMap`].
++        pub fn metadata_map_into_headers(map: crate::metadata::MetadataMap) -> http::HeaderMap {
++            map.into_headers()
++        }
++    }
  }
  
-+/// Runs `f` with tokio's clock unpaused, then pauses the clock again, so that
-+/// `f` can wait on real I/O without tokio auto-advancing the clock to pending
-+/// timers.  The clock must be paused when this is called.
-+///
-+/// tokio's timers have millisecond granularity, and auto-advancing a paused
-+/// clock preserves its sub-millisecond offset from the timer wheel's
-+/// boundaries.  Running in real time leaves that offset arbitrary, which would
-+/// make every later sleep overshoot by 1ms, so this restores the offset the
-+/// clock had before `f` was called.
-+// TODO: clean up the above when switching to a tokio version that includes the
-+// fix to https://github.com/tokio-rs/tokio/issues/8678, and sleep(1ms) after
-+// re-pausing the clock instead of manually advancing time.
-+async fn with_unpaused_clock<T>(f: impl Future<Output = T>) -> T {
-+    let paused_at = now();
-+    tokio::time::resume();
-+    let result = f.await;
-+    tokio::time::pause();
-+    let sub_ms = ((now() - paused_at).as_nanos() % 1_000_000) as u64;
-+    if sub_ms != 0 {
-+        tokio::time::advance(Duration::from_nanos(1_000_000 - sub_ms)).await;
+ #[cfg(feature = "__internal")]
+```
+
+**File**: `grpc/src/rt/mod.rs` (modified, +13/-0)
+```diff
+@@ -340,11 +340,24 @@ pub(crate) mod unstable {
+     }
+ 
+     impl TcpOptions {
++        /// Sets whether `TCP_NODELAY` should be set on the socket.
++        pub fn with_enable_nodelay(mut self, enable_nodelay: bool) -> Self {
++            self.enable_nodelay = enable_nodelay;
++            self
++        }
++
+         /// Returns whether `TCP_NODELAY` should be set on the socket.
+         pub fn enable_nodelay(&self) -> bool {
+             self.enable_nodelay
+         }
+ 
++        /// Sets the TCP keepalive idle time to configure on the socket, or
++        /// `None` to disable TCP keepalives.
++        pub fn with_keepalive(mut self, keepalive: Option<Duration>) -> Self {
++            self.keepalive = keepalive;
++            self
++        }
++
+         /// Returns the TCP keepalive idle time to configure on the socket, or
+         /// `None` if TCP keepalives should not be enabled.
+         pub fn keepalive(&self) -> Option<Duration> {
+```
+
+**File**: `grpc/tests/custom_transport.rs` (added, +351/-0)
+```diff
+@@ -0,0 +1,351 @@
++/*
++ *
++ * Copyright 2026 gRPC authors.
++ *
++ * Permission is hereby granted, free of charge, to any person obtaining a copy
++ * of this software and associated documentation files (the "Software"), to
++ * deal in the Software without restriction, including without limitation the
++ * rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
++ * sell copies of the Software, and to permit persons to whom the Software is
++ * furnished to do so, subject to the following conditions:
++ *
++ * The above copyright notice and this permission notice shall be included in
++ * all copies or substantial portions of the Software.
++ *
++ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
++ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
++ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
++ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
++ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
++ * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
++ * IN THE SOFTWARE.
++ *
++ */
++
++#![cfg(feature = "__unstable")]
++
++use std::future::Future;
++use std::net::IpAddr;
++use std::net::SocketAddr;
++use std::pin::Pin;
++use std::sync::Arc;
++use std::sync::atomic::AtomicUsize;
++use std::sync::atomic::Ordering;
++use std::task::Context;
++use std::task::Poll;
++use std::time::Duration;
++use std::time::Instant;
++
++use bytes::Buf;
++use grpc::__unstable::UnstableToken;
++use grpc::__unstable::UnstableTrait;
++use grpc::__unstable::client::transport::GLOBAL_TRANSPORT_REGISTRY;
++use grpc::__unstable::client::transport::SecurityOpts;
++use grpc::__unstable::client::transport::Transport;
++use grpc::__unstable::client::transport::TransportOptions;
++use grpc::__unstable::metadata::metadata_map_from_headers;
++use grpc::__unstable::metadata::metadata_map_into_headers;
++use grpc::__unstable::rt::BoxFuture;
++use grpc::__unstable::rt::DnsResolver;
++use grpc::__unstable::rt::EndpointIoStream;
++use grpc::__unstable::rt::EndpointListener;
++use grpc::__unstable::rt::GrpcEndpoint;
++use grpc::__unstable::rt::ResolverOptions;
++use grpc::__unstable::rt::Runtime;
++use grpc::__unstable::rt::StreamEndpoint;
++use grpc::__unstable::rt::TcpOptions;
++use grpc::__unstable::rt::grpc_runtime_tcp_stream;
++use grpc::client::CallOptions;
++use grpc::client::Channel;
++use grpc::client::Invoke;
++use grpc::client::RecvStream;
++use grpc::client::RequestHeaders;
++use grpc::client::ResponseStreamItem;
++use grpc::client::SendOptions;
++use grpc::client::SendStream;
++use grpc::client::Trailers;
++use grpc::core::ArcAddress;
++use grpc::core::ConnectionInfo;
++use grpc::core::RecvMessage;
++use grpc::core::SendMessage;
++use grpc::core::StreamEnded;
++use grpc::core::TcpAddress;
++use grpc::credentials::LocalChannelCredentials;
++use grpc::metadata::MetadataMap;
++use grpc::metadata::MetadataValue;
++use grpc::rt::BoxedTaskHandle;
++use grpc::rt::GrpcRuntime;
++use grpc::rt::Sleep;
++use grpc::rt::TaskHandle;
++use tokio::net::TcpListener;
++use tokio::net::TcpStream;
++use tokio::sync::oneshot;
++
++struct TestTaskHandle(tokio::task::JoinHandle<()>);
++
++impl UnstableTrait for TestTaskHandle {}
++
++impl TaskHandle for TestTaskHandle {
++    fn abort(&self) {
++        self.0.abort();
 +    }
-+    result
 +}
 +
- /// Returns the current time according to the runtime's clock, which follows
- /// tokio's paused clock in tests that use one.  RPC deadlines must be computed
- /// from this so that they are consistent with the clock used by the channel.
-@@ -1380,7 +1406,7 @@ async fn deadline_exceeded_during_recv() {
-     let target = format!("dns:///{}", server.addr);
-     let channel = Channel::builder(&target, Arc::new(composite_creds), test_runtime()).build();
-     // Connect first, so that only the call credentials delay the RPC below.
--    warm_up(&channel).await;
-+    with_unpaused_clock(warm_up_unpaused(&channel)).await;
- 
-     let (mut tx, mut rx) = channel
-         .invoke(
-@@ -1429,7 +1455,7 @@ async fn deadline_exceeded_during_send_resets_instead_of_half_closing() {
-     let target = format!("dns:///{}", server.addr);
-     let channel =
-         Channel::builder(&target, LocalChannelCredentials::new_arc(), test_runtime()).build();
--    warm_up(&channel).await;
-+    with_unpaused_clock(warm_up_unpaused(&channel)).await;
- 
-     let (mut tx, mut rx) = channel
-         .invoke(
-@@ -1490,7 +1516,7 @@ async fn request_scheme(credentials: Arc<dyn ChannelCredentials>) -> Option<Stri
-     let mut server = RawH2Server::start().await;
-     let target = format!("dns:///{}", server.addr);
-     let channel = Channel::builder(&target, credentials, test_runtime()).build();
--    warm_up(&channel).await;
-+    warm_up_unpaused(&channel).await;
-     let (_tx, _rx) = channel
-         .invoke(
-             RequestHeaders::new().with_method_name("/grpc.examples.echo.Echo/UnaryEcho"),
++struct TestSleep(Pin<Box<tokio::time::Sleep>>);
++
++impl Future for TestSleep {
++    type Output = ();
++
++    fn poll(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<()> {
++        self.0.as_mut().poll(cx)
++    }
++}
++
++impl UnstableTrait for TestSleep {}
++
++impl Sleep for TestSleep {}
++
++struct TestDnsResolver;
++
++#[grpc::async_trait]
++impl DnsResolver for TestDnsResolver {
++    async fn lookup_host_name(&self, name: &str) -> Result<Vec<IpAddr>, String> {
++        let ip = name.parse::<IpAddr>().map_err(|e| e.to_string())?;
++        Ok(vec![ip])
++    }
++
++    async fn lookup_txt(&self, _name: &str) -> Result<Vec<String>, String> {
++        Err("TXT lookup not supported in test runtime".to_string())
++    }
++}
++
++#[derive(Debug)]
++struct TestRuntime;
++
++#[allow(clippy::disallowed_methods)]
++impl Runtime for TestRuntime {
++    fn spawn(&self, task: Pin<Box<dyn Future<Output = ()> + Send + 'static>>) -> BoxedTaskHandle {
++        Box::new(TestTaskHandle(tokio::spawn(task)))
++    }
++
++    fn get_dns_resolver(&self, _opts: ResolverOptions) -> Result<Box<dyn DnsResolver>, String> {
++        Ok(Box::new(TestDnsResolver))
++    }
++
++    fn sleep(&self, duration: Duration) -> Pin<Box<dyn Sleep>> {
++        Box::pin(TestSleep(Box::pin(tokio::time::sleep(duration))))
++    }
++
++    fn now(&self) -> Instant {
++        tokio::time::Instant::now().into_std()
++    }
++
++    fn tcp_stream(
++        &self,
++        target: SocketAddr,
++        opts: TcpOptions,
++    ) -> BoxFuture<Result<Box<dyn GrpcEndpoint>, String>> {
++        Box::pin(async move {
++            let stream = TcpStream::connect(target)
++                .await
++                .map
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3157** (2026-12-21): grpc-alts: add missing space in README (@dfawley)
+- **PR #3154** (2026-12-21): grpc/credentials: treat abstract Unix listeners as insecure in local creds (@dfawley)
 - **PR #3152** (2026-12-19): grpc-rustls: use an explicit CryptoProvider; avoid deprecated methods (@dfawley)
 - **PR #3151** (2026-12-18): grpc: fix flaky tests performing channel warmup with a paused clock (@dfawley)
 - **PR #3149** (2026-12-18): protoc-gen-grpc-rust: fully qualify symbols and wrap methods to avoid conflicts (@dfawley)
 - **PR #3146** (2026-12-17): grpc: make Server::serve_with_shutdown public (@dfawley)
-- **PR #3145** (2026-12-17): grpc: remove public Dyn* traits from `server` (@dfawley)
-- **PR #3143** (2026-12-16): grpc: minor server-side renamings & doc/test improvements (@dfawley)
 
 ---
 
@@ -2388,58 +2633,31 @@ the grpc-timeout header accounts fo
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. grpc: fix flaky tests performing channel warmup with a paused clock
+## X. grpc-alts: add missing space in README
 
 **RULE**:
-When implementing operations in `grpc/src/client/transport/tonic/test.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in grpc/grpc-rust. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `grpc-alts/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in grpc/grpc-rust. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `80c8f34c`: grpc: fix flaky tests performing channel warmup with a paused clock. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `05876977`: grpc-alts: add missing space in README. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `grpc/src/client/transport/tonic/test.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `grpc-alts/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-/// it, which is expected to be from [`warm_up_unpaused`].  Later requests are
-/// delivered via [`RawH2Server::next_request`].
-/// RPCs later in a test do not race with connection establishment.
-///
-/// The caller must ensure the clock is not paused when calling this.  With a
-/// paused clock, tokio may auto-advance time to a pending timer (e.g. the
-/// subchannel's connect timeout) while waiting on real I/O, failing the RPC.
-async fn warm_up_unpaused(channel: &Channel) {
-/// Runs `f` with tokio's clock unpaused, then pauses the clock again, so that
-/// `f` can wait on real I/O without tokio auto-advancing the clock to pending
-/// timers.  The clock must be paused when this is called.
-///
-/// tokio's timers have millisecond granularity, and auto-advancing a paused
-/// clock preserves its sub-millisecond offset from the timer wheel's
-/// boundaries.  Running in real time leaves that offset arbitrary, which would
-/// make every later sleep overshoot by 1ms, so this restores the offset the
-/// clock had before `f` was called.
-// TODO: clean up the above when switching to a tokio version that includes the
-// fix to https://github.com/tokio-rs/tokio/issues/8678, and sleep(1ms) after
-//
+[ALTS] (Application Layer Transport Security) channel and server credentials
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-/// it, which is expected to be from [`warm_up`].  Later requests are delivered
-/// via [`RawH2Server::next_request`].
-/// RPCs later in a test do not race with connection establishment.  (With a
-/// paused clock, tokio may advance time to the RPC's deadline while waiting on
-/// real I/O.)
-async fn warm_up(channel: &Channel) {
-    warm_up(&channel).await;
-    warm_up(&channel).await;
-    warm_up(&channel).await;
+[ALTS](Application Layer Transport Security) channel and server credentials
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `80c8f34c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `05876977` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

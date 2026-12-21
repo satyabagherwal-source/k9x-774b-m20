@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T23:45:05.506Z",
-  "total_cycles_completed": 19597,
-  "total_learnings_persisted": 19597,
-  "total_rules_promoted": 16606,
+  "last_updated": "2026-12-21T23:58:10.157Z",
+  "total_cycles_completed": 19599,
+  "total_learnings_persisted": 19599,
+  "total_rules_promoted": 16608,
   "history": [
-    {
-      "timestamp": "2026-12-21T00:12:51.527Z",
-      "repository": "paradedb/paradedb",
-      "learningId": "learn-github-paradedb-paradedb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-21T00:28:13.931Z",
-      "repository": "tokio-rs/tokio",
-      "learningId": "learn-github-tokio-rs-tokio",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-21T00:28:29.964Z",
       "repository": "react/react-native-web",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-21T23:45:05.506Z",
       "repository": "rerun-io/rerun",
       "learningId": "learn-github-rerun-io-rerun",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T23:57:57.694Z",
+      "repository": "grpc/grpc-rust",
+      "learningId": "learn-github-grpc-grpc-rust",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T23:58:10.157Z",
+      "repository": "ShayanAbbas1/dbdelve",
+      "learningId": "learn-github-shayanabbas1-dbdelve",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

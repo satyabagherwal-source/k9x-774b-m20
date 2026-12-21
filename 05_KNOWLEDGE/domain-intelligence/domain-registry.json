@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-21T23:45:16.628Z",
+  "last_updated": "2026-12-21T23:58:18.594Z",
   "total_records": 4585,
   "domains": {
     "A": {
@@ -12335,8 +12335,8 @@
       "title": "Architecture Intelligence: grpc/grpc-rust Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-grpc-grpc-rust-architecture-intelligence-grpc-grpc-rust-core-invariants.md",
       "repository": "grpc/grpc-rust",
-      "content_hash": "94c2318045a6c4931f6c9c63da0a2c019bdd5359a856ce8f204a0555a98c405a",
-      "created_at": "2026-12-20T06:36:10.925Z"
+      "content_hash": "0f33c1ae3dd4d50dff4e43b0d3c0ab48d300665f0ea6bf22c76ce9d94e3e7615",
+      "created_at": "2026-12-21T23:57:58.418Z"
     },
     "domain_intelligence-content-information-intelligence-mattermost-mattermost-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-mattermost-mattermost-core-invariants",
@@ -12371,8 +12371,8 @@
       "title": "Architecture Intelligence: grpc-grpc-rust-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-grpc-grpc-rust-learnings-architecture-intelligence-grpc-grpc-rust-learnings-core.md",
       "repository": "grpc-grpc-rust-learnings",
-      "content_hash": "1d5e493b9f546efb5203382e4a9baefe68ecac23325b89080e2b7a0844a72aee",
-      "created_at": "2026-12-20T06:36:21.480Z"
+      "content_hash": "e0a6cb5564bbd61a84f39ce4dcd6be0512b03145be1ac2a3ecbfc74862747c1a",
+      "created_at": "2026-12-21T23:58:15.113Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-",
@@ -72165,8 +72165,8 @@
       "title": "Content & Information Intelligence: ShayanAbbas1/dbdelve Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-shayanabbas1-dbdelve-content-information-intelligence-shayanabbas1-dbdelve-core-.md",
       "repository": "ShayanAbbas1/dbdelve",
-      "content_hash": "fb94fae39e09c376c4715041dc316dd4b70a333c9f3a9c95e7ac0e5c7b61f472",
-      "created_at": "2026-12-20T16:59:26.576Z"
+      "content_hash": "82924162395741c7cbe5fa1ab9f4c8498096aa533ddedcf6811b6b568141d070",
+      "created_at": "2026-12-21T23:58:10.875Z"
     },
     "domain_intelligence-content-information-intelligence-shayanabbas1-dbdelve-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-shayanabbas1-dbdelve-learnings-core-invariants",
@@ -72174,8 +72174,8 @@
       "title": "Content & Information Intelligence: shayanabbas1-dbdelve-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-shayanabbas1-dbdelve-learnings-content-information-intelligence-shayanabbas1-dbd.md",
       "repository": "shayanabbas1-dbdelve-learnings",
-      "content_hash": "4bc1b860b47dc36f08ef163e16d8dd18de663a90013f16497b19d088bb3243c5",
-      "created_at": "2026-12-20T16:59:35.777Z"
+      "content_hash": "f68c20389603c5d2f5f896033ca0bf79c09e42119138274809e6eeb4430cb91a",
+      "created_at": "2026-12-21T23:58:16.567Z"
     },
     "DOM-H-77E79456": {
       "record_id": "DOM-H-77E79456",
@@ -80992,8 +80992,8 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-op-studio-learnings-technical-construction-intelligence-zseven-w-op-stu.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "d683fa377103af2e426576500191136230f56667f2c2b2c12a3cebd91d1f2805",
-      "created_at": "2026-12-21T23:31:38.201Z"
+      "content_hash": "73b4c6072dc288751d896c7e3388439f7b5b7c70697e150f90d4e11c1bd14d4b",
+      "created_at": "2026-12-21T23:58:18.594Z"
     },
     "DOM-L-5596FB09": {
       "record_id": "DOM-L-5596FB09",

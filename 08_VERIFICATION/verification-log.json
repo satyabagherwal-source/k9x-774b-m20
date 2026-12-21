@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261219-D298",
-    "timestamp": "2026-12-19T11:08:17.708Z",
-    "repository": "milvus-io/milvus",
-    "learningId": "learn-github-milvus-io-milvus",
-    "contentHash": "d7ed2b28170d5afbe536874adf840ac187d7d15864e0fabb96f7dc2713f6aeea",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-2RJW",
-    "timestamp": "2026-12-19T11:28:16.892Z",
-    "repository": "clipy-recorder/clipy",
-    "learningId": "learn-github-clipy-recorder-clipy",
-    "contentHash": "16b4fbb8f9747b451643d2b26cad0d2d2bc5bfe0ecbf05e82520eb788a359746",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261219-41EO",
     "timestamp": "2026-12-19T11:29:16.320Z",
     "repository": "meta-llama/Meta-Llama-3-8B-Instruct",
@@ -7490,6 +7460,36 @@
     "repository": "rerun-io/rerun",
     "learningId": "learn-github-rerun-io-rerun",
     "contentHash": "06adad9bd3ce3e21a91d4180a8ea0f9fcd5050a5d038976bfe0de56dad304eac",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-QKA8",
+    "timestamp": "2026-12-21T23:57:57.680Z",
+    "repository": "grpc/grpc-rust",
+    "learningId": "learn-github-grpc-grpc-rust",
+    "contentHash": "8f844f75617723aedb7d750ac62a40c5b4494f933db9418668cbc27c5016e14c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-QTWF",
+    "timestamp": "2026-12-21T23:58:10.143Z",
+    "repository": "ShayanAbbas1/dbdelve",
+    "learningId": "learn-github-shayanabbas1-dbdelve",
+    "contentHash": "f0ef15d32528e1ec8d7289efa08fb36104ab5d6ee413f3ceb382a0b91698c780",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/shayanabbas1-dbdelve-learnings.md`  
 > **Source**: github ([https://github.com/ShayanAbbas1/dbdelve](https://github.com/ShayanAbbas1/dbdelve))  
-> **Source Version**: `066994ce`  
+> **Source Version**: `1f340674`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-20T16:59:23.834Z  
+> **Timestamp**: 2026-12-21T23:58:08.378Z  
 > **Learning ID**: `learn-github-shayanabbas1-dbdelve`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/shayanabbas1-dbdelve-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ShayanAbbas1/dbdelve](https://github.com/ShayanAbbas1/dbdelve))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T16:59:23.827Z  
+> **Harvest Timestamp**: 2026-12-21T23:58:08.372Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Fast and lightweight DB Client made in Rust and GPUI.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 2863 stars
+- **Stars / Engagement**: 2895 stars
 
 ---
 
@@ -2730,11 +2730,11 @@ impl<W: Write> Run<'_, W> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #447** (2026-12-21): **Cannot connect without username**
+  *Symptoms*: ### What happened  I'm using postgres DB without username, and I couldn't define the connection without mentioning the username.  ### Steps to reproduce  Install DBDelve try to connect to host:port without username realize that it isn't possible uninstall delve  ### Engine  PostgreSQL  ### DBDelve version and OS  Latest, Macos  ### Diagnostics  _No response_  ### Sensitive information  - [x] I've checked any diagnostics or logs I'm sharing for sensitive information
+
 - **Issue #423** (2026-12-19): **PostgreSQL: Dollar-quoted blocks ($$) fail with unterminated dollar-quoted string error**
   *Symptoms*: DBDelve appears to incorrectly handle PostgreSQL dollar-quoted strings when executing anonymous PL/pgSQL blocks.  **Steps to reproduce**  1. Connect to a PostgreSQL database. 2. Open a new SQL query. 3. Execute the following statement:  ```sql DO $$ BEGIN     RAISE NOTICE 'Test successful'; END; $$; ```  **Actual behavior**  The following error is returned:  ```text unterminated dollar-quoted string at or near "$$;" ```  **Expected behavior**  The entire block should be executed as a single SQL statement.  **Working alternative**  The equivalent statement using single quotes executes successfully:  ```sql DO ' BEGIN     RAISE NOTICE ''Test successful''; END; '; ```  **Possible cause**  The SQL statement splitter may be incorrectly treating semicolons inside dollar-quoted blocks as statement separators.  **Environment**  - DBDelve: Latest available release - OS: Linux - Database: PostgreSQL  This issue could also affect function definitions, stored procedures, triggers, and migration scripts containing dollar-quoted blocks.
-
-- **Issue #403** (2026-12-15): **报错信息无法复制**
-  *Symptoms*: ### What happened  报错信息没法复制去google查原因。希望能解决。  ### Steps to reproduce  报错信息没法复制去google查原因。  ### Engine  DuckDB  ### DBDelve version and OS  windows 11  ### Diagnostics  _No response_  ### Sensitive information  - [x] I've checked any diagnostics or logs I'm sharing for sensitive information
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2751,792 +2751,738 @@ impl<W: Write> Run<'_, W> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `42eaed4f` (2026-12-19)
-**Commit Message**: feat(export): choose the delimiter, header, NULL text, quoting and line ending of CSV files (#425)
+### Incident Patch 1: `1f340674` (2026-12-21)
+**Commit Message**: fix(postgres): sign in as the system login when no username is given (#456)
 
-## What changes
+## Summary
 
-A **CSV Options…** dialog, opened from the Export menu, the "Export as"
-menu and the palette ("Export: CSV Options…"), sets how CSV/TSV files
-are written:
+A Postgres profile with a blank username could not be saved or connected
+(#447). psql and every other libpq client sign in as the system login
+when
+no user is given, which is how Homebrew and Postgres.app installs are
+used.
+DBDelve blocked that in three places:
 
-- **Delimiter**: comma, semicolon, tab, pipe, or one custom character
-- **Header**: on or off
-- **NULL**: an empty field (default) or custom text such as `\N`
-- **Quoting**: only where needed (default), or every field
-- **Line ending**: LF (default) or CRLF
+- The connection form required Username.
+- `config_from_url` refused a URL with no user.
+- The connection string always sent `user=''`, so tokio-postgres never
+fell
+  back to the system login it already supports.
 
-The dialog shows a live preview of the first 5 rows, written by the same
-`export::Writer` that writes the file, with tabs and line endings made
-visible. Invalid values are refused inline: a quote or line break as the
-delimiter, NULL text containing the delimiter, NULL text with leading or
-trailing spaces, and so on.
+`PostgresConfig::resolved` now fills a blank user with the system login
+(`whoami::username()`). It runs after the service file and the `PG*`
+variables, so `.pgpass` and a password command use the name the server
+receives. The saved profile keeps the field blank. The form, the URL
+parser,
+a service that sets no user, and launching with `PG*` variables but no
+`PGUSER` all accept a blank user. The Postgres Username placeholder
+reads
+"System login name".
 
-- **Saved settings:** the options apply to the whole app and are
-remembered across restarts.
-- **Which exports use them:** every CSV/TSV **export to file** (shown
-rows and every row). TSV keeps its tab.
-- **When they're read:** the options are copied when an export starts,
-so changing them while an export runs doesn't affect it.
-- **Status bar:** 
+`whoami = "=2.1.3"` is added as a direct dependency. tokio-postgres
+already
+pulls in the same version with the same features, so no new crate is
+built.
 
-**File**: `docs/agents/session.md` (modified, +13/-0)
+## Evidence
+
+- `a_url_nam
+
+**File**: `Cargo.lock` (modified, +1/-0)
 ```diff
-@@ -1541,6 +1541,19 @@ The shape a change to the main pane has to fit (`session.rs`, with the
-   the clipboard's only. A cancelled or failed export leaves no `.partial` file
-   and no spool, and nothing under the name the user chose.
- 
-+  CSV Options (delimiter, header, NULL text, quoting, line ending) are
-+  app-wide (`Settings.csv_export`, saved as `[settings.csv_export]` with only
-+  the fields that differ from the default, and not at all while none do).
-+  They apply to every Export to File in CSV and TSV, TSV keeping its tab
-+  (`Delimited::for_format`), through `Writer::delimited` in `file_writer`,
-+  snapshotted when the write starts: options applied meanwhile are the next
-+  export's. They never reach the clipboard or `copy_rows_*`, because a paste
-+  into the grid and users' keymaps read those bytes. The delimited header is
-+  written with the first row, or at `finish`, so the options can still turn
-+  it off. Text that reads as the NULL word (trimmed, as Import Rows matches
-+  it) is quoted, so it reads back as text. `Delimited::check` refuses options
-+  Import Rows could not read back, and the dialog's Apply waits on it.
-+
-   An export of every row shows its progress at the right end of the notice
-   line, above the Export buttons, and a click on it cancels the export. A
-   notice shows beside it, so a refusal made while the export runs is read at
+@@ -2605,6 +2605,7 @@ dependencies = [
+  "url",
+  "uuid",
+  "walkdir",
++ "whoami",
+  "windows 0.62.2",
+  "windows-sys 0.61.2",
+  "winreg",
 ```
 
-**File**: `src/export.rs` (modified, +958/-26)
+**File**: `Cargo.toml` (modified, +4/-0)
 ```diff
-@@ -289,7 +289,7 @@ struct CopiedColumn<'a> {
+@@ -70,6 +70,10 @@ blocking = "=1.6.2"
+ # `postgres` crate, whose `simple_query` collects every row before returning
+ # one, which leaves nothing to stop at a row limit. See AGENTS.md.
+ tokio-postgres = "0.7"
++# The login a Postgres profile with no username signs in as, the name libpq
++# and tokio-postgres fall back to. Already in the graph through tokio-postgres,
++# pinned to the version locked there.
++whoami = "=2.1.3"
  
- impl<'a> CopiedRows<'a> {
-     pub fn new(columns: &'a [Column], rows: &[Row], cell_types: &'a [Vec<&'a str>]) -> Self {
--        let writer = Writer::with_shape(Vec::new(), Shape::json(columns, &COMPACT_JSON), columns);
-+        let writer = Writer::with_shape(Vec::new(), Shape::json(columns, &COMPACT_JSON));
-         let json = rendered(writer, rows, cell_types);
-         Self {
-             rows: Some(RawValue::from_string(json).expect("the JSON writer writes JSON")),
-@@ -317,7 +317,11 @@ impl<'a> CopiedRows<'a> {
- 
- #[cfg(test)]
- pub(crate) fn render_delimited(delimiter: char, columns: &[Column], rows: &[Row]) -> String {
--    let writer = Writer::with_shape(Vec::new(), Shape::Delimited(delimiter, true), columns);
-+    let options = Delimited {
-+        delimiter,
-+        ..Delimited::default()
-+    };
-+    let writer = Writer::with_shape(Vec::new(), Shape::delimited(options, columns));
-     rendered(writer, rows, &[])
- }
- 
-@@ -371,6 +375,126 @@ pub(crate) fn csv_field(delimiter: char, value: &str) -> String {
+ # The SCRAM-SHA-256 verifier a new or reset password is sent as, so a role
+ # change carries the hash and never the password itself, as psql's
+```
+
+**File**: `docs/agents/engines.md` (modified, +3/-1)
+```diff
+@@ -296,7 +296,9 @@ Decided, and not to be re-litigated:
+   the tunnel, TLS and `.pgpass`, so a password in it never reaches the profile or
+   the Keychain, and that connection's side sessions keep what it read.
+   What the profile states wins, then the service, then the `PG*` variables, and a
+-  setting DBDelve cannot carry is refused by name rather than dropped.
++  setting DBDelve cannot carry is refused by name rather than dropped. A user
++  none of them names is the system login, libpq's default, resolved there too so
++  `.pgpass` and a password command look up the name the server is sent.
+   An endpoint with no host still retains an explicit port beside its service:
+   startup matching must not replace a service's port with a saved override.
+   `ServerConfig::sslmode` has no "unset", so the default `prefer` means the
+```
+
+**File**: `src/connection_form.rs` (modified, +3/-3)
+```diff
+@@ -1191,8 +1191,9 @@ impl ConnectionForm {
+                 },
+                 statement_timeout,
+             ),
++            // A blank username signs in as the system login, as psql does.
+             Engine::Postgres => ConnectionConfig::Postgres(PostgresConfig {
+-                server: self.server(cx)?,
++                server: self.server_requiring(&[], cx)?,
+                 service: self.typed_service(cx),
+             }),
+             Engine::MySql => ConnectionConfig::MySql(self.server(cx)?),
+@@ -3053,8 +3054,7 @@ mod tests {
+         let postgres = placeholders(Target::built_in(Engine::Postgres));
+         assert_eq!(postgres.port, "5432");
+         assert_eq!(postgres.database, "postgres");
+-        // `server` asks for a user here, and `server_requiring(&[])` there.
+-        assert_eq!(postgres.user, "Required");
++        assert_eq!(postgres.user, "System login name");
+         let beside_a_service = from_the_service(postgres);
+         assert_eq!(beside_a_service.host, "From the service");
+         assert_eq!(beside_a_service.user, "From the service");
+```
+
+**File**: `src/db/postgres.rs` (modified, +24/-7)
+```diff
+@@ -565,7 +565,8 @@ const TYPES_PATIENCE: Duration = Duration::from_secs(1);
+ /// connection service that fills in what they leave blank.
+ #[derive(Clone, Debug, Default, PartialEq, Eq)]
+ pub struct PostgresConfig {
+-    /// `host` and `user` may be blank beside a `service`, which answers for them.
++    /// `host` may be blank beside a `service`, which answers for it. `user` may
++    /// be blank anywhere: the service answers, else the system login.
+     pub server: ServerConfig,
+     /// libpq's `service`: a section of a connection service file.
+     pub service: Option<String>,
+@@ -585,7 +586,18 @@ impl PostgresConfig {
+     /// The server to reach, read as a connection opens: before the tunnel, TLS
+     /// and the password file, which all use what a service can supply.
+     pub fn resolved(&self) -> Result<ServerConfig, DbError> {
+-        service::resolved(self).map_err(plain_error)
++        let mut server = service::resolved(self).map_err(plain_error)?;
++        // libpq's last word on a user nothing else names: the system login, as
++        // psql signs in. Filled here rather than left to the driver so
++        // `.pgpass` and a password command look up the name the server is sent.
++        if server.user.is_empty() {
++            server.user = whoami::username().map_err(|error| {
++                plain_error(format!(
++                    "No username was given, and the system login name could not be read: {error}"
++                ))
++            })?;
++        }
++        Ok(server)
      }
  }
  
-+/// How a CSV or TSV file is written: the user's CSV Options. The default is
-+/// what every delimited file was before there were options, byte for byte,
-+/// since scripts read those files. Only a file is written with them; the
-+/// clipboard keeps the defaults, which a paste into the grid reads back.
-+#[derive(Clone, Debug, PartialEq, Eq)]
-+pub struct Delimited {
-+    pub delimiter: char,
-+    pub header: bool,
-+    /// What a NULL is written as. Empty is an empty field, which an empty
-+    /// string is told apart from by its quotes.
-+    pub null: String,
-+    pub quote: Quoting,
-+    pub line_end: LineEnd,
-+}
-+
-+impl Default for Delimited {
-+    fn default() -> Self {
-+        Self {
-+            delimiter: ',',
-+            header: true,
-+            null: String::new(),
-+            quote: Quoting::AsNeeded,
-+            line_end: LineEnd::Lf,
-+        }
-+    }
-+}
-+
-+impl Delimited {
-+    /// These options as `format` writes them: TSV is named for its tab, so it
-+    /// keeps it, and takes every other choice from the CSV options.
-+    pub fn for_format(&self, format: ExportFormat) -> Self {
-+        match format {
-+            ExportFormat::Tsv => Self {
-+                delimiter: '\t',
-+                ..self.clone()
-+            },
-+            _ => self.clone(),
-+        }
-+    }
-+
-+    pub fn is_default(&self) -> bool {
-+        *self == Self::default()
-+    }
-+
-+    /// Why these options would write a file Import Rows cannot read back as
-+    /// it was written, if they would.
-+    pub fn check(&self) -> Result<(), &'static str> {
-+        match self.delimiter {
-+            '"' => return Err("The delimiter cannot be a double quote."),
-+            '\r' | '\n' | '\0' => return Err("The delimiter cannot be a line break or NUL."),
-+            // Import Rows drops one opening a file as a byte-order mark, and
-+            // a delimiter opens one whose first field is an empty NULL.
-+            '\u{feff}' => return Err("The delimiter cannot be a byte-order mark."),
-+            _ => {}
-+        }
-+        // A tab is refused whatever the delimiter: TSV writes these same
-+        // options with one.
-+        if self.null.contains(['"', '\t', '\r', '\n', '\0']) {
-+            return Err("The NULL text cannot contain quotes, tabs, line breaks or NUL.");
-+        }
-+        if self.null.contains(self.delimiter) {
-+            return Err("The NULL text cannot contain the delimiter.");
-+        }
-+        // Import Rows matches its NULL word trimmed.
-+        if self.null.trim() != self.null {
-+            return Err("The NULL text cannot start or end with a space.");
-+        }
-+        // Written bare, it can open the file, where the mark is dropped.
-+        if self.null.starts_with('\u{feff}') {
-+            return Err("The NULL text cannot start with a byte-order mark.");
-+        }
-+        Ok(())
-+    }
-+}
-+
-+/// Which fields a delimited file puts in quotes.
-+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
-+pub enum Quoting {
-+    /// Those that would otherwise be misread.
-+    #[default]
-+    AsNeeded,
-+    /// Every field that holds a value. A NULL is still written bare, as
-+    /// nothing else tells it from the text it is spelled as.
-+    All,
-+}
-+
-+impl Quoting {
-+    pub fn slug(self) -> &'static str {
-+        match self {
-+            Self::AsNeeded => "as-needed",
-+            Self::All => "all",
-+        }
-+    }
-+}
-+
-+/// What ends each line of a delimited file. A line break inside a quoted
-+/// value is written as it is, whichever this is.
-+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
-+pub enum LineEnd {
-+    #[default]
-+    Lf,
-+    CrLf,
-+}
-+
-+impl LineEnd {
-+    pub fn bytes(self) -> &'static [u8] {
-+        match self {
-+            Self::Lf => b"\n",
-+            Self::CrLf => b"\r\n",
-+        }
-+    }
-+
-+    pub fn slug(self) -> &'static str {
-+        match self {
-+            Self::Lf =>
-```
-
-**File**: `src/palette.rs` (modified, +23/-1)
-```diff
-@@ -403,6 +403,8 @@ pub enum Command {
-     ExportResults,
-     /// Select the format the tab in front writes its result in.
-     SetExportFormat(ExportFormat),
-+    /// Open the dialog over how every CSV and TSV file is written.
-+    CsvExportOptions,
-     /// Write the diagram in front to a file, as its toolbar's Export menu does.
-     ExportDiagram(DiagramFile),
-     CopyDiagramMermaid,
-@@ -4082,7 +4084,8 @@ fn import_connection_items(overrides: &HashMap<String, String>) -> Vec<Item> {
-     .collect()
- }
- 
--/// The theme and font lists, Settings, and the Help menu's commands.
-+/// The theme and font lists, Settings, the CSV options and the Help menu's
-+/// commands: the app-wide rows, listed with a connection in front or none.
- fn appearance_items(overrides: &HashMap<String, String>) -> Vec<Item> {
-     let mut items = vec![with_chord(
-         command(
-@@ -4111,6 +4114,13 @@ fn appearance_items(overrides: &HashMap<String, String>) -> Vec<Item> {
-         "open_settings",
-         overrides,
-     ));
-+    // Set before there is anything to export, so never only over a result.
-+    items.push(command(
-+        "Export: CSV Options…",
-+        icon::SAVE,
-+        Command::CsvExportOptions,
-+        RESULTS,
-+    ));
-     items.extend(help_items(overrides));
-     items
- }
-@@ -5945,6 +5955,18 @@ mod tests {
-         assert_eq!(hint(at(400 * 24 * 60 * minute)), "Sep 26, 2024");
+@@ -656,11 +668,7 @@ pub fn config_from_url(url: &str) -> Result<PostgresConfig, String> {
+         _ => return Err("Connection URL contains more than one host.".into()),
+     };
+     let database = parsed.get_dbname().unwrap_or_default().to_string();
+-    let user = match parsed.get_user().filter(|value| !value.is_empty()) {
+-        Some(user) => user.to_string(),
+-        None if service.is_some() => String::new(),
+-        None => return Err("Connection URL does not contain a username.".into()),
+-    };
++    let user = parsed.get_user().unwrap_or_default().to_string();
+     let password = parsed
+         .get_password()
+         .map(|password| {
+@@ -5429,6 +5437,15 @@ mod tests {
+         );
      }
  
 +    #[test]
-+    fn the_csv_options_are_listed_with_a_connection_or_none_and_a_result_or_none() {
-+        // Both the welcome palette and a connection's list every app-wide row,
-+        // whether or not a result is in front.
-+        let labels: Vec<_> = appearance_items(&HashMap::new())
-+            .into_iter()
-+            .filter(|item| matches!(item.command, Command::CsvExportOptions))
-+            .map(|item| item.label)
-+            .collect();
-+        assert_eq!(labels, ["Export: CSV Options…"]);
++    fn a_url_naming_no_user_signs_in_as_the_system_login() {
++        let config = config_from_url("postgresql://db.example.test/orders").unwrap();
++        assert_eq!(config.server.user, "", "the profile keeps its blank");
++        let resolved = config.resolved().unwrap();
++        assert_eq!(resolved.user, whoami::username().unwrap());
++        assert!(connection_string(&resolved).contains(&format!("user={}", quote(&resolved.user))));
 +    }
 +
      #[test]
-     fn the_filter_rows_are_found_by_the_word_the_user_would_type() {
-         // A palette row nobody can find by typing the obvious word is a row
+     fn a_url_naming_a_service_needs_nothing_else() {
+         for scheme in ["postgres", "postgresql"] {
 ```
 
-**File**: `src/store.rs` (modified, +202/-0)
+**File**: `src/db/postgres/service.rs` (modified, +15/-24)
 ```diff
-@@ -483,6 +483,27 @@ where
-     })
- }
+@@ -8,8 +8,9 @@
+ //!
+ //! ponytail: libpq's last file sits in a directory compiled into libpq, which
+ //! dbdelve has no equivalent of, so without `PGSYSCONFDIR` there is no system
+-//! file. libpq's last resorts for a host and a user, its socket directory and
+-//! the OS user, are not taken either: the connection says which is missing.
++//! file. libpq's last resort for a host, its socket directory, is not taken
++//! either: the connection says it is missing. Its last resort for a user, the
++//! system login, is (`PostgresConfig::resolved`).
+ //! A database nothing names stays dbdelve's `postgres`, where libpq would take
+ //! the user's name.
  
-+/// [`readable_or_none`] for `[settings.csv_export]` as a whole, which says in
-+/// the log that it was dropped. Called only for a key that is there, so none
-+/// is always a value this build cannot read, and `workspace` then has nothing
-+/// to say about it. Only a table reads: serde's derive would take an array's
-+/// elements as the fields in order. The value is never logged.
-+fn csv_export_or_none<'de, D>(deserializer: D) -> Result<Option<StoredCsvExport>, D::Error>
-+where
-+    D: Deserializer<'de>,
-+{
-+    let value = readable_or_none::<_, toml::Table>(deserializer)?
-+        .and_then(|table| toml::Value::Table(table).try_into().ok());
-+    if value.is_none() {
-+        // Once: the file is read again at every save and export.
-+        static WARNED: std::sync::Once = std::sync::Once::new();
-+        WARNED.call_once(|| {
-+            tracing::warn!("csv export options in profiles.toml could not be read; using defaults");
-+        });
-+    }
-+    Ok(value)
-+}
-+
- /// One entry in a folder or the pins: a saved query by `query`, a folder by
- /// `folder` (a pin only), or else a database object. Every field optional
- /// rather than an enum, so an entry a newer build wrote costs that entry, not
-@@ -957,13 +978,93 @@ pub struct StoredSettings {
-     /// below the scalars.
-     #[serde(default)]
-     pub theme_opacity: Option<HashMap<String, f32>>,
-+    /// The CSV Options a file export is written with. Absent while every
-+    /// option is its default, and then only the options that differ: an
-+    /// older build ignores the table, and a default set writes nothing. One
-+    /// this build cannot read costs the CSV Options, not the file.
-+    #[serde(
-+        default,
-+        deserialize_with = "csv_export_or_none",
-+        skip_serializing_if = "Option::is_none"
-+    )]
-+    pub csv_export: Option<StoredCsvExport>,
-     /// Per-tool and per-class AI Features policy overrides, keyed by
-     /// `PolicyRow::slug()` and valued by `PolicyLevel::slug()`. A table, so it
-     /// stays below the scalars.
-     #[serde(default, skip_serializing_if = "Option::is_none")]
-     pub agent_policy: Option<BTreeMap<String, String>>,
+@@ -40,13 +41,11 @@ fn resolved_from(
+     settings.extend(environment(variable));
+     let filled =
+         filled(&config.server, &settings).map_err(|error| format!("Service {name}: {error}"))?;
+-    for (key, value) in [("host", &filled.host), ("user", &filled.user)] {
+-        if value.is_empty() {
+-            return Err(format!(
+-                "Service {name} in {} does not set {key}.",
+-                file.display()
+-            ));
+-        }
++    if filled.host.is_empty() {
++        return Err(format!(
++            "Service {name} in {} does not set host.",
++            file.display()
++        ));
+     }
+     Ok(filled)
  }
+@@ -357,21 +356,13 @@ host=replica.harness.test
+     }
  
-+/// `[settings.csv_export]`: strings and bools only. A value of the wrong type
-+/// reads as absent and sets `unread`, and one of the right type that is no
-+/// option is dropped field by field in `workspace`, so either costs that
-+/// option alone, and `workspace` says once that one was dropped.
-+#[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
-+#[serde(from = "ReadCsvExport")]
-+pub struct StoredCsvExport {
-+    /// Exactly one character. TOML has no character type.
-+    #[serde(skip_serializing_if = "Option::is_none")]
-+    pub delimiter: Option<String>,
-+    #[serde(skip_serializing_if = "Option::is_none")]
-+    pub header: Option<bool>,
-+    #[serde(skip_serializing_if = "Option::is_none")]
-+    pub null: Option<String>,
-+    /// `as-needed` or `all`.
-+    #[serde(skip_serializing_if = "Option::is_none")]
-+    pub quote: Option<String>,
-+    /// `lf` or `crlf`.
-+    #[serde(skip_serializing_if = "Option::is_none")]
-+    pub line_end: Option<String>,
-+    /// Whether the table held a value of the wrong type. Never written.
-+    #[serde(skip)]
-+    pub unread: bool,
-+}
-+
-+/// [`StoredCsvExport`] as the file holds it, each value read or not.
-+#[derive(Deserialize)]
-+struct ReadCsvExport {
-+    #[serde(default)]
-+    delimiter: Option<Readable<String>>,
-+    #[serde(default)]
-+    header: Option<Readable<bool>>,
-+    #[serde(default)]
-+    null: Option<Readable<String>>,
-+    #[serde(default)]
-+    quote: Option<Readable<String>>,
-+    #[serde(default)]
-+    line_end: Option<Readable<String>>,
-+}
-+
-+#[derive(Deserialize)]
-+#[serde(untagged)]
-+enum Readable<T> {
-+    Read(T),
-+    Unread(IgnoredAny),
-+}
-+
-+impl From<ReadCsvExport> for StoredCsvExport {
-+    fn from(read: ReadCsvExport) -> Self {
-+        fn take<T>(value: Option<Readable<T>>, unread: &mut bool) -> Option<T> {
-+            match value? {
-+                Readable::Read(value) => Some(value),
-+                Readable::Unread(_) => {
-+                    *unread = true;
-+                    None
-+                }
-+            }
-+        }
-+        let mut unread = false;
-+        Self {
-+            delimiter: take(read.delimiter, &mut unread),
-+            header: take(read.header, &mut unread),
-+            null: take(read.null, &mut unread),
-+            quote: take(read.quote, &mut unread),
-+            line_end: take(read.line_end, &mut unread),
-+            unread,
-+        }
-+    }
-+}
-+
- impl StoredSettings {
-     pub fn row_limit(&self) -> Option<usize> {
-         match self.preview_rows {
-@@ -4573,6 +4674,99 @@ user = "shayan"
-         assert_eq!(limit("preview_rows = 0"), None);
+     #[test]
+-    fn a_service_leaving_a_host_or_user_to_nobody_says_which() {
+-        for (test, contents, missing) in [
+-            ("host", "[harness]\nuser=svc\n", "host"),
+-            ("user", "[harness]\nhost=h\n", "user"),
+-        ] {
+-            let (file, config) = service_file(test, contents);
+-            let failure = resolved_from(&config, &|name| {
+-                (name == "PGSERVICEFILE").then(|| file.clone().into())
+-            })
+-            .unwrap_err();
+-            assert!(
+-                failure.contains(&format!("does not set {missing}")),
+-                "{failure}"
+-            );
+-        }
++    fn a_service_leaving_the_host_to_nobody_says_so() {
++        let (file, config) = service_file("host", "[harness]\nuser=svc\n");
++        let failure = resolved_from(&config, &|name| {
++            (name == "PGSERVICEFILE").then(|| file.clone().into())
++        })
++        .unwrap_err();
++        assert!(failure.contains("does not set host"), "{failure}");
+     }
+ 
+     #[test]
+```
+
+**File**: `src/db/spec.rs` (modified, +1/-0)
+```diff
+@@ -1130,6 +1130,7 @@ pub(crate) const POSTGRES: EngineSpec = EngineSpec {
+     type_wrappers: &[],
+     hints: Hints {
+         database: "postgres",
++        user: "System login name",
+         startup_script: "SET search_path TO app, public;",
+         ..Hints::DEFAULT
+     },
+```
+
+**File**: `src/main.rs` (modified, +19/-10)
+```diff
+@@ -165,18 +165,14 @@ fn connection_config_from(
+         return Ok(None);
+     }
+ 
+-    let missing = [
+-        ("PGHOST", &host),
+-        ("PGDATABASE", &database),
+-        ("PGUSER", &user),
+-    ]
+-    .into_iter()
+-    .filter_map(|(name, value)| value.is_none().then_some(name))
+-    .collect::<Vec<_>>();
++    let missing = [("PGHOST", &host), ("PGDATABASE", &database)]
++        .into_iter()
++        .filter_map(|(name, value)| value.is_none().then_some(name))
++        .collect::<Vec<_>>();
+ 
+     // Destructured rather than unwrapped, so the compiler -- not a list of
+     // names twenty lines up -- is what guarantees these are present.
+-    let (Some(host), Some(database), Some(user)) = (host, database, user) else {
++    let (Some(host), Some(database)) = (host, database) else {
+         return Err(format!(
+             "Connection configuration is missing {}.",
+             missing.join(", ")
+@@ -207,7 +203,8 @@ fn connection_config_from(
+         host,
+         port,
+         database,
+-        user,
++        // Blank signs in as the system login, as psql does without `PGUSER`.
++        user: user.unwrap_or_default(),
+         password: variable("PGPASSWORD").unwrap_or_default(),
+         password_command: None,
+         sslmode,
+@@ -632,6 +629,18 @@ mod tests {
+         assert_eq!(config.server().unwrap().host, "");
      }
  
 +    #[test]
-+    fn settings_without_csv_options_read_as_none() {
-+        let settings = toml::from_str::<ProfileFile>("[settings]\ntheme = \"Dark\"\n")
-+          
-```
-
-**File**: `src/workspace/agent.rs` (modified, +3/-0)
-```diff
-@@ -1836,6 +1836,9 @@ impl Workspace {
-         for (row, level) in &self.agent.policy_choices {
-             self.settings.agent_policy.set(*row, *level);
-         }
-+        self.settings.csv_export = self.csv_export_choice.clone().unwrap_or_else(|| {
-+            super::read_csv_export(settings.and_then(|settings| settings.csv_export.as_ref())).0
-+        });
-         self.agent.saved_modes = saved
-             .profiles
-             .iter()
-```
-
-**File**: `src/workspace/commands.rs` (modified, +1/-0)
-```diff
-@@ -925,6 +925,7 @@ impl Workspace {
-                 self.export_results(format, cx)
-             }
-             Command::SetExportFormat(format) => self.set_export_format(format, cx),
-+            Command::CsvExportOptions => self.open_csv_options(window, cx),
-             Command::ExportDiagram(file) => self.export_front_diagram(file, cx),
-             Command::CopyDiagramMermaid => self.copy_front_diagram_mermaid(cx),
-             Command::CancelExport => self.cancel_export(cx),
-```
-
-**File**: `src/workspace/e2e.rs` (modified, +564/-0)
-```diff
-@@ -16505,6 +16505,570 @@ fn the_export_selector_survives_a_rerun_and_ctrl_c_follows_it(cx: &mut TestAppCo
-     });
- }
- 
-+/// Whether a dropdown's menu is up.
-+fn menu_is_up(cx: &mut VisualTestContext) -> bool {
-+    cx.update(|window, _| {
-+        window
-+            .context_stack()
-+            .iter()
-+            .any(|context| context.contains("PopupMenu"))
-+    })
-+}
++    fn the_variables_need_no_pguser() {
++        let config = connection_config_from(&|name| match name {
++            "PGHOST" => Some("db.example.test".to_string()),
++            "PGDATABASE" => Some("orders".to_string()),
++            _ => None,
++        })
++        .unwrap()
++        .unwrap();
++        assert_eq!(config.server().unwrap().user, "");
++    }
 +
-+/// The CSV Options dialog from the palette, driven by the keyboard alone:
-+/// Tab reaches each control, a dropdown opens on `space` and picks on `enter`,
-+/// `enter` in the NULL field applies, and `escape` cancels.
-+#[gpui::test]
-+fn escape_closes_the_csv_options_and_keeps_the_missing_file_question_under_them(
-+    cx: &mut TestAppContext,
-+) {
-+    store::tests::with_home(|| {
-+        let (workspace, cx) = launch_on_sqlite(cx);
-+        let gone = store::home().unwrap().join("gone.sql");
-+        workspace.update(cx, |workspace, cx| {
-+            workspace.profile_mut().unwrap().session.pending_forget = Some(gone.clone());
-+            cx.notify();
-+        });
-+        settle(cx);
-+        assert_eq!(front_dialog(&workspace, cx), Some("forget-file"));
-+        cx.update(|window, cx| {
-+            workspace.update(cx, |workspace, cx| workspace.open_csv_options(window, cx))
-+        });
-+        settle(cx);
-+        assert_eq!(front_dialog(&workspace, cx), Some("csv-options"));
-+
-+        press(cx, "escape");
-+        assert_eq!(front_dialog(&workspace, cx), Some("forget-file"));
-+        workspace.read_with(cx, |workspace, _| {
-+            assert!(workspace.csv_options.is_none());
-+            assert_eq!(
-+                workspace
-+                    .profile()
-+                    .unwrap()
-+                    .session
-+                    .pending_forget
-+                    .as_deref(),
-+                Some(gone.as_path())
-+            );
-+        });
-+        press(cx, "escape");
-+        assert_eq!(front_dialog(&workspace, cx), None);
-+        quit(workspace, cx);
-+    });
-+}
-+
-+#[gpui::test]
-+fn escape_answers_the_agent_confirmations_over_the_csv_options_first(cx: &mut TestAppContext) {
-+    store::tests::with_home(|| {
-+        let (workspace, cx) = launch_on_sqlite(cx);
-+        let gone = store::home().unwrap().join("gone.sql");
-+        workspace.update(cx, |workspace, cx| {
-+            workspace.profile_mut().unwrap().session.pending_forget = Some(gone.clone());
-+            cx.notify();
-+        });
-+        cx.update(|window, cx| {
-+            workspace.update(cx, |workspace, cx| workspace.open_csv_options(window, cx))
-+        });
-+        workspace.update(cx, |workspace, cx| {
-+            workspace.agent_visibility_prompt = Some(workspace.profile().unwrap().id.clone());
-+            workspace.agent_writes_auto_prompt = true;
-+            cx.notify();
-+        });
-+        settle(cx);
-+        assert_eq!(front_dialog(&workspace, cx), Some("agent-writes-auto"));
-+
-+        press(cx, "escape");
-+        assert_eq!(front_dialog(&workspace, cx), Some("agent-visibility"));
-+        press(cx, "escape");
-+        assert_eq!(front_dialog(&workspace, cx), Some("csv-options"));
-+        press(cx, "escape");
-+        assert_eq!(front_dialog(&workspace, cx), Some("forget-file"));
-+        workspace.read_with(cx, |workspace, _| {
-+            assert!(workspace.csv_options.is_none());
-+            assert!(!workspace.agent_writes_auto_prompt);
-+            assert_eq!(workspace.agent_visibility_prompt, None);
-+        });
-+        press(cx, "escape");
-+        assert_eq!(front_dialog(&workspace, cx), None);
-+        quit(workspace, cx);
-+    });
-+}
-+
-+#[gpui::test]
-+fn csv_options_are_set_from_the_keyboard_and_escape_keeps_the_ones_in_force(
-+    cx: &mut TestAppContext,
-+) {
-+    use crate::export::{Delimited, ExportFormat};
-+
-+    store::tests::with_home(|| {
-+        let (workspace, cx) = launch_on_sqlite_holding(
-+            cx,
-+            "create table people (id integer primary key, name text);
-+             insert into people values (1, 'ana'), (2, null);",
-+        );
-+        cx.executor().allow_parking();
-+        cx.simulate_input("select * from people order by id");
-+        cx.simulate_keystrokes("secondary-enter");
-+        settle(cx);
-+        workspace.update(cx, |workspace, cx| {
-+            workspace.set_export_format(ExportFormat::Csv, cx)
-+        });
-+        settle(cx);
-+        let draft = |cx: &mut VisualTestContext| {
-+            workspace.read_with(cx, |workspace, cx| {
-+                workspace
-+                    .csv_options
-+                    .as_ref()
-+                    .map(|dialog| dialog.draft(cx))
-+            })
-+        };
-+        let in_force = |cx: &mut VisualTestContext| {
-+            workspace.read_with(cx, |workspace, _| workspace.settings.csv_export.clone())
-+        };
-+        let label = |cx: &mut VisualTestContext| {
-+            workspace.read_with(cx, |workspace, _| {
-+                super::exports::export_label(
-+                    workspace.export_format()
-```
-
-**File**: `src/workspace/exports.rs` (modified, +242/-25)
-```diff
-@@ -23,7 +23,7 @@ use gpui_component::{
- use super::editing::Short;
- use super::*;
- use crate::db::{Column, Feed, Fetch, QueryResult, Row, Syntax};
--use crate::export::{ExportFormat, InsertTarget, Writer};
-+use crate::export::{Delimited, ExportFormat, InsertTarget, Writer};
- use crate::session::{
-     AfterPath, BoundSession, ExportProgress, Exporting, ExtensionWarning, PendingExport, Refetch,
-     Routed,
-@@ -307,7 +307,11 @@ impl Workspace {
-         let routed = profile.connection_for(profile.session.active);
-         let rows = result.rows.len();
-         let format = format.effective(engine, &target);
--        let then = move |_: &mut Workspace, path: PathBuf, cx: &mut Context<Workspace>| {
-+        let then = move |workspace: &mut Workspace, path: PathBuf, cx: &mut Context<Workspace>| {
-+            // Taken as the panel answers, when the export starts: options
-+            // applied while it writes are the next export's.
-+            workspace.adopt_saved_csv_export();
-+            let csv = workspace.settings.csv_export.clone();
-             cx.spawn(async move |workspace, cx| {
-                 // The panel is modeless, and a DuckDB connection follows a
-                 // database switch in place: what it says now of a table of
-@@ -340,7 +344,7 @@ impl Workspace {
-                         Some(connection) => knowing_the_table(connection, &target, format, engine),
-                         None => target,
-                     };
--                    let written = write_shown(&result, format, &target, engine, &path);
-+                    let written = write_shown(&result, format, &target, engine, &path, &csv);
-                     log_export(format, written.as_ref().map(|()| rows));
-                     (path, format, written)
-                 })
-@@ -649,6 +653,10 @@ impl Workspace {
-             cx.notify();
-             return;
-         }
-+        // Taken now, on this thread: options applied while the rows stream
-+        // are the next export's.
-+        self.adopt_saved_csv_export();
-+        let csv = self.settings.csv_export.clone();
-         self.run_export(
-             id,
-             generation,
-@@ -658,7 +666,7 @@ impl Workspace {
-             true,
-             move |connection, read_only, path, progress| {
-                 export_every_row(
--                    connection, &refetch, &target, format, read_only, engine, path, progress,
-+                    connection, &refetch, &target, format, read_only, engine, path, progress, &csv,
-                 )
-             },
-             cx,
-@@ -1169,26 +1177,29 @@ fn write_shown(
-     target: &InsertTarget,
-     engine: Engine,
-     path: &Path,
-+    csv: &Delimited,
- ) -> Result<(), Ended> {
-     write_replacing(path, |out| {
-         let failed = could_not_write(path);
--        let mut writer =
--            file_writer(out, format, engine, target, &result.columns, path).map_err(&failed)?;
-+        let mut writer = file_writer(out, format, engine, target, &result.columns, path, csv)
-+            .map_err(&failed)?;
-         writer
-             .rows(&result.rows, &result.cell_types)
-             .map_err(&failed)?;
-         writer.finish().map_err(failed).map(drop)
-     })
- }
- 
--/// The writer of a file at `path`, which spools a padded table beside it.
-+/// The writer of a file at `path`, which spools a padded table beside it and
-+/// writes a CSV or TSV with the user's options, which no copy takes.
- fn file_writer<W: io::Write>(
-     out: W,
-     format: ExportFormat,
-     engine: Engine,
-     target: &InsertTarget,
-     columns: &[Column],
-     path: &Path,
-+    csv: &Delimited,
- ) -> io::Result<Writer<W>> {
-     let directory = path
-         .parent()
-@@ -1197,7 +1208,8 @@ fn file_writer<W: io::Write>(
-     Ok(format
-         .writer(out, engine, target, columns, true)?
-         .spooling_in(directory)
--        .refusing_nul())
-+        .refusing_nul()
-+        .delimited(csv.for_format(format)))
- }
- 
- /// `target`, for a file of `INSERT`s into a real table, told what the server
-@@ -1259,6 +1271,7 @@ fn export_every_row(
-     engine: Engine,
-     path: &Path,
-     progress: &ExportProgress,
-+    csv: &Delimited,
- ) -> Result<usize, Ended> {
-     let (asking, asked) = (connection.clone(), target.clone());
-     let known = unless_cancelled(progress, move || {
-@@ -1271,6 +1284,7 @@ fn export_every_row(
-             engine,
-             target,
-             path,
-+            csv,
-             out: Some(out),
-             writer: None,
-             progress,
-@@ -1409,6 +1423,7 @@ struct Sink<'a> {
-     engine: Engine,
-     target: &'a InsertTarget,
-     path: &'a Path,
-+    csv: &'a Delimited,
-     out: Option<&'a mut BufWriter<File>>,
-     writer: Option<Writer<&'a mut BufWriter<File>>>,
-     progress: &'a ExportProgress,
-@@ -1444,6 +1459,7 @@ impl Sink<'_> {
-                 self.target,
-                 columns,
-                 self.path,
-+                self.csv,
-             );
-             self.writer = Some(writer.map_err(&failed)?
+     #[test]
+     fn an_empty_pgservice_names_nothing() {
+         let config =
 ```
 
 ---
 
-### Incident Patch 2: `767c68ef` (2026-12-19)
-**Commit Message**: fix(editor): keep PostgreSQL dollar-quoted blocks together (#426)
+### Incident Patch 2: `50cd84a2` (2026-12-21)
+**Commit Message**: fix(palette): list databases beside an open transaction and keep restored searches current (#451)
 
 ## Summary
 
-Running the statement under the cursor inside a PostgreSQL `DO $$ ...
-$$` block now runs the whole block. Tagged blocks such as `DO $body$ ...
-$body$` also stay together when running a selection that contains
-multiple statements.
+Follow-ups to #437, from CodeRabbit's review of it.
 
-Semicolons inside the block previously split it into separate
-statements. For statement detection, Tree-sitter now sees each
-dollar-quoted string as a single string of the same byte length. The
-byte offsets still point to the original SQL, which DBDelve sends to
-PostgreSQL.
+- **Database listing inside a transaction.** Select Database, and the
+titlebar's database menu that now shares it, listed databases on the
+user's own session. On Postgres, a listing that failed there aborted the
+open transaction, and a transaction that had already failed refused the
+listing. `request_databases` now reads through `metadata_reader`, as the
+sidebar's `list_databases` does, so during a transaction it lists on a
+separate session.
+- **Restored searches after projects change.** A search set aside under
+a connection form could come back after projects were added, renamed or
+deleted, for example while a duplicate's Keychain read ran. Its project
+rows (`ToggleProject`, `ProjectActions`, `SetProjectViewMode`,
+`SetProjectListing`, `ChooseProject`) address projects by index, so a
+restored row could act on a different project. `Palette::can_resume` now
+also compares project names.
+- **Duplicate over a newer form.** If a form opened while a duplicate's
+Keychain read was running, the duplicate replaced it and lost what 
 
-Fixes #423.
-
-## Testing
-
-- Passed `cargo fmt --check`, `cargo clippy --all-targets -- -D
-warnings`, and `cargo test`. The regression test covers running a block
-under the cursor and splitting a selection that contains a tagged block.
-- Passed these database-backed checks against the local development
-databases:
-
-  | Command | Result |
-  | --- | --- |
-| `cargo test live_ -- --include-ignored --test-threads 4 --skip
-snowflake::tests::live_ --skip turso::tests::live_ --skip live_ssm_
---skip reads_run_at_once --skip conformance --skip external::` | 516
-passed |
-| `cargo test live_conformance -- --include-ignore
-
-**File**: `src/sql.rs` (modified, +34/-1)
+**File**: `src/palette.rs` (modified, +12/-5)
 ```diff
-@@ -2762,15 +2762,20 @@ fn as_grammar_reads(engine: Engine, sql: &str) -> Cow<'_, str> {
-     let mut masked: Option<Vec<u8>> = None;
-     for (token, range) in tokens {
-         let text = &sql[range.clone()];
-+        let dollar_quote = matches!(token, Token::DollarQuotedString(_))
-+            && engine.spec().sql.parser_dialect == ParserDialect::PostgreSql
-+            && text.starts_with('$')
-+            && text.ends_with('$');
-         // A token's span is trusted only where the text under it is that
-         // token: inside a MySQL `/*! … */` the tokenizer places what it
-         // expands at the comment's own start, and blanking there would open
-         // the comment up instead.
-         let blank = match token {
-+            Token::DollarQuotedString(_) if dollar_quote => range.clone(),
-             Token::Whitespace(Whitespace::SingleLineComment { prefix, .. })
-                 if prefix != "--" && text.starts_with(prefix.as_str()) =>
-             {
--                range
-+                range.clone()
-             }
-             Token::Whitespace(_) => continue,
-             _ if text.contains('\\') => match quoted_interior(text) {
-@@ -2785,6 +2790,11 @@ fn as_grammar_reads(engine: Engine, sql: &str) -> Cow<'_, str> {
-                 *byte = b' ';
-             }
-         }
-+        if dollar_quote {
-+            // Tree-sitter must see one string while its byte ranges still point into the buffer.
-+            bytes[range.start] = b'\'';
-+            bytes[range.end - 1] = b'\'';
-+        }
-     }
-     // Every byte of a span is overwritten, continuation bytes included, and
-     // spans begin and end on characters, so what is left is still UTF-8.
-@@ -8565,6 +8575,29 @@ mod tests {
-         assert_eq!(found[1], "SELECT 1");
+@@ -1284,8 +1284,8 @@ pub struct Palette {
+     /// Where each connection row reads its state from as it is drawn.
+     workspace: WeakEntity<Workspace>,
+     // Query and history rows belong to the active profile, while connection
+-    // commands address the entire list by index.
+-    search_origin: Option<(Option<usize>, Vec<String>)>,
++    // and project commands address their whole list by index.
++    search_origin: Option<(Option<usize>, Vec<String>, Vec<String>)>,
+     /// Whether the catalog was still on its way the last time it was read, so
+     /// an empty Objects scope can say it is coming rather than that there is
+     /// nothing.
+@@ -1439,6 +1439,7 @@ impl Palette {
+                 (
+                     workspace.active,
+                     workspace.profiles.iter().map(|p| p.id.clone()).collect(),
++                    workspace.projects.iter().map(|p| p.name.clone()).collect(),
+                 )
+             }),
+             catalog_loading: workspace
+@@ -1477,9 +1478,15 @@ impl Palette {
      }
  
-+    #[test]
-+    fn postgres_do_dollar_quoted_body_is_one_statement() {
-+        let sql = "DO $$\nBEGIN\n    RAISE NOTICE 'Test successful';\nEND;\n$$;";
-+        let buffer = Buffer::for_engine(Engine::Postgres, sql);
-+        assert_eq!(buffer.statements().len(), 1);
-+        let cursor = sql.find("END;").unwrap();
-+        assert_eq!(
-+            &sql[buffer.statement_at(cursor).unwrap()],
-+            sql.trim_end_matches(';')
-+        );
+     pub(crate) fn can_resume(&self, workspace: &Workspace) -> bool {
+-        self.search_origin.as_ref().is_none_or(|(active, ids)| {
+-            *active == workspace.active && ids.iter().eq(workspace.profiles.iter().map(|p| &p.id))
+-        })
++        self.search_origin
++            .as_ref()
++            .is_none_or(|(active, ids, projects)| {
++                *active == workspace.active
++                    && ids.iter().eq(workspace.profiles.iter().map(|p| &p.id))
++                    && projects
++                        .iter()
++                        .eq(workspace.projects.iter().map(|p| &p.name))
++            })
+     }
+ 
+     pub fn mode(&self) -> Mode {
+```
+
+**File**: `src/workspace/commands.rs` (modified, +4/-4)
+```diff
+@@ -196,10 +196,10 @@ impl Workspace {
+         }
+     }
+ 
+-    /// The Help commands answer from the connection form too, which hides the
+-    /// status bar `note` writes to, so there the answer goes in the form's
+-    /// footer for a few seconds instead.
+-    fn help_notice(&mut self, status: Status, message: String, cx: &mut Context<Self>) {
++    /// The Help commands answer from the connection form too, as does work
++    /// that finishes behind it, which hides the status bar `note` writes to,
++    /// so there the answer goes in the form's footer for a few seconds instead.
++    pub(super) fn help_notice(&mut self, status: Status, message: String, cx: &mut Context<Self>) {
+         let Some(form) = &mut self.form else {
+             if status == Status::Failed {
+                 self.note(message, cx);
+```
+
+**File**: `src/workspace/e2e.rs` (modified, +92/-0)
+```diff
+@@ -716,6 +716,55 @@ fn cancelling_connection_duplicate_drops_search_after_reordering_profiles(cx: &m
+     });
+ }
+ 
++#[gpui::test]
++fn cancelling_connection_drops_search_after_projects_change(cx: &mut TestAppContext) {
++    store::tests::with_home(|| {
++        let (workspace, cx) = launch_on_sqlite(cx);
++        cx.simulate_keystrokes("secondary-shift-p");
++        settle(cx);
++        // The Keychain read is the one stretch the main surface, and with it
++        // every project control, stays live under a search-opened form.
++        workspace.update_in(cx, |w, window, cx| {
++            let list = w.palette.take().unwrap();
++            let active = w.active.unwrap();
++            w.duplicate_profile(active, Some(list), window, cx);
++            w.project_named("Later");
++        });
++        settle(cx);
++        click_selector(cx, "cancel-connection");
++        assert!(palette_mode(&workspace, cx).is_none());
++        quit(workspace, cx);
++    });
++}
 +
-+        let script = "SELECT 1;\nDO $body$ BEGIN RAISE NOTICE '%', $inner$a;b$inner$; END; $body$;\nSELECT 2;";
-+        let statements = queued_statements(Engine::Postgres, script, Some(0..script.len()));
-+        assert_eq!(
-+            queued_texts(script, &statements),
-+            vec![
-+                "SELECT 1",
-+                "DO $body$ BEGIN RAISE NOTICE '%', $inner$a;b$inner$; END; $body$",
-+                "SELECT 2"
-+            ]
-+        );
++#[gpui::test]
++fn a_duplicate_leaves_a_form_opened_while_its_keychain_read_ran(cx: &mut TestAppContext) {
++    store::tests::with_home(|| {
++        let (workspace, cx) = launch_duckdb(cx, "introspection_depth = \"relations\"");
++        workspace.update_in(cx, |w, window, cx| {
++            w.duplicate_profile(0, None, window, cx);
++            w.run_command(Command::NewConnection, window, cx);
++        });
++        settle(cx);
++        workspace.read_with(cx, |w, _| {
++            let form = w.form.as_ref().expect("the new connection form stays open");
++            assert_ne!(
++                form.depth,
++                crate::session::Depth::Relations,
++                "not the duplicate"
++            );
++        });
++        workspace.read_with(cx, |w, _| {
++            let notice = w.form.as_ref().and_then(|form| form.notice.clone());
++            assert_eq!(
++                notice.map(|(_, said)| said).as_deref(),
++                Some("The duplicate was not opened over this form.")
++            );
++        });
++        quit(workspace, cx);
++    });
++}
++
+ #[gpui::test]
+ fn cancelling_connection_duplicate_drops_search_after_a_switch(cx: &mut TestAppContext) {
+     store::tests::with_home(|| {
+@@ -44322,6 +44371,49 @@ fn live_a_failed_postgres_transaction_only_rolls_back(cx: &mut TestAppContext) {
+     });
+ }
+ 
++/// Against the Postgres the environment names: Select Database, which the
++/// titlebar's database menu shares, lists over a session of its own while a
++/// transaction is open, so a failed one does not refuse it and a failing
++/// listing could not fail the user's.
++#[gpui::test]
++fn live_select_database_lists_beside_a_failed_postgres_transaction(cx: &mut TestAppContext) {
++    if std::env::var_os("PGHOST").is_none() {
++        return;
 +    }
++    store::tests::with_home(|| {
++        let (workspace, cx) = launch(cx);
++        cx.executor().allow_parking();
++        settle(cx);
++        workspace.update(cx, |workspace, cx| {
++            workspace.set_mode(crate::sql::Mode::Full, cx)
++        });
++        settle(cx);
++        toggle_auto_commit(cx);
++        cx.update(|window, cx| {
++            let editor = workspace
++                .read(cx)
++                .profile()
++                .and_then(|profile| profile.session.active_query_tab())
++                .expect("a query tab")
++                .editor
++                .clone();
++            editor.update(cx, |input, cx| input.set_value("SELECT 1/0", window, cx));
++        });
++        cx.dispatch_action(crate::actions::RunQuery);
++        settle(cx);
++        assert!(workspace.read_with(cx, |w, _| w.profile().unwrap().transaction_failed()));
 +
-     #[test]
-     fn cursor_inside_a_statement_selects_it() {
-         let sql = "SELECT 1;\nSELECT 2;";
++        cx.dispatch_action(crate::actions::SelectDatabase);
++        settle(cx);
++        assert_eq!(profile_notice(&workspace, cx), None);
++        assert!(matches!(
++            palette_mode(&workspace, cx),
++            Some(PaletteMode::Database)
++        ));
++        quit(workspace, cx);
++    });
++}
++
+ #[gpui::test]
+ fn the_auto_prompt_leaves_auto_off_when_its_commit_is_not_sent(cx: &mut TestAppContext) {
+     store::tests::with_home(|| {
+```
+
+**File**: `src/workspace/profiles.rs` (modified, +16/-2)
+```diff
+@@ -758,6 +758,7 @@ impl Workspace {
+         let proxied = profile.config.proxy().is_some();
+         // A login the AWS SDK signs reads no password, so none is copied.
+         let passworded = !profile.config.signs_with_aws();
++        let formless = self.form.is_none();
+         let secrets_task = {
+             let id = id.clone();
+             spawn_blocking(cx.background_executor(), move || {
+@@ -783,6 +784,16 @@ impl Workspace {
+                 else {
+                     return;
+                 };
++                // A form opened while the Keychain answered holds what the
++                // user typed since.
++                if formless && workspace.form.is_some() {
++                    workspace.help_notice(
++                        crate::ui::Status::Idle,
++                        "The duplicate was not opened over this form.".into(),
++                        cx,
++                    );
++                    return;
++                }
+                 let mut form = ConnectionForm::duplicating(profile, name, secrets, window, cx);
+                 form.return_palette =
+                     return_palette.filter(|list| list.read(cx).can_resume(workspace));
+@@ -1886,7 +1897,8 @@ impl Workspace {
+         self.request_databases(true, window, cx);
+     }
+ 
+-    /// Both pickers ask the live session for the same list. The titlebar
++    /// Both pickers ask the connection for the same list, over a session of
++    /// its own while a transaction is open (`metadata_reader`). The titlebar
+     /// already has a picker open when the answer arrives.
+     pub(crate) fn request_databases(
+         &mut self,
+@@ -1914,13 +1926,15 @@ impl Workspace {
+             return;
+         };
+         let (id, generation) = (profile.id.clone(), profile.generation);
++        let in_transaction = profile.in_transaction;
+         let shown = profile.shown();
+         let asked = shown.clone();
+         let Some(listing) = self.profile_mut().map(Profile::start_listing) else {
+             return;
+         };
+         let fetch = spawn_blocking(cx.background_executor(), move || {
+-            connection.databases(target.engine, &shown)
++            metadata_reader(&connection, in_transaction)
++                .and_then(|reader| reader.databases(target.engine, &shown))
+         });
+         cx.spawn_in(window, async move |workspace, cx| {
+             let result = fetch.await;
+```
+
+---
+
+### Incident Patch 3: `f2a8120e` (2026-12-21)
+**Commit Message**: fix(ssh): check a host's key behind a ProxyJump before giving it the password (#452)
+
+## Why
+
+With an SSH password, DBDelve is meant to send it only to a host whose
+key is already known (#428). macOS's own ssh has one more setting that
+skips that check: `NoHostAuthenticationForProxyCommand`. It accepts any
+key from a host reached through a proxy, and a `ProxyJump` counts as
+one. With it in `~/.ssh/config`, anyone between the jump host and the
+SSH host could pose as the SSH host and be sent the password.
+
+A review reproduced this against a throwaway local sshd with a jump host
+and an unknown target key. With the options passed before this change,
+ssh connected and logged "Forcing accepting of host key for
+ProxyCommand". With this change, it fails with "Host key verification
+failed".
+
+## What changes
+
+- **The bypass is turned off when a password is set.**
+`host_key_options` adds `-o NoHostAuthenticationForProxyCommand=no`
+alongside `StrictHostKeyChecking=yes` and
+`NoHostAuthenticationForLocalhost=no`.
+- **Only where ssh knows the option.** It's added only when `ssh -G`
+lists it. An ssh that doesn't know an option refuses it outright, so
+passing it everywhere would break every connect
+
+**File**: `docs/agents/ssh-tunnels.md` (modified, +7/-1)
+```diff
+@@ -159,7 +159,13 @@ already set up on the machine.
+     `NoHostAuthenticationForLocalhost=no`, because OpenSSH accepts any key
+     from a loopback address under that setting before it reads
+     `StrictHostKeyChecking`, so anything bound to the forwarded port would
+-    get the password. `login_hint` says to connect once
++    get the password; and, where `ssh -G` names it (Apple's ssh),
++    `NoHostAuthenticationForProxyCommand=no`, which otherwise skips the check
++    for any host reached through a proxy, the implicit one a `ProxyJump`
++    becomes included. It is added only where named because an ssh that does
++    not know an option refuses it, and an `IgnoreUnknown` on the command line
++    would win over the user's own, so a config's `IgnoreUnknown UseKeychain`
++    would fail on every ssh but Apple's. `login_hint` says to connect once
+     with ssh in a terminal, into the same known-hosts files.
+   - **The configuration is read again for every session**, the socket
+     bridge's included (`SocketBridge` keeps its arguments before
+```
+
+**File**: `docs/ssh-tunnels.md` (modified, +4/-2)
+```diff
+@@ -81,8 +81,10 @@ SSH configuration.
+   including an explicitly configured `ask`. Other host-key checking settings
+   are left unchanged. **With an SSH password, the host key is always
+   checked** (`StrictHostKeyChecking=yes` and
+-  `NoHostAuthenticationForLocalhost=no`, whatever your configuration says):
+-  a host whose key isn't known yet is refused, a loopback address included, since trusting it on first
++  `NoHostAuthenticationForLocalhost=no`, and with Apple's ssh
++  `NoHostAuthenticationForProxyCommand=no`, whatever your configuration
++  says): a host whose key isn't known yet is refused, a loopback address or a
++  host behind a `ProxyJump` included, since trusting it on first
+   sight, or not checking at all, would hand it the password. Connect to it
+   once with `ssh` in a terminal to check and save its key first, into a
+   known-hosts file DBDelve reads: with `DBDELVE_SSH_KNOWN_HOSTS` set, run
+```
+
+**File**: `src/db/ssh.rs` (modified, +77/-24)
+```diff
+@@ -767,19 +767,30 @@ fn configured(ssh: &SshTunnel, args: Vec<String>) -> (Vec<String>, Option<String
+ /// known-hosts file of `/dev/null` would each let a host never checked take
+ /// the password, and `NoHostAuthenticationForLocalhost` skips the check for
+ /// a loopback address before `StrictHostKeyChecking` is read, so anything
+-/// listening on that port would. Without one, an `ask` becomes
+-/// `accept-new`; `ssh -G` cannot tell a default `ask` from an explicit one,
+-/// so both are, and if configuration evaluation fails, nothing is added.
+-fn host_key_options(resolved: Option<&str>, password: bool) -> &'static [&'static str] {
++/// listening on that port would. Apple's ssh adds
++/// `NoHostAuthenticationForProxyCommand`, which skips it for any host reached
++/// through a proxy, a `ProxyJump` included; it is turned off only where
++/// `ssh -G` names it, since an ssh that does not know it refuses the option
++/// outright, and an `IgnoreUnknown` given here would replace the user's own.
++/// Without a password, an `ask` becomes `accept-new`; `ssh -G` cannot tell a
++/// default `ask` from an explicit one, so both are, and if configuration
++/// evaluation fails, nothing is added.
++fn host_key_options(resolved: Option<&str>, password: bool) -> Vec<&'static str> {
+     if password {
+-        return &[
++        let mut options = vec![
+             "StrictHostKeyChecking=yes",
+             "NoHostAuthenticationForLocalhost=no",
+         ];
++        if resolved
++            .is_some_and(|config| value_of(config, "nohostauthenticationforproxycommand").is_some())
++        {
++            options.push("NoHostAuthenticationForProxyCommand=no");
++        }
++        return options;
+     }
+     match resolved.and_then(|config| value_of(config, "stricthostkeychecking")) {
+-        Some("ask") => &["StrictHostKeyChecking=accept-new"],
+-        _ => &[],
++        Some("ask") => vec!["StrictHostKeyChecking=accept-new"],
++        _ => Vec::new(),
+     }
+ }
+ 
+@@ -1063,7 +1074,9 @@ fn login_hint(ssh: &SshTunnel, said: &Said, answered: Option<Answered>) -> Optio
+     {
+         return Some(
+             "With an SSH password, DBDelve connects only to an SSH host whose key is already \
+-             known: connect to it once with ssh in a terminal to check and save its key.",
++             known: connect to it once with ssh in a terminal to check and save its key. If \
++             your ssh configuration skips that check (NoHostAuthenticationForLocalhost or \
++             NoHostAuthenticationForProxyCommand), give that ssh -o <option>=no so it saves it.",
+         );
+     }
+     if !said
+@@ -1864,6 +1877,16 @@ mod tests {
+         }
+         assert!(host_key_options(None, false).is_empty());
+         assert_eq!(host_key_options(None, true), checked);
++        // Only an ssh that names the proxy bypass is told to turn it off.
++        let apple = format!(
++            "{}nohostauthenticationforproxycommand yes\n",
++            checking("no")
++        );
++        assert_eq!(
++            host_key_options(Some(&apple), true),
++            [&checked[..], &["NoHostAuthenticationForProxyCommand=no"]].concat()
++        );
++        assert!(host_key_options(Some(&apple), false).is_empty());
+     }
+ 
+     /// What `ssh -G` says of a host: its login, where it is, and any hop.
+@@ -2570,34 +2593,64 @@ mod tests {
+         let config = std::env::temp_dir().join(format!("dbdelve-ssh-{}.conf", std::process::id()));
+         std::fs::write(
+             &config,
+-            "Host strict\n    StrictHostKeyChecking yes\n\
++            "IgnoreUnknown NoHostAuthenticationForProxyCommand\n\
++             Host strict\n    StrictHostKeyChecking yes\n\
+              Host tofu\n    StrictHostKeyChecking accept-new\n\
+              Host ask\n    StrictHostKeyChecking ask\n\
+-             Host unchecked\n    StrictHostKeyChecking no\n",
++             Host unchecked\n    StrictHostKeyChecking no\n\
++             Host *\n    NoHostAuthenticationForLocalhost yes\n\
++             \x20   NoHostAuthenticationForProxyCommand yes\n",
+         )
+         .unwrap();
+         let hosts = ["unconfigured", "ask", "strict", "tofu", "unchecked"];
++        let args = |options: &[&str], host: &str| {
++            let mut args: Vec<String> = options
++                .iter()
++                .flat_map(|option| ["-o".to_owned(), (*option).to_owned()])
++                .collect();
++            args.extend(["-F".to_owned(), config.display().to_string()]);
++            args.extend(["--".to_owned(), host.to_owned()]);
++            args
++        };
+         let given = |password: bool| {
+-            hosts.map(|host| {
+-                let config = resolved(&[
+-                    "-F".to_owned(),
+-                    config.display().to_string(),
+-                    "--".to_owned(),
+-                    host.to_owned(),
+-                ]);
+-                host_key_options(config.as_deref(), password)
+-            })
++            hosts.map(|host| host_key_options(resolved(
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #456** (2026-12-21): fix(postgres): sign in as the system login when no username is given (@ShayanAbbas1)
+- **PR #454** (closed): fix(postgres): sign in as the system login when no username is given (@ShayanAbbas1)
+- **PR #452** (2026-12-21): fix(ssh): check a host's key behind a ProxyJump before giving it the password (@ShayanAbbas1)
+- **PR #451** (2026-12-21): fix(palette): list databases beside an open transaction and keep restored searches current (@ShayanAbbas1)
 - **PR #441** (2026-12-19): feat(connections): connect to Google Cloud SQL through cloud-sql-proxy (@uwolfer)
-- **PR #438** (closed): feat(tabs): add a previous tab button and a scoped Backspace shortcut (@adcuelloa)
-- **PR #430** (closed): feat(editor): frame the statement Run would send (@vicenterusso)
-- **PR #426** (2026-12-19): fix(editor): keep PostgreSQL dollar-quoted blocks together (@Ascaveth)
-- **PR #425** (2026-12-19): feat(export): choose the delimiter, header, NULL text, quoting and line ending of CSV files (@mynameismaxz)
-- **PR #424** (2026-12-19): feat(tabs): mark the tab in front with the sidebar's selection color (@SMOKExRA)
+- **PR #439** (2026-12-21): feat(theme): import custom themes and follow linked TOML palettes (@adcuelloa)
 
 ---
 
@@ -3556,33 +3502,21 @@ passed |
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. export): choose the delimiter, header, NULL text, quoting and line ending of CSV
+## X. postgres): sign in as the system login when no username is given
 
 **RULE**:
-When implementing operations in `docs/agents/session.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ShayanAbbas1/dbdelve. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ShayanAbbas1/dbdelve. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `42eaed4f`: export): choose the delimiter, header, NULL text, quoting and line ending of CSV files. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1f340674`: postgres): sign in as the system login when no username is given. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/agents/session.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  CSV Options (delimiter, header, NULL text, quoting, line ending) are
-  app-wide (`Settings.csv_export`, saved as `[settings.csv_export]` with only
-  the fields that differ from the default, and not at all while none do).
-  They apply to every Export to File in CSV and TSV, TSV keeping its tab
-  (`Delimited::for_format`), through `Writer::delimited` in `file_writer`,
-  snapshotted when the write starts: options applied meanwhile are the next
-  export's. They never reach the clipboard or `copy_rows_*`, because a paste
-  into the grid and users' keymaps read those bytes. The delimited header is
-  written with the first row, or at `finish`, so the options can still turn
-  it off. Text that reads as the NULL word (trimmed, as Import Rows matches
-  it) is quoted, so it reads back as text. `Delimited::check` refuses options
-  Import Rows could not read back, and the dialog's Apply waits on it.
-
+ "whoami",
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -3592,4 +3526,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `42eaed4f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1f340674` are properly handled with clean fallback behavior.

@@ -20905,3 +20905,5 @@ Every entry in this ledger must capture:
 | `learn-github-fastify-fastify` | `https://github.com/fastify/fastify` | `780cf49b` | Multi-dimensional audit evidence | 2026-12-21T23:44:53.026Z |
 | `learn-github-meshery-meshery` | `https://github.com/meshery/meshery` | `09593a73` | Multi-dimensional audit evidence | 2026-12-21T23:45:00.024Z |
 | `learn-github-rerun-io-rerun` | `https://github.com/rerun-io/rerun` | `74d0ec43` | Multi-dimensional audit evidence | 2026-12-21T23:45:05.498Z |
+| `learn-github-grpc-grpc-rust` | `https://github.com/grpc/grpc-rust` | `05876977` | Multi-dimensional audit evidence | 2026-12-21T23:57:57.687Z |
+| `learn-github-shayanabbas1-dbdelve` | `https://github.com/ShayanAbbas1/dbdelve` | `1f340674` | Multi-dimensional audit evidence | 2026-12-21T23:58:10.149Z |
