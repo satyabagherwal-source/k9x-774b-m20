@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261219-F6J9",
-    "timestamp": "2026-12-19T02:18:03.861Z",
-    "repository": "chaos-mesh/chaos-mesh",
-    "learningId": "learn-github-chaos-mesh-chaos-mesh",
-    "contentHash": "f96f990aa64852906e27dd8cc4c8459c5174a5ba8fa9c79f9b5e978f94eb226c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261219-FAYC",
     "timestamp": "2026-12-19T02:18:09.589Z",
     "repository": "ydb-platform/ydb",
@@ -7492,6 +7477,21 @@
     "contentHash": "9b7fca5d859acfa0a9730bef7c4743eebf351d65aa08ef88cd563a3678726bfa",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-VI0Z",
+    "timestamp": "2026-12-21T14:13:56.099Z",
+    "repository": "flox/flox",
+    "learningId": "learn-github-flox-flox",
+    "contentHash": "97eb2bb0be2d8c07a44b4440af635d952a5002465e9128699e47482338991b3a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

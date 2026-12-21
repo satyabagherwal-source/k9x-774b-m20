@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T13:58:49.969Z",
+  "last_updated": "2026-12-21T14:14:11.535Z",
   "directives": [
     {
       "id": "CD-001",
@@ -17601,11 +17601,11 @@
       "staged_date": "2026-11-16"
     },
     {
-      "id": "CD-TPHV",
+      "id": "CD-VS5I",
       "directive_title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "source_repo": "zoontek-react-native-bootsplash-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-TPHV-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-VS5I-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-21",
@@ -134382,11 +134382,11 @@
       "domain_letter": "I"
     },
     {
-      "id": "CD-TQO2",
+      "id": "CD-VTXR",
       "directive_title": "docs: fix typos in README",
       "source_repo": "zoontek-react-native-permissions-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-TQO2-docs-fix-typos-in-readme.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-VTXR-docs-fix-typos-in-readme.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-21",
@@ -175567,6 +175567,44 @@
       "source_repo": "nucleoidai-nucleoid",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-E4C913-require-fresh-confirmation-for-paid-arc-.md",
+      "staged_date": "2026-12-21"
+    },
+    {
+      "id": "CD-VQ88",
+      "directive_title": "build(nix): bump nixpkgs and nix to 2.36.1, port plugins",
+      "source_repo": "flox-flox-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-VQ88-build-nix-bump-nixpkgs-and-nix-to-2-36-1-port-plugins.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-21",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-8672DA",
+      "directive_title": "build(nix): bump nixpkgs and nix to 2.36.1, port plugins",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "flox-flox",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-8672DA-build-nix-bump-nixpkgs-and-nix-to-2-36-1.md",
+      "staged_date": "2026-12-21"
+    },
+    {
+      "id": "CD-REV-0EC691",
+      "directive_title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-bootsplash",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-0EC691-android-register-newarch-oldarch-as-kotl.md",
+      "staged_date": "2026-12-21"
+    },
+    {
+      "id": "CD-REV-F56BE8",
+      "directive_title": "docs: fix typos in README",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-permissions",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F56BE8-docs-fix-typos-in-readme.md",
       "staged_date": "2026-12-21"
     }
   ]

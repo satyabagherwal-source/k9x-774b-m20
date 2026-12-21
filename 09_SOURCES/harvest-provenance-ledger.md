@@ -20793,3 +20793,4 @@ Every entry in this ledger must capture:
 | `learn-github-kgateway-dev-kgateway` | `https://github.com/kgateway-dev/kgateway` | `181610b3` | Multi-dimensional audit evidence | 2026-12-21T13:58:29.114Z |
 | `learn-github-sqlpage-sqlpage` | `https://github.com/sqlpage/SQLPage` | `193aef90` | Multi-dimensional audit evidence | 2026-12-21T13:58:33.694Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `b5fd051d` | Multi-dimensional audit evidence | 2026-12-21T13:58:35.409Z |
+| `learn-github-flox-flox` | `https://github.com/flox/flox` | `e80b31d9` | Multi-dimensional audit evidence | 2026-12-21T14:13:56.105Z |

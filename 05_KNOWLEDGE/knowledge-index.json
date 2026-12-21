@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-21T13:58:50.795Z",
+  "last_updated": "2026-12-21T14:14:12.400Z",
   "total_verified_learnings": 9378,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39170,
+  "total_items": 39172,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -222885,9 +222885,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "e37369113642c152bac4f3165a28a60ce1ffc583f3379fa1227cd02aa7333ff9",
+      "content_hash": "fcbd3088dd1c1e29487c74ccd4aabf2b9021c51b07178e6bbecf90d7ac8c1c65",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T13:16:35.068Z"
+      "persisted_at": "2026-12-21T14:14:12.002Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -222897,9 +222897,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "85a41841c42ddddb248249728c968a3f360346ebe08d5e89bb99ed638c1186c7",
+      "content_hash": "17e5e65cc75c98030348851552d1a7cbdfca1fd37e018402391cbf4a166abc8d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T13:16:35.324Z"
+      "persisted_at": "2026-12-21T14:14:12.400Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -237165,9 +237165,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "030197bc5f8ae3cb9f42da2767aaa2cc3fbd0da9b6121616bd4f04e92585880f",
+      "content_hash": "f6ca6dea6c23f6278e4bedda6fca41a113688b6ec1cfe09faab28c55997cec1e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T13:16:33.564Z"
+      "persisted_at": "2026-12-21T14:14:09.703Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -237177,9 +237177,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "c06690522fd4584311de67191cbd44b545f8f381c8e61f66497bb0bc05ac9feb",
+      "content_hash": "89da19085d62a7c125103cb2618c5a5ed6771ce631cbcc48a2b75a96c58899c2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T13:16:33.826Z"
+      "persisted_at": "2026-12-21T14:14:10.113Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -258631,8 +258631,8 @@
       "slug": "flox-flox",
       "platform": "github",
       "source_url": "https://github.com/flox/flox",
-      "source_version": "bf16f1b8",
-      "content_hash": "559162d7d840a193dc14a8ad896fad8bc1ab076ca8d70f504e6cbbfcf8451220",
+      "source_version": "e80b31d9",
+      "content_hash": "97eb2bb0be2d8c07a44b4440af635d952a5002465e9128699e47482338991b3a",
       "dossier_path": "07_PROJECT_LEARNING/flox-flox-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/flox-flox-learnings.md",
       "promoted_rules": [
@@ -258745,6 +258745,11 @@
           "number": 15043,
           "title": "Update FloxHub API schemas to eecff2bc",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15275,
+          "title": "build(nix): bump nixpkgs and nix to 2.36.1, port plugins",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -258752,7 +258757,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T21:21:20.290Z",
+      "verified_at": "2026-12-21T14:13:55.534Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -258794,10 +258799,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-flox-flox-architecture-intelligence-flox-flox-core-invariants.md",
       "title": "Architecture Intelligence: flox/flox Core Invariants",
       "repository": "flox/flox",
-      "source_version": "bf16f1b8",
-      "content_hash": "f63a13d02a54a9e6723ca23478732efdc1e2c9a82dbe58e691b547e0fcc5cdf5",
+      "source_version": "e80b31d9",
+      "content_hash": "ed3b809110021b83e69577c48cdf69a5f3dbe0b1b04ca51c81b291692d5b96bf",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T21:21:21.400Z"
+      "persisted_at": "2026-12-21T14:13:57.091Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-flox-flox": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-flox-flox",
@@ -258806,10 +258811,10 @@
       "relative_path": "08_VERIFICATION/flox-flox-verification-protocol-empirical-defect-shield-for-flox-flox.md",
       "title": "Verification Protocol: Empirical Defect Shield for flox/flox",
       "repository": "flox/flox",
-      "source_version": "bf16f1b8",
-      "content_hash": "beffa2671755fd351c5192f7b1d1f8054ba4ae803a5285c80861bab8c3e13806",
+      "source_version": "e80b31d9",
+      "content_hash": "0e6fde9322d2fa647d4c5dd30f2ac208a38a9fabe5094ddba672de607107fe2e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T21:21:21.751Z"
+      "persisted_at": "2026-12-21T14:13:57.501Z"
     },
     "rule-8572": {
       "learning_id": "rule-8572",
@@ -258857,9 +258862,9 @@
       "title": "Architecture Intelligence: flox-flox-learnings Core Invariants",
       "repository": "flox-flox-learnings",
       "source_version": "HEAD",
-      "content_hash": "8bfabeaa6faf85a5608e3959494c074e0511c8e0401135d9cbfcbd173e9c1967",
+      "content_hash": "141279f7a50bc14060c4819a24e3b12b42636a620b988b27850534d28f927bb9",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T21:21:32.259Z"
+      "persisted_at": "2026-12-21T14:14:07.185Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-flox-flox-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-flox-flox-learnings",
@@ -258869,9 +258874,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for flox-flox-learnings",
       "repository": "flox-flox-learnings",
       "source_version": "HEAD",
-      "content_hash": "cf0b28635f6791ad44d4e1e8e2208865dd110dbaf49653660e58c9d7a58e0f3a",
+      "content_hash": "c6c940fa88d2a67c18acf6a1aa3f284424d342feb6b3067d792eb059ace9135c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T21:21:32.553Z"
+      "persisted_at": "2026-12-21T14:14:07.593Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-pyannote-speaker-diarization-community-1-lear": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-pyannote-speaker-diarization-community-1-lear",
@@ -461114,13 +461119,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-TPHV-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-VS5I-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "8b808007943ef201bca2bf34a77b405716aed7beb3a7085da1cf4168bd006e2a",
+      "content_hash": "899033b707fdefee73bc2c75824efbc1af906b681c058593c790d64390fbae2f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-21T13:16:33.236Z"
+      "persisted_at": "2026-12-21T14:14:09.222Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -482770,13 +482775,13 @@
       "item_id": "candidate_directive-docs-fix-typos-in-readme",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-TQO2-docs-fix-typos-in-readme.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-VTXR-docs-fix-typos-in-readme.md",
       "title": "docs: fix typos in README",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "e21f9be386bdb710b4b446a24c6286eb6ca8a10b0d07415f14ad50c4d9b9a5af",
+      "content_hash": "f2726bf799242c1f20ef7b4cc00c2f3cac2215262da66cffcfe63a8a1a4bc289",
       "domain_letter": "I",
-      "persisted_at": "2026-12-21T13:16:34.759Z"
+      "persisted_at": "2026-12-21T14:14:11.535Z"
     },
     "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5": {
       "item_id": "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5",
@@ -550285,6 +550290,32 @@
       "content_hash": "00fa262c4ccf82567717dc46c08345dce6b60a82c3f5489f386be17321bd3aa9",
       "domain_letter": "I",
       "persisted_at": "2026-12-21T13:58:43.514Z"
+    },
+    "rule-15275": {
+      "learning_id": "rule-15275",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15275,
+      "title": "build(nix): bump nixpkgs and nix to 2.36.1, port plugins",
+      "source_url": "https://github.com/flox/flox",
+      "source_version": "e80b31d9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T14:13:55.534Z"
+    },
+    "candidate_directive-build-nix-bump-nixpkgs-and-nix-to-2-36-1-port-plugins": {
+      "item_id": "candidate_directive-build-nix-bump-nixpkgs-and-nix-to-2-36-1-port-plugins",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VQ88-build-nix-bump-nixpkgs-and-nix-to-2-36-1-port-plugins.md",
+      "title": "build(nix): bump nixpkgs and nix to 2.36.1, port plugins",
+      "repository": "flox-flox-learnings",
+      "source_version": "HEAD",
+      "content_hash": "deb0fa0a168eac9f7dca8b069254316cb58e2cc5770c4dbd282e27951358f17f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-21T14:14:06.730Z"
     }
   },
   "ai-builder-brain": {

@@ -3253,10 +3253,10 @@
     "repository": "flox/flox",
     "platform": "github",
     "sourceUrl": "https://github.com/flox/flox",
-    "sourceVersion": "bf16f1b8",
+    "sourceVersion": "e80b31d9",
     "license": "GPL-2.0",
-    "contentHash": "559162d7d840a193dc14a8ad896fad8bc1ab076ca8d70f504e6cbbfcf8451220",
-    "lastHarvestedAt": "2026-12-19T21:21:20.675Z",
+    "contentHash": "97eb2bb0be2d8c07a44b4440af635d952a5002465e9128699e47482338991b3a",
+    "lastHarvestedAt": "2026-12-21T14:13:56.105Z",
     "learningId": "learn-github-flox-flox"
   },
   "wix-react-native-navigation": {
