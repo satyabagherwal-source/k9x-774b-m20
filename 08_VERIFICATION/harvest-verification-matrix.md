@@ -20748,3 +20748,6 @@
 | `CYCLE-2026-12-21-PROJ-EVOLVE` | `2026-12-21T12:02:43.335Z` | `aio-libs-aiohttp` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-A00A6CCC` [Domain K] | Yes (`c59dff32...`) |
 | `CYCLE-20261221-51KX` | `2026-12-21T12:29:22.881Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15263` | Yes (`0de75351...`) |
 | `CYCLE-20261221-759G` | `2026-12-21T12:31:00.964Z` | `FalkorDB/FalkorDB` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15264, Rule 15265, Rule 15266` | Yes (`5810ed64...`) |
+| `CYCLE-20261221-8J4X` | `2026-12-21T13:00:05.217Z` | `metalbear-co/mirrord` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15267` | Yes (`542f887e...`) |
+| `CYCLE-20261221-8KPC` | `2026-12-21T13:00:07.248Z` | `RDFLib/rdflib` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15268` | Yes (`b6948126...`) |
+| `CYCLE-20261221-8NCD` | `2026-12-21T13:00:10.669Z` | `TableProApp/TablePro` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15269` | Yes (`0a564b55...`) |

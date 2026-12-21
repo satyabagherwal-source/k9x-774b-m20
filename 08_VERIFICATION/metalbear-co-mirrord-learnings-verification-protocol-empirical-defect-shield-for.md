@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-19T20:29:52.960Z",
+  "timestamp": "2026-12-21T13:00:15.688Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-metalbear-co-mirrord-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [metalbear-co-mirrord-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-19T20:29:52.960Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-21T13:00:15.688Z`  
 > **Learning ID**: `LEARN-EVO-metalbear-co-mirrord-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md`  
 > **Source**: github ([https://github.com/metalbear-co/mirrord](https://github.com/metalbear-co/mirrord))  
-> **Source Version**: `95dc1215`  
+> **Source Version**: `dd62fe75`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T20:29:29.719Z  
+> **Timestamp**: 2026-12-21T13:00:03.121Z  
 > **Learning ID**: `learn-github-metalbear-co-mirrord`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/metalbear-co/mirrord](https://github.com/metalbear-co/mirrord))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T20:29:29.712Z  
+> **Harvest Timestamp**: 2026-12-21T13:00:02.063Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Run any process, on your machine or in an AI agent's environment, as if it were a pod in your Kubernetes cluster: real env vars, DNS, network, traffic.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 5465 stars
+- **Stars / Engagement**: 5468 stars
 
 ---
 
@@ -1517,311 +1517,284 @@ impl TargetRoot {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `95dc1215` (2026-12-19)
-**Commit Message**: docs: the multi-cluster primary decides who may create a preview (INT-1604) (#5557)
+### Incident Patch 1: `dd62fe75` (2026-12-21)
+**Commit Message**: skills: validate every mirrord config a skill generates (#5570)
 
-* docs: the multi-cluster primary decides who may create a preview (INT-1604)
+* skills: validate every mirrord config a skill generates
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+mirrord-up, mirrord-beyond, mirrord-kafka, mirrord-temporal and
+mirrord-propagation-discovery wrote configs without checking them, so
+an agent that used them without `mirrord mcp` could hand the user a
+config that fails at startup. They now validate each config with the
+`validate_config` tool when the MCP server is connected, and with the
+CLI otherwise.
 
-* docs: scope the creator check pages to each cluster's setting (INT-1604)
+`mirrord verify-config` only reads a mirrord.json, so a mirrord-up.yaml
+is checked with `mirrord up list -f <file>`, which parses and verifies
+it as `mirrord up` does, offline, without starting anything.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+* skills: say that the CLI check of a mirrord-up.yaml skips config_patch
 
-* docs: say which cluster's creatorCheck value decides (INT-1604)
+`mirrord up list` runs only the file-level checks, not the per-service
+verification that merges each config_patch, so a bad patch passes it and
+fails when `mirrord up` starts the service. The skills now tell the agent
+to report the patches as unvalidated when it checked with the CLI.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+* skills: pass the project directory to validate_config
 
-* docs: tie the logs check to the Primary's value (INT-1604)
+Without `directory`, validate_config resolves a relative protobuf
+`schema_file` or `include_direc
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* docs: name the previews marked before a switch to eachCluster (INT-1604)
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* docs: a primary switched to eachCluster removes its records (INT-1604)
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* docs: any upgrade order works for the creator check (INT-1604)
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* docs: carry the creator check to the Jenkins, CI and SSO login pages (INT-1604)
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* docs: say when a record from before the switch stops counting (INT-1604)
-
-Co-Authored-By: Claude Opus 5.5 <[REDACT
-
-**File**: `docs/docs/managing-mirrord/security.md` (modified, +4/-4)
+**File**: `changelog.d/+validate-configs-in-skills.changed.md` (added, +1/-0)
 ```diff
-@@ -32,7 +32,7 @@ You can also visit our [Trust Center](https://trust.metalbear.com) for an overvi
- 
- * mirrord for Teams is completely on-prem. The only data sent to our cloud is license verification and usage metrics (see [details below](#what-data-does-the-mirrord-operator-send-to-metalbear-cloud)), which can be customized or disabled upon request. Usage metrics include developer usernames and session targets when identity sharing is on. It's ticked by default when an admin creates a key at app.metalbear.com, and a key that `mirrord operator install` creates keeps the organization's earlier choice. Your organization can turn it off to keep the metrics anonymized.
- * mirrord does not require root permissions on the user's machine.
--* mirrord for Teams uses Kubernetes RBAC: a developer can only use mirrord on a target if you grant them access to it through the `targets` resource, on top of `get` on the workload. That grant gives them the target's environment variables, including secrets, its files and its traffic. See [What can a developer access through mirrord?](#what-can-a-developer-access-through-mirrord). With an Operator older than `3.245.0`, preview environments are the exception described in [Previews](#previews).
-+* mirrord for Teams uses Kubernetes RBAC: a developer can only use mirrord on a target if you grant them access to it through the `targets` resource, on top of `get` on the workload. That grant gives them the target's environment variables, including secrets, its files and its traffic. See [What can a developer access through mirrord?](#what-can-a-developer-access-through-mirrord). With an Operator older than `3.245.0`, preview environments are the exception described in [Previews](#previews). So are multi-cluster previews from `3.248.0`: a workload cluster set to `creatorCheck: primary` runs a copy the Primary checked without asking for `get` on the workload, and so does a Primary that is also the Default cluster for its own copy. See [Previews](#previews) for which clusters still check.
- * Communication between the mirrord client and the mirrord Operator takes place over your existing Kubernetes API. If you’ve configured your cluster to encrypt this communication (as is commonly done), then mirrord for Teams’ client-server communication is encrypted as well.
- * mirrord for Teams defines a new CRD that can be used to limit access and use of mirrord, with plans of more fine-grained permissions in the future.
- * The operator requires permissions to create a pod with the following capabilities in its Kubernetes namespace:
-@@ -62,7 +62,7 @@ The Operator runs in the `mirrord` namespace with the `mirrord-operator` Cluster
- 
- It has no wildcard rules, and it can't impersonate users or change RBAC. It reads Secrets and ConfigMaps only if you turn on queue splitting or database branching. Other features, such as preview environments, add the permissions they need when you turn them on. For the full list, see the chart's [Operator rules](https://github.com/metalbear-co/charts/blob/main/mirrord-operator/templates/_operator-rules.tpl).
- 
--Developers can only use mirrord on targets their own RBAC lets them `get`. See [How do I configure Role Based Access Control for mirrord for Teams?](#how-do-i-configure-role-based-access-control-for-mirrord-for-teams). In [multi-cluster](../using-mirrord/multi-cluster.md#access-control) mode, this check doesn't apply to sessions: anyone who can reach the Primary cluster's Operator can target workloads on every connected cluster. Control who can reach it with RBAC on the Primary cluster, and use [policies](../sharing-the-cluster/policies.md) to block specific operations, such as stealing traffic, on particular targets. Previews are the exception: from Operator `3.245.0`, each workload cluster checks a preview's creator against its own RBAC (see [Previews](#previews)).
-+Developers can only use mirrord on targets their own RBAC lets them `get`. See [How do I configure Role Based Access Control for mirrord for Teams?](#how-do-i-configure-role-based-access-control-for-mirrord-for-teams). In [multi-cluster](../using-mirrord/multi-cluster.md#access-control) mode, this check doesn't apply to sessions: anyone who can reach the Primary cluster's Operator can target workloads on every connected cluster. Control who can reach it with RBAC on the Primary cluster, and use [policies](../sharing-the-cluster/policies.md) to block specific operations, such as stealing traffic, on particular targets. Previews are checked on each workload cluster from Operator `3.245.0` to `3.247.0`. From `3.248.0`, with `operator.multiCluster.preview.creatorCheck: primary`, the default, the Primary checks the creator's `targets` grant for previews, and a workload cluster checks the creator itself only where [Previews](#previews) says so, such as under `eachCluster`.
- 
- ### Limiting the Operator to some namespaces
- 
-@@ -85,7 +85,7 @@ A developer who can use mirrord on a target gets what the target's 
+@@ -0,0 +1 @@
++The `mirrord-up`, `mirrord-beyond`, `mirrord-kafka`, `mirrord-temporal` and `mirrord-propagation-discovery` skills tell AI agents to validate each mirrord config they write before presenting it: with the `validate_config` tool of `mirrord mcp` when it's connected, otherwise with `mirrord up list -f <file>` for a `mirrord-up.yaml` and `mirrord verify-config <file>` for a `mirrord.json`.
 ```
 
-**File**: `docs/docs/managing-mirrord/sso.md` (modified, +30/-4)
+**File**: `skills/.claude-plugin/plugin.json` (modified, +1/-1)
 ```diff
-@@ -180,7 +180,7 @@ That primary reads the target on the default cluster with the role the member ch
- 
- ## Preview environments
- 
--From Operator `3.241.0` and mirrord `3.295.0`, every `mirrord preview` command reaches preview sessions through the Operator's own API, whether the developer logs in through SSO or uses a kubeconfig. An older mirrord still writes the `PreviewSession` resource directly. From Operator `3.245.0`, the Operator's admission webhook records the user who created such a session, over any owner the request names, so the checks below run for its previews too. A caller who may `create` `mirrordclustersessions` cluster-wide (the Operator, a multi-cluster primary or a cluster admin) keeps the owner it names, and becomes the owner when it names none: that verb decides whose RBAC a preview is checked against. A user who edits a preview's spec becomes its owner. Anyone but those callers is refused a create that carries a label or annotation only the Operator writes for the multi-cluster sync, and an edit that adds one or changes its value. The sync generation stamp is the one exception to the value check. A workload with `.container.` in its name cannot be previewed, since no `targets` name can scope it alone.
-+From Operator `3.241.0` and mirrord `3.295.0`, every `mirrord preview` command reaches preview sessions through the Operator's own API, whether the developer logs in through SSO or uses a kubeconfig. An older mirrord still writes the `PreviewSession` resource directly. From Operator `3.245.0`, the Operator's admission webhook records the user who created such a session, over any owner the request names, so the checks below run for its previews too. Under a chart older than `3.248.0`, an Operator from `3.248.0` registers that webhook so that writes go through while the Operator can't answer, and such a session then keeps the owner it names, checked on every cluster. A caller who may `create` `mirrordclustersessions` cluster-wide (the Operator, a multi-cluster primary or a cluster admin) keeps the owner it names, and becomes the owner when it names none: that verb decides whose RBAC a preview is checked against. A user who edits a preview's spec becomes its owner. Anyone but those callers is refused a create that carries a label or annotation only the Operator writes for the multi-cluster sync, and an edit that adds one or changes its value. The sync generation stamp is the one exception to the value check. A workload with `.container.` in its name cannot be previewed, since no `targets` name can scope it alone.
- 
- The chart's `mirrord-operator-user` roles grant the rule below on the Operator's API. A custom role that gives developers preview environments needs this rule next to its `previewsessions` rule in the `preview.mirrord.metalbear.co` group, because the Kubernetes API authorizes the Operator's API on its own:
- 
-@@ -203,11 +203,37 @@ The Operator builds a preview's pods with its own permissions, from the target's
- 2. `get` on the target workload, which the Operator also asks before any mirrord session on it. For a label target that is `list` on pods, for a Service target `list` on pods as well, since the Operator reads the template from the pods it selects, and for a preview without a target `get` on its namespace, which a Role in that namespace can grant (`resources: ["namespaces"]`, `verbs: ["get"]`). An Argo Rollout that takes its template from another object through `workloadRef` also needs `get` on that Deployment, ReplicaSet, StatefulSet or PodTemplate.
- 3. `get` on every ConfigMap and Secret the template names, in env variables, `envFrom`, volumes and image pull Secrets.
- 
--From Operator `3.245.0` this holds for every creator: developers logged in through SSO, developers with a kubeconfig, and CI identities bound to the `mirrord-operator-ci` role. Before, only SSO developers were checked, on the workload and on ConfigMaps and Secrets, and a preview created directly was not checked at all. The chart's `mirrord-operator-user` and `mirrord-operator-ci` roles grant only the first. The workload `get` comes from your own roles, as it does for every mirrord session, and so does the third: to let a group or a CI identity preview a workload that reads a Secret, grant it `get` on that Secret in its namespace. The pods run as the target's ServiceAccount, as every preview does, so they reach what that account may reach. Through SSO, a developer also needs `get` on `pods/log` for `mirrord preview logs`, and cannot use database branches or `--resource` manifests in a preview. The check runs when the Operator prepares the preview's pods: at the start, after an Operator restart, and when a mirrord session that paused the preview ends. It does not run on a wake, so a binding revoked later keeps working for a running preview until one of those. On GKE, a creator whose reads come only from IAM, with no Kubernetes RoleBinding, passes the check when the preview starts and fails at the next of thos
+@@ -2,7 +2,7 @@
+   "name": "mirrord",
+   "displayName": "mirrord",
+   "description": "Connect your agent to a live Kubernetes cluster with mirrord, so it tests code changes against real services. Covers setup, config, CI, database branching, queue splitting, and preview environments.",
+-  "version": "1.3.16",
++  "version": "1.3.17",
+   "author": {
+     "name": "MetalBear",
+     "email": "support@metalbear.com",
 ```
 
-**File**: `docs/docs/use-cases/ci/jenkins.md` (modified, +2/-1)
+**File**: `skills/skills/mirrord-beyond/SKILL.md` (modified, +4/-0)
 ```diff
-@@ -543,7 +543,8 @@ The job stops each preview of `deployment/orders` in `staging` whose key is not
- | `` `MIRRORD_CI_API_KEY` is required for operator-backed `mirrord ci start` `` | The operator needs a key, and the stage has none. Add the `mirrord-ci-api-key` credential to `withCredentials`. On the Free and Team plans, check that the operator version meets the [prerequisites](#prerequisites). |
- | `... is forbidden ...`, `does not have the permissions required for targeting deployment/orders`, or `cannot list resource "pods"` | The ServiceAccount has no binding to `mirrord-operator-ci`, it cannot get the target, or the kubeconfig uses a different identity. Apply the ClusterRoleBinding and the `jenkins-ci-targets` Role and RoleBinding. |
- | The tests get responses from the staging service, not from the agent | The tests do not send the header, the value does not match `--key`, or the tests started before the service listened. Print `$MIRRORD_KEY`, check the header in the test requests, and check the wait loop. |
--| `ErrImagePull` on the preview pod, or the preview fails or times out | Push to the registry and repository that the target already pulls from. Read the pod output that `mirrord preview start` prints, or run `mirrord preview logs --key <key> -t deployment/orders -n staging`. From operator `3.245.0`, on a multi-cluster Primary that is not the Default cluster, both need `get` on `pods/log` on the workload clusters, see [Cluster Access for CI](../preview-environments-in-ci.md#cluster-access-for-ci). |
-+| ``... `targets` named ... on this cluster, the multi-cluster primary ...`` when the preview is created | From Operator `3.248.0`, the multi-cluster Primary checks that the CI identity may start a mirrord session on the target there. Bind `mirrord-operator-ci` to the identity with a RoleBinding in the target's namespace on the Primary, which has to exist there to hold it. If the refusal says the Operator ``could not ask the cluster``, run the build again, and read the Operator's log on the Primary when it keeps failing. |
-+| `ErrImagePull` on the preview pod, or the preview fails or times out | Push to the registry and repository that the target already pulls from. Read the pod output that `mirrord preview start` prints, or run `mirrord preview logs --key <key> -t deployment/orders -n staging`. From operator `3.245.0`, on a multi-cluster Primary that is not the Default cluster, both need `get` on `pods/log`: from operator `3.248.0` with `operator.multiCluster.preview.creatorCheck: primary`, on the Primary; on the workload clusters when the Primary sets `operator.multiCluster.preview.creatorCheck` to `eachCluster` or runs operator `3.245.0` to `3.247.0`, see [Cluster Access for CI](../preview-environments-in-ci.md#cluster-access-for-ci). |
+@@ -144,6 +144,8 @@ To upgrade the bootstrap later, rerun the merge with the new image tag and redep
+    ```
  
- For other errors, see [Common Issues](../../troubleshooting/common-issues.md).
- 
-```
-
-**File**: `docs/docs/use-cases/preview-environments-in-ci.md` (modified, +6/-4)
-```diff
-@@ -31,8 +31,8 @@ This feature is available to users on the **Enterprise** pricing plan.
- 
- Your CI job needs a kubeconfig to run `mirrord preview` commands, but it doesn't need (and shouldn't get) cluster-admin credentials. The mirrord operator Helm chart ships a `mirrord-operator-ci` ClusterRole with the operator permissions CI needs: creating and deleting preview sessions, plus the operator APIs the CLI talks to. It grants no reads of cluster objects, and from operator `3.245.0` a preview needs two kinds of them, so step 1 adds a Role for each:
- 
--* Whoever creates a preview must be able to read what the preview copies, in the target's namespace: the target workload, and every ConfigMap and Secret its pods use.
--* On a multi-cluster Primary that is not the [Default cluster](../using-mirrord/multi-cluster.md#default-cluster), which is always the case with `managementOnly: true`, the chart default, reading the preview's pod output needs `get` on `pods/log` in the target's namespace on every workload cluster.
-+* Whoever creates a preview must be able to read what the preview copies, in the target's namespace: the target workload, and every ConfigMap and Secret its pods use. In multi-cluster mode, this holds on every cluster that checks the creator itself, the Primary included (see [Preview environments](../managing-mirrord/sso.md#preview-environments)).
-+* On a multi-cluster Primary that is not the [Default cluster](../using-mirrord/multi-cluster.md#default-cluster), which is always the case with `managementOnly: true`, the chart default, reading the preview's pod output needs `get` on `pods/log` in the target's namespace on the Primary, or on every workload cluster when the Primary sets `operator.multiCluster.preview.creatorCheck` to `eachCluster` or runs operator `3.245.0` to `3.247.0`.
- 
- Setting this up takes three steps: create an identity for CI, grant it the role, and package its credentials as a kubeconfig your CI can use.
- 
-@@ -122,7 +122,7 @@ metadata:
- type: kubernetes.io/service-account-token
- ```
- 
--From operator `3.245.0`, on a multi-cluster Primary that is not the [Default cluster](../using-mirrord/multi-cluster.md#default-cluster), also apply this on every workload cluster, so `preview start` can print the preview's pod output and `preview logs` can read it. Every workload cluster that holds a copy of the preview checks it, and one refusal fails the read. The binding names the ServiceAccount's namespace on the Primary and needs no ServiceAccount on the workload cluster:
-+From operator `3.245.0`, on a multi-cluster Primary that is not the [Default cluster](../using-mirrord/multi-cluster.md#default-cluster), also apply this on the Primary, or on every workload cluster when the Primary sets `operator.multiCluster.preview.creatorCheck` to `eachCluster` or runs operator `3.245.0` to `3.247.0`, so `preview start` can print the preview's pod output and `preview logs` can read it. When the workload clusters check it, every one that holds a copy of the preview does, and one refusal fails the read. The binding names the ServiceAccount's namespace on the Primary and needs no ServiceAccount on a workload cluster:
- 
- ```yaml
- # Lets the identity read the preview's pod output.
-@@ -356,7 +356,9 @@ From CLI 3.233.0, a repeat run with the same key and target replaces the existin
- |---------|---------------|
- | `ErrImagePull`, `failed to authorize` / `401 Unauthorized` | The cluster can't pull the preview image. Push preview tags to the same registry and repository the target already pulls from — see [Registry Authentication](#registry-authentication). One common trap: a brand-new `ghcr.io` package created by a workflow's `GITHUB_TOKEN` starts out private. |
- | `preview start` refuses because a session already exists for the key and target | A previous run's session is still alive, and the CLI is older than 3.233.0. Upgrade the CLI, which replaces the session by default. On CLI 3.194.0 to 3.232.x, you can also pass `--force`. |
--| The preview fails or times out and the reason is in the application, not mirrord | `preview start` prints the last output from the preview pods alongside the error, which usually names the cause — a missing config file, a failed connection, a stack trace. If the job's log has scrolled away, `mirrord preview logs --key <key>` prints the same output for as long as the failed session is retained. If `preview start` prints no pod output and `preview logs` fails with `` ... may not get `pods/log` in namespace ... ``, the CI identity needs `get` on `pods/log` on the workload clusters, see step 1 of [Cluster Access for CI](#cluster-access-for-ci). |
-+| ``... `targets` named ... on this cluster, the multi-cluster primary ...`` when the preview is created | From Operator `3.248.0`, the multi-cluster Primary checks that the CI identity may start a mirrord session on the target there. Bind `mirrord-operator-ci` to the identity with a RoleBinding in the target's namespace on the Primary, which 
-```
-
-**File**: `docs/docs/use-cases/preview-environments.md` (modified, +7/-2)
-```diff
-@@ -30,7 +30,7 @@ This feature is available to users on the Enterprise pricing plan.
- * **An Enterprise license.** A [free trial](https://app.metalbear.com/account/sign-up) is minted as an Enterprise one, so preview environments work for its duration. An AI agent on a cluster with no license can provision that trial itself, without waiting for a person: see [Agent-Started Trials](../using-mirrord-with-ai/agent-started-trials.md).
- * **Operator 3.142.0 or later** — the feature was introduced in this version.
- * **CLI 3.189.0 or later** — the `mirrord preview` subcommand was introduced in this version.
--* **Permissions on what the preview copies.** From Operator 3.245.0, the user who creates a preview needs `get` and `proxy` on the target in the `targets` resource of the `operator.metalbear.co` group, `get` on the target workload, and `get` on every ConfigMap and Secret the target's pods read. The chart's `mirrord-operator-user` role grants only the first; the other two come from your own roles. See [Preview environments](../managing-mirrord/sso.md#preview-environments) for the details.
-+* **Permissions on what the preview copies.** From Operator 3.245.0, the user who creates a preview needs `get` and `proxy` on the target in the `targets` resource of the `operator.metalbear.co` group, `get` on the target workload, and `get` on every ConfigMap and Secret the target's pods read. The chart's `mirrord-operator-user` role grants only the first; the other two come from your own roles. With multi-cluster from Operator 3.248.0 and `operator.multiCluster.preview.creatorCheck` at `primary` on the Primary, the default, the first is checked on the Primary, and the other two only where a cluster checks the creator itself: a cluster that sets `creatorCheck` to `eachCluster` or runs an Operator older than 3.248.0 or a chart older than 3.248.0, and every cluster for a preview created before the Primary's upgrade, until the Primary records its check at a later update it sees, such as a spec edit. With a Primary set to `eachCluster`, every workload cluster checks all three, and the Primary checks them only for the pods it runs itself as the Default cluster. See [Preview environments](../managing-mirrord/sso.md#preview-environments) for the details.
- *   **Helm flag** — `operator.previewEnv` must be `true` in your Helm values. It defaults to `true`, but older chart versions default to `false`, so set it explicitly when installing one of those:
- 
-     ```yaml
-@@ -124,7 +124,9 @@ later with operator Helm chart `3.205.0` or later. The operator serves the outpu
- one cannot answer the command.
- From operator `3.245.0`, on a multi-cluster Primary that is not the Default cluster (always the
- case with `managementOnly: true`, the chart default), `mirrord preview logs` needs `get` on
--`pods/log` in the target's namespace on every workload cluster that holds a copy of the preview;
-+`pods/log` in the target's namespace on the Primary, or on every workload cluster that holds a copy
-+of the preview when the Primary sets `operator.multiCluster.preview.creatorCheck` to `eachCluster`
-+or runs operator `3.245.0` to `3.247.0`;
- without it, `mirrord preview start` prints no pod output when it gives up. See
- [Preview environments in the SSO guide](../managing-mirrord/sso.md#preview-environments).
- 
-@@ -721,6 +723,9 @@ even when your files supply a copy, so they need `get` on those too:
- - A queue split that rewrites the target's env reads the ConfigMaps that env reads.
- - A queue split that fills a file your copy lacks reads the target's volume.
- 
-+In multi-cluster from Operator `3.248.0`, these reads are checked only where a cluster checks the creator itself, see
-+[Access Control](../using-mirrord/multi-cluster.md#access-control).
+    The key under `services` (`payments` here) is a free-form label for the local service; what pairs it with the ECS task is `target.path` and `target.namespace`. The service runs in `split` mode by default: only requests with `baggage: mirrord-session=<KEY>` reach the local process. `default_mode: mirror` on the service (or `mirrord up --mode mirror`) copies traffic instead of taking it. To change the filter, set `http_filter` on the service (see the `mirrord-up` skill). A `serverless/` service can sit in the same file as services that target Kubernetes workloads.
 +
- Running `mirrord preview start` again with the same key replaces the preview, built from the
- current files.
++   Validate the file before the developer runs it: if the mirrord MCP server is connected, call `validate_config` on the complete file, with the project's absolute path as `directory`; otherwise run `mirrord up list -f mirrord-up.yaml`, which checks the file without starting a session. Fix every issue reported and validate again until it passes.
+ 6. **Run it.** In the directory of `mirrord-up.yaml`: `mirrord up --key <KEY>` (without `--key`, the OS username is the session key). The key goes into a regex filter, so pick one of letters, digits, `-` and `_`. `mirrord up`'s default filter also matches longer keys that start with yours (`alice` matches `alice2`), so agree on keys within the team that aren't prefixes of each other, or set a stricter `http_filter` like the one in the IDE example below. Check that mirrord prints `connecting through the MetalBear Cloud sessions-manager at https://sm-aws-use1.app.metalbear.com/sm`; if it names another sessions-manager, see [troubleshooting](references/troubleshooting.md#mirrord-output-on-the-developer-machine). Then send a request through the service's normal entry point (load balancer, API gateway) with the header: `curl -H "baggage: mirrord-session=<KEY>" <URL>`. In a browser, the mirrord browser extension can add the header.
+ 7. **From the IDE.** The VS Code and IntelliJ extensions don't run `mirrord up`. Use this as the extension's active `mirrord.json` instead. It starts the kind of session `split` mode does (`steal` with a header filter on the session key), with a filter that matches the whole `mirrord-session` baggage member, so `alice` doesn't also take `alice2`'s requests. If the task sets `MIRRORD_REMOTE_ENVIRONMENT`, add `"namespace": "<ENVIRONMENT>"` under `target`:
  
-```
-
-**File**: `docs/docs/using-mirrord/multi-cluster-setup.md` (modified, +4/-2)
-```diff
-@@ -725,6 +725,8 @@ Previews that use [code sync](../use-cases/preview-environments-code-sync.md) in
+@@ -167,6 +169,8 @@ To upgrade the bootstrap later, rerun the merge with the new image tag and redep
+    }
+    ```
  
- If your workload namespaces restrict egress, **allow traffic to the operator's namespace on port `4980`** (the `db-tunnel` port on the operator Service). Previews that use database branching need it, and so do the replicas of previews that use code sync. Without it, those replicas never get the code and never start.
- 
-+`operator.multiCluster.preview.creatorCheck` (default `primary`, Operator chart `3.248.0` or later) says which cluster checks that a preview's creator may preview its target, whatever the mode. Each cluster reads its own value: set `eachCluster` on a cluster that should check the creator against its own RBAC. Set on the Primary, it makes every workload cluster check, and `mirrord preview logs` then checks `pods/log` on each of them. An Operator `3.248.0` image under an older chart checks on its own cluster. See [Multi-cluster previews](../managing-mirrord/sso.md#multi-cluster-previews).
++   Validate it the same way: `validate_config` if the mirrord MCP server is connected, otherwise save it and run `mirrord verify-config <file>`.
 +
- ## RBAC — How Permissions Work
- 
- When the Primary operator connects to a downstream cluster, it needs permissions to list targets, create sessions, run health checks, and more. These permissions are set up automatically by the Helm chart on each downstream cluster.
-@@ -736,7 +738,7 @@ The chart creates two ClusterRoles (permission definitions):
- | `mirrord-operator-envoy` | General operations: listing targets, managing parent sessions, syncing database branches, reading pods/deployments, health checks | All member clusters |
- | `mirrord-operator-envoy-remote` | Creating and managing child sessions, and passing `mirrord preview sync` and `mirrord preview wake` on to the clusters that run the preview | Member clusters only (not Primary) |
- 
--These multi-cluster roles are separate from the Operator API roles used by mirrord clients. Interactive users are usually bound to `mirrord-operator-user`, while CI runner identities for machine sessions such as `mirrord ci` and `mirrord preview` should be bound to the CI-specific `mirrord-operator-ci` role. A preview's creator also needs reads of the target on every workload cluster, which no chart role grants: see [Preview environments](../managing-mirrord/sso.md#preview-environments).
-+These multi-cluster roles are separate from the Operator API roles used by mirrord clients. Interactive users are usually bound to `mirrord-operator-user`, while CI runner identities for machine sessions such as `mirrord ci` and `mirrord preview` should be bound to the CI-specific `mirrord-operator-ci` role. With the Primary set to `primary`, the default, a preview's creator also needs `get` and `proxy` on the target in `targets` on the Primary. On every workload cluster that checks the creator itself, they need that grant and the reads of the target that no chart role grants: see [Multi-cluster previews](../managing-mirrord/sso.md#multi-cluster-previews).
- 
- A ClusterRole by itself doesn't grant anything — it only defines what actions are possible. ClusterRoleBindings connect the ClusterRole to an identity (a ServiceAccount or a group).
- 
-@@ -808,7 +810,7 @@ Each connected cluster should show `license_fingerprint` and `operator_version`.
- ## FAQ
- 
- **Q: Do developers need to know about multi-cluster?**
--A: Mostly no. The developer experience is the same as single-cluster, except for preview environments: their creators and readers may need permissions on each workload cluster, see [Access Control](multi-cluster.md#access-control). Developers run `mirrord exec` as usual and the operator handles everything. Note that multi-cluster sessions only work when the developer connects to the Primary cluster — connecting directly to a downstream cluster will start a regular single-cluster session on that cluster.
-+A: Mostly no. The developer experience is the same as single-cluster, except for preview environments: their creators need `targets` access on the Primary and may need permissions on each workload cluster that checks the creator itself, and their readers may need `pods/log` on the Primary, in the target's namespace, or on each workload cluster when the Primary sets `operator.multiCluster.preview.creatorCheck` to `eachCluster` or runs an Operator older than `3.248.0`, see [Access Control](multi-cluster.md#access-control). Developers run `mirrord exec` as usual and the operator handles everything. Note that multi-cluster sessions only work when the developer connects to the Primary cluster — connecting directly to a downstream cluster will start a regular single-cluster session on that cluster.
- 
- **Q: Can the Primary cluster also run workloads?**
- A: Yes. Set `managementOnly: false` (the Helm chart default is `true`) so the Primary participates as a workload cluster, and set `managementOnly: true` only if the Primary has no application pods. See [Management-Only Mode](multi-cluster.md#management-only-mode) for what the setting changes.
+ 8. **Tell the developer the limits up front:**
+    - **Shared data.** No queue splitting or DB branching for `serverless/` targets: the local process reads and writes the same databases and queues as the ECS task. `feature.split_queues`, `feature.kafka_branch`, `feature.db_branches` or `feature.copy_target` in a `config_patch` make mirrord refuse to start.
+    - **`split` or `mirror` only.** `replace` mode fails.
 ```
 
-**File**: `docs/docs/using-mirrord/multi-cluster.md` (modified, +2/-2)
+**File**: `skills/skills/mirrord-kafka/SKILL.md` (modified, +2/-0)
 ```diff
-@@ -100,7 +100,7 @@ Responses from all clusters are merged into the single connection back to your l
+@@ -276,6 +276,8 @@ Notes to convey:
  
- In multi-cluster mode, users only need access to the operator API on the **Primary cluster** to start sessions. The Primary operator connects to downstream clusters using its own credentials, so users don't need any RBAC on downstream clusters for sessions. The per-target permission check of sessions does not apply in multi-cluster — if a user can reach the Primary operator, they can target workloads on any connected cluster.
+ If the user has the mirrord-config skill, point them there for the full mirrord.json.
  
--Preview environments are the exception: from Operator `3.245.0`, each workload cluster that runs a preview checks its creator against its own RBAC, so the creator's user name or group needs the permissions in [Preview environments](../managing-mirrord/sso.md#preview-environments) on every workload cluster. To read a preview's pod output, `mirrord preview logs` also checks `get` on `pods/log` in the target's namespace on every workload cluster that holds a copy of the preview. That check covers users logged in through SSO on any Primary, and from that version also users with a kubeconfig and CI jobs on a Primary that is not the [Default cluster](#default-cluster).
-+From Operator and chart `3.248.0`, with the chart's `operator.multiCluster.preview.creatorCheck` at `primary`, the default, the Primary checks a preview's creator per target: it refuses a preview unless its creator may `get` and `proxy` the target in `targets` on the Primary, and every cluster that runs its pods, the Primary included when it is the [Default cluster](#default-cluster), runs it without checking the creator. To read a preview's pod output, `mirrord preview logs` checks `get` on `pods/log` in the target's namespace on the Primary. A workload cluster with `creatorCheck: eachCluster` checks the creator against its own RBAC, so the creator's user name or group needs the permissions in [Multi-cluster previews](../managing-mirrord/sso.md#multi-cluster-previews) there; so does a workload cluster that runs Operator `3.245.0` to `3.247.0`, or Operator `3.248.0` under an older chart, and every workload cluster when the Primary runs `eachCluster` or an Operator older than `3.248.0`. A Primary on `primary` checks the creator of every recorded preview again when it starts and 10 minutes after that, and removes the record when the creator fails, as for one a developer wrote through a Primary older than `3.248.0`. A Primary set to `eachCluster` removes every record on its previews. Each copy on a cluster set to `primary` whose record goes starts again and checks the creator on its own cluster, where it fails unless the creator is bound there, see [Multi-cluster previews](../managing-mirrord/sso.md#multi-cluster-previews). A Primary set to `eachCluster` or running an Operator older than `3.248.0` has `mirrord preview logs` check `pods/log` on every workload cluster that holds a copy of the preview. The `pods/log` check covers users logged in through SSO on any Primary, and from Operator `3.245.0` also users with a kubeconfig and CI jobs on a Primary that is not the [Default cluster](#default-cluster).
++Validate the example mirrord.json before you present it. If the mirrord MCP server is connected, call `validate_config` on the complete file, with the absolute path of the directory the user runs mirrord from as `directory`, which a relative `schema_file` or `include_directories` resolves from; otherwise, if the mirrord CLI is installed, save it and run `mirrord verify-config <file>`. Fix every issue reported and validate again until it passes. A `config_patch` for a `mirrord-up.yaml` is validated as part of that file, as the `mirrord-up` skill describes, but only by `validate_config`: the CLI's check of a `mirrord-up.yaml` skips the patches, so without the MCP server tell the user the patch wasn't validated.
++
+ ## Validation
  
- When the Primary runs operator `3.247.0` or later and is not the [Default cluster](#default-cluster), as with `managementOnly: true`, the chart default, a [preview environment](../use-cases/preview-environments.md) needs its creator to hold `create` on `previewsessions` (`preview.mirrord.metalbear.co`) in the target's namespace on the Primary. The chart's `mirrord-operator-user` and `mirrord-operator-ci` ClusterRoles grant it, so a ClusterRoleBinding of either is enough. A developer or CI job bound with a RoleBinding in the operator's namespace alone also needs a RoleBinding in the target's namespace on the Primary, and that namespace has to exist on the Primary to hold one. Without the grant, `mirrord preview start` fails with `` `<user>` may not create PreviewSessions in namespace `<namespace>` ``. The check also covers a `PreviewSession` created with `kubectl`, and an edit that changes its creator. It runs only then, so a preview created before the upgrade, or before a grant was revoked, keeps running. Its `mirrord.metalbear.co/target-namespace` annotation is set when it is created: to preview a target in another namespace, start a new preview. When `mirrord preview start` runs again without the grant and replaces the running preview of the same key and target, it stops that preview before the new one is refused. A `--sync` rerun that reuses the running preview creates nothing, so nothing is checked.
- 
-@@ -245,7 +245,7 @@ If the annotation looks stale, the Primary operator's log names any workload clu
- * Multi-cluster sessions only start when connecting to the Primary cluster. Connecting directly to a downstream cluster starts a regular single-cluster session there.
- * Every workload cluster must run the target. A multi-cluster session starts a child session on each workload cluster and fails if any of them cannot resol
+ ### Required field checks
 ```
 
-**File**: `docs/docs/using-mirrord/sso-login.md` (modified, +5/-3)
+**File**: `skills/skills/mirrord-propagation-discovery/SKILL.md` (modified, +2/-0)
 ```diff
-@@ -108,13 +108,13 @@ The run stops before any service starts when the login has expired, with the com
+@@ -127,6 +127,8 @@ Load `references/filter-recipes.md` and use the simplest filter that matches the
  
- The `mirrord preview` commands work while you are logged in, with no kubeconfig on the machine: `start`, `up`, `sync`, `status`, `logs`, `wake`, `stop` and `down`. The Operator creates, lists and deletes the preview sessions for you, after RBAC checks that your SSO user or one of your groups may do the same on the `previewsessions` resource, and that you may `get` the target workload. The Operator records you as the preview's creator. `mirrord preview down`, `mirrord preview wake` and `mirrord preview status -A` list every namespace, which needs a ClusterRoleBinding; with Roles in some namespaces only, pass `-n <namespace>` to `status` and `stop` instead. That needs mirrord `3.295.0` or later and an Operator of version `3.241.0` or later; with an older Operator, the commands fail with ``Feature `preview sessions served by the operator API` is not supported in mirrord operator <version>.``
+ Test jq programs locally first: `jq -n --arg h 'authorization: Bearer <token>' '$h | <program>'` must print `true` for the developer's token and nothing or `false` for others.
  
--A preview you start through a login only uses the ConfigMaps and Secrets you may read yourself. Before it creates the preview's pods, the Operator checks every ConfigMap and Secret the target's pod template names, in env variables, `envFrom`, volumes and image pull Secrets, against your RBAC, and the preview fails with the first one you may not `get`. The preview's pods still run as the target's ServiceAccount, like every preview:
-+A preview you start through a login only uses the ConfigMaps and Secrets you may read yourself. Before it creates the preview's pods, the Operator checks every ConfigMap and Secret the target's pod template names, in env variables, `envFrom`, volumes and image pull Secrets, against your RBAC, and the preview fails with the first one you may not `get`. In a multi-cluster setup from Operator `3.248.0`, a workload cluster checks this only when it checks the creator itself, see [Preview environments](../managing-mirrord/sso.md#preview-environments). The preview's pods still run as the target's ServiceAccount, like every preview:
++Write the filter into `.mirrord/mirrord.json` and validate the file before you use it. If the mirrord MCP server is connected, call `validate_config` on the complete file, with the project's absolute path as `directory`; otherwise run `mirrord verify-config .mirrord/mirrord.json`. Fix every issue reported and validate again until it passes.
++
+ ### Step 6: Verify with a live session
  
- ```text
- `dev@corp.example.com` created this preview and may not get Secret `payments-db` in namespace `payments`, which the target's pods use. A preview only uses ConfigMaps and Secrets its creator may read: ask your admin for a Role that grants `get` on it, or preview a target that does not use it
- ```
+ Prove the filter on the deepest hop it should reach, in mirror mode so nothing is taken from the target. **Run a request recorder as the local process, not the real service:** mirror mode copies the request, so the deployed service still handles it, and a real local handler would repeat its writes and publishes against the same staging dependencies. `scripts/request_recorder.py` binds the service's port, logs method, path and the identifier header, and answers 200:
+```
+
+**File**: `skills/skills/mirrord-temporal/SKILL.md` (modified, +2/-0)
+```diff
+@@ -266,6 +266,8 @@ Notes to convey:
  
--Ask your admin for a Role that grants `get` on it, then start the preview again. `mirrord preview logs` also needs `get` on `pods/log` in the namespace the preview's pods run in, the permission `kubectl logs` needs.
-+Ask your admin for a Role that grants `get` on it, then start the preview again. `mirrord preview logs` also needs `get` on `pods/log` in the namespace the preview's pods run in, the permission `kubectl logs` needs. With multi-cluster from Operator `3.248.0`, it needs it on the Primary, in the target's namespace, unless the Primary sets `creatorCheck` to `eachCluster`.
+ If the user has the mirrord-config skill, point them there for the full mirrord.json.
  
- A few preview features read the cluster's own resources, which the Operator's URL does not serve. While you are logged in they stop with the logout command:
++Validate the example mirrord.json before you present it. If the mirrord MCP server is connected, call `validate_config` on the complete file, with the project's absolute path as `directory`; otherwise, if the mirrord CLI is installed, save it and run `mirrord verify-config <file>`. Fix every issue reported and validate again until it passes. A `config_patch` for a `mirrord-up.yaml` is validated as part of that file, as the `mirrord-up` skill describes, but only by `validate_config`: the CLI's check of a `mirrord-up.yaml` skips the patches, so without the MCP server tell the user the patch wasn't validated.
++
+ ## Validation
  
-@@ -200,7 +200,9 @@ Logins are kept in `~/.mirrord/auth.json`, readable by your user only. Each entr
- | `the login token was not issued by this operator or has expired` before the time `mirrord whoami` shows | The Operator stopped accepting your token, for example after its client secret was rotated. `mirrord login --url` alone reuses the saved token while it has not expired. | Run `mirrord logout --url <operator-url>`, then `mirrord login --url <operator-url>`. |
- | ``Feature `preview sessions served by the operator API` is not supported in mirrord operator ...`` | The Operator predates preview sessions over its URL. | Ask your admin to upgrade the Operator to `3.241.0` or later. |
- | `... created this preview and may not get Secret ...` | The target's pods use a Secret or ConfigMap your user and groups may not read. | Ask your admin for a Role that grants `get` on it in that namespace. |
--| `... created this preview and may not use target ... through mirrord` | Your user and groups may not start a mirrord session on the target. | Ask your admin for a Role that grants the verb the message names (`get` or `proxy`) on the `targets` name it gives, in the `operator.metalbear.co` group. |
-+| `... created this preview and may not use target ... through mirrord` | Your user and groups may not start a mirrord session on the target. | Ask your admin for a Role that grants the verb the message names (`get` or `proxy`) on the `targets` name it gives, in the `operator.metalbear.co` group. In multi-cluster mode, see [Multi-cluster previews](../managing-mirrord/sso.md#multi-cluster-previews) for which cluster checks. |
-+| ``... `targets` named ... on this cluster, the multi-cluster primary ...`` | From Operator `3.248.0`, the multi-cluster Primary refused to create the preview, or to change its creator, its target or the namespace of its 
+ ### Required field checks
+```
+
+**File**: `skills/skills/mirrord-up/SKILL.md` (modified, +9/-1)
+```diff
+@@ -69,7 +69,15 @@ mirrord up init -o path/to/mirrord-up.yaml
+ 
+ **Step 2:** Or write / edit `mirrord-up.yaml` by hand using only fields from the official docs (below).
+ 
+-**Step 3:** Run from the directory that contains the file (or pass `-f`):
++**Step 3:** Validate every `mirrord-up.yaml` you generate or change before you present it. If the mirrord MCP server is connected, call `validate_config` on the complete file, with the absolute path of the directory the user runs `mirrord up` from as `directory`. Otherwise, if the mirrord CLI (3.282.0 or later) is installed, save the file and list its services, which parses and checks the file without contacting the cluster or starting anything:
++
++```bash
++mirrord up list -f path/to/mirrord-up.yaml
++```
++
++Fix every issue reported and validate again until it passes. `mirrord up list` doesn't check what is inside a `config_patch`: an unknown key or a bad value in a patch fails only when `mirrord up` starts the service. When you validated with the CLI and the file has a `config_patch`, tell the user the patches weren't validated.
++
++**Step 4:** Run from the directory that contains the file (or pass `-f`):
+ 
+ ```bash
+ mirrord up
 ```
 
 ---
 
-### Incident Patch 2: `2ca14778` (2026-12-18)
-**Commit Message**: COR-2399 Read Windows system and user folders locally by default (#5562)
+### Incident Patch 2: `36ed0ab8` (2026-12-21)
+**Commit Message**: Say that PostgreSQL and CockroachDB copy.tables keys outside public need the schema name (#5518)
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+* Say that PostgreSQL and CockroachDB copy.tables keys outside public need the schema name
 
-**File**: `changelog.d/+windows-local-system-folders.changed.md` (added, +1/-0)
+The operator resolves a `copy.tables` key as written: PostgreSQL through
+`regclass`, `pg_dump --table` and `COPY`, so a bare name follows the
+source's `search_path`, and CockroachDB splits `schema.table` and
+otherwise uses `public`. Say so on both docs pages, in the config
+reference and in the db-branching skill.
+
+INT-1344
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* Say that a bare PostgreSQL copy.tables key resolves through search_path
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* Say plainly that a PostgreSQL copy.tables key outside public needs the schema
+
+The export resolves a bare key through the source's search_path, which
+connection_settings can change, but the branch restores it with
+`COPY <key> FROM stdin` under the default search_path. A bare key that
+only works through a custom search_path fails on the branch or loads
+into public.orders instead, so the docs go back to the plain rule.
+
+Also lists CockroachDB in the skill's filtered clone heading.
+
+Co-Authored-By: Cl
+
+**File**: `changelog.d/+pg-copy-tables-schema.fixed.md` (added, +1/-0)
 ```diff
 @@ -0,0 +1 @@
-+On Windows, mirrord reads files under `\Windows`, `\Users`, `\Temp` and `\ProgramData` from the local machine by default on every drive.
++The configuration reference for PostgreSQL and CockroachDB database branches now says when a `copy.tables` key needs the schema name, such as `schema_a.orders`.
 ```
 
-**File**: `mirrord/layer-lib/src/file/filter.rs` (modified, +18/-0)
+**File**: `docs/docs/sharing-the-cluster/db-branching/cockroachdb.md` (modified, +1/-0)
 ```diff
-@@ -336,12 +336,30 @@ mod tests {
-     #[rstest]
-     #[case::c(PatternPath { path: "/Windows/System32/kernel32.dll", with_drive: Some("C:/Windows/System32/kernel32.dll") })]
-     #[case::d(PatternPath { path: "/Windows/System32/kernel32.dll", with_drive: Some("D:/Windows/System32/kernel32.dll") })]
-+    #[case::windows_root(PatternPath { path: "/Windows/py.exe", with_drive: Some("C:/Windows/py.exe") })]
-+    #[case::users_c(PatternPath { path: "/Users/me/app.json", with_drive: Some("C:/Users/me/app.json") })]
-+    #[case::users_d(PatternPath { path: "/Users/me/app.json", with_drive: Some("D:/Users/me/app.json") })]
-+    #[case::temp_c(PatternPath { path: "/Temp/x.txt", with_drive: Some("C:/Temp/x.txt") })]
-+    #[case::temp_d(PatternPath { path: "/Temp/x.txt", with_drive: Some("D:/Temp/x.txt") })]
-+    #[case::program_data(PatternPath { path: "/ProgramData/miniconda3/python.exe", with_drive: Some("C:/ProgramData/miniconda3/python.exe") })]
-+    #[case::lowercase(PatternPath { path: "/users/me/app.json", with_drive: Some("C:/users/me/app.json") })]
-     fn default_local_patterns_apply_on_every_drive(#[case] path: PatternPath) {
-         let filter = FileFilter::default();
+@@ -60,6 +60,7 @@ Copying large datasets can significantly increase branch creation time and stora
+ ### Filtered Data Clone
  
-         assert_eq!(filter.check(path), Some(FileMode::Local(true)));
-     }
+ Developers can customize what gets copied per table. This allows copying only specific rows or subsets of data using SQL query filters.
++For tables outside the `public` schema, use a schema-qualified key in `copy.tables`, such as `schema_a.orders`.
  
-+    /// The folder defaults end at a separator, so they don't catch the pod's paths.
-+    #[cfg(windows)]
-+    #[rstest]
-+    #[case::pod_file(PatternPath { path: "/etc/hosts", with_drive: Some("C:/etc/hosts") })]
-+    #[case::shared_prefix(PatternPath { path: "/Usersfoo/app.json", with_drive: Some("C:/Usersfoo/app.json") })]
-+    fn default_local_patterns_leave_other_paths_remote(#[case] path: PatternPath) {
-+        let filter = FileFilter::default();
-+
-+        assert_eq!(filter.check(path), None);
-+    }
-+
-     /// The mode the default `localwithoverrides` filter gives `nt_path`, in the forms the Windows
-     /// open hook matches.
-     #[cfg(windows)]
+ ```Json
+ {
 ```
 
-**File**: `mirrord/layer-lib/src/file/windows/read_local_by_default.rs` (modified, +4/-3)
+**File**: `docs/docs/sharing-the-cluster/db-branching/postgresql.md` (modified, +1/-0)
 ```diff
-@@ -25,9 +25,10 @@ pub fn regex_set_builder() -> RegexSetBuilder {
-         r".\.plist$",
-         r".\.nls$",
-         r"venv\.cfg$",
--        // Python folder on Windows.
--        r"^(?i)^\/Users\/[^/]+\/AppData\/Local\/Programs\/Python",
--        r"^(?i)^\/windows\/system32",
-+        r"^/Windows(/|$)",
-+        r"^/Users(/|$)",
-+        r"^/Temp(/|$)",
-+        r"^/ProgramData(/|$)",
-         r"^(?i)^\/Program Files",
-     ]
-     .into_iter()
+@@ -58,6 +58,7 @@ Copying large datasets can significantly increase branch creation time and stora
+ ### Filtered Data Clone
+ 
+ Developers can customize what gets copied per table. This allows copying only specific rows or subsets of data using SQL query filters.
++For tables outside the `public` schema, use a schema-qualified key in `copy.tables`, such as `schema_a.orders`.
+ 
+ ```Json
+ {
+```
+
+**File**: `mirrord-schema.json` (modified, +2/-2)
+```diff
+@@ -955,7 +955,7 @@
+       ]
+     },
+     "CockroachdbBranchCopyConfig": {
+-      "description": "Users can choose from the following copy mode to bootstrap their CockroachDB branch database:\n\n- Empty\n\n  Creates an empty database. If the source DB connection options are found from the chosen\n  target, mirrord operator extracts the database name and create an empty DB. Otherwise, mirrord\n  operator looks for the `name` field from the branch DB config object. This option is useful\n  for users that run DB migrations themselves before starting the application.\n\n- Schema\n\n  Creates an empty database and copies schema of all tables via `SHOW CREATE ALL TABLES`.\n\n- All\n\n  Copies both schema and data of all tables. This option shall only be used\n  when the data volume of the source database is minimal.",
++      "description": "Users can choose from the following copy mode to bootstrap their CockroachDB branch database:\n\n- Empty\n\n  Creates an empty database. If the source DB connection options are found from the chosen\n  target, mirrord operator extracts the database name and create an empty DB. Otherwise, mirrord\n  operator looks for the `name` field from the branch DB config object. This option is useful\n  for users that run DB migrations themselves before starting the application.\n\n- Schema\n\n  Creates an empty database and copies schema of all tables via `SHOW CREATE ALL TABLES`.\n\n- All\n\n  Copies both schema and data of all tables. This option shall only be used\n  when the data volume of the source database is minimal.\n\nA `tables` key without a schema names a table in the `public` schema, so a table outside it\nneeds a schema-qualified key, such as `schema_a.orders`.",
+       "oneOf": [
+         {
+           "type": "object",
+@@ -5119,7 +5119,7 @@
+       ]
+     },
+     "PgBranchCopyConfig": {
+-      "description": "Users can choose from the following copy mode to bootstrap their PostgreSQL branch database.\n\nAll copy modes accept `dump_args`. When this field is set, it replaces the default `pg_dump`\narguments. The defaults are `--no-owner` and `--no-acl`; include them explicitly when\noverriding if you want to preserve the default behavior. An empty list means no dump args.\n\n- Empty\n\n  Creates an empty database. If the source DB connection options are found from the chosen\n  target, mirrord operator extracts the database name and create an empty DB. Otherwise, mirrord\n  operator looks for the `name` field from the branch DB config object. This option is useful\n  for users that run DB migrations themselves before starting the application.\n\n- Schema\n\n  Creates an empty database and copies schema of all tables.\n\n- All\n\n  Copies both schema and data of all tables. This option shall only be used when the data volume\n  of the source database is minimal.",
++      "description": "Users can choose from the following copy mode to bootstrap their PostgreSQL branch database.\n\nAll copy modes accept `dump_args`. When this field is set, it replaces the default `pg_dump`\narguments. The defaults are `--no-owner` and `--no-acl`; include them explicitly when\noverriding if you want to preserve the default behavior. An empty list means no dump args.\n\n- Empty\n\n  Creates an empty database. If the source DB connection options are found from the chosen\n  target, mirrord operator extracts the database name and create an empty DB. Otherwise, mirrord\n  operator looks for the `name` field from the branch DB config object. This option is useful\n  for users that run DB migrations themselves before starting the application.\n\n- Schema\n\n  Creates an empty database and copies schema of all tables.\n\n- All\n\n  Copies both schema and data of all tables. This option shall only be used when the data volume\n  of the source database is minimal.\n\nA `tables` key without a schema names a table in the `public` schema, so a table outside it\nneeds a schema-qualified key, such as `schema_a.orders`.",
+       "oneOf": [
+         {
+           "type": "object",
+```
+
+**File**: `mirrord/config/src/feature/database_branches/cockroachdb.rs` (modified, +3/-0)
+```diff
+@@ -49,6 +49,9 @@ pub struct CockroachdbBranchConfig {
+ ///
+ ///   Copies both schema and data of all tables. This option shall only be used
+ ///   when the data volume of the source database is minimal.
++///
++/// A `tables` key without a schema names a table in the `public` schema, so a table outside it
++/// needs a schema-qualified key, such as `schema_a.orders`.
+ #[derive(Clone, Debug, Eq, PartialEq, JsonSchema, Serialize, Deserialize)]
+ #[serde(tag = "mode", rename_all = "lowercase", deny_unknown_fields)]
+ pub enum CockroachdbBranchCopyConfig {
+```
+
+**File**: `mirrord/config/src/feature/database_branches/pg.rs` (modified, +3/-0)
+```diff
+@@ -323,6 +323,9 @@ impl PgBranchConfig {
+ ///
+ ///   Copies both schema and data of all tables. This option shall only be used when the data volume
+ ///   of the source database is minimal.
++///
++/// A `tables` key without a schema names a table in the `public` schema, so a table outside it
++/// needs a schema-qualified key, such as `schema_a.orders`.
+ #[derive(Clone, Debug, Eq, PartialEq, JsonSchema, Serialize, Deserialize)]
+ #[serde(tag = "mode", rename_all = "lowercase", deny_unknown_fields)]
+ pub enum PgBranchCopyConfig {
+```
+
+**File**: `skills/.claude-plugin/plugin.json` (modified, +1/-1)
+```diff
+@@ -2,7 +2,7 @@
+   "name": "mirrord",
+   "displayName": "mirrord",
+   "description": "Connect your agent to a live Kubernetes cluster with mirrord, so it tests code changes against real services. Covers setup, config, CI, database branching, queue splitting, and preview environments.",
+-  "version": "1.3.15",
++  "version": "1.3.16",
+   "author": {
+     "name": "MetalBear",
+     "email": "support@metalbear.com",
+```
+
+**File**: `skills/skills/mirrord-db-branching/SKILL.md` (modified, +2/-2)
+```diff
+@@ -390,9 +390,9 @@ operator:
+ 
+ The declared user can also log into the branch with its real password hash in either mode (never the plaintext). Accounts other than the declared user are recreated without a password and can't log in. Accounts are fixed at branch creation — changing the Helm value or rotating a source password affects only new branches. Accounts the server or cloud provider owns (`root`, `mysql.sys`/`mariadb.sys`, `rdsadmin`, `cloudsqladmin`, …) are always skipped. See the MySQL/MariaDB docs pages for the full login-plugin and TLS/X.509 caveats.
+ 
+-### Filtered clone (SQL engines: MySQL, MariaDB, PostgreSQL, MSSQL, ClickHouse, Spanner)
++### Filtered clone (SQL engines: MySQL, MariaDB, PostgreSQL, CockroachDB, MSSQL, ClickHouse, Spanner)
+ 
+-Copy schema plus filtered rows per table. Combine with `"empty"` to copy **only** the listed tables. **Not compatible with `"all"`** (the `tables` map is ignored if `mode` is `all`).
++Copy schema plus filtered rows per table. Combine with `"empty"` to copy **only** the listed tables. **Not compatible with `"all"`** (the `tables` map is ignored if `mode` is `all`). On PostgreSQL and CockroachDB, a key without a schema names a table in `public`, so a table in another schema needs a schema-qualified key, such as `schema_a.orders`.
+ 
+ ```json mirrord=feature.db_branches[]
+ {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5570** (2026-12-21): skills: validate every mirrord config a skill generates (@MintSoup)
+- **PR #5567** (2026-12-20): docs: remove the alpha and beta tags from the pages (@eyalb181)
+- **PR #5566** (2026-12-20): Redraw the AI dev stack diagram in the docs diagram style (@eyalb181)
+- **PR #5563** (2026-12-20): docs: limit a PostgreSQL branch dump to one schema with --schema (@aris-cub)
 - **PR #5562** (2026-12-18): COR-2399 Read Windows system and user folders locally by default (@0x00A5)
 - **PR #5561** (2026-12-18): cli: mark successful preview sync and watch steps as done (@iniw)
-- **PR #5557** (2026-12-19): docs: the multi-cluster primary decides who may create a preview (INT-1604) (@vladrbg)
-- **PR #5553** (2026-12-18): preview: say why the preview was not ready when its start times out (INT-1578) (@vladrbg)
-- **PR #5552** (2026-12-18): Keep the operator_install e2e tests off the MetalBear cloud (INT-1293) (@vladrbg)
-- **PR #5551** (2026-12-18): docs: reach a Kafka branch broker from another cluster (INT-1556) (@vladrbg)
 
 ---
 
@@ -1841,33 +1814,31 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: the multi-cluster primary decides who may create a preview (INT-1604)
+## X. skills: validate every mirrord config a skill generates
 
 **RULE**:
-When implementing operations in `docs/docs/managing-mirrord/security.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in metalbear-co/mirrord. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelog.d/+validate-configs-in-skills.changed.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in metalbear-co/mirrord. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `95dc1215`: docs: the multi-cluster primary decides who may create a preview (INT-1604). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `dd62fe75`: skills: validate every mirrord config a skill generates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/docs/managing-mirrord/security.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/+validate-configs-in-skills.changed.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-* mirrord for Teams uses Kubernetes RBAC: a developer can only use mirrord on a target if you grant them access to it through the `targets` resource, on top of `get` on the workload. That grant gives them the target's environment variables, including secrets, its files and its traffic. See [What can a developer access through mirrord?](#what-can-a-developer-access-through-mirrord). With an Operator older than `3.245.0`, preview environments are the exception described in [Previews](#previews). So are multi-cluster previews from `3.248.0`: a workload cluster set to `creatorCheck: primary` runs a copy the Primary checked without asking for `get` on the workload, and so does a Primary that is also the Default cluster for its own copy. See [Previews](#previews) for which clusters still check.
-Developers can only use mirrord on targets their own RBAC lets them `get`. See [How do I configure Role Based Access Control for mirrord for Teams?](#how-do-i-configure-role-based-access-control-for-mirrord-for-teams). In [multi-cluster](../using-mirrord/multi-cluster.md#access-control) mode, this check doesn't apply to sessions: anyone who can reach the Primary cluster's Operator can target workl
+The `mirrord-up`, `mirrord-beyond`, `mirrord-kafka`, `mirrord-temporal` and `mirrord-propagation-discovery` skills tell AI agents to validate each mirrord config they write before presenting it: with the `validate_config` tool of `mirrord mcp` when it's connected, otherwise with `mirrord up list -f <file>` for a `mirrord-up.yaml` and `mirrord verify-config <file>` for a `mirrord.json`.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-* mirrord for Teams uses Kubernetes RBAC: a developer can only use mirrord on a target if you grant them access to it through the `targets` resource, on top of `get` on the workload. That grant gives them the target's environment variables, including secrets, its files and its traffic. See [What can a developer access through mirrord?](#what-can-a-developer-access-through-mirrord). With an Operator older than `3.245.0`, preview environments are the exception described in [Previews](#previews).
-Developers can only use mirrord on targets their own RBAC lets them `get`. See [How do I configure Role Based Access Control for mirrord for Teams?](#how-do-i-configure-role-based-access-control-for-mirrord-for-teams). In [multi-cluster](../using-mirrord/multi-cluster.md#access-control) mode, this check doesn't apply to sessions: anyone who can reach the Primary cluster's Operator can target workloads on every connected cluster. Control who can reach it with RBAC on the Primary cluster, and use [policies](../sharing-the-cluster/policies.md) to block specific operations, such as stealing traffic, on particular targets. Previews are the exception: from Operator `3.245.0`, each workload cluster 
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `95dc1215` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `dd62fe75` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

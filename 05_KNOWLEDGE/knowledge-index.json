@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-21T12:47:46.686Z",
+  "last_updated": "2026-12-21T13:00:26.590Z",
   "total_verified_learnings": 9378,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39147,
+  "total_items": 39154,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -256997,8 +256997,8 @@
       "slug": "metalbear-co-mirrord",
       "platform": "github",
       "source_url": "https://github.com/metalbear-co/mirrord",
-      "source_version": "95dc1215",
-      "content_hash": "8e84a7d68ceb8f641b08220e1076124206aa0e8bf4b2bd75c3b09476cd040804",
+      "source_version": "dd62fe75",
+      "content_hash": "542f887e427235deb152b428329c9a161e8ea7b68630ba75697e5ae1de1f2fed",
       "dossier_path": "07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md",
       "promoted_rules": [
@@ -257151,6 +257151,11 @@
           "number": 15035,
           "title": "the multi-cluster primary decides who may create a preview (INT-1604)",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15267,
+          "title": "validate every mirrord config a skill generates",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -257158,7 +257163,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T20:29:31.516Z",
+      "verified_at": "2026-12-21T13:00:04.675Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -257391,9 +257396,9 @@
       "title": "Technical Construction Intelligence: metalbear-co-mirrord-learnings Core Invariants",
       "repository": "metalbear-co-mirrord-learnings",
       "source_version": "HEAD",
-      "content_hash": "c45b46e4fa7ea1916fd8b69ecafcf3a51da93d6cc57b499a0d2fe5248a4630e1",
+      "content_hash": "c08d1e47062d823f6d4e6803823f0c23448210cdbad8ae4ac70396ac90278d38",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T20:29:53.600Z"
+      "persisted_at": "2026-12-21T13:00:16.375Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-metalbear-co-mirrord-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-metalbear-co-mirrord-learnings",
@@ -257403,9 +257408,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for metalbear-co-mirrord-learnings",
       "repository": "metalbear-co-mirrord-learnings",
       "source_version": "HEAD",
-      "content_hash": "1d300b12cfb39f500444dea1453ded957a1b6262aeb2e24692a60c13d0508ba2",
+      "content_hash": "3093cfd74b27581b9700354d749ae81a92e63d6fff73859be339800a941df286",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T20:29:53.978Z"
+      "persisted_at": "2026-12-21T13:00:16.721Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-",
@@ -265830,8 +265835,8 @@
       "slug": "tableproapp-tablepro",
       "platform": "github",
       "source_url": "https://github.com/TableProApp/TablePro",
-      "source_version": "3c7fc8ad",
-      "content_hash": "e351e1cad58c74582b91e4fc39a63e34def16664f73945cb58f148d3d71f86f2",
+      "source_version": "9929fc96",
+      "content_hash": "0a564b5561b8f1e8a77e5bb3c479cc083d06819065882a685bd1d81cac68856c",
       "dossier_path": "07_PROJECT_LEARNING/tableproapp-tablepro-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tableproapp-tablepro-learnings.md",
       "promoted_rules": [
@@ -265894,6 +265899,11 @@
           "number": 14701,
           "title": "fix ER diagram crash, query splitter drag and terminal focus",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15269,
+          "title": "grade statements as each engine runs them, confine DuckDB files and enforce cert",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -265901,7 +265911,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T00:50:26.641Z",
+      "verified_at": "2026-12-21T13:00:10.178Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -265955,10 +265965,10 @@
       "relative_path": "08_VERIFICATION/tableproapp-tablepro-verification-protocol-empirical-defect-shield-for-tableproa.md",
       "title": "Verification Protocol: Empirical Defect Shield for TableProApp/TablePro",
       "repository": "TableProApp/TablePro",
-      "source_version": "3c7fc8ad",
-      "content_hash": "0d0a652bf24d9dc922beb746720d18f27da8d8d93f43c2a821465602b8c57c3d",
+      "source_version": "9929fc96",
+      "content_hash": "196b619c07aecadd4e7d7036fde77194220d27d0d8ad83809ff083f6f5e4b32b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T00:50:28.043Z"
+      "persisted_at": "2026-12-21T13:00:11.878Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf-lea": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf-lea",
@@ -266004,9 +266014,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tableproapp-tablepro-learnings",
       "repository": "tableproapp-tablepro-learnings",
       "source_version": "HEAD",
-      "content_hash": "47e329925142b2f49ebd70ca78854254eb6305babb9fd445a59fbae134bb6a54",
+      "content_hash": "e32f108d5413813e6c75a8398f0e7280d4c7a9f0a85f6502222ca41c16cc0cf9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T00:50:37.244Z"
+      "persisted_at": "2026-12-21T13:00:26.590Z"
     },
     "learn-github-jarvis322-macos-sysdata": {
       "learning_id": "learn-github-jarvis322-macos-sysdata",
@@ -322609,10 +322619,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tableproapp-tablepro-technical-construction-intelligence-tableproapp-tablepro-co.md",
       "title": "Technical Construction Intelligence: TableProApp/TablePro Core Invariants",
       "repository": "TableProApp/TablePro",
-      "source_version": "3c7fc8ad",
-      "content_hash": "fb379ef7baf133f8c23ff60fa8fc4963cd2a22f96b79da5ba636782ed678b43f",
+      "source_version": "9929fc96",
+      "content_hash": "6326e3b6ac51cf52284c8a5068eb420298b20d802fcaab6c4e90f61e7d541b30",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T00:50:27.698Z"
+      "persisted_at": "2026-12-21T13:00:11.446Z"
     },
     "rule-9437": {
       "learning_id": "rule-9437",
@@ -322762,9 +322772,9 @@
       "title": "Technical Construction Intelligence: tableproapp-tablepro-learnings Core Invariants",
       "repository": "tableproapp-tablepro-learnings",
       "source_version": "HEAD",
-      "content_hash": "1bf2e1bc12520bca73650ae52d5afe695c89da7ba57df7b6487842dbb042ed91",
+      "content_hash": "c0ccf69facc45da93d9823257b415a12a58c1af465188251b10b19ec9952601a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T00:50:36.960Z"
+      "persisted_at": "2026-12-21T13:00:26.210Z"
     },
     "rule-9441": {
       "learning_id": "rule-9441",
@@ -332459,8 +332469,8 @@
       "slug": "rdflib-rdflib",
       "platform": "github",
       "source_url": "https://github.com/RDFLib/rdflib",
-      "source_version": "63019aeb",
-      "content_hash": "297ab2167b1b7966494a77a7dd7c237f10ce4d5b453fe16782202d112d4c2cb8",
+      "source_version": "6786578f",
+      "content_hash": "b6948126e2347d40c254e1e9eab13dba0431e40c9c202fd0ca400b440d138d15",
       "dossier_path": "07_PROJECT_LEARNING/rdflib-rdflib-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rdflib-rdflib-learnings.md",
       "promoted_rules": [
@@ -332478,6 +332488,11 @@
           "number": 14206,
           "title": "write only IRIs and blank node identifiers as JSON-LD @type values",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15268,
+          "title": "use the N-Triples surrogate escape handler when serializing",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -332485,7 +332500,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T18:12:00.196Z",
+      "verified_at": "2026-12-21T13:00:06.628Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -332525,10 +332540,10 @@
       "relative_path": "08_VERIFICATION/rdflib-rdflib-verification-protocol-empirical-defect-shield-for-rdflib-rdflib.md",
       "title": "Verification Protocol: Empirical Defect Shield for RDFLib/rdflib",
       "repository": "RDFLib/rdflib",
-      "source_version": "63019aeb",
-      "content_hash": "0321b7b7a1f63f2b3b4898108f11f6b4544948e63d266a648653803fbd7b4c8f",
+      "source_version": "6786578f",
+      "content_hash": "b06cfddf4a751a6c574a8c89af1f07637a4cc9efcaf5245aa18f2f17ae75d304",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T18:12:01.579Z"
+      "persisted_at": "2026-12-21T13:00:08.490Z"
     },
     "rule-9642": {
       "learning_id": "rule-9642",
@@ -332576,9 +332591,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rdflib-rdflib-learnings",
       "repository": "rdflib-rdflib-learnings",
       "source_version": "HEAD",
-      "content_hash": "7f5a2b8cae9b45beab7f2f6b76d254ac722ee72dc90f919c27658dedd95be307",
+      "content_hash": "697018cad487c83d7dd1d6e883f0ffacc413554a3ef7728987e260c4fbd6e44b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T18:12:10.319Z"
+      "persisted_at": "2026-12-21T13:00:24.703Z"
     },
     "candidate_directive-webview-add-a-webkitgtk-editor-for-clap-and-vst3-on-linux": {
       "item_id": "candidate_directive-webview-add-a-webkitgtk-editor-for-clap-and-vst3-on-linux",
@@ -362882,10 +362897,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rdflib-rdflib-technical-construction-intelligence-rdflib-rdflib-core-invariants.md",
       "title": "Technical Construction Intelligence: RDFLib/rdflib Core Invariants",
       "repository": "RDFLib/rdflib",
-      "source_version": "63019aeb",
-      "content_hash": "80f0221f92ae1231eacaeb481c6bb5d51a5d6a4870e9352e92be186ee40dcff2",
+      "source_version": "6786578f",
+      "content_hash": "87327e3769b057cefaacfee99d1c2dc3a72ebf24cc6accdcb168051a0394d985",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T18:12:01.234Z"
+      "persisted_at": "2026-12-21T13:00:08.106Z"
     },
     "rule-10355": {
       "learning_id": "rule-10355",
@@ -362959,9 +362974,9 @@
       "title": "Technical Construction Intelligence: rdflib-rdflib-learnings Core Invariants",
       "repository": "rdflib-rdflib-learnings",
       "source_version": "HEAD",
-      "content_hash": "29da608183cffc17cc4d44465adac7614796803cbc19da2eae36ad9f9d58a3b6",
+      "content_hash": "9859b9ae8c30a0346ccf2762481befbad6218813bbfbe41242c9ddc566694d77",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T18:12:10.038Z"
+      "persisted_at": "2026-12-21T13:00:24.323Z"
     },
     "candidate_directive-tv-avoid-unused-home-backdrop-capture": {
       "item_id": "candidate_directive-tv-avoid-unused-home-backdrop-capture",
@@ -549953,6 +549968,96 @@
       "content_hash": "d498ac0f3630d388b7585a99558613e70ba742a986ff5a21e6d80e1a4b3be664",
       "domain_letter": "H",
       "persisted_at": "2026-12-21T12:31:08.905Z"
+    },
+    "rule-15267": {
+      "learning_id": "rule-15267",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15267,
+      "title": "validate every mirrord config a skill generates",
+      "source_url": "https://github.com/metalbear-co/mirrord",
+      "source_version": "dd62fe75",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T13:00:04.675Z"
+    },
+    "candidate_directive-validate-every-mirrord-config-a-skill-generates": {
+      "item_id": "candidate_directive-validate-every-mirrord-config-a-skill-generates",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8JGD-validate-every-mirrord-config-a-skill-generates.md",
+      "title": "validate every mirrord config a skill generates",
+      "repository": "metalbear-co/mirrord",
+      "source_version": "dd62fe75",
+      "content_hash": "d0336022c574aed335aa042d67cd61fd0622a812376cc78e23dfb1ed4fb28c5a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-21T13:00:05.631Z"
+    },
+    "rule-15268": {
+      "learning_id": "rule-15268",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15268,
+      "title": "use the N-Triples surrogate escape handler when serializing",
+      "source_url": "https://github.com/RDFLib/rdflib",
+      "source_version": "6786578f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T13:00:06.628Z"
+    },
+    "candidate_directive-use-the-n-triples-surrogate-escape-handler-when-serializing": {
+      "item_id": "candidate_directive-use-the-n-triples-surrogate-escape-handler-when-serializing",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8XL1-use-the-n-triples-surrogate-escape-handler-when-serializing.md",
+      "title": "use the N-Triples surrogate escape handler when serializing",
+      "repository": "rdflib-rdflib-learnings",
+      "source_version": "HEAD",
+      "content_hash": "74383bc8c5f9813ba0d4c16d4580d316330b9451f1f1444b45b9120ca448a839",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-21T13:00:23.942Z"
+    },
+    "rule-15269": {
+      "learning_id": "rule-15269",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15269,
+      "title": "grade statements as each engine runs them, confine DuckDB files and enforce cert",
+      "source_url": "https://github.com/TableProApp/TablePro",
+      "source_version": "9929fc96",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T13:00:10.178Z"
+    },
+    "candidate_directive-grade-statements-as-each-engine-runs-them-confine-duckdb-files-and-enforce-cert": {
+      "item_id": "candidate_directive-grade-statements-as-each-engine-runs-them-confine-duckdb-files-and-enforce-cert",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8Z0X-grade-statements-as-each-engine-runs-them-confine-duckdb-files-and-enforce-cert.md",
+      "title": "grade statements as each engine runs them, confine DuckDB files and enforce cert",
+      "repository": "tableproapp-tablepro-learnings",
+      "source_version": "HEAD",
+      "content_hash": "65ef5135001646137874944b4925a9afcc0a9a25b98a1f944884cf62e5eaf6ae",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-21T13:00:25.810Z"
+    },
+    "candidate_directive-skills-validate-every-mirrord-config-a-skill-generates": {
+      "item_id": "candidate_directive-skills-validate-every-mirrord-config-a-skill-generates",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8RDH-skills-validate-every-mirrord-config-a-skill-generates.md",
+      "title": "skills: validate every mirrord config a skill generates",
+      "repository": "metalbear-co-mirrord-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f135fd3116f7a149e31ccca124b684fc0f880fdc06076dde9d2e97c5ebc94302",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-21T13:00:15.894Z"
     }
   },
   "ai-builder-brain": {

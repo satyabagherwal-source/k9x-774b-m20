@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rdflib-rdflib-learnings.md`  
 > **Source**: github ([https://github.com/RDFLib/rdflib](https://github.com/RDFLib/rdflib))  
-> **Source Version**: `63019aeb`  
+> **Source Version**: `6786578f`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T18:11:58.868Z  
+> **Timestamp**: 2026-12-21T13:00:05.095Z  
 > **Learning ID**: `learn-github-rdflib-rdflib`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rdflib-rdflib-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/RDFLib/rdflib](https://github.com/RDFLib/rdflib))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T18:11:58.743Z  
+> **Harvest Timestamp**: 2026-12-21T13:00:05.090Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: RDFLib is a Python library for working with RDF, a simple yet powerful language for representing information.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 2579 stars
+- **Stars / Engagement**: 2582 stars
 
 ---
 
@@ -1734,676 +1734,581 @@ except Exception as e:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `889a75bf` (2026-12-08)
-**Commit Message**: fix: write only IRIs and blank node identifiers as JSON-LD @type values (#3793)
+### Incident Patch 1: `c7514a9b` (2026-12-21)
+**Commit Message**: fix: use the N-Triples surrogate escape handler when serializing (#3670)
 
-The JSON-LD serializer wrote every object of rdf:type into "@type". A
-literal object came out as a value object and a blank node as a node
-reference, so the document fails expansion with "invalid type value"
-(JSON-LD 1.1 API, section 5.1.2, step 13.4.4.1). With "@vocab" in the
-context, a literal was written as a bare string under "@type", which a
-reader expands to an IRI, so the literal turned into an IRI.
+* fix: use the N-Triples surrogate escape handler when serializing
 
-Serialize RDF as JSON-LD (section 8.4.2, step 5.7.5) appends the
-object to "@type" only when it is an IRI or a blank node identifier;
-any other object is written as a value of the rdf:type property. The
-serializer now does the same: a literal stays under rdf:type, and a
-blank node is written under "@type" as its identifier. Its description,
-if it has one, is written as a node of its own; a blank node with no
-description adds no node, since the algorithm leaves out a node whose
-only entry is "@id". use_rdf_type=True is unchanged.
+The fix for #2590 escaped surrogate code points in Literal.n3(), but the
+N-Triples serializer was missed and still raises UnicodeEncodeError:
 
-Signed-off-by: jdsika <[REDACTED_EMAIL]>
+    UnicodeEncodeError: 'utf-8' codec can't encode character '\ud800'
+    in position 48: surrogates not allowed
 
-**File**: `rdflib/plugins/serializers/jsonld.py` (modified, +12/-5)
+nt.py already registers a codecs error handler, _rdflib_nt_escape, that
+renders an unencodable code point as \uXXXX - but nothing ever passed it
+to encode(), so it was dead code and the crash happened instead. Wire it
+up in NTSerializer.serialize, on both the default and the canon path, and
+in rdflib/tools/chunk_serializer.py, which reuses _nt_row.
+
+Adds tests for a lone high and low surrogate, the canon path, and a
+regression guard that ordinary literals are unchanged.
+
+* chore: apply ruff formatting to the new surrogate tests
+
+* fix: use the N-Triples surrogate escape handler when serializing N-Quads
+
+The N-Quads writer encoded with the replace error handler, so a literal with a lone surrogate was written as ?. Use the same registered handler the N-Triples writer now uses.
+
+* fix: sort ca
+
+**File**: `rdflib/plugins/serializers/nquads.py` (modified, +4/-2)
 ```diff
-@@ -479,9 +479,15 @@ def add_to_node(
-                 or key_term.context is not UNDEF
-             ):
-                 p_key = p
--            if not term and p == RDF.type and not self.use_rdf_type:
--                if isinstance(o, URIRef):
--                    node = context.to_symbol(o)
-+            # Only an IRI or a blank node identifier can be a value of "@type"
-+            # (section 8.4.2, step 5.7.5); a literal stays under rdf:type.
-+            if (
-+                not term
-+                and p == RDF.type
-+                and not self.use_rdf_type
-+                and isinstance(o, (URIRef, BNode))
-+            ):
-+                node = context.to_symbol(o) if isinstance(o, URIRef) else o.n3()
-                 p_key = context.type_key
+@@ -45,11 +45,13 @@ def serialize(
+             for context in store.graphs():
+                 for triple in context:
+                     stream.write(
+-                        _nq_row(triple, context.identifier).encode(encoding, "replace")
++                        _nq_row(triple, context.identifier).encode(
++                            encoding, "_rdflib_nt_escape"
++                        )
+                     )
+         else:
+             for triple in self.store:
+-                stream.write(_nt_row(triple).encode(encoding, "replace"))
++                stream.write(_nt_row(triple).encode(encoding, "_rdflib_nt_escape"))
+         stream.write("\n".encode("latin-1"))
  
-         if node is None:
-@@ -490,8 +496,9 @@ def add_to_node(
-                 node = self._list_object(graph, s, collection, nodemap)
-             else:
-                 node = self.to_raw_value(graph, s, o, nodemap)
--        elif isinstance(o, BNode) and term and LIST not in term.container:
--            # Coercion emits only the reference; preserve its description too.
-+        elif isinstance(o, BNode) and not (term and LIST in term.container):
-+            # Coercion and "@type" emit only the reference; preserve its
-+            # description too.
-             if any(graph.predicate_objects(o)):
-                 self._pending_nodes.append(o)
  
 ```
 
-**File**: `test/jsonld/test_rdf_type_objects.py` (added, +112/-0)
+**File**: `rdflib/plugins/serializers/nt.py` (modified, +9/-3)
 ```diff
-@@ -0,0 +1,112 @@
-+"""
-+Only an IRI or a blank node identifier can be a value of ``@type``: expansion
-+rejects any other value as an invalid type value (JSON-LD 1.1 Processing
-+Algorithms and API, section 5.1.2, step 13.4.4.1). Serialize RDF as JSON-LD
-+(section 8.4.2, step 5.7.5) writes an ``rdf:type`` object under ``@type`` only
-+when it is one of those; a literal object stays under ``rdf:type``. The
-+expected documents were checked with pyld's ``expand`` and ``from_rdf``.
-+"""
+@@ -67,12 +67,18 @@ def serialize(
+             # terms can have the same str(), which would leave their relative
+             # order down to the store's iteration order, whereas identical
+             # rows mean identical statements.
+-            for row in sorted(_nt_row(t) for t in to_canonical_graph(triples)):
+-                stream.write(row.encode())
++            # The registered "_rdflib_nt_escape" handler renders surrogates
++            # (unencodable in UTF-8) as \uXXXX escapes instead of raising.
++            rows = (
++                _nt_row(t).encode("utf-8", "_rdflib_nt_escape")
++                for t in to_canonical_graph(triples)
++            )
++            for row in sorted(rows):
++                stream.write(row)
+             return
+ 
+         for triple in self.store:
+-            stream.write(_nt_row(triple).encode())
++            stream.write(_nt_row(triple).encode("utf-8", "_rdflib_nt_escape"))
+ 
+ 
+ class NT11Serializer(NTSerializer):
+```
+
+**File**: `rdflib/tools/chunk_serializer.py` (modified, +2/-2)
+```diff
+@@ -85,7 +85,7 @@ def _serialize_prefixes(g: Graph) -> str:
+             max_file_size = max_file_size_kb * 1000
+             file_no = 1 if write_prefixes else 0
+             for i, t in enumerate(g.triples((None, None, None))):
+-                row_bytes = _nt_row(t).encode("utf-8")
++                row_bytes = _nt_row(t).encode("utf-8", "_rdflib_nt_escape")
+                 if len(row_bytes) > max_file_size:
+                     raise ValueError(
+                         # type error: Unsupported operand types for / ("bytes" and "int")
+@@ -119,5 +119,5 @@ def _serialize_prefixes(g: Graph) -> str:
+                     if i % max_triples == 0:
+                         fp, fhb = xstack.enter_context(_start_new_file(file_no))
+                         file_no += 1
+-                    fhb.write(_nt_row(t).encode("utf-8"))
++                    fhb.write(_nt_row(t).encode("utf-8", "_rdflib_nt_escape"))
+             return
+```
+
+**File**: `test/test_nt_misc.py` (modified, +40/-0)
+```diff
+@@ -42,6 +42,46 @@ def test_issue78():
+     assert "R\u00e4ksm\u00f6rg\u00e5s" in s
+ 
+ 
++def test_serialize_surrogate_is_escaped():
++    # https://github.com/RDFLib/rdflib/issues/2590
++    g = Graph()
++    g.add((URIRef("foo"), URIRef("foo"), Literal("a\ud800b")))
++    s = g.serialize(format="nt")
++    assert "\\uD800" in s
++    assert "\ud800" not in s
 +
-+from __future__ import annotations
 +
-+import json
-+from typing import Any
-+
-+import pytest
-+
-+from rdflib import RDF, BNode, Graph, Literal, Namespace
-+from rdflib.compare import isomorphic
-+
-+EX = Namespace("http://example.org/")
++def test_serialize_low_surrogate_is_escaped():
++    # https://github.com/RDFLib/rdflib/issues/2590
++    g = Graph()
++    g.add((URIRef("foo"), URIRef("foo"), Literal("\udc00")))
++    s = g.serialize(format="nt")
++    assert "\\uDC00" in s
++    assert "\udc00" not in s
 +
 +
-+def _round_trip(g: Graph, **kwargs: Any) -> tuple[Any, Graph]:
-+    data = g.serialize(format="json-ld", **kwargs)
-+    return json.loads(data), Graph().parse(data=data, format="json-ld")
++def test_serialize_canon_surrogate_is_escaped():
++    # https://github.com/RDFLib/rdflib/issues/2590
++    g = Graph()
++    g.add((URIRef("foo"), URIRef("foo"), Literal("a\ud800b")))
++    g.add((URIRef("foo"), URIRef("foo"), Literal("az")))
++    s = g.serialize(format="nt", canon=True)
++    assert s.splitlines() == sorted(s.splitlines())
++    assert "\\uD800" in s
++    assert "\ud800" not in s
++
++
++def test_serialize_plain_literal_unchanged():
++    # regression guard: ordinary literals are unchanged
++    g = Graph()
++    g.add((URIRef("foo"), URIRef("foo"), Literal("plain")))
++    s = g.serialize(format="nt").strip()
++    assert s == '<foo> <foo> "plain" .'
++    g.add((URIRef("bar"), URIRef("bar"), Literal("a\nb")))
++    s = g.serialize(format="nt")
++    assert '"a\\nb"' in s
++
++
+ def test_issue146():
+     g = Graph()
+     g.add((URIRef("foo"), URIRef("foo"), Literal("test\n", lang="en")))
+```
+
+**File**: `test/test_serializers/test_nquads_default_graph.py` (modified, +27/-0)
+```diff
+@@ -57,6 +57,33 @@ def test_nquads_serializes_plain_graph():
+     assert len(parsed) == 1
+ 
+ 
++def test_nquads_serializes_lone_surrogate_escaped():
++    """N-Quads must escape a lone surrogate instead of replacing it (issue #2590)."""
++    g = Graph()
++    g.add(
++        (
++            URIRef("foo"),
++            URIRef("foo"),
++            Literal("\ud800"),
++        )
++    )
++    s = g.serialize(format="nquads")
++    assert "\ud800" not in s
++    assert "\\ud800" in s.lower()
++    assert '"?"' not in s
++
++
++def test_nquads_dataset_surrogate() -> None:
++    ds = Dataset()
++    triple = (URIRef("urn:s"), URIRef("urn:p"), Literal("\ud800"))
++    ds.add(triple)
++    ds.graph(URIRef("urn:g")).add(triple)
++    assert set(ds.serialize(format="nquads").strip().splitlines()) == {
++        '<urn:s> <urn:p> "\\uD800" .',
++        '<urn:s> <urn:p> "\\uD800" <urn:g> .',
++    }
++
++
+ def test_trix_serializes_plain_graph():
+     """TriX must accept a non-context-aware Graph (issue #1892)."""
+     g = Graph()
+```
+
+**File**: `test/test_tools/test_chunk_serializer.py` (modified, +13/-1)
+```diff
+@@ -8,7 +8,7 @@
+ 
+ import pytest
+ 
+-from rdflib import Graph
++from rdflib import Graph, Literal, URIRef
+ from rdflib.tools.chunk_serializer import serialize_in_chunks
+ from test.data import TEST_DATA_DIR
+ from test.utils import GraphHelper
+@@ -22,6 +22,18 @@
+ logger = logging.getLogger(__name__)
+ 
+ 
++@pytest.mark.parametrize("max_file_size_kb", [None, 1])
++def test_chunk_surrogate(tmp_path: Path, max_file_size_kb: int | None) -> None:
++    g = Graph()
++    for value in ("plain", "\ud800"):
++        g.add((URIRef("urn:s"), URIRef("urn:p"), Literal(value)))
++    serialize_in_chunks(
++        g, max_triples=1, max_file_size_kb=max_file_size_kb, output_dir=tmp_path
++    )
++    rows = {row for f in tmp_path.glob("*.nt") for row in f.read_bytes().splitlines()}
++    assert rows == {b'<urn:s> <urn:p> "plain" .', b'<urn:s> <urn:p> "\\uD800" .'}
++
++
+ def test_chunk_by_triples(tmp_path: Path):
+     g = cached_graph((TEST_DATA_DIR / "suites/w3c/trig/manifest.ttl",))
+     # this graph has 2,848 triples
+```
+
+---
+
+### Incident Patch 2: `f783215f` (2026-12-21)
+**Commit Message**: fix(sparql): keep the translated EXISTS graph pattern in the algebra tree (#3770)
+
+* fix(sparql): keep the translated EXISTS graph pattern in the algebra tree
+
+translateExists set the translated pattern with `n.graph = ...`, which on a
+CompValue creates an instance attribute rather than replacing the "graph"
+item. Evaluation read the attribute, but repr, pprintAlgebra and traverse
+saw the untranslated parse tree (GroupGraphPatternSub/TriplesBlock with
+list triples) instead of a BGP with tuple triples.
+
+Move the pattern into the "graph" item after translateQuery's later passes
+(simplify, analyse, _addVars) and after translating an update's WHERE, so
+evaluation is unchanged; running those passes inside EXISTS, e.g. making
+its joins lazy, would change results.
+
+Fixes #1329
+
+* fix(sparql): leave EXISTS in a SERVICE body as parsed
+
+The SERVICE body stays a parse tree and is translated again when needed.
+Moving the graph of an EXISTS inside it to an item dropped the translated
+flag of its BGP, so translateAlgebra rendered it as EXISTS {} when the
+SERVICE was inside another EXISTS.
+
+* fix(sparql): skip EXISTS storage for updates without WHERE
+
+---------
+
+Co-authored-by: dante01yoon <[REDA
+
+**File**: `rdflib/plugins/sparql/algebra.py` (modified, +30/-0)
+```diff
+@@ -270,6 +270,34 @@ def _c(n):
+     return e
+ 
+ 
++def _store_exists_graphs(tree: Any) -> None:
++    """
++    Store the translated graph pattern of each EXISTS and NOT EXISTS in the
++    algebra tree, in place of the parse tree it was translated from.
++
++    `translateExists` sets the pattern as an attribute, which hides it from
++    the passes that run over the algebra afterwards. Those passes must not
++    see it: lazy joins inside an EXISTS pattern, for one, give wrong results.
++    So this runs after them, and only changes where the pattern is kept, not
++    how it is evaluated.
++    """
++
++    def _store(n: Any) -> Any:
++        if not isinstance(n, CompValue):
++            return None
++        if n.name == "ServiceGraphPattern":
++            # The body of a SERVICE pattern stays as it was parsed, and is
++            # converted again when needed. Leave the EXISTS in it alone, or
++            # that conversion would see an algebra where it expects a parse
++            # tree.
++            return n
++        if n.name in ("Builtin_EXISTS", "Builtin_NOTEXISTS") and "graph" in vars(n):
++            n["graph"] = vars(n).pop("graph")
++        return None
++
++    traverse(tree, visitPre=_store)
++
++
+ def collectAndRemoveFilters(parts: list[CompValue]) -> Expr | None:
+     """FILTER expressions apply to the whole group graph pattern in which
+     they appear.
+@@ -968,6 +996,7 @@ def translateUpdate1(u: CompValue, prologue: Prologue) -> CompValue:
+         if u.insert:
+             u.insert["triples"], u.insert["quads"] = translateQuads(u.insert.quads)
+         u["where"] = translateGroupGraphPattern(u.where)
++        _store_exists_graphs(u.where)
+     else:
+         raise Exception("Unknown type of update operation: %s" % u)
+ 
+@@ -1036,6 +1065,7 @@ def translateQuery(
+     res = traverse(res, visitPost=simplify)
+     _traverseAgg(res, visitor=analyse)
+     _traverseAgg(res, _addVars)
++    _store_exists_graphs(res)
+ 
+     return Query(prologue, res)
+ 
+```
+
+**File**: `rdflib/plugins/sparql/operators.py` (modified, +7/-1)
+```diff
+@@ -607,8 +607,14 @@ def Builtin_EXISTS(e: Expr, ctx: FrozenBindings) -> Literal:
+ 
+     # type error: Incompatible types in assignment (expression has type "QueryContext", variable has type "FrozenBindings")
+     ctx = ctx.ctx.thaw(ctx)  # type: ignore[assignment] # hmm
++    # translateQuery stores the translated graph pattern as the "graph" item,
++    # while translateExists alone leaves it as an attribute. Read the item
++    # with dict.__getitem__, as CompValue would try to evaluate it as a value.
++    graph = vars(e).get("graph")
++    if graph is None:
++        graph = dict.__getitem__(e, "graph")
+     # type error: Argument 1 to "evalPart" has incompatible type "FrozenBindings"; expected "QueryContext"
+-    for x in evalPart(ctx, e.graph):  # type: ignore[arg-type]
++    for x in evalPart(ctx, graph):  # type: ignore[arg-type]
+         return Literal(exists)
+     return Literal(not exists)
+ 
+```
+
+**File**: `test/test_sparql/test_sparql.py` (modified, +156/-0)
+```diff
+@@ -1401,3 +1401,159 @@ def test_ordering_different_numeric_datatypes() -> None:
+     assert list(Graph().query(query, initNs={"xsd": XSD})) == [
+         (Literal(True), Literal(True), Literal(False))
+     ]
 +
 +
 +@pytest.mark.parametrize(
-+    ("context", "expected"),
++    "where",
++    [
++        "?a ?b ?c FILTER EXISTS { ?a <http://example.org/p> ?v }",
++        "?a ?b ?c FILTER NOT EXISTS { ?a <http://example.org/p> ?v }",
++        "?a ?b ?c BIND(EXISTS { ?a <http://example.org/p> ?v } AS ?e)",
++    ],
++)
++def test_exists_graph_pattern_is_in_algebra(where: str) -> None:
++    """The algebra holds the translated graph pattern of an EXISTS, so its
++    triples are tuples in a BGP, as elsewhere in the algebra.
++
++    This is issue https://github.com/RDFLib/rdflib/issues/1329
++    """
++    query = translateQuery(parseQuery(f"SELECT * WHERE {{ {where} }}"))
++
++    exists_graphs: list[CompValue] = []
++
++    def find_exists(node: Any) -> None:
++        if isinstance(node, CompValue) and node.name in (
++            "Builtin_EXISTS",
++            "Builtin_NOTEXISTS",
++        ):
++            exists_graphs.append(node["graph"])
++
++    rdflib.plugins.sparql.algebra.traverse(query.algebra, visitPost=find_exists)
++    assert len(exists_graphs) == 1
++
++    names: list[str] = []
++    triples: list[Any] = []
++
++    def collect(node: Any) -> None:
++        if isinstance(node, CompValue):
++            names.append(node.name)
++            if node.name == "BGP":
++                triples.extend(node.triples)
++
++    rdflib.plugins.sparql.algebra.traverse(exists_graphs[0], visitPost=collect)
++
++    assert "GroupGraphPatternSub" not in names
++    assert "TriplesBlock" not in names
++    assert triples == [(Variable("a"), URIRef("http://example.org/p"), Variable("v"))]
++
++
++@pytest.mark.parametrize(
++    "translate",
 +    [
 +        pytest.param(
-+            None,
-+            [
-+                {
-+                    "@id": str(EX.s),
-+                    "@type": [str(EX.C)],
-+                    str(RDF.type): [{"@value": "lit"}],
-+                }
-+            ],
-+            id="no-context",
++            lambda: translateQuery(
++                parseQuery(
++                    """
++                    SELECT * WHERE {
++                        ?a ?b ?c
++                        FILTER EXISTS { ?a ?b ?d FILTER NOT EXISTS { ?d ?b ?e } }
++                    }
++                    """
++                )
++            ),
++            id="nested-exists",
 +        ),
 +        pytest.param(
-+            {"@vocab": str(EX)},
-+            {
-+                "@context": {"@vocab": str(EX)},
-+                "@id": str(EX.s),
-+                "@type": "C",
-+                str(RDF.type): "lit",
-+            },
-+            id="vocab",
++            lambda: translateQuery(
++                parseQuery(
++                    """
++                    SELECT * WHERE {
++                        ?a ?b ?c
++                        FILTER EXISTS { SELECT ?a WHERE { ?a ?b ?d } }
++                    }
++                    """
++                )
++            ),
++            id="subquery-in-exists",
 +        ),
 +        pytest.param(
-+            {"@vocab": str(EX), "rdf": str(RDF)},
-+            {
-+                "@context": {"@vocab": str(EX), "rdf": str(RDF)},
-+                "@id": str(EX.s),
-+                "@type": "C",
-+                "rdf:type": "lit",
-+            },
-+            id="rdf-prefix",
++            lambda: rdflib.plugins.sparql.algebra.translateUpdate(
++                rdflib.plugins.sparql.parser.parseUpdate(
++                    """
++                    DELETE { ?a ?b ?c } WHERE {
++                        ?a ?b ?c FILTER NOT EXISTS { ?c ?b ?d }
++                    }
++                    """
++                )
++            ),
++            id="update",
 +        ),
 +    ],
 +)
-+def test_a_literal_type_is_written_under_rdf_type(context: Any, expected: Any) -> None:
-+    g = Graph()
-+    g.add((EX.s, RDF.type, Literal("lit")))
-+    g.add((EX.s, RDF.type, EX.C))
++def test_no_parse_tree_in_exists_graph_pattern(translate: Callable[[], Any]) -> None:
++    """No EXISTS in the algebra keeps the parse tree of its graph pattern."""
++    translated = translate()
++    tree = getattr(translated, "algebra", None)
++    names: list[str] = []
 +
-+    doc, g2 = _round_trip(g, context=context)
++    def collect(node: Any) -> None:
++        if isinstance(node, CompValue):
++            names.append(node.name)
 +
-+    assert doc == expected
-+    assert isomorphic(g, g2)
++    rdflib.plugins.sparql.algebra.traverse(tree, visitPost=collect)
 +
-+
-+def test_a_blank_node_type_is_written_as_an_identifier() -> None:
-+    g = Graph()
-+    t = BNode()
-+    g.add((EX.s, RDF.type, t))
-+    g.add((t, EX.p, Literal("x")))
-+
-+    doc, g2 = _round_trip(g)
-+
-+    assert doc == [
-+        {"@id": str(EX.s), "@type": [t.n3()]},
-+        {"@id": t.n3(), str(EX.p): [{"@value": "x"}]},
-+    ]
-+    assert isomorphic(g, g2)
++    assert names.count("Builtin_EXISTS") + names.count("Builtin_NOTEXISTS") >= 1
++    assert "GroupGraphPatternSub" not in names
++    assert "TriplesBlock" not in names
++    assert "SubSelect" not in names
 +
 +
-+def test_an_undescribed_blank_node_type_adds_no_node() -> None:
-+    g = Graph()
-+    t = BNode()
-+    g.add((EX.s, RDF.type, t))
-+
-+    doc, g2 = _round_trip(g)
-+
-+    assert doc == [{"@id": str(EX.s), "@type": [t.n3()]}]
-+    assert isomorphic(g, g2)
-+
-+
-+def test_use_rdf_type_writes_every_type_under_rdf_type() -> None:
-+    g = Graph()
-+    g.add((EX.s, RDF.type, Literal("lit")))
-+    g.add((EX.s, RDF.type, EX.C))
-+
-+    doc, g2 = _round_trip(g, use_rdf_type=True)
-+
-+    assert "@type" not in doc[0]
-+    assert sorted(map(json.dumps, doc[0][str(RDF.type)])) == sorted(
-+        map(json.dumps, [{"@value": "lit"}, {"@id": str(EX.C)}])
-+    )
-+    assert isomorphic(g, g2)
-```
-
----
-
-### Incident Patch 2: `9c10aa39` (2026-12-08)
-**Commit Message**: fix: keep the deprecated getQName name, and document the Turtle serializer changes (#3753)
-
-* fix: keep the deprecated getQName name on the Turtle and N3 serializers
-
-RDFLib 7 deprecated TurtleSerializer.getQName,
-LongTurtleSerializer.getQName and N3Serializer.getQName in favour of
-get_pname: each warns and delegates. The rename of the serializers'
-methods to snake_case renamed these shims to get_q_name as well, so
-code written for RDFLib 7 that calls getQName gets AttributeError
-instead of the deprecation warning, and no RDFLib release ever had
-get_q_name. TurtleSerializer's shim even warned about getQName under
-the new name.
-
-Name the shims getQName again on TurtleSerializer, OrigTurtleSerializer
-and N3Serializer, each warning with its own class name.
-test_deprecation_notice called get_q_name, so it could not notice; it
-now calls getQName on all three, and fails without the change.
-
-Fixes ASCS-eV/rdflib#49.
-
-Signed-off-by: jdsika <[REDACTED_EMAIL]>
-
-* docs: describe the Turtle serializer changes in the 7 to 8 upgrade guide
-
-format="turtle" now selects the serializer RDFLib 7 called longturtle,
-and origturtle keeps the RDFLib 7 layout; TriG uses the new layout and
-N3 the previous 
-
-**File**: `docs/upgrade7to8.md` (modified, +45/-0)
-```diff
-@@ -138,3 +138,48 @@ type. JSON-LD compaction, as in pyld, chooses the same.
- In SPARQL, `STRLANG` accepts an `xsd:string` literal. The W3C tests
- `strlang03-rdf11`, `distinct-2` and `distinct-9`, which were updated for
- RDF 1.1, pass.
-+
-+## Turtle serialization
-+
-+`format="turtle"`, and its aliases `ttl` and `text/turtle`, now select the
-+serializer RDFLib 7 called `longturtle`. It writes `PREFIX` rather than
-+`@prefix`, and prefers new lines to compactness, so that changes to a file
-+show as small diffs. `longturtle` remains a name for it. The RDFLib 7 layout is
-+available as `origturtle`. TriG output uses the new layout; N3 output keeps the
-+previous one.
-+
-+[`TurtleSerializer`][rdflib.plugins.serializers.turtle.TurtleSerializer] is now
-+that serializer, and the RDFLib 7 `TurtleSerializer` is
-+[`OrigTurtleSerializer`][rdflib.plugins.serializers.origturtle.OrigTurtleSerializer].
-+The module `rdflib.plugins.serializers.longturtle` is removed. A subclass that
-+relies on the RDFLib 7 layout or its methods should extend
-+`OrigTurtleSerializer`.
-+
-+The methods and attributes of `OrigTurtleSerializer`, `N3Serializer`,
-+`TrigSerializer` and their base `RecursiveSerializer` now have snake_case
-+names. A subclass that overrides a method or attribute under its old name is
-+no longer used, and nothing reports it, so rename such overrides:
-+
-+| RDFLib 7 | RDFLib 8 |
-+| --- | --- |
-+| `addNamespace` | `add_namespace` |
-+| `buildPredicateHash` | `build_predicate_hash` |
-+| `checkSubject` | `check_subject` |
-+| `doList` | `do_list` |
-+| `endDocument` | `end_document` |
-+| `indentString` | `indent_string` |
-+| `isDone` | `is_done` |
-+| `isValidList` | `is_valid_list` |
-+| `maxDepth` | `max_depth` |
-+| `objectList` | `object_list` |
-+| `orderSubjects` | `order_subjects` |
-+| `predicateList` | `predicate_list` |
-+| `predicateOrder` | `predicate_order` |
-+| `preprocessTriple` | `preprocess_triple` |
-+| `sortProperties` | `sort_properties` |
-+| `startDocument` | `start_document` |
-+| `subjectDone` | `subject_done` |
-+| `topClasses` | `top_classes` |
-+
-+`getQName` keeps its name. It was already deprecated in RDFLib 7 and still
-+warns; use `get_pname` instead.
-```
-
-**File**: `rdflib/plugins/serializers/n3.py` (modified, +2/-2)
-```diff
-@@ -58,9 +58,9 @@ def get_pname(self, uri, gen_prefix=True):
-             qname = super(N3Serializer, self).get_pname(uri, gen_prefix)
-         return qname
- 
--    def get_q_name(self, uri, gen_prefix=True):
-+    def getQName(self, uri, gen_prefix=True):  # noqa: N802
-         warnings.warn(
--            "N3Serializer.get_q_name is deprecated, use N3Serializer.get_pname instead.",
-+            "N3Serializer.getQName is deprecated, use N3Serializer.get_pname instead.",
-             DeprecationWarning,
-             stacklevel=2,
-         )
-```
-
-**File**: `rdflib/plugins/serializers/origturtle.py` (modified, +4/-2)
-```diff
-@@ -345,9 +345,11 @@ def get_pname(self, uri: Node, gen_prefix: bool = True) -> Optional[str]:
- 
-         return "%s:%s" % (prefix, local)
- 
--    def get_q_name(self, uri: Node, gen_prefix: bool = True) -> Optional[str]:
-+    def getQName(  # noqa: N802
-+        self, uri: Node, gen_prefix: bool = True
-+    ) -> Optional[str]:
-         warnings.warn(
--            "TurtleSerializer.get_q_name is deprecated, use TurtleSerializer.get_pname instead.",
-+            "OrigTurtleSerializer.getQName is deprecated, use OrigTurtleSerializer.get_pname instead.",
-             DeprecationWarning,
-             stacklevel=2,
-         )
-```
-
-**File**: `rdflib/plugins/serializers/turtle.py` (modified, +1/-1)
-```diff
-@@ -194,7 +194,7 @@ def get_pname(self, uri, gen_prefix=True):
- 
-         return "%s:%s" % (prefix, local)
- 
--    def get_q_name(self, uri, gen_prefix=True):
-+    def getQName(self, uri, gen_prefix=True):
-         warnings.warn(
-             "TurtleSerializer.getQName is deprecated, use TurtleSerializer.get_pname instead.",
-             DeprecationWarning,
-```
-
-**File**: `test/test_deprecation_notice.py` (modified, +9/-3)
-```diff
-@@ -3,6 +3,7 @@
- from rdflib import Dataset, Graph, Namespace, URIRef
- from rdflib.plugins.serializers.n3 import N3Serializer
- from rdflib.plugins.serializers.origturtle import OrigTurtleSerializer
-+from rdflib.plugins.serializers.turtle import TurtleSerializer
- 
- 
- def test_dataset_contexts_method():
-@@ -42,26 +43,31 @@ def test_dataset_identifier_property():
- @pytest.mark.parametrize(
-     ("serializer_cls", "warning_message"),
-     [
-+        (
-+            TurtleSerializer,
-+            "TurtleSerializer.getQName is deprecated, use TurtleSerializer.get_pname instead.",
++@pytest.mark.parametrize(
++    "query, expected",
++    [
++        pytest.param(
++            """
++            SELECT ?a WHERE {
++                ?a :p ?x
++                FILTER EXISTS { ?a :p ?v . { ?b :q ?w FILTER(!bound(?v)) } }
++            }
++            """,
++            [{Variable("a"): EGDC.a}],
++            id="filter-in-group-in-exists",
 +        ),
-         (
-             OrigTurtleSerializer,
--            "TurtleSerializer.get_q_name is deprecated, use TurtleSerializer.get_pname instead.",
-+            "OrigTurtleSerializer.getQName is deprecated, use OrigTurtleSerializer.get_pname instead.",
-         ),
-         (
-             N3Serializer,
--            "N3Serializer.get_q_name is deprecated, use N3Serializer.get_pname instead.",
-+            "N3Serializer.getQName is deprecated, use N3Serializer.get_pname instead.",
-         ),
-     ],
- )
- def test_serializer_getqname_method(
-     serializer_cls,
-     warning_message: str,
- ):
-+    """The deprecated name still works, so code written for RDFLib 7 gets a warning."""
-     graph = Graph()
-     ex = Namespace("http://example.org/")
-     graph.bind("ex", ex)
-     serializer = serializer_cls(graph)
++        pytest.param(
++            """
++            SELECT * WHERE {
++                ?a :p ?x
++                BIND(EXISTS { SELECT ?z WHERE { ?a ?y ?z } } AS ?e)
++            }
++            """,
++            [
++                {
++                    Variable("a"): EGDC.a,
++                    Variable("x"): EGDC.v,
++                    Variable("e"): Literal(True),
++                }
++            ],
++            id="select-star-with-subquery-in-exists",
++        ),
++    ],
++)
++def test_exists_graph_pattern_evaluation(
++    query: str, expected: list[dict[Variable, Any]]
++) -> None:
++    """Keeping the EXISTS graph pattern in the algebra does not change how it
++    is evaluated, or which variables SELECT * projects."""
++    graph = Graph()
++    graph.parse(
++        format="turtle",
++        data=f"""
++        PREFIX : <{EGDC}>
++        :a :p :v .
++        :b :q :w .
++        """,
++    )
++    result = graph.query(f"PREFIX : <{EGDC}> {qu
+```
+
+**File**: `test/test_sparql/test_translate_algebra.py` (modified, +25/-0)
+```diff
+@@ -1144,6 +1144,31 @@ def test_sparql_blank_node_comma():
+     assert s_count == 2, f"Found ?s as subject {s_count} times, expected 2"
  
-     with pytest.warns(DeprecationWarning, match=warning_message):
--        qname = serializer.get_q_name(URIRef("http://example.org/value"))
-+        qname = serializer.getQName(URIRef("http://example.org/value"))
  
-     assert qname == "ex:value"
++@pytest.mark.parametrize(
++    "query",
++    [
++        "SELECT * WHERE { ?x ?y ?z FILTER EXISTS"
++        " { SERVICE <http://example.org/sparql> { FILTER EXISTS { ?s ?p ?o } } } }",
++        "SELECT * WHERE { ?x ?y ?z BIND(EXISTS"
++        " { SERVICE <http://example.org/sparql> { ?a ?b ?c FILTER NOT EXISTS { ?a ?p ?o } } }"
++        " AS ?e) }",
++        "SELECT * WHERE { ?x ?y ?z FILTER EXISTS"
++        " { SERVICE <http://example.org/sparql> { ?a ?b ?c"
++        " FILTER EXISTS { SELECT ?a WHERE { ?a ?p ?o } } } } }",
++    ],
++)
++def test_exists_in_service_in_exists_keeps_its_pattern(query: str) -> None:
++    """An EXISTS in a SERVICE body inside another EXISTS keeps its graph
++    pattern when translated back to a query."""
++    translated = translateAlgebra(algebra.translateQuery(parser.parseQuery(query)))
++    assert "EXISTS {}" not in translated
++    assert "?a ?p ?o" in translated or "?s ?p ?o" in translated
++    assert (
++        translateAlgebra(algebra.translateQuery(parser.parseQuery(translated)))
++        == translated
++    )
++
++
+ def test_blank_node_before_triple_separator() -> None:
+     """A blank node at the end of a triple is separated from the "." that
+     ends the triple, so that its label does not run on into the next triple:
 ```
 
 ---
 
-### Incident Patch 3: `27a3ecc9` (2026-12-10)
-**Commit Message**: fix: bound HTTP requests with timeouts (#3839)
+### Incident Patch 3: `12190202` (2026-12-19)
+**Commit Message**: build(deps): bump lxml from 6.1.3 to 6.2.1 (#3826)
 
-* fix: bound HTTP requests with timeouts
+Bumps [lxml](https://github.com/lxml/lxml) from 6.1.3 to 6.2.1.
+- [Release notes](https://github.com/lxml/lxml/releases)
+- [Changelog](https://github.com/lxml/lxml/blob/master/CHANGES.txt)
+- [Commits](https://github.com/lxml/lxml/compare/lxml-6.1.3...lxml-6.2.1)
 
-* build: upgrade devcontainer and Fuseki
+---
+updated-dependencies:
+- dependency-name: lxml
+  dependency-version: 6.2.1
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+...
 
-Use Ubuntu 26.04 LTS with OpenJDK 21 and install Python development tools in an isolated environment. Pin Apache Jena Fuseki 6.3.0 to its published SHA-512 checksum.
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-* fix: make Fuseki downloads compatible with older curl
-
-* fix: respect configured process socket timeouts
-
-* test: preserve existing fixtures on download timeouts
-
-* docs: describe the SPARQL timeout in Google style
-
-* refactor: share the HTTP timeout fallback
-
-* test: bound Docker image builds and pulls
-
-* fix: scope the default network timeout to tests
-
-* fix: preserve transport timeouts from SPARQL GET queries
-
-* fix: verify Fuseki downloads before publishing to the cache
-
-* test: make the Docker timeout check portable across Python versions
-
-**File**: `Dockerfile.devcontainer` (modified, +7/-7)
+**File**: `uv.lock` (modified, +128/-128)
 ```diff
-@@ -1,4 +1,4 @@
--FROM mcr.microsoft.com/vscode/devcontainers/base:ubuntu-22.04
-+FROM mcr.microsoft.com/devcontainers/base:ubuntu26.04
+@@ -590,134 +590,134 @@ wheels = [
  
- ENV DEBIAN_FRONTEND="noninteractive" TZ="Etc/UTC"
- 
-@@ -21,7 +21,7 @@ RUN \
- 
- RUN \
-     apt-get install -y --no-install-recommends \
--        default-jre-headless \
-+        openjdk-21-jre-headless \
-         && \
-     true
- 
-@@ -41,12 +41,12 @@ RUN \
- 
- RUN sh -c "$(curl --location https://taskfile.dev/install.sh)" -- -d -b /usr/local/bin
- 
--RUN \
--    python -m pip install --upgrade \
-+RUN python3 -m venv /opt/rdflib-tools && \
-+    /opt/rdflib-tools/bin/python -m pip install --upgrade \
-         uv \
-         tox \
--        pre-commit \
--        && \
--    true
-+        pre-commit && \
-+    ln -s /opt/rdflib-tools/bin/uv /opt/rdflib-tools/bin/tox \
-+        /opt/rdflib-tools/bin/pre-commit /usr/local/bin/
- 
- RUN git config --system --add safe.directory /srv/workspace
-```
-
-**File**: `MANIFEST.in` (modified, +1/-0)
-```diff
-@@ -2,6 +2,7 @@ include CHANGELOG.md
- include LICENSE
- include README.md
- include CONTRIBUTORS
-+include conftest.py
- include ez_setup.py
- include skiptests.list
- recursive-include rdflib *.py
-```
-
-**File**: `conftest.py` (added, +57/-0)
-```diff
-@@ -0,0 +1,57 @@
-+"""Network test configuration shared by the test suite and library doctests."""
-+
-+import socket
-+from collections.abc import Collection, Iterable, Iterator
-+from pathlib import Path
-+
-+import pytest
-+
-+
-+@pytest.fixture
-+def network_timeout() -> Iterator[None]:
-+    previous = socket.getdefaulttimeout()
-+    socket.setdefaulttimeout(30)
-+    try:
-+        yield
-+    finally:
-+        socket.setdefaulttimeout(previous)
-+
-+
-+@pytest.fixture(autouse=True)
-+def webtest_timeout(request: pytest.FixtureRequest) -> None:
-+    if request.node.get_closest_marker("webtest") or {
-+        "function_httpmock",
-+        "function_httpmocks",
-+        "http_file_server",
-+    }.intersection(request.fixturenames):
-+        request.getfixturevalue("network_timeout")
-+
-+
-+EXTRA_MARKERS: dict[tuple[str | None, str], Collection[pytest.MarkDecorator | str]] = {
-+    ("rdflib/__init__.py", "rdflib"): [pytest.mark.webtest],
-+    ("rdflib/term.py", "rdflib.term.Literal.normalize"): [pytest.mark.webtest],
-+    ("rdflib/extras/infixowl.py", "rdflib.extras.infixowl"): [pytest.mark.webtest],
-+    (
-+        "rdflib/plugins/stores/sparqlstore.py",
-+        "rdflib.plugins.stores.sparqlstore.SPARQLStore",
-+    ): [pytest.mark.webtest],
-+}
-+
-+
-+PROJECT_ROOT = Path(__file__).parent
-+
-+
-+@pytest.hookimpl(tryfirst=True)
-+def pytest_collection_modifyitems(config: pytest.Config, items: Iterable[pytest.Item]):
-+    for item in items:
-+        parent_name = (
-+            Path(item.parent.module.__file__).relative_to(PROJECT_ROOT).as_posix()
-+            if item.parent is not None
-+            and isinstance(item.parent, pytest.Module)
-+            and item.parent.module is not None
-+            else None
-+        )
-+        if (parent_name, item.name) in EXTRA_MARKERS:
-+            extra_markers = EXTRA_MARKERS[(parent_name, item.name)]
-+            for extra_marker in extra_markers:
-+                item.add_marker(extra_marker)
-```
-
-**File**: `docs/security_considerations.md` (modified, +2/-0)
-```diff
-@@ -71,6 +71,8 @@ RDFLib also includes an example that shows how runtime audit hooks can be used t
- 
- RDFLib uses the `urllib.request.urlopen` for HTTP, HTTPS and other network access. This function will use a `urllib.request.OpenerDirector` installed with `urllib.request.install_opener` to open the URLs.
- 
-+When parsing from a URL or querying a SPARQL endpoint, RDFLib uses the process-wide socket timeout. By default Python sets no socket timeout. `SPARQLStore` and `SPARQLUpdateStore` accept a `timeout` keyword argument to override that value for queries and updates.
-+
- Users of RDFLib can install a custom URL opener that raises an exception when an attempt is made to access network resources that are not explicitly allowed.
- 
- RDFLib's test suite includes tests which verify that custom URL openers can be used to block access to network resources.
-```
-
-**File**: `examples/berkeleydb_example.py` (modified, +4/-2)
-```diff
-@@ -112,7 +112,9 @@ def example_2():
-     # gsq_vocabs = "https://api.github.com/repos/geological-survey-of-queensland/vocabularies/git/trees/master"
-     gsq_vocabs = "https://api.github.com/repos/geological-survey-of-queensland/vocabularies/git/trees/cd7244d39337c1f4ef164b1cf1ea1f540a7277db"
-     try:
--        res = urlopen(Request(gsq_vocabs, headers={"Accept": "application/json"}))
-+        res = urlopen(
-+            Request(gsq_vocabs, headers={"Accept": "application/json"}), timeout=30
-+        )
-     except HTTPError as e:
-         return e.code, str(e), None
- 
-@@ -123,7 +125,7 @@ def example_2():
-         # process the element in GitHub result if it's a Turtle file
-         if v["path"].endswith(".ttl"):
-             # for each file, call it by URL, decode it and parse it into the graph
--            r = urlopen(v["url"])
-+            r = urlopen(v["url"], timeout=30)
-             content = json.loads(r.read().decode())["content"]
-             g.parse(data=base64.b64decode(content).decode(), format="turtle")
-             print(len(g))
-```
-
-**File**: `examples/sparqlstore_example.py` (modified, +4/-1)
-```diff
-@@ -2,6 +2,7 @@
- Simple examples showing how to use the SPARQLStore
- """
- 
-+import socket
- import sys
- from urllib.request import urlopen
- 
-@@ -25,8 +26,10 @@
- HOST = "http://localhost:3030"
- 
- if __name__ == "__main__":
-+    socket.setdefaulttimeout(30)
-     try:
--        assert len(urlopen(HOST).read()) > 0
-+        with urlopen(HOST, timeout=5) as response:
-+            assert len(response.read()) > 0
-     except Exception:
-         print(f"{HOST} is unavailable.")
-         sys.exit(126)
-```
-
-**File**: `rdflib/parser.py` (modified, +1/-0)
-```diff
-@@ -591,6 +591,7 @@ def __init__(self, system_id: str | None = None, format: str | None = None):
-             for link in alts:
-                 full_link = urljoin(self.url, link)
-                 if full_link != self.url and full_link != system_id:
-+                    response.close()
-                     response = urlopen(Request(full_link))
-                     self.url = response.geturl()  # in case redirections took place
-                     break
-```
-
-**File**: `rdflib/plugins/stores/sparqlconnector.py` (modified, +23/-9)
-```diff
-@@ -3,11 +3,12 @@
- import base64
- import copy
- import logging
-+import socket
- from collections.abc import Mapping
- from contextvars import ContextVar
- from io import BytesIO
- from typing import TYPE_CHECKING, Any, Optional
--from urllib.error import HTTPError
-+from urllib.error import HTTPError, URLError
- from urllib.parse import urlencode, urlsplit, urlunsplit
- from urllib.request import Request, urlopen
- 
-@@ -51,10 +52,12 @@ def __init__(
-         auth: tuple[str, str] | None = None,
-         **kwargs,
-     ):
--        """
--        auth, if present, must be a tuple of (username, password) used for Basic Authentication
-+        """Initialize a connection to a SPARQL server.
- 
--        Any additional keyword arguments will be passed to to the request, and can be used to setup timeouts etc.
-+        Args:
-+            auth: A (username, password) tuple for HTTP Basic Authentication.
-+            **kwargs: Request options. Set ``timeout`` to the socket timeout in
-+                seconds. The default is the process-wide socket timeout.
-         """
-         self._method: str
-         self.returnFormat = returnFormat
-@@ -86,6 +89,9 @@ def method(self, method: str) -> None:
- 
-         self._method = method
- 
-+    def _request_timeout(self) -> float | None:
-+        return self.kwargs.get("timeout", socket.getdefaulttimeout())
-+
-     def query(
-         self,
-         query: str,
-@@ -119,6 +125,7 @@ def query(
-         headers = {"Accept": accept}
- 
-         args = copy.deepcopy(self.kwargs)
-+        timeout = self._request_timeout()
- 
-         # merge params/headers dicts
-         args.setdefault("params", {})
-@@ -131,8 +138,12 @@ def query(
-             args["params"].update(params)
-             url = _add_query_params(self.query_endpoint, args["params"])
-             try:
--                res = urlopen(Request(url, headers=args["headers"]))
--            except Exception as e:  # noqa: F841
-+                res = urlopen(Request(url, headers=args["headers"]), timeout=timeout)
-+            except TimeoutError:
-+                raise
-+            except Exception as e:
-+                if isinstance(e, URLError) and isinstance(e.reason, TimeoutError):
-+                    raise
-                 raise ValueError(
-                     "You did something wrong formulating either the URI or your SPARQL query"
-                 )
-@@ -146,7 +157,8 @@ def query(
-                         url,
-                         data=query.encode(),
-                         headers=args["headers"],
--                    )
-+                    ),
-+                    timeout=timeout,
-                 )
-             except HTTPError as e:
-                 # type error: Incompatible return value type (got "tuple[int, str, None]", expected "Result")
-@@ -160,7 +172,8 @@ def query(
-                         self.query_endpoint,
-                         data=urlencode(args["params"]).encode(),
-                         headers=args["headers"],
--                    )
-+                    ),
-+                    timeout=timeout,
-                 )
-             except HTTPError as e:
-                 # type error: Incompatible return value type (got "tuple[int, str, None]", expected "Result")
-@@ -202,7 +215,8 @@ def update(
- 
-         url = _add_query_params(self.update_endpoint, args["params"])
-         res = urlopen(  # noqa: F841
--            Request(url, data=query.encode(), headers=args["headers"])
-+            Request(url, data=query.encode(), headers=args["headers"]),
-+            timeout=self._request_timeout(),
-         )
- 
-     def response_mime_types(self) -> str:
+ [[package]]
+ name = "lxml"
+-version = "6.1.3"
+-source = { registry = "https://pypi.org/simple" }
+-sdist = { url = "https://files.pythonhosted.org/packages/23/ad/28ecd7cb894d172f3c9c80a075eeeb2017ac62e3632cee05a5f9493547eb/lxml-6.1.3.tar.gz", hash = "sha256:45222d94ddd511536f3b2f7d9deae3b2339b4ce0f075f1ca25703b07cad9dd21", size = 4211198, upload-time = "2026-09-02T14:48:02.287Z" }
+-wheels = [
+-    { url = "https://files.pythonhosted.org/packages/96/f1/95133bde7af7afb1f5ba6090b674d826b7a518318bba54bbbb633b27865a/lxml-6.1.3-cp311-cp311-macosx_10_9_universal2.whl", hash = "sha256:c66f858b82497173f73366795fc6ee8171620e75a338506d6b2e7bc16f5fca11", size = 8563141, upload-time = "2026-09-02T14:46:42.334Z" },
+-    { url = "https://files.pythonhosted.org/packages/80/54/5a79ee2181ac773ee13e48205411845feec69e1c3d097e985c1343171712/lxml-6.1.3-cp311-cp311-macosx_10_9_x86_64.whl", hash = "sha256:032a0a97eed428bd143c75a11118238546424ceb2fa311cca5f073aa44658dc4", size = 4613690, upload-time = "2026-09-02T14:46:45.253Z" },
+-    { url = "https://files.pythonhosted.org/packages/ab/29/8c24672f56807f119312f073f24204368574bd16b384ede861b5104b3a2b/lxml-6.1.3-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:4a579dfb9c835f8ab47f4b8ed33440cbc75b806b73297208e6ec2a33e903740b", size = 4935630, upload-time = "2026-09-02T14:46:48.071Z" },
+-    { url = "https://files.pythonhosted.org/packages/71/69/ce2436d854c848c19fc9287143991f3fc76b8b4e9a0dbba8452e51dff264/lxml-6.1.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:49fbc2682a9306135b7ec49e93f97f9c26689b9b7f96ed2742d8d6497e994d13", size = 5079033, upload-time = "2026-09-02T14:46:50.483Z" },
+-    { url = "https://files.pythonhosted.org/packages/91/ec/b66f66f6499ad800265d57540b51e6632e3232d3526f42f2f8fd4b14e0ea/lxml-6.1.3-cp311-cp311-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:ea2c01cdb16dc12156e455007c406dfaaece0c89aa4ba0e3b47586779f951d41", size = 5012298, upload-time = "2026-09-02T14:46:52.603Z" },
+-    { url = "https://files.pythonhosted.org/packages/94/2a/25d128872f4d51753542bfc3feb482c2ea7c8a2d6d81a0bc5c6a00779ed4/lxml-6.1.3-cp311-cp311-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:527195c188d7d0af748cd48d220ab8cdc5cb99be3d49ac4d9be7324d8abf9bc0", size = 5211431, upload-time = "2026-09-02T14:46:54.722Z" },
+-    { url = "https://files.pythonhosted.org/packages/75/b2/0a41bbef074a556110f84fafb6d8c2998293c7d3bfbe1ce74515bc65393b/lxml-6.1.3-cp311-cp311-manylinux_2_28_i686.whl", hash = "sha256:20384c2bbcbf87180c8c61eb60869699c1ec0cd09b62cfd13804022d860b0867", size = 5343417, upload-time = "2026-09-02T14:46:57.46Z" },
+-    { url = "https://files.pythonhosted.org/packages/7b/cd/16116c3f91791aeeeab1cbe6e7eb6e646f127be7b0158b262eb526a21a0c/lxml-6.1.3-cp311-cp311-manylinux_2_31_armv7l.whl", hash = "sha256:424aa5657141d306ba9ad1baab4b2c0a0719040075ee6c66aee9bb2dea2b5054", size = 4673219, upload-time = "2026-09-02T14:46:59.604Z" },
+-    { url = "https://files.pythonhosted.org/packages/dd/bb/4dff849f443ef70221676aec938bc41e8bae6430aa2ca13b041319e14b98/lxml-6.1.3-cp311-cp311-manylinux_2_38_riscv64.manylinux_2_39_riscv64.whl", hash = "sha256:4736e6c87e603146d8949d8501da621ad20c31015060d3fcf95ace2859f3e3e6", size = 5281246, upload-time = "2026-09-02T14:47:02.375Z" },
+-    { url = "https://files.pythonhosted.org/packages/9f/ac/4aa7dd059420bfd35278c7fe819e9d319ee36a0453b7bbde1907a7832d91/lxml-6.1.3-cp311-cp311-musllinux_1_2_aarch64.whl", hash = "sha256:6374e9e382e5a98c9c5e66d41b357b470da1c54bce30f17f9dc4bcc58436cc1c", size = 5055451, upload-time = "2026-09-02T14:47:05.883Z" },
+-    { url = "https://files.pythonhosted.org/packages/de/44/20d90cf6f4234de9cd9eeb4f519419885fdb087fa80d073c7b57be342021/lxml-6.1.3-cp311-cp311-musllinux_1_2_armv7l.whl", hash = "sha256:22eec57e26c418cde02c051ce9914a365e52a7f135a565c6f0480242aeebab48", size = 4722694, upload-time = "2026-09-02T14:47:08.461Z" },
+-    { url = "https://files.pythonhosted.org/packages/f0/0e/6bee12325e53dd6613fe1e107def07583b6182ade03e94bfef8976622e44/lxml-6.1.3-cp311-cp311-musllinux_1_2_riscv64.whl", hash = "sha256:8753b8d51dbc86fd335ee31fcf7f3658e9f5c016d4edfb23f76ad295f4b8c9d0", size = 5269179, upload-time = "2026-09-02T14:47:10.647Z" },
+-    { url = "https://files.pythonhosted.org/packages/e4/5d/54d269ce5cd0787c0424d9cef449ee794d4097725d13dd2acd6181c44e9c/lxml-6.1.3-cp311-cp311-musllinux_1_2_x86_64.whl", hash = "sha256:207dfc3d47cf0e575e643bbc140dacc8863b39abaa1e5307cd64c7f2365b8a12", size = 5235559, upload-time = "2026-09-02T14:47:13.932Z" },
+-    { url = "https://files.pythonhosted.org/packages/e4/f7/5a3095f187f1bec293591616a1677781acc265c5b313c009f8a19c471a09/lxml-6.1.3-cp311-cp311-win32.whl", hash = "sha256:18293f8a8d8b6a8e71ef37706b659e3846a4261232158167b1ddf35f6994f633", size = 3600377, upload-time = "2026-09-02T14:47:15.957Z" },
+-    { url = "https://files.pythonhosted.org/packages/45/5a/15531a0d307c96282fe8
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3854** (2026-12-11): docs(agents): fix test commands, EARL handling, and PR search (@edmondchuc)
-- **PR #3850** (2026-12-10): ci: smoke-test base and Jelly wheel installations (@edmondchuc)
-- **PR #3849** (2026-12-10): test(ntriples): require parser errors for negative syntax cases (@edmondchuc)
-- **PR #3848** (2026-12-10): docs(agents): guide regression testing and PR verification (@edmondchuc)
-- **PR #3842** (2026-12-10): docs(agents): require Conventional Commits (@edmondchuc)
-- **PR #3841** (2026-12-10): Mark RDF4J blank-node deletion tests as container tests (@edmondchuc)
+- **PR #3902** (2026-12-20): docs: guide contributors through regression checks and PR scope (@edmondchuc)
+- **PR #3893** (closed): fix(hext): emit default-graph triples once for a Dataset (@alxtikhonov)
+- **PR #3892** (2026-12-21): fix: serialize default graph triples once in Hextuples (@alanasung)
+- **PR #3890** (2026-12-21): fix(n3): raise BadSyntax for a trailing backslash or collection opener (@loaff123)
+- **PR #3885** (2026-12-19): ci: validate five Python versions on one macOS runner with parallel tox (@edmondchuc)
+- **PR #3884** (2026-12-19): ci: avoid restarting validation on pull request edits (@edmondchuc)
 
 ---
 
@@ -2423,43 +2328,32 @@ Use Ubuntu 26.04 LTS with OpenJDK 21 and install Python development tools in an 
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. write only IRIs and blank node identifiers as JSON-LD @type values
+## X. use the N-Triples surrogate escape handler when serializing
 
 **RULE**:
-When implementing operations in `rdflib/plugins/serializers/jsonld.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RDFLib/rdflib. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `rdflib/plugins/serializers/nquads.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RDFLib/rdflib. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `889a75bf`: write only IRIs and blank node identifiers as JSON-LD @type values. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c7514a9b`: use the N-Triples surrogate escape handler when serializing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `rdflib/plugins/serializers/jsonld.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `rdflib/plugins/serializers/nquads.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-            # Only an IRI or a blank node identifier can be a value of "@type"
-            # (section 8.4.2, step 5.7.5); a literal stays under rdf:type.
-            if (
-                not term
-                and p == RDF.type
-                and not self.use_rdf_type
-                and isinstance(o, (URIRef, BNode))
-            ):
-                node = context.to_symbol(o) if isinstance(o, URIRef) else o.n3()
-        elif isinstance(o, BNode) and not (term and LIST in term.container):
-            # Coercion and "@type" emit only the reference; preserve its
-            # description too.
+                        _nq_row(triple, context.identifier).encode(
+                            encoding, "_rdflib_nt_escape"
+                        )
+                stream.write(_nt_row(triple).encode(encoding, "_rdflib_nt_escape"))
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-            if not term and p == RDF.type and not self.use_rdf_type:
-                if isinstance(o, URIRef):
-                    node = context.to_symbol(o)
-        elif isinstance(o, BNode) and term and LIST not in term.container:
-            # Coercion emits only the reference; preserve its description too.
+                        _nq_row(triple, context.identifier).encode(encoding, "replace")
+                stream.write(_nt_row(triple).encode(encoding, "replace"))
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `889a75bf` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c7514a9b` are properly handled with clean fallback behavior.

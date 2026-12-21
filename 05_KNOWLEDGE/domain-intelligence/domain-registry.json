@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-21T12:47:46.176Z",
+  "last_updated": "2026-12-21T13:00:26.210Z",
   "total_records": 4565,
   "domains": {
     "A": {
@@ -21554,8 +21554,8 @@
       "title": "Technical Construction Intelligence: metalbear-co/mirrord Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-metalbear-co-mirrord-technical-construction-intelligence-metalbear-co-mirrord-co.md",
       "repository": "metalbear-co/mirrord",
-      "content_hash": "66b47af3750d131f203aa490aee97f5a9dcdbc11428e00e346c6627fdee1bc77",
-      "created_at": "2026-12-19T20:29:32.960Z"
+      "content_hash": "5483690da880fd65a03645626481321334195cb69c718c8d762e2b577ffc8dab",
+      "created_at": "2026-12-21T13:00:06.151Z"
     },
     "domain_intelligence-technical-construction-intelligence-run-llama-llama_index-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-run-llama-llama_index-core-invariants",
@@ -21581,8 +21581,8 @@
       "title": "Technical Construction Intelligence: metalbear-co-mirrord-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-metalbear-co-mirrord-learnings-technical-construction-intelligence-metalbear-co-.md",
       "repository": "metalbear-co-mirrord-learnings",
-      "content_hash": "c45b46e4fa7ea1916fd8b69ecafcf3a51da93d6cc57b499a0d2fe5248a4630e1",
-      "created_at": "2026-12-19T20:29:53.600Z"
+      "content_hash": "c08d1e47062d823f6d4e6803823f0c23448210cdbad8ae4ac70396ac90278d38",
+      "created_at": "2026-12-21T13:00:16.375Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-",
@@ -36400,8 +36400,8 @@
       "title": "Technical Construction Intelligence: TableProApp/TablePro Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tableproapp-tablepro-technical-construction-intelligence-tableproapp-tablepro-co.md",
       "repository": "TableProApp/TablePro",
-      "content_hash": "fb379ef7baf133f8c23ff60fa8fc4963cd2a22f96b79da5ba636782ed678b43f",
-      "created_at": "2026-12-18T00:50:27.698Z"
+      "content_hash": "6326e3b6ac51cf52284c8a5068eb420298b20d802fcaab6c4e90f61e7d541b30",
+      "created_at": "2026-12-21T13:00:11.446Z"
     },
     "domain_intelligence-technical-construction-intelligence-rtk-ai-rtk-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-rtk-ai-rtk-core-invariants",
@@ -36461,8 +36461,8 @@
       "title": "Technical Construction Intelligence: tableproapp-tablepro-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tableproapp-tablepro-learnings-technical-construction-intelligence-tableproapp-t.md",
       "repository": "tableproapp-tablepro-learnings",
-      "content_hash": "1bf2e1bc12520bca73650ae52d5afe695c89da7ba57df7b6487842dbb042ed91",
-      "created_at": "2026-12-18T00:50:36.960Z"
+      "content_hash": "c0ccf69facc45da93d9823257b415a12a58c1af465188251b10b19ec9952601a",
+      "created_at": "2026-12-21T13:00:26.210Z"
     },
     "DOM-D-9D38D4A5": {
       "record_id": "DOM-D-9D38D4A5",
@@ -45223,8 +45223,8 @@
       "title": "Technical Construction Intelligence: RDFLib/rdflib Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rdflib-rdflib-technical-construction-intelligence-rdflib-rdflib-core-invariants.md",
       "repository": "RDFLib/rdflib",
-      "content_hash": "80f0221f92ae1231eacaeb481c6bb5d51a5d6a4870e9352e92be186ee40dcff2",
-      "created_at": "2026-12-15T18:12:01.234Z"
+      "content_hash": "87327e3769b057cefaacfee99d1c2dc3a72ebf24cc6accdcb168051a0394d985",
+      "created_at": "2026-12-21T13:00:08.106Z"
     },
     "domain_intelligence-technical-construction-intelligence-rdflib-rdflib-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-rdflib-rdflib-learnings-core-invariants",
@@ -45232,8 +45232,8 @@
       "title": "Technical Construction Intelligence: rdflib-rdflib-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rdflib-rdflib-learnings-technical-construction-intelligence-rdflib-rdflib-learni.md",
       "repository": "rdflib-rdflib-learnings",
-      "content_hash": "29da608183cffc17cc4d44465adac7614796803cbc19da2eae36ad9f9d58a3b6",
-      "created_at": "2026-12-15T18:12:10.038Z"
+      "content_hash": "9859b9ae8c30a0346ccf2762481befbad6218813bbfbe41242c9ddc566694d77",
+      "created_at": "2026-12-21T13:00:24.323Z"
     },
     "DOM-D-BA194D6E": {
       "record_id": "DOM-D-BA194D6E",

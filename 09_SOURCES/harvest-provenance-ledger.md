@@ -20781,3 +20781,6 @@ Every entry in this ledger must capture:
 | `learn-dom-k-a00a6ccc` | `project://aio-libs-aiohttp` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aio-libs-aiohttp-learnings.md` | 2026-12-21T12:02:43.335Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `eb525848` | Multi-dimensional audit evidence | 2026-12-21T12:29:22.886Z |
 | `learn-github-falkordb-falkordb` | `https://github.com/FalkorDB/FalkorDB` | `83b23318` | Multi-dimensional audit evidence | 2026-12-21T12:31:00.970Z |
+| `learn-github-metalbear-co-mirrord` | `https://github.com/metalbear-co/mirrord` | `dd62fe75` | Multi-dimensional audit evidence | 2026-12-21T13:00:05.224Z |
+| `learn-github-rdflib-rdflib` | `https://github.com/RDFLib/rdflib` | `6786578f` | Multi-dimensional audit evidence | 2026-12-21T13:00:07.255Z |
+| `learn-github-tableproapp-tablepro` | `https://github.com/TableProApp/TablePro` | `9929fc96` | Multi-dimensional audit evidence | 2026-12-21T13:00:10.675Z |

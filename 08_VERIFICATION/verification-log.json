@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261219-IQYT",
-    "timestamp": "2026-12-19T01:24:51.077Z",
-    "repository": "siderolabs/talos",
-    "learningId": "learn-github-siderolabs-talos",
-    "contentHash": "520cae559506c0ee685cf36c3492aa415ae89a544796f75d1d631a81b5388b7b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-Z4I0",
-    "timestamp": "2026-12-19T01:37:35.112Z",
-    "repository": "Comfy-Org/Qwen-Image-2.1",
-    "learningId": "learn-huggingface-comfy-org-qwen-image-2-1",
-    "contentHash": "b5e7a29561bc5a4f67803b4d19a47fd8c341e1f248471da8c88fca88d0682fa5",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-ZBEW",
-    "timestamp": "2026-12-19T01:37:44.072Z",
-    "repository": "moby/buildkit",
-    "learningId": "learn-github-moby-buildkit",
-    "contentHash": "cc4b270819b4c6f15e0aee77e3b923b795ea1101b1729ed5aaae794d842894df",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261219-IJS3",
     "timestamp": "2026-12-19T01:52:41.379Z",
     "repository": "akhilaaa3/Jev-Omni",
@@ -7492,6 +7447,51 @@
     "contentHash": "5810ed64ee272e699d504d59517f9eb73fc6f506174b5939e8d8e069f917ef2b",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-8J4X",
+    "timestamp": "2026-12-21T13:00:05.217Z",
+    "repository": "metalbear-co/mirrord",
+    "learningId": "learn-github-metalbear-co-mirrord",
+    "contentHash": "542f887e427235deb152b428329c9a161e8ea7b68630ba75697e5ae1de1f2fed",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-8KPC",
+    "timestamp": "2026-12-21T13:00:07.248Z",
+    "repository": "RDFLib/rdflib",
+    "learningId": "learn-github-rdflib-rdflib",
+    "contentHash": "b6948126e2347d40c254e1e9eab13dba0431e40c9c202fd0ca400b440d138d15",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-8NCD",
+    "timestamp": "2026-12-21T13:00:10.669Z",
+    "repository": "TableProApp/TablePro",
+    "learningId": "learn-github-tableproapp-tablepro",
+    "contentHash": "0a564b5561b8f1e8a77e5bb3c479cc083d06819065882a685bd1d81cac68856c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

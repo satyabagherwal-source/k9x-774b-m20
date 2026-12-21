@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-21T12:31:00.981Z",
+  "last_updated": "2026-12-21T13:00:10.685Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4641,14 +4641,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-metalbear-co-mirrord",
-      "content_hash": "8e84a7d68ceb8f641b08220e1076124206aa0e8bf4b2bd75c3b09476cd040804",
-      "verified_at": "2026-12-19T20:29:32.025Z",
+      "content_hash": "542f887e427235deb152b428329c9a161e8ea7b68630ba75697e5ae1de1f2fed",
+      "verified_at": "2026-12-21T13:00:05.235Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T20:29:32.025Z"
+      "last_updated": "2026-12-21T13:00:05.235Z"
     },
     "openkruise/kruise": {
       "repository": "openkruise/kruise",
@@ -12096,14 +12096,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tableproapp-tablepro",
-      "content_hash": "e351e1cad58c74582b91e4fc39a63e34def16664f73945cb58f148d3d71f86f2",
-      "verified_at": "2026-12-18T00:50:27.023Z",
+      "content_hash": "0a564b5561b8f1e8a77e5bb3c479cc083d06819065882a685bd1d81cac68856c",
+      "verified_at": "2026-12-21T13:00:10.684Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T00:50:27.023Z"
+      "last_updated": "2026-12-21T13:00:10.684Z"
     },
     "twostraws/ControlRoom": {
       "repository": "twostraws/ControlRoom",
@@ -14646,14 +14646,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rdflib-rdflib",
-      "content_hash": "297ab2167b1b7966494a77a7dd7c237f10ce4d5b453fe16782202d112d4c2cb8",
-      "verified_at": "2026-12-15T18:12:00.577Z",
+      "content_hash": "b6948126e2347d40c254e1e9eab13dba0431e40c9c202fd0ca400b440d138d15",
+      "verified_at": "2026-12-21T13:00:07.269Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T18:12:00.577Z"
+      "last_updated": "2026-12-21T13:00:07.269Z"
     },
     "KartikLabhshetwar/better-shot": {
       "repository": "KartikLabhshetwar/better-shot",

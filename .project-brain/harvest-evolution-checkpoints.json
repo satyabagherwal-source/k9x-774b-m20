@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T12:47:47.088Z",
+  "last_updated": "2026-12-21T13:00:26.940Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-21T11:13:57.818Z",
@@ -428,7 +428,7 @@
       "staged_for_review": 1
     },
     "metalbear-co-mirrord-learnings.md": {
-      "processed_at": "2026-12-19T20:29:51.721Z",
+      "processed_at": "2026-12-21T13:00:15.005Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -778,7 +778,7 @@
       "staged_for_review": 1
     },
     "tableproapp-tablepro-learnings.md": {
-      "processed_at": "2026-12-18T00:50:35.776Z",
+      "processed_at": "2026-12-21T13:00:25.149Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3628,7 +3628,7 @@
       "staged_for_review": 0
     },
     "rdflib-rdflib-learnings.md": {
-      "processed_at": "2026-12-15T18:12:07.331Z",
+      "processed_at": "2026-12-21T13:00:17.133Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5163,7 +5163,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 12660,
+  "total_dossiers_evaluated": 12663,
   "total_canonical_promoted": 1131,
-  "total_staged_for_review": 9373
+  "total_staged_for_review": 9376
 }

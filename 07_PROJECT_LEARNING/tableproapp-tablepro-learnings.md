@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tableproapp-tablepro-learnings.md`  
 > **Source**: github ([https://github.com/TableProApp/TablePro](https://github.com/TableProApp/TablePro))  
-> **Source Version**: `3c7fc8ad`  
+> **Source Version**: `9929fc96`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T00:50:25.273Z  
+> **Timestamp**: 2026-12-21T13:00:08.759Z  
 > **Learning ID**: `learn-github-tableproapp-tablepro`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tableproapp-tablepro-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/TableProApp/TablePro](https://github.com/TableProApp/TablePro))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T00:50:25.267Z  
+> **Harvest Timestamp**: 2026-12-21T13:00:08.753Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Free, open-source native database client for macOS, Linux, iPhone and iPad.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6650 stars
+- **Stars / Engagement**: 6664 stars
 
 ---
 
@@ -1023,6 +1023,7 @@ struct sqlite3_api_routines {
 #include "sqlite3.h"
 
 int tablepro_sqlite3_set_extension_loading(sqlite3 *db, int enabled, int *isEnabled);
+int tablepro_sqlite3_set_defensive(sqlite3 *db, int enabled, int *isEnabled);
 
 #endif
 
@@ -1034,6 +1035,10 @@ int tablepro_sqlite3_set_extension_loading(sqlite3 *db, int enabled, int *isEnab
 
 int tablepro_sqlite3_set_extension_loading(sqlite3 *db, int enabled, int *isEnabled) {
     return sqlite3_db_config(db, SQLITE_DBCONFIG_ENABLE_LOAD_EXTENSION, enabled ? 1 : 0, isEnabled);
+}
+
+int tablepro_sqlite3_set_defensive(sqlite3 *db, int enabled, int *isEnabled) {
+    return sqlite3_db_config(db, SQLITE_DBCONFIG_DEFENSIVE, enabled, isEnabled);
 }
 
 ```
@@ -1796,11 +1801,11 @@ public enum MongoVocabulary {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5004** (2026-12-13): **Oracle 11.2.0.1 always fails with ORA-01017 (11.2.0.4 and other clients work)**
-  *Symptoms*: ### What happened?  Connecting to an Oracle 11g 11.2.0.1.0 server always fails with ORA-01017: invalid username/password; logon denied — on Test Connection and on connect.  The credentials are correct. Same host / port / service / password:  | Client | Result | |---|---| | Navicat Premium 16 | connects | | python-oracledb 26.2 thick (OCI 23.1) | connects → 11.2.0.1.0 | | python-oracledb thin | DPY-3010 (expected, 12.1+ baseline) | | TablePro | ORA-01017 |  Account: <account>, ACCOUNT_STATUS=OPEN, PASSWORD_VERSIONS="10G 11G".  On the wire (local TCP proxy, plaintext TNS, no network encryption) TablePro sends the complete 11g O5LOGON exchange: server AUTH_SESSKEY 48B + AUTH_VFR_DATA 10B, client AUTH_SESSKEY 48B + AUTH_PASSWORD 32B, SESSION_CLIENT_DRIVER_NAME="oracle-nio thn : 1.0.0". Same field set and sizes as the working OCI client. The server parses the whole request (it replies with SESSKEY/VFR_DATA and a final 22-byte packet), then rejects AUTH_PASSWORD.  So the 11g path is implemented; the verifier response is what 11.2.0.1 refuses.  Version matrix: 11.2.0.4 logs in fine (#4629) · 11.2.0.1 always ORA-01017.  Suggestion: if 11.2.0.1 is meant to be supported, revisit the AUTH_PASSWORD derivation for the pre-11.2.0.2 O5LOGON variant. If it is out of scope, fail explicitly ("Oracle 11.2.0.1 is not supported") instead of ORA-01017, which sends users hunting for a password that is correct.  Docs: README says 12.1+, plugin UI says "11.1 and later". They should agree.  ### Steps 
+- **Issue #5191** (2026-12-21): **Linux: resident peak test fails when other tests in the binary free memory**
+  *Symptoms*: Follow-up to #5189.  **What fails.** `conformance::resident_peak::tests::a_reset_peak_counts_only_what_came_after` (`core/crates/test-support/src/conformance/resident_peak.rs:77`) failed in the Flatpak Devel (x86_64) job of run 50731662354: `11210752 bytes for 24 MiB held`, under its 12 MiB bar. The test reads the process's resident peak while the other tests in the same binary allocate and free, so the growth it sees depends on what runs beside it.  **Fix.** Measure in a process of its own (a child process or a test binary with one test), or assert on a quantity the neighbouring tests cannot move, such as the peak staying below 96 MiB after the reset. 
 
-- **Issue #4933** (2026-12-09): **Pg Up and Pg Down don't work on the resultset table**
-  *Symptoms*: ### What happened?  Pressing Page Up or Page Down while focused on the table does nothing.  ### Steps to reproduce  Run a query Move to the result table Press page down  ### Expected behavior  _No response_  ### Database type  _No response_  ### Database server version  _No response_  ### TablePro version  every version  ### Platform  macOS  ### OS version & hardware  _No response_  ### Installed from (Linux)  _No response_  ### Debugging information (Linux)  ```text  ```  ### Screenshots / Logs  _No response_
+- **Issue #5185** (2026-12-21): **Windows: TerminalTests type into PowerShell before its prompt and time out on a slow runner**
+  *Symptoms*: Follow-up to #5159.  **What fails.** `TablePro.Interop.Tests.TerminalTests.ADragKeepsItsStartThroughAScroll` timed out after 30 s on Windows (x64) in run 50722921373: the screen held only the `PowerShell 7.6.11` banner, no prompt and none of the 40 lines the test typed. #5159 changes no terminal code.  **Where.** `windows/tests/TablePro.Interop.Tests/TerminalTests.cs:222`. `TerminalProbe.OpenShellAsync` returns once the session opens, and the test types at once, before PowerShell has drawn its prompt, so input sent while the shell starts can be lost on a slow runner.  **Fix.** Have the probe wait for the shell's first prompt before a test types, and use that in every `TerminalTests` case that types into a fresh shell. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1817,873 +1822,706 @@ public enum MongoVocabulary {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3c7fc8ad` (2026-12-17)
-**Commit Message**: fix(windows): fix ER diagram crash, query splitter drag and terminal focus (#5084)
+### Incident Patch 1: `1bdab9d3` (2026-12-20)
+**Commit Message**: fix: grade statements as each engine runs them, confine DuckDB files and enforce certificate checks
 
-**File**: `windows/changelog.d/5083.fixed.md` (added, +1/-0)
+- fix(sql): read quotes, numbers, comments and names as each engine lexes them
+- fix(core): lex numbers, quotes and names in the gate as each server does
+- fix(sql): classify external statements as each engine runs them
+- fix(core): read a lone ClickHouse dollar as its own token
+- test(sql): give the cut statement gate test a database its scope can hold
+- fix(sql): read function calls, fragments and raw filters as the engine lexes them
+- test(sql): send the external path only statements the gate lets through
+- ci: run the iOS suite when the outside-reach names change
+- fix(safe-mode): read Cypher by scalar as Neo4j lexes it and grade APOC routines
+- fix(safe-mode): tier Elasticsearch requests on the route and body the driver sends
+- fix(redis): grade index drops, module scripts and NUL command names as Redis runs them
+- fix(safe-mode): count turning off a DynamoDB stream or changing its key as destructive
+- fix(plugin-mssql): bracket-quote the database name db-lib switches to
+- docs(linux): name the Redis commands Safe Mode Off confirms
+- fix(core-ssh): refuse a percent sign in a ju
+
+**File**: `.github/workflows/ci-lint.yml` (modified, +4/-0)
 ```diff
-@@ -0,0 +1 @@
-+Fix ER diagram crash, query splitter drag and terminal focus below the prompt.
+@@ -185,6 +185,10 @@ jobs:
+       - name: Check PostgreSQL SQL calls built-ins through pg_catalog
+         run: python3 apple/scripts/ci/check-postgresql-qualified-calls.py
+ 
++      # A DuckDB file's macro answers for a built-in the drivers' own SQL calls by its bare name.
++      - name: Check the DuckDB drivers call built-ins through system.main
++        run: python3 scripts/ci/check-duckdb-qualified-calls.py
++
+       - name: Check the statement classifiers read words through the grammar's tokens
+         run: python3 apple/scripts/ci/check-classifier-text-matching.py
+ 
 ```
 
-**File**: `windows/src/TablePro.App/Strings/en-US/Resources.resw` (modified, +2/-2)
+**File**: `apple/Native/HanaBridge/internal/hana/tls.go` (modified, +4/-0)
 ```diff
-@@ -11998,7 +11998,7 @@ New fingerprint: {2}</value>
-   <data name="DiagramSurfaceNameSchema" xml:space="preserve">
-     <value>ER diagram of {0}</value>
-   </data>
--  <data name="DiagramCommands.AccessibleLabel" xml:space="preserve">
-+  <data name="DiagramCommands.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
-     <value>Diagram</value>
-   </data>
-   <data name="DiagramZoomOutButton.Label" xml:space="preserve">
-@@ -12037,7 +12037,7 @@ New fingerprint: {2}</value>
-   <data name="DiagramOutdatedRefresh.Content" xml:space="preserve">
-     <value>Refresh</value>
-   </data>
--  <data name="DiagramReadingProgress.AccessibleLabel" xml:space="preserve">
-+  <data name="DiagramReadingProgress.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
-     <value>Reading tables</value>
-   </data>
-   <data name="DiagramStopReadingButton.Content" xml:space="preserve">
+@@ -50,6 +50,10 @@ func buildTLSConfig(config connectionConfig, host string) (*tls.Config, *bridgeE
+ 	case tlsModePreferred, tlsModeRequired:
+ 		settings.InsecureSkipVerify = true
+ 	case tlsModeVerifyCA:
++		// A nil pool means the system roots, and this mode checks no name: any public certificate would pass.
++		if roots == nil {
++			return nil, configurationError("caCertificate")
++		}
+ 		settings.InsecureSkipVerify = true
+ 		settings.VerifyConnection = peerChainVerifier(roots, "")
+ 	case tlsModeVerifyIdentity:
 ```
 
-**File**: `windows/src/TablePro.App/Views/QueryTabView.xaml` (modified, +54/-48)
+**File**: `apple/Native/HanaBridge/internal/hana/tls_test.go` (added, +29/-0)
 ```diff
-@@ -44,7 +44,6 @@
-             <RowDefinition Height="Auto" />
-             <RowDefinition Height="*" MinHeight="96" />
-             <RowDefinition Height="Auto" />
--            <RowDefinition Height="Auto" />
-             <RowDefinition Height="*" MinHeight="96" />
-         </Grid.RowDefinitions>
- 
-@@ -115,57 +114,64 @@
- 
-         <editor:SqlEditor x:Name="SqlText" Grid.Row="1" AutomationProperties.AutomationId="SqlEditor" />
- 
--        <StackPanel Grid.Row="2">
--            <InfoBar
--                x:Name="FileBar"
--                Margin="8,8,8,0"
--                AutomationProperties.AutomationId="FileChangedBar"
--                CloseButtonClick="OnFileBarClosed"
--                IsOpen="False"
--                Severity="Warning">
--                <InfoBar.ActionButton>
--                    <Button x:Name="FileBarButton" AutomationProperties.AutomationId="FileBarButton" Click="OnFileBarAction" />
--                </InfoBar.ActionButton>
--            </InfoBar>
--
--            <!-- The app ended without a close while this tab held a transaction, which the server then rolled back. -->
--            <InfoBar
--                x:Name="RolledBackBar"
--                Margin="8,8,8,0"
--                AutomationProperties.AutomationId="RolledBackBar"
--                Closed="OnRolledBackBarClosed"
--                IsOpen="False"
--                Severity="Warning"
--                Visibility="Collapsed" />
--
--            <!-- The transaction lives on this tab's own connection, so its bar and its end are here. -->
--            <InfoBar
--                x:Name="TransactionBar"
--                Margin="8,8,8,0"
--                AutomationProperties.AutomationId="TransactionBar"
--                IsClosable="False"
--                IsOpen="False">
--                <InfoBar.Content>
--                    <StackPanel Margin="0,0,0,12" Orientation="Horizontal" Spacing="8">
--                        <Button
--                            x:Uid="CommitButton"
--                            x:Name="CommitButton"
--                            AutomationProperties.AutomationId="CommitButton"
--                            Click="OnCommit"
--                            Style="{StaticResource AccentButtonStyle}" />
--                        <Button x:Uid="RollBackButton" x:Name="RollBackButton" AutomationProperties.AutomationId="RollBackButton" Click="OnRollBack" />
--                    </StackPanel>
--                </InfoBar.Content>
--            </InfoBar>
--        </StackPanel>
--
-         <toolkit:GridSplitter
--            Grid.Row="3"
-+            Grid.Row="2"
-             Height="8"
-             HorizontalAlignment="Stretch"
--            ResizeBehavior="BasedOnAlignment"
-+            ResizeBehavior="PreviousAndNext"
-             ResizeDirection="Rows" />
- 
--        <local:ResultsPane x:Name="Results" Grid.Row="4" />
-+        <Grid Grid.Row="3">
-+            <Grid.RowDefinitions>
-+                <RowDefinition Height="Auto" />
-+                <RowDefinition Height="*" />
-+            </Grid.RowDefinitions>
+@@ -0,0 +1,29 @@
++package hana
 +
-+            <StackPanel>
-+                <InfoBar
-+                    x:Name="FileBar"
-+                    Margin="8,8,8,0"
-+                    AutomationProperties.AutomationId="FileChangedBar"
-+                    CloseButtonClick="OnFileBarClosed"
-+                    IsOpen="False"
-+                    Severity="Warning">
-+                    <InfoBar.ActionButton>
-+                        <Button x:Name="FileBarButton" AutomationProperties.AutomationId="FileBarButton" Click="OnFileBarAction" />
-+                    </InfoBar.ActionButton>
-+                </InfoBar>
++import "testing"
 +
-+                <!-- The app ended without a close while this tab held a transaction, which the server then rolled back. -->
-+                <InfoBar
-+                    x:Name="RolledBackBar"
-+                    Margin="8,8,8,0"
-+                    AutomationProperties.AutomationId="RolledBackBar"
-+                    Closed="OnRolledBackBarClosed"
-+                    IsOpen="False"
-+                    Severity="Warning"
-+                    Visibility="Collapsed" />
++func TestVerifyCAWithoutCACertificateIsRefused(t *testing.T) {
++	for _, path := range []string{"", "   "} {
++		config := connectionConfig{
++			Host: "hana.corp.example", Port: 443, Username: "SYSTEM", TLSMode: tlsModeVerifyCA, CACertificatePath: path,
++		}
++		settings, failure := buildTLSConfig(config, config.hostName())
++		if failure == nil || settings != nil {
++			t.Fatalf("Verify CA with CA path %q was accepted", path)
++		}
++		if failure.Kind != kindConfiguration || failure.Message != "caCertificate" {
++			t.Fatalf("Verify CA with CA path %q failed as %+v", path, failure)
++		}
++	}
++}
 +
-+                <!-- The transaction lives on this tab's own connection, so its bar and its end are here. -->
-+                <InfoBar
-+                    x:Name="TransactionBar"
-+                    Margin="8,8,8,0"
-+                    AutomationProperties.AutomationId="TransactionBar"
-+                    IsClosable="False"
-+                    IsOpen="False">
-+                    <InfoBar.Content>
-+                        <StackPanel Margin="0,0,0,12" Orientation="Horizontal" Spacing="8">
-+                            <Button
-+                                x:Uid="CommitButton"
-+                                x:Name="CommitButton"
-+                                AutomationProperties.AutomationId="CommitButton"
-+                                Click="OnCommit"
-+                                Style="{StaticResource AccentButtonStyle}" />
-+                            <But
++func TestVerifyIdentityWithoutCACertificateChecksTheSystemRoots(t *testing.T) {
++	config := connectionConfig{Host: "hana.corp.example", Port: 443, Username: "SYSTEM", TLSMode: tlsModeVerifyIdentity}
++	settings, failure := buildTLSConfig(config, config.hostName())
++	if failure != nil {
++		t.Fatalf("Verify Identity without a CA certificate failed: %+v", failure)
++	}
++	if settings.InsecureSkipVerify || settings.RootCAs != nil || settings.ServerName != "hana.corp.example" {
++		t.Fatalf("Verify Identity does not check the system roots and the host: %+v", settings)
++	}
++}
 ```
 
-**File**: `windows/src/TablePro.Terminal/TerminalControl.cs` (modified, +1/-0)
+**File**: `apple/Packages/TableProCore/Package.swift` (modified, +1/-1)
 ```diff
-@@ -63,6 +63,7 @@ public TerminalControl()
-         IsTabStop = true;
-         UseSystemFocusVisuals = false;
-         Background = new SolidColorBrush(Colors.Transparent);
-+        _root.Background = new SolidColorBrush(Colors.Transparent);
-         _root.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-         _root.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-         _root.Children.Add(_panel);
+@@ -613,7 +613,7 @@ let package = Package(
+         ),
+         .testTarget(
+             name: "TableProPluginKitTests",
+-            dependencies: ["TableProPluginKit", "TableProSQLQuoting"],
++            dependencies: ["TableProPluginKit", "TableProSQLQuoting", "TableProTLSTestFixtures"],
+             path: "Tests/TableProPluginKitTests"
+         ),
+         .testTarget(
+```
+
+**File**: `apple/Packages/TableProCore/Sources/CSQLite/include/tablepro_sqlite3.h` (modified, +1/-0)
+```diff
+@@ -4,5 +4,6 @@
+ #include "sqlite3.h"
+ 
+ int tablepro_sqlite3_set_extension_loading(sqlite3 *db, int enabled, int *isEnabled);
++int tablepro_sqlite3_set_defensive(sqlite3 *db, int enabled, int *isEnabled);
+ 
+ #endif
+```
+
+**File**: `apple/Packages/TableProCore/Sources/CSQLite/tablepro_sqlite3.c` (modified, +4/-0)
+```diff
+@@ -3,3 +3,7 @@
+ int tablepro_sqlite3_set_extension_loading(sqlite3 *db, int enabled, int *isEnabled) {
+     return sqlite3_db_config(db, SQLITE_DBCONFIG_ENABLE_LOAD_EXTENSION, enabled ? 1 : 0, isEnabled);
+ }
++
++int tablepro_sqlite3_set_defensive(sqlite3 *db, int enabled, int *isEnabled) {
++    return sqlite3_db_config(db, SQLITE_DBCONFIG_DEFENSIVE, enabled, isEnabled);
++}
+```
+
+**File**: `apple/Packages/TableProCore/Sources/TableProCassandraCore/CassandraContactPoints.swift` (added, +20/-0)
+```diff
+@@ -0,0 +1,20 @@
++import Foundation
++
++public enum CassandraContactPoints {
++    // The ASCII white space the C driver trims from each entry. Any other padding leaves it a name to resolve.
++    private static let padding = CharacterSet(charactersIn: " \t\n\r\u{0B}\u{0C}")
++
++    // The C driver's identity check matches the certificate against the address it dialed, never a name, so a contact
++    // point given by name trusts whichever address DNS returns for it.
++    public static func firstHostName(in contactPoints: String) -> String? {
++        contactPoints.split(separator: ",", omittingEmptySubsequences: false).lazy
++            .map { $0.trimmingCharacters(in: padding) }
++            .first { !$0.isEmpty && !isIPAddress($0) }
++    }
++
++    private static func isIPAddress(_ name: String) -> Bool {
++        var ipv4 = in_addr()
++        var ipv6 = in6_addr()
++        return inet_pton(AF_INET, name, &ipv4) == 1 || inet_pton(AF_INET6, name, &ipv6) == 1
++    }
++}
+```
+
+**File**: `apple/Packages/TableProCore/Sources/TableProConnectionLibrary/ConnectionFieldTrust.swift` (modified, +1/-0)
+```diff
+@@ -301,6 +301,7 @@ public enum ConnectionFieldCatalog {
+         "wvApiKey": .secret,
+ 
+         "beancountRunLedgerPlugins": .ownDevices,
++        "duckdbAllowFileAccess": .ownDevices,
+         "postDisconnectScript": .ownDevices,
+         "preConnectScript": .ownDevices,
+         "promptForPassword": .ownDevices,
 ```
 
 ---
 
-### Incident Patch 2: `361e3cb6` (2026-12-17)
-**Commit Message**: fix(oracle): page and limit rows on Oracle 11g with ROWNUM (#5083)
+### Incident Patch 2: `606e953a` (2026-12-19)
+**Commit Message**: fix(windows): fix UI regressions from phase merge (#5128)
 
-**File**: `apple/Configs/PluginKit.xcconfig` (modified, +1/-1)
+**File**: `windows/src/TablePro.App/MainWindow.xaml` (modified, +18/-2)
 ```diff
-@@ -1,3 +1,3 @@
- // When to raise each, and how the build stamps them: .claude/rules/plugin-system.md, ABI.
--TABLEPRO_PLUGINKIT_VERSION = 51
-+TABLEPRO_PLUGINKIT_VERSION = 52
- TABLEPRO_PLUGINKIT_MINIMUM_VERSION = 19
-```
-
-**File**: `apple/Packages/TableProCore/Sources/TableProSQLGrammar/SQLStatementRowLimit.swift` (modified, +215/-0)
-```diff
-@@ -32,6 +32,213 @@ public enum SQLStatementRowLimit {
-         return offset
-     }
+@@ -27,7 +27,13 @@
+                 VerticalAlignment="Stretch">
+                 <TabView.TabStripHeader>
+                     <Grid Background="Transparent" Padding="8,0,0,0" VerticalAlignment="Center">
+-                        <Image Source="ms-appx:///Assets/AppIcon.png" Width="16" Height="16" />
++                        <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
++                            <Image Source="ms-appx:///Assets/AppIcon.png" Width="16" Height="16" />
++                            <TextBlock
++                                x:Name="TitleBarConnectionName"
++                                VerticalAlignment="Center"
++                                Style="{StaticResource CaptionTextBlockStyle}" />
++                        </StackPanel>
+                     </Grid>
+                 </TabView.TabStripHeader>
+                 <TabView.TabStripFooter>
+@@ -40,7 +46,7 @@
+                                 Width="40"
+                                 Height="32"
+                                 Padding="0"
+-                                Margin="0,0,12,0"
++                                Margin="0,0,4,0"
+                                 Style="{StaticResource SubtleButtonStyle}"
+                                 AutomationProperties.AutomationId="WorkspaceSupportButton"
+                                 Click="OnSupportButton"
+@@ -51,6 +57,16 @@
+                     </Grid>
+                 </TabView.TabStripFooter>
+             </TabView>
++
++            <Grid x:Name="TitleBarPlain" Background="Transparent" Visibility="Collapsed">
++                <StackPanel Orientation="Horizontal" Spacing="8" Padding="12,0" VerticalAlignment="Center">
++                    <Image Source="ms-appx:///Assets/AppIcon.png" Width="16" Height="16" />
++                    <TextBlock
++                        x:Name="TitleBarAppName"
++                        VerticalAlignment="Center"
++                        Style="{StaticResource CaptionTextBlockStyle}" />
++                </StackPanel>
++            </Grid>
+         </Grid>
  
-+    // The statement's own sort as a UTF-16 range: its last top-level ORDER BY up to the clause after it, or, with
-+    // none, an empty range before its row limit or lock, or at its end. Inside the sort list a word starts the next
-+    // clause only after a whole sort term, as MySQL sorts `ORDER BY offset DESC` by a column of that name.
-+    public static func sortClauseRange(_ sql: String, grammar: SQLLexicalGrammar) -> NSRange {
-+        let buffer = sql as NSString
-+        let length = buffer.length
-+        var sortStart: Int?
-+        var sortEnd: Int?
-+        var rowLimit: Int?
-+        var termComplete = false
-+        var parenDepth = 0
-+        var i = 0
-+        while i < length {
-+            if let span = SQLNonCodeSpan.span(at: i, in: buffer, grammar: grammar) {
-+                if parenDepth == 0, !span.kind.isComment { termComplete = true }
-+                i = max(span.end, i + 1)
-+                continue
-+            }
-+            let ch = buffer.character(at: i)
-+            if ch == openParen {
-+                parenDepth += 1
-+            } else if ch == closeParen {
-+                parenDepth -= 1
-+                if parenDepth == 0 { termComplete = true }
-+            } else if parenDepth == 0, !isSpace(ch) {
-+                if SqlDollarQuote.isIdentifierStart(ch),
-+                   i == 0 || !SqlDollarQuote.isIdentifierContinuation(buffer.character(at: i - 1)) {
-+                    var end = i + 1
-+                    while end < length, SqlDollarQuote.isIdentifierPart(buffer.character(at: end)) { end += 1 }
-+                    if let sortBody = orderByEnd(in: buffer, start: i, end: end, grammar: grammar) {
-+                        sortStart = i
-+                        sortEnd = nil
-+                        termComplete = false
-+                        i = sortBody
-+                        continue
-+                    }
-+                    // A sort or limit before a set operator is its branch's, as ClickHouse allows without parentheses.
-+                    if termComplete, setOperators.contains(where: { matchesKeyword($0, in: buffer, start: i, end: end) }) {
-+                        sortStart = nil
-+                        sortEnd = nil
-+                        rowLimit = nil
-+                        termComplete = false
-+                        i = end
-+                        continue
-+                    }
-+                    let startsClause = startsRowLimitClause(in: buffer, start: i, end: end, grammar: grammar)
-+                        || startsLockingClause(in: buffer, start: i, end: end, grammar: grammar)
-+                    if sortStart != nil {
-+                        if sortEnd == nil, startsClause || (termComplete && followsSort(in: buffer, start: i, end: end)) {
-+                            sortEnd = i
-+                        }
-+                    } else if rowLimit == nil, startsClause {
-+                        rowLimit = i
-+                    }
-+                    termComplete = !takesOperand(in: buffer, start: i, end: end)
-+                    i = end
-+                    continue
-+                }
-+                termComplete = SqlDollarQuote.isIdentifierPart(ch)
-+            }
-+            i += 1
-+        }
-+        if let sortStart {
-+            return NSRange(location: sortStart, length: (sortEnd ?? length) - sortStart)
-+        }
-+        return NSRange(location: rowLimit ?? length, length: 0)
-+    }
-+
-+    // Past `ORDER BY` or Oracle's `ORDER SIBLINGS BY`, nil for any other word.
-+    private static func orderByEnd(in buffer: NSString, start: Int, end: Int, grammar: SQLLexicalGrammar) -> Int? {
-+        guard matchesKeyword("ORDER", in: buffer, start: start, end: end) else { return nil }
-+        var (wordStart, wordEnd) = nextWordRange(in: buffer, from: end, grammar: grammar)
-+        if matchesKeyword("SIBLINGS", in: buffer, start: wordStart, end: wordEnd) {
-+            (wordStart, wordEnd) = nextWordRange(in: buffer, from: wordEnd, grammar: grammar)
-+        }
-+        return matchesKeyword("BY", in: buffer, start: wordStart, end: wordEnd) ? wordEnd : nil
-+    }
-+
-+    // A lock or a clause that ends a statement, told by the words after it, so a column named `lock` or `option`
-+    // is never one: `FOR UPDATE`, `FOR SHARE`, `FOR NO KEY UPDATE`, `FOR KEY SHARE`, T-SQL's `FOR XML`, `FOR JSON` and
-+    // `FOR BROWSE` (not `FOR SYSTEM_TIME`, which belongs to the table), MySQL's `LOCK IN SHARE MODE`, and T-SQL's
-+    // `OPTION (...)` only where it ends the statement and opens with a query hint, so a CTE, a function or an alias
-+    // column list named `option` is never one. MySQL's `INTO OUTFILE` can come before FROM, so it counts only after a
-+    // sort.
-+    private static func startsLockingClause(in buffer: NSString, start: Int, end: Int, grammar: SQLLexicalGrammar) -> Bool {
-+        let (nextStart, nextEnd) = nextWordRange(in: buffer, fr
+         <MenuBar x:Name="AppMenuBar" Grid.Row="1" AutomationProperties.AutomationId="AppMenuBar" AutomationProperties.LandmarkType="Navigation">
 ```
 
-**File**: `apple/Packages/TableProCore/Tests/TableProPluginKitTests/PluginRowWindowDefaultsTests.swift` (added, +95/-0)
+**File**: `windows/src/TablePro.App/MainWindow.xaml.cs` (modified, +34/-2)
 ```diff
-@@ -0,0 +1,95 @@
-+import Foundation
-+import TableProPluginKit
-+import Testing
-+
-+private final class DialectSpellingDriver: PluginDatabaseDriver, @unchecked Sendable {
-+    var supportsSchemas: Bool { false }
-+    var supportsTransactions: Bool { false }
-+    var currentSchema: String? { nil }
-+
-+    func connect() async throws {}
-+    func disconnect() {}
-+    func execute(query: String) async throws -> PluginQueryResult {
-+        PluginQueryResult(columns: [], columnTypeNames: [], rows: [], rowsAffected: 0, executionTime: 0)
-+    }
-+
-+    func fetchTables(schema: String?) async throws -> [PluginTableInfo] { [] }
-+    func fetchColumns(table: String, schema: String?) async throws -> [PluginColumnInfo] { [] }
-+    func fetchIndexes(table: String, schema: String?) async throws -> [PluginIndexInfo] { [] }
-+    func fetchForeignKeys(table: String, schema: String?) async throws -> [PluginForeignKeyInfo] { [] }
-+    func fetchTableDDL(table: String, schema: String?) async throws -> String { "" }
-+    func fetchViewDefinition(view: String, schema: String?) async throws -> String { "" }
-+    func fetchTableMetadata(table: String, schema: String?) async throws -> PluginTableMetadata {
-+        PluginTableMetadata(tableName: table)
-+    }
-+    func fetchDatabases() async throws -> [String] { [] }
-+    func fetchDatabaseMetadata(_ database: String) async throws -> PluginDatabaseMetadata {
-+        PluginDatabaseMetadata(name: database)
-+    }
-+}
-+
-+private final class ReleaseSpellingDriver: PluginDatabaseDriver, @unchecked Sendable {
-+    var supportsSchemas: Bool { false }
-+    var supportsTransactions: Bool { false }
-+    var currentSchema: String? { nil }
-+
-+    func connect() async throws {}
-+    func disconnect() {}
-+    func execute(query: String) async throws -> PluginQueryResult {
-+        PluginQueryResult(columns: [], columnTypeNames: [], rows: [], rowsAffected: 0, executionTime: 0)
-+    }
-+
-+    func fetchTables(schema: String?) async throws -> [PluginTableInfo] { [] }
-+    func fetchColumns(table: String, schema: String?) async throws -> [PluginColumnInfo] { [] }
-+    func fetchIndexes(table: String, schema: String?) async throws -> [PluginIndexInfo] { [] }
-+    func fetchForeignKeys(table: String, schema: String?) async throws -> [PluginForeignKeyInfo] { [] }
-+    func fetchTableDDL(table: String, schema: String?) async throws -> String { "" }
-+    func fetchViewDefinition(view: String, schema: String?) async throws -> String { "" }
-+    func fetchTableMetadata(table: String, schema: String?) async throws -> PluginTableMetadata {
-+        PluginTableMetadata(tableName: table)
-+    }
-+    func fetchDatabases() async throws -> [String] { [] }
-+    func fetchDatabaseMetadata(_ database: String) async throws -> PluginDatabaseMetadata {
-+        PluginDatabaseMetadata(name: database)
-+    }
-+
-+    func windowedStatement(_ statement: String, columns: [String], limit: Int, offset: Int) -> String? {
-+        "\(statement) WINDOW \(columns.joined(separator: ",")) \(offset) \(limit)"
-+    }
-+
-+    func schemaOperationRefusal(_ operation: PluginSchemaOperation) -> String? {
-+        guard case .reorderColumns = operation else { return nil }
-+        return "This release cannot change the column order."
-+    }
-+}
-+
-+struct PluginRowWindowDefaultsTests {
-+    @Test("A driver built before windowed statements existed leaves the row limit to the dialect")
-+    func windowedStatementDefaultsToNone() {
-+        let driver: any PluginDatabaseDriver = DialectSpellingDriver()
-+        #expect(driver.windowedStatement("SELECT * FROM t", columns: [], limit: 10, offset: 0) == nil)
-+        #expect(driver.windowedStatement("SELECT * FROM t", columns: ["ID", "NAME"], limit: 10, offset: 20) == nil)
-+    }
-+
-+    @Test("A driver's own spelling is what the host reaches through the protocol")
-+    func windowedStatementIsARequirement() {
-+        let driver: any PluginDatabaseDriver = ReleaseSpellingDriver()
-+        #expect(
-+            driver.windowedStatement("SELECT * FROM t", columns: ["ID", "NAME"], limit: 10, offset: 20)
-+                == "SELECT * FROM t WINDOW ID,NAME 20 10"
-+        )
-+    }
-+
-+    @Test("A driver built before the reorder question existed refuses no reorder")
-+    func reorderRefusalDefaultsToNone() {
-+        let driver: any PluginDatabaseDriver = DialectSpellingDriver()
-+        #expect(driver.schemaOperationRefusal(.reorderColumns) == nil)
-+    }
-+
-+    @Test("A driver can refuse a reorder without refusing anything else")
-+    func reorderRefusalIsTheDriversOwn() {
-+        let driver: any PluginDatabaseDriver = ReleaseSpellingDriver()
-+        #expect(driver.schemaOperationRefusal(.reorderColumns) == "This release cannot change the column order.")
-+        #expect(driver.schemaOperationRefusal(.renameCheckConstraint(from: "a", to: "b")) == nil)
-+    }
-+}
-```
-
-**File**: `apple/Packages/TableProCore/Tests/TableProSQLGrammarTests/SQLStatementRowLimitTests.swift` (modified, +137/-0)
-```diff
-@@ -178,6 +178,143 @@ struct SQLStatementRowLimitTests {
-         #expect(!hasLimit("SELECT * FROM t;"))
-     }
- 
-+    // MARK: - The statement's sort
-+
-+    private func sortClause(_ sql: String) -> String {
-+        (sql as NSString).substring(with: SQLStatementRowLimit.sortClauseRange(sql, grammar: Self.postgreSQL))
-+    }
-+
-+    private func sortLocation(_ sql: String) -> Int {
-+        SQLStatementRowLimit.sortClauseRange(sql, grammar: Self.postgreSQL).location
-+    }
-+
-+    @Test("sortClauseRange covers a sort whose expression holds parentheses")
-+    func sortWithParentheses() {
-+        #expect(sortClause("SELECT * FROM t ORDER BY (SELECT NULL)") == "ORDER BY (SELECT NULL)")
-+        #expect(sortClause("SELECT * FROM t ORDER BY COALESCE(a, b) DESC") == "ORDER BY COALESCE(a, b) DESC")
-+        #expect(sortClause("SELECT * FROM t ORDER BY (SELECT NULL) OFFSET 0 ROWS") == "ORDER BY (SELECT NULL) ")
-+    }
-+
-+    @Test("sortClauseRange ends the sort at the clause after it")
-+    func sortEndsAtNextClause() {
-+        #expect(sortClause("SELECT id FROM t ORDER BY id LIMIT 1") == "ORDER BY id ")
-+        #expect(sortClause("SELECT id FROM t ORDER BY id DESC NULLS LAST LIMIT ALL") == "ORDER BY id DESC NULLS LAST ")
-+        #expect(sortClause("SELECT id FROM t ORDER BY 2 FOR UPDATE") == "ORDER BY 2 ")
-+        #expect(sortClause("SELECT id FROM t ORDER BY \"id\" OFFSET :skip ROWS") == "ORDER BY \"id\" ")
-+        #expect(sortClause("SELECT id FROM t ORDER BY id COLLATE \"C\" FETCH FIRST 5 ROWS ONLY") == "ORDER BY id COLLATE \"C\" ")
-+    }
-+
-+    @Test("A sort before a set operator belongs to its branch, not the statement")
-+    func branchSortIsNotTheStatements() {
-+        let branch = "SELECT id FROM a ORDER BY abs(id) UNION ALL SELECT id FROM b"
-+        #expect(sortLocation(branch) == (branch as NSString).length)
-+        let last = "SELECT id FROM a UNION ALL SELECT id FROM b ORDER BY id LIMIT 5"
-+        #expect(sortClause(last) == "ORDER BY id ")
-+        let limited = "SELECT id FROM a LIMIT 1 UNION ALL SELECT id FROM b"
-+        #expect(sortLocation(limited) == (limited as NSString).length)
-+        let column = "SELECT minus FROM t ORDER BY minus"
-+        #expect(sortClause(column) == "ORDER BY minus")
-+    }
-+
-+    @Test("A CTE, table function or call named limit is not a row limit")
-+    func limitNamedObjects() {
-+        for sql in [
-+            "WITH limit(id) AS (SELECT 1) SELECT id FROM limit",
-+            "SELECT * FROM t WHERE n = limit(1) AND m = 2",
-+            "SELECT * FROM dbo.limit(5)"
-+        ] {
-+            #expect(sortLocation(sql) == (sql as NSString).length, "\(sql)")
-+        }
-+    }
-+
-+    @Test("sortClauseRange keeps a column named after a clause inside the sort")
-+    func sortKeepsKeywordNamedColumns() {
-+        #expect(sortClause("SELECT * FROM t ORDER BY offset DESC LIMIT 5") == "ORDER BY offset DESC ")
-+        #expect(sortClause("SELECT * FROM t ORDER BY region, limit") == "ORDER BY region, limit")
-+        #expect(sortClause("SELECT * FROM t ORDER BY t.format") == "ORDER BY t.format")
-+        #expect(sortClause("SELECT * FROM t ORDER BY CASE WHEN a THEN limit ELSE offset END") ==
-+            "ORDER BY CASE WHEN a THEN limit ELSE offset END")
-+        #expect(sortClause("SELECT * FROM t ORDER BY amount DIV offset DESC LIMIT 5") == "ORDER BY amount DIV offset DESC ")
-+        #expect(sortClause("SELECT * FROM t ORDER BY a IS DISTINCT FROM offset LIMIT 5") ==
-+            "ORDER BY a IS DISTINCT FROM offset ")
-+        #expect(sortClause("SELECT * FROM t ORDER BY ts AT TIME ZONE format LIMIT 5") ==
-+            "ORDER BY ts AT TIME ZONE format ")
-+    }
-+
-+    @Test("sortClauseRange covers Oracle's ORDER SIBLINGS BY")
-+    func sortSiblings() {
-+        #expect(sortClause("SELECT * FROM emp CONNECT BY PRIOR id = mgr ORDER SIBLINGS BY name") == "ORDER SIBLINGS BY name")
-+    }
-+
-+    @Test("sortClauseRange skips an ORDER BY inside parentheses, a string or a comment")
-+    func sortIgnoresNested() {
-+        let window = "SELECT ROW_NUMBER() OVER (ORDER BY a) FROM t"
-+        #expect(sortLocation(window) == (window as NSString).length)
-+        let subquery = "SELECT * FROM (SELECT * FROM t ORDER BY a) s LIMIT 3"
-+        #expect(sortLocation(subquery) == (subquery as NSString).range(of: "LIMIT 3").location)
-+        let quoted = "SELECT 'ORDER BY a' FROM t -- ORDER BY b"
-+        #expect(sortLocation(quoted) == (quoted as NSString).length)
-+        #expect(sortClause("SELECT ROW_NUMBER() OVER (ORDER BY a) FROM t ORDER BY b") == "ORDER BY b")
-+    }
-+
-+    @Test("sortClauseRange takes the last sort of a compound statement")
-+    func sortCompound() {
-+        #expect(sortClause("SELECT a FROM t UNION SELECT a FROM u ORDER BY a") == "ORDER BY a")
-+    }
-+
-+    @Test("sortClauseRange puts a missing sort before the row limit, past a column named offset")
-+    func sortInsertionPoint() {
-+        let sql = "SELECT offset, name FROM events LIMIT 10 OFFSET 20"
-+     
-```
-
-**File**: `apple/Packages/TableProOracle/Sources/TableProOracleCore/OracleCoreConnection.swift` (modified, +12/-3)
-```diff
-@@ -986,12 +986,22 @@ public final class OracleCoreConnection: @unchecked Sendable {
-         continuation.finish()
-     }
- 
-+    public func streamQuery(
-+        _ query: String,
-+        batching: OracleRowBatcher,
-+        onElement: @escaping @Sendable (OracleStreamElement) async -> Void
-+    ) async throws {
-+        try await streamQuery(query, binds: [], batching: batching, onElement: onElement)
-+    }
-+
-     // The next row is read only once `onElement` returns, so a caller that waits in it holds the statement open.
-     public func streamQuery(
-         _ query: String,
-+        binds: [OracleBindValue],
-         batching: OracleRowBatcher,
-         onElement: @escaping @Sendable (OracleStreamElement) async -> Void
-     ) async throws {
-+        let statement = OracleStatement(unsafeSQL: query, binds: OracleBindValue.bindings(for: binds))
-         let role = OracleTransactionRole(of: query)
-         await queryGate.acquire()
- 
-@@ -1003,7 +1013,7 @@ public final class OracleCoreConnection: @unchecked Sendable {
-                 let zones = await sessionZones(on: connection)
-                 let regions = await timeZoneRegions(on: connection)
-                 try await streamRows(
--                    query,
-+                    statement,
-                     options: OracleRowLimits.fetching(admitted.options, rowBudget: batching.expectedRows),
-                     zones: zones,
-                     regions: regions,
-@@ -1025,15 +1035,14 @@ public final class OracleCoreConnection: @unchecked Sendable {
-     }
- 
-     private func streamRows(
--        _ query: String,
-+        _ statement: OracleStatement,
-         options: StatementOptions,
-         zones: OracleSessionTimeZones,
-         regions: OracleTimeZoneRegions,
-         batching: OracleRowBatcher,
-         on connection: OracleNIO.OracleConnection,
-         onElement: @escaping @Sendable (OracleStreamElement) async -> Void
-     ) async throws {
--        let statement = OracleStatement(unsafeSQL: query)
-         let stream = try await connection.execute(statement, options: options, logger: nioLogger)
- 
-         let columns = stream.columns.map(OracleResultColumn.init)
-```
-
-**File**: `apple/Packages/TableProOracle/Sources/TableProOracleCore/OracleRowLimit.swift` (added, +100/-0)
-```diff
-@@ -0,0 +1,100 @@
-+import Foundation
-+
-+// An unknown release gets the 11g forms: ROWNUM runs on every release, the row limiting clause only from 12.1.
-+// The helper aliases are quoted lowercase, so only a quoted lowercase column can collide with one, and stay under
-+// the 30 bytes 11.2 allows (ORA-00972).
-+public enum OracleRowLimit {
-+    public static func leadingRows(of statement: String, limit: Int, release: OracleServerRelease?) -> String {
-+        let statement = closed(statement)
-+        if release?.hasRowLimitingClause == true {
-+            return "\(statement) FETCH FIRST \(limit) ROWS ONLY"
-+        }
-+        return "SELECT * FROM (\(statement)) WHERE ROWNUM <= \(limit)"
-+    }
-+
-+    // `columns` are the ones `statement` returns. Nil on 11g for a later page with no columns: the row number has to
-+    // be projected away, and `*` would show it.
-+    public static func page(
-+        of statement: String,
-+        columns: [String],
-+        limit: Int,
-+        offset: Int,
-+        release: OracleServerRelease?
-+    ) -> String? {
-+        guard offset > 0 else { return leadingRows(of: statement, limit: limit, release: release) }
-+        let statement = closed(statement)
-+        if release?.hasRowLimitingClause == true {
-+            return "\(statement) OFFSET \(offset) ROWS FETCH NEXT \(limit) ROWS ONLY"
-+        }
-+        guard !columns.isEmpty else { return nil }
-+
-+        let rowNumber = quote(rowNumberAlias(avoiding: columns))
-+        let projection = columns.map(quote).joined(separator: ", ")
-+        let end = pageEnd(limit: limit, offset: offset)
-+        let numbered = "SELECT \"tablepro_page\".*, ROWNUM \(rowNumber) FROM (\(statement)) \"tablepro_page\" WHERE ROWNUM <= \(end)"
-+        // Without the outer ORDER BY nothing promises the page keeps the inner order.
-+        return "SELECT \(projection) FROM (\(numbered)) WHERE \(rowNumber) > \(offset) ORDER BY \(rowNumber)"
-+    }
-+
-+    public static func tablePage(
-+        from source: String,
-+        where condition: String?,
-+        orderBy: String?,
-+        columns: [String],
-+        limit: Int,
-+        offset: Int,
-+        release: OracleServerRelease?
-+    ) -> String {
-+        let filter = condition.flatMap { $0.isEmpty ? nil : " WHERE \(closed($0))" } ?? ""
-+        let sort = orderBy.flatMap { $0.isEmpty ? nil : " \($0)" } ?? ""
-+        // `*` wherever it can, so a first page shows the table as it is now: a list the host read earlier can name a
-+        // column another session dropped. A later 11g page names the columns, to leave out its row number, each once
-+        // inside, since an inline view refuses a repeated name (ORA-00918).
-+        let namesColumns = offset > 0 && release?.hasRowLimitingClause != true && !columns.isEmpty
-+        let projection = namesColumns ? namedOnce(columns).map(quote).joined(separator: ", ") : "*"
-+        let statement = "SELECT \(projection) FROM \(source)\(filter)\(sort)"
-+        if let page = page(of: statement, columns: columns, limit: limit, offset: offset, release: release) {
-+            return page
-+        }
-+
-+        // A tab restored on a later page whose schema read failed has no columns. A page of the source's own ROWIDs
-+        // needs none; a view with DISTINCT or GROUP BY has no ROWID and answers ORA-01446.
-+        let end = pageEnd(limit: limit, offset: offset)
-+        let rowIDs = "SELECT ROWID \"tablepro_rid\" FROM \(source)\(filter)\(sort)"
-+        let numbered = "SELECT \"tablepro_rid\", ROWNUM \"tablepro_rn\" FROM (\(rowIDs)) WHERE ROWNUM <= \(end)"
-+        let join = "\"tablepro_t\".ROWID = \"tablepro_p\".\"tablepro_rid\" AND \"tablepro_p\".\"tablepro_rn\" > \(offset)"
-+        return "SELECT \"tablepro_t\".* FROM \(source) \"tablepro_t\", (\(numbered)) \"tablepro_p\" WHERE \(join) "
-+            + "ORDER BY \"tablepro_p\".\"tablepro_rn\""
-+    }
-+
-+    // A `--` comment runs to the line break, so a statement or filter that may hold one ends on a line break before
-+    // anything is put after it. A line break is blank wherever it falls.
-+    private static func closed(_ sql: String) -> String {
-+        sql.contains("--") ? sql + "\n" : sql
-+    }
-+
-+    // By code points, as the server tells names apart.
-+    private static func namedOnce(_ columns: [String]) -> [String] {
-+        var seen = Set<[Unicode.Scalar]>()
-+        return columns.filter { seen.insert(Array($0.unicodeScalars)).inserted }
-+    }
-+
-+    private static func pageEnd(limit: Int, offset: Int) -> Int {
-+        let (end, overflow) = offset.addingReportingOverflow(limit)
-+        return overflow ? Int.max : end
-+    }
-+
-+    private static func rowNumberAlias(avoiding columns: [String]) -> String {
-+        var alias = "tablepro_rn"
-+        var suffix = 1
-+        while columns.contains(alias) {
-+            suffix += 1
-+            alias = "tablepro_rn\(suffix)"
-+        }
-+        return alias
-+    }
-+
-+    private static func quote(_ name: String) -> String {
-+   
-```
-
-**File**: `apple/Packages/TableProOracle/Sources/TableProOracleCore/OracleScalarType.swift` (added, +38/-0)
-```diff
-@@ -0,0 +1,38 @@
-+import Foundation
-+
-+// The types Oracle compares with `=` and sorts. Measured on 23ai, everything else fails or matches nothing: a LOB or
-+// VECTOR raises ORA-22848, a LONG ORA-00997, XMLTYPE and object types ORA-00932, and a JSON column compared with its
-+// own text matches no row at all.
-+public enum OracleScalarType {
-+    public static func contains(_ typeName: String) -> Bool {
-+        names.contains(baseName(typeName))
-+    }
-+
-+    // Uppercased, every parenthesized modifier removed and spaces collapsed, so `TIMESTAMP(6) WITH TIME ZONE`,
-+    // `timestamp with time zone` and `TIMESTAMP WITH TIME ZONE` agree.
-+    public static func baseName(_ typeName: String) -> String {
-+        var result = ""
-+        var depth = 0
-+        for character in typeName.uppercased() {
-+            switch character {
-+            case "(":
-+                depth += 1
-+            case ")":
-+                depth = max(depth - 1, 0)
-+            default:
-+                guard depth == 0 else { continue }
-+                result.append(character)
-+            }
-+        }
-+        return result.split(whereSeparator: \.isWhitespace).joined(separator: " ")
-+    }
-+
-+    private static let names: Set<String> = [
-+        "VARCHAR2", "VARCHAR", "NVARCHAR2", "CHAR", "NCHAR",
-+        "NUMBER", "FLOAT", "INTEGER", "INT", "SMALLINT", "DECIMAL", "DEC", "NUMERIC", "REAL", "DOUBLE PRECISION",
-+        "BINARY_FLOAT", "BINARY_DOUBLE", "BINARY_INTEGER", "PLS_INTEGER",
-+        "DATE", "TIMESTAMP", "TIMESTAMP WITH TIME ZONE", "TIMESTAMP WITH LOCAL TIME ZONE",
-+        "INTERVAL DAY TO SECOND", "INTERVAL YEAR TO MONTH",
-+        "RAW", "ROWID", "UROWID", "BOOLEAN"
-+    ]
-+}
-```
-
-**File**: `apple/Packages/TableProOracle/Sources/TableProOracleCore/OracleServerRelease.swift` (modified, +5/-0)
-```diff
-@@ -18,6 +18,11 @@ public struct OracleServerRelease: Sendable, Equatable {
-         major >= 12
-     }
- 
-+    // 12.1 brought the row limiting clause, `OFFSET n ROWS` and `FETCH FIRST n ROWS ONLY`. 11g answers ORA-00933.
-+    public var hasRowLimitingClause: Bool {
-+        major >= 12
-+    }
-+
-     // 23ai brought `DEFAULT ON NULL FOR INSERT AND UPDATE` and the `DEFAULT_ON_NULL_UPD` column that reports it.
-     public var hasDefaultOnNullForUpdate: Bool {
-         major >= 23
-```
-
----
-
-### Incident Patch 3: `0668711d` (2026-12-17)
-**Commit Message**: fix(windows): wire the ER diagram tab, fix header draw, terminal focus and add query splitter (#5081)
-
-**File**: `windows/src/TablePro.App/MainWindow.xaml` (modified, +3/-0)
-```diff
-@@ -180,6 +180,9 @@
-                 <MenuFlyoutItem x:Uid="MenuProcesses" x:Name="MenuProcesses" AutomationProperties.AutomationId="MenuProcesses" Click="OnProcesses" IsEnabled="False">
-                     <MenuFlyoutItem.Icon><SymbolIcon Symbol="List" /></MenuFlyoutItem.Icon>
-                 </MenuFlyoutItem>
-+                <MenuFlyoutItem x:Uid="MenuERDiagram" x:Name="MenuERDiagram" AutomationProperties.AutomationId="MenuERDiagram" Click="OnERDiagram" IsEnabled="False">
-+                    <MenuFlyoutItem.Icon><FontIcon Glyph="&#xE9D9;" /></MenuFlyoutItem.Icon>
-+                </MenuFlyoutItem>
-                 <MenuFlyoutItem x:Uid="MenuServerSettings" x:Name="MenuServerSettings" AutomationProperties.AutomationId="MenuServerSettings" Click="OnServerSettings" IsEnabled="False">
-                     <MenuFlyoutItem.Icon><SymbolIcon Symbol="List" /></MenuFlyoutItem.Icon>
-                 </MenuFlyoutItem>
-```
-
-**File**: `windows/src/TablePro.App/MainWindow.xaml.cs` (modified, +3/-0)
-```diff
-@@ -2283,6 +2283,7 @@ private void UpdateCommands()
-         MenuExportDatabase.IsEnabled = workspace?.CanExportDatabase ?? false;
-         MenuImportSqlFile.IsEnabled = workspace?.CanImportSqlFile ?? false;
-         MenuProcesses.IsEnabled = workspace?.CanShowProcesses ?? false;
-+        MenuERDiagram.IsEnabled = workspace is not null;
-         MenuServerSettings.IsEnabled = workspace?.CanShowServerSettings ?? false;
-         foreach (var item in new[] { MenuCut, MenuFind, MenuReplace })
+@@ -866,7 +866,8 @@ private void Prepare()
+         _presenter.PreferredMinimumHeight = (int)(480 * scale);
+         AppWindow.SetPresenter(_presenter);
+         ExtendsContentIntoTitleBar = true;
+-        SetTitleBar(DragRegion);
++        SetTitleBar(TitleBarGrid);
++        UpdateCaptionPadding();
+         EngineIcons.Tint(SupportHeart, "pink");
+         TitleBarGrid.SizeChanged += (_, args) =>
          {
-@@ -2729,6 +2730,8 @@ private async void OnImportSqlFile(object sender, RoutedEventArgs e)
+@@ -1315,10 +1316,17 @@ private void Show(OpenConnection open)
+         open.View.ApplyPaneWidth();
+         SetContent(open.View);
+         ShowName(open);
++        TitleBarTabs.Visibility = Visibility.Visible;
++        TitleBarPlain.Visibility = Visibility.Collapsed;
++        TitleBarConnectionName.Text = open.Title;
+         if (open.State == ConnectionState.NotConnected)
+         {
+             _ = open.ConnectAsync();
+         }
++        else if (!open.View.HasTabs)
++        {
++            open.View.NewQueryTab();
++        }
  
-     private void OnProcesses(object sender, RoutedEventArgs e) => Workspace?.OpenProcesses();
- 
-+    private void OnERDiagram(object sender, RoutedEventArgs e) => Workspace?.OpenDiagram(null);
-+
-     private async void OnServerSettings(object sender, RoutedEventArgs e)
+         UpdateCommands();
+         SessionChanged();
+@@ -1328,6 +1336,9 @@ private void Show(UIElement page)
      {
-         if (Workspace is { } workspace)
-```
-
-**File**: `windows/src/TablePro.App/Strings/en-US/Resources.resw` (modified, +6/-0)
-```diff
-@@ -10944,6 +10944,12 @@ New fingerprint: {2}</value>
-   <data name="MenuProcesses.Text" xml:space="preserve">
-     <value>Server processes</value>
-   </data>
-+  <data name="MenuERDiagram.Text" xml:space="preserve">
-+    <value>ER diagram</value>
-+  </data>
-+  <data name="ObjectMenuERDiagram" xml:space="preserve">
-+    <value>ER diagram</value>
-+  </data>
-   <data name="ObjectMenuExportDatabase" xml:space="preserve">
-     <value>Export database...</value>
-   </data>
-```
-
-**File**: `windows/src/TablePro.App/Views/QueryTabView.xaml` (modified, +11/-2)
-```diff
-@@ -4,7 +4,8 @@
-     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-     xmlns:editor="using:TablePro.Editor"
--    xmlns:local="using:TablePro.App.Views">
-+    xmlns:local="using:TablePro.App.Views"
-+    xmlns:toolkit="using:CommunityToolkit.WinUI.Controls">
+         SetContent(page);
+         Title = ReferenceEquals(page, _home) ? ProjectSubtitle() : Strings.Get("AppDisplayName");
++        TitleBarTabs.Visibility = Visibility.Collapsed;
++        TitleBarPlain.Visibility = Visibility.Visible;
++        TitleBarAppName.Text = Title;
+         ShowCue(null);
+         UpdateCommands();
+     }
+@@ -1369,6 +1380,14 @@ private void ShowCue(OpenConnection? open)
+         ShowTitleBarEnd();
+     }
  
-     <Grid>
-         <!-- Vim's mode badge, colored by mode as the macOS editor bar colors it. -->
-@@ -43,6 +44,7 @@
-             <RowDefinition Height="Auto" />
-             <RowDefinition Height="*" MinHeight="96" />
-             <RowDefinition Height="Auto" />
-+            <RowDefinition Height="Auto" />
-             <RowDefinition Height="*" MinHeight="96" />
-         </Grid.RowDefinitions>
- 
-@@ -157,6 +159,13 @@
-             </InfoBar>
-         </StackPanel>
- 
--        <local:ResultsPane x:Name="Results" Grid.Row="3" />
-+        <toolkit:GridSplitter
-+            Grid.Row="3"
-+            Height="8"
-+            HorizontalAlignment="Stretch"
-+            ResizeBehavior="BasedOnAlignment"
-+            ResizeDirection="Rows" />
++    private void UpdateCaptionPadding()
++    {
++        var scale = WindowInterop.Scale(this);
++        var rightInset = AppWindow.TitleBar.RightInset;
++        var padding = rightInset > 0 ? rightInset / scale : 138;
++        DragRegion.Padding = new Thickness(0, 0, padding, 0);
++    }
 +
-+        <local:ResultsPane x:Name="Results" Grid.Row="4" />
+     private void ShowTitleBarEnd()
+     {
+         SupportButton.Visibility = _cue is not null
+@@ -1727,7 +1746,20 @@ private void OnRailSelectionChanged(NavigationView sender, NavigationViewSelecti
+         }
+     }
+ 
+-    private void OnTitleBarAddTab(TabView sender, object args) => Workspace?.NewQueryTab();
++    private void OnTitleBarAddTab(TabView sender, object args)
++    {
++        if (Workspace is { } workspace)
++        {
++            workspace.NewQueryTab();
++            return;
++        }
++
++        if (_front is { } front)
++        {
++            Select(front);
++            front.View.NewQueryTab();
++        }
++    }
+ 
+ #pragma warning disable CA1822 // XAML event handler
+     private void OnTitleBarTabCloseRequested(TabView sender, TabViewTabCloseRequestedEventArgs args)
+```
+
+**File**: `windows/src/TablePro.App/Views/QueryTabView.xaml` (modified, +3/-1)
+```diff
+@@ -105,7 +105,9 @@
+                 <AppBarButton.Icon><FontIcon Glyph="&#xE1D3;" /></AppBarButton.Icon>
+             </AppBarButton>
+             <AppBarButton x:Uid="RunButton" x:Name="RunButton" AutomationProperties.AutomationId="RunButton" Icon="Play" Click="OnRun" />
+-            <AppBarButton x:Uid="StopButton" x:Name="StopButton" AutomationProperties.AutomationId="StopButton" Icon="Stop" IsEnabled="False" Click="OnStop" />
++            <AppBarButton x:Uid="StopButton" x:Name="StopButton" AutomationProperties.AutomationId="StopButton" IsEnabled="False" Click="OnStop">
++                <AppBarButton.Icon><FontIcon Glyph="&#xE15B;" /></AppBarButton.Icon>
++            </AppBarButton>
+             <!-- Shown while the result's rows edit, as a table tab's; Ctrl+S in the grid saves them. -->
+             <AppBarSeparator x:Name="EditSeparator" Visibility="Collapsed" />
+             <AppBarButton x:Uid="SaveChangesButton" x:Name="SaveChangesButton" AutomationProperties.AutomationId="ResultSaveChangesButton" Icon="Save" IsEnabled="False" Click="OnSaveChanges" Visibility="Collapsed" />
+```
+
+**File**: `windows/src/TablePro.App/Views/WorkspaceView.xaml` (modified, +31/-39)
+```diff
+@@ -11,12 +11,7 @@
+             <VisualStateGroup x:Name="LayoutStates">
+                 <VisualState x:Name="LargeLayout" />
+                 <VisualState x:Name="MediumLayout" />
+-                <VisualState x:Name="NarrowLayout">
+-                    <VisualState.Setters>
+-                        <Setter Target="ObjectsPane.Visibility" Value="Collapsed" />
+-                        <Setter Target="ObjectsSplitter.Visibility" Value="Collapsed" />
+-                    </VisualState.Setters>
+-                </VisualState>
++                <VisualState x:Name="NarrowLayout" />
+             </VisualStateGroup>
+         </VisualStateManager.VisualStateGroups>
+ 
+@@ -85,39 +80,19 @@
+                     <RowDefinition Height="*" />
+                 </Grid.RowDefinitions>
+ 
+-                <Grid Margin="8,8,8,0">
+-                    <Grid.ColumnDefinitions>
+-                        <ColumnDefinition Width="*" />
+-                        <ColumnDefinition Width="Auto" />
+-                    </Grid.ColumnDefinitions>
+-
+-                    <!-- The database the pane browses; its menu is read from the server each time it opens. -->
+-                    <DropDownButton
+-                        x:Name="DatabaseButton"
+-                        HorizontalAlignment="Stretch"
+-                        HorizontalContentAlignment="Left"
+-                        AutomationProperties.AutomationId="DatabaseButton"
+-                        Click="OnDatabaseButtonClick"
+-                        Visibility="Collapsed">
+-                        <StackPanel Orientation="Horizontal" Spacing="8">
+-                            <FontIcon FontSize="14" Glyph="&#xE1D3;" />
+-                            <TextBlock x:Name="DatabaseButtonText" TextTrimming="CharacterEllipsis" />
+-                        </StackPanel>
+-                    </DropDownButton>
+-
+-                    <Button
+-                        x:Name="SidebarToggleButton"
+-                        x:Uid="SidebarToggleButton"
+-                        Grid.Column="1"
+-                        Width="32"
+-                        Height="32"
+-                        Padding="0"
+-                        AutomationProperties.AutomationId="SidebarToggleButton"
+-                        Click="OnSidebarToggle"
+-                        Style="{StaticResource SubtleButtonStyle}">
+-                        <FontIcon x:Name="SidebarToggleIcon" FontSize="12" Glyph="&#xE89F;" />
+-                    </Button>
+-                </Grid>
++                <DropDownButton
++                    x:Name="DatabaseButton"
++                    Margin="8,8,8,0"
++                    HorizontalAlignment="Stretch"
++                    HorizontalContentAlignment="Left"
++                    AutomationProperties.AutomationId="DatabaseButton"
++                    Click="OnDatabaseButtonClick"
++                    Visibility="Collapsed">
++                    <StackPanel Orientation="Horizontal" Spacing="8">
++                        <FontIcon FontSize="14" Glyph="&#xE1D3;" />
++                        <TextBlock x:Name="DatabaseButtonText" TextTrimming="CharacterEllipsis" />
++                    </StackPanel>
++                </DropDownButton>
+ 
+                 <BreadcrumbBar
+                     x:Name="ObjectBreadcrumb"
+@@ -344,6 +319,23 @@
+                     <TranslateTransform X="-7" />
+                 </toolkit:GridSplitter.RenderTransform>
+             </toolkit:GridSplitter>
++
++            <Button
++                x:Name="SidebarToggleButton"
++                x:Uid="SidebarToggleButton"
++                Grid.Column="1"
++                Width="32"
++                Height="32"
++                Padding="0"
++                HorizontalAlignment="Left"
++                VerticalAlignment="Top"
++                Margin="4,4,0,0"
++                Canvas.ZIndex="1"
++                AutomationProperties.AutomationId="SidebarToggleButton"
++                Click="OnSidebarToggle"
++                Style="{StaticResource SubtleButtonStyle}">
++                <FontIcon x:Name="SidebarToggleIcon" FontSize="12" Glyph="&#xE89F;" />
++            </Button>
+         </Grid>
      </Grid>
  </UserControl>
 ```
 
-**File**: `windows/src/TablePro.App/Views/TerminalTabView.cs` (modified, +1/-3)
+**File**: `windows/src/TablePro.App/Views/WorkspaceView.xaml.cs` (modified, +29/-10)
 ```diff
-@@ -360,7 +360,6 @@ is not { } launch
-             _life.Reopening();
-             WithdrawNotice();
-             ShowState();
--            var focused = OwnsFocus();
-             _terminal.DetachSession();
-             _session?.Dispose();
-             _session = null;
-@@ -391,8 +390,7 @@ is not { } launch
-             _terminal.Attach(session);
-             _find.Restart();
-             ShowState();
--            // Only where the keyboard was the tab's when the open began, so a slow start never takes it from elsewhere.
--            if (focused && OwnsFocus())
-+            if (OwnsFocus())
-             {
-                 _terminal.FocusTerminal();
-             }
-```
-
-**File**: `windows/src/TablePro.App/Views/WorkspaceView.Diagram.cs` (added, +35/-0)
-```diff
-@@ -0,0 +1,35 @@
-+using Microsoft.UI.Xaml.Controls;
-+
-+namespace TablePro.App.Views;
-+
-+public sealed partial class WorkspaceView
-+{
-+    private const string DiagramGlyph = "\uE9D9";
-+
-+    public void OpenDiagram(string? schema)
-+    {
-+        if (_share is not { } share)
-+        {
-+            return;
-+        }
-+
-+        foreach (var item in Tabs.TabItems.OfType<TabViewItem>())
-+        {
-+            if (item.Content is DiagramTabView view && view.Shows(schema))
-+            {
-+                Tabs.SelectedItem = item;
-+                return;
-+            }
-+        }
-+
-+        var diagram = new DiagramTabView(share, schema, null);
-+        var tabItem = new TabViewItem
-+        {
-+            Header = diagram.Title,
-+            IconSource = new FontIconSource { Glyph = DiagramGlyph },
-+            Content = diagram,
-+        };
-+        Take(tabItem);
-+        diagram.Load();
-+    }
-+}
-```
-
-**File**: `windows/src/TablePro.App/Views/WorkspaceView.xaml.cs` (modified, +1/-0)
-```diff
-@@ -2793,6 +2793,7 @@ private void ShowSchemaMenu(FrameworkElement row, string schema, ContextRequeste
-             }
-         }
+@@ -195,6 +195,8 @@ internal void BindTabs(TabView sharedTabs)
  
-+        menu.Items.Add(ObjectMenuItem("ObjectMenuERDiagram", Symbol.PreviewLink, () => OpenDiagram(schema)));
-         AddTransferItems(menu, schema, schemaRow: copyName);
-         if (copyName)
-         {
-```
-
-**File**: `windows/src/TablePro.DataGrid/DataGridView.cs` (modified, +4/-0)
-```diff
-@@ -777,6 +777,10 @@ private unsafe CellPainter CreatePainter()
-             FontWarmup.Start(s_device.DWrite, painter.FamilyName, BaseFontSize, PreferSoftwareRendering),
-             painter.WarmAsync((float)(DefaultColumnWidth - (CellPainter.Padding * 2)), (float)_rowHeight));
-         Brushes.Apply(painter.Colors);
-+        foreach (var header in HeaderCells())
+     public bool ObjectsVisible => ObjectsPane.Visibility == Visibility.Visible;
+ 
++    internal bool HasTabs => _tabManager.Count > 0;
++
+     public bool CanReopenTab => _session is not null && _tabManager.ClosedCount > 0;
+ 
+     internal void ShowActiveTabContent()
+@@ -765,19 +767,27 @@ public void CloseActiveTab()
+ 
+     public void ToggleObjects()
+     {
+-        if (_layoutSize == LayoutSize.Narrow)
+-        {
+-            return;
+-        }
+-
+         var show = !ObjectsVisible;
+         ObjectsPane.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
+         ObjectsSplitter.Visibility = ObjectsPane.Visibility;
+-        ObjectsColumn.MinWidth = show ? ObjectPane.MinWidth : 0;
+-        var width = _layoutSize == LayoutSize.Medium
+-            ? ObjectPane.ClampCompact(_workbench.ObjectPaneWidth)
+-            : _workbench.ObjectPaneWidth;
+-        ObjectsColumn.Width = show ? new GridLength(width) : new GridLength(0);
++
++        if (show)
 +        {
-+            header.ApplyBrushes();
++            ObjectsColumn.MaxWidth = _layoutSize == LayoutSize.Large
++                ? ObjectPane.MaxWidth
++                : ObjectPane.CompactMaxWidth;
++            ObjectsColumn.MinWidth = ObjectPane.MinWidth;
++            var width = _layoutSize == LayoutSize.Large
++                ? _workbench.ObjectPaneWidth
++                : ObjectPane.ClampCompact(_workbench.ObjectPaneWidth);
++            ObjectsColumn.Width = new GridLength(width);
 +        }
-         return painter;
++        else
++        {
++            ObjectsColumn.MinWidth = 0;
++            ObjectsColumn.Width = new GridLength(0);
++        }
++
+         SidebarToggleIcon.Glyph = show ? "\uE89F" : "\uE8A0";
      }
  
+@@ -1935,16 +1945,22 @@ private void OnRootSizeChanged(object sender, SizeChangedEventArgs e)
+         switch (size)
+         {
+             case LayoutSize.Narrow:
++                ObjectsPane.Visibility = Visibility.Collapsed;
++                ObjectsSplitter.Visibility = Visibility.Collapsed;
+                 ObjectsColumn.MinWidth = 0;
+                 ObjectsColumn.MaxWidth = 0;
++                SidebarToggleIcon.Glyph = "\uE8A0";
+                 break;
+             case LayoutSize.Medium:
+                 ObjectsColumn.MaxWidth = ObjectPane.CompactMaxWidth;
+                 ObjectsColumn.MinWidth = ObjectPane.MinWidth;
+                 if (WorkspaceGrid.Visibility == Visibility.Visible && _objectsVisibleBeforeNarrow)
+                 {
++                    ObjectsPane.Visibility = Visibility.Visible;
++                    ObjectsSplitter.Visibility = Visibility.Visible;
+                     ObjectsColumn.Width = new GridLength(
+                         ObjectPane.ClampCompact(_workbench.ObjectPaneWidth));
++                    SidebarToggleIcon.Glyph = "\uE89F";
+                 }
+ 
+                 break;
+@@ -1953,7 +1969,10 @@ private void OnRootSizeChanged(object sender, SizeChangedEventArgs e)
+                 ObjectsColumn.MinWidth = ObjectPane.MinWidth;
+                 if (WorkspaceGrid.Visibility == Visibility.Visible && _objectsVisibleBeforeNarrow)
+                 {
++                    ObjectsPane.Visibility = Visibility.Visible;
++                    ObjectsSplitter.Visibility = Visibility.Visible;
+                     ObjectsColumn.Width = new GridLength(_workbench.ObjectPaneWidth);
++                    SidebarToggleIcon.Glyph = "\uE89F";
+                 }
+ 
+                 break;
+```
+
+---
+
+### Incident Patch 3: `23fe4bd2` (2026-12-21)
+**Commit Message**: fix(core): give no DuckDB file access for a file on the SSH host (#5154)
+
+Co-authored-by: Ngo Quoc Dat <[REDACTED_EMAIL]>
+
+**File**: `core/crates/ffi/src/library.rs` (modified, +67/-0)
+```diff
+@@ -1804,4 +1804,71 @@ mod tests {
+             ]
+         );
+     }
++
++    struct NoDeletes;
++
++    impl SecretDeleter for NoDeletes {
++        fn delete_secrets(&self, _: SecretOwner) -> Result<SecretDeletionTag, tablepro_core::credentials::SecretError> {
++            Ok(SecretDeletionTag::Deleted)
++        }
++    }
++
++    fn library_over(store: ConnectionStore, runtime: &tokio::runtime::Runtime) -> ConnectionLibrary {
++        ConnectionLibrary::new(
++            store,
++            Arc::new(tablepro_test_support::FakeSecretVault::new()),
++            Arc::new(NoDeletes),
++            Tasks::new(runtime.handle().clone()),
++            Arc::default(),
++        )
++    }
++
++    fn mac_duckdb(database: &str, mode: Option<&str>, mac_file: &str) -> SavedConnection {
++        let mut saved = blank(Uuid::new_v4());
++        saved.name = "sales".to_owned();
++        saved.driver_id = "duckdb".to_owned();
++        saved.database = database.to_owned();
++        let fields = &mut saved.details.additional_fields;
++        fields.insert("duckdbFilePath".to_owned(), mac_file.to_owned());
++        if let Some(mode) = mode {
++            fields.insert("duckdbMode".to_owned(), mode.to_owned());
++        }
++        saved
++    }
++
++    fn runtime_and_store() -> (tokio::runtime::Runtime, tempfile::TempDir, ConnectionStore) {
++        let runtime = tokio::runtime::Builder::new_current_thread()
++            .enable_all()
++            .build()
++            .unwrap();
++        let dir = tempfile::tempdir().unwrap();
++        let paths = tablepro_storage::StoragePaths::under(dir.path(), "tablepro", "app.tablepro.TablePro");
++        let store = ConnectionStore::new(&paths);
++        (runtime, dir, store)
++    }
++
++    #[test]
++    fn allow_file_access_matches_effective_duckdb_file_path() {
++        let (runtime, _dir, store) = runtime_and_store();
++        let saved = mac_duckdb("/home/me/old.duckdb", Some("local"), "/Users/me/sales.duckdb");
++        let id = saved.id.to_string();
++        store.upsert_blocking(saved).unwrap();
++        let library = library_over(store, &runtime);
++
++        runtime.block_on(async move {
++            let wrong = library
++                .allow_file_access(id.clone(), "/home/me/old.duckdb".to_owned())
++                .await
++                .unwrap();
++            assert_eq!(wrong, None);
++
++            let allowed = library
++                .allow_file_access(id, "/Users/me/sales.duckdb".to_owned())
++                .await
++                .unwrap()
++                .unwrap();
++            assert_eq!(allowed.database, "/Users/me/sales.duckdb");
++            assert_eq!(allowed.allows_file_access, Some(true));
++        });
++    }
+ }
+```
+
+**File**: `core/crates/session/src/connect/resolve_saved.rs` (modified, +52/-0)
+```diff
+@@ -590,6 +590,58 @@ mod tests {
+         }
+     }
+ 
++    // Read through the store, as an app reads it: the record's own `database` stays beside the Mac's file it opens.
++    #[test]
++    fn a_local_duckdb_connection_from_the_mac_opens_the_mac_s_file() {
++        let mut drivers = DriverRegistry::new();
++        drivers.register(Arc::new(
++            FakeDriver::connecting(&FakeDriver::FILE_CAPABILITIES, ConnectionScript::default()).with_id("duckdb"),
++        ));
++        let root = tempfile::tempdir().unwrap();
++        let store = tablepro_storage::ConnectionStore::new(&tablepro_storage::StoragePaths::under(
++            root.path(),
++            "tablepro-test",
++            "app.tablepro.Test",
++        ));
++        let recorded = root.path().join("old.duckdb").display().to_string();
++        let mac_file = root.path().join("sales.duckdb").display().to_string();
++
++        for (database, mode) in [
++            ("", None),
++            (recorded.as_str(), Some("")),
++            (recorded.as_str(), Some("local")),
++        ] {
++            let mut duckdb = saved(None);
++            duckdb.driver_id = "duckdb".to_owned();
++            duckdb.database = database.to_owned();
++            let fields = &mut duckdb.details.additional_fields;
++            fields.insert("duckdbFilePath".to_owned(), mac_file.clone());
++            if let Some(mode) = mode {
++                fields.insert("duckdbMode".to_owned(), mode.to_owned());
++            }
++            store.upsert_blocking(duckdb.clone()).unwrap();
++            let loaded = store
++                .load_blocking()
++                .unwrap()
++                .iter()
++                .find(|held| held.id == duckdb.id)
++                .cloned()
++                .unwrap();
++
++            let request = saved_request(&loaded, &drivers).unwrap();
++
++            let RequestTarget::File(endpoint) = request.target else {
++                panic!("a file driver resolved to a network target");
++            };
++            assert_eq!(
++                endpoint.path().to_str(),
++                Some(mac_file.as_str()),
++                "{database:?} {mode:?}"
++            );
++            assert_eq!(loaded.recorded_database(), database, "{mode:?}");
++        }
++    }
++
+     #[test]
+     fn kerberos_logs_in_as_the_desktop_user() {
+         let mut kerberos = saved(None);
+```
+
+**File**: `core/crates/storage/src/connections/mod.rs` (modified, +2/-0)
+```diff
+@@ -1017,6 +1017,8 @@ impl ConnectionStore {
+         let opens = |saved: &SavedConnection| {
+             offers_file_access(&saved.driver_id)
+                 && !saved.opens_elsewhere()
++                // The path names a file on the SSH host, which no app on the core opens.
++                && !saved.ssh.as_ref().is_some_and(SavedSshConfig::opens_remote_file)
+                 && !file.is_empty()
+                 && saved.database == file
+         };
+```
+
+**File**: `core/crates/storage/src/connections/store_tests.rs` (modified, +31/-0)
+```diff
+@@ -2354,6 +2354,37 @@ fn file_access_is_given_only_while_the_connection_still_opens_the_file_asked_abo
+     assert!(file_access_of(&store, sales.id));
+ }
+ 
++#[test]
++fn file_access_is_not_given_while_the_connection_opens_its_file_on_the_ssh_host() {
++    let root = TempDir::new().expect("tempdir");
++    let store = store(&root);
++    let mut sales = duckdb("sales");
++    let mut ssh = SavedSshConfig::new("db.example.com", SavedSshAuth::Agent);
++    ssh.remote_file.path = Some(sales.database.clone());
++    sales.ssh = Some(ssh);
++    store.upsert_blocking(sales.clone()).expect("upsert");
++    let before = store.load_blocking().expect("load");
++
++    let on_the_host = store.allow_file_access_blocking(sales.id, &sales.database);
++
++    assert_eq!(on_the_host.expect("a file on the SSH host"), None);
++    assert_eq!(store.load_blocking().expect("load"), before);
++
++    store
++        .update_blocking(sales.id, |saved| {
++            if let Some(ssh) = saved.ssh.as_mut() {
++                ssh.enabled = false;
++            }
++        })
++        .expect("the edit");
++    let tunnel_off = store
++        .allow_file_access_blocking(sales.id, &sales.database)
++        .expect("allow")
++        .expect("the local file");
++
++    assert!(tunnel_off.allows_file_access());
++}
++
+ #[test]
+ fn a_duckdb_connection_imported_into_a_new_list_starts_without_file_access() {
+     let root = TempDir::new().expect("tempdir");
+```
+
+**File**: `linux/changelog.d/5154.fixed.md` (added, +1/-0)
+```diff
+@@ -0,0 +1 @@
++The Allow File Access prompt could give access to a DuckDB connection whose file is on an SSH host.
+```
+
+**File**: `windows/changelog.d/5154.fixed.md` (added, +1/-0)
+```diff
+@@ -0,0 +1 @@
++The Allow File Access prompt could give access to a DuckDB connection whose file is on an SSH host.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5084** (2026-12-17): fix(windows): fix ER diagram crash, query splitter drag and terminal focus (@datlechin)
-- **PR #5083** (2026-12-17): fix(oracle): page and limit rows on Oracle 11g with ROWNUM (@datlechin)
-- **PR #5082** (2026-12-17): ci(deps): bump taiki-e/install-action from 2.90.12 to 2.90.18 in the actions group across 1 directory (@dependabot[bot])
-- **PR #5081** (2026-12-17): fix(windows): wire the ER diagram tab, fix header draw, terminal focus and add query splitter (@datlechin)
-- **PR #5080** (2026-12-17): fix(windows): close each diagram bar through its own handler (@datlechin)
-- **PR #5079** (2026-12-17): build(windows): add Microsoft Store channel to the release workflow (@datlechin)
+- **PR #5192** (2026-12-21): test(core): measure the resident peak in a process of its own (@ADAMAMZAR)
+- **PR #5184** (2026-12-21): chore(release): v0.92.0 (@datlechin)
+- **PR #5159** (2026-12-21): fix: copy identity columns, export each object under its schema, recheck Users & Roles, tie file access to one file (@datlechin)
+- **PR #5155** (2026-12-21): fix(windows): tab strip focus, settings card Invoke and the editing hold after Cancel (@datlechin)
+- **PR #5154** (2026-12-21): fix(core): give no DuckDB file access for a file on the SSH host (@err0rgod)
+- **PR #5153** (2026-12-21): feat(core-completion): suggest data types in column definitions (@err0rgod)
 
 ---
 
@@ -2703,21 +2541,24 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. windows): fix ER diagram crash, query splitter drag and terminal focus
+## X. grade statements as each engine runs them, confine DuckDB files and enforce cert
 
 **RULE**:
-When implementing operations in `windows/changelog.d/5083.fixed.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TableProApp/TablePro. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/ci-lint.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TableProApp/TablePro. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3c7fc8ad`: windows): fix ER diagram crash, query splitter drag and terminal focus. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1bdab9d3`: grade statements as each engine runs them, confine DuckDB files and enforce certificate checks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `windows/changelog.d/5083.fixed.md`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci-lint.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-Fix ER diagram crash, query splitter drag and terminal focus below the prompt.
+      # A DuckDB file's macro answers for a built-in the drivers' own SQL calls by its bare name.
+      - name: Check the DuckDB drivers call built-ins through system.main
+        run: python3 scripts/ci/check-duckdb-qualified-calls.py
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2727,4 +2568,4 @@ Fix ER diagram crash, query splitter drag and terminal focus below the prompt.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3c7fc8ad` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1bdab9d3` are properly handled with clean fallback behavior.

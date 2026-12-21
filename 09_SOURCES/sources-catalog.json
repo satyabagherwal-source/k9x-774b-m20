@@ -3013,10 +3013,10 @@
     "repository": "metalbear-co/mirrord",
     "platform": "github",
     "sourceUrl": "https://github.com/metalbear-co/mirrord",
-    "sourceVersion": "95dc1215",
+    "sourceVersion": "dd62fe75",
     "license": "MIT",
-    "contentHash": "8e84a7d68ceb8f641b08220e1076124206aa0e8bf4b2bd75c3b09476cd040804",
-    "lastHarvestedAt": "2026-12-19T20:29:32.013Z",
+    "contentHash": "542f887e427235deb152b428329c9a161e8ea7b68630ba75697e5ae1de1f2fed",
+    "lastHarvestedAt": "2026-12-21T13:00:05.224Z",
     "learningId": "learn-github-metalbear-co-mirrord"
   },
   "openkruise-kruise": {
@@ -8043,10 +8043,10 @@
     "repository": "TableProApp/TablePro",
     "platform": "github",
     "sourceUrl": "https://github.com/TableProApp/TablePro",
-    "sourceVersion": "3c7fc8ad",
+    "sourceVersion": "9929fc96",
     "license": "AGPL-3.0",
-    "contentHash": "e351e1cad58c74582b91e4fc39a63e34def16664f73945cb58f148d3d71f86f2",
-    "lastHarvestedAt": "2026-12-18T00:50:27.014Z",
+    "contentHash": "0a564b5561b8f1e8a77e5bb3c479cc083d06819065882a685bd1d81cac68856c",
+    "lastHarvestedAt": "2026-12-21T13:00:10.675Z",
     "learningId": "learn-github-tableproapp-tablepro"
   },
   "twostraws-controlroom": {
@@ -9733,10 +9733,10 @@
     "repository": "RDFLib/rdflib",
     "platform": "github",
     "sourceUrl": "https://github.com/RDFLib/rdflib",
-    "sourceVersion": "63019aeb",
+    "sourceVersion": "6786578f",
     "license": "BSD-3-Clause",
-    "contentHash": "297ab2167b1b7966494a77a7dd7c237f10ce4d5b453fe16782202d112d4c2cb8",
-    "lastHarvestedAt": "2026-12-15T18:12:00.568Z",
+    "contentHash": "b6948126e2347d40c254e1e9eab13dba0431e40c9c202fd0ca400b440d138d15",
+    "lastHarvestedAt": "2026-12-21T13:00:07.255Z",
     "learningId": "learn-github-rdflib-rdflib"
   },
   "kartiklabhshetwar-better-shot": {
