@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-21T13:16:31.006Z",
+  "updated_at": "2026-12-21T13:58:46.217Z",
   "stats": {
-    "total_discovered": 21180,
-    "approved_pending_harvest": 20154,
+    "total_discovered": 21190,
+    "approved_pending_harvest": 20164,
     "harvested_count": 0,
     "rejected_count": 1026,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 20121,
+      "COMMUNITY_AND_EXPERT": 20131,
       "OFFICIAL_DOCUMENTATION": 612,
       "STANDARDS_AND_SPECIFICATIONS": 250,
       "ENGINEERING_BLOGS": 12,
@@ -458809,6 +458809,226 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dathere-qsv-learnings.md",
         "fileName": "dathere-qsv-learnings.md"
+      }
+    },
+    "SRC-94365FF1AC5F": {
+      "id": "SRC-94365FF1AC5F",
+      "url": "https://go.uber.org/mock",
+      "title": "https://go.uber.org/mock",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T13:58:40.550Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md",
+        "fileName": "kgateway-dev-kgateway-learnings.md"
+      }
+    },
+    "SRC-60B629D07EDB": {
+      "id": "SRC-60B629D07EDB",
+      "url": "https://go.uber.org/zap",
+      "title": "https://go.uber.org/zap",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T13:58:40.818Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md",
+        "fileName": "kgateway-dev-kgateway-learnings.md"
+      }
+    },
+    "SRC-087A4069A804": {
+      "id": "SRC-087A4069A804",
+      "url": "https://golang.org/x/exp",
+      "title": "https://golang.org/x/exp",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T13:58:41.072Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md",
+        "fileName": "kgateway-dev-kgateway-learnings.md"
+      }
+    },
+    "SRC-739A3787AC1D": {
+      "id": "SRC-739A3787AC1D",
+      "url": "https://golang.org/x/sync",
+      "title": "https://golang.org/x/sync",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T13:58:41.323Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md",
+        "fileName": "kgateway-dev-kgateway-learnings.md"
+      }
+    },
+    "SRC-960488B1078F": {
+      "id": "SRC-960488B1078F",
+      "url": "https://golang.org/x/time",
+      "title": "https://golang.org/x/time",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T13:58:41.572Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md",
+        "fileName": "kgateway-dev-kgateway-learnings.md"
+      }
+    },
+    "SRC-7054DC2CA2BD": {
+      "id": "SRC-7054DC2CA2BD",
+      "url": "https://google.golang.org/genproto/googleapis/rpc",
+      "title": "https://google.golang.org/genproto/googleapis/rpc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T13:58:41.825Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md",
+        "fileName": "kgateway-dev-kgateway-learnings.md"
+      }
+    },
+    "SRC-DB851B17ECCA": {
+      "id": "SRC-DB851B17ECCA",
+      "url": "https://google.golang.org/grpc",
+      "title": "https://google.golang.org/grpc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T13:58:42.090Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md",
+        "fileName": "kgateway-dev-kgateway-learnings.md"
+      }
+    },
+    "SRC-0C740C51D4DA": {
+      "id": "SRC-0C740C51D4DA",
+      "url": "https://github.com/ucsurf",
+      "title": "https://github.com/ucsurf",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T13:58:45.719Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sqlpage-sqlpage-learnings.md",
+        "fileName": "sqlpage-sqlpage-learnings.md"
+      }
+    },
+    "SRC-4E5C351E3DD1": {
+      "id": "SRC-4E5C351E3DD1",
+      "url": "https://github.com/sqlpage/SQLPage/pull/1471",
+      "title": "https://github.com/sqlpage/SQLPage/pull/1471",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T13:58:45.972Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sqlpage-sqlpage-learnings.md",
+        "fileName": "sqlpage-sqlpage-learnings.md"
+      }
+    },
+    "SRC-8E6F186C6ADF": {
+      "id": "SRC-8E6F186C6ADF",
+      "url": "https://github.com/sqlpage/SQLPage/issues/631",
+      "title": "https://github.com/sqlpage/SQLPage/issues/631",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T13:58:46.217Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sqlpage-sqlpage-learnings.md",
+        "fileName": "sqlpage-sqlpage-learnings.md"
       }
     }
   }

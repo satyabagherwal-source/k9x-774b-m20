@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261219-WQ7F",
-    "timestamp": "2026-12-19T02:03:42.891Z",
-    "repository": "dathere/qsv",
-    "learningId": "learn-github-dathere-qsv",
-    "contentHash": "d346e699d6d8c05c3e5311efb8e9e8e9646331370c282b6d9a8698dc585f8d39",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-EYAG",
-    "timestamp": "2026-12-19T02:17:53.176Z",
-    "repository": "inclusionAI/Ming-Image-0.1-Design",
-    "learningId": "learn-huggingface-inclusionai-ming-image-0-1-design",
-    "contentHash": "a0235b67b79146297770c0f873df547e6d8e4097db7d2dad799717160d1ed6f0",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-F0BL",
-    "timestamp": "2026-12-19T02:17:55.809Z",
-    "repository": "ouch-org/ouch",
-    "learningId": "learn-github-ouch-org-ouch",
-    "contentHash": "90a59307edb086228ac755b7d310fe10f45fd6457991d13bf36a2f7f93b94acd",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261219-F6J9",
     "timestamp": "2026-12-19T02:18:03.861Z",
     "repository": "chaos-mesh/chaos-mesh",
@@ -7490,6 +7445,51 @@
     "repository": "sfu-db/connector-x",
     "learningId": "learn-github-sfu-db-connector-x",
     "contentHash": "8f890c716045d7c9d6c6562f68d0a049ec0f1917c4bc81982cf0cef2fa2b5481",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-BMR8",
+    "timestamp": "2026-12-21T13:58:29.108Z",
+    "repository": "kgateway-dev/kgateway",
+    "learningId": "learn-github-kgateway-dev-kgateway",
+    "contentHash": "7abea5f8102bfff4fb548198c7257319135166fb1368ae9e153eaa7b966f6e87",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-BQAG",
+    "timestamp": "2026-12-21T13:58:33.688Z",
+    "repository": "sqlpage/SQLPage",
+    "learningId": "learn-github-sqlpage-sqlpage",
+    "contentHash": "2f743b72fadf3770e900a77e1315ad6f968225f700b3a4fff53276dc909e9c31",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-BRM3",
+    "timestamp": "2026-12-21T13:58:35.403Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "9b7fca5d859acfa0a9730bef7c4743eebf351d65aa08ef88cd563a3678726bfa",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
     "barriers": {

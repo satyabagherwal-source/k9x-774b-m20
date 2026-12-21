@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-21T13:41:59.291Z",
-    "lastVerified": "2026-12-21T13:41:59.291Z",
+    "lastChecked": "2026-12-21T13:58:39.841Z",
+    "lastVerified": "2026-12-21T13:58:39.841Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -332,22 +332,21 @@
     "lastVerified": "2026-12-20T18:00:06.664Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "Nucleoid",
+    "name": "NucleoidAI/Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-21T12:47:38.308Z",
-    "lastVerified": "2026-12-21T12:47:38.308Z",
+    "lastChecked": "2026-12-21T13:58:34.246Z",
+    "lastVerified": "2026-12-21T13:58:34.246Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "3c7e09386f4f1bf3db70112df6eb029d843302a5dd127576308ab5312cb54d95",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "contentHash": "9b7fca5d859acfa0a9730bef7c4743eebf351d65aa08ef88cd563a3678726bfa",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "99ce135c"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "lapce-lapce": {
     "name": "lapce/lapce",
@@ -1727,9 +1726,9 @@
   "nexus-xyz-nexus-zkvm": {
     "name": "nexus-zkvm",
     "officialUrl": "https://github.com/nexus-xyz/nexus-zkvm",
-    "lastChecked": "2026-12-21T05:15:40.729Z",
+    "lastChecked": "2026-12-21T13:58:24.791Z",
     "revisionIdentifier": "f2ad1265",
-    "lastVerified": "2026-12-21T05:15:40.729Z"
+    "lastVerified": "2026-12-21T13:58:24.791Z"
   },
   "memvid-memvid": {
     "name": "memvid",
@@ -2116,9 +2115,9 @@
   "sayanarijit-xplr": {
     "name": "xplr",
     "officialUrl": "https://github.com/sayanarijit/xplr",
-    "lastChecked": "2026-12-19T21:08:51.040Z",
+    "lastChecked": "2026-12-21T13:58:14.826Z",
     "revisionIdentifier": "e91f74b1",
-    "lastVerified": "2026-12-19T21:08:51.040Z"
+    "lastVerified": "2026-12-21T13:58:14.826Z"
   },
   "hf-altworld-hemmingway-1": {
     "name": "HemmingwayAI/Hemmingway-1",
@@ -2915,22 +2914,21 @@
     "lastVerified": "2026-12-20T05:10:56.664Z"
   },
   "kgateway-dev-kgateway": {
-    "name": "kgateway",
+    "name": "kgateway-dev/kgateway",
     "officialUrl": "https://github.com/kgateway-dev/kgateway",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-20T07:48:00.366Z",
-    "lastVerified": "2026-12-20T07:48:00.366Z",
+    "lastChecked": "2026-12-21T13:58:26.769Z",
+    "lastVerified": "2026-12-21T13:58:26.769Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kgateway-dev-kgateway",
-    "contentHash": "07c565fb643e45c422fb207790563d52ed64bf7f8c4a54df72f7a27ad74aa740",
+    "contentHash": "7abea5f8102bfff4fb548198c7257319135166fb1368ae9e153eaa7b966f6e87",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "9565d2d8"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "zilliztech-attu": {
     "name": "attu",
@@ -5469,22 +5467,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "sqlpage-sqlpage": {
-    "name": "SQLPage",
+    "name": "sqlpage/SQLPage",
     "officialUrl": "https://github.com/sqlpage/SQLPage",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-20T05:11:03.986Z",
-    "lastVerified": "2026-12-20T05:11:03.986Z",
+    "lastChecked": "2026-12-21T13:58:31.544Z",
+    "lastVerified": "2026-12-21T13:58:31.544Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-sqlpage-sqlpage",
-    "contentHash": "f64b7727bfb56a4359e427da33656238b28bcfddeeb131d908f7133c2ccc004d",
+    "contentHash": "2f743b72fadf3770e900a77e1315ad6f968225f700b3a4fff53276dc909e9c31",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "0696b642"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "cloudwego-volo": {
     "name": "volo",
@@ -9570,9 +9567,9 @@
   "alin23-lunar": {
     "name": "Lunar",
     "officialUrl": "https://github.com/alin23/Lunar",
-    "lastChecked": "2026-12-18T01:50:15.005Z",
+    "lastChecked": "2026-12-21T13:58:19.794Z",
     "revisionIdentifier": "06950e25",
-    "lastVerified": "2026-12-18T01:50:15.005Z"
+    "lastVerified": "2026-12-21T13:58:19.794Z"
   },
   "davo20019-seo-analysis": {
     "name": "seo-analysis",
@@ -11461,9 +11458,9 @@
   "jsonld-java-jsonld-java": {
     "name": "jsonld-java",
     "officialUrl": "https://github.com/jsonld-java/jsonld-java",
-    "lastChecked": "2026-12-15T18:41:11.684Z",
+    "lastChecked": "2026-12-21T13:58:17.299Z",
     "revisionIdentifier": "4a7305f2",
-    "lastVerified": "2026-12-15T18:41:11.684Z"
+    "lastVerified": "2026-12-21T13:58:17.299Z"
   },
   "elai950-alerttoast": {
     "name": "AlertToast",

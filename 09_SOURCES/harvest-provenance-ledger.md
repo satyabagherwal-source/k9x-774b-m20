@@ -20790,3 +20790,6 @@ Every entry in this ledger must capture:
 | `learn-github-jacklandrin-onlyswitch` | `https://github.com/jacklandrin/OnlySwitch` | `ea87aa0c` | Multi-dimensional audit evidence | 2026-12-21T13:41:51.033Z |
 | `learn-github-karmada-io-karmada` | `https://github.com/karmada-io/karmada` | `d016dff9` | Multi-dimensional audit evidence | 2026-12-21T13:41:54.253Z |
 | `learn-github-sfu-db-connector-x` | `https://github.com/sfu-db/connector-x` | `f9edf33d` | Multi-dimensional audit evidence | 2026-12-21T13:41:55.735Z |
+| `learn-github-kgateway-dev-kgateway` | `https://github.com/kgateway-dev/kgateway` | `181610b3` | Multi-dimensional audit evidence | 2026-12-21T13:58:29.114Z |
+| `learn-github-sqlpage-sqlpage` | `https://github.com/sqlpage/SQLPage` | `193aef90` | Multi-dimensional audit evidence | 2026-12-21T13:58:33.694Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `b5fd051d` | Multi-dimensional audit evidence | 2026-12-21T13:58:35.409Z |

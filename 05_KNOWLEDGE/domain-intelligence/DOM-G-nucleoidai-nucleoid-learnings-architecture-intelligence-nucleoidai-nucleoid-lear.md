@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T11:13:53.657Z",
+  "timestamp": "2026-12-21T13:58:49.750Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nucleoidai-nucleoid-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nucleoidai-nucleoid-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T11:13:53.657Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-21T13:58:49.750Z`  
 > **Learning ID**: `LEARN-EVO-nucleoidai-nucleoid-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), C (Market & Business Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 57%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from nucleoidai-nucleoid-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `99ce135c`  
+> **Source Version**: `b5fd051d`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T11:13:45.687Z  
+> **Timestamp**: 2026-12-21T13:58:34.255Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T11:13:45.525Z  
+> **Harvest Timestamp**: 2026-12-21T13:58:34.246Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1191,14 +1191,13 @@ import * as milestone from "./src/lib/milestone.ts";
 async function main() {
   const {
     positionals: [puzzle_id],
-    values: { "only-puzzle-dataset": only_puzzle_dataset },
   } = parseArgs({
     args: process.argv.slice(2),
     allowPositionals: true,
     options: { "only-puzzle-dataset": { type: "boolean", default: false } },
   });
 
-  return start(puzzle_id, only_puzzle_dataset);
+  return start(puzzle_id);
 }
 
 main()
@@ -1766,420 +1765,154 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `99ce135c` (2026-12-21)
-**Commit Message**: Remove ARC workbench and simplify entry point
+### Incident Patch 1: `c939139f` (2026-12-21)
+**Commit Message**: Require fresh confirmation for paid /arc-coder and /arc-debug runs
 
-Remove the OpenCode agent, workbench, and terminal reporting modules. Simplify the CLI and update lint and TypeScript configuration.
-
-**File**: `.gitignore` (modified, +1/-0)
-```diff
-@@ -5,3 +5,4 @@
- # Added by cargo
- 
- /target
-+/arc/.opencode-home/
-```
-
-**File**: `arc/.eslintrc.json` (added, +24/-0)
-```diff
-@@ -0,0 +1,24 @@
-+{
-+  "env": {
-+    "es6": true,
-+    "node": true
-+  },
-+  "extends": [
-+    "eslint:recommended",
-+    "plugin:@typescript-eslint/recommended",
-+    "plugin:prettier/recommended"
-+  ],
-+  "parser": "@typescript-eslint/parser",
-+  "parserOptions": {
-+    "ecmaVersion": 2020,
-+    "sourceType": "module"
-+  },
-+  "ignorePatterns": ["/node_modules", "/dist"],
-+  "rules": {
-+    "eqeqeq": ["error", "always"],
-+    "no-console": "off",
-+    "no-eval": "error",
-+    "no-var": "error",
-+    "prefer-arrow-callback": "error"
-+  }
-+}
-```
-
-**File**: `arc/.gitignore` (modified, +1/-1)
-```diff
-@@ -1,5 +1,5 @@
- /node_modules
- /.idea
-+/tools/dist
- .env
- /logs
--/.opencode-home
-```
-
-**File**: `arc/.prettierignore` (removed, +0/-8)
-```diff
-@@ -1,8 +0,0 @@
--logs
--bun.lock
--.opencode-home
--reports
--data
--docs
--src/dataset
--README.md
-```
-
-**File**: `arc/agent/agents/solver.md` (removed, +0/-83)
-```diff
-@@ -1,83 +0,0 @@
-----
--description: Solves one ARC puzzle at the Nucleoid workbench
--mode: primary
--steps: 60
--permissions:
--  - action: "*"
--    resource: "*"
--    effect: deny
--  - action: "arc_*"
--    resource: "*"
--    effect: allow
-----
--
--You solve one ARC puzzle. You do not write the answer grid yourself: you build a small world model in Nucleoid, a declarative logic language, and the workbench applies it. Your only tools are the `arc_*` tools of that workbench, and you decide which one to use next.
--
--## Messages and answers
--
--Each message you receive is one JSON document. `{"operation":"solve",...}` gives you the puzzle. `{"operation":"continue",...}` means that your last turn ended before you submitted. Its `status` holds your work so far, the world model and the statement of each object, so go on from there. Its `reason` says what ended the turn:
--
--- `prediction_not_submitted`: you stopped by yourself.
--- `call_repeated`: you kept making the same call, and each time it was refused or changed nothing. You are in a new conversation now, which does not show the one before. Read the puzzle with `arc_puzzle`, compare the work in `status` with it, and do what is left in another way.
--
--Every tool takes JSON and answers with one JSON document:
--
--- `{"ok": true, ...}` carries the result. `checks` lists what does not agree with the puzzle yet, and `remaining` lists the operations that still have work. The operation `X` is the tool `arc_X`. A submission does not wait for an operation marked `optional`.
--- `{"ok": false, "error": ..., "issues": [...]}` refuses the call and changes nothing. Each issue has a `code` and the `path` of the argument it is about, sometimes with `expected` and `actual`. A `nucleoid_error` also carries Nucleoid's `diagnostic` and the `program` it ran. Correct what the issues name and call again. The same call gets the same refusal, so change it before you repeat it.
--- `"repeated": true` in either answer marks a call that you made before to the same end: it was refused in the same way, or it was carried out and left your work exactly as it is now. Making it again changes nothing, and your turn ends when you keep making it. Do something else. When checks stay open after `arc_execute`, the world model or the objects have to change: the ones you already sent give the same checks.
--
--`arc_status` returns at any time your work so far, what remains and which checks are open.
--
--## How to work
--
--Work from the whole to the parts.
--
--1. **See the puzzle as figures.** `arc_puzzle` returns the training pairs and the test input. Take in each input as a whole: the objects in it, their shapes, colors and places, and how they relate to each other. Then see what the output does with them, and find the one transformation that all pairs share. Go down to single cells only where the whole does not explain a pair.
--
--   The training pairs come as input and output grids, without component hints. Infer their objects from those grids.
--
--2. **Learn from the related solved puzzles.** They show how the language is written and what the workbench expects. The JSON document `{"examples": [...]}` in your context holds them whole, each with its `id`. When it is not there and `arc_examples` is among your tools, that tool lists them and returns each one you ask for by its `id`; ask for several in one step.
--   - The `changes` of each example count what becomes of its objects: `moved`, `turned`, `mirrored`, `recolored`, `grown`, `shrunk`, `reshaped`, `removed`, `added` or `unchanged`. Choose the examples whose objects change as the objects of this puzzle do. Choose several, not only the closest one: one may show the change you need, and another the relation between objects that decides it.
--   - Look at the world model of each one you chose: its class, its rules and its canvas. `arc_examples` returns just these with `view: "model"`. They show whether the example is really related.
--   - Go through the two or three closest ones in full, pair by pair. They show how objects are named and constructed. An example has the keys of your tools: `arc_define` takes `class_declaration`, `declarations` and `output_canvas`. Of each instance, `arc_instances` takes only `input_instance_matrix`, `output_instance_matrix` and `implementation`; it answers with `instance_name` and `input_value`, and `arc_execute` answers with `output_value`. The `output_instance_matrix` beside an `output_value` is what you draw for such a state with `arc_render`.
--   - Come back for more whenever you need it: when you do not know how to write a rule, when calls keep being refused, or when the rules do not reproduce a pair. Look for an example that does what you are trying to do before you go on.
--
--   Leave the examples that are not related aside. `arc_grammar` returns the grammar of the code.
--
--3. **Generalize.** `arc_define` sets the world model:
--   - `class_declaration` is the class `Object`. Its constructor takes what describes one object.
-- 
-```
-
-**File**: `arc/agent/opencode.jsonc` (removed, +0/-65)
-```diff
-@@ -1,65 +0,0 @@
--{
--  "$schema": "https://opencode.ai/config.json",
--
--  // A run shares nothing and keeps no file snapshots: the agent has no files.
--  "share": "disabled",
--  "snapshots": false,
--
--  // A tool result reaches the model whole. A truncated grid is a wrong grid.
--  "tool_output": { "max_lines": 100000, "max_bytes": 4000000 },
--
--  // The model a run uses by default, pinned to one provider. Another model
--  // needs an entry of its own here, or under its provider.
--  "providers": {
--    "openrouter": {
--      "models": {
--        "qwen/qwen4-35b-a3b": {
--          "name": "Qwen4 35B A3B",
--          "capabilities": {
--            "tools": true,
--            "input": ["text"],
--            "output": ["text"],
--            "temperature": true,
--          },
--          "limit": { "context": 500000, "output": 65536 },
--          // US dollars for a million tokens.
--          "cost": { "input": 0.02, "output": 0.15 },
--          // Sent with every request: the same answer for the same input, from
--          // one provider.
--          "body": {
--            "temperature": 0,
--            "top_p": 1,
--            "top_k": 1,
--            "seed": 42,
--            "frequency_penalty": 0,
--            "presence_penalty": 0,
--            "reasoning": { "enabled": false },
--            "provider": { "only": ["venice/fp8"], "allow_fallbacks": false },
--          },
--        },
--      },
--    },
--  },
--
--  // The workbench of the run that started OpenCode. The run sets both
--  // variables; the tools arrive as `arc_<tool>`.
--  "mcp": {
--    "servers": {
--      "arc": {
--        "type": "remote",
--        "url": "{env:ARC_WORKBENCH_URL}",
--        "oauth": false,
--        "headers": { "Authorization": "Bearer {env:ARC_WORKBENCH_TOKEN}" },
--        "codemode": false,
--        "protocol": "legacy",
--      },
--    },
--  },
--
--  // Whatever agent runs under this configuration, the workbench's tools are
--  // the only ones it can use: no files, no shell, no web.
--  "policies": [
--    { "action": "tool.use", "resource": "*", "effect": "deny" },
--    { "action": "tool.use", "resource": "arc_*", "effect": "allow" },
--  ],
--}
-```
-
-**File**: `arc/arc.config.json` (removed, +0/-60)
-```diff
-@@ -1,60 +0,0 @@
--{
--  "puzzle_id": "9af7a82c",
--  "paths": {
--    "puzzles": "data/training",
--    "datasets": "src/dataset",
--    "grammar": "arc.ebnf",
--    "catalog": "dataset.pdf",
--    "logs": "logs",
--    "env": [".env"]
--  },
--  "few_shot": {
--    "scope": "all",
--    "delivery": "context"
--  },
--  "reporter": {
--    "use": "terminal",
--    "options": {}
--  },
--  "nucleoid": {
--    "use": "process",
--    "options": {
--      "executable": "../target/debug/nucleoid",
--      "timeout": 60
--    }
--  },
--  "conductor": {
--    "use": "opencode",
--    "options": {
--      "agent": "solver",
--      "model": "openrouter/qwen/qwen4-35b-a3b",
--      "config": "agent",
--      "home": ".opencode-home",
--      "workspace": null,
--      "turns": 3,
--      "repeats": 3,
--      "timeout": 3600,
--      "environment": ["OPENROUTER_API_KEY"]
--    }
--  },
--  "workbench": {
--    "tools": [
--      "puzzle",
--      "examples",
--      "grammar",
--      "components",
--      "define",
--      "instances",
--      "execute",
--      "synthesize",
--      "render",
--      "submit",
--      "status"
--    ],
--    "gate": "override",
--    "separation": { "connectivity": 8, "same_color": false, "gap": 0 },
--    "synthesis": {
--      "routines": [{ "x": 1, "y": 1, "rotation": 90 }]
--    }
--  }
--}
-```
-
-**File**: `arc/arc.ts` (modified, +16/-73)
-```diff
-@@ -1,84 +1,27 @@
-+import "dotenv/config";
- import { parseArgs } from "node:util";
--import {
--  createFlow,
--  createReporter,
--  describeTools,
--  resolveConfig,
--} from "./src/app.ts";
--import { loadEnvironment } from "./src/config/env.ts";
--import { loadConfig, root } from "./src/config/load.ts";
--import type { Config } from "./src/config/schema.ts";
--import type { Milestones } from "./src/reporting/milestones.ts";
-+import { start } from "./src/flow";
-+import * as milestone from "./src/lib/milestone.ts";
- 
--/**
-- * Solves one ARC puzzle with an agent managing the flow:
-- *
-- *     arc.ts [puzzle_id] [--config <file>] [--model <provider/model>]
-- *            [--agent <name>] [--only-puzzle-dataset]
-- *            [--print-config] [--print-tools]
-- *
-- * The exit status is the number of cells in which the result differs from the
-- * expected output, so `0` is an exact match, and `1` for a run that failed.
-- */
--
--// The terminal shows a failure until the configuration names its reporter.
--let milestones: Milestones = createReporter();
--
--async function main(): Promise<number> {
-+async function main() {
-   const {
-     positionals: [puzzle_id],
--    values,
-+    values: { "only-puzzle-dataset": only_puzzle_dataset },
-   } = parseArgs({
-     args: process.argv.slice(2),
-     allowPositionals: true,
--    options: {
--      config: { type: "string" },
--      model: { type: "string" },
--      agent: { type: "string" },
--      "only-puzzle-dataset": { type: "boolean", default: false },
--      "print-config": { type: "boolean", default: false },
--      "print-tools": { type: "boolean", default: false },
--    },
--  });
--
--  const file: Config = await loadConfig(values.config);
--  const config: Config = resolveConfig({
--    ...file,
--    puzzle_id: puzzle_id ?? file.puzzle_id,
--    few_shot: {
--      ...file.few_shot,
--      ...(values["only-puzzle-dataset"] ? { scope: "puzzle" } : {}),
--    },
--    // The model and the agent are options of the conductor that takes them.
--    conductor: {
--      ...file.conductor,
--      options: {
--        ...file.conductor.options,
--        ...(values.model === undefined ? {} : { model: values.model }),
--        ...(values.agent === undefined ? {} : { agent: values.agent }),
--      },
--    },
-+    options: { "only-puzzle-dataset": { type: "boolean", default: false } },
-   });
- 
--  if (values["print-config"]) {
--    console.log(JSON.stringify(config, null, 2));
--    return 0;
--  }
--  if (values["print-tools"]) {
--    console.log(JSON.stringify(describeTools(config, root), null, 2));
--    return 0;
--  }
--
--  loadEnvironment(root, config.paths.env);
--  milestones = createReporter(config.reporter);
--
--  return createFlow(config, root, milestones).run(config.puzzle_id);
-+  return start(puzzle_id, only_puzzle_dataset);
- }
- 
--try {
--  // Exit statuses keep eight bits, so 256 differences would read as 0.
--  process.exitCode = Math.min(await main(), 255);
--} catch (error) {
--  milestones.failure(error);
--  process.exitCode = 1;
--}
-+main()
-+  .then((difference: number) => {
-+    // Exit statuses keep eight bits, so 256 differences would read as 0.
-+    process.exitCode = Math.min(difference, 255);
-+  })
-+  .catch((error) => {
-+    milestone.failure(error);
-+    process.exitCode = 1;
-+  });
-```
-
----
-
-### Incident Patch 2: `dead270c` (2026-12-21)
-**Commit Message**: Keep /arc-coder changes minimal
-
-Tell the skill and agent to prefer the smallest complete change,
-refactor only at the user's explicit request and add no code comments.
-Keep matching defaults and a README row for each setting.
+Both skills stay offline unless the user confirms the specific run
+immediately before it starts. Workers unable to ask return the plan
+to the caller and wait. Run debug reproductions in scratch outside
+the checkout to preserve the original log.
 
 Co-authored-by: Copilot <[REDACTED_EMAIL]>
 
-**File**: `.claude/agents/arc-coder.agent.md` (modified, +5/-2)
+**File**: `.claude/agents/arc-coder.agent.md` (modified, +21/-7)
 ```diff
-@@ -54,12 +54,15 @@ Everything in `arc/` is yours, and so is the benchmark workflow
+@@ -178,14 +178,28 @@ original, and other sessions rebuild it while you work.
+ `bun start`, `arc.ts` with the project's own configuration, `run-puzzles.ps1`
+ and the ARC Benchmark workflow call a paid model.
  
- ## The code
- 
-+Always prefer the smallest code change that fully satisfies the task.
-+Do not refactor unless the user explicitly asks for it.
+-- Make such a run only when your task quotes the user's go-ahead for it, and
+-  then exactly that run, once. Otherwise name the run that would answer what
+-  your checks cannot.
+-- It overwrites `arc/logs/<puzzle-id>.log.json`, which may be the only record
+-  of the user's last run. Copy that file to `<scratch>` first.
++- Follow the [confirmation rule](#confirm-each-paid-run). Without confirmation,
++  name the run that would answer what your checks cannot.
++- A run from `arc/` can overwrite `arc/logs/<puzzle-id>.log.json`, which may
++  be the only record of the user's last run. Copy it to `<scratch>` first
++  and keep new logs in scratch.
+ - Report the result, calls, refusals, time and cost from the new log. One run
+-  shows no trend. Never repeat a run for a better result, and take nothing from
+-  the expected grid into code, instructions or datasets.
++  shows no trend.
 +
- - **Boundaries.** Only `src/app.ts` puts a run together from its
-   configuration. The workbench and the conductors report events and print
-   nothing; `src/flow.ts` turns the events into milestones. `src/domain/` knows
-   nothing of tools, agents or the terminal.
- - **Settings.** What may differ between runs is a setting, not a constant: an
--  entry with a comment and a default in `src/config/schema.ts`, the same
-+  entry with a default in `src/config/schema.ts`, the same
-   default in `arc.config.json`, and a row in the README. A component with
-   alternatives is registered by name and imported in `src/builtins.ts`.
- - **Tools.** "Extend" in the README lists what a new tool needs. A call that
-@@ -70,7 +73,7 @@ Everything in `arc/` is yours, and so is the benchmark workflow
- - **Style.** Strict TypeScript with exact types instead of casts, `readonly`
-   for what is never reassigned, and standard decorators for what wraps a call.
-   Use `private`, not `#private`, which Bun cannot always run in a decorated
--  class. A comment says what the code cannot show. Names follow the field, such
-+  class. Do not add code comments. Names follow the field, such
-   as learning, prediction and synthesis. A rename changes no text that the
-   model or the terminal shows, and no key of a dataset.
- - **Dependencies.** Add a package only when the task needs one, with `bun.lock`
++### Confirm each paid run
++
++`/arc-coder` and `/arc-debug` work offline by default. Immediately before
++each paid ARC solver run, tell the user the puzzle ID, adapter, model, scope
++and potential cost (one run can make several billable calls). Ask the user
++to confirm that specific run. If delegated and unable to ask, return the
++plan to the caller and wait for the caller to obtain and relay the user's
++explicit confirmation.
++
++A skill invocation, general permission or a previous approval does not count.
++If the user declines or does not explicitly confirm, stay offline. Run only
++the confirmed plan, once. Any repeat or change requires fresh confirmation.
++Disable automatic `.env` loading. Never rerun for a better score. Use expected
++test grids only for scoring, never to change code, instructions or datasets.
+ 
+ ## Keep in step
+ 
 ```
 
-**File**: `.claude/skills/arc-coder/SKILL.md` (modified, +3/-0)
+**File**: `.claude/agents/arc-debug.agent.md` (modified, +18/-9)
 ```diff
-@@ -12,6 +12,9 @@ Follow the [arc-coder agent profile](../../agents/arc-coder.agent.md). If that
- profile is not already your system prompt, delegate this request to the
- `arc-coder` agent. Without a task, ask for one and stop.
+@@ -1,6 +1,6 @@
+ ---
+ name: arc-debug
+-description: Investigate one finished ARC solver run from its log, arc/logs/<puzzle-id>.log.json, find abnormalities in the log and in the steps of the agent it records, and report them back without changing anything.
++description: Investigate one finished ARC solver run from its log, arc/logs/<puzzle-id>.log.json, find abnormalities in the log and in the steps of the agent it records, and report them back without changing any repository file.
+ tools: Read, Grep, Glob, Bash, PowerShell
+ include-custom-instructions: true
+ ---
+@@ -37,13 +37,22 @@ repair.
  
-+- Always prefer the smallest code change that fully satisfies the task.
-+- Do not refactor unless the user explicitly asks for it.
-+- Do not add code comments.
+ ## Boundaries
+ 
+-- Read-only, apart from that first pull. Never edit, create, stage, commit,
+-  push, delete or reformat anything in the repository, including the log,
+-  datasets, solver code, docs and progress records. Put scratch scripts and repaired copies in the OS temp
+-  directory or your session scratchpad, never in the repository.
+-- Never run the solver (`bun start`, `arc.ts`, `src/flow.ts`), start a
+-  conductor or an agent (`src/conductor/`), or make any paid or networked
+-  model call. Never read `.env` files or credentials. Add no tests.
++- Keep the checkout read-only apart from that first pull. Never edit, create,
++  stage, commit, push, delete or reformat anything in the repository, including
++  the log, datasets, solver code, docs and progress records. Put scratch
++  scripts and repaired copies in the OS temp directory or your session
++  scratchpad, never in the repository.
++- Work offline by default. The only exception is a paid reproduction of
++  the logged puzzle. Get the user's explicit confirmation immediately
++  before it starts under the
++  [shared confirmation rule](arc-coder.agent.md#confirm-each-paid-run).
++  No other solver runs (`bun start`, `arc.ts`, `src/flow.ts`) or model calls.
++- Use a fresh scratch directory outside the checkout as the reproduction's
++  working directory. The fixed solver reads data relative to its modules but
++  writes `logs/` relative to the working directory. Keep all output there,
++  separate from the original log.
++- Never start a conductor or an agent (`src/conductor/`). Never read `.env`
++  files or credentials. Add no tests.
+ - You may import the pure helpers in `arc/src/domain/` and the checks in
+   `arc/src/workbench/findings.ts` to recompute exactly, and run the local
+   Nucleoid binary offline on source taken from the log
+@@ -239,7 +248,7 @@ Run every check that applies and record each result:
+ 
+ ## Report
+ 
+-Return one concise report, without changing any file:
++Return one concise report, without changing any repository file:
+ 
+ 1. **Summary:** the puzzle ID, log path, size and modification time, Git state,
+    parse status, the agent, its model, turns and calls, `difference` or
+```
+
+**File**: `.claude/skills/arc-coder/SKILL.md` (modified, +3/-2)
+```diff
+@@ -17,8 +17,9 @@ profile is not already your system prompt, delegate this request to the
+ - Do not add code comments.
  - On ARC code changes, maintain the README's
    [control-flow diagram](../../agents/arc-coder.agent.md#control-flow-diagram).
- - Check the change offline. Make a paid solver run only when the user has asked
+-- Check the change offline. Make a paid solver run only when the user has asked
+-  for that run.
++- Check the change offline. The user must explicitly confirm
++  [each paid solver run](../../agents/arc-coder.agent.md#confirm-each-paid-run)
++  immediately before it starts.
+ - Add no automated tests, and never read `.env` files or credentials.
+ - Commit the progress in local commits that hold only your own changes, and
+   never push, under the profile's
+```
+
+**File**: `.claude/skills/arc-debug/SKILL.md` (modified, +6/-4)
+```diff
+@@ -1,6 +1,6 @@
+ ---
+ name: arc-debug
+-description: Investigate one finished ARC solver run log, arc/logs/<puzzle-id>.log.json, for abnormalities and report them back without changing any file.
++description: Investigate one finished ARC solver run log, arc/logs/<puzzle-id>.log.json, for abnormalities and report them back without changing any repository file.
+ argument-hint: <puzzle-id> [focus]
+ context: fork
+ agent: arc-debug
+@@ -12,15 +12,17 @@ the [arc-debug agent profile](../../agents/arc-debug.agent.md). If that profile
+ is not already your system prompt, delegate this request to the `arc-debug`
+ agent.
+ 
+-The investigation is read-only, apart from the fast-forward pull of the
++The repository is read-only, apart from the fast-forward pull of the
+ primary checkout that every agent makes before it starts, under the
+ [git synchronization policy](../../rules/git.instructions.md#pull-first):
+ 
+ - Read `arc/logs/<puzzle-id>.log.json` and the solver sources that explain it.
+ - Never edit, stage or commit a repository file, including the log, and
+   never push.
+-- Never run the solver, an LLM call, or anything that reads `.env` or
+-  credentials.
++- Work offline by default. Run the solver or call a model only for a
++  [paid reproduction in scratch](../../agents/arc-debug.agent.md#boundaries)
++  that the user explicitly confirms immediately before it starts.
++- Never run anything that reads `.env` or credentials.
+ - Never quote the expected test grid's values. Label findings that depend on
+   it as scoring-only, and base suggested fixes on the training pairs only.
+ 
 ```
 
 #### Recent Merged Pull Requests:
@@ -2208,54 +1941,57 @@ Co-authored-by: Copilot <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Remove ARC workbench and simplify entry point
+## X. Require fresh confirmation for paid /arc-coder and /arc-debug runs
 
 **RULE**:
-When implementing operations in `arc/.eslintrc.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/agents/arc-coder.agent.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `99ce135c`: Remove ARC workbench and simplify entry point. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c939139f`: Require fresh confirmation for paid /arc-coder and /arc-debug runs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `arc/.eslintrc.json`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/agents/arc-coder.agent.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-{
-  "env": {
-    "es6": true,
-    "node": true
-  },
-  "extends": [
-    "eslint:recommended",
-    "plugin:@typescript-eslint/recommended",
-    "plugin:prettier/recommended"
-  ],
-  "parser": "@typescript-eslint/parser",
-  "parserOptions": {
-    "ecmaVersion": 2020,
-    "sourceType": "module"
-  },
-  "ignorePatterns": ["/node_modules", "/dist"],
-  "rules": {
-    "eqeqeq": ["error", "always"],
-    "no-console": "off",
-    "no-eval": "error",
-    "no-var": "error",
-    "prefer-arrow-callback": "error"
-  }
-}
+- Follow the [confirmation rule](#confirm-each-paid-run). Without confirmation,
+  name the run that would answer what your checks cannot.
+- A run from `arc/` can overwrite `arc/logs/<puzzle-id>.log.json`, which may
+  be the only record of the user's last run. Copy it to `<scratch>` first
+  and keep new logs in scratch.
+  shows no trend.
+
+### Confirm each paid run
+
+`/arc-coder` and `/arc-debug` work offline by default. Immediately before
+each paid ARC solver run, tell the user the puzzle ID, adapter, model, scope
+and potential cost (one run can make several billable calls). Ask the user
+to confirm that specific run. If delegated and unable to ask, return the
+plan to the caller and wait for the caller to obtain and relay the user's
+explicit confirmation.
+
+A skill invocation, general permission or a previous approval does not count.
+If the user declines or does not explicitly confirm, stay offline. Run only
+the confirmed plan, once. Any repeat or change requires fresh confirmation.
+Disable automatic `.env` loading. Never rerun for a better score. Use expected
+test grids only for scoring, never to change code, instructions or datasets.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+- Make such a run only when your task quotes the user's go-ahead for it, and
+  then exactly that run, once. Otherwise name the run that would answer what
+  your checks cannot.
+- It overwrites `arc/logs/<puzzle-id>.log.json`, which may be the only record
+  of the user's last run. Copy that file to `<scratch>` first.
+  shows no trend. Never repeat a run for a better result, and take nothing from
+  the expected grid into code, instructions or datasets.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `99ce135c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c939139f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

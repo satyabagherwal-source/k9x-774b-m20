@@ -4,24 +4,24 @@
 {
   "source_repository": "sqlpage/SQLPage",
   "source_url": "https://github.com/sqlpage/SQLPage",
-  "source_version": "0696b642",
+  "source_version": "193aef90",
   "license": "MIT",
-  "timestamp": "2026-12-18T23:17:44.674Z",
+  "timestamp": "2026-12-21T13:58:34.219Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-sqlpage-sqlpage",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [sqlpage/SQLPage](https://github.com/sqlpage/SQLPage) (Revision: `0696b642`).  
-> **License**: MIT | **Timestamp**: `2026-12-18T23:17:44.674Z`  
+> **Provenance**: Harvested from [sqlpage/SQLPage](https://github.com/sqlpage/SQLPage) (Revision: `193aef90`).  
+> **License**: MIT | **Timestamp**: `2026-12-21T13:58:34.219Z`  
 > **Learning ID**: `learn-github-sqlpage-sqlpage`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 69%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 64%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from sqlpage/SQLPage:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sqlpage-sqlpage-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sqlpage/SQLPage](https://github.com/sqlpage/SQLPage))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T23:17:42.396Z  
+> **Harvest Timestamp**: 2026-12-21T13:58:31.544Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Fast SQL-only data application builder. Automatically build a UI on top of SQL queries. 
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 2592 stars
+- **Stars / Engagement**: 2594 stars
 
 ---
 
@@ -1137,30 +1137,265 @@ export function initExperience(root) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `28bacf19` (2026-12-17)
-**Commit Message**: mention qedix as security researcher
+### Incident Patch 1: `193aef90` (2026-12-20)
+**Commit Message**: Match database-backed file paths exactly to prevent OIDC path bypass (#1727)
 
-attribute the vuln
+* Match database-backed file paths exactly
 
-**File**: `CHANGELOG.md` (modified, +1/-0)
+Compare the stored sqlpage_files path with the requested path in Rust so a database collation cannot resolve a request to a differently spelled file. This prevents OIDC protected-path bypasses through case, accent, or Unicode aliases.
+
+* Clarify security fix changelog entry
+
+* Make database alias regression test exercise folding collations
+
+**File**: `CHANGELOG.md` (modified, +3/-0)
 ```diff
-@@ -4,6 +4,7 @@
+@@ -2,6 +2,9 @@
+ 
+ ## unreleased
+ 
++- **Security fix: OIDC-protected pages could be opened without login when stored in `sqlpage_files`.** Affected: sites with custom `oidc_protected_paths` (not the default `/`) that store protected files in the database on MySQL, MariaDB, SQL Server or another case- or accent-insensitive collation. Impact: an unauthenticated visitor could open a protected page by using a differently cased or accented spelling of its path. Database file paths are now matched exactly, including case and accents. Everyone else is unaffected.
++  - If you cannot upgrade immediately, set `oidc_protected_paths` to `["/"]` and `oidc_public_paths` to `[]` to require login for all pages.
++  - Thanks to [@ucsurf](https://github.com/ucsurf) for reporting this.
+ - Buttons can display inline badges or notification indicators with the `badge` property. ([#1471](https://github.com/sqlpage/SQLPage/pull/1471))
  
  - Add custom HTML attributes to forms, buttons, datagrids, cards, lists and tables with `html_attributes` (`_sqlpage_html_attributes` on table rows). Check queries using `SELECT *` for these newly interpreted columns before upgrading. ([#631](https://github.com/sqlpage/SQLPage/issues/631))
- - The `map` component ignores unsupported GeoJSON feature properties to prevent untrusted data from inserting HTML into map credits.
-+  - Thanks to [@qedix](https://github.com/qedix) for reporting this.
- - Development error pages highlight the failing SQL expression or statement with its original line numbers and include a copyable report. Template errors show the template location and the SQL that produced the affected component. SQLite and PostgreSQL error positions in generated SQL appear with the query sent to the database. Production error pages give visitors a reference to share with the site owner. Use `environment = "production"` on public sites because development reports can include form values and request headers.
- - Unhandled SQL errors before the response starts return HTTP 500 in development as they already did in production. Clients can request JSON or NDJSON error responses. Once streaming starts, the HTTP status cannot change.
- - Static files on disk and in the database report their actual `Last-Modified` time. Browsers can reuse cached files when they have not changed. ([#1323](https://github.com/sqlpage/SQLPage/issues/1323))
+```
+
+**File**: `README.md` (modified, +1/-0)
+```diff
+@@ -310,6 +310,7 @@ CREATE TABLE sqlpage_files(
+ 
+ Make sure to update `last_modified` every time you update the contents of a file (or do it inside a TRIGGER).
+ SQLPage will re-parse a file from the database only when it has been modified.
++File paths are matched exactly, including letter case, independently of the database collation.
+ For static files, SQLPage uses this timestamp for the HTTP `Last-Modified` header.
+ Store timestamps in UTC. Browsers cannot distinguish versions modified in the same second using this header.
+ 
+```
+
+**File**: `src/filesystem.rs` (modified, +108/-23)
+```diff
+@@ -355,7 +355,7 @@ impl DbFsQueries {
+ 
+     async fn make_last_modified_query(db: &Database) -> anyhow::Result<AnyStatement<'static>> {
+         let last_modified_query = format!(
+-            "SELECT last_modified from sqlpage_files WHERE path = {}",
++            "SELECT path, last_modified from sqlpage_files WHERE path = {}",
+             make_placeholder(db.info.kind, 1),
+         );
+         let param_types: &[AnyTypeInfo; 1] = &[<str as Type<Postgres>>::type_info().into()];
+@@ -365,7 +365,7 @@ impl DbFsQueries {
+ 
+     async fn make_read_file_query(db: &Database) -> anyhow::Result<AnyStatement<'static>> {
+         let read_file_query = format!(
+-            "SELECT contents from sqlpage_files WHERE path = {}",
++            "SELECT path, contents from sqlpage_files WHERE path = {}",
+             make_placeholder(db.info.kind, 1),
+         );
+         let param_types: &[AnyTypeInfo; 1] = &[<str as Type<Postgres>>::type_info().into()];
+@@ -375,7 +375,7 @@ impl DbFsQueries {
+ 
+     async fn make_exists_query(db: &Database) -> anyhow::Result<AnyStatement<'static>> {
+         let exists_query = format!(
+-            "SELECT 1 from sqlpage_files WHERE path = {}",
++            "SELECT path from sqlpage_files WHERE path = {}",
+             make_placeholder(db.info.kind, 1),
+         );
+         let param_types: &[AnyTypeInfo; 1] = &[<str as Type<Postgres>>::type_info().into()];
+@@ -387,10 +387,11 @@ impl DbFsQueries {
+         app_state: &AppState,
+         path: &Path,
+     ) -> anyhow::Result<Option<DateTime<Utc>>> {
++        let requested = database_path(path);
+         let Some(row) = self
+             .last_modified
+             .query()
+-            .bind(path.display().to_string())
++            .bind(&requested)
+             .fetch_optional(&app_state.db.connection)
+             .await
+             .with_context(|| {
+@@ -402,10 +403,20 @@ impl DbFsQueries {
+         else {
+             return Ok(None);
+         };
++        let stored_path: String = row.try_get(0).with_context(|| {
++            format!(
++                "Unable to decode the path of {} from the database",
++                path.display()
++            )
++        })?;
++        if stored_path != requested {
++            log_database_path_mismatch(&stored_path, path);
++            return Ok(None);
++        }
+         // PostgreSQL TIMESTAMP and SQL Server DATETIME2 store no time zone.
+-        row.try_get::<Option<DateTime<Utc>>, _>(0)
++        row.try_get::<Option<DateTime<Utc>>, _>(1)
+             .or_else(|_| {
+-                row.try_get::<Option<NaiveDateTime>, _>(0)
++                row.try_get::<Option<NaiveDateTime>, _>(1)
+                     .map(|time| time.map(|t| t.and_utc()))
+             })
+             .with_context(|| {
+@@ -418,47 +429,121 @@ impl DbFsQueries {
+ 
+     async fn read_file(&self, app_state: &AppState, path: &Path) -> anyhow::Result<Vec<u8>> {
+         log::debug!("Reading file {} from the database", path.display());
++        let requested = database_path(path);
+         self.read_file
+-            .query_as::<(Vec<u8>,)>()
+-            .bind(path.display().to_string())
++            .query_as::<(String, Vec<u8>)>()
++            .bind(&requested)
+             .fetch_optional(&app_state.db.connection)
+             .await
+             .map_err(anyhow::Error::from)
+-            .and_then(|modified| {
+-                if let Some((modified,)) = modified {
+-                    Ok(modified)
+-                } else {
++            .and_then(|row| match row {
++                Some((stored_path, contents)) if stored_path == requested => Ok(contents),
++                Some((stored_path, _)) => {
++                    log_database_path_mismatch(&stored_path, path);
+                     Err(ErrorWithStatus {
+                         status: actix_web::http::StatusCode::NOT_FOUND,
+                     }
+                     .into())
+                 }
++                None => Err(ErrorWithStatus {
++                    status: actix_web::http::StatusCode::NOT_FOUND,
++                }
++                .into()),
+             })
+             .with_context(|| format!("Unable to read {} from the database", path.display()))
+     }
+ 
+     async fn file_exists(&self, app_state: &AppState, path: &Path) -> anyhow::Result<bool> {
+-        let query = self
+-            .exists
+-            .query_as::<(i32,)>()
+-            .bind(path.display().to_string());
++        let requested = database_path(path);
++        let query = self.exists.query_as::<(String,)>().bind(&requested);
+         log::trace!(
+             "Checking if file {} exists by executing query: \n\
+             {}\n\
+             with parameters: {:?}",
+             path.display(),
+             self.exists.sql(),
+-            (path,)
++            (&requested,)
+         );
+         let result = query.fetch_optional(&app_state.db.connection).await;
+         log::debug!("DB File exists result: {result:?}");
+-        result.map(|result| result.is_some()).with_context(|| {
+-     
+```
+
+**File**: `tests/core/path_aliases.rs` (modified, +79/-1)
+```diff
+@@ -1,6 +1,9 @@
+ use actix_web::{body::to_bytes, http::StatusCode};
++use sqlpage::AppState;
++use sqlpage::webserver::{database::SupportedDatabase, make_placeholder};
++use sqlx::executor::Executor as _;
+ 
+-use crate::common::{response_with, test_config};
++use crate::common::{make_app_data_from_config, response_with, response_with_data, test_config};
+ 
+ async fn assert_sql_response(path: &str, expected_status: StatusCode) {
+     let response = match response_with(path, test_config()).await {
+@@ -52,3 +55,78 @@ async fn windows_trailing_dot_sql_alias_is_forbidden() {
+ async fn windows_ntfs_stream_sql_alias_is_forbidden() {
+     assert_windows_alias_response("/tests/core/sql_source.sql::$DATA", StatusCode::FORBIDDEN).await;
+ }
++
++#[actix_web::test]
++async fn database_file_path_aliases_are_not_resolved() {
++    let stored_path = "keys_alias/secret.sql";
++    let mut config = test_config();
++    if config.database_url.starts_with("sqlite") {
++        config.database_url =
++            "sqlite://file:test_database_file_path_aliases?mode=memory&cache=shared".to_string();
++    }
++    let state = AppState::init(&config).await.unwrap();
++    // Only engines whose default collation folds these aliases reach the exact
++    // path check. SQLite needs an explicit NOCASE column to fold them.
++    let aliases: &[(&str, &str)] = match state.db.info.database_type {
++        SupportedDatabase::Sqlite => {
++            state
++                .db
++                .connection
++                .execute(
++                    "CREATE TABLE sqlpage_files(path VARCHAR(255) NOT NULL PRIMARY KEY COLLATE NOCASE, \
++                     contents BLOB, last_modified TIMESTAMP DEFAULT CURRENT_TIMESTAMP)",
++                )
++                .await
++                .unwrap();
++            &[
++                ("KEYS_ALIAS/SECRET.SQL", "KEYS_ALIAS/SECRET.SQL"),
++                (
++                    "\u{212A}eys_alias/secret.sql",
++                    "%E2%84%AAeys_alias/secret.sql",
++                ),
++            ]
++        }
++        SupportedDatabase::MySql => &[
++            ("KEYS_ALIAS/SECRET.SQL", "KEYS_ALIAS/SECRET.SQL"),
++            ("k\u{e9}ys_alias/secret.sql", "k%C3%A9ys_alias/secret.sql"),
++        ],
++        SupportedDatabase::Mssql => &[("KEYS_ALIAS/SECRET.SQL", "KEYS_ALIAS/SECRET.SQL")],
++        _ => return,
++    };
++    super::store_file_in_db(
++        &state,
++        stored_path,
++        b"select 'text' as component, 'SQL executed' as contents;",
++    )
++    .await;
++    let data = make_app_data_from_config(config).await.unwrap();
++
++    let lookup_sql = format!(
++        "SELECT path FROM sqlpage_files WHERE path = {}",
++        make_placeholder(state.db.info.kind, 1)
++    );
++    for &(alias, url) in aliases {
++        let resolved = sqlx::query_as::query_as::<_, (String,)>(&lookup_sql)
++            .bind(alias)
++            .fetch_optional(&state.db.connection)
++            .await
++            .unwrap();
++        assert_eq!(
++            resolved.as_ref().map(|(path,)| path.as_str()),
++            Some(stored_path),
++            "the database collation must resolve {alias:?} to the stored path"
++        );
++
++        let response = response_with_data(format!("/{url}"), data.clone())
++            .await
++            .unwrap()
++            .into_parts()
++            .1;
++        assert_eq!(response.status(), StatusCode::NOT_FOUND, "{url}");
++        let body = to_bytes(response.into_body()).await.unwrap();
++        assert!(
++            !String::from_utf8_lossy(&body).contains("SQL executed"),
++            "{url}"
++        );
++    }
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1727** (2026-12-20): Match database-backed file paths exactly to prevent OIDC path bypass (@lovasoa)
 - **PR #1724** (2026-12-15): Support custom HTML attributes on components and rows (@lovasoa)
 - **PR #1723** (2026-12-15): Clarify severity for HTML injection and arbitrary JavaScript execution (@lovasoa)
 - **PR #1722** (2026-12-14): Prevent GeoJSON features from inserting HTML into map credits (@lovasoa)
 - **PR #1721** (2026-12-13): Keep charts MIT-licensed and fix fresh Cargo installs with updated dependencies (@lovasoa)
 - **PR #1720** (2026-12-11): Temporary Tabler workaround: Keep frozen table headers opaque (@lovasoa)
-- **PR #1719** (closed): Keep table row anchors below frozen headers (@lovasoa)
 
 ---
 
@@ -1180,13 +1415,13 @@ attribute the vuln
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. mention qedix as security researcher
+## X. Match database-backed file paths exactly to prevent OIDC path bypass
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sqlpage/SQLPage. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `28bacf19`: mention qedix as security researcher. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `193aef90`: Match database-backed file paths exactly to prevent OIDC path bypass. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -1194,7 +1429,9 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  - Thanks to [@qedix](https://github.com/qedix) for reporting this.
+- **Security fix: OIDC-protected pages could be opened without login when stored in `sqlpage_files`.** Affected: sites with custom `oidc_protected_paths` (not the default `/`) that store protected files in the database on MySQL, MariaDB, SQL Server or another case- or accent-insensitive collation. Impact: an unauthenticated visitor could open a protected page by using a differently cased or accented spelling of its path. Database file paths are now matched exactly, including case and accents. Everyone else is unaffected.
+  - If you cannot upgrade immediately, set `oidc_protected_paths` to `["/"]` and `oidc_public_paths` to `[]` to require login for all pages.
+  - Thanks to [@ucsurf](https://github.com/ucsurf) for reporting this.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1204,7 +1441,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `28bacf19` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `193aef90` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "99ce135c",
+    "sourceVersion": "b5fd051d",
     "license": "Apache-2.0",
-    "contentHash": "3c7e09386f4f1bf3db70112df6eb029d843302a5dd127576308ab5312cb54d95",
-    "lastHarvestedAt": "2026-12-21T11:13:47.639Z",
+    "contentHash": "9b7fca5d859acfa0a9730bef7c4743eebf351d65aa08ef88cd563a3678726bfa",
+    "lastHarvestedAt": "2026-12-21T13:58:35.409Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -2843,10 +2843,10 @@
     "repository": "kgateway-dev/kgateway",
     "platform": "github",
     "sourceUrl": "https://github.com/kgateway-dev/kgateway",
-    "sourceVersion": "9565d2d8",
+    "sourceVersion": "181610b3",
     "license": "Apache-2.0",
-    "contentHash": "07c565fb643e45c422fb207790563d52ed64bf7f8c4a54df72f7a27ad74aa740",
-    "lastHarvestedAt": "2026-12-19T04:16:53.518Z",
+    "contentHash": "7abea5f8102bfff4fb548198c7257319135166fb1368ae9e153eaa7b966f6e87",
+    "lastHarvestedAt": "2026-12-21T13:58:29.114Z",
     "learningId": "learn-github-kgateway-dev-kgateway"
   },
   "freenet-freenet-core": {
@@ -4723,10 +4723,10 @@
     "repository": "sqlpage/SQLPage",
     "platform": "github",
     "sourceUrl": "https://github.com/sqlpage/SQLPage",
-    "sourceVersion": "0696b642",
+    "sourceVersion": "193aef90",
     "license": "MIT",
-    "contentHash": "f64b7727bfb56a4359e427da33656238b28bcfddeeb131d908f7133c2ccc004d",
-    "lastHarvestedAt": "2026-12-18T23:17:44.243Z",
+    "contentHash": "2f743b72fadf3770e900a77e1315ad6f968225f700b3a4fff53276dc909e9c31",
+    "lastHarvestedAt": "2026-12-21T13:58:33.694Z",
     "learningId": "learn-github-sqlpage-sqlpage"
   },
   "douyinfe-semi-design": {

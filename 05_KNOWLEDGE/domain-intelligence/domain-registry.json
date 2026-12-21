@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-21T13:42:03.945Z",
-  "total_records": 4565,
+  "last_updated": "2026-12-21T13:58:50.409Z",
+  "total_records": 4567,
   "domains": {
     "A": {
       "total": 55,
@@ -3782,7 +3782,7 @@
       ]
     },
     "I": {
-      "total": 269,
+      "total": 271,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -4052,7 +4052,9 @@
         "DOM-I-D5C26812",
         "domain_intelligence-content-information-intelligence-patrickdevivo-askgit-core-invariants",
         "domain_intelligence-content-information-intelligence-patrickdevivo-askgit-learnings-core-invariants",
-        "DOM-I-0BF1FFD9"
+        "DOM-I-0BF1FFD9",
+        "domain_intelligence-content-information-intelligence-kgateway-dev-kgateway-core-invariants",
+        "domain_intelligence-content-information-intelligence-kgateway-dev-kgateway-learnings-core-invariants"
       ]
     },
     "J": {
@@ -17644,8 +17646,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "1271f13e068ed17aecd0f6066198909985234832c00ccd5c3cca08aff5626866",
-      "created_at": "2026-12-21T11:13:48.511Z"
+      "content_hash": "a40edfd1098c87a1ef3eae87026e20427d12aad25a160b4782036399b5981a71",
+      "created_at": "2026-12-21T13:58:36.516Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -18094,8 +18096,8 @@
       "title": "Architecture Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-learnings-architecture-intelligence-nucleoidai-nucleoid-lear.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "67a0cc29e373d2e99a7651abb174cbe80168b48d7f625c2b4c01d50903898a74",
-      "created_at": "2026-12-21T11:13:54.326Z"
+      "content_hash": "2b0d91839b70f6b8fbf9749f593075e22038fce452e145848118089681eafe98",
+      "created_at": "2026-12-21T13:58:50.409Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants",
@@ -32488,8 +32490,8 @@
       "title": "Architecture Intelligence: sqlpage/SQLPage Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sqlpage-sqlpage-architecture-intelligence-sqlpage-sqlpage-core-invariants.md",
       "repository": "sqlpage/SQLPage",
-      "content_hash": "cae1b236c377c6433b62bcbd94beeafb6441a3b565b3b3422f91c2a2df72bdaa",
-      "created_at": "2026-12-18T23:17:45.083Z"
+      "content_hash": "710a28b1c232607e75e3ad7882089e8b0ddc20cd9adb76dd8aba326eff29a160",
+      "created_at": "2026-12-21T13:58:34.682Z"
     },
     "domain_intelligence-technical-construction-intelligence-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-": {
       "record_id": "domain_intelligence-technical-construction-intelligence-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-",
@@ -32515,8 +32517,8 @@
       "title": "Architecture Intelligence: sqlpage-sqlpage-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sqlpage-sqlpage-learnings-architecture-intelligence-sqlpage-sqlpage-learnings-co.md",
       "repository": "sqlpage-sqlpage-learnings",
-      "content_hash": "233cfef019aee63861a308ccda6166e303c7d2d997936cde94b543c05e0b9c74",
-      "created_at": "2026-12-15T03:36:40.427Z"
+      "content_hash": "5a43ec0ba2929fe1acb69c82a69fa7b56de1cbb91fa460cace197934bddccacc",
+      "created_at": "2026-12-21T13:58:47.421Z"
     },
     "domain_intelligence-architecture-intelligence-orange-opensource-hurl-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-orange-opensource-hurl-core-invariants",
@@ -82356,6 +82358,24 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-21T12:02:43.243Z"
+    },
+    "domain_intelligence-content-information-intelligence-kgateway-dev-kgateway-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-kgateway-dev-kgateway-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: kgateway-dev/kgateway Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-kgateway-dev-kgateway-content-information-intelligence-kgateway-dev-kgateway-cor.md",
+      "repository": "kgateway-dev/kgateway",
+      "content_hash": "09952fad40508c959d79f8af328c2703d2bc4a4eed638002f177e04673933dc4",
+      "created_at": "2026-12-21T13:58:30.107Z"
+    },
+    "domain_intelligence-content-information-intelligence-kgateway-dev-kgateway-learnings-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-kgateway-dev-kgateway-learnings-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: kgateway-dev-kgateway-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-kgateway-dev-kgateway-learnings-content-information-intelligence-kgateway-dev-kg.md",
+      "repository": "kgateway-dev-kgateway-learnings",
+      "content_hash": "00fa262c4ccf82567717dc46c08345dce6b60a82c3f5489f386be17321bd3aa9",
+      "created_at": "2026-12-21T13:58:43.514Z"
     }
   }
 }

@@ -20757,3 +20757,6 @@
 | `CYCLE-20261221-Q8MR` | `2026-12-21T13:41:51.027Z` | `jacklandrin/OnlySwitch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15271` | Yes (`181c86f1...`) |
 | `CYCLE-20261221-QB46` | `2026-12-21T13:41:54.246Z` | `karmada-io/karmada` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15272` | Yes (`459c7e67...`) |
 | `CYCLE-20261221-QC9D` | `2026-12-21T13:41:55.729Z` | `sfu-db/connector-x` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/sfu-db-connector-x-learnings.md` | Yes (`8f890c71...`) |
+| `CYCLE-20261221-BMR8` | `2026-12-21T13:58:29.108Z` | `kgateway-dev/kgateway` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15273` | Yes (`7abea5f8...`) |
+| `CYCLE-20261221-BQAG` | `2026-12-21T13:58:33.688Z` | `sqlpage/SQLPage` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15274` | Yes (`2f743b72...`) |
+| `CYCLE-20261221-BRM3` | `2026-12-21T13:58:35.403Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`9b7fca5d...`) |

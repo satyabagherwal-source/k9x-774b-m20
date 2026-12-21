@@ -4,22 +4,22 @@
 {
   "source_repository": "kgateway-dev/kgateway",
   "source_url": "https://github.com/kgateway-dev/kgateway",
-  "source_version": "9565d2d8",
+  "source_version": "181610b3",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-19T04:16:54.020Z",
+  "timestamp": "2026-12-21T13:58:29.641Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kgateway-dev-kgateway",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [kgateway-dev/kgateway](https://github.com/kgateway-dev/kgateway) (Revision: `9565d2d8`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T04:16:54.020Z`  
+> **Provenance**: Harvested from [kgateway-dev/kgateway](https://github.com/kgateway-dev/kgateway) (Revision: `181610b3`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-21T13:58:29.641Z`  
 > **Learning ID**: `learn-github-kgateway-dev-kgateway`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `kgateway-dev/kgateway` (Commit: `9565d2d8`)
+- **Target Repository**: `kgateway-dev/kgateway` (Commit: `181610b3`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kgateway-dev/kgateway](https://github.com/kgateway-dev/kgateway))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T04:16:51.317Z  
+> **Harvest Timestamp**: 2026-12-21T13:58:26.769Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The Cloud-Native API Gateway and AI Gateway
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 5780 stars
+- **Stars / Engagement**: 5782 stars
 
 ---
 
@@ -1167,11 +1167,11 @@ func checkPRBody(raw string) []string {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #15291** (2026-12-18): **[2.5] test: pull Istio e2e test images from Docker Hub (#15289)**
-  *Symptoms*: # Description  Backport of #15289 to v2.5.x.  `gcr.io/istio-testing` now rejects anonymous pulls, so on this branch too the e2e `backend` pod (`gcr.io/istio-testing/app:latest`) stays in `ErrImagePull` and the extauth server's `ext-authz:1.25-dev` image can't be pulled. This pins both to released Docker Hub images: `docker.io/istio/app:1.32.2` and `docker.io/istio/ext-authz:1.25.5`.  # Change Type  /kind test  # Changelog  ```release-note NONE ``` 
+- **Issue #15297** (2026-12-21): **[2.4] Bump x/net to fix CVEs**
+  *Symptoms*: <!-- Thanks for opening a PR! Please delete any sections that don’t apply. -->  # Description  <!-- A concise explanation of the change. You may include: - **Motivation:** why this change is needed - **What changed:** key implementation details - **Related issues:** e.g., `Fixes #123` -->  Bump `golang.org/x/net` to v0.65.0 in the root, tools, and extproc test modules for CVE-2026-97044 and CVE-2026-97047.  # Change Type  <!-- Select one or more of the following by including the corresponding slash-command.  If you pick more than one, the release note is filed under whichever appears first here (manual reordering does not have any effect): ``` /kind breaking_change /kind feature /kind fix /kind deprecation /kind documentation /kind cleanup /kind install /kind bump (the following kinds are not included in release notes) /kind design /kind flake /kind test ``` -->  /kind bump  # Changelog  <!-- Provide the exact line to appear in the release notes for this PR.  A PR gets one release note, filed under the highest-precedence /kind above. If this change needs no release note, write "NONE" in the block below. -->  ```release-note None ```  # Additional Notes  <!-- Any extra context or edge cases for reviewers. --> 
 
-- **Issue #15290** (2026-12-18): **[2.4] test: pull Istio e2e test images from Docker Hub (#15289)**
-  *Symptoms*: # Description  Backport of #15289 to v2.4.x.  `gcr.io/istio-testing` now rejects anonymous pulls, so on this branch too the e2e `backend` pod (`gcr.io/istio-testing/app:latest`) stays in `ErrImagePull` and the extauth server's `ext-authz:1.25-dev` image can't be pulled. This pins both to released Docker Hub images: `docker.io/istio/app:1.32.2` and `docker.io/istio/ext-authz:1.25.5`.  # Change Type  /kind test  # Changelog  ```release-note NONE ``` 
+- **Issue #15296** (2026-12-21): **[2.5] Bump x/net to fix CVEs**
+  *Symptoms*: <!-- Thanks for opening a PR! Please delete any sections that don’t apply. -->  # Description  <!-- A concise explanation of the change. You may include: - **Motivation:** why this change is needed - **What changed:** key implementation details - **Related issues:** e.g., `Fixes #123` -->  Bump `golang.org/x/net` to v0.65.0 in the root and tools modules for CVE-2026-97044 and CVE-2026-97047.  # Change Type  <!-- Select one or more of the following by including the corresponding slash-command.  If you pick more than one, the release note is filed under whichever appears first here (manual reordering does not have any effect): ``` /kind breaking_change /kind feature /kind fix /kind deprecation /kind documentation /kind cleanup /kind install /kind bump (the following kinds are not included in release notes) /kind design /kind flake /kind test ``` -->  /kind bump  # Changelog  <!-- Provide the exact line to appear in the release notes for this PR.  A PR gets one release note, filed under the highest-precedence /kind above. If this change needs no release note, write "NONE" in the block below. -->  ```release-note None ```  # Additional Notes  <!-- Any extra context or edge cases for reviewers. --> 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1188,124 +1188,361 @@ func checkPRBody(raw string) []string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d7d6cbd8` (2026-12-18)
-**Commit Message**: fix(serviceentry): sort selected workloads so endpoint order is stable (#15288)
+### Incident Patch 1: `181610b3` (2026-12-21)
+**Commit Message**: Bump x/net to fix CVEs (#15295)
+
+Signed-off-by: Alexander Liu <[REDACTED_EMAIL]>
+
+**File**: `go.mod` (modified, +9/-8)
+```diff
+@@ -50,7 +50,7 @@ require (
+ 	go.uber.org/mock v0.6.0
+ 	go.uber.org/zap v1.28.0
+ 	golang.org/x/exp v0.0.0-20260908205506-85c1c2202aba
+-	golang.org/x/sync v0.24.0
++	golang.org/x/sync v0.25.0
+ 	golang.org/x/time v0.16.0
+ 	google.golang.org/genproto/googleapis/rpc v0.0.0-20260928230214-8a89bd6388cc
+ 	google.golang.org/grpc v1.85.0
+@@ -210,14 +210,15 @@ require (
+ 	go.yaml.in/yaml/v2 v2.4.4 // indirect
+ 	go.yaml.in/yaml/v3 v3.0.5 // indirect
+ 	go.yaml.in/yaml/v4 v4.0.0-rc.2 // indirect
+-	golang.org/x/crypto v0.58.0 // indirect
+-	golang.org/x/mod v0.42.0 // indirect
+-	golang.org/x/net v0.62.0 // indirect
++	golang.org/x/crypto v0.61.0 // indirect
++	golang.org/x/crypto/openpgp v0.1.0-deprecated // indirect
++	golang.org/x/mod v0.43.0 // indirect
++	golang.org/x/net v0.65.0 // indirect
+ 	golang.org/x/oauth2 v0.37.0 // indirect
+-	golang.org/x/sys v0.49.0 // indirect
+-	golang.org/x/term v0.47.0 // indirect
+-	golang.org/x/text v0.43.0 // indirect
+-	golang.org/x/tools v0.52.0 // indirect
++	golang.org/x/sys v0.51.0 // indirect
++	golang.org/x/term v0.49.0 // indirect
++	golang.org/x/text v0.45.0 // indirect
++	golang.org/x/tools v0.53.0 // indirect
+ 	gomodules.xyz/jsonpatch/v2 v2.5.0 // indirect
+ 	google.golang.org/genproto/googleapis/api v0.0.0-20260928230214-8a89bd6388cc // indirect
+ 	gopkg.in/evanphx/json-patch.v4 v4.13.0 // indirect
+```
+
+**File**: `go.sum` (modified, +18/-16)
+```diff
+@@ -828,8 +828,10 @@ golang.org/x/crypto v0.13.0/go.mod h1:y6Z2r+Rw4iayiXXAIxJIDAJ1zMW4yaTpebo8fPOliY
+ golang.org/x/crypto v0.19.0/go.mod h1:Iy9bg/ha4yyC70EfRS8jz+B6ybOBKMaSxLj6P6oBDfU=
+ golang.org/x/crypto v0.23.0/go.mod h1:CKFgDieR+mRhux2Lsu27y0fO304Db0wZe70UKqHu0v8=
+ golang.org/x/crypto v0.31.0/go.mod h1:kDsLvtWBEx7MV9tJOj9bnXsPbxwJQ6csT/x4KIN4Ssk=
+-golang.org/x/crypto v0.58.0 h1:COkYLr4k7nDI4r6QtMML2AfzeIswWHAJthLS6K/M/54=
+-golang.org/x/crypto v0.58.0/go.mod h1:Xh+kl5A+M0gMiWDytH2Hhr5Z7WbNCpv/eB/EFgfSk+w=
++golang.org/x/crypto v0.61.0 h1:+NM0C+V6ik1W6g+IfnOCluS/oMe9xRcsUPWL5QRmLqU=
++golang.org/x/crypto v0.61.0/go.mod h1:TGXmdml0XUWQoOrnHpTCpkjJrNiVRC+uPNmK7V7E5Zs=
++golang.org/x/crypto/openpgp v0.1.0-deprecated h1:T+duersHJVuH6qLtQk22qtGKH5vZhxGSlL5SMFHclaQ=
++golang.org/x/crypto/openpgp v0.1.0-deprecated/go.mod h1:KQF17hRm+yCzhnZa+aRLbinf2TRZa+7G3TeEnHj6OoY=
+ golang.org/x/exp v0.0.0-20190121172915-509febef88a4/go.mod h1:CJ0aWSM057203Lf6IL+f9T1iT9GByDxfZKAQTCR3kQA=
+ golang.org/x/exp v0.0.0-20190306152737-a1d7652674e8/go.mod h1:CJ0aWSM057203Lf6IL+f9T1iT9GByDxfZKAQTCR3kQA=
+ golang.org/x/exp v0.0.0-20190510132918-efd6b22b2522/go.mod h1:ZjyILWgesfNpC6sMxTJOJm9Kp84zZh5NQWvqDGG3Qr8=
+@@ -867,8 +869,8 @@ golang.org/x/mod v0.8.0/go.mod h1:iBbtSCu2XBx23ZKBPSOrRkjjQPZFPuis4dIYUhu/chs=
+ golang.org/x/mod v0.12.0/go.mod h1:iBbtSCu2XBx23ZKBPSOrRkjjQPZFPuis4dIYUhu/chs=
+ golang.org/x/mod v0.15.0/go.mod h1:hTbmBsO62+eylJbnUtE2MGJUyE7QWk4xUqPFrRgJ+7c=
+ golang.org/x/mod v0.17.0/go.mod h1:hTbmBsO62+eylJbnUtE2MGJUyE7QWk4xUqPFrRgJ+7c=
+-golang.org/x/mod v0.42.0 h1:ICeL3t2L30ljSPHHxDnR4fqVcBt/zR2zJAb9juavmQg=
+-golang.org/x/mod v0.42.0/go.mod h1:u5fzIrRInkL8MaO1cbRkUHT64v303YIT5KEqpNr7jRs=
++golang.org/x/mod v0.43.0 h1:MFuq5J6s35W9D3IjkwyWc9vHh0nENOrt5K8Iof4ofmg=
++golang.org/x/mod v0.43.0/go.mod h1:4ec1JnuyBz5+FIVhg86UsA39YG8BpnrZdJYSNHmGzHY=
+ golang.org/x/net v0.0.0-20180724234803-3673e40ba225/go.mod h1:mL1N/T3taQHkDXs73rZJwtUhF3w3ftmwwsq0BUmARs4=
+ golang.org/x/net v0.0.0-20180826012351-8a410e7b638d/go.mod h1:mL1N/T3taQHkDXs73rZJwtUhF3w3ftmwwsq0BUmARs4=
+ golang.org/x/net v0.0.0-20180906233101-161cd47e91fd/go.mod h1:mL1N/T3taQHkDXs73rZJwtUhF3w3ftmwwsq0BUmARs4=
+@@ -903,8 +905,8 @@ golang.org/x/net v0.15.0/go.mod h1:idbUs1IY1+zTqbi8yxTbhexhEEk5ur9LInksu6HrEpk=
+ golang.org/x/net v0.21.0/go.mod h1:bIjVDfnllIU7BJ2DNgfnXvpSvtn8VRwhlsaeUTyUS44=
+ golang.org/x/net v0.25.0/go.mod h1:JkAGAh7GEvH74S6FOH42FLoXpXbE/aqXSrIQjXgsiwM=
+ golang.org/x/net v0.33.0/go.mod h1:HXLR5J+9DxmrqMwG9qjGCxZ+zKXxBru04zlTvWlWuN4=
+-golang.org/x/net v0.62.0 h1:18ELalfM5+XNRwzM2nYqXsZQ9ByS1uhj2O/U7+5jqRY=
+-golang.org/x/net v0.62.0/go.mod h1:WgDCOTH8iwtB66T4/GfI94AHo/hhdb7Hah9NDseQfiI=
++golang.org/x/net v0.65.0 h1:NiZK95UyWpPSIeZVsl5H2z+a8qIkbdgqW0FklA2Bpmw=
++golang.org/x/net v0.65.0/go.mod h1:ZX1VKpGHFtZWlJzoohc4zR6CQMLvEsAdDFWxAOLWRwQ=
+ golang.org/x/oauth2 v0.0.0-20180821212333-d2e6202438be/go.mod h1:N/0e6XlmueqKjAGxoOufVs8QHGRruUQn6yWY3a++T0U=
+ golang.org/x/oauth2 v0.0.0-20190226205417-e64efc72b421/go.mod h1:gOpvHmFTYa4IltrdGE7lF6nIHvwfUNPOp7c8zoXwtLw=
+ golang.org/x/oauth2 v0.0.0-20190604053449-0f29369cfe45/go.mod h1:gOpvHmFTYa4IltrdGE7lF6nIHvwfUNPOp7c8zoXwtLw=
+@@ -927,8 +929,8 @@ golang.org/x/sync v0.3.0/go.mod h1:FU7BRWz2tNW+3quACPkgCx/L+uEAv1htQ0V83Z9Rj+Y=
+ golang.org/x/sync v0.6.0/go.mod h1:Czt+wKu1gCyEFDUtn0jG5QVvpJ6rzVqr5aXyt9drQfk=
+ golang.org/x/sync v0.7.0/go.mod h1:Czt+wKu1gCyEFDUtn0jG5QVvpJ6rzVqr5aXyt9drQfk=
+ golang.org/x/sync v0.10.0/go.mod h1:Czt+wKu1gCyEFDUtn0jG5QVvpJ6rzVqr5aXyt9drQfk=
+-golang.org/x/sync v0.24.0 h1:iqiDrGoDgyuvAKrhLQthUEzU/R378N78gXbBjxed7oA=
+-golang.org/x/sync v0.24.0/go.mod h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=
++golang.org/x/sync v0.25.0 h1:dJnifr0nMV8/SBnBvdo4eSGGnrc3O4FFx6IqvtLcmRs=
++golang.org/x/sync v0.25.0/go.mod h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=
+ golang.org/x/sys v0.0.0-20180606202747-9527bec2660b/go.mod h1:STP8DvDyc/dI5b8T5hshtkjS+E42TnysNCUPdjciGhY=
+ golang.org/x/sys v0.0.0-20180823144017-11551d06cbcc/go.mod h1:STP8DvDyc/dI5b8T5hshtkjS+E42TnysNCUPdjciGhY=
+ golang.org/x/sys v0.0.0-20180830151530-49385e6e1522/go.mod h1:STP8DvDyc/dI5b8T5hshtkjS+E42TnysNCUPdjciGhY=
+@@ -977,8 +979,8 @@ golang.org/x/sys v0.12.0/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
+ golang.org/x/sys v0.17.0/go.mod h1:/VUhepiaJMQUp4+oa/7Zr1D23ma6VTLIYjOOTFZPUcA=
+ golang.org/x/sys v0.20.0/go.mod h1:/VUhepiaJMQUp4+oa/7Zr1D23ma6VTLIYjOOTFZPUcA=
+ golang.org/x/sys v0.28.0/go.mod h1:/VUhepiaJMQUp4+oa/7Zr1D23ma6VTLIYjOOTFZPUcA=
+-golang.org/x/sys v0.49.0 h1:XbzkgYJHdqh/8m2Uu0W/dQv8nktxx4BFHp1M0gROTXA=
+-golang.org/x/sys v0.49.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
++golang.org/x/sys v0.51.0 h1:GiQbI5SIsPK6ijvHbEJTccHfVpu1NeUOzk2I0ojkU/s=
++golang.org/x/sys v0.51.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
+ golang.org/x/telemetry v0.0.0-20240228155512-f48c80bd79b2/go.mod h1:TeRTkGYfJXctD9OcfyVLyj2J3IxLnKwHJR8f4D8a3YE=
+ golang.org/x/term v0.0.0-20201126162022-7de9c90e9dd1/go.mod h1:bj7SfCRtBDWHUb9snDiAeCFNEtKQ
+```
+
+**File**: `hack/utils/oss_compliance/osa_provided.md` (modified, +1/-1)
+```diff
+@@ -43,7 +43,7 @@ Name|Version|License
+ [go.uber.org/mock](https://go.uber.org/mock)|v0.6.0|Apache License 2.0
+ [go.uber.org/zap](https://go.uber.org/zap)|v1.28.0|MIT License
+ [x/exp](https://golang.org/x/exp)|v0.0.0-20260908205506-85c1c2202aba|BSD 3-clause "New" or "Revised" License
+-[x/sync](https://golang.org/x/sync)|v0.24.0|BSD 3-clause "New" or "Revised" License
++[x/sync](https://golang.org/x/sync)|v0.25.0|BSD 3-clause "New" or "Revised" License
+ [x/time](https://golang.org/x/time)|v0.16.0|BSD 3-clause "New" or "Revised" License
+ [googleapis/rpc](https://google.golang.org/genproto/googleapis/rpc)|v0.0.0-20260928230214-8a89bd6388cc|Apache License 2.0
+ [google.golang.org/grpc](https://google.golang.org/grpc)|v1.85.0|Apache License 2.0
+```
+
+**File**: `tools/go.mod` (modified, +9/-8)
+```diff
+@@ -492,17 +492,18 @@ require (
+ 	go.yaml.in/yaml/v3 v3.0.5 // indirect
+ 	go.yaml.in/yaml/v4 v4.0.0-rc.6 // indirect
+ 	gocloud.dev v0.45.0 // indirect
+-	golang.org/x/crypto v0.58.0 // indirect
++	golang.org/x/crypto v0.61.0 // indirect
++	golang.org/x/crypto/openpgp v0.1.0-deprecated // indirect
+ 	golang.org/x/exp/typeparams v0.0.0-20260811152304-ee035b5b010f // indirect
+-	golang.org/x/mod v0.41.0 // indirect
+-	golang.org/x/net v0.62.0 // indirect
++	golang.org/x/mod v0.43.0 // indirect
++	golang.org/x/net v0.65.0 // indirect
+ 	golang.org/x/oauth2 v0.36.0 // indirect
+-	golang.org/x/sync v0.24.0 // indirect
+-	golang.org/x/sys v0.49.0 // indirect
+-	golang.org/x/term v0.47.0 // indirect
+-	golang.org/x/text v0.43.0 // indirect
++	golang.org/x/sync v0.25.0 // indirect
++	golang.org/x/sys v0.51.0 // indirect
++	golang.org/x/term v0.49.0 // indirect
++	golang.org/x/text v0.45.0 // indirect
+ 	golang.org/x/time v0.15.0 // indirect
+-	golang.org/x/tools v0.51.0 // indirect
++	golang.org/x/tools v0.53.0 // indirect
+ 	golang.org/x/xerrors v0.0.0-20240903120638-7835f813f4da // indirect
+ 	google.golang.org/api v0.293.0 // indirect
+ 	google.golang.org/genproto v0.0.0-20260715232425-e75dac1f907d // indirect
+```
+
+**File**: `tools/go.sum` (modified, +18/-16)
+```diff
+@@ -1346,8 +1346,10 @@ golang.org/x/crypto v0.0.0-20210921155107-089bfa567519/go.mod h1:GvvjBRRGRdwPK5y
+ golang.org/x/crypto v0.0.0-20220622213112-05595931fe9d/go.mod h1:IxCIyHEi3zRg3s0A5j5BB6A9Jmi73HwBIUl50j+osU4=
+ golang.org/x/crypto v0.0.0-20220722155217-630584e8d5aa/go.mod h1:IxCIyHEi3zRg3s0A5j5BB6A9Jmi73HwBIUl50j+osU4=
+ golang.org/x/crypto v0.17.0/go.mod h1:gCAAfMLgwOJRpTjQ2zCCt2OcSfYMTeZVSRtQlPC7Nq4=
+-golang.org/x/crypto v0.58.0 h1:COkYLr4k7nDI4r6QtMML2AfzeIswWHAJthLS6K/M/54=
+-golang.org/x/crypto v0.58.0/go.mod h1:Xh+kl5A+M0gMiWDytH2Hhr5Z7WbNCpv/eB/EFgfSk+w=
++golang.org/x/crypto v0.61.0 h1:+NM0C+V6ik1W6g+IfnOCluS/oMe9xRcsUPWL5QRmLqU=
++golang.org/x/crypto v0.61.0/go.mod h1:TGXmdml0XUWQoOrnHpTCpkjJrNiVRC+uPNmK7V7E5Zs=
++golang.org/x/crypto/openpgp v0.1.0-deprecated h1:T+duersHJVuH6qLtQk22qtGKH5vZhxGSlL5SMFHclaQ=
++golang.org/x/crypto/openpgp v0.1.0-deprecated/go.mod h1:KQF17hRm+yCzhnZa+aRLbinf2TRZa+7G3TeEnHj6OoY=
+ golang.org/x/exp v0.0.0-20260410095643-746e56fc9e2f h1:W3F4c+6OLc6H2lb//N1q4WpJkhzJCK5J6kUi1NTVXfM=
+ golang.org/x/exp v0.0.0-20260410095643-746e56fc9e2f/go.mod h1:J1xhfL/vlindoeF/aINzNzt2Bket5bjo9sdOYzOsU80=
+ golang.org/x/exp/typeparams v0.0.0-20220428152302-39d4317da171/go.mod h1:AbB0pIl9nAr9wVwH+Z2ZpaocVmF5I4GyWCDIsVjR0bk=
+@@ -1363,8 +1365,8 @@ golang.org/x/mod v0.4.2/go.mod h1:s0Qsj1ACt9ePp/hMypM3fl4fZqREWJwdYDEqhRiZZUA=
+ golang.org/x/mod v0.6.0-dev.0.20220106191415-9b9b3d81d5e3/go.mod h1:3p9vT2HGsQu2K1YbXdKPJLVgG5VJdoTa1poYQBtP1AY=
+ golang.org/x/mod v0.6.0-dev.0.20220419223038-86c51ed26bb4/go.mod h1:jJ57K6gSWd91VN4djpZkiMVwK6gcyfeH4XE8wZrZaV4=
+ golang.org/x/mod v0.8.0/go.mod h1:iBbtSCu2XBx23ZKBPSOrRkjjQPZFPuis4dIYUhu/chs=
+-golang.org/x/mod v0.41.0 h1:qJmnOUb4YB+FsEuM3HcWucdZASCPGhsX6uljO6pog0c=
+-golang.org/x/mod v0.41.0/go.mod h1:Ek9pY8RKWXwsWvd3rQiHYtMqkjSUV+s1Rj7j4H5Ur6o=
++golang.org/x/mod v0.43.0 h1:MFuq5J6s35W9D3IjkwyWc9vHh0nENOrt5K8Iof4ofmg=
++golang.org/x/mod v0.43.0/go.mod h1:4ec1JnuyBz5+FIVhg86UsA39YG8BpnrZdJYSNHmGzHY=
+ golang.org/x/net v0.0.0-20190311183353-d8887717615a/go.mod h1:t9HGtf8HONx5eT2rtn7q6eTqICYqUVnKs3thJo3Qplg=
+ golang.org/x/net v0.0.0-20190404232315-eb5bcb51f2a3/go.mod h1:t9HGtf8HONx5eT2rtn7q6eTqICYqUVnKs3thJo3Qplg=
+ golang.org/x/net v0.0.0-20190620200207-3b0461eec859/go.mod h1:z5CRVTTTmAJ677TzLLGU+0bjPO0LkuOLi4/5GtJWs/s=
+@@ -1378,8 +1380,8 @@ golang.org/x/net v0.0.0-20211112202133-69e39bad7dc2/go.mod h1:9nx3DQGgdP8bBQD5qx
+ golang.org/x/net v0.0.0-20220722155237-a158d28d115b/go.mod h1:XRhObCWvk6IyKnWLug+ECip1KBveYUHfp+8e9klMJ9c=
+ golang.org/x/net v0.6.0/go.mod h1:2Tu9+aMcznHK/AK1HMvgo6xiTLG5rD5rZLDS+rp2Bjs=
+ golang.org/x/net v0.10.0/go.mod h1:0qNGK6F8kojg2nk9dLZ2mShWaEBan6FAoqfSigmmuDg=
+-golang.org/x/net v0.62.0 h1:18ELalfM5+XNRwzM2nYqXsZQ9ByS1uhj2O/U7+5jqRY=
+-golang.org/x/net v0.62.0/go.mod h1:WgDCOTH8iwtB66T4/GfI94AHo/hhdb7Hah9NDseQfiI=
++golang.org/x/net v0.65.0 h1:NiZK95UyWpPSIeZVsl5H2z+a8qIkbdgqW0FklA2Bpmw=
++golang.org/x/net v0.65.0/go.mod h1:ZX1VKpGHFtZWlJzoohc4zR6CQMLvEsAdDFWxAOLWRwQ=
+ golang.org/x/oauth2 v0.36.0 h1:peZ/1z27fi9hUOFCAZaHyrpWG5lwe0RJEEEeH0ThlIs=
+ golang.org/x/oauth2 v0.36.0/go.mod h1:YDBUJMTkDnJS+A4BP4eZBjCqtokkg1hODuPjwiGPO7Q=
+ golang.org/x/sync v0.0.0-20190423024810-112230192c58/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
+@@ -1389,8 +1391,8 @@ golang.org/x/sync v0.0.0-20201020160332-67f06af15bc9/go.mod h1:RxMgew5VJxzue5/jJ
+ golang.org/x/sync v0.0.0-20210220032951-036812b2e83c/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
+ golang.org/x/sync v0.0.0-20220722155255-886fb9371eb4/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
+ golang.org/x/sync v0.1.0/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
+-golang.org/x/sync v0.24.0 h1:iqiDrGoDgyuvAKrhLQthUEzU/R378N78gXbBjxed7oA=
+-golang.org/x/sync v0.24.0/go.mod h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=
++golang.org/x/sync v0.25.0 h1:dJnifr0nMV8/SBnBvdo4eSGGnrc3O4FFx6IqvtLcmRs=
++golang.org/x/sync v0.25.0/go.mod h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=
+ golang.org/x/sys v0.0.0-20190215142949-d0b11bdaac8a/go.mod h1:STP8DvDyc/dI5b8T5hshtkjS+E42TnysNCUPdjciGhY=
+ golang.org/x/sys v0.0.0-20190412213103-97732733099d/go.mod h1:h1NjWce9XRLGQEsW7wpKNCjG9DtNlClVuFLEZdDNbEs=
+ golang.org/x/sys v0.0.0-20191026070338-33540a1f6037/go.mod h1:h1NjWce9XRLGQEsW7wpKNCjG9DtNlClVuFLEZdDNbEs=
+@@ -1413,15 +1415,15 @@ golang.org/x/sys v0.1.0/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
+ golang.org/x/sys v0.5.0/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
+ golang.org/x/sys v0.8.0/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
+ golang.org/x/sys v0.15.0/go.mod h1:/VUhepiaJMQUp4+oa/7Zr1D23ma6VTLIYjOOTFZPUcA=
+-golang.org/x/sys v0.49.0 h1:XbzkgYJHdqh/8m2Uu0W/dQv8nktxx4BFHp1M0gROTXA=
+-golang.org/x/sys v0.49.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
++golang.org/x/sys v0.51.0 h1:GiQbI5SIsPK6ijvHbEJTccHfVpu1NeUOzk2I0ojkU/s=
++golang.org/x/sys v0.51.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
+ golang.org/x/term v0.0.0-20201126162022-7de9c90e9dd1/
+```
+
+---
+
+### Incident Patch 2: `61d6ba2f` (2026-12-21)
+**Commit Message**: test: run the TCPRoute e2e suite on pre-1.6 experimental Gateway API (#15272)
 
 Signed-off-by: omar <[REDACTED_EMAIL]>
 
-**File**: `pkg/kgateway/extensions2/plugins/serviceentry/endpoints.go` (modified, +4/-1)
+**File**: `test/e2e/features/accesslog/types.go` (modified, +1/-1)
 ```diff
-@@ -84,7 +84,10 @@ func endpointsCollection(
- 			if !isEDSServiceEntry(se) {
- 				return nil
- 			}
--			workloads := krt.Fetch(ctx, SelectedWorkloads, krt.FilterIndex(selectedWorkloadsIndex, serviceEntryKey(se)))
-+			// An index lookup returns workloads in no particular order, and
-+			// endpointsFromWorkloads keeps that order within each locality.
-+			// Sort by key so the endpoint order is the same on every recompute.
-+			workloads := krt.FetchSorted(ctx, SelectedWorkloads, krt.FilterIndex(selectedWorkloadsIndex, serviceEntryKey(se)))
- 
- 			return endpointsFromWorkloads(se, be, workloads)
+@@ -54,7 +54,7 @@ var (
  		},
+ 		"TestAccessLogOnTCPListener": {
+ 			Manifests:       []string{tcpManifest},
+-			MinGwApiVersion: base.GwApiRequireTcpRoutes,
++			MinGwApiVersion: base.GwApiRequireTcpRoutesV1,
+ 		},
+ 	}
+ )
 ```
 
-**File**: `pkg/kgateway/extensions2/plugins/serviceentry/endpoints_test.go` (modified, +66/-0)
+**File**: `test/e2e/features/services/tcproute/suite.go` (modified, +21/-1)
 ```diff
-@@ -1,15 +1,21 @@
- package serviceentry
+@@ -3,7 +3,9 @@
+ package tcproute
  
  import (
-+	"context"
-+	"fmt"
- 	"testing"
++	"bytes"
+ 	"context"
++	"os"
  
- 	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
- 	networking "istio.io/api/networking/v1alpha3"
- 	networkingclient "istio.io/client-go/pkg/apis/networking/v1"
- 	"istio.io/istio/pkg/kube/krt"
+ 	"github.com/stretchr/testify/suite"
  	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
- 
- 	"github.com/kgateway-dev/kgateway/v2/pkg/krtcollections"
-+	"github.com/kgateway-dev/kgateway/v2/pkg/pluginsdk/ir"
-+	"github.com/kgateway-dev/kgateway/v2/pkg/pluginsdk/krtutil"
-+	krtpkg "github.com/kgateway-dev/kgateway/v2/pkg/utils/krtutil"
- )
- 
- // TestEndpointsFromWorkloads_SkipsNotReadyPods verifies that endpointsFromWorkloads
-@@ -146,3 +152,63 @@ func TestEndpointsFromWorkloads_SkipsTerminatingPods(t *testing.T) {
- 	assert.False(t, got["10.0.0.2"], "Terminating pod endpoint should be excluded even though Ready=true")
- 	assert.Len(t, got, 2, "exactly the Ready pod and the WorkloadEntry endpoint should remain")
+@@ -225,13 +227,31 @@ func (s *testingSuite) TestConfigureTCPRouteBackingDestinations() {
+ 	}
  }
-+
-+// TestEndpointsCollection_SortsWorkloadsInLocality verifies that endpoints in one
-+// locality come out in workload key order, whatever order the selected-workloads
-+// index returns them in.
-+func TestEndpointsCollection_SortsWorkloadsInLocality(t *testing.T) {
-+	se := &networkingclient.ServiceEntry{
-+		ObjectMeta: metav1.ObjectMeta{Name: "autogen.server.server", Namespace: "istio-system"},
-+		Spec: networking.ServiceEntry{
-+			Hosts:            []string{"server.server.mesh.internal"},
-+			Location:         networking.ServiceEntry_MESH_INTERNAL,
-+			Resolution:       networking.ServiceEntry_STATIC,
-+			WorkloadSelector: &networking.WorkloadSelector{Labels: map[string]string{"app": "server"}},
-+			Ports: []*networking.ServicePort{
-+				{Name: "http", Number: 80, Protocol: "HTTP"},
-+			},
-+		},
+ 
++// applyManifests applies each manifest, rewriting TCPRoutes to the API version the
++// installed Gateway API CRDs serve.
+ func (s *testingSuite) applyManifests(manifests ...string) {
+ 	for _, manifest := range manifests {
+-		err := s.TestInstallation.ClusterContext.Manifests().ApplyFiles(manifest)
++		content, err := os.ReadFile(manifest)
++		s.Require().NoError(err, "Failed to read manifest "+manifest)
++		content = tcpRouteManifestForVersion(content, s.CurrentGwApiVersion())
++		err = s.TestInstallation.ClusterContext.Manifests().Apply(string(content))
+ 		s.Require().NoError(err, "Failed to apply manifest "+manifest)
+ 	}
+ }
+ 
++// tcpRouteManifestForVersion rewrites v1 TCPRoutes to v1alpha2 when the Gateway
++// API version predates the TCPRoute v1 promotion. The testdata is written against
++// v1, which is only served from Gateway API 1.6.0; older experimental CRDs serve
++// v1alpha2.
++func tcpRouteManifestForVersion(content []byte, version base.GwApiVersion) []byte {
++	if !version.LessThan(&base.GwApiV1_6_0.Version) {
++		return content
 +	}
-+	be := BuildServiceEntryBackendObjectIR(se, "server.server.mesh.internal", 80, "HTTP", nil, "")
++	return bytes.ReplaceAll(content,
++		[]byte("apiVersion: gateway.networking.k8s.io/v1\nkind: TCPRoute"),
++		[]byte("apiVersion: gateway.networking.k8s.io/v1alpha2\nkind: TCPRoute"))
++}
 +
-+	const count = 20
-+	workloads := make([]selectedWorkload, 0, count)
-+	want := make([]string, 0, count)
-+	for i := range count {
-+		ip := fmt.Sprintf("10.0.0.%d", i+1)
-+		workloads = append(workloads, selectedWorkload{
-+			LocalityPod: krtcollections.LocalityPod{
-+				Named:           krt.Named{Name: fmt.Sprintf("server-%02d", i), Namespace: "server"},
-+				Addresses:       []string{ip},
-+				AugmentedLabels: map[string]string{"app": "server"},
-+				Ready:           true,
-+			},
-+			selectedBy: []krt.Named{{Name: se.Name, Namespace: se.Namespace}},
+ func (s *testingSuite) execOpts(ns string) kubectl.PodExecOptions {
+ 	opts := defaults.CurlPodExecOpt
+ 	opts.Namespace = ns
+```
+
+**File**: `test/e2e/features/services/tcproute/suite_version_test.go` (added, +39/-0)
+```diff
+@@ -0,0 +1,39 @@
++//go:build e2e
++
++package tcproute
++
++import (
++	"os"
++	"path/filepath"
++	"strings"
++	"testing"
++
++	"github.com/stretchr/testify/require"
++
++	"github.com/kgateway-dev/kgateway/v2/test/e2e/tests/base"
++)
++
++func TestTCPRouteManifestForVersion(t *testing.T) {
++	manifests, err := filepath.Glob(filepath.Join("testdata", "*tcproute.yaml"))
++	require.NoError(t, err)
++	require.NotEmpty(t, manifests, "expected TCPRoute testdata")
++
++	for _, manifest := range manifests {
++		content, err := os.ReadFile(manifest)
++		require.NoError(t, err)
++		routes := strings.Count(string(content), "kind: TCPRoute")
++		require.Positive(t, routes, "%s should contain a TCPRoute", manifest)
++
++		t.Run(filepath.Base(manifest)+"/pre-1.6 uses v1alpha2", func(t *testing.T) {
++			out := string(tcpRouteManifestForVersion(content, base.GwApiVersionMustParse("1.5.1")))
++			require.Equal(t, routes, strings.Count(out, "apiVersion: gateway.networking.k8s.io/v1alpha2\nkind: TCPRoute"),
++				"every TCPRoute should be rewritten to v1alpha2")
 +		})
-+		want = append(want, ip)
-+	}
 +
-+	selected := krt.NewStaticCollection(nil, workloads)
-+	index := krtpkg.UnnamedIndex(selected, func(o selectedWorkload) []string {
-+		out := make([]string, 0, len(o.selectedBy))
-+		for _, n := range o.selectedBy {
-+			out = append(out, n.ResourceName())
-+		}
-+		return out
-+	})
-+	backends := krt.NewStaticCollection(nil, []ir.BackendObjectIR{be})
-+
-+	endpoints := endpointsCollection(backends, selected, index, krtutil.KrtOptions{})
-+	endpoints.WaitUntilSynced(context.Background().Done())
-+
-+	got := endpoints.List()
-+	require.Len(t, got, 1)
-+	require.Len(t, got[0].LbEps, 1, "all workloads share one locality")
-+	for _, lbeps := range got[0].LbEps {
-+		addrs := make([]string, 0, len(lbeps))
-+		for _, emd := range lbeps {
-+			addrs = append(addrs, emd.GetEndpoint().GetAddress().GetSocketAddress().GetAddress())
-+		}
-+		assert.Equal(t, want, addrs)
++		t.Run(filepath.Base(manifest)+"/1.6+ is unchanged", func(t *testing.T) {
++			for _, v := range []string{"1.6.0", "1.7.0"} {
++				require.Equal(t, string(content), string(tcpRouteManifestForVersion(content, base.GwApiVersionMustParse(v))))
++			}
++		})
 +	}
 +}
 ```
 
+**File**: `test/e2e/tests/base/base_suite.go` (modified, +14/-0)
+```diff
+@@ -101,7 +101,15 @@ var (
+ 		GwApiChannelExperimental: &GwApiV0_3_0,
+ 	}
+ 
++	// TCPRoute is served as v1alpha2 in experimental before 1.6.0; suites must apply
++	// v1alpha2 manifests there (see tcproute.tcpRouteManifestForVersion).
+ 	GwApiRequireTcpRoutes = map[GwApiChannel]*GwApiVersion{
++		GwApiChannelExperimental: &GwApiV0_3_0,
++		GwApiChannelStandard:     &GwApiV1_6_0,
++	}
++
++	// For tests whose manifests use the v1 TCPRoute API, which is only served from 1.6.0.
++	GwApiRequireTcpRoutesV1 = map[GwApiChannel]*GwApiVersion{
+ 		GwApiChannelExperimental: &GwApiV1_6_0,
+ 		GwApiChannelStandard:     &GwApiV1_6_0,
+ 	}
+@@ -895,6 +903,12 @@ func (s *BaseTestingSuite) getCurrentGwApiChannel() GwApiChannel {
+ 	return s.gwApiChannel
+ }
+ 
++// CurrentGwApiVersion returns the Gateway API version detected for this suite.
++// It is only valid once SetupSuite has run.
++func (s *BaseTestingSuite) CurrentGwApiVersion() GwApiVersion {
++	return s.getCurrentGwApiVersion()
++}
++
+ // getCurrentGwApiVersion returns the cached Gateway API version
+ func (s *BaseTestingSuite) getCurrentGwApiVersion() GwApiVersion {
+ 	return GwApiVersion{Version: *s.gwApiVersion}
+```
+
 #### Recent Merged Pull Requests:
+- **PR #15297** (2026-12-21): [2.4] Bump x/net to fix CVEs (@alexliu541)
+- **PR #15296** (2026-12-21): [2.5] Bump x/net to fix CVEs (@alexliu541)
+- **PR #15295** (2026-12-21): Bump x/net to fix CVEs (@alexliu541)
+- **PR #15293** (closed): fix(listenerpolicy): resolve sectionName scope in the plugin, report what is not applied (@puertomontt)
 - **PR #15291** (2026-12-18): [2.5] test: pull Istio e2e test images from Docker Hub (#15289) (@puertomontt)
 - **PR #15290** (2026-12-18): [2.4] test: pull Istio e2e test images from Docker Hub (#15289) (@puertomontt)
-- **PR #15289** (2026-12-18): test: pull Istio e2e test images from Docker Hub (@puertomontt)
-- **PR #15288** (2026-12-18): fix(serviceentry): sort selected workloads so endpoint order is stable (@puertomontt)
-- **PR #15274** (closed): effective routes (@sheidkamp)
-- **PR #15273** (closed): Effective routes (@sheidkamp)
 
 ---
 
@@ -1325,34 +1562,46 @@ Signed-off-by: omar <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. serviceentry): sort selected workloads so endpoint order is stable
+## X. Bump x/net to fix CVEs
 
 **RULE**:
-When implementing operations in `pkg/kgateway/extensions2/plugins/serviceentry/endpoints.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kgateway-dev/kgateway. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kgateway-dev/kgateway. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d7d6cbd8`: serviceentry): sort selected workloads so endpoint order is stable. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `181610b3`: Bump x/net to fix CVEs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/kgateway/extensions2/plugins/serviceentry/endpoints.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-			// An index lookup returns workloads in no particular order, and
-			// endpointsFromWorkloads keeps that order within each locality.
-			// Sort by key so the endpoint order is the same on every recompute.
-			workloads := krt.FetchSorted(ctx, SelectedWorkloads, krt.FilterIndex(selectedWorkloadsIndex, serviceEntryKey(se)))
+	golang.org/x/sync v0.25.0
+	golang.org/x/crypto v0.61.0 // indirect
+	golang.org/x/crypto/openpgp v0.1.0-deprecated // indirect
+	golang.org/x/mod v0.43.0 // indirect
+	golang.org/x/net v0.65.0 // indirect
+	golang.org/x/sys v0.51.0 // indirect
+	golang.org/x/term v0.49.0 // indirect
+	golang.org/x/text v0.45.0 // indirect
+	golang.org/x/tools v0.53.0 // indirect
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-			workloads := krt.Fetch(ctx, SelectedWorkloads, krt.FilterIndex(selectedWorkloadsIndex, serviceEntryKey(se)))
+	golang.org/x/sync v0.24.0
+	golang.org/x/crypto v0.58.0 // indirect
+	golang.org/x/mod v0.42.0 // indirect
+	golang.org/x/net v0.62.0 // indirect
+	golang.org/x/sys v0.49.0 // indirect
+	golang.org/x/term v0.47.0 // indirect
+	golang.org/x/text v0.43.0 // indirect
+	golang.org/x/tools v0.52.0 // indirect
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d7d6cbd8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `181610b3` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
