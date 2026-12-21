@@ -20807,3 +20807,6 @@
 | `CYCLE-20261221-0RJU` | `2026-12-21T18:01:58.650Z` | `TanStack/router` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15310` | Yes (`b7585cac...`) |
 | `CYCLE-20261221-0T51` | `2026-12-21T18:02:00.709Z` | `maziyarpanahi/openmed` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15311` | Yes (`d0641fbf...`) |
 | `CYCLE-20261221-10NZ` | `2026-12-21T18:02:10.463Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15312` | Yes (`d4a53e74...`) |
+| `CYCLE-20261221-I30U` | `2026-12-21T18:15:26.670Z` | `TanStack/query` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15313` | Yes (`5ef44bbd...`) |
+| `CYCLE-20261221-I8WP` | `2026-12-21T18:15:34.297Z` | `gravitl/netmaker` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12102` | Yes (`4168b156...`) |
+| `CYCLE-20261221-ICJD` | `2026-12-21T18:15:39.001Z` | `ytsaurus/ytsaurus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15314` | Yes (`000875c7...`) |

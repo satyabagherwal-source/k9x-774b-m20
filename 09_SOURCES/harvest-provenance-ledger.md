@@ -20840,3 +20840,6 @@ Every entry in this ledger must capture:
 | `learn-github-tanstack-router` | `https://github.com/TanStack/router` | `3be9ae0c` | Multi-dimensional audit evidence | 2026-12-21T18:01:58.655Z |
 | `learn-github-maziyarpanahi-openmed` | `https://github.com/maziyarpanahi/openmed` | `c2fb96e5` | Multi-dimensional audit evidence | 2026-12-21T18:02:00.714Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `d18f8860` | Multi-dimensional audit evidence | 2026-12-21T18:02:10.467Z |
+| `learn-github-tanstack-query` | `https://github.com/TanStack/query` | `40991b16` | Multi-dimensional audit evidence | 2026-12-21T18:15:26.676Z |
+| `learn-github-gravitl-netmaker` | `https://github.com/gravitl/netmaker` | `b2c84cff` | Multi-dimensional audit evidence | 2026-12-21T18:15:34.302Z |
+| `learn-github-ytsaurus-ytsaurus` | `https://github.com/ytsaurus/ytsaurus` | `d8c3b330` | Multi-dimensional audit evidence | 2026-12-21T18:15:39.006Z |

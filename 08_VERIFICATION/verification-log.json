@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261219-3346",
-    "timestamp": "2026-12-19T05:52:36.486Z",
-    "repository": "google/electra-base-discriminator",
-    "learningId": "learn-huggingface-google-electra-base-discriminator",
-    "contentHash": "b44501178a75756591349dab5fe0fddaa6f193d1932b3c0691f4039e6213f72a",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-3517",
-    "timestamp": "2026-12-19T05:52:38.971Z",
-    "repository": "zed-industries/zed",
-    "learningId": "learn-github-zed-industries-zed",
-    "contentHash": "c70e0fd5d3e96acc33426964049ef644d35cadc1c9e8c41acd196a69b8266667",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-IFXA",
-    "timestamp": "2026-12-19T06:04:32.926Z",
-    "repository": "google-bert/bert-base-uncased",
-    "learningId": "learn-huggingface-google-bert-bert-base-uncased",
-    "contentHash": "b866c3965f229095d736316094d145f659e486892c41fcbae7a4209e39e6b562",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261219-IHJX",
     "timestamp": "2026-12-19T06:04:35.037Z",
     "repository": "astral-sh/ruff",
@@ -7490,6 +7445,51 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "d4a53e74b9335cc8a16f473251746aab2a6f32475f1a99cb1ae12c7bc4d2f0e2",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-I30U",
+    "timestamp": "2026-12-21T18:15:26.670Z",
+    "repository": "TanStack/query",
+    "learningId": "learn-github-tanstack-query",
+    "contentHash": "5ef44bbd5f41361f7b356e3b2abe4afdbe7741ac41cface9c0da59a694ffd975",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-I8WP",
+    "timestamp": "2026-12-21T18:15:34.297Z",
+    "repository": "gravitl/netmaker",
+    "learningId": "learn-github-gravitl-netmaker",
+    "contentHash": "4168b1564fe8a810f4ef5289da6ed709d551f535d44c25cfc3294373c491b843",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-ICJD",
+    "timestamp": "2026-12-21T18:15:39.001Z",
+    "repository": "ytsaurus/ytsaurus",
+    "learningId": "learn-github-ytsaurus-ytsaurus",
+    "contentHash": "000875c72137c2a750dc50e4e06c232389da5e0c9d0d9c5ebe0b7ded8d8ac30a",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-21T18:02:14.895Z",
+  "updated_at": "2026-12-21T18:15:50.223Z",
   "stats": {
-    "total_discovered": 21303,
-    "approved_pending_harvest": 20262,
+    "total_discovered": 21310,
+    "approved_pending_harvest": 20269,
     "harvested_count": 0,
     "rejected_count": 1041,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 20240,
+      "COMMUNITY_AND_EXPERT": 20247,
       "OFFICIAL_DOCUMENTATION": 613,
       "STANDARDS_AND_SPECIFICATIONS": 250,
       "ENGINEERING_BLOGS": 12,
@@ -461410,6 +461410,160 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tanstack-router-learnings.md",
         "fileName": "tanstack-router-learnings.md"
+      }
+    },
+    "SRC-3753BF1A74F0": {
+      "id": "SRC-3753BF1A74F0",
+      "url": "https://lit.dev/docs/data/task",
+      "title": "https://lit.dev/docs/data/task",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T18:15:44.414Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tanstack-query-learnings.md",
+        "fileName": "tanstack-query-learnings.md"
+      }
+    },
+    "SRC-DFCF0B4BD33A": {
+      "id": "SRC-DFCF0B4BD33A",
+      "url": "https://github.com/TanStack/query/blob/main/packages/lit-query/src/createInfiniteQueryController.ts",
+      "title": "https://github.com/TanStack/query/blob/main/packages/lit-query/src/createInfiniteQueryController.ts",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T18:15:44.677Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tanstack-query-learnings.md",
+        "fileName": "tanstack-query-learnings.md"
+      }
+    },
+    "SRC-CDCD171B6EAA": {
+      "id": "SRC-CDCD171B6EAA",
+      "url": "https://github.com/TanStack/query/blob/main/packages/lit-query/src/createMutationController.ts",
+      "title": "https://github.com/TanStack/query/blob/main/packages/lit-query/src/createMutationController.ts",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T18:15:44.951Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tanstack-query-learnings.md",
+        "fileName": "tanstack-query-learnings.md"
+      }
+    },
+    "SRC-7B13EFB7AB99": {
+      "id": "SRC-7B13EFB7AB99",
+      "url": "https://github.com/TanStack/query/blob/main/packages/preact-query/src/useSuspenseInfiniteQuery.ts",
+      "title": "https://github.com/TanStack/query/blob/main/packages/preact-query/src/useSuspenseInfiniteQuery.ts",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T18:15:45.175Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tanstack-query-learnings.md",
+        "fileName": "tanstack-query-learnings.md"
+      }
+    },
+    "SRC-399096516A03": {
+      "id": "SRC-399096516A03",
+      "url": "https://github.com/TanStack/query/blob/main/packages/preact-query/src/infiniteQueryOptions.ts",
+      "title": "https://github.com/TanStack/query/blob/main/packages/preact-query/src/infiniteQueryOptions.ts",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T18:15:45.387Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tanstack-query-learnings.md",
+        "fileName": "tanstack-query-learnings.md"
+      }
+    },
+    "SRC-F964296C3022": {
+      "id": "SRC-F964296C3022",
+      "url": "https://www.typescriptlang.org/docs/handbook/typescript-in-5-minutes-func.html",
+      "title": "https://www.typescriptlang.org/docs/handbook/typescript-in-5-minutes-func.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T18:15:45.604Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tanstack-query-learnings.md",
+        "fileName": "tanstack-query-learnings.md"
+      }
+    },
+    "SRC-B019D9EA11D8": {
+      "id": "SRC-B019D9EA11D8",
+      "url": "https://nda.ya.ru/t/qa0kX64r7Dq",
+      "title": "https://nda.ya.ru/t/qa0kX64r7Dq",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T18:15:50.223Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md",
+        "fileName": "ytsaurus-ytsaurus-learnings.md"
       }
     }
   }

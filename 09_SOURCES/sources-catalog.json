@@ -3703,10 +3703,10 @@
     "repository": "gravitl/netmaker",
     "platform": "github",
     "sourceUrl": "https://github.com/gravitl/netmaker",
-    "sourceVersion": "0f997fd7",
+    "sourceVersion": "b2c84cff",
     "license": "NOASSERTION",
-    "contentHash": "3d95bc9465a878d245d70fa73325b18de8ed9c9af85357a84d1e06b1856f398d",
-    "lastHarvestedAt": "2026-12-21T10:12:34.120Z",
+    "contentHash": "4168b1564fe8a810f4ef5289da6ed709d551f535d44c25cfc3294373c491b843",
+    "lastHarvestedAt": "2026-12-21T18:15:34.302Z",
     "learningId": "learn-github-gravitl-netmaker"
   },
   "pixeltable-pixeltable": {
@@ -5623,10 +5623,10 @@
     "repository": "ytsaurus/ytsaurus",
     "platform": "github",
     "sourceUrl": "https://github.com/ytsaurus/ytsaurus",
-    "sourceVersion": "c7e9ce42",
+    "sourceVersion": "d8c3b330",
     "license": "Apache-2.0",
-    "contentHash": "c36948c27ab813b70d1808120165454536cc4b48c92ba17b820477198cc207c2",
-    "lastHarvestedAt": "2026-12-20T09:50:02.473Z",
+    "contentHash": "000875c72137c2a750dc50e4e06c232389da5e0c9d0d9c5ebe0b7ded8d8ac30a",
+    "lastHarvestedAt": "2026-12-21T18:15:39.006Z",
     "learningId": "learn-github-ytsaurus-ytsaurus"
   },
   "franken-ui-ui": {
@@ -10053,10 +10053,10 @@
     "repository": "TanStack/query",
     "platform": "github",
     "sourceUrl": "https://github.com/TanStack/query",
-    "sourceVersion": "6a85e7fc",
+    "sourceVersion": "40991b16",
     "license": "MIT",
-    "contentHash": "54f9d5afc5a06a6a119abda32249dc698f9dfd5693fca4a032c603378afa1759",
-    "lastHarvestedAt": "2026-12-15T22:41:45.758Z",
+    "contentHash": "5ef44bbd5f41361f7b356e3b2abe4afdbe7741ac41cface9c0da59a694ffd975",
+    "lastHarvestedAt": "2026-12-21T18:15:26.676Z",
     "learningId": "learn-github-tanstack-query"
   },
   "apple-sample-food-truck": {

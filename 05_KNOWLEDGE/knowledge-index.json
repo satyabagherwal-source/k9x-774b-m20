@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-21T18:02:19.698Z",
+  "last_updated": "2026-12-21T18:15:51.894Z",
   "total_verified_learnings": 9378,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39267,
+  "total_items": 39272,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -249849,8 +249849,8 @@
       "slug": "ytsaurus-ytsaurus",
       "platform": "github",
       "source_url": "https://github.com/ytsaurus/ytsaurus",
-      "source_version": "c7e9ce42",
-      "content_hash": "c36948c27ab813b70d1808120165454536cc4b48c92ba17b820477198cc207c2",
+      "source_version": "d8c3b330",
+      "content_hash": "000875c72137c2a750dc50e4e06c232389da5e0c9d0d9c5ebe0b7ded8d8ac30a",
       "dossier_path": "07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md",
       "promoted_rules": [
@@ -250018,6 +250018,11 @@
           "number": 15119,
           "title": "Decompression Buffer Slop Zeroization & Bound Constraint",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15314,
+          "title": "YQL-21935 fix distinct",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -250025,7 +250030,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T09:50:01.955Z",
+      "verified_at": "2026-12-21T18:15:38.484Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -250079,10 +250084,10 @@
       "relative_path": "08_VERIFICATION/ytsaurus-ytsaurus-verification-protocol-empirical-defect-shield-for-ytsaurus-yts.md",
       "title": "Verification Protocol: Empirical Defect Shield for ytsaurus/ytsaurus",
       "repository": "ytsaurus/ytsaurus",
-      "source_version": "c7e9ce42",
-      "content_hash": "6f3429842fb3babb77d2646d620a0a8b9972fa090991430e4787b624765d9c39",
+      "source_version": "d8c3b330",
+      "content_hash": "e03e8ec879958a84521a402fe1b61759136c82484d9cc931dff0aec33a18d03d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T09:50:05.157Z"
+      "persisted_at": "2026-12-21T18:15:40.331Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autotrust-gev-26b-decide-nvfp4-learnings-core": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-autotrust-gev-26b-decide-nvfp4-learnings-core",
@@ -250140,9 +250145,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ytsaurus-ytsaurus-learnings",
       "repository": "ytsaurus-ytsaurus-learnings",
       "source_version": "HEAD",
-      "content_hash": "f3a0d84b6324db0579c70f5bf20ff526b854dc70a5aa992a15f79e23556166bb",
+      "content_hash": "f354f707f10e9302d5a20990b79e41e70974e6d8964e5e532301887f805cfc06",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T09:50:59.083Z"
+      "persisted_at": "2026-12-21T18:15:51.894Z"
     },
     "learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf": {
       "learning_id": "learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf",
@@ -261928,8 +261933,8 @@
       "slug": "gravitl-netmaker",
       "platform": "github",
       "source_url": "https://github.com/gravitl/netmaker",
-      "source_version": "0f997fd7",
-      "content_hash": "3d95bc9465a878d245d70fa73325b18de8ed9c9af85357a84d1e06b1856f398d",
+      "source_version": "b2c84cff",
+      "content_hash": "4168b1564fe8a810f4ef5289da6ed709d551f535d44c25cfc3294373c491b843",
       "dossier_path": "07_PROJECT_LEARNING/gravitl-netmaker-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gravitl-netmaker-learnings.md",
       "promoted_rules": [
@@ -261966,7 +261971,7 @@
         {
           "number": 12102,
           "title": "Empirical Invariant Guard in acls.go",
-          "status": "PROMOTED_AND_VERIFIED"
+          "status": "ALREADY_PRESENT_VERIFIED"
         },
         {
           "number": 12783,
@@ -262029,7 +262034,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T10:12:33.749Z",
+      "verified_at": "2026-12-21T18:15:33.838Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -262083,10 +262088,10 @@
       "relative_path": "08_VERIFICATION/gravitl-netmaker-verification-protocol-empirical-defect-shield-for-gravitl-netma.md",
       "title": "Verification Protocol: Empirical Defect Shield for gravitl/netmaker",
       "repository": "gravitl/netmaker",
-      "source_version": "0f997fd7",
-      "content_hash": "ff203659c5055fdb2a150c8767b4c88eb3d0956b04ae12a4d7d5c728a888f262",
+      "source_version": "b2c84cff",
+      "content_hash": "fbe5260665abf263279227b0d10d40300b429f080a8d85b11dda01135c2eff1d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T10:12:35.089Z"
+      "persisted_at": "2026-12-21T18:15:35.691Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-edge0-audio8-tts-realistic-air-learnings-core": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-edge0-audio8-tts-realistic-air-learnings-core",
@@ -262144,9 +262149,9 @@
       "title": "Content & Information Intelligence: gravitl-netmaker-learnings Core Invariants",
       "repository": "gravitl-netmaker-learnings",
       "source_version": "HEAD",
-      "content_hash": "9478543f55cf3469246458a7350aae9768327128daf5e67f1a0fc253c965030c",
+      "content_hash": "a6254204937544585260fac790c012b21cc076ee793d73fea6f6c6a25fafdc84",
       "domain_letter": "I",
-      "persisted_at": "2026-12-21T10:12:52.197Z"
+      "persisted_at": "2026-12-21T18:15:48.696Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gravitl-netmaker-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gravitl-netmaker-learnings",
@@ -262156,9 +262161,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for gravitl-netmaker-learnings",
       "repository": "gravitl-netmaker-learnings",
       "source_version": "HEAD",
-      "content_hash": "a16ac157e0684c15f514152a8cd28bbf1486ee005f318aa08f0fe8f1e6d14915",
+      "content_hash": "1ab920f69eeba630e4628c66149187e30add433368258f48913964e5b351a59b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T10:12:52.566Z"
+      "persisted_at": "2026-12-21T18:15:49.125Z"
     },
     "learn-github-tuist-tuist": {
       "learning_id": "learn-github-tuist-tuist",
@@ -274038,10 +274043,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ytsaurus-ytsaurus-technical-construction-intelligence-ytsaurus-ytsaurus-core-inv.md",
       "title": "Technical Construction Intelligence: ytsaurus/ytsaurus Core Invariants",
       "repository": "ytsaurus/ytsaurus",
-      "source_version": "c7e9ce42",
-      "content_hash": "28ed3c58f3a711a8acf0aa238968658067a1f839e6d40b75068f41468597cd89",
+      "source_version": "d8c3b330",
+      "content_hash": "ee2c920a118e8f92916a07ebb782843d76521300dd0483fb65e33c5c2c61be17",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T09:50:04.317Z"
+      "persisted_at": "2026-12-21T18:15:39.899Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv",
@@ -274063,9 +274068,9 @@
       "title": "Technical Construction Intelligence: ytsaurus-ytsaurus-learnings Core Invariants",
       "repository": "ytsaurus-ytsaurus-learnings",
       "source_version": "HEAD",
-      "content_hash": "a18bd0a9b688fb590379052650ba44880079f7e67a1199f85bcdb9b35cfaaf45",
+      "content_hash": "ee45bc78de7867ceee3be3c7f164ac113ce7dc991e15690a9f88b0ff8dabda32",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T09:50:58.248Z"
+      "persisted_at": "2026-12-21T18:15:51.472Z"
     },
     "rule-8701": {
       "learning_id": "rule-8701",
@@ -289697,8 +289702,8 @@
       "slug": "tanstack-query",
       "platform": "github",
       "source_url": "https://github.com/TanStack/query",
-      "source_version": "6a85e7fc",
-      "content_hash": "54f9d5afc5a06a6a119abda32249dc698f9dfd5693fca4a032c603378afa1759",
+      "source_version": "40991b16",
+      "content_hash": "5ef44bbd5f41361f7b356e3b2abe4afdbe7741ac41cface9c0da59a694ffd975",
       "dossier_path": "07_PROJECT_LEARNING/tanstack-query-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tanstack-query-learnings.md",
       "promoted_rules": [
@@ -289736,6 +289741,11 @@
           "number": 14244,
           "title": "{solid,svelte}-query-devtools): forward 'client' prop changes after mount",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15313,
+          "title": "add render method to query controllers",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -289743,7 +289753,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T22:41:45.395Z",
+      "verified_at": "2026-12-21T18:15:26.139Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -289785,10 +289795,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tanstack-query-technical-construction-intelligence-tanstack-query-core-invariant.md",
       "title": "Technical Construction Intelligence: TanStack/query Core Invariants",
       "repository": "TanStack/query",
-      "source_version": "6a85e7fc",
-      "content_hash": "f96df9f6ef2a7e22bf6878183d6233b53a02f51208b193878bf760a9060c362a",
+      "source_version": "40991b16",
+      "content_hash": "e249bbadb76504b2548a7ec86be3eb418d9af9a9018e97132c702bcf829f1737",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T22:41:46.418Z"
+      "persisted_at": "2026-12-21T18:15:27.695Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tanstack-query": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tanstack-query",
@@ -289797,10 +289807,10 @@
       "relative_path": "08_VERIFICATION/tanstack-query-verification-protocol-empirical-defect-shield-for-tanstack-query.md",
       "title": "Verification Protocol: Empirical Defect Shield for TanStack/query",
       "repository": "TanStack/query",
-      "source_version": "6a85e7fc",
-      "content_hash": "0527928160c5d37bd4f5e46ee50f09ac5f2901f8438e7e21f27d13b48f0e29cf",
+      "source_version": "40991b16",
+      "content_hash": "928a3c2f9151ab1b9a02bb1425694cefa206ea3574e8f7b2205e0244f080dfc1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T22:41:46.753Z"
+      "persisted_at": "2026-12-21T18:15:28.224Z"
     },
     "learn-github-gauthierpiarrette-highball": {
       "learning_id": "learn-github-gauthierpiarrette-highball",
@@ -289935,9 +289945,9 @@
       "title": "Technical Construction Intelligence: tanstack-query-learnings Core Invariants",
       "repository": "tanstack-query-learnings",
       "source_version": "HEAD",
-      "content_hash": "105e2444c074996922b688708e9ef82636a581b4d87b89e9179826baac3e50c1",
+      "content_hash": "fe2aca110f3aa2fc01d4a44e5d8af36d8ba3efe5ad62580ca57d4fc4925a6cb8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T22:42:29.572Z"
+      "persisted_at": "2026-12-21T18:15:46.614Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tanstack-query-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tanstack-query-learnings",
@@ -289947,9 +289957,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tanstack-query-learnings",
       "repository": "tanstack-query-learnings",
       "source_version": "HEAD",
-      "content_hash": "c0d76a708b20cca3f0781f306952eef5e20e79a09d5d5394ce00a082c4496950",
+      "content_hash": "754d73d861c498e3c48b2c02ca4b0b781703c1735dc58c1aa970fb070614661e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T22:42:29.888Z"
+      "persisted_at": "2026-12-21T18:15:47.071Z"
     },
     "learn-github-preactjs-preact": {
       "learning_id": "learn-github-preactjs-preact",
@@ -296873,10 +296883,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-gravitl-netmaker-content-information-intelligence-gravitl-netmaker-core-invarian.md",
       "title": "Content & Information Intelligence: gravitl/netmaker Core Invariants",
       "repository": "gravitl/netmaker",
-      "source_version": "0f997fd7",
-      "content_hash": "d9953affca2e14d4b963d6930375dfafa34def33d1cd426bfdcb965c5c3dd74d",
+      "source_version": "b2c84cff",
+      "content_hash": "0d84fefa0117472e88d16fc54bb3804355773532a2e67cd5771ff81ea5c37218",
       "domain_letter": "I",
-      "persisted_at": "2026-12-21T10:12:34.832Z"
+      "persisted_at": "2026-12-21T18:15:35.250Z"
     },
     "candidate_directive-nm-356-fix-device-join-pull-when-host-nodes-drifts-from-live-nodes": {
       "item_id": "candidate_directive-nm-356-fix-device-join-pull-when-host-nodes-drifts-from-live-nodes",
@@ -430070,25 +430080,25 @@
       "rule_number": 12102,
       "title": "Empirical Invariant Guard in acls.go",
       "source_url": "https://github.com/gravitl/netmaker",
-      "source_version": "537f03ee",
+      "source_version": "b2c84cff",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-03T21:01:52.213Z"
+      "verified_at": "2026-12-21T18:15:33.838Z"
     },
     "candidate_directive-empirical-invariant-guard-in-acls-go": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-acls-go",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-IZ42-empirical-invariant-guard-in-acls-go.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-IJNC-empirical-invariant-guard-in-acls-go.md",
       "title": "Empirical Invariant Guard in acls.go",
       "repository": "gravitl-netmaker-learnings",
       "source_version": "HEAD",
-      "content_hash": "1be2a3a1b2fe8ff357fe5bcd29c199f5b175edbda4d35897522c4b2e172aceb3",
+      "content_hash": "95a3b237909060eecb8bfbbc64f1216c0a78e5f363c578ff2fc130813c9feaab",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T21:02:01.539Z"
+      "persisted_at": "2026-12-21T18:15:48.216Z"
     },
     "learn-huggingface-recursivesi-flint-v1-1": {
       "learning_id": "learn-huggingface-recursivesi-flint-v1-1",
@@ -551715,6 +551725,70 @@
       "content_hash": "3104ac0361dc5808185b730f155de65f416cc71ebc58781fcd524b83b1bb16de",
       "domain_letter": "G",
       "persisted_at": "2026-12-21T18:02:19.071Z"
+    },
+    "rule-15313": {
+      "learning_id": "rule-15313",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15313,
+      "title": "add render method to query controllers",
+      "source_url": "https://github.com/TanStack/query",
+      "source_version": "40991b16",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T18:15:26.139Z"
+    },
+    "candidate_directive-add-render-method-to-query-controllers": {
+      "item_id": "candidate_directive-add-render-method-to-query-controllers",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-I3F2-add-render-method-to-query-controllers.md",
+      "title": "add render method to query controllers",
+      "repository": "TanStack/query",
+      "source_version": "40991b16",
+      "content_hash": "bff7a506a10bffa4f9dcd92e0ef66c83c4e6b3b026f002d5037d050a55f51838",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-21T18:15:27.184Z"
+    },
+    "rule-15314": {
+      "learning_id": "rule-15314",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15314,
+      "title": "YQL-21935 fix distinct",
+      "source_url": "https://github.com/ytsaurus/ytsaurus",
+      "source_version": "d8c3b330",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T18:15:38.484Z"
+    },
+    "candidate_directive-yql-21935-fix-distinct": {
+      "item_id": "candidate_directive-yql-21935-fix-distinct",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ILS0-yql-21935-fix-distinct.md",
+      "title": "YQL-21935 fix distinct",
+      "repository": "ytsaurus-ytsaurus-learnings",
+      "source_version": "HEAD",
+      "content_hash": "dec380e43f4f1d22ff02f6978a36f45aac4ab36dd01bcc7be124a54ed1265620",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-21T18:15:50.977Z"
+    },
+    "candidate_directive-lit-query-add-render-method-to-query-controllers": {
+      "item_id": "candidate_directive-lit-query-add-render-method-to-query-controllers",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-II2I-lit-query-add-render-method-to-query-controllers.md",
+      "title": "lit-query): add render method to query controllers",
+      "repository": "tanstack-query-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5731c5621396715687db0f64843fb5d08d778cc9e0365d7110cd7199ac3b2cac",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-21T18:15:46.171Z"
     }
   },
   "ai-builder-brain": {

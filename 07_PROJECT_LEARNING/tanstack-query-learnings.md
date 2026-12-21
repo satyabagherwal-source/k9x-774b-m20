@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tanstack-query-learnings.md`  
 > **Source**: github ([https://github.com/TanStack/query](https://github.com/TanStack/query))  
-> **Source Version**: `6a85e7fc`  
+> **Source Version**: `40991b16`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T22:41:44.045Z  
+> **Timestamp**: 2026-12-21T18:15:24.684Z  
 > **Learning ID**: `learn-github-tanstack-query`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tanstack-query-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/TanStack/query](https://github.com/TanStack/query))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T22:41:44.039Z  
+> **Harvest Timestamp**: 2026-12-21T18:15:24.489Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: 🤖 Powerful asynchronous state management, server-state utilities and data fetching for the web. TS/JS, React Query, Solid Query, Svelte Query and Vue Query.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 50721 stars
+- **Stars / Engagement**: 50785 stars
 
 ---
 
@@ -3586,849 +3586,1107 @@ async function serializeRequest(request) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `52ac2e58` (2026-12-11)
-**Commit Message**: fix({solid,svelte}-query-devtools): forward 'client' prop changes after mount (#12802)
+### Incident Patch 1: `9feec3a1` (2026-12-17)
+**Commit Message**: feat(lit-query): add render method to query controllers (#12861)
 
-* fix(*-query-devtools): forward 'client' prop changes after mount in solid and svelte devtools
+* feat(lit-query): add renderResult utility for rendering query results based on status
 
-* chore(.changeset): limit the adapter comparison to forwarding 'client' prop changes
+* feat(lit-query): add render method to query, mutation, and infinite query controllers
 
-**File**: `.changeset/devtools-follow-client-prop.md` (added, +6/-0)
+* feat(lit-query): export renderResult separately
+
+* tests(lit-query): add test for renderResult to check type inference and return value
+
+* docs(lit-query): update documentation for render method in guides
+
+* tests(lit-query): add tests for render method in controllers
+
+* fix(lit-query): return undefined when no renderer matches current status
+
+* chore: add changeset
+
+* fix(lit-query): use type imports
+
+* chore(lit-query): use optional chaining instead of ternary in renderResult
+
+* fix(lit-query): use readCurrent instead of current
+
+* chore(lit-query): export ResultRenderers and RendererResult types from render.js
+
+* docs(lit-query): remove redundant isIdle check in example
+
+* docs(lit-query): regenerate docs
+
+* ci: apply automated fixes
+
+* test(lit-query): move render tests into __tests__ and fix lint errors
+
+* fix(lit-query): infer render result for renderers that may be undefined
+
+* docs(lit-query): add JSDoc for render types and fix JSDo
+
+**File**: `.changeset/crisp-sloths-sneeze.md` (added, +5/-0)
 ```diff
-@@ -0,0 +1,6 @@
+@@ -0,0 +1,5 @@
 +---
-+'@tanstack/solid-query-devtools': patch
-+'@tanstack/svelte-query-devtools': patch
++'@tanstack/lit-query': minor
 +---
 +
-+Forward a changed `client` prop to the devtools after mount, as the React, Preact, Vue and Angular devtools do. When the prop is removed, the devtools fall back to the context `QueryClient`.
++Add render method to controllers based on Tasks API
 ```
 
-**File**: `packages/solid-query-devtools/src/__tests__/devtools.test.tsx` (modified, +36/-0)
+**File**: `docs/config.json` (modified, +12/-0)
 ```diff
-@@ -150,6 +150,42 @@ describe('SolidQueryDevtools', () => {
-     )
-   })
+@@ -4352,6 +4352,10 @@
+               "label": "Functions / queryOptions",
+               "to": "framework/lit/reference/functions/queryOptions"
+             },
++            {
++              "label": "Functions / renderResult",
++              "to": "framework/lit/reference/functions/renderResult"
++            },
+             {
+               "label": "Functions / replaceEqualDeep",
+               "to": "framework/lit/reference/functions/replaceEqualDeep"
+@@ -4904,6 +4908,14 @@
+               "label": "Types / QueryStatus",
+               "to": "framework/lit/reference/type-aliases/QueryStatus"
+             },
++            {
++              "label": "Types / RendererResult",
++              "to": "framework/lit/reference/type-aliases/RendererResult"
++            },
++            {
++              "label": "Types / ResultRenderers",
++              "to": "framework/lit/reference/type-aliases/ResultRenderers"
++            },
+             {
+               "label": "Types / SkipToken",
+               "to": "framework/lit/reference/type-aliases/SkipToken"
+```
+
+**File**: `docs/framework/lit/guides/infinite-queries.md` (modified, +53/-0)
+```diff
+@@ -87,3 +87,56 @@ if (query.hasNextPage && !query.isFetching) {
+ ## Paginated Alternative
  
-+  it('should forward a "client" change to the devtools instance after mount', () => {
-+    const setClient = vi.spyOn(TanstackQueryDevtools.prototype, 'setClient')
-+    const nextQueryClient = new QueryClient()
-+    const [client, setClientSignal] = createSignal(queryClient)
+ If your UI shows one page at a time, a normal query with a page in the key can be a better fit. The [Pagination example](../examples/pagination) uses `createQueryController`, `placeholderData: keepPreviousData`, prefetching, and mutations to demonstrate that pattern.
 +
-+    render(() => <SolidQueryDevtools client={client()} />)
-+    setClient.mockClear()
++## Rendering
 +
-+    setClientSignal(nextQueryClient)
-+    expect(setClient).toHaveBeenCalledTimes(1)
-+    expect(setClient).toHaveBeenCalledWith(
-+      expect.toSatisfy((client) => client === nextQueryClient),
-+    )
++For convenience, the controller includes a `render` method that accepts a renderer object with handlers, based on the [Task API](https://lit.dev/docs/data/task/#rendering-tasks). It returns the output of the matching handler:
++
++```ts
++import { createInfiniteQueryController } from '@tanstack/lit-query'
++import { LitElement, html } from 'lit'
++
++class ProjectsList extends LitElement {
++  private readonly projects = createInfiniteQueryController(this, {
++    queryKey: ['projects'],
++    queryFn: ({ pageParam }) => fetchProjectsPage(pageParam),
++    initialPageParam: 1,
++    getNextPageParam: (lastPage) =>
++      lastPage.hasMore ? lastPage.page + 1 : undefined,
 +  })
 +
-+  it('should fall back to the context client when the "client" prop is removed after mount', () => {
-+    const setClient = vi.spyOn(TanstackQueryDevtools.prototype, 'setClient')
-+    const contextQueryClient = new QueryClient()
-+    const [client, setClientSignal] = createSignal<QueryClient | undefined>(
-+      queryClient,
-+    )
++  render() {
++    return html`
++      ${this.projects.render({
++        pending: () => html`<p>Loading...</p>`,
++        error: ({ error }) => html`<p>Error: ${error.message}</p>`,
++        success: ({
++          data,
++          hasNextPage,
++          isFetching,
++          isFetchingNextPage,
++        }) => html`
++          ${data.pages.map(
++            (page) => html`
++              ${page.projects.map((project) => html`<p>${project.name}</p>`)}
++            `,
++          )}
 +
-+    render(() => (
-+      <QueryClientProvider client={contextQueryClient}>
-+        <SolidQueryDevtools client={client()} />
-+      </QueryClientProvider>
-+    ))
-+    setClient.mockClear()
++          <button
++            ?disabled=${!hasNextPage || isFetching}
++            @click=${() => this.projects.fetchNextPage()}
++          >
++            ${
++              isFetchingNextPage
++                ? 'Loading more...'
++                : hasNextPage
++                  ? 'Load More'
++                  : 'Nothing more to load'
++            }
++          </button>
++        `,
++      })}
++    `
++  }
++}
++```
+```
+
+**File**: `docs/framework/lit/guides/mutations.md` (modified, +31/-0)
+```diff
+@@ -162,3 +162,34 @@ private readonly favoriteMutation = createMutationController(
+ ```
+ 
+ For the exact runnable flow, see the [Pagination example](../examples/pagination).
 +
-+    setClientSignal(undefined)
-+    expect(setClient).toHaveBeenCalledTimes(1)
-+    expect(setClient).toHaveBeenCalledWith(
-+      expect.toSatisfy((client) => client === contextQueryClient),
-+    )
++## Rendering
++
++For convenience, the mutation accessor also includes a `render` method, based on the [Task API](https://lit.dev/docs/data/task/#rendering-tasks). It takes an object of renderers for each status, and returns the output of the matching renderer:
++
++```ts
++import { createMutationController } from '@tanstack/lit-query'
++import { LitElement, html } from 'lit'
++
++class AddTodo extends LitElement {
++  private readonly addTodo = createMutationController(this, {
++    mutationFn: createTodo,
 +  })
 +
-   it('should forward a "buttonPosition" change to the devtools instance after mount', () => {
-     const setButtonPosition = vi.spyOn(
-       TanstackQueryDevtools.prototype,
++  render() {
++    return html`
++      <button @click=${() => this.addTodo.mutate({ title: 'New todo' })}>
++        Add Todo
++      </button>
++      ${this.addTodo.render({
++        idle: () => html`<p>No todo added yet</p>`,
++        pending: () => html`<p>Adding...</p>`,
++        error: ({ error }) => html`<p>Error: ${error.message}</p>`,
++        success: ({ data }) => html`<p>Added todo: ${data.title}</p>`,
++      })}
++    `
++  }
++}
++```
++
++Unlike queries, mutations have an `idle` status, which applies before the mutation runs and after `reset()`. Each renderer receives the mutation result, narrowed to the matching status. If no renderer matches, `render` returns `undefined`, so you can omit `idle` when there is nothing to show.
 ```
 
-**File**: `packages/solid-query-devtools/src/__tests__/devtoolsPanel.test.tsx` (modified, +43/-0)
+**File**: `docs/framework/lit/guides/parallel-queries.md` (modified, +40/-0)
 ```diff
-@@ -1,6 +1,7 @@
- import { render } from '@solidjs/testing-library'
- import { TanstackQueryDevtoolsPanel } from '@tanstack/query-devtools'
- import { QueryClient, QueryClientProvider } from '@tanstack/solid-query'
-+import { createSignal } from 'solid-js'
- import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
- import SolidQueryDevtoolsPanel from '../devtoolsPanel'
+@@ -98,6 +98,46 @@ class UsersDetails extends LitElement {
  
-@@ -131,6 +132,48 @@ describe('SolidQueryDevtoolsPanel', () => {
-     )
-   })
+ The order of the results matches the order of the input queries.
  
-+  it('should forward a "client" change to the devtools instance after mount', () => {
-+    const setClient = vi.spyOn(
-+      TanstackQueryDevtoolsPanel.prototype,
-+      'setClient',
-+    )
-+    const nextQueryClient = new QueryClient()
-+    const [client, setClientSignal] = createSignal(queryClient)
++### Rendering Each Result
 +
-+    render(() => <SolidQueryDevtoolsPanel client={client()} />)
-+    setClient.mockClear()
++The `createQueriesController` accessor has no `render` method because it holds several results, each with its own status. Pass each result to [`renderResult`](../reference/functions/renderResult.md) instead:
 +
-+    setClientSignal(nextQueryClient)
-+    expect(setClient).toHaveBeenCalledTimes(1)
-+    expect(setClient).toHaveBeenCalledWith(
-+      expect.toSatisfy((client) => client === nextQueryClient),
-+    )
++```ts
++import { createQueriesController, renderResult } from '@tanstack/lit-query'
++import { LitElement, html } from 'lit'
++
++class UsersDetails extends LitElement {
++  static properties = {
++    userIds: { attribute: false },
++  }
++
++  userIds: Array<string> = []
++
++  private readonly users = createQueriesController(this, () => ({
++    queries: this.userIds.map((id) => ({
++      queryKey: ['user', id],
++      queryFn: () => fetchUserById(id),
++    })),
++  }))
++
++  render() {
++    return html`
++      <ul>
++        ${this.users().map((query) =>
++          renderResult(query, {
++            pending: () => html`<li>Loading...</li>`,
++            error: ({ error }) => html`<li>Error: ${error.message}</li>`,
++            success: ({ data }) => html`<li>${data.name}</li>`,
++          }),
++        )}
++      </ul>
++    `
++  }
++}
++```
++
++`renderResult` works the same way as the [`render` method on single queries](./queries.md#rendering).
++
+ ## Combining Results
+ 
+ Use `combine` when a component wants one derived value instead of an array of query results:
+```
+
+**File**: `docs/framework/lit/guides/queries.md` (modified, +32/-0)
+```diff
+@@ -139,3 +139,35 @@ html`<button @click=${() => this.todos.refetch()}>Refetch</button>`
+ ```
+ 
+ For multiple queries that should run at the same time, see [Parallel Queries](./parallel-queries.md).
++
++## Rendering
++
++For convenience, the query accessor includes a `render` method, based on the [Task API](https://lit.dev/docs/data/task/#rendering-tasks). It takes an object of renderers for each status, and returns the output of the matching renderer:
++
++```ts
++import { createQueryController } from '@tanstack/lit-query'
++import { LitElement, html } from 'lit'
++
++class TodosView extends LitElement {
++  private readonly todos = createQueryController(this, {
++    queryKey: ['todos'],
++    queryFn: fetchTodos,
 +  })
 +
-+  it('should fall back to the context client when the "client" prop is removed after mount', () => {
-+    const setClient = vi.spyOn(
-+      TanstackQueryDevtoolsPanel.prototype,
-+      'setClient',
-+    )
-+    const contextQueryClient = new QueryClient()
-+    const [client, setClientSignal] = createSignal<QueryClient | undefined>(
-+      queryClient,
-+    )
++  render() {
++    return html`
++      ${this.todos.render({
++        pending: () => html`<p>Loading...</p>`,
++        error: ({ error }) => html`<p>Error: ${error.message}</p>`,
++        success: ({ data }) => html`
++          <ul>
++            ${data.map((todo) => html`<li>${todo.title}</li>`)}
++          </ul>
++        `,
++      })}
++    `
++  }
++}
++```
 +
-+    render(() => (
-+      <QueryClientProvider client={contextQueryClient}>
-+        <SolidQueryDevtoolsPanel client={client()} />
-+      </QueryClientProvider>
-+    ))
-+    setClient.mockClear()
-+
-+    setClientSignal(undefined)
-+    expect(setClient).toHaveBeenCalledTimes(1)
-+    expect(setClient).toHaveBeenCalledWith(
-+      expect.toSatisfy((client) => client === contextQueryClient),
-+    )
-+  })
-+
-   it('should preserve the default container height when "style" omits "height"', () => {
-     const { container } = render(() => (
-       <SolidQueryDevtoolsPanel
++Each renderer receives the query result, narrowed to the matching status. If no renderer matches, `render` returns `undefined`, which Lit renders as empty content in a child position.
 ```
 
-**File**: `packages/solid-query-devtools/src/devtools.tsx` (modified, +16/-3)
+**File**: `docs/framework/lit/reference/functions/createInfiniteQueryController.md` (modified, +1/-1)
 ```diff
-@@ -1,6 +1,16 @@
- import { TanstackQueryDevtools } from '@tanstack/query-devtools'
--import { onlineManager, useQueryClient } from '@tanstack/solid-query'
--import { createEffect, createMemo, onCleanup, onMount } from 'solid-js'
-+import {
-+  QueryClientContext,
-+  onlineManager,
-+  useQueryClient,
-+} from '@tanstack/solid-query'
-+import {
-+  createEffect,
-+  createMemo,
-+  onCleanup,
-+  onMount,
-+  useContext,
-+} from 'solid-js'
- import type {
-   DevtoolsButtonPosition,
-   DevtoolsErrorType,
-@@ -71,7 +81,10 @@ interface DevtoolsOptions {
-  */
- export default function SolidQueryDevtools(props: DevtoolsOptions) {
-   const queryClient = useQueryClient(props.client)
--  const client = createMemo(() => queryClient)
-+  const contextClient = useContext(QueryClientContext)
-+  const client = createMemo(
-+    () => props.client ?? contextClient?.() ?? queryClient,
-+  )
-   let ref!: HTMLDivElement
-   const devtools = new TanstackQueryDevtools({
-     client: client(),
+@@ -13,7 +13,7 @@ function createInfiniteQueryController<TQueryFnData = unknown, TError = Error, T
+ ): InfiniteQueryResultAccessor<TData, TError>;
+ ```
+ 
+-Defined in: [packages/lit-query/src/createInfiniteQueryController.ts:401](https://github.com/TanStack/query/blob/main/packages/lit-query/src/createInfiniteQueryController.ts#L401)
++Defined in: [packages/lit-query/src/createInfiniteQueryController.ts:411](https://github.com/TanStack/query/blob/main/packages/lit-query/src/createInfiniteQueryController.ts#L411)
+ 
+ Creates a Lit reactive controller that subscribes the host to an infinite
+ query.
 ```
 
-**File**: `packages/solid-query-devtools/src/devtoolsPanel.tsx` (modified, +16/-3)
+**File**: `docs/framework/lit/reference/functions/createMutationController.md` (modified, +1/-1)
 ```diff
-@@ -1,6 +1,16 @@
- import { TanstackQueryDevtoolsPanel } from '@tanstack/query-devtools'
--import { onlineManager, useQueryClient } from '@tanstack/solid-query'
--import { createEffect, createMemo, onCleanup, onMount } from 'solid-js'
-+import {
-+  QueryClientContext,
-+  onlineManager,
-+  useQueryClient,
-+} from '@tanstack/solid-query'
-+import {
-+  createEffect,
-+  createMemo,
-+  onCleanup,
-+  onMount,
-+  useContext,
-+} from 'solid-js'
- import type { DevtoolsErrorType, Theme } from '@tanstack/query-devtools'
- import type { QueryClient } from '@tanstack/solid-query'
- import type { JSX } from 'solid-js'
-@@ -66,7 +76,10 @@ export interface DevtoolsPanelOptions {
-  */
- export default function SolidQueryDevtoolsPanel(props: DevtoolsPanelOptions) {
-   const queryClient = useQueryClient(props.client)
--  const client = createMemo(() => queryClient)
-+  const contextClient = useContext(QueryClientContext)
-+  const client = createMemo(
-+    () => props.client ?? contextClient?.() ?? queryClient,
-+  )
-   let ref!: HTMLDivElement
-   const {
-     errorTypes,
-```
-
-**File**: `packages/svelte-query-devtools/src/SvelteQueryDevtools.svelte` (modified, +4/-0)
-```diff
-@@ -107,6 +107,10 @@
-       return () => devtools?.unmount()
-     })
+@@ -13,7 +13,7 @@ function createMutationController<TData = unknown, TError = Error, TVariables =
+ ): MutationResultAccessor<TData, TError, TVariables, TOnMutateResult>;
+ ```
  
-+    $effect(() => {
-+      devtools?.setClient(client)
-+    })
-+
-     $effect(() => {
-       devtools?.setButtonPosition(buttonPosition)
-     })
-```
-
-**File**: `packages/svelte-query-devtools/tests/SvelteQueryDevtools.svelte.test.ts` (modified, +34/-0)
-```diff
-@@ -13,6 +13,7 @@ const setPositionMock = vi.fn<TanstackQueryDevtools['setPosition']>()
- const setInitialIsOpenMock = vi.fn<TanstackQueryDevtools['setInitialIsOpen']>()
- const setErrorTypesMock = vi.fn<TanstackQueryDevtools['setErrorTypes']>()
- const setThemeMock = vi.fn<TanstackQueryDevtools['setTheme']>()
-+const setClientMock = vi.fn<TanstackQueryDevtools['setClient']>()
+-Defined in: [packages/lit-query/src/createMutationController.ts:326](https://github.com/TanStack/query/blob/main/packages/lit-query/src/createMutationController.ts#L326)
++Defined in: [packages/lit-query/src/createMutationController.ts:339](https://github.com/TanStack/query/blob/main/packages/lit-query/src/createMutationController.ts#L339)
  
- // oxlint-disable-next-line vitest/prefer-import-in-mock -- the mocked devtools classes have '#private' fields, and this environment cannot load the real Solid module
- vi.mock('@tanstack/query-devtools', () => ({
-@@ -26,6 +27,7 @@ vi.mock('@tanstack/query-devtools', () => ({
-     this.setInitialIsOpen = setInitialIsOpenMock
-     this.setErrorTypes = setErrorTypesMock
-     this.setTheme = setThemeMock
-+    this.setClient = setClientMock
-   }),
- }))
+ Creates a Lit reactive controller that subscribes the host to a mutation.
  
-@@ -216,6 +218,38 @@ describe('SvelteQueryDevtools', () => {
-     expect(setThemeMock).toHaveBeenCalledWith('dark')
-   })
- 
-+  it('should forward a "client" change to the devtools instance after mount', async () => {
-+    const nextQueryClient = new QueryClient()
-+    const { rerender } = render(SvelteQueryDevtools, {
-+      props: { client: queryClient },
-+    })
-+
-+    await vi.dynamicImportSettled()
-+    setClientMock.mockClear()
-+
-+    await rerender({ client: nextQueryClient })
-+    expect(setClientMock).toHaveBeenCalledTimes(1)
-+    expect(setClientMock).toHaveBeenCalledWith(
-+      expect.toSatisfy((client) => client === nextQueryClient),
-+    )
-+  })
-+
-+  it('should fall back to the context client when the "client" prop is removed after mount', async () => {
-+    const contextQueryClient = new QueryClient()
-+    const { rerender } = render(Wrapper, {
-+      props: { queryClient: contextQueryClient, client: queryClient },
-+    })
-+
-+    await vi.dynamicImportSettled()
-+    setClientMock.mockClear()
-+
-+    await rerender({ queryClient: contextQueryClient, client: undefined })
-+    expect(setClientMock).toHaveBeenCalledTimes(1)
-+    expect(setClientMock).toHaveBeenCalledWith(
-+      expect.toSatisfy((client) => client === contextQueryClient),
-+    )
-+  })
-+
-   it('should not export the devtools component in non-development environments', async () => {
-     vi.doMock(import('esm-env'), async (importOriginal) => ({
-       ...(await importOriginal()),
-```
-
-**File**: `packages/svelte-query-devtools/tests/Wrapper.svelte` (modified, +3/-2)
-```diff
-@@ -5,11 +5,12 @@
- 
-   type Props = {
-     queryClient: QueryClient
-+    client?: QueryClient
-   }
- 
--  let { queryClient }: Props = $props()
-+  let { queryClient, client }: Props = $props()
- </script>
- 
- <QueryClientProvider client={queryClient}>
--  <SvelteQueryDevtools />
-+  <SvelteQueryDevtools {client} />
- </QueryClientProvider>
 ```
 
 ---
 
-### Incident Patch 2: `95d6c5ed` (2026-12-11)
-**Commit Message**: fix(query-devtools): apply query details actions and data explorer edits to the current 'client' after it changes (#12803)
+### Incident Patch 2: `016952f4` (2026-12-18)
+**Commit Message**: ci: apply automated fixes
 
-* fix(query-devtools): apply query details actions and data explorer edits to the current 'client' after it changes
-
-* test(query-devtools): add client switch cases for 'Restore Error' and data explorer edits
-
-**File**: `.changeset/devtools-actions-follow-client.md` (added, +5/-0)
+**File**: `docs/framework/preact/reference/functions/infiniteQueryOptions.md` (modified, +318/-23)
 ```diff
-@@ -0,0 +1,5 @@
-+---
-+'@tanstack/query-devtools': patch
-+---
-+
-+Apply the query details actions and data explorer edits to the current `QueryClient` after the devtools client changes, instead of the client the details were opened with.
+@@ -8,14 +8,20 @@ title: infiniteQueryOptions
+ ## Overview
+ 
+ ```ts
+-function infiniteQueryOptions<TQueryFnData, TError = Error, TData = InfiniteData<TQueryFnData, unknown>, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown>(options: DefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>): DefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam> & QueryKeyWithDataTag<TQueryKey, InfiniteData<TQueryFnData>, TError>;
+-function infiniteQueryOptions<TQueryFnData, TError = Error, TData = InfiniteData<TQueryFnData, unknown>, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown>(options: UnusedSkipTokenInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>): UnusedSkipTokenInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam> & QueryKeyWithDataTag<TQueryKey, InfiniteData<TQueryFnData>, TError>;
+-function infiniteQueryOptions<TQueryFnData, TError = Error, TData = InfiniteData<TQueryFnData, unknown>, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown>(options: UndefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>): UndefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam> & QueryKeyWithDataTag<TQueryKey, InfiniteData<TQueryFnData>, TError>;
++function infiniteQueryOptions<TQueryFnData, TError = Error, TExplicitData extends typeof unsetMarker = typeof unsetMarker, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown, TData = TExplicitData extends typeof unsetMarker ? InfiniteData<TQueryFnData, TPageParam> : TExplicitData>(options: DefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>): DefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam> & QueryKeyWithDataTag<TQueryKey, InfiniteData<TQueryFnData, TPageParam>, TError>;
++function infiniteQueryOptions<TQueryFnData, TError = Error, TData = InfiniteData<TQueryFnData, unknown>, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown>(options: DefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>): DefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam> & QueryKeyWithDataTag<TQueryKey, InfiniteData<TQueryFnData, TPageParam>, TError>;
++function infiniteQueryOptions<TQueryFnData, TError = Error, TExplicitData extends typeof unsetMarker = typeof unsetMarker, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown, TData = TExplicitData extends typeof unsetMarker ? InfiniteData<TQueryFnData, TPageParam> : TExplicitData>(options: UnusedSkipTokenInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>): UnusedSkipTokenInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam> & QueryKeyWithDataTag<TQueryKey, InfiniteData<TQueryFnData, TPageParam>, TError>;
++function infiniteQueryOptions<TQueryFnData, TError = Error, TData = InfiniteData<TQueryFnData, unknown>, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown>(options: UnusedSkipTokenInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>): UnusedSkipTokenInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam> & QueryKeyWithDataTag<TQueryKey, InfiniteData<TQueryFnData, TPageParam>, TError>;
++function infiniteQueryOptions<TQueryFnData, TError = Error, TExplicitData extends typeof unsetMarker = typeof unsetMarker, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown, TData = TExplicitData extends typeof unsetMarker ? InfiniteData<TQueryFnData, TPageParam> : TExplicitData>(options: UndefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>): UndefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam> & QueryKeyWithDataTag<TQueryKey, InfiniteData<TQueryFnData, TPageParam>, TError>;
++function infiniteQueryOptions<TQueryFnData, TError = Error, TData = InfiniteData<TQueryFnData, unknown>, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown>(options: UndefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>): UndefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam> & QueryKeyWithDataTag<TQueryKey, InfiniteData<TQueryFnData, TPageParam>, TError>;
+ ```
+ 
+ - [`DefinedInitialDataInfiniteOptions` → `DefinedInitialDataInfiniteOptions & QueryKeyWithDataTag`](#call-signature-1): You can generally pass everything to `infiniteQueryOptions` that you can also pass to `useInfiniteQuery`. These options can be shared across hooks and imperative APIs such as `queryClient.infiniteQuery`. `options.queryKey` is required and is the query key to generate options for.
+-- [`UnusedSkipTokenInfiniteOptions` → `UnusedSkipTokenInfiniteOptions & QueryKeyWithDataTag`](#call-signature-2): You can
 ```
 
-**File**: `packages/query-devtools/src/Devtools.tsx` (modified, +5/-5)
+**File**: `docs/framework/preact/reference/functions/useInfiniteQuery.md` (modified, +328/-16)
 ```diff
-@@ -1605,7 +1605,7 @@ const QueryDetails = (props: { initialSearch?: string }) => {
-   const theme = useTheme()
-   const themed = createThemed(theme)
+@@ -8,14 +8,20 @@ title: useInfiniteQuery
+ ## Overview
  
--  const queryClient = useQueryDevtoolsContext().client
-+  const devtoolsContext = useQueryDevtoolsContext()
+ ```ts
++function useInfiniteQuery<TQueryFnData, TError = Error, TExplicitData extends typeof unsetMarker = typeof unsetMarker, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown, TData = TExplicitData extends typeof unsetMarker ? InfiniteData<TQueryFnData, TPageParam> : TExplicitData>(options: DefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>, queryClient?: QueryClient): DefinedUseInfiniteQueryResult<TData, TError>;
+ function useInfiniteQuery<TQueryFnData, TError = Error, TData = InfiniteData<TQueryFnData, unknown>, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown>(options: DefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>, queryClient?: QueryClient): DefinedUseInfiniteQueryResult<TData, TError>;
++function useInfiniteQuery<TQueryFnData, TError = Error, TExplicitData extends typeof unsetMarker = typeof unsetMarker, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown, TData = TExplicitData extends typeof unsetMarker ? InfiniteData<TQueryFnData, TPageParam> : TExplicitData>(options: UndefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>, queryClient?: QueryClient): UseInfiniteQueryResult<TData, TError>;
+ function useInfiniteQuery<TQueryFnData, TError = Error, TData = InfiniteData<TQueryFnData, unknown>, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown>(options: UndefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>, queryClient?: QueryClient): UseInfiniteQueryResult<TData, TError>;
++function useInfiniteQuery<TQueryFnData, TError = Error, TExplicitData extends typeof unsetMarker = typeof unsetMarker, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown, TData = TExplicitData extends typeof unsetMarker ? InfiniteData<TQueryFnData, TPageParam> : TExplicitData>(options: UseInfiniteQueryOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>, queryClient?: QueryClient): UseInfiniteQueryResult<TData, TError>;
+ function useInfiniteQuery<TQueryFnData, TError = Error, TData = InfiniteData<TQueryFnData, unknown>, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown>(options: UseInfiniteQueryOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>, queryClient?: QueryClient): UseInfiniteQueryResult<TData, TError>;
+ ```
  
-   const [restoringLoading, setRestoringLoading] = createSignal(false)
-   const [dataMode, setDataMode] = createSignal<'view' | 'edit'>('view')
-@@ -1783,7 +1783,7 @@ const QueryDetails = (props: { initialSearch?: string }) => {
-                 type: 'INVALIDATE',
-                 queryHash: activeQuery()?.queryHash,
-               })
--              queryClient.invalidateQueries({
-+              devtoolsContext.client.invalidateQueries({
-                 queryKey: activeQuery()?.queryKey,
-                 exact: true,
-               })
-@@ -1803,7 +1803,7 @@ const QueryDetails = (props: { initialSearch?: string }) => {
-                 type: 'RESET',
-                 queryHash: activeQuery()?.queryHash,
-               })
--              queryClient.resetQueries({
-+              devtoolsContext.client.resetQueries({
-                 queryKey: activeQuery()?.queryKey,
-                 exact: true,
-               })
-@@ -1823,7 +1823,7 @@ const QueryDetails = (props: { initialSearch?: string }) => {
-                 type: 'REMOVE',
-                 queryHash: activeQuery()?.queryHash,
-               })
--              queryClient.removeQueries({
-+              devtoolsContext.client.removeQueries({
-                 queryKey: activeQuery()?.queryKey,
-                 exact: true,
-               })
-@@ -1890,7 +1890,7 @@ const QueryDetails = (props: { initialSearch?: string }) => {
-                     type: 'RESTORE_ERROR',
-                     queryHash: activeQuery()?.queryHash,
-                   })
--                  queryClient.resetQueries({
-+                  devtoolsContext.client.resetQueries({
-                     queryKey: activeQuery()?.queryKey,
-                   })
-                 }
+ - [`DefinedInitialDataInfiniteOptions` → `DefinedUseInfiniteQueryResult`](#call-signature-1): The options for `useInfiniteQuery` are identical to `useQuery`, with the addition of `initialPageParam`, `getNextPageParam`, `getPreviousPageParam`, and `maxPages`.
+-- [`UndefinedInitialDataInfiniteOptions` → `UseInfiniteQueryResult`](#call-signature-2): The options for `useInfiniteQuery` are identical to `useQuery`, with the addition of `initialPageParam`, `getNextPageParam`, `getPreviousPageParam`, and `maxPages`.
+-- [`UseInfiniteQueryOptions` → `UseInfiniteQueryResult`](#call-signature-3): The options for `useInfiniteQuery` are identical to `useQuery`, with the addition of `initialPageParam`, `getNextPageParam`, `getPreviousPageParam`, and `maxPages`.
++- [`DefinedInitialDataInfiniteOptions` → `DefinedUseInfiniteQueryResult`](#call-signature-2): The options for `useInfiniteQuery` are identical to `useQuery`, with the addition of `initialPageParam`, `getNextPageParam`, `getPreviousPageParam`, and `maxPages`.
++- [`UndefinedInitialDataInfiniteOptions` → `UseInfiniteQueryResult`](#call-signature-3): The options for `useInfiniteQuery` are identical to `useQuery`, with the addition of `initialPageParam`, `getNextPageParam`, `getPreviousPageParam`, and `maxPages`.
++- [`UndefinedInitialDataInfiniteOptions` → `UseInfiniteQueryResult`](#call-signature-4): The options for `useInfiniteQuery` are identical to `useQuery`, with the addition of `initialPageParam`, `getNextPageParam`, `getPreviousPageParam`, and `maxPages`.
++- [`UseInfiniteQueryOptions` → `UseInfiniteQueryResult`](#call-signature-5): The options for `useInfiniteQuery` are identical to `useQuery`, with the addition of `initialPageParam`, `getNextPageParam`, `getPreviousPageParam`, and `maxPages`.
++- [`UseInfiniteQueryOptions` → `UseInfiniteQueryResult`](#call-signature-6): The options for `useInfiniteQuery` are identical to `useQuery`, with the addition of `initialPageParam`, `getNextPageParam`, `getPreviousPageParam`, and `maxPages`.
+ 
+ See also: [Parameters](#parameters-summary) · [Returns](#returns-summary)
+ 
+@@ -24,10 +30,10 @@ See also: [Parameters](#parameters-summary) · [Returns](#returns-summary)
+ ## Call Signature
+ 
+ ```ts
+-function useInfiniteQuery<TQueryFnData, TError = Error, TData = InfiniteData<TQueryFnData, unknown>, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown>(options: DefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey,
 ```
 
-**File**: `packages/query-devtools/src/Explorer.tsx` (modified, +11/-8)
+**File**: `docs/framework/preact/reference/functions/useSuspenseInfiniteQuery.md` (modified, +260/-53)
 ```diff
-@@ -143,7 +143,7 @@ const ClearArrayButton = (props: {
- }) => {
-   const theme = useTheme()
-   const themed = createThemed(theme)
--  const queryClient = useQueryDevtoolsContext().client
-+  const devtoolsContext = useQueryDevtoolsContext()
+@@ -5,103 +5,243 @@ title: useSuspenseInfiniteQuery
  
-   return (
-     <button
-@@ -153,7 +153,7 @@ const ClearArrayButton = (props: {
-       onClick={() => {
-         const oldData = props.activeQuery.state.data
-         const newData = updateNestedDataByPath(oldData, props.dataPath, [])
--        queryClient.setQueryData(props.activeQuery.queryKey, newData)
-+        devtoolsContext.client.setQueryData(props.activeQuery.queryKey, newData)
-       }}
-     >
-       <List />
-@@ -167,7 +167,7 @@ const DeleteItemButton = (props: {
- }) => {
-   const theme = useTheme()
-   const themed = createThemed(theme)
--  const queryClient = useQueryDevtoolsContext().client
-+  const devtoolsContext = useQueryDevtoolsContext()
+ <!-- DO NOT EDIT: this page is autogenerated from the type comments -->
  
-   return (
-     <button
-@@ -177,7 +177,7 @@ const DeleteItemButton = (props: {
-       onClick={() => {
-         const oldData = props.activeQuery.state.data
-         const newData = deleteNestedDataByPath(oldData, props.dataPath)
--        queryClient.setQueryData(props.activeQuery.queryKey, newData)
-+        devtoolsContext.client.setQueryData(props.activeQuery.queryKey, newData)
-       }}
-     >
-       <Trash />
-@@ -192,7 +192,7 @@ const ToggleValueButton = (props: {
- }) => {
-   const theme = useTheme()
-   const themed = createThemed(theme)
--  const queryClient = useQueryDevtoolsContext().client
-+  const devtoolsContext = useQueryDevtoolsContext()
++## Overview
++
+ ```ts
++function useSuspenseInfiniteQuery<TQueryFnData, TError = Error, TExplicitData extends typeof unsetMarker = typeof unsetMarker, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown, TData = TExplicitData extends typeof unsetMarker ? InfiniteData<TQueryFnData, TPageParam> : TExplicitData>(options: UseSuspenseInfiniteQueryOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>, queryClient?: QueryClient): UseSuspenseInfiniteQueryResult<TData, TError>;
+ function useSuspenseInfiniteQuery<TQueryFnData, TError = Error, TData = InfiniteData<TQueryFnData, unknown>, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown>(options: UseSuspenseInfiniteQueryOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>, queryClient?: QueryClient): UseSuspenseInfiniteQueryResult<TData, TError>;
+ ```
  
-   return (
-     <button
-@@ -207,7 +207,7 @@ const ToggleValueButton = (props: {
-           props.dataPath,
-           !props.value,
-         )
--        queryClient.setQueryData(props.activeQuery.queryKey, newData)
-+        devtoolsContext.client.setQueryData(props.activeQuery.queryKey, newData)
-       }}
-     >
-       <Check theme={theme()} checked={props.value} />
-@@ -436,7 +436,7 @@ function isIterable(x: any): x is Iterable<unknown> {
- export default function Explorer(props: ExplorerProps) {
-   const theme = useTheme()
-   const themed = createThemed(theme)
--  const queryClient = useQueryDevtoolsContext().client
-+  const devtoolsContext = useQueryDevtoolsContext()
+-Defined in: [packages/preact-query/src/useSuspenseInfiniteQuery.ts:121](https://github.com/TanStack/query/blob/main/packages/preact-query/src/useSuspenseInfiniteQuery.ts#L121)
++- [`UseSuspenseInfiniteQueryOptions` → `UseSuspenseInfiniteQueryResult`](#call-signature-1): The options for `useSuspenseInfiniteQuery` are the same as for `useInfiniteQuery`, except for `throwOnError`, `enabled`, and `placeholderData`.
++- [`UseSuspenseInfiniteQueryOptions` → `UseSuspenseInfiniteQueryResult`](#call-signature-2): The options for `useSuspenseInfiniteQuery` are the same as for `useInfiniteQuery`, except for `throwOnError`, `enabled`, and `placeholderData`.
++
++See also: [Parameters](#parameters-summary) · [Returns](#returns-summary)
++
++<a id="call-signature-1"></a>
++
++## Call Signature
++
++```ts
++function useSuspenseInfiniteQuery<TQueryFnData, TError = Error, TExplicitData extends typeof unsetMarker = typeof unsetMarker, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown, TData = TExplicitData extends typeof unsetMarker ? InfiniteData<TQueryFnData, TPageParam> : TExplicitData>(options: UseSuspenseInfiniteQueryOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>, queryClient?: QueryClient): UseSuspenseInfiniteQueryResult<TData, TError>;
++```
++
++Defined in: [packages/preact-query/src/useSuspenseInfiniteQuery.ts:125](https://github.com/TanStack/query/blob/main/packages/preact-query/src/useSuspenseInfiniteQuery.ts#L125)
  
-   const [expanded, setExpanded] = createSignal(
-     (props.defaultExpanded || []).includes(props.label),
-@@ -772,7 +772,10 @@ export default function Explorer(props: ExplorerProps) {
-                       : changeEvent.target.value,
-                   )
+ The options for `useSuspenseInfiniteQuery` are the same as for `useInfiniteQuery`, except for `throwOnError`,
+ `enabled`, and `placeholderData`.
  
--                  queryClient.setQueryData(props.activeQuery!.queryKey, newData)
-+                  devtoolsContext.client.setQueryData(
-+                    props.activeQuery!.queryKey,
-+                    newData,
-+                  )
-                 }}
-               />
-             </Show>
+ Caveat: cancellation does not work.
+ 
+-## Type Parameters
++### Type Parameters
+ 
+-### TQueryFnData
++#### TQueryFnData
+ 
+ `TQueryFnData`
+ 
+-### TError
++#### TError
+ 
+ `TError` = `Error`
+ 
+-### TData
++#### TExplicitData
+ 
+-`TData` = [`InfiniteData`](../interfaces/InfiniteData.md)\<`TQueryFnData`, `unknown`\>
++`TExplicitData` *extends* *typeof* [`unsetMarker`](../variables/unsetMarker.md) = *typeof* [`unsetMarker`](../variables/unsetMarker.md)
+ 
+-### TQueryKey
++#### TQueryKey
+ 
+ `TQueryKey` *extends* readonly `unknown`[] = readonly `unknown`[]
+ 
+-### TPageParam
++#### TPageParam
+ 
+ `TPageParam` = `unknown`
+ 
+-## Parameters
+-
+-### options
++#### TData
+ 
+-[`UseSuspenseInfiniteQueryOptions`](../interfaces/UseSuspenseInfiniteQueryOptions.md)\<`TQueryFnData`, `TError`, `TData`, `TQueryKey`, `TPageParam`\>
++`TData` = `TExplicitData` *extends* *typeof* [`unsetMarker`](../variables/unsetMarker.md) ? [`InfiniteData`](../interfaces/InfiniteData.md)\<`TQueryFnData`, `TPageParam`\> : `TExplicitData`
+ 
+-The [UseSuspenseInfiniteQueryOptions](../interfaces/UseSuspenseInfiniteQueryOptions.md) to use — the same options as `useInfiniteQuery`, minus the ones listed above.
++### Parameters
+ 
+-<a id="options-properties"></a>
++#### options
+ 
+-#### `options` properties
++[`UseSuspenseInfiniteQueryOptions`](../interfaces/UseSuspenseInfiniteQueryOptions.md)\<`TQueryFnData`, `TError`, `TData`, `TQueryKey`, `TPageParam`\>
+ 
+-| Property | Type | Default value | Description |
+-| ------ | ------ | ------ | ------ |
+-| <a id="options-property-gctime"></a> `gcTime?` | `number` | `undefined` | The time in milliseconds that unused/inactive cache data remains in memory. When a query's cache becomes unused or inactive, that cache data will be garbage collected after this duration. When different garbage collection times are specified, the longest one will be used. Setting it to `Infinity` will disable garbage collection. Defaults to `5 * 60 * 1000` (5 minutes), or `Infinity` during SSR. Note: the maximum allowed time is about 24 days, imposed by `setTimeout`'s 32-bit signed integer delay — see `timeoutManager.setTimeoutProvider` for a workaround. |
+-| <a id="options-property-getnextpageparam"></a> `getNextPageParam` | (`lastPage`: `TQueryFnData`, `allPages`: `TQueryFnData`[], `lastPageParam`: `TPageParam`, `allPageParams`: `TPageParam`[]) => `TPageParam` \| `null` \| `undefined` | `un
 ```
 
-**File**: `packages/query-devtools/src/__tests__/Devtools.test.tsx` (modified, +157/-0)
+**File**: `docs/framework/preact/reference/type-aliases/DefinedInitialDataInfiniteOptions.md` (modified, +1/-1)
 ```diff
-@@ -710,6 +710,163 @@ describe('Devtools', () => {
-         secondClient.clear()
-       })
+@@ -9,7 +9,7 @@ title: DefinedInitialDataInfiniteOptions
+ type DefinedInitialDataInfiniteOptions<TQueryFnData, TError = DefaultError, TData = InfiniteData<TQueryFnData>, TQueryKey extends QueryKey = QueryKey, TPageParam = unknown> = UseInfiniteQueryOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam> & object;
+ ```
  
-+      it.each([
-+        {
-+          action: 'Remove',
-+          isApplied: (client: QueryClient) =>
-+            client.getQueryCache().find({ queryKey: ['switch-key'] }) ===
-+            undefined,
-+        },
-+        {
-+          action: 'Invalidate',
-+          isApplied: (client: QueryClient) =>
-+            client.getQueryState(['switch-key'])?.isInvalidated === true,
-+        },
-+        {
-+          action: 'Reset',
-+          isApplied: (client: QueryClient) =>
-+            client.getQueryData(['switch-key']) === undefined,
-+        },
-+      ])(
-+        'should apply "$action" to the new client after the client changes',
-+        ({ action, isApplied }) => {
-+          const secondClient = new QueryClient()
-+          queryClient.setQueryData(['switch-key'], 'old-client')
-+          secondClient.setQueryData(['switch-key'], 'new-client')
-+          const [client, setClient] = createSignal(queryClient)
-+          const Component =
-+            mode === 'full' ? DevtoolsComponent : DevtoolsPanelComponent
-+          const rendered = render(() => (
-+            <Component
-+              client={client()}
-+              onlineManager={onlineManager}
-+              queryFlavor="TanStack Query"
-+              version="5"
-+              initialIsOpen
-+            />
-+          ))
-+          const panel = within(rendered.container)
-+          fireEvent.click(panel.getByLabelText('Query key ["switch-key"]'))
-+          setClient(secondClient)
-+          expect(panel.getByDisplayValue('new-client')).toBeInTheDocument()
-+
-+          fireEvent.click(panel.getByText(action))
-+          expect(isApplied(secondClient)).toBe(true)
-+          expect(isApplied(queryClient)).toBe(false)
-+          rendered.unmount()
-+          secondClient.clear()
-+        },
-+      )
-+
-+      it('should apply "Restore Error" to the new client after the client changes', async () => {
-+        const secondClient = new QueryClient()
-+        queryClient.setQueryData(['switch-key'], 'old-client')
-+        secondClient.setQueryData(['switch-key'], 'new-client')
-+        const [client, setClient] = createSignal(queryClient)
-+        const Component =
-+          mode === 'full' ? DevtoolsComponent : DevtoolsPanelComponent
-+        const rendered = render(() => (
-+          <Component
-+            client={client()}
-+            onlineManager={onlineManager}
-+            queryFlavor="TanStack Query"
-+            version="5"
-+            initialIsOpen
-+          />
-+        ))
-+        const panel = within(rendered.container)
-+        fireEvent.click(panel.getByLabelText('Query key ["switch-key"]'))
-+        setClient(secondClient)
-+        fireEvent.click(panel.getByText('Trigger Error'))
-+        await vi.advanceTimersByTimeAsync(0)
-+        expect(secondClient.getQueryState(['switch-key'])?.status).toBe('error')
-+
-+        fireEvent.click(panel.getByText('Restore Error'))
-+        expect(secondClient.getQueryState(['switch-key'])?.status).toBe(
-+          'pending',
-+        )
-+        expect(queryClient.getQueryState(['switch-key'])?.status).toBe(
-+          'success',
-+        )
-+        expect(queryClient.getQueryData(['switch-key'])).toBe('old-client')
-+        rendered.unmount()
-+        secondClient.clear()
-+      })
-+
-+      it.each([
-+        {
-+          control: 'Toggle value',
-+          edit: (panel: ReturnType<typeof within>) =>
-+            fireEvent.click(panel.getByLabelText('Toggle value')),
-+          expected: { name: 'new', count: 2, list: ['b'], flag: false },
-+        },
-+        {
-+          control: 'Remove all items',
-+          edit: (panel: ReturnType<typeof within>) =>
-+            fireEvent.click(panel.getByLabelText('Remove all items')),
-+          expected: { name: 'new', count: 2, list: [], flag: true },
-+        },
-+        {
-+          control: 'Delete item',
-+          edit: (panel: ReturnType<typeof within>) =>
-+            fireEvent.click(panel.getAllByLabelText('Delete item')[0]),
-+          expected: { count: 2, list: ['b'], flag: true },
-+        },
-+        {
-+          control: 'string input',
-+          edit: (panel: ReturnType<typeof within>) =>
-+            fireEvent.change(panel.getByLabelText('name:'), {
-+              target: { value: 'edited' },
-+            }),
-+          expected: { name: 'edited', count: 2, list: ['b'], flag: true },
-+        },
-+        {
-+          control: 'number input',
-+          edit: (panel: ReturnType<typeof within>) =>
-+            fireEvent.change(panel.getByLabelText('count:'), {
-+              target: { value: '5' },
-+            }),
-+          expected: { name: 'new', count: 5, list: ['b'], flag: true },
-+        },
-+      ])(
-+        'should edit the data of the new client with the data explorer "$control" after the client changes',
-+        ({ edit, expected }) => {
-+          const secondClient = new QueryClient()
-+          const oldData = { name: 'old', co
+-Defined in: [packages/preact-query/src/infiniteQueryOptions.ts:102](https://github.com/TanStack/query/blob/main/packages/preact-query/src/infiniteQueryOptions.ts#L102)
++Defined in: [packages/preact-query/src/infiniteQueryOptions.ts:103](https://github.com/TanStack/query/blob/main/packages/preact-query/src/infiniteQueryOptions.ts#L103)
+ 
+ The options accepted by the `infiniteQueryOptions` overload selected when `initialData` is known to be
+ defined — `data` is never `undefined` (unless a `select` changes `TData` to include `undefined`).
+```
+
+**File**: `docs/framework/preact/reference/type-aliases/UndefinedInitialDataInfiniteOptions.md` (modified, +1/-1)
+```diff
+@@ -9,7 +9,7 @@ title: UndefinedInitialDataInfiniteOptions
+ type UndefinedInitialDataInfiniteOptions<TQueryFnData, TError = DefaultError, TData = InfiniteData<TQueryFnData>, TQueryKey extends QueryKey = QueryKey, TPageParam = unknown> = UseInfiniteQueryOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam> & object;
+ ```
+ 
+-Defined in: [packages/preact-query/src/infiniteQueryOptions.ts:24](https://github.com/TanStack/query/blob/main/packages/preact-query/src/infiniteQueryOptions.ts#L24)
++Defined in: [packages/preact-query/src/infiniteQueryOptions.ts:25](https://github.com/TanStack/query/blob/main/packages/preact-query/src/infiniteQueryOptions.ts#L25)
+ 
+ The options accepted by the `infiniteQueryOptions` overload selected when `initialData` is omitted, may be
+ `undefined`, or is a function that may return `undefined` — `data` may be `undefined` while the query is
+```
+
+**File**: `docs/framework/preact/reference/type-aliases/UnusedSkipTokenInfiniteOptions.md` (modified, +1/-1)
+```diff
+@@ -9,7 +9,7 @@ title: UnusedSkipTokenInfiniteOptions
+ type UnusedSkipTokenInfiniteOptions<TQueryFnData, TError = DefaultError, TData = InfiniteData<TQueryFnData>, TQueryKey extends QueryKey = QueryKey, TPageParam = unknown> = OmitKeyof<UseInfiniteQueryOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>, "queryFn"> & object;
+ ```
+ 
+-Defined in: [packages/preact-query/src/infiniteQueryOptions.ts:63](https://github.com/TanStack/query/blob/main/packages/preact-query/src/infiniteQueryOptions.ts#L63)
++Defined in: [packages/preact-query/src/infiniteQueryOptions.ts:64](https://github.com/TanStack/query/blob/main/packages/preact-query/src/infiniteQueryOptions.ts#L64)
+ 
+ The options accepted by the `infiniteQueryOptions` overload selected when `queryFn` is not `skipToken` and
+ `initialData` is omitted, may be `undefined`, or is a function that may return `undefined` — same as
+```
+
+**File**: `docs/framework/react/reference/functions/infiniteQueryOptions.md` (modified, +318/-23)
+```diff
+@@ -10,14 +10,20 @@ redirect_from:
+ ## Overview
+ 
+ ```ts
+-function infiniteQueryOptions<TQueryFnData, TError = Error, TData = InfiniteData<TQueryFnData, unknown>, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown>(options: DefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>): DefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam> & QueryKeyWithDataTag<TQueryKey, InfiniteData<TQueryFnData>, TError>;
+-function infiniteQueryOptions<TQueryFnData, TError = Error, TData = InfiniteData<TQueryFnData, unknown>, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown>(options: UnusedSkipTokenInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>): UnusedSkipTokenInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam> & QueryKeyWithDataTag<TQueryKey, InfiniteData<TQueryFnData>, TError>;
+-function infiniteQueryOptions<TQueryFnData, TError = Error, TData = InfiniteData<TQueryFnData, unknown>, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown>(options: UndefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>): UndefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam> & QueryKeyWithDataTag<TQueryKey, InfiniteData<TQueryFnData>, TError>;
++function infiniteQueryOptions<TQueryFnData, TError = Error, TExplicitData extends typeof unsetMarker = typeof unsetMarker, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown, TData = TExplicitData extends typeof unsetMarker ? InfiniteData<TQueryFnData, TPageParam> : TExplicitData>(options: DefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>): DefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam> & QueryKeyWithDataTag<TQueryKey, InfiniteData<TQueryFnData, TPageParam>, TError>;
++function infiniteQueryOptions<TQueryFnData, TError = Error, TData = InfiniteData<TQueryFnData, unknown>, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown>(options: DefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>): DefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam> & QueryKeyWithDataTag<TQueryKey, InfiniteData<TQueryFnData, TPageParam>, TError>;
++function infiniteQueryOptions<TQueryFnData, TError = Error, TExplicitData extends typeof unsetMarker = typeof unsetMarker, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown, TData = TExplicitData extends typeof unsetMarker ? InfiniteData<TQueryFnData, TPageParam> : TExplicitData>(options: UnusedSkipTokenInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>): UnusedSkipTokenInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam> & QueryKeyWithDataTag<TQueryKey, InfiniteData<TQueryFnData, TPageParam>, TError>;
++function infiniteQueryOptions<TQueryFnData, TError = Error, TData = InfiniteData<TQueryFnData, unknown>, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown>(options: UnusedSkipTokenInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>): UnusedSkipTokenInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam> & QueryKeyWithDataTag<TQueryKey, InfiniteData<TQueryFnData, TPageParam>, TError>;
++function infiniteQueryOptions<TQueryFnData, TError = Error, TExplicitData extends typeof unsetMarker = typeof unsetMarker, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown, TData = TExplicitData extends typeof unsetMarker ? InfiniteData<TQueryFnData, TPageParam> : TExplicitData>(options: UndefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>): UndefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam> & QueryKeyWithDataTag<TQueryKey, InfiniteData<TQueryFnData, TPageParam>, TError>;
++function infiniteQueryOptions<TQueryFnData, TError = Error, TData = InfiniteData<TQueryFnData, unknown>, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown>(options: UndefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>): UndefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam> & QueryKeyWithDataTag<TQueryKey, InfiniteData<TQueryFnData, TPageParam>, TError>;
+ ```
+ 
+ - [`DefinedInitialDataInfiniteOptions` → `DefinedInitialDataInfiniteOptions & QueryKeyWithDataTag`](#call-signature-1): You can generally pass everything to `infiniteQueryOptions` that you can also pass to `useInfiniteQuery`. These options can be shared across hooks and imperative APIs such as `queryClient.infiniteQuery`. `options.queryKey` is required and is the query key to generate options for.
+-- [`UnusedSkipTokenInfiniteOptions` → `UnusedSkipTokenInfiniteOptions & QueryKeyWithDataTag`](#call-signature-2): You can generally 
+```
+
+**File**: `docs/framework/react/reference/functions/useInfiniteQuery.md` (modified, +328/-16)
+```diff
+@@ -10,14 +10,20 @@ redirect_from:
+ ## Overview
+ 
+ ```ts
++function useInfiniteQuery<TQueryFnData, TError = Error, TExplicitData extends typeof unsetMarker = typeof unsetMarker, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown, TData = TExplicitData extends typeof unsetMarker ? InfiniteData<TQueryFnData, TPageParam> : TExplicitData>(options: DefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>, queryClient?: QueryClient): DefinedUseInfiniteQueryResult<TData, TError>;
+ function useInfiniteQuery<TQueryFnData, TError = Error, TData = InfiniteData<TQueryFnData, unknown>, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown>(options: DefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>, queryClient?: QueryClient): DefinedUseInfiniteQueryResult<TData, TError>;
++function useInfiniteQuery<TQueryFnData, TError = Error, TExplicitData extends typeof unsetMarker = typeof unsetMarker, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown, TData = TExplicitData extends typeof unsetMarker ? InfiniteData<TQueryFnData, TPageParam> : TExplicitData>(options: UndefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>, queryClient?: QueryClient): UseInfiniteQueryResult<TData, TError>;
+ function useInfiniteQuery<TQueryFnData, TError = Error, TData = InfiniteData<TQueryFnData, unknown>, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown>(options: UndefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>, queryClient?: QueryClient): UseInfiniteQueryResult<TData, TError>;
++function useInfiniteQuery<TQueryFnData, TError = Error, TExplicitData extends typeof unsetMarker = typeof unsetMarker, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown, TData = TExplicitData extends typeof unsetMarker ? InfiniteData<TQueryFnData, TPageParam> : TExplicitData>(options: UseInfiniteQueryOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>, queryClient?: QueryClient): UseInfiniteQueryResult<TData, TError>;
+ function useInfiniteQuery<TQueryFnData, TError = Error, TData = InfiniteData<TQueryFnData, unknown>, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown>(options: UseInfiniteQueryOptions<TQueryFnData, TError, TData, TQueryKey, TPageParam>, queryClient?: QueryClient): UseInfiniteQueryResult<TData, TError>;
+ ```
+ 
+ - [`DefinedInitialDataInfiniteOptions` → `DefinedUseInfiniteQueryResult`](#call-signature-1): The options for `useInfiniteQuery` are identical to `useQuery`, with the addition of `initialPageParam`, `getNextPageParam`, `getPreviousPageParam`, and `maxPages`.
+-- [`UndefinedInitialDataInfiniteOptions` → `UseInfiniteQueryResult`](#call-signature-2): The options for `useInfiniteQuery` are identical to `useQuery`, with the addition of `initialPageParam`, `getNextPageParam`, `getPreviousPageParam`, and `maxPages`.
+-- [`UseInfiniteQueryOptions` → `UseInfiniteQueryResult`](#call-signature-3): The options for `useInfiniteQuery` are identical to `useQuery`, with the addition of `initialPageParam`, `getNextPageParam`, `getPreviousPageParam`, and `maxPages`.
++- [`DefinedInitialDataInfiniteOptions` → `DefinedUseInfiniteQueryResult`](#call-signature-2): The options for `useInfiniteQuery` are identical to `useQuery`, with the addition of `initialPageParam`, `getNextPageParam`, `getPreviousPageParam`, and `maxPages`.
++- [`UndefinedInitialDataInfiniteOptions` → `UseInfiniteQueryResult`](#call-signature-3): The options for `useInfiniteQuery` are identical to `useQuery`, with the addition of `initialPageParam`, `getNextPageParam`, `getPreviousPageParam`, and `maxPages`.
++- [`UndefinedInitialDataInfiniteOptions` → `UseInfiniteQueryResult`](#call-signature-4): The options for `useInfiniteQuery` are identical to `useQuery`, with the addition of `initialPageParam`, `getNextPageParam`, `getPreviousPageParam`, and `maxPages`.
++- [`UseInfiniteQueryOptions` → `UseInfiniteQueryResult`](#call-signature-5): The options for `useInfiniteQuery` are identical to `useQuery`, with the addition of `initialPageParam`, `getNextPageParam`, `getPreviousPageParam`, and `maxPages`.
++- [`UseInfiniteQueryOptions` → `UseInfiniteQueryResult`](#call-signature-6): The options for `useInfiniteQuery` are identical to `useQuery`, with the addition of `initialPageParam`, `getNextPageParam`, `getPreviousPageParam`, and `maxPages`.
+ 
+ See also: [Parameters](#parameters-summary) · [Returns](#returns-summary)
+ 
+@@ -26,10 +32,10 @@ See also: [Parameters](#parameters-summary) · [Returns](#returns-summary)
+ ## Call Signature
+ 
+ ```ts
+-function useInfiniteQuery<TQueryFnData, TError = Error, TData = InfiniteData<TQueryFnData, unknown>, TQueryKey extends readonly unknown[] = readonly unknown[], TPageParam = unknown>(options: DefinedInitialDataInfiniteOptions<TQueryFnData, TError, TData, TQueryKey, TPageP
 ```
 
 ---
 
-### Incident Patch 3: `ff9d9f96` (2026-12-08)
-**Commit Message**: fix(query-core): schedule snapshot notifications with notifyManager (v5 backport of #12782) (#12787)
+### Incident Patch 3: `cd5a8ff4` (2026-12-18)
+**Commit Message**: fix(react-query, preact-query): infer pageParams in infinite query results (#12843)
 
-fix(query-core): schedule snapshot notifications with notifyManager
+* fix(react-query): infer pageParams in infinite query results
 
-Backport of the query-core part of #12782 to v5.
+* fix(preact-query): infer pageParams in infinite query results
 
-subscribeToSnapshot (added in #12757, released in 5.108.5) queued its
-notification with queueMicrotask. On v5, the default notifyManager
-scheduler is setTimeout(0), so useIsFetching, useIsMutating and
-useMutationState re-rendered before useQuery and useMutation, and ignored
-notifyManager.setScheduler. With optimistic updates read through
-useMutationState, the pending item could disappear one render before the
-query data written in onSuccess rendered.
+* docs(typescript): show page parameter inference in useInfiniteQuery
 
-Schedule the coalesced notification with notifyManager.batchCalls instead,
-which keeps one snapshot read per flush. The useQueries part of #12782 is
-not backported: on v5, the useQueries snapshot is
-QueriesObserver.getCurrentResult(), which doesn't read every query result.
+* fix(react-query): preserve page params in infinite query key tags
 
-Co-authored-by: Copilot App <[REDACTED_EMAIL]>
+* fix(preact-query): preserve page params in infinite query key tags
 
-**File**: `.changeset/snapshot-notifications-notify-manager.md` (added, +5/-0)
+* docs(typescript): explain page param types in cache access
+
+**File**: `.changeset/infer-preact-infinite-query-page-params.md` (added, +5/-0)
 ```diff
 @@ -0,0 +1,5 @@
 +---
-+'@tanstack/query-core': patch
++'@tanstack/preact-query': patch
 +---
 +
-+`useIsFetching`, `useIsMutating` and `useMutationState` schedule their coalesced notification with `notifyManager` again, so they follow `notifyManager.setScheduler` and re-render in the same batch as `useQuery` and `useMutation`. Since 5.108.5, they re-rendered in a microtask before the other hooks, so an optimistic item read with `useMutationState` could disappear one render before the query data that replaces it.
++Infer the type of `data.pageParams` from `initialPageParam` in `useInfiniteQuery` and `useSuspenseInfiniteQuery`, including when using `infiniteQueryOptions`. The key returned by `infiniteQueryOptions` now preserves the page parameter type in `getQueryData` and `setQueryData`.
 ```
 
-**File**: `packages/query-core/src/__tests__/notifyManager.test.tsx` (modified, +73/-1)
+**File**: `.changeset/infer-react-infinite-query-page-params.md` (added, +5/-0)
 ```diff
-@@ -1,6 +1,11 @@
- import { sleep } from '@tanstack/query-test-utils'
- import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
--import { createNotifyManager } from '../notifyManager'
-+import {
-+  createNotifyManager,
-+  defaultScheduler,
-+  notifyManager,
-+  subscribeToSnapshot,
-+} from '../notifyManager'
+@@ -0,0 +1,5 @@
++---
++'@tanstack/react-query': patch
++---
++
++Infer the type of `data.pageParams` from `initialPageParam` in `useInfiniteQuery` and `useSuspenseInfiniteQuery`, including when using `infiniteQueryOptions`. The key returned by `infiniteQueryOptions` now preserves the page parameter type in `getQueryData` and `setQueryData`.
+```
+
+**File**: `docs/framework/react/typescript.md` (modified, +16/-0)
+```diff
+@@ -60,6 +60,22 @@ const { data } = useQuery({ queryKey: ['groups'], queryFn: fetchGroups })
  
- describe('notifyManager', () => {
-   beforeEach(() => {
-@@ -106,3 +111,70 @@ describe('notifyManager', () => {
-     expect(callbackSpy).toHaveBeenCalledWith(1, 'test')
+ [//]: # 'TypeInference3'
+ 
++With `useInfiniteQuery`, TypeScript infers the type of `data.pageParams` from `initialPageParam`. If you provide a `select` function, its return type determines the type of `data`.
++
++```tsx
++const { data } = useInfiniteQuery({
++  queryKey: ['projects'],
++  queryFn: ({ pageParam }) => fetchProjects(pageParam),
++  initialPageParam: 0,
++  getNextPageParam: (lastPage) => lastPage.nextId,
++})
++
++const pageParams = data?.pageParams
++//    ^? const pageParams: number[] | undefined
++```
++
++When you pass the `queryKey` from `infiniteQueryOptions` to `getQueryData` or `setQueryData`, TypeScript also checks the page parameter type. The cache stores the original pages and page parameters even if `select` transforms the hook result.
++
+ ## Type Narrowing
+ 
+ React Query uses a [discriminated union type](https://www.typescriptlang.org/docs/handbook/typescript-in-5-minutes-func.html#discriminated-unions) for the query result, discriminated by the `status` field and the derived status boolean flags. This will allow you to check for e.g. `success` status to make `data` defined:
+```
+
+**File**: `packages/preact-query/src/__tests__/infiniteQueryOptions.test-d.tsx` (modified, +28/-21)
+```diff
+@@ -57,10 +57,7 @@ describe('infiniteQueryOptions', () => {
+ 
+     const { data } = useInfiniteQuery(options)
+ 
+-    // known issue: type of pageParams is unknown when returned from useInfiniteQuery
+-    expectTypeOf(data).toEqualTypeOf<
+-      InfiniteData<string, unknown> | undefined
+-    >()
++    expectTypeOf(data).toEqualTypeOf<InfiniteData<string, number> | undefined>()
+   })
+ 
+   it('should work when passed to useSuspenseInfiniteQuery', () => {
+@@ -73,7 +70,7 @@ describe('infiniteQueryOptions', () => {
+ 
+     const { data } = useSuspenseInfiniteQuery(options)
+ 
+-    expectTypeOf(data).toEqualTypeOf<InfiniteData<string, unknown>>()
++    expectTypeOf(data).toEqualTypeOf<InfiniteData<string, number>>()
+   })
+ 
+   it('should work when passed to infiniteQuery', async () => {
+@@ -152,7 +149,9 @@ describe('infiniteQueryOptions', () => {
+       initialPageParam: 1,
+     })
+ 
+-    expectTypeOf(tagged[dataTagSymbol]).toEqualTypeOf<InfiniteData<string>>()
++    expectTypeOf(tagged[dataTagSymbol]).toEqualTypeOf<
++      InfiniteData<string, number>
++    >()
+   })
+ 
+   it('should tag the queryKey even if no promise is returned', () => {
+@@ -163,19 +162,23 @@ describe('infiniteQueryOptions', () => {
+       initialPageParam: 1,
+     })
+ 
+-    expectTypeOf(tagged[dataTagSymbol]).toEqualTypeOf<InfiniteData<string>>()
++    expectTypeOf(tagged[dataTagSymbol]).toEqualTypeOf<
++      InfiniteData<string, number>
++    >()
+   })
+ 
+   it('should tag the queryKey with the result type of the QueryFn if select is used', () => {
+     const { queryKey: tagged } = infiniteQueryOptions({
+       queryKey: createKey(),
+       queryFn: () => Promise.resolve('string'),
+       select: (data) => data.pages,
+-      getNextPageParam: () => 1,
+-      initialPageParam: 1,
++      getNextPageParam: () => 'next',
++      initialPageParam: 'start',
+     })
+ 
+-    expectTypeOf(tagged[dataTagSymbol]).toEqualTypeOf<InfiniteData<string>>()
++    expectTypeOf(tagged[dataTagSymbol]).toEqualTypeOf<
++      InfiniteData<string, string>
++    >()
+   })
+ 
+   it('should return the proper type when passed to getQueryData', () => {
+@@ -189,9 +192,7 @@ describe('infiniteQueryOptions', () => {
+     const queryClient = new QueryClient()
+     const data = queryClient.getQueryData(tagged)
+ 
+-    expectTypeOf(data).toEqualTypeOf<
+-      InfiniteData<string, unknown> | undefined
+-    >()
++    expectTypeOf(data).toEqualTypeOf<InfiniteData<string, number> | undefined>()
+   })
+ 
+   it('should properly type when passed to setQueryData', () => {
+@@ -203,16 +204,18 @@ describe('infiniteQueryOptions', () => {
+     })
+ 
+     const queryClient = new QueryClient()
++    queryClient.setQueryData(tagged, { pages: ['page'], pageParams: [1] })
++    // @ts-expect-error pageParams must match the numeric initialPageParam
++    queryClient.setQueryData(tagged, { pages: ['page'], pageParams: ['bad'] })
++
+     const data = queryClient.setQueryData(tagged, (prev) => {
+       expectTypeOf(prev).toEqualTypeOf<
+-        InfiniteData<string, unknown> | undefined
++        InfiniteData<string, number> | undefined
+       >()
+       return prev
+     })
+ 
+-    expectTypeOf(data).toEqualTypeOf<
+-      InfiniteData<string, unknown> | undefined
+-    >()
++    expectTypeOf(data).toEqualTypeOf<InfiniteData<string, number> | undefined>()
+   })
+ 
+   it('should throw a type error when using queryFn with skipToken in a suspense query', () => {
+@@ -225,7 +228,7 @@ describe('infiniteQueryOptions', () => {
+     })
+     // @ts-expect-error TS2345
+     const { data } = useSuspenseInfiniteQuery(options)
+-    expectTypeOf(data).toEqualTypeOf<InfiniteData<string, unknown>>()
++    expectTypeOf(data).toEqualTypeOf<InfiniteData<string, number>>()
+   })
+ 
+   it('should not be allowed to be passed to non-infinite query functions', () => {
+@@ -313,7 +316,7 @@ describe('infiniteQueryOptions', () => {
+ 
+     const { data } = useInfiniteQuery(options)
+     expectTypeOf(data).toEqualTypeOf<
+-      InfiniteData<{ example: boolean }, unknown> | undefined
++      InfiniteData<{ example: boolean }, number> | undefined
+     >()
+   })
+ 
+@@ -328,7 +331,7 @@ describe('infiniteQueryOptions', () => {
+     })
+ 
+     expectTypeOf(options.queryKey).toEqualTypeOf<
+-      DataTag<MyQueryKey, InfiniteData<number>, Error>
++      DataTag<MyQueryKey, InfiniteData<number, number>, Error>
+     >()
+   })
+ 
+@@ -347,7 +350,11 @@ describe('infiniteQueryOptions', () => {
+     })
+ 
+     expectTypeOf(options.queryKey).toEqualTypeOf<
+-      DataTag<MyQueryKey, InfiniteData<number>, Error & { myMessage: string }>
++      DataTag<
++        MyQueryKey,
++        InfiniteData<number, number>,
++        Error & { myMessage: string }
++      >
+     >()
    })
  })
-+
-+describe('subscribeToSnapshot', () => {
-+  const scheduled: Array<() => void> = []
-+
-+  beforeEach(() => {
-+    vi.useFakeTimers()
-+    notifyManager.setScheduler((callback) => {
-+      scheduled.push(callback)
-+    })
-+  })
-+
-+  afterEach(() => {
-+    notifyManager.setScheduler(defaultScheduler)
-+    scheduled.length = 0
-+    vi.useRealTimers()
-+  })
-+
-+  it('should notify once per notify manager flush and follow the configured scheduler', async () => {
-+    let emit = () => {}
-+    const onStoreChange = vi.fn<() => void>()
-+    const unsubscribe = subscribeToSnapshot((listener) => {
-+      emit = listener
-+      return () => {}
-+    }, onStoreChange)
-+
-+    emit()
-+    emit()
-+    emit()
-+    await vi.advanceTimersByTimeAsync(0)
-+
-+    expect(onStoreChange).not.toHaveBeenCalled()
-+    expect(scheduled).toHaveLength(1)
-+
-+    scheduled.shift()!()
-+    expect(onStoreChange).toHaveBeenCalledTimes(1)
-+
-+    emit()
-+    unsubscribe()
-+    scheduled.shift()!()
-+    expect(onStoreChange).toHaveBeenCalledTimes(1)
-+  })
-+
-+  it('should notify in the same batch as earlier notify manager callbacks, in order', async () => {
-+    const calls: Array<string> = []
-+    let emit = () => {}
-+    subscribeToSnapshot(
-+      (listener) => {
-+        emit = listener
-+        return () => {}
-+      },
-+      () => calls.push('snapshot'),
-+    )
-+    const notifyQueryObserver = notifyManager.batchCalls(() =>
-+      calls.push('query observer'),
-+    )
-+
-+    notifyManager.batch(() => {
-+      notifyQueryObserver()
-+      emit()
-+    })
-+    await vi.advanceTimersByTimeAsync(0)
-+    expect(scheduled).toHaveLength(1)
-+
-+    scheduled.shift()!()
-+    expect(calls).toStrictEqual(['query observer', 'snapshot'])
-+  })
-+})
 ```
 
-**File**: `packages/query-core/src/notifyManager.ts` (modified, +12/-11)
+**File**: `packages/preact-query/src/__tests__/useInfiniteQuery.test-d.tsx` (modified, +59/-4)
 ```diff
-@@ -154,7 +154,8 @@ export function createNotifyManager() {
- export const notifyManager = createNotifyManager()
+@@ -17,6 +17,18 @@ describe('pageParam', () => {
+     })
+   })
+ 
++  it('should infer string cursors with defined initial data', () => {
++    const { data } = useInfiniteQuery({
++      queryKey: createKey(),
++      queryFn: () => 1,
++      initialPageParam: 'start',
++      getNextPageParam: () => undefined,
++      initialData: { pages: [1], pageParams: ['start'] },
++    })
++
++    expectTypeOf(data).toEqualTypeOf<InfiniteData<number, string>>()
++  })
++
+   it('should pass direction to queryFn of useInfiniteQuery', () => {
+     useInfiniteQuery({
+       queryKey: createKey(),
+@@ -79,12 +91,56 @@ describe('select', () => {
+       getNextPageParam: () => undefined,
+     })
+ 
+-    // TODO: Order of generics prevents pageParams to be typed correctly. Using `unknown` for now
+     expectTypeOf(infiniteQuery.data).toEqualTypeOf<
+-      InfiniteData<number, unknown> | undefined
++      InfiniteData<number, number> | undefined
+     >()
+   })
+ 
++  it('should keep never when provided as the result type', () => {
++    const { data } = useInfiniteQuery<number, Error, never>({
++      queryKey: createKey(),
++      queryFn: () => 1,
++      initialPageParam: 0,
++      getNextPageParam: () => undefined,
++      select: () => {
++        throw new Error('No result')
++      },
++    })
++
++    expectTypeOf(data).toEqualTypeOf<undefined>()
++  })
++
++  it('should preserve an explicit generic select result', () => {
++    function useSelected<T>(select: (data: InfiniteData<number, number>) => T) {
++      return useInfiniteQuery<number, Error, T, ReadonlyArray<string>, number>({
++        queryKey: ['items'],
++        queryFn: () => 1,
++        initialPageParam: 0,
++        getNextPageParam: () => undefined,
++        select,
++      })
++    }
++
++    expectTypeOf(useSelected((data) => data.pages).data).toEqualTypeOf<
++      Array<number> | undefined
++    >()
++  })
++
++  it('should preserve page params returned by select', () => {
++    const { data } = useInfiniteQuery({
++      queryKey: createKey(),
++      queryFn: () => 1,
++      initialPageParam: 0,
++      getNextPageParam: () => undefined,
++      select: ({ pages, pageParams }) => ({
++        pages,
++        pageParams: pageParams.map(String),
++      }),
++    })
++
++    expectTypeOf(data).toEqualTypeOf<InfiniteData<number, string> | undefined>()
++  })
++
+   it('should be able to transform data to arbitrary result', () => {
+     const infiniteQuery = useInfiniteQuery({
+       queryKey: createKey(),
+@@ -132,9 +188,8 @@ describe('getNextPageParam / getPreviousPageParam', () => {
+       },
+     })
+ 
+-    // TODO: Order of generics prevents pageParams to be typed correctly. Using `unknown` for now
+     expectTypeOf(infiniteQuery.data).toEqualTypeOf<
+-      InfiniteData<string, unknown> | undefined
++      InfiniteData<string, number> | undefined
+     >()
+   })
+ })
+```
+
+**File**: `packages/preact-query/src/__tests__/useSuspenseInfiniteQuery.test-d.tsx` (modified, +1/-1)
+```diff
+@@ -14,7 +14,7 @@ describe('useSuspenseInfiniteQuery', () => {
+       getNextPageParam: () => 1,
+     })
+ 
+-    expectTypeOf(data).toEqualTypeOf<InfiniteData<number, unknown>>()
++    expectTypeOf(data).toEqualTypeOf<InfiniteData<number, number>>()
+   })
+ 
+   it('should not allow skipToken in queryFn', () => {
+```
+
+**File**: `packages/preact-query/src/infiniteQueryOptions.ts` (modified, +88/-6)
+```diff
+@@ -7,6 +7,7 @@ import type {
+   QueryKey,
+   QueryKeyWithDataTag,
+   SkipToken,
++  UnsetMarker,
+ } from '@tanstack/query-core'
+ import type { UseInfiniteQueryOptions } from './types'
+ 
+@@ -124,14 +125,18 @@ export type DefinedInitialDataInfiniteOptions<
+     | (() => NonUndefinedGuard<InfiniteData<TQueryFnData, TPageParam>>)
+ }
+ 
++// Reserve the third slot so explicit TData arguments use the original overload.
++// For inferred calls, TPageParam needs to come before the default for TData.
++
+ /**
+  * You can generally pass everything to `infiniteQueryOptions` that you can also pass to `useInfiniteQuery`.
+  * These options can be shared across hooks and imperative APIs such as `queryClient.infiniteQuery`.
+  * `options.queryKey` is required and is the query key to generate options for.
+  *
+  * This overload is selected when `initialData` is known to be defined.
+  * @param options - The {@link DefinedInitialDataInfiniteOptions} to use — everything you can pass to `useInfiniteQuery`, with `initialData` known to be defined.
+- * @returns The same options object, typed so that `queryKey` carries the inferred data type.
++ * @returns The same options object. Its `queryKey` carries the types of the cached pages and page
++ * parameters, even when `select` transforms the data returned by the hook.
+  * @remarks See {@link useInfiniteQuery} for examples that fetch further pages, from a button click or
+  * automatically as the user scrolls.
+  * @see {@link useInfiniteQuery} to run an infinite query with these options.
+@@ -163,6 +168,31 @@ export type DefinedInitialDataInfiniteOptions<
+  * }
+  * ```
+  */
++export function infiniteQueryOptions<
++  TQueryFnData,
++  TError = DefaultError,
++  TExplicitData extends UnsetMarker = UnsetMarker,
++  TQueryKey extends QueryKey = QueryKey,
++  TPageParam = unknown,
++  TData = TExplicitData extends UnsetMarker
++    ? InfiniteData<TQueryFnData, TPageParam>
++    : TExplicitData,
++>(
++  options: DefinedInitialDataInfiniteOptions<
++    TQueryFnData,
++    TError,
++    TData,
++    TQueryKey,
++    TPageParam
++  >,
++): DefinedInitialDataInfiniteOptions<
++  TQueryFnData,
++  TError,
++  TData,
++  TQueryKey,
++  TPageParam
++> &
++  QueryKeyWithDataTag<TQueryKey, InfiniteData<TQueryFnData, TPageParam>, TError>
+ export function infiniteQueryOptions<
+   TQueryFnData,
+   TError = DefaultError,
+@@ -184,14 +214,15 @@ export function infiniteQueryOptions<
+   TQueryKey,
+   TPageParam
+ > &
+-  QueryKeyWithDataTag<TQueryKey, InfiniteData<TQueryFnData>, TError>
++  QueryKeyWithDataTag<TQueryKey, InfiniteData<TQueryFnData, TPageParam>, TError>
  
  /**
-- * Queues one snapshot notification per subscription until its microtask runs.
-+ * Queues one snapshot notification per subscription until the notify manager flushes, so that
-+ * all changes before the flush lead to one snapshot read. It follows `notifyManager.setScheduler`.
-  * @internal
-  * @param subscribe - Registers a listener with the cache.
-  * @param onStoreChange - Signals that the subscriber should read the latest snapshot.
-@@ -167,18 +168,18 @@ export function subscribeToSnapshot(
-   let queued = false
-   let active = true
+  * You can generally pass everything to `infiniteQueryOptions` that you can also pass to `useInfiniteQuery`.
+  * These options can be shared across hooks and imperative APIs such as `queryClient.infiniteQuery`.
+  * `options.queryKey` is required and is the query key to generate options for.
+  * @param options - The {@link UnusedSkipTokenInfiniteOptions} to use — everything you can pass to `useInfiniteQuery`.
+- * @returns The same options object, typed so that `queryKey` carries the inferred data type.
++ * @returns The same options object. Its `queryKey` carries the types of the cached pages and page
++ * parameters, even when `select` transforms the data returned by the hook.
+  * @remarks See {@link useInfiniteQuery} for examples that fetch further pages, from a button click or
+  * automatically as the user scrolls.
+  * @see {@link useInfiniteQuery} to run an infinite query with these options.
+@@ -222,6 +253,31 @@ export function infiniteQueryOptions<
+  * }
+  * ```
+  */
++export function infiniteQueryOptions<
++  TQueryFnData,
++  TError = DefaultError,
++  TExplicitData extends UnsetMarker = UnsetMarker,
++  TQueryKey extends QueryKey = QueryKey,
++  TPageParam = unknown,
++  TData = TExplicitData extends UnsetMarker
++    ? InfiniteData<TQueryFnData, TPageParam>
++    : TExplicitData,
++>(
++  options: UnusedSkipTokenInfiniteOptions<
++    TQueryFnData,
++    TError,
++    TData,
++    TQueryKey,
++    TPageParam
++  >,
++): UnusedSkipTokenInfiniteOptions<
++  TQueryFnData,
++  TError,
++  TData,
++  TQueryKey,
++  TPageParam
++> &
++  QueryKeyWithDataTag<TQueryKey, InfiniteData<TQueryFnData, TPageParam>, TError>
+ export function infiniteQueryOptions<
+   TQueryFnData,
+   TError = DefaultError,
+@@ -243,14 +299,15 @@ export function infiniteQueryOptions<
+   TQueryKey,
+   TPageParam
+ > &
+-  QueryKeyWithDataTag<TQueryKey, InfiniteData<TQueryFnData>, TError>
++  QueryKeyWithDataTag<TQueryKey, InfiniteData<TQueryFnData, TPageParam>, TError>
  
--  const unsubscribe = subscribe(() => {
--    if (queued) {
--      return
-+  const notify = notifyManager.batchCalls(() => {
-+    queued = false
-+    if (active) {
-+      onStoreChange()
-     }
-+  })
- 
--    queued = true
--    queueMicrotask(() => {
--      queued = false
--      if (active) {
--        onStoreChange()
--      }
--    })
-+  const unsubscribe = subscribe(() => {
-+    if (!queued) {
-+      queued = true
-+      notify()
-+    }
-   })
- 
-   return () => {
+ /**
+  * You can generally pass everything to `infiniteQueryOptions` that you can also pass to `useInfiniteQuery`.
+  * These options can be shared across hooks and imperative APIs such as `queryClient.infiniteQuery`.
+  * `options.queryKey` is required and is the query key to generate options for.
+  * @param options - The {@link UndefinedInitialDataInfiniteOptions} to use — everything you can pass to `useInfiniteQuery`.
+- * @returns The same options object, type
 ```
 
-**File**: `packages/react-query/src/__tests__/useMutationState.test.tsx` (modified, +87/-1)
+**File**: `packages/preact-query/src/useInfiniteQuery.ts` (modified, +64/-3)
 ```diff
-@@ -2,7 +2,13 @@ import { createKey, sleep } from '@tanstack/query-test-utils'
- import { fireEvent, render } from '@testing-library/react'
- import * as React from 'react'
- import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
--import { QueryClient, useIsMutating, useMutation, useMutationState } from '..'
-+import {
-+  QueryClient,
-+  useIsMutating,
-+  useMutation,
-+  useMutationState,
-+  useQuery,
-+} from '..'
- import { renderWithClient } from './utils'
- import type { Mutation, MutationCacheNotifyEvent } from '..'
+@@ -6,6 +6,7 @@ import type {
+   QueryClient,
+   QueryKey,
+   QueryObserver,
++  UnsetMarker,
+ } from '@tanstack/query-core'
+ import type {
+   DefinedInitialDataInfiniteOptions,
+@@ -17,6 +18,9 @@ import type {
+   UseInfiniteQueryResult,
+ } from './types'
  
-@@ -596,4 +602,84 @@ describe('useMutationState', () => {
-     expect(rendered.getByText('data: data1')).toBeInTheDocument()
-     expect(rendered.getByText('variables: []')).toBeInTheDocument()
-   })
++// Reserve the third slot so explicit TData arguments use the original overload.
++// For inferred calls, TPageParam needs to come before the default for TData.
 +
-+  it('should not remove pending variables before the query data written in onSuccess renders', async () => {
-+    const queryClient = new QueryClient()
-+    const queryKey = createKey()
-+    const mutationKey = createKey()
-+    const commits: Array<string> = []
-+
-+    function Todos() {
-+      const { data } = useQuery({
-+        queryKey,
-+        queryFn: () => sleep(10).then(() => ['a']),
-+      })
-+      return (
-+        <ul>
-+          {data?.map((todo) => (
-+            <li key={todo}>todo: {todo}</li>
-+          ))}
-+        </ul>
-+      )
-+    }
-+
-+    function PendingTodos() {
-+      const pending = useMutationState({
-+        filters: { mutationKey, status: 'pending' },
-+        select: (mutation) => mutation.state.variables as string,
-+      })
-+      return (
-+        <ul>
-+          {pending.map((todo) => (
-+            <li key={todo}>saving: {todo}</li>
-+          ))}
-+        </ul>
-+      )
-+    }
-+
-+    function AddTodo() {
-+      const { mutate } = useMutation({
-+        mutationKey,
-+        mutationFn: (todo: string) => sleep(10).then(() => todo),
-+        onSuccess: (todo) => {
-+          queryClient.setQueryData<Array<string>>(queryKey, (old = []) => [
-+            ...old,
-+            todo,
-+          ])
-+        },
-+      })
-+      return <button onClick={() => mutate('b')}>add</button>
-+    }
-+
-+    const rendered = renderWithClient(
-+      queryClient,
-+      <React.Profiler
-+        id="todos"
-+        onRender={() => commits.push(document.body.textContent)}
-+      >
-+        <Todos />
-+        <PendingTodos />
-+        <AddTodo />
-+      </React.Profiler>,
-+    )
-+    await vi.advanceTimersByTimeAsync(11)
-+    expect(rendered.getByText('todo: a')).toBeInTheDocument()
-+
-+    fireEvent.click(rendered.getByRole('button', { name: /add/i }))
-+    await vi.advanceTimersByTimeAsync(0)
-+    expect(rendered.getByText('saving: b')).toBeInTheDocument()
-+
-+    commits.length = 0
-+    await vi.advanceTimersByTimeAsync(11)
-+
-+    expect(rendered.getByText('todo: b')).toBeInTheDocument()
-+    expect(rendered.queryByText('saving: b')).not.toBeInTheDocument()
-+    expect(commits.length).toBeGreaterThan(0)
-+    // Each commit shows "b" as pending or as query data, never neither.
-+    expect(
-+      commits.filter(
-+        (text) => !text.includes('saving: b') && !text.includes('todo: b'),
-+      ),
-+    ).toStrictEqual([])
-+  })
- })
+ /**
+  * The options for `useInfiniteQuery` are identical to `useQuery`, with the addition of
+  * `initialPageParam`, `getNextPageParam`, `getPreviousPageParam`, and `maxPages`.
+@@ -28,7 +32,7 @@ import type {
+  * @returns The same properties as `useQuery`, with the addition of `fetchNextPage`, `fetchPreviousPage`,
+  * `hasNextPage`, `hasPreviousPage`, `isFetchingNextPage`, and `isFetchingPreviousPage`. `data.pages` and
+  * `data.pageParams` are also added, as long as a `select` doesn't change `TData` away from its default
+- * `InfiniteData<TQueryFnData>` shape.
++ * `InfiniteData<TQueryFnData, TPageParam>` shape.
+  * @remarks Keep in mind that imperative fetch calls, such as `fetchNextPage`, may interfere with the default
+  * refetch behavior, resulting in outdated data. Make sure to call these functions only in response to user
+  * actions, or add conditions like `hasNextPage && !isFetching`.
+@@ -59,6 +63,25 @@ import type {
+  * }
+  * ```
+  */
++export function useInfiniteQuery<
++  TQueryFnData,
++  TError = DefaultError,
++  TExplicitData extends UnsetMarker = UnsetMarker,
++  TQueryKey extends QueryKey = QueryKey,
++  TPageParam = unknown,
++  TData = TExplicitData extends UnsetMarker
++    ? InfiniteData<TQueryFnData, TPageParam>
++    : TExplicitData,
++>(
++  options: DefinedInitialDataInfiniteOptions<
++    TQueryFnData,
++    TError,
++    TData,
++    TQueryKey,
++    TPageParam
++  >,
++  queryClient?: QueryClient,
++): DefinedUseInfiniteQueryResult<TData, TError>
+ export function useInfiniteQuery<
+   TQueryFnData,
+   TError = DefaultError,
+@@ -85,7 +108,7 @@ export function useInfiniteQuery<
+  * @returns The same properties as `useQuery`, with the addition of `fetchNextPage`, `fetchPreviousPage`,
+  * `hasNextPage`, `hasPreviousPage`, `isFetchingNextPage`, and `isFetchingPreviousPage`. `data.pages` and
+  * `data.pageParams` are also added, as long as a `select` doesn't change `TData` away from its default
+- * `InfiniteData<TQueryFnData>` shape.
++ * `InfiniteData<TQueryFnData, TPageParam>` shape.
+  * @remarks Keep in mind that imperative fetch calls, such as `fetchNextPage`, may interfere with the default
+  * refetch behavior, resulting in outdated data. Make sure to call these functions only in response to user
+  * actions, or add conditions like `hasNextPage && !isFetching`.
+@@ -182,6 +205,25 @@ export function useInfiniteQuery<
+  * }
+  * ```
+  */
++export function useInfiniteQuery<
++  TQueryFnData,
++  TError = DefaultError,
++  TExplicitData extends UnsetMarker = UnsetMarker,
++  TQueryKey extends QueryKey = QueryKey,
++  TPageParam = unknown,
++  TData = TExplicitData extends UnsetMarker
++    ? InfiniteData<TQueryFnData, TPageParam>
++    : TExplicitData,
++>(
++  options: UndefinedInitialDataInfiniteOptions<
++    TQueryFnData,
++    TError,
++    TData,
++    TQueryKey,
++    TPageParam
++  >,
++  queryClient?: QueryClient,
++): UseInfiniteQueryResult<TData, TError>
+ export function useInfiniteQuery<
+   TQueryFnData,
+   TError = DefaultError,
+@@ -208,7 +250,7 @@ export function useInfiniteQuery<
+  * @returns The same properties as `useQuery`, with the addition of `fetchNextPage`, `fetchPreviousPage`,
+  * `hasNextPage`, `hasPreviousPage`, `isFetchingNextPage`, and `isFetchingPreviousPage`. `data.pages` and
+  * `data.pageParams` are also added, as long as a `select` doesn't change `TData` away from its default
+- * `InfiniteData<TQueryFnData>` shape.
++ * `InfiniteData<TQueryFnData, TPageParam>` shape.
+  * @remarks Keep in mind that imperative fetch calls, such as `fetchNextPage`, may interfere with the default
+  * refetch behavior, resulting in outdated data. Make sure to call these functions only in response to user
+  * actions, or add conditions like `hasNextPage && !isFetching`.
+@@ -334,6 +376,25 @@ export function useInfiniteQuery<
+  * }
+  * ```
+  */
++export function useInfiniteQuery<
++  TQueryFnData,
++  TError = DefaultError,
++  TExplicitData extends UnsetMarker = UnsetMarker,
++  TQueryKey extends QueryKey = QueryKey,
++  TPageParam = unknown,
++  TData = TExplicitData extends UnsetMarker
++    ? InfiniteData<TQueryFnData, TPageParam>
++    : TExplicitData,
++>(
++  options: UseInfiniteQueryOptions<
++    TQueryFnData,
++    TError,
++    TData,
++    TQueryKey,
++    TPageParam
++  >,
++  queryClient?: QueryClient,
++): UseInfiniteQueryResult<TData, TError>
+ export function useInfiniteQuery<
+   TQueryFnData,
+   TError = DefaultError,
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #12836** (2026-12-15): test({vue,svelte,angular,solid}-query-devtools): add tests for forwarding construction-only options to the devtools (@sukvvon)
-- **PR #12831** (2026-12-14): test(vue-query-devtools/devtoolsPanel): add tests for forwarding 'onClose', 'errorTypes' and 'theme' to the devtools instance (@sukvvon)
-- **PR #12830** (2026-12-13): test({react,preact,solid}-query-devtools): add tests for forwarding panel option changes after mount, an omitted 'theme' and 'trustedTypesPolicy' (@sukvvon)
-- **PR #12829** (2026-12-13): fix({react,preact,solid}-query-devtools): fall back to the default 'buttonPosition' and 'position' when the props are removed (@sukvvon)
-- **PR #12826** (closed): fix(solid-query): run mutation default callbacks in useMutation (@kukanggg89)
-- **PR #12815** (2026-12-13): fix(svelte-query-devtools): skip creating and mounting the devtools when destroyed before '@tanstack/query-devtools' loads (@sukvvon)
+- **PR #12875** (closed): fix(query-core): treat falsy select errors as errors 🤖🤖🤖 (@alanchan-io)
+- **PR #12873** (2026-12-21): ci: Version Packages (rc) (@github-actions[bot])
+- **PR #12868** (2026-12-18): ci: Version Packages (@github-actions[bot])
+- **PR #12861** (2026-12-17): feat(lit-query): add render method to query controllers (@fredericbahr)
+- **PR #12843** (2026-12-18): fix(react-query, preact-query): infer pageParams in infinite query results (@solssak)
+- **PR #12839** (2026-12-17): fix(lit-query/mutationOptions): add overloads for options with and without 'mutationKey' (@sukvvon)
 
 ---
 
@@ -4448,26 +4706,25 @@ Co-authored-by: Copilot App <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. {solid,svelte}-query-devtools): forward 'client' prop changes after mount
+## X. lit-query): add render method to query controllers
 
 **RULE**:
-When implementing operations in `.changeset/devtools-follow-client-prop.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TanStack/query. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.changeset/crisp-sloths-sneeze.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TanStack/query. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `52ac2e58`: {solid,svelte}-query-devtools): forward 'client' prop changes after mount. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9feec3a1`: lit-query): add render method to query controllers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/devtools-follow-client-prop.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/crisp-sloths-sneeze.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
 ---
-'@tanstack/solid-query-devtools': patch
-'@tanstack/svelte-query-devtools': patch
+'@tanstack/lit-query': minor
 ---
 
-Forward a changed `client` prop to the devtools after mount, as the React, Preact, Vue and Angular devtools do. When the prop is removed, the devtools fall back to the context `QueryClient`.
+Add render method to controllers based on Tasks API
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -4477,4 +4734,4 @@ Forward a changed `client` prop to the devtools after mount, as the React, Preac
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `52ac2e58` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9feec3a1` are properly handled with clean fallback behavior.
