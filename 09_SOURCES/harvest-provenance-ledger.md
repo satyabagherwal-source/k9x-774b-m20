@@ -20748,3 +20748,7 @@ Every entry in this ledger must capture:
 | `learn-dom-f-1fdcf823` | `project://fb55-css-select` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fb55-css-select-learnings.md` | 2026-12-21T06:43:27.965Z |
 | `learn-github-cheeriojs-dom-serializer` | `https://github.com/cheeriojs/dom-serializer` | `86fbd30e` | Multi-dimensional audit evidence | 2026-12-21T06:56:38.196Z |
 | `learn-github-meshtastic-meshtastic-android` | `https://github.com/meshtastic/Meshtastic-Android` | `3fa55740` | Multi-dimensional audit evidence | 2026-12-21T06:56:42.038Z |
+| `learn-github-lapce-lapce` | `https://github.com/lapce/lapce` | `dd3e554e` | Multi-dimensional audit evidence | 2026-12-21T07:16:18.145Z |
+| `learn-github-thaw-app-thaw` | `https://github.com/thaw-app/Thaw` | `3833004d` | Multi-dimensional audit evidence | 2026-12-21T07:16:22.535Z |
+| `learn-github-pingcap-tidb` | `https://github.com/pingcap/tidb` | `9fcb9b88` | Multi-dimensional audit evidence | 2026-12-21T07:16:26.507Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `7cac1397` | Multi-dimensional audit evidence | 2026-12-21T07:16:33.914Z |

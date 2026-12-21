@@ -20715,3 +20715,7 @@
 | `CYCLE-2026-12-21-PROJ-EVOLVE` | `2026-12-21T06:43:27.965Z` | `fb55-css-select` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-1FDCF823` [Domain F] | Yes (`a85bd6c9...`) |
 | `CYCLE-20261221-94Q7` | `2026-12-21T06:56:38.191Z` | `cheeriojs/dom-serializer` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15234` | Yes (`065365dd...`) |
 | `CYCLE-20261221-97OW` | `2026-12-21T06:56:42.032Z` | `meshtastic/Meshtastic-Android` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15240` | Yes (`aa472673...`) |
+| `CYCLE-20261221-YF6J` | `2026-12-21T07:16:18.139Z` | `lapce/lapce` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15241` | Yes (`eb044d9c...`) |
+| `CYCLE-20261221-YIKG` | `2026-12-21T07:16:22.528Z` | `thaw-app/Thaw` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/thaw-app-thaw-learnings.md` | Yes (`f7b37741...`) |
+| `CYCLE-20261221-YLMS` | `2026-12-21T07:16:26.500Z` | `pingcap/tidb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15242` | Yes (`779929f4...`) |
+| `CYCLE-20261221-YRCJ` | `2026-12-21T07:16:33.907Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15243` | Yes (`8dbc77c1...`) |

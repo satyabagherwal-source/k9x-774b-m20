@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-21T06:56:42.049Z",
+  "last_updated": "2026-12-21T07:16:33.924Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "9dac0651260534b27caa3cd810fc2973f6638afa409c87b4f257c2839e14f36a",
-      "verified_at": "2026-12-20T22:35:11.928Z",
+      "content_hash": "8dbc77c13527f3244015f40179b96421e1570cd36f371e1d2d6e26d95ac3f0db",
+      "verified_at": "2026-12-21T07:16:33.923Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T22:35:11.928Z"
+      "last_updated": "2026-12-21T07:16:33.923Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -10701,14 +10701,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pingcap-tidb",
-      "content_hash": "3b37b96197f9600ed2cf690ec97e50b4e3601c1575d17acb2f3bfba9da2e64c9",
-      "verified_at": "2026-12-20T02:56:10.092Z",
+      "content_hash": "779929f478a1a61380db4716a9c663287152dea704dfb6508aa74b1352375167",
+      "verified_at": "2026-12-21T07:16:26.518Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T02:56:10.092Z"
+      "last_updated": "2026-12-21T07:16:26.518Z"
     },
     "neondatabase/neon": {
       "repository": "neondatabase/neon",
@@ -11781,14 +11781,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-thaw-app-thaw",
-      "content_hash": "9750e72010cfcc2693cbf93d2e7a3e5e689884190278456abddb32b5d9648db5",
-      "verified_at": "2026-12-17T20:53:12.467Z",
+      "content_hash": "f7b377417aa93b166df216b6328a1d08f5867ecb8c164a7fba658d752959923c",
+      "verified_at": "2026-12-21T07:16:22.649Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T20:53:12.467Z"
+      "last_updated": "2026-12-21T07:16:22.649Z"
     },
     "rtk-ai/rtk": {
       "repository": "rtk-ai/rtk",
@@ -11901,14 +11901,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-lapce-lapce",
-      "content_hash": "5fb81d887b088cbce48f77d9a87df6401f2be18bf0bbd021c75dfbe9cbcc89c3",
-      "verified_at": "2026-12-19T15:13:53.266Z",
+      "content_hash": "eb044d9c9e0d4dbd4fc63fe934ffc4763c44a78dcf3b766c0706eeceb84819d3",
+      "verified_at": "2026-12-21T07:16:18.154Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T15:13:53.266Z"
+      "last_updated": "2026-12-21T07:16:18.154Z"
     },
     "sindresorhus/Gifski": {
       "repository": "sindresorhus/Gifski",

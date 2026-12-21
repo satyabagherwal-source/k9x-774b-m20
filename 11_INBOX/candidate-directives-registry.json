@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T06:56:56.135Z",
+  "last_updated": "2026-12-21T07:16:42.454Z",
   "directives": [
     {
       "id": "CD-001",
@@ -174624,6 +174624,81 @@
       "domain_letter": "M",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-F90451-forensic-learning-record-deep-inspection.md",
       "staged_date": "2026-12-21"
+    },
+    {
+      "id": "CD-YV3T",
+      "directive_title": "Label each app test's run traces with its name",
+      "source_repo": "lapce-lapce-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-YV3T-label-each-app-test-s-run-traces-with-its-name.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-21",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-YIYC",
+      "directive_title": "re-hide after a reveal, drop a duplicate Thaw Bar icon, fix a crash",
+      "source_repo": "thaw-app/Thaw",
+      "source_commit": "3833004d",
+      "staged_file": "11_INBOX/candidate-directives/CD-YIYC-re-hide-after-a-reveal-drop-a-duplicate-thaw-bar-icon-fix-a-crash.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-21",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-YLY1",
+      "directive_title": "avoid the sort for reversed expressions over a nullable column",
+      "source_repo": "pingcap/tidb",
+      "source_commit": "9fcb9b88",
+      "staged_file": "11_INBOX/candidate-directives/CD-YLY1-avoid-the-sort-for-reversed-expressions-over-a-nullable-column.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-21",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-YRMU",
+      "directive_title": "Draft NUC 245 Uniqueness Quantifiers",
+      "source_repo": "NucleoidAI/Nucleoid",
+      "source_commit": "7cac1397",
+      "staged_file": "11_INBOX/candidate-directives/CD-YRMU-draft-nuc-245-uniqueness-quantifiers.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-21",
+      "domain_letter": "E"
+    },
+    {
+      "id": "CD-REV-6ACA8D",
+      "directive_title": "Label each app test's run traces with its name",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "lapce-lapce",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-6ACA8D-label-each-app-test-s-run-traces-with-it.md",
+      "staged_date": "2026-12-21"
+    },
+    {
+      "id": "CD-YWJ8",
+      "directive_title": "menubar): re-hide after a reveal, drop a duplicate Thaw Bar icon, fix a crash",
+      "source_repo": "thaw-app-thaw-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-YWJ8-menubar-re-hide-after-a-reveal-drop-a-duplicate-thaw-bar-icon-fix-a-crash.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-21",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-YXXX",
+      "directive_title": "planner: avoid the sort for reversed expressions over a nullable column",
+      "source_repo": "pingcap-tidb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-YXXX-planner-avoid-the-sort-for-reversed-expressions-over-a-nullable-column.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-21",
+      "domain_letter": "I"
     }
   ]
 }

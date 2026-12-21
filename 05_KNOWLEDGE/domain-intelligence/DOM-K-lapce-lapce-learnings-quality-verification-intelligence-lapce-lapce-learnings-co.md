@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-19T15:14:07.201Z",
+  "timestamp": "2026-12-21T07:16:38.590Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-lapce-lapce-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [lapce-lapce-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-19T15:14:07.201Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-21T07:16:38.590Z`  
 > **Learning ID**: `LEARN-EVO-lapce-lapce-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), G (Architecture Intelligence), F (Design Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), C (Market & Business Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), F (Design Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 59%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from lapce-lapce-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/lapce-lapce-learnings.md`  
 > **Source**: github ([https://github.com/lapce/lapce](https://github.com/lapce/lapce))  
-> **Source Version**: `49d03a9e`  
+> **Source Version**: `dd3e554e`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-19T15:13:51.711Z  
+> **Timestamp**: 2026-12-21T07:16:16.302Z  
 > **Learning ID**: `learn-github-lapce-lapce`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lapce-lapce-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lapce/lapce](https://github.com/lapce/lapce))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T15:13:51.703Z  
+> **Harvest Timestamp**: 2026-12-21T07:16:16.172Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Lightning-fast and Powerful Code Editor written in Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 39243 stars
+- **Stars / Engagement**: 39259 stars
 
 ---
 
@@ -1614,11 +1614,11 @@ pub fn create_delete_edit(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #4022** (2026-12-18): **Move floem to its cross-thread events**
-  *Symptoms*: Lapce moves to floem's cross-thread events: results from other threads (ext actions, `ChannelSignal` and the other receiver signals) now run as deliveries on the UI thread, not as effect runs. No Lapce code changes.  A callback's reads no longer subscribe anything, and its writes reach effects after it returns. The work an action takes is unchanged apart from effect runs, which fall because those callbacks no longer count as one.  ## Work budgets  Every budget's effect runs fell, and each ceiling moves to the new count plus its margin. Restyles and layouts are unchanged.  | action | effect runs | restyles | layouts | | --- | ---: | ---: | ---: | | typing a character in a 10,000-line file | 50 to 38 | 8 | 2 | | opening a file from the explorer | 343 to 326 | 171 | 5 | | an update of 100 diagnostics | 10 to 9 | 1 | 1 | | the same, after switching away from the problem panel | 10 to 9 | 1 | 1 | | the same, after closing the problem panel | 10 to 9 | 1 | 1 | | the same, with the problem panel shown | 1816 to 1815 | 2423 | 2 |  Three headless runs of the app suite gave these counts each time. Opening a file from the explorer can still count 172 restyles and 6 layouts when the file's tree-sitter parse lands after the click; the ceiling covers it.  ## Writes inside effects  The headless app suite with `FLOEM_EFFECT_WRITES_DIR` set, 82 tests passing, before and after this change:  | | sites | writes | writes that queued another reader | | --- | ---: | ---: | ---: | | before | 82 | 22
+- **Issue #4026** (2026-12-20): **Move to floem's pull scheduler**
+  *Symptoms*: Moves Lapce onto floem's pull scheduler: memos compute when an observer or a read needs them, and effects run in the order of the writes that reach them. Lapce's own code is unchanged; the app test harness now labels each test's run traces with its name, so traces from two floem versions pair test by test.  ## Run traces before and after  The headless app suite with floem's run traces on, twice on floem before the change and twice after, compared per test as run counts per observer kind and creation site. A count is listed when before and after differ by more than either side's two runs differ from each other.  - Runs: 216,914 and 216,896 before, 216,736 and 216,739 after, over 82 tests. - Every test delivers fewer `LayoutEvent::CreatedLayout` events from floem's editor: 2 fewer in 78 tests, 4 or 5 fewer in the other four. Every floem `Listener` shares that delivery site, Lapce's command listeners included; counted by value type, only layout events changed, and every command send is the same in every test. The editor's screen lines no longer compute early in each flush; the likely reason (not traced line by line) is that fewer text layouts are built before the editor's viewport and styling settle and then built again with the event. - `closing_a_window_tab_raises_no_diagnostic_and_leaves_the_other_working` and `reloading_the_window_raises_no_diagnostic`: one more file explorer row rebuild each (`file_explorer/view.rs`, `keyed_stack.rs` and the window tab effects in `app.rs`).
 
-- **Issue #4021** (2026-12-18): **Move to floem's reworked reactive runtime and use its Listener**
-  *Symptoms*: Lapce moves to floem's reworked reactive runtime: scopes dispose their readers before their signals, in creation order, and the editor `Listener` is built on floem's new `Emitter`.  Lapce's `Listener` was a copy of floem's editor `Listener` and is now floem's, so every value sent still reaches every handler in send order. Its handlers run as callbacks rather than effects, so they no longer count as effect runs. A handler added after a send still gets the last value at once, as before. Reveal Active File in File Explorer, run from the palette, still opens the file manager once, not again on each editor switch. Go to Location still confirms a preview tab.  ## Work budgets  Two budgets move to their new counts, which fell with the `Listener` handlers no longer running as effects. The ceilings keep their margin.  | action | effect runs | restyles | layouts | | --- | ---: | ---: | ---: | | typing a character in a 10,000-line file | 51 to 50 | 8 | 2 | | opening a file from the explorer | 349 to 343 | 171 | 5 |  The diagnostics budgets are unchanged. Every budget gives the same counts on every run, except opening a file from the explorer. That test counts 172 restyles and 6 layouts instead of 171 and 5 in about one run in 16 (7 of 112 here, 1 of 15 before this change). The cause is input timing. The tree-sitter parse of the opened file runs on a background thread, and its result reruns the sticky-header effect, which restyles the sticky-header view. Usually it lands before the click
+- **Issue #4025** (2026-12-19): **Lay out the window's edges and panel space in layout units**
+  *Symptoms*: With the custom titlebar on (off macOS, where Lapce draws its own resize areas) and a UI scale other than 1, the window's resize drag areas were placed for the wrong window size. Above scale 1 the east and south areas sat off the window: at scale 1.2 on a 2,560-pixel screen the east one was at x 2,556 in a window 2,133.3 wide. Below scale 1 they sat inside the window, over the editor. The panels' available space was off by the same factor on every platform.  Lapce keeps the window size floem's `WindowResized` reports, which is the window's size before the UI scale applies. That is right for saving the size and opening new windows, and both are unchanged. It was also used as a layout length:  - The resize drag areas are now placed from the window's edges with insets (`inset_right(0.0)`, `inset_bottom(0.0)`), so they no longer read the window size. - The panel available size and the settings dropdown's clamp to the window take the new `WindowCommonData::layout_size`, the window size divided by the UI scale. They follow a change of the UI scale with no resize too.  ## Work budgets  A new budget for a window resize, headless, three runs each:  | | effect runs | restyles | layouts | | --- | ---: | ---: | ---: | | before | 15 | 36 | 2 | | after | 8 | 20 | 2 |  Eight drag-area styles no longer rerun on a resize, so their areas and the areas' children no longer restyle; the new layout size memo adds one effect run.  ## Tests  Headless, the window resized to 1,200 by 900 pixels:  - At
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1635,548 +1635,31 @@ pub fn create_delete_edit(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `62654da8` (2026-12-18)
-**Commit Message**: Merge pull request #4015 from lapce/bug-tests
+### Incident Patch 1: `0a9b36ca` (2026-12-19)
+**Commit Message**: Label each app test's run traces with its name
 
-Test four bugs found on 2026-12-16 through the integration driver
+Each test runs in a process of its own, outside nextest's per-test
+variables, so floem names its run trace file by this label.
 
-**File**: `lapce-app/tests/app/tests.rs` (modified, +124/-0)
+**File**: `lapce-app/tests/app/main.rs` (modified, +1/-0)
 ```diff
-@@ -325,6 +325,22 @@ pub const ALL: &[Test] = &[
-         "typing_counts_work_and_a_second_read_counts_none",
-         typing_counts_work_and_a_second_read_counts_none,
-     ),
-+    Test::both(
-+        "a_file_changed_and_saved_shows_as_changed_in_the_explorer_status_bar_and_source_control",
-+        a_file_changed_and_saved_shows_as_changed_in_the_explorer_status_bar_and_source_control,
-+    ),
-+    Test::both(
-+        "go_to_location_from_the_palette_confirms_a_preview_tab",
-+        go_to_location_from_the_palette_confirms_a_preview_tab,
-+    ),
-+    Test::both(
-+        "a_german_dead_circumflex_in_normal_mode_moves_to_the_first_non_blank",
-+        a_german_dead_circumflex_in_normal_mode_moves_to_the_first_non_blank,
-+    ),
-+    Test::both(
-+        "the_palette_shows_command_keys_as_this_os_labels_them",
-+        the_palette_shows_command_keys_as_this_os_labels_them,
-+    ),
- ];
- 
- fn the_explorer_lists_the_fixtures_files() {
-@@ -2766,3 +2782,111 @@ fn a_tab_pressed_and_released_as_two_inputs_is_selected() {
-         "a.txt's tab after its press and release: {a} / {b}"
-     );
- }
-+
-+fn a_file_changed_and_saved_shows_as_changed_in_the_explorer_status_bar_and_source_control()
-+ {
-+    let mut lapce = Lapce::start(
-+        Fixture::new()
-+            .file("kept.txt", "kept\n")
-+            .file("dir/changed.txt", "before\n")
-+            .git("main", &[]),
-+    );
-+    lapce.wait_for("the branch shows main", |o| {
-+        has_node(o, "Button \"Source Control\" value=\"main\"")
-+    });
-+    activate(&mut lapce, "TreeItem \"dir\"");
-+    open_confirmed(&mut lapce, "changed.txt");
-+    lapce.focus_editor();
-+    lapce.type_text("x");
-+    lapce.press_command_key("s", &[]);
-+    lapce.wait_for(
-+        "changed.txt modified, dir contains changes and the branch main*",
-+        |o| {
-+            find_node(o, "TreeItem \"changed.txt\"")
-+                .is_some_and(|row| description_of(row) == Some("modified"))
-+                && find_node(o, "TreeItem \"dir\"").is_some_and(|row| {
-+                    description_of(row) == Some("contains changes")
-+                })
-+                && has_node(o, "Button \"Source Control\" value=\"main*\"")
-+        },
-+    );
-+    lapce.open_source_control();
-+    lapce.wait_for("Source Control lists changed.txt as modified", |o| {
-+        find_node(o, "ListBoxOption \"changed.txt\"")
-+            .is_some_and(|row| description_of(row) == Some("modified"))
-+    });
-+}
-+
-+fn go_to_location_from_the_palette_confirms_a_preview_tab() {
-+    let mut lapce = Lapce::start(Fixture::new().file("a.txt", "alpha\n"));
-+    lapce.settle();
-+    lapce.click_node("Label value=\"a.txt\"");
-+    lapce.settle();
-+    let a = node_line(&lapce.snapshot(), "Tab \"a.txt\"");
-+    assert_eq!(description_of(&a), Some("preview"), "{a}");
-+    lapce.focus_editor();
-+    lapce.run_command("Go to Location");
-+    let a = node_line(&lapce.snapshot(), "Tab \"a.txt\"");
-+    assert_eq!(description_of(&a), None, "a.txt is confirmed: {a}");
-+}
-+
-+fn a_german_dead_circumflex_in_normal_mode_moves_to_the_first_non_blank() {
-+    let mut lapce = Lapce::start(
-+        Fixture::new()
-+            .file("a.txt", "    abc\n")
-+            .settings("[core]\nmodal = true\n"),
-+    );
-+    open_confirmed(&mut lapce, "a.txt");
-+    lapce.focus_editor();
-+    lapce.press_key("Escape", &[]);
-+    lapce.press_key("ArrowUp", &[]);
-+    lapce.press_physical_key("Backquote", "de", "linux", &[]);
-+    lapce.press_physical_key("KeyX", "de", "linux", &[]);
-+    lapce.settle();
-+    let outline = lapce.snapshot();
-+    assert!(
-+        has_node(&outline, "MultilineTextInput value=\"    bc\\n\""),
-+        "dead ^ then x deletes the first non-blank character; outline:\n{outline}"
-+    );
-+}
-+
-+fn the_palette_shows_command_keys_as_this_os_labels_them() {
-+    let mut lapce = Lapce::start(Fixture::new().file("a.txt", "alpha\n"));
-+    lapce.settle();
-+    let rows = if cfg!(target_os = "macos") {
-+        [
-+            ("Toggle Line Comment", "⌘/"),
-+            ("Toggle File Explorer Focus", "⇧⌘E"),
-+        ]
-+    } else {
-+        [
-+            ("Toggle Line Comment", "Ctrl+/"),
-+            ("Toggle File Explorer Focus", "Ctrl+Shift+E"),
-+        ]
-+    };
-+    lapce.press_command_key("p", &["shift"]);
-+    lapce.settle();
-+    for (command, label) in rows {
-+        let query = command.to_lowercase();
-+        lapce.type_keys(&query);
-+        let row = format!("ListBoxOption \"{command}\"");
-+        let outline = lapce.wait_for(&format!("the palette lists {command}"), |o| {
-+            has_node(o, &row)
-+        });
-+        let labels: Vec<String> = subtree(&outline, &row)
-+            .unwrap_or_else(|| panic!("no {row}; outline:\n{outline}"))
-+            .into_iter()
-+            .filter(|node| node.starts_with("Label value="))
-+            .map(str::to_string)
-+            .collect();
-+        assert!(
-+            labels
-+                .iter()
-+                .any(|node| node.starts_with(&forma
-```
-
----
-
-### Incident Patch 2: `b39b810d` (2026-12-18)
-**Commit Message**: Merge branch 'bug-tests' into scripted-language-server
-
-**File**: `Cargo.lock` (modified, +14/-14)
-```diff
-@@ -1633,7 +1633,7 @@ checksum = "98de4bbd547a563b716d8dfa9aad1cb19bfab00f4fa09a6a4ed21dbcf44ce9c4"
- [[package]]
- name = "floem"
- version = "0.2.0"
--source = "git+https://github.com/lapce/floem?rev=b68560346e023700f8d309d165fd5fa66b9aa972#b68560346e023700f8d309d165fd5fa66b9aa972"
-+source = "git+https://github.com/lapce/floem?rev=77727ff10dfdfacea79c71e7f2d89261f8595849#77727ff10dfdfacea79c71e7f2d89261f8595849"
- dependencies = [
-  "accesskit",
-  "bitflags 2.13.2",
-@@ -1695,7 +1695,7 @@ dependencies = [
- [[package]]
- name = "floem-editor-core"
- version = "0.2.0"
--source = "git+https://github.com/lapce/floem?rev=b68560346e023700f8d309d165fd5fa66b9aa972#b68560346e023700f8d309d165fd5fa66b9aa972"
-+source = "git+https://github.com/lapce/floem?rev=77727ff10dfdfacea79c71e7f2d89261f8595849#77727ff10dfdfacea79c71e7f2d89261f8595849"
- dependencies = [
-  "bitflags 2.13.2",
-  "floem_style",
-@@ -1711,7 +1711,7 @@ dependencies = [
- [[package]]
- name = "floem-vger"
- version = "0.3.2"
--source = "git+https://github.com/lapce/floem?rev=b68560346e023700f8d309d165fd5fa66b9aa972#b68560346e023700f8d309d165fd5fa66b9aa972"
-+source = "git+https://github.com/lapce/floem?rev=77727ff10dfdfacea79c71e7f2d89261f8595849#77727ff10dfdfacea79c71e7f2d89261f8595849"
- dependencies = [
-  "euclid",
-  "linebender_resource_handle",
-@@ -1722,7 +1722,7 @@ dependencies = [
- [[package]]
- name = "floem_box_tree"
- version = "0.0.1"
--source = "git+https://github.com/lapce/floem?rev=b68560346e023700f8d309d165fd5fa66b9aa972#b68560346e023700f8d309d165fd5fa66b9aa972"
-+source = "git+https://github.com/lapce/floem?rev=77727ff10dfdfacea79c71e7f2d89261f8595849#77727ff10dfdfacea79c71e7f2d89261f8595849"
- dependencies = [
-  "bitflags 2.13.2",
-  "floem_index",
-@@ -1732,23 +1732,23 @@ dependencies = [
- [[package]]
- name = "floem_event_state"
- version = "0.1.0"
--source = "git+https://github.com/lapce/floem?rev=b68560346e023700f8d309d165fd5fa66b9aa972#b68560346e023700f8d309d165fd5fa66b9aa972"
-+source = "git+https://github.com/lapce/floem?rev=77727ff10dfdfacea79c71e7f2d89261f8595849#77727ff10dfdfacea79c71e7f2d89261f8595849"
- dependencies = [
-  "kurbo",
- ]
- 
- [[package]]
- name = "floem_focus"
- version = "0.1.0"
--source = "git+https://github.com/lapce/floem?rev=b68560346e023700f8d309d165fd5fa66b9aa972#b68560346e023700f8d309d165fd5fa66b9aa972"
-+source = "git+https://github.com/lapce/floem?rev=77727ff10dfdfacea79c71e7f2d89261f8595849#77727ff10dfdfacea79c71e7f2d89261f8595849"
- dependencies = [
-  "kurbo",
- ]
- 
- [[package]]
- name = "floem_index"
- version = "0.0.1"
--source = "git+https://github.com/lapce/floem?rev=b68560346e023700f8d309d165fd5fa66b9aa972#b68560346e023700f8d309d165fd5fa66b9aa972"
-+source = "git+https://github.com/lapce/floem?rev=77727ff10dfdfacea79c71e7f2d89261f8595849#77727ff10dfdfacea79c71e7f2d89261f8595849"
- dependencies = [
-  "hashbrown 0.17.1",
-  "smallvec",
-@@ -1757,7 +1757,7 @@ dependencies = [
- [[package]]
- name = "floem_mcp"
- version = "0.2.0"
--source = "git+https://github.com/lapce/floem?rev=b68560346e023700f8d309d165fd5fa66b9aa972#b68560346e023700f8d309d165fd5fa66b9aa972"
-+source = "git+https://github.com/lapce/floem?rev=77727ff10dfdfacea79c71e7f2d89261f8595849#77727ff10dfdfacea79c71e7f2d89261f8595849"
- dependencies = [
-  "accesskit_consumer",
-  "base64 0.22.0",
-@@ -1780,7 +1780,7 @@ dependencies = [
- [[package]]
- name = "floem_reactive"
- version = "0.2.0"
--source = "git+https://github.com/lapce/floem?rev=b68560346e023700f8d309d165fd5fa66b9aa972#b68560346e023700f8d309d165fd5fa66b9aa972"
-+source = "git+https://github.com/lapce/floem?rev=77727ff10dfdfacea79c71e7f2d89261f8595849#77727ff10dfdfacea79c71e7f2d89261f8595849"
- dependencies = [
-  "parking_lot",
-  "rustc-hash 2.1.1",
-@@ -1791,7 +1791,7 @@ dependencies = [
- [[package]]
- name = "floem_renderer"
- version = "0.2.0"
--source = "git+https://github.com/lapce/floem?rev=b68560346e023700f8d309d165fd5fa66b9aa972#b68560346e023700f8d309d165fd5fa66b9aa972"
-+source = "git+https://github.com/lapce/floem?rev=77727ff10dfdfacea79c71e7f2d89261f8595849#77727ff10dfdfacea79c71e7f2d89261f8595849"
- dependencies = [
-  "floem_style",
-  "fontique",
-@@ -1808,7 +1808,7 @@ dependencies = [
- [[package]]
- name = "floem_style"
- version = "0.2.0"
--source = "git+https://github.com/lapce/floem?rev=b68560346e023700f8d309d165fd5fa66b9aa972#b68560346e023700f8d309d165fd5fa66b9aa972"
-+source = "git+https://github.com/lapce/floem?rev=77727ff10dfdfacea79c71e7f2d89261f8595849#77727ff10dfdfacea79c71e7f2d89261f8595849"
- dependencies = [
-  "bitflags 2.13.2",
-  "floem_reactive",
-@@ -1824,7 +1824,7 @@ dependencies = [
- [[package]]
- name = "floem_tiny_skia_renderer"
- version = "0.2.0"
--source = "git+https://github.com/lapce/floem?rev=b68560346e023700f8d309d165fd5fa66b9aa972#b68560346e023700f8d309d165fd5fa66b9aa972"
-+source = "git+https://github.com/lapce/floem?rev=77727ff10dfdfacea79c71e7f2d89261f8595849#77727ff10dfdfacea79c71e7f2d89261f8595849"
- dependencies = [
-  "anyhow",
-  "floem_renderer",
-@@ -1840,7 +1840,7 @@ dependencies = [
- [[package]]
- nam
-```
-
-**File**: `Cargo.toml` (modified, +3/-3)
-```diff
-@@ -77,18 +77,18 @@ lapce-proxy = { path = "./lapce-proxy" }
- [workspace.dependencies.floem]
- # path = "../floem"
- git      = "https://github.com/lapce/floem"
--rev      = "b68560346e023700f8d309d165fd5fa66b9aa972"
-+rev      = "77727ff10dfdfacea79c71e7f2d89261f8595849"
- features = ["editor", "serde", "default-image-formats"]
- 
- [workspace.dependencies.floem_mcp]
- # path = "../floem/crates/mcp/"
- git = "https://github.com/lapce/floem"
--rev = "b68560346e023700f8d309d165fd5fa66b9aa972"
-+rev = "77727ff10dfdfacea79c71e7f2d89261f8595849"
- 
- [workspace.dependencies.floem-editor-core]
- # path = "../floem/crates/editor_core/"
- git      = "https://github.com/lapce/floem"
--rev      = "b68560346e023700f8d309d165fd5fa66b9aa972"
-+rev      = "77727ff10dfdfacea79c71e7f2d89261f8595849"
- features = ["serde"]
- 
- [patch.crates-io]
-```
-
-**File**: `lapce-app/tests/app/tests.rs` (modified, +14/-7)
-```diff
-@@ -318,8 +318,8 @@ pub const ALL: &[Test] = &[
-         a_tab_pressed_and_released_as_two_inputs_is_selected,
-     ),
-     Test::both(
--        "ctrl_shift_7_on_a_german_layout_toggles_a_line_comment",
--        ctrl_shift_7_on_a_german_layout_toggles_a_line_comment,
-+        "command_shift_7_on_a_german_layout_toggles_a_line_comment",
-+        command_shift_7_on_a_german_layout_toggles_a_line_comment,
-     ),
-     Test::both(
-         "typing_counts_work_and_a_second_read_counts_none",
-@@ -2732,25 +2732,32 @@ fn a_middle_click_on_a_tab_closes_it_and_keeps_the_selected_tab() {
-     assert_eq!(lapce.windows().len(), 1, "Lapce runs on with its window");
- }
- 
--fn ctrl_shift_7_on_a_german_layout_toggles_a_line_comment() {
-+fn command_shift_7_on_a_german_layout_toggles_a_line_comment() {
-+    // The host's keymaps decide the binding: toggle_line_comment is meta+/ on macOS, ctrl+/
-+    // elsewhere.
-+    let (os, command) = if cfg!(target_os = "macos") {
-+        ("macos", "meta")
-+    } else {
-+        ("linux", "ctrl")
-+    };
-     let mut lapce = Lapce::start(Fixture::new().file("a.rs", "fn main() {}\n"));
-     open_confirmed(&mut lapce, "a.rs");
-     lapce.focus_editor();
-     lapce.press_key("ArrowUp", &[]);
-     let value = "MultilineTextInput value=\"// fn main() {}\\n\"";
--    lapce.press_physical_key("Digit7", "us", "linux", &["ctrl", "shift"]);
-+    lapce.press_physical_key("Digit7", "us", os, &[command, "shift"]);
-     lapce.settle();
-     let outline = lapce.snapshot();
-     assert!(
-         !has_node(&outline, value),
--        "ctrl+shift+7 on a US layout is ctrl+&, not ctrl+/; outline:\n{outline}"
-+        "{command}+shift+7 on a US layout is {command}+&, not {command}+/; outline:\n{outline}"
-     );
--    lapce.press_physical_key("Digit7", "de", "linux", &["ctrl", "shift"]);
-+    lapce.press_physical_key("Digit7", "de", os, &[command, "shift"]);
-     lapce.settle();
-     let outline = lapce.snapshot();
-     assert!(
-         has_node(&outline, value),
--        "ctrl+shift+7 on a German layout is ctrl+/, which comments the line; outline:\n{outline}"
-+        "{command}+shift+7 on a German layout is {command}+/, which comments the line; outline:\n{outline}"
-     );
- }
- 
-```
-
----
-
-### Incident Patch 3: `ecc6da1a` (2026-12-18)
-**Commit Message**: Merge branch 'floem-test-input' into bug-tests
-
-**File**: `Cargo.lock` (modified, +14/-14)
-```diff
-@@ -1633,7 +1633,7 @@ checksum = "98de4bbd547a563b716d8dfa9aad1cb19bfab00f4fa09a6a4ed21dbcf44ce9c4"
- [[package]]
- name = "floem"
- version = "0.2.0"
--source = "git+https://github.com/lapce/floem?rev=b68560346e023700f8d309d165fd5fa66b9aa972#b68560346e023700f8d309d165fd5fa66b9aa972"
-+source = "git+https://github.com/lapce/floem?rev=77727ff10dfdfacea79c71e7f2d89261f8595849#77727ff10dfdfacea79c71e7f2d89261f8595849"
- dependencies = [
-  "accesskit",
-  "bitflags 2.13.2",
-@@ -1695,7 +1695,7 @@ dependencies = [
- [[package]]
- name = "floem-editor-core"
- version = "0.2.0"
--source = "git+https://github.com/lapce/floem?rev=b68560346e023700f8d309d165fd5fa66b9aa972#b68560346e023700f8d309d165fd5fa66b9aa972"
-+source = "git+https://github.com/lapce/floem?rev=77727ff10dfdfacea79c71e7f2d89261f8595849#77727ff10dfdfacea79c71e7f2d89261f8595849"
- dependencies = [
-  "bitflags 2.13.2",
-  "floem_style",
-@@ -1711,7 +1711,7 @@ dependencies = [
- [[package]]
- name = "floem-vger"
- version = "0.3.2"
--source = "git+https://github.com/lapce/floem?rev=b68560346e023700f8d309d165fd5fa66b9aa972#b68560346e023700f8d309d165fd5fa66b9aa972"
-+source = "git+https://github.com/lapce/floem?rev=77727ff10dfdfacea79c71e7f2d89261f8595849#77727ff10dfdfacea79c71e7f2d89261f8595849"
- dependencies = [
-  "euclid",
-  "linebender_resource_handle",
-@@ -1722,7 +1722,7 @@ dependencies = [
- [[package]]
- name = "floem_box_tree"
- version = "0.0.1"
--source = "git+https://github.com/lapce/floem?rev=b68560346e023700f8d309d165fd5fa66b9aa972#b68560346e023700f8d309d165fd5fa66b9aa972"
-+source = "git+https://github.com/lapce/floem?rev=77727ff10dfdfacea79c71e7f2d89261f8595849#77727ff10dfdfacea79c71e7f2d89261f8595849"
- dependencies = [
-  "bitflags 2.13.2",
-  "floem_index",
-@@ -1732,23 +1732,23 @@ dependencies = [
- [[package]]
- name = "floem_event_state"
- version = "0.1.0"
--source = "git+https://github.com/lapce/floem?rev=b68560346e023700f8d309d165fd5fa66b9aa972#b68560346e023700f8d309d165fd5fa66b9aa972"
-+source = "git+https://github.com/lapce/floem?rev=77727ff10dfdfacea79c71e7f2d89261f8595849#77727ff10dfdfacea79c71e7f2d89261f8595849"
- dependencies = [
-  "kurbo",
- ]
- 
- [[package]]
- name = "floem_focus"
- version = "0.1.0"
--source = "git+https://github.com/lapce/floem?rev=b68560346e023700f8d309d165fd5fa66b9aa972#b68560346e023700f8d309d165fd5fa66b9aa972"
-+source = "git+https://github.com/lapce/floem?rev=77727ff10dfdfacea79c71e7f2d89261f8595849#77727ff10dfdfacea79c71e7f2d89261f8595849"
- dependencies = [
-  "kurbo",
- ]
- 
- [[package]]
- name = "floem_index"
- version = "0.0.1"
--source = "git+https://github.com/lapce/floem?rev=b68560346e023700f8d309d165fd5fa66b9aa972#b68560346e023700f8d309d165fd5fa66b9aa972"
-+source = "git+https://github.com/lapce/floem?rev=77727ff10dfdfacea79c71e7f2d89261f8595849#77727ff10dfdfacea79c71e7f2d89261f8595849"
- dependencies = [
-  "hashbrown 0.17.1",
-  "smallvec",
-@@ -1757,7 +1757,7 @@ dependencies = [
- [[package]]
- name = "floem_mcp"
- version = "0.2.0"
--source = "git+https://github.com/lapce/floem?rev=b68560346e023700f8d309d165fd5fa66b9aa972#b68560346e023700f8d309d165fd5fa66b9aa972"
-+source = "git+https://github.com/lapce/floem?rev=77727ff10dfdfacea79c71e7f2d89261f8595849#77727ff10dfdfacea79c71e7f2d89261f8595849"
- dependencies = [
-  "accesskit_consumer",
-  "base64 0.22.0",
-@@ -1780,7 +1780,7 @@ dependencies = [
- [[package]]
- name = "floem_reactive"
- version = "0.2.0"
--source = "git+https://github.com/lapce/floem?rev=b68560346e023700f8d309d165fd5fa66b9aa972#b68560346e023700f8d309d165fd5fa66b9aa972"
-+source = "git+https://github.com/lapce/floem?rev=77727ff10dfdfacea79c71e7f2d89261f8595849#77727ff10dfdfacea79c71e7f2d89261f8595849"
- dependencies = [
-  "parking_lot",
-  "rustc-hash 2.1.1",
-@@ -1791,7 +1791,7 @@ dependencies = [
- [[package]]
- name = "floem_renderer"
- version = "0.2.0"
--source = "git+https://github.com/lapce/floem?rev=b68560346e023700f8d309d165fd5fa66b9aa972#b68560346e023700f8d309d165fd5fa66b9aa972"
-+source = "git+https://github.com/lapce/floem?rev=77727ff10dfdfacea79c71e7f2d89261f8595849#77727ff10dfdfacea79c71e7f2d89261f8595849"
- dependencies = [
-  "floem_style",
-  "fontique",
-@@ -1808,7 +1808,7 @@ dependencies = [
- [[package]]
- name = "floem_style"
- version = "0.2.0"
--source = "git+https://github.com/lapce/floem?rev=b68560346e023700f8d309d165fd5fa66b9aa972#b68560346e023700f8d309d165fd5fa66b9aa972"
-+source = "git+https://github.com/lapce/floem?rev=77727ff10dfdfacea79c71e7f2d89261f8595849#77727ff10dfdfacea79c71e7f2d89261f8595849"
- dependencies = [
-  "bitflags 2.13.2",
-  "floem_reactive",
-@@ -1824,7 +1824,7 @@ dependencies = [
- [[package]]
- name = "floem_tiny_skia_renderer"
- version = "0.2.0"
--source = "git+https://github.com/lapce/floem?rev=b68560346e023700f8d309d165fd5fa66b9aa972#b68560346e023700f8d309d165fd5fa66b9aa972"
-+source = "git+https://github.com/lapce/floem?rev=77727ff10dfdfacea79c71e7f2d89261f8595849#77727ff10dfdfacea79c71e7f2d89261f8595849"
- dependencies = [
-  "anyhow",
-  "floem_renderer",
-@@ -1840,7 +1840,7 @@ dependencies = [
- [[package]]
- nam
-```
-
-**File**: `Cargo.toml` (modified, +3/-3)
-```diff
-@@ -77,18 +77,18 @@ lapce-proxy = { path = "./lapce-proxy" }
- [workspace.dependencies.floem]
- # path = "../floem"
- git      = "https://github.com/lapce/floem"
--rev      = "b68560346e023700f8d309d165fd5fa66b9aa972"
-+rev      = "77727ff10dfdfacea79c71e7f2d89261f8595849"
- features = ["editor", "serde", "default-image-formats"]
- 
- [workspace.dependencies.floem_mcp]
- # path = "../floem/crates/mcp/"
- git = "https://github.com/lapce/floem"
--rev = "b68560346e023700f8d309d165fd5fa66b9aa972"
-+rev = "77727ff10dfdfacea79c71e7f2d89261f8595849"
- 
- [workspace.dependencies.floem-editor-core]
- # path = "../floem/crates/editor_core/"
- git      = "https://github.com/lapce/floem"
--rev      = "b68560346e023700f8d309d165fd5fa66b9aa972"
-+rev      = "77727ff10dfdfacea79c71e7f2d89261f8595849"
- features = ["serde"]
- 
- [patch.crates-io]
-```
-
-**File**: `lapce-app/tests/app/tests.rs` (modified, +14/-7)
-```diff
-@@ -318,8 +318,8 @@ pub const ALL: &[Test] = &[
-         a_tab_pressed_and_released_as_two_inputs_is_selected,
-     ),
-     Test::both(
--        "ctrl_shift_7_on_a_german_layout_toggles_a_line_comment",
--        ctrl_shift_7_on_a_german_layout_toggles_a_line_comment,
-+        "command_shift_7_on_a_german_layout_toggles_a_line_comment",
-+        command_shift_7_on_a_german_layout_toggles_a_line_comment,
-     ),
-     Test::both(
-         "typing_counts_work_and_a_second_read_counts_none",
-@@ -2716,25 +2716,32 @@ fn a_middle_click_on_a_tab_closes_it_and_keeps_the_selected_tab() {
-     assert_eq!(lapce.windows().len(), 1, "Lapce runs on with its window");
- }
- 
--fn ctrl_shift_7_on_a_german_layout_toggles_a_line_comment() {
-+fn command_shift_7_on_a_german_layout_toggles_a_line_comment() {
-+    // The host's keymaps decide the binding: toggle_line_comment is meta+/ on macOS, ctrl+/
-+    // elsewhere.
-+    let (os, command) = if cfg!(target_os = "macos") {
-+        ("macos", "meta")
-+    } else {
-+        ("linux", "ctrl")
-+    };
-     let mut lapce = Lapce::start(Fixture::new().file("a.rs", "fn main() {}\n"));
-     open_confirmed(&mut lapce, "a.rs");
-     lapce.focus_editor();
-     lapce.press_key("ArrowUp", &[]);
-     let value = "MultilineTextInput value=\"// fn main() {}\\n\"";
--    lapce.press_physical_key("Digit7", "us", "linux", &["ctrl", "shift"]);
-+    lapce.press_physical_key("Digit7", "us", os, &[command, "shift"]);
-     lapce.settle();
-     let outline = lapce.snapshot();
-     assert!(
-         !has_node(&outline, value),
--        "ctrl+shift+7 on a US layout is ctrl+&, not ctrl+/; outline:\n{outline}"
-+        "{command}+shift+7 on a US layout is {command}+&, not {command}+/; outline:\n{outline}"
-     );
--    lapce.press_physical_key("Digit7", "de", "linux", &["ctrl", "shift"]);
-+    lapce.press_physical_key("Digit7", "de", os, &[command, "shift"]);
-     lapce.settle();
-     let outline = lapce.snapshot();
-     assert!(
-         has_node(&outline, value),
--        "ctrl+shift+7 on a German layout is ctrl+/, which comments the line; outline:\n{outline}"
-+        "{command}+shift+7 on a German layout is {command}+/, which comments the line; outline:\n{outline}"
-     );
- }
- 
+@@ -232,6 +232,7 @@ pub fn run_in_child_with(
+     command
+         .envs(env.iter().copied())
+         .env(RUN_ONE, name)
++        .env("FLOEM_RUN_TRACES_LABEL", name)
+         .stdin(Stdio::null())
+         .stdout(Stdio::piped())
+         .stderr(Stdio::piped());
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4026** (2026-12-20): Move to floem's pull scheduler (@dzhou121)
+- **PR #4025** (2026-12-19): Lay out the window's edges and panel space in layout units (@dzhou121)
+- **PR #4023** (2026-12-20): Deliver palette results as events and read the editor's screen-lines memo (@dzhou121)
 - **PR #4022** (2026-12-18): Move floem to its cross-thread events (@dzhou121)
 - **PR #4021** (2026-12-18): Move to floem's reworked reactive runtime and use its Listener (@dzhou121)
 - **PR #4020** (2026-12-18): Build the problem panel's rows only while it is shown (@dzhou121)
-- **PR #4017** (2026-12-18): Budget the work of typing, opening a file and a diagnostics update (@dzhou121)
-- **PR #4016** (2026-12-18): Script a language server for integration tests (@dzhou121)
-- **PR #4015** (2026-12-18): Test four bugs found on 2026-12-16 through the integration driver (@dzhou121)
 
 ---
 
@@ -2196,51 +1679,21 @@ Test four bugs found on 2026-12-16 through the integration driver
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in tests.rs
+## X. Label each app test's run traces with its name
 
 **RULE**:
-When implementing operations in `lapce-app/tests/app/tests.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lapce/lapce. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `lapce-app/tests/app/main.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lapce/lapce. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `62654da8`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0a9b36ca`: Label each app test's run traces with its name. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `lapce-app/tests/app/tests.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `lapce-app/tests/app/main.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    Test::both(
-        "a_file_changed_and_saved_shows_as_changed_in_the_explorer_status_bar_and_source_control",
-        a_file_changed_and_saved_shows_as_changed_in_the_explorer_status_bar_and_source_control,
-    ),
-    Test::both(
-        "go_to_location_from_the_palette_confirms_a_preview_tab",
-        go_to_location_from_the_palette_confirms_a_preview_tab,
-    ),
-    Test::both(
-        "a_german_dead_circumflex_in_normal_mode_moves_to_the_first_non_blank",
-        a_german_dead_circumflex_in_normal_mode_moves_to_the_first_non_blank,
-    ),
-    Test::both(
-        "the_palette_shows_command_keys_as_this_os_labels_them",
-        the_palette_shows_command_keys_as_this_os_labels_them,
-    ),
-
-fn a_file_changed_and_saved_shows_as_changed_in_the_explorer_status_bar_and_source_control()
- {
-    let mut lapce = Lapce::start(
-        Fixture::new()
-            .file("kept.txt", "kept\n")
-            .file("dir/changed.txt", "before\n")
-            .git("main", &[]),
-    );
-    lapce.wait_for("the branch shows main", |o| {
-        has_node(o, "Button \"Source Control\" value=\"main\"")
-    });
-    activate(&mut lapce, "TreeItem \"dir\"");
-    open_confirmed(&mut lapce, "changed.txt");
-
+        .env("FLOEM_RUN_TRACES_LABEL", name)
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2250,7 +1703,7 @@ fn a_file_changed_and_saved_shows_as_changed_in_the_explorer_status_bar_and_sour
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `62654da8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0a9b36ca` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-21T06:56:59.064Z",
+  "last_updated": "2026-12-21T07:16:43.072Z",
   "total_verified_learnings": 9377,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39078,
+  "total_items": 39087,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -226259,8 +226259,8 @@
       "slug": "pingcap-tidb",
       "platform": "github",
       "source_url": "https://github.com/pingcap/tidb",
-      "source_version": "41476dd4",
-      "content_hash": "3b37b96197f9600ed2cf690ec97e50b4e3601c1575d17acb2f3bfba9da2e64c9",
+      "source_version": "9fcb9b88",
+      "content_hash": "779929f478a1a61380db4716a9c663287152dea704dfb6508aa74b1352375167",
       "dossier_path": "07_PROJECT_LEARNING/pingcap-tidb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/pingcap-tidb-learnings.md",
       "promoted_rules": [
@@ -226423,6 +226423,11 @@
           "number": 15080,
           "title": "statistics, dxf: run auto-analyze statements as DXF tasks",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15242,
+          "title": "avoid the sort for reversed expressions over a nullable column",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -226430,7 +226435,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T02:56:09.633Z",
+      "verified_at": "2026-12-21T07:16:26.098Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226472,10 +226477,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pingcap-tidb-content-information-intelligence-pingcap-tidb-core-invariants.md",
       "title": "Content & Information Intelligence: pingcap/tidb Core Invariants",
       "repository": "pingcap/tidb",
-      "source_version": "41476dd4",
-      "content_hash": "72561ee300d1259bfb48fb67735cd6077a230bc118c087376a9ac951d475f617",
+      "source_version": "9fcb9b88",
+      "content_hash": "944d20906329065a0ca2fe9909f49efc34c8c1d3f1e6f943bcc5c54d6c831c7a",
       "domain_letter": "I",
-      "persisted_at": "2026-12-20T02:56:10.740Z"
+      "persisted_at": "2026-12-21T07:16:27.274Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pingcap-tidb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pingcap-tidb",
@@ -226484,10 +226489,10 @@
       "relative_path": "08_VERIFICATION/pingcap-tidb-verification-protocol-empirical-defect-shield-for-pingcap-tidb.md",
       "title": "Verification Protocol: Empirical Defect Shield for pingcap/tidb",
       "repository": "pingcap/tidb",
-      "source_version": "41476dd4",
-      "content_hash": "9d0e3da686d6beda001f614068ea5b3da4cff04da9c347db34de7f52cfb0d1ae",
+      "source_version": "9fcb9b88",
+      "content_hash": "6d7beca8f53c01c9d5dc1bb80f74bcdcdb5d6e6f5a30fe3e0def19397c999db8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T02:56:11.152Z"
+      "persisted_at": "2026-12-21T07:16:27.634Z"
     },
     "rule-8415": {
       "learning_id": "rule-8415",
@@ -226559,9 +226564,9 @@
       "title": "Content & Information Intelligence: pingcap-tidb-learnings Core Invariants",
       "repository": "pingcap-tidb-learnings",
       "source_version": "HEAD",
-      "content_hash": "ab7e50a36aad7fc2a9d46d16416987a9345a846441256bc5a92fe3660cc3bfa0",
+      "content_hash": "345917823757c1b69f6ac6663e40a3651da4254ee3cc80ab8ef5cb32c3a14d74",
       "domain_letter": "I",
-      "persisted_at": "2026-12-20T02:56:16.217Z"
+      "persisted_at": "2026-12-21T07:16:42.783Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pingcap-tidb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pingcap-tidb-learnings",
@@ -226571,9 +226576,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for pingcap-tidb-learnings",
       "repository": "pingcap-tidb-learnings",
       "source_version": "HEAD",
-      "content_hash": "c4c09bc3a6b3d3a315410824a64484754e018c75749f3fffde4c04a68fd92b20",
+      "content_hash": "b62bd92045c3c63d161fc1f6dc0f6bbdc508a12f76a2e5c9d8009b4224c8fbeb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T02:56:16.481Z"
+      "persisted_at": "2026-12-21T07:16:43.072Z"
     },
     "candidate_directive-deps-bump-lock-file": {
       "item_id": "candidate_directive-deps-bump-lock-file",
@@ -238476,8 +238481,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "9747a7f7",
-      "content_hash": "9dac0651260534b27caa3cd810fc2973f6638afa409c87b4f257c2839e14f36a",
+      "source_version": "7cac1397",
+      "content_hash": "8dbc77c13527f3244015f40179b96421e1570cd36f371e1d2d6e26d95ac3f0db",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -239255,6 +239260,11 @@
           "number": 15181,
           "title": "Draft NUC 244 C# Interpolated Strings",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15243,
+          "title": "Draft NUC 245 Uniqueness Quantifiers",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -239262,7 +239272,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T22:35:11.457Z",
+      "verified_at": "2026-12-21T07:16:33.476Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239316,10 +239326,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "9747a7f7",
-      "content_hash": "c333e4b67a4e7fe664c4319817bb51fc8c4274dd7dc8d53a0ce3ee1b4bc0c732",
+      "source_version": "7cac1397",
+      "content_hash": "e3c47a33557ce36d1a539c6f37149971ca5df661bbf1dc20a1cc3b0d8ca8477b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T22:35:13.758Z"
+      "persisted_at": "2026-12-21T07:16:35.178Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -241500,10 +241510,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "9747a7f7",
-      "content_hash": "de0cabe3d175cf096e4b4d6d4a4c1d529e12fab2d0ad87d2dc69a49876a84f5a",
+      "source_version": "7cac1397",
+      "content_hash": "837dae7bb0a457fc9f5cb61d7b7c79d3a58c1562d3ac9783ea4ef0eca5e9422c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T22:35:12.817Z"
+      "persisted_at": "2026-12-21T07:16:34.614Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -263401,8 +263411,8 @@
       "slug": "thaw-app-thaw",
       "platform": "github",
       "source_url": "https://github.com/thaw-app/Thaw",
-      "source_version": "04feb3a4",
-      "content_hash": "9750e72010cfcc2693cbf93d2e7a3e5e689884190278456abddb32b5d9648db5",
+      "source_version": "3833004d",
+      "content_hash": "f7b377417aa93b166df216b6328a1d08f5867ecb8c164a7fba658d752959923c",
       "dossier_path": "07_PROJECT_LEARNING/thaw-app-thaw-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/thaw-app-thaw-learnings.md",
       "promoted_rules": [
@@ -263477,7 +263487,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T20:53:11.902Z",
+      "verified_at": "2026-12-21T07:16:22.121Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -263531,10 +263541,10 @@
       "relative_path": "08_VERIFICATION/thaw-app-thaw-verification-protocol-empirical-defect-shield-for-thaw-app-thaw.md",
       "title": "Verification Protocol: Empirical Defect Shield for thaw-app/Thaw",
       "repository": "thaw-app/Thaw",
-      "source_version": "63897bf6",
-      "content_hash": "fa855e417cbac053a1b4b8439f6f0100042ec5253971d6ced67fe2e8676dfe04",
+      "source_version": "3833004d",
+      "content_hash": "e598faa8e52e8c5d4732157e90b791f6f4b4da63b189da059e4e08ae8dde1d52",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T12:41:51.912Z"
+      "persisted_at": "2026-12-21T07:16:23.676Z"
     },
     "learn-github-open-policy-agent-gatekeeper": {
       "learning_id": "learn-github-open-policy-agent-gatekeeper",
@@ -263757,9 +263767,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for thaw-app-thaw-learnings",
       "repository": "thaw-app-thaw-learnings",
       "source_version": "HEAD",
-      "content_hash": "f5ea4fd27ae9d25d86faed84576b83c1b0723530e46b03648aa28c900cf1955e",
+      "content_hash": "cbb4b39cd79ca438a36e4198cb9bf70b141831dcb11621771e8e795095528bb4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T20:53:29.935Z"
+      "persisted_at": "2026-12-21T07:16:41.256Z"
     },
     "domain_intelligence-quality-verification-intelligence-open-policy-agent-gatekeeper-learnings-core-in": {
       "item_id": "domain_intelligence-quality-verification-intelligence-open-policy-agent-gatekeeper-learnings-core-in",
@@ -321116,10 +321126,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-thaw-app-thaw-architecture-intelligence-thaw-app-thaw-core-invariants.md",
       "title": "Architecture Intelligence: thaw-app/Thaw Core Invariants",
       "repository": "thaw-app/Thaw",
-      "source_version": "04feb3a4",
-      "content_hash": "40e22eaecc17dde73bcc9162e90f3dac359e66f9fec3a188d4e862ef0cb04206",
+      "source_version": "3833004d",
+      "content_hash": "48d72a23cef54d2980ae9fbf6c4e13fc5cbc5a7ce987a0b45448370ea84afd5e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T20:53:13.370Z"
+      "persisted_at": "2026-12-21T07:16:23.371Z"
     },
     "rule-9402": {
       "learning_id": "rule-9402",
@@ -321205,9 +321215,9 @@
       "title": "Architecture Intelligence: thaw-app-thaw-learnings Core Invariants",
       "repository": "thaw-app-thaw-learnings",
       "source_version": "HEAD",
-      "content_hash": "05180e220c8063d0db857f615b37f34a6efd60ecf8821bb0d5b48f1a2b944d69",
+      "content_hash": "333d19edf4be677d5b41af28e67baa98cd9caa803abe21570fe60112fabd7c3f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T20:53:29.522Z"
+      "persisted_at": "2026-12-21T07:16:40.962Z"
     },
     "candidate_directive-pyflakes-fix-false-negative-when-a-name-is-assigned-more-than-once-f823": {
       "item_id": "candidate_directive-pyflakes-fix-false-negative-when-a-name-is-assigned-more-than-once-f823",
@@ -322964,8 +322974,8 @@
       "slug": "lapce-lapce",
       "platform": "github",
       "source_url": "https://github.com/lapce/lapce",
-      "source_version": "49d03a9e",
-      "content_hash": "5fb81d887b088cbce48f77d9a87df6401f2be18bf0bbd021c75dfbe9cbcc89c3",
+      "source_version": "dd3e554e",
+      "content_hash": "eb044d9c9e0d4dbd4fc63fe934ffc4763c44a78dcf3b766c0706eeceb84819d3",
       "dossier_path": "07_PROJECT_LEARNING/lapce-lapce-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/lapce-lapce-learnings.md",
       "promoted_rules": [
@@ -323003,6 +323013,11 @@
           "number": 14685,
           "title": "Build the window backend's diagnostics check",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15241,
+          "title": "Label each app test's run traces with its name",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -323010,7 +323025,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T15:13:52.774Z",
+      "verified_at": "2026-12-21T07:16:17.709Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -323064,10 +323079,10 @@
       "relative_path": "08_VERIFICATION/lapce-lapce-verification-protocol-empirical-defect-shield-for-lapce-lapce.md",
       "title": "Verification Protocol: Empirical Defect Shield for lapce/lapce",
       "repository": "lapce/lapce",
-      "source_version": "49d03a9e",
-      "content_hash": "889c932e4845a5f2c21398b62d328e04486e3ba2185040ad690d74ea6176d548",
+      "source_version": "dd3e554e",
+      "content_hash": "7cd6179f25e5ef6e76eb42d401375e0f897058271e9d82bd030c5d65930bcfbf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T15:13:54.658Z"
+      "persisted_at": "2026-12-21T07:16:19.203Z"
     },
     "rule-9447": {
       "learning_id": "rule-9447",
@@ -323153,9 +323168,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for lapce-lapce-learnings",
       "repository": "lapce-lapce-learnings",
       "source_version": "HEAD",
-      "content_hash": "d00b40d21d8448faf39fae0d2a3487f4878e3d21e4d320d6e34d826760f4fb98",
+      "content_hash": "c8748c0f681d151694681fdda1ccee657fb2f7f5a9535b05399bbc7fd70b1dd5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T15:14:08.254Z"
+      "persisted_at": "2026-12-21T07:16:39.407Z"
     },
     "candidate_directive-scheduler-add-listpeers-and-paginate-listpeers-and-listhosts": {
       "item_id": "candidate_directive-scheduler-add-listpeers-and-paginate-listpeers-and-listhosts",
@@ -372586,10 +372601,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "9747a7f7",
-      "content_hash": "aa437cdeb38d325f1c7e3bceb9f6885950fe97646a537b68cd986986f49073f6",
+      "source_version": "7cac1397",
+      "content_hash": "8a758d91940b58e3955ce0ffb6a4dcf3d37f57593987b19714ab38bd0f32e9dc",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T22:35:13.314Z"
+      "persisted_at": "2026-12-21T07:16:34.915Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -528392,10 +528407,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-lapce-lapce-quality-verification-intelligence-lapce-lapce-core-invariants.md",
       "title": "Quality & Verification Intelligence: lapce/lapce Core Invariants",
       "repository": "lapce/lapce",
-      "source_version": "49d03a9e",
-      "content_hash": "553509095069988a74bd41bdcaac0644491e9b4840205b56d9e02a26755eedd0",
+      "source_version": "dd3e554e",
+      "content_hash": "8320448e80138daf6ea687143d8e0c4f249e6915176a55a3d316898c140fe2a8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T15:13:54.237Z"
+      "persisted_at": "2026-12-21T07:16:18.869Z"
     },
     "rule-14686": {
       "learning_id": "rule-14686",
@@ -528535,9 +528550,9 @@
       "title": "Quality & Verification Intelligence: lapce-lapce-learnings Core Invariants",
       "repository": "lapce-lapce-learnings",
       "source_version": "HEAD",
-      "content_hash": "c02606d3f9d5d7d6018abd387520d6a71aa6b912f12c43d5777a397c01604f7b",
+      "content_hash": "146bba6a6a998728095fc406ec313a88f4161912a750189d2a0a2f34ba2fc874",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T15:14:07.869Z"
+      "persisted_at": "2026-12-21T07:16:39.113Z"
     },
     "candidate_directive-group-constrained-sigmoid-moe-routing-with-fp32-normalization": {
       "item_id": "candidate_directive-group-constrained-sigmoid-moe-routing-with-fp32-normalization",
@@ -548928,6 +548943,120 @@
       "content_hash": "8ae8426dc53b932dafa8900926372a188d295c69681b51ebc8dc3a760b9fae92",
       "domain_letter": "B",
       "persisted_at": "2026-12-21T06:56:54.868Z"
+    },
+    "rule-15241": {
+      "learning_id": "rule-15241",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15241,
+      "title": "Label each app test's run traces with its name",
+      "source_url": "https://github.com/lapce/lapce",
+      "source_version": "dd3e554e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T07:16:17.709Z"
+    },
+    "candidate_directive-label-each-app-test-s-run-traces-with-its-name": {
+      "item_id": "candidate_directive-label-each-app-test-s-run-traces-with-its-name",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YV3T-label-each-app-test-s-run-traces-with-its-name.md",
+      "title": "Label each app test's run traces with its name",
+      "repository": "lapce-lapce-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1763488968c51b3fa22339abd7067bcf61a7383be01ee9e946cb86d1ace0de11",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-21T07:16:38.778Z"
+    },
+    "candidate_directive-re-hide-after-a-reveal-drop-a-duplicate-thaw-bar-icon-fix-a-crash": {
+      "item_id": "candidate_directive-re-hide-after-a-reveal-drop-a-duplicate-thaw-bar-icon-fix-a-crash",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YIYC-re-hide-after-a-reveal-drop-a-duplicate-thaw-bar-icon-fix-a-crash.md",
+      "title": "re-hide after a reveal, drop a duplicate Thaw Bar icon, fix a crash",
+      "repository": "thaw-app/Thaw",
+      "source_version": "3833004d",
+      "content_hash": "94e93cc5f63ed7e528f5e1de1046177848144cef0088aff80164f955be6897ba",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-21T07:16:23.030Z"
+    },
+    "rule-15242": {
+      "learning_id": "rule-15242",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15242,
+      "title": "avoid the sort for reversed expressions over a nullable column",
+      "source_url": "https://github.com/pingcap/tidb",
+      "source_version": "9fcb9b88",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T07:16:26.098Z"
+    },
+    "candidate_directive-avoid-the-sort-for-reversed-expressions-over-a-nullable-column": {
+      "item_id": "candidate_directive-avoid-the-sort-for-reversed-expressions-over-a-nullable-column",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YLY1-avoid-the-sort-for-reversed-expressions-over-a-nullable-column.md",
+      "title": "avoid the sort for reversed expressions over a nullable column",
+      "repository": "pingcap/tidb",
+      "source_version": "9fcb9b88",
+      "content_hash": "8425904e541811a0f4bb544832d89fd3e91d8caa96e55bbad82a83f5f31061fe",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-21T07:16:26.906Z"
+    },
+    "rule-15243": {
+      "learning_id": "rule-15243",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15243,
+      "title": "Draft NUC 245 Uniqueness Quantifiers",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "7cac1397",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T07:16:33.476Z"
+    },
+    "candidate_directive-draft-nuc-245-uniqueness-quantifiers": {
+      "item_id": "candidate_directive-draft-nuc-245-uniqueness-quantifiers",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YRMU-draft-nuc-245-uniqueness-quantifiers.md",
+      "title": "Draft NUC 245 Uniqueness Quantifiers",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "7cac1397",
+      "content_hash": "a30d39f27de498aa052578cbe6dc9348be5018f16430769f5463120fff504e0e",
+      "domain_letter": "E",
+      "persisted_at": "2026-12-21T07:16:34.279Z"
+    },
+    "candidate_directive-menubar-re-hide-after-a-reveal-drop-a-duplicate-thaw-bar-icon-fix-a-crash": {
+      "item_id": "candidate_directive-menubar-re-hide-after-a-reveal-drop-a-duplicate-thaw-bar-icon-fix-a-crash",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YWJ8-menubar-re-hide-after-a-reveal-drop-a-duplicate-thaw-bar-icon-fix-a-crash.md",
+      "title": "menubar): re-hide after a reveal, drop a duplicate Thaw Bar icon, fix a crash",
+      "repository": "thaw-app-thaw-learnings",
+      "source_version": "HEAD",
+      "content_hash": "df48f1aee70a3fd65dad6662b53293f2816e31c1225b054e8eecd9c175ba17c0",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-21T07:16:40.629Z"
+    },
+    "candidate_directive-planner-avoid-the-sort-for-reversed-expressions-over-a-nullable-column": {
+      "item_id": "candidate_directive-planner-avoid-the-sort-for-reversed-expressions-over-a-nullable-column",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YXXX-planner-avoid-the-sort-for-reversed-expressions-over-a-nullable-column.md",
+      "title": "planner: avoid the sort for reversed expressions over a nullable column",
+      "repository": "pingcap-tidb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9da836c41bc4a96d3058584240b7005cf4a163dcc1d38f993979ca0ade391b36",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-21T07:16:42.454Z"
     }
   },
   "ai-builder-brain": {

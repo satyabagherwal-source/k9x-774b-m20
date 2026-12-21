@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-21T06:56:59.064Z",
+  "last_updated": "2026-12-21T07:16:42.783Z",
   "total_records": 4555,
   "domains": {
     "A": {
@@ -14603,8 +14603,8 @@
       "title": "Content & Information Intelligence: pingcap/tidb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pingcap-tidb-content-information-intelligence-pingcap-tidb-core-invariants.md",
       "repository": "pingcap/tidb",
-      "content_hash": "72561ee300d1259bfb48fb67735cd6077a230bc118c087376a9ac951d475f617",
-      "created_at": "2026-12-20T02:56:10.740Z"
+      "content_hash": "944d20906329065a0ca2fe9909f49efc34c8c1d3f1e6f943bcc5c54d6c831c7a",
+      "created_at": "2026-12-21T07:16:27.274Z"
     },
     "domain_intelligence-architecture-intelligence-dathere-qsv-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dathere-qsv-core-invariants",
@@ -14672,8 +14672,8 @@
       "title": "Content & Information Intelligence: pingcap-tidb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pingcap-tidb-learnings-content-information-intelligence-pingcap-tidb-learnings-c.md",
       "repository": "pingcap-tidb-learnings",
-      "content_hash": "ab7e50a36aad7fc2a9d46d16416987a9345a846441256bc5a92fe3660cc3bfa0",
-      "created_at": "2026-12-20T02:56:16.217Z"
+      "content_hash": "345917823757c1b69f6ac6663e40a3651da4254ee3cc80ab8ef5cb32c3a14d74",
+      "created_at": "2026-12-21T07:16:42.783Z"
     },
     "domain_intelligence-architecture-intelligence-dathere-qsv-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dathere-qsv-learnings-core-invariants",
@@ -18318,8 +18318,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "de0cabe3d175cf096e4b4d6d4a4c1d529e12fab2d0ad87d2dc69a49876a84f5a",
-      "created_at": "2026-12-20T22:35:12.817Z"
+      "content_hash": "837dae7bb0a457fc9f5cb61d7b7c79d3a58c1562d3ac9783ea4ef0eca5e9422c",
+      "created_at": "2026-12-21T07:16:34.614Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -35958,8 +35958,8 @@
       "title": "Architecture Intelligence: thaw-app/Thaw Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-thaw-app-thaw-architecture-intelligence-thaw-app-thaw-core-invariants.md",
       "repository": "thaw-app/Thaw",
-      "content_hash": "40e22eaecc17dde73bcc9162e90f3dac359e66f9fec3a188d4e862ef0cb04206",
-      "created_at": "2026-12-17T20:53:13.370Z"
+      "content_hash": "48d72a23cef54d2980ae9fbf6c4e13fc5cbc5a7ce987a0b45448370ea84afd5e",
+      "created_at": "2026-12-21T07:16:23.371Z"
     },
     "domain_intelligence-quality-verification-intelligence-chaos-mesh-chaos-mesh-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-chaos-mesh-chaos-mesh-core-invariants",
@@ -36060,8 +36060,8 @@
       "title": "Architecture Intelligence: thaw-app-thaw-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-thaw-app-thaw-learnings-architecture-intelligence-thaw-app-thaw-learnings-core-i.md",
       "repository": "thaw-app-thaw-learnings",
-      "content_hash": "05180e220c8063d0db857f615b37f34a6efd60ecf8821bb0d5b48f1a2b944d69",
-      "created_at": "2026-12-17T20:53:29.522Z"
+      "content_hash": "333d19edf4be677d5b41af28e67baa98cd9caa803abe21570fe60112fabd7c3f",
+      "created_at": "2026-12-21T07:16:40.962Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liquidai-lfm2-5-24b-a2b-gguf-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liquidai-lfm2-5-24b-a2b-gguf-core-invariants",
@@ -77671,8 +77671,8 @@
       "title": "Quality & Verification Intelligence: lapce/lapce Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-lapce-lapce-quality-verification-intelligence-lapce-lapce-core-invariants.md",
       "repository": "lapce/lapce",
-      "content_hash": "553509095069988a74bd41bdcaac0644491e9b4840205b56d9e02a26755eedd0",
-      "created_at": "2026-12-19T15:13:54.237Z"
+      "content_hash": "8320448e80138daf6ea687143d8e0c4f249e6915176a55a3d316898c140fe2a8",
+      "created_at": "2026-12-21T07:16:18.869Z"
     },
     "domain_intelligence-quality-verification-intelligence-dragonflydb-dragonfly-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-dragonflydb-dragonfly-core-invariants",
@@ -77698,8 +77698,8 @@
       "title": "Quality & Verification Intelligence: lapce-lapce-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-lapce-lapce-learnings-quality-verification-intelligence-lapce-lapce-learnings-co.md",
       "repository": "lapce-lapce-learnings",
-      "content_hash": "c02606d3f9d5d7d6018abd387520d6a71aa6b912f12c43d5777a397c01604f7b",
-      "created_at": "2026-12-19T15:14:07.869Z"
+      "content_hash": "146bba6a6a998728095fc406ec313a88f4161912a750189d2a0a2f34ba2fc874",
+      "created_at": "2026-12-21T07:16:39.113Z"
     },
     "DOM-F-B2512E73": {
       "record_id": "DOM-F-B2512E73",

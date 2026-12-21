@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-20T02:56:15.735Z",
+  "timestamp": "2026-12-21T07:16:42.262Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-pingcap-tidb-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [pingcap-tidb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-20T02:56:15.735Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-21T07:16:42.262Z`  
 > **Learning ID**: `LEARN-EVO-pingcap-tidb-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/pingcap-tidb-learnings.md`  
 > **Source**: github ([https://github.com/pingcap/tidb](https://github.com/pingcap/tidb))  
-> **Source Version**: `41476dd4`  
+> **Source Version**: `9fcb9b88`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-20T02:56:08.479Z  
+> **Timestamp**: 2026-12-21T07:16:24.771Z  
 > **Learning ID**: `learn-github-pingcap-tidb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pingcap-tidb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pingcap/tidb](https://github.com/pingcap/tidb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T02:56:08.474Z  
+> **Harvest Timestamp**: 2026-12-21T07:16:24.766Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: TiDB is built for agentic workloads that grow unpredictably, with ACID guarantees and native support for transactions, analytics, and vector search. No data silos. No noisy neighbors. No infrastructure ceiling.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40845 stars
+- **Stars / Engagement**: 40847 stars
 
 ---
 
@@ -1951,11 +1951,11 @@ func SearchPlacementRule(tableID int64, placementRules []pdtypes.Rule, role pdty
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #74999** (2026-12-19): **planner: nested IN query fails to resolve _tidb_rowid with Index Merge enabled on v8.5.9**
-  *Symptoms*: ## Bug Report  On v8.5.9, a nested `IN` query against an integer clustered-primary-key table fails with Error 1105 when Index Merge is enabled. `EXPLAIN` itself also fails. Disabling Index Merge in the same session makes both planning and execution succeed.  Possibly related to #71480 and #66298. #71480 contains the earlier `tab2` SQL seen in our SQLLogicTest run; this report supplies another reproducible nested-subquery case and confirms the symptom on the v8.5.9 build below. The exact common root cause has not been confirmed.  ### 1. Minimal reproduce step (Required)  The following self-contained reproduction was extracted from SQLLogicTest `test/index/commute/10/slt_good_10.test:23295`. It retains the original table setup and ten rows; it has not been reduced to a minimal SQL expression. Use a fresh database name if the database already exists.  ```sql CREATE DATABASE codex_sqllogic_20261219_8286322; USE codex_sqllogic_20261219_8286322; SET SESSION tidb_enable_clustered_index = ON; SET SESSION tidb_enable_index_merge = ON; CREATE TABLE tab0(pk INTEGER PRIMARY KEY, col0 INTEGER, col1 FLOAT, col2 TEXT, col3 INTEGER, col4 FLOAT, col5 TEXT); INSERT INTO tab0 VALUES(0,70,18.57,'adbci',21,67.60,'zlhlo'); INSERT INTO tab0 VALUES(1,51,91.5,'hcebu',64,78.39,'dorps'); INSERT INTO tab0 VALUES(2,46,75.3,'afket',40,77.42,'mxobb'); INSERT INTO tab0 VALUES(3,19,96.26,'jydjf',84,79.81,'czfbr'); INSERT INTO tab0 VALUES(4,65,87.35,'yfiwm',41,56.78,'qnama'); INSERT INTO tab0 VALUES(5,72,95.3
+- **Issue #75008** (2026-12-21): **planner: keep the handle column for ordered IndexMerge with root filters**
+  *Symptoms*: ### What problem does this PR solve?  Issue Number: close #75007  Problem Summary:  A query that uses an ordered union IndexMerge fails with `Can't find column ..._tidb_rowid in schema` when one of its table filters can't be pushed to TiKV.  `BuildIndexMergeTableScan` returned early when it found such a filter. The return came before the code that adds the handle column to the table scan, which an ordered IndexMerge needs.  ### What changed and how does it work?  `BuildIndexMergeTableScan` no longer returns early. It adds the handle column as it does for other ordered IndexMerge plans, and returns the unpushed filters at the end. The caller already evaluates those filters in a root Selection above the reader, and the Projection that drops the extra handle column sits below that Selection.  This also unblocks #74931, whose `mysql-test` run hits this bug in `index_merge_sqlgen_exprs_orandor_1_no_out_trans`.  ### Check List  Tests <!-- At least one of them must be included. -->  - [ ] Unit test - [x] Integration test - [x] Manual test (add detailed scripts or steps below) - [ ] No need to test   > - [ ] I checked and no code files have been changed.   > <!-- Or your custom  "No need to test" reasons -->  The new case in `tests/integrationtest/t/planner/core/indexmerge_path.test` fails without the fix with the `_tidb_rowid` error and passes with it. Manual test: the statements in #75007 return an empty result on this branch.  Side effects  - [ ] Performance regression: Consumes m
 
-- **Issue #74998** (2026-12-19): **executor: root Sort panics when reordering FTS scores from a derived table with LIMIT**
-  *Symptoms*: ## Bug Report  ### 1. Minimal reproduce step (Required)  On a Next Generation cluster with Columnar FTS enabled, run the following in an empty test database. The inner TopN succeeds by itself. Sorting its projected score again in TiDB triggers a recovered panic.  ```sql USE test; CREATE TABLE fts_sort (id INT PRIMARY KEY, body TEXT, FULLTEXT INDEX ft(body)); INSERT INTO fts_sort VALUES (1,'needle needle'),(2,'needle filler'); ALTER TABLE fts_sort SET TIFLASH REPLICA 1; -- Wait for AVAILABLE = 1 before running the query. SELECT AVAILABLE FROM information_schema.tiflash_replica WHERE table_schema = 'test' AND table_name = 'fts_sort'; SET SESSION tidb_isolation_read_engines = 'tiflash'; SELECT id, s FROM (     SELECT id, fts_match_word('needle', body) AS s     FROM fts_sort     WHERE fts_match_word('needle', body)     ORDER BY s ASC LIMIT 2 ) AS hits ORDER BY s DESC; ```  ### 2. What did you expect to see? (Required)  The query should return both hits in descending score order. On this fixture the inner query returns IDs 2 and 1, so the outer query should return IDs 1 and 2.  ### 3. What did you see instead (Required)  All five runs of the two-row query failed on master.  ```text ERROR 1105 (HY000): runtime error: index out of range [8] with length 8 ```  The same error occurs if the outer query computes `ROW_NUMBER() OVER (ORDER BY s DESC)` instead. The original three-hit window query failed in 3/3 runs with `index out of range [16] with length 12`. Running the inner query alon
+- **Issue #75007** (2026-12-21): **planner: ordered union IndexMerge fails with "Can't find column _tidb_rowid in schema" on a table with a nonclustered primary key**
+  *Symptoms*: ## Bug Report  ### 1. Minimal reproduce step (Required)  ```sql set tidb_enable_clustered_index='int_only'; drop table if exists tbl_9; create table tbl_9 ( col_90 mediumint unsigned default 2879484 , col_91 char(47) collate utf8_bin not null , col_92 int unsigned default 2478966067 , col_93 char(27) collate utf8_general_ci default 'aKzKaWlfVcjYMc' not null , col_94 char(20) collate utf8mb4_unicode_ci , col_95 char collate utf8mb4_bin not null , col_96 char(198) collate utf8mb4_general_ci default 'p' , col_97 char(32) collate utf8mb4_bin not null , col_98 int default 39984279 not null , col_99 int unsigned default 3937492072 , primary key idx_32 ( col_91 ) , key idx_33 ( col_98,col_96,col_94,col_93,col_91(5),col_92,col_95 ) , key idx_34 ( col_94(5),col_96,col_92 ) , unique key idx_35 ( col_90,col_99,col_95 ) , unique key idx_36 ( col_98,col_90,col_95,col_92,col_97,col_93,col_99,col_94 ) , key idx_37 ( col_95,col_90,col_91 ) , unique key idx_38 ( col_93,col_90,col_91,col_94,col_98,col_97,col_99,col_96(3),col_95,col_92 ) , unique key idx_39 ( col_96,col_99,col_97(4),col_93,col_90,col_92 ) , unique key idx_40 ( col_91,col_93,col_90,col_95,col_97,col_94,col_98,col_96,col_99 ) ) collate utf8mb4_unicode_ci ; select /*+ use_index_merge( tbl_9 ) */ col_95,col_90,col_91,col_97,col_98,col_96,col_99,col_94,col_93,col_92 from tbl_9 where ( tbl_9.col_94 in ( 'rOqupZ' , 'VCpZm' , 'GezEGbzpk' ) or tbl_9.col_90 between 7842031 and 12409643 ) and ( tbl_9.col_98 between 2040056622 and -1775545
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1972,494 +1972,117 @@ func SearchPlacementRule(tableID int64, placementRules []pdtypes.Rule, role pdty
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `41476dd4` (2026-12-19)
-**Commit Message**: statistics, dxf: run auto-analyze statements as DXF tasks (#74131)
+### Incident Patch 1: `e46bd211` (2026-12-21)
+**Commit Message**: planner: avoid the sort for reversed expressions over a nullable column (#72508)
 
-ref pingcap/tidb#73953
+ref pingcap/tidb#69480, ref pingcap/tidb#72473
 
-**File**: `pkg/domain/BUILD.bazel` (modified, +1/-0)
+**File**: `pkg/planner/core/nulls_order_test.go` (modified, +28/-0)
 ```diff
-@@ -85,6 +85,7 @@ go_library(
-         "//pkg/statistics/handle",
-         "//pkg/statistics/handle/analyze",
-         "//pkg/statistics/handle/autoanalyze",
-+        "//pkg/statistics/handle/autoanalyze/exec",
-         "//pkg/statistics/handle/logutil",
-         "//pkg/statistics/handle/util",
-         "//pkg/statistics/util",
-```
-
-**File**: `pkg/domain/diagnostic.go` (modified, +1/-1)
-```diff
-@@ -41,7 +41,7 @@ func (do *Domain) StartDiagnostic() error {
- // statistics GC, or usage/history persistence is started.
- func (do *Domain) LoadStatsDiagnostic(ctx context.Context, concurrency int) error {
- 	statsHandle, err := handle.NewHandle(ctx, do.statsLease, do.advancedSysSessionPool,
--		&do.sysProcesses, nil, do.NextConnID, do.ReleaseConnID)
-+		&do.sysProcesses, nil, do.NextConnID, do.ReleaseConnID, nil)
- 	if err != nil {
- 		return err
+@@ -74,6 +74,13 @@ func TestNullsHighOrderAvoidSort(t *testing.T) {
+ 		{"select a from t use index(ia) order by a is not null, a", []string{"<nil>", "<nil>", "1", "2", "3"}},
+ 		{"select id from t use index(ia) order by case when a is null then 1 else 0 end, a, id limit 4", []string{"3", "1", "5", "2"}},
+ 		{"select a, b from t use index(icab) where c = 1 order by case when a is null then 1 else 0 end, a, b", []string{"2 <nil>", "3 1", "<nil> 1"}},
++		// Reversing a nullable column keeps NULLs low, so -a DESC is a ASC NULLS LAST.
++		{"select a from t use index(ia) order by -a desc", []string{"1", "2", "3", "<nil>", "<nil>"}},
++		{"select a from t use index(ia) order by -a", []string{"<nil>", "<nil>", "3", "2", "1"}},
++		{"select a from t use index(ia) order by 0-a desc", []string{"1", "2", "3", "<nil>", "<nil>"}},
++		{"select id from t use index(ia) order by -a desc, id", []string{"3", "1", "5", "2", "4"}},
++		{"select id from t use index(ia) order by -(a+1), id desc", []string{"4", "2", "5", "1", "3"}},
++		{"select a, b from t use index(icab) where c = 1 order by -a desc, b", []string{"2 <nil>", "3 1", "<nil> 1"}},
+ 	} {
+ 		tk.MustQuery("explain format = 'brief' " + tc.sql).CheckNotContain("Sort")
+ 		tk.MustQuery("explain format = 'brief' " + tc.sql).CheckNotContain("TopN")
+@@ -108,6 +115,27 @@ func TestNullsHighOrderAvoidSort(t *testing.T) {
+ 		tk.MustQuery(tc.sql).Check(testkit.Rows(tc.rows...))
  	}
+ 
++	// Floating-point arithmetic can map distinct values to the same result, so the
++	// index order cannot break its ties for later sort items.
++	tk.MustExec("create table tf (id int primary key, a double, b double not null, key ia(a), key ib(b))")
++	tk.MustExec("insert into tf values (1, 2, 2), (2, 1, 1), (3, null, 3)")
++	for _, tc := range []struct {
++		sql  string
++		rows []string
++	}{
++		{"select id from tf use index(ia) order by -(a+1e20) desc, id", []string{"1", "2", "3"}},
++		{"select id from tf use index(ia) order by a+1e20, id", []string{"3", "1", "2"}},
++		{"select id from tf use index(ib) where id < 3 order by b+1e20, id", []string{"1", "2"}},
++		{"select id from tf use index(ib) where id < 3 order by -(b+1e20) desc, id", []string{"1", "2"}},
++	} {
++		tk.MustQuery("explain format = 'brief' " + tc.sql).CheckContain("Sort")
++		tk.MustQuery(tc.sql).Check(testkit.Rows(tc.rows...))
++	}
++	// Negation is exact, and ties of the last sort item may come in any order.
++	tk.MustQuery("explain format = 'brief' select id from tf use index(ia) order by -a desc, id").CheckNotContain("Sort")
++	tk.MustQuery("select id from tf use index(ia) order by -a desc, id").Check(testkit.Rows("2", "1", "3"))
++	tk.MustQuery("explain format = 'brief' select a from tf use index(ia) order by -(a+1e20) desc").CheckNotContain("Sort")
++
+ 	// Union scan merges the transaction's rows with the default NULL order.
+ 	tk.MustExec("begin")
+ 	tk.MustExec("insert into t values (6, null, 60, 3), (7, 0, 70, 3)")
 ```
 
-**File**: `pkg/domain/domain.go` (modified, +19/-0)
+**File**: `pkg/planner/core/operator/physicalop/physical_sort.go` (modified, +29/-4)
 ```diff
-@@ -92,6 +92,7 @@ import (
- 	"github.com/pingcap/tidb/pkg/sessionctx/variable"
- 	"github.com/pingcap/tidb/pkg/statistics/handle"
- 	"github.com/pingcap/tidb/pkg/statistics/handle/autoanalyze"
-+	"github.com/pingcap/tidb/pkg/statistics/handle/autoanalyze/exec"
- 	statslogutil "github.com/pingcap/tidb/pkg/statistics/handle/logutil"
- 	handleutil "github.com/pingcap/tidb/pkg/statistics/handle/util"
- 	kvstore "github.com/pingcap/tidb/pkg/store"
-@@ -249,6 +250,10 @@ type Domain struct {
- 	// extWorkloadMgr coordinates background workloads such as TTL with the
- 	// external workload controller in Starter deployments.
- 	extWorkloadMgr extworkload.Manager
-+
-+	// newAutoAnalyzeDispatcher creates the dispatcher that the stats handle uses to run
-+	// auto-analyze statements as DXF tasks. It is nil when the statements run on this node only.
-+	newAutoAnalyzeDispatcher exec.NewDispatcherFunc
+@@ -238,12 +238,17 @@ func GetPropByOrderByItemsContainScalarFunc(items []*util.ByItems) (_ *property.
+ 			if col == nil {
+ 				return nil, false, false
+ 			}
+-			// Reversing value order does not reverse NULL order: -NULL is still
+-			// NULL. An opposite index scan cannot satisfy this sort for nullable columns.
+-			if desc != item.Desc && !mysql.HasNotNullFlag(col.RetType.GetFlag()) {
++			// The order of col decides ties of expr only when expr never maps
++			// distinct values of col to the same value. Otherwise the later items
++			// must break those ties, which the order of col does not do.
++			if i+1 < len(items) && mayTieDistinctValues(expr) {
+ 				return nil, false, false
+ 			}
+-			propItems = append(propItems, property.SortItem{Col: col, Desc: desc})
++			// Reversing value order does not reverse NULL order: -NULL is still
++			// NULL. So `-c DESC` on a nullable column is `c ASC NULLS LAST`, which
++			// is the NULLs-high order of c rather than its plain opposite order.
++			nullsHigh := desc != item.Desc && !mysql.HasNotNullFlag(col.RetType.GetFlag())
++			propItems = append(propItems, property.SortItem{Col: col, Desc: desc, NullsHigh: nullsHigh})
+ 			onlyColumn = false
+ 		default:
+ 			return nil, false, false
+@@ -314,6 +319,26 @@ func GetPropByOrderByItems(items []*util.ByItems) (*property.PhysicalProperty, b
+ 	return &property.PhysicalProperty{SortItems: propItems}, true
  }
  
- var _ sqlsvrapi.Server = (*Domain)(nil)
-@@ -1087,6 +1092,12 @@ func (do *Domain) SetExternalWorkloadManager(manager extworkload.Manager) {
- 	do.extWorkloadMgr = manager
- }
- 
-+// SetAutoAnalyzeDispatcher installs the function that creates the dispatcher of the auto-analyze
-+// statements. Call it before the stats handle is created.
-+func (do *Domain) SetAutoAnalyzeDispatcher(newDispatcher exec.NewDispatcherFunc) {
-+	do.newAutoAnalyzeDispatcher = newDispatcher
-+}
-+
- // ExternalWorkloadManager returns the external workload manager for this domain.
- func (do *Domain) ExternalWorkloadManager() extworkload.Manager {
- 	return do.extWorkloadMgr
-@@ -2064,6 +2075,7 @@ func (do *Domain) CreateStatsHandle(ctx context.Context) error {
- 		do.ddlNotifier,
- 		do.NextConnID,
- 		do.ReleaseConnID,
-+		do.newAutoAnalyzeDispatcher,
- 	)
- 	if err != nil {
- 		return err
-@@ -2108,6 +2120,7 @@ func (do *Domain) UpdateTableStatsLoop() error {
- 		do.ddlNotifier,
- 		do.NextConnID,
- 		do.ReleaseConnID,
-+		do.newAutoAnalyzeDispatcher,
- 	)
- 	if err != nil {
- 		return err
-@@ -3099,6 +3112,12 @@ func (do *Domain) StopAutoAnalyze() {
- 	do.stopAutoAnalyze.Store(true)
- }
- 
-+// AutoAnalyzeStopped reports whether StopAutoAnalyze was called. A graceful shutdown calls
-+// StopAutoAnalyze before it kills the sys processes, so a killed process can see the shutdown.
-+func (do *Domain) AutoAnalyzeStopped() bool {
-+	return do.stopAutoAnalyze.Load()
-+}
-+
- // InitInstancePlanCache initializes the instance level plan cache for this Domain.
- func (do *Domain) InitInstancePlanCache() {
- 	hardLimit := vardef.InstancePlanCacheMaxMemSize.Load()
-```
-
-**File**: `pkg/dxf/autoanalyze/BUILD.bazel` (added, +69/-0)
-```diff
-@@ -0,0 +1,69 @@
-+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
-+
-+go_library(
-+    name = "autoanalyze",
-+    srcs = [
-+        "dispatch.go",
-+        "proto.go",
-+        "scheduler.go",
-+        "task_executor.go",
-+    ],
-+    importpath = "github.com/pingcap/tidb/pkg/dxf/autoanalyze",
-+    visibility = ["//visibility:public"],
-+    deps = [
-+        "//pkg/domain",
-+        "//pkg/dxf/framework/handle",
-+        "//pkg/dxf/framework/proto",
-+        "//pkg/dxf/framework/scheduler",
-+        "//pkg/dxf/framework/storage",
-+        "//pkg/dxf/framework/taskexecutor",
-+        "//pkg/dxf/framework/taskexecutor/execute",
-+        "//pkg/infoschema",
-+        "//pkg/kv",
-+        "//pkg/meta/model",
-+        "//pkg/sessionctx",
-+        "//pkg/sessionctx/sysproctrack",
-+        "//pkg/statistics",
-+        "//pkg/statistics/handle/autoanalyze/exec",
-+        "//pkg/statistics/handle/logutil",
-+        "//pkg/statistics/handle/types",
-+        "//pkg/statistics/handle/util",
-+        "//pkg/util/intest",
-+        "//pkg/util/logutil",
-+        "//pkg/util/sqlescape",
-+        "@com_github_google_uuid//:uuid",
-+        "@com_github_pingcap_errors//:errors",
-+        "@com_github_pingcap_failpoint//:failpoint",
-+        "@org_uber_go_zap//:zap",
-+    ],
-+)
-+
-+go_test(
-+    name = "autoanalyze_test",
-+    timeout = "short",
-+    srcs = [
-+        "dispatch_test.go",
-+        "export_test.go",
-+    ],
-+    embed = [":autoanalyze"],
-+    flaky = True,
-+    shard_count = 2,
-+    deps = [
-+        "//pkg/config/kerneltype",
-+        "//pkg/dxf/framework/handle",
-+        "//pkg/dxf/framework/proto",
-+        "//pkg/dxf/framework/taskexecutor",
-+        "//pkg/kv",
-+        "//pkg/parser/ast",
-+        "//pkg/resourcegroup/runaway",
-+        "//pkg/sessionctx",
-+        "//pkg/sessionctx/vardef",
-+        "//pkg/statistics",
-+        "//pkg/statistics/handle/autoanalyze/exec",
-+        "//pkg/statistics/handle/ddl/testutil",
-+        "//pkg/statistics/handle/util",
-+        "//pkg/testkit",
-+        "//pkg/testkit/testfailpoint",
-+        "@com_github_stretchr_testify//require",
-+    ],
-+)
-```
-
-**File**: `pkg/dxf/autoanalyze/OWNERS` (added, +13/-0)
-```diff
-@@ -0,0 +1,13 @@
-+# See the OWNERS docs at https://go.k8s.io/owners
-+options:
-+  no_parent_owners: true
-+filters:
-+  "(^|/)BUILD\\.bazel$":
-+    approvers:
-+      - sig-community-approvers
-+  ".*":
-+    approvers:
-+      - sig-approvers-stats
-+    labels:
-+      - sig/planner
-+      - component/statistics
-```
-
-**File**: `pkg/dxf/autoanalyze/dispatch.go` (added, +346/-0)
-```diff
-@@ -0,0 +1,346 @@
-+// Copyright 2026 PingCAP, Inc.
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package autoanalyze
-+
-+import (
-+	"context"
-+	"encoding/json"
-+	"fmt"
-+	"time"
-+
-+	"github.com/google/uuid"
-+	"github.com/pingcap/errors"
-+	"github.com/pingcap/failpoint"
-+	"github.com/pingcap/tidb/pkg/dxf/framework/handle"
-+	"github.com/pingcap/tidb/pkg/dxf/framework/proto"
-+	"github.com/pingcap/tidb/pkg/dxf/framework/scheduler"
-+	"github.com/pingcap/tidb/pkg/dxf/framework/storage"
-+	"github.com/pingcap/tidb/pkg/dxf/framework/taskexecutor"
-+	"github.com/pingcap/tidb/pkg/infoschema"
-+	"github.com/pingcap/tidb/pkg/kv"
-+	"github.com/pingcap/tidb/pkg/meta/model"
-+	"github.com/pingcap/tidb/pkg/sessionctx"
-+	"github.com/pingcap/tidb/pkg/sessionctx/sysproctrack"
-+	statslogutil "github.com/pingcap/tidb/pkg/statistics/handle/logutil"
-+	statstypes "github.com/pingcap/tidb/pkg/statistics/handle/types"
-+	statsutil "github.com/pingcap/tidb/pkg/statistics/handle/util"
-+	"github.com/pingcap/tidb/pkg/util/intest"
-+	"github.com/pingcap/tidb/pkg/util/sqlescape"
-+	"go.uber.org/zap"
-+)
-+
-+const (
-+	// cancelRetryInterval is how long to wait before trying to cancel a task again.
-+	cancelRetryInterval = time.Second
-+	// cancelWaitTimeout is how long a killed statement waits for the end of its task. DXF stops a
-+	// cancelled task within seconds; the limit ends the wait if this node cannot read the task.
-+	cancelWaitTimeout = 10 * time.Second
-+)
-+
-+// waitingProcess is implemented by the sessions that can show a statement while they only wait
-+// for the task that runs it.
-+type waitingProcess interface {
-+	ForgetLastStatement()
-+	ShowAsRunning(sql string) (done func())
-+}
-+
-+// Register registers the auto-analyze task type to DXF.
-+func Register() {
-+	scheduler.RegisterSchedulerFactory(proto.AutoAnalyze,
-+		func(ctx context.Context, task *proto.Task, param scheduler.Param) scheduler.Scheduler {
-+			return newScheduler(ctx, task, param)
-+		},
-+	)
-+	taskexecutor.RegisterTaskType(proto.AutoAnalyze,
-+		func(ctx context.Context, task *proto.Task, param taskexecutor.Param) taskexecutor.TaskExecutor {
-+			return newTaskExecutor(ctx, task, param)
-+		},
-+	)
-+}
-+
-+// Dispatcher runs the auto-analyze statements of a stats handle as DXF tasks.
-+type Dispatcher struct {
-+	statsCache       statstypes.StatsCacheLoader
-+	procIDs          statsutil.AutoAnalyzeProcIDGenerator
-+	sysProcTracker   sysproctrack.Tracker
-+	killedByShutdown func() bool
-+}
-+
-+// NewDispatcher creates a Dispatcher. The dispatcher tracks each wait in sysProcTracker under an ID
-+// from procIDs, and loads the new stats into statsCache after a task succeeds. After a kill for
-+// which killedByShutdown reports true, it leaves the task running.
-+func NewDispatcher(
-+	statsCache statstypes.StatsCacheLoader,
-+	procIDs statsutil.AutoAnalyzeProcIDGenerator,
-+	sysProcTracker sysproctrack.Tracker,
-+	killedByShutdown func() bool,
-+) *Dispatcher {
-+	return &Dispatcher{
-+		statsCache:       statsCache,
-+		procIDs:          procIDs,
-+		sysProcTracker:   sysProcTracker,
-+		killedByShutdown: killedByShutdown,
++// mayTieDistinctValues reports whether sf, which GetSingleColumn maps to a
++// single column, can map distinct values of that column to the same result.
++// Floating-point addition or subtraction of a constant can round distinct
++// values together (1+1e20 = 2+1e20). Negation, and integer or decimal
++// arithmetic, which is exact or fails with an overflow error, cannot.
++func mayTieDistinctValues(sf *expression.ScalarFunction) bool {
++	switch sf.FuncName.L {
++	case ast.Plus, ast.Minus:
++		if sf.RetType.EvalType() == types.ETReal {
++			return true
++		}
 +	}
++	for _, arg := range sf.GetArgs() {
++		if f, ok := arg.(*expression.ScalarFunction); ok && mayTieDistinctValues(f) {
++			return true
++		}
++	}
++	return false
 +}
 +
-+// Dispatch implements exec.Dispatcher.
-+func (d *Dispatcher) Dispatch(
-+	sctx sessionctx.Context,
-+	tableID int64,
-+	sql string,
-+	params ...any,
-+) error {
-+	tblInfo, ok := sctx.GetLatestInfoSchema().TableInfoByID(tableID)
-+	if !ok {
-+		return errors.Errorf("table %d does not exist", tableID)
-+	}
-+	taskMeta, err := newTaskMeta(tblInfo, sql, params)
-+	if err != nil {
-+		return err
-+	}
-+	return runAsTask(sctx, d.statsCache, d.procIDs, d.sysProcTracker, d.killedByShutdown, taskMeta)
-+}
-+
-+// runAsTask runs the statement as a DXF task and waits for it as an auto-analyze process,
-+// so that the slot of tidb_auto_analyze_concurrency stays taken and a kill reaches the task.
-+func runAsTask(
-+	sctx sessionctx.Context,
-+	statsCache statstypes.StatsCacheLoader,
-+	procIDs statsutil.AutoAnalyzeProcIDGenerator,
-+	sysProcTracker sysproctrack.Tracker,
-+	killedByShutdown func() bool,
-+	taskMeta *TaskMeta,
-+) error {
-+	taskMgr, err := storage.GetDXFSvcTaskMgr()
-+	if err != nil {
-+		// DXF is not ready on this node yet. The priority queue analyzes the table again later.
-+		return errors.Trace(err)
-+	}
-+	meta, err := json.Marshal(taskMeta)
-+	if err != nil {
-+		return errors.Trace(err)
-+	}
-+
-+	sessVars := sctx.GetSessionVars()
-+	procID := procIDs.AutoAnalyzeProcID()
-+	defer procIDs.ReleaseAutoAnalyzeProcID(procID)
-+	// The session still holds the runaway checker of its last sta
-```
-
-**File**: `pkg/dxf/autoanalyze/dispatch_test.go` (added, +387/-0)
-```diff
-@@ -0,0 +1,387 @@
-+// Copyright 2026 PingCAP, Inc.
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package autoanalyze_test
-+
-+import (
-+	"context"
-+	"encoding/json"
-+	"fmt"
-+	"slices"
-+	"sync/atomic"
-+	"testing"
-+	"time"
-+
-+	"github.com/pingcap/tidb/pkg/config/kerneltype"
-+	"github.com/pingcap/tidb/pkg/dxf/autoanalyze"
-+	"github.com/pingcap/tidb/pkg/dxf/framework/handle"
-+	"github.com/pingcap/tidb/pkg/dxf/framework/proto"
-+	"github.com/pingcap/tidb/pkg/dxf/framework/taskexecutor"
-+	"github.com/pingcap/tidb/pkg/kv"
-+	"github.com/pingcap/tidb/pkg/parser/ast"
-+	"github.com/pingcap/tidb/pkg/resourcegroup/runaway"
-+	"github.com/pingcap/tidb/pkg/sessionctx"
-+	"github.com/pingcap/tidb/pkg/sessionctx/vardef"
-+	"github.com/pingcap/tidb/pkg/statistics"
-+	"github.com/pingcap/tidb/pkg/statistics/handle/autoanalyze/exec"
-+	statstestutil "github.com/pingcap/tidb/pkg/statistics/handle/ddl/testutil"
-+	statsutil "github.com/pingcap/tidb/pkg/statistics/handle/util"
-+	"github.com/pingcap/tidb/pkg/testkit"
-+	"github.com/pingcap/tidb/pkg/testkit/testfailpoint"
-+	"github.com/stretchr/testify/require"
-+)
-+
-+func TestAutoAnalyzeThroughDXF(t *testing.T) {
-+	if kerneltype.IsNextGen() {
-+		t.Skip("the next-gen kernel does not run auto-analyze statements as DXF tasks yet")
-+	}
-+	store, dom := testkit.CreateMockStoreAndDomain(t)
-+	tk := testkit.NewTestKit(t, store)
-+	tk.MustExec("use test")
-+	tk.MustExec("create table t (a int, index idx(a))")
-+	tk.MustExec("insert into t values (1), (2), (3)")
-+	exec.EnableDistTaskAutoAnalyze.Store(true)
-+	defer exec.EnableDistTaskAutoAnalyze.Store(false)
-+	// The stats owner has a service scope of its own, which the tasks must not follow.
-+	vardef.ServiceScope.Store("stats-owner")
-+	defer vardef.ServiceScope.Store("")
-+	targetScope := ""
-+
-+	ctx := context.Background()
-+	h := dom.StatsHandle()
-+	require.NoError(t, statstestutil.HandleNextDDLEventWithTxn(h))
-+	tk.MustExec("flush stats_delta *.*")
-+	require.NoError(t, h.Cache().Update(ctx, dom.InfoSchema()))
-+	tbl, err := dom.InfoSchema().TableByName(ctx, ast.NewCIStr("test"), ast.NewCIStr("t"))
-+	require.NoError(t, err)
-+	tblInfo := tbl.Meta()
-+	// autoAnalyze runs the statement the way the priority queue does.
-+	runner := exec.NewRunner(h.ProcIDs(), dom.SysProcTracker(), autoanalyze.NewDispatcher(h.Cache(), h.ProcIDs(), dom.SysProcTracker(), dom.AutoAnalyzeStopped))
-+	autoAnalyze := func(tableID int64, sql string, params ...any) bool {
-+		var ok bool
-+		require.NoError(t, statsutil.CallWithSCtx(h.Pool().SPool(), func(sctx sessionctx.Context) error {
-+			ok = runner.AutoAnalyze(sctx, statistics.Version2, false, tableID, sql, params...)
-+			return nil
-+		}))
-+		return ok
-+	}
-+	const allTasks = "select type, state, concurrency, target_scope, json_extract(extra_params, '$.non_preemptible') from mysql.tidb_global_task union all " +
-+		"select type, state, concurrency, target_scope, json_extract(extra_params, '$.non_preemptible') from mysql.tidb_global_task_history"
-+	const finishedJobs = "select count(*) from mysql.analyze_jobs " +
-+		"where table_name = 't' and job_info like 'auto analyze%' and state = 'finished'"
-+	succeededTask := fmt.Sprintf("AutoAnalyze succeed 1 %s true", targetScope)
-+	statistics.AutoAnalyzeMinCnt = 0
-+	defer func() {
-+		statistics.AutoAnalyzeMinCnt = 1000
-+	}()
-+	// The scheduler has placed the task when it is about to create the subtask.
-+	var placedBeforeSubtask atomic.Int64
-+	testfailpoint.EnableCall(t, "github.com/pingcap/tidb/pkg/dxf/framework/scheduler/cancelBeforeUpdateTask", func(int64) {
-+		placedBeforeSubtask.Store(int64(autoanalyze.PlacedTasks()))
-+	})
-+
-+	// The statement can run on another node, which does not update the cache of the stats
-+	// owner. The test has one node, so it drops the cache after the subtask to get that state.
-+	const afterSubtask = "github.com/pingcap/tidb/pkg/dxf/framework/taskexecutor/afterRunSubtask"
-+	testfailpoint.EnableCall(t, afterSubtask, func(taskexecutor.TaskExecutor, *error, context.Context) {
-+		h.ClearForTest()
-+	})
-+
-+	require.True(t, h.AutoAnalyze().HandleAutoAnalyze())
-+	testfailpoint.Disable(t, afterSubtask)
-+
-+	// The statement went through DXF and succeeded there, as a non-preemptible task
-+	// with one slot and outside the scope of the stats owner.
-+	tk.MustQuery(allTasks).Check(testkit.Rows(succeededTask))
-+	// The scheduler held a place for the task, and has released it.
-+	require.EqualValues(t, 1, placedBeforeSubtask.Load())
-+	require.Zero(t, autoanalyze.Pl
-```
-
-**File**: `pkg/dxf/autoanalyze/export_test.go` (added, +31/-0)
-```diff
-@@ -0,0 +1,31 @@
-+// Copyright 2026 PingCAP, Inc.
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package autoanalyze
-+
-+var (
-+	// OrderByUsedSlots exports orderByUsedSlots for test.
-+	OrderByUsedSlots = orderByUsedSlots
-+	// PlaceTask places a task the way the schedulers of this process do, for test.
-+	PlaceTask = placed.place
-+	// ReleaseTask releases the place of a task for test.
-+	ReleaseTask = placed.release
-+)
-+
-+// PlacedTasks returns the number of tasks that hold a place, for test.
-+func PlacedTasks() int {
-+	placed.mu.Lock()
-+	defer placed.mu.Unlock()
-+	return len(placed.nodes)
-+}
+ // matchIsNullPair checks whether items[i] and items[i+1] are a NULL indicator
+ // of col followed by col, such as `ISNULL(col), col` or
+ // `CASE WHEN col IS NULL THEN 1 ELSE 0 END, col`, the usual ways to write
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #75008** (2026-12-21): planner: keep the handle column for ordered IndexMerge with root filters (@terry1purcell)
+- **PR #74941** (2026-12-21): br: mark automatic index and foreign key repair DDL for TiCDC (@asddongmen)
 - **PR #74913** (closed): session, executor, stmtsummary, privilege, execdetails: reduce per-statement observation, summary, and privilege overhead (@dbsid)
 - **PR #74911** (closed): session, kv, domain, infoschema: reduce per-statement transaction lifecycle, ActiveStartTs, and MDL overhead (@dbsid)
+- **PR #74910** (2026-12-21): ddl, domain: remove mixed-cluster affinity GC fallback gate (@JmPotato)
 - **PR #74909** (closed): sessionctx, executor, variable, memory, chunk: pool and reset StmtContext, OOM actions, and chunk allocators across statements (@dbsid)
-- **PR #74908** (closed): executor, server: fast-path PointGet/HashAgg/Sort execution and pre-encoded binary result metadata (@dbsid)
-- **PR #74907** (closed): planner, stats, bindinfo: fast-path plan cache probe, stats version lookup, and empty binding skip (@dbsid)
-- **PR #74904** (closed): goruntime: pack RawMutex waiter count and fast-path single-runtime enter/leave (@dbsid)
 
 ---
 
@@ -2479,21 +2102,37 @@ ref pingcap/tidb#73953
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. statistics, dxf: run auto-analyze statements as DXF tasks
+## X. planner: avoid the sort for reversed expressions over a nullable column
 
 **RULE**:
-When implementing operations in `pkg/domain/BUILD.bazel`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/tidb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/planner/core/nulls_order_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/tidb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `41476dd4`: statistics, dxf: run auto-analyze statements as DXF tasks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e46bd211`: planner: avoid the sort for reversed expressions over a nullable column. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/domain/BUILD.bazel`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/planner/core/nulls_order_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-        "//pkg/statistics/handle/autoanalyze/exec",
+		// Reversing a nullable column keeps NULLs low, so -a DESC is a ASC NULLS LAST.
+		{"select a from t use index(ia) order by -a desc", []string{"1", "2", "3", "<nil>", "<nil>"}},
+		{"select a from t use index(ia) order by -a", []string{"<nil>", "<nil>", "3", "2", "1"}},
+		{"select a from t use index(ia) order by 0-a desc", []string{"1", "2", "3", "<nil>", "<nil>"}},
+		{"select id from t use index(ia) order by -a desc, id", []string{"3", "1", "5", "2", "4"}},
+		{"select id from t use index(ia) order by -(a+1), id desc", []string{"4", "2", "5", "1", "3"}},
+		{"select a, b from t use index(icab) where c = 1 order by -a desc, b", []string{"2 <nil>", "3 1", "<nil> 1"}},
+	// Floating-point arithmetic can map distinct values to the same result, so the
+	// index order cannot break its ties for later sort items.
+	tk.MustExec("create table tf (id int primary key, a double, b double not null, key ia(a), key ib(b))")
+	tk.MustExec("insert into tf values (1, 2, 2), (2, 1, 1), (3, null, 3)")
+	for _, tc := range []struct {
+		sql  string
+		rows []string
+	}{
+		{"select id from tf use index(ia) order by -(a+1e20) desc, id", []string{"1", "2", "3"}},
+		{"select id from tf use index(ia) order by a+1e20
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2503,7 +2142,7 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `41476dd4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e46bd211` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

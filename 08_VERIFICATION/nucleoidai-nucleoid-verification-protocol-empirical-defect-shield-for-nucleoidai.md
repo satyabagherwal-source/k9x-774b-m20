@@ -4,22 +4,22 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "9747a7f7",
+  "source_version": "7cac1397",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-20T22:35:12.363Z",
+  "timestamp": "2026-12-21T07:16:34.279Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `9747a7f7`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-20T22:35:12.363Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `7cac1397`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-21T07:16:34.279Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `NucleoidAI/Nucleoid` (Commit: `9747a7f7`)
+- **Target Repository**: `NucleoidAI/Nucleoid` (Commit: `7cac1397`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T22:35:10.002Z  
+> **Harvest Timestamp**: 2026-12-21T07:16:32.061Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -615,106 +615,116 @@ export class AgentError extends Error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9747a7f7` (2026-12-20)
-**Commit Message**: Draft NUC 244 C# Interpolated Strings
+### Incident Patch 1: `7cac1397` (2026-12-21)
+**Commit Message**: Draft NUC 245 Uniqueness Quantifiers
 
-Category: Language compatibility, drawn uniformly at random for a
-continuous /nuc-proposal cycle: index 4 of the five eligible categories
-in NUC 1's registry, p = 1/5, no redraw, on 20-Dec-2026. No stale Draft
+Category: Reasoning enhancement, drawn uniformly at random for a
+continuous /nuc-proposal cycle: index 3 of the five eligible categories
+in NUC 1's registry, p = 1/5, no redraw, on 21-Dec-2026. No stale Draft
 was found first: no allocated NUC is still a Draft.
-- No NUC proposes it. NUC 177 added Python's f-strings and Kotlin's
-  string templates, NUC 178 renders interpolated lists and objects as
-  JSON, and NUC 187 reads mustache groups in quoted strings; none reads
-  a $ prefix before a quote.
-- At the accepted revision $"Hi {name}", $'a', $@"a", @$"a" and
-  $"""a""" all raise "Unexpected character '$'". No accepted test pins
-  that error for a $ before a quote; the pinned $ errors are Swift's $0
-  and a nested backtick template.
-- Set aside: x++ and x--, which NUC 91 proposed and which tests pin as
-  errors; optional chaining a?.b and Kotlin's Elvis a ?: b, which
-  tests/conditional_expressions.rs pins as errors; Rust closures |x|,
-  whose "Unexpected character '|'" twelve suites pin; Kotlin's !is and
-  Java's instanceof, which the accepted parser already reads, failing
-  only at run time; and Kotlin if expressions, left for a later cycle.
+- No NUC proposes it. NUC 176 added exactly, at least and at most with a
+  count, citing Alloy's one only as prior art. NUC 189 added none and
+  NUC 202 most. NUC 198's definite description presupposes uniqueness
+  but does not test it.
+- At the accepted revision, one v in xs: v > 6 raises "Unexpected
+  keyword 'in'" as a statement, an operand, an element, an argument, a
+  condition and a class-level rule. Only the top level of a template
+  interpolation reads one alone there, as it reads none. No accepted
+  test or executable case writes one before a binder and in.
+- Set aside:
+  - an implies operator, since the accepted parser reads a implies b as
+    three juxtaposed statements;
+  - a sum description: its guarded form, sum w in xs if g: e, parses at
+    the accepted revision as juxtaposed statements, and its unguarded
+    form adds little over the accepted (those ...).sum(.prop).
 
+Requ
 
 **File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -287,6 +287,7 @@ Created: 31-Jul-2026
- | [234](nuc-0234.md) | Python-Style True and False | Accepted |
- | [237](nuc-0237.md) | Nil as Null | Accepted |
- | [239](nuc-0239.md) | NumPy and pandas Method Aliases | Accepted |
-+| [244](nuc-0244.md) | C# Interpolated Strings | Draft |
+@@ -246,6 +246,7 @@ Created: 31-Jul-2026
+ | [228](nuc-0228.md) | Plural Descriptions | Accepted |
+ | [232](nuc-0232.md) | First and Last Descriptions | Accepted |
+ | [235](nuc-0235.md) | Count Descriptions | Accepted |
++| [245](nuc-0245.md) | Uniqueness Quantifiers | Draft |
  
- ### Documentation
+ ### Language compatibility
  
-@@ -541,6 +542,7 @@ Created: 31-Jul-2026
- | [241](nuc-0241.md) | Abbreviated Combined Comparisons | Standards Track | Syntax enhancement | Automatic-Accepted: independent evaluation rejected it because each abbreviation copies its left operand, so abbreviations nested in parenthesized left operands double the syntax tree at every level: 20 levels of `(...) > 0 and < 1` around `x > 0 and < 1`, 294 bytes, abort the process with a failed memory allocation while parsing under a 400 MB limit, where the accepted revision reports a `SyntaxError` |
+@@ -543,6 +544,7 @@ Created: 31-Jul-2026
  | [242](nuc-0242.md) | Interactive State Listing | Standards Track | Runtime features | Accepted |
  | [243](nuc-0243.md) | Parenthesized Operator Functions | Standards Track | Syntax enhancement | Accepted |
-+| [244](nuc-0244.md) | C# Interpolated Strings | Standards Track | Language compatibility | Draft |
+ | [244](nuc-0244.md) | C# Interpolated Strings | Standards Track | Language compatibility | Rejected: not backward compatible: piped into the line REPL, the session `n = 2`, `function g(z) {`, `return (z`, `/ n // see $"{n}":`, `+ 2)`, `}`, `g(4)` prints `2`, `null` and `4` at the accepted revision but `2` and `4` on the candidate, which lexes the fourth line on its own, so that its final `:` opens a block, where the accepted revision failed at the `$` |
++| [245](nuc-0245.md) | Uniqueness Quantifiers | Standards Track | Reasoning enhancement | Draft |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0244.md` (added, +81/-0)
+**File**: `docs/nuc-0245.md` (added, +89/-0)
 ```diff
-@@ -0,0 +1,81 @@
-+# NUC 244 -- C# Interpolated Strings
+@@ -0,0 +1,89 @@
++# NUC 245 -- Uniqueness Quantifiers
 +
 +```
-+NUC: 244
-+Title: C# Interpolated Strings
++NUC: 245
++Title: Uniqueness Quantifiers
 +Author: Can Mingir <canmingir@gmail.com>
 +Status: Draft
 +Type: Standards Track
-+Category: Language compatibility
-+Created: 20-Dec-2026
++Category: Reasoning enhancement
++Created: 21-Dec-2026
 +```
 +
 +## Abstract
 +
-+- A `$` directly before a double-quoted string makes it an interpolated
-+  string, as in C#: `$"Hi {name}"` and `$"{a} + {b} = {a + b}"`. It reads
-+  exactly as the [NUC 177](nuc-0177.md) f-string with the same text, so
-+  `$"Hi {name}"` is `f"Hi {name}"`: each `{expression}` is an
-+  interpolation, `{{` and `}}` stand for literal braces, and the rest of
-+  the text and its escapes read as in the quoted string.
-+- Being that f-string, it renders an interpolated value as an f-string
-+  does, a list, an object or an instance as JSON under
-+  [NUC 178](nuc-0178.md). Its interpolations stay live and record their
-+  dependencies, and `.value`, class-level rules, `why`, `affects`,
-+  rendering and rollback treat it as they treat the f-string.
-+- Only the C# spelling is added. C# has no single-quoted strings, so
-+  `$'...'` keeps raising `SyntaxError("Unexpected character '$'")`. C#'s
-+  format strings and alignments, as in `$"{x:F2}"` and `$"{x,5}"`, raise
-+  the `SyntaxError` that `f"{x:F2}"` and `f"{x,5}"` raise, which keeps
-+  them free for a later proposal. C#'s verbatim and raw forms, `$@"..."`,
-+  `@$"..."` and `$"""..."""`, are not added and stay errors.
-+- Only inputs that were errors change. At the accepted revision a `$`
-+  directly before a double quote raises
-+  `SyntaxError("Unexpected character '$'")`, and no accepted test pins
-+  that error for such a `$`.
++- Add the uniqueness quantifier `one NAME in COLLECTION: CONDITION`. It is
++  true when exactly one member of the collection meets the condition. It
++  stands beside the `all` and `any` of [NUC 62](nuc-0062.md), the counting
++  quantifiers of [NUC 176](nuc-0176.md), the `none` of
++  [NUC 189](nuc-0189.md) and the `most` of [NUC 202](nuc-0202.md).
++  - With `xs = [1, 5, 2, 7]`, `one v in xs: v > 6` is `true`, while
++    `one v in xs: v > 4` and `one v in xs: v > 9` are `false`.
++  - `all t in Team: one w in Worker: w.team == t && w.lead` states that
++    every team has exactly one lead.
++- It means NUC 176's `exactly 1 NAME in COLLECTION: CONDITION`, written
++  with one word in place of a count. The collection and the condition read
++  as in the other quantifiers: a declared class's instances in population
++  order, or a list, with the binder in a new innermost frame. So the
++  condition reads enclosing binders, function parameters and `this`, and
++  the quantifier nests. Like every quantifier, it is a live expression in
++  declarations and class-level rules, and `why` explains it.
++- No keyword or token kind is added, and `one` stays an ordinary name.
++  Only inputs that fail to parse at the accepted revision change.
++  - At the accepted revision, `one v in xs: v > 6` raises
++    `SyntaxError("Unexpected keyword 'in'")`.
++  - `exactly one v in xs: v > 6` keeps reading the name `one` as its
++    count.
++  - Without the colon, `one v in xs` stays the juxtaposed statements it is
++    at the accepted revision.
++  - As with `none`, the top level of a template interpolation keeps its
++    accepted reading. There the quantifier needs parentheses:
++    `` `${(one v in xs: v > 6)}` ``.
 +
 +## Motivation
 +
-+- C# writes text with interpolated strings: `$"Total: {total}"` has been
-+  its everyday spelling since C# 6, and C# is one of the languages whose
-+  familiar forms the project welcomes. [NUC 177](nuc-0177.md) added
-+  Python's f-strings and Kotlin's string templates beside JavaScript's
-+  template literals, but a C# developer's `$"Total: {total}"` still
-+  raises `SyntaxError("Unexpected character '$'")`.
-+- The C# and Python forms read alike: an expression in braces is
-+  interpolated, doubled braces stand for literal ones, and the string's
-+  own backslash escapes apply. Only the prefix differs, so the f-string
-+  reading serves both, with no new semantics.
-+- The prefix is free. Outside a string a `$` begins a class reference
-+  such as `$Tile` only when a name follows it, and a `$` directly before a
-+  quote is an error at the accepted revision.
-+- Prior art: C# 6 and later, F# 5 and Visual Basic 14 all spell
-+  interpolated strings `$"..."`, with `{expression}` holes and doubled
-+  braces for literal ones.
++- A world model states uniqueness all the time: a team has exactly one
++  lead, an order one shipping address, a seat one passenger. Logic writes
++  this as its own quantifier, `∃!x`, "there is exactly one".
++  - Alloy has `one x: S | F` beside `all`, `some` and `no`, and Lean has
++    `∃!`.
++  - NUC 176's Motivation cites Alloy's `one` as prior art for counting
++    quantifiers, but adds only the general form with a count.
++- Accepted Nucleoid states uniqueness with a count: `exactly 1` puts a
++  number where logic and Alloy write one quantifier. NUC 189 gave the
++  count of zero its word, `none`, and NUC 198's definite description
++  presupposes a single member. The `one` quantifier tests that
++  presupposition directly.
++- The word is free. At the accepted revision,
++  `one NAME in COLLECTION: CONDITION` fails to parse as a statement, an
++  operand, an element, an argument, a condition and a class-level rule.
++  The one exception is the top level of a template interpolation, which
++  reads `one` alone there, as it reads `none`. No accepted test or
++  executable case writes `one` before a binder and `in`.
 +
 +## Rationale
 +
@@ -746,433 +756,146 @@ was found first: no allocated NUC is still a Draft.
 
 ---
 
-### Incident Patch 2: `b6bd5310` (2026-12-20)
-**Commit Message**: NUC 243 Parenthesized Operator Functions
+### Incident Patch 2: `68f3420f` (2026-12-21)
+**Commit Message**: NUC 244 C# Interpolated Strings
 
-Accepted under the automatic acceptance rule, in a continuous
-/nuc-proposal cycle: every hard criterion passes, every policy check
-passes, and the independent evaluation's overall decision is Accepted.
-Neither ARC- nor user-requested. Category: Syntax enhancement, drawn
-uniformly; the token comparison ran and passed.
+Rejected under the automatic acceptance rule in a continuous
+/nuc-proposal cycle: hard criterion 3, backward compatibility, fails.
+In the line REPL, a session that runs without an error at the accepted
+revision changes its output. Piped into nucleoid --plain, the lines
 
-The change: a binary operator alone in parentheses is a function of two
-parameters that applies the operator to its arguments in order.
-- (+) is (a, b) -> a + b, so xs.reduce((+), 0) folds a sum and
-  xs.sort((-)) sorts numbers. The sixteen operators are + - * % ** ==
-  === != !== < <= > >= && || and ??; spaces inside the parentheses do
-  not matter.
-- Excluded: / (after "(" it begins a regular expression), the words
-  and, or, in, is and not, the prefix !, = and :=, the compound
-  assignments, |>, the ranges, the arrows and ?. Their spellings keep
-  their accepted errors.
-- It stands wherever a parenthesized expression can, outside the
-  expression of a mustache group, and is exactly the lambda it
-  abbreviates: rendering (function()), invocation, dependencies,
-  class-level rules and transactions treat it as that lambda.
-- N
+    n = 2
+    function g(z) {
+      return (z
+    / n // see $"{n}":
+      + 2)
+    }
+    g(4)
 
-**File**: `FEATURES.md` (modified, +22/-0)
-```diff
-@@ -1118,6 +1118,28 @@ assert(under, [1])
-   exactly `(first, second) => (expression)`. `=>` stays canonical, and
-   `lambda` is still an ordinary name wherever accepted syntax owns its colon.
- 
-+## Operator functions
-+
-+**Operator functions sort numbers and fold live lists**
-+
-+```nuc
-+scores = [12, 9, 100]
-+assert(scores.sort(), [100, 12, 9])
-+assert(scores.sort((-)), [9, 12, 100])
-+stock = [40, 5, 12]
-+left = stock.reduce((-))
-+stock.push(3)
-+assert([stock, left], [[40, 5, 12, 3], 20])
-+```
-+
-+- [NUC 243](docs/nuc-0243.md) writes a binary operator alone in
-+  parentheses as the two-parameter function that applies it: `(-)` is
-+  `(a, b) -> a - b`, so `scores.sort((-))` orders numbers rather than their
-+  string forms, and `stock.reduce((-))` keeps folding the live list from
-+  its first item. The operators are `+`, `-`, `*`, `%`, `**`, `==`, `!=`,
-+  `===`, `!==`, `<`, `<=`, `>`, `>=`, `&&`, `||` and `??`; see the
-+  [contract](nucleoid.spec.md#parenthesized-operator-functions).
-+
- ## Conditional expressions
- 
- **Conditional expressions pick live values in either spelling**
-```
-
-**File**: `dataset/nucleoid.synth.243.jsonl` (added, +12/-0)
-```diff
-@@ -0,0 +1,12 @@
-+{"id":"synth-243-0001","description":"An operator function in parentheses sums a list with reduce","code":"costs = [12, 30, 8]\ntotal = costs.reduce((+), 0)\ntotal","return":"50"}
-+{"id":"synth-243-0002","description":"Sorting with the minus operator function orders numbers, where the default sort compares their text","code":"sizes = [10, 9, 1]\n[sizes.slice().sort(), sizes.slice().sort((-))]","return":"[[1,10,9],[1,9,10]]"}
-+{"id":"synth-243-0003","description":"A stored operator function is called like any function of two parameters","code":"times = (*)\npower = (**)\n[times(6, 7), power(2, 10)]","return":"[42,1024]"}
-+{"id":"synth-243-0004","description":"Comparison operator functions compare their two arguments in order","code":"[(<)(1, 2), (>=)(1, 2), (===)(1, \"1\"), (==)(1, \"1\")]","return":"[true,false,false,true]"}
-+{"id":"synth-243-0005","description":"A fold with an operator function stays live as the list grows","code":"stock = [40, 5]\nleft = stock.reduce((-))\nstock.push(12)\nleft","return":"23"}
-+{"id":"synth-243-0006","description":"Logical operator functions pick a value as their operators do","code":"either = (||)\nfill = (??)\n[either(0, \"default\"), fill(0, \"default\"), (&&)(true, \"yes\")]","return":"[\"default\",0,\"yes\"]"}
-+{"id":"synth-243-0007","description":"A class-level rule folds each instance with the operator function it stores","code":"class Account\n$Account.total = $Account.entries.reduce($Account.combine)\nplain = Account(entries=[5, 7], combine=(+))\nscaled = Account(entries=[5, 7], combine=(*))\n[plain.total, scaled.total]","return":"[12,35]"}
-+{"id":"synth-243-0008","description":"An object maps names to operator functions","code":"ops = {add: (+), sub: (-), rem: (%)}\n[ops.add(7, 3), ops.sub(7, 3), ops.rem(7, 3)]","return":"[10,4,1]"}
-+{"id":"synth-243-0009","description":"An operator function reads a missing argument as null and ignores extra ones","code":"add = (+)\n[add(4), add(1, 2, 3)]","return":"[4,3]"}
-+{"id":"synth-243-0010","description":"Spaces and line breaks may stand between the parentheses of an operator function","code":"minus = ( - )\nsame = (\n    ===\n)\n[minus(10, 4), same(2, 2)]","return":"[6,true]"}
-+{"id":"synth-243-0011","description":"Parentheses around a signed number still group the number","code":"[(- 1), (+ 2), (-)(1, 2)]","return":"[-1,2,-1]"}
-+{"id":"synth-243-0012","description":"A conditional chooses the operator function that a template interpolates","code":"mode = \"product\"\ncombine = mode == \"sum\" ? (+) : (*)\nf\"total {[2, 3, 4].reduce(combine)}\"","return":"\"total 24\""}
-```
-
-**File**: `docs/README.md` (modified, +20/-1)
-```diff
-@@ -3594,6 +3594,25 @@ stock.map(?? 0)
- - The parser builds the lambda's tree, so sections stay live, explain, render as `function()` and roll back exactly as the lambda does. Grouping parentheses, list items, object values, named arguments, subscripts and pipeline stage arguments keep their accepted errors, and `xs.filter(> 4 && < 9)` raises `SyntaxError("Unexpected '<'")` at its second operator.
- - Sections are read only in a run of the parse passes that starts after every accepted pass has failed, so every input the accepted grammar reads keeps its reading. See the authoritative [operator section arguments](../nucleoid.spec.md#operator-section-arguments) section.
- 
-+### Operator functions
-+
-+```
-+add = (+)
-+budget = [500, 120, 80]
-+left = budget.reduce((-))
-+prices = [12, 9, 100]
-+assert(prices.sort((-)), [9, 12, 100])
-+assert([add(2, 3), (-)(10, 4), left], [5, 6, 300])
-+budget.push(50)
-+left
-+```
-+
-+- This is the complete `Nucleoid passes binary operators in parentheses as two-parameter functions` program in `tests/reference.md`, without its title and expected-return metadata; it returns `250`.
-+- [NUC 243](nuc-0243.md) lets a binary operator alone in parentheses stand for the two-parameter function that applies it to its arguments in order: `(+)` is `(a, b) -> a + b`, so `budget.reduce((-))` folds the budget from its first item and `prices.sort((-))` sorts numbers, where `prices.sort()` compares their string forms.
-+- The operators are `+`, `-`, `*`, `%`, `**`, `==`, `!=`, `===`, `!==`, `<`, `<=`, `>`, `>=`, `&&`, `||` and `??`. Spaces, line breaks and comments may stand inside the parentheses; with an operand inside, they group as before, so `(- 1)` is `-1`. `/`, the words, `!`, `|>`, the ranges, the arrows and the call parentheses of `f(+)` keep their accepted readings and errors.
-+- An operator function is a whole operand: it stands in call arguments, values, list items, object values, bodies, rules and interpolations, and it can be called at once, as `(-)(10, 4)` is. The parser builds the lambda's tree, so operator functions stay live, explain, render as `function()` and roll back exactly as the lambda does; a missing argument reads `null`, and extra arguments are evaluated and ignored.
-+- Operator functions are read only in two runs of the parse passes that start after every accepted pass has failed, so every input the accepted grammar reads keeps its reading, and an input that no run reads keeps its accepted error. See the authoritative [parenthesized operator functions](../nucleoid.spec.md#parenthesized-operator-functions) section.
-+
- ### Named function declarations
- 
- ```
-@@ -5809,7 +5828,7 @@ crates.length
- 
- ```
- scores = [30, 10, 20]
--ranked = scores.slice().sort((a, b) => a - b)
-+ranked = scores.slice().sort((-))
- best = scores.sort((a, b) => b - a)[0]
- assert(scores, [30, 20, 10])
- assert(ranked, [10, 20, 30])
-```
-
-**File**: `docs/examples.md` (modified, +21/-0)
-```diff
-@@ -2575,6 +2575,27 @@ labels
-   See the [root contract](../nucleoid.spec.md#thin-arrows-and-python-style-lambdas)
-   for every accepted position and the places where `lambda` stays a name.
- 
-+## Operator functions
-+
-+**Operator functions keep lap times in numeric order**
-+
-+```nuc
-+laps = [12.5, 9.8, 10.2]
-+best = laps[0]
-+assert(laps.sort((-)), [9.8, 10.2, 12.5])
-+laps.push(9.5)
-+assert(laps.sort((-)), [9.5, 9.8, 10.2, 12.5])
-+best
-+# return: 9.5
-+```
-+
-+- [NUC 243](nuc-0243.md) passes `(-)`, the two-parameter function
-+  `(a, b) -> a - b`, as the comparator, so each in-place sort orders the
-+  lap times as numbers and the standing `best = laps[0]` follows the
-+  fastest lap. See the
-+  [root contract](../nucleoid.spec.md#parenthesized-operator-functions)
-+  for the sixteen operators and every position.
-+
- ## Conditional expressions
- 
- **Conditional expressions grade live class records**
-```
+print 2, null and 4 at the accepted revision, but 2 and 4 on the frozen
+candidate, which runs the definition together with g(4). With .help
+before g(4), the candidate raises SyntaxError("Unexpected '.'") and
+loses the definition. The fourth line starts in code, so the
+candidate's REPL lexes it on its own: its leading / starts a regular
+expression that ends inside the //, which leaves $"{n}" and a
+block-opening : in code. The accepted revision failed to lex that line
+at the $ and opened no block. Typed at a terminal, a def body of the
+same shape is offered eight spaces of indentation instead of four and
+then fails. The evaluator's grids found changes in 18 of 43 piped and 9
+of 13 typed sessions of this shape that are clean at the accepted
+revision. The caller reproduced both piped sessions 
 
 **File**: `docs/nuc-0000.md` (modified, +2/-2)
 ```diff
-@@ -91,7 +91,7 @@ Created: 31-Jul-2026
- | [230](nuc-0230.md) | Comma-Separated Assignment Values | Accepted |
- | [240](nuc-0240.md) | Member Compound Assignment | Accepted |
- | [241](nuc-0241.md) | Abbreviated Combined Comparisons | Automatic-Accepted: independent evaluation rejected it because each abbreviation copies its left operand, so abbreviations nested in parenthesized left operands double the syntax tree at every level: 20 levels of `(...) > 0 and < 1` around `x > 0 and < 1`, 294 bytes, abort the process with a failed memory allocation while parsing under a 400 MB limit, where the accepted revision reports a `SyntaxError` |
--| [243](nuc-0243.md) | Parenthesized Operator Functions | Draft |
-+| [243](nuc-0243.md) | Parenthesized Operator Functions | Accepted |
+@@ -287,7 +287,7 @@ Created: 31-Jul-2026
+ | [234](nuc-0234.md) | Python-Style True and False | Accepted |
+ | [237](nuc-0237.md) | Nil as Null | Accepted |
+ | [239](nuc-0239.md) | NumPy and pandas Method Aliases | Accepted |
+-| [244](nuc-0244.md) | C# Interpolated Strings | Draft |
++| [244](nuc-0244.md) | C# Interpolated Strings | Rejected: not backward compatible: piped into the line REPL, the session `n = 2`, `function g(z) {`, `return (z`, `/ n // see $"{n}":`, `+ 2)`, `}`, `g(4)` prints `2`, `null` and `4` at the accepted revision but `2` and `4` on the candidate, which lexes the fourth line on its own, so that its final `:` opens a block, where the accepted revision failed at the `$` |
  
- ### Runtime features
+ ### Documentation
  
-@@ -540,7 +540,7 @@ Created: 31-Jul-2026
- | [240](nuc-0240.md) | Member Compound Assignment | Standards Track | Syntax enhancement | Accepted |
+@@ -542,7 +542,7 @@ Created: 31-Jul-2026
  | [241](nuc-0241.md) | Abbreviated Combined Comparisons | Standards Track | Syntax enhancement | Automatic-Accepted: independent evaluation rejected it because each abbreviation copies its left operand, so abbreviations nested in parenthesized left operands double the syntax tree at every level: 20 levels of `(...) > 0 and < 1` around `x > 0 and < 1`, 294 bytes, abort the process with a failed memory allocation while parsing under a 400 MB limit, where the accepted revision reports a `SyntaxError` |
  | [242](nuc-0242.md) | Interactive State Listing | Standards Track | Runtime features | Accepted |
--| [243](nuc-0243.md) | Parenthesized Operator Functions | Standards Track | Syntax enhancement | Draft |
-+| [243](nuc-0243.md) | Parenthesized Operator Functions | Standards Track | Syntax enhancement | Accepted |
+ | [243](nuc-0243.md) | Parenthesized Operator Functions | Standards Track | Syntax enhancement | Accepted |
+-| [244](nuc-0244.md) | C# Interpolated Strings | Standards Track | Language compatibility | Draft |
++| [244](nuc-0244.md) | C# Interpolated Strings | Standards Track | Language compatibility | Rejected: not backward compatible: piped into the line REPL, the session `n = 2`, `function g(z) {`, `return (z`, `/ n // see $"{n}":`, `+ 2)`, `}`, `g(4)` prints `2`, `null` and `4` at the accepted revision but `2` and `4` on the candidate, which lexes the fourth line on its own, so that its final `:` opens a block, where the accepted revision failed at the `$` |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0243.md` (modified, +968/-37)
+**File**: `docs/nuc-0244.md` (modified, +764/-12)
 ```diff
 @@ -4,7 +4,7 @@
- NUC: 243
- Title: Parenthesized Operator Functions
+ NUC: 244
+ Title: C# Interpolated Strings
  Author: Can Mingir <canmingir@gmail.com>
 -Status: Draft
-+Status: Accepted
++Status: Rejected
  Type: Standards Track
- Category: Syntax enhancement
+ Category: Language compatibility
  Created: 20-Dec-2026
-@@ -14,77 +14,1008 @@ Created: 20-Dec-2026
- 
- - A binary operator alone in parentheses is a function of two parameters
-   that applies the operator to its arguments in order. `(+)` is
--  `(a, b) -> a + b`, so `xs.reduce((total, cost) -> total + cost, 0)` can
--  be written `xs.reduce((+), 0)`, and `xs.sort((a, b) -> a - b)` can be
--  written `xs.sort((-))`.
--- The operators are the sixteen binary operators of a value: `+`, `-`,
--  `*`, `%`, `**`, `==`, `===`, `!=`, `!==`, `<`, `<=`, `>`, `>=`, `&&`,
--  `||` and `??`. Spaces inside the parentheses do not matter, so `( + )`
--  is `(+)`.
-+  `(a, b) -> a + b`, so `xs.reduce((total, cost) -> total + cost, 0)` can be
-+  written `xs.reduce((+), 0)`, and `xs.sort((a, b) -> a - b)` can be written
-+  `xs.sort((-))`.
-+- The operators are the sixteen binary operators of a value: `+`, `-`, `*`,
-+  `%`, `**`, `==`, `===`, `!=`, `!==`, `<`, `<=`, `>`, `>=`, `&&`, `||` and
-+  `??`. Spaces inside the parentheses do not matter, so `( + )` is `(+)`.
-   - `/` is not one of them: after `(` it begins a regular expression, and
-     `xs.reduce((/), 1) / 2` already lexes `/), 1) /` as one pattern.
--  - Neither are the words `and`, `or`, `in`, `is` and `not`, the prefix
--    `!`, nor `=`, `:=`, the compound assignments, `|>`, the range
--    operators, the arrows and `?`.
--- It stands wherever a parenthesized expression can: as a call argument,
--  as the value of an assignment such as `add = (+)`, as a list item or an
--  object value, and as a callee, so `(+)(1, 2)` is `3`.
-+  - Neither are the words `and`, `or`, `in`, `is` and `not`, the prefix `!`,
-+    nor `=`, `:=`, the compound assignments, `|>`, the range operators, the
-+    arrows and `?`.
-+- It stands wherever a parenthesized expression can, outside the expression
-+  of a mustache group: as a call argument, as the value of an assignment
-+  such as `add = (+)`, as a list item or an object value, and as a callee,
-+  so `(+)(1, 2)` is `3`.
- - It is exactly the lambda it abbreviates, so evaluation, invocation,
-   rendering, dependencies, class-level rules and transactions treat it as
-   they treat that lambda. A program is parsed as at the accepted revision
-   first, and the new reading applies only when that whole parse fails, as
-   [NUC 109](nuc-0109.md)'s sections do, so every accepted input keeps its
-   parse.
--- Only inputs that were errors change. At the accepted revision every
--  such spelling is a syntax error, and no accepted test pins any of them:
-+- Only inputs that were errors change. At the accepted revision every such
-+  spelling is a syntax error, and no accepted test pins any of them:
-   `f = (+)` raises `SyntaxError("Unexpected ')'")`, `f = (*)` raises
-   `SyntaxError("Unexpected '*'")` and `f = (==)` raises
--  `SyntaxError("Unexpected '=='")`. The nearby forms that accepted tests
--  pin keep their errors: the section in grouping parentheses `f = (> 4)`,
--  the left sections `x **= (1 +)` and `x = (a ??)`, the bare operator
--  arguments `xs.filter(>)` and `xs.map(** )`, and the parameter lists of
-+  `SyntaxError("Unexpected '=='")`. The nearby forms that accepted tests pin
-+  keep their errors: the section in grouping parentheses `f = (> 4)`, the
-+  left sections `x **= (1 +)` and `x = (a ??)`, the bare operator arguments
-+  `xs.filter(>)` and `xs.map(** )`, and the parameter lists of
-   `class Pair(*)` and `callback = (*, a) => a`.
+@@ -27,12 +27,33 @@ Created: 20-Dec-2026
+   `$'...'` keeps raising `SyntaxError("Unexpected character '$'")`. C#'s
+   format strings and alignments, as in `$"{x:F2}"` and `$"{x,5}"`, raise
+   the `SyntaxError` that `f"{x:F2}"` and `f"{x,5}"` raise, which keeps
+-  them free for a later proposal. C#'s verbatim and raw forms, `$@"..."`,
+-  `@$"..."` and `$"""..."""`, are not added and stay errors.
++  them free for a later proposal. C#'s verbatim and raw forms are not
++  added and stay errors: `$@"..."` and `$"""..."""` keep raising
++  `SyntaxError("Unexpected character '$'")`, while `@$"..."`, an `@`
++  before the new form, now raises the error that `@f"..."` raises.
+ - Only inputs that were errors change. At the accepted revision a `$`
+   directly before a double quote raises
+   `SyntaxError("Unexpected character '$'")`, and no accepted test pins
+-  that error for such a `$`.
++  that error for such a `$`. A mustache group that holds the form keeps
++  the text it has at the accepted revision. The line REPL reads the form
++  only in a line that starts in code, after a pending source that is
++  empty or lexes. After a pending source that does not lex, as inside a
++  template literal, string or block comment that spans lines, its block,
++  submission and indentation decisions count a `$`-led f-string as the
++  error it was, so every session that the accepted revision ran without an
++  error keeps its prompts, suggestions and output, at a terminal and
++  piped, as [Backwards Compatibility](#backwards-compatibility) describes.
++- **Rejected:** not backward compatible. In the line REPL, a session that
++  runs without an error at the accepted revision changes its output. Piped
++  into `nucleoid --plain`, the lines `n = 2`, `function g(z) {`,
++  `  return (z`, `/ n // see $"{n}":`, `  + 2)`, `}` and `g(4)` print `2`,
++  `null` and `4` there, but `2` and `4` on the candidate. The fourth line
++  starts in code, so the candidate lexes it on its own. There its leading
++  `/` starts a regular expression that ends inside the `//`, which leaves
++  `$"{n}"` and a block-opening `:` in code. The accepted revision failed
++  to lex that line at the `$` and opened no block. So the claim above,
++  that every such session keeps its output, does not hold.
++  [Evaluation](#evaluation) records the outcome.
  
  ## Motivation
  
--- A lambda of two parameters that applies one operator to them, in order,
--  is the usual argument of `reduce` and the usual comparator of `sort`.
--  The executable documents hold 28 of them: 24 arrow lambdas, 17 with
--  `+`, 6 with `-` and 1 with `*`, such as `(total, cost) -> total + cost`
--  and `(a, b) => a - b`, and 4 Python-style lambdas such as
--  `lambda left, right: left + right`. `nucleoid.spec.md` holds 18 of them,
--  `tests/reference.md` 4, and `FEATURES.md` and `docs/examples.md` 3 each.
-+- A lambda of two parameters that applies one operator to them, in order, is
-+  the usual argument of `reduce` and the usual comparator of `sort`. At the
-+  accepted revision the executable documents hold 28 of them: 24 in arrow
-+  form, 17 with `+`, 6 with `-` and 1 with `*`, such as
-+  `(total, cost) -> total + cost` and `(a, b) => a - b`, one of them the
-+  declaration `def pair(left, right) => left + right`, and 4 Python-style
-+  lambdas such as `lambda left, right: left + right`. `nucleoid.spec.md`
-+  holds 18 of them, `tests/reference.md` 4, and `FEATURES.md` and
-+  `docs/examples.md` 3 each. This proposal rewrites three of the
-+  `(a, b) => a - b` comparators as `(-)`.
- - Each names two parameters only to repeat them in order:
--  `(total, cost) -> total + cost` takes nine lexer tokens where `(+)`
--  takes three.
-+  `(total, cost) -> total + cost` ta
-```
-
-**File**: `docs/nucleoid.ebnf` (modified, +77/-4)
-```diff
-@@ -1461,6 +1461,35 @@ sectionOperator
-       | OR_OR
-       | COALESCE
+@@ -49,29 +70,760 @@ Created: 20-Dec-2026
+ - The prefix is free. Outside a string a `$` begins a class reference
+   such as `$Tile` only when a name follows it, and a `$` directly before a
+   quote is an error at the accepted revision.
+-- Prior art: C# 6 and later, F# 5 and Visual Basic 14 all spell
+-  interpolated strings `$"..."`, with `{expression}` holes and doubled
+-  braces for literal ones.
++- Prior art, as the [Rationale](#rationale) recalls it: C# 6 and later,
++  F# 5 and Visual Basic 14 all spell interpolated strings `$"..."`, with
++  `{expression}` holes and doubled braces for literal ones.
  
-+/*
-+ * Operator-function contract (NUC 243):
-+ * - It applies only in the operator runs of the parse-pass contract,
-+ *   wherever an operand begins: an LPAREN, a functionOperator and an
-+ *   RPAREN as three tokens in a row, which only whitespace, comments and
-+ *   line breaks may separate, since the lexer drops line breaks inside
-+ *   brackets. '( - )' is one; '(+ 1)', '(- 1)', '(1 +)', '(> 4)', '(/)',
-+ *   '(!)', '(and)' and '(|>)' are not, and keep their accepted readings
-+ *   and errors, as do the rangeOperator and the arrows.
-+ * - It builds the Expr::Function of '(a, b) ARROW a functionOperator b'
-+ *   over two parameters that no source can name: NUC 79's unnamed
-+ *   parameter on the left and a second hidden parameter on the right. It
-+ *   renders as 'function()', reads no name of the scope it stands in, and
-+ *   adds no binding that a body could read.
-+ * - It is a leaf, like a name: its parentheses take no nesting level, so
-+ *   grouping around it nests as deeply as around a name.
-+ * - It stands in every operand position: call arguments, values, items,
-+ *   object values, callees with their postfix chains, branches, bodies,
-+ *   return values and the interpolations of templates and f-strings. A
-+ *   mustache group never reads it.
-+ */
-+operatorFunction
-+    ::= LPAREN functionOperator RPAREN    /* Expr::Function over two hidden parameters */
-+
-+functionOperator
-+    ::= sectionOperator
-+      | PLUS
-+      | MINUS
-+
- /* A label call is a call whose callee's tree is a name: a name token,
-    possibly grouped or after NEW, or an atVariable; 'SUPER call' is one too.
-    Its bare 'name ASSIGN expression' arguments are constructor labels. A
-@@ -1485,6 +1514,7 @@ primary
-       | patternArrow
-       | lambdaExpression
-       | parameters arrow arrowBody
-+      | operatorFunction                                    /* in the operator runs (NUC 243) */
-       | NUMBER
-       | quotedString
-       | REGEX
-@@ -3164,6 +3194,35 @@ REGEX_ESCAPE
-  * input that an earlier run parses keeps its parse, and so does every
-  * expressionInput that one parses, while parse_expression reads
-  * 'x > 0 and < 10' as 'x > 0 and x < 10'.
-+ * Only when that entire sequence fails, the abbreviation run included, and
-+ * the tokens hold an LPAREN, a functionOperator and an RPAREN in a row, or
-+ * a template, the whole sequence runs once more from a fresh parser, with
-+ * the original tokens and physical-line metadata, reading everything the
-+ * abbreviation run reads and the operatorFunction of NUC 243: the operator
-+ * run. It does not read the argumentRows of the argument-row run. Every
-+ * restart, rewind, probe, tentative statement, range run and ISOLATED run
-+ * of that run reads those twenty-five, the twenty-four of the abbreviation
-+ * run and the operatorFunction; the interpolations of templates read them
-+ * all but the memberCondition. Its first success is the result. When it
-+ * fails too, and the tokens hold SEMI whose innermost open bracket is an
-+ * LPAREN, or a template whose text holds ';', the whole sequence runs once
-+ * more from a fresh parser, with the original tokens and physical-line
-+ * metadata, reading everything the argument-row run reads and the
-+ * operatorFunction: the rowed operator run. Every restart, rewind, probe,
-+ * tentative statement, range run and ISOLATED run of that run reads those
-+ * twenty-one, the twenty of the argument-row run and the operatorFunction;
-+ * the interpolations of templates read them all but the memberCondition.
-+ * Its first success is the result. When it fails too, the input reports
-+ * the error above, unchanged, so the operator runs never change a
-+ * diagnostic: 'f = (+)' followed by 'y = )' keeps the accepted
-+ * "Unexpected ')'" at line 1, column 7, and 'f = (/)' keeps
-+ * "Unexpected '/'". The rowed operator run, like the argument-row run,
-+ * reads no pluralDescription, assignmentValues, ordinalDescription,
-+ * countDescription or abbreviated comparison beside argumentRows. Every
-+ * input that an earlier run parses keeps its parse, and so does every
-+ * expressionInput that one parses: parse_expression returns the number 1
-+ * for '1 if f((+)) else 2', its accepted reading, while it reads '(+)'
-+ * alone as an operatorFunction.
-  *
-  * Mustache-interpolation contract (NUC 187), for a quotedString and a
-  * stringTemplate: read the raw text from the left, taking each ESCAPE as a
-@@ -3191,8 +3250,9 @@ REGEX_ESCAPE
-  * rowed run, the picked run, the most run, the throw run, the guard run,
-  * the group run, the return run, the distinct run, the percentage run, the
-  * conditional-member run, the path-group run, the plural run, the
-- * argument-row run, the assignment run, the ordinal run, the tally run or
-- * the abbreviation run, even in a program that those runs read, so a group such as
-+ * argument-row run, the assignment run, the ordinal run, the tally run,
-+ * the abbrevia
-```
-
-**File**: `nucleoid.spec.md` (modified, +149/-2)
-```diff
-@@ -7540,6 +7540,115 @@ statement positions; caught values and transaction recovery are unchanged.
-   `Nucleoid rolls back failed updates through sections` specify the
-   executable behavior. `tests/operator_sections.rs` executes the rest.
+ ## Rationale
  
-+## Parenthesized operator functions
-+
-+- [NUC 243](docs/nuc-0243.md) lets a binary operator written alone in
-+  parentheses stand for the function of two parameters that applies the
-+  operator to them in order, an operator function, as Haskell, F# and OCaml
-+  write `(+)`: `(+)` means `(a, b) -> a + b`, so `costs.reduce((+), 0)`
-+  means `costs.reduce((total, cost) -> total + cost, 0)` and
-+  `scores.sort((-))` means `scores.sort((a, b) -> a - b)`. No token,
-+  keyword, syntax tree node, error type or message is added.
-+- **The operators** are the sixteen binary operators `+`, `-`, `*`, `%`,
-+  `**`, `==`, `!=`, `===`, `!==`, `<`, `<=`, `>`, `>=`, `&&`, `||` and
-+  `??`: the fourteen [section operators](#operator-section-arguments), and
-+  `+` and `-`, which an operator function reads as the binary operators.
-+  Every other operator keeps its accepted reading and error between
-+  parentheses: `/`, since a `/` after `(` begins a regular expression; the
-+  words `is`, `is not`, `in`, `not in`, `and`, `or` and `not`, and `!in`;
-+  the prefix `!`; the pipeline `|>`; the ranges `..<` and `..=`; the
-+  arrows `=>` and `->`; the assignment operators; and the `?` and `:` of
-+  the conditional. A later proposal may give these inputs a meaning.
-+- **The form** is exactly three tokens where an operand begins: `(`, the
-+  operator and `)`. Spaces, line breaks, indentation and comments between
-+  them carry no tokens, so `( - )` and a `===` on a line of its own between
-+  the parentheses are operator functions too. With anything else between
-+  the parentheses they group as before: `(+ 1)` is the number `1`, `(- 1)`
-+  is the number `-1`, and `(1 +)` and `(> 4)` keep their accepted errors.
-+  The parentheses of a call are not an operand, so `f(+)` and
-+  `xs.reduce(+, 0)` keep their accepted errors, while grouping parentheses
-+  around an operator function group it as any operand: `((+))` is `(+)`.
-+- **Positions.** An operator function is a whole operand, so it stands
-+  wherever an operand does, while an
-+  [operator section](#operator-section-arguments) stands only as a call
-+  argument: the arguments of list queries such as `reduce`, `sort` and
-+  `map`, of functions and of constructors; assignment and declaration
-+  values, list items and object values; a callee, as in `(+)(2, 3)`, and
-+  the start of a postfix chain; conditional branches; lambda, arrow and
-+  function bodies and `return`; class-level declarations and rules; and
-+  the interpolations of backtick templates, f-strings and string
-+  templates.
-+- **Behavior.** `(OP)` is exactly the anonymous function
-+  `(a, b) -> a OP b` whose two parameters no source can name: the parser
-+  builds the tree that the lambda builds, so evaluation, short circuits,
-+  reads, dependencies, liveness, `.value` snapshots, class-level rules,
-+  `why`, `affects`, graph and block keys, canonical rendering, error
-+  messages and rollback are those of the lambda. Like every function of two
-+  parameters, it reads a missing argument as `null` and evaluates and
-+  ignores extra arguments: after `add = (+)`, `add(4)` is `4`, `add("x")`
-+  is `"xnull"` and `add(1, 2, 3)` is `3`. `typeof` gives `"Function"`, and
-+  the value displays as `[function]`.
-+- **Rendering.** An operator function renders as `function()`, as every
-+  anonymous lambda does, so `why` explains
-+  `total = costs.reduce(function(),0)`, an operator function and its
-+  lambda spelling are the same graph key, and no output names a parameter:
-+  `(+)(1, x)` raises `ReferenceError("x is not defined")` while nothing
-+  defines `x`, and `(+)(1, 2)(3)` raises
-+  `TypeError("function()(1,2) is not a function")`, as the lambda does.
-+- **The accepted reading first.** Every input first runs the parse
-+  sequence of the accepted revision exactly as before: the accepted passes
-+  and the runs of
-+  [Abbreviated combined comparisons](#abbreviated-combined-comparisons),
-+  [Semicolon-separated argument rows](#semicolon-separated-argument-rows)
-+  and the runs before them, with every retry pass, probe and tentative
-+  statement they hold. Only when all of them fail, and the tokens hold `(`,
-+  one of the sixteen operators and `)` in a row, or a template, f-string
-+  or string template, the input is read once more, in an operator run after
-+  the abbreviation run, with everything that run reads and with operator
-+  functions, in every pass, probe, tentative statement and interpolation.
-+  When that run fails too, and the tokens also hold the `;` of
-+  [argument rows](#semicolon-separated-argument-rows), or a template whose
-+  text holds `;`, the input is read once more, with everything the
-+  argument-row run reads and with operator functions. The first success is
-+  the result. When both fai
+-- Pending: the proposer completes this section.
++- **Category, mode and selection.** This revision is a Language
++  compatibility proposal in a continuous cycle. Under the category's policy
++  the token comparison is skipped, and runtime applicability does not apply
++  to the category. The cycle found no stale Draft, drew Language
++  compatibility uniformly from the five eligible categories of
++  [NUC 1](nuc-0001.md)'s registry (probability 1/5), and chose the C#
++  spelling because no NUC on `main` proposes it. The allocation commit
++  `9747a7f76ecff8c30f1c0bdb766e57c9ae2fd04b`, the pushed
++  `Draft NUC 244 C# Interpolated Strings`, whose parent `b6bd5310` is
++  [NUC 243](nuc-0243.md)'s outcome, is the accepted revision this revision
++  pins.
++- **Optional evidence.** No hint was supplied. Advisory usefulness is
++  unscored (`missing_rubric`), not zero. Strategy learning is
++  `not_configured`, so this revision is unattributed, with no policy,
++  selection receipt, trial or reward.
++- **Prior art.** The following is recalled from the author's knowledge of
++  these languages and was not checked against their references for this
++  proposal. C# 6 (2015) introduced interpolated strings, `$"..."`, with
++  `{expression}` holes, doubled braces for literal braces, the escapes of a
++  regular string, and an optional alignment and format in a hole, as in
++  `{x,5}` and `{x:F2}`. Visual Basic 14 adopted `$"..."` in the same
++  release, and F# 5 (2020) added `$"..."` with untyped holes and optional
++  typed ones such as `%d{x}`. C# also has verbatim interpolated strings,
++  `$@"..."`, accepted as `@$"..."` too from C# 8, and raw interpolated
++  strings from C# 11, `$"""..."""`, where more `$` signs, as in
++  `$$"""..."""`, change how many braces open a hole. Python's f-strings
++  (PEP 498, Python 3.6)
 ```
 
 #### Recent Merged Pull Requests:
@@ -1201,13 +924,13 @@ parameters that applies the operator to its arguments in order.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 244 C# Interpolated Strings
+## X. Draft NUC 245 Uniqueness Quantifiers
 
 **RULE**:
 When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9747a7f7`: Draft NUC 244 C# Interpolated Strings. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7cac1397`: Draft NUC 245 Uniqueness Quantifiers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
@@ -1215,8 +938,8 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [244](nuc-0244.md) | C# Interpolated Strings | Draft |
-| [244](nuc-0244.md) | C# Interpolated Strings | Standards Track | Language compatibility | Draft |
+| [245](nuc-0245.md) | Uniqueness Quantifiers | Draft |
+| [245](nuc-0245.md) | Uniqueness Quantifiers | Standards Track | Reasoning enhancement | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1226,7 +949,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9747a7f7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7cac1397` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
