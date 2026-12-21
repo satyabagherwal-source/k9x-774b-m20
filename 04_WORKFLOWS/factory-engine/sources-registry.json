@@ -17,12 +17,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "bitterbot-ai-bitterbot-desktop": {
-    "name": "Bitterbot-AI/bitterbot-desktop",
+    "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-21T02:37:58.484Z",
-    "lastVerified": "2026-12-21T02:37:58.484Z",
+    "lastChecked": "2026-12-21T03:38:48.958Z",
+    "lastVerified": "2026-12-21T03:38:48.958Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -31,15 +31,16 @@
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "1d06737d"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-21T03:22:23.752Z",
-    "lastVerified": "2026-12-21T03:22:23.752Z",
+    "lastChecked": "2026-12-21T03:38:48.972Z",
+    "lastVerified": "2026-12-21T03:38:48.972Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1123,9 +1124,9 @@
   "mimblewimble-grin": {
     "name": "grin",
     "officialUrl": "https://github.com/mimblewimble/grin",
-    "lastChecked": "2026-12-20T20:03:44.486Z",
+    "lastChecked": "2026-12-21T03:38:44.023Z",
     "revisionIdentifier": "dbaff34f",
-    "lastVerified": "2026-12-20T20:03:44.486Z"
+    "lastVerified": "2026-12-21T03:38:44.023Z"
   },
   "chroma-core-chroma": {
     "name": "chroma",
@@ -3245,9 +3246,9 @@
   "milvus-io-bootcamp": {
     "name": "bootcamp",
     "officialUrl": "https://github.com/milvus-io/bootcamp",
-    "lastChecked": "2026-12-19T20:54:00.177Z",
+    "lastChecked": "2026-12-21T03:38:46.508Z",
     "revisionIdentifier": "b2be8cc8",
-    "lastVerified": "2026-12-19T20:54:00.177Z"
+    "lastVerified": "2026-12-21T03:38:46.508Z"
   },
   "imsnif-bandwhich": {
     "name": "bandwhich",
@@ -7554,9 +7555,9 @@
   "aquasecurity-trivy-operator": {
     "name": "trivy-operator",
     "officialUrl": "https://github.com/aquasecurity/trivy-operator",
-    "lastChecked": "2026-12-19T23:27:39.308Z",
+    "lastChecked": "2026-12-21T03:38:41.490Z",
     "revisionIdentifier": "afd392c9",
-    "lastVerified": "2026-12-19T23:27:39.308Z"
+    "lastVerified": "2026-12-21T03:38:41.490Z"
   },
   "open-source-legal-opencontracts": {
     "name": "Open-Source-Legal/OpenContracts",
@@ -8185,12 +8186,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "oblador-react-native-vector-icons": {
-    "name": "oblador/react-native-vector-icons",
+    "name": "react-native-vector-icons",
     "officialUrl": "https://github.com/oblador/react-native-vector-icons",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-17T17:24:25.243Z",
-    "lastVerified": "2026-12-17T17:24:25.243Z",
+    "lastChecked": "2026-12-21T03:38:38.995Z",
+    "lastVerified": "2026-12-21T03:38:38.995Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-oblador-react-native-vector-icons",
@@ -8199,7 +8200,8 @@
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "ef49367c"
   },
   "veirt-weathr": {
     "name": "weathr",
@@ -9025,9 +9027,9 @@
   "matthart1983-netwatch": {
     "name": "netwatch",
     "officialUrl": "https://github.com/matthart1983/netwatch",
-    "lastChecked": "2026-12-19T09:14:52.272Z",
+    "lastChecked": "2026-12-21T03:38:33.960Z",
     "revisionIdentifier": "98319b96",
-    "lastVerified": "2026-12-19T09:14:52.272Z"
+    "lastVerified": "2026-12-21T03:38:33.960Z"
   },
   "hf-pyannote-speaker-diarization-community-1": {
     "name": "pyannote/speaker-diarization-community-1",
@@ -10700,9 +10702,9 @@
   "scrapy-plugins-scrapy-splash": {
     "name": "scrapy-splash",
     "officialUrl": "https://github.com/scrapy-plugins/scrapy-splash",
-    "lastChecked": "2026-12-15T08:17:48.290Z",
+    "lastChecked": "2026-12-21T03:38:36.464Z",
     "revisionIdentifier": "72a87882",
-    "lastVerified": "2026-12-15T08:17:48.290Z"
+    "lastVerified": "2026-12-21T03:38:36.464Z"
   },
   "yattee-yattee": {
     "name": "yattee",
