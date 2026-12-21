@@ -1413,10 +1413,10 @@
     "repository": "tickernelz/opencode-mem",
     "platform": "github",
     "sourceUrl": "https://github.com/tickernelz/opencode-mem",
-    "sourceVersion": "f97c5f3a",
+    "sourceVersion": "9555e5ab",
     "license": "MIT",
-    "contentHash": "a0bea4877b3bea1087859adfabafc851365bf3f9d0028a78b1cb9313b88ef53c",
-    "lastHarvestedAt": "2026-12-16T19:09:41.159Z",
+    "contentHash": "2a190214d962b419895b7ef987a8bcefaa17b7a8dbaefe45b3f576fdf354be6f",
+    "lastHarvestedAt": "2026-12-21T21:50:47.035Z",
     "learningId": "learn-github-tickernelz-opencode-mem"
   },
   "hf-autotrust-jev-35b-nvfp4": {
@@ -3453,10 +3453,10 @@
     "repository": "projectdiscovery/nuclei",
     "platform": "github",
     "sourceUrl": "https://github.com/projectdiscovery/nuclei",
-    "sourceVersion": "f09f5c19",
+    "sourceVersion": "81dc1125",
     "license": "MIT",
-    "contentHash": "ed43e19916f5daf67aa9f33d58fec2ded3d9f122cd0376dd146c9e42d1335bf9",
-    "lastHarvestedAt": "2026-12-21T15:03:19.846Z",
+    "contentHash": "e6beb06d44d398b0028f425195c4ca5e57327239b6b305a74fc14ca12d0fddc5",
+    "lastHarvestedAt": "2026-12-21T21:52:24.984Z",
     "learningId": "learn-github-projectdiscovery-nuclei"
   },
   "okteto-okteto": {

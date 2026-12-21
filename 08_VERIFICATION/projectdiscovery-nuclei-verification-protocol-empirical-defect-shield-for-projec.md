@@ -4,22 +4,22 @@
 {
   "source_repository": "projectdiscovery/nuclei",
   "source_url": "https://github.com/projectdiscovery/nuclei",
-  "source_version": "f09f5c19",
+  "source_version": "81dc1125",
   "license": "MIT",
-  "timestamp": "2026-12-21T15:03:20.383Z",
+  "timestamp": "2026-12-21T21:52:25.337Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-projectdiscovery-nuclei",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei) (Revision: `f09f5c19`).  
-> **License**: MIT | **Timestamp**: `2026-12-21T15:03:20.383Z`  
+> **Provenance**: Harvested from [projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei) (Revision: `81dc1125`).  
+> **License**: MIT | **Timestamp**: `2026-12-21T21:52:25.337Z`  
 > **Learning ID**: `learn-github-projectdiscovery-nuclei`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `projectdiscovery/nuclei` (Commit: `f09f5c19`)
+- **Target Repository**: `projectdiscovery/nuclei` (Commit: `81dc1125`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T15:03:17.422Z  
+> **Harvest Timestamp**: 2026-12-21T21:50:43.402Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Nuclei is a fast, customizable vulnerability scanner powered by the global security community and built on a simple YAML-based DSL, enabling collaboration to tackle trending vulnerabilities on the internet. It helps you find vulnerabilities in your applications, APIs, networks, DNS, and cloud configurations.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 33939 stars
+- **Stars / Engagement**: 33943 stars
 
 ---
 
@@ -1247,7 +1247,14 @@ func executerTier(executer protocols.Executer) int {
 // subtemplates are left to the workflow.
 func workflowTier(template *templates.Template) int {
 	tier := max(tierRecon, classifiedTier(template.Path, template.Info))
-	for _, root := range template.Workflows {
+	roots := template.Workflows
+	if template.CompiledWorkflow != nil {
+		roots = template.CompiledWorkflow.Workflows
+	}
+	for _, root := range roots {
+		if root == nil {
+			continue
+		}
 		for _, pair := range root.Executers {
 			if pair == nil || pair.Executer == nil {
 				continue
@@ -1490,7 +1497,13 @@ func planEntry(template *templates.Template, value *contextargs.MetaInput, selec
 		// on what it matches
 		entry.Requests = 0
 		for _, workflow := range template.CompiledWorkflow.Workflows {
+			if workflow == nil {
+				continue
+			}
 			for _, executer := range workflow.Executers {
+				if executer == nil || executer.Executer == nil {
+					continue
+				}
 				requests := executer.Executer.Requests()
 				entry.Requests += requests
 				entry.Cost += requests * weight(executer.TemplateType)
@@ -1615,6 +1628,9 @@ func (e *Engine) executeWorkflow(ctx *scan.ScanContext, w *workflows.Workflow) b
 	var pending sync.WaitGroup
 
 	for _, template := range w.Workflows {
+		if template == nil {
+			continue
+		}
 		newCtx := scan.NewScanContext(ctx.Context(), ctx.Input.Clone())
 		// Root steps do not own a waitgroup slot.
 		err := e.runWorkflowStep(template, newCtx, results, swg, &pending, nil)
@@ -1654,12 +1670,19 @@ func (e *Engine) runWorkflowStep(
 	template *workflows.WorkflowTemplate, ctx *scan.ScanContext, results *atomic.Bool,
 	swg *syncutil.AdaptiveWaitGroup, pending *sync.WaitGroup, releaseSlot func(),
 ) error {
+	if template == nil {
+		return nil
+	}
 	var firstMatched bool
 	var err error
 	var mainErr error
+	matcherMode := template.ConfiguredMatchers || len(template.Matchers) > 0
 
-	if len(template.Matchers) == 0 {
+	if !matcherMode {
 		for _, executer := range template.Executers {
+			if executer == nil || executer.Executer == nil {
+				continue
+			}
 			e.syncWorkflowInputToTemplateCtx(executer, ctx.Input)
 			executer.Options.Progress.AddToTotal(int64(executer.Executer.Requests()))
 
@@ -1698,11 +1721,14 @@ func (e *Engine) runWorkflowStep(
 			}
 		}
 	}
-	if len(template.Subtemplates) == 0 {
+	if !matcherMode && len(template.Subtemplates) == 0 {
 		results.CompareAndSwap(false, firstMatched)
 	}
-	if len(template.Matchers) > 0 {
+	if matcherMode && len(template.Matchers) > 0 {
 		for _, executer := range template.Executers {
+			if executer == nil || executer.Executer == nil {
+				continue
+			}
 			e.syncWorkflowInputToTemplateCtx(executer, ctx.Input)
 			executer.Options.Progress.AddToTotal(int64(executer.Executer.Requests()))
 
@@ -1716,7 +1742,7 @@ func (e *Engine) runWorkflowStep(
 				}
 
 				for _, matcher := range template.Matchers {
-					if !matcher.Match(event.OperatorsResult) {
+					if matcher == nil || !matcher.Match(event.OperatorsResult) {
 						continue
 					}
 
@@ -1725,6 +1751,9 @@ func (e *Engine) runWorkflowStep(
 						releaseSlot()
 					}
 					for _, subtemplate := range matcher.Subtemplates {
+						if subtemplate == nil {
+							continue
+						}
 						if err := swg.AddWithContext(ctx.Context()); err != nil {
 							return
 						}
@@ -1766,6 +1795,9 @@ func (e *Engine) runWorkflowStep(
 			releaseSlot()
 		}
 		for _, subtemplate := range template.Subtemplates {
+			if subtemplate == nil {
+				continue
+			}
 			if err := swg.AddWithContext(ctx.Context()); err != nil {
 				return err
 			}
@@ -1978,1084 +2010,473 @@ func (w *WorkPool) Refresh(ctx context.Context) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f09f5c19` (2026-12-21)
-**Commit Message**: fix(ssl): stop a cancelled scan instead of waiting out the handshake (#8866)
+### Incident Patch 1: `ad3ba2b5` (2026-12-21)
+**Commit Message**: fix(network): refuse a read-size below -1 instead of panicking (#8771)
 
-**File**: `pkg/protocols/common/protocolstate/dialer_attempts_test.go` (added, +321/-0)
+**File**: `pkg/protocols/network/network.go` (modified, +22/-0)
 ```diff
-@@ -0,0 +1,321 @@
-+package protocolstate
-+
-+import (
-+	"fmt"
-+	"runtime"
-+	"strings"
-+	"testing"
-+	"time"
-+
-+	"github.com/stretchr/testify/require"
-+
-+	"github.com/projectdiscovery/nuclei/v3/pkg/types"
-+)
-+
-+// An attempt that a cancelled request left behind still uses the shared dialer,
-+// so closing the engine waits for it instead of closing the dialer under it.
-+func TestCloseWaitsForTrackedDialerAttempt(t *testing.T) {
-+	executionID := t.Name()
-+	initExecution(t, executionID)
-+	finish, tracked := TrackDialerAttempt(executionID)
-+	require.True(t, tracked)
-+
-+	closed := make(chan struct{})
-+	go func() {
-+		Close(executionID)
-+		close(closed)
-+	}()
-+
-+	select {
-+	case <-closed:
-+		t.Fatal("Close returned while a tracked attempt was still using the dialer")
-+	case <-time.After(200 * time.Millisecond):
-+	}
-+
-+	finish()
-+
-+	select {
-+	case <-closed:
-+	case <-time.After(5 * time.Second):
-+		t.Fatal("Close did not return after the tracked attempt ended")
-+	}
-+}
-+
-+// Closing or cancelling one execution must not wait behind an attempt left
-+// running by a different execution: each execution has its own dialer and
-+// tracker.
-+func TestOtherExecutionDoesNotWaitForTrackedAttempt(t *testing.T) {
-+	first := t.Name() + "-first"
-+	second := t.Name() + "-second"
-+	initExecution(t, first)
-+	initExecution(t, second)
-+
-+	finishFirst, tracked := TrackDialerAttempt(first)
-+	require.True(t, tracked)
-+
-+	firstClosed := make(chan struct{})
-+	go func() {
-+		Close(first)
-+		close(firstClosed)
-+	}()
-+	waitForTrackerClosing(t, first)
-+
-+	// A cancel in another execution registers its attempt synchronously.
-+	trackedSecond := make(chan func(), 1)
-+	go func() {
-+		finish, ok := TrackDialerAttempt(second)
-+		if !ok {
-+			trackedSecond <- nil
-+			return
-+		}
-+		trackedSecond <- finish
-+	}()
-+	select {
-+	case finishSecond := <-trackedSecond:
-+		require.NotNil(t, finishSecond)
-+		finishSecond()
-+	case <-time.After(300 * time.Millisecond):
-+		finishFirst()
-+		<-firstClosed
-+		if finishSecond := <-trackedSecond; finishSecond != nil {
-+			finishSecond()
-+		}
-+		t.Fatal("TrackDialerAttempt on another execution blocked behind Close's wait")
-+	}
-+
-+	secondClosed := make(chan struct{})
-+	go func() {
-+		Close(second)
-+		close(secondClosed)
-+	}()
-+	select {
-+	case <-secondClosed:
-+	case <-time.After(300 * time.Millisecond):
-+		finishFirst()
-+		<-firstClosed
-+		<-secondClosed
-+		t.Fatal("Close on another execution blocked behind Close's wait")
-+	}
-+
-+	finishFirst()
-+	<-firstClosed
-+}
-+
-+// waitForTrackerClosing waits until Close has marked the tracker of executionID
-+// as closing and is waiting on its active attempts.
-+func waitForTrackerClosing(t *testing.T, executionID string) {
-+	t.Helper()
-+	deadline := time.Now().Add(5 * time.Second)
-+	for time.Now().Before(deadline) {
-+		value, ok := dialerAttempts.Load(executionID)
-+		if ok {
-+			tracker := value.(*dialerAttemptTracker)
-+			tracker.mu.Lock()
-+			closing := tracker.closing
-+			tracker.mu.Unlock()
-+			if closing {
-+				return
-+			}
-+		}
-+		time.Sleep(time.Millisecond)
-+	}
-+	t.Fatal("Close did not start waiting for the tracked attempt")
-+}
-+
-+// A cancel can select after Close has taken the tracker. The registration that
-+// follows must be refused rather than accepted into a wait nobody is holding,
-+// and an attempt that registered before Close still keeps the dialer open.
-+func TestDialerAttemptRegisteredAfterCloseIsRefused(t *testing.T) {
-+	executionID := t.Name()
-+	initExecution(t, executionID)
-+
-+	finish, tracked := TrackDialerAttempt(executionID)
-+	require.True(t, tracked)
-+
-+	closed := make(chan struct{})
-+	go func() {
-+		Close(executionID)
-+		close(closed)
-+	}()
-+
-+	// Close has taken the tracker and is waiting on the attempt it counted.
-+	finish()
-+	select {
-+	case <-closed:
-+	case <-time.After(5 * time.Second):
-+		t.Fatal("Close did not return after the tracked attempt ended")
-+	}
-+
-+	lateFinish, lateTracked := TrackDialerAttempt(executionID)
-+	require.False(t, lateTracked, "a registration after Close would not be waited for, so it must be refused")
-+	require.Nil(t, lateFinish)
-+
-+	// The dialer stays open for the attempt that was counted, and a refused one
-+	// changes nothing: closing again returns at once.
-+	closedAgain := make(chan struct{})
-+	go func() {
-+		Close(executionID)
-+		close(closedAgain)
-+	}()
-+	select {
-+	case <-closedAgain:
-+	case <-time.After(5 * time.Second):
-+		t.Fatal("Close waited for an attempt that was refused")
-+	}
-+}
-+
-+// A cancel can select after Close even when no attempt was tracked before it.
-+// Close still has to mark the id as closing, so that late registration is
-+// refused instead of accepted into a wait that already ended.
-+func TestDialerAttemptAfterCloseWithNoPriorAttemptIsRefused(t *testing.T) {
-+	executionID := t.Name()
-+	t.Cleanup(func() { dialerAttempts.Delete(executionID) })
-+
-+	Close(executionID)
-+
-+	lateFinish, lateTracked := TrackDialerAttempt(executionID)
-+	require.False(t, lateTracked, "a registration after Close would not be wa
-```
-
-**File**: `pkg/protocols/common/protocolstate/state.go` (modified, +132/-0)
-```diff
-@@ -8,6 +8,7 @@ import (
- 	"regexp"
- 	"slices"
- 	"strings"
-+	"sync"
- 	"time"
- 
- 	"github.com/go-sql-driver/mysql"
-@@ -27,6 +28,9 @@ import (
- 
- var (
- 	dialers *mapsutil.SyncLockMap[string, *Dialers]
-+	// dialerAttempts tracks, per execution id, the work that is using the shared
-+	// dialer and can outlive the request that started it.
-+	dialerAttempts sync.Map
+@@ -18,6 +18,11 @@ import (
+ 	fileutil "github.com/projectdiscovery/utils/file"
  )
  
- func init() {
-@@ -70,6 +74,7 @@ func Init(options *types.Options) error {
- 			!slices.Equal(existingDialers.ExcludeTargets, options.ExcludeTargets)
- 		existingDialers.Unlock()
- 		if policyChanged {
-+			waitForDialerAttempts(options.ExecutionId)
- 			if existingDialers.Fastdialer != nil {
- 				existingDialers.Fastdialer.Close()
- 			}
-@@ -250,6 +255,12 @@ func initDialers(options *types.Options) error {
- 
- 	_ = dialers.Set(options.ExecutionId, dialersInstance)
- 
-+	// The id has a dialer again, so the tracker that Close marked as closing is
-+	// dropped: an id that is initialized again starts from a clean tracker, and
-+	// its next Close waits for the attempts it counts. A registration that
-+	// arrives after Close and before this point is still refused.
-+	dialerAttempts.Delete(options.ExecutionId)
++// maxReadSize caps a single network read for read-size and per-input read so
++// a template cannot trigger an out-of-range slice panic or an unbounded
++// allocation. It is large enough for templates that read more than 8 MiB.
++const maxReadSize = 64 * 1024 * 1024
 +
- 	// Set a custom dialer for the "nucleitcp" protocol.  This is just plain TCP, but it's registered
- 	// with a different name so that we do not clobber the "tcp" dialer in the event that nuclei is
- 	// being included as a package in another application.
-@@ -353,8 +364,129 @@ func interfaceAddresses(interfaceName string) ([]net.Addr, error) {
- 	return addrs, nil
- }
+ // Request contains a Network protocol request to be made from a template
+ type Request struct {
+ 	// ID is the optional id of the request
+@@ -171,6 +176,23 @@ func (request *Request) GetID() string {
+ func (request *Request) Compile(options *protocols.ExecutorOptions) error {
+ 	var err error
  
-+// dialerAttemptTracker counts the uses of the shared dialer of one execution that
-+// can outlive the request that started them, and remembers when the dialer is
-+// closing so no attempt can register after the wait.
-+type dialerAttemptTracker struct {
-+	mu      sync.Mutex
-+	cond    *sync.Cond
-+	active  int
-+	closing bool
-+}
-+
-+func newDialerAttemptTracker() *dialerAttemptTracker {
-+	tracker := &dialerAttemptTracker{}
-+	tracker.cond = sync.NewCond(&tracker.mu)
-+	return tracker
-+}
-+
-+// TrackDialerAttempt registers a use of the shared dialer of executionId that can
-+// outlive the request that started it, and returns the function that ends it.
-+// Close waits for the tracked attempts before it closes the dialer, so work a
-+// cancelled request left behind cannot dial through a closed dialer.
-+//
-+// It reports false when the dialer of executionId is already closing. An attempt
-+// registered then would not be waited for, so the caller must not use the dialer.
-+// Registration and the start of the wait take the same lock, so an attempt is
-+// either counted or refused, never missed.
-+func TrackDialerAttempt(executionId string) (done func(), ok bool) {
-+	// An id with no open dialer has nothing for this attempt to use: its Close
-+	// has already returned, so counting the attempt here would let it slip past
-+	// the wait that ended and run on a closed dialer. Close removes the dialer
-+	// only after waitForDialerAttempts returns, so an attempt that registered
-+	// before it is still waited for.
-+	if _, present := dialers.Get(executionId); !present {
-+		return nil, false
++	// read-size is template input and only -1 (read all) means anything below
++	// zero. Any other negative size would panic the read allocation at scan
++	// time, so the template is refused here instead.
++	if request.ReadSize < -1 {
++		return errors.Errorf("invalid read-size %d: use -1 to read all, or a positive size", request.ReadSize)
 +	}
-+	value, created := dialerAttempts.LoadOrStore(executionId, newDialerAttemptTracker())
-+	tracker := value.(*dialerAttemptTracker)
-+	tracker.mu.Lock()
-+	defer tracker.mu.Unlock()
-+	if tracker.closing {
-+		return nil, false
++	// read-all replaces the size with -1 before the read, so a size that is
++	// never used is not refused for being large.
++	if !request.ReadAll && request.ReadSize > maxReadSize {
++		return errors.Errorf("invalid read-size %d: maximum is %d bytes", request.ReadSize, maxReadSize)
 +	}
-+	// The dialer can close between the check above and this registration: Close
-+	// deletes it, and the Close of another execution drops the tracker this id
-+	// kept, so the LoadOrStore above can hand back a fresh one. Checking again
-+	// under the lock Close takes before it marks the tracker closing means the
-+	// attempt is either counted before that wait starts, and so waited for, or
-+	// refused here, never counted on a dialer that is already gone.
-+	if _, present := dialers.Get(executionId); !present {
-+		if created {
-+			dialerAttempts.CompareAndDelete(executionId, value)
++	for _, input := range request.Inputs {
++		if input != nil && input.Read > maxReadSize {
++			return errors.Errorf("invalid read %d for input: maximum is %d bytes", input.Read, maxReadSize)
 +		}
-+		return nil, false
 +	}
-+	tracker.active++
-+	return func() {
-+		tracker.mu.Lock()
-+		defer tracker.mu.Unlock()
-+		tracker.active--
-+		if tracker.active == 0 {
-+			tracker.cond.Broadcast()
-+		}
-+	}, true
-+}
 +
-+// waitForDialerAttempts marks the tracker of executionId as closing and waits for
-+// the tracked attempts to end. The tracker is left in place, so a registration
-+// that arrives afterwards is refused instead of slipping past this wait.
-+func waitForDialerAttempts(executionId string) {
-+	forgetClosedDialerAttempts(executionId)
-+	value, _ := dialerAttempts.LoadOrStore(executionId, newDialerAttemptTracker())
-+	tracker := value.(*dialerAttemptTracker)
-+	tracker.mu.Lock()
-+	tracker.closing = true
-+	for tracker.active > 0 {
-+		tracker.cond.Wait()
-+	}
-+	tracker.mu.Unlock()
-+}
-+
-+// forgetClosedDialerAttempts drops the trackers of executions other than keepId
-+// that are closed and have no attempt in flight. A closed tracker has to outlive
-+// its own Close, so a registration that arrives afterwards is refused instead o
+ 	request.options = options
+ 	for _, address := range request.Address {
+ 		// check if the connection should be encrypted
 ```
 
-**File**: `pkg/protocols/ssl/ssl.go` (modified, +64/-4)
+**File**: `pkg/protocols/network/network_test.go` (modified, +67/-0)
 ```diff
-@@ -1,6 +1,7 @@
- package ssl
- 
- import (
-+	"context"
- 	"fmt"
- 	"maps"
- 	"net"
-@@ -247,12 +248,56 @@ func (request *Request) allowedAddress(host string) (string, error) {
+@@ -88,6 +88,73 @@ func TestCompileDeduplicatesPorts(t *testing.T) {
+ 	require.Equal(t, []string{"21", "22"}, request.ports)
  }
  
- // connect grabs the tls response, retrying with the fallback backend when one
--// is configured.
--func (request *Request) connect(host, ip, port string) (*clients.Response, error) {
-+// is configured, and stops waiting as soon as ctx is done.
-+//
-+// tlsx takes no context, so a handshake already in flight cannot be aborted from
-+// here: it ends at the deadline tlsx sets on the connection. Running it on its own
-+// goroutine means a cancelled scan returns at once instead of waiting that
-+// deadline out, which with cipher enumeration is one deadline per cipher. An
-+// attempt the cancel abandons is registered with the dialer it uses, so closing
-+// the engine waits for it instead of closing the dialer under it.
-+func (request *Request) connect(ctx context.Context, host, ip, port string) (*clients.Response, error) {
-+	type attempt struct {
-+		response *clients.Response
-+		err      error
-+	}
++// Compile refuses a read-size below -1, because any negative size other than -1
++// (read all) would panic the read allocation at scan time. -1 and a positive
++// size still compile.
++func TestCompileRejectsReadSizeBelowMinusOne(t *testing.T) {
++	options := testutils.DefaultOptions
++	testutils.Init(options)
 +
-+	// Buffered, so an attempt that is abandoned on cancel still exits when it
-+	// finishes rather than blocking on the send.
-+	done := make(chan attempt, 1)
-+	go func() {
-+		response, err := request.connectWithFallback(ctx, host, ip, port)
-+		done <- attempt{response: response, err: err}
-+	}()
-+
-+	select {
-+	case result := <-done:
-+		return result.response, result.err
-+	case <-ctx.Done():
-+		// Only the attempt this cancel abandons outlives the request, so only
-+		// it holds up closing the dialer. A connect the request waits for ends
-+		// with it.
-+		finish, tracked := protocolstate.TrackDialerAttempt(request.options.Options.ExecutionId)
-+		if tracked {
-+			go func() {
-+				<-done
-+				finish()
-+			}()
++	templateID := "testing-network-readsize"
++	executerOpts := testutils.NewMockExecuterOptions(options, &testutils.TemplateInfo{
++		ID:   templateID,
++		Info: model.Info{SeverityHolder: severity.Holder{Severity: severity.Low}, Name: "test"},
++	})
++	newRequest := func(readSize int) *Request {
++		return &Request{
++			ID:       templateID,
++			Address:  []string{"{{Host}}"},
++			Port:     "80",
++			ReadSize: readSize,
++			Inputs:   []*Input{{Data: "test-data"}},
 +		}
-+		return nil, ctx.Err()
 +	}
++
++	err := newRequest(-2).Compile(executerOpts)
++	require.ErrorContains(t, err, "invalid read-size")
++
++	require.NoError(t, newRequest(-1).Compile(executerOpts))
++	require.NoError(t, newRequest(1024).Compile(executerOpts))
 +}
 +
-+// connectWithFallback runs the handshake on the configured backend and retries it
-+// on the fallback backend when one is configured.
-+func (request *Request) connectWithFallback(ctx context.Context, host, ip, port string) (*clients.Response, error) {
- 	response, err := request.tlsx.Connect(host, ip, port)
- 	if err == nil || request.tlsxFallback == nil {
- 		return response, err
- 	}
-+	if ctxErr := ctx.Err(); ctxErr != nil {
-+		return nil, ctxErr
-+	}
- 	fallbackResponse, fallbackErr := request.tlsxFallback.Connect(host, ip, port)
- 	if fallbackErr != nil {
- 		return nil, fmt.Errorf("%w; fallback: %w", err, fallbackErr)
-@@ -352,20 +397,35 @@ func (request *Request) ExecuteWithResults(input *contextargs.Context, dynamicVa
- 		return err
- 	}
- 	if err := request.options.RateLimitTakeContext(input.Context(), addressToDial); err != nil {
-+		if ctxErr := input.Context().Err(); ctxErr != nil {
-+			return errors.Wrap(ctxErr, "ssl scan canceled")
++// Compile keeps accepting the positive sizes that worked before, including
++// reads above 8 MiB, and refuses a read-size or per-input read above
++// maxReadSize.
++func TestCompileRejectsReadSizeAboveMax(t *testing.T) {
++	options := testutils.DefaultOptions
++	testutils.Init(options)
++
++	templateID := "testing-network-readsize-max"
++	executerOpts := testutils.NewMockExecuterOptions(options, &testutils.TemplateInfo{
++		ID:   templateID,
++		Info: model.Info{SeverityHolder: severity.Holder{Severity: severity.Low}, Name: "test"},
++	})
++	newRequest := func(readSize, inputRead int) *Request {
++		return &Request{
++			ID:       templateID,
++			Address:  []string{"{{Host}}"},
++			Port:     "80",
++			ReadSize: readSize,
++			Inputs:   []*Input{{Data: "test-data", Read: inputRead}},
 +		}
- 		requestOptions.Output.Request(requestOptions.TemplateID, input.MetaInput.Input, request.Type().String(), err)
- 		requestOptions.Progress.IncrementFailedRequestsBy(1)
- 		return errkit.Wrap(err, "could not take rate limit")
- 	}
- 
-+	if ctxErr := input.Context().Err(); ctxErr != nil {
-+		// A cancel ends the scan. It is not a failure of this host, and every
-+		// request after it would report the same one.
-+		return errors.Wrap(ctxErr, "ssl scan canceled")
 +	}
 +
- 	timeStart := time.Now()
--	response, err := request.connect(host, hostIp, port)
-+	response, err := request.connect(input.Context(), host, hostIp, port)
- 	duration := time.Since(timeStart)
--	request.options.HostBackoffObserveDial(addressToDial, err)
- 	if err != nil {
-+		if ctxErr := input.Context().Err(); ctxErr != nil {
-+			// The connect stopped because the scan was cancelled, not because the
-+			// host failed, so it is not observed against the host.
-+			return errors.Wrap(ctxErr, "ssl scan canceled")
-+		}
-+		request.options.HostBackoffObserveDial(addressToDial, err)
- 		requestOptions.Output.Request(requestOptions.TemplateID, input.MetaInput.Input, request.Type().String(), err)
- 		requestOptions.Progress.IncrementFailedRequestsBy(1)
- 		return errkit.Wrap(err, "could not connect to server")
- 	}
-+	request.options.HostBackoffObserveDial(addressToDial, nil)
- 
- 	requestOptions.Output.Request(requestOptions.TemplateID, hostPort, request.Type().String(), err)
- 	requestOptions.Progress.IncrementRequests()
++	require.NoError(t, newRequest(8388608, 0).Compile(executerOpts))
++	require.NoError(t, newRequest(16777216, 0).Compile(executerOpts))
++	require.NoError(t, newRequest(0, 8388608).Compile(executerOpts))
++	require.NoError(t, newRequest(0, 16777216).Compile(executerOpts))
++	require.NoError(t, newRequest(maxReadSize, 0).Compile(executerOpts))
++	require.ErrorContains(t, newRequest(maxReadSize+1, 0).Compile(executerOpts), "invalid read-size")
++	require.NoError(t, newRequest(0, maxReadSize).Compile(executerOpts))
++	require.ErrorContains(t, newRequest(0, maxReadSize+1).Compile(executerOpts), "invalid read")
++
++	// read-all replaces the size with -1 before the read, so the size is not
++	// used and a large one is not refused.
++	readAll := newRequest(maxReadSize+1, 0)
++	readAll.ReadAll = true
++	require.NoError(t, readAll.Compile(executerOpts))
++}
++
+ func TestRequestsIncludesPayloadExecutions(t *testing.T) {
+ 	options := testutils.DefaultOptions
+ 	testutils.Init(options)
 ```
 
-**File**: `pkg/protocols/ssl/ssl_cancel_test.go` (added, +254/-0)
+**File**: `pkg/protocols/network/request.go` (modified, +9/-0)
 ```diff
-@@ -0,0 +1,254 @@
-+package ssl //nolint:testpackage // it builds the unexported Request
+@@ -763,6 +763,15 @@ func ConnReadNWithTimeout(conn net.Conn, n int64, timeout time.Duration) ([]byte
+ 	case 0:
+ 		n = 4096 // default buffer size
+ 	}
++	// Compile rejects a read-size below -1, but this function is exported, so a
++	// negative size other than -1 (read all) is refused here instead of letting
++	// make panic on it.
++	if n < 0 {
++		return nil, fmt.Errorf("invalid read size %d", n)
++	}
++	if n > maxReadSize {
++		return nil, fmt.Errorf("invalid read size %d: maximum is %d bytes", n, maxReadSize)
++	}
+ 	b := make([]byte, n)
+ 	_ = conn.SetDeadline(time.Now().Add(timeout))
+ 	count, err := conn.Read(b)
+```
+
+**File**: `pkg/protocols/network/request_readsize_test.go` (added, +48/-0)
+```diff
+@@ -0,0 +1,48 @@
++package network //nolint:testpackage // it uses the unexported request helpers of this package
 +
 +//nolint:depguard // No depguard rules are configured, so its default list allows only the standard library.
 +import (
-+	"context"
++	"math"
 +	"net"
-+	"sync"
-+	"sync/atomic"
 +	"testing"
 +	"time"
 +
 +	"github.com/stretchr/testify/require"
-+
-+	"github.com/projectdiscovery/nuclei/v3/internal/tests/testutils"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/output"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/contextargs"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/protocolstate"
-+	"github.com/projectdiscovery/ratelimit"
 +)
 +
-+// silentListener accepts connections and answers nothing, so the TLS handshake
-+// can only end at the deadline tlsx sets on the connection. The returned channel
-+// is closed once the first connection is in, which is when the client is in the
-+// handshake.
-+func silentListener(t *testing.T) (net.Listener, <-chan struct{}, *atomic.Int32) {
-+	t.Helper()
-+
-+	listener, err := net.Listen("tcp", "127.0.0.1:0")
-+	require.NoError(t, err)
-+
-+	var accepted atomic.Int32
-+	ready := make(chan struct{})
-+	var readyOnce sync.Once
-+	var mu sync.Mutex
-+	var conns []net.Conn
-+
-+	// acceptDone lets cleanup wait until the loop can no longer append a
-+	// connection, so no accepted connection is left open behind it.
-+	acceptDone := make(chan struct{})
-+	go func() {
-+		defer close(acceptDone)
-+		for {
-+			conn, err := listener.Accept()
-+			if err != nil {
-+				return
-+			}
-+			accepted.Add(1)
-+			mu.Lock()
-+			conns = append(conns, conn)
-+			mu.Unlock()
-+			readyOnce.Do(func() { close(ready) })
-+		}
-+	}()
-+
++// Compile rejects a read-size below -1, but ConnReadNWithTimeout is exported, so
++// a negative size other than -1 (read all) has to come back as an error instead
++// of panicking in the slice allocation.
++func TestConnReadNWithTimeoutNegativeReadSize(t *testing.T) {
++	client, server := net.Pipe()
 +	t.Cleanup(func() {
-+		_ = listener.Close()
-+		<-acceptDone
-+		mu.Lock()
-+		defer mu.Unlock()
-+		for _, conn := range conns {
-+			_ = conn.Close()
-+		}
++		_ = client.Close()
++		_ = server.Close()
 +	})
 +
-+	return listener, ready, &accepted
++	_, err := ConnReadNWithTimeout(client, -2, time.Second)
++	require.Error(t, err)
 +}
 +
-+// TestSSLScanStopsOnCancel covers a cancelled scan against a host that accepts the
-+// connection and never finishes the handshake. tlsx exposes no context, so the
-+// scan used to sit in the handshake until the configured timeout ran out, and
-+// with cipher enumeration until it ran out once per cipher. Cancelling has to
-+// return the scan at once instead.
-+//
-+//nolint:exhaustruct,exhaustruct_v5,paralleltest // fixtures keep zero-value defaults; the test options are global
-+func TestSSLScanStopsOnCancel(t *testing.T) {
-+	options := testutils.DefaultOptions.Copy()
-+	// The handshake is only bounded by this timeout: a scan that waits it out
-+	// cannot pass the bound below.
-+	options.Timeout = 10
-+	options.Retries = 1
-+	options.SetExecutionID(t.Name())
-+	testutils.Init(options)
-+	t.Cleanup(func() { testutils.Cleanup(options) })
++// A size above maxReadSize has to come back as an error instead of allocating
++// that many bytes or panicking on an out-of-range length, while the maximum
++// itself is still accepted.
++func TestConnReadNWithTimeoutLargeReadSize(t *testing.T) {
++	client, server := net.Pipe()
++	t.Cleanup(func() {
++		_ = client.Close()
++		_ = server.Close()
++	})
 +
-+	// Registered after the options cleanup, so the connections are closed first and
-+	// the attempt the cancelled scan leaves behind ends before the dialer does.
-+	listener, ready, accepted := silentListener(t)
-+
-+	executerOpts := testutils.NewMockExecuterOptions(options, &testutils.TemplateInfo{ID: "ssl-cancel"})
-+	request := &Request{ID: "ssl-cancel", Address: dialedAddress}
-+	require.NoError(t, request.Compile(executerOpts))
-+
-+	ctx, cancel := context.WithCancel(context.Background())
-+	t.Cleanup(cancel)
-+	input := contextargs.NewWithInput(ctx, listener.Addr().String())
-+
-+	done := make(chan error, 1)
 +	go func() {
-+		done <- request.ExecuteWithResults(input, nil, nil, func(*output.InternalWrappedEvent) {})
++		_, _ = server.Write([]byte("x"))
 +	}()
++	data, err := ConnReadNWithTimeout(client, maxReadSize, time.Second)
++	require.NoError(t, err)
++	require.Equal(t, "x", string(data))
 +
-+	// Cancel only once the connection is in: a cancel before that ends the scan
-+	// in the pre-connect guard, which says nothing about the handshake.
-+	select {
-+	case <-ready:
-+	case <-time.After(5 * time.Second):
-+		t.Fatal("the scan never reached the handshake, so it proves nothing about cancelling it")
-+	}
-+
-+	cancel()
-+	cancelledAt := time.Now()
-+
-+	select {
-+	case err := <-done:
-+		require.Positive(t, accepted.Load(), "the scan never reached the handshake, so it proves nothing about cancelling it")
-+		require.ErrorIs(t, err, context.Canceled)
-+		require.Less(t, time.Since(cancelledAt), 2*time.Second, "the cancelled scan waited out the handshake timeout")
-+	case <-time.After(5 * time.Second):
-+		t.Fatal("the cancelled scan did not return")
++	for _, n := range []int64{maxReadSize + 1, math.MaxInt64} {
++		_, err := ConnReadNWithTimeout(client, n, 50*time.Millisecond)
++		require.ErrorContains(t, err, "invalid read size")
 +	}
 +}
-+
-+// TestSSLDialerCloseDoesNotWaitForAnAnsweredConnect covers the other half of the
-+// cancel path: closing the engine while a scan runs on a context that never
-+// cancels, as the CLI's signal handler does. The connect of such a scan ends with
-+// its request, so closing the dialer must not sit out its handshake.
-+//
-+//nolint:exhaustruct,exhaustruct_v5,paralleltest // fixtures keep zero-value defaults; the test options are global
-+func TestSSLDialerCloseDoesNotWaitForAnAnsweredConnect(t *testing.T) {
-+	options := testutils.DefaultOptions.Copy()
-+	// The handshake is only bounded by this timeout: a close that waits it out
-+	// cannot pass the bound below.
-+	options.Timeout = 10
-+	options.Retries = 1
-+	options.SetExecutionID(t.Name())
-+	testutils.Init(options)
-+	t.Cleanup(func() { testutils.Cleanup(options) 
 ```
 
 ---
 
-### Incident Patch 2: `2510aee7` (2026-12-21)
-**Commit Message**: fix(operators): decide a response read from the operator, not the word (#8791)
+### Incident Patch 2: `81dc1125` (2026-12-21)
+**Commit Message**: fix(utils): strip path, query, and fragment before parsing host and port in http probe (#9050)
 
-**File**: `pkg/operators/common/dslmarkers/markers.go` (modified, +30/-7)
+**File**: `pkg/utils/http_probe.go` (modified, +51/-4)
 ```diff
-@@ -164,7 +164,7 @@ func findDSLStringMarkers(expression string, data map[string]interface{}, string
- 				return nil, fmt.Errorf("unresolved DSL placeholder %q is not inside a string literal", expr)
- 			}
+@@ -31,7 +31,8 @@ var httpFirstSchemes = []string{
+ // DetermineSchemeOrder returns the schemes to try for a scheme-less input,
+ // most likely first
+ func DetermineSchemeOrder(input string) []string {
+-	if _, port, err := net.SplitHostPort(input); err == nil {
++	authority, _ := splitAuthorityAndSuffix(input)
++	if _, port, err := net.SplitHostPort(authority); err == nil {
+ 		// if input has port that is commonly used for HTTP, return http then https
+ 		if sliceutil.Contains(commonHttpPorts, port) {
+ 			return httpFirstSchemes
+@@ -79,14 +80,60 @@ func ProbeURLWithContext(ctx context.Context, input string, httpxclient *httpx.H
  
--			got := dslStringMarker{start: index, end: end, expr: unescapeForLiteral(expr, stringSpan.quote), quote: stringSpan.quote}
-+			got := dslStringMarker{start: index, end: end, expr: UnescapeForLiteral(expr, stringSpan.quote), quote: stringSpan.quote}
- 			markers = append(markers, got)
- 			occupiedSpans = append(occupiedSpans, textSpan{start: index, end: end})
- 			start = end
-@@ -184,7 +184,7 @@ func findDSLStringMarkers(expression string, data map[string]interface{}, string
- 		markers = append(markers, dslStringMarker{
- 			start: match[0],
- 			end:   match[1],
--			expr:  unescapeForLiteral(expression[match[2]:match[3]], stringSpan.quote),
-+			expr:  UnescapeForLiteral(expression[match[2]:match[3]], stringSpan.quote),
- 			quote: stringSpan.quote,
+ // normalizeProbeInput rewrites unbracketed IPv6 literals to bracketed host form.
+ func normalizeProbeInput(input string) string {
+-	if strings.Contains(input, "://") || strings.HasPrefix(input, "[") {
++	if strings.HasPrefix(input, "[") {
++		return escapeBracketedZone(input)
++	}
++	if hasURLScheme(input) {
+ 		return input
+ 	}
+-	addr, err := netip.ParseAddr(input)
++	host, suffix := splitAuthorityAndSuffix(input)
++	addr, err := netip.ParseAddr(host)
+ 	if err != nil || !addr.Is6() {
+ 		return input
+ 	}
+-	return fmt.Sprintf("[%s]", addr.String())
++	return fmt.Sprintf("[%s]%s", escapeZone(addr.String()), suffix)
++}
++
++// hasURLScheme reports whether input has :// before any path, query, or
++// fragment delimiter.
++func hasURLScheme(input string) bool {
++	idx := strings.Index(input, "://")
++	if idx < 0 {
++		return false
++	}
++	delimiter := strings.IndexAny(input, "/?#")
++	return delimiter < 0 || idx < delimiter
++}
++
++func escapeZone(host string) string {
++	percent := strings.IndexByte(host, '%')
++	if percent < 0 || isPercentEscape(host[percent:]) {
++		return host
++	}
++	return host[:percent] + "%25" + escapeZone(host[percent+1:])
++}
++
++func escapeBracketedZone(input string) string {
++	end := strings.IndexByte(input, ']')
++	if end < 0 {
++		return input
++	}
++	percent := strings.IndexByte(input[:end], '%')
++	if percent < 0 || isPercentEscape(input[percent:end]) {
++		return input
++	}
++	return input[:percent] + "%25" + input[percent+1:]
++}
++
++func isPercentEscape(s string) bool {
++	return strings.HasPrefix(s, "%25")
++}
++
++func splitAuthorityAndSuffix(input string) (authority, suffix string) {
++	if idx := strings.IndexAny(input, "/?#"); idx >= 0 {
++		return input[:idx], input[idx:]
++	}
++	return input, ""
+ }
+ 
+ type inputLivenessChecker struct {
+```
+
+**File**: `pkg/utils/http_probe_test.go` (modified, +37/-0)
+```diff
+@@ -82,6 +82,19 @@ func TestNormalizeProbeInput(t *testing.T) {
+ 	}{
+ 		{"::1:8065", "[::1:8065]"},
+ 		{"fe80::1", "[fe80::1]"},
++		{"fe80::1/status", "[fe80::1]/status"},
++		{"2001:db8::1?x=1", "[2001:db8::1]?x=1"},
++		{"fe80::1%eth0/status", "[fe80::1%25eth0]/status"},
++		{"fe80::1%eth0", "[fe80::1%25eth0]"},
++		{"fe80::1%12/status", "[fe80::1%2512]/status"},
++		{"fe80::1%ab/status", "[fe80::1%25ab]/status"},
++		{"[fe80::1%eth0]/status", "[fe80::1%25eth0]/status"},
++		{"[fe80::1%25eth0]/status", "[fe80::1%25eth0]/status"},
++		{"[fe80::1%12]/status", "[fe80::1%2512]/status"},
++		{"fe80::1/path?next=http://example.com", "[fe80::1]/path?next=http://example.com"},
++		{"http://example.com:80/path", "http://example.com:80/path"},
++		{"[::1]/hello%20world", "[::1]/hello%20world"},
++		{"[::1]?q=%20", "[::1]?q=%20"},
+ 		{"[::1]:8065", "[::1]:8065"},
+ 		{"127.0.0.1:8080", "127.0.0.1:8080"},
+ 		{"example.com:443", "example.com:443"},
+@@ -94,3 +107,27 @@ func TestNormalizeProbeInput(t *testing.T) {
  		})
  	}
-@@ -250,14 +250,14 @@ func markersInLiterals(expression string, stringSpans []stringLiteralSpan) []dsl
- 			// left to the expression language. An escaped pair inside one of the
- 			// helper's quoted arguments is a literal the helper reads, not text
- 			// the expression owns, so the marker still resolves.
--			if escapedOpenerOutsideLiteral(unescapeForLiteral(expression[index+2:end-2], span.quote)) {
-+			if escapedOpenerOutsideLiteral(UnescapeForLiteral(expression[index+2:end-2], span.quote)) {
- 				continue
- 			}
- 
- 			markers = append(markers, dslStringMarker{
- 				start: index,
- 				end:   end,
--				expr:  unescapeForLiteral(expression[index+2:end-2], span.quote),
-+				expr:  UnescapeForLiteral(expression[index+2:end-2], span.quote),
- 				quote: span.quote,
- 			})
- 			index = end - 1
-@@ -356,10 +356,12 @@ func unescapeLiteralWithOffsets(raw string, quote byte) (string, []int) {
- 	return string(decoded), ends
- }
- 
--// unescapeForLiteral undoes the escapes the marker source carries for the string
-+// UnescapeForLiteral undoes the escapes the marker source carries for the string
- // literal it sits in, so a marker inside a double-quoted literal renders the
--// helper expression it names rather than one holding literal backslashes.
--func unescapeForLiteral(expr string, quote byte) string {
-+// helper expression it names rather than one holding literal backslashes. A caller
-+// that scans a quoted part's source text for markers uses this first, so the text
-+// it scans is the expression the resolver reads. With no quote it changes nothing.
-+func UnescapeForLiteral(expr string, quote byte) string {
- 	if quote == 0 {
- 		return expr
- 	}
-@@ -457,3 +459,24 @@ func escapedOpenerOutsideLiteral(expression string) bool {
- 
- 	return false
  }
 +
-+// StringLiteralSpan is one quoted part of an expression: the offsets of its text,
-+// without the quotes, and the byte that quotes it.
-+type StringLiteralSpan struct {
-+	Start int
-+	End   int
-+	Quote byte
-+}
-+
-+// StringLiteralSpans returns the quoted parts of an expression, in order. A caller
-+// that needs the quoting rule without the marker resolution uses this instead of
-+// carrying its own scanner, so the rule lives in one place. The quote byte comes
-+// with each part because a caller that reads the part's source text decodes its
-+// escapes first, and which escapes exist depends on the quote.
-+func StringLiteralSpans(expression string) []StringLiteralSpan {
-+	var spans []StringLiteralSpan
-+	for _, span := range findStringLiteralSpans(expression) {
-+		spans = append(spans, StringLiteralSpan{Start: span.start, End: span.end, Quote: span.quote})
-+	}
-+	return spans
-+}
-```
-
-**File**: `pkg/operators/extractors/extractors.go` (modified, +1/-1)
-```diff
-@@ -161,5 +161,5 @@ func (extractor *Extractor) NeedsResponse() bool {
- 			}
- 		}
- 	}
--	return matchers.MentionsResponse(extractor.DSL, extractor.Regex)
-+	return matchers.MentionsResponse(extractor.Regex) || matchers.DSLMentionsResponse(extractor.DSL)
- }
-```
-
-**File**: `pkg/operators/extractors/needs_response_test.go` (added, +56/-0)
-```diff
-@@ -0,0 +1,56 @@
-+package extractors
-+
-+import (
-+	"testing"
-+
-+	"github.com/stretchr/testify/require"
-+)
-+
-+// The extractor side follows the same rule as the matcher side: a regex reads the
-+// response only through a template marker, a DSL expression only as a variable,
-+// and a kval key only when the key is the response itself. Literal text that
-+// happens to contain the word does not force the full response to be built.
-+func TestExtractorNeedsResponseOnlyForRealResponseReads(t *testing.T) {
++func TestDetermineSchemeOrderWithPathQueryAndFragment(t *testing.T) {
 +	tests := []struct {
-+		name      string
-+		extractor *Extractor
-+		want      bool
++		input    string
++		expected []string
 +	}{
-+		{"regex that merely contains the word", &Extractor{
-+			Type:  ExtractorTypeHolder{ExtractorType: RegexExtractor},
-+			Regex: []string{`response: (\w+)`},
-+		}, false},
-+		{"dsl string literal that merely contains the word", &Extractor{
-+			Type: ExtractorTypeHolder{ExtractorType: DSLExtractor},
-+			DSL:  []string{`to_upper('response')`},
-+		}, false},
-+		{"regex marker reading the response", &Extractor{
-+			Type:  ExtractorTypeHolder{ExtractorType: RegexExtractor},
-+			Regex: []string{`{{response}}`},
-+		}, true},
-+		{"dsl variable", &Extractor{
-+			Type: ExtractorTypeHolder{ExtractorType: DSLExtractor},
-+			DSL:  []string{`contains(response, 'admin')`},
-+		}, true},
-+		{"kval key that is the response", &Extractor{
-+			Type: ExtractorTypeHolder{ExtractorType: KValExtractor},
-+			KVal: []string{"response"},
-+		}, true},
-+		{"kval key that is a header", &Extractor{
-+			Type: ExtractorTypeHolder{ExtractorType: KValExtractor},
-+			KVal: []string{"content_type"},
-+		}, false},
-+		{"part numbered response", &Extractor{
-+			Type:  ExtractorTypeHolder{ExtractorType: RegexExtractor},
-+			Part:  "response_2",
-+			Regex: []string{`admin`},
-+		}, true},
++		{"example.com:80/login", []string{"http", "https"}},
++		{"example.com:8080/api/v1", []string{"http", "https"}},
++		{"example.com:8081/v1:check", []string{"http", "https"}},
++		{"[::1]:8080/health", []string{"http", "https"}},
++		{"example.com:8080?x=1", []string{"http", "https"}},
++		{"example.com:8080#top", []string{"http", "https"}},
++		{"example.com:443/api", []string{"https", "http"}},
++		{"example.com/path:8080", []string{"https", "http"}},
++		{"example.com?next=host:8080", []string{"https", "http"}},
 +	}
 +
-+	for _, test := range tests {
-+		t.Run(test.name, func(t *testing.T) {
-+			require.NoError(t, test.extractor.CompileExtractors())
-+			require.Equal(t, test.want, test.extractor.NeedsResponse())
++	for _, tc := range tests {
++		t.Run(tc.input, func(t *testing.T) {
++			actual := DetermineSchemeOrder(tc.input)
++			require.Equal(t, tc.expected, actual)
 +		})
 +	}
 +}
 ```
 
-**File**: `pkg/operators/matchers/matchers.go` (modified, +274/-5)
-```diff
-@@ -3,8 +3,12 @@ package matchers
- import (
- 	"regexp"
- 	"strings"
-+	"unicode"
- 
- 	"github.com/projectdiscovery/govaluate"
-+
-+	"github.com/projectdiscovery/nuclei/v3/pkg/operators/common/dslmarkers"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/marker"
- )
- 
- // Matcher is used to match a part in the output from a protocol.
-@@ -244,7 +248,9 @@ func (matcher *Matcher) NeedsResponse() bool {
- 			}
- 		}
- 	}
--	return MentionsResponse(matcher.DSL, matcher.Words, matcher.Regex)
-+	// An llm matcher compares the responses named by its inputs, so those markers
-+	// are a read of the response too.
-+	return MentionsResponse(matcher.Words, matcher.Regex, matcher.Inputs) || DSLMentionsResponse(matcher.DSL)
- }
- 
- // IsResponseVar reports whether name is the full response or a numbered copy of it.
-@@ -253,15 +259,278 @@ func IsResponseVar(name string) bool {
- 	return name == "response" || strings.HasPrefix(name, "response_")
- }
- 
--// MentionsResponse reports whether any value refers to the response by name,
--// either as a DSL variable or as a {{response}} placeholder.
-+// MentionsResponse reports whether any value reads the response through a
-+// template marker, either the {{response}} form or the §response§ form. It covers
-+// words, regexes and llm inputs, which are templates too.
-+//
-+// Only markers count. The literal text of a word or regex is matched against the
-+// part the matcher selects, so a word such as "x-response-format" is text to find
-+// in the body and never needs the response itself. Searching the raw value for the
-+// substring "response" counted it as a read, which made the http protocol build the
-+// full raw response for matchers that never look at it.
- func MentionsResponse(values ...[]string) bool {
- 	for _, list := range values {
- 		for _, value := range list {
--			if strings.Contains(strings.ToLower(value), "response") {
--				return true
-+			// A value with no marker carries no expression, and the scan
-+			// allocates a mask the length of the value before it can say so. A
-+			// plain word such as "x-response-format" is the common case: the
-+			// check runs for every word of every matcher on every response.
-+			if !strings.Contains(value, marker.ParenthesisOpen) && !strings.Contains(value, marker.General) {
-+				continue
-+			}
-+			for _, expression := range templateExpressions(value) {
-+				if mentionsResponseIdentifier(withoutStringLiterals(expression, true)) {
-+					return true
-+				}
- 			}
-+			// A general marker holds a placeholder key rather than an expression:
-+			// the replacer looks the whole candidate up, so the text between two
-+			// markers is a read only when all of it is a response variable. A word
-+			// split out of it, as in `§body§ response §body§`, is text the replacer
-+			// leaves alone.
-+			for _, key := range generalMarkerContents(value) {
-+				if IsResponseVar(key) {
-+					return true
-+				}
-+			}
-+		}
-+	}
-+	return false
-+}
-+
-+// DSLMentionsResponse reports whether a DSL expression reads the response as a
-+// variable. The expression is scanned with its string literals removed, so a
-+// pattern such as contains(body, 'response') does not count.
-+//
-+// It backs up the compiled variables of a matcher or extractor, which are exact
-+// once the expression is compiled and are the reason this is only a fallback.
-+func DSLMentionsResponse(expressions []string) bool {
-+	for _, expression := range expressions {
-+		if mentionsResponseIdentifier(withoutStringLiterals(expression, true)) {
-+			return true
-+		}
-+	}
-+	return false
-+}
-+
-+// templateExpressions returns the expressions a value carries inside curly
-+// markers. The general §...§ form holds placeholder keys rather than expressions,
-+// and `generalMarkerContents` reads those.
-+func templateExpressions(value string) []string {
-+	var expressions []string
-+
-+	// The value is a word, a regex or an llm input: a template rather than a DSL
-+	// expression, so the quotes around a marker are output text and not a quoting
-+	// layer. The marker's own expression is decoded where it is read as code, in
-+	// withoutStringLiterals.
-+
-+	for rest := value; ; {
-+		open := strings.Index(rest, marker.ParenthesisOpen)
-+		if open < 0 {
-+			break
-+		}
-+		inner := rest[open+len(marker.ParenthesisOpen):]
-+		closing := markerCloseIndex(inner)
-+		if closing < 0 {
-+			break
-+		}
-+		expressions = append(expressions, inner[:closing])
-+		rest = inner[closing+len(marker.ParenthesisClose):]
-+	}
-+
-+	return expressions
-+}
-+
-+// generalMarkerContents returns the text between each neighbouring pair of
-+// general markers, in the order they appear.
-+//
-+// The markers are collected in one pass and paired afterwards. Pairing while
-+// scanning cannot cover the shapes that matter: a brace inside a curly
-+// expression, as in {{base64('§')}}, is an argument rather than the opening of a
-+// general marker, and a name that resolves nothing is skipped at run time and
-+// the next pair is tried, so §a§ §response§ reads the response through the pai
-```
+---
 
-**File**: `pkg/operators/matchers/needs_response_test.go` (added, +194/-0)
+### Incident Patch 3: `70765f00` (2026-12-21)
+**Commit Message**: fix(variables): see the variable a nested marker reads (#8860)
+
+**File**: `pkg/protocols/common/expressions/referenced_names_test.go` (modified, +48/-0)
 ```diff
-@@ -0,0 +1,194 @@
-+package matchers
-+
-+import (
-+	"testing"
-+
-+	"github.com/stretchr/testify/require"
-+)
-+
-+// A matcher reads the full response only through its part, through a template
-+// marker in a word or regex, or through a DSL variable. The literal text of a
-+// pattern is matched against whatever part the matcher selects, so a word or a
-+// regex that merely contains the substring "response" says nothing about needing
-+// the response itself, and neither does a DSL string literal. Treating those as
-+// reads made the http protocol build the full raw response for matchers that
-+// never look at it.
-+func TestNeedsResponseOnlyForRealResponseReads(t *testing.T) {
-+	tests := []struct {
-+		name    string
-+		matcher *Matcher
-+		want    bool
+@@ -50,6 +50,26 @@ func TestReferencedNamesExactKey(t *testing.T) {
+ 	require.NotContains(t, ReferencedNames("{{concat(first, second)}}"), "concat(first, second)")
+ }
+ 
++// TestReferencedNamesNestedMarker covers a marker inside a helper's string
++// argument. The scan stops at the first closing brace, so the outer marker's text
++// is not a name; the name that matters is the inner one, and a value that reads it
++// has to be evaluated after it.
++func TestReferencedNamesNestedMarker(t *testing.T) {
++	for _, tc := range []struct {
++		value string
++		want  []string
 +	}{
-+		{"word that merely contains the word", &Matcher{
-+			Type:  MatcherTypeHolder{MatcherType: WordsMatcher},
-+			Words: []string{"x-response-format"},
-+		}, false},
-+		{"regex that merely contains the word", &Matcher{
-+			Type:  MatcherTypeHolder{MatcherType: RegexMatcher},
-+			Regex: []string{`(?i)^response code: \d+$`},
-+		}, false},
-+		{"dsl string literal that merely contains the word", &Matcher{
-+			Type: MatcherTypeHolder{MatcherType: DSLMatcher},
-+			DSL:  []string{`contains(body, 'response')`},
-+		}, false},
-+		{"dsl quoted marker reading the response", &Matcher{
-+			Type: MatcherTypeHolder{MatcherType: DSLMatcher},
-+			DSL:  []string{`'{{response}}' != ''`},
-+		}, true},
-+		{"dsl quoted marker that is not the response", &Matcher{
-+			Type: MatcherTypeHolder{MatcherType: DSLMatcher},
-+			DSL:  []string{`'{{host}}' != ''`},
-+		}, false},
-+		{"dsl quoted marker that mentions the response only as data", &Matcher{
-+			Type: MatcherTypeHolder{MatcherType: DSLMatcher},
-+			DSL:  []string{`'{{contains(body, "response")}}' == 'true'`},
-+		}, false},
-+		{"dsl quoted marker with nested response placeholder", &Matcher{
-+			Type: MatcherTypeHolder{MatcherType: DSLMatcher},
-+			DSL:  []string{`'{{contains("{{response}}", "HTTP")}}' == 'true'`},
-+		}, true},
-+		{"dsl variable that is not the response", &Matcher{
-+			Type: MatcherTypeHolder{MatcherType: DSLMatcher},
-+			DSL:  []string{`contains(all_headers, 'server')`},
-+		}, false},
-+		{"word marker reading the response", &Matcher{
-+			Type:  MatcherTypeHolder{MatcherType: WordsMatcher},
-+			Words: []string{"{{response}}"},
-+		}, true},
-+		// A numbered read is covered end to end on dev already, because the _2
-+		// turns on the request condition that builds the full response. The case
-+		// this change is about is the unnumbered one above.
-+		{"word marker reading a numbered response", &Matcher{
-+			Type:  MatcherTypeHolder{MatcherType: WordsMatcher},
-+			Words: []string{"prefix {{response_2}} suffix"},
-+		}, true},
-+		{"general marker reading the response", &Matcher{
-+			Type:  MatcherTypeHolder{MatcherType: WordsMatcher},
-+			Words: []string{"§response§"},
-+		}, true},
-+		{"marker that is not the response", &Matcher{
-+			Type:  MatcherTypeHolder{MatcherType: WordsMatcher},
-+			Words: []string{"{{host}}/responses"},
-+		}, false},
-+		{"word marker that mentions the response only as data", &Matcher{
-+			Type:  MatcherTypeHolder{MatcherType: WordsMatcher},
-+			Words: []string{"{{base64('response')}}"},
-+		}, false},
-+		{"word marker with nested response placeholder", &Matcher{
-+			Type:  MatcherTypeHolder{MatcherType: WordsMatcher},
-+			Words: []string{"{{base64('{{response}}')}}"},
-+		}, true},
-+		{"word marker with closing braces inside quoted argument", &Matcher{
-+			Type:  MatcherTypeHolder{MatcherType: WordsMatcher},
-+			Words: []string{"{{len('}}') < len(response)}}"},
-+		}, true},
-+		{"dsl variable", &Matcher{
-+			Type: MatcherTypeHolder{MatcherType: DSLMatcher},
-+			DSL:  []string{`len(response) > 0`},
-+		}, true},
-+		{"dsl numbered variable", &Matcher{
-+			Type: MatcherTypeHolder{MatcherType: DSLMatcher},
-+			DSL:  []string{`contains(response_1, 'admin')`},
-+		}, true},
-+		{"llm inputs reading numbered responses", &Matcher{
-+			Type:   MatcherTypeHolder{MatcherType: LLMMatcher},
-+			Prompt: "do these two responses differ",
-+			Inputs: []string{"{{response_1}}", "{{response_2}}"},
-+		}, true},
-+		{"llm inputs reading bodies", &Matcher{
-+			Type:   MatcherTypeHolder{MatcherType: LLMMatcher},
-+			Prompt: "do these two responses differ",
-+			Inputs: []string{"{{body_1}}", "{{body_2}}"},
-+		}, false},
-+		{"part response", &Matcher{
-+			Type:  MatcherTypeHolder{MatcherType: WordsMatcher},
-+			Part:  "response",
-+			Words: []string{"admin"},
-+		}, true},
-+		{"part body", &Matcher{
-+			Type:  MatcherTypeHolder{MatcherType: WordsMatcher},
-+			Part:  "body",
-+			Words: []string{"admin"},
-+		}, false},
-+		// A general marker after a curly one is still a read: the brace inside the
-+		// curly expression is an argument, and pairing the general markers across
-+		// it puts this one at the wrong end of the pair.
-+		{"general marker after a curly expression holding a brace", &Matcher{
-+			Type:  MatcherTypeHolder{MatcherType: 
++		{value: `{{to_upper('{{second}}')}}`, want: []string{"second"}},
++		{value: `{{to_upper('x{{second}}y')}}`, want: []string{"second"}},
++		{value: `{{concat('{{first}}', '{{second}}')}}`, want: []string{"first", "second"}},
++		{value: `{{to_upper('{{second}}')}}-{{third}}`, want: []string{"second", "third"}},
++	} {
++		t.Run(tc.value, func(t *testing.T) {
++			require.Equal(t, tc.want, ReferencedNames(tc.value))
++		})
++	}
++}
++
+ // TestReferencedNamesNestedMarkers covers names read by a marker nested in an
+ // expression's string argument. The inner marker is replaced before the outer
+ // expression runs, so the names it reads are dependencies of the outer value.
+@@ -58,6 +78,22 @@ func TestReferencedNamesNestedMarkers(t *testing.T) {
+ 	require.Equal(t, []string{"body", "needle"}, ReferencedNames("{{contains(body, '{{needle}}')}}"))
+ }
+ 
++// TestReferencedNamesNestedMarkerBraces covers a nested marker whose helper
++// arguments hold a single brace. A pattern that excludes braces cannot see the
++// outer marker at all, so the name inside it was lost and the value that read it
++// ran before it.
++func TestReferencedNamesNestedMarkerBraces(t *testing.T) {
++	require.Equal(t, []string{"second"}, ReferencedNames(`{{concat('{', '{{second}}')}}`))
++	require.Equal(t, []string{"second"}, ReferencedNames(`{{concat('{{second}}', '}')}}`))
++}
++
++// TestReferencedNamesOuterBareNames covers names the outer expression reads
++// beside the markers nested in it: they are not markers, so only the outer
++// expression names them.
++func TestReferencedNamesOuterBareNames(t *testing.T) {
++	require.ElementsMatch(t, []string{"first", "second"}, ReferencedNames(`{{concat('{{first}}', second)}}`))
++}
++
+ // TestReferencedNamesSharedSectionDelimiter covers two section markers that share
+ // a delimiter: the one that closes the first opens the second, so skipping it
+ // loses the second name and the value that reads it runs in the wrong order.
+@@ -142,3 +178,15 @@ func TestAnalyzeValueIncompleteScan(t *testing.T) {
+ 	require.True(t, AnalyzeValue("{{hostname}}/{{path}}").Complete)
+ 	require.True(t, AnalyzeValue("plain text").Complete)
+ }
++
++// TestCallsHelperBesideANestedMarker covers a helper call next to a nested
++// marker. The reading stopped at the nested marker's closing braces, so the
++// outer call was not a call and the value looked fixed: it was evaluated once at
++// decode and every input reused that one result.
++func TestCallsHelperBesideANestedMarker(t *testing.T) {
++	require.True(t, CallsHelper(`{{concat('{{base}}', rand_int(1, 1000000))}}`))
++	require.True(t, CallsHelper(`{{to_upper('{{second}}')}}`))
++	require.True(t, CallsHelper(`{{sha256('{"method":"GET","url":"' + esc_url + '"}')}}`))
++	require.False(t, CallsHelper(`{{base}}`))
++	require.False(t, CallsHelper(`{{first + second}}`))
++}
 ```
 
-**File**: `pkg/protocols/http/request.go` (modified, +18/-5)
+**File**: `pkg/protocols/common/expressions/variables_bench_test.go` (modified, +15/-0)
 ```diff
-@@ -1829,11 +1829,22 @@ func (request *Request) executeRequest(input *contextargs.Context, generatedRequ
- 		}
- 		defer releaseBody()
- 	}
--	if generatedRequest.sendTimeout > 0 && generatedRequest.request != nil {
--		ctx, cancel := context.WithTimeoutCause(
--			generatedRequest.request.Context(), generatedRequest.sendTimeout, generatedRequest.sendTimeoutCause)
--		defer cancel()
--		generatedRequest.request = generatedRequest.request.WithContext(ctx)
-+	// Start sendTimeout right before the network exchange so pre-send work
-+	// (dumping, variable checks, auth, and client pool setup) does not eat
-+	// into the HTTP request deadline.
-+	var cancelSendTimeout context.CancelFunc
-+	defer func() {
-+		if cancelSendTimeout != nil {
-+			cancelSendTimeout()
-+		}
-+	}()
-+	startSendTimeout := func() {
-+		if generatedRequest.sendTimeout > 0 && generatedRequest.request != nil {
-+			var ctx context.Context
-+			ctx, cancelSendTimeout = context.WithTimeoutCause(
-+				generatedRequest.request.Context(), generatedRequest.sendTimeout, generatedRequest.sendTimeoutCause)
-+			generatedRequest.request = generatedRequest.request.WithContext(ctx)
-+		}
- 	}
+@@ -1,6 +1,7 @@
+ package expressions
  
- 	// wrap one more callback for validation and fixing event
-@@ -1967,6 +1978,7 @@ func (request *Request) executeRequest(input *contextargs.Context, generatedRequ
- 			if generatedRequest.request.URL != nil {
- 				hostname = generatedRequest.request.URL.Host
- 			}
-+			startSendTimeout()
- 			resp, err = generatedRequest.pipelinedClient.Dor(generatedRequest.request)
- 			sent = true
- 		}
-@@ -2133,6 +2145,7 @@ func (request *Request) executeRequest(input *contextargs.Context, generatedRequ
- 			if request.options != nil && request.options.HostBackoff != nil {
- 				generatedRequest.request.WithContext(httpclientpool.WithRedirectBackoff(generatedRequest.request.Context(), request.options.HostBackoffWait))
- 			}
-+			startSendTimeout()
- 			resp, err = executingClient.Do(generatedRequest.request)
- 			sent = true
- 
-```
-
-**File**: `pkg/protocols/http/request_condition.go` (modified, +2/-28)
-```diff
-@@ -3,8 +3,8 @@ package http
  import (
- 	"regexp"
- 	"slices"
--	"strings"
- 
-+	"github.com/projectdiscovery/nuclei/v3/pkg/operators/matchers"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols"
++	"fmt"
+ 	"strings"
+ 	"testing"
  )
- 
-@@ -42,7 +42,7 @@ func (request *Request) NeedsRequestCondition() bool {
- 
- func checkRequestConditionExpressions(expressions ...string) bool {
- 	return slices.ContainsFunc(expressions, func(expression string) bool {
--		return reRequestCondition.MatchString(withoutStringLiterals(expression))
-+		return reRequestCondition.MatchString(matchers.WithoutStringLiterals(expression))
- 	})
+@@ -28,3 +29,17 @@ func BenchmarkContainsUnresolvedVariables(b *testing.B) {
+ 		})
+ 	}
+ }
++
++// BenchmarkReferencedNamesNestedMarkers measures the dependency scan over a
++// value that nests a marker in every one of its markers.
++func BenchmarkReferencedNamesNestedMarkers(b *testing.B) {
++	for _, count := range []int{400, 800} {
++		value := strings.Repeat(`{{to_upper('{{second}}')}}`, count)
++		b.Run(fmt.Sprintf("%d markers", count), func(b *testing.B) {
++			b.ReportAllocs()
++			for b.Loop() {
++				ReferencedNames(value)
++			}
++		})
++	}
++}
+```
+
+**File**: `pkg/protocols/common/variables/variables_order_test.go` (modified, +15/-0)
+```diff
+@@ -274,6 +274,21 @@ variables:
+ 	require.Equal(t, "example.com-tail", got["first"])
  }
  
-@@ -55,29 +55,3 @@ func checkRequestConditionInputs(inputs ...string) bool {
- 	})
- }
- 
--func withoutStringLiterals(expression string) string {
--	var out strings.Builder
--	var quote byte
--	for i := 0; i < len(expression); i++ {
--		c := expression[i]
--		switch {
--		case quote == 0 && (c == '"' || c == '\'' || c == '`'):
--			quote = c
--		case quote != 0 && c == '\\' && quote != '`' && i+1 < len(expression):
--			i++
--		case quote != 0 && c == quote:
--			quote = 0
--		case quote != 0 && c == '{' && strings.HasPrefix(expression[i:], "{{"):
--			end := strings.Index(expression[i:], "}}")
--			closing := strings.IndexByte(expression[i:], quote)
--			if end < 0 || (closing >= 0 && closing < end) {
--				continue
--			}
--			out.WriteString(expression[i : i+end+2])
--			i += end + 1
--		case quote == 0:
--			out.WriteByte(c)
--		}
--	}
--	return out.String()
--}
++// TestEvaluateNestedMarkerReadsLaterVariable covers a value that reads another
++// variable through a marker inside a helper's string argument. The dependency is
++// inside the outer marker's own text, so missing it evaluates the value first and
++// leaves the unresolved marker where the value belongs.
++func TestEvaluateNestedMarkerReadsLaterVariable(t *testing.T) {
++	variables := decodeVariables(t, `
++variables:
++  outer: "{{to_upper('{{second}}')}}"
++  second: "value"
++`)
++
++	got := variables.Evaluate(map[string]interface{}{})
++	require.Equal(t, "VALUE", got["outer"], "the helper reads the value of second")
++}
++
+ // TestEvaluateResolvesSectionMarkerAfterText covers a section marker that follows
+ // text: the delimiter that opens the second marker is the one that closed the
+ // first, so the text between them must not make the scan skip it.
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #9081** (closed): fix(hostratelimit): keep a returning host's spent budget across eviction (@hakarrr)
+- **PR #9079** (closed): fix(templates): parse a template from a reader with the strict syntax setting (@hakarrr)
 - **PR #9072** (2026-12-21): chore(deps): bump peter-evans/create-pull-request from 8.1.3 to 8.1.4 in the workflows group (@dependabot[bot])
 - **PR #9071** (2026-12-21): chore(deps): bump the modules group with 14 updates (@dependabot[bot])
-- **PR #9051** (2026-12-20): fix(input/raw): strip UTF-8 BOM and avoid duplicate CR when terminating headers (@751836594)
-- **PR #9032** (closed): feat(input): add -strict-probe flag to skip HTTP fallback when httpx probe fails (@furious-05)
-- **PR #9026** (2026-12-19): fix(signer): initialize the protocol pools before reading a template (@hakarrr)
-- **PR #9025** (2026-12-19): fix(dns): return context error when trace lookup deadline expires (@Amirhosseing)
+- **PR #9059** (2026-12-21): docs: add Arabic translation for README (@moamen-ui)
+- **PR #9055** (2026-12-21): fix(generate-checksum): make paths relative to the input directory (@Manoj7ar)
 
 ---
 
@@ -3075,69 +2496,42 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ssl): stop a cancelled scan instead of waiting out the handshake
+## X. network): refuse a read-size below -1 instead of panicking
 
 **RULE**:
-When implementing operations in `pkg/protocols/common/protocolstate/dialer_attempts_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/protocols/network/network.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f09f5c19`: ssl): stop a cancelled scan instead of waiting out the handshake. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ad3ba2b5`: network): refuse a read-size below -1 instead of panicking. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/protocols/common/protocolstate/dialer_attempts_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/protocols/network/network.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-package protocolstate
+// maxReadSize caps a single network read for read-size and per-input read so
+// a template cannot trigger an out-of-range slice panic or an unbounded
+// allocation. It is large enough for templates that read more than 8 MiB.
+const maxReadSize = 64 * 1024 * 1024
 
-import (
-	"fmt"
-	"runtime"
-	"strings"
-	"testing"
-	"time"
-
-	"github.com/stretchr/testify/require"
-
-	"github.com/projectdiscovery/nuclei/v3/pkg/types"
-)
-
-// An attempt that a cancelled request left behind still uses the shared dialer,
-// so closing the engine waits for it instead of closing the dialer under it.
-func TestCloseWaitsForTrackedDialerAttempt(t *testing.T) {
-	executionID := t.Name()
-	initExecution(t, executionID)
-	finish, tracked := TrackDialerAttempt(executionID)
-	require.True(t, tracked)
-
-	closed := make(chan struct{})
-	go func() {
-		Close(executionID)
-		close(closed)
-	}()
-
-	select {
-	case <-closed:
-		t.Fatal("Close returned while a tracked attempt was still using the dialer")
-	case <-time.After(200 * time.Millisecond):
+	// read-size is template input and only -1 (read all) means anything below
+	// zero. Any other negative size would panic the read allocation at scan
+	// time, so the template is refused here instead.
+	if request.ReadSize < -1 {
+		return errors.Errorf("invalid read-size %d: use -1 to read all, or a positive size", request.ReadSize)
+	}
+	// read-all replaces the size with -1 before the read, so a size that is
+	// never used is not refused for being large.
+	if !request.ReadAll && request.ReadSize > maxReadSize {
+		return errors.Errorf("invalid read-size %d: maximum is %d bytes", request.ReadSize, maxReadSize)
+	}
+	for _, input := range request.Inputs {
+		if input != nil && input.Read > maxReadSize {
+			return errors.Errorf("invalid read %d for input: maximum is %d bytes", input.Read, maxReadSize)
+		}
 	}
 
-	finish()
-
-	select {
-	case <-closed:
-	case <-time.After(5 * time.Second):
-		t.Fatal("Close did not return after the tracked attempt ended")
-	}
-}
-
-// Closing or cancelling one execution must not wait behind an attempt left
-// running by a different execution: each execution has its own dialer and
-// tracker.
-func TestOtherExecutionDoesNotWaitForTrackedAttempt(t *testing.T) {
-	first := t.Name() + "-first"
-	second := t.Name() + "-s
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -3147,7 +2541,7 @@ func TestOtherExecutionDoesNotWaitForTrackedAttempt(t *testing.T) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f09f5c19` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ad3ba2b5` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

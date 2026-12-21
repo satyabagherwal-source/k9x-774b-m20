@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-21T21:38:45.174Z",
+  "last_updated": "2026-12-21T21:52:24.992Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2198,14 +2198,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tickernelz-opencode-mem",
-      "content_hash": "a0bea4877b3bea1087859adfabafc851365bf3f9d0028a78b1cb9313b88ef53c",
-      "verified_at": "2026-12-16T19:09:41.166Z",
+      "content_hash": "2a190214d962b419895b7ef987a8bcefaa17b7a8dbaefe45b3f576fdf354be6f",
+      "verified_at": "2026-12-21T21:50:47.042Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T19:09:41.166Z"
+      "last_updated": "2026-12-21T21:50:47.042Z"
     },
     "autotrust/JEV-35B-NVFP4": {
       "repository": "autotrust/JEV-35B-NVFP4",
@@ -5301,14 +5301,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-projectdiscovery-nuclei",
-      "content_hash": "ed43e19916f5daf67aa9f33d58fec2ded3d9f122cd0376dd146c9e42d1335bf9",
-      "verified_at": "2026-12-21T15:03:19.858Z",
+      "content_hash": "e6beb06d44d398b0028f425195c4ca5e57327239b6b305a74fc14ca12d0fddc5",
+      "verified_at": "2026-12-21T21:52:24.991Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T15:03:19.858Z"
+      "last_updated": "2026-12-21T21:52:24.991Z"
     },
     "okteto/okteto": {
       "repository": "okteto/okteto",

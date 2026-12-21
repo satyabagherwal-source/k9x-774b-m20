@@ -20877,3 +20877,5 @@ Every entry in this ledger must capture:
 | `learn-github-faker-js-faker` | `https://github.com/faker-js/faker` | `f52e20d3` | Multi-dimensional audit evidence | 2026-12-21T21:38:35.800Z |
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `a290ffee` | Multi-dimensional audit evidence | 2026-12-21T21:38:43.511Z |
 | `learn-github-open-source-legal-opencontracts` | `https://github.com/Open-Source-Legal/OpenContracts` | `3bf42447` | Multi-dimensional audit evidence | 2026-12-21T21:38:45.163Z |
+| `learn-github-tickernelz-opencode-mem` | `https://github.com/tickernelz/opencode-mem` | `9555e5ab` | Multi-dimensional audit evidence | 2026-12-21T21:50:47.035Z |
+| `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `81dc1125` | Multi-dimensional audit evidence | 2026-12-21T21:52:24.984Z |

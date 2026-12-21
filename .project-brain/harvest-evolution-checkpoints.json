@@ -1,9 +1,9 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T21:39:00.118Z",
+  "last_updated": "2026-12-21T21:52:34.113Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
-      "processed_at": "2026-12-21T19:44:55.359Z",
+      "processed_at": "2026-12-21T21:52:32.282Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -88,7 +88,7 @@
       "staged_for_review": 0
     },
     "projectdiscovery-nuclei-learnings.md": {
-      "processed_at": "2026-12-21T15:04:17.815Z",
+      "processed_at": "2026-12-21T21:52:29.013Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3323,7 +3323,7 @@
       "staged_for_review": 1
     },
     "tickernelz-opencode-mem-learnings.md": {
-      "processed_at": "2026-12-16T19:09:47.721Z",
+      "processed_at": "2026-12-21T21:52:30.543Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5173,7 +5173,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 12765,
+  "total_dossiers_evaluated": 12768,
   "total_canonical_promoted": 1136,
-  "total_staged_for_review": 9470
+  "total_staged_for_review": 9473
 }

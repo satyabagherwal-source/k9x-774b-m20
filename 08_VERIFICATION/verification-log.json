@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261219-0VQB",
-    "timestamp": "2026-12-19T08:10:51.683Z",
-    "repository": "meta-llama/Meta-Llama-3-8B",
-    "learningId": "learn-huggingface-meta-llama-meta-llama-3-8b",
-    "contentHash": "3bd36a327bc05681df4c8845ba13b027e0fcda52e120ab09f533ccde5e514af9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-11JI",
-    "timestamp": "2026-12-19T08:10:59.214Z",
-    "repository": "tw93/Pake",
-    "learningId": "learn-github-tw93-pake",
-    "contentHash": "e9a28a265d5cfc86abca713e81e4659ad1a950c6ee4d522e1f69917591b3e020",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261219-U0Y8",
     "timestamp": "2026-12-19T08:33:31.472Z",
     "repository": "rerun-io/rerun",
@@ -7490,6 +7460,36 @@
     "repository": "Open-Source-Legal/OpenContracts",
     "learningId": "learn-github-open-source-legal-opencontracts",
     "contentHash": "1badcee25d7f5a1503d9184b59386e8884489eb291bdae915fc69dad27bafcf0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-70FQ",
+    "timestamp": "2026-12-21T21:50:47.030Z",
+    "repository": "tickernelz/opencode-mem",
+    "learningId": "learn-github-tickernelz-opencode-mem",
+    "contentHash": "2a190214d962b419895b7ef987a8bcefaa17b7a8dbaefe45b3f576fdf354be6f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-940J",
+    "timestamp": "2026-12-21T21:52:24.979Z",
+    "repository": "projectdiscovery/nuclei",
+    "learningId": "learn-github-projectdiscovery-nuclei",
+    "contentHash": "e6beb06d44d398b0028f425195c4ca5e57327239b6b305a74fc14ca12d0fddc5",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

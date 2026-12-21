@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-21T21:38:59.529Z",
+  "last_updated": "2026-12-21T21:52:33.642Z",
   "total_records": 4578,
   "domains": {
     "A": {
@@ -10393,8 +10393,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "1db7ed930fb64e013ce4fc775d552b8f88dce9eca6f691a89c9996ee7cf068ab",
-      "created_at": "2026-12-21T19:44:56.845Z"
+      "content_hash": "b49e2d01a26f9a01b5aa57dc1fe900134ba2556149944aa26f026bd99f0318eb",
+      "created_at": "2026-12-21T21:52:33.642Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -17927,8 +17927,8 @@
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "repository": "projectdiscovery/nuclei",
-      "content_hash": "be85ddd5bf0c76fe7b9433ad3bf59dec9ee6ab58d53e3d3340b929d087d53d84",
-      "created_at": "2026-12-21T15:03:20.859Z"
+      "content_hash": "29d2aec846efcba5812f55813651283a1cdd8dfd2c781a3ebd39a1d35b698313",
+      "created_at": "2026-12-21T21:52:25.620Z"
     },
     "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar",
@@ -22476,8 +22476,8 @@
       "title": "Architecture Intelligence: projectdiscovery-nuclei-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-learnings-architecture-intelligence-projectdiscovery-nuc.md",
       "repository": "projectdiscovery-nuclei-learnings",
-      "content_hash": "61604bf082129f5ae55941458f008d8fd0aa375ef6dbd47ddcb1015577900222",
-      "created_at": "2026-12-21T15:04:19.108Z"
+      "content_hash": "0b60cef5b320729c8300766e0f07e058edd36f081bd7cc3dc096dd3fbaeea6a2",
+      "created_at": "2026-12-21T21:52:29.993Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-omni-2b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-omni-2b-core-invariants",
@@ -30351,8 +30351,8 @@
       "title": "Technical Construction Intelligence: tickernelz/opencode-mem Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tickernelz-opencode-mem-technical-construction-intelligence-tickernelz-opencode-.md",
       "repository": "tickernelz/opencode-mem",
-      "content_hash": "ca929ed031cd1c13700a0290d4433bc4a3cb53914f6587720ca79e137e2d8aaf",
-      "created_at": "2026-12-16T19:09:41.724Z"
+      "content_hash": "732c3414dc9d4169a97a942745e4cd2dea8e3b109ee2a673e6fcee7dbef1b8bb",
+      "created_at": "2026-12-21T21:50:47.796Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-meta-models-muse-spark-open-816b-a42b-nvfp4-l": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-meta-models-muse-spark-open-816b-a42b-nvfp4-l",
@@ -30369,8 +30369,8 @@
       "title": "Technical Construction Intelligence: tickernelz-opencode-mem-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tickernelz-opencode-mem-learnings-technical-construction-intelligence-tickernelz.md",
       "repository": "tickernelz-opencode-mem-learnings",
-      "content_hash": "5219e4e847d9efbaa0eb6a0e1f754a429eff036ed6c5f78b36a52ac499f65152",
-      "created_at": "2026-12-16T19:09:48.639Z"
+      "content_hash": "c8a55a94f50e0f3153593f4bdab2225bf796e940f2fdde976a30f8dd455a3fd5",
+      "created_at": "2026-12-21T21:52:31.755Z"
     },
     "domain_intelligence-research-knowledge-intelligence-reflection-beam-1-0-501b-a23b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-reflection-beam-1-0-501b-a23b-core-invariants",

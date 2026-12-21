@@ -1216976,3 +1216976,94 @@ from typing import cast
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `70add97f` are properly handled with clean fallback behavior.
+
+
+---
+
+## 15340. refuse a read-size below -1 instead of panicking (Harvested from projectdiscovery/nuclei)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "refuse a read-size below -1 instead of panicking",
+  "source": "projectdiscovery/nuclei",
+  "source_url": "https://github.com/projectdiscovery/nuclei",
+  "source_version": "81dc1125",
+  "license": "MIT",
+  "extracted_at": "2026-12-21T21:52:24.132Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-projectdiscovery-nuclei",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei) (Revision: `81dc1125`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `pkg/protocols/network/network.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `ad3ba2b5`: network): refuse a read-size below -1 instead of panicking. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/protocols/network/network.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+// maxReadSize caps a single network read for read-size and per-input read so
+// a template cannot trigger an out-of-range slice panic or an unbounded
+// allocation. It is large enough for templates that read more than 8 MiB.
+const maxReadSize = 64 * 1024 * 1024
+
+	// read-size is template input and only -1 (read all) means anything below
+	// zero. Any other negative size would panic the read allocation at scan
+	// time, so the template is refused here instead.
+	if request.ReadSize < -1 {
+		return errors.Errorf("invalid read-size %d: use -1 to read all, or a positive size", request.ReadSize)
+	}
+	// read-all replaces the size with -1 before the read, so a size that is
+	// never used is not refused for being large.
+	if !request.ReadAll && request.ReadSize > maxReadSize {
+		return errors.Errorf("invalid read-size %d: maximum is %d bytes", request.ReadSize, maxReadSize)
+	}
+	for _, input := range request.Inputs {
+		if input != nil && input.Read > maxReadSize {
+			return errors.Errorf("invalid read %d for input: maximum is %d bytes", input.Read, maxReadSize)
+		}
+	}
+
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `ad3ba2b5` are properly handled with clean fallback behavior.

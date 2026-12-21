@@ -20844,3 +20844,5 @@
 | `CYCLE-20261221-RC7L` | `2026-12-21T21:38:35.793Z` | `faker-js/faker` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15337` | Yes (`1d27fb3d...`) |
 | `CYCLE-20261221-RI5S` | `2026-12-21T21:38:43.504Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15338` | Yes (`af03656a...`) |
 | `CYCLE-20261221-RJFO` | `2026-12-21T21:38:45.156Z` | `Open-Source-Legal/OpenContracts` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15339` | Yes (`1badcee2...`) |
+| `CYCLE-20261221-70FQ` | `2026-12-21T21:50:47.030Z` | `tickernelz/opencode-mem` | Commit diff / Patch analysis | `VERIFIED` | `Rule 7277` | Yes (`2a190214...`) |
+| `CYCLE-20261221-940J` | `2026-12-21T21:52:24.979Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15340` | Yes (`e6beb06d...`) |

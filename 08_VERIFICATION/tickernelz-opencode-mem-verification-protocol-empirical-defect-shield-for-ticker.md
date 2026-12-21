@@ -4,22 +4,22 @@
 {
   "source_repository": "tickernelz/opencode-mem",
   "source_url": "https://github.com/tickernelz/opencode-mem",
-  "source_version": "f97c5f3a",
+  "source_version": "9555e5ab",
   "license": "MIT",
-  "timestamp": "2026-12-16T19:09:41.473Z",
+  "timestamp": "2026-12-21T21:50:47.392Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tickernelz-opencode-mem",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tickernelz/opencode-mem](https://github.com/tickernelz/opencode-mem) (Revision: `f97c5f3a`).  
-> **License**: MIT | **Timestamp**: `2026-12-16T19:09:41.473Z`  
+> **Provenance**: Harvested from [tickernelz/opencode-mem](https://github.com/tickernelz/opencode-mem) (Revision: `9555e5ab`).  
+> **License**: MIT | **Timestamp**: `2026-12-21T21:50:47.392Z`  
 > **Learning ID**: `learn-github-tickernelz-opencode-mem`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `tickernelz/opencode-mem` (Commit: `f97c5f3a`)
+- **Target Repository**: `tickernelz/opencode-mem` (Commit: `9555e5ab`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tickernelz-opencode-mem-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tickernelz/opencode-mem](https://github.com/tickernelz/opencode-mem))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T19:09:40.213Z  
+> **Harvest Timestamp**: 2026-12-21T21:50:45.852Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: OpenCode plugin that gives coding agents persistent memory using local vector database
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 1945 stars
+- **Stars / Engagement**: 1961 stars
 
 ---
 
@@ -47,6 +47,266 @@ PROVENANCE_END -->
 ### D1: Architecture & Structural Boundaries
 - Entry configurations inspected via direct stream: package.json, README.md.
 - Evaluated system abstractions and modular contracts.
+
+### Core Architecture Module: `github-site/src/scripts/field-renderer.ts`
+```
+import type { MemoryGraph, MemoryNode } from "../lib/constellation";
+
+interface Palette {
+  fg: string;
+  muted: string;
+  primary: string;
+  bright: string;
+  warning: string;
+  bg: string;
+}
+
+const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+function readPalette(element: Element): Palette {
+  const style = getComputedStyle(element);
+  const v = (name: string) => style.getPropertyValue(name).trim();
+  return {
+    fg: v("--om-foreground"),
+    muted: v("--om-muted-foreground"),
+    primary: v("--om-primary"),
+    bright: v("--om-chart-3"),
+    warning: v("--om-warning"),
+    bg: v("--om-background"),
+  };
+}
+
+export const ease = (t: number) => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 4);
+
+export class Field {
+  readonly ctx: CanvasRenderingContext2D;
+  readonly nodes: MemoryNode[];
+  readonly edges: Array<[number, number]>;
+  energy: Float32Array;
+  born: number[] = [];
+  palette: Palette;
+  width = 0;
+  height = 0;
+  scale = 1;
+  offsetX = 0;
+  offsetY = 0;
+  drift = 0;
+  dim = 1;
+  pointer: { x: number; y: number } | null = null;
+  queue: Array<{ i: number; at: number; s: number }> = [];
+  visible = false;
+  frameId = 0;
+  last = 0;
+  onTick: ((now: number, dt: number) => void) | null = null;
+  decorate: ((ctx: CanvasRenderingContext2D) => void) | null = null;
+  nodeAlpha: ((i: number) => number) | null = null;
+  nodeScale: ((i: number) => number) | null = null;
+  nodePosition: ((i: number) => [number, number] | null) | null = null;
+
+  constructor(
+    readonly canvas: HTMLCanvasElement,
+    readonly graph: MemoryGraph
+  ) {
+    const ctx = canvas.getContext("2d");
+    if (!ctx) throw new Error("canvas 2d unavailable");
+    this.ctx = ctx;
+    this.palette = readPalette(canvas);
+    this.nodes = graph.nodes.map((node) => ({ ...node }));
+    this.edges = graph.edges.map(([a, b]) => [a, b]);
+    this.energy = new Float32Array(this.nodes.length + 16);
+    this.resize();
+    new ResizeObserver(() => {
+      this.resize();
+      this.draw();
+    }).observe(canvas);
+    new IntersectionObserver(([entry]) => {
+      this.visible = Boolean(entry?.isIntersecting);
+      if (this.visible) this.start();
+    }).observe(canvas);
+    new MutationObserver(() => {
+      this.palette = readPalette(this.canvas);
+      this.draw();
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  }
+
+  get still(): boolean {
+    return motion.matches;
+  }
+
+  fit: "cover" | "contain" = "cover";
+
+  resize(): void {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    this.width = this.canvas.clientWidth;
+    this.height = this.canvas.clientHeight;
+    this.canvas.width = Math.round(this.width * dpr);
+    this.canvas.height = Math.round(this.height * dpr);
+    this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const pick = this.fit === "cover" ? Math.max : Math.min;
+    this.scale = pick(this.width / this.graph.width, this.height / this.graph.height);
+    this.offsetX = (this.width - this.graph.width * this.scale) / 2;
+    this.offsetY = (this.height - this.graph.height * this.scale) / 2;
+  }
+
+  point(i: number): [number, number] {
+    const custom = this.nodePosition?.(i);
+    const node = this.nodes[i]!;
+    const [x, y] = custom ?? [node.x, node.y];
+    return [this.offsetX + x * this.scale, this.offsetY + y * this.scale - this.drift * node.z];
+  }
+
+  toGraph(x: number, y: number): [number, number] {
+    return [(x - this.offsetX) / this.scale, (y - this.offsetY) / this.scale];
+  }
+
+  neighbors(i: number): number[] {
+    const out: number[] = [];
+    for (const [a, b] of this.edges) {
+      if (a === i) out.push(b);
+      else if (b === i) out.push(a);
+    }
+    return out;
+  }
+
+  pulse(i: number, strength = 1, spread = 2): void {
+    const now = performance.now();
+    const seen = new Set([i]);
+    let ring = [i];
+    for (let depth = 0; depth <= spread; depth++) {
+      for (const n of ring)
+        this.queue.push({ i: n, at: now + depth * 180, s: strength * Math.pow(0.55, depth) });
+      const next: number[] = [];
+      for (const n of ring)
+        for (const m of this.neighbors(n)) {
+          if (seen.has(m)) continue;
+          seen.add(m);
+          next.push(m);
+        }
+      ring = next;
+    }
+  }
+
+  addNode(node: MemoryNode, links: number, reuse?: number): number {
+    const index = reuse ?? this.nodes.push(node) - 1;
+    if (reuse !== undefined) {
+      this.nodes[index] = node;
+      this.energy[index] = 0;
+      for (let e = this.edges.length - 1; e >= 0; e--) {
+        const [a, b] = this.edges[e]!;
+        if (a === index || b === index) this.edges.splice(e, 1);
+      }
+    }
+    if (this.energy.length < this.nodes.length) {
+      const grown = new Float32Array(this.nodes.length + 16);
+      grown.set(this.energy);
+      this.energy = grown;
+    }
+    this.nodes
+      .map((other, j) => ({ j, d: Math.hypot(other.x - node.x, other.y - node.y) }))
+      .filter(({ j }) => j !== index && this.alphaOf(j) > 0.01)
+      .sort((a, b) => a.d - b.d)
+      .slice(0, links)
+      .forEach(({ j }) => this.edges.push([index, j]));
+    this.born[index] = performance.now();
+    return index;
+  }
+
+  start(): void {
+    if (this.still) {
+      this.draw();
+      return;
+    }
+    if (this.frameId) return;
+    this.last = performance.now();
+    const loop = (now: number) => {
+      if (!this.visible || document.hidden) {
+        this.frameId = 0;
+        return;
+      }
+      const dt = Math.min(64, now - this.last);
+      this.last = now;
+      this.step(now, dt);
+      this.draw();
+      this.frameId = requestAnimationFrame(loop);
+    };
+    this.frameId = requestAnimationFrame(loop);
+  }
+
+  step(now: number, dt: number): void {
+    this.onTick?.(now, dt);
+    const decay = Math.exp(-dt / 900);
+    for (let i = 0; i < this.nodes.length; i++) this.energy[i]! *= decay;
+    this.queue = this.queue.filter((item) => {
+      if (item.at > now) return true;
+      this.energy[item.i] = Math.max(this.energy[item.i]!, item.s);
+      return false;
+    });
+    if (this.pointer) {
+      for (let i = 0; i < this.nodes.length; i++) {
+        const [x, y] = this.point(i);
+        const d = Math.hypot(x - this.pointer.x, y - this.pointer.y);
+        if (d < 120) this.energy[i] = Math.max(this.energy[i]!, 1 - d / 120);
+      }
+    }
+  }
+
+  draw(): void {
+    const { ctx, palette } = this;
+    ctx.clearRect(0, 0, this.width, this.height);
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = palette.primary;
+    for (const [a, b] of this.edges) {
+      const visibility = Math.min(this.alphaOf(a), this.alphaOf(b));
+      if (visibility <= 0.01) continue;
+      const e = Math.max(this.energy[a]!, this.energy[b]!);
+      ctx.globalAlpha = (0.2 + 0.55 * e) * visibility * this.dim;
+      const [ax, ay] = this.point(a);
+      const [bx, by] = this.point(b);
+      ctx.beginPath();
+      ctx.moveTo(ax, ay);
+      ctx.lineTo(bx, by);
+      ctx.stroke();
+    }
+    const now = performance.now();
+    ctx.font = `500 12px "JetBrains Mono Variable", ui-monospace, monospace`;
+    for (let i = 0; i < this.nodes.length; i++) {
+      const node = this.nodes[i]!;
+      const alpha = this.alphaOf(i);
+      if (alpha <= 0.01) continue;
+      const e = this.energy[i]!;
+      const birth = this.born[i] ? ease((now - this.born[i]!) / 700) : 1;
+      const r = node.r * (0.7 + node.z * 0.5) * (1 + e * 0.7) * (this.nodeScale?.(i) ?? 1) * birth;
+      const [x, y] = this.point(i);
+      if (e > 0.05) {
+        ctx.globalAlpha = 0.18 * e * alpha;
+        ctx.fillStyle = palette.primary;
+        ctx.beginPath();
+        ctx.arc(x, y, r * 4.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = (0.45 + 0.55 * Math.max(e, node.z * 0.6)) * alpha * Math.max(this.dim, e);
+      ctx.fillStyle = e > 0.5 ? palette.bright : palette.primary;
+      ctx.beginPath();
+      ctx.arc(x, y, Math.max(0.8, r), 0, Math.PI * 2);
+      ctx.fill();
+      if (node.label && e > 0.35) {
+        ctx.globalAlpha = Math.min(1, (e - 0.35) * 2.4) * alpha;
+        ctx.fillStyle = palette.fg;
+        const width = ctx.measureText(node.label).width;
+        const left = x + 12 + width > this.width - 8 ? x - 12 - width : x + 12;
+        ctx.fillText(node.label, left, y + 4);
+      }
+    }
+    this.decorate?.(ctx);
+    ctx.globalAlpha = 1;
+  }
+
+  alphaOf(i: number): number {
+    return this.nodeAlpha?.(i) ?? 1;
+  }
+}
+
+```
 
 ### Core Architecture Module: `src/embedding/embedding-worker-protocol.ts`
 ```
@@ -481,311 +741,6 @@ export function sortProfileItems(items: any[], metric: "confidence" | "frequency
 
 ```
 
-### Core Architecture Module: `src/storage/turso/engine-migrator.ts`
-```
-import { createClient, type Client } from "@libsql/client";
-import { connect } from "@tursodatabase/database";
-import { existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { CONFIG } from "../../config.js";
-import { log } from "../../shared/logger.js";
-import { acquireTursoOperationLock } from "./operation-lock.js";
-import {
-  withSqliteFileLockRetry,
-  renameSqliteDatabase,
-  copySqliteDatabase,
-  removeSqliteDatabase,
-  collectReleasedSqliteHandles,
-} from "./sqlite-handle-release.js";
-import {
-  tursoConnectionManager,
-  resolveDatabaseEncryption,
-  buildConnectOptions,
-  isTursoMultiProcessLockError,
-} from "./connection-manager.js";
-import { TursoDb } from "./turso-db.js";
-import { tursoShardManager } from "./shard-manager.js";
-import { parseExtractedVector } from "./vector-utils.js";
-
-const ENGINE_MARKER = ".tursodb-engine-v1";
-const LIBSQL_VECTOR_INDEX_RE = /libsql_vector_idx/i;
-
-/** libsql 0.18 defaults to a multi-handle pool; keep one connection for file DBs. */
-function openLibsql(dbPath: string): Client {
-  return createClient({
-    url: `file:${dbPath}`,
-    concurrency: 1,
-    timeout: 5_000,
-  });
-}
-
-function markerPath(): string {
-  return join(CONFIG.storagePath, ENGINE_MARKER);
-}
-
-function listDbFiles(dir: string): string[] {
-  if (!existsSync(dir)) return [];
-  return readdirSync(dir)
-    .filter((name) => name.endsWith(".db") && !name.includes(".bak") && !name.includes(".tmp"))
-    .map((name) => join(dir, name));
-}
-
-function collectCandidateDbs(): string[] {
-  const root = CONFIG.storagePath;
-  return [
-    ...listDbFiles(root),
-    ...listDbFiles(join(root, "users")),
-    ...listDbFiles(join(root, "projects")),
-  ];
-}
-
-/**
- * Refuse to delete/replace `.db` + `-wal`/`-shm`/`-tshm` while another handle
- * still owns the path (host hot-reload overlapping an older package copy).
- */
-async function assertCanReplaceSqliteDatabase(dbPath: string): Promise<void> {
-  if (!existsSync(dbPath)) return;
-  // Both sidecars can appear during a legitimate rewrite (libSQL probe + Turso
-  // open). Only a lock error means a live foreign owner — refuse the delete.
-  if (existsSync(`${dbPath}-shm`) && existsSync(`${dbPath}-tshm`)) {
-    log("Both -shm and -tshm present before engine rewrite swap", {
-      path: dbPath,
-      hint: "Normal during libSQL→Turso rewrite; refuse only if the open is locked.",
-    });
-  }
-  const encryption = resolveDatabaseEncryption();
-  try {
-    const db = await connect(dbPath, buildConnectOptions(encryption));
-    try {
-      await db.all("SELECT 1");
-    } finally {
-      await db.close();
-    }
-  } catch (error) {
-    if (isTursoMultiProcessLockError(error)) {
-      throw new Error(
-        `Refusing to replace ${dbPath} while another process still holds it (${String(error)}). ` +
-          `Close other OpenCode sessions or wait for the previous plugin generation to dispose.`,
-        { cause: error }
-      );
-    }
-    // Other open failures (DiskANN / encryption) are handled by the rewrite path.
-  }
-}
-
-async function swapRewrittenDatabase(
-  dbPath: string,
-  stagedPath: string,
-  backupPath: string,
-  heartbeat: () => void
-): Promise<void> {
-  heartbeat();
-  try {
-    await assertCanReplaceSqliteDatabase(dbPath);
-  } catch (error) {
-    try {
-      removeSqliteDatabase(stagedPath);
-    } catch {
-      // best-effort: leave the staged file if unlink fails
-    }
-    throw error;
-  }
-  await withSqliteFileLockRetry(() => {
-    copySqliteDatabase(dbPath, backupPath);
-    removeSqliteDatabase(dbPath);
-    renameSqliteDatabase(stagedPath, dbPath);
-  });
-  heartbeat();
-}
-
-async function needsEngineRewrite(dbPath: string): Promise<boolean> {
-  try {
-    const encryption = resolveDatabaseEncryption();
-    const db = await connect(dbPath, buildConnectOptions(encryption));
-    try {
-      await db.all("SELECT 1");
-      return false;
-    } finally {
-      await db.close();
-    }
-  } catch (error) {
-    // Another owner still mapped: never schedule a rewrite that would delete -shm/-wal under them.
-    if (isTursoMultiProcessLockError(error)) {
-      log("Skipping Turso engine rewrite while the database is locked by another owner", {
-        path: dbPath,
-        error: String(error),
-      });
-      return false;
-    }
-    const message = error instanceof Error ? error.message : String(error);
-    if (
-      LIBSQL_VECTOR_INDEX_RE.test(message) ||
-      /invalid expression in CREATE INDEX/i.test(message)
-    ) {
-      return true;
-    }
-    // Unencrypted DB with encryption configured (or vice versa) is handled elsewhere.
-    if (/encrypt|cipher|key/i.test(message)) {
-      return false;
-    }
-    // Unknown open failure: try libsql probe for DiskANN indexes.
-    try {
-      const client = openLibsql(dbPath);
-      try {
-        const result = await client.execute(
-          `SELECT sql FROM sqlite_master WHERE type = 'index' AND sql IS NOT NULL`
-        );
-        return result.rows.some((row) => LIBSQL_VECTOR_INDEX_RE.test(String(row.sql ?? "")));
-      } finally {
-        client.close();
-      }
-    } catch {
-      return false;
-    }
-  }
-}
-
-async function copyTableViaLibsql(
-  sourcePath: string,
-  targetDb: TursoDb,
-  table: string,
-  heartbeat: () => void
-): Promise<number> {
-  const client = openLibsql(sourcePath);
-  try {
-    const tableInfo = await client.execute(`PRAGMA table_info(${table})`);
-    if (tableInfo.rows.length === 0) return 0;
-    const columns = tableInfo.rows.map((row) => String(row.name));
-    const selectCols = columns
-      .map((col) =>
-        col === "vector" || col === "tags_vector"
-          ? `CASE WHEN ${col} IS NOT NULL THEN vector_extract(${col}) ELSE NULL END AS ${col}`
-          : col
-      )
-      .join(", ");
-    const rows = await client.execute(`SELECT ${selectCols} FROM ${table}`);
-    let imported = 0;
-    for (const row of rows.rows) {
-      const sqlPlaceholders: string[] = [];
-      const sqlArgs: Array<string | number | null> = [];
-      for (const col of columns) {
-        const raw = row[col];
-        if (col === "vector" || col === "tags_vector") {
-          if (raw == null) {
-            sqlPlaceholders.push("NULL");
-          } else {
-            const extracted =
-              typeof raw === "string"
-                ? raw
-                : JSON.stringify(Array.from(parseExtractedVector(raw) ?? []));
-            sqlPlaceholders.push("vector32(?)");
-            sqlArgs.push(extracted);
-          }
-        } else {
-          sqlPlaceholders.push("?");
-          if (raw == null) sqlArgs.push(null);
-          else if (typeof raw === "number" || typeof raw === "string") sqlArgs.push(raw);
-          else if (typeof raw === "bigint") sqlArgs.push(Number(raw));
-          else if (typeof raw === "boolean") sqlArgs.push(raw ? 1 : 0);
-          else sqlArgs.push(String(raw));
-        }
-      }
-      await targetDb.run(
-        `INSERT OR REPLACE INTO ${table} (${columns.join(", ")}) VALUES (${sqlPlaceholders.join(", ")})`,
-        sqlArgs
-      );
-      imported += 1;
-      heartbeat();
-    }
-    return imported;
-  } finally {
-    client.close();
-  }
-}
-
-async function rewriteMemoryShard(dbPath: string, heartbeat: () => void): Promise<void> {
-  const client = openLibsql(dbPath);
-  let dims = CONFIG.embeddingDimensions;
-  let model = CONFIG.embeddingModel;
-  try {
-    try {
-      const dimRow = await client.execute(
-        `SELECT value FROM shard_metadata WHERE key = 'embedding_dimensions'`
-      );
-      if (dimRow.rows[0]?.value) dims = Number(dimRow.rows[0].value);
-      const modelRow = await client.execute(
-        `SELECT value FROM shard_metadata WHERE key = 'embedding_model'`
-      );
-      if (modelRow.rows[0]?.value) model = String(modelRow.rows[0].value);
-    } catch {
-      // metadata table may be missing on very old shards
-    }
-  } finally {
-    client.close();
-  }
-
-  const stagedPath = `${dbPath}.tursodb-migrate-${Date.now()}.tmp`;
-  const backupPath = `${dbPath}.pre-tursodb-${Date.now()}.bak`;
-  const dir = dirname(stagedPath);
-  if (!existsSync(dir)) mkdirSync(dir, { recursive: true });
-
-  await tursoConnectionManager.closeConnection(dbPath);
-  const staged = await tursoConnectionManager.getConnection(stagedPath);
-  try {
-    await tursoShardManager.initShardDb(staged, dims, model);
-    const imported = await copyTableViaLibsql(dbPath, staged, "memories", heartbeat);
-    const metaClient = openLibsql(dbPath);
-    try {
-      const metaRows = await metaClient
-        .execute(`SELECT key, value FROM shard_metadata`)
-        .catch(() => null);
-      for (const row of metaRows?.rows ?? []) {
-        try {
-          await staged.run(`INSERT OR REPLACE INTO shard_metadata (key, value) VALUES (?, ?)`, [
-            String(row.key),
-            String(row.value),
-          ]);
-        } catch {
-          // Metadata is optional; do not swallow ownership failures below.
-          break;
-        }
-        heartbeat();
-      }
-    } finally {
-      metaClient.close();
-    }
-
-    const countRow = await staged.get<{ count?: number }>(`SELECT COUNT(*) as count FROM memories`);
-    if (Number(countRow?.count ?? 0) !== imported) {
-      throw new Error(
-        `Engine migration count mismatch for ${dbPath}: expected ${imported}, got ${countRow?.count}`
-      );
-    }
-  } finally {
-    await tursoConnectionManager.closeConnection(stagedPath);
-  }
-
-  // Match encryption-migrator: Windows cannot rename over an existing file (EPERM).
-  // Pre-swap aborts preserve the original and may leave a staged temp file.
-  await swapRewrittenDatabase(dbPath, stagedPath, backupPath, heartbeat);
-
-  log("Migrated libSQL DiskANN shard to @tursodatabase/database", {
-    dbPath,
-    backupPath,
-  });
-}
-
-async function rewriteGenericDb(
-  dbPath: string,
-  tables: string[],
-  heartbeat: () => void
-): Promise<void> {
-  const stagedPath = `${dbPath}.tursodb-migrate-${Date.now()}.tmp`;
-  const backupPath = `${dbPath}.pre-tursodb-${Date.now()}.bak`;
-
-  await tursoConnectionManager.closeConnection(d
-```
-
 ### Core Architecture Module: `src/storage/turso/lifecycle.ts`
 ```
 import { tursoConnectionManager } from "./connection-manager.js";
@@ -934,6 +889,32 @@ export function tokenizeQueryText(text: string | undefined | null): string[] {
     .map((token) => token.trim())
     .filter((token) => token.length > 1)
     .slice(0, 16);
+}
+
+/** Keep technical identifiers intact for literal LIKE, plus their searchable parts. */
+export function tokenizeChatQuery(text: string | undefined): string[] {
+  if (!text) return [];
+  const identifiers = new Set<string>();
+  const words = new Set<string>();
+  const input = text
+    .slice(0, 4096)
+    .replace(CJK_BOUNDARY_RE, "$1 $2")
+    .replace(NON_CJK_BOUNDARY_RE, "$1 $2");
+  for (const [raw] of input.matchAll(/[\p{L}\p{N}]+(?:[._/:-]+[\p{L}\p{N}]+)*(?:\+\+|#)?/gu)) {
+    const split = raw
+      .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
+      .replace(/([A-Z])([A-Z][a-z])/g, "$1 $2");
+    if (
+      raw.length <= 96 &&
+      (split !== raw || /[._/:+#-]|[a-z]\d/i.test(raw) || /^[A-Z]{4,}$/.test(raw))
+    ) {
+      identifiers.add(raw.toLowerCase());
+    }
+    for (const part of split.toLowerCase().split(/[ ._/:-]+/)) {
+      if (part.length > 1 && part.length <= 96) words.add(part);
+    }
+  }
+  return [...new Set([...identifiers, ...words])].slice(0, 16);
 }
 
 /**
@@ -1128,1148 +1109,1122 @@ console.log("wrote", out, `${resvg.width}x${resvg.height}`);
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `84240815` (2026-12-16)
-**Commit Message**: Merge pull request #573 from tickernelz/fix/571-session-directory
+### Incident Patch 1: `9b73e0e6` (2026-12-20)
+**Commit Message**: Merge pull request #576 from tickernelz/fix/575-nonblocking-storage
 
-fix(plugin): scope internal AI sessions to the triggering project
-
-**File**: `AGENTS.md` (modified, +3/-1)
-```diff
-@@ -53,7 +53,9 @@ Example: `fix(ai): harden provider discovery`
- ## Pull requests
- 
- - Base: `main` · **PR title** = landing commit on `main` (Conventional Commit subject; repo squash-merges)
--- Open as **draft** by default (`gh pr create --draft`); mark ready when checks + review look good
-+- **Ready for review is the default.** Once implementation, self-review, and required local checks are complete, open the PR with `gh pr create` (no `--draft`). Do not wait for maintainer review or pending remote CI to request review.
-+- Use `--draft` only for unfinished work or when the user explicitly requests it. When finishing work on an existing draft, run `gh pr ready <number>` unless the user asked to keep it in draft.
-+- **Before reporting a PR task complete**, run `gh pr view <number> --json url,isDraft` and verify `isDraft` is `false`. If the PR remains a draft, report why and what is needed to make it ready. Report pending or failed CI separately.
- - Body **must** follow [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) (Summary, Test plan, Checklist) — fill every section; no Conventional Commit syntax in the body
- - Before opening / marking ready: `bun run check` + relevant `bun test` (full `bun test` when the change is broad)
- - Update README/docs when behavior or process changes
-```
+fix(storage): prevent storage handoff from blocking plugin setup
 
 **File**: `README.md` (modified, +2/-0)
 ```diff
-@@ -646,6 +646,8 @@ The plugin issues structured-output requests to opencode's session API instead o
+@@ -97,6 +97,8 @@ For the supported host platforms, see [Prerequisites](#prerequisites). For the l
  
- Optionally pin a model reasoning variant with `"opencodeVariant": "xhigh"` (e.g. for grok-4.7). It is applied to the plugin's internal LLM calls (auto-capture summaries, profile learning, profile cleanup), including when `opencodeModel` is `"inherit"`, so background work can use a different reasoning level than the interactive session.
+ Full 2.x → 3.0 checklist (config removals, `/api/v2`, exports, Nomic prefixes): [docs/MIGRATION-3.0.md](https://github.com/tickernelz/opencode-mem/blob/40ba2ff/docs/MIGRATION-3.0.md).
  
-+Internal OpenCode sessions for auto-capture and profile learning use the triggering project directory, not the server working directory. The user profile itself remains shared across projects.
++Plugin setup and provider registration do not wait for the storage handoff. If another process holds the database, memory requests, DB-backed skills, and the web UI may wait up to 10 seconds for the handoff before initialization continues.
 +
- Slow reasoning models (or very large profile prompts) can exceed the default 90 s structured-output budget. Set `"opencodeTimeoutMs"` (milliseconds) to extend it for internal structured-output calls (auto-capture summaries, profile learning) — e.g. `"opencodeTimeoutMs": 180000` for 3 minutes. Values are clamped to 10000..600000; the default stays 90000. Numeric strings are coerced.
+ On macOS and Linux, multiple OpenCode sessions can share the same `storagePath` via Turso’s experimental `multiprocess_wal` (every process must use the same mode — restart all sessions after upgrading). On Windows the engine rejects that flag, so only one OpenCode session can own the memory databases at a time.
  
- Profile cleanup timeouts are separate: external/manual-API cleanup defaults to 60 s via `"userProfileCleanupTimeoutMs"` (same 10000..600000 clamp; e.g. `"userProfileCleanupTimeoutMs": 180000`). OpenCode-session cleanup keeps a fixed 300 s budget. The Node HTTP idle timeout is derived as `max(userProfileCleanupTimeoutMs, 300000) + 30000`, and the Web UI `/ai-cleanup` fetch allows up to 630 s so neither layer undercuts a raised external deadline.
+ `tursoMultiprocessWal: false` opens in single-owner mode instead: other processes then fail with `database is locked` rather than sharing the store. That is the safer choice if non-plugin tools touch the same files, because a _writing_ foreign SQLite process makes Turso’s WAL index stale and its own next write is silently lost. `tursoAutoHeal` (default `true`) moves a store’s `-shm`/`-tshm` index sidecars into `storagePath/recovery/<db>-<timestamp>/` and retries once when an open fails with a stale WAL index, after verifying a copy of the main database. A non-empty `-wal` is never moved, so committed but uncheckpointed transactions survive; only an absent or 0-byte `-wal` is removed. Concurrent sessions serialise healing through `storagePath/recovery/<db>.lock`.
 ```
 
-**File**: `src/capture/auto-capture.ts` (modified, +26/-4)
+**File**: `src/host/adapter.ts` (modified, +17/-10)
 ```diff
-@@ -255,7 +255,14 @@ async function capturePrompt(
-         phase = "summary";
-         let summaryResult: { summary: string; type: string; tags: string[] } | null;
-         try {
--          summaryResult = await generateSummary(ctx, context, sessionID, prompt.content, prompt);
-+          summaryResult = await generateSummary(
-+            ctx,
-+            context,
-+            sessionID,
-+            directory,
-+            prompt.content,
-+            prompt
-+          );
-         } catch (error) {
-           const message = error instanceof Error ? error.message : String(error);
-           throw new Error(`Summary generation failed: ${message}`, { cause: error });
-@@ -295,6 +302,7 @@ async function capturePrompt(
+@@ -53,6 +53,7 @@ export async function registerMemoryPlugin(ctx: Context, runtime: MemoryRuntime)
+     );
+   }
  
-         const result = await persistAutoCaptureMemory(
-           ctx,
-+          directory,
-           sessionID,
-           prompt,
-           summaryWithTags,
-@@ -777,6 +785,7 @@ function showFallbackToast(
- }
- 
- async function tryOpencodeSummary(
-+  directory: string,
-   context: string,
-   userPrompt: string,
-   prompt?: { id?: string; providerId: string | null; modelId: string | null }
-@@ -827,6 +836,7 @@ async function tryOpencodeSummary(
- 
-   const result = await generateStructuredOutput({
-     client: v2Client,
-+    directory,
-     providerID,
-     modelID,
-     ...(CONFIG.opencodeVariant ? { variant: CONFIG.opencodeVariant } : {}),
-@@ -912,6 +922,7 @@ async function tryExternalSummary(
- 
- async function persistAutoCaptureMemory(
-   ctx: MemPluginInput,
-+  directory: string,
-   sessionID: string,
-   prompt: UserPrompt,
-   summaryWithTags: string,
-@@ -963,7 +974,14 @@ async function persistAutoCaptureMemory(
- 
-   let decision: UpdateOnCaptureDecision;
-   try {
--    decision = await decideUpdateOnCapture(ctx, sessionID, prompt, summaryWithTags, candidates);
-+    decision = await decideUpdateOnCapture(
-+      ctx,
-+      directory,
-+      sessionID,
-+      prompt,
-+      summaryWithTags,
-+      candidates
-+    );
-   } catch (error) {
-     log("update-on-capture: decision failed, falling back to add", serializeError(error));
-     decision = { action: "add" };
-@@ -990,6 +1008,7 @@ async function persistAutoCaptureMemory(
- 
- async function decideUpdateOnCapture(
-   ctx: MemPluginInput,
-+  directory: string,
-   sessionID: string,
-   prompt: UserPrompt,
-   summary: string,
-@@ -1005,7 +1024,7 @@ async function decideUpdateOnCapture(
-     if (!isChannelConfigured(channel)) continue;
-     try {
-       return channel === "opencode"
--        ? await tryOpencodeUpdateDecision(summary, candidates, prompt)
-+        ? await tryOpencodeUpdateDecision(directory, summary, candidates, prompt)
-         : await tryExternalUpdateDecision(summary, candidates, sessionID, prompt);
-     } catch (error) {
-       lastError = error;
-@@ -1019,6 +1038,7 @@ async function decideUpdateOnCapture(
- }
- 
- async function tryOpencodeUpdateDecision(
-+  directory: string,
-   summary: string,
-   candidates: UpdateOnCaptureCandidate[],
-   prompt?: { id?: string; providerId: string | null; modelId: string | null }
-@@ -1056,6 +1076,7 @@ async function tryOpencodeUpdateDecision(
- 
-   return generateStructuredOutput({
-     client: v2Client,
-+    directory,
-     providerID,
-     modelID,
-     ...(CONFIG.opencodeVariant ? { variant: CONFIG.opencodeVariant } : {}),
-@@ -1126,6 +1147,7 @@ async function generateSummary(
-   ctx: MemPluginInput,
-   context: string,
-   sessionID: string,
-+  directory: string,
-   userPrompt: string,
-   prompt?: { id?: string; providerId: string | null; modelId: string | null }
- ): Promise<CaptureSummary | null> {
-@@ -1156,7 +1178,7 @@ async function generateSummary(
-     try {
-       const result =
-         channel === "opencode"
--          ? await tryOpencodeSummary(context, userPrompt, prompt)
-+          ? await tryOpencodeSummary(directory, context, userPrompt, prompt)
-           : await tryExternalSummary(context, sessionID, userPrompt, prompt);
-       return validateCaptureSummary(result);
-     } catch (error) {
-```
-
-**File**: `src/host/mem-host-client.ts` (modified, +8/-2)
-```diff
-@@ -277,13 +277,19 @@ export function createMemHostClient(ctx: Context, toastRpc?: ToastEmitter) {
-           ),
-         };
-       },
--      create: async () => {
-+      create: async (input?: { directory?: string }) => {
-         // Prefer a real transient session so providers that abort on the
-         // sessionless Generate API (notably Google/Gemini) can use
-         // session.generate. Fall back to a synthetic id for the same
-         // create/prompt/delete contract when session.create is unavailable.
-         try {
--          const session = await ctx.session.create({ title: "opencode-mem-capture" });
-+          const session = await ctx.session.create({
-+            title: "opencode-mem-capture",
-+            location: {
-+              directory: (input?.directory ||
-+                ctx.location.directory) as typeof ctx.location.directory,
-+            },
-+          });
-           const id = session.id;
-           generatedSessions.add(id);
-           return { data: { id } };
-```
-
-**File**: `src/index.ts` (modified, +2/-1)
-```diff
-@@ -1182,7 +1182,8 @@ export async function startMemoryRuntime(ctx: MemoryRuntimeHost): Promise<Memory
-                       preferences: [newPreference],
-                     },
-                     undefined,
--                    existingProfile.id
-+                    existingProfile.id,
-+                    directory
-                   );
-                   await userProfileManager.updateProfile(
-                     existingProfile.id,
-```
-
-**File**: `src/profile/user-memory-learning.ts` (modified, +23/-11)
-```diff
-@@ -27,7 +27,7 @@ export function shouldRunAutomaticProfileCleanup(
-   );
- }
- 
--async function runAutomaticProfileCleanup(userId: string): Promise<void> {
-+async function runAutomaticProfileCleanup(userId: string, directory: string): Promise<void> {
-   try {
-     const profile = await userProfileManager.getActiveProfile(userId);
-     if (!profile) return;
-@@ -37,7 +37,7 @@ async function runAutomaticProfileCleanup(userId: string): Promise<void> {
-     if (itemCount < 2) return;
- 
-     const { aiCleanupProfile } = await import("./user-profile/ai-cleanup.js");
--    const result = await aiCleanupProfile(profileData);
-+    const result = await aiCleanupProfile(profileData, directory);
-     if (result.diff.merged.length === 0 && result.diff.removed.length === 0) return;
- 
-     const updated = await userProfileManager.updateProfile(
-@@ -188,14 +188,14 @@ Rules:
-     const context = buildUserAnalysisContext(prompts, existingProfile, validationPrompt);
-     const langName = await resolveProfileLanguageName(prompts);
- 
--    const analysisResult = await analyzeUserProfile(context, existingProfile, langName);
-+    const analysisResult = await analyzeUserProfile(context, existingProfile, langName, directory);
- 
-     log("user-profile-learning: analyze done", { hasResult: !!analysisResult });
- 
-     if (!analysisResult) {
-       await userPromptManager.markMultipleAsUserLearningCaptured(prompts.map((p) => p.id));
-       if (prompts.length >= 10 && existingProfile) {
--        buildLearningPaths(prompts, existingProfile.id).catch(() => {});
-+        buildLearningPaths(prompts, existingProfile.id, directory).catch(() => {});
-       }
++  const controller = new AbortController();
+   const contexts = new Map<string, string>();
+   const messageIDs = new Map<string, string>();
+   const suppressed = new Set<string>();
+@@ -75,6 +76,7 @@ export async function registerMemoryPlugin(ctx: Context, runtime: MemoryRuntime)
        return;
      }
-@@ -220,7 +220,8 @@ Rules:
-             decayedRetry,
-             llmResult,
-             undefined,
--            existingProfile.id
-+            existingProfile.id,
-+            directory
-           );
-           log("user-profile-learning: retry merge", {
-             retry: retries,
-@@ -238,6 +239,7 @@ Rules:
-           updatedProfileData,
-           llmResult,
-           existingProfile.id,
-+          directory,
-           validationPrefKeys
-         );
-         if (validationSummary) {
-@@ -285,7 +287,7 @@ Rules:
-     }
  
-     if (shouldRunAutomaticProfileCleanup(cleanupPreviousPromptCount, prompts.length)) {
--      await runAutomaticProfileCleanup(userId);
-+      await runAutomaticProfileCleanup(userId, directory);
-     }
++    if (controller.signal.aborted) return;
+     const nextIds = new Set(skills.map((skill) => skill.id));
  
-     if (CONFIG.showUserProfileToasts) {
-@@ -588,6 +590,7 @@ async function applyValidations(
-   profileData: UserProfileData,
-   llmResult: UserProfileData,
-   profileId: string,
-+  directory: string,
-   prefKeys?: string[]
- ): Promise<string | null> {
-   const validations = (llmResult as any).validations as
-@@ -650,7 +653,7 @@ async function applyValidations(
-         // caller serializes updatedProfileData — otherwise the evolved description is
-         // included or lost nondeterministically. Failures stay non-fatal.
-         try {
--          await userProfileManager.evolveAndUpdate(item, itemType, profileId);
-+          await userProfileManager.evolveAndUpdate(item, itemType, profileId, directory);
-         } catch {
-           // description evolution is best-effort
-         }
-@@ -732,7 +735,8 @@ ${closing}`;
- async function analyzeUserProfile(
-   context: string,
-   existingProfile: UserProfile | null,
--  langName: string
-+  langName: string,
-+  directory: string
- ): Promise<AnalysisResult | null> {
-   // Outer safety net for the structured-output call. Derived from the same
-   // configured timeout the inner (informative) structured-output timeout uses,
-@@ -772,6 +776,7 @@ async function analyzeUserProfile(
-       const result = await Promise.race([
-         generateStructuredOutput({
-           client: v2Client,
-+          directory,
-           providerID: CONFIG.opencodeProvider,
-           modelID: CONFIG.opencodeModel,
-           ...(CONFIG.opencodeVariant ? { variant: CONFIG.opencodeVariant } : {}),
-@@ -808,7 +813,8 @@ async function analyzeUserProfile(
-           existingData,
-           rawData as unknown as Partial<UserProfileData>,
-           undefined,
--          existingProfile.id
-+          existingProfile.id,
-+          directory
-         );
-         return { raw: rawData, merged };
-       }
-@@ -855,7 +861,8 @@ async function analyzeUserProfile(
-       existingData,
-       rawData,
-       undefined,
--      existingProfile.id
-+      existingProfile.id,
-+      directory
+     await ctx.skill.transform((editor) => {
+@@ -135,16 +137,18 @@ export async function registerMemoryPlugin(ctx: Context, runtime: MemoryRuntime)
+     } as any)
+   );
+ 
+-  await registerDbSkills();
++  const refreshSkills = async () => {
++    try {
++      if (runtime.storageReady && !(await runtime.storageReady)) return;
++      if (controller.signal.aborted) return;
++      await registerDbSkills();
++      if (!controller.signal.aborted) await ctx.skill?.reload?.();
++    } catch (error) {
++      log("Failed to reload OpenCode skills", { error: String(error) });
++    }
++  };
+   const unsubscribeSkills = onSkillsChanged(() => {
+-    void (async () => {
+-      try {
+-        await registerDbSkills();
+-        await ctx.skill?.reload?.();
+-      } catch (error) {
+-        log("Failed to reload OpenCode skills after DB change", { error: String(error) });
+-      }
+-    })();
++    void refreshSkills();
+   });
+ 
+   await ctx.session.hook("prompt", async (event) => {
+@@ -197,7 +201,6 @@ export async function registerMemoryPlugin(ctx: Context, runtime: MemoryRuntime)
      );
-     return { raw: rawData, merged };
-   }
-@@ -865,7 +872,11 @@ async function analyzeUserProfile(
- 
- type LearningPathsResult = { paths: { topic: string; chain: string[]; description: string }[] };
- 
--async function buildLearningPaths(prompts: UserPrompt[], profileId: string): Promise<void> {
-+async function buildLearningPaths(
-+  prompts: UserPrompt[],
-+  profileId: string,
-+  directory: string
-+): Promise<void> {
-   const promptTexts = prompts.map((p, i) => `${i + 1}. ${p.content}`).join("\n");
-   const systemPrompt =
-     "You are a learning path an
-```
-
-**File**: `src/profile/user-profile/ai-cleanup.ts` (modified, +16/-9)
-```diff
-@@ -17,7 +17,10 @@ export interface CleanupDiff {
-   removed: Array<{ id: string; reason: string }>;
- }
- 
--export async function aiCleanupProfile(profileData: UserProfileData): Promise<AICleanupResult> {
-+export async function aiCleanupProfile(
-+  profileData: UserProfileData,
-+  directory?: string
-+): Promise<AICleanupResult> {
-   const t0 = Date.now();
-   const indexed = addIdsToProfile(profileData);
-   const prompt = buildAICleanupPrompt(indexed);
-@@ -31,7 +34,7 @@ export async function aiCleanupProfile(profileData: UserProfileData): Promise<AI
    });
  
-   const aiStart = Date.now();
--  const result = await callAICleanup(prompt);
-+  const result = await callAICleanup(prompt, directory);
-   log("AI cleanup: AI response received", { callMs: Date.now() - aiStart });
- 
-   const cleanedById = buildItemIndex(result.profile);
-@@ -66,7 +69,8 @@ export async function aiCleanupProfile(profileData: UserProfileData): Promise<AI
- }
- 
- export async function aiCleanupProfileFromIndexed(
--  indexed: IndexedProfile
-+  indexed: IndexedProfile,
-+  directory?: string
- ): Promise<AICleanupResult> {
-   const t0 = Date.now();
-   const prompt = buildAICleanupPrompt(indexed);
-@@ -80,7 +84,7 @@ export async function aiCleanupProfileFromIndexed(
-   });
- 
-   const aiStart = Date.now();
--  const result = await callAICleanup(prompt);
-+  const result = await callAICleanup(prompt, directory);
-   log("AI cleanup: AI response received (filtered)", { callMs: Date.now() - aiStart });
- 
-   const cleanedById = buildItemIndex(result.profile);
-@@ -213,7 +217,8 @@ function formatForAI(item: IndexedProfileItem): Record<string, unknown> {
- }
- 
- async function callAICleanup(
--  prompt: string
-+  prompt: string,
-+  directory?: string
- ): Promise<{ profile: IndexedProfile; mapping: AIMapping }> {
-   // Use opencode internal session when opencodeProvider is configured (same pattern as auto-capture).
-   // When the client is available, surface OpenCode errors instead of masking them as
-@@ -222,7 +227,7 @@ async function callAICleanup(
-     const { getV2Client } = await loadOpencodeProvider();
-     const v2Client = getV2Client();
-     if (v2Client) {
--      return callViaOpencodeWithClient(v2Client, prompt);
-+      return callViaOpencodeWithClient(v2Client, prompt, directory);
-     }
-     log("AI cleanup: opencode client unavailable, falling back to external API");
-   }
-@@ -329,7 +334,8 @@ function raceWithTimeout<T>(promise: Promise<T>, ms: number, message: string): P
- 
- async function callViaOpencodeWithClient(
-   v2Client: any,
--  prompt: string
-+  prompt: string,
-+  directory?: string
- ): Promise<{ profile: IndexedProfile; mapping: AIMapping }> {
-   const t0 = Date.now();
-   const systemPrompt =
-@@ -348,7 +354,7 @@ async function callViaOpencodeWithClient(
-   const created = (await raceWithTimeout(
-     v2Client.session.create({
-       title: "opencode-mem profile cleanup",
--      directory: process.cwd(),
-+      directory,
-     }),
-     30000,
-     "session.create timeout"
-@@ -370,6 +376,7 @@ async function callViaOpencodeWithClient(
-     const promptResult = await raceWithTimeout(
-       v2Client.session.prompt({
-         sessionID,
-+        directory,
-         model,
-         // V1 prompt body: variant is a sibling of `model`, not inside it.
-         ...(CONFIG.opencodeVariant ? { variant: CONFIG.opencodeVariant } : {}),
-@@ -400,7 +407,7 @@ async function callViaOpencodeWithClient(
-     };
-   } finally {
+-  const controller = new AbortController();
+   const watcher = (async () => {
+     if (!ctx.event?.subscribe) return;
      try {
--      await v2Client.session.delete({ sessionID });
-+      await v2Client.session.delete({ sessionID, directory });
-     } catch {
-       // ignore cleanup failures for ephemeral sessions
+@@ -217,6 +220,10 @@ export async function registerMemoryPlugin(ctx: Context, runtime: MemoryRuntime)
      }
+   })();
+ 
++  // The host must be able to finish setup before the DB becomes available.
++  if (runtime.storageReady) void refreshSkills();
++  else await registerDbSkills();
++
+   return async () => {
+     unsubscribeSkills();
+     controller.abort();
 ```
 
-**File**: `src/profile/user-profile/user-profile-manager.ts` (modified, +55/-26)
+**File**: `src/index.ts` (modified, +89/-68)
 ```diff
-@@ -664,7 +664,8 @@ export class UserProfileManager {
-     existing: UserProfileData,
-     updates: Partial<UserProfileData>,
-     embedService?: EmbeddingService,
--    profileId?: string
-+    profileId?: string,
-+    directory?: string
-   ): Promise<UserProfileData> {
-     // Cross-process safety: cooperative learners hold the learning lock and
-     // start every round from the freshest complete on-disk snapshot. Fails
-@@ -685,7 +686,8 @@ export class UserProfileManager {
-         this.ensureArray(updates.preferences),
-         "preference",
-         embedService,
--        profileId
-+        profileId,
-+        directory
-       );
-     }
+@@ -8,6 +8,7 @@ import { buildMemoryProvenanceSuffix } from "./memory/memory-provenance.js";
+ import { getTags } from "./memory/tags.js";
+ import { stripPrivateContent, isFullyPrivate, sanitizeMemoryContent } from "./memory/privacy.js";
+ import { awaitCaptureDrain, performAutoCapture } from "./capture/auto-capture.js";
++import { isCaptureEvidenceEvent } from "./capture/capture-evidence-events.js";
+ import { CaptureEvidenceRecorder } from "./capture/capture-evidence.js";
+ import { performUserProfileLearning } from "./profile/user-memory-learning.js";
+ import { userPromptManager } from "./profile/user-prompt/user-prompt-manager.js";
+@@ -48,9 +49,6 @@ export {
+   notifyAutoCaptureProviderStatus,
+ } from "./capture/auto-capture-config-status.js";
  
-@@ -695,7 +697,8 @@ export class UserProfileManager {
-         this.ensureArray(updates.patterns),
-         "pattern",
-         embedService,
--        profileId
-+        profileId,
-+        directory
-       );
-     }
+-/** Module-local: hot-reloaded package copies must warm again; siblings share. */
+-let pluginStorageWarmedUp = false;
+-
+ export function isStructuredSummaryPromptMessage(userMessage: string): boolean {
+   // This is the plugin's own structured-summary or profile-analysis request.
+   // Capturing it would create self-referential memories / an infinite learning loop.
+@@ -367,6 +365,7 @@ export async function configureOpencodeHostTransport(ctx: {
+ export type MemoryRuntimeHost = MemPluginInput;
  
-@@ -705,22 +708,23 @@ export class UserProfileManager {
-         this.ensureArray(updates.workflows),
-         "workflow",
-         embedService,
--        profileId
-+        profileId,
-+        directory
-       );
-     }
+ export interface MemoryRuntime {
++  storageReady?: Promise<boolean>;
+   dispose(): Promise<void>;
+   memoryContext: {
+     ownsPendingCaptureSession?(sessionID: string): Promise<boolean>;
+@@ -451,24 +450,6 @@ export async function startMemoryRuntime(ctx: MemoryRuntimeHost): Promise<Memory
+   // storage probe also covers a 2.x→3.x hot-reload where the old copy never
+   // registered the generation gate.
+   await claimPluginTurso();
+-  if (isConfigured()) {
+-    await waitForExclusiveStorageAccess();
+-  }
+-
+-  if (!pluginStorageWarmedUp && isConfigured()) {
+-    // Fire-and-forget: DB ready + embedding model must not block plugin init.
+-    (async () => {
+-      try {
+-        // Storage only. Embedding weights load on the first embed, then idle out
+-        // via embeddingIdleTimeoutMs (default 10 minutes).
+-        await memoryClient.ensureStorageReady();
+-        pluginStorageWarmedUp = true;
+-      } catch (error) {
+-        log("Plugin memory warmup failed", { error: String(error) });
+-      }
+-    })();
+-  }
+-
+   await configureOpencodeHostTransport(ctx);
  
-     if (profileId) {
-       if (merged.preferences.length >= 2) {
--        await this.detectConflicts(merged.preferences, "preference", profileId);
--        await this.deduplicateItems(merged.preferences, "preference", profileId);
-+        await this.detectConflicts(merged.preferences, "preference", profileId, directory);
-+        await this.deduplicateItems(merged.preferences, "preference", profileId, directory);
-       }
-       if (merged.patterns.length >= 2) {
--        await this.detectConflicts(merged.patterns, "pattern", profileId);
--        await this.deduplicateItems(merged.patterns, "pattern", profileId);
-+        await this.detectConflicts(merged.patterns, "pattern", profileId, directory);
-+        await this.deduplicateItems(merged.patterns, "pattern", profileId, directory);
-       }
-       if (merged.workflows.length >= 2) {
--        await this.detectConflicts(merged.workflows, "workflow", profileId);
--        await this.deduplicateItems(merged.workflows, "workflow", profileId);
-+        await this.detectConflicts(merged.workflows, "workflow", profileId, directory);
-+        await this.deduplicateItems(merged.workflows, "workflow", profileId, directory);
-       }
-     }
+   // Re-reads the provider directory into the connectivity snapshot. On success
+@@ -585,50 +566,7 @@ export async function startMemoryRuntime(ctx: MemoryRuntimeHost): Promise<Memory
+     clearConnectedProvidersRefresher(providerRefresher);
+   };
  
-@@ -732,7 +736,8 @@ export class UserProfileManager {
-     incoming: T[],
-     itemType: "preference" | "pattern" | "workflow",
-     embedService?: EmbeddingService,
--    profileId?: string
-+    profileId?: string,
-+    directory?: string
-   ): Promise<T[]> {
-     const embed = embedService ?? EmbeddingService.getInstance();
-     const useEmbedding = embed.isWarmedUp;
-@@ -903,7 +908,7 @@ export class UserProfileManager {
-             this.isMilestone((threeWayResult as any).frequency || 1) &&
-             (threeWayResult as any).evidence?.length >= this.minEvidenceForEvolve(itemType)
-           ) {
--            await this.evolveAndUpdate(threeWayResult as any, itemType, profileId);
-+            await this.evolveAndUpdate(threeWayResult as any, itemType, profileId, directory);
-           }
-           continue;
-         }
-@@ -1048,7 +1053,7 @@ export class UserProfileManager {
-             this.isMilestone(newFreq) &&
-             (combined as any).evidence?.length >= this.minEvidenceForEvolve(itemType)
-           ) {
--            await this.evolveAndUpdate(combined as any, itemType, profileId);
-+            await this.evolveAndUpdate(combined as any, itemType, profileId, directory);
-           }
+-  let tursoReadyForWeb = !isConfigured();
+-  if (CONFIG.webServerEnabled && isConfigured()) {
+-    try {
+-      await ensureTursoReady();
+-      tursoReadyForWeb = true;
+-    } catch (error) {
+-      log("Turso ready gate failed before web server start", { error: String(error) });
+-      if (ctx.client?.tui) {
+-        const { isTursoMultiProcessLockError } =
+-          await import("./storage/turso/connection-manager.js");
+-        const lockHeld = isTursoMultiProcessLockError(error);
+-        const errorText = String(error);
+-        ctx.client.tui
+-          .showToast({
+-            body: {
+-              title: "Memory Explorer",
+-              message: lockHeld
+-                ? process.platform === "win32"
+-                  ? "Memory DB locked by another OpenCode session (Windows is single-owner)"
+-                  : "Memory DB locked by another session — close it or restart all OpenCode windows"
+-                : `Database startup failed; web UI not started (${errorText})`,
+-              variant: "error",
+-              duration: 10000,
+-            },
+-          })
+-          .catch(() => {});
+-      }
+-    }
+-  }
+-
+-  if (isConfigured() && CONFIG.memoryBackend === "markdown") {
+-    try {
+-      if (!tursoReadyForWeb) {
+-        await ensureTursoReady();
+-        tursoReadyForWeb = true;
+-      }
+-      const { startMarkdownBackend } = await import("./storage/markdown/backend.js");
+-      await startMarkdownBackend();
+-    } catch (mdError) {
+-      log("Markdown backend failed to start", { error: String(mdError) });
+-    }
+-  }
+-
+-  if (CONFIG.webServerEnabled && tursoReadyForWeb) {
++  function startWebUI() {
+     const webAuth = new WebAuth({
+       password: CONFIG.webServerAuthPassword,
+       username: CONFIG.webServerAuthUsername,
+@@ -643,7 +581,11 @@ export async function startMemoryRuntime(ctx: MemoryRuntimeHost): Promise<Memory
+       loadProviderDirectory,
+       reloadConfig,
+     })
+-      .then((server) => {
++      .then(async (server) => {
++        if (cleanedUp) {
++          await server.stop();
++          return;
++        }
+         webServer = server;
+         const url = webServer.getUrl();
  
-           continue;
-@@ -1146,7 +1151,7 @@ export class UserProfileManager {
-               this.isMilestone(newFreq) &&
-               (combined as any).evidence?.length >= this.minEvidenceForEvolve(itemType)
-             ) {
--              await this.evolveAndUpdate(combined as any, itemType, profileId);
-+              await this.evolveAndUpdate(combined as any, itemType, profileId, directory);
-             }
- 
-             continue;
-@@ -1200,7 +1205,7 @@ export class UserProfileManager {
-               this.isMilestone(newFreq) &&
-               (combined as any).evidence?.length >= this.minEvidenceForEvolve(itemType)
-             ) {
--              await this.evolveAndUpdate(combined as any, itemType, profileId);
-+              await this.evolveAndUpdate(combined as any, itemType, profileId, directory);
-             }
- 
-             continue;
-@@ -1478,7 +1483,12 @@ export class UserProfileManager {
-     this.syncConfidence(item);
+@@ -725,6 +667,75 @@ export async function startMemoryRuntime(ctx: MemoryRuntimeHost): Promise<Memory
+       });
    }
  
--  private async detectConflicts(items: any[], itemType: string, _profileId: string): Promise<void> {
-+  private async detectConflicts(
-+    items: any[],
-+    itemType: string,
-+    _profileId: string,
-+    directory?: string
-+  ): Promise<void> {
-     const candidates: { a: any; b: any; cos: number }[] = [];
-     const limit = items.length;
-     for (let i = 0; i < limit; i++) {
-@@ -1502,7 +1512,7 @@ export class UserProfileManager {
-       if (checked >= maxChecks) break;
-       if (removeIndices.includes(items.indexOf(a)) |
++  // Only DB consumers wait for the probe. Provider discovery and host registration
++  // must finish even while another process ho
+```
+
+**File**: `src/storage/turso/storage-handoff.ts` (modified, +8/-1)
+```diff
+@@ -40,13 +40,19 @@ function pickProbeDb(storagePath: string): string | undefined {
+  * a *cross-process* holder (another OpenCode window).
+  */
+ export async function waitForExclusiveStorageAccess(
+-  options: { timeoutMs?: number; intervalMs?: number; yieldTurns?: number } = {}
++  options: {
++    timeoutMs?: number;
++    intervalMs?: number;
++    yieldTurns?: number;
++    signal?: AbortSignal;
++  } = {}
+ ): Promise<void> {
+   const yieldTurns = Math.max(0, options.yieldTurns ?? 2);
+   for (let i = 0; i < yieldTurns; i++) {
+     await new Promise<void>((resolve) => setImmediate(resolve));
+   }
+ 
++  if (options.signal?.aborted) return;
+   const timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
+   const intervalMs = options.intervalMs ?? DEFAULT_INTERVAL_MS;
+   // Tests often mock CONFIG with isConfigured() true but no storagePath.
+@@ -66,6 +72,7 @@ export async function waitForExclusiveStorageAccess(
+   const deadline = Date.now() + timeoutMs;
+   let attempts = 0;
+   while (Date.now() <= deadline) {
++    if (options.signal?.aborted) return;
+     attempts += 1;
+     try {
+       const db = await connect(probe, opts);
+```
+
+**File**: `tests/fixtures/v2-provider-refresh.mjs` (modified, +77/-5)
+```diff
+@@ -32,6 +32,42 @@ const listDelayMs = scenario === "burst" ? 25 : 0;
+ 
+ let listCalls = 0;
+ const logs = [];
++const blocked = scenario.startsWith("handoff");
++const starts = [];
++let releaseStorage;
++if (blocked) {
++  const watchdog = setTimeout(() => {
++    throw new Error("Setup or disposal blocked on handoff");
++  }, 5000);
++  const pending = new Promise((resolve) => {
++    releaseStorage = () => {
++      clearTimeout(watchdog);
++      resolve();
++    };
++  });
++  mock.module(moduleUrl("storage/turso/storage-handoff"), () => ({
++    waitForExclusiveStorageAccess: ({ signal } = {}) => {
++      signal?.addEventListener("abort", releaseStorage, { once: true });
++      return pending;
++    },
++  }));
++  mock.module(moduleUrl("storage/turso/ready"), () => ({
++    ensureTursoReady: async () => starts.push("ready"),
++  }));
++  mock.module(moduleUrl("storage/markdown/backend"), () => ({
++    startMarkdownBackend: async () => starts.push("markdown"),
++    stopMarkdownBackend() {},
++  }));
++  mock.module(moduleUrl("skills/skills-manager"), () => ({
++    skillsManager: {
++      list: async () => {
++        starts.push("skills");
++        return [];
++      },
++    },
++    onSkillsChanged: () => () => {},
++  }));
++}
+ const toasts = [];
+ let failedAttempts = 0;
+ let released = false;
+@@ -75,7 +111,8 @@ mock.module(moduleUrl("config"), () => ({
+     showErrorToasts: true,
+     chatMessage: { enabled: false },
+     compaction: { enabled: false },
+-    webServerEnabled: false,
++    webServerEnabled: blocked,
++    memoryBackend: blocked ? "markdown" : "database",
+     autoUpdate: { enabled: false },
+     storagePath: process.env.HOME,
+   },
+@@ -85,7 +122,8 @@ mock.module(moduleUrl("config"), () => ({
+ 
+ mock.module(moduleUrl("memory/client"), () => ({
+   memoryClient: {
+-    warmup: async () => {},
++    ensureStorageReady: async () => starts.push("warmup"),
++    warmup: async () => starts.push("tool"),
+     close: async () => {},
+     listMemories: async () => ({ success: true, memories: [] }),
+     addMemory: async () => ({ success: true, id: "mem-unexpected" }),
+@@ -152,7 +190,16 @@ mock.module(moduleUrl("shared/logger"), () => ({
+ }));
+ 
+ mock.module(moduleUrl("server/web-server"), () => ({
+-  startWebServer: async () => null,
++  startWebServer: async () => {
++    starts.push("web");
++    return {
++      getUrl: () => "",
++      setOnTakeoverCallback() {},
++      setOnPortsExhaustedCallback() {},
++      isServerOwner: () => false,
++      stop() {},
++    };
++  },
+   WebServer: class {},
+ }));
+ 
+@@ -172,7 +219,10 @@ const fakeCtx = {
+     },
+   },
+ };
+-const client = createMemHostClient(fakeCtx);
++const client = createMemHostClient(
++  fakeCtx,
++  blocked ? { events: { emit: async () => {} } } : undefined
++);
+ const runtime = await startMemoryRuntime({ directory: "/workspace/project", client });
+ 
+ /** Real adapter wiring; events stay gated until init has settled. */
+@@ -204,7 +254,29 @@ function makeAdapter(events) {
+ 
+ const output = {};
+ 
+-if (scenario === "bootstrap") {
++if (blocked) {
++  const adapter = makeAdapter([
++    { type: "provider.updated", location: { directory: "/workspace/project" }, data: {} },
++  ]);
++  adapter.ctx.skill = { transform: async () => {} };
++  const cleanup = await registerMemoryPlugin(adapter.ctx, runtime);
++  await poll(() => opencodeProvider.isProviderConnected("opencode"));
++  adapter.releaseGate();
++  await adapter.drained;
++  output.refreshed = await poll(() => opencodeProvider.isProviderConnected("newapi"));
++  const tool = scenario === "handoff" ? runtime.executeMemoryTool({ mode: "list" }, {}) : undefined;
++  await new Promise((resolve) => setImmediate(resolve));
++  output.before = [...starts];
++  if (scenario === "handoff-dispose") await cleanup();
++  releaseStorage();
++  await tool;
++  if (tool) {
++    await poll(() => starts.includes("skills") && starts.includes("web"));
++    await cleanup();
++  }
++  await new Promise((resolve) => setImmediate(resolve));
++  output.after = starts;
++} else if (scenario === "bootstrap") {
+   const adapter = makeAdapter([
+     { type: "provider.updated", location: { directory: "/workspace/project" }, data: {} },
+   ]);
+```
+
+**File**: `tests/host/v2-provider-refresh.test.ts` (modified, +16/-0)
+```diff
+@@ -46,6 +46,22 @@ function runScenario(scenario: string) {
+ }
+ 
+ describe("provider connectivity snapshot refresh (late provider registration)", () => {
++  it("registers and refreshes providers while storage consumers wait for handoff", () => {
++    const result = runScenario("handoff");
++    expect([result.exitCode, result.stderr]).toEqual([0, ""]);
++    expect(result.parsed.refreshed).toBe(true);
++    expect(result.parsed.before).toEqual([]);
++    expect(result.parsed.after).toEqual(
++      expect.arrayContaining(["warmup", "markdown", "web", "skills", "tool"])
++    );
++  }, 30_000);
++
++  it("disposes during handoff without starting late storage consumers", () => {
++    const result = runScenario("handoff-dispose");
++    expect([result.exitCode, result.stderr]).toEqual([0, ""]);
++    expect(result.parsed.after).toEqual([]);
++  }, 30_000);
++
+   it("bootstraps with only 'opencode', then refreshes through the real event path", () => {
+     const result = runScenario("bootstrap");
+ 
 ```
 
 ---
 
-### Incident Patch 2: `0d28fcd4` (2026-12-16)
-**Commit Message**: docs(agents): require review-ready PRs for completed work
+### Incident Patch 2: `9732deaa` (2026-12-20)
+**Commit Message**: fix(storage): prevent storage handoff from blocking plugin setup
 
-**File**: `AGENTS.md` (modified, +3/-1)
+**File**: `README.md` (modified, +2/-0)
 ```diff
-@@ -53,7 +53,9 @@ Example: `fix(ai): harden provider discovery`
- ## Pull requests
+@@ -97,6 +97,8 @@ For the supported host platforms, see [Prerequisites](#prerequisites). For the l
  
- - Base: `main` · **PR title** = landing commit on `main` (Conventional Commit subject; repo squash-merges)
--- Open as **draft** by default (`gh pr create --draft`); mark ready when checks + review look good
-+- **Ready for review is the default.** Once implementation, self-review, and required local checks are complete, open the PR with `gh pr create` (no `--draft`). Do not wait for maintainer review or pending remote CI to request review.
-+- Use `--draft` only for unfinished work or when the user explicitly requests it. When finishing work on an existing draft, run `gh pr ready <number>` unless the user asked to keep it in draft.
-+- **Before reporting a PR task complete**, run `gh pr view <number> --json url,isDraft` and verify `isDraft` is `false`. If the PR remains a draft, report why and what is needed to make it ready. Report pending or failed CI separately.
- - Body **must** follow [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) (Summary, Test plan, Checklist) — fill every section; no Conventional Commit syntax in the body
- - Before opening / marking ready: `bun run check` + relevant `bun test` (full `bun test` when the change is broad)
- - Update README/docs when behavior or process changes
+ Full 2.x → 3.0 checklist (config removals, `/api/v2`, exports, Nomic prefixes): [docs/MIGRATION-3.0.md](https://github.com/tickernelz/opencode-mem/blob/40ba2ff/docs/MIGRATION-3.0.md).
+ 
++Plugin setup and provider registration do not wait for the storage handoff. If another process holds the database, memory requests, DB-backed skills, and the web UI may wait up to 10 seconds for the handoff before initialization continues.
++
+ On macOS and Linux, multiple OpenCode sessions can share the same `storagePath` via Turso’s experimental `multiprocess_wal` (every process must use the same mode — restart all sessions after upgrading). On Windows the engine rejects that flag, so only one OpenCode session can own the memory databases at a time.
+ 
+ `tursoMultiprocessWal: false` opens in single-owner mode instead: other processes then fail with `database is locked` rather than sharing the store. That is the safer choice if non-plugin tools touch the same files, because a _writing_ foreign SQLite process makes Turso’s WAL index stale and its own next write is silently lost. `tursoAutoHeal` (default `true`) moves a store’s `-shm`/`-tshm` index sidecars into `storagePath/recovery/<db>-<timestamp>/` and retries once when an open fails with a stale WAL index, after verifying a copy of the main database. A non-empty `-wal` is never moved, so committed but uncheckpointed transactions survive; only an absent or 0-byte `-wal` is removed. Concurrent sessions serialise healing through `storagePath/recovery/<db>.lock`.
+```
+
+**File**: `src/host/adapter.ts` (modified, +17/-10)
+```diff
+@@ -53,6 +53,7 @@ export async function registerMemoryPlugin(ctx: Context, runtime: MemoryRuntime)
+     );
+   }
+ 
++  const controller = new AbortController();
+   const contexts = new Map<string, string>();
+   const messageIDs = new Map<string, string>();
+   const suppressed = new Set<string>();
+@@ -75,6 +76,7 @@ export async function registerMemoryPlugin(ctx: Context, runtime: MemoryRuntime)
+       return;
+     }
+ 
++    if (controller.signal.aborted) return;
+     const nextIds = new Set(skills.map((skill) => skill.id));
+ 
+     await ctx.skill.transform((editor) => {
+@@ -135,16 +137,18 @@ export async function registerMemoryPlugin(ctx: Context, runtime: MemoryRuntime)
+     } as any)
+   );
+ 
+-  await registerDbSkills();
++  const refreshSkills = async () => {
++    try {
++      if (runtime.storageReady && !(await runtime.storageReady)) return;
++      if (controller.signal.aborted) return;
++      await registerDbSkills();
++      if (!controller.signal.aborted) await ctx.skill?.reload?.();
++    } catch (error) {
++      log("Failed to reload OpenCode skills", { error: String(error) });
++    }
++  };
+   const unsubscribeSkills = onSkillsChanged(() => {
+-    void (async () => {
+-      try {
+-        await registerDbSkills();
+-        await ctx.skill?.reload?.();
+-      } catch (error) {
+-        log("Failed to reload OpenCode skills after DB change", { error: String(error) });
+-      }
+-    })();
++    void refreshSkills();
+   });
+ 
+   await ctx.session.hook("prompt", async (event) => {
+@@ -197,7 +201,6 @@ export async function registerMemoryPlugin(ctx: Context, runtime: MemoryRuntime)
+     );
+   });
+ 
+-  const controller = new AbortController();
+   const watcher = (async () => {
+     if (!ctx.event?.subscribe) return;
+     try {
+@@ -217,6 +220,10 @@ export async function registerMemoryPlugin(ctx: Context, runtime: MemoryRuntime)
+     }
+   })();
+ 
++  // The host must be able to finish setup before the DB becomes available.
++  if (runtime.storageReady) void refreshSkills();
++  else await registerDbSkills();
++
+   return async () => {
+     unsubscribeSkills();
+     controller.abort();
+```
+
+**File**: `src/index.ts` (modified, +89/-68)
+```diff
+@@ -8,6 +8,7 @@ import { buildMemoryProvenanceSuffix } from "./memory/memory-provenance.js";
+ import { getTags } from "./memory/tags.js";
+ import { stripPrivateContent, isFullyPrivate, sanitizeMemoryContent } from "./memory/privacy.js";
+ import { awaitCaptureDrain, performAutoCapture } from "./capture/auto-capture.js";
++import { isCaptureEvidenceEvent } from "./capture/capture-evidence-events.js";
+ import { CaptureEvidenceRecorder } from "./capture/capture-evidence.js";
+ import { performUserProfileLearning } from "./profile/user-memory-learning.js";
+ import { userPromptManager } from "./profile/user-prompt/user-prompt-manager.js";
+@@ -48,9 +49,6 @@ export {
+   notifyAutoCaptureProviderStatus,
+ } from "./capture/auto-capture-config-status.js";
+ 
+-/** Module-local: hot-reloaded package copies must warm again; siblings share. */
+-let pluginStorageWarmedUp = false;
+-
+ export function isStructuredSummaryPromptMessage(userMessage: string): boolean {
+   // This is the plugin's own structured-summary or profile-analysis request.
+   // Capturing it would create self-referential memories / an infinite learning loop.
+@@ -367,6 +365,7 @@ export async function configureOpencodeHostTransport(ctx: {
+ export type MemoryRuntimeHost = MemPluginInput;
+ 
+ export interface MemoryRuntime {
++  storageReady?: Promise<boolean>;
+   dispose(): Promise<void>;
+   memoryContext: {
+     ownsPendingCaptureSession?(sessionID: string): Promise<boolean>;
+@@ -451,24 +450,6 @@ export async function startMemoryRuntime(ctx: MemoryRuntimeHost): Promise<Memory
+   // storage probe also covers a 2.x→3.x hot-reload where the old copy never
+   // registered the generation gate.
+   await claimPluginTurso();
+-  if (isConfigured()) {
+-    await waitForExclusiveStorageAccess();
+-  }
+-
+-  if (!pluginStorageWarmedUp && isConfigured()) {
+-    // Fire-and-forget: DB ready + embedding model must not block plugin init.
+-    (async () => {
+-      try {
+-        // Storage only. Embedding weights load on the first embed, then idle out
+-        // via embeddingIdleTimeoutMs (default 10 minutes).
+-        await memoryClient.ensureStorageReady();
+-        pluginStorageWarmedUp = true;
+-      } catch (error) {
+-        log("Plugin memory warmup failed", { error: String(error) });
+-      }
+-    })();
+-  }
+-
+   await configureOpencodeHostTransport(ctx);
+ 
+   // Re-reads the provider directory into the connectivity snapshot. On success
+@@ -585,50 +566,7 @@ export async function startMemoryRuntime(ctx: MemoryRuntimeHost): Promise<Memory
+     clearConnectedProvidersRefresher(providerRefresher);
+   };
+ 
+-  let tursoReadyForWeb = !isConfigured();
+-  if (CONFIG.webServerEnabled && isConfigured()) {
+-    try {
+-      await ensureTursoReady();
+-      tursoReadyForWeb = true;
+-    } catch (error) {
+-      log("Turso ready gate failed before web server start", { error: String(error) });
+-      if (ctx.client?.tui) {
+-        const { isTursoMultiProcessLockError } =
+-          await import("./storage/turso/connection-manager.js");
+-        const lockHeld = isTursoMultiProcessLockError(error);
+-        const errorText = String(error);
+-        ctx.client.tui
+-          .showToast({
+-            body: {
+-              title: "Memory Explorer",
+-              message: lockHeld
+-                ? process.platform === "win32"
+-                  ? "Memory DB locked by another OpenCode session (Windows is single-owner)"
+-                  : "Memory DB locked by another session — close it or restart all OpenCode windows"
+-                : `Database startup failed; web UI not started (${errorText})`,
+-              variant: "error",
+-              duration: 10000,
+-            },
+-          })
+-          .catch(() => {});
+-      }
+-    }
+-  }
+-
+-  if (isConfigured() && CONFIG.memoryBackend === "markdown") {
+-    try {
+-      if (!tursoReadyForWeb) {
+-        await ensureTursoReady();
+-        tursoReadyForWeb = true;
+-      }
+-      const { startMarkdownBackend } = await import("./storage/markdown/backend.js");
+-      await startMarkdownBackend();
+-    } catch (mdError) {
+-      log("Markdown backend failed to start", { error: String(mdError) });
+-    }
+-  }
+-
+-  if (CONFIG.webServerEnabled && tursoReadyForWeb) {
++  function startWebUI() {
+     const webAuth = new WebAuth({
+       password: CONFIG.webServerAuthPassword,
+       username: CONFIG.webServerAuthUsername,
+@@ -643,7 +581,11 @@ export async function startMemoryRuntime(ctx: MemoryRuntimeHost): Promise<Memory
+       loadProviderDirectory,
+       reloadConfig,
+     })
+-      .then((server) => {
++      .then(async (server) => {
++        if (cleanedUp) {
++          await server.stop();
++          return;
++        }
+         webServer = server;
+         const url = webServer.getUrl();
+ 
+@@ -725,6 +667,75 @@ export async function startMemoryRuntime(ctx: MemoryRuntimeHost): Promise<Memory
+       });
+   }
+ 
++  // Only DB consumers wait for the probe. Provider discovery and host registration
++  // must finish even while another process ho
+```
+
+**File**: `src/storage/turso/storage-handoff.ts` (modified, +8/-1)
+```diff
+@@ -40,13 +40,19 @@ function pickProbeDb(storagePath: string): string | undefined {
+  * a *cross-process* holder (another OpenCode window).
+  */
+ export async function waitForExclusiveStorageAccess(
+-  options: { timeoutMs?: number; intervalMs?: number; yieldTurns?: number } = {}
++  options: {
++    timeoutMs?: number;
++    intervalMs?: number;
++    yieldTurns?: number;
++    signal?: AbortSignal;
++  } = {}
+ ): Promise<void> {
+   const yieldTurns = Math.max(0, options.yieldTurns ?? 2);
+   for (let i = 0; i < yieldTurns; i++) {
+     await new Promise<void>((resolve) => setImmediate(resolve));
+   }
+ 
++  if (options.signal?.aborted) return;
+   const timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
+   const intervalMs = options.intervalMs ?? DEFAULT_INTERVAL_MS;
+   // Tests often mock CONFIG with isConfigured() true but no storagePath.
+@@ -66,6 +72,7 @@ export async function waitForExclusiveStorageAccess(
+   const deadline = Date.now() + timeoutMs;
+   let attempts = 0;
+   while (Date.now() <= deadline) {
++    if (options.signal?.aborted) return;
+     attempts += 1;
+     try {
+       const db = await connect(probe, opts);
+```
+
+**File**: `tests/fixtures/v2-provider-refresh.mjs` (modified, +77/-5)
+```diff
+@@ -32,6 +32,42 @@ const listDelayMs = scenario === "burst" ? 25 : 0;
+ 
+ let listCalls = 0;
+ const logs = [];
++const blocked = scenario.startsWith("handoff");
++const starts = [];
++let releaseStorage;
++if (blocked) {
++  const watchdog = setTimeout(() => {
++    throw new Error("Setup or disposal blocked on handoff");
++  }, 5000);
++  const pending = new Promise((resolve) => {
++    releaseStorage = () => {
++      clearTimeout(watchdog);
++      resolve();
++    };
++  });
++  mock.module(moduleUrl("storage/turso/storage-handoff"), () => ({
++    waitForExclusiveStorageAccess: ({ signal } = {}) => {
++      signal?.addEventListener("abort", releaseStorage, { once: true });
++      return pending;
++    },
++  }));
++  mock.module(moduleUrl("storage/turso/ready"), () => ({
++    ensureTursoReady: async () => starts.push("ready"),
++  }));
++  mock.module(moduleUrl("storage/markdown/backend"), () => ({
++    startMarkdownBackend: async () => starts.push("markdown"),
++    stopMarkdownBackend() {},
++  }));
++  mock.module(moduleUrl("skills/skills-manager"), () => ({
++    skillsManager: {
++      list: async () => {
++        starts.push("skills");
++        return [];
++      },
++    },
++    onSkillsChanged: () => () => {},
++  }));
++}
+ const toasts = [];
+ let failedAttempts = 0;
+ let released = false;
+@@ -75,7 +111,8 @@ mock.module(moduleUrl("config"), () => ({
+     showErrorToasts: true,
+     chatMessage: { enabled: false },
+     compaction: { enabled: false },
+-    webServerEnabled: false,
++    webServerEnabled: blocked,
++    memoryBackend: blocked ? "markdown" : "database",
+     autoUpdate: { enabled: false },
+     storagePath: process.env.HOME,
+   },
+@@ -85,7 +122,8 @@ mock.module(moduleUrl("config"), () => ({
+ 
+ mock.module(moduleUrl("memory/client"), () => ({
+   memoryClient: {
+-    warmup: async () => {},
++    ensureStorageReady: async () => starts.push("warmup"),
++    warmup: async () => starts.push("tool"),
+     close: async () => {},
+     listMemories: async () => ({ success: true, memories: [] }),
+     addMemory: async () => ({ success: true, id: "mem-unexpected" }),
+@@ -152,7 +190,16 @@ mock.module(moduleUrl("shared/logger"), () => ({
+ }));
+ 
+ mock.module(moduleUrl("server/web-server"), () => ({
+-  startWebServer: async () => null,
++  startWebServer: async () => {
++    starts.push("web");
++    return {
++      getUrl: () => "",
++      setOnTakeoverCallback() {},
++      setOnPortsExhaustedCallback() {},
++      isServerOwner: () => false,
++      stop() {},
++    };
++  },
+   WebServer: class {},
+ }));
+ 
+@@ -172,7 +219,10 @@ const fakeCtx = {
+     },
+   },
+ };
+-const client = createMemHostClient(fakeCtx);
++const client = createMemHostClient(
++  fakeCtx,
++  blocked ? { events: { emit: async () => {} } } : undefined
++);
+ const runtime = await startMemoryRuntime({ directory: "/workspace/project", client });
+ 
+ /** Real adapter wiring; events stay gated until init has settled. */
+@@ -204,7 +254,29 @@ function makeAdapter(events) {
+ 
+ const output = {};
+ 
+-if (scenario === "bootstrap") {
++if (blocked) {
++  const adapter = makeAdapter([
++    { type: "provider.updated", location: { directory: "/workspace/project" }, data: {} },
++  ]);
++  adapter.ctx.skill = { transform: async () => {} };
++  const cleanup = await registerMemoryPlugin(adapter.ctx, runtime);
++  await poll(() => opencodeProvider.isProviderConnected("opencode"));
++  adapter.releaseGate();
++  await adapter.drained;
++  output.refreshed = await poll(() => opencodeProvider.isProviderConnected("newapi"));
++  const tool = scenario === "handoff" ? runtime.executeMemoryTool({ mode: "list" }, {}) : undefined;
++  await new Promise((resolve) => setImmediate(resolve));
++  output.before = [...starts];
++  if (scenario === "handoff-dispose") await cleanup();
++  releaseStorage();
++  await tool;
++  if (tool) {
++    await poll(() => starts.includes("skills") && starts.includes("web"));
++    await cleanup();
++  }
++  await new Promise((resolve) => setImmediate(resolve));
++  output.after = starts;
++} else if (scenario === "bootstrap") {
+   const adapter = makeAdapter([
+     { type: "provider.updated", location: { directory: "/workspace/project" }, data: {} },
+   ]);
+```
+
+**File**: `tests/host/v2-provider-refresh.test.ts` (modified, +16/-0)
+```diff
+@@ -46,6 +46,22 @@ function runScenario(scenario: string) {
+ }
+ 
+ describe("provider connectivity snapshot refresh (late provider registration)", () => {
++  it("registers and refreshes providers while storage consumers wait for handoff", () => {
++    const result = runScenario("handoff");
++    expect([result.exitCode, result.stderr]).toEqual([0, ""]);
++    expect(result.parsed.refreshed).toBe(true);
++    expect(result.parsed.before).toEqual([]);
++    expect(result.parsed.after).toEqual(
++      expect.arrayContaining(["warmup", "markdown", "web", "skills", "tool"])
++    );
++  }, 30_000);
++
++  it("disposes during handoff without starting late storage consumers", () => {
++    const result = runScenario("handoff-dispose");
++    expect([result.exitCode, result.stderr]).toEqual([0, ""]);
++    expect(result.parsed.after).toEqual([]);
++  }, 30_000);
++
+   it("bootstraps with only 'opencode', then refreshes through the real event path", () => {
+     const result = runScenario("bootstrap");
+ 
 ```
 
 ---
 
-### Incident Patch 3: `799c39c3` (2026-12-16)
-**Commit Message**: fix(plugin): scope internal AI sessions to the triggering project
+### Incident Patch 3: `063b21f6` (2026-12-20)
+**Commit Message**: fix(ui): keep explorer toolbars stable across language changes
 
-**File**: `README.md` (modified, +2/-0)
+**File**: `web/src/App.svelte` (modified, +26/-29)
 ```diff
-@@ -646,6 +646,8 @@ The plugin issues structured-output requests to opencode's session API instead o
+@@ -1,4 +1,6 @@
+ <script lang="ts">
++  import Broom from "@lucide/svelte/icons/broom";
++  import MoonStar from "@lucide/svelte/icons/moon-star";
+   import Loader from "@lucide/svelte/icons/loader";
+   import Menu from "@lucide/svelte/icons/menu";
+   import PanelLeftClose from "@lucide/svelte/icons/panel-left-close";
+@@ -156,11 +158,6 @@
  
- Optionally pin a model reasoning variant with `"opencodeVariant": "xhigh"` (e.g. for grok-4.7). It is applied to the plugin's internal LLM calls (auto-capture summaries, profile learning, profile cleanup), including when `opencodeModel` is `"inherit"`, so background work can use a different reasoning level than the interactive session.
- 
-+Internal OpenCode sessions for auto-capture and profile learning use the triggering project directory, not the server working directory. The user profile itself remains shared across projects.
-+
- Slow reasoning models (or very large profile prompts) can exceed the default 90 s structured-output budget. Set `"opencodeTimeoutMs"` (milliseconds) to extend it for internal structured-output calls (auto-capture summaries, profile learning) — e.g. `"opencodeTimeoutMs": 180000` for 3 minutes. Values are clamped to 10000..600000; the default stays 90000. Numeric strings are coerced.
- 
- Profile cleanup timeouts are separate: external/manual-API cleanup defaults to 60 s via `"userProfileCleanupTimeoutMs"` (same 10000..600000 clamp; e.g. `"userProfileCleanupTimeoutMs": 180000`). OpenCode-session cleanup keeps a fixed 300 s budget. The Node HTTP idle timeout is derived as `max(userProfileCleanupTimeoutMs, 300000) + 30000`, and the Web UI `/ai-cleanup` fetch allows up to 630 s so neither layer undercuts a raised external deadline.
-```
-
-**File**: `src/capture/auto-capture.ts` (modified, +26/-4)
-```diff
-@@ -255,7 +255,14 @@ async function capturePrompt(
-         phase = "summary";
-         let summaryResult: { summary: string; type: string; tags: string[] } | null;
-         try {
--          summaryResult = await generateSummary(ctx, context, sessionID, prompt.content, prompt);
-+          summaryResult = await generateSummary(
-+            ctx,
-+            context,
-+            sessionID,
-+            directory,
-+            prompt.content,
-+            prompt
-+          );
-         } catch (error) {
-           const message = error instanceof Error ? error.message : String(error);
-           throw new Error(`Summary generation failed: ${message}`, { cause: error });
-@@ -295,6 +302,7 @@ async function capturePrompt(
- 
-         const result = await persistAutoCaptureMemory(
-           ctx,
-+          directory,
-           sessionID,
-           prompt,
-           summaryWithTags,
-@@ -777,6 +785,7 @@ function showFallbackToast(
- }
- 
- async function tryOpencodeSummary(
-+  directory: string,
-   context: string,
-   userPrompt: string,
-   prompt?: { id?: string; providerId: string | null; modelId: string | null }
-@@ -827,6 +836,7 @@ async function tryOpencodeSummary(
- 
-   const result = await generateStructuredOutput({
-     client: v2Client,
-+    directory,
-     providerID,
-     modelID,
-     ...(CONFIG.opencodeVariant ? { variant: CONFIG.opencodeVariant } : {}),
-@@ -912,6 +922,7 @@ async function tryExternalSummary(
- 
- async function persistAutoCaptureMemory(
-   ctx: MemPluginInput,
-+  directory: string,
-   sessionID: string,
-   prompt: UserPrompt,
-   summaryWithTags: string,
-@@ -963,7 +974,14 @@ async function persistAutoCaptureMemory(
- 
-   let decision: UpdateOnCaptureDecision;
-   try {
--    decision = await decideUpdateOnCapture(ctx, sessionID, prompt, summaryWithTags, candidates);
-+    decision = await decideUpdateOnCapture(
-+      ctx,
-+      directory,
-+      sessionID,
-+      prompt,
-+      summaryWithTags,
-+      candidates
-+    );
-   } catch (error) {
-     log("update-on-capture: decision failed, falling back to add", serializeError(error));
-     decision = { action: "add" };
-@@ -990,6 +1008,7 @@ async function persistAutoCaptureMemory(
- 
- async function decideUpdateOnCapture(
-   ctx: MemPluginInput,
-+  directory: string,
-   sessionID: string,
-   prompt: UserPrompt,
-   summary: string,
-@@ -1005,7 +1024,7 @@ async function decideUpdateOnCapture(
-     if (!isChannelConfigured(channel)) continue;
-     try {
-       return channel === "opencode"
--        ? await tryOpencodeUpdateDecision(summary, candidates, prompt)
-+        ? await tryOpencodeUpdateDecision(directory, summary, candidates, prompt)
-         : await tryExternalUpdateDecision(summary, candidates, sessionID, prompt);
-     } catch (error) {
-       lastError = error;
-@@ -1019,6 +1038,7 @@ async function decideUpdateOnCapture(
- }
- 
- async function tryOpencodeUpdateDecision(
-+  directory: string,
-   summary: string,
-   candidates: UpdateOnCaptureCandidate[],
-   prompt?: { id?: string; providerId: string | null; modelId: string | null }
-@@ -1056,6 +1076,7 @@ async function tryOpencodeUpdateDecision(
- 
-   return generateStructuredOutput({
-     client: v2Client,
-+    directory,
-     providerID,
-     modelID,
-     ...(CONFIG.opencodeVariant ? { variant: CONFIG.opencodeVariant } : {}),
-@@ -1126,6 +1147,7 @@ async function generateSummary(
-   ctx: MemPluginInput,
-   context: string,
-   sessionID: string,
-+  directory: string,
-   userPrompt: string,
-   prompt?: { id?: string; providerId: string | null; modelId: string | null }
- ): Promise<CaptureSummary | null> {
-@@ -1156,7 +1178,7 @@ async function generateSummary(
-     try {
-       const result =
-         channel === "opencode"
--          ? await tryOpencodeSummary(context, userPrompt, prompt)
-+          ? await tryOpencodeSummary(directory, context, userPrompt, prompt)
-           : await tryExternalSummary(context, sessionID, userPrompt, prompt);
-       return validateCaptureSummary(result);
-     } catch (error) {
-```
-
-**File**: `src/host/mem-host-client.ts` (modified, +8/-2)
-```diff
-@@ -277,13 +277,19 @@ export function createMemHostClient(ctx: Context, toastRpc?: ToastEmitter) {
-           ),
-         };
-       },
--      create: async () => {
-+      create: async (input?: { directory?: string }) => {
-         // Prefer a real transient session so providers that abort on the
-         // sessionless Generate API (notably Google/Gemini) can use
-         // session.generate. Fall back to a synthetic id for the same
-         // create/prompt/delete contract when session.create is unavailable.
-         try {
--          const session = await ctx.session.create({ title: "opencode-mem-capture" });
-+          const session = await ctx.session.create({
-+            title: "opencode-mem-capture",
-+            location: {
-+              directory: (input?.directory ||
-+                ctx.location.directory) as typeof ctx.location.directory,
-+            },
-+          });
-           const id = session.id;
-           generatedSessions.add(id);
-           return { data: { id } };
-```
-
-**File**: `src/index.ts` (modified, +2/-1)
-```diff
-@@ -1182,7 +1182,8 @@ export async function startMemoryRuntime(ctx: MemoryRuntimeHost): Promise<Memory
-                       preferences: [newPreference],
-                     },
-                     undefined,
--                    existingProfile.id
-+                    existingProfile.id,
-+                    directory
-                   );
-                   await userProfileManager.updateProfile(
-                     existingProfile.id,
-```
-
-**File**: `src/profile/user-memory-learning.ts` (modified, +23/-11)
-```diff
-@@ -27,7 +27,7 @@ export function shouldRunAutomaticProfileCleanup(
-   );
- }
- 
--async function runAutomaticProfileCleanup(userId: string): Promise<void> {
-+async function runAutomaticProfileCleanup(userId: string, directory: string): Promise<void> {
-   try {
-     const profile = await userProfileManager.getActiveProfile(userId);
-     if (!profile) return;
-@@ -37,7 +37,7 @@ async function runAutomaticProfileCleanup(userId: string): Promise<void> {
-     if (itemCount < 2) return;
- 
-     const { aiCleanupProfile } = await import("./user-profile/ai-cleanup.js");
--    const result = await aiCleanupProfile(profileData);
-+    const result = await aiCleanupProfile(profileData, directory);
-     if (result.diff.merged.length === 0 && result.diff.removed.length === 0) return;
- 
-     const updated = await userProfileManager.updateProfile(
-@@ -188,14 +188,14 @@ Rules:
-     const context = buildUserAnalysisContext(prompts, existingProfile, validationPrompt);
-     const langName = await resolveProfileLanguageName(prompts);
- 
--    const analysisResult = await analyzeUserProfile(context, existingProfile, langName);
-+    const analysisResult = await analyzeUserProfile(context, existingProfile, langName, directory);
- 
-     log("user-profile-learning: analyze done", { hasResult: !!analysisResult });
- 
-     if (!analysisResult) {
-       await userPromptManager.markMultipleAsUserLearningCaptured(prompts.map((p) => p.id));
-       if (prompts.length >= 10 && existingProfile) {
--        buildLearningPaths(prompts, existingProfile.id).catch(() => {});
-+        buildLearningPaths(prompts, existingProfile.id, directory).catch(() => {});
-       }
-       return;
-     }
-@@ -220,7 +220,8 @@ Rules:
-             decayedRetry,
-             llmResult,
-             undefined,
--            existingProfile.id
-+            existingProfile.id,
-+            directory
-           );
-           log("user-profile-learning: retry merge", {
-             retry: retries,
-@@ -238,6 +239,7 @@ Rules:
-           updatedProfileData,
-           llmResult,
-           existingProfile.id,
-+          directory,
-           validationPrefKeys
-         );
-         if (validationSummary) {
-@@ -285,7 +287,7 @@ Rules:
-     }
- 
-     if (shouldRunAutomaticProfileCleanup(cleanupPreviousPromptCount, prompts.length)) {
--      await runAutomaticProfileCleanup(userId);
-+      await runAutomaticProfileCleanup(userId, directory);
-     }
- 
-     if (CONFIG.showUserProfileToasts) {
-@@ -588,6 +590,7 @@ async function applyValidations(
-   profileData: UserProfileData,
-   llmResult: UserProfileData,
-   profileId: string,
-+  directory: string,
-   prefKeys?: string[]
- ): Promise<string | null> {
-   const validations = (llmResult as any).validations as
-@@ -650,7 +653,7 @@ async function applyValidations(
-         // caller serializes updatedProfileData — otherwise the evolved description is
-         // included or lost nondeterministically. Failures stay non-fatal.
-         try {
--          await userProfileManager.evolveAndUpdate(item, itemType, profileId);
-+          await userProfileManager.evolveAndUpdate(item, itemType, profileId, directory);
-         } catch {
-           // description evolution is best-effort
-         }
-@@ -732,7 +735,8 @@ ${closing}`;
- async function analyzeUserProfile(
-   context: string,
-   existingProfile: UserProfile | null,
--  langName: string
-+  langName: string,
-+  directory: string
- ): Promise<AnalysisResult | null> {
-   // Outer safety net for the structured-output call. Derived from the same
-   // configured timeout the inner (informative) structured-output timeout uses,
-@@ -772,6 +776,7 @@ async function analyzeUserProfile(
-       const result = await Promise.race([
-         generateStructuredOutput({
-           client: v2Client,
-+          directory,
-           providerID: CONFIG.opencodeProvider,
-           modelID: CONFIG.opencodeModel,
-           ...(CONFIG.opencodeVariant ? { variant: CONFIG.opencodeVariant } : {}),
-@@ -808,7 +813,8 @@ async function analyzeUserProfile(
-           existingData,
-           rawData as unknown as Partial<UserProfileData>,
-           undefined,
--          existingProfile.id
-+          existingProfile.id,
-+          directory
-         );
-         return { raw: rawData, merged };
-       }
-@@ -855,7 +861,8 @@ async function analyzeUserProfile(
-       existingData,
-       rawData,
-       undefined,
--      existingProfile.id
-+      existingProfile.id,
-+      directory
-     );
-     return { raw: rawData, merged };
-   }
-@@ -865,7 +872,11 @@ async function analyzeUserProfile(
- 
- type LearningPathsResult = { paths: { topic: string; chain: string[]; description: string }[] };
- 
--async function buildLearningPaths(prompts: UserPrompt[], profileId: string): Promise<void> {
-+async function buildLearningPaths(
-+  prompts: UserPrompt[],
-+  profileId: string,
-+  directory: string
-+): Promise<void> {
-   const promptTexts = prompts.map((p, i) => `${i + 1}. ${p.content}`).join("\n");
-   const systemPrompt =
-     "You are a learning path an
-```
-
-**File**: `src/profile/user-profile/ai-cleanup.ts` (modified, +16/-9)
-```diff
-@@ -17,7 +17,10 @@ export interface CleanupDiff {
-   removed: Array<{ id: string; reason: string }>;
- }
- 
--export async function aiCleanupProfile(profileData: UserProfileData): Promise<AICleanupResult> {
-+export async function aiCleanupProfile(
-+  profileData: UserProfileData,
-+  directory?: string
-+): Promise<AICleanupResult> {
-   const t0 = Date.now();
-   const indexed = addIdsToProfile(profileData);
-   const prompt = buildAICleanupPrompt(indexed);
-@@ -31,7 +34,7 @@ export async function aiCleanupProfile(profileData: UserProfileData): Promise<AI
-   });
- 
-   const aiStart = Date.now();
--  const result = await callAICleanup(prompt);
-+  const result = await callAICleanup(prompt, directory);
-   log("AI cleanup: AI response received", { callMs: Date.now() - aiStart });
- 
-   const cleanedById = buildItemIndex(result.profile);
-@@ -66,7 +69,8 @@ export async function aiCleanupProfile(profileData: UserProfileData): Promise<AI
- }
- 
- export async function aiCleanupProfileFromIndexed(
--  indexed: IndexedProfile
-+  indexed: IndexedProfile,
-+  directory?: string
- ): Promise<AICleanupResult> {
-   const t0 = Date.now();
-   const prompt = buildAICleanupPrompt(indexed);
-@@ -80,7 +84,7 @@ export async function aiCleanupProfileFromIndexed(
-   });
- 
-   const aiStart = Date.now();
--  const result = await callAICleanup(prompt);
-+  const result = await callAICleanup(prompt, directory);
-   log("AI cleanup: AI response received (filtered)", { callMs: Date.now() - aiStart });
- 
-   const cleanedById = buildItemIndex(result.profile);
-@@ -213,7 +217,8 @@ function formatForAI(item: IndexedProfileItem): Record<string, unknown> {
- }
- 
- async function callAICleanup(
--  prompt: string
-+  prompt: string,
-+  directory?: string
- ): Promise<{ profile: IndexedProfile; mapping: AIMapping }> {
-   // Use opencode internal session when opencodeProvider is configured (same pattern as auto-capture).
-   // When the client is available, surface OpenCode errors instead of masking them as
-@@ -222,7 +227,7 @@ async function callAICleanup(
-     const { getV2Client } = await loadOpencodeProvider();
-     const v2Client = getV2Client();
-     if (v2Client) {
--      return callViaOpencodeWithClient(v2Client, prompt);
-+      return callViaOpencodeWithClient(v2Client, prompt, directory);
-     }
-     log("AI cleanup: opencode client unavailable, falling back to external API");
-   }
-@@ -329,7 +334,8 @@ function raceWithTimeout<T>(promise: Promise<T>, ms: number, message: string): P
- 
- async function callViaOpencodeWithClient(
-   v2Client: any,
--  prompt: string
-+  prompt: string,
-+  directory?: string
- ): Promise<{ profile: IndexedProfile; mapping: AIMapping }> {
-   const t0 = Date.now();
-   const systemPrompt =
-@@ -348,7 +354,7 @@ async function callViaOpencodeWithClient(
-   const created = (await raceWithTimeout(
-     v2Client.session.create({
-       title: "opencode-mem profile cleanup",
--      directory: process.cwd(),
-+      directory,
-     }),
-     30000,
-     "session.create timeout"
-@@ -370,6 +376,7 @@ async function callViaOpencodeWithClient(
-     const promptResult = await raceWithTimeout(
-       v2Client.session.prompt({
-         sessionID,
-+        directory,
-         model,
-         // V1 prompt body: variant is a sibling of `model`, not inside it.
-         ...(CONFIG.opencodeVariant ? { variant: CONFIG.opencodeVariant } : {}),
-@@ -400,7 +407,7 @@ async function callViaOpencodeWithClient(
-     };
-   } finally {
-     try {
--      await v2Client.session.delete({ sessionID });
-+      await v2Client.session.delete({ sessionID, directory });
-     } catch {
-       // ignore cleanup failures for ephemeral sessions
-     }
-```
-
-**File**: `src/profile/user-profile/user-profile-manager.ts` (modified, +55/-26)
-```diff
-@@ -664,7 +664,8 @@ export class UserProfileManager {
-     existing: UserProfileData,
-     updates: Partial<UserProfileData>,
-     embedService?: EmbeddingService,
--    profileId?: string
-+    profileId?: string,
-+    directory?: string
-   ): Promise<UserProfileData> {
-     // Cross-process safety: cooperative learners hold the learning lock and
-     // start every round from the freshest complete on-disk snapshot. Fails
-@@ -685,7 +686,8 @@ export class UserProfileManager {
-         this.ensureArray(updates.preferences),
-         "preference",
-         embedService,
--        profileId
-+        profileId,
-+        directory
-       );
-     }
- 
-@@ -695,7 +697,8 @@ export class UserProfileManager {
-         this.ensureArray(updates.patterns),
-         "pattern",
-         embedService,
--        profileId
-+        profileId,
-+        directory
-       );
-     }
- 
-@@ -705,22 +708,23 @@ export class UserProfileManager {
-         this.ensureArray(updates.workflows),
-         "workflow",
-         embedService,
--        profileId
-+        profileId,
-+        directory
-       );
-     }
- 
-     if (profileId) {
-       if (merged.preferences.length >= 2) {
--        await this.detectConflicts(merged.preferences, "preference", profileId);
--        await this.deduplicateItems(merged.preferences, "preference", profileId);
-+        await this.detectConflicts(merged.preferences, "preference", profileId, directory);
-+        await this.deduplicateItems(merged.preferences, "preference", profileId, directory);
-       }
-       if (merged.patterns.length >= 2) {
--        await this.detectConflicts(merged.patterns, "pattern", profileId);
--        await this.deduplicateItems(merged.patterns, "pattern", profileId);
-+        await this.detectConflicts(merged.patterns, "pattern", profileId, directory);
-+        await this.deduplicateItems(merged.patterns, "pattern", profileId, directory);
-       }
-       if (merged.workflows.length >= 2) {
--        await this.detectConflicts(merged.workflows, "workflow", profileId);
--        await this.deduplicateItems(merged.workflows, "workflow", profileId);
-+        await this.detectConflicts(merged.workflows, "workflow", profileId, directory);
-+        await this.deduplicateItems(merged.workflows, "workflow", profileId, directory);
-       }
-     }
- 
-@@ -732,7 +736,8 @@ export class UserProfileManager {
-     incoming: T[],
-     itemType: "preference" | "pattern" | "workflow",
-     embedService?: EmbeddingService,
--    profileId?: string
-+    profileId?: string,
-+    directory?: string
-   ): Promise<T[]> {
-     const embed = embedService ?? EmbeddingService.getInstance();
-     const useEmbedding = embed.isWarmedUp;
-@@ -903,7 +908,7 @@ export class UserProfileManager {
-             this.isMilestone((threeWayResult as any).frequency || 1) &&
-             (threeWayResult as any).evidence?.length >= this.minEvidenceForEvolve(itemType)
-           ) {
--            await this.evolveAndUpdate(threeWayResult as any, itemType, profileId);
-+            await this.evolveAndUpdate(threeWayResult as any, itemType, profileId, directory);
-           }
-           continue;
-         }
-@@ -1048,7 +1053,7 @@ export class UserProfileManager {
-             this.isMilestone(newFreq) &&
-             (combined as any).evidence?.length >= this.minEvidenceForEvolve(itemType)
-           ) {
--            await this.evolveAndUpdate(combined as any, itemType, profileId);
-+            await this.evolveAndUpdate(combined as any, itemType, profileId, directory);
-           }
- 
-           continue;
-@@ -1146,7 +1151,7 @@ export class UserProfileManager {
-               this.isMilestone(newFreq) &&
-               (combined as any).evidence?.length >= this.minEvidenceForEvolve(itemType)
-             ) {
--              await this.evolveAndUpdate(combined as any, itemType, profileId);
-+              await this.evolveAndUpdate(combined as any, itemType, profileId, directory);
-             }
- 
-             continue;
-@@ -1200,7 +1205,7 @@ export class UserProfileManager {
-               this.isMilestone(newFreq) &&
-               (combined as any).evidence?.length >= this.minEvidenceForEvolve(itemType)
-             ) {
--              await this.evolveAndUpdate(combined as any, itemType, profileId);
-+              await this.evolveAndUpdate(combined as any, itemType, profileId, directory);
-             }
- 
-             continue;
-@@ -1478,7 +1483,12 @@ export class UserProfileManager {
-     this.syncConfidence(item);
+   function onLangToggle() {
+     langLabel = cycleLanguage().toUpperCase();
+-    void explorer.loadMemories();
+-    void explorer.loadStats();
+-    if (router.view === "profile") void profile.loadUserProfile();
+-    if (router.view === "skills") void skills.loadSkills();
+-    if (router.view === "markdown") void markdownVault.loadStatus();
    }
  
--  private async detectConflicts(items: any[], itemType: string, _profileId: string): Promise<void> {
-+  private async detectConflicts(
-+    items: any[],
-+    itemType: string,
-+    _profileId: string,
-+    directory?: string
-+  ): Promise<void> {
-     const candidates: { a: any; b: any; cos: number }[] = [];
-     const limit = items.length;
-     for (let i = 0; i < limit; i++) {
-@@ -1502,7 +1512,7 @@ export class UserProfileManager {
-       if (checked >= maxChecks) break;
-       if (removeIndices.includes(items.indexOf(a)) |
+   async function openMarkdownFile(file: { id: string }) {
+@@ -327,8 +324,10 @@
+       {/if}
+ 
+       {#if router.view === "project"}
+-        <div class={PAGE_TOOLBAR}>
+-          <div class={cn("flex w-full min-w-0 flex-wrap items-center", GAP)}>
++        <div class={cn(PAGE_TOOLBAR, "@container/memories")}>
++          <div
++            class="grid grid-cols-[4rem_minmax(0,1fr)] items-center gap-2 @min-[26rem]/memories:grid-cols-[9rem_minmax(0,1fr)] @min-[38rem]/memories:grid-cols-[9rem_minmax(0,1fr)_auto]"
++          >
+             <TagFilter
+               tags={explorer.tags}
+               value={explorer.selectedTags}
+@@ -342,10 +341,10 @@
+               onChange={explorer.onTagFilterChange}
+             />
+ 
+-            <div class="flex min-w-0 flex-[1_1_12rem] justify-center">
++            <div class="min-w-0">
+               <SearchInput
+                 id="search-input"
+-                class="w-full max-w-xl"
++                class="w-full"
+                 placeholder={i18n.t("placeholder-search")}
+                 bind:value={explorer.searchInput}
+                 showClear={explorer.isSearching || !!explorer.searchInput}
+@@ -355,26 +354,24 @@
+               />
+             </div>
+ 
+-            <div class={cn("flex flex-wrap items-center", GAP)}>
+-              <Button type="button" variant="outline" onclick={explorer.runCleanup}>
+-                <Trash2 class={ICON_SM} aria-hidden="true" />
+-                {i18n.t("btn-cleanup")}
+-              </Button>
+-              <Button type="button" variant="outline" onclick={explorer.runDeduplication}>
+-                <RefreshCw class={ICON_SM} aria-hidden="true" />
+-                {i18n.t("btn-deduplicate")}
+-              </Button>
+-              <Button type="button" variant="outline" onclick={explorer.openTrash}>
+-                {i18n.t("btn-trash")}
+-              </Button>
+-              <Button
+-                type="button"
+-                variant="outline"
+-                disabled={explorer.dreamingBusy}
+-                onclick={explorer.runDreaming}
+-              >
+-                {i18n.t("btn-dreaming")}
+-              </Button>
++            <div
++              class="col-span-full grid grid-cols-[repeat(5,2.5rem)] justify-between gap-2 @min-[38rem]/memories:col-span-1 @min-[64rem]/memories:grid-cols-[8rem_12rem_8rem_7.5rem_2.5rem]"
++            >
++              {#each [{ key: "btn-cleanup", icon: Broom, run: explorer.runCleanup }, { key: "btn-deduplicate", icon: RefreshCw, run: explorer.runDeduplication }, { key: "btn-trash", icon: Trash2, run: explorer.openTrash }, { key: "btn-dreaming", icon: MoonStar, run: explorer.runDreaming, busy: explorer.dreamingBusy }] as action (action.key)}
++                {@const label = i18n.t(action.key)}
++                <Button
++                  type="button"
++                  variant="outline"
++                  class="px-0"
++                  aria-label={label}
++                  title={label}
++                  disabled={action.busy}
++                  onclick={action.run}
++                >
++                  <action.icon class={ICON_SM} aria-hidden="true" />
++                  <span class="hidden @min-[64rem]/memories:inline">{label}</span>
++                </Button>
++              {/each}
+               <Button
+                 variant="default"
+                 size="icon"
 ```
 
-**File**: `src/server/api-handlers.ts` (modified, +4/-3)
+**File**: `web/src/lib/components/explorer/ChangelogDialog.svelte` (modified, +1/-1)
 ```diff
-@@ -1366,7 +1366,8 @@ const pendingCleanups = new Map<
- export async function handleAICleanup(
-   userId?: string,
-   includeIds?: string[],
--  profileVersion?: number
-+  profileVersion?: number,
-+  directory?: string
- ): Promise<ApiResponse<any>> {
-   try {
-     const { userProfileManager } = await import("../profile/user-profile/user-profile-manager.js");
-@@ -1398,9 +1399,9 @@ export async function handleAICleanup(
-     const scopedIds = includeIds && includeIds.length > 0 ? includeIds : undefined;
-     if (scopedIds) {
-       indexed = filterProfileForCleanup(profileData, scopedIds);
--      result = await aiCleanupProfileFromIndexed(indexed);
-+      result = await aiCleanupProfileFromIndexed(indexed, directory);
-     } else {
--      result = await aiCleanupProfile(profileData);
-+      result = await aiCleanupProfile(profileData, directory);
-     }
+@@ -72,7 +72,7 @@
+               <span class="font-medium">v{entry.version}</span>
+               <span class="text-muted-foreground">{entry.changeType}</span>
+               <span class="text-muted-foreground ml-auto">
+-                {formatDate(entry.createdAt)}
++                {formatDate(entry.createdAt, i18n.language)}
+               </span>
+             </div>
+             <p class="text-sm">{entry.changeSummary}</p>
+```
+
+**File**: `web/src/lib/components/explorer/MarkdownVaultView.svelte` (modified, +2/-2)
+```diff
+@@ -89,7 +89,7 @@
+             {#if status.lastReconcileAt}
+               <span class="text-xs text-muted-foreground">
+                 {i18n.t("markdown-last-sync", {
+-                  date: formatDate(new Date(status.lastReconcileAt).toISOString()),
++                  date: formatDate(new Date(status.lastReconcileAt).toISOString(), i18n.language),
+                 })}
+               </span>
+             {/if}
+@@ -142,7 +142,7 @@
+             </div>
+             <p class="truncate font-mono text-xs text-muted-foreground">{file.relPath}</p>
+             <div class={cn("flex items-center text-xs text-muted-foreground", GAP_TIGHT)}>
+-              <span>{formatDate(new Date(file.mtimeMs).toISOString())}</span>
++              <span>{formatDate(new Date(file.mtimeMs).toISOString(), i18n.language)}</span>
+             </div>
+           </div>
+         {/each}
+```
+
+**File**: `web/src/lib/components/explorer/MemoryCard.svelte` (modified, +4/-4)
+```diff
+@@ -54,12 +54,12 @@
+   const i18n = useI18n();
  
-     pendingCleanups.set(targetUserId, {
+   const pairPinned = $derived(memory?.isPinned || false);
+-  const pairDates = $derived(memory ? dateInfo(memory) : null);
++  const pairDates = $derived(memory ? dateInfo(memory, i18n.language) : null);
+   const pairSim = $derived(memory ? similarityLabel(memory) : null);
+   const promptIsLinked = $derived(!!item?.linkedMemoryId);
+   const memoryPinned = $derived(item?.isPinned || false);
+   const memoryIsLinked = $derived(!!item?.linkedPromptId);
+-  const memoryDates = $derived(item ? dateInfo(item) : null);
++  const memoryDates = $derived(item ? dateInfo(item, i18n.language) : null);
+   const memorySim = $derived(item ? similarityLabel(item) : null);
+ </script>
+ 
+@@ -180,7 +180,7 @@
+         <MessageCircle class={cn(ICON_SM, "shrink-0")} />
+         <span class="font-medium text-foreground/80">{i18n.t("badge-prompt")}</span>
+         <span>·</span>
+-        <span>{formatDate(prompt.createdAt)}</span>
++        <span>{formatDate(prompt.createdAt, i18n.language)}</span>
+       </div>
+       <p class="text-sm whitespace-pre-wrap wrap-break-word text-muted-foreground">
+         {prompt.content}
+@@ -201,7 +201,7 @@
+     })}
+     <div class={cn("flex flex-wrap items-center text-xs text-muted-foreground", GAP_TIGHT)}>
+       <MessageCircle class={ICON_SM} />
+-      <span>{formatDate(item.createdAt)}</span>
++      <span>{formatDate(item.createdAt, i18n.language)}</span>
+     </div>
+     <p class="text-sm whitespace-pre-wrap wrap-break-word">{item.content}</p>
+     {#if promptIsLinked}
+```
+
+**File**: `web/src/lib/components/explorer/ProfileView.svelte` (modified, +36/-19)
+```diff
+@@ -19,15 +19,7 @@
+   import { pageSlice } from "$lib/pagination";
+   import { parseProfileField, type ProfileField } from "$lib/profile-utils";
+   import type { ProfileItem, UserProfile } from "$lib/types";
+-  import {
+-    GAP,
+-    GAP_TIGHT,
+-    ICON_SM,
+-    ICON_WELL,
+-    META_CHIP,
+-    STACK_SECTION,
+-    STACK_TIGHT,
+-  } from "$lib/ui/styles";
++  import { GAP, ICON_SM, ICON_WELL, META_CHIP, STACK_SECTION, STACK_TIGHT } from "$lib/ui/styles";
+   import { cn } from "$lib/utils";
+ 
+   type Props = {
+@@ -145,26 +137,51 @@
+     <p class="text-sm">{profile?.message || i18n.t("empty-preferences")}</p>
+   </div>
+ {:else if profileData}
+-  <div class={STACK_SECTION}>
+-    <div class={cn("flex flex-wrap items-center justify-between", GAP)}>
++  <div class={cn(STACK_SECTION, "@container/profile")}>
++    <div
++      class="flex flex-col items-start gap-2 @min-[50rem]/profile:flex-row @min-[50rem]/profile:items-center @min-[50rem]/profile:justify-between"
++    >
+       <span class={META_CHIP}>
+         {i18n.t("profile-meta", {
+           count: profile.totalPromptsAnalyzed ?? 0,
+-          date: profile.lastAnalyzedAt ? formatDate(profile.lastAnalyzedAt) : "—",
++          date: profile.lastAnalyzedAt ? formatDate(profile.lastAnalyzedAt, i18n.language) : "—",
+         })}
+       </span>
+-      <div class={cn("flex flex-wrap items-center", GAP_TIGHT)}>
+-        <Button type="button" variant="outline" onclick={() => onCleanup?.()}>
++      <div
++        class="grid grid-cols-[repeat(3,2.5rem)] gap-1.5 @min-[31rem]/profile:grid-cols-[12.5rem_9rem_9rem]"
++      >
++        <Button
++          class="px-0"
++          aria-label={i18n.t("btn-ai-cleanup")}
++          title={i18n.t("btn-ai-cleanup")}
++          type="button"
++          variant="outline"
++          onclick={() => onCleanup?.()}
++        >
+           <Sparkles class={ICON_SM} aria-hidden="true" />
+-          {i18n.t("btn-ai-cleanup")}
++          <span class="hidden @min-[31rem]/profile:inline">{i18n.t("btn-ai-cleanup")}</span>
+         </Button>
+-        <Button type="button" variant="outline" onclick={() => onRefresh?.()}>
++        <Button
++          class="px-0"
++          aria-label={i18n.t("btn-refresh")}
++          title={i18n.t("btn-refresh")}
++          type="button"
++          variant="outline"
++          onclick={() => onRefresh?.()}
++        >
+           <RefreshCw class={ICON_SM} aria-hidden="true" />
+-          {i18n.t("btn-refresh")}
++          <span class="hidden @min-[31rem]/profile:inline">{i18n.t("btn-refresh")}</span>
+         </Button>
+-        <Button type="button" variant="outline" onclick={() => (changelogOpen = true)}>
++        <Button
++          class="px-0"
++          aria-label={i18n.t("btn-history")}
++          title={i18n.t("btn-history")}
++          type="button"
++          variant="outline"
++          onclick={() => (changelogOpen = true)}
++        >
+           <RotateCcwClock class={ICON_SM} aria-hidden="true" />
+-          {i18n.t("btn-history")}
++          <span class="hidden @min-[31rem]/profile:inline">{i18n.t("btn-history")}</span>
+         </Button>
+       </div>
+     </div>
+```
+
+**File**: `web/src/lib/components/explorer/SkillsView.svelte` (modified, +1/-1)
+```diff
+@@ -64,7 +64,7 @@
+             <p class="text-sm">{skill.description}</p>
+           {/if}
+           <div class={cn("flex items-center text-xs text-muted-foreground", GAP_TIGHT)}>
+-            <span>{formatDate(skill.updatedAt)}</span>
++            <span>{formatDate(skill.updatedAt, i18n.language)}</span>
+           </div>
+         </div>
+       {/each}
+```
+
+**File**: `web/src/lib/components/explorer/StatsView.svelte` (modified, +1/-1)
+```diff
+@@ -59,7 +59,7 @@
+   }
+ 
+   function date(value: string | null | undefined) {
+-    return value ? formatDate(value) : "—";
++    return value ? formatDate(value, i18n.language) : "—";
+   }
+ </script>
+ 
+```
+
+**File**: `web/src/lib/components/explorer/TagFilter.svelte` (modified, +3/-3)
+```diff
+@@ -106,15 +106,15 @@
+   <Button
+     type="button"
+     variant="outline"
+-    class={cn(active && "border-primary/50 text-primary")}
++    class={cn("w-full px-0", active && "border-primary/50 text-primary")}
+     aria-expanded={open}
+     aria-haspopup="menu"
+     aria-label={title}
+     {title}
+     onclick={() => (open = !open)}
+   >
+     <ListFilter class={ICON_SM} aria-hidden="true" />
+-    <span>{filterLabel}</span>
++    <span class="hidden @min-[26rem]/memories:inline">{filterLabel}</span>
+     {#if active}
+       <span
+         class="rounded-full bg-primary px-1.5 text-[10px] font-semibold text-primary-foreground"
+@@ -125,7 +125,7 @@
+     <ChevronDown
+       class={cn(
+         ICON_SM,
+-        "transition-transform motion-reduce:transition-none",
++        "hidden transition-transform motion-reduce:transition-none @min-[26rem]/memories:block",
+         open && "rotate-180"
+       )}
+       aria-hidden="true"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #579** (2026-12-21): chore(deps): bump the minor-and-patch group across 2 directories with 11 updates (@dependabot[bot])
+- **PR #578** (2026-12-21): feat(memory): improve recall, safeguard memory updates and simplify setup (@EyJunge1)
+- **PR #577** (2026-12-20): fix(ui): improve memory explorer responsiveness, search consistency and dialog behavior (@EyJunge1)
+- **PR #576** (2026-12-20): fix(storage): prevent storage handoff from blocking plugin setup (@EyJunge1)
 - **PR #574** (2026-12-16): chore(release): 3.1.1 (@EyJunge1)
 - **PR #573** (2026-12-16): fix(plugin): scope internal AI sessions to the triggering project (@EyJunge1)
-- **PR #572** (2026-12-14): chore(deps): bump the minor-and-patch group across 2 directories with 10 updates (@dependabot[bot])
-- **PR #570** (2026-12-16): fix(plugin): support OpenCode 2.5 per-location hosts (@rookie136)
-- **PR #569** (2026-12-16): fix(tags): treat a directory named with leading dots as inside the project when vetting git (@sarankumar1325)
-- **PR #568** (2026-12-11): chore(release): 3.1.0 (@EyJunge1)
 
 ---
 
@@ -2289,33 +2244,32 @@ fix(plugin): scope internal AI sessions to the triggering project
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in AGENTS.md
+## X. Empirical Invariant Guard in README.md
 
 **RULE**:
-When implementing operations in `AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tickernelz/opencode-mem. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tickernelz/opencode-mem. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `84240815`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9b73e0e6`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `AGENTS.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-- **Ready for review is the default.** Once implementation, self-review, and required local checks are complete, open the PR with `gh pr create` (no `--draft`). Do not wait for maintainer review or pending remote CI to request review.
-- Use `--draft` only for unfinished work or when the user explicitly requests it. When finishing work on an existing draft, run `gh pr ready <number>` unless the user asked to keep it in draft.
-- **Before reporting a PR task complete**, run `gh pr view <number> --json url,isDraft` and verify `isDraft` is `false`. If the PR remains a draft, report why and what is needed to make it ready. Report pending or failed CI separately.
+Plugin setup and provider registration do not wait for the storage handoff. If another process holds the database, memory requests, DB-backed skills, and the web UI may wait up to 10 seconds for the handoff before initialization continues.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-- Open as **draft** by default (`gh pr create --draft`); mark ready when checks + review look good
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `84240815` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9b73e0e6` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-21T21:38:58.657Z",
+  "updated_at": "2026-12-21T21:52:30.971Z",
   "stats": {
-    "total_discovered": 21428,
-    "approved_pending_harvest": 20382,
+    "total_discovered": 21429,
+    "approved_pending_harvest": 20383,
     "harvested_count": 0,
     "rejected_count": 1046,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 20363,
+      "COMMUNITY_AND_EXPERT": 20364,
       "OFFICIAL_DOCUMENTATION": 613,
       "STANDARDS_AND_SPECIFICATIONS": 252,
       "ENGINEERING_BLOGS": 12,
@@ -464125,6 +464125,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md",
         "fileName": "open-source-legal-opencontracts-learnings.md"
+      }
+    },
+    "SRC-469F92D3570B": {
+      "id": "SRC-469F92D3570B",
+      "url": "https://github.com/tickernelz/opencode-mem/blob/40ba2ff/docs/MIGRATION-3.0.md",
+      "title": "https://github.com/tickernelz/opencode-mem/blob/40ba2ff/docs/MIGRATION-3.0.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T21:52:30.971Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tickernelz-opencode-mem-learnings.md",
+        "fileName": "tickernelz-opencode-mem-learnings.md"
       }
     }
   }
