@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-21T07:28:17.814Z",
+  "last_updated": "2026-12-21T07:43:18.232Z",
   "total_verified_learnings": 9377,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "51b6fe6b86d1ca24bc11a2b99533029f4160bbf77df8451be1021d52c082ee0f",
+      "content_hash": "7a4ec787412953bf7abdc865cea9f331593a99d497b897c5b611791315a4c82e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T04:21:03.680Z"
+      "persisted_at": "2026-12-21T07:43:17.779Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "1112fa47aea1aaa41e5669cac913dad8bf78cf04b07a2555e18b15427ebffaf4",
+      "content_hash": "c589aeafab61ce8a249d73bf59397a621b81f8853c2ce2bc762a20f053ba2bea",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T04:21:04.144Z"
+      "persisted_at": "2026-12-21T07:43:18.232Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "95305e7abd8ad6dd4a05c1c3f2348dac6918b8f5bdb4ca7c8927f037889cc6f4",
+      "content_hash": "d63982db6526620c76391c3d1154513d71f9992aa2f8d8387cfff7275c274b4b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T04:21:00.829Z"
+      "persisted_at": "2026-12-21T07:43:15.003Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "7adb22ab4ffd42bdf2ed2e4d5b0dc169b5771cf200a3e1b5255665d31de4c2d9",
+      "content_hash": "29668245bc96c3d0de12a81382076442cc4ec88d8d524876f3ab18f1bf52a5eb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T04:21:01.286Z"
+      "persisted_at": "2026-12-21T07:43:15.455Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -542473,13 +542473,13 @@
       "item_id": "candidate_directive-zilencer-fix-500-for-test-notifications-with-invalid-base_payload",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-P1RK-zilencer-fix-500-for-test-notifications-with-invalid-base_payload.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-X4I8-zilencer-fix-500-for-test-notifications-with-invalid-base_payload.md",
       "title": "zilencer: Fix 500 for test notifications with invalid base_payload.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "12512ca11e5753b9c1c673d63a49d752f517bc48334a97b3f49914bf823b7104",
+      "content_hash": "e6b0bf1de8de3a32eb50711b903e51528aa2b1931d748829d9b72bff1faef2ae",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T04:21:03.152Z"
+      "persisted_at": "2026-12-21T07:43:17.264Z"
     },
     "learn-github-react-native-elements-react-native-elements": {
       "learning_id": "learn-github-react-native-elements-react-native-elements",
@@ -542815,13 +542815,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-NJDA-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-X2EO-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
-      "repository": "zseven-w-op-studio-learnings",
+      "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "2045c239c82dcc1229df6bd7ccc16d681acdc7244816455d667439611b16be8a",
+      "content_hash": "0381125d59375ebc5174eee71cf3cf26875e6ba2765c939e6d0d3a5f285ea506",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T05:15:51.887Z"
+      "persisted_at": "2026-12-21T07:43:14.545Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -542831,9 +542831,9 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "70c590c08fd8442c37ccaad2b766058d4f9bab7b157b893b04034f02d194970a",
+      "content_hash": "14dc4bbfcfd4c4bd54c9f529cbed87048a99ca5433f0e588d3fe6ff810f64603",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T05:15:52.352Z"
+      "persisted_at": "2026-12-21T07:43:12.396Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings",
@@ -542843,9 +542843,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-op-studio-learnings",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "91421dacd86d4bbe5e71f7fe1c5dbe4fcef74286846327842e752d52f4da05e9",
+      "content_hash": "765fcf276bcff711ea3593a98644132787ebe2fd003814966bb0641d3107067d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T05:15:52.752Z"
+      "persisted_at": "2026-12-21T07:43:12.813Z"
     },
     "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups": {
       "item_id": "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups",

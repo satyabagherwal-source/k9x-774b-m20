@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-21T07:28:17.814Z",
+  "last_updated": "2026-12-21T07:43:17.779Z",
   "total_records": 4555,
   "domains": {
     "A": {
@@ -10370,8 +10370,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "51b6fe6b86d1ca24bc11a2b99533029f4160bbf77df8451be1021d52c082ee0f",
-      "created_at": "2026-12-21T04:21:03.680Z"
+      "content_hash": "7a4ec787412953bf7abdc865cea9f331593a99d497b897c5b611791315a4c82e",
+      "created_at": "2026-12-21T07:43:17.779Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -11288,8 +11288,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "95305e7abd8ad6dd4a05c1c3f2348dac6918b8f5bdb4ca7c8927f037889cc6f4",
-      "created_at": "2026-12-21T04:21:00.829Z"
+      "content_hash": "d63982db6526620c76391c3d1154513d71f9992aa2f8d8387cfff7275c274b4b",
+      "created_at": "2026-12-21T07:43:15.003Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -80962,8 +80962,8 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-op-studio-learnings-technical-construction-intelligence-zseven-w-op-stu.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "70c590c08fd8442c37ccaad2b766058d4f9bab7b157b893b04034f02d194970a",
-      "created_at": "2026-12-21T05:15:52.352Z"
+      "content_hash": "14dc4bbfcfd4c4bd54c9f529cbed87048a99ca5433f0e588d3fe6ff810f64603",
+      "created_at": "2026-12-21T07:43:12.396Z"
     },
     "DOM-L-5596FB09": {
       "record_id": "DOM-L-5596FB09",

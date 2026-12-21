@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-21T07:28:11.384Z",
-    "lastVerified": "2026-12-21T07:28:11.384Z",
+    "lastChecked": "2026-12-21T07:43:10.373Z",
+    "lastVerified": "2026-12-21T07:43:10.373Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -145,8 +145,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-21T06:42:32.605Z",
-    "lastVerified": "2026-12-21T06:42:32.605Z",
+    "lastChecked": "2026-12-21T07:43:10.360Z",
+    "lastVerified": "2026-12-21T07:43:10.360Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -211,8 +211,8 @@
     "officialUrl": "https://github.com/microsoft/Security-101",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-21T00:28:17.766Z",
-    "lastVerified": "2026-12-21T00:28:17.766Z",
+    "lastChecked": "2026-12-21T07:43:05.277Z",
+    "lastVerified": "2026-12-21T07:43:05.277Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-microsoft-security-101",
@@ -627,8 +627,8 @@
     "officialUrl": "https://github.com/iii-hq/iii",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-19T16:42:49.251Z",
-    "lastVerified": "2026-12-19T16:42:49.251Z",
+    "lastChecked": "2026-12-21T07:42:55.348Z",
+    "lastVerified": "2026-12-21T07:42:55.348Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-iii-hq-iii",
@@ -1450,8 +1450,8 @@
     "officialUrl": "https://github.com/goharbor/harbor",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-20T03:26:51.406Z",
-    "lastVerified": "2026-12-20T03:26:51.406Z",
+    "lastChecked": "2026-12-21T07:43:02.809Z",
+    "lastVerified": "2026-12-21T07:43:02.809Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-goharbor-harbor",
@@ -4316,9 +4316,9 @@
   "spacejam-sled": {
     "name": "sled",
     "officialUrl": "https://github.com/spacejam/sled",
-    "lastChecked": "2026-12-20T00:52:19.789Z",
+    "lastChecked": "2026-12-21T07:43:07.767Z",
     "revisionIdentifier": "e449d171",
-    "lastVerified": "2026-12-20T00:52:19.789Z"
+    "lastVerified": "2026-12-21T07:43:07.767Z"
   },
   "mtkennerly-ludusavi": {
     "name": "mtkennerly/ludusavi",
@@ -8938,9 +8938,9 @@
   "ronitsingh10-finetune": {
     "name": "FineTune",
     "officialUrl": "https://github.com/ronitsingh10/FineTune",
-    "lastChecked": "2026-12-17T21:19:25.529Z",
+    "lastChecked": "2026-12-21T07:43:00.343Z",
     "revisionIdentifier": "2285279d",
-    "lastVerified": "2026-12-17T21:19:25.529Z"
+    "lastVerified": "2026-12-21T07:43:00.343Z"
   },
   "mrjackwills-oxker": {
     "name": "oxker",
@@ -11093,9 +11093,9 @@
   "syntax-tree-hast-util-from-html": {
     "name": "hast-util-from-html",
     "officialUrl": "https://github.com/syntax-tree/hast-util-from-html",
-    "lastChecked": "2026-12-15T14:35:47.479Z",
+    "lastChecked": "2026-12-21T07:42:57.820Z",
     "revisionIdentifier": "3bf56434",
-    "lastVerified": "2026-12-15T14:35:47.479Z"
+    "lastVerified": "2026-12-21T07:42:57.820Z"
   },
   "hmlongco-factory": {
     "name": "hmlongco/Factory",
