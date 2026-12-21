@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-21T02:38:00.033Z",
+  "last_updated": "2026-12-21T02:53:23.558Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2691,14 +2691,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tw93-pake",
-      "content_hash": "e9a28a265d5cfc86abca713e81e4659ad1a950c6ee4d522e1f69917591b3e020",
-      "verified_at": "2026-12-19T08:10:59.231Z",
+      "content_hash": "c820a8026707a285e7839420cdb05d2ec8a5f1a7364b46a0d4805db0f814a16e",
+      "verified_at": "2026-12-21T02:53:23.557Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T08:10:59.231Z"
+      "last_updated": "2026-12-21T02:53:23.557Z"
     },
     "datalab-to/indra-ocr": {
       "repository": "datalab-to/indra-ocr",

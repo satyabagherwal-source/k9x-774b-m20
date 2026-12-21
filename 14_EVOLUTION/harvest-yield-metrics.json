@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T02:38:00.030Z",
-  "total_cycles_completed": 19414,
-  "total_learnings_persisted": 19414,
-  "total_rules_promoted": 16441,
+  "last_updated": "2026-12-21T02:53:23.553Z",
+  "total_cycles_completed": 19415,
+  "total_learnings_persisted": 19415,
+  "total_rules_promoted": 16442,
   "history": [
-    {
-      "timestamp": "2026-12-19T21:46:06.868Z",
-      "repository": "Kuddev/pebrel",
-      "learningId": "learn-github-kuddev-pebrel",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T21:46:12.697Z",
       "repository": "storybookjs/storybook",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-21T02:38:00.030Z",
       "repository": "Bitterbot-AI/bitterbot-desktop",
       "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T02:53:23.553Z",
+      "repository": "tw93/Pake",
+      "learningId": "learn-github-tw93-pake",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

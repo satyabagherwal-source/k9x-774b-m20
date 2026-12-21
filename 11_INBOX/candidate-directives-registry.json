@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T02:38:39.540Z",
+  "last_updated": "2026-12-21T02:53:47.768Z",
   "directives": [
     {
       "id": "CD-001",
@@ -166096,11 +166096,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-MFSG",
+      "id": "CD-KU46",
       "directive_title": "benchmarks): remove AACR from retrieval-only runs",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-MFSG-benchmarks-remove-aacr-from-retrieval-only-runs.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-KU46-benchmarks-remove-aacr-from-retrieval-only-runs.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-21",
@@ -169828,11 +169828,11 @@
       "domain_letter": "K"
     },
     {
-      "id": "CD-MDJC",
+      "id": "CD-KR0X",
       "directive_title": "zilencer: Fix 500 for test notifications with invalid base_payload.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-MDJC-zilencer-fix-500-for-test-notifications-with-invalid-base_payload.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-KR0X-zilencer-fix-500-for-test-notifications-with-invalid-base_payload.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-21",
@@ -173768,6 +173768,44 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-21",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-KOQY",
+      "directive_title": "bump version to V3.23.0",
+      "source_repo": "tw93-pake-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-KOQY-bump-version-to-v3-23-0.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-21",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-E9C7B2",
+      "directive_title": "bump version to V3.23.0",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "tw93-pake",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-E9C7B2-bump-version-to-v3-23-0.md",
+      "staged_date": "2026-12-21"
+    },
+    {
+      "id": "CD-REV-93A9F1",
+      "directive_title": "zilencer: Fix 500 for test notifications with invalid base_payload.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-93A9F1-zilencer-fix-500-for-test-notifications-.md",
+      "staged_date": "2026-12-21"
+    },
+    {
+      "id": "CD-REV-EDABC4",
+      "directive_title": "benchmarks): remove AACR from retrieval-only runs",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-EDABC4-benchmarks-remove-aacr-from-retrieval-on.md",
+      "staged_date": "2026-12-21"
     }
   ]
 }

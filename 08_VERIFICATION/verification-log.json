@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-JPYC",
-    "timestamp": "2026-12-18T20:17:40.644Z",
-    "repository": "tailscale/tailscale",
-    "learningId": "learn-github-tailscale-tailscale",
-    "contentHash": "5a455d90811fce019869cedc4f6d7f2291b46cad808ea1469597665e5b7a2142",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-JSGT",
     "timestamp": "2026-12-18T20:17:43.901Z",
     "repository": "typedb/typedb",
@@ -7490,6 +7475,21 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
     "contentHash": "7f74c71e53ebfabc742ee5096c70f8e60dfcedb1836809945867901eedf94a2c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-KBF5",
+    "timestamp": "2026-12-21T02:53:23.537Z",
+    "repository": "tw93/Pake",
+    "learningId": "learn-github-tw93-pake",
+    "contentHash": "c820a8026707a285e7839420cdb05d2ec8a5f1a7364b46a0d4805db0f814a16e",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

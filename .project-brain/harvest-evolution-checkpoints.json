@@ -1,14 +1,14 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T02:38:40.597Z",
+  "last_updated": "2026-12-21T02:53:49.444Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
-      "processed_at": "2026-12-21T02:26:58.902Z",
+      "processed_at": "2026-12-21T02:53:42.137Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
     "zvec-ai-zvec-grep-learnings.md": {
-      "processed_at": "2026-12-21T02:27:01.190Z",
+      "processed_at": "2026-12-21T02:53:45.151Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -183,8 +183,8 @@
       "staged_for_review": 1
     },
     "tw93-pake-learnings.md": {
-      "processed_at": "2026-12-19T08:11:43.937Z",
-      "promoted_canonical": 1,
+      "processed_at": "2026-12-21T02:53:31.926Z",
+      "promoted_canonical": 0,
       "staged_for_review": 1
     },
     "caviraoss-longmemory-learnings.md": {
@@ -5153,7 +5153,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 12555,
+  "total_dossiers_evaluated": 12558,
   "total_canonical_promoted": 1121,
-  "total_staged_for_review": 9278
+  "total_staged_for_review": 9281
 }

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-21T02:38:40.309Z",
+  "last_updated": "2026-12-21T02:53:49.041Z",
   "total_verified_learnings": 9376,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38976,
+  "total_items": 38978,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "9b8e6716855cb5742658426faf95058395107c9263494d756e5f7891999ebf49",
+      "content_hash": "4b4246270e0930b265143c09dba3417b01c681856c6c2414b46bd3d095027b2f",
       "domain_letter": "I",
-      "persisted_at": "2026-12-21T02:27:03.737Z"
+      "persisted_at": "2026-12-21T02:53:48.667Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "9a238a16dd49727a0a43c42a8d160f57eae672e29da70387c594e9f2b25a364a",
+      "content_hash": "2feeb16ed53a919cf1e620930471300f8c56c73cd1608842e700684783ac8b4d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T02:27:04.113Z"
+      "persisted_at": "2026-12-21T02:53:49.041Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "ac14474610b2f9065e0154733987b42056ab61345677e5fea070577dd3f8c7af",
+      "content_hash": "767267a7b99b92d1776e01724d3b805cca6df6f20f6682d847dc87df716ea495",
       "domain_letter": "G",
-      "persisted_at": "2026-12-21T02:27:00.354Z"
+      "persisted_at": "2026-12-21T02:53:44.255Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "9592e65a6e1407d5a2abd00e3aa319cbbd00487d717a1a52c013d49a8c3a998a",
+      "content_hash": "f9ad0a9cc0e55d3afb9d29a0ea0fac08577fe5c25565c8fecf5a898abeb06c48",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T02:27:00.746Z"
+      "persisted_at": "2026-12-21T02:53:44.658Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -248860,8 +248860,8 @@
       "slug": "tw93-pake",
       "platform": "github",
       "source_url": "https://github.com/tw93/Pake",
-      "source_version": "1e269fe3",
-      "content_hash": "e9a28a265d5cfc86abca713e81e4659ad1a950c6ee4d522e1f69917591b3e020",
+      "source_version": "d16d66f6",
+      "content_hash": "c820a8026707a285e7839420cdb05d2ec8a5f1a7364b46a0d4805db0f814a16e",
       "dossier_path": "07_PROJECT_LEARNING/tw93-pake-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tw93-pake-learnings.md",
       "promoted_rules": [
@@ -248969,6 +248969,11 @@
           "number": 14933,
           "title": "Strict Machine-Mode Stream Decoupling Contract",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15206,
+          "title": "bump version to V3.23.0",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -248976,7 +248981,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T08:10:58.759Z",
+      "verified_at": "2026-12-21T02:53:22.951Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -249018,10 +249023,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tw93-pake-technical-construction-intelligence-tw93-pake-core-invariants.md",
       "title": "Technical Construction Intelligence: tw93/Pake Core Invariants",
       "repository": "tw93/Pake",
-      "source_version": "1e269fe3",
-      "content_hash": "538e0d98364321ae658dd905af6100681bbb9dc7454c3a9e55b3841b71c7e1b4",
+      "source_version": "d16d66f6",
+      "content_hash": "d9b786d2be3c09dcf7ecbee6865d5e61b8ce8c5a7c88d872ce7037facf5decf1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T08:11:01.065Z"
+      "persisted_at": "2026-12-21T02:53:24.595Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tw93-pake": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tw93-pake",
@@ -249030,10 +249035,10 @@
       "relative_path": "08_VERIFICATION/tw93-pake-verification-protocol-empirical-defect-shield-for-tw93-pake.md",
       "title": "Verification Protocol: Empirical Defect Shield for tw93/Pake",
       "repository": "tw93/Pake",
-      "source_version": "1e269fe3",
-      "content_hash": "1b18e1b780505bc1e3512271f320b8cd56f7513779ed01a675752cfd9873f811",
+      "source_version": "d16d66f6",
+      "content_hash": "5f1fe0ce36b61b1cb6924dfd82ad5e4fc5fc672a3061b8f94486f81434c8fce2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T08:11:01.790Z"
+      "persisted_at": "2026-12-21T02:53:25.009Z"
     },
     "learn-github-aquasecurity-trivy": {
       "learning_id": "learn-github-aquasecurity-trivy",
@@ -249299,9 +249304,9 @@
       "title": "Technical Construction Intelligence: tw93-pake-learnings Core Invariants",
       "repository": "tw93-pake-learnings",
       "source_version": "HEAD",
-      "content_hash": "363e6269cfca4bbf0ce316708f77e2dbca353daf86b1498a347c12dbde5f1166",
+      "content_hash": "484d45a5d30d75b3154a295694d639724084f59a8c24c5f3d5ee9e46983563b0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T08:11:46.349Z"
+      "persisted_at": "2026-12-21T02:53:41.268Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tw93-pake-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tw93-pake-learnings",
@@ -249311,9 +249316,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tw93-pake-learnings",
       "repository": "tw93-pake-learnings",
       "source_version": "HEAD",
-      "content_hash": "9090559f9911237138f9d459b99bc499df00b5a6b6876a4f39de92920423587e",
+      "content_hash": "e08a0070ac529ab63a486e4fbdfebc5b860815ca5923eca4d281fa728abb9733",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T08:11:47.152Z"
+      "persisted_at": "2026-12-21T02:53:41.670Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-qwen3-8-flash-next-uncensored-gguf": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-qwen3-8-flash-next-uncensored-gguf",
@@ -414977,9 +414982,9 @@
       "title": "Content & Information Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "10d1703310aaa9e5ec1f5c538254302a5d1f9282736a6bd21ee8266ed30403b3",
+      "content_hash": "e1ace2dbd5c3d72a0e3409924bc2000cc8b993bdf8a89085752ea1972b5f67bf",
       "domain_letter": "I",
-      "persisted_at": "2026-12-21T02:27:03.360Z"
+      "persisted_at": "2026-12-21T02:53:48.249Z"
     },
     "rule-11712": {
       "learning_id": "rule-11712",
@@ -535343,13 +535348,13 @@
       "item_id": "candidate_directive-benchmarks-remove-aacr-from-retrieval-only-runs",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-MFSG-benchmarks-remove-aacr-from-retrieval-only-runs.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-KU46-benchmarks-remove-aacr-from-retrieval-only-runs.md",
       "title": "benchmarks): remove AACR from retrieval-only runs",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "151f49880e0e719a4bb7885fa4c4b60d432c6785906dcd8b13e6b27abff0781f",
+      "content_hash": "200f62289af6b35af96c4202cb71174f546286f14aa048e477f62fe3d89a05de",
       "domain_letter": "I",
-      "persisted_at": "2026-12-21T02:27:02.898Z"
+      "persisted_at": "2026-12-21T02:53:47.768Z"
     },
     "candidate_directive-cli-propagate-shell-completion-generation-errors": {
       "item_id": "candidate_directive-cli-propagate-shell-completion-generation-errors",
@@ -542267,13 +542272,13 @@
       "item_id": "candidate_directive-zilencer-fix-500-for-test-notifications-with-invalid-base_payload",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-MDJC-zilencer-fix-500-for-test-notifications-with-invalid-base_payload.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-KR0X-zilencer-fix-500-for-test-notifications-with-invalid-base_payload.md",
       "title": "zilencer: Fix 500 for test notifications with invalid base_payload.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "1485a66a5ea280430255362e1317f89d9a33c195e3b706dae9361977d5082c4d",
+      "content_hash": "9be51d9b118dab09c22b50945689b8ff67715d1fd27ac5bc89fd414f644e6a85",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T02:26:59.976Z"
+      "persisted_at": "2026-12-21T02:53:43.761Z"
     },
     "learn-github-react-native-elements-react-native-elements": {
       "learning_id": "learn-github-react-native-elements-react-native-elements",
@@ -547432,6 +547437,32 @@
       "content_hash": "b160090362fbd87c5a066a88395440bc3c7fad019bcb62680615912bc482b077",
       "domain_letter": "H",
       "persisted_at": "2026-12-21T02:38:39.540Z"
+    },
+    "rule-15206": {
+      "learning_id": "rule-15206",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15206,
+      "title": "bump version to V3.23.0",
+      "source_url": "https://github.com/tw93/Pake",
+      "source_version": "d16d66f6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T02:53:22.951Z"
+    },
+    "candidate_directive-bump-version-to-v3-23-0": {
+      "item_id": "candidate_directive-bump-version-to-v3-23-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KOQY-bump-version-to-v3-23-0.md",
+      "title": "bump version to V3.23.0",
+      "repository": "tw93-pake-learnings",
+      "source_version": "HEAD",
+      "content_hash": "383ecd17259677e6a3d30976f37ae69aa0cc43b8e074f21e933a2b05abe8bdd1",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-21T02:53:40.811Z"
     }
   },
   "ai-builder-brain": {
