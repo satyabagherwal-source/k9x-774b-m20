@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-21T20:43:34.674Z",
+  "last_updated": "2026-12-21T20:57:08.257Z",
   "total_verified_learnings": 9379,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 39313,
+  "total_items": 39318,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112670,10 +112670,10 @@
       "relative_path": "08_VERIFICATION/clickhouse-clickhouse-verification-protocol-empirical-defect-shield-for-clickhou.md",
       "title": "Verification Protocol: Empirical Defect Shield for ClickHouse/ClickHouse",
       "repository": "ClickHouse/ClickHouse",
-      "source_version": "8c91b92d",
-      "content_hash": "f184b580dafc722f5bfb4a45da4fcdcba121254c302ee451e424568964d13878",
+      "source_version": "2e70484d",
+      "content_hash": "ac1935ffdd3298ff04a6be30475eb0d57e83e18bfcb11ae93006e44e1b3d6c29",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T13:11:41.811Z"
+      "persisted_at": "2026-12-21T20:56:57.365Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-apple-lensvlm-9b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-apple-lensvlm-9b-learnings-core-invariants",
@@ -250605,9 +250605,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "8ec631c8cb0736023a47769aa8490d07bef065782150989e71ba33279d89d577",
+      "content_hash": "3d3f4f0bd1fa6b228fdedfb7a218c15687e5d22c5593cffa33d7711392855698",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T20:43:32.875Z"
+      "persisted_at": "2026-12-21T20:57:08.257Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -253815,8 +253815,8 @@
       "slug": "clickhouse-clickhouse",
       "platform": "github",
       "source_url": "https://github.com/ClickHouse/ClickHouse",
-      "source_version": "8c91b92d",
-      "content_hash": "7e4819c7878c2516f2ebd71d36b9923430a363c3226b3df441ab0f097670d722",
+      "source_version": "2e70484d",
+      "content_hash": "c947b10d34cdaf8bc7e4c53eecdc00294212646452f5a11cc3f7b8a2ae7e1bde",
       "dossier_path": "07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md",
       "promoted_rules": [
@@ -253969,6 +253969,11 @@
           "number": 15144,
           "title": "Empirical Invariant Guard in Settings.cpp",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15332,
+          "title": "Empirical Invariant Guard in cluster.py",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -253976,7 +253981,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T13:11:40.437Z",
+      "verified_at": "2026-12-21T20:56:55.318Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -254082,9 +254087,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for clickhouse-clickhouse-learnings",
       "repository": "clickhouse-clickhouse-learnings",
       "source_version": "HEAD",
-      "content_hash": "711e172514604a23773d50b59321c194d893f8708646cc5df1a44153087141c8",
+      "content_hash": "4af31348ef8d6fdf7b1620f047db2c393c085c5747b61f1b61c4fcac964316fc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T13:11:47.743Z"
+      "persisted_at": "2026-12-21T20:57:04.633Z"
     },
     "learn-huggingface-atomicchat-qwen-image-2-1-turbo-uncensored-gguf": {
       "learning_id": "learn-huggingface-atomicchat-qwen-image-2-1-turbo-uncensored-gguf",
@@ -272002,8 +272007,8 @@
       "slug": "clastix-kamaji",
       "platform": "github",
       "source_url": "https://github.com/clastix/kamaji",
-      "source_version": "d0c56578",
-      "content_hash": "b479e054e7bc50d10ed1fa1b8f6d686d599ea2748b64fece4f344a319abfc246",
+      "source_version": "1991417a",
+      "content_hash": "c90d0bf0fa8fc1edfc645f574908c83324082f5067f61d0eef3d8dcccedc5402",
       "dossier_path": "07_PROJECT_LEARNING/clastix-kamaji-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/clastix-kamaji-learnings.md",
       "promoted_rules": [
@@ -272076,6 +272081,11 @@
           "number": 14534,
           "title": "format actual key type on error",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15331,
+          "title": "introduce spec.security",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -272083,7 +272093,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T04:08:36.446Z",
+      "verified_at": "2026-12-21T20:56:48.477Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -272125,10 +272135,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clastix-kamaji-architecture-intelligence-clastix-kamaji-core-invariants.md",
       "title": "Architecture Intelligence: clastix/kamaji Core Invariants",
       "repository": "clastix/kamaji",
-      "source_version": "d0c56578",
-      "content_hash": "e3abd28524349f0968a7ed9977683d3f086ce8d9e39e3978c9aa5452e6f924a3",
+      "source_version": "1991417a",
+      "content_hash": "37d23a03988124664fad21a761d8931c2f8c1738387e2b7ecd2fc4d433997885",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T04:08:37.525Z"
+      "persisted_at": "2026-12-21T20:56:50.250Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-clastix-kamaji": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-clastix-kamaji",
@@ -272137,10 +272147,10 @@
       "relative_path": "08_VERIFICATION/clastix-kamaji-verification-protocol-empirical-defect-shield-for-clastix-kamaji.md",
       "title": "Verification Protocol: Empirical Defect Shield for clastix/kamaji",
       "repository": "clastix/kamaji",
-      "source_version": "d0c56578",
-      "content_hash": "ca1c88a88423fa2b22e6aca3e10ce3e50814cc7150f8be4ab477dbcf8ae2a9ba",
+      "source_version": "1991417a",
+      "content_hash": "33c4a296c58b06ec3a7c723068f47d2c71f005e0063943e91e6c7323146f3774",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T04:08:37.888Z"
+      "persisted_at": "2026-12-21T20:56:50.762Z"
     },
     "candidate_directive-datastore-exclusive-etcd-datastore": {
       "item_id": "candidate_directive-datastore-exclusive-etcd-datastore",
@@ -272162,9 +272172,9 @@
       "title": "Architecture Intelligence: clastix-kamaji-learnings Core Invariants",
       "repository": "clastix-kamaji-learnings",
       "source_version": "HEAD",
-      "content_hash": "00a78f66d8a4d8eb1770b5c84f6b98b0e4a5f61e11dd4f7976aa00c2d13f75c7",
+      "content_hash": "3e638b00a15e9136fa7967e5832c87072e7fcc0eb71fa6c72e8e4e403709f670",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T04:08:50.264Z"
+      "persisted_at": "2026-12-21T20:57:01.771Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-clastix-kamaji-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-clastix-kamaji-learnings",
@@ -272174,9 +272184,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for clastix-kamaji-learnings",
       "repository": "clastix-kamaji-learnings",
       "source_version": "HEAD",
-      "content_hash": "ed7aeb9ab373b8f0d959b79095e8a5c4c2170a760cba96e7c99b6526225847d7",
+      "content_hash": "d83d31b86e08e9b4976bf3c29a5ab35f5e08a7a2757961a9a93111deccf51180",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T04:08:50.555Z"
+      "persisted_at": "2026-12-21T20:57:02.231Z"
     },
     "domain_intelligence-architecture-intelligence-trinodb-trino-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-trinodb-trino-learnings-core-invariants",
@@ -353820,10 +353830,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clickhouse-clickhouse-architecture-intelligence-clickhouse-clickhouse-core-invar.md",
       "title": "Architecture Intelligence: ClickHouse/ClickHouse Core Invariants",
       "repository": "ClickHouse/ClickHouse",
-      "source_version": "8c91b92d",
-      "content_hash": "5b51178cf011189379503e2b94a2925ece5819954ef523122c00c5513a3c2fdb",
+      "source_version": "2e70484d",
+      "content_hash": "086b1dd94f6028a039018c2c8e4975d652a4c5c88d515beeb8b5832fb90ab379",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T13:11:41.489Z"
+      "persisted_at": "2026-12-21T20:56:56.952Z"
     },
     "candidate_directive-core-report-missing-split-zip-parts-clearly": {
       "item_id": "candidate_directive-core-report-missing-split-zip-parts-clearly",
@@ -445246,9 +445256,9 @@
       "title": "Architecture Intelligence: clickhouse-clickhouse-learnings Core Invariants",
       "repository": "clickhouse-clickhouse-learnings",
       "source_version": "HEAD",
-      "content_hash": "1f7a211a1b0182b65ef7b564536d6750da3c8724dc1584e4be659cbc6ce19105",
+      "content_hash": "09b1a0f0e9035e606d79330e617e19de3662886f00687fc5298574b281b84338",
       "domain_letter": "G",
-      "persisted_at": "2026-12-20T13:11:47.494Z"
+      "persisted_at": "2026-12-21T20:57:04.195Z"
     },
     "rule-12486": {
       "learning_id": "rule-12486",
@@ -552400,6 +552410,70 @@
       "content_hash": "68dc33b3dfde848cc73cb9e1d7f34908202d4af77ec2b9cf65aa4fd3ee4acf90",
       "domain_letter": "G",
       "persisted_at": "2026-12-21T20:43:29.374Z"
+    },
+    "rule-15331": {
+      "learning_id": "rule-15331",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15331,
+      "title": "introduce spec.security",
+      "source_url": "https://github.com/clastix/kamaji",
+      "source_version": "1991417a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T20:56:48.477Z"
+    },
+    "candidate_directive-introduce-spec-security": {
+      "item_id": "candidate_directive-introduce-spec-security",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9MIA-introduce-spec-security.md",
+      "title": "introduce spec.security",
+      "repository": "clastix/kamaji",
+      "source_version": "1991417a",
+      "content_hash": "73f7036230881c7c011a315f6de45df90262ff0049d0f7544c580d8fe64c1ba6",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-21T20:56:49.715Z"
+    },
+    "rule-15332": {
+      "learning_id": "rule-15332",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15332,
+      "title": "Empirical Invariant Guard in cluster.py",
+      "source_url": "https://github.com/ClickHouse/ClickHouse",
+      "source_version": "2e70484d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T20:56:55.318Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-cluster-py": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-cluster-py",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9XB6-empirical-invariant-guard-in-cluster-py.md",
+      "title": "Empirical Invariant Guard in cluster.py",
+      "repository": "clickhouse-clickhouse-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d5a90bb15a655bfb396181d4642a077f18c7e55f323c0d7638270e076c922ace",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-21T20:57:03.714Z"
+    },
+    "candidate_directive-api-introduce-spec-security": {
+      "item_id": "candidate_directive-api-introduce-spec-security",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9VF7-api-introduce-spec-security.md",
+      "title": "api): introduce spec.security",
+      "repository": "clastix-kamaji-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c1407a705952873daf5b327b07b415b32ab003ff52caca8077f3bef2830dc92c",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-21T20:57:01.268Z"
     }
   },
   "ai-builder-brain": {

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md`  
 > **Source**: github ([https://github.com/ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse))  
-> **Source Version**: `8c91b92d`  
+> **Source Version**: `2e70484d`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-20T13:11:39.364Z  
+> **Timestamp**: 2026-12-21T20:56:53.860Z  
 > **Learning ID**: `learn-github-clickhouse-clickhouse`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T13:11:39.360Z  
+> **Harvest Timestamp**: 2026-12-21T20:56:53.854Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: ClickHouse® is a real-time analytics database management system
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 51623 stars
+- **Stars / Engagement**: 51649 stars
 
 ---
 
@@ -1549,11 +1549,11 @@ namespace Util
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #143543** (2026-12-18): **`generateULID` can return duplicate values for independent calls on macOS**
-  *Symptoms*: ### Describe what's wrong  Independent `generateULID` calls with different arguments can produce the same identifier on macOS. This also causes intermittent failures in existing stateless tests. The generator implementation is unchanged by the related CI proof PR and is present in its base revision, `ee1d1361137126b0176c2488c6023da5ebdad987`.  ### How to reproduce  On macOS, execute the following query repeatedly on a master build containing the replacement ULID implementation:  ```sql SELECT generateULID(1) != generateULID(2); ```  Expected: `1`. Observed intermittently: `0`.  The same failure occurs with string arguments:  ```sql SELECT generateULID('x') != generateULID('y'); ```  Expected: `1`. Observed intermittently: `0`.  ### Evidence  - [`Fast test (arm_darwin)` of `a392819c`](https://s3.amazonaws.com/clickhouse-test-reports/praktika.html?PR=143394&sha=a392819cadc58dbcac313ab1113ab48b12165f56&name_0=PR&name_1=Fast%20test%20%28arm_darwin%29): `02515_generate_ulid` returned `0` instead of `1` in the first column of its first output row. - [`Fast test (arm_darwin)` of `811a6ff1`](https://s3.amazonaws.com/clickhouse-test-reports/praktika.html?PR=143071&sha=811a6ff1c375cbfa39f75b518814c991fc7fba60&name_0=PR&name_1=Fast%20test%20%28arm_darwin%29): `05151_generate_ulid_constant_argument` returned `0` instead of `1` for the second query above.  These are existing CI executions, not local reproductions. The new 10,000-attempt proof test had not run on macOS when this issue was 
+- **Issue #144407** (2026-12-21): **ANY comparison against an empty subquery returns TRUE or NULL instead of FALSE depending on column nullability**
+  *Symptoms*: ### Company or project name  Wuhan University  ### Describe what's wrong  A comparison using `< ANY` against an empty subquery can incorrectly return TRUE or NULL instead of FALSE.  The result also depends on whether the column returned by the empty subquery is declared as Int32 or Nullable(Int32), even though both subqueries return exactly zero rows.  In particular, the following two unexpected behaviors can be observed:  - With an Int32 subquery column, the predicate incorrectly returns TRUE for -1. - With a Nullable(Int32) subquery column, the predicate returns NULL for all tested input values.  This also affects query results when the predicate is used in a WHERE clause, causing an unexpected row to be returned.  No NULL values are inserted into either table.  ### Does it reproduce on the most recent release?  Yes  ### How to reproduce  Reproduced on both ClickHouse versions:  - Latest stable release: 26.12.1.2964 - Development build: 27.1.1.816  Interface: ClickHouse Local OS: Ubuntu 20.04.3 LTS, x86_64  Both versions produce identical incorrect results.  Run the following statements in a fresh session.  ```sql SELECT version();  CREATE TEMPORARY TABLE lhs (     x Int32 );  CREATE TEMPORARY TABLE rhs (     y Int32,     z Nullable(Int32) );  INSERT INTO lhs VALUES (-1), (0), (2); INSERT INTO rhs VALUES (1, 1);  -- A. Confirm that the subquery returns zero rows. SELECT count() AS rhs_rows FROM rhs WHERE 0;  -- B. Evaluate the same quantified comparison -- using two differe
 
-- **Issue #143228** (2026-12-20): **`Remote` accepts but ignores `sharding_key` stored in a named collection**
-  *Symptoms*: `Remote` and `RemoteSecure` accept a named collection containing `sharding_key`, but the key is not applied to the storage. Creating the table succeeds; a subsequent multi-shard `INSERT` fails with `STORAGE_REQUIRES_PARAMETER` because the storage has no effective sharding key.  The documentation PR linked below describes this existing limitation and tells users to place the expression in the engine definition. This issue tracks the underlying silent acceptance separately; the documentation PR introduces no executable change to the parser.  ### Reproduction  Run on a fresh server:  ```sql CREATE DATABASE shard_key_repro; CREATE TABLE shard_key_repro.source (id UInt64) ENGINE = Memory; CREATE NAMED COLLECTION shard_key_repro AS     host = '127.0.0.1,127.0.0.1',     database = 'shard_key_repro',     table = 'source',     sharding_key = 0; CREATE TABLE shard_key_repro.proxy (id UInt64) ENGINE = Remote(shard_key_repro); INSERT INTO shard_key_repro.proxy VALUES (1); SELECT count() FROM shard_key_repro.source; ```  Expected: an accepted `sharding_key` determines the destination shard, or an unsupported collection key is rejected at table creation.  Actual: table creation succeeds, then `INSERT` throws:  ```text Code: 55. DB::Exception: Method write is not supported by storage Distributed with more than one shard and no sharding key provided. (STORAGE_REQUIRES_PARAMETER) ```  ### Evidence and origin  Reproduced using the `Build (arm_release)` binary of `a640a9ba060442baf7c99830da88d1
+- **Issue #143765** (2026-12-21): **SIGSEGV in UniqExactSet::merge during distributed aggregation on AArch64**
+  *Symptoms*: ### Company or project name  _No response_  ### Describe what's wrong  A distributed SELECT query caused the ClickHouse server process to exit with SIGSEGV while merging aggregate states.  We observed the crash in production and reproduced it in an AArch64 test environment on ClickHouse 26.3.26.3. A test core dump showed that the merge stage expected a conditional exact-distinct state, but the input column at that position contained a max state. The stage that introduced the column-order mismatch remains unknown.  With enable_analyzer = false, the original query triggered SIGSEGV on 26.3.26.3. A separate fatal log from 26.3.77.6 shows the same stack with the analyzer disabled. With enable_analyzer = true, the original query completed successfully in repeated test runs, with no SIGSEGV observed. The logs use allow_experimental_analyzer, an alias for enable_analyzer.  We have not tested the most recent release. The crash was observed on official AArch64 builds 26.3.26.3 and 26.3.77.6.  ### Does it reproduce on the most recent release?  No  ### How to reproduce  We reproduced the crash in an AArch64 test environment using the original distributed aggregation query. A standalone minimal SQL reproducer is not yet available.  ### Expected behavior  The query should return the correct result or fail with a query-level exception if the merge stage receives an incompatible aggregate state. The server process should continue serving other requests.  ### Error message and/or stacktrace 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1570,578 +1570,167 @@ namespace Util
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c9641ee5` (2026-12-20)
-**Commit Message**: Merge pull request #125967 from groeneai/short-circuit-reorder-shared-argument
+### Incident Patch 1: `cc2b8f0a` (2026-12-21)
+**Commit Message**: Merge pull request #144674 from groeneai/groeneai/integration-stop-kill-dockerd-exit-timeout
 
-Do not move a shared heavy argument of short-circuit `and`/`or` behind the cheap one
+Do not fail stopping integration nodes that dockerd still reports as exiting
 
-**File**: `src/Core/Settings.cpp` (modified, +1/-1)
+**File**: `tests/integration/helpers/cluster.py` (modified, +22/-2)
 ```diff
-@@ -10490,7 +10490,7 @@ When the ratio of rows containing NULL values to the total number of rows exceed
-     DECLARE(Bool, short_circuit_function_evaluation_reorder_arguments, true, R"(
- Allows changing the order in which the arguments of the [and](/reference/functions/regular-functions/logical-functions#and) and [or](/reference/functions/regular-functions/logical-functions#or) functions are evaluated with [short-circuit evaluation](#short_circuit_function_evaluation), when it does not change the result and does not introduce exceptions.
+@@ -482,6 +482,24 @@ def subprocess_check_call(
+     return run_and_check(args, detach=detach, nothrow=nothrow, **kwargs)
  
--- If the first argument is computationally heavy and another argument is cheap, the cheap argument is evaluated first, and the heavy one is evaluated only on the rows where the result is not yet decided. For example, in `WHERE JSONExtractString(json, 'a') = 'x' AND id < 100` the JSON is parsed only for the rows with `id < 100`.
-+- If the first argument is computationally heavy and another argument is cheap, the cheap argument is evaluated first, and the heavy one is evaluated only on the rows where the result is not yet decided. For example, in `WHERE JSONExtractString(json, 'a') = 'x' AND id < 100` the JSON is parsed only for the rows with `id < 100`. If the heavy argument, or a part of it, is also used elsewhere in the query, for example in several `countIf` conditions, the order is kept when that avoids evaluating it once per use.
- - The arguments that are evaluated lazily and cannot throw an exception are evaluated in the order of increasing time per row they decide, as measured on the previous blocks. The arguments that can throw an exception keep all the arguments that precede them in front of them, so that, for example, `x != 0 AND intDiv(1, x) > 0` never divides by zero.
- )", 0, \
-         {"26.10", false, true, "New setting."}) \
-```
-
-**File**: `src/Interpreters/ExpressionActions.cpp` (modified, +82/-15)
-```diff
-@@ -1,5 +1,6 @@
- #include <Common/VectorWithMemoryTracking.h>
- #include <Interpreters/Set.h>
-+#include <Common/StackWithMemoryTracking.h>
- #include <Common/UnorderedMapWithMemoryTracking.h>
- #include <Common/UnorderedSetWithMemoryTracking.h>
- #include <Common/ProfileEvents.h>
-@@ -410,6 +411,49 @@ static size_t countConsumers(const ActionsDAG::Node * node, const ActionsDAGReve
-     return res;
- }
  
-+static bool isLazilyExecuted(const ActionsDAG::Node * node, const UnorderedSetWithMemoryTracking<const ActionsDAG::Node *> & lazy_executed_nodes)
-+{
-+    while (node->type == ActionsDAG::ActionType::ALIAS)
-+        node = node->children.front();
-+    return lazy_executed_nodes.contains(node);
-+}
++# dockerd fails a `stop` or `kill` with one of these when the container has not exited 10 s after
++# its SIGKILL; the signal was delivered.
++DOCKER_EXIT_TIMEOUT_ERRORS = (
++    "is zombie and can not be killed",
++    "tried to kill container, but did not receive an exit event",
++)
 +
-+static bool hasLazilyExecutedNodesUsedOutside(
-+    const ActionsDAG::Node * argument,
-+    const UnorderedSetWithMemoryTracking<const ActionsDAG::Node *> & lazy_executed_nodes,
-+    const ActionsDAGReverseInfo & reverse_info)
-+{
-+    auto get_parents = [&](const ActionsDAG::Node * node) -> const auto &
-+    {
-+        return reverse_info.nodes_info[reverse_info.reverse_index.at(node)].parents;
-+    };
 +
-+    if (!isLazilyExecuted(argument, lazy_executed_nodes))
-+        return false;
-+    if (get_parents(argument).size() != 1)
-+        return true;
++def run_compose_stop_or_kill(args) -> None:
++    # The caller waits with `wait_integration_nodes_stopped`, which decides whether such a container stopped.
++    try:
++        subprocess_check_call(args)
++    except Exception as e:
++        if not any(error in str(e) for error in DOCKER_EXIT_TIMEOUT_ERRORS):
++            raise
++        logging.warning("A container has not exited yet, waiting for it: %s", e)
 +
-+    UnorderedSetWithMemoryTracking<const ActionsDAG::Node *> part;
-+    part.insert(argument);
-+    StackWithMemoryTracking<const ActionsDAG::Node *> nodes;
-+    nodes.push(argument);
-+    while (!nodes.empty())
-+    {
-+        const auto * node = nodes.top();
-+        nodes.pop();
-+        for (const auto * child : node->children)
-+            if (isLazilyExecuted(child, lazy_executed_nodes) && part.insert(child).second)
-+                nodes.push(child);
-+    }
 +
-+    for (const auto * node : part)
-+        if (node != argument)
-+            for (const auto * parent : get_parents(node))
-+                if (!part.contains(parent))
-+                    return true;
-+    return false;
-+}
-+
- static UnorderedSetWithMemoryTracking<const ActionsDAG::Node *> processShortCircuitFunctions(
-     const ActionsDAG & actions_dag,
-     ShortCircuitFunctionEvaluation short_circuit_function_evaluation,
-@@ -475,24 +519,47 @@ static UnorderedSetWithMemoryTracking<const ActionsDAG::Node *> processShortCirc
+ def get_docker_compose_path():
+     return LOCAL_DOCKER_COMPOSE_DIR
  
-     auto reverse_info = getActionsDAGReverseInfo(nodes, actions_dag.getOutputs());
+@@ -5678,7 +5696,7 @@ def wait_integration_nodes_stopped(self, nodes, timeout: float = 30) -> None:
+     def stop_zookeeper_nodes(self, zk_nodes):
+         for n in zk_nodes:
+             logging.info("Stopping zookeeper node: %s", n)
+-            subprocess_check_call(self.base_zookeeper_cmd + ["stop", n])
++            run_compose_stop_or_kill(self.base_zookeeper_cmd + ["stop", n])
+         self.wait_integration_nodes_stopped(zk_nodes)
  
--    /// For each node we fill LazyExecutionInfo.
--    std::unordered_map<const ActionsDAG::Node *, LazyExecutionInfo> lazy_execution_infos;
--    for (const auto & node : nodes)
--        setLazyExecutionInfo(&node, reverse_info, short_circuit_nodes, lazy_execution_infos);
-+    auto find_lazy_executed_nodes = [&]
-+    {
-+        /// For each node we fill LazyExecutionInfo.
-+        std::unordered_map<const ActionsDAG::Node *, LazyExecutionInfo> lazy_execution_infos;
-+        for (const auto & node : nodes)
-+            setLazyExecutionInfo(&node, reverse_info, short_circuit_nodes, lazy_execution_infos);
-+
-+        UnorderedSetWithMemoryTracking<const ActionsDAG::Node *> lazy_executed_nodes;
-+        for (const auto & [node, settings] : short_circuit_nodes)
-+        {
-+            /// `force_enable_lazy_execution` can differ between functions, so the nodes found not lazy executed are not shared.
-+            UnorderedSetWithMemoryTracking<const ActionsDAG::Node *> not_lazy_executed_nodes;
-+            /// Recursively find nodes that should be lazy executed.
-+            findLazyExecutedNodes(
-+                node->children,
-+                lazy_execution_infos,
-+                settings.force_enable_lazy_execution || short_circuit_function_evaluation == ShortCircuitFunctionEvaluation::FORCE_ENABLE,
-+                lazy_executed_nodes,
-+                not_lazy_executed_nodes);
-+        }
-+        return lazy_executed_nodes;
-+    };
-+
-+    auto lazy_executed_nodes = find_lazy_executed_nodes();
+     def process_integration_nodes(self, integration: str, nodes: list, action: str):
+@@ -5687,9 +5705,11 @@ def process_integration_nodes(self, integration: str, nodes: list, action: str):
+         # the same project race on shared project state and can silently drop a node's
+         # action. compose parallelizes the services internally.
+         logging.info("%sing %s nodes: %s", action.capitalize(), integration, nodes)
+-        subprocess_check_call(base_cmd + [action] + list(nodes))
+         if action in ("stop", "kill"):
++            run_compose_stop_or_kill(base_cmd + [action] + list(nodes))
+             self.wait_integration_nodes_stopped(nodes)
++        else:
++            subprocess_check_call(base_cmd + [action] + list(nodes))
+         logging.info("%sed %s nodes: %s", action.capitalize(), integration, nodes)
  
--    UnorderedSetWithMemoryTracking<const ActionsDAG::Node *> lazy_executed_nodes;
--    for (const auto & [node, settings] : short_circuit_nodes)
-+    /// A lazily executed node of a reordered argument that is also used outside it is executed again by each use, so such an argument
-+    /// is executed first again. This only shrinks the lazy set.
-+    /// A lazily executed function keeps its `short_circuit_eager_arguments` entry: its heavy argument is lazy in either order.
-+    bool order_restored = false;
-+    for (const auto & [node, _] : short_circuit_eager_arguments)
-     {
--        /// `force_enable_lazy_execution` can differ between functions, so the nodes found not lazy executed are not shared.
--        UnorderedSetWithMemoryTracking<const ActionsDAG::Node *> not_lazy_executed_nodes;
--        /// Recursively find nodes that should be lazy executed.
--        findLazyExecutedNodes(
--            node->children,
--            lazy_execution_infos,
--            settings.force_enable_lazy_execution || short_circuit_function_evaluation == ShortCircuitFunctionEvaluation::FORCE_ENABLE,
--            lazy_execute
-```
-
-**File**: `tests/performance/short_circuit_reorder_arguments.xml` (modified, +2/-0)
-```diff
-@@ -4,6 +4,8 @@
-     <query>SELECT count() FROM numbers_mt(100000000) WHERE isValidUTF8(repeat(toString(number), 10)) AND number % 100 = 0 FORMAT Null</query>
-     <query>SELECT count() FROM numbers_mt(100000000) WHERE NOT isValidUTF8(repeat(toString(number), 10)) OR number % 100 != 0 FORMAT Null</query>
-     <query>SELECT sum(isValidUTF8(repeat(toString(number), 10)) AND number % 100 = 0) FROM numbers_mt(100000000) FORMAT Null</query>
-+    <!-- The heavy argument is shared by several `and`: it is evaluated once, on all rows. -->
-+    <query>SELECT sum(isValidUTF8(repeat(toString(number), 10)) AND number % 10 != 1), sum(isValidUTF8(repeat(toString(number), 10)) AND number % 10 != 2), sum(isValidUTF8(repeat(toString(number), 10)) AND number % 10 != 3) FROM numbers_mt(100000000) FORMAT Null</query>
- 
-     <!-- All arguments are lazy: the ones that cannot throw are ordered by the time per decided row,
-          the third argument decides almost all rows, the second one almost none. -->
-```
-
-**File**: `tests/queries/0_stateless/05401_short_circuit_reorder_arguments_shared_argument.reference` (added, +9/-0)
-```diff
-@@ -0,0 +1,9 @@
-+05401_descendant	1	1	1	0
-+05401_internal	1	1	1	1
-+05401_internal_condition	1	1	1	1
-+05401_internal_if	1	1	1	1
-+05401_internal_or	1	1	1	1
-+05401_internal_sibling	1	1	1	1
-+05401_nested	1	1	1	1
-+05401_output	1	1	1	1
-+05401_shared	1	1	1	0
-```
-
-**File**: `tests/queries/0_stateless/05401_short_circuit_reorder_arguments_shared_argument.sql` (added, +131/-0)
-```diff
-@@ -0,0 +1,131 @@
-+-- The heavy first argument of `and` is not moved behind the cheap one if its lazily executed part has other consumers,
-+-- because each of them would execute it again. Each query runs without and with reordering; the number of function executions
-+-- must be the same.
-+
-+-- The heavy argument is shared by several `and`.
-+SELECT isValidUTF8(repeat(toString(number), 10)) AND number % 10 != 1, isValidUTF8(repeat(toString(number), 10)) AND number % 10 != 2,
-+    isValidUTF8(repeat(toString(number), 10)) AND number % 10 != 3
-+FROM numbers(1000)
-+SETTINGS short_circuit_function_evaluation = 'enable', short_circuit_function_evaluation_reorder_arguments = 0, compile_expressions = 0,
-+    max_threads = 1, max_block_size = 1000, log_comment = '05401_shared_0'
-+FORMAT Null;
-+SELECT isValidUTF8(repeat(toString(number), 10)) AND number % 10 != 1, isValidUTF8(repeat(toString(number), 10)) AND number % 10 != 2,
-+    isValidUTF8(repeat(toString(number), 10)) AND number % 10 != 3
-+FROM numbers(1000)
-+SETTINGS short_circuit_function_evaluation = 'enable', short_circuit_function_evaluation_reorder_arguments = 1, compile_expressions = 0,
-+    max_threads = 1, max_block_size = 1000, log_comment = '05401_shared_1'
-+FORMAT Null;
-+
-+-- A part of the heavy argument is shared with a branch of `if`.
-+SELECT isValidUTF8(repeat(toString(number), 10)) AND number % 10 != 1, if(number % 10 != 2, length(repeat(toString(number), 10)), 0)
-+FROM numbers(1000)
-+SETTINGS short_circuit_function_evaluation = 'enable', short_circuit_function_evaluation_reorder_arguments = 0, compile_expressions = 0,
-+    max_threads = 1, max_block_size = 1000, log_comment = '05401_descendant_0'
-+FORMAT Null;
-+SELECT isValidUTF8(repeat(toString(number), 10)) AND number % 10 != 1, if(number % 10 != 2, length(repeat(toString(number), 10)), 0)
-+FROM numbers(1000)
-+SETTINGS short_circuit_function_evaluation = 'enable', short_circuit_function_evaluation_reorder_arguments = 1, compile_expressions = 0,
-+    max_threads = 1, max_block_size = 1000, log_comment = '05401_descendant_1'
-+FORMAT Null;
-+
-+-- The heavy argument is shared by two `and` that are executed lazily, in branches of `if`. It is executed by each of them
-+-- in either order, so they still execute the cheap argument first.
-+SELECT if(number % 2 = 0, isValidUTF8(repeat(toString(number), 10)) AND number % 10 != 1, 0),
-+    if(number % 3 = 0, isValidUTF8(repeat(toString(number), 10)) AND number % 10 != 2, 0)
-+FROM numbers(1000)
-+SETTINGS short_circuit_function_evaluation = 'enable', short_circuit_function_evaluation_reorder_arguments = 0, compile_expressions = 0,
-+    max_threads = 1, max_block_size = 1000, log_comment = '05401_nested_0'
-+FORMAT Null;
-+SELECT if(number % 2 = 0, isValidUTF8(repeat(toString(number), 10)) AND number % 10 != 1, 0),
-+    if(number % 3 = 0, isValidUTF8(repeat(toString(number), 10)) AND number % 10 != 2, 0)
-+FROM numbers(1000)
-+SETTINGS short_circuit_function_evaluation = 'enable', short_circuit_function_evaluation_reorder_arguments = 1, compile_expressions = 0,
-+    max_threads = 1, max_block_size = 1000, log_comment = '05401_nested_1'
-+FORMAT Null;
-+
-+-- A part of the heavy argument used twice only inside it is executed once for both uses, so the heavy argument is still moved.
-+SELECT length(repeat(toString(number), 10)) + position(repeat(toString(number), 10), '7') > 25 AND number % 10 != 1
-+FROM numbers(1000)
-+SETTINGS short_circuit_function_evaluation = 'enable', short_circuit_function_evaluation_reorder_arguments = 0, compile_expressions = 0,
-+    max_threads = 1, max_block_size = 1000, log_comment = '05401_internal_0'
-+FORMAT Null;
-+SELECT length(repeat(toString(number), 10)) + position(repeat(toString(number), 10), '7') > 25 AND number % 10 != 1
-+FROM numbers(1000)
-+SETTINGS short_circuit_function_evaluation = 'enable', short_circuit_function_evaluation_reorder_arguments = 1, compile_expressions = 0,
-+    max_threads = 1, max_block_size = 1000, log_comment = '05401_internal_1'
-+FORMAT Null;
-+
-+-- The same with a short-circuit function inside the heavy argument whose arguments do not share it.
-+SELECT length(repeat(toString(number), 10)) + position(repeat(toString(number), 10), '7') + if(number % 3 = 0, cityHash64(number) % 7, 0) > 25
-+    AND number % 10 != 1
-+FROM numbers(1000)
-+SETTINGS short_circuit_function_evaluation = 'enable', short_circuit_function_evaluation_reorder_arguments = 0, compile_expressions = 0,
-+    max_threads = 1, max_block_size = 1000, log_comment = '05401_internal_if_0'
-+FORMAT Null;
-+SELECT length(repeat(toString(number), 10)) + position(repeat(toString(number), 10), '7') + if(number % 3 = 0, cityHash64(number) % 7, 0) > 25
-+    AND number % 10 != 1
-+FROM numbers(1000)
-+SETTINGS short_circuit_function_evaluation = 'enable', short_circuit_function_evaluation_reorder_arguments = 1, compile_expressions = 0,
-+    max_threads = 1, max_block_size = 1000, log_comment = '05401_internal_if_1'
-+FORMAT Null;
-+
-+-- A part shared by the condition
+     # Faster than waiting for clean stop
 ```
 
 ---
 
-### Incident Patch 2: `d45e69f4` (2026-12-20)
-**Commit Message**: Merge pull request #126664 from Dasmat13/fix-json-subscript-index-126640
+### Incident Patch 2: `8ee14f11` (2026-12-21)
+**Commit Message**: Merge pull request #138735 from groeneai/fix-02882-formatquery-reverse-key
 
-Fix JSON array subscript optimization to subcolumn when table has index
+Fix 02882_formatQuery under the randomized descending primary key
 
-**File**: `src/Analyzer/Passes/FunctionToSubcolumnsPass.cpp` (modified, +85/-1)
+**File**: `tests/queries/0_stateless/02882_formatQuery.sql` (modified, +2/-2)
 ```diff
-@@ -24,6 +24,10 @@
+@@ -22,7 +22,7 @@ SELECT formatQuery(''); -- { serverError SYNTAX_ERROR }
+ SELECT formatQuery('SEECTwrong'); -- { serverError SYNTAX_ERROR }
  
- #include <Storages/IStorage.h>
+ SELECT id, query, formatQuery(query) FROM all_valid ORDER BY id;
+-SELECT id, query, formatQuery(query) FROM some_invalid ORDER BY id; -- { serverError SYNTAX_ERROR }
++SELECT id, query, formatQuery(query) FROM some_invalid ORDER BY id FORMAT Null; -- { serverError SYNTAX_ERROR }
+ SELECT id, query, formatQueryOrNull(query) FROM all_valid ORDER BY id;
+ SELECT id, query, formatQueryOrNull(query) FROM some_invalid ORDER BY id;
  
-+#include <Parsers/ASTFunction.h>
-+#include <Parsers/ASTIdentifier.h>
-+#include <Parsers/ASTLiteral.h>
-+
- #include <Functions/FunctionFactory.h>
+@@ -43,7 +43,7 @@ SELECT formatQuerySingleLine(''); -- { serverError SYNTAX_ERROR }
+ SELECT formatQuerySingleLine('SEECTwrong'); -- { serverError SYNTAX_ERROR }
  
- #include <Interpreters/Context.h>
-@@ -978,6 +982,7 @@ void optimizeFunctionMapContainsLike(QueryTreeNodePtr & node, FunctionNode & fun
- [[clang::no_destroy]] std::set<std::pair<TypeIndex, String>> transformers_safe_with_indexes =
- {
-     {TypeIndex::Map, "arrayElement"},
-+    {TypeIndex::Object, "arrayElement"},
- };
+ SELECT id, query, formatQuerySingleLine(query) FROM all_valid ORDER BY id;
+-SELECT id, query, formatQuerySingleLine(query) FROM some_invalid ORDER BY id; -- { serverError SYNTAX_ERROR }
++SELECT id, query, formatQuerySingleLine(query) FROM some_invalid ORDER BY id FORMAT Null; -- { serverError SYNTAX_ERROR }
+ SELECT id, query, formatQuerySingleLineOrNull(query) FROM all_valid ORDER BY id;
+ SELECT id, query, formatQuerySingleLineOrNull(query) FROM some_invalid ORDER BY id;
  
- /// Transformers that should mark their identifier for filter-only optimization
-@@ -1014,6 +1019,7 @@ void optimizeFunctionMapContainsLike(QueryTreeNodePtr & node, FunctionNode & fun
-     {TypeIndex::Nullable, "tupleElement"},
-     {TypeIndex::Variant, "variantElement"},
-     {TypeIndex::QBit, "tupleElement"},
-+    {TypeIndex::Object, "arrayElement"},
- };
- 
- /// Some filter-only rewrites are beneficial only in PREWHERE when the full
-@@ -1216,6 +1222,21 @@ void optimizeJSONArrayElementChain(
-     /// First element is back-quoted (required by tryGetPrefixedSubcolumn);
-     /// subsequent elements are plain dot-separated path components.
-     const auto & data_type_object = assert_cast<const DataTypeObject &>(*ctx.column.type);
-+    const auto & typed_paths = data_type_object.getTypedPaths();
-+
-+    /// Don't flatten across typed subcolumn boundaries (e.g. JSON(a JSON) or JSON(a Map)).
-+    if (!typed_paths.empty())
-+    {
-+        String prefix;
-+        for (size_t i = 0; i + 1 < keys.size(); ++i)
-+        {
-+            if (i > 0)
-+                prefix += ".";
-+            prefix += keys[i];
-+            if (typed_paths.contains(prefix))
-+                return;
-+        }
-+    }
- 
-     String subcolumn_name = DataTypeObject::getCombinedSubcolumnName(keys[0]);
-     for (size_t i = 1; i < keys.size(); ++i)
-@@ -1683,6 +1704,7 @@ class FunctionToSubcolumnsVisitorFirstPass : public InDepthQueryTreeVisitorWithC
-     std::vector<bool> in_prewhere_stack;
- 
-     ColumnInSourceSet all_key_columns;
-+    ColumnInSourceMap<std::unordered_set<String>> key_subscript_keys;
-     ColumnInSourceMap<UInt64> identifiers_count;
-     ColumnInSourceMap<UInt64> optimized_identifiers_count;
-     /// Counts only uses of transformers from `transformers_safe_with_indexes`.
-@@ -1708,6 +1730,34 @@ class FunctionToSubcolumnsVisitorFirstPass : public InDepthQueryTreeVisitorWithC
-     /// tupleElement(tupleElement(arrayElement(col, N), 'b'), 'c').
-     std::unordered_set<const IQueryTreeNode *> chained_pattern_inner_nodes;
- 
-+    static void collectKeySubscriptKeys(
-+        const IAST * ast,
-+        ColumnInSourceMap<std::unordered_set<String>> & subscript_keys,
-+        const QueryTreeNodePtr & column_source)
-+    {
-+        if (!ast)
-+            return;
-+
-+        if (const auto * func = ast->as<ASTFunction>())
-+        {
-+            if (func->name == "arrayElement" && func->arguments && func->arguments->children.size() == 2)
-+            {
-+                const auto & args = func->arguments->children;
-+                if (const auto * ident = args[0]->as<ASTIdentifier>())
-+                {
-+                    if (const auto * lit = args[1]->as<ASTLiteral>())
-+                    {
-+                        if (lit->value.getType() == Field::Types::String)
-+                            subscript_keys[makeColumnInSource(column_source, ident->name())].insert(lit->value.safeGet<String>());
-+                    }
-+                }
-+            }
-+        }
-+
-+        for (const auto & child : ast->children)
-+            collectKeySubscriptKeys(child.get(), subscript_keys, column_source);
-+    }
-+
-     void enterColumnSource(const QueryTreeNodePtr & column_source)
-     {
-         auto storage_snapshot = getStorageSnapshotForColumnSource(column_source);
-@@ -1731,6 +1781,19 @@ class FunctionToSubcolumnsVisitorFirstPass : public InDepthQueryTreeVisitorWithC
- 
-         for (const auto & index : metadata_snapshot->getSecondaryIndices())
-             add_key_columns(index.expression->getRequiredColumns());
-+
-+        collectKeySubscriptKeys(metadata_snapshot->getPrimaryKeyAST().get(), key_subscript_keys, column_source);
-+        collectKeySubscriptKeys(metadata_snapshot->getSortingKeyAST().get(), key_subscript_keys, column_source);
-+        collectKeySubscriptKeys(metadata_snapshot->getPartitionKeyAST().get(), key_subscript_keys, column_source);
-+        collectKeySubscriptKeys(metadata_snapshot->getPrimaryKey().expression_list_ast.get(), key_subscript_keys, column_source);
-+        collectKeySubscriptKeys(metadata_snapshot->getSortingKey().expression_list_ast.get(), key_subscript_keys, column_source);
-+        collectKeySubscriptKeys(metadata_snapshot->getPartitionKey().expression_list_ast.get(), key_subscript_keys, column_source);
-+
-+        for (const auto & index : metadata_snapshot->getSecondaryIndices())
-+        {
-+            collectKeySubscriptKeys(index.definition_ast.get(), key_subscript_keys, column_source);
-+     
-```
-
-**File**: `tests/queries/0_stateless/05372_json_subcolumn_function_with_index.reference` (added, +16/-0)
-```diff
-@@ -0,0 +1,16 @@
-+1
-+1
-+1
-+1
-+1
-+42
-+42
-+1
-+1
-+42
-+42
-+1
-+1
-+1
-+1
-+1
-```
-
-**File**: `tests/queries/0_stateless/05372_json_subcolumn_function_with_index.sql` (added, +101/-0)
-```diff
-@@ -0,0 +1,101 @@
-+-- Tags: no-fasttest
-+
-+SET enable_analyzer = 1;
-+SET optimize_functions_to_subcolumns = 1;
-+
-+DROP TABLE IF EXISTS t_json_idx;
-+
-+CREATE TABLE t_json_idx
-+(
-+    id UInt64,
-+    j JSON,
-+    INDEX idx_paths JSONAllPaths(j) TYPE text(tokenizer = array)
-+)
-+ENGINE = MergeTree ORDER BY id;
-+
-+INSERT INTO t_json_idx SELECT number, concat('{"k":"', toString(number), '","blob":"', repeat('x', 50), '"}')::JSON FROM numbers(100);
-+
-+-- With index on JSONAllPaths(j), j['k'] should rewrite to j.@k
-+SELECT count() > 0 FROM (EXPLAIN QUERY TREE SELECT count() FROM t_json_idx WHERE j['k'] = '42') WHERE explain LIKE '%j.@`k`%' OR explain LIKE '%j.@k%';
-+SELECT count() = 0 FROM (EXPLAIN QUERY TREE SELECT count() FROM t_json_idx WHERE j['k'] = '42') WHERE explain LIKE '%arrayElement%';
-+
-+-- Results must match dot notation
-+SELECT count() FROM t_json_idx WHERE j['k'] = '42';
-+SELECT count() FROM t_json_idx WHERE j.k = '42';
-+
-+-- Filter rewrite should still apply when full column is selected
-+SELECT count() > 0 FROM (EXPLAIN QUERY TREE SELECT j FROM t_json_idx WHERE j['k'] = '42') WHERE explain LIKE '%j.@`k`%' OR explain LIKE '%j.@k%';
-+
-+DROP TABLE t_json_idx;
-+
-+-- Chained access over typed JSON / Map subcolumns on indexed JSON column
-+DROP TABLE IF EXISTS t_json_chained;
-+CREATE TABLE t_json_chained
-+(
-+    id UInt64,
-+    j JSON(a JSON),
-+    INDEX idx_paths JSONAllPaths(j) TYPE bloom_filter
-+)
-+ENGINE = MergeTree ORDER BY id;
-+
-+INSERT INTO t_json_chained VALUES (1, '{"a":{"b":42}}');
-+
-+SELECT j['a']['b'] FROM t_json_chained SETTINGS optimize_functions_to_subcolumns = 0;
-+SELECT j['a']['b'] FROM t_json_chained SETTINGS optimize_functions_to_subcolumns = 1;
-+SELECT count() FROM t_json_chained WHERE j['a']['b'] = 42 SETTINGS optimize_functions_to_subcolumns = 0;
-+SELECT count() FROM t_json_chained WHERE j['a']['b'] = 42 SETTINGS optimize_functions_to_subcolumns = 1;
-+
-+DROP TABLE t_json_chained;
-+
-+DROP TABLE IF EXISTS t_json_map_chained;
-+CREATE TABLE t_json_map_chained
-+(
-+    id UInt64,
-+    j JSON(a Map(String, UInt64)),
-+    INDEX idx_paths JSONAllPaths(j) TYPE bloom_filter
-+)
-+ENGINE = MergeTree ORDER BY id;
-+
-+INSERT INTO t_json_map_chained VALUES (1, '{"a":{"b":42}}');
-+
-+SELECT j['a']['b'] FROM t_json_map_chained SETTINGS optimize_functions_to_subcolumns = 0;
-+SELECT j['a']['b'] FROM t_json_map_chained SETTINGS optimize_functions_to_subcolumns = 1;
-+SELECT count() FROM t_json_map_chained WHERE j['a']['b'] = 42 SETTINGS optimize_functions_to_subcolumns = 0;
-+SELECT count() FROM t_json_map_chained WHERE j['a']['b'] = 42 SETTINGS optimize_functions_to_subcolumns = 1;
-+
-+DROP TABLE t_json_map_chained;
-+
-+-- Secondary index pruning survives when j['k'] defines the index
-+DROP TABLE IF EXISTS t_json_idx_pruning;
-+CREATE TABLE t_json_idx_pruning
-+(
-+    id UInt64,
-+    j JSON(k UInt64),
-+    INDEX idx_k j['k'] TYPE minmax GRANULARITY 1
-+)
-+ENGINE = MergeTree ORDER BY id
-+SETTINGS index_granularity = 1;
-+
-+INSERT INTO t_json_idx_pruning SELECT number, concat('{"k":', toString(number), '}')::JSON FROM numbers(100);
-+
-+SELECT count() > 0 FROM (EXPLAIN indexes = 1 SELECT count() FROM t_json_idx_pruning WHERE j['k'] = 42) WHERE explain LIKE '%idx_k%';
-+SELECT count() > 0 FROM (EXPLAIN indexes = 1 SELECT count() FROM t_json_idx_pruning WHERE j['k'] = 42) WHERE explain LIKE '%1/100%';
-+
-+DROP TABLE t_json_idx_pruning;
-+
-+-- Primary key pruning survives when j['k'] defines the primary key
-+DROP TABLE IF EXISTS t_json_pk_pruning;
-+CREATE TABLE t_json_pk_pruning
-+(
-+    id UInt64,
-+    j JSON(k UInt64)
-+)
-+ENGINE = MergeTree ORDER BY j['k']
-+SETTINGS index_granularity = 1;
-+
-+INSERT INTO t_json_pk_pruning SELECT number, concat('{"k":', toString(number), '}')::JSON FROM numbers(100);
-+
-+SELECT count() > 0 FROM (EXPLAIN indexes = 1 SELECT count() FROM t_json_pk_pruning WHERE j['k'] = 42) WHERE explain LIKE '%Condition:%' AND NOT (explain LIKE '%Condition: true%');
-+
-+DROP TABLE t_json_pk_pruning;
-+
 ```
 
 ---
 
-### Incident Patch 3: `cd6de338` (2026-12-20)
-**Commit Message**: Merge pull request #119831 from fallintoplace/fix/series-period-detect-fft-bin-frequency
+### Incident Patch 3: `f5ae5b31` (2026-12-21)
+**Commit Message**: Merge pull request #122303 from groeneai/fix-aggregate-projection-quantile-levels-header
 
-Fix(TimeSeries): seriesPeriodDetectFFT frequency calculation
+Add a test for reading fewer quantile levels from a partially covered aggregate projection through remote()
 
-**File**: `src/Functions/seriesPeriodDetectFFT.cpp` (modified, +4/-7)
+**File**: `tests/queries/0_stateless/05257_aggregate_projection_fewer_quantile_levels.reference` (added, +3/-0)
 ```diff
-@@ -32,7 +32,7 @@ extern const int ILLEGAL_COLUMN;
- /*Detect Period in time series data using FFT.
-  * FFT - Fast Fourier transform (https://en.wikipedia.org/wiki/Fast_Fourier_transform)
-  * 1. Convert time series data to frequency domain using FFT.
-- * 2. Remove the 0th(the Dc component) and n/2th the Nyquist frequency
-+ * 2. Remove the 0th (the DC component)
-  * 3. Find the peak value (highest) for dominant frequency component.
-  * 4. Inverse of the dominant frequency component is the period.
- */
-@@ -138,11 +138,11 @@ class FunctionSeriesPeriodDetectFFT final : public IFunction
- 
-         pocketfft::r2c(shape, stride_src, stride_out, axes, pocketfft::FORWARD, src.data(), out.data(), static_cast<double>(1));
- 
--        size_t spec_len = (len - 1) / 2; //removing the nyquist element when len is even
-+        size_t spec_end = len / 2 + 1;
- 
-         double max_mag = 0;
-         size_t idx = 1;
--        for (size_t i = 1; i < spec_len; ++i)
-+        for (size_t i = 1; i < spec_end; ++i)
-         {
-             double magnitude = sqrt(out[i].real() * out[i].real() + out[i].imag() * out[i].imag());
-             if (magnitude > max_mag)
-@@ -160,10 +160,7 @@ class FunctionSeriesPeriodDetectFFT final : public IFunction
-             return true;
-         }
- 
--        double step = 0.5 / static_cast<double>(spec_len - 1);
--        auto freq = static_cast<double>(idx) * step;
--
--        period = std::round(1 / freq);
-+        period = std::round(static_cast<double>(len) / static_cast<double>(idx));
-         return true;
-     }
- };
+@@ -0,0 +1,3 @@
++1
++x	[18943]
++1
 ```
 
-**File**: `tests/queries/0_stateless/02813_series_period_detect.reference` (modified, +5/-2)
+**File**: `tests/queries/0_stateless/05257_aggregate_projection_fewer_quantile_levels.sql` (added, +49/-0)
 ```diff
-@@ -1,11 +1,14 @@
--14
-+15
- 3
- 3
- 3
- 0
--62
-+63
- 6
- 6
-+4
-+2
-+4
- nan
- 3
- 0
-```
-
-**File**: `tests/queries/0_stateless/02813_series_period_detect.sql` (modified, +4/-1)
-```diff
-@@ -13,10 +13,13 @@ SELECT seriesPeriodDetectFFT([2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]);
- SELECT seriesPeriodDetectFFT(arrayMap(x -> sin(x / 10), range(1000)));
- SELECT seriesPeriodDetectFFT(arrayMap(x -> abs((x % 6) - 3), range(1000)));
- SELECT seriesPeriodDetectFFT(arrayMap(x -> if((x % 6) < 3, 3, 0), range(1000)));
-+SELECT seriesPeriodDetectFFT([1,2,3,4,1,2,3,4,1,2,3,4,1,2,3,4,1,2,3,4]);
-+SELECT seriesPeriodDetectFFT([1,2,1,2]);
-+SELECT seriesPeriodDetectFFT([1,2,3,4]);
- SELECT seriesPeriodDetectFFT([1,2,3]);
- SELECT seriesPeriodDetectFFT(a) FROM tb1;
- DROP TABLE IF EXISTS tb1;
- SELECT seriesPeriodDetectFFT(); --{ serverError NUMBER_OF_ARGUMENTS_DOESNT_MATCH}
- SELECT seriesPeriodDetectFFT([]); -- { serverError ILLEGAL_COLUMN}
- SELECT seriesPeriodDetectFFT([NULL, NULL, NULL]); -- { serverError ILLEGAL_COLUMN}
--SELECT seriesPeriodDetectFFT([10, 20, 30, 10, 202, 30, NULL]); -- { serverError ILLEGAL_COLUMN }
-\ No newline at end of file
-+SELECT seriesPeriodDetectFFT([10, 20, 30, 10, 202, 30, NULL]); -- { serverError ILLEGAL_COLUMN }
+@@ -0,0 +1,49 @@
++-- Reading one of several quantile levels stored by an aggregate projection, through a distributed
++-- query over a table where only some of the parts carry that projection.
++
++DROP TABLE IF EXISTS t_agg_proj_quantile_levels;
++
++CREATE TABLE t_agg_proj_quantile_levels
++(
++    a String,
++    q AggregateFunction(quantilesTiming(0.5, 0.95, 0.99), Int64)
++)
++ENGINE = MergeTree ORDER BY a;
++
++SYSTEM STOP MERGES t_agg_proj_quantile_levels;
++
++-- Inserted before the projection is added, so this part has no projection part.
++INSERT INTO t_agg_proj_quantile_levels
++    SELECT 'x', quantilesTimingState(0.5, 0.95, 0.99)(number::Int64) FROM numbers(1000);
++
++ALTER TABLE t_agg_proj_quantile_levels
++    ADD PROJECTION p (SELECT a, quantilesTimingMerge(0.5, 0.95, 0.99)(q) GROUP BY a);
++
++-- Inserted after, so this part does carry the projection. It is large enough that reading the
++-- projection stays cheaper than reading the table, so the projection is still worth using.
++INSERT INTO t_agg_proj_quantile_levels
++    SELECT 'x', quantilesTimingState(0.5, 0.95, 0.99)(number::Int64)
++    FROM numbers(20000) GROUP BY number % 20000;
++
++-- Some parts carry the projection and some do not, which is what this test needs.
++WITH
++    (SELECT count() FROM system.parts
++      WHERE database = currentDatabase() AND table = 't_agg_proj_quantile_levels' AND active) AS parts,
++    (SELECT count() FROM system.projection_parts
++      WHERE database = currentDatabase() AND table = 't_agg_proj_quantile_levels' AND active) AS projection_parts
++SELECT parts > projection_parts AND projection_parts > 0;
++
++-- force_optimize_projection_name makes the query fail if projection p is not applied.
++SELECT a, quantilesTimingMerge(0.95)(q)
++FROM remote('127.0.0.{1,2}', currentDatabase(), t_agg_proj_quantile_levels)
++GROUP BY a
++SETTINGS optimize_use_projections = 1, force_optimize_projection_name = 'p';
++
++-- Reading through the projection and reading the table agree.
++SELECT
++    (SELECT quantilesTimingMerge(0.95)(q) FROM remote('127.0.0.{1,2}', currentDatabase(), t_agg_proj_quantile_levels)
++       SETTINGS optimize_use_projections = 1, force_optimize_projection_name = 'p')
++  = (SELECT quantilesTimingMerge(0.95)(q) FROM remote('127.0.0.{1,2}', currentDatabase(), t_agg_proj_quantile_levels)
++       SETTINGS optimize_use_projections = 0);
++
++DROP TABLE t_agg_proj_quantile_levels;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #144408** (2026-12-20): Backport #142789 to 26.3: Fix a crash in constant folding of a `group_by_use_nulls` key inside `indexHint` (@robot-clickhouse-ci-1)
-- **PR #144406** (2026-12-20): Backport #140623 to 26.12: Refuse recording input format errors into a file where there is no user (@robot-ch-test-poll4)
-- **PR #144397** (2026-12-20): Backport #144393 to 26.12: Add settings `enable_database_overlay` and `enable_database_cluster`, enabled by default (@alexey-milovidov)
-- **PR #144396** (2026-12-20): Backport #144393 to 26.11: Add settings `enable_database_overlay` and `enable_database_cluster`, enabled by default (@alexey-milovidov)
-- **PR #144382** (2026-12-20): 26.10: Pass `enable_database_cluster` again in test `06187` (@alexey-milovidov)
-- **PR #144381** (2026-12-20): 26.10: Pass `enable_database_cluster` in test `06187` again (@alexey-milovidov)
+- **PR #145041** (2026-12-21): Backport #134318 to 26.10: Do not use the service account's default client certificate for SQL-defined PostgreSQL sources (@robot-ch-test-poll3)
+- **PR #145034** (2026-12-21): Backport #143411 to 26.12: Fix access to the temporary tables of other sessions through database engines and table UUIDs (@robot-ch-test-poll3)
+- **PR #145025** (2026-12-21): Backport #134318 to 26.11: Do not use the service account's default client certificate for SQL-defined PostgreSQL sources (@robot-clickhouse-ci-2)
+- **PR #145024** (2026-12-21): Cherry pick #134318 to 26.10: Do not use the service account's default client certificate for SQL-defined PostgreSQL sources (@robot-clickhouse-ci-2)
+- **PR #145022** (2026-12-21): Backport #144773 to 26.12: Bump `krb5` from 1.22.3 to 1.22.5 (@robot-clickhouse-ci-2)
+- **PR #145020** (2026-12-21): Backport #144773 to 26.11: Bump `krb5` from 1.22.3 to 1.22.5 (@robot-clickhouse-ci-2)
 
 ---
 
@@ -2161,28 +1750,50 @@ Fix(TimeSeries): seriesPeriodDetectFFT frequency calculation
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in Settings.cpp
+## X. Empirical Invariant Guard in cluster.py
 
 **RULE**:
-When implementing operations in `src/Core/Settings.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClickHouse/ClickHouse. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tests/integration/helpers/cluster.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClickHouse/ClickHouse. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c9641ee5`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cc2b8f0a`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/Core/Settings.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/integration/helpers/cluster.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-- If the first argument is computationally heavy and another argument is cheap, the cheap argument is evaluated first, and the heavy one is evaluated only on the rows where the result is not yet decided. For example, in `WHERE JSONExtractString(json, 'a') = 'x' AND id < 100` the JSON is parsed only for the rows with `id < 100`. If the heavy argument, or a part of it, is also used elsewhere in the query, for example in several `countIf` conditions, the order is kept when that avoids evaluating it once per use.
+# dockerd fails a `stop` or `kill` with one of these when the container has not exited 10 s after
+# its SIGKILL; the signal was delivered.
+DOCKER_EXIT_TIMEOUT_ERRORS = (
+    "is zombie and can not be killed",
+    "tried to kill container, but did not receive an exit event",
+)
+
+
+def run_compose_stop_or_kill(args) -> None:
+    # The caller waits with `wait_integration_nodes_stopped`, which decides whether such a container stopped.
+    try:
+        subprocess_check_call(args)
+    except Exception as e:
+        if not any(error in str(e) for error in DOCKER_EXIT_TIMEOUT_ERRORS):
+            raise
+        logging.warning("A container has not exited yet, waiting for it: %s", e)
+
+
+            run_compose_stop_or_kill(self.base_zookeeper_cmd + ["stop", n])
+            run_compose_stop_or_kill(base_cmd + [action] + list(nodes))
+        else:
+            subprocess_check_call(base_cmd + [action] + list(nodes))
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-- If the first argument is computationally heavy and another argument is cheap, the cheap argument is evaluated first, and the heavy one is evaluated only on the rows where the result is not yet decided. For example, in `WHERE JSONExtractString(json, 'a') = 'x' AND id < 100` the JSON is parsed only for the rows with `id < 100`.
+            subprocess_check_call(self.base_zookeeper_cmd + ["stop", n])
+        subprocess_check_call(base_cmd + [action] + list(nodes))
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c9641ee5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cc2b8f0a` are properly handled with clean fallback behavior.

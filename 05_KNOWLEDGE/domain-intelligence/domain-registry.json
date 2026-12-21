@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-21T20:43:34.385Z",
+  "last_updated": "2026-12-21T20:57:08.257Z",
   "total_records": 4575,
   "domains": {
     "A": {
@@ -20225,8 +20225,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "8ec631c8cb0736023a47769aa8490d07bef065782150989e71ba33279d89d577",
-      "created_at": "2026-12-21T20:43:32.875Z"
+      "content_hash": "3d3f4f0bd1fa6b228fdedfb7a218c15687e5d22c5593cffa33d7711392855698",
+      "created_at": "2026-12-21T20:57:08.257Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -25497,8 +25497,8 @@
       "title": "Architecture Intelligence: clastix/kamaji Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clastix-kamaji-architecture-intelligence-clastix-kamaji-core-invariants.md",
       "repository": "clastix/kamaji",
-      "content_hash": "e3abd28524349f0968a7ed9977683d3f086ce8d9e39e3978c9aa5452e6f924a3",
-      "created_at": "2026-12-17T04:08:37.525Z"
+      "content_hash": "37d23a03988124664fad21a761d8931c2f8c1738387e2b7ecd2fc4d433997885",
+      "created_at": "2026-12-21T20:56:50.250Z"
     },
     "domain_intelligence-architecture-intelligence-clastix-kamaji-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-clastix-kamaji-learnings-core-invariants",
@@ -25506,8 +25506,8 @@
       "title": "Architecture Intelligence: clastix-kamaji-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clastix-kamaji-learnings-architecture-intelligence-clastix-kamaji-learnings-core.md",
       "repository": "clastix-kamaji-learnings",
-      "content_hash": "00a78f66d8a4d8eb1770b5c84f6b98b0e4a5f61e11dd4f7976aa00c2d13f75c7",
-      "created_at": "2026-12-17T04:08:50.264Z"
+      "content_hash": "3e638b00a15e9136fa7967e5832c87072e7fcc0eb71fa6c72e8e4e403709f670",
+      "created_at": "2026-12-21T20:57:01.771Z"
     },
     "domain_intelligence-architecture-intelligence-trinodb-trino-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-trinodb-trino-learnings-core-invariants",
@@ -43250,8 +43250,8 @@
       "title": "Architecture Intelligence: ClickHouse/ClickHouse Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clickhouse-clickhouse-architecture-intelligence-clickhouse-clickhouse-core-invar.md",
       "repository": "ClickHouse/ClickHouse",
-      "content_hash": "5b51178cf011189379503e2b94a2925ece5819954ef523122c00c5513a3c2fdb",
-      "created_at": "2026-12-20T13:11:41.489Z"
+      "content_hash": "086b1dd94f6028a039018c2c8e4975d652a4c5c88d515beeb8b5832fb90ab379",
+      "created_at": "2026-12-21T20:56:56.952Z"
     },
     "domain_intelligence-design-intelligence-zenbu-labs-terminal-browser-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-zenbu-labs-terminal-browser-core-invariants",
@@ -60911,8 +60911,8 @@
       "title": "Architecture Intelligence: clickhouse-clickhouse-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clickhouse-clickhouse-learnings-architecture-intelligence-clickhouse-clickhouse-.md",
       "repository": "clickhouse-clickhouse-learnings",
-      "content_hash": "1f7a211a1b0182b65ef7b564536d6750da3c8724dc1584e4be659cbc6ce19105",
-      "created_at": "2026-12-20T13:11:47.494Z"
+      "content_hash": "09b1a0f0e9035e606d79330e617e19de3662886f00687fc5298574b281b84338",
+      "created_at": "2026-12-21T20:57:04.195Z"
     },
     "DOM-D-78509536": {
       "record_id": "DOM-D-78509536",

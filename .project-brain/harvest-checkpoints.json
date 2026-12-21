@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-21T20:43:24.095Z",
+  "last_updated": "2026-12-21T20:56:55.926Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -6291,14 +6291,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-clastix-kamaji",
-      "content_hash": "b479e054e7bc50d10ed1fa1b8f6d686d599ea2748b64fece4f344a319abfc246",
-      "verified_at": "2026-12-17T04:08:36.843Z",
+      "content_hash": "c90d0bf0fa8fc1edfc645f574908c83324082f5067f61d0eef3d8dcccedc5402",
+      "verified_at": "2026-12-21T20:56:49.237Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T04:08:36.843Z"
+      "last_updated": "2026-12-21T20:56:49.237Z"
     },
     "gluesql/gluesql": {
       "repository": "gluesql/gluesql",
@@ -9231,14 +9231,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-clickhouse-clickhouse",
-      "content_hash": "7e4819c7878c2516f2ebd71d36b9923430a363c3226b3df441ab0f097670d722",
-      "verified_at": "2026-12-20T13:11:40.811Z",
+      "content_hash": "c947b10d34cdaf8bc7e4c53eecdc00294212646452f5a11cc3f7b8a2ae7e1bde",
+      "verified_at": "2026-12-21T20:56:55.925Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T13:11:40.811Z"
+      "last_updated": "2026-12-21T20:56:55.925Z"
     },
     "dockview/dockview": {
       "repository": "dockview/dockview",

@@ -20866,3 +20866,5 @@ Every entry in this ledger must capture:
 | `learn-github-dragonflydb-dragonfly` | `https://github.com/dragonflydb/dragonfly` | `b2d19d8d` | Multi-dimensional audit evidence | 2026-12-21T20:30:36.535Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `e5601f4f` | Multi-dimensional audit evidence | 2026-12-21T20:30:39.734Z |
 | `learn-github-duckdb-duckdb` | `https://github.com/duckdb/duckdb` | `1855fd57` | Multi-dimensional audit evidence | 2026-12-21T20:43:24.086Z |
+| `learn-github-clastix-kamaji` | `https://github.com/clastix/kamaji` | `1991417a` | Multi-dimensional audit evidence | 2026-12-21T20:56:49.226Z |
+| `learn-github-clickhouse-clickhouse` | `https://github.com/ClickHouse/ClickHouse` | `2e70484d` | Multi-dimensional audit evidence | 2026-12-21T20:56:55.913Z |

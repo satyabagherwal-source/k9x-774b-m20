@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261219-XZY9",
-    "timestamp": "2026-12-19T07:12:37.953Z",
-    "repository": "apache/arrow",
-    "learningId": "learn-github-apache-arrow",
-    "contentHash": "e45952a7c793d73bb909f3d2a8c6771e1c9af612bf75a550aef5891978201d00",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261219-Y9MO",
-    "timestamp": "2026-12-19T07:12:50.496Z",
-    "repository": "apache/pinot",
-    "learningId": "learn-github-apache-pinot",
-    "contentHash": "090d7239f7656f3f472b335cc6ec838b9ddb6fdb0ca1d264b77900f101bed58f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261219-DS78",
     "timestamp": "2026-12-19T07:24:54.404Z",
     "repository": "timm/mobilenetv3_small_100.lamb_in1k",
@@ -7490,6 +7460,36 @@
     "repository": "duckdb/duckdb",
     "learningId": "learn-github-duckdb-duckdb",
     "contentHash": "a9093320f1d00a5cfb377ef2a6f834ccc2aff2f582dbb573b6016ff4797b0645",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-9M4I",
+    "timestamp": "2026-12-21T20:56:49.218Z",
+    "repository": "clastix/kamaji",
+    "learningId": "learn-github-clastix-kamaji",
+    "contentHash": "c90d0bf0fa8fc1edfc645f574908c83324082f5067f61d0eef3d8dcccedc5402",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-9RAB",
+    "timestamp": "2026-12-21T20:56:55.907Z",
+    "repository": "ClickHouse/ClickHouse",
+    "learningId": "learn-github-clickhouse-clickhouse",
+    "contentHash": "c947b10d34cdaf8bc7e4c53eecdc00294212646452f5a11cc3f7b8a2ae7e1bde",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

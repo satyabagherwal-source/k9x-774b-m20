@@ -4113,10 +4113,10 @@
     "repository": "clastix/kamaji",
     "platform": "github",
     "sourceUrl": "https://github.com/clastix/kamaji",
-    "sourceVersion": "d0c56578",
+    "sourceVersion": "1991417a",
     "license": "Apache-2.0",
-    "contentHash": "b479e054e7bc50d10ed1fa1b8f6d686d599ea2748b64fece4f344a319abfc246",
-    "lastHarvestedAt": "2026-12-17T04:08:36.834Z",
+    "contentHash": "c90d0bf0fa8fc1edfc645f574908c83324082f5067f61d0eef3d8dcccedc5402",
+    "lastHarvestedAt": "2026-12-21T20:56:49.226Z",
     "learningId": "learn-github-clastix-kamaji"
   },
   "gluesql-gluesql": {
@@ -6073,10 +6073,10 @@
     "repository": "ClickHouse/ClickHouse",
     "platform": "github",
     "sourceUrl": "https://github.com/ClickHouse/ClickHouse",
-    "sourceVersion": "8c91b92d",
+    "sourceVersion": "2e70484d",
     "license": "Apache-2.0",
-    "contentHash": "7e4819c7878c2516f2ebd71d36b9923430a363c3226b3df441ab0f097670d722",
-    "lastHarvestedAt": "2026-12-20T13:11:40.803Z",
+    "contentHash": "c947b10d34cdaf8bc7e4c53eecdc00294212646452f5a11cc3f7b8a2ae7e1bde",
+    "lastHarvestedAt": "2026-12-21T20:56:55.913Z",
     "learningId": "learn-github-clickhouse-clickhouse"
   },
   "dockview-dockview": {

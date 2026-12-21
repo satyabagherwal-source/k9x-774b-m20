@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T20:43:24.092Z",
-  "total_cycles_completed": 19562,
-  "total_learnings_persisted": 19562,
-  "total_rules_promoted": 16577,
+  "last_updated": "2026-12-21T20:56:55.921Z",
+  "total_cycles_completed": 19564,
+  "total_learnings_persisted": 19564,
+  "total_rules_promoted": 16579,
   "history": [
-    {
-      "timestamp": "2026-12-20T18:00:09.797Z",
-      "repository": "pulumi/pulumi",
-      "learningId": "learn-github-pulumi-pulumi",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-20T18:12:06.609Z",
-      "repository": "restatedev/restate",
-      "learningId": "learn-github-restatedev-restate",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-20T18:24:21.586Z",
       "repository": "chen9965/shift",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-21T20:43:24.092Z",
       "repository": "duckdb/duckdb",
       "learningId": "learn-github-duckdb-duckdb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T20:56:49.233Z",
+      "repository": "clastix/kamaji",
+      "learningId": "learn-github-clastix-kamaji",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T20:56:55.921Z",
+      "repository": "ClickHouse/ClickHouse",
+      "learningId": "learn-github-clickhouse-clickhouse",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

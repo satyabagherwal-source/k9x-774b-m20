@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-21T20:43:27.914Z",
-    "lastVerified": "2026-12-21T20:43:27.914Z",
+    "lastChecked": "2026-12-21T20:57:00.365Z",
+    "lastVerified": "2026-12-21T20:57:00.365Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -336,8 +336,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-21T19:58:07.095Z",
-    "lastVerified": "2026-12-21T19:58:07.095Z",
+    "lastChecked": "2026-12-21T20:56:50.216Z",
+    "lastVerified": "2026-12-21T20:56:50.216Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1735,9 +1735,9 @@
   "nexus-xyz-nexus-zkvm": {
     "name": "nexus-zkvm",
     "officialUrl": "https://github.com/nexus-xyz/nexus-zkvm",
-    "lastChecked": "2026-12-21T13:58:24.791Z",
+    "lastChecked": "2026-12-21T20:56:45.071Z",
     "revisionIdentifier": "f2ad1265",
-    "lastVerified": "2026-12-21T13:58:24.791Z"
+    "lastVerified": "2026-12-21T20:56:45.071Z"
   },
   "memvid-memvid": {
     "name": "memvid",
@@ -3961,8 +3961,8 @@
     "officialUrl": "https://github.com/timvisee/ffsend",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-20T03:56:11.314Z",
-    "lastVerified": "2026-12-20T03:56:11.314Z",
+    "lastChecked": "2026-12-21T20:56:34.980Z",
+    "lastVerified": "2026-12-21T20:56:34.980Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-timvisee-ffsend",
@@ -4694,22 +4694,21 @@
     "revisionIdentifier": "9c70dd03"
   },
   "clastix-kamaji": {
-    "name": "kamaji",
+    "name": "clastix/kamaji",
     "officialUrl": "https://github.com/clastix/kamaji",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-20T16:30:43.159Z",
-    "lastVerified": "2026-12-20T16:30:43.159Z",
+    "lastChecked": "2026-12-21T20:56:46.759Z",
+    "lastVerified": "2026-12-21T20:56:46.759Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-clastix-kamaji",
-    "contentHash": "b479e054e7bc50d10ed1fa1b8f6d686d599ea2748b64fece4f344a319abfc246",
+    "contentHash": "c90d0bf0fa8fc1edfc645f574908c83324082f5067f61d0eef3d8dcccedc5402",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "d0c56578"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "typedb-typedb": {
     "name": "typedb",
@@ -7349,14 +7348,14 @@
     "officialUrl": "https://github.com/ClickHouse/ClickHouse",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-20T13:11:39.360Z",
-    "lastVerified": "2026-12-20T13:11:39.360Z",
+    "lastChecked": "2026-12-21T20:56:53.854Z",
+    "lastVerified": "2026-12-21T20:56:53.854Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-clickhouse-clickhouse",
-    "contentHash": "7e4819c7878c2516f2ebd71d36b9923430a363c3226b3df441ab0f097670d722",
+    "contentHash": "c947b10d34cdaf8bc7e4c53eecdc00294212646452f5a11cc3f7b8a2ae7e1bde",
     "promotedRulesCount": 1,
-    "recentFixesCount": 16,
+    "recentFixesCount": 7,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -10077,9 +10076,9 @@
   "sayaka-sh-spmp": {
     "name": "spmp",
     "officialUrl": "https://github.com/sayaka-sh/spmp",
-    "lastChecked": "2026-12-18T08:00:22.587Z",
+    "lastChecked": "2026-12-21T20:56:39.956Z",
     "revisionIdentifier": "2fb03e84",
-    "lastVerified": "2026-12-18T08:00:22.587Z"
+    "lastVerified": "2026-12-21T20:56:39.956Z"
   },
   "ilamaaa-hreflang-checker": {
     "name": "hreflang-checker",
@@ -12167,9 +12166,9 @@
   "avajs-ava": {
     "name": "ava",
     "officialUrl": "https://github.com/avajs/ava",
-    "lastChecked": "2026-12-16T01:02:53.064Z",
+    "lastChecked": "2026-12-21T20:56:37.484Z",
     "revisionIdentifier": "9ea5e5e1",
-    "lastVerified": "2026-12-16T01:02:53.064Z"
+    "lastVerified": "2026-12-21T20:56:37.484Z"
   },
   "callstack-react-native-builder-bob": {
     "name": "callstack/react-native-builder-bob",
