@@ -9283,10 +9283,10 @@
     "repository": "ArchiveBox/ArchiveBox",
     "platform": "github",
     "sourceUrl": "https://github.com/ArchiveBox/ArchiveBox",
-    "sourceVersion": "8ca05db7",
+    "sourceVersion": "f354d254",
     "license": "MIT",
-    "contentHash": "4542b6996fcb6ebb6eb9ff915c2263e0ad5e5e308b6687a18fc55651ab29ed83",
-    "lastHarvestedAt": "2026-12-15T10:59:19.066Z",
+    "contentHash": "b6090a8ef78e0106c1344340cba27f1e63d9ad603686775128cfe4597ca60992",
+    "lastHarvestedAt": "2026-12-21T05:15:41.316Z",
     "learningId": "learn-github-archivebox-archivebox"
   },
   "buriy-python-readability": {
@@ -13233,10 +13233,10 @@
     "repository": "EL4CTEO/fast-anything",
     "platform": "github",
     "sourceUrl": "https://github.com/EL4CTEO/fast-anything",
-    "sourceVersion": "54f0e8df",
+    "sourceVersion": "632f1fbc",
     "license": "Apache-2.0",
-    "contentHash": "53133a6091e0d1d1600490e74df3cbf3b3f81a24d5f154b640b3209a36cea893",
-    "lastHarvestedAt": "2026-12-19T12:15:49.158Z",
+    "contentHash": "5f682673ed36ec97ecf4d0c89d049fc56b4aef247bff537d5ad2a8fa0417a3bd",
+    "lastHarvestedAt": "2026-12-21T05:15:37.714Z",
     "learningId": "learn-github-el4cteo-fast-anything"
   },
   "daveebbelaar-bama": {

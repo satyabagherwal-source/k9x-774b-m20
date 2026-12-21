@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-AXV4",
-    "timestamp": "2026-12-18T22:02:49.456Z",
-    "repository": "XingChen-AGI/TeleOCR",
-    "learningId": "learn-huggingface-xingchen-agi-teleocr",
-    "contentHash": "fd6754cd0b516f072c6c46b42be3b9c016b1f4b3e683e85923e9caaa51c459b9",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-B5RU",
-    "timestamp": "2026-12-18T22:02:59.706Z",
-    "repository": "projectcontour/contour",
-    "learningId": "learn-github-projectcontour-contour",
-    "contentHash": "48e0052de8b2e24794e8d4964e0cd3c1ea39b7544534dd7bd01a7fb5bd734f41",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-BAPZ",
     "timestamp": "2026-12-18T22:03:06.119Z",
     "repository": "Bitterbot-AI/bitterbot-desktop",
@@ -7490,6 +7460,36 @@
     "repository": "matrixorigin/matrixone",
     "learningId": "learn-github-matrixorigin-matrixone",
     "contentHash": "238a59e8179c7062a2fa59a3e17321e51d6e42ba67b3bbd5692b47860d9f3191",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-N8FF",
+    "timestamp": "2026-12-21T05:15:37.707Z",
+    "repository": "EL4CTEO/fast-anything",
+    "learningId": "learn-github-el4cteo-fast-anything",
+    "contentHash": "5f682673ed36ec97ecf4d0c89d049fc56b4aef247bff537d5ad2a8fa0417a3bd",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-NB7H",
+    "timestamp": "2026-12-21T05:15:41.309Z",
+    "repository": "ArchiveBox/ArchiveBox",
+    "learningId": "learn-github-archivebox-archivebox",
+    "contentHash": "b6090a8ef78e0106c1344340cba27f1e63d9ad603686775128cfe4597ca60992",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

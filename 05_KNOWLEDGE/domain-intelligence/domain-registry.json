@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-21T04:59:11.295Z",
-  "total_records": 4548,
+  "last_updated": "2026-12-21T05:15:52.352Z",
+  "total_records": 4550,
   "domains": {
     "A": {
-      "total": 53,
+      "total": 55,
       "record_ids": [
         "DOM-A-DD59FA01",
         "domain_intelligence-human-need-intelligence-foreactlabs-openexecutive-core-invariants",
@@ -59,7 +59,9 @@
         "domain_intelligence-human-need-intelligence-mariadb-server-core-invariants",
         "domain_intelligence-human-need-intelligence-mariadb-server-learnings-core-invariants",
         "domain_intelligence-human-need-intelligence-mattermost-mattermost-core-invariants",
-        "domain_intelligence-human-need-intelligence-mattermost-mattermost-learnings-core-invariants"
+        "domain_intelligence-human-need-intelligence-mattermost-mattermost-learnings-core-invariants",
+        "domain_intelligence-human-need-intelligence-archivebox-archivebox-core-invariants",
+        "domain_intelligence-human-need-intelligence-archivebox-archivebox-learnings-core-invariants"
       ]
     },
     "B": {
@@ -55734,8 +55736,8 @@
       "title": "Technical Construction Intelligence: EL4CTEO/fast-anything Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-el4cteo-fast-anything-technical-construction-intelligence-el4cteo-fast-anything-.md",
       "repository": "EL4CTEO/fast-anything",
-      "content_hash": "df983641dd4d2c38d39d6393d145c7c44e902f309bc33a9ddadaed9b4cf1a9d0",
-      "created_at": "2026-12-19T12:15:50.152Z"
+      "content_hash": "9585683f972cf948d6f6fee2a91146f2b79935403e5740f4152fafc0c3bc6aba",
+      "created_at": "2026-12-21T05:15:38.744Z"
     },
     "domain_intelligence-technical-construction-intelligence-el4cteo-fast-anything-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-el4cteo-fast-anything-learnings-core-invaria",
@@ -55743,8 +55745,8 @@
       "title": "Technical Construction Intelligence: el4cteo-fast-anything-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-el4cteo-fast-anything-learnings-technical-construction-intelligence-el4cteo-fast.md",
       "repository": "el4cteo-fast-anything-learnings",
-      "content_hash": "f739f28fcc8cc7c854cfc3666083fb9cc654d02c533bce74d6d39036cd1ceec9",
-      "created_at": "2026-12-19T12:16:42.477Z"
+      "content_hash": "09a6f6f69d002e449b65947e22d13348057d7a9d7c263fb163c0b7e452df4fd5",
+      "created_at": "2026-12-21T05:15:47.100Z"
     },
     "domain_intelligence-technical-construction-intelligence-librechat-ai-librechat-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-librechat-ai-librechat-core-invariants",
@@ -80955,8 +80957,8 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-op-studio-learnings-technical-construction-intelligence-zseven-w-op-stu.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "8d39ceb01ae1860b7e0295af64db9458b8b3ac7dbe1ed078a9d67a42e7f9a9fc",
-      "created_at": "2026-12-21T03:38:57.027Z"
+      "content_hash": "70c590c08fd8442c37ccaad2b766058d4f9bab7b157b893b04034f02d194970a",
+      "created_at": "2026-12-21T05:15:52.352Z"
     },
     "DOM-L-5596FB09": {
       "record_id": "DOM-L-5596FB09",
@@ -81965,6 +81967,24 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-21T04:46:03.575Z"
+    },
+    "domain_intelligence-human-need-intelligence-archivebox-archivebox-core-invariants": {
+      "record_id": "domain_intelligence-human-need-intelligence-archivebox-archivebox-core-invariants",
+      "domain_letter": "A",
+      "title": "Human & Need Intelligence: ArchiveBox/ArchiveBox Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-archivebox-archivebox-human-need-intelligence-archivebox-archivebox-core-invaria.md",
+      "repository": "ArchiveBox/ArchiveBox",
+      "content_hash": "350b8c9a662967b22e4e3efee0c74f5543230ef8c7ac3fb2be1756f8cf25cb72",
+      "created_at": "2026-12-21T05:15:42.293Z"
+    },
+    "domain_intelligence-human-need-intelligence-archivebox-archivebox-learnings-core-invariants": {
+      "record_id": "domain_intelligence-human-need-intelligence-archivebox-archivebox-learnings-core-invariants",
+      "domain_letter": "A",
+      "title": "Human & Need Intelligence: archivebox-archivebox-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-archivebox-archivebox-learnings-human-need-intelligence-archivebox-archivebox-le.md",
+      "repository": "archivebox-archivebox-learnings",
+      "content_hash": "42548fe9149eb4f58c637152546504f47db61b554d4b7e71ebf272672698f320",
+      "created_at": "2026-12-21T05:15:49.570Z"
     }
   }
 }

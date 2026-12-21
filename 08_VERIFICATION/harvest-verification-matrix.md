@@ -20694,3 +20694,5 @@
 | `CYCLE-20261221-1K56` | `2026-12-21T04:58:46.458Z` | `apache/maka` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15221` | Yes (`104ebf30...`) |
 | `CYCLE-20261221-1LLQ` | `2026-12-21T04:58:48.350Z` | `webrecorder/browsertrix-crawler` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15222` | Yes (`95ec3be8...`) |
 | `CYCLE-20261221-1TZR` | `2026-12-21T04:58:59.223Z` | `matrixorigin/matrixone` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15223` | Yes (`238a59e8...`) |
+| `CYCLE-20261221-N8FF` | `2026-12-21T05:15:37.707Z` | `EL4CTEO/fast-anything` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15224` | Yes (`5f682673...`) |
+| `CYCLE-20261221-NB7H` | `2026-12-21T05:15:41.309Z` | `ArchiveBox/ArchiveBox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15225` | Yes (`b6090a8e...`) |

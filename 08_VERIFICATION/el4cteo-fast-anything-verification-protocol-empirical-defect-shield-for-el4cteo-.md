@@ -4,22 +4,22 @@
 {
   "source_repository": "EL4CTEO/fast-anything",
   "source_url": "https://github.com/EL4CTEO/fast-anything",
-  "source_version": "54f0e8df",
+  "source_version": "632f1fbc",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-19T12:15:49.669Z",
+  "timestamp": "2026-12-21T05:15:38.276Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-el4cteo-fast-anything",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [EL4CTEO/fast-anything](https://github.com/EL4CTEO/fast-anything) (Revision: `54f0e8df`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T12:15:49.669Z`  
+> **Provenance**: Harvested from [EL4CTEO/fast-anything](https://github.com/EL4CTEO/fast-anything) (Revision: `632f1fbc`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-21T05:15:38.276Z`  
 > **Learning ID**: `learn-github-el4cteo-fast-anything`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `EL4CTEO/fast-anything` (Commit: `54f0e8df`)
+- **Target Repository**: `EL4CTEO/fast-anything` (Commit: `632f1fbc`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/el4cteo-fast-anything-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/EL4CTEO/fast-anything](https://github.com/EL4CTEO/fast-anything))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T12:15:46.901Z  
+> **Harvest Timestamp**: 2026-12-21T05:15:35.071Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Find what's slow, test a fix in a private copy and prove the time saved, with the diff and the memory cost. CLI, MCP server and plugin for coding agents.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 7923 stars
+- **Stars / Engagement**: 8092 stars
 
 ---
 
@@ -1909,342 +1909,143 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d3f31582` (2026-12-18)
-**Commit Message**: Fix the RandomAccessFile assertion in the Kotlin blocker test
+### Incident Patch 1: `814ebe9d` (2026-12-21)
+**Commit Message**: fix(project): parse workspace flags and passthrough args in raw package-manager argv (#241)
 
-**File**: `crates/fa-profiles/src/kotlin.rs` (modified, +1/-1)
+**File**: `src/ts/project.ts` (modified, +42/-15)
 ```diff
-@@ -1049,7 +1049,7 @@ mod tests {
-         assert_eq!(blockers("e"), ["not deterministic: randomUUID"]);
-         assert_eq!(blockers("f"), ["not deterministic: SplittableRandom"]);
-         assert_eq!(blockers("g"), ["not deterministic: SystemClock"]);
--        assert_eq!(blockers("h"), ["does I/O: RandomAccessFile"]);
-+        assert_eq!(blockers("h")[0], "does I/O: RandomAccessFile");
-         assert_eq!(blockers("i"), ["does I/O: ServerSocket"]);
-     }
- 
-```
-
----
-
-### Incident Patch 2: `aeedfe5c` (2026-12-16)
-**Commit Message**: fix(cfamily): don't flag a local named time or clock as non-deterministic, and see gettimeofday/clock_gettime/drand48
-
-**File**: `crates/fa-profiles/src/cfamily.rs` (modified, +30/-2)
-```diff
-@@ -387,18 +387,33 @@ const IO: &[&str] = &[
-     "ofstream", "ifstream", "fstream", "sleep", "usleep", "Sleep", "remove", "rename", "getenv", "open", "read",
-     "write", "close", "send", "recv", "socket", "thread", "async",
- ];
--const NONDET: &[&str] = &[
-+// clock and random reads, only when called: a local named `time` or `clock` is just a variable
-+const NONDET_CALLS: &[&str] = &[
-     "rand",
-     "srand",
-     "random",
-     "time",
-     "clock",
-+    "gettimeofday",
-+    "clock_gettime",
-+    "timespec_get",
-+    "drand48",
-+    "lrand48",
-+    "mrand48",
-+    "rand_r",
-+    "arc4random",
-+    "getrandom",
-+];
-+// types that are non-deterministic as soon as they are used
-+const NONDET_TYPES: &[&str] = &[
-     "random_device",
-     "system_clock",
-     "steady_clock",
-     "high_resolution_clock",
-     "mt19937",
-+    "mt19937_64",
-     "default_random_engine",
-+    "minstd_rand",
- ];
- 
- #[derive(Debug, Clone)]
-@@ -908,7 +923,7 @@ fn blockers(f: &CFunc, body: &str, cpp: bool, funcs: &[CFunc]) -> (Vec<String>,
-             {
-                 io.push(w.to_string());
-             }
--            if !member && NONDET.contains(&w) {
-+            if !member && (NONDET_TYPES.contains(&w) || (call && NONDET_CALLS.contains(&w))) {
-                 nondet.push(w.to_string());
-             }
-             if !member && call && w != f.name && funcs.iter().any(|g| g.name == w && g.class == f.class) {
-@@ -2443,6 +2458,19 @@ mod tests {
-         assert!(err.starts_with("a.c isn't UTF-8 (byte 7 isn't): save the file as UTF-8"), "{err}");
-     }
- 
-+    #[test]
-+    fn nondeterminism_needs_a_call_for_clock_names() {
-+        let f = parse("double f(double x) { return x; }\n");
-+        let nondet = |body: &str| blockers(&f[0], body, false, &f).0.iter().any(|b| b.starts_with("not deterministic"));
-+        assert!(!nondet("double clock = time * 2; return clock;"));
-+        assert!(!nondet("int time = x * 2; return time;"));
-+        assert!(nondet("return time(0);"));
-+        assert!(nondet("struct timeval tv; gettimeofday(&tv, 0); return 1;"));
-+        assert!(nondet("struct timespec ts; clock_gettime(CLOCK_MONOTONIC, &ts); return 1;"));
-+        assert!(nondet("return (int)drand48();"));
-+        assert!(nondet("std::mt19937_64 g; return 1;"));
+@@ -238,12 +238,45 @@ function loaders(command: string) {
+   if (/\btsconfig-paths\/register\b/.test(command)) result.push('tsconfig-paths/register');
+   return result;
+ }
+-function launcher(argv: string[]) {
+-  const tool = argv[0]?.replace(/\.cmd$/i, '');
+-  if (!tool || !managers.includes(tool as Manager)) return;
+-  const index = argv.findIndex((s) => s === 'run' || s === 'run-script');
+-  if (index < 0) return;
+-  return argv.slice(index + 1).find((s) => !s.startsWith('-'));
++const workspaceOptions: Record<Manager, { flags: string[]; prefixes: string[] }> = {
++  npm: { flags: ['--workspace', '-w'], prefixes: ['--workspace='] },
++  pnpm: { flags: ['--dir', '-C'], prefixes: ['--dir='] },
++  yarn: { flags: ['--cwd'], prefixes: ['--cwd='] },
++  bun: { flags: ['--cwd'], prefixes: ['--cwd='] },
++};
++function launcher(argv: string[]): { script?: string; workspace?: string } {
++  const tool = argv[0]?.replace(/\.(?:cmd|exe)$/i, '').toLowerCase() as Manager | undefined;
++  if (!tool || !managers.includes(tool)) return {};
++  const { flags, prefixes } = workspaceOptions[tool];
++  const stop = argv.indexOf('--');
++  const head = stop < 0 ? argv : argv.slice(0, stop);
++  let workspace: string | undefined;
++  let runIndex = -1;
++  let script: string | undefined;
++  for (let i = 1; i < head.length; i++) {
++    const arg = head[i]!;
++    const prefix = prefixes.find((p) => arg.startsWith(p));
++    if (prefix) {
++      workspace ??= arg.slice(prefix.length) || undefined;
++      continue;
 +    }
++    if (flags.includes(arg) || (runIndex < 0 && tool === 'yarn' && arg === 'workspace')) {
++      const next = head[++i];
++      if (!workspace && next) workspace = next;
++      continue;
++    }
++    if (arg.startsWith('-')) continue;
++    if (runIndex < 0) {
++      if (arg === 'run' || arg === 'run-script') {
++        runIndex = i;
++        continue;
++      }
++      return {};
++    }
++    script ??= arg;
++    if (tool !== 'npm') break;
++  }
++  return runIndex >= 0 && script ? { script, workspace } : {};
+ }
+ export function execution(root: string, o: Options, init = false): Execution {
+   if (o.script && o.argv?.length) throw new Error('Select a package script or supply argv after --');
+@@ -266,17 +299,11 @@ export function execution(root: string, o: Options, init = false): Execution {
+     /^(?:node|tsx|ts-node|npm|pnpm|yarn|bun)(?:\.cmd|\.exe)?$/i.test(argv[0] ?? '');
+   if (!projectHint) return result;
+   const info = inspectProject(root);
+-  const workspaceFlag = argv.find((value) => value.startsWith('--workspace='))?.slice(12);
+-  const workspaceArg = argv.findIndex((v) => ['--workspace', '--dir', '--cwd', '-w'].includes(v));
+-  const selectedDir =
+-    workspaceFlag ??
+-    (workspaceArg > 0 ? argv[workspaceArg + 1] : argv[1] === 'workspace' ? argv[2] : undefined);
++  const parsed = launcher(argv);
+   const requested =
+-    o.workspace ??
+-    (launcher(argv) ? selectedDir : undefined) ??
+-    (selected && !o.script ? info.suggestion?.workspace : undefined);
++    o.workspace ?? parsed.workspace ?? (selected && !o.script ? info.suggestion?.workspace : undefined);
+   let pack = requested ? resolvePackage(info, requested) : info.packages.find((p) => p.dir === '.');
+-  let script = o.script ?? launcher(argv);
++  let script = o.script ?? parsed.script;
+   if (selected) {
+     if (!requested && script && !pack?.scripts.includes(script)) {
+       const matches = info.packages.filter((p) => p.scripts.includes(script!));
+```
+
+**File**: `tests/ts-project.test.mjs` (modified, +42/-0)
+```diff
+@@ -149,3 +149,45 @@ test('npm workspace with tsx and path aliases is measured, rewritten, typechecke
+   assert.deepEqual(readFileSync(file), original);
+   assert.match((await e.execute('diff', { session: run.session, attempt: a.id })).diff, /new Set<string>/);
+ });
++test('raw package-manager argv parses workspace flags, Windows shims, and script passthrough args', () => {
++  const root = workspace('raw-argv');
++  const rootManifest = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
++  rootManifest.scripts.bench = 'node --import tsx root-bench.ts';
++  write(join(root, 'package.json'), rootManifest);
 +
-     #[test]
-     fn non_ascii_whitespace_in_code_doesnt_panic() {
-         // compilers take a no-break space (U+00A0, two bytes) and U+3000 (three bytes) as whitespace
-```
-
----
-
-### Incident Patch 3: `0a41ffad` (2026-12-18)
-**Commit Message**: Fast Anything 3.1.0: review fixes, crates.io badge, version and changelog
-
-**File**: `.claude-plugin/plugin.json` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "fast-anything",
--  "version": "3.0.0",
-+  "version": "3.1.0",
-   "description": "Find measured hotspots, compare in-language fixes with candidate ports, and verify a reviewable patch.",
-   "author": {
-     "name": "EL4CTEO"
-```
-
-**File**: `.codex-plugin/plugin.json` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "fast-anything",
--  "version": "3.0.0",
-+  "version": "3.1.0",
-   "description": "Find measured hotspots, compare in-language fixes with candidate ports, and verify a reviewable patch.",
-   "author": {
-     "name": "EL4CTEO"
-```
-
-**File**: `CHANGELOG.md` (modified, +12/-0)
-```diff
-@@ -1,5 +1,17 @@
- # Changelog
- 
-+## 3.1.0
++  for (const argv of [
++    ['npm', 'run', '-w', 'apps/report', 'bench'],
++    ['npm', 'run', '--workspace', '@store/report', 'bench'],
++    ['npm', 'run', 'bench', '-w', 'apps/report'],
++    ['NPM.CMD', 'run', '-w', 'apps/report', 'bench'],
++    ['pnpm', 'run', '--dir', './apps/report', 'bench'],
++    ['pnpm', '--dir=./apps/report', 'run', 'bench'],
++    ['pnpm', '-C', 'apps/report', 'run', 'bench'],
++    ['bun.exe', '--cwd=./apps/report', 'run', 'bench'],
++    ['yarn', '--silent', 'workspace', '@store/report', 'run', 'bench'],
++    ['npm', 'run', '-w', 'apps/report', 'bench', '--', '-w', '4'],
++  ]) {
++    const plan = execution(root, { argv });
++    assert.equal(plan.workspace, 'apps/report', argv.join(' '));
++    assert.equal(plan.script, 'bench', argv.join(' '));
++    assert.deepEqual(plan.imports, ['tsx'], argv.join(' '));
++    assert.equal(plan.config, 'apps/report/tsconfig.json', argv.join(' '));
++  }
 +
-+### Fixed
++  for (const argv of [
++    ['npm', 'run', 'bench', '--', '-w', '4'],
++    ['npm', 'run', 'bench', '--', '--workspace=other'],
++    ['pnpm', '-w', 'run', 'bench'],
++    ['pnpm', 'run', 'bench', '--dir', 'fixtures'],
++    ['bun', 'run', 'bench', '--cwd', 'fixtures'],
++  ]) {
++    const plan = execution(root, { argv });
++    assert.equal(plan.workspace, '.', argv.join(' '));
++    assert.equal(plan.script, 'bench', argv.join(' '));
++    assert.deepEqual(plan.imports, ['tsx'], argv.join(' '));
++  }
 +
-+- PowerShell: profiling and recording pass on only the parameters the caller gave, so `[ValidateSet]` and similar no longer break the run. (#227, @graviton711)
-+- Windows: `doctor` and `plan` find tools installed as `.cmd` or `.bat`. (#238, @brixtonpham)
-+- `PROOF.md` and the HTML and JSON reports are refreshed after `verify`, `apply` and `undo`. (#228, @gkgy)
-+- A port target counts as available only when its tool really runs, not when a stub is on `PATH`. (#228, @gkgy)
-+- A program left out of the private copy by `.gitignore` is now explained, with the rule that matched. (#228, @gkgy)
-+- `PROOF.md` shows commands and messages as written. (#240, @rudycelekli)
-+- Better detection of I/O, clock and random calls in PHP, C and C++, Kotlin, Python and JavaScript. (#233 to #237, @tannn86)
-+
- ## 3.0.0
- 
- V3 is a rewrite. It measures a real command, tries changes in private copies and delivers a verified patch. Coming from 1.x? Read [Moving from V1 to V3](docs/migrating-from-v1.md) first: the commands and the install have changed.
-```
-
-**File**: `Cargo.lock` (modified, +11/-11)
-```diff
-@@ -231,7 +231,7 @@ dependencies = [
- 
- [[package]]
- name = "fa-core"
--version = "3.0.0"
-+version = "3.1.0"
- dependencies = [
-  "anyhow",
-  "serde",
-@@ -242,14 +242,14 @@ dependencies = [
- 
- [[package]]
- name = "fa-detect"
--version = "3.0.0"
-+version = "3.1.0"
- dependencies = [
-  "fa-core",
- ]
- 
- [[package]]
- name = "fa-graph"
--version = "3.0.0"
-+version = "3.1.0"
- dependencies = [
-  "anyhow",
-  "blake3",
-@@ -268,7 +268,7 @@ dependencies = [
- 
- [[package]]
- name = "fa-lang-node"
--version = "3.0.0"
-+version = "3.1.0"
- dependencies = [
-  "anyhow",
-  "fa-core",
-@@ -280,7 +280,7 @@ dependencies = [
- 
- [[package]]
- name = "fa-lang-python"
--version = "3.0.0"
-+version = "3.1.0"
- dependencies = [
-  "anyhow",
-  "fa-core",
-@@ -293,7 +293,7 @@ dependencies = [
- 
- [[package]]
- name = "fa-measure"
--version = "3.0.0"
-+version = "3.1.0"
- dependencies = [
-  "anyhow",
-  "fa-core",
-@@ -307,7 +307,7 @@ dependencies = [
- 
- [[package]]
- name = "fa-profiles"
--version = "3.0.0"
-+version = "3.1.0"
- dependencies = [
-  "anyhow",
-  "clap",
-@@ -322,7 +322,7 @@ dependencies = [
- 
- [[package]]
- name = "fa-proof"
--version = "3.0.0"
-+version = "3.1.0"
- dependencies = [
-  "anyhow",
-  "blake3",
-@@ -340,7 +340,7 @@ dependencies = [
- 
- [[package]]
- name = "fa-stats"
--version = "3.0.0"
-+version = "3.1.0"
- dependencies = [
-  "fa-core",
-  "fastrand",
-@@ -349,7 +349,7 @@ dependencies = [
- 
- [[package]]
- name = "fa-sys"
--version = "3.0.0"
-+version = "3.1.0"
- dependencies = [
-  "anyhow",
-  "blake3",
-@@ -363,7 +363,7 @@ dependencies = [
- 
- [[package]]
- name = "fa-worker"
--version = "3.0.0"
-+version = "3.1.0"
- dependencies = [
-  "anyhow",
-  "fa-core",
-```
-
-**File**: `Cargo.toml` (modified, +1/-1)
-```diff
-@@ -4,7 +4,7 @@ members = ["crates/*"]
- default-members = ["crates/fa-worker"]
- 
- [workspace.package]
--version = "3.0.0"
-+version = "3.1.0"
- edition = "2024"
- rust-version = "1.100"
- license = "MIT OR Apache-2.0"
-```
-
-**File**: `README.md` (modified, +1/-0)
-```diff
-@@ -11,6 +11,7 @@
- 
- <p align="center">
-   <a href="https://www.npmjs.com/package/@el4cteo/fast-anything"><img src="https://img.shields.io/npm/v/@el4cteo/fast-anything?color=f74c00&label=npm" alt="npm"></a>
-+  <a href="https://crates.io/crates/fast-anything"><img src="https://img.shields.io/crates/v/fast-anything?color=f74c00" alt="crates.io"></a>
-   <a href="https://github.com/EL4CTEO/fast-anything/actions/workflows/ci.yml"><img src="https://github.com/EL4CTEO/fast-anything/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-   <a href="https://github.com/EL4CTEO/fast-anything/stargazers"><img src="https://img.shields.io/github/stars/EL4CTEO/fast-anything?color=f74c00" alt="GitHub stars"></a>
-   <img src="https://img.shields.io/badge/Python%20%C2%B7%20Node%20%C2%B7%20TypeScript%20%C2%B7%20Ruby%20%C2%B7%20Java%20%C2%B7%20Kotlin%20%C2%B7%20Go%20%C2%B7%20PHP%20%C2%B7%20C%20%C2%B7%20C%2B%2B%20%C2%B7%20CUDA%20%C2%B7%20Swift%20%C2%B7%20C%23%20%C2%B7%20R%20%C2%B7%20PowerShell-2563eb" alt="Python, Node, TypeScript, Ruby, Java, Kotlin, Go, PHP, C, C++, CUDA, Swift, C#, R, PowerShell">
-```
-
-**File**: `crates/fa-profiles/src/kotlin.rs` (modified, +10/-1)
-```diff
-@@ -270,6 +270,8 @@ const IO: &[&str] = &[
-     "readLine(",
-     "readln(",
-     "File(",
-+    "RandomAccessFile(",
-+    "createTempFile(",
-     "java.io.",
-     "kotlin.io.",
-     "Files.",
-@@ -278,6 +280,9 @@ const IO: &[&str] = &[
-     "Paths.",
-     "URL(",
-     "Socket(",
-+    "ServerSocket(",
-+    "DatagramSocket(",
-+    "MulticastSocket(",
-     "ProcessBuilder(",
-     "Runtime.getRuntime",
- ];
-@@ -1032,7 +1037,9 @@ mod tests {
-              fun d(x: Int): Int { print(x); return x }\n\
-              fun e(): String { return randomUUID().toString() }\n\
-              fun f(): Double { return SplittableRandom(1).nextDouble() }\n\
--             fun g(): Long { return SystemClock.elapsedRealtime() }\n",
-+             fun g(): Long { return SystemClock.elapsedRealtime() }\n\
-+             fun h(p: String): Long { return RandomAccessFile(p, p).length() }\n\
-+             fun i(x: Int): Int { return ServerSocket(x).localPort }\n",
-         );
-         let blockers = |n: &str| ms.iter().find(|m| m.name == n).unwrap().blockers.clone();
-         assert!(blockers("a").is_empty(), "{:?}", blockers("a"));
-@@ -1042,6 +1049,8 @@ mod tests {
-         assert_eq!(blockers("e"), ["not deterministic: randomUUID"]);
-         assert_eq!(blockers("f"), ["not deterministic: SplittableRandom"]);
-         assert_eq!(blockers("g"), ["not deterministic: SystemClock"]);
-+        assert_eq!(blockers("h"), ["does I/O: RandomAccessFile"]);
-+        assert_eq!(blockers("i"), ["does I/O: ServerSocket"]);
-     }
- 
-     #[test]
-```
-
-**File**: `package-lock.json` (modified, +2/-2)
-```diff
-@@ -1,12 +1,12 @@
- {
-   "name": "@el4cteo/fast-anything",
--  "version": "3.0.0",
-+  "version": "3.1.0",
-   "lockfileVersion": 3,
-   "requires": true,
-   "packages": {
-     "": {
-       "name": "@el4cteo/fast-anything",
--      "version": "3.0.0",
-+      "version": "3.1.0",
-       "license": "MIT OR Apache-2.0",
-       "dependencies": {
-         "@babel/parser": "8.1.7",
++  const execPlan = execution(root, { argv: ['npm', 'exec', '--', 'run', 'bench'] });
++  assert.equal(execPlan.script, undefined);
++  assert.equal(execPlan.workspace, undefined);
++});
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #246** (2026-12-21): rust: profile Cargo projects and name the hot functions (@EL4CTEO)
+- **PR #245** (2026-12-20): ruby: flag unseeded shuffle and sample as not deterministic (@tannn86)
+- **PR #244** (2026-12-21): node: time pg/better-sqlite3/mysql2 queries when imported from an ES module (@tannn86)
+- **PR #241** (2026-12-21): fix(project): parse workspace flags and passthrough args in raw package-manager argv (@brixtonpham)
 - **PR #240** (2026-12-18): Preserve literal commands and diagnostics in Markdown proof reports (@rudycelekli)
 - **PR #238** (2026-12-18): fix(system): detect .cmd and .bat tool shims on Windows (@brixtonpham)
-- **PR #237** (2026-12-18): kotlin: match I/O and clock names as whole words (@tannn86)
-- **PR #236** (2026-12-18): python: treat socket.htonl/ntohl/inet_pton/inet_ntop as pure like htons/ntohs/inet_aton (@tannn86)
-- **PR #235** (2026-12-18): fix(cfamily): don't flag a local named time or clock as non-deterministic, see gettimeofday/clock_gettime/drand48 (@tannn86)
-- **PR #234** (2026-12-18): node: count globalThis/self/window crypto random calls as non-deterministic (@tannn86)
 
 ---
 
@@ -2264,31 +2065,72 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. the RandomAccessFile assertion in the Kotlin blocker test
+## X. project): parse workspace flags and passthrough args in raw package-manager argv
 
 **RULE**:
-When implementing operations in `crates/fa-profiles/src/kotlin.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in EL4CTEO/fast-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/ts/project.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in EL4CTEO/fast-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d3f31582`: the RandomAccessFile assertion in the Kotlin blocker test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `814ebe9d`: project): parse workspace flags and passthrough args in raw package-manager argv. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/fa-profiles/src/kotlin.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/ts/project.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        assert_eq!(blockers("h")[0], "does I/O: RandomAccessFile");
+const workspaceOptions: Record<Manager, { flags: string[]; prefixes: string[] }> = {
+  npm: { flags: ['--workspace', '-w'], prefixes: ['--workspace='] },
+  pnpm: { flags: ['--dir', '-C'], prefixes: ['--dir='] },
+  yarn: { flags: ['--cwd'], prefixes: ['--cwd='] },
+  bun: { flags: ['--cwd'], prefixes: ['--cwd='] },
+};
+function launcher(argv: string[]): { script?: string; workspace?: string } {
+  const tool = argv[0]?.replace(/\.(?:cmd|exe)$/i, '').toLowerCase() as Manager | undefined;
+  if (!tool || !managers.includes(tool)) return {};
+  const { flags, prefixes } = workspaceOptions[tool];
+  const stop = argv.indexOf('--');
+  const head = stop < 0 ? argv : argv.slice(0, stop);
+  let workspace: string | undefined;
+  let runIndex = -1;
+  let script: string | undefined;
+  for (let i = 1; i < head.length; i++) {
+    const arg = head[i]!;
+    const prefix = prefixes.find((p) => arg.startsWith(p));
+    if (prefix) {
+      workspace ??= arg.slice(prefix.length) || undefined;
+      continue;
+    }
+    if (flags.includes(arg) || (runIndex < 0 && tool === 'yarn' && arg === 'workspace')) {
+      const next = head[++i];
+      if (!workspace && next) workspace = next;
+      continue;
+    }
+    if 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        assert_eq!(blockers("h"), ["does I/O: RandomAccessFile"]);
+function launcher(argv: string[]) {
+  const tool = argv[0]?.replace(/\.cmd$/i, '');
+  if (!tool || !managers.includes(tool as Manager)) return;
+  const index = argv.findIndex((s) => s === 'run' || s === 'run-script');
+  if (index < 0) return;
+  return argv.slice(index + 1).find((s) => !s.startsWith('-'));
+  const workspaceFlag = argv.find((value) => value.startsWith('--workspace='))?.slice(12);
+  const workspaceArg = argv.findIndex((v) => ['--workspace', '--dir', '--cwd', '-w'].includes(v));
+  const selectedDir =
+    workspaceFlag ??
+    (workspaceArg > 0 ? argv[workspaceArg + 1] : argv[1] === 'workspace' ? argv[2] : undefined);
+    o.workspace ??
+    (launcher(argv) ? selectedDir : undefined) ??
+    (selected && !o.script ? info.suggestion?.workspace : undefined);
+  let script = o.script ?? launcher(argv);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d3f31582` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `814ebe9d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

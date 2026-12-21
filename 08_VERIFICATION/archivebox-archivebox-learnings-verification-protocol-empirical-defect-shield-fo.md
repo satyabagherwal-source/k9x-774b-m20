@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T10:59:27.165Z",
+  "timestamp": "2026-12-21T05:15:48.850Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-archivebox-archivebox-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [archivebox-archivebox-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T10:59:27.165Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-21T05:15:48.850Z`  
 > **Learning ID**: `LEARN-EVO-archivebox-archivebox-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/archivebox-archivebox-learnings.md`  
 > **Source**: github ([https://github.com/ArchiveBox/ArchiveBox](https://github.com/ArchiveBox/ArchiveBox))  
-> **Source Version**: `8ca05db7`  
+> **Source Version**: `f354d254`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T10:59:17.298Z  
+> **Timestamp**: 2026-12-21T05:15:38.819Z  
 > **Learning ID**: `learn-github-archivebox-archivebox`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/archivebox-archivebox-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ArchiveBox/ArchiveBox](https://github.com/ArchiveBox/ArchiveBox))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T10:59:17.106Z  
+> **Harvest Timestamp**: 2026-12-21T05:15:38.810Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: 🗃 Open source self-hosted web archiving. Takes URLs/browser history/bookmarks/Pocket/Pinboard/etc., saves HTML, JS, PDFs, media, and more...
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 29222 stars
+- **Stars / Engagement**: 29243 stars
 
 ---
 
@@ -583,6 +583,9 @@ logger = logging.getLogger(__name__)
 # These names are existing ArchiveBox configuration/model fields. No expression
 # evaluator lives here: Folder's queryset decides membership before dispatch.
 ACTION_FIELDS = {
+    "search": {"query", "periodic"},
+    "seal_snapshot": set(),
+    "new_crawl": {"tags", "max_depth", "only_new"},
     "disable_plugins": {"disable_plugins"},
     "enable_plugins": {"enable_plugins"},
     "config_overrides": {"config_overrides"},
@@ -596,7 +599,7 @@ ACTION_FIELDS = {
     "shell": {"command"},
 }
 CAPTURE_ACTIONS = {"disable_plugins", "enable_plugins", "config_overrides", "max_depth"}
-SNAPSHOT_ACTIONS = {"add_tags", "remove_tags", "folder", "permissions"}
+SNAPSHOT_ACTIONS = {"seal_snapshot", "new_crawl", "add_tags", "remove_tags", "folder", "permissions"}
 
 
 def configurable_fields():
@@ -628,7 +631,17 @@ def validate_actions(hook):
                 raise ValueError("This action requires a Snapshot.")
             if kind in CAPTURE_ACTIONS | SNAPSHOT_ACTIONS and hook.signal == "DELETE":
                 raise ValueError("A deleted object cannot be modified.")
-            if kind in {"enable_plugins", "disable_plugins"}:
+            if kind == "search":
+                from archivebox.core.smart_folders import RuleQuery
+
+                if index != 1 or len(hook.actions) == 1:
+                    raise ValueError("Place the search before the actions.")
+                if not snapshot or hook.signal not in {"UPDATE", "CAPTURE_COMPLETED"}:
+                    raise ValueError("Choose Updated or Capture completed for snapshots.")
+                if not isinstance(action.get("periodic", False), bool):
+                    raise ValueError("Check periodically must be a boolean.")
+                RuleQuery(validate=True).compile({"query": action.get("query")})
+            elif kind in {"enable_plugins", "disable_plugins"}:
                 names = action.get(kind)
                 catalog = get_plugin_catalog()
                 if not isinstance(names, list) or not names or any(not isinstance(name, str) or name not in catalog for name in names):
@@ -645,6 +658,15 @@ def validate_actions(hook):
                 if "PLUGINS" in overrides:
                     if any(name not in get_plugin_catalog() for name in (parse_plugin_selection(overrides["PLUGINS"]) or ())):
                         raise ValueError("PLUGINS must contain installed plugin names.")
+            elif kind == "new_crawl":
+                if "max_depth" in action and (type(action["max_depth"]) is not int or not 0 <= action["max_depth"] <= 4):
+                    raise ValueError("Choose a Crawl depth from 0 to 4.")
+                if "only_new" in action and not isinstance(action["only_new"], bool):
+                    raise ValueError("Only new URLs must be a boolean.")
+                if "tags" in action and (
+                    not isinstance(action["tags"], str) or any(len(name.strip()) > 100 for name in action["tags"].split(","))
+                ):
+                    raise ValueError("Enter comma-separated tags, at most 100 characters each.")
             elif kind == "max_depth":
                 depth = action.get(kind)
                 if not crawl or not isinstance(depth, int) or isinstance(depth, bool) or not 0 <= depth <= 4:
@@ -720,40 +742,7 @@ def _apply_capture_action(action, instance):
     if kind == "max_depth":
         instance.max_depth = action[kind]
         instance.save(update_fields=["max_depth", "modified_at"])
-        return {"max_depth": instance.max_depth}
-    if kind == "config_overrides":
-        config.update(action[kind])
-    else:
-        effective = get_config(crawl=crawl, snapshot=instance if is_snapshot else None, overrides=config)
-        selected = parse_plugin_selection(effective.PLUGINS)
-        names = set(get_enabled_plugins(config=effective) if selected is None else selected)
-        if kind == "enable_plugins":
-            names.update(action[kind])
-        else:
-            names.difference_update(action[kind])
-        config["PLUGINS"] = format_plugin_selection(sorted(names))
-    instance.config = config
-    instance.save(update_fields=["config", "modified_at"])
-    return {"config": {key: config[key] for key in (action.get("config_overrides") or {"PLUGINS": None})}}
-
-
-def _apply_model_action(action, instance, hook):
-    from archivebox.core.models import Folder, Snapshot, Tag
-
-    kind = action["type"]
-    if kind in CAPTURE_ACTIONS:
-        return _apply_capture_action(action, instance)
-    if kind == "add_tags":
-        tags = [
-            Tag.get_or_create_by_name(name.strip(), defaults={"created_by_id": hook.created_by_id})[0]
-            for name in action[kind].split(",")
-            if name.strip()
-        ]
-        instance.add_tag_ids([tag.pk for tag in tags])
-        return {kind: [tag.name for tag in tags]}
-    if kind == "remove_tags":
-        names = [name.strip() for name in action[kind].split(",") if name.strip()]
-        tags = [tag for
+        return {"max_
 ```
 
 ### Core Architecture Module: `archivebox/api/webhook_events.py`
@@ -765,6 +754,7 @@ from contextlib import contextmanager
 import os
 
 from django.db import transaction
+from django.db.models import Q
 from signal_webhooks.handlers import default_hook_handler
 from signal_webhooks.settings import webhook_settings
 from signal_webhooks.typing import SignalChoices
@@ -777,6 +767,52 @@ executing_webhook = ContextVar("executing_webhook", default=False)
 active_relationship: ContextVar[str] = ContextVar("webhook_relationship", default="")
 RELATIONSHIP_EVENTS = {"M2M_ADD", "M2M_REMOVE", "M2M_CLEAR"}
 TAG_EVENTS = {"TAGGED", "UNTAGGED"}
+# Existing actions have no periodic key. A negated JSON equality alone
+# would also discard those subscriptions because missing keys return NULL.
+IMMEDIATE = Q(actions__0__periodic__isnull=True) | Q(actions__0__periodic=False)
+
+
+# A Process or ArchiveResult write can trigger CRUD, lifecycle and folder
+# checks. Share a negative lookup only across signals for that exact save.
+unsubscribed_instance: ContextVar[object | None] = ContextVar("unsubscribed_instance", default=None)
+
+
+def hook_subscriptions(model):
+    from django.db.models import Q
+
+    scope = Q(ref=reference_for_model(model))
+    if model._meta.label_lower == "core.archiveresult":
+        # Related result changes can move the parent Snapshot between folders.
+        scope |= Q(ref="archivebox.core.models.Snapshot", signal__in=["FOLDER_ENTERED", "FOLDER_LEFT"])
+    return get_webhook_model().objects.filter(scope, enabled=True)
+
+
+@contextmanager
+def check_hook_subscriptions(instance, update_fields, using, *, subscribed=None):
+    # In a transaction a subscription can be created after save but before
+    # on_commit. Preserve the deferred lookup there. Process heartbeats have
+    # no status transition and already need only one lookup.
+    result = instance._meta.label_lower == "core.archiveresult"
+    if (
+        (not result and update_fields is not None and "status" not in update_fields)
+        or action_in_progress()
+        or not transaction.get_autocommit(using)
+    ):
+        yield
+        return
+    # The hook projection can load this check with its identity lookup.
+    # Never cache the answer on the model: a later save needs a fresh read.
+    if subscribed is None:
+        subscribed = hook_subscriptions(type(instance)).exists()
+    if subscribed:
+        yield
+        return
+
+    token = unsubscribed_instance.set(instance)
+    try:
+        yield
+    finally:
+        unsubscribed_instance.reset(token)
 
 
 def relationship_fields(model):
@@ -937,55 +973,7 @@ EVENTS = {
     "FOLDER_LEFT": dict(label="Removed from folder", icon="leave", color="#9d618f", membership=True),
     "STARTED": dict(label="Started", icon="play", color="#597bab"),
     "COMPLETED": dict(label="Completed", icon="complete", color="#377b5b"),
-    "EXITED": dict(label="Exited", icon="complete", color="#377b5b"),
-    "M2M_ADD": dict(label="Relationship added", icon="plus", color="#377b5b", relationship=True),
-    "M2M_REMOVE": dict(label="Relationship removed", icon="leave", color="#9d618f", relationship=True),
-    "M2M_CLEAR": dict(label="Relationships cleared", icon="leave", color="#9d618f", relationship=True),
-    "UPDATE": dict(label="Updated", icon="update", color="#547caa", section=True),
-    "DELETE": dict(label="Deleted", icon="delete", color="#b3495a"),
-}
-
-
-def event_options(model, event):
-    return {
-        "label": event.replace("_", " ").capitalize(),
-        "icon": "bolt",
-        "color": "#597bab",
-        **EVENTS.get(event, {}),
-        **getattr(model, "webhook_events", {}).get(event, {}),
-    }
-
-
-def event_catalog():
-    """Read native registrations when used, including apps loaded after API.ready()."""
-    result = []
-    for ref, handlers in webhook_settings.HOOKS.items():
-        if handlers is None:
-            continue
-        model = model_from_reference(ref, check_hooks=False)
-        keys = ["CREATE", *getattr(model, "webhook_events", {})]
-        relationships = relationship_fields(model)
-        if relationships:
-            keys.extend(("M2M_ADD", "M2M_REMOVE", "M2M_CLEAR"))
-        keys.extend(("UPDATE", "DELETE"))
-        result.append(
-            dict(
-                ref=ref,
-                name=model.__name__,
-                emoji=getattr(model, "emoji", "📄"),
-                relationships=[{"id": field.name, "name": str(field.verbose_name).capitalize()} for field in relationships],
-                events=[dict(key=key, **event_options(model, key)) for key in dict.fromkeys(keys)],
-            ),
-        )
-    return result
-
-
-def signal_choices():
-    # A frozen choices list misses plugins whose ready() follows the API app.
-    choices = dict(SignalChoices.choices)
-    for model in event_catalog():
-        for event in model["events"]:
-       
+    "EXITED": dict(label="Exited", icon="c
 ```
 
 ### Core Architecture Module: `archivebox/api/webhook_membership.py`
@@ -1120,7 +1108,9 @@ def related_snapshot_ids(instance):
 
 
 def before_related_change(sender, instance, raw=False, **kwargs):
-    if raw or _active.get() or sender._meta.apps is not apps:
+    from archivebox.api.webhook_events import unsubscribed_instance
+
+    if raw or _active.get() or sender._meta.apps is not apps or unsubscribed_instance.get() is instance:
         return
     if instance._meta.label_lower not in {
         "core.archiveresult",
@@ -1262,7 +1252,7 @@ from django.views.decorators.http import require_GET, require_POST, require_safe
 from signal_webhooks.utils import model_from_reference
 
 from archivebox.core.admin_site import archivebox_admin
-from archivebox.core.models import Folder, Snapshot, Tag
+from archivebox.core.models import Folder, Tag
 from archivebox.core.widgets import TagEditorWidget
 from archivebox.plugins.discovery import get_plugin_catalog
 
@@ -1470,10 +1460,14 @@ def preview(request):
         hook = submitted_rule(request)
         model = model_from_reference(hook.ref)
         candidates = model._default_manager.all()
+        if hook.query or hook.signal == "CAPTURE_COMPLETED":
+            from archivebox.api.snapshot_rules import matching_snapshots
+
+            candidates = matching_snapshots(hook, candidates)
         if hook.folder_id:
             # Parent folders and predicate folders share precisely the sidebar's
             # selector. No second matcher or include-subfolders flag belongs here.
-            candidates = Folder.select_snapshots(Snapshot.objects.all(), hook.folder_id)
+            candidates = Folder.select_snapshots(candidates, hook.folder_id)
         metadata = {}
         if hook.folder_id:
             metadata["folder_id"] = str(hook.folder_id)
@@ -1494,11 +1488,7 @@ def preview(request):
             }
             for obj in candidates[:5]
         ]
-    except (ValidationError, ValueError, TypeError) as error:
-        return validation_error(error)
-    # Read-only inspection of existing objects, never a dispatch or saved event.
-    return JsonResponse({"objects": objects})
-
+    except (ValidationError, ValueError, TypeError) a
 ```
 
 
@@ -1507,11 +1497,11 @@ def preview(request):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2029** (2026-12-15): **Reserve the SQLite writer before deleting users**
-  *Symptoms*: Deleting a user can keep their folders by clearing the owner. Before the update, Django’s deletion signals read webhook subscriptions. If the capture runner commits between that read and the update, SQLite cannot upgrade the stale read transaction to a write transaction. Waiting longer does not make that snapshot writable.  Acquire the SQLite writer before Django starts a single or bulk user deletion. Leave PostgreSQL, the deletion confirmation, and the existing relationships unchanged.  <!-- This is an auto-generated description by cubic. --> --- ## Summary by cubic Fixes SQLite "database is locked" errors on user deletion. Django's deletion signals read webhook subscriptions before the update, and if a capture-runner commit lands between the read and the update, SQLite cannot upgrade the stale read transaction to a write transaction.  Single and bulk user deletions now reserve the SQLite writer up front by entering an IMMEDIATE transaction mode. PostgreSQL behavior, the deletion confirmation page, and existing relationship handling (including folder ownership transfer) are unchanged.  <sup>Written for commit 5dc247fb801fd947bc3e3eea5ef3f03013e3c624. Summary will update on new commits.</sup>  <a href="https://cubic.dev/pr/ArchiveBox/ArchiveBox/pull/2029?utm_source=github" target="_blank" rel="noopener noreferrer" data-no-image-dialog="true"><picture><source media="(prefers-color-scheme: dark)" srcset="https://www.cubic.dev/buttons/review-in-cubic-dark.svg"><source media="(pr
+- **Issue #2048** (2026-12-19): **Let measured memory bound capture concurrency growth**
+  *Symptoms*: # Summary  A long capture can leave just enough RAM for itself. The runner was still learning that more captures could run in parallel every ten seconds. I saw the adaptive limit climb from 15 to 20 during serial work. Once memory freed up, a single refill could launch multiple Chrome hook trees. Losing a shared Chrome process then costs every snapshot using it.  We already learn the cost of a capture and reserve memory for HTTP. Using that same budget when the runner decides whether to grow keeps the limit in step with the pages being captured. A fixed concurrency cap goes stale when the next page costs several times as much. Increasing the reserve also delays work that would fit.  I ran both versions side by side against live memory and pressure readings. When room for one more capture returned, both offered that slot. Three seconds later the old runner offered two more. The new runner waited for the existing growth interval. Under CPU pressure both deferred new work.  On my Mac, `archivebox add --crawl-max-concurrent-snapshots=0 --plugins=chrome,screenshot,title` saved titles and screenshots for all five live pages in 17 seconds. The [runner output](https://github.com/ArchiveBox/ArchiveBox/blob/a3ea0d66cba1871bf72d146401c54e38f2ac8e0f/capture.log) shows the measured cost changing from 493 MiB to 1,313 MiB during the crawl.  <img width="420" alt="OpenZFS page captured during the five-page crawl" src="https://raw.githubusercontent.com/ArchiveBox/ArchiveBox/a3ea0d66cba1871bf7
 
-- **Issue #2028** (2026-12-15): **Name the caller of slow directory containment opens**
-  *Symptoms*: A slow directory replay can block opening the directory itself or following a link in its listing. Both checks use the same containment helper, so the existing wait log cannot tell them apart. Add the directory renderer’s call site to the existing slow sample for that call chain only, without logging paths or adding work to each file read.  <!-- This is an auto-generated description by cubic. --> --- ## Summary by cubic Names the directory renderer as the caller in slow containment open samples so the wait log can tell directory opens apart from link-following opens.  - Appends `caller=_render_directory_index` to the sample only when the containment check originates from the directory renderer. - Adds a test confirming ordinary, directory, and link containment calls produce distinct samples without leaking paths.  <sup>Written for commit d6fb95ce1da524800e0add34e3ef7c527ce2c3dd. Summary will update on new commits.</sup>  <a href="https://cubic.dev/pr/ArchiveBox/ArchiveBox/pull/2028?utm_source=github" target="_blank" rel="noopener noreferrer" data-no-image-dialog="true"><picture><source media="(prefers-color-scheme: dark)" srcset="https://www.cubic.dev/buttons/review-in-cubic-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://www.cubic.dev/buttons/review-in-cubic-light.svg"><img alt="View guided diff" src="https://www.cubic.dev/buttons/review-in-cubic-light.svg"></picture></a> <a href="https://www.cubic.dev/action/auto-fix/pr/ArchiveBox/ArchiveBox/2028?ret
+- **Issue #2046** (2026-12-19): **Seed three editable rules for stalled captures, retries and depth=1**
+  *Symptoms*: Install three editable defaults once in new and existing collections. API 0008 contains a single `RunPython` operation. It preserves existing rules with the same names. Reinitializing a collection leaves deleted and disabled rules alone.  - **Updated** checks for started snapshots with 48 hours of inactivity. It checks result timestamps, hook activity and files before sealing and tagging a snapshot `stalled`. The worker stops the hook tree on lease loss. - **Capture completed** starts a new crawl for the latest failed or stalled capture of a URL by the same owner and persona. It preserves the original settings, folders, tags and notes and adds `retry`. Each retry snapshot keeps its own `retries=N` tag, starting at 1. The preceding snapshot retains its count and gets `retried=YYYY-MM-DD` using the new snapshot’s creation date in the collection’s time zone. An open capture blocks another retry. - **Tagged** starts a depth-one crawl with Only new URLs for `depth=1`. This is the only depth tag seeded.  **Search and scheduling**  The Rules editor stores the search in the existing actions JSON. Preview and the runner use the smart folder compiler, including `__past_days` and distinct failed and saved plugin counts. The existing scheduler checks a page at a time. Its cancellation watcher also checks active snapshots during long crawls.  The four-day search uses existing date comparisons and excludes snapshots tagged `retried=…` or `retries=8` before launching Python. The rule’s edit
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1528,177 +1518,660 @@ def preview(request):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3b121b4a` (2026-12-14)
-**Commit Message**: Require Django 6.1.4 for security fixes
+### Incident Patch 1: `fe030f89` (2026-12-20)
+**Commit Message**: Report unavailable provider personas separately from replay regressions
 
-Django 6.1.3 is affected by critical and high security advisories. Update the existing Django 6.1 dependency to its patched release, retain the normal version-age policy, and raise the runtime minimum so unlocked installations cannot select the vulnerable version.
-
-**File**: `pyproject.toml` (modified, +1/-1)
+**File**: `.github/workflows/provider-replay.yml` (modified, +10/-6)
 ```diff
-@@ -40,7 +40,7 @@ classifiers = [
- dependencies = [
-     ### Django libraries
-     "setuptools>=84.1.0",   # for: django 5 on python >=3.12, distutils is no longer in stdlib but django 5.1 expects distutils (TODO: check if this can be removed eventually)
--    "django>=6.1.3",
-+    "django>=6.1.4",
-     # Psycopg's binary extra already excludes PyPy. Express that split with the
-     # same marker as Autobahn/cbor2 so uv does not combine incompatible PyPy and
-     # CPython branches when resolving the universal lock (uv 0.13.5/0.13.6).
+@@ -101,15 +101,17 @@ jobs:
+       - name: Install locked test dependencies
+         run: uv sync --no-cache --locked --dev --no-sources
+       - &chrome-sandbox-checkout
+-        name: Checkout shared Chrome sandbox helper
++        name: Checkout shared provider test helpers
+         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+         with:
+           repository: ArchiveBox/abx-plugins
+-          # Pin the helper without overriding the installed plugin recipes.
+-          ref: c765057820240a6e5c145152b4ff387fe091aeb5 # v1.14.106
++          # Pin the helpers without overriding the installed plugin recipes.
++          ref: 36fdd2ce7aa3d393adfec38a2c3f629fe8f13708
+           persist-credentials: false
+           path: .provider-ci-helper
+-          sparse-checkout: /.github/ci_chrome_sandbox.py
++          sparse-checkout: |
++            /.github/ci_chrome_sandbox.py
++            /.github/ci_provider.py
+           sparse-checkout-cone-mode: false
+       - name: Install the matching Chrome sandbox helper
+         env:
+@@ -126,7 +128,8 @@ jobs:
+           CANVA_AUTH_STORAGE_JSON: ${{ secrets.CANVA_AUTH_STORAGE_JSON }}
+         run: |
+           set -Eeuo pipefail
+-          : "${PROVIDER_AUTH_STORAGE_JSON:?Missing provider-capture authentication secret}"
++          # Individual providers can still run when the shared persona is absent.
++          if [[ -z "$PROVIDER_AUTH_STORAGE_JSON" ]]; then PROVIDER_AUTH_STORAGE_JSON='{}'; fi
+           umask 077
+           auth_file="$(mktemp --suffix=.json "$RUNNER_TEMP/provider-auth.XXXXXX")"
+           printf '%s' "$PROVIDER_AUTH_STORAGE_JSON" > "$auth_file"
+@@ -187,13 +190,14 @@ jobs:
+           } >> "$GITHUB_ENV"
+       - name: Run real authenticated CLI and replay acceptance
+         env:
++          PYTHONPATH: ${{ github.workspace }}/.provider-ci-helper/.github
+           TEST_PATH: ${{ matrix.test.paths_arg }}
+           CHROME_HEADLESS: "false"
+         run: |
+           set -Eeuo pipefail
+           test -f "$AUTH_STORAGE_FILE"
+           test -f "$TEST_PATH"
+-          xvfb-run -a uv run --no-cache --no-sync --no-sources pytest -q "$TEST_PATH" \
++          xvfb-run -a uv run --no-cache --no-sync --no-sources pytest -p ci_provider -q -rs "$TEST_PATH" \
+             --basetemp="$RUNNER_TEMP/provider-pytest" \
+             -o cache_dir="$RUNNER_TEMP/provider-pytest-cache"
+       - name: Remove authentication and browser profiles
 ```
 
-**File**: `uv.lock` (modified, +4/-4)
+**File**: `archivebox/tests/test_provider_plugin_replay.py` (modified, +8/-0)
 ```diff
-@@ -300,7 +300,7 @@ requires-dist = [
-     { name = "croniter", specifier = ">=6.0.0" },
-     { name = "daphne", specifier = ">=4.2.1" },
-     { name = "dateparser", specifier = ">=1.2.0" },
--    { name = "django", specifier = ">=6.1.3" },
-+    { name = "django", specifier = ">=6.1.4" },
-     { name = "django-admin-data-views", specifier = ">=0.4.1" },
-     { name = "django-allauth", extras = ["saml"], marker = "extra == 'saml'", specifier = ">=65.22.1,<66" },
-     { name = "django-allauth", extras = ["socialaccount"], marker = "extra == 'allauth'", specifier = ">=65.22.1,<66" },
-@@ -993,15 +993,15 @@ wheels = [
- 
- [[package]]
- name = "django"
--version = "6.1.3"
-+version = "6.1.4"
- source = { registry = "https://pypi.org/simple" }
- dependencies = [
-     { name = "asgiref" },
-     { name = "sqlparse" },
- ]
--sdist = { url = "https://files.pythonhosted.org/packages/55/79/49a609ea76ec51404b482932e33f1e6858946b920232c11b11a25bea3032/django-6.1.3.tar.gz", hash = "sha256:b5d2d9e35295065d13b1927b3f19a59bd119f737aa6299def14ccca1ae3c8c0d", size = 11306257, upload-time = "2026-11-03T15:21:26.142Z" }
-+sdist = { url = "https://files.pythonhosted.org/packages/24/ee/343918ea09635e6971a2ade48e3d5faf44a2fc26d5b2afc83aa818b66ecd/django-6.1.4.tar.gz", hash = "sha256:15426d60693e8d1cdeb73cbbb776a2222a6953cf9e16de32e303bd9581e3cbef", size = 11335413, upload-time = "2026-12-02T12:54:18.173Z" }
- wheels = [
--    { url = "https://files.pythonhosted.org/packages/77/f2/adbe0352c6673f7b608724be5f69962c80ba1d06f8ed60fa4bfbec258b08/django-6.1.3-py3-none-any.whl", hash = "sha256:a0530e3fdac55d34ccc5893c36f6c57d7a7083064f3d414537e51473648b3290", size = 8424610, upload-time = "2026-11-03T15:21:19.64Z" },
-+    { url = "https://files.pythonhosted.org/packages/5e/fa/9d178231a76bcfbf70335e39dabdb7ab78ab31ed8b88592c2e984fc7f506/django-6.1.4-py3-none-any.whl", hash = "sha256:941282c664a01ab88c5d895c53ddcd30bb171df880a8f21cae526823ee6ce57b", size = 8440762, upload-time = "2026-12-02T12:54:11.868Z" },
- ]
- 
- [[package]]
+@@ -75,6 +75,14 @@ def capture_and_replay(plugin, root, browser_runtime, *, headless=True):
+     output = Path(snapshot["output_dir"]) / plugin
+     manifest_path = output / "downloads.json"
+     if not manifest_path.is_file():
++        # Only the authenticated hook's explicit login result distinguishes
++        # a lost session from a broken export or a changed public fixture.
++        if not headless:
++            reason = f"Persona must be logged in to {plugin}.com"
++            for line in (captured.stdout + "\n" + captured.stderr).splitlines():
++                fields = line.split()
++                if fields[:2] == [f"on_Snapshot__53_{plugin}", "noresults"] and line.rstrip().endswith(reason):
++                    raise PermissionError(reason)
+         # The CLI summary omits hook stderr and CI removes authenticated test
+         # collections. Keep bounded failure diagnostics before that cleanup so
+         # a timeout identifies its actual export phase without retaining profiles.
 ```
 
 ---
 
-### Incident Patch 2: `3b516511` (2026-12-15)
-**Commit Message**: Format the settings presentation test fixture
+### Incident Patch 2: `88891e42` (2026-12-20)
+**Commit Message**: Replicate encrypted persona directories and pinned extension builds before Chrome starts
 
-**File**: `archivebox/tests/test_settings_presentation.py` (modified, +2/-3)
+**File**: `archivebox/cli/archivebox_persona.py` (modified, +4/-0)
 ```diff
-@@ -38,9 +38,8 @@ def test_settings_advanced_search_and_native_validation(initialized_archive, bro
-     create_admin_and_token(root)
-     port = get_free_port()
-     # This test exercises settings, not request distribution between Uvicorn workers.
--    server = start_archivebox_server(
--        root, env=cli_env(port=port, server=True, WEB_CONCURRENCY="1"), port=port, log_name="presentation-server.log"
--    )
-+    env = cli_env(port=port, server=True, WEB_CONCURRENCY="1")
-+    server = start_archivebox_server(root, env=env, port=port, log_name="presentation-server.log")
+@@ -525,6 +525,10 @@ def open_cmd(name: str, headless: bool = False, background: bool = False):
+         raise click.ClickException(reason)
+     persona = Persona.get_or_create_named(name)
+     persona.ensure_dirs()
++    from archivebox.storage.inputs import refresh_persona
++
++    with persona.lock_runtime_for_crawl():
++        refresh_persona(persona, profile=True)
+     config = get_config(persona=persona)
      try:
-         with sync_playwright() as playwright:
-             browser = playwright.chromium.launch(executable_path=str(browser_runtime["chrome_binary"]), args=browser_runtime["chrome_args"])
+         provider = get_plugin_catalog().find_command("browser-open")
 ```
 
----
-
-### Incident Patch 3: `0bf1fd13` (2026-12-15)
-**Commit Message**: Reuse the indexed collection in streamed search UI tests
-
-**File**: `archivebox/tests/test_search_selection_ui.py` (modified, +94/-82)
+**File**: `archivebox/personas/admin.py` (modified, +13/-1)
 ```diff
-@@ -9,10 +9,8 @@
+@@ -198,8 +198,18 @@ def browser_state_view(self, request, object_id):
+         if form.is_valid():
+             from django.core.exceptions import ValidationError
+ 
++            from archivebox.storage.inputs import PERSONA_FILES, PersonaChanged, refresh_persona
++            from archivebox.storage.personas import publish_profile
++
+             try:
+-                form.apply(persona)
++                persona.ensure_dirs()
++                with persona.lock_runtime_for_crawl():
++                    refresh_persona(persona, profile=True)
++                    form.apply(persona)
++                    if not inspecting:
++                        publish_profile(persona, PERSONA_FILES)
++            except PersonaChanged as error:
++                form.add_error(None, str(error))
+             except ValidationError as error:
+                 form.add_error(None, error)
+             except ValueError:
+@@ -230,10 +240,12 @@ def duplicate_settings_view(self, request, object_id):
+             raise PermissionDenied
+ 
+         from archivebox.config.common import is_sensitive_config_key
++        from archivebox.storage.inputs import PERSONA_KEY
+ 
+         # Browser-state references would make the new persona reuse the source's
+         # identity even without copying files. Credentials stay write-only.
+         identity_keys = {
++            PERSONA_KEY,
+             "COOKIES_FILE",
+             "AUTH_STORAGE_FILE",
+             "CHROME_USER_DATA_DIR",
+```
+
+**File**: `archivebox/personas/importers.py` (modified, +29/-19)
+```diff
+@@ -560,6 +560,7 @@ def import_persona_from_source(
+     # Stage all work before replacing an existing, working identity.
+     persona.ensure_dirs()
+     result = PersonaImportResult(source=source)
++    auth_payload = None
+     expected_cookies = 0
+     browser_binary = None
+     native_cookie_browsers = {"chrome", "chromium", "brave", "edge", "vivaldi", "opera", "opera_gx"}
+@@ -637,25 +638,34 @@ def import_persona_from_source(
+                 result.cookie_count = len((auth_payload or {}).get("cookies", []))
+             if capture_storage:
+                 result.storage_captured = True
+-            # Keep full CDP cookie attributes (sameSite, httpOnly, partition keys)
+-            # as well as cookies.txt for non-browser extractors.
+-            result.user_agent_imported = _apply_imported_user_agent(persona, auth_payload)
+-
+-        if result.profile_copied:
+-            target = Path(persona.CHROME_USER_DATA_DIR)
+-            if target.exists():
+-                shutil.rmtree(target)
+-            staged_profile.rename(target)
+-        from archivebox.storage.inputs import publish_persona
+-
+-        written = []
+-        for filename in ("cookies.txt", "auth.json"):
+-            exported = stage / filename
+-            if exported.exists():
+-                exported.chmod(0o600)
+-                exported.replace(persona.path / filename)
+-                written.append(filename)
+-    publish_persona(persona, written)
++
++        from django.db import transaction
++        from archivebox.storage.inputs import publish_persona, refresh_persona
++        from archivebox.storage.personas import publish_profile
++
++        with persona.lock_runtime_for_crawl():
++            refresh_persona(persona, profile=result.profile_copied)
++            if import_cookies or capture_storage:
++                result.user_agent_imported = _apply_imported_user_agent(persona, auth_payload)
++            if result.profile_copied:
++                target = Path(persona.CHROME_USER_DATA_DIR)
++                if target.exists():
++                    shutil.rmtree(target)
++                staged_profile.rename(target)
++
++            # Keep full CDP cookie attributes in addition to cookies.txt.
++            written = []
++            for filename in ("cookies.txt", "auth.json"):
++                exported = stage / filename
++                if exported.exists():
++                    exported.chmod(0o600)
++                    exported.replace(persona.path / filename)
++                    written.append(filename)
++
++            # Django admin wraps creation in a transaction. Never transfer a
++            # profile until that transaction commits and releases its locks.
++            publish = publish_profile if result.profile_copied else publish_persona
++            transaction.on_commit(lambda: publish(persona, written))
+     return result
  
  
- @pytest.mark.django_db(transaction=True)
--@pytest.mark.parametrize("across", [False, True])
--@pytest.mark.parametrize("width", [390, 1600])
--def test_search_waves_preserve_selection(archivebox_daemon_server, browser_runtime, across, width):
--    from playwright.sync_api import expect, sync_playwright
-+def test_search_waves_preserve_selection(archivebox_daemon_server, browser_runtime, subtests):
+```
+
+**File**: `archivebox/personas/models.py` (modified, +13/-9)
+```diff
+@@ -315,6 +315,10 @@ def runtime_config(self, runtime_root: Path) -> dict[str, str]:
+         return config
+ 
+     def prepare_runtime_for_crawl(self, crawl, chrome_binary: str = "", *, use_template: bool = True) -> dict[str, str]:
++        from archivebox.storage.inputs import prepare_persona, stage_persona
++        from archivebox.storage.personas import sync_extensions
++
++        sync_extensions(os.environ)
+         if use_template:
+             self.ensure_dirs()
+ 
+@@ -331,6 +335,7 @@ def prepare_runtime_for_crawl(self, crawl, chrome_binary: str = "", *, use_templ
+         # Anonymous captures use the same runtime lifecycle without accessing
+         # any saved persona, including its lock or authentication files.
+         with self.lock_runtime_for_crawl() if use_template else nullcontext():
++            template = prepare_persona(self) if use_template else None
+             runtime_root.parent.mkdir(parents=True, exist_ok=True)
+             if runtime_root.exists():
+                 shutil.rmtree(runtime_root, ignore_errors=True)
+@@ -344,10 +349,8 @@ def prepare_runtime_for_crawl(self, crawl, chrome_binary: str = "", *, use_templ
+                 browser_binary=chrome_binary,
+             )
+ 
+-            if use_template:
+-                from archivebox.storage.inputs import stage_persona
+-
+-                stage_persona(self, runtime_root)
++            if template is not None:
++                stage_persona(template, runtime_root)
+         # Hooks derive Chrome profile paths from the runtime persona root.
+         # Use the same optional auth discovery as the template persona.
+         return self.runtime_config(runtime_root)
+@@ -393,12 +396,13 @@ def prepare_runtime_for_snapshot(
+             browser_binary=chrome_binary,
+         )
+ 
+-        if crawl_runtime_root is not None:
++        if template_dir is not None and template_dir.parent.is_dir():
++            from archivebox.storage.personas import copy_extras
++
++            copy_extras(template_dir.parent, runtime_root)
+             for filename in ("cookies.txt", "auth.json"):
+-                source = crawl_runtime_root / filename
+-                if not source.is_file():
+-                    source = self.path / filename
+-                if source.is_file():
++                source = template_dir.parent / filename
++                if source.is_file() and not source.is_symlink():
+                     shutil.copy2(source, runtime_root / filename)
+         return self.runtime_config(runtime_root)
+ 
+```
+
+**File**: `archivebox/storage/inputs.py` (modified, +43/-14)
+```diff
+@@ -17,6 +17,7 @@
+ 
+ PERSONA_FILES = ("cookies.txt", "auth.json")
+ PERSONA_KEY = "_ARCHIVE_STORAGE_PERSONA"
++PROFILE = "profile.tar"
+ 
+ 
+ def _encode(name, data):
+@@ -29,13 +30,23 @@ def _decode(name):
+     from .s3 import ArchiveS3Storage
+ 
+     remote = archive_storage().remote
++    if remote is None:
++        raise OSError("Remote storage is unavailable")
+     # Versioned encrypted exports have an exact key. Streaming the body
+     # avoids a HEAD, a temporary file and a transfer pool for each read.
+     with remote.open_body(name) if isinstance(remote, ArchiveS3Storage) and not remote.gzip else remote.open(name, "rb") as stream:
+         return gzip.decompress(cipher(f"{settings.SECRET_KEY}:{name}").decrypt(stream.read()))
+ 
+ 
+-def publish_persona(persona, filenames=PERSONA_FILES, *, exports=None, changes=None):
++def save_object(name, data):
++    remote = archive_storage().remote
++    if remote is None:
++        raise OSError("Remote storage is unavailable")
++    if not remote.exists(name) and remote.save(name, ContentFile(_encode(name, data))) != name:
++        raise OSError("Storage changed the persona object name")
++
++
++def publish_persona(persona, filenames=PERSONA_FILES, *, exports=None, changes=None, profile=None):
+     """Publish an import from disk or an extension update from request bytes."""
+     enabled = settings.ARCHIVE_STORAGE_UPLOAD and "archive_remote" in settings.STORAGES
+     if not enabled and exports is None:
+@@ -49,21 +60,18 @@ def publish_persona(persona, filenames=PERSONA_FILES, *, exports=None, changes=N
+             path = persona.path / filename
+             if filename in filenames and path.is_file() and not path.is_symlink():
+                 exports[filename] = path.read_bytes()
++    if any(filename not in PERSONA_FILES for filename in exports):
++        raise ValueError("Invalid persona export")
++    if profile is not None:
++        exports = {**exports, PROFILE: profile}
+     for filename, data in exports.items():
+-        if filename not in PERSONA_FILES:
+-            raise ValueError(filename)
+         if not enabled:
+             continue
+         version = salted_hmac(f"{persona.pk.hex}/{filename}", data, algorithm="sha256").hexdigest()
+         if versions.get(filename) == version:
+             continue
+         name = f"personas/{persona.pk.hex}/{version}/{filename}"
+-        remote = archive_storage().remote
+-        # A previous export may have the same contents. It is immutable,
+-        # including when two nodes publish identical imports concurrently.
+-        if not remote.exists(name):
+-            if remote.save(name, ContentFile(_encode(name, data))) != name:
+-                raise OSError("Storage changed the persona object name")
++        save_object(name, data)
+         versions[filename] = version
+     if versions:
+         updated[PERSONA_KEY] = versions
+@@ -94,9 +102,15 @@ class PersonaChanged(RuntimeError):
+     pass
+ 
+ 
+-def refresh_persona(persona, exports=None):
++def refresh_persona(persona, exports=None, *, profile=False):
+     """Caller holds the local profile lock. Never write a stale copy back to B2."""
++    if "archive_remote" not in settings.STORAGES:
++        return
+     persona.refresh_from_db(fields=["config"])
++    if profile:
++        from .personas import refresh_profile
++
++        refresh_profile(persona)
+     versions = (persona.config or {}).get(PERSONA_KEY, {})
+     pending = {}
+     for filename in PERSONA_FILES:
+@@ -117,13 +131,14 @@ def refresh_persona(persona, exports=None):
+             stream.write(data)
+ 
+ 
+-def sync_personas(previous=None):
++def sync_personas(previous=None, *, profiles=True):
+     from archivebox.personas.models import Persona
+ 
+     current = {}
+     for persona in Persona.objects.only("name", "config"):
+         try:
+-            if not (persona.config or {}).get(PERSONA_KEY):
++            versions = (persona.config or {}).get(PERSONA_KEY, {})
++            if not any(name in versions for name in PERSONA_FILES):
+                 # Bootstrap only an unpublished template. Old replicas are
+                 # never a source of truth after the first extension update.
+                 if persona.path.is_dir():
+@@ -152,6 +167,10 @@ def signature(persona=persona):
+                 current[persona.pk] = signature()
+         except Exception:
+             logger.exception("Could not sync persona %s", persona.pk)
++    if profiles and settings.ARCHIVE_STORAGE_UPLOAD:
++        from .personas import sync_profiles
++
++        sync_profiles()
+     return current
+ 
+ 
+@@ -171,11 +190,21 @@ def persona_file(persona, filename):
+     return _decode(f"personas/{persona.pk.hex}/{version}/{filename}")
+ 
+ 
+-def stage_persona(persona, runtime_root):
++def prepare_persona(persona):
++    from .personas import refresh_profile
++
+     if not persona._state.adding and "archive_remote" in settings.STORAGES:
+         # A queued crawl may have loaded its Persona before an extension
+-        # update. Pin the current pair once, before starting 
+```
+
+**File**: `archivebox/storage/personas.py` (added, +272/-0)
+```diff
+@@ -0,0 +1,272 @@
++"""Encrypted directory transfers for saved personas and pinned Chrome extensions."""
++
++import hashlib
++import json
++import os
++import re
++import shutil
++import stat
++import tarfile
++import tempfile
++from contextlib import nullcontext
++from pathlib import Path
++
++from atomicwrites import atomic_write
++from django.conf import settings
++from django.utils.crypto import salted_hmac
++
++from .backends import archive_storage
++from .inputs import PERSONA_FILES, PERSONA_KEY, PROFILE, PersonaChanged, _decode, logger, publish_persona, save_object
++
++MARKER = ".archivebox-persona"
++# These belong to the local browser or to the individual crawl. The two
++# exports have their own versions so extension updates stay small and fast.
++LOCAL = {MARKER, ".archivebox-crawl-profile.lock", ".browser", "persona_name.txt", "template_dir.txt", "chrome_binary.txt", *PERSONA_FILES}
++
++
++def entries(root, *, persona=True):
++    def walk(directory):
++        for path in sorted(directory.iterdir()):
++            if persona and directory == root and path.name in LOCAL:
++                continue
++            if directory == root / "chrome_profile" and path.name in {
++                "SingletonLock",
++                "SingletonCookie",
++                "SingletonSocket",
++                "DevToolsActivePort",
++            }:
++                continue
++            info = path.lstat()
++            if stat.S_ISDIR(info.st_mode):
++                yield path, info
++                yield from walk(path)
++            elif stat.S_ISREG(info.st_mode):
++                yield path, info
++
++    if root.is_symlink():
++        raise ValueError("Refusing to mirror a linked persona directory")
++    yield from walk(root)
++
++
++def inventory(root):
++    signature = hashlib.sha256()
++    populated = False
++    for path, info in entries(root):
++        # Ignore directory timestamps. Chrome creates and removes local locks
++        # there, and ensure_dirs creates two empty folders on every new peer.
++        file = stat.S_ISREG(info.st_mode)
++        populated |= file
++        signature.update(os.fsencode(path.relative_to(root)) + b"\0")
++        if file:
++            signature.update(f"{info.st_ino}:{info.st_ctime_ns}:{info.st_size}\0".encode())
++    return signature.hexdigest(), populated
++
++
++def upload_directory(root, prefix, *, persona=True):
++    # Pack small files together, but never feed a whole multi-GB profile to
++    # Fernet. Spill the tar to the data volume rather than the runtime tmpfs.
++    parts = []
++    with tempfile.TemporaryFile(dir=root.parent) as stream:
++        with tarfile.open(fileobj=stream, mode="w") as archive:
++            for path, info in entries(root, persona=persona):
++                member = tarfile.TarInfo(path.relative_to(root).as_posix())
++                member.mode = stat.S_IMODE(info.st_mode) & 0o700
++                member.mtime = info.st_mtime
++                if stat.S_ISDIR(info.st_mode):
++                    member.type = tarfile.DIRTYPE
++                    archive.addfile(member)
++                else:
++                    member.size = info.st_size
++                    with path.open("rb") as source:
++                        if not os.path.samestat(info, os.fstat(source.fileno())):
++                            raise PersonaChanged("File replaced during profile upload")
++                        archive.addfile(member, source)
++        stream.seek(0)
++        while data := stream.read(8 * 1024**2):
++            digest = salted_hmac(prefix, data, algorithm="sha256").hexdigest()
++            save_object(f"{prefix}/{digest}/part", data)
++            parts.append(digest)
++    return json.dumps(parts).encode()
++
++
++def download_directory(root, prefix, manifest, *, persona=True):
++    with tempfile.TemporaryFile(dir=root.parent) as stream:
++        for digest in json.loads(_decode(manifest)):
++            if not re.fullmatch("[0-9a-f]{64}", digest):
++                raise ValueError("Invalid profile part")
++            stream.write(_decode(f"{prefix}/{digest}/part"))
++        stream.seek(0)
++        with tarfile.open(fileobj=stream) as archive:
++            for member in archive:
++                parts = Path(member.name).parts
++                if not parts or (persona and parts[0] in LOCAL) or not (member.isfile() or member.isdir()):
++                    raise ValueError("Invalid profile member")
++                archive.extract(member, root, filter="data")
++
++
++def local_version(root):
++    try:
++        return json.loads((root / MARKER).read_bytes())
++    except FileNotFoundError:
++        return None, None
++
++
++def mark(root, version, signature):
++    with atomic_write(root / MARKER, overwrite=True) as stream:
++        json.dump([version, signature], stream)
++
++
++def refresh_profile(persona):
++    """Install the pinned directory before Chrome clones it. Caller holds the local lock."""
++    version = (persona.config or {}).get(PERSONA_KEY, {}).get(PROFILE)
++    root = persona.path
++    if not versio
+```
+
+**File**: `archivebox/storage/workers.py` (modified, +10/-3)
+```diff
+@@ -900,7 +900,7 @@ def incremental(since):
+     return started
+ 
+ 
+-def follow_personas():
++def follow_personas(*, profiles=False):
+     from django.db import close_old_connections
+     from archivebox.storage.inputs import sync_personas
+ 
+@@ -910,10 +910,15 @@ def follow_personas():
+     while True:
+         try:
+             close_old_connections()
+-            previous = sync_personas(previous)
++            if profiles:
++                from archivebox.storage.personas import sync_profiles
++
++                sync_profiles()
++            else:
++                previous = sync_personas(previous, profiles=False)
+         except Exception:
+             logger.exception("Could not check persona updates")
+-        time.sleep(5)
++        time.sleep(60 if profiles else 5)
+ 
+ 
+ def run(*, previews=False):
+@@ -957,6 +962,8 @@ def run(*, previews=False):
+     since = None
+     if settings.ARCHIVE_STORAGE_UPLOAD:
+         Thread(target=follow_personas, name="persona-sync", daemon=True).start()
++        # Keep large profile transfers independent of lightweight auth updates.
++        Thread(target=follow_personas, kwargs={"profiles": True}, name="profile-sync", daemon=True).start()
+ 
+     sources = None
+     next_scan = 0
+```
+
+**File**: `archivebox/tests/test_storage_update.py` (modified, +151/-0)
+```diff
+@@ -826,3 +826,154 @@ def sync(**files):
+         assert (runtime / "auth.json").read_text().strip() == "{}"
+     finally:
+         p.cleanup_runtime_for_crawl(crawl)
++
++
++@pytest.mark.django_db(transaction=True)
++def test_persona_directory_sync(snapshot, bucket, settings, tmp_path):
++    from archivebox.personas.models import Persona
++    from archivebox.storage.inputs import publish_persona, sync_personas
++
++    settings.ARCHIVE_STORAGE_UPLOAD = True
++    persona = Persona.objects.create(name=f"peer-{snapshot.pk}")
++    persona.ensure_dirs()
++    (persona.path / "auth.json").write_text("{}")
++    publish_persona(persona)
++    files = {
++        "chrome_profile/Default/Preferences": b'{"browser":{}}',
++        "chrome_downloads/large.bin": bytes(range(256)) * 34000,
++        "chrome_extensions/addon/manifest.json": b'{"manifest_version":3}',
++        "chrome_extension/icons/icon.png": (Path(__file__).resolve().parents[2] / "publicsite/assets/icon.png").read_bytes(),
++        "extra/.hidden": b"private persona contents",
++    }
++    for name, data in files.items():
++        path = persona.path / name
++        path.parent.mkdir(parents=True, exist_ok=True)
++        path.write_bytes(data)
++    (persona.path / ".browser").mkdir()
++    (persona.path / ".browser/owner").write_text("local")
++    (persona.path / "external").symlink_to(tmp_path, target_is_directory=True)
++    sync_personas()
++    persona.path.rename(tmp_path / "original")
++    crawl = snapshot.crawl
++    try:
++        persona.prepare_runtime_for_crawl(crawl)
++        runtime = persona.runtime_root_for_crawl(crawl)
++        for root in (persona.path, runtime):
++            for name, data in files.items():
++                assert (root / name).read_bytes() == data
++            assert not (root / ".browser").exists()
++            assert not (root / "external").is_symlink()
++        assert all(files["extra/.hidden"] not in obj.read_bytes() for obj in bucket.rglob("*") if obj.is_file())
++        previous = sync_personas()
++        (persona.path / "extra/.hidden").unlink()
++        (persona.path / "chrome_downloads/large.bin").write_bytes(b"updated")
++        sync_personas(previous)
++        persona.path.rename(tmp_path / "updated")
++        (tmp_path / "original").rename(persona.path)
++        sync_personas()
++        assert not (persona.path / "extra/.hidden").exists()
++        assert (persona.path / "chrome_downloads/large.bin").read_bytes() == b"updated"
++        assert (persona.path / ".browser/owner").read_text() == "local"
++        persona.prepare_runtime_for_snapshot(snapshot)
++        peer = persona.runtime_root_for_snapshot(snapshot)
++        assert (peer / "extra/.hidden").read_bytes() == files["extra/.hidden"]
++        assert (peer / "chrome_downloads/large.bin").read_bytes() == files["chrome_downloads/large.bin"]
++        persona.prepare_runtime_for_crawl(crawl, use_template=False)
++        assert not (runtime / "extra").exists()
++    finally:
++        persona.cleanup_runtime_for_crawl(crawl)
++
++
++@pytest.mark.django_db(transaction=True)
++def test_chrome_reopens_replicated_persona(snapshot, bucket, settings, tmp_path, browser_runtime, recursive_test_site):
 +    from playwright.sync_api import sync_playwright
- 
-     from archivebox.core.models import ArchiveResult, Snapshot
-     from archivebox.crawls.models import Crawl
-@@ -54,84 +52,98 @@ def test_search_waves_preserve_selection(archivebox_daemon_server, browser_runti
-     admin_url = f"http://admin.archivebox.localhost:{server.port}"
-     with sync_playwright() as playwright:
-         browser = playwright.chromium.launch(executable_path=str(browser_runtime["chrome_binary"]), args=browser_runtime["chrome_args"])
--        page = browser.new_page(viewport={"width": width, "height": 1000})
--        page.goto(f"{admin_url}/admin/login/?next=/admin/core/snapshot/")
--        page.locator('[name="username"]').fill(owner.username)
--        page.locator('[name="password"]').fill("testpassword")
--        page.get_by_role("button", name="Log in", exact=True).click()
--        page.locator('#changelist-search [role="combobox"]').fill('title:Streamselection OR "late-match"')
--        # Rows can now arrive several times before the deep scan has finished.
--        # Exercise selection during that interval, then check the settled UI
--        # against the actual stream completion event.
--        with page.expect_event("requestfinished", predicate=lambda request: "/search-stream/" in request.url) as search:
--            page.locator('#changelist-search [role="combobox"]').press("Enter")
--            checkboxes = page.locator("#result_list input.action-select")
--            expect(checkboxes).to_have_count(50)
--            old_row = page.locator("#result_list tbody tr").first.element_handle()
--            preview = page.locator("#result_list tbody tr").first.locator(".snapshot-thumbnail img.screenshot-thumbnail")
--            expect(preview).to_be_visible()
--            image = preview.element_handle()
--            source = image.get_attribute("src")
--            selected_id = checkboxes.first.input_value()
--            if across:
--                if width <= 767:
--                    page.locator(".snapshot-count-toggle").click()
--                    page.locator('#snapshot-count-menu [data-selection="matches"]').click()
--                else:
--                    page.locator(".action-total-select").click()
--                expect(page.locator("input.select-across")).to_have_value("1")
-+        try:
-+            # The four selection modes share read-only captured content and
-+            # the same search index, but must not share browser-session state.
-+            for width in (390, 1600):
-+                for across in (False, True):
-+                    with subtests.test(width=width, across=across):
-+                        context = browser.new_context(viewport={"width": width, "height": 1000})
-+                        try:
-+                            _check_search_waves(context.new_page(), admin_url, owner.username, across, width)
-+                        finally:
-+                            context.close()
-+        finally:
++    from archivebox.personas.models import Persona
++    from archivebox.storage.inputs import sync_personas
++
++    settings.ARCHIVE_STORAGE_UPLOAD = True
++    persona = Persona.objects.create(name=f"chrome-{snapshot.pk}")
++    persona.ensure_dirs()
++    launch = {"executable_path": str(browser_runtime["chrome_binary"]), "args": browser_runtime["chrome_args"]}
++    origin = recursive_test_site["root_url"]
++    with sync_playwright() as playwright:
++        browser = playwright.chromium.launch_persistent_context(persona.CHROME_USER_DATA_DIR, **launch)
++        page = browser.new_page()
++        page.goto(origin)
++        page.evaluate("localStorage.setItem('replica', 'preserved')")
++        browser.close()
++    sync_personas()
++    persona.path.rename(tmp_path / "original-browser")
++    crawl = snapshot.crawl
++    try:
++        persona.prepare_runtime_for_crawl(crawl)
++        runtime_profile = persona.runtime_profile_dir_for_crawl(crawl)
++        with sync_playwright() as playwright:
++            browser = playwright.chromium.launch_persistent_context(str(runtime_profile), **launch)
++            page = browser.new_page()
++            page.goto(origin)
++            assert page.evaluate("localStorage.getItem('replica')") == "preserved"
 +            browser.close()
++    finally:
++        persona.cleanup_runtime_for_crawl(crawl)
 +
 +
-+def _check_search_waves(page, admin_url, username, across, width):
-+    from playwright.sync_api import expect
++@pytest.mark.django_db(transaction=True)
++def test_import_publishes_profile_before_first_peer_crawl(snapshot, bucket, settings, tmp_path):
++    from archivebox.personas.importers import import_persona_from_source
++    from archivebox.personas.models import Persona
++    from archivebox.tests.test_ui_admin_persona import _make_profile_source
 +
-+    page.goto(f"{admin_url}/admin/login/?next=/admin/core/snapshot/")
-+    page.locator('[name="username"]').fill(username)
-+    page.locator('[name="password"]').fill("testpassword")
-+    page.get_by_role("button", name="Log in", exact=True).click()
-+    page.locator('#changelist-search [role="combobox"]').fill('title:Streamselection OR "late-match"')
-+    # Rows can now arrive several times before the deep scan has finished.
-+    # Exercise selection during that interval, then check the settled UI
-+    # against the actual stream completion event.
-+    with page.expect_event("requestfinished", predicate=lambda request: "/search-stream/" in request.url) as search:
-+        page.locator('#changelist-search [role="combobox"]').press("Enter")
-+        checkboxes = page.locator("#result_list input.action-select")
-+        expect(checkboxes).to_have_count(50)
-+        old_row = page.locator("#result_list tbody tr").first.element_handle()
-+        preview = page.locator("#result_list tbody tr").first.locator(".snapshot-thumbnail img.screenshot-thumbnail")
-+        expect(preview).to_be_visible()
-+        image = preview.element_handle()
-+        source = image.get_attribute("src")
-+        selected_id = checkboxes.first.input_value()
-+        if across:
-+            if width <= 767:
-+                page.locator(".snapshot-count-toggle").click()
-+                page.locator('#snapshot-count-menu [data-selection="matches"]').click()
-          
++    settings.ARCHIVE_STORAGE_UPLOAD = True
++    persona = Persona.obje
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2029** (closed): Reserve the SQLite writer before deleting users (@pirate)
-- **PR #2028** (closed): Name the caller of slow directory containment opens (@pirate)
-- **PR #2027** (closed): Preserve local crawl aborts during cancellation polling (@pirate)
-- **PR #2025** (closed): Isolate Sonic listeners in CLI update tests (@pirate)
-- **PR #2023** (closed): Restore numeric tag links in SnapshotAdmin (@pirate)
-- **PR #2019** (closed): Expose Domains form-backed crawl creation via API (@pirate)
+- **PR #2048** (2026-12-19): Let measured memory bound capture concurrency growth (@pirate)
+- **PR #2046** (2026-12-19): Seed three editable rules for stalled captures, retries and depth=1 (@pirate)
+- **PR #2045** (2026-12-19): Seed editable smart folders once for new ArchiveBox collections (@pirate)
+- **PR #2043** (2026-12-18): Unify snapshot file browsing, previews and shareable URLs (@pirate)
+- **PR #2042** (closed): Fix Community and Read the Docs links in README (@alicodezx)
+- **PR #2041** (closed): Count deleted snapshots and crawls separately from cascaded rows (@pirate)
 
 ---
 
@@ -1718,31 +2191,45 @@ Django 6.1.3 is affected by critical and high security advisories. Update the ex
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Require Django 6.1.4 for security fixes
+## X. Report unavailable provider personas separately from replay regressions
 
 **RULE**:
-When implementing operations in `pyproject.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ArchiveBox/ArchiveBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/provider-replay.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ArchiveBox/ArchiveBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3b121b4a`: Require Django 6.1.4 for security fixes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fe030f89`: Report unavailable provider personas separately from replay regressions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `pyproject.toml`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/provider-replay.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-    "django>=6.1.4",
+        name: Checkout shared provider test helpers
+          # Pin the helpers without overriding the installed plugin recipes.
+          ref: 36fdd2ce7aa3d393adfec38a2c3f629fe8f13708
+          sparse-checkout: |
+            /.github/ci_chrome_sandbox.py
+            /.github/ci_provider.py
+          # Individual providers can still run when the shared persona is absent.
+          if [[ -z "$PROVIDER_AUTH_STORAGE_JSON" ]]; then PROVIDER_AUTH_STORAGE_JSON='{}'; fi
+          PYTHONPATH: ${{ github.workspace }}/.provider-ci-helper/.github
+          xvfb-run -a uv run --no-cache --no-sync --no-sources pytest -p ci_provider -q -rs "$TEST_PATH" \
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-    "django>=6.1.3",
+        name: Checkout shared Chrome sandbox helper
+          # Pin the helper without overriding the installed plugin recipes.
+          ref: c765057820240a6e5c145152b4ff387fe091aeb5 # v1.14.106
+          sparse-checkout: /.github/ci_chrome_sandbox.py
+          : "${PROVIDER_AUTH_STORAGE_JSON:?Missing provider-capture authentication secret}"
+          xvfb-run -a uv run --no-cache --no-sync --no-sources pytest -q "$TEST_PATH" \
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3b121b4a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fe030f89` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

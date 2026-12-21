@@ -20727,3 +20727,5 @@ Every entry in this ledger must capture:
 | `learn-github-apache-maka` | `https://github.com/apache/maka` | `f83734d5` | Multi-dimensional audit evidence | 2026-12-21T04:58:46.466Z |
 | `learn-github-webrecorder-browsertrix-crawler` | `https://github.com/webrecorder/browsertrix-crawler` | `ec9d9a47` | Multi-dimensional audit evidence | 2026-12-21T04:58:48.356Z |
 | `learn-github-matrixorigin-matrixone` | `https://github.com/matrixorigin/matrixone` | `042dd57d` | Multi-dimensional audit evidence | 2026-12-21T04:58:59.228Z |
+| `learn-github-el4cteo-fast-anything` | `https://github.com/EL4CTEO/fast-anything` | `632f1fbc` | Multi-dimensional audit evidence | 2026-12-21T05:15:37.714Z |
+| `learn-github-archivebox-archivebox` | `https://github.com/ArchiveBox/ArchiveBox` | `f354d254` | Multi-dimensional audit evidence | 2026-12-21T05:15:41.316Z |

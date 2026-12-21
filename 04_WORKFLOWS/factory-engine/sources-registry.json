@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-21T04:59:03.545Z",
-    "lastVerified": "2026-12-21T04:59:03.545Z",
+    "lastChecked": "2026-12-21T05:15:45.671Z",
+    "lastVerified": "2026-12-21T05:15:45.671Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -337,8 +337,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-21T04:20:47.203Z",
-    "lastVerified": "2026-12-21T04:20:47.203Z",
+    "lastChecked": "2026-12-21T05:15:45.658Z",
+    "lastVerified": "2026-12-21T05:15:45.658Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -583,9 +583,9 @@
   "open-policy-agent-gatekeeper": {
     "name": "gatekeeper",
     "officialUrl": "https://github.com/open-policy-agent/gatekeeper",
-    "lastChecked": "2026-12-20T01:09:20.830Z",
+    "lastChecked": "2026-12-21T05:15:38.409Z",
     "revisionIdentifier": "134f98ca",
-    "lastVerified": "2026-12-20T01:09:20.830Z"
+    "lastVerified": "2026-12-21T05:15:38.409Z"
   },
   "nolabs-ai-nono": {
     "name": "nono",
@@ -1729,9 +1729,9 @@
   "nexus-xyz-nexus-zkvm": {
     "name": "nexus-zkvm",
     "officialUrl": "https://github.com/nexus-xyz/nexus-zkvm",
-    "lastChecked": "2026-12-20T21:43:12.609Z",
+    "lastChecked": "2026-12-21T05:15:40.729Z",
     "revisionIdentifier": "f2ad1265",
-    "lastVerified": "2026-12-20T21:43:12.609Z"
+    "lastVerified": "2026-12-21T05:15:40.729Z"
   },
   "memvid-memvid": {
     "name": "memvid",
@@ -3698,9 +3698,9 @@
   "featureform-featureform": {
     "name": "featureform",
     "officialUrl": "https://github.com/featureform/featureform",
-    "lastChecked": "2026-12-19T22:29:19.908Z",
+    "lastChecked": "2026-12-21T05:15:43.554Z",
     "revisionIdentifier": "dc8b9fca",
-    "lastVerified": "2026-12-19T22:29:19.908Z"
+    "lastVerified": "2026-12-21T05:15:43.554Z"
   },
   "pemistahl-grex": {
     "name": "grex",
@@ -8527,9 +8527,9 @@
   "russhwolf-multiplatform-settings": {
     "name": "multiplatform-settings",
     "officialUrl": "https://github.com/russhwolf/multiplatform-settings",
-    "lastChecked": "2026-12-17T19:13:47.904Z",
+    "lastChecked": "2026-12-21T05:15:35.479Z",
     "revisionIdentifier": "f95cdff4",
-    "lastVerified": "2026-12-17T19:13:47.904Z"
+    "lastVerified": "2026-12-21T05:15:35.479Z"
   },
   "oven-sh-bun": {
     "name": "oven-sh/bun",
@@ -9318,14 +9318,14 @@
     "officialUrl": "https://github.com/EL4CTEO/fast-anything",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-19T12:15:46.901Z",
-    "lastVerified": "2026-12-19T12:15:46.901Z",
+    "lastChecked": "2026-12-21T05:15:35.071Z",
+    "lastVerified": "2026-12-21T05:15:35.071Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-el4cteo-fast-anything",
-    "contentHash": "53133a6091e0d1d1600490e74df3cbf3b3f81a24d5f154b640b3209a36cea893",
+    "contentHash": "5f682673ed36ec97ecf4d0c89d049fc56b4aef247bff537d5ad2a8fa0417a3bd",
     "promotedRulesCount": 1,
-    "recentFixesCount": 6,
+    "recentFixesCount": 1,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -10845,14 +10845,14 @@
     "officialUrl": "https://github.com/ArchiveBox/ArchiveBox",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-15T10:59:17.106Z",
-    "lastVerified": "2026-12-15T10:59:17.106Z",
+    "lastChecked": "2026-12-21T05:15:38.810Z",
+    "lastVerified": "2026-12-21T05:15:38.810Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-archivebox-archivebox",
-    "contentHash": "4542b6996fcb6ebb6eb9ff915c2263e0ad5e5e308b6687a18fc55651ab29ed83",
+    "contentHash": "b6090a8ef78e0106c1344340cba27f1e63d9ad603686775128cfe4597ca60992",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

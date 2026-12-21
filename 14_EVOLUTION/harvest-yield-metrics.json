@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-21T04:58:59.235Z",
-  "total_cycles_completed": 19434,
-  "total_learnings_persisted": 19434,
-  "total_rules_promoted": 16459,
+  "last_updated": "2026-12-21T05:15:41.325Z",
+  "total_cycles_completed": 19436,
+  "total_learnings_persisted": 19436,
+  "total_rules_promoted": 16461,
   "history": [
-    {
-      "timestamp": "2026-12-19T23:12:20.103Z",
-      "repository": "LiquidAI/d1-3B",
-      "learningId": "learn-huggingface-liquidai-d1-3b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-19T23:12:23.796Z",
-      "repository": "Orange-OpenSource/hurl",
-      "learningId": "learn-github-orange-opensource-hurl",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-19T23:12:28.439Z",
       "repository": "react-hook-form/react-hook-form",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-21T04:58:59.235Z",
       "repository": "matrixorigin/matrixone",
       "learningId": "learn-github-matrixorigin-matrixone",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T05:15:37.723Z",
+      "repository": "EL4CTEO/fast-anything",
+      "learningId": "learn-github-el4cteo-fast-anything",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-21T05:15:41.325Z",
+      "repository": "ArchiveBox/ArchiveBox",
+      "learningId": "learn-github-archivebox-archivebox",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
