@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-21T05:54:41.515Z",
+  "last_updated": "2026-12-21T06:07:19.032Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5301,14 +5301,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-projectdiscovery-nuclei",
-      "content_hash": "9944113e76d979afdbf3b480dfd357a8f5786db8405fed65f245a0931a5ed3f3",
-      "verified_at": "2026-12-20T22:35:06.441Z",
+      "content_hash": "3d1bbc86fed277cf6e4165aaf9dfaa42a81554eabf7ee0279cfcb4438a957bfa",
+      "verified_at": "2026-12-21T06:07:19.031Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T22:35:06.441Z"
+      "last_updated": "2026-12-21T06:07:19.031Z"
     },
     "okteto/okteto": {
       "repository": "okteto/okteto",
@@ -11676,14 +11676,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mrkai77-loop",
-      "content_hash": "4e36fb5f10a1d5a1de2752e0b66f1c095d97468634322306c5896d114aea160a",
-      "verified_at": "2026-12-17T19:58:22.844Z",
+      "content_hash": "a47227db08487f9bc2f672f89f18a12fa37cd6062499b5b7bd7d9e376530eeca",
+      "verified_at": "2026-12-21T06:07:14.154Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T19:58:22.844Z"
+      "last_updated": "2026-12-21T06:07:14.154Z"
     },
     "tokio-rs/tokio": {
       "repository": "tokio-rs/tokio",
@@ -14091,14 +14091,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-fb55-htmlparser2",
-      "content_hash": "586ca1e9277705febf886d71364b2b79950f21765c8472e6817cddd3fac1cc57",
-      "verified_at": "2026-12-15T12:24:34.499Z",
+      "content_hash": "2b488b2104ac46b9fd7cff60396fa4418d061fc4d6d1c953e4913501715c9ce5",
+      "verified_at": "2026-12-21T06:07:11.771Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T12:24:34.499Z"
+      "last_updated": "2026-12-21T06:07:11.771Z"
     },
     "inikulin/parse5": {
       "repository": "inikulin/parse5",

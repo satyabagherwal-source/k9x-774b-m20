@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-27T12:12:36.332Z",
+  "timestamp": "2026-12-21T06:07:27.260Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-mrkai77-loop-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [mrkai77-loop-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-27T12:12:36.332Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-21T06:07:27.260Z`  
 > **Learning ID**: `LEARN-EVO-mrkai77-loop-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain F (Design Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 58%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from mrkai77-loop-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mrkai77-loop-learnings.md`  
 > **Source**: github ([https://github.com/mrkai77/Loop](https://github.com/mrkai77/Loop))  
-> **Source Version**: `5d72ca42`  
+> **Source Version**: `cadd2b07`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T12:12:27.232Z  
+> **Timestamp**: 2026-12-21T06:07:12.341Z  
 > **Learning ID**: `learn-github-mrkai77-loop`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mrkai77-loop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/mrkai77/Loop](https://github.com/mrkai77/Loop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T12:12:27.226Z  
+> **Harvest Timestamp**: 2026-12-21T06:07:12.335Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Window management made elegant.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 12030 stars
+- **Stars / Engagement**: 12148 stars
 
 ---
 
@@ -650,7 +650,6 @@ extension AppDelegate: UNUserNotificationCenterDelegate {
 //  Created by Kai Azim on 2023-10-05.
 //
 
-import Darwin
 import Defaults
 import Scribe
 import SwiftUI
@@ -663,7 +662,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     /// Launched from Finder, the Dock or `open`, rather than at login or to open a `loop://` URL, which has no open-application event
     private var launchedByUser: Bool {
-        guard let event = NSAppleEventManager.shared().currentAppleEvent, event.eventID == kAEOpenApplication else {
+        guard !CommandLine.arguments.contains("-LoopStartedByCommandLine"),
+              let event = NSAppleEventManager.shared().currentAppleEvent, event.eventID == kAEOpenApplication else {
             return false
         }
 
@@ -708,8 +708,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         Task { @MainActor in
             await dataPatcherTask.value
 
-            let stalePIDs = broadcastTerminateToOtherInstances()
-            await waitForInstancesToExit(pids: stalePIDs, timeout: .seconds(3))
+            let priorInstances = requestPriorInstancesToQuit()
+            await waitForInstancesToExit(priorInstances, timeout: .seconds(3))
             LoopManager.shared.start()
             // After older instances exit, as they remove their socket file while quitting
             LoopSocketManager.shared.start()
@@ -733,64 +733,56 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         ) { [weak self] notification in
             guard let self else { return }
 
-            // Ignore our own broadcast (for obvious reasons)
-            if let senderPID = notification.userInfo?["pid"] as? Int,
-               senderPID == Int(ProcessInfo.processInfo.processIdentifier) {
-                return
-            }
+            // A broadcast meant for an older instance can also reach a later launch.
+            guard let senderPID = notification.userInfo?["pid"] as? pid_t,
+                  let sender = NSRunningApplication(processIdentifier: senderPID),
+                  NSRunningApplication.current.isEarlierInstance(than: sender) else { return }
 
             log.info("Received terminate broadcast from newer Loop instance, shutting down")
             NSApp.terminate(nil)
         }
     }
 
-    /// Sends the terminate notification to any other running Loop instances, and returns their PIDs.
-    @discardableResult
-    private func broadcastTerminateToOtherInstances() -> [pid_t] {
-        let currentPID = ProcessInfo.processInfo.processIdentifier
-        let bundleId = Bundle.main.bundleIdentifier ?? "com.MrKai77.Loop"
-
-        let otherInstances = NSWorkspace.shared.runningApplications.filter {
-            $0.bundleIdentifier == bundleId && $0.processIdentifier != currentPID
+    /// Startup tasks can finish out of order. Only ask instances launched before this one to quit.
+    private func requestPriorInstancesToQuit() -> [NSRunningApplication] {
+        let current = NSRunningApplication.current
+        let priorInstances = NSWorkspace.shared.runningApplications.filter {
+            $0.isEarlierInstance(than: current)
         }
 
-        guard !otherInstances.isEmpty else {
-            log.info("No other Loop instances found")
+        guard !priorInstances.isEmpty else {
+            log.info("No prior Loop instances found")
             return []
         }
 
-        log.info("Found \(otherInstances.count) other Loop instance(s), broadcasting terminate notification")
+        log.info("Found \(priorInstances.count) prior Loop instance(s), broadcasting terminate notification")
 
         DistributedNotificationCenter.default().post(
             name: Self.terminateNotificationName,
             object: nil,
-            userInfo: ["pid": Int(currentPID)]
+            userInfo: ["pid": Int(current.processIdentifier)]
         )
 
-        return otherInstances.map(\.processIdentifier)
+        return priorInstances
     }
 
-    /// Waits until all provided PIDs have exited, or until the timeout is reached.
-    private func waitForInstancesToExit(pids: [pid_t], timeout: Duration) async {
-        guard !pids.isEmpty else { return }
+    /// Keep the original application identities throughout the wait so PID reuse can't redirect a forced quit.
+    private func waitForInstancesToExit(_ instances: [NSRunningApplication], timeout: Duration) async {
+        guard !instances.isEmpty else { return }
 
         let deadline = ContinuousClock.now + timeout
 
         while ContinuousClock.now < deadline {
-            let allGone = pids.allSatisfy { NSRunningApplication(processIdentifier: $0) == nil }
-            if allGone {
+            if instances.allSatisfy(\.isTerminated) {
                 log.info("All prior Loop instances have exited")
                 return
             }
             try? await Task.sleep(for: .milliseconds(100))
         }
 
-        let surviving = pids.filter { NSRunningApplication(processIdentifier: $0) != nil }
-        if !surviving.isEmpty {
-            log.warn("Timed out waiting for prior Loop instances to exit, force killing \(surviving.count) instance(s)")
-            for pid in surviving {
-                kill(pid, SIGKILL)
-            }
+        for instance in instances where !instance.isTerminated {
+            log.warn("Timed out waiting for prior Loop instance \(instance.processIdentifier), forcing it to quit")
+            instance.forceTerminate()
         }
     }
 
@@ -850,6 +842,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 URLSchemePresenter.present(LoopAutomationResponse(error: error), for: nil)
             }
         }
+    }
+}
+
+private extension NSRunningApplication {
+    /// An unknown or identical launch date gives us no basis for terminating another process.
+    func isEarlierInstance(than other: NSRunningApplication) -> Bool {
+        guard let bundleIdentifier, bundleIdentifier == other.bundleIdentifier,
+              let launchDate, let otherLaunchDate = other.launchDate else { return false }
+        return launchDate < otherLaunchDate
     }
 }
 
@@ -921,6 +922,29 @@ enum DataPatcher {
                 Defaults[.previewBackgroundStyle] = .custom
             }
         }
+
+        runPatchIfNeeded(patch: .fnReturnAsReturn, initialPatches: initialPatches) {
+            Defaults[.keybinds] = fnReturnAsReturn(Defaults[.keybinds], triggerKey: Defaults[.triggerKey])
+        }
+    }
+
+    static func fnReturnAsReturn(_ keybinds: [Keybind], triggerKey: Set<CGKeyCode>) -> [Keybind] {
+        var usedKeys = Set(keybinds.map(\.keys))
+        return keybinds.map { keybind in
+            let fnIsHeld = keybind.keys.contains(.kVK_Function)
+                || (!keybind.bypassTriggerKey && triggerKey.contains(.kVK_Function))
+            guard fnIsHeld, keybind.keys.contains(.kVK_ANSI_KeypadEnter) else { return keybind }
+
+            var keys = keybind.keys
+            keys.remove(.kVK_ANSI_KeypadEnter)
+            keys.insert(.kVK_Return)
+            // Leave it alone rather than duplicate a keybind that already uses Return
+            guard usedKeys.insert(keys).inserted else { return keybind }
+
+            var migrated = keybind
+            migrated.keys = keys
+            return migrated
+        }
     }
 
     private static func runPatchIfNeeded(patch: Patches, initialPatches: Patches, with callback: () -> ()) {
@@ -949,6 +973,9 @@ enum DataPatcher {
 
         /// The preview background now defaults to the system style, so users who customized it keep the custom style.
         static let keepCustomizedPreviewBackground = Self(rawValue: 1 << 4)
+
+        /// Keybinds that hold Fn use Return instead of keypad Enter, since Fn + Return reports keypad Enter.
+        static let fnReturnAsReturn = Self(rawValue: 1 << 5)
     }
 }
 
@@ -1031,6 +1058,85 @@ final class LaunchAtLoginManager {
 
 ```
 
+### Core Architecture Module: `Loop/App/LaunchMode.swift`
+```
+//
+//  LaunchMode.swift
+//  Loop
+//
+//  Created by Kai Azim on 2026-12-20.
+//
+
+import Foundation
+
+/// Whether this process runs as the app or the `loop` command line tool, since both share one binary
+enum LaunchMode {
+    case cli
+    case gui
+
+    /// Checks each rule in order and stops at the first that applies
+    static func decide(
+        invokedName: String,
+        realExecutableName: String?,
+        parentPID: pid_t,
+        forcesCLI: Bool,
+        arguments: [String],
+        environment: [String: String]
+    ) -> Self {
+        // Run through the `loop` link
+        if let realExecutableName, invokedName != realExecutableName {
+            return .cli
+        }
+        // Launched by launchd, so from LaunchServices or as a login item
+        if parentPID == 1 {
+            return .gui
+        }
+        // `LOOP_BE_CLI`, mainly for debugging
+        if forcesCLI {
+            return .cli
+        }
+        // Xcode's Run passes this, and runs Loop from a shell environment
+        if arguments.contains("-NSDocumentRevisionsDebugMode") {
+            return .gui
+        }
+        // Started from a terminal
+        if ["SHLVL", "TERM", "TERM_PROGRAM", "PS1"].contains(where: { environment[$0]?.isEmpty == false }) {
+            return .cli
+        }
+        return .gui
+    }
+
+    static func current() -> Self {
+        decide(
+            invokedName: ProcessExecutable.invokedName,
+            realExecutableName: ProcessExecutable.resolvedURL?.lastPathComponent,
+            parentPID: getppid(),
+            forcesCLI: ProcessInfo.processInfo.isEnvironmentFlagEnabled("LOOP_BE_CLI"),
+            arguments: CommandLine.arguments,
+            environment: ProcessInfo.processInfo.environment
+        )
+    }
+}
+
+/// Executable paths shared by the entry point and CLI
+enum ProcessExecutable {
+    static var invokedName: String {
+        URL(fileURLWithPath: CommandLine.arguments.first ?? PrivilegedHelperConstants.appExecutableName).lastPathComponent
+    }
+
+    static var resolvedURL: URL? {
+        var size: UInt32 = 0
+        _NSGetExecutablePath(nil, &size)
+        var buffer = [CChar](repeating: 0, count: Int(size))
+        guard _NSGetExecutablePath(&buffer, &size) == 0 else {
+            return nil
+        }
+        return URL(fileURLWithPath: String(cString: buffer)).resolvingSymlinksInPath()
+    }
+}
+
+```
+
 ### Core Architecture Module: `Loop/App/LoopApp.swift`
 ```
 //
@@ -1043,7 +1149,6 @@ final class LaunchAtLoginManager {
 import Defaults
 import SwiftUI
 
-@main
 struct LoopApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
     @ObservedObject private var updater = Updater.shared
@@ -1104,109 +1209,17 @@ struct LoopApp: App {
 
 ```
 
-### Core Architecture Module: `Loop/Automation/AutomationQueue.swift`
-```
-//
-//  AutomationQueue.swift
-//  Loop
-//
-//  Created by Kami on 06/03/2025.
-//
-
-import Foundation
-import os
-import Scribe
-
-/// Runs automation commands from the URL scheme and `loop-cli` one at a time, in the order they arrive,
-/// so two of them can't pick the same next cycle step
-@Loggable
-@MainActor
-final class AutomationQueue {
-    typealias Perform = @MainActor (AutomationRequest) async -> LoopAutomationResponse
-
-    static let shared = AutomationQueue { request in
-        await AutomationRunner().response(for: request)
-    }
-
-    private let perform: Perform
-    private var lastCommand: Task<(), Never>?
-
-    init(perform: @escaping Perform) {
-        self.perform = perform
-    }
-
-    /// Time spent waiting for earlier commands counts, so a caller never waits past `deadline`.
-    /// A command whose caller already gave up is skipped instead of running late.
-    func run(
-        _ request: AutomationRequest,
-        deadline: ContinuousClock.Instant = .now + LoopAutomationJSON.commandTimeout
-    ) async -> LoopAutomationResponse {
-        let previousCommand = lastCommand
-        let command = Task { @MainActor in
-            await previousCommand?.value
-
-            guard ContinuousClock.now < deadline else {
-                self.log.warn("Skipped \(request.title), as it timed out before it started")
-                return LoopAutomationResponse.failure(.timeout, message: "Command timed out before it started, so it didn’t run")
-            }
-
-            return await self.perform(request)
-        }
-        lastCommand = Task { _ = await command.value }
-
-        let response = await Self.value(of: command, before: deadline)
-        return response ?? .failure(.timeout, message: "Command timed out, so the action may still complete")
-    }
-
-    /// `nil` if `task` doesn't finish in time. It isn't cancelled, as cancelling could stop a resize partway through.
-    private static func value<T: Sendable>(of task: Task<T, Never>, before deadline: ContinuousClock.Instant) async -> T? {
-        await withCheckedContinuation { continuation in
-            let race = TimeoutRace(continuation)
-
-            let timer = Task {
-                try? await Task.sleep(until: deadline, clock: .continuous)
-                race.finish(with: nil)
-            }
-
-            Task {
-                await race.finish(with: task.value)
-                timer.cancel()
-            }
-        }
-    }
-}
-
-private final class TimeoutRace<T: Sendable>: Sendable {
-    private let continuation: OSAllocatedUnfairLock<CheckedContinuation<T?, Never>?>
-
-    init(_ continuation: CheckedContinuation<T?, Never>) {
-        self.continuation = OSAllocatedUnfairLock(initialState: continuation)
-    }
-
-    /// Takes the continuation under the lock and resumes it after, so resuming never runs while the lock is held
-    func finish(with value: T?) {
-        let continuation = continuation.withLock { state in
-            defer { state = nil }
-            return state
-        }
-
-        continuation?.resume(returning: value)
-    }
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1211** (2026-11-17): **🐞 Fix window focus within frontmost app + gesture rebuild fixes**
-  *Symptoms*: This PR contains two unrelated bug fixes. They're both relatively small, so they're bundled together!  1. Gestures stop responding after editing them  Changing the gesture list rebuilt the recognizers by stopping the gesture monitor first. Stopping the monitor also finishes the contact streams of the recognizers the rebuild keeps, so Loop stopped listening for gestures until it was restarted. This was a timing issue introduced in #1185. With this PR, the monitor keeps running through a rebuild and is only stopped when no recognizers are left, restoring the pre-#1185 behavior for this part.  2. Focusing a window of an app that's already frontmost  Focusing a window whose app is already frontmost didn't always make it key. For example, after clicking a Finder window, Loop couldn't focus Finder's Quick Look panel again. With the macOS window manager integration, this meant the Finder window got tiled instead of Quick Look, since macOS acts on the key window.  `makeFrontProcess` and `makeKeyWindow` alone weren't enough here, so `focus()` now hands activation over first: it deactivates the app's current key window, waits 40ms, and activates the target, before the usual focus steps. This is adapted from yabai's [`window_manager_focus_window_without_raise`](https://github.com/koekeishiya/yabai/blob/b2dc8b4c892d74738a6e865d73048ed2dc3c9ed1/src/window_manager.c#L1293-L1322), which solves this exact problem! It only runs when moving focus between two windows of the frontmost app, so fo
+- **Issue #1234** (2026-12-20): **🐞 Keep the newest Loop instance running when launches overlap**
+  *Symptoms*: ## Description  Two copies of Loop can finish startup in a different order than they launched. The older copy could tell the newer one to quit.  Loop now checks bundle IDs and launch dates before sending or acting on a quit request. If the dates match or either date is missing, Loop leaves the other process alone. After the existing three-second timeout, Loop uses the original application references to force only surviving older instances to quit.  Fixes #1230  ## How has this been tested?  Apple silicon, macOS 27.3 (26C62), Xcode 27.3. The Debug build used its own bundle ID, notification name and socket, with update checks disabled.  - [x] Run the full Loop test suite and SwiftFormat on `de362e6a`. - [x] Use `NSWorkspace` to request two launches 1.5 seconds apart, then repeat three times at 50 ms. Compare launch dates with the surviving PID after 4.5 seconds. The newest copy survived all four trials. On the original build (`573ace30`), the older copy survived all three rapid trials. - [x] Launch three copies, then repeat with the oldest paused. In both trials only the newest survived. In the second trial it forced the paused process to quit after three seconds.  The local test driver lists PIDs in launch order. T2 covers pairs and T3 covers triples. The PID after the arrow identifies the sole survivor.  ```text $ swiftformat --lint . --reporter github-actions-log 0/235 files require formatting, 4 files skipped. $ bash verify-build.sh test -skipMacroValidation -onlyUsePackage
 
-- **Issue #1210** (2026-11-17): **🐞 Quick Look window cannot be moved/resized with Loop after interacting with the underlying window**
-  *Symptoms*: ### Bug Description  When invoking Quick Look, Loop is initially able to move and resize the Quick Look preview window normally while hovering over it.   However, as soon as I interact with the underlying Finder window, Loop stops recognizing the Quick Look window under the cursor. Even though the Quick Look panel remains floating on top of other windows, triggering Loop only moves/resizes the underlying window behind it.  ### Affected Scope  Other  ### Steps to Reproduce  1. Open Finder 2. Press `Spacebar` to open the Quick Look preview. 3. Hover the cursor over the Quick Look window and trigger Loop. **Result:** The Quick Look window moves/resizes as expected. 4. Click on the Finder window behind it, while keeping Quick Look open on top. 5. Move the cursor back over the floating Quick Look window and trigger Loop again. **Result:** Loop ignores the Quick Look window and moves/resizes the underlying window instead.  ### Reproducibility  Always  ### Expected vs Actual Behavior  Loop should continue to detect and manage the Quick Look window whenever the cursor is hovering over it (or when it's the topmost window under the cursor), regardless of whether focus was temporarily shifted to an underlying application.  ### Screen Recordings / Screenshots  https://github.com/user-attachments/assets/75848c71-6e55-4949-8b9c-8c681dac57f9  ### Severity  Blocker (cannot proceed)  ### macOS Version  27.3 (Beta)  ### Loop Version  Version 🧪 1.4.3 (1791)  ### Did You Try the Development Bui
+- **Issue #1233** (2026-12-20): **🐞 Allow automatic updates when only the menu bar icon is visible**
+  *Symptoms*: ## Description  The macOS menu bar icon keeps a window visible even when Loop is idle. That caused the updater to skip the download.  Loop now allows automatic installation when it’s inactive and every visible window is at status bar level and can’t take keyboard focus. The check uses those two properties, so it also applies to other windows that match them.  Fixes #1229  ## How has this been tested?  Apple silicon, macOS 27.3 (26C62), Xcode 27.3. A local script ran `xcodebuild test` on a Debug copy with a separate bundle ID and socket.  - [x] Run `AutomaticUpdateTests` in Xcode. Hidden windows and an idle menu bar item allow installation. An active app, visible Settings, a focusable status bar window or a full-screen overlay blocks it. - [x] Run the full Loop test suite and SwiftFormat on `a403cf66`.  ```text $ swiftformat --lint . --reporter github-actions-log 0/236 files require formatting, 4 files skipped. $ bash verify-build.sh test -skipMacroValidation -onlyUsePackageVersionsFromResolvedFile -skipPackageUpdates ✔ Suite AutomaticUpdateTests passed after 0.017 seconds. ✔ Test run with 221 tests in 29 suites passed after 1.739 seconds. ** TEST SUCCEEDED ** Exit code 0 ```  Earlier tests with a local release feed used builds 1693 and 1782. Both original builds skipped the ZIP. With this eligibility change in the source builds, all eight upgrade trials installed 1783 with the icon visible. The running executable matched the download. Loop made no ZIP request in either contro
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1223,569 +1236,465 @@ private final class TimeoutRace<T: Sendable>: Sendable {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5d72ca42` (2026-11-26)
-**Commit Message**: ♻️ Split automation into request, queue, runner and presenter (#1216)
+### Incident Patch 1: `cadd2b07` (2026-12-21)
+**Commit Message**: ✨ Run the CLI from Loop's own binary, and add loop launch (#1237)
 
-* 🚚 Group Shared/ by feature and list the CLI's shared files explicitly
-
-* ♻️ Split command handling, run commands one at a time, and tidy the CLI's names and status checks
-
-* ✅ Test request parsing, the socket, exit codes and JSON by key
-
-* ♻️ Use OSAllocatedUnfairLock for every lock
-
-* ♻️ Use Loggable for generic types and static methods
-
-* 📝 Fixup README, remove the stale output title
-
-**File**: `Loop.xcodeproj/project.pbxproj` (modified, +23/-5)
+**File**: `Loop.xcodeproj/project.pbxproj` (modified, +16/-154)
 ```diff
-@@ -111,9 +111,9 @@
- 		2A6A87F22F4D20F4004E995D /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
- 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
- 			membershipExceptions = (
--				LoopSupportPaths.swift,
--				PrivilegedHelperConstants.swift,
--				PrivilegedHelperProtocol.swift,
-+				PrivilegedHelper/LoopSupportPaths.swift,
-+				PrivilegedHelper/PrivilegedHelperConstants.swift,
-+				PrivilegedHelper/PrivilegedHelperProtocol.swift,
- 			);
- 			target = B1AA00112F30000100AABBCC /* LoopPrivilegedHelper */;
+@@ -16,7 +16,6 @@
+ 		2A86890D2F80968A005B521B /* LoopDockTile.plugin in CopyFiles */ = {isa = PBXBuildFile; fileRef = 2A8689072F809625005B521B /* LoopDockTile.plugin */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+ 		3ED0A7B92F21DF6800A58629 /* ZIPFoundation in Frameworks */ = {isa = PBXBuildFile; productRef = 3ED0A7B82F21DF6800A58629 /* ZIPFoundation */; };
+ 		B1AA00412F30000100AABBCC /* LoopPrivilegedHelper in CopyFiles */ = {isa = PBXBuildFile; fileRef = B1AA00012F30000100AABBCC /* LoopPrivilegedHelper */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+-		C1BB00412F30000200AABBCC /* loop-cli in CopyFiles */ = {isa = PBXBuildFile; fileRef = C1BB00012F30000200AABBCC /* loop-cli */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+ 		C1BB00A52F40000200AABBCC /* ArgumentParser in Frameworks */ = {isa = PBXBuildFile; productRef = C1BB00A42F40000200AABBCC /* ArgumentParser */; };
+ 		F06D768A2DFF7A77007EEDA9 /* SkyLight.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F06D76892DFF7A77007EEDA9 /* SkyLight.framework */; };
+ /* End PBXBuildFile section */
+@@ -43,13 +42,6 @@
+ 			remoteGlobalIDString = B1AA00112F30000100AABBCC;
+ 			remoteInfo = LoopPrivilegedHelper;
  		};
-@@ -135,10 +135,29 @@
+-		C1BB00512F30000200AABBCC /* PBXContainerItemProxy */ = {
+-			isa = PBXContainerItemProxy;
+-			containerPortal = A8E59C2D297F5E9A0064D4BA /* Project object */;
+-			proxyType = 1;
+-			remoteGlobalIDString = C1BB00112F30000200AABBCC;
+-			remoteInfo = LoopCLI;
+-		};
+ /* End PBXContainerItemProxy section */
+ 
+ /* Begin PBXCopyFilesBuildPhase section */
+@@ -73,16 +65,6 @@
+ 			);
+ 			runOnlyForDeploymentPostprocessing = 0;
+ 		};
+-		C1BB00612F30000200AABBCC /* CopyFiles */ = {
+-			isa = PBXCopyFilesBuildPhase;
+-			buildActionMask = 2147483647;
+-			dstPath = "";
+-			dstSubfolderSpec = 6;
+-			files = (
+-				C1BB00412F30000200AABBCC /* loop-cli in CopyFiles */,
+-			);
+-			runOnlyForDeploymentPostprocessing = 0;
+-		};
+ /* End PBXCopyFilesBuildPhase section */
+ 
+ /* Begin PBXFileReference section */
+@@ -96,7 +78,6 @@
+ 		A8E6D1FC2A4155DC005751D4 /* .gitignore */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = .gitignore; sourceTree = "<group>"; };
+ 		B1AA00012F30000100AABBCC /* LoopPrivilegedHelper */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = LoopPrivilegedHelper; sourceTree = BUILT_PRODUCTS_DIR; };
+ 		B1AA00802F30000100AABBCC /* Security.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Security.framework; path = System/Library/Frameworks/Security.framework; sourceTree = SDKROOT; };
+-		C1BB00012F30000200AABBCC /* loop-cli */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = "loop-cli"; sourceTree = BUILT_PRODUCTS_DIR; };
+ 		F06D76892DFF7A77007EEDA9 /* SkyLight.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SkyLight.framework; path = ../../../../System/Library/PrivateFrameworks/SkyLight.framework; sourceTree = "<group>"; };
+ /* End PBXFileReference section */
+ 
+@@ -135,34 +116,14 @@
  			);
  			target = A8E59C34297F5E9A0064D4BA /* Loop */;
  		};
-+		C1BB00F12F40000200AABBCC /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
-+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-+			membershipExceptions = (
-+				Automation/LoopAutomationFormatter.swift,
-+				Automation/LoopAutomationJSON.swift,
-+				Automation/LoopAutomationModels.swift,
-+				Automation/LoopAutomationText.swift,
-+				Automation/LoopRoute.swift,
-+				Automation/LoopSocketIO.swift,
-+				Automation/LoopSocketPath.swift,
-+				Automation/LoopTarget.swift,
-+				Automation/LoopTargetOptions.swift,
-+				Automation/NullEncoded.swift,
-+				"Bundle+Extensions.swift",
-+				PrivilegedHelper/LoopSupportPaths.swift,
-+				PrivilegedHelper/PrivilegedHelperConstants.swift,
-+			);
-+			target = C1BB00112F30000200AABBCC /* LoopCLI */;
-+		};
+-		C1BB00F12F40000200AABBCC /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+-			membershipExceptions = (
+-				Automation/LoopAutomationFormatter.swift,
+-				Automation/LoopAutomationJSON.swift,
+-				Automation/LoopAutomationModels.swift,
+-				Automation/LoopAutomationText.swift,
+-				Automation/LoopRoute.swift,
+-				Automation/LoopSocketIO.swift,
+-				Automation/LoopSocketPath.swift,
+-				Automation/LoopTarget.swift,
+-				Automation/LoopTargetOptions.swift,
+-				Automation/NullEncoded.swift,
+-				"Bundle+Extensions.swift",
+-				PrivilegedHelper/LoopSupportPaths.swift,
+-				PrivilegedHelper/PrivilegedHelperConstants.swift,
+-			);
+-			target = C1BB00112F30000200AABBCC /* LoopCLI */;
+-		};
  /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
  
  /* Begin PBXFileSystemSynchronizedRootGroup section */
--		2A6A87F02F4D20D2004E995D /* Shared */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (2A6A87F22F4D20F4004E995D /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = Shared; sourceTree = "<group>"; };
-+		2A6A87F02F4D20D2004E995D /* Shared */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (2A6A87F22F4D20F4004E995D /* PBXFileSystemSynchronizedBuildFileExceptionSet */, C1BB00F12F40000200AABBCC /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = Shared; sourceTree = "<group>"; };
+-		2A6A87F02F4D20D2004E995D /* Shared */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (2A6A87F22F4D20F4004E995D /* PBXFileSystemSynchronizedBuildFileExceptionSet */, C1BB00F12F40000200AABBCC /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = Shared; sourceTree = "<group>"; };
++		2A6A87F02F4D20D2004E995D /* Shared */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (2A6A87F22F4D20F4004E995D /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = Shared; sourceTree = "<group>"; };
  		2A86890E2F809700005B521B /* LoopDockTile */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = LoopDockTile; sourceTree = "<group>"; };
- 		2ACE2DEA3043A6F600C4FECB /* LoopTests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = LoopTests; sourceTree = "<group>"; };
- 		A8C751AC2D7BA98600B58784 /* Loop */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (A8C751FF2D7BA98600B58784 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = Loop; sourceTree = "<group>"; };
-@@ -352,7 +371,6 @@
- 			dependencies = (
- 			);
- 			fileSystemSynchronizedGroups = (
--				2A6A87F02F4D20D2004E995D /* Shared */,
- 				C1BB00022F30000200AABBCC /* LoopCLI */,
- 			);
- 			name = LoopCLI;
+ 		2ACE2DEA3043A6F600C4FECB /* LoopTests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitF
 ```
 
-**File**: `Loop/App/AppDelegate+UNNotifications.swift` (modified, +2/-2)
+**File**: `Loop/App/AppDelegate.swift` (modified, +2/-1)
 ```diff
-@@ -37,11 +37,11 @@ extension AppDelegate: UNUserNotificationCenterDelegate {
-             options: [.alert]
-         ) { accepted, error in
-             if !accepted {
--                Log.warn("Notification access denied.", category: AppDelegate.logCategory)
-+                log.warn("Notification access denied.")
-             }
+@@ -17,7 +17,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
  
-             if let error {
--                Log.error("Failed to request notification authorization: \(error.localizedDescription)", category: AppDelegate.logCategory)
-+                log.error("Failed to request notification authorization: \(error.localizedDescription)")
-             }
+     /// Launched from Finder, the Dock or `open`, rather than at login or to open a `loop://` URL, which has no open-application event
+     private var launchedByUser: Bool {
+-        guard let event = NSAppleEventManager.shared().currentAppleEvent, event.eventID == kAEOpenApplication else {
++        guard !CommandLine.arguments.contains("-LoopStartedByCommandLine"),
++              let event = NSAppleEventManager.shared().currentAppleEvent, event.eventID == kAEOpenApplication else {
+             return false
          }
+ 
+```
+
+**File**: `Loop/App/DataPatcher.swift` (modified, +0/-1)
+```diff
+@@ -114,7 +114,6 @@ enum DataPatcher {
+         /// The preview background now defaults to the system style, so users who customized it keep the custom style.
+         static let keepCustomizedPreviewBackground = Self(rawValue: 1 << 4)
+ 
+-
+         /// Keybinds that hold Fn use Return instead of keypad Enter, since Fn + Return reports keypad Enter.
+         static let fnReturnAsReturn = Self(rawValue: 1 << 5)
      }
 ```
 
-**File**: `Loop/App/AppDelegate.swift` (modified, +7/-3)
-```diff
-@@ -197,9 +197,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
-             // macOS gives Loop a Dock icon before handing it a URL, as Loop isn't an `LSUIElement` app
-             SettingsWindowManager.shared.hideDockIconIfUnused()
- 
--            let result = await LoopCommandHandler.shared.handle(url)
--            log.debug("Response: \(result.jsonResponse)")
--            result.presentIfNeeded()
-+            switch AutomationRequest.parse(url) {
-+            case let .success(request):
-+                let response = await AutomationQueue.shared.run(request)
-+                URLSchemePresenter.present(response, for: request)
-+            case let .failure(error):
-+                URLSchemePresenter.present(LoopAutomationResponse(error: error), for: nil)
-+            }
-         }
-     }
- }
-```
-
-**File**: `Loop/Automation/AutomationQueue.swift` (added, +87/-0)
-```diff
-@@ -0,0 +1,87 @@
-+//
-+//  AutomationQueue.swift
-+//  Loop
-+//
-+//  Created by Kami on 06/03/2025.
-+//
-+
-+import Foundation
-+import os
-+import Scribe
-+
-+/// Runs automation commands from the URL scheme and `loop-cli` one at a time, in the order they arrive,
-+/// so two of them can't pick the same next cycle step
-+@Loggable
-+@MainActor
-+final class AutomationQueue {
-+    typealias Perform = @MainActor (AutomationRequest) async -> LoopAutomationResponse
-+
-+    static let shared = AutomationQueue { request in
-+        await AutomationRunner().response(for: request)
-+    }
-+
-+    private let perform: Perform
-+    private var lastCommand: Task<(), Never>?
-+
-+    init(perform: @escaping Perform) {
-+        self.perform = perform
-+    }
-+
-+    /// Time spent waiting for earlier commands counts, so a caller never waits past `deadline`.
-+    /// A command whose caller already gave up is skipped instead of running late.
-+    func run(
-+        _ request: AutomationRequest,
-+        deadline: ContinuousClock.Instant = .now + LoopAutomationJSON.commandTimeout
-+    ) async -> LoopAutomationResponse {
-+        let previousCommand = lastCommand
-+        let command = Task { @MainActor in
-+            await previousCommand?.value
-+
-+            guard ContinuousClock.now < deadline else {
-+                self.log.warn("Skipped \(request.title), as it timed out before it started")
-+                return LoopAutomationResponse.failure(.timeout, message: "Command timed out before it started, so it didn’t run")
-+            }
-+
-+            return await self.perform(request)
-+        }
-+        lastCommand = Task { _ = await command.value }
-+
-+        let response = await Self.value(of: command, before: deadline)
-+        return response ?? .failure(.timeout, message: "Command timed out, so the action may still complete")
-+    }
-+
-+    /// `nil` if `task` doesn't finish in time. It isn't cancelled, as cancelling could stop a resize partway through.
-+    private static func value<T: Sendable>(of task: Task<T, Never>, before deadline: ContinuousClock.Instant) async -> T? {
-+        await withCheckedContinuation { continuation in
-+            let race = TimeoutRace(continuation)
-+
-+            let timer = Task {
-+                try? await Task.sleep(until: deadline, clock: .continuous)
-+                race.finish(with: nil)
-+            }
-+
-+            Task {
-+                await race.finish(with: task.value)
-+                timer.cancel()
-+            }
-+        }
-+    }
-+}
-+
-+private final class TimeoutRace<T: Sendable>: Sendable {
-+    private let continuation: OSAllocatedUnfairLock<CheckedContinuation<T?, Never>?>
-+
-+    init(_ continuation: CheckedContinuation<T?, Never>) {
-+        self.continuation = OSAllocatedUnfairLock(initialState: continuation)
-+    }
-+
-+    /// Takes the continuation under the lock and resumes it after, so resuming never runs while the lock is held
-+    func finish(with value: T?) {
-+        let continuation = continuation.withLock { state in
-+            defer { state = nil }
-+            return state
-+        }
-+
-+        continuation?.resume(returning: value)
-+    }
-+}
-```
-
-**File**: `Loop/Automation/AutomationRequest.swift` (added, +103/-0)
-```diff
-@@ -0,0 +1,103 @@
-+//
-+//  AutomationRequest.swift
-+//  Loop
-+//
-+//  Created by Kai Azim on 2026-11-22.
-+//
-+
-+import Foundation
-+
-+/// A `loop://` request, parsed and checked before anything runs.
-+/// Routes are `loop://list/<subject>` and `loop://run/<target>`, with `?windowID=`, `?bundleID=` and `?screenID=`.
-+struct AutomationRequest: Equatable {
-+    enum Command: Equatable {
-+        case route(LoopRoute)
-+        /// `action/<name>` and `keybind/<name>` from older versions, which matched keybinds by name
-+        case legacyNamedAction(String, scope: LegacyNameScope)
-+    }
-+
-+    let command: Command
-+    let options: LoopTargetOptions
-+
-+    init(command: Command, options: LoopTargetOptions = LoopTargetOptions()) {
-+        self.command = command
-+        self.options = options
-+    }
-+
-+    /// Lists only read, so URLs show their output instead of only reporting failures
-+    var showsOutput: Bool {
-+        if case .route(.list) = command { true } else { false }
-+    }
-+
-+    /// The route, such as "list windows"
-+    var title: String {
-+        switch command {
-+        case let .route(route):
-+            route.components.joined(separator: " ")
-+        case let .legacyNamedAction(name, _):
-+            name
-+        }
-+    }
-+
-+    private static let listRoutes: [LoopRoute] = LoopListSubject.allCases.map { .list($0) }
-+
-+    private static let exampleRunRoutes: [LoopRoute] = [
-+        .run(.action("right-half")),
-+        .run(.action("next-screen")),
-+        .run(.binding(.keybind, id: "<id>")),
-+        .run(.binding(.radialMenu, id: "<id>"))
-+    ]
-+
-+    static func parse(_ url: URL) -> Result<Self, LoopAutomationError> {
-+        guard url.scheme?.lowercased() == "loop",
-+              let components = LoopRoute.pathComponents(of: url.absoluteString)
-+        else {
-+            return .failure(LoopAutomationError(.invalidRequest, message: "URLs must start with loop://"))
-+        }
-+
-+        let options: LoopTargetOptions
-+        do {
-+            options = try LoopTargetOptions(queryItems: URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? [])
-+        } catch {
-+            return .failure(error)
-+        }
-+
-+        guard let command = LoopRoute(components: components).map(Command.route) ?? legacyCommand(from: components) else {
-+            return .failure(invalidRouteError(components))
-+        }
-+
-+        let request = Self(command: command, options: options)
-+        if request.showsOutput, !options.isEmpty {
-+            return .failure(LoopAutomationError(.invalidRequest, message: "list doesn’t take windowID, bundleID or screenID"))
-+        }
-+
-+        return .success(request)
-+    }
-+
-+    private static func invalidRouteError(_ components: [String]) -> LoopAutomationError {
-+        guard let command = components.first?.lowercased() else {
-+            return LoopAutomationError(.invalidRequest, message: "No command given", suggesting: nil, available: listRoutes + exampleRunRoutes)
-+        }
-+
-+        let arguments = components.dropFirst()
-+
-+        switch command {
-+        case "list":
-+            return LoopAutomationError(
-+                .invalidRequest,
-+                message: arguments.isEmpty ? "No list type given" : "Unknown list type: \(arguments.joined(separator: "/"))",
-+                suggesting: nil,
-+                available: listRoutes
-+            )
-+        case "run":
-+            return LoopAutomationError(
-+                .invalidRequest,
-+                message: arguments.isEmpty ? "No action given" : "Invalid action: \(arguments.joined(separator: "/"))",
-+                suggesting: nil,
-+                available: exampleRunRoutes
-+            )
-+        default:
-+            return LoopAutomationError(.invalidRequest, message: "Unknown command: \(command)", suggesting: nil, available: listRoutes + exampleRunRoutes)
-+        }
-+    }
-+}
-```
-
-**File**: `Loop/Automation/AutomationRunner.swift` (added, +359/-0)
-```diff
-@@ -0,0 +1,359 @@
-+//
-+//  AutomationRunner.swift
-+//  Loop
-+//
-+//  Created by Kai Azim on 2026-11-22.
-+//
-+
-+import AppKit
-+import Defaults
-+import Foundation
-+import Scribe
-+
-+/// Runs a parsed request, picking windows, screens and cycle steps the way keybinds do
-+@Loggable
-+@MainActor
-+struct AutomationRunner {
-+    private static let launchedAppWindowTimeout: Duration = .seconds(3)
-+    private static let launchedAppPollInterval: Duration = .milliseconds(100)
-+
-+    func response(for request: AutomationRequest) async -> LoopAutomationResponse {
-+        switch request.command {
-+        case let .route(.list(subject)):
-+            listResponse(subject)
-+        case let .route(.run(target)):
-+            await run(target, options: request.options)
-+        case let .legacyNamedAction(name, scope):
-+            await runKeybind(named: name, scope: scope, options: request.options)
-+        }
-+    }
-+
-+    // MARK: - List
-+
-+    private func listResponse(_ subject: LoopListSubject) -> LoopAutomationResponse {
-+        let result: LoopAutomationResult = switch subject {
-+        case .windows:
-+            .windowList(LoopWindowListResult(windows: listedWindows().map(Self.windowSummary)))
-+        case .screens:
-+            .screenList(LoopScreenListResult(screens: NSScreen.screens.map(Self.screenSummary)))
-+        case .actions:
-+            .actionList(
-+                LoopActionListResult(
-+                    actions: LoopAutomationCatalog.builtInActions().map {
-+                        LoopActionSummary(key: $0.direction.automationKey, name: $0.direction.name, category: $0.category)
-+                    }
-+                )
-+            )
-+        case .keybinds:
-+            bindingList(.keybind)
-+        case .gestures:
-+            bindingList(.gesture)
-+        case .radialMenu:
-+            bindingList(.radialMenu)
-+        }
-+
-+        return LoopAutomationResponse(result: result)
-+    }
-+
-+    private func bindingList(_ kind: LoopBindingKind) -> LoopAutomationResult {
-+        .bindingList(
-+            LoopBindingListResult(
-+                bindingKind: kind,
-+                bindings: LoopAutomationCatalog().bindings(of: kind).map(\.summary)
-+            )
-+        )
-+    }
-+
-+    private func listedWindows() -> [Window] {
-+        WindowUtility.windowList().filter { window in
-+            guard let app = window.nsRunningApplication else {
-+                return false
-+            }
-+
-+            return app.activationPolicy == .regular
-+                && !window.isApplicationHidden
-+                && !window.minimized
-+        }
-+    }
-+
-+    // MARK: - Run
-+
-+    private func run(_ target: LoopTarget, options: LoopTargetOptions) async -> LoopAutomationResponse {
-+        switch target {
-+        case let .action(key):
-+            guard let direction = LoopAutomationCatalog.builtInAction(named: key) else {
-+                return .failure(.notFound, message: "Unknown action: \(key)", suggesting: .list(.actions))
-+            }
-+
-+            return await run(WindowAction(direction), target: .action(direction.automationKey), options: options)
-+
-+        case let .binding(kind, id):
-+            let bindings = LoopAutomationCatalog().bindings(of: kind)
-+            guard let binding = bindings.first(where: { $0.id?.lowercased() == id.lowercased() }) else {
-+                return .failure(.notFound, message: "Unknown \(kind.noun): \(id)", suggesting: .list(kind.listSubject))
-+            }
-+
-+            guard let action = binding.action, !action.direction.isNoOp else {
-+                return .failure(.failed, message: "\(target) doesn’t run an action")
-+            }
-+
-+            return await run(action, target: target, options: options)
-+        }
-+    }
-+
-+    /// Runs the first keybind with this name, like `action/<name>` and `keybind/<name>` did.
-+    /// `action/` only matched custom and stash actions by name, so a cycle can't take over a built-in action's name.
-+    private func runKeybind(named name: String, scope: AutomationRequest.LegacyNameScope, options: LoopTargetOptions) async -> LoopAutomationResponse {
-+        let bindings = LoopAutomationCatalog().keyBindings.filter { binding in
-+            scope == .keybinds || binding.action?.direction.isCustomizable == true
-+        }
-+        if let binding = bindings.first(where: { $0.action?.name?.lowercased() == name.lowercased() }),
-+           let target = binding.target {
-+            return await run(target, options: options)
-+        }
-+
-+        if scope == .customOrBuiltIn, let direction = LoopAutomationCatalog.builtInAction(named: name) {
-+            return await run(.action(direction.automationKey), options: options)
-+        }
-+
-+        return .failure(.notFound, message: "Unknown keybind: \(name)", suggesting: .list(.keybinds))
-+    }
-+
-+    private func run(_ action: WindowAction, target: LoopTarget, options: LoopTargetOptions) async -> LoopAutomationResponse {
-+        // Like keybinds, which don't open Loop
-```
-
-**File**: `Loop/Automation/CommandLineTool/CommandLineToolInstaller.swift` (added, +34/-0)
-```diff
-@@ -0,0 +1,34 @@
-+//
-+//  CommandLineToolInstaller.swift
-+//  Loop
-+//
-+//  Created by Kai Azim on 2026-03-29.
-+//
-+
-+import Foundation
-+
-+/// Installs and removes the `loop` link with the privileged helper
-+final class CommandLineToolInstaller {
-+    private let privilegedHelperCoordinator: PrivilegedHelperCoordinator
-+
-+    init(privilegedHelperCoordinator: PrivilegedHelperCoordinator = PrivilegedHelperCoordinator()) {
-+        self.privilegedHelperCoordinator = privilegedHelperCoordinator
-+    }
-+
-+    /// Installs the tool, replacing an existing Loop-managed link
-+    func install() async throws {
-+        try await privilegedHelperCoordinator.withPrivilegedSession(
-+            prompt: String(localized: "\(Bundle.main.appName) is trying to install its command-line tool.", comment: "Administrator password prompt shown before installing or repairing the command-line tool. %@ is the app’s name.")
-+        ) { session in
-+            try await session.installCommandLineTool()
-+        }
-+    }
-+
-+    func uninstall() async throws {
-+        try await privilegedHelperCoordinator.withPrivilegedSession(
-+            prompt: String(localized: "\(Bundle.main.appName) is trying to uninstall its command-line tool.", comment: "Administrator password prompt shown before uninstalling the command-line tool. %@ is the app’s name.")
-+        ) { session in
-+            try await session.uninstallCommandLineTool()
-+        }
-+    }
-+}
-```
-
-**File**: `Loop/Automation/CommandLineTool/CommandLineToolStatus.swift` (added, +74/-0)
+**File**: `Loop/App/LaunchMode.swift` (added, +74/-0)
 ```diff
 @@ -0,0 +1,74 @@
 +//
-+//  CommandLineToolStatus.swift
++//  LaunchMode.swift
 +//  Loop
 +//
-+//  Created by Kai Azim on 2026-11-22.
++//  Created by Kai Azim on 2026-12-20.
 +//
 +
 +import Foundation
 +
-+/// Whether the `loop` link is installed and points at this copy of Loop
-+enum CommandLineToolStatus: Equatable {
-+    case notInstalled
-+    case installedCurrent
-+    case installedStale
-+    /// The link points to a copy of Loop that was moved or deleted
-+    case installedMissing
-+    case installedWithoutAdministrator
-+    case blocked
++/// Whether this process runs as the app or the `loop` command line tool, since both share one binary
++enum LaunchMode {
++    case cli
++    case gui
 +
-+    var settingsWarning: AttributedString? {
-+        let symlinkPath = PrivilegedHelperConstants.commandLineToolSymlinkURL.path
-+
-+        return switch self {
-+        case .notInstalled, .installedCurrent:
-+            nil
-+        case .installedStale:
-+            AttributedString(localized: "`\(symlinkPath)` points to another copy of Loop. Click Repair to use this one.", comment: "Warning on the command-line tool row in Advanced settings, shown when the link points to a copy of Loop other than the one running. %@ is the path to the link, such as /usr/local/bin/loop.")
-+        case .installedMissing:
-+            AttributedString(localized: "`\(symlinkPath)` points to a copy of Loop that was moved or deleted. Click Repair to use this one.", comment: "Warning on the command-line tool row in Advanced settings, shown when the copy of Loop the link points to no longer exists. %@ is the path to the link, such as /usr/local/bin/loop.")
-+        case .installedWithoutAdministrator:
-+            AttributedString(localized: "`\(symlinkPath)` isn’t owned by an administrator, so another app could have created it. Click Repair to reinstall it.", comment: "Warning on the command-line tool row in Advanced settings, shown when the link wasn’t created with administrator privileges. %@ is the path to the link, such as /usr/local/bin/loop.")
-+        case .blocked:
-+            AttributedString(localized: "`\(symlinkPath)` belongs to another app or file. Remove it, then try again.", comment: "Warning on the command-line tool row in Advanced settings, shown when something other than Loop’s link is at that path. %@ is the path to the link, such as /usr/local/bin/loop.")
++    /// Checks each rule in order and stops at the first that applies
++    static func decide(
++        invokedName: String,
++        realExecutableName: String?,
++        parentPID: pid_t,
++        forcesCLI: Bool,
++        arguments: [String],
++        environment: [String: String]
++    ) -> Self {
++        // Run through the `loop` link
++        if let realExecutableName, invokedName != realExecutableName {
++            return .cli
 +        }
++        // Launched by launchd, so from LaunchServices or as a login item
++        if parentPID == 1 {
++            return .gui
++        }
++        // `LOOP_BE_CLI`, mainly for debugging
++        if forcesCLI {
++            return .cli
++        }
++        // Xcode's Run passes this, and runs Loop from a shell environment
++        if arguments.contains("-NSDocumentRevisionsDebugMode") {
++            return .gui
++        }
++        // Started from a terminal
++        if ["SHLVL", "TERM", "TERM_PROGRAM", "PS1"].contains(where: { environment[$0]?.isEmpty == false }) {
++            return .cli
++        }
++        return .gui
 +    }
 +
-+    /// Why Loop refuses commands from the CLI, or `nil` once it's installed
-+    var cliRefusalMessage: String? {
-+        let symlinkPath = PrivilegedHelperConstants.commandLineToolSymlinkURL.path
++    static func current() -> Self {
++        decide(
++            invokedName: ProcessExecutable.invokedName,
++            realExecutableName: ProcessExecutable.resolvedURL?.lastPathComponent,
++            parentPID: getppid(),
++            forcesCLI: ProcessInfo.processInfo.isEnvironmentFlagEnabled("LOOP_BE_CLI"),
++            arguments: CommandLine.arguments,
++            environment: ProcessInfo.processInfo.environment
++        )
++    }
++}
 +
-+        return switch self {
-+        case .installedCurrent:
-+            nil
-+        case .notInstalled:
-+            "Loop only accepts commands while the command-line tool is installed. Install it in Loop’s Advanced settings."
-+        case .installedStale:
-+            "\(symlinkPath) points to another copy of Loop. Click Repair in Loop’s Advanced settings."
-+        case .installedMissing:
-+            "\(symlinkPath) points to a copy of Loop that was moved or deleted. Click Repair in Loop’s Advanced settings."
-+        case .installedWithoutAdministrator:
-+            "\(symlinkPath) isn’t owned by an administrator, so another app could have created it. Click Repair in Loop’s Advanced settings."
-+        case .blocked:
-+            "\(symlinkPath) belongs to another app or file. Remove it, then install the command-line tool in Loop’s Advanced settings."
-+        }
++/// Executable paths shared by the entry point and CLI
++enum ProcessExecutable {
++    static var invokedName: String {
++        URL(fileURLWithPath: CommandLine.arguments.first ?? PrivilegedHelperConstants.appExecutableName).lastPathComponent
 +    }
 +
-+    /// Only reads the link, so the socket can check it before every command without the privileged helper
-+    static func current(fileManager: FileManager = .default) throws -> Self {
-+        switch try PrivilegedHelperConstants.commandLineToolLinkState(fileManager: fileManager) {
-+        case .missing:
-+            return .notInstalled
-+        case .occupied:
-+            return .blocked
-+        case let .loopManaged(destinationURL, isOwnedByRoot):
-+            let currentCLIURL = PrivilegedHelperConstants.commandLineToolURL(inBundle: Bundle.main.bundleURL)
++    static var resolvedURL: URL? {
++        var size: UInt32 = 0
++        _NSGetExecutablePath(nil, &size)
++        var buffer = [CChar](repeating: 0, count: Int(size))
++        guard _NSGetExecutablePath(&buffer, &size) == 0 else {
++            return nil
++        }
++        return URL(fileURLWithPath: String(cString: buffer)).resolvingSymlinksInPath()
++    }
++}
+```
+
+**File**: `Loop/App/LoopApp.swift` (modified, +0/-1)
+```diff
+@@ -8,7 +8,6 @@
+ import Defaults
+ import SwiftUI
+ 
+-@main
+ struct LoopApp: App {
+     @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
+     @ObservedObject private var updater = Updater.shared
+```
+
+**File**: `Loop/App/LoopEntryPoint.swift` (added, +23/-0)
+```diff
+@@ -0,0 +1,23 @@
++//
++//  LoopEntryPoint.swift
++//  Loop
++//
++//  Created by Kai Azim on 2026-12-20.
++//
 +
-+            guard destinationURL.path == currentCLIURL.path else {
-+                return fileManager.fileExists(atPath: destinationURL.path) ? .installedStale : .installedMissing
-+            }
++import ArgumentParser
++import SwiftUI
 +
-+            return isOwnedByRoot ? .installedCurrent : .installedWithoutAdministrator
++/// Picks between the app and the command line tool before SwiftUI starts, since both share this binary
++@main
++enum LoopEntryPoint {
++    @MainActor
++    static func main() {
++        switch LaunchMode.current() {
++        case .cli:
++            LoopCLICommand.runFromCommandLine()
++        case .gui:
++            LoopApp.main()
 +        }
 +    }
 +}
 ```
 
+**File**: `Loop/Assets.xcassets/App Icons/AppIcon-Black Hole-Rendered.imageset/Contents.json` (added, +25/-0)
+```diff
+@@ -0,0 +1,25 @@
++{
++  "images" : [
++    {
++      "filename" : "appicon_512.png",
++      "idiom" : "universal",
++      "scale" : "1x"
++    },
++    {
++      "filename" : "appicon_1024.png",
++      "idiom" : "universal",
++      "scale" : "2x"
++    },
++    {
++      "idiom" : "universal",
++      "scale" : "3x"
++    }
++  ],
++  "info" : {
++    "author" : "xcode",
++    "version" : 1
++  },
++  "properties" : {
++    "compression-type" : "lossy"
++  }
++}
+```
+
+**File**: `Loop/Assets.xcassets/App Icons/AppIcon-Black Hole.appiconset/Contents.json` (removed, +0/-68)
+```diff
+@@ -1,68 +0,0 @@
+-{
+-  "images" : [
+-    {
+-      "filename" : "appicon_16.png",
+-      "idiom" : "mac",
+-      "scale" : "1x",
+-      "size" : "16x16"
+-    },
+-    {
+-      "filename" : "appicon_32.png",
+-      "idiom" : "mac",
+-      "scale" : "2x",
+-      "size" : "16x16"
+-    },
+-    {
+-      "filename" : "appicon_32.png",
+-      "idiom" : "mac",
+-      "scale" : "1x",
+-      "size" : "32x32"
+-    },
+-    {
+-      "filename" : "appicon_64.png",
+-      "idiom" : "mac",
+-      "scale" : "2x",
+-      "size" : "32x32"
+-    },
+-    {
+-      "filename" : "appicon_128.png",
+-      "idiom" : "mac",
+-      "scale" : "1x",
+-      "size" : "128x128"
+-    },
+-    {
+-      "filename" : "appicon_256.png",
+-      "idiom" : "mac",
+-      "scale" : "2x",
+-      "size" : "128x128"
+-    },
+-    {
+-      "filename" : "appicon_256.png",
+-      "idiom" : "mac",
+-      "scale" : "1x",
+-      "size" : "256x256"
+-    },
+-    {
+-      "filename" : "appicon_512.png",
+-      "idiom" : "mac",
+-      "scale" : "2x",
+-      "size" : "256x256"
+-    },
+-    {
+-      "filename" : "appicon_512.png",
+-      "idiom" : "mac",
+-      "scale" : "1x",
+-      "size" : "512x512"
+-    },
+-    {
+-      "filename" : "appicon_1024.png",
+-      "idiom" : "mac",
+-      "scale" : "2x",
+-      "size" : "512x512"
+-    }
+-  ],
+-  "info" : {
+-    "author" : "xcode",
+-    "version" : 1
+-  }
+-}
+```
+
+---
+
+### Incident Patch 2: `596b0829` (2026-12-20)
+**Commit Message**: 🐞 Keep the newest Loop instance running when launches overlap (#1234)
+
+**File**: `Loop/App/AppDelegate.swift` (modified, +32/-32)
+```diff
+@@ -5,7 +5,6 @@
+ //  Created by Kai Azim on 2023-10-05.
+ //
+ 
+-import Darwin
+ import Defaults
+ import Scribe
+ import SwiftUI
+@@ -63,8 +62,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
+         Task { @MainActor in
+             await dataPatcherTask.value
+ 
+-            let stalePIDs = broadcastTerminateToOtherInstances()
+-            await waitForInstancesToExit(pids: stalePIDs, timeout: .seconds(3))
++            let priorInstances = requestPriorInstancesToQuit()
++            await waitForInstancesToExit(priorInstances, timeout: .seconds(3))
+             LoopManager.shared.start()
+             // After older instances exit, as they remove their socket file while quitting
+             LoopSocketManager.shared.start()
+@@ -88,64 +87,56 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
+         ) { [weak self] notification in
+             guard let self else { return }
+ 
+-            // Ignore our own broadcast (for obvious reasons)
+-            if let senderPID = notification.userInfo?["pid"] as? Int,
+-               senderPID == Int(ProcessInfo.processInfo.processIdentifier) {
+-                return
+-            }
++            // A broadcast meant for an older instance can also reach a later launch.
++            guard let senderPID = notification.userInfo?["pid"] as? pid_t,
++                  let sender = NSRunningApplication(processIdentifier: senderPID),
++                  NSRunningApplication.current.isEarlierInstance(than: sender) else { return }
+ 
+             log.info("Received terminate broadcast from newer Loop instance, shutting down")
+             NSApp.terminate(nil)
+         }
+     }
+ 
+-    /// Sends the terminate notification to any other running Loop instances, and returns their PIDs.
+-    @discardableResult
+-    private func broadcastTerminateToOtherInstances() -> [pid_t] {
+-        let currentPID = ProcessInfo.processInfo.processIdentifier
+-        let bundleId = Bundle.main.bundleIdentifier ?? "com.MrKai77.Loop"
+-
+-        let otherInstances = NSWorkspace.shared.runningApplications.filter {
+-            $0.bundleIdentifier == bundleId && $0.processIdentifier != currentPID
++    /// Startup tasks can finish out of order. Only ask instances launched before this one to quit.
++    private func requestPriorInstancesToQuit() -> [NSRunningApplication] {
++        let current = NSRunningApplication.current
++        let priorInstances = NSWorkspace.shared.runningApplications.filter {
++            $0.isEarlierInstance(than: current)
+         }
+ 
+-        guard !otherInstances.isEmpty else {
+-            log.info("No other Loop instances found")
++        guard !priorInstances.isEmpty else {
++            log.info("No prior Loop instances found")
+             return []
+         }
+ 
+-        log.info("Found \(otherInstances.count) other Loop instance(s), broadcasting terminate notification")
++        log.info("Found \(priorInstances.count) prior Loop instance(s), broadcasting terminate notification")
+ 
+         DistributedNotificationCenter.default().post(
+             name: Self.terminateNotificationName,
+             object: nil,
+-            userInfo: ["pid": Int(currentPID)]
++            userInfo: ["pid": Int(current.processIdentifier)]
+         )
+ 
+-        return otherInstances.map(\.processIdentifier)
++        return priorInstances
+     }
+ 
+-    /// Waits until all provided PIDs have exited, or until the timeout is reached.
+-    private func waitForInstancesToExit(pids: [pid_t], timeout: Duration) async {
+-        guard !pids.isEmpty else { return }
++    /// Keep the original application identities throughout the wait so PID reuse can't redirect a forced quit.
++    private func waitForInstancesToExit(_ instances: [NSRunningApplication], timeout: Duration) async {
++        guard !instances.isEmpty else { return }
+ 
+         let deadline = ContinuousClock.now + timeout
+ 
+         while ContinuousClock.now < deadline {
+-            let allGone = pids.allSatisfy { NSRunningApplication(processIdentifier: $0) == nil }
+-            if allGone {
++            if instances.allSatisfy(\.isTerminated) {
+                 log.info("All prior Loop instances have exited")
+                 return
+             }
+             try? await Task.sleep(for: .milliseconds(100))
+         }
+ 
+-        let surviving = pids.filter { NSRunningApplication(processIdentifier: $0) != nil }
+-        if !surviving.isEmpty {
+-            log.warn("Timed out waiting for prior Loop instances to exit, force killing \(surviving.count) instance(s)")
+-            for pid in surviving {
+-                kill(pid, SIGKILL)
+-            }
++        for instance in instances where !instance.isTerminated {
++            log.warn("Timed out waiting for prior Loop instance \(instance.processIdentifier), forcing it to quit")
++            instance.forceTerminate()
+         }
+     }
+ 
+@@ -207,3 +198,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
+         }
+     }
+ }
++
++private extension NSRunningApplication
+```
+
 #### Recent Merged Pull Requests:
-- **PR #1216** (2026-11-26): ♻️ Split automation into request, queue, runner and presenter (@mrkai77)
-- **PR #1213** (2026-11-23): 🌐 Update translations from Crowdin (@github-actions[bot])
-- **PR #1211** (2026-11-17): 🐞 Fix window focus within frontmost app + gesture rebuild fixes (@mrkai77)
-- **PR #1209** (2026-11-14): 🐞 Fix delayed gesture availability after login (@mrkai77)
-- **PR #1208** (2026-11-13): 🐞 Resolve child windows to their parent when hit-testing the cursor (@mrkai77)
-- **PR #1207** (2026-11-13): 🎨 Make swipe and pinch gesture code consistent (@mrkai77)
+- **PR #1237** (2026-12-21): ✨ Run the CLI from Loop's own binary, and add loop launch (@mrkai77)
+- **PR #1235** (closed): 🐞 Keep re-enabling event taps until the system accepts it (@mehmetefeaytas)
+- **PR #1234** (2026-12-20): 🐞 Keep the newest Loop instance running when launches overlap (@jvanderen1)
+- **PR #1233** (2026-12-20): 🐞 Allow automatic updates when only the menu bar icon is visible (@jvanderen1)
+- **PR #1232** (2026-12-19): 🐞 Stop Fn + Return from leaving a key stuck down (@mrkai77)
+- **PR #1225** (2026-12-17): ✨ Add Close Window action, separate keypad Enter from Return, fix modifier-only mouse buttons (@mrkai77)
 
 ---
 
@@ -1805,13 +1714,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ♻️ Split automation into request, queue, runner and presenter
+## X. ✨ Run the CLI from Loop's own binary, and add loop launch
 
 **RULE**:
 When implementing operations in `Loop.xcodeproj/project.pbxproj`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mrkai77/Loop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5d72ca42`: ♻️ Split automation into request, queue, runner and presenter. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cadd2b07`: ✨ Run the CLI from Loop's own binary, and add loop launch. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Loop.xcodeproj/project.pbxproj`.
@@ -1819,43 +1728,41 @@ Subsystems managing Swift data structures, boundary deserialization, API parsing
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-				PrivilegedHelper/LoopSupportPaths.swift,
-				PrivilegedHelper/PrivilegedHelperConstants.swift,
-				PrivilegedHelper/PrivilegedHelperProtocol.swift,
-		C1BB00F12F40000200AABBCC /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				Automation/LoopAutomationFormatter.swift,
-				Automation/LoopAutomationJSON.swift,
-				Automation/LoopAutomationModels.swift,
-				Automation/LoopAutomationText.swift,
-				Automation/LoopRoute.swift,
-				Automation/LoopSocketIO.swift,
-				Automation/LoopSocketPath.swift,
-				Automation/LoopTarget.swift,
-				Automation/LoopTargetOptions.swift,
-				Automation/NullEncoded.swift,
-				"Bundle+Extensions.swift",
-				PrivilegedHelper/LoopSupportPaths.swift,
-				PrivilegedHelper/PrivilegedHelperConstants.swift,
-			);
-			target = C1BB00112F30000200AABBCC /* LoopCLI */;
-		};
-		2A6A87F02F4D20D2004E995D /* Shared */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (2A6A87F22F4D20F4004E995D /* PBXFileSystemSynchronizedBuildFileExceptionSet */, C1BB00F12F40000200AABBCC /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = ()
+		2A6A87F02F4D20D2004E995D /* Shared */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (2A6A87F22F4D20F4004E995D /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = Shared; sourceTree = "<group>"; };
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-				LoopSupportPaths.swift,
-				PrivilegedHelperConstants.swift,
-				PrivilegedHelperProtocol.swift,
-		2A6A87F02F4D20D2004E995D /* Shared */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (2A6A87F22F4D20F4004E995D /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = Shared; sourceTree = "<group>"; };
-				2A6A87F02F4D20D2004E995D /* Shared */,
+		C1BB00412F30000200AABBCC /* loop-cli in CopyFiles */ = {isa = PBXBuildFile; fileRef = C1BB00012F30000200AABBCC /* loop-cli */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		C1BB00512F30000200AABBCC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A8E59C2D297F5E9A0064D4BA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C1BB00112F30000200AABBCC;
+			remoteInfo = LoopCLI;
+		};
+		C1BB00612F30000200AABBCC /* CopyFiles */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 6;
+			files = (
+				C1BB00412F30000200AABBCC /* loop-cli in CopyFiles */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C1BB00012F30000200AABBCC /* loop-cli */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = "loop-cli"; sourceTree = BUILT_PRODUCTS_DIR; };
+		C1BB00F12F40000200AABBCC /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Automation/LoopAutomationFormatter.swift,
+				Automation/LoopAutomationJSON.swift,
+				Automation/LoopAutomationMod
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5d72ca42` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cadd2b07` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

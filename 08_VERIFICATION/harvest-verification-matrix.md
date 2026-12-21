@@ -20705,3 +20705,6 @@
 | `CYCLE-20261221-MWG1` | `2026-12-21T05:43:21.793Z` | `pointfreeco/swift-composable-architecture` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15231` | Yes (`9de5adfc...`) |
 | `CYCLE-20261221-1DJ1` | `2026-12-21T05:54:37.117Z` | `kubai087/kubai-icons` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15232` | Yes (`776c84ed...`) |
 | `CYCLE-20261221-1GWS` | `2026-12-21T05:54:41.500Z` | `gardener/gardener` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15233` | Yes (`b1e30cf8...`) |
+| `CYCLE-20261221-HJT7` | `2026-12-21T06:07:11.755Z` | `fb55/htmlparser2` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15234` | Yes (`2b488b21...`) |
+| `CYCLE-20261221-HLND` | `2026-12-21T06:07:14.137Z` | `mrkai77/Loop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15235` | Yes (`a47227db...`) |
+| `CYCLE-20261221-HPEV` | `2026-12-21T06:07:19.015Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15236` | Yes (`3d1bbc86...`) |

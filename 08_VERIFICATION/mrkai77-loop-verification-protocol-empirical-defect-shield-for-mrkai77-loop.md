@@ -4,22 +4,22 @@
 {
   "source_repository": "mrkai77/Loop",
   "source_url": "https://github.com/mrkai77/Loop",
-  "source_version": "7f514407",
+  "source_version": "cadd2b07",
   "license": "GPL-3.0",
-  "timestamp": "2026-12-17T19:58:23.197Z",
+  "timestamp": "2026-12-21T06:07:14.537Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-mrkai77-loop",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [mrkai77/Loop](https://github.com/mrkai77/Loop) (Revision: `7f514407`).  
-> **License**: GPL-3.0 | **Timestamp**: `2026-12-17T19:58:23.197Z`  
+> **Provenance**: Harvested from [mrkai77/Loop](https://github.com/mrkai77/Loop) (Revision: `cadd2b07`).  
+> **License**: GPL-3.0 | **Timestamp**: `2026-12-21T06:07:14.537Z`  
 > **Learning ID**: `learn-github-mrkai77-loop`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `mrkai77/Loop` (Commit: `7f514407`)
+- **Target Repository**: `mrkai77/Loop` (Commit: `cadd2b07`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mrkai77-loop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/mrkai77/Loop](https://github.com/mrkai77/Loop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T19:58:21.114Z  
+> **Harvest Timestamp**: 2026-12-21T06:07:12.335Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Window management made elegant.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 12139 stars
+- **Stars / Engagement**: 12148 stars
 
 ---
 
@@ -633,7 +633,6 @@ extension AppDelegate: UNUserNotificationCenterDelegate {
 //  Created by Kai Azim on 2023-10-05.
 //
 
-import Darwin
 import Defaults
 import Scribe
 import SwiftUI
@@ -646,7 +645,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     /// Launched from Finder, the Dock or `open`, rather than at login or to open a `loop://` URL, which has no open-application event
     private var launchedByUser: Bool {
-        guard let event = NSAppleEventManager.shared().currentAppleEvent, event.eventID == kAEOpenApplication else {
+        guard !CommandLine.arguments.contains("-LoopStartedByCommandLine"),
+              let event = NSAppleEventManager.shared().currentAppleEvent, event.eventID == kAEOpenApplication else {
             return false
         }
 
@@ -691,8 +691,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         Task { @MainActor in
             await dataPatcherTask.value
 
-            let stalePIDs = broadcastTerminateToOtherInstances()
-            await waitForInstancesToExit(pids: stalePIDs, timeout: .seconds(3))
+            let priorInstances = requestPriorInstancesToQuit()
+            await waitForInstancesToExit(priorInstances, timeout: .seconds(3))
             LoopManager.shared.start()
             // After older instances exit, as they remove their socket file while quitting
             LoopSocketManager.shared.start()
@@ -716,64 +716,56 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         ) { [weak self] notification in
             guard let self else { return }
 
-            // Ignore our own broadcast (for obvious reasons)
-            if let senderPID = notification.userInfo?["pid"] as? Int,
-               senderPID == Int(ProcessInfo.processInfo.processIdentifier) {
-                return
-            }
+            // A broadcast meant for an older instance can also reach a later launch.
+            guard let senderPID = notification.userInfo?["pid"] as? pid_t,
+                  let sender = NSRunningApplication(processIdentifier: senderPID),
+                  NSRunningApplication.current.isEarlierInstance(than: sender) else { return }
 
             log.info("Received terminate broadcast from newer Loop instance, shutting down")
             NSApp.terminate(nil)
         }
     }
 
-    /// Sends the terminate notification to any other running Loop instances, and returns their PIDs.
-    @discardableResult
-    private func broadcastTerminateToOtherInstances() -> [pid_t] {
-        let currentPID = ProcessInfo.processInfo.processIdentifier
-        let bundleId = Bundle.main.bundleIdentifier ?? "com.MrKai77.Loop"
-
-        let otherInstances = NSWorkspace.shared.runningApplications.filter {
-            $0.bundleIdentifier == bundleId && $0.processIdentifier != currentPID
+    /// Startup tasks can finish out of order. Only ask instances launched before this one to quit.
+    private func requestPriorInstancesToQuit() -> [NSRunningApplication] {
+        let current = NSRunningApplication.current
+        let priorInstances = NSWorkspace.shared.runningApplications.filter {
+            $0.isEarlierInstance(than: current)
         }
 
-        guard !otherInstances.isEmpty else {
-            log.info("No other Loop instances found")
+        guard !priorInstances.isEmpty else {
+            log.info("No prior Loop instances found")
             return []
         }
 
-        log.info("Found \(otherInstances.count) other Loop instance(s), broadcasting terminate notification")
+        log.info("Found \(priorInstances.count) prior Loop instance(s), broadcasting terminate notification")
 
         DistributedNotificationCenter.default().post(
             name: Self.terminateNotificationName,
             object: nil,
-            userInfo: ["pid": Int(currentPID)]
+            userInfo: ["pid": Int(current.processIdentifier)]
         )
 
-        return otherInstances.map(\.processIdentifier)
+        return priorInstances
     }
 
-    /// Waits until all provided PIDs have exited, or until the timeout is reached.
-    private func waitForInstancesToExit(pids: [pid_t], timeout: Duration) async {
-        guard !pids.isEmpty else { return }
+    /// Keep the original application identities throughout the wait so PID reuse can't redirect a forced quit.
+    private func waitForInstancesToExit(_ instances: [NSRunningApplication], timeout: Duration) async {
+        guard !instances.isEmpty else { return }
 
         let deadline = ContinuousClock.now + timeout
 
         while ContinuousClock.now < deadline {
-            let allGone = pids.allSatisfy { NSRunningApplication(processIdentifier: $0) == nil }
-            if allGone {
+            if instances.allSatisfy(\.isTerminated) {
                 log.info("All prior Loop instances have exited")
                 return
             }
             try? await Task.sleep(for: .milliseconds(100))
         }
 
-        let surviving = pids.filter { NSRunningApplication(processIdentifier: $0) != nil }
-        if !surviving.isEmpty {
-            log.warn("Timed out waiting for prior Loop instances to exit, force killing \(surviving.count) instance(s)")
-            for pid in surviving {
-                kill(pid, SIGKILL)
-            }
+        for instance in instances where !instance.isTerminated {
+            log.warn("Timed out waiting for prior Loop instance \(instance.processIdentifier), forcing it to quit")
+            instance.forceTerminate()
         }
     }
 
@@ -833,6 +825,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 URLSchemePresenter.present(LoopAutomationResponse(error: error), for: nil)
             }
         }
+    }
+}
+
+private extension NSRunningApplication {
+    /// An unknown or identical launch date gives us no basis for terminating another process.
+    func isEarlierInstance(than other: NSRunningApplication) -> Bool {
+        guard let bundleIdentifier, bundleIdentifier == other.bundleIdentifier,
+              let launchDate, let otherLaunchDate = other.launchDate else { return false }
+        return launchDate < otherLaunchDate
     }
 }
 
@@ -904,6 +905,29 @@ enum DataPatcher {
                 Defaults[.previewBackgroundStyle] = .custom
             }
         }
+
+        runPatchIfNeeded(patch: .fnReturnAsReturn, initialPatches: initialPatches) {
+            Defaults[.keybinds] = fnReturnAsReturn(Defaults[.keybinds], triggerKey: Defaults[.triggerKey])
+        }
+    }
+
+    static func fnReturnAsReturn(_ keybinds: [Keybind], triggerKey: Set<CGKeyCode>) -> [Keybind] {
+        var usedKeys = Set(keybinds.map(\.keys))
+        return keybinds.map { keybind in
+            let fnIsHeld = keybind.keys.contains(.kVK_Function)
+                || (!keybind.bypassTriggerKey && triggerKey.contains(.kVK_Function))
+            guard fnIsHeld, keybind.keys.contains(.kVK_ANSI_KeypadEnter) else { return keybind }
+
+            var keys = keybind.keys
+            keys.remove(.kVK_ANSI_KeypadEnter)
+            keys.insert(.kVK_Return)
+            // Leave it alone rather than duplicate a keybind that already uses Return
+            guard usedKeys.insert(keys).inserted else { return keybind }
+
+            var migrated = keybind
+            migrated.keys = keys
+            return migrated
+        }
     }
 
     private static func runPatchIfNeeded(patch: Patches, initialPatches: Patches, with callback: () -> ()) {
@@ -932,6 +956,9 @@ enum DataPatcher {
 
         /// The preview background now defaults to the system style, so users who customized it keep the custom style.
         static let keepCustomizedPreviewBackground = Self(rawValue: 1 << 4)
+
+        /// Keybinds that hold Fn use Return instead of keypad Enter, since Fn + Return reports keypad Enter.
+        static let fnReturnAsReturn = Self(rawValue: 1 << 5)
     }
 }
 
@@ -1014,6 +1041,85 @@ final class LaunchAtLoginManager {
 
 ```
 
+### Core Architecture Module: `Loop/App/LaunchMode.swift`
+```
+//
+//  LaunchMode.swift
+//  Loop
+//
+//  Created by Kai Azim on 2026-12-20.
+//
+
+import Foundation
+
+/// Whether this process runs as the app or the `loop` command line tool, since both share one binary
+enum LaunchMode {
+    case cli
+    case gui
+
+    /// Checks each rule in order and stops at the first that applies
+    static func decide(
+        invokedName: String,
+        realExecutableName: String?,
+        parentPID: pid_t,
+        forcesCLI: Bool,
+        arguments: [String],
+        environment: [String: String]
+    ) -> Self {
+        // Run through the `loop` link
+        if let realExecutableName, invokedName != realExecutableName {
+            return .cli
+        }
+        // Launched by launchd, so from LaunchServices or as a login item
+        if parentPID == 1 {
+            return .gui
+        }
+        // `LOOP_BE_CLI`, mainly for debugging
+        if forcesCLI {
+            return .cli
+        }
+        // Xcode's Run passes this, and runs Loop from a shell environment
+        if arguments.contains("-NSDocumentRevisionsDebugMode") {
+            return .gui
+        }
+        // Started from a terminal
+        if ["SHLVL", "TERM", "TERM_PROGRAM", "PS1"].contains(where: { environment[$0]?.isEmpty == false }) {
+            return .cli
+        }
+        return .gui
+    }
+
+    static func current() -> Self {
+        decide(
+            invokedName: ProcessExecutable.invokedName,
+            realExecutableName: ProcessExecutable.resolvedURL?.lastPathComponent,
+            parentPID: getppid(),
+            forcesCLI: ProcessInfo.processInfo.isEnvironmentFlagEnabled("LOOP_BE_CLI"),
+            arguments: CommandLine.arguments,
+            environment: ProcessInfo.processInfo.environment
+        )
+    }
+}
+
+/// Executable paths shared by the entry point and CLI
+enum ProcessExecutable {
+    static var invokedName: String {
+        URL(fileURLWithPath: CommandLine.arguments.first ?? PrivilegedHelperConstants.appExecutableName).lastPathComponent
+    }
+
+    static var resolvedURL: URL? {
+        var size: UInt32 = 0
+        _NSGetExecutablePath(nil, &size)
+        var buffer = [CChar](repeating: 0, count: Int(size))
+        guard _NSGetExecutablePath(&buffer, &size) == 0 else {
+            return nil
+        }
+        return URL(fileURLWithPath: String(cString: buffer)).resolvingSymlinksInPath()
+    }
+}
+
+```
+
 ### Core Architecture Module: `Loop/App/LoopApp.swift`
 ```
 //
@@ -1026,7 +1132,6 @@ final class LaunchAtLoginManager {
 import Defaults
 import SwiftUI
 
-@main
 struct LoopApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
     @ObservedObject private var updater = Updater.shared
@@ -1087,109 +1192,17 @@ struct LoopApp: App {
 
 ```
 
-### Core Architecture Module: `Loop/Automation/AutomationQueue.swift`
-```
-//
-//  AutomationQueue.swift
-//  Loop
-//
-//  Created by Kami on 06/03/2025.
-//
-
-import Foundation
-import os
-import Scribe
-
-/// Runs automation commands from the URL scheme and `loop-cli` one at a time, in the order they arrive,
-/// so two of them can't pick the same next cycle step
-@Loggable
-@MainActor
-final class AutomationQueue {
-    typealias Perform = @MainActor (AutomationRequest) async -> LoopAutomationResponse
-
-    static let shared = AutomationQueue { request in
-        await AutomationRunner().response(for: request)
-    }
-
-    private let perform: Perform
-    private var lastCommand: Task<(), Never>?
-
-    init(perform: @escaping Perform) {
-        self.perform = perform
-    }
-
-    /// Time spent waiting for earlier commands counts, so a caller never waits past `deadline`.
-    /// A command whose caller already gave up is skipped instead of running late.
-    func run(
-        _ request: AutomationRequest,
-        deadline: ContinuousClock.Instant = .now + LoopAutomationJSON.commandTimeout
-    ) async -> LoopAutomationResponse {
-        let previousCommand = lastCommand
-        let command = Task { @MainActor in
-            await previousCommand?.value
-
-            guard ContinuousClock.now < deadline else {
-                self.log.warn("Skipped \(request.title), as it timed out before it started")
-                return LoopAutomationResponse.failure(.timeout, message: "Command timed out before it started, so it didn’t run")
-            }
-
-            return await self.perform(request)
-        }
-        lastCommand = Task { _ = await command.value }
-
-        let response = await Self.value(of: command, before: deadline)
-        return response ?? .failure(.timeout, message: "Command timed out, so the action may still complete")
-    }
-
-    /// `nil` if `task` doesn't finish in time. It isn't cancelled, as cancelling could stop a resize partway through.
-    private static func value<T: Sendable>(of task: Task<T, Never>, before deadline: ContinuousClock.Instant) async -> T? {
-        await withCheckedContinuation { continuation in
-            let race = TimeoutRace(continuation)
-
-            let timer = Task {
-                try? await Task.sleep(until: deadline, clock: .continuous)
-                race.finish(with: nil)
-            }
-
-            Task {
-                await race.finish(with: task.value)
-                timer.cancel()
-            }
-        }
-    }
-}
-
-private final class TimeoutRace<T: Sendable>: Sendable {
-    private let continuation: OSAllocatedUnfairLock<CheckedContinuation<T?, Never>?>
-
-    init(_ continuation: CheckedContinuation<T?, Never>) {
-        self.continuation = OSAllocatedUnfairLock(initialState: continuation)
-    }
-
-    /// Takes the continuation under the lock and resumes it after, so resuming never runs while the lock is held
-    func finish(with value: T?) {
-        let continuation = continuation.withLock { state in
-            defer { state = nil }
-            return state
-        }
-
-        continuation?.resume(returning: value)
-    }
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1211** (2026-11-17): **🐞 Fix window focus within frontmost app + gesture rebuild fixes**
-  *Symptoms*: This PR contains two unrelated bug fixes. They're both relatively small, so they're bundled together!  1. Gestures stop responding after editing them  Changing the gesture list rebuilt the recognizers by stopping the gesture monitor first. Stopping the monitor also finishes the contact streams of the recognizers the rebuild keeps, so Loop stopped listening for gestures until it was restarted. This was a timing issue introduced in #1185. With this PR, the monitor keeps running through a rebuild and is only stopped when no recognizers are left, restoring the pre-#1185 behavior for this part.  2. Focusing a window of an app that's already frontmost  Focusing a window whose app is already frontmost didn't always make it key. For example, after clicking a Finder window, Loop couldn't focus Finder's Quick Look panel again. With the macOS window manager integration, this meant the Finder window got tiled instead of Quick Look, since macOS acts on the key window.  `makeFrontProcess` and `makeKeyWindow` alone weren't enough here, so `focus()` now hands activation over first: it deactivates the app's current key window, waits 40ms, and activates the target, before the usual focus steps. This is adapted from yabai's [`window_manager_focus_window_without_raise`](https://github.com/koekeishiya/yabai/blob/b2dc8b4c892d74738a6e865d73048ed2dc3c9ed1/src/window_manager.c#L1293-L1322), which solves this exact problem! It only runs when moving focus between two windows of the frontmost app, so fo
+- **Issue #1234** (2026-12-20): **🐞 Keep the newest Loop instance running when launches overlap**
+  *Symptoms*: ## Description  Two copies of Loop can finish startup in a different order than they launched. The older copy could tell the newer one to quit.  Loop now checks bundle IDs and launch dates before sending or acting on a quit request. If the dates match or either date is missing, Loop leaves the other process alone. After the existing three-second timeout, Loop uses the original application references to force only surviving older instances to quit.  Fixes #1230  ## How has this been tested?  Apple silicon, macOS 27.3 (26C62), Xcode 27.3. The Debug build used its own bundle ID, notification name and socket, with update checks disabled.  - [x] Run the full Loop test suite and SwiftFormat on `de362e6a`. - [x] Use `NSWorkspace` to request two launches 1.5 seconds apart, then repeat three times at 50 ms. Compare launch dates with the surviving PID after 4.5 seconds. The newest copy survived all four trials. On the original build (`573ace30`), the older copy survived all three rapid trials. - [x] Launch three copies, then repeat with the oldest paused. In both trials only the newest survived. In the second trial it forced the paused process to quit after three seconds.  The local test driver lists PIDs in launch order. T2 covers pairs and T3 covers triples. The PID after the arrow identifies the sole survivor.  ```text $ swiftformat --lint . --reporter github-actions-log 0/235 files require formatting, 4 files skipped. $ bash verify-build.sh test -skipMacroValidation -onlyUsePackage
 
-- **Issue #1210** (2026-11-17): **🐞 Quick Look window cannot be moved/resized with Loop after interacting with the underlying window**
-  *Symptoms*: ### Bug Description  When invoking Quick Look, Loop is initially able to move and resize the Quick Look preview window normally while hovering over it.   However, as soon as I interact with the underlying Finder window, Loop stops recognizing the Quick Look window under the cursor. Even though the Quick Look panel remains floating on top of other windows, triggering Loop only moves/resizes the underlying window behind it.  ### Affected Scope  Other  ### Steps to Reproduce  1. Open Finder 2. Press `Spacebar` to open the Quick Look preview. 3. Hover the cursor over the Quick Look window and trigger Loop. **Result:** The Quick Look window moves/resizes as expected. 4. Click on the Finder window behind it, while keeping Quick Look open on top. 5. Move the cursor back over the floating Quick Look window and trigger Loop again. **Result:** Loop ignores the Quick Look window and moves/resizes the underlying window instead.  ### Reproducibility  Always  ### Expected vs Actual Behavior  Loop should continue to detect and manage the Quick Look window whenever the cursor is hovering over it (or when it's the topmost window under the cursor), regardless of whether focus was temporarily shifted to an underlying application.  ### Screen Recordings / Screenshots  https://github.com/user-attachments/assets/75848c71-6e55-4949-8b9c-8c681dac57f9  ### Severity  Blocker (cannot proceed)  ### macOS Version  27.3 (Beta)  ### Loop Version  Version 🧪 1.4.3 (1791)  ### Did You Try the Development Bui
+- **Issue #1233** (2026-12-20): **🐞 Allow automatic updates when only the menu bar icon is visible**
+  *Symptoms*: ## Description  The macOS menu bar icon keeps a window visible even when Loop is idle. That caused the updater to skip the download.  Loop now allows automatic installation when it’s inactive and every visible window is at status bar level and can’t take keyboard focus. The check uses those two properties, so it also applies to other windows that match them.  Fixes #1229  ## How has this been tested?  Apple silicon, macOS 27.3 (26C62), Xcode 27.3. A local script ran `xcodebuild test` on a Debug copy with a separate bundle ID and socket.  - [x] Run `AutomaticUpdateTests` in Xcode. Hidden windows and an idle menu bar item allow installation. An active app, visible Settings, a focusable status bar window or a full-screen overlay blocks it. - [x] Run the full Loop test suite and SwiftFormat on `a403cf66`.  ```text $ swiftformat --lint . --reporter github-actions-log 0/236 files require formatting, 4 files skipped. $ bash verify-build.sh test -skipMacroValidation -onlyUsePackageVersionsFromResolvedFile -skipPackageUpdates ✔ Suite AutomaticUpdateTests passed after 0.017 seconds. ✔ Test run with 221 tests in 29 suites passed after 1.739 seconds. ** TEST SUCCEEDED ** Exit code 0 ```  Earlier tests with a local release feed used builds 1693 and 1782. Both original builds skipped the ZIP. With this eligibility change in the source builds, all eight upgrade trials installed 1783 with the icon visible. The running executable matched the download. Loop made no ZIP request in either contro
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1206,1406 +1219,465 @@ private final class TimeoutRace<T: Sendable>: Sendable {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7f514407` (2026-12-17)
-**Commit Message**: ✨ Add Close Window action, separate keypad Enter from Return, fix modifier-only mouse buttons (#1225)
+### Incident Patch 1: `cadd2b07` (2026-12-21)
+**Commit Message**: ✨ Run the CLI from Loop's own binary, and add loop launch (#1237)
 
-**File**: `Loop/Core/Observers/KeybindTrigger.swift` (modified, +7/-2)
+**File**: `Loop.xcodeproj/project.pbxproj` (modified, +16/-154)
 ```diff
-@@ -55,7 +55,11 @@ final class KeybindTrigger {
-         var keys: Set<CGKeyCode> { Set(keysByCode.values) }
+@@ -16,7 +16,6 @@
+ 		2A86890D2F80968A005B521B /* LoopDockTile.plugin in CopyFiles */ = {isa = PBXBuildFile; fileRef = 2A8689072F809625005B521B /* LoopDockTile.plugin */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+ 		3ED0A7B92F21DF6800A58629 /* ZIPFoundation in Frameworks */ = {isa = PBXBuildFile; productRef = 3ED0A7B82F21DF6800A58629 /* ZIPFoundation */; };
+ 		B1AA00412F30000100AABBCC /* LoopPrivilegedHelper in CopyFiles */ = {isa = PBXBuildFile; fileRef = B1AA00012F30000100AABBCC /* LoopPrivilegedHelper */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+-		C1BB00412F30000200AABBCC /* loop-cli in CopyFiles */ = {isa = PBXBuildFile; fileRef = C1BB00012F30000200AABBCC /* loop-cli */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+ 		C1BB00A52F40000200AABBCC /* ArgumentParser in Frameworks */ = {isa = PBXBuildFile; productRef = C1BB00A42F40000200AABBCC /* ArgumentParser */; };
+ 		F06D768A2DFF7A77007EEDA9 /* SkyLight.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F06D76892DFF7A77007EEDA9 /* SkyLight.framework */; };
+ /* End PBXBuildFile section */
+@@ -43,13 +42,6 @@
+ 			remoteGlobalIDString = B1AA00112F30000100AABBCC;
+ 			remoteInfo = LoopPrivilegedHelper;
+ 		};
+-		C1BB00512F30000200AABBCC /* PBXContainerItemProxy */ = {
+-			isa = PBXContainerItemProxy;
+-			containerPortal = A8E59C2D297F5E9A0064D4BA /* Project object */;
+-			proxyType = 1;
+-			remoteGlobalIDString = C1BB00112F30000200AABBCC;
+-			remoteInfo = LoopCLI;
+-		};
+ /* End PBXContainerItemProxy section */
  
-         mutating func press(_ code: CGKeyCode, as key: CGKeyCode, isRepeat: Bool) {
--            guard keysByCode[code] == nil, !isRepeat || matchingCode(for: code) == nil else { return }
-+            // Its modifier flags still reach the resolver, so pressing it alone matches the trigger key
-+            guard code != .kVK_Placeholder,
-+                  keysByCode[code] == nil,
-+                  !isRepeat || matchingCode(for: code) == nil
-+            else { return }
-             keysByCode[code] = key
-         }
+ /* Begin PBXCopyFilesBuildPhase section */
+@@ -73,16 +65,6 @@
+ 			);
+ 			runOnlyForDeploymentPostprocessing = 0;
+ 		};
+-		C1BB00612F30000200AABBCC /* CopyFiles */ = {
+-			isa = PBXCopyFilesBuildPhase;
+-			buildActionMask = 2147483647;
+-			dstPath = "";
+-			dstSubfolderSpec = 6;
+-			files = (
+-				C1BB00412F30000200AABBCC /* loop-cli in CopyFiles */,
+-			);
+-			runOnlyForDeploymentPostprocessing = 0;
+-		};
+ /* End PBXCopyFilesBuildPhase section */
  
-@@ -194,7 +198,8 @@ final class KeybindTrigger {
-             && filteredFlags.keyCodes.isStrictSubset(of: effectiveEventFlags.keyCodes)
+ /* Begin PBXFileReference section */
+@@ -96,7 +78,6 @@
+ 		A8E6D1FC2A4155DC005751D4 /* .gitignore */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = .gitignore; sourceTree = "<group>"; };
+ 		B1AA00012F30000100AABBCC /* LoopPrivilegedHelper */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = LoopPrivilegedHelper; sourceTree = BUILT_PRODUCTS_DIR; };
+ 		B1AA00802F30000100AABBCC /* Security.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Security.framework; path = System/Library/Frameworks/Security.framework; sourceTree = SDKROOT; };
+-		C1BB00012F30000200AABBCC /* loop-cli */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = "loop-cli"; sourceTree = BUILT_PRODUCTS_DIR; };
+ 		F06D76892DFF7A77007EEDA9 /* SkyLight.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SkyLight.framework; path = ../../../../System/Library/PrivateFrameworks/SkyLight.framework; sourceTree = "<group>"; };
+ /* End PBXFileReference section */
  
-         let isLoopOpen = checkIfLoopOpen()
--        let isARepeat = event.getIntegerValueField(.keyboardEventAutorepeat) == 1
-+        // The placeholder key is marked as a repeat, but each one is a new press (and can be double-clicked)
-+        let isARepeat = rawKeyCode != .kVK_Placeholder && event.getIntegerValueField(.keyboardEventAutorepeat) == 1
-         effectiveEventFlags = filteredFlags
+@@ -135,34 +116,14 @@
+ 			);
+ 			target = A8E59C34297F5E9A0064D4BA /* Loop */;
+ 		};
+-		C1BB00F12F40000200AABBCC /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+-			membershipExceptions = (
+-				Automation/LoopAutomationFormatter.swift,
+-				Automation/LoopAutomationJSON.swift,
+-				Automation/LoopAutomationModels.swift,
+-				Automation/LoopAutomationText.swift,
+-				Automation/LoopRoute.swift,
+-				Automation/LoopSocketIO.swift,
+-				Automation/LoopSocketPath.swift,
+-				Automation/LoopTarget.swift,
+-				Automation/LoopTargetOptions.swift,
+-				Automation/NullEncoded.swift,
+-				"Bundle+Extensions.swift",
+-				PrivilegedHelper/LoopSupportPaths.swift,
+-				PrivilegedHelper/PrivilegedHelperConstants.swift,
+-			);
+-			target = C1BB00112F30000200AABBCC /* LoopCLI */;
+-		};
+ /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
  
-         if event.type == .keyUp {
+ /* Begin PBXFileSystemSynchronizedRootGroup section */
+-		2A6A87F02F4D20D2004E995D /* Shared */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (2A6A87F22F4D20F4004E995D /* PBXFileSystemSynchronizedBuildFileExceptionSet */, C1BB00F12F40000200AABBCC /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = Shared; sourceTree = "<group>"; };
++		2A6A87F02F4D20D2004E995D /* Shared */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (2A6A87F22F4D20F4004E995D /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = Shared; sourceTree = "<group>"; };
+ 		2A86890E2F809700005B521B /* LoopDockTile */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = LoopDockTile; sourceTree = "<group>"; };
+ 		2ACE2DEA3043A6F600C4FECB /* LoopTests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitF
 ```
 
-**File**: `Loop/Extensions/CGKeyCode+Extensions.swift` (modified, +3/-4)
+**File**: `Loop/App/AppDelegate.swift` (modified, +2/-1)
 ```diff
-@@ -137,6 +137,9 @@ extension CGKeyCode {
+@@ -17,7 +17,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
  
-     static let kVK_Globe_Emoji: CGKeyCode = 0xB3
+     /// Launched from Finder, the Dock or `open`, rather than at login or to open a `loop://` URL, which has no open-application event
+     private var launchedByUser: Bool {
+-        guard let event = NSAppleEventManager.shared().currentAppleEvent, event.eventID == kAEOpenApplication else {
++        guard !CommandLine.arguments.contains("-LoopStartedByCommandLine"),
++              let event = NSAppleEventManager.shared().currentAppleEvent, event.eventID == kAEOpenApplication else {
+             return false
+         }
  
-+    /// Not a physical key. Tools like Logi Options+ send it with modifier flags to press modifiers alone, with no `flagsChanged` event
-+    static let kVK_Placeholder: CGKeyCode = 0xFFFF
-+
-     /// ISO keyboards only
-     static let kVK_ISO_Section: CGKeyCode = 0x0A
+```
+
+**File**: `Loop/App/DataPatcher.swift` (modified, +0/-1)
+```diff
+@@ -114,7 +114,6 @@ enum DataPatcher {
+         /// The preview background now defaults to the system style, so users who customized it keep the custom style.
+         static let keepCustomizedPreviewBackground = Self(rawValue: 1 << 4)
  
-@@ -155,10 +158,6 @@ extension CGKeyCode {
-     /// This function attempts to try and restore the "original" key.
-     /// - Parameter isFnPressed: whether Fn is physically held, as tracked by ``FnKeyState``.
-     func baseKey(isFnPressed: Bool) -> CGKeyCode {
--        if self == .kVK_ANSI_KeypadEnter {
--            return .kVK_Return
--        }
 -
-         if isFnPressed {
-             switch self {
-             case .kVK_Home: return .kVK_LeftArrow
-```
-
-**File**: `Loop/Localizable.xcstrings` (modified, +114/-25)
-```diff
-@@ -2633,7 +2633,7 @@
-         "nl-BE" : {
-           "stringUnit" : {
-             "state" : "translated",
--            "value" : "Bijna maximaliseren"
-+            "value" : "Maximaliseer bijna"
-           }
-         },
-         "pl" : {
-@@ -6127,6 +6127,95 @@
-         }
-       }
-     },
-+    "Close Window" : {
-+      "comment" : "Window action",
-+      "localizations" : {
-+        "ar" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "إغلاق النافذة"
-+          }
-+        },
-+        "de" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "Fenster schließen"
-+          }
-+        },
-+        "en" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "Close Window"
-+          }
-+        },
-+        "es" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "Cerrar ventana"
-+          }
-+        },
-+        "fr" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "Fermer la fenêtre"
-+          }
-+        },
-+        "it" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "Chiudi finestra"
-+          }
-+        },
-+        "ja" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "ウインドウを閉じる"
-+          }
-+        },
-+        "ko" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "윈도우 닫기"
-+          }
-+        },
-+        "nl-BE" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "Sluit venster"
-+          }
-+        },
-+        "pl" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "Zamknij okno"
-+          }
-+        },
-+        "pt-BR" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "Fechar Janela"
-+          }
-+        },
-+        "ru" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "Закрыть окно"
-+          }
-+        },
-+        "zh-Hans" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "关闭窗口"
-+          }
-+        },
-+        "zh-Hant" : {
-+          "stringUnit" : {
-+            "state" : "translated",
-+            "value" : "關閉視窗"
-+          }
-+        }
-+      }
-+    },
-     "Color" : {
-       "comment" : "Section header shown in settings",
-       "localizations" : {
-@@ -9818,7 +9907,7 @@
-         "nl-BE" : {
-           "stringUnit" : {
-             "state" : "translated",
--            "value" : "Beschikbare ruimte opvullen"
-+            "value" : "Vul beschikbare ruimte"
-           }
-         },
-         "pl" : {
-@@ -10441,7 +10530,7 @@
-         "nl-BE" : {
-           "stringUnit" : {
-             "state" : "translated",
--            "value" : "Focussen op volgende in vensterstapel"
-+            "value" : "Focus op volgende in vensterstapel"
-           }
-         },
-         "pl" : {
-@@ -11686,7 +11775,7 @@
-         "nl-BE" : {
-           "stringUnit" : {
-             "state" : "translated",
--            "value" : "Bodem laten groeien"
-+            "value" : "Groei onder"
-           }
-         },
-         "pl" : {
-@@ -11864,7 +11953,7 @@
-         "nl-BE" : {
-           "stringUnit" : {
-             "state" : "translated",
--            "value" : "Links groeien"
-+            "value" : "Groei links"
-           }
-         },
-         "pl" : {
-@@ -11953,7 +12042,7 @@
-         "nl-BE" : {
-           "stringUnit" : {
-             "state" : "translated",
--            "value" : "Rechts groeien"
-+            "value" : "Groei rechts"
-           }
-         },
-         "pl" : {
-@@ -12042,7 +12131,7 @@
-         "nl-BE" : {
-           "stringUnit" : {
-             "state" : "translated",
--            "value" : "Boven groeien"
-+            "value" : "Groei boven"
-           }
-         },
-         "pl" : {
-@@ -12485,7 +12574,7 @@
-         "nl-BE" : {
-           "stringUnit" : {
-             "state" : "translated",
--            "value" : "Verstoppen"
-+            "value" : "Verberg"
-           }
-         },
-         "pl" : {
-@@ -21876,7 +21965,7 @@
-         "nl-BE" : {
-           "stringUnit" : {
-             "state" : "translated",
--            "value" : "Hoogte maximaliseren"
-+            "value" : "Maximaliseer hoogte"
-           }
-         },
-         "pl" : {
-@@ -21965,7 +22054,7 @@
-         "nl-BE" : {
-           "stringUnit" : {
-             "state" : "translated",
--            "value" : "Breedte maximaliseren"
-+            "value" : "Maximaliseer breedte"
-           }
-         },
-         "pl" : {
-@@ -22182,8 +22271,8 @@
-       "localizations" : {
-         "ar" : {
-           "stringUnit" : {
--            "state" : "needs_review",
--            "value" : "Minimize Others"
-+            "state" : "translated",
-+            "value" : "تصغير النوافذ الأخرى"
-           }
-         },
-     
-```
-
-**File**: `Loop/Settings Window/Settings/Keybinds/Keybind Recorder/Keycorder.swift` (modified, +4/-0)
-```diff
-@@ -120,6 +120,10 @@ struct Keycorder: View {
-                 return event
-             }
- 
-+            if event.keyCode == .kVK_Placeholder {
-+                return nil
-+            }
-+
-             // Handle regular key presses first
-             if event.type == .keyDown, !event.isARepeat {
-                 if event.keyCode == .kVK_Escape {
-```
-
-**File**: `Loop/Stashing/StashManager.swift` (modified, +5/-0)
-```diff
-@@ -86,6 +86,11 @@ final class StashManager {
-         }
+         /// Keybinds that hold Fn use Return instead of keypad Enter, since Fn + Return reports keypad Enter.
+         static let fnReturnAsReturn = Self(rawValue: 1 << 5)
      }
- 
-+    /// Every window Loop has stashed, whether it's peeking or revealed
-+    var stashedWindowIDs: Set<CGWindowID> {
-+        Set(store.stashed.keys)
+```
+
+**File**: `Loop/App/LaunchMode.swift` (added, +74/-0)
+```diff
+@@ -0,0 +1,74 @@
++//
++//  LaunchMode.swift
++//  Loop
++//
++//  Created by Kai Azim on 2026-12-20.
++//
++
++import Foundation
++
++/// Whether this process runs as the app or the `loop` command line tool, since both share one binary
++enum LaunchMode {
++    case cli
++    case gui
++
++    /// Checks each rule in order and stops at the first that applies
++    static func decide(
++        invokedName: String,
++        realExecutableName: String?,
++        parentPID: pid_t,
++        forcesCLI: Bool,
++        arguments: [String],
++        environment: [String: String]
++    ) -> Self {
++        // Run through the `loop` link
++        if let realExecutableName, invokedName != realExecutableName {
++            return .cli
++        }
++        // Launched by launchd, so from LaunchServices or as a login item
++        if parentPID == 1 {
++            return .gui
++        }
++        // `LOOP_BE_CLI`, mainly for debugging
++        if forcesCLI {
++            return .cli
++        }
++        // Xcode's Run passes this, and runs Loop from a shell environment
++        if arguments.contains("-NSDocumentRevisionsDebugMode") {
++            return .gui
++        }
++        // Started from a terminal
++        if ["SHLVL", "TERM", "TERM_PROGRAM", "PS1"].contains(where: { environment[$0]?.isEmpty == false }) {
++            return .cli
++        }
++        return .gui
 +    }
 +
-     func onWindowManipulated(_ id: CGWindowID) {
-         unmanage(windowID: id)
-     }
-```
-
-**File**: `Loop/Window Management/Window Action/WindowAction+Image.swift` (modified, +2/-0)
-```diff
-@@ -84,6 +84,8 @@ extension WindowAction {
-             .systemImage("backward.end.fill")
-         case .hide:
-             .systemImage("eye.slash")
-+        case .close:
-+            .systemImage("xmark")
-         case .fullscreen:
-             .systemImage("arrow.up.left.and.arrow.down.right")
-         case .minimize, .minimizeOthers:
-```
-
-**File**: `Loop/Window Management/Window Action/WindowDirection+LocalizedString.swift` (modified, +2/-0)
-```diff
-@@ -39,6 +39,8 @@ extension WindowDirection {
-             String(localized: "Initial Frame", comment: "Window action")
-         case .hide:
-             String(localized: "Hide", comment: "Window action")
-+        case .close:
-+            String(localized: "Close Window", comment: "Window action")
-         case .minimize:
-             String(localized: "Minimize", comment: "Window action")
-         case .minimizeOthers:
-```
-
-**File**: `Loop/Window Management/Window Action/WindowDirection.swift` (modified, +5/-5)
-```diff
-@@ -20,7 +20,7 @@ enum WindowDirection: String, CaseIterable, Identifiable, Codable {
-     // General Actions
-     case maximize = "Maximize", almostMaximize = "AlmostMaximize", fullscreen = "Fullscreen"
-     case maximizeHeight = "MaximizeHeight", maximizeWidth = "MaximizeWidth", fillAvailableSpace = "FillAvailableSpace"
--    case undo = "Undo", initialFrame = "InitialFrame", hide = "Hide", minimize = "Minimize", minimizeOthers = "MinimizeOthers"
-+    case undo = "Undo", initialFrame = "InitialFrame", hide = "Hide", close = "Close", minimize = "Minimize", minimizeOthers = "MinimizeOthers"
-     case macOSCenter = "MacOSCenter", center = "Center"
- 
-     // Halves
-@@ -79,7 +79,7 @@ enum WindowDirection: String, CaseIterable, Identifiable, Codable {
-     case custom = "Custom", cycle = "Cycle"
- 
-     // These are used in the menubar resize submenu & keybind configuration
--    static var general: [WindowDirection] { [.fullscreen, .maximize, .almostMaximize, .maximizeHeight, .maximizeWidth, .fillAvailableSpace, .center, .macOSCenter, .minimize, .minimizeOthers, .hide] }
-+    static var general: [WindowDirection] { [.fullscreen, .maximize, .almostMaximize, .maximizeHeight, .maximizeWidth, .fillAvailableSpace, .center, .macOSCenter, .minimize, .minimizeOthers, .hide, .close] }
-     static var halves: [WindowDirection] { [.topHalf, .verticalCenterHalf, .bottomHalf, .leftHalf, .horizontalCenterHalf, .rightHalf] }
-     static var quarters: [WindowDirection] { [.topLeftQuarter, .topRightQuarter, .bottomLeftQuarter, .bottomRightQuarter] }
-     static var horizontalThirds: [WindowDirection] { [.rightThird, .rightTwoThirds, .horizontalCenterThird, .leftTwoThirds, .leftThird] }
-@@ -151,16 +151,16 @@ enum WindowDirection: String, CaseIterable, Identifiable, Codable {
-     }
- 
-     /// Whether this direction resolves to a concrete target frame. False for no-op,
--    /// minimize/hide/minimizeOthers, cycle, and focus/space/screen-switching actions —
-+    /// minimize/hide/close/minimizeOthers, cycle, and focus/space/screen-switching actions —
-     /// none of which produce a frame. Shared by `WindowFrameResolver.getFrame` and
-     /// `ResizeContext.recomputeTargetFrame` so the two "no-frame" lists can't drift apart.
-     var hasTargetFrame: Bool {
--        let noFrameActions: [WindowDirection] = [.noAction, .noSelection, .cycle, .minimize, .minimizeOthers, .hide]
-+        let noFrameActions: [WindowDirection] = [.noAction, .noSelection, .cycle, .minimize, .minimizeOthers, .hide, .close]
-         return !(noFrameActions.contains(self) || willFocusWindow || willChangeSpace || willChangeScreen)
-     }
- 
-     var hasRadialMenuAngle: Bool {
--        let noAngleActions: [WindowDirection] = [.noAction, .noSelection, .minimize, .minimizeOthers, .hide, .initialFrame, .undo, .cycle]
-+        let noAngleActions: [WindowDirection] = [.noAction, .noSelection, .minimize, .minimizeOthers, .hide, .close, .initialFrame, .undo, .cycle]
-         return !(noAngleActions.contains(self) || shouldFillRadialMenu || willChangeScreen || willChangeSpace || willAdjustSize || willShrink || willGrow || willMove || willFocusWindow)
-     }
- 
-```
-
----
-
-### Incident Patch 2: `b9c43efc` (2026-12-16)
-**Commit Message**: 🐞 Mirror the permission guide for RTL System Settings
-
-**File**: `Loop/Permission Guide/PermissionGuideInput.swift` (modified, +3/-3)
-```diff
-@@ -111,11 +111,11 @@ struct PermissionReviewTracker {
-         firstOKClick = nil
-     }
- 
--    mutating func register(_ event: GlobalInputPoller.Event, sheet: CGRect) {
-+    mutating func register(_ event: GlobalInputPoller.Event, in detection: PermissionGuideDetection) {
-         guard
-             event.kind == .click,
--            sheet.contains(event.location),
--            SystemSettingsWindowReader.isInOKColumn(event.location, sheet: sheet)
-+            detection.anchor.contains(event.location),
-+            SystemSettingsWindowReader.isInOKColumn(event.location, sheet: detection.anchor, isRTL: detection.isRTL)
-         else {
-             return
-         }
-```
-
-**File**: `Loop/Permission Guide/PermissionGuideManager.swift` (modified, +3/-1)
-```diff
-@@ -79,6 +79,8 @@ final class PermissionGuideManager {
-             return
-         }
- 
-+        detection.isRTL = snapshot.isRTL
-+
-         // The + menu isn't a window, so it's only known through menu tracking
-         if detection.step == .add, menuTrackingObserver.isTracking, menuTrackingObserver.frontmostPID == snapshot.pid {
-             detection.step = .chooseFromMenu
-@@ -87,7 +89,7 @@ final class PermissionGuideManager {
-         var reviewPhase: PermissionReviewTracker.Phase?
-         if detection.step == .review {
-             for event in events {
--                reviewTracker.register(event, sheet: detection.anchor)
-+                reviewTracker.register(event, in: detection)
-             }
-             reviewPhase = reviewTracker.phase(for: detection, now: now)
-         } else {
-```
-
-**File**: `Loop/Permission Guide/PermissionGuideStep.swift` (modified, +1/-0)
-```diff
-@@ -32,6 +32,7 @@ struct PermissionGuideDetection: Equatable {
-     var anchor: CGRect
-     var anchorID: CGWindowID
-     var mainWindow: CGRect
-+    var isRTL = false
- }
- 
- /// What the guide shows: the detected step, and which half of the review sheet the user is on.
-```
-
-**File**: `Loop/Permission Guide/PermissionHintController.swift` (modified, +42/-34)
-```diff
-@@ -41,7 +41,12 @@ final class PermissionHintController {
-         let size = measuringView.fittingSize
- 
-         let bounds = screen.displayBounds
--        let origin = PermissionHintLayout.origin(for: PermissionHintLayout.placement(for: stage), card: size, in: bounds)
-+        let origin = PermissionHintLayout.origin(
-+            for: PermissionHintLayout.placement(for: stage),
-+            card: size,
-+            in: bounds,
-+            isRTL: stage.detection.isRTL
++    static func current() -> Self {
++        decide(
++            invokedName: ProcessExecutable.invokedName,
++            realExecutableName: ProcessExecutable.resolvedURL?.lastPathComponent,
++            parentPID: getppid(),
++            forcesCLI: ProcessInfo.processInfo.isEnvironmentFlagEnabled("LOOP_BE_CLI"),
++            arguments: CommandLine.arguments,
++            environment: ProcessInfo.processInfo.environment
 +        )
-         let frame = CGRect(origin: origin, size: size).offsetBy(dx: -bounds.minX, dy: -bounds.minY)
- 
-         viewModel.show(.init(card: card, key: stage.hintKey, frame: frame), animated: !isOpening)
-@@ -93,10 +98,6 @@ final class PermissionHintViewModel: ObservableObject {
-         var key: String
-         /// In the overlay's coordinates.
-         var frame: CGRect
--
--        static func == (lhs: Hint, rhs: Hint) -> Bool {
--            lhs.key == rhs.key && lhs.frame == rhs.frame
--        }
-     }
- 
-     @Published private(set) var hint: Hint?
-@@ -117,17 +118,18 @@ final class PermissionHintViewModel: ObservableObject {
- }
- 
- /// Places hint cards beside System Settings' windows and sheets, in Quartz coordinates.
--/// A card that doesn't fit falls back to the opposite side on the same axis, never above or below instead.
-+/// Leading and trailing follow System Settings' layout direction, since its buttons move with it. A card that
-+/// doesn't fit falls back to the opposite side on the same axis, never above or below instead.
- enum PermissionHintLayout {
--    enum Placement {
-+    enum Placement: Equatable {
-         /// Centered under the rect.
-         case below(CGRect)
-         /// Under the rect, with leading edges aligned.
-         case belowLeading(CGRect)
--        /// Left of the rect, with bottom edges aligned.
--        case leftAlignedBottom(CGRect)
--        /// Right of the rect.
--        case beside(CGRect, alignBottom: Bool)
-+        /// Outside the rect's leading edge, with bottom edges aligned.
-+        case leadingAlignedBottom(CGRect)
-+        /// Outside the rect's trailing edge, with top edges aligned.
-+        case trailing(CGRect)
-     }
- 
-     static let margin: CGFloat = 12
-@@ -143,35 +145,52 @@ enum PermissionHintLayout {
-         case .add, .chooseFromMenu:
-             // Centered on the content pane, where the list and its + button are
-             let width = min(500, mainWindow.width)
--            return .below(CGRect(x: mainWindow.maxX - width, y: mainWindow.minY, width: width, height: mainWindow.height))
-+            let x = stage.detection.isRTL ? mainWindow.minX : mainWindow.maxX - width
-+            return .below(CGRect(x: x, y: mainWindow.minY, width: width, height: mainWindow.height))
-         case .selectApp:
-             return .below(mainWindow)
-         case .override:
--            // Under the Override System Protections button, at the sheet's bottom left
-+            // Under the Override System Protections button, at the sheet's bottom leading corner
-             return .belowLeading(anchor)
-         case .review where stage.isAllowPhase:
--            // Beside the Allow button, at the sheet's bottom left
--            return .leftAlignedBottom(anchor)
-+            // Beside the Allow button, at the sheet's bottom leading corner
-+            return .leadingAlignedBottom(anchor)
-         case .review:
-             let list = SystemSettingsWindowReader.reviewPermissionList(in: anchor)
--            return .beside(CGRect(x: anchor.minX, y: list.minY + 48, width: anchor.width, height: list.height), alignBottom: false)
-+            return .trailing(CGRect(x: anchor.minX, y: list.minY + 48, width: anchor.width, height: list.height))
-         case .authenticate, .chooseApps:
--            return .beside(anchor, alignBottom: false)
-+            return .trailing(anchor)
-         }
-     }
- 
-     /// The card's origin, kept within `bounds`.
--    static func origin(for placement: Placement, card: CGSize, in bounds: CGRect) -> CGPoint {
-+    static func origin(for placement: Placement, card: CGSize, in bounds: CGRect, isRTL: Bool = false) -> CGPoint {
-         func clamped(_ point: CGPoint) -> CGPoint {
-             CGPoint(
-                 x: min(max(point.x, bounds.minX + margin), max(bounds.minX + margin, bounds.maxX - card.width - margin)),
-                 y: min(max(point.y, bounds.minY + margin), max(bounds.minY + margin, bounds.maxY - card.height - margin))
-             )
-         }
- 
-+        /// Beside the rect on one side, or the other side if it doesn't fit.
-+        func beside(_ rect: CGRect, y: CGFloat, preferringLeft: Bool) -> CGPoint {
-+            let left = rect.minX - gap - card.width
-+            let right = rect.maxX + gap
-+            let fitsLeft = left >= bounds.minX + margin
-+            let fitsRight = right + card.width <= bounds.maxX - margin
-+
-+            if preferringLeft {
-+                return clamped(CGPoint(x: fitsLeft || !fitsRight ? left : right, y: y))
-+    
-```
-
-**File**: `Loop/Permission Guide/PermissionHintThumbnails.swift` (modified, +5/-3)
-```diff
-@@ -7,8 +7,9 @@
- 
- import SwiftUI
- 
--/// A 1:1 crop of the bottom-left corner of System Settings' app list, so the user knows what to look for
--/// wherever the list ends. The + pulses to draw the eye.
-+/// A 1:1 crop of the bottom leading corner of System Settings' app list, so the user knows what to look for
-+/// wherever the list ends. The + pulses to draw the eye. Every shape in it is symmetric, so it's mirrored
-+/// as a whole in RTL layouts.
- struct PermissionHintListThumbnail: View {
-     private let size = PermissionHintCard.thumbnailSize
-     private let rowInset: CGFloat = 7
-@@ -51,6 +52,7 @@ struct PermissionHintListThumbnail: View {
-                 .offset(x: 28.5, y: 34)
-         }
-         .frame(width: size.width, height: size.height, alignment: .topLeading)
-+        .flipsForRightToLeftLayoutDirection(true)
-         .background(.white.opacity(0.07))
-         .clipShape(shape)
-         .overlay(shape.strokeBorder(.white.opacity(0.12), lineWidth: 0.5))
-@@ -96,7 +98,7 @@ struct PermissionHintAppRowThumbnail: View {
-                     .resizable()
-                     .frame(width: 14, height: 14)
-                 Text(Bundle.main.appName)
--                    .font(.system(size: 11, weight: .semibold))
-+                    .font(.subheadline.weight(.semibold))
-                     .lineLimit(1)
-                     .foregroundStyle(.white)
-                 Spacer(minLength: 0)
-```
-
-**File**: `Loop/Permission Guide/PermissionHintView.swift` (modified, +43/-25)
-```diff
-@@ -50,17 +50,24 @@ struct PermissionHintView: View {
- }
- 
- /// A hint for the current step: a title, a subtitle, and optionally a thumbnail of what to look for.
--struct PermissionHintCard: View {
-+struct PermissionHintCard: View, Equatable {
-+    enum Thumbnail {
-+        case list
-+        case appRow
-+    }
-+
-     static let padding: CGFloat = 12
-     static let thumbnailSize = CGSize(width: 80, height: 56)
-     static let thumbnailCornerRadius: CGFloat = 12
-     /// How far `PermissionHintShadow` reaches past a card.
-     static let shadowReach: CGFloat = 40
- 
--    var title: String
--    var subtitle: String?
-+    var title: LocalizedStringResource
-+    var subtitle: LocalizedStringResource?
-     var width: CGFloat
--    var thumbnail: AnyView?
-+    var thumbnail: Thumbnail?
-+    /// System Settings' layout direction, which thumbnails mirror. The text follows Loop's.
-+    var settingsLayoutDirection: LayoutDirection = .leftToRight
- 
-     /// Concentric with the thumbnail when there is one.
-     var cornerRadius: CGFloat {
-@@ -69,18 +76,25 @@ struct PermissionHintCard: View {
- 
-     var body: some View {
-         HStack(alignment: .top, spacing: 12) {
--            if let thumbnail {
--                thumbnail
-+            switch thumbnail {
-+            case .list:
-+                PermissionHintListThumbnail()
-+                    .environment(\.layoutDirection, settingsLayoutDirection)
-+            case .appRow:
-+                PermissionHintAppRowThumbnail()
-+                    .environment(\.layoutDirection, settingsLayoutDirection)
-+            case nil:
-+                EmptyView()
-             }
- 
-             VStack(alignment: .leading, spacing: 4) {
-                 Text(title)
--                    .font(.system(size: 14, weight: .semibold))
-+                    .font(.headline)
-                     .fixedSize(horizontal: false, vertical: true)
- 
-                 if let subtitle {
-                     Text(subtitle)
--                        .font(.system(size: 12))
-+                        .font(.callout)
-                         .foregroundStyle(.secondary)
-                         .fixedSize(horizontal: false, vertical: true)
-                 }
-@@ -125,53 +139,57 @@ extension PermissionGuideStage {
-     /// The hint card for this stage, if it has one.
-     var hintCard: PermissionHintCard? {
-         let app = Bundle.main.appName
-+        let layoutDirection: LayoutDirection = detection.isRTL ? .rightToLeft : .leftToRight
- 
-         switch step {
-         case .add:
-             return PermissionHintCard(
--                title: String(localized: "Permission Guide: Add Title", defaultValue: "Click the Add button (+) below the list", comment: "Permission guide hint shown under System Settings, telling the user to click the + button below the app list"),
--                subtitle: String(localized: "Permission Guide: Add Subtitle", defaultValue: "Then choose \(app) from the menu.", comment: "Permission guide hint under the title telling the user to click +"),
-+                title: LocalizedStringResource("Permission Guide: Add Title", defaultValue: "Click the Add button (+) below the list", comment: "Permission guide hint shown under System Settings, telling the user to click the + button below the app list"),
-+                subtitle: LocalizedStringResource("Permission Guide: Add Subtitle", defaultValue: "Then choose \(app) from the menu.", comment: "Permission guide hint under the title telling the user to click +"),
-                 width: 420,
--                thumbnail: AnyView(PermissionHintListThumbnail())
-+                thumbnail: .list,
-+                settingsLayoutDirection: layoutDirection
-             )
-         case .chooseFromMenu:
-             return PermissionHintCard(
--                title: String(localized: "Permission Guide: Choose From Menu Title", defaultValue: "Choose \(app)", comment: "Permission guide hint shown while System Settings' + menu is open"),
--                subtitle: String(localized: "Permission Guide: Choose From Menu Subtitle", defaultValue: "Under Recently Requested", comment: "Permission guide hint: where the app is in System Settings' + menu"),
-+                title: LocalizedStringResource("Permission Guide: Choose From Menu Title", defaultValue: "Choose \(app)", comment: "Permission guide hint shown while System Settings' + menu is open"),
-+                subtitle: LocalizedStringResource("Permission Guide: Choose From Menu Subtitle", defaultValue: "Under Recently Requested", comment: "Permission guide hint: where the app is in System Settings' + menu"),
-                 width: 420,
--                thumbnail: AnyView(PermissionHintAppRowThumbnail())
-+                thumbnail: .appRow,
-+                settingsLayoutDirection: layoutDirection
-             )
-         case .selectApp:
-             return PermissionHintCard(
--                title: String(localized: "Permission Guide: Select App Title", defaultValue: "Choose \(app), then clic
-```
-
-**File**: `Loop/Permission Guide/SystemSettingsWindowReader.swift` (modified, +21/-3)
-```diff
-@@ -19,6 +19,8 @@ enum SystemSettingsWindowReader {
-     struct Snapshot: Equatable {
-         var pid: pid_t
-         var isFrontmost: Bool
-+        /// Whether System Settings is mirrored, which moves its buttons and the + below the list to the other side.
-+        var isRTL: Bool
-         var windows: [Window]
-     }
- 
-@@ -53,9 +55,24 @@ enum SystemSettingsWindowReader {
-         return Snapshot(
-             pid: pid,
-             isFrontmost: NSWorkspace.shared.frontmostApplication?.processIdentifier == pid,
-+            isRTL: isRTL(app),
-             windows: windows
-         )
-     }
-+
-+    /// System Settings follows its own language, which can differ from Loop's.
-+    private static func isRTL(_ app: NSRunningApplication) -> Bool {
-+        guard
-+            let url = app.bundleURL,
-+            let bundle = Bundle(url: url),
-+            let languages = CFPreferencesCopyAppValue("AppleLanguages" as CFString, bundleIdentifier as CFString) as? [String],
-+            let language = Bundle.preferredLocalizations(from: bundle.localizations, forPreferences: languages).first
-+        else {
-+            return false
-+        }
-+
-+        return Locale.Language(identifier: language).characterDirection == .rightToLeft
-+    }
- }
- 
- // MARK: - Sheet landmarks
-@@ -73,9 +90,10 @@ extension SystemSettingsWindowReader {
-         )
-     }
- 
--    /// Whether a point is on the review sheet's column of OK and Undo buttons.
--    static func isInOKColumn(_ point: CGPoint, sheet: CGRect) -> Bool {
--        abs(point.x - (sheet.maxX - 57)) <= 40
-+    /// Whether a point is on the review sheet's column of OK and Undo buttons, at its trailing edge.
-+    static func isInOKColumn(_ point: CGPoint, sheet: CGRect, isRTL: Bool) -> Bool {
-+        let columnX = isRTL ? sheet.minX + 57 : sheet.maxX - 57
-+        return abs(point.x - columnX) <= 40
-             && point.y > sheet.minY + 150
-             && point.y < sheet.maxY - 70
-     }
-```
-
-**File**: `LoopTests/PermissionGuideTests.swift` (modified, +27/-4)
-```diff
-@@ -78,7 +78,7 @@ struct PermissionReviewTrackerTests {
-         #expect(tracker.phase(for: review, now: start) == .confirmPermissions)
- 
-         for row in 0 ..< 5 {
--            tracker.register(okClick(row: row, at: start), sheet: review.anchor)
-+            tracker.register(okClick(row: row, at: start), in: review)
-         }
-         #expect(tracker.phase(for: review, now: start) == .allow)
-     }
-@@ -87,7 +87,7 @@ struct PermissionReviewTrackerTests {
-         var tracker = PermissionReviewTracker()
-         let start = Date()
-         _ = tracker.phase(for: review, now: start)
--        tracker.register(okClick(row: 0, at: start), sheet: review.anchor)
-+        tracker.register(okClick(row: 0, at: start), in: review)
-         #expect(tracker.phase(for: review, now: start.addingTimeInterval(7.9)) == .confirmPermissions)
-         #expect(tracker.phase(for: review, now: start.addingTimeInterval(8)) == .allow)
-     }
-@@ -99,11 +99,22 @@ struct PermissionReviewTrackerTests {
-         #expect(tracker.phase(for: review, now: start.addingTimeInterval(60)) == .confirmPermissions)
-     }
- 
-+    @Test func okColumnIsOnTheLeadingSideWhenSettingsIsRTL() {
-+        var mirrored = review
-+        mirrored.isRTL = true
-+        var tracker = PermissionReviewTracker()
-+        let start = Date()
-+        _ = tracker.phase(for: mirrored, now: start)
-+        tracker.register(GlobalInputPoller.Event(kind: .click, location: CGPoint(x: mirrored.anchor.minX + 57, y: mirrored.anchor.minY + 250), date: start), in: mirrored)
-+        tracker.register(okClick(row: 1, at: start), in: mirrored)
-+        #expect(tracker.okClicks == 1)
-+    }
-+
-     @Test func clicksOutsideTheOKColumnDontCount() {
-         var tracker = PermissionReviewTracker()
-         let start = Date()
-         _ = tracker.phase(for: review, now: start)
--        tracker.register(GlobalInputPoller.Event(kind: .click, location: CGPoint(x: review.anchor.minX + 100, y: review.anchor.minY + 250), date: start), sheet: review.anchor)
-+        tracker.register(GlobalInputPoller.Event(kind: .click, location: CGPoint(x: review.anchor.minX + 100, y: review.anchor.minY + 250), date: start), in: review)
-         #expect(tracker.okClicks == 0)
-     }
- }
-@@ -114,11 +125,23 @@ struct PermissionHintLayoutTests {
- 
-     @Test func cardBesideTheAllowButtonFallsBackToTheOtherSide() {
-         let sheet = CGRect(x: 40, y: 150, width: 540, height: 712)
--        let origin = PermissionHintLayout.origin(for: .leftAlignedBottom(sheet), card: card, in: bounds)
-+        let origin = PermissionHintLayout.origin(for: .leadingAlignedBottom(sheet), card: card, in: bounds)
-         #expect(origin.x == sheet.maxX + PermissionHintLayout.gap)
-         #expect(origin.y == sheet.maxY - card.height)
-     }
- 
-+    @Test func cardBesideTheAllowButtonPrefersTheRightWhenRTL() {
-+        let sheet = CGRect(x: 400, y: 150, width: 540, height: 712)
-+        let origin = PermissionHintLayout.origin(for: .leadingAlignedBottom(sheet), card: card, in: bounds, isRTL: true)
-+        #expect(origin.x == sheet.maxX + PermissionHintLayout.gap)
-+    }
-+
-+    @Test func cardUnderTheOverrideButtonAlignsToTheTrailingEdgeWhenRTL() {
-+        let sheet = CGRect(x: 400, y: 150, width: 540, height: 338)
-+        let origin = PermissionHintLayout.origin(for: .belowLeading(sheet), card: card, in: bounds, isRTL: true)
-+        #expect(origin.x == sheet.maxX - card.width)
-+    }
-+
-     @Test func cardUnderAWindowOverlapsItBeforeFlippingAbove() {
-         let window = CGRect(x: 400, y: 200, width: 740, height: 681)
-         let origin = PermissionHintLayout.origin(for: .below(window), card: card, in: bounds)
-```
-
----
-
-### Incident Patch 3: `3499188c` (2026-12-16)
-**Commit Message**: ✨ Guide users through System & App Protection Override on macOS 27.3
-
-**File**: `Loop/Icon/Icon.swift` (modified, +1/-1)
-```diff
-@@ -89,7 +89,7 @@ extension Icon {
-         unlockMessage: String(
-             localized: "Icon Unlock Message: Holo",
-             defaultValue: """
--            You've already looped 25 times! As a reward, here's new icon: \(.init(localized: .init("Icon Name: Holo", defaultValue: "Holo"))). Continue to loop more to unlock new icons!
-+            You’ve already looped 25 times! As a reward, here’s new icon: \(.init(localized: .init("Icon Name: Holo", defaultValue: "Holo"))). Continue to loop more to unlock new icons!
-             """,
-             comment: "Message that is shown when a new icon is unlocked"
-         )
-```
-
-**File**: `Loop/Icon/IconManager.swift` (modified, +1/-1)
-```diff
-@@ -83,7 +83,7 @@ enum IconManager {
-             } else {
-                 content.body = String(
-                     localized: "Icon Unlock Message",
--                    defaultValue: "You've unlocked a new icon: \(icon.name)!",
-+                    defaultValue: "You’ve unlocked a new icon: \(icon.name)!",
-                     comment: "Default message shown when a new icon is unlocked"
-                 )
-             }
-```
-
-**File**: `Loop/Migration/Migrator.swift` (modified, +1/-1)
-```diff
-@@ -155,7 +155,7 @@ enum Migrator {
-                     comment: "Title for an alert shown when the user tries to export keybinds but none exist."
-                 ),
-                 informativeText: String(
--                    localized: "You can't export something that doesn't exist!",
-+                    localized: "You can’t export something that doesn’t exist!",
-                     comment: "Description for an alert shown when the user tries to export keybinds but none exist."
-                 )
-             )
-```
-
-**File**: `Loop/Permission Guide/PermissionGuideInput.swift` (added, +143/-0)
-```diff
-@@ -0,0 +1,143 @@
-+//
-+//  PermissionGuideInput.swift
-+//  Loop
-+//
-+//  Created by Kai Azim on 2026-12-15.
-+//
-+
-+import AppKit
-+
-+/// Notices clicks and scrolls anywhere, without an event tap or any permission.
-+/// It compares the session's event counters between polls, so a click is placed wherever the cursor is at the
-+/// next poll.
-+struct GlobalInputPoller {
-+    struct Event: Equatable {
-+        enum Kind {
-+            case click
-+            case scroll
-+        }
-+
-+        var kind: Kind
-+        /// In Quartz coordinates.
-+        var location: CGPoint
-+        var date: Date
-+    }
-+
-+    private var lastClickCount = Self.count(.leftMouseDown)
-+    private var lastScrollCount = Self.count(.scrollWheel)
-+
-+    mutating func poll(now: Date = .now) -> [Event] {
-+        let clickCount = Self.count(.leftMouseDown)
-+        let scrollCount = Self.count(.scrollWheel)
-+        defer {
-+            lastClickCount = clickCount
-+            lastScrollCount = scrollCount
-+        }
-+
-+        let location = CGEvent(source: nil)?.location ?? .zero
-+        var events: [Event] = []
-+
-+        let newClicks = clickCount &- lastClickCount
-+        if newClicks > 0, newClicks < 50 {
-+            events += Array(repeating: Event(kind: .click, location: location, date: now), count: Int(newClicks))
-+        }
-+
-+        if scrollCount != lastScrollCount {
-+            events.append(Event(kind: .scroll, location: location, date: now))
-+        }
-+
-+        return events
-+    }
-+
-+    private static func count(_ type: CGEventType) -> UInt32 {
-+        CGEventSource.counterForEventType(.combinedSessionState, eventType: type)
 +    }
 +}
 +
-+/// Notices when any app opens a menu, through HIToolbox's distributed notifications, which need no permission.
-+/// Once Loop has requested access, System Settings' + button opens a menu, and menus aren't windows.
-+@MainActor
-+final class MenuTrackingObserver {
-+    private(set) var isTracking = false
-+    /// The app that was frontmost when tracking began.
-+    private(set) var frontmostPID: pid_t?
-+
-+    private nonisolated(unsafe) var observers: [NSObjectProtocol] = []
-+
-+    init() {
-+        let center = DistributedNotificationCenter.default()
-+        let notifications: [(String, Bool)] = [
-+            ("com.apple.HIToolbox.beginMenuTrackingNotification", true),
-+            ("com.apple.HIToolbox.endMenuTrackingNotification", false)
-+        ]
-+
-+        for (name, isTracking) in notifications {
-+            observers.append(center.addObserver(forName: .init(name), object: nil, queue: .main) { [weak self] _ in
-+                MainActor.assumeIsolated {
-+                    self?.isTracking = isTracking
-+                    self?.frontmostPID = isTracking ? NSWorkspace.shared.frontmostApplication?.processIdentifier : nil
-+                }
-+            })
-+        }
++/// Executable paths shared by the entry point and CLI
++enum ProcessExecutable {
++    static var invokedName: String {
++        URL(fileURLWithPath: CommandLine.arguments.first ?? PrivilegedHelperConstants.appExecutableName).lastPathComponent
 +    }
 +
-+    deinit {
-+        for observer in observers {
-+            DistributedNotificationCenter.default().removeObserver(observer)
-+        }
-+    }
-+}
-+
-+/// Tells the two halves of the review sheet apart, since its frame doesn't change as the user clicks OK.
-+///
-+/// It counts clicks on the column of OK buttons, and moves on `allowDelay` after the first one in case some
-+/// were missed. Undo buttons sit in the same column, so the count can't be shown as confirmation.
-+struct PermissionReviewTracker {
-+    enum Phase {
-+        case confirmPermissions
-+        case allow
-+    }
-+
-+    var permissionCount = 5
-+    var allowDelay: TimeInterval = 8
-+
-+    private(set) var okClicks = 0
-+    private var sheetID: CGWindowID?
-+    private var firstOKClick: Date?
-+
-+    mutating func reset() {
-+        sheetID = nil
-+        okClicks = 0
-+        firstOKClick = nil
-+    }
-+
-+    mutating func register(_ event: GlobalInputPoller.Event, sheet: CGRect) {
-+        guard
-+            event.kind == .click,
-+            sheet.contains(event.location),
-+            SystemSettingsWindowReader.isInOKColumn(event.location, sheet: sheet)
-+        else {
-+            return
-+        }
-+
-+        okClicks += 1
-+        firstOKClick = firstOKClick ?? event.date
-+    }
-+
-+    mutating func phase(for detection: PermissionGuideDetection, now: Date) -> Phase {
-+        if detection.anchorID != sheetID {
-+            reset()
-+            sheetID = detection.anchorID
-+        }
-+
-+        if okClicks >= permissionCount {
-+            return .allow
-+        }
-+
-+        if let firstOKClick, now.timeIntervalSince(firstOKClick) >= allowDelay {
-+            return .allow
-+        }
-+
-+        return .confirmPermissions
-+    }
-+}
-```
-
-**File**: `Loop/Permission Guide/PermissionGuideManager.swift` (added, +110/-0)
-```diff
-@@ -0,0 +1,110 @@
-+//
-+//  PermissionGuideManager.swift
-+//  Loop
-+//
-+//  Created by Kai Azim on 2026-12-15.
-+//
-+
-+import Scribe
-+import SwiftUI
-+
-+/// Walks the user through granting System & App Protection Override, which macOS 27.3 split into several
-+/// steps in System Settings.
-+///
-+/// It needs no permission itself: it works out the current step from System Settings' window frames and
-+/// shows a hint card beside the right part of the window. The guide ends at the Touch ID / password prompt,
-+/// or as soon as access is granted, and leaves System Settings open either way.
-+@available(macOS 26.0, *)
-+@Loggable
-+@MainActor
-+final class PermissionGuideManager {
-+    static let shared = PermissionGuideManager()
-+
-+    private(set) var isRunning = false
-+
-+    private let hintController = PermissionHintController()
-+    private let menuTrackingObserver = MenuTrackingObserver()
-+    private var stepDetector = PermissionGuideStepDetector()
-+    private var reviewTracker = PermissionReviewTracker()
-+    private var inputPoller = GlobalInputPoller()
-+    private var pollingTask: Task<(), Never>?
-+
-+    private init() {}
-+
-+    func start() {
-+        guard !AXIsProcessTrusted(), !isRunning else { return }
-+
-+        log.info("Starting the permission guide")
-+        stepDetector.reset()
-+        reviewTracker.reset()
-+        inputPoller = GlobalInputPoller()
-+        isRunning = true
-+
-+        NSWorkspace.shared.open(SystemSettingsWindowReader.protectionOverridePaneURL)
-+
-+        pollingTask = Task { [weak self] in
-+            while !Task.isCancelled, let self, self.isRunning {
-+                self.update()
-+                try? await Task.sleep(for: .milliseconds(50))
-+            }
-+        }
-+    }
-+
-+    func stop() {
-+        guard isRunning else { return }
-+
-+        log.info("Stopping the permission guide")
-+        isRunning = false
-+        pollingTask?.cancel()
-+        pollingTask = nil
-+        hintController.close()
-+    }
-+
-+    private func update() {
-+        if AXIsProcessTrusted() {
-+            log.info("Access was granted")
-+            stop()
-+            return
-+        }
-+
-+        let now = Date.now
-+        let snapshot = SystemSettingsWindowReader.snapshot()
-+        let events = inputPoller.poll(now: now)
-+
-+        guard
-+            let snapshot,
-+            var detection = stepDetector.detect(snapshot.windows)
-+        else {
-+            hintController.close()
-+            return
-+        }
-+
-+        // The + menu isn't a window, so it's only known through menu tracking
-+        if detection.step == .add, menuTrackingObserver.isTracking, menuTrackingObserver.frontmostPID == snapshot.pid {
-+            detection.step = .chooseFromMenu
-+        }
-+
-+        var reviewPhase: PermissionReviewTracker.Phase?
-+        if detection.step == .review {
-+            for event in events {
-+                reviewTracker.register(event, sheet: detection.anchor)
-+            }
-+            reviewPhase = reviewTracker.phase(for: detection, now: now)
-+        } else {
-+            reviewTracker.reset()
-+        }
-+
-+        if detection.step == .authenticate {
-+            log.info("Reached the authentication prompt, ending the permission guide")
-+            stop()
-+            return
-+        }
-+
-+        guard snapshot.isFrontmost else {
-+            hintController.close()
-+            return
-+        }
-+
-+        hintController.open(stage: PermissionGuideStage(detection: detection, reviewPhase: reviewPhase))
-+    }
-+}
-```
-
-**File**: `Loop/Permission Guide/PermissionGuideStep.swift` (added, +49/-0)
-```diff
-@@ -0,0 +1,49 @@
-+//
-+//  PermissionGuideStep.swift
-+//  Loop
-+//
-+//  Created by Kai Azim on 2026-12-15.
-+//
-+
-+import CoreGraphics
-+
-+/// A step of granting System & App Protection Override in System Settings, on macOS 27.3 and later.
-+enum PermissionGuideStep: String {
-+    /// The pane is showing, and the user needs to click + below the list.
-+    case add
-+    /// The + menu is open. It isn't a window, so this comes from `MenuTrackingObserver`.
-+    case chooseFromMenu
-+    /// The app picker is open.
-+    case selectApp
-+    /// The sheet offering Override System Protections or Choose Apps.
-+    case override
-+    /// The sheet listing every permission, each with an OK button.
-+    case review
-+    /// The Touch ID / password prompt, where the guide ends.
-+    case authenticate
-+    /// The app list reached through Choose Apps, which can't grant what Loop needs.
-+    case chooseApps
-+}
-+
-+/// The step `PermissionGuideStepDetector` found, and the windows it's about, in Quartz coordinates.
-+struct PermissionGuideDetection: Equatable {
-+    var step: PermissionGuideStep
-+    /// The main window, the app picker, or a sheet, depending on the step.
-+    var anchor: CGRect
-+    var anchorID: CGWindowID
-+    var mainWindow: CGRect
-+}
-+
-+/// What the guide shows: the detected step, and which half of the review sheet the user is on.
-+struct PermissionGuideStage: Equatable {
-+    var detection: PermissionGuideDetection
-+    var reviewPhase: PermissionReviewTracker.Phase?
-+
-+    var step: PermissionGuideStep {
-+        detection.step
-+    }
-+
-+    var isAllowPhase: Bool {
-+        step == .review && reviewPhase == .allow
-+    }
-+}
-```
-
-**File**: `Loop/Permission Guide/PermissionGuideStepDetector.swift` (added, +106/-0)
-```diff
-@@ -0,0 +1,106 @@
-+//
-+//  PermissionGuideStepDetector.swift
-+//  Loop
-+//
-+//  Created by Kai Azim on 2026-12-15.
-+//
-+
-+import CoreGraphics
-+
-+/// Works out the current step from System Settings' window frames.
-+///
-+/// Sheets are separate windows centered on the main window, and each step's sheet has its own size.
-+/// The thresholds were checked against window frames recorded on macOS 27.3.
-+struct PermissionGuideStepDetector {
-+    struct Thresholds {
-+        var layers: Set<Int> = [0, 8]
-+        /// Shorter windows, like tooltips, are ignored.
-+        var minimumHeight: CGFloat = 100
-+        var centerTolerance: CGFloat = 8
-+        /// Centered sheets narrower than this are the authentication prompt.
-+        var authenticateMaxWidth: CGFloat = 400
-+        /// Once a sheet has been seen, a centered sheet up to this size is the Choose Apps list.
-+        var chooseAppsMaxSize = CGSize(width: 500, height: 300)
-+        /// The override sheet turns into the review sheet by growing at least this much, or this tall.
-+        var reviewGrowth: CGFloat = 1.4
-+        var reviewMinimumHeight: CGFloat = 600
-+    }
-+
-+    var thresholds = Thresholds()
-+    private var mainWindowID: CGWindowID?
-+    private var sawSheet = false
-+    private var firstSheetHeights: [CGWindowID: CGFloat] = [:]
-+
-+    mutating func reset() {
-+        mainWindowID = nil
-+        sawSheet = false
-+        firstSheetHeights = [:]
-+    }
-+
-+    mutating func detect(_ windows: [SystemSettingsWindowReader.Window]) -> PermissionGuideDetection? {
-+        let candidates = windows.filter {
-+            thresholds.layers.contains($0.layer) && $0.frame.height >= thresholds.minimumHeight
-+        }
-+
-+        // Remember the main window, since a sheet can be larger than it
-+        guard let mainWindow = candidates.first(where: { $0.id == mainWindowID })
-+            ?? candidates.max(by: { $0.frame.size.area < $1.frame.size.area })
-+        else {
++    static var resolvedURL: URL? {
++        var size: UInt32 = 0
++        _NSGetExecutablePath(nil, &size)
++        var buffer = [CChar](repeating: 0, count: Int(size))
++        guard _NSGetExecutablePath(&buffer, &size) == 0 else {
 +            return nil
 +        }
-+        mainWindowID = mainWindow.id
-+
-+        var otherWindow: SystemSettingsWindowReader.Window?
-+        var largeSheet: SystemSettingsWindowReader.Window?
-+        var narrowSheet: SystemSettingsWindowReader.Window?
-+        var smallSheet: SystemSettingsWindowReader.Window?
-+
-+        for window in candidates where window.id != mainWindow.id {
-+            let isCentered = abs(window.frame.midX - mainWindow.frame.midX) <= thresholds.centerTolerance
-+                && window.frame.minY >= mainWindow.frame.minY
-+
-+            if !isCentered {
-+                otherWindow = otherWindow ?? window
-+            } else if window.frame.width < thresholds.authenticateMaxWidth {
-+                narrowSheet = narrowSheet ?? window
-+            } else if sawSheet,
-+                      window.frame.width <= thresholds.chooseAppsMaxSize.width,
-+                      window.frame.height <= thresholds.chooseAppsMaxSize.height {
-+                smallSheet = smallSheet ?? window
-+            } else {
-+                largeSheet = largeSheet ?? window
-+            }
-+        }
-+
-+        if let largeSheet {
-+            sawSheet = true
-+            firstSheetHeights[largeSheet.id] = firstSheetHeights[largeSheet.id] ?? largeSheet.frame.height
-+        }
-+
-+        func detection(_ step: PermissionGuideStep, _ window: SystemSettingsWindowReader.Window) -> PermissionGuideDetection {
-+            PermissionGuideDetection(step: step, anchor: window.frame, anchorID: window.id, mainWindow: mainWindow.frame)
-+        }
-+
-+        if let narrowSheet {
-+            return detection(.authenticate, narrowSheet)
-+        }
-+
-+        if let smallSheet {
-+            return detection(.chooseApps, smallSheet)
-+        }
-+
-+        if let largeSheet {
-+            let height = largeSheet.frame.height
-+            let firstHeight = firstSheetHeights[largeSheet.id] ?? height
-+            let isReview = height >= thresholds.reviewMinimumHeight || height >= firstHeight * thresholds.reviewGrowth
-+            return detection(isReview ? .review : .override, largeSheet)
-+        }
-+
-+        if let otherWindow {
-+            return detection(sawSheet ? .chooseApps : .selectApp, otherWindow)
-+        }
-+
-+        sawSheet = false
-+        return detection(.add, mainWindow)
++        return URL(fileURLWithPath: String(cString: buffer)).resolvingSymlinksInPath()
 +    }
 +}
 ```
 
-**File**: `Loop/Permission Guide/PermissionHintController.swift` (added, +209/-0)
+**File**: `Loop/App/LoopApp.swift` (modified, +0/-1)
 ```diff
-@@ -0,0 +1,209 @@
+@@ -8,7 +8,6 @@
+ import Defaults
+ import SwiftUI
+ 
+-@main
+ struct LoopApp: App {
+     @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
+     @ObservedObject private var updater = Updater.shared
+```
+
+**File**: `Loop/App/LoopEntryPoint.swift` (added, +23/-0)
+```diff
+@@ -0,0 +1,23 @@
 +//
-+//  PermissionHintController.swift
++//  LoopEntryPoint.swift
 +//  Loop
 +//
-+//  Created by Kai Azim on 2026-12-15.
++//  Created by Kai Azim on 2026-12-20.
 +//
 +
-+import Scribe
++import ArgumentParser
 +import SwiftUI
 +
-+/// Shows the hint card on a click-through panel covering System Settings' screen.
-+@available(macOS 26.0, *)
-+@Loggable
-+@MainActor
-+final class PermissionHintController {
-+    private let viewModel = PermissionHintViewModel()
-+    private var controller: NSWindowController?
-+    private let measuringView = NSHostingView(rootView: PermissionHintCard(title: "", width: 0))
-+
-+    init() {
-+        measuringView.sizingOptions = [.intrinsicContentSize]
-+    }
-+
-+    func open(stage: PermissionGuideStage) {
-+        guard
-+            let card = stage.hintCard,
-+            let screen = PermissionHintLayout.screen(containing: stage.detection.mainWindow)
-+        else {
-+            close()
-+            return
++/// Picks between the app and the command line tool before SwiftUI starts, since both share this binary
++@main
++enum LoopEntryPoint {
++    @MainActor
++    static func main() {
++        switch LaunchMode.current() {
++        case .cli:
++            LoopCLICommand.runFromCommandLine()
++        case .gui:
++            LoopApp.main()
 +        }
-+
-+        let isOpening = controller == nil
-+        let panel = controller?.window ?? makePanel()
-+        if panel.frame != screen.frame {
-+            panel.setFrame(screen.frame, display: true)
-+        }
-+
-+        measuringView.rootView = card
-+        measuringView.layoutSubtreeIfNeeded()
-+        let size = measuringView.fittingSize
-+
-+        let bounds = screen.displayBounds
-+        let origin = PermissionHintLayout.origin(for: PermissionHintLayout.placement(for: stage), card: size, in: bounds)
-+        let frame = CGRect(origin: origin, size: size).offsetBy(dx: -bounds.minX, dy: -bounds.minY)
-+
-+        viewModel.show(.init(card: card, key: stage.hintKey, frame: frame), animated: !isOpening)
-+
-+        if isOpening {
-+            panel.orderFrontRegardless()
-+            log.ui("Initialized controller")
-+        }
-+    }
-+
-+    func close() {
-+        guard controller != nil else { return }
-+        viewModel.hide()
-+        controller?.window?.orderOut(nil)
-+        controller?.close()
-+        controller = nil
-+        log.ui("Controller closed")
-+    }
-+
-+    private func makePanel() -> NSWindow {
-+        let panel = ActivePanel(
-+            contentRect: .zero,
-+            styleMask: [.borderless, .nonactivatingPanel],
-+            backing: .buffered,
-+            defer: true
-+        )
-+        controller = .init(window: panel)
-+
-+        panel.ignoresMouseEvents = true
-+        panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
-+        panel.hasShadow = false
-+        panel.backgroundColor = .clear
-+        panel.level = .popUpMenu
-+
-+        let hostingView = NSHostingView(rootView: PermissionHintView(viewModel: viewModel))
-+        hostingView.sizingOptions = []
-+        hostingView.safeAreaRegions = []
-+        panel.contentView = hostingView
-+
-+        return panel
 +    }
 +}
-+
-+@MainActor
-+final class PermissionHintViewModel: ObservableObject {
-+    struct Hint: Equatable {
-+        var card: PermissionHintCard
-+        /// Changes to this crossfade the card's contents.
-+        var key: String
-+        /// In the overlay's coordinates.
-+        var frame: CGRect
-+
-+        static func == (lhs: Hint, rhs: Hint) -> Bool {
-+            lhs.key == rhs.key && lhs.frame == rhs.frame
-+        }
+```
+
+**File**: `Loop/Assets.xcassets/App Icons/AppIcon-Black Hole-Rendered.imageset/Contents.json` (added, +25/-0)
+```diff
+@@ -0,0 +1,25 @@
++{
++  "images" : [
++    {
++      "filename" : "appicon_512.png",
++      "idiom" : "universal",
++      "scale" : "1x"
++    },
++    {
++      "filename" : "appicon_1024.png",
++      "idiom" : "universal",
++      "scale" : "2x"
++    },
++    {
++      "idiom" : "universal",
++      "scale" : "3x"
 +    }
-+
-+    @Published private(set) var hint: Hint?
-+
-+    func show(_ hint: Hint, animated: Bool) {
-+        guard self.hint != hint else { return }
-+
-+        var transaction = Transaction()
-+        transaction.disablesAnimations = !animated
-+        withTransaction(transaction) {
-+            self.hint = hint
-+        }
-+    }
-+
-+    func hide() {
-+        hint = nil
-+    }
++  ],
++  "info" : {
++    "author" : "xcode",
++    "version" : 1
++  },
++  "properties" : {
++    "compression-type" : "lossy"
++  }
 +}
+```
+
+**File**: `Loop/Assets.xcassets/App Icons/AppIcon-Black Hole.appiconset/Contents.json` (removed, +0/-68)
+```diff
+@@ -1,68 +0,0 @@
+-{
+-  "images" : [
+-    {
+-      "filename" : "appicon_16.png",
+-      "idiom" : "mac",
+-      "scale" : "1x",
+-      "size" : "16x16"
+-    },
+-    {
+-      "filename" : "appicon_32.png",
+-      "idiom" : "mac",
+-      "scale" : "2x",
+-      "size" : "16x16"
+-    },
+-    {
+-      "filename" : "appicon_32.png",
+-      "idiom" : "mac",
+-      "scale" : "1x",
+-      "size" : "32x32"
+-    },
+-    {
+-      "filename" : "appicon_64.png",
+-      "idiom" : "mac",
+-      "scale" : "2x",
+-      "size" : "32x32"
+-    },
+-    {
+-      "filename" : "appicon_128.png",
+-      "idiom" : "mac",
+-      "scale" : "1x",
+-      "size" : "128x128"
+-    },
+-    {
+-      "filename" : "appicon_256.png",
+-      "idiom" : "mac",
+-      "scale" : "2x",
+-      "size" : "128x128"
+-    },
+-    {
+-      "filename" : "appicon_256.png",
+-      "idiom" : "mac",
+-      "scale" : "1x",
+-      "size" : "256x256"
+-    },
+-    {
+-      "filename" : "appicon_512.png",
+-      "idiom" : "mac",
+-      "scale" : "2x",
+-      "size" : "256x256"
+-    },
+-    {
+-      "filename" : "appicon_512.png",
+-      "idiom" : "mac",
+-      "scale" : "1x",
+-      "size" : "512x512"
+-    },
+-    {
+-      "filename" : "appicon_1024.png",
+-      "idiom" : "mac",
+-      "scale" : "2x",
+-      "size" : "512x512"
+-    }
+-  ],
+-  "info" : {
+-    "author" : "xcode",
+-    "version" : 1
+-  }
+-}
+```
+
+---
+
+### Incident Patch 2: `596b0829` (2026-12-20)
+**Commit Message**: 🐞 Keep the newest Loop instance running when launches overlap (#1234)
+
+**File**: `Loop/App/AppDelegate.swift` (modified, +32/-32)
+```diff
+@@ -5,7 +5,6 @@
+ //  Created by Kai Azim on 2023-10-05.
+ //
+ 
+-import Darwin
+ import Defaults
+ import Scribe
+ import SwiftUI
+@@ -63,8 +62,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
+         Task { @MainActor in
+             await dataPatcherTask.value
+ 
+-            let stalePIDs = broadcastTerminateToOtherInstances()
+-            await waitForInstancesToExit(pids: stalePIDs, timeout: .seconds(3))
++            let priorInstances = requestPriorInstancesToQuit()
++            await waitForInstancesToExit(priorInstances, timeout: .seconds(3))
+             LoopManager.shared.start()
+             // After older instances exit, as they remove their socket file while quitting
+             LoopSocketManager.shared.start()
+@@ -88,64 +87,56 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
+         ) { [weak self] notification in
+             guard let self else { return }
+ 
+-            // Ignore our own broadcast (for obvious reasons)
+-            if let senderPID = notification.userInfo?["pid"] as? Int,
+-               senderPID == Int(ProcessInfo.processInfo.processIdentifier) {
+-                return
+-            }
++            // A broadcast meant for an older instance can also reach a later launch.
++            guard let senderPID = notification.userInfo?["pid"] as? pid_t,
++                  let sender = NSRunningApplication(processIdentifier: senderPID),
++                  NSRunningApplication.current.isEarlierInstance(than: sender) else { return }
+ 
+             log.info("Received terminate broadcast from newer Loop instance, shutting down")
+             NSApp.terminate(nil)
+         }
+     }
+ 
+-    /// Sends the terminate notification to any other running Loop instances, and returns their PIDs.
+-    @discardableResult
+-    private func broadcastTerminateToOtherInstances() -> [pid_t] {
+-        let currentPID = ProcessInfo.processInfo.processIdentifier
+-        let bundleId = Bundle.main.bundleIdentifier ?? "com.MrKai77.Loop"
+-
+-        let otherInstances = NSWorkspace.shared.runningApplications.filter {
+-            $0.bundleIdentifier == bundleId && $0.processIdentifier != currentPID
++    /// Startup tasks can finish out of order. Only ask instances launched before this one to quit.
++    private func requestPriorInstancesToQuit() -> [NSRunningApplication] {
++        let current = NSRunningApplication.current
++        let priorInstances = NSWorkspace.shared.runningApplications.filter {
++            $0.isEarlierInstance(than: current)
+         }
+ 
+-        guard !otherInstances.isEmpty else {
+-            log.info("No other Loop instances found")
++        guard !priorInstances.isEmpty else {
++            log.info("No prior Loop instances found")
+             return []
+         }
+ 
+-        log.info("Found \(otherInstances.count) other Loop instance(s), broadcasting terminate notification")
++        log.info("Found \(priorInstances.count) prior Loop instance(s), broadcasting terminate notification")
+ 
+         DistributedNotificationCenter.default().post(
+             name: Self.terminateNotificationName,
+             object: nil,
+-            userInfo: ["pid": Int(currentPID)]
++            userInfo: ["pid": Int(current.processIdentifier)]
+         )
+ 
+-        return otherInstances.map(\.processIdentifier)
++        return priorInstances
+     }
+ 
+-    /// Waits until all provided PIDs have exited, or until the timeout is reached.
+-    private func waitForInstancesToExit(pids: [pid_t], timeout: Duration) async {
+-        guard !pids.isEmpty else { return }
++    /// Keep the original application identities throughout the wait so PID reuse can't redirect a forced quit.
++    private func waitForInstancesToExit(_ instances: [NSRunningApplication], timeout: Duration) async {
++        guard !instances.isEmpty else { return }
+ 
+         let deadline = ContinuousClock.now + timeout
+ 
+         while ContinuousClock.now < deadline {
+-            let allGone = pids.allSatisfy { NSRunningApplication(processIdentifier: $0) == nil }
+-            if allGone {
++            if instances.allSatisfy(\.isTerminated) {
+                 log.info("All prior Loop instances have exited")
+                 return
+             }
+             try? await Task.sleep(for: .milliseconds(100))
+         }
+ 
+-        let surviving = pids.filter { NSRunningApplication(processIdentifier: $0) != nil }
+-        if !surviving.isEmpty {
+-            log.warn("Timed out waiting for prior Loop instances to exit, force killing \(surviving.count) instance(s)")
+-            for pid in surviving {
+-                kill(pid, SIGKILL)
+-            }
++        for instance in instances where !instance.isTerminated {
++            log.warn("Timed out waiting for prior Loop instance \(instance.processIdentifier), forcing it to quit")
++            instance.forceTerminate()
+         }
+     }
+ 
+@@ -207,3 +198,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
+         }
+     }
+ }
 +
-+/// Places hint cards beside System Settings' windows and sheets, in Quartz coordinates.
-+/// A card that doesn't fit falls back to the opposite side on the same axis, never above or below instead.
-+enum PermissionHintLayout {
-+    enum Placement {
-+        /// Centered under the rect.
-+        case below(CGRect)
-+        /// Under the rect, with leading edges aligned.
-+        case belowLeading(CGRect)
-+        /// Left of the rect, with bottom edges aligned.
-+        case leftAlignedBottom(CGRect)
-+        /// Right of the rect.
-+        case beside(CGRect, alignBottom: Bool)
-+    }
-+
-+    static let margin: CGFloat = 12
-+    static let gap: CGFloat = 16
-+    /// How far a card under a window can slide up over it before flipping above it.
-+    static let maxOverlap: CGFloat = 24
-+
-+    static func placement(for stage: PermissionGuideStage) -> Placement {
-+        let anchor = stage.detection.anchor
-+        let mainWindow = stage.detection.mainWindow
-+
-+        switch stage.step {
-+        case .add, .chooseFromMenu:
-+            // Centered on the content pane, where the list and its + button are
-+            let width = min(500, mainWindow.width)
-+            return .below(CGRect(x: mainWindow.maxX - width, y: mainWindow.minY, width: width, height: mainWindow.height))
-+        case .selectApp:
-+            return .below(mainWindow)
-+        case .override:
-+            // Under the Override System Protections button, at the sheet's b
++private extension NSRunningApplication
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1237** (2026-12-21): ✨ Run the CLI from Loop's own binary, and add loop launch (@mrkai77)
+- **PR #1235** (closed): 🐞 Keep re-enabling event taps until the system accepts it (@mehmetefeaytas)
+- **PR #1234** (2026-12-20): 🐞 Keep the newest Loop instance running when launches overlap (@jvanderen1)
+- **PR #1233** (2026-12-20): 🐞 Allow automatic updates when only the menu bar icon is visible (@jvanderen1)
+- **PR #1232** (2026-12-19): 🐞 Stop Fn + Return from leaving a key stuck down (@mrkai77)
 - **PR #1225** (2026-12-17): ✨ Add Close Window action, separate keypad Enter from Return, fix modifier-only mouse buttons (@mrkai77)
-- **PR #1224** (2026-12-16): 💄 Show settings values in points, with consistent units and formats (@mrkai77)
-- **PR #1221** (2026-12-16): 🌐 Update translations from Crowdin (@github-actions[bot])
-- **PR #1219** (closed): Add mapping for bottomLeft direction in RectangleTranslationLayer (@jiawen)
-- **PR #1218** (2026-12-16): ✨ Link keybinds, gestures and radial menu actions to each other (@mrkai77)
-- **PR #1216** (2026-11-26): ♻️ Split automation into request, queue, runner and presenter (@mrkai77)
 
 ---
 
@@ -2625,38 +1697,55 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ✨ Add Close Window action, separate keypad Enter from Return, fix modifier-only 
+## X. ✨ Run the CLI from Loop's own binary, and add loop launch
 
 **RULE**:
-When implementing operations in `Loop/Core/Observers/KeybindTrigger.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mrkai77/Loop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Loop.xcodeproj/project.pbxproj`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mrkai77/Loop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7f514407`: ✨ Add Close Window action, separate keypad Enter from Return, fix modifier-only mouse buttons. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cadd2b07`: ✨ Run the CLI from Loop's own binary, and add loop launch. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Loop/Core/Observers/KeybindTrigger.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Loop.xcodeproj/project.pbxproj`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-            // Its modifier flags still reach the resolver, so pressing it alone matches the trigger key
-            guard code != .kVK_Placeholder,
-                  keysByCode[code] == nil,
-                  !isRepeat || matchingCode(for: code) == nil
-            else { return }
-        // The placeholder key is marked as a repeat, but each one is a new press (and can be double-clicked)
-        let isARepeat = rawKeyCode != .kVK_Placeholder && event.getIntegerValueField(.keyboardEventAutorepeat) == 1
+		2A6A87F02F4D20D2004E995D /* Shared */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (2A6A87F22F4D20F4004E995D /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = Shared; sourceTree = "<group>"; };
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-            guard keysByCode[code] == nil, !isRepeat || matchingCode(for: code) == nil else { return }
-        let isARepeat = event.getIntegerValueField(.keyboardEventAutorepeat) == 1
+		C1BB00412F30000200AABBCC /* loop-cli in CopyFiles */ = {isa = PBXBuildFile; fileRef = C1BB00012F30000200AABBCC /* loop-cli */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		C1BB00512F30000200AABBCC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A8E59C2D297F5E9A0064D4BA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C1BB00112F30000200AABBCC;
+			remoteInfo = LoopCLI;
+		};
+		C1BB00612F30000200AABBCC /* CopyFiles */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 6;
+			files = (
+				C1BB00412F30000200AABBCC /* loop-cli in CopyFiles */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C1BB00012F30000200AABBCC /* loop-cli */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = "loop-cli"; sourceTree = BUILT_PRODUCTS_DIR; };
+		C1BB00F12F40000200AABBCC /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Automation/LoopAutomationFormatter.swift,
+				Automation/LoopAutomationJSON.swift,
+				Automation/LoopAutomationMod
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7f514407` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cadd2b07` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

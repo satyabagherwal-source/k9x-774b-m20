@@ -20738,3 +20738,6 @@ Every entry in this ledger must capture:
 | `learn-github-pointfreeco-swift-composable-architecture` | `https://github.com/pointfreeco/swift-composable-architecture` | `499fef4d` | Multi-dimensional audit evidence | 2026-12-21T05:43:21.798Z |
 | `learn-github-kubai087-kubai-icons` | `https://github.com/kubai087/kubai-icons` | `abbadf7b` | Multi-dimensional audit evidence | 2026-12-21T05:54:37.122Z |
 | `learn-github-gardener-gardener` | `https://github.com/gardener/gardener` | `62c52bcb` | Multi-dimensional audit evidence | 2026-12-21T05:54:41.504Z |
+| `learn-github-fb55-htmlparser2` | `https://github.com/fb55/htmlparser2` | `48811477` | Multi-dimensional audit evidence | 2026-12-21T06:07:11.761Z |
+| `learn-github-mrkai77-loop` | `https://github.com/mrkai77/Loop` | `cadd2b07` | Multi-dimensional audit evidence | 2026-12-21T06:07:14.144Z |
+| `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `fe334a3f` | Multi-dimensional audit evidence | 2026-12-21T06:07:19.022Z |

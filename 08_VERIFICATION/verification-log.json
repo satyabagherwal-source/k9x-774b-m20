@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261218-GZFY",
-    "timestamp": "2026-12-18T23:03:30.670Z",
-    "repository": "Bitterbot-AI/bitterbot-desktop",
-    "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
-    "contentHash": "9034e4bfe6d88d9df56d6a7ef96b77006a1a7ea3360be2bab497161115c93276",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-YY1U",
-    "timestamp": "2026-12-18T23:17:28.674Z",
-    "repository": "prism-ml/Ternary-Bonsai-2-27B-gguf",
-    "learningId": "learn-huggingface-prism-ml-ternary-bonsai-2-27b-gguf",
-    "contentHash": "08e1d2ce9e324bc7ec4d6b809ab6042080c49f00278ffbcbc168cd59bf78ff01",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261218-Z4AM",
-    "timestamp": "2026-12-18T23:17:36.766Z",
-    "repository": "walidboulanouar/freefall",
-    "learningId": "learn-github-walidboulanouar-freefall",
-    "contentHash": "7656867a403370ed5084c98ef78bd5e25cd7856dae932fc41b4ec92624ef6c89",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261218-Z5ZN",
     "timestamp": "2026-12-18T23:17:38.963Z",
     "repository": "flux-iac/tofu-controller",
@@ -7490,6 +7445,51 @@
     "repository": "gardener/gardener",
     "learningId": "learn-github-gardener-gardener",
     "contentHash": "b1e30cf854542960e2a42d1233f6d456eb66f75779a564dc9f5bc12e3ac2cbdd",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-HJT7",
+    "timestamp": "2026-12-21T06:07:11.755Z",
+    "repository": "fb55/htmlparser2",
+    "learningId": "learn-github-fb55-htmlparser2",
+    "contentHash": "2b488b2104ac46b9fd7cff60396fa4418d061fc4d6d1c953e4913501715c9ce5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-HLND",
+    "timestamp": "2026-12-21T06:07:14.137Z",
+    "repository": "mrkai77/Loop",
+    "learningId": "learn-github-mrkai77-loop",
+    "contentHash": "a47227db08487f9bc2f672f89f18a12fa37cd6062499b5b7bd7d9e376530eeca",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261221-HPEV",
+    "timestamp": "2026-12-21T06:07:19.015Z",
+    "repository": "projectdiscovery/nuclei",
+    "learningId": "learn-github-projectdiscovery-nuclei",
+    "contentHash": "3d1bbc86fed277cf6e4165aaf9dfaa42a81554eabf7ee0279cfcb4438a957bfa",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

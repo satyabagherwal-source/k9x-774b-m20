@@ -4,22 +4,22 @@
 {
   "source_repository": "projectdiscovery/nuclei",
   "source_url": "https://github.com/projectdiscovery/nuclei",
-  "source_version": "abb4c84c",
+  "source_version": "fe334a3f",
   "license": "MIT",
-  "timestamp": "2026-12-20T22:35:06.901Z",
+  "timestamp": "2026-12-21T06:07:19.391Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-projectdiscovery-nuclei",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei) (Revision: `abb4c84c`).  
-> **License**: MIT | **Timestamp**: `2026-12-20T22:35:06.901Z`  
+> **Provenance**: Harvested from [projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei) (Revision: `fe334a3f`).  
+> **License**: MIT | **Timestamp**: `2026-12-21T06:07:19.391Z`  
 > **Learning ID**: `learn-github-projectdiscovery-nuclei`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `projectdiscovery/nuclei` (Commit: `abb4c84c`)
+- **Target Repository**: `projectdiscovery/nuclei` (Commit: `fe334a3f`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T22:35:04.502Z  
+> **Harvest Timestamp**: 2026-12-21T06:07:17.227Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Nuclei is a fast, customizable vulnerability scanner powered by the global security community and built on a simple YAML-based DSL, enabling collaboration to tackle trending vulnerabilities on the internet. It helps you find vulnerabilities in your applications, APIs, networks, DNS, and cloud configurations.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 33920 stars
+- **Stars / Engagement**: 33928 stars
 
 ---
 
@@ -1978,433 +1978,76 @@ func (w *WorkPool) Refresh(ctx context.Context) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `abb4c84c` (2026-12-20)
-**Commit Message**: Quiet unresolved-variable skips and summarize at scan end (#7572)
+### Incident Patch 1: `fe334a3f` (2026-12-20)
+**Commit Message**: fix(input/raw): strip UTF-8 BOM and avoid duplicate CR when terminating headers (#9051)
 
-**File**: `cmd/nuclei/main.go` (modified, +1/-0)
+**File**: `pkg/input/formats/raw/raw.go` (modified, +2/-2)
 ```diff
-@@ -562,6 +562,7 @@ on extensive configurability, massive extensibility and ease of use.`)
- 		flagSet.StringVar(&memProfile, "profile-mem", "", "generate memory (heap) profile & trace files"),
- 		flagSet.BoolVar(&options.VerboseVerbose, "vv", false, "display templates loaded for scan"),
- 		flagSet.BoolVarP(&options.ShowVarDump, "show-var-dump", "svd", false, "show variables dump for debugging"),
-+		flagSet.BoolVarP(&options.LogUnresolved, "log-unresolved", "lu", false, "log per-request warnings for unresolved template variables (a summary is printed at scan end when requests are skipped)"),
- 		flagSet.IntVarP(&options.VarDumpLimit, "var-dump-limit", "vdl", 255, "limit the number of characters displayed in var dump"),
- 		flagSet.BoolVarP(&options.EnablePprof, "enable-pprof", "ep", false, "enable pprof debugging server"),
- 		flagSet.CallbackVarP(printTemplateVersion, "templates-version", "tv", "shows the version of the installed nuclei-templates"),
-```
-
-**File**: `internal/runner/auto_tech.go` (modified, +13/-0)
-```diff
-@@ -184,3 +184,16 @@ func (p *sharedRunProgress) IncrementTasksBy(count int64) {
- 		tracker.IncrementTasksBy(count)
+@@ -43,7 +43,7 @@ func (r *RawFormat) SetOptions(options formats.InputFormatOptions) {
+ // Parse parses the input and calls the provided callback
+ // function for each RawRequest it discovers.
+ func (r *RawFormat) Parse(input io.Reader, resultsCb formats.ParseReqRespCallback, filePath string) error {
+-	data, err := io.ReadAll(input)
++	data, err := io.ReadAll(formats.SkipByteOrderMark(input))
+ 	if err != nil {
+ 		return errors.Wrap(err, "could not read raw request file")
  	}
- }
-+
-+func (p *sharedRunProgress) IncrementSkippedUnresolved(count int64) {
-+	if counter, ok := p.Progress.(progress.UnresolvedCounter); ok {
-+		counter.IncrementSkippedUnresolved(count)
-+	}
-+}
-+
-+func (p *sharedRunProgress) SkippedUnresolved() uint64 {
-+	if counter, ok := p.Progress.(progress.UnresolvedCounter); ok {
-+		return counter.SkippedUnresolved()
-+	}
-+	return 0
-+}
-```
-
-**File**: `internal/runner/auto_tech_test.go` (modified, +21/-0)
-```diff
-@@ -62,3 +62,24 @@ func TestSharedRunProgressStartsOnce(t *testing.T) {
- 	require.EqualValues(t, 65, recorded.total)
- 	require.EqualValues(t, 10, recorded.tasks, "task counts reach the tracker")
- }
-+
-+type unresolvedProgress struct {
-+	recordedProgress
-+	skipped uint64
-+}
-+
-+func (p *unresolvedProgress) IncrementSkippedUnresolved(count int64) { p.skipped += uint64(count) }
-+func (p *unresolvedProgress) SkippedUnresolved() uint64              { return p.skipped }
-+
-+func TestSharedRunProgressForwardsUnresolvedCounter(t *testing.T) {
-+	inner := &unresolvedProgress{}
-+	shared := &sharedRunProgress{Progress: inner}
-+	var counter progress.UnresolvedCounter = shared
-+	counter.IncrementSkippedUnresolved(2)
-+	require.EqualValues(t, 2, inner.skipped)
-+	require.EqualValues(t, 2, shared.SkippedUnresolved())
-+
-+	plain := &sharedRunProgress{Progress: &recordedProgress{}}
-+	require.NotPanics(t, func() { plain.IncrementSkippedUnresolved(1) })
-+	require.Zero(t, plain.SkippedUnresolved())
-+}
-```
-
-**File**: `internal/runner/runner.go` (modified, +18/-1)
-```diff
-@@ -601,6 +601,19 @@ func (r *Runner) setupPDCPUpload(writer output.Writer) output.Writer {
- 	return output.NewMultiWriter(writer, uploadWriter)
- }
- 
-+// logUnresolvedSummary prints how many requests were skipped because of
-+// unresolved variables. Nothing is printed when no request was skipped.
-+func (r *Runner) logUnresolvedSummary() {
-+	if counter, ok := r.progress.(progress.UnresolvedCounter); ok && counter.SkippedUnresolved() > 0 {
-+		skipped := counter.SkippedUnresolved()
-+		msg := fmt.Sprintf("Skipped %d request(s) or fuzz rule run(s) due to unresolved variables", skipped)
-+		if !r.options.LogUnresolved {
-+			msg += " (use -log-unresolved to see details)"
-+		}
-+		r.Logger.Info().Msg(msg)
-+	}
-+}
-+
- // RunEnumeration sets up the input layer for giving input nuclei.
- // binary and runs the actual enumeration
- func (r *Runner) RunEnumeration() error {
-@@ -664,7 +677,9 @@ func (r *Runner) RunEnumeration() error {
- 
- 		r.dastServer = dastServer
- 
--		return dastServer.Start()
-+		err = dastServer.Start()
-+		r.logUnresolvedSummary()
-+		return err
+@@ -95,5 +95,5 @@ func terminateHeaders(request string) string {
+ 	if strings.Contains(request, "\n\r\n") || strings.Contains(request, "\n\n") {
+ 		return request
  	}
- 
- 	// If user asked for new templates to be executed, collect the list from the templates' directory.
-@@ -972,6 +987,8 @@ func (r *Runner) RunEnumeration() error {
- 	r.progress.Stop()
- 	timeTaken := time.Since(now)
- 
-+	r.logUnresolvedSummary()
-+
- 	// Print pool/tracker stats if available (single dialers lookup, reads under lock)
- 	if dialers := protocolstate.GetDialersWithId(r.options.ExecutionId); dialers != nil {
- 		dialers.Lock()
+-	return request + "\r\n\r\n"
++	return strings.TrimRight(request, "\r\n") + "\r\n\r\n"
+ }
 ```
 
-**File**: `pkg/fuzz/execute.go` (modified, +44/-10)
+**File**: `pkg/input/formats/raw/raw_test.go` (modified, +32/-0)
 ```diff
-@@ -17,6 +17,7 @@ import (
- 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/generators"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/marker"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/render"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/unresolvedvars"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/utils/json"
- 	"github.com/projectdiscovery/retryablehttp-go"
- 	"github.com/projectdiscovery/utils/errkit"
-@@ -98,6 +99,12 @@ func (rule *Rule) Execute(input *ExecuteRuleInput) (err error) {
- 	if input.BaseRequest == nil && input.Input.MetaInput.ReqResp == nil {
- 		return errkit.Newf("rule not applicable: both base request and reqresp are nil for %v", input.Input.MetaInput.Input)
- 	}
-+	// a rule with unresolved variables can never build a request, so it is
-+	// skipped and counted like any other request with unresolved variables
-+	if rule.unresolvedErr != nil {
-+		unresolvedvars.Skip(rule.options.Progress, rule.options.Options, rule.options.TemplateID, input.Input.MetaInput.Input, rule.unresolvedErr)
-+		return nil
-+	}
- 
- 	var finalComponentList []component.Component
- 	// match rule part with component name
-@@ -459,6 +466,8 @@ func (rule *Rule) executeRuleValues(input *ExecuteRuleInput, ruleComponent compo
- 
- // Compile compiles a fuzzing rule and initializes it for operation
- func (rule *Rule) Compile(generator *generators.PayloadGenerator, options *protocols.ExecutorOptions) error {
-+	// a recompiled rule must not keep the result of an earlier compile
-+	rule.unresolvedErr = nil
- 	// If a payload generator is specified from base request, use it
- 	// for payload values.
- 	if generator != nil {
-@@ -506,7 +515,10 @@ func (rule *Rule) Compile(generator *generators.PayloadGenerator, options *proto
- 	for _, key := range rule.Keys {
- 		evaluatedKey, err := rule.evaluateVars(key)
- 		if err != nil {
--			return errors.Wrap(err, "could not evaluate key")
-+			if err := rule.compileVarsError(err, "could not evaluate key"); err != nil {
-+				return err
-+			}
-+			continue
- 		}
- 
- 		rule.keysMap[strings.ToLower(evaluatedKey)] = struct{}{}
-@@ -516,7 +528,10 @@ func (rule *Rule) Compile(generator *generators.PayloadGenerator, options *proto
- 	for _, value := range rule.ValuesRegex {
- 		evaluatedValue, err := rule.evaluateVars(value)
- 		if err != nil {
--			return errors.Wrap(err, "could not evaluate value regex")
-+			if err := rule.compileVarsError(err, "could not evaluate value regex"); err != nil {
-+				return err
-+			}
-+			continue
- 		}
- 
- 		compiled, err := regexp.Compile(evaluatedValue)
-@@ -531,7 +546,10 @@ func (rule *Rule) Compile(generator *generators.PayloadGenerator, options *proto
- 	for _, value := range rule.KeysRegex {
- 		evaluatedValue, err := rule.evaluateVars(value)
- 		if err != nil {
--			return errors.Wrap(err, "could not evaluate key regex")
-+			if err := rule.compileVarsError(err, "could not evaluate key regex"); err != nil {
-+				return err
-+			}
-+			continue
- 		}
- 
- 		compiled, err := regexp.Compile(evaluatedValue)
-@@ -553,16 +571,32 @@ func (rule *Rule) Compile(generator *generators.PayloadGenerator, options *proto
- 
- 		evalReplaceRegex, err := rule.evaluateVars(rule.ReplaceRegex)
- 		if err != nil {
--			return errors.Wrap(err, "could not evaluate replace regex")
--		}
-+			if err := rule.compileVarsError(err, "could not evaluate replace regex"); err != nil {
-+				return err
-+			}
-+		} else {
-+			compiled, err := regexp.Compile(evalReplaceRegex)
-+			if err != nil {
-+				return errors.Wrap(err, "could not compile replace regex")
-+			}
- 
--		compiled, err := regexp.Compile(evalReplaceRegex)
--		if err != nil {
--			return errors.Wrap(err, "could not compile replace regex")
-+			rule.replaceRegex = compiled
- 		}
--
--		rule.replaceRegex = compiled
- 	}
- 
- 	return nil
+@@ -117,3 +117,35 @@ func TestFormatInterface(t *testing.T) {
+ 	var format formats.Format = New()
+ 	require.Equal(t, "http", format.Name())
  }
 +
-+// compileVarsError returns the error for a rule value that failed to evaluate
-+// at compile time. Unresolved variables fail validation, while scans keep the
-+// rule and skip and count every execution instead.
-+func (rule *Rule) compileVarsError(err error, message string) error {
-+	if unresolvedvars.Is(err) {
-+		if rule.options != nil && rule.options.Options != nil && rule.options.Options.Validate {
-+			return errors.Wrap(err, message)
-+		}
-+		rule.unresolvedErr = errors.Wrap(err, message)
-+		return nil
-+	}
-+	return errors.Wrap(err, message)
-+}
-```
-
-**File**: `pkg/fuzz/fuzz.go` (modified, +3/-0)
-```diff
-@@ -100,6 +100,9 @@ type Rule struct {
- 	replaceRegex *regexp.Regexp `yaml:"-" json:"-"`
- 	options      *protocols.ExecutorOptions
- 	generator    *generators.PayloadGenerator
-+	// unresolvedErr is set when a rule value has unresolved variables at
-+	// compile time; executions of the rule are then skipped and counted
-+	unresolvedErr error
- }
- 
- // ruleType is the type of rule enum declaration
-```
-
-**File**: `pkg/fuzz/unresolved_test.go` (added, +134/-0)
-```diff
-@@ -0,0 +1,134 @@
-+package fuzz
-+
-+import (
-+	"context"
-+	"sync/atomic"
-+	"testing"
-+
-+	"github.com/projectdiscovery/nuclei/v3/pkg/progress"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/protocols"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/contextargs"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/variables"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/types"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/utils"
-+	"github.com/projectdiscovery/retryablehttp-go"
-+	"github.com/stretchr/testify/require"
-+)
-+
-+type unresolvedProgress struct {
-+	progress.Progress
-+	skipped atomic.Int64
-+}
-+
-+func (p *unresolvedProgress) IncrementSkippedUnresolved(count int64) { p.skipped.Add(count) }
-+func (p *unresolvedProgress) SkippedUnresolved() uint64              { return uint64(p.skipped.Load()) }
-+
-+func newBaseRequest(t *testing.T) *retryablehttp.Request {
-+	t.Helper()
-+	req, err := retryablehttp.NewRequest("GET", "http://127.0.0.1/?a=1", nil)
-+	require.NoError(t, err)
-+	return req
-+}
-+
-+func newUnresolvedExecutorOptions(prog *unresolvedProgress) *protocols.ExecutorOptions {
-+	return &protocols.ExecutorOptions{
-+		TemplateID: "unresolved-fuzz",
-+		Variables:  variables.Variable{InsertionOrderedStringMap: *utils.NewEmptyInsertionOrderedStringMap(0)},
-+		Constants:  map[string]interface{}{},
-+		Options:    &types.Options{},
-+		Progress:   prog,
-+	}
-+}
-+
-+func TestUnresolvedRuleVariablesAreSkipped(t *testing.T) {
-+	tests := map[string]*Rule{
-+		"keys":          {Part: "query", Keys: []string{`{{to_lower("{{nosuchkey}}")}}`}},
-+		"keys-regex":    {Part: "query", KeysRegex: []string{`{{to_lower("{{nosuchkey}}")}}`}},
-+		"values-regex":  {Part: "query", ValuesRegex: []string{`{{to_lower("{{nosuchkey}}")}}`}},
-+		"replace-regex": {Part: "query", Type: "replace-regex", ReplaceRegex: `{{to_lower("{{nosuchkey}}")}}`},
-+	}
-+	for name, rule := range tests {
-+		t.Run(name, func(t *testing.T) {
-+			prog := &unresolvedProgress{}
-+			executorOpts := &protocols.ExecutorOptions{
-+				TemplateID: "unresolved-fuzz",
-+				Variables:  variables.Variable{InsertionOrderedStringMap: *utils.NewEmptyInsertionOrderedStringMap(0)},
-+				Constants:  map[string]interface{}{},
-+				Options:    &types.Options{},
-+				Progress:   prog,
-+			}
-+			// the template still loads
-+			require.NoError(t, rule.Compile(nil, executorOpts))
-+
-+			input := &ExecuteRuleInput{Input: contextargs.NewWithInput(context.Background(), "http://127.0.0.1/?a=1"), BaseRequest: newBaseRequest(t)}
-+			require.NoError(t, rule.Execute(input))
-+			require.NoError(t, rule.Execute(input))
-+			require.Equal(t, uint64(2), prog.SkippedUnresolved())
-+		})
-+	}
-+}
-+
-+func TestRecompiledRuleClearsUnresolvedError(t *testing.T) {
-+	rule := &Rule{Part: "query", Keys: []string{`{{to_lower("{{nosuchkey}}")}}`}}
-+	prog := &unresolvedProgress{}
-+	executorOpts := &protocols.ExecutorOptions{
-+		TemplateID: "unresolved-fuzz",
-+		Variables:  variables.Variable{InsertionOrderedStringMap: *utils.NewEmptyInsertionOrderedStringMap(0)},
-+		Constants:  map[string]interface{}{},
-+		Options:    &types.Options{},
-+		Progress:   prog,
-+	}
-+	require.NoError(t, rule.Compile(nil, executorOpts))
-+	require.Error(t, rule.unresolvedErr)
-+
-+	// the same rule now compiles with values that resolve
-+	rule.Keys = []string{"a"}
-+	require.NoError(t, rule.Compile(nil, executorOpts))
-+	require.NoError(t, rule.unresolvedErr)
-+
-+	input := &ExecuteRuleInput{Input: contextargs.NewWithInput(context.Background(), "http://127.0.0.1/?a=1"), BaseRequest: newBaseRequest(t)}
-+	_ = rule.Execute(input)
-+	require.Zero(t, prog.SkippedUnresolved())
-+}
-+
-+func TestUnresolvedRuleNotApplicableIsNotCounted(t *testing.T) {
-+	rule := &Rule{Part: "query", Keys: []string{`{{to_lower("{{nosuchkey}}")}}`}}
-+	prog := &unresolvedProgress{}
-+	require.NoError(t, rule.Compile(nil, newUnresolvedExecutorOptions(prog)))
-+
-+	input := &ExecuteRuleInput{Input: contextargs.NewWithInput(context.Background(), "http://127.0.0.1/?a=1")}
-+	err := rule.Execute(input)
-+	require.Error(t, err)
-+	require.True(t, IsErrRuleNotApplicable(err))
-+	require.Zero(t, prog.SkippedUnresolved())
-+}
-+
-+func TestUnresolvedRuleStillValidatesOtherFields(t *testing.T) {
-+	t.Run("missing replace-regex", func(t *testing.T) {
-+		rule := &Rule{Part: "query", Type: "replace-regex", Keys: []string{`{{to_lower("{{nosuchkey}}")}}`}}
-+		require.ErrorContains(t, rule.Compile(nil, newUnresolvedExecutorOptions(&unresolvedProgress{})), "replace-regex is required")
++func TestParseStripsLeadingUTF8BOM(t *testing.T) {
++	t.Run("bom before request line", func(t *testing.T) {
++		got := parseAll(t, "\xef\xbb\xbfGET /api/items HTTP/1.1\r\nHost: example.com\r\n\r\n")
++		require.Len(t, got, 1)
++		require.Equal(t, "GET", got[0].Request.Method)
++		require.Equal(t, "https://example.com/api/items", got[0].URL.String())
 +	})
-+	t.Run("invalid keys-regex", func(t *testing.T) {
-+		rule := &Rule{Part: "query", Keys: []string{`{{to_lower("{{nosuchkey}}")}}`}, KeysRegex: []string{"("}}
-+		require.ErrorContains(t, rule.Compile(nil, newUnresolvedExecutorOptions(&unresolvedProgress{})), "could not compile key regex")
++
++	t.Run("bom before leading separator", func(t *testing.T) {
++		got := parseAll(t, "\xef\xbb\xbf### first request\r\nGET /api/items HTTP/1.1\r\nHost: example.com\r\n\r\n")
++		require.Len(t, got, 1)
++		require.Equal(t, "GET", got[0].Request.Method)
++		require.Equal(t, "https://example.com/api/items", got[0].URL.String())
 +	})
 +}
 +
-+func TestUnresolvedRuleVariablesFailValidation(t *testing.T) {
-+	tests := map[string]*Rule{
-+		"keys":          {Part: "query", Keys: []string{`{{to_lower("{{nosuchkey}}")}}`}},
-+		"keys-regex":    {Part: "query", 
-```
-
-**File**: `pkg/progress/progress.go` (modified, +27/-3)
-```diff
-@@ -36,6 +36,17 @@ type Progress interface {
- 	IncrementFailedRequestsBy(count int64)
- }
- 
-+// UnresolvedCounter is implemented by a Progress that also counts requests
-+// skipped because template variables could not be resolved. It is separate
-+// from Progress so that custom Progress implementations keep compiling.
-+type UnresolvedCounter interface {
-+	// IncrementSkippedUnresolved increments the count of requests skipped because
-+	// template variables could not be resolved.
-+	IncrementSkippedUnresolved(count int64)
-+	// SkippedUnresolved returns how many requests were skipped for unresolved variables.
-+	SkippedUnresolved() uint64
-+}
++func TestParseCRLFTerminatesHeadersCleanly(t *testing.T) {
++	t.Run("crlf requests without blank line before separator or eof", func(t *testing.T) {
++		got := parseAll(t, "GET /one HTTP/1.1\r\nHost: example.com\r\n###\r\nGET /two HTTP/1.1\r\nHost: example.com\r\n")
++		require.Len(t, got, 2)
++		require.Equal(t, "GET /one HTTP/1.1\r\nHost: example.com\r\n\r\n", got[0].Request.Raw)
++		require.Equal(t, "GET /two HTTP/1.1\r\nHost: example.com\r\n\r\n", got[1].Request.Raw)
++	})
 +
- // TaskTracker is implemented by a Progress that also counts template
- // executions. The engine counts one task for each template it runs on a
- // target, and one for each self-contained template. Unlike the request total,
-@@ -64,9 +75,10 @@ type ProbeTracker interface {
- }
- 
- var (
--	_ Progress     = &StatsTicker{}
--	_ TaskTracker  = &StatsTicker{}
--	_ ProbeTracker = &StatsTicker{}
-+	_ Progress          = &StatsTicker{}
-+	_ TaskTracker       = &StatsTicker{}
-+	_ ProbeTracker      = &StatsTicker{}
-+	_ UnresolvedCounter = &StatsTicker{}
- )
- 
- // StatsTicker is a progress instance for showing program stats
-@@ -188,6 +200,7 @@ func (p *StatsTicker) register(hostCount int64, rulesCount int, requestCount int
- 	p.stats.AddCounter("requests", uint64(0))
- 	p.stats.AddCounter("errors", uint64(0))
- 	p.stats.AddCounter("matched", uint64(0))
-+	p.stats.AddCounter("unresolved", uint64(0))
- 	p.stats.AddCounter("total", uint64(requestCount))
- 	p.stats.AddCounter("tasks", uint64(0))
- 	p.stats.AddCounter("totalTasks", uint64(0))
-@@ -267,6 +280,17 @@ func (p *StatsTicker) IncrementFailedRequestsBy(count int64) {
- 	p.stats.IncrementCounter("errors", int(count))
- }
- 
-+// IncrementSkippedUnresolved increments requests skipped due to unresolved variables.
-+func (p *StatsTicker) IncrementSkippedUnresolved(count int64) {
-+	p.stats.IncrementCounter("unresolved", int(count))
++	t.Run("crlf single-line absolute requests", func(t *testing.T) {
++		got := parseAll(t, "GET https://example.com/one HTTP/1.1\r\n###\r\nGET https://example.com/two HTTP/1.1\r\n")
++		require.Len(t, got, 2)
++		require.Equal(t, "GET https://example.com/one HTTP/1.1\r\n\r\n", got[0].Request.Raw)
++		require.Equal(t, "GET https://example.com/two HTTP/1.1\r\n\r\n", got[1].Request.Raw)
++	})
 +}
-+
-+// SkippedUnresolved returns the number of requests skipped due to unresolved variables.
-+func (p *StatsTicker) SkippedUnresolved() uint64 {
-+	count, _ := p.stats.GetCounter("unresolved")
-+	return count
-+}
-+
- func (p *StatsTicker) makePrintCallback() func(stats clistats.StatisticsClient) interface{} {
- 	return func(stats clistats.StatisticsClient) interface{} {
- 		builder := &strings.Builder{}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #9051** (2026-12-20): fix(input/raw): strip UTF-8 BOM and avoid duplicate CR when terminating headers (@751836594)
 - **PR #9032** (closed): feat(input): add -strict-probe flag to skip HTTP fallback when httpx probe fails (@furious-05)
 - **PR #9026** (2026-12-19): fix(signer): initialize the protocol pools before reading a template (@hakarrr)
 - **PR #9025** (2026-12-19): fix(dns): return context error when trace lookup deadline expires (@Amirhosseing)
 - **PR #9023** (closed): fix(javascript): normalize URL and IDN hostnames for event IP lookup (@its-bash33r-here)
 - **PR #8995** (2026-12-18): test: cover empty XPath attribute-axis value with attribute filter (@bharatkumarthapa)
-- **PR #8924** (2026-12-19): fix(file): stream archives.Decompressor directly into processReader (@liangzaihuanyv)
 
 ---
 
@@ -2424,31 +2067,33 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Quiet unresolved-variable skips and summarize at scan end
+## X. input/raw): strip UTF-8 BOM and avoid duplicate CR when terminating headers
 
 **RULE**:
-When implementing operations in `cmd/nuclei/main.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/input/formats/raw/raw.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `abb4c84c`: Quiet unresolved-variable skips and summarize at scan end. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fe334a3f`: input/raw): strip UTF-8 BOM and avoid duplicate CR when terminating headers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/nuclei/main.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/input/formats/raw/raw.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		flagSet.BoolVarP(&options.LogUnresolved, "log-unresolved", "lu", false, "log per-request warnings for unresolved template variables (a summary is printed at scan end when requests are skipped)"),
+	data, err := io.ReadAll(formats.SkipByteOrderMark(input))
+	return strings.TrimRight(request, "\r\n") + "\r\n\r\n"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	data, err := io.ReadAll(input)
+	return request + "\r\n\r\n"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `abb4c84c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fe334a3f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

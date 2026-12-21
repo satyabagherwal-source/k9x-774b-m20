@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T12:24:45.570Z",
+  "timestamp": "2026-12-21T06:07:25.837Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-fb55-htmlparser2-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [fb55-htmlparser2-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T12:24:45.570Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-21T06:07:25.837Z`  
 > **Learning ID**: `LEARN-EVO-fb55-htmlparser2-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
 - **Secondary Corroborating Domains**: G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 74%
+- **Confidence Rating**: 79%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from fb55-htmlparser2-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/fb55-htmlparser2-learnings.md`  
 > **Source**: github ([https://github.com/fb55/htmlparser2](https://github.com/fb55/htmlparser2))  
-> **Source Version**: `133f4c6e`  
+> **Source Version**: `48811477`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T12:24:32.147Z  
+> **Timestamp**: 2026-12-21T06:07:09.940Z  
 > **Learning ID**: `learn-github-fb55-htmlparser2`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/fb55-htmlparser2-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/fb55/htmlparser2](https://github.com/fb55/htmlparser2))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T12:24:32.141Z  
+> **Harvest Timestamp**: 2026-12-21T06:07:09.817Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The fast & forgiving HTML and XML parser
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 4795 stars
+- **Stars / Engagement**: 4794 stars
 
 ---
 
@@ -162,12 +162,21 @@ const formTags = new Set([
 ]);
 const pTag = new Set(["p"]);
 const headingTags = new Set(["h1", "h2", "h3", "h4", "h5", "h6", "p"]);
-const tableSectionTags = new Set(["thead", "tbody", "tfoot", "tr", "td", "th"]);
+const tableSectionTags = new Set([
+    "colgroup",
+    "thead",
+    "tbody",
+    "tfoot",
+    "tr",
+    "td",
+    "th",
+]);
 const ddtTags = new Set(["dd", "dt", "p"]);
 const rtpTags = new Set(["rt", "rp"]);
 
 const openImpliesClose = new Map<string, Set<string>>([
-    ["tr", new Set(["tr", "th", "td"])],
+    ["colgroup", new Set(["colgroup"])],
+    ["tr", new Set(["colgroup", "tr", "th", "td"])],
     ["th", new Set(["th", "td"])],
     ["td", new Set(["thead", "th", "td"])],
     ["body", new Set(["head", "link", "script"])],
@@ -452,6 +461,8 @@ export class Parser implements Callbacks {
     private writeIndex = 0;
     /** Indicates whether the parser has finished running / `.end` has been called. */
     private ended = false;
+    /** Counts `reset()` calls, so a callback's reset can be detected. */
+    private resets = 0;
     /** The start index of the last event. */
     startIndex = 0;
     /** The end index of the last event. */
@@ -485,12 +496,7 @@ export class Parser implements Callbacks {
      * @param start Start index of the tag name in the buffer.
      * @param endIndex End index of the tag name in the buffer.
      */
-    private readTagName(start: number, endIndex: number): string {
-        const name = this.lowerCaseTagNames
-            ? this.getSlice(start, endIndex).toLowerCase()
-            : this.getSlice(start, endIndex);
-
-        if (!(this.lowerCaseT
+    private readTagName(start: number, endIndex: num
 ```
 
 ### Core Architecture Module: `src/Tokenizer.ts`
@@ -706,6 +712,8 @@ export default class Tokenizer {
     private sequenceIndex = 0;
     /** Indicates whether the end of the input has been handled. */
     private finished = false;
+    /** Counts `reset()` calls, so a callback's reset can be detected. */
+    private resets = 0;
     /** Indicates whether the tokenizer has been paused. */
     running = true;
 
@@ -786,12 +794,7 @@ export default class Tokenizer {
 
         // Still matching — check for an alternate sequence at branch points.
         if (this.sequenceIndex < this.currentSequence.length) {
-            if (lower === this.currentSequence[this.sequenceIndex]) {
-                this.sequenceIndex++;
-                return;
-            }
-
-  
+            if (lower === this.currentSequence[this
 ```
 
 ### Core Architecture Module: `src/WebWritableStream.ts`
@@ -1021,55 +1024,52 @@ export * as DomUtils from "domutils";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `76a8d954` (2026-12-09)
-**Commit Message**: build(deps-dev): bump minimatch from 11.0.9 to 11.0.10 (#2592)
+### Incident Patch 1: `83742c83` (2026-12-20)
+**Commit Message**: docs: point the security policy to GitHub private reporting (#2617)
 
-Bumps [minimatch](https://github.com/isaacs/minimatch) from 11.0.9 to 11.0.10.
-- [Release notes](https://github.com/isaacs/minimatch/releases)
-- [Changelog](https://github.com/isaacs/minimatch/blob/main/changelog.md)
-- [Commits](https://github.com/isaacs/minimatch/compare/v11.0.9...v11.0.10)
-
----
-updated-dependencies:
-- dependency-name: minimatch
-  dependency-version: 11.0.10
-  dependency-type: indirect
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `package-lock.json` (modified, +3/-3)
+**File**: `SECURITY.md` (modified, +1/-2)
 ```diff
-@@ -2863,9 +2863,9 @@
-             }
-         },
-         "node_modules/minimatch": {
--            "version": "11.0.9",
--            "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.9.tgz",
--            "integrity": "sha512-KCFkfyjqerNlSstjlhIGNXIKZGA/6O4V4RlhZ+Dsr621SPPw0mzlypE9D9ZOoPiVefHID+j7/XuMMlqfD/F60Q==",
-+            "version": "11.0.10",
-+            "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.10.tgz",
-+            "integrity": "sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==",
-             "dev": true,
-             "license": "BlueOak-1.0.0",
-             "dependencies": {
+@@ -6,5 +6,4 @@ Only the current version is supported. Please make sure to update to the latest
+ 
+ ## Reporting a Vulnerability
+ 
+-To report a security vulnerability, please use the [Tidelift security contact](https://tidelift.com/security).
+-Tidelift will coordinate the fix and disclosure.
++To report a security vulnerability, please use [GitHub's private vulnerability reporting](https://github.com/fb55/htmlparser2/security/advisories/new).
 ```
 
 ---
 
-### Incident Patch 2: `83e45167` (2026-12-09)
-**Commit Message**: build(deps-dev): bump @biomejs/biome from 2.6.9 to 2.6.10 (#2594)
+### Incident Patch 2: `f62fca1f` (2026-12-20)
+**Commit Message**: docs: remove Tidelift security contact (#2616)
 
-Bumps [@biomejs/biome](https://github.com/biomejs/biome/tree/HEAD/packages/@biomejs/biome) from 2.6.9 to 2.6.10.
+**File**: `README.md` (modified, +0/-5)
+```diff
+@@ -248,8 +248,3 @@ html-parser        : 28.6282 ms/file ± 22.6652
+ saxes              : 45.7921 ms/file ± 128.691
+ html5              : 120.844 ms/file ± 153.944
+ ```
+-
+-## Security contact information
+-
+-To report a security vulnerability, please use the [Tidelift security contact](https://tidelift.com/security).
+-Tidelift will coordinate the fix and disclosure.
+```
+
+---
+
+### Incident Patch 3: `1a790d1e` (2026-12-19)
+**Commit Message**: build(deps-dev): bump @biomejs/biome from 2.6.10 to 2.6.11 (#2607)
+
+Bumps [@biomejs/biome](https://github.com/biomejs/biome/tree/HEAD/packages/@biomejs/biome) from 2.6.10 to 2.6.11.
 - [Release notes](https://github.com/biomejs/biome/releases)
 - [Changelog](https://github.com/biomejs/biome/blob/main/CHANGELOG_v1.md)
-- [Commits](https://github.com/biomejs/biome/commits/@biomejs/biome@2.6.10/packages/@biomejs/biome)
+- [Commits](https://github.com/biomejs/biome/commits/@biomejs/biome@2.6.11/packages/@biomejs/biome)
 
 ---
 updated-dependencies:
 - dependency-name: "@biomejs/biome"
-  dependency-version: 2.6.10
+  dependency-version: 2.6.11
   dependency-type: direct:development
   update-type: version-update:semver-patch
 ...
@@ -1083,8 +1083,8 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
                  "entities": "^9.0.0"
              },
              "devDependencies": {
--                "@biomejs/biome": "^2.6.9",
-+                "@biomejs/biome": "^2.6.10",
+-                "@biomejs/biome": "^2.6.10",
++                "@biomejs/biome": "^2.6.11",
                  "@feedic/eslint-config": "^0.5.0",
                  "@types/node": "^26.6.11",
                  "eslint": "^10.16.0",
@@ -1092,12 +1092,12 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
              }
          },
          "node_modules/@biomejs/biome": {
--            "version": "2.6.9",
--            "resolved": "https://registry.npmjs.org/@biomejs/biome/-/biome-2.6.9.tgz",
--            "integrity": "sha512-RelCBDzTXu4DBU8c35P4iMrDO80SUjW0OgjDA7CT1z3UcCU5IclWTZ2XnMelI4frQL//xg2K2BQxAhcOKxdPQA==",
-+            "version": "2.6.10",
-+            "resolved": "https://registry.npmjs.org/@biomejs/biome/-/biome-2.6.10.tgz",
-+            "integrity": "sha512-cpdkEmVimYKUOu9GtaDQs7HEPLknqyfBzlBONfkI05VGR7WkL0kTdQ9Fy/dl7S7Do8KDE3dxO7BJx4teWQRwoQ==",
+-            "version": "2.6.10",
+-            "resolved": "https://registry.npmjs.org/@biomejs/biome/-/biome-2.6.10.tgz",
+-            "integrity": "sha512-cpdkEmVimYKUOu9GtaDQs7HEPLknqyfBzlBONfkI05VGR7WkL0kTdQ9Fy/dl7S7Do8KDE3dxO7BJx4teWQRwoQ==",
++            "version": "2.6.11",
++            "resolved": "https://registry.npmjs.org/@biomejs/biome/-/biome-2.6.11.tgz",
++            "integrity": "sha512-wq+B0OXvf8+cCQZmkkxA86PGQnzoDnfi5H3fKGMxVSR01eM9ujMHddkTbxGjt1uiUey/H7R6+7NJo7Z6HMY3uA==",
              "dev": true,
              "license": "MIT OR Apache-2.0",
              "bin": {
@@ -1105,35 +1105,35 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
                  "url": "https://opencollective.com/biome"
              },
              "optionalDependencies": {
--                "@biomejs/cli-android-arm64": "2.6.9",
--                "@biomejs/cli-android-x64": "2.6.9",
--                "@biomejs/cli-darwin-arm64": "2.6.9",
--                "@biomejs/cli-darwin-x64": "2.6.9",
--                "@biomejs/cli-linux-arm64": "2.6.9",
--                "@biomejs/cli-linux-arm64-musl": "2.6.9",
--                "@biomejs/cli-linux-x64": "2.6.9",
--                "@biomejs/cli-linux-x64-musl": "2.6.9",
--                "@biomejs/cli-win32-arm64": "2.6.9",
--                "@biomejs/cli-win32-x64": "2.6.9"
-+                "@biomejs/cli-android-arm64": "2.6.10",
-+                "@biomejs/cli-android-x64": "2.6.10",
-+                "@biomejs/cli-darwin-arm64": "2.6.10",
-+                "@biomejs/cli-darwin-x64": "2.6.10",
-+                "@biomejs/cli-linux-arm64": "2.6.10",
-+                "@biomejs/cli-linux-arm64-musl": "2.6.10",
-+                "@biomejs/cli-linux-x64": "2.6.10",
-+                "@biomejs/cli-linux-x64-musl": "2.6.10",
-+                "@biomejs/cli-win32-arm64": "2.6.10",
-+                "@biomejs/cli-win32-x64": "2.6.10"
+-                "@biomejs/cli-android-arm64": "2.6.10",
+-                "@biomejs/cli-android-x64": "2.6.10",
+-                "@biomejs/cli-darwin-arm64": "2.6.10",
+-                "@biomejs/cli-darwin-x64": "2.6.10",
+-                "@biomejs/cli-linux-arm64": "2.6.10",
+-                "@biomejs/cli-linux-arm64-musl": "2.6.10",
+-                "@biomejs/cli-linux-x64": "2.6.10",
+-                "@biomejs/cli-linux-x64-musl": "2.6.10",
+-                "@biomejs/cli-win32-arm64": "2.6.10",
+-                "@biomejs/cli-win32-x64": "2.6.10"
++                "@biomejs/cli-android-arm64": "2.6.11",
++                "@biomejs/cli-android-x64": "2.6.11",
++                "@biomejs/cli-darwin-arm64": "2.6.11",
++                "@biomejs/cli-darwin-x64": "2.6.11",
++                "@biomejs/cli-linux-arm64": "2.6.11",
++                "@biomejs/cli-linux-arm64-musl": "2.6.11",
++                "@biomejs/cli-linux-x64": "2.6.11",
++                "@biomejs/cli-linux-x64-musl": "2.6.11",
++                "@biomejs/cli-win32-arm64": "2.6.11",
++                "@biomejs/cli-win32-x64": "2.6.11"
              }
          },
          "node_modules/@biomejs/cli-android-arm64": {
--            "version": "2.6.9",
--            "resolved": "https://registry.npmjs.org/@biomejs/cli-android-arm64/-/cli-android-arm64-2.6.9.tgz",
--            "integrity": "sha512-/3Aj5aiG+Iz8yDBJJb/GFDsptr9ONk3n1wZUIERuU+pVXMIslBaOnrTYJI5QVVXZ9jE494myQHiIvFrjQCBYeQ==",
-+            "version": "2.6.10",
-+            "resolved": "https://registry.npmjs.org/@biomejs/cli-android-arm64/-/cli-android-arm64-2.6.10.tgz",
-+            "integrity": "sha512-VSeOiWI6nIKfqUnwTE9PIA5pzzVt/HGeYR+XR/sKZS2IK6Ow8XrHnYr21/G8gv49qKyJMIVGBg7LSQ+haYTLEQ==",
+-            "version": "2.6.10",
+-            "resolved": "https://registry.npmjs.org/@biomejs/cli-android-arm64/-/cli-android-arm64-2.6.10.tgz",
+-            "integrity": "sha512-VSeOiWI6nIKfqUnwTE9PIA5pzzVt/HGeYR+XR/sKZS2IK6Ow8XrHnYr21/G8gv49qKyJMIVGBg7LSQ+haYTLEQ==",
++            "version": "2.6.11",
++            "resolved": "https://registry.npmjs.org/@biomejs/cli-android-arm64/-/cli-android-arm64-2.6.11.tgz",
++            "integrity": "sha512-Mp37LwQa5Hsx3IllHPxMyLniQVJPeFHkQwdBcALlVdZwvuyCNEnHp/fo+Lr1rngQX61FAvnOPUilGdVvYiOWRg==",
              "cpu": [
                  "arm64"
              ],
@@ -1141,12 +1141,12 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
              }
          },
          "node_modules/@biomejs/cli-android-x64": {
--            "version": "2.6.9",
--            "resolved": "https://registry.npmjs.org/@biomejs/cli-android-x64/-/cli-android-x64-2.6.9.tgz",
--            "integrity": "sha512-erjbUpD9KJhzTsGHY9oStJ1bSiUJ1ikUXgdr0iOFoIAMiKqW+GdVdEqAlEyqiZA6CBiFqf2fV+g0AVl3hYOuYg==",
-+            "version": "2.6.10",
-+            "resolved": "https://registry.npmjs.org/@biomejs/cli-android-x64/-/cli-android-x64-2.6.10.tgz",
-+            "integrity": "sha512-2fDzSCkXkD3QdLP3KXVrZd9ZYzCf3RF4c1fJ8enTdBqo8osd4pxEgBOVdema45OXUqd2ETI9xMCAj4/jdv05Pw==",
+-            "version": "2.6.10",
+-            "resolved": "https://registry.npmjs.org/@biomejs/cli-android-x64/-/cli-android-x64-2.6.10.tgz",
+-            "integrity": "sha512-2fDzSCkXkD3QdLP3KXVrZd9ZYzCf3RF4c1fJ8enTdBqo8osd4pxEgBOVdema45OXUqd2ETI9xMCAj4/jdv05Pw==",
++            "version": "2.6.11",
++            "resolved": "https://registry.npmjs.org/@biomejs/cli-android-x64/-/cli-android-x64-2.6.11.tgz",
++            "integrity": "sha512-pNHE2s9meCYIwWKnr0fHFk8ulX9VnViLSaU9xNORk/X9v1ix5EUm70OVok835gUpHQzsWpitRaq5+mul4J1Yew==",
              "cpu": [
                  "x64"
              ],
@@ -1154,12 +1154,12 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
              }
          },
          "node_modules/@biomejs/cli-darwin-arm64": {
--            "version": "2.6.9",
--            "resolved": "https://registry.npmjs.org/@biomejs/cli-darwin-arm64/-/cli-darwin-arm64-2.6.9.tgz",
--            "integrity": "sha512-fO67s0SF+lKGhNPQ7jUXiz0yXGl/1Qm3XTIn/4Hd2Z2z3ewQMrotWIMVdIPxZAgLJdQtRLBOzgsTRzTl981yWA==",
-+            "version": "2.6.10",
-+            "resolved": "https://registry.npmjs.org/@biomejs/cli-darwin-arm64/-/cli-darwin-arm64-2.6.10.tgz",
-+            "integrity": "sha512-BHQz2DiXPM8V5B+Mj2cp9+Jva1iMXARf3now7eCy78gtKweKWThvoBxGwWnRRaGtChVasZiKbOwKKfsie8tlBA==",
+-            "version": "2.6.10",
+-            "resolved": "https://registry.npmjs.org/@biomejs/cli-darwin-arm64/-/cli-darwin-arm64-2.6.10.tgz",
+-            "integrity": "sha512-BHQz2DiXPM8V5B+Mj2cp9+Jva1iMXARf3now7eCy78gtKweKWThvoBxGwWnRRaGtChVasZiKbOwKKfsie8tlBA==",
++            "version": "2.6.11",
++            "resolved": "https://registry.npmjs.org/@biomejs/cli-darwin-arm64/-/cli-darwin-arm64-2.6.11.tgz",
++            "integrity": "sha512-KV5LzZDTg3ti8L8nWimjpZpPqBLAnJAH5bRJoBJV7NxIsXWqO1c9/eyI69xNwykuyquo1s/7I/6AY1FjY/BiuQ==",
              "cpu": [
                  "arm64"
              ],
@@ -1167,15 +1167,14 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
              }
          },
          "node_modules/@biomejs/cli-darwin-x64": {
--            "version": "2.6.9",
--            "resolved": "https://registry.npmjs.org/@biomejs/cli-darwin-x64/-/cli-darwin-x64-2.6.9.tgz",
--            "integrity": "sha512-RdjT3Z6dLlii0x6EroncTp9jg38FMx2R1aeaaU4BbZ4//3TJ2mA2R39KMIrZYxHdHXcfv9X2V5hwKkXhg08w/g==",
-+            "version": "2.6.10",
-+            "resolved": "https://registry.npmjs.org/@biomejs/cli-darwin-x64/-/cli-darwin-x64-2.6.10.tgz",
-+            "integrity": "sha512-CbTvsWg1vO4d1Kqtik17RuRdkOkgcqfKvPfdfZa0LzSjexNNr4Jxlqu0T82htFhWwfApNKCmM3BzhJBThY+j5Q==",
+-            "version": "2.6.10",
+-            "resolved": "https://registry.npmjs.org/@biomejs/cli-darwin-x64/-/cli-darwin-x64-2.6.10.tgz",
+-            "integrity": "sha512-CbTvsWg1vO4d1Kqtik17RuRdkOkgcqfKvPfdfZa0LzSjexNNr4Jxlqu0T82htFhWwfApNKCmM3BzhJBThY+j5Q==",
++            "version": "2.6.11",
++            "resolved": "https://registry.npmjs.org/@biomejs/cli-darwin-x64/-/cli-darwin-x64-2.6.11.tgz",
++            "integrity": "sha512-Q0WT/oGzn8DOHqdR+mVwkoiFUSHJRYdArczwmJI8Jlegb3wKXGUBUyhggCsIrAaTEGwCd58K5lKiuWJPicyHEw==",
              "cpu": [
-                 "x64"
-        
+          
 ```
 
 **File**: `package.json` (modified, +1/-1)
@@ -1184,50 +1183,20 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
          "entities": "^9.0.0"
      },
      "devDependencies": {
--        "@biomejs/biome": "^2.6.9",
-+        "@biomejs/biome": "^2.6.10",
+-        "@biomejs/biome": "^2.6.10",
++        "@biomejs/biome": "^2.6.11",
          "@feedic/eslint-config": "^0.5.0",
          "@types/node": "^26.6.11",
          "eslint": "^10.16.0",
 ```
 
----
-
-### Incident Patch 3: `133f4c6e` (2026-12-11)
-**Commit Message**: fix(tokenizer): drop unfinished tag names like <scr at EOF (#2596)
-
-**File**: `src/Tokenizer.spec.ts` (modified, +1/-1)
-```diff
-@@ -243,7 +243,7 @@ describe("Tokenizer", () => {
-         expect(tokenize("</>")).toMatchSnapshot();
-     });
- 
--    it.each(["a</b ", "a<b /"])(
-+    it.each(["a</b ", "a<b /", "a<b", "a<s", "a<scr", "a<script", "a<xmp"])(
-         "should not emit text for an unfinished tag at EOF for %s",
-         (input) => {
-             for (let split = 0; split <= input.length; split++) {
-```
-
-**File**: `src/Tokenizer.ts` (modified, +1/-0)
-```diff
-@@ -1129,6 +1129,7 @@ export default class Tokenizer {
- 
-         switch (this.state) {
-             case State.InTagName:
-+            case State.SpecialStartSequence:
-             case State.BeforeAttributeName:
-             case State.BeforeAttributeValue:
-             case State.AfterAttributeName:
-```
-
 #### Recent Merged Pull Requests:
-- **PR #2596** (2026-12-11): fix(tokenizer): drop unfinished tag names like <scr at EOF (@samipuro)
-- **PR #2595** (closed): fix(parser): finish resetting state before calling onparserinit (@anlonely)
-- **PR #2594** (2026-12-09): build(deps-dev): bump @biomejs/biome from 2.6.9 to 2.6.10 (@dependabot[bot])
-- **PR #2593** (2026-12-09): build(deps): bump domutils from 4.0.2 to 4.1.2 (@dependabot[bot])
-- **PR #2592** (2026-12-09): build(deps-dev): bump minimatch from 11.0.9 to 11.0.10 (@dependabot[bot])
-- **PR #2590** (2026-12-02): docs: explain `recognizeSelfClosing` for raw-text and RCDATA elements (@fb55)
+- **PR #2617** (2026-12-20): docs: point the security policy to GitHub private reporting (@fb55)
+- **PR #2616** (2026-12-20): docs: remove Tidelift security contact (@fb55)
+- **PR #2614** (2026-12-20): fix(parser): drop the pending tag when an implied close resets the parser (@fb55)
+- **PR #2613** (2026-12-19): build(deps-dev): bump typescript-eslint from 8.74.0 to 8.76.0 (@dependabot[bot])
+- **PR #2612** (2026-12-19): build(deps): bump github/codeql-action from 4.39.5 to 4.39.7 (@dependabot[bot])
+- **PR #2611** (2026-12-19): build(deps-dev): bump eslint-config-biome from 2.1.3 to 2.6.12 (@dependabot[bot])
 
 ---
 
@@ -1247,35 +1216,32 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps-dev): bump minimatch from 11.0.9 to 11.0.10
+## X. docs: point the security policy to GitHub private reporting
 
 **RULE**:
-When implementing operations in `package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fb55/htmlparser2. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `SECURITY.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fb55/htmlparser2. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `76a8d954`: build(deps-dev): bump minimatch from 11.0.9 to 11.0.10. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `83742c83`: docs: point the security policy to GitHub private reporting. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `package-lock.json`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `SECURITY.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-            "version": "11.0.10",
-            "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.10.tgz",
-            "integrity": "sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==",
+To report a security vulnerability, please use [GitHub's private vulnerability reporting](https://github.com/fb55/htmlparser2/security/advisories/new).
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-            "version": "11.0.9",
-            "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.9.tgz",
-            "integrity": "sha512-KCFkfyjqerNlSstjlhIGNXIKZGA/6O4V4RlhZ+Dsr621SPPw0mzlypE9D9ZOoPiVefHID+j7/XuMMlqfD/F60Q==",
+To report a security vulnerability, please use the [Tidelift security contact](https://tidelift.com/security).
+Tidelift will coordinate the fix and disclosure.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `76a8d954` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `83742c83` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-21T05:54:52.852Z",
+  "last_updated": "2026-12-21T06:07:29.788Z",
   "total_records": 4554,
   "domains": {
     "A": {
@@ -17903,8 +17903,8 @@
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "repository": "projectdiscovery/nuclei",
-      "content_hash": "a6e5faedcda55068c0a67cd59a1b782c00adea60d7cec8fd7ffa861adc159436",
-      "created_at": "2026-12-20T22:35:07.361Z"
+      "content_hash": "c1a6048f7dd5c09b906c7c727d22e596ab41edc8fbd995ef8e87c9db251d3c36",
+      "created_at": "2026-12-21T06:07:19.730Z"
     },
     "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar",
@@ -22452,8 +22452,8 @@
       "title": "Architecture Intelligence: projectdiscovery-nuclei-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-learnings-architecture-intelligence-projectdiscovery-nuc.md",
       "repository": "projectdiscovery-nuclei-learnings",
-      "content_hash": "43659417144ce26a734557767ac2a9d3d0aebc5c7d2c9b0a544bcf346c42fef1",
-      "created_at": "2026-12-20T22:36:03.589Z"
+      "content_hash": "270ee647ec58823fe120a89077dc5137e52f971072f83629c23bb8f703595406",
+      "created_at": "2026-12-21T06:07:29.788Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-omni-2b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-omni-2b-core-invariants",
@@ -26911,8 +26911,8 @@
       "title": "Technical Construction Intelligence: fb55/htmlparser2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-fb55-htmlparser2-technical-construction-intelligence-fb55-htmlparser2-core-invar.md",
       "repository": "fb55/htmlparser2",
-      "content_hash": "0af2cd8f655ca7cef794a4fe330af17228d4389c1d5a06d8e5a6d6afb8c98a61",
-      "created_at": "2026-12-15T12:24:35.458Z"
+      "content_hash": "9da6ea363886b32dc569f04e3916e6deda0c26a6e6fcba1652dc3bea15d6e5bd",
+      "created_at": "2026-12-21T06:07:12.480Z"
     },
     "domain_intelligence-architecture-intelligence-openziti-zrok-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-openziti-zrok-core-invariants",
@@ -26938,8 +26938,8 @@
       "title": "Technical Construction Intelligence: fb55-htmlparser2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-fb55-htmlparser2-learnings-technical-construction-intelligence-fb55-htmlparser2-.md",
       "repository": "fb55-htmlparser2-learnings",
-      "content_hash": "21afdde235dfd164f14b683da15bf7c64bcfa4d4ff9aa6111f797492e8fcb627",
-      "created_at": "2026-12-15T12:24:46.190Z"
+      "content_hash": "c5ac4911887ea91092e65157e5ea9654fc621821a57e98675b50e66893875b73",
+      "created_at": "2026-12-21T06:07:26.351Z"
     },
     "domain_intelligence-architecture-intelligence-openziti-zrok-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-openziti-zrok-learnings-core-invariants",
@@ -35834,8 +35834,8 @@
       "title": "Design Intelligence: mrkai77/Loop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-mrkai77-loop-design-intelligence-mrkai77-loop-core-invariants.md",
       "repository": "mrkai77/Loop",
-      "content_hash": "5f2ace10b22b4d0ff49cebf1dbf181c924e9aacc99baa618e82461bfd1bef230",
-      "created_at": "2026-11-27T12:12:28.910Z"
+      "content_hash": "cb07c75731e09a807270d4f8d3f764648bf86b867c476e558ff7cd5faffe4aa7",
+      "created_at": "2026-12-21T06:07:14.881Z"
     },
     "domain_intelligence-design-intelligence-mrkai77-loop-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-mrkai77-loop-learnings-core-invariants",
@@ -35843,8 +35843,8 @@
       "title": "Design Intelligence: mrkai77-loop-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-mrkai77-loop-learnings-design-intelligence-mrkai77-loop-learnings-core-invariant.md",
       "repository": "mrkai77-loop-learnings",
-      "content_hash": "0f9f49e7d49196b6e0d9777590661f54556949ffedc738bd08fcfe179264c62f",
-      "created_at": "2026-11-27T12:12:36.664Z"
+      "content_hash": "8a07d5fad3cb05bdc074731cf6290a35bc31d54784a5991c0978423aea022e66",
+      "created_at": "2026-12-21T06:07:27.773Z"
     },
     "domain_intelligence-technical-construction-intelligence-simonschubert-linuxcommandlibrary-core-invar": {
       "record_id": "domain_intelligence-technical-construction-intelligence-simonschubert-linuxcommandlibrary-core-invar",
