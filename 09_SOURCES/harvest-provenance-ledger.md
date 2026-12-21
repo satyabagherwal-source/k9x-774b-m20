@@ -20686,3 +20686,5 @@ Every entry in this ledger must capture:
 | `learn-github-databendlabs-databend` | `https://github.com/databendlabs/databend` | `050dc9a2` | Multi-dimensional audit evidence | 2026-12-20T23:26:59.560Z |
 | `learn-github-astral-sh-ruff` | `https://github.com/astral-sh/ruff` | `0193141f` | Multi-dimensional audit evidence | 2026-12-21T00:12:39.335Z |
 | `learn-github-paradedb-paradedb` | `https://github.com/paradedb/paradedb` | `8701b90d` | Multi-dimensional audit evidence | 2026-12-21T00:12:51.518Z |
+| `learn-github-tokio-rs-tokio` | `https://github.com/tokio-rs/tokio` | `5fb19a83` | Multi-dimensional audit evidence | 2026-12-21T00:28:13.922Z |
+| `learn-github-react-react-native-web` | `https://github.com/necolas/react-native-web` | `ee8c7073` | Multi-dimensional audit evidence | 2026-12-21T00:28:29.955Z |

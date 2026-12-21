@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-21T00:12:59.962Z",
+  "updated_at": "2026-12-21T00:28:35.421Z",
   "stats": {
-    "total_discovered": 20926,
-    "approved_pending_harvest": 19918,
+    "total_discovered": 20927,
+    "approved_pending_harvest": 19919,
     "harvested_count": 0,
     "rejected_count": 1008,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19875,
+      "COMMUNITY_AND_EXPERT": 19876,
       "OFFICIAL_DOCUMENTATION": 608,
       "STANDARDS_AND_SPECIFICATIONS": 247,
       "ENGINEERING_BLOGS": 12,
@@ -453346,6 +453346,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/paradedb-paradedb-learnings.md",
         "fileName": "paradedb-paradedb-learnings.md"
+      }
+    },
+    "SRC-864E2B9B186D": {
+      "id": "SRC-864E2B9B186D",
+      "url": "https://github.com/park285/tokio/actions/runs/50602145259",
+      "title": "https://github.com/park285/tokio/actions/runs/50602145259",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-21T00:28:35.421Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tokio-rs-tokio-learnings.md",
+        "fileName": "tokio-rs-tokio-learnings.md"
       }
     }
   }

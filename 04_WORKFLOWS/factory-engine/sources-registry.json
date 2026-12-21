@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-21T00:12:55.943Z",
-    "lastVerified": "2026-12-21T00:12:55.943Z",
+    "lastChecked": "2026-12-21T00:28:34.426Z",
+    "lastVerified": "2026-12-21T00:28:34.426Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -145,8 +145,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-20T23:03:30.127Z",
-    "lastVerified": "2026-12-20T23:03:30.127Z",
+    "lastChecked": "2026-12-21T00:28:22.631Z",
+    "lastVerified": "2026-12-21T00:28:22.631Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -211,8 +211,8 @@
     "officialUrl": "https://github.com/microsoft/Security-101",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-20T17:34:05.752Z",
-    "lastVerified": "2026-12-20T17:34:05.752Z",
+    "lastChecked": "2026-12-21T00:28:17.766Z",
+    "lastVerified": "2026-12-21T00:28:17.766Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-microsoft-security-101",
@@ -2517,9 +2517,9 @@
   "volcengine-minecontext": {
     "name": "MineContext",
     "officialUrl": "https://github.com/volcengine/MineContext",
-    "lastChecked": "2026-12-19T18:25:34.136Z",
+    "lastChecked": "2026-12-21T00:28:20.094Z",
     "revisionIdentifier": "171c7a9e",
-    "lastVerified": "2026-12-19T18:25:34.136Z"
+    "lastVerified": "2026-12-21T00:28:20.094Z"
   },
   "sharkdp-hyperfine": {
     "name": "hyperfine",
@@ -6731,12 +6731,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "rook-rook": {
-    "name": "rook/rook",
+    "name": "rook",
     "officialUrl": "https://github.com/rook/rook",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-19T20:53:59.277Z",
-    "lastVerified": "2026-12-19T20:53:59.277Z",
+    "lastChecked": "2026-12-21T00:28:15.597Z",
+    "lastVerified": "2026-12-21T00:28:15.597Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rook-rook",
@@ -6745,7 +6745,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "ac55ba18"
   },
   "activeloopai-deeplake": {
     "name": "deeplake",
@@ -7536,14 +7537,14 @@
     "officialUrl": "https://github.com/necolas/react-native-web",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-17T14:33:19.962Z",
-    "lastVerified": "2026-12-17T14:33:19.962Z",
+    "lastChecked": "2026-12-21T00:28:27.658Z",
+    "lastVerified": "2026-12-21T00:28:27.658Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-react-react-native-web",
-    "contentHash": "b53729ce690d3f46303ff403da56497f7b434e37dc0427eb7e9d533296dbdc4a",
+    "contentHash": "aabe0e2b3d32b6b3942f7fba5eebb840d6653cce7c9840f36ffa10f06466c040",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -8470,14 +8471,14 @@
     "officialUrl": "https://github.com/tokio-rs/tokio",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-19T06:18:46.334Z",
-    "lastVerified": "2026-12-19T06:18:46.334Z",
+    "lastChecked": "2026-12-21T00:28:11.405Z",
+    "lastVerified": "2026-12-21T00:28:11.405Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tokio-rs-tokio",
-    "contentHash": "cd76ebfc84d83c06ec060c2d4822910c7f7101b89d6e40af574cde5f276b8f26",
+    "contentHash": "4623df27dfe16582c8f0b99619abb81254ae0657e522ea1a0df2384c8f8c0013",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 7,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -10459,9 +10460,9 @@
   "sundios-seo-dashboard": {
     "name": "SEO-Dashboard",
     "officialUrl": "https://github.com/sundios/SEO-Dashboard",
-    "lastChecked": "2026-12-15T06:01:06.103Z",
+    "lastChecked": "2026-12-21T00:28:10.123Z",
     "revisionIdentifier": "8ca76eb6",
-    "lastVerified": "2026-12-15T06:01:06.103Z"
+    "lastVerified": "2026-12-21T00:28:10.123Z"
   },
   "realm-realm-kotlin": {
     "name": "realm-kotlin",

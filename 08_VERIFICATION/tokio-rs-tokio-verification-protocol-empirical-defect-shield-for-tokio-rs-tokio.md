@@ -4,22 +4,22 @@
 {
   "source_repository": "tokio-rs/tokio",
   "source_url": "https://github.com/tokio-rs/tokio",
-  "source_version": "acee7320",
+  "source_version": "5fb19a83",
   "license": "MIT",
-  "timestamp": "2026-12-19T06:18:49.051Z",
+  "timestamp": "2026-12-21T00:28:14.393Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tokio-rs-tokio",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tokio-rs/tokio](https://github.com/tokio-rs/tokio) (Revision: `acee7320`).  
-> **License**: MIT | **Timestamp**: `2026-12-19T06:18:49.051Z`  
+> **Provenance**: Harvested from [tokio-rs/tokio](https://github.com/tokio-rs/tokio) (Revision: `5fb19a83`).  
+> **License**: MIT | **Timestamp**: `2026-12-21T00:28:14.393Z`  
 > **Learning ID**: `learn-github-tokio-rs-tokio`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `tokio-rs/tokio` (Commit: `acee7320`)
+- **Target Repository**: `tokio-rs/tokio` (Commit: `5fb19a83`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tokio-rs-tokio-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tokio-rs/tokio](https://github.com/tokio-rs/tokio))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T06:18:46.334Z  
+> **Harvest Timestamp**: 2026-12-21T00:28:11.405Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A runtime for writing reliable asynchronous applications with Rust. Provides I/O, networking, scheduling, timers, ...
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 34043 stars
+- **Stars / Engagement**: 34090 stars
 
 ---
 
@@ -1949,11 +1949,11 @@ where
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #8929** (2026-12-18): **io: use safe slices for ReadBuf writes and views**
-  *Symptoms*: ReadBuf uses raw pointer operations to copy input and clear newly initialized bytes even though both destination ranges are already bounded. Use safe slice operations for these writes and borrow the unfilled range directly when constructing subviews. Keep the existing cursor semantics and the conversion required by the minimum supported bytes version.  On macOS arm64, 224 I/O tests passed. The four selected release test binaries passed 28 tests. The full workspace and Miri were not run.  AI assistance was used to prepare the changes and local checks. This PR was submitted via an automation account after human approval.
+- **Issue #8938** (2026-12-20): **chore: prepare Tokio v1.55.0**
+  *Symptoms*: # 1.55.0 (December 20th, 2026)  The 1.55.0 release includes all changes up to 1.54.2.  The `full` feature no longer enables `parking_lot`. To keep using `parking_lot`, enable it explicitly. The update to `parking_lot` 0.13 raises the MSRV to 1.95 when this feature is enabled. ([#8745])  ### Added  - macros: support `#[cfg(...)]` on `select!` branches ([#8374]) - net: add `TcpListener::take_error` ([#8730]) - net: add `unix::Permissions` and `unix::mode_t`, and support `UnixSocket::set_permissions` on Linux and Android ([#8381]) - sync: add `RwLock::blocking_read_owned` and `RwLock::blocking_write_owned` ([#8684]) - sync: add `SetOnce::get_mut` ([#8686]) - time: add `Interval::deadline` ([#8732]) - wasm: support the `net` feature on Emscripten ([#8438]) - wasm: support the `wasm32-wasip3` target ([#8818], [#8820])  ### Changed  - fs: use `std::fs::exists` in `try_exists` ([#8651]) - io: deprecate `tokio::io::simplex` in favor of `tokio_util::io::simplex::new` ([#8652]) - io: only validate newly appended bytes in `read_line` ([#8717]) - net: use `windows-bindgen` instead of `windows-sys` for Windows API bindings ([#8850]) - runtime: coalesce driver wakeups on the `current_thread` runtime ([#8767]) - runtime: type-erase auto-boxed futures in debug builds ([#8439]) - sync: avoid reading `max_capacity` when reserving a single mpsc permit ([#8871]) - sync: use `Notify` instead of a watch channel in `Barrier` ([#8858]) - time: reuse the timer across `Interval` ticks ([#8761])  ### F
 
-- **Issue #8926** (2026-12-18): **rt: preserve deferred wakes when a current-thread poll hook panics**
-  *Symptoms*: If `on_after_task_poll` panics just after a task calls `yield_now()`, unwinding drops the scheduler context and the task’s deferred waker. Even if the caller catches the panic, the next `block_on` can wait forever for that task.  This keeps the deferred queue with the scheduler core between calls to `block_on`. The next call can wake the task without invoking any wakers during unwinding.  `block_on` also polls the driver before returning when wakes are deferred, so the queue cannot grow across calls that complete without parking.  I reproduced this on `master` and added a paused-clock regression test in `rt_basic` that catches the panic and checks that the yielded task completes.  Thanks to @darkraider01 for spotting this in https://github.com/tokio-rs/tokio/pull/8479#discussion_r4960558679.  _Made with AI assistance under my review_
+- **Issue #8937** (2026-12-20): **ci: test Quinn against the local Tokio checkout**
+  *Symptoms*: Quinn's lockfile can pin Tokio to a release from crates.io, so the `Test Quinn` job can pass without testing this checkout. Update the lockfile to the local Tokio version and check that the resolved package ID matches this checkout before running `cargo test --locked`. In a [separate verification run](https://github.com/park285/tokio/actions/runs/50602145259) on Linux, macOS, and Windows, Quinn's tests passed with the local build of Tokio 1.54.2 and the check rejected the same version from crates.io when the patch was removed.  I used AI assistance for additional verification and for translating this PR description into English.  Fixes: #8936 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1970,216 +1970,136 @@ where
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `acee7320` (2026-12-18)
-**Commit Message**: rt: preserve deferred wakes when a current-thread poll hook panics (#8926)
+### Incident Patch 1: `11ba995b` (2026-12-20)
+**Commit Message**: ci: test Quinn against the local Tokio checkout (#8937)
 
-**File**: `tokio/src/runtime/scheduler/current_thread/mod.rs` (modified, +13/-2)
-```diff
-@@ -66,6 +66,9 @@ struct Core {
-     /// Scheduler run queue
-     tasks: VecDeque<Notified>,
- 
-+    /// Deferred wakes travel with the core if a poll hook unwinds.
-+    defer: Defer,
-+
-     /// Current tick
-     tick: u32,
- 
-@@ -188,6 +191,7 @@ impl CurrentThread {
- 
-         let core = AtomicCell::new(Some(Box::new(Core {
-             tasks: VecDeque::with_capacity(INITIAL_CAPACITY),
-+            defer: Defer::new(),
-             tick: 0,
-             driver: Some(driver),
-             metrics: MetricsBatch::new(&handle.shared.worker_metrics),
-@@ -251,8 +255,8 @@ impl CurrentThread {
-         Some(CoreGuard {
-             context: scheduler::Context::CurrentThread(Context {
-                 handle: handle.clone(),
-+                defer: core.defer.take(),
-                 core: RefCell::new(Some(core)),
--                defer: Defer::new(),
-             }),
-             scheduler: self,
-         })
-@@ -927,6 +931,11 @@ impl CoreGuard<'_> {
-                     core = c;
- 
-                     if let Ready(v) = res {
-+                        // Deliver deferred wakes rather than carrying them
-+                        // to a later call.
-+                        if !context.defer.is_empty() {
-+                            core = context.park_yield(core, handle);
-+                        }
-                         return (core, Some(v));
-                     }
-                 }
-@@ -1009,7 +1018,9 @@ impl Drop for CoreGuard<'_> {
-     fn drop(&mut self) {
-         let context = self.context.expect_current_thread();
- 
--        if let Some(core) = context.core.borrow_mut().take() {
-+        if let Some(mut core) = context.core.borrow_mut().take() {
-+            core.defer = context.defer.take();
-+
-             // Replace old scheduler back into the state to allow
-             // other threads to pick it up and drive it.
-             self.scheduler.core.set(core);
-```
+Quinn's lockfile can pin Tokio to a release from crates.io, so the job
+can pass without testing changes in this checkout. Update the lockfile
+to the local Tokio version and verify the package ID before running the
+tests with `--locked`. This also catches a missing patch when crates.io
+has the same version.
 
-**File**: `tokio/src/runtime/scheduler/defer.rs` (modified, +6/-0)
-```diff
-@@ -12,6 +12,12 @@ impl Defer {
-         }
-     }
- 
-+    pub(crate) fn take(&self) -> Defer {
-+        Defer {
-+            deferred: RefCell::new(self.deferred.take()),
-+        }
-+    }
-+
-     pub(crate) fn defer(&self, waker: &Waker) {
-         let mut deferred = self.deferred.borrow_mut();
- 
-```
+Fixes: #8936
 
-**File**: `tokio/tests/rt_basic.rs` (modified, +58/-0)
+**File**: `.github/workflows/ci.yml` (modified, +14/-1)
 ```diff
-@@ -276,6 +276,64 @@ fn runtime_usable_after_waker_panics_in_driver() {
-     drop(rt);
- }
+@@ -1087,6 +1087,19 @@ jobs:
+           echo '[patch.crates-io]' >>Cargo.toml
+           echo 'tokio = { path = "../tokio" }' >>Cargo.toml
+           git diff
++
++          # Quinn's lockfile can pin a different version of Tokio despite the patch.
++          tokio=$(cargo metadata --manifest-path ../tokio/Cargo.toml --format-version 1 --no-deps |
++            jq -ej '.packages[] | select(.name == "tokio") | [.version, .id] | @tsv')
++          read -r version expected <<< "$tokio"
++          cargo update -p tokio --precise "$version"
++
++          # The same version may also be available on crates.io.
++          actual=$(cargo pkgid --locked tokio)
++          if [[ "$actual" != "$expected" ]]; then
++            echo "Expected $expected, got $actual" >&2
++            exit 1
++          fi
+         working-directory: quinn
  
-+#[test]
-+#[cfg(all(tokio_unstable, panic = "unwind"))]
-+fn yielded_task_resumes_after_poll_hook_panics() {
-+    let first = AtomicBool::new(true);
-+    let rt = runtime::Builder::new_current_thread()
-+        .enable_time()
-+        .start_paused(true)
-+        .on_after_task_poll(move |_| {
-+            if first.swap(false, Ordering::SeqCst) {
-+                panic!("hook panicked");
-+            }
-+        })
-+        .build()
-+        .unwrap();
-+    let task = rt.spawn(tokio::task::yield_now());
-+    let res = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-+        rt.block_on(tokio::task::yield_now());
-+    }));
-+    assert!(res.is_err());
-+
-+    // An immediately ready future shouldn't discard the deferred wake.
-+    rt.block_on(async {});
-+
-+    rt.block_on(async {
-+        assert_ok!(assert_ok!(timeout(Duration::from_secs(1), task).await));
-+    });
-+}
-+
-+#[test]
-+fn deferred_wake_is_delivered_before_block_on_returns() {
-+    use std::sync::atomic::AtomicUsize;
-+    use std::sync::Arc;
-+    use std::task::{Wake, Waker};
-+
-+    struct Count(AtomicUsize);
-+
-+    impl Wake for Count {
-+        fn wake(self: Arc<Self>) {
-+            self.0.fetch_add(1, Ordering::SeqCst);
-+        }
-+    }
-+
-+    let rt = rt();
-+    let count = Arc::new(Count(AtomicUsize::new(0)));
-+    let waker = Waker::from(count.clone());
-+
-+    // The future completes in the same poll that defers the wake.
-+    rt.block_on(poll_fn(|_| {
-+        let mut cx = Context::from_waker(&waker);
-+        assert!(std::pin::pin!(tokio::task::yield_now())
-+            .poll(&mut cx)
-+            .is_pending());
-+        Poll::Ready(())
-+    }));
-+
-+    assert_eq!(count.0.load(Ordering::SeqCst), 1);
-+}
-+
- #[test]
- #[cfg(panic = "unwind")]
- fn runtime_usable_after_park_callbacks_panic() {
+       - uses: Swatinem/rust-cache@v2
+@@ -1105,7 +1118,7 @@ jobs:
+         working-directory: quinn
+         env:
+           RUSTFLAGS: ""
+-        run: cargo test
++        run: cargo test --locked
+ 
+   x86_64-fortanix-unknown-sgx:
+     name: build tokio for x86_64-fortanix-unknown-sgx
 ```
 
 ---
 
-### Incident Patch 2: `74503254` (2026-12-18)
-**Commit Message**: stream: cancel the timeout when draining a chunk's remainder (#8874)
+### Incident Patch 2: `05cf4fcd` (2026-12-19)
+**Commit Message**: rt: document worker thread build errors (#8776)
 
-**File**: `tokio-stream/src/stream_ext/chunks_timeout.rs` (modified, +6/-2)
+**File**: `tokio/src/runtime/builder.rs` (modified, +3/-2)
 ```diff
-@@ -35,9 +35,13 @@ impl<S: Stream> ChunksTimeout<S> {
-         }
-     }
- 
--    /// Consumes the [`ChunksTimeout`] and then returns all buffered items.
-+    /// Returns all buffered items and cancels their timeout.
-+    ///
-+    /// This method borrows the adapter through a pinned mutable reference. You
-+    /// can continue polling it to collect new chunks after taking the remainder.
-     pub fn into_remainder(mut self: Pin<&mut Self>) -> Vec<S::Item> {
--        let me = self.as_mut().project();
-+        let mut me = self.as_mut().project();
-+        me.deadline.set(None);
-         std::mem::take(me.items)
-     }
- }
+@@ -1167,8 +1167,9 @@ impl Builder {
+     ///
+     /// # Errors
+     ///
+-    /// Returns an error if the I/O driver or other OS resources required by the
+-    /// runtime cannot be initialized.
++    /// Returns an error if the I/O driver cannot be initialized or if the
++    /// operating system cannot create resources required by the runtime, such
++    /// as worker threads for a multi-thread runtime.
+     pub fn build(&mut self) -> io::Result<Runtime> {
+         self.assert_not_event_loop();
+         match &self.kind {
 ```
 
-**File**: `tokio-stream/tests/chunks_timeout.rs` (modified, +23/-0)
+---
+
+### Incident Patch 3: `d4fd6e74` (2026-12-19)
+**Commit Message**: rt: clarify which threads run Builder thread lifecycle hooks (#8927)
+
+**File**: `tokio/src/runtime/builder.rs` (modified, +18/-3)
 ```diff
-@@ -110,6 +110,29 @@ async fn completed_chunk_cancels_timeout() {
-     tokio_test::assert_ready_eq!(chunks.poll_next(), Some(vec![3]));
- }
+@@ -756,8 +756,13 @@ impl Builder {
+         self
+     }
  
-+#[tokio::test(start_paused = true)]
-+async fn drained_remainder_cancels_timeout() {
-+    let (tx, rx) = tokio::sync::mpsc::unbounded_channel();
-+    let chunks = stream::wrappers::UnboundedReceiverStream::new(rx)
-+        .chunks_timeout(2, Duration::from_secs(2));
-+    let mut chunks = task::spawn(chunks);
-+
-+    tx.send(1).unwrap();
-+    assert_pending!(chunks.poll_next());
-+    assert_eq!(chunks.enter(|_, stream| stream.into_remainder()), vec![1]);
-+
-+    time::sleep(Duration::from_secs(3)).await;
-+    assert!(
-+        !chunks.is_woken(),
-+        "drained chunk left its timer registered"
-+    );
-+
-+    tx.send(2).unwrap();
-+    assert_pending!(chunks.poll_next());
-+    time::sleep(Duration::from_secs(3)).await;
-+    tokio_test::assert_ready_eq!(chunks.poll_next(), Some(vec![2]));
-+}
-+
- #[tokio::test(start_paused = true)]
- async fn end_of_stream_cancels_timeout() {
-     let (tx, rx) = tokio::sync::mpsc::unbounded_channel();
+-    /// Executes function `f` after each thread is started but before it starts
+-    /// doing work.
++    /// Executes function `f` on each thread spawned by the runtime before that
++    /// thread starts doing work. This includes async worker threads and
++    /// blocking pool threads.
++    ///
++    /// This callback does not run on the thread calling [`Runtime::block_on`].
++    /// If the runtime's work depends on thread-local state, initialize it
++    /// separately on the calling thread before calling `block_on`.
+     ///
+     /// This is intended for bookkeeping and monitoring use cases.
+     ///
+@@ -785,7 +790,10 @@ impl Builder {
+         self
+     }
+ 
+-    /// Executes function `f` before each thread stops.
++    /// Executes function `f` before each thread spawned by the runtime stops.
++    /// This includes async worker threads and blocking pool threads.
++    ///
++    /// This callback does not run on the thread calling [`Runtime::block_on`].
+     ///
+     /// This is intended for bookkeeping and monitoring use cases.
+     ///
+@@ -820,6 +828,11 @@ impl Builder {
+     /// This can be used to start work only when the executor is idle, or for bookkeeping
+     /// and monitoring purposes.
+     ///
++    /// On a multi-thread runtime, this callback runs on async worker threads,
++    /// not on the thread calling [`Runtime::block_on`]. On a current-thread
++    /// runtime, it runs on the thread driving the scheduler via `block_on`.
++    /// It does not run when a thread parks while waiting for blocking pool work.
++    ///
+     /// Note: There can only be one park callback for a runtime; calling this function
+     /// more than once replaces the last callback defined, rather than adding to it.
+     ///
+@@ -900,6 +913,8 @@ impl Builder {
+     /// in this callback will increase latencies when the application has allowed one or
+     /// more runtime threads to go idle.
+     ///
++    /// This callback runs on the same threads as [`Builder::on_thread_park`].
++    ///
+     /// Note: There can only be one unpark callback for a runtime; calling this function
+     /// more than once replaces the last callback defined, rather than adding to it.
+     ///
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8929** (closed): io: use safe slices for ReadBuf writes and views (@nimus-patchbot)
-- **PR #8926** (2026-12-18): rt: preserve deferred wakes when a current-thread poll hook panics (@guybedford)
-- **PR #8906** (2026-12-11): ci: update serde_json in Cargo.lock (@Darksonn)
-- **PR #8905** (2026-12-11): Merge 'tokio-1.54.2' into 'master' (@Darksonn)
-- **PR #8904** (2026-12-11): chore: prepare Tokio v1.54.2 (@Darksonn)
-- **PR #8903** (2026-12-11): Merge 'tokio-1.53.4' into 'tokio-1.54.x' (@Darksonn)
+- **PR #8938** (2026-12-20): chore: prepare Tokio v1.55.0 (@Darksonn)
+- **PR #8937** (2026-12-20): ci: test Quinn against the local Tokio checkout (@park285)
+- **PR #8935** (2026-12-19): sync: restore permits when close races a re-poll (@Twiink)
+- **PR #8932** (2026-12-19): rt: wake deferred tasks on unwind instead of storing them (@Darksonn)
+- **PR #8931** (2026-12-19): io: keep readiness after capped reads (@ThanhNguyxn07)
+- **PR #8930** (2026-12-19): io: flush in Blocking::poll_shutdown (@hvboq)
 
 ---
 
@@ -2199,44 +2119,44 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. rt: preserve deferred wakes when a current-thread poll hook panics
+## X. ci: test Quinn against the local Tokio checkout
 
 **RULE**:
-When implementing operations in `tokio/src/runtime/scheduler/current_thread/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tokio-rs/tokio. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tokio-rs/tokio. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `acee7320`: rt: preserve deferred wakes when a current-thread poll hook panics. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `11ba995b`: ci: test Quinn against the local Tokio checkout. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tokio/src/runtime/scheduler/current_thread/mod.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    /// Deferred wakes travel with the core if a poll hook unwinds.
-    defer: Defer,
 
-            defer: Defer::new(),
-                defer: core.defer.take(),
-                        // Deliver deferred wakes rather than carrying them
-                        // to a later call.
-                        if !context.defer.is_empty() {
-                            core = context.park_yield(core, handle);
-                        }
-        if let Some(mut core) = context.core.borrow_mut().take() {
-            core.defer = context.defer.take();
+          # Quinn's lockfile can pin a different version of Tokio despite the patch.
+          tokio=$(cargo metadata --manifest-path ../tokio/Cargo.toml --format-version 1 --no-deps |
+            jq -ej '.packages[] | select(.name == "tokio") | [.version, .id] | @tsv')
+          read -r version expected <<< "$tokio"
+          cargo update -p tokio --precise "$version"
 
+          # The same version may also be available on crates.io.
+          actual=$(cargo pkgid --locked tokio)
+          if [[ "$actual" != "$expected" ]]; then
+            echo "Expected $expected, got $actual" >&2
+            exit 1
+          fi
+        run: cargo test --locked
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-                defer: Defer::new(),
-        if let Some(core) = context.core.borrow_mut().take() {
+        run: cargo test
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `acee7320` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `11ba995b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

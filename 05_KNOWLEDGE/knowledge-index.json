@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-21T00:13:04.238Z",
+  "last_updated": "2026-12-21T00:28:41.941Z",
   "total_verified_learnings": 9376,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 38936,
+  "total_items": 38941,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -244859,8 +244859,8 @@
       "slug": "tokio-rs-tokio",
       "platform": "github",
       "source_url": "https://github.com/tokio-rs/tokio",
-      "source_version": "acee7320",
-      "content_hash": "cd76ebfc84d83c06ec060c2d4822910c7f7101b89d6e40af574cde5f276b8f26",
+      "source_version": "5fb19a83",
+      "content_hash": "4623df27dfe16582c8f0b99619abb81254ae0657e522ea1a0df2384c8f8c0013",
       "dossier_path": "07_PROJECT_LEARNING/tokio-rs-tokio-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tokio-rs-tokio-learnings.md",
       "promoted_rules": [
@@ -244953,6 +244953,11 @@
           "number": 14910,
           "title": "preserve deferred wakes when a current-thread poll hook panics",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15190,
+          "title": "test Quinn against the local Tokio checkout",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -244960,7 +244965,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T06:18:48.067Z",
+      "verified_at": "2026-12-21T00:28:13.323Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -245002,10 +245007,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tokio-rs-tokio-technical-construction-intelligence-tokio-rs-tokio-core-invariant.md",
       "title": "Technical Construction Intelligence: tokio-rs/tokio Core Invariants",
       "repository": "tokio-rs/tokio",
-      "source_version": "acee7320",
-      "content_hash": "f7b2f50e0a525d6d49f4ca87b0bfaed386ecada76ee6fd492b17b02f008a935a",
+      "source_version": "5fb19a83",
+      "content_hash": "1103fa4d3979be315fc4ad467b92c6bce025c86fd73dc6803c33903b67f994cf",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T06:18:49.480Z"
+      "persisted_at": "2026-12-21T00:28:14.902Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tokio-rs-tokio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tokio-rs-tokio",
@@ -245014,10 +245019,10 @@
       "relative_path": "08_VERIFICATION/tokio-rs-tokio-verification-protocol-empirical-defect-shield-for-tokio-rs-tokio.md",
       "title": "Verification Protocol: Empirical Defect Shield for tokio-rs/tokio",
       "repository": "tokio-rs/tokio",
-      "source_version": "acee7320",
-      "content_hash": "e19092dfa8262d1be4f43b9b9572492b9dab9191130344ad827eccb7847237d2",
+      "source_version": "5fb19a83",
+      "content_hash": "13ea59b4520897cf59e6433ff12596d51e6abef8c21fcd6dc274114c3e2a960c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T06:18:49.994Z"
+      "persisted_at": "2026-12-21T00:28:15.474Z"
     },
     "learn-github-starrocks-starrocks": {
       "learning_id": "learn-github-starrocks-starrocks",
@@ -245377,9 +245382,9 @@
       "title": "Technical Construction Intelligence: tokio-rs-tokio-learnings Core Invariants",
       "repository": "tokio-rs-tokio-learnings",
       "source_version": "HEAD",
-      "content_hash": "e598c7e755c29b960c2a2be1597778dafc91bf62919a4dce1d11cfd9012f36a3",
+      "content_hash": "bf8b74febdd99ee854676077012a60b4bd9441a469e9eb459eeddad12acdeb40",
       "domain_letter": "H",
-      "persisted_at": "2026-12-19T06:19:02.932Z"
+      "persisted_at": "2026-12-21T00:28:36.584Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tokio-rs-tokio-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tokio-rs-tokio-learnings",
@@ -245389,9 +245394,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tokio-rs-tokio-learnings",
       "repository": "tokio-rs-tokio-learnings",
       "source_version": "HEAD",
-      "content_hash": "5dabed4307a34ee9f64663e75dcd0a9e8684877812fe225b9b6c9c476460b10d",
+      "content_hash": "8763b8b5bc2d8692252fbc9d50b120165743e3f349bb2e4e2e0df88bb7ec4fd1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-19T06:19:03.318Z"
+      "persisted_at": "2026-12-21T00:28:37.028Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autotrust-jev-27b-vl-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-autotrust-jev-27b-vl-learnings-core-invariant",
@@ -255815,9 +255820,9 @@
       "title": "Technical Construction Intelligence: necolas-react-native-web-learnings Core Invariants",
       "repository": "necolas-react-native-web-learnings",
       "source_version": "HEAD",
-      "content_hash": "625b5afc242f1cd23e1ca9dea3f2eefc44e42c31d1a5b81dffb6725612125189",
+      "content_hash": "2fea84ff415f78f71149fa7f4ee2dc1205ea21ee00a98305c44dc798f7d768d7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T14:33:31.037Z"
+      "persisted_at": "2026-12-21T00:28:38.735Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-necolas-react-native-web-learn": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-necolas-react-native-web-learn",
@@ -255827,9 +255832,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for necolas-react-native-web-learnings",
       "repository": "necolas-react-native-web-learnings",
       "source_version": "HEAD",
-      "content_hash": "908625e2dffd798caf52659e3935719ef659794f8497a7f32b74f158da2838a0",
+      "content_hash": "af7763803b614a5f863f9f1591e25a5a4e8fdb7e5105edbb58a2928a3eed2261",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T14:33:31.405Z"
+      "persisted_at": "2026-12-21T00:28:39.206Z"
     },
     "learn-huggingface-autotrust-jev-35b-nvfp4": {
       "learning_id": "learn-huggingface-autotrust-jev-35b-nvfp4",
@@ -474277,8 +474282,8 @@
       "slug": "necolas-react-native-web",
       "platform": "github",
       "source_url": "https://github.com/necolas/react-native-web",
-      "source_version": "60fdb546",
-      "content_hash": "b53729ce690d3f46303ff403da56497f7b434e37dc0427eb7e9d533296dbdc4a",
+      "source_version": "ee8c7073",
+      "content_hash": "aabe0e2b3d32b6b3942f7fba5eebb840d6653cce7c9840f36ffa10f06466c040",
       "dossier_path": "07_PROJECT_LEARNING/necolas-react-native-web-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/necolas-react-native-web-learnings.md",
       "promoted_rules": [
@@ -474301,6 +474306,11 @@
           "number": 14609,
           "title": "Add pnpm signoff to sign off each commit",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 15191,
+          "title": "host node replacement in layout and responder hooks",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -474308,7 +474318,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T14:33:21.075Z",
+      "verified_at": "2026-12-21T00:28:29.335Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -474324,10 +474334,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-necolas-react-native-web-technical-construction-intelligence-react-react-native-.md",
       "title": "Technical Construction Intelligence: react/react-native-web Core Invariants",
       "repository": "react/react-native-web",
-      "source_version": "60fdb546",
-      "content_hash": "49bcbfc8c2dca2a38ee7e2aceabf91ad03c3a3c2452b0f114ada9fba936de991",
+      "source_version": "ee8c7073",
+      "content_hash": "8a01359976ce2582ddfefcdb683d2783ba0eae6e0b022a8cfad9988114f4fb00",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T14:33:22.056Z"
+      "persisted_at": "2026-12-21T00:28:30.924Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-react-react-native-web": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-react-react-native-web",
@@ -474336,10 +474346,10 @@
       "relative_path": "08_VERIFICATION/necolas-react-native-web-verification-protocol-empirical-defect-shield-for-react.md",
       "title": "Verification Protocol: Empirical Defect Shield for react/react-native-web",
       "repository": "react/react-native-web",
-      "source_version": "80872567",
-      "content_hash": "df86b7505ea08d01743e4942d6e3499df9a281871473ca6c64fc584365ffbfb7",
+      "source_version": "ee8c7073",
+      "content_hash": "72f6b430e204e0b14d363aca4391abc7c14d778c53a52488feb9500cf4d0a58c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T10:10:19.428Z"
+      "persisted_at": "2026-12-21T00:28:31.411Z"
     },
     "learn-github-insertkoinio-koin": {
       "learning_id": "learn-github-insertkoinio-koin",
@@ -542529,13 +542539,13 @@
       "item_id": "candidate_directive-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-U4GI-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-E7XX-agent-give-the-darwin-x64-plugin-smoke-a-rosetta-sized-handshake-budget.md",
       "title": "agent): give the darwin-x64 plugin smoke a rosetta-sized handshake budget",
-      "repository": "zseven-w-openpencil-learnings",
+      "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "262b051510430498973b77a2416b70626e6c644eb1b40349c1e5206e998a8eff",
+      "content_hash": "737a53c1cbfa8af84000e557f52108364c719624bd0a61811835fdb8b80e303f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T00:13:03.379Z"
+      "persisted_at": "2026-12-21T00:28:41.014Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -542545,9 +542555,9 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "c0a55fa09b50a4f928f3b18a33bb673e23a4ecd5af12de1b9fc8e82769b306b7",
+      "content_hash": "8a3fc52f850cf2568ecb7334db0d189e42abe3b8d5f00c39492885dc7bfc6caf",
       "domain_letter": "H",
-      "persisted_at": "2026-12-20T21:43:21.845Z"
+      "persisted_at": "2026-12-21T00:28:41.491Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-op-studio-learnings",
@@ -542557,9 +542567,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-op-studio-learnings",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "df42fd9e69cca66b96ab9fb6b919c2213cdfb957674d8f3483748766e5fd6940",
+      "content_hash": "bd019e36e67661b49f2e8ad7a080abb03b0741eb56d50f0b143de2944755ea59",
       "domain_letter": "K",
-      "persisted_at": "2026-12-20T21:43:22.250Z"
+      "persisted_at": "2026-12-21T00:28:41.941Z"
     },
     "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups": {
       "item_id": "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups",
@@ -546840,6 +546850,70 @@
       "content_hash": "e0c52c82bb9e19ca4e953dfb650efdf336438d612a9301540fa3ae6bb2b82921",
       "domain_letter": "G",
       "persisted_at": "2026-12-21T00:13:00.651Z"
+    },
+    "rule-15190": {
+      "learning_id": "rule-15190",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15190,
+      "title": "test Quinn against the local Tokio checkout",
+      "source_url": "https://github.com/tokio-rs/tokio",
+      "source_version": "5fb19a83",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T00:28:13.323Z"
+    },
+    "candidate_directive-test-quinn-against-the-local-tokio-checkout": {
+      "item_id": "candidate_directive-test-quinn-against-the-local-tokio-checkout",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DNEH-test-quinn-against-the-local-tokio-checkout.md",
+      "title": "test Quinn against the local Tokio checkout",
+      "repository": "tokio-rs/tokio",
+      "source_version": "5fb19a83",
+      "content_hash": "fd3b55445227062d82b39fadc1ac3df7f45da94f18285942d03b833c155e8ce4",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-21T00:28:14.394Z"
+    },
+    "rule-15191": {
+      "learning_id": "rule-15191",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 15191,
+      "title": "host node replacement in layout and responder hooks",
+      "source_url": "https://github.com/necolas/react-native-web",
+      "source_version": "ee8c7073",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-21T00:28:29.335Z"
+    },
+    "candidate_directive-host-node-replacement-in-layout-and-responder-hooks": {
+      "item_id": "candidate_directive-host-node-replacement-in-layout-and-responder-hooks",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-E5SR-host-node-replacement-in-layout-and-responder-hooks.md",
+      "title": "host node replacement in layout and responder hooks",
+      "repository": "necolas-react-native-web-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6c57e52504bc306702eb053dcb22f05cacf098c2d89a4a64c6b6ff951be70543",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-21T00:28:38.236Z"
+    },
+    "candidate_directive-ci-test-quinn-against-the-local-tokio-checkout": {
+      "item_id": "candidate_directive-ci-test-quinn-against-the-local-tokio-checkout",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-E453-ci-test-quinn-against-the-local-tokio-checkout.md",
+      "title": "ci: test Quinn against the local Tokio checkout",
+      "repository": "tokio-rs-tokio-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5f92d39b8dbdd4c1509ece1c4a3712fb2546aaf2b63db52d5d20b33869e8bc37",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-21T00:28:36.090Z"
     }
   },
   "ai-builder-brain": {

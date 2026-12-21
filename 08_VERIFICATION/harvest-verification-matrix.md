@@ -20653,3 +20653,5 @@
 | `CYCLE-20261220-6VVO` | `2026-12-20T23:26:59.556Z` | `databendlabs/databend` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15187` | Yes (`5968166e...`) |
 | `CYCLE-20261221-TLWG` | `2026-12-21T00:12:39.328Z` | `astral-sh/ruff` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15188` | Yes (`d8b55cdc...`) |
 | `CYCLE-20261221-TVAW` | `2026-12-21T00:12:51.512Z` | `paradedb/paradedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15189` | Yes (`d9ad9eed...`) |
+| `CYCLE-20261221-DN17` | `2026-12-21T00:28:13.915Z` | `tokio-rs/tokio` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15190` | Yes (`4623df27...`) |
+| `CYCLE-20261221-DZEJ` | `2026-12-21T00:28:29.947Z` | `react/react-native-web` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15191` | Yes (`aabe0e2b...`) |

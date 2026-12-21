@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-21T00:12:51.532Z",
+  "last_updated": "2026-12-21T00:28:29.968Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -11691,14 +11691,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tokio-rs-tokio",
-      "content_hash": "cd76ebfc84d83c06ec060c2d4822910c7f7101b89d6e40af574cde5f276b8f26",
-      "verified_at": "2026-12-19T06:18:48.547Z",
+      "content_hash": "4623df27dfe16582c8f0b99619abb81254ae0657e522ea1a0df2384c8f8c0013",
+      "verified_at": "2026-12-21T00:28:13.938Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T06:18:48.547Z"
+      "last_updated": "2026-12-21T00:28:13.938Z"
     },
     "SimonSchubert/LinuxCommandLibrary": {
       "repository": "SimonSchubert/LinuxCommandLibrary",
@@ -22086,14 +22086,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-react-react-native-web",
-      "content_hash": "b53729ce690d3f46303ff403da56497f7b434e37dc0427eb7e9d533296dbdc4a",
-      "verified_at": "2026-12-17T14:33:21.457Z",
+      "content_hash": "aabe0e2b3d32b6b3942f7fba5eebb840d6653cce7c9840f36ffa10f06466c040",
+      "verified_at": "2026-12-21T00:28:29.968Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T14:33:21.457Z"
+      "last_updated": "2026-12-21T00:28:29.968Z"
     },
     "1Password/typeshare": {
       "repository": "1Password/typeshare",

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-21T00:13:03.833Z",
+  "last_updated": "2026-12-21T00:28:41.491Z",
   "total_records": 4541,
   "domains": {
     "A": {
@@ -19093,8 +19093,8 @@
       "title": "Technical Construction Intelligence: tokio-rs/tokio Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tokio-rs-tokio-technical-construction-intelligence-tokio-rs-tokio-core-invariant.md",
       "repository": "tokio-rs/tokio",
-      "content_hash": "f7b2f50e0a525d6d49f4ca87b0bfaed386ecada76ee6fd492b17b02f008a935a",
-      "created_at": "2026-12-19T06:18:49.480Z"
+      "content_hash": "1103fa4d3979be315fc4ad467b92c6bce025c86fd73dc6803c33903b67f994cf",
+      "created_at": "2026-12-21T00:28:14.902Z"
     },
     "domain_intelligence-technical-construction-intelligence-starrocks-starrocks-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-starrocks-starrocks-core-invariants",
@@ -19120,8 +19120,8 @@
       "title": "Technical Construction Intelligence: tokio-rs-tokio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tokio-rs-tokio-learnings-technical-construction-intelligence-tokio-rs-tokio-lear.md",
       "repository": "tokio-rs-tokio-learnings",
-      "content_hash": "e598c7e755c29b960c2a2be1597778dafc91bf62919a4dce1d11cfd9012f36a3",
-      "created_at": "2026-12-19T06:19:02.932Z"
+      "content_hash": "bf8b74febdd99ee854676077012a60b4bd9441a469e9eb459eeddad12acdeb40",
+      "created_at": "2026-12-21T00:28:36.584Z"
     },
     "DOM-D-65E545AD": {
       "record_id": "DOM-D-65E545AD",
@@ -21269,8 +21269,8 @@
       "title": "Technical Construction Intelligence: necolas-react-native-web-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-necolas-react-native-web-learnings-technical-construction-intelligence-necolas-r.md",
       "repository": "necolas-react-native-web-learnings",
-      "content_hash": "625b5afc242f1cd23e1ca9dea3f2eefc44e42c31d1a5b81dffb6725612125189",
-      "created_at": "2026-12-17T14:33:31.037Z"
+      "content_hash": "2fea84ff415f78f71149fa7f4ee2dc1205ea21ee00a98305c44dc798f7d768d7",
+      "created_at": "2026-12-21T00:28:38.735Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-35b-nvfp4-core-i": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-35b-nvfp4-core-i",
@@ -66582,8 +66582,8 @@
       "title": "Technical Construction Intelligence: react/react-native-web Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-necolas-react-native-web-technical-construction-intelligence-react-react-native-.md",
       "repository": "react/react-native-web",
-      "content_hash": "49bcbfc8c2dca2a38ee7e2aceabf91ad03c3a3c2452b0f114ada9fba936de991",
-      "created_at": "2026-12-17T14:33:22.056Z"
+      "content_hash": "8a01359976ce2582ddfefcdb683d2783ba0eae6e0b022a8cfad9988114f4fb00",
+      "created_at": "2026-12-21T00:28:30.924Z"
     },
     "domain_intelligence-architecture-intelligence-insertkoinio-koin-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-insertkoinio-koin-core-invariants",
@@ -80948,8 +80948,8 @@
       "title": "Technical Construction Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-op-studio-learnings-technical-construction-intelligence-zseven-w-op-stu.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "c0a55fa09b50a4f928f3b18a33bb673e23a4ecd5af12de1b9fc8e82769b306b7",
-      "created_at": "2026-12-20T21:43:21.845Z"
+      "content_hash": "8a3fc52f850cf2568ecb7334db0d189e42abe3b8d5f00c39492885dc7bfc6caf",
+      "created_at": "2026-12-21T00:28:41.491Z"
     },
     "DOM-L-5596FB09": {
       "record_id": "DOM-L-5596FB09",
